@@ -380,3 +380,258 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* Đã rà (2026-12): TNXH 3 KNTT không có bài vật liệu, nên đây là bài mở rộng. */
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-materials", {
+ "figures": {
+  "p-sort": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"22\" width=\"46\" height=\"32\" rx=\"4\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><path d=\"M24,32 Q43,28 62,32 M24,42 Q43,46 62,42\" fill=\"none\" stroke=\"#fde68a\" stroke-width=\"1.5\"/><ellipse cx=\"94\" cy=\"34\" rx=\"14\" ry=\"9\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"106\" y=\"31\" width=\"26\" height=\"6\" rx=\"3\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.5\"/><rect x=\"146\" y=\"22\" width=\"46\" height=\"32\" rx=\"6\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"158\" cy=\"32\" r=\"3\" fill=\"#ca8a04\"/><circle cx=\"174\" cy=\"30\" r=\"2.5\" fill=\"#ca8a04\"/><circle cx=\"166\" cy=\"44\" r=\"3\" fill=\"#ca8a04\"/><circle cx=\"182\" cy=\"42\" r=\"2.5\" fill=\"#ca8a04\"/><rect x=\"218\" y=\"14\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#2563eb\"/><rect x=\"212\" y=\"22\" width=\"24\" height=\"36\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"212\" y1=\"36\" x2=\"236\" y2=\"36\" stroke=\"#38bdf8\" stroke-width=\"4\"/><circle cx=\"274\" cy=\"38\" r=\"16\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"2\"/><path d=\"M266,30 Q274,24 282,32\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"268\" cy=\"33\" r=\"3\" fill=\"#ffffff\"/><path d=\"M312,24 Q336,18 360,24 L356,54 Q336,48 316,54 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2\"/><line x1=\"324\" y1=\"22\" x2=\"322\" y2=\"52\" stroke=\"#f472b6\" stroke-width=\"1.5\"/><line x1=\"344\" y1=\"22\" x2=\"342\" y2=\"52\" stroke=\"#f472b6\" stroke-width=\"1.5\"/><line x1=\"314\" y1=\"38\" x2=\"358\" y2=\"38\" stroke=\"#f472b6\" stroke-width=\"1.5\"/><rect x=\"28\" y=\"106\" width=\"154\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cứng</text><text class=\"en\" x=\"105\" y=\"170\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Hard</text></g><rect x=\"218\" y=\"106\" width=\"154\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mềm</text><text class=\"en\" x=\"295\" y=\"170\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Soft</text></g></svg>",
+   "alt": {
+    "vi": "Sáu mẫu vật quen thuộc gỗ, thìa inox, bông xốp, nhựa, bi kính.",
+    "en": "Six familiar objects above two sorting trays labeled Hard and Soft."
+   }
+  },
+  "p-pot": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><rect x=\"30\" y=\"94\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"146\" y=\"94\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"44\" y=\"86\" width=\"104\" height=\"58\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g transform=\"translate(96,164) scale(0.9)\"><path d=\"M0,-18 C12,-6 14,10 0,16 C-14,10 -12,-6 0,-18 Z\" fill=\"#f97316\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><path d=\"M0,-6 C6,2 6,10 0,13 C-6,10 -6,2 0,-6 Z\" fill=\"#fde047\"/></g><rect x=\"224\" y=\"94\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"340\" y=\"94\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"238\" y=\"86\" width=\"104\" height=\"58\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"52\" r=\"24\" fill=\"#ea580c\"/><text x=\"200\" y=\"61\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Xoong kim loại đặt trên bếp lửa đun sôi nước.",
+    "en": "Metal pot boiling water on a stove beside a comparison frame with a glass pot and question mark."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><path d=\"M84,132 L264,132 L244,188 L104,188 Z\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><line x1=\"138\" y1=\"138\" x2=\"112\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"138\" x2=\"236\" y2=\"92\" stroke=\"#2563eb\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"24\" y=\"16\" width=\"286\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"167\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nóng nhanh như nhau?</text><text class=\"en\" x=\"167\" y=\"63\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Heat up equally fast?</text></g><circle cx=\"352\" cy=\"48\" r=\"24\" fill=\"#ea580c\"/><text x=\"352\" y=\"57\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bát canh nóng cắm thìa inox và thìa nhựa.",
+    "en": "Hot soup bowl with a metal spoon and plastic spoon, Bao asking if both heat up equally fast."
+   }
+  },
+  "p-paper": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><path d=\"M36,104 L186,104 L170,178 L52,178 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"96\" width=\"64\" height=\"12\" rx=\"3\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"204\" y1=\"134\" x2=\"264\" y2=\"134\" stroke=\"#ea580c\" stroke-width=\"4\"/><polygon points=\"272,134 264,137.6 264,130.4\" fill=\"#ea580c\"/><circle cx=\"324\" cy=\"134\" r=\"28\" fill=\"#ea580c\"/><text x=\"324\" y=\"145\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bát nước trong có mảnh giấy khô đặt trên mặt nước, mũi tên thời gian chỉ sang dấu hỏi.",
+    "en": "Water bowl with dry paper floating on top, time arrow pointing to a question mark."
+   }
+  },
+  "p-count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"124\" y=\"20\" width=\"152\" height=\"54\" rx=\"10\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1d4ed8\">6 mẫu</text><text class=\"en\" x=\"200\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1d4ed8\">6 items</text></g><line x1=\"160\" y1=\"78\" x2=\"114.6\" y2=\"109.4\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><polygon points=\"108,114 112.5,106.5 116.6,112.4\" fill=\"#16a34a\"/><line x1=\"240\" y1=\"78\" x2=\"285.4\" y2=\"109.4\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"292,114 283.4,112.4 287.5,106.5\" fill=\"#ea580c\"/><rect x=\"24\" y=\"120\" width=\"162\" height=\"74\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#15803d\">Nổi: 4 mẫu</text><text class=\"en\" x=\"105\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Float: 4</text></g><rect x=\"214\" y=\"120\" width=\"162\" height=\"74\" rx=\"10\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Chìm: ? mẫu</text><text class=\"en\" x=\"295\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Sink: ?</text></g></svg>",
+   "alt": {
+    "vi": "Hộp ghi 6 mẫu có mũi tên tách thành hai nhóm Nổi 4 mẫu và Chìm chấm hỏi mẫu.",
+    "en": "Box labeled 6 items splitting into Floating 4 items and Sinking ? items."
+   }
+  },
+  "a-window": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"74\" y=\"28\" width=\"186\" height=\"156\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#92400e\" stroke-width=\"4\"/><line x1=\"167\" y1=\"28\" x2=\"167\" y2=\"184\" stroke=\"#92400e\" stroke-width=\"3\"/><line x1=\"74\" y1=\"106\" x2=\"260\" y2=\"106\" stroke=\"#92400e\" stroke-width=\"3\"/><circle cx=\"122\" cy=\"66\" r=\"16\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"142.0\" y1=\"66.0\" x2=\"149.0\" y2=\"66.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"136.1\" y1=\"80.1\" x2=\"141.1\" y2=\"85.1\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"86.0\" x2=\"122.0\" y2=\"93.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"107.9\" y1=\"80.1\" x2=\"102.9\" y2=\"85.1\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"102.0\" y1=\"66.0\" x2=\"95.0\" y2=\"66.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"107.9\" y1=\"51.9\" x2=\"102.9\" y2=\"46.9\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"46.0\" x2=\"122.0\" y2=\"39.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"136.1\" y1=\"51.9\" x2=\"141.1\" y2=\"46.9\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"106\" r=\"28\" fill=\"#ea580c\"/><text x=\"326\" y=\"117\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Khung cửa sổ phòng học mở ra trời nắng đẹp kèm dấu chấm hỏi chọn vật liệu làm cửa.",
+    "en": "Classroom window frame looking out to sunny sky with a question mark about window material."
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Bảo nói thìa nhựa nóng nhanh như thìa inox. Con sửa lại thế nào?"
+ },
+ "optionPics": {
+  "a-window": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"38\" cy=\"44\" r=\"14\" fill=\"#facc15\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"56.0\" y1=\"44.0\" x2=\"63.0\" y2=\"44.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"50.7\" y1=\"56.7\" x2=\"55.7\" y2=\"61.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"62.0\" x2=\"38.0\" y2=\"69.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"25.3\" y1=\"56.7\" x2=\"20.3\" y2=\"61.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"44.0\" x2=\"13.0\" y2=\"44.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"25.3\" y1=\"31.3\" x2=\"20.3\" y2=\"26.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"38.0\" y1=\"26.0\" x2=\"38.0\" y2=\"19.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"50.7\" y1=\"31.3\" x2=\"55.7\" y2=\"26.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"94\" y=\"24\" width=\"14\" height=\"92\" rx=\"3\" fill=\"#bae6fd\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"58\" y1=\"56\" x2=\"160.2\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"4\"/><polygon points=\"168,84 159.4,85.5 161.1,78.5\" fill=\"#d97706\"/></svg>",
+    "alt": {
+     "vi": "Tia nắng vàng chiếu xuyên qua tấm kính vào phòng sáng.",
+     "en": "Yellow sun rays shining straight through clear glass."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"24\" width=\"14\" height=\"92\" rx=\"3\" fill=\"#bae6fd\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"42\" y1=\"104\" x2=\"88\" y2=\"58\" stroke=\"#92400e\" stroke-width=\"8\" stroke-linecap=\"round\"/><rect x=\"74\" y=\"34\" width=\"32\" height=\"20\" rx=\"4\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+    "alt": {
+     "vi": "Chiếc búa gõ vào tấm kính không vỡ.",
+     "en": "A hammer hitting a glass pane without breaking it."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"86\" x2=\"160\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"100,72 86,112 114,112\" fill=\"#475569\"/><rect x=\"34\" y=\"64\" width=\"32\" height=\"20\" fill=\"#b45309\"/><rect x=\"132\" y=\"34\" width=\"28\" height=\"18\" fill=\"#bae6fd\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>",
+    "alt": {
+     "vi": "Tấm kính đặt trên cân nhẹ hơn khúc gỗ.",
+     "en": "A glass pane on a balance scale lighter than a wooden block."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "r-tests": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"176\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"30\" y=\"64\" width=\"32\" height=\"20\" rx=\"4\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/><path d=\"M46,34 L46,60\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"60\" r=\"4\" fill=\"#fde68a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"126\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bấm thử</text><text class=\"en\" x=\"126\" y=\"74\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Press</text></g><rect x=\"208\" y=\"18\" width=\"176\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"242\" cy=\"60\" r=\"12\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><path d=\"M242,40V44 M242,76V80 M222,60H226 M258,60H262 M228,46L231,49 M253,71L256,74 M228,74L231,71 M253,49L256,46\" stroke=\"#d97706\" stroke-width=\"2\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Soi nắng</text><text class=\"en\" x=\"322\" y=\"74\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Shine light</text></g><rect x=\"16\" y=\"116\" width=\"176\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M46,134 Q58,152 46,162 Q34,152 46,134 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><path d=\"M26,178 Q36,172 46,178 Q56,184 66,178\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"126\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thả nước</text><text class=\"en\" x=\"126\" y=\"172\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Drop in water</text></g><rect x=\"208\" y=\"116\" width=\"176\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"228\" y=\"156\" width=\"26\" height=\"28\" rx=\"4\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M254,162 Q264,162 264,170 Q264,178 254,178\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.5\"/><path d=\"M231,152 Q226,144 233,136 M241,150 Q236,142 243,134 M251,152 Q246,144 253,136\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chạm ấm</text><text class=\"en\" x=\"322\" y=\"172\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Touch warm</text></g></svg>",
+   "alt": {
+    "vi": "Bốn ô vuông minh hoạ bốn phép thử: Bấm thử, Soi nắng, Thả nước, Chạm nước ấm.",
+    "en": "Four panels showing material tests: Press, Shine light, Drop in water, Touch warm water."
+   }
+  },
+  "r-clear": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"48\" width=\"46\" height=\"22\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"74\" y1=\"59\" x2=\"308\" y2=\"59\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"316,59 308,62.6 308,55.4\" fill=\"#d97706\"/><rect x=\"184\" y=\"28\" width=\"14\" height=\"62\" rx=\"3\" fill=\"#bae6fd\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"59\" r=\"16\" fill=\"#16a34a\"/><polyline points=\"344.8,59 350.4,65.08 359.68,53.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"132\" width=\"46\" height=\"22\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"74\" y1=\"143\" x2=\"168\" y2=\"143\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"176,143 168,146.6 168,139.4\" fill=\"#d97706\"/><rect x=\"184\" y=\"112\" width=\"18\" height=\"62\" rx=\"3\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"244\" cy=\"143\" r=\"16\" fill=\"#dc2626\"/><line x1=\"238\" y1=\"137\" x2=\"250\" y2=\"149\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"250\" y1=\"137\" x2=\"238\" y2=\"149\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+   "alt": {
+    "vi": "Đèn pin chiếu tia sáng xuyên qua tấm kính trong suốt có tích xanh và bị tấm gỗ chặn lại.",
+    "en": "Flashlight beam passing through clear glass with green check and blocked by wood."
+   }
+  },
+  "r-float": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"14\" width=\"312\" height=\"128\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><path d=\"M46,42 Q86,34 126,42 Q166,50 206,42 Q246,34 286,42 Q326,50 354,42\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"74\" y=\"26\" width=\"44\" height=\"20\" rx=\"3\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"1.8\"/><line x1=\"78\" y1=\"34\" x2=\"114\" y2=\"34\" stroke=\"#fde68a\" stroke-width=\"1.5\"/><polygon points=\"154,24 180,24 176,44 158,44\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"1.8\"/><rect x=\"218\" y=\"26\" width=\"40\" height=\"18\" rx=\"4\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/><circle cx=\"230\" cy=\"34\" r=\"2\" fill=\"#ca8a04\"/><circle cx=\"246\" cy=\"36\" r=\"2\" fill=\"#ca8a04\"/><text x=\"312\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Nổi</text><ellipse cx=\"96\" cy=\"126\" rx=\"14\" ry=\"7\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"108\" y=\"124\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"176\" cy=\"124\" r=\"12\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"2\"/><circle cx=\"172\" cy=\"120\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"234\" cy=\"126\" r=\"8\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"242\" y1=\"126\" x2=\"270\" y2=\"126\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"258\" y1=\"126\" x2=\"258\" y2=\"133\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"266\" y1=\"126\" x2=\"266\" y2=\"133\" stroke=\"#475569\" stroke-width=\"3\"/><text x=\"312\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">Chìm</text><text x=\"200\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Gỗ, xốp: nổi</text><text x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Inox, bi, chìa khoá: chìm</text></svg>",
+   "alt": {
+    "vi": "Bể nước trong: nút bần, gỗ, nhựa nổi trên mặt; thìa inox và bi kính chìm dưới đáy.",
+    "en": "Clear water tank: cork, wood, plastic floating at top; steel spoon and glass marble sunk at bottom."
+   }
+  },
+  "r-heat": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"114\" y=\"56\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"270\" y=\"56\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"128\" y=\"48\" width=\"144\" height=\"72\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g transform=\"translate(200,140) scale(0.85)\"><path d=\"M0,-18 C12,-6 14,10 0,16 C-14,10 -12,-6 0,-18 Z\" fill=\"#f97316\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M0,-6 C6,2 6,10 0,13 C-6,10 -6,2 0,-6 Z\" fill=\"#fde047\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Kim loại: dẫn nhiệt</text><text class=\"en\" x=\"104\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Metal: conducts</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhựa: mát tay</text><text class=\"en\" x=\"300\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Plastic: stays cool</text></g></svg>",
+   "alt": {
+    "vi": "Xoong kim loại ghi dẫn nhiệt tốt và tay cầm nhựa ghi giữ mát tay.",
+    "en": "Metal pot labeled conducts heat well and plastic handles labeled stays cool."
+   }
+  },
+  "r-myth": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"106\" width=\"352\" height=\"46\" rx=\"8\" fill=\"#38bdf8\" opacity=\"0.6\"/><polygon points=\"84,56 316,56 286,126 114,126\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Không khí</text><text class=\"en\" x=\"200\" y=\"109\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Air</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thân rỗng chứa khí → Nổi</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Hollow with air → Floats</text></g></svg>",
+   "alt": {
+    "vi": "Mặt cắt con tàu sắt nổi trên biển với khoang rỗng đầy không khí.",
+    "en": "Cross-section of an iron ship floating on sea with hollow air space inside, labeled Hollow air hull floats."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-mat-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi đồ dùng hằng ngày vào đúng vật liệu phù hợp nhất để làm nó.",
+     "en": "Sort each everyday object into the best material to make it."
+    },
+    "explain": {
+     "vi": "Chọn vật liệu phải dựa vào tính chất cần dùng: trong suốt chọn kính, dẫn nhiệt chọn kim loại, cách nhiệt chọn nhựa hoặc gỗ.",
+     "en": "Pick materials by needed property: glass for clarity, metal for heat, plastic or wood for grip safety."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Kính trong",
+       "en": "Clear glass"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Kim loại",
+       "en": "Metal"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Nhựa hoặc gỗ",
+       "en": "Plastic or wood"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Cửa sổ lấy sáng",
+       "en": "Bright window pane"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"112\" height=\"92\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#92400e\" stroke-width=\"3.5\"/><line x1=\"100\" y1=\"24\" x2=\"100\" y2=\"116\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle cx=\"74\" cy=\"54\" r=\"12\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"90.0\" y1=\"54.0\" x2=\"97.0\" y2=\"54.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"85.3\" y1=\"65.3\" x2=\"90.3\" y2=\"70.3\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"70.0\" x2=\"74.0\" y2=\"77.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"62.7\" y1=\"65.3\" x2=\"57.7\" y2=\"70.3\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"54.0\" x2=\"51.0\" y2=\"54.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"62.7\" y1=\"42.7\" x2=\"57.7\" y2=\"37.7\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"38.0\" x2=\"74.0\" y2=\"31.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"85.3\" y1=\"42.7\" x2=\"90.3\" y2=\"37.7\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Ô cửa sổ đón ánh nắng chiếu vào phòng.",
+       "en": "A bright window letting sunlight into a room."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Kính trong suốt cho ánh sáng đi qua nên phòng luôn sáng sủa.",
+       "en": "Clear glass lets sunlight pass right through into the room."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đáy xoong nấu ăn",
+       "en": "Cooking pot base"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"42\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"42\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"60\" y=\"34\" width=\"80\" height=\"48\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g transform=\"translate(100,102) scale(0.85)\"><path d=\"M0,-18 C12,-6 14,10 0,16 C-14,10 -12,-6 0,-18 Z\" fill=\"#f97316\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M0,-6 C6,2 6,10 0,13 C-6,10 -6,2 0,-6 Z\" fill=\"#fde047\"/></g></svg>",
+      "alt": {
+       "vi": "Đáy xoong đặt trên ngọn lửa bếp.",
+       "en": "A metal pot base sitting over a stove flame."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Kim loại chịu nhiệt và dẫn nhiệt tốt giúp thức ăn mau chín.",
+       "en": "Metal resists heat and conducts well so food cooks fast."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cán cầm ấm nước",
+       "en": "Kettle handle"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,62 C52,46 124,46 124,62 L130,108 C130,116 46,116 46,108 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2.5\"/><ellipse cx=\"88\" cy=\"52\" rx=\"26\" ry=\"7\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"43\" r=\"5\" fill=\"#1e293b\"/><path d=\"M124,78 L156,56 L152,68 L126,92 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M154,50 Q150,41 156,32 M162,48 Q158,39 164,30 M170,50 Q166,41 172,32\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M58,52 Q88,12 118,52\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M72,34 Q88,22 104,34\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Tay cầm bọc nhựa trên ấm nước nóng.",
+       "en": "Plastic-coated handle on a hot water kettle."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Nhựa và gỗ dẫn nhiệt kém giúp con cầm ấm không bị nóng tay.",
+       "en": "Plastic or wood conducts heat poorly so hands stay cool."
+      }
+     },
+     {
+      "text": {
+       "vi": "Kính chắn gió xe",
+       "en": "Car windshield"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"36\" y=\"74\" width=\"128\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M48,74 L64,34 L136,34 L152,74 Z\" fill=\"#bae6fd\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"78\" y1=\"42\" x2=\"66\" y2=\"66\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"92\" y1=\"42\" x2=\"80\" y2=\"66\" stroke=\"#ffffff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"60\" width=\"12\" height=\"8\" rx=\"3\" fill=\"#475569\"/><rect x=\"162\" y=\"60\" width=\"12\" height=\"8\" rx=\"3\" fill=\"#475569\"/><circle cx=\"54\" cy=\"90\" r=\"7\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/><circle cx=\"146\" cy=\"90\" r=\"7\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/><rect x=\"76\" y=\"86\" width=\"48\" height=\"12\" rx=\"3\" fill=\"#334155\"/><rect x=\"44\" y=\"108\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#1e293b\"/><rect x=\"134\" y=\"108\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#1e293b\"/></svg>",
+      "alt": {
+       "vi": "Kính trước xe ô tô nhìn rõ đường đi.",
+       "en": "Clear car windshield showing the road ahead."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Kính trong giúp người lái nhìn rõ đường phía trước mà vẫn chắn gió bụi.",
+       "en": "Clear glass blocks wind while letting the driver see clearly."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Con chọn cốc đựng nước nóng đi học: cốc thuỷ tinh mỏng hay cốc nhựa cứng có quai? Vì sao?",
+   "en": "You need a cup for hot water at school. Between thin glass and sturdy plastic with a handle, which do you pick? Why?"
+  },
+  "points": [
+   {
+    "vi": "Chọn cốc nhựa cứng chịu nhiệt có tay cầm vì khó vỡ khi rơi.",
+    "en": "Pick the sturdy cup with a handle because it resists breaking."
+   },
+   {
+    "vi": "Cốc nhựa dẫn nhiệt kém và có quai nên cầm không bị bỏng tay.",
+    "en": "Plastic conducts heat poorly and the handle keeps hands safe."
+   }
+  ],
+  "model": {
+   "vi": "Con chọn cốc nhựa cứng chịu nhiệt có tay cầm. Nó khó vỡ khi mang đi học. Nhựa dẫn nhiệt kém nên không bỏng tay.",
+   "en": "I choose the sturdy heat-safe plastic cup with a handle. It will not break easily at school and keeps my hand from burning."
+  },
+  "explain": {
+   "vi": "Chọn vật liệu làm đồ dùng phải xét cả độ bền, tính dẫn nhiệt và sự an toàn cho người dùng.",
+   "en": "Choosing the right material considers strength, heat conduction, and safety for daily use."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><path d=\"M56,72 L62,164 L118,164 L124,72 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M58,98 L62,163 L118,163 L122,98 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M76.4,68 Q69.6,56 79.8,48 M100.2,68 Q107,56 96.8,48\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M268,72 L274,164 L330,164 L336,72 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M270,98 L274,163 L330,163 L334,98 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M288.4,68 Q281.6,56 291.8,48 M312.2,68 Q319,56 308.8,48\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M336,92 Q362,92 362,118 Q362,144 334,144\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"114\" r=\"24\" fill=\"#ea580c\"/><text x=\"200\" y=\"123\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Cốc thuỷ tinh mỏng bốc hơi nóng bên trái và cốc nhựa cứng có quai cầm bên phải.",
+    "en": "Thin steaming glass cup on the left and sturdy handled plastic cup on the right with a question mark between."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

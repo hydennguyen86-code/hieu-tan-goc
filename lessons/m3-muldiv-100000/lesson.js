@@ -445,3 +445,191 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-muldiv-100000", {
+ "figures": {
+  "p-mul": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"90\" y=\"26\" width=\"220\" height=\"168\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"246\" y=\"74\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">24 507</text><text x=\"146\" y=\"114\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">×</text><text x=\"246\" y=\"114\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">3</text><line x1=\"120\" y1=\"130\" x2=\"262\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Phép đặt tính dọc 24 507 × 3",
+    "en": "Vertical multiplication 24 507 x 3"
+   }
+  },
+  "p-div-zero": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"56\" y=\"30\" width=\"288\" height=\"158\" rx=\"14\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"150\" y=\"82\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">35 140</text><line x1=\"216\" y1=\"46\" x2=\"216\" y2=\"162\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"216\" y1=\"98\" x2=\"320\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"268\" y=\"82\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">7</text><text x=\"268\" y=\"142\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Đặt tính chia 35 140 : 7 hỏi lượt hạ 1",
+    "en": "Long division 35 140 : 7 highlighting bring-down 1"
+   }
+  },
+  "p-div-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"34\" y=\"38\" width=\"286\" height=\"144\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"177\" y=\"94\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">42 168 : 6</text><text x=\"177\" y=\"146\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">= 728 ?</text><circle cx=\"350\" cy=\"74\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"82\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bài chia sai của Hà 42 168 : 6 = 728",
+    "en": "Ha wrong division 42 168 : 6 = 728"
+   }
+  },
+  "p-mental": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#16a34a\">80 000 : 4 = ?</text><rect x=\"24\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"63\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"116\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"155\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"208\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"247\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"300\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"339\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "8 thẻ 10 000 chia đều 4 khung trống",
+    "en": "8 ten-thousand cards divided into 4 boxes"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tổng 3 phần: 64 281</text><text class=\"en\" x=\"140\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">3 parts total: 64 281</text></g><path d=\"M20,62 L20,52 L260,52 L260,62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"58\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"102\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"140\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"184\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"222\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"274\" y=\"70\" width=\"106\" height=\"52\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"327\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 21 427</text><path d=\"M20,130 L20,144 L380,144 L380,130\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tổng 4 phần = ?</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">4 parts total = ?</text></g></svg>",
+   "alt": {
+    "vi": "3 đoạn 21 427 bằng 64 281, thêm 1 đoạn 21 427",
+    "en": "3 bars of 21 427 equal 64 281 plus 1 more bar"
+   }
+  },
+  "a-two-step": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"72\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"140\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"268\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"328\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><line x1=\"200\" y1=\"82\" x2=\"200\" y2=\"112\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"200,120 194,110 206,110\" fill=\"#ea580c\"/><text x=\"292\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 8 000 kg</text><rect x=\"76\" y=\"128\" width=\"248\" height=\"74\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn lại: ? kg</text><text class=\"en\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Remaining: ? kg</text></g></svg>",
+   "alt": {
+    "vi": "3 xe chở 12 500 kg gạo, dỡ xuống 8 000 kg",
+    "en": "3 trucks with 12 500 kg rice minus 8 000 kg unloaded"
+   }
+  }
+ },
+ "prompts": {
+  "p-div-error": "Nhìn bài chia 42 168 : 6 = 728 của Hà. Hà sai ở đâu?"
+ },
+ "optionPics": {
+  "p-mental": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">20 000</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 20 000",
+     "en": "Card 20 000"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 000</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 2 000",
+     "en": "Card 2 000"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">40 000</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 40 000",
+     "en": "Card 40 000"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "carry-after": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"26\" y=\"44\" width=\"146\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"99\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 × 2 = 6</text><line x1=\"178\" y1=\"76\" x2=\"216\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"224,76 216,79.6 216,72.4\" fill=\"#ea580c\"/><rect x=\"230\" y=\"44\" width=\"146\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"303\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6 + 2 = 8</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhân rồi mới cộng nhớ</text><text class=\"en\" x=\"200\" y=\"179\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Multiply then add carry</text></g></svg>",
+   "alt": {
+    "vi": "Nhân trước 3×2=6 rồi cộng nhớ 2 thành 8",
+    "en": "Multiply first 3x2=6 then add carry 2 = 8"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-check-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn bước đặt tính và thử lại phép chia 42 168 : 6 theo đúng thứ tự.",
+     "en": "Order the four steps to divide 42 168 : 6 and check the answer."
+    },
+    "explain": {
+     "vi": "Chia từ trái sang phải, gặp lượt hạ bé hơn số chia phải viết 0 vào thương, rồi nhân lại để kiểm tra.",
+     "en": "Divide left to right, write 0 when a brought-down digit is smaller than the divisor, then multiply to check."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "42 : 6 = 7",
+       "en": "42 : 6 = 7"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">42 : 6 = 7</text></svg>",
+      "alt": {
+       "vi": "Bước 1: 42 : 6 = 7",
+       "en": "Step 1: 42 : 6 = 7"
+      }
+     },
+     {
+      "text": {
+       "vi": "Hạ 1, viết 0",
+       "en": "Bring 1, 1 : 6 = 0"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 : 6 = 0</text></svg>",
+      "alt": {
+       "vi": "Bước 2: Hạ 1, viết 0",
+       "en": "Step 2: Bring 1, write 0"
+      }
+     },
+     {
+      "text": {
+       "vi": "Hạ 6, hạ 8",
+       "en": "Bring 6 then 8"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7 028</text></svg>",
+      "alt": {
+       "vi": "Bước 3: Hạ 6, 8 ra 7 028",
+       "en": "Step 3: Finish 7 028"
+      }
+     },
+     {
+      "text": {
+       "vi": "Thử 7 028 × 6",
+       "en": "Check 7 028 x 6"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7 028 × 6</text></svg>",
+      "alt": {
+       "vi": "Bước 4: Thử 7 028 × 6",
+       "en": "Step 4: Check 7 028 x 6"
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bắt đầu chia từ trái sang phải: lấy 42 chia 6 được 7 trước tiên.",
+     "en": "Always start dividing from the left: 42 divided by 6 is 7."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Bình chia 30 150 : 5 ra 630. Không cần đặt tính lại, con ước lượng thế nào để biết Bình sai?",
+   "en": "Binh divides 30 150 : 5 and gets 630. Without redoing long division, how can you estimate to spot his mistake?"
+  },
+  "points": [
+   {
+    "vi": "Ước lượng nhẩm 30 000 : 5 = 6 000.",
+    "en": "Estimate mentally: 30 000 : 5 = 6 000."
+   },
+   {
+    "vi": "Kết quả thật phải hơn 6 000, nên 630 là quá bé (sai).",
+    "en": "The real answer must exceed 6 000, so 630 is way too small."
+   }
+  ],
+  "model": {
+   "vi": "Con nhẩm 30 000 : 5 = 6 000. Vậy thương phải lớn hơn 6 000. Bình ra 630 là quá bé nên chắc chắn sai.",
+   "en": "Mentally, 30 000 : 5 = 6 000. So the quotient must be over 6 000. Binh got 630, which is far too small and wrong."
+  },
+  "explain": {
+   "vi": "Ước lượng bằng số tròn chục nghìn giúp con phát hiện ngay lỗi quên viết chữ số 0 ở thương.",
+   "en": "Estimating with round ten-thousands quickly catches a missing zero in the quotient."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"34\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"76\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">30 150 : 5 = 630 ?</text><rect x=\"24\" y=\"122\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"164\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">30 000 : 5 = ?</text></svg>",
+   "alt": {
+    "vi": "Bài chia của Bình 30 150 : 5 = 630 cạnh ước lượng 30 000 : 5",
+    "en": "Binh 30 150 : 5 = 630 beside estimate 30 000 : 5"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

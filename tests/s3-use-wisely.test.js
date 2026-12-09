@@ -118,8 +118,9 @@ for (const [qid, answer] of [
 }
 
 test('every question has 3 options, one right; the right one gives the reason; wrong ones have their own feedback', () => {
-  assert.equal(questions.length, 11);
-  for (const qn of questions) {
+  const choice = questions.filter((q) => !['open', 'classify', 'order'].includes(q.type));   // games and the own-words question have no options
+  assert.equal(choice.length, 11);
+  for (const qn of choice) {
     assert.equal(qn.options.length, 3, qn.id);
     const fbs = qn.options.map((o) => o.feedback.vi);
     assert.equal(new Set(fbs).size, 3, qn.id + ' feedback repeats');
@@ -137,10 +138,12 @@ test('why check 1 has one picture for each of its three answers (review fix)', (
 });
 
 test('practice: 6 questions with find-error and what-if; apply: 3; review: 6 cards, card 5 says "ít dần"', () => {
-  assert.equal(practice.questions.length, 6);
+  assert.equal(practice.questions.length, 8);   // 6 + two drag games
+  assert.deepEqual(Array.from(practice.questions.slice(6), (x) => x.type), ['classify', 'classify']);
   assert.equal(practice.questions.filter((x) => x.kind === 'find-error').length, 2);
   assert.equal(practice.questions.filter((x) => x.kind === 'what-if').length, 2);
-  assert.equal(apply.questions.length, 3);
+  assert.equal(apply.questions.length, 4);   // 3 + the own-words question
+  assert.equal(apply.questions[3].type, 'open');
   assert.equal(review.cards.length, 6);
   assert.match(review.cards[4].back.vi, /ít dần/);
   assert.doesNotMatch(JSON.stringify(lesson), /giảm sút/);

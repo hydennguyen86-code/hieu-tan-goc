@@ -79,7 +79,8 @@ test('corner-mirror apply question: placed after a-ambulance, one right answer, 
   assert.equal(lesson.version, 4);
   const a = lesson.steps.apply.questions;
   const ids = a.map((q) => q.id);
-  assert.equal(ids.length, 4);
+  assert.equal(ids.length, 6);
+  assert.deepEqual(Array.from(ids.slice(4)), ['a-reflect-type-sort', 'a-own'], 'added drag game and own-words question come last');
   assert.equal(ids[ids.indexOf('p7-ref-apply-corner-mirror') - 1], 'a-ambulance');
   ['a-full', 'a-ambulance', 'a-wet-road'].forEach((id) => assert.ok(ids.indexOf(id) >= 0, id));
   const q = a.find((x) => x.id === 'p7-ref-apply-corner-mirror');

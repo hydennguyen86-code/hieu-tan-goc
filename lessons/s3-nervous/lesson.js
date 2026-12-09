@@ -358,3 +358,280 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-nervous", {
+ "figures": {
+  "a-evening": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"44\" y=\"34\" width=\"134\" height=\"126\" rx=\"10\" fill=\"#1e293b\" stroke=\"#2563eb\" stroke-width=\"3\"/><path d=\"M96,64 A20,20 0 1,0 122,92 A15,15 0 1,1 96,64 Z\" fill=\"#fde047\"/><g transform=\"translate(246,108) scale(1.25)\"><path d=\"M-26,6 C-34,-12 -18,-28 0,-24 C18,-28 34,-12 26,6 C30,18 14,26 0,20 C-14,26 -30,18 -26,6 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2.5\"/><path d=\"M0,-22 L0,18 M-16,-10 Q-8,-2 -14,8 M16,-10 Q8,-2 14,8\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><circle cx=\"342\" cy=\"64\" r=\"24\" fill=\"#ea580c\"/><text x=\"342\" y=\"73\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Lịch buổi tối trước ngày đi học có trăng sao bên cửa sổ.",
+    "en": "Evening scene before school with moon and stars outside the window and a question mark for best brain habit."
+   }
+  }
+ },
+ "optionPics": {
+  "a-evening": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"68\" width=\"152\" height=\"20\" rx=\"5\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"28\" y=\"54\" width=\"32\" height=\"14\" rx=\"4\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"70\" cy=\"38\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"56\" y=\"52\" width=\"28\" height=\"20\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"92\" y=\"40\" width=\"38\" height=\"26\" rx=\"3\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"111\" y1=\"40\" x2=\"111\" y2=\"66\" stroke=\"#475569\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đọc sách, ngủ sớm</text><text class=\"en\" x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Read, sleep early</text></g></svg>",
+    "alt": {
+     "vi": "Bạn nhỏ đọc truyện nhẹ rồi đi ngủ đúng 9 giờ tối.",
+     "en": "A child reading gently then going to bed at 9 PM."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"114\" y=\"8\" width=\"72\" height=\"26\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"150\" y=\"27\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">23:00</text><circle cx=\"52\" cy=\"40\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><ellipse cx=\"47\" cy=\"42\" rx=\"3.5\" ry=\"2\" fill=\"#94a3b8\"/><ellipse cx=\"57\" cy=\"42\" rx=\"3.5\" ry=\"2\" fill=\"#94a3b8\"/><circle cx=\"47\" cy=\"39\" r=\"1.6\" fill=\"#1e293b\"/><circle cx=\"57\" cy=\"39\" r=\"1.6\" fill=\"#1e293b\"/><line x1=\"48\" y1=\"48\" x2=\"56\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"38\" y=\"55\" width=\"28\" height=\"32\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"102\" y=\"40\" width=\"80\" height=\"44\" rx=\"6\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"108\" y=\"46\" width=\"68\" height=\"32\" rx=\"3\" fill=\"#bfdbfe\"/><rect x=\"134\" y=\"84\" width=\"16\" height=\"7\" fill=\"#475569\"/><line x1=\"124\" y1=\"91\" x2=\"160\" y2=\"91\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Xem ti vi 23:00</text><text class=\"en\" x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Watch TV 23:00</text></g></svg>",
+    "alt": {
+     "vi": "Đồng hồ chỉ 11 giờ đêm, bạn nhỏ mắt thâm xem ti vi.",
+     "en": "Clock at 11 PM with a tired child watching TV."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"56\" cy=\"34\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"62\" cy=\"33\" r=\"2\" fill=\"#1e293b\"/><rect x=\"42\" y=\"49\" width=\"28\" height=\"34\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><path d=\"M68,72 A16,14 0 0,0 100,72 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M71,72 Q84,62 97,72 Z\" fill=\"#fef9c3\"/><line x1=\"88\" y1=\"56\" x2=\"104\" y2=\"68\" stroke=\"#92400e\" stroke-width=\"2.2\"/><line x1=\"92\" y1=\"52\" x2=\"106\" y2=\"64\" stroke=\"#92400e\" stroke-width=\"2.2\"/><rect x=\"116\" y=\"28\" width=\"66\" height=\"44\" rx=\"6\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"2.2\"/><rect x=\"142\" y=\"72\" width=\"14\" height=\"10\" fill=\"#475569\"/><line x1=\"72\" y1=\"34\" x2=\"112\" y2=\"44\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Vừa ăn vừa chơi</text><text class=\"en\" x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Eat and game</text></g></svg>",
+    "alt": {
+     "vi": "Bạn nhỏ vừa cầm bát cơm vừa dán mắt chơi điện tử.",
+     "en": "A child holding a rice bowl while glued to a video game."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "parts": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"132\" cy=\"52\" r=\"24\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2.5\"/><line x1=\"132\" y1=\"76\" x2=\"132\" y2=\"164\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M132,100 L82,134 M132,100 L182,134 M132,158 L94,198 M132,158 L170,198\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Não</text><text class=\"en\" x=\"294\" y=\"69\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Brain</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"110\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tuỷ sống</text><text class=\"en\" x=\"294\" y=\"131\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Spinal cord</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Dây thần kinh</text><text class=\"en\" x=\"294\" y=\"195\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Nerves</text></g></svg>",
+   "alt": {
+    "vi": "Hình bóng cơ thể người đơn giản với ba nhãn Não, Tuỷ sống và Dây thần kinh.",
+    "en": "Simple human body silhouette with three labels: Brain, Spinal cord, and Nerves."
+   }
+  },
+  "control": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"110\" rx=\"44\" ry=\"30\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"200\" y=\"117\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9d174d\">Não</text><line x1=\"162\" y1=\"92\" x2=\"108\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"102,54 111,55 107,62\" fill=\"#334155\"/><ellipse cx=\"72\" cy=\"48\" rx=\"20\" ry=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"48\" r=\"6\" fill=\"#2563eb\"/><text x=\"72\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mắt</text><line x1=\"238\" y1=\"92\" x2=\"292\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"298,54 293,62 289,55\" fill=\"#334155\"/><path d=\"M324,34 C342,34 342,64 326,64 C320,64 320,52 326,52\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"3.5\"/><text x=\"328\" y=\"82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tai</text><line x1=\"162\" y1=\"128\" x2=\"108\" y2=\"160\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"102,164 107,156 111,163\" fill=\"#334155\"/><rect x=\"56\" y=\"156\" width=\"24\" height=\"22\" rx=\"6\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.8\"/><line x1=\"60\" y1=\"156\" x2=\"60\" y2=\"142\" stroke=\"#b45309\" stroke-width=\"3\"/><line x1=\"68\" y1=\"156\" x2=\"68\" y2=\"140\" stroke=\"#b45309\" stroke-width=\"3\"/><line x1=\"76\" y1=\"156\" x2=\"76\" y2=\"143\" stroke=\"#b45309\" stroke-width=\"3\"/><text x=\"68\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tay</text><line x1=\"238\" y1=\"128\" x2=\"292\" y2=\"160\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"298,164 289,163 293,156\" fill=\"#334155\"/><path d=\"M312,150 L328,150 L328,172 L348,176 L348,184 L312,184 Z\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"330\" y=\"204\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chân</text></svg>",
+   "alt": {
+    "vi": "Bộ não như trung tâm điều khiển phát tia tín hiệu tới mắt, tai, tay, chân.",
+    "en": "Brain as control center sending signals to eyes, ears, hands, and feet."
+   }
+  },
+  "nerve-job": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(86,98) scale(1.1)\"><path d=\"M-26,6 C-34,-12 -18,-28 0,-24 C18,-28 34,-12 26,6 C30,18 14,26 0,20 C-14,26 -30,18 -26,6 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2.5\"/><path d=\"M0,-22 L0,18 M-16,-10 Q-8,-2 -14,8 M16,-10 Q8,-2 14,8\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><line x1=\"284\" y1=\"72\" x2=\"142\" y2=\"72\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"134,72 142,68.4 142,75.6\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"212\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tin về não</text><text class=\"en\" x=\"212\" y=\"63\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Signals to brain</text></g><line x1=\"134\" y1=\"124\" x2=\"276\" y2=\"124\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"284,124 276,127.6 276,120.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"212\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lệnh ra tay chân</text><text class=\"en\" x=\"212\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Commands out</text></g><circle cx=\"334\" cy=\"94\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"327.6\" cy=\"92\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"340.4\" cy=\"92\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M329,99 Q334,104 339,99\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M316,128 Q334,112 352,128 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+   "alt": {
+    "vi": "Mũi tên hai chiều: mũi tên xanh Tin về não và mũi tên cam Lệnh ra tay chân.",
+    "en": "Two-way arrows: blue arrow Signals to brain and orange arrow Commands to body."
+   }
+  },
+  "hot": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"92\" width=\"66\" height=\"68\" rx=\"8\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"M112,106 Q130,106 130,124 Q130,142 112,142\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M67,86 Q61,74 67,62 Q73,50 67,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M79,86 Q73,74 79,62 Q85,50 79,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M91,86 Q85,74 91,62 Q97,50 91,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"234\" y=\"106\" width=\"38\" height=\"32\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"234\" y1=\"112\" x2=\"212\" y2=\"112\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"122\" x2=\"210\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"132\" x2=\"214\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"122\" x2=\"202\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"208,122 199,127 199,117\" fill=\"#dc2626\"/><line x1=\"280\" y1=\"122\" x2=\"340\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"348,122 338,127 338,117\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Chạm cốc nóng → rụt tay ra xa</text><text class=\"en\" x=\"200\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Touch hot cup → pull hand away</text></g></svg>",
+   "alt": {
+    "vi": "Ngón tay chạm gần cốc nước nóng rụt phắt lại kèm tia tín hiệu nhanh, ghi Phản xạ bảo vệ.",
+    "en": "Finger pulling back swiftly from a hot cup with fast nerve signal labeled Protective reflex."
+   }
+  },
+  "helmet": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"94\" r=\"32\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2.2\"/><circle cx=\"189\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><circle cx=\"211\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><path d=\"M192,104 Q200,111 208,104\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M162,84 A38,38 0 0,1 238,84 Z\" fill=\"#2563eb\" stroke=\"#1e3a8a\" stroke-width=\"2.8\"/><path d=\"M160,84 L242,84\" stroke=\"#1e3a8a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M170,86 L184,126 L216,126 L230,86\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><rect x=\"192\" y=\"120\" width=\"16\" height=\"12\" rx=\"3\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"256\" y1=\"126\" x2=\"214\" y2=\"126\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><polygon points=\"210,126 218,122 218,130\" fill=\"#16a34a\"/><text x=\"316\" y=\"131\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Cài quai chặt</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đội mũ bảo hiểm bảo vệ não</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Wear a helmet to protect the brain</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ đội mũ bảo hiểm cài quai chắc chắn ghi Bảo vệ hộp sọ và não.",
+    "en": "Child wearing a strapped safety helmet labeled Protects skull and brain."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-nerve-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi việc làm hằng ngày vào đúng nhóm: bảo vệ hay gây hại cơ quan thần kinh.",
+     "en": "Sort each daily habit into protects or harms your nervous system."
+    },
+    "explain": {
+     "vi": "Ngủ đủ giấc, đội mũ bảo hiểm, học và nghỉ hợp lí giúp cơ quan thần kinh luôn khoẻ mạnh.",
+     "en": "Enough sleep, wearing a helmet, and balanced study and rest keep your nervous system healthy."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Bảo vệ thần kinh",
+       "en": "Protects nerves"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Gây hại thần kinh",
+       "en": "Harms nerves"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Đội mũ bảo hiểm",
+       "en": "Wear a helmet"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,82 A48,48 0 0,1 148,82 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M70,82 Q100,124 130,82\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\"/></svg>",
+      "alt": {
+       "vi": "Chiếc mũ bảo hiểm cài quai an toàn.",
+       "en": "A safety helmet with fastened chin strap."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Đội mũ bảo hiểm giúp bảo vệ hộp sọ và bộ não khi đi xe.",
+       "en": "A helmet protects your skull and brain while riding."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ngủ đủ 9–10 giờ",
+       "en": "Sleep 9 to 10 hours"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M148,24 A14,14 0 1,0 166,42 A10,10 0 1,1 148,24 Z\" fill=\"#f59e0b\"/><rect x=\"28\" y=\"72\" width=\"120\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"56\" cy=\"68\" r=\"14\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ ngủ say giấc dưới ánh trăng sao.",
+       "en": "A child sleeping soundly under moon and stars."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Ngủ đủ giấc giúp não bộ nghỉ ngơi và ghi nhớ bài học tốt hơn.",
+       "en": "Enough sleep lets your brain rest and remember lessons well."
+      }
+     },
+     {
+      "text": {
+       "vi": "Xem máy tới khuya",
+       "en": "Late screen time"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"84\" height=\"62\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"152\" cy=\"66\" r=\"28\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M164,46L166,43M172,55L175,53M175,66L179,66M172,78L175,80M164,86L166,89M152,89L152,93M141,86L139,89M132,78L129,80M129,66L125,66M132,55L129,53M141,46L139,43M152,43L152,39\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"152\" y1=\"66\" x2=\"146\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"152\" y1=\"66\" x2=\"152\" y2=\"47\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"152\" cy=\"66\" r=\"4.5\" fill=\"#1e293b\"/></svg>",
+      "alt": {
+       "vi": "Màn hình sáng rực lúc 11 giờ đêm.",
+       "en": "A glowing bright screen at 11 PM."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Thức khuya xem màn hình làm não mệt mỏi, hôm sau khó tập trung.",
+       "en": "Late screen time tires your brain and makes focusing hard."
+      }
+     },
+     {
+      "text": {
+       "vi": "Học liền không nghỉ",
+       "en": "Study nonstop"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"16\" y1=\"108\" x2=\"184\" y2=\"108\" stroke=\"#78350f\" stroke-width=\"4\"/><rect x=\"122\" y=\"86\" width=\"52\" height=\"18\" rx=\"3\" fill=\"#bfdbfe\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"128\" y1=\"95\" x2=\"168\" y2=\"95\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"124\" y=\"66\" width=\"48\" height=\"18\" rx=\"3\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"130\" y1=\"75\" x2=\"166\" y2=\"75\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"126\" y=\"46\" width=\"44\" height=\"18\" rx=\"3\" fill=\"#fbcfe8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"132\" y1=\"55\" x2=\"164\" y2=\"55\" stroke=\"#ffffff\" stroke-width=\"2\"/><ellipse cx=\"64\" cy=\"100\" rx=\"30\" ry=\"10\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"68\" cy=\"84\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M54,78 Q68,62 82,78\" fill=\"#1e293b\"/><path d=\"M62,86 L67,86 M72,86 L77,86\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ gục đầu mệt mỏi bên chồng sách cao.",
+       "en": "An exhausted child resting head beside a tall stack of books."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Học quá sức không nghỉ giải lao khiến cơ quan thần kinh bị căng thẳng.",
+       "en": "Studying nonstop without breaks stresses your nervous system."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-reflex-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Khi tay chạm gần ấm nước nóng, xếp bốn bước đường truyền tin theo đúng thứ tự.",
+     "en": "When your hand touches a hot kettle, order the four signal steps."
+    },
+    "explain": {
+     "vi": "Cảm nhận nóng → dây thần kinh đưa tin → não, tuỷ sống ra lệnh → cơ tay rụt lại an toàn.",
+     "en": "Feel heat -> nerves send signal -> spinal cord and brain order -> hand pulls back safely."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Da cảm nhận nóng",
+       "en": "Skin feels heat"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M22,56 L78,56 L82,98 L18,98 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M78,70 L96,56 L94,66 L79,80 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M40,48 Q35,39 42,30 M50,46 Q45,37 52,28 M60,48 Q55,39 62,30\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M168,76 L130,76 C120,76 118,66 128,66 L142,66 L112,62 C106,61 106,54 114,55 L142,58 L114,50 C108,48 110,41 117,43 L144,50 L126,40 C121,37 124,31 130,34 L154,48 L168,56 Z\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"1.8\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chạm ấm nóng</text></svg>",
+      "alt": {
+       "vi": "Đầu ngón tay chạm gần thành ấm nóng.",
+       "en": "Fingertip touching near a hot kettle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Thần kinh đưa tin",
+       "en": "Nerves send signal"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"92\" y=\"50\" width=\"76\" height=\"24\" rx=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"154\" y1=\"62\" x2=\"36\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"4\" stroke-dasharray=\"6,4\"/><polygon points=\"26,62 38,55 38,69\" fill=\"#64748b\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tín hiệu truyền đi</text></svg>",
+      "alt": {
+       "vi": "Mũi tên tín hiệu chạy dọc cánh tay về trung ương.",
+       "en": "Signal arrow racing along the arm toward the nervous center."
+      }
+     },
+     {
+      "text": {
+       "vi": "Trung ương ra lệnh",
+       "en": "Center gives order"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M74,44 C66,26 84,14 100,18 C116,14 134,26 126,44 C130,54 116,62 100,56 C84,62 70,54 74,44 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2\"/><rect x=\"93\" y=\"56\" width=\"14\" height=\"42\" rx=\"5\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"93\" y1=\"66\" x2=\"107\" y2=\"66\" stroke=\"#b45309\" stroke-width=\"1.5\"/><line x1=\"93\" y1=\"76\" x2=\"107\" y2=\"76\" stroke=\"#b45309\" stroke-width=\"1.5\"/><line x1=\"93\" y1=\"86\" x2=\"107\" y2=\"86\" stroke=\"#b45309\" stroke-width=\"1.5\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Não và tuỷ sống</text></svg>",
+      "alt": {
+       "vi": "Tuỷ sống và não phát lệnh phản xạ thật nhanh.",
+       "en": "Spinal cord and brain firing a quick reflex command."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tay rụt lại ngay",
+       "en": "Hand pulls back"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M18,56 L64,56 L68,98 L14,98 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M31,48 Q26,40 33,32 M41,46 Q36,38 43,30 M51,48 Q46,40 53,32\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"70\" x2=\"112\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"4\"/><polygon points=\"122,70 110,63 110,77\" fill=\"#64748b\"/><path d=\"M180,80 L144,80 C136,80 135,71 144,71 L156,71 L132,66 C126,65 127,58 134,59 L156,63 L134,54 C129,52 131,45 137,47 L158,55 L144,44 C140,41 143,36 148,39 L168,52 L180,60 Z\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"1.8\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tay rụt ra xa</text></svg>",
+      "alt": {
+       "vi": "Bàn tay rụt nhanh ra khỏi ấm nóng.",
+       "en": "Hand pulling swiftly away from the hot kettle."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Đầu tiên, da tay tiếp xúc và cảm nhận được sức nóng từ ấm.",
+     "en": "First, the skin on your hand senses the heat."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Vì sao khi ngồi sau xe máy đi gần nhà, con vẫn phải đội mũ bảo hiểm cài quai đúng cách?",
+   "en": "Why must you wear a fastened helmet on a motorbike even for a very short trip near home?"
+  },
+  "points": [
+   {
+    "vi": "Tai nạn bất ngờ có thể xảy ra ngay cả trên đoạn đường ngắn.",
+    "en": "Unexpected accidents can happen even on very short trips."
+   },
+   {
+    "vi": "Mũ bảo hiểm cài quai chắc giúp bảo vệ hộp sọ và bộ não.",
+    "en": "A fastened helmet protects your skull and brain from injury."
+   }
+  ],
+  "model": {
+   "vi": "Tai nạn có thể xảy ra bất ngờ dù chỉ đi gần nhà. Đội mũ bảo hiểm cài quai giúp bảo vệ hộp sọ và bộ não.",
+   "en": "Accidents can happen anytime, even near home. Wearing a fastened helmet protects my skull and brain from serious injury."
+  },
+  "explain": {
+   "vi": "Bộ não điều khiển toàn bộ cơ thể nên cần được bảo vệ bằng mũ bảo hiểm mọi lúc khi đi xe.",
+   "en": "Your brain controls your whole body, so it needs helmet protection on every ride."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"186\" x2=\"380\" y2=\"186\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-dasharray=\"14,8\"/><circle cx=\"116\" cy=\"160\" r=\"24\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"3\"/><circle cx=\"116\" cy=\"160\" r=\"10\" fill=\"#cbd5e1\"/><circle cx=\"262\" cy=\"160\" r=\"24\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"3\"/><circle cx=\"262\" cy=\"160\" r=\"10\" fill=\"#cbd5e1\"/><path d=\"M112,156 L142,118 L224,120 L250,156 Z\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><rect x=\"116\" y=\"108\" width=\"96\" height=\"12\" rx=\"5\" fill=\"#1e293b\"/><line x1=\"232\" y1=\"120\" x2=\"246\" y2=\"82\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"82\" x2=\"254\" y2=\"82\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"254\" cy=\"96\" rx=\"8\" ry=\"6\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"180\" y=\"72\" width=\"26\" height=\"38\" rx=\"8\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"204\" y1=\"84\" x2=\"238\" y2=\"84\" stroke=\"#3b82f6\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"193\" cy=\"50\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M175,50 A18,18 0 0,1 211,50 Z\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"2\"/><rect x=\"134\" y=\"82\" width=\"22\" height=\"28\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"64\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"149\" cy=\"62\" r=\"2\" fill=\"#1e293b\"/><path d=\"M135,54 Q145,46 155,54\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"136\" y1=\"92\" x2=\"108\" y2=\"96\" stroke=\"#f59e0b\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M84,96 A14,14 0 0,1 112,96 Z\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><circle cx=\"336\" cy=\"56\" r=\"24\" fill=\"#ea580c\"/><text x=\"336\" y=\"66\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ ngồi sau xe máy chuẩn bị đi quãng ngắn.",
+    "en": "Child getting on a motorbike for a short ride holding a helmet in hand with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

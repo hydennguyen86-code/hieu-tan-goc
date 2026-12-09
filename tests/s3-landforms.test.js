@@ -54,7 +54,7 @@ test('landforms lesson is bilingual and answer keys match the concepts and diagr
     'a-asia': 'Châu Á'
   };
   const qs = [...steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question),
-    ...steps.practice.questions, ...steps.apply.questions];
+    ...steps.practice.questions, ...steps.apply.questions].filter((q) => !['open', 'classify', 'order'].includes(q.type));
   assert.equal(qs.length, Object.keys(answers).length);
   assert.doesNotMatch(qs.find((q) => q.id === 'p-hill').figure.svg, /<text/);
   for (const question of qs) {

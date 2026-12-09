@@ -553,3 +553,98 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-sound-reflection", {
+ "figures": {
+  "p-farther": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"310,184 344,34 384,184\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"116\" r=\"14\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"136\" y=\"132\" width=\"20\" height=\"44\" rx=\"6\" fill=\"#2563eb\"/><line x1=\"126\" y1=\"138\" x2=\"68\" y2=\"138\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"60,138 68,134.4 68,141.6\" fill=\"#dc2626\"/><line x1=\"172\" y1=\"168\" x2=\"298\" y2=\"168\" stroke=\"#1e40af\" stroke-width=\"2\"/><polygon points=\"166,168 172,170.7 172,165.3\" fill=\"#1e40af\"/><polygon points=\"304,168 298,170.7 298,165.3\" fill=\"#1e40af\"/><text x=\"235\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">20 m</text><circle cx=\"235\" cy=\"76\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"235\" y=\"84\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Học sinh cách vách núi 20 m lùi ra xa hơn kèm dấu hỏi thời gian vang.",
+    "en": "Student 20 m from a cliff stepping farther back with ? for echo arrival time."
+   }
+  },
+  "p-well": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"316,184 344,34 384,184\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"116\" r=\"14\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"58\" y=\"132\" width=\"20\" height=\"44\" rx=\"6\" fill=\"#2563eb\"/><line x1=\"96\" y1=\"98\" x2=\"297\" y2=\"98\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"304,98 297,101.2 297,94.9\" fill=\"#2563eb\"/><line x1=\"304\" y1=\"126\" x2=\"103\" y2=\"126\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"96,126 103,122.9 103,129.2\" fill=\"#ea580c\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">t = 0,6 s</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">d = ? m</text></svg>",
+   "alt": {
+    "vi": "Học sinh hét vào vách đá, âm đi về mất 0,6 s, khoảng cách ? m.",
+    "en": "Student shouting at cliff with round-trip sound arrows taking 0.6 s total, distance ? m."
+   }
+  },
+  "p-connect": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"188\" rx=\"12\" fill=\"#0f172a\"/><rect x=\"44\" y=\"84\" width=\"76\" height=\"46\" rx=\"12\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"82\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><rect x=\"280\" y=\"84\" width=\"76\" height=\"46\" rx=\"12\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"318\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#fde047\">1 km · ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#93c5fd\">Chân không</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#93c5fd\">Vacuum</text></g></svg>",
+   "alt": {
+    "vi": "Hai tàu vũ trụ A và B cách 1 km trong chân không, gõ A kèm dấu hỏi ở B.",
+    "en": "Two spacecraft A and B 1 km apart in vacuum; tapping hull A with ? at spacecraft B."
+   }
+  },
+  "a-classroom": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"144\" height=\"128\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Lớp học</text><text class=\"en\" x=\"96\" y=\"121\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Classroom</text></g><rect x=\"248\" y=\"96\" width=\"118\" height=\"62\" rx=\"8\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><circle cx=\"274\" cy=\"162\" r=\"12\" fill=\"#1e293b\"/><circle cx=\"340\" cy=\"162\" r=\"12\" fill=\"#1e293b\"/><line x1=\"242\" y1=\"114\" x2=\"186\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"178,114 186,110.4 186,117.6\" fill=\"#dc2626\"/><circle cx=\"208\" cy=\"64\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"208\" y=\"72\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Lớp học sát mặt đường có xe tải bấm còi ồn ào kèm dấu hỏi tìm giải pháp giảm ồn.",
+    "en": "Classroom next to a noisy highway truck honking with a question mark for noise reduction."
+   }
+  },
+  "a-depth": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"72\" width=\"368\" height=\"124\" rx=\"8\" fill=\"#bae6fd\"/><polygon points=\"136,72 264,72 246,48 154,48\" fill=\"#dc2626\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"16\" y=\"182\" width=\"368\" height=\"18\" rx=\"4\" fill=\"#92400e\"/><line x1=\"184\" y1=\"78\" x2=\"184\" y2=\"169\" stroke=\"#1e40af\" stroke-width=\"3\"/><polygon points=\"184,176 180.9,169 187.2,169\" fill=\"#1e40af\"/><line x1=\"216\" y1=\"176\" x2=\"216\" y2=\"85\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"216,78 219.2,85 212.9,85\" fill=\"#ea580c\"/><text x=\"96\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">t = 0,8 s</text><text x=\"304\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">d = ? m</text></svg>",
+   "alt": {
+    "vi": "Tàu cá phát xung sonar xuống đáy biển rồi dội lên, tổng thời gian 0,8 s, độ sâu ? m.",
+    "en": "Fishing boat sending a sonar pulse to the seabed and back in 0.8 s total, depth ? m."
+   }
+  }
+ },
+ "cards": {
+  "r-two-legs": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"332\" y=\"28\" width=\"24\" height=\"106\" fill=\"#64748b\"/><circle cx=\"56\" cy=\"82\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"86\" y1=\"68\" x2=\"314\" y2=\"68\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"322,68 314,71.6 314,64.4\" fill=\"#2563eb\"/><line x1=\"322\" y1=\"98\" x2=\"94\" y2=\"98\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"86,98 94,94.4 94,101.6\" fill=\"#ea580c\"/><text x=\"204\" y=\"54\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">d</text><text x=\"204\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">d</text><rect x=\"64\" y=\"150\" width=\"272\" height=\"48\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">d = (v × t) : 2</text></svg>",
+   "alt": {
+    "vi": "Âm đi tới tường và dội về tổng 2d nên d bằng v nhân t chia 2.",
+    "en": "Sound travels d to the wall and d back, so d = (v × t) : 2."
+   }
+  },
+  "r-absorb": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"30\" width=\"174\" height=\"160\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"210\" y=\"30\" width=\"174\" height=\"160\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Tường cứng</text><text class=\"en\" x=\"103\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Hard wall</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Phản xạ mạnh</text><text class=\"en\" x=\"103\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Reflects</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Rèm, xốp mềm</text><text class=\"en\" x=\"297\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Curtains, soft foam</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Hấp thụ tốt</text><text class=\"en\" x=\"297\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Absorbs</text></g></svg>",
+   "alt": {
+    "vi": "Trái: tường gạch cứng phản xạ âm mạnh; phải: rèm nhung, xốp mềm hấp thụ âm nhiều.",
+    "en": "Left: hard brick wall reflects sound strongly; right: soft curtain and foam absorb sound."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Quán cà phê lát gạch men, trần bê tông, bàn inox rất ồn và vang khi đông khách. Hãy đề xuất hai cách sửa đơn giản và giải thích vì sao hiệu quả.",
+   "en": "A cafe with ceramic tiles, concrete ceiling, and steel tables gets very loud and echoey when busy. Suggest two simple acoustic fixes and explain why they work."
+  },
+  "points": [
+   {
+    "vi": "Bề mặt cứng nhẵn (gạch men, bê tông, inox) phản xạ âm mạnh nên âm dội gây ồn.",
+    "en": "Hard smooth surfaces (tile, concrete, steel) reflect sound strongly, causing echo and noise."
+   },
+   {
+    "vi": "Nên thêm vật liệu mềm, xốp, gồ ghề như rèm vải dày, tấm tiêu âm, đệm ghế hoặc cây xanh.",
+    "en": "Add soft, porous, rough materials such as thick curtains, acoustic panels, cushions, or plants."
+   },
+   {
+    "vi": "Các bề mặt mềm xốp phản xạ âm kém và hấp thụ bớt năng lượng âm nên quán bớt vang, êm hơn.",
+    "en": "Soft porous surfaces reflect poorly and absorb sound energy, making the cafe quieter."
+   }
+  ],
+  "model": {
+   "vi": "Gạch men, bê tông và inox đều cứng và nhẵn nên phản xạ âm rất mạnh, làm âm dội chồng lên nhau gây ồn. Có thể treo thêm rèm vải dày, gắn tấm xốp tiêu âm trên trần/tường hoặc trải thảm, đệm ghế vì vật liệu mềm, xốp hấp thụ âm tốt và giảm phản xạ âm.",
+   "en": "Tiles, concrete, and steel are hard and smooth, reflecting sound strongly and creating echoes. Adding thick curtains, acoustic foam panels, carpets, or cushions helps because soft porous materials absorb sound and reduce reflections."
+  },
+  "explain": {
+   "vi": "Vật mềm, xốp, gồ ghề phản xạ âm kém nên giúp hấp thụ âm và giảm tiếng ồn hiệu quả.",
+   "en": "Soft, porous, rough surfaces reflect sound poorly, helping absorb sound and cut noise."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"24\" width=\"352\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"102\" width=\"128\" height=\"10\" rx=\"3\" fill=\"#92400e\"/><line x1=\"156\" y1=\"112\" x2=\"156\" y2=\"142\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"244\" y1=\"112\" x2=\"244\" y2=\"142\" stroke=\"#78350f\" stroke-width=\"4\"/><rect x=\"164\" y=\"84\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><rect x=\"220\" y=\"84\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><path d=\"M96,62 Q122,42 148,62\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><path d=\"M252,62 Q278,42 304,62\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><circle cx=\"200\" cy=\"56\" r=\"18\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"63\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Quán cà phê ồn, vang</text><text class=\"en\" x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Noisy, echoing café</text></g></svg>",
+   "alt": {
+    "vi": "Góc quán cà phê toàn mặt phẳng cứng có nhiều mũi tên sóng âm dội qua lại.",
+    "en": "Cafe corner with bare hard walls, ceiling, and metal table bouncing sound waves back and forth."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

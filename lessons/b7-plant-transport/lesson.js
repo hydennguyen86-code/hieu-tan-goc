@@ -762,3 +762,98 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-plant-transport", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"42\" width=\"110\" height=\"148\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><rect x=\"54\" y=\"54\" width=\"24\" height=\"124\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"98\" y=\"54\" width=\"24\" height=\"124\" rx=\"6\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"166\" y=\"46\" width=\"218\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"275\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Nước đi mạch rây?</text><text class=\"en\" x=\"275\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Water in phloem?</text></g><circle cx=\"275\" cy=\"152\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"275\" y=\"160\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Lát cắt thân cây có hai ống mạch gỗ và mạch rây kèm bong bóng hỏi của Nam.",
+    "en": "Stem cross-section with xylem and phloem vessels and Nam asking if water flows in phloem."
+   }
+  },
+  "p-night": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"12\" width=\"376\" height=\"196\" rx=\"12\" fill=\"#1e293b\"/><circle cx=\"348\" cy=\"44\" r=\"16\" fill=\"#fde047\"/><circle cx=\"356\" cy=\"40\" r=\"14\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"88\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fde047\">Ban đêm</text><text class=\"en\" x=\"88\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fde047\">Night</text></g><line x1=\"92\" y1=\"154\" x2=\"92\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"5\"/><ellipse cx=\"68\" cy=\"108\" rx=\"20\" ry=\"9\" fill=\"#4ade80\"/><ellipse cx=\"116\" cy=\"100\" rx=\"20\" ry=\"9\" fill=\"#4ade80\"/><line x1=\"138\" y1=\"150\" x2=\"138\" y2=\"108\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"138,100 142,108 134,108\" fill=\"#38bdf8\"/><text x=\"156\" y=\"134\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#fde047\">?</text><circle cx=\"276\" cy=\"96\" r=\"38\" fill=\"#dcfce7\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><ellipse cx=\"276\" cy=\"96\" rx=\"20\" ry=\"9\" fill=\"#15803d\"/><text x=\"276\" y=\"104\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#fde047\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#7dd3fc\">Dòng nước?</text><text class=\"en\" x=\"108\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#7dd3fc\">Water flow?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#86efac\">Khí khổng?</text><text class=\"en\" x=\"284\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#86efac\">Stomata?</text></g></svg>",
+   "alt": {
+    "vi": "Cây xanh dưới trời đêm có mặt trăng, phóng to khí khổng và mũi tên dọc thân gắn dấu hỏi.",
+    "en": "Plant at night under a crescent moon with magnified stoma and stem arrow marked with question marks."
+   }
+  },
+  "p-waste": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"104\" cy=\"146\" rx=\"58\" ry=\"26\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2.5\"/><line x1=\"48\" y1=\"146\" x2=\"158\" y2=\"146\" stroke=\"#15803d\" stroke-width=\"2\"/><path d=\"M78,114 Q70,92 82,70\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/><path d=\"M104,112 Q112,90 100,66\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/><path d=\"M130,114 Q122,92 134,70\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"180\" y=\"48\" width=\"204\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"282\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Thoát nước là phí?</text><text class=\"en\" x=\"282\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Is water loss waste?</text></g><circle cx=\"282\" cy=\"154\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"282\" y=\"162\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Lá cây toả hơi nước lên trên kèm câu hỏi của Lan xem thoát hơi nước có phí không.",
+    "en": "Leaf releasing water vapour upward with Lan asking if transpiration is wasteful."
+   }
+  },
+  "p-weather": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"20\" width=\"118\" height=\"180\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"141\" y=\"20\" width=\"118\" height=\"180\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"270\" y=\"20\" width=\"118\" height=\"180\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"71\" cy=\"48\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><ellipse cx=\"200\" cy=\"48\" rx=\"22\" ry=\"12\" fill=\"#94a3b8\"/><circle cx=\"329\" cy=\"48\" r=\"12\" fill=\"#fde047\"/><circle cx=\"335\" cy=\"45\" r=\"10\" fill=\"#e2e8f0\"/><rect x=\"57\" y=\"114\" width=\"28\" height=\"22\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"71\" cy=\"96\" r=\"16\" fill=\"#22c55e\"/><rect x=\"186\" y=\"114\" width=\"28\" height=\"22\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"200\" cy=\"96\" r=\"16\" fill=\"#22c55e\"/><rect x=\"315\" y=\"114\" width=\"28\" height=\"22\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"329\" cy=\"96\" r=\"16\" fill=\"#22c55e\"/><text x=\"114\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"244\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"372\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Nắng gió</text><text class=\"en\" x=\"71\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Sunny</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Râm ẩm</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Humid</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Đêm lạnh</text><text class=\"en\" x=\"329\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Cold night</text></g></svg>",
+   "alt": {
+    "vi": "Ba khung thời tiết: nắng gió nhẹ, trời râm ẩm và ban đêm lạnh, mỗi khung có dấu hỏi.",
+    "en": "Three weather panels for the same plant: sunny breeze, humid shade, and cold night, each with ?."
+   }
+  },
+  "a-transplant": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"140\" cy=\"172\" rx=\"44\" ry=\"20\" fill=\"#92400e\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"140\" y1=\"156\" x2=\"140\" y2=\"66\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"114\" cy=\"108\" rx=\"20\" ry=\"9\" fill=\"#22c55e\"/><ellipse cx=\"166\" cy=\"96\" rx=\"20\" ry=\"9\" fill=\"#22c55e\"/><ellipse cx=\"118\" cy=\"78\" rx=\"16\" ry=\"8\" fill=\"#86efac\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/><line x1=\"100\" y1=\"68\" x2=\"136\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Tỉa bớt lá</text><text class=\"en\" x=\"296\" y=\"103\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Prune leaves</text></g><circle cx=\"296\" cy=\"154\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"296\" y=\"162\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Cây con mới bứng bầu đất được tỉa bớt lá dưới tán râm mát kèm dấu hỏi.",
+    "en": "Transplanted sapling having some leaves pruned in the shade with a question mark."
+   }
+  },
+  "a-fertiliser": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"128\" width=\"368\" height=\"76\" rx=\"8\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/><path d=\"M54,128 L66,154 L58,176 M310,128 L296,158 L314,180\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"176\" y1=\"128\" x2=\"176\" y2=\"48\" stroke=\"#16a34a\" stroke-width=\"5\"/><ellipse cx=\"154\" cy=\"84\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><ellipse cx=\"198\" cy=\"74\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><circle cx=\"122\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"138\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"222\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"134\" x2=\"157.6\" y2=\"159.9\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><polygon points=\"162,164 155.8,161.9 159.5,157.9\" fill=\"#94a3b8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"80\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">Đất khô</text><text class=\"en\" x=\"80\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">Dry soil</text></g><circle cx=\"316\" cy=\"78\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"316\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Gốc lúa trên đất khô có hạt phân bón nằm trên mặt, mũi tên vào rễ mờ.",
+    "en": "Rice plant on dry cracked soil with fertiliser granules on top and a faint arrow into roots."
+   }
+  }
+ },
+ "cards": {
+  "path": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"110\" height=\"68\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"145\" y=\"24\" width=\"110\" height=\"68\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"276\" y=\"24\" width=\"110\" height=\"68\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"76\" y=\"128\" width=\"114\" height=\"68\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"214\" y=\"128\" width=\"114\" height=\"68\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"124\" y1=\"58\" x2=\"137\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"144,58 137,62 137,54\" fill=\"#334155\"/><line x1=\"255\" y1=\"58\" x2=\"268\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"275,58 268,62 268,54\" fill=\"#334155\"/><path d=\"M331,92 L331,110 L133,110 L133,122\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"133,128 129,121 137,121\" fill=\"#334155\"/><line x1=\"190\" y1=\"162\" x2=\"206\" y2=\"162\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"213,162 206,166 206,158\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"69\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1. Đất</text><text class=\"en\" x=\"69\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">1. Soil</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">2. Lông hút</text><text class=\"en\" x=\"200\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">2. Root hair</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">3. Mạch gỗ</text><text class=\"en\" x=\"331\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">3. Xylem</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"133\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">4. Gân lá</text><text class=\"en\" x=\"133\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">4. Leaf vein</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"271\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">5. Khí khổng</text><text class=\"en\" x=\"271\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">5. Stomata</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ dòng nước đi lên: đất, lông hút rễ, mạch gỗ thân, gân lá rồi ra khí khổng.",
+    "en": "Upward water path: soil, root hairs, stem xylem, leaf veins, to stomata vapour."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Trưa hè nắng gắt, đứng dưới tán cây mát hơn đứng dưới mái tôn dù cả hai đều che nắng. Hiện tượng nào của lá tạo ra điều này và giúp gì cho cây?",
+   "en": "On a hot summer noon, standing under a leafy tree feels much cooler than under a tin roof, even though both block sunlight. Which leaf process causes this, and how else does it help the plant?"
+  },
+  "points": [
+   {
+    "vi": "Lá cây thoát hơi nước qua khí khổng, hơi nước bay hơi mang theo nhiệt làm mát không khí.",
+    "en": "Leaves transpire water vapour through stomata, carrying heat away and cooling the air."
+   },
+   {
+    "vi": "Thoát hơi nước còn tạo lực hút kéo nước và chất khoáng từ rễ lên lá theo mạch gỗ.",
+    "en": "Transpiration also creates a pulling force that draws water and minerals up through xylem."
+   },
+   {
+    "vi": "Nhờ thoát hơi nước, khí khổng mở ra giúp lá lấy CO₂ cho quang hợp và hạ nhiệt bề mặt lá.",
+    "en": "Opening stomata for transpiration also lets CO₂ enter for photosynthesis and cools leaves."
+   }
+  ],
+  "model": {
+   "vi": "Ngoài việc che nắng, lá cây liên tục thoát hơi nước qua khí khổng nên làm mát bề mặt lá và không khí xung quanh. Quá trình này còn tạo lực hút kéo nước cùng muối khoáng từ rễ lên theo mạch gỗ và giúp khí khổng mở đón CO₂ cho quang hợp.",
+   "en": "Besides shading, leaves transpire water vapour through stomata, cooling the leaf surface and nearby air. Transpiration also creates suction to pull water and minerals up through xylem and lets CO₂ enter for photosynthesis."
+  },
+  "explain": {
+   "vi": "Thoát hơi nước vừa hạ nhiệt cho lá, vừa tạo lực hút kéo nước lên và hỗ trợ trao đổi khí quang hợp.",
+   "en": "Transpiration cools leaves, pulls water upward, and supports gas exchange for photosynthesis."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"48\" y=\"96\" width=\"16\" height=\"68\" fill=\"#92400e\"/><circle cx=\"76\" cy=\"70\" r=\"38\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"116\" r=\"11\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\"/><rect x=\"108\" y=\"128\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Dưới tán cây</text><text class=\"en\" x=\"100\" y=\"207\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Under tree</text></g><circle cx=\"354\" cy=\"34\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"370\" y1=\"34\" x2=\"377\" y2=\"34\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"45\" x2=\"370\" y2=\"50\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"354\" y1=\"50\" x2=\"354\" y2=\"57\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"343\" y1=\"45\" x2=\"338\" y2=\"50\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"338\" y1=\"34\" x2=\"331\" y2=\"34\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"343\" y1=\"23\" x2=\"338\" y2=\"18\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"354\" y1=\"18\" x2=\"354\" y2=\"11\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"23\" x2=\"370\" y2=\"18\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"228,84 372,84 358,66 242,66\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"242\" y1=\"84\" x2=\"242\" y2=\"164\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"358\" y1=\"84\" x2=\"358\" y2=\"164\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"300\" cy=\"116\" r=\"11\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\"/><rect x=\"290\" y=\"128\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#ef4444\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Dưới mái tôn</text><text class=\"en\" x=\"300\" y=\"207\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Under tin roof</text></g></svg>",
+   "alt": {
+    "vi": "Trái: người đứng dưới tán cây toả hơi mát; phải: người đứng dưới mái tôn nóng.",
+    "en": "Left: person under a shady tree releasing cool vapour; right: person under a hot metal roof."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

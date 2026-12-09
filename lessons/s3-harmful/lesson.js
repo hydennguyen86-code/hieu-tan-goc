@@ -316,3 +316,269 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-harmful", {
+ "figures": {
+  "p-group": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><g transform=\"translate(132,112) scale(1.55)\"><path d=\"M-26,6 C-34,-12 -18,-28 0,-24 C18,-28 34,-12 26,6 C30,18 14,26 0,20 C-14,26 -30,18 -26,6 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2.5\"/><path d=\"M0,-22 L0,18 M-16,-10 Q-8,-2 -14,8 M16,-10 Q8,-2 14,8\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><circle cx=\"118\" cy=\"108\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"146\" cy=\"108\" r=\"3.5\" fill=\"#1e293b\"/><path d=\"M120,122 Q132,132 144,122\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.8\"/><polygon points=\"282,42 352,172 212,172\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><circle cx=\"282\" cy=\"132\" r=\"24\" fill=\"#dc2626\"/><text x=\"282\" y=\"141\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bộ não tươi cười cạnh tấm biển cảnh báo cam ghi dấu hỏi nhóm chất gây hại cần tránh.",
+    "en": "A smiling brain next to an orange warning sign with a question mark about harmful substances."
+   }
+  }
+ },
+ "optionPics": {
+  "p-group": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"26\" width=\"12\" height=\"18\" rx=\"3\" fill=\"#78350f\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><path d=\"M52,44 L44,58 L44,110 Q44,114 48,114 L68,114 Q72,114 72,110 L72,58 L64,44 Z\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"48\" y=\"68\" width=\"20\" height=\"22\" rx=\"2\" fill=\"#fef3c7\"/><rect x=\"92\" y=\"88\" width=\"66\" height=\"14\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"92\" y=\"88\" width=\"18\" height=\"14\" fill=\"#f59e0b\"/><path d=\"M162,84 Q172,66 156,52\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"70\" r=\"50\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"5\"/><line x1=\"64\" y1=\"34\" x2=\"136\" y2=\"106\" stroke=\"#dc2626\" stroke-width=\"5\"/></svg>",
+    "alt": {
+     "vi": "Chai rượu bia, điếu thuốc có khói và dấu cấm đỏ.",
+     "en": "Alcohol bottle, smoking cigarette, and a red prohibition sign."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M18,52 L24,110 L54,110 L60,52 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M20,66 L24,109 L54,109 L58,66 Z\" fill=\"#93c5fd\"/><polygon points=\"72,50 96,30 120,50\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"72\" y=\"50\" width=\"48\" height=\"60\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"96\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">SỮA</text><path d=\"M156,110 L156,64 M156,96 L142,80 M156,92 L170,76\" stroke=\"#15803d\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"144\" cy=\"68\" rx=\"12\" ry=\"18\" transform=\"rotate(-24 144 68)\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.8\"/><ellipse cx=\"168\" cy=\"68\" rx=\"12\" ry=\"18\" transform=\"rotate(24 168 68)\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.8\"/><ellipse cx=\"156\" cy=\"54\" rx=\"11\" ry=\"16\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.8\"/></svg>",
+    "alt": {
+     "vi": "Cốc nước lọc, hộp sữa tươi và bó rau xanh.",
+     "en": "A glass of clean water, a milk carton, and fresh green vegetables."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M22,74 L98,74 L88,110 L32,110 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M28,74 Q60,38 92,74 Z\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"2\"/><ellipse cx=\"146\" cy=\"106\" rx=\"36\" ry=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"84\" r=\"15\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><path d=\"M134,69 Q138,60 144,62\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.2\"/><circle cx=\"158\" cy=\"88\" r=\"13\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></svg>",
+    "alt": {
+     "vi": "Bát cơm nóng và đĩa trái cây tươi.",
+     "en": "A warm bowl of rice and a plate of fresh fruit."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "substances": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"66\" width=\"44\" height=\"72\" rx=\"8\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><rect x=\"59\" y=\"38\" width=\"18\" height=\"28\" rx=\"3\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><rect x=\"57\" y=\"32\" width=\"22\" height=\"8\" rx=\"2\" fill=\"#dc2626\"/><text x=\"68\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Rượu bia</text><rect x=\"156\" y=\"106\" width=\"84\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"156\" y=\"106\" width=\"24\" height=\"16\" rx=\"2\" fill=\"#f59e0b\"/><path d=\"M230,100 Q224,88 230,76 Q236,64 230,54\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M242,100 Q236,88 242,76 Q248,64 242,54\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"198\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thuốc lá</text><rect x=\"304\" y=\"58\" width=\"52\" height=\"80\" rx=\"8\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><polygon points=\"334,70 320,100 332,100 324,126 344,92 332,92\" fill=\"#ea580c\"/><text x=\"330\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nước</text><text x=\"330\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">tăng lực</text></svg>",
+   "alt": {
+    "vi": "Ba chất có hại cho thần kinh: chai rượu bia, điếu thuốc lá đang bốc khói và lon nước tăng lực.",
+    "en": "Three substances harmful to the nervous system: alcohol bottle, smoking cigarette, and energy drink can."
+   }
+  },
+  "drinks": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"68\" width=\"56\" height=\"78\" rx=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"74,68 102,42 130,68\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"102\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">SỮA</text><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Nên uống</text><text class=\"en\" x=\"102\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Healthy drink</text></g><rect x=\"268\" y=\"64\" width=\"56\" height=\"82\" rx=\"8\" fill=\"#fef08a\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"300,76 286,106 298,106 290,132 310,98 298,98\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Tránh dùng</text><text class=\"en\" x=\"296\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Avoid</text></g></svg>",
+   "alt": {
+    "vi": "Tách cà phê và lon nước tăng lực có dấu X đỏ ghi Trẻ em không nên uống.",
+    "en": "Coffee cup and energy drink can with red X labeled Kids should avoid."
+   }
+  },
+  "activities": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"98\" cy=\"82\" r=\"42\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M117,50L119,46M130,64L134,62M135,82L139,82M130,101L134,103M117,114L119,118M98,119L98,123M80,114L78,118M66,101L62,103M61,82L57,82M66,64L62,62M79,50L77,46M98,45L98,41\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"98\" y1=\"82\" x2=\"89\" y2=\"66\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"82\" x2=\"98\" y2=\"53\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"98\" cy=\"82\" r=\"4.5\" fill=\"#1e293b\"/><rect x=\"174\" y=\"48\" width=\"82\" height=\"58\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"306\" cy=\"84\" r=\"22\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"298.96\" cy=\"82\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"313.04\" cy=\"82\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M301,89 Q306,94 311,89\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M286.2,120 Q306,104 325.8,120 Z\" fill=\"#7c3aed\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tránh thức khuya, chơi quá lâu</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Avoid late nights &amp; screens</text></g></svg>",
+   "alt": {
+    "vi": "Đồng hồ 23 giờ và bạn nhỏ mệt mỏi bên màn hình ghi Tránh thức khuya, chơi quá lâu.",
+    "en": "Clock at 23:00 and tired child at a screen labeled Avoid staying up late."
+   }
+  },
+  "passive-smoke": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,98 Q68,66 96,86 Q124,104 146,72\" fill=\"none\" stroke=\"#475569\" stroke-width=\"10\" opacity=\"0.55\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"96\" x2=\"216\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"224,96 216,99.6 216,92.4\" fill=\"#16a34a\"/><circle cx=\"262\" cy=\"92\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"255.6\" cy=\"90\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"268.4\" cy=\"90\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M257,97 Q262,102 267,97\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M244,126 Q262,110 280,126 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><g transform=\"translate(334,94) scale(1)\"><rect x=\"-6\" y=\"4\" width=\"12\" height=\"30\" rx=\"3\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-12\" r=\"22\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tránh xa khói thuốc</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Stay away from smoke</text></g></svg>",
+   "alt": {
+    "vi": "Làn khói thuốc bay tới và bạn nhỏ bước ra chỗ cây xanh thoáng khí ghi Tránh xa khói thuốc.",
+    "en": "Cigarette smoke drifting as a child walks away toward green trees labeled Stay away from smoke."
+   }
+  },
+  "say-no": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"96\" cy=\"96\" r=\"15\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"91\" cy=\"94\" r=\"2\" fill=\"#1e293b\"/><circle cx=\"101\" cy=\"94\" r=\"2\" fill=\"#1e293b\"/><path d=\"M92,101 Q96,104 100,101\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"82\" y=\"112\" width=\"28\" height=\"34\" rx=\"8\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"90\" y1=\"146\" x2=\"90\" y2=\"160\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><line x1=\"102\" y1=\"146\" x2=\"102\" y2=\"160\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><rect x=\"142\" y=\"42\" width=\"112\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"198\" y=\"70\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Không!</text><text class=\"en\" x=\"198\" y=\"92\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">No!</text></g><line x1=\"262\" y1=\"98\" x2=\"294\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"302,98 292,93 292,103\" fill=\"#64748b\"/><circle cx=\"336\" cy=\"54\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"329\" cy=\"52\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"343\" cy=\"52\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M331,60 Q336,64 341,60\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"314\" y=\"76\" width=\"44\" height=\"54\" rx=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"326\" y1=\"130\" x2=\"326\" y2=\"160\" stroke=\"#1e293b\" stroke-width=\"4.5\"/><line x1=\"346\" y1=\"130\" x2=\"346\" y2=\"160\" stroke=\"#1e293b\" stroke-width=\"4.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nói Không và báo người lớn</text><text class=\"en\" x=\"200\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Say No and tell adults</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ giơ tay dứt khoát nói Không và bước về phía bố mẹ bên cạnh.",
+    "en": "A child firmly raising a hand saying No and walking toward parents."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-safe-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi món đồ uống hoặc thói quen vào đúng nhóm: an toàn hay có hại cho thần kinh.",
+     "en": "Sort each drink or habit into safe or harmful for your nervous system."
+    },
+    "explain": {
+     "vi": "Chọn nước lọc, sữa tươi, ngủ sớm; tránh xa thuốc lá, rượu bia, cà phê và nước tăng lực.",
+     "en": "Choose water, milk, and early sleep; stay away from smoke, alcohol, coffee, and energy drinks."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "An toàn",
+       "en": "Safe"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Có hại",
+       "en": "Harmful"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Nước lọc, sữa tươi",
+       "en": "Water and milk"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,48 L42,110 L78,110 L84,48 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M38,64 L42,109 L78,109 L82,64 Z\" fill=\"#93c5fd\"/><polygon points=\"106,46 132,24 158,46\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"106\" y=\"46\" width=\"52\" height=\"64\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"132\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">SỮA</text></svg>",
+      "alt": {
+       "vi": "Cốc nước lọc trong và hộp sữa tươi.",
+       "en": "Clean glass of water and fresh milk carton."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Nước lọc và sữa tươi cung cấp nước và dinh dưỡng tốt cho não bộ.",
+       "en": "Plain water and milk give healthy hydration and nutrients for your brain."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hít khói thuốc lá",
+       "en": "Cigarette smoke"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"76\" width=\"124\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><rect x=\"34\" y=\"76\" width=\"32\" height=\"18\" fill=\"#f59e0b\"/><path d=\"M162,74 Q174,48 156,30\" fill=\"none\" stroke=\"#475569\" stroke-width=\"6\" opacity=\"0.6\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Điếu thuốc lá bốc khói xám khó chịu.",
+       "en": "A lit cigarette giving off gray smoke."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Khói thuốc lá chứa chất độc gây hại cho phổi và cơ quan thần kinh.",
+       "en": "Cigarette smoke contains harmful toxins for your lungs and nervous system."
+      }
+     },
+     {
+      "text": {
+       "vi": "Uống nước tăng lực",
+       "en": "Energy drinks"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"70\" y=\"24\" width=\"60\" height=\"92\" rx=\"10\" fill=\"#f97316\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"104,42 88,72 100,72 94,100 114,66 102,66\" fill=\"#fde047\"/></svg>",
+      "alt": {
+       "vi": "Lon nước tăng lực có tia sét cảnh báo.",
+       "en": "An energy drink can with a lightning bolt warning."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Nước tăng lực và cà phê chứa chất kích thích không hợp với trẻ em.",
+       "en": "Energy drinks and coffee contain stimulants not suited for children."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đọc sách, ngủ sớm",
+       "en": "Read, sleep early"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"38\" height=\"48\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"58\" y=\"34\" width=\"38\" height=\"48\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M27,46H51 M27,56H51 M27,66H51 M65,46H89 M65,56H89 M65,66H89\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"106\" y=\"76\" width=\"76\" height=\"28\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"112\" y=\"64\" width=\"24\" height=\"14\" rx=\"5\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"106\" y=\"54\" width=\"8\" height=\"60\" rx=\"2\" fill=\"#78350f\"/><rect x=\"176\" y=\"84\" width=\"6\" height=\"30\" rx=\"2\" fill=\"#78350f\"/></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ đọc truyện rồi ngủ lúc 9 giờ tối.",
+       "en": "A child reading a storybook and going to bed at 9 PM."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Đọc sách nhẹ nhàng và ngủ sớm giúp bộ não nghỉ ngơi rất tốt.",
+       "en": "Light reading and early sleep help your brain rest and recover."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-sayno-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Nếu người lạ mời đồ uống lạ ngoài cổng trường, xếp ba bước xử lí an toàn theo đúng thứ tự.",
+     "en": "If a stranger offers an unknown drink outside school, order the three safety steps."
+    },
+    "explain": {
+     "vi": "Ba bước vàng khi gặp chất lạ: nói không, đi xa ngay, và báo cho người lớn tin cậy.",
+     "en": "Three golden steps: say no, walk away, and tell a trusted adult right away."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Nói \"Không\" dứt khoát",
+       "en": "Say \"No\" firmly"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"34\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"40\" y=\"47\" width=\"28\" height=\"48\" rx=\"6\" fill=\"#94a3b8\"/><circle cx=\"136\" cy=\"54\" r=\"9\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"126\" y=\"65\" width=\"20\" height=\"30\" rx=\"5\" fill=\"#60a5fa\"/><line x1=\"126\" y1=\"72\" x2=\"104\" y2=\"66\" stroke=\"#fde68a\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nói \"Không\"</text></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ giơ tay từ chối dứt khoát.",
+       "en": "A child raising a hand to say no firmly."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đi ra chỗ đông",
+       "en": "Walk away quickly"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"42\" cy=\"34\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"28\" y=\"47\" width=\"28\" height=\"48\" rx=\"6\" fill=\"#94a3b8\"/><circle cx=\"104\" cy=\"54\" r=\"9\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"94\" y=\"65\" width=\"20\" height=\"30\" rx=\"5\" fill=\"#60a5fa\"/><line x1=\"118\" y1=\"74\" x2=\"138\" y2=\"74\" stroke=\"#1e293b\" stroke-width=\"3\"/><polygon points=\"145,74 136,69 136,79\" fill=\"#1e293b\"/><rect x=\"148\" y=\"34\" width=\"38\" height=\"12\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"154\" y1=\"46\" x2=\"154\" y2=\"96\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"180\" y1=\"46\" x2=\"180\" y2=\"96\" stroke=\"#475569\" stroke-width=\"3\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đi về cổng trường</text></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ bước nhanh rời khỏi người lạ về phía cổng trường.",
+       "en": "A child walking quickly away toward the school gate."
+      }
+     },
+     {
+      "text": {
+       "vi": "Báo ngay người lớn",
+       "en": "Tell parents, teachers"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"64\" cy=\"54\" r=\"9\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"54\" y=\"65\" width=\"20\" height=\"30\" rx=\"5\" fill=\"#60a5fa\"/><circle cx=\"130\" cy=\"34\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"116\" y=\"47\" width=\"28\" height=\"48\" rx=\"6\" fill=\"#94a3b8\"/><ellipse cx=\"96\" cy=\"36\" rx=\"18\" ry=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"96\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">!</text><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Báo người lớn</text></svg>",
+      "alt": {
+       "vi": "Bạn nhỏ kể lại chuyện với bố mẹ và cô giáo.",
+       "en": "A child telling parents and teacher what happened."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bước đầu tiên con cần nói \"Không\" thật rõ ràng và không nhận đồ.",
+     "en": "First, say \"No\" clearly and do not take the drink."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Ngồi ở quán ăn, bàn bên cạnh có người hút thuốc lá bay khói sang. Con nên làm gì để bảo vệ sức khoẻ?",
+   "en": "At a restaurant, someone at the next table smokes and smoke drifts over. What should you do to stay safe?"
+  },
+  "points": [
+   {
+    "vi": "Không hít khói thuốc vì khói hại thần kinh và phổi.",
+    "en": "Do not breathe the smoke; it harms your lungs and nerves."
+   },
+   {
+    "vi": "Nói bố mẹ xin đổi sang bàn thoáng khí hoặc xa chỗ có khói.",
+    "en": "Ask parents to move to a fresh-air table away from smoke."
+   }
+  ],
+  "model": {
+   "vi": "Con sẽ nói bố mẹ đổi sang bàn khác xa chỗ có khói thuốc. Khói thuốc của người khác cũng hại thần kinh và phổi.",
+   "en": "I will ask my parents to move to a table away from the smoke. Breathing someone else's cigarette smoke still harms my brain and lungs."
+  },
+  "explain": {
+   "vi": "Khói thuốc lá hít thụ động vẫn mang chất độc vào cơ thể nên cần tránh ra nơi thoáng khí.",
+   "en": "Secondhand smoke still brings toxins into your body, so always move to fresh air."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,110 Q66,80 112,102 Q146,118 176,90\" fill=\"none\" stroke=\"#475569\" stroke-width=\"10\" opacity=\"0.55\" stroke-linecap=\"round\"/><rect x=\"180\" y=\"156\" width=\"184\" height=\"18\" rx=\"6\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><circle cx=\"222\" cy=\"100\" r=\"14\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"217\" cy=\"98\" r=\"2\" fill=\"#1e293b\"/><circle cx=\"227\" cy=\"98\" r=\"2\" fill=\"#1e293b\"/><rect x=\"209\" y=\"116\" width=\"26\" height=\"40\" rx=\"8\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"294\" cy=\"64\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"287\" cy=\"62\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"301\" cy=\"62\" r=\"2.2\" fill=\"#1e293b\"/><rect x=\"272\" y=\"86\" width=\"44\" height=\"70\" rx=\"10\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"354\" cy=\"48\" r=\"22\" fill=\"#ea580c\"/><text x=\"354\" y=\"57\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Bàn ăn gia đình có làn khói thuốc từ bàn bên bay sang.",
+    "en": "Family dining table with cigarette smoke drifting from nearby table, child looking at parents with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

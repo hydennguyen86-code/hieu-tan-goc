@@ -556,3 +556,129 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-numbers-100000", {
+ "figures": {
+  "p-read": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"10\" width=\"84\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"50\" y=\"33\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><text x=\"50\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">nghìn</text><rect x=\"8\" y=\"66\" width=\"84\" height=\"50\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"50\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">1</text><rect x=\"92\" y=\"10\" width=\"78\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"131\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nghìn</text><rect x=\"92\" y=\"66\" width=\"78\" height=\"50\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"131\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">5</text><rect x=\"170\" y=\"10\" width=\"74\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"207\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trăm</text><rect x=\"170\" y=\"66\" width=\"74\" height=\"50\" fill=\"#ffedd5\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"207\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">0</text><rect x=\"244\" y=\"10\" width=\"74\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"281\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><rect x=\"244\" y=\"66\" width=\"74\" height=\"50\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"281\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">2</text><rect x=\"318\" y=\"10\" width=\"74\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"355\" y=\"33\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đơn</text><text x=\"355\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">vị</text><rect x=\"318\" y=\"66\" width=\"74\" height=\"50\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"355\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">4</text><rect x=\"64\" y=\"136\" width=\"272\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đọc số này thế nào?</text><text class=\"en\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">How do you read this?</text></g></svg>",
+   "alt": {
+    "vi": "Bảng 5 hàng của số 15 024",
+    "en": "5-place table for 15 024"
+   }
+  },
+  "p-write": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"6\" width=\"84\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"50\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><text x=\"50\" y=\"50\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">nghìn</text><rect x=\"8\" y=\"56\" width=\"84\" height=\"38\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"50\" y=\"84\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"92\" y=\"6\" width=\"78\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"131\" y=\"39\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nghìn</text><rect x=\"92\" y=\"56\" width=\"78\" height=\"38\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"131\" y=\"84\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"170\" y=\"6\" width=\"74\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"207\" y=\"39\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trăm</text><rect x=\"170\" y=\"56\" width=\"74\" height=\"38\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"207\" y=\"84\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"244\" y=\"6\" width=\"74\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"281\" y=\"39\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><rect x=\"244\" y=\"56\" width=\"74\" height=\"38\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"281\" y=\"84\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"318\" y=\"6\" width=\"74\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"355\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đơn</text><text x=\"355\" y=\"50\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">vị</text><rect x=\"318\" y=\"56\" width=\"74\" height=\"38\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"355\" y=\"84\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">?</text><rect x=\"12\" y=\"100\" width=\"224\" height=\"32\" rx=\"8\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"124\" y=\"124\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Lan viết: 7 008</text><rect x=\"12\" y=\"138\" width=\"328\" height=\"74\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"176\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bảy mươi nghìn</text><text x=\"176\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">không trăm linh tám</text><circle cx=\"372\" cy=\"175\" r=\"18\" fill=\"#ea580c\"/><text x=\"372\" y=\"184\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng 5 hàng và bài Lan viết 7 008 cho 70 008",
+    "en": "5-place table with Lan writing 7 008 for 70 008"
+   }
+  },
+  "p-value": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"54\" y=\"34\" width=\"292\" height=\"74\" rx=\"14\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><rect x=\"148\" y=\"42\" width=\"40\" height=\"58\" rx=\"8\" fill=\"#ffedd5\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">4 6 1 3 5</text><line x1=\"168\" y1=\"108\" x2=\"168\" y2=\"138\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"168,146 164.4,138 171.6,138\" fill=\"#ea580c\"/><text x=\"224\" y=\"186\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">Giá trị = ?</text></svg>",
+   "alt": {
+    "vi": "Số 46 135 tô cam chữ số 6 hỏi giá trị",
+    "en": "Number 46 135 highlighting 6 asking its value"
+   }
+  },
+  "p-expand": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"22\" y=\"34\" width=\"124\" height=\"56\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"84\" y=\"70\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">80 000</text><rect x=\"160\" y=\"34\" width=\"96\" height=\"56\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"208\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">400</text><rect x=\"270\" y=\"34\" width=\"96\" height=\"56\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"318\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">9</text><line x1=\"200\" y1=\"98\" x2=\"200\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"3\"/><polygon points=\"200,134 196.4,126 203.6,126\" fill=\"#1e293b\"/><rect x=\"106\" y=\"140\" width=\"188\" height=\"54\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Ba thẻ 80 000, 400, 9 gộp thành số 5 chữ số",
+    "en": "Three cards 80 000, 400, 9 combining into 5-digit number"
+   }
+  },
+  "p-compare": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"24\" width=\"160\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"102\" y=\"62\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">59 870</text><rect x=\"218\" y=\"24\" width=\"160\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"298\" y=\"62\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">59 807</text><rect x=\"18\" y=\"106\" width=\"308\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"172\" y=\"144\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7 &lt; 8 nên 59 870 &lt; 59 807?</text><text class=\"en\" x=\"172\" y=\"176\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">7 &lt; 8 so 59 870 &lt; 59 807?</text></g><circle cx=\"360\" cy=\"151\" r=\"22\" fill=\"#ea580c\"/><text x=\"360\" y=\"160\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "So sánh 59 870 và 59 807 với câu nói sai của Minh",
+    "en": "Comparing 59 870 and 59 807 with Minh wrong claim"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"40\" y1=\"128\" x2=\"360\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"114\" x2=\"54\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"116\" x2=\"200\" y2=\"140\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"346\" y1=\"114\" x2=\"346\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"54\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">46 000</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">46 500</text><text x=\"346\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">47 000</text><circle cx=\"171\" cy=\"128\" r=\"9\" fill=\"#dc2626\"/><text x=\"171\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">46 400</text><circle cx=\"258\" cy=\"128\" r=\"8\" fill=\"#16a34a\"/><text x=\"282\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">46 700 → 47 000</text></svg>",
+   "alt": {
+    "vi": "Tia số 46 000 đến 47 000 với 46 700 và 46 400",
+    "en": "Number line 46 000 to 47 000 showing 46 700 and 46 400"
+   }
+  }
+ },
+ "prompts": {
+  "p-write": "Lan viết bảy mươi nghìn không trăm linh tám là 7 008. Lan sai ở đâu?"
+ },
+ "optionPics": {
+  "p-expand": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">80 409</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 80 409",
+     "en": "Card 80 409"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">8 409</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 8 409",
+     "en": "Card 8 409"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">84 009</text></svg>",
+    "alt": {
+     "vi": "Thẻ số 84 009",
+     "en": "Card 84 009"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "zero-holds": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"10\" width=\"84\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"50\" y=\"33\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><text x=\"50\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">nghìn</text><rect x=\"8\" y=\"66\" width=\"84\" height=\"50\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"50\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">7</text><rect x=\"92\" y=\"10\" width=\"78\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"131\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nghìn</text><rect x=\"92\" y=\"66\" width=\"78\" height=\"50\" fill=\"#ffedd5\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"131\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">0</text><rect x=\"170\" y=\"10\" width=\"74\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"207\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trăm</text><rect x=\"170\" y=\"66\" width=\"74\" height=\"50\" fill=\"#ffedd5\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"207\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">0</text><rect x=\"244\" y=\"10\" width=\"74\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"281\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chục</text><rect x=\"244\" y=\"66\" width=\"74\" height=\"50\" fill=\"#ffedd5\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"281\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">0</text><rect x=\"318\" y=\"10\" width=\"74\" height=\"56\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"355\" y=\"33\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đơn</text><text x=\"355\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">vị</text><rect x=\"318\" y=\"66\" width=\"74\" height=\"50\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"355\" y=\"101\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">8</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Bỏ 0 sẽ mất hàng</text><text class=\"en\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Dropping zeros loses place value</text></g></svg>",
+   "alt": {
+    "vi": "Bảng 5 hàng số 70 008 với ba chữ số 0 giữ chỗ",
+    "en": "5-place table for 70 008 with three zeros holding places"
+   }
+  },
+  "round-10000": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><line x1=\"40\" y1=\"128\" x2=\"360\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"114\" x2=\"54\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"116\" x2=\"200\" y2=\"140\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"346\" y1=\"114\" x2=\"346\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"54\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60 000</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">65 000</text><text x=\"346\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">70 000</text><circle cx=\"206\" cy=\"128\" r=\"9\" fill=\"#dc2626\"/><text x=\"206\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">65 200</text><line x1=\"216\" y1=\"98\" x2=\"328\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"336,98 328,101.6 328,94.4\" fill=\"#16a34a\"/></svg>",
+   "alt": {
+    "vi": "Tia số 60 000 đến 70 000 làm tròn 65 200 lên 70 000",
+    "en": "Number line rounding 65 200 up to 70 000"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Trận 1 có 38 460 khán giả, trận 2 có 38 604 khán giả. Trận nào đông hơn? Nêu cách so sánh từng hàng.",
+   "en": "Match 1 has 38 460 fans and Match 2 has 38 604 fans. Which match has more fans? Explain how you compare place by place."
+  },
+  "points": [
+   {
+    "vi": "So sánh từ trái: hàng chục nghìn (3) và nghìn (8) bằng nhau.",
+    "en": "Compare left to right: ten-thousands (3) and thousands (8) match."
+   },
+   {
+    "vi": "Hàng trăm có 6 > 4 nên 38 604 > 38 460, trận 2 đông hơn.",
+    "en": "At hundreds, 6 > 4 so 38 604 > 38 460, Match 2 has more fans."
+   }
+  ],
+  "model": {
+   "vi": "Hai số đều có 5 chữ số, cùng 38 nghìn. Đến hàng trăm, 6 lớn hơn 4 nên 38 604 > 38 460. Vậy trận 2 đông hơn.",
+   "en": "Both numbers have 5 digits and 38 thousand. At the hundreds place, 6 > 4, so 38 604 > 38 460. Match 2 has more fans."
+  },
+  "explain": {
+   "vi": "So sánh số nhiều chữ số phải đi từ hàng lớn nhất (bên trái) sang phải đến hàng đầu tiên khác nhau.",
+   "en": "Always compare multi-digit numbers from the largest place on the left until the first differing digit."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"148\" height=\"134\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"94\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trận 1</text><text x=\"94\" y=\"140\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">38 604</text><circle cx=\"200\" cy=\"109\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><rect x=\"232\" y=\"42\" width=\"148\" height=\"134\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"306\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trận 2</text><text x=\"306\" y=\"140\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">38 460</text></svg>",
+   "alt": {
+    "vi": "Hai bảng tỉ số Trận 1: 38 460 và Trận 2: 38 604",
+    "en": "Two stadium boards: Match 1 38 460 and Match 2 38 604"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

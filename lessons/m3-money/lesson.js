@@ -435,3 +435,136 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-money", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><text x=\"96\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Nam</text><rect x=\"34\" y=\"52\" width=\"124\" height=\"38\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"96\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2 000 đ</text><rect x=\"34\" y=\"98\" width=\"124\" height=\"38\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"96\" y=\"124\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2 000 đ</text><rect x=\"34\" y=\"144\" width=\"124\" height=\"38\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"96\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2 000 đ</text><circle cx=\"200\" cy=\"114\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"122\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text><text x=\"304\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">Mai</text><rect x=\"236\" y=\"86\" width=\"134\" height=\"54\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"303\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 000 đ</text></svg>",
+   "alt": {
+    "vi": "Nam có 3 tờ 2 000 đ, Mai có 1 tờ 10 000 đ",
+    "en": "Nam has three 2 000 bills, Mai has one 10 000 bill"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"30\" y=\"32\" width=\"130\" height=\"68\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"95\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">15 000 đ</text><rect x=\"30\" y=\"126\" width=\"116\" height=\"48\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"88\" y=\"157\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">20 000 đ</text><line x1=\"154\" y1=\"150\" x2=\"204\" y2=\"150\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"212,150 204,153.6 204,146.4\" fill=\"#16a34a\"/><rect x=\"220\" y=\"126\" width=\"124\" height=\"48\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"282\" y=\"157\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">50 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Thối: ?</text><text class=\"en\" x=\"290\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Change: ?</text></g></svg>",
+   "alt": {
+    "vi": "Truyện 15 000 đ, đổi tiền trả từ 20 000 đ sang 50 000 đ",
+    "en": "Comic 15 000, changing payment from 20 000 to 50 000"
+   }
+  },
+  "p-enough": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"34\" y=\"46\" width=\"132\" height=\"128\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">27 000 đ</text><rect x=\"208\" y=\"36\" width=\"162\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"289\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">Đủ</text><text class=\"en\" x=\"289\" y=\"85\" text-anchor=\"middle\" font-size=\"18\" fill=\"#16a34a\">Enough</text></g><rect x=\"208\" y=\"122\" width=\"162\" height=\"62\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"289\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Chưa đủ</text><text class=\"en\" x=\"289\" y=\"171\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Not enough</text></g></svg>",
+   "alt": {
+    "vi": "Cuốn vở 27 000 đ cạnh khay Đủ và Chưa đủ",
+    "en": "Notebook 27 000 beside Enough and Not enough trays"
+   }
+  },
+  "p-fewest": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"46\" y=\"42\" width=\"136\" height=\"136\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"114\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">65 000 đ</text><line x1=\"194\" y1=\"110\" x2=\"232\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"240,110 232,113.6 232,106.4\" fill=\"#ea580c\"/><rect x=\"250\" y=\"60\" width=\"122\" height=\"100\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">? tờ ít nhất</text><text class=\"en\" x=\"311\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">? fewest</text></g></svg>",
+   "alt": {
+    "vi": "Ba lô 65 000 đ hỏi số tờ tiền ít nhất",
+    "en": "Backpack 65 000 asking fewest bills"
+   }
+  },
+  "a-change": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"24\" y=\"46\" width=\"130\" height=\"84\" rx=\"12\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"89\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#d97706\">27 000 đ</text><rect x=\"184\" y=\"58\" width=\"136\" height=\"60\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"252\" y=\"95\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">50 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Thối: ? đ</text><text class=\"en\" x=\"200\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Change: ?</text></g><circle cx=\"354\" cy=\"88\" r=\"22\" fill=\"#ea580c\"/><text x=\"354\" y=\"96\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Hàng 27 000 đ, đưa 50 000 đ hỏi tiền thối",
+    "en": "Items 27 000, paid 50 000 asking change"
+   }
+  },
+  "a-compare": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"34\" y=\"56\" width=\"150\" height=\"106\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"109\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">40 000 đ</text><rect x=\"224\" y=\"44\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"294\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">2 × 20 000</text><rect x=\"224\" y=\"120\" width=\"140\" height=\"54\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"294\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">8 × 5 000</text></svg>",
+   "alt": {
+    "vi": "Hộp bút 40 000 đ và dấu hỏi so sánh hai cách trả",
+    "en": "Pencil box 40 000 comparing two ways to pay"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nhìn tiền của Nam và Mai. Nam nói mình nhiều tiền hơn vì có 3 tờ. Nam sai ở đâu?"
+ },
+ "optionPics": {
+  "a-compare": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"20\" y=\"28\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 × 20 000 đ</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nhiều tiền hơn</text></svg>",
+    "alt": {
+     "vi": "2 tờ 20 000 bằng 8 tờ 5 000",
+     "en": "Two 20 000 equal eight 5 000"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"20\" y=\"28\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 × 5 000 đ</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nhiều tiền hơn</text></svg>",
+    "alt": {
+     "vi": "8 tờ 5 000 lớn hơn 2 tờ 20 000",
+     "en": "Eight 5 000 greater than two 20 000"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"20\" y=\"28\" width=\"160\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bằng nhau</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cùng số tiền</text></svg>",
+    "alt": {
+     "vi": "2 tờ 20 000 lớn hơn 8 tờ 5 000",
+     "en": "Two 20 000 greater than eight 5 000"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "ten-thousand": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"48\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"88\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"124\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"164\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"240\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"276\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"316\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"352\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"12\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"48\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"88\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"164\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"200\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"240\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"276\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"316\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"352\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 tờ 1 000 đ = 10 000 đ</text><text class=\"en\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">10 × 1,000 VND = 10,000 VND</text></g></svg>",
+   "alt": {
+    "vi": "1 tờ 10 000 đ bằng 10 tờ 1 000 đ",
+    "en": "One 10 000 bill equals ten 1 000 bills"
+   }
+  },
+  "change-rule": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"48\" width=\"110\" height=\"114\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"65\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tiền đưa</text><text class=\"en\" x=\"65\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e40af\">Paid</text></g><text x=\"131\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">−</text><rect x=\"142\" y=\"48\" width=\"106\" height=\"114\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"195\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Giá hàng</text><text class=\"en\" x=\"195\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#92400e\">Price</text></g><text x=\"259\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"270\" y=\"48\" width=\"120\" height=\"114\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Tiền thừa</text><text class=\"en\" x=\"330\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#166534\">Change</text></g></svg>",
+   "alt": {
+    "vi": "Thanh ngang: Tiền đưa = Giá hàng + Tiền thối",
+    "en": "Bar showing Paid = Price + Change"
+   }
+  },
+  "mul-link": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"34\" y=\"28\" width=\"100\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"84\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><rect x=\"34\" y=\"84\" width=\"100\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"84\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><rect x=\"150\" y=\"28\" width=\"100\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"200\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><rect x=\"150\" y=\"84\" width=\"100\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><rect x=\"266\" y=\"28\" width=\"100\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"316\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><rect x=\"266\" y=\"84\" width=\"100\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"316\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><text x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">6 × 5 000 = 30 000 đ</text></svg>",
+   "alt": {
+    "vi": "6 tờ 5 000 đ bằng 30 000 đ",
+    "en": "Six 5 000 bills equal 30 000"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "An mua 3 quyển vở giá 5 000 đồng mỗi quyển, đưa tờ 20 000 đồng. An được thối mấy đồng? Nêu hai bước tính.",
+   "en": "An buys 3 notebooks at 5 000 dong each and pays with a 20 000 dong bill. How much change does An get? What are the steps?"
+  },
+  "points": [
+   {
+    "vi": "Bước 1 tính tiền vở: 5 000 × 3 = 15 000 đồng.",
+    "en": "Step 1 find notebook cost: 5 000 x 3 = 15 000 dong."
+   },
+   {
+    "vi": "Bước 2 tính tiền thối: 20 000 − 15 000 = 5 000 đồng.",
+    "en": "Step 2 find change: 20 000 - 15 000 = 5 000 dong."
+   }
+  ],
+  "model": {
+   "vi": "Bước 1 tính tiền vở: 5 000 × 3 = 15 000 đồng. Bước 2 tính tiền thối: 20 000 − 15 000 = 5 000 đồng.",
+   "en": "Step 1 multiply for 3 notebooks: 5 000 x 3 = 15 000 dong. Step 2 subtract cost from paid bill: 20 000 - 15 000 = 5 000 dong."
+  },
+  "explain": {
+   "vi": "Phép nhân giúp tính nhanh tổng tiền nhiều món giống nhau trước khi trừ để tìm tiền thối.",
+   "en": "Multiplication quickly finds the cost of equal items before subtracting to get the change."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"24\" y=\"40\" width=\"64\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"56\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"98\" y=\"40\" width=\"64\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"130\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"172\" y=\"40\" width=\"64\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"204\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"258\" y=\"52\" width=\"118\" height=\"50\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"317\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">20 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Thối: ? đ</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Change: ?</text></g></svg>",
+   "alt": {
+    "vi": "3 quyển vở 5 000 đ và tờ 20 000 đ hỏi tiền thối",
+    "en": "3 notebooks at 5 000 and a 20 000 bill asking change"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

@@ -37,7 +37,7 @@ test('lesson validates and has expected structure', () => {
   assert.equal(chains[0].items.length, 4);
   assert.equal(checks.length, 1);
   assert.equal(practice.length, 5);
-  assert.equal(apply.length, 2);
+  assert.equal(apply.length, 4, '2 authored + classify + order games + own-words');
   assert.equal(steps.summary.keyPoints.length, 3);
   assert.equal(steps.review.cards.length, 5);
 });

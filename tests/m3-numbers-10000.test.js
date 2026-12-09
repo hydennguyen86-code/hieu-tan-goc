@@ -645,7 +645,7 @@ test('a-school: 1 847 to hundreds is 1 800; common errors are the other rounding
 
 test('every question: ids unique, exactly one correct answer, distractors never equal the right number', () => {
   const all = [...steps.practice.questions, ...steps.apply.questions, ...blocks.filter((b) => b.type === 'check').map((b) => b.question)];
-  assert.equal(all.length, 8 + 3 + 3);
+  assert.equal(all.length, 8 + 4 + 3);   // apply: 3 + the own-words question a-own
   assert.equal(new Set(all.map((q) => q.id)).size, all.length, 'ids unique');
   all.forEach((q) => {
     bi(q.prompt, q.id + ' prompt'); bi(q.explain, q.id + ' explain');

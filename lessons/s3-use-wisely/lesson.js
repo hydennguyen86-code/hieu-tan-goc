@@ -316,3 +316,312 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-use-wisely", {
+ "figures": {
+  "p-wild": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"64\" cy=\"76\" r=\"28\" fill=\"#22c55e\"/><rect x=\"58\" y=\"104\" width=\"12\" height=\"54\" fill=\"#78350f\"/><path d=\"M168,66 Q184,48 202,64 Q220,48 236,66\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"202\" cy=\"64\" r=\"6\" fill=\"#3b82f6\"/><path d=\"M256,144 Q288,108 320,144 Z\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"136\" r=\"9\" fill=\"#4ade80\" stroke=\"#14532d\" stroke-width=\"1.5\"/><line x1=\"268\" y1=\"144\" x2=\"268\" y2=\"156\" stroke=\"#14532d\" stroke-width=\"4\"/><line x1=\"308\" y1=\"144\" x2=\"308\" y2=\"156\" stroke=\"#14532d\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bảo vệ động vật hoang dã</text><text class=\"en\" x=\"200\" y=\"212\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Protect wildlife</text></g></svg>",
+   "alt": {
+    "vi": "Khu rừng xanh có chim và rùa sống tự do.",
+    "en": "Green forest with free bird and turtle plus a question mark on how to protect wildlife."
+   }
+  }
+ },
+ "optionPics": {
+  "p-wild": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"14\" width=\"96\" height=\"82\" rx=\"12\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><path d=\"M76,14V96 M100,14V96 M124,14V96\" stroke=\"#64748b\" stroke-width=\"2\"/><ellipse cx=\"98\" cy=\"66\" rx=\"14\" ry=\"10\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><circle cx=\"110\" cy=\"60\" r=\"7\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><polygon points=\"116,60 123,62 116,64\" fill=\"#f59e0b\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nhốt vào lồng</text></svg>",
+    "alt": {
+     "vi": "Chú chim rừng bị nhốt buồn bã trong chiếc lồng sắt nhỏ.",
+     "en": "A forest bird trapped sadly in a small metal cage."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"152\" cy=\"38\" r=\"20\" fill=\"#4ade80\"/><rect x=\"148\" y=\"56\" width=\"8\" height=\"40\" fill=\"#78350f\"/><path d=\"M116,30 Q124,20 132,30 Q140,20 148,30\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"56\" cy=\"52\" r=\"14\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"44\" y=\"68\" width=\"24\" height=\"28\" rx=\"6\" fill=\"#60a5fa\"/><rect x=\"66\" y=\"46\" width=\"18\" height=\"10\" rx=\"3\" fill=\"#334155\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ngắm từ xa</text></svg>",
+    "alt": {
+     "vi": "Bạn nhỏ lắc đầu từ chối mua đồ làm từ thú rừng.",
+     "en": "A child firmly refusing to buy wildlife products."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M94,78 Q122,46 150,78 Z\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"72\" r=\"8\" fill=\"#4ade80\" stroke=\"#14532d\" stroke-width=\"1.8\"/><line x1=\"106\" y1=\"78\" x2=\"106\" y2=\"88\" stroke=\"#14532d\" stroke-width=\"3.5\"/><line x1=\"138\" y1=\"78\" x2=\"138\" y2=\"88\" stroke=\"#14532d\" stroke-width=\"3.5\"/><line x1=\"20\" y1=\"54\" x2=\"88\" y2=\"54\" stroke=\"#78350f\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><ellipse cx=\"128\" cy=\"64\" rx=\"44\" ry=\"30\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\"/><path d=\"M96,46 L160,82 M96,82 L160,46 M128,34 L128,94\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bắt mang về</text></svg>",
+    "alt": {
+     "vi": "Bàn tay đuổi bắt chú rùa nhỏ ở ven bìa rừng.",
+     "en": "A hand chasing and catching a small wild turtle."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "gifts": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(74,84) scale(1)\"><rect x=\"-6\" y=\"4\" width=\"12\" height=\"30\" rx=\"3\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-12\" r=\"22\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/></g><line x1=\"124\" y1=\"84\" x2=\"190\" y2=\"84\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"198,84 190,87.6 190,80.4\" fill=\"#16a34a\"/><rect x=\"212\" y=\"34\" width=\"158\" height=\"102\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"291\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cơm, gỗ, sữa</text><text class=\"en\" x=\"291\" y=\"89\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Food, wood, milk</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thiên nhiên cho ta nhiều lợi ích</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Nature gives us many gifts</text></g></svg>",
+   "alt": {
+    "vi": "Cây xanh và vật nuôi nối mũi tên sang cơm, bàn gỗ, áo bông.",
+    "en": "Trees and farm animals with arrows to food, wood desk, clothes, milk labeled Nature gives many benefits."
+   }
+  },
+  "overuse": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"116\" width=\"360\" height=\"44\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M48,132 L72,146 L94,136 M140,126 L160,148 L184,138 M240,130 L264,146 L296,134 M320,128 L342,148\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"66\" y=\"88\" width=\"34\" height=\"36\" fill=\"#92400e\" stroke=\"#451a03\" stroke-width=\"2\"/><ellipse cx=\"83\" cy=\"88\" rx=\"17\" ry=\"6\" fill=\"#fde68a\" stroke=\"#78350f\" stroke-width=\"1.8\"/><ellipse cx=\"83\" cy=\"88\" rx=\"8\" ry=\"3\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"1.2\"/><rect x=\"176\" y=\"92\" width=\"38\" height=\"34\" fill=\"#92400e\" stroke=\"#451a03\" stroke-width=\"2\"/><ellipse cx=\"195\" cy=\"92\" rx=\"19\" ry=\"6\" fill=\"#fde68a\" stroke=\"#78350f\" stroke-width=\"1.8\"/><ellipse cx=\"195\" cy=\"92\" rx=\"9\" ry=\"3\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"1.2\"/><rect x=\"288\" y=\"86\" width=\"34\" height=\"38\" fill=\"#92400e\" stroke=\"#451a03\" stroke-width=\"2\"/><ellipse cx=\"305\" cy=\"86\" rx=\"17\" ry=\"6\" fill=\"#fde68a\" stroke=\"#78350f\" stroke-width=\"1.8\"/><ellipse cx=\"305\" cy=\"86\" rx=\"8\" ry=\"3\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"1.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Khai thác bừa bãi → Cạn kiệt</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Overuse → Depletion</text></g></svg>",
+   "alt": {
+    "vi": "Cánh rừng bị chặt trơ trụi và đất nứt khô.",
+    "en": "Deforested stumps and cracked dry soil with red X labeled Overuse depletes nature."
+   }
+  },
+  "paper": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"62\" y=\"40\" width=\"86\" height=\"104\" rx=\"8\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><path d=\"M76,66H134M76,86H134M76,106H134M76,126H134\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"164\" y1=\"92\" x2=\"224\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"232,92 224,95.6 224,88.4\" fill=\"#16a34a\"/><g transform=\"translate(294,92) scale(1.2)\"><rect x=\"-6\" y=\"4\" width=\"12\" height=\"30\" rx=\"3\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-12\" r=\"22\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tiết kiệm giấy = Bảo vệ rừng</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Save paper = Save forests</text></g></svg>",
+   "alt": {
+    "vi": "Cuốn vở viết kín cả hai mặt nối mũi tên tới cây xanh tươi cười ghi Tiết kiệm giấy.",
+    "en": "Notebook written cleanly on both sides linked to a green tree labeled Saving paper protects forests."
+   }
+  },
+  "daily": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M56,94 L154,94 L140,136 L70,136 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><ellipse cx=\"105\" cy=\"94\" rx=\"49\" ry=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"112\" y1=\"74\" x2=\"152\" y2=\"90\" stroke=\"#92400e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"116\" y1=\"68\" x2=\"154\" y2=\"84\" stroke=\"#92400e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><rect x=\"228\" y=\"66\" width=\"16\" height=\"44\" rx=\"3\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M244,82 L316,82 Q326,82 326,94 L326,112 L310,112 L310,96 L244,96 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2.2\"/><rect x=\"274\" y=\"62\" width=\"12\" height=\"20\" fill=\"#64748b\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"256\" y=\"54\" width=\"48\" height=\"10\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"59\" r=\"4\" fill=\"#ffffff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Dùng vừa đủ, không lãng phí</text><text class=\"en\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Use wisely, zero waste</text></g></svg>",
+   "alt": {
+    "vi": "Bát cơm ăn sạch không bỏ thừa kèm vòi nước khoá chặt ghi Dùng vừa đủ không lãng phí.",
+    "en": "Clean empty rice bowl and shut water tap labeled Use enough do not waste."
+   }
+  },
+  "trees": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"102\" cy=\"86\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"95.6\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"108.4\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M97,91 Q102,96 107,91\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M84,120 Q102,104 120,120 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><g transform=\"translate(200,106) scale(1.15)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g><circle cx=\"298\" cy=\"86\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"291.6\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"304.4\" cy=\"84\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M293,91 Q298,96 303,91\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M280,120 Q298,104 316,120 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trồng thêm cây xanh</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Plant more green trees</text></g></svg>",
+   "alt": {
+    "vi": "Hai bạn nhỏ cùng nhau trồng và tưới cây non xanh mát ghi Trồng thêm cây xanh.",
+    "en": "Two kids planting and watering a young green sapling labeled Plant more trees."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-source-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi món đồ dùng hoặc thức ăn vào đúng nguồn gốc: từ thực vật hay từ động vật.",
+     "en": "Sort each food or item into its source: from plants or from animals."
+    },
+    "explain": {
+     "vi": "Cây cho gỗ, giấy, gạo, rau, quả; động vật cho trứng, sữa, mật ong, len và nhiều lợi ích khác.",
+     "en": "Plants give wood, paper, rice, and veggies; animals give eggs, milk, honey, and wool."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Từ thực vật",
+       "en": "From plants"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Từ động vật",
+       "en": "From animals"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Quyển vở, bàn gỗ",
+       "en": "Paper and wood desk"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"24\" width=\"58\" height=\"72\" rx=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"34\" y1=\"24\" x2=\"34\" y2=\"96\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><path d=\"M40,40H74 M40,52H74 M40,64H74 M40,76H74 M40,88H74\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"54\" width=\"72\" height=\"14\" rx=\"3\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"112\" y1=\"68\" x2=\"112\" y2=\"98\" stroke=\"#78350f\" stroke-width=\"5\"/><line x1=\"164\" y1=\"68\" x2=\"164\" y2=\"98\" stroke=\"#78350f\" stroke-width=\"5\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Vở giấy &amp; bàn gỗ</text></svg>",
+      "alt": {
+       "vi": "Quyển vở giấy và chiếc bàn gỗ nhỏ.",
+       "en": "A paper notebook and a small wooden desk."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Giấy viết và bàn gỗ đều được làm ra từ gỗ của các loài cây xanh.",
+       "en": "Paper notebooks and wooden desks both come from trees (plants)."
+      }
+     },
+     {
+      "text": {
+       "vi": "Trứng gà, sữa tươi",
+       "en": "Eggs and fresh milk"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"58\" cy=\"64\" rx=\"20\" ry=\"26\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"108\" y=\"44\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"108,44 132,24 156,44\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"132\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">SỮA</text><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Trứng &amp; sữa</text></svg>",
+      "alt": {
+       "vi": "Quả trứng gà và hộp sữa tươi.",
+       "en": "A chicken egg and a fresh milk carton."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Trứng từ gà, sữa từ bò nên đây là thực phẩm có nguồn gốc động vật.",
+       "en": "Eggs come from hens and milk from cows, so both come from animals."
+      }
+     },
+     {
+      "text": {
+       "vi": "Gạo, rau cải xanh",
+       "en": "Rice and leafy greens"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M26,64 Q58,34 90,64 Z\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><circle cx=\"48\" cy=\"54\" r=\"2\" fill=\"#cbd5e1\"/><circle cx=\"60\" cy=\"48\" r=\"2\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"56\" r=\"2\" fill=\"#cbd5e1\"/><path d=\"M22,64 L94,64 L82,94 L34,94 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.2\"/><ellipse cx=\"136\" cy=\"52\" rx=\"14\" ry=\"22\" transform=\"rotate(-20 136 52)\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><ellipse cx=\"158\" cy=\"52\" rx=\"14\" ry=\"22\" transform=\"rotate(20 158 52)\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><rect x=\"138\" y=\"70\" width=\"18\" height=\"24\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\"/><line x1=\"136\" y1=\"80\" x2=\"158\" y2=\"80\" stroke=\"#ef4444\" stroke-width=\"3\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bát gạo &amp; bó rau</text></svg>",
+      "alt": {
+       "vi": "Bát gạo trắng và bó rau cải tươi.",
+       "en": "A bowl of white rice and fresh green vegetables."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Gạo từ cây lúa và rau xanh đều có nguồn gốc từ thực vật.",
+       "en": "Rice comes from rice plants and greens are leafy plants."
+      }
+     },
+     {
+      "text": {
+       "vi": "Áo len, mật ong",
+       "en": "Wool sweater, honey"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,38 78,38 90,58 78,66 74,56 74,96 32,96 32,56 28,66 16,58\" fill=\"#fda4af\" stroke=\"#be123c\" stroke-width=\"2\"/><path d=\"M38,54 L46,62 L54,54 L62,62 L70,54 M38,72 L46,80 L54,72 L62,80 L70,72\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"46\" width=\"48\" height=\"50\" rx=\"10\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"122\" y=\"36\" width=\"36\" height=\"12\" rx=\"3\" fill=\"#92400e\"/><ellipse cx=\"172\" cy=\"34\" rx=\"8\" ry=\"5\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"29\" x2=\"170\" y2=\"39\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"175\" y1=\"29\" x2=\"175\" y2=\"39\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Áo len &amp; mật ong</text></svg>",
+      "alt": {
+       "vi": "Chiếc áo len ấm và hũ mật ong vàng.",
+       "en": "A warm wool sweater and a jar of golden honey."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Len lấy từ lông cừu và mật do ong tạo ra nên đều từ động vật.",
+       "en": "Wool comes from sheep and honey from bees, so both are from animals."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-save-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi hành động vào đúng nhóm: sử dụng hợp lí hay gây lãng phí, hại thiên nhiên.",
+     "en": "Sort each action into wise use or wasteful and harmful to nature."
+    },
+    "explain": {
+     "vi": "Tiết kiệm giấy, thức ăn và không mua bán thú hoang dã giúp bảo vệ thực vật, động vật bền lâu.",
+     "en": "Saving paper and food and refusing wildlife products protects plants and animals for the future."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Hợp lí, tiết kiệm",
+       "en": "Wise and saving"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Lãng phí, có hại",
+       "en": "Wasteful or harmful"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Viết kín hai mặt",
+       "en": "Use both sides of paper"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"16\" width=\"64\" height=\"78\" rx=\"4\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"102\" y=\"16\" width=\"64\" height=\"78\" rx=\"4\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M44,32H88 M44,46H88 M44,60H88 M44,74H88 M112,32H156 M112,46H156 M112,60H156 M112,74H156\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Viết kín hai mặt</text></svg>",
+      "alt": {
+       "vi": "Trang vở viết sạch đẹp kín cả hai mặt.",
+       "en": "Clean notebook pages written fully on both sides."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Dùng hết cả hai mặt giấy giúp giảm lượng cây xanh bị chặt làm giấy.",
+       "en": "Using both sides of paper saves trees from being cut down."
+      }
+     },
+     {
+      "text": {
+       "vi": "Xé giấy vở mới",
+       "en": "Tear fresh notebook pages"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,40 82,30 88,78 34,86\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"94,34 152,42 144,88 88,80\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M150,72 L168,64 L174,82 L158,90 Z\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.8\"/><line x1=\"18\" y1=\"94\" x2=\"182\" y2=\"94\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Xé giấy trắng vứt</text></svg>",
+      "alt": {
+       "vi": "Trang vở trắng mới tinh bị xé vứt đầy sàn.",
+       "en": "Blank new notebook pages torn and thrown on the floor."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Xé giấy trắng còn mới gây lãng phí tài nguyên gỗ rừng.",
+       "en": "Tearing up clean pages wastes forest wood resources."
+      }
+     },
+     {
+      "text": {
+       "vi": "Lấy cơm vừa đủ",
+       "en": "Take just enough food"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"22\" width=\"148\" height=\"72\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.2\"/><rect x=\"36\" y=\"30\" width=\"60\" height=\"54\" rx=\"6\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"104\" y=\"30\" width=\"60\" height=\"24\" rx=\"5\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"104\" y=\"60\" width=\"60\" height=\"24\" rx=\"5\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ăn sạch cơm</text></svg>",
+      "alt": {
+       "vi": "Khay cơm vừa đủ ăn và ăn sạch không thừa.",
+       "en": "A meal tray eaten completely with no leftover waste."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Lấy vừa đủ ăn giúp tránh bỏ phí công sức người trồng trọt và chăn nuôi.",
+       "en": "Taking only what you can eat avoids wasting food and farm work."
+      }
+     },
+     {
+      "text": {
+       "vi": "Mua chim rừng nhốt",
+       "en": "Buy wild caged birds"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"14\" width=\"96\" height=\"82\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><path d=\"M76,14V96 M100,14V96 M124,14V96\" stroke=\"#64748b\" stroke-width=\"2\"/><ellipse cx=\"98\" cy=\"66\" rx=\"14\" ry=\"10\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><circle cx=\"110\" cy=\"60\" r=\"7\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><polygon points=\"116,60 123,62 116,64\" fill=\"#f59e0b\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nhốt chim rừng</text></svg>",
+      "alt": {
+       "vi": "Chú chim rừng bị nhốt trong lồng chật.",
+       "en": "A forest bird locked in a cramped cage."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Mua bán chim rừng khiến người ta săn bắt thêm động vật hoang dã.",
+       "en": "Buying wild birds encourages more hunting of wildlife."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Cuối năm, vở Minh còn nhiều trang trắng. Minh nên làm gì thay vì vứt đi? Việc đó giúp gì cho rừng?",
+   "en": "At year end, Minh's notebooks still have many blank pages. What should Minh do instead of throwing them away? How does that help forests?"
+  },
+  "points": [
+   {
+    "vi": "Đóng thành vở nháp hoặc giữ lại viết tiếp, không vứt bỏ.",
+    "en": "Keep blank pages for scratch paper or future writing."
+   },
+   {
+    "vi": "Tiết kiệm giấy giúp giảm số cây rừng bị chặt làm giấy.",
+    "en": "Saving paper reduces the number of forest trees cut down."
+   }
+  ],
+  "model": {
+   "vi": "Minh nên tách các trang trắng đóng thành vở nháp để dùng tiếp. Làm vậy giúp tiết kiệm giấy và giảm chặt phá cây rừng.",
+   "en": "Minh should bind the blank pages into a scratch notebook to reuse. Saving paper means fewer forest trees get cut down."
+  },
+  "explain": {
+   "vi": "Giấy được làm từ gỗ cây, nên mỗi trang giấy con tiết kiệm đều góp phần bảo vệ rừng xanh.",
+   "en": "Paper is made from tree wood, so every page you save helps protect green forests."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"34\" y=\"72\" width=\"84\" height=\"96\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"44\" y=\"62\" width=\"84\" height=\"96\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"172,118 228,118 220,178 180,178\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g transform=\"translate(318,120) scale(1.25)\"><rect x=\"-6\" y=\"4\" width=\"12\" height=\"30\" rx=\"3\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-12\" r=\"22\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"0\" r=\"14\" fill=\"#4ade80\" stroke=\"#1e293b\" stroke-width=\"2\"/></g><circle cx=\"200\" cy=\"62\" r=\"24\" fill=\"#ea580c\"/><text x=\"200\" y=\"71\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Chồng vở cuối năm còn nhiều trang trắng bên cạnh thùng rác và hàng cây rừng xanh.",
+    "en": "Stack of year-end notebooks with blank pages beside a trash bin and green forest trees, with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

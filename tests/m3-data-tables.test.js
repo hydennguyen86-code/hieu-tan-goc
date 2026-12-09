@@ -51,7 +51,8 @@ test('open-source batch 2: new poll row', () => {
   assert.equal(L.version, 8);
   assert.equal(L.steps.practice.questions.length, 8);
   const a = L.steps.apply.questions.map((x) => x.id);
-  assert.equal(a.length, 5);
+  assert.equal(a.length, 6);   // + the own-words question (type 'open') added last
+  assert.equal(a[5], 'a-own');
   assert.equal(a[a.indexOf('m3-dt-whatif-new-row') - 1], 'a-pick');
   ['a-pick', 'a-diff', 'a-total', 'a-limit'].forEach((id) => assert.ok(a.includes(id), id));
   const q = L.steps.apply.questions.find((x) => x.id === 'm3-dt-whatif-new-row');

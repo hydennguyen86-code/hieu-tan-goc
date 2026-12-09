@@ -587,3 +587,77 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-proportion", {
+ "figures": {
+  "p-cross": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"122\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">a</text><line x1=\"100\" y1=\"88\" x2=\"144\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"122\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">b</text><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"278\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">c</text><line x1=\"256\" y1=\"88\" x2=\"300\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"278\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">d</text><path d=\"M142,66 Q200,32 258,108\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M142,118 Q200,152 258,76\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">a · d  =  ? </text></svg>",
+   "alt": {
+    "vi": "Tỉ lệ thức 3/5 = 6/10 với hai mũi tên chéo nét đứt nối 3–10 và 5–6.",
+    "en": "Proportion 3/5 = 6/10 with dashed cross arrows linking 3 to 10 and 5 to 6."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"24\" width=\"352\" height=\"172\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">x / 4  =  6 / 8</text><line x1=\"200\" y1=\"80\" x2=\"200\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"200,112 196.9,105 203.2,105\" fill=\"#ea580c\"/><text x=\"228\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"200\" y=\"144\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">8 − 6 = 2  →  x = 4 − 2 = 2</text></svg>",
+   "alt": {
+    "vi": "Bảng bài làm của Minh giải x/4 = 6/8 bằng phép trừ kèm chấm hỏi cam.",
+    "en": "Minh work solving x/4 = 6/8 by subtracting 8 - 6 = 2 with an orange question mark."
+   }
+  },
+  "p-sum": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"60\" height=\"36\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"84\" y=\"42\" width=\"60\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"168\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1/2</text><rect x=\"24\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"144\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"192\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">3/6</text><rect x=\"224\" y=\"68\" width=\"160\" height=\"74\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"304\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">(1+3)/(2+6) = ?</text></svg>",
+   "alt": {
+    "vi": "Hai thanh tỉ lệ 1/2 và 3/6 kèm dấu ghép (1+3)/(2+6) chấm hỏi bên phải.",
+    "en": "Two ratio bars for 1/2 and 3/6 beside the combined fraction (1+3)/(2+6) = ?."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"116\" y=\"98\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">2</text><line x1=\"94\" y1=\"110\" x2=\"138\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"116\" y=\"138\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"284\" y=\"98\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">6</text><line x1=\"262\" y1=\"110\" x2=\"306\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"284\" y=\"138\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><path d=\"M120,68 Q200,26 280,68\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><polygon points=\"286,72 274,71 280,61\" fill=\"#ea580c\"/><text x=\"200\" y=\"38\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">× 3</text></svg>",
+   "alt": {
+    "vi": "Tỉ lệ thức 2/3 = 4/6 với mũi tên cong đổi chỗ số 2 và 6.",
+    "en": "Proportion 2/3 = 4/6 with curved arrows swapping outer numbers 2 and 6."
+   }
+  }
+ },
+ "cards": {
+  "cross": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"122\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">a</text><line x1=\"100\" y1=\"88\" x2=\"144\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"122\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">b</text><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"278\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">c</text><line x1=\"256\" y1=\"88\" x2=\"300\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"278\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">d</text><path d=\"M142,66 Q200,32 258,108\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M142,118 Q200,152 258,76\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#2563eb\">Nhân chéo: a · d = b · c</text><text class=\"en\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"15\" fill=\"#2563eb\">Cross-multiply: a · d = b · c</text></g></svg>",
+   "alt": {
+    "vi": "Tỉ lệ thức a/b = c/d với hai đường chéo dẫn tới a·d = b·c.",
+    "en": "Proportion a/b = c/d with blue and orange cross lines leading to a * d = b * c."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "An pha 2 thìa đường với 3 cốc nước. Bình pha thêm 2 thìa đường và 2 cốc nước nữa thành 4 thìa với 5 cốc rồi nói hai bình ngọt như nhau. Bình sai ở đâu?",
+   "en": "An mixes 2 spoons of sugar with 3 cups of water. Binh adds 2 spoons and 2 cups to get 4 spoons with 5 cups, claiming equal sweetness. Where is Binh wrong?"
+  },
+  "points": [
+   {
+    "vi": "Độ ngọt phụ thuộc vào tỉ số đường/nước, không phải cộng cùng một số vào tử và mẫu.",
+    "en": "Sweetness depends on the sugar-to-water ratio, not adding the same number to both terms."
+   },
+   {
+    "vi": "Kiểm tra tích chéo: 2 · 5 = 10 khác 3 · 4 = 12 nên 2/3 khác 4/5.",
+    "en": "Cross products differ: 2 · 5 = 10 is not equal to 3 · 4 = 12, so 2/3 ≠ 4/5."
+   },
+   {
+    "vi": "Muốn ngọt như nhau với 4 thìa đường, cần 6 cốc nước (vì 2/3 = 4/6).",
+    "en": "For equal sweetness with 4 spoons of sugar, 6 cups of water are needed (2/3 = 4/6)."
+   }
+  ],
+  "model": {
+   "vi": "Bình sai khi cộng cùng 2 vào cả đường và nước. Độ ngọt giữ nguyên khi tỉ số không đổi, nhưng 2/3 khác 4/5 vì tích chéo 2 · 5 = 10 khác 3 · 4 = 12. Với 4 thìa đường, phải dùng 6 cốc nước mới ngọt như bình của An.",
+   "en": "Binh wrongly added 2 to both sugar and water. Equal sweetness needs equal ratios, yet 2/3 ≠ 4/5 because 2 · 5 = 10 ≠ 3 · 4 = 12. Four spoons of sugar need 6 cups of water to match An's jug."
+  },
+  "explain": {
+   "vi": "Tỉ lệ thức giữ nguyên khi nhân hoặc chia cùng một số khác 0, không phải khi cộng thêm cùng một số.",
+   "en": "A proportion stays equal when both terms are multiplied or divided by the same non-zero number, not added."
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

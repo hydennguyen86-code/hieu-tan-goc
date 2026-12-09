@@ -559,3 +559,143 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-plant-parts", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"64\" cy=\"40\" r=\"16\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><polygon points=\"74,116 126,116 120,168 80,168\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"100\" y1=\"116\" x2=\"100\" y2=\"82\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"90\" cy=\"90\" rx=\"10\" ry=\"5\" fill=\"#22c55e\"/><ellipse cx=\"110\" cy=\"86\" rx=\"10\" ry=\"5\" fill=\"#22c55e\"/><text x=\"100\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cốc A (nắng)</text><rect x=\"224\" y=\"42\" width=\"152\" height=\"134\" rx=\"8\" fill=\"#334155\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><polygon points=\"274,116 326,116 320,168 280,168\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"300\" y1=\"116\" x2=\"300\" y2=\"82\" stroke=\"#84cc16\" stroke-width=\"4\"/><ellipse cx=\"290\" cy=\"90\" rx=\"10\" ry=\"5\" fill=\"#fef08a\"/><ellipse cx=\"310\" cy=\"86\" rx=\"10\" ry=\"5\" fill=\"#fef08a\"/><text x=\"300\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cốc B (hộp tối)</text></svg>",
+   "alt": {
+    "vi": "Hai cốc đậu xanh: cốc A ngoài nắng thấp cứng xanh đậm.",
+    "en": "Two bean cups: A in sun short sturdy green; B in dark tall thin pale yellow, with Ti asking if taller is healthier."
+   }
+  },
+  "p-soil": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><circle cx=\"64\" cy=\"48\" r=\"16\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"84.0\" y1=\"48.0\" x2=\"91.0\" y2=\"48.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"78.1\" y1=\"62.1\" x2=\"83.1\" y2=\"67.1\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"68.0\" x2=\"64.0\" y2=\"75.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"49.9\" y1=\"62.1\" x2=\"44.9\" y2=\"67.1\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"48.0\" x2=\"37.0\" y2=\"48.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"49.9\" y1=\"33.9\" x2=\"44.9\" y2=\"28.9\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"28.0\" x2=\"64.0\" y2=\"21.0\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"78.1\" y1=\"33.9\" x2=\"83.1\" y2=\"28.9\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"62\" x2=\"150.4\" y2=\"83.4\" stroke=\"#d97706\" stroke-width=\"3\"/><polygon points=\"158,86 149.3,86.8 151.6,80\" fill=\"#d97706\"/><g transform=\"translate(194,128) scale(1.35)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g><line x1=\"158\" y1=\"142\" x2=\"230\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"5,4\"/><circle cx=\"324\" cy=\"92\" r=\"26\" fill=\"#ea580c\"/><text x=\"324\" y=\"102\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Chậu cây xoài con lớn xanh tốt nhưng mức đất giữ nguyên vạch cũ.",
+    "en": "Growing mango sapling in a pot with unchanged soil level, arrows for sun, water, air, and a question mark."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"52\" cy=\"40\" r=\"16\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><path d=\"M96,124 Q140,34 268,54 Q294,96 246,144 Q168,172 96,124 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2.8\"/><path d=\"M96,124 Q184,104 264,66\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.5\"/><circle cx=\"164\" cy=\"88\" r=\"12\" fill=\"#f8fafc\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"218\" cy=\"116\" r=\"14\" fill=\"#f8fafc\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"128\" r=\"9\" fill=\"#f8fafc\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"232\" cy=\"78\" r=\"11\" fill=\"#84cc16\" stroke=\"#3f6212\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"72\" r=\"11\" fill=\"#a3e635\" stroke=\"#3f6212\" stroke-width=\"2\"/><circle cx=\"268\" cy=\"68\" r=\"11\" fill=\"#84cc16\" stroke=\"#3f6212\" stroke-width=\"2\"/><circle cx=\"288\" cy=\"64\" r=\"13\" fill=\"#a3e635\" stroke=\"#3f6212\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"61\" r=\"2.5\" fill=\"#1e293b\"/><path d=\"M294,68 Q298,71 300,68\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><path d=\"M292,51 L298,40 M284,52 L282,41\" stroke=\"#3f6212\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M230,89 L228,97 M248,83 L248,91 M268,79 L268,87\" stroke=\"#3f6212\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"348\" cy=\"48\" r=\"22\" fill=\"#ea580c\"/><text x=\"348\" y=\"57\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lá bị sâu ăn thủng nhiều lỗ</text><text class=\"en\" x=\"200\" y=\"208\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Leaf full of caterpillar holes</text></g></svg>",
+   "alt": {
+    "vi": "Cây rau trong vườn đủ nắng nước nhưng toàn bộ lá đã bị sâu ăn rỗng còn trơ cành.",
+    "en": "Garden plant with sun and water but all leaves eaten away leaving bare stems and a question mark."
+   }
+  },
+  "p-roots": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"16\" y=\"20\" width=\"154\" height=\"180\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M93,48 L93,178 M93,84 L60,114 M93,102 L128,134 M93,130 L68,158\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"230\" y=\"20\" width=\"154\" height=\"180\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><path d=\"M307,52 L264,162 M307,52 L286,174 M307,52 L307,178 M307,52 L328,174 M307,52 L350,162\" stroke=\"#92400e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"110\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Chia đôi: trái một rễ cái to cắm sâu có rễ con toả ra.",
+    "en": "Split panel: left one thick main taproot with side roots; right a cluster of even fibrous roots, with question mark."
+   }
+  },
+  "a-dark": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"352\" height=\"148\" rx=\"12\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"172,130 228,130 220,162 180,162\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"200\" y1=\"130\" x2=\"200\" y2=\"76\" stroke=\"#a3e635\" stroke-width=\"4\"/><ellipse cx=\"180\" cy=\"100\" rx=\"18\" ry=\"8\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><ellipse cx=\"220\" cy=\"90\" rx=\"18\" ry=\"8\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cây để phòng tối lâu ngày</text><text class=\"en\" x=\"200\" y=\"212\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Plant in a dark room</text></g></svg>",
+   "alt": {
+    "vi": "Chậu cây trong góc phòng tối thân vươn dài nghiêng về phía cửa sổ, lá vàng nhạt kèm dấu hỏi.",
+    "en": "Potted plant in dark corner leaning toward a bright window with pale yellow leaves and a question mark."
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nhìn hai cốc đậu. Tí nói cây trong tối cao hơn nên không cần nắng. Tí sai ở đâu?"
+ },
+ "optionPics": {
+  "a-dark": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(100,82) scale(0.9)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g><circle cx=\"90\" cy=\"78\" r=\"5\" fill=\"#92400e\"/><circle cx=\"102\" cy=\"74\" r=\"5\" fill=\"#92400e\"/><circle cx=\"114\" cy=\"78\" r=\"5\" fill=\"#92400e\"/></svg>",
+    "alt": {
+     "vi": "Bàn tay đổ thật nhiều phân bón đầy kín gốc cây.",
+     "en": "Pouring excessive fertilizer onto the plant pot."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"44\" cy=\"34\" r=\"14\" fill=\"#facc15\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"62.0\" y1=\"34.0\" x2=\"69.0\" y2=\"34.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"56.7\" y1=\"46.7\" x2=\"61.7\" y2=\"51.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"52.0\" x2=\"44.0\" y2=\"59.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"31.3\" y1=\"46.7\" x2=\"26.3\" y2=\"51.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"26.0\" y1=\"34.0\" x2=\"19.0\" y2=\"34.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"31.3\" y1=\"21.3\" x2=\"26.3\" y2=\"16.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"44.0\" y1=\"16.0\" x2=\"44.0\" y2=\"9.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"56.7\" y1=\"21.3\" x2=\"61.7\" y2=\"16.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g transform=\"translate(112,82) scale(1)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#fef08a\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#fef08a\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#fef08a\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g></svg>",
+    "alt": {
+     "vi": "Chậu cây được đặt ra bệ cửa sổ đầy ánh nắng ấm.",
+     "en": "Potted plant placed on a bright sunny windowsill."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(100,82) scale(1)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"-24\" y=\"0\" width=\"48\" height=\"10\" rx=\"3\" fill=\"#60a5fa\" opacity=\"0.85\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g></svg>",
+    "alt": {
+     "vi": "Bình tưới đổ ngập tràn nước lênh láng chậu cây.",
+     "en": "Watering can flooding the plant pot with too much water."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "root-job": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"96\" width=\"312\" height=\"54\" rx=\"8\" fill=\"#d97706\" opacity=\"0.3\"/><path d=\"M200,32 L200,98 M200,98 L142,140 M200,98 L200,144 M200,98 L258,140\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"156\" y1=\"134\" x2=\"181.8\" y2=\"92.8\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"186,86 184.8,94.7 178.7,90.9\" fill=\"#2563eb\"/><line x1=\"244\" y1=\"134\" x2=\"218.2\" y2=\"92.8\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"214,86 221.3,90.9 215.2,94.7\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Rễ: bám đất, hút nước</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Roots: anchor &amp; absorb</text></g></svg>",
+   "alt": {
+    "vi": "Bộ rễ cây bám chặt đất có mũi tên xanh hút nước và chất khoáng.",
+    "en": "Plant roots gripping soil with blue arrows absorbing water, labeled Roots anchor & absorb water."
+   }
+  },
+  "stem-job": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M166,94 L172,158 L228,158 L234,94 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M168,112 L172,157 L228,157 L232,112 Z\" fill=\"#38bdf8\" opacity=\"0.8\"/><line x1=\"200\" y1=\"138\" x2=\"200\" y2=\"48\" stroke=\"#94a3b8\" stroke-width=\"6\"/><circle cx=\"200\" cy=\"42\" r=\"18\" fill=\"#bae6fd\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"234\" y1=\"118\" x2=\"234\" y2=\"64\" stroke=\"#94a3b8\" stroke-width=\"4\"/><polygon points=\"234,56 237.6,64 230.4,64\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thân dẫn nước lên lá, hoa</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Stem carries water up</text></g></svg>",
+   "alt": {
+    "vi": "Bông hoa trắng cắm trong cốc nước xanh, mũi tên chạy dọc thân lên hoa, ghi Thân dẫn nước.",
+    "en": "White flower in blue water with arrows going up the stem, labeled Stem carries water."
+   }
+  },
+  "leaf-job": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"74\" cy=\"56\" r=\"18\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"96.0\" y1=\"56.0\" x2=\"103.0\" y2=\"56.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"89.6\" y1=\"71.6\" x2=\"94.5\" y2=\"76.5\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"78.0\" x2=\"74.0\" y2=\"85.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"58.4\" y1=\"71.6\" x2=\"53.5\" y2=\"76.5\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"52.0\" y1=\"56.0\" x2=\"45.0\" y2=\"56.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"58.4\" y1=\"40.4\" x2=\"53.5\" y2=\"35.5\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"34.0\" x2=\"74.0\" y2=\"27.0\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"89.6\" y1=\"40.4\" x2=\"94.5\" y2=\"35.5\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"64\" x2=\"144.4\" y2=\"79.4\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"152,82 143.3,82.8 145.6,76\" fill=\"#d97706\"/><ellipse cx=\"212\" cy=\"96\" rx=\"58\" ry=\"30\" fill=\"#22c55e\" stroke=\"#94a3b8\" stroke-width=\"3\"/><line x1=\"158\" y1=\"96\" x2=\"266\" y2=\"96\" stroke=\"#dcfce7\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lá làm thức ăn cho cây</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Leaves make plant food</text></g></svg>",
+   "alt": {
+    "vi": "Chiếc lá xanh đón tia nắng, giọt nước và khí trời, ghi Lá làm thức ăn cho cây.",
+    "en": "Green leaf receiving sunlight, water, and air, labeled Leaves make food."
+   }
+  },
+  "needs": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"178,130 222,130 214,168 186,168\" fill=\"#ea580c\" stroke=\"#9a3412\" stroke-width=\"2\"/><line x1=\"200\" y1=\"130\" x2=\"200\" y2=\"82\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"182\" cy=\"100\" rx=\"18\" ry=\"9\" transform=\"rotate(-25 182 100)\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><ellipse cx=\"218\" cy=\"96\" rx=\"18\" ry=\"9\" transform=\"rotate(25 218 96)\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"44\" r=\"11\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><path d=\"M32,27V31 M32,57V61 M15,44H19 M45,44H49\" stroke=\"#d97706\" stroke-width=\"2\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"114\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ánh sáng</text><text class=\"en\" x=\"114\" y=\"59\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Sunlight</text></g><path d=\"M234,36 Q246,28 258,36 M232,46 Q246,38 262,46 M236,56 Q246,48 256,56\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Không khí</text><text class=\"en\" x=\"332\" y=\"59\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Air</text></g><path d=\"M42,144 Q54,162 42,172 Q30,162 42,144 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nước</text><text class=\"en\" x=\"106\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Water</text></g><path d=\"M294,148 Q316,124 338,148 Z\" fill=\"#92400e\" stroke=\"#451a03\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"141\" r=\"2\" fill=\"#fde68a\"/><circle cx=\"322\" cy=\"143\" r=\"2\" fill=\"#fde68a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đất, khoáng</text><text class=\"en\" x=\"316\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Soil, minerals</text></g></svg>",
+   "alt": {
+    "vi": "Cây xanh khoẻ mạnh ở giữa cùng bốn nhãn Ánh sáng, Nước, Không khí và Chất khoáng.",
+    "en": "Healthy green plant in the center surrounded by Light, Water, Air, and Minerals."
+   }
+  },
+  "flood": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200,96) scale(1.2)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"-24\" y=\"0\" width=\"48\" height=\"10\" rx=\"3\" fill=\"#60a5fa\" opacity=\"0.85\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g><circle cx=\"286\" cy=\"62\" r=\"18\" fill=\"#dc2626\"/><line x1=\"279\" y1=\"55\" x2=\"293\" y2=\"69\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"293\" y1=\"55\" x2=\"279\" y2=\"69\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngập nước làm rễ thối</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Flooding rots roots</text></g></svg>",
+   "alt": {
+    "vi": "Chậu cây bị ngập nước úng rễ, lá rũ vàng với dấu X đỏ ghi Ngập nước làm rễ thối.",
+    "en": "Flooded potted plant with drooping yellow leaves and red X labeled Flooding rots roots."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Cây hoa hồng của Lan bị vàng lá vì tưới quá nhiều nước làm đất ngập úng. Vì sao tưới ngập nước lại hại cây?",
+   "en": "Lan's rose plant gets yellow leaves because she waters it too much and floods the soil. Why does flooding harm the plant?"
+  },
+  "points": [
+   {
+    "vi": "Rễ cây cần không khí trong đất để thở.",
+    "en": "Plant roots need air spaces in the soil to breathe."
+   },
+   {
+    "vi": "Đất ngập lâu làm rễ thiếu khí, dễ thối nên lá vàng.",
+    "en": "Flooded soil starves roots of air, causing rot and yellow leaves."
+   }
+  ],
+  "model": {
+   "vi": "Rễ cây cũng cần không khí để thở. Đất ngập nước làm rễ bị ngạt và thối. Vì thế cây yếu và lá vàng đi.",
+   "en": "Plant roots need air to breathe too. Flooding the soil cuts off air, so roots rot and leaves turn yellow."
+  },
+  "explain": {
+   "vi": "Chăm sóc cây cần tưới lượng nước vừa đủ để đất ẩm nhưng vẫn thoáng khí cho rễ.",
+   "en": "Plants grow best with just enough water so soil stays moist while leaving air for roots."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><g transform=\"translate(156,116) scale(1.35)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"-24\" y=\"0\" width=\"48\" height=\"10\" rx=\"3\" fill=\"#60a5fa\" opacity=\"0.85\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g><circle cx=\"304\" cy=\"108\" r=\"28\" fill=\"#ea580c\"/><text x=\"304\" y=\"119\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Chậu hoa hồng ngập đầy nước, rễ ngâm kín không có bọt khí, lá chuyển vàng kèm dấu hỏi.",
+    "en": "Rose pot flooded with water, roots submerged without air and yellowing leaves, with a question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

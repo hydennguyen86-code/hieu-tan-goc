@@ -207,7 +207,7 @@ test('navel is below the stomach, on the centre line; and picNavel draws it', ()
   assert.ok(D.PIN.navel[1] > smallBox.y0 && D.PIN.navel[1] < smallBox.y1, 'the navel is level with the small intestine loops');
   assert.match(D.body({ navel: true }), /<circle cx="200" cy="336" r="6"/);
   assert.doesNotMatch(D.body({}), /cx="200" cy="336" r="6"/);
-  const fig = withEn('navel');
+  const fig = withEn('navel').filter(({ where }) => !/\.questions\./.test(where));   // the body diagram (p-navel has its own small picture)
   assert.equal(fig.length, 1);
   assert.match(fig[0].fig.svg, /<circle cx="[\d.]+" cy="[\d.]+" r="6" fill="#fff7ed" stroke="#7c2d12"/);
   assert.equal(cnt(fig[0].fig.svg, 'glow'), 1, 'the stomach is lit');
@@ -307,7 +307,7 @@ test('every figure: viewBox, no NaN, balanced tags, vi/en label pairs, alt text 
   assert.ok(figures.length >= 15, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
-    assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
+    assert.match(s, /\.options\.\d+$/.test(where) ? /^<svg viewBox="0 0 200 \d+"/ : /^<svg viewBox="0 0 400 \d+"/, where);   // picture options are 200 wide
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(s), where + ' has a bad number');
     assert.equal((s.match(/<text[ >]/g) || []).length, (s.match(/<\/text>/g) || []).length, where + ' <text> balanced');
     assert.equal((s.match(/<g[ >]/g) || []).length, (s.match(/<\/g>/g) || []).length, where + ' <g> balanced');
@@ -327,7 +327,7 @@ test('each chain item and key point has a figure, a text and an alt', () => {
 
 /* ================= 4. answers ================= */
 test('every question: prompt, explain, bilingual options with feedback; single choice has exactly one correct and no distractor equals it', () => {
-  assert.equal(allQ.length, 13, 'count of questions');   // 2 checks + 7 practice + 4 apply
+  assert.equal(allQ.length, 14, 'count of questions');   // 2 checks + 7 practice + 4 apply + a-own
   allQ.forEach((q) => {
     bi(q.prompt, q.id + ' prompt'); bi(q.explain, q.id + ' explain');
     if (q.type === 'mcq') {
@@ -471,7 +471,7 @@ test('review has 10 cards, each bilingual, with unique ids; the first one recall
 
 test('steps and terms: all seven steps; practice 7, apply 4 plus a home mission; 11 terms', () => {
   same(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
-  assert.equal(practice.length, 7); assert.equal(apply.length, 4);
+  assert.equal(practice.length, 7); assert.equal(apply.length, 5); assert.equal(apply[4].type, 'open');
   bi(steps.apply.mission, 'mission'); bi(steps.apply.intro, 'intro'); bi(steps.explore.intro, 'explore intro');
   assert.equal(steps.summary.keyPoints.length >= 3, true);
   assert.equal(lesson.terms.length, 11);

@@ -407,8 +407,9 @@ test('experiment numbers appear in the English text: celery 30-60 minutes, pot A
 });
 
 test('apply: every question is bilingual, real-world kind, with one correct option', () => {
-  assert.equal(apply.length, 4);
-  apply.forEach((q) => { assert.equal(q.type, 'mcq'); assert.equal(q.kind, 'real-world'); });
+  assert.equal(apply.filter((q) => q.type !== 'open').length, 4);
+  assert.ok(apply.filter((q) => q.type === 'open').length <= 1, 'at most one own-words question');
+  apply.filter((q) => q.type !== 'open').forEach((q) => { assert.equal(q.type, 'mcq'); assert.equal(q.kind, 'real-world'); });
   nonEmpty(steps.apply.intro, 'apply intro'); nonEmpty(steps.apply.mission, 'apply mission');
 });
 

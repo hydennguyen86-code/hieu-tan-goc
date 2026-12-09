@@ -541,3 +541,75 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-polynomial-division", {
+ "figures": {
+  "p-mono-err": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><text x=\"200\" y=\"56\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">12x⁶  :  3x²</text><rect x=\"28\" y=\"84\" width=\"154\" height=\"52\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"105\" y=\"117\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#059669\">12 : 3 = 4</text><rect x=\"208\" y=\"84\" width=\"164\" height=\"52\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"290\" y=\"117\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">6 : 2 = 3 ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Chia số mũ hay trừ?</text><text class=\"en\" x=\"200\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Divide or subtract?</text></g></svg>",
+   "alt": {
+    "vi": "Phép chia 12x⁶ cho 3x² với 12 chia 3 và số mũ 6 chia 2 chấm hỏi.",
+    "en": "Division 12x^6 : 3x^2 showing 12:3=4 and An dividing exponents 6:2=3 with question mark."
+   }
+  },
+  "p-whatif-mono": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"102\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">(6x³ + 4x) : 2x</text><text x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#059669\">= 3x² + 2  ✓</text><text x=\"300\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">(6x³ + 4x) : 2x²</text><ellipse cx=\"300\" cy=\"66\" rx=\"22\" ry=\"18\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><ellipse cx=\"356\" cy=\"66\" rx=\"22\" ry=\"18\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"300\" y=\"124\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= ?</text></svg>",
+   "alt": {
+    "vi": "So sánh phép chia hết cho 2x bên trái với phép chia cho 2x² khoanh tròn 4x bên phải.",
+    "en": "Comparison of exact division by 2x on left versus dividing by 2x^2 circling 4x on right."
+   }
+  },
+  "p-stop": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"24\" y=\"24\" width=\"236\" height=\"170\" rx=\"10\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"142\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">6x² − 7x + 5 | 2x − 1</text><line x1=\"40\" y1=\"74\" x2=\"244\" y2=\"74\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"142\" y=\"106\" text-anchor=\"middle\" font-size=\"20\" fill=\"#64748b\">...</text><circle cx=\"112\" cy=\"154\" r=\"22\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"112\" y=\"161\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"184\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Dư</text><text class=\"en\" x=\"184\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Rem</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Dừng lại?</text><text class=\"en\" x=\"328\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Stop here?</text></g></svg>",
+   "alt": {
+    "vi": "Đặt tính chia đa thức 6x² − 7x + 5 cho 2x − 1 dừng ở số dư 3.",
+    "en": "Long division of 6x squared - 7x + 5 by 2x - 1 stopping at remainder 3."
+   }
+  },
+  "p-divisible": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"24\" y=\"24\" width=\"224\" height=\"170\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"136\" y=\"64\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">(x² + 4x + a) : (x + 1)</text><line x1=\"40\" y1=\"84\" x2=\"232\" y2=\"84\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><rect x=\"64\" y=\"114\" width=\"144\" height=\"58\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"136\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Dư = ?</text><text class=\"en\" x=\"136\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Rem = ?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"324\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Chia hết</text><text class=\"en\" x=\"324\" y=\"121\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Divisible</text></g></svg>",
+   "alt": {
+    "vi": "Phép chia x² + 4x + a cho x + 1 có số dư chấm hỏi để chia hết.",
+    "en": "Division of x squared + 4x + a by x + 1 showing remainder question mark for divisibility."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Chia (x² + 5x + 7) cho (x + 2), Khôi được thương x + 3 và dư 1. Làm sao dùng phép nhân đa thức bài trước để kiểm tra Khôi làm đúng hay sai? Con thử kiểm luôn.",
+   "en": "Dividing (x^2 + 5x + 7) by (x + 2), Khoi gets quotient x + 3 and remainder 1. How can you use polynomial multiplication to check Khoi's work? Verify it."
+  },
+  "points": [
+   {
+    "vi": "Lấy số chia nhân thương rồi cộng số dư, so sánh với đa thức bị chia",
+    "en": "Multiply divisor by quotient, add remainder, and compare with the dividend"
+   },
+   {
+    "vi": "Tính (x + 2)(x + 3) + 1 = x² + 5x + 6 + 1 = x² + 5x + 7",
+    "en": "Compute (x + 2)(x + 3) + 1 = x^2 + 5x + 6 + 1 = x^2 + 5x + 7"
+   },
+   {
+    "vi": "Khớp đúng đa thức bị chia và bậc dư 0 < bậc số chia 1 nên Khôi làm đúng",
+    "en": "It matches the dividend and remainder degree 0 < divisor degree 1, so Khoi is right"
+   }
+  ],
+  "model": {
+   "vi": "Ta kiểm bằng phép nhân đa thức: lấy (x + 2)(x + 3) + 1 = x² + 3x + 2x + 6 + 1 = x² + 5x + 7. Kết quả khớp đúng đa thức bị chia và dư 1 có bậc nhỏ hơn x + 2 nên Khôi đúng.",
+   "en": "Check with polynomial multiplication: (x + 2)(x + 3) + 1 = x^2 + 5x + 6 + 1 = x^2 + 5x + 7. It matches the dividend and remainder 1 has lower degree than x + 2, so Khoi is right."
+  },
+  "explain": {
+   "vi": "Phép chia đa thức luôn kiểm ngược được bằng đẳng thức A = B · Q + R với bậc của R nhỏ hơn bậc của B.",
+   "en": "Polynomial division can always be verified backwards with A = B * Q + R where deg(R) < deg(B)."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><rect x=\"14\" y=\"64\" width=\"84\" height=\"58\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"56\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">x + 2</text><text x=\"110\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">×</text><rect x=\"122\" y=\"64\" width=\"84\" height=\"58\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"164\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">x + 3</text><text x=\"218\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">+</text><rect x=\"230\" y=\"64\" width=\"46\" height=\"58\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"253\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">1</text><text x=\"290\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"304\" y=\"64\" width=\"82\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">B · Q + R = A ?</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Divisor · Quot + Rem?</text></g></svg>",
+   "alt": {
+    "vi": "Bốn ô màu công thức kiểm tra: số chia nhân thương cộng dư bằng số bị chia.",
+    "en": "Four colored boxes for the check formula: divisor times quotient plus remainder equals dividend."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

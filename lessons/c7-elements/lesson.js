@@ -571,3 +571,252 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-elements", {
+ "figures": {
+  "p-mass-order": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"34\" width=\"106\" height=\"106\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"81\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Z = 18</text><text x=\"81\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e3a8a\">Ar</text><text x=\"81\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">≈ 40</text><rect x=\"148\" y=\"34\" width=\"106\" height=\"106\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"201\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Z = 19</text><text x=\"201\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#78350f\">K</text><text x=\"201\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">≈ 39</text><circle cx=\"328\" cy=\"88\" r=\"24\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"328\" y=\"97\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Xếp theo khối lượng?</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Ordered by mass?</text></g></svg>",
+   "alt": {
+    "vi": "Hai ô bảng tuần hoàn Ar (Z=18, 40) đứng trước K (Z=19, 39) kèm câu hỏi của Bình.",
+    "en": "Periodic table tiles Ar (Z=18, mass 40) before K (Z=19, mass 39) with Binh asking about mass order."
+   }
+  },
+  "p-family": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"124\" cy=\"110\" r=\"40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"150\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"62\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"48\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.2\" cy=\"66.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.2\" cy=\"153.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"172\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"167.8\" cy=\"153.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"186\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"167.8\" cy=\"66.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"84\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"26\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"58.3\" cy=\"57.6\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"42.1\" cy=\"128.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"87.6\" cy=\"185.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"160.4\" cy=\"185.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"205.9\" cy=\"128.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"189.7\" cy=\"57.6\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"18\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"124\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">+17</text><rect x=\"234\" y=\"48\" width=\"146\" height=\"58\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">7 e ngoài cùng</text><text class=\"en\" x=\"307\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">7 outer e</text></g><rect x=\"234\" y=\"124\" width=\"146\" height=\"58\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Cùng nhóm: ?</text><text class=\"en\" x=\"307\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Same group: ?</text></g></svg>",
+   "alt": {
+    "vi": "Vỏ electron của Chlorine (2, 8, 7) nổi bật 7 e ngoài kèm dấu hỏi cùng nhóm.",
+    "en": "Chlorine electron shells (2, 8, 7) highlighting 7 outer electrons with ? for same-group element."
+   }
+  },
+  "p-plus-one": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"48\" width=\"128\" height=\"114\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"82\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ar (18 p)</text><text x=\"82\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">(2, 8, 8)</text><line x1=\"152\" y1=\"105\" x2=\"234\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"242,105 234,108.6 234,101.4\" fill=\"#ea580c\"/><text x=\"197\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+1 p, +1 e</text><rect x=\"248\" y=\"48\" width=\"134\" height=\"114\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"315\" y=\"116\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "alt": {
+    "vi": "Nguyên tử Argon (18 p) thêm 1 p và 1 e thành ô nguyên tố mới gắn dấu hỏi.",
+    "en": "Argon atom (18 p) adding +1 p and +1 e pointing to a new element tile with ?."
+   }
+  },
+  "p-count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"34\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"210\" y=\"34\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"66\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chu kì 3 (3 lớp)</text><text class=\"en\" x=\"106\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Period 3 (3 shells)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"66\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Nhóm VA (5 e)</text><text class=\"en\" x=\"294\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Group VA (5 e)</text></g><rect x=\"90\" y=\"132\" width=\"220\" height=\"60\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tổng = ? electron</text><text class=\"en\" x=\"200\" y=\"177\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Total = ? electrons</text></g></svg>",
+   "alt": {
+    "vi": "Giao điểm của Chu kì 3 (3 lớp) và Nhóm VA (5 e ngoài cùng) kèm dấu hỏi tổng electron.",
+    "en": "Intersection of Period 3 (3 shells) and Group VA (5 outer e) asking total ? electrons."
+   }
+  },
+  "a-balloon": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"94\" rx=\"44\" ry=\"54\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#991b1b\">H₂</text><line x1=\"100\" y1=\"148\" x2=\"100\" y2=\"196\" stroke=\"#64748b\" stroke-width=\"2\"/><ellipse cx=\"290\" cy=\"94\" rx=\"44\" ry=\"54\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"290\" y=\"102\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#0369a1\">He</text><line x1=\"290\" y1=\"148\" x2=\"290\" y2=\"196\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"94\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"195\" y=\"102\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Hai bóng bay lơ lửng: trái ghi H2 cạnh tia lửa, phải ghi He khí hiếm kèm dấu hỏi.",
+    "en": "Two floating balloons: left H2 near a spark, right noble gas He with a question mark."
+   }
+  },
+  "a-salt": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"52\" y=\"72\" width=\"96\" height=\"82\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"92\" r=\"14\" fill=\"#f97316\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Kim loại Na</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Na metal</text></g><rect x=\"252\" y=\"64\" width=\"96\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">NaCl</text><text x=\"364\" y=\"54\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Muối ăn</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Table salt</text></g></svg>",
+   "alt": {
+    "vi": "Trái: kim loại Na phản ứng mạnh với nước; phải: gói muối ăn NaCl dùng hằng ngày kèm dấu hỏi.",
+    "en": "Left: Na metal reacting strongly in water; right: everyday NaCl salt packet with ?."
+   }
+  }
+ },
+ "cards": {
+  "element": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"24\" width=\"352\" height=\"172\" rx=\"16\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><circle cx=\"116\" cy=\"86\" r=\"40\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"116\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">6 p, 6 n</text><circle cx=\"284\" cy=\"86\" r=\"40\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"284\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">6 p, 8 n</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cùng 6 p → Carbon</text><text class=\"en\" x=\"200\" y=\"177\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Same 6 p → Carbon</text></g></svg>",
+   "alt": {
+    "vi": "Hai nguyên tử khác số neutron nhưng cùng 6 proton đều thuộc cùng nguyên tố Carbon.",
+    "en": "Two atoms with different neutrons but both 6 protons belong to the same element Carbon."
+   }
+  },
+  "symbol": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"71\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#166534\">H</text><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"128\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#166534\">1 chữ hoa</text><text class=\"en\" x=\"71\" y=\"145\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">1 capital</text></g><rect x=\"143\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e40af\">Na</text><text x=\"200\" y=\"124\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">Chữ hoa</text><text x=\"200\" y=\"146\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">+ thường</text><text x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Cap + lower</text><rect x=\"272\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"329\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#9a3412\">Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"128\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#9a3412\">Từ Latinh</text><text class=\"en\" x=\"329\" y=\"145\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">From Latin</text></g></svg>",
+   "alt": {
+    "vi": "Ba thẻ kí hiệu hoá học: H một chữ hoa, Na hoa và thường, Fe từ tiếng Latinh.",
+    "en": "Three chemical symbol cards: H (one capital), Na (capital + lowercase), Fe (Latin Ferrum)."
+   }
+  },
+  "period": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"40\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Chu kì 2: 8 nguyên tố (đều có 2 lớp e)</text><text class=\"en\" x=\"200\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Period 2: 8 elements (all have 2 shells)</text></g><rect x=\"16\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"37\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">3</text><text x=\"37\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Li</text><rect x=\"62\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"83\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">4</text><text x=\"83\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Be</text><rect x=\"108\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"129\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">5</text><text x=\"129\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">B</text><rect x=\"154\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"175\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">6</text><text x=\"175\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">C</text><rect x=\"200\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"221\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">7</text><text x=\"221\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">N</text><rect x=\"246\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"267\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">8</text><text x=\"267\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">O</text><rect x=\"292\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"313\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">9</text><text x=\"313\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">F</text><rect x=\"338\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"359\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">10</text><text x=\"359\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ne</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#475569\">Cùng hàng ngang = cùng số lớp electron</text><text class=\"en\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">Same row = same number of electron shells</text></g></svg>",
+   "alt": {
+    "vi": "Hàng ngang chu kì 2 của bảng tuần hoàn gồm các nguyên tố có cùng 2 lớp electron.",
+    "en": "Horizontal row of Period 2 showing elements sharing 2 electron shells."
+   }
+  },
+  "group": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Li (1 e)</text><rect x=\"44\" y=\"84\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Na (1 e)</text><rect x=\"44\" y=\"144\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">K (1 e)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"268\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cùng nhóm A = cùng e</text><text class=\"en\" x=\"268\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Same group = same outer e</text></g></svg>",
+   "alt": {
+    "vi": "Cột dọc nhóm IA gồm Li, Na, K có cùng 1 electron ở lớp ngoài cùng.",
+    "en": "Vertical Group IA column of Li, Na, K all having 1 outer electron."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-symbol-name-sort",
+    "type": "classify",
+    "kind": "real-world",
+    "prompt": {
+     "vi": "Xếp mỗi nguyên tố quen thuộc vào nhóm \"Kí hiệu giống tên tiếng Anh\" hoặc \"Kí hiệu lấy từ tên Latinh\".",
+     "en": "Sort each familiar element into \"Matches English name\" or \"From Latin name\"."
+    },
+    "explain": {
+     "vi": "Kí hiệu hoá học dùng 1 hoặc 2 chữ cái (chữ đầu in hoa, chữ sau in thường), nhiều nguyên tố quen thuộc giữ kí hiệu từ tên Latinh như Fe, Na, Cu, K.",
+     "en": "Chemical symbols use 1 or 2 letters (first uppercase, second lowercase); several familiar elements keep Latin-based symbols like Fe, Na, Cu, and K."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Kí hiệu theo tên tiếng Anh",
+       "en": "From English name"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Kí hiệu theo tên Latinh",
+       "en": "From Latin name"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Carbon (C)",
+       "en": "Carbon (C)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Carbon</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố ghi lớn C — Carbon.",
+       "en": "Element tile showing C — Carbon."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "C là chữ cái đầu của tên tiếng Anh Carbon.",
+       "en": "C comes directly from the English name Carbon."
+      }
+     },
+     {
+      "text": {
+       "vi": "Iron — Sắt (Fe)",
+       "en": "Iron (Fe)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Fe</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Iron</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố ghi lớn Fe — Iron.",
+       "en": "Element tile showing Fe — Iron."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Kí hiệu Fe lấy từ tên Latinh Ferrum, không lấy từ Iron (để tránh trùng I của Iodine).",
+       "en": "Fe comes from the Latin name Ferrum rather than English Iron."
+      }
+     },
+     {
+      "text": {
+       "vi": "Sodium — Natri (Na)",
+       "en": "Sodium (Na)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Na</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sodium</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố ghi lớn Na — Sodium.",
+       "en": "Element tile showing Na — Sodium."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Kí hiệu Na xuất phát từ tên Latinh Natrium.",
+       "en": "Na comes from the Latin name Natrium."
+      }
+     },
+     {
+      "text": {
+       "vi": "Oxygen (O)",
+       "en": "Oxygen (O)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Oxygen</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố ghi lớn O — Oxygen.",
+       "en": "Element tile showing O — Oxygen."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "O là chữ cái đầu của tên tiếng Anh Oxygen.",
+       "en": "O comes directly from the English name Oxygen."
+      }
+     },
+     {
+      "text": {
+       "vi": "Copper — Đồng (Cu)",
+       "en": "Copper (Cu)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Cu</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Copper</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố ghi lớn Cu — Copper.",
+       "en": "Element tile showing Cu — Copper."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Kí hiệu Cu lấy từ tên Latinh Cuprum.",
+       "en": "Cu comes from the Latin name Cuprum."
+      }
+     },
+     {
+      "text": {
+       "vi": "Calcium (Ca)",
+       "en": "Calcium (Ca)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Ca</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Calcium</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố ghi lớn Ca — Calcium.",
+       "en": "Element tile showing Ca — Calcium."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Ca là hai chữ cái đầu của tên tiếng Anh Calcium.",
+       "en": "Ca comes from the first two letters of English Calcium."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Bình nói: “Nước (H₂O) là một nguyên tố hoá học vì nó chỉ là một chất tinh khiết.” Bình nói đúng hay sai? Giải thích.",
+   "en": "Binh says: \"Water (H₂O) is a chemical element because it is a single pure substance.\" Is Binh right or wrong? Explain."
+  },
+  "points": [
+   {
+    "vi": "Bình nói sai: nước là một hợp chất, không phải nguyên tố hoá học.",
+    "en": "Binh is wrong: water is a compound, not a chemical element."
+   },
+   {
+    "vi": "Nguyên tố hoá học chỉ gồm các nguyên tử có cùng số proton trong hạt nhân.",
+    "en": "A chemical element consists of atoms with the same number of protons."
+   },
+   {
+    "vi": "Phân tử nước (H₂O) tạo từ hai nguyên tố khác nhau là hydrogen (H) và oxygen (O).",
+    "en": "Water (H₂O) is made of two different elements: hydrogen (H) and oxygen (O)."
+   }
+  ],
+  "model": {
+   "vi": "Bình nói sai. Nguyên tố hoá học là tập hợp những nguyên tử có cùng số proton. Nước tuy là một chất tinh khiết nhưng mỗi phân tử H₂O được tạo từ hai nguyên tố hoá học khác nhau là hydrogen (H) và oxygen (O), nên nước là hợp chất.",
+   "en": "Binh is wrong. A chemical element consists of atoms with the same proton number. Although water is a pure substance, each H₂O molecule contains two different elements—hydrogen (H) and oxygen (O)—so water is a compound."
+  },
+  "explain": {
+   "vi": "Hợp chất có thể là chất tinh khiết, nhưng được tạo nên từ hai nguyên tố hoá học trở lên.",
+   "en": "A compound can be a pure substance, yet it is made from two or more chemical elements."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"64\" width=\"84\" height=\"106\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"126\" y1=\"114\" x2=\"167\" y2=\"114\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"174,114 167,117.2 167,110.9\" fill=\"#0284c7\"/><circle cx=\"248\" cy=\"110\" r=\"64\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"248\" cy=\"100\" r=\"22\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><text x=\"248\" y=\"107\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">O</text><circle cx=\"218\" cy=\"130\" r=\"14\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"218\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"278\" cy=\"130\" r=\"14\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"278\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"352\" cy=\"110\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"352\" y=\"118\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Cốc nước tinh khiết phóng to thành phân tử H2O gồm 1 O đỏ, 2 H trắng.",
+    "en": "Pure water glass magnified into H2O molecules of 1 red O and 2 white H spheres with ?."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

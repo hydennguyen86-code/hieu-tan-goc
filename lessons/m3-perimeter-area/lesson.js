@@ -489,3 +489,143 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-perimeter-area", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><text x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Cùng 12 m rào</text><rect x=\"24\" y=\"96\" width=\"150\" height=\"30\" fill=\"#dcfce7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><path d=\"M54,96V126M84,96V126M114,96V126M144,96V126\" stroke=\"#92400e\" stroke-width=\"1.5\"/><text x=\"99\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">A: 5 × 1</text><rect x=\"236\" y=\"58\" width=\"90\" height=\"90\" fill=\"#dcfce7\" stroke=\"#92400e\" stroke-width=\"2.5\"/><path d=\"M266,58V148M296,58V148M236,88H326M236,118H326\" stroke=\"#92400e\" stroke-width=\"1.5\"/><text x=\"281\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">B: 3 × 3</text><circle cx=\"200\" cy=\"112\" r=\"20\" fill=\"#ea580c\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+  "alt": {
+   "vi": "Hai vườn A (5×1) và B (3×3) cùng 12 m hàng rào",
+   "en": "Gardens A (5x1) and B (3x3) both with 12 m fence"
+  }
+ },
+ "figures": {
+  "p-which": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"56\" y=\"48\" width=\"220\" height=\"124\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#ea580c\" stroke-width=\"7\"/><circle cx=\"334\" cy=\"110\" r=\"26\" fill=\"#ea580c\"/><text x=\"334\" y=\"120\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Mảnh vườn có đường viền hàng rào tô cam đậm",
+    "en": "Garden with bold orange perimeter fence"
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"40\" y=\"44\" width=\"168\" height=\"92\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"44\" x2=\"208\" y2=\"44\" stroke=\"#dc2626\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"44\" x2=\"40\" y2=\"136\" stroke=\"#dc2626\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">6 cm</text><text x=\"20\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">2</text><rect x=\"224\" y=\"54\" width=\"158\" height=\"84\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"303\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Bi: 6 + 2</text><text x=\"303\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">= 8 cm?</text><circle cx=\"356\" cy=\"176\" r=\"22\" fill=\"#ea580c\"/><text x=\"356\" y=\"185\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "Hình chữ nhật 6×2 chỉ tô đậm 2 cạnh kèm lời Bi 6+2=8?",
+    "en": "Rectangle 6x2 with only 2 sides highlighted and Bi 6+2=8?"
+   }
+  },
+  "p-square": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"66\" y=\"46\" width=\"120\" height=\"120\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M106,46V166M146,46V166M66,86H186M66,126H186\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"126\" y=\"36\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">3 cm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Chu vi: ? cm</text><text class=\"en\" x=\"294\" y=\"105\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Perimeter: ? cm</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">Diện tích: ? cm²</text><text class=\"en\" x=\"294\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#16a34a\">Area: ? cm²</text></g></svg>",
+   "alt": {
+    "vi": "Hình vuông 3×3 ô hỏi chu vi và diện tích",
+    "en": "3x3 square grid asking perimeter and area"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"44\" y=\"60\" width=\"138\" height=\"92\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><path d=\"M90,60V152M136,60V152M44,106H182\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><rect x=\"182\" y=\"60\" width=\"138\" height=\"92\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><text x=\"113\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">3 cm</text><text x=\"251\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 3 cm</text><text x=\"251\" y=\"116\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">? cm²</text></svg>",
+   "alt": {
+    "vi": "Hình 3×2 kéo dài gấp đôi thành 6×2",
+    "en": "3x2 rectangle doubled to 6x2"
+   }
+  },
+  "p-number": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"48\" width=\"220\" height=\"104\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><text x=\"186\" y=\"36\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">7 cm</text><text x=\"342\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">3 cm</text><rect x=\"92\" y=\"168\" width=\"216\" height=\"40\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Chu vi = ? cm</text></svg>",
+   "alt": {
+    "vi": "Hình chữ nhật 7 cm × 3 cm hỏi chu vi",
+    "en": "Rectangle 7 cm x 3 cm asking perimeter"
+   }
+  },
+  "a-tiles": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"128\" y=\"34\" width=\"144\" height=\"114\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"26\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4 m</text><text x=\"286\" y=\"98\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Diện tích nền nhà: ?</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Floor area: ?</text></g></svg>",
+   "alt": {
+    "vi": "Sàn 4×3 ô vuông 1 m hỏi số tấm xốp",
+    "en": "4x3 meter floor grid asking number of tiles"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nhìn hình chữ nhật 6 cm × 2 cm. Bi tính chu vi là 6 + 2 = 8 cm. Bi sai ở đâu?"
+ },
+ "optionPics": {
+  "a-tiles": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"60\" y=\"20\" width=\"80\" height=\"60\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M80,20V80M100,20V80M120,20V80M60,40H140M60,60H140\" stroke=\"#64748b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">12 tấm</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">12 tiles</text></g></svg>",
+    "alt": {
+     "vi": "12 tấm xốp kèm lưới 4×3",
+     "en": "12 tiles with 4x3 grid"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"54\" y=\"20\" width=\"92\" height=\"60\" rx=\"4\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">14 tấm</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">14 tiles</text></g></svg>",
+    "alt": {
+     "vi": "14 tấm xốp kèm viền ngoài",
+     "en": "14 tiles with outer frame"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"56,78 56,22 144,22\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">7 tấm</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">7 tiles</text></g></svg>",
+    "alt": {
+     "vi": "7 tấm xốp kèm 2 cạnh góc",
+     "en": "7 tiles with 2 sides"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "area": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"100\" y=\"32\" width=\"200\" height=\"100\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M150,32V132M200,32V132M250,32V132M100,82H300\" stroke=\"#64748b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Diện tích = 8 cm²</text><text class=\"en\" x=\"200\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Area = 8 cm²</text></g></svg>",
+   "alt": {
+    "vi": "Hình chữ nhật phủ kín 8 ô vuông 1 cm²",
+    "en": "Rectangle covered by 8 unit squares"
+   }
+  },
+  "peri-formula": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><line x1=\"90\" y1=\"44\" x2=\"310\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"90\" y1=\"128\" x2=\"310\" y2=\"128\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"90\" y1=\"44\" x2=\"90\" y2=\"128\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"310\" y1=\"44\" x2=\"310\" y2=\"128\" stroke=\"#64748b\" stroke-width=\"5\"/><text x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">(dài + rộng) × 2</text></svg>",
+   "alt": {
+    "vi": "Hình chữ nhật 2 cạnh dài xanh và 2 cạnh rộng cam",
+    "en": "Rectangle with 2 blue lengths and 2 orange widths"
+   }
+  },
+  "units": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"22\" y=\"34\" width=\"168\" height=\"152\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"50\" y1=\"86\" x2=\"162\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chu vi: cm</text><text class=\"en\" x=\"106\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Perimeter: cm</text></g><rect x=\"210\" y=\"34\" width=\"168\" height=\"152\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"264\" y=\"54\" width=\"60\" height=\"56\" rx=\"4\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Diện tích: cm²</text><text class=\"en\" x=\"294\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Area: cm²</text></g></svg>",
+   "alt": {
+    "vi": "So sánh đơn vị Chu vi cm và Diện tích cm²",
+    "en": "Comparing perimeter cm vs area sq cm"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Vườn A (5 m × 1 m) và B (3 m × 3 m) cùng chu vi 12 m. Vườn nào trồng nhiều rau hơn? Vì sao?",
+   "en": "Garden A (5 m x 1 m) and Garden B (3 m x 3 m) both have a 12 m fence. Which grows more vegetables? Why?"
+  },
+  "points": [
+   {
+    "vi": "Diện tích vườn A là 5 × 1 = 5 m², vườn B là 3 × 3 = 9 m².",
+    "en": "Garden A area is 5 x 1 = 5 sq m; Garden B is 3 x 3 = 9 sq m."
+   },
+   {
+    "vi": "Vườn B trồng được nhiều rau hơn vì có diện tích lớn hơn.",
+    "en": "Garden B grows more vegetables because it has a larger area."
+   }
+  ],
+  "model": {
+   "vi": "Vườn A có diện tích 5 × 1 = 5 m². Vườn B có diện tích 3 × 3 = 9 m². Vậy vườn B trồng được nhiều rau hơn.",
+   "en": "Garden A has area 5 x 1 = 5 sq m. Garden B has area 3 x 3 = 9 sq m. So Garden B grows more vegetables."
+  },
+  "explain": {
+   "vi": "Hai hình cùng chu vi vẫn có thể có diện tích rất khác nhau; diện tích quyết định phần đất trồng bên trong.",
+   "en": "Two shapes with the same perimeter can have very different areas, and area decides the planting space inside."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"24\" y=\"72\" width=\"150\" height=\"30\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><path d=\"M54,72V102M84,72V102M114,72V102M144,72V102\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"99\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">A: ? m²</text><rect x=\"236\" y=\"44\" width=\"90\" height=\"90\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M266,44V134M296,44V134M236,74H326M236,104H326\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"281\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">B: ? m²</text><text x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Cùng 12 m rào</text></svg>",
+   "alt": {
+    "vi": "Vườn A (5×1) và B (3×3) cùng 12 m rào hỏi diện tích",
+    "en": "Gardens A (5x1) and B (3x3) asking areas"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

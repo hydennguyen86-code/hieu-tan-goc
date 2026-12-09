@@ -487,7 +487,7 @@ test('the lesson comparison and rounding pictures preserve their worked examples
 });
 
 test('question ids are unique and MCQs and their variants have one correct, distinct choice', () => {
-  assert.equal(questions.length, 18);
+  assert.equal(questions.length, 19);   // + the own-words question a-own
   assert.ok(questions.every((q) => typeof q.id === 'string' && q.id.length > 0));
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length);
   for (const q of questions) {

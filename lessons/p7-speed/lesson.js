@@ -592,3 +592,160 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("p7-speed", {
+ "figures": {
+  "p-fair": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"20\" width=\"168\" height=\"124\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"212\" y=\"20\" width=\"168\" height=\"124\" rx=\"12\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hoa</text><text class=\"en\" x=\"104\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Hoa</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"100\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#334155\">s = ?  |  t = ?</text><text class=\"en\" x=\"104\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334155\">s = ?  |  t = ?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Lan</text><text class=\"en\" x=\"296\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Lan</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"100\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#334155\">s = ?  |  t = ?</text><text class=\"en\" x=\"296\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334155\">s = ?  |  t = ?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Ai nhanh hơn?</text><text class=\"en\" x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Who is faster?</text></g></svg>",
+   "alt": {
+    "vi": "Hai bạn Hoa và Lan đạp xe kèm hai ô trống quãng đường và thời gian dấu hỏi.",
+    "en": "Hoa and Lan cycling with empty distance and time question-mark slots."
+   }
+  },
+  "p-convert": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"64\" width=\"136\" height=\"84\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"92\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">15 m/s</text><line x1=\"168\" y1=\"106\" x2=\"219\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"228,106 219,110.1 219,102\" fill=\"#2563eb\"/><rect x=\"236\" y=\"64\" width=\"140\" height=\"84\" rx=\"14\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"306\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">? km/h</text></svg>",
+   "alt": {
+    "vi": "Báo chạy với tốc độ 15 m/s nối mũi tên đổi đơn vị sang ? km/h.",
+    "en": "Running cheetah labelled 15 m/s with conversion arrow to ? km/h."
+   }
+  },
+  "p-average": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"34\" width=\"174\" height=\"92\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"208\" y=\"34\" width=\"174\" height=\"92\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"105\" y=\"68\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">600 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">5 phút</text><text class=\"en\" x=\"105\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">5 min</text></g><text x=\"295\" y=\"68\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">600 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">3 phút</text><text class=\"en\" x=\"295\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">3 min</text></g><rect x=\"82\" y=\"148\" width=\"236\" height=\"52\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">v = ? m/phút</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">v = ? m/min</text></g></svg>",
+   "alt": {
+    "vi": "Hai chặng 600 m trong 5 phút và 600 m trong 3 phút, hỏi tốc độ trung bình.",
+    "en": "Two-leg journey: 600 m in 5 min and 600 m in 3 min, asking average speed."
+   }
+  }
+ },
+ "cards": {
+  "units": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"66\" width=\"96\" height=\"84\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"282\" y=\"66\" width=\"96\" height=\"84\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"70\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">m/s</text><text x=\"330\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">km/h</text><line x1=\"126\" y1=\"86\" x2=\"266\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"274,86 266,89.6 266,82.4\" fill=\"#2563eb\"/><line x1=\"274\" y1=\"130\" x2=\"134\" y2=\"130\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><polygon points=\"126,130 134,126.4 134,133.6\" fill=\"#16a34a\"/><text x=\"200\" y=\"74\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">× 3,6</text><text x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">: 3,6</text></svg>",
+   "alt": {
+    "vi": "Hai mũi tên đổi đơn vị: m/s nhân 3,6 ra km/h và km/h chia 3,6 ra m/s.",
+    "en": "Two unit conversion arrows: m/s times 3.6 gives km/h; km/h divided by 3.6 gives m/s."
+   }
+  },
+  "flat": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"56\" y1=\"184\" x2=\"366\" y2=\"184\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"56\" y1=\"184\" x2=\"56\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"64\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">s</text><text x=\"366\" y=\"202\" text-anchor=\"end\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">t</text><polyline points=\"56,184 126,64 236,64 346,30\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"134\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">Nhanh</text><text class=\"en\" x=\"122\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Fast</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"182\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#dc2626\">Đứng yên</text><text class=\"en\" x=\"182\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">Stopped</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"78\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#16a34a\">Chậm</text><text class=\"en\" x=\"316\" y=\"94\" text-anchor=\"middle\" font-size=\"13\" fill=\"#16a34a\">Slow</text></g></svg>",
+   "alt": {
+    "vi": "Đồ thị s–t có 3 đoạn: dốc mạnh đi nhanh, nằm ngang đứng yên và dốc thoải đi chậm.",
+    "en": "Distance-time graph with steep fast segment, flat stationary segment, and gentle slow segment."
+   }
+  },
+  "to-braking": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"136\" height=\"72\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"88\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Tốc độ lớn</text><text class=\"en\" x=\"88\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">High speed</text></g><line x1=\"164\" y1=\"78\" x2=\"217\" y2=\"78\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"226,78 217,82.1 217,74\" fill=\"#dc2626\"/><rect x=\"234\" y=\"42\" width=\"146\" height=\"72\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Giữ xa hơn</text><text class=\"en\" x=\"307\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Keep wider</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Khoảng cách an toàn</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Safe distance</text></g></svg>",
+   "alt": {
+    "vi": "Xe tốc độ lớn hơn cần khoảng cách an toàn xa hơn.",
+    "en": "Higher vehicle speed requires a greater safe following distance."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-speed-measure-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Sắp các bước đo tốc độ chạy của một chiếc xe đồ chơi trên bàn bằng thước mét và đồng hồ bấm giây.",
+     "en": "Order the steps to measure a toy car's speed on a table using a metre rule and a stopwatch."
+    },
+    "explain": {
+     "vi": "Để đo tốc độ chính xác, con đo quãng đường s, đo thời gian t nhiều lần lấy trung bình rồi tính v = s : t.",
+     "en": "For accurate speed measurement, measure distance s, time several runs for an average t, then compute v = s : t."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Đo quãng đường s bằng thước",
+       "en": "Measure distance s with ruler"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"48\" width=\"152\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"48\" y1=\"48\" x2=\"48\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"82\" y1=\"48\" x2=\"82\" y2=\"68\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"116\" y1=\"48\" x2=\"116\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"150\" y1=\"48\" x2=\"150\" y2=\"68\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">s (m)</text></svg>",
+      "alt": {
+       "vi": "Thước kẻ đo độ dài đoạn đường từ vạch xuất phát đến đích.",
+       "en": "Ruler measuring track distance from start line to finish line."
+      }
+     },
+     {
+      "text": {
+       "vi": "Thả xe, bấm đo thời gian",
+       "en": "Release car and time run"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"64\" width=\"56\" height=\"24\" rx=\"6\" fill=\"#64748b\"/><circle cx=\"42\" cy=\"90\" r=\"7\" fill=\"#1e293b\"/><circle cx=\"70\" cy=\"90\" r=\"7\" fill=\"#1e293b\"/><circle cx=\"144\" cy=\"74\" r=\"28\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"144\" y1=\"74\" x2=\"158\" y2=\"58\" stroke=\"#1e293b\" stroke-width=\"3\"/></svg>",
+      "alt": {
+       "vi": "Xe đồ chơi chạy qua vạch đích cùng đồng hồ bấm giây.",
+       "en": "Toy car crossing the finish line beside a stopwatch."
+      }
+     },
+     {
+      "text": {
+       "vi": "Lặp 3 lần lấy trung bình",
+       "en": "Repeat 3 times for average"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"30\" y=\"20\" width=\"140\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">t₁, t₂, t₃</text><line x1=\"50\" y1=\"72\" x2=\"150\" y2=\"72\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">(t₁ + t₂ + t₃) : 3</text></svg>",
+      "alt": {
+       "vi": "Sổ tay ghi 3 lần đo thời gian t1, t2, t3 và giá trị trung bình.",
+       "en": "Notebook recording three time trials t1, t2, t3 and their average."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tính tốc độ v = s:t",
+       "en": "Compute speed using v = s : t"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"28\" width=\"152\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">v = s : t</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">(m/s)</text></svg>",
+      "alt": {
+       "vi": "Bảng công thức tính tốc độ v = s : t với đơn vị m/s.",
+       "en": "Formula card showing speed v = s : t in m/s."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bước đầu là vạch hai mốc xuất phát – đích và dùng thước đo chính xác quãng đường s.",
+     "en": "First mark start and finish lines and measure distance s with a ruler."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Nhìn đồ thị quãng đường – thời gian có một đoạn nằm ngang song song trục thời gian, Nam bảo: “Đoạn này xe đang chạy đều trên đường bằng phẳng.” Nam hiểu sai ở đâu?",
+   "en": "Looking at a horizontal flat segment on a distance–time graph, Nam says: \"Here the bike is riding steadily on a flat road.\" Where is Nam wrong?"
+  },
+  "points": [
+   {
+    "vi": "Đồ thị s–t không vẽ con đường mà cho biết quãng đường thay đổi theo thời gian.",
+    "en": "A distance–time graph is not a map of the road; it shows distance changing over time."
+   },
+   {
+    "vi": "Ở đoạn nằm ngang, thời gian vẫn tăng nhưng quãng đường s không đổi.",
+    "en": "Along a horizontal segment, time increases while distance s stays constant."
+   },
+   {
+    "vi": "Quãng đường không đổi nghĩa là xe đang đứng yên (tốc độ bằng 0), không phải chạy đều.",
+    "en": "Constant distance means the bike is stopped (zero speed), not moving steadily."
+   }
+  ],
+  "model": {
+   "vi": "Nam nhầm đồ thị quãng đường – thời gian với hình dạng con đường. Trên đồ thị s–t, đoạn nằm ngang cho thấy thời gian vẫn trôi nhưng quãng đường s không hề tăng thêm, nghĩa là xe đang đứng yên (tốc độ bằng 0) chứ không phải đang chạy đều.",
+   "en": "Nam mistook the distance–time graph for the shape of the road. On an s–t graph, a horizontal line shows time passing with zero change in distance, meaning the bike is stopped (speed 0), not moving steadily."
+  },
+  "explain": {
+   "vi": "Trên đồ thị quãng đường – thời gian, đoạn nằm ngang luôn biểu diễn trạng thái đứng yên.",
+   "en": "On a distance–time graph, a horizontal line always represents an object at rest."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"52\" y1=\"184\" x2=\"361\" y2=\"184\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"368,184 361,187.2 361,180.9\" fill=\"#1e293b\"/><line x1=\"52\" y1=\"184\" x2=\"52\" y2=\"29\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"52,22 55.2,29 48.9,29\" fill=\"#1e293b\"/><rect x=\"132\" y=\"82\" width=\"112\" height=\"36\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><polyline points=\"52,184 140,100 236,100 344,36\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\"/><text x=\"188\" y=\"72\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"362\" y=\"206\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">t</text><text x=\"36\" y=\"36\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">s</text></svg>",
+   "alt": {
+    "vi": "Đồ thị s–t có đoạn đầu đi lên, đoạn giữa nằm ngang được khoanh nhẹ, đoạn cuối đi lên.",
+    "en": "Distance-time graph rising, flattening in a highlighted middle section, then rising again."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

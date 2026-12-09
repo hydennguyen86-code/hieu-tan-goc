@@ -605,3 +605,252 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-triangle-perpendicular-altitudes", {
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-orthocenter-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi tam giác vào đúng vị trí của trực tâm H (giao điểm ba đường cao).",
+     "en": "Sort each triangle by where its orthocentre H (meeting point of altitudes) lies."
+    },
+    "explain": {
+     "vi": "Vị trí trực tâm H phụ thuộc vào dạng góc: tam giác nhọn thì H ở trong, tam giác vuông thì H tại đỉnh góc vuông, tam giác tù thì H ở ngoài.",
+     "en": "Orthocentre H lies inside an acute triangle, at the right-angle vertex of a right triangle, and outside an obtuse triangle."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Trong tam giác",
+       "en": "Inside triangle"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Tại đỉnh góc vuông",
+       "en": "At right-angle vertex"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Ngoài tam giác",
+       "en": "Outside triangle"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Tam giác nhọn 50°, 60°, 70°",
+       "en": "Acute triangle 50°, 60°, 70°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"117.0,198.0 218.8,21.7 283.0,198.0\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"210\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">50°</text><text x=\"166\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text><text x=\"242\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">70°</text></svg>",
+      "alt": {
+       "vi": "Tam giác nhọn có ba góc 50 độ, 60 độ và 70 độ đều nhỏ hơn 90 độ.",
+       "en": "Acute triangle with angles 50, 60, and 70 degrees, all less than 90 degrees."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Trong tam giác nhọn, cả ba đường cao đều nằm bên trong nên trực tâm H nằm trong tam giác.",
+       "en": "In an acute triangle, all three altitudes lie inside, so H is inside."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác vuông 90°, 35°, 55°",
+       "en": "Right triangle 90°, 35°, 55°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"86,28 86,194 323.1,194\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M108,194 L108,172 L86,172\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\"/><text x=\"116\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">55°</text><text x=\"234\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">35°</text></svg>",
+      "alt": {
+       "vi": "Tam giác vuông có góc vuông 90 độ cùng hai góc nhọn 35 độ và 55 độ.",
+       "en": "Right triangle with a 90-degree angle and acute angles of 35 and 55 degrees."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Trong tam giác vuông, hai cạnh góc vuông chính là hai đường cao nên chúng cắt nhau tại đỉnh góc vuông.",
+       "en": "In a right triangle, the two legs are altitudes, meeting at the right-angle vertex."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác tù 120°, 30°, 30°",
+       "en": "Obtuse triangle 120°, 30°, 30°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,188 200,88.7 372,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"132\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">120°</text><text x=\"116\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">30°</text><text x=\"284\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">30°</text></svg>",
+      "alt": {
+       "vi": "Tam giác tù có một góc 120 độ và hai góc 30 độ.",
+       "en": "Obtuse triangle with one 120-degree angle and two 30-degree angles."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Trong tam giác tù, hai đường cao hạ xuống phần kéo dài của cạnh nên trực tâm H nằm ngoài tam giác.",
+       "en": "In an obtuse triangle, extended altitudes meet outside the triangle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác đều ba góc 60°",
+       "en": "Equilateral triangle with three 60°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"101,196 200,24.5 299,196\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text><text x=\"148\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text><text x=\"252\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">60°</text></svg>",
+      "alt": {
+       "vi": "Tam giác đều có ba cạnh bằng nhau và ba góc đều bằng 60 độ.",
+       "en": "Equilateral triangle with three equal sides and three 60-degree angles."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Tam giác đều là tam giác nhọn nên trực tâm H nằm bên trong tam giác.",
+       "en": "An equilateral triangle is acute, so its orthocentre H lies inside."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác vuông cân tại A",
+       "en": "Isosceles right triangle at A"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"120,28 120,192 284,192\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M142,192 L142,170 L120,170\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\"/><line x1=\"112\" y1=\"110\" x2=\"128\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"202\" y1=\"184\" x2=\"202\" y2=\"200\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"102\" y=\"198\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text></svg>",
+      "alt": {
+       "vi": "Tam giác vuông cân có góc vuông tại đỉnh A và hai cạnh góc vuông bằng nhau.",
+       "en": "Isosceles right triangle with right angle at vertex A and two equal legs."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Đây vẫn là tam giác vuông tại A nên trực tâm H trùng ngay với đỉnh góc vuông A.",
+       "en": "This is a right triangle at A, so H lies right at vertex A."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tam giác tù 110°, 40°, 30°",
+       "en": "Obtuse triangle 110°, 40°, 30°"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,190 168.2,72.3 372,190\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"172\" y=\"122\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">110°</text><text x=\"102\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">40°</text><text x=\"278\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">30°</text></svg>",
+      "alt": {
+       "vi": "Tam giác tù có một góc rộng 110 độ cùng hai góc 40 độ và 30 độ.",
+       "en": "Obtuse triangle with a wide 110-degree angle and angles 40 and 30 degrees."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Vì có góc tù 110°, ba đường thẳng chứa đường cao cắt nhau tại điểm H ở ngoài tam giác.",
+       "en": "Because of the 110° obtuse angle, the three altitude lines meet outside."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-well-circumcenter-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Ba ngôi nhà ở ba đỉnh A, B, C muốn đào một giếng cách đều ba nhà. Sắp các bước tìm vị trí giếng trên bản vẽ.",
+     "en": "Three houses at A, B, C want a well equidistant from all three. Order the steps to locate it on a map."
+    },
+    "explain": {
+     "vi": "Điểm trên đường trung trực của đoạn thẳng cách đều hai đầu mút, nên giao điểm O của hai đường trung trực cách đều cả ba đỉnh A, B, C.",
+     "en": "Points on a perpendicular bisector are equidistant from its endpoints, so the intersection O is equidistant from A, B, and C."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Nối ba nhà thành ΔABC",
+       "en": "Join three houses into ΔABC"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"200,46 88,188 312,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"200,26 186,38 214,38\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"38\" width=\"20\" height=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><polygon points=\"88,166 74,178 102,178\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><rect x=\"78\" y=\"178\" width=\"20\" height=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><polygon points=\"312,166 298,178 326,178\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><rect x=\"302\" y=\"178\" width=\"20\" height=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"224\" y=\"46\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"64\" y=\"196\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"336\" y=\"196\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text></svg>",
+      "alt": {
+       "vi": "Ba ngôi nhà A, B, C được nối lại thành tam giác ABC.",
+       "en": "Three houses A, B, C connected to form triangle ABC."
+      }
+     },
+     {
+      "text": {
+       "vi": "Dựng đường trung trực cạnh AB",
+       "en": "Draw perpendicular bisector of AB"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"200,42 88,188 312,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"94.8\" y1=\"77.3\" x2=\"251.1\" y2=\"197.2\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><polyline points=\"135.5,126.1 146.6,134.6 155.1,123.5\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"144.0\" cy=\"115.0\" r=\"4.5\" fill=\"#1e293b\"/><text x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"68\" y=\"196\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"332\" y=\"196\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"84.8\" y=\"71.3\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">d₁</text></svg>",
+      "alt": {
+       "vi": "Đường trung trực d1 đi qua trung điểm và vuông góc với cạnh AB.",
+       "en": "Perpendicular bisector d1 passing through the midpoint of side AB at right angle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Dựng đường trung trực cạnh BC",
+       "en": "Draw perpendicular bisector of BC"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"200,42 88,188 312,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"94.8\" y1=\"77.3\" x2=\"251.1\" y2=\"197.2\" stroke=\"#64748b\" stroke-width=\"2.2\"/><line x1=\"200\" y1=\"22\" x2=\"200\" y2=\"206\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M216,188 L216,172 L200,172\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"200.0\" cy=\"158.0\" r=\"5.5\" fill=\"#1e293b\"/><text x=\"180\" y=\"34\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"68\" y=\"196\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"332\" y=\"196\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"218.0\" y=\"162.0\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"216\" y=\"42\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">d₂</text><text x=\"84.8\" y=\"71.3\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">d₁</text></svg>",
+      "alt": {
+       "vi": "Đường trung trực d2 của cạnh BC cắt đường trung trực d1 tại điểm O.",
+       "en": "Perpendicular bisector d2 of side BC intersecting d1 at point O."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đào giếng tại giao điểm O",
+       "en": "Dig the well at O"
+      },
+      "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"200,42 88,188 312,188\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"200.0\" y1=\"158.0\" x2=\"200\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><line x1=\"200.0\" y1=\"158.0\" x2=\"88\" y2=\"188\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><line x1=\"200.0\" y1=\"158.0\" x2=\"312\" y2=\"188\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><circle cx=\"200.0\" cy=\"158.0\" r=\"6\" fill=\"#2563eb\"/><text x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"68\" y=\"196\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"332\" y=\"196\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"222.0\" y=\"162.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">O</text></svg>",
+      "alt": {
+       "vi": "Điểm O nối nét đứt bằng nhau tới ba đỉnh A, B, C để đào giếng.",
+       "en": "Point O with equal dashed segments OA, OB, OC marking the well location."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bước đầu nối vị trí ba nhà A, B, C để tạo thành tam giác ΔABC.",
+     "en": "First connect the three houses A, B, C to form ΔABC."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "explain",
+  "prompt": {
+   "vi": "Phân biệt mục đích khi tìm hai điểm sau trong cùng một tam giác ΔABC: giao điểm ba đường phân giác I và giao điểm ba đường trung trực O. Khi nào chọn I, khi nào chọn O?",
+   "en": "Distinguish the purpose of two points in ΔABC: incentre I (angle bisectors) and circumcentre O (perpendicular bisectors). When do you pick I, and when O?"
+  },
+  "points": [
+   {
+    "vi": "Giao điểm ba đường phân giác I cách đều ba cạnh của tam giác.",
+    "en": "Incentre I (three angle bisectors) is equidistant from the three sides."
+   },
+   {
+    "vi": "Giao điểm ba đường trung trực O cách đều ba đỉnh của tam giác.",
+    "en": "Circumcentre O (three perpendicular bisectors) is equidistant from the three vertices."
+   },
+   {
+    "vi": "Chọn I để cách đều ba cạnh (con đường); chọn O để cách đều ba đỉnh (ngôi nhà).",
+    "en": "Pick I to stay equidistant from three roads (sides); pick O to stay equidistant from three houses (vertices)."
+   }
+  ],
+  "model": {
+   "vi": "Chọn giao điểm ba đường phân giác I khi cần một điểm cách đều ba cạnh (như ba con đường quanh công viên). Chọn giao điểm ba đường trung trực O khi cần một điểm cách đều ba đỉnh (như ba ngôi nhà ở ba góc).",
+   "en": "Pick the incentre I when a point must be equidistant from the three sides (like three park roads). Pick the circumcentre O when it must be equidistant from the three vertices (like three houses)."
+  },
+  "explain": {
+   "vi": "Phân giác giữ khoảng cách đều tới hai cạnh, còn trung trực giữ khoảng cách đều tới hai đỉnh.",
+   "en": "Angle bisectors keep equal distance to sides, while perpendicular bisectors keep equal distance to vertices."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><polygon points=\"100,44 34,180 166,180\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"100\" cy=\"138\" r=\"5.5\" fill=\"#2563eb\"/><text x=\"100\" y=\"32\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"24\" y=\"202\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"176\" y=\"202\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"116\" y=\"145\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">I</text><polygon points=\"300,44 234,180 366,180\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"300\" cy=\"128\" r=\"5.5\" fill=\"#2563eb\"/><text x=\"300\" y=\"32\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"224\" y=\"202\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"376\" y=\"202\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"316\" y=\"135\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">O</text></svg>",
+   "alt": {
+    "vi": "Hai tam giác ABC: trái có điểm I bên trong, phải có điểm O bên trong.",
+    "en": "Two triangles ABC: left shows point I inside; right shows point O inside."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

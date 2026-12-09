@@ -694,3 +694,77 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-respiration", {
+ "figures": {
+  "p-where": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"122\" y=\"24\" width=\"156\" height=\"172\" rx=\"34\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2.5\"/><circle cx=\"176\" cy=\"78\" r=\"22\" fill=\"#ddd6fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><ellipse cx=\"230\" cy=\"144\" rx=\"22\" ry=\"12\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M214,144 Q222,136 230,144 Q238,152 246,144\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.8\"/><ellipse cx=\"234\" cy=\"76\" rx=\"20\" ry=\"11\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"94\" y1=\"54\" x2=\"156\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"54\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">Nhân</text><text class=\"en\" x=\"54\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#5b21b6\">Nucleus</text></g><line x1=\"108\" y1=\"154\" x2=\"148\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"54\" y=\"156\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Tế bào chất</text><text class=\"en\" x=\"54\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Cytoplasm</text></g><line x1=\"296\" y1=\"54\" x2=\"254\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lục lạp</text><text class=\"en\" x=\"342\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Chloroplast</text></g><line x1=\"296\" y1=\"158\" x2=\"252\" y2=\"146\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Ti thể</text><text class=\"en\" x=\"342\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Mitochondria</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ tế bào có nhân, tế bào chất, ti thể và lục lạp đều gắn dấu hỏi nhỏ.",
+    "en": "Cell diagram showing nucleus, cytoplasm, mitochondrion, and chloroplast each with a small question mark."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"72\" width=\"176\" height=\"132\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"208\" y=\"72\" width=\"176\" height=\"132\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"108\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"75\" y1=\"108\" x2=\"81\" y2=\"108\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71\" y1=\"119\" x2=\"75\" y2=\"123\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"123\" x2=\"60\" y2=\"129\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"49\" y1=\"119\" x2=\"45\" y2=\"123\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45\" y1=\"108\" x2=\"39\" y2=\"108\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"49\" y1=\"97\" x2=\"45\" y2=\"93\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"93\" x2=\"60\" y2=\"87\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71\" y1=\"97\" x2=\"75\" y2=\"93\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"248\" cy=\"108\" r=\"12\" fill=\"#fde047\"/><circle cx=\"254\" cy=\"105\" r=\"10\" fill=\"#1e293b\"/><circle cx=\"128\" cy=\"140\" r=\"22\" fill=\"#22c55e\"/><rect x=\"122\" y=\"160\" width=\"12\" height=\"30\" fill=\"#92400e\"/><circle cx=\"320\" cy=\"140\" r=\"22\" fill=\"#22c55e\"/><rect x=\"314\" y=\"160\" width=\"12\" height=\"30\" fill=\"#92400e\"/><rect x=\"36\" y=\"14\" width=\"328\" height=\"48\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Ban ngày không hô hấp?</text><text class=\"en\" x=\"200\" y=\"53\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">No respiration by day?</text></g></svg>",
+   "alt": {
+    "vi": "Chia đôi khung: trái ban ngày có nắng, phải ban đêm có trăng, kèm câu hỏi của Lan.",
+    "en": "Split frame: daytime sun on the left, nighttime moon on the right, with Lan asking a question."
+   }
+  },
+  "p-co2": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"54\" width=\"156\" height=\"114\" rx=\"16\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"102\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">1 kg</text><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">1,5 mg CO₂/giờ</text><text class=\"en\" x=\"102\" y=\"147\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">1.5 mg CO₂/h</text></g><line x1=\"186\" y1=\"110\" x2=\"226\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"234,110 226,113.6 226,106.4\" fill=\"#2563eb\"/><rect x=\"242\" y=\"54\" width=\"134\" height=\"114\" rx=\"16\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"309\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">? mg CO₂</text></svg>",
+   "alt": {
+    "vi": "Bao thóc khô 1 kg toả 1,5 mg CO2 mỗi giờ, mũi tên sang nhiều kg dấu hỏi.",
+    "en": "Dry grain sack showing 1 kg gives 1.5 mg CO2/h pointing to multiple kg over hours with ?."
+   }
+  }
+ },
+ "cards": {
+  "myth-night": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"28\" width=\"176\" height=\"164\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#eab308\" stroke-width=\"2\"/><rect x=\"210\" y=\"28\" width=\"176\" height=\"164\" rx=\"14\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"64\" r=\"16\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><path d=\"M306,48 A16,16 0 1,0 318,74 A12,12 0 1,1 306,48 Z\" fill=\"#4f46e5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Ban ngày</text><text class=\"en\" x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Daytime</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"148\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#15803d\">Quang hợp + Hô hấp</text><text class=\"en\" x=\"102\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" fill=\"#15803d\">Photo + Respire</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#3730a3\">Ban đêm</text><text class=\"en\" x=\"298\" y=\"124\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3730a3\">Nighttime</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"148\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#3730a3\">Vẫn hô hấp 24/24</text><text class=\"en\" x=\"298\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" fill=\"#3730a3\">Respires 24/7</text></g></svg>",
+   "alt": {
+    "vi": "Vòng tròn 24 giờ quanh cây: quang hợp chỉ ban ngày, hô hấp diễn ra suốt ngày đêm.",
+    "en": "24-hour cycle around a plant: photosynthesis only in daytime, respiration all day and night."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Để bảo quản lâu dài, thóc gạo thường được phơi thật khô, còn rau củ tươi lại cất trong ngăn mát tủ lạnh. Hai cách này đều dựa trên nguyên tắc nào của hô hấp tế bào?",
+   "en": "For long storage, rice grains are dried thoroughly, while fresh vegetables are kept in a cool fridge. What common principle of cellular respiration do both methods rely on?"
+  },
+  "points": [
+   {
+    "vi": "Cả hai cách đều nhằm làm giảm cường độ hô hấp tế bào của nông sản đến mức tối thiểu.",
+    "en": "Both methods aim to slow cellular respiration in crops to a minimum."
+   },
+   {
+    "vi": "Phơi khô giảm nước, còn tủ lạnh hạ nhiệt độ; cả hai đều làm chậm hô hấp tế bào.",
+    "en": "Drying removes water and refrigeration lowers temperature; both slow down respiration."
+   },
+   {
+    "vi": "Nhờ hô hấp chậm lại, chất hữu cơ ít bị tiêu hao nên nông sản giữ được lâu, không hỏng.",
+    "en": "Slower respiration preserves organic nutrients so food stays fresh and lasts longer."
+   }
+  ],
+  "model": {
+   "vi": "Cả hai cách đều nhằm giảm cường độ hô hấp tế bào để giữ chất dinh dưỡng và tránh hư hỏng. Phơi khô thóc làm giảm nước (nguyên liệu và môi trường cho hô hấp), còn để rau củ trong tủ lạnh làm hạ nhiệt độ để tế bào hô hấp chậm lại.",
+   "en": "Both methods slow cellular respiration to preserve nutrients and prevent spoilage. Drying rice reduces water needed for respiration, while refrigerating vegetables lowers temperature so cells respire much more slowly."
+  },
+  "explain": {
+   "vi": "Bảo quản nông sản hiệu quả dựa trên việc hạ nước, hạ nhiệt độ hoặc tăng CO₂ để làm chậm hô hấp tế bào.",
+   "en": "Effective crop storage lowers water or temperature, or raises CO₂, to slow cellular respiration."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"150\" cy=\"44\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"167\" y1=\"44\" x2=\"173\" y2=\"44\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"56\" x2=\"166\" y2=\"60\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"61\" x2=\"150\" y2=\"67\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"138\" y1=\"56\" x2=\"134\" y2=\"60\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"133\" y1=\"44\" x2=\"127\" y2=\"44\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"138\" y1=\"32\" x2=\"134\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"27\" x2=\"150\" y2=\"21\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"32\" x2=\"166\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"28,154 172,154 156,120 44,120\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Phơi khô thóc</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Sun-dry grain</text></g><rect x=\"248\" y=\"34\" width=\"104\" height=\"126\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"248\" y1=\"84\" x2=\"352\" y2=\"84\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"282\" cy=\"120\" r=\"14\" fill=\"#22c55e\"/><circle cx=\"318\" cy=\"122\" r=\"12\" fill=\"#fb923c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Ngăn mát tủ lạnh</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Cool fridge</text></g></svg>",
+   "alt": {
+    "vi": "Trái: sân phơi thóc dưới nắng; phải: rau củ tươi bảo quản trong ngăn mát tủ lạnh.",
+    "en": "Left: drying rice grains in the sun; right: fresh vegetables stored in a cool fridge."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

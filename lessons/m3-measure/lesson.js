@@ -521,3 +521,140 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-measure", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"120\" width=\"352\" height=\"46\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"38\" y1=\"120\" x2=\"38\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"59\" y1=\"120\" x2=\"59\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"80\" y1=\"120\" x2=\"80\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"101\" y1=\"120\" x2=\"101\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"122\" y1=\"120\" x2=\"122\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"143\" y1=\"120\" x2=\"143\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"164\" y1=\"120\" x2=\"164\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"185\" y1=\"120\" x2=\"185\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"206\" y1=\"120\" x2=\"206\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"227\" y1=\"120\" x2=\"227\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"248\" y1=\"120\" x2=\"248\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"269\" y1=\"120\" x2=\"269\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"290\" y1=\"120\" x2=\"290\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"311\" y1=\"120\" x2=\"311\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"332\" y1=\"120\" x2=\"332\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"353\" y1=\"120\" x2=\"353\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"38\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0</text><text x=\"59\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">1</text><text x=\"311\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">13</text><rect x=\"59\" y=\"88\" width=\"236\" height=\"20\" rx=\"4\" fill=\"#2563eb\"/><polygon points=\"295,88 311,98 295,108\" fill=\"#ea580c\"/><text x=\"196\" y=\"58\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">Bi: 13 cm ?</text><circle cx=\"354\" cy=\"52\" r=\"18\" fill=\"#ea580c\"/><text x=\"354\" y=\"59\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bút chì đặt từ vạch 1 đến 13 trên thước kèm lời Bi 13 cm?",
+    "en": "Pencil from 1 to 13 on ruler with Bi asking 13 cm?"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"40\" y=\"116\" width=\"320\" height=\"48\" rx=\"6\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"70\" y1=\"116\" x2=\"70\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"170\" y1=\"116\" x2=\"170\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"270\" y1=\"116\" x2=\"270\" y2=\"144\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"70\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0 cm</text><text x=\"170\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 cm</text><text x=\"270\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2 cm</text><ellipse cx=\"102\" cy=\"96\" rx=\"26\" ry=\"11\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle cx=\"256\" cy=\"68\" r=\"24\" fill=\"#ea580c\"/><text x=\"256\" y=\"77\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Hạt gạo nhỏ giữa vạch 0 và 1 cm của thước không có mm",
+    "en": "Tiny rice grain between 0 and 1 cm on ruler without mm"
+   }
+  },
+  "p-heavy": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><ellipse cx=\"86\" cy=\"86\" rx=\"46\" ry=\"54\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"2.5\"/><rect x=\"292\" y=\"108\" width=\"36\" height=\"30\" rx=\"4\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"150\" y1=\"164\" x2=\"250\" y2=\"164\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"200,164 186,196 214,196\" fill=\"#2563eb\"/><circle cx=\"200\" cy=\"96\" r=\"24\" fill=\"#ea580c\"/><text x=\"200\" y=\"105\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bóng bay to bên trái và cục sắt nhỏ bên phải trên cân trống",
+    "en": "Large balloon left and small iron block right beside balance"
+   }
+  },
+  "p-cm-mm": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"44\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">3 cm = ? mm</text><rect x=\"40\" y=\"72\" width=\"184\" height=\"22\" rx=\"3\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><rect x=\"40\" y=\"72\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#f472b6\" stroke=\"#a16207\" stroke-width=\"2\"/><polygon points=\"224,72 250,83 224,94\" fill=\"#fde68a\" stroke=\"#a16207\" stroke-width=\"2\"/><polygon points=\"241,79 250,83 241,87\" fill=\"#1e293b\"/><rect x=\"24\" y=\"112\" width=\"320\" height=\"58\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"40\" y1=\"112\" x2=\"40\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"40\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0</text><line x1=\"47\" y1=\"112\" x2=\"47\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"54\" y1=\"112\" x2=\"54\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"61\" y1=\"112\" x2=\"61\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"68\" y1=\"112\" x2=\"68\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"75\" y1=\"112\" x2=\"75\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"82\" y1=\"112\" x2=\"82\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"89\" y1=\"112\" x2=\"89\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"96\" y1=\"112\" x2=\"96\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"103\" y1=\"112\" x2=\"103\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"110\" y1=\"112\" x2=\"110\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"110\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1</text><line x1=\"117\" y1=\"112\" x2=\"117\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"124\" y1=\"112\" x2=\"124\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"131\" y1=\"112\" x2=\"131\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"138\" y1=\"112\" x2=\"138\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"145\" y1=\"112\" x2=\"145\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"152\" y1=\"112\" x2=\"152\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"112\" x2=\"159\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"166\" y1=\"112\" x2=\"166\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"173\" y1=\"112\" x2=\"173\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"180\" y1=\"112\" x2=\"180\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"180\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2</text><line x1=\"187\" y1=\"112\" x2=\"187\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"194\" y1=\"112\" x2=\"194\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"201\" y1=\"112\" x2=\"201\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"208\" y1=\"112\" x2=\"208\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"215\" y1=\"112\" x2=\"215\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"222\" y1=\"112\" x2=\"222\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"229\" y1=\"112\" x2=\"229\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"236\" y1=\"112\" x2=\"236\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"243\" y1=\"112\" x2=\"243\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"250\" y1=\"112\" x2=\"250\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"250\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><line x1=\"257\" y1=\"112\" x2=\"257\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"264\" y1=\"112\" x2=\"264\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"271\" y1=\"112\" x2=\"271\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"278\" y1=\"112\" x2=\"278\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"285\" y1=\"112\" x2=\"285\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"292\" y1=\"112\" x2=\"292\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"299\" y1=\"112\" x2=\"299\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"306\" y1=\"112\" x2=\"306\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"313\" y1=\"112\" x2=\"313\" y2=\"122\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><line x1=\"320\" y1=\"112\" x2=\"320\" y2=\"136\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><text x=\"320\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4</text><text x=\"372\" y=\"148\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">cm</text></svg>",
+   "alt": {
+    "vi": "Đoạn bút dài 3 cm trên thước hỏi bằng bao nhiêu mm",
+    "en": "3 cm pencil on ruler asking how many mm"
+   }
+  },
+  "a-balance": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"56\" y1=\"138\" x2=\"344\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"200,138 182,188 218,188\" fill=\"#d97706\"/><rect x=\"64\" y=\"72\" width=\"82\" height=\"62\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"105\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">? g</text><rect x=\"220\" y=\"82\" width=\"46\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"243\" y=\"115\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">500</text><rect x=\"270\" y=\"92\" width=\"42\" height=\"42\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"291\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">200</text><rect x=\"316\" y=\"98\" width=\"40\" height=\"36\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"336\" y=\"122\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">100</text></svg>",
+   "alt": {
+    "vi": "Cân thăng bằng: trái túi ? g, phải 500 g, 200 g, 100 g",
+    "en": "Balanced scale: left bag ? g, right 500 g, 200 g, 100 g"
+   }
+  },
+  "a-fever": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"46\" y=\"72\" width=\"246\" height=\"76\" rx=\"38\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><rect x=\"96\" y=\"86\" width=\"146\" height=\"48\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"169\" y=\"120\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">39 °C</text><circle cx=\"340\" cy=\"110\" r=\"26\" fill=\"#ea580c\"/><text x=\"340\" y=\"120\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Nhiệt kế điện tử hiện 39 độ C và dấu hỏi",
+    "en": "Digital thermometer reading 39 C with question mark"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nhìn chiếc bút trên thước. Bi nói bút dài 13 cm. Bi sai ở đâu?"
+ },
+ "optionPics": {
+  "a-balance": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"28\" width=\"112\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">800 g</text></svg>",
+    "alt": {
+     "vi": "Túi bột nhãn 800 g",
+     "en": "Flour bag labeled 800 g"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"28\" width=\"112\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">500 g</text></svg>",
+    "alt": {
+     "vi": "Túi bột nhãn 500 g",
+     "en": "Flour bag labeled 500 g"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"28\" width=\"112\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">700 g</text></svg>",
+    "alt": {
+     "vi": "Túi bột nhãn 700 g",
+     "en": "Flour bag labeled 700 g"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "kg-g": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><line x1=\"60\" y1=\"126\" x2=\"340\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"200,126 184,162 216,162\" fill=\"#16a34a\"/><rect x=\"70\" y=\"62\" width=\"84\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"112\" y=\"100\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 kg</text><rect x=\"238\" y=\"62\" width=\"98\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"287\" y=\"100\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 000 g</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 kg = 1 000 g</text></svg>",
+   "alt": {
+    "vi": "Cân thăng bằng 1 kg = 1 000 g",
+    "en": "Balanced scale 1 kg = 1 000 g"
+   }
+  },
+  "l-ml": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"60\" y=\"42\" width=\"90\" height=\"124\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\"/><text x=\"105\" y=\"112\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">1 lít</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"238\" y=\"68\" width=\"128\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"302\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 000 ml</text></svg>",
+   "alt": {
+    "vi": "Bình 1 lít bằng 1 000 ml",
+    "en": "1 litre jug equals 1 000 ml"
+   }
+  },
+  "ruler-zero": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"72\" y=\"54\" width=\"256\" height=\"32\" rx=\"5\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><text x=\"200\" y=\"77\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">9 − 1 = 8 cm</text><rect x=\"26\" y=\"94\" width=\"348\" height=\"54\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"40\" y1=\"94\" x2=\"40\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"40\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0</text><line x1=\"72\" y1=\"94\" x2=\"72\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"72\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1</text><line x1=\"104\" y1=\"94\" x2=\"104\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"104\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2</text><line x1=\"136\" y1=\"94\" x2=\"136\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"136\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3</text><line x1=\"168\" y1=\"94\" x2=\"168\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"168\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">4</text><line x1=\"200\" y1=\"94\" x2=\"200\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"200\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5</text><line x1=\"232\" y1=\"94\" x2=\"232\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"232\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6</text><line x1=\"264\" y1=\"94\" x2=\"264\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"264\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7</text><line x1=\"296\" y1=\"94\" x2=\"296\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"296\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">8</text><line x1=\"328\" y1=\"94\" x2=\"328\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"328\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">9</text><line x1=\"360\" y1=\"94\" x2=\"360\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"360\" y=\"138\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đặt từ vạch 1 đến 9 → dài 8 cm</text><text class=\"en\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">From 1 to 9 → 8 cm long</text></g></svg>",
+   "alt": {
+    "vi": "Thanh gỗ đặt từ 1 cm đến 9 cm: 9 − 1 = 8 cm",
+    "en": "Wood block from 1 cm to 9 cm: 9 - 1 = 8 cm"
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Mẹ mua 1 kg đường. Mẹ dùng 300 g làm bánh. Còn lại bao nhiêu gam đường? Vì sao con không lấy 1 trừ 300?",
+   "en": "Mom buys 1 kg of sugar and uses 300 g to bake. How many grams are left? Why can you not subtract 300 from 1?"
+  },
+  "points": [
+   {
+    "vi": "Đổi 1 kg = 1 000 g trước khi trừ.",
+    "en": "Convert 1 kg = 1 000 g before subtracting."
+   },
+   {
+    "vi": "Còn lại 1 000 − 300 = 700 g đường.",
+    "en": "Remaining sugar is 1 000 - 300 = 700 g."
+   },
+   {
+    "vi": "Không trừ 1 cho 300 vì hai số khác đơn vị đo.",
+    "en": "You cannot do 1 - 300 because the units are different."
+   }
+  ],
+  "model": {
+   "vi": "Con đổi 1 kg = 1 000 g. Sau đó tính 1 000 − 300 = 700 g. Không trừ 1 cho 300 vì khác đơn vị.",
+   "en": "First change 1 kg to 1 000 g, then do 1 000 - 300 = 700 g. We cannot subtract 300 from 1 because kg and g are different units."
+  },
+  "explain": {
+   "vi": "Chỉ cộng hoặc trừ các số đo khi chúng đã được đổi về cùng một đơn vị đo.",
+   "en": "Only add or subtract measurements after converting them to the same unit."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"30\" y=\"56\" width=\"102\" height=\"106\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"81\" y=\"116\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">1 kg</text><line x1=\"140\" y1=\"108\" x2=\"178\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"186,108 178,111.6 178,104.4\" fill=\"#ea580c\"/><rect x=\"194\" y=\"72\" width=\"92\" height=\"74\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"240\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 300 g</text><circle cx=\"344\" cy=\"108\" r=\"26\" fill=\"#ea580c\"/><text x=\"344\" y=\"118\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Túi đường 1 kg lấy ra 300 g hỏi còn mấy gam",
+    "en": "1 kg sugar bag minus 300 g asking grams left"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

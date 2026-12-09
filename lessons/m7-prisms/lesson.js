@@ -210,3 +210,71 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-prisms", {
+ "cards": {
+  "box": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"106,68 266,68 266,144 106,144\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"106,68 152,36 312,36 266,68\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"266,68 312,36 312,112 266,144\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"152\" y1=\"36\" x2=\"152\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"152\" y1=\"112\" x2=\"106\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"152\" y1=\"112\" x2=\"312\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><circle cx=\"106\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"266\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"266\" cy=\"144\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"106\" cy=\"144\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"152\" cy=\"36\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"312\" cy=\"36\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"312\" cy=\"112\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"152\" cy=\"112\" r=\"4.5\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 đỉnh · 12 cạnh · 6 mặt</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">8 vertices · 12 edges · 6 faces</text></g></svg>",
+   "alt": {
+    "vi": "Hình hộp chữ nhật xanh nhạt chấm đỏ 8 đỉnh, tô đậm 12 cạnh kèm nhãn 6 mặt.",
+    "en": "Light blue rectangular prism highlighting 8 red vertices, 12 edges, and 6 faces."
+   }
+  },
+  "cube": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"124,74 218,74 218,168 124,168\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"124,74 164,38 258,38 218,74\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"218,74 258,38 258,132 218,168\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"171\" y1=\"162\" x2=\"171\" y2=\"174\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"130\" y1=\"121\" x2=\"118\" y2=\"121\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"234\" y1=\"145.5\" x2=\"242\" y2=\"154.5\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"171\" y=\"196\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a</text><text x=\"102\" y=\"126\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a</text><text x=\"252\" y=\"166\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a</text></svg>",
+   "alt": {
+    "vi": "Hình lập phương cạnh a đánh dấu bằng nhau cả ba chiều dài, rộng và cao.",
+    "en": "Cube with equal length, width, and height edges each labeled a."
+   }
+  },
+  "lateral": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"44\" width=\"280\" height=\"90\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"114\" y1=\"44\" x2=\"114\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><line x1=\"184\" y1=\"44\" x2=\"184\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><line x1=\"254\" y1=\"44\" x2=\"254\" y2=\"134\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><line x1=\"50\" y1=\"28\" x2=\"318\" y2=\"28\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"44,28 50,30.7 50,25.3\" fill=\"#ea580c\"/><polygon points=\"324,28 318,30.7 318,25.3\" fill=\"#ea580c\"/><text x=\"184\" y=\"22\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">C</text><line x1=\"344\" y1=\"50\" x2=\"344\" y2=\"128\" stroke=\"#059669\" stroke-width=\"2\"/><polygon points=\"344,44 341.3,50 346.7,50\" fill=\"#059669\"/><polygon points=\"344,134 341.3,128 346.7,128\" fill=\"#059669\"/><text x=\"362\" y=\"95\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#059669\">h</text><text x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Sxq = C × h</text></svg>",
+   "alt": {
+    "vi": "Lăng trụ đứng trải mặt bên thành hình chữ nhật dài C cao h, Sxq = C × h.",
+    "en": "Unfolded lateral faces of a prism forming a rectangle of width C and height h."
+   }
+  },
+  "volume": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"138\" width=\"128\" height=\"24\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"114\" width=\"128\" height=\"24\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"90\" width=\"128\" height=\"24\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"66\" width=\"128\" height=\"24\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"54\" y1=\"72\" x2=\"54\" y2=\"156\" stroke=\"#059669\" stroke-width=\"2\"/><polygon points=\"54,66 51.3,72 56.7,72\" fill=\"#059669\"/><polygon points=\"54,162 51.3,156 56.7,156\" fill=\"#059669\"/><text x=\"36\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">h</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">V = Sđáy × h</text><text class=\"en\" x=\"300\" y=\"117\" text-anchor=\"middle\" font-size=\"16\" fill=\"#2563eb\">V = Base area × h</text></g></svg>",
+   "alt": {
+    "vi": "Lăng trụ đứng xếp chồng các lớp đáy xanh lên chiều cao h, ghi V = Sđáy × h.",
+    "en": "Stacked base layers of a prism reaching height h with formula V = S_base * h."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "what-if",
+  "prompt": {
+   "vi": "Một bể cá hình hộp chữ nhật đang chứa đầy nước. Nếu giữ nguyên đáy bể nhưng làm thành bể cao gấp đôi, lượng nước chứa tối đa thay đổi thế nào? Vì sao?",
+   "en": "A rectangular fish tank is full of water. If the base stays the same and the height doubles, how does its maximum water capacity change? Why?"
+  },
+  "points": [
+   {
+    "vi": "Lượng nước tối đa tăng gấp đôi vì thể tích bằng diện tích đáy nhân chiều cao.",
+    "en": "Maximum water doubles because volume equals base area times height."
+   },
+   {
+    "vi": "Diện tích đáy không đổi, còn chiều cao nhân 2 nên tích Sđáy × h cũng nhân 2.",
+    "en": "Base area stays constant while height doubles, so the product B × h doubles."
+   }
+  ],
+  "model": {
+   "vi": "Lượng nước chứa tối đa sẽ tăng gấp đôi. Vì thể tích hình hộp chữ nhật là V = Sđáy × h; khi Sđáy giữ nguyên và chiều cao tăng gấp đôi (thành 2h), thể tích mới bằng Sđáy × 2h = 2V.",
+   "en": "The maximum water capacity doubles. Since box volume is V = B × h, keeping B fixed and doubling h to 2h gives a new volume of B × 2h = 2V."
+  },
+  "explain": {
+   "vi": "Thể tích lăng trụ đứng tỉ lệ thuận với chiều cao khi diện tích đáy không đổi.",
+   "en": "A right prism's volume is directly proportional to its height when the base area is fixed."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"106\" width=\"120\" height=\"74\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"28\" y1=\"112\" x2=\"28\" y2=\"174\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"28,106 25.3,112 30.7,112\" fill=\"#2563eb\"/><polygon points=\"28,180 25.3,174 30.7,174\" fill=\"#2563eb\"/><text x=\"16\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">h</text><text x=\"104\" y=\"150\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#0284c7\">V</text><rect x=\"224\" y=\"32\" width=\"120\" height=\"148\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"362\" y1=\"38\" x2=\"362\" y2=\"174\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"362,32 359.3,38 364.7,38\" fill=\"#ea580c\"/><polygon points=\"362,180 359.3,174 364.7,174\" fill=\"#ea580c\"/><text x=\"382\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">2h</text><text x=\"284\" y=\"114\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Hai bể cá cùng đáy: bể trái cao h, bể phải cao 2h kèm dấu chấm hỏi.",
+    "en": "Two fish tanks with the same base: left height h, right height 2h with question mark."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

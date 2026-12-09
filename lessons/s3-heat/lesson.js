@@ -277,3 +277,270 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* TODO: đối chiếu SGK TN&XH lớp 3 (không có trong máy) */
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("s3-heat", {
+ "figures": {
+  "p-tool": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><path d=\"M98,86 L104,178 L164,178 L170,86 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,112 L104,177 L164,177 L168,112 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M119.6,82 Q112.4,70 123.2,62 M144.8,82 Q152,70 141.2,62\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"188\" y1=\"126\" x2=\"242\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"250,126 242,129.6 242,122.4\" fill=\"#2563eb\"/><circle cx=\"296\" cy=\"126\" r=\"28\" fill=\"#ea580c\"/><text x=\"296\" y=\"137\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Cốc nước ấm bốc hơi nhẹ cạnh dấu chấm hỏi chọn dụng cụ đo đúng độ nóng.",
+    "en": "A steaming warm cup of water next to a question mark asking which tool measures temperature."
+   }
+  },
+  "p-cup": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><path d=\"M98,92 L104,186 L166,186 L172,92 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,115 L104,185 L166,185 L170,115 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M120.2,88 Q112.8,76 123.9,68 M146.1,88 Q153.5,76 142.4,68\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M228,92 L234,186 L296,186 L302,92 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M230,115 L234,185 L296,185 L300,115 Z\" fill=\"#60a5fa\" opacity=\"0.8\"/><rect x=\"246\" y=\"114\" width=\"18\" height=\"18\" rx=\"3\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"270\" y=\"122\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"46\" r=\"24\" fill=\"#ea580c\"/><text x=\"200\" y=\"55\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Cốc nước nóng màu cam bốc hơi đặt sát cốc nước đá lạnh màu xanh.",
+    "en": "Steaming orange hot cup placed next to icy blue cold cup with a question mark above."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"14\" width=\"286\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"163\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Từ lạnh sang nóng?</text><text class=\"en\" x=\"163\" y=\"58\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Cold to hot?</text></g><circle cx=\"350\" cy=\"45\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"54\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><rect x=\"44\" y=\"134\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"160\" x2=\"220\" y2=\"160\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"230,160 218,154 218,166\" fill=\"#2563eb\"/><path d=\"M252,126 L258,196 L314,196 L320,126 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M254,142 L258,195 L314,195 L318,142 Z\" fill=\"#fb923c\" opacity=\"0.85\"/><path d=\"M276,120 Q271,108 278,96 M286,118 Q281,106 288,94 M296,120 Q291,108 298,96\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
+   "alt": {
+    "vi": "Viên đá lạnh và cốc nước nóng có mũi tên sai từ lạnh sang nóng.",
+    "en": "Ice cube and hot cup with a wrong arrow from cold to hot and Nam asking if heat goes cold to hot."
+   }
+  },
+  "a-ladle": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"62\" y=\"126\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"202\" y=\"126\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"76\" y=\"118\" width=\"128\" height=\"66\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"154\" y1=\"128\" x2=\"218\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"218\" y1=\"74\" x2=\"274\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"320\" y1=\"96\" x2=\"267\" y2=\"65.9\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"260,62 268.7,62.8 265.2,69.1\" fill=\"#ea580c\"/><circle cx=\"342\" cy=\"110\" r=\"24\" fill=\"#ea580c\"/><text x=\"342\" y=\"119\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Nồi canh nóng có muôi đầu kim loại nhúng trong canh và cán bọc nhựa xanh.",
+    "en": "Hot soup pot with a metal ladle and blue plastic handle, arrow pointing to the handle with a question mark."
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nam nói nhiệt đi từ vật lạnh sang vật nóng. Con sửa lại thế nào?"
+ },
+ "optionPics": {
+  "p-tool": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"42\" width=\"148\" height=\"36\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M44,42V56 M64,42V52 M84,42V56 M104,42V52 M124,42V56 M144,42V52 M164,42V56\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">cm</text></svg>",
+    "alt": {
+     "vi": "Chiếc thước kẻ có vạch xăng-ti-mét.",
+     "en": "A ruler with centimeter tick marks."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"92\" y=\"18\" width=\"16\" height=\"62\" rx=\"8\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><rect x=\"96\" y=\"34\" width=\"8\" height=\"46\" rx=\"4\" fill=\"#dc2626\"/><circle cx=\"100\" cy=\"84\" r=\"12\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"122\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">°C</text></svg>",
+    "alt": {
+     "vi": "Chiếc nhiệt kế có bầu đỏ và vạch độ C.",
+     "en": "A thermometer with a red bulb and degree Celsius scale."
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"30\" width=\"96\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><circle cx=\"100\" cy=\"59\" r=\"22\" fill=\"#f8fafc\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"100\" y1=\"59\" x2=\"112\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">kg</text></svg>",
+    "alt": {
+     "vi": "Chiếc cân đồng hồ đo khối lượng.",
+     "en": "A dial scale for measuring mass."
+    }
+   }
+  ]
+ },
+ "cards": {
+  "read": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M98,62 L104,144 L156,144 L162,62 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,85 L104,143 L156,143 L160,85 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M117.2,58 Q110.8,46 120.4,38 M139.6,58 Q146,46 136.4,38\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"208\" y=\"28\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><rect x=\"212\" y=\"81\" width=\"8\" height=\"57\" rx=\"4\" fill=\"#dc2626\"/><circle cx=\"216\" cy=\"142\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"288\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">40 °C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhiệt kế đo nhiệt độ (°C)</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Thermometer measures (°C)</text></g></svg>",
+   "alt": {
+    "vi": "Nhiệt kế đặt cạnh cốc nước ấm chỉ 40 độ C, ghi Nhiệt kế đo nhiệt độ độ C.",
+    "en": "Thermometer beside warm cup showing 40 degrees C, labeled Thermometer measures temperature."
+   }
+  },
+  "ice": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M98,62 L104,144 L156,144 L162,62 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,85 L104,143 L156,143 L160,85 Z\" fill=\"#93c5fd\" opacity=\"0.8\"/><rect x=\"116\" y=\"88\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"208\" y=\"28\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><rect x=\"212\" y=\"114\" width=\"8\" height=\"24\" rx=\"4\" fill=\"#2563eb\"/><circle cx=\"216\" cy=\"142\" r=\"13\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"288\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">0 °C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">0 °C: nước đá tan</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">0 °C: ice melts</text></g></svg>",
+   "alt": {
+    "vi": "Cốc nước đá đang tan có nhiệt kế chỉ mốc 0 độ C nước đá tan.",
+    "en": "Cup of melting ice with thermometer reading 0 degrees C melting point."
+   }
+  },
+  "boil": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"60\" y=\"80\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"174\" y=\"80\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"72\" width=\"102\" height=\"58\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g transform=\"translate(125,146) scale(0.85)\"><path d=\"M0,-18 C12,-6 14,10 0,16 C-14,10 -12,-6 0,-18 Z\" fill=\"#f97316\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M0,-6 C6,2 6,10 0,13 C-6,10 -6,2 0,-6 Z\" fill=\"#fde047\"/></g><rect x=\"220\" y=\"28\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><rect x=\"224\" y=\"42\" width=\"8\" height=\"96\" rx=\"4\" fill=\"#dc2626\"/><circle cx=\"228\" cy=\"142\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"304\" y=\"88\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">100 °C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">100 °C: nước sôi</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">100 °C: water boils</text></g></svg>",
+   "alt": {
+    "vi": "Nồi nước sôi sủi bọt có nhiệt kế chỉ mốc 100 độ C nước sôi.",
+    "en": "Boiling pot with bubbles and thermometer reading 100 degrees C boiling point."
+   }
+  },
+  "way": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M56,56 L62,138 L116,138 L122,56 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M58,76 L62,137 L116,137 L120,76 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M75.8,52 Q69.2,40 79.1,32 M98.9,52 Q105.5,40 95.6,32\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"89\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\">70°C</text><line x1=\"136\" y1=\"98\" x2=\"252\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"5\"/><polygon points=\"260,98 252,101.6 252,94.4\" fill=\"#dc2626\"/><path d=\"M276,56 L282,138 L336,138 L342,56 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M278,76 L282,137 L336,137 L340,76 Z\" fill=\"#60a5fa\" opacity=\"0.8\"/><text x=\"309\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\">20°C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhiệt truyền: Nóng → Lạnh</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Heat flows: Hot → Cold</text></g></svg>",
+   "alt": {
+    "vi": "Cốc nước nóng 70 độ C nối mũi tên đỏ sang cốc nước mát 20 độ C ghi Nhiệt.",
+    "en": "Hot 70 C cup with red arrow to cool 20 C cup labeled Heat flows Hot to Cold."
+   }
+  },
+  "metal": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"12\" width=\"184\" height=\"196\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"63\" y=\"42\" width=\"78\" height=\"44\" rx=\"6\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M83,106 Q93,86 102,106 Q111,84 121,106 Z\" fill=\"#f97316\"/><line x1=\"102\" y1=\"92\" x2=\"102\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"102,48 97,56 107,56\" fill=\"#dc2626\"/><text x=\"102\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Kim loại:</text><text x=\"102\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">dẫn nhiệt</text><text class=\"en\" x=\"102\" y=\"186\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">Metal: conducts</text><rect x=\"206\" y=\"12\" width=\"184\" height=\"196\" rx=\"12\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><ellipse cx=\"268\" cy=\"70\" rx=\"34\" ry=\"14\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"300\" y=\"64\" width=\"66\" height=\"12\" rx=\"4\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><text x=\"298\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Gỗ, nhựa:</text><text x=\"298\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">cách nhiệt</text><text class=\"en\" x=\"298\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">Wood, plastic: insulate</text></svg>",
+   "alt": {
+    "vi": "Chia đôi: trái nồi kim loại dẫn nhiệt tốt, phải cán gỗ nhựa cách nhiệt giữ tay mát.",
+    "en": "Split panel: left metal pot conducts heat well; right wood and plastic handles keep hands cool."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-cond-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi đồ vật vào đúng nhóm: dẫn nhiệt tốt hay dẫn nhiệt kém.",
+     "en": "Sort each object into good heat conductor or poor heat conductor."
+    },
+    "explain": {
+     "vi": "Kim loại dẫn nhiệt tốt (dùng làm đáy nồi), còn gỗ, nhựa, vải dẫn nhiệt kém (dùng làm cán cầm, lót tay).",
+     "en": "Metals conduct heat well for cooking pots; wood, plastic, and cloth insulate to protect hands."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Dẫn nhiệt tốt",
+       "en": "Good conductor"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Dẫn nhiệt kém",
+       "en": "Poor conductor"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Nồi inox đun canh",
+       "en": "Metal soup pot"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"50\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"50\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"60\" y=\"42\" width=\"80\" height=\"46\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g transform=\"translate(100,108) scale(0.8)\"><path d=\"M0,-18 C12,-6 14,10 0,16 C-14,10 -12,-6 0,-18 Z\" fill=\"#f97316\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M0,-6 C6,2 6,10 0,13 C-6,10 -6,2 0,-6 Z\" fill=\"#fde047\"/></g></svg>",
+      "alt": {
+       "vi": "Chiếc nồi kim loại sáng bóng trên bếp.",
+       "en": "A shiny metal cooking pot on a stove."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Kim loại dẫn nhiệt tốt giúp nhiệt từ bếp truyền nhanh làm chín thức ăn.",
+       "en": "Metal conducts heat well so stove heat cooks food quickly."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cán muôi bằng nhựa",
+       "en": "Plastic ladle handle"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"56\" cy=\"96\" r=\"20\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><line x1=\"72\" y1=\"84\" x2=\"112\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"8\"/><line x1=\"112\" y1=\"58\" x2=\"162\" y2=\"28\" stroke=\"#94a3b8\" stroke-width=\"14\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Chiếc muôi có phần cán bọc nhựa xanh.",
+       "en": "A ladle with a blue plastic-covered handle."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Nhựa dẫn nhiệt kém giúp tay con cầm muôi múc canh mà không bị bỏng.",
+       "en": "Plastic conducts heat poorly, keeping your hand safe from burns."
+      }
+     },
+     {
+      "text": {
+       "vi": "Thìa kim loại",
+       "en": "Metal spoon"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"56\" cy=\"70\" rx=\"24\" ry=\"15\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"80\" y1=\"70\" x2=\"168\" y2=\"70\" stroke=\"#94a3b8\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Chiếc thìa inox bóng loáng.",
+       "en": "A shiny stainless steel spoon."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Thìa kim loại ngâm trong bát canh nóng sẽ nóng lên rất nhanh.",
+       "en": "A metal spoon heats up fast in hot soup because metal conducts well."
+      }
+     },
+     {
+      "text": {
+       "vi": "Muỗng gỗ, lót vải",
+       "en": "Wood spoon, cloth"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"46\" cy=\"52\" rx=\"18\" ry=\"12\" fill=\"#b45309\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"64\" y1=\"52\" x2=\"124\" y2=\"52\" stroke=\"#92400e\" stroke-width=\"8\" stroke-linecap=\"round\"/><rect x=\"116\" y=\"72\" width=\"54\" height=\"48\" rx=\"8\" fill=\"#fde68a\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/></svg>",
+      "alt": {
+       "vi": "Chiếc muỗng gỗ và miếng lót nồi bằng vải dày.",
+       "en": "A wooden spoon and a thick cloth pot holder."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Gỗ và vải dẫn nhiệt kém nên thường dùng làm đồ cách nhiệt an toàn.",
+       "en": "Wood and thick cloth conduct heat poorly, making them safe insulators."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-temp-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn vật theo nhiệt độ từ lạnh nhất đến nóng nhất.",
+     "en": "Order the four items by temperature from coldest to hottest."
+    },
+    "explain": {
+     "vi": "Các mốc nhiệt độ cần nhớ: nước đá tan 0 °C < phòng 25 °C < cơ thể 37 °C < nước sôi 100 °C.",
+     "en": "Key temperature benchmarks: melting ice 0 °C < room 25 °C < body 37 °C < boiling 100 °C."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Đá tan (0 °C)",
+       "en": "Melting ice (0 °C)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,38 L46,96 L94,96 L100,38 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M43,54 L46,95 L94,95 L97,54 Z\" fill=\"#bae6fd\"/><rect x=\"56\" y=\"46\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"50\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"128\" y=\"24\" width=\"12\" height=\"58\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"131\" y=\"74\" width=\"6\" height=\"8\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"134\" cy=\"86\" r=\"10\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">0 °C</text></svg>",
+      "alt": {
+       "vi": "Cốc nước đá đang tan với nhãn 0 °C.",
+       "en": "Cup of melting ice labeled 0 °C."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nước mát (25 °C)",
+       "en": "Cool water (25 °C)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,38 L46,96 L94,96 L100,38 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M43,54 L46,95 L94,95 L97,54 Z\" fill=\"#bae6fd\"/><rect x=\"128\" y=\"24\" width=\"12\" height=\"58\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"131\" y=\"60\" width=\"6\" height=\"22\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"134\" cy=\"86\" r=\"10\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">25 °C</text></svg>",
+      "alt": {
+       "vi": "Cốc nước lọc mát ở nhiệt độ phòng 25 °C.",
+       "en": "Glass of cool room-temperature water labeled 25 °C."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cơ thể (37 °C)",
+       "en": "Healthy body (37 °C)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"68\" cy=\"36\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"34\" r=\"1.8\" fill=\"#1e293b\"/><circle cx=\"72\" cy=\"34\" r=\"1.8\" fill=\"#1e293b\"/><path d=\"M64,41 Q68,45 72,41\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"52\" y=\"52\" width=\"32\" height=\"42\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"126\" y=\"22\" width=\"14\" height=\"60\" rx=\"7\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"130\" y=\"50\" width=\"6\" height=\"32\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"133\" cy=\"86\" r=\"10\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"142\" y1=\"36\" x2=\"148\" y2=\"36\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"142\" y1=\"50\" x2=\"150\" y2=\"50\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"142\" y1=\"64\" x2=\"148\" y2=\"64\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">37 °C</text></svg>",
+      "alt": {
+       "vi": "Nhiệt kế đo thân nhiệt khoẻ mạnh 37 °C.",
+       "en": "Thermometer showing healthy body temperature 37 °C."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nước sôi (100 °C)",
+       "en": "Boiling water (100 °C)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,38 L46,96 L94,96 L100,38 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M43,54 L46,95 L94,95 L97,54 Z\" fill=\"#bae6fd\"/><path d=\"M62,34 Q58,26 64,18 M70,32 Q66,24 72,16 M78,34 Q74,26 80,18\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"128\" y=\"24\" width=\"12\" height=\"58\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"131\" y=\"28\" width=\"6\" height=\"54\" rx=\"3\" fill=\"#dc2626\"/><circle cx=\"134\" cy=\"86\" r=\"10\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">100 °C</text></svg>",
+      "alt": {
+       "vi": "Ấm nước đang sôi sủi bọt 100 °C.",
+       "en": "Boiling kettle with bubbles labeled 100 °C."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Nước đá đang tan ở 0 °C là mức lạnh nhất trong bốn thẻ.",
+     "en": "Melting ice at 0 °C is the coldest of the four cards."
+    }
+   }
+  }
+ ]
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

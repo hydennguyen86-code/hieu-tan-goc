@@ -321,3 +321,287 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-shapes-make", {
+ "figures": {
+  "p-compass": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"268\" cy=\"110\" r=\"68\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"268\" cy=\"110\" r=\"4\" fill=\"#1e293b\"/><line x1=\"200\" y1=\"110\" x2=\"336\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><text x=\"268\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">? cm</text><line x1=\"68\" y1=\"54\" x2=\"40\" y2=\"152\" stroke=\"#1e293b\" stroke-width=\"4\"/><line x1=\"68\" y1=\"54\" x2=\"116\" y2=\"152\" stroke=\"#1e293b\" stroke-width=\"4\"/><line x1=\"47\" y1=\"166\" x2=\"109\" y2=\"166\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"40,166 47,169.2 47,162.9\" fill=\"#2563eb\"/><polygon points=\"116,166 109,169.2 109,162.9\" fill=\"#2563eb\"/><text x=\"78\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5 cm</text></svg>",
+   "alt": {
+    "vi": "Compa mở 5 cm vẽ đường tròn hỏi đường kính",
+    "en": "Compass open 5 cm drawing circle asking diameter"
+   }
+  },
+  "p-place": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><polyline points=\"72,174 176,174 176,72\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"244,44 352,136 244,136\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"290\" cy=\"174\" r=\"22\" fill=\"#ea580c\"/><text x=\"290\" y=\"182\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Góc trên giấy và chiếc ê ke lơ lửng kèm dấu hỏi",
+    "en": "Angle on paper with floating set square and question mark"
+   }
+  },
+  "p-wider": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"112\" cy=\"114\" r=\"84\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"7,5\"/><circle cx=\"112\" cy=\"114\" r=\"52\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"112\" cy=\"114\" r=\"4\" fill=\"#1e293b\"/><text x=\"98\" y=\"106\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">O</text><line x1=\"112\" y1=\"114\" x2=\"164\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"112\" y=\"146\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">3 cm</text><line x1=\"112\" y1=\"114\" x2=\"176.3\" y2=\"60\" stroke=\"#ea580c\" stroke-width=\"3\"/><text x=\"216\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">5 cm</text><rect x=\"234\" y=\"76\" width=\"152\" height=\"94\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><text x=\"310\" y=\"112\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đường kính</text><text x=\"310\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">tăng ? cm</text></svg>",
+   "alt": {
+    "vi": "Hai đường tròn đồng tâm bán kính 3 cm và 5 cm",
+    "en": "Concentric circles radius 3 cm and 5 cm"
+   }
+  }
+ },
+ "optionPics": {
+  "p-place": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"30,110 156,110 156,24\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"72,108 118,108 72,62\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/></svg>",
+    "alt": {
+     "vi": "Ê ke đặt lệch giữa cạnh góc",
+     "en": "Set square placed mid-side off vertex"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"24,114 96,114 96,36\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"122,94 174,94 122,42\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/></svg>",
+    "alt": {
+     "vi": "Ê ke đặt rời hẳn ra ngoài góc",
+     "en": "Set square placed away from angle"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"30,110 156,110 156,24\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"154,108 94,108 154,48\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/></svg>",
+    "alt": {
+     "vi": "Đỉnh góc vuông ê ke trùng khít đỉnh góc",
+     "en": "Set square corner aligned right on angle vertex"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "set-square": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><polyline points=\"62,164 186,164 186,40\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"184,162 104,162 184,82\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/><rect x=\"168\" y=\"146\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Góc vuông</text><text class=\"en\" x=\"296\" y=\"119\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Right angle</text></g></svg>",
+   "alt": {
+    "vi": "Ê ke áp khít góc vuông màu xanh",
+    "en": "Set square fitting snugly in a right angle"
+   }
+  },
+  "compass": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><circle cx=\"136\" cy=\"110\" r=\"68\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"3\"/><circle cx=\"136\" cy=\"110\" r=\"4\" fill=\"#1e293b\"/><line x1=\"136\" y1=\"110\" x2=\"204\" y2=\"110\" stroke=\"#64748b\" stroke-width=\"4\"/><text x=\"170\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">r</text><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bán kính</text><text class=\"en\" x=\"304\" y=\"119\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Radius</text></g></svg>",
+   "alt": {
+    "vi": "Đường tròn tâm O với bán kính bằng độ mở compa",
+    "en": "Circle at O showing radius = compass width"
+   }
+  },
+  "grid": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"90\" y=\"44\" width=\"200\" height=\"120\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M130,44V164M170,44V164M210,44V164M250,44V164M90,84H290M90,124H290\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"190\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"322\" y=\"112\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 cm</text></svg>",
+   "alt": {
+    "vi": "Hình chữ nhật 5×3 vẽ trên lưới ô 1 cm",
+    "en": "5x3 rectangle drawn on 1 cm grid"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-tool-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp mỗi việc vẽ hoặc đo vào đúng dụng cụ học tập cần dùng.",
+     "en": "Sort each drawing or measuring task into the right math tool."
+    },
+    "explain": {
+     "vi": "Thước thẳng để đo và kẻ thẳng, ê ke để kiểm tra và vẽ góc vuông, compa để vẽ đường tròn.",
+     "en": "Use a ruler to measure, a set square for right angles, and a compass to draw circles."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Thước thẳng",
+       "en": "Ruler"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Ê ke",
+       "en": "Set square"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Compa",
+       "en": "Compass"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Vẽ đường tròn",
+       "en": "Draw circle at O"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"70\" r=\"44\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><circle cx=\"100\" cy=\"70\" r=\"4\" fill=\"#1e293b\"/><text x=\"114\" y=\"66\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O</text></svg>",
+      "alt": {
+       "vi": "Đường tròn tâm O nét đứt",
+       "en": "Dashed circle at O"
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Muốn vẽ đường tròn đều quanh tâm O, con dùng compa.",
+       "en": "Use a compass to draw an even circle around center O."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đo góc khung ảnh",
+       "en": "Check frame corner"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"44,108 154,108 154,32\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"6\"/><circle cx=\"116\" cy=\"72\" r=\"20\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"116\" y=\"80\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">?</text></svg>",
+      "alt": {
+       "vi": "Góc khung ảnh vuông kèm dấu hỏi",
+       "en": "Frame corner with question mark"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Để kiểm tra một góc có vuông hay không, con áp ê ke vào đỉnh góc.",
+       "en": "Place a set square on the corner to check for a right angle."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đo dài bút chì",
+       "en": "Measure pencil length"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"42\" width=\"18\" height=\"24\" rx=\"3\" fill=\"#f472b6\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"44\" y=\"42\" width=\"10\" height=\"24\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"54\" y=\"42\" width=\"88\" height=\"24\" fill=\"#facc15\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"54\" y1=\"50\" x2=\"142\" y2=\"50\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><line x1=\"54\" y1=\"58\" x2=\"142\" y2=\"58\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><polygon points=\"142,42 172,54 142,66\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"162,50 172,54 162,58\" fill=\"#1e293b\"/><line x1=\"32\" y1=\"98\" x2=\"168\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"24,98 34,93 34,103\" fill=\"#1e293b\"/><polygon points=\"176,98 166,93 166,103\" fill=\"#1e293b\"/></svg>",
+      "alt": {
+       "vi": "Bút chì nằm ngang kèm mũi tên đo dài",
+       "en": "Horizontal pencil with length arrow"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Đo độ dài đoạn thẳng hay đồ vật thẳng thì con dùng thước thẳng.",
+       "en": "Use a straight ruler to measure the length of a pencil."
+      }
+     },
+     {
+      "text": {
+       "vi": "Vẽ góc vuông",
+       "en": "Draw a right angle"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"50,108 148,108 148,26\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"4\"/><rect x=\"130\" y=\"90\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\"/></svg>",
+      "alt": {
+       "vi": "Hai tia tạo góc vuông có kí hiệu ô vuông",
+       "en": "Right angle with square corner mark"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Ê ke có sẵn góc vuông chuẩn nên giúp con vẽ góc vuông chính xác.",
+       "en": "A set square has a true right angle to trace neatly."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-circle-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn đường tròn theo kích thước từ nhỏ nhất đến lớn nhất.",
+     "en": "Order the four circles from smallest to largest."
+    },
+    "explain": {
+     "vi": "Đổi cùng về đường kính (gấp đôi bán kính): 4 cm < 6 cm < 8 cm < 10 cm.",
+     "en": "Convert all to diameters (double the radius): 4 cm < 6 cm < 8 cm < 10 cm."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Bán kính 2 cm",
+       "en": "Radius 2 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"56\" r=\"34\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"56\" r=\"3\" fill=\"#1e293b\"/><line x1=\"100\" y1=\"56\" x2=\"134\" y2=\"56\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">r = 2 cm</text></svg>",
+      "alt": {
+       "vi": "Đường tròn bán kính 2 cm",
+       "en": "Circle radius 2 cm"
+      }
+     },
+     {
+      "text": {
+       "vi": "Đường kính 6 cm",
+       "en": "Diameter 6 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"56\" r=\"34\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"56\" r=\"3\" fill=\"#1e293b\"/><line x1=\"100\" y1=\"56\" x2=\"134\" y2=\"56\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">d = 6 cm</text></svg>",
+      "alt": {
+       "vi": "Đường tròn đường kính 6 cm",
+       "en": "Circle diameter 6 cm"
+      }
+     },
+     {
+      "text": {
+       "vi": "Bán kính 4 cm",
+       "en": "Radius 4 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"56\" r=\"34\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"56\" r=\"3\" fill=\"#1e293b\"/><line x1=\"100\" y1=\"56\" x2=\"134\" y2=\"56\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">r = 4 cm</text></svg>",
+      "alt": {
+       "vi": "Đường tròn bán kính 4 cm",
+       "en": "Circle radius 4 cm"
+      }
+     },
+     {
+      "text": {
+       "vi": "Đường kính 10 cm",
+       "en": "Diameter 10 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"56\" r=\"34\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"56\" r=\"3\" fill=\"#1e293b\"/><line x1=\"100\" y1=\"56\" x2=\"134\" y2=\"56\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">d = 10 cm</text></svg>",
+      "alt": {
+       "vi": "Đường tròn đường kính 10 cm",
+       "en": "Circle diameter 10 cm"
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bán kính 2 cm có đường kính 4 cm, là đường tròn nhỏ nhất.",
+     "en": "Radius 2 cm means diameter 4 cm, the smallest circle."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "An muốn vẽ đường tròn có đường kính 8 cm nên mở compa rộng 8 cm. An làm đúng hay sai? Cần mở mấy cm?",
+   "en": "An wants a circle with an 8 cm diameter, so An opens the compass to 8 cm. Is An right? How wide should it be?"
+  },
+  "points": [
+   {
+    "vi": "An sai vì độ mở compa là bán kính, không phải đường kính.",
+    "en": "An is wrong because compass width is the radius, not diameter."
+   },
+   {
+    "vi": "An cần mở compa rộng bằng nửa đường kính: 8 : 2 = 4 cm.",
+    "en": "An must open the compass to half the diameter: 8 : 2 = 4 cm."
+   }
+  ],
+  "model": {
+   "vi": "An làm sai. Mở compa 8 cm sẽ cho đường kính 16 cm. An chỉ cần mở 8 : 2 = 4 cm thôi.",
+   "en": "An is wrong. Compass width is the radius, so 8 cm makes a 16 cm diameter. An should open it to 8 : 2 = 4 cm."
+  },
+  "explain": {
+   "vi": "Đường kính luôn dài gấp đôi bán kính, nên độ mở compa bằng một nửa đường kính muốn vẽ.",
+   "en": "Diameter is always twice the radius, so compass width must be half of the target diameter."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"88\" cy=\"110\" r=\"58\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"30\" y1=\"110\" x2=\"146\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\"/><circle cx=\"88\" cy=\"110\" r=\"4\" fill=\"#1e293b\"/><text x=\"88\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">O</text><rect x=\"166\" y=\"42\" width=\"222\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"277\" y=\"80\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đường kính 8 cm</text><rect x=\"166\" y=\"120\" width=\"222\" height=\"58\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"277\" y=\"157\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Bán kính = ? cm</text></svg>",
+   "alt": {
+    "vi": "Compa mở 8 cm cạnh mục tiêu đường kính 8 cm",
+    "en": "Compass at 8 cm beside target diameter 8 cm"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

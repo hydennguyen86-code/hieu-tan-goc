@@ -72,6 +72,45 @@
     KL.lessons[lesson.id] = lesson;
   };
 
+  /** Picture-first add-on for a lesson already registered (block at the end of its lesson.js, written by
+   *  tools/hinh-tro-choi.js from reviewed design files). Only adds what is missing; never changes answers.
+   *  x = { hook, figures: {qid: fig}, prompts: {qid: viText}, optionPics: {qid: [fig]}, cards: {cid: fig},
+   *        games: [{ step: 'practice'|'apply', replace: qid|null, q }], open: q } */
+  KL.extendLesson = function (id, x) {
+    var L = KL.lessons[id];
+    if (!L || !L.steps) { warn('extendLesson: "' + id + '" is not registered'); return; }
+    var s = L.steps, P = s.practice && s.practice.questions, A = s.apply && s.apply.questions;
+    function find(qid) {
+      var all = (P || []).concat(A || []);
+      for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === qid) return all[i];
+      return null;
+    }
+    if (x.hook && s.hook && !s.hook.figure) s.hook.figure = x.hook;
+    Object.keys(x.figures || {}).forEach(function (qid) { var q = find(qid); if (q && !q.figure) q.figure = x.figures[qid]; });
+    Object.keys(x.prompts || {}).forEach(function (qid) { var q = find(qid); if (q && q.prompt) q.prompt = { vi: x.prompts[qid], en: q.prompt.en }; });
+    Object.keys(x.optionPics || {}).forEach(function (qid) {
+      var q = find(qid), pics = x.optionPics[qid];
+      if (q && q.options && q.options.length === pics.length && !q.options.some(function (o) { return o.svg; })) {
+        q.options.forEach(function (o, i) { o.svg = pics[i].svg; o.alt = pics[i].alt; });
+      }
+    });
+    var cards = (s.review && s.review.cards) || [];
+    cards.forEach(function (c) { if (x.cards && x.cards[c.id] && !c.figure) c.figure = x.cards[c.id]; });
+    (x.games || []).forEach(function (g) {
+      var list = g.step === 'apply' ? A : P;
+      if (!list || find(g.q.id)) return;
+      var at = -1;
+      if (g.replace) list.forEach(function (q, i) { if (q && q.id === g.replace) at = i; });
+      if (at >= 0) list[at] = g.q;
+      else if (g.step === 'apply') {
+        var open = -1;
+        list.forEach(function (q, i) { if (q && q.type === 'open') open = i; });
+        if (open >= 0) list.splice(open, 0, g.q); else list.push(g.q);
+      } else list.push(g.q);
+    });
+    if (x.open && A && !A.some(function (q) { return q && q.type === 'open'; })) A.push(x.open);
+  };
+
   /** Widgets call this from lessons/<id>/widgets.js. Name must be "<lessonId>/<name>" (or "shared/<name>" for core). */
   KL.registerWidget = function (name, factory) {
     if (typeof name !== 'string' || typeof factory !== 'function') { warn('registerWidget: bad arguments'); return; }

@@ -47,7 +47,7 @@ test('every right answer re-computed', () => {
   assert.equal(steps.hook.options[steps.hook.answer].text.vi, '6 cm');
   assert.match(right(question('p-error')).text.vi, /6 cm/);
   assert.equal(right(question('a-cubes')).text.vi, 'Khối hộp chữ nhật');
-  for (const q of questions) {
+  for (const q of questions.filter((x) => x.type === 'mcq')) {   // the drag games and the own-words question have no options
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id);
     assert.equal(new Set(q.options.map((o) => o.text.vi)).size, q.options.length, q.id);
   }

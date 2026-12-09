@@ -327,3 +327,259 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-geo-real", {
+ "figures": {
+  "p-carpenter": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"34\" y=\"42\" width=\"110\" height=\"22\" rx=\"5\" fill=\"#b45309\"/><text x=\"89\" y=\"59\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">50 cm</text><rect x=\"176\" y=\"42\" width=\"132\" height=\"22\" rx=\"5\" fill=\"#d97706\"/><text x=\"242\" y=\"59\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">60 cm</text><rect x=\"34\" y=\"106\" width=\"242\" height=\"22\" rx=\"5\" fill=\"#92400e\"/><text x=\"155\" y=\"123\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">110 cm</text><polygon points=\"316,134 344,82 372,134\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"344\" y=\"124\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ghép tam giác được không?</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Can they form a triangle?</text></g></svg>",
+   "alt": {
+    "vi": "Ba thanh nẹp gỗ 50 cm, 60 cm và 110 cm đặt rời kèm dấu chấm hỏi.",
+    "en": "Three wooden strips of 50 cm, 60 cm, and 110 cm placed apart with a question mark."
+   }
+  }
+ },
+ "cards": {
+  "r-river": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><rect x=\"16\" y=\"20\" width=\"368\" height=\"72\" rx=\"8\" fill=\"#bae6fd\"/><line x1=\"16\" y1=\"92\" x2=\"384\" y2=\"92\" stroke=\"#0284c7\" stroke-width=\"3\"/><line x1=\"90\" y1=\"36\" x2=\"90\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"3\"/><line x1=\"90\" y1=\"36\" x2=\"250\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"250\" y1=\"92\" x2=\"250\" y2=\"148\" stroke=\"#059669\" stroke-width=\"3.5\"/><path d=\"M100,92 L100,82 L90,82\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M240,92 L240,102 L250,102\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"74\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">A</text><text x=\"74\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"170\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"266\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">D</text><text x=\"266\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">E</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Đo ED trên bờ = AB</text><text class=\"en\" x=\"200\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Measure ED = AB</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ đo bề rộng sông AB bằng hai tam giác vuông đối đỉnh ABC và EDC.",
+    "en": "Diagram measuring river width AB using congruent right triangles ABC and EDC."
+   }
+  },
+  "r-base": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><polygon points=\"46,184 126,38 206,184\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"80.7\" y1=\"108.1\" x2=\"91.3\" y2=\"113.9\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"160.7\" y1=\"113.9\" x2=\"171.3\" y2=\"108.1\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"M46,184 L70,184 A24,24 0 0 0 57.6,163 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M206,184 L194.4,163 A24,24 0 0 0 182,184 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"126\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"126\" y=\"84\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">α</text><text x=\"304\" y=\"102\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">(180° − α) : 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Mỗi góc đáy</text><text class=\"en\" x=\"304\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Each base angle</text></g></svg>",
+   "alt": {
+    "vi": "Tam giác cân đỉnh A ghi góc đỉnh α và công thức tính hai góc đáy bằng nhau.",
+    "en": "Isosceles triangle with apex angle alpha and formula for equal base angles."
+   }
+  },
+  "r-perp": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"20\" y1=\"168\" x2=\"252\" y2=\"168\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"120\" y1=\"42\" x2=\"120\" y2=\"168\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><line x1=\"120\" y1=\"42\" x2=\"44\" y2=\"168\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><line x1=\"120\" y1=\"42\" x2=\"218\" y2=\"168\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><path d=\"M132,168 L132,156 L120,156\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"120\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"120\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">H</text><text x=\"44\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">M</text><text x=\"218\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"66\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">AH ngắn nhất</text><text class=\"en\" x=\"314\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">AH shortest</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Đường xiên</text><text class=\"en\" x=\"314\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Oblique</text></g></svg>",
+   "alt": {
+    "vi": "Đường thẳng d ngang, điểm A phía trên, đường vuông góc AH và hai đường xiên AM, AN.",
+    "en": "Horizontal line d with point A above, perpendicular AH, and oblique segments AM and AN."
+   }
+  },
+  "r-frame": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><polygon points=\"44,174 128,48 228,174\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"3\"/><text x=\"72\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"194\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">b</text><text x=\"136\" y=\"198\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">c</text><text x=\"312\" y=\"98\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">a + b &gt; c</text><g class=\"bi-svg\"><text class=\"vi\" x=\"312\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Lớn hơn cạnh dài</text><text class=\"en\" x=\"312\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Exceeds longest</text></g></svg>",
+   "alt": {
+    "vi": "Khung tam giác ba cạnh a, b, c kèm bất đẳng thức a + b > c màu xanh.",
+    "en": "Triangle frame with sides a, b, c and green inequality a + b > c."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-bar-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi bộ ba thanh gỗ của xưởng mộc vào nhóm ghép được khung tam giác hay không (nối bất đẳng thức tam giác với nghề mộc).",
+     "en": "Sort each trio of wood bars by whether they can form a triangle frame."
+    },
+    "explain": {
+     "vi": "Muốn ghép khung tam giác, tổng hai thanh ngắn phải lớn hơn hẳn thanh dài nhất; bằng thì nằm bẹp, nhỏ hơn thì hở.",
+     "en": "A triangle frame needs the two shorter bars to sum strictly above the longest; equal lies flat, smaller leaves a gap."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Ghép được tam giác",
+       "en": "Forms a triangle"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Nằm bẹp thẳng hàng",
+       "en": "Lies flat"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Thiếu, không chạm nhau",
+       "en": "Too short to meet"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "40 cm, 50 cm, 70 cm",
+       "en": "40 cm, 50 cm, 70 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"62\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">40 cm</text><rect x=\"18\" y=\"60\" width=\"76\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">70 cm</text></svg>",
+      "alt": {
+       "vi": "Ba thanh gỗ ghi 40, 50 và 70 cm.",
+       "en": "Three wooden bars labeled 40, 50, and 70 cm."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Vì 40 + 50 = 90 > 70 nên ba thanh này ghép thành tam giác được.",
+       "en": "Since 40 + 50 = 90 > 70, these three bars form a triangle."
+      }
+     },
+     {
+      "text": {
+       "vi": "30 cm, 40 cm, 70 cm",
+       "en": "30 cm, 40 cm, 70 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"48\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">30 cm</text><rect x=\"18\" y=\"60\" width=\"62\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">40 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">70 cm</text></svg>",
+      "alt": {
+       "vi": "Ba thanh gỗ ghi 30, 40 và 70 cm.",
+       "en": "Three wooden bars labeled 30, 40, and 70 cm."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Vì 30 + 40 = 70 nên hai thanh ngắn nằm bẹp đúng lên thanh dài.",
+       "en": "Since 30 + 40 = 70, the two shorter bars lie flat on the longest one."
+      }
+     },
+     {
+      "text": {
+       "vi": "20 cm, 35 cm, 60 cm",
+       "en": "20 cm, 35 cm, 60 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"36\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">20 cm</text><rect x=\"18\" y=\"60\" width=\"62\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">35 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">60 cm</text></svg>",
+      "alt": {
+       "vi": "Ba thanh gỗ ghi 20, 35 và 60 cm.",
+       "en": "Three wooden bars labeled 20, 35, and 60 cm."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Vì 20 + 35 = 55 < 60 nên hai đầu thanh ngắn không vươn tới nhau.",
+       "en": "Since 20 + 35 = 55 < 60, the shorter bars cannot even touch."
+      }
+     },
+     {
+      "text": {
+       "vi": "50 cm, 50 cm, 80 cm",
+       "en": "50 cm, 50 cm, 80 cm"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"68\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"39\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50 cm</text><rect x=\"18\" y=\"60\" width=\"68\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">50 cm</text><rect x=\"18\" y=\"96\" width=\"104\" height=\"18\" rx=\"4\" fill=\"#475569\"/><text x=\"158\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">80 cm</text></svg>",
+      "alt": {
+       "vi": "Ba thanh gỗ ghi 50, 50 và 80 cm.",
+       "en": "Three wooden bars labeled 50, 50, and 80 cm."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Vì 50 + 50 = 100 > 80 nên ghép được một khung tam giác cân.",
+       "en": "Since 50 + 50 = 100 > 80, they form an isosceles triangle frame."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-river-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp đúng thứ tự các bước đo gián tiếp bề rộng con sông AB mà không cần bơi qua sông.",
+     "en": "Order the steps to measure river width AB indirectly without crossing the river."
+    },
+    "explain": {
+     "vi": "Tạo ΔABC = ΔEDC theo g.c.g giúp biến đoạn AB bắc qua sông thành đoạn DE đo được ngay trên bờ.",
+     "en": "Building ΔABC = ΔEDC by ASA turns the across-river segment AB into segment DE on dry land."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Chọn B vuông bờ từ A",
+       "en": "Pick B on this bank across from A"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"18\" width=\"172\" height=\"58\" rx=\"6\" fill=\"#bae6fd\"/><line x1=\"14\" y1=\"76\" x2=\"186\" y2=\"76\" stroke=\"#0284c7\" stroke-width=\"3\"/><line x1=\"90\" y1=\"28\" x2=\"90\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"3\"/><path d=\"M100,76 L100,66 L90,66\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"74\" y=\"38\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"90\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">B</text></svg>",
+      "alt": {
+       "vi": "Con sông có điểm A bên kia và điểm B bên này vuông góc bờ.",
+       "en": "River with point A across and point B perpendicular on this bank."
+      }
+     },
+     {
+      "text": {
+       "vi": "Lấy C là trung điểm BD",
+       "en": "Place C and set D with CB = CD"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"24\" y1=\"74\" x2=\"176\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"3\"/><line x1=\"62\" y1=\"68\" x2=\"62\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"138\" y1=\"68\" x2=\"138\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"74\" r=\"4\" fill=\"#1e293b\"/><circle cx=\"100\" cy=\"74\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"176\" cy=\"74\" r=\"4\" fill=\"#1e293b\"/><text x=\"24\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"100\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"176\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">D</text></svg>",
+      "alt": {
+       "vi": "Đoạn BD dọc bờ sông với trung điểm C đánh dấu bằng nhau.",
+       "en": "Segment BD along the riverbank with midpoint C marked equally."
+      }
+     },
+     {
+      "text": {
+       "vi": "Dựng DE vuông bờ, thẳng A-C",
+       "en": "Walk perpendicular from D to E aligned with A, C"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"60\" x2=\"180\" y2=\"60\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"48\" y1=\"24\" x2=\"152\" y2=\"112\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"152\" y1=\"60\" x2=\"152\" y2=\"112\" stroke=\"#64748b\" stroke-width=\"3\"/><path d=\"M143,60 L143,69 L152,69\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"40\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">A</text><text x=\"100\" y=\"52\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">C</text><text x=\"166\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">D</text><text x=\"166\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">E</text></svg>",
+      "alt": {
+       "vi": "Tia DE vuông góc bờ sông cắt đường thẳng AC tại điểm E.",
+       "en": "Ray DE perpendicular to the bank meeting line AC at point E."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đo DE trên bờ ra AB",
+       "en": "Measure DE on land to get AB"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"54\" x2=\"170\" y2=\"54\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"30\" y1=\"44\" x2=\"30\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"3\"/><line x1=\"170\" y1=\"44\" x2=\"170\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">DE = AB</text></svg>",
+      "alt": {
+       "vi": "Thước dây đo đoạn DE trên bờ ghi DE bằng AB.",
+       "en": "Measuring tape along segment DE on land labeled DE = AB."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Đầu tiên cần chọn điểm B sao cho AB vuông góc với bờ sông.",
+     "en": "First choose B so AB is perpendicular to the riverbank."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Nhà An nằm cách con đường thẳng 20 m. Bố muốn kéo đường ống nước từ con đường thẳng vào nhà sao cho tốn ít ống nhất. Con khuyên bố đặt ống theo hướng nào? Vì sao?",
+   "en": "An's house is 20 m from a straight road. Dad wants to lay a water pipe from the road using the least pipe possible. Which direction should he choose, and why?"
+  },
+  "points": [
+   {
+    "vi": "Đặt đường ống vuông góc từ con đường thẳng vào thẳng nhà An",
+    "en": "Lay the pipe perpendicular from the straight road to An's house"
+   },
+   {
+    "vi": "Từ một điểm đến đường thẳng, đường vuông góc luôn ngắn hơn mọi đường xiên",
+    "en": "From a point to a line, the perpendicular segment is shorter than any oblique one"
+   },
+   {
+    "vi": "Cách này tốn đúng 20 m ống, ít nhất và tiết kiệm chi phí nhất",
+    "en": "This uses exactly 20 m of pipe, the shortest and cheapest path"
+   }
+  ],
+  "model": {
+   "vi": "Con khuyên bố đặt ống vuông góc từ con đường vào nhà An. Vì trong các đoạn thẳng nối từ một điểm đến đường thẳng, đường vuông góc luôn ngắn nhất, nên chỉ tốn đúng 20 m ống.",
+   "en": "I advise laying the pipe perpendicular to the road. Among all segments from a point to a line, the perpendicular is always the shortest, using just 20 m of pipe."
+  },
+  "explain": {
+   "vi": "Đường vuông góc là khoảng cách ngắn nhất từ một điểm đến một đường thẳng, giúp tiết kiệm vật liệu và quãng đường.",
+   "en": "The perpendicular is the shortest distance from a point to a line, saving both material and distance."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"176\" y=\"42\" width=\"48\" height=\"34\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><polygon points=\"168,42 200,18 232,42\" fill=\"#ea580c\"/><line x1=\"24\" y1=\"164\" x2=\"376\" y2=\"164\" stroke=\"#475569\" stroke-width=\"6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">Nhà A</text><text class=\"en\" x=\"300\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">House A</text></g><text x=\"200\" y=\"126\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#2563eb\">20 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">Con đường</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Straight road</text></g></svg>",
+   "alt": {
+    "vi": "Ngôi nhà A cách con đường thẳng 20 m, chưa vẽ đường ống nước.",
+    "en": "House A located 20 m from a straight road with no water pipe drawn yet."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

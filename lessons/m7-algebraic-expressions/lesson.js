@@ -380,3 +380,167 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-algebraic-expressions", {
+ "figures": {
+  "p-half": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"110\" height=\"36\" rx=\"6\" fill=\"#2563eb\" opacity=\"0.85\"/><rect x=\"134\" y=\"42\" width=\"86\" height=\"36\" rx=\"6\" fill=\"#ea580c\" opacity=\"0.85\"/><text x=\"79\" y=\"67\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">a</text><text x=\"177\" y=\"67\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">b</text><path d=\"M24,86 Q24,98 36,98 L110,98 Q122,98 122,108 Q122,98 134,98 L208,98 Q220,98 220,86\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"122\" y1=\"30\" x2=\"122\" y2=\"112\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Chia đôi cả tổng</text><text class=\"en\" x=\"122\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Halve whole sum</text></g><rect x=\"246\" y=\"34\" width=\"136\" height=\"106\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Lan viết:</text><text class=\"en\" x=\"314\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Lan writes:</text></g><text x=\"314\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a + b : 2</text></svg>",
+   "alt": {
+    "vi": "Hai thanh a và b nối liền, chia đôi cả tổng, cạnh bảng Lan ghi a + b : 2.",
+    "en": "Two bars a and b joined and split in half beside Lan writing a + b : 2."
+   }
+  },
+  "p-price-up": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"20\" y=\"16\" width=\"166\" height=\"188\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Người lớn</text><text class=\"en\" x=\"103\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Adult</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">50 000 đ × x</text><text class=\"en\" x=\"103\" y=\"143\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">50,000 VND × x</text></g><rect x=\"206\" y=\"16\" width=\"174\" height=\"188\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"293\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Trẻ em</text><text class=\"en\" x=\"293\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Child</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"293\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">30 000 đ × y</text><text class=\"en\" x=\"293\" y=\"114\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">30,000 VND × y</text></g><line x1=\"293\" y1=\"148\" x2=\"293\" y2=\"132\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"293,125 296.2,132 289.8,132\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"293\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">+5 000 đ</text><text class=\"en\" x=\"293\" y=\"191\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">+5,000 VND</text></g></svg>",
+   "alt": {
+    "vi": "Bảng giá vé sở thú: người lớn 50 000 đ và trẻ em tăng thêm 5 000 đ.",
+    "en": "Zoo ticket board with adult 50,000 times x and child 30,000 times y plus 5,000."
+   }
+  },
+  "p-match": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"95\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Lời văn</text><text class=\"en\" x=\"95\" y=\"51\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Words</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"305\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Biểu thức</text><text class=\"en\" x=\"305\" y=\"51\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Expression</text></g><rect x=\"26\" y=\"68\" width=\"138\" height=\"34\" rx=\"12\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"2\"/><line x1=\"42\" y1=\"85\" x2=\"148\" y2=\"85\" stroke=\"#cbd5e1\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"116\" width=\"138\" height=\"34\" rx=\"12\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"2\"/><line x1=\"42\" y1=\"133\" x2=\"132\" y2=\"133\" stroke=\"#cbd5e1\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"164\" width=\"138\" height=\"34\" rx=\"12\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"2\"/><line x1=\"42\" y1=\"181\" x2=\"140\" y2=\"181\" stroke=\"#cbd5e1\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"236\" y=\"68\" width=\"138\" height=\"34\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"305\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">2x + y</text><rect x=\"236\" y=\"116\" width=\"138\" height=\"34\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"305\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">a − b</text><rect x=\"236\" y=\"164\" width=\"138\" height=\"34\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"305\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">3a + 2b</text><line x1=\"168\" y1=\"85\" x2=\"226.3\" y2=\"126\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><polygon points=\"232,130 224.5,128.6 228.1,123.4\" fill=\"#ea580c\"/><line x1=\"168\" y1=\"133\" x2=\"226.4\" y2=\"90.1\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><polygon points=\"232,86 228.2,92.7 224.5,87.6\" fill=\"#ea580c\"/><line x1=\"168\" y1=\"181\" x2=\"225\" y2=\"181\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><polygon points=\"232,181 225,184.2 225,177.9\" fill=\"#ea580c\"/><text x=\"200\" y=\"124\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Hai cột lời văn và biểu thức đại số nối bằng mũi tên nét đứt chấm hỏi.",
+    "en": "Two columns of word phrases and letter expressions joined by dashed question arrows."
+   }
+  },
+  "p-shorthand": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"18\" width=\"360\" height=\"184\" rx=\"12\" fill=\"#064e3b\" stroke=\"#92400e\" stroke-width=\"6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#fde68a\">Viết gọn</text><text class=\"en\" x=\"200\" y=\"69\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fde68a\">Simplify</text></g><text x=\"115\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">1 · x · y</text><line x1=\"182\" y1=\"108\" x2=\"232\" y2=\"108\" stroke=\"#fde68a\" stroke-width=\"2.5\"/><polygon points=\"240,108 232,111.6 232,104.4\" fill=\"#fde68a\"/><rect x=\"252\" y=\"88\" width=\"90\" height=\"38\" rx=\"8\" fill=\"#065f46\" stroke=\"#fde68a\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><text x=\"297\" y=\"115\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fde68a\">?</text><text x=\"115\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">3 · a · b</text><line x1=\"182\" y1=\"162\" x2=\"232\" y2=\"162\" stroke=\"#fde68a\" stroke-width=\"2.5\"/><polygon points=\"240,162 232,165.6 232,158.4\" fill=\"#fde68a\"/><rect x=\"252\" y=\"142\" width=\"90\" height=\"38\" rx=\"8\" fill=\"#065f46\" stroke=\"#fde68a\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><text x=\"297\" y=\"169\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fde68a\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng xanh ghi hai phép nhân 1·x·y và 3·a·b chỉ sang ô chấm hỏi.",
+    "en": "Green board showing 1 times x times y and 3 times a times b pointing to question boxes."
+   }
+  },
+  "p-walk": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><line x1=\"30\" y1=\"126\" x2=\"250\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"250\" y1=\"126\" x2=\"370\" y2=\"126\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"126\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"250\" cy=\"126\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"370\" cy=\"126\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"118\" cy=\"108\" r=\"9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"148\" cy=\"108\" r=\"9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M118,108 L132,94 L148,108 M132,94 L126,88\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Đạp xe</text><text class=\"en\" x=\"140\" y=\"53\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Bike</text></g><text x=\"140\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">12 km/h, t</text><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Đi bộ</text><text class=\"en\" x=\"310\" y=\"53\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Walk</text></g><text x=\"310\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+ 3 km</text><path d=\"M30,144 Q30,156 44,156 L188,156 Q200,156 200,168 Q200,156 212,156 L356,156 Q370,156 370,144\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">12t + 3 (km)</text></svg>",
+   "alt": {
+    "vi": "Đoạn đường hai chặng đạp xe và đi bộ, tổng quãng đường 12t + 3 km.",
+    "en": "Two-part path: biking 12 km/h for t hours plus walking 3 km, total 12t + 3 km."
+   }
+  },
+  "a-age": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><rect x=\"18\" y=\"20\" width=\"160\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"98\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Năm nay</text><text class=\"en\" x=\"98\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">This year</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"98\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Con: x</text><text class=\"en\" x=\"98\" y=\"123\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Child: x</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"98\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Mẹ: +25</text><text class=\"en\" x=\"98\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Mom: +25</text></g><line x1=\"184\" y1=\"110\" x2=\"218\" y2=\"110\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"226,110 218,113.6 218,106.4\" fill=\"#059669\"/><text x=\"205\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">+5</text><rect x=\"232\" y=\"20\" width=\"150\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Sau 5 năm</text><text class=\"en\" x=\"307\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">After 5 yr</text></g><text x=\"307\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">x + 5</text><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"156\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">Mẹ: ?</text><text class=\"en\" x=\"307\" y=\"176\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">Mom: ?</text></g></svg>",
+   "alt": {
+    "vi": "Bảng hai cột Năm nay và Sau 5 năm cho tuổi con x và tuổi mẹ hơn con 25 tuổi.",
+    "en": "Two-column table for This year and After 5 years comparing child age x and mother age."
+   }
+  }
+ },
+ "cards": {
+  "ae7-half": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"14\" width=\"180\" height=\"192\" rx=\"12\" fill=\"#fff1f2\"/><rect x=\"206\" y=\"14\" width=\"180\" height=\"192\" rx=\"12\" fill=\"#ecfdf5\"/><line x1=\"200\" y1=\"14\" x2=\"200\" y2=\"206\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><text x=\"104\" y=\"44\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">a + b : 2</text><rect x=\"34\" y=\"70\" width=\"76\" height=\"34\" rx=\"5\" fill=\"#2563eb\"/><rect x=\"112\" y=\"70\" width=\"60\" height=\"34\" rx=\"5\" fill=\"#ea580c\"/><line x1=\"142\" y1=\"62\" x2=\"142\" y2=\"112\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4,3\"/><text x=\"72\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">a</text><text x=\"142\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Chỉ chia b</text><text class=\"en\" x=\"104\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Halve b only</text></g><text x=\"296\" y=\"44\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">(a + b) : 2</text><rect x=\"226\" y=\"70\" width=\"76\" height=\"34\" rx=\"5\" fill=\"#2563eb\"/><rect x=\"304\" y=\"70\" width=\"60\" height=\"34\" rx=\"5\" fill=\"#ea580c\"/><line x1=\"295\" y1=\"62\" x2=\"295\" y2=\"112\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-dasharray=\"4,3\"/><text x=\"260\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">a</text><text x=\"334\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Chia cả tổng</text><text class=\"en\" x=\"296\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Halve whole sum</text></g></svg>",
+   "alt": {
+    "vi": "So sánh a + b : 2 chỉ chia b với (a + b) : 2 chia cả tổng.",
+    "en": "Comparison of a + b : 2 halving only b versus (a + b) : 2 halving the entire sum."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-expr-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp các bước lập và tính biểu thức tiền mua x quyển vở giá 8 000 đồng và 1 bút giá 5 000 đồng (nối với thứ tự phép tính).",
+     "en": "Order the steps to write and evaluate the cost of x notebooks at 8,000 VND each plus a 5,000 VND pen."
+    },
+    "explain": {
+     "vi": "Muốn lập và tính biểu thức, con đặt biến, ghép từng phép tính theo lời văn rồi mới thay số cụ thể.",
+     "en": "To build and evaluate an expression, name the variable, translate each operation, then substitute a value."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Gọi số vở là biến x",
+       "en": "Let x be notebook count"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"76\" height=\"16\" rx=\"4\" fill=\"#60a5fa\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"40\" y=\"42\" width=\"76\" height=\"16\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"44\" y=\"60\" width=\"76\" height=\"16\" rx=\"4\" fill=\"#475569\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">x quyển</text><text class=\"en\" x=\"100\" y=\"123\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">x books</text></g></svg>",
+      "alt": {
+       "vi": "Chồng vở màu xanh kèm thẻ ghi x quyển.",
+       "en": "Blue stack of notebooks with a tag reading x notebooks."
+      }
+     },
+     {
+      "text": {
+       "vi": "Viết tiền vở là 8 000x",
+       "en": "Write notebook cost 8,000x"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"44\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"64\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">8 000 đ</text><text class=\"en\" x=\"64\" y=\"79\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">8,000 VND</text></g><text x=\"126\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">×</text><rect x=\"140\" y=\"44\" width=\"44\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"162\" y=\"73\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">x</text></svg>",
+      "alt": {
+       "vi": "Nhãn giá 8 000 đ nhân với thẻ biến x.",
+       "en": "Price tag 8,000 VND multiplied by variable card x."
+      }
+     },
+     {
+      "text": {
+       "vi": "Cộng thêm 5 000 tiền bút",
+       "en": "Add 5,000 for the pen"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,36 74,36 86,44 74,52 34,52\" fill=\"#475569\"/><rect x=\"26\" y=\"36\" width=\"8\" height=\"16\" rx=\"2\" fill=\"#fde68a\"/><text x=\"140\" y=\"50\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">+ 5 000</text><rect x=\"20\" y=\"76\" width=\"160\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"103\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 000x + 5 000</text></svg>",
+      "alt": {
+       "vi": "Cây bút kèm nhãn cộng 5 000 ghép vào 8 000x.",
+       "en": "Pen labeled plus 5,000 added to 8,000x."
+      }
+     },
+     {
+      "text": {
+       "vi": "Thay số x để tính tiền",
+       "en": "Substitute x to compute"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"36\" r=\"18\" fill=\"#475569\"/><text x=\"100\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">5</text><line x1=\"100\" y1=\"56\" x2=\"100\" y2=\"75\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"100,82 96.9,75 103.2,75\" fill=\"#475569\"/><rect x=\"28\" y=\"86\" width=\"144\" height=\"38\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">8 000·x + 5 000</text></svg>",
+      "alt": {
+       "vi": "Mũi tên thay số vào chữ x trong biểu thức.",
+       "en": "Arrow substituting a number into variable x in the expression."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bước đầu tiên phải chọn chữ cái đại diện cho đại lượng chưa biết.",
+     "en": "First, pick a letter to stand for the unknown quantity."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Lan nói hai biểu thức 2(x + 3) và 2x + 3 luôn cho cùng một kết quả với mọi số x. Lan đúng hay sai? Con giải thích bằng lời và thử một số nhỏ.",
+   "en": "Lan says 2(x + 3) and 2x + 3 always give the same value for every x. Is Lan right? Explain in words and test one small number."
+  },
+  "points": [
+   {
+    "vi": "Dấu ngoặc khiến số 2 nhân với cả x và 3, thành 2x + 6",
+    "en": "Parentheses make 2 multiply both x and 3, giving 2x + 6"
+   },
+   {
+    "vi": "Thử x = 1: 2(1 + 3) = 8 còn 2 · 1 + 3 = 5, hai kết quả khác nhau",
+    "en": "Test x = 1: 2(1 + 3) = 8 while 2 * 1 + 3 = 5, which differ"
+   },
+   {
+    "vi": "Lan sai vì hai biểu thức lệch nhau 3 đơn vị",
+    "en": "Lan is wrong because the two expressions differ by 3"
+   }
+  ],
+  "model": {
+   "vi": "Lan sai. Trong 2(x + 3), số 2 nhân với cả x lẫn 3 nên thành 2x + 6, còn 2x + 3 chỉ nhân 2 với x. Thử x = 1 thì 2(1 + 3) = 8, khác 2 · 1 + 3 = 5.",
+   "en": "Lan is wrong. In 2(x + 3), 2 multiplies both x and 3 to give 2x + 6, while 2x + 3 only multiplies x by 2. For x = 1, 2(1 + 3) = 8, not 5."
+  },
+  "explain": {
+   "vi": "Thay một số nhỏ là cách nhanh nhất để kiểm xem hai biểu thức đại số có thật sự giống nhau hay không.",
+   "en": "Testing one small number is the fastest way to check whether two algebraic expressions are truly equal."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">Bằng nhau không?</text><text class=\"en\" x=\"200\" y=\"55\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Are they equal?</text></g><line x1=\"80\" y1=\"154\" x2=\"320\" y2=\"154\" stroke=\"#475569\" stroke-width=\"4\"/><polygon points=\"200,154 184,196 216,196\" fill=\"#64748b\"/><rect x=\"44\" y=\"102\" width=\"112\" height=\"44\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"100\" y=\"131\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">2(x + 3)</text><rect x=\"244\" y=\"102\" width=\"112\" height=\"44\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"300\" y=\"131\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">2x + 3</text><text x=\"200\" y=\"132\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Hai thẻ 2(x + 3) và 2x + 3 đặt trên hai đĩa cân với dấu chấm hỏi ở giữa.",
+    "en": "Two cards 2(x + 3) and 2x + 3 on balance pans with a question mark between them."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

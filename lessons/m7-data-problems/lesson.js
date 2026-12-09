@@ -384,3 +384,266 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-data-problems", {
+ "figures": {
+  "p-axis-zero": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><line x1=\"68\" y1=\"172\" x2=\"68\" y2=\"31\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"68,24 71.2,31 64.9,31\" fill=\"#1e293b\"/><line x1=\"68\" y1=\"172\" x2=\"269\" y2=\"172\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"276,172 269,175.2 269,168.9\" fill=\"#1e293b\"/><rect x=\"106\" y=\"112\" width=\"52\" height=\"60\" rx=\"4\" fill=\"#3b82f6\"/><rect x=\"190\" y=\"52\" width=\"52\" height=\"120\" rx=\"4\" fill=\"#ea580c\"/><text x=\"132\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">7,8</text><text x=\"216\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">8,0</text><text x=\"132\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7A</text><text x=\"216\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7B</text><circle cx=\"68\" cy=\"172\" r=\"6\" fill=\"#dc2626\"/><text x=\"36\" y=\"179\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">7,6</text><line x1=\"278\" y1=\"146\" x2=\"88.9\" y2=\"169.1\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><polygon points=\"82,170 88.5,166 89.4,172.2\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"122\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Gốc 7,6?</text><text class=\"en\" x=\"330\" y=\"144\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Base 7.6?</text></g></svg>",
+   "alt": {
+    "vi": "Biểu đồ cột trục đứng bắt đầu từ 7,6 làm cột 7B cao gấp đôi cột 7A.",
+    "en": "Bar chart starting vertical axis at 7.6 making class 7B look twice as tall as 7A."
+   }
+  },
+  "a-juice": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"44\" y1=\"160\" x2=\"44\" y2=\"27\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"44,20 47.2,27 40.9,27\" fill=\"#475569\"/><line x1=\"44\" y1=\"160\" x2=\"375\" y2=\"160\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"382,160 375,163.2 375,156.9\" fill=\"#475569\"/><rect x=\"68\" y=\"68\" width=\"46\" height=\"92\" rx=\"4\" fill=\"#fb923c\"/><rect x=\"148\" y=\"88\" width=\"46\" height=\"72\" rx=\"4\" fill=\"#34d399\"/><rect x=\"228\" y=\"44\" width=\"46\" height=\"116\" rx=\"4\" fill=\"#f87171\"/><rect x=\"308\" y=\"128\" width=\"46\" height=\"32\" rx=\"4\" fill=\"#a3e635\"/><text x=\"91\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">120</text><text x=\"171\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">95</text><text x=\"251\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">150</text><text x=\"331\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#4d7c0f\">40</text><g class=\"bi-svg\"><text class=\"vi\" x=\"91\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Cam</text><text class=\"en\" x=\"91\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Orange</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"171\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Ổi</text><text class=\"en\" x=\"171\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Guava</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"251\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Dưa</text><text class=\"en\" x=\"251\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Melon</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Táo</text><text class=\"en\" x=\"331\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Apple</text></g></svg>",
+   "alt": {
+    "vi": "Biểu đồ cột số ly nước ép: Cam 120, Ổi 95, Dưa hấu 150, Táo 40.",
+    "en": "Bar chart of juice cups sold: Orange 120, Guava 95, Watermelon 150, Apple 40."
+   }
+  }
+ },
+ "cards": {
+  "r-pie": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><path d=\"M104,110 L104,38 A72,72 0 0 1 146.3,168.2 Z\" fill=\"#3b82f6\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M104,110 L146.3,168.2 A72,72 0 0 1 32,110 Z\" fill=\"#059669\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M104,110 L32,110 A72,72 0 0 1 104,38 Z\" fill=\"#fb923c\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"136\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">40%</text><text x=\"82\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">35%</text><text x=\"78\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">30%</text><rect x=\"196\" y=\"34\" width=\"188\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">40+35+30 = 105%</text><text x=\"290\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">≠ 100%</text><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng phải 100%</text><text class=\"en\" x=\"290\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Must sum 100%</text></g></svg>",
+   "alt": {
+    "vi": "Biểu đồ quạt tròn ba phần 40%, 35%, 30% kèm khung cảnh báo tổng 105% khác 100%.",
+    "en": "Pie chart with 40%, 35%, 30% slices beside a red warning that total is 105%."
+   }
+  },
+  "r-axis": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"36\" y1=\"148\" x2=\"176\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"36\" y1=\"148\" x2=\"36\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"58\" y=\"102\" width=\"38\" height=\"46\" fill=\"#3b82f6\"/><rect x=\"114\" y=\"56\" width=\"38\" height=\"92\" fill=\"#ea580c\"/><text x=\"20\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">7,6</text><text x=\"166\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">✕</text><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Gốc cắt bớt</text><text class=\"en\" x=\"104\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Cut baseline</text></g><line x1=\"236\" y1=\"148\" x2=\"376\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"236\" y1=\"148\" x2=\"236\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"258\" y=\"64\" width=\"38\" height=\"84\" fill=\"#3b82f6\"/><rect x=\"314\" y=\"60\" width=\"38\" height=\"88\" fill=\"#ea580c\"/><text x=\"222\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">0</text><text x=\"366\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">✓</text><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Gốc từ 0</text><text class=\"en\" x=\"304\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Zero baseline</text></g></svg>",
+   "alt": {
+    "vi": "So sánh biểu đồ cột cắt gốc 7,6 gây hiểu lầm với biểu đồ gốc từ 0 trung thực.",
+    "en": "Comparison of a misleading chart starting at 7.6 versus an honest chart starting at 0."
+   }
+  },
+  "r-count": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"26\" y=\"28\" width=\"348\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"113\" y1=\"28\" x2=\"113\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"200\" y1=\"28\" x2=\"200\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"287\" y1=\"28\" x2=\"287\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"70\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">45</text><text x=\"156\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">52</text><circle cx=\"244\" cy=\"76\" r=\"28\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"244\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">−10</text><text x=\"330\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">38</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Số lượt không thể âm</text><text class=\"en\" x=\"200\" y=\"183\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Counts cannot be negative</text></g></svg>",
+   "alt": {
+    "vi": "Bảng số lượt mượn sách gồm 45, 52, âm 10 khoanh đỏ và 38.",
+    "en": "Book borrowing table showing 45, 52, minus 10 circled in red, and 38."
+   }
+  },
+  "r-sample": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><circle cx=\"116\" cy=\"96\" r=\"66\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2.5\"/><circle cx=\"92\" cy=\"74\" r=\"10\" fill=\"#2563eb\"/><circle cx=\"136\" cy=\"72\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"114\" cy=\"100\" r=\"10\" fill=\"#059669\"/><circle cx=\"88\" cy=\"118\" r=\"10\" fill=\"#7c3aed\"/><circle cx=\"142\" cy=\"118\" r=\"10\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"116\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Cần đại diện</text><text class=\"en\" x=\"116\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Representative</text></g><circle cx=\"296\" cy=\"96\" r=\"50\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"280\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"312\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"296\" cy=\"112\" r=\"10\" fill=\"#ea580c\"/><line x1=\"258\" y1=\"58\" x2=\"334\" y2=\"134\" stroke=\"#dc2626\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Mẫu lệch</text><text class=\"en\" x=\"296\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Biased sample</text></g></svg>",
+   "alt": {
+    "vi": "Vòng tròn toàn trường nhiều màu so với vòng tròn mẫu lệch chỉ một màu bị gạch chéo.",
+    "en": "Multicolored school population circle beside a biased single-color sample crossed out."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-error-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi bảng hoặc biểu đồ tin tức vào đúng loại lỗi dữ liệu (nối toán dữ liệu với đọc báo hằng ngày).",
+     "en": "Sort each news chart or table into the right data error type."
+    },
+    "explain": {
+     "vi": "Khi đọc số liệu hay biểu đồ, luôn kiểm tổng 100%, gốc trục 0, tính hợp lí của số đếm và cách chọn mẫu.",
+     "en": "When reading charts, check the 100% total, zero baseline, realistic counts, and fair sampling."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Số liệu vô lí",
+       "en": "Impossible data"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Biểu đồ gây hiểu lầm",
+       "en": "Misleading chart"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Mẫu không đại diện",
+       "en": "Biased sample"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Biểu đồ quạt tổng 108%",
+       "en": "Pie chart sums to 108%"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M68,70 L68,26 A44,44 0 0 1 96.3,103.7 Z\" fill=\"#3b82f6\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M68,70 L96.3,103.7 A44,44 0 0 1 24.7,77.6 Z\" fill=\"#475569\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M68,70 L24.7,77.6 A44,44 0 0 1 68,26 Z\" fill=\"#fb923c\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"152\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">108%</text></svg>",
+      "alt": {
+       "vi": "Hình tròn biểu đồ quạt ghi tổng 108 phần trăm.",
+       "en": "Pie chart circle labeled with a total of 108 percent."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Mọi biểu đồ hình quạt tròn đều phải có tổng đúng 100%.",
+       "en": "Every pie chart must add up to exactly 100%."
+      }
+     },
+     {
+      "text": {
+       "vi": "Biểu đồ cột cắt gốc 90",
+       "en": "Bar chart starts y-axis at 90"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"48\" y1=\"112\" x2=\"174\" y2=\"112\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"48\" y1=\"112\" x2=\"48\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"70\" y=\"76\" width=\"32\" height=\"36\" fill=\"#3b82f6\"/><rect x=\"122\" y=\"40\" width=\"32\" height=\"72\" fill=\"#475569\"/><text x=\"28\" y=\"116\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">90</text><text x=\"86\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">92</text><text x=\"138\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">94</text></svg>",
+      "alt": {
+       "vi": "Hai cột 92 và 94 vẽ trên trục đứng bắt đầu từ 90.",
+       "en": "Two bars for 92 and 94 drawn on an axis starting at 90."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Cắt trục đứng không bắt đầu từ 0 phóng đại độ chênh giữa các cột.",
+       "en": "Starting the vertical axis above 0 exaggerates bar differences."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hỏi ăn sáng tại quán phở",
+       "en": "Ask breakfast choice only at pho shop"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"24\" width=\"96\" height=\"92\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Quán phở</text><text class=\"en\" x=\"68\" y=\"77\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Pho shop</text></g><circle cx=\"152\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"146.9\" cy=\"60.8\" r=\"2\" fill=\"#1e293b\"/><circle cx=\"157.1\" cy=\"60.8\" r=\"2\" fill=\"#1e293b\"/><path d=\"M146.4,67.2 Q152,72.8 157.6,67.2\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"152\" y1=\"80\" x2=\"152\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"3\"/></svg>",
+      "alt": {
+       "vi": "Người phỏng vấn đứng ngay trước cửa quán phở.",
+       "en": "An interviewer standing right outside a pho restaurant door."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Chỉ hỏi khách ở quán phở sẽ bỏ qua người thích món sáng khác.",
+       "en": "Surveying only pho shop diners misses people who prefer other foods."
+      }
+     },
+     {
+      "text": {
+       "vi": "Số học sinh vắng là −2",
+       "en": "Table lists −2 absent students"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"20\" width=\"132\" height=\"100\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"50\" y1=\"46\" x2=\"150\" y2=\"46\" stroke=\"#cbd5e1\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"84\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"91\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">−2</text></svg>",
+      "alt": {
+       "vi": "Sổ điểm danh có số âm 2 được khoanh tròn đỏ.",
+       "en": "Attendance sheet with minus 2 circled in red."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Số người đếm được luôn là số tự nhiên, không thể âm.",
+       "en": "A count of people must be a whole number, never negative."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-check-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Xếp các bước ra quyết định chọn món bán ở hội chợ trường từ dữ liệu khảo sát.",
+     "en": "Order the steps to decide which snack to sell at the school fair using survey data."
+    },
+    "explain": {
+     "vi": "Quyết định tốt dựa trên dữ liệu luôn đi qua bốn bước: hỏi đúng mẫu, lọc lỗi, biểu diễn trung thực, rồi mới kết luận.",
+     "en": "Good data decisions follow four steps: fair sampling, error checking, honest charting, then concluding."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Hỏi rõ, chọn mẫu nhiều lớp",
+       "en": "Ask clearly and sample many classes"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"28\" width=\"44\" height=\"60\" rx=\"6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"78\" y=\"38\" width=\"44\" height=\"60\" rx=\"6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"130\" y=\"28\" width=\"44\" height=\"60\" rx=\"6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"48\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">7A</text><text x=\"100\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">7B</text><text x=\"152\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">7C</text></svg>",
+      "alt": {
+       "vi": "Ba phiếu khảo sát phát cho nhiều lớp khác nhau.",
+       "en": "Three short survey cards handed out to different classes."
+      }
+     },
+     {
+      "text": {
+       "vi": "Kiểm bảng, lọc số vô lí",
+       "en": "Check table and remove impossible values"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"24\" width=\"110\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"42\" y1=\"50\" x2=\"120\" y2=\"50\" stroke=\"#cbd5e1\" stroke-width=\"3\"/><line x1=\"42\" y1=\"76\" x2=\"120\" y2=\"76\" stroke=\"#cbd5e1\" stroke-width=\"3\"/><circle cx=\"128\" cy=\"76\" r=\"26\" fill=\"#ffffff\" fill-opacity=\"0.6\" stroke=\"#64748b\" stroke-width=\"3.5\"/><line x1=\"146\" y1=\"94\" x2=\"170\" y2=\"118\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Kính lúp soi bảng số liệu để tìm lỗi sai.",
+       "en": "Magnifying glass inspecting a data table for errors."
+      }
+     },
+     {
+      "text": {
+       "vi": "Vẽ biểu đồ đúng gốc 0",
+       "en": "Make a table or zero-based chart"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"112\" x2=\"176\" y2=\"112\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"40\" y1=\"112\" x2=\"40\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"58\" y=\"64\" width=\"26\" height=\"48\" fill=\"#3b82f6\"/><rect x=\"96\" y=\"36\" width=\"26\" height=\"76\" fill=\"#475569\"/><rect x=\"134\" y=\"80\" width=\"26\" height=\"32\" fill=\"#fb923c\"/><text x=\"24\" y=\"116\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">0</text></svg>",
+      "alt": {
+       "vi": "Biểu đồ cột ngay ngắn có trục đứng bắt đầu từ 0.",
+       "en": "Clean bar chart with its vertical axis starting at zero."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chốt số lượng từng món nhập",
+       "en": "Decide quantities to stock"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"18\" width=\"132\" height=\"104\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"54\" y=\"48\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">1.</text><line x1=\"70\" y1=\"43\" x2=\"146\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"54\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">2.</text><line x1=\"70\" y1=\"71\" x2=\"132\" y2=\"71\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"54\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">3.</text><line x1=\"70\" y1=\"99\" x2=\"118\" y2=\"99\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Danh sách đặt hàng ghi ba món theo thứ tự bán chạy.",
+       "en": "Order list showing three snacks ranked by popularity."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Trước hết phải đặt câu hỏi rõ ràng và chọn mẫu đại diện.",
+     "en": "First write a clear question and pick a representative sample."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Một quảng cáo vẽ cột pin điện thoại A (10 giờ) cao gấp 3 lần cột pin B (8 giờ) vì trục đứng bắt đầu từ 7 giờ. Biểu đồ này gây hiểu lầm ở đâu? Sửa lại thế nào?",
+   "en": "An ad draws phone A battery (10 h) 3 times taller than phone B (8 h) by starting the y-axis at 7 h. How is it misleading, and how should it be fixed?"
+  },
+  "points": [
+   {
+    "vi": "Thực tế 10 giờ chỉ hơn 8 giờ có 2 giờ (25%), không hề gấp 3 lần",
+    "en": "In reality 10 h is only 2 h more than 8 h, not 3 times"
+   },
+   {
+    "vi": "Cắt trục đứng từ 7 giờ phóng đại phần chênh lệch nên người xem bị lừa mắt",
+    "en": "Starting the axis at 7 h exaggerates the gap and misleads viewers"
+   },
+   {
+    "vi": "Cần vẽ lại trục đứng bắt đầu từ 0 giờ để độ cao cột tỉ lệ đúng với số giờ",
+    "en": "Redraw the vertical axis starting at 0 h so bar heights match true values"
+   }
+  ],
+  "model": {
+   "vi": "Biểu đồ gây hiểu lầm vì cắt trục đứng từ 7 giờ làm cột 10 giờ trông gấp 3 lần cột 8 giờ, trong khi thực tế chỉ hơn 2 giờ. Cần sửa lại trục đứng bắt đầu từ 0 giờ.",
+   "en": "The chart misleads because starting at 7 h makes 10 h look 3 times taller than 8 h, though it is only 2 h more. Fix it by starting the vertical axis at 0 h."
+  },
+  "explain": {
+   "vi": "Biểu đồ cột phải có trục số bắt đầu từ 0 để mắt người so sánh đúng tỉ lệ giữa các số liệu.",
+   "en": "Bar charts must start their numerical axis at 0 so viewers compare ratios fairly."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><line x1=\"72\" y1=\"166\" x2=\"72\" y2=\"29\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"72,22 75.2,29 68.9,29\" fill=\"#1e293b\"/><line x1=\"72\" y1=\"166\" x2=\"269\" y2=\"166\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"276,166 269,169.2 269,162.9\" fill=\"#1e293b\"/><rect x=\"110\" y=\"48\" width=\"52\" height=\"118\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"194\" y=\"126\" width=\"52\" height=\"40\" rx=\"4\" fill=\"#ea580c\"/><text x=\"136\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">10 h</text><text x=\"220\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">8 h</text><text x=\"136\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"220\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><circle cx=\"72\" cy=\"166\" r=\"6\" fill=\"#dc2626\"/><text x=\"38\" y=\"173\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">7 h</text><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Gốc 7 giờ</text><text class=\"en\" x=\"332\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Starts 7 h</text></g></svg>",
+   "alt": {
+    "vi": "Hai cột pin A 10 giờ và B 8 giờ trên trục đứng bắt đầu từ 7 giờ.",
+    "en": "Battery bars A at 10 h and B at 8 h on a vertical axis starting at 7 h."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

@@ -943,7 +943,7 @@ test('apply a-pens: 40 − 5x = 0 at x = 8; 35 and 200 are the slips', () => {
 
 test('every question: one correct option, none of the distractors equals the correct one, numeric answers are finite numbers', () => {
   const all = [...blocks.filter((b) => b.type === 'check').map((b) => b.question), ...questions];
-  assert.equal(all.length, 3 + 7 + 3, '3 checks + 7 practice + 3 apply');
+  assert.equal(all.length, 3 + 7 + 4, '3 checks + 7 practice + 4 apply (incl. own-words a-own)');
   const ids = all.map((q) => q.id);
   assert.equal(new Set(ids).size, ids.length, 'ids are unique');
   all.forEach((q) => {

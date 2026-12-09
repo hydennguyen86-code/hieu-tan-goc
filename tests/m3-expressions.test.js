@@ -281,8 +281,8 @@ test('pictures draw exactly the pens, notebooks and boxes their words count', ()
 
 /* ---------- the two skills (registered in js/skill-map.js by the owner) ---------- */
 const SKILLS = {
-  mixed: ['c-mixed', 'p-first', 'p-mixed', 'p-error', 'a-shop', 'a-connect'],
-  'brackets-left': ['c-brackets', 'c-left', 'p-left', 'p-brackets', 'p-whatif', 'p-order', 'a-sets', 'a-write']
+  mixed: ['c-mixed', 'p-first', 'p-mixed', 'p-error', 'a-shop', 'a-connect', 'p-expr-sort'],
+  'brackets-left': ['c-brackets', 'c-left', 'p-left', 'p-brackets', 'p-whatif', 'p-order', 'a-sets', 'a-write', 'a-own']
 };
 test('every question belongs to one of the two skills, each with a start check and enough questions', () => {
   const all = Object.values(SKILLS).flat();

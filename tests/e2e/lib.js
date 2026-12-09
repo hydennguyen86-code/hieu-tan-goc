@@ -168,6 +168,13 @@ async function answer(page, lessonId, where, q, mode) {
       for (let i = 0; i < q.items.length; i++) await place(i, q.items[i].bucket);
     }
     await box.locator('[data-act="check"]').click();
+  } else if (q.type === 'open') {
+    // own words: write the model answer, show the key points, tick them all, finish (same flow as tests/e2e/open-question.js)
+    await box.locator('[data-role="open-input"]').fill((q.model && (q.model.vi || q.model.en)) || 'Con nghĩ là vì lý do này, và con giải thích như vậy.');
+    await box.locator('[data-act="open-show"]').click();
+    const n = await box.locator('[data-point]').count();
+    for (let i = 0; i < n; i++) await box.locator('[data-point="' + i + '"]').check();
+    await box.locator('[data-act="open-done"]').click();
   } else throw new Error('Unknown question type ' + q.type);
   await page.waitForSelector('.question[data-qid="' + q.id + '"][data-done="1"]');
   void lessonId; void where;

@@ -642,7 +642,8 @@ test('every question: unique id, bilingual, one correct option for single choice
   assert.equal(new Set(all.map((x) => x.id)).size, all.length, 'unique ids');
   assert.equal(checks.length, 2);
   assert.equal(practice.length, 8);
-  assert.equal(apply.length, 5);
+  assert.equal(apply.filter((x) => x.type !== 'open').length, 5);
+  assert.ok(apply.filter((x) => x.type === 'open').length <= 1, 'at most one own-words question');
   all.forEach((x) => {
     bi(x.prompt, x.id + ' prompt');
     if (x.explain) bi(x.explain, x.id + ' explain');
@@ -670,6 +671,10 @@ test('every question: unique id, bilingual, one correct option for single choice
       x.items.forEach((it) => bi(it.text, x.id + ' step'));
       assert.equal(new Set(x.items.map((it) => it.text.vi)).size, x.items.length);
       bi(x.wrongFeedback, x.id + ' wrongFeedback');
+    } else if (x.type === 'open') {
+      assert.ok(x.points.length >= 1, x.id + ' has points');
+      x.points.forEach((p) => bi(p, x.id + ' point'));
+      bi(x.model, x.id + ' model answer');
     } else assert.fail(x.id + ': unexpected type ' + x.type);
   });
 });

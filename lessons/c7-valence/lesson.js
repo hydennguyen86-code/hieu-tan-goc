@@ -558,3 +558,174 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-valence", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"28\" width=\"114\" height=\"106\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"73\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#0369a1\">H₂O</text><rect x=\"143\" y=\"28\" width=\"114\" height=\"106\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#334155\">CO₂</text><rect x=\"270\" y=\"28\" width=\"114\" height=\"106\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"327\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#166534\">CH₄</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Các số nhỏ từ đâu ra?</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Where do subscripts come from?</text></g></svg>",
+  "alt": {
+   "vi": "Ba mô hình phân tử H2O, CO2 và CH4 cạnh nhau kèm câu hỏi nguồn gốc các chỉ số nhỏ.",
+   "en": "Three molecule models H2O, CO2, and CH4 asking where the small subscripts come from."
+  }
+ },
+ "figures": {
+  "p-iron-ii": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"64\" width=\"146\" height=\"88\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"91\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Fe(II) + O(II)</text><text x=\"91\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">→ FeₓOᵧ</text><line x1=\"170\" y1=\"108\" x2=\"242\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"250,108 242,111.6 242,104.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"210\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tối giản</text><text class=\"en\" x=\"210\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Simplify</text></g><rect x=\"256\" y=\"64\" width=\"126\" height=\"88\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"319\" y=\"118\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "alt": {
+    "vi": "Khung ghép Fe(II) + O(II) thành FexOy sang dấu hỏi có nhắc tối giản chỉ số.",
+    "en": "Formula frame Fe(II) + O(II) → FexOy → ? prompting simplification."
+   }
+  },
+  "p-coef": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"80\" cy=\"84\" r=\"18\" fill=\"#ef4444\"/><circle cx=\"62\" cy=\"108\" r=\"10\" fill=\"#bae6fd\"/><circle cx=\"98\" cy=\"108\" r=\"10\" fill=\"#bae6fd\"/><circle cx=\"200\" cy=\"84\" r=\"18\" fill=\"#ef4444\"/><circle cx=\"182\" cy=\"108\" r=\"10\" fill=\"#bae6fd\"/><circle cx=\"218\" cy=\"108\" r=\"10\" fill=\"#bae6fd\"/><circle cx=\"320\" cy=\"84\" r=\"18\" fill=\"#ef4444\"/><circle cx=\"302\" cy=\"108\" r=\"10\" fill=\"#bae6fd\"/><circle cx=\"338\" cy=\"108\" r=\"10\" fill=\"#bae6fd\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">3H₂O → ? nguyên tử H</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">3H₂O → ? H atoms</text></g></svg>",
+   "alt": {
+    "vi": "Ba phân tử H2O rời nhau kèm nhãn 3H2O có bao nhiêu nguyên tử H.",
+    "en": "Three separate H2O molecules labelled 3H2O asking how many H atoms total."
+   }
+  },
+  "p-percent": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"260\" height=\"58\" rx=\"8\" fill=\"#3b82f6\"/><rect x=\"284\" y=\"64\" width=\"96\" height=\"58\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"150\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N: 14 amu (? %)</text><text x=\"332\" y=\"99\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0369a1\">3H: 3 amu</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng KLPT = 17 amu</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Total mass = 17 amu</text></g></svg>",
+   "alt": {
+    "vi": "Thanh khối lượng NH3 gồm N (14 amu) và 3H (3 amu), tổng 17 amu, hỏi % N.",
+    "en": "Mass bar of NH3 with N (14 amu) and 3H (3 amu), total 17 amu, asking % N."
+   }
+  },
+  "a-urea": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"312\" height=\"172\" rx=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#166534\">CO(NH₂)₂</text><text x=\"200\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">KLPT = 60 · 2N = 28</text><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">% N = ?</text></svg>",
+   "alt": {
+    "vi": "Bao phân đạm urê ghi CO(NH2)2, KLPT 60 amu, 2 nguyên tử N (28 amu), hỏi % N.",
+    "en": "Urea fertilizer sack CO(NH2)2, mass 60 amu, 2 N atoms (28 amu), asking % N."
+   }
+  }
+ },
+ "cards": {
+  "what": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"36\" x2=\"200\" y2=\"144\" stroke=\"#475569\" stroke-width=\"4\"/><line x1=\"132\" y1=\"90\" x2=\"268\" y2=\"90\" stroke=\"#475569\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"90\" r=\"24\" fill=\"#334155\"/><text x=\"200\" y=\"98\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">C</text><circle cx=\"200\" cy=\"36\" r=\"15\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"200\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"200\" cy=\"144\" r=\"15\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"200\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"132\" cy=\"90\" r=\"15\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"132\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"268\" cy=\"90\" r=\"15\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"268\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hoá trị: khả năng liên kết</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Valence: bonding capacity</text></g></svg>",
+   "alt": {
+    "vi": "Nguyên tử C(IV) có 4 tay nối 4 nguyên tử H(I) tạo CH4 minh hoạ khái niệm hoá trị.",
+    "en": "Carbon(IV) bonding with four H(I) atoms in CH4 illustrating valence."
+   }
+  },
+  "build": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"28\" width=\"332\" height=\"68\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"70\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">AₓBᵧ  :  a × x = b × y</text><rect x=\"34\" y=\"116\" width=\"332\" height=\"72\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">Al(III) + O(II)  →  Al₂O₃</text></svg>",
+   "alt": {
+    "vi": "Quy tắc hoá trị a × x = b × y và ví dụ nhanh Al(III) + O(II) tạo Al2O3.",
+    "en": "Valence rule a × x = b × y with quick example Al(III) + O(II) → Al2O3."
+   }
+  },
+  "percent": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"360\" height=\"136\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">%A = (mA : KLPT) × 100%</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#78350f\">Phần trăm khối lượng nguyên tố</text><text class=\"en\" x=\"200\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#78350f\">Element mass percentage</text></g></svg>",
+   "alt": {
+    "vi": "Công thức phần trăm khối lượng %A bằng khối lượng A chia KLPT nhân 100%.",
+    "en": "Mass percentage formula %A = (mass of A in molecule : molecular mass) × 100%."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-percent-steps-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Sắp các bước tính phần trăm khối lượng của nguyên tố Oxygen trong nước H₂O (biết H = 1, O = 16).",
+     "en": "Order the steps to calculate the mass percentage of Oxygen in water H₂O (given H = 1, O = 16)."
+    },
+    "explain": {
+     "vi": "Muốn tính % khối lượng một nguyên tố, ta đếm số nguyên tử, tính khối lượng phân tử, rồi lấy khối lượng nguyên tố đó chia cho khối lượng phân tử nhân 100%.",
+     "en": "To find mass percentage, count atoms, find molecular mass, and divide the element's total mass by molecular mass times 100%."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Đếm 2 H và 1 O",
+       "en": "Count 2 H and 1 O"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">H₂O</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 × H, 1 × O</text></svg>",
+      "alt": {
+       "vi": "Phân tử H2O tách thành 2 × H và 1 × O.",
+       "en": "H2O split into 2 × H and 1 × O."
+      }
+     },
+     {
+      "text": {
+       "vi": "Tính KLPT nước bằng 18",
+       "en": "Find molar mass of 18"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">H₂O</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">18 amu</text></svg>",
+      "alt": {
+       "vi": "Phép tính khối lượng phân tử H2O bằng 18 amu.",
+       "en": "Molecular mass of H2O equals 18 amu."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chia khối lượng O cho 18",
+       "en": "Divide O mass by 18"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">(16 : 18)</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">× 100%</text></svg>",
+      "alt": {
+       "vi": "Phân số phần trăm (16 : 18) × 100%.",
+       "en": "Percentage ratio (16 : 18) × 100%."
+      }
+     },
+     {
+      "text": {
+       "vi": "Kết luận O chiếm 88,9%",
+       "en": "Conclude O makes up 88.9%"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M100,58 L100,28 A30,30 0 1 1 80.7,35.0 Z\" fill=\"#ef4444\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M100,58 L80.7,35.0 A30,30 0 0 1 100,28 Z\" fill=\"#38bdf8\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O: 88,9%</text></svg>",
+      "alt": {
+       "vi": "Biểu đồ tròn tô lớn phần O ghi 88,9%.",
+       "en": "Pie chart showing large oxygen slice at 88.9%."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Bước đầu là đọc công thức H₂O để biết có 2 nguyên tử H và 1 nguyên tử O.",
+     "en": "First read H₂O to see there are 2 H atoms and 1 O atom."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "explain",
+  "prompt": {
+   "vi": "Trong phân tử nước (H₂O), số nguyên tử H nhiều gấp đôi số nguyên tử O, nhưng phần trăm khối lượng của O (88,9%) lại lớn hơn hẳn H (11,1%). Vì sao lại như vậy?",
+   "en": "In water (H₂O), there are twice as many H atoms as O atoms, yet Oxygen makes up 88.9% of the mass while Hydrogen is only 11.1%. Why is that?"
+  },
+  "points": [
+   {
+    "vi": "Phần trăm khối lượng phụ thuộc vào tổng khối lượng từng nguyên tố, không chỉ số nguyên tử.",
+    "en": "Mass percentage depends on total mass of each element, not just atom count."
+   },
+   {
+    "vi": "Một nguyên tử O nặng 16 amu, nặng gấp 16 lần một nguyên tử H (chỉ nặng 1 amu).",
+    "en": "One O atom weighs 16 amu, which is 16 times heavier than one H atom (1 amu)."
+   },
+   {
+    "vi": "Dù có 2 nguyên tử H (tổng 2 amu), chúng vẫn nhẹ hơn nhiều 1 nguyên tử O (16 amu).",
+    "en": "So even 2 H atoms (total 2 amu) weigh far less than 1 O atom (16 amu)."
+   }
+  ],
+  "model": {
+   "vi": "Phần trăm khối lượng tính theo khối lượng chứ không chỉ theo số lượng nguyên tử. Một nguyên tử O nặng 16 amu, gấp 16 lần một nguyên tử H (1 amu). Vì vậy tổng khối lượng 2 nguyên tử H chỉ là 2 amu, rất nhỏ so với 16 amu của 1 nguyên tử O nên O chiếm tới 88,9% khối lượng nước.",
+   "en": "Mass percentage depends on mass, not atom count alone. One O atom weighs 16 amu, 16 times heavier than one H atom (1 amu). Thus 2 H atoms weigh only 2 amu compared to 16 amu for 1 O atom, so O makes up 88.9% of water's mass."
+  },
+  "explain": {
+   "vi": "Phần trăm khối lượng phụ thuộc vào cả số nguyên tử lẫn khối lượng nguyên tử của từng nguyên tố.",
+   "en": "Mass percentage depends on both the number of atoms and the atomic mass of each element."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"64\" y1=\"142\" x2=\"336\" y2=\"104\" stroke=\"#334155\" stroke-width=\"5\"/><polygon points=\"200,123 178,166 222,166\" fill=\"#64748b\"/><circle cx=\"100\" cy=\"100\" r=\"34\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><text x=\"100\" y=\"107\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">O: 16</text><circle cx=\"282\" cy=\"92\" r=\"14\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"92\" r=\"14\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"300\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">2 × H (1)</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Cân so sánh đĩa trái 1 quả cầu O (16 amu) và đĩa phải 2 quả cầu H (1 amu).",
+    "en": "Scale comparing 1 heavy O sphere (16 amu) against 2 tiny H spheres (1 amu each) with ?."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

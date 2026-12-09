@@ -535,3 +535,202 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 /* Vị trí trong chương trình (rà 05/12/2026): khối lập phương, khối hộp chữ nhật = Toán 3 KNTT Bài 21 (tập một).
  * Đường/trục đối xứng KHÔNG có trong Toán 3 KNTT: là Toán 6 KNTT tập một, Bài 21 “Hình có trục đối xứng” (mở rộng). */
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-symmetry", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><polygon points=\"64,160 112,56 248,56 200,160\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"156\" y1=\"40\" x2=\"156\" y2=\"178\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><rect x=\"264\" y=\"62\" width=\"114\" height=\"86\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"321\" y=\"114\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">2 ?</text></svg>",
+   "alt": {
+    "vi": "Hình bình hành có đường nét đứt gấp lệch kèm lời Sơn 2 đường?",
+    "en": "Parallelogram with dashed fold line and Son claiming 2 lines?"
+   }
+  },
+  "p-total": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"26\" y=\"40\" width=\"82\" height=\"82\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"67\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">4</text><text x=\"126\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+</text><rect x=\"144\" y=\"52\" width=\"100\" height=\"58\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"194\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">2</text><text x=\"262\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+</text><polygon points=\"326,40 280,122 372,122\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"326\" y=\"108\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#d97706\">3</text><text x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">Tổng = ?</text></svg>",
+   "alt": {
+    "vi": "Hình vuông 4, chữ nhật 2, tam giác đều 3 hỏi tổng",
+    "en": "Square 4, rectangle 2, equilateral triangle 3 asking sum"
+   }
+  },
+  "a-letter": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"56\" y=\"38\" width=\"200\" height=\"144\" rx=\"14\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"156\" y=\"122\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">A · M · S</text><circle cx=\"324\" cy=\"110\" r=\"28\" fill=\"#ea580c\"/><text x=\"324\" y=\"121\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Tờ giấy cắt chữ in hoa kèm dấu hỏi chữ nào không đối xứng",
+    "en": "Paper cutout asking which block letter has no symmetry"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nhìn hình bình hành khi gấp thử. Sơn nói có 2 đường đối xứng. Sơn sai ở đâu?"
+ },
+ "optionPics": {
+  "a-letter": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"68\" font-weight=\"700\" fill=\"#1e293b\">S</text></svg>",
+    "alt": {
+     "vi": "Chữ in đậm S",
+     "en": "Bold letter S"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"68\" font-weight=\"700\" fill=\"#1e293b\">A</text></svg>",
+    "alt": {
+     "vi": "Chữ in đậm A",
+     "en": "Bold letter A"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"68\" font-weight=\"700\" fill=\"#1e293b\">M</text></svg>",
+    "alt": {
+     "vi": "Chữ in đậm M",
+     "en": "Bold letter M"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "r-stack": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"56\" y=\"52\" width=\"74\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"56\" y=\"102\" width=\"74\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"152\" cy=\"56\" r=\"16\" fill=\"#16a34a\"/><polyline points=\"144.8,56 150.4,62.08 159.68,50.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"272\" cy=\"126\" r=\"28\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"308\" cy=\"80\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"352\" cy=\"56\" r=\"16\" fill=\"#dc2626\"/><line x1=\"346\" y1=\"50\" x2=\"358\" y2=\"62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"358\" y1=\"50\" x2=\"346\" y2=\"62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Xếp được</text><text class=\"en\" x=\"104\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Stacks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lăn mất</text><text class=\"en\" x=\"296\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Rolls</text></g></svg>",
+   "alt": {
+    "vi": "Khối trụ xếp chồng được (tích xanh), khối cầu lăn (X đỏ)",
+    "en": "Cylinders stack (green tick), spheres roll (red X)"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-sym-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi hình hoặc chữ cái vào đúng nhóm: có đường đối xứng hay không có đường đối xứng.",
+     "en": "Sort each shape or letter into whether it has a line of symmetry or not."
+    },
+    "explain": {
+     "vi": "Một hình có đường đối xứng khi gấp theo đường đó làm hai nửa trùng khít lên nhau hoàn toàn.",
+     "en": "A shape has symmetry when folding along a line makes both halves match completely."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Có đường đối xứng",
+       "en": "Has symmetry"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Không đối xứng",
+       "en": "No symmetry"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Chữ in A",
+       "en": "Letter A"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"700\" fill=\"#1e293b\">A</text></svg>",
+      "alt": {
+       "vi": "Chữ in A cân đối",
+       "en": "Symmetric letter A"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Gấp đôi chữ A theo đường thẳng đứng ở giữa thì hai nửa trùng khít nhau.",
+       "en": "Folding letter A along the middle vertical line matches both halves."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chữ in S",
+       "en": "Letter S"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"700\" fill=\"#1e293b\">S</text></svg>",
+      "alt": {
+       "vi": "Chữ in S",
+       "en": "Letter S"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Gấp chữ S theo đường dọc hay đường ngang thì hai nửa đều lệch nhau.",
+       "en": "Folding letter S vertically or horizontally never matches both halves."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hình chữ nhật",
+       "en": "Rectangle"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"36\" y=\"36\" width=\"128\" height=\"68\" rx=\"4\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/></svg>",
+      "alt": {
+       "vi": "Hình chữ nhật nằm ngang",
+       "en": "Horizontal rectangle"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Hình chữ nhật có 2 đường đối xứng đi qua trung điểm các cạnh đối.",
+       "en": "A rectangle has 2 lines of symmetry through opposite side midpoints."
+      }
+     },
+     {
+      "text": {
+       "vi": "Hình bình hành",
+       "en": "Parallelogram"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,104 62,36 166,36 138,104\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/></svg>",
+      "alt": {
+       "vi": "Hình bình hành nghiêng",
+       "en": "Tilted parallelogram"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Gấp hình bình hành theo đường nào hai góc nhọn và tù cũng bị lệch nhau.",
+       "en": "Folding a parallelogram along any line leaves its corners mismatched."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Mai có hộp sữa, lon nước và quả bóng. Vì sao lon nước (khối trụ) vừa lăn được vừa xếp chồng được?",
+   "en": "Mai has a milk carton (cuboid), a soda can (cylinder), and a ball (sphere). Why can a can both roll and stack?"
+  },
+  "points": [
+   {
+    "vi": "Lon nước là khối trụ nên có mặt cong xung quanh để lăn.",
+    "en": "A can is a cylinder, so its curved side lets it roll."
+   },
+   {
+    "vi": "Lon nước có hai mặt đáy phẳng nên xếp chồng đứng vững.",
+    "en": "A can also has two flat circular ends, so it stacks safely."
+   }
+  ],
+  "model": {
+   "vi": "Lon nước là khối trụ. Nó có mặt xung quanh cong nên lăn được. Nó có hai mặt đáy phẳng nên đặt đứng và xếp chồng được.",
+   "en": "A can is a cylinder. Its curved side lets it roll. Its two flat circular ends let it stand and stack neatly."
+  },
+  "explain": {
+   "vi": "Khối trụ kết hợp cả mặt cong (lăn được) và hai mặt đáy phẳng (xếp chồng được).",
+   "en": "A cylinder combines a curved surface for rolling with two flat ends for stacking."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"34\" y=\"62\" width=\"68\" height=\"96\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"164\" y=\"66\" width=\"72\" height=\"90\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><ellipse cx=\"200\" cy=\"66\" rx=\"36\" ry=\"11\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><circle cx=\"326\" cy=\"112\" r=\"42\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"112\" r=\"20\" fill=\"#ea580c\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Hộp sữa, lon nước khối trụ và quả bóng với dấu hỏi ở lon",
+    "en": "Milk carton, soda can cylinder, and ball with question on can"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

@@ -80,7 +80,7 @@ test('the lesson validates and has the expected structure', () => {
   same(blocks.filter((b) => b.type === 'callout').map((b) => b.kind), ['myth', 'myth', 'model', 'warning']);
   assert.equal(steps.explore.widget, 'b7-responses/stimulus-box');
   assert.equal(practice.length, 7);
-  assert.equal(apply.length, 4);
+  assert.equal(apply.length, 5, '4 authored + the own-words question');
   ['b7-photosynthesis'].forEach((id) => {
     assert.ok(steps.summary.links.some((l) => l.lesson === id), 'summary links to ' + id);
     assert.ok(KL.nodeOrder.includes(id), id + ' exists in the manifest');
@@ -406,7 +406,7 @@ test('plant(): a shoot bending left puts the tip left of the base, a root bendin
 
 /* ================= 5. lesson figures ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 28, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 38, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -815,8 +815,9 @@ test('review cards: 8 cards with a front and a back in both languages; the three
   const cards = steps.review.cards;
   assert.equal(cards.length, 8);
   cards.forEach((c) => { bi(c.front, c.id + ' front'); bi(c.back, c.id + ' back'); assert.ok(!VN.test(c.front.en + c.back.en)); });
-  const withFig = cards.filter((c) => c.figure);
-  assert.equal(withFig.length, 1);
+  assert.equal(cards.filter((c) => c.figure).length, 4, 'three-tropisms + 3 added card pictures');
+  cards.filter((c) => c.figure).forEach((c) => bi(c.figure.alt, c.id + ' card figure alt'));
+  const withFig = cards.filter((c) => c.id === 'three');
   assert.equal(svgOf(withFig[0].figure), kpTropisms, 'the figure is the three-tropisms picture');
   bi(withFig[0].figure.alt, 'card figure alt');
 });

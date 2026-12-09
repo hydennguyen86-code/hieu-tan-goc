@@ -77,7 +77,7 @@ test('open-source ideas (08/12/2026): placed right, counts within limits, old id
   assert.equal(S.why.blocks[bi + 1].question.id, 'c-count');
   const p = S.practice.questions.map((q) => q.id);
   assert.deepEqual(Array.from(p), ['p-neutral', 'p-error', 'c7-at-err-neutron-element', 'p-neutron', 'c7-at-whatif-add-proton', 'p-aluminium', 'p-mass', 'p-sort']);
-  assert.deepEqual(Array.from(S.apply.questions.map((q) => q.id)), ['a-balloon', 'a-microscope', 'a-carbon']);
+  assert.deepEqual(Array.from(S.apply.questions.map((q) => q.id)), ['a-balloon', 'a-microscope', 'a-carbon', 'a-atom-shell-sort', 'a-own']);
 });
 
 test('new questions: one right answer, bilingual, pictures marked and counted, no out-of-grade words', () => {

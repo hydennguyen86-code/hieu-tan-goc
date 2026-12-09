@@ -607,3 +607,91 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("b7-whole-body", {
+ "figures": {
+  "p-cell-out": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"48\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"60\" y=\"70\" width=\"52\" height=\"74\" rx=\"16\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#334155\">Cơ thể</text><text class=\"en\" x=\"86\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#334155\">Body</text></g><line x1=\"130\" y1=\"106\" x2=\"196\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"204,106 196,110 196,102\" fill=\"#2563eb\"/><ellipse cx=\"286\" cy=\"118\" rx=\"64\" ry=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"286\" cy=\"114\" r=\"14\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"286\" cy=\"48\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"286\" y=\"56\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"286\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Tế bào tách riêng</text><text class=\"en\" x=\"286\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Isolated cell</text></g></svg>",
+   "alt": {
+    "vi": "Cơ thể người bên trái và một tế bào gan tách riêng trên đĩa thuỷ tinh kèm dấu hỏi.",
+    "en": "Human body on the left and an isolated liver cell in a glass dish on the right with ?."
+   }
+  },
+  "p-whole": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"20\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"236\" y=\"20\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"14\" y=\"132\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"236\" y=\"132\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><line x1=\"172\" y1=\"54\" x2=\"228\" y2=\"54\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"166,54 172,57 172,51\" fill=\"#475569\"/><polygon points=\"234,54 228,57 228,51\" fill=\"#475569\"/><line x1=\"172\" y1=\"166\" x2=\"228\" y2=\"166\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"166,166 172,169 172,163\" fill=\"#475569\"/><polygon points=\"234,166 228,169 228,163\" fill=\"#475569\"/><line x1=\"89\" y1=\"96\" x2=\"89\" y2=\"124\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"89,90 86,96 92,96\" fill=\"#475569\"/><polygon points=\"89,130 86,124 92,124\" fill=\"#475569\"/><line x1=\"311\" y1=\"96\" x2=\"311\" y2=\"124\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"311,90 308,96 314,96\" fill=\"#475569\"/><polygon points=\"311,130 308,124 314,124\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"50\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Tiêu hoá</text><text class=\"en\" x=\"89\" y=\"73\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Digestive</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"50\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Hô hấp</text><text class=\"en\" x=\"311\" y=\"73\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Respiratory</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Tuần hoàn</text><text class=\"en\" x=\"89\" y=\"185\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Circulatory</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Thần kinh</text><text class=\"en\" x=\"311\" y=\"185\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Nervous</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ vòng kết nối hai chiều giữa 4 hệ: Tiêu hoá, Hô hấp, Tuần hoàn, Thần kinh.",
+    "en": "Connected loop with two-way arrows among four systems: digestive, respiratory, circulatory, nervous."
+   }
+  },
+  "a-water": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"96\" cy=\"64\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"76\" y=\"86\" width=\"40\" height=\"62\" rx=\"10\" fill=\"#2563eb\"/><rect x=\"166\" y=\"58\" width=\"44\" height=\"90\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"178\" y=\"42\" width=\"20\" height=\"16\" rx=\"3\" fill=\"#0284c7\"/><circle cx=\"316\" cy=\"102\" r=\"24\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"316\" y=\"111\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Uống từng ngụm nhỏ</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Take small sips</text></g></svg>",
+   "alt": {
+    "vi": "Đội bóng nghỉ giữa giờ nhận chai nước lọc uống từng ngụm nhỏ kèm dấu hỏi.",
+    "en": "Football team at halftime drinking small sips of plain water with a question mark."
+   }
+  },
+  "a-fever": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"140\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"272\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"128\" y1=\"110\" x2=\"133\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"139,110 133,114 133,106\" fill=\"#334155\"/><line x1=\"260\" y1=\"110\" x2=\"265\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"271,110 265,114 265,106\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Phổi viêm</text><text class=\"en\" x=\"68\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Inflamed lung</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Máu ít O₂</text><text class=\"en\" x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#9a3412\">Low-O₂ blood</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Cơ bắp: ?</text><text class=\"en\" x=\"332\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Muscles: ?</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ mũi tên: phổi viêm trao đổi khí kém sang máu ít O2 tới cơ bắp dấu hỏi.",
+    "en": "Flowchart: inflamed lungs with poor gas exchange to low-O2 blood to muscles with ?."
+   }
+  }
+ },
+ "cards": {
+  "r-whole": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"66\" width=\"148\" height=\"88\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"240\" y=\"66\" width=\"148\" height=\"88\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"168\" y1=\"98\" x2=\"232\" y2=\"98\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"238,98 230,102 230,94\" fill=\"#334155\"/><line x1=\"232\" y1=\"122\" x2=\"168\" y2=\"122\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"162,122 170,126 170,118\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Tế bào, mô</text><text class=\"en\" x=\"86\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Cells, tissues</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Cơ thể</text><text class=\"en\" x=\"314\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Organism</text></g></svg>",
+   "alt": {
+    "vi": "Cơ thể thống nhất với các mũi tên hai chiều nối chặt từ tế bào tới cơ thể.",
+    "en": "Unified organism linked by two-way arrows from cells up to the whole body."
+   }
+  },
+  "r-levels": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"10\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"51\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"92\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"133\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"174\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"36\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">1. Tế bào</text><text class=\"en\" x=\"372\" y=\"34\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#166534\">Cell</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"77\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">2. Mô</text><text class=\"en\" x=\"372\" y=\"75\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#1e40af\">Tissue</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"118\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">3. Cơ quan</text><text class=\"en\" x=\"372\" y=\"116\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#92400e\">Organ</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"159\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">4. Hệ cơ quan</text><text class=\"en\" x=\"372\" y=\"157\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#9a3412\">Organ system</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"200\" font-size=\"22\" font-weight=\"700\" fill=\"#5b21b6\">5. Cơ thể</text><text class=\"en\" x=\"372\" y=\"198\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#5b21b6\">Organism</text></g></svg>",
+   "alt": {
+    "vi": "Năm bậc thang tăng dần từ tế bào, mô, cơ quan, hệ cơ quan đến cơ thể.",
+    "en": "Five rising steps from cell, tissue, organ, organ system, to organism."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Khi cây bị úng làm thối rễ, vài ngày sau lá trên ngọn cũng héo rũ và ngừng quang hợp. Điều này chứng minh gì về mối quan hệ giữa các cơ quan?",
+   "en": "When waterlogged soil rots a plant's roots, its upper leaves wilt and stop photosynthesising within days. What does this prove about how organs relate inside an organism?"
+  },
+  "points": [
+   {
+    "vi": "Rễ hỏng nên không hút được nước và muối khoáng đưa lên thân và lá theo mạch gỗ.",
+    "en": "Damaged roots cannot absorb water and minerals to send up to the leaves via xylem."
+   },
+   {
+    "vi": "Thiếu nước, lá không quang hợp được và mất sức trương nên héo rũ, làm cả cây suy yếu.",
+    "en": "Without water, leaves lose turgor, wilt, and cannot photosynthesise, weakening the whole plant."
+   },
+   {
+    "vi": "Điều đó chứng minh cơ thể sinh vật là một thể thống nhất, các cơ quan phụ thuộc lẫn nhau.",
+    "en": "This proves an organism is a unified whole whose organs depend closely on one another."
+   }
+  ],
+  "model": {
+   "vi": "Khi rễ bị thối, rễ không còn hút được nước và muối khoáng cung cấp lên thân, lá. Thiếu nước, lá héo rũ và ngừng quang hợp, kéo theo cả cây thiếu chất hữu cơ. Điều này chứng minh mọi cơ quan gắn bó chặt chẽ, cơ thể là một thể thống nhất.",
+   "en": "Rotted roots cannot absorb water and minerals for the stem and leaves. Without water, leaves wilt and stop photosynthesising, depriving the whole plant of food. This proves organs depend tightly on each other as one unified body."
+  },
+  "explain": {
+   "vi": "Một cơ quan bị tổn thương sẽ ảnh hưởng tới các cơ quan khác vì cơ thể là một thể thống nhất.",
+   "en": "Damage to one organ affects others because a living organism functions as a unified whole."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"156,132 244,132 232,194 168,194\" fill=\"#d97706\" fill-opacity=\"0.3\" stroke=\"#92400e\" stroke-width=\"2.2\"/><rect x=\"160\" y=\"132\" width=\"80\" height=\"22\" fill=\"#38bdf8\" fill-opacity=\"0.45\"/><path d=\"M200,132 L186,166 M200,132 L200,174 M200,132 L216,164\" stroke=\"#78350f\" stroke-width=\"3\"/><path d=\"M200,132 Q200,82 178,74\" fill=\"none\" stroke=\"#65a30d\" stroke-width=\"4\"/><path d=\"M200,114 Q224,96 238,108\" fill=\"none\" stroke=\"#65a30d\" stroke-width=\"3.5\"/><ellipse cx=\"168\" cy=\"84\" rx=\"16\" ry=\"7\" transform=\"rotate(30 168 84)\" fill=\"#a3e635\" stroke=\"#4d7c0f\" stroke-width=\"1.5\"/><ellipse cx=\"244\" cy=\"116\" rx=\"16\" ry=\"7\" transform=\"rotate(28 244 116)\" fill=\"#a3e635\" stroke=\"#4d7c0f\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#4d7c0f\">Lá héo rũ</text><text class=\"en\" x=\"78\" y=\"90\" text-anchor=\"middle\" font-size=\"16\" fill=\"#4d7c0f\">Wilted leaves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Ngập nước</text><text class=\"en\" x=\"322\" y=\"172\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Waterlogged</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#78350f\">Rễ thối nâu</text><text class=\"en\" x=\"78\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#78350f\">Rotting roots</text></g></svg>",
+   "alt": {
+    "vi": "Cây trong chậu ngập nước có rễ thối nâu dưới đất và lá héo rũ trên cao.",
+    "en": "Waterlogged potted plant with brown rotting roots below and drooping wilted leaves above."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

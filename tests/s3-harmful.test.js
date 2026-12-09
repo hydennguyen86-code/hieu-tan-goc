@@ -57,8 +57,10 @@ test('lesson validates clean, with the prerequisite link and a connect question'
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.deepEqual(Array.from(summary.links, (l) => l.lesson), ['s3-nervous']);
   assert.ok(questions.some((q) => q.kind === 'connect'));
-  assert.equal(practice.questions.length, 6);
-  assert.equal(apply.questions.length, 3);
+  assert.equal(practice.questions.length, 8);   // 6 + two drag games
+  assert.deepEqual(Array.from(practice.questions.slice(6), (q) => q.type), ['classify', 'order']);
+  assert.equal(apply.questions.length, 4);   // 3 + the own-words question
+  assert.equal(apply.questions[3].type, 'open');
   assert.equal(review.cards.length, 6);
 });
 
@@ -77,8 +79,9 @@ test('answer keys match the draft', () => {
     'a-tablet': 'Chơi ngắn đúng giờ rồi ra ngoài chơi',
     'a-worry-home': 'Kể bố mẹ nghe để cùng giải quyết'
   };
-  assert.equal(questions.length, Object.keys(answers).length);
-  for (const q of questions) {
+  const choice = questions.filter((q) => !['open', 'classify', 'order'].includes(q.type));   // games and the own-words question have no options
+  assert.equal(choice.length, Object.keys(answers).length);
+  for (const q of choice) {
     const correct = q.options.filter((o) => o.correct);
     assert.equal(correct.length, 1, q.id);
     assert.equal(correct[0].text.vi, answers[q.id], q.id);

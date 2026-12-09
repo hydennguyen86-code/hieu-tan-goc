@@ -542,3 +542,89 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-polynomial", {
+ "figures": {
+  "p-collected": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"84\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"60\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">x²+2x</text><rect x=\"112\" y=\"20\" width=\"84\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"154\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">x+3x</text><rect x=\"206\" y=\"20\" width=\"84\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"248\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">3x²−1</text><rect x=\"300\" y=\"20\" width=\"84\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"342\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" fill=\"#7c3aed\">2x²+x²</text><rect x=\"24\" y=\"106\" width=\"164\" height=\"90\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Đã thu gọn</text><text class=\"en\" x=\"106\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Simplified</text></g><rect x=\"212\" y=\"106\" width=\"164\" height=\"90\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Chưa thu gọn</text><text class=\"en\" x=\"294\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Not simplified</text></g></svg>",
+   "alt": {
+    "vi": "Hai hộp phân loại Đã thu gọn và Chưa thu gọn bên dưới bốn thẻ đa thức.",
+    "en": "Two sorting bins for Simplified and Not simplified below four polynomial cards."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"20\" width=\"352\" height=\"122\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"200\" y=\"56\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">P(x) = x² + 3x   (x = −2)</text><rect x=\"64\" y=\"92\" width=\"46\" height=\"30\" rx=\"6\" fill=\"#fee2e2\"/><line x1=\"66\" y1=\"123\" x2=\"108\" y2=\"123\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"87\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">−2²</text><text x=\"116\" y=\"114\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">+ 3·(−2) = −4 − 6 = −10</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Thiếu gì ở đây?</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">What is missing?</text></g></svg>",
+   "alt": {
+    "vi": "Bài làm của Bình tính P(−2) với phần −2² được gạch chân đỏ kèm câu hỏi.",
+    "en": "Binh work computing P(-2) with -2 squared underlined in red asking what is missing."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"44\" y=\"114\" width=\"84\" height=\"48\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"86\" y=\"145\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">−2x³</text><text x=\"234\" y=\"145\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">+ x² + 7</text><rect x=\"44\" y=\"24\" width=\"84\" height=\"44\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"86\" y=\"53\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">+2x³</text><line x1=\"86\" y1=\"72\" x2=\"86\" y2=\"100\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"86,108 82.4,100 89.6,100\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"264\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Cộng thêm 2x³</text><text class=\"en\" x=\"264\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Add 2x³</text></g><text x=\"348\" y=\"146\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "alt": {
+    "vi": "Đa thức −2x³ + x² + 7 có khối +2x³ đang bay tới gần khối đỏ −2x³.",
+    "en": "Polynomial -2x³ + x² + 7 with a blue +2x³ block approaching the red -2x³ block."
+   }
+  },
+  "p-root": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><text x=\"46\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">x = 1</text><line x1=\"80\" y1=\"80\" x2=\"107\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"114,80 107,83.2 107,76.9\" fill=\"#2563eb\"/><rect x=\"118\" y=\"46\" width=\"144\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"190\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Q(x) = x² − 3x</text><line x1=\"266\" y1=\"80\" x2=\"293\" y2=\"80\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"300,80 293,83.2 293,76.9\" fill=\"#dc2626\"/><rect x=\"304\" y=\"54\" width=\"76\" height=\"52\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"342\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">−2</text><circle cx=\"66\" cy=\"168\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"60.2\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><circle cx=\"71.8\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><path d=\"M59.7,171.6 Q66,177.9 72.3,171.6\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"104\" y=\"138\" width=\"256\" height=\"60\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">−2 là nghiệm!</text><text class=\"en\" x=\"232\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">-2 is a root!</text></g></svg>",
+   "alt": {
+    "vi": "Cỗ máy Q(x) = x² − 3x nhận x = 1 ra −2, cùng lời Lan nói −2 là nghiệm.",
+    "en": "Function machine Q(x) = x^2 - 3x taking x = 1 and outputting -2 with Lan comment."
+   }
+  },
+  "p-value": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"14\" y=\"58\" width=\"72\" height=\"44\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"50\" y=\"87\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">x = −1</text><line x1=\"90\" y1=\"80\" x2=\"111\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"118,80 111,83.2 111,76.9\" fill=\"#2563eb\"/><rect x=\"122\" y=\"44\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"206\" y=\"86\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#059669\">2x² − 5x + 1</text><line x1=\"294\" y1=\"80\" x2=\"315\" y2=\"80\" stroke=\"#059669\" stroke-width=\"2.5\"/><polygon points=\"322,80 315,83.2 315,76.9\" fill=\"#059669\"/><rect x=\"326\" y=\"54\" width=\"56\" height=\"52\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"354\" y=\"88\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#d97706\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Nhớ dấu ngoặc (−1)</text><text class=\"en\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Use brackets (-1)</text></g></svg>",
+   "alt": {
+    "vi": "Cỗ máy đa thức 2x² − 5x + 1 nhận đầu vào x = −1 và dấu chấm hỏi.",
+    "en": "Polynomial machine A(x) = 2x^2 - 5x + 1 taking x = -1 with a question mark output."
+   }
+  },
+  "a-ball": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><line x1=\"56\" y1=\"174\" x2=\"359\" y2=\"174\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"366,174 359,177.2 359,170.8\" fill=\"#475569\"/><line x1=\"56\" y1=\"174\" x2=\"56\" y2=\"29\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"56,22 59.2,29 52.8,29\" fill=\"#475569\"/><path d=\"M56,174 Q196,-40 336,174\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><circle cx=\"196\" cy=\"67\" r=\"9\" fill=\"#ea580c\"/><text x=\"30\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">h(m)</text><text x=\"376\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">t</text><text x=\"56\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">0</text><text x=\"126\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1</text><text x=\"196\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">2</text><text x=\"296\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">h(t) = 20t − 5t²</text></svg>",
+   "alt": {
+    "vi": "Đồ thị độ cao quả bóng h(t) = 20t − 5t² theo thời gian với các mốc 0, 1, 2.",
+    "en": "Parabolic height graph h(t) = 20t - 5t squared with time ticks 0, 1, and 2."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Độ cao quả bóng sau t giây là h(t) = 20t − 5t² (m). Mai thấy h(4) = 0 và nói 4 là nghiệm của h(t). Mai đúng không? Nghiệm t = 4 có ý nghĩa gì ngoài đời?",
+   "en": "A ball's height after t seconds is h(t) = 20t - 5t^2 (m). Mai sees h(4) = 0 and calls 4 a root of h(t). Is Mai right, and what does t = 4 mean in real life?"
+  },
+  "points": [
+   {
+    "vi": "Mai đúng vì thay t = 4 vào h(t) cho kết quả 20 · 4 − 5 · 16 = 0",
+    "en": "Mai is right because h(4) = 20 * 4 - 5 * 16 = 0"
+   },
+   {
+    "vi": "Giá trị làm đa thức bằng 0 chính là nghiệm của đa thức",
+    "en": "Any value making a polynomial equal to 0 is a root of that polynomial"
+   },
+   {
+    "vi": "Ngoài đời, t = 4 nghĩa là sau 4 giây quả bóng rơi trở lại mặt đất (độ cao 0 m)",
+    "en": "In real life, t = 4 means the ball hits the ground (height 0 m) after 4 seconds"
+   }
+  ],
+  "model": {
+   "vi": "Mai đúng. Khi thay t = 4 thì h(4) = 20 · 4 − 5 · 4² = 80 − 80 = 0, nên t = 4 là một nghiệm của đa thức h(t). Ngoài đời, điều này nghĩa là sau 4 giây quả bóng rơi chạm mặt đất.",
+   "en": "Mai is right. Since h(4) = 20 * 4 - 5 * 16 = 0, t = 4 is a root of h(t). In real life, it means the ball lands back on the ground after 4 seconds."
+  },
+  "explain": {
+   "vi": "Nghiệm của đa thức không chỉ là số làm biểu thức bằng 0, mà còn đánh dấu mốc quan trọng trong bài toán thực tế.",
+   "en": "A polynomial root is both a number that gives zero and a key milestone in real-world models."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><line x1=\"24\" y1=\"158\" x2=\"376\" y2=\"158\" stroke=\"#15803d\" stroke-width=\"4\"/><path d=\"M84,158 Q200,-18 316,158\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><circle cx=\"84\" cy=\"158\" r=\"7\" fill=\"#ea580c\"/><circle cx=\"316\" cy=\"158\" r=\"8\" fill=\"#dc2626\"/><text x=\"46\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">t = 0</text><text x=\"356\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">t = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Mặt đất (h = 0)</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Ground (h = 0)</text></g></svg>",
+   "alt": {
+    "vi": "Quỹ đạo bóng bay từ mặt đất lúc t = 0 và chạm đất ở t = ?.",
+    "en": "Ball trajectory rising from ground at t = 0 and landing back on ground at t = ?."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

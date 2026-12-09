@@ -675,19 +675,20 @@ test('key point figures: aligned sum with an arrow, and links to the earlier les
 
 /* ---------- questions ---------- */
 
-test('step structure: 2 checks in why, 8 practice questions, 4 apply questions, 8 review cards', () => {
+test('step structure: 2 checks in why, 8 practice questions, 4 apply questions + a-own, 8 review cards', () => {
   assert.equal(steps.why.blocks.filter((b) => b.type === 'check').length, 2);
   assert.deepEqual(J(steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question.id)), ['c-align', 'c-zero']);
   assert.equal(steps.practice.questions.length, 8);
   assert.equal(steps.practice.questions.filter((q) => q.kind === 'compute').length, 2);
   ['find-error', 'what-if', 'connect'].forEach((k) => assert.equal(steps.practice.questions.filter((q) => q.kind === k).length, 1, k));
-  assert.equal(steps.apply.questions.length, 4);
+  assert.equal(steps.apply.questions.length, 5);
+  assert.equal(steps.apply.questions[4].id, 'a-own'); assert.equal(steps.apply.questions[4].type, 'open');
   assert.equal(steps.apply.questions.filter((q) => q.kind === 'real-world').length, 3);
   assert.equal(steps.review.cards.length, 8);
   assert.deepEqual(J(steps.explore.tasks.map((t) => t.id)), ['add', 'sub', 'mul', 'div', 'check']);
   assert.equal(steps.explore.widget, 'm3-ops-10000/column-calc');
   assert.equal(lesson.id, 'm3-ops-10000');
-  assert.equal(new Set(steps.practice.questions.concat(steps.apply.questions).map((q) => q.id)).size, 12, 'unique ids');
+  assert.equal(new Set(steps.practice.questions.concat(steps.apply.questions).map((q) => q.id)).size, 13, 'unique ids');
 });
 
 test('every multiple-choice question has exactly one correct option and no two options alike', () => {

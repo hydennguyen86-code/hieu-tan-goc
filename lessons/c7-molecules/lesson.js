@@ -699,3 +699,98 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-molecules", {
+ "hook": {
+  "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><path d=\"M40,126 L160,126 L148,146 L52,146 Z\" fill=\"#475569\"/><ellipse cx=\"100\" cy=\"122\" rx=\"34\" ry=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"64\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"100\" y=\"72\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">Đường cát</text><text class=\"en\" x=\"100\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">Sugar</text></g><path d=\"M240,126 L360,126 L348,146 L252,146 Z\" fill=\"#475569\"/><ellipse cx=\"300\" cy=\"122\" rx=\"34\" ry=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"300\" cy=\"64\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"300\" y=\"72\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Muối ăn</text><text class=\"en\" x=\"300\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Table salt</text></g></svg>",
+  "alt": {
+   "vi": "Hai chảo trên bếp nóng: trái 1 thìa đường trắng, phải 1 thìa muối trắng đều gắn dấu hỏi.",
+   "en": "Two heated pans: left with white sugar, right with white table salt, both marked ?."
+  }
+ },
+ "figures": {
+  "p-mass": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"76\" r=\"28\" fill=\"#3b82f6\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">N</text><circle cx=\"128\" cy=\"126\" r=\"18\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"128\" y=\"133\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"200\" cy=\"138\" r=\"18\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"200\" y=\"145\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><circle cx=\"272\" cy=\"126\" r=\"18\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"272\" y=\"133\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H</text><text x=\"72\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">N = 14</text><text x=\"328\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">H = 1</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">KLPT NH₃ = ? amu</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Mass of NH₃ = ? amu</text></g></svg>",
+   "alt": {
+    "vi": "Phân tử NH3 gồm 1 cầu N (14) và 3 cầu H (1), dưới ghi KLPT = ? amu.",
+    "en": "NH3 molecule of 1 blue N (14) and 3 white H (1) spheres asking molecular mass ? amu."
+   }
+  },
+  "p-conduct": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"100\" cy=\"48\" r=\"20\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><text x=\"100\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"52\" y=\"96\" width=\"96\" height=\"66\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"100\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Na⁺  Cl⁻</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Nước muối</text><text class=\"en\" x=\"100\" y=\"207\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Salt water</text></g><circle cx=\"300\" cy=\"48\" r=\"20\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><text x=\"300\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"252\" y=\"96\" width=\"96\" height=\"66\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Nước đường</text><text class=\"en\" x=\"300\" y=\"207\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Sugar water</text></g></svg>",
+   "alt": {
+    "vi": "Hai cốc nối mạch bóng đèn: trái nước muối có ion Na+, Cl−, phải nước đường kèm dấu hỏi.",
+    "en": "Two bulb circuits: left salt water with free Na+, Cl− ions; right sugar water, both bulbs marked ?."
+   }
+  },
+  "a-wet-hands": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"252\" y=\"54\" width=\"84\" height=\"114\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><rect x=\"282\" y=\"94\" width=\"24\" height=\"34\" rx=\"3\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/><ellipse cx=\"114\" cy=\"116\" rx=\"46\" ry=\"26\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"132\" cy=\"108\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"144\" cy=\"122\" r=\"4\" fill=\"#38bdf8\"/><polygon points=\"196,36 226,86 166,86\" fill=\"#fef08a\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"196\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">!</text><g class=\"bi-svg\"><text class=\"vi\" x=\"114\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Tay ướt mồ hôi</text><text class=\"en\" x=\"114\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Wet sweaty hand</text></g></svg>",
+   "alt": {
+    "vi": "Bàn tay ướt mồ hôi đưa gần công tắc điện có biểu tượng cảnh báo đỏ và dấu hỏi.",
+    "en": "Sweaty wet hand near an electric wall switch with a red warning triangle and ?."
+   }
+  }
+ },
+ "cards": {
+  "ionic": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><text x=\"64\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#5b21b6\">NaCl</text><rect x=\"128\" y=\"24\" width=\"252\" height=\"48\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"128\" y=\"86\" width=\"252\" height=\"48\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"128\" y=\"148\" width=\"252\" height=\"48\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"254\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Thể rắn (nhiệt độ thường)</text><text class=\"en\" x=\"254\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Solid at room temp</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"254\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Nóng chảy rất cao</text><text class=\"en\" x=\"254\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">High melting point</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"254\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Dung dịch dẫn điện</text><text class=\"en\" x=\"254\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Solution conducts</text></g></svg>",
+   "alt": {
+    "vi": "Tinh thể NaCl kèm 3 đặc điểm chất ion: thể rắn, nóng chảy cao, dung dịch dẫn điện.",
+    "en": "NaCl crystal with three ionic traits: solid at room temp, high melting point, solution conducts."
+   }
+  },
+  "covalent": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"88\" height=\"88\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"64\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">H₂O</text><rect x=\"128\" y=\"24\" width=\"252\" height=\"48\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"128\" y=\"86\" width=\"252\" height=\"48\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"128\" y=\"148\" width=\"252\" height=\"48\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"254\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Rắn, lỏng hoặc khí</text><text class=\"en\" x=\"254\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Solid, liquid, or gas</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"254\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Nóng chảy thấp hơn</text><text class=\"en\" x=\"254\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Lower melting point</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"254\" y=\"170\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Thường không dẫn điện</text><text class=\"en\" x=\"254\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Usually non-conductor</text></g></svg>",
+   "alt": {
+    "vi": "Phân tử H2O, CO2 kèm 3 đặc điểm chất cộng hoá trị: 3 thể, nóng chảy thấp, không dẫn điện.",
+    "en": "H2O and CO2 with three covalent traits: solid/liquid/gas, lower melting point, usually non-conducting."
+   }
+  },
+  "element-compound": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"178\" height=\"172\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"208\" y=\"24\" width=\"178\" height=\"172\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#166534\">Đơn chất (1 NT)</text><text class=\"en\" x=\"103\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">Simple substance<tspan x=\"103\" dy=\"16\">(1 element)</tspan></text></g><text x=\"103\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#166534\">O₂, Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e40af\">Hợp chất (≥ 2 NT)</text><text class=\"en\" x=\"297\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Compound<tspan x=\"297\" dy=\"16\">(≥ 2 elements)</tspan></text></g><text x=\"297\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">H₂O, NaCl</text></svg>",
+   "alt": {
+    "vi": "Trái: đơn chất gồm 1 nguyên tố (O2, Fe); phải: hợp chất từ 2 nguyên tố trở lên (H2O, NaCl).",
+    "en": "Left: elements of 1 kind (O2, Fe); right: compounds of 2+ elements (H2O, NaCl)."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "real-world",
+  "prompt": {
+   "vi": "Trên bếp, mẹ rắc đường cát vào chảo nóng thì đường chảy lỏng rất nhanh thành nước hàng, còn muối ăn rắc vào chảo nóng y hệt vẫn giữ nguyên hạt rắn. Vì sao có sự khác nhau đó?",
+   "en": "On a hot pan, sugar melts quickly into caramel while table salt stays solid grains on an identical hot pan. Why do they behave so differently?"
+  },
+  "points": [
+   {
+    "vi": "Muối ăn (NaCl) là chất ion, các ion Na⁺ và Cl⁻ hút nhau rất mạnh trong mạng tinh thể.",
+    "en": "Table salt (NaCl) is an ionic substance with very strong attraction between Na⁺ and Cl⁻ ions."
+   },
+   {
+    "vi": "Đường là chất cộng hoá trị, lực hút giữa các phân tử yếu hơn nhiều liên kết ion.",
+    "en": "Sugar is a covalent substance; attractions between sugar molecules are much weaker than ionic bonds."
+   },
+   {
+    "vi": "Vì vậy muối có nhiệt độ nóng chảy rất cao (khó chảy trên bếp), còn đường dễ nóng chảy hơn.",
+    "en": "Therefore salt has a very high melting point, whereas sugar melts easily on a stove."
+   }
+  ],
+  "model": {
+   "vi": "Muối ăn là chất ion nên lực hút tĩnh điện giữa các ion Na⁺ và Cl⁻ rất mạnh, làm nhiệt độ nóng chảy rất cao (hơn 800°C), lửa bếp thường không làm muối chảy lỏng được. Còn đường là chất cộng hoá trị có nhiệt độ nóng chảy thấp hơn nhiều nên nhanh chóng chảy lỏng.",
+   "en": "Table salt is ionic with very strong attraction between Na⁺ and Cl⁻ ions, giving it a very high melting point (over 800°C) that a stove cannot reach. Sugar is covalent with a much lower melting point, so it melts quickly."
+  },
+  "explain": {
+   "vi": "Chất ion thường có nhiệt độ nóng chảy cao hơn hẳn chất cộng hoá trị do lực hút giữa các ion rất mạnh.",
+   "en": "Ionic substances usually have much higher melting points than covalent substances due to strong ionic attraction."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><path d=\"M36,126 L164,126 L152,146 L48,146 Z\" fill=\"#475569\"/><ellipse cx=\"100\" cy=\"122\" rx=\"46\" ry=\"12\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Đường chảy lỏng</text><text class=\"en\" x=\"100\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Melted sugar</text></g><path d=\"M236,126 L364,126 L352,146 L248,146 Z\" fill=\"#475569\"/><rect x=\"272\" y=\"106\" width=\"16\" height=\"16\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"292\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"312\" y=\"108\" width=\"16\" height=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Muối vẫn rắn</text><text class=\"en\" x=\"300\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Still solid salt</text></g></svg>",
+   "alt": {
+    "vi": "Trái: chảo đường chảy lỏng màu nâu vàng; phải: chảo muối vẫn là hạt trắng rắn chắc.",
+    "en": "Left: pan of melted amber liquid sugar; right: pan of solid white salt crystals."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

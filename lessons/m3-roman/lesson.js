@@ -399,3 +399,177 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* Vị trí trong chương trình (rà 05/12/2026): Toán 3 KNTT tập hai, Bài 47 “Làm quen với chữ số La Mã” (I, V, X; số đến 20). */
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-roman", {
+ "figures": {
+  "p-read": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"44\" y=\"64\" width=\"112\" height=\"92\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#2563eb\">9</text><line x1=\"168\" y1=\"110\" x2=\"224\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"232,110 224,113.6 224,106.4\" fill=\"#ea580c\"/><rect x=\"244\" y=\"64\" width=\"112\" height=\"92\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"300\" y=\"124\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Số 9 nối mũi tên sang khung số La Mã dấu hỏi",
+    "en": "Number 9 arrow to Roman numeral question box"
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"38\" y=\"52\" width=\"276\" height=\"114\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"176\" y=\"122\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#dc2626\">8 = IIX ?</text><circle cx=\"348\" cy=\"66\" r=\"22\" fill=\"#ea580c\"/><text x=\"348\" y=\"74\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Thẻ bài Mai viết 8 = IIX ? kèm dấu chấm hỏi",
+    "en": "Mai card 8 = IIX ? with question mark"
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"34\" y=\"52\" width=\"124\" height=\"90\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"96\" y=\"110\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#2563eb\">IV</text><text x=\"96\" y=\"182\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><line x1=\"168\" y1=\"96\" x2=\"224\" y2=\"96\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"232,96 224,99.6 224,92.4\" fill=\"#ea580c\"/><rect x=\"242\" y=\"52\" width=\"124\" height=\"90\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"304\" y=\"110\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#16a34a\">VI</text><text x=\"304\" y=\"182\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Đổi chỗ thẻ IV thành VI hỏi giá trị",
+    "en": "Swapping IV to VI asking values"
+   }
+  },
+  "a-clock": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"156\" cy=\"112\" r=\"88\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"156.0\" y=\"50.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">XII</text><text x=\"190.0\" y=\"59.1\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">I</text><text x=\"214.9\" y=\"84.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">II</text><text x=\"224.0\" y=\"118.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">III</text><text x=\"214.9\" y=\"152.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">IIII</text><text x=\"190.0\" y=\"176.9\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">V</text><text x=\"156.0\" y=\"186.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">VI</text><text x=\"122.0\" y=\"176.9\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">VII</text><text x=\"97.1\" y=\"152.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">VIII</text><text x=\"88.0\" y=\"118.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">IX</text><text x=\"97.1\" y=\"84.0\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">X</text><text x=\"122.0\" y=\"59.1\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">XI</text><line x1=\"156\" y1=\"112\" x2=\"156\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"156\" y1=\"112\" x2=\"192\" y2=\"133\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"156\" cy=\"112\" r=\"5\" fill=\"#1e293b\"/><rect x=\"266\" y=\"76\" width=\"116\" height=\"72\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"324\" y=\"120\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">? giờ</text></svg>",
+   "alt": {
+    "vi": "Đồng hồ La Mã kim ngắn chỉ IIII, kim dài chỉ XII",
+    "en": "Roman clock pointing to IIII and XII"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Mai viết số 8 bằng số La Mã là IIX. Mai sai ở đâu?"
+ },
+ "optionPics": {
+  "p-read": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"30\" width=\"132\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"3\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e293b\">IX</text></svg>",
+    "alt": {
+     "vi": "Bảng gỗ khắc chữ IX",
+     "en": "Wood plaque IX"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"30\" width=\"132\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"3\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e293b\">XI</text></svg>",
+    "alt": {
+     "vi": "Bảng gỗ khắc chữ XI",
+     "en": "Wood plaque XI"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"30\" width=\"132\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"3\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e293b\">VII</text></svg>",
+    "alt": {
+     "vi": "Bảng gỗ khắc chữ VII",
+     "en": "Wood plaque VII"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "r-signs": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"20\" y=\"56\" width=\"108\" height=\"108\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"74\" y=\"104\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">I</text><text x=\"74\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">= 1</text><rect x=\"146\" y=\"56\" width=\"108\" height=\"108\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"200\" y=\"104\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">V</text><text x=\"200\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">= 5</text><rect x=\"272\" y=\"56\" width=\"108\" height=\"108\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"326\" y=\"104\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">X</text><text x=\"326\" y=\"144\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">= 10</text></svg>",
+   "alt": {
+    "vi": "Ba thẻ số La Mã cơ bản I = 1, V = 5, X = 10",
+    "en": "Three Roman numeral cards I = 1, V = 5, X = 10"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-roman-order",
+    "type": "order",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp bốn số chương truyện bằng số La Mã theo thứ tự từ bé đến lớn.",
+     "en": "Order these four Roman numeral book chapters from smallest to largest."
+    },
+    "explain": {
+     "vi": "Đổi từng số La Mã ra số quen thuộc: IV = 4 < VI = 6 < IX = 9 < XI = 11.",
+     "en": "Convert each numeral first: IV = 4 < VI = 6 < IX = 9 < XI = 11."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Chương IV",
+       "en": "Chapter IV"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"20\" width=\"112\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">IV</text></svg>",
+      "alt": {
+       "vi": "Bìa sách Chương IV",
+       "en": "Book cover IV"
+      }
+     },
+     {
+      "text": {
+       "vi": "Chương VI",
+       "en": "Chapter VI"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"20\" width=\"112\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">VI</text></svg>",
+      "alt": {
+       "vi": "Bìa sách Chương VI",
+       "en": "Book cover VI"
+      }
+     },
+     {
+      "text": {
+       "vi": "Chương IX",
+       "en": "Chapter IX"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"20\" width=\"112\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">IX</text></svg>",
+      "alt": {
+       "vi": "Bìa sách Chương IX",
+       "en": "Book cover IX"
+      }
+     },
+     {
+      "text": {
+       "vi": "Chương XI",
+       "en": "Chapter XI"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"20\" width=\"112\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"82\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">XI</text></svg>",
+      "alt": {
+       "vi": "Bìa sách Chương XI",
+       "en": "Book cover XI"
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "I đứng trước V là trừ 1: IV = 5 − 1 = 4, là chương nhỏ nhất.",
+     "en": "I before V subtracts 1: IV = 5 - 1 = 4, the smallest chapter."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "explain",
+  "prompt": {
+   "vi": "Vì sao IV là 4 còn VI lại là 6 dù cả hai đều dùng đúng hai chữ I và V?",
+   "en": "Why does IV mean 4 while VI means 6 even though both use the exact same two letters I and V?"
+  },
+  "points": [
+   {
+    "vi": "Khi I đứng bên trái V thì lấy 5 trừ 1 được 4 (IV).",
+    "en": "When I is on the left of V, subtract 1 from 5 to get 4."
+   },
+   {
+    "vi": "Khi I đứng bên phải V thì lấy 5 cộng 1 được 6 (VI).",
+    "en": "When I is on the right of V, add 1 to 5 to get 6."
+   }
+  ],
+  "model": {
+   "vi": "Trong số La Mã, vị trí rất quan trọng. I đứng trái V thì trừ (5 − 1 = 4). I đứng phải V thì cộng (5 + 1 = 6).",
+   "en": "Position matters in Roman numerals. I to the left of V means subtract (5 - 1 = 4). I to the right of V means add (5 + 1 = 6)."
+  },
+  "explain": {
+   "vi": "Chữ số nhỏ đứng trước chữ số lớn thì trừ đi, đứng sau chữ số lớn thì cộng thêm vào.",
+   "en": "A smaller numeral before a larger one subtracts, while after a larger one it adds."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"26\" y=\"44\" width=\"144\" height=\"96\" rx=\"14\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"98\" y=\"104\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">IV = 4</text><circle cx=\"200\" cy=\"92\" r=\"20\" fill=\"#ea580c\"/><text x=\"200\" y=\"100\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text><rect x=\"230\" y=\"44\" width=\"144\" height=\"96\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"302\" y=\"104\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#16a34a\">VI = 6</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Vì sao khác?</text><text class=\"en\" x=\"200\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Why different?</text></g></svg>",
+   "alt": {
+    "vi": "So sánh IV = 4 và VI = 6 kèm dấu hỏi",
+    "en": "Comparing IV = 4 and VI = 6 with question mark"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

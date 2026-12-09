@@ -442,3 +442,276 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-expressions", {
+ "figures": {
+  "p-first": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"30\" y=\"24\" width=\"340\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">5 000 + 12 000 : 4</text><rect x=\"44\" y=\"122\" width=\"136\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"112\" y=\"159\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Phép + ?</text><rect x=\"220\" y=\"122\" width=\"136\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"288\" y=\"159\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Phép : ?</text></svg>",
+   "alt": {
+    "vi": "Biểu thức 5 000 + 12 000 : 4 với dấu hỏi bước đầu",
+    "en": "Expression 5 000 + 12 000 : 4 asking first step"
+   }
+  },
+  "p-mixed": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"20\" width=\"344\" height=\"58\" rx=\"12\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"200\" y=\"58\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">20 000 − 4 000 × 3</text><line x1=\"258\" y1=\"78\" x2=\"258\" y2=\"112\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"258,120 252,110 264,110\" fill=\"#64748b\"/><rect x=\"196\" y=\"122\" width=\"124\" height=\"44\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"258\" y=\"152\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">?</text><line x1=\"110\" y1=\"78\" x2=\"110\" y2=\"178\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><rect x=\"126\" y=\"174\" width=\"148\" height=\"36\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">= ?</text></svg>",
+   "alt": {
+    "vi": "Biểu thức 20 000 − 4 000 × 3 chia hai bước dấu hỏi",
+    "en": "Expression 20 000 - 4 000 x 3 with two step boxes"
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"30\" width=\"310\" height=\"156\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"178\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 000 + 4 000 × 2</text><line x1=\"48\" y1=\"84\" x2=\"210\" y2=\"84\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"178\" y=\"120\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= 5 000 × 2</text><text x=\"178\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= 10 000 ?</text><circle cx=\"360\" cy=\"62\" r=\"22\" fill=\"#ea580c\"/><text x=\"360\" y=\"70\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng bài làm của Nam tính biểu thức 1 000 + 4 000 × 2 ra kết quả 10 000 kèm dấu chấm hỏi.",
+    "en": "Board showing Nam's work on 1 000 + 4 000 × 2 getting 10 000 with a question mark."
+   }
+  },
+  "p-left": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"22\" y=\"46\" width=\"356\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"89\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#1e293b\">20 000 − 5 000 + 3 000</text><line x1=\"66\" y1=\"142\" x2=\"326\" y2=\"142\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><polygon points=\"334,142 326,145.6 326,138.4\" fill=\"#16a34a\"/><text x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">= ?</text></svg>",
+   "alt": {
+    "vi": "Biểu thức 20 000 − 5 000 + 3 000 mũi tên trái sang phải",
+    "en": "Expression 20 000 - 5 000 + 3 000 left to right arrow"
+   }
+  },
+  "p-brackets": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"360\" height=\"74\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\"><tspan fill=\"#ea580c\">(</tspan>12 000 − 4 000<tspan fill=\"#ea580c\">)</tspan> : 2 = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tính trong ngoặc trước</text><text class=\"en\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Calculate inside brackets first</text></g></svg>",
+   "alt": {
+    "vi": "Biểu thức (12 000 − 4 000) : 2 với dấu ngoặc cam",
+    "en": "Expression (12 000 - 4 000) : 2 with highlighted brackets"
+   }
+  },
+  "a-shop": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"22\" y=\"46\" width=\"98\" height=\"72\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"71\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Thước</text><text x=\"71\" y=\"106\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 000</text><text x=\"136\" y=\"90\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">+</text><rect x=\"156\" y=\"46\" width=\"222\" height=\"72\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"267\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">4 × Bút</text><text x=\"267\" y=\"106\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000 / cây</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tổng: ? đ</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Total: ? dong</text></g></svg>",
+   "alt": {
+    "vi": "1 thước 3 000 đ và 4 bút 5 000 đ hỏi tổng tiền",
+    "en": "1 ruler 3 000 and 4 pens 5 000 asking total"
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Nam tính 1 000 + 4 000 × 2 = 5 000 × 2 = 10 000. Nam sai ở đâu?"
+ },
+ "optionPics": {
+  "p-first": [
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"36\" width=\"180\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12 000 : 4</text></svg>",
+    "alt": {
+     "vi": "Thẻ nổi bật 12 000 : 4 làm bước 1",
+     "en": "Card highlighting 12 000 : 4 first"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"36\" width=\"180\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000 + 12 000</text></svg>",
+    "alt": {
+     "vi": "Thẻ nổi bật 5 000 + 12 000 làm bước 1",
+     "en": "Card highlighting 5 000 + 12 000 first"
+    }
+   },
+   {
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"36\" width=\"180\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000 : 4</text></svg>",
+    "alt": {
+     "vi": "Thẻ 5 000 : 4 làm bước 1",
+     "en": "Card highlighting 5 000 : 4 first"
+    }
+   }
+  ]
+ },
+ "cards": {
+  "what-expr": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"52\" width=\"222\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"125\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2 000 + 3 000 × 2</text><line x1=\"242\" y1=\"86\" x2=\"274\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"282,86 272,81 272,91\" fill=\"#64748b\"/><rect x=\"288\" y=\"52\" width=\"98\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"337\" y=\"94\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">8 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"125\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Biểu thức</text><text class=\"en\" x=\"125\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Expression</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"337\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Giá trị</text><text class=\"en\" x=\"337\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Value</text></g></svg>",
+   "alt": {
+    "vi": "Biểu thức 2 000 + 3 000 × 2 nối mũi tên sang giá trị 8 000",
+    "en": "Expression 2 000 + 3 000 x 2 pointing to value 8 000"
+   }
+  },
+  "brackets": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">(2 000 + 3 000) × 2</text><line x1=\"140\" y1=\"64\" x2=\"140\" y2=\"94\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"140,102 136.4,94 143.6,94\" fill=\"#ea580c\"/><rect x=\"82\" y=\"108\" width=\"116\" height=\"42\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"140\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><line x1=\"204\" y1=\"129\" x2=\"242\" y2=\"129\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"250,129 242,132.6 242,125.4\" fill=\"#16a34a\"/><rect x=\"256\" y=\"108\" width=\"120\" height=\"42\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"316\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngoặc trước</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Brackets first</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ tính trong ngoặc (2 000 + 3 000) × 2 = 10 000",
+    "en": "Diagram computing brackets first (2 000 + 3 000) × 2 = 10 000"
+   }
+  },
+  "myth-left": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"18\" y=\"36\" width=\"174\" height=\"148\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"105\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+ , −</text><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Trái → Phải</text><text class=\"en\" x=\"105\" y=\"149\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Left → Right</text></g><rect x=\"208\" y=\"36\" width=\"174\" height=\"148\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"295\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+ và ×</text><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Làm × trước</text><text class=\"en\" x=\"295\" y=\"149\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Times first</text></g></svg>",
+   "alt": {
+    "vi": "So sánh hai quy tắc trái sang phải và nhân chia trước",
+    "en": "Comparing left-to-right vs multiply-divide first"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-expr-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi biểu thức vào đúng nhóm bước làm đầu tiên.",
+     "en": "Sort each expression by which step you do first."
+    },
+    "explain": {
+     "vi": "Luôn nhớ thứ tự: trong ngoặc trước, rồi đến nhân chia, cuối cùng mới cộng trừ; cùng loại thì tính từ trái sang phải.",
+     "en": "Remember the order: brackets first, then multiply or divide, then add or subtract; same kind goes left to right."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Trong ngoặc trước",
+       "en": "Brackets first"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Nhân, chia trước",
+       "en": "Multiply or divide"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Trái sang phải",
+       "en": "Left to right"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "(4 + 6) × 2",
+       "en": "(4 + 6) x 2"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">(4 + 6) × 2</text></svg>",
+      "alt": {
+       "vi": "Thẻ biểu thức (4 + 6) × 2",
+       "en": "Card (4 + 6) x 2"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Biểu thức có dấu ngoặc thì luôn tính trong ngoặc trước tiên.",
+       "en": "Whenever there are brackets, always compute inside brackets first."
+      }
+     },
+     {
+      "text": {
+       "vi": "5 + 3 × 4",
+       "en": "5 + 3 x 4"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">5 + 3 × 4</text></svg>",
+      "alt": {
+       "vi": "Thẻ biểu thức 5 + 3 × 4",
+       "en": "Card 5 + 3 x 4"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Có cả cộng và nhân, không có ngoặc nên con làm phép nhân trước.",
+       "en": "With both plus and times and no brackets, multiply first."
+      }
+     },
+     {
+      "text": {
+       "vi": "20 − 8 + 5",
+       "en": "20 - 8 + 5"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">20 − 8 + 5</text></svg>",
+      "alt": {
+       "vi": "Thẻ biểu thức 20 − 8 + 5",
+       "en": "Card 20 - 8 + 5"
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Chỉ có cộng và trừ nên con tính lần lượt từ trái sang phải.",
+       "en": "With only minus and plus, work from left to right."
+      }
+     },
+     {
+      "text": {
+       "vi": "18 − 12 : 3",
+       "en": "18 - 12 : 3"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">18 − 12 : 3</text></svg>",
+      "alt": {
+       "vi": "Thẻ biểu thức 18 − 12 : 3",
+       "en": "Card 18 - 12 : 3"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Có cả trừ và chia nên con phải làm phép chia trước phép trừ.",
+       "en": "With minus and divide, always divide before subtracting."
+      }
+     },
+     {
+      "text": {
+       "vi": "10 : (2 + 3)",
+       "en": "10 : (2 + 3)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 : (2 + 3)</text></svg>",
+      "alt": {
+       "vi": "Thẻ biểu thức 10 : (2 + 3)",
+       "en": "Card 10 : (2 + 3)"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Dù có phép chia ở ngoài, phần trong ngoặc vẫn phải tính trước.",
+       "en": "Even with division outside, calculate inside the brackets first."
+      }
+     },
+     {
+      "text": {
+       "vi": "12 : 3 × 2",
+       "en": "12 : 3 x 2"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"36\" width=\"168\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12 : 3 × 2</text></svg>",
+      "alt": {
+       "vi": "Thẻ biểu thức 12 : 3 × 2",
+       "en": "Card 12 : 3 x 2"
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Chỉ có chia và nhân nên con tính từ trái sang phải.",
+       "en": "With only divide and multiply, work from left to right."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "what-if",
+  "prompt": {
+   "vi": "Minh có 10 000 đồng, thêm 5 000 đồng rồi chia đều 3 bạn. Vì sao cần ngoặc trong (10 000 + 5 000) : 3?",
+   "en": "Minh has 10 000 dong and gets 5 000 more, then shares equally among 3 siblings. Why must we use brackets in (10 000 + 5 000) : 3?"
+  },
+  "points": [
+   {
+    "vi": "Phải gộp hết số tiền lại trước rồi mới chia đều cho 3.",
+    "en": "We must add all the money first before dividing by 3."
+   },
+   {
+    "vi": "Nếu bỏ ngoặc, phép chia 5 000 : 3 sẽ bị tính trước.",
+    "en": "Without brackets, 5 000 : 3 would be calculated first."
+   }
+  ],
+  "model": {
+   "vi": "Cần dấu ngoặc để cộng 10 000 và 5 000 trước. Nếu bỏ ngoặc, phép chia 5 000 : 3 sẽ làm trước nên sai.",
+   "en": "We need brackets to add 10 000 and 5 000 before dividing by 3. Without brackets, we would divide 5 000 by 3 first, which is wrong."
+  },
+  "explain": {
+   "vi": "Dấu ngoặc báo cho con biết phép tính nào cần gộp làm trước khi thực hiện phép tính bên ngoài.",
+   "en": "Brackets tell you which step to group and compute before the outside operation."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"120\" y=\"20\" width=\"160\" height=\"46\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"200\" y=\"51\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Tổng tiền</text><line x1=\"160\" y1=\"66\" x2=\"80\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"74,116 83,115 78,108\" fill=\"#2563eb\"/><line x1=\"200\" y1=\"66\" x2=\"200\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"200,118 195,110 205,110\" fill=\"#2563eb\"/><line x1=\"240\" y1=\"66\" x2=\"320\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"326,116 322,108 317,115\" fill=\"#2563eb\"/><circle cx=\"80\" cy=\"140\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"80\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bạn 1: ?</text><circle cx=\"200\" cy=\"140\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bạn 2: ?</text><circle cx=\"320\" cy=\"140\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"320\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bạn 3: ?</text></svg>",
+   "alt": {
+    "vi": "Gộp 10 000 đ và 5 000 đ trong ngoặc rồi chia 3 bạn",
+    "en": "Grouping 10 000 and 5 000 in brackets then sharing by 3"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

@@ -289,7 +289,10 @@ test('the corner letters A, B, C of every triangle figure sit on a real corner',
   named.forEach((svg) => {
     ['A', 'B', 'C'].forEach((k, i) => {
       const t = textAt(svg, k);
-      const ok = corners.concat(cornersB).some((tr) => dist(t, tr[i]) < 46);
+      // the lesson's own triangles, or a triangle drawn in this very card (added game pictures draw their own)
+      const drawn = Array.from(svg.matchAll(/<polygon points="([^"]+)"/g), (m) => m[1].trim().split(/\s+/).map((pt) => { const [x, y] = pt.split(',').map(Number); return { x, y }; }))
+        .filter((pts) => pts.length === 3);
+      const ok = corners.concat(cornersB).some((tr) => dist(t, tr[i]) < 46) || drawn.some((tr) => tr.some((c) => dist(t, c) < 46));
       assert.ok(ok, 'the letter ' + k + ' at (' + t.x + ',' + t.y + ') is not beside any drawn corner');
     });
   });

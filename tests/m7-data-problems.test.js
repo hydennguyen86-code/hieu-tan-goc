@@ -125,7 +125,7 @@ test('answers recomputed from the question text', () => {
   assert.match(correct(qOf('p-axis-zero')).text.vi, /gần cao bằng nhau/);
   assert.match(correct(qOf('p-electric')).text.vi, /tăng đều/);
   [180, 210, 260, 310].forEach((v, i, a) => { if (i) assert.ok(v > a[i - 1]); });
-  questions.concat(checks).forEach((q) => q.options.forEach((o) => assert.ok(o.feedback.vi && o.feedback.en, q.id)));
+  questions.concat(checks).filter((q) => !['open', 'classify', 'order'].includes(q.type)).forEach((q) => q.options.forEach((o) => assert.ok(o.feedback.vi && o.feedback.en, q.id)));
 });
 
 test('scope: the SGK allows a cut axis; the lesson never says it must start at 0; reference still "cần kiểm"', () => {

@@ -438,3 +438,165 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m3-chance", {
+ "cards": {
+  "r-possible": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><path d=\"M89,70 L76.6,56 L163.4,56 L151,70 Z\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><rect x=\"58\" y=\"70\" width=\"124\" height=\"92\" rx=\"20\" fill=\"#fff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"88.8\" cy=\"108.0\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"120.0\" cy=\"108.0\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"blue\" cx=\"151.2\" cy=\"108.0\" r=\"13\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"blue\" cx=\"120.0\" cy=\"139.2\" r=\"13\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"292\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Có thể</text><text class=\"en\" x=\"292\" y=\"115\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Possible</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"292\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Lúc đỏ, lúc xanh</text><text class=\"en\" x=\"292\" y=\"175\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Red or blue</text></g></svg>",
+   "alt": {
+    "vi": "Túi có 2 bi đỏ, 2 bi xanh minh hoạ khả năng có thể",
+    "en": "Bag with 2 red and 2 blue marbles showing possible chance"
+   }
+  },
+  "r-many": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"140\" height=\"106\" rx=\"14\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"56\" cy=\"100\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"90\" cy=\"100\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"124\" cy=\"100\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"72\" cy=\"138\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"blue\" cx=\"108\" cy=\"138\" r=\"13\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"280\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhiều hơn</text><text class=\"en\" x=\"280\" y=\"118\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">More marbles</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"280\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">≠ Chắc chắn</text><text class=\"en\" x=\"280\" y=\"174\" text-anchor=\"middle\" font-size=\"17\" fill=\"#dc2626\">≠ Certain</text></g></svg>",
+   "alt": {
+    "vi": "Hộp 4 bi đỏ, 1 bi xanh: nhiều hơn không phải chắc chắn",
+    "en": "Box with 4 red, 1 blue marble: more is not certain"
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-bag-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi chiếc túi bốc 1 viên bi vào đúng nhóm khả năng lấy được bi đỏ.",
+     "en": "Sort each bag when picking 1 marble into the right chance of getting a red marble."
+    },
+    "explain": {
+     "vi": "Cả túi một màu là chắc chắn, có màu khác lẫn vào là có thể, không có màu đó là không thể.",
+     "en": "All one colour is certain, mixed colours is possible, and missing colour is impossible."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Chắc chắn",
+       "en": "Certain"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Có thể",
+       "en": "Possible"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Không thể",
+       "en": "Impossible"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "5 bi đỏ",
+       "en": "5 red marbles"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M69,32 L56.6,18 L143.4,18 L131,32 Z\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"32\" width=\"124\" height=\"88\" rx=\"20\" fill=\"#fff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle cx=\"73.6\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"126.4\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"86.8\" cy=\"94.4\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"113.2\" cy=\"94.4\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/></svg>",
+      "alt": {
+       "vi": "Túi có đúng 5 viên bi đỏ",
+       "en": "Bag with 5 red marbles"
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Cả 5 viên đều màu đỏ nên bốc viên nào cũng chắc chắn là bi đỏ.",
+       "en": "All 5 marbles are red, so picking a red one is certain."
+      }
+     },
+     {
+      "text": {
+       "vi": "4 đỏ, 1 xanh",
+       "en": "4 red, 1 blue"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M69,32 L56.6,18 L143.4,18 L131,32 Z\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"32\" width=\"124\" height=\"88\" rx=\"20\" fill=\"#fff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle cx=\"73.6\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"126.4\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"86.8\" cy=\"94.4\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"113.2\" cy=\"94.4\" r=\"11\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/></svg>",
+      "alt": {
+       "vi": "Túi có 4 bi đỏ và 1 bi xanh",
+       "en": "Bag with 4 red and 1 blue marble"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Bi đỏ nhiều hơn nhưng vẫn còn 1 bi xanh nên chỉ là có thể thôi.",
+       "en": "Red has more, yet 1 blue remains, so it is only possible."
+      }
+     },
+     {
+      "text": {
+       "vi": "4 bi xanh",
+       "en": "4 blue marbles"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M69,32 L56.6,18 L143.4,18 L131,32 Z\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"32\" width=\"124\" height=\"88\" rx=\"20\" fill=\"#fff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle cx=\"71.2\" cy=\"68.0\" r=\"12\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"68.0\" r=\"12\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"128.8\" cy=\"68.0\" r=\"12\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"96.8\" r=\"12\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/></svg>",
+      "alt": {
+       "vi": "Túi chỉ có 4 viên bi xanh",
+       "en": "Bag with 4 blue marbles only"
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Trong túi không có viên bi đỏ nào nên không thể bốc trúng bi đỏ.",
+       "en": "There is no red marble in the bag, so red is impossible."
+      }
+     },
+     {
+      "text": {
+       "vi": "2 đỏ, 3 vàng",
+       "en": "2 red, 3 yellow"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M69,32 L56.6,18 L143.4,18 L131,32 Z\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><rect x=\"38\" y=\"32\" width=\"124\" height=\"88\" rx=\"20\" fill=\"#fff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle cx=\"73.6\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"68.0\" r=\"11\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"126.4\" cy=\"68.0\" r=\"11\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"86.8\" cy=\"94.4\" r=\"11\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"113.2\" cy=\"94.4\" r=\"11\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"1.5\"/></svg>",
+      "alt": {
+       "vi": "Túi có 2 bi đỏ và 3 bi vàng",
+       "en": "Bag with 2 red and 3 yellow marbles"
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Túi có cả bi đỏ và bi vàng nên việc bốc trúng bi đỏ là có thể.",
+       "en": "The bag has both red and yellow marbles, so red is possible."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "Hộp có 5 kẹo dâu, 1 kẹo cam. Nam nói chắc chắn bốc được kẹo dâu. Nam đúng hay sai? Vì sao?",
+   "en": "A box has 5 strawberry candies and 1 orange candy. Nam says picking 1 with closed eyes surely gives strawberry. Is Nam right? Why?"
+  },
+  "points": [
+   {
+    "vi": "Nam nói sai, chỉ là có thể lấy được kẹo dâu.",
+    "en": "Nam is wrong; getting strawberry is only possible."
+   },
+   {
+    "vi": "Trong hộp vẫn còn 1 viên kẹo cam có thể bị bốc trúng.",
+    "en": "One orange candy is still in the box and could be picked."
+   }
+  ],
+  "model": {
+   "vi": "Nam nói sai. Lấy được kẹo dâu chỉ là có thể thôi. Trong hộp còn 1 kẹo cam nên vẫn có thể bốc trúng.",
+   "en": "Nam is wrong. Getting strawberry is only possible. One orange candy is still inside, so you might pick it instead."
+  },
+  "explain": {
+   "vi": "Nhiều hơn không có nghĩa là chắc chắn, miễn còn loại khác thì vẫn có thể bốc trúng loại đó.",
+   "en": "Having more does not mean certain; if another kind is inside, you can still pick it."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"42\" y=\"62\" width=\"200\" height=\"114\" rx=\"12\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"3\"/><line x1=\"34\" y1=\"62\" x2=\"56\" y2=\"44\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"250\" y1=\"62\" x2=\"228\" y2=\"44\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"91.6\" cy=\"109.0\" r=\"14\" fill=\"#db2777\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"125.2\" cy=\"109.0\" r=\"14\" fill=\"#db2777\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"158.8\" cy=\"109.0\" r=\"14\" fill=\"#db2777\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"192.4\" cy=\"109.0\" r=\"14\" fill=\"#db2777\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"125.2\" cy=\"142.6\" r=\"14\" fill=\"#db2777\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"158.8\" cy=\"142.6\" r=\"14\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"322\" cy=\"110\" r=\"26\" fill=\"#ea580c\"/><text x=\"322\" y=\"120\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Hộp có 5 kẹo hồng và 1 kẹo cam cùng dấu hỏi",
+    "en": "Box with 5 pink candies and 1 orange candy"
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

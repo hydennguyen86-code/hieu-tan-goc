@@ -532,3 +532,119 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("m7-powers", {
+ "figures": {
+  "p-paren": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"34\" width=\"222\" height=\"152\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"127\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">(−2/3)²</text><text x=\"127\" y=\"138\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">= (−2/3)·(−2/3)</text><rect x=\"254\" y=\"34\" width=\"130\" height=\"152\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"319\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">−(2/3)²</text><text x=\"319\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">= ?</text></svg>",
+   "alt": {
+    "vi": "Hai thẻ so sánh (−2/3)² trong khung xanh dương và −(2/3)² trong khung xám.",
+    "en": "Two cards comparing (-2/3)² in a blue frame versus -(2/3)² in a gray frame."
+   }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"106\" width=\"144\" height=\"74\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"96\" y=\"150\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">(−2)⁶ = 64</text><line x1=\"174\" y1=\"136\" x2=\"217.8\" y2=\"101\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"224,96 220,103.8 215.5,98.2\" fill=\"#ea580c\"/><text x=\"184\" y=\"94\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">× (−2)</text><rect x=\"230\" y=\"42\" width=\"146\" height=\"74\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"303\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">(−2)⁷ = ?</text></svg>",
+   "alt": {
+    "vi": "Hai bậc thang luỹ thừa: (−2)⁶ = 64 nối bằng mũi tên nhân (−2) sang (−2)⁷ chấm hỏi.",
+    "en": "Two power steps from (−2)⁶ = 64 with arrow times (−2) to (−2)⁷ question mark."
+   }
+  },
+  "p-val": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"76\" width=\"84\" height=\"62\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"58\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">−0,5</text><text x=\"112\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">×</text><rect x=\"124\" y=\"76\" width=\"84\" height=\"62\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"166\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">−0,5</text><text x=\"220\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">×</text><rect x=\"232\" y=\"76\" width=\"84\" height=\"62\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"274\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">−0,5</text><text x=\"352\" y=\"115\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= ?</text></svg>",
+   "alt": {
+    "vi": "Ba ô vuông nhân nhau (−0,5) × (−0,5) × (−0,5) bằng dấu chấm hỏi.",
+    "en": "Three boxes multiplying (-0.5) times (-0.5) times (-0.5) equals question mark."
+   }
+  },
+  "p-order": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"116\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">(−3)²  ·  (−3)⁴</text><line x1=\"150\" y1=\"160\" x2=\"137.1\" y2=\"134.3\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"134,128 139.9,132.9 134.3,135.7\" fill=\"#2563eb\"/><line x1=\"246\" y1=\"160\" x2=\"257.2\" y2=\"134.4\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"260,128 260.1,135.7 254.3,133.2\" fill=\"#2563eb\"/><text x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">−3</text><line x1=\"176\" y1=\"62\" x2=\"171.7\" y2=\"79.2\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"170,86 168.6,78.4 174.8,80\" fill=\"#ea580c\"/><line x1=\"296\" y1=\"62\" x2=\"300.3\" y2=\"79.2\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"302,86 297.2,80 303.4,78.4\" fill=\"#ea580c\"/><text x=\"236\" y=\"48\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">2 , 4</text></svg>",
+   "alt": {
+    "vi": "Biểu thức (−3)² · (−3)⁴ với mũi tên chỉ vào cơ số −3 và hai số mũ 2, 4.",
+    "en": "Expression (−3)² times (−3)⁴ with arrows pointing to base −3 and exponents 2 and 4."
+   }
+  },
+  "a-bacteria": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"48\" cy=\"110\" r=\"14\" fill=\"#059669\"/><text x=\"48\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">1</text><line x1=\"64\" y1=\"102\" x2=\"106.8\" y2=\"77\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"112,74 108.2,79.4 105.5,74.7\" fill=\"#475569\"/><line x1=\"64\" y1=\"118\" x2=\"106.8\" y2=\"143\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"112,146 105.5,145.3 108.2,140.6\" fill=\"#475569\"/><circle cx=\"132\" cy=\"70\" r=\"14\" fill=\"#059669\"/><circle cx=\"132\" cy=\"150\" r=\"14\" fill=\"#059669\"/><text x=\"132\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">2</text><line x1=\"150\" y1=\"70\" x2=\"194.5\" y2=\"50.4\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"200,48 195.6,52.9 193.4,47.9\" fill=\"#475569\"/><line x1=\"150\" y1=\"76\" x2=\"194.3\" y2=\"90.2\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"200,92 193.5,92.7 195.1,87.6\" fill=\"#475569\"/><line x1=\"150\" y1=\"144\" x2=\"194.3\" y2=\"129.8\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"200,128 195.1,132.4 193.5,127.3\" fill=\"#475569\"/><line x1=\"150\" y1=\"150\" x2=\"194.5\" y2=\"169.6\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"200,172 193.4,172.1 195.6,167.1\" fill=\"#475569\"/><circle cx=\"216\" cy=\"46\" r=\"10\" fill=\"#10b981\"/><circle cx=\"216\" cy=\"94\" r=\"10\" fill=\"#10b981\"/><circle cx=\"216\" cy=\"126\" r=\"10\" fill=\"#10b981\"/><circle cx=\"216\" cy=\"174\" r=\"10\" fill=\"#10b981\"/><text x=\"272\" y=\"116\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#475569\">...</text><rect x=\"306\" y=\"78\" width=\"76\" height=\"64\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"344\" y=\"118\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><text x=\"48\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">0</text><text x=\"132\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">20</text><text x=\"216\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">40</text><text x=\"344\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">120 min</text></svg>",
+   "alt": {
+    "vi": "Sơ đồ vi khuẩn phân đôi từ 1 ở 0 phút qua 20, 40 tới 120 phút.",
+    "en": "Bacteria doubling diagram: 0 min has 1, 20 min has 2, 40 min has 4 up to 120 min."
+   }
+  },
+  "a-jar": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,78 164,78 164,168 74,168\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"74,78 114,44 204,44 164,78\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"164,78 204,44 204,134 164,168\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"119\" y=\"196\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"44\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"206\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"314\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">V = ? cm³</text></svg>",
+   "alt": {
+    "vi": "Hộp sữa hình lập phương xanh nhạt ghi ba cạnh đều 5 cm và nhãn V chấm hỏi.",
+    "en": "Light blue cube milk box with all three sides 5 cm and volume V question mark."
+   }
+  }
+ },
+ "cards": {
+  "def": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"190\" y=\"120\" text-anchor=\"middle\" font-size=\"46\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"222\" y=\"86\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">n</text><line x1=\"124\" y1=\"110\" x2=\"159\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"166,110 159,113.2 159,106.9\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Cơ số</text><text class=\"en\" x=\"68\" y=\"121\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Base</text></g><line x1=\"276\" y1=\"76\" x2=\"245\" y2=\"76\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"238,76 245,72.9 245,79.2\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Số mũ</text><text class=\"en\" x=\"332\" y=\"87\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Exponent</text></g><text x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">a · a · ... · a  (n)</text></svg>",
+   "alt": {
+    "vi": "Biểu thức aⁿ cỡ lớn với mũi tên chỉ cơ số a, số mũ n và tích n thừa số.",
+    "en": "Large power aⁿ with arrows naming base a, exponent n, and product of n factors."
+   }
+  },
+  "myth-paren": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"20\" width=\"180\" height=\"180\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"104\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">(−3)²</text><text x=\"104\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">= (−3)(−3)</text><text x=\"104\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">= 9</text><rect x=\"206\" y=\"20\" width=\"180\" height=\"180\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"296\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">−3²</text><text x=\"296\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">= −(3 · 3)</text><text x=\"296\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= −9</text></svg>",
+   "alt": {
+    "vi": "Chia đôi khung: trái (−3)² bằng 9 trên nền xanh, phải −3² bằng −9 trên nền cam.",
+    "en": "Split card: left (-3)² = 9 on blue versus right -3² = -9 on orange."
+   }
+  },
+  "sign-rule": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"76\" width=\"126\" height=\"68\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"79\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Cơ số âm</text><text class=\"en\" x=\"79\" y=\"123\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Negative base</text></g><line x1=\"146\" y1=\"96\" x2=\"199.1\" y2=\"64.1\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"206,60 201,67.2 197.3,61\" fill=\"#059669\"/><line x1=\"146\" y1=\"124\" x2=\"199.1\" y2=\"155.9\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"206,160 197.3,159 201,152.8\" fill=\"#dc2626\"/><rect x=\"210\" y=\"24\" width=\"174\" height=\"68\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Mũ chẵn → (+)</text><text class=\"en\" x=\"297\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Even → (+)</text></g><rect x=\"210\" y=\"126\" width=\"174\" height=\"68\" rx=\"12\" fill=\"#fff1f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Mũ lẻ → (−)</text><text class=\"en\" x=\"297\" y=\"173\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Odd → (-)</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ cơ số âm chia hai nhánh: mũ chẵn ra dương và mũ lẻ ra âm.",
+    "en": "Negative base diagram branching to even exponent positive and odd exponent negative."
+   }
+  },
+  "same-base": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"86\" y=\"124\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"106\" y=\"98\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">m</text><text x=\"136\" y=\"120\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">·</text><text x=\"166\" y=\"124\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"186\" y=\"98\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">n</text><text x=\"224\" y=\"120\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"266\" y=\"124\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"308\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">m + n</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Giữ cơ số, cộng mũ</text><text class=\"en\" x=\"200\" y=\"191\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Keep base, add exponents</text></g></svg>",
+   "alt": {
+    "vi": "Công thức nhân cùng cơ số aᵐ · aⁿ = aᵐ⁺ⁿ với cơ số xanh và tổng mũ cam.",
+    "en": "Same-base product rule aᵐ times aⁿ = aᵐ⁺ⁿ with blue base and orange exponent sum."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Gấp giấy đôi mỗi lần làm độ dày nhân 2. Vì sao gấp 3 lần rồi gấp thêm 2 lần nữa thì độ dày tăng 2⁵ lần chứ không phải 2⁶ lần?",
+   "en": "In paper folding (doubling thickness each fold) and multiplying equal-base powers, why do 3 folds followed by 2 more folds multiply thickness by 2⁵ instead of 2⁶?"
+  },
+  "points": [
+   {
+    "vi": "Sau 3 lần gấp có 2³ lớp; gấp thêm 2 lần thì nhân thêm 2², tổng là 2³ · 2².",
+    "en": "Three folds give 2³ layers; two more folds multiply by 2², giving 2³ · 2²."
+   },
+   {
+    "vi": "Khi nhân hai luỹ thừa cùng cơ số, giữ nguyên cơ số và cộng hai số mũ: 3 + 2 = 5.",
+    "en": "When multiplying same-base powers, keep the base and add the exponents: 3 + 2 = 5."
+   },
+   {
+    "vi": "Không nhân hai số mũ (3 · 2 = 6 chỉ dùng cho luỹ thừa của luỹ thừa).",
+    "en": "Do not multiply exponents (3 · 2 = 6 is for a power of a power)."
+   }
+  ],
+  "model": {
+   "vi": "Sau 3 lần gấp, số lớp giấy là 2³. Gấp thêm 2 lần nữa thì số lớp nhân thêm 2², thành 2³ · 2². Vì hai luỹ thừa cùng cơ số 2, ta giữ nguyên cơ số và cộng số mũ 3 + 2 = 5, được 2⁵ lớp (không nhân 3 với 2).",
+   "en": "After 3 folds there are 2³ layers. Two more folds multiply by 2², giving 2³ · 2². With the same base 2, we keep the base and add exponents 3 + 2 = 5 to get 2⁵ layers, not 3 × 2."
+  },
+  "explain": {
+   "vi": "Nhân hai luỹ thừa cùng cơ số thì cộng số mũ vì ta đang nối tiếp các nhóm thừa số giống nhau.",
+   "en": "Multiplying powers with the same base adds their exponents because we join groups of identical factors."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"96\" width=\"110\" height=\"36\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"28\" y1=\"108\" x2=\"138\" y2=\"108\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><line x1=\"28\" y1=\"120\" x2=\"138\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"83\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">2³ lớp</text><text class=\"en\" x=\"83\" y=\"177\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">2³ layers</text></g><line x1=\"146\" y1=\"114\" x2=\"232\" y2=\"114\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"240,114 232,117.6 232,110.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"193\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+2 lần gấp</text><text class=\"en\" x=\"193\" y=\"79\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">+2 folds</text></g><rect x=\"248\" y=\"68\" width=\"124\" height=\"86\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"310\" y=\"118\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">2³ · 2² = ?</text></svg>",
+   "alt": {
+    "vi": "Tờ giấy gấp 3 lần ghi 2³ lớp, mũi tên gấp thêm 2 lần sang 2³ · 2² chấm hỏi.",
+    "en": "Paper folded 3 times (2³ layers) with arrow fold 2 more times to 2³ · 2² = ?."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */

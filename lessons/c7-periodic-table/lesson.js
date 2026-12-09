@@ -174,3 +174,326 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
+(function (root) { root.KL.extendLesson("c7-periodic-table", {
+ "figures": {
+  "p-cell": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"122\" y=\"24\" width=\"156\" height=\"172\" rx=\"14\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"152\" cy=\"54\" r=\"18\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"152\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e3a8a\">Mg</text><text x=\"200\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Magnesium</text><text x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">24</text></svg>",
+   "alt": {
+    "vi": "Ô nguyên tố Magnesium ghi Mg, khối lượng 24 và dấu hỏi cho số hiệu nguyên tử.",
+    "en": "Magnesium tile showing Mg, atomic mass 24, and ? for atomic number at top-left."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"34\" width=\"84\" height=\"68\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"86\" y=\"76\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">Li</text><rect x=\"44\" y=\"114\" width=\"84\" height=\"68\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"86\" y=\"156\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">Na</text><rect x=\"156\" y=\"42\" width=\"222\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"267\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Cùng cột = cùng chu kì?</text><text class=\"en\" x=\"267\" y=\"87\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Same col = same period?</text></g><circle cx=\"267\" cy=\"154\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"267\" y=\"162\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Cột nhóm IA gồm Li hàng 2, Na hàng 3 hỏi chung cột có cùng chu kì.",
+    "en": "Group IA column with Li in row 2 and Na in row 3 asking if same column means same period."
+   }
+  },
+  "p-right": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"48\" width=\"118\" height=\"122\" rx=\"12\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><text x=\"103\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">VIIA</text><text x=\"103\" y=\"134\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#854d0e\">17 Cl</text><line x1=\"170\" y1=\"110\" x2=\"221\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"4\"/><polygon points=\"230,110 221,114.1 221,106\" fill=\"#ea580c\"/><rect x=\"238\" y=\"48\" width=\"118\" height=\"122\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"297\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">VIIIA</text><text x=\"297\" y=\"138\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "alt": {
+    "vi": "Chu kì 3 có ô Cl (VIIA) nối mũi tên sang ô bên phải (VIIIA) gắn dấu hỏi.",
+    "en": "Part of Period 3 showing Cl (Group VIIA) with an arrow to the right tile (Group VIIIA) marked ?."
+   }
+  },
+  "p-shell": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"352\" height=\"72\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"34\" y=\"44\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"72\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">11 Na</text><rect x=\"290\" y=\"44\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"328\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">17 Cl</text><text x=\"200\" y=\"77\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">· · ·</text><rect x=\"64\" y=\"132\" width=\"272\" height=\"60\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Chu kì 3 → ? lớp e</text><text class=\"en\" x=\"200\" y=\"177\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Period 3 → ? shells</text></g></svg>",
+   "alt": {
+    "vi": "Hàng ngang chu kì 3 nổi bật ô Na (11) và Cl (17) kèm dấu hỏi số lớp electron.",
+    "en": "Period 3 row highlighting Na (11) and Cl (17) asking how many electron shells each has."
+   }
+  },
+  "a-label": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"54\" width=\"152\" height=\"112\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">Na: 800 mg</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">Nhãn gói mì</text><text class=\"en\" x=\"100\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Food label</text></g><line x1=\"182\" y1=\"110\" x2=\"224\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"232,110 224,113.6 224,106.4\" fill=\"#2563eb\"/><rect x=\"240\" y=\"54\" width=\"136\" height=\"112\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"308\" y=\"120\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Nhãn dinh dưỡng ghi Na: 800 mg nối mũi tên sang bảng tuần hoàn thu nhỏ kèm dấu hỏi.",
+    "en": "Nutrition label showing Na: 800 mg pointing to a mini periodic table with ?."
+   }
+  },
+  "a-balloon": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"42\" width=\"146\" height=\"136\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"168\" y=\"42\" width=\"88\" height=\"136\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"262\" y=\"42\" width=\"44\" height=\"136\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Kim loại</text><text class=\"en\" x=\"89\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Metals</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"212\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Phi kim</text><text class=\"en\" x=\"212\" y=\"127\" text-anchor=\"middle\" font-size=\"13\" fill=\"#92400e\">Non-metals</text></g><ellipse cx=\"348\" cy=\"86\" rx=\"28\" ry=\"36\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"348\" y=\"94\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#0369a1\">He</text><text x=\"348\" y=\"166\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng tuần hoàn chia 3 vùng kim loại, phi kim, khí hiếm cùng quả bóng ghi He kèm dấu hỏi.",
+    "en": "Periodic table shaded into metals, nonmetals, noble gases beside a He balloon with ?."
+   }
+  }
+ },
+ "cards": {
+  "number": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"24\" width=\"136\" height=\"172\" rx=\"14\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"58\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">8</text><text x=\"102\" y=\"108\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#1e3a8a\">O</text><text x=\"102\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Oxygen</text><text x=\"102\" y=\"178\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">16</text><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Số hiệu (= số p)</text><text class=\"en\" x=\"284\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Atomic no.</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Kí hiệu &amp; tên</text><text class=\"en\" x=\"284\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Symbol &amp; name</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Khối lượng NT</text><text class=\"en\" x=\"284\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Atomic mass</text></g></svg>",
+   "alt": {
+    "vi": "Ô nguyên tố Oxygen chỉ rõ số hiệu 8, kí hiệu O, tên Oxygen và khối lượng 16.",
+    "en": "Oxygen element tile labelling atomic number 8, symbol O, name Oxygen, and mass 16."
+   }
+  },
+  "period": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"312\" height=\"106\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"52\" y=\"64\" width=\"296\" height=\"28\" rx=\"6\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chu kì = hàng ngang = số lớp e</text><text class=\"en\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Period = row = electron shells</text></g></svg>",
+   "alt": {
+    "vi": "Bảng tuần hoàn tô nổi bật một hàng ngang chỉ chu kì bằng số lớp electron.",
+    "en": "Mini periodic table highlighting a horizontal row showing period equals number of shells."
+   }
+  },
+  "group": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"312\" height=\"106\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"82\" y=\"30\" width=\"34\" height=\"94\" rx=\"6\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Nhóm = cột dọc = tính chất giống</text><text class=\"en\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Group = column = similar traits</text></g></svg>",
+   "alt": {
+    "vi": "Bảng tuần hoàn tô nổi bật một cột dọc chỉ nhóm có tính chất tương tự nhau.",
+    "en": "Mini periodic table highlighting a vertical column showing group with similar properties."
+   }
+  },
+  "noble": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"86\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#115e59\">2 He</text><rect x=\"44\" y=\"84\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"86\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#115e59\">10 Ne</text><rect x=\"44\" y=\"144\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"86\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#115e59\">18 Ar</text><g class=\"bi-svg\"><text class=\"vi\" x=\"268\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0f766e\">Khí hiếm: rất bền</text><text class=\"en\" x=\"268\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f766e\">Noble gases: very stable</text></g></svg>",
+   "alt": {
+    "vi": "Cột ngoài cùng bên phải nhóm VIIIA gồm He, Ne, Ar có lớp vỏ bền vững, ít phản ứng.",
+    "en": "Rightmost Group VIIIA column He, Ne, Ar with stable outer shells and low reactivity."
+   }
+  }
+ },
+ "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-table-region-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi nguyên tố vào đúng vùng của nó trên bảng tuần hoàn (Kim loại, Phi kim, hay Khí hiếm).",
+     "en": "Sort each element into its region on the periodic table (Metal, Non-metal, or Noble gas)."
+    },
+    "explain": {
+     "vi": "Trên bảng tuần hoàn, kim loại chiếm phần lớn bên trái và giữa, phi kim nằm góc trên bên phải (cùng H), còn khí hiếm xếp ở cột cuối cùng bên phải (nhóm VIIIA).",
+     "en": "Metals fill the left and centre, non-metals sit in the upper right (plus H), and noble gases occupy the far-right column (group VIIIA)."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Kim loại",
+       "en": "Metal"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Phi kim",
+       "en": "Non-metal"
+      }
+     },
+     {
+      "id": "b3",
+      "label": {
+       "vi": "Khí hiếm",
+       "en": "Noble gas"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Sodium (Na, nhóm IA)",
+       "en": "Sodium (Na, group IA)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">11 Na</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">IA</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố 11 Na ở bên trái bảng tuần hoàn.",
+       "en": "Element tile 11 Na on the left of the table."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Na nằm ở cột đầu tiên bên trái (nhóm IA), là kim loại điển hình.",
+       "en": "Na sits on the far left (group IA) and is a typical metal."
+      }
+     },
+     {
+      "text": {
+       "vi": "Magnesium (Mg, nhóm IIA)",
+       "en": "Magnesium (Mg, group IIA)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">12 Mg</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">IIA</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố 12 Mg ở nhóm IIA.",
+       "en": "Element tile 12 Mg in Group IIA."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Mg nằm ở vùng bên trái bảng tuần hoàn (nhóm IIA), thuộc nhóm kim loại.",
+       "en": "Mg lies on the left side (group IIA) in the metal region."
+      }
+     },
+     {
+      "text": {
+       "vi": "Oxygen (O, nhóm VIA)",
+       "en": "Oxygen (O, group VIA)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">8 O</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">VIA</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố 8 O ở góc trên bên phải.",
+       "en": "Element tile 8 O at upper right."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "O nằm ở góc trên bên phải (nhóm VIA), là phi kim.",
+       "en": "O is in the upper right (group VIA), a non-metal."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chlorine (Cl, nhóm VIIA)",
+       "en": "Chlorine (Cl, group VIIA)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">17 Cl</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">VIIA</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố 17 Cl ở nhóm VIIA.",
+       "en": "Element tile 17 Cl in Group VIIA."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Cl nằm ở nhóm VIIA góc trên bên phải, là phi kim hoạt động mạnh.",
+       "en": "Cl sits in group VIIA on the upper right as a reactive non-metal."
+      }
+     },
+     {
+      "text": {
+       "vi": "Helium (He, nhóm VIIIA)",
+       "en": "Helium (He, group VIIIA)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">2 He</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">VIIIA</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố 2 He ở cột ngoài cùng bên phải.",
+       "en": "Element tile 2 He in rightmost column."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "He nằm ở cột ngoài cùng bên phải (nhóm VIIIA), là khí hiếm.",
+       "en": "He sits in the rightmost column (group VIIIA) as a noble gas."
+      }
+     },
+     {
+      "text": {
+       "vi": "Neon (Ne, nhóm VIIIA)",
+       "en": "Neon (Ne, group VIIIA)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">10 Ne</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">VIIIA</text></svg>",
+      "alt": {
+       "vi": "Ô nguyên tố 10 Ne ở cột ngoài cùng bên phải.",
+       "en": "Element tile 10 Ne in rightmost column."
+      },
+      "bucket": "b3",
+      "feedback": {
+       "vi": "Ne thuộc cột cuối cùng nhóm VIIIA nên là khí hiếm.",
+       "en": "Ne is in the final column, group VIIIA, making it a noble gas."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "apply",
+   "replace": null,
+   "q": {
+    "id": "a-find-element-order",
+    "type": "order",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Biết nguyên tử aluminium (nhôm) có 13 proton và 3 lớp electron (2, 8, 3). Sắp các bước tìm vị trí Al trên bảng tuần hoàn.",
+     "en": "An aluminium atom has 13 protons and 3 shells (2, 8, 3). Order the steps to locate Al on the periodic table."
+    },
+    "explain": {
+     "vi": "Số proton chỉ số ô, số lớp electron chỉ chu kì (hàng), còn số electron lớp ngoài cùng chỉ nhóm A (cột).",
+     "en": "Proton count gives cell number, shell count gives period (row), and outer electrons give group A (column)."
+    },
+    "items": [
+     {
+      "text": {
+       "vi": "Tìm số hiệu Z=13",
+       "en": "Find atomic number Z=13"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">13 p → #13</text></svg>",
+      "alt": {
+       "vi": "Thẻ 13 proton suy ra ô số 13.",
+       "en": "Card 13 protons means cell 13."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chọn hàng ngang chu kì 3",
+       "en": "Pick row for period 3"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"22\" width=\"148\" height=\"62\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"32\" y=\"60\" width=\"136\" height=\"18\" rx=\"4\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Hàng 3</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Row 3</text></g></svg>",
+      "alt": {
+       "vi": "Bảng thu nhỏ tô sáng hàng ngang số 3 ứng với 3 lớp e.",
+       "en": "Mini table highlighting row 3 for 3 electron shells."
+      }
+     },
+     {
+      "text": {
+       "vi": "Chọn cột dọc nhóm IIIA",
+       "en": "Pick column for group IIIA"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"22\" width=\"148\" height=\"62\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"92\" y=\"26\" width=\"22\" height=\"54\" rx=\"4\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cột IIIA</text><text class=\"en\" x=\"100\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Col IIIA</text></g></svg>",
+      "alt": {
+       "vi": "Bảng thu nhỏ tô sáng cột nhóm IIIA ứng với 3 e ngoài cùng.",
+       "en": "Mini table highlighting column IIIA for 3 outer electrons."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đọc ô giao nhau: Al",
+       "en": "Read intersection cell: Al"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">13 Al</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3 · IIIA</text></svg>",
+      "alt": {
+       "vi": "Ô giao giữa hàng 3 và cột IIIA hiện nổi bật 13 Al.",
+       "en": "Intersection of row 3 and column IIIA showing 13 Al."
+      }
+     }
+    ],
+    "wrongFeedback": {
+     "vi": "Số proton (13) cho biết ngay số hiệu nguyên tử và số thứ tự ô là 13.",
+     "en": "The 13 protons immediately tell us the atomic number and cell number is 13."
+    }
+   }
+  }
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "find-error",
+  "prompt": {
+   "vi": "An nói: “Oxygen (O) và Fluorine (F) đứng cạnh nhau cùng hàng ngang nên có tính chất hoá học giống nhau hơn Fluorine (F) và Chlorine (Cl) đứng chung cột dọc.” An đúng hay sai? Vì sao?",
+   "en": "An says: \"Oxygen (O) and Fluorine (F) share a row, so they are more alike chemically than Fluorine (F) and Chlorine (Cl) in the same column.\" Is An right or wrong? Why?"
+  },
+  "points": [
+   {
+    "vi": "An nói sai: F và Cl (cùng cột nhóm VIIA) có tính chất hoá học tương tự nhau hơn.",
+    "en": "An is wrong: F and Cl (same column, group VIIA) share much more similar chemistry."
+   },
+   {
+    "vi": "Các nguyên tố cùng nhóm A có cùng số electron lớp ngoài cùng (F và Cl đều có 7 e).",
+    "en": "Same-group elements have the same outer electrons (both F and Cl have 7 outer electrons)."
+   },
+   {
+    "vi": "O và F chỉ có cùng số lớp electron (chu kì 2), khác số electron lớp ngoài cùng (6 và 7).",
+    "en": "O and F only share shell count (period 2), with different outer electrons (6 vs 7)."
+   }
+  ],
+  "model": {
+   "vi": "An nói sai. Các nguyên tố có tính chất hoá học tương tự nhau được xếp thành cùng một cột dọc (nhóm) vì có cùng số electron lớp ngoài cùng (F và Cl đều có 7 e lớp ngoài cùng). Còn O và F đứng cùng hàng ngang nên chỉ giống nhau ở số lớp electron (2 lớp).",
+   "en": "An is wrong. Chemically similar elements sit in the same vertical column (group) because they have the same number of outer electrons (both F and Cl have 7). O and F share a row, meaning they only share the same number of shells (2)."
+  },
+  "explain": {
+   "vi": "Tính chất hoá học tương tự nhau đi theo cột dọc (nhóm), không phải theo hàng ngang (chu kì).",
+   "en": "Similar chemical properties follow vertical columns (groups), not horizontal rows (periods)."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"110\" y=\"34\" width=\"84\" height=\"68\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"152\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">8</text><text x=\"152\" y=\"88\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">O</text><rect x=\"206\" y=\"34\" width=\"84\" height=\"68\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"248\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">9</text><text x=\"248\" y=\"88\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">F</text><rect x=\"206\" y=\"114\" width=\"84\" height=\"68\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"248\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">17</text><text x=\"248\" y=\"168\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Cl</text><text x=\"64\" y=\"74\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#475569\">CK 2</text><text x=\"64\" y=\"154\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#475569\">CK 3</text><circle cx=\"342\" cy=\"108\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"342\" y=\"116\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "alt": {
+    "vi": "Góc nhỏ bảng tuần hoàn gồm O, F trên chu kì 2 và Cl ngay dưới F ở nhóm VIIA.",
+    "en": "Corner of periodic table showing O, F in Period 2 and Cl directly below F in Group VIIA."
+   }
+  }
+ }
+}); })(typeof window !== 'undefined' ? window : globalThis);
+/* </hinh-tro-choi> */
