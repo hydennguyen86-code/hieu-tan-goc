@@ -657,6 +657,13 @@
   "explain": {
    "vi": "Tỉ lệ thức giữ nguyên khi nhân hoặc chia cùng một số khác 0, không phải khi cộng thêm cùng một số.",
    "en": "A proportion stays equal when both terms are multiplied or divided by the same non-zero number, not added."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"14\" width=\"372\" height=\"90\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><text x=\"64\" y=\"67\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">An</text><line x1=\"112\" y1=\"28\" x2=\"112\" y2=\"90\" stroke=\"#ca8a04\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"248\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#b45309\">2 đường : 3 nước</text><text class=\"en\" x=\"248\" y=\"82\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\">2 sugar : 3 water</text></g><rect x=\"14\" y=\"116\" width=\"372\" height=\"90\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"64\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bình</text><text class=\"en\" x=\"64\" y=\"180\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Binh</text></g><line x1=\"112\" y1=\"130\" x2=\"112\" y2=\"192\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"248\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">4 đường : 5 nước</text><text class=\"en\" x=\"248\" y=\"184\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">4 sugar : 5 water</text></g></svg>",
+   "alt": {
+    "vi": "Hai bình nước chanh: bình An tỉ lệ 2 đường : 3 nước, bình Bình 4 đường : 5 nước.",
+    "en": "Two lemonade pitchers: An with 2 sugar : 3 water, Binh with 4 sugar : 5 water."
+   }
   }
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
