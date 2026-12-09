@@ -112,7 +112,7 @@
 
   var lesson = {
     id: 's1-senses',
-    version: 2,
+    version: 3,
     minutes: 15,
     summary: q('Trong phòng tối om, mắt con có thấy gì không? Con thử xem nhé.', 'In a pitch-dark room, can your eyes see anything? Let us try.'),
     terms: [

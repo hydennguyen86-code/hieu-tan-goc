@@ -329,7 +329,7 @@
 
   KL.registerLesson({
     id: 'b7-responses',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Cây không có mắt, không có thần kinh, vậy mà ngọn cây đặt cạnh cửa sổ vẫn cong về phía có ánh sáng. Cây “biết” bằng cách nào?',
       'A plant has no eyes and no nerves, yet a plant by a window bends toward the light. How does it “know”?'),

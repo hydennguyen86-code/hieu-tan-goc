@@ -285,7 +285,7 @@
 
   KL.registerLesson({
     id: 'b7-respiration',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Phải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?',
       'Sprouting beans in a closed box turn limewater cloudy. Do plants also "breathe out" carbon dioxide? Where does every living cell get its energy?'),

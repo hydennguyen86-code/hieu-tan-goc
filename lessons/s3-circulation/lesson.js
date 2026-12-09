@@ -87,7 +87,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-circulation', version: 4, minutes: 20,
+    id: 's3-circulation', version: 5, minutes: 20,
     summary: q('Con lần theo đường đi của máu, rồi so sánh mạch lúc ngồi yên và sau khi chạy.', 'Follow the path of blood, then compare the pulse when sitting and after running.'),
     terms: [
       q('tim', 'heart'), q('máu', 'blood'), q('mạch máu', 'blood vessel'), q('động mạch', 'artery'),

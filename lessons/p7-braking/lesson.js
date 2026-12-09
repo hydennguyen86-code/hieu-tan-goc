@@ -195,7 +195,7 @@
 
   KL.registerLesson({
     id: 'p7-braking',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Vì sao chạy nhanh gấp đôi lại cần khoảng cách dừng xe nhiều hơn gấp đôi, và vì sao liếc điện thoại một giây cũng nguy hiểm.', en: 'Why going twice as fast needs more than twice the distance to stop, and why a one-second glance at a phone is dangerous.' },
 

@@ -251,7 +251,7 @@
 
   KL.registerLesson({
     id: 'p7-methods',
-    version: 2,
+    version: 3,
     owner: 'Qoder-dot9',
     minutes: 35,
     summary: bi('Bé học cách một nhà khoa học tìm hiểu tự nhiên: năm bước, thí nghiệm chỉ đổi một yếu tố, đo nhiều lần rồi lấy trung bình.', 'A child learns how scientists explore nature: five steps, a fair test that changes one thing, and repeated measuring.'),

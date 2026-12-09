@@ -257,7 +257,7 @@
 
   KL.registerLesson({
     id: 'p7-electromagnet',
-    version: 3,
+    version: 4,
     minutes: 38,
     summary: bi('Dòng điện làm kim la bàn lệch. Quấn dây quanh lõi sắt non thành nam châm bật tắt được. Đóng mạch thì hút kẹp, ngắt mạch thì nhả.',
       'A current turns a compass needle. Wind wire round a soft iron core for a magnet you can switch: close the circuit and it holds clips, open it and they drop.'),

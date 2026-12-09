@@ -62,7 +62,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-landforms', version: 4, minutes: 20,
+    id: 's3-landforms', version: 5, minutes: 20,
     summary: q('Cùng nhìn Trái Đất từ xa, rồi tìm núi, đồi, đồng bằng, cao nguyên, sông, hồ và biển.', 'Look at Earth from far away, then find mountains, hills, plains, plateaus, rivers, lakes, and seas.'),
     terms: [
       q('châu lục', 'continent'), q('đại dương', 'ocean'), q('núi', 'mountain'), q('đồi', 'hill'),

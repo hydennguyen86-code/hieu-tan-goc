@@ -101,7 +101,7 @@
 
   KL.registerLesson({
     id: 'b7-metabolism',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Vì sao khi chạy nhanh, người con nóng lên, đổ mồ hôi và thở gấp hơn lúc ngồi yên?',
       'Why do you warm up, sweat and breathe faster when running than when sitting still?'),

@@ -163,7 +163,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-use-wisely', version: 1, minutes: 20,
+    id: 's3-use-wisely', version: 2, minutes: 20,
     summary: q('Con chặt cây, trồng cây, vứt và nhặt rác để thấy rừng và suối thay đổi ra sao.', 'Cut and plant trees, drop and pick up litter, and see how the forest and stream change.'),
     terms: [
       { vi: 'sử dụng hợp lí', en: 'wise use', note: q('Dùng vừa đủ, tiết kiệm và không gây cạn kiệt.', 'Using just enough, without waste, so nothing runs out.') },

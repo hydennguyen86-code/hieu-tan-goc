@@ -235,7 +235,7 @@
 
   KL.registerLesson({
     id: 'p7-speed',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Bạn chạy xa hơn có chắc là nhanh hơn không? Cách so nhanh chậm cho công bằng, và cách đọc cả một chuyến đi từ một đồ thị.', en: 'Is the runner who goes further really faster? How to compare fairly, and how to read a whole trip from one graph.' },
 

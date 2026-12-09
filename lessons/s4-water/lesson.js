@@ -294,7 +294,7 @@
 
   KL.registerLesson({
     id: 's4-water',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Làn trắng bốc lên từ nồi nước sôi có phải hơi nước không? Con cùng tìm hiểu về nước và ba thể của nước.', 'Is the white cloud over a boiling pot really water vapour? Explore water and its three states.'),
 

@@ -154,7 +154,7 @@
 
   KL.registerLesson({
     id: 's5-mixtures',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Lọc nước muối qua giấy lọc thì giữ lại được muối không? Con cùng tìm cách tách các chất ra khỏi hỗn hợp.', 'Can filter paper hold back the salt in salt water? Find out how to separate the substances in a mixture.'),
 

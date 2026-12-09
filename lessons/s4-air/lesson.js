@@ -229,7 +229,7 @@
 
   KL.registerLesson({
     id: 's4-air',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Cái cốc trông rỗng, úp xuống nước mà giấy trong cốc vẫn khô. Trong cốc có gì nhỉ?', 'An empty-looking cup goes into water, yet the paper inside stays dry. What is in the cup?'),
 

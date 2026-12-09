@@ -123,7 +123,7 @@
 
   KL.registerLesson({
     id: 's3-nervous',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q('Khi con đá bóng, ai bảo mắt nhìn bóng, chân chạy và đá? Cùng tìm hiểu cơ quan thần kinh.', 'When you play football, who tells your eyes to watch and your legs to run and kick? Meet the nervous system.'),
 

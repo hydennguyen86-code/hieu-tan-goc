@@ -231,7 +231,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-states', version: 4, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-states', version: 5, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Nước là một chất nhưng có ba thể: đá rắn, nước lỏng, hơi. Đổi nóng hay lạnh thì đổi thể.',
       'Water is one substance with three states: solid ice, liquid water, vapour. Heating or cooling switches them.'),
     terms: [

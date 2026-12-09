@@ -203,7 +203,7 @@
 
   KL.registerLesson({
     id: 'b7-animal-exchange',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: q('Con ăn và thở mỗi ngày. Thức ăn vào miệng rồi đi đâu? Khí vào phổi có dừng ở phổi không? Bài này vẽ từng mũi tên.',
       'You eat and breathe every day. Where does food go after the mouth? Does air stop in the lungs? This lesson draws every arrow.'),

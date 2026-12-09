@@ -114,7 +114,7 @@
 
   var lesson = {
     id: 's2-habitats',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Tôm, cua sống dưới nước. Vậy tôm có phải là cá không? Con thử đoán nhé.', 'Shrimp and crabs live in water. So is a shrimp a fish? Have a guess.'),
     terms: [

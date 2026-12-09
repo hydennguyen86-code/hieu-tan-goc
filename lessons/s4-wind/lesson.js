@@ -202,7 +202,7 @@
 
   KL.registerLesson({
     id: 's4-wind',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Thắp nến dưới một ống của cái hộp kín, khói hương lại chui vào ống kia. Không khí đang làm gì vậy?', 'Light a candle under one chimney of a closed box, and incense smoke goes into the other one. What is the air doing?'),
 

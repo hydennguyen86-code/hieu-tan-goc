@@ -309,7 +309,7 @@
 
   KL.registerLesson({
     id: 'p7-sound',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Âm thanh không phải không khí bay từ loa tới tai. Vậy thứ gì đang bay? Và vì sao ngoài vũ trụ lại im phăng phắc?', en: 'Sound is not air flying from the speaker to your ear. So what does travel? And why is outer space completely silent?' },
 

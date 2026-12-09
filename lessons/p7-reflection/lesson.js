@@ -291,7 +291,7 @@
 
   KL.registerLesson({
     id: 'p7-reflection',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Tờ giấy trắng cũng hắt lại ánh sáng, vậy sao chỉ gương mới cho con thấy mặt mình?', en: 'White paper bounces light back too, so why does only the mirror show you your face?' },
 

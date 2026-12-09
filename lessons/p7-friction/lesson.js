@@ -247,7 +247,7 @@
 
   KL.registerLesson({
     id: 'p7-friction',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: { vi: 'Vì sao tủ nặng đẩy mãi không đi, và vì sao không có ma sát thì con không thể bước nổi một bước.', en: 'Why a heavy cupboard refuses to move, and why you could not take one step without friction.' },
 

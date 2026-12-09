@@ -77,7 +77,7 @@
   }
 
   KL.registerLesson({
-    id: 's5-flowers', version: 4, minutes: 20,
+    id: 's5-flowers', version: 5, minutes: 20,
     summary: q('Con theo dấu hạt phấn từ hoa này đến hoa khác, rồi xem hoa tạo quả và hạt thế nào.', 'Follow pollen from flower to flower, then find out how fruits and seeds grow.'),
     terms: [
       q('nhị hoa', 'stamen'), q('nhuỵ hoa', 'pistil'), q('bao phấn', 'anther'), q('đầu nhuỵ', 'stigma'),

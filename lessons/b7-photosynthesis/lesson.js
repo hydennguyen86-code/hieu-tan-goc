@@ -318,7 +318,7 @@
 
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),

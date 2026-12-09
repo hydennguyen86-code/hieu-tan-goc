@@ -188,7 +188,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-harmful', version: 1, minutes: 20,
+    id: 's3-harmful', version: 2, minutes: 20,
     summary: q('Con xếp thói quen tốt và có hại, rồi học cách nói “không” để bảo vệ thần kinh.', 'Sort good and harmful habits, then learn to say no to protect your nervous system.'),
     terms: [
       Object.assign(q('chất có hại', 'harmful substance'), { note: q('Thứ làm hại cơ thể và cơ quan thần kinh.', 'Something that can hurt the body and nervous system.') }),

@@ -44,7 +44,7 @@ test('the lesson registers cleanly and passes the schema validator', () => {
   assert.deepEqual(env.warnings, [], 'no KL.warn while loading widgets + lesson');
   assert.ok(lesson, 'KL.lessons["s3-heat"] exists');
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 6, 'own-words question a-own: version 6');
+  assert.equal(lesson.version, 7, "own-words question a-own: version 6; 10/12 anh AI: 7");
   assert.equal(lesson.owner, 'Qoder-dot9');
   // validate runs inside the sandbox realm, so compare its message list rather than the array object
   const errs = KL.validate.lesson(lesson);

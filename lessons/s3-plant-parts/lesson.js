@@ -237,7 +237,7 @@
 
   KL.registerLesson({
     id: 's3-plant-parts',
-    version: 6,
+    version: 7,
     minutes: 22,
     summary: q('Cốc đậu trong tối lại cao hơn cốc ngoài nắng. Vậy nó có khoẻ hơn không? Cây cần gì để sống?', 'The beans in the dark grow taller than the ones in the sun. Are they healthier? What does a plant need to live?'),
 

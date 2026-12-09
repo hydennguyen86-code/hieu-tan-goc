@@ -167,7 +167,7 @@
 
   var lesson = {
     id: 's1-sky',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Mặt Trời đi qua bầu trời thế nào? Bóng cây dài hay ngắn? Đêm có gì?', 'How does the Sun cross the sky? Is the shadow long or short? What do we see at night?'),
     terms: [

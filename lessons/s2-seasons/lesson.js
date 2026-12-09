@@ -150,7 +150,7 @@
 
   var lesson = {
     id: 's2-seasons',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Vì sao bạn ở miền Bắc mặc áo ấm, bạn ở miền Nam lại mặc áo mưa?', 'Why does a child in the North wear a warm coat while a child in the South wears a raincoat?'),
     terms: [

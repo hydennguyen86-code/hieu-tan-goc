@@ -400,7 +400,7 @@
 
   KL.registerLesson({
     id: 'b7-growth',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: q('Đóng một cái đinh vào thân cây, cách đất 1 m. Nhiều năm sau cây cao gấp đôi. Cái đinh có bị đẩy lên 2 m không?',
       'Hammer a nail into a tree trunk 1 m above the ground. Years later the tree is twice as tall. Has the nail been lifted to 2 m?'),

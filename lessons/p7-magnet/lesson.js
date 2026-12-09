@@ -341,7 +341,7 @@
 
   KL.registerLesson({
     id: 'p7-magnet',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: bi('Hai nam châm đẩy nhau qua tấm bìa. Con sẽ lần ra vì sao, qua cực từ, từ trường vô hình, mạt sắt vẽ ra đường sức và la bàn chỉ Bắc.', 'Two magnets push each other through card. Find out why: poles, an invisible field, iron filings that draw field lines, and a compass that points north.'),
     terms: [
