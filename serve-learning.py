@@ -28,6 +28,7 @@ FAMILY_SPEC.loader.exec_module(family)
 ASSETS = re.compile(
     r"/(?:css/[a-z0-9-]+\.css|js/[a-z0-9-]+\.js|lessons/manifest\.js|"
     r"lessons/[a-z0-9]+(?:-[a-z0-9]+)*/(?:lesson|widgets)\.js|exams/[a-z0-9]+(?:-[a-z0-9]+)*\.js|drills/[a-z0-9]+(?:-[a-z0-9]+)*\.js|"
+    r"img/(?:ai|commons)/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg|"
     r"vendor/ts-fsrs\.umd\.js|fonts/be-vietnam-pro-(?:latin|latin-ext|vietnamese)-[0-9]{3}-normal\.woff2)"
 )
 CONTENT_TYPES = {
@@ -35,6 +36,7 @@ CONTENT_TYPES = {
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
     ".woff2": "font/woff2",
+    ".jpg": "image/jpeg",
 }
 GOLD_PATHS = {gold.SUMMARY_PATH, *gold.PROFILE_PATHS}
 PROGRESS_PATHS = {"/api/progress/" + profile: profile for profile in gold.PROFILES}

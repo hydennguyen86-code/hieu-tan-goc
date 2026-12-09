@@ -278,11 +278,19 @@ test('Ha Noi calendar: 12 cells, 3 cold (months 12, 1, 2), the rest warm', () =>
   assert.ok(F.hanoi.indexOf('Hà Nội') > 0 && F.hanoi.indexOf('Ha Noi') > 0);
 });
 
-test('penguin figure draws 2 penguins and no polar bear; polar bear figure draws 1 bear and no penguin', () => {
-  assert.equal(placed(F.penguins, PENGUIN).length, 2);
-  assert.equal(placed(F.penguins, BEAR).length, 0);
-  assert.equal(placed(F.bear, BEAR).length, 1);
-  assert.equal(placed(F.bear, PENGUIN).length, 0);
+const images = (svg) => tags(svg, 'image').map((t) => attr(t, 'href'));
+test('penguin figure shows only the penguin picture; polar bear figure shows only the bear picture (no drawn animals)', () => {
+  assert.deepEqual(images(F.penguins), ['img/ai/s3-climate-zones/penguin.jpg']);
+  assert.deepEqual(images(F.bear), ['img/ai/s3-climate-zones/bear.jpg']);
+  [F.bear, F.penguins].forEach((svg) => { assert.equal(placed(svg, PENGUIN).length, 0); assert.equal(placed(svg, BEAR).length, 0); });
+});
+
+test('question pictures: Nam\'s wrong drawing for p-pair, a plane for p-plane, an EMPTY suitcase for a-pack (no answer given away)', () => {
+  const q = (id) => L.steps.practice.questions.concat(L.steps.apply.questions).filter((x) => x.id === id)[0];
+  assert.deepEqual(images(q('p-pair').figure.svg), ['img/ai/s3-climate-zones/pair.jpg']);
+  assert.deepEqual(images(q('p-plane').figure.svg), ['img/ai/s3-climate-zones/plane.jpg']);
+  assert.deepEqual(images(q('a-pack').figure.svg), ['img/ai/s3-climate-zones/pack.jpg']);
+  assert.match(q('a-pack').figure.alt.vi, /còn trống/);
 });
 
 test('polar bear at the north pole, penguins at the south pole, never in the same picture area', () => {

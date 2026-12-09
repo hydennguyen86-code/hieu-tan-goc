@@ -87,7 +87,9 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - Mỗi tệp có giấy phép riêng. Phải đọc trang mô tả của từng tệp. Chỉ nhận CC0, phạm vi công cộng, CC BY, CC BY-SA.
 - Không dùng ảnh có người nhận ra được mặt.
 - Quy ước lưu: tệp ở `img/commons/<id-bài>/`, mỗi ảnh một dòng trong `img/commons/CREDITS.md`, gồm tác giả, link gốc, giấy phép, phần đã sửa và ngày lấy. Dưới ảnh có một dòng ghi công.
-- App chưa hiện được ảnh. Việc thêm chỗ hiện ảnh và test ghi công để một PR riêng làm.
+- App hiện được ảnh JPG trong SVG bằng đúng một dạng thẻ: `<image href="img/ai|commons/<id-bài>/<tên>.jpg" x y width height/>` (`KL.validate.IMAGE`). Ảnh đặt dưới, chữ và mũi tên vẽ bằng SVG đè lên, nên vẫn đổi được Việt/Anh. `tests/lesson-images.test.js` kiểm tệp có thật, dưới 60 KB, có dòng trong `CREDITS.md` và server (`serve-learning.py`) phục vụ được.
+
+**Ảnh vẽ bằng AI trên máy nhà (Z-Image Turbo, giấy phép Apache 2.0)**, cho TN&XH và Sinh: tệp ở `img/ai/<id-bài>/`, mỗi ảnh một dòng trong `img/ai/CREDITS.md` (mô tả, seed, ngày). Ảnh không có chữ, số hay nhãn. Dùng chung câu phong cách ghi trong `img/ai/CREDITS.md`. JPG rộng 640, khoảng 20–30 KB. Người rà mở từng ảnh xem đúng kiến thức (ví dụ gấu trắng không đứng cạnh chim cánh cụt) và ảnh không lộ đáp án của câu hỏi. Toán và hình học vẫn vẽ 100% bằng SVG. Bài mẫu: `lessons/s3-climate-zones/` (`photo()`, `photoCard()`).
 
 ### Chọn cách theo chủ đề
 
