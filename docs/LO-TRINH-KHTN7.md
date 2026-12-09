@@ -17,7 +17,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 2 | HK1×3 | 7 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 2 | — | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 5 | 2 | — | 6 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 3 | 2 | — | 4 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 4 | 2 | — | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 2 | HK1×1 | 5 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 6 | 2 | — | 7 |
 | Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 5 | 2 | HK1×1 | 6 |
@@ -25,7 +25,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 10 | 2 | — | 11 |
 | Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 10 | 2 | — | 11 |
 
-16 kỹ năng, 104 câu bài đã gắn kỹ năng.
+16 kỹ năng, 105 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -145,12 +145,12 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 |---|---|---|---|---|---|---|
 | K7-VS-1 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Vai trò trao đổi chất và chuyển hoá năng lượng | 2 | `b7-mt-exchange`, `b7-mt-energy` | 10 | — |
 | K7-VS-2 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Chuyển hoá năng lượng ở tế bào (Quang hợp; Hô hấp tế bào) | 8 | `b7-ps-equation`, `b7-ps-leaf`, `b7-ps-factors`, `b7-resp-process`, `b7-resp-link`, `b7-resp-store` | 30 | — |
-| K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí | 3 | `b7-pt-stomata`, `b7-ae-gas` | 13 | — |
-| K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-pt-vessels`, `b7-ae-matter` | 26 | — |
+| K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí | 3 | `b7-pt-stomata`, `b7-ae-gas` | 14 | — |
+| K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-pt-vessels`, `b7-ae-matter` | 27 | — |
 | K7-VS-5 | Cảm ứng ở sinh vật | Khái niệm cảm ứng; Cảm ứng ở thực vật; Cảm ứng ở động vật; Tập tính ở động vật: khái niệm, ví dụ minh hoạ; Vai trò cảm ứng đối với sinh vật | 7 | `b7-cu-plant`, `b7-cu-behaviour` | 14 | — |
 | K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors` | 15 | — |
 | K7-VS-7 | Sinh sản ở sinh vật | Khái niệm sinh sản ở sinh vật; Sinh sản vô tính; Sinh sản hữu tính; Các yếu tố ảnh hưởng đến sinh sản ở sinh vật; Điều hoà, điều khiển sinh sản ở sinh vật | 14 | `b7-rp-asexual`, `b7-rp-flower`, `b7-rp-control` | 16 | — |
-| K7-VS-8 | Cơ thể sinh vật là một thể thống nhất | Cơ thể sinh vật là một thể thống nhất | 1 | `b7-wb-organs`, `b7-wb-whole` | 10 | — |
+| K7-VS-8 | Cơ thể sinh vật là một thể thống nhất | Cơ thể sinh vật là một thể thống nhất | 1 | `b7-wb-organs`, `b7-wb-whole` | 11 | — |
 
 ### "Con đang ở đâu?" (8 câu)
 

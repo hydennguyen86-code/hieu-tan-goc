@@ -514,6 +514,13 @@
     "vi": "So sánh 47 386 + 25 748 = 73 134 và + 25 758 = ?",
     "en": "Comparing + 25 748 = 73 134 with + 25 758 = ?"
    }
+  },
+  "a-tickets": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sân vận động: 50 000 chỗ</text><text class=\"en\" x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Stadium: 50 000 seats</text></g><rect x=\"22\" y=\"62\" width=\"194\" height=\"78\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"119\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Đã bán</text><text class=\"en\" x=\"119\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Sold</text></g><text x=\"119\" y=\"135\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">23 640</text><rect x=\"222\" y=\"62\" width=\"156\" height=\"78\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn lại</text><text class=\"en\" x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Left</text></g><text x=\"300\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đã bán 23 640 vé · Còn ? vé</text><text class=\"en\" x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Sold 23 640 tickets · Left: ?</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ thanh 50 000 chỗ: đã bán 23 640 và còn ?",
+    "en": "Bar model 50 000 seats: sold 23 640 and ? left"
+   }
   }
  },
  "prompts": {

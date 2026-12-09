@@ -622,6 +622,36 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
 (function (root) { root.KL.extendLesson("b7-water-nutrients", {
+ "figures": {
+  "p-sweat": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"108\" cy=\"76\" r=\"30\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><rect x=\"74\" y=\"110\" width=\"68\" height=\"72\" rx=\"16\" fill=\"#3b82f6\"/><circle cx=\"152\" cy=\"60\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"162\" cy=\"78\" r=\"5\" fill=\"#38bdf8\"/><line x1=\"168\" y1=\"66\" x2=\"212\" y2=\"48\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"220,45 213,52 210,45\" fill=\"#0284c7\"/><line x1=\"172\" y1=\"86\" x2=\"218\" y2=\"86\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"226,86 218,90 218,82\" fill=\"#0284c7\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Mồ hôi</text><text class=\"en\" x=\"296\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Sweat</text></g><circle cx=\"296\" cy=\"112\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"296\" y=\"120\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Mất nước?</text><text class=\"en\" x=\"296\" y=\"196\" text-anchor=\"middle\" font-size=\"16\" fill=\"#c2410c\">Water loss?</text></g></svg>",
+   "alt": {
+    "vi": "Bạn học sinh sau giờ thể dục có giọt mồ hôi bốc hơi ra ngoài kèm dấu hỏi.",
+    "en": "Student after PE with sweat drops evaporating outward and a question mark."
+   }
+  },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"18\" width=\"372\" height=\"74\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Không khát = không mất nước?</text><text class=\"en\" x=\"200\" y=\"72\" text-anchor=\"middle\" font-size=\"16\" fill=\"#9a3412\">No thirst = no water loss?</text></g><rect x=\"22\" y=\"112\" width=\"166\" height=\"86\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Hơi thở</text><text class=\"en\" x=\"105\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Breath</text></g><rect x=\"212\" y=\"112\" width=\"166\" height=\"86\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Mồ hôi</text><text class=\"en\" x=\"295\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Sweat</text></g></svg>",
+   "alt": {
+    "vi": "Bảng lời Ngân hỏi không khát có mất nước không, bên cạnh thẻ hơi thở và mồ hôi.",
+    "en": "Board with Ngan asking if no thirst means no water loss beside breath and sweat cards."
+   }
+  },
+  "a-thirst": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"64\" width=\"42\" height=\"56\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"18\" y1=\"60\" x2=\"68\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><rect x=\"100\" y=\"64\" width=\"42\" height=\"56\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"96\" y1=\"60\" x2=\"146\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><rect x=\"178\" y=\"64\" width=\"42\" height=\"56\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"174\" y1=\"60\" x2=\"224\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><rect x=\"276\" y=\"34\" width=\"64\" height=\"104\" rx=\"12\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"2.5\"/><text x=\"366\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"128\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Sáng – Trưa – Chiều</text><text class=\"en\" x=\"128\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Daytime skipped</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Tối uống bù</text><text class=\"en\" x=\"322\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Night</text></g></svg>",
+   "alt": {
+    "vi": "Sáng, trưa, chiều đều gạch chéo cốc nước, đến tối mới uống bình lớn kèm dấu hỏi.",
+    "en": "Morning, noon, and afternoon cups crossed out, followed by a huge bottle at night with ?."
+   }
+  },
+  "a-breakfast": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"18\" width=\"360\" height=\"184\" rx=\"16\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2.5\"/><ellipse cx=\"122\" cy=\"84\" rx=\"54\" ry=\"26\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Chỉ có bánh mì</text><text class=\"en\" x=\"122\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Bread only</text></g><rect x=\"230\" y=\"28\" width=\"132\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"230\" y=\"72\" width=\"132\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"230\" y=\"116\" width=\"132\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"296\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"296\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"296\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Thiếu chất?</text><text class=\"en\" x=\"296\" y=\"196\" text-anchor=\"middle\" font-size=\"16\" fill=\"#c2410c\">Missing food?</text></g></svg>",
+   "alt": {
+    "vi": "Khay ăn sáng chỉ có một ổ bánh mì ở giữa và 3 ô trống gắn dấu hỏi xung quanh.",
+    "en": "Breakfast tray with only a bread loaf in the middle and three empty question-mark slots."
+   }
+  }
+ },
  "cards": {
   "roles": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M200,66 Q230,112 200,144 Q170,112 200,66 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"174\" y1=\"88\" x2=\"133\" y2=\"61.3\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"128,58 134.5,59 131.6,63.5\" fill=\"#0284c7\"/><line x1=\"226\" y1=\"88\" x2=\"267\" y2=\"61.3\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"272,58 268.4,63.5 265.5,59\" fill=\"#0284c7\"/><line x1=\"174\" y1=\"126\" x2=\"132.9\" y2=\"154.6\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"128,158 131.4,152.4 134.5,156.8\" fill=\"#0284c7\"/><line x1=\"226\" y1=\"126\" x2=\"267.1\" y2=\"154.6\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"272,158 265.5,156.8 268.6,152.4\" fill=\"#0284c7\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Hoà tan chất</text><text class=\"en\" x=\"76\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Dissolves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Vận chuyển</text><text class=\"en\" x=\"322\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Transports</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Điều hoà nhiệt</text><text class=\"en\" x=\"78\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Cools body</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Môi trường</text><text class=\"en\" x=\"322\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Medium</text></g></svg>",
@@ -791,6 +821,40 @@
     ]
    }
   }
- ]
+ ],
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "what-if",
+  "prompt": {
+   "vi": "Trong ngày hè nóng bức, một bạn chỉ uống nước ngọt có ga thay cho nước lọc và đợi đến lúc thật khát mới uống. Thói quen này có hai điểm chưa hợp lí nào?",
+   "en": "On a hot summer day, a student drinks only fizzy soda instead of plain water and waits until feeling very thirsty. What two things are unhealthy about this habit?"
+  },
+  "points": [
+   {
+    "vi": "Đợi thật khát mới uống nghĩa là cơ thể đã bắt đầu thiếu nước; nên uống rải đều trong ngày.",
+    "en": "Waiting until very thirsty means the body is already dehydrated; drink regularly all day."
+   },
+   {
+    "vi": "Nước ngọt có ga chứa nhiều đường, không thay thế tốt cho nước lọc và dễ gây thừa cân.",
+    "en": "Fizzy soda is high in sugar, cannot replace plain water well, and risks weight gain."
+   }
+  ],
+  "model": {
+   "vi": "Thứ nhất, khi thấy thật khát thì cơ thể đã thiếu nước rồi, nên cần uống từng ngụm đều đặn cả ngày. Thứ hai, nước ngọt có ga chứa nhiều đường, uống thay nước lọc không tốt cho sức khoẻ và dễ gây béo phì, sâu răng.",
+   "en": "First, feeling very thirsty means the body is already short of water, so we should sip water steadily all day. Second, soda contains lots of sugar, making it a poor replacement for plain water and raising obesity and tooth-decay risks."
+  },
+  "explain": {
+   "vi": "Cơ thể mất nước liên tục qua hơi thở, mồ hôi và nước tiểu nên cần bổ sung nước lọc đều đặn.",
+   "en": "The body loses water steadily via breath, sweat, and urine, so plain water must be replenished regularly."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"88\" cy=\"60\" r=\"22\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"64\" y=\"86\" width=\"48\" height=\"70\" rx=\"12\" fill=\"#3b82f6\"/><rect x=\"172\" y=\"64\" width=\"38\" height=\"84\" rx=\"8\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"191\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Nước ngọt</text><text class=\"en\" x=\"191\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Soda</text></g><rect x=\"296\" y=\"86\" width=\"46\" height=\"62\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Nước lọc</text><text class=\"en\" x=\"319\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Plain water</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ mồ hôi nhễ nhại cầm chai nước ngọt có ga, đẩy ly nước lọc sang một bên.",
+    "en": "Sweaty child holding a fizzy soda bottle while pushing a glass of plain water aside."
+   }
+  }
+ }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */

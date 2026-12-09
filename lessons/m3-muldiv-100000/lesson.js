@@ -475,6 +475,20 @@
     "vi": "8 thẻ 10 000 chia đều 4 khung trống",
     "en": "8 ten-thousand cards divided into 4 boxes"
    }
+  },
+  "p-whatif": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tổng 3 phần: 64 281</text><text class=\"en\" x=\"140\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">3 parts total: 64 281</text></g><path d=\"M20,62 L20,52 L260,52 L260,62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"58\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"102\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"140\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"184\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"222\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"274\" y=\"70\" width=\"106\" height=\"52\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"327\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 21 427</text><path d=\"M20,130 L20,144 L380,144 L380,130\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tổng 4 phần = ?</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">4 parts total = ?</text></g></svg>",
+   "alt": {
+    "vi": "3 đoạn 21 427 bằng 64 281, thêm 1 đoạn 21 427",
+    "en": "3 bars of 21 427 equal 64 281 plus 1 more bar"
+   }
+  },
+  "a-two-step": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"72\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"140\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"268\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"328\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><line x1=\"200\" y1=\"82\" x2=\"200\" y2=\"112\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"200,120 194,110 206,110\" fill=\"#ea580c\"/><text x=\"292\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 8 000 kg</text><rect x=\"76\" y=\"128\" width=\"248\" height=\"74\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn lại: ? kg</text><text class=\"en\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Remaining: ? kg</text></g></svg>",
+   "alt": {
+    "vi": "3 xe chở 12 500 kg gạo, dỡ xuống 8 000 kg",
+    "en": "3 trucks with 12 500 kg rice minus 8 000 kg unloaded"
+   }
   }
  },
  "prompts": {

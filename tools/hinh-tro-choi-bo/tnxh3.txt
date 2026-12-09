@@ -1,7 +1,0 @@
-s3-digestion card:path  # hình thẻ: số thứ tự 3., 4., 5. là chữ vi riêng, tiếng Anh không có số, cặp vi/en lệch
-s3-heat game:p-temp-order  # tiếng Anh viết "0 C" thay vì "0 °C" (mất ký hiệu độ)
-s3-static fig:p-error  # chữ trong hình không căn giữa thẻ (x=165, dấu ? ở x=350), bài này yêu cầu nhãn căn giữa
-s3-static fig:p-thunder  # nhãn "6 s" lệch khỏi giữa thẻ (x=297), bài này yêu cầu nhãn căn giữa
-s3-static fig:a-fan  # dấu ? đặt lệch (x=324), bài này yêu cầu nhãn căn giữa
-s3-static card:cold  # thẻ ôn có 4 nhãn không căn giữa, bài này yêu cầu nhãn căn giữa
-s3-static game:p-storm-sort  # chỉ thẻ cây và thẻ hồ có tia sét (đều là nhóm nguy hiểm), bé đoán nhóm theo tia sét; cả 4 thẻ cần tia sét

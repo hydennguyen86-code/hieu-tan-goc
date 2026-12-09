@@ -225,9 +225,9 @@ test('every lesson SVG agrees with the marble colors, sectors or card values in 
   const cards = {
     'r-certain': { box: [5, 0, 0] },
     'r-impossible': absent,
-    'r-possible': null,
+    'r-possible': { box: [2, 2, 0] },   // added picture: a bag of 2 red, 2 blue
     'r-few': { box: [4, 1, 0] },
-    'r-many': null,
+    'r-many': { box: [4, 1, 0] },
     'r-make': { ...removed, alt: { vi: /Bỏ 2 bi xanh.*chỉ còn bi đỏ/i, en: /2 blues taken out.*only reds/i } }
   };
   assert.deepEqual(Array.from(review.cards, (card) => card.id).sort(), Object.keys(cards).sort());

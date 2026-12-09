@@ -240,6 +240,32 @@
 /* TODO: đối chiếu SGK TN&XH lớp 3 (không có trong máy) */
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
 (function (root) { root.KL.extendLesson("s3-static", {
+ "figures": {
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"14\" width=\"352\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lúc nào cũng hút?</text><text class=\"en\" x=\"200\" y=\"66\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Always attracts?</text></g><rect x=\"108\" y=\"108\" width=\"184\" height=\"22\" rx=\"4\" fill=\"#60a5fa\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"132\" y=\"168\" width=\"20\" height=\"12\" fill=\"#fff\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"190\" y=\"172\" width=\"18\" height=\"12\" fill=\"#fff\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"246\" y=\"166\" width=\"22\" height=\"12\" fill=\"#fff\" stroke=\"#475569\" stroke-width=\"1.8\"/></svg>",
+   "alt": {
+    "vi": "Thước nhựa chưa cọ xát đưa gần mẩu giấy vụn vẫn nằm im.",
+    "en": "Unrubbed plastic ruler held near paper bits staying still, Ha asking if it always attracts."
+   }
+  },
+  "p-thunder": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><g transform=\"translate(88,54) scale(0.95)\"><path d=\"M-32,8 A14,14 0 0,1 -26,-16 A18,18 0 0,1 8,-20 A16,16 0 0,1 32,-4 A12,12 0 0,1 26,12 L-28,12 Z\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"2,10 -10,32 0,32 -8,52 16,24 5,24 14,10\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"1.8\"/></g><circle cx=\"312\" cy=\"58\" r=\"20\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"305.6\" cy=\"56\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"318.4\" cy=\"56\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M307,63 Q312,68 317,63\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M294,92 Q312,76 330,92 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"130\" y=\"106\" width=\"140\" height=\"42\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"135\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1d4ed8\">6 s</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Mỗi 3 s = 1 km → ? km</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"17\" fill=\"#ea580c\">Every 3 s = 1 km → ? km</text></g></svg>",
+   "alt": {
+    "vi": "Đám mây dông loé tia chớp ở xa và bạn nhỏ bấm giờ 6 giây.",
+    "en": "Distant storm cloud with lightning and child timing 6 seconds, labeled Every 3 s = 1 km -> ? km."
+   }
+  },
+  "a-fan": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"200\" cy=\"86\" r=\"64\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><ellipse cx=\"200\" cy=\"48\" rx=\"15\" ry=\"26\" fill=\"#60a5fa\"/><ellipse cx=\"166\" cy=\"106\" rx=\"26\" ry=\"15\" fill=\"#60a5fa\"/><ellipse cx=\"234\" cy=\"106\" rx=\"26\" ry=\"15\" fill=\"#60a5fa\"/><circle cx=\"200\" cy=\"86\" r=\"13\" fill=\"#1d4ed8\"/><circle cx=\"188\" cy=\"28\" r=\"3.5\" fill=\"#475569\"/><circle cx=\"212\" cy=\"32\" r=\"3.5\" fill=\"#475569\"/><circle cx=\"250\" cy=\"102\" r=\"3.5\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Vì sao cánh quạt bám bụi?</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Why does dust stick to blades?</text></g></svg>",
+   "alt": {
+    "vi": "Quạt điện cánh nhựa đang quay nhanh có nhiều hạt bụi bám vào mép cánh kèm dấu hỏi.",
+    "en": "Spinning plastic electric fan with dust particles clinging to blade edges and a question mark."
+   }
+  }
+ },
+ "prompts": {
+  "p-error": "Hà nói lúc nào thước nhựa cũng hút được giấy. Con sửa lại thế nào?"
+ },
  "optionPics": {
   "p-thunder": [
    {
@@ -273,6 +299,13 @@
     "en": "Rubbed plastic ruler attracting paper bits upward, labeled Rub -> Static -> Attracts light bits."
    }
   },
+  "cold": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"174\" height=\"128\" rx=\"12\" fill=\"#fff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"44\" y=\"46\" width=\"118\" height=\"18\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"76\" y=\"108\" width=\"18\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"108\" y=\"108\" width=\"18\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"210\" y=\"16\" width=\"174\" height=\"128\" rx=\"12\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"238\" y=\"46\" width=\"118\" height=\"18\" rx=\"4\" fill=\"#60a5fa\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"268\" y=\"66\" width=\"18\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"302\" y=\"66\" width=\"18\" height=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chưa cọ: im · Đã cọ: hút</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Unrubbed: still · Rubbed: attracts</text></g></svg>",
+   "alt": {
+    "vi": "Chia đôi: trái thước chưa cọ giấy nằm im, phải thước đã cọ giấy bay lên dính.",
+    "en": "Split panel: left unrubbed ruler leaves paper still; right rubbed ruler lifts paper bits."
+   }
+  },
   "hair": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"96\" r=\"26\" fill=\"#fde68a\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"191.68\" cy=\"94\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"208.32\" cy=\"94\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M195,101 Q200,106 205,101\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M176.6,136 Q200,120 223.4,136 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M180,74 L154,44 M192,70 L182,36 M208,70 L218,36 M220,74 L246,44\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cùng nhiễm điện → Đẩy nhau</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Same charge → Repel</text></g></svg>",
    "alt": {
@@ -296,6 +329,105 @@
   }
  },
  "games": [
+  {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-storm-sort",
+    "type": "classify",
+    "kind": "explain",
+    "prompt": {
+     "vi": "Khi ngoài trời có sấm sét, xếp mỗi chỗ trú vào đúng nhóm: an toàn hay nguy hiểm.",
+     "en": "During a thunderstorm, sort each shelter choice into safe or dangerous."
+    },
+    "explain": {
+     "vi": "Khi có dông sét, vào nhà kín hoặc xe kín ngay; tuyệt đối tránh cây to, bãi trống và mặt nước.",
+     "en": "Go inside a building or closed car in a storm; stay away from tall trees, open fields, and water."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "An toàn",
+       "en": "Safe"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Nguy hiểm",
+       "en": "Dangerous"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Vào nhà đóng cửa",
+       "en": "Stay inside house"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"54\" y1=\"36\" x2=\"50\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"68\" y1=\"36\" x2=\"64\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"154,14 144,32 154,32 148,48 166,26 156,26\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/><polygon points=\"54,68 100,38 146,68\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"64\" y=\"68\" width=\"72\" height=\"44\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"90\" y=\"84\" width=\"20\" height=\"28\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.8\"/></svg>",
+      "alt": {
+       "vi": "Ngôi nhà kín cửa khi ngoài trời mưa sấm.",
+       "en": "A closed sturdy house during a thunderstorm."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Ở trong nhà kín, tránh xa cửa sổ và đồ điện là nơi trú sấm sét an toàn.",
+       "en": "Staying inside a closed house away from windows and plugs is safe."
+      }
+     },
+     {
+      "text": {
+       "vi": "Đứng dưới cây to",
+       "en": "Stand under big tree"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"54\" y1=\"36\" x2=\"50\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"68\" y1=\"36\" x2=\"64\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"154,16 144,34 154,34 148,50 166,28 156,28\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/><circle cx=\"116\" cy=\"58\" r=\"24\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><rect x=\"110\" y=\"80\" width=\"12\" height=\"32\" fill=\"#78350f\"/><circle cx=\"94\" cy=\"86\" r=\"8\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.5\"/><rect x=\"88\" y=\"94\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#60a5fa\"/></svg>",
+      "alt": {
+       "vi": "Một gốc cây lớn đứng lẻ loi ngoài đồng lúc có chớp.",
+       "en": "A lone tall tree in an open field during lightning."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Cây cao đứng một mình rất dễ bị sét đánh trúng nên cực kỳ nguy hiểm.",
+       "en": "Tall lone trees attract lightning easily and are very dangerous."
+      }
+     },
+     {
+      "text": {
+       "vi": "Bơi ở hồ rộng",
+       "en": "Swim in open lake"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"134,16 124,34 134,34 128,50 146,28 136,28\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/><rect x=\"14\" y=\"76\" width=\"172\" height=\"46\" rx=\"8\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"2\"/><path d=\"M22,96 Q44,88 66,96 Q88,104 110,96 Q132,88 154,96 Q168,102 178,96\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"70\" r=\"11\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><path d=\"M74,80 Q84,68 90,78 M102,78 Q112,68 122,80\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/></svg>",
+      "alt": {
+       "vi": "Mặt hồ nước rộng ngoài trời dưới mây dông đen.",
+       "en": "Wide open lake under dark storm clouds."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Nước dẫn điện tốt nên bơi hay đứng gần mặt nước lúc có dông rất nguy hiểm.",
+       "en": "Water conducts electricity, making lakes very dangerous in a storm."
+      }
+     },
+     {
+      "text": {
+       "vi": "Ngồi trong xe kín",
+       "en": "Stay in closed car"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,32 C42,32 38,22 48,18 C52,10 68,10 74,18 C84,18 86,32 74,32 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"54\" y1=\"36\" x2=\"50\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"68\" y1=\"36\" x2=\"64\" y2=\"44\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"154,14 144,32 154,32 148,48 166,26 156,26\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/><path d=\"M46,80 L62,54 L138,54 L154,80 Z\" fill=\"#93c5fd\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"30\" y=\"78\" width=\"140\" height=\"28\" rx=\"7\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"66,58 98,58 98,76 54,76\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"104,58 134,58 146,76 104,76\" fill=\"#e0f2fe\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><circle cx=\"62\" cy=\"108\" r=\"13\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"108\" r=\"5\" fill=\"#cbd5e1\"/><circle cx=\"138\" cy=\"108\" r=\"13\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"108\" r=\"5\" fill=\"#cbd5e1\"/></svg>",
+      "alt": {
+       "vi": "Chiếc ô tô đóng kín cửa kính trên đường mưa.",
+       "en": "A car with closed windows on a rainy road."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Xe ô tô mui kim loại đóng kín cửa là nơi trú tạm an toàn khi gặp dông.",
+       "en": "A closed metal-roof car protects you safely during a thunderstorm."
+      }
+     }
+    ]
+   }
+  },
   {
    "step": "practice",
    "replace": null,

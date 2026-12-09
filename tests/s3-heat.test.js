@@ -68,8 +68,9 @@ test('steps: 4 tasks, 8 why blocks, 5 key points, 6 practice, 4 apply, 6 review 
   assert.equal(blocks.filter((b) => b.type === 'chain').length, 3);
   assert.equal(blocks.filter((b) => b.type === 'check').length, 1);
   assert.equal(steps.summary.keyPoints.length, 5);
-  assert.equal(steps.practice.questions.length, 7);   // 6 + a drag game
+  assert.equal(steps.practice.questions.length, 8);   // 6 + two drag games
   assert.equal(steps.practice.questions[6].type, 'classify');
+  assert.equal(steps.practice.questions[7].type, 'order');
   assert.equal(steps.apply.questions.length, 4);
   assert.equal(steps.apply.questions[3].type, 'open', 'a-own: answer in your own words');
   assert.equal(steps.review.cards.length, 6);

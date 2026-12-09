@@ -582,6 +582,13 @@
     "en": "Triangle ABC with median AM, centroid G, GM = 2 cm, and GA = ? cm."
    }
   },
+  "q-equal-dist": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,184 196,36 332,184\" fill=\"#f0fdf4\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"74\" y1=\"184\" x2=\"198.4\" y2=\"125.3\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"196\" y1=\"36\" x2=\"198.4\" y2=\"125.3\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"332\" y1=\"184\" x2=\"198.4\" y2=\"125.3\" stroke=\"#059669\" stroke-width=\"2\"/><line x1=\"198.4\" y1=\"125.3\" x2=\"198.4\" y2=\"184.0\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"4,3\"/><line x1=\"198.4\" y1=\"125.3\" x2=\"153.1\" y2=\"88.0\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"4,3\"/><line x1=\"198.4\" y1=\"125.3\" x2=\"241.6\" y2=\"85.6\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"4,3\"/><circle cx=\"198.4\" cy=\"125.3\" r=\"6\" fill=\"#2563eb\"/><text x=\"196\" y=\"25\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"58\" y=\"192\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"348\" y=\"192\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"216.4\" y=\"131.3\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">I</text><text x=\"220.4\" y=\"163.3\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">?</text></svg>",
+   "alt": {
+    "vi": "Tam giác ABC có ba đường phân giác cắt tại I và ba đoạn vuông góc nét đứt.",
+    "en": "Triangle ABC with three angle bisectors meeting at I and dashed perpendiculars."
+   }
+  },
   "q-board": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"70,96 226,46 340,104\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"3\"/><polygon points=\"212,86 200,126 224,126\" fill=\"#fde047\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"200\" y=\"126\" width=\"24\" height=\"74\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"212\" cy=\"82\" r=\"6\" fill=\"#dc2626\"/><text x=\"238\" y=\"80\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
    "alt": {
@@ -653,7 +660,7 @@
        "vi": "Cách đều ba cạnh tam giác",
        "en": "Equidistant from all three sides"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,116 100,22 172,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"84\" x2=\"100\" y2=\"116\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"84\" x2=\"74\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"84\" x2=\"126\" y2=\"64\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"84\" r=\"5\" fill=\"#1e293b\"/><text x=\"116\" y=\"98\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">I</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,116 100,22 172,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100.0\" y1=\"80.5\" x2=\"100.0\" y2=\"116.0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100.0\" y1=\"80.5\" x2=\"71.8\" y2=\"58.8\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"100.0\" y1=\"80.5\" x2=\"128.2\" y2=\"58.8\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"100.0\" cy=\"80.5\" r=\"5\" fill=\"#1e293b\"/><text x=\"116\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">I</text></svg>",
       "alt": {
        "vi": "Tam giác có điểm I và ba đoạn vuông góc bằng nhau tới ba cạnh.",
        "en": "Triangle with point I and three equal perpendiculars to its three sides."
@@ -685,7 +692,7 @@
        "vi": "Giao điểm ba đường phân giác",
        "en": "Intersection of three angle bisectors"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,116 100,22 172,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"22\" x2=\"100\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"28\" y1=\"116\" x2=\"100\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"172\" y1=\"116\" x2=\"100\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"84\" r=\"5\" fill=\"#1e293b\"/><text x=\"100\" y=\"108\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">I</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,116 100,22 172,116\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"22\" x2=\"100.0\" y2=\"80.5\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"28\" y1=\"116\" x2=\"100.0\" y2=\"80.5\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"172\" y1=\"116\" x2=\"100.0\" y2=\"80.5\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"100.0\" cy=\"80.5\" r=\"5\" fill=\"#1e293b\"/><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">I</text></svg>",
       "alt": {
        "vi": "Tam giác có ba tia phân giác các góc cắt nhau tại I.",
        "en": "Triangle with three angle bisectors intersecting at incenter I."

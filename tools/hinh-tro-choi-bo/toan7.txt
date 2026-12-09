@@ -1,7 +1,1 @@
-m7-data-problems fig:p-axis-zero  # chữ tiếng Anh cỡ 14, bài này tối thiểu 16
-m7-data-problems fig:a-juice  # chữ tiếng Anh cỡ 14, bài này tối thiểu 16
-m7-data-problems open  # hình câu tự trả lời có chữ cỡ 14, bài này tối thiểu 16
-m7-triangle-medians-bisectors fig:q-equal-dist  # chấm đỏ I lệch tâm đường tròn nội tiếp ~6 px; bài này dùng chấm đỏ cho trọng tâm G
-m7-triangle-perpendicular-altitudes fig:q-well  # chữ A, B, C cỡ 18 (bài này tối thiểu 22), chữ A không sát đỉnh
-m7-triangle-perpendicular-altitudes game:a-well-circumcenter-order  # thẻ rộng 200 (bài cần 400), chữ cỡ dưới 22
-m7-triangle-perpendicular-altitudes open  # hình câu tự trả lời có chữ cỡ dưới 22
+m7-triangle-perpendicular-altitudes fig:q-well  # lần 5: chữ A ở (220,44) vẫn không nằm cạnh đỉnh nào

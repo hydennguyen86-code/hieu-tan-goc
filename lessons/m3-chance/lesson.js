@@ -440,6 +440,22 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
 (function (root) { root.KL.extendLesson("m3-chance", {
+ "cards": {
+  "r-possible": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><path d=\"M89,70 L76.6,56 L163.4,56 L151,70 Z\" fill=\"#ffffff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><rect x=\"58\" y=\"70\" width=\"124\" height=\"92\" rx=\"20\" fill=\"#fff\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"88.8\" cy=\"108.0\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"120.0\" cy=\"108.0\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"blue\" cx=\"151.2\" cy=\"108.0\" r=\"13\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"blue\" cx=\"120.0\" cy=\"139.2\" r=\"13\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"292\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Có thể</text><text class=\"en\" x=\"292\" y=\"115\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Possible</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"292\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Lúc đỏ, lúc xanh</text><text class=\"en\" x=\"292\" y=\"175\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Red or blue</text></g></svg>",
+   "alt": {
+    "vi": "Túi có 2 bi đỏ, 2 bi xanh minh hoạ khả năng có thể",
+    "en": "Bag with 2 red and 2 blue marbles showing possible chance"
+   }
+  },
+  "r-many": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"140\" height=\"106\" rx=\"14\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"56\" cy=\"100\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"90\" cy=\"100\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"124\" cy=\"100\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"red\" cx=\"72\" cy=\"138\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle class=\"marble\" data-color=\"blue\" cx=\"108\" cy=\"138\" r=\"13\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"280\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhiều hơn</text><text class=\"en\" x=\"280\" y=\"118\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">More marbles</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"280\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">≠ Chắc chắn</text><text class=\"en\" x=\"280\" y=\"174\" text-anchor=\"middle\" font-size=\"17\" fill=\"#dc2626\">≠ Certain</text></g></svg>",
+   "alt": {
+    "vi": "Hộp 4 bi đỏ, 1 bi xanh: nhiều hơn không phải chắc chắn",
+    "en": "Box with 4 red, 1 blue marble: more is not certain"
+   }
+  }
+ },
  "games": [
   {
    "step": "apply",

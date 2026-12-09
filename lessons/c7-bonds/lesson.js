@@ -269,6 +269,105 @@
  },
  "games": [
   {
+   "step": "practice",
+   "replace": null,
+   "q": {
+    "id": "p-bond-type-sort",
+    "type": "classify",
+    "kind": "connect",
+    "prompt": {
+     "vi": "Xếp mỗi chất quen thuộc vào đúng kiểu liên kết hoá học tạo nên nó.",
+     "en": "Sort each familiar substance into the type of chemical bond that forms it."
+    },
+    "explain": {
+     "vi": "Liên kết ion thường hình thành giữa kim loại (nhường e) và phi kim (nhận e); liên kết cộng hoá trị hình thành giữa các phi kim dùng chung electron.",
+     "en": "Ionic bonds typically form between metals and non-metals via electron transfer; covalent bonds form between non-metals via electron sharing."
+    },
+    "buckets": [
+     {
+      "id": "b1",
+      "label": {
+       "vi": "Liên kết ion",
+       "en": "Ionic bond"
+      }
+     },
+     {
+      "id": "b2",
+      "label": {
+       "vi": "Liên kết cộng hoá trị",
+       "en": "Covalent bond"
+      }
+     }
+    ],
+    "items": [
+     {
+      "text": {
+       "vi": "Muối ăn (NaCl)",
+       "en": "Table salt (NaCl)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,40 94,30 114,40 94,50\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"74,40 94,50 94,72 74,62\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"94,50 114,40 114,62 94,72\" fill=\"#7dd3fc\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"104,56 122,48 140,56 122,64\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"104,56 122,64 122,84 104,76\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"122,64 140,56 140,76 122,84\" fill=\"#7dd3fc\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"56,58 72,50 88,58 72,66\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"56,58 72,66 72,84 56,76\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"1.8\"/><polygon points=\"72,66 88,58 88,76 72,84\" fill=\"#7dd3fc\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">NaCl</text></svg>",
+      "alt": {
+       "vi": "Các khối tinh thể muối ăn màu xanh nhạt kèm công thức NaCl.",
+       "en": "Light blue table salt crystals labelled NaCl."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Na (kim loại) nhường electron cho Cl (phi kim) tạo ion Na⁺ và Cl⁻ hút nhau bằng liên kết ion.",
+       "en": "Metal Na transfers an electron to non-metal Cl, forming Na⁺ and Cl⁻ in an ionic bond."
+      }
+     },
+     {
+      "text": {
+       "vi": "Nước tinh khiết (H₂O)",
+       "en": "Pure water (H₂O)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M100,20 Q128,62 100,84 Q72,62 100,20 Z\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M94,38 Q86,56 94,70\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">H₂O</text></svg>",
+      "alt": {
+       "vi": "Giọt nước màu xanh nhạt kèm công thức H2O.",
+       "en": "Light blue water drop labelled H2O."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "H và O đều là phi kim, chúng dùng chung cặp electron tạo liên kết cộng hoá trị.",
+       "en": "Both H and O are non-metals that share electron pairs in covalent bonds."
+      }
+     },
+     {
+      "text": {
+       "vi": "Khí oxygen (O₂)",
+       "en": "Oxygen gas (O₂)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"80\" cy=\"54\" r=\"22\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"54\" r=\"22\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"80\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"120\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">O₂</text></svg>",
+      "alt": {
+       "vi": "Hai quả cầu O màu xanh nhạt ghép đôi ghi O2.",
+       "en": "Two light blue oxygen spheres paired as O2."
+      },
+      "bucket": "b2",
+      "feedback": {
+       "vi": "Hai nguyên tử phi kim O dùng chung electron với nhau tạo liên kết cộng hoá trị.",
+       "en": "Two non-metal O atoms share electrons to form a covalent bond."
+      }
+     },
+     {
+      "text": {
+       "vi": "Magnesium oxide (MgO)",
+       "en": "Magnesium oxide (MgO)"
+      },
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"76\" rx=\"58\" ry=\"12\" fill=\"#bae6fd\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M54,74 Q100,26 146,74 Z\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"60\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"100\" cy=\"50\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"116\" cy=\"60\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"94\" cy=\"66\" r=\"2.5\" fill=\"#64748b\"/><circle cx=\"108\" cy=\"66\" r=\"2.5\" fill=\"#64748b\"/><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">MgO</text></svg>",
+      "alt": {
+       "vi": "Đống bột màu xanh nhạt kèm công thức MgO.",
+       "en": "Light blue powder mound labelled MgO."
+      },
+      "bucket": "b1",
+      "feedback": {
+       "vi": "Mg (kim loại) nhường 2 electron cho O (phi kim) tạo liên kết ion giữa Mg²⁺ và O²⁻.",
+       "en": "Metal Mg gives 2 electrons to non-metal O, forming an ionic bond between Mg²⁺ and O²⁻."
+      }
+     }
+    ]
+   }
+  },
+  {
    "step": "apply",
    "replace": null,
    "q": {

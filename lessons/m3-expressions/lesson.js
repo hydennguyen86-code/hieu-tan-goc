@@ -459,6 +459,13 @@
     "en": "Expression 20 000 - 4 000 x 3 with two step boxes"
    }
   },
+  "p-error": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"30\" width=\"310\" height=\"156\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"178\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 000 + 4 000 × 2</text><line x1=\"48\" y1=\"84\" x2=\"210\" y2=\"84\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"178\" y=\"120\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= 5 000 × 2</text><text x=\"178\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">= 10 000 ?</text><circle cx=\"360\" cy=\"62\" r=\"22\" fill=\"#ea580c\"/><text x=\"360\" y=\"70\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "alt": {
+    "vi": "Bảng bài làm của Nam tính biểu thức 1 000 + 4 000 × 2 ra kết quả 10 000 kèm dấu chấm hỏi.",
+    "en": "Board showing Nam's work on 1 000 + 4 000 × 2 getting 10 000 with a question mark."
+   }
+  },
   "p-left": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"22\" y=\"46\" width=\"356\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"89\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#1e293b\">20 000 − 5 000 + 3 000</text><line x1=\"66\" y1=\"142\" x2=\"326\" y2=\"142\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><polygon points=\"334,142 326,145.6 326,138.4\" fill=\"#16a34a\"/><text x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">= ?</text></svg>",
    "alt": {
@@ -480,6 +487,9 @@
     "en": "1 ruler 3 000 and 4 pens 5 000 asking total"
    }
   }
+ },
+ "prompts": {
+  "p-error": "Nam tính 1 000 + 4 000 × 2 = 5 000 × 2 = 10 000. Nam sai ở đâu?"
  },
  "optionPics": {
   "p-first": [
@@ -512,6 +522,13 @@
    "alt": {
     "vi": "Biểu thức 2 000 + 3 000 × 2 nối mũi tên sang giá trị 8 000",
     "en": "Expression 2 000 + 3 000 x 2 pointing to value 8 000"
+   }
+  },
+  "brackets": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">(2 000 + 3 000) × 2</text><line x1=\"140\" y1=\"64\" x2=\"140\" y2=\"94\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"140,102 136.4,94 143.6,94\" fill=\"#ea580c\"/><rect x=\"82\" y=\"108\" width=\"116\" height=\"42\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"140\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000</text><line x1=\"204\" y1=\"129\" x2=\"242\" y2=\"129\" stroke=\"#94a3b8\" stroke-width=\"3\"/><polygon points=\"250,129 242,132.6 242,125.4\" fill=\"#16a34a\"/><rect x=\"256\" y=\"108\" width=\"120\" height=\"42\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><text x=\"316\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngoặc trước</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Brackets first</text></g></svg>",
+   "alt": {
+    "vi": "Sơ đồ tính trong ngoặc (2 000 + 3 000) × 2 = 10 000",
+    "en": "Diagram computing brackets first (2 000 + 3 000) × 2 = 10 000"
    }
   },
   "myth-left": {

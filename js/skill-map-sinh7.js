@@ -22,11 +22,11 @@
     S('b7-resp-process', 'b7-respiration', 'chất vào, chất ra và nơi diễn ra hô hấp tế bào', 'what goes in and out of cell respiration, and where it happens', 'c-products p-in-out p-where a-run'),
     S('b7-resp-link', 'b7-respiration', 'quan hệ giữa quang hợp và hô hấp', 'how photosynthesis and respiration depend on each other', 'c-depend p-error p-order p-photo a-bedroom'),
     S('b7-resp-store', 'b7-respiration', 'dùng hô hấp để giải thích cách bảo quản nông sản', 'using respiration to explain how to store crops', 'c-peanuts p-wet p-co2 a-soil a-store a-own'),
-    S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước với cơ thể', 'the roles of water in the body', 'c-solvent p-sweat p-error p-connect p-bodywater a-thirst'),
+    S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước với cơ thể', 'the roles of water in the body', 'c-solvent p-sweat p-error p-connect p-bodywater a-thirst a-own'),
     S('b7-wn-diet', 'b7-water-nutrients', 'các nhóm chất dinh dưỡng và bữa ăn đủ chất', 'the nutrient groups and a balanced meal', 'p-plate p-lowfat p-hydro a-group a-breakfast a-meal-balance-sort'),
     S('b7-pt-vessels', 'b7-plant-transport', 'đường đi của nước, chất khoáng và chất hữu cơ trong cây', 'how water, minerals and food travel in a plant', 'c-tuber p-path p-vessels p-error a-fertiliser a-greens'),
     S('b7-pt-stomata', 'b7-plant-transport', 'khí khổng và vai trò của thoát hơi nước', 'stomata and why plants lose water vapour', 'c-noon p-night p-waste p-weather p-photo a-transplant a-shade a-own'),
-    S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen và carbon dioxide trong cơ thể', 'the path of oxygen and carbon dioxide in the body', 'c-o2 p-o2-order p-fish a-coal a-plasma'),
+    S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen và carbon dioxide trong cơ thể', 'the path of oxygen and carbon dioxide in the body', 'c-o2 p-o2-order p-fish a-coal a-plasma a-own'),
     S('b7-ae-matter', 'b7-animal-exchange', 'đường đi của chất dinh dưỡng và chất thải ở động vật', 'the path of nutrients and wastes in animals', 'c-faeces p-flow p-whatif p-multi p-water a-sweat a-hygiene a-connect'),
     /* Chương VIII · Cảm ứng */
     S('b7-cu-plant', 'b7-responses', 'cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc', 'plant responses: towards light, water and touch', 'c-roots-left p-tropism p-no-nerves p-turn-pot p-opposite p-light-test p-shade a-trellis'),
@@ -40,7 +40,7 @@
     S('b7-rp-flower', 'b7-reproduction', 'thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa', 'pollination, fertilisation and making fruit and seeds', 'c-seeds p-no-bees p-stages p-fruit-from a-seedless'),
     S('b7-rp-control', 'b7-reproduction', 'phân biệt vô tính với hữu tính và điều khiển sinh sản', 'telling asexual from sexual reproduction, and controlling reproduction', 'p-sort p-fertilisation-type p-corn a-dragon a-carp a-own'),
     S('b7-wb-organs', 'b7-whole-body', 'các cơ quan phối hợp khi cơ thể hoạt động', 'how the organs work together when the body is active', 'c-messenger p-chain p-organ-role p-sweat a-water a-brain'),
-    S('b7-wb-whole', 'b7-whole-body', 'vì sao cơ thể là một thể thống nhất', 'why the body works as one whole', 'p-fish p-cell-out p-whole a-fever')
+    S('b7-wb-whole', 'b7-whole-body', 'vì sao cơ thể là một thể thống nhất', 'why the body works as one whole', 'p-fish p-cell-out p-whole a-fever a-own')
   ];
 
   var clusters = [

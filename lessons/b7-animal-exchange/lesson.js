@@ -646,6 +646,20 @@
     "vi": "Sơ đồ ruột non sang máu tới tế bào, gạch chéo đỏ chỗ hấp thu, dấu hỏi.",
     "en": "Diagram from small intestine to blood to cell with a red X at absorption and a question mark at the cell."
    }
+  },
+  "p-water": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"42\" width=\"46\" height=\"92\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"40\" y=\"28\" width=\"22\" height=\"14\" rx=\"3\" fill=\"#0284c7\"/><line x1=\"38\" y1=\"68\" x2=\"54\" y2=\"68\" stroke=\"#0369a1\" stroke-width=\"2\"/><line x1=\"38\" y1=\"92\" x2=\"60\" y2=\"92\" stroke=\"#0369a1\" stroke-width=\"2\"/><line x1=\"38\" y1=\"116\" x2=\"54\" y2=\"116\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"92\" y=\"22\" width=\"174\" height=\"52\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"179\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">40 mL / 1 kg</text><text class=\"en\" x=\"179\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">40 mL / 1 kg day</text></g><rect x=\"122\" y=\"84\" width=\"114\" height=\"44\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"179\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">? mL</text><circle cx=\"326\" cy=\"44\" r=\"15\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"311\" y=\"63\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#3b82f6\"/><line x1=\"319\" y1=\"103\" x2=\"319\" y2=\"128\" stroke=\"#1e3a8a\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"333\" y1=\"103\" x2=\"333\" y2=\"128\" stroke=\"#1e3a8a\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"292\" y=\"128\" width=\"68\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"16\" y=\"156\" width=\"114\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"73\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Miệng</text><text class=\"en\" x=\"73\" y=\"199\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Mouth</text></g><rect x=\"142\" y=\"156\" width=\"116\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Ruột</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Intestine</text></g><rect x=\"270\" y=\"156\" width=\"114\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"327\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Thận</text><text class=\"en\" x=\"327\" y=\"199\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Kidneys</text></g></svg>",
+   "alt": {
+    "vi": "Chai nước 40 mL trên 1 kg, học sinh trên cân kèm ? mL và ba cơ quan miệng, ruột, thận.",
+    "en": "Water bottle at 40 mL per 1 kg, student on scale with ? mL, and mouth, intestine, kidneys chips."
+   }
+  },
+  "a-coal": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"224\" height=\"184\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"30\" y=\"34\" width=\"52\" height=\"44\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"56\" y1=\"34\" x2=\"56\" y2=\"78\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"30\" y1=\"56\" x2=\"82\" y2=\"56\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"104,154 176,154 166,190 114,190\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"148\" r=\"8\" fill=\"#ef4444\"/><circle cx=\"140\" cy=\"144\" r=\"9\" fill=\"#f97316\"/><circle cx=\"158\" cy=\"148\" r=\"8\" fill=\"#ef4444\"/><path d=\"M128,132 Q120,110 134,92\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M148,128 Q158,108 144,88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"198,32 224,78 172,78\" fill=\"#fef08a\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"198\" y=\"71\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">!</text><g class=\"bi-svg\"><text class=\"vi\" x=\"62\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#334155\">Cửa kín</text><text class=\"en\" x=\"62\" y=\"135\" text-anchor=\"middle\" font-size=\"16\" fill=\"#334155\">Closed</text></g><rect x=\"254\" y=\"18\" width=\"130\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Mũi</text><text class=\"en\" x=\"319\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Nose</text></g><rect x=\"254\" y=\"83\" width=\"130\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"109\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Phổi</text><text class=\"en\" x=\"319\" y=\"129\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Lungs</text></g><rect x=\"254\" y=\"148\" width=\"130\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Máu</text><text class=\"en\" x=\"319\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Blood</text></g></svg>",
+   "alt": {
+    "vi": "Phòng đóng kín có chậu than cháy toả khói kèm cảnh báo và ba thẻ cơ quan mũi, phổi, máu.",
+    "en": "Closed room with burning charcoal brazier, warning sign, and nose, lungs, blood organ chips."
+   }
   }
  },
  "cards": {
@@ -654,6 +668,40 @@
    "alt": {
     "vi": "Sơ đồ 3 bước trao đổi chất ở động vật: lấy vào, vận chuyển và thải ra.",
     "en": "Three-step animal exchange diagram: intake, transport by blood, and excretion."
+   }
+  }
+ },
+ "open": {
+  "id": "a-own",
+  "type": "open",
+  "kind": "connect",
+  "prompt": {
+   "vi": "Sau khi chạy 100 m, nhịp thở và nhịp tim của con đều tăng nhanh. Hai hệ cơ quan hô hấp và tuần hoàn phối hợp với nhau thế nào để tế bào cơ có đủ oxygen?",
+   "en": "After sprinting 100 m, both your breathing and heartbeat speed up. How do the respiratory and circulatory systems work together to supply muscle cells with oxygen?"
+  },
+  "points": [
+   {
+    "vi": "Phổi thở nhanh và sâu hơn để lấy thêm nhiều khí oxygen từ không khí vào máu.",
+    "en": "The lungs breathe faster and deeper to bring more oxygen into the blood."
+   },
+   {
+    "vi": "Tim đập nhanh hơn để bơm máu giàu oxygen đến tế bào cơ kịp thời và chở CO₂ về phổi.",
+    "en": "The heart beats faster to pump oxygen-rich blood to muscles and carry CO₂ back to lungs."
+   }
+  ],
+  "model": {
+   "vi": "Khi chạy, tế bào cơ cần nhiều oxygen để tạo năng lượng. Phổi thở nhanh hơn giúp nạp thêm oxygen vào máu, còn tim đập nhanh hơn để đẩy máu chở oxygen tới cơ và đưa khí carbon dioxide thải ra ngoài qua phổi.",
+   "en": "While running, muscle cells need extra oxygen for energy. Faster breathing brings more oxygen into the blood, and a faster heartbeat pumps oxygen to muscles while carrying carbon dioxide back to the lungs."
+  },
+  "explain": {
+   "vi": "Hô hấp lấy oxygen vào máu, còn tuần hoàn vận chuyển oxygen đến từng tế bào cơ thể.",
+   "en": "Respiration brings oxygen into the blood, and circulation delivers it to every body cell."
+  },
+  "figure": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"44\" cy=\"42\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"44\" y=\"50\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><circle cx=\"122\" cy=\"52\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"122\" y1=\"70\" x2=\"112\" y2=\"128\" stroke=\"#2563eb\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"118\" y1=\"84\" x2=\"152\" y2=\"100\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"118\" y1=\"84\" x2=\"86\" y2=\"106\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"128\" x2=\"144\" y2=\"166\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"128\" x2=\"78\" y2=\"170\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"24\" y1=\"184\" x2=\"188\" y2=\"184\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"216\" y1=\"45\" x2=\"142\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><line x1=\"216\" y1=\"110\" x2=\"132\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><line x1=\"216\" y1=\"175\" x2=\"138\" y2=\"154\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><rect x=\"218\" y=\"18\" width=\"166\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Phổi</text><text class=\"en\" x=\"301\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Lungs</text></g><rect x=\"218\" y=\"83\" width=\"166\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"109\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Tim</text><text class=\"en\" x=\"301\" y=\"129\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Heart</text></g><rect x=\"218\" y=\"148\" width=\"166\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#065f46\">Cơ bắp</text><text class=\"en\" x=\"301\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" fill=\"#065f46\">Muscles</text></g></svg>",
+   "alt": {
+    "vi": "Bạn nhỏ đang chạy bộ với nét chỉ vào ba cơ quan phổi, tim, cơ bắp kèm dấu hỏi.",
+    "en": "Running child with pointers to lungs, heart, and muscles organ chips plus a question mark."
    }
   }
  }

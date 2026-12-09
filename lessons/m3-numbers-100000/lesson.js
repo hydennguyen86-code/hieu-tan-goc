@@ -587,6 +587,13 @@
     "en": "Three cards 80 000, 400, 9 combining into 5-digit number"
    }
   },
+  "p-compare": {
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"24\" width=\"160\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"102\" y=\"62\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">59 870</text><rect x=\"218\" y=\"24\" width=\"160\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"298\" y=\"62\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">59 807</text><rect x=\"18\" y=\"106\" width=\"308\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"172\" y=\"144\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7 &lt; 8 nên 59 870 &lt; 59 807?</text><text class=\"en\" x=\"172\" y=\"176\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">7 &lt; 8 so 59 870 &lt; 59 807?</text></g><circle cx=\"360\" cy=\"151\" r=\"22\" fill=\"#ea580c\"/><text x=\"360\" y=\"160\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "alt": {
+    "vi": "So sánh 59 870 và 59 807 với câu nói sai của Minh",
+    "en": "Comparing 59 870 and 59 807 with Minh wrong claim"
+   }
+  },
   "p-whatif": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"40\" y1=\"128\" x2=\"360\" y2=\"128\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"114\" x2=\"54\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"116\" x2=\"200\" y2=\"140\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"346\" y1=\"114\" x2=\"346\" y2=\"142\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"54\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">46 000</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">46 500</text><text x=\"346\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">47 000</text><circle cx=\"171\" cy=\"128\" r=\"9\" fill=\"#dc2626\"/><text x=\"171\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">46 400</text><circle cx=\"258\" cy=\"128\" r=\"8\" fill=\"#16a34a\"/><text x=\"282\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">46 700 → 47 000</text></svg>",
    "alt": {
