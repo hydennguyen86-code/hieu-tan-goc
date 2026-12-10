@@ -68,7 +68,7 @@ function table(science = false) {
     if (req) {
       out.push('### Yêu cầu cần đạt (Chương trình 2018)');
       out.push('');
-      const YSRC = { toan3: ['lớp 3', 'js/skill-map.js'], toan7: ['lớp 7', 'js/yccd-toan7.js'], sinhhoc7: ['KHTN 7, chủ đề Vật sống', 'js/skill-map-sinh7.js'] }[course] || [course, 'KL.skillMap.yccd'];
+      const YSRC = { toan3: ['lớp 3', 'js/skill-map.js'], toan7: ['lớp 7', 'js/yccd-toan7.js'], sinhhoc7: ['KHTN 7, chủ đề Vật sống', 'js/skill-map-sinh7.js'], vatly7: ['KHTN 7, phần Vật lý (K6-LUC-1 là ô Lực của bảng lớp 6, dùng cho bài ôn)', 'js/skill-map.js'], hoahoc7: ['KHTN 7, phần Hoá học', 'js/skill-map.js'] }[course] || [course, 'KL.skillMap.yccd'];
       out.push('Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt ' + YSRC[0] + ' (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `' + YSRC[1] + '`.' + (req.every((y) => y.checked) ? '' : ' Mã chưa đối chiếu nguyên văn: ' + req.filter((y) => !y.checked).map((y) => y.id).join(', ') + '.'));
       out.push('');
       out.push('| Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |');

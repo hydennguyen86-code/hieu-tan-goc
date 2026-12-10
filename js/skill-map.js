@@ -441,21 +441,114 @@
     S('m8-sl-apply', 'm8-slope', 'ý nghĩa thực tế của hệ số góc và tung độ gốc b', 'real-world meaning of slope and y-intercept', 'taxi ramp bus-down shift-b')
   ];
 
-  // Summaries of the Grade 7 Natural Science outcomes (GDPT 2018), not verbatim excerpts.
+  /* Yêu cầu cần đạt (Chương trình GDPT 2018, môn Khoa học tự nhiên, lớp 7, phần Vật lý và Hoá học).
+   * NGUYÊN VĂN Chương trình giáo dục phổ thông môn Khoa học tự nhiên (ban hành kèm Thông tư 32/2018/TT-BGDĐT), bảng
+   * "Nội dung | Yêu cầu cần đạt" của lớp 7; đối chiếu ngày 10/12/2026 với bản PDF của Bộ đăng lại tại
+   * cm.pek.edu.vn/uploads/page/11_-ct_khoa-hoc-tu-nhien.pdf và bản HTML tại accgroup.vn/thong-tu-32-2018-mon-khtn
+   * (hai bản khớp từng chữ; bản HTML dùng gạch nối "-" ở chỗ bản PDF dùng "–", app giữ dấu của bản PDF). Một mã cho mỗi
+   * ô "Nội dung" có yêu cầu, theo thứ tự của văn bản; mã do app đặt. Ô Tốc độ, Âm thanh, Ánh sáng, Từ mỗi ô gộp nhiều
+   * gạch nội dung; content nối các gạch bằng "; ". Chủ đề Phân tử có ba ô con (phân tử, liên kết, hoá trị). Mỗi gạch đầu
+   * dòng (– hoặc +) của cột yêu cầu là một câu trong vi, giữ nguyên chữ, dấu và lỗi của bản gốc (như "Nêu được được" trong
+   * K7-LIENKET-1). K6-LUC-1 là ô "Lực" của bảng lớp 6 cùng văn bản, chỉ để gắn bài ôn ma sát p7-force-friction.
+   * tools/skill-coverage.js báo mã nào chưa có kỹ năng. */
   var yccdKhtn7 = {
     vatly7: [
-      { id: 'K7-TOCDO-1', strand: 'Tốc độ', content: 'Đo và tính tốc độ', vi: ['Dùng quãng đường và thời gian tương ứng để xác định tốc độ.'], checked: false },
-      { id: 'K7-TOCDO-2', strand: 'Tốc độ', content: 'Đồ thị quãng đường – thời gian', vi: ['Đọc đồ thị để tìm quãng đường, thời gian hoặc tốc độ.'], checked: false },
-      { id: 'K7-TOCDO-3', strand: 'Tốc độ', content: 'An toàn giao thông', vi: ['Dùng tranh hoặc học liệu số để giải thích ảnh hưởng của tốc độ đến an toàn giao thông.'], checked: false }
+    Y('K7-MODAU-1', 'Mở đầu', 'Mở đầu', [
+      'Trình bày và vận dụng được một số phương pháp và kĩ năng trong học tập môn Khoa học tự nhiên:',
+      'Phương pháp tìm hiểu tự nhiên;',
+      'Thực hiện được các kĩ năng tiến trình: quan sát, phân loại, liên kết, đo, dự báo;',
+      'Sử dụng được một số dụng cụ đo (trong nội dung môn Khoa học tự nhiên 7);',
+      'Làm được báo cáo, thuyết trình.']),
+    Y('K7-TOCDO-1', 'Tốc độ', 'Tốc độ chuyển động; Đo tốc độ; Đồ thị quãng đường – thời gian', [
+      'Nêu được ý nghĩa vật lí của tốc độ, xác định được tốc độ qua quãng đường vật đi được trong khoảng thời gian tương ứng, tốc độ = quãng đường vật đi/thời gian đi quãng đường đó.',
+      'Liệt kê được một số đơn vị đo tốc độ thường dùng.',
+      'Mô tả được sơ lược cách đo tốc độ bằng đồng hồ bấm giây và cổng quang điện trong dụng cụ thực hành ở nhà trường; thiết bị “bắn tốc độ” trong kiểm tra tốc độ các phương tiện giao thông.',
+      'Vẽ được đồ thị quãng đường – thời gian cho chuyển động thẳng.',
+      'Từ đồ thị quãng đường – thời gian cho trước, tìm được quãng đường vật đi (hoặc tốc độ, hay thời gian chuyển động của vật).',
+      'Dựa vào tranh ảnh (hoặc học liệu điện tử) thảo luận để nêu được ảnh hưởng của tốc độ trong an toàn giao thông.']),
+    Y('K7-AMTHANH-1', 'Âm thanh', 'Mô tả sóng âm; Độ to và độ cao của âm; Phản xạ âm', [
+      'Thực hiện thí nghiệm tạo sóng âm (như gảy đàn, gõ vào thanh kim loại,...) để chứng tỏ được sóng âm có thể truyền được trong chất rắn, lỏng, khí.',
+      'Giải thích được sự truyền sóng âm trong không khí.',
+      'Từ hình ảnh hoặc đồ thị xác định được biên độ và tần số sóng âm.',
+      'Nêu được đơn vị của tần số là hertz (kí hiệu là Hz).',
+      'Nêu được sự liên quan của độ to của âm với biên độ âm.',
+      'Sử dụng nhạc cụ (hoặc học liệu điện tử, dao động kí) chứng tỏ được độ cao của âm có liên hệ với tần số âm.',
+      'Lấy được ví dụ về vật phản xạ âm tốt, vật phản xạ âm kém.',
+      'Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm; đề xuất được phương án đơn giản để hạn chế tiếng ồn ảnh hưởng đến sức khoẻ.']),
+    Y('K7-ANHSANG-1', 'Ánh sáng', 'Ánh sáng, tia sáng; Sự phản xạ ánh sáng; Ảnh của vật tạo bởi gương phẳng', [
+      'Thực hiện thí nghiệm thu được năng lượng ánh sáng; từ đó, nêu được ánh sáng là một dạng của năng lượng.',
+      'Thực hiện thí nghiệm tạo ra được mô hình tia sáng bằng một chùm sáng hẹp song song.',
+      'Vẽ được hình biểu diễn vùng tối do nguồn sáng rộng và vùng tối do nguồn sáng hẹp.',
+      'Phân biệt được phản xạ và phản xạ khuếch tán.',
+      'Vẽ được hình biểu diễn và nêu được các khái niệm: tia sáng tới, tia sáng phản xạ, pháp tuyến, góc tới, góc phản xạ, mặt phẳng tới, ảnh.',
+      'Thực hiện được thí nghiệm rút ra định luật và phát biểu được nội dung của định luật phản xạ ánh sáng.',
+      'Nêu được tính chất ảnh của vật qua gương phẳng và dựng được ảnh của một vật tạo bởi gương phẳng.',
+      'Vận dụng được định luật phản xạ ánh sáng trong một số trường hợp đơn giản.']),
+    Y('K7-TU-1', 'Từ', 'Nam châm; Từ trường (Trường từ); Từ trường Trái Đất; Nam châm điện', [
+      'Tiến hành thí nghiệm để nêu được:',
+      'Tác dụng của nam châm đến các vật liệu khác nhau;',
+      'Sự định hướng của thanh nam châm (kim nam châm).',
+      'Xác định được cực Bắc và cực Nam của một thanh nam châm.',
+      'Nêu được vùng không gian bao quanh một nam châm (hoặc dây dẫn mang dòng điện), mà vật liệu có tính chất từ đặt trong nó chịu tác dụng lực từ, được gọi là từ trường.',
+      'Nêu được khái niệm từ phổ và tạo được từ phổ bằng mạt sắt và nam châm.',
+      'Nêu được khái niệm đường sức từ và vẽ được đường sức từ quanh một thanh nam châm.',
+      'Dựa vào ảnh (hoặc hình vẽ, đoạn phim khoa học) khẳng định được Trái Đất có từ trường.',
+      'Nêu được cực Bắc địa từ và cực Bắc địa lí không trùng nhau.',
+      'Chế tạo được nam châm điện đơn giản và làm thay đổi được từ trường của nó bằng thay đổi dòng điện.',
+      'Sử dụng la bàn để tìm được hướng địa lí.']),
+    Y('K6-LUC-1', 'Lực (lớp 6)', 'Lực và tác dụng của lực; Lực tiếp xúc và lực không tiếp xúc; Ma sát; Khối lượng và trọng lượng; Biến dạng của lò xo', [
+      'Lấy được ví dụ để chứng tỏ lực là sự đẩy hoặc sự kéo.',
+      'Biểu diễn được một lực bằng một mũi tên có điểm đặt tại vật chịu tác dụng lực, có độ lớn và theo hướng của sự kéo hoặc đẩy.',
+      'Lấy được ví dụ về tác dụng của lực làm: thay đổi tốc độ, thay đổi hướng chuyển động, biến dạng vật.',
+      'Đo được lực bằng lực kế lò xo, đơn vị là niu tơn (Newton, kí hiệu N) (không yêu cầu giải thích nguyên lí đo).',
+      'Nêu được: Lực tiếp xúc xuất hiện khi vật (hoặc đối tượng) gây ra lực có sự tiếp xúc với vật (hoặc đối tượng) chịu tác dụng của lực; lấy được ví dụ về lực tiếp xúc.',
+      'Nêu được: Lực không tiếp xúc xuất hiện khi vật (hoặc đối tượng) gây ra lực không có sự tiếp xúc với vật (hoặc đối tượng) chịu tác dụng của lực; lấy được ví dụ về lực không tiếp xúc.',
+      'Nêu được: Lực ma sát là lực tiếp xúc xuất hiện ở bề mặt tiếp xúc giữa hai vật; khái niệm về lực ma sát trượt; khái niệm về lực ma sát nghỉ.',
+      'Sử dụng tranh, ảnh (hình vẽ, học liệu điện tử) để nêu được: Sự tương tác giữa bề mặt của hai vật tạo ra lực ma sát giữa chúng.',
+      'Nêu được tác dụng cản trở và tác dụng thúc đẩy chuyển động của lực ma sát.',
+      'Lấy được ví dụ về một số ảnh hưởng của lực ma sát trong an toàn giao thông đường bộ.',
+      'Thực hiện được thí nghiệm chứng tỏ vật chịu tác dụng của lực cản khi chuyển động trong nước (hoặc không khí).',
+      'Nêu được các khái niệm: khối lượng (số đo lượng chất của một vật), lực hấp dẫn (lực hút giữa các vật có khối lượng), trọng lượng của vật (độ lớn lực hút của Trái Đất tác dụng lên vật).',
+      'Thực hiện thí nghiệm chứng minh được độ giãn của lò xo treo thẳng đứng tỉ lệ với khối lượng của vật treo.'])
     ],
     hoahoc7: [
-      { id: 'K7-HOATRI-1', strand: 'Phân tử', content: 'Hoá trị và công thức', vi: ['Dùng công thức để giải thích mối liên hệ giữa chỉ số và hoá trị.'], checked: false },
-      { id: 'K7-HOATRI-2', strand: 'Phân tử', content: 'Viết công thức', vi: ['Lập công thức của các chất và hợp chất đơn giản, thông dụng.'], checked: false }
+    Y('K7-NGUYENTU-1', 'Nguyên tử. Nguyên tố hoá học', 'Nguyên tử. Nguyên tố hoá học', [
+      'Trình bày được mô hình nguyên tử của Rutherford – Bohr (mô hình sắp xếp electron trong các lớp vỏ nguyên tử).',
+      'Nêu được khối lượng của một nguyên tử theo đơn vị quốc tế amu (đơn vị khối lượng nguyên tử).',
+      'Phát biểu được khái niệm về nguyên tố hoá học và kí hiệu nguyên tố hoá học.',
+      'Viết được công thức hoá học và đọc được tên của 20 nguyên tố đầu tiên.']),
+    Y('K7-BTH-1', 'Sơ lược về bảng tuần hoàn các nguyên tố hoá học', 'Sơ lược về bảng tuần hoàn các nguyên tố hoá học', [
+      'Nêu được các nguyên tắc xây dựng bảng tuần hoàn các nguyên tố hoá học.',
+      'Mô tả được cấu tạo bảng tuần hoàn gồm: ô, nhóm, chu kì.',
+      'Sử dụng được bảng tuần hoàn để chỉ ra các nhóm nguyên tố/nguyên tố kim loại, các nhóm nguyên tố/nguyên tố phi kim, nhóm nguyên tố khí hiếm trong bảng tuần hoàn.']),
+    Y('K7-PHANTU-1', 'Phân tử', 'Phân tử; đơn chất; hợp chất', [
+      'Nêu được khái niệm phân tử, đơn chất, hợp chất. Đưa ra được một số ví dụ về đơn chất và hợp chất.',
+      'Tính được khối lượng phân tử theo đơn vị amu.']),
+    Y('K7-LIENKET-1', 'Phân tử', 'Giới thiệu về liên kết hoá học (ion, cộng hoá trị)', [
+      'Nêu được mô hình sắp xếp electron trong vỏ nguyên tử của một số nguyên tố khí hiếm; sự hình thành liên kết cộng hoá trị theo nguyên tắc dùng chung electron để tạo ra lớp vỏ electron của nguyên tố khí hiếm (Áp dụng được cho các phân tử đơn giản như H2, Cl2, NH3, H2O, CO2, N2,….).',
+      'Nêu được được sự hình thành liên kết ion theo nguyên tắc cho và nhận electron để tạo ra ion có lớp vỏ electron của nguyên tố khí hiếm (Áp dụng cho phân tử đơn giản như NaCl, MgO,…).',
+      'Chỉ ra được sự khác nhau về một số tính chất của chất ion và chất cộng hoá trị.']),
+    Y('K7-HOATRI-1', 'Phân tử', 'Hoá trị; công thức hoá học', [
+      'Trình bày được khái niệm về hoá trị (cho chất cộng hoá trị). Cách viết công thức hoá học.',
+      'Viết được công thức hoá học của một số chất và hợp chất đơn giản thông dụng.',
+      'Nêu được mối liên hệ giữa hoá trị của nguyên tố với công thức hoá học.',
+      'Tính được phần trăm (%) nguyên tố trong hợp chất khi biết công thức hoá học của hợp chất.',
+      'Xác định được công thức hoá học của hợp chất dựa vào phần trăm (%) nguyên tố và khối lượng phân tử.'])
     ]
   };
+  /* Mỗi kỹ năng một mã. c7-element-table (đọc ô nguyên tố, nhóm, khối lượng trong bảng) gắn K7-BTH-1. */
   var yccdOfKhtn7 = {
-    'p7-speed-calc': 'K7-TOCDO-1', 'p7-speed-graph': 'K7-TOCDO-2', 'p7-road-safety': 'K7-TOCDO-3',
-    'c7-valence-from-formula': 'K7-HOATRI-1', 'c7-formula-write-ratio': 'K7-HOATRI-2', 'c7-formula-check-error': 'K7-HOATRI-2'
+    'p7-method-plan': 'K7-MODAU-1', 'p7-method-data': 'K7-MODAU-1', 'p7-force-friction': 'K6-LUC-1',
+    'p7-speed-calc': 'K7-TOCDO-1', 'p7-speed-graph': 'K7-TOCDO-1', 'p7-road-safety': 'K7-TOCDO-1',
+    'p7-sound-travel': 'K7-AMTHANH-1', 'p7-sound-pitch': 'K7-AMTHANH-1', 'p7-echo': 'K7-AMTHANH-1', 'p7-noise': 'K7-AMTHANH-1',
+    'p7-light-beam': 'K7-ANHSANG-1', 'p7-shadow': 'K7-ANHSANG-1', 'p7-reflect-law': 'K7-ANHSANG-1', 'p7-mirror': 'K7-ANHSANG-1',
+    'p7-magnet-poles': 'K7-TU-1', 'p7-magnet-field': 'K7-TU-1', 'p7-em-design': 'K7-TU-1', 'p7-em-poles': 'K7-TU-1',
+    'c7-atom-parts': 'K7-NGUYENTU-1', 'c7-atom-mass': 'K7-NGUYENTU-1', 'c7-element-id': 'K7-NGUYENTU-1',
+    'c7-element-table': 'K7-BTH-1', 'c7-table-layout': 'K7-BTH-1',
+    'c7-substance': 'K7-PHANTU-1',
+    'c7-bond-model': 'K7-LIENKET-1', 'c7-substance-properties': 'K7-LIENKET-1', 'c7-bond-ion': 'K7-LIENKET-1', 'c7-bond-share': 'K7-LIENKET-1',
+    'c7-valence-read': 'K7-HOATRI-1', 'c7-formula-build': 'K7-HOATRI-1', 'c7-mass-percent': 'K7-HOATRI-1',
+    'c7-valence-from-formula': 'K7-HOATRI-1', 'c7-formula-write-ratio': 'K7-HOATRI-1', 'c7-formula-check-error': 'K7-HOATRI-1'
   };
   ly.concat(hoa).forEach(function (skill) {
     if (yccdOfKhtn7[skill.id]) skill.yccd = yccdOfKhtn7[skill.id];
