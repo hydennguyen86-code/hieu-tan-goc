@@ -58,7 +58,7 @@
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
   KL.registerLesson({
-    id: 'p8-lever', version: 6, minutes: 33,
+    id: 'p8-lever', version: 7, minutes: 33,
     summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),
@@ -183,3 +183,16 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p8-lever", [
+ {
+  "q": "a-door",
+  "img": "ajar-wooden-door",
+  "h": 225,
+  "alt": {
+   "vi": "Một cánh cửa gỗ màu nâu hé mở trên bản lề kim loại với tay nắm tròn bằng đồng ở mép ngoài trong hành lang trường học sáng.",
+   "en": "A brown wooden classroom door standing slightly ajar on metal hinges with a brass handle near the outer edge in a bright hallway."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

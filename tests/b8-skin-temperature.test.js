@@ -31,7 +31,7 @@ const NEW_MCQ = () => [model, humid, fan];
 
 test('lesson validates, version bumped, why step stays within 14 blocks', () => {
   same([...KL.validate.lesson(lesson)], []);
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   assert.equal(blocks.length, 10);
   assert.ok(blocks.length <= 14);
 });

@@ -191,7 +191,7 @@
 
   KL.registerLesson({
     id: 'p6-moon',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: bi('Mặt Trăng không tự phát sáng, vậy vì sao có đêm Trăng tròn, có đêm chỉ thấy một nửa, có đêm chẳng thấy đâu?',
       'The Moon makes no light of its own, so why is it full on some nights, half on others, and missing on others?'),
@@ -468,3 +468,34 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p6-moon", [
+ {
+  "q": "c-full-where",
+  "img": "bright-full-moon",
+  "h": 225,
+  "alt": {
+   "vi": "Một vầng Trăng tròn sáng tỏ trên bầu trời đêm xanh thẫm phía trên bóng những tán cây nhiệt đới.",
+   "en": "A bright full moon shining high in a dark blue night sky above dark silhouettes of tropical trees."
+  }
+ },
+ {
+  "q": "a-mid-autumn",
+  "img": "mid-autumn-lanterns",
+  "h": 225,
+  "alt": {
+   "vi": "Một sân nhà Việt Nam rực rỡ lúc chập tối dịp Tết Trung thu, treo những chiếc đèn ông sao truyền thống màu đỏ vàng bên tán cây xanh.",
+   "en": "A festive Vietnamese courtyard at dusk during Mid-Autumn Festival decorated with colorful red and yellow traditional star lanterns near leafy trees."
+  }
+ },
+ {
+  "q": "a-dawn-crescent",
+  "img": "dawn-crescent-moon",
+  "h": 225,
+  "alt": {
+   "vi": "Một vầng Trăng khuyết mảnh màu bạc sáng ở mép bên trái trên bầu trời rạng đông xanh nhạt phía trên dãy đồi xa.",
+   "en": "A thin silvery crescent moon glowing along its left side in a pale blue early dawn sky above distant hills."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

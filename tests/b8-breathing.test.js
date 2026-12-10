@@ -78,7 +78,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.equal(lesson.id, 'b8-breathing');
   same(chains.map((c) => c.items.length), [5, 4, 6, 4]);
   same(checks.map((c) => c.id), ['c-nose', 'c-diaphragm', 'c-revise-model', 'c-tissue']);
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(blocks.map((b) => b.type), ['text', 'chain', 'check', 'chain', 'callout', 'callout', 'check', 'chain', 'callout', 'callout', 'check', 'check', 'chain', 'callout']);
   assert.equal(practice.length, 8);
@@ -418,7 +418,7 @@ test('air drawing: bar lengths follow AIR_MIX, droplets 2 vs 5, focus fades the 
 
 /* ================= 3. figures of the lesson ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 34, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 37, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);

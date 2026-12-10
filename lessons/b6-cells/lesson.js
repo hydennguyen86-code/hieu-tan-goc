@@ -239,7 +239,7 @@
 
   KL.registerLesson({
     id: 'b6-cells',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Con voi to hơn con chuột hàng nghìn lần. Vậy tế bào của voi có to hơn tế bào của chuột không?',
       'An elephant is thousands of times bigger than a mouse. So are an elephant\'s cells bigger than a mouse\'s?'),
@@ -565,3 +565,34 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b6-cells", [
+ {
+  "q": "c-eye",
+  "img": "fish-eggs-and-hand",
+  "h": 225,
+  "alt": {
+   "vi": "Vài quả trứng cá nhỏ màu cam đặt trên chiếc thìa sứ trắng ngay cạnh mu bàn tay sạch trên mặt bàn gỗ sáng.",
+   "en": "Tiny orange fish eggs on a white ceramic spoon next to the back of a clean human hand on a wooden table."
+  }
+ },
+ {
+  "q": "p-no-wall",
+  "img": "crisp-leafy-vegetables",
+  "h": 225,
+  "alt": {
+   "vi": "Một bó rau cải xanh tươi có thân thẳng đứng cắm trong lọ thuỷ tinh chứa nước trên mặt bàn bếp gỗ.",
+   "en": "A fresh bunch of crisp upright green leafy vegetables standing in a clear glass jar of water on a wooden kitchen counter."
+  }
+ },
+ {
+  "q": "a-handwash",
+  "img": "student-washing-hands",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam đang xoa xà phòng tạo bọt trắng rửa hai bàn tay dưới vòi nước sạch ở bồn rửa của trường.",
+   "en": "A Vietnamese middle school student washing both hands with white soap foam under running water at a school sink."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

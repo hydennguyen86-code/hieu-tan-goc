@@ -244,7 +244,7 @@
 
   KL.registerLesson({
     id: 'b6-cell-division',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Lúc mới sinh con dài khoảng 50 cm, giờ con cao gần gấp ba. Tế bào trong người con có to gấp ba không, hay có chuyện gì khác?',
       'You were about 50 cm long at birth and now you are almost three times as tall. Did your cells get three times bigger, or did something else happen?'),
@@ -581,3 +581,34 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b6-cell-division", [
+ {
+  "q": "c-adult",
+  "img": "adult-father-park",
+  "h": 225,
+  "alt": {
+   "vi": "Một người bố Việt Nam khoảng 40 tuổi mặc áo phông mỉm cười đứng trên lối đi rợp bóng cây trong công viên.",
+   "en": "A smiling forty-year-old Vietnamese father in a casual shirt standing on a sunny tree-lined park path."
+  }
+ },
+ {
+  "q": "a-breakfast",
+  "img": "morning-jogging-student",
+  "h": 225,
+  "alt": {
+   "vi": "Một nữ sinh THCS Việt Nam mặc đồ thể thao đang chạy bộ dọc lối đi trong công viên vào buổi sáng nắng nhẹ.",
+   "en": "A Vietnamese middle school girl in sportswear jogging along a sunny park path in the early morning."
+  }
+ },
+ {
+  "q": "a-soup",
+  "img": "soup-bowl-outdoors",
+  "h": 225,
+  "alt": {
+   "vi": "Một bát sứ trắng đựng canh rau để mở nắp trên chiếc bàn gỗ ngoài trời dưới ánh nắng ấm.",
+   "en": "A white ceramic bowl of Vietnamese vegetable soup sitting uncovered on an outdoor wooden table in warm sunlight."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

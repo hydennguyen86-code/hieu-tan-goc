@@ -282,7 +282,7 @@
 
   KL.registerLesson({
     id: 'p8-pressure',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Cùng một viên gạch, sao đặt kiểu này lún sâu, kiểu kia lún nông? Vì sao dao sắc dễ cắt, còn ván trượt lại giúp đi trên tuyết không bị lún?',
       'The same brick sinks deep one way and only a little another way. Why? Why does a sharp knife cut easily, and why do skis keep you on top of snow?'),
@@ -659,3 +659,52 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p8-pressure", [
+ {
+  "q": "c-convert",
+  "img": "stack-of-textbooks",
+  "h": 225,
+  "alt": {
+   "vi": "Một chồng năm quyển sách giáo khoa bìa cứng xếp ngay ngắn đặt phẳng trên mặt bàn học bằng gỗ sạch sẽ.",
+   "en": "A neat vertical stack of five thick hardcover textbooks resting neatly on a clean wooden study desk."
+  }
+ },
+ {
+  "q": "p-box",
+  "img": "cardboard-box-floor",
+  "h": 225,
+  "alt": {
+   "vi": "Một thùng hàng bìa các-tông hình hộp chữ nhật màu nâu đóng kín đặt phẳng trên nền gạch xám sạch.",
+   "en": "A sturdy closed brown rectangular cardboard shipping box resting squarely on a clean gray tiled floor."
+  }
+ },
+ {
+  "q": "p-foot",
+  "img": "student-standing-sand",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam đứng chân trần bằng cả hai bàn chân trên bãi cát biển mịn màu vàng nhạt dưới nắng.",
+   "en": "A Vietnamese middle school student standing barefoot on both feet on smooth golden beach sand in daylight."
+  }
+ },
+ {
+  "q": "a-ski",
+  "img": "skier-on-snow",
+  "h": 225,
+  "alt": {
+   "vi": "Một người mặc áo ấm mùa đông đi đôi ván trượt dài màu xanh đứng vững trên lớp tuyết trắng dày giữa sườn núi đầy nắng.",
+   "en": "A person in a winter jacket wearing long sleek blue skis standing steadily on top of deep white snow on a sunny slope."
+  }
+ },
+ {
+  "q": "a-pin",
+  "img": "brass-thumbtack-board",
+  "h": 400,
+  "alt": {
+   "vi": "Một chiếc đinh ghim bằng đồng sáng có mũ tròn bản to và đầu mũi nhọn đặt trên bàn gỗ cạnh bảng bần.",
+   "en": "A single shiny brass thumbtack with a wide smooth round head and a sharp pointed tip on a wooden desk beside a cork board."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load } = require('./helpers');
+const { load, isPhoto } = require('./helpers');
 
 const { KL } = load({ lessons: ['b8-digestion'] });
 const M = KL.widgets['b8-digestion/food-journey'].model;
@@ -97,7 +97,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(chainBlocks.map((c) => c.items.length), [5, 5, 3, 3]);
   assert.equal(checks.length, 4);
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.equal(blocks.filter((b) => b.type === 'callout' && b.kind === 'myth').length, 3);
   assert.ok(lesson.terms.length > 0);
 });
@@ -317,7 +317,7 @@ test('balanced: every tray of up to 5 dishes matches an independent oracle', () 
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages', () => {
-  assert.equal(figures.length, 29, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 33, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -326,7 +326,7 @@ test('every figure: viewBox, no NaN, balanced text and groups, alt in both langu
     assert.equal((s.match(/<g[ >]/g) || []).length, (s.match(/<\/g>/g) || []).length, where + ' <g> balanced');
     assert.ok(fig.alt && fig.alt.vi.length > 0 && fig.alt.en.length > 0, where + ' alt');
     assert.ok(!VN.test(fig.alt.en), where + ' alt.en has Vietnamese letters');
-    if (!/hook|apply|review/.test(where)) bi(fig.text || fig.caption, where + ' text');
+    if (!/hook|apply|review/.test(where) && !isPhoto(s)) bi(fig.text || fig.caption, where + ' text');   // a question photo has no caption
   });
 });
 

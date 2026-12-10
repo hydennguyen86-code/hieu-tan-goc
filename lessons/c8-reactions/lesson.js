@@ -228,7 +228,7 @@
 
   KL.registerLesson({
     id: 'c8-reactions',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Đường khuấy vào nước thì biến mất, đường đun trên chảo thì hoá nâu. Lần nào đường thật sự biến thành chất khác?', en: 'Sugar stirred into water vanishes; sugar heated in a pan turns brown. Which time does it really become something else?' },
 
@@ -548,3 +548,61 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c8-reactions", [
+ {
+  "q": "c-dry",
+  "img": "clothes-drying-sun",
+  "h": 225,
+  "alt": {
+   "vi": "Ba chiếc áo sơ mi vải bông mới giặt còn ướt được phơi trên móc dọc dây phơi ngoài sân nhà đầy nắng ở Việt Nam.",
+   "en": "Three freshly washed damp cotton shirts hanging on an outdoor clothesline in a bright sunny Vietnamese courtyard."
+  }
+ },
+ {
+  "q": "c-baking",
+  "img": "baked-sponge-cake",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc bánh bông lan mới nướng nở vàng đặt trong khuôn kim loại tròn cạnh bát sứ nhỏ đựng bột muối nở trên bàn bếp.",
+   "en": "A fluffy golden freshly baked sponge cake in a round metal pan beside a small ceramic bowl of white baking powder on a kitchen counter."
+  }
+ },
+ {
+  "q": "p-bubbles",
+  "img": "bubbling-beaker-and-pot",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh chứa chất lỏng đang sủi bọt trắng đặt cạnh một chiếc nồi nhỏ đựng nước trong đang sôi lăn tăn trên bàn thí nghiệm.",
+   "en": "A clear glass beaker of liquid fizzing with tiny white bubbles beside a small pot of simmering clear water on a lab bench."
+  }
+ },
+ {
+  "q": "a-rust",
+  "img": "painted-iron-gate",
+  "h": 225,
+  "alt": {
+   "vi": "Một cánh cổng sắt uốn vừa được sơn phủ lớp sơn xanh đậm đứng khép dọc bức tường sân nhà ở Việt Nam.",
+   "en": "A freshly painted dark green wrought-iron courtyard gate standing closed along a sunny wall at a Vietnamese family home."
+  }
+ },
+ {
+  "q": "a-kiln",
+  "img": "brick-lime-kiln",
+  "h": 225,
+  "alt": {
+   "vi": "Một lò nung vôi xây bằng gạch đỏ truyền thống ở vùng quê Việt Nam, gần chân lò có các đống đá vôi màu xám nhạt xếp gọn.",
+   "en": "A traditional red brick lime kiln outdoors in the Vietnamese countryside with piles of pale gray limestone rocks stacked nearby."
+  }
+ },
+ {
+  "q": "a-egg-lard",
+  "img": "boiled-egg-and-lard",
+  "h": 225,
+  "alt": {
+   "vi": "Một quả trứng gà luộc chín bóc vỏ bổ đôi đặt trên đĩa sứ trắng, bên cạnh là bát sứ nhỏ đựng mỡ lợn đã đông trắng trên bàn bếp.",
+   "en": "A peeled boiled chicken egg cut in half on a white plate beside a small bowl of solid white pork lard on a kitchen table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

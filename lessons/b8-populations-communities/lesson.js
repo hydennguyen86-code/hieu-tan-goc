@@ -50,7 +50,7 @@
 
   KL.registerLesson({
     id: 'b8-populations-communities',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Phân biệt quần thể (một loài) với quần xã (nhiều loài) qua tình huống; đọc mật độ cá thể, tháp tuổi, độ đa dạng và loài ưu thế.',
       'Distinguish populations (one species) from communities (many species) in real scenarios; read density, age pyramids, diversity and dominant species.'),
@@ -292,3 +292,52 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-populations-communities", [
+ {
+  "q": "b8-pc-p2",
+  "img": "cabbage-farm-rows",
+  "h": 225,
+  "alt": {
+   "vi": "Một mảnh ruộng rau ở Việt Nam trồng thẳng hàng những cây bắp cải xanh tròn tươi tốt trên nền đất tối màu dưới nắng.",
+   "en": "A sunlit Vietnamese farm field planted with neat rows of fresh round green cabbages in dark soil."
+  }
+ },
+ {
+  "q": "b8-pc-p6",
+  "img": "lush-rice-field",
+  "h": 225,
+  "alt": {
+   "vi": "Một cánh đồng lúa xanh rộng mênh mông ở Việt Nam với dày đặc những khóm lúa cao trải dài tới chân trời.",
+   "en": "A vast green Vietnamese rice paddy field filled densely with tall swaying rice stalks stretching to the horizon."
+  }
+ },
+ {
+  "q": "b8-pc-a1",
+  "img": "carp-fish-pond",
+  "h": 225,
+  "alt": {
+   "vi": "Một ao nuôi cá nước ngọt yên tĩnh ở Việt Nam có bốn con cá chép màu bạc bơi gần mặt nước gợn sóng.",
+   "en": "A quiet freshwater farm pond in Vietnam with four silver carp swimming near the rippled water surface."
+  }
+ },
+ {
+  "q": "b8-pc-a2",
+  "img": "cat-ba-langur",
+  "h": 225,
+  "alt": {
+   "vi": "Một con voọc Cát Bà đầu lông vàng thân đen đang ngồi yên trên cành cây xanh bên vách núi đá vôi ở Việt Nam.",
+   "en": "A single golden-headed Cat Ba langur with black fur perched on a leafy branch beside limestone cliffs in Vietnam."
+  }
+ },
+ {
+  "q": "b8-pc-a4",
+  "img": "ironwood-forest-trees",
+  "h": 225,
+  "alt": {
+   "vi": "Một khu rừng lim xanh yên bình ở Việt Nam với nhiều thân cây gỗ thẳng cao và cây non mọc dưới tán lá.",
+   "en": "A sunlit Vietnamese forest of tall straight green ironwood trees with sturdy trunks and young saplings on the forest floor."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

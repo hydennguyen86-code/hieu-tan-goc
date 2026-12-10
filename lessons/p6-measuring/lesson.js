@@ -322,7 +322,7 @@
 
   KL.registerLesson({
     id: 'p6-measuring',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Cùng một bát nước mà ngón tay này thấy ấm, ngón kia thấy lạnh! Muốn biết đúng dài, nặng, nóng bao nhiêu, ta phải đo và đọc đúng dụng cụ.',
       'The same bowl of water feels warm to one finger and cold to the other! To know how long, heavy or hot something is, we must measure and read the tool correctly.'),
@@ -703,3 +703,43 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p6-measuring", [
+ {
+  "q": "c-thermo",
+  "img": "thermometer-and-boiling-pot",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc nhiệt kế y tế thuỷ tinh thon nhỏ nằm trên bàn gỗ, bên cạnh là nồi inox đựng nước đang sôi bốc hơi.",
+   "en": "A slim clear glass clinical thermometer lying on a wooden table next to a steaming stainless steel pot of boiling water."
+  }
+ },
+ {
+  "q": "p-hand",
+  "img": "three-water-bowls",
+  "h": 225,
+  "alt": {
+   "vi": "Ba bát sứ trắng giống nhau đựng nước đặt thành một hàng trên bàn gỗ: bát trái có đá viên, bát giữa nước thường và bát phải bốc hơi ấm.",
+   "en": "Three identical white ceramic bowls of water in a row on a wooden table, with ice cubes in the left bowl and gentle steam rising from the right bowl."
+  }
+ },
+ {
+  "q": "a-door",
+  "img": "classroom-wooden-door",
+  "h": 225,
+  "alt": {
+   "vi": "Một cánh cửa gỗ màu nâu đóng kín của lớp học nằm trên bức tường hành lang sáng trong một trường THCS Việt Nam.",
+   "en": "A closed brown wooden classroom door set into a pale cream hallway wall inside a bright Vietnamese middle school."
+  }
+ },
+ {
+  "q": "a-tape",
+  "img": "mother-child-sunhat",
+  "h": 225,
+  "alt": {
+   "vi": "Một người mẹ Việt Nam mỉm cười cầm chiếc mũ rộng vành đan cói đưa lại gần con trong phòng khách sáng sủa.",
+   "en": "A smiling Vietnamese mother holding a round woven straw sun hat near her smiling child in a bright living room."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

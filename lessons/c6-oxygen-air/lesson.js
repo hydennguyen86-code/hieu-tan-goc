@@ -257,7 +257,7 @@
 
   KL.registerLesson({
     id: 'c6-oxygen-air',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Úp cốc lên ngọn nến, nến tắt mà cốc vẫn đầy khí. Vậy không khí gồm những gì, và oxygen quan trọng ra sao?', en: 'Cover a candle with a glass: it goes out, yet the glass is still full of gas. So what is air made of, and why does oxygen matter?' },
 
@@ -550,3 +550,43 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c6-oxygen-air", [
+ {
+  "q": "p-error",
+  "img": "extinguished-candle-jar",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây nến trắng ngắn đã tắt đặt thẳng đứng bên trong chiếc cốc thuỷ tinh úp ngược trên đĩa nước nông đặt trên bàn thí nghiệm.",
+   "en": "A short white candle with an extinguished wick standing inside an inverted clear glass jar in a shallow dish of water on a lab table."
+  }
+ },
+ {
+  "q": "p-bigcup",
+  "img": "two-jars-and-candles",
+  "h": 225,
+  "alt": {
+   "vi": "Hai chiếc cốc thuỷ tinh trong suốt kích thước khác nhau, một cốc nhỏ và một cốc to gấp đôi, đặt cạnh hai cây nến trắng giống hệt nhau trên bàn thí nghiệm.",
+   "en": "Two clear glass jars, one small and one twice as large, standing beside two identical short unlit white candles on a lab desk."
+  }
+ },
+ {
+  "q": "p-fish",
+  "img": "goldfish-in-aquarium",
+  "h": 225,
+  "alt": {
+   "vi": "Hai con cá vàng bơi thong thả trong bể kính trong suốt chứa nước sạch và các bụi cây thuỷ sinh màu xanh.",
+   "en": "Two bright orange goldfish swimming peacefully in a clear glass aquarium with clean water and green aquatic plants."
+  }
+ },
+ {
+  "q": "a-fan",
+  "img": "charcoal-stove-fan",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc bếp than đất nhỏ màu xám có vài cục than hồng đặt trên sân gạch, bên cạnh có một chiếc quạt nan đan bằng tre.",
+   "en": "A small round gray clay charcoal stove with gently glowing charcoal pieces and a woven bamboo hand fan beside it on a tiled courtyard."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */
