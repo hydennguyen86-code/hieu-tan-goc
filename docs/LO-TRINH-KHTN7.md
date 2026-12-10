@@ -29,14 +29,15 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
-Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt hoahoc7 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `KL.skillMap.yccd`. Mã chưa đối chiếu nguyên văn: K7-HOATRI-1, K7-HOATRI-2.
+Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7, phần Hoá học (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `js/skill-map.js`.
 
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
-| K7-HOATRI-1 | Phân tử | Hoá trị và công thức | 1 | `c7-valence-from-formula` | 11 | — |
-| K7-HOATRI-2 | Phân tử | Viết công thức | 1 | `c7-formula-write-ratio`, `c7-formula-check-error` | 22 | — |
-
-Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `c7-atom-parts`, `c7-atom-mass`, `c7-element-id`, `c7-element-table`, `c7-table-layout`, `c7-substance`, `c7-bond-model`, `c7-substance-properties`, `c7-bond-ion`, `c7-bond-share`, `c7-valence-read`, `c7-formula-build`, `c7-mass-percent`.
+| K7-NGUYENTU-1 | Nguyên tử. Nguyên tố hoá học | Nguyên tử. Nguyên tố hoá học | 4 | `c7-atom-parts`, `c7-atom-mass`, `c7-element-id` | 25 | — |
+| K7-BTH-1 | Sơ lược về bảng tuần hoàn các nguyên tố hoá học | Sơ lược về bảng tuần hoàn các nguyên tố hoá học | 3 | `c7-element-table`, `c7-table-layout` | 14 | — |
+| K7-PHANTU-1 | Phân tử | Phân tử; đơn chất; hợp chất | 2 | `c7-substance` | 5 | — |
+| K7-LIENKET-1 | Phân tử | Giới thiệu về liên kết hoá học (ion, cộng hoá trị) | 3 | `c7-bond-model`, `c7-substance-properties`, `c7-bond-ion`, `c7-bond-share` | 21 | — |
+| K7-HOATRI-1 | Phân tử | Hoá trị; công thức hoá học | 5 | `c7-valence-read`, `c7-formula-build`, `c7-mass-percent`, `c7-valence-from-formula`, `c7-formula-write-ratio`, `c7-formula-check-error` | 49 | — |
 
 ### "Con đang ở đâu?" (7 câu)
 
@@ -80,15 +81,16 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
-Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt vatly7 (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `KL.skillMap.yccd`. Mã chưa đối chiếu nguyên văn: K7-TOCDO-1, K7-TOCDO-2, K7-TOCDO-3.
+Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7, phần Vật lý (K6-LUC-1 là ô Lực của bảng lớp 6, dùng cho bài ôn) (Thông tư 32/2018/TT-BGDĐT); nguyên văn các yêu cầu ở `js/skill-map.js`.
 
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
-| K7-TOCDO-1 | Tốc độ | Đo và tính tốc độ | 1 | `p7-speed-calc` | 9 | — |
-| K7-TOCDO-2 | Tốc độ | Đồ thị quãng đường – thời gian | 1 | `p7-speed-graph` | 7 | — |
-| K7-TOCDO-3 | Tốc độ | An toàn giao thông | 1 | `p7-road-safety` | 16 | — |
-
-Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-method-plan`, `p7-method-data`, `p7-force-friction`, `p7-sound-travel`, `p7-sound-pitch`, `p7-echo`, `p7-noise`, `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror`, `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles`.
+| K7-MODAU-1 | Mở đầu | Mở đầu | 5 | `p7-method-plan`, `p7-method-data` | 13 | — |
+| K7-TOCDO-1 | Tốc độ | Tốc độ chuyển động; Đo tốc độ; Đồ thị quãng đường – thời gian | 6 | `p7-speed-calc`, `p7-speed-graph`, `p7-road-safety` | 32 | — |
+| K7-AMTHANH-1 | Âm thanh | Mô tả sóng âm; Độ to và độ cao của âm; Phản xạ âm | 8 | `p7-sound-travel`, `p7-sound-pitch`, `p7-echo`, `p7-noise` | 32 | — |
+| K7-ANHSANG-1 | Ánh sáng | Ánh sáng, tia sáng; Sự phản xạ ánh sáng; Ảnh của vật tạo bởi gương phẳng | 8 | `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror` | 32 | — |
+| K7-TU-1 | Từ | Nam châm; Từ trường (Trường từ); Từ trường Trái Đất; Nam châm điện | 11 | `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles` | 32 | — |
+| K6-LUC-1 | Lực (lớp 6) | Lực và tác dụng của lực; Lực tiếp xúc và lực không tiếp xúc; Ma sát; Khối lượng và trọng lượng; Biến dạng của lò xo | 13 | `p7-force-friction` | 14 | — |
 
 ### "Con đang ở đâu?" (8 câu)
 

@@ -584,4 +584,82 @@ D['m7-data-problems'] = async function (page) {
   await waitAll(page, 'm7-data-problems', ['axis-zero', 'bad-cell', 'pie-100']);
 };
 
+/* Nutrient lab: plate -> press rice, fish, cooking oil, greens (all five groups have points; oil is the fatty food that
+ * shows the role of fat); water -> + on "Drinking water" and + on "Urine" (100 mL in, 100 mL out). */
+D['b7-water-nutrients'] = async function (page) {
+  for (const f of ['com', 'ca', 'dauho', 'rai']) await tap(page, '[data-role="food"][data-value="' + f + '"]');
+  await waitTask(page, 'fat-role'); await waitTask(page, 'plate-full');
+  await tap(page, '[data-role="mode"][data-value="water"]');
+  await tap(page, '[data-role="plus"][data-value="drink"]');
+  await tap(page, '[data-role="plus"][data-value="urine"]');
+  await waitAll(page, 'b7-water-nutrients', ['plate-full', 'fat-role', 'water-even']);
+};
+
+/* Braking: wet road, 1 s reaction; 50 km/h stops, 60 km/h does not (wet-max); 30 km/h after (double: 30 vs 60 on wet);
+ * dry road 60 (wet vs dry at the same speed); reaction 2 s (phone) at the same speed and road. */
+D['p7-braking'] = async function (page) {
+  const go = async () => {
+    const n = await page.locator(EX + '.bk-log li').count();
+    await tap(page, '[data-role="go"]');
+    await page.waitForFunction((k) => document.querySelectorAll('.step-body[data-step="explore"] .bk-log li').length > k, n, { timeout: 20000 });
+  };
+  await pick(page, 'road', 'wet'); await pick(page, 'react', '1');
+  await pick(page, 'speed', '50'); await go();
+  await pick(page, 'speed', '60'); await go();
+  await waitTask(page, 'wet-max');
+  await pick(page, 'speed', '30'); await go(); await waitTask(page, 'double');
+  await pick(page, 'road', 'dry'); await pick(page, 'speed', '60'); await go(); await waitTask(page, 'wet');
+  await pick(page, 'react', '2'); await go();
+  await waitAll(page, 'p7-braking', ['wet-max', 'double', 'wet', 'phone']);
+};
+
+/* Friction: pull is the real slider, raised with arrow keys. Hold at 2 N for >1.2 s; keep raising until the block slides
+ * (slip); mass 2 kg and find the slide again (compare); upright at 2 kg and again (area); wheels and pull until it rolls. */
+D['p7-friction'] = async function (page) {
+  const slider = page.locator(EX + '[data-role="pull"]').first();
+  const raiseUntil = async (task, from) => {
+    await slider.scrollIntoViewIfNeeded();
+    const box = await slider.boundingBox();
+    await page.mouse.click(box.x + 8, box.y + box.height / 2);   // focus at the left end (pull 0)
+    for (let k = 0; k < 80 && !(await checked(page, task)); k++) {
+      await slider.press('ArrowRight');
+      await page.waitForTimeout(from && +(await slider.inputValue()) === from ? 1600 : 120);
+    }
+    if (!(await checked(page, task))) throw new Error('p7-friction: "' + task + '" never ticked while raising the pull');
+  };
+  await slideTo(page, slider, 2); await page.waitForTimeout(1600); await waitTask(page, 'hold');
+  await raiseUntil('slip');
+  await pick(page, 'mass', '2'); await raiseUntil('compare');
+  await pick(page, 'upright', 'true'); await raiseUntil('area');
+  await pick(page, 'wheels', 'true'); await raiseUntil('wheels');
+  await waitAll(page, 'p7-friction', ['hold', 'slip', 'compare', 'area', 'wheels']);
+};
+
+/* Sound in air: "Start the speaker" and wait until the ear hears it (reach) and the red particle has shaken three times
+ * (stay); amplitude large and frequency high, each waited out until the ear hears it (loud, pitch); then pump out the air. */
+D['p7-sound'] = async function (page) {
+  await tap(page, '[data-role="play"]');
+  await waitTask(page, 'reach', 20000); await waitTask(page, 'stay', 20000);
+  await pick(page, 'amp', 'large');
+  await pick(page, 'freq', 'high');
+  await waitTask(page, 'loud', 20000); await waitTask(page, 'pitch', 20000);
+  await tap(page, '[data-role="air"]');
+  await waitAll(page, 'p7-sound', ['reach', 'stay', 'loud', 'pitch', 'vacuum'], 20000);
+};
+
+/* Race graph: A 10 m/s from 0 s and B 12 m/s from 2 s (arrive together: run, tie), A rests 3 s at 60 m (flat), then the
+ * puzzle: wait for the guess buttons and pick a runner (read). */
+D['p7-speed'] = async function (page) {
+  await slideTo(page, '[data-role="speed-a"]', 10); await slideTo(page, '[data-role="speed-b"]', 12);
+  await pick(page, 'delay-b', '2'); await tap(page, '[data-role="run"]');
+  await waitTask(page, 'run', 30000); await waitTask(page, 'tie', 30000);
+  await pick(page, 'rest-a', '3'); await tap(page, '[data-role="run"]');
+  await waitTask(page, 'flat', 30000);
+  await tap(page, '[data-role="mystery"]');
+  await page.locator(EX + '[data-role="guess"].on').waitFor({ timeout: 30000 });
+  await pick(page, 'guess', 'a');
+  if (!(await checked(page, 'read'))) await pick(page, 'guess', 'b');
+  await waitAll(page, 'p7-speed', ['run', 'tie', 'flat', 'read'], 30000);
+};
+
 module.exports = D;
