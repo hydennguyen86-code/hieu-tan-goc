@@ -119,3 +119,29 @@ test('lesson: has myth callouts about size/weight and reading from 1, and a safe
   assert.ok(myths.some((t) => /đầu kia|vạch 1/.test(t)));
   assert.ok(/nước nóng/.test(lesson.steps.apply.mission.vi));
 });
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 6, idea only; see docs/spec-lop3/m3-measure.md). */
+test('nguồn mở đợt 3: benchmark tiles keep the lesson values, the unit what-if and the milk estimate', () => {
+  const L = KL.lessons['m3-measure'], st = L.steps;
+  assert.equal(L.version, 7);
+  const bench = st.why.blocks[st.why.blocks.length - 1];
+  assert.equal(bench.type, 'figure');
+  assert.equal((bench.svg.match(/class="bench"/g) || []).length, 4);
+  ['vài mm', '≈ 100 g', 'vài ml', '37 °C'].forEach((v) => assert.ok(bench.svg.includes('>' + v + '<'), v));
+  assert.ok(!/≈ 2 mm|≈ 5 ml/.test(bench.svg), 'no invented values');
+  const p = st.practice.questions.map((x) => x.id), a = st.apply.questions.map((x) => x.id);
+  assert.equal(p[p.indexOf('m3-meas-whatif-unit') - 1], 'p-whatif');
+  assert.equal(a[a.indexOf('m3-meas-apply-estimate-milk') - 1], 'a-sort');
+  const w = st.practice.questions.find((x) => x.id === 'm3-meas-whatif-unit');
+  assert.equal(w.kind, 'what-if');
+  assert.equal(w.options.find((o) => o.correct).text.vi, 'lít');
+  // the same two jobs and units as a-sort
+  const sort = st.apply.questions.find((x) => x.id === 'a-sort');
+  assert.equal(sort.items.find((i) => i.text.vi === 'Một thìa thuốc ho').bucket, 'ml');
+  assert.equal(sort.items.find((i) => i.text.vi === 'Can dầu ăn lớn').bucket, 'l');
+  const milk = st.apply.questions.find((x) => x.id === 'm3-meas-apply-estimate-milk');
+  assert.equal(milk.options.find((o) => o.correct).text.vi, '200 ml');
+  assert.ok(2 < 200 && 200 < 500 && 500 < 1000 && 1000 < 20 * 1000);
+  assert.match(milk.explain.vi, /\(minh hoạ\)/);
+  assert.ok(!/>200 ml</.test(milk.figure.svg), 'the picture does not show the answer');
+});
