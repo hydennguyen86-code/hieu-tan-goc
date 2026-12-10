@@ -943,7 +943,7 @@ test('apply a-pens: 40 − 5x = 0 at x = 8; 35 and 200 are the slips', () => {
 
 test('every question: one correct option, none of the distractors equals the correct one, numeric answers are finite numbers', () => {
   const all = [...blocks.filter((b) => b.type === 'check').map((b) => b.question), ...questions];
-  assert.equal(all.length, 3 + 7 + 4, '3 checks + 7 practice + 4 apply (incl. own-words a-own)');
+  assert.equal(all.length, 3 + 8 + 6, '3 checks + 8 practice + 6 apply (incl. own-words a-own)');
   const ids = all.map((q) => q.id);
   assert.equal(new Set(ids).size, ids.length, 'ids are unique');
   all.forEach((q) => {
@@ -1027,4 +1027,27 @@ test('lesson structure: id, widget registered, steps, terms, videos, review card
 
 test('KL.nodes / manifest know the lesson', () => {
   assert.ok(KL.nodeOrder.includes('m7-polynomial'));
+});
+
+/* Ideas added 10/12/2026 (nguồn mở đợt 3, Illustrative Mathematics 9–12 Algebra 1, idea only). */
+test('đợt 3: new items sit in the right place, one right answer, numbers recomputed', () => {
+  assert.equal(KL.lessons['m7-polynomial'].version, 4);
+  assert.ok(blocks.length <= 14 && steps.practice.questions.length <= 8 && steps.apply.questions.filter((x) => x.type !== 'open').length <= 5);
+  const fi = blocks.findIndex((b) => b.type === 'figure' && b.svg.includes('Q(x) = −x³ + 4x² − 3x + 6'));
+  assert.equal(blocks[fi - 1].type, 'chain'); assert.equal(blocks[fi + 1].question.id, 'c-degree');
+  const p = steps.practice.questions.map((x) => x.id), a = steps.apply.questions.map((x) => x.id);
+  assert.equal(p[p.indexOf('m7-po-whatif-zero-coef') - 1], 'p-whatif');
+  assert.equal(a[a.indexOf('m7-po-apply-parking-fee') - 1], 'a-pens');
+  assert.equal(a[a.indexOf('m7-po-apply-print-shirts') - 1], 'm7-po-apply-parking-fee');
+  ['m7-po-whatif-zero-coef', 'm7-po-apply-parking-fee', 'm7-po-apply-print-shirts'].forEach((id) => {
+    const qq = qOf(id); correctOption(qq);
+    assert.ok(qq.options.every((o) => o.feedback && o.feedback.vi && o.feedback.en));
+    const sizes = [...qq.figure.svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].map((x) => +x[1]);
+    assert.ok(sizes.every((s) => s >= 18), id + ' sizes ' + sizes);
+  });
+  assert.equal(correctOption(qOf('m7-po-whatif-zero-coef')).text.vi.includes('bậc 3'), true);
+  assert.equal(3 * 4 + 15, 27); assert.ok(correctOption(qOf('m7-po-apply-parking-fee')).text.vi.startsWith('27'));
+  assert.ok(!qOf('m7-po-apply-parking-fee').figure.svg.includes('27'), 'figure does not give the answer away');
+  assert.equal((40 * 2 + 30) - (40 * 1 + 30), 40);
+  assert.ok(!/Phí cố định|fixed/.test(qOf('m7-po-apply-print-shirts').figure.svg));
 });

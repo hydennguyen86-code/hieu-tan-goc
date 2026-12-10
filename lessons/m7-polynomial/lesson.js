@@ -232,9 +232,40 @@
     return card(s + F(296, 70, 'x = 5', 26, PURPLE) + F(296, 112, '5 m × 7 m', 22) + L(296, 156, 'mỗi ô 1 m²', 'each square 1 m²', 18, MUTED), 200);
   })();
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 9–12 Algebra 1, CC BY 4.0; words and pictures our own) ---------- */
+  function rbox(x, y, w, h, stroke, fill, dash, op) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"' +
+      (dash ? ' stroke-dasharray="7 5"' : '') + (op ? ' opacity="' + op + '"' : '') + '/>';
+  }
+  var CARDS = [['−x³', '#ffedd5', ORANGE, '−1', 3], ['+4x²', '#dbeafe', BLUE, '4', 2], ['−3x', '#dcfce7', GREEN, '−3', 1], ['+6', '#ede9fe', PURPLE, '6', 0]];
+  /* why: Q(x) = −x³ + 4x² − 3x + 6 split into four colour cards, coefficient and degree under each */
+  var picColorCards = card(F(200, 34, 'Q(x) = −x³ + 4x² − 3x + 6', 24) +
+    CARDS.map(function (c, i) {
+      var x = 16 + i * 94;
+      return rbox(x, 50, 86, 60, c[2], c[1]) + F(x + 43, 89, c[0], 26, c[2]) +
+        L(x + 43, 138, 'hệ số ' + c[3], 'coeff ' + c[3], 18, c[2]) + L(x + 43, 188, 'bậc ' + c[4], 'deg ' + c[4], 18, MUTED);
+    }).join(''), 224);
+  /* practice what-if: the 4x² card becomes a faded dashed 0x², the other three stay */
+  var picZeroCoef = card(
+    CARDS.map(function (c, i) {
+      var x = 16 + i * 94, s = rbox(x, 16, 86, 50, c[2], c[1]) + F(x + 43, 50, c[0], 22, c[2]);
+      if (i === 1) return s + arrow(x + 43, 72, x + 43, 100, MUTED, 3) + rbox(x, 104, 86, 50, MUTED, '#f1f5f9', true, 0.8) + F(x + 43, 138, '0x²', 22, MUTED);
+      return s + rbox(x, 104, 86, 50, c[2], c[1]) + F(x + 43, 138, c[0], 22, c[2]);
+    }).join('') + L(200, 196, 'Bậc mới = ?', 'New degree = ?', 20, RED), 220);
+  /* apply: parking fee sign F(t) = 3t + 15, t = 4 hours, arrow to F(4) = ? */
+  var picParking = card(rbox(16, 40, 196, 156, BLUE, '#eff6ff') + L(114, 70, 'Phí gửi xe', 'Parking fee', 18, BLUE) +
+    F(114, 128, 'F(t) = 3t + 15', 22) + L(114, 168, 't = 4 giờ', 't = 4 h', 20, INK) +
+    arrow(218, 118, 244, 118, MUTED, 4) + rbox(250, 68, 134, 100, ORANGE, '#ffedd5') + F(317, 126, 'F(4) = ?', 24, ORANGE) +
+    T(386, 26, 'Minh hoạ', 'Illustration', { size: 18, weight: 800, fill: MUTED, anchor: 'end' }), 220);
+  /* apply: price board T(x) = 40x + 30, two identical grey arrows from 40 and 30 to "?" boxes (nothing highlighted) */
+  var picShirts = card(rbox(46, 54, 308, 84, '#475569', '#fff') + F(200, 106, 'T(x) = 40x + 30', 28) +
+    arrow(198, 120, 150, 170, MUTED, 3) + arrow(286, 120, 300, 170, MUTED, 3) +
+    rbox(118, 174, 64, 46, MUTED, '#f1f5f9') + F(150, 205, '?', 24, MUTED) + rbox(268, 174, 64, 46, MUTED, '#f1f5f9') + F(300, 205, '?', 24, MUTED) +
+    T(386, 26, 'Minh hoạ', 'Illustration', { size: 18, weight: 800, fill: MUTED, anchor: 'end' }), 234);
+
   KL.registerLesson({
     id: 'm7-polynomial',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Vì sao 2x + 3x² không bằng 5x³, dù thử x = 1 thấy khớp? Con dùng thẻ đại số để thu gọn, sắp xếp đa thức và tìm nghiệm.',
       'Why is 2x + 3x² not 5x³, even though x = 1 seems to work? Use algebra tiles to collect, sort a polynomial and find its roots.'),
@@ -343,6 +374,9 @@
             { svg: picFirst, alt: q('x³ + 2x − x³ thu gọn còn 2x, có bậc 1, không phải bậc 3.', 'x³ + 2x − x³ collects to 2x: degree 1, not degree 3.'),
               text: q('Phải thu gọn rồi mới tìm bậc, vì x³ + 2x − x³ = 2x nên bậc là 1.', 'Collect before finding the degree: x³ + 2x − x³ = 2x, so the degree is 1.') }
           ] },
+          { type: 'figure', svg: picColorCards,
+            alt: q('Bốn thẻ màu tách đa thức −x³ + 4x² − 3x + 6 thành 4 hạng tử kèm dấu, dưới mỗi thẻ ghi rõ hệ số và bậc tương ứng.', 'Four colour cards splitting −x³ + 4x² − 3x + 6 into 4 signed terms, with each coefficient and degree below.'),
+            caption: q('Dấu trừ luôn đi liền với hệ số: −x³ + 4x² − 3x + 6 có hệ số x³ là −1, x là −3.', 'A minus sign stays attached to the coefficient: in −x³ + 4x² − 3x + 6, the coefficients of x³ and x are −1 and −3.') },
           { type: 'check', question: { id: 'c-degree', type: 'mcq',
             prompt: q('Đa thức 2x² − 3x + 2x³ − 2x³ + 5 có bậc là bao nhiêu?', 'What is the degree of 2x² − 3x + 2x³ − 2x³ + 5?'),
             options: [
@@ -430,6 +464,15 @@
               { text: q('Bậc thành 6, vì 3 + 3 = 6', 'Degree becomes 6, since 3 + 3 = 6'), feedback: q('Cộng hai đơn thức cùng bậc thì cộng hệ số, giữ nguyên số mũ. Số mũ không cộng lại.', 'Adding monomials of the same degree adds the coefficients and keeps the exponent. Exponents are not added.') }
             ],
             explain: q('Thêm một hạng tử có thể khử mất hạng tử bậc cao nhất, nên luôn thu gọn rồi mới đọc bậc.', 'A new term can cancel the highest term, so always collect before reading the degree.') },
+          { id: 'm7-po-whatif-zero-coef', type: 'mcq', kind: 'what-if',
+            prompt: q('Đa thức Q(x) = −x³ + 4x² − 3x + 6 có bậc 3. Nếu đổi hệ số của x² từ 4 thành 0, bậc của đa thức mới là bao nhiêu?', 'The polynomial Q(x) = −x³ + 4x² − 3x + 6 has degree 3. If the coefficient of x² changes from 4 to 0, what is the new degree?'),
+            figure: { svg: picZeroCoef, alt: q('Bốn thẻ hạng tử của −x³ + 4x² − 3x + 6, trong đó thẻ 4x² đổi thành 0x² mờ nét đứt, ba thẻ kia giữ nguyên.', 'Four term cards for −x³ + 4x² − 3x + 6 with the 4x² card faded to dashed 0x² and the other three unchanged.') },
+            options: [
+              { text: q('Vẫn là bậc 3, vì hạng tử −x³ vẫn còn', 'Still degree 3, because the term −x³ remains'), correct: true, feedback: q('Đúng. Đa thức mới là −x³ − 3x + 6; hạng tử bậc cao nhất vẫn là −x³ nên bậc không đổi.', 'Right. The new polynomial is −x³ − 3x + 6; its highest term is still −x³, so the degree stays 3.') },
+              { text: q('Giảm xuống bậc 2, vì mất một hạng tử', 'Drops to degree 2, because one term vanished'), feedback: q('Bậc chỉ phụ thuộc số mũ cao nhất còn lại, không phụ thuộc số hạng tử. Hạng tử −x³ vẫn có bậc 3.', 'Degree depends on the highest power left, not the count of terms. The term −x³ still has degree 3.') },
+              { text: q('Giảm xuống bậc 1, vì không còn x²', 'Drops to degree 1, since x² is gone'), feedback: q('Khuyết x² chỉ làm đa thức thiếu bậc 2, còn hạng tử −x³ vẫn có số mũ 3 cao nhất.', 'Missing x² only leaves a gap at degree 2; −x³ still has the highest power, 3.') }
+            ],
+            explain: q('Đổi một hệ số thành 0 chỉ làm giảm bậc khi đó là hệ số của hạng tử bậc cao nhất. Ở đây −x³ giữ nguyên nên bậc vẫn là 3.', 'Changing a coefficient to 0 lowers the degree only for the highest term. Since −x³ stays, the degree is still 3.') },
 
           { id: 'p-root', type: 'mcq', kind: 'explain',
             prompt: q('Q(x) = x² − 3x có Q(1) = −2. Lan nói: “−2 là một nghiệm của Q(x)”. Ý nào đúng?', 'Q(x) = x² − 3x has Q(1) = −2. Lan says: “−2 is a root of Q(x)”. Which is right?'),
@@ -507,7 +550,25 @@
               { value: 200, feedback: q('200 là 40 · 5. Năm cây bút hết 40 nghìn thì mỗi cây phải rẻ hơn 40.', '200 is 40 · 5. Five pens cost 40 thousand, so each must cost less than 40.') }
             ],
             wrongFeedback: q('Hết tiền nghĩa là 40 − 5x = 0. Con tìm nghiệm của đa thức này.', 'Running out means 40 − 5x = 0. Find the root of this polynomial.'),
-            explain: q('40 − 5 · 8 = 0, nên x = 8 là nghiệm, tức mỗi cây bút giá 8 nghìn đồng.', '40 − 5 · 8 = 0, so x = 8 is the root: each pen costs 8 thousand dong.') }
+            explain: q('40 − 5 · 8 = 0, nên x = 8 là nghiệm, tức mỗi cây bút giá 8 nghìn đồng.', '40 − 5 · 8 = 0, so x = 8 is the root: each pen costs 8 thousand dong.') },
+          { id: 'm7-po-apply-parking-fee', type: 'mcq', kind: 'real-world',
+            prompt: q('Phí gửi xe tính theo đa thức F(t) = 3t + 15 (nghìn đồng), với t là số giờ gửi (minh hoạ). Gửi 4 giờ phải trả bao nhiêu nghìn đồng?', 'Car parking at a lot follows the polynomial F(t) = 3t + 15 (thousand dong) for t hours (illustrative). How many thousand dong does a 4-hour stay cost?'),
+            figure: { svg: picParking, alt: q('Bảng giá bãi xe ghi đa thức F(t) = 3t + 15 với thời gian t = 4 giờ và mũi tên sang ô F(4) = ?.', 'A parking fee sign showing F(t) = 3t + 15 for t = 4 hours with an arrow to F(4) = ?.') },
+            options: [
+              { text: q('27 nghìn đồng', '27 thousand dong'), correct: true, feedback: q('Đúng. Thay t = 4 vào F(t) = 3t + 15 được F(4) = 3 · 4 + 15 = 12 + 15 = 27 nghìn đồng.', 'Right. Put t = 4 into F(t) = 3t + 15 to get F(4) = 3 · 4 + 15 = 12 + 15 = 27 thousand dong.') },
+              { text: q('57 nghìn đồng', '57 thousand dong'), feedback: q('Con cộng 4 + 15 = 19 trước rồi mới nhân 3. Phải tính phép nhân 3 · 4 = 12 trước khi cộng 15.', 'You added 4 + 15 = 19 before multiplying by 3. Multiply 3 · 4 = 12 first, then add 15.') },
+              { text: q('22 nghìn đồng', '22 thousand dong'), feedback: q('Con cộng 3 + 4 + 15 = 22. Số 3 đứng sát t là phép nhân 3 · t, nên phải tính 3 · 4 + 15 = 27.', 'You added 3 + 4 + 15 = 22. Writing 3t means 3 times t, so compute 3 · 4 + 15 = 27.') }
+            ],
+            explain: q('Thay t = 4 vào đa thức F(t) = 3t + 15: F(4) = 3 · 4 + 15 = 27 (nghìn đồng).', 'Substitute t = 4 into F(t) = 3t + 15: F(4) = 3 · 4 + 15 = 27 (thousand dong).') },
+          { id: 'm7-po-apply-print-shirts', type: 'mcq', kind: 'real-world',
+            prompt: q('Tiệm in áo lớp tính tiền theo đa thức T(x) = 40x + 30 (nghìn đồng), với x là số chiếc áo (minh hoạ). Số 30 cho biết điều gì?', 'A shop prints class T-shirts for T(x) = 40x + 30 (thousand dong), where x is the number of shirts (illustrative). What does the 30 tell you?'),
+            figure: { svg: picShirts, alt: q('Bảng giá ghi T(x) = 40x + 30 với hai mũi tên cùng màu xám chỉ vào 40 và 30, mỗi mũi tên gắn dấu hỏi.', 'A price board showing T(x) = 40x + 30 with two identical grey arrows pointing to 40 and 30, each labelled with a question mark.') },
+            options: [
+              { text: q('Phí cố định, in bao nhiêu áo cũng phải trả', 'A fixed fee paid however many shirts'), correct: true, feedback: q('Đúng. 30 là hệ số tự do, không đi với x, nên không đổi khi số áo thay đổi. Kể cả T(1) cũng có 30 nghìn này.', 'Right. 30 is the constant term, not multiplied by x, so it stays fixed no matter how many shirts are printed, even for T(1).') },
+              { text: q('Giá in mỗi chiếc áo', 'The price of each shirt'), feedback: q('Giá mỗi áo là hệ số của x, tức 40 nghìn đồng. In thêm 1 áo thì tiền tăng 40, không phải 30.', 'The price per shirt is the coefficient of x, 40 thousand dong. Each extra shirt adds 40, not 30.') },
+              { text: q('Số áo cả lớp đặt in', 'The number of shirts ordered'), feedback: q('Số áo là biến x. Số 30 đứng riêng, không phụ thuộc x, nên nó là một khoản tiền cố định.', 'The number of shirts is the variable x. The 30 stands alone, independent of x, so it is a fixed fee.') }
+            ],
+            explain: q('Trong T(x) = 40x + 30, hạng tử 40x thay đổi theo số áo, còn hệ số tự do 30 là khoản trả một lần.', 'In T(x) = 40x + 30, the term 40x changes with the number of shirts, while the constant term 30 is a one-time fixed fee.') }
         ],
         mission: q('Trên giấy kẻ ô, con vẽ hình chữ nhật rộng x ô, dài x + 2 ô với x = 2, 3, 4. Đếm số ô trong mỗi hình rồi so với x² + 2x.',
           'On squared paper, draw rectangles x squares wide and x + 2 squares long for x = 2, 3, 4. Count the squares in each and compare with x² + 2x.')

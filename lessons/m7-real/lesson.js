@@ -164,6 +164,34 @@
     return pic(s, 284);
   })();
 
+  /* ---------- Added 10/12/2026: nguồn mở đợt 3 (idea only from Illustrative Mathematics 6–8, grade 8 unit 8, CC BY 4.0; words and pictures our own) ---------- */
+  /* why chain 2: a tilted square of area 2 drawn on a 2 x 2 grid (four half-cells), no Pythagoras */
+  var picTiltedSq = (function () {
+    var s = '', x0 = 46, y0 = 38, u = 72, cx = x0 + u, cy = y0 + u;
+    for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) s += '<rect x="' + (x0 + i * u) + '" y="' + (y0 + j * u) + '" width="' + u + '" height="' + u + '" fill="#ffffff" stroke="' + LINE + '" stroke-width="2.5"/>';
+    s += '<path d="M' + cx + ',' + y0 + ' L' + (x0 + 2 * u) + ',' + cy + ' L' + cx + ',' + (y0 + 2 * u) + ' L' + x0 + ',' + cy + ' Z" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4" stroke-linejoin="round"/>';
+    s += ln(cx, y0, cx, y0 + 2 * u, LINE, 2, '5 5') + ln(x0, cy, x0 + 2 * u, cy, LINE, 2, '5 5');
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (d) { s += L(cx + d[0] * 26, cy + d[1] * 22 + 7, '1/2', PURPLE, 20); });
+    s += L(170, 66, '√2', PURPLE, 20, 'start');
+    s += L(300, 96, 'S = 4 × 1/2 = 2', INK, 20);
+    s += T(300, 140, 'cạnh = √2', 'side = √2', { size: 22, weight: 800, fill: PURPLE });
+    return pic(s, 220);
+  })();
+  /* why check: round √2 to tenths by squaring the midpoint 1.45 (no point for √2 drawn) */
+  var picApproxR2 = (function () {
+    var X = mapX(56, 344, 1.4, 1.5), s = '';
+    s += ln(36, 112, 364, 112, INK, 3.5);
+    s += ln(X(1.4), 100, X(1.4), 124, INK, 3) + ln(X(1.5), 100, X(1.5), 124, INK, 3) + ln(X(1.45), 70, X(1.45), 128, MUTED, 2.5, '6 5');
+    s += L(X(1.4), 154, '1,4', INK, 20) + L(X(1.45), 154, '1,45', MUTED, 20) + L(X(1.5), 154, '1,5', INK, 20);
+    s += L(20, 86, '1,4² = 1,96', BLUE, 20, 'start') + L(380, 86, '1,5² = 2,25', ORANGE, 20, 'end') + L(200, 52, '1,45² = 2,1025', INK, 20);
+    return pic(s, 220);
+  })();
+  /* apply: a 42 m² square rug next to three comparison cards (answer not highlighted) */
+  var picCarpet42 = pic(
+    box(46, 48, 112, 112, '#dbeafe', BLUE, 4) + L(102, 110, 'S = 42 m²', INK, 20) + L(102, 188, '√42 m', BLUE, 20) +
+    box(220, 34, 150, 42, '#f0fdf4', GREEN, 10) + L(295, 62, '6² = 36', GREEN, 20) +
+    '<rect x="220" y="90" width="150" height="42" rx="10" fill="#ffffff" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 5"/>' + L(295, 118, '6,5² = 42,25', MUTED, 20) +
+    box(220, 146, 150, 42, '#fff7ed', ORANGE, 10) + L(295, 174, '7² = 49', ORANGE, 20), 220);
   /* ---------- chain 3: the real numbers fill the line ---------- */
   /* Set picture. Geometry is computed and checked by tests/m7-real.test.js:
    * N inside Z inside Q inside R, I inside R and disjoint from Q; every sample number lies in its own set only. */
@@ -297,7 +325,7 @@
   /* =============================================================== */
   KL.registerLesson({
     id: 'm7-real',
-    version: 4,
+    version: 5,
     owner: 'Qoder-dot10',
     minutes: 38,
     summary: {
@@ -409,7 +437,9 @@
             { svg: picNotPM, alt: { vi: 'Hai thẻ: căn bậc hai số học của 16 bằng 4; phương trình x bình phương bằng 16 có hai nghiệm ±4.', en: 'Two cards: the arithmetic root of 16 is 4; the equation x squared equals 16 has two answers, plus or minus 4.' },
               text: { vi: '√16 chỉ bằng 4. Câu "số nào bình phương bằng 16" mới có hai đáp số ±4.', en: '√16 is just 4. Only "which numbers square to 16" has two answers, ±4.' } },
             { svg: picEst20, alt: { vi: 'Trục trên ghi 16 và 25 với số 20 ở giữa; trục dưới ghi 4 và 5 với đoạn cam vây √20.', en: 'The top axis shows 16 and 25 with 20 between them; the bottom axis shows 4 and 5 with an orange band bracketing √20.' },
-              text: { vi: 'Vì 4² = 16 nhỏ hơn 20 và 20 nhỏ hơn 25 = 5² nên 4 < √20 < 5.', en: 'Since 4² = 16 is below 20 and 20 is below 25 = 5², we get 4 < √20 < 5.' } }
+              text: { vi: 'Vì 4² = 16 nhỏ hơn 20 và 20 nhỏ hơn 25 = 5² nên 4 < √20 < 5.', en: 'Since 4² = 16 is below 20 and 20 is below 25 = 5², we get 4 < √20 < 5.' } },
+            { svg: picTiltedSq, alt: { vi: 'Lưới vuông 2 × 2 với hình vuông nghiêng nối 4 trung điểm, gồm 4 nửa ô có tổng diện tích 2 ô và cạnh √2.', en: 'A 2 × 2 grid with a tilted square joining the four midpoints, made of 4 half-squares with total area 2 and side √2.' },
+              text: { vi: 'Nối trung điểm 4 cạnh hình vuông 2 × 2 được hình vuông nghiêng 4 nửa ô (2 ô), nên cạnh bằng √2.', en: 'Joining the midpoints of a 2 × 2 square makes a tilted square of 4 half-squares = 2 squares, so its side is √2.' } }
           ] },
           { type: 'callout', kind: 'myth', text: {
             vi: '**"√4 = 2 nên mọi căn bậc hai đều ra số hữu tỉ."** Sai. 4 là số chính phương nên căn mới đẹp. √2 = 1,414213562… và √20 = 4,4721359… là số thập phân vô hạn không tuần hoàn: số vô tỉ.',
@@ -422,6 +452,15 @@
               { text: { vi: '12,5', en: '12.5' }, feedback: { vi: '12,5 là 25 chia 2. Con phải tìm số mà bình phương ra 25; 12,5² = 156,25 thì xa 25 lắm.', en: '12.5 is 25 divided by 2. You need a number whose square is 25, and 12.5² = 156.25 is nowhere near it.' } }
             ],
             explain: { vi: 'Căn bậc hai số học của a ≥ 0 là số x ≥ 0 sao cho x² = a. Nó luôn duy nhất.', en: 'The arithmetic square root of a ≥ 0 is the single number x ≥ 0 with x² = a.' } } },
+          { type: 'check', question: { id: 'm7-re-chk-approx-r2', type: 'mcq', kind: 'compute',
+            prompt: { vi: 'Không bấm máy, ta thử 1,4² = 1,96, 1,45² = 2,1025 và 1,5² = 2,25. Làm tròn √2 đến hàng phần mười được số nào?', en: 'Without a calculator, 1.4² = 1.96, 1.45² = 2.1025 and 1.5² = 2.25. What is √2 rounded to the nearest tenth?' },
+            figure: { svg: picApproxR2, alt: { vi: 'Trục số từ 1,4 đến 1,5 với mốc giữa 1,45, kèm các bình phương 1,96, 2,1025 và 2,25.', en: 'A number line from 1.4 to 1.5 with midpoint 1.45, labelled with squares 1.96, 2.1025 and 2.25.' } },
+            options: [
+              { text: { vi: '1,4', en: '1.4' }, correct: true, feedback: { vi: 'Đúng. Vì 1,4² = 1,96 < 2 < 2,1025 = 1,45² nên 1,4 < √2 < 1,45, làm tròn đến hàng phần mười là 1,4.', en: 'Right. Since 1.4² = 1.96 < 2 < 2.1025 = 1.45², we have 1.4 < √2 < 1.45, rounding to 1.4.' } },
+              { text: { vi: '1,5', en: '1.5' }, feedback: { vi: 'So với mốc giữa 1,45: vì 1,45² = 2,1025 > 2 nên √2 < 1,45, nằm gần 1,4 hơn 1,5.', en: 'Compare with the midpoint 1.45: since 1.45² = 2.1025 > 2, √2 < 1.45, so it is closer to 1.4 than 1.5.' } },
+              { text: { vi: '1,45', en: '1.45' }, feedback: { vi: '1,45 có hai chữ số thập phân (hàng phần trăm), và 1,45² = 2,1025 vẫn lớn hơn 2.', en: '1.45 has two decimal places (hundredths), and 1.45² = 2.1025 is still greater than 2.' } }
+            ],
+            explain: { vi: 'Muốn biết √2 gần 1,4 hay 1,5 hơn, so với trung điểm 1,45: vì 1,45² = 2,1025 > 2 nên √2 < 1,45, làm tròn thành 1,4.', en: 'To see whether √2 is closer to 1.4 or 1.5, test the midpoint 1.45: since 1.45² = 2.1025 > 2, √2 < 1.45, rounding to 1.4.' } } },
 
           { type: 'chain', title: { vi: 'Số thực lấp đầy trục số', en: 'The reals fill the line' }, items: [
             { svg: picSets, alt: { vi: 'Bốn hình lồng nhau: ℕ trong ℤ trong ℚ trong ℝ, cùng hình 𝕀 nằm trong ℝ nhưng rời ℚ.', en: 'Four nested shapes: N inside Z inside Q inside R, plus the shape I inside R but separate from Q.' },
@@ -608,7 +647,17 @@
               { text: { vi: 'Sai, vì √2 nằm giữa 2 và 3', en: 'Wrong, because √2 lies between 2 and 3' }, feedback: { vi: 'Nếu √2 > 2 thì bình phương phải lớn hơn 4, mà 2 nhỏ hơn 4. Vậy √2 < 2.', en: 'If √2 > 2 then its square would exceed 4, but 2 < 4. So √2 < 2.' } },
               { text: { vi: 'Đúng, nhưng √2 gần 2 hơn', en: 'Right, but √2 is nearer to 2' }, feedback: { vi: 'Vế đầu đúng, vế sau sai. 1,414 cách 1 là 0,414 nhưng cách 2 là 0,586, nên gần 1 hơn.', en: 'The first half is right, the second is not. 1.414 is 0.414 from 1 but 0.586 from 2, so 1 is nearer.' } }
             ],
-            explain: { vi: 'Vây bằng số chính phương rồi so với trung điểm để biết gần đầu nào hơn.', en: 'Bracket with perfect squares, then compare with the midpoint.' } }
+            explain: { vi: 'Vây bằng số chính phương rồi so với trung điểm để biết gần đầu nào hơn.', en: 'Bracket with perfect squares, then compare with the midpoint.' } },
+
+          { id: 'm7-re-apply-carpet-42', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Một tấm thảm hình vuông có diện tích 42 m² (minh hoạ). Làm tròn đến hàng đơn vị, cạnh tấm thảm dài khoảng bao nhiêu mét?', en: 'A square rug has area 42 m² (illustrative). Rounded to the nearest whole number, about how long is its side in metres?' },
+            figure: { svg: picCarpet42, alt: { vi: 'Tấm thảm hình vuông diện tích 42 m² cạnh √42 m đặt cạnh ba thẻ 6² = 36, 6,5² = 42,25 và 7² = 49.', en: 'A 42 m² square rug with side √42 m beside three cards showing 6² = 36, 6.5² = 42.25 and 7² = 49.' } },
+            options: [
+              { text: { vi: '6 m', en: '6 m' }, correct: true, feedback: { vi: 'Đúng. 6² = 36 < 42 < 42,25 = 6,5², nên 6 < √42 < 6,5, làm tròn được 6 m.', en: 'Right. 6² = 36 < 42 < 42.25 = 6.5², so 6 < √42 < 6.5, rounding to 6 m.' } },
+              { text: { vi: '7 m', en: '7 m' }, feedback: { vi: '42 nằm giữa 36 và 49, nhưng phải so với mốc giữa: 6,5² = 42,25 > 42 nên √42 < 6,5, làm tròn được 6 m.', en: '42 lies between 36 and 49, but check the midpoint: 6.5² = 42.25 > 42 so √42 < 6.5, rounding to 6 m.' } },
+              { text: { vi: '21 m', en: '21 m' }, feedback: { vi: 'Con lấy 42 : 2. Cạnh hình vuông là √42, số có bình phương bằng 42. Thử lại 21² = 441, quá xa 42.', en: 'You computed 42 ÷ 2. The side of a square is √42, whose square is 42. Note 21² = 441, far from 42.' } }
+            ],
+            explain: { vi: 'Ta có 6² = 36 < 42 < 42,25 = 6,5² < 49 = 7², nên 6 < √42 < 6,5. Cạnh thảm gần 6 m hơn (≈ 6,48 m).', en: 'Since 6² = 36 < 42 < 42.25 = 6.5² < 49 = 7², we get 6 < √42 < 6.5. The side is closer to 6 m (≈ 6.48 m).' } }
         ],
         mission: {
           vi: 'Con tìm một viên gạch vuông trong nhà (hoặc vẽ một hình vuông trên giấy). Đo cạnh a bằng thước, rồi đo đường chéo. Hình vuông cạnh 1 có đường chéo √2, nên đường chéo hình vuông cạnh a dài a · √2 ≈ a · 1,414. Con tính a · 1,414 rồi so với số đo, làm tròn đến hàng milimét. Nhờ bố mẹ đọc lại số đo.',

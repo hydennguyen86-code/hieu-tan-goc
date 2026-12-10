@@ -120,6 +120,48 @@
     return card(s + L(200, 230, 'rào ba cạnh, cạnh dài sát tường', 'fence on three sides, one long side on the wall', 18, MUTED), 262);
   })();
 
+
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, grade 7 unit 6, CC BY 4.0; words and pictures our own) ---------- */
+  function cellR(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+  function brace(x1, x2, y, up) { var d = up ? -10 : 10; return '<path d="M' + x1 + ',' + y + ' l0,' + d + ' L' + x2 + ',' + (y + d) + ' l0,' + (-d) + ' M' + ((x1 + x2) / 2) + ',' + (y + d) + ' l0,' + d + '" fill="none" stroke="' + MUTED + '" stroke-width="2.5"/>'; }
+  /* practice what-if: "3 more" vs "3 times" as tape diagrams */
+  var picWalkTimes = (function () {
+    var s = L(30, 20, 'Thêm 3 km', '3 km more', 18, ORANGE, 'start');
+    s += cellR(30, 44, 150, 42, '#dbeafe', BLUE) + F(105, 72, '12t', 20, BLUE) + cellR(180, 44, 52, 42, '#ffedd5', ORANGE) + F(206, 72, '3', 20, ORANGE) + F(315, 72, '12t + 3', 20, INK);
+    s += L(30, 108, 'Gấp 3 lần', '3 times', 18, GREEN, 'start');
+    [30, 126, 222].forEach(function (x) { s += cellR(x, 132, 96, 42, '#dcfce7', GREEN) + F(x + 48, 160, '12t', 20, GREEN); });
+    s += brace(30, 318, 182, false) + F(174, 222, '?', 22, RED);
+    return card(s, 232);
+  })();
+  /* practice find-error: two pen boxes, each x blue + 3 red */
+  var picPenBoxes = (function () {
+    var s = '';
+    [24, 212].forEach(function (x, i) {
+      s += L(x + 82, 34, 'Hộp ' + (i + 1), 'Box ' + (i + 1), 18, '#2563eb');
+      s += cellR(x, 64, 104, 64, '#dbeafe', '#2563eb') + cellR(x + 104, 64, 60, 64, '#fee2e2', '#2563eb') + F(x + 52, 104, 'x', 22, BLUE) + F(x + 134, 104, '3', 22, RED);
+    });
+    return card(s + F(200, 176, '2x + 3 ?', 22, RED), 220);
+  })();
+  /* apply: 3 notebooks at p plus 1 ruler at 6 */
+  var picNotebooks = (function () {
+    var s = L(158, 30, '3 quyển vở', '3 notebooks', 18, BLUE) + L(332, 30, '1 thước', '1 ruler', 18, ORANGE);
+    [26, 114, 202].forEach(function (x) { s += cellR(x, 66, 88, 54, '#dbeafe', BLUE) + F(x + 44, 101, 'p', 22, '#1d4ed8'); });
+    s += cellR(290, 66, 84, 54, '#ffedd5', ORANGE) + F(332, 101, '6', 22, ORANGE);
+    s += brace(26, 374, 128, false) + L(200, 182, '? nghìn đồng', '? thousand dong', 18, RED);
+    return card(s, 220);
+  })();
+  /* apply: same garden as a-fence, drawn at x = 3 m (37 px/m), gate 2 m = 74 px in the middle of the bottom side */
+  var picGate = (function () {
+    var s = '<rect x="70" y="38" width="259" height="10" fill="#64748b"/>' + L(62, 30, 'Tường', 'Wall', 18, MUTED, 'end');
+    s += '<rect x="70" y="48" width="259" height="111" fill="#dcfce7"/>';
+    s += '<path d="M70,48 L70,159 L163,159 M237,159 L329,159 L329,48" fill="none" stroke="' + GREEN + '" stroke-width="6"/>';
+    s += '<line x1="163" y1="159" x2="237" y2="159" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="6 5"/>';
+    s += L(200, 124, 'Cổng 2 m', 'Gate 2 m', 18, ORANGE);
+    s += F(56, 110, 'x', 20, GREEN, 'end') + F(344, 110, 'x', 20, GREEN, 'start');
+    s += brace(70, 329, 170, false) + F(200, 208, 'x + 4', 20, GREEN);
+    return card(s, 220);
+  })();
+
   /* ---------- summary map ---------- */
   var figMap = (function () {
     function cell(x, y, stroke, title, l1, l2) {
@@ -137,7 +179,7 @@
 
   KL.registerLesson({
     id: 'm7-algebraic-expressions',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Giá vé, chu vi, một câu lời văn đều viết được thành biểu thức có chữ. Con học cách đọc lời theo thứ tự và thử lại bằng vài con số.',
       'Ticket prices, a perimeter or a sentence can all become an expression with letters. Read the words in order, then test with a few numbers.'),
@@ -315,7 +357,26 @@
               { value: 30, feedback: q('Con nhân cả 3 km với 2. Chỉ phần đạp xe phụ thuộc t: 24 + 3.', 'You doubled the 3 km too. Only the cycling depends on t: 24 + 3.') }
             ],
             wrongFeedback: q('Thay t = 2 vào 12t + 3: nhân trước, cộng sau.', 'Put t = 2 into 12t + 3: multiply first, then add.'),
-            explain: q('12 · 2 + 3 = 24 + 3 = 27 km.', '12 · 2 + 3 = 24 + 3 = 27 km.') }
+            explain: q('12 · 2 + 3 = 24 + 3 = 27 km.', '12 · 2 + 3 = 24 + 3 = 27 km.') },
+          { id: 'm7-ae-whatif-walk', type: 'mcq', kind: 'what-if',
+            prompt: q('Ở câu trước, Bình đi thêm 3 km nên tổng là 12t + 3 (km). Nếu tổng quãng đường gấp 3 lần quãng đường đạp xe, biểu thức mới là gì?', 'Earlier, Binh walked 3 km more, giving 12t + 3 (km). If the total distance is 3 times the cycling distance, what is the new expression?'),
+            figure: { svg: picWalkTimes, alt: q('Hai sơ đồ thanh: hàng trên một thanh 12t nối thanh 3; hàng dưới ba thanh 12t bằng nhau kèm dấu hỏi.', 'Two tape diagrams: top row has one 12t bar plus a 3 bar; bottom row has three equal 12t bars with a question mark.') },
+            options: [
+              { text: q('3 · 12t = 36t (km)', '3 · 12t = 36t (km)'), correct: true, feedback: q('Đúng. Gấp 3 lần nghĩa là có 3 đoạn bằng nhau, mỗi đoạn 12t, nên tổng là 3 · 12t = 36t.', 'Right. Three times means 3 equal bars of 12t each, so the total is 3 · 12t = 36t.') },
+              { text: q('12t + 3 (km)', '12t + 3 (km)'), feedback: q('Cộng 3 là nhiều hơn 3 km, không phải gấp 3 lần. Gấp 3 lần phải nhân với 3.', 'Adding 3 means 3 km more, not 3 times as far. Three times means multiplying by 3.') },
+              { text: q('12(t + 3) (km)', '12(t + 3) (km)'), feedback: q('Biểu thức này là đạp xe thêm 3 giờ nữa, không phải tổng quãng đường gấp 3 lần.', 'That means cycling for 3 more hours, not tripling the cycling distance.') }
+            ],
+            explain: q('“Thêm 3” là phép cộng (+ 3), còn “gấp 3 lần” là phép nhân (· 3). Nhìn sơ đồ thanh sẽ phân biệt ngay.', '“3 more” is addition (+ 3), while “3 times” is multiplication (· 3). A tape diagram separates them at a glance.') },
+
+          { id: 'm7-ae-err-bracket', type: 'mcq', kind: 'find-error',
+            prompt: q('Hà mua 2 hộp bút giống nhau, mỗi hộp có x bút xanh và 3 bút đỏ. Hà viết tổng số bút là 2x + 3. Hà sai ở đâu?', 'Ha buys 2 identical pen boxes, each with x blue pens and 3 red pens. She writes 2x + 3 for the total. What is her mistake?'),
+            figure: { svg: picPenBoxes, alt: q('Hai thanh hình chữ nhật là Hộp 1 và Hộp 2, mỗi hộp gồm hai ô ghi x và 3; bên dưới ghi 2x + 3 kèm dấu hỏi.', 'Two rectangular bars for Box 1 and Box 2, each split into x and 3; below is 2x + 3 with a question mark.') },
+            options: [
+              { text: q('Thiếu ngoặc: đúng là 2(x + 3) vì mỗi hộp có 3 bút đỏ', 'Missing brackets: it must be 2(x + 3) since both boxes have 3 red pens'), correct: true, feedback: q('Đúng. Hai hộp nghĩa là có 2 lần (x + 3), nên cả x bút xanh lẫn 3 bút đỏ đều được nhân 2.', 'Right. Two boxes mean 2 groups of (x + 3), so both x blue pens and 3 red pens are doubled.') },
+              { text: q('Phải viết 2x + 6 chứ không phải 2(x + 3)', 'It must be 2x + 6, not 2(x + 3)'), feedback: q('Cả 2(x + 3) và 2x + 6 đều bằng nhau. Lỗi của Hà là viết 2x + 3 nên thiếu 3 bút đỏ của hộp thứ hai.', 'Both 2(x + 3) and 2x + 6 are equal. Ha\'s error is writing 2x + 3, missing 3 red pens from box 2.') },
+              { text: q('Hà viết đúng, tổng là 2x + 3 bút', 'Ha is right, the total is 2x + 3 pens'), feedback: q('Thử x = 5: mỗi hộp có 8 bút, 2 hộp là 16 bút. Còn 2 · 5 + 3 chỉ ra 13 bút.', 'Try x = 5: each box has 8 pens, so 2 boxes have 16. Yet 2 · 5 + 3 gives only 13.') }
+            ],
+            explain: q('Khi cả một tổng (x + 3) lặp lại 2 lần, phải đặt ngoặc: 2(x + 3) = 2x + 6. Nếu bỏ ngoặc thành 2x + 3 thì thiếu 3 bút của hộp thứ hai.', 'When a whole sum (x + 3) repeats twice, use brackets: 2(x + 3) = 2x + 6. Without brackets, 2x + 3 leaves out 3 pens from the second box.') }
         ]
       },
 
@@ -352,7 +413,27 @@
               { text: q('25x + 5', '25x + 5'), feedback: q('“Hơn 25 tuổi” là cộng 25, không phải nhân 25. Thử x = 10: mẹ 35 tuổi chứ không phải 250.', '“25 years older” means add 25, not times 25. Try x = 10: Mum is 35, not 250.') },
               { text: q('x + 20', 'x + 20'), feedback: q('Sau 5 năm tuổi tăng thêm 5, không giảm 5.', 'In 5 years the age goes up by 5, not down.') }
             ],
-            explain: q('Tuổi mẹ nay: x + 25. Sau 5 năm: (x + 25) + 5 = x + 30.', 'Mum now: x + 25. In 5 years: (x + 25) + 5 = x + 30.') }
+            explain: q('Tuổi mẹ nay: x + 25. Sau 5 năm: (x + 25) + 5 = x + 30.', 'Mum now: x + 25. In 5 years: (x + 25) + 5 = x + 30.') },
+
+          { id: 'm7-ae-apply-notebook', type: 'mcq', kind: 'real-world',
+            prompt: q('Nam mua 3 quyển vở giống nhau, mỗi quyển giá p nghìn đồng, và 1 chiếc thước giá 6 nghìn đồng (minh hoạ). Biểu thức nào cho tổng số tiền Nam phải trả (nghìn đồng)?', 'Nam buys 3 identical notebooks at p thousand dong each, plus 1 ruler for 6 thousand dong (illustrative). Which expression gives his total cost in thousand dong?'),
+            figure: { svg: picNotebooks, alt: q('Sơ đồ thanh gồm 3 ô bằng nhau ghi p và 1 ô ghi 6, bên dưới có dấu hỏi cho tổng số tiền.', 'A tape diagram with 3 equal cells labelled p and 1 cell labelled 6, with a question mark below for the total.') },
+            options: [
+              { text: q('3p + 6', '3p + 6'), correct: true, feedback: q('Đúng. Tiền 3 quyển vở là 3p nghìn đồng, cộng thêm 6 nghìn đồng tiền thước thành 3p + 6.', 'Right. Three notebooks cost 3p thousand dong, plus 6 thousand dong for the ruler gives 3p + 6.') },
+              { text: q('3(p + 6)', '3(p + 6)'), feedback: q('3(p + 6) nghĩa là mua 3 chiếc thước, nhưng Nam chỉ mua 1 chiếc thước thôi.', '3(p + 6) means buying 3 rulers, but Nam bought only 1 ruler.') },
+              { text: q('p + 9', 'p + 9'), feedback: q('Con đang cộng 3 + 6 = 9. Số 3 là số quyển vở nên phải nhân với giá p.', 'You added 3 + 6 = 9. The 3 is the number of notebooks, so it multiplies the price p.') }
+            ],
+            explain: q('Phần lặp lại 3 lần là giá vở p, còn tiền thước 6 chỉ tính một lần, nên tổng là 3p + 6.', 'Only the notebook price p repeats 3 times; the 6 for the ruler is added once, giving 3p + 6.') },
+
+          { id: 'm7-ae-apply-gate', type: 'mcq', kind: 'real-world',
+            prompt: q('Vẫn mảnh vườn ở câu hàng rào: dài x + 4 (m), rộng x (m), rào ba cạnh. Nếu chừa cổng rộng 2 m không rào, cần mua bao nhiêu mét lưới?', 'Using the same garden (length x + 4 m, width x m, fenced on three sides), if you leave a 2 m gate unfenced, how many metres of fencing do you need?'),
+            figure: { svg: picGate, alt: q('Mảnh vườn chữ nhật sát tường trên, hai cạnh bên ghi x, cạnh dưới dài x + 4 có chừa một cổng 2 m ở giữa đúng tỉ lệ.', 'A rectangular garden against a top wall, side lengths x, bottom length x + 4 with a proportionally drawn 2 m gate gap in the middle.') },
+            options: [
+              { text: q('3x + 2 (m)', '3x + 2 (m)'), correct: true, feedback: q('Đúng. Ba cạnh rào dài (x + 4) + x + x = 3x + 4, trừ đi cổng 2 m còn 3x + 2.', 'Right. The three sides total (x + 4) + x + x = 3x + 4; subtracting the 2 m gate leaves 3x + 2.') },
+              { text: q('3x + 6 (m)', '3x + 6 (m)'), feedback: q('Con cộng thêm 2 m thay vì trừ đi. Chỗ cổng không rào nên phải bớt 2 m lưới.', 'You added 2 m instead of subtracting. The gate is left open, so subtract 2 m of fencing.') },
+              { text: q('4x + 6 (m)', '4x + 6 (m)'), feedback: q('Một cạnh dài đã sát tường nên không rào, và phải trừ đi cổng 2 m chứ không cộng.', 'One long side is against the wall and needs no fence, and the 2 m gate must be subtracted.') }
+            ],
+            explain: q('Tổng ba cạnh cần rào là 3x + 4 (m). Bớt đoạn cổng 2 m thì phần lưới cần mua là (3x + 4) − 2 = 3x + 2 (m).', 'The three sides total 3x + 4 (m). Taking off the 2 m gate leaves (3x + 4) − 2 = 3x + 2 (m) of fencing.') }
         ],
         mission: q('Con chọn ba món đồ ở nhà có giá khác nhau, gọi số lượng mỗi món là a, b, c, rồi viết biểu thức tổng tiền. Thử lại với một bộ số do bố mẹ chọn.',
           'Pick three things at home with different prices, call how many of each a, b and c, and write the total cost as an expression. Test it with numbers a parent chooses.')

@@ -204,6 +204,38 @@
   }
   var picCards = card(cardsBox([2, 4, 6, 8]) + label(200, 186, 'rút ngẫu nhiên 1 thẻ', 'draw one card at random', 20, INK));
   var picCards1357 = card(cardsBox([1, 3, 5, 7]) + label(200, 186, 'rút ngẫu nhiên 1 thẻ', 'draw one card at random', 20, INK));
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, grade 7 unit 8 "Probability and Sampling", CC BY 4.0; words and pictures our own) ---------- */
+  function smallCard(x, y, w, h, n, size, stroke, dash) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="7" fill="#fff" stroke="' + (stroke || INK) + '" stroke-width="3"' + (dash ? ' stroke-dasharray="6 4"' : '') + ' class="num-card"/>' +
+      label(x + w / 2, y + h / 2 + 8, String(n), String(n), size, INK);
+  }
+  /* practice what-if: box of cards 2, 4, 6, 8 plus one more card 10 */
+  var picAddCard = card('<rect x="14" y="54" width="264" height="96" rx="10" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' +
+    [2, 4, 6, 8].map(function (n, i) { return smallCard(26 + i * 64, 66, 52, 72, n, 24, BLUE); }).join('') +
+    smallCard(326, 66, 52, 72, 10, 24, '#ea580c', true) +
+    label(352, 40, 'thêm 1 thẻ', '+1 card', 18, '#c2410c') +
+    '<path d="M330,150 Q300,180 270,150" fill="none" stroke="#ea580c" stroke-width="3.5"/><path d="M270,150 l12,2 M270,150 l3,11" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>' +
+    label(146, 194, '1/4 → ?', '1/4 → ?', 20, PURPLE));
+  /* apply: box of 7 cards numbered 1..7, ask for card 9 */
+  var picSevenCards = card('<rect x="20" y="44" width="360" height="104" rx="10" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' +
+    [1, 2, 3, 4, 5, 6, 7].map(function (n, i) { return smallCard(36 + i * 48, 64, 40, 66, n, 22, INK); }).join('') +
+    label(200, 186, 'Rút thẻ số 9: P = ?', 'Draw card 9: P = ?', 18, PURPLE));
+  /* apply: spinner with 5 equal parts vs bag with 9 numbered marbles */
+  function marbles9() {
+    var s = '<path d="M262,86 C226,112 230,186 296,186 C362,186 366,112 330,86 Z" fill="#fef3c7" stroke="' + GOLD + '" stroke-width="3"/>' +
+      '<path d="M258,82 Q296,94 334,82" fill="none" stroke="' + GOLD + '" stroke-width="5" stroke-linecap="round"/>';
+    for (var i = 0; i < 9; i++) {
+      var x = 268 + (i % 3) * 28, y = 112 + Math.floor(i / 3) * 26;
+      s += '<circle cx="' + x + '" cy="' + y + '" r="12" fill="#e9d5ff" stroke="' + PURPLE + '" stroke-width="2" class="marble"/>' +
+        '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + INK + '">' + (i + 1) + '</text>';
+    }
+    return s;
+  }
+  var picSpinnerBag = card('<rect x="18" y="12" width="172" height="202" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+    '<rect x="210" y="12" width="172" height="202" rx="10" fill="#faf5ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+    label(104, 36, 'Trò A', 'Game A', 18, BLUE) + label(296, 36, 'Trò B', 'Game B', 18, PURPLE) +
+    wheel(104, 112, 50, 5, 18) + needle(104, 112, 40, 20) + '<g transform="translate(0,-12)">' + marbles9() + '</g>' +
+    label(104, 186, '5 phần → ?', '5 parts → ?', 18, INK) + label(296, 186, '9 bi → ?', '9 marbles → ?', 18, INK));
   var figFair = card(wheel(120, 110, 92, 8, 22, ['#bfdbfe', '#bfdbfe', '#bfdbfe', '#bfdbfe', '#fed7aa', '#fed7aa', '#fed7aa', '#fed7aa']) + needle(120, 110, 74, 233) +
     '<rect x="224" y="52" width="22" height="22" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>' + label(254, 70, 'An: 1, 2, 3, 4', 'An: 1, 2, 3, 4', 18, INK, 'start') +
     '<rect x="224" y="122" width="22" height="22" fill="#fed7aa" stroke="' + INK + '" stroke-width="2"/>' + label(254, 140, 'Bình: 5, 6, 7, 8', 'Binh: 5, 6, 7, 8', 18, INK, 'start'));
@@ -213,7 +245,7 @@
 
   KL.registerLesson({
     id: 'm7-probability',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Gieo 5 lần chưa ra mặt 6, lần sau có “đến lượt” ra 6 không? Con sẽ đo khả năng xảy ra của một biến cố bằng một con số.', 'Five rolls and no six: is a six “due” next? Learn to measure how likely an event is with a number.'),
 
@@ -426,6 +458,17 @@
             ],
             explain: q('k phần bằng nhau thì mỗi phần 1/k. Càng nhiều phần, mỗi phần càng ít khả năng.', 'k equal parts give 1/k each. More parts, each part less likely.') },
 
+          { id: 'm7-pr-whatif-add-card', type: 'mcq', kind: 'what-if',
+            prompt: q('Hộp có 4 thẻ 2, 4, 6, 8, xác suất rút thẻ 4 là 1/4. Thêm 1 thẻ cùng cỡ, ghi số 10 vào hộp, xác suất rút thẻ 4 đổi thế nào?', 'The box has 4 cards (2, 4, 6, 8), so drawing card 4 has probability 1/4. If one card of the same size numbered 10 is added, how does the probability of drawing 4 change?'),
+            figure: { svg: picAddCard,
+              alt: q('Hộp chứa bốn thẻ 2, 4, 6, 8 và một mũi tên bỏ thêm thẻ cùng cỡ ghi số 10 vào hộp; bên dưới ghi 1/4 mũi tên dấu hỏi.', 'A box with cards 2, 4, 6, 8 and an arrow adding a same-size card numbered 10; below reads 1/4 → ?.') },
+            options: [
+              { text: q('Giảm từ 1/4 xuống 1/5', 'It drops from 1/4 to 1/5'), correct: true, feedback: q('Đúng. Hộp giờ có 5 thẻ đồng khả năng, luôn rút đúng 1 thẻ, nên mỗi thẻ có xác suất 1/5 (< 1/4).', 'Right. The box now has 5 equally likely cards and one is drawn, so each has probability 1/5 (< 1/4).') },
+              { text: q('Tăng từ 1/4 lên 1/5', 'It rises from 1/4 to 1/5'), feedback: q('Mẫu số tăng từ 4 lên 5 làm phân số nhỏ đi: 1/5 < 1/4. Thêm thẻ khác thì càng khó rút trúng thẻ 4.', 'A larger denominator makes a smaller fraction: 1/5 < 1/4. Adding another card makes drawing 4 less likely.') },
+              { text: q('Không đổi, vẫn là 1/4', 'No change, still 1/4'), feedback: q('Số thẻ trong hộp đã tăng lên 5, nên không còn 4 khả năng như cũ mà là 5 khả năng đồng khả năng.', 'The box now holds 5 cards, so there are 5 equally likely outcomes instead of 4.') }
+            ],
+            explain: q('Thêm 1 thẻ tạo thành 5 biến cố đồng khả năng, nên xác suất rút thẻ số 4 giảm từ 1/4 xuống 1/5.', 'Adding 1 card gives 5 equally likely outcomes, so the probability of drawing card 4 drops from 1/4 to 1/5.') },
+
           { id: 'p-percent', type: 'numeric', kind: 'compute',
             prompt: q('Vòng quay chia 4 phần bằng nhau. Xác suất mũi tên dừng ở số 2 bằng bao nhiêu phần trăm?', 'A spinner has 4 equal parts. What is the probability, as a percentage, that it stops on 2?'),
             answer: 25, tolerance: 0, unit: q('%', '%'),
@@ -471,7 +514,29 @@
               { text: q('Chắc chắn ngày mai trời không mưa', 'It certainly will not rain tomorrow'), feedback: q('Chỉ xác suất 0 mới là không thể. 20% vẫn có thể mưa.', 'Only probability 0 means impossible. With 20% it can still rain.') },
               { text: q('Ngày mai chỉ mưa trong 20% thời gian', 'It will rain for 20% of the day'), feedback: q('20% nói về khả năng có mưa, không nói mưa bao lâu.', '20% is about how likely rain is, not how long it lasts.') }
             ],
-            explain: q('Xác suất càng gần 0 thì càng ít khả năng, nhưng khác 0 thì vẫn có thể xảy ra.', 'The closer to 0, the less likely; but anything above 0 can still happen.') }
+            explain: q('Xác suất càng gần 0 thì càng ít khả năng, nhưng khác 0 thì vẫn có thể xảy ra.', 'The closer to 0, the less likely; but anything above 0 can still happen.') },
+
+          { id: 'm7-pr-apply-impossible-card', type: 'mcq', kind: 'real-world',
+            prompt: q('Một hộp 7 thẻ cùng cỡ ghi các số từ 1 đến 7 (minh hoạ). Rút ngẫu nhiên một thẻ. Xác suất rút được thẻ số 9 là bao nhiêu?', 'A box holds 7 same-size cards numbered 1 to 7 (illustrative). One card is drawn at random. What is the probability of drawing card 9?'),
+            figure: { svg: picSevenCards,
+              alt: q('Hộp chứa 7 tấm thẻ ghi các số từ 1 đến 7 và câu hỏi xác suất rút thẻ số 9 bên dưới.', 'A box containing 7 cards numbered 1 to 7 with a question below asking the probability of drawing card 9.') },
+            options: [
+              { text: q('0 (biến cố không thể)', '0 (impossible event)'), correct: true, feedback: q('Đúng. Trong hộp chỉ có các số từ 1 đến 7, không có thẻ số 9 nên biến cố này không thể xảy ra, xác suất bằng 0.', 'Right. The box only has numbers 1 to 7 and no card 9, so this event is impossible and has probability 0.') },
+              { text: q('1/7', '1/7'), feedback: q('1/7 là xác suất rút mỗi thẻ CÓ trong hộp (từ 1 đến 7). Thẻ số 9 không nằm trong hộp nên xác suất là 0.', '1/7 is the probability for each card IN the box (1 to 7). Card 9 is not in the box, so its probability is 0.') },
+              { text: q('1/9', '1/9'), feedback: q('Số 9 là số ghi cần tìm, không phải số thẻ trong hộp. Vì không có thẻ số 9 nào nên xác suất bằng 0.', '9 is the target number, not the count of cards. With no card 9 in the box, the probability is 0.') }
+            ],
+            explain: q('Hộp chỉ chứa thẻ 1, 2, 3, 4, 5, 6, 7. Biến cố “rút được thẻ số 9” là biến cố không thể nên có xác suất bằng 0.', 'The box only holds cards 1 through 7. Drawing card 9 is an impossible event, so its probability is 0.') },
+
+          { id: 'm7-pr-apply-spinner-vs-bag', type: 'mcq', kind: 'real-world',
+            prompt: q('Hai trò công bằng (minh hoạ): trò A quay vòng 5 phần đều chọn ô 1; trò B rút 1 bi từ túi 9 bi ghi 1–9 chọn bi 1. Trò nào dễ trúng hơn?', 'Two fair games (illustrative): Game A spins a 5-equal-part spinner for 1; Game B draws 1 marble from a bag of 9 numbered 1–9 for 1. Which is easier to win?'),
+            figure: { svg: picSpinnerBag,
+              alt: q('Hai khung so sánh: Trò A vẽ vòng quay 5 phần bằng nhau và Trò B vẽ túi 9 viên bi cùng cỡ, mỗi khung có dấu hỏi xác suất.', 'Two boxes comparing Game A (a 5-equal-part spinner) and Game B (a bag of 9 equal marbles), each with a probability question mark.') },
+            options: [
+              { text: q('Trò A, vì 1/5 lớn hơn 1/9', 'Game A, because 1/5 is greater than 1/9'), correct: true, feedback: q('Đúng. Vòng quay có 5 phần đồng khả năng (1/5), túi bi có 9 khả năng (1/9); vì 1/5 > 1/9 nên trò A dễ trúng hơn.', 'Right. The spinner gives 1/5 and the marble bag gives 1/9; since 1/5 > 1/9, Game A is easier to win.') },
+              { text: q('Trò B, vì 9 lớn hơn 5', 'Game B, because 9 is greater than 5'), feedback: q('9 là số kết quả đồng khả năng ở mẫu số. Mẫu số càng lớn thì xác suất 1/k càng nhỏ: 1/9 < 1/5.', '9 is the denominator. A larger denominator gives a smaller probability 1/k: 1/9 < 1/5.') },
+              { text: q('Như nhau, vì đều chọn đúng số 1', 'The same, since both pick number 1'), feedback: q('Chọn 1 trong 5 phần dễ trúng hơn chọn 1 trong 9 viên bi, nên 1/5 khác 1/9.', 'Hitting 1 out of 5 equal sectors is more likely than 1 out of 9 marbles, so 1/5 ≠ 1/9.') }
+            ],
+            explain: q('Xác suất trúng trò A là 1/5, trò B là 1/9. Vì 1/5 > 1/9, trò A có khả năng trúng cao hơn.', 'Game A has probability 1/5 and Game B has 1/9. Since 1/5 > 1/9, Game A is more likely to win.') }
         ],
         mission: q('Con tung một đồng xu 20 lần và ghi lại mỗi lần sấp hay ngửa. Có lúc nào ra cùng một mặt 3 lần liền không? Gộp kết quả của cả nhà: tỉ lệ mặt ngửa có gần 1/2 hơn không?', 'Toss a coin 20 times and write down heads or tails each time. Did the same side ever come up 3 times in a row? Add up the whole family\'s tosses: is the share of heads closer to 1/2?')
       },

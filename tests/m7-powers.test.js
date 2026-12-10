@@ -18,7 +18,7 @@ test('lesson registers, validates clean and stays Bài 3 only', () => {
   assert.ok(lesson, 'lesson loaded');
   assert.equal(KL.validate.lesson(lesson).length, 0, 'validator errors: ' + KL.validate.lesson(lesson).join(' | '));
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   assert.equal(lesson.minutes, 30);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms count');
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
@@ -448,4 +448,27 @@ test('widget: Vietnamese stays in the HTML layer and SVG text is at least 28 px'
   assert.ok(msg, 'an instruction line exists');
   assert.match(msg.textContent, /[àáâãèé]/, 'its words are Vietnamese (HTML, not drawn)');
   assert.ok(w.role('readout').textContent.length > 20, 'readout is HTML too');
+});
+
+/* Nguồn mở đợt 3 (10/12/2026; Illustrative Mathematics 6–8, grade 8 unit 7, CC BY 4.0, idea only). */
+test('open-source round 3: new items sit in the right place and pictures hide the answers', () => {
+  const p = steps.practice.questions.map((q) => q.id), a = steps.apply.questions.map((q) => q.id);
+  assert.equal(p.slice(p.indexOf('p-whatif'), p.indexOf('p-whatif') + 3).join(), 'p-whatif,m7-pw-err-base,m7-pw-whatif-exp');
+  assert.equal(a.slice(a.indexOf('a-sign'), a.indexOf('a-sign') + 3).join(), 'a-sign,m7-pw-apply-bacteria-ratio,m7-pw-apply-cube-double');
+  assert.ok(p.length <= 8 && steps.apply.questions.filter((q) => q.type !== 'open').length <= 5);
+  const get = (id) => [...steps.practice.questions, ...steps.apply.questions].find((q) => q.id === id);
+  assert.equal(get('m7-pw-whatif-exp').kind, 'what-if');
+  assert.equal(get('m7-pw-err-base').kind, 'find-error');
+  const svgOf = (id) => get(id).figure.svg;
+  assert.equal((svgOf('m7-pw-err-base').match(/>−6</g) || []).length, 5, 'five factors of −6 drawn');
+  assert.equal((svgOf('m7-pw-whatif-exp').match(/>−2</g) || []).length, 6, 'six factors of −2 drawn');
+  assert.doesNotMatch(svgOf('m7-pw-err-base'), /7 776|\(−6\)⁵/);
+  assert.doesNotMatch(svgOf('m7-pw-whatif-exp'), />16</);
+  assert.doesNotMatch(svgOf('m7-pw-apply-bacteria-ratio'), />4</);
+  assert.doesNotMatch(svgOf('m7-pw-apply-cube-double'), /1 000|>8</);
+  ['m7-pw-err-base', 'm7-pw-whatif-exp', 'm7-pw-apply-bacteria-ratio', 'm7-pw-apply-cube-double'].forEach((id) => {
+    const sizes = [...svgOf(id).replace(/<text class="en"[^>]*>/g, "").matchAll(/font-size="(\d+)"/g)].map((m) => +m[1]);
+    assert.ok(sizes.length && sizes.every((s) => s >= 18), id + ' sizes ' + sizes);
+    assert.equal(get(id).options.filter((o) => o.correct).length, 1, id);
+  });
 });
