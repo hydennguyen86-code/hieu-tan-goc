@@ -61,7 +61,7 @@
     S('cong-sum', 'm7-congruent-triangles', 'tổng ba góc của tam giác', 'the angle sum of a triangle', 'p-angle p-equal-base p-two-obtuse p-sum-error a-plot'),
     S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included m7-ct-chk-err-order p-scale p-ssa p-order p-asa a-frames a-hinge a-case-sort a-proof-order a-own'),
     S('box-cube', 'm7-prisms', 'hình hộp chữ nhật, hình lập phương: yếu tố và thể tích', 'rectangular prisms and cubes: parts and volume', 'p-cube p-cube-volume p-box-parts'),
-    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-net a-cover'),
+    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-net a-cover m7-pri-chk-net-prism'),
     S('prism-volume', 'm7-prisms', 'thể tích lăng trụ đứng', 'volume of right prisms', 'p-double a-trapezium a-own'),
     S('prism-lateral', 'm7-prisms', 'diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng', 'lateral area of boxes, cubes and right prisms', 'p-lateral-box p-lateral-err p-lateral-shape a-lateral-prism a-lateral-cube a-box-paper'),
     /* lessons of the đợt 8 handoff (PR #22) */
