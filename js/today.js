@@ -73,7 +73,7 @@
     S('real-line', 'm7-real', 'vị trí số thực trên trục số', 'placing real numbers on the number line', 'c-line a-line'),
     S('real-round', 'm7-real', 'cách làm tròn số', 'rounding numbers', 'p-round p-whatif m7-re-chk-approx-r2'),
     S('data-kind', 'm7-data', 'loại dữ liệu và cách thu thập cho đại diện', 'kinds of data and collecting a fair sample', 'bus-line classify-rows representative predict connect-grade3 a-own'),
-    S('data-pie', 'm7-data', 'cách đọc và vẽ biểu đồ hình quạt tròn', 'reading and drawing pie charts', 'what-sector-means count-not-percent sector-angle two-classes breakfast-angle pie-or-line a-chart-sort'),
+    S('data-pie', 'm7-data', 'cách đọc và vẽ biểu đồ hình quạt tròn', 'reading and drawing pie charts', 'what-sector-means count-not-percent sector-angle two-classes breakfast-angle pie-or-line a-chart-sort m7-da-chk-pick-pair m7-da-apply-angle-to-pct'),
     S('data-line', 'm7-data', 'cách đọc biểu đồ đoạn thẳng', 'reading line graphs', 'steepest rain-gap between-points'),
     /* m7-data-problems (T7-TK-3; Gemini soạn, Claude rà) */
     S('dp-check', 'm7-data-problems', 'số liệu vô lí và biểu đồ gây hiểu lầm', 'invalid data and misleading charts', 'c-pie-total c-axis-line p-connect p-pie-105 p-axis-zero p-walkers p-negative a-battery a-sample p-error-sort a-own'),

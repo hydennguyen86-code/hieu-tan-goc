@@ -155,6 +155,57 @@
       labels: [q('Phở', 'Pho'), q('Bánh mì', 'Bread'), q('Xôi', 'Sticky rice'), q('Cháo', 'Porridge')] });
   }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, grade 6 unit 8 and grade 7 unit 8, CC BY 4.0; words and pictures our own) ---------- */
+  /* why: pie chart beside line graph, which one for which data */
+  function picChooseChart() {
+    var s = '<rect x="16" y="14" width="178" height="214" rx="14" fill="#f5f3ff" stroke="' + PURPLE + '" stroke-width="3"/>' +
+      '<rect x="206" y="14" width="178" height="214" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3"/>';
+    s += T(105, 42, 'Quạt tròn', 'Pie chart', { size: 20, fill: PURPLE });
+    M.slices([40, 30, 20, 10]).forEach(function (x, i) {
+      s += '<path d="' + M.sectorPath(105, 126, 44, x.from, x.to) + '" fill="' + M.COLORS[i] + '" stroke="#f8fafc" stroke-width="2"/>';
+    });
+    s += T(105, 196, 'Tổng = 100%', 'Total = 100%', { size: 20, fill: INK });
+    s += T(295, 42, 'Đoạn thẳng', 'Line graph', { size: 20, fill: ORANGE });
+    s += '<path d="M228,82 V170 H368" fill="none" stroke="' + MUTED + '" stroke-width="3" stroke-linecap="round"/>';
+    var pts = [[246, 150], [282, 112], [318, 132], [354, 92]];
+    s += '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linejoin="round"/>';
+    pts.forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + ORANGE + '"/>'; });
+    s += T(295, 196, 'Theo thời gian', 'Over time', { size: 20, fill: INK });
+    return card(s, 242);
+  }
+  /* why check: two small data tables, no chart drawn so the answer is not shown */
+  function picPickPair() {
+    var s = '<rect x="16" y="14" width="178" height="224" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>' +
+      '<rect x="206" y="14" width="178" height="224" rx="14" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="3"/>';
+    s += T(105, 42, '(1) Chi tiêu', '(1) Spending', { size: 20, fill: BLUE });
+    ['45%', '25%', '20%', '10%'].forEach(function (v, i) { s += T(105, 92 + i * 26, v, null, { size: 20, weight: 700 }); });
+    s += T(105, 204, 'Tổng 100%', 'Total 100%', { size: 20, fill: BLUE });
+    s += T(295, 42, '(2) Mượn sách', '(2) Book loans', { size: 20, fill: GREEN });
+    ['T2', 'T3', 'T4', 'T5', 'T6'].forEach(function (d, i) {
+      var y = 92 + i * 28;
+      s += '<text x="250" y="' + y + '" text-anchor="middle" font-size="20" font-weight="700" fill="' + MUTED + '">' + d + '</text>' +
+        '<text x="330" y="' + y + '" text-anchor="middle" font-size="20" font-weight="800" fill="' + INK + '">' + [18, 24, 20, 30, 26][i] + '</text>';
+    });
+    s += T(386, 258, 'Minh hoạ', 'Illustrative', { size: 18, fill: MUTED, anchor: 'end' });
+    return card(s, 282);
+  }
+  /* apply: a 126° sector, find the percentage */
+  function picAngleToPct() {
+    var cx = 124, cy = 120, r = 76;
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>' +
+      '<path d="' + M.sectorPath(cx, cy, r, 0, 126) + '" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>';
+    var a0 = M.pol(cx, cy, 26, 0), a1 = M.pol(cx, cy, 26, 126);
+    s += '<path d="M' + a0.x + ',' + a0.y + ' A26,26 0 0 1 ' + a1.x + ',' + a1.y + '" fill="none" stroke="' + RED + '" stroke-width="2.5"/>';
+    var m = M.pol(cx, cy, 58, 52), k = M.pol(cx, cy, 40, 92);
+    s += T(m.x, m.y + 7, '?%', null, { size: 22, fill: BLUE });
+    s += T(k.x, k.y + 7, '126°', null, { size: 20, fill: RED });
+    s += T(306, 70, 'Cầu lông', 'Badminton', { size: 20, fill: BLUE });
+    s += T(306, 134, '360° ↔ 100%', null, { size: 20 });
+    s += T(306, 176, '126° ↔ ?%', null, { size: 20, fill: RED });
+    s += T(386, 222, 'Minh hoạ', 'Illustrative', { size: 18, fill: MUTED, anchor: 'end' });
+    return card(s, 246);
+  }
+
   /* --- the one-picture map of the lesson (step 4) --- */
   function picMap() {
     var s = '<rect x="120" y="12" width="160" height="58" rx="14" fill="#e0e7ff" stroke="' + BLUE + '" stroke-width="3"/>' + T(200, 38, 'Dữ liệu', 'Data', { size: 22 });
@@ -178,7 +229,7 @@
 
   KL.registerLesson({
     id: 'm7-data',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: q('Biểu đồ quạt ghi 40% nghĩa là bao nhiêu bạn? Con phân loại dữ liệu, xem mẫu có đại diện không, rồi đọc biểu đồ quạt tròn và biểu đồ đoạn thẳng.',
       'A pie chart says 40%: how many students is that? Sort data into kinds, check that a sample is representative, then read pie charts and line graphs.'),
@@ -316,6 +367,11 @@
             ]
           },
           {
+            type: 'figure', svg: picChooseChart(),
+            alt: q('Hai thẻ song song: bên trái là biểu đồ quạt tròn chia 4 phần tổng 100%, bên phải là biểu đồ đoạn thẳng theo thời gian.', 'Two side-by-side cards: left shows a 4-sector pie chart totalling 100%, right shows a line graph over time.'),
+            caption: q('So tỉ lệ từng phần trong 100% thì dùng quạt tròn; theo dõi tăng giảm theo thời gian thì dùng đoạn thẳng.', 'Use a pie chart for shares of a 100% whole; use a line graph to track rises and falls over time.')
+          },
+          {
             type: 'callout', kind: 'myth',
             text: q('Đoạn nối tháng 5 (60 mm) và tháng 6 (120 mm) đi qua mức 90 mm, nhưng không ai đo được 90 mm ở "giữa hai tháng". Đoạn thẳng chỉ cho thấy tăng hay giảm.',
               'The segment from month 5 (60 mm) to month 6 (120 mm) passes 90 mm, but nobody measured 90 mm "between the months". A segment only shows a rise or a fall.')
@@ -331,6 +387,19 @@
               ],
               explain: q('Mức tăng là hiệu hai tháng liền nhau. Độ dốc của đoạn thẳng cho biết tăng nhanh hay chậm.', 'A rise is the difference of two neighbouring months. The slope of a segment shows how fast it grows.'),
               figure: { svg: picLine({ marks: [2, 3] }), alt: q('Biểu đồ lượng mưa, tháng 5 và tháng 6 tô đỏ.', 'The rain graph with months 5 and 6 in red.') }
+            }
+          },
+          {
+            type: 'check', question: {
+              id: 'm7-da-chk-pick-pair', type: 'mcq', kind: 'explain',
+              prompt: q('Hai bảng số liệu (minh hoạ): (1) Tỉ lệ % chi tiêu 4 mục (tổng 100%); (2) Lượt mượn sách từ thứ Hai đến thứ Sáu. Chọn biểu đồ nào cho (1), (2)?', 'Two tables (illustrative): (1) Monthly spending shares across 4 items (total 100%); (2) Library books borrowed from Monday to Friday. Which charts best fit (1) and (2)?'),
+              options: [
+                { text: q('(1) Quạt tròn, (2) Đoạn thẳng', '(1) Pie chart, (2) Line graph'), correct: true, feedback: q('Đúng. Bảng (1) so các phần trong tổng 100% nên dùng quạt tròn; bảng (2) theo ngày trong tuần nên dùng đoạn thẳng.', 'Right. Table (1) compares parts of 100% (pie chart); table (2) tracks daily changes across the week (line graph).') },
+                { text: q('(1) Đoạn thẳng, (2) Quạt tròn', '(1) Line graph, (2) Pie chart'), feedback: q('Con đổi ngược hai loại. Chi tiêu 4 mục không có trục thời gian, còn lượt mượn sách qua các ngày cần trục thời gian.', 'You swapped them. Spending shares have no time axis, while daily book loans need a time axis.') },
+                { text: q('Cả hai đều dùng quạt tròn', 'Pie charts for both'), feedback: q('Quạt tròn không cho thấy xu hướng tăng hay giảm từ thứ Hai đến thứ Sáu. Bảng (2) hợp với biểu đồ đoạn thẳng.', 'A pie chart cannot show rising or falling trends from Monday to Friday. Table (2) needs a line graph.') }
+              ],
+              explain: q('Cơ cấu các phần trong 100% dùng biểu đồ quạt tròn; biến thiên theo thời gian (giờ, ngày, tháng) dùng biểu đồ đoạn thẳng.', 'Shares of 100% use a pie chart; changes over time (hours, days, months) use a line graph.'),
+              figure: { svg: picPickPair(), alt: q('Hai bảng tóm tắt: bảng (1) ghi tỉ lệ chi tiêu 4 mục tổng 100%, bảng (2) ghi số lượt mượn sách từ thứ Hai đến thứ Sáu.', 'Two summary tables: (1) spending shares totalling 100%, and (2) library book loans from Monday to Friday.') }
             }
           },
           {
@@ -503,6 +572,17 @@
               { text: q('Hỏi các bạn câu lạc bộ bóng đá', 'Ask the football club members'), feedback: q('Câu lạc bộ bóng đá dĩ nhiên chọn bóng đá; mẫu này nghiêng về một phía.', 'A football club will of course pick football; the sample is one-sided.') }
             ],
             explain: q('Dữ liệu có tính đại diện khi người được hỏi được chọn ngẫu nhiên trong toàn bộ đối tượng quan tâm.', 'Data is representative when the people asked are picked at random from the whole group of interest.')
+          },
+          {
+            id: 'm7-da-apply-angle-to-pct', type: 'mcq', kind: 'real-world',
+            prompt: q('Trên biểu đồ quạt tròn về môn thể thao yêu thích (minh hoạ), hình quạt Cầu lông có góc ở tâm bằng 126°. Hình quạt đó chiếm bao nhiêu phần trăm?', 'On a pie chart of favourite sports (illustrative), the Badminton sector has a centre angle of 126°. What percentage of the whole does it represent?'),
+            figure: { svg: picAngleToPct(), alt: q('Biểu đồ quạt tròn tô nổi hình quạt góc ở tâm 126° ghi dấu hỏi phần trăm, bên cạnh ghi 360° ứng 100% và 126° ứng ?%.', 'A pie chart highlighting a 126° sector labelled ?%, beside notes showing 360° ↔ 100% and 126° ↔ ?%.') },
+            options: [
+              { text: q('35%', '35%'), correct: true, feedback: q('Đúng. Vì 1% ứng với 3,6° nên tỉ lệ phần trăm là 126° : 3,6° = 35% (tương đương 126/360 = 0,35).', 'Right. Since 1% equals 3.6°, the percentage is 126° ÷ 3.6° = 35% (or 126/360 = 0.35).') },
+              { text: q('126%', '126%'), feedback: q('126° là số đo góc trên tổng 360°, không thể vượt quá 100%. Phải chia 126 cho 3,6 để đổi ra phần trăm.', '126° is an angle out of 360° and cannot exceed 100%. Divide 126 by 3.6 to get the percentage.') },
+              { text: q('12,6%', '12.6%'), feedback: q('Con chia 126 cho 10 thay vì chia cho 3,6. Cả vòng tròn là 360° nên 1% ứng với 3,6°, cho 126 : 3,6 = 35%.', 'You divided 126 by 10 instead of 3.6. A full circle is 360°, so 1% is 3.6°, giving 126 ÷ 3.6 = 35%.') }
+            ],
+            explain: q('Tỉ lệ phần trăm = (góc ở tâm : 360°) × 100% = 126 : 3,6 = 35%.', 'Percentage = (centre angle ÷ 360°) × 100% = 126 ÷ 3.6 = 35%.')
           }
         ]
       },
