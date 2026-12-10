@@ -130,6 +130,7 @@ const [certainPoint, possiblePoint, impossiblePoint, fewerPoint] = summary.keyPo
 const questionPictures = {
   'c-kind': { box: [2, 3, 0] },
   'c-make': { box: [3, 2, 0] },
+  'm3-ch-whatif-one-blue': { box: [4, 5, 0], groups: [[2, 3, 0], [2, 2, 0]], out: ['blue'] },   // before → after, 1 blue taken out
   'c-spin': { spinner: ['blue', 'blue', 'blue', 'blue'] },
   'p-kind': { box: [3, 1, 0] },
   'p-few': { box: [4, 1, 0] },
@@ -220,7 +221,9 @@ test('every lesson SVG agrees with the marble colors, sectors or card values in 
     ['key point possible', possiblePoint, { box: [3, 2, 0] }],
     ['key point impossible', impossiblePoint, absent],
     ['key point fewer', fewerPoint, { box: [4, 1, 0] }],
-    ['apply', apply.figure, { box: [4, 2, 0] }]
+    ['apply', apply.figure, { box: [4, 2, 0] }],
+    ['why scale', why.blocks[why.blocks.length - 1], { box: [7, 5, 0], groups: [[4, 0, 0], [3, 1, 0], [0, 4, 0]],
+      alt: { vi: /4 bi đỏ; 3 bi đỏ và 1 bi xanh; 4 bi xanh/, en: /4 red; 3 red and 1 blue; 4 blue/ } }]
   ];
   const cards = {
     'r-certain': { box: [5, 0, 0] },
@@ -355,6 +358,8 @@ const events = {
     { source: 'marbles', vi: /Bỏ thêm 1 bi xanh.*Lấy được bi đỏ/, en: /Put 1 blue in.*getting red/, matches: is('red'), change: add('blue', 1) },
     { source: 'marbles', vi: /Lấy được bi xanh là không thể.*Bỏ thêm 1 bi xanh/, en: /blue is impossible.*Put 1 blue in/, matches: is('blue'), change: add('blue', 1) }
   ],
+  'm3-ch-whatif-one-blue': [{ source: 'marbles', vi: /bớt 1 bi xanh, lấy được bi đỏ/, en: /Take out 1 blue\. Getting red/, matches: is('red'),
+    wording: { vi: (k) => 'Vẫn ' + labels[k].vi, en: (k) => 'Still ' + k } }],
   'a-prize': [{ source: 'marbles', vi: /Hà nhận được kẹo/, en: /Winning a sweet/, matches: is('red') }],
   'a-yellow': [{ source: 'marbles', vi: /Bình bốc được bóng vàng/, en: /Getting a yellow ball/, matches: is('yellow') }],
   'a-fair': [{ source: 'marbles', vi: /chắc chắn nhận được kẹo/, en: /certain of a sweet/, matches: is('red'), want: 'certain',

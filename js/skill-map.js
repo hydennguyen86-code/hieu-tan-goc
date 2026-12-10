@@ -74,7 +74,7 @@
      * câu luyện loại đó gắn dt-calc (luyen-bang-so-lieu, drills/toan3-bang-so-lieu.js); câu trong bài vẫn ở dc-conclude vì một kỹ năng chỉ thuộc một bài. */
     S('dc-conclude', 'm3-data-compare', 'so sánh và rút ra nhận xét đúng từ bảng số liệu', 'comparing and drawing valid conclusions from a table', 'c-books-total c-books-kind p-connect p-notebooks p-flowers p-trees-more p-school-way p-icecream p-oranges a-canteen a-reading a-sport p-table-sort a-compare-order a-own'),
     S('ch-kind', 'm3-chance', 'chắc chắn, có thể hay không thể', 'certain, possible or impossible', 'c-kind c-spin p-kind p-few p-spin p-cards p-sort a-prize a-yellow a-bag-sort'),
-    S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make p-make p-whatif p-remove a-fair a-self a-own'),
+    S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make m3-ch-whatif-one-blue p-make p-whatif p-remove a-fair a-self a-own'),
     S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money'),
     S('n4-compare', 'm3-numbers-10000', 'so sánh, sắp xếp số có bốn chữ số', 'comparing and ordering four-digit numbers', 'c-compare p-compare p-order a-steps'),
     S('n4-round', 'm3-numbers-10000', 'làm tròn số đến hàng chục, hàng trăm', 'rounding to the nearest ten or hundred', 'c-round p-round-sort p-round-tens a-school a-own'),
@@ -158,7 +158,7 @@
       'fr-equal': 'fr-equal-de1 fr-equal-de2 fr-equal-de3', 'fr-compare': 'fr-compare-de1 fr-compare-de2 fr-compare-de3', 'fr-of': 'fr-of-de1 fr-of-de2 fr-of-de3',
       'km-convert': 'km-convert-de1 km-convert-de2 km-convert-de3', 'km-unit': 'km-unit-de1 km-unit-de2 km-unit-de3', 'ex-left': 'ex-left-de1 ex-left-de2 ex-left-de3',
       'pa-which': 'pa-which-de1 pa-which-de2 pa-which-de3', 'sy-axis': 'sy-axis-de1 sy-axis-de2 sy-axis-de3', 'sy-solid': 'sy-solid-de1 sy-solid-de2 sy-solid-de3',
-      'ch-make': 'ch-make-de1 ch-make-de2 ch-make-de3' }),
+      'ch-make': 'ch-make-de1 ch-make-de2 ch-make-de3 m3-ch-drill-whatif-add-yellow' }),
     'luyen-them-so-dai-so': T({ 'pow-rules': 'pow-rules-g1 pow-rules-g2 pow-rules-g3 pow-rules-g4', 'pow-value': 'pow-value-g1 pow-value-g2 pow-value-g3 pow-value-g4', 'real-line': 'real-line-g1 real-line-g2 real-line-g3 real-line-g4', 'poly-root': 'poly-root-g1 poly-root-g2 poly-root-g3 poly-root-g4', 'pop-check': 'pop-check-g1 pop-check-g2 pop-check-g3 pop-check-g4', 'data-line': 'data-line-g1 data-line-g2 data-line-g3 data-line-g4' }),
     /* câu đề thi của bài m7-data-problems (Chương V, học kỳ 1: ngoài lịch đề tháng, đặt ở bộ luyện) */
     'luyen-them-du-lieu': T({ 'dp-check': 'dp-check-g1 dp-check-g2', 'dp-decide': 'dp-decide-g1' }),

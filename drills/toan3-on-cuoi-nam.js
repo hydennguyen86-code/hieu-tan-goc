@@ -202,6 +202,22 @@
     return fig(card(s, 248), 'Hộp mở nắp có 4 viên bi xanh và 2 viên bi đỏ; dưới hộp ghi 4 xanh, 2 đỏ.', 'An open box with 4 blue and 2 red marbles; below it: 4 blue, 2 red.');
   })();
 
+  /* ---------- Thêm 10/12/2026, nguồn mở đợt 3 (ý từ Illustrative Mathematics, CC BY 4.0; chữ và hình tự viết) ---------- */
+  var MCOL = { red: ['#ef4444', '#991b1b'], blue: ['#3b82f6', '#1e3a8a'], yellow: ['#facc15', '#a16207'] };
+  function marble(x, y, c, cls) { return circle(x, y, 11, MCOL[c][0], ' class="' + (cls || 'marble') + '" data-color="' + c + '" stroke="' + MCOL[c][1] + '" stroke-width="2.5"'); }
+  /** Hộp mở nắp rộng 152 ở (x, 70), bi xếp một hàng ở đáy. */
+  function smallBox(x, list) {
+    var s = '<path d="M' + x + ',70 V170 H' + (x + 152) + ' V70" fill="#fef3c7" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>';
+    list.forEach(function (c, i) { s += marble(x + 16 + i * 24, 154, c); });
+    return s;
+  }
+  /* ch-make-de4: hộp của c-kind (2 đỏ, 3 xanh), thêm 1 bi vàng. */
+  FIG['m3-ch-drill-whatif-add-yellow'] = fig(card(T(100, 38, 'Trước', 'Before', LBL) + T(300, 38, 'Sau', 'After', LBL) +
+    smallBox(24, ['red', 'red', 'blue', 'blue', 'blue']) + smallBox(224, ['red', 'red', 'blue', 'blue', 'blue', 'yellow']) +
+    line(184, 120, 212, 120, '#64748b', 4) + '<path d="M204,112 L214,120 L204,128" fill="none" stroke="#64748b" stroke-width="4"/>' + label(198, 104, '+1'), 196),
+    'Hộp trái có 2 bi đỏ và 3 bi xanh; mũi tên +1 chỉ sang hộp phải có 2 bi đỏ, 3 bi xanh và 1 bi vàng.',
+    'Left box: 2 red and 3 blue marbles; a +1 arrow points to the right box with 2 red, 3 blue and 1 yellow.');
+
   KL.toan3FinalDrills = [
     { id: 'on-cuoi-nam-toan3', title: { vi: 'Ôn cuối năm · Nhân chia, phân số, đo độ dài, biểu thức, hình', en: 'End-of-year review · Multiply and divide, fractions, length, expressions, shapes, chance' },
       goal: { vi: 'Mỗi kỹ năng 3 câu: nhận biết, thông hiểu (có câu tìm lỗi sai) và vận dụng vào đời sống.', en: 'Three questions per skill: recognise, understand (with find-the-error questions) and use in real life.' },
@@ -218,7 +234,7 @@
         { key: 'pa-which', title: { vi: 'Chu vi hay diện tích', en: 'Perimeter or area' }, count: 3 },
         { key: 'sy-axis', title: { vi: 'Đường đối xứng của một hình', en: 'Lines of symmetry' }, count: 3 },
         { key: 'sy-solid', title: { vi: 'Khối lập phương, khối hộp, khối trụ, khối cầu', en: 'Cubes, boxes, cylinders, spheres' }, count: 3 },
-        { key: 'ch-make', title: { vi: 'Đổi đồ vật để được chắc chắn, có thể, không thể', en: 'Changing what is inside to make it certain, possible or impossible' }, count: 3 }],
+        { key: 'ch-make', title: { vi: 'Đổi đồ vật để được chắc chắn, có thể, không thể', en: 'Changing what is inside to make it certain, possible or impossible' }, count: 4 }],
       questions: [
       /* md-meaning-de1 · nhận biết */
       q("md-meaning-de1", "compute", "md-meaning", "m3-mul-div", "Có 5 khay bánh, mỗi khay có 6 chiếc bánh. Phép tính tìm tổng số bánh là gì?", "There are 5 trays with 6 cakes on each tray. Which calculation finds the total number of cakes?",
@@ -543,7 +559,16 @@
           o("Thêm 4 cục tẩy nữa", "Add 4 more erasers", "Dù cục tẩy rất nhiều, còn bút chì trong hộp thì vẫn có thể bốc trúng.", "Even with many erasers, any pencil left inside can still be drawn."), // lỗi: tưởng ít đi thành không thể
           o("Lấy hết 4 cục tẩy ra", "Take out all 4 erasers", "Lấy hết tẩy thì hộp chỉ còn bút chì, khi đó bốc trúng bút chì lại thành chắc chắn.", "Removing all erasers leaves only pencils, making drawing a pencil certain.") // lỗi: nhầm chắc chắn với không thể
         ], "Muốn một việc không thể xảy ra thì không còn đồ vật đó trong hộp, nên lấy hết 3 bút chì ra.",
-        "For an event to be impossible, none of that item can remain, so remove all 3 pencils.")
+        "For an event to be impossible, none of that item can remain, so remove all 3 pencils."),
+      /* thêm 10/12/2026 (nguồn mở đợt 3) · đổi đúng một dữ kiện so với câu c-kind của bài */
+      q("m3-ch-drill-whatif-add-yellow", "what-if", "ch-make", "m3-chance", "Hộp có 2 bi đỏ và 3 bi xanh. Nếu thêm 1 bi vàng, lấy được bi vàng đổi thế nào?", "A box has 2 red and 3 blue marbles. Add 1 yellow. Getting yellow changes how?",
+        [
+          o("Vẫn không thể", "Still impossible", "Chưa đúng. Hộp đã có 1 bi vàng nên con hoàn toàn có thể bốc trúng bi vàng.", "Not yet. The box now has 1 yellow marble, so you can pick yellow."),
+          o("Từ không thể thành có thể", "Impossible to possible", "Đúng rồi. Trước không có bi vàng nên không thể; thêm 1 bi vàng thì đã có thể bốc trúng.", "Right. Before, there was no yellow so it was impossible; with 1 yellow added, it is possible.", true),
+          o("Thành chắc chắn", "Becomes certain", "Chưa đúng. Hộp vẫn còn 2 bi đỏ và 3 bi xanh nên con vẫn có thể bốc trúng màu khác.", "Not yet. There are still 2 red and 3 blue marbles, so you could pick another colour."),
+          o("Từ có thể thành chắc chắn", "Possible to certain", "Chưa đúng. Lúc đầu hộp không có bi vàng nên là không thể, chưa phải có thể.", "Not yet. At first there was no yellow at all, so it was impossible, not possible.") // lỗi: quên rằng lúc đầu không có bi vàng
+        ], "Lúc đầu không có bi vàng nên không thể. Thêm 1 bi vàng vào hộp cùng các màu khác thì thành có thể.",
+        "With no yellow at first, it is impossible. Adding 1 yellow alongside other colours makes it possible.", FIG["m3-ch-drill-whatif-add-yellow"])
       ] }
   ];
 
