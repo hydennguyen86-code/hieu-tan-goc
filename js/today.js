@@ -95,7 +95,7 @@
     S('iso-angle', 'm7-isosceles', 'góc ở đáy và góc ở đỉnh của tam giác cân', 'base angles and the apex angle of an isosceles triangle', 'w-base p-apex p-base p-eq p-multi p-connect p-myth p-iso-sort a-own'),
     S('iso-axis', 'm7-isosceles', 'trục đối xứng và đường trung trực của tam giác cân', 'the axis of symmetry and perpendicular bisector of an isosceles triangle', 'p-parts a-fold a-missing a-cake a-roof a-fold-order m7-iso-chk-midpoint-only'),
     S('alt-foot', 'm7-triangle-perpendicular-altitudes', 'đường cao và trực tâm, nhất là trong tam giác tù', 'altitudes and the orthocentre, especially in obtuse triangles', 'c-foot c-where q-alt-def q-count q-foot q-where q-what q-alt-num q-bhc q-set-square a-orthocenter-sort'),
-    S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect a-well-circumcenter-order a-own'),
+    S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect a-well-circumcenter-order a-own m7-tpa-whatif-collinear m7-tpa-chk-err-altitudes'),
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
   ['toan1', 'tnxh1', 'toan3', 'tnxh3', 'toan4', 'toan5', 'toan6', 'toan8', 'toan9', 'khoahoc4', 'khoahoc5', 'hoahoc6', 'vatly6', 'hoahoc7', 'vatly7', 'hoahoc8', 'vatly8', 'hoahoc9', 'vatly9', 'sinhhoc6', 'sinhhoc7', 'sinhhoc8', 'sinhhoc9'].forEach(function (course) {

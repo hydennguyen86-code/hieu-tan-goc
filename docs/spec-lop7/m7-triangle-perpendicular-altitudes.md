@@ -215,3 +215,10 @@ Không đổi id câu hỏi, đáp án, đáp số; không thêm câu mới. `ve
 - Widget: nhiệm vụ `altitudes` chỉ tích sau khi bé kéo A ít nhất một lần (`st.dragged`).
 - `c-where`: phản hồi chỉ kéo A xuống một nấc tới A(2; 1,5) → H(2; 8) còn trong khung widget (A(2; 1) cho H(2; 12) ra ngoài khung).
 - Mồi `hook`: căng dây để chia luống; alt không còn nói H nằm trên đường từ C.
+
+## 13. Nguồn mở đợt 3 (10/12/2026, version 2)
+
+Ý tham khảo: Illustrative Mathematics 9–12 Geometry, v3, CC BY 4.0, https://im.kendallhunt.com/. Chỉ lấy ý (ba điểm thẳng hàng không có điểm cách đều; phân biệt đường cao với đường trung trực); lời, số và hình tự viết, tự vẽ. Gemini soạn, Claude rà 2 lần.
+
+- Bước 3, sau `c-where`: câu kiểm `m7-tpa-whatif-collinear` (ba nhà A(80), B(200), C(310) trên một đường; trung trực x = 140 và x = 255 song song); câu kiểm `m7-tpa-chk-err-altitudes` (Bình lấy giao hai đường cao, ra H(154; 85,9), không phải O). Đề câu thẳng hàng rút gọn còn 118 kí tự cho vừa giới hạn đọc to (< 130) của bài.
+- Không đưa vào bài: `m7-tpa-apply-obtuse-well` (vườn tam giác vuông, OA = 12 m; bước 6 đã đủ 5 câu).

@@ -182,7 +182,7 @@ test('dragging keeps the invariants: feet stay on their side lines, H stays the 
 /* ---------- 2. the lesson content ---------- */
 
 test('the lesson registers with version 1, owner-safe ids and the four explore tasks', () => {
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2);
   assert.equal(lesson.id, ID);
   assert.equal(S.explore.widget, ID + '/altitude-lab');
   assert.equal(typeof KL.widgets[S.explore.widget], 'function');
@@ -282,7 +282,7 @@ test('every card is 400 wide, no text drops below 22 px (18 for the English twin
 });
 
 test('the corner letters A, B, C of every triangle figure sit on a real corner', () => {
-  const named = svgs.filter((s) => textAt(s, 'A') && textAt(s, 'B') && textAt(s, 'C'));
+  const named = svgs.filter((s) => textAt(s, 'A') && textAt(s, 'B') && textAt(s, 'C') && !/class="house"/.test(s));   // three houses on one road are not a triangle
   assert.ok(named.length >= 8, 'at least 8 triangle cards carry the three corner letters, found ' + named.length);
   const corners = [AC, OB, EQ, RT].map((T) => [Pix(T.A), Pix(T.B), Pix(T.C)]);
   const cornersB = [[PB(OB.A), PB(OB.B), PB(OB.C)], [PC(BH.A), PC(BH.B), PC(BH.C)]];
@@ -605,7 +605,7 @@ test('the hook, the two checks and the mission ask one question each, with one r
   assert.equal(S.hook.options.length, 3);
   assert.equal(S.hook.answer, 0, 'the three altitudes do concur');
   const checks = S.why.blocks.filter((b) => b.type === 'check').map((b) => b.question);
-  assert.equal(checks.length, 2);
+  assert.equal(checks.length, 4);   // c-foot, c-where + nguồn mở đợt 3: m7-tpa-whatif-collinear, m7-tpa-chk-err-altitudes
   checks.forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' has exactly one right answer');
     assert.ok(q.prompt.vi.length < 130, q.id + ' prompt is short enough to read aloud');
@@ -635,4 +635,21 @@ test('wording follows SGK Toán 7 and stays inside grade 7', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'lessons', ID, 'widgets.js'), 'utf8');
   [...vi.matchAll(/ô \\"([^"\\]+)\\"/g)].forEach((r) => assert.ok(src.includes("'" + r[1] + "'"), 'the widget has a box called ' + r[1]));
   assert.doesNotMatch(src, /vòng tròn/);
+});
+
+/* Đợt nguồn mở 3 (IM 9–12 Geometry v3, chỉ lấy ý): hai câu kiểm mới. Vị trí trung trực và trực tâm tính lại từ toạ độ hình. */
+test('nguồn mở đợt 3: collinear houses give parallel bisectors; Binh\'s two altitudes meet at H, not at O', () => {
+  const checks = S.why.blocks.filter((b) => b.type === 'check').map((b) => b.question);
+  const c1 = checks.find((q) => q.id === 'm7-tpa-whatif-collinear'), c2 = checks.find((q) => q.id === 'm7-tpa-chk-err-altitudes');
+  assert.equal(c1.kind, 'what-if'); assert.equal(c2.kind, 'find-error');
+  const hx = [...c1.figure.svg.matchAll(/class="house" data-x="([\d.]+)"/g)].map((m) => +m[1]);
+  assert.deepEqual(hx, [80, 200, 310]);
+  const x1 = +c1.figure.svg.match(/class="bis-d1" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/)[1], x2 = +c1.figure.svg.match(/class="bis-d2" x1="([\d.]+)"/)[1];
+  assert.equal(x1, (hx[0] + hx[1]) / 2); assert.equal(x2, (hx[1] + hx[2]) / 2); assert.notEqual(x1, x2);
+  const [A, B, C] = c2.figure.svg.match(/<polygon points="([^"]+)" class="tri"/)[1].split(' ').map((p) => { const [x, y] = p.split(',').map(Number); return { x, y }; });
+  const H = c2.figure.svg.match(/class="pt-h" cx="([\d.]+)" cy="([\d.]+)"/).slice(1).map(Number);
+  assert.ok(Math.abs((H[0] - A.x) * (C.x - B.x) + (H[1] - A.y) * (C.y - B.y)) < 2, 'AH ⊥ BC');
+  assert.ok(Math.abs((H[0] - B.x) * (C.x - A.x) + (H[1] - B.y) * (C.y - A.y)) < 20, 'BH ⊥ AC');
+  const d = (x, y, P) => Math.hypot(x - P.x, y - P.y);
+  assert.ok(Math.abs(d(H[0], H[1], A) - d(H[0], H[1], B)) > 20, 'H is not equally far from A and B');
 });
