@@ -78,7 +78,7 @@
     /* m7-data-problems (T7-TK-3; Gemini soạn, Claude rà) */
     S('dp-check', 'm7-data-problems', 'số liệu vô lí và biểu đồ gây hiểu lầm', 'invalid data and misleading charts', 'c-pie-total c-axis-line p-connect p-pie-105 p-axis-zero p-walkers p-negative a-battery a-sample p-error-sort a-own'),
     S('dp-decide', 'm7-data-problems', 'cách đặt câu hỏi và quyết định từ dữ liệu', 'asking statistical questions and deciding from data', 'p-question p-electric a-juice a-check-order'),
-    S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg p-name p-hyp p-role p-connect p-turn a-ladder a-shelf a-rt-case-sort a-own'),
+    S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg m7-rtc-chk-whatif-opposite-angle p-name p-hyp p-role p-connect p-turn a-ladder a-shelf a-rt-case-sort a-own'),
     S('rt-angle', 'm7-right-triangle-congruence', 'hai góc nhọn của tam giác vuông', 'the two acute angles of a right triangle', 'p-angle p-lan p-half a-lean a-card'),
     S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),
     S('pop-mul', 'm7-polynomial-operations', 'cách nhân đơn thức, đa thức', 'multiplying monomials and polynomials', 'c-area p-mul-missing p-mono-dist p-exp-rule a-path a-age m7-pop-chk-area-grid m7-pop-whatif-sign m7-pop-apply-bed-area m7-pop-apply-path-2m'),
