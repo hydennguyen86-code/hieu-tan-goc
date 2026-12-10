@@ -133,7 +133,7 @@
 
   KL.registerLesson({
     id: 'b6-classification',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Trên Trái Đất có hàng triệu loài sinh vật. Làm sao các nhà khoa học xếp chúng gọn gàng, và làm sao gọi đúng tên một con vật lạ?',
       'There are millions of kinds of living things on Earth. How do scientists sort them neatly, and how can you name an animal you have never seen?'),
@@ -447,3 +447,52 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b6-classification", [
+ {
+  "q": "c-split",
+  "img": "carp-and-earthworm",
+  "h": 225,
+  "alt": {
+   "vi": "Một con cá chép màu bạc bơi sát mép ao nước trong, bên bờ đất ẩm ngay cạnh có một con giun đất màu nâu đang bò.",
+   "en": "A silver common carp swimming near the edge of a clear pond with a brown earthworm crawling on damp soil along the bank."
+  }
+ },
+ {
+  "q": "p-split",
+  "img": "cat-and-frog",
+  "h": 225,
+  "alt": {
+   "vi": "Một con mèo mướp lông cam ngồi yên trên phiến đá trong vườn, bên cạnh là một con ếch nhỏ màu xanh trên thảm cỏ.",
+   "en": "An orange tabby cat sitting on a garden stone next to a small green frog resting on green grass."
+  }
+ },
+ {
+  "q": "p-related",
+  "img": "lion-tiger-housecat",
+  "h": 225,
+  "alt": {
+   "vi": "Một con sư tử bờm vàng, một con hổ vằn cam và một con mèo nhà nhỏ ngồi cạnh nhau trên bãi cỏ xanh dưới nắng.",
+   "en": "A golden lion, an orange striped tiger, and a small domestic tabby cat sitting side by side on sunny green grass."
+  }
+ },
+ {
+  "q": "a-names",
+  "img": "snakehead-fish-pond",
+  "h": 225,
+  "alt": {
+   "vi": "Một con cá lóc thân có đốm sẫm đang bơi ngang trong làn nước ngọt trong xanh có rong cỏ ở Việt Nam.",
+   "en": "A single dark spotted snakehead fish swimming in clear shallow freshwater among green aquatic plants in Vietnam."
+  }
+ },
+ {
+  "q": "a-mushroom",
+  "img": "shiitake-at-vegetable-stall",
+  "h": 225,
+  "alt": {
+   "vi": "Một rổ tre đan đựng đầy nấm hương tươi màu nâu đặt ngay cạnh các bó rau xanh tại một quầy rau ở chợ Việt Nam.",
+   "en": "A woven bamboo basket of fresh brown shiitake mushrooms placed beside bundles of green leafy vegetables at a Vietnamese market stall."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

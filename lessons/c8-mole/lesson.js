@@ -215,7 +215,7 @@
 
   KL.registerLesson({
     id: 'c8-mole',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: { vi: 'Nguyên tử nhỏ đến mức không ai đếm từng hạt được. Nhà hoá học đếm theo từng "gói" rất lớn gọi là mol, rồi cân và đo thể tích.', en: 'Atoms are far too small to count one by one. Chemists count them in huge "packets" called moles, then weigh them and measure volumes.' },
 
@@ -549,3 +549,34 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c8-mole", [
+ {
+  "q": "p-same-volume",
+  "img": "two-equal-balloons",
+  "h": 225,
+  "alt": {
+   "vi": "Hai quả bóng bay tròn có kích thước bằng hệt nhau, một quả xanh nhạt và một quả vàng nhạt, đặt cạnh nhau trên bàn thí nghiệm.",
+   "en": "Two identical smooth round inflated balloons of the same size, one light blue and one pale yellow, resting side by side on a lab table."
+  }
+ },
+ {
+  "q": "a-gas-leak",
+  "img": "kitchen-gas-cylinder",
+  "h": 225,
+  "alt": {
+   "vi": "Một bình gas nấu ăn bằng kim loại màu xanh dương nhạt đứng thẳng trên nền gạch cạnh bếp gas inox trong phòng bếp.",
+   "en": "A smooth light blue metal cooking gas cylinder standing upright on a tiled kitchen floor beside a stainless steel gas stove."
+  }
+ },
+ {
+  "q": "a-well",
+  "img": "village-deep-well",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc giếng sâu xây thành đá tròn truyền thống ở sân quê Việt Nam, trên thành giếng đặt một cuộn dây thừng gọn gàng.",
+   "en": "A traditional round stone-rimmed deep village well in a quiet Vietnamese courtyard with a coiled rope resting on the stone edge."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -220,7 +220,7 @@
 
   KL.registerLesson({
     id: 'p8-density',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Cái nồi nhôm nặng hơn cái đinh sắt, sao người ta vẫn nói “sắt nặng hơn nhôm”? Muốn so các chất nặng nhẹ cho công bằng thì làm thế nào?',
       'An aluminium pot is heavier than an iron nail, so why do people say "iron is heavier than aluminium"? How do we compare substances fairly?'),
@@ -572,3 +572,43 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p8-density", [
+ {
+  "q": "p-error",
+  "img": "cotton-bag-and-iron-block",
+  "h": 225,
+  "alt": {
+   "vi": "Một túi vải lớn phồng đầy bông trắng đặt trên bàn gỗ ngay cạnh một khối sắt đặc nhỏ gọn màu xám đậm.",
+   "en": "A large fluffy white bag bulging with cotton on a wooden table beside a small compact dark gray solid iron block."
+  }
+ },
+ {
+  "q": "a-ring",
+  "img": "metallic-ring-and-cylinder",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc nhẫn kim loại màu vàng bóng đặt trên khay nhung tối màu cạnh một bình thuỷ tinh chia vạch trên bàn thí nghiệm.",
+   "en": "A single smooth shiny yellow metallic ring on a dark velvet tray beside a clear glass laboratory cylinder on a wooden bench."
+  }
+ },
+ {
+  "q": "a-bottle",
+  "img": "water-and-oil-bottles",
+  "h": 225,
+  "alt": {
+   "vi": "Hai chai nhựa trong suốt giống hệt nhau đặt cạnh nhau trên bàn bếp gỗ: một chai đựng nước trong không màu, một chai đựng dầu ăn màu vàng nhạt.",
+   "en": "Two identical clear plastic bottles side by side on a wooden kitchen table, one filled with colorless water and the other with golden cooking oil."
+  }
+ },
+ {
+  "q": "a-tank",
+  "img": "rectangular-fish-tank",
+  "h": 225,
+  "alt": {
+   "vi": "Một bể cá hình hộp chữ nhật bằng kính trong suốt chứa đầy nước tĩnh đặt trên kệ gỗ chắc chắn trong căn phòng sáng.",
+   "en": "A clean rectangular glass aquarium tank filled to the top with clear still water on a sturdy wooden stand in a bright room."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

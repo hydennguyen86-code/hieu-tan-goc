@@ -59,7 +59,7 @@
 
   KL.registerLesson({
     id: 'b8-movement',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Xương cứng không tự nhúc nhích được, còn cơ chỉ có thể kéo chứ không đẩy. Nhờ đâu cánh tay vẫn co lên và duỗi ra dễ dàng?',
       'Rigid bones cannot move on their own, and muscles can only pull, never push. How does your arm still bend and straighten smoothly?'),
@@ -301,3 +301,25 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-movement", [
+ {
+  "q": "b8-mv-p5",
+  "img": "student-lifting-book",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam ngồi tại bàn gỗ trong lớp học sáng, đang đưa tay nhấc một quyển sách bìa cứng đóng kín lên.",
+   "en": "A Vietnamese middle school student at a wooden desk reaching with one hand to lift a closed hardcover book in a classroom."
+  }
+ },
+ {
+  "q": "b8-mv-a4",
+  "img": "teens-playing-sports",
+  "h": 225,
+  "alt": {
+   "vi": "Ba học sinh THCS Việt Nam đang vui vẻ chơi cầu lông cùng nhau trên sân trường đầy nắng có cây xanh xung quanh.",
+   "en": "Three smiling Vietnamese middle school students playing badminton together on a sunny outdoor school courtyard."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

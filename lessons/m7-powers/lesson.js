@@ -238,9 +238,73 @@
     return s + '</svg>';
   })();
 
+
+  /* ---------- Added 10/12/2026: nguồn mở đợt 3 (idea only from Illustrative Mathematics 6–8, grade 8 unit 7, CC BY 4.0; words and pictures our own) ---------- */
+  var DIAG = { size: 18, weight: 800, fill: MUTED, anchor: 'end' };
+  /* practice find-error: (−6)²·(−6)³ written out as five factors of −6 (answer not shown) */
+  var picErrBase = (function () {
+    var s = box(14, 50, 140, 56, '#eff6ff', BLUE) + box(186, 50, 200, 56, '#f0fdf4', GREEN);
+    s += L(84, 38, '(' + M + '6)²', BLUE, 20) + L(286, 38, '(' + M + '6)³', GREEN, 20) + L(170, 86, '·', INK, 26);
+    [49, 119].forEach(function (x) { s += L(x, 86, M + '6', INK, 20); });
+    s += L(84, 86, '·', MUTED, 20);
+    [219, 286, 353].forEach(function (x) { s += L(x, 86, M + '6', INK, 20); });
+    s += L(252, 86, '·', MUTED, 20) + L(320, 86, '·', MUTED, 20);
+    s += '<path d="M20,122 v10 h360 v-10" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-linejoin="round"/>' + ln(200, 132, 200, 146, PURPLE, 3);
+    s += T(200, 176, '5 thừa số ' + M + '6 = ?', '5 factors of ' + M + '6 = ?', { size: 20, weight: 800, fill: PURPLE });
+    return pic(s, 220);
+  })();
+  /* practice what-if: six factors of −2, the last two removed, the first four grouped */
+  var picExpDown = (function () {
+    var s = L(200, 34, '(' + M + '2)⁶ = 64', BLUE, 20);
+    for (var i = 0; i < 6; i++) {
+      var x = 22 + i * 60, off = i >= 4;
+      s += '<rect x="' + x + '" y="94" width="52" height="48" rx="10" fill="' + (off ? '#f1f5f9' : '#dbeafe') + '" stroke="' + (off ? RED : BLUE) + '" stroke-width="2.5"' + (off ? ' stroke-dasharray="6 4" opacity="0.7"' : '') + '/>' + L(x + 26, 126, M + '2', off ? MUTED : INK, 20);
+      if (off) s += ln(x + 6, 136, x + 46, 100, RED, 3);
+    }
+    s += T(318, 58, 'bớt 2 thừa số', 'remove 2 factors', { size: 18, weight: 800, fill: RED });
+    s += '<path d="M24,154 v10 h230 v-10" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>' + ln(139, 164, 139, 176, BLUE, 3);
+    s += L(139, 204, '(' + M + '2)⁴ = ?', BLUE, 20);
+    return pic(s, 222);
+  })();
+  /* apply: timeline of 20-minute steps, 2⁴ at 80 min and 2⁶ at 120 min, two ×2 hops */
+  var picBactRatio = (function () {
+    var x0 = 34, step = 55.33, y = 128, s = ln(x0, y, 366, y, MUTED, 3);
+    for (var i = 0; i <= 6; i++) s += ln(x0 + i * step, y - 7, x0 + i * step, y + 7, MUTED, 3);
+    var x80 = x0 + 4 * step, x100 = x0 + 5 * step, x120 = x0 + 6 * step;
+    [[x80, x100], [x100, x120]].forEach(function (a) {
+      s += '<path d="M' + (a[0] + 4).toFixed(1) + ',' + (y - 10) + ' Q' + ((a[0] + a[1]) / 2).toFixed(1) + ',' + (y - 58) + ' ' + (a[1] - 4).toFixed(1) + ',' + (y - 10) + '" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' +
+        L(((a[0] + a[1]) / 2).toFixed(1), y - 44, '×2', ORANGE, 20);
+    });
+    s += dot(x80, y, 8, BLUE) + dot(x120, y, 8, GREEN) + L(x80, y - 70, '2⁴', BLUE, 22) + L(x120 - 6, y - 70, '2⁶', GREEN, 22);
+    s += T(x80, y + 32, '80 phút', '80 min', { size: 18, weight: 800, fill: BLUE }) + T(x120 - 30, y + 32, '120 phút', '120 min', { size: 18, weight: 800, fill: GREEN });
+    s += L(x0 + 4, y + 32, '0', MUTED, 18);
+    s += L(140, 196, '2⁶ : 2⁴ = ?', INK, 20);
+    return pic(s, 214);
+  })();
+  /* apply: a 5 cm cube next to a 10 cm cube split 2×2×2 (answer not shown) */
+  var picCubeDouble = (function () {
+    function cube(x, y, a, d, fill, top, side, grid) {
+      var s = '<polygon points="' + x + ',' + y + ' ' + (x + d) + ',' + (y - d) + ' ' + (x + a + d) + ',' + (y - d) + ' ' + (x + a) + ',' + y + '" fill="' + top + '" stroke="' + INK + '" stroke-width="2"/>' +
+        '<polygon points="' + (x + a) + ',' + y + ' ' + (x + a + d) + ',' + (y - d) + ' ' + (x + a + d) + ',' + (y + a - d) + ' ' + (x + a) + ',' + (y + a) + '" fill="' + side + '" stroke="' + INK + '" stroke-width="2"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + a + '" height="' + a + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2"/>';
+      if (grid) {
+        var h = a / 2, e = d / 2, g = 'stroke="' + INK + '" stroke-width="1.2" opacity="0.45"';
+        s += '<path d="M' + (x + h) + ',' + y + ' v' + a + ' M' + x + ',' + (y + h) + ' h' + a +
+          ' M' + (x + h) + ',' + y + ' l' + d + ',' + (-d) + ' M' + (x + e) + ',' + (y - e) + ' h' + a +
+          ' M' + (x + a) + ',' + (y + h) + ' l' + d + ',' + (-d) + ' M' + (x + a + e) + ',' + (y - e) + ' v' + a + '" ' + g + ' fill="none"/>';
+      }
+      return s;
+    }
+    var s = cube(50, 96, 44, 18, '#dbeafe', '#eff6ff', '#bfdbfe', false) + cube(226, 54, 88, 36, '#93c5fd', '#bfdbfe', '#60a5fa', true);
+    s += L(72, 162, '5 cm', BLUE, 18) + L(270, 166, '10 cm', '#1d4ed8', 18);
+    s += arrowR(140, 110, 196, 110, MUTED);
+    s += L(84, 200, '5³ = 125 cm³', INK, 18) + L(290, 200, '10³ = ?', INK, 18);
+    return pic(s, 220);
+  })();
+
   KL.registerLesson({
     id: 'm7-powers',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: { vi: 'Vì sao (−2)⁴ = 16 mà −2⁴ = −16, và vì sao 2³ không phải là 6.', en: 'Why (-2)^4 = 16 but -2^4 = -16, and why 2^3 is not 6.' },
 
@@ -449,6 +513,28 @@
             ],
             explain: { vi: 'Thêm một đơn vị vào số mũ là nhân thêm đúng một cơ số. Với cơ số âm, mỗi bước như vậy lật dấu.', en: 'One more in the exponent means one more factor. With a negative base each such step flips the sign.' } },
 
+          { id: 'm7-pw-err-base', type: 'mcq', kind: 'find-error',
+            prompt: { vi: 'Hà tính (−6)² · (−6)³ = 36⁵ vì lấy (−6) · (−6) = 36 và 2 + 3 = 5. Hà sai ở chỗ nào?', en: 'Ha writes (−6)² · (−6)³ = 36⁵ by doing (−6) · (−6) = 36 and 2 + 3 = 5. What is her mistake?' },
+            figure: { svg: picErrBase,
+              alt: { vi: 'Hai thừa số −6 trong khung (−6)² nhân với ba thừa số −6 trong khung (−6)³, gom lại thành 5 thừa số −6 kèm dấu hỏi.', en: 'Two factors of −6 in a (−6)² box times three factors of −6 in a (−6)³ box, grouped as five factors of −6 with a question mark.' } },
+            options: [
+              { text: { vi: 'Không nhân cơ số: tích có 5 thừa số −6, nên bằng (−6)⁵', en: 'Do not multiply bases: writing factors gives five −6s, so it is (−6)⁵' }, correct: true, feedback: { vi: 'Đúng. (−6)² · (−6)³ = (−6)⁵ = −7 776 (số âm), còn 36⁵ lại dương và lớn hơn rất nhiều.', en: 'Right. (−6)² · (−6)³ = (−6)⁵ = −7 776 (negative), whereas 36⁵ is positive and far too large.' } },
+              { text: { vi: 'Phải nhân cả số mũ: kết quả là 36⁶', en: 'Multiply the exponents too, giving 36⁶' }, feedback: { vi: 'Đếm thừa số chỉ có 2 + 3 = 5 thừa số −6, không phải 6, và cơ số vẫn giữ nguyên là −6.', en: 'Counting factors gives 2 + 3 = 5 factors of −6, not 6, and the base stays −6.' } },
+              { text: { vi: 'Hà làm đúng, vì hai số âm nhân nhau thành dương', en: 'Ha is right, because two negatives make a positive' }, feedback: { vi: 'Giữ nguyên cơ số −6 với số mũ lẻ 5 cho (−6)⁵ = −7 776 < 0, còn 36⁵ > 0 (sai cả dấu).', en: 'Keeping base −6 with odd exponent 5 gives (−6)⁵ = −7 776 < 0, while 36⁵ > 0 has the wrong sign too.' } }
+            ],
+            explain: { vi: 'Viết thành tích: (−6)² · (−6)³ gồm 2 thừa số −6 nhân 3 thừa số −6, tổng là 5 thừa số −6, tức (−6)⁵ = −7 776 (âm).', en: 'Expand into factors: (−6)² · (−6)³ has two −6s times three −6s, making five −6s in total: (−6)⁵ = −7 776 (negative).' } },
+
+          { id: 'm7-pw-whatif-exp', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Vẫn biết (−2)⁶ = 64. Nếu giảm số mũ đi 2 thành (−2)⁴, kết quả đổi thành số nào?', en: 'Knowing (−2)⁶ = 64, if you decrease the exponent by 2 to get (−2)⁴, what is the new value?' },
+            figure: { svg: picExpDown,
+              alt: { vi: 'Sáu ô ghi −2 tạo thành (−2)⁶ = 64, hai ô cuối bị gạch mờ; bốn ô đầu gom lại ghi (−2)⁴ = ?.', en: 'Six boxes of −2 forming (−2)⁶ = 64 with the last two crossed out; the first four are grouped as (−2)⁴ = ?.' } },
+            options: [
+              { text: { vi: '16, vì chia cho (−2)² = 4', en: '16, because we divide by (−2)² = 4' }, correct: true, feedback: { vi: 'Đúng. Giảm số mũ đi 2 tức bớt hai thừa số −2: 64 : 4 = 16, và số mũ 4 chẵn nên dương.', en: 'Right. Reducing the exponent by 2 removes two factors of −2: 64 ÷ 4 = 16, positive since 4 is even.' } },
+              { text: { vi: '−16, vì cơ số là số âm', en: '−16, because the base is negative' }, feedback: { vi: 'Cơ số âm nhưng số mũ 4 là số chẵn: bốn thừa số −2 ghép thành hai cặp dương, nên kết quả là 16.', en: 'Even though the base is negative, the exponent 4 is even: four factors of −2 pair up positively to 16.' } },
+              { text: { vi: '32, vì giảm số mũ đi 2 thì chia cho 2', en: '32, because reducing the exponent by 2 divides by 2' }, feedback: { vi: 'Giảm số mũ đi 1 mới chia cho −2; giảm đi 2 phải chia cho (−2)² = 4, nên 64 : 4 = 16.', en: 'Reducing the exponent by 1 divides by −2; reducing by 2 divides by (−2)² = 4, giving 16.' } }
+            ],
+            explain: { vi: '(−2)⁶ : (−2)² = (−2)⁴ = 64 : 4 = 16. Mỗi khi giảm số mũ đi 2, giá trị chia cho bình phương của cơ số.', en: '(−2)⁶ ÷ (−2)² = (−2)⁴ = 64 ÷ 4 = 16. Decreasing the exponent by 2 divides the value by the square of the base.' } },
+
           { id: 'p-val', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Tính giá trị của (−0,5)³. Trả lời bằng số thập phân.', en: 'Compute (−0,5)³. Answer with a decimal.' },
             answer: -0.125, tolerance: 0.0001,
@@ -503,7 +589,29 @@
               { text: { vi: '(−1)¹⁰¹, vì mũ lớn hơn thì số lớn hơn', en: '(−1)¹⁰¹, because a bigger exponent gives a bigger number' }, feedback: { vi: 'Với cơ số −1, số mũ chỉ đổi **dấu**, không đổi độ lớn. Mũ lẻ cho −1, nhỏ hơn 1.', en: 'With base −1 the exponent only changes the **sign**, not the size. An odd exponent gives −1, which is smaller than 1.' } },
               { text: { vi: 'Hai số bằng nhau vì cùng cơ số', en: 'They are equal because the base is the same' }, feedback: { vi: 'Cùng cơ số nhưng số mũ khác tính chẵn lẻ thì kết quả khác nhau: 1 và −1.', en: 'Same base, but exponents of different parity give different results: 1 and −1.' } }
             ],
-            explain: { vi: 'Với cơ số −1: mũ chẵn cho 1, mũ lẻ cho −1. Chỉ cần nhìn chữ số tận cùng của số mũ.', en: 'For base −1: even exponent gives 1, odd gives −1. Only the last digit of the exponent matters.' } }
+            explain: { vi: 'Với cơ số −1: mũ chẵn cho 1, mũ lẻ cho −1. Chỉ cần nhìn chữ số tận cùng của số mũ.', en: 'For base −1: even exponent gives 1, odd gives −1. Only the last digit of the exponent matters.' } },
+
+          { id: 'm7-pw-apply-bacteria-ratio', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Vi khuẩn chia đôi mỗi 20 phút: sau 80 phút có 2⁴ con, sau 120 phút có 2⁶ con. Số vi khuẩn ở 120 phút gấp mấy lần ở 80 phút?', en: 'Bacteria double every 20 minutes: after 80 minutes there are 2⁴, and after 120 minutes there are 2⁶. How many times greater is the count at 120 minutes?' },
+            figure: { svg: picBactRatio,
+              alt: { vi: 'Trục thời gian 6 bước 20 phút đánh dấu 2⁴ ở 80 phút và 2⁶ ở 120 phút, giữa hai mốc có hai cung ×2.', en: 'A timeline of six 20-minute steps marking 2⁴ at 80 min and 2⁶ at 120 min, with two ×2 hops between them.' } },
+            options: [
+              { text: { vi: '2² = 4 lần', en: '2² = 4 times' }, correct: true, feedback: { vi: 'Đúng. 2⁶ : 2⁴ = 2⁶⁻⁴ = 2² = 4 lần, ứng với thêm 2 lần chia đôi trong 40 phút cuối.', en: 'Right. 2⁶ ÷ 2⁴ = 2⁶⁻⁴ = 2² = 4 times, matching 2 more doublings in the last 40 minutes.' } },
+              { text: { vi: '2 lần', en: '2 times' }, feedback: { vi: '2 là hiệu hai số mũ (6 − 4 = 2), chưa phải tỉ số. Phải tính 2² = 4 lần.', en: '2 is the difference of exponents (6 − 4 = 2), not the ratio. You need 2² = 4 times.' } },
+              { text: { vi: '2¹⁰ lần', en: '2¹⁰ times' }, feedback: { vi: 'Con cộng số mũ thay vì trừ. Tìm "gấp mấy lần" là phép chia 2⁶ : 2⁴, nên lấy 6 − 4 = 2.', en: 'You added exponents instead of subtracting. Finding "how many times" divides 2⁶ by 2⁴, giving 6 − 4 = 2.' } }
+            ],
+            explain: { vi: 'Dùng chia hai luỹ thừa cùng cơ số: 2⁶ : 2⁴ = 2⁶⁻⁴ = 2² = 4 (lần). Thử lại: 64 : 16 = 4.', en: 'Divide powers with the same base: 2⁶ ÷ 2⁴ = 2⁶⁻⁴ = 2² = 4 (times). Check: 64 ÷ 16 = 4.' } },
+
+          { id: 'm7-pw-apply-cube-double', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Hộp sữa hình lập phương cạnh 5 cm có thể tích 5³ = 125 cm³. Nếu tăng cạnh hộp lên gấp đôi thành 10 cm, thể tích hộp mới gấp mấy lần hộp cũ?', en: 'A cube milk carton of side 5 cm has volume 5³ = 125 cm³. If the side doubles to 10 cm, how many times larger is the new volume?' },
+            figure: { svg: picCubeDouble,
+              alt: { vi: 'Hộp lập phương nhỏ cạnh 5 cm thể tích 125 cm³ đặt cạnh hộp lập phương lớn cạnh 10 cm có lưới chia mờ 2 × 2 × 2.', en: 'A small 5 cm cube of volume 125 cm³ beside a 10 cm cube with faint 2 × 2 × 2 grid lines.' } },
+            options: [
+              { text: { vi: '8 lần, vì 10³ = 1 000 = 8 · 125', en: '8 times, because 10³ = 1 000 = 8 · 125' }, correct: true, feedback: { vi: 'Đúng. Cả ba chiều đều gấp đôi nên thể tích gấp 2³ = 2 · 2 · 2 = 8 lần.', en: 'Right. All three edges double, so the volume grows by 2³ = 2 · 2 · 2 = 8 times.' } },
+              { text: { vi: '2 lần, vì cạnh chỉ tăng gấp đôi', en: '2 times, because the side only doubled' }, feedback: { vi: 'Thể tích là tích ba cạnh: 10 · 10 · 10 = 1 000 cm³, lớn hơn 125 cm³ tới 8 lần chứ không phải 2.', en: 'Volume multiplies three edges: 10 · 10 · 10 = 1 000 cm³, which is 8 times 125 cm³, not 2.' } },
+              { text: { vi: '6 lần, vì 2 · 3 = 6', en: '6 times, because 2 · 3 = 6' }, feedback: { vi: 'Con tính 2 · 3 thay vì 2³. Cạnh gấp đôi ở cả 3 chiều là 2 · 2 · 2 = 8 lần.', en: 'You used 2 · 3 instead of 2³. Doubling all 3 edges gives 2 · 2 · 2 = 8 times.' } }
+            ],
+            explain: { vi: 'Hộp cũ có thể tích 5³ = 125 cm³, hộp mới là 10³ = 1 000 cm³. Vì 1 000 : 125 = 8 = 2³, thể tích gấp 8 lần.', en: 'The old volume is 5³ = 125 cm³ and the new one is 10³ = 1 000 cm³. Since 1 000 ÷ 125 = 8 = 2³, the volume is 8 times larger.' } }
         ],
         mission: { vi: 'Lấy một tờ giấy A4, gấp đôi liên tiếp và đếm số lớp sau mỗi lần gấp: 1, 2, 4, 8… Con ghi lại tới lần gấp thứ 5 hoặc thứ 6 rồi viết mỗi kết quả dưới dạng luỹ thừa của 2. Gấp 6 lần là 2⁶ = 64 lớp; giấy dày gần 1 cm thì con hết gấp nổi – đó là lúc luỹ thừa "thắng" tờ giấy. Nhờ bố mẹ đo bề dày rồi tính mỗi lớp giấy dày bao nhiêu milimét.', en: 'Take one A4 sheet and keep folding it in half, counting the layers after each fold: 1, 2, 4, 8… Write each result as a power of 2 up to the 5th or 6th fold. Six folds give 2⁶ = 64 layers; when the stack is about 1 cm thick you cannot fold further – that is when a power beats the paper. Ask a parent to measure the stack and work out how thick one layer is in millimetres.' }
       },

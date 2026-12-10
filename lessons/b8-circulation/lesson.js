@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'b8-circulation',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: { vi: 'Máu nghèo oxygen từ chân chảy về tim. Từ tim, máu đi thẳng lên não hay phải đi đâu đó trước đã?', en: 'O₂-poor blood flows from your legs back to the heart. Does it then go straight to the brain, or somewhere else first?' },
 
@@ -651,3 +651,16 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-circulation", [
+ {
+  "q": "a-run-pulse",
+  "img": "student-jogging-schoolyard",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam đang chạy bộ quanh sân trường rộng có nhiều cây xanh trong giờ thể dục.",
+   "en": "A smiling Vietnamese middle school student jogging around a wide sunny schoolyard lined with green trees during gym class."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -99,7 +99,7 @@ const VI = /[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếề
 /* ---------------------------------------------------------------- 1. schema */
 test('schema: seven steps, unique ids, and the validator is silent', () => {
   assert.deepEqual(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
-  assert.equal(lesson.version, 4, 'version; 06/12: sơ đồ nối kiến thức (version 4)');
+  assert.equal(lesson.version, 5, 'version; 10/12: nguồn mở đợt 3 (version 5)');
   assert.equal(lesson.minutes, 30, 'minutes');
   assert.ok(lesson.summary.vi.length <= 160, 'summary vi is ' + lesson.summary.vi.length);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms ' + lesson.terms.length);
@@ -124,7 +124,8 @@ test('schema: practice covers the required question kinds', () => {
   assert.ok(p.filter((q) => q.kind === 'what-if').length >= 1, 'a what-if');
   assert.ok(p.filter((q) => q.kind === 'compute').length <= 2, 'at most two compute');
   assert.ok(p.some((q) => q.kind === 'connect'), 'one connect back to a prerequisite');
-  assert.ok(steps.apply.questions.length >= 2 && steps.apply.questions.length <= 5, 'apply count');
+  const ap = steps.apply.questions.filter((q) => q.id !== 'a-own');
+  assert.ok(ap.length >= 2 && ap.length <= 5, 'apply count (a-own is added at load)');
   questions.forEach((q) => {
     (q.options || []).forEach((o, i) => assert.ok(o.feedback && o.feedback.vi && o.feedback.en, q.id + ' option ' + i + ' needs feedback'));
     if (q.type === 'multi') {

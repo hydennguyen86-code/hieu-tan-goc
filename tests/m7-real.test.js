@@ -23,7 +23,7 @@ const close = (a, b, eps) => Math.abs(a - b) <= (eps || 1e-9);
 test('lesson registers and validates clean', () => {
   assert.ok(lesson);
   assert.equal(KL.validate.lesson(lesson).length, 0, KL.validate.lesson(lesson).join(' | '));
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
   ['số thập phân hữu hạn', 'số thập phân vô hạn tuần hoàn', 'chu kì', 'độ chính xác', 'số vô tỉ', 'căn bậc hai số học', 'số thực', 'số đối', 'giá trị tuyệt đối']
     .forEach((t) => assert.ok(lesson.terms.some((x) => x.vi === t), 'SGK term present: ' + t));

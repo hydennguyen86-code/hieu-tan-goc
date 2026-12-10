@@ -42,7 +42,7 @@
 
   KL.registerLesson({
     id: 'b8-hormones',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Nhận biết 5 tuyến nội tiết chính, hiểu cách hormone đi theo đường máu đến cơ quan đích và phân biệt với đường truyền thần kinh.',
       'Identify 5 main endocrine glands, see how hormones travel in blood to target organs, and compare hormonal with nervous signaling.'),
@@ -282,3 +282,34 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-hormones", [
+ {
+  "q": "b8-hm-p2",
+  "img": "runner-starting-line",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam mặc đồ thể thao đang vào tư thế xuất phát đầy tập trung tại vạch chạy trên sân vận động trường.",
+   "en": "A focused Vietnamese middle school student in sportswear crouched ready at the starting line of a red school running track."
+  }
+ },
+ {
+  "q": "b8-hm-p4",
+  "img": "hot-tea-mug",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc sứ trắng đựng trà nóng bốc hơi nhẹ đặt trên bàn gỗ, bên cạnh có bàn tay đang đưa lại gần thành cốc.",
+   "en": "A white ceramic mug of hot steaming tea on a wooden table with a person's hand reaching close to the cup."
+  }
+ },
+ {
+  "q": "b8-hm-a3",
+  "img": "highland-mountain-village",
+  "h": 225,
+  "alt": {
+   "vi": "Một bản làng vùng núi yên bình ở Việt Nam với những ngôi nhà nhỏ nằm giữa thung lũng núi xanh mù sương xa biển.",
+   "en": "A peaceful Vietnamese highland village with small wooden houses nestled among misty green mountain valleys far inland."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

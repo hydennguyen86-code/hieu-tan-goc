@@ -227,9 +227,60 @@
     return card(s + g.s + F(200, y0 + g.h + 38, 'x² + 7x + 12', 26, INK), y0 + g.h + 64);
   })();
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, grade 7 unit 6, CC BY 4.0: the area model used in reverse; words and pictures our own) ---------- */
+  /** 2 × 2 area grid to scale: side x = X units, u px per unit; cols/rows = constants after x; cells[r][c] = { t, fill, stroke, dash }. */
+  function revGrid(x0, y0, u, X, cols, rows, cells) {
+    var ws = [X * u, cols * u], hs = [X * u, rows * u], s = '', y = y0;
+    for (var r = 0; r < 2; r++) {
+      var x = x0;
+      for (var c = 0; c < 2; c++) {
+        var k = cells[r][c];
+        s += '<rect class="rg-cell" data-label="' + k.t + '" x="' + +x.toFixed(1) + '" y="' + +y.toFixed(1) + '" width="' + +ws[c].toFixed(1) + '" height="' + +hs[r].toFixed(1) + '" fill="' + k.fill + '" stroke="' + k.stroke + '" stroke-width="2.5"' + (k.dash ? ' stroke-dasharray="7 5"' : '') + '/>';
+        s += F(+(x + ws[c] / 2).toFixed(1), +(y + hs[r] / 2 + 7).toFixed(1), k.t, 20, k.color || INK);
+        x += ws[c];
+      }
+      y += hs[r];
+    }
+    return { s: s, ws: ws, hs: hs };
+  }
+  /* why: (x² + 5x + 6) : (x + 2) read off the grid, 28 px per unit, x = 2.6 units */
+  var picAreaReverse = (function () {
+    var x0 = 120, y0 = 42, B = { fill: '#dbeafe', stroke: BLUE }, G = { fill: '#dcfce7', stroke: GREEN };
+    var g = revGrid(x0, y0, 28, 2.6, 3, 2, [[{ t: 'x²', fill: B.fill, stroke: B.stroke }, { t: '3x', fill: G.fill, stroke: G.stroke }],
+      [{ t: '2x', fill: B.fill, stroke: B.stroke }, { t: '6', fill: G.fill, stroke: G.stroke }]]);
+    var s = g.s + F(x0 - 12, y0 + g.hs[0] / 2 + 7, 'x', 20, PURPLE, 'end') + F(x0 - 12, y0 + g.hs[0] + g.hs[1] / 2 + 7, '+2', 20, PURPLE, 'end');
+    s += F(x0 + g.ws[0] / 2, y0 - 12, 'x', 20, BLUE) + F(x0 + g.ws[0] + g.ws[1] / 2, y0 - 12, '+3', 20, GREEN);
+    return card(s + F(200, 202, '(x² + 5x + 6) : (x + 2) = x + 3', 18, INK), 220);
+  })();
+  /* check: x² + 7x + 10 with side x + 2, 24 px per unit, x = 2.5 units; column 2 left blank */
+  var figAreaSide = (function () {
+    var x0 = 110, y0 = 54, B = '#dbeafe', Q = { t: '?', fill: '#fff7ed', stroke: ORANGE, dash: true, color: RED };
+    var g = revGrid(x0, y0, 24, 2.5, 5, 2, [[{ t: 'x²', fill: B, stroke: BLUE }, Q], [{ t: '2x', fill: B, stroke: BLUE }, Q]]);
+    var s = g.s + F(x0 - 12, y0 + g.hs[0] / 2 + 7, 'x', 20, PURPLE, 'end') + F(x0 - 12, y0 + g.hs[0] + g.hs[1] / 2 + 7, '+2', 20, PURPLE, 'end');
+    s += F(x0 + g.ws[0] / 2, y0 - 12, 'x', 20, BLUE) + F(x0 + g.ws[0] + g.ws[1] / 2, y0 - 12, '?', 20, RED);
+    return card(s + F(200, 198, 'S = x² + 7x + 10', 20, INK), 220);
+  })();
+  /* apply: a yard of area x² + 8x + 15, length x + 5, width unknown */
+  var figYard = (function () {
+    var s = box(76, 52, 248, 110, GREEN, '#dcfce7') + F(200, 114, 'S = x² + 8x + 15', 20, INK);
+    s += F(200, 40, 'x + 5 (m)', 18, BLUE) + F(66, 114, '? (m)', 18, RED, 'end');
+    return card(s, 190);
+  })();
+  /* apply: the a-tiles rectangle (to scale, 20 px per unit, x = 2.6) plus 2 loose tiles */
+  var figTilesRem = (function () {
+    var x0 = 80, y0 = 56, C = { fill: '#dbeafe', stroke: BLUE };
+    var g = revGrid(x0, y0, 20, 2.6, 4, 3, [[{ t: 'x²', fill: C.fill, stroke: C.stroke }, { t: '4x', fill: C.fill, stroke: C.stroke }],
+      [{ t: '3x', fill: C.fill, stroke: C.stroke }, { t: '12', fill: C.fill, stroke: C.stroke }]]);
+    var s = g.s + F(x0 - 10, y0 + (g.hs[0] + g.hs[1]) / 2 + 7, 'x + 3', 18, PURPLE, 'end') + F(x0 + (g.ws[0] + g.ws[1]) / 2, y0 - 14, 'x + 4', 18, PURPLE);
+    s += '<rect class="extra-tile" x="266" y="96" width="30" height="30" rx="4" fill="#fdba74" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
+      '<rect class="extra-tile" x="306" y="96" width="30" height="30" rx="4" fill="#fdba74" stroke="' + ORANGE + '" stroke-width="2.5"/>';
+    s += L(301, 154, 'thêm 2 viên', '+2 tiles', 18, ORANGE);
+    return card(s + F(200, 210, 'x² + 7x + 14', 22, INK), 232);
+  })();
+
   KL.registerLesson({
     id: 'm7-polynomial-division',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Chia đa thức giống hệt chia số: chia hạng tử cao nhất, nhân lại, trừ, rồi lặp lại. Con tự đặt tính, biết lúc nào dừng và thử lại bằng A = B · Q + R.',
       'Dividing polynomials works like long division of numbers: divide the top terms, multiply back, subtract, repeat. Learn when to stop and check with A = B · Q + R.'),
@@ -329,6 +380,9 @@
             { svg: picLD3, alt: q('Phép chia hoàn chỉnh: thương x + 3; lần trừ thứ hai 3x + 6 trừ 3x + 6 được 0.', 'The full division: quotient x + 3; the second subtraction 3x + 6 minus 3x + 6 gives 0.'),
               text: q('Lặp lại với 3x + 6: 3x : x = 3. Dư cuối bằng 0, thương là x + 3.', 'Repeat with 3x + 6: 3x : x = 3. The last remainder is 0; the quotient is x + 3.') }
           ] },
+          { type: 'figure', svg: picAreaReverse,
+            alt: q('Lưới diện tích 2 × 2 đúng tỉ lệ dùng ngược cho (x² + 5x + 6) : (x + 2): điền x², 2x, 3x, 6 để tìm cạnh trên x + 3.', 'A proportional 2 × 2 area grid used in reverse for (x² + 5x + 6) : (x + 2), filling x², 2x, 3x, 6 to find top side x + 3.'),
+            caption: q('Lưới diện tích ngược: ô x² cho cạnh x, suy ra ô 2x; phần dư 3x + 6 cho cạnh +3, dư 0.', 'Reversing the area grid: cell x² gives top side x and cell 2x; the remaining 3x + 6 gives +3, with remainder 0.') },
           { type: 'check', question: { id: 'c-long-first', type: 'mcq',
             prompt: q('Chia 6x² − 7x + 5 cho 2x − 1. Hạng tử đầu tiên của thương là gì?', 'Divide 6x² − 7x + 5 by 2x − 1. What is the first term of the quotient?'),
             figure: { svg: figLongQ, alt: q('Đặt tính 6x² − 7x + 5 chia 2x − 1, thương còn để dấu hỏi.', 'The layout of 6x² − 7x + 5 divided by 2x − 1, the quotient still a question mark.') },
@@ -339,6 +393,15 @@
               { text: q('−7x', '−7x'), feedback: q('Luôn bắt đầu từ hạng tử bậc cao nhất, 6x², không lấy hạng tử giữa.', 'Always start from the highest term, 6x², not a middle one.') }
             ],
             explain: q('Mỗi bước: hạng tử cao nhất của phần còn lại chia cho hạng tử cao nhất của đa thức chia.', 'Each step: the top term of what is left divided by the top term of the divisor.') } },
+          { type: 'check', question: { id: 'm7-pd-chk-area-side', type: 'mcq',
+            prompt: q('Hình chữ nhật có diện tích x² + 7x + 10, một cạnh là x + 2. Dùng lưới ngược (cột đầu đã điền x² và 2x), cạnh còn lại là gì?', 'A rectangle has area x² + 7x + 10 and one side x + 2. Using the reverse area grid (first column filled with x² and 2x), what is the other side?'),
+            figure: { svg: figAreaSide, alt: q('Lưới diện tích 2 × 2 cho x² + 7x + 10 với cạnh trái x + 2, cột đầu điền x² và 2x, cột hai để trống có dấu hỏi ở cả hai ô và cạnh trên.', 'A proportional 2 × 2 area grid for x² + 7x + 10 with left side x + 2, first column x² and 2x, and second column blank with question marks.') },
+            options: [
+              { text: q('x + 5', 'x + 5'), correct: true, feedback: q('Đúng. Phần còn lại là (7x − 2x) + 10 = 5x + 10; chia cho x + 2 được +5, thử lại 2 · 5 = 10.', 'Right. What remains is (7x − 2x) + 10 = 5x + 10; dividing by x + 2 gives +5, and 2 · 5 = 10 checks out.') },
+              { text: q('x + 7', 'x + 7'), feedback: q('Con lấy luôn 7x mà quên trừ ô 2x đã nằm ở cột đầu. 7x − 2x chỉ còn 5x.', 'You used 7x without subtracting the 2x already in the first column. 7x − 2x leaves 5x.') },
+              { text: q('x + 10', 'x + 10'), feedback: q('Thử lại: (x + 2)(x + 10) = x² + 12x + 20, lớn hơn diện tích x² + 7x + 10.', 'Check: (x + 2)(x + 10) = x² + 12x + 20, larger than the area x² + 7x + 10.') }
+            ],
+            explain: q('Cột 1 chiếm x² + 2x, còn lại 5x + 10 ở cột 2. Vì 5x : x = 5 và 2 · 5 = 10, cạnh còn lại là x + 5.', 'Column 1 holds x² + 2x, leaving 5x + 10 for column 2. Since 5x ÷ x = 5 and 2 · 5 = 10, the other side is x + 5.') } },
           { type: 'chain', title: q('Phép chia có dư: biết lúc dừng', 'Division with a remainder: when to stop'), items: [
             { svg: picRest, alt: q('Đặt tính 6x² − 7x + 5 chia 2x − 1: trừ 6x² − 3x được −4x + 5, trừ −4x + 2 được 3. Thương 3x − 2, dư 3.', 'Layout of 6x² − 7x + 5 by 2x − 1: subtract 6x² − 3x to get −4x + 5, subtract −4x + 2 to get 3. Quotient 3x − 2, remainder 3.'),
               text: q('Làm tiếp như trên thì còn lại 3. Thương là 3x − 2, dư là 3.', 'Carry on the same way and 3 is left. The quotient is 3x − 2, the remainder 3.') },
@@ -506,7 +569,27 @@
               { text: q('x + 3 viên, dư 5 viên', 'x + 3 each, 5 left'), feedback: q('Con chia từng hạng tử cho x như chia đơn thức. Chia cho x + 1 phải đặt tính. Với x = 4: 5 · 7 + 5 = 40, không phải 33.', 'You divided each term by x as if by a monomial. Dividing by x + 1 needs long division. At x = 4: 5 · 7 + 5 = 40, not 33.') },
               { text: q('x + 2 viên, không dư', 'x + 2 each, none left'), feedback: q('Thử lại: (x + 1)(x + 2) = x² + 3x + 2, còn thiếu 3 viên. Đó là phần dư.', 'Check: (x + 1)(x + 2) = x² + 3x + 2, so 3 sweets are missing. That is the remainder.') }
             ],
-            explain: q('x² + 3x + 5 = (x + 1)(x + 2) + 3. Dư 3 có bậc 0, nhỏ hơn bậc 1 của x + 1, nên dừng.', 'x² + 3x + 5 = (x + 1)(x + 2) + 3. The remainder 3 has degree 0, below the degree 1 of x + 1, so stop.') }
+            explain: q('x² + 3x + 5 = (x + 1)(x + 2) + 3. Dư 3 có bậc 0, nhỏ hơn bậc 1 của x + 1, nên dừng.', 'x² + 3x + 5 = (x + 1)(x + 2) + 3. The remainder 3 has degree 0, below the degree 1 of x + 1, so stop.') },
+
+          { id: 'm7-pd-apply-yard-width', type: 'mcq', kind: 'real-world',
+            prompt: q('Một mảnh sân hình chữ nhật có diện tích x² + 8x + 15 (m²) và chiều dài x + 5 (m) (minh hoạ). Chiều rộng mảnh sân là bao nhiêu mét?', 'A rectangular yard has area x² + 8x + 15 (m²) and length x + 5 (m) (illustrative). What is its width in metres?'),
+            figure: { svg: figYard, alt: q('Mảnh sân chữ nhật diện tích x² + 8x + 15 m², chiều dài x + 5 m và chiều rộng đánh dấu hỏi.', 'A rectangular yard of area x² + 8x + 15 m², length x + 5 m and width marked with a question mark.') },
+            options: [
+              { text: q('x + 3 (m)', 'x + 3 (m)'), correct: true, feedback: q('Đúng. Đặt tính chia (x² + 8x + 15) : (x + 5) được thương x + 3, dư 0. Thử lại: (x + 5)(x + 3) = x² + 8x + 15.', 'Right. Dividing (x² + 8x + 15) by (x + 5) gives x + 3 with remainder 0. Check: (x + 5)(x + 3) = x² + 8x + 15.') },
+              { text: q('x + 5 (m)', 'x + 5 (m)'), feedback: q('Thử lại: (x + 5)(x + 5) = x² + 10x + 25, không khớp x² + 8x + 15.', 'Check: (x + 5)(x + 5) = x² + 10x + 25, which does not match x² + 8x + 15.') },
+              { text: q('x + 10 (m)', 'x + 10 (m)'), feedback: q('Con lấy 15 − 5 = 10 thay vì chia 15 : 5 = 3. Thử lại (x + 5)(x + 10) = x² + 15x + 50.', 'You subtracted 15 − 5 = 10 instead of dividing 15 ÷ 5 = 3. Check: (x + 5)(x + 10) = x² + 15x + 50.') }
+            ],
+            explain: q('Chiều rộng = diện tích : chiều dài = (x² + 8x + 15) : (x + 5) = x + 3 (m).', 'Width = area ÷ length = (x² + 8x + 15) ÷ (x + 5) = x + 3 (m).') },
+
+          { id: 'm7-pd-apply-tiles-rem', type: 'mcq', kind: 'real-world',
+            prompt: q('Câu xếp gạch: x² + 7x + 12 viên xếp vừa x + 3 hàng (mỗi hàng x + 4). Nếu thêm 2 viên nữa, xếp x + 3 hàng thì kết quả thế nào?', 'Earlier, x² + 7x + 12 tiles fit evenly into x + 3 rows (x + 4 per row). With 2 extra tiles (x² + 7x + 14) in x + 3 rows, what is the result?'),
+            figure: { svg: figTilesRem, alt: q('Mảng gạch chữ nhật x + 3 hàng nhân x + 4 viên đặt cạnh 2 viên gạch cam nằm lẻ bên ngoài.', 'A rectangular grid of x + 3 rows by x + 4 tiles beside 2 extra orange tiles outside.') },
+            options: [
+              { text: q('Mỗi hàng x + 4 viên, thừa 2 viên', 'x + 4 tiles per row, 2 left over'), correct: true, feedback: q('Đúng. x² + 7x + 14 = (x + 3)(x + 4) + 2; bậc của dư 2 (bậc 0) nhỏ hơn bậc của x + 3 (bậc 1).', 'Right. x² + 7x + 14 = (x + 3)(x + 4) + 2; remainder 2 (degree 0) has smaller degree than x + 3 (degree 1).') },
+              { text: q('Mỗi hàng x + 6 viên, không thừa', 'x + 6 tiles per row, none left'), feedback: q('Thử lại: (x + 3)(x + 6) = x² + 9x + 18, nhiều hơn x² + 7x + 14. Thêm 2 viên không đủ xếp thêm 2 viên cho mọi hàng.', 'Check: (x + 3)(x + 6) = x² + 9x + 18, too many. Two extra tiles cannot add 2 to every row.') },
+              { text: q('Mỗi hàng x + 4 viên, thừa 14 viên', 'x + 4 tiles per row, 14 left over'), feedback: q('Số 14 là hệ số tự do, không phải số viên thừa. (x + 3)(x + 4) đã dùng hết x² + 7x + 12, chỉ thừa 14 − 12 = 2 viên.', '14 is the constant term, not the leftover tiles. (x + 3)(x + 4) already uses x² + 7x + 12, leaving only 14 − 12 = 2 tiles.') }
+            ],
+            explain: q('(x² + 7x + 14) = (x + 3)(x + 4) + 2. Thương vẫn là x + 4, phần dư là 2 viên.', '(x² + 7x + 14) = (x + 3)(x + 4) + 2. The quotient is still x + 4, with a remainder of 2 tiles.') }
         ],
         mission: q('Con chọn một đa thức B bậc 1 và một đa thức Q bậc 1, nhân lại rồi cộng thêm một số R để được A. Đố bố mẹ chia A cho B, rồi cùng thử lại A = B · Q + R.',
           'Pick a degree-1 polynomial B and a degree-1 Q, multiply them and add a number R to get A. Challenge a parent to divide A by B, then check A = B · Q + R together.')

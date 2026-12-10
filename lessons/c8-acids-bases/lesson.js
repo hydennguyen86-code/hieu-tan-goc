@@ -58,7 +58,7 @@
   }
 
   KL.registerLesson({
-    id: 'c8-acids-bases', version: 6, minutes: 22,
+    id: 'c8-acids-bases', version: 7, minutes: 22,
     summary: q('Giấy quỳ đổi màu thế nào trong nước chanh? Con dùng màu và pH để phân loại dung dịch.',
       'How does litmus change in lemon juice? Use colour and pH to classify solutions.'),
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
@@ -189,3 +189,16 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c8-acids-bases", [
+ {
+  "q": "a-garden",
+  "img": "garden-soil-water-sample",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh nhỏ đựng mẫu nước lấy từ đất vườn đặt cạnh một nắm đất đen trên chiếc bàn gỗ ngoài vườn.",
+   "en": "A small clear glass beaker of water sampled from garden soil resting beside a small mound of dark dirt on a wooden outdoor table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

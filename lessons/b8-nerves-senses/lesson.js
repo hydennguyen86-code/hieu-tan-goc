@@ -57,7 +57,7 @@
 
   KL.registerLesson({
     id: 'b8-nerves-senses',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Cơ thể tiếp nhận kích thích, truyền tín hiệu và xử lí phản ứng ra sao? Mắt và tai thu nhận ánh sáng, âm thanh thế nào?',
       'How does your body sense stimuli, send signals and respond? How do eyes and ears receive light and sound?'),
@@ -314,3 +314,25 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-nerves-senses", [
+ {
+  "q": "p-myopia",
+  "img": "student-reading-close",
+  "h": 225,
+  "alt": {
+   "vi": "Một nam sinh THCS Việt Nam ngồi tại bàn học cầm quyển sách mở sát gần mắt, phía xa trước mặt là chiếc bảng xanh lớp học.",
+   "en": "A Vietnamese middle school boy at a classroom desk holding an open book close to his eyes with a green chalkboard far ahead."
+  }
+ },
+ {
+  "q": "a-hot-pan",
+  "img": "cyclist-rolling-ball",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam đang đạp xe trên con đường khu phố yên tĩnh thì có một quả bóng đá lăn ngang ngay trước bánh xe.",
+   "en": "A Vietnamese middle school student riding a bicycle on a quiet neighborhood lane as a soccer ball rolls across the road ahead."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -284,3 +284,32 @@ test('lab: every task is reached by real presses', () => {
   same(w.done.slice().sort(), ['biggest-rise', 'line-read', 'pie-angle', 'sort-all']);
   same(steps.explore.tasks.map((t) => t.id).sort(), w.done.slice().sort(), 'the lab ticks exactly the lesson tasks');
 });
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics 6–8, idea only; nguồn mở đợt 3). */
+test('nguồn mở đợt 3: version, new blocks in place, old ids kept, 126° sector drawn true', () => {
+  assert.equal(lesson.version, 5);
+  assert.ok(blocks.length <= 14);
+  const chainAt = blocks.findIndex((b) => b.type === 'chain' && b.title.vi === 'Đọc biểu đồ đoạn thẳng');
+  assert.equal(blocks[chainAt + 1].type, 'figure');
+  assert.match(blocks[chainAt + 1].svg, /Theo thời gian/);
+  const ids = blocks.map((b) => b.type === 'check' ? b.question.id : b.type);
+  assert.equal(ids[ids.indexOf('m7-da-chk-pick-pair') - 1], 'steepest');
+  const pair = checkOf('m7-da-chk-pick-pair');
+  assert.equal(correct(pair).text.vi, '(1) Quạt tròn, (2) Đoạn thẳng');
+  assert.match(pair.figure.svg, /Minh hoạ/);
+  assert.doesNotMatch(pair.figure.svg, /<path d="M\d/, 'no chart drawn in the tables picture');
+  const a = steps.apply.questions.map((x) => x.id);
+  assert.equal(a[a.indexOf('m7-da-apply-angle-to-pct') - 1], 'representative');
+  ['classify-rows', 'breakfast-angle', 'representative', 'a-chart-sort', 'a-own'].forEach((id) => assert.ok(a.includes(id), id));
+  const q = qOf('m7-da-apply-angle-to-pct');
+  assert.equal(correct(q).text.vi, '35%');
+  assert.equal(126 / 3.6, 35);
+  assert.match(q.figure.svg, /Minh hoạ/);
+  const mm = q.figure.svg.match(/<path d="M124,120 L([\d.]+),([\d.]+) A76,76 0 0 1 ([\d.]+),([\d.]+) Z"/);
+  assert.ok(mm, 'sector path');
+  const ang = (x, y) => (Math.atan2(x - 124, -(y - 120)) * 180 / Math.PI + 360) % 360;
+  assert.ok(Math.abs(ang(+mm[3], +mm[4]) - ang(+mm[1], +mm[2]) - 126) < 0.5);
+  [blocks[chainAt + 1].svg, pair.figure.svg, q.figure.svg].forEach((svg) => {
+    [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18, m[0]));
+  });
+});

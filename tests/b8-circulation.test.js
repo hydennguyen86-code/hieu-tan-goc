@@ -902,7 +902,7 @@ test('ids are unique across questions, review cards, explore tasks and terms', (
   const ids = all.map((q) => q.id).concat(steps.review.cards.map((c) => c.id), steps.explore.tasks.map((t) => t.id));
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
   same(checks.map((q) => q.id), ['c-revise-model', 'c-pa', 'c-clot', 'c-one-loop']);
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   same(practice.map((q) => q.id), ['p-systemic-order', 'p-oxygen-sort', 'p-artery-error', 'p-cell-jobs', 'p-leaky-valve', 'p-narrow', 'p-thick-wall', 'p-heart-passes']);
   same(apply.map((q) => q.id), ['a-run-pulse', 'a-artery-wall', 'a-pus', 'a-heart-habits', 'a-breath-link']);
   assert.equal(lesson.terms.length, 12);

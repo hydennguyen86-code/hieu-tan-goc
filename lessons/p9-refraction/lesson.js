@@ -302,7 +302,7 @@
 
   KL.registerLesson({
     id: 'p9-refraction',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Đồng xu khuất sau thành bát bỗng hiện ra khi rót nước vào. Ánh sáng đã đi đường nào?', 'A coin hidden by the side of a bowl comes into view when water is poured in. Which way did the light go?'),
 
@@ -639,3 +639,25 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p9-refraction", [
+ {
+  "q": "a-pebble",
+  "img": "pebble-in-water-basin",
+  "h": 225,
+  "alt": {
+   "vi": "Một chậu nhựa trong suốt chứa đầy nước tĩnh đặt trên sân nắng, dưới đáy có một viên sỏi xám nhẵn và phía trên có chiếc que gỗ mảnh.",
+   "en": "A clear plastic basin of clean still water on a sunny courtyard floor with a smooth gray pebble at the bottom and a thin wooden stick held above."
+  }
+ },
+ {
+  "q": "a-legs",
+  "img": "child-standing-in-pool",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh Việt Nam mỉm cười đứng ngập ngang hông trong làn nước xanh trong của bể bơi ngoài trời đầy nắng và nhìn xuống mặt nước.",
+   "en": "A smiling Vietnamese student standing waist-deep in the clear blue water of a sunny outdoor swimming pool looking down at the surface."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

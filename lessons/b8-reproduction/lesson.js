@@ -61,7 +61,7 @@
 
   KL.registerLesson({
     id: 'b8-reproduction',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q('Thụ tinh và thụ thai khác nhau ở chỗ nào? Vì sao hiểu đúng cơ chế sinh sản lại giúp bảo vệ sức khoẻ ở tuổi vị thành niên?',
       'How do fertilization and implantation differ? Why does understanding human reproduction protect adolescent health?'),
@@ -303,3 +303,16 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-reproduction", [
+ {
+  "q": "b8-rp-a1",
+  "img": "teenage-student-school",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh tuổi vị thành niên Việt Nam mặc đồng phục gọn gàng đeo ba lô đi bộ tới trường trên vỉa hè rợp bóng cây.",
+   "en": "A smiling Vietnamese teenage student in school uniform and backpack walking along a bright tree-lined sidewalk to school."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

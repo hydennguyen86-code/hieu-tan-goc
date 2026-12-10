@@ -270,7 +270,7 @@
 
   KL.registerLesson({
     id: 'p6-spring',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Lực là gì, vẽ một lực thế nào, và vì sao treo nặng gấp đôi thì lò xo không dài gấp đôi.', 'What a force is, how to draw one, and why double the weight does not make a spring twice as long.'),
 
@@ -610,3 +610,16 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p6-spring", [
+ {
+  "q": "c-dl",
+  "img": "spring-pencil-case",
+  "h": 225,
+  "alt": {
+   "vi": "Một lò xo kim loại màu bạc treo thẳng đứng trên giá gỗ thí nghiệm, đầu dưới móc treo một hộp bút vải màu xanh.",
+   "en": "A coiled silver metal spring hanging vertically from a wooden lab stand with a small blue zippered pencil case suspended from its hook."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

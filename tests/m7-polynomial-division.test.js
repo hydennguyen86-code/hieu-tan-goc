@@ -201,7 +201,7 @@ const figs = () => {
   const out = [];
   const add = (w, f) => { if (f && f.svg) out.push({ w, svg: f.svg }); };
   add('hook', steps.hook.figure);
-  blocks.forEach((b, i) => { if (b.type === 'chain') b.items.forEach((it, j) => add('why' + i + '.' + j, it)); if (b.type === 'check') add(b.question.id, b.question.figure); });
+  blocks.forEach((b, i) => { if (b.type === 'chain') b.items.forEach((it, j) => add('why' + i + '.' + j, it)); if (b.type === 'check') add(b.question.id, b.question.figure); if (b.type === 'figure') add('why' + i, b); });
   add('map', steps.summary.figure); steps.summary.keyPoints.forEach((k, i) => add('key' + i, k));
   questions.forEach((q) => add(q.id, q.figure)); add('apply', steps.apply.figure);
   steps.review.cards.forEach((c) => add(c.id, c.figure));
@@ -359,4 +359,48 @@ test('widget: every task is reached by real presses', () => {
   play(w, 'gap');
   assert.ok(w.done.includes('gap'));
   assert.match(w.text('readout'), /x² \+ x \+ 1/);
+});
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics 6–8 grade 7 unit 6, idea only; see docs/spec-lop7/m7-polynomial-division.md). */
+test('open-source batch 3: new items sit in the right place, old ids untouched', () => {
+  assert.equal(lesson.version, 2);
+  const kinds = blocks.map((b) => b.type === 'check' ? b.question.id : b.type);
+  const iFig = blocks.findIndex((b) => b.type === 'figure');
+  assert.ok(/Đặt tính/.test(blocks[iFig - 1].title.vi), 'reverse-area figure right after the long-division chain');
+  assert.equal(kinds[kinds.indexOf('m7-pd-chk-area-side') - 1], 'c-long-first');
+  assert.ok(blocks.length <= 14);
+  const a = steps.apply.questions.map((x) => x.id).filter((id) => id !== 'a-own');
+  same(a, ['a-tiles', 'a-wall', 'a-candy', 'm7-pd-apply-yard-width', 'm7-pd-apply-tiles-rem']);
+  assert.equal(steps.practice.questions.length, 8);
+});
+
+test('open-source batch 3: answers recomputed with the division model', () => {
+  const side = blocks.find((b) => b.type === 'check' && b.question.id === 'm7-pd-chk-area-side').question;
+  let d = m.divide([10, 7, 1], [2, 1]);
+  assert.equal(m.format(d.q, 'vi'), correct(side).text.vi); assert.equal(d.r.length, 0);
+  const yard = steps.apply.questions.find((x) => x.id === 'm7-pd-apply-yard-width');
+  d = m.divide([15, 8, 1], [5, 1]);
+  assert.equal(m.format(d.q, 'vi') + ' (m)', correct(yard).text.vi); assert.equal(d.r.length, 0);
+  d = m.divide([14, 7, 1], [3, 1]);
+  assert.equal(m.format(d.q, 'vi'), 'x + 4'); same(d.r, [2]);
+  const tiles = steps.apply.questions.find((x) => x.id === 'm7-pd-apply-tiles-rem');
+  assert.match(correct(tiles).text.vi, /x \+ 4 viên, thừa 2 viên/);
+  assert.match(yard.prompt.vi, /\(minh hoạ\)/);
+});
+
+test('open-source batch 3: reverse grids are to scale and the check grid hides the answer', () => {
+  const cells = (svg) => [...svg.matchAll(/<rect class="rg-cell" data-label="([^"]*)" x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/g)].map((x) => ({ l: x[1], w: +x[2], h: +x[3] }));
+  const fig = blocks.find((b) => b.type === 'figure').svg;
+  let c = cells(fig);
+  same(c.map((x) => x.l), ['x²', '3x', '2x', '6']);
+  let u = c[0].w / 2.6;
+  assert.ok(Math.abs(c[0].h - c[0].w) < 0.2 && Math.abs(c[1].w - 3 * u) < 0.2 && Math.abs(c[2].h - 2 * u) < 0.2);
+  const chk = blocks.find((b) => b.type === 'check' && b.question.id === 'm7-pd-chk-area-side').question.figure.svg;
+  c = cells(chk);
+  same(c.map((x) => x.l), ['x²', '?', '2x', '?']);
+  u = c[0].w / 2.5;
+  assert.ok(Math.abs(c[1].w - 5 * u) < 0.2 && Math.abs(c[2].h - 2 * u) < 0.2);
+  ['5x', '>10<', 'x + 5'].forEach((t) => assert.ok(!chk.includes(t), 'check figure must not show ' + t));
+  const rem = steps.apply.questions.find((x) => x.id === 'm7-pd-apply-tiles-rem').figure.svg;
+  assert.equal((rem.match(/class="extra-tile"/g) || []).length, 2);
 });

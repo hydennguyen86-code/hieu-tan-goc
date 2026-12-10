@@ -767,7 +767,7 @@ test('apply a-weather: 20% = 0.2 is unlikely but not impossible (answer 0)', () 
 
 test('quiz questions: exactly one correct option, distinct option texts, no distractor equals the answer', () => {
   const qs = [checkOf('c-odd'), checkOf('c-wheel8'), checkOf('c-promise')].concat(steps.practice.questions.filter((q) => q.type === 'mcq'), steps.apply.questions.filter((q) => q.type !== 'open'));
-  assert.equal(qs.length, 10);
+  assert.equal(qs.length, 13);
   for (const q of qs) {
     assert.equal(correctOf(q).length, 1, q.id);
     const vi = q.options.map((o) => o.text.vi), en = q.options.map((o) => o.text.en);
@@ -782,7 +782,7 @@ test('every kid-facing question id is unique', () => {
   blocks.forEach((b) => { if (b.type === 'check') ids.push(b.question.id); });
   steps.practice.questions.concat(steps.apply.questions).forEach((q) => ids.push(q.id));
   assert.equal(new Set(ids).size, ids.length);
-  same(ids, ['c-odd', 'c-wheel8', 'c-promise', 'p-cards', 'p-gambler', 'p-not-prob', 'p-equal', 'p-order', 'p-whatif', 'p-percent', 'a-fair', 'a-lots', 'a-weather', 'a-own']);
+  same(ids, ['c-odd', 'c-wheel8', 'c-promise', 'p-cards', 'p-gambler', 'p-not-prob', 'p-equal', 'p-order', 'p-whatif', 'm7-pr-whatif-add-card', 'p-percent', 'a-fair', 'a-lots', 'a-weather', 'm7-pr-apply-impossible-card', 'm7-pr-apply-spinner-vs-bag', 'a-own']);
 });
 
 test('myths of the doc are covered by callouts (rare = possible, not a promise, > 1, 2 colours)', () => {
@@ -860,4 +860,21 @@ test('picMany groups thousands with a space in both languages', () => {
   const many = chainOf('Xác suất không hứa')[2].svg;
   assert.ok(texts(many, 'en').includes('1 000 tosses'));
   assert.doesNotMatch(allTexts(many).join(' '), /1,000/);
+});
+
+/* Đợt nguồn mở 3 (IM 6–8 lớp 7 đơn vị 8, chỉ lấy ý): 3 câu mới, version 4. */
+test('nguồn mở đợt 3: new items, answers and pictures', () => {
+  const L = KL.lessons['m7-probability'];
+  assert.equal(L.version, 4);
+  const p = practiceOf('m7-pr-whatif-add-card');
+  assert.equal(p.kind, 'what-if'); assert.equal(correctIdx(p), 0); assert.match(correctOf(p)[0].text.vi, /1\/5/);
+  assert.equal((p.figure.svg.match(/class="num-card"/g) || []).length, 5);
+  const a1 = applyOf('m7-pr-apply-impossible-card');
+  assert.equal(correctIdx(a1), 0); assert.match(a1.prompt.vi, /minh hoạ/);
+  assert.equal((a1.figure.svg.match(/class="num-card"/g) || []).length, 7);
+  const a2 = applyOf('m7-pr-apply-spinner-vs-bag');
+  assert.equal(correctIdx(a2), 0); assert.ok(1 / 5 > 1 / 9);
+  assert.equal((a2.figure.svg.match(/class="sector" data-deg="72"/g) || []).length, 5);
+  assert.equal((a2.figure.svg.match(/class="marble"/g) || []).length, 9);
+  [p, a1, a2].forEach((q) => [...q.figure.svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18, q.id)));
 });

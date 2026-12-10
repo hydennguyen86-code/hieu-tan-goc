@@ -85,7 +85,7 @@
   }
 
   KL.registerLesson({
-    id: 'c9-metals', version: 5, minutes: 25,
+    id: 'c9-metals', version: 6, minutes: 25,
     summary: q('Vì sao sắt đẩy được đồng ra khỏi dung dịch muối đồng? Dãy hoạt động hoá học giúp con dự đoán.',
       'Why can iron displace copper from a copper salt solution? Use the activity series to predict it.'),
     terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),
@@ -209,3 +209,34 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c9-metals", [
+ {
+  "at": "steps.why.blocks.0.items.0",
+  "img": "copper-wire-core",
+  "h": 225,
+  "alt": {
+   "vi": "Một đoạn dây điện bọc vỏ nhựa đen nằm trên bàn gỗ, một đầu đã tuốt vỏ để lộ rõ các sợi lõi đồng màu nâu đỏ bóng sáng bên trong.",
+   "en": "A short black insulated electrical cable on a wooden workbench with one end stripped back to reveal shiny reddish-brown copper wire strands inside."
+  }
+ },
+ {
+  "q": "check-salt",
+  "img": "iron-nail-blue-solution",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc đinh sắt màu xám sạch nhúng ngập nửa thân vào cốc thuỷ tinh đựng dung dịch màu xanh lam trên bàn thí nghiệm trường học.",
+   "en": "A clean gray iron nail dipped halfway into a clear glass beaker of bright sky-blue liquid on a school lab desk."
+  }
+ },
+ {
+  "q": "a-copper",
+  "img": "coated-iron-strip",
+  "h": 225,
+  "alt": {
+   "vi": "Một tấm sắt phẳng màu xám cắm trong cốc thuỷ tinh đựng dung dịch màu xanh nhạt, phần ngập dưới dung dịch phủ lớp kim loại mới màu nâu đỏ.",
+   "en": "A flat gray iron strip in a glass beaker of light blue liquid on a lab bench, showing a thin reddish-brown metallic layer on its submerged half."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -39,7 +39,7 @@
 
   KL.registerLesson({
     id: 'b8-environment',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Hiểu cân bằng tự nhiên và khống chế sinh học; dự đoán hậu quả khi một thành phần môi trường thay đổi và chọn biện pháp bảo vệ phù hợp.',
       'Understand natural balance and biological control; predict consequences when an environmental component changes and choose matching protection actions.'),
@@ -279,3 +279,43 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-environment", [
+ {
+  "q": "b8-en-c1",
+  "img": "hare-and-lynx-winter",
+  "h": 225,
+  "alt": {
+   "vi": "Một con thỏ tuyết trắng ngồi trên nền tuyết trong rừng thông, phía xa giữa các gốc cây có một con linh miêu hoang dã đang đứng.",
+   "en": "A white snowshoe hare sitting on snow in a pine forest with a wild spotted lynx standing further back among evergreen trees."
+  }
+ },
+ {
+  "q": "b8-en-p4",
+  "img": "dumped-waste-bags",
+  "h": 225,
+  "alt": {
+   "vi": "Vài túi rác nhựa buộc kín bị đổ bừa bãi trên một bãi đất trống gần con mương có cỏ mọc ở vùng quê.",
+   "en": "Several tied plastic garbage bags dumped on an open patch of bare dirt ground near a grassy countryside ditch."
+  }
+ },
+ {
+  "q": "b8-en-a2",
+  "img": "vietnam-school-courtyard",
+  "h": 225,
+  "alt": {
+   "vi": "Một sân trường THCS Việt Nam rộng rãi đầy nắng, có bóng cây xanh mát và các hàng ghế đá quanh sân.",
+   "en": "A sunny Vietnamese middle school courtyard shaded by large green trees with stone benches around the yard."
+  }
+ },
+ {
+  "q": "b8-en-a4",
+  "img": "national-park-trail",
+  "h": 225,
+  "alt": {
+   "vi": "Một lối mòn đi bộ yên bình uốn lượn qua khu rừng xanh mướt của vườn quốc gia Việt Nam với cây cao và dương xỉ.",
+   "en": "A narrow walking trail winding through a lush green Vietnamese national park forest with tall trees and wild ferns."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

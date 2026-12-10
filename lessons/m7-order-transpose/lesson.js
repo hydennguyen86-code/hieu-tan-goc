@@ -238,9 +238,66 @@
     return s + '</svg>';
   })();
 
+
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, grade 7 unit 6, CC BY 4.0; words and pictures our own) ---------- */
+  /** A level balance: beam centred at cx, half-width hw, pans hang to y = py; left/right = inner svg placed by the caller. */
+  function scale(cx, by, hw, py) {
+    return ln(cx - hw, by, cx + hw, by, INK, 4) +
+      '<path d="M' + cx + ',' + (by + 3) + ' L' + (cx - 16) + ',' + (by + 40) + ' L' + (cx + 16) + ',' + (by + 40) + ' Z" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+      ln(cx - hw, by, cx - hw, py, MUTED, 2.5) + ln(cx + hw, by, cx + hw, py, MUTED, 2.5) +
+      ln(cx - hw - 34, py, cx - hw + 34, py, MUTED, 4) + ln(cx + hw - 34, py, cx + hw + 34, py, MUTED, 4);
+  }
+  function chip(x, y, w, h, s, fill, stroke, size, dash) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="6 4"' : '') + '/>' +
+      L(x + w / 2, y + h / 2 + 7, s, INK, size || 20);
+  }
+  /* why: remove 5.1 from both pans of x + 5.1 = 7, the scale stays level */
+  var figBalanceBoth = (function () {
+    var s = T(200, 30, 'Bỏ 5,1 ở hai đĩa', 'Remove 5.1 on both', { size: 18, weight: 800, fill: RED });
+    s += scale(96, 66, 58, 150) + chip(6, 118, 30, 32, 'x', '#dbeafe', BLUE, 20) + chip(38, 118, 42, 32, '5,1', '#ffedd5', RED, 18, true) +
+      arrowR(59, 114, 59, 92, RED) + L(59, 84, M + '5,1', RED, 18) +
+      chip(138, 118, 32, 32, '7', '#bfdbfe', '#1d4ed8', 20) + arrowR(154, 114, 154, 92, RED) + L(154, 84, M + '5,1', RED, 18);
+    s += L(96, 196, 'x + 5,1 = 7', INK, 18);
+    s += arrowR(188, 104, 212, 104, PURPLE);
+    s += scale(290, 66, 54, 150) + chip(221, 118, 30, 32, 'x', '#dbeafe', BLUE, 20) + chip(306, 118, 76, 32, '7 ' + M + ' 5,1', '#bfdbfe', '#1d4ed8', 18);
+    s += L(290, 196, 'x = 1,9', GREEN, 18);
+    return pic(s, 220);
+  })();
+  /* check: x + 4 = 11 on a level scale (no arrows, so the answer is not shown) */
+  var figBalance4 = (function () {
+    var s = scale(200, 70, 120, 128) +
+      chip(46, 86, 56, 42, 'x', '#dbeafe', BLUE, 22) + chip(104, 86, 60, 42, '4 kg', '#ffedd5', ORANGE, 22) +
+      chip(276, 86, 84, 42, '11 kg', '#cbd5e1', '#334155', 22);
+    s += L(200, 196, 'x + 4 = 11', INK, 22);
+    return pic(s, 220);
+  })();
+  /* apply: 60 thousand dong = 4 notebooks of a + 16 change, drawn to scale (5.733 px per thousand) */
+  var figNotebooks = (function () {
+    var k = 344 / 60, wa = 11 * k, s = '';
+    s += T(200, 24, '60 nghìn đồng', '60 thousand dong', { size: 18, weight: 800, fill: INK });
+    s += '<path d="M28,64 L28,54 L372,54 L372,64" fill="none" stroke="' + MUTED + '" stroke-width="2.5"/>';
+    for (var i = 0; i < 4; i++) s += '<rect x="' + (28 + i * wa).toFixed(1) + '" y="70" width="' + wa.toFixed(1) + '" height="50" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' + L((28 + (i + 0.5) * wa).toFixed(1), 102, 'a', '#1d4ed8', 20);
+    s += '<rect x="' + (28 + 4 * wa).toFixed(1) + '" y="70" width="' + (16 * k).toFixed(1) + '" height="50" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="2.5"/>' + L((28 + 4 * wa + 8 * k).toFixed(1), 102, '16', '#c2410c', 20);
+    s += L(200, 176, '60 ' + M + ' 4a = 16', INK, 20);
+    return pic(s, 220);
+  })();
+  /* apply: banh chung bar with more mung beans: 0.5 + 0.15 + 0.04 + ? = 0.8 (340 px = 0.8 kg) */
+  var figBanh2 = (function () {
+    var s = '', X = 30, parts = [[212, '#dbeafe', BLUE, '0,5'], [64, '#fef9c3', '#ca8a04', '0,15'], [18, '#dcfce7', GREEN, ''], [46, '#ffedd5', ORANGE, '?']];
+    parts.forEach(function (p) {
+      s += '<rect x="' + X + '" y="74" width="' + p[0] + '" height="52" fill="' + p[1] + '" stroke="' + p[2] + '" stroke-width="2.5"/>';
+      if (p[3]) s += L(X + p[0] / 2, 107, p[3], INK, 18);
+      X += p[0];
+    });
+    s += ln(315, 72, 315, 46, GREEN, 2.5) + L(315, 38, '0,04', GREEN, 18);
+    s += '<path d="M30,136 L30,146 L370,146 L370,136" fill="none" stroke="' + MUTED + '" stroke-width="2.5"/>';
+    s += T(200, 176, 'Tổng 0,8 kg', 'Total 0.8 kg', { size: 18, weight: 800, fill: INK });
+    return pic(s, 220);
+  })();
+
   KL.registerLesson({
     id: 'm7-order-transpose',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: { vi: 'Vì sao 2 + 3·4 bằng 14 chứ không phải 20, và vì sao đẩy một số hạng qua dấu = thì phải đổi dấu nó.', en: 'Why 2 + 3·4 is 14 and not 20, and why a term pushed across the = sign has to change its sign.' },
 
@@ -339,6 +396,9 @@
             { svg: figFrac, alt: { vi: 'Ba dòng phân số: x + 1/2 = 3/4; mũi tên xuống x = 3/4 − 1/2 với −1/2 màu đỏ; rồi = 3/4 − 2/4 = 1/4 màu xanh lá.', en: 'Three fraction rows: x + 1/2 = 3/4; an arrow down to x = 3/4 − 1/2 with the −1/2 in red; then = 3/4 − 2/4 = 1/4 in green.' },
               text: { vi: 'Với phân số cũng vậy: x + 1/2 = 3/4 ⟹ x = 3/4 − 1/2 = **1/4**.', en: 'Fractions work the same way: x + 1/2 = 3/4 gives x = 3/4 − 1/2 = **1/4**.' } }
           ] },
+          { type: 'figure', svg: figBalanceBoth,
+            alt: { vi: 'Hai hình cân đĩa thăng bằng: bên trái bỏ 5,1 ở cả hai đĩa từ x + 5,1 = 7; bên phải còn x cân bằng với 7 − 5,1 = 1,9.', en: 'Two level balance scales: left removes 5.1 from both pans of x + 5.1 = 7; right shows x balancing 7 − 5.1 = 1.9.' },
+            caption: { vi: 'Bỏ 5,1 kg ở hai đĩa, cân vẫn bằng: x = 7 − 5,1 = 1,9. Đó là gốc chuyển vế đổi dấu.', en: 'Remove 5.1 kg from both pans and the scale stays level: x = 7 − 5.1 = 1.9. That is why moving a term flips its sign.' } },
           { type: 'check', question: { id: 'c-move', type: 'mcq',
             figure: { svg: figMoveCheck, alt: { vi: 'Ba thẻ để thử: x = −15, x = −3, x = 3, mỗi thẻ ghi vế trái x + 6 = ? chưa tính.', en: 'Three cards to test: x = −15, x = −3, x = 3, each showing the left side x + 6 = ? not yet worked out.' } },
             prompt: { vi: 'Tìm x biết x + 6 = −9.', en: 'Find x when x + 6 = −9.' },
@@ -348,6 +408,15 @@
               { text: { vi: 'x = 3', en: 'x = 3' }, feedback: { vi: 'Con lấy 9 − 6 rồi bỏ luôn dấu trừ của vế phải. Vế phải là −9, nên kết quả cũng mang dấu trừ.', en: 'You did 9 − 6 and dropped the minus of the right side. The right side is −9, so the answer is negative too.' } }
             ],
             explain: { vi: 'Chuyển vế rồi mới tính: x = −9 − 6 = −15, và luôn thay số trở lại để thử.', en: 'Transpose first, then compute: x = −9 − 6 = −15, and always substitute the value back to test it.' } } },
+          { type: 'check', question: { id: 'm7-ot-chk-balance-op', type: 'mcq',
+            figure: { svg: figBalance4, alt: { vi: 'Cân đĩa thăng bằng: đĩa trái có túi x và quả cân 4 kg, đĩa phải có quả cân 11 kg; bên dưới ghi x + 4 = 11.', en: 'A level balance scale with bag x and a 4 kg weight on the left, an 11 kg weight on the right, and x + 4 = 11 below.' } },
+            prompt: { vi: 'Cân thăng bằng: đĩa trái có gói x (kg) và quả cân 4 kg, đĩa phải có quả cân 11 kg. Muốn bên trái chỉ còn x mà cân vẫn thăng bằng, con làm gì?', en: 'A level scale has a bag x (kg) and a 4 kg weight on the left, and an 11 kg weight on the right. To leave x alone and keep it level, what do you do?' },
+            options: [
+              { text: { vi: 'Bỏ 4 kg ở cả hai đĩa, được x = 11 − 4 = 7', en: 'Remove 4 kg from both pans, giving x = 11 − 4 = 7' }, correct: true, feedback: { vi: 'Đúng. Bỏ cùng 4 kg ở hai đĩa thì cân không nghiêng, và vế phải thành 11 − 4 = 7.', en: 'Right. Removing 4 kg from both pans keeps it level, leaving 11 − 4 = 7 on the right.' } },
+              { text: { vi: 'Bỏ 4 kg ở đĩa trái, giữ nguyên đĩa phải để được x = 11', en: 'Remove 4 kg on the left only, giving x = 11' }, feedback: { vi: 'Chỉ bỏ một bên thì cân nghiêng ngay. Muốn giữ dấu bằng, phải trừ 4 ở cả hai vế.', en: 'Taking off one side tips the scale. To keep equality, subtract 4 from both sides.' } },
+              { text: { vi: 'Thêm 4 kg vào đĩa phải để được x = 11 + 4 = 15', en: 'Add 4 kg to the right pan, giving x = 11 + 4 = 15' }, feedback: { vi: 'Bỏ bên trái mà lại thêm bên phải làm hai bên càng lệch. Chuyển +4 sang phải phải đổi thành −4.', en: 'Removing on the left while adding on the right tips it further. Moving +4 across turns it into −4.' } }
+            ],
+            explain: { vi: 'Quy tắc chuyển vế đổi dấu chính là làm cùng một phép trừ (hoặc cộng) ở cả hai đĩa cân để giữ thăng bằng.', en: 'Moving a term and flipping its sign is simply subtracting (or adding) the same amount on both pans to stay level.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**"x − 5 = 12 ⟹ x = 12 − 5 = 7".** Số hạng đi qua dấu = mà giữ nguyên dấu là sai. Phải thành x = 12 + 5 = **17**, vì 17 − 5 = 12.', en: '**"x − 5 = 12 implies x = 12 − 5 = 7."** Keeping a term\'s sign while moving it across = is wrong. It must be x = 12 + 5 = **17**, since 17 − 5 = 12.' } },
           { type: 'callout', kind: 'tip', text: { vi: 'Làm xong thì **thay số trở lại** vào hai vế. Hai vế ra cùng một số thì đáp án đúng; khác nhau nghĩa là con đổi dấu thiếu một chỗ.', en: 'When you finish, **put the number back** into both sides. Same value on both sides means the answer works; different values mean a sign was missed.' } }
         ]
@@ -504,7 +573,27 @@
               { text: { vi: '720 nghìn đồng, vì (4 + 12)·45', en: '720 thousand dong, from (4 + 12)·45' }, feedback: { vi: 'Con cộng số bó với tiền gói, hai đại lượng khác đơn vị nên không cộng được.', en: 'You added bouquets to dong. Different units never add: 4 is a count, 12 is money.' } },
               { text: { vi: '228 nghìn đồng, vì 4·(45 + 12) = 4·57, tiền gói bị tính bốn lần', en: '228 thousand dong, from 4·(45 + 12) = 4·57, which pays the wrapping fee four times' }, feedback: { vi: 'Cách đó coi như mỗi bó đều phải trả thêm 12 nghìn, nhưng tiền gói chỉ tính một lần cho cả lớp.', en: 'That charges the 12 thousand inside every bouquet, but the wrapping fee is paid once for the class.' } }
             ],
-            explain: { vi: 'Biểu thức đúng là 4·45 + 12 = 192. Muốn cộng 12 trước thì phải viết ngoặc, và ngoặc đó sẽ sai.', en: 'The right expression is 4·45 + 12 = 192. Adding the 12 first would need brackets, and those brackets would be wrong.' } }
+            explain: { vi: 'Biểu thức đúng là 4·45 + 12 = 192. Muốn cộng 12 trước thì phải viết ngoặc, và ngoặc đó sẽ sai.', en: 'The right expression is 4·45 + 12 = 192. Adding the 12 first would need brackets, and those brackets would be wrong.' } },
+
+          { id: 'm7-ot-apply-notebooks-change', type: 'mcq', kind: 'real-world',
+            figure: { svg: figNotebooks, alt: { vi: 'Sơ đồ thanh dài 60 nghìn đồng gồm 4 ô bằng nhau ghi a và 1 ô tiền thừa ghi 16; phía dưới ghi 60 − 4a = 16.', en: 'A tape diagram of 60 thousand dong made of four equal cells labelled a and one change cell labelled 16, with 60 − 4a = 16 below.' } },
+            prompt: { vi: 'An mua 4 quyển sổ giá a nghìn đồng, đưa 60 nghìn và nhận lại 16 nghìn tiền thừa (minh hoạ). Từ 60 − 4a = 16, mỗi quyển sổ giá bao nhiêu?', en: 'An buys 4 notebooks at a thousand dong each, pays 60 thousand dong, and gets 16 thousand dong in change (illustrative). From 60 − 4a = 16, what does one notebook cost?' },
+            options: [
+              { text: { vi: '11 nghìn đồng', en: '11 thousand dong' }, correct: true, feedback: { vi: 'Đúng. Tiền mua 4 quyển sổ là 4a = 60 − 16 = 44 nghìn đồng, nên mỗi quyển giá 44 : 4 = 11 nghìn đồng.', en: 'Right. Four notebooks cost 4a = 60 − 16 = 44 thousand dong, so each costs 44 ÷ 4 = 11 thousand dong.' } },
+              { text: { vi: '19 nghìn đồng', en: '19 thousand dong' }, feedback: { vi: 'Con cộng 60 + 16 = 76 rồi chia 4 vì quên đổi dấu khi chuyển 16 sang vế kia. Phải lấy 60 − 16 = 44.', en: 'You added 60 + 16 = 76 before dividing by 4, forgetting to flip the sign when moving 16. Subtract 60 − 16 = 44 first.' } },
+              { text: { vi: '15 nghìn đồng', en: '15 thousand dong' }, feedback: { vi: '60 : 4 = 15 là khi tiêu hết cả 60 nghìn đồng. An còn nhận lại 16 nghìn đồng nên chỉ tiêu 44 nghìn đồng.', en: '60 ÷ 4 = 15 spends all 60 thousand dong. An received 16 thousand dong back, so only 44 thousand dong was spent.' } }
+            ],
+            explain: { vi: 'Từ 60 − 4a = 16, chuyển vế được 4a = 60 − 16 = 44, suy ra a = 44 : 4 = 11 (nghìn đồng).', en: 'From 60 − 4a = 16, moving terms gives 4a = 60 − 16 = 44, so a = 44 ÷ 4 = 11 (thousand dong).' } },
+
+          { id: 'm7-ot-apply-banh-meat', type: 'mcq', kind: 'real-world',
+            figure: { svg: figBanh2, alt: { vi: 'Thanh ngang biểu diễn bánh chưng 0,8 kg gồm 0,5 kg nếp, 0,15 kg đậu xanh, 0,04 kg lá và phần thịt đánh dấu hỏi.', en: 'A bar for a 0.8 kg banh chung split into 0.5 kg rice, 0.15 kg mung beans, 0.04 kg leaves, and meat marked with a question mark.' } },
+            prompt: { vi: 'Vẫn chiếc bánh chưng nặng 0,8 kg (0,5 kg nếp và 0,04 kg lá), nhưng tăng đậu xanh từ 0,125 kg lên 0,15 kg. Phần thịt còn lại nặng bao nhiêu ki-lô-gam?', en: 'Keeping the same 0.8 kg banh chung (0.5 kg sticky rice and 0.04 kg leaves), mung beans rise from 0.125 kg to 0.15 kg. How heavy is the meat now?' },
+            options: [
+              { text: { vi: '0,11 kg', en: '0.11 kg' }, correct: true, feedback: { vi: 'Đúng. 0,5 + 0,15 + 0,04 = 0,69 kg, nên phần thịt là 0,8 − 0,69 = 0,11 kg.', en: 'Right. 0.5 + 0.15 + 0.04 = 0.69 kg, so the meat is 0.8 − 0.69 = 0.11 kg.' } },
+              { text: { vi: '0,135 kg', en: '0.135 kg' }, feedback: { vi: '0,135 kg là phần thịt cũ. Tăng đậu xanh thêm 0,025 kg thì phần thịt phải giảm đi 0,025 kg.', en: '0.135 kg was the old amount. Adding 0.025 kg of mung beans reduces the meat by 0.025 kg.' } },
+              { text: { vi: '0,16 kg', en: '0.16 kg' }, feedback: { vi: 'Con cộng thêm 0,025 kg vào phần thịt cũ thay vì trừ đi. Tổng khối lượng bánh giữ nguyên 0,8 kg.', en: 'You added 0.025 kg to the meat instead of subtracting. The total mass stays 0.8 kg.' } }
+            ],
+            explain: { vi: 'Lập đẳng thức x + 0,5 + 0,15 + 0,04 = 0,8 ⇒ x + 0,69 = 0,8 ⇒ x = 0,8 − 0,69 = 0,11 (kg).', en: 'Write x + 0.5 + 0.15 + 0.04 = 0.8 ⇒ x + 0.69 = 0.8 ⇒ x = 0.8 − 0.69 = 0.11 (kg).' } }
         ],
         mission: { vi: 'Nhờ bố mẹ đưa một cái cân đồng hồ hoặc cân điện tử trong bếp. Đặt một gói đường lên cân và ghi số cân, rồi đặt thêm một quả cam và đọc lại số cân. Lập đẳng thức "gói đường + cam = số mới" rồi chuyển vế để tính cân nặng quả cam. Sau đó nhấc gói đường ra, chỉ đặt cam lên cân để kiểm tra đáp số. Ghi ba số con đo được vào vở: nếu kết quả lệch vì cân làm tròn, đó là lúc con hiểu vì sao phải thử lại.', en: 'Ask a parent for a kitchen scale. Put a bag of sugar on it and write the reading, then add an orange and read again. Write the equality "sugar + orange = new reading", transpose to get the orange, then take the sugar away and weigh the orange alone to test your answer. Copy the three numbers you measured into your notebook; if the scale rounds, that is exactly why checking back matters.' }
       },

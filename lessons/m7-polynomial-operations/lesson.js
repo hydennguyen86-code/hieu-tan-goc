@@ -272,9 +272,50 @@
     return card(s + L(200, 214, 'ô xám: lối đi rộng 1 m quanh vườn cạnh x', 'grey: a 1 m path around a garden of side x', 18, MUTED), 246);
   })();
 
+
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, grade 7 unit 6, area model for the distributive
+   * property, CC BY 4.0; words and pictures our own) ---------- */
+  /* a 2 × 2 table: rows/cols = [{ t: label, s: size px }], cells[r][c] = { t, neg, ask } (ask = dashed "?" cell) */
+  function tbl(x0, y0, rows, cols, cells) {
+    var s = '', y = y0;
+    rows.forEach(function (r, ri) {
+      var x = x0;
+      cols.forEach(function (c, ci) {
+        var cell = cells[ri][ci], fill = cell.ask ? '#fef9c3' : (cell.neg ? '#fee2e2' : (cell.fill || '#dbeafe')), edge = cell.ask ? ORANGE : (cell.neg ? RED : (cell.edge || BLUE));
+        s += '<rect x="' + x + '" y="' + y + '" width="' + c.s + '" height="' + r.s + '" fill="' + fill + '" stroke="' + edge + '" stroke-width="3"' + (cell.ask ? ' stroke-dasharray="7 5"' : '') + '/>';
+        s += F(x + c.s / 2, y + r.s / 2 + 8, cell.t, 22, cell.ask ? ORANGE : (cell.neg ? RED : INK));
+        if (ri === 0) s += F(x + c.s / 2, y0 - 12, c.t, 22, PURPLE);
+        x += c.s;
+      });
+      s += F(x0 - 14, y + r.s / 2 + 8, r.t, 22, PURPLE, 'end');
+      y += r.s;
+    });
+    return s;
+  }
+  var pX = GU * R;   // side x at the grid scale (2.6 squares)
+  /* why check: (x + 4)(x + 1), to scale */
+  var picGrid41 = card(tbl(96, 56, [{ t: 'x', s: pX }, { t: '+1', s: GU }], [{ t: 'x', s: pX }, { t: '+4', s: 4 * GU }],
+    [[{ t: 'x²' }, { t: '4x' }], [{ t: 'x' }, { t: '4' }]]) + F(200, 56 + pX + GU + 40, '(x + 4)(x + 1) = ?', 22, PURPLE), 56 + pX + GU + 62);
+  /* practice what-if: (x − 2)(x − 3), a product table (not to scale: negative sides), last cell hidden */
+  var picSignTbl = card(tbl(110, 56, [{ t: 'x', s: 56 }, { t: '−2', s: 56 }], [{ t: 'x', s: 90 }, { t: '−3', s: 90 }],
+    [[{ t: 'x²' }, { t: '−3x', neg: true }], [{ t: '−2x', neg: true }, { t: '?', ask: true }]]) + F(200, 208, '(x − 2)(x − 3) = ?', 22, PURPLE), 230);
+  /* apply: vegetable bed (x + 1) by (x + 5), to scale, cells hidden */
+  var picBed = card(tbl(72, 56, [{ t: 'x', s: pX }, { t: '1', s: GU }], [{ t: 'x', s: pX }, { t: '5', s: 5 * GU }],
+    [[{ t: '?', fill: '#dcfce7', edge: GREEN }, { t: '?', fill: '#dcfce7', edge: GREEN }], [{ t: '?', fill: '#dcfce7', edge: GREEN }, { t: '?', fill: '#dcfce7', edge: GREEN }]]) +
+    L(200, 56 + pX + GU + 38, 'Diện tích = (x + 1)(x + 5)', 'Area = (x + 1)(x + 5)', 20, INK) + L(392, 30, 'Minh hoạ', 'Diagram', 18, MUTED, 'end'), 56 + pX + GU + 74);
+  /* apply: the same garden with a 2 m path (x + 4 square), same scale as figPath */
+  var figPath2 = (function () {
+    var u = 28, X = R * u, x0 = 40, y0 = 52, big = X + 4 * u;
+    var s = box(x0, y0, big, big, MUTED, '#e2e8f0') + box(x0 + 2 * u, y0 + 2 * u, X, X, GREEN, '#dcfce7');
+    s += F(x0 + big / 2, y0 - 12, 'x + 4', 20, INK) + side(x0 - 12, y0 + big / 2, 'x + 4', 20, INK);
+    s += F(x0 + 2 * u + X / 2, y0 + 2 * u + X / 2 + 8, 'x', 24, GREEN) + L(x0 + big / 2, y0 + u + 7, '2 m', '2 m', 18, INK);
+    s += L(300, 96, 'lối đi =', 'path =', 20, MUTED) + F(300, 146, '(x + 4)(x + 4)', 20, BLUE) + F(300, 184, '− x² = ?', 20, RED);
+    return card(s, y0 + big + 24);
+  })();
+
   KL.registerLesson({
     id: 'm7-polynomial-operations',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Trừ một đa thức là đổi dấu MỌI hạng tử của nó, không chỉ hạng tử đầu. Con dùng cột thẳng bậc, lưới ô nhân và phép thay số để tự kiểm tra.',
       'Subtracting a polynomial flips ALL of its terms, not just the first. Line terms up by degree, use a product grid, then check by putting a number in for x.'),
@@ -399,6 +440,15 @@
               { text: q('3 ô, vì hai ô cùng bậc gộp làm một', '3 cells, because two cells of the same degree merge'), feedback: q('Lúc vẽ lưới thì vẫn 4 ô; gộp hạng tử cùng bậc là bước SAU khi mở hết ô.', 'The grid still has 4 cells; collecting like degrees comes AFTER opening them.') }
             ],
             explain: q('Đếm ô bằng số hạng tử của hai đa thức nhân nhau: (m hạng tử) × (n hạng tử) = m · n ô.', 'Count cells from the number of terms: m terms × n terms = m · n cells.') } },
+          { type: 'check', question: { id: 'm7-pop-chk-area-grid', type: 'mcq',
+            prompt: q('Hình chữ nhật cạnh x + 4 và x + 1 chia thành 4 ô: x², x, 4x và 4. Cộng 4 ô lại, tích (x + 4)(x + 1) bằng đa thức nào?', 'A rectangle of sides x + 4 and x + 1 splits into 4 cells: x², x, 4x and 4. Adding all 4 cells, what is (x + 4)(x + 1)?'),
+            figure: { svg: picGrid41, alt: q('Lưới hình chữ nhật 2 × 2 cho tích (x + 4)(x + 1) gồm bốn ô x², 4x, x và 4.', 'A 2 × 2 area grid for (x + 4)(x + 1) with four cells: x², 4x, x and 4.') },
+            options: [
+              { text: q('x² + 5x + 4', 'x² + 5x + 4'), correct: true, feedback: q('Đúng. Gom hai ô cùng bậc 1: x + 4x = 5x, nên tổng 4 ô là x² + 5x + 4.', 'Right. Combine the two degree-1 cells: x + 4x = 5x, giving x² + 5x + 4.') },
+              { text: q('x² + 4x + 4', 'x² + 4x + 4'), feedback: q('Con bỏ sót ô x (= 1x). Phải cộng đủ cả hai ô chéo: 4x + x = 5x.', 'You missed the x (= 1x) cell. Add both cross cells: 4x + x = 5x.') },
+              { text: q('x² + 4', 'x² + 4'), feedback: q('Con chỉ cộng hai ô góc x² và 4, quên mất hai ô 4x và x.', 'You only added the corners x² and 4, skipping both 4x and x.') }
+            ],
+            explain: q('Tổng 4 ô là x² + x + 4x + 4 = x² + 5x + 4. Thử x = 2: (6)(3) = 18 và 4 + 10 + 4 = 18.', 'The 4 cells add to x² + x + 4x + 4 = x² + 5x + 4. At x = 2: 6 · 3 = 18 and 4 + 10 + 4 = 18.') } },
           { type: 'chain', title: q('Thay số để kiểm tra', 'Checking by substituting'), items: [
             { svg: picSides, alt: q('Tại x = 5: vế trái (5 + 2)(5 − 3) = 7 · 2 = 14; vế phải 5² − 5 − 6 = 25 − 11 = 14. Hai ô khớp nhau.', 'At x = 5: the left side (5 + 2)(5 − 3) = 7 · 2 = 14; the right side 5² − 5 − 6 = 25 − 11 = 14. The two boxes agree.'),
               text: q('Ở x = 5, vế trái (5 + 2)(5 − 3) bằng 14; vế phải 5² − 5 − 6 cũng bằng 14.', 'At x = 5 the left side (5 + 2)(5 − 3) is 14; the right side 5² − 5 − 6 is 14 too.') },
@@ -469,6 +519,16 @@
               { text: q('x² + x − 6', 'x² + x − 6'), feedback: q('Đảo dấu hai ô chéo. Ở x = 5: 7 · 2 = 14, còn 25 + 5 − 6 = 24.', 'The two cross signs are swapped. At x = 5: 7 · 2 = 14, but 25 + 5 − 6 = 24.') }
             ],
             explain: q('Mỗi hạng tử của đa thức này nhân từng hạng tử của đa thức kia, giữ nguyên dấu của nó.', 'Every term of one polynomial times every term of the other, keeping each sign.') },
+
+          { id: 'm7-pop-whatif-sign', type: 'mcq', kind: 'what-if',
+            prompt: q('Ở câu trên, (x + 2)(x − 3) = x² − x − 6. Nếu đổi +2 thành −2 để thành (x − 2)(x − 3), kết quả mới là gì?', 'Above, (x + 2)(x − 3) = x² − x − 6. If +2 changes to −2, giving (x − 2)(x − 3), what is the new product?'),
+            figure: { svg: picSignTbl, alt: q('Bảng tích 2 × 2 cho (x − 2)(x − 3) gồm x², −3x, −2x và ô cuối đánh dấu hỏi.', 'A 2 × 2 product table for (x − 2)(x − 3) showing x², −3x, −2x and a question mark in the last cell.') },
+            options: [
+              { text: q('x² − 5x + 6', 'x² − 5x + 6'), correct: true, feedback: q('Đúng. Bốn ô là x², −3x, −2x và (−2)(−3) = +6; gom lại được x² − 5x + 6.', 'Right. The cells are x², −3x, −2x and (−2)(−3) = +6, giving x² − 5x + 6.') },
+              { text: q('x² − 5x − 6', 'x² − 5x − 6'), feedback: q('Con nhầm dấu ô cuối: hai số âm nhân nhau ra dương, nên (−2) · (−3) = +6, không phải −6.', 'Watch the last cell\'s sign: two negatives multiply to a positive, so (−2)(−3) = +6, not −6.') },
+              { text: q('x² − x + 6', 'x² − x + 6'), feedback: q('Hai ô chéo giờ đều âm: −3x + (−2x) = −5x, không còn triệt tiêu nhau thành −x nữa.', 'Both cross cells are now negative: −3x + (−2x) = −5x, instead of cancelling to −x.') }
+            ],
+            explain: q('(x − 2)(x − 3) = x² − 3x − 2x + 6 = x² − 5x + 6. Thử x = 5: 3 · 2 = 6 và 25 − 25 + 6 = 6.', '(x − 2)(x − 3) = x² − 3x − 2x + 6 = x² − 5x + 6. At x = 5: 3 · 2 = 6 and 25 − 25 + 6 = 6.') },
 
           { id: 'p-mono-dist', type: 'classify', kind: 'explain',
             prompt: q('Hạng tử nào CÓ trong tích 3x(2x² − 5x + 4)?', 'Which terms DO appear in the product 3x(2x² − 5x + 4)?'),
@@ -550,7 +610,27 @@
               { text: q('13 tuổi', '13'), correct: true, feedback: q('Đúng. Hiệu luôn bằng 4x, nên x = 52 : 4 = 13. Thử lại: 14² − 12² = 196 − 144 = 52.', 'Right. The difference is always 4x, so x = 52 ÷ 4 = 13. Check: 196 − 144 = 52.') },
               { text: q('26 tuổi', '26'), feedback: q('Con chia 2. Kiểm tra: 27² − 25² = 729 − 625 = 104, không phải 52.', 'You divided by 2. Check: 729 − 625 = 104, not 52.') },
               { text: q('Không đoán được vì chưa biết tuổi', 'It cannot be known'), feedback: q('Đoán được, vì kết quả luôn là 4 lần tuổi. Đa thức 4x chứa hết thông tin.', 'He can, because the result is always four times the age. The polynomial 4x carries the whole answer.') } ],
-            explain: q('(x + 1)² − (x − 1)² = (x² + 2x + 1) − (x² − 2x + 1) = 4x.', '(x + 1)² − (x − 1)² = (x² + 2x + 1) − (x² − 2x + 1) = 4x.') }
+            explain: q('(x + 1)² − (x − 1)² = (x² + 2x + 1) − (x² − 2x + 1) = 4x.', '(x + 1)² − (x − 1)² = (x² + 2x + 1) − (x² − 2x + 1) = 4x.') },
+
+          { id: 'm7-pop-apply-bed-area', type: 'mcq', kind: 'real-world',
+            prompt: q('Một luống rau hình chữ nhật rộng x + 1 (m) và dài x + 5 (m) (minh hoạ). Diện tích luống rau là đa thức nào (m²)?', 'A rectangular vegetable bed is x + 1 (m) wide and x + 5 (m) long (illustrative). Which polynomial gives its area in m²?'),
+            figure: { svg: picBed, alt: q('Luống rau chữ nhật chia 4 ô với chiều dài chia thành x và 5, chiều rộng chia thành x và 1.', 'A rectangular garden bed split into 4 parts with length x and 5, width x and 1.') },
+            options: [
+              { text: q('x² + 6x + 5', 'x² + 6x + 5'), correct: true, feedback: q('Đúng. Bốn ô diện tích là x², 5x, x và 5; cộng lại được x² + 6x + 5 (m²).', 'Right. The four area parts are x², 5x, x and 5, adding to x² + 6x + 5 (m²).') },
+              { text: q('x² + 5', 'x² + 5'), feedback: q('Thiếu hai phần chữ nhật 5x và x. Thử x = 2: luống 3 m × 7 m = 21 m², còn 4 + 5 = 9 m².', 'The two strips 5x and x are missing. At x = 2: 3 m × 7 m = 21 m², while 4 + 5 = 9 m².') },
+              { text: q('x² + 5x + 5', 'x² + 5x + 5'), feedback: q('Con quên phần diện tích 1 · x = x. Cộng cả hai dải là 5x + x = 6x.', 'You forgot the 1 · x = x strip. Both strips together give 5x + x = 6x.') }
+            ],
+            explain: q('(x + 1)(x + 5) = x² + 5x + x + 5 = x² + 6x + 5 (m²). Thử x = 2: 3 · 7 = 21 và 4 + 12 + 5 = 21.', '(x + 1)(x + 5) = x² + 5x + x + 5 = x² + 6x + 5 (m²). At x = 2: 3 · 7 = 21 and 4 + 12 + 5 = 21.') },
+
+          { id: 'm7-pop-apply-path-2m', type: 'mcq', kind: 'real-world',
+            prompt: q('Vẫn vườn vuông cạnh x mét, nhưng làm lối đi rộng 2 m chạy quanh bên ngoài, nên cả khu là hình vuông cạnh x + 4 (m). Diện tích lối đi là bao nhiêu?', 'For the same square garden of side x m, a 2 m path runs around the outside, making a big square of side x + 4 (m). What is the path area?'),
+            figure: { svg: figPath2, alt: q('Hình vuông lớn cạnh x + 4 bao quanh vườn vuông cạnh x với lối đi rộng 2 m ở bốn phía.', 'A big square of side x + 4 around a garden of side x with a 2 m path on all four sides.') },
+            options: [
+              { text: q('8x + 16 (m²)', '8x + 16 (m²)'), correct: true, feedback: q('Đúng. (x + 4)(x + 4) − x² = (x² + 4x + 4x + 16) − x² = 8x + 16 (m²).', 'Right. (x + 4)(x + 4) − x² = (x² + 4x + 4x + 16) − x² = 8x + 16 (m²).') },
+              { text: q('8x + 4 (m²)', '8x + 4 (m²)'), feedback: q('Bốn góc vuông mỗi góc rộng 2 m × 2 m = 4 m², nên 4 góc cộng lại là 16 m², không phải 4 m².', 'Each of the 4 corners is 2 m × 2 m = 4 m², so the 4 corners total 16 m², not 4 m².') },
+              { text: q('4x + 16 (m²)', '4x + 16 (m²)'), feedback: q('Mỗi cạnh lối đi có diện tích 2x, bốn cạnh là 8x chứ không phải 4x.', 'Each side strip has area 2x, so four sides give 8x, not 4x.') }
+            ],
+            explain: q('Lấy hình vuông lớn trừ hình vuông vườn: (x + 4)(x + 4) − x² = x² + 8x + 16 − x² = 8x + 16 (m²).', 'Big square minus garden: (x + 4)(x + 4) − x² = x² + 8x + 16 − x² = 8x + 16 (m²).') }
         ],
         mission: q('Đố bố mẹ làm bài toán đoán tuổi: để bố mẹ tự tính hai bình phương rồi đọc kết quả, con đoán lại bằng cách chia cho 4. Sau đó con viết ra giấy vì sao đúng.',
           'Challenge a parent to the age trick: let them work out the two squares and say the result, then divide by 4 to name their age. Afterwards write down on paper why it always works.')
