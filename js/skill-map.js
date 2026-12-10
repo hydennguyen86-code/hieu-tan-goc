@@ -101,7 +101,7 @@
     S('sm-compose', 'm3-shapes-make', 'vẽ trên lưới ô vuông và lắp ghép hình', 'drawing on grids and building shapes', 'c-join p-cut p-halves a-cubes'),
     S('ro-read', 'm3-roman', 'đọc, viết số La Mã', 'reading and writing Roman numerals', 'c-four c-order p-read p-error p-whatif p-yes p-sum a-next a-sort a-roman-order'),
     S('ro-clock', 'm3-roman', 'số La Mã trên mặt đồng hồ', 'Roman numerals on a clock face', 'p-connect p-clock-eleven p-clock-half a-clock a-clock-later a-own'),
-    S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m c-mm c-order p-km-m p-error p-yes a-way p-len-order'),
+    S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m m3-km-check-err-100m c-mm c-order p-km-m p-error p-yes a-way m3-km-apply-park-loop p-len-order'),
     S('km-unit', 'm3-km', 'chọn đơn vị đo độ dài cho hợp lý', 'choosing a sensible unit of length', 'p-unit p-whatif p-mm p-connect a-sign a-est a-sort a-own'),
     S('sy-axis', 'm3-symmetry', 'đường đối xứng của một hình', 'lines of symmetry of a shape', 'c-most p-diag p-error p-size p-many p-total p-grid a-letter a-cut a-sym-sort'),
     S('sy-solid', 'm3-symmetry', 'khối lập phương, khối hộp, khối trụ, khối cầu', 'cubes, cuboids, cylinders and spheres', 'c-solid p-solid p-corners a-stack a-own')
