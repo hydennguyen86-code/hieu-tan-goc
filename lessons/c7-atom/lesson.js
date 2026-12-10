@@ -275,7 +275,7 @@
 
   KL.registerLesson({
     id: 'c7-atom',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Cắt mãi một mẩu nhôm thì tới đâu là hết? Bên trong hạt nhỏ nhất ấy có gì, và vì sao nó gần như rỗng?', en: 'Keep cutting a piece of aluminium: where does it end? What is inside that smallest bit, and why is it almost empty?' },
 
@@ -809,3 +809,16 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c7-atom", [
+ {
+  "q": "a-microscope",
+  "img": "school-microscope-foil",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam đang cúi nhìn vào kính hiển vi quang học trên bàn thí nghiệm gỗ, có đặt một miếng giấy nhôm bạc nhỏ trên mâm kính.",
+   "en": "A Vietnamese middle school student looking into a light microscope on a wooden lab desk with a small piece of silver aluminum foil on the stage."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

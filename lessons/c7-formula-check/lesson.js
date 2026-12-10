@@ -1029,3 +1029,16 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c7-formula-check", [
+ {
+  "q": "a-label-salt",
+  "img": "table-salt-spoon",
+  "h": 225,
+  "alt": {
+   "vi": "Một bát sứ nhỏ đựng đầy hạt muối ăn màu trắng mịn cùng một chiếc thìa gỗ nhỏ đặt cạnh trên mặt bàn bếp sáng.",
+   "en": "A small ceramic bowl filled with fine white table salt crystals and a small wooden spoon next to it on a bright kitchen counter."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

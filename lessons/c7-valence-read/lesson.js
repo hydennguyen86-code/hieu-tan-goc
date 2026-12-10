@@ -1021,3 +1021,16 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c7-valence-read", [
+ {
+  "at": "steps.apply.questions.a-rust.figure",
+  "img": "rusty-iron-nail",
+  "h": 400,
+  "alt": {
+   "vi": "Một chiếc đinh sắt cũ phủ dày lớp gỉ sần sùi màu nâu đỏ nằm chéo trên tấm ván gỗ dưới ánh sáng tự nhiên.",
+   "en": "A single old iron nail heavily coated with rough reddish-brown rust lying diagonally on a wooden board in natural light."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

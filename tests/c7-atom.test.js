@@ -70,7 +70,7 @@ const S = lesson.steps;
 const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 
 test('open-source ideas (08/12/2026): placed right, counts within limits, old ids kept', () => {
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);   // 10/12: ảnh AI
   assert.ok(S.why.blocks.length <= 14);
   const bi = S.why.blocks.findIndex((b) => b.type === 'figure' && /Nặng thêm/.test(b.svg));
   assert.ok(bi > 0 && S.why.blocks[bi - 1].type === 'chain');
