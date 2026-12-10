@@ -129,3 +129,24 @@ test('lesson has a numeric question, an order question and a classify question, 
   assert.ok(lesson.steps.apply.mission);
   assert.ok(all.some((q) => q.kind === 'connect'));
 });
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 2 Unit 6, idea only; see docs/spec-lop3/m3-money.md). */
+test('nguồn mở đợt 3: answers recomputed, notes drawn match the words, placed after the right questions', () => {
+  assert.equal(lesson.version, 7);
+  const st = lesson.steps, all = st.practice.questions.concat(st.apply.questions), Q = (id) => all.find((x) => x.id === id);
+  const right = (id) => Q(id).options.find((o) => o.correct).text.vi;
+  const p = st.practice.questions.map((x) => x.id), a = st.apply.questions.map((x) => x.id);
+  assert.equal(p[p.indexOf('m3-mon-err-change') - 1], 'p-error');
+  assert.equal(p[p.indexOf('m3-mon-whatif-swap-note') - 1], 'p-whatif');
+  assert.deepEqual([...a.slice(a.indexOf('a-compare'), a.indexOf('a-compare') + 3)], ['a-compare', 'm3-mon-apply-group-notes', 'm3-mon-apply-buy-two-change']);
+  const vi = (n) => m.fmtVi(n) + ' đồng';
+  assert.equal(right('m3-mon-whatif-swap-note'), vi(3 * 2000 + 5000));
+  assert.equal(right('m3-mon-err-change'), 'Trừ quên nhớ, đúng là ' + vi(50000 - 15000));
+  assert.equal(right('m3-mon-apply-group-notes'), vi(50000 + 2 * 10000 + 5000));
+  assert.equal(right('m3-mon-apply-buy-two-change'), vi(100000 - (35000 + 25000)));
+  assert.match(Q('m3-mon-apply-buy-two-change').prompt.vi, /Hộp bút màu 35 000 đồng/);
+  const notes = (svg) => Array.from(svg.matchAll(/font-weight="800" fill="[^"]+">([\d ]+)<\/text>/g), (x) => x[1]);
+  assert.deepEqual(notes(Q('m3-mon-apply-group-notes').figure.svg), ['50 000', '10 000', '10 000', '5 000']);
+  assert.equal(notes(Q('m3-mon-whatif-swap-note').figure.svg).filter((n) => n === '2 000').length, 4);
+  all.filter((x) => x.id.startsWith('m3-mon-')).forEach((x) => assert.ok(!/\d \d{3}/.test(JSON.stringify(x.prompt.en) + JSON.stringify(x.options.map((o) => o.text.en))), x.id + ': English uses commas'));
+});
