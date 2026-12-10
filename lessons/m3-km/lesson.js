@@ -156,9 +156,35 @@
   }
   function search(term) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term); }
 
+  /* ---------- Thêm 10/12/2026 (ý từ Illustrative Mathematics K–5, Grade 3 Unit 6, CC BY 4.0; chữ và hình tự viết) ---------- */
+  var L22 = { size: 22, weight: 800, fill: INK };
+  function tickAt(x, y, h, color, w) { return '<line class="nl-tick" x1="' + x + '" y1="' + (y - h) + '" x2="' + x + '" y2="' + (y + h) + '" stroke="' + (color || INK) + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"/>'; }
+  /** tia số x0..x1 ở độ cao y, chia `n` khoảng đều; vạch lớn ở các chỉ số trong `big` */
+  function nline(x0, x1, y, n, big) {
+    var s = '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="' + TEAL + '" stroke-width="6" stroke-linecap="round"/>';
+    for (var i = 0; i <= n; i++) s += big.indexOf(i) >= 0 ? tickAt(f1(x0 + (x1 - x0) * i / n), y, 16, INK, 4) : tickAt(f1(x0 + (x1 - x0) * i / n), y, 9, TEAL, 3);
+    return s;
+  }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  /* bước 3, sau chain "1 km dài nhường nào?": tia số kép m / km, 10 khoảng 100 m */
+  var picNumberLine = pic(nline(36, 340, 112, 10, [0, 5, 10]) +
+    T(36, 70, '0 km', '0 km', { size: 22, weight: 800, fill: BLUE }) + T(188, 52, 'Nửa km', 'Half km', { size: 22, weight: 800, fill: BLUE }) +
+    '<rect x="306" y="46" width="68" height="34" rx="8" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' + T(340, 70, '1 km', '1 km', { size: 22, weight: 800, fill: DBLUE }) +
+    T(36, 152, '0 m', '0 m', L22) + T(188, 152, '500 m', '500 m', L22) + T(340, 152, '1 000 m', '1 000 m', L22), 180);
+  /* bước 3, sau c-km-m: lời An "1 km = 100 m ?" trên tia số 10 đoạn, đoạn đầu tô cam */
+  var picErr100 = pic('<rect x="100" y="24" width="200" height="46" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' + NUM(200, 56, '1 km = 100 m ?', 24, ORANGE) +
+    nline(36, 340, 148, 10, [0, 10]) + '<line x1="36" y1="148" x2="66.4" y2="148" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>' +
+    T(36, 126, '0 m', '0 m', L22) + T(66, 184, '100 m', '100 m', L22) + T(384, 188, '1 km = ? m', '1 km = ? m', { size: 22, weight: 800, fill: BLUE, anchor: 'end' }), 210);
+  /* bước 6, sau a-way: hai vòng 500 m trên tia số */
+  var picParkLoop = pic(nline(46, 354, 150, 2, [0, 1, 2]) +
+    '<path class="lap" d="M48,144 Q123,64 198,144" fill="none" stroke="' + GREEN + '" stroke-width="3.5"/><path class="lap" d="M202,144 Q277,64 352,144" fill="none" stroke="' + GREEN + '" stroke-width="3.5"/>' +
+    T(123, 44, 'Vòng 1', 'Lap 1', { size: 22, weight: 800, fill: GREEN }) + T(277, 44, 'Vòng 2', 'Lap 2', { size: 22, weight: 800, fill: GREEN }) +
+    T(123, 130, '500 m', '500 m', L22) + T(277, 130, '500 m', '500 m', L22) +
+    T(46, 186, '0 m', '0 m', L22) + T(200, 186, '500 m', '500 m', L22) + T(354, 186, '1 000 m', '1 000 m', L22) + T(354, 214, '= ? km', '= ? km', { size: 22, weight: 800, fill: BLUE }), 226);
+
   KL.registerLesson({
     id: 'm3-km',
-    version: 4,
+    version: 5,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('1 km dài 1 000 m, 1 m dài 1 000 mm. Con học chọn đơn vị, đổi đơn vị và ước lượng quãng đường đi.', 'A kilometre is 1 000 metres, a metre is 1 000 millimetres. Choose units, convert them and estimate journeys.'),
@@ -213,6 +239,9 @@
             { svg: picWalk, alt: q('Đồng hồ có kim phút chỉ số 3, tức 15 phút, bên cạnh đoạn đường 1 km.', 'A clock whose minute hand points at the 3, that is 15 minutes, beside a 1 km road.'),
               text: q('Đi bộ 1 km mất chừng 15 phút.', 'Walking 1 km takes about 15 minutes.') }
           ] },
+          { type: 'figure', svg: picNumberLine,
+            alt: q('Tia số ngang từ 0 m đến 1 000 m chia 10 vạch, đánh dấu mốc giữa 500 m là nửa ki-lô-mét và 1 000 m bằng 1 km.', 'Number line from 0 m to 1 000 m in 10 steps marking 500 m as half a km and 1 000 m as 1 km.'),
+            caption: q('Trên tia số, giữa đường là 500 m, hết đường là 1 000 m.', 'On the number line, halfway is 500 m and the end is 1 000 m.') },
           { type: 'check', question: question('c-km-m', 'mcq', 'explain', q('4 km bằng bao nhiêu mét?', 'How many metres are 4 km?'), {
             options: [
               choice(q('4 000 m', '4 000 m'), q('Đúng: 4 × 1 000 = 4 000.', 'Right: 4 × 1 000 = 4 000.'), true),
@@ -220,6 +249,14 @@
               choice(q('40 m', '40 m'), q('40 m thiếu hai chữ số 0. 4 km phải là 4 000 m.', '40 m drops two zeros. 4 km is 4 000 m.'))
             ],
             explain: q('Đổi km ra m thì thêm ba chữ số 0.', 'Km to m: add three zeros.') }) },
+          { type: 'check', question: question('m3-km-check-err-100m', 'mcq', 'find-error', q('An viết vào vở: “1 km = 100 m”. An sai ở đâu?', 'An writes in her notebook: “1 km = 100 m”. What is wrong?'), {
+            figure: { svg: picErr100, alt: q('Thẻ ghi câu hỏi 1 km = 100 m bên trên tia số 10 đoạn 100 m dẫn tới mốc 1 km = ? m.', 'Card asking 1 km = 100 m above a 10-step 100 m number line ending at 1 km = ? m.') },
+            options: [
+              choice(q('Thiếu một chữ số 0: 1 km = 1 000 m', 'Missing a zero: 1 km = 1 000 m'), q('Đúng rồi. 1 km gồm 10 đoạn 100 m, nên 1 km = 1 000 m, không phải 100 m.', 'Right. 1 km is ten 100 m stretches, so 1 km = 1 000 m, not 100 m.'), true),
+              choice(q('Thừa một chữ số 0: 1 km = 10 000 m', 'One zero too many: 1 km = 10 000 m'), q('Chưa đúng. 10 000 m là 10 km. 1 km chỉ có 1 000 m.', 'Not yet. 10 000 m is 10 km. 1 km is only 1 000 m.')),
+              choice(q('An viết đúng, vì 1 km bằng đúng 100 m', 'An is right, 1 km equals 100 m'), q('Chưa đúng. Phải 10 đoạn 100 m mới được 1 km, tức 1 000 m.', 'Not yet. It takes ten 100 m stretches to make 1 km, or 1 000 m.'))
+            ],
+            explain: q('Nhớ mẹo đổi từ km sang m: thêm ba chữ số 0. Vậy 1 km = 1 000 m.', 'To change km to m, add three zeros. So 1 km = 1 000 m.') }) },
           { type: 'chain', title: q('Còn mi-li-mét thì sao?', 'And the millimetre?'), items: [
             { svg: picMmBar, alt: q('Thanh dài 1 m chia thành 10 ô, mỗi ô 100 mm.', 'A 1 m strip split into ten boxes of 100 mm each.'),
               text: q('Thanh 1 m gồm 10 ô, mỗi ô 100 mm.', 'The 1 m strip has ten boxes of 100 mm.') },
@@ -364,6 +401,14 @@
             ],
             wrongFeedback: q('Đổi tất cả ra mét rồi mới cộng.', 'Convert everything to metres, then add.'),
             explain: q('2 000 + 600 = 2 600 m, tức 2 km 600 m.', '2 000 + 600 = 2 600 m, which is 2 km 600 m.') }),
+          question('m3-km-apply-park-loop', 'mcq', 'real-world', q('Đường chạy quanh công viên dài 500 m. Minh chạy hết 2 vòng thì chạy được mấy ki-lô-mét?', 'The park track is 500 m long. Minh runs 2 laps. How many kilometres does he run?'), {
+            figure: { svg: picParkLoop, alt: q('Tia số hai bước nhảy 500 m biểu diễn hai vòng chạy công viên tới mốc 1 000 m bằng dấu hỏi km.', 'Number line with two 500 m jumps for two park laps reaching 1 000 m equals ? km.') },
+            options: [
+              choice(q('1 km', '1 km'), q('Đúng rồi. 2 vòng là 500 + 500 = 1 000 m, mà 1 000 m bằng đúng 1 km.', 'Right. 2 laps is 500 + 500 = 1 000 m, which is exactly 1 km.'), true),
+              choice(q('2 km', '2 km'), q('Chưa đúng. Mỗi vòng chỉ 500 m, tức nửa km. Phải chạy 2 vòng mới đủ 1 km.', 'Not yet. Each lap is 500 m, half a km. Two laps make only 1 km.')),
+              choice(q('10 km', '10 km'), q('Chưa đúng. 1 000 m đổi ra km là bỏ ba chữ số 0, được 1 km, không phải 10 km.', 'Not yet. Changing 1 000 m to km drops three zeros to get 1 km, not 10 km.'))
+            ],
+            explain: q('Hai vòng 500 m dài 500 × 2 = 1 000 m. Vì 1 000 m = 1 km nên Minh chạy đúng 1 km.', 'Two laps of 500 m make 500 × 2 = 1 000 m. Since 1 000 m = 1 km, Minh runs 1 km.') }),
 
           question('a-sort', 'classify', 'real-world', q('Ghép mỗi việc đo vào đơn vị hợp lý nhất.', 'Put each measuring job in the most useful unit.'), {
             buckets: [

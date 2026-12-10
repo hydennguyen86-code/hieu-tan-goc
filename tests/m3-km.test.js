@@ -47,7 +47,7 @@ const chainOf = (i) => steps.why.blocks.filter((b) => b.type === 'chain')[i].ite
 /* ============================================================ 1) schema và id */
 test('bài đủ 7 bước, qua validator mà không cảnh báo nào', () => {
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 4, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3); nâng cỡ chữ (version 4)');
+  assert.equal(lesson.version, 5, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3); nâng cỡ chữ (version 4); 10/12: nguồn mở đợt 3 (version 5)');
   assert.equal(lesson.owner, 'Qoder-dot9');
   same(KL.STEPS, ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
   KL.STEPS.forEach((k) => assert.ok(steps[k], 'thiếu bước ' + k));
@@ -61,7 +61,7 @@ test('mọi id duy nhất: câu hỏi, thẻ ôn, nhiệm vụ khám phá', () =
   const ids = allQuestions.map((q) => q.id)
     .concat(steps.review.cards.map((c) => c.id))
     .concat(steps.explore.tasks.map((t) => t.id));
-  assert.equal(ids.length, 3 + 8 + 5 + 8 + 4, 'số câu: 3 check + 8 practice (gồm trò p-len-order) + 5 apply (gồm a-own), 8 thẻ, 4 task');
+  assert.equal(ids.length, 4 + 8 + 6 + 8 + 4, 'số câu: 4 check + 8 practice (gồm trò p-len-order) + 6 apply (gồm a-own), 8 thẻ, 4 task');
   assert.equal(new Set(ids).size, ids.length, 'duplicate id: ' + ids.filter((x, i) => ids.indexOf(x) !== i).join(','));
   ids.forEach((id) => assert.ok(/^[a-z0-9][a-z0-9-]*$/.test(id), id));
 });
@@ -79,7 +79,7 @@ test('đủ số lượng từng bước, practice có find-error + what-if, <= 
   assert.ok(kinds.includes('find-error') && kinds.includes('what-if') && kinds.includes('connect'), kinds.join(','));
   assert.ok(kinds.filter((k) => k === 'compute').length <= 2, kinds.join(','));
   assert.ok(steps.practice.questions.length >= 4 && steps.practice.questions.length <= 8);
-  assert.ok(steps.apply.questions.length >= 2 && steps.apply.questions.length <= 5);
+  assert.ok(steps.apply.questions.length >= 2 && steps.apply.questions.filter((q) => q.type !== 'open').length <= 5, 'SPEC §3: 2–5 câu, cộng tối đa 1 câu open');
   assert.ok(steps.apply.mission.vi.length > 10 && /người lớn/.test(steps.apply.mission.vi), 'mission phải có người lớn đi kèm');
   assert.ok(steps.review.cards.length >= 5 && steps.review.cards.length <= 10);
 });
@@ -438,7 +438,7 @@ test('mọi khẳng định “N đơn vị = M đơn vị” trong chữ đều
   const strings = [];
   (function walk(o, path) {
     if (typeof o === 'string') return;
-    if (o && typeof o === 'object' && o.id === 'p-yes') return;   // câu "phát ngôn nào đúng" cố tình có cả mệnh đề sai
+    if (o && typeof o === 'object' && (o.id === 'p-yes' || o.id === 'm3-km-check-err-100m')) return;   // câu "phát ngôn nào đúng" / tìm lỗi cố tình có cả mệnh đề sai
     if (o && typeof o === 'object' && typeof o.vi === 'string') {
       strings.push([path, o.vi]);
       Object.keys(o).forEach((k) => { if (k !== 'svg' && k !== 'vi' && k !== 'en') walk(o[k], path + '.' + k); });
@@ -742,4 +742,23 @@ test('bàn “Đơn vị”: đề không lộ sẵn đơn vị cần chọn; ch
       assert.ok(!/\d (mm|m|km)\b/.test(hidden), 'còn lộ đơn vị: ' + hidden);
     });
   });
+});
+
+/* Ý thêm 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 6, chỉ lấy ý; xem docs/spec-lop3/m3-km.md). */
+test('nguồn mở đợt 3: tia số kép, câu tìm lỗi 1 km = 100 m, hai vòng 500 m', () => {
+  const blocks = steps.why.blocks;
+  const fig = blocks.find((b) => b.type === 'figure' && /Nửa km/.test(b.svg));
+  assert.equal(blocks[blocks.indexOf(fig) - 1].title.vi, '1 km dài nhường nào?');
+  assert.equal((fig.svg.match(/class="nl-tick"/g) || []).length, 11, '10 khoảng 100 m');
+  assert.equal(10 * 100, KM); assert.equal(500 * 2, KM);
+  const err = find('m3-km-check-err-100m');
+  assert.equal(blocks[blocks.findIndex((b) => b.question && b.question.id === err.id) - 1].question.id, 'c-km-m');
+  same(err.options.map((o) => o.text.vi.split(':')[0]), ['Thiếu một chữ số 0', 'Thừa một chữ số 0', 'An viết đúng, vì 1 km bằng đúng 100 m']);
+  assert.ok(!err.options.some((o) => /Thừa số/.test(o.text.vi)), 'không viết "Thừa số 0" (dễ đọc thành thừa số của phép nhân)');
+  same(rightOf(err), ['Thiếu một chữ số 0: 1 km = 1 000 m']);
+  const park = find('m3-km-apply-park-loop');
+  same(rightOf(park), [(500 * 2 / KM) + ' km']);
+  assert.equal((park.figure.svg.match(/class="lap"/g) || []).length, 2);
+  const a = steps.apply.questions.map((q) => q.id);
+  assert.equal(a[a.indexOf('m3-km-apply-park-loop') - 1], 'a-way');
 });

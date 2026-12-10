@@ -162,9 +162,25 @@
   function q(s, en) { return { vi: s, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 2 Unit 6, CC BY 4.0; words and pictures our own) ---------- */
+  /* practice what-if after p-whatif: Nam's four 2 000 notes (c-more), one swapped for a 5 000 */
+  var picSwap = pic(bill(20, 26, 86, 2000) + bill(112, 26, 86, 2000) + bill(204, 26, 86, 2000) + '<g class="swapped" opacity="0.55">' + bill(296, 26, 86, 2000) + '</g>' + cross(339, 47, 24) +
+    arrow(339, 78, 339, 110, MUTED) + bill(296, 118, 86, 5000) +
+    eq(150, 152, '3 × 2 000 + 5 000 = ?', 22, PURPLE) + lbl(150, 196, '? đồng', '? dong', 22, INK), 226);
+  /* practice find-error after p-error: price 15 000, a 50 000 note, Bi says 45 000 */
+  var picBiChange = pic(tag(24, 26, 150, 60, '15 000', 26) + bill(226, 18, 150, 50000) +
+    box(24, 116, 352, 84, '#fff7ed', '#ea580c') + lbl(200, 150, 'Bi: thối 45 000 ?', 'Bi: change 45,000 ?', 22, '#c2410c'), 216);
+  /* apply after a-compare: a wallet with 50 000, two 10 000 and 5 000 */
+  var picWallet = pic(bill(36, 14, 156, 50000) + bill(208, 14, 156, 10000) + bill(36, 102, 156, 10000) + bill(208, 102, 156, 5000) +
+    lbl(200, 210, 'Tổng: ? đồng', 'Total: ? dong', 22, PURPLE), 244);
+  /* apply: two prices, paid with a 100 000 note */
+  var picTwoBuy = pic(lbl(95, 34, 'Hộp bút màu', 'Colour pencils', 22, INK) + tag(20, 64, 150, 46, '35 000', 24) +
+    lbl(95, 140, 'Tập vở', 'Notebook', 22, INK) + tag(20, 170, 150, 46, '25 000', 24) +
+    arrow(186, 120, 222, 120, MUTED) + bill(232, 64, 150, 100000) + lbl(307, 180, 'Thối: ? đồng', 'Change: ? dong', 22, PURPLE), 232);
+
   KL.registerLesson({
     id: 'm3-money',
-    version: 6,
+    version: 7,
     minutes: 20,
     summary: q('Một tờ 50 000 đồng nhiều tiền hơn năm tờ 1 000 đồng. Con học đọc tiền, trả đúng giá và tính tiền thối.', 'One 50,000 dong note is worth more than five 1,000 dong notes. Learn to read money, pay the price and work out change.'),
 
@@ -329,6 +345,16 @@
             ],
             explain: q('So sánh tiền bằng tổng giá trị, không bằng số tờ.', 'Compare money by total value, not by the number of notes.') },
 
+          { id: 'm3-mon-err-change', type: 'mcq', kind: 'find-error',
+            prompt: q('Mua bánh mì 15 000 đồng, đưa tờ 50 000. Bi nói thối 45 000 đồng. Bi sai ở đâu?', 'A bread roll costs 15,000 dong. You give a 50,000 note. Bi says the change is 45,000 dong. What is wrong?'),
+            figure: { svg: picBiChange, alt: q('Thẻ giá 15 000 đồng và tờ tiền 50 000 đồng phía trên câu nói của Bi rằng tiền thối là 45 000 đồng.', 'A 15,000 price tag and a 50,000 note above Bi saying the change is 45,000 dong.') },
+            options: [
+              { text: q('Trừ quên nhớ, đúng là 35 000 đồng', 'Forgot to regroup; the right change is 35,000 dong'), correct: true, feedback: q('Đúng rồi. 50 000 − 15 000 = 35 000 đồng. Kiểm tra lại: 15 000 + 35 000 = 50 000.', 'Right. 50,000 − 15,000 = 35,000 dong. Check: 15,000 + 35,000 = 50,000.') },
+              { text: q('Phải cộng lại thành 65 000 đồng', 'Should add them to get 65,000 dong'), feedback: q('Chưa đúng. Tiền thối là phần nhận lại nên phải trừ, không cộng giá với tiền đã đưa.', 'Not yet. Change is what you get back, so subtract instead of adding price and money given.') },
+              { text: q('Bi tính đúng, vì 50 trừ 5 bằng 45', 'Bi is right, because 50 minus 5 is 45'), feedback: q('Chưa đúng. Giá là 15 000, không phải 5 000. Thử cộng lại: 15 000 + 45 000 = 60 000.', 'Not yet. The price is 15,000, not 5,000. Check by adding: 15,000 + 45,000 = 60,000.') }
+            ],
+            explain: q('Nhẩm đếm thêm: từ 15 000 lên 20 000 là 5 000, lên 50 000 thêm 30 000 nữa. Tiền thối là 35 000 đồng.', 'Count up: 15,000 to 20,000 is 5,000, then to 50,000 is 30,000 more. Change is 35,000 dong.') },
+
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Món hàng 15 000 đồng. Con định đưa tờ 20 000. Nếu con đưa tờ 50 000 thì sao?', 'An item costs 15,000 dong. You planned to give a 20,000 note. What if you give a 50,000 note?'),
             options: [
@@ -337,6 +363,16 @@
               { text: q('Tiền thối vẫn là 5 000 như cũ', 'The change is still 5,000, as before'), feedback: q('Tiền thối = đã đưa − giá. Đã đưa thay đổi thì tiền thối cũng đổi: 50 000 − 15 000 chứ không phải 20 000 − 15 000.', 'Change = given − price. If the money given changes, so does the change: 50,000 − 15,000, not 20,000 − 15,000.') }
             ],
             explain: q('Giá không đổi, nên đưa thêm bao nhiêu thì tiền thối tăng bấy nhiêu.', 'The price stays, so when you give more, the change grows by exactly that much.') },
+
+          { id: 'm3-mon-whatif-swap-note', type: 'mcq', kind: 'what-if',
+            prompt: q('Nam có 4 tờ 2 000. Nếu đổi một tờ thành tờ 5 000, Nam có bao nhiêu đồng?', 'Nam has four 2,000 notes. If he swaps one note for a 5,000 note, how many dong does he have?'),
+            figure: { svg: picSwap, alt: q('Bốn tờ 2 000 đồng, tờ cuối gạch chéo có mũi tên đổi sang tờ 5 000 đồng, hỏi tổng số tiền mới.', 'Four 2,000 dong notes with the last one crossed out and an arrow swapping it for a 5,000 note.') },
+            options: [
+              { text: q('11 000 đồng', '11,000 dong'), correct: true, feedback: q('Đúng rồi. Còn 3 tờ 2 000 là 6 000, thêm 1 tờ 5 000 thành 11 000 đồng.', 'Right. Three 2,000 notes make 6,000, plus one 5,000 note makes 11,000 dong.') },
+              { text: q('13 000 đồng', '13,000 dong'), feedback: q('Chưa đúng. Con đã cộng thêm 5 000 vào 8 000 mà quên bớt 1 tờ 2 000 đã đổi đi.', 'Not yet. You added 5,000 to 8,000 and forgot to take away the 2,000 note that was swapped.') },
+              { text: q('9 000 đồng', '9,000 dong'), feedback: q('Chưa đúng. Đổi 1 tờ thì còn lại 3 tờ 2 000 là 6 000, không phải 4 000.', 'Not yet. Swapping one note leaves three 2,000 notes worth 6,000, not 4,000.') }
+            ],
+            explain: q('Bỏ 1 tờ 2 000 và nhận 1 tờ 5 000 nên tăng thêm 3 000: 8 000 + 3 000 = 11 000 đồng.', 'Swapping a 2,000 note for a 5,000 note adds 3,000: 8,000 + 3,000 = 11,000 dong.') },
 
           { id: 'p-enough', type: 'classify', kind: 'real-world',
             prompt: q('Con mua cuốn vở 27 000 đồng. Bộ tiền nào đủ để trả, bộ nào chưa đủ?', 'You buy a notebook for 27,000 dong. Which sets of notes are ENOUGH and which are NOT?'),
@@ -406,7 +442,27 @@
               { text: q('Cách B nhiều tiền hơn vì có 8 tờ', 'B is more money because it has 8 notes'), feedback: q('8 × 5 000 = 40 000, đúng bằng cách A. Số tờ nhiều không làm tiền nhiều hơn.', '8 × 5,000 = 40,000, exactly the same as A. More notes does not make more money.') },
               { text: q('Cách A nhiều tiền hơn vì tờ 20 000 to hơn', 'A is more money because 20,000 is a bigger note'), feedback: q('Tờ 20 000 to hơn, nhưng A chỉ có 2 tờ. Hãy nhân: 2 × 20 000 = 40 000, bằng cách B.', 'The 20,000 note is bigger, but A has only 2 of them. Multiply: 2 × 20,000 = 40,000, the same as B.') }
             ],
-            explain: q('Hai cách trả có thể cùng số tiền. Chúng chỉ khác nhau ở số tờ.', 'Two ways to pay can be the same amount. They only differ in the number of notes.') }
+            explain: q('Hai cách trả có thể cùng số tiền. Chúng chỉ khác nhau ở số tờ.', 'Two ways to pay can be the same amount. They only differ in the number of notes.') },
+
+          { id: 'm3-mon-apply-group-notes', type: 'mcq', kind: 'real-world',
+            prompt: q('Trong ví có 1 tờ 50 000, 2 tờ 10 000 và 1 tờ 5 000. Tổng là mấy đồng?', 'A wallet holds one 50,000 note, two 10,000 notes and one 5,000 note. How many dong in total?'),
+            figure: { svg: picWallet, alt: q('Bốn tờ tiền xếp gọn gồm một tờ 50 000, hai tờ 10 000 và một tờ 5 000 đồng.', 'Four banknotes neatly arranged: one 50,000, two 10,000 and one 5,000 dong note.') },
+            options: [
+              { text: q('75 000 đồng', '75,000 dong'), correct: true, feedback: q('Đúng rồi. 2 tờ 10 000 là 20 000. Cộng dồn: 50 000 + 20 000 + 5 000 = 75 000 đồng.', 'Right. Two 10,000 notes make 20,000. Total: 50,000 + 20,000 + 5,000 = 75,000 dong.') },
+              { text: q('65 000 đồng', '65,000 dong'), feedback: q('Chưa đúng. Con mới tính 1 tờ 10 000 thôi. Trong ví có tới 2 tờ 10 000 là 20 000.', 'Not yet. You counted only one 10,000 note. There are two 10,000 notes, making 20,000.') },
+              { text: q('80 000 đồng', '80,000 dong'), feedback: q('Chưa đúng. 50 000 + 20 000 = 70 000, thêm 5 000 nữa là 75 000, chưa tới 80 000.', 'Not yet. 50,000 + 20,000 = 70,000, plus 5,000 is 75,000, less than 80,000.') }
+            ],
+            explain: q('Đếm từ tờ to xuống tờ nhỏ: 50 000 → 60 000 → 70 000 → 75 000 đồng.', 'Count from the biggest note down: 50,000 → 60,000 → 70,000 → 75,000 dong.') },
+
+          { id: 'm3-mon-apply-buy-two-change', type: 'mcq', kind: 'real-world',
+            prompt: q('Hộp bút màu 35 000 đồng, tập vở 25 000 đồng. Đưa tờ 100 000, tiền thối bao nhiêu?', 'A box of colour pencils costs 35,000 dong and a notebook costs 25,000 dong. You give a 100,000 note. What is the change?'),
+            figure: { svg: picTwoBuy, alt: q('Hai thẻ giá 35 000 đồng và 25 000 đồng đặt cạnh tờ tiền 100 000 đồng, hỏi số tiền thối.', 'Two price tags of 35,000 and 25,000 dong beside a 100,000 note asking for the change.') },
+            options: [
+              { text: q('40 000 đồng', '40,000 dong'), correct: true, feedback: q('Đúng rồi. Tổng hai món là 60 000 đồng. Tiền thối là 100 000 − 60 000 = 40 000 đồng.', 'Right. Both items cost 60,000 dong. Change is 100,000 − 60,000 = 40,000 dong.') },
+              { text: q('60 000 đồng', '60,000 dong'), feedback: q('Chưa đúng. 60 000 đồng là tổng tiền hai món người bán giữ, chưa trừ khỏi tờ 100 000.', 'Not yet. 60,000 dong is the total price the seller keeps, not yet taken from 100,000.') },
+              { text: q('65 000 đồng', '65,000 dong'), feedback: q('Chưa đúng. Con mới trừ giá hộp bút màu 35 000, quên trừ thêm tập vở 25 000 đồng.', 'Not yet. You only subtracted the 35,000 colour pencils and forgot the 25,000 notebook.') }
+            ],
+            explain: q('Cộng hai món trước: 35 000 + 25 000 = 60 000. Sau đó trừ: 100 000 − 60 000 = 40 000 đồng.', 'Add both items first: 35,000 + 25,000 = 60,000. Then subtract: 100,000 − 60,000 = 40,000 dong.') }
         ],
         mission: q('Đi chợ hoặc tiệm tạp hoá cùng bố mẹ. Hỏi giá một món, nhẩm trước: đưa tờ này thì được thối bao nhiêu? Con tự trả tiền, rồi đếm lại tiền thối. Có đúng như con nhẩm không?', 'Go to the market or a corner shop with your parents. Ask the price of one item and work it out first: if I give this note, how much change? Pay yourself, then count the change. Is it what you worked out?')
       },

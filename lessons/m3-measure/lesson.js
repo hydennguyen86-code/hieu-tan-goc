@@ -218,9 +218,41 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 6, CC BY 4.0; words and pictures our own) ---------- */
+  var L22 = { size: 22, weight: 800, fill: INK };
+  function thermoSmall(x, y) {   // upright thermometer, bulb at (x, y + 40)
+    return '<rect x="' + (x - 6) + '" y="' + (y - 34) + '" width="12" height="70" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="' + (x - 3) + '" y="' + (y - 4) + '" width="6" height="40" fill="' + RED + '"/><circle cx="' + x + '" cy="' + (y + 40) + '" r="10" fill="' + RED + '" stroke="' + INK + '" stroke-width="2.5"/>';
+  }
+  function tile(x, y, icon, nameVi, nameEn, value, color) {
+    return '<rect class="bench" x="' + x + '" y="' + y + '" width="188" height="110" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>' + icon +
+      T(x + 124, y + 28, nameVi, nameEn, { size: 22, weight: 800, fill: INK }) + T(x + 124, y + 80, value[0], value[1], { size: 22, weight: 800, fill: color });
+  }
+  /* why, last block: four benchmarks to estimate with (the same values the lesson already uses) */
+  var picBench = pic(
+    tile(8, 8, '<ellipse cx="40" cy="70" rx="24" ry="7" fill="#fcd34d" stroke="#92400e" stroke-width="2.5"/><ellipse cx="40" cy="66" rx="24" ry="7" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>', 'Đồng xu', 'Coin', ['vài mm', 'a few mm'], RED) +
+    tile(204, 8, candyBag(236, 63, 0.32), 'Gói kẹo', 'Sweets', ['≈ 100 g', '≈ 100 g'], '#9d174d') +
+    tile(8, 126, spoon(20, 181, 0.25), 'Thìa thuốc', 'Spoon', ['vài ml', 'a few ml'], '#c2410c') +
+    tile(204, 126, thermoSmall(236, 170), 'Cơ thể', 'Body', ['37 °C', '37 °C'], BLUE), 244);
+  function oilCan(x, y) {   // big can, 92 × 110, top-left (x, y)
+    return '<path d="M' + (x + 62) + ',' + (y + 4) + ' q24,0 24,24" fill="none" stroke="#a16207" stroke-width="6"/>' +
+      '<rect x="' + x + '" y="' + (y + 10) + '" width="80" height="100" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="3"/>' +
+      '<rect x="' + (x + 12) + '" y="' + y + '" width="22" height="14" rx="3" fill="#a16207"/><rect x="' + (x + 10) + '" y="' + (y + 46) + '" width="60" height="34" rx="6" fill="#fde047" stroke="#a16207" stroke-width="2"/>';
+  }
+  /* practice what-if after p-whatif: a spoon (ml) → a big oil can (?) */
+  var picUnitSwap = pic(spoon(48, 74, 0.6) + T(92, 130, 'Thìa thuốc', 'Spoon', L22) + T(92, 190, 'ml', 'ml', { size: 26, weight: 800, fill: '#c2410c' }) +
+    arrow(176, 90, 226, 90, MUTED) + oilCan(262, 28) + T(304, 166, 'Can dầu', 'Oil can', L22) + T(378, 124, '?', '?', { size: 30, weight: 900, fill: '#ea580c' }), 212);
+  function milkBox(x, y) {   // small carton 58 × 66 with a straw, top-left (x, y)
+    return '<line x1="' + (x + 40) + '" y1="' + y + '" x2="' + (x + 52) + '" y2="' + (y - 26) + '" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="58" height="66" rx="5" fill="#fff" stroke="' + BLUE + '" stroke-width="3"/><rect x="' + x + '" y="' + (y + 22) + '" width="58" height="22" fill="#bae6fd"/>';
+  }
+  /* apply after a-sort: 1 litre bottle beside a small milk carton */
+  var picMilk = pic(bottle(70, 64, 70, 98) + T(105, 192, '1 lít = 1 000 ml', '1 litre = 1 000 ml', L22) +
+    milkBox(250, 96) + T(279, 192, 'Hộp sữa', 'Milk', L22) + T(346, 140, '? ml', '? ml', { size: 28, weight: 900, fill: '#ea580c' }), 226);
+
   KL.registerLesson({
     id: 'm3-measure',
-    version: 6,
+    version: 7,
     minutes: 25,
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 
@@ -345,7 +377,10 @@
           { type: 'figure', svg: picThermo,
             alt: q('Nhiệt kế từ 0 đến 100 °C. Nước đá tan là 0 °C. Người khoẻ khoảng 37 °C. Nước sôi là 100 °C.', 'A thermometer from 0 to 100 °C. Melting ice is 0 °C. A healthy body is about 37 °C. Boiling water is 100 °C.'),
             caption: q('Ba mốc nên nhớ.', 'Three landmarks to remember.') },
-          { type: 'callout', kind: 'warning', text: q('Nhiệt kế đo độ **nóng, lạnh** bằng °C. Con chỉ **đọc** nhiệt kế. Không tự đo nước sôi, nước nóng: dễ bỏng. Nhờ người lớn.', 'A thermometer measures **how hot or cold**, in °C. You only **read** it. Never measure boiling or hot water yourself: it can burn. Ask an adult.') }
+          { type: 'callout', kind: 'warning', text: q('Nhiệt kế đo độ **nóng, lạnh** bằng °C. Con chỉ **đọc** nhiệt kế. Không tự đo nước sôi, nước nóng: dễ bỏng. Nhờ người lớn.', 'A thermometer measures **how hot or cold**, in °C. You only **read** it. Never measure boiling or hot water yourself: it can burn. Ask an adult.') },
+          { type: 'figure', svg: picBench,
+            alt: q('Bốn ô vật mốc ước lượng: đồng xu vài mm, gói kẹo khoảng 100 g, thìa thuốc vài ml, cơ thể 37 °C.', 'Four benchmark tiles: coin a few mm, bag of sweets about 100 g, spoon of medicine a few ml, body 37 °C.'),
+            caption: q('Nhớ bốn vật mốc quen giúp con ước lượng nhanh trước khi đo.', 'Remembering four familiar benchmarks helps you estimate quickly before measuring.') }
         ]
       },
 
@@ -405,6 +440,16 @@
               { text: q('Đo được đúng 1 cm', 'You measure exactly 1 cm'), feedback: q('Hạt gạo ngắn hơn 10 mm nên chưa tới 1 cm.', 'The grain is under 10 mm, so it is less than 1 cm.') }
             ],
             explain: q('Vật nhỏ cần thước có vạch mm.', 'A small thing needs a ruler with mm marks.') },
+
+          { id: 'm3-meas-whatif-unit', type: 'mcq', kind: 'what-if',
+            prompt: q('Đo một thìa thuốc ho dùng ml. Nếu đổi sang đo can dầu ăn lớn, con dùng đơn vị nào?', 'A spoon of cough medicine uses ml. If you switch to a big can of cooking oil, which unit do you use?'),
+            figure: { svg: picUnitSwap, alt: q('Thìa thuốc ho ghi đơn vị ml có mũi tên đổi sang can dầu ăn lớn ghi dấu hỏi đơn vị.', 'A spoon of medicine marked ml with an arrow switching to a big oil can marked with a question mark.') },
+            options: [
+              { text: q('lít', 'litre'), correct: true, feedback: q('Đúng rồi. Can dầu ăn chứa nhiều chất lỏng nên dùng lít cho gọn, vì 1 lít = 1 000 ml.', 'Right. A big oil can holds a lot of liquid, so litres keep the number short since 1 litre = 1 000 ml.') },
+              { text: q('kg', 'kg'), feedback: q('Chưa đúng. Ki-lô-gam dùng để đo khối lượng nặng nhẹ, còn lượng chất lỏng trong can đo bằng lít.', 'Not yet. Kilograms measure mass, while the amount of liquid in a can is measured in litres.') },
+              { text: q('mm', 'mm'), feedback: q('Chưa đúng. Mi-li-mét dùng để đo độ dài rất nhỏ, không dùng để đo lượng chất lỏng trong can.', 'Not yet. Millimetres measure tiny lengths, not the amount of liquid inside a can.') }
+            ],
+            explain: q('Đổi từ vật chứa rất ít sang vật chứa rất nhiều nước hay dầu, con đổi từ ml sang lít cho gọn.', 'Switching from a tiny amount of liquid to a large can means switching from ml to litres.') },
 
           { id: 'p-heavy', type: 'mcq', kind: 'explain',
             prompt: q('Có một quả bóng bay rất to và một cục sắt rất nhỏ. Cái nào nặng hơn?', 'A huge balloon. A tiny iron block. Which is heavier?'),
@@ -481,6 +526,16 @@
               { text: q('Sốt hay không sốt', 'A fever or no fever'), bucket: 'c', feedback: q('Nhiệt kế cho số °C.', 'A thermometer gives a number in °C.') }
             ],
             explain: q('Nước ít thì dùng ml, nước nhiều thì dùng lít, nóng hay lạnh thì dùng °C.', 'A little water: ml. A lot: litre. Hot or cold: °C.') },
+
+          { id: 'm3-meas-apply-estimate-milk', type: 'mcq', kind: 'real-world',
+            prompt: q('Chai nước đầy là 1 lít. Hộp sữa nhỏ của bé ít hơn nhiều, số đo nào hợp lý nhất?', 'A full water bottle is 1 litre. A small milk carton holds much less. Which measure fits best?'),
+            figure: { svg: picMilk, alt: q('Chai nước lớn ghi 1 lít đặt cạnh hộp sữa nhỏ có ống hút ghi dấu hỏi lượng sữa.', 'A large 1 litre water bottle beside a small milk carton with a straw marked with a question mark.') },
+            options: [
+              { text: q('200 ml', '200 ml'), correct: true, feedback: q('Đúng rồi. Hộp sữa nhỏ ít hơn nửa chai 500 ml, nên khoảng 200 ml là rất vừa.', 'Right. A small milk carton is less than a 500 ml half-bottle, so about 200 ml fits well.') },
+              { text: q('20 lít', '20 litres'), feedback: q('Chưa đúng. 20 lít bằng cả bình nước uống lớn ở nhà, quá nhiều so với hộp sữa nhỏ.', 'Not yet. 20 litres is like a big home water tank, far too much for a small carton.') },
+              { text: q('2 ml', '2 ml'), feedback: q('Chưa đúng. 2 ml còn ít hơn một thìa thuốc ho, quá ít cho một hộp sữa của bé.', 'Not yet. 2 ml is even less than a spoon of medicine, far too little for a milk carton.') }
+            ],
+            explain: q('So với vật mốc chai 1 lít (1 000 ml) và thìa vài ml, hộp sữa nhỏ khoảng 200 ml (minh hoạ).', 'Compared with a 1 litre (1 000 ml) bottle and a few-ml spoon, a small milk carton is about 200 ml (illustrative).') },
 
           { id: 'a-bag', type: 'numeric', kind: 'compute',
             prompt: q('Mẹ mua 2 kg gạo. Mẹ nấu cơm hết 500 g. Còn lại bao nhiêu gam?', 'Mum buys 2 kg of rice. Cooking uses 500 g. How many grams are left?'),

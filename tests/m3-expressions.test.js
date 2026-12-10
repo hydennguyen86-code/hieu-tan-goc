@@ -263,7 +263,7 @@ test('pictures draw exactly the pens, notebooks and boxes their words count', ()
   deq([count(b1.svg, 'pen'), count(b1.svg, 'book')], [2, 2], '(2 000 + 3 000) × 2: 2 sets of a pen and a notebook');
   assert.ok(/data-from="0" data-to="4"/.test(b2.svg), 'the box goes round the whole bracket');
   assert.ok(b3.svg.includes('>10 000<'));
-  const cmp = steps.why.blocks.find((b) => b.type === 'figure').svg;
+  const cmp = steps.why.blocks.find((b) => b.type === 'figure' && b.svg.includes('class="pen"')).svg;
   deq([count(cmp, 'pen'), count(cmp, 'book')], [1 + 2, 2 + 2], 'top: 1 pen 2 notebooks; bottom: 2 pens 2 notebooks');
   assert.ok(cmp.includes('>8 000<') && cmp.includes('>10 000<'));
   const [l1, , l3] = chain('Phép tính cùng loại');
@@ -281,7 +281,7 @@ test('pictures draw exactly the pens, notebooks and boxes their words count', ()
 
 /* ---------- the two skills (registered in js/skill-map.js by the owner) ---------- */
 const SKILLS = {
-  mixed: ['c-mixed', 'p-first', 'p-mixed', 'p-error', 'a-shop', 'a-connect', 'p-expr-sort'],
+  mixed: ['c-mixed', 'm3-exp-check-two-kids', 'p-first', 'p-mixed', 'p-error', 'a-shop', 'a-connect', 'm3-exp-apply-bar-snacks', 'p-expr-sort'],
   'brackets-left': ['c-brackets', 'c-left', 'p-left', 'p-brackets', 'p-whatif', 'p-order', 'a-sets', 'a-write', 'a-own']
 };
 test('every question belongs to one of the two skills, each with a start check and enough questions', () => {
@@ -335,4 +335,25 @@ test('bilingual text: English without Vietnamese marks, numbers space-grouped an
     if (typeof v.svg === 'string') for (const t of v.svg.match(/<text class="en"[^>]*>[^<]*</g) || []) assert.equal(vn(t), false, path + ' svg: ' + t);
     for (const [k, c] of Object.entries(v)) walk(c, path + '.' + k);
   })(lesson, 'lesson');
+});
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3, idea only; see docs/spec-lop3/m3-expressions.md). */
+test('nguồn mở đợt 3: segment diagrams to scale, two children, answers recomputed', () => {
+  assert.equal(lesson.version, 3);
+  const segs = (svg) => Array.from(svg.matchAll(/class="seg" data-value="(\d+)" x="[^"]+" y="[^"]+" width="([\d.]+)"/g), (m) => [+m[1], +m[2]]);
+  const bar = steps.why.blocks.find((b) => b.type === 'figure' && b.svg.includes('class="seg"'));
+  deq(segs(bar.svg).map(([v]) => v), [2000, 3000, 3000]);
+  segs(bar.svg).forEach(([v, w]) => assert.equal(w, v / 1000 * 44));
+  assert.ok(bar.svg.includes('>3 000 × 2 = 6 000<') && bar.svg.includes('>2 000 + 6 000 = 8 000<'));
+  assert.equal(3000 * 2, 6000); assert.equal(2000 + 6000, 8000);
+  const kids = question('m3-exp-check-two-kids');
+  assert.equal(kids.options.find((o) => o.correct).text.vi.slice(0, 7), 'An đúng');
+  assert.equal(12000 - 2000 * 4, 4000); assert.equal((12000 - 2000) * 4, 40000);
+  const snacks = question('m3-exp-apply-bar-snacks');
+  deq(segs(snacks.figure.svg).map(([v]) => v), [10000, 4000, 4000, 4000]);
+  const [[, wMilk], [, wSnack]] = segs(snacks.figure.svg);
+  assert.ok(Math.abs(wMilk / wSnack - 10000 / 4000) < 0.03, 'milk : snack drawn as 10 000 : 4 000');
+  assert.equal(snacks.options.find((o) => o.correct).text.vi, '10 000 + 4 000 × 3');
+  assert.match(snacks.explain.vi, /= 22 000 đồng/); assert.equal(10000 + 4000 * 3, 22000);
+  assert.ok(!/22 000/.test(snacks.figure.svg), 'the picture does not show the total');
 });

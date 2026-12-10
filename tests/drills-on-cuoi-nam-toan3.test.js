@@ -15,15 +15,21 @@ const right = (q) => q.options.find((o) => o.correct);
 const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const SKILLS = ['md-meaning', 'md-rem', 'fr-equal', 'fr-compare', 'fr-of', 'km-convert', 'km-unit', 'ex-left', 'pa-which', 'sy-axis', 'sy-solid', 'ch-make'];
 const count = (svg, re) => (svg.match(re) || []).length;
+/* Câu thêm 10/12/2026 (nguồn mở đợt 3): ngoài 3 câu gốc của mỗi kỹ năng. */
+const EXTRA = { 'md-rem': ['m3-md-drill-whatif-marbles'], 'ch-make': ['m3-ch-drill-whatif-add-yellow'] };
+const PER = (sk) => 3 + (EXTRA[sk] || []).length;
+const TOTAL = SKILLS.reduce((n, sk) => n + PER(sk), 0);
 
 test('bộ ôn cuối năm: 12 kỹ năng × 3 câu, đăng ký sau bộ cũ ở Toán 3, gắn đúng kỹ năng', () => {
   assert.deepEqual([...SET.levels.map((l) => l.key)], SKILLS);
-  assert.equal(QS.length, 36);
-  assert.equal(new Set(QS.map((q) => q.id)).size, 36);
+  assert.equal(QS.length, TOTAL);
+  assert.equal(new Set(QS.map((q) => q.id)).size, TOTAL);
+  SET.levels.forEach((l) => assert.equal(l.count, PER(l.key), l.key));
+  Object.entries(EXTRA).forEach(([sk, ids]) => ids.forEach((id) => assert.equal(byId[id].level, sk, id)));
   assert.deepEqual([...KL.drillSets.toan3], ['luyen-them-toan3', 'luyen-on-cuoi-nam-toan3']);
   const ex = KL.semesterExams['luyen-on-cuoi-nam-toan3'];
   assert.equal(ex.grade, 3); assert.ok(ex.drill);
-  assert.equal(ex.groups.map((g) => g.items.length).join(','), SKILLS.map(() => 3).join(','));
+  assert.equal(ex.groups.map((g) => g.items.length).join(','), SKILLS.map(PER).join(','));
   const tags = KL.skillMap.tags['luyen-on-cuoi-nam-toan3'];
   QS.forEach((q) => {
     assert.equal(tags[q.id], q.level, q.id + ' tagged');
@@ -68,7 +74,7 @@ test('đáp án có số: tính lại', () => {
 
 test('hình: đếm đúng số vật, không lộ đáp án, chữ cỡ ≥ 22, khung rộng 400', () => {
   const figs = QS.filter((q) => q.figure);
-  assert.equal(figs.length, 12);
+  assert.equal(figs.length, 12 + Object.values(EXTRA).flat().filter((id) => byId[id].figure).length);
   figs.forEach((q) => {
     assert.match(q.figure.svg, /viewBox="0 0 400 /, q.id);
     assert.ok(!/<script|\son\w+=|javascript:|href=|NaN|undefined/i.test(q.figure.svg), q.id);
@@ -87,4 +93,13 @@ test('hình: đếm đúng số vật, không lộ đáp án, chữ cỡ ≥ 22,
   assert.ok(!/>16</.test(svg('ex-left-de1')));
   assert.equal(count(svg('ch-make-de1'), /data-color="blue"/g), 4);
   assert.equal(count(svg('ch-make-de1'), /data-color="red"/g), 2);
+  const ay = svg('m3-ch-drill-whatif-add-yellow');   // trước: 2 đỏ 3 xanh; sau: 2 đỏ 3 xanh 1 vàng
+  assert.deepEqual(['red', 'blue', 'yellow'].map((c) => count(ay, new RegExp('class="marble" data-color="' + c + '"', 'g'))), [4, 6, 1]);
+});
+
+test('m3-md-drill-whatif-marbles: 6 plates of 3, 2 left in the box, 1 new outside; 21 : 6 = 3 dư 3', () => {
+  const q = byId['m3-md-drill-whatif-marbles'];
+  assert.equal((q.figure.svg.match(/class="plate"/g) || []).length, 6);
+  assert.equal((q.figure.svg.match(/class="dot"/g) || []).length, 6 * 3 + 2 + 1);
+  assert.equal(q.options.find((o) => o.correct).text.vi, 'Mỗi bạn vẫn ' + Math.floor(21 / 6) + ' viên, dư ' + 21 % 6);
 });

@@ -63,6 +63,23 @@
     '<circle class="key" cx="300" cy="150" r="16" fill="' + M.COLORS.blue.fill + '" stroke="' + M.COLORS.blue.ink + '" stroke-width="2.5"/>' +
     T(324, 158, 'bút chì', 'pencil', { size: 22, weight: 800, fill: INK, anchor: 'start' }), 220);
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, Grade 7 Unit 8, CC BY 4.0; words and pictures our own) ---------- */
+  var LBL = { size: 22, weight: 800, fill: INK };
+  /* why: one scale, three boxes, the same event "pick blue" (none, some, all blue) */
+  var figScale = (function () {
+    var s = T(200, 32, 'Lấy 1 viên: được bi xanh?', 'Take 1: is it blue?', { size: 22, weight: 900, fill: '#7c3aed' }) +
+      '<line x1="40" y1="82" x2="360" y2="82" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>';
+    [{ x: 68, box: make({ red: 4 }), w: IMPO, c: RED }, { x: 200, box: make({ red: 3, blue: 1 }), w: POSS, c: '#b45309' }, { x: 332, box: make({ blue: 4 }), w: CERT, c: GREEN }].forEach(function (r) {
+      s += '<circle cx="' + r.x + '" cy="82" r="10" fill="' + r.c + '"/>' + T(r.x, 120, r.w[0], r.w[1], { size: 22, weight: 900, fill: r.c }) +
+        small(M.boxSvg(r.box, { cx: 120, top: 0 }), r.x - 57.6, 160, 0.48);
+    });
+    return card(s, 236);
+  })();
+  /* why, what-if after c-kind: the box of c-kind, then 1 blue taken out */
+  var picOneBlue = card(T(78, 34, 'Trước', 'Before', LBL) + T(322, 34, 'Sau', 'After', LBL) +
+    small(M.boxSvg(TWO_THREE, { cx: 120, top: 10 }), 6, 60) + KL.svg.arrow(166, 110, 226, 110, MUTED, 5) + T(196, 98, '−1', '', LBL) +
+    small(M.boxSvg(make({ red: 2, blue: 2 }), { cx: 120, top: 10 }), 250, 60) + outside(200, 170, 'blue'), 220);
+
   /* the summary map: three rows, each = the event's marble, a small box, the word */
   var figMap = (function () {
     var s = T(200, 34, 'Không nhìn, lấy 1 viên', 'Take 1 without looking', { size: 24, weight: 900, fill: '#7c3aed' });
@@ -84,7 +101,7 @@
 
   KL.registerLesson({
     id: 'm3-chance',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: q('Hộp có 4 bi đỏ, 1 bi xanh. Nhắm mắt lấy 1 viên thì có chắc chắn ra bi đỏ không? Cùng tìm hiểu chắc chắn, có thể, không thể.', 'A box has 4 red marbles and 1 blue. Eyes shut, take 1: is red certain? Learn certain, possible and impossible.'),
 
@@ -159,6 +176,15 @@
               k3(CERT, 'Hộp còn 3 bi xanh, có lúc lấy ra bi xanh. Nên không chắc chắn được bi đỏ.', 'There are 3 blues, so sometimes you get blue. Red is not certain.')
             ],
             explain: q('Có bi đỏ và còn bi xanh, nên lấy được bi đỏ là có thể.', 'Red is there and blue too, so getting red is possible.') } },
+          { type: 'check', question: { id: 'm3-ch-whatif-one-blue', type: 'mcq', kind: 'what-if',
+            figure: { svg: picOneBlue, alt: q('Hộp trái có 2 bi đỏ và 3 bi xanh. Mũi tên ghi −1 chỉ sang hộp phải còn 2 bi đỏ và 2 bi xanh; 1 bi xanh nằm ngoài hộp.', 'Left box: 2 red and 3 blue marbles. An arrow marked −1 points to the right box with 2 red and 2 blue; 1 blue lies outside.') },
+            prompt: q('Hộp có 2 bi đỏ và 3 bi xanh. Nếu bớt 1 bi xanh, lấy được bi đỏ là thế nào?', 'A box has 2 red and 3 blue marbles. Take out 1 blue. Getting red is…'),
+            options: [
+              opt('Vẫn có thể', 'Still possible', 'Đúng rồi. Hộp còn 2 bi đỏ và 2 bi xanh, vẫn có cả hai màu nên chỉ là có thể.', 'Right. The box still has 2 red and 2 blue, so getting red is still possible.', true),
+              opt('Thành chắc chắn', 'Becomes certain', 'Chưa đúng. Hộp vẫn còn 2 bi xanh nên con vẫn có thể bốc trúng bi xanh.', 'Not yet. Two blue marbles remain, so you could still pick blue.'),
+              opt('Thành không thể', 'Becomes impossible', 'Chưa đúng. Hộp vẫn còn 2 bi đỏ nên con vẫn có thể bốc trúng bi đỏ.', 'Not yet. Two red marbles are still in the box, so picking red can happen.')
+            ],
+            explain: q('Bớt 1 bi xanh nhưng hộp vẫn còn 2 bi xanh, chưa hết màu khác. Nên lấy được bi đỏ vẫn là có thể.', 'Removing 1 blue still leaves 2 blue marbles. Because another colour remains, getting red is still possible.') } },
           { type: 'callout', kind: 'myth', text: q('**“Bi xanh ít quá nên không thể lấy được.”** Sai. Chỉ còn 1 bi xanh thì vẫn **có thể** bốc trúng viên đó.',
             '**“Too few blues, so blue is impossible.”** No. With even 1 blue left you **may** pick it.') },
           { type: 'callout', kind: 'myth', text: q('**“Bi đỏ nhiều hơn nên chắc chắn ra bi đỏ.”** Sai. Hộp còn màu khác thì chỉ là **có thể**.',
@@ -190,7 +216,10 @@
             ],
             explain: q('Không có màu nào khác, nên kim dừng ở màu xanh là chắc chắn.', 'There is no other colour, so landing on blue is certain.') } },
           { type: 'callout', kind: 'model', text: q('**Chắc chắn** là lần nào cũng xảy ra. **Có thể** là lúc xảy ra, lúc không. **Không thể** là không bao giờ xảy ra.',
-            '**Certain**: it happens every time. **Possible**: sometimes it happens, sometimes not. **Impossible**: it never happens.') }
+            '**Certain**: it happens every time. **Possible**: sometimes it happens, sometimes not. **Impossible**: it never happens.') },
+          { type: 'figure', svg: figScale,
+            alt: q('Thang ngang ba mức: không thể, có thể, chắc chắn. Dưới mỗi mức là một hộp: 4 bi đỏ; 3 bi đỏ và 1 bi xanh; 4 bi xanh. Câu hỏi: lấy 1 viên, được bi xanh?', 'A scale with three levels: impossible, possible, certain. Under each, a box: 4 red; 3 red and 1 blue; 4 blue. The question: take 1, is it blue?'),
+            caption: q('Thang ba mức giúp con thấy ngay không thể, có thể hay chắc chắn.', 'A three-level scale shows impossible, possible, or certain at a glance.') }
         ]
       },
 
