@@ -22,7 +22,7 @@ test('lesson registers, validates clean and carries the bumped version', () => {
   assert.ok(lesson, 'lesson loaded');
   assert.equal(KL.validate.lesson(lesson).length, 0, 'validator errors: ' + KL.validate.lesson(lesson).join(' | '));
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 4, 'the review fixes (hook key, answer leaks, Pythagoras removed) moved the version up');
+  assert.equal(lesson.version, 5, 'the review fixes (hook key, answer leaks, Pythagoras removed) moved the version up');
   assert.equal(lesson.minutes, 30);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms count ' + lesson.terms.length);
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
@@ -78,7 +78,7 @@ const words = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
 const chains = () => steps.why.blocks.filter((b) => b.type === 'chain');
 
 test('picture-first limits hold (and visual-first.test.js never sees an unlisted id)', () => {
-  assert.equal(steps.why.blocks.map((b) => b.type).join(','), 'chain,callout,chain,check,chain,callout');
+  assert.equal(steps.why.blocks.map((b) => b.type).join(','), 'chain,callout,chain,check,chain,figure,check,callout');
   assert.ok(steps.why.blocks.length <= 14, 'step 3 has ' + steps.why.blocks.length + ' blocks (<=14)');
   assert.ok(chains().length >= 1);
   chains().forEach((b) => b.items.forEach((it, i) => {
@@ -843,4 +843,22 @@ test('the compass scene with r under half of AB draws two arcs that really miss'
   assert.equal(a.length, 2, 'both arcs drawn');
   assert.ok(sc.A.x + sc.radius < sc.B.x - sc.radius, 'the gap between them is real: ' + (sc.B.x - sc.A.x - 2 * sc.radius).toFixed(1) + ' px');
   assert.equal(model.arcPair({ x: -3, y: 0 }, { x: 3, y: 0 }, 2.5), null);
+});
+
+/* Đợt nguồn mở 3 (IM 9–12 Geometry v3, chỉ lấy ý): hình compa có P trên MN, câu kiểm m7-iso-chk-midpoint-only. Độ dài, góc tính lại từ toạ độ. */
+test('nguồn mở đợt 3: compass picture PA = PB, tilted line d at 68° gives MA ≠ MB', () => {
+  const num = (svg, re) => svg.match(re).slice(1).map(Number);
+  const fig = lesson.steps.why.blocks.find((b) => b.type === 'figure' && /pt-p/.test(b.svg));
+  assert.ok(fig);
+  const Mc = num(fig.svg, /class="pt-m" cx="([\d.]+)" cy="([\d.]+)"/), Nc = num(fig.svg, /class="pt-n" cx="([\d.]+)" cy="([\d.]+)"/), P = num(fig.svg, /class="pt-p" cx="([\d.]+)" cy="([\d.]+)"/);
+  const A = [110, 118], B = [290, 118], d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  [Mc, Nc].forEach((X) => { assert.ok(Math.abs(d(X, A) - 110) < 0.1); assert.ok(Math.abs(d(X, B) - 110) < 0.1); });
+  assert.equal(P[0], 200); assert.ok(Math.abs(d(P, A) - d(P, B)) < 1e-9);
+  const q = lesson.steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).find((x) => x.id === 'm7-iso-chk-midpoint-only');
+  assert.match(q.options.find((o) => o.correct).text.vi, /^Không bằng nhau/);
+  const M = num(q.figure.svg, /class="pt-m" cx="([\d.]+)" cy="([\d.]+)"/), I = [200, 168];
+  assert.ok(Math.abs(Math.atan2(I[1] - M[1], M[0] - I[0]) * 180 / Math.PI - 68) < 0.1);
+  assert.ok(M[1] < 168, 'M above AB');
+  assert.ok(Math.abs(d(M, [80, 168]) - 190.8) < 0.1 && Math.abs(d(M, [320, 168]) - 128.9) < 0.1);
+  [fig.svg, q.figure.svg].forEach((svg) => [...svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18)));
 });
