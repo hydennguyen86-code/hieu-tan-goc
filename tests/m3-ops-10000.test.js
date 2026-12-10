@@ -675,25 +675,25 @@ test('key point figures: aligned sum with an arrow, and links to the earlier les
 
 /* ---------- questions ---------- */
 
-test('step structure: 2 checks in why, 8 practice questions, 4 apply questions + a-own, 8 review cards', () => {
-  assert.equal(steps.why.blocks.filter((b) => b.type === 'check').length, 2);
-  assert.deepEqual(J(steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question.id)), ['c-align', 'c-zero']);
+test('step structure: 3 checks in why, 8 practice questions, 5 apply questions + a-own, 8 review cards', () => {
+  assert.equal(steps.why.blocks.filter((b) => b.type === 'check').length, 3);
+  assert.deepEqual(J(steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question.id)), ['c-align', 'm3-ops10k-check-whatif-add', 'c-zero']);
   assert.equal(steps.practice.questions.length, 8);
   assert.equal(steps.practice.questions.filter((q) => q.kind === 'compute').length, 2);
   ['find-error', 'what-if', 'connect'].forEach((k) => assert.equal(steps.practice.questions.filter((q) => q.kind === k).length, 1, k));
-  assert.equal(steps.apply.questions.length, 5);
-  assert.equal(steps.apply.questions[4].id, 'a-own'); assert.equal(steps.apply.questions[4].type, 'open');
-  assert.equal(steps.apply.questions.filter((q) => q.kind === 'real-world').length, 3);
+  assert.equal(steps.apply.questions.length, 6);
+  assert.equal(steps.apply.questions[5].id, 'a-own'); assert.equal(steps.apply.questions[5].type, 'open');
+  assert.equal(steps.apply.questions.filter((q) => q.kind === 'real-world').length, 4);
   assert.equal(steps.review.cards.length, 8);
   assert.deepEqual(J(steps.explore.tasks.map((t) => t.id)), ['add', 'sub', 'mul', 'div', 'check']);
   assert.equal(steps.explore.widget, 'm3-ops-10000/column-calc');
   assert.equal(lesson.id, 'm3-ops-10000');
-  assert.equal(new Set(steps.practice.questions.concat(steps.apply.questions).map((q) => q.id)).size, 13, 'unique ids');
+  assert.equal(new Set(steps.practice.questions.concat(steps.apply.questions).map((q) => q.id)).size, 14, 'unique ids');
 });
 
 test('every multiple-choice question has exactly one correct option and no two options alike', () => {
-  const qs = [checkOf('c-align'), checkOf('c-zero')].concat(steps.practice.questions, steps.apply.questions).filter((q) => q.type === 'mcq');
-  assert.equal(qs.length, 10);
+  const qs = [checkOf('c-align'), checkOf('m3-ops10k-check-whatif-add'), checkOf('c-zero')].concat(steps.practice.questions, steps.apply.questions).filter((q) => q.type === 'mcq');
+  assert.equal(qs.length, 12);
   qs.forEach((q) => {
     assert.equal(correctOf(q).length, 1, q.id);
     assert.ok(q.options.length >= 3, q.id);
@@ -898,4 +898,24 @@ test('the lesson passes the engine validation without warnings', () => {
   const { KL: K, warnings } = load({ lessons: ['m3-ops-10000'] });
   assert.ok(K.lessons['m3-ops-10000']);
   assert.deepEqual(warnings.filter((w) => /m3-ops-10000/.test(w)), []);
+});
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 3, idea only; see docs/spec-lop3/m3-ops-10000.md). */
+test('nguồn mở đợt 3: estimate with nearest whole thousands, what-if +1 000, shop estimate', () => {
+  assert.equal(lesson.version, 3);
+  assert.ok(steps.why.blocks.length <= 14);
+  const est = steps.why.blocks.find((b) => b.id === 'm3-ops10k-fig-estimate');
+  assert.match(est.svg, /2 915 → 3 000/); assert.match(est.svg, /3 120 → 3 000/);
+  assert.ok(Math.abs(2915 + 3120 - 6000) < 500);
+  assert.ok(!/làm tròn/i.test(JSON.stringify([est.caption, est.alt])), 'not "làm tròn": that comes in the next chapter');
+  const w = checkOf('m3-ops10k-check-whatif-add');
+  assert.equal(w.kind, 'what-if');
+  assert.equal(correctOf(w)[0].text.vi, fmt(2456 + 2372) + ' cuốn');
+  assert.equal(count(w.figure.svg, /class="ring"/g), 2);
+  assert.ok(!/4 828/.test(w.figure.svg));
+  const a = steps.apply.questions.map((q) => q.id);
+  assert.equal(a[a.indexOf('m3-ops10k-apply-estimate-shop') - 1], 'a-money');
+  const shop = applyOf('m3-ops10k-apply-estimate-shop');
+  assert.equal(correctOf(shop)[0].text.vi, fmt(Math.round(4890 / 1000) * 1000 + Math.round(2120 / 1000) * 1000) + ' gói');
+  assert.ok(!/7 000|7 010/.test(shop.figure.svg));
 });

@@ -160,9 +160,36 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0; words and pictures our own) ---------- */
+  function box(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
+  /* why, after the whole-thousands chain: 2 915 + 3 120 estimated with the nearest whole thousands */
+  var picEstimate = card(box(14, 26, 178, 52, '#eff6ff', '#2563eb') + num(103, 60, '2 915 → 3 000', 22, INK) +
+    box(208, 26, 178, 52, '#eff6ff', '#2563eb') + num(297, 60, '3 120 → 3 000', 22, INK) +
+    num(200, 132, '3 000 + 3 000 = 6 000', 26, GREEN) +
+    T(200, 180, 'Tổng gần 6 000', 'Sum near 6 000', { size: 22, weight: 800, fill: INK }), 220);
+  /* why check after c-align: the thousands digit of the bought books changes from 1 to 2 (ringed) */
+  function digitLine(y, s, ring) {
+    var w = function (ch) { return ch === ' ' ? 10 : 18; }, total = 0, x, out = '', i;
+    for (i = 0; i < s.length; i++) total += w(s[i]);
+    x = 200 - total / 2;
+    for (i = 0; i < s.length; i++) {
+      var cx = x + w(s[i]) / 2;
+      if (i === ring) out += '<rect class="ring" x="' + (cx - 12) + '" y="' + (y - 26) + '" width="24" height="33" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>';
+      if (s[i] !== ' ') out += num(cx, y, s[i], 24, INK);
+      x += w(s[i]);
+    }
+    return out;
+  }
+  var picWhatifAdd = card(digitLine(66, '2 456 + 1 372 = 3 828', 8) + arrow(200, 88, 200, 120, MUTED, 4) + digitLine(156, '2 456 + 2 372 = ?', 8), 200);
+  /* apply, after a-money: biscuits and candy, no answer shown */
+  var picShop = card(box(14, 30, 156, 100, '#ffffff', '#2563eb') + T(92, 60, 'Bánh', 'Biscuits', { size: 22, weight: 800, fill: INK }) + num(92, 118, '4 890', 26, INK) +
+    num(200, 92, '+', 30, MUTED) +
+    box(230, 30, 156, 100, '#ffffff', '#2563eb') + T(308, 60, 'Kẹo', 'Candy', { size: 22, weight: 800, fill: INK }) + num(308, 118, '2 120', 26, INK) +
+    T(200, 172, 'Ước lượng: ?', 'Estimate: ?', { size: 22, weight: 800, fill: '#ea580c' }), 214);
+
   KL.registerLesson({
     id: 'm3-ops-10000',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q('Vì sao 2 456 + 1 372 ra 3 828 chứ không phải 3 728? Cùng đặt tính cộng, trừ, nhân, chia đến 10 000.', 'Why is 2 456 + 1 372 equal to 3 828 and not 3 728? Let\'s write sums in columns: add, subtract, multiply and divide up to 10 000.'),
 
@@ -243,6 +270,15 @@
               { text: q('Sai, phải viết số bé ở trên trước', 'Wrong: the smaller number goes on top'), feedback: q('Số nào ở trên cũng được. Nam sai vì viết 52 lệch sang trái.', 'Either number can go on top. The mistake is that 52 moved to the left.') }
             ],
             explain: q('Đơn vị thẳng đơn vị, chục thẳng chục, nên 2 345 + 52 = 2 397.', 'Ones under ones, tens under tens: 2 345 + 52 = 2 397.') } },
+          { type: 'check', question: { id: 'm3-ops10k-check-whatif-add', type: 'mcq', kind: 'what-if',
+            prompt: q('2 456 + 1 372 = 3 828. Nếu trường mua 2 372 cuốn thay vì 1 372 thì có mấy cuốn?', '2 456 + 1 372 = 3 828. If the school buys 2 372 books instead of 1 372, how many are there?'),
+            figure: { svg: picWhatifAdd, alt: q('Phép cộng 2 456 cộng 1 372 bằng 3 828 ở trên và 2 456 cộng 2 372 bằng dấu hỏi ở dưới, khoanh chữ số hàng nghìn đổi từ 1 sang 2.', '2 456 + 1 372 = 3 828 above 2 456 + 2 372 = ?, with the thousands digit circled from 1 to 2.') },
+            options: [
+              { text: q('4 828 cuốn', '4 828 books'), correct: true, feedback: q('Đúng rồi. 2 372 hơn 1 372 đúng 1 000, nên tổng tăng thêm 1 000 thành 4 828 cuốn.', 'Right. 2 372 is 1 000 more than 1 372, so the sum grows by 1 000 to 4 828 books.') },
+              { text: q('3 928 cuốn', '3 928 books'), feedback: q('Chưa đúng. Con chỉ cộng thêm 100. 2 372 nhiều hơn 1 372 là 1 000 chứ không phải 100.', 'Not yet. You added only 100. 2 372 is 1 000 more than 1 372, not 100.') },
+              { text: q('3 829 cuốn', '3 829 books'), feedback: q('Chưa đúng. Chữ số 1 đổi thành 2 ở hàng nghìn, nên tổng tăng 1 000 chứ không phải 1.', 'Not yet. The 1 changed to 2 in the thousands place, so the sum grows by 1 000, not 1.') }
+            ],
+            explain: q('Số hạng tăng 1 000 thì tổng cũng tăng 1 000: 3 828 + 1 000 = 4 828 cuốn.', 'When one addend grows by 1 000, the sum grows by 1 000: 3 828 + 1 000 = 4 828 books.') } },
           { type: 'callout', kind: 'myth', text: q('**“Quên nhớ cũng không sao.”** Sai! 2 456 + 1 372 mà quên nhớ thì ra 3 728, thiếu hẳn 1 trăm.', '**“Forgetting the carry is no big deal.”** Wrong! 2 456 + 1 372 without the carry gives 3 728, a whole hundred short.') },
           { type: 'chain', title: q('Trừ có nhớ: 7 352 − 2 816', 'Subtracting with a carry: 7 352 − 2 816'), items: [
             { svg: picSubOnes, alt: q('Hàng đơn vị: 2 không trừ được 6, lấy 12 − 6 = 6. Số 1 đỏ cạnh số 2, số +1 đỏ dưới hàng chục của số trừ.', 'Ones: 2 is less than 6, so 12 − 6 = 6. A red 1 by the 2, and a red +1 under the tens of the bottom number.'),
@@ -296,7 +332,10 @@
               text: q('3 nghìn + 4 nghìn = 7 nghìn, tức là 7 000.', '3 thousands + 4 thousands = 7 thousands, that is 7 000.') },
             { svg: picThousandsDiv, alt: q('8 khối nghìn chia thành 2 nhóm, mỗi nhóm 4 khối.', '8 thousand cubes in 2 groups, 4 cubes in each.'),
               text: q('8 nghìn chia 2 được 4 nghìn, tức là 4 000.', '8 thousands shared by 2 is 4 thousands, that is 4 000.') }
-          ] }
+          ] },
+          { type: 'figure', id: 'm3-ops10k-fig-estimate', svg: picEstimate,
+            alt: q('Sơ đồ lấy số tròn nghìn gần nhất của 2 915 là 3 000 và 3 120 là 3 000, cộng lại bằng 6 000 để ước lượng tổng gần 6 000.', 'Diagram taking the nearest whole thousand of 2 915 and 3 120 as 3 000 each, adding to 6 000 to estimate a sum near 6 000.'),
+            caption: q('Lấy số tròn nghìn gần nhất để ước lượng trước khi tính.', 'Use the nearest whole thousands to estimate first.') }
         ]
       },
 
@@ -419,6 +458,15 @@
               { text: q('13 500 đồng', '13 500 dong'), feedback: q('Mua đồ thì tiền ít đi. Con phải trừ chứ không cộng.', 'Buying something leaves less money. Subtract, do not add.') }
             ],
             explain: q('Tìm số tiền còn lại thì làm phép trừ: 10 000 − 3 500 = 6 500.', 'What is left is a subtraction: 10 000 − 3 500 = 6 500.') },
+          { id: 'm3-ops10k-apply-estimate-shop', type: 'mcq', kind: 'real-world',
+            prompt: q('Cửa hàng bán 4 890 gói bánh và 2 120 gói kẹo. Ước lượng tổng gần số nào nhất?', 'A shop sells 4 890 biscuit packs and 2 120 candy packs. Which estimate is closest to the total?'),
+            figure: { svg: picShop, alt: q('Hai thẻ ghi bánh 4 890 và kẹo 2 120 nối bằng dấu cộng, phía dưới ghi ước lượng dấu hỏi.', 'Two cards showing Biscuits 4 890 and Candy 2 120 with a plus sign and Estimate: ? below.') },
+            options: [
+              { text: q('7 000 gói', '7 000 packs'), correct: true, feedback: q('Đúng rồi. 4 890 gần 5 000, 2 120 gần 2 000. Tổng gần 5 000 + 2 000 = 7 000 gói.', 'Right. 4 890 is near 5 000 and 2 120 is near 2 000. The total is near 7 000 packs.') },
+              { text: q('6 000 gói', '6 000 packs'), feedback: q('Chưa đúng. 4 890 gần 5 000 hơn là 4 000, nên tổng gần 5 000 + 2 000 = 7 000.', 'Not yet. 4 890 is closer to 5 000 than 4 000, so the sum is near 7 000.') },
+              { text: q('8 000 gói', '8 000 packs'), feedback: q('Chưa đúng. 2 120 gần 2 000 hơn là 3 000, nên tổng gần 5 000 + 2 000 = 7 000.', 'Not yet. 2 120 is closer to 2 000 than 3 000, so the sum is near 5 000 + 2 000 = 7 000.') }
+            ],
+            explain: q('Lấy số tròn nghìn gần nhất: 5 000 + 2 000 = 7 000 (tổng đúng là 7 010 gói).', 'Use the nearest whole thousands: 5 000 + 2 000 = 7 000 (the exact total is 7 010 packs).') },
 
           { id: 'a-boxes', type: 'mcq', kind: 'real-world',
             prompt: q('Có 1 250 cái bánh, xếp vào hộp, mỗi hộp 4 cái. Cần ít nhất mấy hộp để xếp hết?', '1 250 cakes go into boxes of 4. How many boxes are needed to pack them all?'),

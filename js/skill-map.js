@@ -78,7 +78,7 @@
     S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money m3-n10k-apply-steps-more'),
     S('n4-compare', 'm3-numbers-10000', 'so sánh, sắp xếp số có bốn chữ số', 'comparing and ordering four-digit numbers', 'c-compare p-compare p-order a-steps m3-n10k-apply-trees-compare'),
     S('n4-round', 'm3-numbers-10000', 'làm tròn số đến hàng chục, hàng trăm', 'rounding to the nearest ten or hundred', 'c-round p-round-sort p-round-tens a-school a-own'),
-    S('o4-addsub', 'm3-ops-10000', 'đặt tính cộng, trừ trong phạm vi 10 000', 'written adding and subtracting within 10 000', 'c-align p-reverse p-carry p-connect a-money a-check a-own'),
+    S('o4-addsub', 'm3-ops-10000', 'đặt tính cộng, trừ trong phạm vi 10 000', 'written adding and subtracting within 10 000', 'c-align m3-ops10k-check-whatif-add p-reverse p-carry p-connect a-money m3-ops10k-apply-estimate-shop a-check a-own'),
     S('o4-muldiv', 'm3-ops-10000', 'nhân, chia số có bốn chữ số cho số có một chữ số', 'multiplying and dividing a four-digit number by a one-digit number', 'c-zero p-sort p-whatif p-order p-zero p-mental a-boxes a-factory'),
     S('n5-read', 'm3-numbers-100000', 'đọc, viết số có năm chữ số và giá trị của từng chữ số', 'reading and writing five-digit numbers and the value of each digit', 'c-trade c-cards c-value p-read p-write p-value p-expand a-connect a-line'),
     S('n5-compare', 'm3-numbers-100000', 'so sánh, sắp xếp số có năm chữ số', 'comparing and ordering five-digit numbers', 'c-compare p-compare p-order a-stadium a-own'),
