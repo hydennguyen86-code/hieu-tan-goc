@@ -95,9 +95,34 @@
     T(290, 56, 'Mỗi vỉ', 'Per tray', { size: 22, weight: 800, fill: '#e2e8f0' }) + num(290, 130, '6', 34, '#86efac') +
     '<rect x="150" y="164" width="100" height="40" rx="4" fill="#334155"/>', 210);
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 6, CC BY 4.0; words and pictures our own) ---------- */
+  /* why, after chain 1: 21 427 × 3 split by all five places (counted: <g class="part" data-value>) */
+  var SPLIT = [[20000, 14, 44], [1000, 141, 44], [400, 268, 44], [20, 77, 116], [7, 205, 116]];
+  var picSplitPlaces = card(num(200, 32, '21 427 × 3', 24, INK) + SPLIT.map(function (p) {
+    return '<g class="part" data-value="' + p[0] * 3 + '"><rect x="' + p[1] + '" y="' + p[2] + '" width="118" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>' +
+      num(p[1] + 59, p[2] + 26, fmt(p[0]) + ' × 3', 22, INK) + num(p[1] + 59, p[2] + 53, '= ' + fmt(p[0] * 3), 22, PURPLE) + '</g>';
+  }).join('') + num(200, 208, '= ' + fmt(21427 * 3), 26, GREEN), 222);
+  /* why check after c-mul: one line of digits at a fixed pitch so the changed thousands digit can be ringed */
+  function digitLine(y, s, ring, fill) {
+    var size = 26, w = function (ch) { return ch === ' ' ? 10 : 19; }, total = 0, x, out = '', i;
+    for (i = 0; i < s.length; i++) total += w(s[i]);
+    x = 200 - total / 2;
+    for (i = 0; i < s.length; i++) {
+      var cx = x + w(s[i]) / 2;
+      if (i === ring) out += '<rect class="ring" x="' + (cx - 12) + '" y="' + (y - 27) + '" width="24" height="34" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>';
+      if (s[i] !== ' ') out += num(cx, y, s[i], size, fill || INK);
+      x += w(s[i]);
+    }
+    return out;
+  }
+  var picWhatifDigit = card(digitLine(64, '21 427 × 3 = 64 281', 1) +
+    KL.svg.arrow(200, 88, 200, 122, MUTED, 4) +
+    digitLine(160, '22 427 × 3 = ?', 1) +
+    T(200, 204, 'Tăng thêm ?', 'More by ?', { size: 22, weight: 800, fill: '#ea580c' }), 236);
+
   KL.registerLesson({
     id: 'm3-muldiv-100000',
-    version: 4,
+    version: 5,
     minutes: 25,
     summary: q('12 408 : 4 = ? Lan ra 312. Cùng đặt tính nhân, chia số có năm chữ số và không bỏ quên số 0.', '12 408 ÷ 4 = ? Lan gets 312. Let\'s multiply and divide five-digit numbers in columns and keep every 0.'),
 
@@ -165,6 +190,10 @@
             { svg: picMulDone, alt: q('Phép nhân xong: 21 427 × 3 = 64 281.', 'The finished multiplication: 21 427 × 3 = 64 281.'),
               text: q('Làm tiếp như vậy, được 64 281.', 'Keep going the same way: 64 281.') }
           ] },
+          { type: 'figure', id: 'm3-md100k-fig-split-places', svg: picSplitPlaces,
+            alt: q('Sơ đồ tách 21 427 nhân 3 theo năm hàng: 20 000 nhân 3 bằng 60 000, 1 000 nhân 3 bằng 3 000, 400 nhân 3 bằng 1 200, 20 nhân 3 bằng 60 và 7 nhân 3 bằng 21, cộng lại bằng 64 281.',
+              'Diagram splitting 21 427 times 3 by all five places: 20 000 times 3, 1 000 times 3, 400 times 3, 20 times 3, and 7 times 3, adding to 64 281.'),
+            caption: q('Tách 21 427 theo từng hàng, nhân với 3 rồi cộng lại.', 'Split 21 427 by place, multiply each by 3, then add them up.') },
           { type: 'check', question: { id: 'c-mul', type: 'mcq',
             prompt: q('13 052 × 6 = ?', '13 052 × 6 = ?'),
             options: [
@@ -173,6 +202,15 @@
               opt('78 302', 'Con quên cộng 1 đã nhớ vào hàng chục: 5 × 6 = 30, thêm 1 là 31, viết 1.', 'You forgot the carried 1 in the tens: 5 × 6 = 30, plus 1 is 31, write 1.')
             ],
             explain: q('Nhân từng hàng từ phải sang trái. Nhân xong mới cộng số nhớ, rồi viết chữ số hàng đơn vị.', 'Multiply each place from the right. Multiply first, then add the carry, then write the ones digit.') } },
+          { type: 'check', question: { id: 'm3-md100k-check-whatif-digit', type: 'mcq', kind: 'what-if',
+            prompt: q('Biết 21 427 × 3 = 64 281. Nếu đổi thành 22 427 × 3, tích tăng mấy?', '21 427 × 3 = 64 281. If we change it to 22 427 × 3, how much more is the product?'),
+            figure: { svg: picWhatifDigit, alt: q('Phép nhân 21 427 nhân 3 bằng 64 281 ở trên và 22 427 nhân 3 bằng dấu hỏi ở dưới, khoanh chữ số hàng nghìn đổi từ 1 sang 2.', '21 427 times 3 equals 64 281 above 22 427 times 3 equals ?, with the thousands digit circled from 1 to 2.') },
+            options: [
+              opt(['Tăng 3 000', '3 000 more'], 'Đúng rồi. Thừa số tăng thêm 1 000, nhân với 3 nên tích tăng thêm 1 000 × 3 = 3 000.', 'Right. The factor increases by 1 000, multiplied by 3, so the product increases by 3 000.', true),
+              opt(['Tăng 1 000', '1 000 more'], 'Chưa đúng. Thừa số tăng 1 000 nhưng được lấy 3 lần, nên tích tăng 1 000 × 3 = 3 000.', 'Not yet. The factor grows by 1 000, taken 3 times, so the product grows by 3 000.'),
+              opt(['Tăng 3', '3 more'], 'Chưa đúng. Chữ số 1 đổi thành 2 ở hàng nghìn, tức tăng 1 000 chứ không phải tăng 1.', 'Not yet. The digit 1 changed to 2 in the thousands place, which adds 1 000, not 1.')
+            ],
+            explain: q('Đổi 1 nghìn thành 2 nghìn là tăng 1 000. Lấy 3 lần thì tích tăng 1 000 × 3 = 3 000 (thành 67 281).', 'Changing 1 thousand to 2 thousand adds 1 000. Taken 3 times, the product grows by 3 000 (to 67 281).') } },
           { type: 'callout', kind: 'myth', text: q('**“Có nhớ 2 thì cộng 2 vào chữ số rồi mới nhân.”** Sai. Phải nhân trước: 3 × 2 = 6, rồi mới thêm 2 là 8.', '**“With a carried 2, add it to the digit, then multiply.”** No. Multiply first: 3 × 2 = 6, then add 2: 8.') },
           { type: 'chain', title: q('Chia: 36 248 : 4', 'Dividing: 36 248 ÷ 4'), items: [
             { svg: picDiv1, alt: q('Phép chia 36 248 : 4. Khoanh 36. 36 : 4 = 9, viết 9 vào thương.', '36 248 ÷ 4 written out. 36 is ringed. 36 ÷ 4 = 9, write 9 in the answer.'),

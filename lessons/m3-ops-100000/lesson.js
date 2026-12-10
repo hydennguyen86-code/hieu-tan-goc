@@ -106,9 +106,16 @@
     T(290, 56, 'Đã bán', 'Sold', { size: 22, weight: 800, fill: '#e2e8f0' }) + num(290, 130, '23 640', 34, '#86efac') +
     '<rect x="150" y="164" width="100" height="40" rx="4" fill="#334155"/>', 210);
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0; words and pictures our own) ---------- */
+  /* why, after the round-thousands chain: 50 000 − 18 735 estimated by rounding 18 735 to the nearest ten thousand */
+  var picEstimate = card(num(200, 42, '50 000 − 18 735', 26, INK) +
+    '<rect x="90" y="62" width="220" height="46" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>' + num(200, 94, '18 735 → 20 000', 22, INK) +
+    num(200, 148, '50 000 − 20 000 = 30 000', 24, GREEN) +
+    T(200, 186, 'Hiệu gần 30 000', 'Result near 30 000', { size: 22, weight: 800, fill: INK }), 226);
+
   KL.registerLesson({
     id: 'm3-ops-100000',
-    version: 4,
+    version: 5,
     minutes: 25,
     summary: q('40 000 − 12 350 = ? Minh ra 32 350. Cùng đặt tính cộng, trừ số có năm chữ số và chọn đúng phép tính.', '40 000 − 12 350 = ? Minh gets 32 350. Let\'s add and subtract five-digit numbers in columns and pick the right operation.'),
 
@@ -222,6 +229,9 @@
             { svg: picMentalSub, alt: q('9 thẻ 10 000, gạch đi 3 thẻ, còn 6 thẻ. 90 000 − 30 000 = 60 000.', '9 cards of 10 000, 3 crossed out, 6 left. 90 000 − 30 000 = 60 000.'),
               text: q('9 chục nghìn − 3 chục nghìn = 6 chục nghìn.', '9 ten thousands − 3 ten thousands = 6 ten thousands.') }
           ] },
+          { type: 'figure', id: 'm3-ops100k-fig-estimate', svg: picEstimate,
+            alt: q('Phép trừ 50 000 trừ 18 735 làm tròn 18 735 thành 20 000 để ước lượng 50 000 trừ 20 000 bằng 30 000, hiệu gần 30 000.', '50 000 minus 18 735 rounded to 50 000 minus 20 000 equals 30 000, estimating a result near 30 000.'),
+            caption: q('Ước lượng bằng số tròn chục nghìn để kiểm nhanh kết quả.', 'Estimate with round ten thousands to check if an answer makes sense.') },
           { type: 'check', question: { id: 'c-sign', type: 'mcq',
             prompt: q('Dấu nào điền vào chỗ chấm: 36 000 + 8 000 … 45 000?', 'Which sign goes in the gap: 36 000 + 8 000 … 45 000?'),
             options: [

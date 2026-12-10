@@ -13,10 +13,10 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | 3 | — | 7 | — |
 | Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 6 | 3 | — | 8 | — |
 | Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 5 | 7 | — | 11 | — |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 6 | — | t1×5 | 5 | — |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 4 | — | t1×4 | 3 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 7 | — | t1×5 | 6 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 5 | — | t1×4 | 4 | — |
 | Các số đến 10 000 | m3-numbers-10000 | `n4-round` làm tròn số đến hàng chục, hàng trăm | 4 | — | hk2×1, t1×3 | 3 | — |
-| Các số đến 10 000 | m3-ops-10000 | `o4-addsub` đặt tính cộng, trừ trong phạm vi 10 000 | 6 | — | hk2×1, t2×4 | 5 | — |
+| Các số đến 10 000 | m3-ops-10000 | `o4-addsub` đặt tính cộng, trừ trong phạm vi 10 000 | 8 | — | hk2×1, t2×4 | 7 | — |
 | Các số đến 10 000 | m3-ops-10000 | `o4-muldiv` nhân, chia số có bốn chữ số cho số có một chữ số | 8 | — | hk2×1, t2×4 | 7 | — |
 | Các số đến 10 000 | m3-roman | `ro-read` đọc, viết số La Mã | 10 | — | hk2×1, t1×2 | 9 | — |
 | Các số đến 10 000 | m3-roman | `ro-clock` số La Mã trên mặt đồng hồ | 5 | — | t1×2 | 4 | — |
@@ -38,7 +38,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Đo lường, thời gian và tiền | m3-clock | `ck-cal` ngày, tháng, năm trên tờ lịch | 3 | 4 | hk2×1, t4×4 | 6 | — |
 | Đo lường, thời gian và tiền | m3-money | `mo-count` đếm và so sánh tiền | 9 | — | t1×1, t4×2 | 8 | — |
 | Đo lường, thời gian và tiền | m3-money | `mo-change` tính tiền trả lại | 6 | — | hk2×1, t4×1 | 5 | — |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 5 | — | hk2×1, t4×2 | 4 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 6 | — | hk2×1, t4×2 | 5 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-div` chia số có năm chữ số cho số có một chữ số | 9 | — | hk2×1, t4×4, t5×1 | 8 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | 4 | hk2×1 | 6 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-order` thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau | 9 | — | t5×1 | 8 | 4 |
@@ -46,7 +46,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Hình học | m3-perimeter-area | `pa-peri` chu vi hình chữ nhật, hình vuông | 5 | — | hk2×1, t2×5, t5×1 | 4 | — |
 | Hình học | m3-perimeter-area | `pa-area` diện tích hình chữ nhật | 6 | — | hk2×2, t2×5, t5×1 | 5 | — |
 | Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 4 | 7 | — | 10 | — |
-| Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 10 | 3 | — | 12 | — |
+| Hình học | m3-symmetry | `sy-axis` đường đối xứng của một hình | 12 | 3 | — | 14 | — |
 | Hình học | m3-symmetry | `sy-solid` khối lập phương, khối hộp, khối trụ, khối cầu | 4 | 3 | — | 6 | — |
 | Hình học | m3-shapes-make | `sm-tools` dùng thước, ê ke và compa để đo, vẽ hình | 4 | — | t5×1 | 3 | — |
 | Hình học | m3-shapes-make | `sm-circle` tâm, bán kính và đường kính của đường tròn | 5 | — | t5×1 | 4 | — |
@@ -57,7 +57,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 10 | — | hk2×1, t5×3 | 9 | — |
 | Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 7 | 4 | — | 10 | — |
 
-48 kỹ năng, 310 câu bài đã gắn kỹ năng.
+48 kỹ năng, 317 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -65,11 +65,11 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3
 
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
-| T3-SO-1 | Số và phép tính | Số và cấu tạo thập phân của một số | 4 | `n4-read`, `n5-read`, `ro-read`, `ro-clock` | 31 | — |
-| T3-SO-2 | Số và phép tính | So sánh các số | 3 | `n4-compare`, `n5-compare` | 9 | — |
+| T3-SO-1 | Số và phép tính | Số và cấu tạo thập phân của một số | 4 | `n4-read`, `n5-read`, `ro-read`, `ro-clock` | 32 | — |
+| T3-SO-2 | Số và phép tính | So sánh các số | 3 | `n4-compare`, `n5-compare` | 10 | — |
 | T3-SO-3 | Số và phép tính | Làm tròn số | 1 | `n4-round`, `n5-round` | 10 | — |
-| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub` | 20 | — |
-| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 40 | — |
+| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub` | 22 | — |
+| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 41 | — |
 | T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | `mm-add-sub`, `mm-mul-div`, `mm-zeros` | 14 | — |
 | T3-PT-4 | Số và phép tính | Biểu thức số | 4 | `ex-order`, `ex-left` | 18 | 8 |
 | T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story` | 9 | — |

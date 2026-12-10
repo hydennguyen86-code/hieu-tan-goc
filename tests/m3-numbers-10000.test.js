@@ -645,7 +645,7 @@ test('a-school: 1 847 to hundreds is 1 800; common errors are the other rounding
 
 test('every question: ids unique, exactly one correct answer, distractors never equal the right number', () => {
   const all = [...steps.practice.questions, ...steps.apply.questions, ...blocks.filter((b) => b.type === 'check').map((b) => b.question)];
-  assert.equal(all.length, 8 + 4 + 3);   // apply: 3 + the own-words question a-own
+  assert.equal(all.length, 8 + 6 + 3);   // apply: 3 + 2 added 10/12/2026 + the own-words question a-own
   assert.equal(new Set(all.map((q) => q.id)).size, all.length, 'ids unique');
   all.forEach((q) => {
     bi(q.prompt, q.id + ' prompt'); bi(q.explain, q.id + ' explain');
@@ -745,4 +745,25 @@ test('the widget registers and the presets are inside the range', () => {
   same([...m.ROUND_PRESETS], [4350, 4349, 2961, 1847, 75]);
   same(m.PLACES.map((p) => p.vi), ['nghìn', 'trăm', 'chục', 'đơn vị']);
   same(m.PLACES.map((p) => p.en), ['thousands', 'hundreds', 'tens', 'ones']);
+});
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 4 Unit 4, idea only; see docs/spec-lop3/m3-numbers-10000.md). */
+test('nguồn mở đợt 3: place table shows 6 in tens and hundreds; +300 steps and tree cards do not show the answer', () => {
+  assert.equal(lesson.version, 5);
+  assert.ok(blocks.length <= 14);
+  const fig = blocks.find((b) => b.id === 'm3-n10k-fig-place-table');
+  assert.ok(fig);
+  assert.equal(blocks[blocks.indexOf(fig) - 1].title.vi, 'Xây số 5 327');
+  assert.match(fig.svg, /data-row="0" data-col="2"[^>]*fill="#dbeafe"/);
+  assert.match(fig.svg, /data-row="1" data-col="1"[^>]*fill="#ffedd5"/);
+  const a = steps.apply.questions.map((q) => q.id);
+  assert.equal(a[a.indexOf('m3-n10k-apply-steps-more') - 1], 'a-steps');
+  assert.equal(a[a.indexOf('m3-n10k-apply-trees-compare') - 1], 'a-school');
+  assert.ok(steps.apply.questions.filter((q) => q.type !== 'open').length <= 5);
+  const st = applyOf('m3-n10k-apply-steps-more');
+  assert.equal(correctOf(st)[0].text.vi, m.format(4095 + 300) + ' bước');
+  assert.ok(!/4 395/.test(st.figure.svg));
+  const tr = applyOf('m3-n10k-apply-trees-compare');
+  assert.equal(correctOf(tr)[0].text.vi, 'Trường trồng ' + m.format(Math.max(3480, 3408, 3840)) + ' cây');
+  assert.ok(!/#dbeafe|#ffedd5/.test(tr.figure.svg), 'all three cards look the same');
 });

@@ -75,10 +75,10 @@
     S('dc-conclude', 'm3-data-compare', 'so sánh và rút ra nhận xét đúng từ bảng số liệu', 'comparing and drawing valid conclusions from a table', 'c-books-total c-books-kind p-connect p-notebooks p-flowers p-trees-more p-school-way p-icecream p-oranges a-canteen a-reading a-sport p-table-sort a-compare-order a-own'),
     S('ch-kind', 'm3-chance', 'chắc chắn, có thể hay không thể', 'certain, possible or impossible', 'c-kind c-spin p-kind p-few p-spin p-cards p-sort a-prize a-yellow a-bag-sort'),
     S('ch-make', 'm3-chance', 'đổi đồ vật để được khả năng cần có', 'changing the box to get the chance you want', 'c-make m3-ch-whatif-one-blue p-make p-whatif p-remove a-fair a-self a-own'),
-    S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money'),
-    S('n4-compare', 'm3-numbers-10000', 'so sánh, sắp xếp số có bốn chữ số', 'comparing and ordering four-digit numbers', 'c-compare p-compare p-order a-steps'),
+    S('n4-read', 'm3-numbers-10000', 'đọc, viết và phân tích số có bốn chữ số', 'reading, writing and splitting four-digit numbers', 'c-trade p-read p-write p-expand p-whatif a-money m3-n10k-apply-steps-more'),
+    S('n4-compare', 'm3-numbers-10000', 'so sánh, sắp xếp số có bốn chữ số', 'comparing and ordering four-digit numbers', 'c-compare p-compare p-order a-steps m3-n10k-apply-trees-compare'),
     S('n4-round', 'm3-numbers-10000', 'làm tròn số đến hàng chục, hàng trăm', 'rounding to the nearest ten or hundred', 'c-round p-round-sort p-round-tens a-school a-own'),
-    S('o4-addsub', 'm3-ops-10000', 'đặt tính cộng, trừ trong phạm vi 10 000', 'written adding and subtracting within 10 000', 'c-align p-reverse p-carry p-connect a-money a-check a-own'),
+    S('o4-addsub', 'm3-ops-10000', 'đặt tính cộng, trừ trong phạm vi 10 000', 'written adding and subtracting within 10 000', 'c-align m3-ops10k-check-whatif-add p-reverse p-carry p-connect a-money m3-ops10k-apply-estimate-shop a-check a-own'),
     S('o4-muldiv', 'm3-ops-10000', 'nhân, chia số có bốn chữ số cho số có một chữ số', 'multiplying and dividing a four-digit number by a one-digit number', 'c-zero p-sort p-whatif p-order p-zero p-mental a-boxes a-factory'),
     S('n5-read', 'm3-numbers-100000', 'đọc, viết số có năm chữ số và giá trị của từng chữ số', 'reading and writing five-digit numbers and the value of each digit', 'c-trade c-cards c-value p-read p-write p-value p-expand a-connect a-line'),
     S('n5-compare', 'm3-numbers-100000', 'so sánh, sắp xếp số có năm chữ số', 'comparing and ordering five-digit numbers', 'c-compare p-compare p-order a-stadium a-own'),
@@ -86,7 +86,7 @@
     S('o5-add', 'm3-ops-100000', 'phép cộng có nhớ trong phạm vi 100 000', 'adding with carrying within 100 000', 'c-carry c-align p-add p-add-error p-whatif a-connect'),
     S('o5-sub', 'm3-ops-100000', 'phép trừ có nhớ, trừ từ số tròn nghìn', 'subtracting with borrowing, also from round thousands', 'c-zero p-sub-zero p-sub-error p-mental a-tickets a-check a-own'),
     S('o5-story', 'm3-ops-100000', 'chọn phép cộng hay phép trừ cho bài toán có lời văn', 'choosing adding or subtracting in a word problem', 'c-sign c-story p-choose p-choose-sort a-two-step a-missing'),
-    S('m5-mul', 'm3-muldiv-100000', 'nhân số có năm chữ số với số có một chữ số', 'multiplying a five-digit number by a one-digit number', 'c-mul p-mul p-mul-error p-whatif a-connect'),
+    S('m5-mul', 'm3-muldiv-100000', 'nhân số có năm chữ số với số có một chữ số', 'multiplying a five-digit number by a one-digit number', 'c-mul m3-md100k-check-whatif-digit p-mul p-mul-error p-whatif a-connect'),
     S('m5-div', 'm3-muldiv-100000', 'chia số có năm chữ số cho số có một chữ số', 'dividing a five-digit number by a one-digit number', 'c-zero c-mental p-div-zero p-div-error p-rem p-mental a-eggs a-check a-check-order a-own'),
     S('m5-story', 'm3-muldiv-100000', 'bài toán nhân, chia có hai bước', 'two-step word problems with multiplying and dividing', 'c-story p-choose-sort a-two-step'),
     S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed m3-exp-check-two-kids p-first p-mixed p-error a-shop a-connect m3-exp-apply-bar-snacks p-expr-sort'),
@@ -103,7 +103,7 @@
     S('ro-clock', 'm3-roman', 'số La Mã trên mặt đồng hồ', 'Roman numerals on a clock face', 'p-connect p-clock-eleven p-clock-half a-clock a-clock-later a-own'),
     S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m m3-km-check-err-100m c-mm c-order p-km-m p-error p-yes a-way m3-km-apply-park-loop p-len-order'),
     S('km-unit', 'm3-km', 'chọn đơn vị đo độ dài cho hợp lý', 'choosing a sensible unit of length', 'p-unit p-whatif p-mm p-connect a-sign a-est a-sort a-own'),
-    S('sy-axis', 'm3-symmetry', 'đường đối xứng của một hình', 'lines of symmetry of a shape', 'c-most p-diag p-error p-size p-many p-total p-grid a-letter a-cut a-sym-sort'),
+    S('sy-axis', 'm3-symmetry', 'đường đối xứng của một hình', 'lines of symmetry of a shape', 'c-most m3-sym-check-whatif-dot p-diag p-error p-size p-many p-total p-grid a-letter m3-sym-apply-butterfly a-cut a-sym-sort'),
     S('sy-solid', 'm3-symmetry', 'khối lập phương, khối hộp, khối trụ, khối cầu', 'cubes, cuboids, cylinders and spheres', 'c-solid p-solid p-corners a-stack a-own')
   ];
 

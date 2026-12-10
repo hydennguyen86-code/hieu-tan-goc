@@ -287,9 +287,51 @@
   }
   function search(term) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term); }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 7, CC BY 4.0; words and pictures our own) ---------- */
+  function heart(cx, cy, k) {   // a heart symmetric about x = cx, top dip at cy - 30k, tip at cy + 50k
+    function P(dx, dy) { return (cx + dx * k).toFixed(1) + ',' + (cy + dy * k).toFixed(1); }
+    return 'M' + P(0, -30) + ' C' + P(-20, -62) + ' ' + P(-74, -48) + ' ' + P(-64, -6) + ' C' + P(-56, 22) + ' ' + P(-20, 34) + ' ' + P(0, 50) +
+      ' C' + P(20, 34) + ' ' + P(56, 22) + ' ' + P(64, -6) + ' C' + P(74, -48) + ' ' + P(20, -62) + ' ' + P(0, -30) + ' Z';
+  }
+  function halfHeart(cx, cy, k) {   // the right half only, closed along x = cx
+    function P(dx, dy) { return (cx + dx * k).toFixed(1) + ',' + (cy + dy * k).toFixed(1); }
+    return 'M' + P(0, -30) + ' C' + P(20, -62) + ' ' + P(74, -48) + ' ' + P(64, -6) + ' C' + P(56, 22) + ' ' + P(20, 34) + ' ' + P(0, 50) + ' Z';
+  }
+  /* why, after the opening text: a paper heart folded on its dashed line, the halves land shut */
+  var picPaperFold = pic(
+    '<path d="' + heart(98, 96, 1.1) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="3"/>' +
+    '<line x1="98" y1="40" x2="98" y2="164" stroke="' + GREEN + '" stroke-width="3" stroke-dasharray="8 6"/>' +
+    '<path d="M64,40 Q98,14 132,40" fill="none" stroke="' + ORANGE + '" stroke-width="3"/><path d="M122,32 L132,40 L120,44" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' +
+    AR(184, 104, 216, 104, MUTED, 4) +
+    '<path d="' + halfHeart(262, 96, 1.1) + '" fill="#c7d2fe" stroke="' + DPURPLE + '" stroke-width="3"/>' +
+    '<line x1="262" y1="54" x2="262" y2="160" stroke="' + GREEN + '" stroke-width="3"/>' +
+    T(300, 190, 'Gấp khít', 'Folds shut', { size: 22, weight: 800, fill: GREEN }), 220);
+  /* why check after "Find the missing half": a dot 2 cells left of the line, its twin moved from 2 to 3 cells right */
+  var picDotMoved = (function () {
+    var s = '', r, c, X = function (col) { return 98 + col * 34 + 17; }, Y = function (row) { return 42 + row * 34 + 17; };
+    for (r = 0; r < 4; r++) for (c = 0; c < 6; c++) s += '<rect x="' + (98 + c * 34) + '" y="' + (42 + r * 34) + '" width="34" height="34" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>';
+    s += '<line x1="200" y1="30" x2="200" y2="190" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="8 6"/>';
+    s += '<circle class="dot" data-from-line="-2" cx="' + X(1) + '" cy="' + Y(1) + '" r="11" fill="' + PURPLE + '"/>';
+    s += '<circle cx="' + X(4) + '" cy="' + Y(1) + '" r="11" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>';
+    s += '<circle class="dot" data-from-line="3" cx="' + X(5) + '" cy="' + Y(1) + '" r="11" fill="' + PURPLE + '"/>';
+    s += AR(X(4) + 6, Y(1) + 26, X(5) - 4, Y(1) + 26, ORANGE, 3);
+    return pic(s + T(200, 212, 'dời 1 ô', 'move 1', { size: 22, weight: 800, fill: ORANGE }), 240);
+  })();
+  /* apply: a butterfly, big front wings and small back wings; two same-colour dashed lines, no answer shown */
+  var picButterfly = pic(
+    '<ellipse cx="150" cy="80" rx="58" ry="44" fill="#fdba74" stroke="#9a3412" stroke-width="3" transform="rotate(-20 150 80)"/>' +
+    '<ellipse cx="250" cy="80" rx="58" ry="44" fill="#fdba74" stroke="#9a3412" stroke-width="3" transform="rotate(20 250 80)"/>' +
+    '<ellipse cx="166" cy="146" rx="34" ry="28" fill="#fde68a" stroke="#9a3412" stroke-width="3" transform="rotate(25 166 146)"/>' +
+    '<ellipse cx="234" cy="146" rx="34" ry="28" fill="#fde68a" stroke="#9a3412" stroke-width="3" transform="rotate(-25 234 146)"/>' +
+    '<circle cx="140" cy="78" r="12" fill="#1e293b"/><circle cx="260" cy="78" r="12" fill="#1e293b"/>' +
+    '<ellipse cx="200" cy="112" rx="9" ry="62" fill="#44403c"/>' +
+    '<path d="M196,52 Q184,24 170,20 M204,52 Q216,24 230,20" fill="none" stroke="#44403c" stroke-width="3"/>' +
+    '<line x1="200" y1="10" x2="200" y2="206" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 6"/>' +
+    '<line x1="70" y1="118" x2="330" y2="118" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 6"/>', 216);
+
   KL.registerLesson({
     id: 'm3-symmetry',
-    version: 4,
+    version: 5,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('Gấp giấy mà hai nửa đè khít thì đường kẻ đó là đường đối xứng. Hình vuông có 4 đường, hình bình hành không có đường nào.', 'If folded paper lands shut, that crease is a line of symmetry. A square has 4, a plain parallelogram has none.'),
@@ -339,6 +381,9 @@
       why: {
         blocks: [
           { type: 'text', text: q('Gấp giấy theo một đường mà hai nửa **đè khít** nhau, thì đường đó là **đường đối xứng**.', 'Fold along a line and the two halves land on each other: that line is a **line of symmetry**.') },
+          { type: 'figure', id: 'm3-sym-fig-paper-fold', svg: picPaperFold,
+            alt: q('Hình trái tim có đường nét đứt dọc ở giữa, mũi tên chỉ sang phải là hình đã gấp đôi với hai nửa đè khít lên nhau.', 'A paper heart with a vertical dashed fold line, followed by an arrow to the folded half matching cleanly with no overhang.'),
+            caption: q('Gấp đôi tờ giấy theo nếp gấp, hai nửa đè khít nhau.', 'Fold the paper along the crease and both halves match exactly.') },
           { type: 'chain', title: q('Đếm đường gấp khít', 'Count the folds that shut'), items: [
             { svg: picSquare, alt: q('Hình vuông có 4 đường kẻ xanh đi qua tâm.', 'A square with 4 green lines crossing at the middle.'), text: q('Hình vuông gấp khít được 4 đường.', 'A square folds shut along 4 lines.') },
             { svg: picRect, alt: q('Hình chữ nhật có 2 đường xanh; hai đường chéo đỏ gạch bỏ.', 'A rectangle with 2 green lines; the two red diagonals do not work.'), text: q('Hình chữ nhật chỉ có 2 đường.', 'A rectangle has only 2 lines.') },
@@ -364,6 +409,14 @@
             { svg: picMirrorHalf, alt: q('Lưới 6 cột 4 hàng, nửa trái có 4 ô tô tím, nửa phải 4 ô viền vàng nét đứt.', 'A 6 by 4 grid, four purple cells on the left, four dashed yellow cells on the right.'), text: q('Đếm ô, rồi tô đúng số ô bên kia.', 'Count the cells, then fill the same number across.') },
             { svg: picMirrorFull, alt: q('Cùng lưới ấy nhưng cả hai nửa đều đã tô, cân nhau qua đường kẻ.', 'The same grid with both halves filled, balanced across the line.'), text: q('Cách đều đường kẻ thì hai nửa khít.', 'Same distance from the line, so halves match.') }
           ] },
+          { type: 'check', question: question('m3-sym-check-whatif-dot', 'mcq', 'what-if', q('Hình đang đối xứng. Nếu dời một chấm bên phải xa đường kẻ thêm 1 ô, hình còn đối xứng không?', 'The shape is symmetrical. If one dot on the right moves 1 cell farther from the line, is it still symmetrical?'), {
+            figure: { svg: picDotMoved, alt: q('Lưới ô vuông có đường nét đứt dọc ở giữa, chấm bên trái cách đường kẻ 2 ô, chấm bên phải bị dời sang ô cách đường kẻ 3 ô.', 'A square grid with a vertical dashed line, a dot 2 cells left of the line, and a dot on the right moved to 3 cells away.') },
+            options: [
+              choice(q('Không, vì hai chấm không cách đều đường kẻ', 'No, the dots are not the same distance'), q('Đúng rồi. Khi gấp lại, hai chấm không đè khít lên nhau vì một chấm xa hơn 1 ô.', 'Right. When folded, the two dots miss each other because one is 1 cell farther.'), true),
+              choice(q('Còn, vì hai bên vẫn có cùng số chấm', 'Yes, both sides still have the same dots'), q('Chưa đúng. Cùng số chấm chưa đủ; mỗi chấm phải cách đường kẻ đúng bằng nhau.', 'Not yet. The same number of dots is not enough; each pair must sit equally far.')),
+              choice(q('Còn, vì đường kẻ ở giữa không đổi', 'Yes, the middle line did not move'), q('Chưa đúng. Đường kẻ không đổi nhưng một chấm đã lệch chỗ, nên gấp lại sẽ không khít.', 'Not yet. The line stayed, but one dot moved out of place, so the fold misses.'))
+            ],
+            explain: q('Dời một chấm ở một nửa làm mất đối xứng. Muốn đối xứng lại, phải dời chấm bên kia giống vậy.', 'Moving a dot on one side breaks symmetry. To restore it, move its twin the same way.') }) },
           { type: 'callout', kind: 'tip', text: q('Đếm ô: ô đã tô cách đường kẻ bao nhiêu ô thì bên kia tô cách đúng bấy nhiêu ô.', 'Count cells: a filled cell so many cells from the line means the same number on the far side.') },
           { type: 'chain', title: q('Bốn khối quanh nhà', 'Four shapes at home'), items: [
             { svg: picCube, alt: q('Khối lập phương vẽ nghiêng, bên cạnh ghi 6 mặt vuông.', 'A cube drawn tilted, with the note 6 square faces.'), text: q('Xúc xắc: 6 mặt đều hình vuông.', 'A dice has 6 square faces.') },
@@ -496,6 +549,15 @@
               choice(q('Chữ M', 'The letter M'), q('Chữ M cũng có một đường dọc.', 'M also has one vertical line.'))
             ],
             explain: q('Nhìn giống nhau hai nửa chưa đủ, phải gấp mới biết.', 'Looking alike is not enough; fold it to be sure.') }),
+
+          question('m3-sym-apply-butterfly', 'mcq', 'real-world', q('Nhìn con bướm đang xòe cánh. Đường nào là đường đối xứng của con bướm?', 'Look at a butterfly with open wings. Which line is its line of symmetry?'), {
+            figure: { svg: picButterfly, alt: q('Con bướm đang xòe cánh với một đường nét đứt chạy dọc thân và một đường nét đứt chạy ngang cánh.', 'A butterfly with open wings showing a dashed vertical line down its body and a dashed horizontal line across its wings.') },
+            options: [
+              choice(q('Đường dọc chạy dọc thân bướm', 'The line down its body'), q('Đúng rồi. Gấp theo đường dọc thân bướm thì hai cánh trái và phải đè khít lên nhau.', 'Right. Folding down the body makes the left and right wings land right on each other.'), true),
+              choice(q('Đường ngang cắt giữa hai cánh', 'The line across both wings'), q('Chưa đúng. Cánh trên to hơn cánh dưới, nên gấp ngang hai phần sẽ không đè khít.', 'Not yet. The top wings are larger than the bottom ones, so a horizontal fold misses.')),
+              choice(q('Con bướm không có đường đối xứng', 'A butterfly has no line of symmetry'), q('Chưa đúng. Hai bên cánh trái và phải giống nhau như ảnh gương qua thân bướm.', 'Not yet. The left and right wings mirror each other across the butterfly\'s body.'))
+            ],
+            explain: q('Đường chạy dọc thân bướm chia con bướm thành hai nửa trái phải đè khít khi gấp.', 'The line down the body splits the butterfly into left and right halves that fold shut.') }),
 
           question('a-stack', 'mcq', 'real-world', q('Mẹ xếp hộp lên chồng. Khối nào dễ lăn khỏi chồng nhất?', 'Mum stacks boxes. Which block is most likely to roll off?'), {
             options: [

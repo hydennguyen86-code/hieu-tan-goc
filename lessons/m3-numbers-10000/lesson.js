@@ -212,9 +212,32 @@
       '<rect class="note" data-value="10000" x="110" y="152" width="180" height="56" rx="7" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + num(200, 192, '10 000', 32, GREEN);
   })(), 220);
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 4, CC BY 4.0; words and pictures our own) ---------- */
+  /* why, after "Building 5 327": the same digit 6 in the tens (4 062) and in the hundreds (4 602) */
+  var picPlaceTable = card((function () {
+    var heads = [['Nghìn', 'Thousands'], ['Trăm', 'Hundreds'], ['Chục', 'Tens'], ['Đơn vị', 'Ones']], rows = [[4, 0, 6, 2], [4, 6, 0, 2]], s = '';
+    heads.forEach(function (h, c) { var x = 16 + c * 92; s += rect(x, 12, 92, 50, '#eff6ff', '#2563eb', 2, 0) + '<g class="bi-svg"><text class="vi" x="' + (x + 46) + '" text-anchor="middle" fill="' + INK + '" font-weight="800" y="34" font-size="22">' + h[0] + '</text><text class="en" x="' + (x + 46) + '" text-anchor="middle" fill="' + INK + '" font-weight="800" y="54" font-size="16">' + h[1] + '</text></g>'; });
+    rows.forEach(function (r, k) {
+      r.forEach(function (d, c) {
+        var x = 16 + c * 92, y = 62 + k * 48, hi = d === 6;
+        s += '<rect class="cell" data-row="' + k + '" data-col="' + c + '" x="' + x + '" y="' + y + '" width="92" height="48" fill="' + (hi ? (k ? '#ffedd5' : '#dbeafe') : '#fff') + '" stroke="#2563eb" stroke-width="2"/>' + num(x + 46, y + 34, String(d), 26, INK);
+      });
+    });
+    return s + num(200, 202, '60 < 600', 26, GREEN);
+  })(), 220);
+  /* apply, after a-steps: 4 095 and + 300, the result hidden as ? ? ? ? */
+  var picStepsMore = card((function () {
+    var s = '';
+    [4, 0, 9, 5].forEach(function (d, i) { var x = 24 + i * 60; s += rect(x, 30, 52, 52, '#fff', BLUE, 3, 8) + num(x + 26, 66, String(d), 26, INK) + rect(x, 130, 52, 52, '#fff7ed', ORANGE, 3, 8) + num(x + 26, 166, '?', 26, ORANGE); });
+    return s + arrow(284, 70, 284, 150, ORANGE, 4) + num(300, 118, '+ 300', 26, ORANGE, 'start');
+  })(), 210);
+  /* apply, after a-school: three plain cards, none highlighted */
+  var picTrees = card(T(200, 36, 'Số cây trồng', 'Trees planted', { size: 22, weight: 800, fill: INK }) +
+    ['3 480', '3 408', '3 840'].map(function (v, i) { var x = 16 + i * 126; return rect(x, 82, 116, 76, '#ffffff', '#2563eb', 3, 12) + num(x + 58, 130, v, 26, INK); }).join(''), 190);
+
   KL.registerLesson({
     id: 'm3-numbers-10000',
-    version: 4,
+    version: 5,
     minutes: 20,
     summary: q('Cô đọc “hai nghìn không trăm linh năm”, con viết thế nào? Cùng xây số bằng khối đếm đến 10 000.', 'The teacher says “two thousand five”. How do you write it? Build numbers up to 10 000 with blocks.'),
 
@@ -301,6 +324,9 @@
             { svg: picExpand, alt: q('5 327 = 5 000 + 300 + 20 + 7, mỗi số một màu theo hàng.', '5 327 = 5 000 + 300 + 20 + 7, each part in its place colour.'),
               text: q('Viết thành tổng: 5 000 + 300 + 20 + 7.', 'As a sum: 5 000 + 300 + 20 + 7.') }
           ] },
+          { type: 'figure', id: 'm3-n10k-fig-place-table', svg: picPlaceTable,
+            alt: q('Bảng bốn hàng nghìn, trăm, chục, đơn vị so sánh hai số 4 062 và 4 602, nổi bật chữ số 6 ở hàng chục bằng 60 và hàng trăm bằng 600.', 'Place-value table comparing 4 062 and 4 602, highlighting 6 in the tens as 60 and 6 in the hundreds as 600.'),
+            caption: q('Cùng chữ số 6, đứng ở hàng trăm lớn hơn hàng chục.', 'The same digit 6 is worth more in the hundreds than in the tens.') },
           { type: 'chain', title: q('Hàng trống thì ghi 0', 'An empty place is written 0'), items: [
             { svg: picBlocks2005, alt: q('2 khối nghìn, không có tấm trăm, không có thanh chục, 5 khối đơn vị.', '2 thousand cubes, no hundred flats, no ten rods, 5 one-cubes.'),
               text: q('Không có tấm trăm, không có thanh chục.', 'No hundred flats and no ten rods.') },
@@ -479,6 +505,15 @@
               { text: q('Bằng nhau, cùng chữ số', 'The same, same digits'), feedback: q('Cùng các chữ số 4, 0, 5, 9 nhưng xếp khác hàng, nên hai số khác nhau.', 'Same digits 4, 0, 5, 9, but in different places, so the numbers differ.') }
             ],
             explain: q('So từ hàng nghìn sang phải. Hàng khác nhau đầu tiên quyết định.', 'Compare from the thousands to the right. The first different place decides.') },
+          { id: 'm3-n10k-apply-steps-more', type: 'mcq', kind: 'real-world',
+            prompt: q('Hôm qua con đi 4 095 bước. Hôm nay đi nhiều hơn hôm qua 300 bước. Hôm nay đi bao nhiêu bước?', 'Yesterday you walked 4 095 steps. Today you walked 300 more steps. How many steps today?'),
+            figure: { svg: picStepsMore, alt: q('Hàng trên ghi bốn ô chữ số 4 0 9 5, bên cạnh có mũi tên cộng 300 trỏ xuống hàng dưới gồm bốn ô dấu hỏi.', 'Top row shows digits 4 0 9 5 with a + 300 arrow pointing down to four question-mark boxes below.') },
+            options: [
+              { text: q('4 395 bước', '4 395 steps'), correct: true, feedback: q('Đúng rồi. Thêm 300 là tăng 3 ở hàng trăm: 0 trăm thành 3 trăm, được 4 395 bước.', 'Right. Adding 300 increases the hundreds by 3: 0 hundreds becomes 3 hundreds, giving 4 395 steps.') },
+              { text: q('4 098 bước', '4 098 steps'), feedback: q('Chưa đúng. Con đã cộng 3 vào hàng đơn vị. 300 là 3 trăm, cần cộng vào hàng trăm.', 'Not yet. You added 3 to the ones. 300 is 3 hundreds, so add it to the hundreds place.') },
+              { text: q('7 095 bước', '7 095 steps'), feedback: q('Chưa đúng. Con đã cộng 3 vào hàng nghìn. 300 là 3 trăm, hàng nghìn vẫn giữ là 4.', 'Not yet. You added 3 to the thousands. 300 is 3 hundreds, so the thousands digit stays 4.') }
+            ],
+            explain: q('4 095 + 300 = 4 395. Cộng 300 chỉ làm hàng trăm tăng thêm 3, các hàng khác giữ nguyên.', '4 095 + 300 = 4 395. Adding 300 raises only the hundreds digit by 3 while other digits stay.') },
 
           { id: 'a-school', type: 'numeric', kind: 'real-world',
             prompt: q('Trường con có 1 847 học sinh. Làm tròn đến hàng trăm thì khoảng bao nhiêu học sinh?', 'Your school has 1 847 pupils. Rounded to the nearest hundred, about how many is that?'),
@@ -490,7 +525,16 @@
               { value: 2000, feedback: q('2 000 là làm tròn đến hàng nghìn. Hàng trăm thì 1 847 ở giữa 1 800 và 1 900.', '2 000 is rounding to thousands. For hundreds, 1 847 is between 1 800 and 1 900.') }
             ],
             wrongFeedback: q('1 847 nằm giữa 1 800 và 1 900. Con nhìn chữ số hàng chục.', '1 847 is between 1 800 and 1 900. Look at the tens digit.'),
-            explain: q('Hàng chục là 4, bé hơn 5 nên làm tròn xuống còn khoảng 1 800 học sinh.', 'The tens digit is 4, less than 5, so round down: about 1 800 pupils.') }
+            explain: q('Hàng chục là 4, bé hơn 5 nên làm tròn xuống còn khoảng 1 800 học sinh.', 'The tens digit is 4, less than 5, so round down: about 1 800 pupils.') },
+          { id: 'm3-n10k-apply-trees-compare', type: 'mcq', kind: 'real-world',
+            prompt: q('Ba trường trồng được 3 480 cây, 3 408 cây và 3 840 cây. Trường nào trồng nhiều nhất?', 'Three schools planted 3 480, 3 408 and 3 840 trees. Which school planted the most trees?'),
+            figure: { svg: picTrees, alt: q('Ba thẻ số ghi 3 480, 3 408 và 3 840 dưới tiêu đề số cây trồng.', 'Three cards showing 3 480, 3 408, and 3 840 under the title Trees planted.') },
+            options: [
+              { text: q('Trường trồng 3 840 cây', 'The school with 3 840 trees'), correct: true, feedback: q('Đúng rồi. Cả ba số đều có 3 nghìn, nhưng 3 840 có 8 trăm, lớn hơn 4 trăm.', 'Right. All three have 3 thousands, but 3 840 has 8 hundreds, more than 4 hundreds.') },
+              { text: q('Trường trồng 3 480 cây', 'The school with 3 480 trees'), feedback: q('Chưa đúng. 3 480 có 4 trăm, ít hơn 8 trăm của số 3 840.', 'Not yet. 3 480 has 4 hundreds, less than the 8 hundreds in 3 840.') },
+              { text: q('Trường trồng 3 408 cây', 'The school with 3 408 trees'), feedback: q('Chưa đúng. Con đừng nhìn chữ số cuối. So từ hàng nghìn: 3 408 có 4 trăm, 0 chục, là số bé nhất.', 'Not yet. Do not look at the last digit. Compare from the thousands: 3 408 has 4 hundreds and 0 tens, the smallest.') }
+            ],
+            explain: q('So từ hàng nghìn sang phải: 3 408 < 3 480 < 3 840.', 'Compare from the thousands left to right: 3 408 < 3 480 < 3 840.') }
         ],
         mission: q('Con tìm 3 số có bốn chữ số ở nhà (trên lịch, hoá đơn, vỏ hộp). Đọc to từng số cho bố mẹ nghe, rồi làm tròn đến hàng trăm.', 'Find 3 four-digit numbers at home (on a calendar, a bill, a box). Read each one aloud to your parents, then round it to the nearest hundred.')
       },

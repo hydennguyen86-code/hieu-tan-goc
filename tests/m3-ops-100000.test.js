@@ -796,3 +796,16 @@ test('a-missing finds the missing addend 17 600 = 30 000 − 12 400, drawn as th
   const chain = chainOf('Chọn phép tính');
   assert.ok(chain.some((it) => it.text.vi.includes('? + 12 400 = 30 000')), 'the reasoning chain shows the missing addend');
 });
+
+/* Idea added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 3, idea only; see docs/spec-lop3/m3-ops-100000.md). */
+test('nguồn mở đợt 3: estimate 50 000 − 18 735 with round ten thousands', () => {
+  assert.equal(lesson.version, 5);
+  const blocks = lesson.steps.why.blocks;
+  assert.ok(blocks.length <= 14);
+  const i = blocks.findIndex((b) => b.id === 'm3-ops100k-fig-estimate');
+  assert.ok(i > 0);
+  assert.equal(blocks[i - 1].title.vi, 'Tính nhẩm số tròn nghìn');
+  assert.equal(Math.round(18735 / 10000) * 10000, 20000);
+  assert.match(blocks[i].svg, /50 000 − 20 000 = 30 000/);
+  assert.ok(Math.abs(50000 - 18735 - 30000) < 5000);
+});
