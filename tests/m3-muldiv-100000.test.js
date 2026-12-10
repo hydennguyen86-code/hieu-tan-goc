@@ -766,3 +766,22 @@ test('muldiv-lab registers and offers valid examples with a quotient zero and a 
   assert.ok(division.some((calc) => String(calc.quotient).slice(1).includes('0')));
   assert.ok(division.some((calc) => calc.remainder > 0));
 });
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 4 Unit 6, idea only; see docs/spec-lop3/m3-muldiv-100000.md). */
+test('nguồn mở đợt 3: split by five places adds to 64 281; what-if digit rings the thousands and does not show the answer', () => {
+  assert.equal(lesson.version, 5);
+  assert.ok(steps.why.blocks.length <= 14);
+  const ids = steps.why.blocks.map((b) => b.id || (b.question && b.question.id) || b.type);
+  assert.equal(ids[ids.indexOf('m3-md100k-fig-split-places') - 1], 'chain');
+  assert.equal(ids[ids.indexOf('c-mul') + 1], 'm3-md100k-check-whatif-digit');
+  const fig = steps.why.blocks.find((b) => b.id === 'm3-md100k-fig-split-places');
+  const parts = [...fig.svg.matchAll(/class="part" data-value="(\d+)"/g)].map((x) => +x[1]);
+  assert.deepEqual(parts, [60000, 3000, 1200, 60, 21]);
+  assert.equal(parts.reduce((a, b) => a + b, 0), 21427 * 3);
+  const w = question('m3-md100k-check-whatif-digit');
+  assert.equal(w.kind, 'what-if');
+  assert.equal(correctOf(w).text.vi, 'Tăng ' + fmtVi(22427 * 3 - 21427 * 3));
+  assert.equal((w.figure.svg.match(/class="ring"/g) || []).length, 2);
+  assert.ok(!/67 281|3 000/.test(w.figure.svg), 'the picture does not show the answer');
+});
+function fmtVi(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }

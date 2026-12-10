@@ -86,7 +86,7 @@
     S('o5-add', 'm3-ops-100000', 'phép cộng có nhớ trong phạm vi 100 000', 'adding with carrying within 100 000', 'c-carry c-align p-add p-add-error p-whatif a-connect'),
     S('o5-sub', 'm3-ops-100000', 'phép trừ có nhớ, trừ từ số tròn nghìn', 'subtracting with borrowing, also from round thousands', 'c-zero p-sub-zero p-sub-error p-mental a-tickets a-check a-own'),
     S('o5-story', 'm3-ops-100000', 'chọn phép cộng hay phép trừ cho bài toán có lời văn', 'choosing adding or subtracting in a word problem', 'c-sign c-story p-choose p-choose-sort a-two-step a-missing'),
-    S('m5-mul', 'm3-muldiv-100000', 'nhân số có năm chữ số với số có một chữ số', 'multiplying a five-digit number by a one-digit number', 'c-mul p-mul p-mul-error p-whatif a-connect'),
+    S('m5-mul', 'm3-muldiv-100000', 'nhân số có năm chữ số với số có một chữ số', 'multiplying a five-digit number by a one-digit number', 'c-mul m3-md100k-check-whatif-digit p-mul p-mul-error p-whatif a-connect'),
     S('m5-div', 'm3-muldiv-100000', 'chia số có năm chữ số cho số có một chữ số', 'dividing a five-digit number by a one-digit number', 'c-zero c-mental p-div-zero p-div-error p-rem p-mental a-eggs a-check a-check-order a-own'),
     S('m5-story', 'm3-muldiv-100000', 'bài toán nhân, chia có hai bước', 'two-step word problems with multiplying and dividing', 'c-story p-choose-sort a-two-step'),
     S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed m3-exp-check-two-kids p-first p-mixed p-error a-shop a-connect m3-exp-apply-bar-snacks p-expr-sort'),
