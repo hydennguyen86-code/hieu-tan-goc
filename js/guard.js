@@ -109,6 +109,20 @@
       return n;
     },
 
+    /** Right after one or more misses (after reading the analysis): the open mistakes of this question turn "understood"
+     *  (yellow). They stop counting as red, and come back in the drill from the next day; a right first try then fixes them. */
+    markUnderstood: function (profile, lessonId, qid) {
+      stats(profile);
+      var n = 0, now = iso();
+      profile.mistakes.forEach(function (m) { if (m.lesson === lessonId && m.q === qid && !m.fixed && !m.fast && !m.understood) { m.understood = true; m.understoodAt = now; n++; } });
+      return n;
+    },
+    /** One call for every question view: right on the first try repairs, right after misses makes it "understood". */
+    noteResult: function (profile, lessonId, qid, r) {
+      if (!r || !r.done) return 0;
+      return r.first ? guard.markFixed(profile, lessonId, qid) : guard.markUnderstood(profile, lessonId, qid);
+    },
+
     /** Find a question (or card) by id anywhere in a lesson. Returns { q, step } or null. */
     findQuestion: function (lessonId, qid) {
       if (KL.gen && KL.gen.isId(qid)) { var g = KL.gen.question(lessonId, qid); return g ? { q: g, step: 'practice' } : null; }   // 'gen.<template>.<seed>' (js/gen.js)
@@ -138,24 +152,32 @@
       profile.mistakes.forEach(function (m) {
         if (!guard.findQuestion(m.lesson, m.q)) return; // content removed
         var k = m.lesson + ':' + m.q;
-        var g = map[k] || (map[k] = { lesson: m.lesson, q: m.q, step: m.step, count: 0, open: 0, fast: 0, last: m.t, opts: {}, weight: 0 });
+        var g = map[k] || (map[k] = { lesson: m.lesson, q: m.q, step: m.step, count: 0, open: 0, fast: 0, last: m.t, opts: {}, weight: 0, red: 0, understoodAt: null });
         if (m.fast) { g.fast++; return; }
         g.count++;
-        if (!m.fixed) g.open++;
+        if (!m.fixed) { g.open++; if (m.understood) { if (!g.understoodAt || m.understoodAt > g.understoodAt) g.understoodAt = m.understoodAt; } else g.red++; }
         if (m.opt != null) { var ok = m.variant ? m.variant + ':' + m.opt : String(m.opt); g.opts[ok] = (g.opts[ok] || 0) + 1; }
         if (m.t > g.last) g.last = m.t;
         var age = Math.max(0, (now - new Date(m.t)) / 864e5);
         g.weight += (m.fixed ? 0.25 : 1) * Math.pow(0.5, age / 14);
       });
+      var today = KL.util.dayKey(now);
+      Object.keys(map).forEach(function (k) {   // state: 'red' (not fixed), 'yellow' (understood, wait), 'due' (understood on an earlier day: ask again), 'fixed'
+        var g = map[k];
+        g.state = !g.open ? 'fixed' : g.red ? 'red' : KL.util.dayKey(new Date(g.understoodAt)) < today ? 'due' : 'yellow';
+      });
       return Object.keys(map).map(function (k) { return map[k]; }).filter(function (g) { return g.count > 0; })
         .sort(function (a, b) { return b.weight - a.weight || (a.last < b.last ? 1 : -1); });
     },
+    /** A group the child should work on now: red, or understood on an earlier day (the menu badge counts these). */
+    isTodo: function (g) { return g.state === 'red' || g.state === 'due'; },
     /** Same, rolled up per lesson: [{ lesson, count, open, items:[groups] }]. */
     byLesson: function (profile, now) {
       var out = {}, order = [];
       guard.groups(profile, now).forEach(function (g) {
-        if (!out[g.lesson]) { out[g.lesson] = { lesson: g.lesson, count: 0, open: 0, weight: 0, items: [] }; order.push(g.lesson); }
+        if (!out[g.lesson]) { out[g.lesson] = { lesson: g.lesson, count: 0, open: 0, weight: 0, items: [], todo: 0 }; order.push(g.lesson); }
         var L = out[g.lesson]; L.count += g.count; L.open += g.open; L.weight += g.weight; L.items.push(g);
+        if (guard.isTodo(g)) L.todo++;
       });
       return order.map(function (id) { return out[id]; }).sort(function (a, b) { return b.weight - a.weight; });
     },

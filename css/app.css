@@ -287,6 +287,7 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .35rem; text-al
 .mist-lesson { display: grid; gap: .6rem; } .mist-item { border: 2px solid var(--line); border-radius: 14px; padding: .7rem .8rem; background: #fff; display: grid; gap: .3rem; }
 .mist-item-open { border-left: 8px solid var(--no); } .mist-item-fixed { border-left: 8px solid var(--ok); opacity: .85; }
 .mist-q { font-weight: 700; } .mist-picked { font-size: .88rem; color: var(--muted); }
+.mist-yellow, .mist-due { border-left: 8px solid var(--accent); } .chip-no { background: var(--no-soft); color: var(--no); } .chip-mid { background: var(--warn-soft); color: var(--warn); }
 .radar-wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 1rem; align-items: center; }
 .radar-legend { display: grid; gap: .3rem; font-size: .9rem; } .radar-row { display: flex; justify-content: space-between; gap: .6rem; border-bottom: 1.5px dashed var(--line); padding: .15rem 0; }
 .radar-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; }
