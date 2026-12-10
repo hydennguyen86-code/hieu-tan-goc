@@ -106,7 +106,7 @@ test('new angle-sum questions: ids are new and practice / apply stay inside the 
   assert.equal(steps.practice.questions.length, 8);
   assert.equal(steps.apply.questions.length, 6);   // + drag games a-case-sort, a-proof-order and own-words a-own
   assert.equal(steps.practice.questions.filter((q) => q.kind === 'compute').length, 2);
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
 });
 
 test('p-equal-base: ∠B = ∠C = (180 − 40) : 2 = 70°, and the figure draws 40°, 70°, 70° with the labels at the right corners', () => {
@@ -153,4 +153,22 @@ test('p-sum-error: 50 + 60 + 80 = 190 ≠ 180; the three wedges are 50°, 60°, 
   for (let i = 1; i < 3; i++) assert.ok(Math.hypot(ws[i][2] - ws[i - 1][4], ws[i][3] - ws[i - 1][5]) < 0.05, 'wedges touch');
   assert.ok(ws[2][5] > ws[0][1], 'the last wedge ends below the line (past 180°)');
   assert.ok(textsOf(q.figure.svg).some((t) => t.t === '50° + 60° + 80° = 190°'));
+});
+
+/* Đợt nguồn mở 3 (IM 6–8 v3, chỉ lấy ý): hình lật ΔABC thành ΔDEF và câu kiểm m7-ct-chk-err-order. Độ dài cạnh tính lại từ toạ độ. */
+test('nguồn mở đợt 3: flip picture and vertex-order check, sides 5, 6, 7 cm at 20 px/cm', () => {
+  const pts = (svg, cls) => svg.match(new RegExp('class="' + cls + '" points="([^"]+)"'))[1].split(' ').map((p) => p.split(',').map(Number));
+  const fig = steps.why.blocks.find((b) => b.type === 'figure' && /tri-def/.test(b.svg));
+  assert.ok(fig);
+  const abc = pts(fig.svg, 'tri-abc'), def = pts(fig.svg, 'tri-def');
+  const cm = (p) => sides(p).map((d) => Math.round(d / 20 * 10) / 10);
+  assert.deepEqual(cm(abc), [5, 7, 6]);   // AB, BC, CA
+  assert.deepEqual(cm(def), [5, 7, 6]);   // DE, EF, FD
+  def.forEach((p, i) => { assert.ok(Math.abs(p[0] - (400 - abc[i][0])) < 0.11); assert.equal(p[1], abc[i][1]); });
+  const q = questions.find((x) => x.id === 'm7-ct-chk-err-order');
+  assert.equal(q.kind, 'find-error');
+  assert.match(q.options.find((o) => o.correct).text.vi, /ΔABC = ΔFED/);
+  const fed = pts(q.figure.svg, 'tri-fed');   // F, E, D
+  assert.deepEqual(cm(fed), [5, 7, 6]);       // FE, ED, DF
+  [fig.svg, q.figure.svg].forEach((svg) => [...svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18)));
 });
