@@ -129,6 +129,7 @@
       Object.keys(p.pending || {}).forEach(function (k) { if (k.indexOf('D:' + id + ':') === 0) delete p.pending[k]; });
       KL.store.save();
       ui.clear(doneBox).appendChild(h('section.card.center-col', { 'data-drill-done': '1' }, [h('span.big-badge', null, ui.icon('star', 44)), bi(t('drillDone', { n: fixedNow }), 'p', 'big-number-line'),
+        (function () { var left = G.groups(p).filter(function (g) { return g.lesson === id && g.open; }).length; return left ? h('p.muted', { 'data-drill-left': String(left) }, bi(t('drillLeft', { n: left }))) : null; })(),
         h('div.row.center', null, [h('a.btn.btn-primary', { href: '#/mistakes' }, bi(t('mistakes'))), h('a.btn.btn-ghost', { href: '#/home' }, bi(t('backHome')))])]));
     }
     L.items.forEach(function (g, i) {

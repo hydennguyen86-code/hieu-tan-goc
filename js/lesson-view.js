@@ -171,7 +171,9 @@
             if (!(saved && saved.done)) pending++;
             qel = ui.question(q, { saved: saved, videos: lesson.videos, ctx: ctxBase, track: { profile: p, lessonId: id, step: 'why' }, onResult: function (r) {
               var before = rec.checks[q.id] && rec.checks[q.id].done;
-              M.recordAnswer(p, id, 'checks', q.id, r); save();
+              M.recordAnswer(p, id, 'checks', q.id, r);
+              if (r.done && !before && r.first) KL.guard.markFixed(p, id, q.id);   // right on the first try now: an older mistake of this question is repaired
+              save();
               if (r.done && !before) {
                 pending--;
                 var fresh = refresh();   // "Right!" + feedback, then whatever the answer unlocks, as one reading
@@ -272,7 +274,9 @@
         if (!(saved && saved.done)) pending++;
         var qel = ui.question(q, { saved: saved, videos: lesson.videos, ctx: ctxBase, track: { profile: p, lessonId: id, step: stepName }, onResult: function (r) {
           var before = rec.answers[q.id] && rec.answers[q.id].done;
-          M.recordAnswer(p, id, 'answers', q.id, r); save();
+          M.recordAnswer(p, id, 'answers', q.id, r);
+          if (r.done && !before && r.first) KL.guard.markFixed(p, id, q.id);   // right on the first try now: an older mistake of this question is repaired
+          save();
           if (r.done && !before) { pending--; if (nextBtn) nextBtn.hidden = false; }
         } });
         // grades 1–2: one question per screen, "Next question" moves on (and reads the new one: the child just tapped)

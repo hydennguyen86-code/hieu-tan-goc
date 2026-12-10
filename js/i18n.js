@@ -208,6 +208,7 @@
     drill:          { vi: 'Luyện lại', en: 'Practise again' },
     drillTitle:     { vi: 'Luyện lại lỗi của bài', en: 'Practising the mistakes of' },
     drillDone:      { vi: 'Xong phiên luyện! Con đã sửa được {n} lỗi ngay lần đầu.', en: 'Practice done! You fixed {n} mistakes on the first try.' },
+    drillLeft:      { vi: 'Còn {n} câu chưa xoá khỏi danh sách lỗi. Lần sau con làm đúng ngay lần đầu là xoá được.', en: '{n} questions are still on your mistakes list. Get them right on the first try next time to clear them.' },
     seeWhy:         { vi: 'Xem lại phần giải thích', en: 'Review the explanation' },
     seeExam:        { vi: 'Mở lại đề thi thử', en: 'Open the practice test' },
     skills:         { vi: 'Sáu kĩ năng của con', en: 'Your six skills' },
