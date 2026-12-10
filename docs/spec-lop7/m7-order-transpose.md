@@ -138,3 +138,11 @@ Trần OLDER lớp 7 (`tests/visual-first.test.js:13`): chain ≤ 24 từ, text 
 - **Bám SGK:** thêm mắt xích ngoặc lồng nhau `( ) → [ ] → { }` với `2 + [3 · (4 − 1)]`: 4 − 1 = 3; 3 · 3 = 9; 2 + 9 = **11**. Thẻ "bớt 5,1 hai đĩa" ghi hai tính chất đẳng thức (a = b ⟹ b = a; a = b ⟹ a + c = b + c). Thêm ví dụ phân số tự soạn `x + 1/2 = 3/4 ⟹ x = 3/4 − 1/2 = 3/4 − 2/4 = **1/4**` (thử lại 1/4 + 1/2 = 3/4). Bỏ thẻ "chia hai vế" khỏi chuỗi Vì sao; "chia hai vế" chỉ còn là phương án nhiễu ở `p-error` và một câu ngoặc đơn trong thẻ ôn `transpose-vs-divide`. Bỏ chữ "nghiệm" (SGK Bài 4 không dùng), thay bằng "giá trị x thoả mãn".
 - **Chữ trên điện thoại:** `figMap` (cũ 760 × 580, cỡ 22) và `figBar` (cũ 660, cỡ 22) vẽ lại trong khung rộng 400, chữ ≥ 22; thanh bánh dài 360 đơn vị (225 + 56,25 + 18 + 60,75). Chữ SVG trong widget ≥ 30 và song ngữ (nhãn "Vế trái/Vế phải" qua `KL.svg.biText`); dòng trạng thái của widget `ops` chuyển ra HTML (`data-role="now"`, `"level"`), tên mức có bản tiếng Anh (`LEVELS_EN`).
 
+
+## Nguồn mở đợt 3 (10/12/2026, version 5)
+
+Ý tham khảo: Illustrative Mathematics 6–8, lớp 7 đơn vị 6 "Expressions, Equations, and Inequalities", v3, CC BY 4.0, https://im.kendallhunt.com/. Chỉ lấy ý (cân đĩa, sơ đồ thanh); lời, số và hình tự viết, tự vẽ. Gemini soạn, Claude rà 2 lần.
+
+- Bước 3: hình `figBalanceBoth` (bỏ 5,1 ở hai đĩa, sau chuỗi chuyển vế); câu kiểm `m7-ot-chk-balance-op` (x + 4 = 11, sau `c-move`).
+- Bước 6: `m7-ot-apply-notebooks-change` (60 − 4a = 16, hình đúng tỉ lệ 344 px = 60 nghìn); `m7-ot-apply-banh-meat` (đổi dữ kiện `a-banh`, thịt 0,11 kg).
+- Không đưa vào bài: `m7-ot-whatif-sign` (đề xuất đặt ở drills; bước 5 đã đủ 8 câu).
