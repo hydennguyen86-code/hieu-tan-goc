@@ -125,10 +125,10 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương I · Số hữu tỉ | m7-powers | `pow-value` cách tính giá trị của một luỹ thừa | 4 | 6 | — | 9 | 3 |
 | Chương I · Số hữu tỉ | m7-order-transpose | `ot-order` thứ tự thực hiện các phép tính | 8 | 2 | — | 9 | 3 |
 | Chương I · Số hữu tỉ | m7-order-transpose | `ot-move` quy tắc chuyển vế khi tìm x | 8 | 2 | — | 9 | 3 |
-| Chương II · Số thực | m7-real | `real-sqrt` căn bậc hai số học | 7 | 9 | — | 15 | 3 |
+| Chương II · Số thực | m7-real | `real-sqrt` căn bậc hai số học | 8 | 9 | — | 16 | 3 |
 | Chương II · Số thực | m7-real | `real-sets` số vô tỉ, số thực và giá trị tuyệt đối | 4 | 3 | — | 6 | 3 |
 | Chương II · Số thực | m7-real | `real-line` vị trí số thực trên trục số | 2 | 6 | — | 7 | — |
-| Chương II · Số thực | m7-real | `real-round` cách làm tròn số | 2 | 4 | — | 5 | 3 |
+| Chương II · Số thực | m7-real | `real-round` cách làm tròn số | 3 | 4 | — | 6 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-pair` góc đối đỉnh với góc kề bù | 10 | 2 | — | 11 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-proof` lập luận thay cho đo góc | 3 | 6 | — | 8 | — |
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | 6 | — | 7 | 3 |
@@ -176,7 +176,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 4 | t5×3 | 5 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | hk2×2, t5×3 | 5 | — |
 
-58 kỹ năng, 342 câu bài đã gắn kỹ năng.
+58 kỹ năng, 344 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -186,8 +186,8 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 |---|---|---|---|---|---|---|
 | T7-SO-1 | Số và đại số | Số hữu tỉ và tập hợp các số hữu tỉ. Thứ tự trong tập hợp các số hữu tỉ | 5 | `r-order` | 7 | — |
 | T7-SO-2 | Số và đại số | Các phép tính với số hữu tỉ | 5 | `r-sign`, `r-frac`, `pow-sign`, `pow-rules`, `pow-value`, `ot-order`, `ot-move` | 47 | 24 |
-| T7-SO-3 | Số và đại số | Căn bậc hai số học | 2 | `real-sqrt` | 7 | 3 |
-| T7-SO-4 | Số và đại số | Số vô tỉ. Số thực | 7 | `real-sets`, `real-line`, `real-round` | 9 | 6 |
+| T7-SO-3 | Số và đại số | Căn bậc hai số học | 2 | `real-sqrt` | 8 | 3 |
+| T7-SO-4 | Số và đại số | Số vô tỉ. Số thực | 7 | `real-sets`, `real-line`, `real-round` | 10 | 6 |
 | T7-TL-1 | Số và đại số | Tỉ lệ thức và dãy tỉ số bằng nhau | 4 | `prop-cross`, `prop-share` | 16 | 6 |
 | T7-TL-2 | Số và đại số | Giải toán về đại lượng tỉ lệ | 2 | `pq-kind`, `pq-direct`, `pq-inverse` | 17 | 6 |
 | T7-DS-1 | Số và đại số | Biểu thức đại số | 3 | `aexpr-words` | 17 | — |
