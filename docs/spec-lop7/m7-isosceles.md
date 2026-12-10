@@ -110,3 +110,10 @@ arcPair(A, B, r) -> {M, N}                  // giao hai cung tròn bán kính r 
 - "Trục đối xứng" nói ở mức mô tả gấp giấy như SGK (H.4.63), không chứng minh bằng phép đối xứng.
 - Tập hợp các điểm cách đều hai mút (Nhận xét in 83) nêu ở thẻ thứ ba của chuỗi trung trực (bước Vì sao) và ở keyPoint, không chứng minh cả hai chiều hình thức.
 - Số thập phân: `vi` dùng dấu phẩy (2,5 cm), `en` dùng dấu chấm (2.5 cm).
+
+## Nguồn mở đợt 3 (10/12/2026, version 5)
+
+Ý tham khảo: Illustrative Mathematics 9–12 Geometry, v3, CC BY 4.0, https://im.kendallhunt.com/. Chỉ lấy ý (dựng trung trực bằng compa, phản ví dụ thiếu vuông góc); lời, số và hình tự viết, tự vẽ. Gemini soạn, Claude rà 2 lần.
+
+- Bước 3: hình `figCompassPA` (hai cung R = 110 px, P trên MN có PA = PB; sau chuỗi trung trực); câu kiểm `m7-iso-chk-midpoint-only` (d qua trung điểm, nghiêng 68°, M phía trên AB nên MA ≠ MB).
+- Không đưa vào bài: `m7-iso-whatif-off-bisector` (bước 5 đã đủ 8 câu), `m7-iso-apply-lamp-post` (bước 6 đã đủ 5 câu).

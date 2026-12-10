@@ -41,7 +41,7 @@ const figures = [];
 
 test('lesson registers, validates and keeps its widget', () => {
   assert.ok(lesson);
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.ok(KL.widgets[ID + '/median-bisector-lab']);
 });
@@ -183,4 +183,20 @@ test('numeric answers: GM = 2 gives GA = 4; GN = 1 gives NB = 3 (SGK Ví dụ 1,
   const T = m.triangle({ x: 1, y: 5 });
   const IA = dist(T.I, T.A).toFixed(1).replace('.', ','), IC = dist(T.I, T.C).toFixed(1).replace('.', ',');
   assert.ok(iq.feedback.vi.includes('IA ≈ ' + IA) && iq.feedback.vi.includes('IC ≈ ' + IC), 'IA, IC quoted from the real triangle');
+});
+
+/* Đợt nguồn mở 3 (IM 9–12 Geometry v3, chỉ lấy ý): câu khoan lỗ trọng tâm, G tính lại từ toạ độ hình. */
+test('nguồn mở đợt 3: board hole at the centroid, AG = 2/3 · 15 = 10 cm and G drawn 2/3 along AM', () => {
+  const L = KL.lessons['m7-triangle-medians-bisectors'];
+  const q = L.steps.apply.questions.find((x) => x.id === 'm7-tmb-apply-shelf-centroid');
+  assert.ok(q); assert.match(q.prompt.vi, /minh hoạ/);
+  assert.equal(q.options.find((o) => o.correct).text.vi, '10 cm'); assert.equal(2 / 3 * 15, 10);
+  const pts = q.figure.svg.match(/class="board" points="([^"]+)"/)[1].split(' ').map((p) => p.split(',').map(Number));
+  const [A, B, C] = pts, Mx = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2];
+  const G = q.figure.svg.match(/class="hole-g" cx="([\d.]+)" cy="([\d.]+)"/).slice(1).map(Number);
+  const cen = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+  assert.ok(Math.hypot(G[0] - cen[0], G[1] - cen[1]) < 0.1, 'G is the centroid');
+  const AG = Math.hypot(G[0] - A[0], G[1] - A[1]), AM = Math.hypot(Mx[0] - A[0], Mx[1] - A[1]);
+  assert.ok(Math.abs(AG / AM - 2 / 3) < 0.002);
+  [...q.figure.svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18));
 });

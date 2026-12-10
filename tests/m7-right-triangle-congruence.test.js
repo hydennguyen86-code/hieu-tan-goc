@@ -69,7 +69,7 @@ const figOf = (where) => (figures.find((f) => f.where === where) || {}).svg;
 
 test('lesson registers, validates against the schema, and owns its widget', () => {
   assert.ok(lesson, 'lesson must register once its manifest row exists');
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.ok(Object.keys(KL.widgets).some((k) => k === ID + '/bench'));
 });
@@ -480,4 +480,21 @@ test('a-card: 50 + 50 = 100 ≠ 90, so no right triangle has those acute angles;
   const wrongNo = Qid('a-card').options.filter((o) => !o.correct && /^Không/.test(o.text.vi));
   assert.equal(wrongNo.length, 1, 'the other "No" blames equal angles, which is allowed (45° + 45°)');
   assert.equal(45 + 45, 90);
+});
+
+/* Đợt nguồn mở 3 (IM 6–8 v3, chỉ lấy ý): câu kiểm "góc nhọn đối diện", góc tính lại từ toạ độ hình. */
+test('nguồn mở đợt 3: opposite acute angle check, picture has right angles at M, X and ∠P = ∠Z ≈ 36°', () => {
+  const L = KL.lessons['m7-right-triangle-congruence'];
+  const q = L.steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).find((x) => x.id === 'm7-rtc-chk-whatif-opposite-angle');
+  assert.ok(q); assert.equal(q.kind, 'what-if');
+  assert.match(q.options.find((o) => o.correct).text.vi, /Vẫn bằng nhau/);
+  const deg = (a, b, c) => { const u = [a[0] - b[0], a[1] - b[1]], v = [c[0] - b[0], c[1] - b[1]]; return Math.acos((u[0] * v[0] + u[1] * v[1]) / Math.hypot(...u) / Math.hypot(...v)) * 180 / Math.PI; };
+  const tris = ['tri-mnp', 'tri-xyz'].map((c) => q.figure.svg.match(new RegExp('class="' + c + '" points="([^"]+)"'))[1].split(' ').map((p) => p.split(',').map(Number)));
+  tris.forEach(([R, N, P]) => {
+    assert.ok(Math.abs(deg(N, R, P) - 90) < 1e-9);
+    assert.ok(Math.abs(deg(R, P, N) - 36) < 0.1);
+    assert.ok(Math.abs(deg(R, N, P) - 54) < 0.1);
+  });
+  assert.deepEqual(tris[0].map((p) => [p[0] + 192, p[1]]), tris[1]);
+  [...q.figure.svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18));
 });

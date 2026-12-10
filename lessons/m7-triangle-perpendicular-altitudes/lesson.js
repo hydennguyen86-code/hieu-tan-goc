@@ -330,9 +330,42 @@
 
   function search(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 9–12 Geometry, v3, CC BY 4.0; words and pictures our own) ---------- */
+  function card4(inner) { return '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function sq(V, Uv, X, size, color) {   // right-angle mark at V between directions V→Uv and V→X
+    var u = unit(V, Uv), v = unit(V, X), a = { x: V.x + u.x * size, y: V.y + u.y * size }, b = { x: a.x + v.x * size, y: a.y + v.y * size }, c = { x: V.x + v.x * size, y: V.y + v.y * size };
+    return '<path d="M' + f(a.x) + ',' + f(a.y) + ' L' + f(b.x) + ',' + f(b.y) + ' L' + f(c.x) + ',' + f(c.y) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="2.5"/>';
+  }
+  /* check what-if: houses A(80, 134), B(200, 134), C(310, 134) on one road; bisector d1 of AB at x = 140, d2 of BC at x = 255 */
+  var picCollinear = (function () {
+    var A = { x: 80, y: 134 }, B = { x: 200, y: 134 }, C = { x: 310, y: 134 };
+    function house(p, name) {
+      return '<rect class="house" data-x="' + p.x + '" x="' + (p.x - 11) + '" y="' + (p.y - 22) + '" width="22" height="18" fill="#fde68a" stroke="' + INK + '" stroke-width="2"/>' +
+        '<path d="M' + (p.x - 15) + ',' + (p.y - 22) + ' L' + p.x + ',' + (p.y - 36) + ' L' + (p.x + 15) + ',' + (p.y - 22) + ' Z" fill="#f87171" stroke="' + INK + '" stroke-width="2"/>' +
+        '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="' + INK + '"/>' + L(p.x, p.y + 30, name, INK, 22);
+    }
+    var s = '<rect x="36" y="128" width="328" height="12" rx="6" fill="#cbd5e1"/>' + ln({ x: 36, y: 134 }, { x: 364, y: 134 }, MUTED, 2);
+    s += '<line class="bis-d1" x1="140" y1="32" x2="140" y2="196" stroke="' + BLUE + '" stroke-width="3.5" stroke-dasharray="9 6"/>' +
+      '<line class="bis-d2" x1="255" y1="32" x2="255" y2="196" stroke="' + BLUE + '" stroke-width="3.5" stroke-dasharray="9 6"/>';
+    s += sq({ x: 140, y: 134 }, B, { x: 140, y: 100 }, 11, BLUE) + sq({ x: 255, y: 134 }, C, { x: 255, y: 100 }, 11, BLUE);
+    s += house(A, 'A') + house(B, 'B') + house(C, 'C');
+    s += L(154, 44, 'd₁', BLUE, 22, 'start') + L(269, 44, 'd₂', BLUE, 22, 'start');
+    return card4(s);
+  })();
+  /* check find-error: acute scalene A(154, 34) B(76, 178) C(324, 178); altitudes from A and B meet at H(154, 85.9); O is NOT drawn */
+  var picTwoAltitudes = (function () {
+    var A = { x: 154, y: 34 }, B = { x: 76, y: 178 }, C = { x: 324, y: 178 };
+    var fa = proj(A, B, C).point, fb = proj(B, C, A).point, H = meet(A, fa, B, fb);
+    var s = '<polygon points="154,34 76,178 324,178" class="tri" fill="#e0f2fe" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    s += ln(A, fa, RED, 3, '8 6') + ln(B, fb, RED, 3, '8 6') + sq(fa, C, A, 11, RED) + sq(fb, C, B, 11, RED);
+    s += '<circle class="pt-h" cx="' + f(H.x) + '" cy="' + f(H.y) + '" r="6" fill="' + BLUE + '"/>';
+    s += L(154, 26, 'A', INK, 22) + L(62, 196, 'B', INK, 22) + L(338, 196, 'C', INK, 22) + L(140, 92, 'H', BLUE, 22, 'end');
+    return card4(s);
+  })();
+
   KL.registerLesson({
     id: 'm7-triangle-perpendicular-altitudes',
-    version: 1,
+    version: 2,
     minutes: 36,
     summary: { vi: 'Đường cao có thể rơi ngoài cạnh. Vì sao tam giác tù vẫn có trực tâm, và nó nằm đâu?',
       en: 'An altitude can land outside the side. Why does an obtuse triangle still have an orthocenter, and where is it?' },
@@ -433,7 +466,25 @@
               { text: { vi: 'H lại gần BC hơn.', en: 'H comes closer to BC.' }, feedback: { vi: 'Trong widget, con bấm "Tù tại A" rồi kéo A xuống đúng một nấc, tới A(2; 1,5), và xem H.', en: 'In the widget press "Obtuse at A", drag A down one grid step to A(2, 1.5) and watch H.' } },
               { text: { vi: 'H đứng yên vì B, C không đổi.', en: 'H stays put, since B and C do not move.' }, feedback: { vi: 'H tính từ cả ba đỉnh, nên đổi A là H đổi ngay.', en: 'H comes from all three corners, so moving A moves H.' } }
             ],
-            explain: { vi: 'Với A(2; 2) thì H(2; 6); hạ A xuống A(2; 1,5) thì H lên tới (2; 8).', en: 'For A(2, 2) the orthocenter is H(2, 6); drop A to A(2, 1.5) and H climbs to (2, 8).' } } }
+            explain: { vi: 'Với A(2; 2) thì H(2; 6); hạ A xuống A(2; 1,5) thì H lên tới (2; 8).', en: 'For A(2, 2) the orthocenter is H(2, 6); drop A to A(2, 1.5) and H climbs to (2, 8).' } } },
+          { type: 'check', question: { id: 'm7-tpa-whatif-collinear', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Đào giếng cách đều ba nhà A, B, C, nhưng ba nhà nằm thẳng hàng trên một con đường. Có điểm O nào cách đều cả ba không?', en: 'A well must be equally far from houses A, B and C, but the three sit in a straight line on one road. Is there a point O equally far from all three?' },
+            figure: { svg: picCollinear, alt: { vi: 'Ba ngôi nhà A, B, C nằm thẳng hàng trên một con đường ngang, với hai đường trung trực thẳng đứng d₁ của AB và d₂ của BC.', en: 'Three houses A, B, and C in a straight horizontal line, with vertical perpendicular bisectors d1 of AB and d2 of BC.' } },
+            options: [
+              { text: { vi: 'Không có điểm nào, vì hai đường trung trực song song và không cắt nhau', en: 'No such point exists, because the two perpendicular bisectors are parallel' }, correct: true, feedback: { vi: 'Đúng. Đường trung trực của AB và của BC cùng vuông góc với con đường thẳng nên song song với nhau, không có điểm chung nào.', en: 'Right. The perpendicular bisectors of AB and BC are both perpendicular to the same road, so they are parallel and never meet.' } },
+              { text: { vi: 'Có, chính là ngôi nhà B nằm ở giữa', en: 'Yes, right at house B in the middle' }, feedback: { vi: 'Nếu đặt ở B thì OB = 0 trong khi OA > 0 và OC > 0, nên không cách đều cả ba nhà.', en: 'At B, OB = 0 while OA and OC are positive, so it is not equidistant from all three houses.' } },
+              { text: { vi: 'Có, là trung điểm của đoạn AC', en: 'Yes, at the midpoint of segment AC' }, feedback: { vi: 'Trung điểm của AC chỉ cách đều A và C, còn khoảng cách đến B sẽ ngắn hơn (thậm chí bằng 0 nếu B trùng trung điểm đó).', en: 'The midpoint of AC is equidistant from A and C only; it is closer to B (even distance 0 if B is the midpoint).' } }
+            ],
+            explain: { vi: 'Khi A, B, C thẳng hàng, đường trung trực của AB và của BC cùng vuông góc với đường thẳng AC nên song song, không cắt nhau ⇒ không có điểm nào cách đều cả ba nhà.', en: 'When A, B, and C are collinear, the perpendicular bisectors of AB and BC are both perpendicular to line AC, so they are parallel and never meet.' } } },
+          { type: 'check', question: { id: 'm7-tpa-chk-err-altitudes', type: 'mcq', kind: 'find-error',
+            prompt: { vi: 'Bình muốn tìm điểm cách đều ba đỉnh của tam giác nhọn ABC, nên vẽ hai đường cao từ A và B rồi lấy giao điểm. Bình sai ở đâu?', en: 'Binh wants a point equally far from all three vertices of acute triangle ABC, so he draws two altitudes from A and B and takes their intersection. What is Binh\'s mistake?' },
+            figure: { svg: picTwoAltitudes, alt: { vi: 'Tam giác nhọn không đều ABC vẽ hai đường cao từ A và B cắt nhau tại điểm H.', en: 'Non-equilateral acute triangle ABC showing two altitudes from A and B intersecting at H.' } },
+            options: [
+              { text: { vi: 'Phải vẽ ba đường trung trực; giao ba đường cao là trực tâm H', en: 'Must draw perpendicular bisectors (midpoint and perpendicular); altitudes meet at orthocentre H' }, correct: true, feedback: { vi: 'Đúng. Giao hai đường cao là trực tâm H, không cách đều ba đỉnh. Muốn có OA = OB = OC phải lấy giao hai đường trung trực.', en: 'Right. Altitudes meet at the orthocentre H, which is not equidistant from the vertices. For OA = OB = OC, use perpendicular bisectors.' } },
+              { text: { vi: 'Phải vẽ đủ cả ba đường cao mới cách đều ba đỉnh', en: 'Must draw all three altitudes to be equidistant' }, feedback: { vi: 'Cả ba đường cao đều gặp nhau tại đúng trực tâm H, nên vẽ thêm đường cao thứ ba vẫn không ra điểm cách đều ba đỉnh.', en: 'All three altitudes still meet at the same orthocentre H, so adding the third altitude does not give the equidistant point.' } },
+              { text: { vi: 'Bình đúng vì đường cao cũng vuông góc với cạnh', en: 'Binh is right since altitudes are also perpendicular to sides' }, feedback: { vi: 'Đường cao chỉ vuông góc với cạnh chứ không đi qua trung điểm cạnh (trừ tam giác đặc biệt), nên điểm trên đường cao không cách đều hai đầu mút cạnh.', en: 'An altitude is perpendicular to the side but generally misses its midpoint, so points on it are not equidistant from the two endpoints.' } }
+            ],
+            explain: { vi: 'Giao ba đường cao là trực tâm H; còn điểm cách đều ba đỉnh A, B, C phải là giao điểm O của ba đường trung trực (qua trung điểm và vuông góc cạnh).', en: 'Altitudes meet at orthocentre H; the point equidistant from A, B, and C must be intersection O of the perpendicular bisectors.' } } }
         ]
       },
 

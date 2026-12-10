@@ -52,8 +52,33 @@
     281
   );
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 7 unit 7 "Angles, Triangles, and Prisms", CC BY 4.0; words and pictures our own) ---------- */
+  function rect(x, y, w, h, fill, cls) { return '<rect' + (cls ? ' class="' + cls + '"' : '') + ' x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.5"/>'; }
+  /* why figure: net of a 4 × 3 × 2 cm box at 24 px/cm; side strip 96 + 72 + 96 + 72 = 336 px = 14 cm, 48 px = 2 cm high */
+  var figNetBox = S.card((function () {
+    var s = '', x = 32;
+    [4, 3, 4, 3].forEach(function (w) { s += rect(x, 92, w * 24, 48, '#dbeafe', 'side') + label(x + w * 12, 123, String(w), String(w), 20, BLUE); x += w * 24; });
+    s += rect(32, 20, 96, 72, '#ffedd5', 'base') + rect(32, 140, 96, 72, '#ffedd5', 'base');
+    s += label(80, 52, 'Đáy', 'Base', 22, GOLD) + label(80, 172, 'Đáy', 'Base', 22, GOLD);
+    s += label(380, 123, '2', '2', 20, BLUE);
+    s += label(254, 190, 'Sxq = 14 × 2 = 28 cm²', 'Lateral = 14 × 2 = 28 cm²', 22, INK);
+    return s;
+  })());
+  /* check: right prism, equilateral base 3 cm, height 5 cm; strip of 3 faces at 20 px/cm (180 × 100 px), total length left as ? */
+  var figPrismStrip = S.card((function () {
+    var s = '<g transform="translate(12 0)"><polygon points="40,60 100,60 100,160 40,160" fill="#e0f2fe" stroke="none"/>' +
+      '<path d="M40,160 L100,160 M40,60 L100,60 L70,35 Z M40,60 L40,160 M100,60 L100,160" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M40,160 L70,135 L100,160 M70,135 L70,35" fill="none" stroke="' + BLUE + '" stroke-width="2.5" stroke-dasharray="6 5"/></g>';
+    s += label(82, 184, '3 cm', '3 cm', 18, INK) + label(48, 116, '5 cm', '5 cm', 18, INK).replace(/text-anchor="middle"/g, 'text-anchor="end"');
+    s += S.arrow(128, 72, 172, 72, '#64748b', 3);
+    [0, 1, 2].forEach(function (i) { s += rect(188 + i * 60, 52, 60, 100, '#dbeafe', 'strip') + label(218 + i * 60, 44, '3 cm', '3 cm', 18, INK); });
+    s += label(182, 108, '5 cm', '5 cm', 18, INK).replace(/text-anchor="middle"/g, 'text-anchor="end"');
+    s += '<path d="M188,164 V172 H368 V164" fill="none" stroke="#c2410c" stroke-width="3"/>' + label(278, 198, '? cm', '? cm', 20, '#c2410c');
+    return s;
+  })());
+
   KL.registerLesson({
-    id: 'm7-prisms', version: 6, minutes: 36,
+    id: 'm7-prisms', version: 7, minutes: 36,
     summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Con thử trải mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
     terms: [
       q('hình hộp chữ nhật', 'rectangular prism'), q('hình lập phương', 'cube'), q('hình lăng trụ đứng tam giác', 'right triangular prism'),
@@ -102,6 +127,9 @@
           tile(figNet, 'Ba hình chữ nhật rộng 4, 3, 5 cm cùng cao 4 cm ghép thành dải.', 'Three rectangles of widths 4, 3 and 5 cm and height 4 cm form a strip.', 'Trải mặt bên thành dải. Chiều dài là chu vi đáy, chiều rộng là chiều cao lăng trụ.', 'Unfold the side faces into a strip. Its length is the base perimeter and its width is the prism height.'),
           tile(figLayers, 'Lăng trụ đáy tam giác chia bốn lớp. Mỗi lớp cao 1 cm.', 'Triangular prism split into four layers, each 1 cm high.', 'Mỗi lớp 1 cm có thể tích 6 cm³. Bốn lớp chiếm 24 cm³.', 'Each 1 cm layer has volume 6 cm³. Four layers take up 24 cm³.')
         ] },
+        { type: 'figure', svg: figNetBox,
+          alt: q('Hình khai triển đúng tỉ lệ của hình hộp chữ nhật 4 × 3 × 2 cm gồm dải 4 mặt bên dài 14 cm, cao 2 cm và 2 mặt đáy 4 × 3 cm gắn trên dưới.', 'Proportional net of a 4 × 3 × 2 cm rectangular prism showing the 14 cm by 2 cm lateral strip and two 4 × 3 cm bases.'),
+          caption: q('Trải phẳng hộp 4 × 3 × 2 cm: 4 mặt bên thành dải dài 14 cm (chu vi đáy), cao 2 cm, cộng 2 mặt đáy.', 'Unfolding a 4 × 3 × 2 cm box turns the 4 side faces into a 14 cm strip (base perimeter) by 2 cm, plus 2 bases.') },
         { type: 'text', text: q('Gọi C là chu vi một đáy, Sđáy là diện tích một đáy và h là chiều cao. Khi đó Sxq = C × h, còn V = Sđáy × h.', 'Let P be one base perimeter, B one base area and h the prism height. Then lateral area = P × h, and volume = B × h.') },
         { type: 'text', text: q('Hình hộp chữ nhật đáy a × b, cao h có Sxq = 2(a + b)h và V = abh. Hình lập phương cạnh a có Sxq = 4a² và V = a³.', 'For a box with a × b base and height h, its lateral area is 2(a + b) × h and volume is a × b × h. For a cube of edge a, lateral area is 4a² and volume is a³.') },
         { type: 'callout', kind: 'myth', text: q('**Diện tích xung quanh gồm mọi mặt.** Diện tích xung quanh chỉ tính các mặt bên. Muốn bọc kín khối, con cộng thêm diện tích hai đáy.', '**Lateral area includes all faces.** Lateral area counts the side faces. To cover the solid completely, add both base areas.') },
@@ -110,7 +138,13 @@
           option('4 mặt bên', '4 side faces', 'Mỗi cạnh của hình thang ứng với một mặt bên.', 'Each trapezium edge corresponds to one side face.', true),
           option('6 mặt bên', '6 side faces', 'Sáu là số mặt nếu đếm cả hai đáy.', 'Six counts the two base faces as well.'),
           option('2 mặt bên', '2 side faces', 'Hai là số đáy. Còn có bốn mặt bên nối hai đáy.', 'There are two bases, with four side faces joining them.')
-        ], 'Đếm các cạnh của một đáy để biết số mặt bên.', 'Count the edges of one base to find the number of side faces.') }
+        ], 'Đếm các cạnh của một đáy để biết số mặt bên.', 'Count the edges of one base to find the number of side faces.') },
+        { type: 'check', question: ask('m7-pri-chk-net-prism', 'explain', 'Lăng trụ đứng đáy tam giác đều cạnh 3 cm, cao 5 cm. Khi trải phẳng 3 mặt bên nối tiếp thành một dải chữ nhật, dải đó có kích thước bao nhiêu?', 'A right prism has an equilateral triangle base of side 3 cm and height 5 cm. When its 3 side faces unfold into one flat rectangle, what are the strip\'s dimensions?', [
+          option('Dài 9 cm, rộng 5 cm (chu vi đáy × chiều cao)', '9 cm long by 5 cm wide (base perimeter × height)', 'Đúng. Ba mặt bên mỗi mặt rộng 3 cm ghép nối tiếp thành dải dài 3 + 3 + 3 = 9 cm (chu vi đáy) và cao 5 cm.', 'Right. Three side faces of width 3 cm unfold into a strip 3 + 3 + 3 = 9 cm long (base perimeter) and 5 cm high.', true),
+          option('Dài 3 cm, rộng 5 cm', '3 cm long by 5 cm wide', '3 cm × 5 cm mới là kích thước của một mặt bên. Lăng trụ đứng tam giác có 3 mặt bên nên chiều dài dải là 3 · 3 = 9 cm.', '3 cm by 5 cm is just one side face. A triangular prism has 3 side faces, making the strip 3 · 3 = 9 cm long.'),
+          option('Dài 15 cm, rộng 3 cm', '15 cm long by 3 cm wide', 'Con đang nhân 3 · 5 = 15 cm cho chiều dài, nhưng 3 mặt bên nối liền nhau theo cạnh đáy 3 cm (tổng 9 cm), còn chiều cao giữ nguyên 5 cm.', 'You multiplied 3 · 5 = 15 cm; the 3 faces join along their 3 cm base edges (total 9 cm) while the height stays 5 cm.')
+        ], 'Dải 3 mặt bên có chiều dài bằng chu vi đáy (3 + 3 + 3 = 9 cm) và chiều rộng bằng chiều cao lăng trụ (5 cm), nên Sxq = 9 · 5 = 45 cm².', 'The 3-face lateral strip has length equal to the base perimeter (3 + 3 + 3 = 9 cm) and width equal to the height (5 cm), giving lateral area 45 cm².',
+          pic(figPrismStrip, 'Lăng trụ đứng tam giác đều cạnh đáy 3 cm cao 5 cm có mũi tên trải phẳng thành dải 3 mặt bên liên tiếp với tổng chiều dài đánh dấu hỏi.', 'A right equilateral triangular prism (3 cm base edge, 5 cm height) with an arrow unfolding its 3 side faces into a strip whose total length is marked ?.')) }
       ] },
       summary: {
         figure: pic(figMap, 'Sơ đồ lăng trụ đứng gồm hai đáy, dải mặt bên, các lớp và hai công thức.', 'Right prism map: two bases, side strip, layers and two formulas.'),

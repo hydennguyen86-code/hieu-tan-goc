@@ -100,6 +100,23 @@
     cap(310, 'hai thanh ray a, b và thanh tà vẹt c', 'two rails a, b and a cross sleeper c', MUTED));
   var figShelf = svgOf(tf({ gamma: 50, tilt: 0, marks: [{ k: 3, color: BLUE, text: '50°' }, { k: 5, color: ORANGE, text: '?' }] }) +
     cap(310, 'kệ sách: hai thanh ngang song song', 'bookshelf: two parallel shelves', MUTED));
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 1, CC BY 4.0; words and picture our own) ---------- */
+  /* apply: iron gate, a // b, diagonal c through P(214, 66) and Q(154.6, 154): 56° at Q (upper right), ? = co-interior angle at P (lower right) */
+  var picGateCoInt = (function () {
+    function sector(cx, cy, r, a0, a1, color) {
+      var p0 = [cx + r * Math.cos(a0 * RAD), cy - r * Math.sin(a0 * RAD)], p1 = [cx + r * Math.cos(a1 * RAD), cy - r * Math.sin(a1 * RAD)];
+      return '<path d="M' + cx + ',' + cy + ' L' + f(p0[0]) + ',' + f(p0[1]) + ' A' + r + ',' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 0 ' + f(p1[0]) + ',' + f(p1[1]) + ' Z" fill="' + color + '" fill-opacity="0.3" stroke="' + color + '" stroke-width="2"/>';
+    }
+    var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    s += sector(154.6, 154, 34, 0, 56, BLUE) + sector(214, 66, 30, 236, 360, ORANGE);
+    s += '<line class="bar-a" x1="50" y1="66" x2="350" y2="66" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<line class="bar-b" x1="50" y1="154" x2="350" y2="154" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<line class="bar-c" x1="241" y1="26" x2="127.6" y2="194" stroke="' + MUTED + '" stroke-width="5" stroke-linecap="round"/>';
+    s += L(36, 73, 'a', INK, 20) + L(36, 161, 'b', INK, 20) + L(256, 34, 'c', MUTED, 20);
+    s += L(98, 116, 'a // b', TEAL, 18);
+    s += L(214, 140, '56°', '#1d4ed8', 20) + L(238, 115, '?', '#c2410c', 22);
+    return s + '</svg>';
+  })();
 
   /* ---------- Picture-first kit (SPEC §21): 400 × 260 cards, same numbering and colours as the big figures ---------- */
   var CARD = { W: 400, H: 260, CX: 200, CY: 135, G: 100, mr: 36, lr: 56, ls: 19, sl: 90 };
@@ -200,7 +217,7 @@
 
   KL.registerLesson({
     id: 'm7-parallel',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: { vi: 'Làm sao biết hai thanh đã song song mà không cần kéo dài mãi? Con sẽ trượt một góc xuống và nhìn thấy "góc so le trong" là gì.', en: 'How can you tell two bars are parallel without extending them forever? You will slide an angle down and see what "alternate interior angles" really are.' },
 
@@ -458,7 +475,17 @@
               { text: { vi: 'Đứng thật xa nhìn dọc theo hai vạch xem chúng có hội tụ về một điểm không.', en: 'Stand far away and look along the lines to see whether they seem to meet at a point.' }, feedback: { vi: 'Mắt không phân biệt được độ lệch 1° hay 2°, nên cách này không đủ tin cậy.', en: 'The eye cannot tell 1° or 2° off, so this is not reliable.' } },
               { text: { vi: 'Đo khoảng cách giữa hai vạch ở một chỗ, nếu đủ rộng như một làn xe thì song song.', en: 'Measure the distance between the lines at one place; if it is as wide as a traffic lane they are parallel.' }, feedback: { vi: 'Đo ở **một** chỗ không cho biết gì. Phải đo ở nhiều chỗ, và vẫn khó. Dấu hiệu góc nhanh hơn nhiều.', en: 'Measuring at ONE place says nothing. You would need many places, and it is still hard. The angle test is much quicker.' } }
             ],
-            explain: { vi: 'Dấu hiệu góc biến câu hỏi "kéo dài mãi" thành phép đo hai góc ngay chỗ ta đứng. Nhưng con nhớ là thước đo luôn có sai số nhỏ.', en: 'The angle test turns the "extend forever" question into measuring two angles right where you stand; remember a protractor always has a small error.' } }
+            explain: { vi: 'Dấu hiệu góc biến câu hỏi "kéo dài mãi" thành phép đo hai góc ngay chỗ ta đứng. Nhưng con nhớ là thước đo luôn có sai số nhỏ.', en: 'The angle test turns the "extend forever" question into measuring two angles right where you stand; remember a protractor always has a small error.' } },
+
+          { id: 'm7-par-apply-gate-cointerior', type: 'mcq', kind: 'real-world',
+            figure: { svg: picGateCoInt, alt: { vi: 'Hai thanh ngang song song a và b cắt bởi thanh chéo c tạo góc trong 56° ở thanh dưới và góc trong cùng phía đánh dấu hỏi ở thanh trên.', en: 'Parallel bars a and b cut by diagonal bar c forming an interior 56° angle at the bottom bar and a question-marked co-interior angle at the top bar.' } },
+            prompt: { vi: 'Cổng sắt có hai thanh ngang a // b và thanh chéo c. Góc trong giữa c và thanh dưới là 56° (minh hoạ). Góc trong cùng phía ở thanh trên bằng bao nhiêu?', en: 'An iron gate has parallel bars a // b and a diagonal bar c. The interior angle between c and the lower bar is 56° (illustrative). What is the co-interior angle at the upper bar?' },
+            options: [
+              { text: { vi: '124°', en: '124°' }, correct: true, feedback: { vi: 'Đúng. Vì a // b nên hai góc trong cùng phía bù nhau: 180° − 56° = 124°.', en: 'Right. Since a // b, co-interior angles are supplementary: 180° − 56° = 124°.' } },
+              { text: { vi: '56°', en: '56°' }, feedback: { vi: '56° là góc so le trong (nằm khác phía thanh c). Hai góc nằm cùng một phía giữa a và b là góc trong cùng phía, có tổng 180°.', en: '56° is the alternate interior angle (across bar c). Two angles on the same side between a and b are co-interior and sum to 180°.' } },
+              { text: { vi: '34°', en: '34°' }, feedback: { vi: 'Con lấy 90° − 56° = 34°. Hai góc trong cùng phía bù nhau (tổng 180°), nên phải tính 180° − 56° = 124°.', en: 'You computed 90° − 56° = 34°. Co-interior angles sum to 180°, so compute 180° − 56° = 124°.' } }
+            ],
+            explain: { vi: 'Vì a // b, hai góc trong cùng phía có tổng 180°, nên góc ở thanh trên bằng 180° − 56° = 124°.', en: 'Since a // b, co-interior angles sum to 180°, so the upper angle equals 180° − 56° = 124°.' } }
         ],
         mission: { vi: 'Con lấy một trang vở kẻ ngang (các dòng kẻ song song). Con vẽ một đường thẳng cắt qua hai dòng, rồi dùng thước đo góc đo hai góc so le trong và hai góc đồng vị. Sau đó con vẽ hai đường nghiêng nhau chừng 3° (gần như song song) và cũng đo như vậy. Con rút ra điều gì về tính chất và dấu hiệu?', en: 'Take a page of lined paper (the lines are parallel). Draw a line cutting two lines and measure two alternate interior angles and two corresponding angles with a protractor. Then draw two lines about 3° apart (almost parallel) and measure the same way. What do you learn about the property and the test?' }
       },

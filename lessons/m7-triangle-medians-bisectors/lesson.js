@@ -303,9 +303,28 @@
   /* ================= lesson ================= */
   function search(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 9–12 Geometry, v3, CC BY 4.0; words and picture our own) ---------- */
+  /* apply: wooden board A(180, 32) B(76, 182) C(324, 182); M = midpoint of BC; G = A + 2/3 (M − A) = (193.3, 132) is the drill hole */
+  var picBoardHole = (function () {
+    var A = { x: 180, y: 32 }, B = { x: 76, y: 182 }, C = { x: 324, y: 182 }, Mb = mid(B, C), Gb = { x: A.x + 2 / 3 * (Mb.x - A.x), y: A.y + 2 / 3 * (Mb.y - A.y) };
+    var u = unit(A, Gb), n = { x: -u.y * 16, y: u.x * 16 };
+    function tk(p, q) { var m = mid(p, q), v = unit(p, q); return ln({ x: m.x - v.y * 8, y: m.y + v.x * 8 }, { x: m.x + v.y * 8, y: m.y - v.x * 8 }, INK, 3); }
+    var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    s += '<polygon class="board" points="180,32 76,182 324,182" fill="#fef3c7" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>';
+    s += '<line class="median-am" x1="' + A.x + '" y1="' + A.y + '" x2="' + Mb.x + '" y2="' + Mb.y + '" stroke="' + PURPLE + '" stroke-width="3.5" stroke-dasharray="9 6"/>';
+    s += tk(B, Mb) + tk(Mb, C);
+    s += ln({ x: A.x + n.x, y: A.y + n.y }, { x: Gb.x + n.x, y: Gb.y + n.y }, ORANGE, 3) +
+      ln({ x: A.x + n.x * 0.5, y: A.y + n.y * 0.5 }, { x: A.x + n.x * 1.5, y: A.y + n.y * 1.5 }, ORANGE, 3) +
+      ln({ x: Gb.x + n.x * 0.5, y: Gb.y + n.y * 0.5 }, { x: Gb.x + n.x * 1.5, y: Gb.y + n.y * 1.5 }, ORANGE, 3);
+    s += '<circle class="hole-g" cx="' + f(Gb.x) + '" cy="' + f(Gb.y) + '" r="6" fill="' + INK + '"/><circle cx="' + Mb.x + '" cy="' + Mb.y + '" r="4.5" fill="' + PURPLE + '"/>';
+    s += L(180, 24, 'A', INK, 20) + L(62, 196, 'B', INK, 20) + L(338, 196, 'C', INK, 20) + L(200, 206, 'M', PURPLE, 20) + L(210, 132, 'G', INK, 20, 'start');
+    s += L(134, 86, '? cm', ORANGE, 18, 'end') + L(386, 40, 'AM = 15 cm', PURPLE, 18, 'end');
+    return s + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'm7-triangle-medians-bisectors',
-    version: 2,
+    version: 3,
     minutes: 34,
     summary: { vi: 'Vì sao miếng bìa tam giác chỉ cân bằng ở một điểm, và vì sao điểm đó không phải là giao điểm ba đường phân giác?', en: 'Why does a triangular cardboard balance on exactly one point - and why is that point not the crossing of the three angle bisectors?' },
 
@@ -547,7 +566,17 @@
               { text: { vi: 'Hai đường trung tuyến, lấy giao điểm.', en: 'Two medians, then their crossing.' }, feedback: { vi: 'Trọng tâm không cách đều ba cạnh; nó chỉ chia trung tuyến theo tỉ lệ 2/3.', en: 'The centroid is not equidistant from the sides; it only splits medians in the ratio 2/3.' } },
               { text: { vi: 'Ba đoạn kẻ từ đỉnh tới trung điểm tường đối diện.', en: 'Three segments from corners to opposite midpoints.' }, feedback: { vi: 'Đó lại là trung tuyến. Con cần điểm cách đều **cạnh**, tức cần phân giác.', en: 'Those are medians again. A point equidistant from the **sides** comes from bisectors.' } }
             ],
-            explain: { vi: 'Cách đều ba cạnh → phân giác. Cách đều ba đỉnh → đường trung trực (Bài 35, bài sau).', en: 'Equidistant from three sides: bisectors. Equidistant from three corners: perpendicular bisectors (Lesson 35, next).' } }
+            explain: { vi: 'Cách đều ba cạnh → phân giác. Cách đều ba đỉnh → đường trung trực (Bài 35, bài sau).', en: 'Equidistant from three sides: bisectors. Equidistant from three corners: perpendicular bisectors (Lesson 35, next).' } },
+
+          { id: 'm7-tmb-apply-shelf-centroid', type: 'mcq', kind: 'real-world',
+            figure: { svg: picBoardHole, alt: { vi: 'Tấm gỗ hình tam giác ABC có trung tuyến AM dài 15 cm và lỗ khoan trọng tâm G với khoảng cách AG đánh dấu hỏi.', en: 'A triangular wooden board ABC with median AM = 15 cm and centroid hole G with distance AG marked by a question mark.' } },
+            prompt: { vi: 'Muốn treo thăng bằng tấm gỗ tam giác ABC tại trọng tâm G (minh hoạ), đo được trung tuyến AM = 15 cm. Phải khoan lỗ G trên AM cách A bao nhiêu cm?', en: 'To hang a triangular wooden board ABC balanced at its centroid G (illustrative), a carpenter measures median AM = 15 cm. How far from vertex A along AM should he drill hole G?' },
+            options: [
+              { text: { vi: '10 cm', en: '10 cm' }, correct: true, feedback: { vi: 'Đúng. Trọng tâm G cách đỉnh A một khoảng bằng 2/3 độ dài trung tuyến AM: AG = (2/3) · 15 = 10 cm.', en: 'Right. Centroid G lies 2/3 of the way from vertex A along AM: AG = (2/3) · 15 = 10 cm.' } },
+              { text: { vi: '7,5 cm', en: '7.5 cm' }, feedback: { vi: '7,5 cm là trung điểm của AM (chia đôi 15 : 2). Trọng tâm G nằm gần cạnh đáy hơn, cách đỉnh A bằng (2/3) · 15 = 10 cm.', en: '7.5 cm is the midpoint of AM (15 ÷ 2). Centroid G sits closer to the base, at (2/3) · 15 = 10 cm from A.' } },
+              { text: { vi: '5 cm', en: '5 cm' }, feedback: { vi: '5 cm là khoảng cách từ G đến trung điểm M (GM = (1/3) · 15), còn câu hỏi hỏi khoảng cách từ đỉnh A đến G (10 cm).', en: '5 cm is the distance from G to midpoint M (GM = 1/3 · 15), whereas the question asks for the distance from vertex A to G (10 cm).' } }
+            ],
+            explain: { vi: 'Trọng tâm G chia trung tuyến AM theo tỉ lệ AG = (2/3)AM = (2/3) · 15 = 10 cm (và GM = 5 cm).', en: 'Centroid G divides median AM so that AG = (2/3)AM = (2/3) · 15 = 10 cm (and GM = 5 cm).' } }
         ]
       },
 

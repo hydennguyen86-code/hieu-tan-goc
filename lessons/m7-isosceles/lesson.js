@@ -117,6 +117,38 @@
   var figCompass = frame(m.sceneCompass(4, { u: 30, by: 140, boxH: 320, notePad: 60 }).svg,
     'r > AB/2 thì hai cung cắt nhau', PURPLE, 320, 'r > AB/2: the arcs cross');
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 9–12 Geometry, v3, CC BY 4.0; words and pictures our own) ---------- */
+  /* why figure: compass construction, AB = 180 px, R = 110 px: M, N = (200, 118 ∓ √(110² − 90²)) = (200, 54.8), (200, 181.2); P(200, 42) on MN. */
+  var figCompassPA = (function () {
+    var A = { x: 110, y: 118 }, B = { x: 290, y: 118 }, I = { x: 200, y: 118 }, hh = Math.sqrt(110 * 110 - 90 * 90);
+    var M = { x: 200, y: 118 - hh }, N = { x: 200, y: 118 + hh }, P = { x: 200, y: 42 };
+    var s = m.arc(A, 110, -39, 39, PURPLE, 3, '8 6') + m.arc(B, 110, 141, 219, TEAL, 3, '8 6') +
+      m.ln({ x: 200, y: 22 }, { x: 200, y: 200 }, RED, 4) +
+      '<line class="seg-ab" x1="110" y1="118" x2="290" y2="118" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      m.rightMark(I, B, { x: 200, y: 60 }, 12, '#475569') + m.tick(A, I, 1, INK) + m.tick(I, B, 1, INK) +
+      m.ln(P, A, ORANGE, 3.5) + m.ln(P, B, ORANGE, 3.5) + m.tick(P, A, 2, ORANGE) + m.tick(P, B, 2, ORANGE) +
+      '<circle class="pt-m" cx="200" cy="' + M.y.toFixed(1) + '" r="5" fill="' + INK + '"/><circle class="pt-n" cx="200" cy="' + N.y.toFixed(1) + '" r="5" fill="' + INK + '"/>' +
+      '<circle class="pt-p" cx="200" cy="42" r="6" fill="' + ORANGE + '"/>' +
+      lab(96, 124, 'A', 'A', 20, INK, 'end') + lab(304, 124, 'B', 'B', 20, INK, 'start') + lab(188, 140, 'I', 'I', 20, INK, 'end') +
+      lab(214, 64, 'M', 'M', 20, INK, 'start') + lab(214, 192, 'N', 'N', 20, INK, 'start') + lab(184, 38, 'P', 'P', 20, ORANGE, 'end') +
+      lab(388, 34, 'PA = PB', 'PA = PB', 18, ORANGE, 'end');
+    return S.card(s, 220);
+  })();
+  /* check: line d through midpoint I at 68° to AB; M on d, 110 px above-right of I: MA ≈ 190.8 px, MB ≈ 128.9 px */
+  var figTilted = (function () {
+    var A = { x: 80, y: 168 }, B = { x: 320, y: 168 }, I = { x: 200, y: 168 }, t = 68 * Math.PI / 180;
+    var M = { x: 200 + 110 * Math.cos(t), y: 168 - 110 * Math.sin(t) };
+    var d0 = { x: 200 - 32.4 * Math.cos(t), y: 168 + 32.4 * Math.sin(t) }, d1 = { x: 200 + 139 * Math.cos(t), y: 168 - 139 * Math.sin(t) };
+    var s = '<line class="seg-ab" x1="80" y1="168" x2="320" y2="168" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<line class="line-d" x1="' + d0.x.toFixed(1) + '" y1="' + d0.y.toFixed(1) + '" x2="' + d1.x.toFixed(1) + '" y2="' + d1.y.toFixed(1) + '" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' +
+      m.tick(A, I, 1, INK) + m.tick(I, B, 1, INK) + m.arc(I, 30, 0, 68, BLUE, 3) +
+      m.ln(M, A, ORANGE, 3, '8 6') + m.ln(M, B, ORANGE, 3, '8 6') +
+      '<circle class="pt-m" cx="' + M.x.toFixed(1) + '" cy="' + M.y.toFixed(1) + '" r="6" fill="' + ORANGE + '"/>' + '<circle cx="200" cy="168" r="5" fill="' + INK + '"/>' +
+      lab(66, 174, 'A', 'A', 20, INK, 'end') + lab(334, 174, 'B', 'B', 20, INK, 'start') + lab(196, 194, 'I', 'I', 20, INK, 'end') +
+      lab(M.x + 14, M.y + 10, 'M', 'M', 20, ORANGE, 'start') + lab(d1.x - 12, d1.y + 8, 'd', 'd', 20, RED, 'end') + lab(252, 160, '68°', '68°', 18, BLUE, 'start');
+    return S.card(s, 220);
+  })();
+
   /* Câu p-apex mượn khung hình H.4.62 (SGK in 81) nhưng đổi số: DE = DF = 4 cm, ∠E = 70° ⇒ ∠D = 40°.
      Dựng bằng sceneApex(40, 4) nên góc đo lại từ toạ độ đúng 70°, khớp chữ. */
   var figPractice = (function () {
@@ -163,7 +195,7 @@
   })();
 
   KL.registerLesson({
-    id: 'm7-isosceles', version: 4, minutes: 30, owner: 'Qoder-dot10',
+    id: 'm7-isosceles', version: 5, minutes: 30, owner: 'Qoder-dot10',
     summary: q('Tam giác cân gấp đôi theo một nếp duy nhất. Vì sao hai góc đáy luôn bằng nhau, và nếp gấp ấy đặc biệt thế nào?',
       'An isosceles triangle folds once, perfectly. Why are the base angles equal, and what is special about that fold line?'),
     terms: [
@@ -230,6 +262,15 @@
             tile(figNotBisect, 'Đường đỏ vuông góc AB tại B, đường xanh lục đi qua trung điểm; đoạn MA một vạch dài hơn MB hai vạch.', 'A red line perpendicular to AB at B, a green line through the midpoint; the single-mark MA is longer than the double-mark MB.', 'Vuông góc thôi chưa đủ: phải vuông góc tại trung điểm mới là trung trực.', 'Perpendicular alone is not enough: it must be perpendicular at the midpoint.'),
             tile(figConverseBisect, 'Đoạn AB, đường đỏ d; điểm M phía trên có MA, MB cùng một vạch, điểm N phía dưới có NA, NB cùng hai vạch, cả hai nằm trên d.', 'Segment AB and the red line d; M above with MA, MB both single-marked, N below with NA, NB both double-marked, both on d.', 'Ngược lại, điểm cách đều A và B thì nằm trên trung trực. Trung trực là tập hợp mọi điểm cách đều hai mút.', 'Conversely, a point equally far from A and B lies on the bisector. The bisector is the set of all such points.')
           ] },
+          { type: 'figure', svg: figCompassPA,
+            alt: q('Đoạn AB với hai cung compa cùng bán kính cắt nhau tại M và N tạo đường trung trực vuông góc tại trung điểm I; điểm P trên đường đó có PA = PB.', 'Segment AB with two equal-radius compass arcs intersecting at M and N to form the perpendicular bisector through midpoint I, with point P showing PA = PB.'),
+            caption: q('Vẽ hai cung cùng bán kính tâm A, B cắt nhau tại M, N; mọi điểm P trên MN đều có PA = PB.', 'Draw two equal-radius arcs from A and B meeting at M and N; every point P on MN satisfies PA = PB.') },
+          { type: 'check', question: ask('m7-iso-chk-midpoint-only', 'explain', 'Đường thẳng d đi qua trung điểm I của đoạn AB nhưng tạo với AB góc 68°. Lấy điểm M trên d, ở phía trên AB, MA và MB có bằng nhau không?', 'Line d passes through the midpoint I of segment AB at a 68° angle. For a point M on d above AB, does MA equal MB?', [
+            option('Không bằng nhau, vì d không vuông góc AB nên chưa phải đường trung trực', 'Not equal, because d is not perpendicular to AB and is not its perpendicular bisector', 'Đúng. Đường trung trực phải vừa đi qua trung điểm vừa vuông góc với AB. Điểm M không nằm trên đường trung trực nên MA ≠ MB.', 'Right. A perpendicular bisector must pass through the midpoint and be perpendicular to AB. Since M is not on it, MA ≠ MB.', true),
+            option('Bằng nhau, vì d đã chia đôi đoạn AB tại trung điểm I', 'Equal, because d splits AB in half at midpoint I', 'Chỉ đi qua trung điểm I chưa đủ. Khi đường d bị nghiêng, điểm M bị kéo lại gần một đầu mút hơn đầu kia nên MA ≠ MB.', 'Passing through midpoint I alone is not enough. Tilting line d pulls M closer to one endpoint than the other, so MA ≠ MB.'),
+            option('Bằng nhau nếu M ở rất xa I', 'Equal if M is very far from I', 'Dù M ở gần hay rất xa I trên đường d, M vẫn không nằm trên đường trung trực của AB nên MA ≠ MB.', 'Whether M is near or very far from I along d, M still does not lie on AB\'s perpendicular bisector, so MA ≠ MB.')
+          ], 'Chỉ những điểm nằm trên đường trung trực (vừa qua trung điểm I vừa vuông góc với AB) mới cách đều A và B.', 'Only points on the perpendicular bisector (both through midpoint I and perpendicular to AB) are equidistant from A and B.',
+            pic(figTilted, 'Đoạn AB có trung điểm I, đường thẳng d qua I nghiêng 68° chứa điểm M ở phía trên AB nối tới A và B.', 'Segment AB with midpoint I, line d through I tilted at 68°, and point M on d above AB joined to A and B.')) },
           { type: 'callout', kind: 'myth', text: q('**Tam giác nào cũng gấp được như thế.** Ở tam giác thường, đường qua trung điểm cạnh đáy không vuông góc, nên điểm trên đó không cách đều hai mút. Chỉ tam giác cân mới có nếp gấp này.', '**Every triangle folds like that.** In a scalene triangle the midpoint line is not square to the base, so its points are not equally far from the ends. Only an isosceles triangle has this fold.') }
         ]
       },

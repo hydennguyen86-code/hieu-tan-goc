@@ -78,6 +78,34 @@
       draw(pair.right, [290, 100], 29, 0, 'DEF', [[0, 1], [0]], true) +
       label(200, 182, '∠A = ∠D');
   })());
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 1, CC BY 4.0; words and pictures our own) ---------- */
+  /* Sides 5, 6, 7 cm at 20 px/cm. Left ΔABC; right triangle = its mirror image across x = 200. */
+  var MIR = { A: [88.3, 84], B: [34, 168], C: [174, 168] };
+  function mirror(p) { return [Math.round((400 - p[0]) * 10) / 10, p[1]]; }
+  function tri567(p, fill, stroke, cls) {
+    return '<polygon class="' + cls + '" points="' + p.map(function (v) { return v.join(','); }).join(' ') + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  var GREEN = '#15803d', ORANGE = '#c2410c', VBLUE = '#2563eb';
+  var figFlipOrder = S.card((function () {
+    var A = MIR.A, B = MIR.B, C = MIR.C, D = mirror(A), E = mirror(B), F = mirror(C);
+    var dot = function (p, c) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="' + c + '"/>'; };
+    return tri567([A, B, C], '#e0f2fe', BLUE, 'tri-abc') + tri567([D, E, F], '#fff7ed', GOLD, 'tri-def') +
+      '<line x1="200" y1="40" x2="200" y2="176" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>' +
+      '<path d="M150,52 Q200,22 250,52" fill="none" stroke="#94a3b8" stroke-width="3"/><path d="M250,52 l-13,-2 M250,52 l-5,-12" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' +
+      dot(A, VBLUE) + dot(D, VBLUE) + dot(B, GREEN) + dot(E, GREEN) + dot(C, ORANGE) + dot(F, ORANGE) +
+      label(A[0], 70, 'A', 'A', 20, VBLUE) + label(D[0], 70, 'D', 'D', 20, VBLUE) + label(22, 190, 'B', 'B', 20, GREEN) + label(378, 190, 'E', 'E', 20, GREEN) +
+      label(184, 190, 'C', 'C', 20, ORANGE) + label(216, 190, 'F', 'F', 20, ORANGE) +
+      label(200, 214, 'A↔D, B↔E, C↔F ⇒ ΔABC = ΔDEF', 'A↔D, B↔E, C↔F ⇒ ΔABC = ΔDEF', 20, INK);
+  })(), 224);
+  /* check: same two triangles, right one named F (top), E, D: no colours, so the order is not given away */
+  var figWrongOrder = S.card((function () {
+    var A = MIR.A, B = MIR.B, C = MIR.C, F = mirror(A), E = mirror(B), D = mirror(C);
+    return tri567([A, B, C], '#e0f2fe', BLUE, 'tri-abc') + tri567([F, E, D], '#e0f2fe', BLUE, 'tri-fed') +
+      label(A[0], 72, 'A', 'A', 20) + label(22, 190, 'B', 'B', 20) + label(186, 190, 'C', 'C', 20) +
+      label(F[0], 72, 'F', 'F', 20) + label(378, 190, 'E', 'E', 20) + label(214, 190, 'D', 'D', 20) +
+      label(46, 124, '5', '5', 20, GOLD) + label(104, 190, '7', '7', 20, GOLD) + label(144, 124, '6', '6', 20, GOLD) +
+      label(354, 124, '5', '5', 20, GOLD) + label(296, 190, '7', '7', 20, GOLD) + label(256, 124, '6', '6', 20, GOLD);
+  })());
   var figMap = S.card(label(200, 33, 'Tam giác bằng nhau', 'Congruent triangles', 22) +
     '<path d="M200,65V91M75,91H325M75,91V108M200,91V108M325,91V108" fill="none" stroke="#94a3b8" stroke-width="3"/>' +
     draw(EXACT, [72, 149], 17, 0, null, EVIDENCE.sss) +
@@ -141,7 +169,7 @@
   }
 
   KL.registerLesson({
-    id: 'm7-congruent-triangles', version: 5, minutes: 35,
+    id: 'm7-congruent-triangles', version: 6, minutes: 35,
     summary: q('Xoay hai miếng bìa hình tam giác. Khi nào chúng chồng khít lên nhau? Vì sao chỉ cần kiểm tra ba yếu tố?', 'Turn two triangle cutouts. When do they fit exactly? Why can three facts be enough to tell?'),
     terms: [
       q('góc trong', 'interior angle'), q('hai tam giác bằng nhau', 'congruent triangles'),
@@ -185,6 +213,9 @@
             tile(figSAS, 'Cạnh AB, AC và góc A tương ứng với DE, DF và góc D.', 'AB, AC and angle A correspond to DE, DF and angle D.', 'c.g.c. Hai cặp cạnh bằng nhau và hai góc xen giữa bằng nhau.', 'SAS. Match two side lengths and the angle between those sides.'),
             tile(figASA, 'Cạnh AB và hai góc ở A, B tương ứng với DE và hai góc ở D, E.', 'AB and the angles at A and B correspond to DE and the angles at D and E.', 'g.c.g. Một cặp cạnh bằng nhau và hai cặp góc kề cạnh đó bằng nhau.', 'ASA. Match one side and the angles at its two ends.')
           ] },
+          { type: 'figure', svg: figFlipOrder,
+            alt: q('Hai tam giác bằng nhau ABC và DEF lật đối xứng qua trục giữa, ba cặp đỉnh tương ứng A–D, B–E, C–F tô cùng màu.', 'Two congruent triangles ABC and DEF mirrored across the centre line with matching vertex pairs A–D, B–E and C–F colour-coded.'),
+            caption: q('Lật cho hai tam giác chồng khít: đỉnh nào đè lên nhau thì viết cùng vị trí trong ΔABC = ΔDEF.', 'Flip one triangle to fit over the other: matching vertices must sit in the same order in ΔABC = ΔDEF.') },
           { type: 'figure', svg: figCounter,
             alt: q('Hai tam giác có AB bằng DE, BC bằng EF, góc A bằng góc D, nhưng AC và DF khác nhau.', 'Two triangles have AB equal to DE, BC equal to EF and angle A equal to angle D, but AC differs from DF.'),
             caption: q('Cùng hai cạnh AB, BC và góc A. Vì góc xen giữa là góc B nên cặp này không đủ điều kiện c.g.c.', 'The triangles match AB, BC and angle A. The included angle is at B, so these facts do not meet SAS.') },
@@ -193,7 +224,13 @@
             option('Góc A', 'Angle A', 'Hai cạnh cùng gặp nhau ở A.', 'The two sides meet at A.', true),
             option('Góc B', 'Angle B', 'Cạnh AC không đi qua B.', 'Side AC does not pass through B.'),
             option('Góc C', 'Angle C', 'Cạnh AB không đi qua C.', 'Side AB does not pass through C.')
-          ], 'Tìm đỉnh chung của hai cạnh để biết góc xen giữa.', 'Find where the two sides meet to identify the included angle.') }
+          ], 'Tìm đỉnh chung của hai cạnh để biết góc xen giữa.', 'Find where the two sides meet to identify the included angle.') },
+          { type: 'check', question: ask('m7-ct-chk-err-order', 'find-error', 'Hai tam giác ΔABC và ΔDEF có AB = FE = 5 cm, BC = ED = 7 cm, CA = DF = 6 cm. Hùng viết ΔABC = ΔDEF. Hùng sai ở đâu?', 'Triangles ABC and DEF have AB = FE = 5 cm, BC = ED = 7 cm, and CA = DF = 6 cm. Hung writes ΔABC = ΔDEF. What is his mistake?', [
+            option('Viết sai thứ tự đỉnh: phải viết ΔABC = ΔFED', 'Wrong vertex order: it must be ΔABC = ΔFED', 'Đúng. Cạnh AB = FE và CA = DF nên đỉnh A ứng với F, B ứng với E, C ứng với D ⇒ viết đúng là ΔABC = ΔFED.', 'Right. Since AB = FE and CA = DF, A matches F, B matches E, and C matches D, giving ΔABC = ΔFED.', true),
+            option('Chưa biết góc nào bằng nhau nên chưa kết luận được', 'No equal angles are given so they cannot be congruent', 'Có đủ ba cặp cạnh bằng nhau là đủ kết luận theo trường hợp c.c.c; lỗi của Hùng chỉ là xếp sai thứ tự đỉnh.', 'Three matching pairs of sides already prove congruence by SSS; Hung\'s mistake is only the vertex order.'),
+            option('Hùng viết đúng vì hai tam giác có đủ ba cạnh bằng nhau', 'Hung is right because all three pairs of sides match', 'Nếu viết ΔABC = ΔDEF thì suy ra AB = DE, nhưng thực tế AB = 5 cm còn DE = 7 cm (khác nhau).', 'Writing ΔABC = ΔDEF implies AB = DE, whereas AB = 5 cm and DE = 7 cm do not match.')
+          ], 'A chung giữa hai cạnh 5 cm và 6 cm; F cũng chung giữa FE (5 cm) và DF (6 cm), nên A ứng với F. Tương tự B ↔ E, C ↔ D ⇒ ΔABC = ΔFED.', 'Vertex A meets the 5 cm and 6 cm sides, just like F meets FE (5 cm) and DF (6 cm), so A ↔ F, B ↔ E, C ↔ D, giving ΔABC = ΔFED.',
+            pic(figWrongOrder, 'Hai tam giác ABC và DEF có ba cạnh lần lượt 5 cm, 6 cm, 7 cm với AB = FE = 5 cm, BC = ED = 7 cm, CA = DF = 6 cm.', 'Triangles ABC and DEF with sides 5 cm, 6 cm and 7 cm where AB = FE = 5 cm, BC = ED = 7 cm, and CA = DF = 6 cm.')) }
         ]
       },
       summary: {

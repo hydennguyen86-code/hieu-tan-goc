@@ -151,8 +151,25 @@
   }
   var figMap = mapFig();
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 1, CC BY 4.0; words and picture our own) ---------- */
+  /* check what-if: right triangles MNP (at M) and XYZ (at X); MN = XY = 80 px, MP = XZ = 110 px, so ∠P = ∠Z = atan(80 / 110) ≈ 36°.
+     Only the leg MN = XY and the opposite angles P, Z are marked; ∠N, ∠Y stay blank (that is the step to find). */
+  var figOppAngle = S.card((function () {
+    function one(x0, names, cls) {
+      var R = [x0, 172], N = [x0 + 80, 172], P = [x0, 62], s = '';
+      s += '<polygon class="' + cls + '" points="' + [R, N, P].map(function (v) { return v.join(','); }).join(' ') + '" fill="#ccfbf1" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M' + x0 + ',158 H' + (x0 + 14) + ' V172" fill="none" stroke="' + INK + '" stroke-width="2.5"/>';
+      s += '<line x1="' + (x0 + 40) + '" y1="164" x2="' + (x0 + 40) + '" y2="180" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>';
+      var a = Math.atan2(80, 110), r = 30;   // arc at P between PM (straight down) and PN
+      s += '<path d="M' + x0 + ',' + (62 + r) + ' A' + r + ',' + r + ' 0 0 0 ' + (x0 + r * Math.sin(a)).toFixed(1) + ',' + (62 + r * Math.cos(a)).toFixed(1) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>';
+      s += lab(x0 - 14, 194, names[0], names[0], 20) + lab(x0 + 94, 194, names[1], names[1], 20) + lab(x0, 50, names[2], names[2], 20);
+      return s;
+    }
+    return one(40, ['M', 'N', 'P'], 'tri-mnp') + one(232, ['X', 'Y', 'Z'], 'tri-xyz');
+  })(), 220);
+
   KL.registerLesson({
-    id: 'm7-right-triangle-congruence', version: 4, minutes: 30,
+    id: 'm7-right-triangle-congruence', version: 5, minutes: 30,
     summary: q('Tam giác vuông đã có sẵn một góc 90°, nên chỉ cần hai dữ kiện nữa là kết luận bằng nhau. Bộ nào đủ?',
       'A right triangle already gives a 90° angle, so two more facts can be enough. Which pairs work?'),
     terms: [
@@ -215,7 +232,13 @@
             option('Vì cả hai tam giác đều có góc vuông.', 'Because both triangles have a right angle.', 'Góc vuông tam giác nào cũng có, tự nó không làm hai tam giác bằng nhau.', 'Every right triangle has one; on its own it proves nothing.'),
             option('Vì BC và EF là cạnh dài nhất.', 'Because BC and EF are the longest sides.', 'Biết cạnh nào dài nhất chỉ là thứ tự, chưa phải cặp bằng nhau.', 'Knowing the longest side is only an ordering, not an equality.')
           ], 'Đọc xem dữ kiện đã cho chạm tới những yếu tố nào của hai tam giác.', 'Check which elements of the two triangles the givens actually touch.',
-            pic(figHuyenGon, 'Hai tam giác vuông có cạnh huyền đánh ba vạch và góc nhọn B, B\' tô tím.', 'Two right triangles with marked hypotenuses and shaded angles at B and B\'.')) }
+            pic(figHuyenGon, 'Hai tam giác vuông có cạnh huyền đánh ba vạch và góc nhọn B, B\' tô tím.', 'Two right triangles with marked hypotenuses and shaded angles at B and B\'.')) },
+          { type: 'check', question: ask('m7-rtc-chk-whatif-opposite-angle', 'what-if', 'ΔMNP vuông tại M và ΔXYZ vuông tại X có MN = XY. Thay NP = YZ bằng góc nhọn đối diện ∠P = ∠Z, hai tam giác còn bằng nhau không?', 'Right triangles MNP (at M) and XYZ (at X) have equal legs MN = XY. If NP = YZ is replaced by opposite acute angles ∠P = ∠Z, are they still congruent?', [
+            option('Vẫn bằng nhau, vì ∠N = ∠Y (cạnh góc vuông – góc nhọn kề)', 'Still congruent, since ∠N = ∠Y (leg and adjacent acute angle)', 'Đúng. Vì ∠N = 90° − ∠P = 90° − ∠Z = ∠Y, hai tam giác có cạnh góc vuông MN = XY và góc nhọn kề ∠N = ∠Y bằng nhau.', 'Right. In right triangles, ∠N = 90° − ∠P = 90° − ∠Z = ∠Y, giving equal legs MN = XY and equal adjacent acute angles ∠N = ∠Y.', true),
+            option('Không, vì góc P không kề với cạnh MN', 'No, because angle P is not adjacent to side MN', 'Tuy ∠P đối diện MN, nhưng biết ∠P = ∠Z ta suy ngay được góc kề ∠N = 90° − ∠P = ∠Y, đủ điều kiện cạnh góc vuông – góc nhọn kề.', 'Although ∠P is opposite MN, ∠P = ∠Z immediately gives adjacent angle ∠N = 90° − ∠P = ∠Y, proving congruence.'),
+            option('Chỉ bằng nhau khi góc P bằng 45°', 'Only congruent if angle P is 45°', 'Hệ thức ∠N = 90° − ∠P đúng với mọi góc nhọn P bất kì, không riêng gì 45°.', 'The relation ∠N = 90° − ∠P holds for every acute angle P, not only 45°.')
+          ], 'Vì ∠P = ∠Z nên góc nhọn còn lại ∠N = 90° − ∠P = 90° − ∠Z = ∠Y. Cùng với MN = XY, hai tam giác vuông bằng nhau theo cạnh góc vuông – góc nhọn kề.', 'Since ∠P = ∠Z, we get ∠N = 90° − ∠P = 90° − ∠Z = ∠Y. With MN = XY, the right triangles are congruent by leg and adjacent acute angle.',
+            pic(figOppAngle, 'Hai tam giác vuông MNP (tại M) và XYZ (tại X) đánh dấu cạnh góc vuông MN bằng XY và góc nhọn đối diện P bằng Z.', 'Right triangles MNP (at M) and XYZ (at X) marked with equal legs MN and XY and equal opposite acute angles P and Z.')) }
         ]
       },
       /* 4 ---------------------------------------------------------------- */

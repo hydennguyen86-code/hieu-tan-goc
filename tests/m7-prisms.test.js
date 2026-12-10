@@ -89,3 +89,23 @@ test('all exercise answers, bilingual schema and choice uniqueness', () => {
     assert.equal(new Set(q.options.map((o) => o.text.vi)).size, q.options.length, q.id);
   }
 });
+
+/* Đợt nguồn mở 3 (IM 6–8 v3, chỉ lấy ý): hình khai triển hộp 4 × 3 × 2 cm và câu kiểm m7-pri-chk-net-prism. Kích thước đo lại từ toạ độ. */
+test('nguồn mở đợt 3: box net at 24 px/cm and the 3-face strip at 20 px/cm', () => {
+  const rects = (svg, cls) => [...svg.matchAll(new RegExp('class="' + cls + '" x="([\\d.]+)" y="([\\d.]+)" width="([\\d.]+)" height="([\\d.]+)"', 'g'))].map((m) => m.slice(1).map(Number));
+  const fig = steps.why.blocks.find((b) => b.type === 'figure' && /class="side"/.test(b.svg));
+  assert.ok(fig);
+  const side = rects(fig.svg, 'side'), base = rects(fig.svg, 'base');
+  assert.deepEqual(side.map((r) => r[2] / 24), [4, 3, 4, 3]);
+  side.forEach((r) => assert.equal(r[3] / 24, 2));
+  for (let i = 1; i < side.length; i++) assert.equal(side[i][0], side[i - 1][0] + side[i - 1][2], 'faces touch');
+  assert.equal(side.reduce((t, r) => t + r[2], 0) / 24, 2 * (4 + 3));
+  assert.equal(base.length, 2); base.forEach((r) => assert.deepEqual([r[2] / 24, r[3] / 24], [4, 3]));
+  assert.equal(14 * 2, 28); assert.match(fig.svg, /14 × 2 = 28 cm²/);
+  assert.equal(answer('m7-pri-chk-net-prism'), 'Dài 9 cm, rộng 5 cm (chu vi đáy × chiều cao)');
+  const q = questions.find((x) => x.id === 'm7-pri-chk-net-prism');
+  const strip = rects(q.figure.svg, 'strip');
+  assert.equal(strip.length, 3);
+  assert.equal(strip.reduce((t, r) => t + r[2], 0) / 20, 3 * 3); strip.forEach((r) => assert.equal(r[3] / 20, 5));
+  [fig.svg, q.figure.svg].forEach((svg) => [...svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18)));
+});

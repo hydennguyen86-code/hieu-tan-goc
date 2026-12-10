@@ -123,3 +123,22 @@ test('"looks parallel" picture: the tilt written in its caption and alt is the t
     }));
   });
 });
+
+/* Đợt nguồn mở 3 (IM 6–8 v3, chỉ lấy ý): câu cổng sắt góc trong cùng phía, version 5. Góc tính lại từ toạ độ hình. */
+test('nguồn mở đợt 3: gate co-interior angle, picture matches 56° and the answer 124°', () => {
+  const L = KL.lessons['m7-parallel'];
+  assert.equal(L.version, 5);
+  const q = L.steps.apply.questions.find((x) => x.id === 'm7-par-apply-gate-cointerior');
+  assert.ok(q); assert.equal(q.kind, 'real-world');
+  assert.equal(q.options.filter((o) => o.correct)[0].text.vi, '124°');
+  assert.equal(180 - 56, 124);
+  const c = q.figure.svg.match(/class="bar-c" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/).slice(1).map(Number);
+  const a = q.figure.svg.match(/class="bar-a" x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/).slice(1).map(Number);
+  const b = q.figure.svg.match(/class="bar-b" x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/).slice(1).map(Number);
+  assert.equal(a[0], a[1]); assert.equal(b[0], b[1]);
+  const deg = Math.atan2(c[3] - c[1], c[0] - c[2]) / RAD;   // angle between c and the horizontal bars
+  assert.ok(Math.abs(deg - 56) < 0.1, 'c makes 56° with b: ' + deg);
+  assert.ok(Math.abs((180 - deg) - 124) < 0.1);
+  [...q.figure.svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18));
+  assert.match(q.prompt.vi, /minh hoạ/);
+});

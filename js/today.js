@@ -40,7 +40,7 @@
     S('ang-pair', 'm7-angles', 'góc đối đỉnh với góc kề bù', 'vertical angles and supplementary adjacent angles', 'c-adj p-sort p-fan p-whatif p-total p-compute p-multi a-chair a-scissors a-angle-sort'),
     S('ang-proof', 'm7-angles', 'lập luận thay cho đo góc', 'reasoning instead of measuring angles', 'c-proof p-measure a-measure a-own'),
     S('ang-bisect', 'm7-angles', 'tia phân giác của góc', 'the bisector of an angle', 'p-bisect a-bisect'),
-    S('par-pairs', 'm7-parallel', 'cặp góc so le trong, đồng vị', 'alternate and corresponding angle pairs', 'c-corr p-recog-z p-recog-f p-connect p-multi a-shelf p-pair-sort'),
+    S('par-pairs', 'm7-parallel', 'cặp góc so le trong, đồng vị', 'alternate and corresponding angle pairs', 'c-corr p-recog-z p-recog-f p-connect p-multi a-shelf p-pair-sort m7-par-apply-gate-cointerior'),
     S('par-test', 'm7-parallel', 'cách dùng góc để kiểm tra hai đường song song', 'using angles to test whether two lines are parallel', 'c-sign p-reverse p-whatif5 p-compute a-rail a-eye a-test-order a-own'),
     S('prop-cross', 'm7-proportion', 'nhân chéo trong tỉ lệ thức', 'cross-multiplying in a proportion', 'c-ratio p-cross p-error p-whatif p-four p-x a-flag a-lemon a-photo m7-prp-whatif-add-same m7-prp-apply-paint-tape a-own'),
     S('prop-share', 'm7-proportion', 'chia theo tỉ lệ bằng dãy tỉ số bằng nhau', 'sharing in a ratio with equal ratios', 'c-share p-sum p-split a-trees'),
@@ -59,9 +59,9 @@
     S('gr-measure', 'm7-geo-real', 'đo gián tiếp bằng tam giác bằng nhau và tam giác cân', 'indirect measurement with congruent and isosceles triangles', 'c-roof p-case p-apex p-wrong-stake p-connect a-awning a-pond a-river-order'),
     S('gr-shortest', 'm7-geo-real', 'đường ngắn nhất và điều kiện ghép khung tam giác', 'shortest paths and when bars close into a triangle', 'c-bars p-carpenter p-closer p-third-bar a-pipe p-bar-sort a-own'),
     S('cong-sum', 'm7-congruent-triangles', 'tổng ba góc của tam giác', 'the angle sum of a triangle', 'p-angle p-equal-base p-two-obtuse p-sum-error a-plot'),
-    S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included p-scale p-ssa p-order p-asa a-frames a-hinge a-case-sort a-proof-order a-own'),
+    S('cong-case', 'm7-congruent-triangles', 'các trường hợp bằng nhau của tam giác', 'the congruence cases for triangles', 'c-included m7-ct-chk-err-order p-scale p-ssa p-order p-asa a-frames a-hinge a-case-sort a-proof-order a-own'),
     S('box-cube', 'm7-prisms', 'hình hộp chữ nhật, hình lập phương: yếu tố và thể tích', 'rectangular prisms and cubes: parts and volume', 'p-cube p-cube-volume p-box-parts'),
-    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-net a-cover'),
+    S('prism-faces', 'm7-prisms', 'mặt, cạnh và hình khai triển của lăng trụ', 'faces, edges and nets of prisms', 'c-count p-net a-cover m7-pri-chk-net-prism'),
     S('prism-volume', 'm7-prisms', 'thể tích lăng trụ đứng', 'volume of right prisms', 'p-double a-trapezium a-own'),
     S('prism-lateral', 'm7-prisms', 'diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng', 'lateral area of boxes, cubes and right prisms', 'p-lateral-box p-lateral-err p-lateral-shape a-lateral-prism a-lateral-cube a-box-paper'),
     /* lessons of the đợt 8 handoff (PR #22) */
@@ -78,7 +78,7 @@
     /* m7-data-problems (T7-TK-3; Gemini soạn, Claude rà) */
     S('dp-check', 'm7-data-problems', 'số liệu vô lí và biểu đồ gây hiểu lầm', 'invalid data and misleading charts', 'c-pie-total c-axis-line p-connect p-pie-105 p-axis-zero p-walkers p-negative a-battery a-sample p-error-sort a-own'),
     S('dp-decide', 'm7-data-problems', 'cách đặt câu hỏi và quyết định từ dữ liệu', 'asking statistical questions and deciding from data', 'p-question p-electric a-juice a-check-order'),
-    S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg p-name p-hyp p-role p-connect p-turn a-ladder a-shelf a-rt-case-sort a-own'),
+    S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg m7-rtc-chk-whatif-opposite-angle p-name p-hyp p-role p-connect p-turn a-ladder a-shelf a-rt-case-sort a-own'),
     S('rt-angle', 'm7-right-triangle-congruence', 'hai góc nhọn của tam giác vuông', 'the two acute angles of a right triangle', 'p-angle p-lan p-half a-lean a-card'),
     S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),
     S('pop-mul', 'm7-polynomial-operations', 'cách nhân đơn thức, đa thức', 'multiplying monomials and polynomials', 'c-area p-mul-missing p-mono-dist p-exp-rule a-path a-age m7-pop-chk-area-grid m7-pop-whatif-sign m7-pop-apply-bed-area m7-pop-apply-path-2m'),
@@ -86,16 +86,16 @@
     S('pdiv-mono', 'm7-polynomial-division', 'chia đơn thức cho đơn thức, đa thức cho đơn thức', 'dividing a monomial or a polynomial by a monomial', 'c-mono c-poly-mono p-mono-err p-whatif-mono p-poly-terms a-wall'),
     S('pdiv-long', 'm7-polynomial-division', 'chia đa thức một biến: thương, dư và thử lại', 'long division of polynomials: quotient, remainder and checking', 'c-long-first c-check-div p-long-sub p-stop p-divisible p-connect p-order a-tiles a-candy a-own m7-pd-chk-area-side m7-pd-apply-yard-width m7-pd-apply-tiles-rem'),
     S('aexpr-words', 'm7-algebraic-expressions', 'lập biểu thức đại số từ lời văn, tình huống', 'writing an algebraic expression from words or a situation', 'c-words c-tickets c-perim p-half p-price-up p-match p-shorthand p-walk a-phone a-fence a-age p-expr-order a-own m7-ae-whatif-walk m7-ae-err-bracket m7-ae-apply-notebook m7-ae-apply-gate'),
-    S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board a-find-centroid-order'),
+    S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board a-find-centroid-order m7-tmb-apply-shelf-centroid'),
     S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
     S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count p-centroid-incenter-sort a-own'),
     /* đợt 10 lessons finished in lop7-hoan-tat-dot10 */
     S('ot-order', 'm7-order-transpose', 'thứ tự thực hiện các phép tính', 'the order of operations', 'c-value p-order-ops p-priority p-steps p-class p-whatif p-connect a-flowers'),
     S('ot-move', 'm7-order-transpose', 'quy tắc chuyển vế khi tìm x', 'the transposing rule when solving for x', 'c-move p-error p-solve a-banh a-check a-own m7-ot-chk-balance-op m7-ot-apply-notebooks-change m7-ot-apply-banh-meat'),
     S('iso-angle', 'm7-isosceles', 'góc ở đáy và góc ở đỉnh của tam giác cân', 'base angles and the apex angle of an isosceles triangle', 'w-base p-apex p-base p-eq p-multi p-connect p-myth p-iso-sort a-own'),
-    S('iso-axis', 'm7-isosceles', 'trục đối xứng và đường trung trực của tam giác cân', 'the axis of symmetry and perpendicular bisector of an isosceles triangle', 'p-parts a-fold a-missing a-cake a-roof a-fold-order'),
+    S('iso-axis', 'm7-isosceles', 'trục đối xứng và đường trung trực của tam giác cân', 'the axis of symmetry and perpendicular bisector of an isosceles triangle', 'p-parts a-fold a-missing a-cake a-roof a-fold-order m7-iso-chk-midpoint-only'),
     S('alt-foot', 'm7-triangle-perpendicular-altitudes', 'đường cao và trực tâm, nhất là trong tam giác tù', 'altitudes and the orthocentre, especially in obtuse triangles', 'c-foot c-where q-alt-def q-count q-foot q-where q-what q-alt-num q-bhc q-set-square a-orthocenter-sort'),
-    S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect a-well-circumcenter-order a-own'),
+    S('alt-circum', 'm7-triangle-perpendicular-altitudes', 'điểm cách đều ba đỉnh (giao ba đường trung trực)', 'the point equally far from the three vertices (where the perpendicular bisectors meet)', 'q-obis q-well q-connect a-well-circumcenter-order a-own m7-tpa-whatif-collinear m7-tpa-chk-err-altitudes'),
   ];
   SKILLS.forEach(function (s) { s.course = 'toan7'; });
   ['toan1', 'tnxh1', 'toan3', 'tnxh3', 'toan4', 'toan5', 'toan6', 'toan8', 'toan9', 'khoahoc4', 'khoahoc5', 'hoahoc6', 'vatly6', 'hoahoc7', 'vatly7', 'hoahoc8', 'vatly8', 'hoahoc9', 'vatly9', 'sinhhoc6', 'sinhhoc7', 'sinhhoc8', 'sinhhoc9'].forEach(function (course) {
