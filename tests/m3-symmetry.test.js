@@ -98,7 +98,7 @@ function fig(re) {
 test('bài đăng ký sạch: validator im lặng, không cảnh báo, version/owner đúng', () => {
   deepEq(Array.from(KL.validate.lesson(lesson)), []);
   deepEq(env.warnings, [], 'no registration warnings');
-  assert.equal(lesson.version, 4, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3)');
+  assert.equal(lesson.version, 5, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3); 10/12: nguồn mở đợt 3 (version 5)');
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
 });
@@ -127,7 +127,7 @@ test('đủ 7 bước; id câu hỏi, thẻ ôn, nhiệm vụ khám phá không 
   deepEq(steps.explore.tasks.map((t) => t.id), ['fold4', 'fold0', 'mirror', 'roll', 'stack']);
   assert.ok(steps.explore.tasks.every((t) => t.auto), 'nhiệm vụ do widget tự tick');
   assert.equal(steps.practice.questions.length, 8, 'rà 05/12: thêm p-corners (đỉnh khối lập phương, Toán 3 Bài 21)');
-  assert.equal(steps.apply.questions.length, 5, 'thêm trò a-sym-sort và câu tự nói a-own (open)');
+  assert.equal(steps.apply.questions.length, 6, 'thêm trò a-sym-sort, câu tự nói a-own (open) và m3-sym-apply-butterfly (10/12)');
   assert.equal(steps.review.cards.length, 9, 'rà 05/12: thêm r-cube');
 });
 
@@ -794,11 +794,12 @@ test('rà 05/12: đường đỏ “chéo” của hình chữ nhật đi đúng
   const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1.5;
   const onLine = (p, a, b) => Math.abs(cross(vec(a, b), vec(a, p))) / dist(a, b) < 1.5;
   const reds = (svg) => [...String(svg).matchAll(/<line class="no" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"/g)].map((x) => [[+x[1], +x[2]], [+x[3], +x[4]]]);
-  const rect = steps.why.blocks[1].items[1];
+  const chainOf = (vi) => steps.why.blocks.find((b) => b.type === 'chain' && b.title.vi === vi);
+  const rect = chainOf('Đếm đường gấp khít').items[1];
   const R = polygons(rect.svg)[0], rl = reds(rect.svg);
   assert.equal(rl.length, 2);
   R.forEach((corner) => assert.ok(rl.some(([a, b]) => onLine(corner, a, b)), 'góc ' + corner + ' không nằm trên đường chéo đỏ'));
-  const iso = steps.why.blocks[3].items[0];
+  const iso = chainOf('Còn mấy hình kia thì sao?').items[0];
   const I = polygons(iso.svg)[0], il = reds(iso.svg);
   assert.equal(il.length, 2);
   [I[1], I[2]].forEach((v) => assert.ok(il.some(([a, b]) => onLine(v, a, b)), 'đỉnh đáy ' + v + ' không nằm trên đường đỏ'));
@@ -812,4 +813,25 @@ test('rà 05/12: p-corners — khối lập phương 8 đỉnh (lỗi hay gặp:
   deepEq(q.commonErrors.map((e) => e.value), [6, 12]);
   const card = steps.review.cards.find((c) => c.id === 'r-cube');
   assert.match(card.back.vi, /6 mặt, 12 cạnh, 8 đỉnh/);
+});
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 4 Unit 7, idea only; see docs/spec-lop3/m3-symmetry.md). */
+test('nguồn mở đợt 3: paper fold, moved dot (2 vs 3 cells), butterfly with two same-colour lines', () => {
+  const b = steps.why.blocks;
+  assert.ok(b.length <= 14);
+  assert.equal(b[0].type, 'text'); assert.equal(b[1].id, 'm3-sym-fig-paper-fold');
+  const i = b.findIndex((x) => x.type === 'check' && x.question.id === 'm3-sym-check-whatif-dot');
+  assert.equal(b[i - 1].title.vi, 'Tìm nửa còn lại');
+  const dot = b[i].question;
+  assert.equal(dot.kind, 'what-if');
+  const d = [...dot.figure.svg.matchAll(/class="dot" data-from-line="(-?\d)" cx="([\d.]+)"/g)].map((m) => [+m[1], +m[2]]);
+  assert.deepEqual(d.map((x) => x[0]), [-2, 3]);
+  d.forEach(([n, cx]) => assert.equal(Math.round((cx - 200) / 34 + Math.sign(n) * 0.5), n, 'dot drawn in the cell it claims'));
+  assert.ok(dot.options.find((o) => o.correct).text.vi.startsWith('Không'));
+  const a = steps.apply.questions.map((q) => q.id);
+  assert.equal(a[a.indexOf('m3-sym-apply-butterfly') - 1], 'a-letter');
+  assert.ok(steps.apply.questions.filter((q) => q.type !== 'open').length <= 5);
+  const bf = steps.apply.questions.find((q) => q.id === 'm3-sym-apply-butterfly').figure.svg;
+  assert.equal((bf.match(/stroke-dasharray="8 6"/g) || []).length, 2);
+  assert.ok(!/#15803d|#dc2626/.test(bf), 'neither line is coloured as the answer');
 });
