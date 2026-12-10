@@ -100,6 +100,8 @@
     pickAll:        { vi: 'Chọn tất cả ý đúng', en: 'Select all that apply' },
     orderHelp:      { vi: 'Bấm mũi tên để sắp xếp theo đúng thứ tự', en: 'Use the arrows to put these in order' },
     classifyHelp:   { vi: 'Bấm một thẻ, rồi bấm vào nhóm của nó', en: 'Tap a card, then tap its group' },
+    keptRight:      { vi: 'Các mục đúng đã được giữ lại. Con chỉ cần sửa các mục còn lại.', en: 'The items you got right are kept. Fix only the rest.' },
+    keptItem:       { vi: 'Đã đúng, được giữ lại', en: 'Right, kept in place' },
     yourAnswer:     { vi: 'Đáp số của con', en: 'Your answer' },
     missed:         { vi: 'Con bỏ sót:', en: 'You missed:' },
     kind_explain:   { vi: 'Giải thích', en: 'Explain' },

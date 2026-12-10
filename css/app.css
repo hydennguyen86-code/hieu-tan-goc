@@ -203,6 +203,12 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .35rem; text-al
 .cl-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem; }
 .cl-zone { border: 2px solid var(--subj); border-radius: 14px; padding: .5rem; min-height: 110px; background: var(--subj-soft); cursor: pointer; } .cl-zone-title { font-weight: 800; margin-bottom: .4rem; } .cl-zone-items { display: flex; flex-wrap: wrap; gap: .35rem; }
 .cl-item { padding: .4rem .7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; font-size: .9rem; text-align: left; } .cl-sel { border-color: var(--primary); background: var(--info-soft); box-shadow: 0 0 0 3px #bfdbfe; }
+/* retry after a wrong try: items already right stay put, locked (components.js question(): classify / order) */
+.kept-mark { display: inline-grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ok); color: #fff; }
+.cl-item.cl-kept { position: relative; display: inline-flex; align-items: center; gap: .35rem; border-color: var(--ok); background: var(--ok-soft); color: var(--ink); cursor: default; }
+.cl-has-pic.cl-kept { flex-direction: column; } .cl-has-pic.cl-kept .kept-mark { position: absolute; top: .2rem; right: .2rem; }
+.order-item.order-kept { border-color: var(--ok); background: var(--ok-soft); } .order-kept .kept-mark { margin-left: auto; }
+.order-kept .icon-btn:disabled { opacity: .2; }
 
 /* ---------- videos, PhET ---------- */
 .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .6rem; margin: .5rem 0; }

@@ -138,7 +138,9 @@ async function answer(page, lessonId, where, q, mode) {
     for (let i = 0; i < q.options.length; i++) if (q.options[i].correct) await box.locator('.opt[data-opt="' + i + '"]').click();
     await box.locator('[data-act="check"]').click();
   } else if (q.type === 'order') {
-    if (mode === 'wrong-first') { await box.locator('[data-act="check"]').click(); await ackRead(box); } // shuffled order is never the solved one
+    // shuffled order is never the solved one. On the retry, items already in their right place stay fixed ([data-kept], no arrows)
+    // and the arrows of the others jump over them, so bubbling each item up to its place still works.
+    if (mode === 'wrong-first') { await box.locator('[data-act="check"]').click(); await ackRead(box); }
     for (let target = 0; target < q.items.length; target++) {
       for (let guard = 0; guard < 20; guard++) {
         const order = await box.locator('.order-item').evaluateAll((els) => els.map((e) => +e.getAttribute('data-item')));
@@ -163,7 +165,9 @@ async function answer(page, lessonId, where, q, mode) {
       for (let i = 1; i < q.items.length; i++) await place(i, q.items[i].bucket);
       await box.locator('[data-act="check"]').click();
       await ackRead(box);
-      await place(0, q.items[0].bucket);
+      // the retry keeps the cards that were already in the right group (locked, [data-kept]); only the misplaced ones are back in the pool
+      const back = await box.locator('.cl-pool .cl-item').evaluateAll((els) => els.map((e) => +e.getAttribute('data-item')));
+      for (const i of back) await place(i, q.items[i].bucket);
     } else {
       for (let i = 0; i < q.items.length; i++) await place(i, q.items[i].bucket);
     }

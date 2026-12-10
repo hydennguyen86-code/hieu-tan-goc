@@ -269,6 +269,7 @@
       if (first === null) first = ok;
       if (ok) done = true;
       root_.setAttribute('data-done', done ? '1' : '0');
+      if (ok && track && G.getPending(prof, pkey)) G.clearPending(prof, pkey);   // e.g. items kept from an earlier wrong try
       var entry = null;
       if (track) {
         G.noteAnswer(prof, ok);
@@ -306,19 +307,34 @@
       later(next, ms + 40);
       return h('div.read-wrap', null, [bi(t('readFirst'), 'span', 'muted small'), bar]);
     }
-    /** Non-mcq types: lock, timed read of the feedback, then an explicit "I read it" before retrying. */
-    function lockRead(parts, text, unlock) {
+    /** Non-mcq types: lock, timed read of the feedback, then an explicit "I read it" before retrying.
+     *  keep (classify / order): what the child already got right, kept for the retry. It rides on the pending entry, so it
+     *  survives a reload both while locked ({ type: 'ack', keep }) and after the acknowledgement ({ type: 'keep', keep }). */
+    function lockRead(parts, text, unlock, keep) {
       setLocked(true);
-      if (track) { G.setPending(prof, pkey, { type: 'ack' }); persist(); }
+      if (track) { G.setPending(prof, pkey, keep ? { type: 'ack', keep: keep } : { type: 'ack' }); persist(); }
       var slot = h('div');
       clear(out).appendChild(fb(false, parts.concat([bi(t('firstOnly'), 'div', 'muted small'), slot])));
       slot.appendChild(readBar(text, function () {
         clear(slot).appendChild(button(t('readAck'), { kind: 'primary', act: 'read-ack', onClick: function () {
-          if (track) { G.noteAck(prof); G.clearPending(prof, pkey); persist(); }
+          if (track) { G.noteAck(prof); if (keep) G.setPending(prof, pkey, { type: 'keep', keep: keep }); else G.clearPending(prof, pkey); persist(); }
           setLocked(false); clear(out); unlock();
         } }));
       }));
     }
+
+    /** classify / order: a short id of the items on screen. Kept items are restored only when the very same items are shown. */
+    function itemsSig() {
+      var s = (q.items || []).map(function (it) { return (it.text ? it.text.vi + '|' + it.text.en : '') + '|' + (it.bucket || ''); }).join('#'), x = 5381;
+      for (var i = 0; i < s.length; i++) x = ((x * 33) ^ s.charCodeAt(i)) >>> 0;
+      return q.type + ':' + (q.items || []).length + ':' + x.toString(36);
+    }
+    function keptFrom(p) { return p && p.keep && p.keep.sig === itemsSig() ? p.keep : null; }
+    /** One short line on the retry: the right items stay, fix only the rest. */
+    function keptNote() {
+      clear(out).appendChild(h('div.fb.fb-info', { 'data-kept-note': '1' }, [icon('check', 20), bi(t('keptRight')), early ? speakBtn(t('keptRight')) : null]));
+    }
+    var resumeUnlock = null;   // set by classify / order: what to redraw when a reloaded lock is acknowledged
 
     var render = {
       mcq: function () {
@@ -503,34 +519,65 @@
         if (done) lock();
       },
 
+      /** Retry after a wrong try: every item that was already in its right place stays FIXED there (green, check mark, no
+       *  arrows). The arrows of the other items jump over fixed places, so only the wrong items swap among the free places. */
       order: function () {
         var idxs = q.items.map(function (o, i) { return i; });
+        var fixed = {};   // position -> true: right item in the right place on an earlier try, locked
         if (!done) { // shuffle, but never start in the solved order
           var guard = 0;
           do { idxs = KL.util.shuffle(idxs); guard++; } while (guard < 20 && idxs.every(function (v, i) { return v === i; }));
+          var k = keptFrom(pending);
+          if (k && Array.isArray(k.idxs) && k.idxs.length === idxs.length && k.idxs.slice().sort(function (x, y) { return x - y; }).every(function (v, i) { return v === i; })) {
+            idxs = k.idxs.slice();
+            (k.fixed || []).forEach(function (p) { if (idxs[p] === p) fixed[p] = true; });
+          }
         }
         var list = h('ol.order-list');
         body.appendChild(bi(t('orderHelp'), 'p', 'muted small'));
         body.appendChild(list);
-        function draw() {
+        function free(pos, dir) { for (var p = pos + dir; p >= 0 && p < idxs.length; p += dir) if (!fixed[p]) return p; return -1; }
+        function draw(focus) {
           clear(list);
           idxs.forEach(function (idx, pos) {
-            var up = h('button.icon-btn', { type: 'button', 'aria-label': 'up', 'data-move': 'up', disabled: done || pos === 0 }, icon('up', 18));
-            var down = h('button.icon-btn', { type: 'button', 'aria-label': 'down', 'data-move': 'down', disabled: done || pos === idxs.length - 1 }, icon('down', 18));
-            up.addEventListener('click', function () { if (!locked) swap(pos, pos - 1); });
-            down.addEventListener('click', function () { if (!locked) swap(pos, pos + 1); });
-            list.appendChild(h('li.order-item' + (q.items[idx].svg ? '.order-has-pic' : ''), { 'data-item': idx }, [h('span.order-moves', null, [up, down]), q.items[idx].svg ? h('span.order-pic', null, optBody(q.items[idx])) : bi(q.items[idx].text)]));
+            var kept = !done && !!fixed[pos];
+            var up = h('button.icon-btn', { type: 'button', 'aria-label': 'up', 'data-move': 'up', disabled: done || kept || free(pos, -1) < 0 }, icon('up', 18));
+            var down = h('button.icon-btn', { type: 'button', 'aria-label': 'down', 'data-move': 'down', disabled: done || kept || free(pos, 1) < 0 }, icon('down', 18));
+            up.addEventListener('click', function () { if (!locked && !fixed[pos]) move(pos, -1, 'up'); });
+            down.addEventListener('click', function () { if (!locked && !fixed[pos]) move(pos, 1, 'down'); });
+            list.appendChild(h('li.order-item' + (q.items[idx].svg ? '.order-has-pic' : '') + (kept ? '.order-kept' : ''), kept ? { 'data-item': idx, 'data-kept': '1', title: I.plain(t('keptItem')) } : { 'data-item': idx },
+              [h('span.order-moves', null, [up, down]), q.items[idx].svg ? h('span.order-pic', null, optBody(q.items[idx])) : bi(q.items[idx].text),
+                kept ? h('span.kept-mark', { role: 'img', 'aria-label': I.plain(t('keptItem')) }, icon('check', 18)) : null]));
           });
+          if (focus) {   // keyboard: stay on the card that just moved
+            var li = list.children[focus.pos], btn = li && (li.querySelector('[data-move="' + focus.dir + '"]:not([disabled])') || li.querySelector('[data-move]:not([disabled])'));
+            if (btn) btn.focus();
+          }
         }
-        function swap(a, b) { var x = idxs[a]; idxs[a] = idxs[b]; idxs[b] = x; draw(); }
+        function move(pos, dir, name) {
+          var to = free(pos, dir);
+          if (to < 0) return;
+          var hadFocus = list.contains(doc.activeElement);
+          var x = idxs[pos]; idxs[pos] = idxs[to]; idxs[to] = x;
+          draw(hadFocus ? { pos: to, dir: name } : null);
+        }
         var check = button(t('check'), { kind: 'primary', act: 'check', onClick: function () {
           if (done || locked) return;
           if (idxs.every(function (v, i) { return v === i; })) { attempt(true); check.disabled = true; draw(); finish([]); }
-          else { attempt(false); lockRead([bi(q.wrongFeedback, 'div')], q.wrongFeedback, function () {}); }
+          else {
+            idxs.forEach(function (v, i) { if (v === i) fixed[i] = true; });
+            attempt(false); draw();
+            var keep = Object.keys(fixed).length ? { sig: itemsSig(), idxs: idxs.slice(), fixed: Object.keys(fixed).map(Number) } : null;
+            lockRead([bi(q.wrongFeedback, 'div')], q.wrongFeedback, function () { if (keep) keptNote(); }, keep);
+          }
         } });
         draw();
         body.appendChild(h('div.row', null, check));
         if (done) { check.disabled = true; finish([]); }
+        else if (Object.keys(fixed).length) {
+          resumeUnlock = keptNote;
+          if (pending && pending.type === 'keep') keptNote();
+        }
       },
 
       numeric: function () {
@@ -633,18 +680,28 @@
         }
       },
 
+      /** Retry after a wrong try: cards already in the right group stay there, locked (green, check mark, not clickable);
+       *  only the misplaced cards go back to the pool. */
       classify: function () {
         var place = {}; // item index -> bucket id
+        var kept = {};  // item index -> true: right group on an earlier try, locked
         var selected = null;
         var pool = h('div.cl-pool'), zones = h('div.cl-zones');
         body.appendChild(bi(t('classifyHelp'), 'p', 'muted small'));
         body.appendChild(pool); body.appendChild(zones);
         var order = KL.util.shuffle(q.items.map(function (o, i) { return i; }));
         if (done) q.items.forEach(function (it, i) { place[i] = it.bucket; });
+        else {
+          var k = keptFrom(pending);
+          if (k) (k.items || []).forEach(function (i) { if (q.items[i]) { kept[i] = true; place[i] = q.items[i].bucket; } });
+        }
         function chip(i) {
-          var c = h('button.cl-item' + (selected === i ? '.cl-sel' : '') + (q.items[i].svg ? '.cl-has-pic' : ''), { type: 'button', 'data-item': i, disabled: done }, q.items[i].svg ? optBody(q.items[i]) : bi(q.items[i].text));
+          var isKept = !done && !!kept[i], kids = q.items[i].svg ? optBody(q.items[i]) : [bi(q.items[i].text)];
+          if (isKept) kids = [h('span.kept-mark', { role: 'img', 'aria-label': I.plain(t('keptItem')) }, icon('check', 16))].concat(kids);
+          var c = h('button.cl-item' + (selected === i ? '.cl-sel' : '') + (q.items[i].svg ? '.cl-has-pic' : '') + (isKept ? '.cl-kept' : ''),
+            isKept ? { type: 'button', 'data-item': i, 'data-kept': '1', disabled: true, title: I.plain(t('keptItem')) } : { type: 'button', 'data-item': i, disabled: done }, kids);
           c.addEventListener('click', function () {
-            if (done || locked) return;
+            if (done || locked || kept[i]) return;
             if (place[i]) { delete place[i]; selected = i; } else selected = selected === i ? null : i;
             draw();
           });
@@ -658,7 +715,7 @@
               h('div.cl-zone-items', null, order.filter(function (i) { return place[i] === b.id; }).map(chip))]);
             function drop(e) {
               if (done || locked || selected === null) return;
-              if (e.target.closest && e.target.closest('.cl-item')) return;
+              if (e.target.closest && e.target.closest('.cl-item:not(.cl-kept)')) return;   // a tap on a kept card still drops into its group
               place[selected] = b.id; selected = null; draw();
             }
             z.addEventListener('click', drop);
@@ -670,19 +727,25 @@
         var check = button(t('check'), { kind: 'primary', act: 'check', onClick: function () {
           if (done || locked) return;
           var wrong = [];
-          q.items.forEach(function (it, i) { if (place[i] !== it.bucket) wrong.push(i); });
+          q.items.forEach(function (it, i) { if (place[i] !== it.bucket) wrong.push(i); else kept[i] = true; });
           if (!wrong.length) { attempt(true); draw(); finish([]); return; }
           var parts = wrong.map(function (i) { return h('div', null, [bi(q.items[i].text, 'strong'), doc.createTextNode(': '), bi(q.items[i].feedback)]); });
           attempt(false);
-          lockRead(parts, q.items[wrong[0]].feedback, function () { wrong.forEach(function (i) { delete place[i]; }); draw(); });
+          draw();
+          var keep = Object.keys(kept).length ? { sig: itemsSig(), items: Object.keys(kept).map(Number) } : null;
+          lockRead(parts, q.items[wrong[0]].feedback, function () { wrong.forEach(function (i) { delete place[i]; }); draw(); if (keep) keptNote(); }, keep);
         } });
         body.appendChild(h('div.row', null, check));
         draw();
         if (done) finish([]);
+        else if (Object.keys(kept).length) {
+          resumeUnlock = function () { draw(); keptNote(); };
+          if (pending && pending.type === 'keep') keptNote();
+        }
       }
     };
     (render[q.type] || function () { body.appendChild(h('p', { text: 'Unknown question type: ' + q.type })); })();
-    if (pending && pending.type === 'ack' && !done && q.type !== 'mcq') { root_.setAttribute('data-resumed', '1'); lockRead([bi(t('resumeLocked'), 'div')], q.wrongFeedback || q.prompt, function () {}); }
+    if (pending && pending.type === 'ack' && !done && q.type !== 'mcq') { root_.setAttribute('data-resumed', '1'); lockRead([bi(t('resumeLocked'), 'div')], q.wrongFeedback || q.prompt, resumeUnlock || function () {}, keptFrom(pending)); }
     if (done && track && G.getPending(prof, pkey)) { G.clearPending(prof, pkey); }
     return root_;
   }
