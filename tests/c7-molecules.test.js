@@ -109,7 +109,7 @@ const S = lesson.steps;
 const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 
 test('open-source ideas (08/12/2026): placed right, within limits, old ids kept', () => {
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);   // 10/12: ảnh AI
   assert.equal(S.why.blocks.length, 14);
   assert.deepEqual(Array.from(S.practice.questions.map((q) => q.id)), ['p-sort-substances', 'p-ion-error', 'p-na2o', 'c7-mol-whatif-o2-o3', 'p-fluorine', 'p-bond-type', 'p-mass', 'p-conduct']);
   assert.deepEqual(Array.from(S.apply.questions.map((q) => q.id)), ['a-salt-field', 'a-wet-hands', 'a-bulb', 'a-gas-label', 'c7-mol-apply-ch4-co2', 'a-own']);

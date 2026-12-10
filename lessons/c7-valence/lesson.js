@@ -257,7 +257,7 @@
 
   KL.registerLesson({
     id: 'c7-valence',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Vì sao nước là H₂O mà không phải HO hay H₃O? Mỗi nguyên tử có một số "tay" nhất định, và trong hợp chất không tay nào được để thừa.', en: 'Why is water H₂O and not HO or H₃O? Each atom has a set number of "hands", and in a compound no hand is left free.' },
 
@@ -729,3 +729,52 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c7-valence", [
+ {
+  "q": "c-water-percent",
+  "img": "glass-of-water",
+  "h": 400,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh trong suốt đựng đầy nước sạch đặt trên mặt bàn gỗ dưới ánh sáng tự nhiên dịu nhẹ.",
+   "en": "A single clear glass filled with clean still water on a bright wooden table in soft daylight."
+  }
+ },
+ {
+  "q": "p-copper",
+  "img": "copper-oxides-dishes",
+  "h": 225,
+  "alt": {
+   "vi": "Hai đĩa thuỷ tinh nhỏ đặt cạnh nhau trên bàn thí nghiệm: đĩa trái đựng bột màu đỏ gạch, đĩa phải đựng bột màu đen mịn, cạnh một cuộn dây đồng nhỏ bóng sáng.",
+   "en": "Two small clear glass lab dishes side by side on a lab bench holding brick-red powder on the left and black powder on the right, next to a small coil of shiny copper wire."
+  }
+ },
+ {
+  "q": "a-hematite",
+  "img": "hematite-iron-ore",
+  "h": 225,
+  "alt": {
+   "vi": "Hai cục đá quặng sắt hematite sần sùi màu nâu đỏ sẫm ánh xám kim loại đặt trên khay gỗ sạch dưới ánh sáng tự nhiên.",
+   "en": "Two rough chunks of dark reddish-brown metallic gray hematite iron ore rock resting on a clean wooden tray in natural light."
+  }
+ },
+ {
+  "q": "a-co",
+  "img": "charcoal-stove",
+  "h": 225,
+  "alt": {
+   "vi": "Vài cục than đen sần sùi đặt bên trong một chiếc bếp đất nhỏ màu xám trên nền gạch, ngay cạnh một ô cửa sổ gỗ đang đóng kín.",
+   "en": "Several rough black lumps of charcoal inside a small round gray clay stove on a tiled floor beside a closed wooden window."
+  }
+ },
+ {
+  "q": "a-peroxide",
+  "img": "medicine-bottle-and-water",
+  "h": 225,
+  "alt": {
+   "vi": "Một chai thuốc bằng thuỷ tinh màu nâu sẫm trơn có nắp trắng đặt cạnh một cốc nước uống trong suốt trên bàn gỗ sáng.",
+   "en": "A small plain dark brown glass medicine bottle with a white cap standing beside a clear glass of drinking water on a wooden table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -364,7 +364,7 @@
 
   KL.registerLesson({
     id: 'c7-molecules',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Sodium cháy trong nước, chlorine là khí độc, vậy mà ghép lại thành muối ăn. Vì sao các nguyên tử lại liên kết với nhau?', en: 'Sodium burns in water and chlorine is a poison gas, yet together they make table salt. Why do atoms bond at all?' },
 
@@ -794,3 +794,43 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c7-molecules", [
+ {
+  "q": "a-salt-field",
+  "img": "vietnam-salt-field",
+  "h": 225,
+  "alt": {
+   "vi": "Một ruộng muối ven biển đầy nắng ở Việt Nam với các ô nước biển nông hình chữ nhật phản chiếu trời xanh và những đống muối trắng nhỏ hình chóp dọc bờ.",
+   "en": "A sunny coastal salt field in Vietnam with shallow rectangular seawater ponds reflecting the blue sky and small white conical mounds of sea salt along the edges."
+  }
+ },
+ {
+  "q": "a-bulb",
+  "img": "incandescent-light-bulb",
+  "h": 225,
+  "alt": {
+   "vi": "Một bóng đèn sợi đốt thuỷ tinh trong suốt đang phát sáng ấm, nhìn rõ sợi kim loại mảnh xoắn sáng bên trong, gắn trên đui sứ đặt trên bàn gỗ.",
+   "en": "A clear glass incandescent light bulb glowing warmly with its bright coiled metal filament visible inside, mounted in a porcelain socket on a wooden table."
+  }
+ },
+ {
+  "q": "a-gas-label",
+  "img": "cooking-gas-cylinder",
+  "h": 225,
+  "alt": {
+   "vi": "Một bình gas nấu ăn bằng kim loại màu xanh dương nhạt đứng thẳng cạnh chiếc bếp gas inox sạch sẽ trên nền gạch trong căn bếp sáng.",
+   "en": "A smooth light blue metal cooking gas cylinder standing beside a clean stainless steel gas stove on a tiled floor in a bright kitchen."
+  }
+ },
+ {
+  "at": "steps.apply.questions.a-own.figure",
+  "img": "sugar-vs-salt-pans",
+  "h": 225,
+  "alt": {
+   "vi": "Hai chiếc chảo đen nhỏ đặt cạnh nhau trên bếp: chảo bên trái có đường đã chảy lỏng màu nâu vàng, chảo bên phải vẫn là hạt muối trắng khô rắn.",
+   "en": "Two small black frying pans side by side on a stove, with melted golden brown liquid sugar in the left pan and dry white solid table salt in the right pan."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

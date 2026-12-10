@@ -269,7 +269,7 @@
 
   KL.registerLesson({
     id: 'c7-elements',
-    version: 3,
+    version: 4,
     minutes: 40,
     summary: { vi: 'Vì sao sodium và potassium "tính nết" giống nhau, còn sodium với magnesium đứng sát nhau lại khác hẳn? Bí mật nằm ở lớp electron ngoài cùng.', en: 'Why do sodium and potassium behave alike, while neighbours sodium and magnesium do not? The secret is the outer electron shell.' },
 
@@ -820,3 +820,16 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c7-elements", [
+ {
+  "q": "p-symbol",
+  "img": "iron-nails-bar",
+  "h": 225,
+  "alt": {
+   "vi": "Một nhúm đinh sắt màu xám bóng đặt cạnh một thanh sắt đặc màu xám đậm trên mặt bàn gỗ sạch.",
+   "en": "A small pile of shiny gray iron nails next to a solid dark gray iron bar on a clean wooden workbench."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

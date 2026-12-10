@@ -76,7 +76,7 @@
   }
 
   KL.registerLesson({
-    id: 'c7-bonds', version: 3, minutes: 23,
+    id: 'c7-bonds', version: 4, minutes: 23,
     summary: q('Muối ăn và nước đều có liên kết hoá học. Con thử xem electron chuyển đi hay được dùng chung.',
       'Salt and water both have chemical bonds. Explore whether their electrons move or are shared.'),
     terms: [q('electron lớp ngoài cùng', 'outer-shell electron'), q('ion dương', 'positive ion'), q('ion âm', 'negative ion'),
@@ -475,3 +475,16 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c7-bonds", [
+ {
+  "q": "p-bond-type-sort",
+  "img": "salt-and-water",
+  "h": 225,
+  "alt": {
+   "vi": "Một bát sứ nhỏ đựng các tinh thể muối ăn màu trắng đặt cạnh một cốc thuỷ tinh chứa nước trong trên bàn bếp gỗ.",
+   "en": "A small ceramic bowl of white table salt crystals beside a clear glass of clean water on a wooden kitchen table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */
