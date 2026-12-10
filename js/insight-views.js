@@ -78,9 +78,11 @@
     var picked = hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return G.optionOf(hit.q, i); }).map(function (i) {
       return h('div.mist-picked', null, [bi(t('youPicked'), 'span'), doc.createTextNode(' '), bi(G.optionOf(hit.q, i).text, 'span'), doc.createTextNode(' (' + g.opts[i] + '×)')]);
     }) : [];
-    return h('div.mist-item' + (g.open ? '.mist-item-open' : '.mist-item-fixed'), { 'data-mistake': g.lesson + ':' + g.q }, [
-      h('div.lesson-meta', null, [bi(t('timesWrong', { n: g.count }), 'span', 'chip st-needs-work'), bi(t('step_' + g.step), 'span', 'chip chip-plain'),
-        bi(t(g.open ? 'stillOpen' : 'allFixed'), 'span', 'chip ' + (g.open ? 'chip-warn' : 'chip-ok')), h('span.muted.small', { text: when(g.last) })]),
+    var st = g.state || (g.open ? 'red' : 'fixed');
+    var stateChip = { red: ['stillOpen', 'chip-no'], yellow: ['stUnderstood', 'chip-mid'], due: ['stDue', 'chip-mid'], fixed: ['allFixed', 'chip-ok'] }[st];
+    return h('div.mist-item.mist-' + st + (g.open ? '.mist-item-open' : '.mist-item-fixed'), { 'data-mistake': g.lesson + ':' + g.q, 'data-state': st }, [
+      h('div.lesson-meta', null, [bi(t(stateChip[0]), 'span', 'chip ' + stateChip[1]), bi(t('step_' + g.step), 'span', 'chip chip-plain'),
+        bi(t('triedTimes', { n: g.count }), 'span', 'chip chip-plain'), h('span.muted.small', { text: when(g.last) })]),
       bi(promptOf(hit), 'div', 'mist-q'), picked,
       withActions ? null : null
     ]);
@@ -99,7 +101,8 @@
         h('div.card-head', null, [node.exam && KL.mockExams ? KL.mockExams.chip(node) : views.subjectChip(node.subject), bi(node.title, 'h2')]),
         L.items.map(function (g) { return groupItem(p, g); }),
         h('div.row', null, [
-          h('a.btn.btn-primary', { href: '#/drill/' + encodeURIComponent(L.lesson), 'data-act': 'drill' }, [ui.icon('play', 18), bi(t('drill'))]),
+          L.todo ? h('a.btn.btn-primary', { href: '#/drill/' + encodeURIComponent(L.lesson), 'data-act': 'drill' }, [ui.icon('play', 18), bi(t('drill'))])
+            : L.open ? bi(t('drillTomorrow'), 'span', 'chip chip-mid') : null,
           node.exam ? h('a.btn.btn-ghost', { href: '#/mock/' + node.exam }, bi(t('seeExam')))   // a mock exam has no "Why?" step
             : h('a.btn.btn-ghost', { href: '#/lesson/' + L.lesson + '/why' }, bi(t('seeWhy')))
         ])
@@ -112,7 +115,8 @@
     var p = KL.store.active(), id = params.id, node = KL.sourceNode(id), lesson = KL.lessons[id];
     var L = G.byLesson(p).filter(function (x) { return x.lesson === id; })[0];
     if (!node || !(lesson || node.exam) || !L) { main.appendChild(h('section.card', null, [bi(t('mistakesNone'), 'p'), h('a.btn.btn-primary', { href: '#/mistakes' }, bi(t('mistakes')))])); return; }
-    var fixedNow = 0, pending = 0;
+    var fixedNow = 0, understoodNow = 0, pending = 0;
+    var waiting = L.items.filter(function (g) { return g.state === 'yellow'; }).length;   // understood today: asked again from tomorrow
     var doneBox = h('div');
     var page = h('div.lesson', { 'data-view': 'drill', 'data-lesson': id }, [
       h('div.lesson-titlebar', null, [h('a.icon-btn', { href: '#/mistakes' }, ui.icon('prev', 20)), h('div', null, [bi(t('drillTitle'), 'span', 'muted'), bi(node.title, 'h1', 'lesson-h1')])]),
@@ -123,15 +127,19 @@
     // The drill session is stored, so leaving and coming back cannot turn a miss into a "first try" (audit N1).
     if (!p.drill || typeof p.drill !== 'object') p.drill = {};
     var sess = p.drill[id] || (p.drill[id] = {});
+    var items = L.items.filter(function (g) { return G.isTodo(g) || (sess[g.q] && sess[g.q].done); });   // a question finished in this session stays on screen
     function finished() {
       if (pending > 0) return;
       delete p.drill[id];
       Object.keys(p.pending || {}).forEach(function (k) { if (k.indexOf('D:' + id + ':') === 0) delete p.pending[k]; });
       KL.store.save();
       ui.clear(doneBox).appendChild(h('section.card.center-col', { 'data-drill-done': '1' }, [h('span.big-badge', null, ui.icon('star', 44)), bi(t('drillDone', { n: fixedNow }), 'p', 'big-number-line'),
+        understoodNow ? h('p', { 'data-drill-understood': String(understoodNow) }, bi(t('drillUnderstood', { n: understoodNow }))) : null,
+        (function () { var left = G.groups(p).filter(function (g) { return g.lesson === id && g.state === 'red'; }).length; return left ? h('p.muted', { 'data-drill-left': String(left) }, bi(t('drillLeft', { n: left }))) : null; })(),
         h('div.row.center', null, [h('a.btn.btn-primary', { href: '#/mistakes' }, bi(t('mistakes'))), h('a.btn.btn-ghost', { href: '#/home' }, bi(t('backHome')))])]));
     }
-    L.items.forEach(function (g, i) {
+    if (!items.length) page.appendChild(h('section.card', { 'data-drill-wait': String(waiting) }, bi(t('drillNothingToday'), 'p')));
+    items.forEach(function (g, i) {
       var hit = G.findQuestion(id, g.q);
       pending++;
       if (hit.q) {
@@ -145,7 +153,7 @@
             if (r.first && G.markFixed(p, id, g.q)) {   // only a genuine first try of this session repairs the mistake
               fixedNow++;
               if (KL.today) KL.today.noteFixed(p, id, g.q);   // Toán 7 pilot: ask another question of the same skill a few days later
-            }
+            } else if (!r.first && G.markUnderstood(p, id, g.q)) understoodNow++;   // right after misses: yellow, asked again from tomorrow
             KL.store.save(); finished();
           } })]));
       } else {

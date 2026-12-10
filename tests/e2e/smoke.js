@@ -175,7 +175,15 @@ async function main() {
     const gs = await page.evaluate(() => KL.guard.groups(KL.store.active()));
     assert.equal(gs.find((g) => g.q === 'p-error').open, 0, 'right on the first try in the drill marks the old mistakes as fixed');
     assert.ok(gs.find((g) => g.q === 'p-area').open > 0, 'p-area is still open');
-    assert.equal(await page.evaluate(() => KL.rewards.week(KL.store.active()).raw.fixed), 1);
+    assert.equal(gs.find((g) => g.q === 'p-area').state, 'yellow', 'right after a miss: understood (yellow), asked again tomorrow');
+    assert.equal(await page.getAttribute('[data-drill-understood]', 'data-drill-understood'), '1', 'the done card counts the questions worked out');
+    assert.equal(await page.evaluate(() => KL.guard.groups(KL.store.active()).filter(KL.guard.isTodo).length), 0, 'nothing red is left: the menu badge would be 0');
+    // the lesson itself also repairs: a fresh run of the practice step answered right on the first try clears p-area
+    await page.evaluate(() => { const r = KL.store.active().lessons['p7-friction']; delete r.answers['p-area']; KL.store.save(); });
+    await page.goto(page.url().split('#')[0] + '#/lesson/p7-friction/practice'); await L.waitStep(page, 'practice');
+    await L.answer(page, 'p7-friction', 'practice', lesson.steps.practice.questions.find((q) => q.id === 'p-area'), 'right');
+    assert.equal(await page.evaluate(() => KL.guard.groups(KL.store.active()).find((g) => g.q === 'p-area').open), 0, 'right on the first try in the lesson repairs the old mistake');
+    assert.equal(await page.evaluate(() => KL.rewards.week(KL.store.active()).raw.fixed), 2, 'one repair in the drill, one in the lesson');
     await page.click('[data-nav="home"]');
     await page.waitForSelector('[data-view="skills-card"] [data-radar]');
     assert.equal(await page.locator('[data-view="skills-card"] [data-skill]').count(), 6);

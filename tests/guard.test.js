@@ -262,3 +262,30 @@ test('findQuestion: a question wins over a review card that reuses its id; the c
   });
   assert.ok(clashes > 0, 'the app still has lessons that reuse an id (m5-speed, m7-data…): keep this test meaningful');
 });
+
+test('mistake states: right after misses turns yellow (not counted), next day it is due, a first try then fixes it', () => {
+  const { KL } = load({ now: T0, lessons: ['p7-friction'] });
+  const p = KL.store.profile('p7'), G = KL.guard;
+  const day = (n) => { const d = new Date(new Date(T0).getTime() + n * 864e5); KL.now = () => new Date(d.getTime()); };
+  day(0);
+  for (let i = 0; i < 8; i++) G.logMistake(p, { lesson: 'p7-friction', step: 'practice', q: 'p-error', opt: 2 });
+  G.logMistake(p, { lesson: 'p7-friction', step: 'practice', q: 'p-area', opt: 1 });
+  let gs = plain(G.groups(p));
+  assert.equal(gs.length, 2, 'eight misses of one question are one group');
+  assert.equal(gs.find((g) => g.q === 'p-error').count, 8, 'with the number of tries kept');
+  assert.equal(gs.filter(G.isTodo).length, 2);
+  assert.equal(G.noteResult(p, 'p7-friction', 'p-error', { done: false, first: false }), 0, 'not done: nothing changes');
+  assert.equal(G.noteResult(p, 'p7-friction', 'p-error', { done: true, first: false }), 8);
+  gs = plain(G.groups(p));
+  assert.equal(gs.find((g) => g.q === 'p-error').state, 'yellow');
+  assert.equal(gs.filter(G.isTodo).length, 1, 'yellow does not count on the menu badge');
+  assert.equal(plain(G.byLesson(p))[0].todo, 1);
+  day(1);
+  gs = plain(G.groups(p));
+  assert.equal(gs.find((g) => g.q === 'p-error').state, 'due', 'understood yesterday: ask again today');
+  assert.equal(gs.filter(G.isTodo).length, 2);
+  G.logMistake(p, { lesson: 'p7-friction', step: 'practice', q: 'p-error', opt: 2 });
+  assert.equal(plain(G.groups(p)).find((g) => g.q === 'p-error').state, 'red', 'a new miss turns it red again');
+  G.noteResult(p, 'p7-friction', 'p-error', { done: true, first: true });
+  assert.equal(plain(G.groups(p)).find((g) => g.q === 'p-error').state, 'fixed', 'right on the first try clears every old miss');
+});

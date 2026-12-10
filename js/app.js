@@ -50,7 +50,7 @@
     }));
     ui.add(host, [
       h('a.brand', { href: p ? '#/home' : '#/' }, [h('span.brand-mark', null, ui.icon('bulb', 22)), bi(t('appName'), 'span', 'brand-name')]),
-      p ? h('nav.nav', { 'aria-label': 'Main' }, [nav('home', 'home', 'home'), nav('map', 'map', 'map'), nav('review', 'review', 'cards', due), nav('mistakes', 'mistakes', 'bulb', p ? KL.guard.groups(p).filter(function (g) { return g.open; }).length : 0), nav('arena', 'arena', 'star'), nav('parent', 'parent', 'parent')]) : h('span.nav'),
+      p ? h('nav.nav', { 'aria-label': 'Main' }, [nav('home', 'home', 'home'), nav('map', 'map', 'map'), nav('review', 'review', 'cards', due), nav('mistakes', 'mistakes', 'bulb', p ? KL.guard.groups(p).filter(KL.guard.isTodo).length : 0), nav('arena', 'arena', 'star'), nav('parent', 'parent', 'parent')]) : h('span.nav'),
       h('div.header-right', null, [lang,
         p ? h('a.profile-chip', { href: '#/', title: I.plain(t('switchProfile')), 'aria-label': I.plain(t('switchProfile')), 'data-act': 'switch-profile' }, [KL.views.avatar(p, 18), h('span.profile-chip-name', { text: p.name }), h('span.profile-switch-label', { text: I.plain(t('switchShort')) })]) : null])
     ]);

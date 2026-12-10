@@ -203,6 +203,12 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .35rem; text-al
 .cl-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem; }
 .cl-zone { border: 2px solid var(--subj); border-radius: 14px; padding: .5rem; min-height: 110px; background: var(--subj-soft); cursor: pointer; } .cl-zone-title { font-weight: 800; margin-bottom: .4rem; } .cl-zone-items { display: flex; flex-wrap: wrap; gap: .35rem; }
 .cl-item { padding: .4rem .7rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; font-size: .9rem; text-align: left; } .cl-sel { border-color: var(--primary); background: var(--info-soft); box-shadow: 0 0 0 3px #bfdbfe; }
+/* retry after a wrong try: items already right stay put, locked (components.js question(): classify / order) */
+.kept-mark { display: inline-grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ok); color: #fff; }
+.cl-item.cl-kept { position: relative; display: inline-flex; align-items: center; gap: .35rem; border-color: var(--ok); background: var(--ok-soft); color: var(--ink); cursor: default; }
+.cl-has-pic.cl-kept { flex-direction: column; } .cl-has-pic.cl-kept .kept-mark { position: absolute; top: .2rem; right: .2rem; }
+.order-item.order-kept { border-color: var(--ok); background: var(--ok-soft); } .order-kept .kept-mark { margin-left: auto; }
+.order-kept .icon-btn:disabled { opacity: .2; }
 
 /* ---------- videos, PhET ---------- */
 .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .6rem; margin: .5rem 0; }
@@ -287,6 +293,7 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .35rem; text-al
 .mist-lesson { display: grid; gap: .6rem; } .mist-item { border: 2px solid var(--line); border-radius: 14px; padding: .7rem .8rem; background: #fff; display: grid; gap: .3rem; }
 .mist-item-open { border-left: 8px solid var(--no); } .mist-item-fixed { border-left: 8px solid var(--ok); opacity: .85; }
 .mist-q { font-weight: 700; } .mist-picked { font-size: .88rem; color: var(--muted); }
+.mist-yellow, .mist-due { border-left: 8px solid var(--accent); } .chip-no { background: var(--no-soft); color: var(--no); } .chip-mid { background: var(--warn-soft); color: var(--warn); }
 .radar-wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 1rem; align-items: center; }
 .radar-legend { display: grid; gap: .3rem; font-size: .9rem; } .radar-row { display: flex; justify-content: space-between; gap: .6rem; border-bottom: 1.5px dashed var(--line); padding: .15rem 0; }
 .radar-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; }
