@@ -158,7 +158,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-mul` cách nhân đơn thức, đa thức | 10 | — | hk2×1, t2×4 | 9 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-check` cách thử lại kết quả bằng một số cụ thể | 2 | 6 | — | 7 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-mono` chia đơn thức cho đơn thức, đa thức cho đơn thức | 6 | — | hk2×1, t2×2 | 5 | — |
-| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-long` chia đa thức một biến: thương, dư và thử lại | 9 | — | t2×2 | 8 | — |
+| Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-long` chia đa thức một biến: thương, dư và thử lại | 12 | — | t2×2 | 11 | — |
 | Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-kind` biến cố chắc chắn, không thể, ngẫu nhiên | 4 | 1 | hk2×1, t3×6 | 4 | — |
 | Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 9 | — | hk2×2, t3×7, t5×1 | 8 | 3 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | — | hk2×1, t4×7 | 7 | 3 |
@@ -176,7 +176,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 4 | t5×3 | 5 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | hk2×2, t5×3 | 5 | — |
 
-58 kỹ năng, 351 câu bài đã gắn kỹ năng.
+58 kỹ năng, 354 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -191,7 +191,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 | T7-TL-1 | Số và đại số | Tỉ lệ thức và dãy tỉ số bằng nhau | 4 | `prop-cross`, `prop-share` | 16 | 6 |
 | T7-TL-2 | Số và đại số | Giải toán về đại lượng tỉ lệ | 2 | `pq-kind`, `pq-direct`, `pq-inverse` | 17 | 6 |
 | T7-DS-1 | Số và đại số | Biểu thức đại số | 3 | `aexpr-words` | 17 | — |
-| T7-DS-2 | Số và đại số | Đa thức một biến | 5 | `poly-value`, `poly-collect`, `poly-root`, `pop-addsub`, `pop-mul`, `pop-check`, `pdiv-mono`, `pdiv-long` | 52 | 15 |
+| T7-DS-2 | Số và đại số | Đa thức một biến | 5 | `poly-value`, `poly-collect`, `poly-root`, `pop-addsub`, `pop-mul`, `pop-check`, `pdiv-mono`, `pdiv-long` | 55 | 15 |
 | T7-HK-1 | Hình học và đo lường | Hình hộp chữ nhật và hình lập phương | 2 | `box-cube` | 3 | 4 |
 | T7-HK-2 | Hình học và đo lường | Lăng trụ đứng tam giác, lăng trụ đứng tứ giác | 3 | `prism-faces`, `prism-volume`, `prism-lateral` | 12 | 6 |
 | T7-HH-1 | Hình học và đo lường | Góc ở vị trí đặc biệt. Tia phân giác của một góc | 3 | `ang-pair`, `ang-bisect` | 12 | 6 |
