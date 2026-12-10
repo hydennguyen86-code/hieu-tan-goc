@@ -230,3 +230,40 @@ test('widget: every task reached by real presses; tickets drawn match the counts
   assert.ok(!w.done.includes('words'), 'x + y² never ticks');
   w.cand(1); w.dec('y'); assert.ok(w.done.includes('words'));
 });
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics 6–8 grade 7 unit 6, CC BY 4.0, idea only; nguồn mở đợt 3). */
+test('nguồn mở đợt 3: four new items in place, old items untouched, version 2', () => {
+  assert.equal(lesson.version, 2);
+  const p = steps.practice.questions.map((q) => q.id), a = steps.apply.questions.map((q) => q.id);
+  assert.deepEqual([...p.slice(p.indexOf('p-walk'), p.indexOf('p-walk') + 3)], ['p-walk', 'm7-ae-whatif-walk', 'm7-ae-err-bracket']);
+  assert.deepEqual([...a.slice(a.indexOf('a-age'), a.indexOf('a-age') + 3)], ['a-age', 'm7-ae-apply-notebook', 'm7-ae-apply-gate']);
+  assert.ok(p.length <= 8 && steps.apply.questions.filter((q) => q.type !== 'open').length <= 5);
+  assert.equal(qOf('m7-ae-whatif-walk').kind, 'what-if');
+  assert.equal(qOf('m7-ae-err-bracket').kind, 'find-error');
+  assert.equal(qOf('a-fence').options.find((o) => o.correct).text.vi, '3x + 4');
+});
+
+test('nguồn mở đợt 3: right answers check out with numbers', () => {
+  const t = 2, x = 5, p = 10;
+  assert.equal(correct(qOf('m7-ae-whatif-walk')).text.vi, '3 · 12t = 36t (km)'); assert.equal(3 * 12 * t, 36 * t);
+  assert.match(correct(qOf('m7-ae-err-bracket')).text.vi, /2\(x \+ 3\)/); assert.equal(2 * (x + 3), 16); assert.equal(2 * x + 3, 13);
+  assert.equal(correct(qOf('m7-ae-apply-notebook')).text.vi, '3p + 6'); assert.equal(3 * p + 6, 36);
+  assert.equal(correct(qOf('m7-ae-apply-gate')).text.vi, '3x + 2 (m)'); assert.equal((x + 4) + x + x - 2, 3 * x + 2);
+  assert.match(qOf('m7-ae-apply-notebook').prompt.vi, /\(minh hoạ\)/);
+});
+
+test('nguồn mở đợt 3: pictures do not give the answer away, labels ≥ 18, gate drawn to scale', () => {
+  ['m7-ae-whatif-walk', 'm7-ae-err-bracket', 'm7-ae-apply-notebook', 'm7-ae-apply-gate'].forEach((id) => {
+    const svg = qOf(id).figure.svg;
+    const sizes = [...svg.matchAll(/font-size="(\d+)"/g)].map((r) => +r[1]).filter((s, i, arr) => true);
+    assert.ok([...svg.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)].every((r) => +r[1] >= 18), id);
+    assert.ok(sizes.length > 0, id);
+  });
+  assert.doesNotMatch(qOf('m7-ae-whatif-walk').figure.svg, /36t/);
+  assert.equal((qOf('m7-ae-whatif-walk').figure.svg.match(/>12t</g) || []).length, 4, 'one 12t bar on top, three below');
+  assert.doesNotMatch(qOf('m7-ae-apply-notebook').figure.svg, /3p/);
+  assert.equal((qOf('m7-ae-apply-notebook').figure.svg.match(/>p</g) || []).length, 3);
+  const g = qOf('m7-ae-apply-gate').figure.svg;
+  assert.match(g, /width="259" height="111"/); assert.match(g, /x1="163" y1="159" x2="237"/);
+  assert.equal((237 - 163) / 259, 2 / 7);
+});
