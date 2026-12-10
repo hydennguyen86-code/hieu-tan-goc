@@ -54,7 +54,7 @@
 
   var toan3 = [
     S('md-meaning', 'm3-mul-div', 'ý nghĩa của phép nhân, phép chia', 'what multiplying and dividing mean', 'c-turn p-array p-error p-inverse'),
-    S('md-rem', 'm3-mul-div', 'phép chia có dư', 'division with a remainder', 'c-rem p-whatif p-remsize p-order p-twodiv p-quotient a-bus a-sort a-share a-own a-div-connect'),
+    S('md-rem', 'm3-mul-div', 'phép chia có dư', 'division with a remainder', 'c-rem m3-md-check-whatif-plus1 p-whatif p-remsize p-order p-twodiv p-quotient a-bus a-sort a-share m3-md-apply-pencils-boxes a-own a-div-connect'),
     S('fr-equal', 'm3-fractions', 'một phần mấy: các phần phải bằng nhau', 'unit fractions: the parts must be equal', 'c-equal p-which p-error p-sort a-pizza'),
     S('fr-compare', 'm3-fractions', 'so sánh một phần hai, một phần ba, một phần tư', 'comparing a half, a third and a quarter', 'c-small p-whatif p-order a-compare a-size m3-frac-whatif-whole'),
     S('fr-of', 'm3-fractions', 'tìm một phần mấy của một số', 'finding a fraction of a number', 'm3-frac-apply-12marbles p-connect p-number m3-frac-apply-15oranges-fifth a-group a-own'),
@@ -154,7 +154,7 @@
     'luyen-bang-so-lieu': T({ 'dt-calc': 't3-dc-fewest t3-dc-savings', 'dc-conclude': 't3-dc-conclude' }),
     'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
     /* Ôn cuối năm Toán 3 (drills/toan3-on-cuoi-nam.js): 12 kỹ năng, mỗi kỹ năng 3 câu. */
-    'luyen-on-cuoi-nam-toan3': T({ 'md-meaning': 'md-meaning-de1 md-meaning-de2 md-meaning-de3', 'md-rem': 'md-rem-de1 md-rem-de2 md-rem-de3',
+    'luyen-on-cuoi-nam-toan3': T({ 'md-meaning': 'md-meaning-de1 md-meaning-de2 md-meaning-de3', 'md-rem': 'md-rem-de1 md-rem-de2 md-rem-de3 m3-md-drill-whatif-marbles',
       'fr-equal': 'fr-equal-de1 fr-equal-de2 fr-equal-de3', 'fr-compare': 'fr-compare-de1 fr-compare-de2 fr-compare-de3', 'fr-of': 'fr-of-de1 fr-of-de2 fr-of-de3',
       'km-convert': 'km-convert-de1 km-convert-de2 km-convert-de3', 'km-unit': 'km-unit-de1 km-unit-de2 km-unit-de3', 'ex-left': 'ex-left-de1 ex-left-de2 ex-left-de3',
       'pa-which': 'pa-which-de1 pa-which-de2 pa-which-de3', 'sy-axis': 'sy-axis-de1 sy-axis-de2 sy-axis-de3', 'sy-solid': 'sy-solid-de1 sy-solid-de2 sy-solid-de3',

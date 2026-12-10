@@ -93,3 +93,30 @@ test('pictures draw exactly the objects their words count', () => {
   // summary map: 3 plates of 3, two 2×3 arrays, 3 plates of 2, 2 bags of 4 + 1, and the centre badge
   assert.equal(circles(s.summary.figure.svg), 9 + 6 + 6 + 6 + 9 + 1);
 });
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Units 1 and 4, idea only; see docs/spec-lop3/m3-mul-div.md). */
+test('nguồn mở đợt 3: oranges, +1 candy and 24 pencils match their numbers; the pencils are not pre-grouped', () => {
+  const { KL: K } = load({ lessons: ['m3-mul-div'] });
+  const L = K.lessons['m3-mul-div'], s = L.steps;
+  assert.equal(L.version, 8);
+  assert.ok(s.why.blocks.length <= 14);
+  const circles = (svg) => (svg.match(/<circle/g) || []).length;
+  const ids = s.why.blocks.map((b) => b.id || (b.question && b.question.id) || b.type);
+  assert.equal(ids[ids.indexOf('m3-md-fig-groups-rem') + 1], 'c-rem');
+  assert.equal(ids[ids.indexOf('c-rem') + 1], 'm3-md-check-whatif-plus1');
+  const oranges = s.why.blocks.find((b) => b.id === 'm3-md-fig-groups-rem');
+  assert.equal(circles(oranges.svg), 4 * 3 + 2);
+  assert.equal(4 * 3 + 2, 14);
+  const plus = s.why.blocks.find((b) => b.question && b.question.id === 'm3-md-check-whatif-plus1').question;
+  assert.equal(circles(plus.figure.svg), 5 * 2 + 4 + 1, '2 bags of 5, 4 left, 1 new');
+  assert.equal((14 + 1) % 5, 0);
+  assert.match(plus.options.find((o) => o.correct).text.vi, /^Bằng 0/);
+  const a = s.apply.questions.map((x) => x.id);
+  assert.equal(a[a.indexOf('m3-md-apply-pencils-boxes') - 1], 'a-share');
+  assert.ok(s.apply.questions.filter((x) => x.type !== 'open').length <= 5);
+  const pen = s.apply.questions.find((x) => x.id === 'm3-md-apply-pencils-boxes');
+  assert.equal((pen.figure.svg.match(/class="pencil"/g) || []).length, 24);
+  assert.equal(pen.options.find((o) => o.correct).text.vi, Math.floor(24 / 5) + ' hộp đầy, dư ' + 24 % 5 + ' cây');
+  assert.ok(!/\b23\b/.test(JSON.stringify([pen.prompt, pen.options, pen.explain, pen.figure.alt])), 'no leftover 23 from the draft');
+  assert.ok(!/dư 4|4 hộp/.test(pen.figure.svg), 'the picture does not show the answer');
+});

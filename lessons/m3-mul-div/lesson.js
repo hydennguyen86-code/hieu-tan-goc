@@ -84,6 +84,31 @@
     T(200, 190, 'còn 1: dừng. Dư 1', '1 left: stop. Remainder 1', { size: 22, weight: 800, fill: RED }));
   var picRemain = pic(bag(70, 80, 4) + bag(170, 80, 4) + bag(270, 80, 4) + candy(352, 80, true) +
     T(200, 174, '13 : 4 = 3 (dư 1)', '13 ÷ 4 = 3 r 1', BIG) + T(352, 128, 'dư', 'left', { size: 22, weight: 800, fill: RED }));
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Units 1 and 4, CC BY 4.0; words and pictures our own) ---------- */
+  function orange(x, y) { return dot(x, y, '#fb923c', '#c2410c', 9); }
+  function basket(cx, cy) { return '<rect x="' + (cx - 40) + '" y="' + (cy - 34) + '" width="80" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>' + heap(cx, cy, 4, orange); }
+  /* why, after picRemain: 14 oranges = 3 baskets of 4 + 2 left */
+  var picOranges = pic(basket(56, 62) + basket(146, 62) + basket(236, 62) +
+    '<rect x="294" y="28" width="92" height="68" rx="14" fill="#fff" stroke="' + RED + '" stroke-width="3" stroke-dasharray="8 6"/>' + orange(326, 62) + orange(354, 62) +
+    T(340, 124, 'dư 2', 'left: 2', { size: 22, weight: 800, fill: RED }) +
+    T(150, 150, '14 : 4 = 3 (dư 2)', '14 ÷ 4 = 3 r 2', { size: 24, weight: 800, fill: PURPLE }) +
+    T(200, 218, '4 × 3 + 2 = 14', '4 × 3 + 2 = 14', { size: 24, weight: 800, fill: GREEN }), 238);
+  /* why check after c-rem: a-sort's 14 candies in bags of 5 (2 bags, 4 left), plus 1 */
+  var picPlusOne = pic(bag(56, 70, 5) + bag(146, 70, 5) +
+    '<rect x="196" y="34" width="100" height="72" rx="14" fill="#fff" stroke="' + RED + '" stroke-width="3" stroke-dasharray="8 6"/>' + heap(246, 70, 4, function (x, y) { return candy(x, y, true); }) +
+    candy(356, 70, false) + arrow(342, 70, 304, 70) + T(356, 40, '+ 1', '+ 1', { size: 24, weight: 800, fill: INK }) +
+    T(246, 160, 'Dư ?', 'Rem ?', { size: 22, weight: 800, fill: RED }), 216);
+  /* apply: 24 loose pencils (2 rows of 12, no groups drawn) and one empty sample box of 5 */
+  function pencil(x, y) { return '<g class="pencil"><rect x="' + x + '" y="' + y + '" width="10" height="44" rx="2" fill="#facc15" stroke="#a16207" stroke-width="2"/><path d="M' + x + ',' + (y + 44) + ' l5,10 l5,-10" fill="#fde68a" stroke="#a16207" stroke-width="2"/></g>'; }
+  var picPencils = (function () {
+    var s = '';
+    for (var i = 0; i < 24; i++) s += pencil(14 + (i % 12) * 19, 20 + Math.floor(i / 12) * 66);
+    s += '<rect x="270" y="30" width="114" height="80" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="3" stroke-dasharray="8 6"/>' +
+      T(327, 66, '5 cây', '5 pencils', { size: 22, weight: 800, fill: '#0369a1' }) +
+      T(200, 178, '24 : 5 = ?', '24 ÷ 5 = ?', { size: 26, weight: 800, fill: PURPLE });
+    return pic(s, 228);
+  })();
+
   var picCar = pic('<rect x="40" y="40" width="150" height="90" rx="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' + heap(115, 85, 4, function (x, y) { return dot(x, y, '#fdba74', '#9a3412', 9); }) +
     '<rect x="220" y="40" width="150" height="90" rx="20" fill="#fff" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 6"/>' + dot(295, 85, '#fdba74', '#9a3412', 9) +
     T(295, 170, '+1 xe', '+1 car', { size: 26, weight: 800, fill: '#1d4ed8' }) + T(115, 170, 'đủ 4', 'full', { size: 22, weight: 700, fill: INK }));
@@ -124,7 +149,7 @@
 
   KL.registerLesson({
     id: 'm3-mul-div',
-    version: 7,
+    version: 8,
     minutes: 18,
     summary: q('Vì sao 13 bạn đi xe 4 chỗ lại cần 4 xe chứ không phải 3? Cùng tìm hiểu nhân, chia và số dư.', 'Why do 13 children in 4-seat cars need 4 cars, not 3? Let\'s explore multiplying, dividing and remainders.'),
 
@@ -224,6 +249,9 @@
           ] },
           { type: 'figure', svg: picRemain,
             alt: q('3 túi, mỗi túi 4 viên kẹo, và 1 viên dư. 13 : 4 = 3 (dư 1).', '3 bags of 4 candies and 1 candy left over. 13 ÷ 4 = 3 remainder 1.') },
+          { type: 'figure', id: 'm3-md-fig-groups-rem', svg: picOranges,
+            alt: q('Ba giỏ mỗi giỏ 4 quả cam và 2 quả cam lẻ trong khung nét đứt, kèm 14 : 4 = 3 dư 2 và 4 × 3 + 2 = 14.', 'Three baskets of 4 oranges and 2 leftover oranges in a dashed box, with 14 ÷ 4 = 3 r 2 and 4 × 3 + 2 = 14.'),
+            caption: q('14 quả cam xếp 3 giỏ 4 quả, còn dư 2 quả lẻ.', '14 oranges make 3 baskets of 4, with 2 oranges left over.') },
           { type: 'check', question: { id: 'c-rem', type: 'mcq',
             prompt: q('Bạn Nam viết: “17 : 5 = 2 (dư 7)”. Đúng không?', 'Nam writes: “17 ÷ 5 = 2 remainder 7”. Is that right?'),
             options: [
@@ -232,6 +260,15 @@
               { text: q('Sai. Số dư phải luôn bằng 0', 'Wrong. The remainder must always be 0'), feedback: q('Số dư không phải lúc nào cũng là 0. Nó chỉ cần bé hơn số chia.', 'A remainder is not always 0. It only needs to be less than the divisor.') }
             ],
             explain: q('Số dư luôn bé hơn số chia.', 'The remainder is always less than the divisor.') } },
+          { type: 'check', question: { id: 'm3-md-check-whatif-plus1', type: 'mcq', kind: 'what-if',
+            prompt: q('14 viên kẹo xếp túi 5 viên được 2 túi, dư 4. Thêm 1 viên nữa thì số dư bằng mấy?', '14 candies in bags of 5 make 2 bags, remainder 4. If we add 1 more candy, what is the new remainder?'),
+            figure: { svg: picPlusOne, alt: q('Hai túi mỗi túi 5 viên kẹo, khung nét đứt có 4 viên dư và 1 viên mới bên ngoài có mũi tên cộng 1, hỏi số dư mới.', 'Two bags of 5 candies, a dashed box with 4 leftovers, and 1 new candy outside with a plus 1 arrow asking for the new remainder.') },
+            options: [
+              { text: q('Bằng 0, vì đủ thêm một túi 5 viên', '0, because 5 leftovers fill one more bag'), correct: true, feedback: q('Đúng rồi. 4 viên dư thêm 1 viên thành 5 viên, đủ thêm 1 túi mới: 15 : 5 = 3, dư 0.', 'Right. 4 leftovers plus 1 make 5 candies, filling one more bag: 15 ÷ 5 = 3, remainder 0.') },
+              { text: q('Bằng 5, vì 4 cộng 1 bằng 5', '5, because 4 plus 1 equals 5'), feedback: q('Chưa đúng. Số dư luôn bé hơn số chia 5. Đủ 5 viên thì đóng thêm 1 túi mới, không còn dư.', 'Not yet. The remainder is always less than 5. Five candies fill a new bag, leaving no remainder.') },
+              { text: q('Vẫn dư 4', 'Still 4'), feedback: q('Chưa đúng. Thêm 1 viên kẹo gộp với 4 viên dư thành 5 viên, đủ đóng thêm một túi mới.', 'Not yet. The extra candy joins the 4 leftovers to make 5 candies for one more bag.') }
+            ],
+            explain: q('Khi thêm 1 viên khiến phần dư vừa bằng số chia 5, ta đóng thêm 1 túi đầy và số dư về 0.', 'When adding 1 makes the leftovers reach the divisor 5, they fill one more bag and the remainder returns to 0.') } },
           { type: 'callout', kind: 'real', text: q('Bài toán thật, hãy hỏi: **số dư có cần không?** 13 bạn, xe 4 chỗ: bạn dư cần thêm 1 xe.', 'In real problems ask: **is the remainder needed?** 13 children, 4-seat cars: the extra child needs one more car.') }
         ]
       },
@@ -372,6 +409,16 @@
               { text: q('Mỗi bạn 3 viên, dư 8', '3 each, 8 left'), feedback: q('Dư 8 thì còn chia thêm một vòng nữa được, vì 8 lớn hơn 6.', 'With 8 left we could share another round, because 8 is bigger than 6.') }
             ],
             explain: q('Số dư luôn bé hơn số chia.', 'The remainder is always less than the divisor.') },
+
+          { id: 'm3-md-apply-pencils-boxes', type: 'mcq', kind: 'real-world',
+            prompt: q('24 cây bút chì xếp vào hộp, mỗi hộp 5 cây. Được mấy hộp đầy và dư mấy cây?', '24 pencils go into boxes of 5. How many full boxes and how many pencils are left?'),
+            figure: { svg: picPencils, alt: q('24 cây bút chì để rời đặt cạnh một hộp mẫu rỗng chứa 5 cây, kèm phép tính 24 : 5 = ?.', '24 loose pencils beside one empty sample box holding 5 pencils, with 24 ÷ 5 = ?.') },
+            options: [
+              { text: q('4 hộp đầy, dư 4 cây', '4 full boxes, 4 left'), correct: true, feedback: q('Đúng rồi. 5 × 4 = 20 cây vào 4 hộp đầy, còn dư 24 − 20 = 4 cây.', 'Right. 5 × 4 = 20 pencils fill 4 boxes, leaving 24 − 20 = 4 pencils.') },
+              { text: q('3 hộp đầy, dư 9 cây', '3 full boxes, 9 left'), feedback: q('Chưa đúng. Còn 9 cây thì xếp thêm được 1 hộp 5 cây nữa. Số dư phải bé hơn 5.', 'Not yet. 9 pencils can fill one more box of 5. The remainder must be less than 5.') },
+              { text: q('5 hộp đầy, dư 0 cây', '5 full boxes, 0 left'), feedback: q('Chưa đúng. 5 hộp đầy cần 5 × 5 = 25 cây, mà ta chỉ có 24 cây bút chì.', 'Not yet. 5 full boxes need 5 × 5 = 25 pencils, but we only have 24 pencils.') }
+            ],
+            explain: q('Nhẩm bảng nhân 5: 5 × 4 = 20 gần 24 nhất. Vậy 24 : 5 = 4 hộp đầy, dư 4 cây.', 'Use the 5 times table: 5 × 4 = 20 is closest to 24. So 24 ÷ 5 = 4 full boxes, 4 left.') },
           {
             id: "a-own",
             type: "open",

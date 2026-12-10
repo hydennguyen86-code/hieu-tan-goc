@@ -218,13 +218,31 @@
     'Hộp trái có 2 bi đỏ và 3 bi xanh; mũi tên +1 chỉ sang hộp phải có 2 bi đỏ, 3 bi xanh và 1 bi vàng.',
     'Left box: 2 red and 3 blue marbles; a +1 arrow points to the right box with 2 red, 3 blue and 1 yellow.');
 
+  /* md-rem-de4: a-share của bài (20 bi, 6 bạn, mỗi bạn 3, dư 2), thêm 1 bi để ngoài khung, không gộp sẵn. */
+  FIG['m3-md-drill-whatif-marbles'] = (function () {
+    var s = '';
+    for (var k = 0; k < 6; k++) {
+      var cx = 44 + (k % 3) * 74, cy = 50 + Math.floor(k / 3) * 70;
+      s += '<ellipse class="plate" cx="' + cx + '" cy="' + cy + '" rx="32" ry="26" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>';
+      for (var i = 0; i < 3; i++) s += circle(cx - 14 + i * 14, cy, 7, BLUE, ' class="dot" stroke="#1e3a8a" stroke-width="2"');
+    }
+    s += T(118, 178, '6 bạn', '6 kids', LBL) +
+      '<rect x="252" y="30" width="84" height="56" rx="12" fill="#fff" stroke="' + RED + '" stroke-width="3" stroke-dasharray="8 6"/>' +
+      circle(280, 58, 7, BLUE, ' class="dot" stroke="#1e3a8a" stroke-width="2"') + circle(308, 58, 7, BLUE, ' class="dot" stroke="#1e3a8a" stroke-width="2"') +
+      circle(294, 136, 7, BLUE, ' class="dot" stroke="#1e3a8a" stroke-width="2"') + line(294, 124, 294, 96, '#64748b', 4) +
+      '<path d="M286,104 L294,92 L302,104" fill="none" stroke="#64748b" stroke-width="4"/>' + label(340, 130, '+ 1') +
+      T(300, 178, 'Dư ?', 'Rem ?', { size: 22, weight: 800, fill: RED });
+    return fig(card(s, 220), 'Sáu đĩa mỗi đĩa 3 viên bi, khung nét đứt có 2 viên dư và 1 viên bi mới bên ngoài có mũi tên cộng 1, hỏi số dư mới.',
+      'Six plates of 3 marbles each, a dashed box with 2 leftovers, and 1 new marble outside with a plus 1 arrow asking for the new remainder.');
+  })();
+
   KL.toan3FinalDrills = [
     { id: 'on-cuoi-nam-toan3', title: { vi: 'Ôn cuối năm · Nhân chia, phân số, đo độ dài, biểu thức, hình', en: 'End-of-year review · Multiply and divide, fractions, length, expressions, shapes, chance' },
       goal: { vi: 'Mỗi kỹ năng 3 câu: nhận biết, thông hiểu (có câu tìm lỗi sai) và vận dụng vào đời sống.', en: 'Three questions per skill: recognise, understand (with find-the-error questions) and use in real life.' },
       reviews: ['m3-mul-div', 'm3-fractions', 'm3-km', 'm3-expressions', 'm3-perimeter-area', 'm3-symmetry', 'm3-chance'],
       levels: [
         { key: 'md-meaning', title: { vi: 'Ý nghĩa của phép nhân, phép chia', en: 'What multiplying and dividing mean' }, count: 3 },
-        { key: 'md-rem', title: { vi: 'Phép chia có dư', en: 'Division with a remainder' }, count: 3 },
+        { key: 'md-rem', title: { vi: 'Phép chia có dư', en: 'Division with a remainder' }, count: 4 },
         { key: 'fr-equal', title: { vi: 'Một phần mấy: các phần phải bằng nhau', en: 'Unit fractions need equal parts' }, count: 3 },
         { key: 'fr-compare', title: { vi: 'So sánh 1/2, 1/3, 1/4', en: 'Comparing 1/2, 1/3, 1/4' }, count: 3 },
         { key: 'fr-of', title: { vi: 'Tìm một phần mấy của một số', en: 'Finding a fraction of a number' }, count: 3 },
@@ -290,6 +308,15 @@
           o("22 túi", "22 bags", "22 là 26 trừ 4, không phải phép chia thành túi 4 quyển.", "22 is 26 minus 4, not dividing into bags of 4.") // lỗi: lấy 26 − 4
         ], "26 : 4 = 6 (dư 2). Hỏi túi đầy nên chỉ tính 6 túi.",
         "26 ÷ 4 = 6 r 2. Asking for full bags gives 6 bags."),
+      /* thêm 10/12/2026 (nguồn mở đợt 3) · đổi đúng một dữ kiện so với câu a-share của bài */
+      q("m3-md-drill-whatif-marbles", "what-if", "md-rem", "m3-mul-div", "20 viên bi chia đều 6 bạn, mỗi bạn 3 viên, dư 2. Nếu thêm 1 viên bi nữa thì sao?", "20 marbles shared among 6 friends give 3 each, 2 left. What if there is 1 more marble?",
+        [
+          o("Mỗi bạn được 4 viên, hết dư", "Each friend gets 4, none left", "Chưa đúng. Muốn mỗi bạn thêm 1 viên phải có đủ 6 viên dư; ở đây mới có 3 viên dư.", "Not yet. For each friend to get 1 more marble you need 6 leftovers; here there are only 3."),
+          o("Mỗi bạn vẫn 3 viên, dư 3", "Still 3 each, with 3 left", "Đúng rồi. 21 : 6 = 3 (dư 3). Số dư tăng từ 2 lên 3 vì 3 vẫn bé hơn 6.", "Right. 21 ÷ 6 = 3 r 3. The remainder grows from 2 to 3 because 3 is still less than 6.", true),
+          o("Mỗi bạn 3 viên, vẫn dư 2", "3 each, still 2 left", "Chưa đúng. Có thêm 1 viên bi mà không chia đều được cho 6 bạn, nên số bi dư tăng lên 3.", "Not yet. The extra marble cannot be shared equally among 6 friends, so the remainder rises to 3."),
+          o("Mỗi bạn 4 viên, dư 3", "4 each, 3 left", "Chưa đúng. 4 × 6 = 24, nhiều hơn 21 viên bi đang có.", "Not yet. 4 × 6 = 24, more than the 21 marbles we have.")
+        ], "21 : 6 = 3 (dư 3). Vì 3 viên dư vẫn chưa đủ chia đều cho 6 bạn nên mỗi bạn vẫn 3 viên.",
+        "21 ÷ 6 = 3 r 3. Because 3 leftovers are not enough for 6 friends, each still gets 3 marbles.", FIG["m3-md-drill-whatif-marbles"]),
       /* fr-equal-de1 · nhận biết */
       q("fr-equal-de1", "explain", "fr-equal", "m3-fractions", "Bốn hình tròn đều chia thành 4 phần, tô 1 phần. Hình nào tô đúng 1/4?", "Four circles are split into 4 parts with 1 shaded. Which shows 1/4?",
         [
