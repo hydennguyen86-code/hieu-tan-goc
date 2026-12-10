@@ -185,7 +185,7 @@ test('explain: both languages, mentions up and down groups for the snake', () =>
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages', () => {
-  assert.equal(figures.length, 24, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 30, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);

@@ -275,7 +275,7 @@
 
   KL.registerLesson({
     id: 'p9-mechanical-energy',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: q('Vì sao vật ở trên cao rơi xuống lại nhanh dần? Vì sao xe chạy nhanh gấp đôi lại nguy hiểm hơn gấp bốn? Câu trả lời nằm ở động năng và thế năng.',
       'Why does a falling object speed up? Why is a car going twice as fast four times as dangerous? The answer lies in kinetic and potential energy.'),
@@ -641,3 +641,52 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p9-mechanical-energy", [
+ {
+  "q": "p-swing-up",
+  "img": "classroom-pendulum",
+  "h": 225,
+  "alt": {
+   "vi": "Một con lắc đơn thí nghiệm gồm quả cầu kim loại nhỏ treo bằng sợi dây mảnh trên giá gỗ, đang được kéo lệch sang một bên.",
+   "en": "A simple pendulum with a small silver metal ball hanging on a thin string from a wooden lab stand, pulled gently to one side."
+  }
+ },
+ {
+  "q": "p-coconut",
+  "img": "tropical-coconut-palm",
+  "h": 225,
+  "alt": {
+   "vi": "Một cây dừa cao ở Việt Nam với chùm quả dừa xanh tròn lớn treo trên cao dưới tán lá hướng lên bầu trời xanh.",
+   "en": "A tall green coconut palm tree in Vietnam with large round green coconuts hanging high beneath wide fronds against a clear blue sky."
+  }
+ },
+ {
+  "q": "a-dam",
+  "img": "hydroelectric-dam",
+  "h": 225,
+  "alt": {
+   "vi": "Một con đập thuỷ điện bằng bê tông cao lớn giữ hồ nước xanh thẳm trên núi cao và dòng nước trắng xoá chảy xuống dòng sông bên dưới.",
+   "en": "A tall concrete hydroelectric dam holding back a deep blue mountain reservoir with white water flowing down the spillway into a river below."
+  }
+ },
+ {
+  "q": "a-slide",
+  "img": "playground-slide-top",
+  "h": 225,
+  "alt": {
+   "vi": "Một nữ sinh THCS Việt Nam mỉm cười ngồi ngay tại đỉnh một chiếc cầu trượt kim loại nhẵn trong công viên xanh đầy nắng.",
+   "en": "A smiling Vietnamese middle school girl sitting at the top of a smooth metal playground slide in a sunny green park."
+  }
+ },
+ {
+  "q": "a-swing",
+  "img": "student-on-park-swing",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam ngồi thoải mái trên chiếc xích đu gỗ treo bằng dây xích kim loại trong công viên nhiều cây xanh.",
+   "en": "A Vietnamese middle school student sitting peacefully on a wooden swing hanging by metal chains in a sunny green park."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

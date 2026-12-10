@@ -59,7 +59,7 @@
 
   KL.registerLesson({
     id: 'b8-excretion',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Mỗi ngày tế bào tạo ra nhiều chất thải. Hệ bài tiết lọc máu và đưa nước tiểu ra ngoài bằng cách nào, và thận khác bóng đái ở điểm nào?',
       'Every day cells produce wastes. How does the excretory system filter blood and remove urine, and how do kidneys differ from the bladder?'),
@@ -316,3 +316,25 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-excretion", [
+ {
+  "q": "a-water",
+  "img": "student-walking-hot-sun",
+  "h": 225,
+  "alt": {
+   "vi": "Một nữ sinh THCS Việt Nam mặc đồng phục đeo ba lô đi bộ về nhà trên con đường nắng gắt buổi chiều.",
+   "en": "A Vietnamese middle school girl in uniform with a backpack walking home along a bright sunny street on a hot afternoon."
+  }
+ },
+ {
+  "q": "a-hold-urine",
+  "img": "doctor-advising-student",
+  "h": 225,
+  "alt": {
+   "vi": "Một bác sĩ Việt Nam mặc áo blouse trắng thân thiện đang trò chuyện khuyên nhủ một học sinh THCS trong phòng khám sáng sủa.",
+   "en": "A friendly Vietnamese doctor in a white coat talking with a smiling middle school student across a desk in a bright clinic."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -665,3 +665,25 @@
     }
   });
 })(typeof window === 'undefined' ? globalThis : window);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b9-mendel", [
+ {
+  "q": "unknown-yellow",
+  "img": "yellow-pea-seeds",
+  "h": 225,
+  "alt": {
+   "vi": "Một nhúm hạt đậu Hà Lan tròn màu vàng đặt cạnh một quả đậu xanh tươi trên mặt bàn gỗ sạch.",
+   "en": "A small pile of smooth round yellow garden pea seeds next to a fresh green pea pod on a wooden table."
+  }
+ },
+ {
+  "q": "green",
+  "img": "yellow-and-green-peas",
+  "h": 225,
+  "alt": {
+   "vi": "Một quả đậu Hà Lan tách vỏ đặt trên bàn gỗ, bên cạnh có cả những hạt đậu tròn màu vàng và hạt đậu tròn màu xanh.",
+   "en": "A split open green pea pod on a wooden table beside a small mixed group of round yellow and green pea seeds."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

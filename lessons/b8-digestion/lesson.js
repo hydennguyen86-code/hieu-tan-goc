@@ -294,7 +294,7 @@
 
   KL.registerLesson({
     id: 'b8-digestion',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: { vi: 'Nhai cơm thật lâu, con thấy miệng ngọt dần. Vậy bữa cơm đi qua những đâu, biến thành gì, và vào máu ở chỗ nào?', en: 'Chew rice for a long time and it starts to taste sweet. So where does a meal go, what does it become, and where does it enter the blood?' },
 
@@ -643,3 +643,43 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-digestion", [
+ {
+  "q": "c-oil",
+  "img": "stir-fried-vegetables",
+  "h": 225,
+  "alt": {
+   "vi": "Một đĩa sứ trắng đựng món rau xanh xào bóng nhẹ lớp dầu ăn đặt trên bàn ăn gỗ kiểu Việt Nam.",
+   "en": "A white ceramic plate of freshly stir-fried green vegetables glistening lightly with cooking oil on a wooden dining table."
+  }
+ },
+ {
+  "q": "c-tray",
+  "img": "balanced-lunch-tray",
+  "h": 225,
+  "alt": {
+   "vi": "Một khay cơm trưa inox gồm bát cơm trắng, đĩa cá kho nhỏ, bát canh rau xanh và một quả chuối chín vàng.",
+   "en": "A stainless steel school lunch tray holding white rice, braised fish, green vegetable soup, and one yellow banana."
+  }
+ },
+ {
+  "q": "a-chew",
+  "img": "student-eating-rice",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam ngồi ăn cơm trắng từ tốn bằng đũa tại bàn ăn gỗ trong phòng ăn sáng sủa.",
+   "en": "A smiling Vietnamese middle school student sitting calmly at a wooden dining table eating white rice with chopsticks."
+  }
+ },
+ {
+  "q": "a-boil",
+  "img": "boiled-water-cooked-food",
+  "h": 225,
+  "alt": {
+   "vi": "Một ấm đun nước inox sáng bóng và cốc nước lọc trong suốt đặt cạnh nồi canh nấu chín đậy nắp trên bàn bếp.",
+   "en": "A stainless steel kettle and a clear glass of drinking water beside a covered pot of cooked soup on a kitchen counter."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

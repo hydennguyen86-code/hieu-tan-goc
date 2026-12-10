@@ -200,7 +200,7 @@
 
   KL.registerLesson({
     id: 'b8-ecosystem',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Rắn không ăn lúa. Vậy vì sao bắt hết rắn ngoài đồng thì vài vụ sau lúa lại bị phá nhiều hơn?', en: 'Snakes do not eat rice. So why does catching all the snakes in the fields mean more rice gets ruined a few seasons later?' },
 
@@ -506,3 +506,61 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-ecosystem", [
+ {
+  "q": "c-arrow",
+  "img": "grasshopper-and-frog",
+  "h": 225,
+  "alt": {
+   "vi": "Một con châu chấu xanh đậu trên ngọn cỏ cao, ngay gần đó có một con ếch xanh nhỏ ngồi trên bờ ruộng ẩm.",
+   "en": "A green grasshopper perched on a blade of grass with a small green frog sitting nearby on a damp paddy bank."
+  }
+ },
+ {
+  "q": "c-spray",
+  "img": "vietnam-rice-paddy",
+  "h": 225,
+  "alt": {
+   "vi": "Một cánh đồng lúa xanh mướt rộng lớn ở Việt Nam với các bờ đất nhỏ và mặt nước ruộng phản chiếu trời xanh.",
+   "en": "A wide lush green Vietnamese rice paddy field with narrow dirt embankments and shallow water under a bright sky."
+  }
+ },
+ {
+  "q": "p-pond-order",
+  "img": "village-pond-ecosystem",
+  "h": 225,
+  "alt": {
+   "vi": "Một cái ao làng yên bình ở Việt Nam có rong tảo xanh, cá nhỏ bơi gần mặt nước và một con cò trắng đứng bên bờ cỏ.",
+   "en": "A peaceful Vietnamese village pond with green water plants, small fish near the surface, and a white egret standing at the grassy edge."
+  }
+ },
+ {
+  "q": "p-no-decomposers",
+  "img": "forest-floor-leaves",
+  "h": 225,
+  "alt": {
+   "vi": "Một lớp lá rụng khô màu nâu và vàng phủ dày trên mặt đất ẩm tối màu dưới những gốc cây rừng xanh cao.",
+   "en": "A thick layer of fallen brown and yellow leaves covering damp forest floor soil beneath tall green tree trunks."
+  }
+ },
+ {
+  "q": "a-compost",
+  "img": "backyard-compost-bin",
+  "h": 225,
+  "alt": {
+   "vi": "Một thùng ủ phân hữu cơ bằng nhựa màu xanh lá mở hé nắp, bên trong có vỏ rau tươi và lá khô đặt ở góc sân vườn.",
+   "en": "A green plastic backyard compost bin with its lid lifted slightly, showing vegetable peels and dry leaves inside on a garden patio."
+  }
+ },
+ {
+  "q": "a-diverse",
+  "img": "forest-and-rice-field",
+  "h": 225,
+  "alt": {
+   "vi": "Một khu rừng nhiệt đới rậm rạp nhiều tầng cây xanh nằm ngay cạnh một cánh đồng lúa phẳng rộng dưới ánh nắng.",
+   "en": "A dense tropical forest full of layered green trees and ferns right beside a wide open flat green rice field in sunlight."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -149,7 +149,7 @@ const cards = steps.review.cards;
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'callout:warning', 'chain', 'check', 'callout:myth', 'chain', 'check', 'callout:myth', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -245,7 +245,7 @@ test('decimals: comma in Vietnamese, point in English, and the same numbers in b
 });
 
 test('every figure has an alt text in both languages, and every label inside a drawing has a vi and an en line', () => {
-  assert.equal(figures.length, 24);
+  assert.equal(figures.length, 27);
   figures.forEach(({ where, fig }) => {
     if (fig.alt) bi(fig.alt, where + ' alt');
   });

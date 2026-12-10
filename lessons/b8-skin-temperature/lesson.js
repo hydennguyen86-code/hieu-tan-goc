@@ -156,7 +156,7 @@
 
   KL.registerLesson({
     id: 'b8-skin-temperature',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Nhận biết cấu tạo 3 lớp và vai trò của da; giải thích cơ chế đổ mồ hôi, co dãn mạch máu và run cơ khi nóng hoặc lạnh.',
       'Learn the 3 skin layers and their roles, and explain sweating, vessel responses and shivering in hot or cold weather.'),
@@ -444,3 +444,52 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-skin-temperature", [
+ {
+  "q": "b8-st-c2",
+  "img": "jogging-sunny-morning",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam mặc đồ thể thao đang chạy bộ trên lối đi công viên nắng ấm, trên trán lấm tấm mồ hôi.",
+   "en": "A Vietnamese middle school student in sportswear jogging along a sunny park path with light perspiration on the forehead."
+  }
+ },
+ {
+  "q": "b8-st-p2",
+  "img": "rosy-cheeks-after-run",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam mỉm cười ngồi nghỉ trên ghế đá sân trường sau khi chạy bộ dưới nắng, hai má hơi ửng đỏ.",
+   "en": "A smiling Vietnamese middle school student resting on a sunny schoolyard bench after jogging with lightly flushed rosy cheeks."
+  }
+ },
+ {
+  "q": "b8-st-p3",
+  "img": "cold-winter-walk",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam đang đi bộ trên con phố mùa đông gió lạnh với lá rụng bay dưới bầu trời xám.",
+   "en": "A Vietnamese middle school student walking along a chilly windy winter street with fallen leaves under a pale gray sky."
+  }
+ },
+ {
+  "q": "b8-st-a3",
+  "img": "after-soccer-match",
+  "h": 225,
+  "alt": {
+   "vi": "Một nam sinh THCS Việt Nam mặc áo bóng đá cầm quả bóng bước ra khỏi sân cỏ xanh nắng ấm sau trận đấu.",
+   "en": "A smiling Vietnamese middle school boy in a soccer jersey walking off a sunny grass field holding a soccer ball."
+  }
+ },
+ {
+  "q": "b8-st-a4",
+  "img": "windy-winter-street",
+  "h": 225,
+  "alt": {
+   "vi": "Một con phố nhỏ ở miền Bắc Việt Nam vào sáng mùa đông gió lạnh, cành cây đung đưa dưới bầu trời u ám.",
+   "en": "A quiet northern Vietnamese town street on a chilly windy winter morning with swaying tree branches under an overcast sky."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

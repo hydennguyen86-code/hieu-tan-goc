@@ -326,7 +326,7 @@
 
   KL.registerLesson({
     id: 'b8-breathing',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Hơi thở ra của con đã đi qua phổi. Trong đó còn oxygen không, và không khí vào phổi bằng cách nào khi phổi chẳng có cơ?',
       'Your breath out has been through your lungs. Is there still oxygen in it, and how does air get into lungs that have no muscle?'),
@@ -700,3 +700,34 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("b8-breathing", [
+ {
+  "q": "c-nose",
+  "img": "student-cool-morning",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam mặc áo ấm và quàng khăn đi bộ tới trường trên con phố sáng sớm se lạnh có sương nhẹ.",
+   "en": "A Vietnamese middle school student in a warm jacket and scarf walking to school on a cool misty morning street."
+  }
+ },
+ {
+  "q": "a-run",
+  "img": "student-running-track",
+  "h": 225,
+  "alt": {
+   "vi": "Một học sinh THCS Việt Nam mặc đồng phục thể dục đang chạy nhanh trên đường chạy của sân trường dưới nắng sáng.",
+   "en": "A Vietnamese middle school student in a sports uniform running briskly along a school athletic track in morning sunlight."
+  }
+ },
+ {
+  "q": "a-smoke",
+  "img": "cigarette-prohibition",
+  "h": 225,
+  "alt": {
+   "vi": "Một điếu thuốc lá trắng đặt trong chiếc gạt tàn thuỷ tinh nhỏ cạnh biểu tượng vòng tròn đỏ gạch chéo cấm hút thuốc trên bàn gỗ.",
+   "en": "A single white cigarette in a small glass ashtray beside a red prohibition sign symbol on a wooden table."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

@@ -225,7 +225,7 @@
 
   KL.registerLesson({
     id: 'c6-states',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: { vi: 'Vì sao đá đang tan thì nhiệt độ đứng yên? Nhìn vào các hạt nhỏ xíu, con sẽ hiểu rắn, lỏng, khí và các lần nước đổi thể.', en: 'Why does the temperature stop rising while ice melts? Look at the tiny particles to understand solid, liquid, gas and how water changes state.' },
 
@@ -523,3 +523,43 @@
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("c6-states", [
+ {
+  "q": "c-boil-temp",
+  "img": "boiling-water-pot",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc nồi inox sáng mở nắp đựng nước trong đang sôi sủi bọt đều trên bếp, có làn hơi trắng nhẹ bay lên phía trên.",
+   "en": "An uncovered stainless steel pot of clear water bubbling steadily at a boil on a kitchen stove with faint white steam rising."
+  }
+ },
+ {
+  "q": "p-pond",
+  "img": "cold-winter-lake",
+  "h": 225,
+  "alt": {
+   "vi": "Một hồ nước ngoài trời yên ả được bao quanh bởi rừng thông dưới bầu trời mùa đông lạnh giá.",
+   "en": "A calm outdoor freshwater lake surrounded by evergreen pine trees under a pale frosty winter sky."
+  }
+ },
+ {
+  "q": "a-glass",
+  "img": "iced-water-condensation",
+  "h": 225,
+  "alt": {
+   "vi": "Một cốc thuỷ tinh đựng nước lạnh và đá viên đặt trên bàn gỗ, mặt ngoài thành cốc đọng nhiều giọt nước nhỏ trong suốt.",
+   "en": "A clear glass filled with cold water and ice cubes on a wooden table, with tiny clear water droplets clinging to the outside surface."
+  }
+ },
+ {
+  "q": "a-washing",
+  "img": "drying-two-shirts",
+  "h": 225,
+  "alt": {
+   "vi": "Hai chiếc áo phông màu xanh ướt giống nhau: một chiếc phơi ngoài sân có nắng gió và một chiếc treo trong căn phòng kín yên tĩnh.",
+   "en": "Two identical wet blue cotton shirts on hangers, one outdoors on a sunny breezy courtyard line and the other inside a quiet shaded room."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */

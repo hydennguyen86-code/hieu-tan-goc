@@ -54,7 +54,7 @@
     option('Đèn sáng hơn.', 'It gets brighter.', 'Không có dòng điện chạy qua đèn khi mạch bị hở.', 'An open loop carries no current through the lamp.')
   ]);
   KL.registerLesson({
-    id: 'p8-circuits', version: 5, minutes: 28,
+    id: 'p8-circuits', version: 6, minutes: 28,
     summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),
@@ -177,3 +177,16 @@
     }
   });
 })(typeof window === 'undefined' ? globalThis : window);
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p8-circuits", [
+ {
+  "q": "torch",
+  "img": "handheld-flashlight-off",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc đèn pin cầm tay vỏ kim loại xám nằm ngang trên bàn học gỗ, có công tắc trượt bên thân và bóng đèn đang tắt.",
+   "en": "A smooth dark gray metal handheld flashlight resting on a wooden desk with its side slide switch visible and its bulb unlit."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */
