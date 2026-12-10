@@ -266,9 +266,30 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 6, CC BY 4.0; words and pictures our own) ---------- */
+  var L22 = { size: 22, weight: 800, fill: INK };
+  /** 5-minute timeline: ticks from x0 every `step` px, n ticks, at height y. */
+  function ticks5(x0, step, n, y) {
+    var s = '<line x1="' + (x0 - 6) + '" y1="' + y + '" x2="' + (x0 + (n - 1) * step + 6) + '" y2="' + y + '" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
+    for (var i = 0; i < n; i++) s += '<line class="tick" x1="' + (x0 + i * step) + '" y1="' + (y - 10) + '" x2="' + (x0 + i * step) + '" y2="' + (y + 10) + '" stroke="' + INK + '" stroke-width="3"/>';
+    return s;
+  }
+  function brace(xa, xb, y, color) { return '<path d="M' + xa + ',' + (y + 14) + ' V' + y + ' H' + xb + ' V' + (y + 14) + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linejoin="round"/>'; }
+  /* practice what-if after p-dur: 8:10 → 8:55 in 5-minute ticks (38 px); the start moves to 8:15 */
+  var picStartLater = KL.svg.card(ticks5(28, 38, 10, 128) +
+    '<line x1="28" y1="128" x2="66" y2="128" stroke="' + ORANGE + '" stroke-width="8" stroke-dasharray="6 5" opacity="0.7"/>' +
+    T(28, 98, '8:10', '', L22) + T(66, 164, '8:15', '', L22) + T(218, 164, '8:35', '', L22) + T(370, 164, '8:55', '', L22) +
+    T(47, 200, '+5', '', { size: 22, weight: 800, fill: DORANGE }) +
+    brace(66, 370, 100, BLUE) + T(218, 72, '? phút', '? min', { size: 22, weight: 800, fill: DBLUE }), 220);
+  /* apply after a-school: 9:10 → 9:45, 7 jumps of 5 minutes (48 px) */
+  var picArt = KL.svg.card(ticks5(32, 48, 8, 140) +
+    [0, 1, 2, 3, 4, 5, 6].map(function (i) { var a = 32 + i * 48; return '<path class="jump" d="M' + (a + 3) + ',128 Q' + (a + 24) + ',104 ' + (a + 45) + ',128" fill="none" stroke="#0284c7" stroke-width="3"/>'; }).join('') +
+    T(32, 176, '9:10', '', L22) + T(128, 176, '9:20', '', L22) + T(224, 176, '9:30', '', L22) + T(368, 176, '9:45', '', L22) +
+    brace(32, 368, 84, ORANGE) + T(200, 56, '? phút', '? min', { size: 22, weight: 800, fill: DORANGE }), 200);
+
   KL.registerLesson({
     id: 'm3-clock',
-    version: 5,
+    version: 6,
     minutes: 25,
     summary: q('Lúc 6 giờ 30, kim ngắn chỉ ở đâu? Đọc đồng hồ đến từng phút, tính thời gian và đọc lịch.', 'At 6:30, where is the short hand? Read a clock to the minute, work out how long things take, and read a calendar.'),
 
@@ -507,6 +528,16 @@
             wrongFeedback: q('Con nhảy theo mốc nhé. Từ 10 lên 30 là bao nhiêu phút? Từ 30 lên 55 là bao nhiêu phút? Rồi cộng lại.', 'Jump: how many minutes from 10 up to 30? From 30 up to 55? Add them.'),
             explain: q('20 + 25 = 45 phút. Hoặc 55 − 10 = 45.', '20 + 25 = 45 minutes. Or 55 − 10 = 45.') },
 
+          { id: 'm3-clk-whatif-start', type: 'mcq', kind: 'what-if',
+            prompt: q('Phim hết lúc 8 giờ 55 phút, nhưng bắt đầu muộn hơn 5 phút: lúc 8 giờ 15. Phim dài mấy phút?', 'The film still ends at 8:55, but starts 5 minutes later at 8:15. How many minutes long is it?'),
+            figure: { svg: picStartLater, alt: q('Tia số thời gian mỗi vạch 5 phút từ 8:10 đến 8:55, đánh dấu giờ bắt đầu dời từ 8:10 sang 8:15 và khoảng đến 8:55 ghi dấu hỏi.', 'Timeline in 5-minute steps from 8:10 to 8:55 showing start moved to 8:15 and question mark to 8:55.') },
+            options: [
+              { text: q('40 phút', '40 minutes'), correct: true, feedback: q('Đúng rồi. Bắt đầu muộn hơn 5 phút nên phim ngắn đi 5 phút: 45 − 5 = 40 phút.', 'Right. Starting 5 minutes later makes the film 5 minutes shorter: 45 − 5 = 40 minutes.') },
+              { text: q('50 phút', '50 minutes'), feedback: q('Chưa đúng. Bắt đầu muộn hơn thì khoảng thời gian ngắn đi, không cộng thêm 5 phút.', 'Not yet. Starting later makes the time shorter, so do not add 5 minutes.') },
+              { text: q('45 phút', '45 minutes'), feedback: q('Chưa đúng. 45 phút là lúc phim bắt đầu từ 8 giờ 10 phút. Giờ đã dời lên 8 giờ 15 phút.', 'Not yet. 45 minutes was when the film started at 8:10. Now it starts at 8:15.') }
+            ],
+            explain: q('Trên tia số mỗi vạch 5 phút, từ 8 giờ 15 phút đến 8 giờ 55 phút có 8 bước 5 phút, tức 55 − 15 = 40 phút.', 'On a 5-minute timeline, from 8:15 to 8:55 is 8 jumps of 5 minutes, or 55 − 15 = 40 minutes.') },
+
           { id: 'p-month', type: 'classify', kind: 'real-world',
             prompt: q('Mỗi tháng có bao nhiêu ngày? Xếp tháng vào đúng nhóm.', 'How many days does each month have? Put each month in the right group.'),
             buckets: [
@@ -542,6 +573,16 @@
             ],
             wrongFeedback: q('Con nhảy theo mốc nhé. Từ 6 giờ 45 lên 7 giờ là mấy phút? Từ 7 giờ lên 7 giờ 10 là mấy phút? Rồi cộng lại.', 'Jump: how many minutes from 6:45 up to 7:00? From 7:00 up to 7:10? Add them.'),
             explain: q('15 + 10 = 25 phút. Nếu qua mốc giờ, con nhảy lên giờ tròn trước.', '15 + 10 = 25 minutes. When you pass the hour, jump to the round hour first.') },
+
+          { id: 'm3-clk-apply-art-timeline', type: 'mcq', kind: 'real-world',
+            prompt: q('Lớp vẽ bắt đầu lúc 9 giờ 10 phút và kết thúc lúc 9 giờ 45 phút. Lớp vẽ dài mấy phút?', 'Art class starts at 9:10 and ends at 9:45. How many minutes long is art class?'),
+            figure: { svg: picArt, alt: q('Tia số thời gian từ 9:10 đến 9:45 chia thành 7 bước nhảy 5 phút đánh dấu các mốc 9:10, 9:20, 9:30, 9:45 kèm dấu hỏi tổng số phút.', 'Timeline from 9:10 to 9:45 in 7 jumps of 5 minutes marking 9:10, 9:20, 9:30, and 9:45 with a question mark for total minutes.') },
+            options: [
+              { text: q('35 phút', '35 minutes'), correct: true, feedback: q('Đúng rồi. Từ 9 giờ 10 phút đến 9 giờ 45 phút nhảy 7 bước 5 phút: 45 − 10 = 35 phút.', 'Right. From 9:10 to 9:45 is 7 jumps of 5 minutes: 45 − 10 = 35 minutes.') },
+              { text: q('55 phút', '55 minutes'), feedback: q('Chưa đúng. 55 là 10 + 45. Con không cộng hai số phút, mà lấy lúc kết thúc trừ lúc bắt đầu.', 'Not yet. 55 is 10 + 45. Do not add the minutes; subtract the start from the end.') },
+              { text: q('30 phút', '30 minutes'), feedback: q('Chưa đúng. Từ 10 lên 40 đã là 30 phút, còn thêm 5 phút nữa đến 45 phút.', 'Not yet. From 10 to 40 is already 30 minutes, plus 5 more minutes to 45.') }
+            ],
+            explain: q('Đếm trên tia số mỗi vạch 5 phút: từ 9 giờ 10 phút lên 9 giờ 30 phút là 20 phút, thêm 15 phút nữa là 35 phút.', 'Count on the 5-minute timeline: 9:10 to 9:30 is 20 minutes, plus 15 more minutes makes 35 minutes.') },
 
           { id: 'a-film', type: 'mcq', kind: 'real-world',
             prompt: q('Phim bắt đầu lúc 3 giờ chiều và chiếu 1 giờ 30 phút. Phim hết lúc mấy giờ?', 'A film starts at 3 p.m. and lasts 1 hour 30 minutes. When does it end?'),

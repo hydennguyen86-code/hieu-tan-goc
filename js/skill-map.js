@@ -64,7 +64,7 @@
     S('mo-count', 'm3-money', 'đếm và so sánh tiền', 'counting and comparing money', 'c-more p-order p-error p-enough p-fewest p-mul a-compare'),
     S('mo-change', 'm3-money', 'tính tiền trả lại', 'working out the change', 'c-change p-whatif a-change a-canteen a-own'),
     S('ck-read', 'm3-clock', 'cách xem giờ trên đồng hồ', 'reading the time on a clock', 'c-minute c-hour p-read p-error p-whatif a-24h a-own'),
-    S('ck-dur', 'm3-clock', 'cách tính khoảng thời gian', 'working out how long something takes', 'c-dur p-order p-dur a-school a-film'),
+    S('ck-dur', 'm3-clock', 'cách tính khoảng thời gian', 'working out how long something takes', 'c-dur p-order p-dur m3-clk-whatif-start a-school m3-clk-apply-art-timeline a-film'),
     S('ck-cal', 'm3-clock', 'ngày, tháng, năm trên tờ lịch', 'days, months and years on a calendar', 'p-cal p-month a-feb'),
     S('ms-convert', 'm3-measure', 'đổi đơn vị mi-li-mét, gam, mi-li-lít', 'converting millimetres, grams and millilitres', 'c-mm c-kg c-ml p-cm-mm p-connect a-bag a-own'),
     S('ms-unit', 'm3-measure', 'chọn đơn vị và đọc dụng cụ đo', 'choosing a unit and reading a measuring tool', 'p-sort p-error p-whatif p-heavy p-order a-balance a-fever a-sort'),

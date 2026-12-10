@@ -162,3 +162,22 @@ test('no emoji, no fetch, only youtube search links', () => {
   lesson.videos.forEach((v) => { assert.equal(v.kind, 'search'); assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query=')); });
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
 });
+
+/* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 6, idea only; see docs/spec-lop3/m3-clock.md). */
+test('nguồn mở đợt 3: two 5-minute timeline questions, answers recomputed, ticks match the times', () => {
+  const s = lesson.steps;
+  assert.equal(lesson.version, 6);
+  const p = s.practice.questions.map((x) => x.id), a = s.apply.questions.map((x) => x.id);
+  assert.equal(p[p.indexOf('m3-clk-whatif-start') - 1], 'p-dur');
+  assert.equal(a[a.indexOf('m3-clk-apply-art-timeline') - 1], 'a-school');
+  const w = s.practice.questions.find((x) => x.id === 'm3-clk-whatif-start');
+  const art = s.apply.questions.find((x) => x.id === 'm3-clk-apply-art-timeline');
+  assert.equal(w.kind, 'what-if');
+  assert.equal(w.options.find((o) => o.correct).text.vi, (55 - 15) + ' phút');
+  assert.equal(art.options.find((o) => o.correct).text.vi, (45 - 10) + ' phút');
+  const ticks = (svg) => (svg.match(/class="tick"/g) || []).length;
+  assert.equal(ticks(w.figure.svg), (55 - 10) / 5 + 1);   // 8:10 … 8:55
+  assert.equal(ticks(art.figure.svg), (45 - 10) / 5 + 1);   // 9:10 … 9:45
+  assert.equal((art.figure.svg.match(/class="jump"/g) || []).length, 7);
+  assert.ok(!/>40<|>35</.test(w.figure.svg + art.figure.svg), 'pictures do not show the answer');
+});
