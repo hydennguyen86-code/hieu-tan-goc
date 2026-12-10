@@ -65,9 +65,9 @@
     S('prism-volume', 'm7-prisms', 'thể tích lăng trụ đứng', 'volume of right prisms', 'p-double a-trapezium a-own'),
     S('prism-lateral', 'm7-prisms', 'diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng', 'lateral area of boxes, cubes and right prisms', 'p-lateral-box p-lateral-err p-lateral-shape a-lateral-prism a-lateral-cube a-box-paper'),
     /* lessons of the đợt 8 handoff (PR #22) */
-    S('pow-sign', 'm7-powers', 'dấu của luỹ thừa có cơ số âm', 'the sign of a power with a negative base', 'c-sign p-paren p-classify p-whatif p-val p-connect a-sign'),
-    S('pow-rules', 'm7-powers', 'nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa', 'multiplying and dividing powers of one base, and a power of a power', 'c-samebase c-powpow p-order a-own'),
-    S('pow-value', 'm7-powers', 'cách tính giá trị của một luỹ thừa', 'working out the value of a power', 'c-power a-bacteria a-jar'),
+    S('pow-sign', 'm7-powers', 'dấu của luỹ thừa có cơ số âm', 'the sign of a power with a negative base', 'c-sign p-paren p-classify p-whatif p-val p-connect a-sign m7-pw-whatif-exp'),
+    S('pow-rules', 'm7-powers', 'nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa', 'multiplying and dividing powers of one base, and a power of a power', 'c-samebase c-powpow p-order a-own m7-pw-err-base m7-pw-apply-bacteria-ratio'),
+    S('pow-value', 'm7-powers', 'cách tính giá trị của một luỹ thừa', 'working out the value of a power', 'c-power a-bacteria a-jar m7-pw-apply-cube-double'),
     S('real-sqrt', 'm7-real', 'căn bậc hai số học', 'arithmetic square roots', 'c-sqrt p-sqrt p-between p-err a-gym a-kheops a-real-steps-order'),
     S('real-sets', 'm7-real', 'số vô tỉ, số thực và giá trị tuyệt đối', 'irrational numbers, real numbers and absolute value', 'c-cycle p-classify p-abs p-connect a-own'),
     S('real-line', 'm7-real', 'vị trí số thực trên trục số', 'placing real numbers on the number line', 'c-line a-line'),
