@@ -134,9 +134,33 @@
     pen(78, 150) + T(266, 160, 'Bút: 5 000 đồng', 'Pen: 5 000 dong', { size: 22, weight: 800, fill: INK }), 210);
 
   /* the hook story pictures are reused in the key points */
+  /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3, CC BY 4.0; words and pictures our own) ---------- */
+  /** a labelled segment of a segment diagram (sơ đồ đoạn thẳng) */
+  function seg(x, y, w, h, fill, label) {
+    return '<rect class="seg" data-value="' + label.replace(/ /g, '') + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.5"/>' +
+      num(x + w / 2, y + h / 2 + 8, label, 22);
+  }
+  function brk(xa, xb, y, dir, color) {   // dir -1: bracket above (opens down), 1: below (opens up)
+    return '<path d="M' + xa + ',' + (y - dir * 12) + ' V' + y + ' H' + xb + ' V' + (y - dir * 12) + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linejoin="round"/>';
+  }
+  /* why, after the chain "with + and ×": 2 000 then two 3 000 parts (44 px per 1 000) */
+  var picBarSteps = card(seg(24, 86, 88, 52, '#fef3c7', '2 000') + seg(112, 86, 132, 52, '#dbeafe', '3 000') + seg(244, 86, 132, 52, '#dbeafe', '3 000') +
+    brk(112, 376, 70, -1, BLUE) + num(244, 52, '3 000 × 2 = 6 000', 22, BLUE) +
+    brk(24, 376, 154, 1, ORANGE) + num(200, 190, '2 000 + 6 000 = 8 000', 22, ORANGE), 210);
+  /* why, after c-mixed: two children, two orders */
+  function kidCard(x, nameVi, nameEn, line1, line2) {
+    return '<rect x="' + x + '" y="64" width="176" height="136" rx="14" fill="#ffffff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+      T(x + 88, 96, nameVi, nameEn, { size: 22, weight: 800, fill: PURPLE }) + num(x + 88, 152, line1, 22) + num(x + 88, 184, line2, 22);
+  }
+  var picTwoKids = card(num(200, 40, '12 000 − 2 000 × 4', 24) + kidCard(16, 'An', 'An', '12 000 − 8 000', '= 4 000') + kidCard(208, 'Bình', 'Binh', '10 000 × 4', '= 40 000'), 214);
+  /* apply, after a-sets: milk 10 000 + three snacks of 4 000, to scale (16.7 px per 1 000) */
+  var picSnacks = card(T(99, 46, 'Sữa', 'Milk', { size: 22, weight: 800, fill: '#92400e' }) + T(284, 34, '3 gói bánh', '3 packs', { size: 22, weight: 800, fill: BLUE }) + brk(183, 384, 70, -1, BLUE) +
+    seg(16, 80, 167, 54, '#fef3c7', '10 000') + seg(183, 80, 67, 54, '#dbeafe', '4 000') + seg(250, 80, 67, 54, '#dbeafe', '4 000') + seg(317, 80, 67, 54, '#dbeafe', '4 000') +
+    brk(16, 384, 150, 1, ORANGE) + T(200, 184, '? đồng', '? dong', { size: 22, weight: 800, fill: ORANGE }), 220);
+
   KL.registerLesson({
     id: 'm3-expressions',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('2 000 + 3 000 × 2 bằng 8 000 hay 10 000? Cùng học thứ tự tính giá trị của biểu thức.', '2 000 + 3 000 × 2: is it 8 000 or 10 000? Let\'s learn the order of steps in an expression.'),
 
@@ -223,6 +247,9 @@
             { svg: picM3, alt: q('2 000 + 6 000 = 8 000.', '2 000 + 6 000 = 8 000.'),
               text: q('Cộng sau: 2 000 + 6 000 = 8 000.', 'Add after: 2 000 + 6 000 = 8 000.') }
           ] },
+          { type: 'figure', svg: picBarSteps,
+            alt: q('Sơ đồ đoạn thẳng gồm một đoạn 2 000 nối với hai đoạn 3 000 gộp thành 6 000, tổng cả sơ đồ là 8 000.', 'Segment diagram with one 2 000 part and two 3 000 parts grouped as 6 000, making 8 000 in total.'),
+            caption: q('Sơ đồ đoạn thẳng tính hai đoạn 3 000 rồi cộng 2 000.', 'The diagram groups two 3 000 segments first, then adds 2 000.') },
           { type: 'callout', kind: 'myth', text: q('**“Cứ tính từ trái sang phải.”** Chỉ đúng khi các phép tính cùng loại. Có cả cộng và nhân thì nhân trước.', '**“Always go from left to right.”** Only when the steps are of the same kind. With + and ×, multiply first.') },
           { type: 'check', question: { id: 'c-mixed', type: 'mcq',
             prompt: q('Tính: 4 000 + 2 000 × 3 = ?', 'Work out: 4 000 + 2 000 × 3 = ?'),
@@ -241,6 +268,15 @@
                 explain: q('Nhân, chia trước; cộng, trừ sau.', 'Multiply and divide first; add and subtract after.') }
             ],
             explain: q('Thực hiện phép nhân, chia trước; phép cộng, trừ sau.', 'Do multiplying and dividing first; adding and subtracting after.') } },
+          { type: 'check', question: { id: 'm3-exp-check-two-kids', type: 'mcq', kind: 'find-error',
+            figure: { svg: picTwoKids, alt: q('Biểu thức 12 000 trừ 2 000 nhân 4 ở trên, hai thẻ bên dưới ghi cách tính của An ra 4 000 và của Bình ra 40 000.', 'Expression 12 000 minus 2 000 times 4 above two cards showing An getting 4 000 and Binh getting 40 000.') },
+            prompt: q('Với 12 000 − 2 000 × 4, An ra 4 000 còn Bình ra 40 000. Ai tính đúng?', 'For 12 000 − 2 000 × 4, An gets 4 000 and Binh gets 40 000. Who is right?'),
+            options: [
+              opt(['An đúng, vì phải nhân trước trừ sau', 'An is right, multiply before subtract'], 'Đúng rồi. Nhân trước: 2 000 × 4 = 8 000, rồi lấy 12 000 − 8 000 = 4 000.', 'Right. Multiply first: 2 000 × 4 = 8 000, then 12 000 − 8 000 = 4 000.', true),
+              opt(['Bình đúng, vì tính từ trái sang phải', 'Binh is right, work left to right'], 'Chưa đúng. Biểu thức có cả trừ và nhân, nên không trừ trước từ trái sang phải.', 'Not yet. The expression has both subtraction and multiplication, so do not subtract first.'),
+              opt(['Cả hai đều đúng', 'Both are right'], 'Chưa đúng. Một biểu thức chỉ có một giá trị. Phải nhân trước nên chỉ An đúng.', 'Not yet. An expression has only one value. Multiply first, so only An is right.')
+            ],
+            explain: q('Có phép trừ và phép nhân thì làm nhân trước: 2 000 × 4 = 8 000, sau đó 12 000 − 8 000 = 4 000.', 'With subtraction and multiplication, multiply first: 2 000 × 4 = 8 000, then 12 000 − 8 000 = 4 000.') } },
           { type: 'chain', title: q('Có ngoặc: trong ngoặc trước', 'With brackets: inside first'), items: [
             { svg: picB1, alt: q('Hai bộ, mỗi bộ 1 bút và 1 vở, mỗi bộ 2 000 + 3 000. Biểu thức (2 000 + 3 000) × 2.', 'Two sets, each a pen and a notebook, each 2 000 + 3 000. The expression (2 000 + 3 000) × 2.'),
               text: q('2 bộ, mỗi bộ 1 bút và 1 vở.', '2 sets, each with a pen and a notebook.') },
@@ -408,6 +444,16 @@
             ],
             wrongFeedback: q('Một bạn trả 4 000 + 6 000. Viết trong ngoặc rồi nhân với 3.', 'One child pays 4 000 + 6 000. Put it in brackets, then multiply by 3.'),
             explain: q('(4 000 + 6 000) × 3 = 10 000 × 3 = 30 000 (đồng).', '(4 000 + 6 000) × 3 = 10 000 × 3 = 30 000 dong.') },
+
+          { id: 'm3-exp-apply-bar-snacks', type: 'mcq', kind: 'real-world',
+            figure: { svg: picSnacks, alt: q('Sơ đồ đoạn thẳng gồm một đoạn sữa 10 000 đồng và ba đoạn bánh mỗi đoạn 4 000 đồng, tổng cả sơ đồ là dấu hỏi đồng.', 'Segment diagram with one 10 000 dong milk part and three 4 000 dong snack parts, total marked with ?.') },
+            prompt: q('Nhìn sơ đồ: 1 hộp sữa 10 000 đồng và 3 gói bánh, mỗi gói 4 000 đồng. Biểu thức nào đúng?', 'Look at the diagram: 1 milk box for 10 000 dong and 3 snack packs at 4 000 dong each. Which expression fits?'),
+            options: [
+              opt('10 000 + 4 000 × 3', 'Đúng rồi. Ba gói bánh là 4 000 × 3, rồi cộng thêm 10 000 đồng hộp sữa.', 'Right. Three snack packs cost 4 000 × 3, plus 10 000 dong for the milk box.', true),
+              opt('(10 000 + 4 000) × 3', 'Chưa đúng. Biểu thức này tính thành 3 hộp sữa và 3 gói bánh, nhưng chỉ có 1 hộp sữa.', 'Not yet. That counts 3 milk boxes and 3 snack packs, but there is only 1 milk box.'),
+              opt('10 000 × 3 + 4 000', 'Chưa đúng. Chỉ có 1 hộp sữa 10 000 đồng, không phải 3 hộp sữa.', 'Not yet. There is only 1 box of milk at 10 000 dong, not 3 boxes.')
+            ],
+            explain: q('Sơ đồ đoạn thẳng có 1 đoạn 10 000 và 3 đoạn 4 000, nên viết 10 000 + 4 000 × 3 = 22 000 đồng.', 'The diagram has one 10 000 part and three 4 000 parts, so 10 000 + 4 000 × 3 = 22 000 dong.') },
 
           { id: 'a-write', type: 'mcq', kind: 'real-world',
             prompt: q('Lan có 5 000 đồng, mẹ cho thêm 3 000 đồng. Lan chia đều tất cả vào 2 ống heo. Biểu thức nào đúng?', 'Lan has 5 000 dong and Mum gives her 3 000 more. She shares it all equally between 2 piggy banks. Which expression is right?'),

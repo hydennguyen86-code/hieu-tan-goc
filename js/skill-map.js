@@ -89,7 +89,7 @@
     S('m5-mul', 'm3-muldiv-100000', 'nhân số có năm chữ số với số có một chữ số', 'multiplying a five-digit number by a one-digit number', 'c-mul p-mul p-mul-error p-whatif a-connect'),
     S('m5-div', 'm3-muldiv-100000', 'chia số có năm chữ số cho số có một chữ số', 'dividing a five-digit number by a one-digit number', 'c-zero c-mental p-div-zero p-div-error p-rem p-mental a-eggs a-check a-check-order a-own'),
     S('m5-story', 'm3-muldiv-100000', 'bài toán nhân, chia có hai bước', 'two-step word problems with multiplying and dividing', 'c-story p-choose-sort a-two-step'),
-    S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed p-first p-mixed p-error a-shop a-connect p-expr-sort'),
+    S('ex-order', 'm3-expressions', 'thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau', 'order of operations: multiply and divide before adding and subtracting', 'c-mixed m3-exp-check-two-kids p-first p-mixed p-error a-shop a-connect m3-exp-apply-bar-snacks p-expr-sort'),
     S('ex-left', 'm3-expressions', 'biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia', 'expressions with brackets, or with only + − or only × :', 'c-brackets c-left p-left p-brackets p-whatif p-order a-sets a-write a-own'),
     /* m3-mental-math (Gemini soạn, Claude rà; bài-thiếu đợt 12/2026) */
     S('mm-add-sub', 'm3-mental-math', 'cộng, trừ nhẩm số tròn chục, tròn trăm, tròn nghìn', 'mental adding and subtracting of round numbers', 'c-sub p-add p-why a-shop'),
