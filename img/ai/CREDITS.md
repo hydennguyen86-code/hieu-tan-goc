@@ -268,3 +268,12 @@ Quy ước:
 | s5-soil/freshly-shaken-muddy-jar.jpg | a single closed clear glass jar filled with freshly shaken cloudy dark brown muddy water resting upright on a wooden laboratory table | 7 | 2026-12-09 |
 | s5-soil/tree-roots-firm-in-wind.jpg | a sturdy green tree standing firm in a brisk breeze on a grassy hillside with strong thick brown roots gripping deeply into the brown earth along the exposed bank | 7 | 2026-12-09 |
 | s5-soil/waterlogged-wilting-potted-plant.jpg | a terracotta pot filled to the brim with standing water covering the soil surface, a small plant inside with limp drooping wilted leaves hanging down | 7 | 2026-12-09 |
+| p7-sound-reflection/boy-shouting-at-cliff.jpg | a Vietnamese teenage boy standing in a green rice field, cupping his hands around his mouth and shouting toward a tall grey limestone cliff in the distance | 7 | 2026-12-10 |
+| p7-sound-reflection/closed-window-busy-road.jpg | inside a quiet Vietnamese living room, a large closed double glass window, and outside the window a busy city road full of trucks and motorbikes | 7 | 2026-12-10 |
+| p7-sound-reflection/small-tiled-bathroom.jpg | a Vietnamese girl talking in a small bathroom with shiny white tiled walls, a washbasin and a mirror | 7 | 2026-12-10 |
+| p7-sound-reflection/school-hall-microphone.jpg | a large empty school assembly hall with bare concrete walls, rows of plastic chairs, and a teacher speaking into a microphone on a small stage | 7 | 2026-12-10 |
+| p7-sound-reflection/two-spacecraft-in-space.jpg | two small white spacecraft floating apart in dark outer space with stars, the blue planet Earth far below | 7 | 2026-12-10 |
+| p7-sound-reflection/karaoke-speaker-night.jpg | a large portable karaoke loudspeaker on wheels with a microphone, standing in the front yard of a Vietnamese house at night, warm lights on, neighbors singing | 7 | 2026-12-10 |
+| p7-sound-reflection/classroom-by-busy-road.jpg | a Vietnamese classroom with students at desks and a teacher at the board, large open windows on one side looking onto a busy road with trucks and buses | 7 | 2026-12-10 |
+| p7-sound-reflection/crowded-tiled-cafe.jpg | a crowded Vietnamese coffee shop with a shiny tiled floor, a bare grey concrete ceiling and stainless steel tables and chairs, many customers talking | 7 | 2026-12-10 |
+| p7-sound-reflection/fishing-boat-at-sea.jpg | a blue and red Vietnamese wooden fishing boat on the calm open sea under a clear sky, the coast far away | 7 | 2026-12-10 |

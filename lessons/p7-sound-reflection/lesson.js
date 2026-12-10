@@ -263,7 +263,7 @@
 
   KL.registerLesson({
     id: 'p7-sound-reflection',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: b('Vỗ tay trước dãy lớp học thì nghe "bốp... bốp", còn trong phòng ngủ chỉ nghe một tiếng. Vậy trong phòng, âm có dội lại không? Và làm sao để chặn tiếng karaoke?',
       'Clap in front of the school building and you hear "clap... clap"; in a bedroom only once. Does sound reflect indoors? And how do you stop karaoke noise?'),
@@ -648,3 +648,88 @@
  }
 }); })(typeof window !== 'undefined' ? window : globalThis);
 /* </hinh-tro-choi> */
+/* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
+(function (root) { root.KL.photoLesson("p7-sound-reflection", [
+ {
+  "q": "c-delay",
+  "img": "boy-shouting-at-cliff",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn nam đứng giữa cánh đồng, khum tay hét về phía vách núi đá vôi ở xa.",
+   "en": "A boy standing in a field, cupping his hands and shouting toward a limestone cliff in the distance."
+  }
+ },
+ {
+  "q": "c-noise",
+  "img": "closed-window-busy-road",
+  "h": 225,
+  "alt": {
+   "vi": "Cửa kính lớn đóng kín; bên ngoài là đường lớn đông xe tải và xe máy.",
+   "en": "A large closed glass window; outside is a busy road full of trucks and motorbikes."
+  }
+ },
+ {
+  "q": "p-close",
+  "img": "small-tiled-bathroom",
+  "h": 225,
+  "alt": {
+   "vi": "Một bạn gái đứng trong phòng tắm nhỏ, tường lát gạch men trắng.",
+   "en": "A girl standing in a small bathroom with white tiled walls."
+  }
+ },
+ {
+  "q": "p-surface",
+  "img": "school-hall-microphone",
+  "h": 225,
+  "alt": {
+   "vi": "Hội trường trường học rộng, tường bê tông trơn, nhiều hàng ghế; thầy giáo nói bằng micro trên sân khấu.",
+   "en": "A large school hall with bare concrete walls and rows of chairs; a teacher speaks into a microphone on the stage."
+  }
+ },
+ {
+  "q": "p-connect",
+  "img": "two-spacecraft-in-space",
+  "h": 225,
+  "alt": {
+   "vi": "Hai tàu vũ trụ nhỏ màu trắng lơ lửng cách xa nhau giữa không gian tối đầy sao, Trái Đất ở xa phía dưới.",
+   "en": "Two small white spacecraft floating apart in dark space full of stars, with Earth far below."
+  }
+ },
+ {
+  "q": "a-karaoke",
+  "img": "karaoke-speaker-night",
+  "h": 225,
+  "alt": {
+   "vi": "Chiếc loa kéo lớn đặt trước một ngôi nhà, mấy người hàng xóm cầm micro hát.",
+   "en": "A big portable karaoke speaker stands in front of a house while neighbours sing into microphones."
+  }
+ },
+ {
+  "q": "a-classroom",
+  "img": "classroom-by-busy-road",
+  "h": 225,
+  "alt": {
+   "vi": "Lớp học có cửa sổ mở nhìn ra đường lớn đông xe tải và xe buýt.",
+   "en": "A classroom with open windows facing a busy road full of trucks and buses."
+  }
+ },
+ {
+  "q": "a-cafe",
+  "img": "crowded-tiled-cafe",
+  "h": 225,
+  "alt": {
+   "vi": "Quán cà phê đông khách, sàn gạch men, trần bê tông xám, bàn ghế kim loại.",
+   "en": "A crowded coffee shop with a tiled floor, a bare concrete ceiling and metal tables and chairs."
+  }
+ },
+ {
+  "q": "a-depth",
+  "img": "fishing-boat-at-sea",
+  "h": 225,
+  "alt": {
+   "vi": "Một chiếc tàu cá bằng gỗ sơn xanh đỏ trên biển khơi lặng sóng.",
+   "en": "A blue and red wooden fishing boat on a calm open sea."
+  }
+ }
+]); })(typeof window !== 'undefined' ? window : globalThis);
+/* </anh-ai> */
