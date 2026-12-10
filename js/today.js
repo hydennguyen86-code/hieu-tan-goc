@@ -81,7 +81,7 @@
     S('rt-case', 'm7-right-triangle-congruence', 'các trường hợp bằng nhau của tam giác vuông', 'the congruence cases for right triangles', 'c-hg p-name p-hyp p-role p-connect p-turn a-ladder a-shelf a-rt-case-sort a-own'),
     S('rt-angle', 'm7-right-triangle-congruence', 'hai góc nhọn của tam giác vuông', 'the two acute angles of a right triangle', 'p-angle p-lan p-half a-lean a-card'),
     S('pop-addsub', 'm7-polynomial-operations', 'dấu khi cộng, trừ đa thức', 'signs when adding or subtracting polynomials', 'c-add-like c-sub-sign p-sub-sign p-degdrop p-order a-money'),
-    S('pop-mul', 'm7-polynomial-operations', 'cách nhân đơn thức, đa thức', 'multiplying monomials and polynomials', 'c-area p-mul-missing p-mono-dist p-exp-rule a-path a-age'),
+    S('pop-mul', 'm7-polynomial-operations', 'cách nhân đơn thức, đa thức', 'multiplying monomials and polynomials', 'c-area p-mul-missing p-mono-dist p-exp-rule a-path a-age m7-pop-chk-area-grid m7-pop-whatif-sign m7-pop-apply-bed-area m7-pop-apply-path-2m'),
     S('pop-check', 'm7-polynomial-operations', 'cách thử lại kết quả bằng một số cụ thể', 'checking a result by putting in a number', 'c-check p-check-value a-own'),
     S('pdiv-mono', 'm7-polynomial-division', 'chia đơn thức cho đơn thức, đa thức cho đơn thức', 'dividing a monomial or a polynomial by a monomial', 'c-mono c-poly-mono p-mono-err p-whatif-mono p-poly-terms a-wall'),
     S('pdiv-long', 'm7-polynomial-division', 'chia đa thức một biến: thương, dư và thử lại', 'long division of polynomials: quotient, remainder and checking', 'c-long-first c-check-div p-long-sub p-stop p-divisible p-connect p-order a-tiles a-candy a-own'),

@@ -315,3 +315,30 @@ test('widget: every task is reached by real presses', () => {
   assert.ok(w.done.includes('match'));
   assert.match(w.text('chips'), /x = −1: −4 = −4/);
 });
+
+/* Đợt nguồn mở 3 (10/12/2026; IM 6–8 grade 7 unit 6, area model, idea only). */
+test('nguồn mở đợt 3: new items in place, answers recomputed, old ids kept', () => {
+  assert.equal(lesson.version, 5);
+  const chk = blocks.filter((b) => b.type === 'check').map((b) => b.question);
+  const ids = chk.map((x) => x.id);
+  assert.equal(ids[ids.indexOf('c-area') + 1], 'm7-pop-chk-area-grid');
+  assert.ok(blocks.length <= 14);
+  const p = steps.practice.questions.map((x) => x.id), a = steps.apply.questions.map((x) => x.id);
+  assert.equal(p[p.indexOf('p-mul-missing') + 1], 'm7-pop-whatif-sign');
+  assert.ok(p.length <= 8 && a.filter((id) => id !== 'a-own').length <= 5);
+  assert.equal(a.slice(a.indexOf('a-age') + 1, a.indexOf('a-age') + 3).join(), ['m7-pop-apply-bed-area', 'm7-pop-apply-path-2m'].join());
+  const all = [...chk, ...questions];
+  const want = { 'm7-pop-chk-area-grid': 'x² + 5x + 4', 'm7-pop-whatif-sign': 'x² − 5x + 6', 'm7-pop-apply-bed-area': 'x² + 6x + 5', 'm7-pop-apply-path-2m': '8x + 16 (m²)' };
+  Object.keys(want).forEach((id) => {
+    const qq = all.find((x) => x.id === id);
+    assert.equal(correct(qq).text.vi, want[id], id);
+    assert.doesNotMatch(qq.figure.svg, id === 'm7-pop-chk-area-grid' ? /5x/ : /x² \+|8x|\+6</, id + ' figure does not show the answer');
+  });
+  // numeric checks
+  const ev = (P, x) => P.reduce((s, c, i) => s + c * x ** i, 0);
+  assert.equal((2 + 4) * (2 + 1), ev([4, 5, 1], 2));
+  assert.equal((5 - 2) * (5 - 3), ev([6, -5, 1], 5));
+  assert.equal((2 + 1) * (2 + 5), ev([5, 6, 1], 2));
+  assert.equal(7 * 7 - 9, 8 * 3 + 16);
+  assert.equal(all.find((x) => x.id === 'm7-pop-whatif-sign').kind, 'what-if');
+});
