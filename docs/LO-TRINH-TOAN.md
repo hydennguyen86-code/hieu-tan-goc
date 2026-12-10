@@ -164,7 +164,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | — | hk2×1, t4×7 | 7 | 3 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-angle` góc đối diện với cạnh lớn hơn | 4 | — | hk2×1, t3×5, t5×1 | 3 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 5 | — | hk2×1, t3×4 | 4 | — |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 6 | — | hk2×1, t4×5, t5×1 | 5 | 3 |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-centroid` trung tuyến và trọng tâm | 7 | — | hk2×1, t4×5, t5×1 | 6 | 3 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-bisector` giao điểm ba đường phân giác | 3 | 4 | hk2×1, t4×2 | 6 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 5 | 2 | — | 6 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-foot` đường cao và trực tâm, nhất là trong tam giác tù | 11 | 2 | — | 12 | — |
@@ -176,7 +176,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 4 | t5×3 | 5 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | hk2×2, t5×3 | 5 | — |
 
-58 kỹ năng, 363 câu bài đã gắn kỹ năng.
+58 kỹ năng, 364 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -197,7 +197,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 | T7-HH-1 | Hình học và đo lường | Góc ở vị trí đặc biệt. Tia phân giác của một góc | 3 | `ang-pair`, `ang-bisect` | 12 | 6 |
 | T7-HH-2 | Hình học và đo lường | Hai đường thẳng song song. Tiên đề Euclid về đường thẳng song song | 3 | `par-pairs`, `par-test` | 16 | 3 |
 | T7-HH-3 | Hình học và đo lường | Khái niệm định lí, chứng minh một định lí | 1 | `ang-proof` | 4 | — |
-| T7-HH-4 | Hình học và đo lường | Tam giác. Tam giác bằng nhau. Tam giác cân. Quan hệ giữa đường vuông góc và đường xiên. Các đường đồng quy của tam giác | 8 | `tri-ineq`, `tri-angle`, `tri-perp`, `cong-sum`, `cong-case`, `rt-case`, `rt-angle`, `tm-centroid`, `tm-bisector`, `tm-tell`, `iso-angle`, `iso-axis`, `alt-foot`, `alt-circum` | 97 | 15 |
+| T7-HH-4 | Hình học và đo lường | Tam giác. Tam giác bằng nhau. Tam giác cân. Quan hệ giữa đường vuông góc và đường xiên. Các đường đồng quy của tam giác | 8 | `tri-ineq`, `tri-angle`, `tri-perp`, `cong-sum`, `cong-case`, `rt-case`, `rt-angle`, `tm-centroid`, `tm-bisector`, `tm-tell`, `iso-angle`, `iso-axis`, `alt-foot`, `alt-circum` | 98 | 15 |
 | T7-HH-5 | Hình học và đo lường | Giải bài toán có nội dung hình học và vận dụng giải quyết vấn đề thực tiễn liên quan đến hình học | 2 | `gr-measure`, `gr-shortest` | 15 | — |
 | T7-HH-6 | Hình học và đo lường | Thực hành trong phòng máy tính với phần mềm toán học (nếu nhà trường có điều kiện thực hiện) | 2 | **chưa có bài** | 0 | — |
 | T7-TK-1 | Một số yếu tố thống kê và xác suất | Thu thập, phân loại, biểu diễn dữ liệu theo các tiêu chí cho trước | 2 | `data-kind` | 6 | — |

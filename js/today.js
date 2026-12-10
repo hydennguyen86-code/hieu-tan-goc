@@ -86,7 +86,7 @@
     S('pdiv-mono', 'm7-polynomial-division', 'chia đơn thức cho đơn thức, đa thức cho đơn thức', 'dividing a monomial or a polynomial by a monomial', 'c-mono c-poly-mono p-mono-err p-whatif-mono p-poly-terms a-wall'),
     S('pdiv-long', 'm7-polynomial-division', 'chia đa thức một biến: thương, dư và thử lại', 'long division of polynomials: quotient, remainder and checking', 'c-long-first c-check-div p-long-sub p-stop p-divisible p-connect p-order a-tiles a-candy a-own m7-pd-chk-area-side m7-pd-apply-yard-width m7-pd-apply-tiles-rem'),
     S('aexpr-words', 'm7-algebraic-expressions', 'lập biểu thức đại số từ lời văn, tình huống', 'writing an algebraic expression from words or a situation', 'c-words c-tickets c-perim p-half p-price-up p-match p-shorthand p-walk a-phone a-fence a-age p-expr-order a-own m7-ae-whatif-walk m7-ae-err-bracket m7-ae-apply-notebook m7-ae-apply-gate'),
-    S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board a-find-centroid-order'),
+    S('tm-centroid', 'm7-triangle-medians-bisectors', 'trung tuyến và trọng tâm', 'medians and the centroid', 'c-mid q-median-def q-ga q-gn q-board a-find-centroid-order m7-tmb-apply-shelf-centroid'),
     S('tm-bisector', 'm7-triangle-medians-bisectors', 'giao điểm ba đường phân giác', 'the point where the three angle bisectors meet', 'q-equal-dist q-paint q-connect-isosceles'),
     S('tm-tell', 'm7-triangle-medians-bisectors', 'trọng tâm với giao điểm ba đường phân giác', 'telling the centroid from the bisector point', 'c-notcentroid q-is-it-centroid q-two-points q-count p-centroid-incenter-sort a-own'),
     /* đợt 10 lessons finished in lop7-hoan-tat-dot10 */
