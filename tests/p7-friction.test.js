@@ -47,3 +47,30 @@ test('a sliding block with too little pull slows down and stops (never reverses)
 test('every slider-reachable configuration can be made to slip (pull max 30 N)', () => {
   m.SURFACES.forEach((s) => [1, 2, 3].forEach((mass) => assert.ok(m.limit({ surface: s.id, mass }) < 30, s.id + '/' + mass)));
 });
+
+/* Đợt nguồn mở 3 (OpenSciEd MS v2.0 đơn vị 8.1, chỉ lấy ý): câu kiểm dự đoán mặt kính/khăn, hình kết quả, câu nền gạch, câu thảm cao su. */
+const viFontsAtLeast18 = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: pull arrows drawn at 30 px/N, question figures hide the answer', () => {
+  const L = KL.lessons['p7-friction'], s = L.steps;
+  assert.ok(L.version >= 5);
+  const all = [].concat(s.why.blocks.filter((b) => b.type === 'check').map((b) => b.question), s.practice.questions, s.apply.questions);
+  const Q = (id) => all.find((x) => x.id === id);
+  const pulls = (svg) => [...svg.matchAll(/class="frc-pull" data-n="([\d.]+)"><line x1="([\d.]+)"[^>]*\/><path d="M([\d.]+),/g)].map((x) => ({ n: +x[1], len: +x[3] - +x[2] }));
+  const chk = Q('p7-frc-chk-predict-surface');
+  assert.ok(chk && chk.kind === 'predict');
+  assert.deepEqual(pulls(chk.figure.svg), [{ n: 1.5, len: 45 }]);
+  assert.match(chk.figure.svg, />\? N</);
+  const res = s.why.blocks.find((b) => b.type === 'figure' && /frc-pull/.test(b.svg) && b !== chk);
+  assert.deepEqual(pulls(res.svg), [{ n: 1.5, len: 45 }, { n: 4, len: 120 }]);
+  assert.match(res.svg, />4 N</); assert.match(res.svg, />1,5 N</);
+  const tile = Q('p7-frc-whatif-smooth-tile');
+  assert.ok(tile && tile.kind === 'what-if');
+  assert.match(tile.figure.svg, />6 N</); assert.match(tile.figure.svg, />\? N</);
+  const mat = Q('p7-frc-apply-rubber-mat');
+  assert.ok(mat && mat.kind === 'real-world');
+  [chk, tile, mat].forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
+  [chk.figure.svg, res.svg, tile.figure.svg, mat.figure.svg].forEach(viFontsAtLeast18);
+});
