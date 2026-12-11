@@ -3,7 +3,7 @@
 
   var lesson = {
     "id": "c7-formula-check",
-    "version": 2,
+    "version": 3,
     "minutes": 12,
     "summary": {
       "vi": "Tìm và sửa lỗi công thức.",
@@ -711,6 +711,49 @@
     alt: {"vi": "Thẻ ghi Al₃O₂, Al hoá trị III và O hoá trị II.", "en": "Card showing Al₃O₂, aluminium of valency III and oxygen of valency II."}
   };
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
+  /* Added 11/12/2026 (Tự soạn: own "valence hooks" idea, one hook per unit of valency; words and pictures our own) */
+  var NAVY = '#153054', HOOK = '#0f766e', JOIN = '#16a34a', WARN = '#dc2626';
+  function chip(x, y, w, h, s, fill, stroke, size) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + (fill || '#dbeafe') + '" stroke="' + (stroke || '#1e40af') + '" stroke-width="2.5"/>' +
+      T(x + w / 2, y + h / 2 + Math.round((size || 20) * 0.35), s, s, { size: size || 20, weight: 800, fill: NAVY });
+  }
+  /* free hooks: short arms from the card edge x, one per y, pointing dir (+1 right, -1 left) */
+  function hooks(x, ys, dir, col) {
+    return ys.map(function (y) {
+      return '<line class="hook" x1="' + x + '" y1="' + y + '" x2="' + (x + dir * 20) + '" y2="' + y + '" stroke="' + (col || HOOK) + '" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="' + (x + dir * 20) + '" cy="' + y + '" r="5" fill="' + (col || HOOK) + '"/>';
+    }).join('');
+  }
+  /* joined hooks: one line per pair of hooks that meet */
+  function joins(pairs) {
+    return pairs.map(function (p) { return '<line class="join" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[2] + '" y2="' + p[3] + '" stroke="' + JOIN + '" stroke-width="4" stroke-linecap="round"/>'; }).join('');
+  }
+  function insertAfter(list, afterId, q) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === afterId) { list.splice(i + 1, 0, q); return; }
+    list.push(q);
+  }
+  function opts(list) {
+    return list.map(function (o, i) { var x = { text: { vi: o[0], en: o[1] }, feedback: { vi: o[2], en: o[3] } }; if (i === 0) x.correct = true; return x; });
+  }
+  function sideBox(x, y, s, fill, stroke) {
+    return '<rect x="' + x + '" y="' + y + '" width="128" height="50" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
+      T(x + 64, y + 32, s, s, { size: 20, weight: 800, fill: NAVY });
+  }
+  var figSiO3 = KL.svg.card(
+    T(44, 66, 'SiO₂', 'SiO₂', { size: 24, weight: 800, fill: NAVY }) +
+    sideBox(84, 34, '1 × IV = 4', '#dbeafe', '#1e40af') + T(233, 68, '=', '=', { size: 28, weight: 800, fill: NAVY }) + sideBox(254, 34, '2 × II = 4', '#fef3c7', '#b45309') +
+    '<line x1="20" y1="110" x2="380" y2="110" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>' +
+    T(44, 166, 'SiO₃', 'SiO₃', { size: 24, weight: 800, fill: WARN }) +
+    sideBox(84, 134, '1 × IV = ?', '#dbeafe', '#1e40af') + T(233, 168, '?', '?', { size: 28, weight: 800, fill: WARN }) + sideBox(254, 134, '3 × II = ?', '#fef3c7', '#b45309'), 210);
+  insertAfter(lesson.steps.practice.questions, 'p-prefix', { id: 'c7-fc-whatif-change-sub-sio2', type: 'mcq', kind: 'what-if',
+    prompt: { vi: 'Công thức SiO₂ đúng với Si(IV) và O(II) vì 1 × 4 = 2 × 2 = 4. Nếu đổi chỉ số O thành 3 (viết SiO₃), hai tích thay đổi thế nào?', en: 'SiO₂ is correct for Si(IV) and O(II) because 1 × 4 = 2 × 2 = 4. If O\'s subscript changes to 3 (SiO₃), how do the two products change?' },
+    figure: { svg: figSiO3, alt: { vi: 'Hàng trên minh hoạ SiO₂ cân bằng 1 nhân 4 bằng 2 nhân 2 bằng 4; hàng dưới là SiO₃ với hai tích 1 nhân 4 và 3 nhân 2 để dấu hỏi.', en: 'Top row shows SiO₂ balanced with 1 × IV = 4 and 2 × II = 4; bottom row shows SiO₃ with 1 × IV = ? and 3 × II = ?.' } },
+    options: opts([
+      ['Bên Si vẫn là 4, bên O tăng lên 6 nên hai tích lệch nhau', 'Si stays 4 while O rises to 6, so the two products no longer match', 'Đúng. Chỉ số của Si không đổi (1 × 4 = 4), còn bên O thành 3 × 2 = 6; hai tích lệch nhau nên SiO₃ sai.', 'Right. Si\'s subscript stays 1 (1 × 4 = 4), while O becomes 3 × 2 = 6; the products mismatch, so SiO₃ is wrong.'],
+      ['Cả hai bên cùng tăng lên 6 nên công thức vẫn đúng', 'Both sides rise to 6, so the formula stays correct', 'Chỉ số 3 đứng sau O chỉ nhân cho O (3 × 2 = 6), không làm thay đổi tích bên Si (vẫn 1 × 4 = 4).', 'The subscript 3 after O multiplies only O (3 × 2 = 6) and does not change Si\'s product (still 1 × 4 = 4).'],
+      ['Bên Si thành 12, bên O thành 6 nên rút gọn lại được', 'Si becomes 12 and O becomes 6, which can be simplified', 'Chỉ số của O không nhân sang Si; bên Si chỉ có 1 nguyên tử nên tích vẫn là 1 × 4 = 4.', 'O\'s subscript does not multiply Si; with 1 Si atom, Si\'s product remains 1 × 4 = 4.']
+    ]),
+    explain: { vi: 'Đổi chỉ số O từ 2 thành 3 làm tích bên O tăng từ 4 lên 6, trong khi bên Si giữ nguyên 4, nên công thức SiO₃ sai.', en: 'Changing O\'s subscript from 2 to 3 raises O\'s product from 4 to 6 while Si stays 4, making SiO₃ incorrect.' } });
   KL.registerLesson(lesson);
 })();
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
