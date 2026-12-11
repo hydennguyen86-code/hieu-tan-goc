@@ -17,6 +17,18 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - **Chính xác là ràng buộc số 1.** Số đếm trong hình phải khớp với chữ. Góc ghi 50° thì phải vẽ đúng 50°. Không bịa số liệu, không bịa link video.
 - **Thưởng nhanh, phản hồi nhanh.** Mỗi câu đúng và mỗi bước xong đều được +1 Huy chương Vàng (`js/quick-gold.js`). Vì vậy câu hỏi nên ngắn, mỗi câu một ý.
 
+## Khám phá, kỹ năng và sơ đồ liên hệ
+
+Áp dụng khi tạo hoặc sửa bài. Các ảnh dưới đây minh họa thiết kế, chưa mô tả tính năng đã phát hành.
+
+1. **Giữ bài gốc và tiến độ.** Giữ đủ 7 bước, ID bài, ID câu và liên kết kỹ năng đang dùng. Với ý có thể thao tác, bổ sung một bài khám phá cạnh bài gốc, có lối quay lại đúng bước. Cho trẻ dự đoán trước khi hiện lời giải. Bài khám phá bổ sung là tùy chọn.
+2. **Luôn thấy bài toán gốc.** Ghi dữ kiện, đơn vị, điều kiện giữ nguyên và điều cần tìm. Điều khiển mang tên đại lượng cụ thể. Chỉ phần thử bên dưới thay đổi. Hiển thị đồng bộ hình, số, phép suy luận, cách thử lại. Kết thúc bằng câu mới trẻ tự làm. Ví dụ, 1 mẻ dùng 2 quả cho 3 ly cùng dung tích, mỗi quả cho cùng lượng nước. Khi chọn 2 mẻ, số ly và số quả cùng gấp đôi. Giữ cặp gốc 3 ly, 2 quả. Viết 2 : 3 = x : 6 rồi tính x = (2 × 6) : 3 = 4 quả theo quy tắc tam suất thuận. Phân biệt thay số mẻ với nhân hai vế của phương trình.
+3. **Xếp kỹ năng theo chủ đề và việc trẻ làm được.** Dùng tên ngắn mở đầu bằng động từ. Nhóm theo tiến trình hiểu → thực hiện → vận dụng khi phù hợp. Hiện một việc nên luyện và lý do dựa trên dữ liệu của từng bé. Thiếu bằng chứng thì ghi “Cần kiểm tra thêm”. Dùng chung skill-map, kết quả luyện, ôn và báo cáo. Nhiều thao tác có thể cùng rèn một kỹ năng. Chạm nhánh để mở đúng ví dụ hoặc câu luyện, giữ đường về sơ đồ.
+4. **Vẽ lại sơ đồ cũ bị chồng hoặc nối sai ngay tại bước summary.** Bắt đầu bằng một câu hỏi trọng tâm. Đọc mỗi đường nối thành câu đúng gồm ý đầu, quan hệ hoặc điều kiện, ý đích. Dùng chuỗi cho phép suy ra, nhánh song song cho hai cách giải, vòng cho chu trình, hình lồng nhau cho quan hệ bao hàm. Ví dụ, hình vuông là một trường hợp đặc biệt của hình chữ nhật. Chiều ngược cần điều kiện hai cạnh kề bằng nhau. Bỏ nét nối trang trí. Tách sơ đồ phức tạp thành từng phần có ngữ cảnh. Giữ keyPoints, links, mô tả thay thế và liên kết bài tiền đề có giải thích.
+5. **Nghiệm thu.** Thử dữ kiện gốc, biên, đổi qua lại, sai → sửa → câu mới. Kiểm tra bằng chạm và bàn phím ở 390px, tablet, desktop, VI/EN/VI+EN và chữ 200%. Đường nối tránh chữ, nhãn thẳng hàng, không cắt hoặc tràn, ý nghĩa đọc được cả khi bỏ màu. Kiểm tra tiến độ cũ sau tải lại. Đính kèm ảnh thực tế và nêu các phần chưa thử.
+
+Mẫu Toán 7 — [Khám phá](docs/mau-kham-pha-1280.png) · [Hai cách giải](docs/mau-lien-he-1280.png) · [Khám phá trên điện thoại](docs/mau-kham-pha-390.png) · [Sơ đồ trên điện thoại](docs/mau-lien-he-390.png).
+
 ## Cấu trúc của app: 7 bước gốc + 4 cách bổ sung
 
 **7 bước gốc là xương sống và bắt buộc với mọi bài.** Bốn cách bổ sung là các lớp gắn thêm vào những bước đó. Tuỳ bài và chủ đề, bài có thể dùng một vài cách, dùng cả bốn, hoặc không dùng cách nào. Cách bổ sung không được thay một bước gốc và không được làm bài vượt giới hạn chữ.
@@ -28,7 +40,7 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 | 1 | `hook` | Đoán thử | Gặp một tình huống và đoán trước khi được dạy | 2–4 lựa chọn, có `reveal` |
 | 2 | `explore` | Khám phá | Thao tác trên widget để tự thấy quy luật | 2–5 nhiệm vụ; nhiệm vụ `auto` do widget tự tích; widget tự viết, chạy offline |
 | 3 | `why` | Vì sao? | Mở từng mắt xích lập luận, trả lời câu kiểm | 3–14 khối, có ≥ 1 `chain` và ≥ 1 `check` |
-| 4 | `summary` | Sơ đồ | Xem sơ đồ hình: ý giữa và 3–5 ô | 3–6 `keyPoints`; `links` giải thích từng bài tiền đề |
+| 4 | `summary` | Sơ đồ | Đọc mối liên hệ giữa các ý theo chiều mũi tên | 3–6 `keyPoints`; `links` giải thích từng bài tiền đề |
 | 5 | `practice` | Luyện tập | Làm 4–8 câu, mỗi câu một ý | ≥ 1 `find-error`, ≥ 1 `what-if`, ≤ 2 `compute` |
 | 6 | `apply` | Thực tế | Dùng ý vừa học vào tình huống thật | 2–5 câu, cộng thêm tối đa 1 câu tự trả lời `type: 'open'` ở cuối (SPEC §3) |
 | 7 | `review` | Ghi nhớ | Lật thẻ, tự chấm, app hẹn ngày ôn (FSRS) | 5–10 thẻ |
@@ -118,7 +130,7 @@ Một **thẻ hình** có dạng `{ svg, alt: {vi,en}, text: {vi,en} }`:
 | Bước 3, `callout` | ngắn, giữ đủ số `myth` | ≤ 32 từ | ≤ 45 từ |
 | Bước 3, đề `check` | | ≤ 22 từ | ≤ 35 từ |
 | Bước 3, tổng số khối | | ≤ 14 | ≤ 14 |
-| Bước 4, `summary.figure` | sơ đồ hình: ý giữa + 3–5 ô, mỗi ô một hình + nhãn ≤ 5–6 từ | | |
+| Bước 4, `summary.figure` | Sơ đồ có nhãn quan hệ, hình minh họa và điều kiện áp dụng | | |
 | Bước 4, `keyPoints` | 3–6 thẻ hình | ≤ 8 từ | ≤ 14 từ |
 
 Lớp 4–5 dùng cột lớp 3; lớp 6, 8, 9 dùng cột lớp 7. `tests/visual-first.test.js` tự kiểm các giới hạn này cho mọi bài.
