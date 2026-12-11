@@ -71,3 +71,31 @@ test('lesson keeps the semester-review questions as mcq and has the required par
   assert.equal(nums.find((q) => q.id === 'p-well').answer, m.distance(0.6));
   assert.equal(nums.find((q) => q.id === 'a-depth').answer, sm.depth(0.8));
 });
+
+/* Đợt nguồn mở 3 (OpenSciEd MS v2.0 đơn vị 8.2, chỉ lấy ý): câu rèm dày và câu phòng trống. */
+const viFontsAtLeast18 = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: echo spike at 118 ms on the 1.5 px/ms scale, curtain row only asks', () => {
+  const L = KL.lessons['p7-sound-reflection'], s = L.steps;
+  assert.ok(L.version >= 5);
+  close(m.delay(20) * 1000, 117.6, 0.1);
+  assert.equal(Math.round(m.delay(20) * 1000), 118);
+  const q = s.practice.questions.find((x) => x.id === 'p7-sr-whatif-curtain-wall');
+  assert.ok(q && q.kind === 'what-if');
+  assert.match(q.options.find((o) => o.correct).text.vi, /118 ms/);
+  const svg = q.figure.svg;
+  const echo = svg.match(/class="sr-echo" data-ms="(\d+)"><rect x="([\d.]+)" y="[\d.]+" width="(\d+)"/);
+  assert.equal(+echo[1], 118);
+  const clap = [...svg.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="6" height="34" fill="#2563eb"/g)].map((x) => +x[1] + 3);
+  assert.equal(clap.length, 2, 'two claps');
+  close(+echo[2] + 3 - clap[0], 118 * 1.5, 1e-9);
+  assert.equal((svg.match(/class="sr-echo"/g) || []).length, 1, 'curtain row has no echo spike');
+  assert.equal((svg.match(/>20 m</g) || []).length, 2, 'same distance in both rows');
+  const room = s.apply.questions.find((x) => x.id === 'p7-sr-apply-empty-room');
+  assert.ok(room && room.kind === 'real-world');
+  [q, room].forEach((x) => assert.equal(x.options.filter((o) => o.correct).length, 1, x.id));
+  [svg, room.figure.svg].forEach(viFontsAtLeast18);
+  assert.ok(s.practice.questions.length <= 8);
+});
