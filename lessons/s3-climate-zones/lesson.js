@@ -152,6 +152,27 @@
     T(72, 62, 'phía bắc', 'north', LB(COLD)) + T(72, 232, 'phía nam', 'south', LB(COLD)), 286);
 
   /* ---------- summary map ---------- */
+  /* ---------- Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 27; words and picture our own) ---------- */
+  /* apply, after a-pack: the same tree in four panels (spring flowers, warm summer sun, red autumn leaves, winter snow).
+   * No zone name, no globe, no polar bear or penguin: the picture only shows the seasons and asks "Đới nào?". */
+  var picSeasons = (function () {
+    function trunk(x) { return '<rect x="' + (x - 4) + '" y="78" width="8" height="30" rx="2" fill="#92400e"/>'; }
+    function crown(x, c, k) { return '<g stroke="' + k + '" stroke-width="2" fill="' + c + '"><circle cx="' + (x - 13) + '" cy="66" r="13"/><circle cx="' + (x + 13) + '" cy="66" r="13"/><circle cx="' + x + '" cy="52" r="15"/><circle cx="' + x + '" cy="72" r="11"/></g>'; }
+    function panel(i, inner, bg) { var x = 18 + i * 92; return '<g class="season"><rect x="' + x + '" y="14" width="84" height="106" rx="12" fill="' + (bg || '#fff') + '" stroke="#94a3b8" stroke-width="2"/>' + inner(x + 42) + '</g>'; }
+    var s = '';
+    s += panel(0, function (x) { return trunk(x) + crown(x, '#bbf7d0', '#16a34a') + [[x - 14, 60], [x + 10, 50], [x + 14, 72], [x - 4, 70]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#f9a8d4" stroke="#db2777" stroke-width="1.5"/>'; }).join(''); });
+    s += panel(1, function (x) { return D.sun(x + 24, 36, 7) + trunk(x) + crown(x, '#4ade80', '#15803d'); });
+    s += panel(2, function (x) { return trunk(x) + crown(x, '#ef4444', '#9a3412') + '<path d="M' + (x + 22) + ' 96 l6 -4 l2 6Z M' + (x - 26) + ' 102 l6 -4 l2 6Z" fill="#f97316"/>'; });
+    s += panel(3, function (x) {
+      return '<path d="M' + x + ' 108 V64 M' + x + ' 82 L' + (x - 18) + ' 62 M' + x + ' 74 L' + (x + 18) + ' 54" stroke="#92400e" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+        '<path class="snow" d="M' + (x - 24) + ' 61 q6 -8 12 0 M' + (x + 12) + ' 53 q6 -8 12 0 M' + (x - 6) + ' 64 q6 -8 12 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+        '<rect class="snow" x="' + (x - 40) + '" y="102" width="80" height="16" rx="7" fill="#fff"/>' +
+        D.snowflake(x - 24, 32, 7) + D.snowflake(x + 22, 30, 6);
+    }, '#dbeafe');
+    s += T(200, 160, 'Bốn mùa rõ rệt', 'Four clear seasons', LB(INK)) + T(200, 212, 'Đới nào?', 'Which zone?', LB('#ea580c'));
+    return pic(s, 244);
+  })();
+
   var figMap = (function () {
     var g = { cx: 200, cy: 172, R: 104 }, s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" rx="16" fill="#f8fafc"/>';
     s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M140,250 L104,300"/><path d="M260,250 L296,300"/></g>';
@@ -174,7 +195,7 @@
 
   KL.registerLesson({
     id: 's3-climate-zones',
-    version: 5,
+    version: 6,
     minutes: 20,
     summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có 5 đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has 5 climate zones.' },
 
@@ -435,7 +456,18 @@
               { text: { vi: 'Áo cộc và quần đùi mỏng.', en: 'T-shirts and thin shorts.' }, feedback: { vi: 'Áo cộc chỉ hợp với nơi nóng. Đới lạnh rất lạnh gần như quanh năm.', en: 'T-shirts only suit hot places. A cold zone is very cold almost all year.' } },
               { text: { vi: 'Áo khoác dày, mũ, găng tay.', en: 'Thick coats, hats and gloves.' }, correct: true, feedback: { vi: 'Đúng. Đới lạnh có băng tuyết gần như quanh năm, cần đồ thật ấm.', en: 'Yes. A cold zone has ice and snow almost all year, so you need very warm clothes.' } }
             ],
-            explain: { vi: 'Biết một nơi ở đới nào, con đoán được thời tiết thường gặp ở đó.', en: 'Knowing which zone a place is in tells you what weather to expect there.' } }
+            explain: { vi: 'Biết một nơi ở đới nào, con đoán được thời tiết thường gặp ở đó.', en: 'Knowing which zone a place is in tells you what weather to expect there.' } },
+
+          /* Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 27) */
+          { id: 's3-cz-apply-temperate', type: 'mcq', kind: 'real-world',
+            figure: { svg: picSeasons, alt: { vi: 'Bốn ô nhỏ minh hoạ hàng cây qua bốn mùa xuân, hè nắng ấm, thu lá đỏ và đông có tuyết, bên dưới có dấu hỏi về đới khí hậu.', en: 'Four panels showing trees through spring, warm summer, red autumn leaves, and snowy winter, with a question mark asking which climate zone.' } },
+            prompt: { vi: 'Nơi bạn con ở có bốn mùa rõ rệt: hè ấm, thu lá đỏ, đông có tuyết. Nơi đó ở đới nào?', en: 'Where your friend lives has four clear seasons: warm summer, red autumn leaves, snowy winter. Which zone is it?' },
+            options: [
+              { text: { vi: 'Đới ôn hoà', en: 'Temperate zone' }, correct: true, feedback: { vi: 'Đúng rồi. Đới ôn hoà không quá nóng, không quá lạnh và có bốn mùa xuân, hạ, thu, đông rõ rệt.', en: 'Right. The temperate zone is mild and has four clear seasons: spring, summer, autumn, and winter.' } },
+              { text: { vi: 'Đới nóng', en: 'Hot zone' }, feedback: { vi: 'Đới nóng ở quanh xích đạo, nóng quanh năm, không có mùa đông tuyết rơi.', en: 'The hot zone is around the equator. It is hot all year, with no snowy winter.' } },
+              { text: { vi: 'Đới lạnh ở cực', en: 'Cold polar zone' }, feedback: { vi: 'Đới lạnh quanh hai cực có băng tuyết gần như quanh năm, không có mùa hè ấm.', en: 'The cold zones around the poles have ice and snow almost all year, with no warm summer.' } }
+            ],
+            explain: { vi: 'Nơi có bốn mùa rõ rệt (hè ấm, thu lá đỏ, đông có tuyết) và không quá nóng hay quá lạnh thuộc đới ôn hoà.', en: 'A place with four clear seasons (warm summer, red autumn leaves, snowy winter) belongs to the temperate zone.' } }
         ],
         mission: { vi: '**Làm cùng bố mẹ.** Tìm một quả địa cầu, hoặc bản đồ thế giới. Chỉ ra xích đạo, cực Bắc, cực Nam và Việt Nam. Rồi trong phòng tối, chiếu đèn pin thẳng xuống tờ giấy, sau đó chiếu nghiêng. Vệt sáng nào to hơn, mờ hơn? Đừng chiếu đèn vào mắt ai.', en: '**Do it with a grown-up:** Find a globe or a world map. Point to the equator, the North Pole, the South Pole and Viet Nam. Then, in a dark room, shine a torch straight down on a sheet of paper, then at a slant. Which patch of light is bigger and dimmer? Never shine the torch into anyone\'s eyes.' }
       },

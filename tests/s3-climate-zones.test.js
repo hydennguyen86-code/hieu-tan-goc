@@ -546,3 +546,29 @@ test('grade 3: decimals use a comma in Vietnamese and a point in English (no 23.
   (src.match(/vi: '[^']*'/g) || []).forEach((s) => assert.ok(!/\d\.\d/.test(s), 'widget vi decimal point: ' + s));
   (src.match(/en: '[^']*'/g) || []).forEach((s) => assert.ok(!/\d,\d/.test(s), 'widget en decimal comma: ' + s));
 });
+
+/* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 27): câu s3-cz-apply-temperate (bước 6).
+ * Hình: bốn ô mùa của cùng một cây; không tên đới, không gấu trắng, không chim cánh cụt, không quả địa cầu. */
+test('nguồn mở đợt 3: four clear seasons with a snowy winter and a warm summer is the temperate zone; the picture names no zone', () => {
+  assert.equal(L.version, 6);
+  const A = L.steps.apply.questions;
+  const q = A.filter((x) => x.id === 's3-cz-apply-temperate')[0];
+  assert.ok(q && q.kind === 'real-world');
+  assert.equal(A.indexOf(q), A.findIndex((x) => x.id === 'a-pack') + 1);
+  assert.ok(A.filter((x) => x.type !== 'open').length <= 5);
+  const right = q.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.vi, 'Đới ôn hoà');
+  assert.equal(m.ZONES.filter((z) => z.kind === 'temperate').length, 2);
+  assert.match(q.prompt.vi, /hè ấm/); assert.match(q.prompt.vi, /đông có tuyết/);
+  const words = (t) => t.split(/\s+/).filter(Boolean).length;
+  assert.ok(words(q.prompt.vi) <= 22);
+  q.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10); assert.ok(words(o.feedback.vi) <= 25); });
+  const svg = q.figure.svg;
+  assert.equal((svg.match(/class="season"/g) || []).length, 4);
+  assert.match(svg, /class="snow"/);
+  assert.doesNotMatch(svg, /ôn hoà|ôn hòa|Temperate|temperate|đới nóng|đới lạnh/i, 'no zone name in the picture');
+  assert.equal(placed(svg, PENGUIN).length, 0); assert.equal(placed(svg, BEAR).length, 0);
+  assert.ok(!svg.includes('stroke="' + C.rim + '"'), 'no globe drawn');
+  tags(svg, 'text').forEach((t) => { if (attr(t, 'class') !== 'en') assert.ok(+attr(t, 'font-size') >= 22, t); });
+});

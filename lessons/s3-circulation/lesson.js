@@ -76,6 +76,20 @@
   q('Máu giàu ô-xi từ phổi về tim. Tim bơm máu đó tới cơ thể.', 'Blood with plenty of oxygen returns from the lungs. The heart pumps it to the body.'),
   q('Tim đưa máu giàu ô-xi đi khắp cơ thể.', 'The heart sends oxygen-rich blood around the body.'));
 
+  /* ---------- Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 20; words and picture our own) ---------- */
+  /* practice, after p-lung: left, a child just after running (speed lines, hand-sized heart on the chest); right, the same child
+   * sitting on a bench with a heart and an orange "?". No pulse dots or waves: the answer is not drawn. */
+  var figAfterRest = S.card(
+    '<path d="M28 78 H52 M22 98 H48 M28 118 H52" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
+    '<g class="runner">' + body(100, 100, .9) + heart(100, 92, .22) + '</g>' +
+    S.arrow(184, 108, 222, 108, '#64748b') +
+    '<g class="bench"><rect x="262" y="126" width="96" height="9" rx="3" fill="#94a3b8"/><path d="M270 135 V160 M350 135 V160" stroke="#64748b" stroke-width="6" stroke-linecap="round"/></g>' +
+    '<g class="sitter" fill="#e0f2fe" stroke="#0369a1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+    '<circle cx="296" cy="62" r="17"/><path d="M296 80 V124 H328 V158 M296 92 L318 112" fill="none"/></g>' +
+    heart(296, 98, .22) +
+    S.t(342, 86, '?', '?', { size: 34, weight: 800, fill: '#ea580c' }) +
+    label(100, 200, 'Vừa chạy xong', 'After running') + label(306, 200, 'Ngồi nghỉ: ?', 'Resting: ?'), 240);
+
   function choice(text, feedback, correct) { return { text: text, feedback: feedback, correct: !!correct }; }
   function question(id, kind, prompt, options, explain) {
     return { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options, explain: explain };
@@ -87,7 +101,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-circulation', version: 5, minutes: 20,
+    id: 's3-circulation', version: 6, minutes: 20,
     summary: q('Con lần theo đường đi của máu, rồi so sánh mạch lúc ngồi yên và sau khi chạy.', 'Follow the path of blood, then compare the pulse when sitting and after running.'),
     terms: [
       q('tim', 'heart'), q('máu', 'blood'), q('mạch máu', 'blood vessel'), q('động mạch', 'artery'),
@@ -162,7 +176,14 @@
           choice(q('Khí các-bô-níc', 'Carbon dioxide'), q('Máu đưa khí các-bô-níc đến phổi để con thở ra.', 'Blood brings carbon dioxide to the lungs for you to breathe out.')),
           choice(q('Khí ni-tơ', 'Nitrogen'), q('Khí cơ thể cần lấy từ phổi để hoạt động là ô-xi.', 'Oxygen is the gas your body needs from the lungs.')),
           choice(q('Khí ô-xi', 'Oxygen'), q('Ô-xi từ không khí trong phổi đi vào máu.', 'Oxygen in the air in your lungs enters the blood.'), true)
-        ], q('Máu lấy ô-xi ở phổi, rồi qua tim đến các phần cơ thể.', 'Blood picks up oxygen at the lungs, then goes through the heart to the body.'))
+        ], q('Máu lấy ô-xi ở phổi, rồi qua tim đến các phần cơ thể.', 'Blood picks up oxygen at the lungs, then goes through the heart to the body.')),
+        /* Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 20) */
+        Object.assign(question('s3-cr-whatif-after-rest', 'what-if', q('Vừa chạy xong, tim con đang đập nhanh. Nếu con ngồi nghỉ yên một lúc, tim con sẽ đập thế nào?', 'Right after running, your heart beats fast. If you sit and rest quietly for a while, how will it beat?'), [
+          choice(q('Chậm dần lại như lúc ngồi yên', 'Slowly return to a calm, steady beat'), q('Đúng! Khi con nghỉ, cơ thể cần ít ô-xi hơn nên tim đập chậm dần lại.', 'Right! When you rest, your body needs less oxygen, so your heart slowly calms down.'), true),
+          choice(q('Đập nhanh mãi không chậm lại nữa', 'Keep beating fast and never slow down'), q('Tim chỉ đập nhanh lúc con đang vận động mạnh; khi ngồi nghỉ yên, tim sẽ dịu lại từ từ.', 'Your heart beats fast during active play; once you sit and rest, it gradually slows down.')),
+          choice(q('Chậm hơn cả lúc chưa chạy', 'Slower than before you ran'), q('Nghỉ thì tim chậm dần về như lúc ngồi yên trước khi chạy, không chậm hơn thế.', 'When you rest, your heart slows back to its sitting-still beat, not slower than that.'))
+        ], q('Ngồi nghỉ một lúc, cơ thể cần ít ô-xi hơn nên tim đập chậm dần, về như lúc ngồi yên.', 'After resting a while, your body needs less oxygen, so your heart slows back to its sitting-still beat.')),
+        { figure: { svg: figAfterRest, alt: q('Bé vừa chạy xong ở bên trái, mũi tên chỉ sang bé ngồi nghỉ trên ghế đá bên phải với dấu hỏi cạnh hình trái tim.', 'A child just finished running on the left, with an arrow to the child resting on a bench on the right beside a heart and question mark.') } })
       ] },
       apply: {
         intro: q('Con dùng nhịp mạch và thói quen hằng ngày để hiểu tim.', 'Use your pulse and daily habits to understand your heart.'),

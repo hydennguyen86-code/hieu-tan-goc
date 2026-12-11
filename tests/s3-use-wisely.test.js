@@ -119,7 +119,7 @@ for (const [qid, answer] of [
 
 test('every question has 3 options, one right; the right one gives the reason; wrong ones have their own feedback', () => {
   const choice = questions.filter((q) => !['open', 'classify', 'order'].includes(q.type));   // games and the own-words question have no options
-  assert.equal(choice.length, 11);
+  assert.equal(choice.length, 12);   // + s3-uw-apply-save-water (nguồn mở đợt 3)
   for (const qn of choice) {
     assert.equal(qn.options.length, 3, qn.id);
     const fbs = qn.options.map((o) => o.feedback.vi);
@@ -137,13 +137,13 @@ test('why check 1 has one picture for each of its three answers (review fix)', (
   assert.equal(new Set(c.options.map((o) => o.svg)).size, 3);
 });
 
-test('practice: 6 questions with find-error and what-if; apply: 3; review: 6 cards, card 5 says "ít dần"', () => {
+test('practice: 6 questions with find-error and what-if; apply: 4; review: 6 cards, card 5 says "ít dần"', () => {
   assert.equal(practice.questions.length, 8);   // 6 + two drag games
   assert.deepEqual(Array.from(practice.questions.slice(6), (x) => x.type), ['classify', 'classify']);
   assert.equal(practice.questions.filter((x) => x.kind === 'find-error').length, 2);
   assert.equal(practice.questions.filter((x) => x.kind === 'what-if').length, 2);
-  assert.equal(apply.questions.length, 4);   // 3 + the own-words question
-  assert.equal(apply.questions[3].type, 'open');
+  assert.equal(apply.questions.length, 5);   // 4 + the own-words question
+  assert.equal(apply.questions[4].type, 'open');
   assert.equal(review.cards.length, 6);
   assert.match(review.cards[4].back.vi, /ít dần/);
   assert.doesNotMatch(JSON.stringify(lesson), /giảm sút/);
@@ -171,4 +171,27 @@ test('Vietnamese text in the 400-wide pictures is at least 22; English has no Vi
     }
     for (const [k, c] of Object.entries(v)) walk(c, trail + '.' + k);
   })(lesson, 'lesson');
+});
+
+/* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 16): câu s3-uw-apply-save-water (bước 6). */
+test('nguồn mở đợt 3: turn the tap off while soaping; the picture only asks about the tap', () => {
+  assert.equal(lesson.version, 3);
+  const qn = apply.questions.find((x) => x.id === 's3-uw-apply-save-water');
+  assert.ok(qn && qn.kind === 'real-world');
+  assert.equal(apply.questions.indexOf(qn), apply.questions.findIndex((x) => x.id === 'a-leftover-rice') + 1);
+  assert.equal(qn.options.filter((o) => o.correct).length, 1);
+  assert.match(qn.options.find((o) => o.correct).text.vi, /^Khoá vòi/);
+  assert.ok(words(qn.prompt.vi) <= 22);
+  qn.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10, o.text.vi); assert.ok(words(o.feedback.vi) <= 25, o.feedback.vi); });
+  const svg = qn.figure.svg;
+  assert.equal(count(svg, 'sink'), 1);
+  assert.equal(count(svg, 'tap'), 1);
+  assert.ok(count(svg, 'bubble') >= 6, 'soapy hands');
+  assert.match(svg, />\?</);
+  assert.doesNotMatch(svg, /Khoá|khoá|Turn off/, 'the picture does not give the answer away');
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
+  });
+  assert.doesNotMatch(qn.prompt.en + qn.explain.en, /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i);
 });
