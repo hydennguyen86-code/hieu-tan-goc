@@ -40,9 +40,47 @@
     box(208, 88, 176, 114, NERVE, '#dbeafe') + lab(296, 126, '5 tuyến chính', '5 main glands', NERVE, 18) + lab(296, 166, 'Yên, giáp, tuỵ...', 'Pituitary, thyroid...', INK, 18) +
     box(16, 218, 368, 88, GREEN, '#dcfce7') + lab(200, 254, 'Muối iodine, ăn cân đối, vận động đều', 'Iodised salt, balanced meals, exercise', GREEN, 18) + lab(200, 286, 'Phòng bướu cổ và đái tháo đường típ 2', 'Prevent goitre and type 2 diabetes', INK, 18), 324);
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6 "Cells and Systems", CC BY-NC 4.0; words and pictures our own) */
+  function kid(x, y, pose) {
+    var head = '<circle cx="' + x + '" cy="' + (y - 52) + '" r="11" fill="#fcd5b4" stroke="#b45309" stroke-width="2"/>';
+    var shirt = ' stroke="#2563eb" stroke-width="5" stroke-linecap="round" fill="none"';
+    if (pose === 'start')   // leaning forward, hands down near the start line
+      return '<g class="kid kid-start">' + head.replace('cx="' + x + '"', 'cx="' + (x + 14) + '"') +
+        '<path d="M' + (x + 8) + ',' + (y - 40) + ' L' + (x - 8) + ',' + (y - 14) + '"' + shirt + '/>' +
+        '<path d="M' + (x + 4) + ',' + (y - 34) + ' L' + (x + 18) + ',' + y + ' M' + (x - 8) + ',' + (y - 14) + ' L' + (x - 22) + ',' + y + ' M' + (x - 8) + ',' + (y - 14) + ' L' + (x + 4) + ',' + y + '" stroke="#334155" stroke-width="4" stroke-linecap="round" fill="none"/></g>';
+    /* sitting on a chair, a book in both hands */
+    return '<g class="kid kid-read">' + head + '<path d="M' + x + ',' + (y - 40) + ' L' + x + ',' + (y - 14) + '"' + shirt + '/>' +
+      '<path d="M' + x + ',' + (y - 14) + ' L' + (x + 22) + ',' + (y - 14) + ' L' + (x + 22) + ',' + y + '" stroke="#334155" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<rect x="' + (x + 8) + '" y="' + (y - 46) + '" width="22" height="16" rx="2" fill="#fde68a" stroke="' + AMBER + '" stroke-width="2"/>' +
+      '<path d="M' + (x - 10) + ',' + (y - 12) + ' L' + (x - 10) + ',' + (y + 4) + ' M' + (x - 14) + ',' + (y - 12) + ' L' + (x + 28) + ',' + (y - 12) + '" stroke="#92400e" stroke-width="3" fill="none"/></g>';
+  }
+  /* 100 m start line vs reading a story calmly: adrenaline and heart rate are only asked */
+  var picCalm = pic(
+    box(14, 20, 172, 130, BLOOD, '#fef2f2') + box(214, 20, 172, 130, GREEN, '#f0fdf4') +
+    '<line x1="30" y1="134" x2="170" y2="134" stroke="#94a3b8" stroke-width="3"/><line x1="128" y1="122" x2="128" y2="146" stroke="' + INK + '" stroke-width="4"/>' +
+    '<g transform="translate(92 134) scale(1.6)">' + kid(0, 0, 'start') + '</g>' + '<g transform="translate(282 136) scale(1.6)">' + kid(0, 0, 'read') + '</g>' +
+    arrow(188, 85, 212, 85, MUTED, 4) +
+    lab(100, 178, 'Chạy 100 m', '100 m start', BLOOD, 18) + lab(300, 178, 'Ngồi đọc truyện', 'Reading calmly', GREEN, 18) +
+    lab(200, 224, 'Adrenaline? Nhịp tim?', 'Adrenaline? Heart rate?', HORMONE, 18), 250);
+  /* heart rate before, on and after the stage (illustration: no numbers); after sitting down it falls slowly */
+  var picStage = (function () {
+    var d = 'M56,150 L92,150 C108,150 112,72 128,72 L228,72 C262,72 300,148 372,150';
+    return pic(
+      '<path d="M50,40 L50,180 L384,180" stroke="' + INK + '" stroke-width="2.5" fill="none"/>' +
+      arrow(50, 50, 50, 34, INK, 2.5) + arrow(370, 180, 386, 180, INK, 2.5) +
+      '<line x1="228" y1="46" x2="228" y2="180" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+      '<path class="hr-curve" d="' + d + '" stroke="' + BLOOD + '" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      lab(60, 28, 'Nhịp tim (minh hoạ)', 'Heart rate (illustration)', BLOOD, 18, 'start') +
+      lab(140, 206, 'Lên sân khấu', 'On stage', HORMONE, 18) + lab(306, 206, 'Ngồi xuống', 'Sitting down', GREEN, 18), 232);
+  })();
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
     id: 'b8-hormones',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Nhận biết 5 tuyến nội tiết chính, hiểu cách hormone đi theo đường máu đến cơ quan đích và phân biệt với đường truyền thần kinh.',
       'Identify 5 main endocrine glands, see how hormones travel in blood to target organs, and compare hormonal with nervous signaling.'),
@@ -174,6 +212,14 @@
             ],
             explain: q('Adrenaline làm tăng nhịp tim, tăng nhịp hô hấp, dãn phế quản và tăng đường huyết để cơ thể sẵn sàng vận động mạnh.', 'Adrenaline increases heart and breathing rates, widens airways and boosts blood glucose.') },
 
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-hm-whatif-calm-reading', 'what-if', q('Trước vạch xuất phát 100 m, tuyến trên thận tăng tiết adrenaline làm tim đập nhanh. Nếu đổi sang lúc ngồi đọc truyện thư thái ở nhà, lượng adrenaline và nhịp tim thế nào?', 'At a 100 m starting line, adrenal glands release extra adrenaline and speed up the heart. If instead you sit calmly reading a story at home, what happens to adrenaline and heart rate?'),
+            { svg: picCalm, alt: q('So sánh lúc chuẩn bị chạy 100 m bên trái với lúc ngồi đọc truyện thư thái có dấu hỏi về adrenaline và nhịp tim bên phải.', 'Comparison of preparing for a 100 m sprint on the left versus reading calmly with adrenaline and heart rate marked ? on the right.') }, [
+              [q('Lượng adrenaline thấp hơn và nhịp tim đập êm, chậm lại', 'Adrenaline stays lower and the heart beats calmly and more slowly'), q('Đúng. Khi cơ thể ngồi đọc truyện thư thái, không căng thẳng hay vận động mạnh, tuyến trên thận tiết ít adrenaline hơn nên nhịp tim giữ ở mức chậm, ổn định.', 'Right. When resting calmly without stress or sprinting, adrenal glands release less adrenaline so the heart keeps a slower, steady pace.')],
+              [q('Lượng adrenaline vẫn cao như lúc chạy thi nên tim đập rất nhanh', 'Adrenaline stays just as high as during a race so the heart races'), q('Tuyến trên thận chỉ tăng tiết nhiều adrenaline khi cơ thể căng thẳng, hồi hộp hoặc cần vận động mạnh, không giữ mức cao khi đang nghỉ ngơi thư thái.', 'Adrenal glands surge adrenaline during stress, excitement, or intense exercise, not while relaxing calmly with a book.')],
+              [q('Adrenaline giảm, nhưng nhịp tim vẫn nhanh như lúc sắp chạy', 'Adrenaline drops, yet the heart still beats as fast as before a race'), q('Khi lượng adrenaline giảm xuống, tim không còn bị thúc đập nhanh nên nhịp tim sẽ chậm và đều trở lại.', 'With less adrenaline, the heart is no longer pushed to race, so the heartbeat slows down and becomes steady again.')]
+            ], q('Khi ngồi đọc truyện thư thái, tuyến trên thận tiết ít adrenaline hơn so với lúc hồi hộp trước vạch xuất phát nên nhịp tim đập chậm, ổn định.', 'While reading calmly, the adrenal glands release less adrenaline than at a race start, keeping the heartbeat slower and steady.')),
+
           { id: 'b8-hm-p3', type: 'mcq', kind: 'explain',
             prompt: q('Sau bữa ăn nhiều tinh bột, đường glucose trong máu tăng lên. Hormone nào giúp hạ đường huyết về mức ổn định?', 'After a starchy meal, blood glucose rises. Which hormone lowers blood sugar back to normal?'),
             options: [
@@ -253,7 +299,14 @@
               { text: q('Thức khuya thường xuyên và uống nhiều trà sữa ngọt vào ban đêm', 'Stay up late often and drink sweet milk tea every night'), feedback: q('Thức khuya và nạp nhiều đường dễ gây thừa cân và làm tăng nguy cơ đái tháo đường típ 2.', 'Late nights and sugary drinks promote weight gain and raise type 2 diabetes risk.') },
               { text: q('Tránh vận động thể thao hoàn toàn để giữ lượng glucose không đổi', 'Avoid all physical exercise to keep glucose levels unchanged'), feedback: q('Vận động giúp tế bào tiêu thụ glucose tốt hơn và tăng hiệu quả của insulin.', 'Exercise helps cells use glucose and improves insulin effectiveness.') }
             ],
-            explain: q('Khẩu phần ăn cân đối, ít đường tinh luyện, giữ cân nặng hợp lí và vận động đều giúp giảm nguy cơ đái tháo đường típ 2.', 'Balanced meals low in refined sugar, healthy weight and regular exercise lower type 2 diabetes risk.') }
+            explain: q('Khẩu phần ăn cân đối, ít đường tinh luyện, giữ cân nặng hợp lí và vận động đều giúp giảm nguy cơ đái tháo đường típ 2.', 'Balanced meals low in refined sugar, healthy weight and regular exercise lower type 2 diabetes risk.') },
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-hm-apply-stage-adrenaline', 'real-world', q('Trước lúc lên sân khấu thuyết trình, Nam rất hồi hộp nên tim đập nhanh. Khi thuyết trình xong và ngồi xuống ghế, phải vài phút sau nhịp tim Nam mới êm lại. Vì sao?', 'Before presenting on stage, Nam feels nervous and his heart races. Even after sitting back down, it takes several minutes for his heartbeat to calm. Why?'),
+            { svg: picStage, alt: q('Đồ thị minh hoạ nhịp tim tăng cao khi lên sân khấu thuyết trình và hạ dần đều trong vài phút sau khi ngồi xuống.', 'Illustrative graph showing heart rate rising on stage and declining gradually over several minutes after sitting down.') }, [
+              [q('Adrenaline trong máu vẫn tác dụng thêm vài phút rồi mới giảm dần', 'Adrenaline already in the bloodstream keeps acting for several minutes before fading'), q('Đúng. Khi hồi hộp, tuyến trên thận tiết adrenaline vào máu; vì hormone lưu hành trong máu nên tác dụng làm tăng nhịp tim kéo dài thêm một lúc rồi mới dịu xuống.', 'Right. Nervousness triggers adrenal release of adrenaline into blood; because it circulates in blood, the faster heartbeat lingers for minutes before easing.')],
+              [q('Tuyến tuỵ tiếp tục tiết insulin làm tim của Nam đập nhanh suốt buổi học', 'The pancreas keeps releasing insulin, making Nam\'s heart race all class'), q('Insulin của tuyến tuỵ điều hoà đường glucose trong máu chứ không phải hormone làm tăng nhịp tim khi hồi hộp.', 'Pancreatic insulin regulates blood glucose rather than speeding up the heartbeat when nervous.')],
+              [q('Dây thần kinh vẫn liên tục gửi lệnh làm tim đập nhanh suốt mấy phút', 'Because nerves keep sending rapid signals to make the heart race for minutes'), q('Tín hiệu theo dây thần kinh xảy ra rất nhanh và kết thúc ngắn; nhịp tim còn nhanh suốt vài phút là do hormone adrenaline lưu hành trong máu giảm từ từ.', 'Nerve signals act very fast and end briefly; the lingering fast heartbeat happens because adrenaline circulating in blood fades gradually.')]
+            ], q('Khi hồi hộp, tuyến trên thận tiết adrenaline theo dòng máu tới tim; vì là điều hoà bằng hormone nên nhịp tim giảm dần sau vài phút.', 'Nervousness releases adrenaline from adrenal glands into blood; as hormonal control, its effect on heart rate fades over minutes.'))
         ],
         mission: q('Con kiểm tra lọ muối gia đình đang nấu ăn xem có ghi "muối iodine" không, và ghi nhớ hạn chế nước ngọt đóng chai trong tuần này.',
           'Check whether your kitchen salt packet says "iodised salt", and aim to limit sugary bottled drinks this week.')

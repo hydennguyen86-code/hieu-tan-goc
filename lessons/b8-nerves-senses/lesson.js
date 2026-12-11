@@ -55,9 +55,31 @@
     box(208, 82, 176, 110, EAR, '#fef3c7') + lab(296, 118, 'Thị giác & thính giác', 'Vision & hearing', EAR, 18) + lab(296, 156, 'Mắt nhận sáng, tai nhận âm', 'Eyes: light, ears: sound', INK, 18) +
     box(16, 206, 368, 88, EFFECT, '#dcfce7') + lab(200, 242, 'Ngủ đủ, ngồi học đủ sáng, tránh tiếng ồn', 'Sleep well, good light, avoid loud noise', EFFECT, 18) + lab(200, 274, 'Nói không với thuốc lá, rượu bia, ma tuý', 'Say no to tobacco, alcohol and drugs', STIM, 18), 312);
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6 "Cells and Systems", CC BY-NC 4.0; words and pictures our own) */
+  /* eyes closed, a hand in a closed cloth bag; a marble and a comb only as faint guesses. Nothing names the organ. */
+  var picBag = (function () {
+    var SKIN = '#fcd5b4', SKIN_EDGE = '#d6a77a', PURPLE = '#7c3aed';
+    var comb = '<rect x="328" y="50" width="44" height="9" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>';
+    for (var k = 0; k < 7; k++) comb += '<line x1="' + (332 + k * 6) + '" y1="59" x2="' + (332 + k * 6) + '" y2="72" stroke="#64748b" stroke-width="2"/>';
+    return pic(
+      '<path class="arm" d="M92,36 L182,112" stroke="' + SKIN_EDGE + '" stroke-width="24" stroke-linecap="round"/><path d="M92,36 L182,112" stroke="' + SKIN + '" stroke-width="19" stroke-linecap="round"/>' +
+      '<path class="bag" d="M150,104 Q200,92 250,104 L270,190 Q200,206 130,190 Z" fill="#e7d3b0" stroke="#a16207" stroke-width="2.5"/>' +
+      '<path d="M150,106 Q200,118 250,106" stroke="#78350f" stroke-width="3" fill="none" stroke-dasharray="5 4"/>' +
+      '<g class="guess" opacity="0.6"><circle cx="290" cy="62" r="26" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/><circle class="marble" cx="290" cy="62" r="11" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>' +
+      '<circle cx="350" cy="62" r="28" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>' + comb + '</g>' +
+      lab(320, 120, '?', '?', PURPLE, 30) +
+      '<g class="closed-eyes"><path d="M46,150 q10,8 20,0 M76,150 q10,8 20,0" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
+      lab(200, 166, 'Túi vải', 'Cloth bag', '#78350f', 18) + lab(71, 186, 'Nhắm mắt', 'Eyes closed', INK, 18) +
+      lab(200, 230, 'Cơ quan nào?', 'Which organ?', PURPLE, 18), 254);
+  })();
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
     id: 'b8-nerves-senses',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Cơ thể tiếp nhận kích thích, truyền tín hiệu và xử lí phản ứng ra sao? Mắt và tai thu nhận ánh sáng, âm thanh thế nào?',
       'How does your body sense stimuli, send signals and respond? How do eyes and ears receive light and sound?'),
@@ -232,6 +254,14 @@
               { text: q('Vẫn nhìn thấy nhưng chỉ nhìn được màu đen trắng qua dây thính giác', 'Yes, in black and white through the auditory nerve instead'), feedback: q('Dây thần kinh thính giác nối với ốc tai, không nhận tín hiệu từ màng lưới của mắt.', 'The auditory nerve connects to the cochlea, not the retina.') }
             ],
             explain: q('Thị giác gồm cả 3 phần: mắt, dây thần kinh thị giác và vùng thị giác ở não. Thiếu khâu truyền về não thì không nhìn thấy.', 'Vision requires eye, optic nerve and brain visual area; without the nerve link, no sight occurs.') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-ns-whatif-blind-bag', 'what-if', q('Trong trò chơi, con nhắm mắt thò tay vào túi vải sờ viên bi nhựa và chiếc lược nhựa. Không dùng thị giác, con phân biệt chúng chủ yếu nhờ cơ quan nào?', 'In a game, you close your eyes and reach into a cloth bag to feel a plastic marble and a plastic comb. Without sight, which organ mainly tells them apart?'),
+            { svg: picBag, alt: q('Minh hoạ bàn tay thò vào túi vải kín trong trò chơi nhắm mắt đoán viên bi và chiếc lược với dấu hỏi cơ quan nào.', 'Illustration of a hand reaching into a cloth bag during an eyes-closed game with a marble and comb, asking which organ is used.') }, [
+              [q('Da bàn tay cảm nhận hình dạng, độ nhẵn rồi báo về não', 'Hand skin senses shape and smoothness, then signals the brain'), q('Đúng. Da bàn tay tiếp nhận kích thích chạm về hình dạng tròn hay có răng lược và độ nhẵn, rồi truyền xung thần kinh về não xử lí để gọi tên vật.', 'Right. Skin on the hand senses roundness, comb teeth, and smoothness, sending nerve impulses to the brain to identify each object.')],
+              [q('Tai, nhờ nghe tiếng vật va vào nhau', 'Ears, by hearing the objects bump into each other'), q('Tiếng va chạm nhẹ của hai đồ nhựa không đủ cho biết vật nào tròn nhẵn hay có răng; con phân biệt chủ yếu nhờ da bàn tay sờ trực tiếp.', 'Faint plastic clicks do not show which object is round or toothed; you mainly tell them apart by feeling them directly with hand skin.')],
+              [q('Đầu ngón tay tự nhớ tên đồ vật, không cần gửi tin lên não', 'Fingertips remember object names by themselves without signalling the brain'), q('Da bàn tay chỉ tiếp nhận kích thích chạm; xung thần kinh vẫn phải truyền lên não xử lí thì con mới phân biệt được viên bi hay chiếc lược.', 'Hand skin only receives touch stimuli; nerve impulses must reach the brain for processing before you recognise the marble or comb.')]
+            ], q('Khi tạm không dùng thị giác, da bàn tay tiếp nhận hình dạng và độ nhẵn của vật rồi truyền tín hiệu thần kinh về não xử lí.', 'Without sight, hand skin senses shape and smoothness and sends nerve signals to the brain to identify each object.')),
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Hùng nói: "Hút thuốc lá điện tử hay uống rượu chỉ ảnh hưởng phổi và dạ dày, không hại hệ thần kinh." Hùng sai ở đâu?', 'Hung says: "Vaping or drinking alcohol only affects the lungs and stomach, not the nervous system." Where is Hung wrong?'),
