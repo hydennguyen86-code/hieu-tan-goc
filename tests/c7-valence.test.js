@@ -91,3 +91,29 @@ test('molecular mass and percentage by mass (numbers used in the lesson)', () =>
   // the distractor 350 kg in the lesson = one Fe over the real molar mass
   close(56 / m.mass([{ sym: 'Fe', n: 2 }, { sym: 'O', n: 3 }]) * 1000, 350);
 });
+
+/* Nguồn mở đợt 3 nhóm F (11/12/2026): tự soạn theo ý "móc nối hoá trị". */
+test('nguồn mở đợt 3: CaCl2 -> NaCl when Ca (II) is swapped for Na (I); picture shows 2 joins and 2 free hands', () => {
+  const lesson = KL.lessons['c7-valence'], s = lesson.steps;
+  assert.equal(lesson.version, 5);
+  assert.deepEqual([...KL.validate.lesson(lesson)], []);
+  const P = s.practice.questions.map((q) => q.id);
+  assert.equal(P[P.indexOf('p-iron-ii') + 1], 'c7-val-whatif-ca-to-na');
+  assert.ok(P.length <= 8);
+  assert.ok(s.practice.questions.filter((q) => q.kind === 'compute').length <= 2);
+  const q = s.practice.questions.find((x) => x.id === 'c7-val-whatif-ca-to-na');
+  assert.equal(q.kind, 'what-if');
+  const right = q.options.filter((o) => o.correct);
+  assert.equal(right.length, 1); assert.equal(right[0].text.en, 'NaCl');
+  const ca = m.indices(2, 1), na = m.indices(1, 1);
+  assert.equal(m.formula('Ca', ca.x, 'Cl', ca.y), 'CaCl₂'); assert.equal(m.formula('Na', na.x, 'Cl', na.y), 'NaCl');
+  assert.equal(m.hands(1, 1, 1, 2).balanced, false, 'NaCl2: 1 ≠ 2');
+  assert.equal(m.hands(1, 2, 1, 1).balanced, false, 'Na2Cl: 2 ≠ 1');
+  const svg = q.figure.svg;
+  assert.match(svg, />CaCl₂</); assert.match(svg, />Na</); assert.match(svg, />\?</);
+  assert.doesNotMatch(svg, />NaCl</, 'the answer is not drawn');
+  assert.equal((svg.match(/>Cl</g) || []).length, 2 + 1);
+  assert.equal((svg.match(/stroke="#16a34a"/g) || []).length, 2, 'Ca joins 2 Cl');
+  assert.equal((svg.match(/<circle [^>]*r="5"/g) || []).length, 2, 'Na and Cl each show 1 free hand');
+  [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((f) => assert.ok(+f[1] >= 18));
+});
