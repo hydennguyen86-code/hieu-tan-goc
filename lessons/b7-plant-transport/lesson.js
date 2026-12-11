@@ -351,9 +351,45 @@
     return s + '</svg>';
   })();
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.4 "Matter Cycling and Photosynthesis", CC BY-NC 4.0; words and pictures our own) */
+  /* practice: two equal tubes, water at the same start level (y = 108); twig A keeps 6 leaves, twig B keeps 2 (two thirds cut: 4 stubs). */
+  var TUBE = { top: 86, bottom: 204, water: 108 };
+  var TWIG_LEAVES = [[38, -1], [46, 1], [56, -1], [64, 1], [74, -1], [82, 1]];   // [y of the leaf base, side]
+  function twigTube(cx, keep) {
+    var s = rect(cx - 20, TUBE.top, 40, TUBE.bottom - TUBE.top, '#f1f5f9', '#475569', 6) +
+      '<rect class="tube-water" x="' + (cx - 18) + '" y="' + TUBE.water + '" width="36" height="' + (TUBE.bottom - 2 - TUBE.water) + '" rx="4" fill="' + XYL + '"/>' +
+      line(cx - 18, TUBE.water, cx + 18, TUBE.water, VAP_D, 3);
+    for (var y = TUBE.water + 16; y < TUBE.bottom; y += 16) s += line(cx - 20, y, cx - 12, y, '#475569', 2);
+    s += line(cx, TUBE.bottom - 10, cx, 24, STEM, 5);
+    TWIG_LEAVES.forEach(function (l, i) {
+      s += i < TWIG_LEAVES.length - keep ? line(cx, l[0], cx + l[1] * 9, l[0] - 5, LEAF_D, 4) + '<circle class="cut" cx="' + (cx + l[1] * 9) + '" cy="' + (l[0] - 5) + '" r="2.5" fill="#fef3c7" stroke="' + LEAF_D + '" stroke-width="1.5"/>'
+        : leaf(cx, l[0], cx + l[1] * 44, l[0] - 16, 9);
+    });
+    return s + T(cx + 42, TUBE.water + 10, '?', '?', { size: 26, weight: 800, fill: RED });
+  }
+  var picCutLeaves = pic(
+    twigTube(105, 6) + twigTube(295, 2) +
+    T(105, 236, 'Cành A: đủ lá', 'Twig A: all leaves', { size: 18, weight: 800, fill: INK }) +
+    T(295, 236, 'Cành B: ít lá', 'Twig B: few leaves', { size: 18, weight: 800, fill: INK }), 270);
+
+  /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+  /* apply: a sweet potato bed with most tips and leaves picked (stubs), a basket of picked tips, and a dashed tuber with "?" underground. */
+  var picSweetPotato = pic(
+    rect(0, 128, 400, 152, '#e7c58f', null, 0) + line(0, 128, 400, 128, SOIL_D, 2.5) +
+    path('M30,126 Q70,116 110,124 Q150,132 190,122 Q230,114 270,124', null, '#65a30d', 5) +
+    [60, 100, 150, 230, 255].map(function (x) { return line(x, 124, x + 4, 104, '#65a30d', 4) + circ(x + 4, 104, 3, '#fef3c7', LEAF_D, 1.5); }).join('') +
+    leaf(126, 128, 118, 88, 13) + leaf(200, 122, 214, 86, 13) +
+    path('M300,92 L380,92 L368,128 L312,128 Z', '#d97706', '#92400e', 2.5) + line(306, 104, 374, 104, '#92400e', 2) + line(309, 116, 371, 116, '#92400e', 2) +
+    leaf(318, 92, 300, 60, 9) + leaf(336, 92, 338, 54, 9) + leaf(354, 92, 372, 62, 9) +
+    T(150, 40, 'Hái nhiều ngọn, lá', 'Many tips and leaves picked', { size: 18, weight: 800, fill: INK }) +
+    path('M190,128 Q188,150 196,166', null, ROOT_D, 3) +
+    '<ellipse class="tuber-unknown" cx="206" cy="190" rx="48" ry="22" transform="rotate(12 206 190)" fill="#fed7aa" fill-opacity="0.4" stroke="#7c2d12" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+    T(206, 200, '?', '?', { size: 28, weight: 800, fill: RED }) +
+    T(200, 244, 'Củ dưới đất: ?', 'Tuber underground: ?', { size: 18, weight: 800, fill: '#7c2d12' }), 280);
+
   KL.registerLesson({
     id: 'b7-plant-transport',
-    version: 6,
+    version: 7,
     minutes: 40,
     summary: q('Cây không có tim, vậy sao nước từ đất leo được lên tận ngọn? Lá “thở” qua đâu, và đường do lá làm ra đi xuống củ bằng cách nào?',
       'A plant has no heart, so how does water from the soil climb to the very top? How does a leaf "breathe", and how does the sugar it makes get down to a tuber?'),
@@ -645,6 +681,20 @@
             ],
             explain: q('Ánh sáng mở khí khổng. Không khí càng khô, gió càng mạnh thì thoát hơi nước càng mạnh.', 'Light opens the stomata. The drier the air and the stronger the wind, the more vapour leaves.') },
 
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.4 "Matter Cycling and Photosynthesis", CC BY-NC 4.0; words and pictures our own) */
+          { id: 'b7-pt-whatif-cut-leaves', type: 'mcq', kind: 'what-if',
+            figure: { svg: picCutLeaves, alt: q('Hai ống nước đặt cạnh nhau: ống A cắm cành dâu tằm đủ lá, ống B cắm cành đã cắt bớt phần lớn lá có dấu hỏi ở mực nước.', 'Two water tubes side by side: tube A holds a leafy mulberry twig, tube B holds a trimmed twig with a question mark at the water line.') },
+            prompt: q('Hai cành dâu tằm giống nhau cắm vào hai ống nước bằng nhau (minh hoạ). Cắt bớt hai phần ba lá ở cành B thì sau một buổi ống nào hạ nước nhiều hơn?', 'Two matching mulberry twigs stand in identical water tubes side by side (illustrative). If two-thirds of the leaves are cut off twig B, which tube drops more after one afternoon?'),
+            options: [
+              { text: q('Ống A hạ nhiều hơn vì nhiều lá nên thoát hơi nước mạnh hơn', 'Tube A drops more because more leaves transpire more water'), correct: true,
+                feedback: q('Đúng. Thoát hơi nước qua khí khổng ở lá tạo lực hút kéo nước lên; cành A còn nguyên lá nên thoát hơi nước nhiều và hút nước nhanh hơn.', 'Right. Transpiration through leaf stomata pulls water upward; intact twig A has more leaves, so it transpires and draws up water faster.') },
+              { text: q('Ống B hạ nhiều hơn vì cắt lá làm cành chảy nước nhanh hơn', 'Tube B drops more because cutting leaves makes water leak faster'),
+                feedback: q('Giảm số lá làm giảm tổng diện tích khí khổng thoát hơi nước, nên lực hút nước từ ống lên thân của cành B yếu hơn cành A.', 'Removing leaves cuts the total stomatal area for transpiration, making twig B pull less water up the stem than twig A.') },
+              { text: q('Mực nước hai ống hạ bằng nhau vì hai cành đều cắm cùng độ sâu', 'Both water levels drop equally because both twigs sit at the same depth'),
+                feedback: q('Tốc độ hút nước phụ thuộc mạnh vào tốc độ thoát hơi nước qua lá, không chỉ phụ thuộc độ sâu cắm cành trong ống.', 'Water uptake speed depends strongly on transpiration rate through leaves, not merely on how deep the stem sits in water.') }
+            ],
+            explain: q('Càng nhiều lá thì tổng lượng hơi nước thoát qua khí khổng càng lớn, kéo dòng nước hút lên thân càng nhanh; cắt bớt lá làm nước hút lên chậm hơn.', 'More leaves mean greater total transpiration through stomata and faster upward water pull; cutting leaves slows water uptake.') },
+
           { id: 'p-photo', type: 'mcq', kind: 'connect',
             figure: {
               svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
@@ -725,7 +775,21 @@
               { text: q('Phân đạm, vì có nitrogen (N)', 'Nitrogen fertiliser, because it has N'), correct: true,
                 feedback: q('Đúng. Nitrogen giúp cây tạo protein và diệp lục nên lá xanh, mau lớn. Thiếu nitrogen thì lá vàng.', 'Right. Nitrogen helps a plant make proteins and chlorophyll, so the leaves are green and grow fast. Without it, leaves turn yellow.') }
             ],
-            explain: q('Rau ăn lá, ăn thân cần nhiều nitrogen (N). Bón phân phải hợp với loại cây và giai đoạn lớn.', 'Vegetables grown for their leaves and stems need a lot of nitrogen (N). Fertiliser should suit the plant and its stage of growth.') }
+            explain: q('Rau ăn lá, ăn thân cần nhiều nitrogen (N). Bón phân phải hợp với loại cây và giai đoạn lớn.', 'Vegetables grown for their leaves and stems need a lot of nitrogen (N). Fertiliser should suit the plant and its stage of growth.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+          { id: 'b7-pt-apply-sweet-potato-tips', type: 'mcq', kind: 'real-world',
+            figure: { svg: picSweetPotato, alt: q('Luống khoai lang bị hái bớt nhiều ngọn và lá trên mặt đất, phía dưới mặt đất có hình củ khoai kèm dấu hỏi.', 'A sweet potato bed with many shoots and leaves picked above ground, and an underground tuber marked with a question mark.') },
+            prompt: q('Nhà bà trồng khoai lang, ngày nào cũng hái thật nhiều ngọn và lá để luộc. Củ khoai lang dưới đất sẽ thế nào?', 'Grandma grows sweet potatoes and picks lots of young shoots and leaves to boil every day. What happens to the tubers underground?'),
+            options: [
+              { text: q('Củ nhỏ hơn, vì ít lá tạo chất hữu cơ chuyển xuống củ', 'Tubers stay smaller, because fewer leaves make organic matter to send down'), correct: true,
+                feedback: q('Đúng. Lá quang hợp tạo chất hữu cơ rồi mạch rây chở xuống củ dự trữ; hái quá nhiều lá làm giảm lượng chất hữu cơ đưa xuống nên củ nhỏ hơn.', 'Right. Leaves make organic nutrients that phloem carries down to store in tubers; picking too many leaves reduces that supply, leaving smaller tubers.') },
+              { text: q('Củ to hơn, vì lá không còn lấy mất nước của củ', 'Tubers grow bigger, because leaves no longer take water from tubers'),
+                feedback: q('Củ lớn lên chủ yếu nhờ chất hữu cơ do lá tạo ra chuyển xuống theo mạch rây, không phải nhờ giữ nước bằng cách hái hết lá.', 'Tubers grow mainly from organic nutrients made in leaves and carried down via phloem, not by stripping leaves to save water.') },
+              { text: q('Không đổi, vì củ lấy chất hữu cơ từ đất', 'Unchanged, because tubers absorb organic matter straight from the soil'),
+                feedback: q('Rễ hút nước và chất khoáng từ đất, còn chất hữu cơ tích trữ trong củ khoai lang do lá xanh quang hợp tạo ra rồi chuyển xuống.', 'Roots absorb water and minerals from soil, whereas the organic matter stored in sweet potato tubers comes from photosynthesis in green leaves.') }
+            ],
+            explain: q('Củ khoai lang dự trữ chất hữu cơ do lá tạo ra và mạch rây vận chuyển xuống; hái quá nhiều lá làm củ nhận ít chất hữu cơ nên nhỏ hơn.', 'Sweet potato tubers store organic matter made by leaves and carried via phloem; picking too many leaves reduces that supply so tubers stay smaller.') }
         ],
         mission: q('Con làm cùng bố mẹ nhé. Chọn một chậu cây nhỏ nhiều lá. Trùm một túi nylon trong suốt kín một cành lá, buộc nhẹ miệng túi quanh cành rồi để chỗ có nắng. Trùm thêm một túi lên một cành đã rụng hết lá (hoặc một que gỗ cắm vào đất) để so sánh. Sau 30 phút, xem mặt trong hai túi, rồi tháo túi ra để cây không bị nóng.',
           'Do this with a parent. Choose a small potted plant with lots of leaves. Put a clear plastic bag over one leafy branch, tie it gently around the branch and leave it in the sun. Put a second bag over a bare branch with no leaves (or a wooden stick pushed into the soil) to compare. After 30 minutes, look at the inside of both bags, then take the bags off so the plant does not overheat.')

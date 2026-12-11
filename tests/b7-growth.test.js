@@ -70,9 +70,9 @@ test('the lesson validates and has the expected structure', () => {
   same(chains.map((c) => c.items.length), [4, 4, 3, 5, 4]);
   assert.equal(checks.length, 3);
   same(blocks.filter((b) => b.type === 'callout').map((b) => b.kind), ['myth', 'myth', 'myth', 'myth', 'model', 'warning']);
-  assert.equal(practice.length, 7);
-  assert.equal(apply.filter((x) => x.type !== 'open').length, 4);
-  assert.ok(apply.length <= 5, 'at most one own-words question added');
+  assert.equal(practice.length, 8);   // 7 + b7-gro-whatif-bamboo-mark (nguồn mở đợt 3)
+  assert.equal(apply.filter((x) => x.type !== 'open').length, 5);   // 4 + b7-gro-apply-tilapia-cold
+  assert.ok(apply.length <= 6, 'at most one own-words question added');
   assert.equal(kp.length, 6);
   assert.ok(steps.summary.links.some((l) => l.lesson === 'b7-photosynthesis'), 'summary links to photosynthesis');
   assert.ok(KL.nodeOrder.includes('b7-photosynthesis'));
@@ -861,4 +861,51 @@ test('lesson text numbers match the facts: 1 m, 3 weeks, 30 degrees, bean days',
   assert.ok(/42 °C/.test(t(3, 0).en));
   assert.ok(/2 cm, 5 cm, 9 cm, then 13 cm/.test(chains[0].items[0].alt.en));
   assert.ok(/1 m/.test(chains[1].items[0].alt.en) && /3 m/.test(steps.hook.figure.alt.en) && /6 m/.test(steps.hook.figure.alt.en));
+});
+
+/* ================= nguồn mở đợt 3 (11/12/2026, tự soạn theo picNail, picBamboo, picFish) ================= */
+const big18 = (svg) => [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].every((f) => +f[1] >= 18);
+test('nguồn mở đợt 3: bamboo paint mark -> farther from the lower node; the picture shows only the start', () => {
+  assert.equal(lesson.version, 5);
+  const ids = practice.map((x) => x.id);
+  assert.equal(ids[ids.indexOf('p-even-growth') + 1], 'b7-gro-whatif-bamboo-mark');
+  const x = q('b7-gro-whatif-bamboo-mark');
+  assert.equal(x.kind, 'what-if');
+  const right = x.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.en, 'Farther away, because intercalary meristem above the node lengthens the internode');
+  const s = x.figure.svg;
+  const nodes = [...s.matchAll(/class="node" d="M66,(\d+)/g)].map((r) => +r[1]);
+  const mark = +s.match(/class="mark" x="69" y="(\d+)" width="22" height="6"/)[1] + 3;
+  assert.equal(nodes.length, 2);
+  assert.equal(mark, (nodes[0] + nodes[1]) / 2, 'the paint mark is drawn halfway along the internode');
+  const later = s.match(/class="later" x="284" y="(\d+)" width="22" height="(\d+)"/);
+  const first = s.match(/<rect x="69" y="(\d+)" width="22" height="(\d+)" rx="4" fill="#86efac"/);
+  assert.equal(+later[2], +first[2], 'the "weeks later" outline is the same length: the growth is not drawn');
+  assert.equal(count(s, /class="mark"/g), 1, 'one paint mark only (none in the later outline)');
+  assert.match(s, />\?</);
+  assert.ok(big18(s));
+});
+
+test('nguồn mở đợt 3: tilapia pond at 5 °C is below the 5.6 °C limit of picFish; thermometer drawn to scale', () => {
+  const ids = apply.map((x) => x.id);
+  assert.equal(ids[ids.indexOf('a-sunbath') + 1], 'b7-gro-apply-tilapia-cold');
+  assert.equal(ids[ids.length - 1], 'a-own', 'the own-words question stays last');
+  const x = q('b7-gro-apply-tilapia-cold');
+  assert.equal(x.kind, 'real-world');
+  const right = x.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.en, 'Harvest the fish, or cover and keep the pond warm before the cold spell');
+  assert.ok(5 < 5.6, 'the forecast is under the lethal point');
+  const s = x.figure.svg;
+  // thermometer: 0 °C at y = 192, 15 px per °C
+  const merc = +s.match(/class="mercury" x="345" y="([\d.]+)"/)[1];
+  const limit = +s.match(/class="limit" d="M326,([\d.]+)/)[1];
+  near(merc, 192 - 15 * 5, 'mercury at 5 °C', 1e-9);
+  near(limit, 192 - 15 * 5.6, 'limit line at 5.6 °C', 0.05);
+  assert.ok(merc > limit, 'the mercury stops below the limit line');
+  assert.ok(textsVi(s).includes('Ngưỡng 5,6 °C') && textsVi(s).includes('Nước ao: 5 °C (minh hoạ)'));
+  assert.match(s, />\?</);
+  assert.doesNotMatch(s, /Thu hoạch|Harvest|che chắn|cover/i, 'the picture does not give the answer');
+  assert.ok(big18(s));
 });

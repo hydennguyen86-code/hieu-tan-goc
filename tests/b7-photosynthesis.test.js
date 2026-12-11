@@ -70,12 +70,12 @@ const kp = steps.summary.keyPoints.map(svgOf);
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b7-photosynthesis');
-  assert.equal(lesson.version, 5);   // 10/12: anh AI
+  assert.equal(lesson.version, 6);   // 10/12: anh AI; 11/12: nguồn mở đợt 3
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
-    'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'callout:warning', 'callout:model']);
+    'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'check', 'figure', 'callout:warning', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(chainBlocks.map((c) => c.items.length), [5, 4, 5, 2]);
-  assert.equal(checks.length, 2);
+  assert.equal(checks.length, 3);
 });
 
 test('manifest: grade 7 biology, no prerequisites', () => {
@@ -258,8 +258,8 @@ test('iodine: the whole truth table of the starch test (8 combinations)', () => 
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, no Vietnamese in en', () => {
-  assert.equal(figures.length, 43, 'found ' + figures.length + ' figures');   // 38 drawn + 5 AI pictures (tools/anh-ai.js)
-  assert.equal(drawnFigures.length, 38);
+  assert.equal(figures.length, 46, 'found ' + figures.length + ' figures');   // 41 drawn + 5 AI pictures (tools/anh-ai.js); +3 nguồn mở đợt 3
+  assert.equal(drawnFigures.length, 41);
   drawnFigures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /questions\.\d+\.items\.\d+$/.test(where) ? /^<svg viewBox="0 0 200 \d+"/ : /^<svg viewBox="0 0 400 \d+"/, where);   // drag-game tiles are 200 wide
@@ -502,7 +502,7 @@ test('iodineSvg: draws the plant preparation, then the result colours from the m
 const allMcq = checks.concat(practice, apply).filter((q) => q.type === 'mcq');
 
 test('every mcq has exactly one correct option, and every option has bilingual text and feedback', () => {
-  assert.equal(allMcq.length, 10);
+  assert.equal(allMcq.length, 12);
   allMcq.forEach((q) => {
     bi(q.prompt, q.id + ' prompt'); bi(q.explain, q.id + ' explain');
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
@@ -513,7 +513,7 @@ test('every mcq has exactly one correct option, and every option has bilingual t
 test('option counts per question', () => {
   const n = {};
   allMcq.forEach((q) => { n[q.id] = q.options.length; });
-  same(n, { 'c-wood': 4, 'c-greenhouse': 3, 'p-soil-error': 4, 'p-lamp': 3, 'p-saturate': 3, 'p-cactus': 4, 'a-fishtank': 3, 'a-shade': 4, 'a-density': 3, 'a-indoor': 3 });
+  same(n, { 'c-wood': 4, 'c-greenhouse': 3, 'b7-pho-chk-predict-variegated': 3, 'p-soil-error': 4, 'p-lamp': 3, 'b7-pho-whatif-glass-cover': 3, 'p-saturate': 3, 'p-cactus': 4, 'a-fishtank': 3, 'a-shade': 4, 'a-density': 3, 'a-indoor': 3 });
 });
 
 test('hook: three options, the answer is index 1 and the reveal is bilingual', () => {
@@ -536,7 +536,7 @@ test('correct answers by position: a-indoor is the second option, the rest the f
 test('question kinds are valid and spread', () => {
   const kinds = new Set(['explain', 'what-if', 'find-error', 'compute', 'real-world', 'predict', 'connect']);
   practice.concat(apply).forEach((q) => assert.ok(kinds.has(q.kind), q.id + ' kind ' + q.kind));
-  same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'p-saturate', 'p-water-path', 'p-cactus', 'p-stomata-count']);
+  same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'b7-pho-whatif-glass-cover', 'p-saturate', 'p-water-path', 'p-cactus', 'p-stomata-count']);
   same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor', 'a-ps-garden-sort', 'a-own']);
   assert.ok(apply.filter((q) => q.id !== 'a-ps-garden-sort').every((q) => q.kind === (q.id === 'a-fishtank' ? 'connect' : 'real-world')));
   assert.equal(new Set(practice.concat(apply).map((q) => q.kind)).size >= 5, true);
@@ -712,4 +712,37 @@ test('each explore condition can be reached with the buttons the widget offers (
   let proving = 0;
   [false, true].forEach((a) => [false, true].forEach((b) => [false, true].forEach((c) => { if (M.iodine({ dark: a, cover: b, sun: c }).proves) proving++; })));
   assert.equal(proving, 1);
+});
+
+/* Nguồn mở đợt 3 (11/12/2026): lá viền trắng (tự soạn) và kính trong (ý từ OpenSciEd MS v2.0 đơn vị 7.4, CC BY-NC 4.0). */
+const nm3Fonts = (svg, floor) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= floor, t[0]);
+});
+test('nguồn mở đợt 3: white-edged leaf (predict, then result) and the clear-glass what-if', () => {
+  const all = checks.concat(practice, apply), Q = (id) => all.find((x) => x.id === id);
+  const rightVi = (q) => q.options.find((o) => o.correct).text.vi;
+  const vg = Q('b7-pho-chk-predict-variegated');
+  assert.equal(vg.kind, 'predict');
+  assert.match(rightVi(vg), /^Không xanh tím, vì thiếu diệp lục/);
+  /* the question leaf is green in the middle and white at the edge: no iodine colours, a "?" on the edge */
+  assert.equal(cls(vg.figure.svg, 'leaf leaf-edge'), 1); assert.equal(cls(vg.figure.svg, 'leaf-green'), 1);
+  assert.equal(cls(vg.figure.svg, 'starch-blue') + cls(vg.figure.svg, 'starch-pale'), 0);
+  assert.match(vg.figure.svg, />Viền trắng: \?</);
+  /* the result figure comes right after the check and draws the SAME leaf after iodine */
+  const i = blocks.findIndex((b) => b.type === 'check' && b.question === vg), res = blocks[i + 1];
+  assert.equal(res.type, 'figure'); assert.match(res.caption.vi, /\(minh hoạ\)/);
+  assert.equal(cls(res.svg, 'leaf starch-pale'), 1); assert.equal(cls(res.svg, 'starch-blue'), 1);
+  const outlines = (svg) => [...svg.matchAll(/<path class="[^"]*" d="(M[^"]+ Z)"/g)].map((r) => r[1]);   // closed outlines only (not the sun-ray arrows)
+  same(outlines(res.svg), outlines(vg.figure.svg), 'same leaf shape before and after');
+  assert.equal(blocks[i + 2].kind, 'warning', 'placed before the safety callout');
+  const gl = Q('b7-pho-whatif-glass-cover');
+  assert.equal(gl.kind, 'what-if');
+  assert.equal(practice.indexOf(gl), practice.findIndex((q) => q.id === 'p-lamp') + 1);
+  assert.match(rightVi(gl), /^Chuyển xanh tím, vì ánh sáng xuyên qua kính/);
+  assert.equal(cls(gl.figure.svg, 'paper'), 1); assert.equal(cls(gl.figure.svg, 'glass'), 1);
+  assert.equal(cls(gl.figure.svg, 'starch-blue') + cls(gl.figure.svg, 'starch-pale'), 0, 'no result drawn');
+  assert.match(gl.figure.svg, />\?</);
+  [vg, gl].forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
+  [vg.figure.svg, res.svg, gl.figure.svg].forEach((s) => nm3Fonts(s, 18));
 });

@@ -640,7 +640,7 @@ test('p-stages: the four stages are in the textbook order; p-fruit-from: ovary; 
 test('every question: unique id, bilingual, one correct option for single choice, no distractor equals the correct answer, classify buckets valid', () => {
   const all = [...checks, ...practice, ...apply];
   assert.equal(new Set(all.map((x) => x.id)).size, all.length, 'unique ids');
-  assert.equal(checks.length, 2);
+  assert.equal(checks.length, 3);   // c-rose, c-seeds + b7-rep-chk-layering-ring (nguồn mở đợt 3)
   assert.equal(practice.length, 8);
   assert.equal(apply.filter((x) => x.type !== 'open').length, 5);
   assert.ok(apply.filter((x) => x.type === 'open').length <= 1, 'at most one own-words question');
@@ -695,7 +695,7 @@ test('structure: step 3 has at most 14 blocks, at least 2 chains, text first, th
   same(chains.map((c) => c.items.length), [5, 3, 6, 2, 4]);
   assert.equal(blocks[0].type, 'text');
   same(callouts.map((c) => c.kind), ['myth', 'warning', 'myth', 'myth', 'model']);
-  same(blocks.map((b) => b.type), ['text', 'chain', 'callout', 'callout', 'chain', 'callout', 'check', 'chain', 'callout', 'check', 'chain', 'chain', 'callout']);
+  same(blocks.map((b) => b.type), ['text', 'chain', 'check', 'callout', 'callout', 'chain', 'callout', 'check', 'chain', 'callout', 'check', 'chain', 'chain', 'callout']);
   chains.forEach((c) => { bi(c.title, 'chain title'); c.items.forEach((it) => { bi(it.alt, 'alt'); bi(it.text, 'text'); }); });
 });
 
@@ -820,4 +820,26 @@ test('the animals in the lesson are only hydra, starfish, bee, carp, frog, hen, 
   const fertilisation = chains[3].items.map((it) => it.text.en + ' ' + it.alt.en).join(' ');
   assert.ok(animalWords.test(fertilisation));
   assert.ok(!/(dog|cat|monkey|ape|whale|dolphin|child|mother who|infant)/i.test(fertilisation));
+});
+
+/* ================= nguồn mở đợt 3 (11/12/2026, tự soạn theo picLayering) ================= */
+test('nguồn mở đợt 3: layering check right after the chain with picLayering; roots at the upper edge (phloem carries food down)', () => {
+  assert.equal(lesson.version, 6);
+  const i = blocks.findIndex((b) => b.type === 'check' && b.question.id === 'b7-rep-chk-layering-ring');
+  assert.ok(i > 0, 'the check is in step 3');
+  assert.equal(blocks[i - 1].type, 'chain');
+  assert.ok(blocks[i - 1].items.some((it) => /air layering/i.test(it.text.en)), 'it follows the chain that holds picLayering');
+  assert.ok(blocks.length <= 14);
+  const x = q('b7-rep-chk-layering-ring');
+  const right = x.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.en, 'Organic matter moving down from leaves in phloem builds up at the upper edge');
+  const s = x.figure.svg;
+  const ring = s.match(/class="ring" x="[\d.]+" y="(\d+)" width="18" height="(\d+)"/);
+  assert.ok(ring, 'the stripped ring is drawn');
+  assert.ok(+ring[1] > 58 && +ring[1] + +ring[2] < 222, 'bark above and below the ring');
+  assert.ok((s.match(/<path d="M0,0 C-11,-8/g) || []).length >= 5, 'leaves at the top of the branch');
+  assert.doesNotMatch(s, /rễ|roots?\b|mạch rây|phloem/i, 'no roots and no phloem drawn: the picture does not answer');
+  assert.match(s, />Mép trên: \?</);
+  [...s.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((f) => assert.ok(+f[1] >= 18));
 });

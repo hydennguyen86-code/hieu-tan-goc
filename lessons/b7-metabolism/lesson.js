@@ -99,9 +99,39 @@
     box(22, 194, 356, 54, '#eff6ff', BLUE, 12) +
     T(200, 226, 'Giúp sinh vật tồn tại, lớn lên, cảm ứng, sinh sản', 'Keeps organisms alive, growing, responding, reproducing', { size: 18, weight: 800, fill: BLUE }), 270);
 
+  /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+  /* practice: a sprouting potato inside a closed dark cupboard (no light source drawn), "?" beside it */
+  var figDarkPotato = pic(
+    box(40, 20, 320, 176, '#334155', '#0f172a', 10) + '<line x1="200" y1="24" x2="200" y2="192" stroke="#1e293b" stroke-width="2"/>' +
+    '<circle cx="190" cy="110" r="4" fill="#94a3b8"/><circle cx="210" cy="110" r="4" fill="#94a3b8"/>' +
+    '<rect x="56" y="176" width="288" height="8" rx="3" fill="#475569"/>' +
+    '<ellipse cx="128" cy="160" rx="42" ry="22" fill="#d6a76c" stroke="#92400e" stroke-width="2.5"/>' +
+    '<circle cx="112" cy="156" r="2.5" fill="#92400e"/><circle cx="140" cy="166" r="2.5" fill="#92400e"/><circle cx="150" cy="152" r="2.5" fill="#92400e"/>' +
+    '<path d="M110,140 Q100,110 112,84 Q120,70 116,58 M132,138 Q140,108 132,92 M146,144 Q164,124 174,104" fill="none" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round"/>' +
+    T(286, 120, '?', '?', { size: 40, weight: 800, fill: '#facc15' }) +
+    T(128, 224, 'Củ khoai tây', 'A potato', { size: 18, weight: 800 }) +
+    T(290, 224, 'Trong tủ tối', 'In a dark cupboard', { size: 18, weight: 800 }), 250);
+
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3 "Metabolic Reactions", CC BY-NC 4.0; words and pictures our own) */
+  /* apply: the same child at the same desk on a cold day and a warm day. No heat arrows (that is the answer). */
+  function deskKid(cx, coat) {
+    return '<rect x="' + (cx - 50) + '" y="150" width="100" height="10" rx="3" fill="#a16207"/>' +
+      '<line x1="' + (cx - 42) + '" y1="160" x2="' + (cx - 42) + '" y2="196" stroke="#a16207" stroke-width="5"/><line x1="' + (cx + 42) + '" y1="160" x2="' + (cx + 42) + '" y2="196" stroke="#a16207" stroke-width="5"/>' +
+      '<circle cx="' + cx + '" cy="88" r="18" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>' +
+      '<rect x="' + (cx - 22) + '" y="108" width="44" height="44" rx="10" fill="' + coat + '" stroke="#1e293b" stroke-width="2"/>' +
+      '<rect x="' + (cx - 26) + '" y="140" width="52" height="8" rx="2" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>';
+  }
+  function flake(x, y) { return '<path d="M' + (x - 8) + ',' + y + ' L' + (x + 8) + ',' + y + ' M' + (x - 4) + ',' + (y - 7) + ' L' + (x + 4) + ',' + (y + 7) + ' M' + (x + 4) + ',' + (y - 7) + ' L' + (x - 4) + ',' + (y + 7) + '" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>'; }
+  var figColdDay = pic(
+    box(14, 16, 176, 190, '#e0f2fe', '#38bdf8', 12) + flake(40, 40) + flake(156, 34) + flake(60, 76) + flake(166, 70) +
+    deskKid(102, '#2563eb') + T(150, 120, '?', '?', { size: 30, weight: 800, fill: RED }) +
+    box(210, 16, 176, 190, '#fef3c7', AMBER, 12) + '<circle cx="356" cy="44" r="14" fill="#fbbf24" stroke="' + AMBER + '" stroke-width="2.5"/>' +
+    deskKid(298, '#4ade80') +
+    T(102, 232, 'Trời lạnh', 'Cold day', { size: 18, weight: 800, fill: BLUE }) + T(298, 232, 'Trời ấm', 'Warm day', { size: 18, weight: 800, fill: ORANGE }), 262);
+
   KL.registerLesson({
     id: 'b7-metabolism',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Vì sao khi chạy nhanh, người con nóng lên, đổ mồ hôi và thở gấp hơn lúc ngồi yên?',
       'Why do you warm up, sweat and breathe faster when running than when sitting still?'),
@@ -295,7 +325,21 @@
                 feedback: q('Âm thanh không phải nguồn năng lượng của quang hợp.', 'Sound is not the energy source for photosynthesis.') }
             ],
             explain: q('Quang hợp chuyển quang năng thành hoá năng tích trữ trong glucose và tinh bột.',
-              'Photosynthesis converts light energy into chemical energy stored in glucose and starch.') }
+              'Photosynthesis converts light energy into chemical energy stored in glucose and starch.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+          { id: 'b7-met-whatif-dark-potato', type: 'mcq', kind: 'what-if',
+            figure: { svg: figDarkPotato, alt: q('Củ khoai tây mọc mầm dài bên trong ngăn tủ tối kín ánh sáng kèm dấu hỏi.', 'A sprouting potato inside a closed dark cupboard with a question mark beside it.') },
+            prompt: q('Củ khoai tây cất trong tủ tối vài tuần vẫn mọc mầm dài. Không có ánh sáng, năng lượng cho mầm lớn lấy từ đâu?', 'A potato stored in a dark cupboard for weeks still grows long sprouts. With no light, where does the energy for sprouting come from?'),
+            options: [
+              { text: q('Hoá năng trong chất hữu cơ dự trữ ở củ', 'Chemical energy in organic nutrients stored inside the tuber'), correct: true,
+                feedback: q('Đúng. Củ khoai tây dự trữ sẵn tinh bột và chất hữu cơ chứa hoá năng; khi ở trong tối, mầm dùng nguồn hoá năng này để lớn lên.', 'Right. A potato stores starch and organic matter rich in chemical energy; in the dark, sprouts use that stored chemical energy to grow.') },
+              { text: q('Quang năng, vì mầm nào cũng cần ánh sáng mới lớn', 'Light energy, because every sprout needs light to grow'),
+                feedback: q('Trong tủ tối không có ánh sáng chiếu vào nên không có quang năng. Mầm khoai tây đang dùng năng lượng dự trữ sẵn trong củ.', 'There is no light inside a dark cupboard, so light energy is absent. The sprout relies on energy already stored inside the tuber.') },
+              { text: q('Từ nước trong củ, vì nước tạo ra năng lượng', 'From water in the tuber, because water creates energy'),
+                feedback: q('Nước giúp hoà tan và vận chuyển chất, không tự tạo năng lượng. Nguồn năng lượng cho mầm lớn là hoá năng tích trong chất hữu cơ của củ.', 'Water dissolves and transports substances but does not create energy. The sprout\'s energy comes from chemical energy in stored organic matter.') }
+            ],
+            explain: q('Không có ánh sáng để quang hợp, mầm khoai tây lấy năng lượng từ hoá năng dự trữ trong các chất hữu cơ của củ.', 'Without light for photosynthesis, potato sprouts draw on chemical energy stored in the tuber\'s organic matter.') }
         ]
       },
 
@@ -335,7 +379,21 @@
                 feedback: q('Hoá năng chuyển sang nhiệt năng là chuyển hoá năng lượng.', 'Chemical energy turning into heat is energy conversion.') }
             ],
             explain: q('Trao đổi chất nói về đường đi của các chất; chuyển hoá năng lượng nói về sự đổi dạng năng lượng.',
-              'Metabolism tracks substances moving and changing; energy conversion tracks energy changing forms.') }
+              'Metabolism tracks substances moving and changing; energy conversion tracks energy changing forms.') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3 "Metabolic Reactions", CC BY-NC 4.0; words and pictures our own) */
+          { id: 'b7-met-apply-cold-hungry', type: 'mcq', kind: 'real-world',
+            figure: { svg: figColdDay, alt: q('Hai khung so sánh bạn nhỏ ngồi học trong trời lạnh có bông tuyết kèm dấu hỏi bên trái, và ngồi học trong trời ấm bên phải.', 'Two panels comparing a student studying in cold snowy weather with ? on the left versus warm weather on the right.') },
+            prompt: q('Mùa đông trời lạnh buốt, chỉ ngồi học ở phòng gió lùa một buổi mà Lan thấy mau đói hơn hôm trời ấm. Giải thích nào hợp lí nhất?', 'On a freezing winter day, just sitting in a chilly room makes Lan hungry sooner than on a warm day. Which explanation fits best?'),
+            options: [
+              { text: q('Cơ thể tăng chuyển hoá hoá năng thành nhiệt năng để giữ ấm', 'The body converts more chemical energy into heat to stay warm'), correct: true,
+                feedback: q('Đúng. Để giữ thân nhiệt ổn định trong trời lạnh, cơ thể phải phân giải nhiều chất dinh dưỡng hơn để tạo thêm nhiệt năng, nên mau đói hơn.', 'Right. To keep body temperature steady in cold air, the body breaks down more nutrients to produce extra heat, causing hunger sooner.') },
+              { text: q('Không khí lạnh làm dạ dày co nhỏ lại nên không chứa được cơm', 'Cold air shrinks the stomach so it cannot hold food'),
+                feedback: q('Nhiệt độ ngoài trời không làm dạ dày co nhỏ lại. Cảm giác mau đói xuất hiện vì cơ thể đã dùng nhiều năng lượng hơn để giữ ấm.', 'Cold air does not shrink your stomach. You feel hungry sooner because your body spent extra energy producing heat.') },
+              { text: q('Ngồi yên nên cơ thể không tốn năng lượng, chỉ thèm ăn', 'Sitting still uses no energy at all, so she only craves food'),
+                feedback: q('Dù ngồi yên không tạo nhiều cơ năng, cơ thể vẫn phải tiêu tốn hoá năng để tạo nhiệt năng giữ ấm, nên vẫn đói nhanh hơn khi trời lạnh.', 'Even when sitting still, the body spends chemical energy to make heat and stay warm, causing hunger sooner in cold weather.') }
+            ],
+            explain: q('Nhiệt năng toả ra từ chuyển hoá năng lượng giúp giữ ấm cơ thể; trời càng lạnh, cơ thể càng tốn thêm hoá năng nên mau đói hơn.', 'Heat from energy conversion keeps the body warm; in colder weather, more chemical energy is spent, so hunger arrives sooner.') }
         ],
         mission: q('Hôm nay khi chạy nhảy hoặc đi bộ cùng bố mẹ, con để ý xem nhịp thở và mồ hôi thay đổi ra sao, rồi giải thích cho bố mẹ nghe vì sao mình cần uống thêm nước.',
           'Today while walking or exercising with a parent, notice how your breathing and sweat change, and explain why you need extra water.')

@@ -254,6 +254,44 @@
     return pic(s, 286);
   })();
 
+  /* Added 11/12/2026 (Tự soạn theo picNail, picBamboo, picFish của bài; words and pictures our own) */
+  var BAM = { top: 40, upper: 70, lower: 170, bottom: 196, mark: 120 };   // one young internode: nodes 100 px apart, the paint mark halfway
+  var picBambooMark = (function () {
+    var s = '<rect x="69" y="' + BAM.top + '" width="22" height="' + (BAM.bottom - BAM.top) + '" rx="4" fill="#86efac" stroke="' + GREEN + '" stroke-width="2.5"/>';
+    [BAM.upper, BAM.lower].forEach(function (y) { s += '<path class="node" d="M66,' + y + ' L94,' + y + '" stroke="#166534" stroke-width="4" stroke-linecap="round"/>'; });
+    s += '<rect class="mark" x="69" y="' + (BAM.mark - 3) + '" width="22" height="6" fill="' + RED + '"/>' +
+      '<path class="gap" d="M104,' + BAM.lower + ' L104,' + BAM.mark + '" stroke="' + RED + '" stroke-width="2.5"/>' +
+      line(98, BAM.lower, 110, BAM.lower, RED, 2.5) + line(98, BAM.mark, 110, BAM.mark, RED, 2.5) +
+      lab(116, BAM.mark + 6, 'Vạch sơn', 'Paint mark', RED, 18, 'start');
+    s += '<rect class="later" x="284" y="' + BAM.top + '" width="22" height="' + (BAM.bottom - BAM.top) + '" rx="4" fill="none" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    [BAM.upper, BAM.lower].forEach(function (y) { s += '<path d="M281,' + y + ' L309,' + y + '" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="4 4"/>'; });
+    s += '<text x="338" y="' + (BAM.mark + 34) + '" text-anchor="middle" font-size="40" font-weight="800" fill="' + ORANGE + '">?</text>' +
+      '<path d="M200,30 L200,206" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
+      lab(80, 226, 'Lúc đầu', 'At first', INK, 18) + lab(295, 226, 'Vài tuần sau: ?', 'Weeks later: ?', ORANGE, 18);
+    return pic(s, 252);
+  })();
+
+  var POND = { t0: 192, k: 15 };   // thermometer: 0 °C at y = 192, 15 px per °C (10 °C at y = 42)
+  function pondY(t) { return POND.t0 - POND.k * t; }
+  var picPondCold = (function () {
+    var s = '<rect x="8" y="8" width="384" height="96" rx="12" fill="#e2e8f0"/>';
+    [[30, 70], [60, 88], [100, 76]].forEach(function (w) { s += '<path d="M' + w[0] + ',' + w[1] + ' q20,-10 40,0 t40,0" fill="none" stroke="' + MUTED + '" stroke-width="3" stroke-linecap="round"/>'; });
+    s += '<path d="M8,128 L300,128 L280,212 L28,212 Z" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="2.5"/>';
+    [[96, 162], [190, 190]].forEach(function (f) {
+      s += '<g transform="translate(' + f[0] + ' ' + f[1] + ')"><path d="M18,0 L34,-11 L32,11 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/><ellipse cx="0" cy="0" rx="22" ry="12" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><circle cx="-12" cy="-3" r="2.4" fill="' + INK + '"/></g>';
+    });
+    s += '<text x="244" y="182" text-anchor="middle" font-size="40" font-weight="800" fill="' + ORANGE + '">?</text>';
+    // thermometer, drawn to scale
+    s += '<rect x="340" y="' + (pondY(10) - 8) + '" width="20" height="' + (pondY(0) - pondY(10) + 16) + '" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="350" cy="' + (pondY(0) + 18) + '" r="13" fill="' + RED + '" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect class="mercury" x="345" y="' + pondY(5) + '" width="10" height="' + (pondY(0) + 8 - pondY(5)) + '" fill="' + RED + '"/>';
+    [0, 5, 10].forEach(function (t) { s += line(360, pondY(t), 368, pondY(t), INK, 2); });
+    s += '<path class="limit" d="M326,' + pondY(5.6).toFixed(1) + ' L376,' + pondY(5.6).toFixed(1) + '" stroke="' + RED + '" stroke-width="3" stroke-dasharray="5 4"/>' +
+      lab(320, pondY(5.6) - 10, 'Ngưỡng 5,6 °C', 'Limit 5.6 °C', RED, 18, 'end') +
+      lab(170, 34, 'Nước ao: 5 °C (minh hoạ)', 'Pond water: 5 °C (illustrative)', INK, 18);
+    return pic(s, 236);
+  })();
+
   var picTemp = (function () {
     var s = '<rect x="8" y="8" width="188" height="214" rx="12" fill="#e0f2fe"/><rect x="204" y="8" width="188" height="214" rx="12" fill="#fef9c3"/>';
     s += D.thermo(36, 186, 120, 'low') + D.snowflake(68, 44, 10) + D.snowflake(178, 60, 8);
@@ -400,7 +438,7 @@
 
   KL.registerLesson({
     id: 'b7-growth',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: q('Đóng một cái đinh vào thân cây, cách đất 1 m. Nhiều năm sau cây cao gấp đôi. Cái đinh có bị đẩy lên 2 m không?',
       'Hammer a nail into a tree trunk 1 m above the ground. Years later the tree is twice as tall. Has the nail been lifted to 2 m?'),
@@ -639,6 +677,20 @@
             ],
             explain: q('Cây dài ra ở các đỉnh (ngọn, rễ) và to ra ở thân, cành. Vật gắn ở thân không bị nâng lên.', 'Plants lengthen at their tips (shoot and root) and widen along stems and branches. Things fixed to the trunk are not lifted.') },
 
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
+          { id: 'b7-gro-whatif-bamboo-mark', type: 'mcq', kind: 'what-if',
+            prompt: q('Cái đinh trên thân xoài không bị đẩy lên. Nếu vẽ một vạch sơn giữa một lóng tre non, vài tuần sau (minh hoạ) vạch ấy cách mắt dưới thế nào?', 'The nail on a mango trunk stays at the same height. If you paint a mark midway along a young bamboo internode, how far is it from the lower node weeks later (illustrative)?'),
+            figure: { svg: picBambooMark, alt: q('Lóng tre non lúc mới sơn vạch đỏ ở giữa bên trái, và khung nét đứt có dấu hỏi về khoảng cách sau vài tuần bên phải (minh hoạ).', 'A young bamboo internode freshly marked with red paint on the left, and a dashed box with a question mark for its distance weeks later on the right (illustrative).') },
+            options: [
+              { text: q('Xa hơn, vì mô phân sinh lóng ở trên mắt làm lóng dài ra', 'Farther away, because intercalary meristem above the node lengthens the internode'), correct: true,
+                feedback: q('Đúng. Ở cây tre có mô phân sinh lóng nằm ngay trên mỗi mắt; khi lóng non dài ra từ phía trên mắt dưới, vạch sơn bị đẩy xa mắt dưới hơn.', 'Right. Bamboo has intercalary meristem right above each node; as the young internode lengthens above the lower node, the paint mark moves farther from it.') },
+              { text: q('Vẫn y nguyên, giống cái đinh trên thân xoài', 'Still at the same distance, just like the nail on the mango trunk'),
+                feedback: q('Thân xoài không có mô phân sinh lóng nên cái đinh đứng yên, còn tre có mô phân sinh lóng ngay trên mỗi mắt giúp lóng non tiếp tục dài ra.', 'Mango trunks lack intercalary meristem so the nail stays put, whereas bamboo has meristem above each node that lengthens young internodes.') },
+              { text: q('Xa hơn, vì cả cây tre dài ra đều ở mọi chỗ', 'Farther away, because the whole bamboo stem stretches evenly everywhere'),
+                feedback: q('Cây tre không dài ra đều ở mọi chỗ như dây chun; mỗi lóng chỉ dài ra nhờ vùng mô phân sinh lóng nằm ngay phía trên mỗi mắt.', 'Bamboo does not stretch evenly like a rubber band; each internode lengthens specifically at the intercalary meristem just above its node.') }
+            ],
+            explain: q('Khác với cây xoài, cây tre có mô phân sinh lóng nằm ngay trên mỗi mắt, nên khi lóng còn non đang dài ra, vạch sơn giữa lóng sẽ cách xa mắt dưới hơn.', 'Unlike mango trees, bamboo has intercalary meristem just above each node, so while a young internode grows, a mark on it moves farther above the lower node.') },
+
           { id: 'p-cut-tip', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu ngắt bỏ chồi ngọn của một cây đậu thì sao?', 'What happens if you pinch off the top bud of a bean plant?'),
             options: [
@@ -759,7 +811,21 @@
               { text: q('Nắng làm em bé cao lên ngay sau khi tắm', 'The sun makes babies taller straight away'),
                 feedback: q('Ánh sáng không làm bé cao lên ngay, mà giúp cơ thể tạo vitamin D, hỗ trợ xương phát triển lâu dài.', 'Sunlight does not make anyone taller at once. It helps the body make vitamin D, which supports bone growth over time.') }
             ],
-            explain: q('Ánh sáng ảnh hưởng tới sinh trưởng ở cả thực vật, động vật và người, nhưng cũng cần ở mức vừa phải.', 'Light affects growth in plants, animals and people, but it too is best in moderation.') }
+            explain: q('Ánh sáng ảnh hưởng tới sinh trưởng ở cả thực vật, động vật và người, nhưng cũng cần ở mức vừa phải.', 'Light affects growth in plants, animals and people, but it too is best in moderation.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
+          { id: 'b7-gro-apply-tilapia-cold', type: 'mcq', kind: 'real-world',
+            prompt: q('Ở bài này, cá rô phi chết khi nước dưới 5,6 °C. Dự báo rét đậm, nước ao có thể xuống 5 °C (minh hoạ). Người nuôi nên làm gì trước đợt rét?', 'In this lesson, tilapia die when water drops below 5.6 °C. A severe cold spell may cool pond water to 5 °C (illustrative). What should the farmer do beforehand?'),
+            figure: { svg: picPondCold, alt: q('Ao nuôi cá rô phi giữa trời rét có nhiệt kế chỉ 5 độ C dưới ngưỡng 5,6 độ C và dấu hỏi (minh hoạ).', 'A tilapia pond in winter cold with a thermometer reading 5 °C below the 5.6 °C threshold and a question mark (illustrative).') },
+            options: [
+              { text: q('Thu hoạch cá, hoặc che chắn, giữ ấm ao trước đợt rét', 'Harvest the fish, or cover and keep the pond warm before the cold spell'), correct: true,
+                feedback: q('Đúng. 5 °C thấp hơn ngưỡng chịu lạnh 5,6 °C nên cá rô phi sẽ chết rét nếu để nguyên; cần thu hoạch sớm hoặc che chắn, giữ ấm nước ao.', 'Right. 5 °C is below the 5.6 °C survival limit so tilapia would die if left exposed; harvesting early or insulating and warming the pond prevents losses.') },
+              { text: q('Cho cá ăn thật nhiều để cá tự chống được rét', 'Feed the fish heavily so they can resist the cold on their own'),
+                feedback: q('Khi nước xuống dưới 5,6 °C, cá rô phi vượt quá giới hạn chịu đựng nhiệt độ và sẽ chết; cho ăn nhiều không giúp cá sống qua ngưỡng này.', 'Below 5.6 °C, water crosses tilapia\'s lethal temperature limit; extra feeding cannot keep the fish alive past that threshold.') },
+              { text: q('Không cần làm gì, vì cá sống dưới nước nên không bị lạnh', 'Do nothing, because fish live underwater and do not feel cold'),
+                feedback: q('Nhiệt độ nước ao thay đổi theo thời tiết và ảnh hưởng trực tiếp đến sự sống của cá; dưới 5,6 °C cá rô phi sẽ chết.', 'Pond water temperature drops with cold weather and directly affects fish survival; below 5.6 °C tilapia will die.') }
+            ],
+            explain: q('Khi dự báo nước ao xuống dưới ngưỡng 5,6 °C, người nuôi cá rô phi cần chủ động thu hoạch hoặc che chắn, giữ ấm ao để tránh cá chết rét.', 'When pond water is forecast to drop below 5.6 °C, tilapia farmers must harvest early or cover and warm the pond to prevent fish deaths.') }
         ],
         mission: q('**Trồng đậu và đo (làm cùng bố mẹ):** nhờ bố mẹ cắt một chai nhựa làm chậu và pha nước ấm ngâm hạt đậu xanh vài giờ. Gieo hạt vào đất ẩm, đặt chỗ đủ sáng, tưới vừa đủ. Mỗi ngày đo chiều cao, đếm số lá, ghi vào sổ trong 5–7 ngày.',
           '**Grow and measure beans (with a parent):** ask a parent to cut a plastic bottle into a pot and to make warm water to soak mung beans for a few hours. Sow them in damp soil, put them in good light and water them just enough. Every day for 5–7 days, measure the height, count the leaves and write it down.')

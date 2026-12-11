@@ -283,7 +283,7 @@ test('widget: organs and tiles stay in sync with the model', () => {
 /* ======================= 5. structure, questions, sources ======================= */
 test('lesson skeleton matches SPEC section 3', () => {
   assert.equal(lesson.id, 'b7-whole-body');
-  assert.equal(lesson.version, 4, "dot10 rewrote this lesson; 06/12 so do noi kien thuc (3); 10/12 anh AI (4)");
+  assert.equal(lesson.version, 5, "dot10 rewrote this lesson; 06/12 so do noi kien thuc (3); 10/12 anh AI (4); 11/12 nguon mo dot 3 (5)");
   assert.equal(lesson.owner, 'Qoder-dot10');
   assert.ok(lesson.summary.vi.length <= 160, 'hook summary fits one line');
   bi(lesson.summary, 'summary');
@@ -434,4 +434,23 @@ test('question pictures do not print the answer, and the summary map colours mat
     .map((r) => ({ x: +r[1], y1: +r[2], y2: +r[4], c: r[5] })).filter((a) => a.y1 >= 220 && a.y1 <= 270);
   assert.equal(vert.find((a) => a.y2 > a.y1).c, '#15803d', 'down (body -> cell, steers) is green');
   assert.equal(vert.find((a) => a.y2 < a.y1).c, '#2563eb', 'up (cell -> body, base) is blue');
+});
+
+/* ---------- nguồn mở đợt 3 (11/12/2026, tự soạn theo p-cell-out) ---------- */
+test('nguồn mở đợt 3: a liver cell in a warm solution with nutrients and O2 lives on for a while; the picture asks, it does not answer', () => {
+  const ids = practice.map((x) => x.id);
+  assert.equal(ids[ids.indexOf('p-cell-out') + 1], 'b7-wb-whatif-cell-fed');
+  assert.ok(practice.length <= 8);
+  const q = practice.find((x) => x.id === 'b7-wb-whatif-cell-fed');
+  assert.equal(q.kind, 'what-if');
+  const right = q.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.en, 'Survives for a while longer, because it still receives nutrients and oxygen');
+  const old = practice.find((x) => x.id === 'p-cell-out').options.find((o) => o.correct);
+  assert.match(old.text.en, /soon dies/, 'the anchor question: without supply the cell dies');
+  const s = q.figure.svg;
+  assert.equal(cellsFull(s), 1, 'one cell drawn');
+  assert.match(s, />\?</);
+  assert.doesNotMatch(s, /song|sống|alive|chết|dies/i, 'no outcome written in the picture');
+  viTexts(s).concat(plainTexts(s)).forEach((t) => assert.ok(t.size >= 22, t.t + ' size ' + t.size));
 });

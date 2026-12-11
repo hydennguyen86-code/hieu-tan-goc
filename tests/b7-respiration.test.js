@@ -710,7 +710,7 @@ test('hook: three options, the cloudy one (index 1) is the answer and the model 
 
 test('every mcq has exactly one correct option, feedback on every wrong option and an explanation', () => {
   const mcqs = allQuestions.filter((q) => q.type === 'mcq');
-  assert.equal(mcqs.length, 10);
+  assert.equal(mcqs.length, 12);
   mcqs.forEach((q) => {
     assert.equal(q.options.length, 3, q.id);
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
@@ -722,7 +722,7 @@ test('every mcq has exactly one correct option, feedback on every wrong option a
 
 test('ids are unique across the questions, tasks and review cards; the question ids are the expected ones', () => {
   const ids = allQuestions.map((q) => q.id);
-  same(ids, ['c-products', 'c-depend', 'c-peanuts', 'p-in-out', 'p-where', 'p-error', 'p-wet', 'p-order', 'p-co2', 'p-photo', 'a-bedroom', 'a-soil', 'a-store', 'a-run', 'a-own']);
+  same(ids, ['c-products', 'c-depend', 'c-peanuts', 'p-in-out', 'p-where', 'p-error', 'p-wet', 'b7-rsp-whatif-sealed-jar', 'p-order', 'p-co2', 'p-photo', 'a-bedroom', 'a-soil', 'a-store', 'a-run', 'b7-rsp-apply-warm-bag', 'a-own']);
   assert.equal(new Set(ids).size, ids.length);
   const cards = steps.review.cards.map((c) => c.id);
   assert.equal(new Set(cards).size, cards.length); assert.equal(cards.length, 9);
@@ -814,7 +814,7 @@ test('kind connect: p-photo is a connect question; summary.links has b7-photosyn
 test('question kinds are valid and spread: explain, find-error, what-if, compute, connect, real-world', () => {
   const kinds = new Set(steps.practice.questions.concat(steps.apply.questions).map((q) => q.kind));
   ['explain', 'find-error', 'what-if', 'compute', 'connect', 'real-world'].forEach((k) => assert.ok(kinds.has(k), k));
-  assert.equal(steps.practice.questions.length, 7); assert.equal(steps.apply.questions.length, 5);
+  assert.equal(steps.practice.questions.length, 8); assert.equal(steps.apply.questions.length, 6);
 });
 
 test('a-store: grains are stored dry, fresh produce cold; the classification agrees with the kind of each product in the model', () => {
@@ -917,4 +917,30 @@ test('summary: a map, six key points each with a picture, alt and a short text; 
 
 test('apply has a mission for the home, bilingual', () => {
   bi(steps.apply.mission, 'mission'); bi(steps.apply.intro, 'apply intro');
+});
+
+/* Nguồn mở đợt 3 (11/12/2026): lọ kín và lọ mở (ý từ OpenSciEd MS v2.0 đơn vị 7.3, CC BY-NC 4.0), túi rau dền ấm lên (tự soạn). */
+const nm3Fonts = (svg, floor) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= floor, t[0]);
+});
+test('nguồn mở đợt 3: sealed jar (what-if) and warm bag of greens (real-world)', () => {
+  assert.ok(lesson.version >= 5);
+  const P = steps.practice.questions, A = steps.apply.questions;
+  const jar = P.find((q) => q.id === 'b7-rsp-whatif-sealed-jar');
+  assert.equal(jar.kind, 'what-if');
+  assert.equal(P.indexOf(jar), P.findIndex((q) => q.id === 'p-wet') + 1);
+  assert.match(correctOf(jar).text.vi, /ngừng lớn vì hạt dùng hết oxygen/);
+  /* both jars hold the same 6 freshly sprouted beans: the start, not the result */
+  const seedsX = [...jar.figure.svg.matchAll(/class="seed seed-(\w+)" transform="rotate\([-\d.]+ ([\d.]+) /g)];
+  assert.ok(seedsX.every((r) => r[1] === 'sprouting'));
+  assert.equal(seedsX.filter((r) => +r[2] < 200).length, 6); assert.equal(seedsX.filter((r) => +r[2] > 200).length, 6);
+  assert.equal((jar.figure.svg.match(/>\?</g) || []).length, 2);
+  const bag = A.find((q) => q.id === 'b7-rsp-apply-warm-bag');
+  assert.equal(bag.kind, 'real-world');
+  assert.equal(A.indexOf(bag), A.findIndex((q) => q.id === 'a-run') + 1);
+  assert.match(correctOf(bag).text.vi, /^Tế bào rau vẫn hô hấp, toả nhiệt/);
+  assert.match(correctOf(bag).feedback.vi, /toả rất ít nhiệt/, 'agrees with a-bedroom: one plant gives off very little heat');
+  assert.match(bag.figure.svg, /\(minh hoạ\)/); assert.match(bag.figure.svg, />\?</);
+  [jar.figure.svg, bag.figure.svg].forEach((s) => nm3Fonts(s, 18));
 });

@@ -32,6 +32,7 @@ const svgs = [];   // { where, svg, alt }
   Object.keys(o).forEach((k) => { if (k !== 'svg') walk(o[k], p + '/' + k); });
 })(lesson, '');
 const drawn = svgs.filter((s) => !isPhoto(s.svg));   // AI pictures (isPhoto) are checked by tests/lesson-images.test.js
+const NEW3_FIGS = ['/steps/why/blocks/3/question/figure', '/steps/practice/questions/3/figure', '/steps/practice/questions/4/figure'];   // nguồn mở đợt 3
 const questions = [];
 questions.push(steps.hook.question || null);
 practice.forEach((q) => questions.push(q));
@@ -266,7 +267,7 @@ test('every drawn label fits its box: Vietnamese at size 22 or more, and inside 
     const H = +/viewBox="0 0 400 (\d+)"/.exec(svg)[1];
     assert.ok(H <= 520, where + ' card is very tall (' + H + ')');
     const vi = count(svg, /<text class="vi"/g), en = count(svg, /<text class="en"/g);
-    assert.ok(vi >= 3, where + ' needs organ names');
+    if (!NEW3_FIGS.includes(where)) assert.ok(vi >= 3, where + ' needs organ names');   // question pictures of nguồn mở đợt 3 show a scene, not a map
     assert.equal(vi, en, where + ' every vi label has its en twin');
     [...svg.matchAll(/<text class="vi"[^>]*font-size="(\d+(?:\.\d+)?)">([^<]*)</g)].forEach((r) => {
       assert.ok(+r[1] >= 22, where + ' Vietnamese label at size ' + r[1] + ' < 22: ' + r[2]);
@@ -316,9 +317,9 @@ test('every picture that carries a route has at least one arrow, and every arrow
       /* nothing to assert here; the per-figure tests below check each route figure */
     }
   });
-  ['/steps/why/blocks/1/items/0', '/steps/why/blocks/3/items/0', '/steps/why/blocks/3/items/1',
-    '/steps/why/blocks/6/items/0', '/steps/why/blocks/6/items/1', '/steps/why/blocks/9/items/0',
-    '/steps/why/blocks/9/items/1', '/steps/why/blocks/11/items/0', '/steps/summary/figure'].forEach((p) => {
+  ['/steps/why/blocks/1/items/0', '/steps/why/blocks/4/items/0', '/steps/why/blocks/4/items/1',
+    '/steps/why/blocks/7/items/0', '/steps/why/blocks/7/items/1', '/steps/why/blocks/10/items/0',
+    '/steps/why/blocks/10/items/1', '/steps/why/blocks/12/items/0', '/steps/summary/figure'].forEach((p) => {
     assert.ok(arrowsOf(at(p)).length >= 1, p + ' must show a direction');
   });
 });
@@ -334,18 +335,18 @@ test('gas map: O2 arrows go down through the organs, CO2 arrows go back up (two 
 });
 
 test('airway: breath in runs down nose -> lungs, breath out is a separate arrow running up', () => {
-  const a = arrowsOf(at('/steps/why/blocks/3/items/0'));
+  const a = arrowsOf(at('/steps/why/blocks/4/items/0'));
   const down = a.filter((x) => x.dy > 0), up = a.filter((x) => x.dy < 0);
   assert.ok(down.length >= 6, 'six stops, five joins plus the breath-in arrow: ' + down.length);
   assert.equal(up.length, 1, 'exactly one breath-out arrow');
   assert.equal(up[0].color, ORANGE);
   down.forEach((x) => assert.equal(x.color, TEAL, 'breath in is teal'));
-  const svg = at('/steps/why/blocks/3/items/0');
+  const svg = at('/steps/why/blocks/4/items/0');
   ['Mũi', 'Hầu', 'Thanh quản', 'Khí quản', 'Phế quản', 'Phổi'].forEach((w) => assert.ok(svg.includes('>' + w + '<'), 'names ' + w));
 });
 
 test('alveolus: O2 arrows point from the lung into the blood and on to the cell; CO2 points back', () => {
-  const a = arrowsOf(at('/steps/why/blocks/3/items/1'));
+  const a = arrowsOf(at('/steps/why/blocks/4/items/1'));
   const right = a.filter((x) => x.dx > 0), left = a.filter((x) => x.dx < 0);
   assert.equal(right.length, 2, 'two O2 legs'); right.forEach((x) => assert.equal(x.color, TEAL));
   assert.equal(left.length, 2, 'two CO2 legs'); left.forEach((x) => assert.equal(x.color, CO2));
@@ -353,7 +354,7 @@ test('alveolus: O2 arrows point from the lung into the blood and on to the cell;
 });
 
 test('gut: food moves down to the anus, nutrients move sideways into the blood and then to the cell', () => {
-  const svg = at('/steps/why/blocks/6/items/0');
+  const svg = at('/steps/why/blocks/7/items/0');
   const a = arrowsOf(svg);
   const down = a.filter((x) => x.dy > 0), side = a.filter((x) => x.dx > 0);
   down.filter((x) => x.dx === 0 && x.x1 === 86).forEach((x) => assert.equal(x.color, BROWN, 'the residue road is brown and downward'));
@@ -365,23 +366,23 @@ test('gut: food moves down to the anus, nutrients move sideways into the blood a
 });
 
 test('digestion is not exchange: the compare panel keeps the cell waste road separate from the gut road', () => {
-  const svg = at('/steps/why/blocks/6/items/1');
+  const svg = at('/steps/why/blocks/7/items/1');
   assert.ok(svg.includes('>Ruột non<') && svg.includes('>Máu<'), 'digestion column: gut then blood');
   assert.ok(svg.includes('>Tế bào<') && svg.includes('>Phổi, thận, da<'), 'exchange column: cell then exit organs');
   arrowsOf(svg).forEach((x) => assert.ok(x.dy > 0, 'both columns read top down'));
 });
 
 test('water: in through the mouth down to the large intestine and across to the blood and cells', () => {
-  const a = arrowsOf(at('/steps/why/blocks/9/items/0'));
+  const a = arrowsOf(at('/steps/why/blocks/10/items/0'));
   assert.ok(a.every((x) => x.dy >= 0 && x.dx >= 0), 'the water intake road never runs backwards');
   assert.ok(a.filter((x) => x.dy > 0).length >= 2 && a.filter((x) => x.dx > 0).length >= 1, 'down, across, down');
-  const svg = at('/steps/why/blocks/9/items/0');
+  const svg = at('/steps/why/blocks/10/items/0');
   assert.ok(svg.includes('>Ống tiêu hoá<'), 'water is absorbed along the gut');
   assert.ok(!svg.includes('>Ruột già<'), 'the picture does not send all the water through the large intestine');
 });
 
 test('urine road: blood is filtered in the kidney and leaves through the urethra; sweat leaves through the skin', () => {
-  const svg = at('/steps/why/blocks/9/items/1');
+  const svg = at('/steps/why/blocks/10/items/1');
   ['Máu', 'Thận', 'Bàng quang', 'Ống đái', 'Da', 'Mồ hôi'].forEach((w) => assert.ok(svg.includes('>' + w + '<'), 'names ' + w));
   const down = arrowsOf(svg).filter((x) => x.dy > 0);
   assert.ok(down.length >= 4, 'each stop hands the urine down: ' + down.length);
@@ -389,7 +390,7 @@ test('urine road: blood is filtered in the kidney and leaves through the urethra
 });
 
 test('circulation: the lung loop and the body loop are two separate round trips', () => {
-  const svg = at('/steps/why/blocks/11/items/0');
+  const svg = at('/steps/why/blocks/12/items/0');
   assert.ok(svg.includes('máu đỏ thẫm, nghèo O₂') && svg.includes('máu đỏ tươi, giàu O₂'), 'the colour key uses the SGK words');
   const a = arrowsOf(svg);
   const up = a.filter((x) => x.dy < 0), dwn = a.filter((x) => x.dy > 0);
@@ -400,7 +401,7 @@ test('circulation: the lung loop and the body loop are two separate round trips'
 });
 
 test('the blood figure shows red cells carrying O2 and names plasma without claiming plasma carries it', () => {
-  const svg = at('/steps/why/blocks/11/items/1');
+  const svg = at('/steps/why/blocks/12/items/1');
   assert.equal(count(svg, /<circle[^>]*#ef4444/g), 3, 'three red cells');
   assert.equal(count(svg, /fill="#0d9488"/g), 9, 'three O2 dots on each red cell');
   assert.ok(svg.includes('>hồng cầu<') && svg.includes('>huyết tương<'), 'both parts are named');
@@ -493,14 +494,14 @@ test('the hook answer is the one that runs through the blood', () => {
   assert.ok(!/không khí đi thẳng/i.test(right), 'the correct option never says air travels straight to the leg');
 });
 
-test('practice keeps its mix: one find-error, one what-if, at most two compute', () => {
+test('practice keeps its mix: two find-error, two what-if, at most two compute', () => {
   assert.ok(practice.length >= 4 && practice.length <= 8, 'practice size ' + practice.length);
   const kinds = practice.map((q) => q.kind);
-  assert.equal(kinds.filter((k) => k === 'find-error').length, 1);
-  assert.equal(kinds.filter((k) => k === 'what-if').length, 1);
+  assert.equal(kinds.filter((k) => k === 'find-error').length, 2);   // + b7-ae-err-earthworm-lungs (nguồn mở đợt 3)
+  assert.equal(kinds.filter((k) => k === 'what-if').length, 2);   // + b7-ae-whatif-skip-lung-loop
   assert.ok(kinds.filter((k) => k === 'compute').length <= 2);
   assert.ok(kinds.includes('explain'));
-  same(practice.map((q) => q.id), ['p-o2-order', 'p-flow', 'p-fish', 'p-whatif', 'p-multi', 'p-water']);
+  same(practice.map((q) => q.id), ['p-o2-order', 'p-flow', 'p-fish', 'b7-ae-whatif-skip-lung-loop', 'b7-ae-err-earthworm-lungs', 'p-whatif', 'p-multi', 'p-water']);
 });
 
 test('every question is answerable as written and every wrong option explains itself', () => {
@@ -600,7 +601,7 @@ test('the lesson shape matches the textbook scope and the manifest', () => {
   const node = KL.nodes[ID];
   assert.equal(node.title.vi, lesson.title ? lesson.title.vi : node.title.vi, 'title comes from the manifest');
   assert.ok(KL.validate.lesson(lesson).length === 0, 'validate is clean');
-  assert.equal(lesson.version, 4, "dot10 rewrote this lesson; 06/12 so do noi kien thuc (3); 10/12 anh AI (4)");
+  assert.equal(lesson.version, 5, "dot10 rewrote this lesson; 06/12 so do noi kien thuc (3); 10/12 anh AI (4); 11/12 nguon mo dot 3 (5)");
   assert.ok(steps.why.blocks.length >= 3 && steps.why.blocks.length <= 14, 'why blocks ' + steps.why.blocks.length);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
   lesson.terms.forEach((t, i) => { nonEmpty(t, 'term ' + i); nonEmpty(t.note, 'term ' + i + ' note'); });
@@ -632,4 +633,36 @@ test('the spec file records the pages the content came from', () => {
   [119, 120, 121, 122, 132, 133, 134, 135, 136].forEach((p) => assert.ok(doc.includes(String(p)), 'PDF page ' + p + ' recorded'));
   assert.ok(/trang in/.test(doc), 'printed pages recorded next to PDF pages');
   assert.ok(/OCR/.test(doc), 'OCR gaps are written down, not hidden');
+});
+
+/* ================= nguồn mở đợt 3 (11/12/2026) ================= */
+test('nguồn mở đợt 3: carp on land, skipping the lung loop, earthworm lungs; placed after their anchors; pictures do not answer', () => {
+  const i = why.findIndex((b) => b.type === 'check' && b.question.id === 'b7-ae-chk-gill-air');
+  assert.equal(why[i - 1].type, 'callout');
+  assert.match(why[i - 1].text.en, /A fish drinks water to breathe/, 'right after the fish-drinking myth');
+  assert.ok(why.length <= 14);
+  const ids = practice.map((x) => x.id);
+  assert.equal(ids[ids.indexOf('p-fish') + 1], 'b7-ae-whatif-skip-lung-loop');
+  assert.equal(ids[ids.indexOf('b7-ae-whatif-skip-lung-loop') + 1], 'b7-ae-err-earthworm-lungs');
+  assert.equal(byId('b7-ae-whatif-skip-lung-loop').kind, 'what-if');
+  assert.equal(byId('b7-ae-err-earthworm-lungs').kind, 'find-error');
+  const right = (id) => byId(id).options.filter((o) => o.correct);
+  ['b7-ae-chk-gill-air', 'b7-ae-whatif-skip-lung-loop', 'b7-ae-err-earthworm-lungs'].forEach((id) => assert.equal(right(id).length, 1, id));
+  assert.equal(right('b7-ae-chk-gill-air')[0].text.en, 'Gills can only absorb oxygen dissolved in water flowing over them');
+  assert.equal(right('b7-ae-whatif-skip-lung-loop')[0].text.en, 'Short of O₂, because blood never picks up O₂ in the lungs');
+  assert.equal(right('b7-ae-err-earthworm-lungs')[0].text.en, 'Earthworms have no lungs and exchange gases directly through moist skin');
+  // the lesson's own organ table agrees: earthworm - skin
+  assert.match(at('/steps/why/blocks/1/items/1'), />Earthworm: skin</);
+  const carp = byId('b7-ae-chk-gill-air').figure.svg, loop = byId('b7-ae-whatif-skip-lung-loop').figure.svg, worm = byId('b7-ae-err-earthworm-lungs').figure.svg;
+  [carp, loop, worm].forEach((s) => assert.match(s, /\?</));
+  assert.doesNotMatch(carp, /mang|gill|O₂/i, 'no gills named, no gas arrows');
+  assert.equal(arrowsOf(carp).length + arrowsOf(worm).length, 0, 'no arrows in the scene pictures');
+  assert.doesNotMatch([...worm.matchAll(/>([^<]+)</g)].map((r) => r[1]).join(' | '), /(^|\s)da(\s|$)|skin|phổi|lung|O₂/i, 'no skin, no lungs written in the picture');
+  // skip-the-lungs: one arrow, straight down from the heart to the muscle cells; the lungs box has no arrow
+  const a = arrowsOf(loop);
+  assert.equal(a.length, 1);
+  assert.ok(a[0].dx === 0 && a[0].dy > 0, 'heart -> muscle cells, straight down');
+  assert.match(loop, />Phổi \(bỏ qua\)</); assert.match(loop, />Tế bào cơ: \?</);
+  assert.doesNotMatch(loop, /thiếu|short|đủ|enough/i);
+  [carp, loop, worm].forEach((s) => [...s.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)].forEach((f) => assert.ok(+f[1] >= 22)));
 });

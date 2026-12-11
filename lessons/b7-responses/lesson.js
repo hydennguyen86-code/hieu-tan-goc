@@ -173,6 +173,16 @@
     '<line x1="200" y1="10" x2="200" y2="236" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
     lab(102, 258, 'rễ mọc thẳng xuống', 'roots go straight down', TEAL, 18) + lab(298, 258, 'rễ mọc về phía nước', 'roots grow to the water', BLUE, 18), 290);
 
+  /* Added 11/12/2026 (Tự soạn theo picWater của bài; words and pictures our own) */
+  var picTwoJars = (function () {
+    var sprout = D.plant({ x: 200, y: 98, len: 50, angle: 0, rootLen: 0, leafScale: 0.6 });
+    return pic(
+      lab(92, 28, 'Bình nước trái', 'Left water jar', BLUE, 18) + lab(308, 28, 'Bình nước phải', 'Right water jar', BLUE, 18) +
+      D.pot(200, 98, 104, 92, 'even') + D.jar(124, 98, 1) + D.jar(276, 98, -1) + D.potRim(200, 98, 104) + sprout.stem +
+      '<text x="200" y="158" text-anchor="middle" font-size="40" font-weight="800" fill="' + ORANGE + '">?</text>' +
+      lab(200, 214, 'Rễ mọc: ?', 'Roots grow: ?', ORANGE, 18), 244);
+  })();
+
   var picTendril = pic(
     lab(100, 24, 'Chưa chạm cọc', 'Not touching yet', INK, 18) + lab(300, 24, 'Chạm cọc', 'Touching the stake', INK, 18) +
     tendrilPanel(6, 44, false) + tendrilPanel(206, 44, true) +
@@ -329,7 +339,7 @@
 
   KL.registerLesson({
     id: 'b7-responses',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Cây không có mắt, không có thần kinh, vậy mà ngọn cây đặt cạnh cửa sổ vẫn cong về phía có ánh sáng. Cây “biết” bằng cách nào?',
       'A plant has no eyes and no nerves, yet a plant by a window bends toward the light. How does it “know”?'),
@@ -564,6 +574,20 @@
                 feedback: q('Ngọn luôn cong về phía đang có ánh sáng, không giữ theo hướng ngày đầu.', 'The shoot always bends toward where the light is now, not where it was on day one.') }
             ],
             explain: q('Ngọn cong về phía ánh sáng đang chiếu tới. Muốn cây cảnh mọc thẳng, đều, ta xoay chậu thường xuyên.', 'The shoot bends toward wherever the light is now. To keep a house plant straight and even, turn the pot often.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
+          { id: 'b7-res-whatif-water-both-sides', type: 'mcq', kind: 'what-if',
+            prompt: q('Ở thí nghiệm bình nước nhỏ giọt bên phải, nếu đặt thêm một bình giống hệt bên trái để đất hai bên ẩm như nhau, rễ sẽ mọc thế nào?', 'In the pot experiment with a drip bottle on the right, if you add an identical drip bottle on the left so both sides stay equally moist, how will the roots grow?'),
+            figure: { svg: picTwoJars, alt: q('Mặt cắt chậu cây có hai bình nước nhỏ giọt đặt đối xứng hai bên trái và phải, phía dưới đất chỗ rễ cây có dấu hỏi.', 'Cutaway pot with two identical drip bottles placed symmetrically on the left and right sides, and a question mark in the soil below the plant.') },
+            options: [
+              { text: q('Gần như thẳng xuống, toả đều sang hai bên', 'Mostly straight down, spreading evenly to both sides'), correct: true,
+                feedback: q('Đúng. Rễ chỉ mọc lệch khi độ ẩm lệch về một phía; khi đất hai bên ẩm đều như nhau, rễ mọc gần như thẳng xuống và toả đều sang hai bên.', 'Right. Roots bend to one side only when moisture is uneven; when both sides are equally moist, roots grow mostly straight down and spread evenly.') },
+              { text: q('Vẫn lệch hẳn sang phải, vì bình bên phải đặt trước', 'Still bends sharply right, because the right bottle was placed first'),
+                feedback: q('Rễ phản ứng với độ ẩm thực tế quanh rễ chứ không nhớ bình nào đặt trước; khi hai bên ẩm bằng nhau, rễ không còn lệch hẳn sang một phía.', 'Roots respond to current soil moisture rather than which bottle arrived first; with equal moisture on both sides, they stop bending to one side.') },
+              { text: q('Ngừng mọc, vì nước ở hai bên làm rễ không biết chọn', 'Stops growing, because water on both sides confuses the roots'),
+                feedback: q('Có đủ nước đều hai bên giúp rễ sinh trưởng thuận lợi hơn chứ không ngừng mọc; rễ sẽ mọc thẳng xuống và toả đều để hút nước.', 'Even moisture on both sides supports healthy root growth instead of stopping it; roots simply grow straight down and branch evenly.') }
+            ],
+            explain: q('Tính hướng nước làm rễ cong về phía ẩm hơn khi nước phân bố lệch một bên; nếu đất hai bên ẩm như nhau, rễ mọc gần như thẳng xuống và toả đều.', 'Hydrotropism bends roots toward the wetter side when water is uneven; when both sides are equally moist, roots grow mostly straight down and spread evenly.') },
 
           { id: 'p-opposite', type: 'mcq', kind: 'predict',
             prompt: q('Trong hộp kích thích, đèn đặt bên trái, nước đặt bên phải. Sau 5 ngày, ngọn và rễ mọc về đâu?', 'In the stimulus box, the light is on the left and the water on the right. After 5 days, where do the shoot and root go?'),
