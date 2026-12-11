@@ -3,7 +3,7 @@
 
   var lesson = {
     "id": "c7-formula-write",
-    "version": 2,
+    "version": 3,
     "minutes": 12,
     "summary": {
       "vi": "Lập công thức theo hoá trị.",
@@ -714,6 +714,62 @@
     alt: {"vi": "K hoá trị I và O hoá trị II, với hai công thức để so.", "en": "K of valency I and O of valency II, with two formulas to compare."}
   };
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
+  /* Added 11/12/2026 (Tự soạn: own "valence hooks" idea, one hook per unit of valency; words and pictures our own) */
+  var NAVY = '#153054', HOOK = '#0f766e', JOIN = '#16a34a', WARN = '#dc2626';
+  function chip(x, y, w, h, s, fill, stroke, size) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + (fill || '#dbeafe') + '" stroke="' + (stroke || '#1e40af') + '" stroke-width="2.5"/>' +
+      T(x + w / 2, y + h / 2 + Math.round((size || 20) * 0.35), s, s, { size: size || 20, weight: 800, fill: NAVY });
+  }
+  /* free hooks: short arms from the card edge x, one per y, pointing dir (+1 right, -1 left) */
+  function hooks(x, ys, dir, col) {
+    return ys.map(function (y) {
+      return '<line class="hook" x1="' + x + '" y1="' + y + '" x2="' + (x + dir * 20) + '" y2="' + y + '" stroke="' + (col || HOOK) + '" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="' + (x + dir * 20) + '" cy="' + y + '" r="5" fill="' + (col || HOOK) + '"/>';
+    }).join('');
+  }
+  /* joined hooks: one line per pair of hooks that meet */
+  function joins(pairs) {
+    return pairs.map(function (p) { return '<line class="join" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[2] + '" y2="' + p[3] + '" stroke="' + JOIN + '" stroke-width="4" stroke-linecap="round"/>'; }).join('');
+  }
+  function insertAfter(list, afterId, q) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === afterId) { list.splice(i + 1, 0, q); return; }
+    list.push(q);
+  }
+  function opts(list) {
+    return list.map(function (o, i) { var x = { text: { vi: o[0], en: o[1] }, feedback: { vi: o[2], en: o[3] } }; if (i === 0) x.correct = true; return x; });
+  }
+  var figCuValency = KL.svg.card(
+    chip(30, 36, 110, 44, 'Cu (II)') + joins([[140, 50, 196, 50], [140, 66, 196, 66]]) + chip(196, 36, 96, 44, 'O (II)', '#fee2e2', '#b91c1c') +
+    T(345, 66, 'CuO', 'CuO', { size: 26, weight: 800, fill: NAVY }) +
+    '<line x1="20" y1="106" x2="380" y2="106" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>' +
+    chip(30, 140, 110, 44, 'Cu (I)') + hooks(140, [162], 1) +
+    chip(196, 140, 96, 44, 'O (II)', '#fee2e2', '#b91c1c') + hooks(196, [152, 172], -1, '#b91c1c') +
+    '<rect x="310" y="134" width="70" height="56" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+    T(345, 174, '?', '?', { size: 32, weight: 800, fill: '#7c3aed' }), 210);
+  var figPH3 = KL.svg.card(
+    chip(30, 70, 110, 80, 'P (III)', '#dbeafe', '#1d4ed8', 22) + hooks(140, [88, 110, 132], 1) +
+    chip(224, 86, 80, 48, 'H (I)', '#fef3c7', '#b45309') + hooks(224, [110], -1, '#b45309') +
+    '<rect x="140" y="170" width="120" height="40" rx="10" fill="#fff" stroke="' + WARN + '" stroke-width="2.5"/>' +
+    T(200, 198, 'P₃H ?', 'P₃H ?', { size: 24, weight: 800, fill: WARN }), 220);
+  var P = lesson.steps.practice.questions;
+  insertAfter(P, 'p-iron', { id: 'c7-fw-whatif-cu-valency', type: 'mcq', kind: 'what-if',
+    prompt: { vi: 'O giữ 2 tay (hoá trị II). Nếu Cu đổi từ hoá trị II (công thức CuO) xuống hoá trị I (1 tay), công thức oxide mới là gì?', en: 'O keeps 2 hands (valency II). If Cu changes from valency II (CuO) down to valency I (1 hand), what is the new oxide formula?' },
+    figure: { svg: figCuValency, alt: { vi: 'Hàng trên là hình nắm tay CuO giữa Cu hai tay và O hai tay; hàng dưới là thẻ Cu một tay, thẻ O hai tay và dấu hỏi.', en: 'Top row shows CuO with 2-hand Cu joined to 2-hand O; bottom row shows 1-hand Cu, 2-hand O, and a question mark.' } },
+    options: opts([
+      ['Cu₂O', 'Cu₂O', 'Đúng. Một O có 2 tay cần 2 nguyên tử Cu (mỗi Cu 1 tay) để cân: 2 × 1 = 1 × 2, viết Cu₂O.', 'Right. One 2-hand O needs 2 Cu atoms (1 hand each) to balance: 2 × 1 = 1 × 2, giving Cu₂O.'],
+      ['CuO₂', 'CuO₂', 'Con đặt ngược chỉ số 2 sang O: Cu cho 1 × 1 = 1 tay, còn 2 O cho 2 × 2 = 4 tay, lệch nhau.', 'Subscript 2 is on the wrong element: 1 Cu gives 1 hand, while 2 O give 4 hands.'],
+      ['CuO', 'CuO', 'CuO chỉ cân khi Cu có hoá trị II. Khi Cu còn 1 tay, 1 Cu không đủ nối với 2 tay của O.', 'CuO only balances when Cu has valency II. With 1 hand, one Cu cannot match both hands of O.']
+    ]),
+    explain: { vi: 'Cu hoá trị I (1 tay) và O hoá trị II (2 tay) cần 2 Cu cho mỗi 1 O để hai phía cùng bằng 2, nên viết Cu₂O.', en: 'Cu(I) (1 hand) and O(II) (2 hands) need 2 Cu per O so both sides equal 2, giving Cu₂O.' } });
+  insertAfter(P, 'p-magnesium', { id: 'c7-fw-err-reverse-ph3', type: 'mcq', kind: 'find-error',
+    prompt: { vi: 'Cho P có 3 tay (hoá trị III) và H có 1 tay (hoá trị I). Bạn Lan viết ngược chỉ số thành P₃H. Công thức đúng là gì?', en: 'P has 3 hands (valency III) and H has 1 hand (valency I). Lan reverses the subscripts and writes P₃H. What is the right formula?' },
+    figure: { svg: figPH3, alt: { vi: 'Thẻ P có ba tay hoá trị III đối diện thẻ mẫu H có một tay hoá trị I, bên dưới ghi công thức sai P₃H kèm dấu hỏi.', en: 'A 3-hand P(III) card facing a sample 1-hand H(I) card, with the wrong formula P₃H ? shown below.' } },
+    options: opts([
+      ['PH₃', 'PH₃', 'Đúng. Một P có 3 tay nối vừa với 3 nguyên tử H (mỗi H 1 tay): 1 × 3 = 3 × 1 = 3, viết PH₃.', 'Right. One 3-hand P balances 3 H atoms (1 hand each): 1 × 3 = 3 × 1 = 3, giving PH₃.'],
+      ['P₃H', 'P₃H', 'P₃H có 3 P góp 3 × 3 = 9 tay, còn 1 H chỉ có 1 tay nên hai phía lệch hẳn nhau.', 'P₃H gives 3 × 3 = 9 hands from P against only 1 hand from H, so the sides do not balance.'],
+      ['PH', 'PH', 'PH chỉ có 1 H (1 tay) nối với 1 P (3 tay), còn thừa tới 2 tay nối chưa ghép.', 'PH has only 1 H (1 hand) for 1 P (3 hands), leaving 2 hands unmatched.']
+    ]),
+    explain: { vi: 'Một P hoá trị III (3 tay) cần 3 H hoá trị I (1 tay) để hai tích cùng bằng 3, nên công thức đúng là PH₃.', en: 'One P(III) (3 hands) needs 3 H(I) (1 hand each) so both products equal 3, giving the formula PH₃.' } });
   KL.registerLesson(lesson);
 })();
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
