@@ -453,7 +453,7 @@
               alt: { vi: 'Hàng trên là hình nắm tay CaCl₂ gồm một Ca hai tay nối hai Cl một tay; hàng dưới là thẻ Na một tay đối diện Cl một tay và dấu hỏi.', en: 'Top row shows CaCl₂ with one 2-hand Ca joining two 1-hand Cl; bottom row shows 1-hand Na facing 1-hand Cl with a question mark.' } },
             options: [
               { text: { vi: 'NaCl', en: 'NaCl' }, correct: true, feedback: { vi: 'Đúng. Na(I) có 1 tay và Cl(I) có 1 tay; chỉ cần 1 Na nối với 1 Cl là vừa khít (1 × 1 = 1 × 1), viết NaCl.', en: 'Right. Na(I) has 1 hand and Cl(I) has 1 hand; 1 Na matches 1 Cl evenly (1 × 1 = 1 × 1), giving NaCl.' } },
-              { text: { vi: 'NaCl₂', en: 'NaCl₂' }, feedback: { vi: 'Con giữ nguyên chỉ số 2 của Cl từ CaCl₂ nên bị lệch tay: bên Na có 1 × 1 = 1, còn bên Cl có 2 × 1 = 2.', en: 'Keeping Cl\'s subscript 2 from CaCl₂ leaves hands unmatched: Na gives 1 × 1 = 1 while Cl gives 2 × 1 = 2.' } },
+              { text: { vi: 'NaCl₂', en: 'NaCl₂' }, feedback: { vi: 'Con giữ nguyên chỉ số 2 của Cl từ CaCl₂ nên bị lệch tay. Bên Na có 1 × 1 = 1, còn bên Cl có 2 × 1 = 2.', en: 'Keeping Cl\'s subscript 2 from CaCl₂ leaves hands unmatched: Na gives 1 × 1 = 1 while Cl gives 2 × 1 = 2.' } },
               { text: { vi: 'Na₂Cl', en: 'Na₂Cl' }, feedback: { vi: 'Na₂Cl cho bên Na 2 × 1 = 2 tay, còn bên Cl chỉ có 1 × 1 = 1 tay nên dư 1 tay nối.', en: 'Na₂Cl gives 2 × 1 = 2 hands on Na against 1 × 1 = 1 hand on Cl, leaving 1 hand unmatched.' } }
             ],
             explain: { vi: 'Thay Ca (2 tay) bằng Na (1 tay) khi ghép với Cl (1 tay) thì chỉ cần 1 Na cho mỗi 1 Cl, nên công thức là NaCl.', en: 'Replacing Ca (2 hands) with Na (1 hand) when pairing with Cl (1 hand) needs just 1 Na per Cl, giving NaCl.' } },

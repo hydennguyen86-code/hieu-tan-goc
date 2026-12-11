@@ -511,11 +511,11 @@
             explain: { vi: 'Cùng số proton = cùng nguyên tố, dù số neutron khác nhau.', en: 'Same proton number = same element, even with different neutron numbers.' } },
 
           { id: 'c7-el-whatif-add-proton-mg', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nguyên tử magnesium (Mg) có 12 proton. Nếu mô phỏng thêm 1 proton (và 1 electron) vào nguyên tử này, ta thu được nguyên tử của nguyên tố nào?', en: 'A magnesium (Mg) atom has 12 protons. If a simulation adds 1 proton (and 1 electron) to this atom, which element does it become?' },
+            prompt: { vi: 'Nguyên tử magnesium (Mg) có 12 proton. Nếu mô phỏng thêm 1 proton (và 1 electron) vào nguyên tử này, đó là nguyên tử của nguyên tố nào?', en: 'A magnesium (Mg) atom has 12 protons. If a simulation adds 1 proton (and 1 electron) to this atom, which element does it become?' },
             figure: { svg: figAddProtonMg,
               alt: { vi: 'Sơ đồ ô Mg có 12 proton, mũi tên cộng thêm 1 proton và 1 electron dẫn sang ô mới có 13 proton và dấu hỏi.', en: 'Diagram showing an Mg cell with 12 protons, an arrow labelled +1 p, +1 e pointing to a new cell with 13 protons and a question mark.' } },
             options: [
-              { text: { vi: 'Aluminium (Al), có 13 proton', en: 'Aluminium (Al), with 13 protons' }, correct: true, feedback: { vi: 'Đúng. Số proton quyết định nguyên tố: 12 + 1 = 13 proton chính là nguyên tố aluminium (Al).', en: 'Right. The proton count defines the element: 12 + 1 = 13 protons is aluminium (Al).' } },
+              { text: { vi: 'Aluminium (Al), có 13 proton', en: 'Aluminium (Al), with 13 protons' }, correct: true, feedback: { vi: 'Đúng. Số proton quyết định nguyên tố, nên 12 + 1 = 13 proton chính là aluminium (Al).', en: 'Right. The proton count defines the element: 12 + 1 = 13 protons is aluminium (Al).' } },
               { text: { vi: 'Vẫn là magnesium (Mg), chỉ nặng thêm', en: 'Still magnesium (Mg), just heavier' }, feedback: { vi: 'Thêm neutron mới giữ nguyên nguyên tố. Thêm proton thì số hiệu đổi từ 12 sang 13 (Al).', en: 'Adding a neutron keeps the same element. Adding a proton changes the atomic number from 12 to 13 (Al).' } },
               { text: { vi: 'Sodium (Na), có 11 proton', en: 'Sodium (Na), with 11 protons' }, feedback: { vi: 'Con đang bớt đi 1 proton (12 − 1 = 11). Khi thêm 1 proton, số proton phải tăng lên 12 + 1 = 13 (Al).', en: 'That subtracts 1 proton (12 − 1 = 11). Adding 1 proton raises the count to 12 + 1 = 13 (Al).' } }
             ],
@@ -580,7 +580,7 @@
             options: [
               { text: { vi: 'Hai nguyên tử có số proton trong hạt nhân khác nhau', en: 'Their atoms have different numbers of protons in the nucleus' }, correct: true, feedback: { vi: 'Đúng. Nguyên tử N có 7 proton còn nguyên tử O có 8 proton; số proton khác nhau nên chúng là hai nguyên tố khác nhau.', en: 'Right. An N atom has 7 protons while an O atom has 8; different proton counts mean different elements.' } },
               { text: { vi: 'Khối lượng nguyên tử của oxygen lớn hơn nitrogen 2 amu', en: 'Oxygen has an atomic mass 2 amu greater than nitrogen' }, feedback: { vi: 'Hai nguyên tử cùng một nguyên tố vẫn có thể khác khối lượng (khác số neutron). Yếu tố quyết định nguyên tố là số proton.', en: 'Atoms of the same element can still differ in mass (different neutrons). Proton count is what defines an element.' } },
-              { text: { vi: 'Kí hiệu hoá học O và N viết bằng hai chữ cái khác nhau', en: 'Their symbols O and N use two different letters' }, feedback: { vi: 'Kí hiệu chỉ là cách quy ước tên gọi sau khi đã phân biệt nguyên tố dựa vào số proton trong hạt nhân.', en: 'Symbols are naming conventions assigned after elements are distinguished by their proton count.' } }
+              { text: { vi: 'Kí hiệu hoá học O và N viết bằng hai chữ cái khác nhau', en: 'Their symbols O and N use two different letters' }, feedback: { vi: 'Kí hiệu chỉ là tên viết tắt quy ước sau khi đã phân biệt nguyên tố theo số proton trong hạt nhân.', en: 'Symbols are naming conventions assigned after elements are distinguished by their proton count.' } }
             ],
             explain: { vi: 'Nguyên tố hoá học là tập hợp các nguyên tử có cùng số proton. Nguyên tử N (7 proton) và O (8 proton) khác số proton nên là hai nguyên tố khác nhau.', en: 'A chemical element is a set of atoms with the same proton count. N atoms (7 protons) and O atoms (8 protons) differ in protons, so they are different elements.' } }
         ],
