@@ -130,9 +130,33 @@
       T(x + 55, 192, '6 000 đ', '6 000 dong', { size: 22, weight: 800, fill: INK });
   }).join(''), 230);
 
+  /* ---------- Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0; words and pictures our own) ---------- */
+  /* why, after the division text: 1 400 + 600, split 1 400 into 1 000 and 400, pair 400 + 600 = 1 000, then 1 000 + 1 000 = 2 000 */
+  var figSplit = card(
+    num(135, 42, '1 400', 24) + num(205, 42, '+', 24) + num(275, 42, '600', 24, ORANGE) +
+    '<path class="branch" d="M128,50 L88,82 M142,50 L182,82" stroke="' + MUTED + '" stroke-width="3" fill="none"/>' +
+    num(85, 104, '1 000', 22, BLUE) + num(185, 104, '400', 22, ORANGE) +
+    '<path d="M275,50 Q290,100 262,122 M196,110 Q206,118 212,122" stroke="' + ORANGE + '" stroke-width="3" fill="none"/>' +
+    '<rect class="pair" x="132" y="122" width="196" height="38" rx="10" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3"/>' +
+    num(230, 148, '400 + 600 = 1 000', 22, ORANGE) +
+    num(200, 196, '1 000 + 1 000 = 2 000', 22, GREEN), 220);
+  /* apply, after a-share: two shelves, 1 700 storybooks + 300 magazines, total = ? (the total is not drawn) */
+  var figShelves = (function () {
+    function shelf(x, fill, n, color) {
+      var s = '<rect x="' + x + '" y="20" width="155" height="100" rx="8" fill="' + fill + '" stroke="' + MUTED + '" stroke-width="2"/>' +
+        '<line x1="' + x + '" y1="76" x2="' + (x + 155) + '" y2="76" stroke="' + MUTED + '" stroke-width="2"/>';
+      for (var i = 0; i < n; i++) s += '<rect class="book" x="' + (x + 14 + i * 18) + '" y="30" width="12" height="44" rx="2" fill="' + color + '"/>';
+      return s;
+    }
+    return card(shelf(30, '#eff6ff', 7, BLUE) + shelf(215, '#fef3c7', 3, ORANGE) +
+      T(107, 152, 'Truyện: 1 700', 'Stories: 1 700', { size: 22, weight: 800, fill: INK }) +
+      T(292, 152, 'Báo: 300', 'Magazines: 300', { size: 22, weight: 800, fill: INK }) +
+      num(200, 80, '+', 30) + T(200, 214, 'Tổng = ?', 'Total = ?', { size: 22, weight: 800, fill: ORANGE }), 250);
+  })();
+
   KL.registerLesson({
     id: 'm3-mental-math',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q('3 000 + 4 000 bằng bao nhiêu? Đọc số theo hàng nghìn, hàng trăm để tính nhẩm thật nhanh và đúng số chữ số 0.', 'What is 3 000 + 4 000? Read numbers as thousands or hundreds to work them out in your head, with the right zeros.'),
 
@@ -203,7 +227,11 @@
             opt('8 000', 'Đúng! 4 nghìn × 2 = 8 nghìn, viết là 8 000.', 'Yes! 4 thousands × 2 = 8 thousands, written 8 000.', true),
             opt('6 000', 'Đây là phép nhân. Con nhân 4 × 2 = 8 rồi giữ hàng nghìn.', 'This is multiplication. Multiply 4 × 2 = 8 and keep the thousands.')
           ], '4 nghìn × 2 = 8 nghìn, viết là 8 000.', '4 thousands × 2 = 8 thousands, written 8 000.') },
-          { type: 'text', text: q('Chia nhẩm cũng dùng tên hàng. Ví dụ 6 000 : 3 là 6 nghìn chia 3, bằng 2 nghìn.', 'Mental division also uses place names. For example, 6 000 ÷ 3 is 6 thousands divided by 3, giving 2 thousands.') }
+          { type: 'text', text: q('Chia nhẩm cũng dùng tên hàng. Ví dụ 6 000 : 3 là 6 nghìn chia 3, bằng 2 nghìn.', 'Mental division also uses place names. For example, 6 000 ÷ 3 is 6 thousands divided by 3, giving 2 thousands.') },
+          /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0; words and pictures our own) */
+          { type: 'figure', id: 'm3-mm-chain-split', svg: figSplit,
+            alt: q('Sơ đồ tách số tính 1 400 + 600: tách 1 400 thành 1 000 và 400, gộp 400 + 600 = 1 000, rồi cộng 1 000 + 1 000 = 2 000.', 'Number-splitting diagram for 1 400 + 600: split 1 400 into 1 000 and 400, pair 400 + 600 = 1 000, then add 1 000 + 1 000 = 2 000.'),
+            caption: q('Tách 1 400 thành 1 000 và 400 để gộp tròn 1 000.', 'Split 1 400 into 1 000 and 400 to make a round 1 000.') }
         ]
       },
 
@@ -293,7 +321,15 @@
             opt(['9 000 đồng', '9 000 dong'], 'Chia đều cho 3 người thì làm phép chia 12 000 : 3.', 'Sharing equally among 3 people means dividing: 12 000 ÷ 3.'),
             opt(['4 000 đồng', '4 000 dong'], 'Đúng! 12 nghìn đồng : 3 = 4 nghìn đồng.', 'Yes! 12 thousand dong ÷ 3 = 4 thousand dong.', true),
             opt(['36 000 đồng', '36 000 dong'], 'Chia đều thì phần mỗi người phải ít hơn 12 000 đồng.', 'Sharing equally means each person gets less than 12 000 dong.')
-          ], '12 nghìn đồng : 3 = 4 nghìn đồng, viết là 4 000 đồng.', '12 000 dong ÷ 3 = 4 000 dong.')
+          ], '12 nghìn đồng : 3 = 4 nghìn đồng, viết là 4 000 đồng.', '12 000 dong ÷ 3 = 4 000 dong.'),
+
+          /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0; words and pictures our own) */
+          mcq('m3-mm-apply-way', 'real-world', 'Thư viện xếp 1 700 quyển truyện và 300 quyển báo. Cách tính nhẩm tổng nào nhanh và đúng?', 'A library shelves 1 700 storybooks and 300 magazines. Which mental way to find the total is fast and right?', [
+            opt(['Gộp 700 với 300 tròn nghìn, ra 2 000', 'Pair 700 and 300 into 1 000, giving 2 000'], 'Đúng! Tách 1 700 = 1 000 + 700, gộp 700 + 300 = 1 000, nên tổng là 2 000 quyển.', 'Right! Split 1 700 into 1 000 + 700, pair 700 + 300 = 1 000, giving 2 000 books.', true),
+            opt(['Đếm thêm từng quyển một từ 1 700', 'Count on by ones from 1 700'], 'Đếm từng quyển tới 300 lần rất lâu và dễ nhầm. Gộp số tròn trăm nhanh hơn nhiều.', 'Counting 300 times by ones is slow and easy to miss. Pairing hundreds is much faster.'),
+            opt(['Lấy 17 + 3 = 20 rồi viết 200', 'Add 17 + 3 = 20 and write 200'], '20 trăm phải có ba chữ số 0 là 2 000, viết 200 bị thiếu một số 0.', '20 hundreds needs three zeros as 2 000; writing 200 misses a zero.')
+          ], 'Tách 1 700 = 1 000 + 700, gộp 700 + 300 = 1 000, rồi 1 000 + 1 000 = 2 000 quyển.', 'Split 1 700 into 1 000 and 700, pair 700 + 300 = 1 000, then add 1 000 + 1 000 = 2 000 books quickly and accurately.',
+            { svg: figShelves, alt: q('Kệ trái ghi Truyện 1 700 quyển, kệ phải ghi Báo 300 quyển, giữa có dấu cộng và bên dưới ghi Tổng = ?.', 'Left shelf labelled Stories 1 700, right shelf labelled Magazines 300, a plus sign between them, and Total = ? below.') })
         ],
         mission: q('Khi đi chợ cùng bố mẹ, con chọn hai món có giá tròn nghìn và nhẩm tổng tiền trước khi trả.', 'When you go shopping with your parents, pick two things with round-thousand prices and work out the total in your head before paying.')
       },

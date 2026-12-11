@@ -79,7 +79,7 @@ test('every question has one skill of this lesson; skills carry T3-HH-2', () => 
 
 test('validator, manifest', () => {
   deq(KL.validate.lesson(lesson), []);
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2);
   deq(KL.nodes[id].prerequisites, ['m3-measure', 'm3-perimeter-area']);
   assert.match(KL.nodes[id].ref.vi, /cần kiểm/);
 });
@@ -113,4 +113,42 @@ test('exam tháng 5 (Phần 3 Ôn tập cuối năm): t3-sm-diameter, t3-sm-penc
   const tags = KL.skillMap.tags['exam:toan3-t5'];
   deq([tags['t3-sm-diameter'], tags['t3-sm-pencil'], tags['t3-sm-row']], ['sm-circle', 'sm-tools', 'sm-compose']);
   deq(KL.mockExams.validate(exam), []);
+});
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0, chỉ lấy ý): hình m3-sm-chain-rect-sq (bước 3, 1 cm = 25 px)
+ * và câu m3-sm-apply-four-sq (bước 6, 1 cm = 30 px). */
+test('nguồn mở đợt 3: two 4 × 2 rectangles make a 4 cm square; four 2 cm cards make a 4 cm square', () => {
+  const blocks = steps.why.blocks;
+  assert.ok(blocks.length <= 14);
+  const i = blocks.findIndex((b) => b.id === 'm3-sm-chain-rect-sq');
+  assert.ok(i > 0 && blocks[i - 1].question.id === 'c-join', 'right after c-join');
+  assert.ok(words(blocks[i].caption.vi) <= 14);
+  const svg = blocks[i].svg;
+  const pieces = [...svg.matchAll(/class="piece" data-w="(\d+)" data-h="(\d+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)]
+    .map((m) => m.slice(1).map(Number));
+  assert.equal(pieces.length, 4);
+  pieces.forEach(([w, h, , , pw, ph]) => { assert.deepEqual([w, h], [4, 2]); assert.equal(pw, w * 25); assert.equal(ph, h * 25); });
+  const joined = pieces.slice(2);   // the square on the right: same x, stacked
+  assert.equal(joined[0][2], joined[1][2]);
+  assert.equal(joined[0][3] + joined[0][5], joined[1][3]);
+  assert.equal(joined[0][5] + joined[1][5], joined[0][4], '2 + 2 = 4 cm: a square');
+  assert.equal(count(svg, />4 cm</g), 3);
+  assert.equal(count(svg, />2 cm</g), 1);
+
+  const q = question('m3-sm-apply-four-sq');
+  assert.equal(q.kind, 'real-world');
+  assert.equal(cm(right(q).text.vi), 2 + 2);
+  assert.equal(steps.apply.questions.indexOf(q), steps.apply.questions.findIndex((x) => x.id === 'a-cubes') + 1);
+  const sqs = [...q.figure.svg.matchAll(/class="sq" data-cm="2" x="([\d.]+)" y="([\d.]+)" width="60" height="60"/g)].map((m) => [+m[1], +m[2]]);
+  assert.equal(sqs.length, 4);
+  const xs = sqs.map((p) => p[0]), ys = sqs.map((p) => p[1]);
+  assert.equal(Math.max(...xs) + 60 - Math.min(...xs), 4 * 30, 'big square is 4 cm wide');
+  assert.equal(Math.max(...ys) + 60 - Math.min(...ys), 4 * 30, 'and 4 cm high');
+  assert.match(q.figure.svg, />\? cm</);
+  assert.doesNotMatch(q.figure.svg, />4 cm</, 'the picture does not give the answer away');
+  [svg, q.figure.svg].forEach((s) => [...s.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
+  }));
+  assert.ok(steps.apply.questions.filter((x) => x.type !== 'open').length <= 5);
 });
