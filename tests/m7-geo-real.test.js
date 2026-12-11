@@ -69,3 +69,33 @@ test('exam questions: one per exam, tagged to this lesson, answers recomputed', 
   assert.equal((C[0] - A[0]) * (D[1] - A[1]) - (C[1] - A[1]) * (D[0] - A[0]), 0);
   assert.equal(C[0] - B[0], 15 * 4); assert.equal(E[0] - C[0], 15 * 4); assert.equal(D[1] - E[1], 24 * 4); assert.equal(B[1] - A[1], 24 * 4);
 });
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics 6–8, v3, lớp 7 đơn vị 7, CC BY 4.0, chỉ lấy ý): câu m7-gr-apply-angle45 (bước 6).
+ * Hình 5 px/m: B, C trên bờ, AB vuông góc bờ, ∠ACB = 45° nên AB = BC; hình không đánh dấu AB = BC. */
+test('nguồn mở đợt 3: sandbar distance with a 45° sight line, AB = BC = 24 m', () => {
+  assert.ok(L.version >= 2);
+  const q = byId['m7-gr-apply-angle45'];
+  assert.ok(q && q.kind === 'real-world');
+  assert.equal(apply.questions.indexOf(q), apply.questions.findIndex((x) => x.id === 'a-pond') + 1);
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  const angleA = 180 - 90 - 45;
+  assert.equal(angleA, 45, 'isosceles at B');
+  assert.equal(parseInt(right('m7-gr-apply-angle45'), 10), 24);
+  const svg = q.figure.svg;
+  const seg = (cls) => svg.match(new RegExp('class="' + cls + '" x1="([\\d.]+)" y1="([\\d.]+)" x2="([\\d.]+)" y2="([\\d.]+)"')).slice(1).map(Number);
+  const [ax, ay, bx, by] = seg('ab'), [b2x, b2y, cx, cy] = seg('bc');
+  assert.equal(ax, bx, 'AB is perpendicular to the horizontal bank');
+  assert.deepEqual([b2x, b2y], [bx, by]);
+  assert.equal(b2y, cy);
+  assert.equal((cx - b2x) / 5, 24, 'BC drawn 24 m at 5 px/m');
+  assert.equal(Math.round(Math.atan2(by - ay, cx - ax) * 180 / Math.PI), 45, '∠ACB drawn 45°');
+  assert.match(svg, />24 m</);
+  assert.match(svg, />45°</);
+  assert.match(svg, />AB = \?</);
+  assert.doesNotMatch(svg, /stroke="#dc2626"/, 'no equal-length ticks give the answer away');
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  });
+  assert.ok(apply.questions.filter((x) => x.type !== 'open').length <= 5);
+});

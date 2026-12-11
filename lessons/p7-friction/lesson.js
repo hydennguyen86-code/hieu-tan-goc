@@ -245,9 +245,50 @@
     return s + '</svg>';
   })();
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 8.1 "Contact Forces", CC BY-NC 4.0; words and pictures our own) */
+  /* Same pencil case on smooth glass, then on rough cloth. Pull arrows to scale: 30 px per newton (1.5 N = 45 px, 4 N = 120 px). */
+  var FRC_PX_N = 30, GLASS = '#e0f2fe', CLOTH = '#fed7aa';
+  function penCase(x, y) { return '<rect x="' + x + '" y="' + y + '" width="70" height="28" rx="12" fill="' + BLUE + '" stroke="#1e3a8a" stroke-width="3"/><line x1="' + (x + 10) + '" y1="' + (y + 9) + '" x2="' + (x + 60) + '" y2="' + (y + 9) + '" stroke="#bfdbfe" stroke-width="3"/>'; }
+  function glassTop(x, y, w) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="12" fill="' + GLASS + '" stroke="#38bdf8" stroke-width="2"/><line x1="' + (x + 12) + '" y1="' + (y + 4) + '" x2="' + (x + 40) + '" y2="' + (y + 4) + '" stroke="#fff" stroke-width="2"/>'; }
+  function clothTop(x, y, w) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="12" fill="' + CLOTH + '" stroke="#ea580c" stroke-width="2"/>' + jag(x, x + w, y, 3, 8, 0).replace(/^/, '<path d="').replace(/$/, '" fill="none" stroke="#c2410c" stroke-width="2"/>'); }
+  function casePull(y, top, newtons, vi, en) {   // y = top of the surface
+    var x0 = 200, out = (top === 'glass' ? glassTop(110, y, 274) : clothTop(110, y, 274)) + penCase(130, y - 28) +
+      T(16, y - 22, vi, en, { size: 18, weight: 800, fill: INK, anchor: 'start' });
+    if (newtons === null) return out + '<line x1="' + x0 + '" y1="' + (y - 14) + '" x2="' + (x0 + 18) + '" y2="' + (y - 14) + '" stroke="' + INK + '" stroke-width="3"/>' + T(x0 + 50, y - 8, '? N', '? N', { size: 20, weight: 800, fill: BLUE });
+    return out + '<g class="frc-pull" data-n="' + newtons + '">' + force(x0, y - 14, x0 + newtons * FRC_PX_N, y - 14, BLUE, 5) + '</g>' +
+      T(x0 + newtons * FRC_PX_N + 10, y - 8, String(newtons).replace('.', ',') + ' N', String(newtons).replace('.', ',') + ' N', { size: 20, weight: 800, fill: BLUE, anchor: 'start' });
+  }
+  var picPredictSurface = pic(casePull(92, 'glass', 1.5, 'Mặt kính', 'Glass') + '<line x1="14" y1="114" x2="386" y2="114" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
+    casePull(196, 'cloth', null, 'Khăn vải', 'Cloth'), 220);
+  var picSurfaceResult = pic(casePull(92, 'glass', 1.5, 'Mặt kính', 'Glass') + '<line x1="14" y1="114" x2="386" y2="114" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
+    casePull(196, 'cloth', 4, 'Khăn vải', 'Cloth'), 220);
+  /* practice: the same single crate, wooden floor 6 N, then shiny tiles: only "?" (no arrow length to give the answer away) */
+  function tileFloor(x, y, w) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="12" fill="' + GLASS + '" stroke="#64748b" stroke-width="2"/>';
+    for (var gx = x + 40; gx < x + w; gx += 40) s += '<line x1="' + gx + '" y1="' + y + '" x2="' + gx + '" y2="' + (y + 12) + '" stroke="#64748b" stroke-width="1.5"/>';
+    return s + '<line x1="' + (x + 8) + '" y1="' + (y + 4) + '" x2="' + (x + 30) + '" y2="' + (y + 4) + '" stroke="#fff" stroke-width="2"/>';
+  }
+  var picSmoothTile = pic('<line x1="200" y1="14" x2="200" y2="206" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
+    '<rect x="18" y="130" width="168" height="12" fill="#fde68a" stroke="#a16207" stroke-width="2"/>' + block(40, 80, 70, 50) +
+    force(110, 105, 170, 105, BLUE, 5) + T(140, 88, '6 N', '6 N', { size: 20, weight: 800, fill: BLUE }) + T(102, 176, 'Sàn gỗ', 'Wood floor', LBL) +
+    tileFloor(214, 130, 168) + block(236, 80, 70, 50) +
+    '<line x1="306" y1="105" x2="326" y2="105" stroke="' + INK + '" stroke-width="3"/>' + T(352, 112, '? N', '? N', { size: 20, weight: 800, fill: BLUE }) + T(298, 176, 'Gạch bóng', 'Shiny tiles', LBL), 220);
+  /* apply: a mixing bowl spins on smooth stone; on a rubber mat it stays put */
+  function bowl(cx, y) { return '<path d="M' + (cx - 50) + ',' + y + ' Q' + (cx - 46) + ',' + (y + 50) + ' ' + cx + ',' + (y + 52) + ' Q' + (cx + 46) + ',' + (y + 50) + ' ' + (cx + 50) + ',' + y + ' Z" fill="#fef3c7" stroke="#a16207" stroke-width="3"/>' +
+    '<line x1="' + (cx + 8) + '" y1="' + (y + 14) + '" x2="' + (cx + 40) + '" y2="' + (y - 40) + '" stroke="#78716c" stroke-width="6" stroke-linecap="round"/>'; }
+  var picRubberMat = pic('<line x1="200" y1="14" x2="200" y2="156" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
+    '<rect x="18" y="140" width="168" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>' + bowl(102, 88) +
+    '<path d="M44,70 Q96,40 148,62" fill="none" stroke="' + RED + '" stroke-width="4" stroke-dasharray="7 5"/>' + force(140, 57, 162, 70, RED, 4) +
+    T(102, 182, 'Bàn đá: trượt', 'Stone: slips', { size: 18, weight: 800, fill: RED }) +
+    '<rect x="214" y="140" width="168" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>' +
+    '<rect x="236" y="130" width="124" height="10" rx="3" fill="' + ORANGE + '" stroke="' + BROWN + '" stroke-width="2"/>' +
+    [244, 256, 268, 280, 292, 304, 316, 328, 340].map(function (x) { return '<line x1="' + x + '" y1="132" x2="' + (x + 6) + '" y2="138" stroke="' + BROWN + '" stroke-width="1.5"/>'; }).join('') +
+    bowl(298, 78) + '<path d="M352,48 l10,12 l20,-26" fill="none" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    T(298, 182, 'Thảm cao su: giữ yên', 'Rubber mat: stays put', { size: 18, weight: 800, fill: GREEN }), 220);
+
   KL.registerLesson({
     id: 'p7-friction',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: { vi: 'Vì sao tủ nặng đẩy mãi không đi, và vì sao không có ma sát thì con không thể bước nổi một bước.', en: 'Why a heavy cupboard refuses to move, and why you could not take one step without friction.' },
 
@@ -337,6 +378,18 @@
               alt: { vi: 'Cùng một hộp. Trượt trên sàn: mũi tên ma sát dài. Lăn trên bánh xe: mũi tên ma sát rất ngắn. Nói đơn giản, lực cản khi lăn chủ yếu do bánh xe và mặt đường hơi lún ở chỗ tiếp xúc. Vì thế con người phát minh ra bánh xe.', en: 'The same box. Sliding on the floor: a long friction arrow. Rolling on wheels: a very short one. Put simply, rolling resistance comes mainly from the wheel and road squashing slightly where they touch. That is why people invented the wheel.' },
               text: { vi: '**Ma sát lăn**: vật lăn trên bánh xe, hai mặt không bị kéo trượt. Lực cản nhỏ hơn ma sát trượt rất nhiều.', en: '**Rolling friction**: the object rolls on wheels, so the surfaces are not dragged across each other. It is far smaller than sliding friction.' } }
           ] },
+          { type: 'check', question: { id: 'p7-frc-chk-predict-surface', type: 'mcq', kind: 'predict',
+            figure: { svg: picPredictSurface, alt: { vi: 'Hộp bút kéo trên mặt kính nhẵn cần 1,5 N, so với cùng hộp bút đặt trên khăn vải nhám có lực kế ghi dấu hỏi.', en: 'A pencil case pulled on smooth glass takes 1.5 N, compared with the same case on rough cloth with a spring scale marked ? N.' } },
+            prompt: { vi: 'Kéo đều hộp bút trên mặt bàn kính nhẵn cần 1,5 N (minh hoạ). Trước khi kéo cùng hộp bút đó trên khăn vải nhám, con dự đoán lực kế chỉ thế nào?', en: 'Pulling a pencil case steadily on a smooth glass desk takes 1.5 N (illustrative). Before pulling the same case on a rough cloth, what do you predict the scale will read?' },
+            options: [
+              { text: { vi: 'Lớn hơn 1,5 N, vì mặt vải nhám cản trượt mạnh hơn', en: 'More than 1.5 N, because rough cloth resists sliding more' }, correct: true, feedback: { vi: 'Đúng. Giữ nguyên hộp bút nhưng đổi sang mặt vải nhám hơn thì chỗ lồi lõm cài sâu hơn, ma sát trượt lớn hơn nên cần lực kéo lớn hơn 1,5 N.', en: 'Right. Keeping the same case on rougher cloth increases interlocking and sliding friction, so a steady pull greater than 1.5 N is needed.' } },
+              { text: { vi: 'Vẫn đúng 1,5 N, vì hộp bút không hề nặng thêm', en: 'Still 1.5 N, because the pencil case is no heavier' }, feedback: { vi: 'Trọng lượng giữ nguyên nhưng bề mặt đã nhám hơn. Lực ma sát phụ thuộc cả độ ép lẫn độ nhám hai mặt tiếp xúc.', en: 'Weight stays the same, but the surface is rougher. Friction depends on both the pressing force and surface roughness.' } },
+              { text: { vi: 'Nhỏ hơn 1,5 N, vì khăn vải mềm giúp hộp trượt nhẹ hơn', en: 'Less than 1.5 N, because soft cloth helps the case glide easier' }, feedback: { vi: 'Khăn vải mềm nhưng bề mặt sợi gồ ghề, cài vào đáy hộp nhiều hơn mặt kính nhẵn nên lực ma sát lớn hơn chứ không nhỏ hơn.', en: 'Cloth is soft, yet its rough fibres catch the case more than smooth glass, increasing friction rather than reducing it.' } }
+            ],
+            explain: { vi: 'Dự đoán trước rồi kiểm chứng. Cùng một vật, mặt tiếp xúc càng nhám thì lực ma sát trượt càng lớn nên lực kéo đều tăng lên.', en: 'Predict first, then test: for the same object, a rougher surface produces greater sliding friction, so the steady pull increases.' } } },
+          { type: 'figure', svg: picSurfaceResult,
+            alt: { vi: 'Hai khung kiểm chứng kéo đều cùng một hộp bút bằng lực kế: trên mặt kính nhẵn lực kế chỉ 1,5 N, trên khăn vải nhám lực kế chỉ 4 N.', en: 'Two result panels pulling the same pencil case steadily with a spring scale: 1.5 N on smooth glass and 4 N on rough cloth.' },
+            caption: { vi: 'Kết quả: cùng hộp bút, từ mặt kính sang khăn vải, lực kéo đều tăng từ 1,5 N lên 4 N (minh hoạ).', en: 'Result: for the same pencil case, moving from smooth glass to rough cloth raises the steady pull from 1.5 N to 4 N (illustrative).' } },
           { type: 'check', question: { id: 'c-static', type: 'mcq',
             prompt: { vi: 'Con đẩy ngang thùng hàng với lực 50 N, thùng không nhúc nhích. Ma sát nghỉ của sàn lên thùng lúc này bằng bao nhiêu?', en: 'You push a crate sideways with 50 N and it does not budge. How big is the static friction from the floor on it right now?' },
             options: [
@@ -418,6 +471,16 @@
               { text: { vi: 'Khoảng 3 N, vì thùng nặng hơn thì dễ trượt hơn', en: 'About 3 N, because heavier things slide more easily' }, feedback: { vi: 'Ngược lại: nặng hơn thì ép mạnh hơn, khó trượt hơn. Kéo một chiếc ghế trống dễ hơn nhiều so với khi có người ngồi trên.', en: 'The opposite: heavier means pressed harder and harder to slide. An empty chair is far easier to drag than one with someone sitting on it.' } }
             ],
             explain: { vi: 'Với cùng hai bề mặt, lực ma sát tăng theo lực ép: ép mạnh gấp đôi thì ma sát cũng khoảng gấp đôi.', en: 'For the same pair of surfaces friction grows with the pressing force: twice the pressing, about twice the friction.' } },
+
+          { id: 'p7-frc-whatif-smooth-tile', type: 'mcq', kind: 'what-if',
+            figure: { svg: picSmoothTile, alt: { vi: 'Một thùng gỗ kéo trên sàn gỗ ghi 6 N, bên cạnh là cùng thùng gỗ đó trên nền gạch men bóng nhẵn ghi dấu hỏi.', en: 'One wooden crate pulled on a wooden floor marked 6 N, beside the same crate on smooth polished tiles marked ? N.' } },
+            prompt: { vi: 'Kéo lực 6 N thì thùng gỗ bắt đầu trượt trên sàn gỗ. Giữ nguyên thùng đó nhưng đặt lên nền gạch men bóng nhẵn hơn, lực kéo tối thiểu sẽ thế nào?', en: 'Pulling one crate to start sliding on a wooden floor takes 6 N. Keeping that crate on smoother polished tiles, what minimum pull is needed?' },
+            options: [
+              { text: { vi: 'Nhỏ hơn 6 N, vì mặt gạch bóng nhẵn làm ma sát nghỉ nhỏ hơn', en: 'Less than 6 N, because smoother tiles lower static friction' }, correct: true, feedback: { vi: 'Đúng. Nền gạch men bóng ít chỗ lồi lõm hơn sàn gỗ nên bám vào đáy thùng ít hơn. Ma sát nghỉ giảm nên chỉ cần lực kéo nhỏ hơn 6 N.', en: 'Right. Smooth tiles have fewer tiny bumps than wood, so static friction is lower and less than 6 N starts the crate sliding.' } },
+              { text: { vi: 'Vẫn đúng 6 N, vì khối lượng thùng không hề thay đổi', en: 'Still 6 N, because the crate\'s weight did not change' }, feedback: { vi: 'Độ nặng giữ nguyên, nhưng lực ma sát còn phụ thuộc độ nhám hai mặt tiếp xúc. Đổi sang nền gạch bóng nhẵn làm ma sát giảm xuống.', en: 'Weight stayed the same, yet friction also depends on surface roughness. Switching to smoother tiles reduces friction.' } },
+              { text: { vi: 'Lớn hơn 6 N, vì gạch men cứng hơn sàn gỗ', en: 'More than 6 N, because ceramic tiles are harder than wood' }, feedback: { vi: 'Ma sát phụ thuộc độ nhám mặt tiếp xúc chứ không phải độ cứng; nền gạch men bóng nhẵn hơn sàn gỗ nên cần lực kéo nhỏ hơn 6 N.', en: 'Friction depends on surface roughness, not hardness; polished tiles are smoother than wood, so less than 6 N is needed.' } }
+            ],
+            explain: { vi: 'Giữ nguyên trọng lượng vật nhưng đổi sang bề mặt nhẵn bóng hơn thì lực ma sát nghỉ cực đại giảm, nên lực kéo tối thiểu nhỏ hơn 6 N.', en: 'Keeping weight constant while switching to a smoother surface lowers maximum static friction, so less than 6 N is needed.' } },
 
           { id: 'p-area', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Một viên gạch đang nằm (mặt rộng tiếp xúc với sàn). Con dựng nó đứng lên mặt hẹp nhất rồi kéo. So với lúc nằm, lực cần để viên gạch bắt đầu trượt sẽ thế nào?', en: 'A brick lies flat (its widest face on the floor). You stand it on its narrowest face and pull. Compared with lying flat, the pull needed to start it sliding is...' },
@@ -508,7 +571,17 @@
               { text: { vi: 'Tra dầu vào bản lề cửa', en: 'Oiling a door hinge' }, feedback: { vi: 'Dầu là chất bôi trơn, làm giảm ma sát để cửa quay nhẹ và hết kêu.', en: 'Oil is a lubricant: it reduces friction so the door swings easily and stops squeaking.' } },
               { text: { vi: 'Lắp bánh xe dưới đáy vali', en: 'Fitting wheels under a suitcase' }, feedback: { vi: 'Bánh xe đổi ma sát trượt thành ma sát lăn, nhỏ hơn rất nhiều, tức là giảm ma sát.', en: 'Wheels swap sliding friction for rolling friction, which is far smaller, so this reduces friction.' } }
             ],
-            explain: { vi: 'Muốn tăng ma sát thì làm nhám, làm khô, ép mạnh hơn. Muốn giảm thì làm nhẵn, bôi trơn, đổi trượt thành lăn.', en: 'More friction: rougher, drier, pressed harder. Less friction: smoother, lubricated, rolling instead of sliding.' } }
+            explain: { vi: 'Muốn tăng ma sát thì làm nhám, làm khô, ép mạnh hơn. Muốn giảm thì làm nhẵn, bôi trơn, đổi trượt thành lăn.', en: 'More friction: rougher, drier, pressed harder. Less friction: smoother, lubricated, rolling instead of sliding.' } },
+
+          { id: 'p7-frc-apply-rubber-mat', type: 'mcq', kind: 'real-world',
+            figure: { svg: picRubberMat, alt: { vi: 'Bát trộn bột trên bàn đá nhẵn bị xoay trượt theo thìa, so với bát lót tấm thảm cao su bên dưới đứng yên chắc chắn.', en: 'A mixing bowl slipping on a smooth stone counter as it is stirred, compared with the bowl held steady on a rubber mat.' } },
+            prompt: { vi: 'Đặt bát trộn bột trên mặt bàn đá nhẵn, lúc khuấy bát cứ xoay theo thìa. Mẹ lót tấm thảm cao su dưới đáy bát thì bát đứng yên. Tấm thảm giúp ích thế nào?', en: 'On a smooth stone counter, a mixing bowl spins with the spoon as you stir. Placing a rubber mat under the bowl holds it still. How does the mat help?' },
+            options: [
+              { text: { vi: 'Tăng ma sát nghỉ giữa đáy bát và mặt bàn để bát không trượt', en: 'Increases static friction between the bowl and counter so it does not slip' }, correct: true, feedback: { vi: 'Đúng. Cao su có bề mặt bám tốt hơn đá nhẵn, làm tăng ma sát nghỉ giữ chặt đáy bát với mặt bàn khi con khuấy bột.', en: 'Right. Rubber grips far better than smooth stone, increasing static friction to hold the bowl steady while you stir.' } },
+              { text: { vi: 'Làm chiếc bát nặng hơn hẳn nên thìa không xoay nổi bát', en: 'Makes the bowl much heavier so the spoon cannot turn it' }, feedback: { vi: 'Tấm thảm đặt bên dưới không làm tăng khối lượng bát. Nó giữ bát đứng yên nhờ tăng độ bám (ma sát nghỉ) ở mặt tiếp xúc.', en: 'A mat underneath does not make the bowl heavier. It keeps the bowl still by increasing grip (static friction) at the contact surface.' } },
+              { text: { vi: 'Giảm ma sát giữa thìa và bột nên khuấy nhẹ tay hơn', en: 'Reduces friction between the spoon and batter so stirring takes less force' }, feedback: { vi: 'Tấm thảm nằm ngoài đáy bát, không chạm vào bột hay thìa. Nó tăng ma sát có lợi giữa bát và mặt bàn đá.', en: 'The mat sits under the bowl and never touches the batter or spoon. It increases useful friction between the bowl and stone counter.' } }
+            ],
+            explain: { vi: 'Mặt bàn đá nhẵn cho ma sát nhỏ nên bát dễ trượt; lót thảm cao su làm tăng ma sát nghỉ có lợi giữ bát đứng yên.', en: 'A smooth stone counter gives little friction so the bowl slips; a rubber mat raises useful static friction to hold it still.' } }
         ],
         mission: { vi: 'Con buộc một sợi dây thun vào quyển sách dày rồi kéo ngang trên mặt bàn. Lúc sách bắt đầu trượt, dây thun giãn dài bao nhiêu? Con thử lại hai lần nữa: (1) chồng thêm một quyển sách lên trên, (2) lót vài cây bút chì tròn bên dưới. Dây thun giãn càng dài thì lực kéo càng lớn.', en: 'Tie a rubber band to a thick book and pull it sideways across a table. How far does the band stretch when the book starts to slide? Try again with (1) a second book stacked on top; (2) a few round pencils underneath. A longer stretch means a bigger pull.' }
       },

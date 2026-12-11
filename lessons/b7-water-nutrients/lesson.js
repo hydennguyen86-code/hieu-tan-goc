@@ -254,9 +254,43 @@
     return pic(s, 274);
   })();
 
+  /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+  /* practice: same 40 kg, a person and a jellyfish. Each gauge is 100 px tall and filled to its water share (70 px, 95 px). No kg of water shown. */
+  function waterGauge(x, p) {
+    return rect(x, 40, 26, 100, '#e2e8f0', MUTED, 6, 2) +
+      '<rect class="water-gauge" data-p="' + p + '" x="' + x + '" y="' + (140 - p) + '" width="26" height="' + p + '" rx="6" fill="' + AQUA + '"/>';
+  }
+  var figJellyfish = pic(
+    line(200, 24, 200, 312, LINE, 2, '6 6') +
+    waterGauge(26, 70) + circ(118, 56, 16, '#fde68a', '#b45309', 2.5) +
+    path('M118,74 L118,118 M118,84 L96,104 M118,84 L140,104 M118,118 L104,148 M118,118 L132,148', null, TEAL, 7) +
+    waterGauge(214, 95) + path('M262,100 Q300,26 338,100 Q300,92 262,100 Z', '#bfdbfe', BLUE, 2.5) +
+    [272, 288, 304, 320, 334].map(function (x) { return path('M' + x + ',100 q-6,12 0,24 q6,12 0,24', null, '#60a5fa', 3); }).join('') +
+    T(102, 186, 'Người: 40 kg', 'Human: 40 kg', { weight: 800 }) + T(102, 240, '70 % nước', '70 % water', { weight: 800, fill: TEAL }) +
+    T(298, 186, 'Sứa: 40 kg', 'Jellyfish: 40 kg', { weight: 800 }) + T(298, 240, '95 % nước', '95 % water', { weight: 800, fill: BLUE }) +
+    T(298, 296, '? kg nước', '? kg of water', { weight: 800, fill: RED }), 332);
+
+  /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+  /* apply: season 1 soybeans (plain roots, no nodules drawn: that is the answer), arrow, season 2 rice with "?" */
+  function soyPlant(x) {
+    return line(x, 140, x, 84, LEAF_D, 4) + ell(x - 13, 84, 12, 7, LEAF, LEAF_D, -30) + ell(x + 13, 84, 12, 7, LEAF, LEAF_D, 30) + ell(x, 72, 8, 12, LEAF, LEAF_D, 0) +
+      ell(x - 11, 110, 10, 6, LEAF, LEAF_D, -30) + ell(x + 11, 106, 10, 6, LEAF, LEAF_D, 30) +
+      line(x, 140, x, 164, SOIL_D, 2.5) + line(x, 148, x - 12, 162, SOIL_D, 2) + line(x, 150, x + 12, 164, SOIL_D, 2);
+  }
+  function riceTuft(x) {
+    return [-12, -6, 0, 6, 12].map(function (d) { return path('M' + x + ',132 Q' + (x + d * 0.5) + ',100 ' + (x + d * 1.6) + ',' + (68 + Math.abs(d)), null, LEAF_D, 3); }).join('');
+  }
+  var figNodules = pic(
+    rect(14, 140, 172, 34, SOIL, null, 6) + soyPlant(52) + soyPlant(100) + soyPlant(148) +
+    arr(190, 110, 212, 110, MUTED, 4) +
+    rect(216, 128, 170, 46, SOIL, null, 6) + rect(216, 126, 170, 10, AQUA, null, 4) + [240, 274, 308, 342].map(riceTuft).join('') +
+    T(374, 56, '?', '?', { size: 30, weight: 800, fill: RED }) +
+    T(100, 214, 'Vụ 1: đậu tương', 'Season 1: soybeans', { weight: 800, fill: LEAF_D }) +
+    T(300, 214, 'Vụ 2: trồng lúa', 'Season 2: rice', { weight: 800, fill: LEAF_D }), 252);
+
   KL.registerLesson({
     id: 'b7-water-nutrients',
-    version: 5,
+    version: 6,
     owner: 'Qoder-dot9',
     minutes: 40,
     summary: q('Cành rau trong cốc nước sạch vẫn vàng dù đủ nắng. Nước làm được gì cho cơ thể, và chất dinh dưỡng góp phần nào?',
@@ -508,6 +542,20 @@
             ],
             explain: q('40 × 0,7 = 28 kg nước. Vì vậy cơ thể mất vài lít nước là đã ảnh hưởng rõ rệt.', '40 × 0.7 = 28 kg of water, so losing a few litres is already serious.') },
 
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+          { id: 'b7-wn-whatif-jellyfish', type: 'mcq', kind: 'what-if',
+            figure: { svg: figJellyfish, alt: q('So sánh cùng khối lượng 40 kg giữa người có 70 phần trăm nước và sứa biển có 95 phần trăm nước kèm dấu hỏi số ki-lô-gam nước.', 'Comparison at 40 kg mass between a human at 70% water and a jellyfish at 95% water with a question mark for kilograms of water.') },
+            prompt: q('Ở câu tính nước, bạn 40 kg có khoảng 70 % là nước. Nếu thay bằng một con sứa biển 40 kg (khoảng 95 % nước), sứa có bao nhiêu ki-lô-gam nước?', 'In the water problem, a 40 kg student is about 70% water. If replaced by a 40 kg jellyfish (about 95% water), how many kilograms of water does it contain?'),
+            options: [
+              { text: q('38 kg', '38 kg'), correct: true,
+                feedback: q('Đúng. 95 % của 40 kg là 40 × 0,95 = 38 kg nước; cơ thể sứa biển gần như toàn là nước, chỉ còn khoảng 2 kg là chất khác.', 'Right. 95% of 40 kg is 40 × 0.95 = 38 kg of water; a jellyfish is mostly water, with only about 2 kg of other matter.') },
+              { text: q('28 kg', '28 kg'),
+                feedback: q('28 kg là 70 % của 40 kg (tỉ lệ nước ở người). Con sứa biển có tỉ lệ nước tới 95 % nên cần tính 40 × 0,95 = 38 kg.', '28 kg is 70% of 40 kg (the human figure). A jellyfish is about 95% water, so calculate 40 × 0.95 = 38 kg.') },
+              { text: q('2 kg', '2 kg'),
+                feedback: q('2 kg là phần không phải nước (5 % của 40 kg). Đề hỏi lượng nước (95 %), tức là 40 − 2 = 38 kg.', '2 kg is the non-water part (5% of 40 kg). The question asks for water (95%), which is 40 − 2 = 38 kg.') }
+            ],
+            explain: q('Cùng khối lượng 40 kg nhưng tỉ lệ nước ở sứa biển là khoảng 95 %, nên lượng nước là 40 × 0,95 = 38 kg, lớn hơn nhiều so với ở người (28 kg).', 'At the same 40 kg mass, a jellyfish\'s 95% water share equals 40 × 0.95 = 38 kg, much more than a human\'s 28 kg.') },
+
           { id: 'p-hydro', type: 'mcq', kind: 'predict',
             figure: { svg: figPots,
               alt: q('Hai hộp nước trong suốt có cây cắm xuống. Hộp bên trái cây cao, lá xanh. Hộp bên phải thiếu kali, cây nhỏ hơn hẳn (như hình thuỷ canh trong SGK).',
@@ -576,7 +624,21 @@
               { text: q('Kẹo và một cốc nước ngọt', 'Sweets and a fizzy drink'),
                 feedback: q('Kẹo và nước ngọt chỉ thêm đường, thừa năng lượng mà vẫn thiếu chất.', 'Sweets and soda add only sugar: extra energy, still short of nutrients.') }
             ],
-            explain: q('Bữa ăn đủ nhóm cần thêm món thuộc nhóm đang thiếu, không phải thêm cùng loại cho no.', 'A balanced meal adds the missing groups, not more of the same to feel full.') }
+            explain: q('Bữa ăn đủ nhóm cần thêm món thuộc nhóm đang thiếu, không phải thêm cùng loại cho no.', 'A balanced meal adds the missing groups, not more of the same to feel full.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+          { id: 'b7-wn-apply-nodules', type: 'mcq', kind: 'real-world',
+            figure: { svg: figNodules, alt: q('Vụ 1 trồng ruộng đậu tương bên trái, nối mũi tên sang vụ 2 trồng ruộng lúa xanh tốt kèm dấu hỏi bên phải.', 'Season 1 soybean field on the left, arrow leading to season 2 thriving rice field with a question mark on the right.') },
+            prompt: q('Ruộng trồng đậu tương một vụ, vụ sau trồng lúa thì lúa tốt hơn dù bón ít phân đạm. Vì sao?', 'After a field grows soybeans for one season, the next rice crop grows better even with less nitrogen fertiliser. Why?'),
+            options: [
+              { text: q('Nốt sần ở rễ đậu có vi khuẩn làm đất thêm đạm', 'Root nodules on soybeans house bacteria that add nitrogen to the soil'), correct: true,
+                feedback: q('Đúng. Nốt sần trên rễ cây họ đậu chứa vi khuẩn làm đất thêm đạm, nên vụ lúa kế tiếp có thêm chất khoáng đạm để phát triển tốt.', 'Right. Nodules on legume roots contain bacteria that add nitrogen to the soil, giving the next rice crop more mineral nitrogen to grow well.') },
+              { text: q('Rễ đậu hút hết chất độc trong đất trước khi trồng lúa', 'Soybean roots suck all poisons out of the soil before rice is planted'),
+                feedback: q('Nguyên nhân chính không phải hút chất độc, mà là nốt sần ở rễ đậu giúp bổ sung thêm chất khoáng đạm vào đất cho vụ sau.', 'The main reason is not removing poisons, but root nodules on soybeans adding nitrogen minerals to the soil for the next crop.') },
+              { text: q('Lá đậu rụng xuống tự biến thành phân lân cho lúa', 'Fallen soybean leaves turn directly into phosphorus fertiliser for rice'),
+                feedback: q('Đề đang nói tới việc bón ít phân đạm hơn; nguồn đạm tăng thêm trong đất chủ yếu nhờ vi khuẩn trong nốt sần ở rễ cây đậu tương.', 'The question highlights needing less nitrogen fertiliser; the extra soil nitrogen comes mainly from bacteria in soybean root nodules.') }
+            ],
+            explain: q('Vi khuẩn trong nốt sần rễ cây họ đậu làm tăng lượng đạm cho đất, giúp vụ lúa tiếp theo phát triển tốt dù giảm lượng phân đạm bón thêm.', 'Bacteria in legume root nodules enrich soil nitrogen, helping the next rice crop thrive with less added nitrogen fertiliser.') }
         ],
         mission: q('Trong ba ngày, con đếm số cốc nước mình uống và ghi theo buổi: sáng, trưa, chiều, tối. Ngày nào buổi nào cũng có uống thì đánh dấu một sao. Cùng bố mẹ xem lại bữa ăn xem hôm nào thiếu nhóm chất nào. Chỉ uống nước đun sôi để nguội, không uống nước ở bình lạ hoặc ngoài ao hồ.',
           'For three days count the glasses of water you drink, by morning, noon, afternoon and night, and mark a star on every day with water at every part of the day. With a parent, check which nutrient group was missing from each meal. Drink only boiled, cooled water, never water from an unknown container or from a pond.')

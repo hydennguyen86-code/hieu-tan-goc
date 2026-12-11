@@ -57,9 +57,32 @@
     lab(200, 236, 'Bảo vệ hệ vận động', 'Protect bones & muscles', GREEN, 19) +
     lab(200, 272, 'ngồi đúng · đủ calcium · thể dục đều', 'good posture · calcium · regular exercise', INK, 18), 316);
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6 "Cells and Systems", CC BY-NC 4.0; words and pictures our own) */
+  /* an arm held at a right angle in a clean white cast over the elbow; fingers stay free. Upper arm vertical, forearm horizontal. */
+  var CAST_ELBOW = { x: 130, y: 140 }, CAST_SHOULDER = { x: 130, y: 30 }, CAST_WRIST = { x: 286, y: 140 };
+  var picCast = (function () {
+    var e = CAST_ELBOW, sh = CAST_SHOULDER, w = CAST_WRIST, SKIN = '#fcd5b4', SKIN_EDGE = '#d6a77a';
+    var lock = '<g class="lock"><path d="M172,98 v-8 a8,8 0 0 1 16,0 v8" stroke="' + BLUE + '" stroke-width="3.5" fill="none"/>' +
+      '<rect x="167" y="97" width="26" height="20" rx="4" fill="' + BLUE + '"/></g>';
+    return pic(
+      '<path class="arm" d="M' + sh.x + ',' + sh.y + ' L' + e.x + ',' + e.y + ' L' + w.x + ',' + w.y + '" stroke="' + SKIN_EDGE + '" stroke-width="28" fill="none" stroke-linejoin="round"/>' +
+      '<path d="M' + sh.x + ',' + sh.y + ' L' + e.x + ',' + e.y + ' L' + w.x + ',' + w.y + '" stroke="' + SKIN + '" stroke-width="23" fill="none" stroke-linejoin="round"/>' +
+      '<path class="cast" d="M' + e.x + ',' + (e.y - 64) + ' L' + e.x + ',' + e.y + ' L' + (e.x + 84) + ',' + e.y + '" stroke="#cbd5e1" stroke-width="40" fill="none" stroke-linejoin="round"/>' +
+      '<path d="M' + e.x + ',' + (e.y - 64) + ' L' + e.x + ',' + e.y + ' L' + (e.x + 84) + ',' + e.y + '" stroke="#fff" stroke-width="35" fill="none" stroke-linejoin="round"/>' +
+      '<g class="hand"><ellipse cx="' + (w.x + 12) + '" cy="' + w.y + '" rx="16" ry="13" fill="' + SKIN + '" stroke="' + SKIN_EDGE + '" stroke-width="2"/>' +
+      [-8, -2, 4, 10].map(function (dy) { return '<path d="M' + (w.x + 24) + ',' + (w.y + dy) + ' l14,0" stroke="' + SKIN_EDGE + '" stroke-width="5" stroke-linecap="round"/>'; }).join('') + '</g>' +
+      lock +
+      lab(62, 116, 'Bó bột', 'Cast', MUTED, 18) + lab(204, 92, 'Khớp cố định', 'Joint held still', BLUE, 18, 'start') +
+      lab(200, 204, 'Gập duỗi?', 'Bend or straighten?', PURPLE, 18), 232);
+  })();
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
     id: 'b8-movement',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: q('Xương cứng không tự nhúc nhích được, còn cơ chỉ có thể kéo chứ không đẩy. Nhờ đâu cánh tay vẫn co lên và duỗi ra dễ dàng?',
       'Rigid bones cannot move on their own, and muscles can only pull, never push. How does your arm still bend and straighten smoothly?'),
@@ -214,6 +237,14 @@
               { text: q('Minh nói đúng vì xương chứa nhiều chất khoáng', 'Minh is right because bones hold many minerals'), feedback: q('Chất khoáng giúp xương cứng chắc chịu tải chứ không tự sinh lực co kéo.', 'Minerals give strength, not pulling force.') }
             ],
             explain: q('Trong đòn bẩy cơ thể: khớp là điểm tựa, xương là đòn bẩy, cơ co tạo lực kéo.', 'In body levers: the joint is the fulcrum, bone is the lever arm, and muscle contraction supplies the force.') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-mv-whatif-cast-joint', 'what-if', q('Một bạn bó bột cố định khớp khuỷu ở góc vuông để xương mau liền. Cử động gập duỗi tại khớp khuỷu lúc này sẽ thế nào?', 'When a cast holds the elbow joint fixed at a right angle so a bone heals, what happens to bending and straightening at that elbow?'),
+            { svg: picCast, alt: q('Minh hoạ cánh tay bó bột màu trắng sạch giữ cố định khớp khuỷu ở góc vuông, các ngón tay để hở.', 'Friendly diagram of an arm in a clean white cast holding the elbow fixed at a right angle with fingers free.') }, [
+              [q('Không thể gập duỗi tại khớp khuỷu vì điểm tựa khớp đã bị khoá cứng', 'Cannot bend or straighten at the elbow because the joint pivot is locked'), q('Đúng. Xương phải xoay quanh khớp khuỷu mới gập duỗi được; khi bó bột khoá khớp, cử động dừng lại tạm thời, sau khi tháo bột sẽ tập cử động lại được.', 'Right. Bones must pivot at the elbow to bend; a cast pauses motion temporarily, and once removed you can train it to move again.')],
+              [q('Cẳng tay vẫn gập duỗi bình thường vì cơ cánh tay vẫn còn nguyên vẹn', 'The forearm bends normally because the upper-arm muscles are still intact'), q('Dù cơ vẫn nguyên vẹn, cử động cần cả cơ co lẫn khớp chuyển động tự do; khớp bị cố định thì cẳng tay không gập duỗi được.', 'Even with intact muscles, movement needs a free joint; locking the joint prevents forearm bending.')],
+              [q('Vẫn gập được, chỉ chậm hơn vì cơ yếu đi', 'Can still bend, just more slowly because the muscle is weaker'), q('Cẳng tay không thể gập được dù chậm, vì bó bột đã khoá cứng điểm tựa khớp khuỷu; đây chỉ là tạm thời, tháo bột thì tập lại được.', 'The forearm cannot bend even slowly because the cast locks the elbow pivot; this is temporary and movement returns with exercise after removal.')]
+            ], q('Hệ vận động hoạt động nhờ cơ kéo xương xoay quanh khớp; bó bột khoá khớp khuỷu làm cử động dừng tạm thời, khi tháo bột thì tập lại được.', 'Movement relies on muscles pulling bones around joints; casting locks the elbow temporarily, and movement can be retrained once the cast comes off.')),
 
           { id: 'b8-mv-p5', type: 'order', kind: 'explain',
             prompt: q('Xếp đúng thứ tự các bước xảy ra khi con gập tay nhấc một quyển sách.', 'Put the steps of bending your arm to lift a book in order.'),

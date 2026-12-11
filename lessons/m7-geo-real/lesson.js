@@ -138,12 +138,32 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 11/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 7 unit 7 "Angles, Triangles, and Prisms", CC BY 4.0; words and pictures our own) ---------- */
+  /* apply, after a-pond: 5 px/m. A = (130, 55) on a sandbar, B = (130, 175) and C = (250, 175) on the bank, AB ⊥ bank,
+   * BC = 120 px = 24 m, ∠ACB = 45° (AB = BC = 120 px). AB carries no equal-length mark: the answer is not shown. */
+  var figSandbar = (function () {
+    var A = [130, 55], B = [130, 175], C = [250, 175], r = 34, s = '';
+    s += '<rect x="0" y="22" width="400" height="140" fill="' + WATER + '"/>';
+    s += '<ellipse cx="' + A[0] + '" cy="' + A[1] + '" rx="46" ry="18" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>';
+    s += line(20, 175, 380, 175, MUTED, 2);
+    s += line(A[0], A[1], C[0], C[1], MUTED, 2) + '<line class="ab" x1="130" y1="55" x2="130" y2="175" stroke="' + BLUE + '" stroke-width="4" stroke-dasharray="7 6"/>' +
+      '<line class="bc" x1="130" y1="175" x2="250" y2="175" stroke="' + ORANGE + '" stroke-width="5"/>';
+    s += sq(B[0], B[1], 1, 0, 0, -1);
+    s += '<path class="angle-c" d="M' + (C[0] - r) + ',' + C[1] + ' A' + r + ',' + r + ' 0 0,1 ' + f1(C[0] - r * Math.SQRT1_2) + ',' + f1(C[1] - r * Math.SQRT1_2) + '" fill="none" stroke="' + GREEN + '" stroke-width="3"/>';
+    [A, B, C].forEach(function (p) { s += dot(p[0], p[1]); });
+    s += lab(70, 62, 'A') + lab(112, 200, 'B') + lab(266, 200, 'C');
+    s += T(118, 124, 'AB = ?', 'AB = ?', { size: 20, weight: 800, fill: BLUE, anchor: 'end' });
+    s += lab(190, 200, '24 m', { size: 20, weight: 800, fill: ORANGE });
+    s += T(210, 166, '45°', '45°', { size: 20, weight: 800, fill: GREEN, anchor: 'end' });
+    return pic(s, 220);
+  })();
+
   function fig(svg, vi, en) { return { svg: svg, alt: b(vi, en) }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm7-geo-real',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: b('Dùng tam giác bằng nhau, tam giác cân, đường vuông góc và bất đẳng thức tam giác để đo sông, làm mái nhà, đào rãnh và ghép khung.',
       'Use congruent and isosceles triangles, perpendiculars and the triangle inequality to measure a river, build a roof, dig a trench and make a frame.'),
@@ -311,7 +331,15 @@
               o('42 m', '42 m', 'Đúng. ΔOAB = ΔOCD nên AB = CD.', 'Right. ΔOAB ≅ ΔOCD, so AB = CD.', true),
               o('Không tính được vì thiếu độ dài OA', 'Cannot tell without OA', 'Chỉ cần OA = OC và OB = OD là đủ suy ra ΔOAB = ΔOCD (c–g–c), nên AB = CD = 42 m.', 'Knowing OA = OC and OB = OD is enough for ΔOAB = ΔOCD (SAS), giving AB = CD = 42 m.')
             ], 'Vì OA = OC, ∠AOB = ∠COD (đối đỉnh), OB = OD nên ΔOAB = ΔOCD (c–g–c), suy ra AB = CD = 42 m.', 'By SAS (OA = OC, vertical angles at O, OB = OD), ΔOAB = ΔOCD, so AB = CD = 42 m.',
-            fig(figPondQ, 'Hồ nước giữa A và B. AC và BD cắt nhau tại O, OA = OC, OB = OD. CD = 42 m, AB chưa biết.', 'A pond between A and B. AC and BD cross at O, OA = OC, OB = OD. CD = 42 m, AB unknown.'))
+            fig(figPondQ, 'Hồ nước giữa A và B. AC và BD cắt nhau tại O, OA = OC, OB = OD. CD = 42 m, AB chưa biết.', 'A pond between A and B. AC and BD cross at O, OA = OC, OB = OD. CD = 42 m, AB unknown.')),
+          /* Added 11/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 7 unit 7, CC BY 4.0; words and pictures our own) */
+          q('m7-gr-apply-angle45', 'real-world', 'Đo AB từ bờ thẳng tới cọc A trên cồn cát (AB vuông góc bờ): từ B đi dọc bờ tới C sao cho ∠ACB = 45°, đo được BC = 24 m. Tính AB.',
+            'To find AB from a straight bank to stake A on a sandbar (AB perpendicular to bank), walk from B to C until ∠ACB = 45°, then measure BC = 24 m. Find AB.', [
+              o('24 m', '24 m', 'Đúng! Vì ∠B = 90° và ∠C = 45° nên ∠A = 45° = ∠C. Tam giác ABC cân tại B nên AB = BC = 24 m.', 'Right! With ∠B = 90° and ∠C = 45°, ∠A = 45° = ∠C. Triangle ABC is isosceles at B, so AB = BC = 24 m.', true),
+              o('12 m, vì 45° là nửa góc vuông', '12 m, because 45° is half of 90°', 'Góc chia đôi không làm cạnh chia đôi. Vì ∠A = ∠C = 45° nên tam giác ABC cân tại B, suy ra AB = BC = 24 m.', 'Halving an angle does not halve the side. Since ∠A = ∠C = 45°, triangle ABC is isosceles at B, so AB = BC = 24 m.'),
+              o('Không tính được nếu không ra cồn cát đo', 'Cannot be found without going to the sandbar', 'Nhờ tam giác ABC cân tại B (∠A = ∠C = 45°), ta đo gián tiếp trên bờ BC = 24 m là suy ra ngay AB = 24 m.', 'Because triangle ABC is isosceles at B (∠A = ∠C = 45°), measuring BC = 24 m on the bank gives AB = 24 m indirectly.')
+            ], 'Trong tam giác ABC vuông tại B, ta có ∠A = 180° − 90° − 45° = 45° = ∠C. Vậy ΔABC cân tại B, suy ra AB = BC = 24 m.', 'In right triangle ABC at B, ∠A = 180° - 90° - 45° = 45° = ∠C. Thus ΔABC is isosceles at B, so AB = BC = 24 m.',
+            fig(figSandbar, 'Tam giác vuông ABC tại B với B, C nằm trên bờ, A trên cồn cát, BC = 24 m, góc ACB bằng 45°, AB ghi dấu hỏi.', 'Right triangle ABC at B with B and C on the bank, A on a sandbar, BC = 24 m, angle ACB = 45°, and AB marked with a question mark.'))
         ]
       },
       review: {

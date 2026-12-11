@@ -132,9 +132,22 @@
     return card(s, 170);
   })();
 
+  /* ---------- Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0; words and pictures our own) ---------- */
+  /* why, after c-join: two 4 cm × 2 cm rectangles (1 cm = 25 px) join along their long sides into a 4 cm square */
+  function piece(x, y, w, h, u, fill) { return '<rect class="piece" data-w="' + w + '" data-h="' + h + '" x="' + x + '" y="' + y + '" width="' + w * u + '" height="' + h * u + '" fill="' + fill + '" fill-opacity="0.8" stroke="' + INK + '" stroke-width="2.5"/>'; }
+  var figRectSq = card(piece(72, 52, 4, 2, 25, '#93c5fd') + piece(72, 118, 4, 2, 25, '#86efac') +
+    num(122, 42, '4 cm', 22) + num(36, 85, '2 cm', 22) + arrow(186, 110, 226, 110, MUTED) +
+    '<g class="joined">' + piece(240, 60, 4, 2, 25, '#93c5fd') + piece(240, 110, 4, 2, 25, '#86efac') + '</g>' +
+    num(290, 48, '4 cm', 22) + num(370, 116, '4 cm', 22), 200);
+  /* apply, after a-cubes: four 2 cm square cards (1 cm = 30 px) in 2 rows of 2; the side of the big square is asked, not drawn */
+  var figFourSq = card(sq(140, 44, 2, 30, '#fde68a') + sq(200, 44, 2, 30, '#bfdbfe') + sq(140, 104, 2, 30, '#bfdbfe') + sq(200, 104, 2, 30, '#fde68a') +
+    num(170, 34, '2 cm', 22) + num(102, 82, '2 cm', 22) +
+    '<path class="brace" d="M140,174 V182 H260 V174" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' +
+    num(200, 208, '? cm', 22, ORANGE), 220);
+
   KL.registerLesson({
     id: 'm3-shapes-make',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q('Mở compa 3 cm thì đường kính dài bao nhiêu? Cùng đo bằng thước, kiểm góc vuông bằng ê ke, vẽ đường tròn và ghép hình.', 'Open a compass to 3 cm: how long is the diameter? Measure with a ruler, check right angles with a set square, draw circles and build shapes.'),
 
@@ -204,7 +217,11 @@
             opt('3 cm', '3 cm là chiều rộng. Chiều dài gồm hai cạnh ghép nối nhau: 3 + 3 = 6 cm.', '3 cm is the width. The length is two sides end to end: 3 + 3 = 6 cm.'),
             opt('6 cm', 'Đúng! Hai cạnh 3 cm nối tiếp nhau: 3 + 3 = 6 cm.', 'Yes! Two 3 cm sides end to end: 3 + 3 = 6 cm.', true),
             opt('9 cm', '3 × 3 là diện tích một hình vuông. Chiều dài mới chỉ là 3 + 3 = 6 cm.', '3 × 3 is the area of one square. The new length is 3 + 3 = 6 cm.')
-          ], 'Hai cạnh 3 cm nối tiếp nhau tạo chiều dài 3 + 3 = 6 cm, chiều rộng giữ nguyên 3 cm.', 'Two 3 cm sides end to end give a length of 3 + 3 = 6 cm.') }
+          ], 'Hai cạnh 3 cm nối tiếp nhau tạo chiều dài 3 + 3 = 6 cm, chiều rộng giữ nguyên 3 cm.', 'Two 3 cm sides end to end give a length of 3 + 3 = 6 cm.') },
+          /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0; words and pictures our own) */
+          { type: 'figure', id: 'm3-sm-chain-rect-sq', svg: figRectSq,
+            alt: q('Hai hình chữ nhật dài 4 cm, rộng 2 cm đặt tách nhau, mũi tên chỉ sang hình vuông cạnh 4 cm ghép từ hai mảnh đó.', 'Two separate 4 cm by 2 cm rectangles, with an arrow pointing to a 4 cm square made by joining them.'),
+            caption: q('Hai hình chữ nhật dài 4 cm, rộng 2 cm ghép thành hình vuông.', 'Two 4 cm by 2 cm rectangles join into one square.') }
         ]
       },
 
@@ -295,7 +312,15 @@
             opt(['Khối hộp chữ nhật', 'A cuboid'], 'Đúng! Dài 3, rộng 2, cao 1: khối hộp chữ nhật.', 'Yes! 3 long, 2 wide, 1 high: a cuboid.', true),
             opt(['Khối cầu', 'A sphere'], 'Khối cầu tròn đều, không có đỉnh hay cạnh thẳng.', 'A sphere is round all over, with no straight edges or corners.')
           ], 'Ở bài khối hình, con đã biết khối hộp chữ nhật. Xếp 2 hàng, mỗi hàng 3 khối lập phương được khối hộp dài 3, rộng 2, cao 1.', 'In the solids lesson you met the cuboid. Two rows of 3 cubes make a cuboid 3 long, 2 wide and 1 high.',
-            { svg: figCubes, alt: q('6 khối lập phương nhỏ màu gỗ vàng xếp 2 hàng, mỗi hàng 3 khối.', '6 small pale wooden cubes in 2 rows of 3.') })
+            { svg: figCubes, alt: q('6 khối lập phương nhỏ màu gỗ vàng xếp 2 hàng, mỗi hàng 3 khối.', '6 small pale wooden cubes in 2 rows of 3.') }),
+
+          /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0; words and pictures our own) */
+          mcq('m3-sm-apply-four-sq', 'real-world', 'Ghép 4 tấm bìa vuông cạnh 2 cm thành 2 hàng, mỗi hàng 2 tấm. Hình vuông lớn cạnh mấy cm?', 'You join 4 square cards of side 2 cm into 2 rows of 2. How long is each side of the big square?', [
+            opt('4 cm', 'Đúng! Mỗi cạnh gồm 2 tấm bìa ghép sát nhau: 2 + 2 = 4 cm.', 'Right! Each side is 2 cards end to end: 2 + 2 = 4 cm.', true),
+            opt('8 cm', '8 cm là khi xếp cả 4 tấm thành một hàng. Xếp 2 hàng × 2 tấm thì mỗi cạnh là 4 cm.', '2 x 4 = 8 cm is for 4 cards in one long row. In 2 rows of 2, each side is 4 cm.'),
+            opt('2 cm', '2 cm mới là cạnh của 1 tấm bìa nhỏ. Cạnh hình vuông lớn gồm 2 tấm nối nhau: 4 cm.', "2 cm is just 1 small card. The big square's side has 2 cards joined: 4 cm.")
+          ], 'Xếp 2 hàng, mỗi hàng 2 tấm bìa cạnh 2 cm thì chiều ngang và chiều dọc đều dài 2 + 2 = 4 cm.', 'Arranged in 2 rows of 2 cards of side 2 cm, both width and height are 2 + 2 = 4 cm.',
+            { svg: figFourSq, alt: q('Bốn tấm bìa hình vuông cạnh 2 cm xếp thành 2 hàng, mỗi hàng 2 tấm tạo hình vuông lớn, cạnh dưới ghi ? cm.', 'Four 2 cm square cards arranged in 2 rows of 2 to make a big square, with ? cm under the bottom side.') })
         ],
         mission: q('Con tìm một đồ vật hình tròn ở nhà (nắp hộp, đĩa). Đo đường kính bằng thước rồi tính bán kính.', 'Find something round at home (a lid, a plate). Measure its diameter with a ruler, then work out the radius.')
       },

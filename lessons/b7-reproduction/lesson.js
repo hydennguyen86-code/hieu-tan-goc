@@ -191,6 +191,19 @@
       lab(67, 232, 'bóc khoanh vỏ', 'remove a bark ring', INK, 18) + lab(200, 232, 'bó bầu đất', 'wrap in moist soil', INK, 18) + lab(322, 232, 'ra rễ: cắt, trồng', 'rooted: cut, plant', GREEN, 18), 256);
   })();
 
+  /* Added 11/12/2026 (Tự soạn theo picLayering của bài; words and pictures our own) */
+  var RING = { x: 150, top: 120, bottom: 150 };   // the stripped ring on an upright branch: leaves above, the trunk below
+  var picLayerRing = (function () {
+    var s = '<rect x="' + (RING.x - 11) + '" y="58" width="22" height="' + (RING.top - 58) + '" fill="' + BARK + '" stroke="' + BARKLINE + '" stroke-width="2"/>' +
+      '<rect class="ring" x="' + (RING.x - 9) + '" y="' + RING.top + '" width="18" height="' + (RING.bottom - RING.top) + '" fill="#fef3c7" stroke="#a16207" stroke-width="1.5"/>' +
+      '<rect x="' + (RING.x - 11) + '" y="' + RING.bottom + '" width="22" height="' + (222 - RING.bottom) + '" fill="' + BARK + '" stroke="' + BARKLINE + '" stroke-width="2"/>' +
+      D.leaf(150, 64, -45, 1.2) + D.leaf(150, 64, 45, 1.2) + D.leaf(147, 80, -90, 1.15) + D.leaf(153, 80, 90, 1.15) + D.leaf(150, 60, 0, 1.2) + D.leaf(145, 98, -125, 1) + D.leaf(155, 98, 125, 1);
+    s += line(198, 92, 163, RING.top, ORANGE) + lab(204, 98, 'Mép trên: ?', 'Upper edge: ?', ORANGE, 18, 'start') +
+      line(198, 142, 161, (RING.top + RING.bottom) / 2, AMBER) + lab(204, 148, 'Khoanh bóc vỏ', 'Stripped ring', AMBER, 18, 'start') +
+      line(198, 192, 163, RING.bottom, INK) + lab(204, 198, 'Mép dưới', 'Lower edge', INK, 18, 'start');
+    return pic(s, 236);
+  })();
+
   var picGraftTissue = (function () {
     var s = D.soil(12, 168, 172, 40) + D.roots(70, 172, 0.8) +
       '<rect x="58" y="108" width="24" height="62" fill="' + BARK + '" stroke="' + BARKLINE + '" stroke-width="2"/>' +
@@ -404,7 +417,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 5,
+    version: 6,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),
@@ -478,6 +491,19 @@
             { svg: picAsexual, alt: q('Một cây cúc mẹ hoa vàng ở trên. Mũi tên và hình giâm cành chỉ xuống ba cây con, cả ba đều hoa vàng giống hệt mẹ.', 'A mother chrysanthemum with yellow flowers at the top. An arrow and a cutting icon point down to three young plants, all with yellow flowers, identical to the mother.'),
               text: q('Không có giao tử đực, cái kết hợp; con tạo từ một phần mẹ nên giống hệt mẹ, đó là **sinh sản vô tính**.', 'No male and female gametes join; the young come from part of the mother, so they are identical to her: **asexual reproduction**.') }
           ] },
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
+          { type: 'check', question: { id: 'b7-rep-chk-layering-ring', type: 'mcq', kind: 'explain',
+            prompt: q('Chiết cành bưởi: bóc một khoanh vỏ rồi bó bầu đất. Vài tuần sau (minh hoạ), mép vỏ phía trên phình to và ra rễ. Vì sao rễ mọc ở mép trên?', 'Air layering a pomelo branch: strip a ring of bark and wrap it in soil. Weeks later (illustrative), the upper bark edge swells and grows roots. Why do roots form at the upper edge?'),
+            figure: { svg: picLayerRing, alt: q('Cành bưởi đã bóc một khoanh vỏ ở giữa, có nhãn mép trên kèm dấu hỏi và nhãn mép dưới.', 'A pomelo branch with a ring of bark stripped in the middle, labelling the upper edge with ? and the lower edge.') },
+            options: [
+              { text: q('Chất hữu cơ từ lá theo mạch rây xuống, bị chặn ở mép trên', 'Organic matter moving down from leaves in phloem builds up at the upper edge'), correct: true,
+                feedback: q('Đúng. Mạch rây ở phần vỏ dẫn chất hữu cơ từ lá đi xuống; khi bóc khoanh vỏ, chất hữu cơ bị ứ lại ở mép trên giúp cành phình to và mọc rễ.', 'Right. Phloem in the bark carries organic nutrients down from leaves; stripping a ring of bark traps them at the upper edge, triggering swelling and root growth.') },
+              { text: q('Nước từ rễ theo mạch gỗ lên, bị chặn ở mép trên', 'Water moving up from roots in xylem is blocked at the upper edge'),
+                feedback: q('Mạch gỗ nằm sâu hơn bên trong thân nên nước vẫn đi lên lá bình thường; phần bị bóc đi là lớp vỏ chứa mạch rây dẫn chất hữu cơ đi xuống.', 'Xylem sits deeper inside the stem so water still flows up to leaves; stripping the bark cuts the phloem carrying organic matter downward.') },
+              { text: q('Rễ mọc chỗ nào cũng được, mọc ở mép trên chỉ là ngẫu nhiên', 'Roots can grow anywhere; growing at the upper edge is purely random'),
+                feedback: q('Rễ mọc tập trung ở mép trên không phải ngẫu nhiên mà do chất hữu cơ từ lá chuyển xuống bị dồn lại đúng vị trí mép vỏ phía trên.', 'Roots form at the upper edge not by chance, but because organic nutrients coming down from the leaves accumulate right there.') }
+            ],
+            explain: q('Khi bóc khoanh vỏ để chiết cành, chất hữu cơ từ lá theo mạch rây đi xuống bị chặn lại ở mép vỏ phía trên, cung cấp nguyên liệu cho cành mọc rễ.', 'Stripping a ring of bark blocks downward phloem flow from the leaves, concentrating organic matter at the upper edge so new roots grow there.') } },
           { type: 'callout', kind: 'myth', text: q('**“Cây nào cũng mọc từ hạt.”** Không đúng. Củ khoai lang, củ khoai tây, lá bỏng, đoạn cành sắn đều mọc thành cây mới mà không cần hạt.',
             '**“Every plant grows from a seed.”** Not true. Sweet potatoes, potatoes, kalanchoe leaves and pieces of cassava stem all grow into new plants with no seed.') },
           { type: 'callout', kind: 'warning', text: q('Dao, kéo cắt cành và dao khoanh vỏ khi chiết rất sắc. Con chỉ giâm, chiết cành khi có bố mẹ cầm dao kéo. Rửa tay sau khi làm đất.',

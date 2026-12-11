@@ -135,3 +135,25 @@ test('sliders clamp to the allowed grid', () => {
   assert.equal(m.clampCells(9), 3);
   assert.equal(m.clampCells(2.4), 2);
 });
+/* Đợt nguồn mở 3 (OpenSciEd MS v2.0 đơn vị 8.3, chỉ lấy ý): hình khoảng cách 3 cm / 9 cm và câu kiểm p7-em-chk-whatif-weak-cell. */
+test('nguồn mở đợt 3: compass distance drawn at 19 px/cm, weak-cell check keeps its answer hidden', () => {
+  const L = KL.lessons['p7-electromagnet'], blocks = L.steps.why.blocks;
+  assert.ok(L.version >= 5);
+  const fig = blocks.find((b) => b.type === 'figure' && /em-compass/.test(b.svg));
+  assert.ok(fig, 'distance figure in why');
+  const comp = [...fig.svg.matchAll(/class="em-compass" data-cm="(\d+)" data-deg="(\d+)"><circle cx="([\d.]+)"[\s\S]*?rotate\((\d+) /g)].map((x) => x.slice(1).map(Number));
+  assert.equal(comp.length, 2);
+  comp.forEach(([cm, deg, cx, rot]) => { assert.equal(cx - 144, cm * 19); assert.equal(rot, deg); assert.ok(fig.svg.includes('>' + deg + '°<')); });
+  assert.deepEqual(comp.map((c) => c[0]), [3, 9]);
+  assert.ok(comp[0][1] > comp[1][1], 'nearer compass turns more');
+  const q = blocks.filter((b) => b.type === 'check').map((b) => b.question).find((x) => x.id === 'p7-em-chk-whatif-weak-cell');
+  assert.ok(q && q.figure);
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  assert.equal(q.options.find((o) => o.correct).text.vi.length > 0, true);
+  assert.equal((q.figure.svg.match(/>5 kẹp</g) || []).length, 1, 'only the fresh cell shows its clip count');
+  assert.ok(/>\?</.test(q.figure.svg));
+  [fig.svg, q.figure.svg].forEach((svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  }));
+});

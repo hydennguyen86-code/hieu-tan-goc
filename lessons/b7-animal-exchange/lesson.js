@@ -94,6 +94,33 @@
       return glyph(r[0], 42, y) + bX(234, y, r[1], r[2], VIOLET, 250, 48);
     }).join(''), 312);
 
+  /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; the last picture: idea from OpenSciEd MS v2.0, CC BY-NC 4.0; words and pictures our own) */
+  /* a carp on the bank beside the pond, on the net: only the situation and a "?" (no gills drawn, no gas arrows) */
+  var picCarpBank = card(
+    T(200, 36, 'Cá chép trên bờ', 'A carp on the bank', { size: 22, weight: 800, fill: INK }) +
+    '<rect x="8" y="150" width="128" height="62" rx="10" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="2"/>' +
+    '<path d="M136,150 L392,150 L392,212 L136,212 Z" fill="#d6b88a" stroke="' + BROWN + '" stroke-width="2"/>' +
+    '<path d="M136,150 L392,150" stroke="' + GREEN + '" stroke-width="5"/>' +
+    '<path d="M196,146 L346,146 M196,136 L346,136 M206,128 L206,150 M236,128 L236,150 M266,128 L266,150 M296,128 L296,150 M326,128 L326,150" stroke="' + MUTED + '" stroke-width="1.6" fill="none"/>' +
+    '<g transform="translate(262 118) scale(2.2)"><path d="M-26,0 q18,-15 36,0 q-18,15 -36,0 z" fill="#7dd3fc" stroke="' + BLUE + '" stroke-width="2"/>' +
+    '<path d="M12,0 l13,-9 v18 z" fill="#7dd3fc" stroke="' + BLUE + '" stroke-width="2"/></g><circle cx="224.6" cy="111.4" r="4.4" fill="' + INK + '"/>' +
+    T(358, 118, '?', '?', { size: 40, weight: 800, fill: ORANGE }), 226);
+  /* the heart sends blood straight to the muscle cells; the lungs box is only a dashed outline: "skipped" */
+  var picSkipLungs = card(
+    '<rect x="110" y="24" width="180" height="52" rx="14" fill="#f8fafc" stroke="' + BOX_LINE + '" stroke-width="2.5" stroke-dasharray="7 6"/>' +
+    T(200, 47, 'Phổi (bỏ qua)', 'Lungs (skipped)', { size: 22, weight: 800, fill: MUTED }) +
+    bX(200, 150, 'Tim', 'Heart', CRIMSON, 120) +
+    aL(200, 178, 200, 222, CRIMSON, '', '', 0, 0) +
+    bX(200, 252, 'Tế bào cơ: ?', 'Muscle cells: ?', BLUE, 200), 300);
+  /* an earthworm in loose damp soil: no lungs, no gills, no gas arrows drawn */
+  var picWormSoil = card(
+    T(200, 36, 'Giun đất trong đất ẩm', 'An earthworm in damp soil', { size: 22, weight: 800, fill: INK }) +
+    '<rect x="8" y="112" width="384" height="126" rx="10" fill="#a16207" opacity="0.85"/>' +
+    [[40, 136], [92, 222], [150, 128], [330, 132], [356, 216], [300, 226], [60, 186]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#78350f"/>'; }).join('') +
+    [[120, 206], [250, 220], [372, 166]].map(function (p) { return '<path d="M' + p[0] + ',' + (p[1] - 8) + ' q5,7 0,11 q-5,-4 0,-11 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="1.5"/>'; }).join('') +
+    '<g transform="translate(200 176) scale(2.4)">' + glyph('worm', 0, 0).replace('stroke="#b45309"', 'stroke="#f9a8d4"') + '</g>' +
+    T(200, 102, '?', '?', { size: 40, weight: 800, fill: ORANGE }), 252);
+
   /* 4. the airway in a human (Bài 28, Hình 28.4): the inhale runs down, the exhale comes back up */
   var AIR = [['Mũi', 'Nose'], ['Hầu', 'Pharynx'], ['Thanh quản', 'Larynx'], ['Khí quản', 'Trachea'], ['Phế quản', 'Bronchi'], ['Phổi', 'Lungs']];
   var picAirway = card(
@@ -203,7 +230,7 @@
 
   KL.registerLesson({
     id: 'b7-animal-exchange',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: q('Con ăn và thở mỗi ngày. Thức ăn vào miệng rồi đi đâu? Khí vào phổi có dừng ở phổi không? Bài này vẽ từng mũi tên.',
       'You eat and breathe every day. Where does food go after the mouth? Does air stop in the lungs? This lesson draws every arrow.'),
@@ -289,6 +316,20 @@
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Cá uống nước để hô hấp.”** Sai. Cá há miệng cho nước **chảy qua mang rồi thoát ra**; O₂ hoà tan trong nước khuếch tán vào mao mạch ở mang. Nước ấy không xuống bụng để uống.',
             '**"A fish drinks water to breathe."** Wrong. A fish opens its mouth so water **flows over the gills and out**; the O₂ dissolved in that water diffuses into the tiny vessels of the gill. The water is not being drunk.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
+          { type: 'check', question: { id: 'b7-ae-chk-gill-air', type: 'mcq', kind: 'explain',
+            prompt: q('Kéo lưới, cá chép bị đưa lên bờ. Không khí có nhiều oxygen hơn nước, vậy mà chỉ ít phút sau cá đã ngạt. Vì sao?', 'Pulled up in a net, a carp is placed on land. Air holds more oxygen than water, yet the fish suffocates within minutes. Why?'),
+            figure: { svg: picCarpBank, alt: q('Một con cá chép vừa kéo lưới nằm trên bờ đất cạnh mép ao kèm dấu hỏi phía trên.', 'A freshly netted carp lying on the bank beside a pond with a question mark above it.') },
+            options: [
+              { text: q('Mang chỉ lấy được oxygen hoà tan trong nước chảy qua mang', 'Gills can only absorb oxygen dissolved in water flowing over them'), correct: true,
+                feedback: q('Đúng. Mang cá thích nghi để lấy khí oxygen hoà tan khi dòng nước liên tục chảy qua mang; lên bờ không có nước chảy qua nên cá bị ngạt.', 'Right. Fish gills are built to absorb dissolved oxygen as water flows past them; out on land with no water flow, the fish suffocates.') },
+              { text: q('Trên cạn không có nước để cá uống vào lấy oxygen', 'On land there is no water for the fish to drink for oxygen'),
+                feedback: q('Cá không uống nước xuống bụng để lấy oxygen. Cá há miệng để dòng nước chảy qua mang rồi thoát ra ngoài, giúp oxygen hoà tan đi vào máu.', 'Fish do not drink water into the stomach for oxygen. Water enters the mouth, flows over the gills, and exits so dissolved oxygen enters the blood.') },
+              { text: q('Cá lấy CO₂ hoà tan trong nước để thở, trên cạn thiếu CO₂', 'Fish breathe dissolved CO₂ in water, and land lacks CO₂'),
+                feedback: q('Cũng như các động vật khác, cá cần lấy khí oxygen để hô hấp tế bào và thải khí CO₂ ra ngoài, chứ không thở bằng CO₂.', 'Like other animals, fish need oxygen for cellular respiration and release carbon dioxide rather than breathing CO₂.') }
+            ],
+            explain: q('Mang cá chỉ trao đổi được oxygen hoà tan trong dòng nước chảy qua mang, nên lên cạn cá nhanh bị ngạt dù không khí giàu oxygen hơn nước.', 'Fish gills only take in dissolved oxygen from flowing water, so fish quickly suffocate on land even though air contains more oxygen.') } },
 
           { type: 'chain', title: q('Ở người, khí đi qua những cơ quan nào?', 'Which organs does air pass through in a human?'), items: [
             { svg: picAirway,
@@ -446,6 +487,34 @@
                 feedback: q('Cá hô hấp bằng mang chứ không có phổi, và uống nước không phải đường lấy oxygen.', 'A fish breathes with gills, not lungs, and drinking is not its oxygen route.') }
             ],
             explain: q('Cơ quan trao đổi khí của cá là mang; miệng chỉ là cửa cho nước chảy vào.', 'The gas-exchange organ of a fish is the gill; the mouth is just the inlet for the water flow.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
+          { id: 'b7-ae-whatif-skip-lung-loop', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu máu từ tim đi thẳng tới các cơ quan mà không lên phổi (bỏ vòng nhỏ), tế bào cơ sẽ ra sao?', 'If blood went straight from the heart to body organs without visiting the lungs (skipping the lung loop), what would happen to muscle cells?'),
+            figure: { svg: picSkipLungs, alt: q('Sơ đồ mạch máu bỏ qua hộp phổi ở trên, vẽ mũi tên từ tim đi thẳng xuống hộp tế bào cơ có dấu hỏi.', 'Circulation diagram skipping the lungs box at the top, with an arrow straight from the heart to muscle cells marked ?.') },
+            options: [
+              { text: q('Thiếu O₂, vì máu không được nhận O₂ ở phổi', 'Short of O₂, because blood never picks up O₂ in the lungs'), correct: true,
+                feedback: q('Đúng. Vòng tuần hoàn nhỏ đưa máu lên phổi để nhận O₂ và thải CO₂; nếu bỏ vòng nhỏ, máu đi tới cơ quan sẽ không có thêm O₂ để cấp cho tế bào cơ.', 'Right. The lung loop sends blood to the lungs to pick up O₂ and release CO₂; without it, blood reaches organs lacking fresh O₂ for muscle cells.') },
+              { text: q('Vẫn đủ O₂, vì máu tự có sẵn O₂', 'Still enough O₂, because blood makes its own O₂'),
+                feedback: q('Máu chỉ là phương tiện vận chuyển, không tự tạo ra O₂. Máu phải đi qua phổi theo vòng nhỏ mới lấy thêm được O₂ từ không khí.', 'Blood only transports oxygen and cannot produce it. Blood must pass through the lungs in the lung loop to load fresh O₂ from air.') },
+              { text: q('Đủ O₂ hơn, vì máu tới tế bào nhanh hơn', 'Even more O₂, because blood reaches cells faster'),
+                feedback: q('Đi đường ngắn hơn mà không ghé phổi thì máu vẫn nghèo O₂ và nhiều CO₂, nên tế bào cơ không nhận được đủ O₂.', 'Taking a shorter path without visiting the lungs leaves blood poor in O₂ and high in CO₂, so muscle cells run short of O₂.') }
+            ],
+            explain: q('Vòng nhỏ giúp máu lên phổi nhận O₂ và thải CO₂; nếu bỏ vòng nhỏ, máu không được nạp O₂ nên tế bào cơ sẽ thiếu O₂.', 'The lung loop loads O₂ and unloads CO₂ in the lungs; skipping it leaves blood without fresh O₂, starving muscle cells of oxygen.') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3 "Metabolic Reactions", CC BY-NC 4.0, https://www.openscied.org/; words and pictures our own) */
+          { id: 'b7-ae-err-earthworm-lungs', type: 'mcq', kind: 'find-error',
+            prompt: q('Bạn Khoa nói: “Giun đất sống trên cạn nên chắc chắn phải có hai lá phổi nhỏ giống người để hít thở.” Khoa sai ở đâu?', 'Khoa says: "Earthworms live on land, so they must have two tiny lungs like humans to breathe." Where is Khoa wrong?'),
+            figure: { svg: picWormSoil, alt: q('Minh hoạ con giun đất nằm trong lớp đất tơi xốp ẩm kèm dấu hỏi phía trên.', 'Illustration of an earthworm in loose moist soil with a question mark above it.') },
+            options: [
+              { text: q('Giun đất không có phổi mà trao đổi khí trực tiếp qua lớp da ẩm', 'Earthworms have no lungs and exchange gases directly through moist skin'), correct: true,
+                feedback: q('Đúng. Giun đất trao đổi khí O₂ và CO₂ trực tiếp qua lớp da mỏng luôn giữ ẩm, không có phổi như thú, chim hay bò sát.', 'Right. Earthworms exchange oxygen and carbon dioxide directly across their thin moist skin rather than using lungs.') },
+              { text: q('Giun đất thở bằng mang giống cá vì đất vườn luôn có nước mưa', 'Earthworms breathe with gills like fish because garden soil holds rainwater'),
+                feedback: q('Giun đất không có mang. Chúng lấy khí oxygen hoà tan trong lớp dịch mỏng trên bề mặt da ẩm của cơ thể.', 'Earthworms do not have gills. They absorb oxygen through the thin film of moisture covering their skin.') },
+              { text: q('Giun đất sống dưới đất nên không cần lấy khí oxygen để hô hấp', 'Earthworms live underground so they need no oxygen to respire'),
+                feedback: q('Mọi động vật đều cần oxygen cho hô hấp tế bào; giun đất lấy oxygen có trong các khe hở của đất ẩm qua da.', 'All animals need oxygen for cellular respiration; earthworms take oxygen from tiny air spaces in moist soil through their skin.') }
+            ],
+            explain: q('Không phải động vật trên cạn nào cũng thở bằng phổi: giun đất trao đổi khí qua da ẩm, còn côn trùng trao đổi khí qua hệ thống ống khí.', 'Not all land animals use lungs: earthworms exchange gases through moist skin, and insects use air tubes.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu ruột non ngừng hấp thụ chất dinh dưỡng vào máu thì điều gì xảy ra trước tiên?',

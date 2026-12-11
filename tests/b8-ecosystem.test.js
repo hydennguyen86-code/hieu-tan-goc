@@ -185,7 +185,7 @@ test('explain: both languages, mentions up and down groups for the snake', () =>
 
 /* ================= 2. drawings ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages', () => {
-  assert.equal(figures.length, 30, 'found ' + figures.length + ' figures');
+  assert.equal(figures.length, 31, 'found ' + figures.length + ' figures');
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
     assert.match(s, /^<svg viewBox="0 0 400 \d+"/, where);
@@ -343,7 +343,7 @@ const mcqs = checks.concat(practice.filter((q) => q.type === 'mcq'), apply.filte
 const bi = (x, where) => { assert.ok(x && typeof x.vi === 'string' && x.vi.trim().length > 0 && typeof x.en === 'string' && x.en.trim().length > 0, where + ' bilingual'); };
 
 test('every mcq: exactly one correct option, every wrong option has feedback, explain present', () => {
-  assert.equal(mcqs.length, 10);
+  assert.equal(mcqs.length, 11);   // 10 + 1 nguồn mở đợt 3 (11/12/2026)
   mcqs.forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
     q.options.forEach((o, i) => {
@@ -548,4 +548,25 @@ test('widget draws every organism icon without bad numbers', () => {
     assert.equal(orgs('<svg>' + s + '</svg>').length, 1, id);
   });
   M.SPECIES.forEach((s) => assert.equal(typeof M.draw.ICON[s.id], 'function', s.id + ' has an icon'));
+});
+
+/* Nguồn mở đợt 3 nhóm H (11/12/2026): OpenSciEd MS v2.0 unit 7.5, chỉ lấy ý. */
+test('nguồn mở đợt 3: drought stunts the rice, so caterpillars then frogs fall; the picture only asks', () => {
+  assert.equal(lesson.version, 6);
+  const P = practice.map((x) => x.id);
+  assert.equal(P[P.indexOf('p-level') + 1], 'b8-eco-whatif-drought-rice');
+  assert.ok(P.length >= 4 && P.length <= 8);
+  const q = practice.find((x) => x.id === 'b8-eco-whatif-drought-rice');
+  assert.equal(q.kind, 'what-if'); assert.equal(q.type, 'mcq');
+  const right = q.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.en, 'Caterpillars decline from less rice to eat, and frogs then decline too');
+  /* the chain follows the lesson's own arrows: rice -> caterpillar -> frog */
+  assert.ok(M.isLink('lua', 'sau') && M.isLink('sau', 'ech'));
+  const svg = svgOf(q.figure);
+  same(tally(svg), { lua: 1, sau: 1, ech: 1 });
+  assert.match(svg, /minh hoạ/);
+  assert.equal((svg.match(/>[^<]*: \?</g) || []).length, 4, 'caterpillar and frog marked ? in vi and en');
+  assert.doesNotMatch(svg, /giảm|tăng|decline|rise|fall/, 'no answer in the picture');
+  [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18));
 });

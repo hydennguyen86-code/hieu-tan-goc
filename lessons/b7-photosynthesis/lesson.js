@@ -316,9 +316,50 @@
     return card(s, 220);
   })();
 
+  /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+  /* why: a leaf with a white edge (no chlorophyll), before and after the iodine test. Same leaf shape in both pictures. */
+  var VL = { x0: 50, y0: 122, len: 300, half: 64, inX: 0.08, inLen: 0.84, inHalf: 0.6 };
+  function vLeaf(edgeFill, edgeCls, midFill, midCls, veinColor) {
+    var ix = n1(VL.x0 + VL.len * VL.inX), il = n1(VL.len * VL.inLen), ih = n1(VL.half * VL.inHalf);
+    return leaf(VL.x0, VL.y0, VL.len, VL.half, { fill: edgeFill, stroke: C.leafDark, veins: false, cls: 'leaf ' + edgeCls }) +
+      '<path class="' + midCls + '" d="' + D.leafOutline(ix, VL.y0, il, ih) + '" fill="' + midFill + '"/>' +
+      D.veins(VL.x0, VL.y0, VL.len, VL.half, veinColor);
+  }
+  function vEdgeY(t) {   // middle of the white edge on the lower side, at t along the leaf
+    var outer = D.leafW(t, VL.half), inner = D.leafW((t - VL.inX) / VL.inLen, VL.half * VL.inHalf);
+    return n1(VL.y0 + (outer + inner) / 2);
+  }
+  var picVariegated = card(
+    sun(34, 30, 14, 8, 8) +
+    [130, 190, 250, 310].map(function (x) { return arrow(x - 20, 8, x, n1(VL.y0 - D.leafW((x - VL.x0) / VL.len, VL.half) - 6), '#eab308', 3, '6 5'); }).join('') +
+    vLeaf('#fefce8', 'leaf-edge', C.leaf, 'leaf-green', C.leafDark) +
+    '<line x1="140" y1="' + (VL.y0 + 14) + '" x2="100" y2="200" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<line x1="' + n1(VL.x0 + VL.len * 0.6) + '" y1="' + vEdgeY(0.6) + '" x2="290" y2="200" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<circle cx="' + n1(VL.x0 + VL.len * 0.6) + '" cy="' + vEdgeY(0.6) + '" r="3.5" fill="' + MUTED + '"/>' +
+    lab(100, 220, 'Có diệp lục', 'Has chlorophyll', GREEN, 18) + lab(290, 220, 'Viền trắng: ?', 'White edge: ?', ORANGE, 18), 256);
+  var picVariegatedResult = card(
+    vLeaf(C.pale, 'starch-pale', C.starch, 'starch-blue', '#a5b4fc') +
+    '<rect x="24" y="200" width="22" height="22" rx="4" fill="' + C.starch + '"/>' +
+    lab(56, 218, 'Xanh tím: có tinh bột', 'Blue-black: starch', C.starch, 18, 'start') +
+    '<rect x="24" y="250" width="22" height="22" rx="4" fill="' + C.pale + '" stroke="#a16207" stroke-width="2"/>' +
+    lab(56, 268, 'Vàng nhạt: không tinh bột', 'Pale yellow: no starch', '#a16207', 18, 'start'), 300);
+
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.4 "Matter Cycling and Photosynthesis", CC BY-NC 4.0; words and pictures our own) */
+  /* practice: the same strip of the leaf under black paper (left) or under clear glass (right). Plain green leaves: no result shown. */
+  var GL = { y0: 142, len: 170, half: 46, ta: 0.4, tb: 0.62 };
+  var picGlass = card(
+    sun(200, 34, 16, 10, 9) +
+    leaf(18, GL.y0, GL.len, GL.half, { cls: 'leaf' }) + D.band(18, GL.y0, GL.len, GL.half, GL.ta, GL.tb, '#111827', 'paper') +
+    leaf(212, GL.y0, GL.len, GL.half, { cls: 'leaf' }) +
+    '<rect class="glass" x="' + n1(212 + GL.len * GL.ta - 4) + '" y="' + (GL.y0 - GL.half - 4) + '" width="' + n1(GL.len * (GL.tb - GL.ta) + 8) + '" height="' + (2 * GL.half + 8) + '" rx="4" fill="#e0f2fe" fill-opacity="0.6" stroke="#38bdf8" stroke-width="2.5"/>' +
+    arrow(176, 50, n1(18 + GL.len * 0.51), n1(GL.y0 - D.leafW(0.51, GL.half) - 4), '#eab308', 3, '6 5') +
+    arrow(224, 50, n1(212 + GL.len * 0.51), n1(GL.y0 - D.leafW(0.51, GL.half) - 4), '#eab308', 3, '6 5') +
+    lab(103, 222, 'Giấy đen', 'Black paper', INK, 18) + lab(290, 222, 'Kính trong', 'Clear glass', BLUE, 18) +
+    lab(366, 230, '?', '?', RED, 30), 256);
+
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
@@ -452,6 +493,22 @@
             { svg: picPondweed, alt: q('Hai cốc nước có cành rong trong ống nghiệm úp ngược. Cốc A trong tối không có khí. Cốc B ngoài nắng có bọt khí và khí oxygen tụ ở đáy ống.', 'Two glasses with pondweed in upside-down test tubes. Glass A in the dark: no gas. Glass B in the sun: bubbles, and oxygen collects at the top of the tube.'),
               text: q('Cành rong đuôi chó ngoài nắng nhả bọt khí. Đưa que đóm tàn đỏ vào thì que bùng cháy, đó chính là **oxygen**.', 'Pondweed in the sun gives off bubbles. A glowing splint put into the gas bursts into flame: it is **oxygen**.') }
           ] },
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own): predict, then see the white-edged leaf after iodine */
+          { type: 'check', question: { id: 'b7-pho-chk-predict-variegated', type: 'mcq', kind: 'predict',
+            figure: { svg: picVariegated, alt: q('Chiếc lá cây cảnh ngoài nắng có phần ruột màu xanh ghi có diệp lục và phần viền trắng gắn dấu hỏi.', 'A sunlit variegated leaf with a green centre labelled chlorophyll and a white edge marked with a question mark.') },
+            prompt: q('Lá cây cảnh có viền trắng, phần trắng không có diệp lục. Để cây trong tối 2 ngày, rồi phơi nắng cả lá. Thử iodine, viền trắng sẽ thế nào?', 'A houseplant leaf has a white edge with no chlorophyll. After 2 days in the dark and then sunlight on the whole leaf, how does the white edge react to iodine?'),
+            options: [
+              { text: q('Không xanh tím, vì thiếu diệp lục nên không tạo tinh bột', 'Does not turn blue-black, since lacking chlorophyll means no starch is made'), correct: true,
+                feedback: q('Đúng. Quang hợp cần cả ánh sáng và diệp lục. Viền trắng không có diệp lục nên dù được phơi nắng cũng không tạo được tinh bột.', 'Right. Photosynthesis needs both light and chlorophyll. The white edge lacks chlorophyll, so it makes no starch even in sunlight.') },
+              { text: q('Xanh tím như phần xanh, vì cũng được phơi nắng', 'Turns blue-black like the green part, because it also gets sunlight'),
+                feedback: q('Có ánh sáng vẫn chưa đủ. Lá cần chất màu xanh diệp lục để hấp thụ ánh sáng; viền trắng thiếu diệp lục nên không tạo tinh bột.', 'Sunlight alone is not enough. Leaves need green chlorophyll to absorb light; the white edge lacks chlorophyll and makes no starch.') },
+              { text: q('Không xanh tím, vì phần trắng không nhận được nước', 'Does not turn blue-black, because the white part receives no water'),
+                feedback: q('Gân lá vẫn đưa nước tới khắp phiến lá kể cả phần viền. Viền trắng không tạo tinh bột là do không có diệp lục hấp thụ ánh sáng.', 'Leaf veins carry water across the whole blade including the edge. The white edge makes no starch because it lacks chlorophyll.') }
+            ],
+            explain: q('Dự đoán trước khi xem kết quả: thiếu diệp lục, phần viền trắng không hấp thụ được ánh sáng nên không quang hợp tạo tinh bột.', 'Predict before checking: without chlorophyll, the white edge cannot absorb light, so it cannot photosynthesise or make starch.') } },
+          { type: 'figure', svg: picVariegatedResult,
+            alt: q('Chiếc lá viền trắng sau khi thử iodine: phần ruột chuyển xanh tím do có tinh bột, phần viền chỉ có màu vàng nhạt.', 'The variegated leaf after iodine testing: the centre turns blue-black showing starch, while the edge stays pale yellow.'),
+            caption: q('Kết quả (minh hoạ): phần xanh chuyển xanh tím, viền trắng chỉ vàng nhạt. Thiếu diệp lục, lá không tạo được tinh bột.', 'Result (illustrative): the green part turns blue-black while the white edge stays pale yellow. Without chlorophyll, leaves make no starch.') },
           { type: 'callout', kind: 'warning', text: q('Thí nghiệm thật dùng đèn công suất lớn, cồn đun sôi và que đóm có lửa. Con chỉ làm ở lớp, cùng thầy cô. Ở nhà không đun cồn, không nếm hay nghịch dung dịch iodine.',
             'The real practical uses a powerful lamp, boiling alcohol and a glowing splint. Do it only at school, with your teacher. At home, never heat alcohol, and never taste or play with iodine solution.') },
           { type: 'callout', kind: 'model', text: q('Cây cũng hô hấp suốt ngày đêm và thải ra khí carbon dioxide. Ban ngày quang hợp mạnh hơn nên cây nhả ra nhiều oxygen hơn. Con sẽ học ở bài Hô hấp tế bào.',
@@ -520,6 +577,20 @@
               { text: q('Không đổi, vì rong vẫn có đủ nước', 'No change, because the pondweed still has water'), feedback: q('Chỉ đủ nước thôi chưa đủ. Ở nhà máy lá, giảm ánh sáng thì số bọt giảm ngay dù nước vẫn đủ.', 'Water alone is not enough. In the leaf factory, less light meant fewer bubbles even with enough water.') }
             ],
             explain: q('Khi ánh sáng là yếu tố thiếu nhất, ánh sáng càng yếu thì quang hợp càng chậm.', 'When light is the factor in shortest supply, weaker light means slower photosynthesis.') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.4 "Matter Cycling and Photosynthesis", CC BY-NC 4.0; words and pictures our own) */
+          { id: 'b7-pho-whatif-glass-cover', type: 'mcq', kind: 'what-if',
+            figure: { svg: picGlass, alt: q('So sánh hai lá ngoài nắng: bên trái bịt giấy đen chặn ánh sáng, bên phải áp miếng kính trong ở mặt trên cho ánh sáng xuyên qua và có dấu hỏi.', 'Comparison of two sunlit leaves: left covered with black paper blocking light, right with clear glass on top letting light through and marked ?.') },
+            prompt: q('Làm lại thí nghiệm bịt giấy đen, nhưng thay giấy đen bằng miếng kính trong áp lên mặt trên lá. Thử iodine, phần lá dưới kính thế nào?', 'Repeat the black-paper leaf test, replacing black paper with clear glass pressed on the top surface of the leaf. After iodine, how does the part under glass look?'),
+            options: [
+              { text: q('Chuyển xanh tím, vì ánh sáng xuyên qua kính tới lá', 'Turns blue-black, because sunlight passes through the glass to the leaf'), correct: true,
+                feedback: q('Đúng. Kính trong cho ánh sáng xuyên qua tới diệp lục, trong khi khí carbon dioxide vẫn vào qua khí khổng mặt dưới nên lá vẫn tạo tinh bột.', 'Right. Clear glass lets light reach chlorophyll, while carbon dioxide still enters through stomata on the underside, so starch is still made.') },
+              { text: q('Không đổi màu, vì cứ bị che là lá ngừng quang hợp', 'Does not change colour, because anything covering a leaf stops photosynthesis'),
+                feedback: q('Quang hợp chỉ ngừng khi thiếu ánh sáng, nước, khí carbon dioxide hoặc diệp lục, chứ không phải cứ có vật đặt lên trên. Kính trong không chặn ánh sáng.', 'Photosynthesis stops only when light, water, carbon dioxide, or chlorophyll is missing, not just from any cover. Clear glass lets light through.') },
+              { text: q('Không đổi màu, vì kính chặn khí carbon dioxide vào lá', 'Does not change colour, because glass blocks carbon dioxide from entering'),
+                feedback: q('Miếng kính chỉ áp lên mặt trên lá, còn đa số cây có nhiều khí khổng ở mặt dưới lá nên khí carbon dioxide vẫn đi vào bình thường.', 'The glass only covers the upper side, while most plants have more stomata on the lower surface, so carbon dioxide still enters normally.') }
+            ],
+            explain: q('Ánh sáng xuyên qua kính trong tới lá và khí carbon dioxide vẫn vào qua mặt dưới lá, nên phần lá dưới kính vẫn tạo tinh bột và chuyển xanh tím.', 'Light passes through clear glass and carbon dioxide still enters underneath, so the leaf area under glass makes starch and turns blue-black.') },
 
           { id: 'p-saturate', type: 'mcq', kind: 'what-if',
             prompt: q('Một chậu cây đủ nước, ở 30 °C, đặt ngoài nắng mạnh. Nếu tăng thêm khí carbon dioxide quanh lá (chưa tới mức gây ngộ độc) thì sao?', 'A well-watered plant at 30 °C stands in strong sun. What if more carbon dioxide is added around the leaves (not enough to poison it)?'),

@@ -64,8 +64,31 @@
     };
   }
 
+  /* Added 11/12/2026 (idea only from PhET Interactive Simulations, University of Colorado Boulder, "Build an Atom", HTML latest released from 29/03/2026, CC BY-NC 4.0, https://phet.colorado.edu/en/simulations/build-an-atom; words and pictures our own) */
+  var figRightOfNa = card(rect(68, 52, 110, 116, '#fff7ed', AMBER) + label(123, 84, '11', '11', AMBER, 22) +
+    label(123, 126, 'Na', 'Na', INK, 34) + label(123, 156, '11 p', '11 p', '#dc2626', 20) +
+    KL.svg.arrow(184, 110, 216, 110, TEAL, 4) +
+    rect(222, 52, 110, 116, '#fff7ed', AMBER) + label(277, 84, '?', '?', AMBER, 22) +
+    label(277, 126, 'Mg', 'Mg', INK, 34) + label(277, 156, '? p', '? p', '#dc2626', 20), 220);
+  var figRowOF = card(label(58, 112, 'Hàng 2', 'Row 2', TEAL, 23) +
+    rect(112, 58, 104, 104, '#eff6ff', BLUE) + label(164, 86, '8', '8', BLUE, 20) + label(164, 140, 'O', 'O', INK, 40) +
+    rect(228, 58, 104, 104, '#eff6ff', BLUE) + label(280, 86, '9', '9', BLUE, 20) + label(280, 140, 'F', 'F', INK, 40) +
+    KL.svg.arrow(112, 184, 332, 184, TEAL, 4) + label(360, 194, '?', '?', TEAL, 28), 220);
+  var figCellK = card(rect(130, 26, 140, 168, '#fff7ed', AMBER) + label(200, 58, '19', '19', AMBER, 22) +
+    label(200, 106, 'K', 'K', INK, 40) + label(200, 140, 'potassium', 'potassium', AMBER, 20) +
+    '<rect x="152" y="154" width="96" height="32" rx="8" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+    label(200, 177, '≈ 39', '≈ 39', TEAL, 22), 220);
+  var figHLeft = card(rect(148, 22, 104, 52, '#eff6ff', BLUE) + label(200, 56, '1 · H', '1 · H', BLUE, 22) +
+    rect(148, 84, 104, 52, '#fff7ed', AMBER) + label(200, 118, '3 · Li', '3 · Li', AMBER, 22) +
+    rect(148, 146, 104, 52, '#fff7ed', AMBER) + label(200, 180, '11 · Na', '11 · Na', AMBER, 22) +
+    label(290, 58, '?', '?', BLUE, 30) + label(318, 140, 'Kim loại', 'Metal', AMBER, 23), 220);
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
-    id: 'c7-periodic-table', version: 3, minutes: 20,
+    id: 'c7-periodic-table', version: 4, minutes: 20,
     summary: q('Mỗi nguyên tố có một địa chỉ. Con thử tìm sodium rồi đọc hàng và cột của nó.', 'Every element has an address. Find sodium and read its row and column.'),
     terms: [
       q('ô nguyên tố', 'element cell'), q('số hiệu nguyên tử', 'atomic number'),
@@ -134,11 +157,23 @@
               [q('Li và Na chung hàng', 'Li and Na share a row'), q('Li ở chu kì 2, Na ở chu kì 3.', 'Li is in period 2 and Na is in period 3.')],
               [q('Cột cho biết số proton', 'A column gives the proton count'), q('Số proton đọc ở ô riêng của mỗi nguyên tố.', 'Read the proton count from each individual element cell.')]
             ], q('Li và Na chung nhóm IA. Chúng nằm ở hai chu kì khác nhau.', 'Li and Na share group IA. They belong to two different periods.')),
+          mcFull('c7-pt-err-period-group-o-f', 'find-error', q('Nhìn hai ô O (số 8) và F (số 9) nằm cạnh nhau trên hàng ngang thứ 2, bạn Minh nói O và F cùng nhóm 2. Minh nhầm ở đâu?', 'Seeing cells O (8) and F (9) side by side on horizontal row 2, Minh says O and F are in group 2. What is Minh\'s mistake?'),
+            { svg: figRowOF, alt: q('Hai ô O số 8 và F số 9 đặt cạnh nhau trên hàng ngang thứ 2, phía dưới có mũi tên ngang đánh dấu hỏi.', 'Two cells, O (8) and F (9), side by side on row 2, with a horizontal arrow below marked ?.') }, [
+              [q('Hàng ngang là chu kì; O và F cùng chu kì 2, khác nhóm', 'A horizontal row is a period; O and F share period 2, not a group'), q('Đúng. Hàng ngang chỉ chu kì, còn cột dọc mới là nhóm; O và F đứng cùng hàng 2 nên cùng chu kì 2.', 'Right. Horizontal rows are periods and vertical columns are groups; O and F share row 2, so they are in period 2.')],
+              [q('O và F cùng nhóm vì cả hai đều là phi kim', 'O and F share a group because both are nonmetals'), q('Nhiều cột khác nhau đều chứa phi kim. Muốn cùng nhóm, hai nguyên tố phải nằm trên cùng một cột dọc.', 'Several different columns contain nonmetals. To share a group, two elements must sit in the same vertical column.')],
+              [q('O và F không cùng chu kì vì số proton khác nhau', 'O and F are not in the same period because their proton counts differ'), q('Các nguyên tố cùng chu kì luôn có số proton tăng dần từ trái sang phải; O (8) và F (9) đều thuộc chu kì 2.', 'Elements in one period always increase in proton count from left to right; O (8) and F (9) are both in period 2.')]
+            ], q('Trên bảng tuần hoàn, hàng ngang là chu kì, cột dọc là nhóm. O và F nằm cùng hàng ngang thứ 2 nên cùng chu kì 2 nhưng khác nhóm.', 'On the periodic table, horizontal rows are periods and vertical columns are groups. O and F share row 2, so they share period 2 but sit in different groups.')),
           mc('p-right', 'what-if', q('Từ ô Cl sang ngay ô bên phải, con gặp nguyên tố thuộc loại nào?', 'If you move one cell to the right from Cl, what type of element do you reach?'),
             q('Khí hiếm', 'Noble gas'), [
               [q('Kim loại', 'Metal'), q('Đa số kim loại ở phía trái và giữa.', 'Most metals are on the left and in the centre.')],
               [q('Phi kim như Cl', 'Nonmetal such as Cl'), q('Cl nằm ngay trước cột khí hiếm.', 'Cl is immediately before the noble gas column.')]
             ], q('Ô bên phải Cl là Ar. Ar thuộc cột khí hiếm.', 'Ar is to the right of Cl. Ar is in the noble gas column.')),
+          mcFull('c7-pt-whatif-right-of-na', 'what-if', q('Trên bảng tuần hoàn, ô Na ghi số hiệu 11. Nếu dịch sang ô kế bên phải là Mg, số proton của nguyên tử thay đổi thế nào?', 'On the periodic table, the Na cell has atomic number 11. If you move one cell right to Mg, how does the proton count change?'),
+            { svg: figRightOfNa, alt: q('Hai ô liền kề Na ghi 11 proton và mũi tên sang phải chỉ ô Mg có dấu hỏi ở số hiệu và số proton.', 'Two adjacent cells showing Na with 11 protons and an arrow pointing right to Mg with question marks for number and protons.') }, [
+              [q('Tăng thêm 1 proton, từ 11 lên 12', 'Increases by 1 proton, from 11 to 12'), q('Đúng. Ô kế bên phải tăng số hiệu nguyên tử thêm 1, mà số hiệu bằng số proton nên tăng từ 11 lên 12.', 'Right. The next cell to the right increases atomic number by 1, and atomic number equals protons, so 11 becomes 12.')],
+              [q('Giữ nguyên 11 proton vì nằm trên cùng một hàng', 'Stays at 11 protons because both are in one row'), q('Cùng hàng (cùng chu kì) chỉ có cùng số lớp electron, còn số proton tăng dần 1 đơn vị từ trái sang phải.', 'Sharing a row (period) means the same number of electron shells, while proton count increases by 1 from left to right.')],
+              [q('Tăng 1 amu (23 lên 24), proton giữ nguyên', 'Increases by 1 amu (23 to 24), protons stay unchanged'), q('23 và 24 là khối lượng nguyên tử theo amu, còn ô kế bên phải luôn tăng số hiệu (số proton) thêm 1 từ 11 lên 12.', '23 and 24 are atomic masses in amu; moving one cell right always increases atomic number (protons) by 1, from 11 to 12.')]
+            ], q('Các ô trong bảng tuần hoàn xếp theo chiều tăng dần số hiệu nguyên tử (số proton), nên ô kế bên phải luôn nhiều hơn 1 proton.', 'Cells are ordered by increasing atomic number (proton count), so the cell immediately to the right always has 1 more proton.')),
           mc('p-shell', 'explain', q('Na và Cl cùng ở chu kì 3. Mỗi nguyên tử có mấy lớp electron?', 'Na and Cl are in period 3. How many occupied electron shells does each atom have?'),
             q('Ba lớp', 'Three shells'), [
               [q('Một lớp', 'One shell'), q('Số lớp electron đọc theo số chu kì.', 'Read the occupied shell count from the period number.')],
@@ -158,7 +193,19 @@
             q('Cột khí hiếm', 'Noble gas column'), [
               [q('Vùng kim loại ở giữa', 'Metal region in the middle'), q('He nằm tận bên phải, ở cột khí hiếm.', 'He is on the far right, in the noble gas column.')],
               [q('Cùng ô với hydrogen', 'In the same cell as hydrogen'), q('Hydrogen là H, có ô riêng.', 'Hydrogen is H and has its own cell.')]
-            ], q('Helium thuộc nhóm VIIIA, cột ngoài cùng bên phải.', 'Helium belongs to group VIIIA, the far-right column.'))
+            ], q('Helium thuộc nhóm VIIIA, cột ngoài cùng bên phải.', 'Helium belongs to group VIIIA, the far-right column.')),
+          mcFull('c7-pt-apply-cell-k', 'real-world', q('Trên bảng dinh dưỡng trái chuối ghi potassium (kí hiệu K). Tra ô nguyên tố thấy ghi số 19 ở trên và ≈ 39 ở dưới. Số ≈ 39 cho biết gì?', 'A banana nutrition label lists potassium (symbol K). Its periodic-table cell shows 19 at the top and ≈ 39 at the bottom. What does ≈ 39 mean?'),
+            { svg: figCellK, alt: q('Ô nguyên tố potassium ghi 19 ở trên, kí hiệu K ở giữa và số xấp xỉ 39 ở dưới nằm trong khung nét đứt.', 'Potassium element cell showing 19 at the top, symbol K in the middle, and ≈ 39 highlighted at the bottom.') }, [
+              [q('Khối lượng nguyên tử của K xấp xỉ 39 amu', 'The atomic mass of K is about 39 amu'), q('Đúng. Số 19 là số hiệu nguyên tử (số proton), còn số ≈ 39 ở dưới là khối lượng nguyên tử tính theo amu.', 'Right. 19 is the atomic number (proton count), while ≈ 39 at the bottom is the atomic mass in amu.')],
+              [q('Nguyên tử K có 39 proton trong hạt nhân', 'A K atom has 39 protons in its nucleus'), q('Số proton của K là 19 (số hiệu nguyên tử ở trên), không phải 39.', 'K has 19 protons (the atomic number at the top), not 39.')],
+              [q('Nguyên tố K nằm ở chu kì 39', 'Potassium belongs to period 39'), q('Bảng tuần hoàn không có chu kì 39; K ở chu kì 4, còn 39 là khối lượng nguyên tử theo amu.', 'There is no period 39; K is in period 4, and 39 is its atomic mass in amu.')]
+            ], q('Trong ô nguyên tố, số hiệu nguyên tử (19) cho biết số proton, còn số ở dưới (≈ 39) là khối lượng nguyên tử tính bằng amu.', 'In an element cell, the atomic number (19) gives the proton count, while the bottom number (≈ 39) is the atomic mass in amu.')),
+          mcFull('c7-pt-apply-h-left', 'real-world', q('Trên bảng tuần hoàn, ô H đứng ở góc trên bên trái, ngay phía trên các kim loại Li, Na, K. Vì sao không gọi H là kim loại?', 'On the periodic table, H sits at the top left, right above metals Li, Na, and K. Why is H not classified as a metal?'),
+            { svg: figHLeft, alt: q('Cột gồm ô H màu xanh ở trên đánh dấu hỏi, ngay dưới là ô Li và Na màu cam ghi kim loại.', 'Column showing blue cell H at the top marked ?, above orange cells Li and Na labelled Metal.') }, [
+              [q('Vì H là phi kim dù đứng ở phía bên trái bảng', 'Because H is a nonmetal even though it sits on the left'), q('Đúng. Đa số nguyên tố bên trái là kim loại, nhưng hydrogen là ngoại lệ vì nó là phi kim.', 'Right. Most elements on the left are metals, but hydrogen is an exception: it is a nonmetal.')],
+              [q('Vì H là khí hiếm giống He ở cột ngoài cùng', 'Because H is a noble gas like He in the far-right column'), q('Khí hiếm nằm ở cột ngoài cùng bên phải (He, Ne, Ar). Hydrogen là phi kim, không phải khí hiếm.', 'Noble gases sit in the far-right column (He, Ne, Ar). Hydrogen is a nonmetal, not a noble gas.')],
+              [q('Vì H có 2 proton nên không thuộc nhóm IA', 'Because H has 2 protons and does not belong to group IA'), q('Hydrogen có 1 proton (số hiệu 1); 2 proton là của helium (He).', 'Hydrogen has 1 proton (atomic number 1); 2 protons belongs to helium (He).')]
+            ], q('Hydrogen nằm bên trái bảng tuần hoàn nhưng lại là phi kim. Đây là ngoại lệ cần nhớ khi nhìn vùng kim loại.', 'Hydrogen sits on the left side of the periodic table yet is a nonmetal, an important exception to the left-side metal region.'))
         ]
       },
       review: {

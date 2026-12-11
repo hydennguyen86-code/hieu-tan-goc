@@ -255,9 +255,20 @@
   })();
 
 
+  /* Added 11/12/2026 (Tự soạn: own "valence hooks" idea; words and pictures our own) */
+  var figCaToNa = (function () {
+    var Ca = { x: 70, y: 62 }, Cl1 = { x: 170, y: 34 }, Cl2 = { x: 170, y: 90 }, s = '';
+    s += bond(Ca, Cl1) + bond(Ca, Cl2) + atomC(Ca.x, Ca.y, 'Ca', 24, 'A', 18) + atomC(Cl1.x, Cl1.y, 'Cl', 20, 'O', 18) + atomC(Cl2.x, Cl2.y, 'Cl', 20, 'O', 18);
+    s += L(300, 70, 'CaCl₂', PURPLE, 26) + seg(20, 122, 380, 122, '#cbd5e1', 2, '6 5');
+    s += hand(70, 170, 24, 0, TEAL) + atomC(70, 170, 'Na', 24, 'A', 18);
+    s += hand(200, 170, 20, 180, BRED) + atomC(200, 170, 'Cl', 20, 'O', 18);
+    s += '<rect x="262" y="140" width="76" height="60" rx="12" fill="#fff" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' + L(300, 182, '?', PURPLE, 34);
+    return pic(s);
+  })();
+
   KL.registerLesson({
     id: 'c7-valence',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Vì sao nước là H₂O mà không phải HO hay H₃O? Mỗi nguyên tử có một số "tay" nhất định, và trong hợp chất không tay nào được để thừa.', en: 'Why is water H₂O and not HO or H₃O? Each atom has a set number of "hands", and in a compound no hand is left free.' },
 
@@ -435,6 +446,17 @@
               { text: { vi: 'Fe₂O₂', en: 'Fe₂O₂' }, feedback: { vi: 'Hai chỉ số 2 và 2 có ước chung nào không? Con chia cả hai cho ước chung đó thử xem.', en: 'What common factor do the two subscripts 2 and 2 share? Try dividing both by it.' } }
             ],
             explain: { vi: 'Cùng hai nguyên tố nhưng khác hoá trị sẽ cho hai hợp chất khác nhau với công thức khác nhau.', en: 'The same two elements with different valences give two different compounds with different formulas.' } },
+
+          { id: 'c7-val-whatif-ca-to-na', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Trong CaCl₂, 1 Ca (2 tay) nối 2 Cl (1 tay). Nếu thay Ca bằng Na (1 tay), giữ Cl, công thức là gì?', en: 'In CaCl₂, 1 Ca (2 hands) joins 2 Cl (1 hand). If Na (1 hand) replaces Ca while keeping Cl, what is the formula?' },
+            figure: { svg: figCaToNa,
+              alt: { vi: 'Hàng trên là hình nắm tay CaCl₂ gồm một Ca hai tay nối hai Cl một tay; hàng dưới là thẻ Na một tay đối diện Cl một tay và dấu hỏi.', en: 'Top row shows CaCl₂ with one 2-hand Ca joining two 1-hand Cl; bottom row shows 1-hand Na facing 1-hand Cl with a question mark.' } },
+            options: [
+              { text: { vi: 'NaCl', en: 'NaCl' }, correct: true, feedback: { vi: 'Đúng. Na(I) có 1 tay và Cl(I) có 1 tay; chỉ cần 1 Na nối với 1 Cl là vừa khít (1 × 1 = 1 × 1), viết NaCl.', en: 'Right. Na(I) has 1 hand and Cl(I) has 1 hand; 1 Na matches 1 Cl evenly (1 × 1 = 1 × 1), giving NaCl.' } },
+              { text: { vi: 'NaCl₂', en: 'NaCl₂' }, feedback: { vi: 'Con giữ nguyên chỉ số 2 của Cl từ CaCl₂ nên bị lệch tay. Bên Na có 1 × 1 = 1, còn bên Cl có 2 × 1 = 2.', en: 'Keeping Cl\'s subscript 2 from CaCl₂ leaves hands unmatched: Na gives 1 × 1 = 1 while Cl gives 2 × 1 = 2.' } },
+              { text: { vi: 'Na₂Cl', en: 'Na₂Cl' }, feedback: { vi: 'Na₂Cl cho bên Na 2 × 1 = 2 tay, còn bên Cl chỉ có 1 × 1 = 1 tay nên dư 1 tay nối.', en: 'Na₂Cl gives 2 × 1 = 2 hands on Na against 1 × 1 = 1 hand on Cl, leaving 1 hand unmatched.' } }
+            ],
+            explain: { vi: 'Thay Ca (2 tay) bằng Na (1 tay) khi ghép với Cl (1 tay) thì chỉ cần 1 Na cho mỗi 1 Cl, nên công thức là NaCl.', en: 'Replacing Ca (2 hands) with Na (1 hand) when pairing with Cl (1 hand) needs just 1 Na per Cl, giving NaCl.' } },
 
           { id: 'p-silane', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Silicon (Si) ở nhóm IVA, chu kì 3, có 4 electron lớp ngoài cùng. Nó liên kết với hydrogen để tạo silane SiH₄. Si dùng chung mấy cặp electron, và hoá trị của nó là bao nhiêu?', en: 'Silicon (Si) is in group IVA, period 3, with 4 outer electrons. It bonds with hydrogen to make silane, SiH₄. How many electron pairs does Si share, and what is its valence?' },

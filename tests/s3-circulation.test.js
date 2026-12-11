@@ -52,7 +52,8 @@ test('circulation lesson is bilingual and all answer keys agree with the science
     'p-rest': 'Máu vẫn đi khắp cơ thể',
     'p-lung': 'Khí ô-xi',
     'a-compare': 'Để so sánh hai lần cho công bằng',
-    'a-habit': 'Chơi vận động vừa sức'
+    'a-habit': 'Chơi vận động vừa sức',
+    's3-cr-whatif-after-rest': 'Chậm dần lại như lúc ngồi yên'
   };
   const qs = [...steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question),
     ...steps.practice.questions, ...steps.apply.questions].filter((q) => !['open', 'classify', 'order'].includes(q.type));
@@ -62,4 +63,28 @@ test('circulation lesson is bilingual and all answer keys agree with the science
     assert.equal(correct.length, 1, question.id);
     assert.equal(correct[0].text.vi, answers[question.id], question.id);
   }
+});
+
+/* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 20): câu s3-cr-whatif-after-rest (bước 5), đổi một dữ kiện
+ * so với hook (thêm: ngồi nghỉ yên một lúc). Hình không vẽ nhịp, chỉ có dấu hỏi. */
+test('nguồn mở đợt 3: after running, resting slows the heart back; the picture only asks', () => {
+  assert.equal(lesson.version, 6);
+  const P = steps.practice.questions;
+  const qn = P.find((x) => x.id === 's3-cr-whatif-after-rest');
+  assert.ok(qn && qn.kind === 'what-if');
+  assert.equal(P.indexOf(qn), P.findIndex((x) => x.id === 'p-lung') + 1);
+  assert.ok(P.length >= 4 && P.length <= 8);
+  assert.match(qn.explain.vi, /ô-xi/);
+  assert.doesNotMatch(JSON.stringify(qn.options), /Ngừng đập/, 'not the "stops beating" myth again');
+  const words = (t) => t.split(/\s+/).filter(Boolean).length;
+  assert.ok(words(qn.prompt.vi) <= 22);
+  qn.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10); assert.ok(words(o.feedback.vi) <= 25); });
+  const svg = qn.figure.svg;
+  ['runner', 'bench', 'sitter'].forEach((c) => assert.match(svg, new RegExp('class="' + c + '"')));
+  assert.doesNotMatch(svg, /pulse-dot/, 'no beats drawn: the answer is not shown');
+  assert.match(svg, />Ngồi nghỉ: \?</);
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
+  });
 });

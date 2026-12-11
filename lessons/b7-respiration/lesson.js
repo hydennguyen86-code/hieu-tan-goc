@@ -285,7 +285,7 @@
 
   KL.registerLesson({
     id: 'b7-respiration',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Phải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?',
       'Sprouting beans in a closed box turn limewater cloudy. Do plants also "breathe out" carbon dioxide? Where does every living cell get its energy?'),
@@ -550,6 +550,20 @@
             ],
             explain: q('Càng nhiều nước, hạt hô hấp càng mạnh. Vì thế phải phơi, sấy khô hạt trước khi cất.', 'The more water, the faster grains respire. That is why grains are dried before storing.') },
 
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3 "Metabolic Reactions", CC BY-NC 4.0; words and pictures our own) */
+          { id: 'b7-rsp-whatif-sealed-jar', type: 'mcq', kind: 'what-if',
+            figure: { svg: picSealedJar(), alt: q('Hai lọ thuỷ tinh đựng hạt đậu xanh mới nhú mầm giống nhau ở thời điểm ban đầu: lọ A đậy nắp kín và lọ B mở nắp, đều có dấu hỏi.', 'Two glass jars holding identical newly sprouting mung beans at the start: jar A sealed with a lid and jar B open, both marked ?.') },
+            prompt: q('Cho hai nắm hạt đậu xanh ẩm đang nảy mầm vào hai lọ giống nhau: lọ A đậy nắp kín, lọ B mở nắp thoáng. Sau vài ngày, hạt ở lọ A sẽ ra sao?', 'Place two equal handfuls of damp sprouting mung beans in identical jars: jar A is sealed airtight, jar B stays open. After several days, what happens in jar A?'),
+            options: [
+              { text: q('Mầm yếu dần rồi ngừng lớn vì hạt dùng hết oxygen trong lọ kín', 'Sprouts weaken and stop growing as seeds use up oxygen inside'), correct: true,
+                feedback: q('Đúng. Hạt đang nảy mầm hô hấp rất mạnh nên nhanh chóng dùng cạn oxygen và tích nhiều carbon dioxide trong lọ kín, khiến mầm ngừng phát triển.', 'Right. Sprouting seeds respire rapidly, using up the trapped oxygen and building up carbon dioxide in the sealed jar, so growth stops.') },
+              { text: q('Mầm lọ A mọc dài hơn vì nắp kín giữ hơi ẩm và nhiệt', 'Sprouts in jar A grow taller because the lid traps moisture and heat'),
+                feedback: q('Độ ẩm và nhiệt độ không thể thay thế oxygen. Thiếu oxygen, hô hấp tế bào bị cản trở nên hạt không có đủ năng lượng để lớn.', 'Moisture and warmth cannot replace oxygen. Without oxygen, cellular respiration slows sharply and seeds lack energy to grow.') },
+              { text: q('Hai lọ nảy mầm y hệt nhau vì hạt đậu không cần không khí', 'Both jars sprout identically because bean seeds do not need air'),
+                feedback: q('Mọi tế bào sống đều cần oxygen để phân giải chất hữu cơ lấy năng lượng; chỉ lọ B mở miệng mới liên tục có thêm oxygen.', 'All living cells need oxygen to break down nutrients for energy; only open jar B gets a steady supply of fresh oxygen.') }
+            ],
+            explain: q('Hạt nảy mầm hô hấp tế bào mạnh nên cần nhiều oxygen; trong lọ đậy nắp kín, oxygen cạn dần làm hạt ngừng nảy mầm.', 'Germinating seeds respire intensely and need plenty of oxygen; inside a sealed jar, oxygen runs out and sprouting stalls.') },
+
           { id: 'p-order', type: 'order', kind: 'explain',
             prompt: q('Xếp đường đi của năng lượng từ Mặt Trời đến cơ bắp của con, theo đúng thứ tự.', 'Put the path of energy from the Sun to your muscles in the right order.'),
             items: [
@@ -659,7 +673,21 @@
               { text: q('Cơ thể cần thải bớt oxygen thừa ra ngoài', 'The body must get rid of extra oxygen'),
                 feedback: q('Oxygen không thừa mà bị dùng nhiều hơn. Thứ cần thải nhiều hơn là carbon dioxide.', 'Oxygen is not left over; more of it is used. What must go out faster is carbon dioxide.') }
             ],
-            explain: q('Vận động càng mạnh, tế bào cơ càng cần nhiều ATP, nên hô hấp tế bào tăng, ta phải thở nhanh và sâu hơn.', 'The harder you move, the more ATP your muscle cells need, so cellular respiration speeds up and you breathe faster and deeper.') }
+            explain: q('Vận động càng mạnh, tế bào cơ càng cần nhiều ATP, nên hô hấp tế bào tăng, ta phải thở nhanh và sâu hơn.', 'The harder you move, the more ATP your muscle cells need, so cellular respiration speeds up and you breathe faster and deeper.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+          { id: 'b7-rsp-apply-warm-bag', type: 'mcq', kind: 'real-world',
+            figure: { svg: picWarmBag(), alt: q('Túi nylon buộc kín đựng bó rau dền đặt trên bàn bếp có hình bàn tay chạm vào kèm dấu hỏi (minh hoạ).', 'A tightly tied clear bag of amaranth greens on a kitchen table with a hand touching it and a question mark (illustrative).') },
+            prompt: q('Mẹ mua một túi rau dền buộc kín, để trên bàn bếp đến chiều. Mở túi thấy rau phía trong ấm lên. Vì sao rau ấm lên?', 'Mum buys a tightly tied bag of amaranth greens and leaves it on the kitchen table until afternoon. Opening it, the greens inside feel warm. Why did they warm up?'),
+            options: [
+              { text: q('Tế bào rau vẫn hô hấp, toả nhiệt, túi kín giữ nhiệt lại', 'The vegetable cells still respire, releasing heat trapped by the closed bag'), correct: true,
+                feedback: q('Đúng. Mỗi cọng rau toả rất ít nhiệt, nhưng cả bó xếp chặt trong túi kín thì nhiệt dồn lại nên rau ấm lên.', 'Right. Each stem gives off very little heat, but a packed bunch in a closed bag traps that heat so the greens warm up.') },
+              { text: q('Rau vẫn quang hợp trong túi nên tạo ra nhiệt', 'The greens still photosynthesise inside the bag and create heat'),
+                feedback: q('Trong túi buộc kín trên bàn bếp thiếu ánh sáng mạnh, hơn nữa quang hợp tích trữ năng lượng thành hoá năng chứ không phải nguyên nhân làm rau ấm lên.', 'Photosynthesis stores light energy as chemical energy rather than warming the bag; the warmth comes from ongoing cellular respiration.') },
+              { text: q('Túi nylon tự sinh ra nhiệt khi bị buộc kín', 'The plastic bag generates heat on its own once tied shut'),
+                feedback: q('Túi nylon là vật không sống, không tự sinh nhiệt. Nó chỉ giữ lại lượng nhiệt do tế bào rau bên trong hô hấp toả ra.', 'A plastic bag is non-living and cannot make heat; it only traps the heat released by respiring vegetable cells inside.') }
+            ],
+            explain: q('Tế bào rau tươi vẫn tiếp tục hô hấp tế bào và toả nhiệt; buộc kín túi làm nhiệt tích tụ lại khiến rau bên trong ấm lên.', 'Fresh vegetable cells keep respiring and releasing heat; tying the bag traps that heat so the greens inside feel warm.') }
         ],
         mission: q('Con làm cùng bố mẹ nhé. Lấy hai nắm rau cải giống nhau, cân hoặc ước lượng như nhau. Một nắm cho vào túi, cất ngăn mát tủ lạnh; một nắm để trên bàn bếp. Sau 2 ngày, nắm nào héo hơn, nhẹ hơn? Con giải thích bằng hô hấp tế bào.',
           'Do this with a parent. Take two equal handfuls of the same leafy vegetable. Put one in a bag in the fridge; leave the other on the kitchen table. After 2 days, which one is more wilted and lighter? Explain using cellular respiration.')
@@ -693,6 +721,40 @@
       }
     }
   });
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3 "Metabolic Reactions", CC BY-NC 4.0; words and pictures our own) */
+  /* practice: two identical jars at the START, the same 6 freshly sprouted mung beans in each; jar A has a lid, jar B is open. No result drawn. */
+  /* Declared after KL.registerLesson (function declarations are hoisted) so the vi-roundtrip keys of the older text keep their numbers. */
+  function sproutJar(cx, lidded) {
+    var SEEDS6 = [[-34, 0, -10], [-12, 4, 15], [10, -2, -20], [32, 3, 10], [-22, -14, 25], [20, -16, -5]];
+    var s = rect(cx - 60, 70, 120, 110, '#e0f2fe', '#475569', 14, 3) + line(cx - 52, 82, cx - 52, 168, '#ffffff', 3);
+    s += lidded ? rect(cx - 66, 56, 132, 16, '#f97316', '#9a3412', 4, 2.5) : line(cx - 60, 72, cx + 60, 72, '#475569', 3);
+    SEEDS6.forEach(function (p) { s += D.seed(cx + p[0], 160 + p[1], 'sprouting', p[2]); });
+    return s + T(cx, 128, '?', '?', { size: 30, weight: 800, fill: RED });
+  }
+  function picSealedJar() {
+    return pic(
+      sproutJar(104, true) + sproutJar(296, false) +
+      T(104, 214, 'Lọ A: đậy kín', 'Jar A: sealed', { size: 18, weight: 800, fill: '#9a3412' }) +
+      T(296, 214, 'Lọ B: mở nắp', 'Jar B: open', { size: 18, weight: 800, fill: BLUE }), 246);
+  }
+
+  /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
+  /* apply: a tied bag of amaranth greens on the kitchen table, a hand touching it. No heat marks (that is the answer). */
+  function picWarmBag() {
+    var amaranth = '';
+    [[150, 150, -30], [176, 132, 20], [206, 146, -10], [234, 130, 30], [252, 152, -25], [166, 112, 40], [198, 106, -20], [228, 104, 15], [190, 128, 5]].forEach(function (l) {
+      amaranth += '<ellipse cx="' + l[0] + '" cy="' + l[1] + '" rx="20" ry="11" transform="rotate(' + l[2] + ' ' + l[0] + ' ' + l[1] + ')" fill="#22c55e" stroke="' + GREEN + '" stroke-width="2"/>' +
+        '<ellipse cx="' + l[0] + '" cy="' + l[1] + '" rx="9" ry="4" transform="rotate(' + l[2] + ' ' + l[0] + ' ' + l[1] + ')" fill="#be185d" opacity="0.55"/>';
+    });
+    return pic(
+      rect(20, 172, 360, 14, '#d6a76c', '#92400e', 4) + rect(40, 186, 12, 24, '#b45309', null, 2) + rect(348, 186, 12, 24, '#b45309', null, 2) +
+      amaranth +
+      '<path d="M130,170 Q118,120 146,84 L180,66 L222,66 L256,84 Q284,120 272,170 Z" fill="#e0f2fe" fill-opacity="0.45" stroke="#64748b" stroke-width="2.5"/>' +
+      '<path d="M180,66 Q201,40 222,66" fill="#e0f2fe" fill-opacity="0.45" stroke="#64748b" stroke-width="2.5"/>' + rect(190, 56, 22, 12, '#94a3b8', '#475569', 4, 2) +
+      '<path d="M330,128 L296,128 Q284,128 282,118 L282,104 Q284,96 292,98 L300,104 L300,92 Q302,86 308,88 L310,100 L312,86 Q316,80 322,84 L322,100 L324,90 Q330,86 334,92 L334,124 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>' +
+      T(346, 70, '?', '?', { size: 30, weight: 800, fill: RED }) +
+      T(200, 232, 'Túi rau buộc kín (minh hoạ)', 'A tied bag of greens (illustrative)', { size: 18, weight: 800, fill: INK }), 262);
+  }
 })(typeof window !== 'undefined' ? window : globalThis);
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */
 (function (root) { root.KL.extendLesson("b7-respiration", {

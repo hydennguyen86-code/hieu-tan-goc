@@ -37,9 +37,55 @@
     box(208, 88, 176, 114, RED, '#fee2e2') + lab(296, 126, 'Mất cân bằng', 'Imbalance', RED, 18) + lab(296, 166, 'Phá rừng, ô nhiễm', 'Logging, pollution', INK, 18) +
     box(16, 218, 368, 88, TEAL, '#ccfbf1') + lab(200, 254, 'Xử lí chất thải · Năng lượng sạch', 'Treat waste · Clean energy', TEAL, 18) + lab(200, 286, 'Trồng rừng · Bảo vệ động vật hoang dã', 'Reforest · Protect wildlife', INK, 18), 324);
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, units 7.5 "Ecosystem Dynamics" and 7.6 "Earth's Resources and Human Impact", CC BY-NC 4.0; words and pictures our own) */
+  var PURPLE = '#7c3aed', MUTED = '#64748b';
+  function rice(x, y) {
+    return '<g class="rice"><path d="M' + x + ',' + y + ' l-7,-30 M' + x + ',' + y + ' l0,-36 M' + x + ',' + y + ' l7,-30" stroke="' + GREEN + '" stroke-width="3" stroke-linecap="round"/></g>';
+  }
+  function snail(x, y) {
+    return '<g class="snail"><path d="M' + (x - 13) + ',' + (y + 6) + ' Q' + x + ',' + (y + 11) + ' ' + (x + 14) + ',' + (y + 6) + '" stroke="#a16207" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="' + x + '" cy="' + (y - 2) + '" r="9" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>' +
+      '<path d="M' + x + ',' + (y - 2) + ' m-4,0 a4,4 0 1 1 4,4" stroke="#92400e" stroke-width="1.6" fill="none"/></g>';
+  }
+  function duck(x, y) {
+    return '<g class="duck"><ellipse cx="' + x + '" cy="' + y + '" rx="24" ry="14" fill="#fff" stroke="#475569" stroke-width="2"/>' +
+      '<circle cx="' + (x + 20) + '" cy="' + (y - 16) + '" r="10" fill="#fff" stroke="#475569" stroke-width="2"/>' +
+      '<path d="M' + (x + 29) + ',' + (y - 18) + ' l11,3 l-11,4 z" fill="#f97316"/><circle cx="' + (x + 23) + '" cy="' + (y - 18) + '" r="1.8" fill="' + INK + '"/></g>';
+  }
+  /* a field with many golden apple snails; ducks are added; snails and rice are only "?" */
+  var picDuckSnails = pic(
+    lab(200, 30, '+ Thả vịt', '+ add ducks', BLUE, 18) +
+    box(18, 66, 166, 104, GREEN, '#ecfccb') + box(216, 66, 166, 104, GREEN, '#ecfccb') +
+    rice(44, 150) + rice(100, 150) + rice(156, 150) + snail(54, 100) + snail(98, 92) + snail(142, 104) + snail(70, 136) + snail(126, 140) + snail(164, 124) +
+    arrow(188, 118, 212, 118, BLUE, 4) +
+    rice(244, 150) + rice(352, 150) + duck(282, 116) + lab(342, 112, '?', '?', PURPLE, 30) +
+    lab(101, 196, 'Nhiều ốc', 'Many snails', AMBER, 18) + lab(299, 196, 'Ốc? Lúa?', 'Snails? Rice?', PURPLE, 18) +
+    lab(200, 238, 'minh hoạ', 'illustration', MUTED, 18), 262);
+  function tree(x, y, s, c) {
+    return '<g class="tree" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-4" y="-6" width="8" height="26" fill="#92400e"/>' +
+      '<circle cx="0" cy="-20" r="18" fill="' + (c || '#16a34a') + '" stroke="#14532d" stroke-width="2"/></g>';
+  }
+  function stump(x, y) { return '<rect class="stump" x="' + (x - 7) + '" y="' + (y - 10) + '" width="14" height="10" rx="2" fill="#a16207" stroke="#78350f" stroke-width="1.5"/>'; }
+  function sprout(x, y) { return '<path class="sprout" d="M' + x + ',' + y + ' l0,-26 M' + x + ',' + (y - 16) + ' q-10,-8 -14,-2 M' + x + ',' + (y - 22) + ' q10,-8 14,-2" stroke="' + GREEN + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>'; }
+  /* old forest -> cut down, saplings planted -> how long until balance returns? (the picture does not say) */
+  var picRecovery = pic(
+    lab(200, 24, 'Minh hoạ', 'Illustration', MUTED, 18) +
+    box(10, 54, 110, 116, GREEN, '#f0fdf4') + box(145, 54, 110, 116, AMBER, '#fffbeb') + box(280, 54, 110, 116, PURPLE, '#faf5ff') +
+    tree(40, 140, 1.3, '#15803d') + tree(88, 140, 1.4, '#166534') + tree(64, 150, 1, '#22c55e') +
+    '<path d="M44,74 q5,-6 10,0 q5,-6 10,0 M78,64 q5,-6 10,0 q5,-6 10,0" stroke="' + INK + '" stroke-width="2" fill="none"/>' +
+    arrow(122, 110, 143, 110, RED, 4) +
+    stump(170, 150) + stump(230, 150) + sprout(182, 152) + sprout(200, 152) + sprout(218, 152) +
+    arrow(257, 110, 278, 110, MUTED, 4) +
+    lab(335, 126, '?', '?', PURPLE, 44) +
+    lab(65, 196, 'Rừng già', 'Old forest', GREEN, 18) + lab(200, 196, 'Trồng cây non', 'Saplings planted', AMBER, 18) + lab(335, 196, 'Bao lâu?', 'How long?', PURPLE, 18), 226);
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
     id: 'b8-environment',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Hiểu cân bằng tự nhiên và khống chế sinh học; dự đoán hậu quả khi một thành phần môi trường thay đổi và chọn biện pháp bảo vệ phù hợp.',
       'Understand natural balance and biological control; predict consequences when an environmental component changes and choose matching protection actions.'),
@@ -167,6 +213,22 @@
               { text: q('Các cây lúa tự mọc cao gấp đôi để tránh không bị ốc ăn lá', 'Rice plants instantly double in height to escape the snails'), feedback: q('Lúa non bị ốc bươu vàng cắn phá mạnh, không tự mọc cao né được.', 'Young rice is heavily eaten by golden apple snails.') }
             ],
             explain: q('Sinh vật ngoại lai thiếu thiên địch gây bùng phát số lượng, phá mùa màng và đe doạ đa dạng sinh học bản địa.', 'Invasive species without natural enemies multiply unchecked, harming crops and native biodiversity.') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.5, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-en-whatif-duck-snails', 'what-if', q('Một thửa ruộng đang có nhiều ốc bươu vàng phá lúa (minh hoạ). Nếu nông dân thả đàn vịt ăn ốc vào ruộng, số lượng ốc và cây lúa sẽ đổi thế nào?', 'A rice field has many golden apple snails damaging the crop (illustrative). If farmers release ducks that eat snails into the field, how do snail numbers and rice change?'),
+            { svg: picDuckSnails, alt: q('Ruộng nhiều ốc bươu vàng bên trái, mũi tên thả vịt sang khung ruộng có chú vịt và dấu hỏi về ốc và lúa bên phải (minh hoạ).', 'Snail-filled rice field on the left, arrow adding ducks to a field with a duck and question marks for snails and rice (illustrative).') }, [
+              [q('Ốc bươu vàng giảm mạnh nhờ vịt ăn, lúa ít bị phá hơn', 'Snails drop sharply as ducks eat them, so rice suffers less damage'), q('Đúng. Vịt đóng vai trò thiên địch ăn ốc bươu vàng (ứng dụng khống chế sinh học), giúp giảm số lượng ốc và bảo vệ cây lúa mà ít phải dùng thuốc hoá học.', 'Right. Ducks act as natural predators of golden apple snails (biological control), cutting snail numbers and protecting rice with less chemical pesticide.')],
+              [q('Ốc giảm nhưng lúa bị hại nặng hơn vì vịt ăn lúa', 'Snails drop, but rice suffers worse damage because ducks eat the rice'), q('Vịt thả vào ruộng chủ yếu ăn ốc bươu vàng và côn trùng hại lúa, nên giúp lúa đỡ bị phá hơn.', 'Ducks released into rice fields mainly eat golden apple snails and insect pests, helping protect the rice crop.')],
+              [q('Số ốc giữ nguyên và lúa vẫn bị phá hại y như trước', 'Snail numbers stay unchanged and rice suffers the same damage as before'), q('Khi có thiên địch là vịt ăn ốc, số lượng ốc bươu vàng bị kìm hãm rõ rệt nên mức độ phá hại cây lúa giảm đi.', 'Introducing ducks as predators clearly suppresses snail numbers, reducing damage to the rice crop.')]
+            ], q('Ở câu trước, ốc bươu vàng không có thiên địch nên bùng phát. Thả vịt ăn ốc là thêm thiên địch, nên ốc không bùng phát và lúa được bảo vệ.', 'In the earlier question, golden apple snails surged without predators. Releasing snail-eating ducks adds a predator, so snails do not surge and rice stays protected.')),
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.6, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-en-err-instant-recovery', 'find-error', q('Bạn Tùng nói: “Cứ chặt hết một cánh rừng già rồi trồng ngay cây non thay thế thì chỉ một năm sau cân bằng tự nhiên sẽ hồi phục nguyên vẹn.” Tùng sai ở đâu?', 'Tung says: "Clear-cut an old forest and plant saplings right away, and natural balance will fully recover within one year." Where is Tung wrong?'),
+            { svg: picRecovery, alt: q('Minh hoạ ba khung: rừng già, rừng bị chặt và trồng cây non, rồi dấu hỏi rừng phục hồi sau bao lâu.', 'Illustration in three boxes: an old forest, the cut forest with saplings planted, then a question mark asking how long recovery takes.') }, [
+              [q('Rừng và quần xã cần rất nhiều năm mới phục hồi cân bằng', 'Forests and their communities take many years to rebuild natural balance'), q('Đúng. Cây non cần hàng chục năm mới tạo tán rừng nhiều tầng, đất màu và kéo các loài động vật quay lại; mất cân bằng rất dễ nhưng phục hồi rất lâu.', 'Right. Saplings need decades to form layered canopies, rich soil, and habitats for returning animals; balance is easy to break but slow to rebuild.')],
+              [q('Cây non trồng lại không bao giờ lớn lên thành cây gỗ được nữa', 'Newly planted saplings can never grow into adult trees again'), q('Trồng cây gây rừng là việc làm rất tốt và cây non vẫn lớn lên được, nhưng không thể phục hồi ngay cả hệ sinh thái rừng già chỉ trong một năm.', 'Reforestation is valuable and saplings do grow, yet they cannot restore a full old-growth forest ecosystem in just one year.')],
+              [q('Tùng nói đúng, vì chỉ cần trồng lại đủ số cây là đủ', 'Tung is right, because planting the same number of trees is enough'), q('Cân bằng tự nhiên của rừng không chỉ là đếm số cây; cần rất nhiều năm để cây lớn thành tán rừng nhiều tầng và nhiều loài sinh vật quay về.', 'Forest balance is not just counting trees; it takes decades for trees to form layered canopies and for diverse species to return.')]
+            ], q('Phá vỡ cân bằng tự nhiên diễn ra rất nhanh, còn phục hồi rừng và đa dạng sinh học cần rất nhiều năm nên phải ưu tiên bảo vệ rừng hiện có.', 'Breaking natural balance happens quickly, while restoring forests and biodiversity takes many years, so protecting existing forests is essential.')),
 
           { id: 'b8-en-p3', type: 'classify', kind: 'explain',
             prompt: q('Xếp mỗi hành động vào nhóm **Gây ô nhiễm / mất cân bằng** hoặc **Bảo vệ môi trường**.', 'Sort each action into **Causes pollution / imbalance** or **Protects environment**.'),

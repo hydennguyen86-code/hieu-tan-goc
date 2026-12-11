@@ -491,3 +491,27 @@ test('widget: drawn text is 28px or more inside a 640 frame and stays in the fra
   w.press('mode', 'water');
   findAll(w.host, (n) => n.tag === 'text').forEach((t) => assert.ok(+t.attrs['font-size'] >= 22 || t.attrs.class === 'en', 'water mode keeps big text'));
 });
+
+/* Nguồn mở đợt 3 (11/12/2026, tự soạn): sứa biển 40 kg (đổi một dữ kiện của p-bodywater) và nốt sần đậu tương. */
+test('nguồn mở đợt 3: jellyfish what-if (38 kg) and soybean nodules', () => {
+  assert.ok(L.version >= 6);
+  const P = L.steps.practice.questions, A = L.steps.apply.questions;
+  const right = (q) => q.options.find((o) => o.correct).text.vi;
+  const jf = P.find((q) => q.id === 'b7-wn-whatif-jellyfish');
+  assert.equal(jf.kind, 'what-if');
+  assert.equal(P.indexOf(jf), P.findIndex((q) => q.id === 'p-bodywater') + 1);
+  assert.equal(right(jf), Math.round(40 * 0.95) + ' kg');
+  deepEq(jf.options.map((o) => o.text.vi), ['38 kg', Math.round(40 * 0.7) + ' kg', Math.round(40 * 0.05) + ' kg']);
+  /* water gauges: 100 px tall, filled to the share of water */
+  const g = [...jf.figure.svg.matchAll(/class="water-gauge" data-p="(\d+)" x="[\d.]+" y="([\d.]+)" width="[\d.]+" height="([\d.]+)"/g)].map((r) => [+r[1], +r[2], +r[3]]);
+  deepEq(g.map((x) => x[0]), [70, 95]);
+  g.forEach(([p, y, h]) => { assert.equal(h, p); assert.equal(y + h, 140); });
+  assert.ok(!/>[^<]*38[^<]*</.test(jf.figure.svg), 'the answer is not drawn'); assert.match(jf.figure.svg, />\? kg nước</);
+  const nd = A.find((q) => q.id === 'b7-wn-apply-nodules');
+  assert.equal(nd.kind, 'real-world');
+  assert.equal(A.indexOf(nd), A.findIndex((q) => q.id === 'a-breakfast') + 1);
+  assert.match(right(nd), /^Nốt sần ở rễ đậu/);
+  assert.ok(!/nốt sần/i.test(nd.figure.svg), 'no nodule label in the picture');
+  assert.match(nd.figure.svg, />\?</);
+  [jf, nd].forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
+});

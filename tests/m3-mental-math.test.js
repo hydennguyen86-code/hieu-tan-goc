@@ -100,7 +100,7 @@ test('every question has one skill of this lesson; skills carry T3-PT-3', () => 
 
 test('validator, manifest and course', () => {
   deq(KL.validate.lesson(lesson), []);
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2);
   deq(KL.nodes[id].prerequisites, ['m3-ops-10000', 'm3-ops-100000']);
   assert.match(KL.nodes[id].ref.vi, /cần kiểm/, 'SGK lesson numbers are not guessed');
 });
@@ -138,4 +138,35 @@ test('exam questions: tháng 3 t3-mm-add, tháng 4 t3-mm-zeros and t3-mm-milk, r
   assert.equal(KL.skillMap.tags['exam:toan3-t4']['t3-mm-zeros'], 'mm-zeros');
   assert.equal(KL.skillMap.tags['exam:toan3-t4']['t3-mm-milk'], 'mm-mul-div');
   ['toan3-t3', 'toan3-t4'].forEach((e) => deq(KL.mockExams.validate(KL.mockExams.get(e)), []));
+});
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0, chỉ lấy ý): hình tách số m3-mm-chain-split (bước 3)
+ * và câu m3-mm-apply-way (bước 6). */
+test('nguồn mở đợt 3: split 1 400 to pair round thousands; two ways to add 1 700 + 300', () => {
+  const blocks = steps.why.blocks;
+  assert.ok(blocks.length <= 14);
+  const i = blocks.findIndex((b) => b.id === 'm3-mm-chain-split');
+  assert.equal(i, blocks.length - 1, 'after the division text');
+  assert.equal(blocks[i - 1].type, 'text');
+  const svg = blocks[i].svg;
+  assert.equal(1000 + 400, 1400); assert.equal(400 + 600, 1000); assert.equal(1400 + 600, 2000);
+  ['1 400', '600', '1 000', '400', '400 + 600 = 1 000', '1 000 + 1 000 = 2 000'].forEach((t) => assert.ok(svg.includes('>' + t + '<'), t));
+  assert.ok(words(blocks[i].caption.vi) <= 14);
+
+  const q = question('m3-mm-apply-way');
+  assert.equal(q.kind, 'real-world');
+  assert.ok(steps.apply.questions.indexOf(q) === steps.apply.questions.findIndex((x) => x.id === 'a-share') + 1);
+  assert.match(right(q).text.vi, /700 với 300/);
+  assert.equal(1700 + 300, 2000);
+  assert.equal(17 + 3, 20, 'the "200" option is 20 hundreds with a zero missing');
+  assert.match(q.figure.svg, /Truyện: 1 700/);
+  assert.match(q.figure.svg, /Báo: 300/);
+  assert.match(q.figure.svg, /Tổng = \?/);
+  assert.doesNotMatch(q.figure.svg, /2 000/, 'the picture does not show the total');
+  [svg, q.figure.svg].forEach((s) => [...s.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
+  }));
+  const nonOpen = steps.apply.questions.filter((x) => x.type !== 'open');
+  assert.ok(nonOpen.length <= 5);
 });

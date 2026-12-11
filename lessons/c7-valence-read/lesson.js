@@ -3,7 +3,7 @@
 
   var lesson = {
     "id": "c7-valence-read",
-    "version": 2,
+    "version": 3,
     "minutes": 12,
     "summary": {
       "vi": "Tìm hoá trị từ công thức.",
@@ -696,6 +696,79 @@
     alt: {"vi": "Thẻ ghi CaCl₂ và Cl hoá trị I.", "en": "Card showing CaCl₂ and Cl of valency I."}
   };
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
+  /* Added 11/12/2026 (Tự soạn: own "valence hooks" idea, one hook per unit of valency; words and pictures our own) */
+  var NAVY = '#153054', HOOK = '#0f766e', JOIN = '#16a34a', WARN = '#dc2626';
+  function chip(x, y, w, h, s, fill, stroke, size) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + (fill || '#dbeafe') + '" stroke="' + (stroke || '#1e40af') + '" stroke-width="2.5"/>' +
+      T(x + w / 2, y + h / 2 + Math.round((size || 20) * 0.35), s, s, { size: size || 20, weight: 800, fill: NAVY });
+  }
+  /* free hooks: short arms from the card edge x, one per y, pointing dir (+1 right, -1 left) */
+  function hooks(x, ys, dir, col) {
+    return ys.map(function (y) {
+      return '<line class="hook" x1="' + x + '" y1="' + y + '" x2="' + (x + dir * 20) + '" y2="' + y + '" stroke="' + (col || HOOK) + '" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="' + (x + dir * 20) + '" cy="' + y + '" r="5" fill="' + (col || HOOK) + '"/>';
+    }).join('');
+  }
+  /* joined hooks: one line per pair of hooks that meet */
+  function joins(pairs) {
+    return pairs.map(function (p) { return '<line class="join" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[2] + '" y2="' + p[3] + '" stroke="' + JOIN + '" stroke-width="4" stroke-linecap="round"/>'; }).join('');
+  }
+  function insertAfter(list, afterId, q) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === afterId) { list.splice(i + 1, 0, q); return; }
+    list.push(q);
+  }
+  function opts(list) {
+    return list.map(function (o, i) { var x = { text: { vi: o[0], en: o[1] }, feedback: { vi: o[2], en: o[3] } }; if (i === 0) x.correct = true; return x; });
+  }
+  var figMgToAl = KL.svg.card(
+    chip(30, 40, 110, 44, 'Mg (II)') + joins([[140, 54, 210, 36], [140, 70, 210, 84]]) +
+    chip(210, 19, 96, 34, 'Cl (I)', '#fef3c7', '#b45309', 18) + chip(210, 67, 96, 34, 'Cl (I)', '#fef3c7', '#b45309', 18) +
+    T(352, 70, 'MgCl₂', 'MgCl₂', { size: 26, weight: 800, fill: NAVY }) +
+    '<line x1="20" y1="120" x2="380" y2="120" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>' +
+    chip(30, 170, 110, 44, 'Al (?)', '#ffedd5', '#ea580c') +
+    chip(210, 132, 96, 34, 'Cl (I)', '#fef3c7', '#b45309', 18) + chip(210, 176, 96, 34, 'Cl (I)', '#fef3c7', '#b45309', 18) +
+    chip(210, 220, 96, 34, 'Cl (I)', '#fef3c7', '#b45309', 18) + hooks(210, [149, 193, 237], -1) +
+    T(352, 200, 'AlCl₃', 'AlCl₃', { size: 26, weight: 800, fill: NAVY }), 266);
+  var figClSub = KL.svg.card(
+    '<text x="150" y="66" text-anchor="end" font-size="44" font-weight="800" fill="' + NAVY + '">MgCl</text>' +
+    '<text class="sub" x="153" y="78" text-anchor="start" font-size="28" font-weight="800" fill="' + NAVY + '">2</text>' +
+    '<circle cx="161" cy="68" r="18" fill="none" stroke="' + WARN + '" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+    T(292, 40, 'Cl hoá trị II?', 'Cl valency II?', { size: 23, weight: 800, fill: WARN }) + KL.svg.arrow(222, 82, 184, 74, WARN, 3) +
+    chip(40, 130, 110, 44, 'Mg (II)') + joins([[150, 144, 220, 123], [150, 160, 220, 177]]) +
+    chip(220, 106, 96, 34, 'Cl (?)', '#fef3c7', '#b45309', 18) + chip(220, 160, 96, 34, 'Cl (?)', '#fef3c7', '#b45309', 18), 220);
+  var figK2O = KL.svg.card(
+    T(200, 34, 'K₂O (phân kali)', 'K₂O (potash)', { size: 23, weight: 800, fill: NAVY }) +
+    chip(40, 84, 100, 40, 'K (?)', '#ffedd5', '#ea580c') + chip(40, 152, 100, 40, 'K (?)', '#ffedd5', '#ea580c') +
+    T(190, 148, '=', '=', { size: 32, weight: 800, fill: NAVY }) +
+    chip(250, 116, 110, 44, 'O (II)', '#fee2e2', '#b91c1c') + hooks(250, [128, 148], -1, '#b91c1c'), 220);
+  var P = lesson.steps.practice.questions, A = lesson.steps.apply.questions;
+  insertAfter(P, 'p-copper-change', { id: 'c7-vr-whatif-mgcl2-to-alcl3', type: 'mcq', kind: 'what-if',
+    prompt: { vi: 'Trong MgCl₂, mỗi Cl có 1 tay (hoá trị I) nên đọc ra Mg hoá trị II. Nếu công thức có 3 Cl (như AlCl₃), kim loại có hoá trị mấy?', en: 'In MgCl₂, each Cl has 1 hand (valency I), giving Mg valency II. If a formula has 3 Cl (such as AlCl₃), what is the metal\'s valency?' },
+    figure: { svg: figMgToAl, alt: { vi: 'Hàng trên là hình nắm tay MgCl₂ với Mg hai tay nối hai Cl một tay; hàng dưới là AlCl₃ gồm Al đánh dấu hỏi đối diện ba thẻ Cl một tay.', en: 'Top row shows MgCl₂ with 2-hand Mg joined to two 1-hand Cl; bottom row shows AlCl₃ with Al marked ? facing three 1-hand Cl cards.' } },
+    options: opts([
+      ['III', 'III', 'Đúng. Ba nguyên tử Cl góp 3 × 1 = 3 tay, nên một nguyên tử Al cân bằng 3 tay đó và có hoá trị III.', 'Right. Three Cl atoms contribute 3 × 1 = 3 hands, so one Al atom balances those 3 hands with valency III.'],
+      ['II', 'II', 'II ứng với 2 Cl như trong MgCl₂. Khi tăng lên 3 Cl thì tổng tay là 3, không còn là 2.', 'II matches 2 Cl as in MgCl₂. With 3 Cl, the total is 3 hands rather than 2.'],
+      ['I', 'I', 'I là chỉ số ngầm định 1 của kim loại, không phải hoá trị. Vì nối với 3 Cl (3 tay), Al có hoá trị III.', 'I is the implied subscript 1 of the metal, not its valency. Paired with 3 Cl (3 hands), Al has valency III.']
+    ]),
+    explain: { vi: 'Đổi chỉ số Cl từ 2 lên 3 làm tổng tay phía Cl tăng lên 3 × 1 = 3, nên một nguyên tử Al có hoá trị III.', en: 'Raising Cl\'s subscript from 2 to 3 increases the Cl side to 3 × 1 = 3 hands, so one Al atom has valency III.' } });
+  insertAfter(P, 'p-sulfur', { id: 'c7-vr-err-mgcl2-sub', type: 'mcq', kind: 'find-error',
+    prompt: { vi: 'Thấy công thức MgCl₂ có số 2 ngay sau Cl, bạn Nam nói: "Cl có hoá trị II." Nam sai ở đâu?', en: 'Seeing the 2 right after Cl in MgCl₂, Nam says: "Cl has valency II." Where is Nam wrong?' },
+    figure: { svg: figClSub, alt: { vi: 'Công thức MgCl₂ có chỉ số 2 khoanh đỏ kèm câu hỏi Cl hoá trị II, phía dưới là một thẻ Mg hai tay nối với hai thẻ Cl đánh dấu hỏi.', en: 'Formula MgCl₂ with subscript 2 circled beside "Cl valency II?", above one 2-hand Mg facing two Cl cards marked ?.' } },
+    options: opts([
+      ['Số 2 chỉ đếm 2 nguyên tử Cl; hoá trị của Cl vẫn là I', 'The 2 only counts 2 Cl atoms; the valency of Cl is still I', 'Đúng. Chỉ số 2 đứng sau Cl cho biết có 2 nguyên tử Cl; mỗi Cl có 1 tay (hoá trị I) để cân với 1 Mg (2 tay).', 'Right. Subscript 2 after Cl means 2 Cl atoms; each Cl has 1 hand (valency I) to balance one 2-hand Mg.'],
+      ['Nam nhầm vì số 2 đó đếm 2 nguyên tử Mg', 'Nam is wrong because that 2 counts 2 Mg atoms', 'Chỉ số đếm nguyên tử của nguyên tố đứng ngay trước nó, nên số 2 đếm 2 Cl, không phải Mg; lỗi của Nam là nhầm chỉ số thành hoá trị.', 'A subscript counts the element immediately before it, so 2 counts Cl, not Mg; Nam confused a subscript with valency.'],
+      ['Hoá trị của Cl đổi theo chất, trong MgCl₂ là II', 'Cl changes its valency by compound, so it is II in MgCl₂', 'Cl trong các chất đã học luôn có hoá trị I; số 2 chỉ đếm 2 nguyên tử Cl, để 2 × I = 1 × II.', 'In the compounds studied, Cl always has valency I; subscript 2 simply counts 2 Cl atoms so 2 × I = 1 × II.']
+    ]),
+    explain: { vi: 'Chỉ số 2 trong MgCl₂ chỉ đếm có 2 nguyên tử Cl, không phải hoá trị. Mỗi Cl có hoá trị I (2 × 1 = 1 × 2).', en: 'Subscript 2 in MgCl₂ only counts 2 Cl atoms, not valency. Each Cl has valency I (2 × 1 = 1 × 2).' } });
+  insertAfter(A, 'a-smoke', { id: 'c7-vr-apply-k2o', type: 'mcq', kind: 'real-world',
+    prompt: { vi: 'Bao phân kali ghi hàm lượng theo K₂O. Biết O có 2 tay (hoá trị II), K trong K₂O có hoá trị mấy?', en: 'A potash fertilizer bag lists nutrient content as K₂O. Given that O has 2 hands (valency II), what is the valency of K in K₂O?' },
+    figure: { svg: figK2O, alt: { vi: 'Sơ đồ K₂O trên bao phân kali gồm hai thẻ K đánh dấu hỏi cân bằng với một thẻ O hoá trị II có hai tay nối.', en: 'Diagram of K₂O for potash fertilizer showing two K cards marked ? balanced against one 2-hand O(II) card.' } },
+    options: opts([
+      ['I', 'I', 'Đúng. Một O góp 2 tay (1 × 2 = 2), chia đều cho 2 nguyên tử K nên mỗi K có 1 tay (hoá trị I).', 'Right. One O contributes 2 hands (1 × 2 = 2), shared evenly by 2 K atoms so each K has 1 hand (valency I).'],
+      ['II', 'II', 'II là hoá trị của O (hoặc chép nhầm chỉ số 2 của K). Hai K cùng cân 2 tay của O nên mỗi K chỉ hoá trị I.', 'II is O\'s valency (or copying K\'s subscript 2). Two K atoms share O\'s 2 hands, so each K has valency I.'],
+      ['IV', 'IV', 'Con đang nhân 2 × 2 = 4. Phải chia 2 tay của O cho 2 nguyên tử K: 2 : 2 = 1 (hoá trị I).', 'That multiplies 2 × 2 = 4. Instead divide O\'s 2 hands by 2 K atoms: 2 ÷ 2 = 1 (valency I).']
+    ]),
+    explain: { vi: 'Trong K₂O, 1 nguyên tử O hoá trị II góp 2 tay nối; chia đều cho 2 nguyên tử K nên mỗi K có hoá trị I (2 × 1 = 1 × 2).', en: 'In K₂O, one O atom of valency II contributes 2 hands; divided evenly between 2 K atoms, each K has valency I (2 × 1 = 1 × 2).' } });
   KL.registerLesson(lesson);
 })();
 /* <hinh-tro-choi> Sinh tự động bởi tools/hinh-tro-choi.js từ đề xuất hình lớp 3, lớp 7 đã soát. Đừng sửa tay. */

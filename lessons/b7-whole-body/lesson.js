@@ -208,6 +208,20 @@
     Arrow(200, 202, 200, 218, MUTED, 5) +
     box(86, 222, 228, 58, GREEN) + lab(200, 246, 'Hệ cơ quan → cơ thể', 'Organ system → body', GREEN, 22), 290);
 
+  /* Added 11/12/2026 (Tự soạn theo p-cell-out của bài; words and pictures our own) */
+  var picCellFed = (function () {
+    var s = lab(200, 32, 'Dung dịch ấm (minh hoạ)', 'Warm solution (illustrative)', INK, 22) +
+      '<ellipse cx="200" cy="122" rx="156" ry="54" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/>' +
+      '<ellipse cx="200" cy="124" rx="142" ry="44" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>';
+    [[96, 110], [118, 140], [150, 98], [280, 104], [300, 142], [326, 118]].forEach(function (p, i) {
+      s += i % 2 ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + ORANGE + '" opacity="0.8"/>'
+        : '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#fff" stroke="' + BLUE + '" stroke-width="2.5"/>';
+    });
+    s += cell(200, 122, 30) + '<text x="256" y="136" text-anchor="middle" font-size="36" font-weight="800" fill="' + ORANGE + '">?</text>' +
+      lab(106, 206, 'Dinh dưỡng + O₂', 'Nutrients + O₂', TEAL, 22) + lab(300, 206, 'Tế bào gan: ?', 'Liver cell: ?', ORANGE, 22);
+    return pic(s, 240);
+  })();
+
   /* ============================ summary map ============================ */
   function mapPic() {
     var s = '';
@@ -249,7 +263,7 @@
   /* =============================================================== lesson */
   KL.registerLesson({
     id: 'b7-whole-body',
-    version: 4,
+    version: 5,
     owner: 'Qoder-dot10',
     minutes: 32,
     summary: q('Con chạy, chỉ đôi chân làm việc. Vậy vì sao tim đập nhanh, phổi thở gấp, da đổ mồ hôi và con buồn tiểu ít hẳn đi?',
@@ -517,6 +531,20 @@
             ],
             explain: q('SGK nêu: hoạt động ở cấp tế bào là cơ sở cho cấp cơ thể, còn cấp cơ thể điều khiển lại cấp tế bào.',
               'The book says cell-level activity is the base for the body, and the body level steers the cell level back.') },
+
+          /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
+          { id: 'b7-wb-whatif-cell-fed', type: 'mcq', kind: 'what-if',
+            prompt: q('Tế bào gan tách khỏi cơ thể thì sớm chết. Nếu đặt nó vào dung dịch ấm có đủ chất dinh dưỡng và oxygen (minh hoạ), tế bào sẽ ra sao?', 'A liver cell removed from the body soon dies. If it is placed in a warm solution with enough nutrients and oxygen (illustrative), what happens to the cell?'),
+            figure: { svg: picCellFed, alt: q('Một tế bào gan đặt trong đĩa dung dịch ấm có chất dinh dưỡng và oxygen kèm dấu hỏi (minh hoạ).', 'A liver cell placed in a dish of warm solution with nutrients and oxygen, marked with a question mark (illustrative).') },
+            options: [
+              { text: q('Sống thêm được một thời gian, vì vẫn được tiếp tế chất và oxygen', 'Survives for a while longer, because it still receives nutrients and oxygen'), correct: true,
+                feedback: q('Đúng. Tế bào có hoạt động sống riêng, chỉ sớm chết khi mất tiếp tế; nếu được cấp đủ chất dinh dưỡng và oxygen trong môi trường ấm, nó sống thêm được một thời gian.', 'Right. A cell has its own life activities and dies quickly when cut off from supplies; given warm nutrients and oxygen, it survives for a while longer.') },
+              { text: q('Vẫn chết ngay, vì tế bào chỉ sống được khi ở trong cơ thể', 'Still dies immediately, because a cell can only live inside the body'),
+                feedback: q('Tế bào không chết ngay chỉ vì rời cơ thể, mà vì mất tiếp tế; khi dung dịch đủ chất dinh dưỡng và oxygen, tế bào vẫn sống thêm được một thời gian.', 'A cell dies from losing its supply line, not merely leaving the body; in a warm nutrient-and-oxygen solution it stays alive for a while.') },
+              { text: q('Lớn dần thành một lá gan mới hoàn chỉnh', 'Gradually grows into a complete new liver'),
+                feedback: q('Một tế bào gan tách rời trong dung dịch nuôi chỉ có thể sống thêm một thời gian, không tự lớn thành một lá gan hoàn chỉnh như trong cơ thể sống.', 'A single isolated liver cell in a nutrient solution can stay alive for a while, but it cannot grow into a complete liver on its own.') }
+            ],
+            explain: q('Tế bào là đơn vị cơ sở có hoạt động sống riêng, nhưng cần được tiếp tế chất dinh dưỡng và oxygen; trong cơ thể, các hệ cơ quan phối hợp làm nhiệm vụ tiếp tế đó.', 'Cells are living units that need steady nutrients and oxygen; inside the body, organ systems work together to supply them.') },
 
           { id: 'p-whole', type: 'multi', kind: 'explain',
             prompt: q('Những ý nào chứng minh cơ thể sinh vật là một thể thống nhất?', 'Which statements prove a living body is one whole?'),

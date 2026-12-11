@@ -248,10 +248,58 @@
       bot('Báo cáo rồi mới trình bày', 'Report first, then present'), CH)
   ];
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 8.1 "Contact Forces", CC BY-NC 4.0; words and pictures our own) */
+  /* The hook's block 12 × 6 × 3 cm at 12 px per cm: lying flat it shows 12 × 3 from the side, on its side 12 × 6. The second block also carries a weight.
+     No red rings or "two changes" label: spotting the second change is the question. */
+  var MTH_PX_CM = 12;
+  function weightAt(cx, base) {
+    return '<path d="M' + (cx - 20) + ',' + base + ' L' + (cx - 14) + ',' + (base - 26) + ' L' + (cx + 14) + ',' + (base - 26) + ' L' + (cx + 20) + ',' + base + ' Z" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>' +
+      '<path d="M' + (cx - 7) + ',' + (base - 26) + ' q7,-14 14,0" fill="none" stroke="#1e293b" stroke-width="3"/>';
+  }
+  var picTwoFactors = pic(ln(14, 160, 386, 160, '#94a3b8', 4) +
+    '<g class="mth-flat">' + woodBlock(24, 160 - 3 * MTH_PX_CM, 12 * MTH_PX_CM, 3 * MTH_PX_CM) + '</g>' + ar(168, 142, 200, 142, BLUE, 4) +
+    '<g class="mth-side">' + woodBlock(206, 160 - 6 * MTH_PX_CM, 12 * MTH_PX_CM, 6 * MTH_PX_CM) + '</g>' + weightAt(278, 160 - 6 * MTH_PX_CM) + ar(350, 124, 380, 124, BLUE, 4) +
+    L(140, 52, 'Quả cân', 'Weight', 20, INK) + ar(186, 46, 252, 64, MUTED, 3) +
+    L(96, 188, 'khối 1: 12 × 6', 'block 1: 12 × 6', 20, INK) + L(278, 188, 'khối 2: 12 × 3', 'block 2: 12 × 3', 20, INK), 216);
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, CC BY-NC 4.0, observation – prediction – evidence questions; words and pictures our own) */
+  function cloth(x, wet) {
+    var s = r(x, 34, 50, 50, wet ? '#60a5fa' : '#dbeafe', '#1d4ed8', 4, 2.5);
+    if (wet) s += [x + 12, x + 26, x + 40].map(function (dx) { return '<path d="M' + dx + ',90 q-4,7 0,10 q4,-3 0,-10 Z" fill="#60a5fa"/>'; }).join('');
+    return s;
+  }
+  var picObsLog = pic(ln(20, 34, 380, 34, '#94a3b8', 3) +
+    '<circle cx="54" cy="58" r="22" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+    [0, 120, 240].map(function (a) { return '<ellipse cx="54" cy="47" rx="5" ry="11" fill="#94a3b8" transform="rotate(' + a + ' 54 58)"/>'; }).join('') +
+    ln(54, 80, 54, 100, INK, 3) + ln(84, 50, 104, 50, MUTED, 2.5, '4 4') + ln(84, 64, 104, 64, MUTED, 2.5, '4 4') +
+    cloth(112, false) + cloth(272, true) +
+    r(16, 106, 368, 136, '#ffffff', '#94a3b8', 8) + ln(16, 196, 384, 196, '#cbd5e1', 2, '5 5') +
+    L(28, 128, 'Quan sát:', 'Observation:', 20, BLUE, 'start') + L(172, 130, '?', '?', 26, NO) +
+    L(200, 168, 'Gió làm khăn khô nhanh hơn.', 'Wind makes cloths dry faster.', 18, INK) + ln(66, 174, 334, 174, NO, 2.5) +
+    L(28, 218, 'Kết luận: …', 'Conclusion: …', 18, MUTED, 'start'), 250);
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.2 "Thermal Energy", CC BY-NC 4.0; words and pictures our own) */
+  function cup(x, lid) {
+    return '<path d="M' + x + ',112 L' + (x + 80) + ',112 L' + (x + 72) + ',182 L' + (x + 8) + ',182 Z" fill="#e0f2fe" stroke="#475569" stroke-width="3"/>' +
+      r(x + 6, 124, 68, 6, '#7dd3fc', null, 2) + (lid ? r(x - 6, 102, 92, 10, '#64748b', '#334155', 4, 2) : '') +
+      ln(x + 52, 74, x + 52, 168, '#b91c1c', 3) + '<circle cx="' + (x + 52) + '" cy="170" r="6" fill="#b91c1c"/>';
+  }
+  var picCupsLid = pic(ln(14, 184, 386, 184, '#94a3b8', 4) +
+    '<circle cx="176" cy="40" r="18" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + ln(176, 40, 176, 28, INK, 3) + ln(176, 40, 186, 44, INK, 3) +
+    L(204, 47, '10 phút', '10 min', 20, INK, 'start') +
+    cup(70, true) + L(38, 150, '52 °C', '52 °C', 20, NO) + L(110, 208, 'Cốc A', 'Cup A', 20, INK) +
+    cup(250, false) + L(368, 150, '45 °C', '45 °C', 20, BLUE) + L(290, 208, 'Cốc B', 'Cup B', 20, INK), 240);
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.2 "Thermal Energy", CC BY-NC 4.0; words and pictures our own) */
+  /* Only the materials and a "?": drawing the fair set-up would give the answer away. */
+  var picIceFoil = pic(ln(14, 160, 386, 160, '#94a3b8', 4) +
+    r(70, 104, 56, 56, '#bfdbfe', '#3b82f6', 6, 3) + ln(80, 116, 96, 116, '#fff', 3) +
+    '<path d="M236,150 L268,118 L344,126 L322,158 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>' + ln(262, 134, 312, 140, '#94a3b8', 2) + ln(256, 146, 300, 150, '#94a3b8', 2) +
+    L(98, 192, 'Đá lạnh', 'Ice cube', 20, INK) + L(290, 192, 'Giấy bạc', 'Foil', 20, INK) +
+    '<circle cx="190" cy="118" r="24" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>' + L(190, 128, '?', '?', 28, '#ea580c') +
+    L(200, 36, 'Tan chậm hơn?', 'Melts slower?', 20, INK), 214);
+
 
   KL.registerLesson({
     id: 'p7-methods',
-    version: 3,
+    version: 4,
     owner: 'Qoder-dot9',
     minutes: 35,
     summary: bi('Bé học cách một nhà khoa học tìm hiểu tự nhiên: năm bước, thí nghiệm chỉ đổi một yếu tố, đo nhiều lần rồi lấy trung bình.', 'A child learns how scientists explore nature: five steps, a fair test that changes one thing, and repeated measuring.'),
@@ -393,6 +441,13 @@
             option('Không được để cây trong xó tối vì cây chết', 'A plant cannot live in a dark corner at all', 'Cây thiếu sáng vẫn sống một thời gian và lớn chậm, nên đó là quan sát được.', 'A plant in the dark survives for a while and grows slowly, so it is observable.'),
             option('Phải tưới cả hai chậu ba lần mỗi ngày mới đo', 'Both pots must be watered three times a day to be measured', 'Không bắt buộc ba lần; chỉ cần hai chậu tưới như nhau. Lỗi thật của Hưng là đổi cả ánh sáng lẫn nước.', 'Three times is not required; the pots just need equal water. The real mistake of Hung is changing light and water together.')
           ], 'Chỉ được đổi đúng yếu tố đang kiểm tra; mọi yếu tố khác giữ nguyên giữa hai nhóm.', 'Only the tested factor may change; every other factor stays the same between the two groups.'),
+          Object.assign(q('p7-mth-whatif-two-factors', 'what-if', 'Hai khối gỗ giống nhau chỉ đổi mặt chạm bàn (12×6 cm và 12×3 cm). Nếu đặt thêm quả cân lên khối hai đồng thời xoay mặt, thí nghiệm còn công bằng không?',
+            'In the opening test, two identical blocks differed only in contact face (12×6 cm vs 12×3 cm). If you also put a weight on block two while turning it, is the test still fair?', [
+            option('Không công bằng: hai yếu tố cùng đổi nên không rõ do đâu', 'Not fair, because two factors change at once so the cause is unclear', 'Đúng. Vừa đổi diện tích mặt chạm vừa đổi độ nặng (thêm quả cân) thì nếu lực kế chỉ khác nhau, ta không biết là do yếu tố nào.', 'Right. Changing both contact area and weight at once makes it impossible to tell which factor caused any difference in the meter reading.', true),
+            option('Vẫn công bằng, vì cả hai khối đều kéo trên cùng một mặt bàn', 'Still fair, because both blocks are pulled on the same table', 'Giữ nguyên mặt bàn là chưa đủ. Muốn kiểm tra riêng diện tích mặt chạm, mọi yếu tố khác kể cả khối lượng phải giữ y hệt nhau.', 'Keeping the same table is not enough. To test contact area alone, every other factor including mass must stay identical.'),
+            option('Công bằng hơn, vì thêm quả cân giúp lực kế kéo rõ số hơn', 'Fairer, because adding a weight makes the force meter easier to read', 'Nếu muốn tăng độ nặng cho dễ đọc thì phải đặt quả cân giống hệt nhau lên cả hai khối, không được chỉ đặt lên một khối.', 'To make readings easier, you would have to place identical weights on both blocks, never on just one block.')
+          ], 'Khi hai yếu tố (diện tích chạm và độ nặng) cùng thay đổi, thí nghiệm mất công bằng vì không tách riêng được ảnh hưởng của từng yếu tố.', 'When two factors (contact area and weight) change together, the test is unfair because their effects cannot be separated.'),
+            { figure: { svg: picTwoFactors, alt: bi('Hai khối gỗ trên mặt bàn: khối trái nằm ngửa 12 nhân 6 cm, khối phải dựng nghiêng 12 nhân 3 cm và có đặt thêm quả cân trên lưng.', 'Two wooden blocks on a table: the left lies flat (12 by 6 cm), while the right sits on its side (12 by 3 cm) with an extra weight on top.') } }),
           q('p-whatif', 'what-if', 'Một phép đo chỉ tốn 2,8 s nhưng con chọn thang 99,99 s – 0,01 s thay vì 9,999 s – 0,001 s. Điều gì xảy ra?',
             'A measurement takes only 2.8 s, but you pick the 99.99 s – 0.01 s scale instead of 9.999 s – 0.001 s. What happens?', [
             option('Đồng hồ vẫn hiện số nhưng chỉ tới 0,01 s', 'The meter still shows a number, only to 0.01 s', 'Thời gian nằm trong giới hạn đo nên vẫn đọc được, chỉ mất chữ số thập phân thứ ba.', 'The time is inside the range so it can be read; you just lose the third decimal.', true),
@@ -432,6 +487,13 @@
                 feedback: bi('Ước lượng để chọn dụng cụ là bước 1 của việc đo.', 'Estimating in order to choose a tool is step 1 of measuring.') }
             ],
             explain: bi('Quan sát dùng giác quan, đo cho số liệu có đơn vị, dự báo nói điều sẽ xảy ra; SGK xếp việc ước lượng để chọn dụng cụ vào kĩ năng đo.', 'Observing uses the senses, measuring gives numbers with units, forecasting says what will happen; estimating to pick a tool belongs to measuring.') },
+          Object.assign(q('p7-mth-err-obs-vs-concl', 'find-error', 'Phơi hai khăn ướt giống nhau (một trước quạt, một chỗ lặng gió). Sau 30 phút, Nhi ghi vào cột Quan sát: "Gió làm khăn khô nhanh hơn." Nhi sai ở đâu?',
+            'Two identical wet cloths dry indoors (one by a fan, one in still air). After 30 minutes, Nhi writes in the Observation column: "Wind makes cloths dry faster." What is Nhi\'s mistake?', [
+            option('Đó là kết luận; quan sát là khăn trước quạt ráo, khăn kia còn ẩm', 'That is a conclusion; the observation is the fan cloth dry, the other damp', 'Đúng. Quan sát chỉ ghi điều sờ, nhìn thấy trực tiếp ("khăn trước quạt sờ thấy ráo, khăn kia còn ẩm"); câu Nhi viết là kết luận rút ra từ đó.', 'Right. An observation records only what you directly feel or see ("the fan cloth feels dry, the other damp"); Nhi wrote a conclusion drawn from it.', true),
+            option('Đó là dự đoán, nên phải ghi vào cột Dự đoán trước thí nghiệm', 'That is a prediction, so it belongs in the Prediction column before testing', 'Dự đoán nêu điều đoán sẽ xảy ra trước khi làm thí nghiệm. Ở đây Nhi viết sau 30 phút để tổng kết kết quả: đó là kết luận.', 'Predictions state what you expect before testing. Here Nhi wrote a takeaway after 30 minutes: that is a conclusion.'),
+            option('Nhi ghi đúng, vì bạn đã nhìn thấy khăn trước quạt khô hơn', 'Nhi is right, because she saw the cloth by the fan was drier', 'Nhìn thấy khăn trước quạt ráo hơn là quan sát; còn câu "Gió làm khăn khô nhanh hơn" đã suy ra nguyên nhân nên thuộc cột Kết luận.', 'Seeing the fan cloth is drier is an observation; claiming "wind makes cloths dry faster" states a cause and belongs in the Conclusion column.')
+          ], 'Quan sát ghi lại điều giác quan nhận trực tiếp (khăn ráo hay ẩm); kết luận là câu chốt nguyên nhân rút ra sau khi so sánh quan sát.', 'Observations record direct sensory facts (dry or damp); a conclusion states the cause inferred after comparing observations.'),
+            { figure: { svg: picObsLog, alt: bi('Bảng ghi chép thí nghiệm phơi hai khăn ướt: cột Quan sát ghi câu "Gió làm khăn khô nhanh hơn" kèm dấu hỏi, cột Kết luận để trống.', 'Experiment log for two drying cloths: the Observation column has "Wind makes cloths dry faster" with a question mark, while Conclusion is blank.') } }),
           { id: 'p-avg', type: 'numeric', kind: 'compute',
             prompt: bi('Ba lần đo thời gian xe đi hết bàn là 4,80 s; 5,00 s; 5,20 s. Kết quả con ghi vào báo cáo là bao nhiêu giây?', 'Three timings of the cart are 4.80 s, 5.00 s and 5.20 s. What number goes in the report, in seconds?'),
             answer: 5, tolerance: 0.01, unit: bi('s', 's'),
@@ -458,6 +520,20 @@
             option('Một chậu ngoài nắng tưới nhiều, một chậu tối tưới ít', 'One sunny pot watered much, one dark pot watered little', 'Hai yếu tố cùng đổi thì không thể biết cây lớn nhanh do nước hay do sáng.', 'Two factors change together, so the fast growth could come from either.'),
             option('Một chậu duy nhất, tuần đầu tưới ít tuần sau tưới nhiều', 'One single pot, little water first week then plenty', 'Cây lớn lên mỗi tuần nên hai tuần không giống nhau; phải có hai chậu song song.', 'The plant itself grows each week, so the two weeks differ; run two pots side by side.')
           ], 'Câu hỏi nào thì yếu tố ấy được đổi, mọi thứ khác giữ nguyên.', 'Change only the factor your question is about and keep the rest fixed.'),
+          Object.assign(q('p7-mth-apply-right-concl', 'real-world', 'Bảo rót nước ấm như nhau vào hai cốc giống nhau (A đậy nắp, B mở). Sau 10 phút: A 52 °C, B 45 °C (minh hoạ). Kết luận nào vừa đúng với số liệu?',
+            'Bao pours equal warm water into two identical cups (A covered, B open). After 10 minutes: A is 52 °C, B is 45 °C (illustrative). Which conclusion best fits the data?', [
+            option('Với cốc và nước này, đậy nắp giúp giữ nước ấm lâu hơn', 'With these cups and water, using a lid keeps the water warmer longer', 'Đúng. Kết luận này bám sát đúng điều kiện thí nghiệm của Bảo (hai cốc giống nhau, chỉ khác có nắp hay mở nắp) và khớp số liệu 52 °C > 45 °C.', 'Right. This conclusion matches Bao\'s exact test conditions (identical cups, differing only in the lid) and fits 52 °C > 45 °C.', true),
+            option('Đậy nắp luôn giữ ấm lâu hơn cho mọi loại cốc và đồ uống', 'Using a lid always keeps heat longer for every kind of cup and drink', 'Kết luận này quá rộng. Bảo mới thử một loại cốc, một loại nắp, với nước ấm nên chưa đủ bằng chứng cho mọi trường hợp.', 'This conclusion is too broad. Bao tested only one cup type, one lid type, and warm water, so there is not enough evidence for every case.'),
+            option('Cốc A nóng hơn vì lúc đầu Bảo rót nước nóng hơn vào cốc A', 'Cup A is warmer because Bao poured hotter water into cup A at the start', 'Đề nêu rõ hai cốc được rót nước ấm như nhau ngay từ đầu; yếu tố khác duy nhất là cốc A có nắp còn cốc B mở.', 'The setup states equal warm water was poured into both cups at the start; the only difference was the lid on cup A.')
+          ], 'Kết luận khoa học cần bám sát bằng chứng đã đo (52 °C > 45 °C) và không mở rộng quá phạm vi thí nghiệm đã thử.', 'A sound conclusion sticks to the measured evidence (52 °C > 45 °C) without overgeneralizing beyond what was tested.'),
+            { figure: { svg: picCupsLid, alt: bi('Hai cốc nước ấm sau 10 phút: cốc A đậy nắp có nhiệt kế chỉ 52 độ C, cốc B mở nắp có nhiệt kế chỉ 45 độ C.', 'Two cups of warm water after 10 minutes: covered cup A reads 52 °C on a thermometer, and open cup B reads 45 °C.') } }),
+          Object.assign(q('p7-mth-apply-ice-fair', 'real-world', 'Thảo muốn kiểm tra xem bọc giấy bạc có làm viên đá lạnh tan chậm hơn không. Cách làm nào dưới đây là thí nghiệm công bằng?',
+            'Thao wants to test whether wrapping an ice cube in foil makes it melt slower. Which setup below is a fair test?', [
+            option('Hai viên đá cùng cỡ đặt cùng mặt bàn, chỉ bọc giấy bạc một viên', 'Two equal ice cubes on the same table, wrapping only one in foil', 'Đúng. Kích thước đá, chỗ đặt và nhiệt độ phòng đều giống nhau; chỉ khác mỗi lớp giấy bạc nên kết quả so sánh được.', 'Right. Cube size, location, and room temperature match; only the foil wrap differs, so the comparison is fair.', true),
+            option('Bọc giấy bạc viên đá to trong tủ lạnh, viên đá nhỏ để ngoài bàn', 'A large foil-wrapped cube in the fridge, a small bare cube on the table', 'Đổi tới ba yếu tố (giấy bạc, kích thước đá và nhiệt độ chỗ đặt), nên không biết đá tan chậm là do giấy bạc hay do tủ lạnh.', 'Three factors differ (foil, size, and temperature), so you cannot tell whether foil or the fridge slowed the melting.'),
+            option('Bọc giấy bạc một viên đặt ngoài nắng, viên không bọc đặt trong bóng râm', 'Wrap one cube in foil in the sun; put the bare one in the shade', 'Đặt một viên ngoài nắng và một viên trong bóng râm làm nhiệt độ khác hẳn nhau, không kiểm tra riêng được tác dụng của giấy bạc.', 'Putting one in the sun and one in the shade changes the temperature drastically, so foil\'s effect cannot be tested alone.')
+          ], 'Muốn kiểm tra tác dụng của giấy bạc, chỉ đổi mỗi việc có bọc giấy bạc hay không; giữ nguyên cỡ viên đá và vị trí đặt.', 'To test the effect of foil, change only whether the cube is wrapped; keep the ice cube size and placement identical.'),
+            { figure: { svg: picIceFoil, alt: bi('Một viên đá lạnh và một tờ giấy bạc trên mặt bàn, ở giữa có dấu hỏi: làm sao so sánh cho công bằng?', 'An ice cube and a sheet of foil on a table, with a question mark between them: how to compare fairly?') } }),
           { id: 'a-talk', type: 'order', kind: 'explain',
             prompt: bi('Xếp bốn nội dung tối thiểu mà SGK yêu cầu khi trình bày báo cáo.', 'Put the four contents the SGK requires in a talk in order.'),
             items: [

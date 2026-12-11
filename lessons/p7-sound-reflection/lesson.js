@@ -192,6 +192,32 @@
     arr(292, 80, 200, 32, ORANGE, 3) + arr(292, 80, 170, 120, ORANGE, 3) + arr(292, 80, 236, 150, ORANGE, 3) +
     T(130, 186, 'gồ ghề: hắt tán ra', 'rough: scattered', lb(INK, 17)));
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 8.2 "Sound Waves", CC BY-NC 4.0; words and pictures our own) */
+  /* Wall 20 m away: echo after 40 : 340 s ≈ 118 ms, drawn at 1.5 px per ms like picBlend (clap at x = 170). Curtained wall: only "?". */
+  var SR_X0 = 170, SR_PX_MS = 1.5;
+  function curtain(x, y, h) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="26" height="' + h + '" rx="3" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>';
+    for (var i = 7; i < 26; i += 6) s += line(x + i, y + 4, x + i, y + h - 4, '#c2410c', 1.5);
+    return s;
+  }
+  var picCurtainQ = pic(wall(20, 30, 60, 'tile') + T(56, 52, 'Tường gạch', 'Brick wall', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(56, 92, '20 m', '20 m', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    line(160, 92, 390, 92, MUTED, 2.5) + tick(SR_X0, 92, 34, BLUE) +
+    '<g class="sr-echo" data-ms="118">' + tick(SR_X0 + 118 * SR_PX_MS, 92, 34, ORANGE) + '</g>' + T(SR_X0 + 118 * SR_PX_MS, 46, '118 ms', '118 ms', lb(ORANGE, 18)) +
+    line(14, 112, 386, 112, '#cbd5e1', 2, ' stroke-dasharray="6 6"') +
+    curtain(18, 132, 60) + T(56, 154, 'Rèm dày', 'Thick curtain', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(56, 196, '20 m', '20 m', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    line(160, 196, 390, 196, MUTED, 2.5) + tick(SR_X0, 196, 34, BLUE) + T(300, 182, '?', '?', lb(ORANGE, 30)), 220);
+  /* apply: the same room with soft things (short, weak echo) and emptied (strong echoes bouncing) */
+  function room(x) { return '<rect x="' + x + '" y="30" width="172" height="130" fill="none" stroke="' + INK + '" stroke-width="3"/>'; }
+  var picEmptyRoom = pic(room(16) + curtain(158, 36, 84) +
+    '<rect x="96" y="128" width="54" height="28" rx="6" fill="#a16207" stroke="' + INK + '" stroke-width="2"/><rect x="102" y="118" width="42" height="14" rx="5" fill="#fbbf24" stroke="' + INK + '" stroke-width="2"/>' +
+    '<ellipse cx="76" cy="157" rx="46" ry="4" fill="#fca5a5"/>' + kid(52, 92) + waves(66, 116, 2, BLUE, 10, 10, 3) + arr(150, 96, 124, 96, ORANGE, 2.5, true) +
+    T(102, 190, 'Có đồ mềm', 'Soft furniture', lb(INK, 18)) +
+    room(212) + kid(236, 92) + waves(250, 116, 2, BLUE, 10, 10, 3) +
+    arr(276, 104, 380, 60, ORANGE, 4) + arr(380, 60, 318, 34, ORANGE, 4) + arr(318, 34, 292, 156, ORANGE, 4) + arr(292, 156, 380, 112, ORANGE, 4) +
+    T(298, 190, 'Phòng trống', 'Empty room', lb(INK, 18)), 220);
+
   /* Sonar: a ship times the echo from the sea floor */
   function artSonar(ox, oy, wid) {
     var w = wid || 300;
@@ -263,7 +289,7 @@
 
   KL.registerLesson({
     id: 'p7-sound-reflection',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: b('Vỗ tay trước dãy lớp học thì nghe "bốp... bốp", còn trong phòng ngủ chỉ nghe một tiếng. Vậy trong phòng, âm có dội lại không? Và làm sao để chặn tiếng karaoke?',
       'Clap in front of the school building and you hear "clap... clap"; in a bedroom only once. Does sound reflect indoors? And how do you stop karaoke noise?'),
@@ -456,6 +482,13 @@
             no(b('Như cũ, vì tốc độ âm không đổi', 'The same, because the speed of sound has not changed'), b('Tốc độ không đổi thật, nhưng quãng đường dài hơn thì cần nhiều thời gian hơn (t = s : v). Trong thí nghiệm, kéo vách ra xa làm vạch cam dịch sang phải.', 'The speed is indeed the same, but a longer path takes more time (t = s / v). In the lab, moving the wall away pushed the orange spike to the right.'))
           ], b('Thời gian tiếng vang tỉ lệ thuận với khoảng cách tới mặt chắn: t = 2d : v.', 'Echo time is proportional to the distance to the surface: t = 2d / v.')),
 
+          mcq('p7-sr-whatif-curtain-wall', 'what-if', b('Vỗ tay cách tường gạch 20 m, âm dội về sau 118 ms tạo tiếng vang rõ. Giữ nguyên 20 m nhưng treo kín rèm vải dày lên tường, âm dội đổi thế nào?', 'Clapping 20 m from a brick wall gives a clear echo 118 ms later. Keeping the 20 m distance but hanging thick fabric curtains over the whole wall, how does the reflection change?'), [
+            ok(b('Vẫn về sau 118 ms, nhưng yếu đi rõ rệt vì rèm hút bớt âm', 'Still returns after 118 ms, but much weaker because curtains absorb sound'), b('Đúng. Khoảng cách vẫn là 20 m nên thời gian đi về không đổi (118 ms); rèm vải mềm, xốp hấp thụ bớt năng lượng âm nên âm dội yếu đi.', 'Right. The distance is still 20 m so the round-trip time stays 118 ms; soft, porous curtains absorb sound energy, weakening the reflection.')),
+            no(b('Về muộn hơn 118 ms, vì rèm vải dày làm chậm tốc độ âm', 'Returns later than 118 ms, because thick curtains slow sound speed'), b('Tốc độ âm trong không khí vẫn khoảng 340 m/s và quãng đường đi về vẫn là 40 m, nên âm phản xạ không về muộn hơn.', 'Sound speed in air stays about 340 m/s and the round trip is still 40 m, so the reflection does not arrive later.')),
+            no(b('Mạnh hơn trước, vì rèm dày cùng tường gạch phản xạ âm tốt hơn', 'Stronger than before, because thick curtains with the brick wall reflect better'), b('Vải rèm mềm và xốp nên hấp thụ âm tốt, phản xạ âm kém; treo rèm làm âm dội yếu đi chứ không mạnh hơn.', 'Curtains are soft and porous, so they absorb sound and reflect poorly; hanging them weakens the reflection rather than strengthening it.'))
+          ], b('Khoảng cách 20 m giữ nguyên nên độ trễ vẫn 118 ms; đổi mặt cứng sang rèm vải mềm xốp làm âm phản xạ yếu đi rõ rệt.', 'Keeping the 20 m distance keeps the 118 ms delay; swapping a hard wall for soft curtains makes the reflected sound much weaker.'),
+            { figure: { svg: picCurtainQ, alt: b('Hàng trên vỗ tay cách tường gạch 20 m có vạch âm dội cao tại 118 ms; hàng dưới vẫn 20 m nhưng treo rèm dày trước tường, để dấu hỏi ở vạch âm dội.', 'Top row claps 20 m from a brick wall with a tall echo spike at 118 ms; bottom row keeps 20 m with thick curtains over the wall and a question mark for the echo spike.') } }),
+
           { id: 'p-well', type: 'numeric', kind: 'compute',
             prompt: b('Con hét về phía một vách đá và nghe tiếng vang sau 0,6 giây. Vách đá cách con khoảng bao nhiêu mét? (Âm trong không khí khoảng 340 m/s.)', 'You shout towards a rock face and hear the echo 0.6 seconds later. About how many metres away is the rock face? (Sound in air: about 340 m/s.)'),
             answer: 102, tolerance: 2, unit: b('m', 'm'),
@@ -509,6 +542,13 @@
             no(b('Chỉ do khách đông nói to; tường, bàn ghế không ảnh hưởng gì', 'It is only the crowd talking; the walls and furniture make no difference'), b('Khách đông là nguồn ồn thật, nhưng cùng số khách đó trong một quán có rèm, đệm, thảm thì nghe dịu hơn hẳn. Bề mặt quyết định âm dội mạnh hay yếu.', 'The crowd is a real source, but the same crowd in a cafe with curtains, cushions and rugs sounds much calmer. Surfaces decide how strong the reflections are.')),
             no(b('Gạch men hút tiếng nói nên khách phải nói to', 'Tiles swallow voices, so people must shout'), b('Gạch men cứng, nhẵn nên dội âm tốt chứ không hút âm. Khách phải nói to vì tiếng dội của cả quán lấn át, không phải vì tiếng bị hút mất.', 'Tiles are hard and smooth, so they reflect sound; they do not absorb it. People shout because the whole room\'s reflections drown them out, not because their voices are swallowed.'))
           ], b('Phòng nhiều mặt cứng, nhẵn thì âm dội nhiều lần và kéo dài; thêm vật mềm, xốp để hút bớt.', 'A room full of hard, smooth surfaces makes sound bounce many times and linger; add soft, porous things to absorb it.')),
+
+          mcq('p7-sr-apply-empty-room', 'real-world', b('Khi gia đình vừa dọn hết ghế đệm, thảm và rèm ra khỏi phòng khách để sửa nhà, tiếng nói trong phòng trống nghe vang và ù hơn hẳn. Nguyên nhân chính là gì?', 'After moving all cushioned sofas, rugs, and curtains out of the living room for repairs, voices in the empty room sound noticeably boomier. What is the main cause?'), [
+            ok(b('Thiếu đồ mềm xốp hút âm nên âm dội mạnh giữa tường, sàn cứng', 'Without soft porous absorbers, sound bounces strongly between hard walls and floor'), b('Đúng. Ghế đệm, thảm, rèm vốn hấp thụ bớt năng lượng âm. Khi dọn hết, chỉ còn tường, sàn, trần cứng nhẵn nên âm phản xạ mạnh và kéo dài hơn.', 'Right. Cushions, rugs, and curtains absorb sound energy. Once removed, bare hard walls, floor, and ceiling reflect sound strongly so it lingers.')),
+            no(b('Phòng trống chứa nhiều không khí hơn nên tốc độ âm tăng lên rất nhanh', 'The empty room holds more air, making sound travel much faster'), b('Tốc độ âm trong không khí ở cùng nhiệt độ vẫn khoảng 340 m/s, không phụ thuộc vào việc phòng có nhiều hay ít đồ đạc.', 'Sound speed in air at the same temperature stays around 340 m/s regardless of how much furniture is in the room.')),
+            no(b('Trước đây đồ đạc chặn hẳn nên âm không truyền tới tường được', 'Before, the furniture completely blocked sound from reaching the walls'), b('Âm vẫn truyền qua không khí tới tường; đồ đạc mềm, xốp giúp hấp thụ bớt một phần năng lượng âm chứ không chặn kín không khí.', 'Sound still travelled through the air to the walls; soft furnishings absorbed part of the sound energy rather than sealing off the air.'))
+          ], b('Đồ đạc mềm, xốp (đệm, thảm, rèm) hấp thụ âm tốt. Dọn hết chúng đi chỉ còn mặt cứng, nhẵn khiến âm dội mạnh hơn.', 'Soft, porous items (cushions, rugs, curtains) absorb sound well. Removing them leaves hard, smooth surfaces that reflect sound strongly.'),
+            { figure: { svg: picEmptyRoom, alt: b('Hai khung phòng khách: bên trái có ghế đệm, rèm, thảm nên mũi tên âm dội nhỏ; bên phải phòng trống trơn nên nhiều mũi tên âm dội đậm qua lại.', 'Two living-room panels: left has cushions, curtains, and a rug with weak reflected arrows; right is empty with strong sound arrows bouncing back and forth.') } }),
 
           { id: 'a-depth', type: 'numeric', kind: 'compute',
             prompt: b('Một tàu cá ngoài biển Đông bật máy dò sonar. Âm dội từ đáy biển về sau 0,8 giây. Biển ở đó sâu khoảng bao nhiêu mét? (Âm trong nước biển khoảng 1 500 m/s.)', 'A fishing boat in the East Sea turns on its sonar. The echo from the sea floor comes back after 0.8 seconds. About how many metres deep is the sea there? (Sound in sea water: about 1,500 m/s.)'),

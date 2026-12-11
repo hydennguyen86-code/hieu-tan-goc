@@ -198,9 +198,29 @@
   var webAlt = { vi: 'Lưới thức ăn ruộng lúa có 7 loài và 9 mũi tên: lúa sang sâu, châu chấu, chuột; sâu và châu chấu sang ếch; ếch và chuột sang rắn; rắn và chuột sang đại bàng.',
     en: 'Rice-field food web with 7 species and 9 arrows: rice to caterpillar, grasshopper and rat; caterpillar and grasshopper to frog; frog and rat to snake; snake and rat to eagle.' };
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.5 "Ecosystem Dynamics", CC BY-NC 4.0; words and pictures our own) */
+  /* drought (an abiotic factor) stunts the rice: what happens next along the chain? Only "?" on the consumers. */
+  function cracked(x, y, w) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="22" rx="6" fill="#e7c9a0" stroke="' + BROWN + '" stroke-width="2"/>';
+    for (var i = 0; i < 3; i++) { var cx = x + 18 + i * (w - 36) / 2; s += '<path d="M' + cx + ',' + (y + 2) + ' l-5,7 l7,5 l-4,8" stroke="' + BROWN + '" stroke-width="2" fill="none"/>'; }
+    return s;
+  }
+  var picDrought = pic(
+    rect(12, 62, 110, 156, '#b45309', '#fffbeb') + rect(140, 62, 120, 156, ORANGE, '#fff') + rect(278, 62, 110, 156, ORANGE, '#fff') +
+    sun(42, 32, 11) + lab(212, 30, 'hạn kéo dài (minh hoạ)', 'long drought (illustration)', '#b45309', 18) +
+    icon('lua', 67, 104, 0.5, ' opacity="0.75"') + cracked(22, 128, 90) +
+    arrow(122, 108, 140, 108, ORANGE, 4) + icon('sau', 200, 108, 0.6) +
+    arrow(260, 108, 278, 108, ORANGE, 4) + icon('ech', 333, 108, 0.6) +
+    lab(67, 184, 'lúa còi', 'stunted rice', GREEN, 18) + lab(200, 184, 'sâu: ?', 'caterpillars: ?', PURPLE, 18) + lab(333, 184, 'ếch: ?', 'frogs: ?', PURPLE, 18), 230);
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+  function q(vi, en) { return { vi: vi, en: en }; }
+
   KL.registerLesson({
     id: 'b8-ecosystem',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: { vi: 'Rắn không ăn lúa. Vậy vì sao bắt hết rắn ngoài đồng thì vài vụ sau lúa lại bị phá nhiều hơn?', en: 'Snakes do not eat rice. So why does catching all the snakes in the fields mean more rice gets ruined a few seasons later?' },
 
@@ -402,6 +422,13 @@
             ],
             wrongFeedback: { vi: 'Bắt đầu từ loài ăn sinh vật sản xuất, sâu là bậc 1, rồi con đếm tiếp theo mũi tên.', en: 'Start with what eats the producer: the caterpillar is the first-order consumer, then count along the arrows.' },
             explain: { vi: 'Rắn là sinh vật tiêu thụ bậc 3. Nếu đếm bậc dinh dưỡng thì lúa ở bậc 1, nên rắn ở bậc 4.', en: 'The snake is a third-order consumer. Rice is at the first trophic level, so the snake is at the fourth trophic level.' } },
+
+          mcFull('b8-eco-whatif-drought-rice', 'what-if', q('Xét chuỗi lúa → sâu → ếch → rắn → đại bàng. Nếu ruộng bị hạn kéo dài làm lúa còi cọc (minh hoạ), số sâu và ếch lúc đầu đổi thế nào?', 'In the chain rice → caterpillar → frog → snake → eagle, if prolonged drought stunts the rice crop (illustrative), how do caterpillar and frog numbers change at first?'),
+            { svg: picDrought, alt: q('Ba khung chuỗi thức ăn: ruộng lúa còi cọc do hạn (minh hoạ) nối mũi tên sang sâu có dấu hỏi và ếch có dấu hỏi.', 'Three-box chain: drought-stunted rice (illustrative) pointing to caterpillar marked ? and frog marked ?.') }, [
+              [q('Sâu giảm vì thiếu lúa ăn, kéo theo ếch cũng giảm theo', 'Caterpillars decline from less rice to eat, and frogs then decline too'), q('Đúng. Lúa là sinh vật sản xuất mở đầu chuỗi; khi lúa còi cọc do hạn, sâu mất nguồn thức ăn nên giảm trước, rồi ếch thiếu sâu ăn cũng giảm theo.', 'Right. Rice is the producer starting the chain; when drought stunts rice, caterpillars drop first from food shortage, and frogs then decline too.')],
+              [q('Sâu tăng mạnh vì trời nắng nóng, còn ếch giữ nguyên', 'Caterpillars surge in hot weather while frog numbers stay unchanged'), q('Dù trời nóng, khi cây lúa còi cọc và ít hẳn thì sâu mất nguồn thức ăn chính nên khó tăng mạnh; ếch ăn sâu cũng sẽ giảm theo.', 'Even in warm weather, stunted scarce rice starves caterpillars of their main food, so both caterpillars and frogs decline.')],
+              [q('Chỉ lúa giảm, còn sâu và ếch không bị ảnh hưởng', 'Only rice decreases while caterpillars and frogs stay unaffected'), q('Các mắt xích trong chuỗi thức ăn phụ thuộc nguồn thức ăn của mắt xích đứng trước; sinh vật sản xuất giảm kéo theo các bậc tiêu thụ giảm.', 'Links in a food chain depend on the link before them for food; fewer producers reduce the consumers above them.')]
+            ], q('Nhân tố vô sinh (hạn kéo dài) làm giảm sinh vật sản xuất (lúa), kéo theo mắt xích tiêu thụ đứng sau (sâu, rồi ếch) đều giảm dần vì thiếu thức ăn.', 'Prolonged drought reduces the producer (rice), which lowers caterpillar numbers and then frog numbers due to food shortage.')),
 
           { id: 'p-no-frogs', type: 'multi', kind: 'what-if',
             figure: { svg: picWeb, alt: webAlt },

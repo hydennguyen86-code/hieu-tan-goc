@@ -267,9 +267,27 @@
     return s + '</svg>';
   })();
 
+  /* Added 11/12/2026 (idea only from PhET Interactive Simulations, University of Colorado Boulder, "Build an Atom", HTML latest released from 29/03/2026, CC BY-NC 4.0, https://phet.colorado.edu/en/simulations/build-an-atom; words and pictures our own) */
+  var figAddProtonMg = pic(box(32, 48, 114, 120, '#eff6ff', '#1d4ed8') +
+    T(89, 80, '12', '12', { size: 22, weight: 800, fill: '#1d4ed8' }) + T(89, 124, 'Mg', 'Mg', { size: 34, weight: 900, fill: INK }) +
+    T(89, 156, '12 p', '12 p', { size: 20, weight: 700, fill: RED }) +
+    arrow(154, 108, 246, 108, TEAL, 4) +
+    T(200, 90, '+ 1 p', '+ 1 p', { size: 20, weight: 800, fill: TEAL }) + T(200, 140, '+ 1 e', '+ 1 e', { size: 20, weight: 800, fill: TEAL }) +
+    box(254, 48, 114, 120, '#fef3c7', AMBER) +
+    T(311, 80, '13', '13', { size: 22, weight: 800, fill: AMBER }) + T(311, 124, '?', '?', { size: 34, weight: 900, fill: INK }) +
+    T(311, 156, '13 p', '13 p', { size: 20, weight: 700, fill: RED }), 220);
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.1 "Chemical Reactions & Matter", CC BY-NC 4.0; words and pictures our own) */
+  var figNvsO = pic(box(24, 34, 152, 152, '#ecfeff', TEAL) +
+    T(100, 90, 'N', 'N', { size: 44, weight: 900, fill: INK }) + T(100, 132, '7 p', '7 p', { size: 24, weight: 800, fill: RED }) +
+    T(100, 166, '14 amu', '14 amu', { size: 22, weight: 700, fill: MUTED }) +
+    T(200, 122, '≠', '≠', { size: 34, weight: 800, fill: MUTED }) +
+    box(224, 34, 152, 152, '#eff6ff', '#1d4ed8') +
+    T(300, 90, 'O', 'O', { size: 44, weight: 900, fill: INK }) + T(300, 132, '8 p', '8 p', { size: 24, weight: 800, fill: RED }) +
+    T(300, 166, '16 amu', '16 amu', { size: 22, weight: 700, fill: MUTED }), 220);
+
   KL.registerLesson({
     id: 'c7-elements',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: { vi: 'Vì sao sodium và potassium "tính nết" giống nhau, còn sodium với magnesium đứng sát nhau lại khác hẳn? Bí mật nằm ở lớp electron ngoài cùng.', en: 'Why do sodium and potassium behave alike, while neighbours sodium and magnesium do not? The secret is the outer electron shell.' },
 
@@ -492,6 +510,17 @@
             ],
             explain: { vi: 'Cùng số proton = cùng nguyên tố, dù số neutron khác nhau.', en: 'Same proton number = same element, even with different neutron numbers.' } },
 
+          { id: 'c7-el-whatif-add-proton-mg', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Nguyên tử magnesium (Mg) có 12 proton. Nếu mô phỏng thêm 1 proton (và 1 electron) vào nguyên tử này, đó là nguyên tử của nguyên tố nào?', en: 'A magnesium (Mg) atom has 12 protons. If a simulation adds 1 proton (and 1 electron) to this atom, which element does it become?' },
+            figure: { svg: figAddProtonMg,
+              alt: { vi: 'Sơ đồ ô Mg có 12 proton, mũi tên cộng thêm 1 proton và 1 electron dẫn sang ô mới có 13 proton và dấu hỏi.', en: 'Diagram showing an Mg cell with 12 protons, an arrow labelled +1 p, +1 e pointing to a new cell with 13 protons and a question mark.' } },
+            options: [
+              { text: { vi: 'Aluminium (Al), có 13 proton', en: 'Aluminium (Al), with 13 protons' }, correct: true, feedback: { vi: 'Đúng. Số proton quyết định nguyên tố, nên 12 + 1 = 13 proton chính là aluminium (Al).', en: 'Right. The proton count defines the element: 12 + 1 = 13 protons is aluminium (Al).' } },
+              { text: { vi: 'Vẫn là magnesium (Mg), chỉ nặng thêm', en: 'Still magnesium (Mg), just heavier' }, feedback: { vi: 'Thêm neutron mới giữ nguyên nguyên tố. Thêm proton thì số hiệu đổi từ 12 sang 13 (Al).', en: 'Adding a neutron keeps the same element. Adding a proton changes the atomic number from 12 to 13 (Al).' } },
+              { text: { vi: 'Sodium (Na), có 11 proton', en: 'Sodium (Na), with 11 protons' }, feedback: { vi: 'Con đang bớt đi 1 proton (12 − 1 = 11). Khi thêm 1 proton, số proton phải tăng lên 12 + 1 = 13 (Al).', en: 'That subtracts 1 proton (12 − 1 = 11). Adding 1 proton raises the count to 12 + 1 = 13 (Al).' } }
+            ],
+            explain: { vi: 'Số proton đặc trưng cho nguyên tố hoá học. Thêm 1 proton (và 1 electron) vào Mg (12 proton) cho nguyên tử trung hoà 13 proton, tức aluminium (Al).', en: 'Proton count identifies a chemical element. Adding 1 proton (and 1 electron) to Mg (12 protons) produces a neutral atom with 13 protons, aluminium (Al).' } },
+
           { id: 'p-kinds', type: 'classify', kind: 'connect',
             prompt: { vi: 'Xếp mỗi nguyên tố vào đúng loại.', en: 'Put each element in the right category.' },
             buckets: [ { id: 'metal', label: { vi: 'Kim loại', en: 'Metal' } }, { id: 'nonmetal', label: { vi: 'Phi kim', en: 'Non-metal' } }, { id: 'noble', label: { vi: 'Khí hiếm', en: 'Noble gas' } } ],
@@ -542,7 +571,18 @@
               { text: { vi: 'Vì lượng sodium trong muối quá ít nên phản ứng nhỏ tới mức mắt không thấy được', en: 'Because there is so little sodium in salt that the reaction is too small to see' }, feedback: { vi: 'Muối ăn chứa rất nhiều sodium (gần 40% khối lượng). Muối không phản ứng vì sodium ở đây không còn là kim loại.', en: 'Table salt contains lots of sodium (nearly 40% of its mass). It does not react because the sodium is no longer a metal there.' } },
               { text: { vi: 'Vì nước canh đã nguội, mà sodium chỉ phản ứng với nước đang sôi', en: 'Because the soup is not boiling, and sodium only reacts with boiling water' }, feedback: { vi: 'Ở thí nghiệm mở bài, sodium phản ứng dữ dội ngay cả với nước lạnh. Muối không phản ứng vì sodium trong muối đã nằm trong một chất khác.', en: 'In the opening experiment sodium reacted fiercely even with cold water. Salt does not react because its sodium is inside a different substance.' } }
             ],
-            explain: { vi: 'Một nguyên tố có thể có mặt trong nhiều chất khác nhau, và mỗi chất có tính chất riêng.', en: 'One element can be present in many different substances, and each substance has its own properties.' } }
+            explain: { vi: 'Một nguyên tố có thể có mặt trong nhiều chất khác nhau, và mỗi chất có tính chất riêng.', en: 'One element can be present in many different substances, and each substance has its own properties.' } },
+
+          { id: 'c7-el-apply-n-vs-o', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Không khí chủ yếu gồm nitrogen và oxygen. Nguyên tử N có 7 proton (14 amu), nguyên tử O có 8 proton (16 amu). Điều gì quyết định chúng là hai nguyên tố khác nhau?', en: 'Air consists mainly of nitrogen and oxygen. An N atom has 7 protons (14 amu) and an O atom has 8 protons (16 amu). What makes them two different elements?' },
+            figure: { svg: figNvsO,
+              alt: { vi: 'Hai thẻ nguyên tử N ghi 7 proton, 14 amu và O ghi 8 proton, 16 amu đặt cạnh nhau với dấu khác ở giữa.', en: 'Two element cards, N with 7 protons, 14 amu and O with 8 protons, 16 amu, placed side by side with a not-equal sign.' } },
+            options: [
+              { text: { vi: 'Hai nguyên tử có số proton trong hạt nhân khác nhau', en: 'Their atoms have different numbers of protons in the nucleus' }, correct: true, feedback: { vi: 'Đúng. Nguyên tử N có 7 proton còn nguyên tử O có 8 proton; số proton khác nhau nên chúng là hai nguyên tố khác nhau.', en: 'Right. An N atom has 7 protons while an O atom has 8; different proton counts mean different elements.' } },
+              { text: { vi: 'Khối lượng nguyên tử của oxygen lớn hơn nitrogen 2 amu', en: 'Oxygen has an atomic mass 2 amu greater than nitrogen' }, feedback: { vi: 'Hai nguyên tử cùng một nguyên tố vẫn có thể khác khối lượng (khác số neutron). Yếu tố quyết định nguyên tố là số proton.', en: 'Atoms of the same element can still differ in mass (different neutrons). Proton count is what defines an element.' } },
+              { text: { vi: 'Kí hiệu hoá học O và N viết bằng hai chữ cái khác nhau', en: 'Their symbols O and N use two different letters' }, feedback: { vi: 'Kí hiệu chỉ là tên viết tắt quy ước sau khi đã phân biệt nguyên tố theo số proton trong hạt nhân.', en: 'Symbols are naming conventions assigned after elements are distinguished by their proton count.' } }
+            ],
+            explain: { vi: 'Nguyên tố hoá học là tập hợp các nguyên tử có cùng số proton. Nguyên tử N (7 proton) và O (8 proton) khác số proton nên là hai nguyên tố khác nhau.', en: 'A chemical element is a set of atoms with the same proton count. N atoms (7 protons) and O atoms (8 protons) differ in protons, so they are different elements.' } }
         ],
         mission: { vi: 'Con đi một vòng trong nhà và đọc nhãn trên gói muối, hộp sữa, kem đánh răng, vỉ thuốc bổ, giấy nhôm. Hãy ghi lại tên các nguyên tố con tìm thấy (ví dụ sodium, calcium, fluorine, iron, aluminium), rồi tìm kí hiệu và vị trí (chu kì, nhóm) của chúng. Trong đó nguyên tố nào nằm ngoài 20 nguyên tố đầu?', en: 'Walk around the house reading labels: salt, milk, toothpaste, vitamins, foil. Write down the element names you find (e.g. sodium, calcium, fluorine, iron, aluminium), then find their symbols and positions (period, group). Which ones are beyond the first 20?' }
       },

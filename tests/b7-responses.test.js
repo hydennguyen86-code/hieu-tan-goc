@@ -79,7 +79,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.equal(blocks[0].type, 'text');
   same(blocks.filter((b) => b.type === 'callout').map((b) => b.kind), ['myth', 'myth', 'model', 'warning']);
   assert.equal(steps.explore.widget, 'b7-responses/stimulus-box');
-  assert.equal(practice.length, 7);
+  assert.equal(practice.length, 8);   // 7 + b7-res-whatif-water-both-sides (nguồn mở đợt 3)
   assert.equal(apply.length, 5, '4 authored + the own-words question');
   ['b7-photosynthesis'].forEach((id) => {
     assert.ok(steps.summary.links.some((l) => l.lesson === id), 'summary links to ' + id);
@@ -406,7 +406,7 @@ test('plant(): a shoot bending left puts the tip left of the base, a root bendin
 
 /* ================= 5. lesson figures ================= */
 test('every figure: viewBox, no NaN, balanced text and groups, alt in both languages, en without Vietnamese letters', () => {
-  assert.equal(figures.length, 41, 'found ' + figures.length + ' figures');   // 35 drawn + 6 AI pictures (tools/anh-ai.js)
+  assert.equal(figures.length, 42, 'found ' + figures.length + ' figures');   // 36 drawn + 6 AI pictures (tools/anh-ai.js)
   assert.equal(figures.filter(({ fig }) => isPhoto(fig.svg)).length, 6);
   figures.forEach(({ where, fig }) => {
     const s = fig.svg;
@@ -725,7 +725,7 @@ test('the light-experiment time (3 to 5 days) is in the English text', () => {
 const mcqs = checks.concat(practice.filter((q) => q.type === 'mcq'), apply.filter((q) => q.type === 'mcq'));
 
 test('every mcq: exactly one correct option, every wrong option has feedback, explain present', () => {
-  assert.equal(mcqs.length, 2 + 4 + 4);
+  assert.equal(mcqs.length, 2 + 5 + 4);
   mcqs.forEach((q) => {
     assert.ok(q.options.length >= 3 && q.options.length <= 4, q.id + ' option count');
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
@@ -738,7 +738,7 @@ test('every mcq: exactly one correct option, every wrong option has feedback, ex
     assert.equal(new Set(q.options.map((o) => o.text.en)).size, q.options.length, q.id + ' options differ');
     assert.ok(q.kind, q.id + ' has a kind');
   });
-  same(mcqs.map((q) => q.id), ['c-roots-left', 'c-buffalo', 'p-no-nerves', 'p-turn-pot', 'p-opposite', 'p-shade', 'a-trellis', 'a-light-trap', 'a-scarecrow', 'a-habit']);
+  same(mcqs.map((q) => q.id), ['c-roots-left', 'c-buffalo', 'p-no-nerves', 'p-turn-pot', 'b7-res-whatif-water-both-sides', 'p-opposite', 'p-shade', 'a-trellis', 'a-light-trap', 'a-scarecrow', 'a-habit']);
 });
 
 test('c-roots-left: roots bent left means the damp soil is on the left (agrees with the model)', () => {
@@ -880,4 +880,25 @@ test('the widget wires day button, reset, three segmented controls and the sort 
   });
   assert.ok(M.DAYS === 5, 'five days of growth');
   assert.equal(typeof W.model.draw.scene, 'function');
+});
+
+/* ================= nguồn mở đợt 3 (11/12/2026, tự soạn theo picWater) ================= */
+test('nguồn mở đợt 3: two drip jars, one each side -> roots grow straight down; the picture does not show the roots', () => {
+  assert.equal(lesson.version, 5);
+  const ids = practice.map((x) => x.id);
+  assert.equal(ids[ids.indexOf('p-turn-pot') + 1], 'b7-res-whatif-water-both-sides');
+  assert.ok(practice.length <= 8);
+  const q = practice.find((x) => x.id === 'b7-res-whatif-water-both-sides');
+  assert.equal(q.kind, 'what-if');
+  const right = q.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.en, 'Mostly straight down, spreading evenly to both sides');
+  assert.ok(Math.abs(M.rootAngle({ water: 'even' }, 5)) < 1e-9, 'the model: even water, straight root');
+  const s = q.figure.svg;
+  assert.equal(jarsOf(s).length, 2, 'two jars');
+  const [a, b] = jarsOf(s).map((j) => j.x).sort((x, y) => x - y);
+  assert.equal(a + b, 400, 'the jars sit symmetrically about the pot centre');
+  assert.equal(rootsOf(s).length, 0, 'no root drawn: the answer is not shown');
+  assert.match(s, />\?</);
+  [...s.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((f) => assert.ok(+f[1] >= 18, 'font ' + f[1]));
 });

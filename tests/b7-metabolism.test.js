@@ -36,8 +36,8 @@ test('lesson validates and has expected structure', () => {
   assert.equal(chains.length, 1);
   assert.equal(chains[0].items.length, 4);
   assert.equal(checks.length, 1);
-  assert.equal(practice.length, 5);
-  assert.equal(apply.length, 4, '2 authored + classify + order games + own-words');
+  assert.equal(practice.length, 6);
+  assert.equal(apply.length, 5, '3 authored + classify + order games + own-words');
   assert.equal(steps.summary.keyPoints.length, 3);
   assert.equal(steps.review.cards.length, 5);
 });
@@ -110,4 +110,25 @@ test('model: draw.scene renders SVG content for human and plant', () => {
   const pSvg = M.draw.scene('plant', { water: 'in', o2: 'out' });
   assert.ok(hSvg.includes('Cơ thể người') && hSvg.includes('Thức ăn'));
   assert.ok(pSvg.includes('Cây xanh') && pSvg.includes('Nước'));
+});
+
+/* Nguồn mở đợt 3 (11/12/2026): khoai tây trong tủ tối (tự soạn), trời lạnh mau đói (ý từ OpenSciEd MS v2.0 đơn vị 7.3, CC BY-NC 4.0). */
+test('nguồn mở đợt 3: dark-cupboard potato and the cold-day hunger question', () => {
+  assert.ok(lesson.version >= 4);
+  const right = (q) => q.options.find((o) => o.correct).text.vi;
+  const fonts = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  });
+  const pot = practice.find((q) => q.id === 'b7-met-whatif-dark-potato');
+  assert.equal(pot.kind, 'what-if');
+  assert.equal(practice.indexOf(pot), practice.findIndex((q) => q.id === 'p-connect-photo') + 1);
+  assert.match(right(pot), /^Hoá năng trong chất hữu cơ dự trữ/);
+  assert.ok(!/class="sun"|fbbf24/.test(pot.figure.svg), 'no light source in the cupboard');
+  const cold = apply.find((q) => q.id === 'b7-met-apply-cold-hungry');
+  assert.equal(cold.kind, 'real-world');
+  assert.equal(apply.indexOf(cold), apply.findIndex((q) => q.id === 'a-sort-role') + 1);
+  assert.match(right(cold), /hoá năng thành nhiệt năng/);
+  assert.ok(!/Nhiệt|nhiệt/.test(textsVi(cold.figure.svg).join(' ')), 'no heat label in the picture');
+  [pot, cold].forEach((q) => { assert.equal(q.options.filter((o) => o.correct).length, 1, q.id); assert.match(q.figure.svg, />\?</); fonts(q.figure.svg); });
 });

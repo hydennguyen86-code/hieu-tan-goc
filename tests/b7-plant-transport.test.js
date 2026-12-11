@@ -408,7 +408,7 @@ test('experiment numbers appear in the English text: celery 30-60 minutes, pot A
 });
 
 test('apply: every question is bilingual, real-world kind, with one correct option', () => {
-  assert.equal(apply.filter((q) => q.type !== 'open').length, 4);
+  assert.equal(apply.filter((q) => q.type !== 'open').length, 5);   // +1 nguồn mở đợt 3
   assert.ok(apply.filter((q) => q.type === 'open').length <= 1, 'at most one own-words question');
   apply.filter((q) => q.type !== 'open').forEach((q) => { assert.equal(q.type, 'mcq'); assert.equal(q.kind, 'real-world'); });
   nonEmpty(steps.apply.intro, 'apply intro'); nonEmpty(steps.apply.mission, 'apply mission');
@@ -482,4 +482,33 @@ test('the three myth callouts and one safety warning are present (by kind)', () 
   assert.equal(why.filter((b) => b.type === 'callout' && b.kind === 'myth').length, 3);
   assert.equal(why.filter((b) => b.type === 'callout' && b.kind === 'warning').length, 1);
   why.filter((b) => b.type === 'callout').forEach((b) => nonEmpty(b.text, 'callout'));
+});
+
+/* Nguồn mở đợt 3 (11/12/2026): cắt bớt lá (ý từ OpenSciEd MS v2.0 đơn vị 7.4, CC BY-NC 4.0), hái nhiều ngọn khoai lang (tự soạn). */
+const nm3Fonts = (svg, floor) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= floor, t[0]);
+});
+test('nguồn mở đợt 3: cut-leaves what-if (6 leaves vs 2, same water level) and the sweet potato tips', () => {
+  assert.ok(lesson.version >= 7);
+  const right = (q) => q.options.find((o) => o.correct).text.vi;
+  const cut = practice.find((q) => q.id === 'b7-pt-whatif-cut-leaves');
+  assert.equal(cut.kind, 'what-if');
+  assert.equal(practice.indexOf(cut), practice.findIndex((q) => q.id === 'p-weather') + 1);
+  assert.match(right(cut), /^Ống A hạ nhiều hơn/);
+  const svg = cut.figure.svg;
+  const leafX = [...svg.matchAll(/<path class="leaf" d="M([\d.]+),/g)].map((r) => +r[1]);
+  assert.equal(leafX.filter((x) => x < 200).length, 6, 'twig A keeps all 6 leaves');
+  assert.equal(leafX.filter((x) => x > 200).length, 2, 'twig B keeps 2 of 6: two thirds cut');
+  assert.equal((svg.match(/class="cut"/g) || []).length, 4);
+  const water = [...svg.matchAll(/class="tube-water" x="[\d.]+" y="([\d.]+)" width="[\d.]+" height="([\d.]+)"/g)].map((r) => [+r[1], +r[2]]);
+  assert.equal(water.length, 2); same(water[0], water[1], 'both tubes start at the same level (the result is not drawn)');
+  const tip = apply.find((q) => q.id === 'b7-pt-apply-sweet-potato-tips');
+  assert.equal(tip.kind, 'real-world');
+  assert.equal(apply.indexOf(tip), apply.findIndex((q) => q.id === 'a-greens') + 1);
+  assert.match(right(tip), /^Củ nhỏ hơn, vì ít lá/);
+  assert.match(tip.prompt.vi, /thật nhiều ngọn và lá/);
+  assert.match(tip.figure.svg, /class="tuber-unknown"/); assert.match(tip.figure.svg, />\?</);
+  [cut, tip].forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
+  [svg, tip.figure.svg].forEach((s) => nm3Fonts(s, 18));
 });

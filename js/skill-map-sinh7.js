@@ -15,32 +15,32 @@
   var sinh = [
     /* Chương VII · Trao đổi chất và chuyển hoá năng lượng */
     S('b7-mt-exchange', 'b7-metabolism', 'trao đổi chất: sinh vật lấy gì vào, thải gì ra và vì sao cần nó', 'metabolism: what living things take in and give out, and why they need it', 'p-stop p-plant-in p-error-pair a-water-sport a-own'),
-    S('b7-mt-energy', 'b7-metabolism', 'chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác', 'energy conversion: energy changing from one form to another', 'c-energy p-connect-photo p-run-hungry a-sort-role a-energy-flow-order'),
+    S('b7-mt-energy', 'b7-metabolism', 'chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác', 'energy conversion: energy changing from one form to another', 'c-energy p-connect-photo p-run-hungry a-sort-role a-energy-flow-order b7-met-whatif-dark-potato b7-met-apply-cold-hungry'),
     S('b7-ps-equation', 'b7-photosynthesis', 'nguyên liệu và sản phẩm của quang hợp', 'what photosynthesis takes in and gives out', 'c-wood p-sort p-soil-error a-fishtank'),
-    S('b7-ps-leaf', 'b7-photosynthesis', 'vì sao lá là nơi quang hợp chính', 'why the leaf is the main place of photosynthesis', 'p-water-path p-cactus p-stomata-count'),
-    S('b7-ps-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp', 'the factors that affect photosynthesis', 'c-greenhouse p-lamp p-saturate a-shade a-density a-indoor a-own a-ps-garden-sort'),
-    S('b7-resp-process', 'b7-respiration', 'chất vào, chất ra và nơi diễn ra hô hấp tế bào', 'what goes in and out of cell respiration, and where it happens', 'c-products p-in-out p-where a-run'),
+    S('b7-ps-leaf', 'b7-photosynthesis', 'vì sao lá là nơi quang hợp chính', 'why the leaf is the main place of photosynthesis', 'p-water-path p-cactus p-stomata-count b7-pho-chk-predict-variegated'),
+    S('b7-ps-factors', 'b7-photosynthesis', 'các yếu tố ảnh hưởng đến quang hợp', 'the factors that affect photosynthesis', 'c-greenhouse p-lamp p-saturate a-shade a-density a-indoor a-own a-ps-garden-sort b7-pho-whatif-glass-cover'),
+    S('b7-resp-process', 'b7-respiration', 'chất vào, chất ra và nơi diễn ra hô hấp tế bào', 'what goes in and out of cell respiration, and where it happens', 'c-products p-in-out p-where a-run b7-rsp-whatif-sealed-jar b7-rsp-apply-warm-bag'),
     S('b7-resp-link', 'b7-respiration', 'quan hệ giữa quang hợp và hô hấp', 'how photosynthesis and respiration depend on each other', 'c-depend p-error p-order p-photo a-bedroom'),
     S('b7-resp-store', 'b7-respiration', 'dùng hô hấp để giải thích cách bảo quản nông sản', 'using respiration to explain how to store crops', 'c-peanuts p-wet p-co2 a-soil a-store a-own'),
-    S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước với cơ thể', 'the roles of water in the body', 'c-solvent p-sweat p-error p-connect p-bodywater a-thirst a-own'),
-    S('b7-wn-diet', 'b7-water-nutrients', 'các nhóm chất dinh dưỡng và bữa ăn đủ chất', 'the nutrient groups and a balanced meal', 'p-plate p-lowfat p-hydro a-group a-breakfast a-meal-balance-sort'),
-    S('b7-pt-vessels', 'b7-plant-transport', 'đường đi của nước, chất khoáng và chất hữu cơ trong cây', 'how water, minerals and food travel in a plant', 'c-tuber p-path p-vessels p-error a-fertiliser a-greens'),
-    S('b7-pt-stomata', 'b7-plant-transport', 'khí khổng và vai trò của thoát hơi nước', 'stomata and why plants lose water vapour', 'c-noon p-night p-waste p-weather p-photo a-transplant a-shade a-own'),
-    S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen và carbon dioxide trong cơ thể', 'the path of oxygen and carbon dioxide in the body', 'c-o2 p-o2-order p-fish a-coal a-plasma a-own'),
+    S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước với cơ thể', 'the roles of water in the body', 'c-solvent p-sweat p-error p-connect p-bodywater a-thirst a-own b7-wn-whatif-jellyfish'),
+    S('b7-wn-diet', 'b7-water-nutrients', 'các nhóm chất dinh dưỡng và bữa ăn đủ chất', 'the nutrient groups and a balanced meal', 'p-plate p-lowfat p-hydro a-group a-breakfast a-meal-balance-sort b7-wn-apply-nodules'),
+    S('b7-pt-vessels', 'b7-plant-transport', 'đường đi của nước, chất khoáng và chất hữu cơ trong cây', 'how water, minerals and food travel in a plant', 'c-tuber p-path p-vessels p-error a-fertiliser a-greens b7-pt-apply-sweet-potato-tips'),
+    S('b7-pt-stomata', 'b7-plant-transport', 'khí khổng và vai trò của thoát hơi nước', 'stomata and why plants lose water vapour', 'c-noon p-night p-waste p-weather p-photo a-transplant a-shade a-own b7-pt-whatif-cut-leaves'),
+    S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen và carbon dioxide trong cơ thể', 'the path of oxygen and carbon dioxide in the body', 'c-o2 p-o2-order p-fish a-coal a-plasma a-own b7-ae-chk-gill-air b7-ae-whatif-skip-lung-loop b7-ae-err-earthworm-lungs'),
     S('b7-ae-matter', 'b7-animal-exchange', 'đường đi của chất dinh dưỡng và chất thải ở động vật', 'the path of nutrients and wastes in animals', 'c-faeces p-flow p-whatif p-multi p-water a-sweat a-hygiene a-connect'),
     /* Chương VIII · Cảm ứng */
-    S('b7-cu-plant', 'b7-responses', 'cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc', 'plant responses: towards light, water and touch', 'c-roots-left p-tropism p-no-nerves p-turn-pot p-opposite p-light-test p-shade a-trellis'),
+    S('b7-cu-plant', 'b7-responses', 'cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc', 'plant responses: towards light, water and touch', 'c-roots-left p-tropism p-no-nerves p-turn-pot p-opposite p-light-test p-shade a-trellis b7-res-whatif-water-both-sides'),
     S('b7-cu-behaviour', 'b7-responses', 'tập tính bẩm sinh với tập tính học được', 'inborn and learned behaviour', 'c-buffalo p-behaviour a-light-trap a-scarecrow a-habit a-own'),
     /* Chương IX · Sinh trưởng và phát triển */
     S('b7-gr-define', 'b7-growth', 'sinh trưởng với phát triển và các giai đoạn của vòng đời', 'growth and development, and the stages of a life cycle', 'c-develop c-mosquito p-grow-or-develop p-frog-order p-rate a-still-water'),
-    S('b7-gr-meristem', 'b7-growth', 'mô phân sinh làm cây dài ra, to ra ở đâu', 'where meristems make a plant longer and thicker', 'c-root-tip p-even-growth p-cut-tip a-own'),
-    S('b7-gr-factors', 'b7-growth', 'yếu tố môi trường và cách điều khiển sinh trưởng', 'environmental factors and controlling growth', 'p-flood p-tilapia a-forest a-garlic a-sunbath'),
+    S('b7-gr-meristem', 'b7-growth', 'mô phân sinh làm cây dài ra, to ra ở đâu', 'where meristems make a plant longer and thicker', 'c-root-tip p-even-growth p-cut-tip a-own b7-gro-whatif-bamboo-mark'),
+    S('b7-gr-factors', 'b7-growth', 'yếu tố môi trường và cách điều khiển sinh trưởng', 'environmental factors and controlling growth', 'p-flood p-tilapia a-forest a-garlic a-sunbath b7-gro-apply-tilapia-cold'),
     /* Chương X · Sinh sản; cơ thể là một thể thống nhất */
-    S('b7-rp-asexual', 'b7-reproduction', 'vì sao sinh sản vô tính cho con giống hệt mẹ', 'why asexual reproduction gives offspring just like the parent', 'c-rose p-cutting-colour p-animal-asexual a-orchid a-graft'),
+    S('b7-rp-asexual', 'b7-reproduction', 'vì sao sinh sản vô tính cho con giống hệt mẹ', 'why asexual reproduction gives offspring just like the parent', 'c-rose p-cutting-colour p-animal-asexual a-orchid a-graft b7-rep-chk-layering-ring'),
     S('b7-rp-flower', 'b7-reproduction', 'thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa', 'pollination, fertilisation and making fruit and seeds', 'c-seeds p-no-bees p-stages p-fruit-from a-seedless'),
     S('b7-rp-control', 'b7-reproduction', 'phân biệt vô tính với hữu tính và điều khiển sinh sản', 'telling asexual from sexual reproduction, and controlling reproduction', 'p-sort p-fertilisation-type p-corn a-dragon a-carp a-own'),
     S('b7-wb-organs', 'b7-whole-body', 'các cơ quan phối hợp khi cơ thể hoạt động', 'how the organs work together when the body is active', 'c-messenger p-chain p-organ-role p-sweat a-water a-brain'),
-    S('b7-wb-whole', 'b7-whole-body', 'vì sao cơ thể là một thể thống nhất', 'why the body works as one whole', 'p-fish p-cell-out p-whole a-fever a-own')
+    S('b7-wb-whole', 'b7-whole-body', 'vì sao cơ thể là một thể thống nhất', 'why the body works as one whole', 'p-fish p-cell-out p-whole a-fever a-own b7-wb-whatif-cell-fed')
   ];
 
   var clusters = [

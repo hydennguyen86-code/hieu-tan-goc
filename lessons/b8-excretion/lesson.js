@@ -57,9 +57,41 @@
     box(208, 88, 176, 114, BLADDER_EDGE, '#fef3c7') + lab(296, 126, 'Thận -> ống dẫn', 'Kidneys -> ureters', BLADDER_EDGE, 18) + lab(296, 166, '-> bóng đái -> ống đái', '-> bladder -> urethra', INK, 18) +
     box(16, 218, 368, 88, GREEN, '#dcfce7') + lab(200, 254, 'Uống đủ nước, không nhịn tiểu', 'Drink water, do not hold urine', GREEN, 18) + lab(200, 286, 'Phòng sỏi thận, viêm cầu thận, suy thận', 'Prevent stones and kidney disease', INK, 18), 324);
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3 "Metabolic Reactions", CC BY-NC 4.0; words and pictures our own) */
+  var PURPLE = '#7c3aed';
+  function particle(id, x, y) {
+    var p = M.PARTICLES.filter(function (o) { return o.id === id; })[0];
+    return '<circle class="particle p-' + id + '" cx="' + x + '" cy="' + y + '" r="' + (p.r + 1) + '" fill="' + p.fill + '"/>';
+  }
+  /* Phong's claim as a picture: glomerulus -> filtrate (water, glucose, salts, urea) -> ? -> urine. No way back to the blood is drawn. */
+  var picFiltrate = pic(
+    box(8, 60, 90, 90, KIDNEY, '#fee2e2') + lab(53, 102, 'Cầu thận', 'Glomerulus', KIDNEY, 18) +
+    arrow(100, 105, 124, 105, INK, 4) +
+    box(126, 60, 120, 90, WATER, '#e0f2fe') +
+    particle('water', 148, 86) + particle('water', 172, 124) + particle('glucose', 198, 84) + particle('glucose', 224, 122) +
+    particle('salt', 222, 92) + particle('salt', 150, 122) + particle('urea', 176, 98) + particle('urea', 200, 112) +
+    arrow(248, 105, 272, 105, INK, 4) + lab(260, 86, '?', '?', PURPLE, 26) +
+    box(274, 60, 118, 90, BLADDER_EDGE, '#fef3c7') + lab(333, 102, 'Nước tiểu', 'Urine', BLADDER_EDGE, 18) +
+    lab(186, 178, 'Dịch lọc', 'Filtrate', WATER, 18) +
+    lab(200, 218, 'nước, glucose, muối, urea', 'water, glucose, salts, urea', INK, 18), 246);
+  /* both kidneys (same outline as the lab); the right one greyed out: it does not work. No ureters, no arrows: the child decides the path. */
+  var picOneKidney = pic('<g transform="translate(0 14)">' +
+    '<path class="kidney k-on" d="M150,52 C112,52 106,120 150,120 C166,120 166,102 158,92 C152,86 158,76 164,68 C168,58 162,52 150,52 Z" fill="' + C.kidneySoft + '" stroke="' + KIDNEY + '" stroke-width="3.5"/>' +
+    '<path class="kidney k-off" d="M250,52 C288,52 294,120 250,120 C234,120 234,102 242,92 C248,86 242,76 236,68 C232,58 238,52 250,52 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3.5" opacity="0.6"/>' +
+    '<path class="bladder" d="M162,226 Q162,194 200,194 Q238,194 238,226 Q238,264 200,268 Q162,264 162,226 Z" fill="' + C.bladder + '" stroke="' + BLADDER_EDGE + '" stroke-width="3.5"/>' +
+    '<path class="urethra" d="M200,268 L200,308" stroke="#ca8a04" stroke-width="7" stroke-linecap="round"/>' +
+    lab(200, 158, '?', '?', PURPLE, 40) +
+    lab(98, 160, 'thận', 'kidney', KIDNEY, 18) +
+    lab(264, 232, 'bóng đái', 'bladder', BLADDER_EDGE, 18, 'start') + lab(214, 300, 'ống đái', 'urethra', '#ca8a04', 18, 'start') +
+    '</g>' + lab(200, 30, 'Minh hoạ', 'Illustration', MUTED, 18), 336);
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
     id: 'b8-excretion',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Mỗi ngày tế bào tạo ra nhiều chất thải. Hệ bài tiết lọc máu và đưa nước tiểu ra ngoài bằng cách nào, và thận khác bóng đái ở điểm nào?',
       'Every day cells produce wastes. How does the excretory system filter blood and remove urine, and how do kidneys differ from the bladder?'),
@@ -217,6 +249,14 @@
             ],
             explain: q('Màng lọc cầu thận (lỗ 30–40 Å) giữ tế bào máu và protein lớn trong máu; nước, glucose, muối và urea vào dịch lọc rồi ống thận tái hấp thụ chất cần thiết.', 'Tiny glomerular pores keep blood cells and large proteins in blood; water, glucose, salts and urea enter filtrate and tubules reabsorb needed substances.') },
 
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-exc-err-no-reabsorb', 'find-error', q('Bạn Phong nói: “Mọi thứ lọt qua màng lọc cầu thận vào dịch lọc đều là chất thải nên bị đẩy thẳng ra nước tiểu.” Phong sai ở đâu?', 'Phong says: "Everything that passes through the glomerulus into filtrate is waste and goes straight out in urine." Where is Phong wrong?'),
+            { svg: picFiltrate, alt: q('Sơ đồ lời của Phong: cầu thận lọc ra dịch lọc gồm nước, glucose, muối, urea; mũi tên có dấu hỏi dẫn tới nước tiểu.', 'Phong\'s idea as a diagram: the glomerulus makes filtrate with water, glucose, salts and urea; an arrow marked ? leads to urine.') }, [
+              [q('Dịch lọc còn nước, glucose, muối cần thiết và được ống thận tái hấp thụ', 'Filtrate still contains needed water, glucose, and salts reabsorbed by tubules'), q('Đúng. Màng lọc cầu thận cho các phân tử nhỏ như nước và glucose đi qua; sau đó ống thận tái hấp thụ lại các chất có ích về máu.', 'Right. Small useful molecules like water and glucose enter filtrate, and kidney tubules reabsorb them back into blood.')],
+              [q('Màng lọc cầu thận không cho nước đi qua nên nước tiểu không có nước', 'The glomerular filter blocks water so urine contains no water'), q('Nước lọt qua màng lọc cầu thận rất dễ; phần lớn nước được ống thận tái hấp thụ, phần dư cùng chất thải tạo thành nước tiểu.', 'Water passes easily into filtrate; most is reabsorbed by tubules, while the surplus and wastes form urine.')],
+              [q('Phong nói đúng vì chỉ tế bào máu là chất có ích cho cơ thể', 'Phong is right because only blood cells are useful to the body'), q('Ngoài tế bào máu (không lọt qua màng lọc), nước, glucose và muối khoáng cũng rất cần cho cơ thể nên ống thận phải giữ lại.', 'Besides blood cells (too large to filter), water, glucose, and minerals are also vital, so kidney tubules reclaim them.')]
+            ], q('Tạo nước tiểu gồm lọc ở cầu thận và tái hấp thụ ở ống thận để giữ lại nước, glucose, muối cần thiết cho máu.', 'Urine formation includes glomerular filtration followed by tubular reabsorption to return needed water, glucose, and salts to blood.')),
+
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Minh nói: "Bóng đái là nơi lọc máu chính; nếu bóng đái hỏng thì máu sẽ đầy chất độc ngay." Minh nhầm ở đâu?', 'Minh says: "The bladder is the main blood filter; if it fails, blood fills with toxins at once." Where is Minh wrong?'),
             options: [
@@ -234,6 +274,14 @@
               { text: q('Máu ngừng chảy qua phổi nên cơ thể không thải được CO₂ nữa', 'Blood stops flowing through the lungs so CO₂ cannot leave'), feedback: q('Đường dẫn nước tiểu ở hệ bài tiết không chặn dòng máu qua phổi.', 'A blocked ureter in the urinary system does not stop blood flow through the lungs.') }
             ],
             explain: q('Ống dẫn nước tiểu là đường nối duy nhất từ mỗi quả thận xuống bóng đái; khi bị tắc bởi sỏi, nước tiểu không thoát xuống được.', 'Each ureter is the only path from its kidney to the bladder; a stone blocking it stops urine from draining.') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-exc-whatif-one-kidney-path', 'what-if', q('Nếu một quả thận không làm việc (minh hoạ), nước tiểu từ quả thận còn lại có xuống bóng đái rồi ra ngoài như bình thường không?', 'If one kidney stops working (illustrative), does urine from the remaining kidney still travel to the bladder and out normally?'),
+            { svg: picOneKidney, alt: q('Sơ đồ minh hoạ gồm hai quả thận (một quả tô mờ), bóng đái và ống đái kèm dấu hỏi, không vẽ mũi tên đường đi.', 'Illustrative diagram showing two kidneys (one dimmed), the bladder, and the urethra with a question mark and no path arrows.') }, [
+              [q('Có: vẫn qua ống dẫn nước tiểu riêng xuống bóng đái rồi ra ống đái', 'Yes: it still goes through its own ureter to the bladder and urethra'), q('Đúng. Mỗi quả thận có một ống dẫn nước tiểu riêng cùng đổ về bóng đái chung, nên nước tiểu từ quả thận còn lại vẫn xuống bóng đái rồi ra ngoài bình thường.', 'Right. Each kidney has its own ureter draining into the shared bladder, so urine from the remaining kidney still reaches the bladder and exits normally.')],
+              [q('Không: nước tiểu từ quả thận đó chảy thẳng ra ngoài, bỏ qua bóng đái', 'No: urine from that kidney goes straight out, skipping the bladder'), q('Quả thận còn lại vẫn nối với bóng đái qua ống dẫn nước tiểu riêng, nên nước tiểu vẫn xuống bóng đái chứa tạm trước khi ra ngoài qua ống đái.', 'The remaining kidney still connects to the bladder via its own ureter, so urine still collects in the bladder before leaving through the urethra.')],
+              [q('Không: phải có cả hai quả thận hoạt động nước tiểu mới xuống bóng đái', 'No: both kidneys must work together for urine to reach the bladder'), q('Hai quả thận và hai ống dẫn hoạt động độc lập, cùng đổ vào một bóng đái; chỉ cần một bên còn hoạt động là nước tiểu vẫn xuống bóng đái được.', 'Both kidneys and ureters drain independently into the shared bladder; as long as one side works, urine still reaches the bladder.')]
+            ], q('Mỗi quả thận có ống dẫn riêng cùng đổ về một bóng đái, nên nước tiểu từ quả thận còn lại vẫn xuống bóng đái rồi ra ngoài.', 'Because each kidney has its own ureter leading to one shared bladder, urine from the remaining kidney still travels to the bladder and out normally.')),
 
           { id: 'p-stones', type: 'mcq', kind: 'explain',
             prompt: q('Thói quen nào sau đây làm TĂNG nguy cơ bị sỏi thận nhất?', 'Which habit increases the risk of kidney stones the most?'),

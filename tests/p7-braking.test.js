@@ -65,3 +65,25 @@ test('hook numbers: 40 -> 80 km/h on a dry road with 1 s reaction makes the stop
   const r = m.total({ speed: 80, road: 'dry', react: 1 }) / m.total({ speed: 40, road: 'dry', react: 1 });
   assert.ok(r > 2.7 && r < 3.0, String(r));
 });
+
+/* Đợt nguồn mở 3 (OpenSciEd MS v2.0 đơn vị 8.1, chỉ lấy ý): câu p7-brk-whatif-wet-road. Hình vẽ 6 px mỗi mét, hàng đường ướt chỉ có dấu hỏi. */
+const viFontsAtLeast18 = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: wet-road what-if, dry bars 12 m + 18 m at 6 px/m, wet row not drawn', () => {
+  const L = KL.lessons['p7-braking'];
+  assert.ok(L.version >= 6);
+  const q = L.steps.practice.questions.find((x) => x.id === 'p7-brk-whatif-wet-road');
+  assert.ok(q && q.kind === 'what-if');
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  assert.match(q.options.find((o) => o.correct).text.vi, /phản ứng/);
+  assert.equal(12 * 1, 12, '12 m/s for 1 s');
+  const w = (cls) => [...q.figure.svg.matchAll(new RegExp('class="' + cls + '" x="[\\d.]+" y="[\\d.]+" width="([\\d.]+)"', 'g'))].map((x) => +x[1]);
+  assert.deepEqual(w('brk-think'), [12 * 6]);
+  assert.deepEqual(w('brk-brake'), [18 * 6]);
+  assert.match(q.figure.svg, />= 30 m</);
+  assert.equal((q.figure.svg.match(/\?</g) || []).length >= 2, true, 'wet row only asks');
+  viFontsAtLeast18(q.figure.svg);
+  assert.ok(L.steps.practice.questions.length <= 8);
+});

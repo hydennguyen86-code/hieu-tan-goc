@@ -162,8 +162,24 @@
       url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term) };
   }
 
+  /* ---------- Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 16; words and picture our own) ---------- */
+  /* apply, after a-leftover-rice: soapy hands over a home sink, the tap above has only a "?" (no running water, no closed tap drawn) */
+  var figSoapHands = card(
+    '<rect class="tap" x="196" y="22" width="90" height="14" rx="5" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' +
+    '<rect x="262" y="10" width="22" height="12" rx="4" fill="#64748b"/>' +
+    '<path d="M212 36 V66" fill="none" stroke="#64748b" stroke-width="12" stroke-linecap="round"/>' +
+    T(250, 86, '?', '?', { size: 34, weight: 800, fill: '#ea580c' }) +
+    lab(96, 48, 'Vòi nước: ?', 'Tap: ?', { size: 22 }) +
+    '<path class="sink" d="M74 150 H326 Q320 204 200 206 Q80 204 74 150Z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>' +
+    '<ellipse cx="176" cy="122" rx="42" ry="22" fill="#fcd9b6" stroke="#b45309" stroke-width="2.5" transform="rotate(-18 176 122)"/>' +
+    '<ellipse cx="228" cy="122" rx="42" ry="22" fill="#fcd9b6" stroke="#b45309" stroke-width="2.5" transform="rotate(18 228 122)"/>' +
+    [[160, 106, 9], [182, 98, 8], [202, 108, 11], [224, 98, 8], [244, 108, 9], [200, 132, 9], [172, 134, 7], [230, 134, 8], [148, 122, 6], [256, 122, 6]].map(function (b) {
+      return '<circle class="bubble" cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#fff" stroke="#93c5fd" stroke-width="2"/>';
+    }).join('') +
+    lab(200, 232, 'Xoa xà phòng', 'Rubbing soap', { size: 22 }), 262);
+
   KL.registerLesson({
-    id: 's3-use-wisely', version: 2, minutes: 20,
+    id: 's3-use-wisely', version: 3, minutes: 20,
     summary: q('Con chặt cây, trồng cây, vứt và nhặt rác để thấy rừng và suối thay đổi ra sao.', 'Cut and plant trees, drop and pick up litter, and see how the forest and stream change.'),
     terms: [
       { vi: 'sử dụng hợp lí', en: 'wise use', note: q('Dùng vừa đủ, tiết kiệm và không gây cạn kiệt.', 'Using just enough, without waste, so nothing runs out.') },
@@ -301,7 +317,15 @@
             choice(q('Đổ hết đi vì để mai mất ngon', 'Throw it all away now'), q('Cơm sạch cất tủ lạnh, hôm sau rang hay hâm nóng vẫn ngon, đỡ phí gạo.', 'Clean rice in the fridge can be fried or heated tomorrow, so no rice is wasted.')),
             choice(q('Lần sau nấu thật nhiều cho thừa', 'Next time, cook far too much'), q('Nấu vừa đủ ăn giúp tiết kiệm gạo và công sức của bác nông dân.', 'Cooking just enough saves rice and the farmers’ hard work.'))
           ], q('Cất cơm thừa sạch sẽ và nấu vừa đủ là dùng hợp lí thực vật.', 'Keeping clean leftovers and cooking just enough uses plant food wisely.'),
-          fig(card(g(130, 130, 1.4, BOX) + arrow(196, 120, 256, 120, '#475569') + g(320, 116, 1.25, FRIDGE), 230), q('Hộp cơm đậy nắp, mũi tên chỉ vào tủ lạnh.', 'A closed box of rice with an arrow to the fridge.')))
+          fig(card(g(130, 130, 1.4, BOX) + arrow(196, 120, 256, 120, '#475569') + g(320, 116, 1.25, FRIDGE), 230), q('Hộp cơm đậy nắp, mũi tên chỉ vào tủ lạnh.', 'A closed box of rice with an arrow to the fridge.'))),
+          /* Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 16) */
+          question('s3-uw-apply-save-water', 'real-world', q('Ở nhà, khi đang xoa xà phòng rửa tay trước bữa ăn, con làm gì để tiết kiệm nước sạch?', 'At home, while rubbing soap on your hands before a meal, how can you save clean water?'), [
+            choice(q('Khoá vòi lúc xoa xà phòng', 'Turn off the tap while rubbing soap'), q('Đúng! Khoá vòi khi xoa xà phòng giúp nước không chảy phí, xong mới mở lại để xả sạch bọt.', 'Right! Turning off the tap while soaping stops water waste; turn it back on to rinse.'), true),
+            choice(q('Mở vòi nước chảy mạnh suốt lúc xoa', 'Leave the tap running fast the whole time'), q('Để nước chảy liên tục lúc chưa xả tay làm lãng phí rất nhiều nước sạch.', 'Letting water run before rinsing wastes a lot of clean water.')),
+            choice(q('Để vòi chảy nhỏ thì không phí', 'A small trickle wastes nothing'), q('Vòi chảy nhỏ lâu vẫn tốn nhiều nước. Lúc xoa xà phòng chưa cần nước, con khoá hẳn vòi.', 'A small trickle still wastes a lot of water. You need no water while soaping, so turn the tap off.'))
+          ], q('Làm ướt tay, khoá vòi khi xoa xà phòng rồi mới mở lại để xả giúp tay sạch và không lãng phí nước.', 'Wet your hands, turn off the tap while soaping, then rinse so your hands are clean without wasting water.'),
+          fig(figSoapHands, q('Đôi bàn tay đang xoa bọt xà phòng trên bồn rửa, phía trên vòi nước có dấu hỏi.', 'Two hands rubbing soap bubbles over a sink, with a question mark by the tap above.')))
+
         ],
         mission: q('Con cùng bố mẹ tìm ở nhà một thứ còn dùng được, như vở còn trang trắng hay thức ăn còn sạch. Cả nhà cùng dùng nốt nhé.', 'With your parents, find something at home that can still be used: a notebook with blank pages, clean leftover food. Use it up together.')
       },

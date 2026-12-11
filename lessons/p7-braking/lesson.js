@@ -193,9 +193,24 @@
       KL.svg.t(160, 258, showDistance ? '30 m' : '?', showDistance ? '30 m' : '?', { size: 23, fill: '#152e48' }), 275);
   }
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 8.1 "Contact Forces", CC BY-NC 4.0; words and pictures our own) */
+  /* 12 m/s, 1 s reaction: dry road 12 m + 18 m at 6 px/m from x = 110. Wet road: only question marks, so neither part gives the answer away. */
+  var BRK_PX_M = 6, BRK_X0 = 110;
+  var picWetRoadQ = pic(T(200, 30, '12 m/s · 1 s', '12 m/s · 1 s', { size: 22, weight: 800, fill: INK }) +
+    T(16, 66, 'Đường khô', 'Dry road', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(BRK_X0 + 6 * BRK_PX_M, 82, '12 m', '12 m', { size: 18, weight: 800, fill: PURPLE }) + T(BRK_X0 + 21 * BRK_PX_M, 82, '18 m', '18 m', { size: 18, weight: 800, fill: RED }) +
+    '<rect class="brk-think" x="' + BRK_X0 + '" y="90" width="' + 12 * BRK_PX_M + '" height="22" rx="3" fill="' + PURPLE + '"/>' +
+    '<rect class="brk-brake" x="' + (BRK_X0 + 12 * BRK_PX_M) + '" y="90" width="' + 18 * BRK_PX_M + '" height="22" rx="3" fill="' + RED + '"/>' +
+    T(BRK_X0 + 30 * BRK_PX_M + 8, 107, '= 30 m', '= 30 m', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    ln(14, 132, 386, 132, '#cbd5e1', 2, '6 6') +
+    T(16, 162, 'Đường ướt', 'Wet road', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    [150, 170, 190].map(function (x) { return ln(x, 148, x - 5, 160, BLUE, 3); }).join('') +
+    T(BRK_X0 + 6 * BRK_PX_M, 208, 'phản ứng ?', 'thinking ?', { size: 18, weight: 800, fill: PURPLE }) +
+    T(BRK_X0 + 26 * BRK_PX_M, 208, 'phanh ?', 'braking ?', { size: 18, weight: 800, fill: RED }), 240);
+
   KL.registerLesson({
     id: 'p7-braking',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: { vi: 'Vì sao chạy nhanh gấp đôi lại cần khoảng cách dừng xe nhiều hơn gấp đôi, và vì sao liếc điện thoại một giây cũng nguy hiểm.', en: 'Why going twice as fast needs more than twice the distance to stop, and why a one-second glance at a phone is dangerous.' },
 
@@ -380,6 +395,16 @@
               { text: { vi: 'Không có gì thay đổi, vì tốc độ xe vẫn vậy', en: 'Nothing, because the car\'s speed is the same' }, feedback: { vi: 'Tốc độ như cũ, nhưng xe chạy nguyên tốc độ lâu hơn 1 giây trước khi phanh. Trong thí nghiệm, đoạn tím dài gấp đôi.', en: 'The speed is the same, but the car runs at full speed for 1 extra second before braking. In the lab the purple stretch doubled.' } }
             ],
             explain: { vi: 'Thời gian phản ứng chỉ ảnh hưởng tới quãng đường phản ứng (s = v × t).', en: 'Reaction time affects only the thinking distance (s = v × t).' } },
+
+          { id: 'p7-brk-whatif-wet-road', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Xe chạy 12 m/s trên đường khô, phản ứng 1 s (12 m) và phanh thêm 18 m (minh hoạ). Sang đường ướt, vẫn 12 m/s và phản ứng 1 s, hai đoạn đổi thế nào?', en: 'At 12 m/s on a dry road, the 1 s reaction covers 12 m and braking adds 18 m (illustrative). On a wet road at 12 m/s, 1 s, how do both parts change?' },
+            figure: { svg: picWetRoadQ, alt: { vi: 'Ở 12 m/s, đường khô gồm đoạn tím 12 m và đoạn đỏ 18 m, tổng 30 m; đường ướt chỉ ghi dấu hỏi cho đoạn phản ứng và đoạn phanh.', en: 'At 12 m/s, the dry road has a 12 m purple part and an 18 m red part, 30 m in all; the wet road shows only question marks for the thinking and braking parts.' } },
+            options: [
+              { text: { vi: 'Đoạn phản ứng vẫn 12 m, đoạn phanh dài hơn 18 m', en: 'Thinking distance stays 12 m; braking distance exceeds 18 m' }, correct: true, feedback: { vi: 'Đúng. Đường ướt chỉ làm giảm ma sát giữa lốp và mặt đường nên đoạn phanh dài hơn 18 m; đoạn phản ứng s = 12 × 1 = 12 m không đổi.', en: 'Right. A wet road lowers tyre-road friction so braking exceeds 18 m; thinking distance s = 12 × 1 = 12 m stays unchanged.' } },
+              { text: { vi: 'Cả đoạn phản ứng lẫn đoạn phanh đều dài ra', en: 'Both thinking distance and braking distance become longer' }, feedback: { vi: 'Mặt đường ướt không đổi tốc độ 12 m/s hay thời gian phản ứng 1 s, nên đoạn phản ứng vẫn là 12 m; chỉ đoạn phanh dài ra.', en: 'A wet road does not change the 12 m/s speed or 1 s reaction time, so thinking stays 12 m; only braking lengthens.' } },
+              { text: { vi: 'Đoạn phản ứng dài hơn 12 m, còn đoạn phanh vẫn 18 m', en: 'Thinking distance exceeds 12 m, while braking stays 18 m' }, feedback: { vi: 'Ngược rồi. Đường ướt làm giảm ma sát nên kéo dài đoạn phanh (> 18 m), còn mất tập trung mới kéo dài đoạn phản ứng.', en: 'Reversed. Wet roads lower friction and lengthen braking (> 18 m), whereas distraction lengthens thinking distance.' } }
+            ],
+            explain: { vi: 'Đường ướt giữ nguyên đoạn phản ứng (12 m), nhưng giảm ma sát lốp – đường làm đoạn phanh dài hơn 18 m. Tổng quãng đường dừng lớn hơn 30 m.', en: 'Switching from dry to wet keeps thinking distance at 12 m but lowers tyre-road friction, pushing braking past 18 m and total stopping past 30 m.' } },
 
           { id: 'p-sort', type: 'classify', kind: 'what-if',
             prompt: { vi: 'Mỗi điều sau làm dài phần nào của quãng đường dừng xe? Coi như các yếu tố khác giữ nguyên.', en: 'Which part of the stopping distance does each of these make longer? Assume everything else stays the same.' },

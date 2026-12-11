@@ -48,9 +48,47 @@
     box(208, 88, 176, 114, BLUE, '#e0f2fe') + lab(296, 126, 'Quần xã (nhiều)', 'Community (many)', BLUE, 18) + lab(296, 166, 'Đa dạng, ưu thế', 'Diversity, roles', INK, 18) +
     box(16, 218, 368, 88, AMBER, '#fef3c7') + lab(200, 254, 'Không săn bắt bừa bãi, giữ môi trường sống', 'No overhunting, protect habitats', AMBER, 18) + lab(200, 286, 'Bảo vệ đa dạng sinh học trong quần xã', 'Protect community biodiversity', INK, 18), 324);
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.5 "Ecosystem Dynamics", CC BY-NC 4.0; words and pictures our own) */
+  /* rabbit counts (illustration): bar height = 0.5 px per rabbit, baseline y = 190 */
+  var RABBITS = [120, 180, 240, 150];
+  var picRabbits = pic(
+    lab(20, 26, 'Số thỏ rừng (minh hoạ)', 'Wild rabbits (illustration)', AMBER, 18, 'start') +
+    '<line x1="34" y1="190" x2="384" y2="190" stroke="' + INK + '" stroke-width="2.5"/>' +
+    RABBITS.map(function (n, i) {
+      var cx = 80 + i * 85, h = n * 0.5;
+      return '<rect class="bar" x="' + (cx - 25) + '" y="' + (190 - h) + '" width="50" height="' + h + '" rx="4" fill="#fbbf24" stroke="' + AMBER + '" stroke-width="2"/>' +
+        lab(cx, 182 - h, String(n), String(n), INK, 18) + lab(cx, 212, 'Năm ' + (i + 1), 'Year ' + (i + 1), MUTED, 18);
+    }).join(''), 240);
+  /* same 3 000 plants on a field twice as wide: 80 px wide stands for 750 m², 160 px for 1 500 m² */
+  var picCabbage = pic(
+    '<rect class="field" x="30" y="36" width="80" height="90" rx="6" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2.5"/>' +
+    '<rect class="field" x="200" y="36" width="160" height="90" rx="6" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2.5"/>' +
+    lab(70, 88, '750 m²', '750 m²', GREEN, 18) + lab(280, 88, '1 500 m²', '1 500 m²', GREEN, 18) +
+    KL.svg.arrow(122, 81, 188, 81, MUTED, 4) +
+    lab(70, 160, '3 000 cây', '3 000 plants', INK, 18) + lab(280, 160, '3 000 cây', '3 000 plants', INK, 18) +
+    lab(70, 206, '4 cây/m²', '4 plants/m²', BLUE, 18) + lab(280, 206, '? cây/m²', '? plants/m²', '#7c3aed', 18), 236);
+  /* a river where the fish come to lay eggs; only a question about pausing fishing */
+  function fish(x, y, dir) {
+    var t = dir < 0 ? ' transform="translate(' + (2 * x) + ' 0) scale(-1 1)"' : '';
+    return '<g class="fish"' + t + '><ellipse cx="' + x + '" cy="' + y + '" rx="17" ry="8" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/>' +
+      '<path d="M' + (x - 15) + ',' + y + ' l-12,-8 l0,16 z" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/>' +
+      '<circle cx="' + (x + 9) + '" cy="' + (y - 2) + '" r="2" fill="#0f172a"/></g>';
+  }
+  var picFishSeason = pic(
+    '<path d="M0,70 C100,40 220,110 400,70 L400,170 C240,200 110,130 0,170 Z" fill="#bfdbfe" stroke="#60a5fa" stroke-width="2.5"/>' +
+    fish(70, 112, 1) + fish(120, 132, 1) + fish(150, 100, 1) + fish(200, 124, 1) +
+    [0, 1, 2, 3, 4, 5].map(function (i) { return '<circle cx="' + (290 + (i % 3) * 11) + '" cy="' + (114 + Math.floor(i / 3) * 10) + '" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>'; }).join('') +
+    lab(342, 132, '?', '?', '#7c3aed', 30) +
+    lab(200, 30, 'Mùa cá đẻ trứng (minh hoạ)', 'Fish breeding season (illustration)', BLUE, 18) +
+    lab(200, 206, 'Tạm ngừng đánh bắt?', 'Pause fishing?', INK, 18), 236);
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
     id: 'b8-populations-communities',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Phân biệt quần thể (một loài) với quần xã (nhiều loài) qua tình huống; đọc mật độ cá thể, tháp tuổi, độ đa dạng và loài ưu thế.',
       'Distinguish populations (one species) from communities (many species) in real scenarios; read density, age pyramids, diversity and dominant species.'),
@@ -119,6 +157,13 @@
               { text: q('Một chậu cá chép, cá trắm và ốc mới mua ngoài chợ về', 'Carp, grass carp and snails just bought in a market bucket'), feedback: q('Đây là nhiều loài khác nhau bị nhốt tạm trong chậu, không phải quần thể tự nhiên.', 'These are several species held temporarily in a bucket, not a population.') }
             ],
             explain: q('Quần thể phải hội đủ: cùng một loài, cùng không gian, cùng thời điểm và có khả năng sinh sản tạo thế hệ mới.', 'A population requires one species in the same space and time with the ability to reproduce.') } },
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.5, CC BY-NC 4.0; words and pictures our own) */
+          { type: 'check', question: mcFull('b8-pc-chk-rabbit-table', 'explain', q('Số thỏ rừng trong một khu rừng (minh hoạ): năm 1 là 120 con, năm 2 là 180, năm 3 là 240, năm 4 còn 150. Số liệu này cho thấy điều gì?', 'A forest wild rabbit count (illustrative) shows 120 in year 1, 180 in year 2, 240 in year 3, and 150 in year 4. What do these numbers show?'),
+            { svg: picRabbits, alt: q('Biểu đồ bốn cột số thỏ rừng minh hoạ trong một khu rừng qua bốn năm lần lượt là 120, 180, 240 và 150 con.', 'Four-bar chart of illustrative wild rabbit counts in a forest across four years: 120, 180, 240, and 150.') }, [
+              [q('Kích thước quần thể biến đổi lên xuống theo thời gian, không đứng yên mãi', 'Population size rises and falls over time rather than staying fixed'), q('Đúng. Bảng cho thấy số thỏ tăng từ 120 lên 240 rồi giảm còn 150; sự thay đổi này có thể do thức ăn, thời tiết hoặc các loài khác.', 'Right. The count rises from 120 to 240 then drops to 150; such changes may depend on food, weather, or other species.')],
+              [q('Số cá thể quần thể chỉ tăng liên tục, không bao giờ giảm', 'Population numbers can only increase steadily and never decrease'), q('Bảng số liệu cho thấy từ năm 3 sang năm 4 số lượng thỏ giảm từ 240 xuống 150 con, nên quần thể không chỉ tăng một chiều.', 'The data show rabbits falling from 240 in year 3 to 150 in year 4, so numbers do not only increase.')],
+              [q('Số thỏ năm 4 nhiều hơn năm 3 vì năm 4 là năm sau cùng', 'Year 4 has more rabbits than year 3 because year 4 comes last'), q('Đọc lại cột năm 3 và năm 4: năm 3 có 240 con, còn năm 4 chỉ còn 150 con, tức là giảm đi 90 con.', 'Check years 3 and 4 again: year 3 has 240 rabbits while year 4 has only 150, a drop of 90.')]
+            ], q('Số liệu qua 4 năm cho thấy kích thước quần thể luôn biến đổi lên xuống theo thời gian (có thể do thức ăn, thời tiết hay kẻ thù).', 'Counts over 4 years show that population size shifts up and down over time (possibly due to food, weather, or predators).')) },
           { type: 'chain', title: q('Mật độ cá thể và tháp tuổi của quần thể', 'Population density and age pyramids'), items: [
             { svg: picDensity, alt: q('Công thức mật độ bằng số cá thể chia diện tích hoặc thể tích, ví dụ 3 000 cây chia 750 mét vuông bằng 4 cây trên mét vuông.', 'Density formula: count divided by area or volume, e.g. 3 000 plants / 750 m² = 4 plants/m².'),
               text: q('**Mật độ** là số cá thể trên 1 đơn vị diện tích/thể tích; loài cơ thể nhỏ thường có kích thước quần thể lớn.', '**Density** is individuals per unit area/volume; smaller organisms usually form larger populations.') },
@@ -183,6 +228,14 @@
             ],
             wrongFeedback: q('Lấy số cá thể (3 000) chia cho diện tích không gian phân bố (750 m²).', 'Divide the number of plants (3 000) by the field area (750 m²).'),
             explain: q('Mật độ = 3 000 : 750 = 4 cây/m².', 'Density = 3 000 / 750 = 4 plants/m².') },
+
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.5, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-pc-whatif-cabbage-area', 'what-if', q('Vẫn trồng 3 000 cây bắp cải như bài trước, nhưng mở rộng mảnh ruộng từ 750 m² lên 1 500 m². Mật độ cây bắp cải mới là bao nhiêu?', 'Keep the same 3 000 cabbage plants as before, but double the field area from 750 m² to 1 500 m². What is the new population density?'),
+            { svg: picCabbage, alt: q('So sánh hai mảnh ruộng cùng trồng 3 000 cây bắp cải: ruộng 750 mét vuông có mật độ 4 cây trên mét vuông, ruộng 1 500 mét vuông có dấu hỏi mật độ.', 'Comparison of two fields each with 3 000 cabbages: 750 m² at 4 plants/m² versus 1 500 m² with density marked ?.') }, [
+              [q('2 cây/m²', '2 plants/m²'), q('Đúng. Mật độ = số cá thể chia diện tích = 3 000 : 1 500 = 2 cây/m². Khi diện tích tăng gấp đôi mà số cây giữ nguyên, mật độ giảm một nửa.', 'Right. Density = individuals divided by area = 3 000 / 1 500 = 2 plants/m². Doubling area with the same count halves density.')],
+              [q('4 cây/m²', '4 plants/m²'), q('4 cây/m² là mật độ cũ trên ruộng 750 m². Nay ruộng rộng gấp đôi (1 500 m²) với cùng 3 000 cây nên mật độ giảm xuống còn 2 cây/m².', '4 plants/m² was the old density on 750 m². With twice the area (1 500 m²) and the same 3 000 plants, density drops to 2 plants/m².')],
+              [q('0,5 cây/m²', '0.5 plants/m²'), q('Con đã lấy diện tích (1 500) chia cho số cây (3 000). Cần lấy số cây chia cho diện tích: 3 000 : 1 500 = 2 cây/m².', 'You divided area (1 500) by plant count (3 000). Divide count by area instead: 3 000 / 1 500 = 2 plants/m².')]
+            ], q('Mật độ quần thể = số cá thể : diện tích = 3 000 : 1 500 = 2 cây/m²; diện tích gấp đôi thì mật độ giảm một nửa.', 'Population density = individuals / area = 3 000 / 1 500 = 2 plants/m²; doubling the area halves the density.')),
 
           { id: 'b8-pc-p3', type: 'order', kind: 'explain',
             prompt: q('Xếp 4 quần xã sau theo thứ tự **độ đa dạng giảm dần** (từ cao nhất đến thấp nhất).', 'Order these 4 communities from **highest to lowest diversity**.'),
@@ -265,7 +318,14 @@
               { text: q('Chặt hết toàn bộ cây lớn trong một năm rồi bỏ trống đất rừng', 'Cut down all mature trees in one year and leave the land bare'), feedback: q('Khai thác kiệt quệ làm quần thể suy thoái nặng và gây xói mòn đất.', 'Clear-cutting collapses the population and erodes soil.') },
               { text: q('Chỉ nhổ hết cây con dưới tán để rừng nhìn thoáng đãng hơn', 'Pull up all young saplings under the canopy to look tidy'), feedback: q('Loại bỏ nhóm tuổi trước sinh sản sẽ đẩy quần thể vào tháp suy thoái.', 'Removing pre-reproductive saplings pushes the population into decline.') }
             ],
-            explain: q('Bảo vệ nơi ở, khai thác hợp lí và duy trì nhóm tuổi trước sinh sản là chìa khoá bảo vệ quần thể.', 'Habitat protection, sustainable use and healthy young age groups keep populations thriving.') }
+            explain: q('Bảo vệ nơi ở, khai thác hợp lí và duy trì nhóm tuổi trước sinh sản là chìa khoá bảo vệ quần thể.', 'Habitat protection, sustainable use and healthy young age groups keep populations thriving.') },
+          /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.5, CC BY-NC 4.0; words and pictures our own) */
+          mcFull('b8-pc-apply-fish-season', 'real-world', q('Ở một con sông (minh hoạ), đàn cá về đẻ trứng vào một mùa trong năm. Vì sao nên tạm ngừng đánh bắt cá đúng vào mùa sinh sản này?', 'In a river (illustrative), a fish population spawns during one season each year. Why should fishing pause specifically during this breeding season?'),
+            { svg: picFishSeason, alt: q('Đoạn sông minh hoạ có đàn cá bơi về vùng đẻ trứng kèm câu hỏi về việc tạm ngừng đánh bắt.', 'Illustrative river section with spawning fish and a question about pausing fishing.') }, [
+              [q('Giữ cá bố mẹ tạo thế hệ con, tránh quần thể suy giảm mạnh', 'Keeps adult fish to produce offspring and avoid sharp population decline'), q('Đúng. Nếu đánh bắt ráo riết đúng lúc cá đẻ trứng, quần thể mất cả cá trưởng thành lẫn thế hệ cá con nên kích thước quần thể sẽ tụt giảm nghiêm trọng.', 'Right. Heavy fishing during spawning removes both adults and the next generation, causing population size to drop sharply.')],
+              [q('Cá đẻ nhiều trứng nên bắt bao nhiêu cũng không sao', 'Fish lay so many eggs that catching any number causes no harm'), q('Tuy cá đẻ nhiều trứng nhưng tỉ lệ sống sót của cá con không cao; nếu bắt mất cá bố mẹ trước khi đẻ, quần thể vẫn suy giảm nhanh.', 'Although fish lay many eggs, few fry survive; catching adults before they spawn still shrinks the population quickly.')],
+              [q('Chỉ cần thả cá giống, không cần ngừng bắt vào mùa đẻ trứng', 'Just release baby fish; there is no need to pause fishing while they spawn'), q('Thả cá giống chỉ bổ sung một phần, còn bảo vệ cá bố mẹ tự sinh sản mới giúp quần thể phục hồi bền vững và giữ cân bằng.', 'Releasing fry helps only partly; protecting breeding adults is essential for sustainable recovery of the population.')]
+            ], q('Bảo vệ sinh vật vào mùa sinh sản giúp quần thể luôn có thế hệ mới bổ sung, không bị suy giảm.', 'Protecting species during breeding season ensures new offspring replenish the population so it does not decline.'))
         ],
         mission: q('Con thử quan sát một bồn hoa hoặc công viên gần nhà: chỉ ra 1 ví dụ về quần thể (nhiều cá thể cùng 1 loài) và 1 ví dụ về quần xã (nhiều loài cùng sống ở đó).',
           'Observe a nearby garden or park: name 1 example of a population (same species) and 1 example of a community (multiple species living together).')

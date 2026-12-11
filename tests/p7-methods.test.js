@@ -364,3 +364,34 @@ test('widget: the 12 s run cannot be read on the 9,999 s scale, and reads 12.40 
   const tasks = L.steps.explore.tasks.map((x) => x.id);
   deepEq(tasks, ['one-factor', 'two-changed', 'three-trials', 'pick-range']);
 });
+
+/* Đợt nguồn mở 3 (OpenSciEd MS v2.0, chỉ lấy ý): hai câu luyện tập (đổi hai yếu tố, quan sát/kết luận) và hai câu thực tế (cốc có nắp, đá bọc giấy bạc). */
+const viFontsAtLeast18 = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: blocks 12 × 6 and 12 × 3 at 12 px/cm, cups 52 °C > 45 °C, answers stay out of figures', () => {
+  assert.ok(L.version >= 4);
+  const two = Q('p7-mth-whatif-two-factors');
+  assert.ok(two && two.kind === 'what-if');
+  assert.match(correctText(two), /hai yếu tố/);
+  const blk = (cls) => two.figure.svg.match(new RegExp('class="' + cls + '"><g[^>]*><rect x="[\\d.]+" y="[\\d.]+" width="([\\d.]+)" height="([\\d.]+)"')).slice(1).map(Number);
+  assert.deepEqual(blk('mth-flat'), [12 * 12, 3 * 12]);
+  assert.deepEqual(blk('mth-side'), [12 * 12, 6 * 12]);
+  const err = Q('p7-mth-err-obs-vs-concl');
+  assert.ok(err && err.kind === 'find-error');
+  assert.ok(L.steps.practice.questions.includes(err), 'find-error lives in practice');
+  assert.match(correctText(err), /kết luận/);
+  const cups = Q('p7-mth-apply-right-concl');
+  assert.ok(cups && cups.kind === 'real-world');
+  assert.match(correctText(cups), /Với cốc và nước này/);
+  assert.ok(52 > 45); assert.match(cups.figure.svg, />52 °C</); assert.match(cups.figure.svg, />45 °C</); assert.match(cups.figure.svg, />10 phút</);
+  const ice = Q('p7-mth-apply-ice-fair');
+  assert.ok(ice && ice.kind === 'real-world');
+  assert.match(correctText(ice), /chỉ bọc giấy bạc một viên/);
+  assert.equal((ice.figure.svg.match(/Đá lạnh/g) || []).length, 1, 'one cube only: the fair set-up is not drawn');
+  [two, err, cups, ice].forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
+  [two, err, cups, ice].forEach((q) => viFontsAtLeast18(q.figure.svg));
+  assert.equal(L.steps.practice.questions.length, 8);
+  assert.equal(L.steps.apply.questions.filter((q) => q.type !== 'open').length, 5);
+});
