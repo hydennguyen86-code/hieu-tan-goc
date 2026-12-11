@@ -255,9 +255,36 @@
     return s + '</svg>';
   })();
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 8.3 "Forces at a Distance", CC BY-NC 4.0; words and pictures our own) */
+  /* Same live coil (right end at x = 144), compass 3 cm vs 9 cm away at 19 px/cm; the needle's N end is pushed away from the coil's N end (clockwise from north). */
+  var EM_PX_CM = 19, EM_END = 144;
+  function distPanel(cy, cm, deg, vi, en, lx) {
+    var cx = EM_END + cm * EM_PX_CM;
+    return coilH(34, cy, 100, 6, 'iron', true) +
+      '<g class="em-compass" data-cm="' + cm + '" data-deg="' + deg + '">' + compass(cx, cy, 26, deg, true) + '</g>' +
+      lab(cx, cy + 48, deg + '°', deg + '°', RED, 20) + lab(lx, cy - 6, vi, en, INK, 18);
+  }
+  var picDistance = pic(distPanel(56, 3, 55, 'Gần · 3 cm', 'Near · 3 cm', 306) +
+    '<line x1="12" y1="118" x2="388" y2="118" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
+    distPanel(170, 9, 15, 'Xa · 9 cm', 'Far · 9 cm', 222) +
+    arrow(378, 200, 378, 146, MUTED, 4) + lab(378, 220, 'Bắc', 'North', MUTED, 18), 240);
+  /* check: same 40-turn coil, same cell direction; fresh cell holds 5 clips, weak old cell: poles and clips are a question */
+  function cellPanel(ox, old) {
+    var cell = cellV(ox + 24, 70).replace(/font-size="16"/g, 'font-size="18"');   // + and − marks at the new-figure minimum
+    if (old) cell = cell.replace('fill="#fde68a"', 'fill="#e5e7eb"').replace(/#92400e/g, '#6b7280');
+    return cell + wire('M' + (ox + 36) + ',64 V22 H' + (ox + 120) + ' V32 M' + (ox + 36) + ',124 V132 H' + (ox + 94), true) +
+      coilV(ox + 120, 40, 8, 'iron', true, 90) +
+      (old ? lab(ox + 166, 56, '?', '?', INK, 22) + lab(ox + 166, 138, '?', '?', INK, 22) +
+        '<circle cx="' + (ox + 120) + '" cy="168" r="18" fill="#ffedd5" stroke="' + HOT + '" stroke-width="2"/>' + lab(ox + 120, 176, '?', '?', HOT, 22)
+        : lab(ox + 166, 56, 'S', 'S', BLUE, 22) + lab(ox + 166, 138, 'N', 'N', RED, 22) + clipsHang(ox + 120, 144, 5) + lab(ox + 172, 176, '5 kẹp', '5 clips', INK, 18)) +
+      lab(ox + 100, 216, old ? 'Pin cũ' : 'Pin mới', old ? 'Old cell' : 'New cell', old ? '#6b7280' : '#92400e', 20);
+  }
+  var picWeakCell = pic(cellPanel(0, false) + '<line x1="200" y1="14" x2="200" y2="232" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' + cellPanel(200, true), 246);
+  function withFig(question, svgStr, altVi, altEn) { question.figure = { svg: svgStr, alt: bi(altVi, altEn) }; return question; }
+
   KL.registerLesson({
     id: 'p7-electromagnet',
-    version: 4,
+    version: 5,
     minutes: 38,
     summary: bi('Dòng điện làm kim la bàn lệch. Quấn dây quanh lõi sắt non thành nam châm bật tắt được. Đóng mạch thì hút kẹp, ngắt mạch thì nhả.',
       'A current turns a compass needle. Wind wire round a soft iron core for a magnet you can switch: close the circuit and it holds clips, open it and they drop.'),
@@ -354,6 +381,22 @@
           ] },
           { type: 'callout', kind: 'myth', text: bi('**"Đổi chiều dòng điện thì nam châm điện yếu đi."** Không. Đổi chiều chỉ làm hai cực N, S đổi chỗ. Dòng vẫn chạy, chỉ ngược chiều, nên độ mạnh giữ nguyên nếu dòng lớn như cũ.',
             '**"Reversing the current weakens an electromagnet."** No. Reversing only swaps the N and S poles. The current still flows, just the other way, so the strength stays the same if the current is as large as before.') },
+          { type: 'figure', svg: picDistance, alt: bi('Hai khung với cùng một nam châm điện đang bật: khung trên la bàn cách 3 cm kim lệch 55 độ; khung dưới la bàn cách 9 cm kim chỉ lệch 15 độ.',
+            'Two panels with the same live electromagnet: top compass at 3 cm deflects 55°; bottom compass at 9 cm deflects only 15°.'),
+            caption: bi('Cùng nam châm điện đang bật: la bàn gần (3 cm) kim lệch nhiều, xa (9 cm) kim lệch ít (minh hoạ).',
+              'Same live electromagnet: a compass close (3 cm) deflects strongly; moved farther away (9 cm), it deflects little (illustrative).') },
+          { type: 'check', question: withFig(q('p7-em-chk-whatif-weak-cell', 'what-if', 'Nam châm điện (40 vòng, lõi sắt non, 1 pin AA mới) hút 5 kẹp (minh hoạ). Thay bằng 1 pin AA cũ yếu, giữ nguyên chiều pin, điều gì xảy ra?',
+            'An electromagnet (40 turns, soft iron core, 1 fresh AA cell) lifts 5 paper clips (illustrative). Replacing it with 1 weak old AA cell in the same direction, what happens?', [
+            option('Hút ít hơn 5 kẹp, hai cực N và S vẫn ở hai đầu cũ', 'Lifts fewer than 5 clips, and N and S poles stay at the same ends',
+              'Đúng. Pin cũ yếu cho dòng điện nhỏ hơn nên từ trường yếu đi, hút ít kẹp hơn; chiều nối pin giữ nguyên nên hai cực N, S không đổi chỗ.', 'Right. A weak old cell gives a smaller current and weaker field so it lifts fewer clips; keeping the same cell direction keeps N and S at the same ends.', true),
+            option('Hai cực N và S đổi chỗ cho nhau vì pin đã cũ yếu', 'The N and S poles swap ends because the cell is old and weak',
+              'Độ mạnh yếu của pin chỉ làm thay đổi lực hút, không đổi cực. Muốn đổi cực N và S phải đảo chiều nối hai đầu pin.', 'Cell strength only changes pull strength, not pole ends. To swap N and S, you must reverse the battery connections.'),
+            option('Vẫn hút đúng 5 kẹp vì số vòng dây và lõi sắt không đổi', 'Still lifts 5 clips because the turns and iron core did not change',
+              'Từ trường nam châm điện phụ thuộc cả số vòng, lõi lẫn độ lớn dòng điện. Pin cũ cho dòng nhỏ hơn nên không thể hút đủ 5 kẹp như pin mới.', 'Electromagnet strength depends on turns, core, and current size. A weak cell pushes less current, so it cannot lift all 5 clips.')
+          ], 'Pin cũ yếu làm dòng điện qua ống dây nhỏ đi nên nam châm điện yếu hơn (hút ít hơn 5 kẹp), nhưng chiều dòng không đổi nên hai cực N, S giữ nguyên.',
+            'A weak old cell lowers the current so the electromagnet lifts fewer than 5 clips, while unchanged current direction keeps N and S fixed.'),
+            picWeakCell, 'Bên trái là nam châm điện 40 vòng dùng pin mới hút 5 kẹp có cực S và N; bên phải thay bằng pin cũ cùng chiều với dấu hỏi ở cực và số kẹp.',
+            'Left shows a 40-turn electromagnet with a fresh cell lifting 5 clips (poles S, N); right uses a weak old cell in the same direction with question marks.') },
           { type: 'callout', kind: 'warning', text: bi('**An toàn:** 1–2 pin kiềm 1,5 V, dây có vỏ, làm cùng người lớn. Cuộn ngắn nối thẳng pin cho dòng lớn, pin và dây nóng nhanh. Chỉ đóng mạch vài giây; thấy nóng thì ngắt ngay. Không nối tắt pin, không cắm ổ điện.',
             '**Safety:** one or two 1.5 V alkaline cells, insulated wire, with an adult. A short coil straight on a cell gives a large current, so cell and wire heat fast. Close the circuit only for a few seconds; if it feels hot, disconnect at once. Never short the cell, never use a mains socket.') },
           { type: 'check', question: q('c-off', 'explain', 'Cần cẩu nam châm điện đang hút một tấm sắt. Người lái bấm nút ngắt dòng. Vì sao tấm sắt rơi xuống?',
