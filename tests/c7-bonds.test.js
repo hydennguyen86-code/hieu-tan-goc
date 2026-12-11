@@ -60,7 +60,10 @@ test('the lesson is bilingual and every question marks the factual choice once',
     'check-ion': 'The Cl⁻ ion', 'p-molecule': 'With each H atom',
     'p-error': 'The sign of the ion charge', 'p-separated': 'Both are neutral',
     'p-helium': 'Two electrons', 'a-salt': 'Attraction between the ions',
-    'a-water': 'A shared pair of electrons'
+    'a-water': 'A shared pair of electrons',
+    // nguồn mở đợt 3 (11/12/2026)
+    'c7-bnd-whatif-na-to-k': 'K transfers 1 electron to Cl, forming K⁺ and Cl⁻ ions',
+    'c7-bnd-err-h2o-count': 'Missing 4 electrons in the 2 pairs shared with the two H atoms'
   };
   const check = lesson.steps.why.blocks.find((block) => block.type === 'check').question;
   const questions = [check, ...lesson.steps.practice.questions, ...lesson.steps.apply.questions];
@@ -73,4 +76,24 @@ test('the lesson is bilingual and every question marks the factual choice once',
     assert.equal(choices.length, 1, question.id);
     assert.equal(choices[0].text.en, expected[question.id], question.id);
   }
+});
+
+/* Nguồn mở đợt 3 nhóm F (11/12/2026): OpenSciEd 7.1, chỉ lấy ý. */
+test('nguồn mở đợt 3: K gives 1 electron like Na; O in H2O counts 4 + 4 = 8 electrons', () => {
+  assert.equal(lesson.version, 5);
+  const s = lesson.steps, P = s.practice.questions.map((q) => q.id);
+  assert.equal(P[P.indexOf('p-separated') + 1], 'c7-bnd-whatif-na-to-k');
+  assert.equal(P[P.indexOf('p-error') + 1], 'c7-bnd-err-h2o-count');
+  assert.ok(P.length <= 8);
+  const q = (id) => s.practice.questions.find((x) => x.id === id);
+  assert.equal(q('c7-bnd-whatif-na-to-k').kind, 'what-if'); assert.equal(q('c7-bnd-err-h2o-count').kind, 'find-error');
+  const count = (svg, type) => [...svg.matchAll(new RegExp('class="' + type + '-electron"', 'g'))].length;
+  const k = q('c7-bnd-whatif-na-to-k').figure.svg, w = q('c7-bnd-err-h2o-count').figure.svg;
+  assert.equal(count(k, 'outer'), 1 + 7, 'K has 1 outer electron, Cl has 7');
+  assert.equal(count(k, 'shared'), 0, 'no transfer or shared pair drawn');
+  assert.doesNotMatch(k, /K⁺|Cl⁻/);
+  assert.deepEqual(Array.from(model.state('NaCl', false).atoms, (a) => a.outer), [1, 7]);
+  assert.equal(count(w, 'outer'), 4); assert.equal(count(w, 'shared'), 2 * 2);
+  assert.equal(4 + 2 * 2, 8); assert.match(w, />\? e</); assert.doesNotMatch(w, />8 e</);
+  [k, w].forEach((svg) => [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18)));
 });

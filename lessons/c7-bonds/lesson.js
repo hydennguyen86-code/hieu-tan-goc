@@ -75,8 +75,20 @@
     };
   }
 
+  /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.1 "Chemical Reactions & Matter", CC BY-NC 4.0; words and pictures our own) */
+  var figKtoCl = card(atom(102, 108, 'K', 0) + dot(140, 108, false) + atom(298, 108, 'Cl', 7) + label(200, 117, '?', '?', '#64748b', 30), 220);
+  var figWaterCount = card(atom(76, 104, 'H', 0) + atom(200, 104, 'O', 0) + atom(324, 104, 'H', 0) +
+    dot(193, 66, false) + dot(207, 66, false) + dot(193, 142, false) + dot(207, 142, false) +
+    segment(114, 162, 104) + segment(238, 286, 104) + pair(138, 104) + pair(262, 104) +
+    '<rect x="122" y="54" width="156" height="100" rx="14" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+    label(200, 190, '? e', '? e', PURPLE, 24), 220);
+  function mcFull(id, kind, prompt, figure, options, explain) {
+    return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
+      options: options.map(function (o, i) { return i === 0 ? { text: o[0], correct: true, feedback: o[1] } : { text: o[0], feedback: o[1] }; }) };
+  }
+
   KL.registerLesson({
-    id: 'c7-bonds', version: 4, minutes: 23,
+    id: 'c7-bonds', version: 5, minutes: 23,
     summary: q('Muối ăn và nước đều có liên kết hoá học. Con thử xem electron chuyển đi hay được dùng chung.',
       'Salt and water both have chemical bonds. Explore whether their electrons move or are shared.'),
     terms: [q('electron lớp ngoài cùng', 'outer-shell electron'), q('ion dương', 'positive ion'), q('ion âm', 'negative ion'),
@@ -145,11 +157,23 @@
               [q('Chiều chuyển electron', 'The direction of electron transfer'), q('Chiều Na sang Cl là đúng.', 'The transfer from Na to Cl is correct.')],
               [q('Kí hiệu của sodium', 'The symbol for sodium'), q('Na đúng là kí hiệu của sodium.', 'Na is the correct symbol for sodium.')]
             ], q('Mất electron mang điện âm nên Na mang điện dương, thành Na⁺.', 'Losing a negative electron gives Na a positive charge, so it becomes Na⁺.')),
+          mcFull('c7-bnd-err-h2o-count', 'find-error', q('Nhìn sơ đồ phân tử H₂O trong bài, bạn Linh đếm 4 chấm xanh riêng rồi nói: "Quanh O chỉ có 4 electron lớp ngoài cùng." Linh đếm thiếu gì?', 'Looking at the H₂O diagram, Linh counts the 4 unshared blue dots and says: "O has only 4 outer electrons." What did Linh miss?'),
+            { svg: figWaterCount, alt: q('Sơ đồ phân tử H₂O có O ở giữa với 4 chấm xanh riêng và hai cặp chấm cam nối với hai H, dưới O ghi dấu hỏi e.', 'H₂O diagram with O in the middle showing 4 unshared blue dots and two shared orange pairs to H, labelled ? e below.') }, [
+              [q('Thiếu 4 electron ở 2 cặp dùng chung với hai nguyên tử H', 'Missing 4 electrons in the 2 pairs shared with the two H atoms'), q('Đúng. Cặp electron dùng chung được tính cho cả O và H, nên quanh O có 4 chấm riêng + 4 chấm chung = 8 electron.', 'Right. Shared pairs count for both O and H, so O has 4 unshared + 4 shared = 8 outer electrons.')],
+              [q('Thiếu 2 electron vì chỉ tính một nửa mỗi cặp dùng chung', 'Missing 2 electrons by counting only half of each shared pair'), q('Mỗi cặp dùng chung gồm 2 electron và đều tính trọn cho cả hai nguyên tử tham gia, nên 2 cặp chung góp 4 electron quanh O.', 'Each shared pair has 2 electrons counted in full for both atoms, so 2 shared pairs contribute 4 electrons around O.')],
+              [q('Linh không đếm thiếu vì cặp dùng chung chỉ thuộc về H', 'Linh missed nothing because the shared pairs belong only to H'), q('Trong liên kết cộng hoá trị, cặp dùng chung thuộc về cả O và H; nhờ vậy O đạt đủ 8 electron lớp ngoài cùng.', 'In a covalent bond, shared pairs count around both O and H, giving O a full 8 outer electrons.')]
+            ], q('Khi đếm electron lớp ngoài cùng trong H₂O, O có 4 electron riêng và 2 cặp (4 electron) dùng chung với hai H, tổng cộng 8 electron.', 'Counting outer electrons in H₂O, O has 4 unshared electrons plus 2 shared pairs (4 electrons) with the two H atoms, totalling 8.')),
           mc('p-separated', 'what-if', q('Trong mô hình, nếu Na và Cl chưa chuyển electron thì mỗi nguyên tử mang điện tích gì?', 'In the model, if Na and Cl have not transferred an electron, what charge does each atom have?'),
             q('Cả hai đều trung hoà', 'Both are neutral'), [
               [q('Na dương, Cl âm', 'Na positive, Cl negative'), q('Đó là hai ion hình thành sau khi chuyển electron.', 'Those are the ions formed after the transfer.')],
               [q('Na âm, Cl dương', 'Na negative, Cl positive'), q('Lúc đầu, mỗi nguyên tử có số electron bằng số proton.', 'At first, each atom has equal numbers of electrons and protons.')]
             ], q('Mỗi nguyên tử ban đầu có số electron bằng số proton.', 'Each atom starts with equal numbers of electrons and protons.')),
+          mcFull('c7-bnd-whatif-na-to-k', 'what-if', q('Potassium (K) cùng nhóm IA với Na nên cũng có 1 electron lớp ngoài cùng. Nếu thay Na bằng K để liên kết với Cl, điều gì xảy ra?', 'Potassium (K) shares group IA with Na, so it also has 1 outer-shell electron. If K replaces Na to bond with Cl, what happens?'),
+            { svg: figKtoCl, alt: q('Nguyên tử K có 1 chấm electron lớp ngoài cùng và nguyên tử Cl có 7 chấm electron, ở giữa đánh dấu hỏi.', 'A K atom with 1 outer-shell electron dot and a Cl atom with 7 outer-shell dots, with a question mark between them.') }, [
+              [q('K nhường 1 electron cho Cl tạo ion K⁺ và ion Cl⁻', 'K transfers 1 electron to Cl, forming K⁺ and Cl⁻ ions'), q('Đúng. Giống Na, K có 1 electron lớp ngoài cùng nên nhường 1 electron cho Cl, tạo ion K⁺ và Cl⁻ hút nhau.', 'Right. Like Na, K has 1 outer electron and transfers it to Cl, forming K⁺ and Cl⁻ ions that attract.')],
+              [q('K và Cl dùng chung 1 cặp electron như trong H₂', 'K and Cl share 1 electron pair like in H₂'), q('K là kim loại có 1 electron lớp ngoài cùng còn Cl có 7 electron; K nhường hẳn 1 electron cho Cl thay vì dùng chung.', 'K is a metal with 1 outer electron and Cl has 7; K transfers 1 electron to Cl rather than sharing a pair.')],
+              [q('K nhận 1 electron từ Cl tạo ion K⁻ và ion Cl⁺', 'K gains 1 electron from Cl, forming K⁻ and Cl⁺ ions'), q('K chỉ có 1 electron lớp ngoài cùng nên dễ nhường 1 electron (thành K⁺), còn Cl có 7 electron nên nhận thêm 1 (thành Cl⁻).', 'K has 1 outer electron so it loses 1 (becoming K⁺), while Cl has 7 so it gains 1 (becoming Cl⁻).')]
+            ], q('Nguyên tử cùng nhóm IA có cùng 1 electron lớp ngoài cùng nên K liên kết với Cl theo cách giống Na: nhường 1 electron tạo ion K⁺ và Cl⁻.', 'Group IA atoms each have 1 outer electron, so K bonds with Cl just like Na: transferring 1 electron to form K⁺ and Cl⁻ ions.')),
           mc('p-helium', 'explain', q('He đã đầy lớp thứ nhất. Lớp đó có mấy electron?', 'He has a full first shell. How many electrons does it contain?'),
             q('Hai electron', 'Two electrons'), [
               [q('Tám electron', 'Eight electrons'), q('Ne và Ar có tám ở lớp ngoài cùng; He chỉ có lớp thứ nhất.', 'Ne and Ar have eight in their outer shells. He has only its first shell.')],
