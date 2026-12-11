@@ -14,42 +14,42 @@
   function S(id, lesson, vi, en, qs) { return { id: id, lesson: lesson, name: { vi: vi, en: en }, qs: qs.split(' ') }; }
 
   var ly = [
-    S('p7-method-plan', 'p7-methods', 'lập và kiểm tra kế hoạch thí nghiệm', 'planning and testing an experiment', 'c-back p-error p-whatif p-order p-sort p-myth a-plan a-talk a-gate a-own'),
+    S('p7-method-plan', 'p7-methods', 'lập và kiểm tra kế hoạch thí nghiệm', 'planning and testing an experiment', 'c-back p-error p-whatif p-order p-sort p-myth a-plan a-talk a-gate a-own p7-mth-whatif-two-factors p7-mth-err-obs-vs-concl p7-mth-apply-ice-fair p7-mth-apply-right-concl'),
     S('p7-method-data', 'p7-methods', 'đọc và xử lý số đo', 'reading and processing measurements', 'c-avg c-range p-avg'),
-    S('p7-force-friction', 'p7-friction', 'nhận biết và vận dụng lực ma sát', 'recognising and applying friction', 'c-static c-truck p-slope p-error p-double p-area p-number p-order p-sort a-rain a-tread a-lock a-increase a-own'),
+    S('p7-force-friction', 'p7-friction', 'nhận biết và vận dụng lực ma sát', 'recognising and applying friction', 'c-static c-truck p-slope p-error p-double p-area p-number p-order p-sort a-rain a-tread a-lock a-increase a-own p7-frc-chk-predict-surface p7-frc-whatif-smooth-tile p7-frc-apply-rubber-mat'),
     S('p7-speed-calc', 'p7-speed', 'tính tốc độ và đổi đơn vị', 'calculating and converting speed', 'c-who p-fair p-error p-gate p-convert p-average a-sign a-speedo p-speed-measure-order'),
     S('p7-speed-graph', 'p7-speed', 'đọc đồ thị quãng đường–thời gian', 'reading distance–time graphs', 'c-higher p-shape p-late a-trip a-read-speed a-graph-reaction a-own'),
-    S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds a-speed-bridge a-own'),
+    S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds a-speed-bridge a-own p7-brk-whatif-wet-road'),
     S('p7-sound-travel', 'p7-sound', 'nguồn âm và sự truyền âm', 'sound sources and transmission', 'c-travel p7-snd-c-revise-model p-wind p-bell p-media p7-snd-whatif-water p-louder-faster a-thunder a-desk p7-snd-a-fish a-own'),
     S('p7-sound-pitch', 'p7-sound', 'phân biệt độ cao và độ to của âm', 'distinguishing pitch and loudness', 'c-loud-speed p-graphs p-sort p-freq a-whistle a-ears'),
     S('p7-echo', 'p7-sound-reflection', 'nhận biết tiếng vang và tính khoảng cách', 'recognising echoes and calculating distance', 'c-delay c-sonar p-farther p-well p-connect p-order a-depth'),
-    S('p7-noise', 'p7-sound-reflection', 'chọn cách giảm tiếng ồn', 'choosing ways to reduce noise', 'c-noise p-close p-surface p-sort a-karaoke a-classroom a-cafe a-own'),
+    S('p7-noise', 'p7-sound-reflection', 'chọn cách giảm tiếng ồn', 'choosing ways to reduce noise', 'c-noise p-close p-surface p-sort a-karaoke a-classroom a-cafe a-own p7-sr-whatif-curtain-wall p7-sr-apply-empty-room'),
     S('p7-light-beam', 'p7-light-shadow', 'nhận biết nguồn sáng và đường truyền ánh sáng', 'recognising light sources and light paths', 'p-beam p-energy p-sort a-street a-photo a-solar'),
     S('p7-shadow', 'p7-light-shadow', 'giải thích vùng tối và bóng', 'explaining shadows', 'c-source c-band p-point p-screen p-dark p-band p-height a-eclipse a-noon a-own'),
     S('p7-reflect-law', 'p7-reflection', 'dùng định luật phản xạ ánh sáng', 'using the law of reflection', 'c-angle p-eye-arrow p-surface p-turn p-straight p-diffuse-law a-wet-road p7-ref-apply-corner-mirror a-reflect-type-sort'),
     S('p7-mirror', 'p7-reflection', 'xác định ảnh qua gương phẳng', 'locating images in a plane mirror', 'c-screen p-mirror-point p-image-facts p-step a-full a-ambulance a-own'),
     S('p7-magnet-poles', 'p7-magnet', 'cực và vật liệu bị nam châm hút', 'magnetic poles and materials', 'c-gap p-two-s p-two-arrows p-break p-materials a-fridge a-order a-safe'),
     S('p7-magnet-field', 'p7-magnet', 'đọc từ trường và dùng la bàn', 'interpreting magnetic fields and compasses', 'c-earth p-distance p-compass-end p-move p-lines a-hike a-earth a-own'),
-    S('p7-em-design', 'p7-electromagnet', 'cấu tạo và độ mạnh của nam châm điện', 'electromagnet design and strength', 'c-off p-turns p-cells p-core p-error p-double p-core-class a-crane a-bell a-safe a-order a-own'),
+    S('p7-em-design', 'p7-electromagnet', 'cấu tạo và độ mạnh của nam châm điện', 'electromagnet design and strength', 'c-off p-turns p-cells p-core p-error p-double p-core-class a-crane a-bell a-safe a-order a-own p7-em-chk-whatif-weak-cell'),
     S('p7-em-poles', 'p7-electromagnet', 'xác định và đổi cực nam châm điện', 'finding and reversing electromagnet poles', 'c-needle p-flip p-connect a-compass')
   ];
   var hoa = [
     S('c7-atom-parts', 'c7-atom', 'đếm hạt và giải thích nguyên tử trung hòa', 'counting particles and explaining neutral atoms', 'c-count c-oxygen p-neutral p-error c7-at-err-neutron-element p-neutron c7-at-whatif-add-proton p-aluminium a-balloon a-carbon a-atom-shell-sort'),
     S('c7-atom-mass', 'c7-atom', 'khối lượng và mô hình nguyên tử', 'atomic mass and models', 'p-mass p-sort a-microscope a-own'),
-    S('c7-element-id', 'c7-elements', 'xác định nguyên tố từ số proton và kí hiệu', 'identifying elements by protons and symbols', 'c-symbol p-plus-one p-symbol p-count p-same-element p-kinds a-cell a-salt a-symbol-name-sort a-own'),
+    S('c7-element-id', 'c7-elements', 'xác định nguyên tố từ số proton và kí hiệu', 'identifying elements by protons and symbols', 'c-symbol p-plus-one p-symbol p-count p-same-element p-kinds a-cell a-salt a-symbol-name-sort a-own c7-el-whatif-add-proton-mg c7-el-apply-n-vs-o'),
     S('c7-element-table', 'c7-elements', 'đọc thông tin nguyên tố trong bảng tuần hoàn', 'reading element information in the periodic table', 'c-place p-mass-order p-family a-balloon'),
-    S('c7-table-layout', 'c7-periodic-table', 'đọc ô, nhóm và chu kì', 'reading element cells, groups and periods', 'check-row p-cell p-error p-right p-shell a-label a-balloon p-table-region-sort a-find-element-order a-own'),
+    S('c7-table-layout', 'c7-periodic-table', 'đọc ô, nhóm và chu kì', 'reading element cells, groups and periods', 'check-row p-cell p-error p-right p-shell a-label a-balloon p-table-region-sort a-find-element-order a-own c7-pt-whatif-right-of-na c7-pt-err-period-group-o-f c7-pt-apply-cell-k c7-pt-apply-h-left'),
     S('c7-substance', 'c7-molecules', 'phân loại chất và đọc công thức phân tử', 'classifying substances and interpreting molecular formulas', 'p-sort-substances c7-mol-whatif-o2-o3 p-mass a-gas-label c7-mol-apply-ch4-co2'),
     S('c7-bond-model', 'c7-molecules', 'phân biệt cho nhận và dùng chung electron', 'distinguishing transfer and sharing of electrons', 'c-mgo c-nh3 p-ion-error p-na2o p-fluorine p-bond-type'),
     S('c7-substance-properties', 'c7-molecules', 'liên hệ liên kết với tính dẫn điện', 'relating bonding to electrical conduction', 'p-conduct a-salt-field a-wet-hands a-bulb a-own'),
-    S('c7-bond-ion', 'c7-bonds', 'giải thích sự tạo ion và liên kết ion', 'explaining ion formation and ionic bonding', 'check-ion p-error p-separated a-salt a-nacl-steps-order a-own'),
-    S('c7-bond-share', 'c7-bonds', 'đọc mô hình liên kết cộng hóa trị', 'interpreting covalent bond models', 'p-molecule p-helium a-water p-bond-type-sort'),
+    S('c7-bond-ion', 'c7-bonds', 'giải thích sự tạo ion và liên kết ion', 'explaining ion formation and ionic bonding', 'check-ion p-error p-separated a-salt a-nacl-steps-order a-own c7-bnd-whatif-na-to-k'),
+    S('c7-bond-share', 'c7-bonds', 'đọc mô hình liên kết cộng hóa trị', 'interpreting covalent bond models', 'p-molecule p-helium a-water p-bond-type-sort c7-bnd-err-h2o-count'),
     S('c7-valence-read', 'c7-valence', 'xác định hóa trị từ công thức', 'finding valency from a formula', 'c-ph3 p-copper p-sort-valence a-co'),
-    S('c7-formula-build', 'c7-valence', 'lập và kiểm tra công thức theo hóa trị', 'writing and checking formulas using valency', 'c-cacl p-cross-error p-iron-ii p-silane p-coef a-peroxide'),
+    S('c7-formula-build', 'c7-valence', 'lập và kiểm tra công thức theo hóa trị', 'writing and checking formulas using valency', 'c-cacl p-cross-error p-iron-ii p-silane p-coef a-peroxide c7-val-whatif-ca-to-na'),
     S('c7-mass-percent', 'c7-valence', 'đọc thành phần và tính phần trăm khối lượng', 'reading composition and calculating mass percentages', 'c-water-percent p-percent a-urea a-hematite a-percent-steps-order a-own'),
-    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke a-bridge p-read-valence-sort a-find-valence-order a-own'),
-    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt a-bridge p-write-oxide-order a-ratio-group-sort a-own'),
-    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt a-bridge p-formula-valid-sort a-check-fix-order a-own')
+    S('c7-valence-from-formula', 'c7-valence-read', 'tìm hoá trị từ công thức', 'finding valency from a formula', 'c-mgo p-ferric p-copper-change p-aluminium p-sulfur a-rust a-smoke a-bridge p-read-valence-sort a-find-valence-order a-own c7-vr-whatif-mgcl2-to-alcl3 c7-vr-err-mgcl2-sub c7-vr-apply-k2o'),
+    S('c7-formula-write-ratio', 'c7-formula-write', 'chọn tỉ lệ chỉ số và lập công thức', 'choosing subscripts and writing a formula', 'c-calcium p-aluminium p-magnesium p-iron p-potassium a-lime a-salt a-bridge p-write-oxide-order a-ratio-group-sort a-own c7-fw-whatif-cu-valency c7-fw-err-reverse-ph3'),
+    S('c7-formula-check-error', 'c7-formula-check', 'kiểm tra và sửa lỗi công thức', 'checking and fixing formula errors', 'c-count p-reduce p-swap p-prefix p-product a-label a-label-salt a-bridge p-formula-valid-sort a-check-fix-order a-own c7-fc-whatif-change-sub-sio2')
   ];
 
   var toan3 = [
