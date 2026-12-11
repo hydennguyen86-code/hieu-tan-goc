@@ -76,3 +76,30 @@ test('data agrees with the atom workshop of the previous lesson', () => {
   }
   assert.equal(m.massText(35.5, 'vi'), '35,5'); assert.equal(m.massText(35.5, 'en'), '35.5');
 });
+
+/* Nguồn mở đợt 3 nhóm F (11/12/2026): PhET Build an Atom và OpenSciEd 7.1, chỉ lấy ý. */
+test('nguồn mở đợt 3: Mg + 1 p + 1 e = Al (13) and N (7 p) vs O (8 p), pictures match', () => {
+  const lesson = KL.lessons['c7-elements'], s = lesson.steps;
+  assert.equal(lesson.version, 5);
+  assert.deepEqual([...KL.validate.lesson(lesson)], []);
+  const P = s.practice.questions.map((q) => q.id), A = s.apply.questions.map((q) => q.id);
+  assert.equal(P[P.indexOf('p-same-element') + 1], 'c7-el-whatif-add-proton-mg');
+  assert.equal(A[A.indexOf('a-salt') + 1], 'c7-el-apply-n-vs-o');
+  assert.ok(P.length <= 8 && s.apply.questions.filter((q) => q.type !== 'open').length <= 5);
+  const q = (id) => s.practice.questions.concat(s.apply.questions).find((x) => x.id === id);
+  const right = (id) => q(id).options.filter((o) => o.correct);
+  const mg = q('c7-el-whatif-add-proton-mg'), no = q('c7-el-apply-n-vs-o');
+  assert.equal(mg.kind, 'what-if'); assert.equal(no.kind, 'real-world');
+  [mg, no].forEach((x) => assert.equal(right(x.id).length, 1));
+  assert.equal(right('c7-el-whatif-add-proton-mg')[0].text.en, 'Aluminium (Al), with 13 protons');
+  assert.equal(m.element(12).symbol, 'Mg'); assert.equal(m.element(12 + 1).symbol, 'Al');
+  assert.equal(right('c7-el-apply-n-vs-o')[0].text.en, 'Their atoms have different numbers of protons in the nucleus');
+  assert.equal(m.element(7).symbol, 'N'); assert.equal(m.element(7).mass, 14);
+  assert.equal(m.element(8).symbol, 'O'); assert.equal(m.element(8).mass, 16);
+  // picture: 12 -> 13 with "?" for the symbol (no "Al" shown), +1 p and +1 e; N 7 p 14 amu, O 8 p 16 amu
+  assert.match(mg.figure.svg, />12</); assert.match(mg.figure.svg, />12 p</); assert.match(mg.figure.svg, />13 p</);
+  assert.match(mg.figure.svg, />\+ 1 p</); assert.match(mg.figure.svg, />\+ 1 e</); assert.match(mg.figure.svg, />\?</);
+  assert.doesNotMatch(mg.figure.svg, />Al</);
+  ['>N<', '>7 p<', '>14 amu<', '>O<', '>8 p<', '>16 amu<'].forEach((t) => assert.ok(no.figure.svg.includes(t), t));
+  [mg, no].forEach((x) => [...x.figure.svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((f) => assert.ok(+f[1] >= 18, x.id)));
+});
