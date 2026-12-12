@@ -189,9 +189,24 @@
     T(115, 186, 'tháng Tám', 'month 8', { size: 18, weight: 800, fill: INK }) +
     '<rect x="220" y="20" width="150" height="200" rx="12" fill="' + SKY + '"/>' + T(295, 138, '?', '?', { size: 54, weight: 800, fill: LIT }), 240);
 
+  /* ---------- Added 12/12/2026 (Tự soạn theo SGK KHTN 6 (Kết nối tri thức), Bài 53, và câu p-half-wait của bài; words and pictures our own) ---------- */
+  /* practice what-if after p-half-wait: an illustrative 60-day lap. Top view as in the lesson (Sun to the left):
+     Khong Trang on the left of the Earth, Trang tron on the right, the lower half of the orbit (anticlockwise) in orange; no "30" */
+  var picSlowOrbit = (function () {
+    var cx = 200, cy = 132, R = 66, L = orbitXY(cx, cy, R, 0), F = orbitXY(cx, cy, R, 180), W = '#f8fafc';
+    return card('<rect width="400" height="256" rx="16" fill="' + SKY + '"/>' +
+      T(200, 30, '1 vòng = 60 ngày (minh hoạ)', '1 lap = 60 days (model)', { size: 18, weight: 800, fill: LIT }) +
+      rays(10, 60, [92, 178]) + orbit(cx, cy, R) +
+      '<path class="half-lap" d="M' + L.x + ',' + L.y + ' A' + R + ',' + R + ' 0 0 0 ' + F.x + ',' + F.y + '" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>' +
+      earth(cx, cy, 16) + topMoon(L.x, L.y, 11) + topMoon(F.x, F.y, 11) +
+      T(L.x - 16, cy + 6, 'Không Trăng', 'New Moon', { size: 18, weight: 800, fill: W, anchor: 'end' }) +
+      T(F.x + 16, cy + 6, 'Trăng tròn', 'Full Moon', { size: 18, weight: 800, fill: W, anchor: 'start' }) +
+      T(200, 226, '? ngày', '? days', { size: 20, weight: 800, fill: '#fb923c' }), 256);
+  })();
+
   KL.registerLesson({
     id: 'p6-moon',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: bi('Mặt Trăng không tự phát sáng, vậy vì sao có đêm Trăng tròn, có đêm chỉ thấy một nửa, có đêm chẳng thấy đâu?',
       'The Moon makes no light of its own, so why is it full on some nights, half on others, and missing on others?'),
@@ -403,7 +418,17 @@
               { value: 7, feedback: bi('Sau khoảng một tuần mới là bán nguyệt. Phải thêm một tuần nữa mới tròn.', 'After about a week it is only a half Moon. It takes another week to be full.') }
             ],
             wrongFeedback: bi('Trăng tròn khi Mặt Trăng đi được nửa vòng: nửa của 29,5 ngày.', 'The Moon is full when it has gone half a lap: half of 29.5 days.'),
-            explain: bi('Nửa Tuần Trăng khoảng 15 ngày, nên mùng 1 Không Trăng thì khoảng rằm Trăng tròn.', 'Half a lunar cycle is about 15 days, so a new Moon on day 1 means a full Moon around day 15.') }
+            explain: bi('Nửa Tuần Trăng khoảng 15 ngày, nên mùng 1 Không Trăng thì khoảng rằm Trăng tròn.', 'Half a lunar cycle is about 15 days, so a new Moon on day 1 means a full Moon around day 15.') },
+          /* Added 12/12/2026 (Tự soạn theo SGK KHTN 6 (Kết nối tri thức), Bài 53; words and pictures our own) */
+          { id: 'p6-mn-whatif-slow-orbit', type: 'mcq', kind: 'what-if',
+            figure: { svg: picSlowOrbit, alt: bi('Quỹ đạo Mặt Trăng quanh Trái Đất ghi 60 ngày minh hoạ, tô nổi nửa vòng từ Không Trăng đến Trăng tròn kèm dấu hỏi số ngày.', 'Moon orbit around Earth labelled 60 days (model), highlighting half an orbit from new Moon to full Moon with a question mark.') },
+            prompt: bi('Giả sử Mặt Trăng đi một vòng quanh Trái Đất mất 60 ngày (minh hoạ). Từ ngày Không Trăng, khoảng bao nhiêu ngày nữa thì Trăng tròn?', 'Suppose the Moon took 60 days to orbit Earth once (for illustration). Starting from a new Moon, about how many days until the full Moon?'),
+            options: [
+              { text: bi('Khoảng 30 ngày', 'About 30 days'), correct: true, feedback: bi('Đúng! Từ Không Trăng đến Trăng tròn là đúng nửa vòng quỹ đạo, nên mất khoảng 60 : 2 = 30 ngày.', 'Right! From new Moon to full Moon is exactly half an orbit, taking about 60 / 2 = 30 days.') },
+              { text: bi('Khoảng 15 ngày', 'About 15 days'), feedback: bi('15 ngày là nửa của 29,5 ngày (chu kì thật). Khi chu kì đổi thành 60 ngày thì nửa vòng phải là 30 ngày.', '15 days is half of the real 29.5-day cycle. With a 60-day cycle, half an orbit takes 30 days.') },
+              { text: bi('Khoảng 60 ngày', 'About 60 days'), feedback: bi('60 ngày là thời gian Mặt Trăng đi hết cả một vòng (từ Không Trăng quay lại Không Trăng), còn đến Trăng tròn chỉ đi nửa vòng.', '60 days is one full orbit (new Moon back to new Moon); reaching full Moon is only half an orbit.') }
+            ],
+            explain: bi('Từ Không Trăng đến Trăng tròn là nửa vòng quỹ đạo quanh Trái Đất, nên với chu kì 60 ngày sẽ mất 60 : 2 = 30 ngày.', 'New Moon to full Moon is half an orbit, so a 60-day cycle gives 60 / 2 = 30 days.') }
         ]
       },
 

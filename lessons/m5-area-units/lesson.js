@@ -143,12 +143,21 @@
       T(200, 228, 'mỗi ô cạnh 100 m', 'each square: 100 m sides', B(22, GREEN)), 258);
   })();
 
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0, https://im.kendallhunt.com/; words and pictures our own) ---------- */
+  /* apply after a-district: two garden plots drawn the SAME size on purpose (not to scale), so the picture does not answer */
+  var picTwoGardens = card(
+    '<rect x="24" y="46" width="148" height="116" rx="10" fill="' + LGREEN + '" stroke="' + GREEN + '" stroke-width="4"/>' +
+    '<rect x="228" y="46" width="148" height="116" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>' +
+    T(98, 84, 'Vườn Mai', "Mai's garden", B(22)) + T(98, 144, '2 ha', '2 ha', B(26, GREEN)) +
+    T(302, 84, 'Vườn Nam', "Nam's garden", B(22)) + T(302, 144, '15 000 m²', '15 000 m²', B(24, '#0f766e')) +
+    T(200, 118, '?', '?', B(40, ORANGE)));
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm5-area-units',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('1 km = 1 000 m, vậy 1 km² có phải là 1 000 m² không? Con sẽ phóng to một hình vuông để tự đếm.', '1 km = 1 000 m, so is 1 km² equal to 1 000 m²? Zoom into a square and count for yourself.'),
 
@@ -397,7 +406,17 @@
               { text: q('3 000 ha', '3 000 ha'), feedback: q('Con nhân 10 rồi. Mỗi km² có 100 ha.', 'You multiplied by 10. Each km² is 100 ha.') },
               { text: q('300 000 ha', '300 000 ha'), feedback: q('Con nhân 1 000 như đổi km ra m. Mỗi km² chỉ có 100 ha.', 'You multiplied by 1 000, as for km to m. Each km² is just 100 ha.') }
             ],
-            explain: q('Từ km² xuống ha là một bậc, nhân 100.', 'km² to ha is one step: × 100.') }
+            explain: q('Từ km² xuống ha là một bậc, nhân 100.', 'km² to ha is one step: × 100.') },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0; words and pictures our own) */
+          { id: 'm5-au-apply-compare', type: 'mcq', kind: 'real-world',
+            prompt: q('Vườn nhà Mai rộng 2 ha, vườn nhà Nam rộng 15 000 m². Vườn nào rộng hơn?', "Mai's garden is 2 ha and Nam's garden is 15 000 m². Which garden has the larger area?"),
+            figure: { svg: picTwoGardens, alt: q('Hai mảnh vườn vẽ cùng cỡ khung: vườn nhà Mai ghi 2 ha và vườn nhà Nam ghi 15 000 m², ở giữa có dấu hỏi so sánh.', "Two equal-sized garden boxes labelled Mai's garden (2 ha) and Nam's garden (15 000 m²) with a comparison question mark between them.") },
+            options: [
+              { text: q('Vườn nhà Mai', "Mai's garden"), correct: true, feedback: q('Đúng! Đổi 2 ha = 20 000 m², lớn hơn 15 000 m², nên vườn nhà Mai rộng hơn.', "Right! Converting gives 2 ha = 20 000 m², which is greater than 15 000 m², so Mai's garden is larger.") },
+              { text: q('Vườn nhà Nam, vì 15 000 lớn hơn 2', "Nam's garden, because 15 000 is greater than 2"), feedback: q('Không so trực tiếp 2 với 15 000 vì khác đơn vị. Phải đổi 2 ha = 20 000 m² trước.', 'You cannot compare 2 and 15 000 directly with different units. Convert 2 ha = 20 000 m² first.') },
+              { text: q('Không so được vì khác đơn vị', 'Cannot compare because the units differ'), feedback: q('Ta đổi được về cùng đơn vị m²: 2 ha = 20 000 m², từ đó so ngay với 15 000 m².', 'We can convert to the same unit m²: 2 ha = 20 000 m², then compare directly with 15 000 m².') }
+            ],
+            explain: q('Đổi 2 ha = 20 000 m². Vì 20 000 m² > 15 000 m² nên vườn nhà Mai rộng hơn.', "Convert 2 ha = 20 000 m². Since 20 000 m² > 15 000 m², Mai's garden is larger.") }
         ],
         mission: q('Con cùng bố mẹ đo chiều dài, chiều rộng phòng của con bằng thước dây hoặc bằng bước chân, rồi tính diện tích ra m². Sau đó con đoán xem cần bao nhiêu phòng như thế để phủ kín 1 ha (10 000 m²).', 'With a parent, measure the length and width of your room with a tape measure or with your steps, and work out its area in m². Then guess how many rooms like it would cover 1 ha (10 000 m²).')
       },

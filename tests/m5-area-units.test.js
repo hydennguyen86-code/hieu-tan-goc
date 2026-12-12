@@ -487,7 +487,7 @@ test('hook: 1 km² = 1 000 000 m², Nam is wrong with 1 000 m²', () => {
 
 test('every mcq has exactly one correct option, feedback on each option, and different option texts', () => {
   const mcqs = [...blocks.filter((b) => b.type === 'check').map((b) => b.question), ...steps.practice.questions, ...steps.apply.questions].filter((q) => q.type === 'mcq');
-  assert.equal(mcqs.length, 2 + 3 + 4);
+  assert.equal(mcqs.length, 2 + 3 + 5);   // + m5-au-apply-compare (nguồn mở đợt 3)
   for (const q of mcqs) {
     assert.equal(correctOf(q).length, 1, `${q.id} has one correct option`);
     assert.ok(q.options.length >= 3 && q.options.length <= 4, `${q.id} option count`);
@@ -983,4 +983,27 @@ test('widget: switching views keeps each pane\'s state', () => {
   w.press('view', 'zoom');
   assert.deepEqual(w.pane(), [true, false]);
   assert.match(w.text('zoom-out'), /Cạnh 10 m: 100 m²/);
+});
+
+/* ================= nguồn mở đợt 3 (12/12/2026; idea only from Illustrative Mathematics K–5, Grade 5, CC BY 4.0; words and pictures our own) ================= */
+test('nguồn mở đợt 3: 2 ha vs 15 000 m² (after a-district); the picture does not answer', () => {
+  assert.equal(lesson.version, 4);
+  const a = steps.apply.questions.map((x) => x.id);
+  assert.equal(a[a.indexOf('m5-au-apply-compare') - 1], 'a-district');
+  assert.ok(!steps.practice.questions.some((x) => x.id === 'm5-au-whatif-field-300'), 'dropped: it gave away a-field');
+  assert.ok(steps.apply.questions.filter((x) => x.type !== 'open').length <= 5);
+
+  const c = applyOf('m5-au-apply-compare');
+  assert.equal(c.kind, 'real-world');
+  assert.ok(2 * 10000 > 15000);
+  assert.equal(correctOf(c)[0].text.vi, 'Vườn nhà Mai');
+  const plots = [...c.figure.svg.matchAll(/<rect x="(\d+)" y="46" width="(\d+)" height="(\d+)"/g)];
+  assert.equal(plots.length, 2);
+  assert.equal(plots[0][2], plots[1][2]); assert.equal(plots[0][3], plots[1][3]);   // same size: the picture does not answer
+  assert.ok(!/20 000/.test(c.figure.svg));
+
+  for (const svg of [c.figure.svg]) {
+    const vi = [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].map((m) => +m[1]);
+    assert.ok(vi.length && vi.every((n) => n >= 22), 'Vietnamese text in pictures is at least 22');
+  }
 });
