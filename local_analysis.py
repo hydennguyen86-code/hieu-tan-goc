@@ -1,10 +1,14 @@
 """Generate a short family report using a model installed in local Ollama."""
 import json
+import re
 from datetime import datetime, timedelta
 from urllib.request import HTTPRedirectHandler, Request, ProxyHandler, build_opener
 from zoneinfo import ZoneInfo
 
 URL = "http://127.0.0.1:11434"
+# Vietnamese is written in Latin letters only; Chinese, Japanese, Korean, Cyrillic or Thai means a broken answer.
+FOREIGN_SCRIPT = re.compile("[\\u0400-\\u04ff\\u0e00-\\u0e7f\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff"
+                            "\\uac00-\\ud7af\\uf900-\\ufaff\\uff00-\\uffef]")
 REPORT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -66,9 +70,13 @@ def analyze(records, model, provider="ollama", api_key=None):
         content = result["choices"][0]["message"]["content"]
     elif provider == "ollama":
         content = run_ollama(client, model, messages)
+        if FOREIGN_SCRIPT.search(json.dumps(json.loads(content), ensure_ascii=False)):
+            content = run_ollama(client, model, messages)  # one more try when Chinese etc. slipped in
     else:
         raise ValueError("invalid provider")
     value = json.loads(content)
+    if provider == "ollama" and FOREIGN_SCRIPT.search(json.dumps(value, ensure_ascii=False)):
+        raise RuntimeError("Report mixes in another script")
     if (not isinstance(value, dict) or not isinstance(value.get("summary"), str)
             or not value["summary"].strip() or not isinstance(value.get("actions"), list)
             or any(not isinstance(action, str) for action in value["actions"])):
