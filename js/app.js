@@ -78,7 +78,7 @@
       else if (r.name === 'home') KL.views.home(main);
       else if (r.name === 'semester-review') KL.views.semesterReview(main, r.a);
       else if (r.name === 'mock' && r.a) KL.views.mockExam(main, { id: r.a, review: r.b });
-      else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all', focus: r.b });
+      else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all', focus: r.b, mode: r.a });
       else if (r.name === 'review') KL.views.review(main, { course: r.a });
       else if (r.name === 'subject' && r.a) KL.views.subject(main, { id: r.a });
       else if (r.name === 'parent') KL.views.parent(main);

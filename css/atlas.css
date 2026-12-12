@@ -44,3 +44,61 @@
   .atlas-dot { display:none }
   .atlas .atlas-inspect { padding:.3rem }
 }
+
+.route-nav,.route-stats,.route-summary,.route-pair,.route-sources,.route-stop,.route-why { display:grid; gap:.7rem; min-width:0 }
+.route-nav { grid-template-columns:repeat(3,minmax(0,1fr)); margin:1rem 0 }
+.route-nav a,.route-next { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.6rem; font-weight:750; background:#fff; text-decoration:none; text-align:center; padding:.8rem; color:#26385d; border-radius:1rem }
+.route-nav [aria-current=page] { color:white; background:#2e48b0 }
+.route-nav a:hover,.route-stop:hover,.route-next:hover { outline:2px solid #4564c8 }
+.route-summary,.route-pair { border-radius:1.25rem; background:#fff; padding:1rem; margin:1rem 0; box-shadow:0 6px 24px #273d7610 }
+.route-summary { background:linear-gradient(125deg,#202958,#3847a5); color:white; padding:1.3rem; gap:1rem }
+.route-summary h2 { color:white }
+.route-stats { grid-template-columns:repeat(4,minmax(0,1fr)); font-size:.92rem }
+.route-stats strong { display:block; font-size:1.55rem }
+.route-stats a { color:white }
+.route-next { justify-content:flex-start; text-align:left }
+.route-diagram h2,.route-diagram h3 { margin:1rem 0 }
+.route-pair { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr); align-items:center }
+.route-stop { background:var(--course-soft); color:#192843; padding:1rem; border-radius:1rem; justify-items:start; text-decoration:none }
+.route-stop .atlas-name { font-size:.9rem; font-weight:700 }
+.route-why { text-align:center; font-size:.95rem; line-height:1.5; justify-items:center }
+.route-arrow { font-size:2rem; color:#405bc0; line-height:1 }
+@media(max-width:760px) {
+ .route-nav { grid-template-columns:1fr; gap:.3rem }
+ .route-nav a { min-height:44px; padding:.5rem }
+ .route-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .route-pair { grid-template-columns:1fr; padding:.75rem }
+ .route-arrow { transform:rotate(90deg) }
+}
+.route-summary,.route-nav [aria-current=page],.atlas-menu button[aria-pressed=true] { --muted:#e1e8ff }
+.route-next { --muted:#52647c }
+.route-chain { display:flex; align-items:center; gap:.45rem; margin:.75rem 0; padding:.85rem; background:white; border-radius:1.2rem }
+.route-chain > :not(.route-arrow) { flex:1; min-width:0 }
+.route-chain .route-stop { padding:.7rem; font-size:.93rem }
+.route-chain .atlas-name { font-size:.8rem }
+.route-chain .route-arrow { font-size:1.35rem }
+@media(max-width:760px) {
+ .route-chain { flex-direction:column }
+ .route-chain > :not(.route-arrow) { width:100% }
+}
+@media(min-width:761px) {
+ .route-chain:has(> :nth-child(10)) { flex-direction:column }
+ .route-chain:has(> :nth-child(10)) > :not(.route-arrow) { width:100% }
+ .route-chain:has(> :nth-child(10)) .route-arrow { transform:rotate(90deg) }
+}
+.model-card { padding:clamp(.8rem,2vw,1.5rem); margin:1rem 0; background:#fff; border-radius:1.4rem; box-shadow:0 6px 24px #273d7610 }
+.model-card h3 { margin:0 0 .8rem; font-size:1.25rem }
+.model-grid,.model-links { display:grid; align-items:center; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.model-links { margin-top:1rem; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) }
+.model-canvas { border-radius:1rem; background:linear-gradient(150deg,#ebf5ff,#f0fbf5); padding:.25rem }
+.model-canvas svg { width:100%; height:auto; display:block }
+.model-tools label { display:grid; align-items:center; gap:.5rem; grid-template-columns:1fr auto; font-weight:700 }
+.model-tools output { color:#2441ae; background:#eaf0ff; border-radius:.6rem; padding:.3rem .65rem }
+.model-tools input { grid-column:1/-1; width:100%; min-width:0; height:44px; accent-color:#304fb8; cursor:pointer }
+.model-result { margin:.35rem 0; line-height:1.5 }
+.route-picture { display:block; width:100%; max-height:13rem; object-fit:contain; background:#fff; border-radius:.6rem }
+@media(max-width:760px) {
+ .model-grid,.model-links { grid-template-columns:minmax(0,1fr); gap:.5rem }
+ .model-links .route-arrow { justify-self:center }
+ .model-links .route-stop { padding:.6rem }
+}
