@@ -302,7 +302,7 @@ test('the lesson validates and has the expected shape', () => {
   same(steps.explore.tasks.map((t) => t.id), ['less', 'zero', 'glass', 'reverse', 'tir']);
   steps.explore.tasks.forEach((t) => assert.equal(t.auto, true, t.id));
   same(checks.map((q) => q.id), ['c-surface', 'c-glass']);
-  assert.equal(steps.practice.questions.length, 7);
+  assert.equal(steps.practice.questions.length, 8);
   assert.equal(steps.apply.questions.length, 3);
 });
 
@@ -400,7 +400,7 @@ test('apparent depth figure: a 2 m pool seems 1,504 m deep, and the dashed line 
 /* ---------- answers ---------- */
 test('every mcq has exactly one correct option (practice, apply, checks); the hook answer exists', () => {
   const mcqs = questions.filter((q) => q.type === 'mcq');
-  assert.equal(mcqs.length, 9);
+  assert.equal(mcqs.length, 10);
   mcqs.forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
   assert.equal(steps.hook.options.length, 3);
   assert.equal(steps.hook.answer, 1, 'the coin comes into view when the bowl is filled');
@@ -626,4 +626,24 @@ test('widget tasks: "zero" needs i = 0, "glass" needs glass AND air -> glass AND
   assert.ok(!d.done.includes('less'), 'only 45 and 50 seen');
   turn(d.host, -1);
   assert.ok(d.done.includes('less'), '44 is the third angle');
+});
+
+/* Nguồn mở đợt 3 (ý từ PhET "Bending Light", CC BY-NC 4.0, chỉ lấy ý): tăng góc tới 30° lên 60° khi vào thuỷ tinh. */
+test('nguồn mở đợt 3: i = 60° into glass gives r ≈ 35.3° (not 39°); the new refracted ray is not drawn', () => {
+  assert.ok(lesson.version >= 5);
+  const q = qOf('p9-ref-whatif-change-angle');
+  assert.ok(q && q.kind === 'what-if');
+  const r = m.refract(60, 1, N_GLASS);
+  close(r, 35.264, 0.001);
+  assert.ok(r > 19.5 && r < 60 && Math.abs(r - 39) > 3);
+  assert.match(q.options.find((o) => o.correct).text.vi, /khoảng 35°/);
+  const svg = q.figure.svg, rs = rays(svg);
+  assert.equal(rs.length, 2, 'only the old pair carries class="ray"');
+  close(rs[0].deg, 30, 1e-9); close(rs[1].deg, m.refract(30, 1, N_GLASS), 1e-3);
+  const nw = svg.match(/<line\b[^>]*class="ray-new"[^>]*>/)[0];
+  close(fromVertical({ x1: +attr(nw, 'x1'), y1: +attr(nw, 'y1'), x2: +attr(nw, 'x2'), y2: +attr(nw, 'y2') }), 60, 0.2);
+  assert.ok(+attr(nw, 'y1') < 110 && +attr(nw, 'y2') === 110, 'the new ray stops at the glass');
+  assert.ok(svgLabels(svg, 'vi').includes('Thuỷ tinh, n = 1,5'));
+  assert.ok(!/35|39/.test(svg.replace(/<line[^>]*>/g, '').replace(/d="[^"]*"/g, '')), 'no answer number in the picture');
+  (svg.match(/<text\b[^>]*>/g) || []).filter((t) => !/class="en"/.test(t)).forEach((t) => assert.ok(+attr(t, 'font-size') >= 18, t));
 });

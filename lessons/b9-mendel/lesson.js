@@ -1,9 +1,25 @@
 /* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
 (function (root) {
   'use strict';
+
+  /* Added 12/12/2026 (idea only from OpenSciEd unit 8.3 "Inheritance and Variation of Traits", CC BY-NC 4.0: changing a parent's genotype; words and pictures our own) */
+  /* AA × Aa Punnett square: gametes A, A across the top and A, a down the side; the four cells only show "?". */
+  var T = root.KL.svg.t, card = root.KL.svg.card, INK = '#1e293b', ORANGE = '#ea580c', MUTED = '#64748b', GRID = { x: 120, y: 108, w: 80, h: 60 };
+  var picParentAAQ = card(
+    T(200, 28, 'AA × Aa', 'AA × Aa', { size: 20, weight: 800, fill: INK }) +
+    T(200, 56, 'Giao tử: A, A', 'Gametes: A, A', { size: 18, weight: 700, fill: MUTED }) +
+    ['A', 'A'].map(function (g, k) { return '<g class="men-top">' + T(GRID.x + GRID.w * (k + 0.5), GRID.y - 10, g, g, { size: 20, weight: 800, fill: '#b45309' }) + '</g>'; }).join('') +
+    ['A', 'a'].map(function (g, k) { return '<g class="men-side">' + T(GRID.x - 16, GRID.y + GRID.h * (k + 0.5) + 7, g, g, { size: 20, weight: 800, fill: '#4d7c0f' }) + '</g>'; }).join('') +
+    T(GRID.x - 60, GRID.y + GRID.h + 7, 'Aa', 'Aa', { size: 18, weight: 700, fill: MUTED }) +
+    [0, 1].map(function (r) { return [0, 1].map(function (c) {
+      return '<rect class="men-cell" x="' + (GRID.x + c * GRID.w) + '" y="' + (GRID.y + r * GRID.h) + '" width="' + GRID.w + '" height="' + GRID.h + '" fill="#fff7ed" stroke="' + MUTED + '" stroke-width="2"/>' +
+        T(GRID.x + (c + 0.5) * GRID.w, GRID.y + (r + 0.5) * GRID.h + 7, '?', '?', { size: 20, weight: 800, fill: ORANGE });
+    }).join(''); }).join('') +
+    T(200, 262, 'Kiểu gene: ?', 'Genotypes: ?', { size: 19, weight: 800, fill: ORANGE }), 300);
+
   root.KL.registerLesson({
     "id": "b9-mendel",
-    "version": 4,
+    "version": 5,
     "minutes": 25,
     "summary": {
       "vi": "Khi hai cây đều cho hạt vàng, đời sau vẫn có thể có hạt xanh. Con thử phép lai một tính trạng.",
@@ -493,7 +509,19 @@
                 }
               }
             ]
-          }
+          },
+          { "id": "b9-men-whatif-parent-dominant", "type": "mcq", "kind": "what-if",
+            "prompt": { "vi": "Lai Aa × Aa cho F₂ có 1 AA : 2 Aa : 1 aa. Nếu đổi một cây bố mẹ thành AA (AA × Aa), tỉ lệ kiểu gene đời con là gì?", "en": "Crossing Aa × Aa gives F₂ with 1 AA : 2 Aa : 1 aa. If one parent changes to AA (AA × Aa), what is the offspring genotype ratio?" },
+            "figure": { "svg": picParentAAQ, "alt": { "vi": "Bảng tổ hợp phép lai AA với Aa có hàng giao tử A, A và cột giao tử A, a, bốn ô kết quả để dấu hỏi.", "en": "Punnett square for AA × Aa with gametes A, A across the top and A, a down the side, leaving four cells as question marks." } },
+            "options": [
+              { "text": { "vi": "1 AA : 1 Aa", "en": "1 AA : 1 Aa" }, "correct": true,
+                "feedback": { "vi": "Đúng! Bảng giao tử A, A ghép với A, a cho 2 ô AA và 2 ô Aa, tức tỉ lệ kiểu gene 1 AA : 1 Aa.", "en": "Right! Pairing gametes A, A with A, a gives 2 AA and 2 Aa boxes, a 1 AA : 1 Aa genotype ratio." } },
+              { "text": { "vi": "1 AA : 2 Aa : 1 aa", "en": "1 AA : 2 Aa : 1 aa" },
+                "feedback": { "vi": "Tỉ lệ 1 AA : 2 Aa : 1 aa chỉ có khi cả hai cây bố mẹ đều là Aa. Cây AA không tạo giao tử a.", "en": "A 1 AA : 2 Aa : 1 aa ratio only happens when both parents are Aa. The AA parent makes no a gametes." } },
+              { "text": { "vi": "100% AA", "en": "100% AA" },
+                "feedback": { "vi": "Cây Aa vẫn góp giao tử a cho một nửa số cây con, tạo ra 50% Aa chứ không phải 100% AA.", "en": "The Aa parent still gives an a gamete to half the offspring, producing 50% Aa rather than 100% AA." } }
+            ],
+            "explain": { "vi": "Hàng giao tử A, A ghép với cột giao tử A, a, được 2 ô AA và 2 ô Aa. Không có aa, nên 100% hạt vàng.", "en": "Top gametes A, A paired with side gametes A, a give 2 AA and 2 Aa boxes. With no aa, 100% of seeds are yellow." } }
         ]
       },
       "apply": {

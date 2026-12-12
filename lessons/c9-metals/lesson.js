@@ -84,8 +84,40 @@
     };
   }
 
+  /* Added 12/12/2026 (idea only from OpenSciEd, CC BY-NC 4.0: linking metal properties to everyday objects and predicting displacement; words and pictures our own) */
+  var ORANGE = '#ea580c', SILVER = '#cbd5e1', SILVER_D = '#94a3b8';
+  /* Three everyday objects, one property each (copper wire / conductivity is already in figPhysical). */
+  var dailyUses = card(
+    [12, 140, 268].map(function (x) { return '<rect x="' + x + '" y="22" width="120" height="206" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>'; }).join('') +
+    /* 1. aluminium pot on a flame, heat rising */
+    '<g class="use-pot"><path d="M40 118h64v34a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8z" fill="' + SILVER + '" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+    '<path d="M34 118h76M28 124h12M104 124h12" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M56 176l6-12 6 12zM70 176l6-14 6 14zM84 176l6-12 6 12z" fill="' + ORANGE + '"/>' +
+    [52, 72, 92].map(function (x) { return '<path d="M' + x + ' 110q-6-7 0-14t0-14" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>'; }).join('') + '</g>' +
+    /* 2. polished stainless steel spoon with a bright highlight */
+    '<g class="use-spoon"><ellipse cx="200" cy="114" rx="22" ry="30" fill="' + SILVER + '" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+    '<rect x="196" y="142" width="8" height="38" rx="4" fill="' + SILVER_D + '" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<ellipse cx="192" cy="104" rx="6" ry="12" fill="#ffffff"/>' +
+    '<path d="M226 88v16M218 96h16M168 128v12M162 134h12" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></g>' +
+    /* 3. a roll of aluminium foil with a thin sheet pulled out */
+    '<g class="use-foil"><rect x="294" y="90" width="68" height="20" rx="10" fill="' + SILVER + '" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+    '<path d="M298 106 L294 176 L358 170 L360 106 Z" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="1.5"/>' +
+    '<path d="M302 124l20 6 18-4 16 5M300 146l22 4 16-5 18 4" fill="none" stroke="' + SILVER_D + '" stroke-width="1.5"/></g>' +
+    T(72, 46, 'Nồi nhôm', 'Aluminium pot', { size: 18, weight: 800, fill: INK }) +
+    T(200, 46, 'Thìa inox', 'Steel spoon', { size: 18, weight: 800, fill: INK }) +
+    T(328, 46, 'Giấy nhôm', 'Aluminium foil', { size: 18, weight: 800, fill: INK }) +
+    T(72, 204, 'Dẫn nhiệt', 'Conducts heat', { size: 18, weight: 800, fill: RED }) +
+    T(200, 204, 'Ánh kim', 'Metallic lustre', { size: 18, weight: 800, fill: BLUE }) +
+    T(328, 204, 'Tính dẻo', 'Malleable', { size: 18, weight: 800, fill: GREEN }), 240);
+  /* What-if on check-salt: Fe in CuSO₄ (copper-coated, left) -> swap to Zn (right, only "?": no copper layer, no bubbles drawn). */
+  var zincSaltQ = card(beaker(105, '#bfdbfe', COPPER, false) + beaker(295, '#bfdbfe', SILVER_D, false) +
+    KL.svg.arrow(176, 106, 224, 106, ORANGE) +
+    label(105, 38, 'Fe + CuSO₄', 'Fe + CuSO₄', BLUE, 19) + label(295, 38, 'Zn + CuSO₄: ?', 'Zn + CuSO₄: ?', INK, 19) +
+    '<text x="295" y="114" text-anchor="middle" font-size="30" font-weight="800" fill="' + ORANGE + '">?</text>' +
+    label(200, 186, 'Đổi Fe → Zn', 'Swap Fe → Zn', ORANGE, 18), 221);
+
   KL.registerLesson({
-    id: 'c9-metals', version: 6, minutes: 25,
+    id: 'c9-metals', version: 7, minutes: 25,
     summary: q('Vì sao sắt đẩy được đồng ra khỏi dung dịch muối đồng? Dãy hoạt động hoá học giúp con dự đoán.',
       'Why can iron displace copper from a copper salt solution? Use the activity series to predict it.'),
     terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),
@@ -119,6 +151,9 @@
       why: {
         blocks: [
           { type: 'chain', title: q('Từ dây đồng đến lớp oxide', 'From copper wire to a layer of oxide'), items: [figPhysical, figOxide] },
+          { type: 'figure', id: 'c9-met-chain-daily-uses', svg: dailyUses,
+            alt: q('Ba ô minh hoạ nồi nhôm dẫn nhiệt, thìa inox có ánh kim sáng bóng và cuộn giấy nhôm có tính dẻo dễ dát mỏng.', 'Three panels showing an aluminium pot conducting heat, a stainless steel spoon with metallic lustre, and malleable aluminium foil.'),
+            caption: q('Nhờ dẫn nhiệt, ánh kim và tính dẻo dễ dát mỏng, kim loại được dùng làm nồi nhôm, thìa inox và giấy nhôm.', 'Heat conduction, metallic lustre, and malleability make metals ideal for aluminium pots, stainless steel spoons, and foil.') },
           { type: 'chain', title: q('Dựa vào dãy để dự đoán', 'Use the series to predict'), items: [figAcid, figSalt] },
           { type: 'figure', svg: series, alt: q('Đọc hàng trên rồi hàng dưới từ trái qua phải. Dãy K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.',
             'Read the top row, then the bottom row, from left to right: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.') },
@@ -177,7 +212,19 @@
             q('Copper(II) oxide', 'Copper(II) oxide'), [
               [q('Copper(II) sulfate', 'Copper(II) sulfate'), q('Trong ví dụ chỉ có đồng và oxygen, không có nguồn sulfate.', 'The example contains only copper and oxygen, with no source of sulfate.')],
               [q('Sodium chloride', 'Sodium chloride'), q('Đồng và oxygen tạo oxide của đồng.', 'Copper and oxygen form an oxide of copper.')]
-            ], q('Đồng phản ứng với oxygen tạo CuO, là copper(II) oxide.', 'Copper reacts with oxygen to form CuO, which is copper(II) oxide.'))
+            ], q('Đồng phản ứng với oxygen tạo CuO, là copper(II) oxide.', 'Copper reacts with oxygen to form CuO, which is copper(II) oxide.')),
+          { id: 'c9-met-whatif-zinc-salt', type: 'mcq', kind: 'what-if',
+            prompt: q('Trong cốc mô phỏng chứa dung dịch CuSO₄, đinh sắt (Fe) có lớp đồng bám lên. Nếu thay Fe bằng kẽm (Zn) thì hiện tượng nào xảy ra?', 'In the virtual CuSO₄ beaker, an iron nail (Fe) gets coated with copper. If you replace Fe with zinc (Zn), what happens?'),
+            figure: { svg: zincSaltQ, alt: q('Cốc mô phỏng Fe trong CuSO₄ có đồng bám bên trái, mũi tên đổi sang kẽm Zn trong CuSO₄ kèm dấu hỏi bên phải.', 'Virtual Fe in CuSO₄ beaker with copper coating on the left; arrow swapping to Zn in CuSO₄ with a question mark on the right.') },
+            options: [
+              { text: q('Có lớp đồng nâu đỏ bám trên kẽm', 'A reddish-brown copper layer coats the zinc'), correct: true,
+                feedback: q('Đúng! Trong dãy hoạt động hoá học, kẽm (Zn) đứng trước đồng (Cu) nên Zn đẩy được Cu ra khỏi dung dịch CuSO₄.', 'Right! In the activity series, zinc (Zn) is before copper (Cu), so Zn displaces Cu from CuSO₄ solution.') },
+              { text: q('Không có gì, vì chỉ sắt mới đẩy được đồng', 'Nothing happens because only iron can displace copper'),
+                feedback: q('Không chỉ sắt: mọi kim loại hoạt động hơn đồng (từ Mg đến Pb trong dãy) như Zn đều đẩy được Cu khỏi dung dịch CuSO₄.', 'Not just iron: any metal more active than copper (from Mg to Pb in the series), such as Zn, displaces Cu from CuSO₄.') },
+              { text: q('Kẽm sủi bọt khí hydrogen như trong HCl', 'Zinc fizzes with hydrogen gas like in HCl'),
+                feedback: q('Sủi bọt khí hydrogen xảy ra khi Zn gặp dung dịch acid HCl, còn đây là dung dịch muối CuSO₄ nên Zn đẩy đồng tạo lớp đồng bám ngoài.', 'Hydrogen fizzing happens when Zn reacts with acid HCl; here in CuSO₄ salt solution, Zn displaces copper instead.') }
+            ],
+            explain: q('Trong dãy hoạt động hoá học, Zn đứng trước Cu nên Zn cũng đẩy được Cu ra khỏi dung dịch CuSO₄, tạo lớp đồng nâu đỏ bám trên kẽm.', 'Since Zn sits before Cu in the activity series, Zn also displaces Cu from CuSO₄ solution, forming a reddish-brown copper coating.') }
         ]
       },
       apply: {

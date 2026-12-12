@@ -1339,3 +1339,28 @@ test('substitution omits terms whose coefficients are zero', () => {
   assert.equal(m.substituted({ a: 2, b: 0, c: 8 }, 'y', -2), '2x = 8');
   assert.equal(m.substituted({ a: 2, b: 0, c: 8 }, 'x', 4), '2 · 4 = 8');
 });
+
+/* Nguồn mở đợt 3 (ý từ Illustrative Mathematics 6–8, lớp 8 đơn vị 4, CC BY 4.0, chỉ lấy ý): so phí hai câu lạc bộ. */
+test('nguồn mở đợt 3: two clubs meet after 5 sessions at 35 thousand; the graph hides the session count', () => {
+  assert.ok(lesson.version >= 5);
+  const q = steps.apply.questions.find((x) => x.id === 'm9-ls-apply-two-clubs');
+  assert.ok(q && q.kind === 'real-world' && q.type === 'mcq');
+  const sol = m.solve(-5, 1, 10, -3, 1, 20);                     // y = 10 + 5x, y = 20 + 3x
+  assert.equal(ratio(sol.x), 5); assert.equal(ratio(sol.y), 35);
+  assert.equal(q.options.find((o) => o.correct).text.vi, '5 buổi');
+  assert.equal(10 / 5, 2, 'the "2 buổi" mistake divides by 5 only');
+  const svg = q.figure.svg;
+  const line = (cls) => svg.match(new RegExp('class="' + cls + '" d="M([\\d.]+) ([\\d.]+) L([\\d.]+) ([\\d.]+)"')).slice(1).map(Number);
+  const [ax0, ay0, ax1, ay1] = line('club-a'), [bx0, by0, bx1, by1] = line('club-b');
+  assert.equal(ay0, 184 - 3 * 10); assert.equal(by0, 184 - 3 * 20);   // start values 10 and 20 at 3 px per thousand
+  const meet = svg.match(/class="club-meet" cx="([\d.]+)" cy="([\d.]+)"/).slice(1).map(Number);
+  const onLine = (x0, y0, x1, y1, p) => Math.abs((y1 - y0) * (p[0] - x0) - (x1 - x0) * (p[1] - y0)) / Math.hypot(x1 - x0, y1 - y0);
+  assert.ok(onLine(ax0, ay0, ax1, ay1, meet) < 0.05 && onLine(bx0, by0, bx1, by1, meet) < 0.05, 'both lines pass the meeting point');
+  assert.equal(meet[1], 184 - 3 * 35, 'meeting point at 35 thousand on the vertical scale');
+  assert.ok(ay1 < by1 || ax1 < bx1, 'after the meeting point club A costs more');
+  // no ticks on the horizontal axis: the only numbers drawn are the start values 10 and 20
+  const nums = textsOf(svg).map((t) => t.text).filter((t) => /\d/.test(t));
+  same(nums.sort(), ['10', '20']);
+  assert.ok(textsOf(svg).some((t) => t.text === '?'));
+  tagsOf(svg, 'text').filter((a) => a.class !== 'en').forEach((a) => assert.ok(+a['font-size'] >= 18, JSON.stringify(a)));
+});

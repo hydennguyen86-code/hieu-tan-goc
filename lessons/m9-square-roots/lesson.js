@@ -229,9 +229,18 @@
     F(300, 124, [['16', BLUE], [' < ', INK], ['20', PURPLE], [' < ', INK], ['25', ORANGE]], INK, 22) +
     F(300, 166, '4 < √20 < 5', GREEN, 22) + B(300, 204, 'cạnh = ? m', 'side = ? m', 19, PURPLE), 230);
 
+  /* Added 12/12/2026 (Tự soạn theo SGK Toán 9 Kết nối tri thức, tập một, Chương III, Bài 7; words and pictures our own) */
+  /* A square rug of 36 m² with a wooden trim on all four sides. No side length, no scale: only the area and "perimeter = ? m". */
+  var picRugTrimQ = card(
+    '<rect class="rug-trim" x="130" y="36" width="140" height="140" rx="4" fill="#a16207"/>' +
+    '<rect class="rug" x="136" y="42" width="128" height="128" fill="' + FILL.blue + '"/>' +
+    '<path d="M136 42 h128 v128 h-128 z" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="10 8"/>' +
+    F(200, 113, 'S = 36 m²', BLUE, 20) +
+    B(200, 206, 'Chu vi = ? m', 'Perimeter = ? m', 19, ORANGE), 236);
+
   KL.registerLesson({
     id: 'm9-square-roots',
-    version: 3,
+    version: 4,
     minutes: 32,
     summary: { vi: 'Vì sao √9 chỉ bằng 3 dù (−3)² cũng bằng 9, và làm sao biết hình vuông 2 m² có cạnh khoảng 1,41 m.', en: 'Why √9 is only 3 even though (−3)² is also 9, and how to see that a 2 m² square has sides of about 1.41 m.' },
 
@@ -521,7 +530,17 @@
               { value: 16, feedback: { vi: 'Con đã bình phương 4 thay vì lấy căn. Cạnh gấp √4 lần.', en: 'You squared 4 instead of taking its root. The side grows √4 times.' } }
             ],
             wrongFeedback: { vi: 'Cạnh cũ là a thì diện tích cũ là a². Cạnh nào cho diện tích 4a²?', en: 'If the old side is a, the old area is a². Which side gives an area of 4a²?' },
-            explain: { vi: '√(4a²) = 2a (a > 0), nên cạnh gấp √4 = 2 lần.', en: '√(4a²) = 2a (a > 0), so the side is √4 = 2 times longer.' } }
+            explain: { vi: '√(4a²) = 2a (a > 0), nên cạnh gấp √4 = 2 lần.', en: '√(4a²) = 2a (a > 0), so the side is √4 = 2 times longer.' } },
+
+          { id: 'm9-sr-apply-tile-perimeter', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Một tấm thảm hình vuông có diện tích 36 m². Người ta muốn đóng nẹp gỗ viền kín cả bốn cạnh của tấm thảm đó thì cần ít nhất bao nhiêu mét nẹp?', en: 'A square rug has an area of 36 m². At least how many metres of wooden trim are needed to border all four sides?' },
+            figure: { svg: picRugTrimQ, alt: { vi: 'Tấm thảm hình vuông diện tích 36 m² có thanh nẹp gỗ viền dọc theo bốn cạnh kèm dấu hỏi tổng độ dài nẹp.', en: 'Square rug of area 36 m² bordered with wooden trim along all four sides and a question mark for the perimeter.' } },
+            options: [
+              { text: { vi: '24 m', en: '24 m' }, correct: true, feedback: { vi: 'Đúng! Cạnh tấm thảm vuông là √36 = 6 m, nên chu vi cả bốn cạnh là 6 · 4 = 24 m.', en: 'Right! Each side is √36 = 6 m, so the perimeter of all four sides is 6 × 4 = 24 m.' } },
+              { text: { vi: '6 m', en: '6 m' }, feedback: { vi: '6 m mới là độ dài một cạnh tấm thảm. Cần viền kín cả bốn cạnh nên phải nhân thêm 4 được 24 m.', en: '6 m is only one side. To border all four sides, multiply by 4 to get 24 m.' } },
+              { text: { vi: '36 m', en: '36 m' }, feedback: { vi: '36 m² là diện tích, không phải chu vi. Tìm cạnh trước: √36 = 6 m, rồi tính chu vi 6 · 4 = 24 m.', en: '36 m² is the area, not the perimeter. Find the side √36 = 6 m first, then multiply by 4.' } }
+            ],
+            explain: { vi: 'Độ dài một cạnh là √36 = 6 m, chu vi tấm thảm vuông là 4 · 6 = 24 m.', en: 'One side is √36 = 6 m, so the square\'s perimeter is 4 × 6 = 24 m.' } }
         ],
         mission: { vi: 'Trên giấy kẻ ô, con vẽ hình vuông 2 × 2 ô rồi nối trung điểm bốn cạnh để được hình vuông xoay có diện tích 2 ô. Dùng thước đo cạnh hình vuông xoay và cạnh một ô, rồi chia hai số đó cho nhau. Con có được khoảng 1,41 không? Sau đó tìm một viên gạch lát nền hình vuông trong nhà, đo cạnh và tính diện tích.', en: 'On squared paper, draw a 2 × 2 square and join the midpoints of its sides to get a tilted square of area 2 cells. Measure the side of the tilted square and the side of one cell with a ruler, then divide one by the other. Do you get about 1.41? Then find a square floor tile at home, measure its side and work out its area.' }
       },

@@ -977,3 +977,18 @@ test('widget: mode buttons switch the controls, and the picture is rebuilt each 
   assert.equal(drawn(host, 'sq-a').length, 0); assert.equal(drawn(host, 'root-point').length, 1);
   assert.equal(findAll(svgNode(host), (n) => n.tagName === 'rect' && n.attrs['data-role'] === 'square').length, 1, 'one square after coming back');
 });
+
+/* Nguồn mở đợt 3 (tự soạn theo SGK Toán 9 KNTT, Bài 7): nẹp gỗ viền tấm thảm vuông 36 m². */
+test('nguồn mở đợt 3: rug of 36 m² needs 4 · √36 = 24 m of trim; the figure shows no side length', () => {
+  assert.ok(lesson.version >= 4);
+  const q = steps.apply.questions.find((x) => x.id === 'm9-sr-apply-tile-perimeter');
+  assert.ok(q && q.kind === 'real-world' && q.type === 'mcq');
+  assert.equal(6 * 6, 36); assert.equal(4 * 6, 24);
+  assert.equal(q.options.find((o) => o.correct).text.vi, '24 m');
+  q.options.filter((o) => !o.correct).forEach((o) => assert.ok(['6 m', '36 m'].includes(o.text.vi)));
+  const svg = q.figure.svg, texts = textsOf(svg).map((t) => t.text);
+  assert.ok(texts.includes('S = 36 m²')); assert.ok(texts.includes('Chu vi = ? m'));
+  assert.ok(!texts.some((t) => /\b(6|24)\b/.test(t)), 'no side or perimeter number in the picture');
+  assert.ok(!/bóng|đèn|lamp|bulb/i.test(JSON.stringify(q)), 'no mains-powered lights in the situation');
+  tagsOf(svg, 'text').filter((a) => a.class !== 'en').forEach((a) => assert.ok(+a['font-size'] >= 18, JSON.stringify(a)));
+});

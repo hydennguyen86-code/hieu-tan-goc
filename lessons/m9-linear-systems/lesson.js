@@ -342,9 +342,29 @@
     return card(s, 232);
   })();
 
+  /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, grade 8 unit 4 "Linear Equations and Linear Systems", CC BY 4.0, https://im.kendallhunt.com/; words, numbers and pictures our own) */
+  /* Two clubs: y = 10 + 5x and y = 20 + 3x (thousand dong). Vertical axis 3 px per thousand from O(62, 184), so 10 -> 154, 20 -> 124, 35 -> 79.
+     The horizontal axis has no ticks and no scale, so the number of sessions (5) cannot be read off; the meeting point only carries "?". */
+  var CLUB = { ox: 62, oy: 184, py: 3, meetX: 210 };
+  function clubY(k) { return CLUB.oy - CLUB.py * k; }
+  function clubLine(start, cls, colour, xEnd) {
+    var y0 = clubY(start), y1 = clubY(35), k = (y1 - y0) / (CLUB.meetX - CLUB.ox), yEnd = +(y0 + k * (xEnd - CLUB.ox)).toFixed(2);
+    return '<path class="' + cls + '" d="M' + CLUB.ox + ' ' + y0 + ' L' + xEnd + ' ' + yEnd + '" stroke="' + colour + '" stroke-width="4" stroke-linecap="round"/>';
+  }
+  var picTwoClubsQ = card(
+    '<path d="M' + CLUB.ox + ' ' + CLUB.oy + ' H386 M' + CLUB.ox + ' ' + CLUB.oy + ' V14" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+    '<path d="M' + (CLUB.ox - 5) + ' ' + clubY(10) + ' h10 M' + (CLUB.ox - 5) + ' ' + clubY(20) + ' h10" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+    F(CLUB.ox - 10, clubY(10) + 6, '10', BLUE_T, 18, 'end') + F(CLUB.ox - 10, clubY(20) + 6, '20', GREEN, 18, 'end') +
+    clubLine(10, 'club-a', BLUE, 316) + clubLine(20, 'club-b', GREEN, 344) +
+    '<circle class="club-meet" cx="' + CLUB.meetX + '" cy="' + clubY(35) + '" r="6" fill="' + ORANGE + '"/>' +
+    F(224, 104, '?', ORANGE, 22, 'start') +
+    '<path d="M74 22 h26" stroke="' + BLUE + '" stroke-width="4"/>' + T(106, 28, 'CLB A', 'Club A', { size: 18, weight: 800, fill: BLUE_T, anchor: 'start' }) +
+    '<path d="M74 64 h26" stroke="' + GREEN + '" stroke-width="4"/>' + T(106, 70, 'CLB B', 'Club B', { size: 18, weight: 800, fill: GREEN, anchor: 'start' }) +
+    T(390, 160, 'x (buổi)', 'x (sessions)', { size: 18, weight: 800, fill: INK, anchor: 'end' }), 220);
+
   KL.registerLesson({
     id: 'm9-linear-systems',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Một phương trình hai ẩn có vô số nghiệm. Thêm phương trình thứ hai thì hai đường thẳng cắt nhau chốt lại đúng một cặp số.', en: 'One equation in two unknowns has infinitely many solutions. Add a second one, and two crossing lines pin down a single pair.' },
 
@@ -629,7 +649,17 @@
               { value: 20, feedback: { vi: '34 − 14 = 20 là giá của 1 bút và 2 vở, chưa phải giá một quyển vở.', en: '34 − 14 = 20 is the price of 1 pen and 2 notebooks, not one notebook.' } }
             ],
             wrongFeedback: { vi: 'Gọi x là giá bút, y là giá vở: 2x + 3y = 34 và x + y = 14. Nhân phương trình sau với 2 rồi trừ.', en: 'Let x be the pen price and y the notebook price: 2x + 3y = 34 and x + y = 14. Multiply the second by 2 and subtract.' },
-            explain: { vi: '(2x + 3y) − 2(x + y) = 34 − 28, nên y = 6, x = 8. Kiểm tra: 16 + 18 = 34.', en: '(2x + 3y) − 2(x + y) = 34 − 28, so y = 6, x = 8. Check: 16 + 18 = 34.' } }
+            explain: { vi: '(2x + 3y) − 2(x + y) = 34 − 28, nên y = 6, x = 8. Kiểm tra: 16 + 18 = 34.', en: '(2x + 3y) − 2(x + y) = 34 − 28, so y = 6, x = 8. Check: 16 + 18 = 34.' } },
+
+          { id: 'm9-ls-apply-two-clubs', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'CLB cờ A thu 10 nghìn đồng (minh hoạ) phí vào cộng 5 nghìn mỗi buổi; CLB B thu 20 nghìn cộng 3 nghìn mỗi buổi. Đi mấy buổi thì hai bên bằng nhau?', en: 'Chess club A charges 10k VND (illustrative) entry plus 5k per session; club B charges 20k plus 3k per session. After how many sessions do both cost the same?' },
+            figure: { svg: picTwoClubsQ, alt: { vi: 'Đồ thị (trục ngang không vạch chia, không theo tỉ lệ) gồm hai đường thẳng biểu diễn tổng phí CLB A từ 10 nghìn và CLB B từ 20 nghìn, cắt nhau tại điểm gắn dấu hỏi.', en: 'Graph (no ticks or scale on the horizontal axis) of two cost lines starting at 10k (Club A) and 20k (Club B), intersecting at a point marked with a question mark.' } },
+            options: [
+              { text: { vi: '5 buổi', en: '5 sessions' }, correct: true, feedback: { vi: 'Đúng! Giải hệ y = 10 + 5x và y = 20 + 3x được 2x = 10, suy ra x = 5 buổi (cả hai đều 35 nghìn đồng).', en: 'Right! Solving y = 10 + 5x and y = 20 + 3x gives 2x = 10, so x = 5 sessions (both cost 35k VND).' } },
+              { text: { vi: '2 buổi', en: '2 sessions' }, feedback: { vi: 'Con chia 10 cho 5 mà quên B cũng thu thêm 3 nghìn mỗi buổi. Mỗi buổi A chỉ đắt hơn 2 nghìn, nên cần 10 : 2 = 5 buổi.', en: 'You divided 10 by 5 and forgot that B also adds 3k per session. Each session A costs only 2k more, so it takes 10 / 2 = 5 sessions.' } },
+              { text: { vi: '35 buổi', en: '35 sessions' }, feedback: { vi: '35 nghìn đồng là tổng số tiền (y) khi hai bên bằng nhau, không phải số buổi (x). Số buổi là x = 5.', en: '35k VND is the equal total cost (y), not the number of sessions (x). The session count is x = 5.' } }
+            ],
+            explain: { vi: 'Hai bên bằng nhau tại giao điểm của y = 10 + 5x và y = 20 + 3x: 10 + 5x = 20 + 3x ⇔ 2x = 10 ⇔ x = 5 buổi (35 nghìn đồng).', en: 'Both match at the intersection of y = 10 + 5x and y = 20 + 3x: 2x = 10, so x = 5 sessions (35k VND).' } }
         ],
         mission: { vi: 'Con nghĩ hai số bí mật, ví dụ 7 và 3, rồi chỉ nói cho bố mẹ tổng (10) và hiệu (4) của chúng. Bố mẹ lập hệ x + y = 10, x − y = 4 và giải bằng phép cộng. Sau đó đổi vai. Thử thêm: nếu con chỉ nói "tổng là 10, gấp đôi tổng là 20" thì bố mẹ có đoán được không? Vì sao?', en: 'Think of two secret numbers, say 7 and 3, and tell your parents only their sum (10) and difference (4). They set up x + y = 10, x − y = 4 and solve it by adding. Then swap roles. Extra: if you only say "the sum is 10, and double the sum is 20", can they find the numbers? Why?' }
       },
