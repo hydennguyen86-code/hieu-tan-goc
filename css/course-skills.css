@@ -107,3 +107,17 @@
   .practice-stage { margin: .75rem .55rem; }
   .practice-stage li { margin: .3rem 0; }
 }
+
+.card-today .today-where-link { display:block; width:fit-content; }
+.course-actions .btn {
+  min-width:0; max-width:100%; flex-wrap:wrap; white-space:normal; overflow-wrap:anywhere;
+}
+.course-actions .btn > * { min-width:0; max-width:100%; }
+.practice-topics > .card-today { margin:0 0 1rem; padding:.5rem; background:var(--subj-soft); box-shadow:none; }
+.course-page .lesson-list, .course-page .lesson-card, .course-page .lesson-card > * {
+  min-width:0; max-width:100%; overflow-wrap:anywhere;
+}
+@media (max-width:600px) {
+  .course-page .lesson-list { grid-template-columns:minmax(0,1fr); }
+  .course-page .lesson-card { flex-wrap:wrap; }
+}

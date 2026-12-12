@@ -300,7 +300,7 @@
     ]));
   }
 
-  function skillChapter(chapter, items, expanded) {
+  function skillChapter(chapter, items, expanded, stages) {
     var ready = items.filter(function (item) { return item.status === 'solid'; }).length;
     return h('details.practice-topic', { open: expanded }, [
       h('summary', null, [
@@ -308,7 +308,7 @@
         text(ready + '/' + items.length + ' đã vững', ready + '/' + items.length + ' solid', 'span', 'practice-count'),
         ui.icon('down', 20)
       ]),
-      skillStages.map(function (stage) {
+      stages.map(function (stage) {
         var rows = items.filter(function (item) { return item.stage === stage; });
         if (!rows.length) return null;
         return h('div.practice-stage', null, [
@@ -321,7 +321,7 @@
 
   function practiceTopics(p, course, chapters, next) {
     var T = KL.today;
-    if (!T) return null;
+    if (!T || T.coursesOf(p).indexOf(course.id) < 0) return null;
     var items = T.SKILLS.filter(function (skill) { return skill.course === course.id; }).map(function (skill) {
       var stage = skillStages.find(function (group) { return group.ids && group.ids.indexOf(skill.id) >= 0; });
       var vi = skill.name && skill.name.vi || '', en = skill.name && skill.name.en || '';
@@ -336,12 +336,20 @@
     var groups = chapters.map(function (ch) {
       var rows = items.filter(function (item) { return !placed[item.skill.id] && ch.ids.indexOf(item.skill.lesson) >= 0; });
       rows.forEach(function (item) { placed[item.skill.id] = true; });
-      return { chapter: ch, rows: rows };
+      var byLesson = T.isScience(course.id);
+      var stages = {};
+      if (byLesson) {
+        ch.ids.forEach(function (id) {
+          stages[id] = { name: KL.nodes[id].title, icon: course.icon };
+        });
+        rows.forEach(function (item) { item.stage = stages[item.skill.lesson]; });
+      }
+      return { chapter: ch, rows: rows, stages: byLesson ? ch.ids.map(function (id) { return stages[id]; }) : skillStages };
     }).filter(function (group) { return group.rows.length; });
     // Skills can be registered before their lesson is added to the chapter manifest.
     // Keep those skills visible exactly once in a final catch-all topic.
     var unplaced = items.filter(function (item) { return !placed[item.skill.id]; });
-    if (unplaced.length) groups.push({ chapter: { title: { vi: 'Chủ đề khác', en: 'Other topics' }, ids: [] }, rows: unplaced });
+    if (unplaced.length) groups.push({ chapter: { title: { vi: 'Chủ đề khác', en: 'Other topics' }, ids: [] }, rows: unplaced, stages: skillStages });
     var active = groups.find(function (group) { return group.chapter.ids.indexOf(focus) >= 0; }) || groups[0];
     return h('section.card.practice-topics', { 'data-role': T.isScience(course.id) ? 'science-skills' : 'math-skills' }, [
       h('div.practice-heading', null, [
@@ -349,7 +357,7 @@
         tip.kind !== 'where' && T.placementPlan(course.id).length ? h('a', { href: T.pathHref('where', course.id) },
           text('Con đang ở đâu?', 'Where am I now?', 'span')) : null
       ]),
-      groups.map(function (group) { return skillChapter(group.chapter, group.rows, group === active); })
+      groups.map(function (group) { return skillChapter(group.chapter, group.rows, group === active, group.stages); })
     ]);
   }
 

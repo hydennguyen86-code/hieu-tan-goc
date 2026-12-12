@@ -301,15 +301,19 @@
     if (!T.isScience(course) || T.coursesOf(p).indexOf(course) < 0) return;
     var page = main.querySelector('[data-view="subject"]');
     if (!page) return;
-    page.insertBefore(V.todayCard(p, course), page.children[1] || null);
-    if (page.querySelector('[data-role="science-skills"]')) return;
-    var list = h('section.card', { 'data-role': 'science-skills' }, [
-      bi(B('Luyện theo kỹ năng', 'Practise by skill'), 'h2'),
-      T.placementPlan(course).length ? h('a.btn', { href: T.pathHref('where', course) }, bi(B('Con đang ở đâu?', 'Where are you now?'))) : null,
-      h('ul', null, T.SKILLS.filter(function (skill) { return skill.course === course; }).map(function (skill) {
-        return h('li', null, h('a', { href: '#/today/skill/' + skill.id }, bi(cap(skill.name))));
-      }))
-    ]);
-    page.insertBefore(list, page.children[2] || null);
+    var suggestion = V.todayCard(p, course);
+    var topics = page.querySelector('[data-role="science-skills"]');
+    if (topics) {
+      var duplicate = suggestion.querySelector('.today-where-link');
+      if (duplicate) duplicate.remove();
+      if (suggestion.getAttribute('data-kind') === 'where') {
+        var link = topics.querySelector('.practice-heading a');
+        if (link) link.remove();
+        topics.insertBefore(suggestion, topics.firstChild);
+        page.insertBefore(topics, page.children[1]);
+        return;
+      }
+    }
+    page.insertBefore(suggestion, page.children[1] || null);
   };
 })(typeof window !== 'undefined' ? window : globalThis);
