@@ -886,6 +886,91 @@
         'Paper example in thousands of dong. The holder and switch cost 40 together. Each lamp card adds 15. Work backwards: ('+total+' − 40) ÷ 15 = '+n+' cards.');
     });
 
+  register('s3-animal-parts','m3-expressions',B('Sáu con gà và thỏ có bao nhiêu chân?','How many legs do six chickens and rabbits have?'),
+    B('Số thỏ trong 6 con','Rabbits among the six animals'),[0,6,1,1],function(n){
+      function animal(i){
+        var rabbit=i<n,feet=rabbit?4:2;
+        var head=rabbit?
+          '<ellipse cx="36" cy="15" rx="6" ry="14" fill="#7953aa" transform="rotate(-12 36 15)"/>'+
+          '<ellipse cx="51" cy="15" rx="6" ry="14" fill="#7953aa" transform="rotate(12 51 15)"/>'+
+          dot(44,31,15,'#ad92d8')+dot(38,29,2,ink)+dot(50,29,2,ink)+dot(44,35,3,'#6c3781'):
+          dot(37,14,5,'#ca422e')+dot(44,11,6,'#ca422e')+dot(51,14,5,'#ca422e')+
+          dot(44,28,15,'#ffd166')+dot(38,26,2,ink)+dot(50,26,2,ink)+
+          '<path d="M38 31h12l-6 7Z" fill="#aa4111"/>';
+        return '<g transform="translate('+(25+i%3*111)+' '+(5+Math.floor(i/3)*84)+')">'+
+          box(0,0,88,80,rabbit?'#f1eafd':'#fff5d6',14)+
+          '<ellipse cx="44" cy="47" rx="22" ry="14" fill="'+(rabbit?'#9474c8':'#f6b63a')+'"/>'+
+          (rabbit?'':dot(24,44,8,'#df8723')+dot(64,44,8,'#df8723'))+head+
+          repeat(feet,function(j){var x=44+(j-(feet-1)/2)*15;
+            return line(x,58,x,68,ink,3)+box(x-5,67,10,6,ink,3);})+'</g>';
+      }
+      return pair(repeat(6,animal)+text(180,204,(6-n)+' × 2 + '+n+' × 4 = '+(12+2*n)),
+        'Luôn có 6 con. '+(6-n)+' con gà có '+2*(6-n)+' chân. '+n+' con thỏ có '+4*n+' chân. Tổng cộng '+(12+2*n)+' chân.',
+        'There are always six animals. Chickens: '+(6-n)+' with '+2*(6-n)+' legs. Rabbits: '+n+' with '+4*n+' legs. Total: '+(12+2*n)+' legs.');
+    });
+
+  register('p7-magnet','m7-angles',B('Kim la bàn lệch bao nhiêu?','How far did the needle turn?'),
+    B('Hướng đầu đỏ theo chiều kim đồng hồ từ Bắc (°)','Red tip clockwise from north (°)'),[0,345,15,60],function(n){
+      var angle=Math.min(n,360-n),rad=n*Math.PI/180;
+      var arc=angle?'<path d="M125 49A63 63 0 0 '+(n<=180?1:0)+' '+(125+63*Math.sin(rad))+' '+(112-63*Math.cos(rad))+'" fill="none" stroke="'+amber+'" stroke-width="5"/>':'';
+      var ticks=repeat(24,function(i){var a=i*Math.PI/12;
+        return line(125+81*Math.sin(a),112-81*Math.cos(a),125+(i%6?76:71)*Math.sin(a),112-(i%6?76:71)*Math.cos(a),ink,2);});
+      return pair(dot(125,112,84,'#dbe8fa')+dot(125,112,72,'#fff')+ticks+
+        text(125,22,'N')+text(222,118,'E')+text(125,218,'S')+text(27,118,'W')+
+        '<path d="M125 112V32" stroke="'+ink+'" stroke-width="2" stroke-dasharray="5 3"/>'+arc+
+        '<g transform="rotate('+n+' 125 112)"><path d="M125 52L136 112H114Z" fill="#c4322c"/><path d="M125 172L136 112H114Z" fill="'+blue+'"/></g>'+
+        dot(125,112,6,ink)+text(288,94,'∠',amber)+text(288,127,angle+'°',amber),
+        'Lấy hướng Bắc (N) làm mốc. '+(n>180?'Đi theo cung ngắn: 360° − '+n+'° = '+angle+'°.':'Góc lệch so với hướng Bắc là '+angle+'°.')+' Kim chỉ theo từ trường tại chỗ. Chỉ biết góc lệch thì chưa biết độ mạnh của nam châm.',
+        'North is the reference direction. '+(n>180?'Use the shorter arc: 360° − '+n+'° = '+angle+'°.':'The angle from north is '+angle+'°.')+' The needle follows the local magnetic field. The angle alone cannot tell us magnet strength.');
+    });
+
+  register('s3-materials','m3-data-tables',B('Cốc vơi hơn, khăn hút nhiều hơn?','Less water left, more absorbed?'),
+    B('Nước còn trong cốc B (ml)','Water left in cup B (ml)'),[0,100,10,90],function(n){
+      function cup(x,v,id){
+        return text(x,26,id)+box(x-45,49,90,110,'#dbeafe')+box(x-45,159-v,90,v,'#66c7ea')+
+          '<path d="M'+(x-45)+' 43v116h90V43" fill="none" stroke="'+ink+'" stroke-width="3"/>'+
+          repeat(11,function(i){return line(x-45,159-10*i,x-45+(i%5?6:14),159-10*i,ink,1.5);})+
+          text(x,101,v+' ml')+text(x,198,'100 − '+v+' = '+(100-v),teal);
+      }
+      return pair(cup(90,40,'A')+cup(270,n,'B'),
+        'Ví dụ giả định. Mỗi cốc có 100 ml lúc đầu. Nước chỉ mất đi do khăn hút. A hút 60 ml, B hút '+(100-n)+' ml. '+(n===40?'Hai khăn hút bằng nhau.':n<40?'B hút nhiều hơn.':'A hút nhiều hơn.'),
+        'Sample readings. Each cup starts with 100 ml. Only the cloth removes water. A absorbs 60 ml and B absorbs '+(100-n)+' ml. '+(n===40?'They absorb the same amount.':n<40?'B absorbs more.':'A absorbs more.'));
+    });
+
+  register('s3-day-night','m3-data-compare',B('Cùng một giờ, cả hai ngày đều là ban ngày?','Is it daytime on both dates?'),
+    B('Giờ xem (mỗi nấc 30 phút)','Observation hour (30-minute steps)'),[5,19,0.5,6],function(n){
+      function x(t){return 40+(t-5)*21;}
+      function row(id,y,start,end){
+        return text(18,y+21,id)+box(40,y,294,17,'#364470',5)+box(x(start),y,x(end)-x(start),17,'#ffda75',3)+
+          text(187,y+38,start===5.5?'05:30 – 18:30':'06:30 – 17:30');
+      }
+      var time=String(Math.floor(n)).padStart(2,'0')+(n%1?':30':':00');
+      var both=n>=6.5&&n<=17.5,one=n>=5.5&&n<=18.5;
+      return pair(text(180,24,time,teal)+row(1,42,5.5,18.5)+row(2,98,6.5,17.5)+
+        repeat(8,function(i){return text(x(5+i*2),161,5+i*2);})+
+        '<path d="M'+x(n)+' 33v26M'+x(n)+' 90v25" stroke="#b12441" stroke-width="3" stroke-dasharray="4 3"/>'+
+        dot(x(n),34,5,'#b12441')+dot(x(n),115,5,'#b12441')+
+        line(x(6.5),184,x(17.5),184,teal,4)+line(x(6.5),178,x(6.5),190,teal,3)+line(x(17.5),178,x(17.5),190,teal,3)+text(187,213,'11 h',teal),
+        'Ví dụ tại cùng một nơi. Màu vàng từ lúc Mặt Trời mọc đến lúc lặn. '+time+' '+(both?'nằm trong khoảng vàng của cả hai ngày.':one?'chỉ nằm trong khoảng vàng của ngày 1.':'nằm ngoài cả hai khoảng vàng.')+' Khoảng chung dài 11 giờ.',
+        'Example at one location. Gold runs from sunrise to sunset. '+time+(both?' falls in both intervals.':one?' falls only in the first interval.':' falls outside both intervals.')+' The overlap lasts 11 hours.');
+    });
+
+  register('s3-plant-parts','m3-symmetry',B('Gấp theo gân giữa, hai nửa có khít?','Do the halves match along the midrib?'),
+    B('Độ sâu vết khuyết bên phải (ô)','Depth of the notch on the right (squares)'),[0,3,1,2],function(n){
+      var edge=271-24*n;
+      // Reflect the entire left contour; the midline is x=175.
+      var left='M175 14Q93 44 79 96L79 134Q103 181 175 198Z';
+      var right='M175 14Q257 44 271 96L'+edge+' 115L271 134Q247 181 175 198Z';
+      return pair('<path d="'+left+'" fill="#8addbc"/><path d="'+right+'" fill="#51bb92"/>'+
+        repeat(9,function(i){return line(79+i*24,95,79+i*24,135,'#607d88',1);})+
+        '<path d="'+left+'" transform="translate(350 0) scale(-1 1)" fill="none" stroke="'+amber+'" stroke-width="3" stroke-dasharray="5 4"/>'+
+        line(175,14,175,212,teal,4)+line(79,115,175,115,blue,3)+line(175,115,edge,115,blue,3)+
+        dot(79,115,5,blue)+dot(edge,115,5,blue)+text(127,85,4)+text(220,85,4-n)+
+        text(322,122,'↔ '+n,amber),
+        'Nét cam là mép trái khi gấp sang phải. Ở hàng đang đo, bên trái dài 4 ô, bên phải dài '+(4-n)+' ô. '+(n?'Chỉ cần một chỗ lệch là hai nửa không khít.':'Hai mép trùng nhau ở mọi hàng của hình mẫu.'),
+        'Orange shows the folded left edge. At this row the left side spans 4 squares and the right spans '+(4-n)+'. '+(n?'One mismatch rules out symmetry.':'The edges match at every row in this model.'));
+    });
+
   KL.atlasModelPairs = function () {
     return Array.from(models.keys(),function(k){return k.split('|');});
   };
@@ -1001,6 +1086,33 @@
     B('Phần còn lại sau khi trừ 40 là tiền của cả ba thẻ.','The amount left after subtracting 40 pays for all three cards.'),
     B('Mỗi thẻ giá (94 − 40) : 3 = 18 nghìn đồng.','Each card costs (94 − 40) ÷ 3 = 18 thousand dong.'));
 
+  challenge('s3-animal-parts','m3-expressions',
+    B('Đổi một con thỏ thành một con gà. Tổng số chân thay đổi thế nào?', 'Replace one rabbit with a chicken. What happens to the leg count?'),
+    [B('Bớt 2 chân','Two fewer legs'),B('Bớt 4 chân','Four fewer legs')],0,
+    B('Thỏ rời đi, nhưng gà cũng bước vào.','The rabbit leaves but a chicken comes in.'),
+    B('Bớt 4 chân thỏ rồi thêm 2 chân gà. Vậy bớt 2 chân.','Remove four rabbit legs and add two chicken legs. That is two fewer legs.'));
+  challenge('p7-magnet','m7-angles',
+    B('Hai lần đo, đầu đỏ lần lượt ở 330° và 30° tính từ Bắc theo chiều kim đồng hồ. Góc nhỏ giữa hai hướng là bao nhiêu?', 'Two readings are 330° and 30° clockwise from north. What is the smaller angle between them?'),
+    [B('300°','300°'),B('60°','60°')],1,
+    B('Thử đi qua hướng Bắc thay vì vòng qua hướng Nam.','Try crossing north instead of passing south.'),
+    B('Từ 330° đến Bắc là 30°. Đi thêm 30° nữa, tổng là 60°.','It is 30° from 330° to north and another 30° to the second reading, making 60°.'));
+
+  challenge('s3-materials','m3-data-tables',
+    B('Cốc A từ 80 ml còn 20 ml. Cốc B từ 100 ml còn 30 ml. Không đổ tràn. Khăn nào hút nhiều hơn?', 'A goes from 80 to 20 ml. B goes from 100 to 30 ml. None spills. Which cloth absorbs more?'),
+    [B('Khăn A','Cloth A'),B('Khăn B','Cloth B')],1,
+    B('Hai cốc có lượng nước ban đầu khác nhau.','The cups start with different amounts.'),
+    B('A hút 80 − 20 = 60 ml. B hút 100 − 30 = 70 ml.','A absorbs 80 − 20 = 60 ml. B absorbs 100 − 30 = 70 ml.'));
+
+  challenge('s3-day-night','m3-data-compare',
+    B('Ngày A từ 6 giờ đến 17 giờ. Ngày B từ 8 giờ đến 18 giờ. Hai ngày chung bao nhiêu giờ ban ngày?', 'A runs from 06:00 to 17:00 and B from 08:00 to 18:00. How many daytime hours overlap?'),
+    [B('9 giờ','9 hours'),B('12 giờ','12 hours')],0,
+    B('Bắt đầu khi cả hai đều đã mọc.','Start after sunrise on both dates.'),
+    B('Từ 8 giờ đến 17 giờ có 17 − 8 = 9 giờ.','From 08:00 to 17:00 is 9 hours.'));
+  challenge('s3-plant-parts','m3-symmetry',
+    B('Hai mép khít ở giữa nhưng lệch ở đầu lá. Hình có đối xứng qua gân giữa không?', 'The edges match in the middle but differ at the tip. Is the midrib a symmetry line?'),
+    [B('Có','Yes'),B('Không','No')],1,
+    B('Hãy nhìn cả đầu lá khi gấp.','Check the tip as well when folding.'),
+    B('Phải khít cả hai nửa. Chỉ khít một chỗ chưa đủ.','Both halves must match everywhere, not just at one point.'));
   function transfer(q) {
     if (!q) return null;
     var feedback=h('div.model-feedback',{role:'status'});
@@ -1044,6 +1156,12 @@
   target('p7-light-shadow','m7-proportional',4,'Tìm tỉ số bóng khi cây cao 8 m.','Find the shadow ratio for an 8 m tree.');
   target('b7-animal-exchange','m7-data',9,'Tìm lần đầu lượng O₂ đạt 9 mg/L trong ngày mẫu.','Find the first reading of 9 mg/L in the sample day.');
 
+  target('s3-day-night','m3-data-compare',17.5,'Tìm giờ muộn nhất còn thuộc cả hai khoảng vàng.','Find the latest time in both gold intervals.');
+  target('s3-plant-parts','m3-symmetry',0,'Làm cho cả hai nửa khít nhau.','Make the halves match.');
+  target('s3-materials','m3-data-tables',20,'Để B hút nhiều hơn A đúng 20 ml.','Make B absorb exactly 20 ml more than A.');
+  target('s3-animal-parts','m3-expressions',4,'Tìm cách để 6 con có 20 chân.','Make 20 legs with six animals.');
+  target('p7-magnet','m7-angles',315,'Tìm hướng lệch 45° về phía Tây so với Bắc.','Find the direction 45° west of north.');
+
   KL.atlasFigures = function(paired) {
     var id=key(paired.a,paired.b),model=models.get(id);
     if (!model) return null;
@@ -1055,7 +1173,7 @@
     function update() {
       var n=Number(slider.value), state=model.draw(n);
       canvas.innerHTML='<svg viewBox="0 0 360 224" aria-hidden="true">'+state.svg+'</svg>';
-      value.textContent=n;
+      value.textContent=id==='m3-data-compare|s3-day-night'?String(Math.floor(n)).padStart(2,'0')+(n%1?':30':':00'):n;
       if(goal){
         var reached=n===goal.value;
         mission.setAttribute('data-reached',String(reached));
@@ -1083,7 +1201,7 @@
       if (!pinned) return;
       var n=Number(slider.value),snapshot=model.draw(n),figure=h('div.model-canvas');
       figure.innerHTML=canvas.innerHTML;
-      saved.appendChild(bi(B('Đã ghim · '+n,'Pinned · '+n),'strong'));
+      saved.appendChild(bi(B('Đã ghim · '+value.textContent,'Pinned · '+value.textContent),'strong'));
       saved.appendChild(figure);
       saved.appendChild(bi(snapshot.explain,'p'));
     }

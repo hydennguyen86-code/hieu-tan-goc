@@ -156,6 +156,26 @@
   };
   // Pair-keyed prompts for cross-subject models so shared lessons keep distinct questions.
   var pairPrompts = {
+    'm3-data-compare|s3-day-night':{
+      'm3-data-compare':['Đoạn nào hai thanh cùng màu vàng?', 'Where do the gold bands overlap?'],
+      's3-day-night':['Mốc nào cho biết ban ngày bắt đầu?', 'Which event marks the start of daytime?']
+    },
+    'm3-symmetry|s3-plant-parts':{
+      'm3-symmetry':['Chỉ một hàng khít thì đã đủ chưa?', 'Is matching at one row enough?'],
+      's3-plant-parts':['Lá bị khuyết có còn gân giữa không?', 'Does the notched leaf still have a midrib?']
+    },
+    'm3-data-tables|s3-materials':{
+      'm3-data-tables':['Vì sao phải ghi lượng nước lúc đầu?', 'Why record the initial amount?'],
+      's3-materials':['Điều gì xảy ra nếu nước đổ ra bàn?', 'What if some water spills?']
+    },
+    'm3-expressions|s3-animal-parts':{
+      'm3-expressions':['Hai phép nhân đếm những gì?', 'What do the two products count?'],
+      's3-animal-parts':['Vì sao không tính cánh gà vào số chân?', 'Why are wings excluded from the leg count?']
+    },
+    'm7-angles|p7-magnet':{
+      'm7-angles':['Tại sao góc lệch nhỏ không vượt 180°?', 'Why is the smaller angle at most 180°?'],
+      'p7-magnet':['Khi nào kim có thể lệch khỏi hướng Bắc?', 'What could deflect the needle from north?']
+    },
     'm8-word-problems|p8-circuits':{
       'p8-circuits':['Chi tiết nào có thể đóng hoặc ngắt mạch?', 'Which part opens or closes a circuit?'],
       'm8-word-problems':['Vì sao phải trừ chi phí cố định trước khi chia?', 'Why subtract the fixed cost before dividing?']

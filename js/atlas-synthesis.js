@@ -271,6 +271,8 @@
 
   // Reuse the actual lab in a disclosure. Opening it cannot change lesson progress.
   var experiments={
+    s92:['s3-day-night','m3-data-compare'],s94:['s3-plant-parts','m3-symmetry'],s95:['p7-magnet','m7-angles'],
+    s93:['s3-animal-parts','m3-expressions'],s91:['s3-materials','m3-data-tables'],
     s90:['p9-mechanical-energy','m9-quadratic'],
     s89:['p8-circuits','m8-word-problems'],
     s87:['p8-density','m8-slope'],s88:['b8-skin-temperature','m8-functions-graphs'],

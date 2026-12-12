@@ -88,7 +88,7 @@ test('atlasModelPairs keeps all 18 baseline models plus unique new pairs without
   const pairs = KL.atlasModelPairs();
   const keys = pairs.map((p) => [p[0], p[1]].sort().join('|'));
   assert.equal(new Set(keys).size, pairs.length, 'Duplicate pair detected');
-  assert.equal(pairs.length, 51, `Expected 51 unique pairs, got ${pairs.length}`);
+  assert.equal(pairs.length, 56, `Expected 56 unique pairs, got ${pairs.length}`);
   for (const [a, b] of pairs) {
     assert.ok(KL.nodes[a], `Unknown node ${a}`);
     assert.ok(KL.nodes[b], `Unknown node ${b}`);
@@ -399,4 +399,32 @@ test('negative temperatures, masses, evaporation, paper circuits and energy stay
     assert.equal((svg.match(/#ffd255/g)||[]).length,n);
   for(const {n,svg} of runModelStates(env,'p9-mechanical-energy','m9-quadratic').states)
     assert.equal((svg.match(/#ec973e/g)||[]).length,n*n);
+});
+
+test('count feet rather than wings, read smaller bearings and conserve water', () => {
+  const env=loadAtlas();
+  for (const {n,svg} of runModelStates(env,'s3-animal-parts','m3-expressions').states) {
+    assert.equal((svg.match(/y="67" width="10" height="6"/g)||[]).length,12+2*n);
+    assert.ok(svg.includes((6-n)+' × 2 + '+n+' × 4 = '+(12+2*n)));
+  }
+  for (const {n,svg} of runModelStates(env,'p7-magnet','m7-angles').states) {
+    assert.ok(svg.includes('rotate('+n+' 125 112)'));
+    assert.ok(svg.includes('>'+Math.min(n,360-n)+'°<'));
+  }
+  for (const {n,svg} of runModelStates(env,'s3-materials','m3-data-tables').states)
+    assert.ok(svg.includes('100 − '+n+' = '+(100-n)));
+});
+
+test('daylight overlap includes both boundary readings and a notch changes only one edge', () => {
+  const env=loadAtlas();
+  const {states}=runModelStates(env,'s3-day-night','m3-data-compare');
+  assert.equal(states.length,29);
+  for(const {n,en} of states){
+    assert.equal(en.includes('both intervals.' ) && !en.includes('outside'), n>=6.5 && n<=17.5);
+    assert.equal(en.includes('outside'), n<5.5 || n>18.5);
+  }
+  for(const {n,svg,vi} of runModelStates(env,'s3-plant-parts','m3-symmetry').states){
+    assert.ok(svg.includes('L'+(271-24*n)+' 115'));
+    assert.equal(vi.includes('mọi hàng'),n===0);
+  }
 });

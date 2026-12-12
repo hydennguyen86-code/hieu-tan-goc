@@ -10238,5 +10238,765 @@ window.KL.synthesisContent = [
     "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"6\" y1=\"26\" x2=\"94\" y2=\"26\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <rect x=\"10\" y=\"17\" width=\"16\" height=\"6\" rx=\"1.5\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1\"/>\n  <rect x=\"13\" y=\"13.5\" width=\"9\" height=\"4\" rx=\"1\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"0.9\"/>\n  <circle cx=\"14\" cy=\"24\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"22\" cy=\"24\" r=\"2\" fill=\"#1e293b\"/>\n  \n  <line x1=\"10\" y1=\"9\" x2=\"20\" y2=\"9\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"23,9 19,7 19,11\" fill=\"#16a34a\"/>\n  \n  <rect x=\"44\" y=\"15\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"6\" y1=\"53\" x2=\"94\" y2=\"53\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <rect x=\"10\" y=\"44\" width=\"16\" height=\"6\" rx=\"1.5\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1\"/>\n  <rect x=\"13\" y=\"40.5\" width=\"9\" height=\"4\" rx=\"1\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"0.9\"/>\n  <circle cx=\"14\" cy=\"51\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"22\" cy=\"51\" r=\"2\" fill=\"#1e293b\"/>\n  \n  <line x1=\"10\" y1=\"36\" x2=\"32\" y2=\"36\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"35,36 31,34 31,38\" fill=\"#16a34a\"/>\n  \n  <rect x=\"44\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  <rect x=\"56\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  <rect x=\"68\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  <rect x=\"80\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"44\" y1=\"23\" x2=\"44\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"0.9\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"56\" y1=\"23\" x2=\"56\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"0.9\" stroke-dasharray=\"2 2\"/>\n</svg>",
     "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"16\" y1=\"42\" x2=\"90\" y2=\"42\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"32\" x2=\"90\" y2=\"32\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"22\" x2=\"90\" y2=\"22\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"12\" x2=\"90\" y2=\"12\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"34\" y1=\"8\" x2=\"34\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"52\" y1=\"8\" x2=\"52\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"70\" y1=\"8\" x2=\"70\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"88\" y1=\"8\" x2=\"88\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"92\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,52 90,50 90,54\" fill=\"#1e293b\"/>\n  <line x1=\"16\" y1=\"52\" x2=\"16\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"16,6 14,10 18,10\" fill=\"#1e293b\"/>\n  \n  <line x1=\"34\" y1=\"50.5\" x2=\"34\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"52\" y1=\"50.5\" x2=\"52\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"70\" y1=\"50.5\" x2=\"70\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"88\" y1=\"50.5\" x2=\"88\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"42\" x2=\"17.5\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"32\" x2=\"17.5\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"22\" x2=\"17.5\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"12\" x2=\"17.5\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"88\" y2=\"32\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n  \n  <line x1=\"52\" y1=\"52\" x2=\"52\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"16\" y1=\"42\" x2=\"52\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"88\" y1=\"52\" x2=\"88\" y2=\"12\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"16\" y1=\"12\" x2=\"88\" y2=\"12\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  \n  <polyline points=\"16,52 25,51.4 34,49.5 43,46.4 52,42 61,36.4 70,29.5 79,21.4 88,12\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  \n  <circle cx=\"16\" cy=\"52\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"52\" cy=\"42\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n  <circle cx=\"88\" cy=\"12\" r=\"2.6\" fill=\"#ea580c\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n</svg>"
   }
+},
+{
+  "id": "s91",
+  "grade": 3,
+  "course": "cross",
+  "title": {
+    "vi": "Cùng kích thước, khăn nào hút được nhiều nước hơn?",
+    "en": "With the same size, which cloth absorbs more water?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s3-materials",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai khăn bằng nhau nhúng cùng lượng nước",
+          "en": "Two equal-sized cloths dip into equal water"
+        },
+        "badge": {
+          "vi": "Đổ sẵn 100 ml mỗi cốc",
+          "en": "100 ml poured in each cup"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-materials",
+        "tone": "mint",
+        "label": {
+          "vi": "Trong ví dụ, khăn bông hút nhiều hơn",
+          "en": "In this example cotton absorbs more"
+        },
+        "badge": {
+          "vi": "Khác vật liệu nên thấm khác",
+          "en": "Different materials absorb differently"
+        }
+      },
+      {
+        "lesson": "m3-data-tables",
+        "tone": "gold",
+        "label": {
+          "vi": "Đọc bảng số đo nước còn lại",
+          "en": "Read the table of remaining water"
+        },
+        "badge": {
+          "vi": "Bông còn 40 ml, ni-lông còn 90 ml",
+          "en": "Cotton 40 ml left, plastic 90 ml left"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-materials",
+        "tone": "peach",
+        "label": {
+          "vi": "Cùng kích thước, cùng nước, không đổ tràn",
+          "en": "Same size, same water, no spilling"
+        },
+        "badge": {
+          "vi": "Giữ điều kiện công bằng",
+          "en": "Keep conditions fair"
+        }
+      },
+      {
+        "lesson": "m3-data-tables",
+        "tone": "violet",
+        "label": {
+          "vi": "Lấy nước đầu trừ phần còn lại",
+          "en": "Subtract remaining water from starting amount"
+        },
+        "badge": {
+          "vi": "100 − 40 = 60 ml; 100 − 90 = 10 ml",
+          "en": "100 − 40 = 60 ml; 100 − 90 = 10 ml"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "mint",
+        "label": {
+          "vi": "Cùng lượng đầu, còn ít thì hút nhiều",
+          "en": "With equal starts, less left means more absorbed"
+        },
+        "badge": {
+          "vi": "Khăn bông hút 60 ml > 10 ml",
+          "en": "Cotton absorbs 60 ml > 10 ml"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Vật liệu khác nhau có tính thấm khác nhau",
+        "en": "Different materials have different absorption"
+      },
+      {
+        "vi": "Ghi số nước còn lại vào bảng so sánh",
+        "en": "Record remaining water in a comparison table"
+      }
+    ],
+    [
+      {
+        "vi": "Giữ nguyên kích thước khăn và lượng nước đầu",
+        "en": "Keep cloth size and starting water equal"
+      },
+      {
+        "vi": "Lượng hút bằng nước ban đầu trừ còn lại",
+        "en": "Absorbed amount equals start minus remainder"
+      }
+    ],
+    [
+      {
+        "vi": "Nước chỉ giảm do khăn hút",
+        "en": "Only the cloth removes water"
+      },
+      {
+        "vi": "Đổi lượng nước đầu phải trừ từ số mới",
+        "en": "If starting water changes, subtract from the new total"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số liệu 100 ml, 40 ml và 90 ml là số liệu minh hoạ giả định với điều kiện hai khăn có cùng kích thước, cùng lượng nước ban đầu và không bị đổ tràn ra ngoài khi nhúng hoặc nhấc khăn. Nếu làm rớt nước ra bàn thì phần nước thiếu đi không còn chỉ do khăn hút.",
+    "en": "The values 100 ml, 40 ml, and 90 ml are illustrative sample data assuming equal-sized cloths, equal starting water, and no spilling when dipping or lifting. If water spills onto the table, the missing amount is no longer solely absorbed by the cloth."
+  },
+  "check": {
+    "question": {
+      "vi": "A có 100 ml, còn 30 ml. B có 120 ml, còn 40 ml. Nếu nước chỉ giảm do khăn hút, khăn nào hút nhiều hơn?",
+      "en": "A starts with 100 ml and has 30 ml left. B starts with 120 ml and has 40 ml left. Only the cloth removes water. Which absorbs more?"
+    },
+    "choices": [
+      {
+        "vi": "Khăn B",
+        "en": "Cloth B"
+      },
+      {
+        "vi": "Khăn A",
+        "en": "Cloth A"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "A hút 100 − 30 = 70 ml. B hút 120 − 40 = 80 ml. Phải tính từ lượng nước ban đầu của từng cốc.",
+      "en": "A absorbs 100 − 30 = 70 ml. B absorbs 120 − 40 = 80 ml. Use each starting amount."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  \n  \n  <rect x=\"19\" y=\"5\" width=\"14\" height=\"9\" rx=\"1.5\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"1.1\"/>\n  <circle cx=\"24\" cy=\"15.5\" r=\"1\" fill=\"#0d9488\"/>\n  <circle cx=\"28\" cy=\"17.5\" r=\"1\" fill=\"#0d9488\"/>\n  \n  <rect x=\"15\" y=\"37.6\" width=\"22\" height=\"14.4\" fill=\"#7dd3fc\"/>\n  \n  <line x1=\"15\" y1=\"16\" x2=\"37\" y2=\"16\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"2.5 1.5\"/>\n  \n  <polyline points=\"15,14 15,52 37,52 37,14\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>\n  \n  <line x1=\"15\" y1=\"44.8\" x2=\"18.5\" y2=\"44.8\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"15\" y1=\"37.6\" x2=\"19.5\" y2=\"37.6\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"15\" y1=\"30.4\" x2=\"18.5\" y2=\"30.4\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"15\" y1=\"23.2\" x2=\"18.5\" y2=\"23.2\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"41\" y1=\"16.5\" x2=\"41\" y2=\"37\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <polygon points=\"41,38 39,34.5 43,34.5\" fill=\"#0d9488\"/>\n  \n  \n  <rect x=\"67\" y=\"5\" width=\"14\" height=\"9\" rx=\"1.5\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.1\"/>\n  \n  <rect x=\"63\" y=\"19.6\" width=\"22\" height=\"32.4\" fill=\"#7dd3fc\"/>\n  \n  <line x1=\"63\" y1=\"16\" x2=\"85\" y2=\"16\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"2.5 1.5\"/>\n  \n  <polyline points=\"63,14 63,52 85,52 85,14\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>\n  \n  <line x1=\"63\" y1=\"44.8\" x2=\"66.5\" y2=\"44.8\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"63\" y1=\"37.6\" x2=\"66.5\" y2=\"37.6\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"63\" y1=\"30.4\" x2=\"66.5\" y2=\"30.4\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"63\" y1=\"23.2\" x2=\"66.5\" y2=\"23.2\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"89\" y1=\"16\" x2=\"89\" y2=\"19.6\" stroke=\"#0d9488\" stroke-width=\"1.6\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  \n  <line x1=\"18\" y1=\"10\" x2=\"18\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"32\" y1=\"10\" x2=\"32\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"0.8\"/>\n  <line x1=\"46\" y1=\"10\" x2=\"46\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"0.8\"/>\n  <line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"0.8\"/>\n  <line x1=\"74\" y1=\"10\" x2=\"74\" y2=\"48\" stroke=\"#e2e8f0\" stroke-width=\"0.8\"/>\n  <line x1=\"88\" y1=\"10\" x2=\"88\" y2=\"50\" stroke=\"#2563eb\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2\"/>\n  \n  <rect x=\"7\" y=\"15\" width=\"7\" height=\"10\" rx=\"1.2\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"0.9\"/>\n  <rect x=\"18\" y=\"14\" width=\"28\" height=\"12\" rx=\"1.2\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n  <rect x=\"46\" y=\"14\" width=\"42\" height=\"12\" rx=\"1.2\" fill=\"#14b8a6\" stroke=\"#0f766e\" stroke-width=\"1.1\"/>\n  \n  <rect x=\"7\" y=\"34\" width=\"7\" height=\"10\" rx=\"1.2\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <rect x=\"18\" y=\"33\" width=\"63\" height=\"12\" rx=\"1.2\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n  <rect x=\"81\" y=\"33\" width=\"7\" height=\"12\" rx=\"1.2\" fill=\"#14b8a6\" stroke=\"#0f766e\" stroke-width=\"1.1\"/>\n  \n  <rect x=\"24\" y=\"51\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"0.8\"/>\n  <rect x=\"58\" y=\"51\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#14b8a6\" stroke=\"#0f766e\" stroke-width=\"0.8\"/>\n</svg>"
+  }
+},
+{
+  "id": "s92",
+  "grade": 3,
+  "course": "cross",
+  "title": {
+    "vi": "Hai ngày khác mùa có chung mấy giờ ban ngày?",
+    "en": "How many daytime hours do two dates share?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s3-day-night",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng nơi, giờ mọc và lặn thay đổi",
+          "en": "Sunrise and sunset times vary at one place"
+        },
+        "badge": {
+          "vi": "Ngày 1 (5:30–18:30), ngày 2 (6:30–17:30)",
+          "en": "Day 1 (5:30–18:30), Day 2 (6:30–17:30)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-day-night",
+        "tone": "blue",
+        "label": {
+          "vi": "Trái Đất tự quay tạo ra ngày và đêm",
+          "en": "Earth's spinning creates day and night"
+        },
+        "badge": {
+          "vi": "Nửa hướng Mặt Trời là ban ngày",
+          "en": "Sunlit half is daytime"
+        }
+      },
+      {
+        "lesson": "m3-clock",
+        "tone": "mint",
+        "label": {
+          "vi": "Đọc giờ mọc lặn tính thời lượng sáng",
+          "en": "Read sunrise and sunset to find daylight length"
+        },
+        "badge": {
+          "vi": "Ngày 1 sáng 13 giờ, ngày 2 sáng 11 giờ",
+          "en": "Day 1 has 13 h, Day 2 has 11 h"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-day-night",
+        "tone": "peach",
+        "label": {
+          "vi": "Độ dài ngày thay đổi theo từng mùa",
+          "en": "Daylight length changes with the seasons"
+        },
+        "badge": {
+          "vi": "Khác nguyên nhân sinh ngày đêm",
+          "en": "Distinct from why day and night occur"
+        }
+      },
+      {
+        "lesson": "m3-data-compare",
+        "tone": "violet",
+        "label": {
+          "vi": "Tìm khoảng giờ trùng nhau của hai ngày",
+          "en": "Find the overlapping daylight hours of both days"
+        },
+        "badge": {
+          "vi": "Cả hai ngày đều sáng 6:30–17:30",
+          "en": "Both days are bright 6:30–17:30"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-clock",
+        "tone": "mint",
+        "label": {
+          "vi": "Khoảng ban ngày chung dài 11 giờ",
+          "en": "The shared daytime interval is 11 hours"
+        },
+        "badge": {
+          "vi": "Chỉ trùng sáng từ 6:30 đến 17:30",
+          "en": "Shared daylight only from 6:30 to 17:30"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tự quay tạo ngày đêm luân phiên mỗi ngày",
+        "en": "Spinning creates the daily cycle of day and night"
+      },
+      {
+        "vi": "Lấy giờ lặn trừ giờ mọc ra số giờ",
+        "en": "Subtract sunrise from sunset to get daylight hours"
+      }
+    ],
+    [
+      {
+        "vi": "Ngày dài hay ngắn đổi theo mùa trong năm",
+        "en": "Daylight grows longer or shorter across seasons"
+      },
+      {
+        "vi": "Lấy mốc mọc muộn hơn và lặn sớm hơn",
+        "en": "Pick the later sunrise and earlier sunset"
+      }
+    ],
+    [
+      {
+        "vi": "Lúc 6 giờ, ngày hai chưa mọc",
+        "en": "At six, sunrise is still ahead on day two"
+      },
+      {
+        "vi": "Ví dụ giả định tại cùng một nơi",
+        "en": "Example times at one location"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ở đây, ban ngày tính từ lúc Mặt Trời mọc đến lúc lặn. Trời vẫn có thể sáng trước khi mọc hoặc sau khi lặn.",
+    "en": "Here daytime means sunrise to sunset. There may still be light before sunrise or after sunset."
+  },
+  "check": {
+    "question": {
+      "vi": "Ngày A từ 6 giờ đến 17 giờ. Ngày B từ 7 giờ đến 18 giờ. Khoảng ban ngày chung là khi nào?",
+      "en": "Daytime runs from 6 to 17 on A and 7 to 18 on B. Which interval is shared?"
+    },
+    "choices": [
+      {
+        "vi": "6 giờ đến 18 giờ",
+        "en": "06:00 to 18:00"
+      },
+      {
+        "vi": "7 giờ đến 17 giờ",
+        "en": "07:00 to 17:00"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Chọn giờ mọc muộn hơn là 7 giờ và giờ lặn sớm hơn là 17 giờ. Hai ngày có chung 10 giờ ban ngày.",
+      "en": "Use the later sunrise at 07:00 and the earlier sunset at 17:00. The overlap is ten hours."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#0f172a\" stroke=\"#334155\" stroke-width=\"1\"/>\n  \n  <circle cx=\"17\" cy=\"30\" r=\"8\" fill=\"#facc15\" stroke=\"#eab308\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"28\" y1=\"20\" x2=\"40\" y2=\"22\" stroke=\"#fde047\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"29\" y1=\"30\" x2=\"41\" y2=\"30\" stroke=\"#fde047\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"28\" y1=\"40\" x2=\"40\" y2=\"38\" stroke=\"#fde047\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  \n  \n  <circle cx=\"64\" cy=\"30\" r=\"16\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <path d=\"M 64,14 A 16,16 0 0 0 64,46 Z\" fill=\"#fef08a\" stroke=\"#eab308\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"69\" y1=\"9\" x2=\"59\" y2=\"51\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 2\"/>\n  \n  <path d=\"M 61,11 Q 69,7 76,12\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <polygon points=\"78,13 73.5,13 75.5,9.5\" fill=\"#38bdf8\"/>\n  \n  <line x1=\"64\" y1=\"14\" x2=\"64\" y2=\"46\" stroke=\"#f59e0b\" stroke-width=\"1\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  \n  \n  <line x1=\"10\" y1=\"9\" x2=\"10\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"0.8\"/>\n  <line x1=\"30\" y1=\"9\" x2=\"30\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"0.8\"/>\n  <line x1=\"50\" y1=\"9\" x2=\"50\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"0.8\"/>\n  <line x1=\"70\" y1=\"9\" x2=\"70\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"0.8\"/>\n  <line x1=\"90\" y1=\"9\" x2=\"90\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"0.8\"/>\n  \n  <rect x=\"10\" y=\"12\" width=\"80\" height=\"10\" rx=\"2\" fill=\"#334155\"/>\n  <rect x=\"28.3\" y=\"12\" width=\"43.4\" height=\"10\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"0.9\"/>\n  \n  <rect x=\"10\" y=\"29\" width=\"80\" height=\"10\" rx=\"2\" fill=\"#334155\"/>\n  <rect x=\"31.7\" y=\"29\" width=\"36.6\" height=\"10\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"31.7\" y1=\"10\" x2=\"31.7\" y2=\"51\" stroke=\"#16a34a\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 1.5\"/>\n  <line x1=\"68.3\" y1=\"10\" x2=\"68.3\" y2=\"51\" stroke=\"#16a34a\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 1.5\"/>\n  \n  <rect x=\"31.7\" y=\"46\" width=\"36.6\" height=\"6\" rx=\"1.5\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1\"/>\n</svg>"
+  }
+},
+{
+  "id": "s93",
+  "grade": 3,
+  "course": "cross",
+  "title": {
+    "vi": "Đếm chân và cánh làm sao tìm đúng số gà và thỏ?",
+    "en": "How do counting legs and wings identify chickens and rabbits?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s3-animal-parts",
+        "tone": "gold",
+        "label": {
+          "vi": "Gà và thỏ có tất cả 5 con",
+          "en": "Five animals are chickens or rabbits"
+        },
+        "badge": {
+          "vi": "6 cánh và 14 chân",
+          "en": "6 wings and 14 legs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-animal-parts",
+        "tone": "peach",
+        "label": {
+          "vi": "Gà 2 chân 2 cánh, thỏ 4 chân",
+          "en": "Chicken has 2 legs 2 wings, rabbit 4 legs"
+        },
+        "badge": {
+          "vi": "Thỏ không có cánh",
+          "en": "Rabbits have no wings"
+        }
+      },
+      {
+        "lesson": "m3-expressions",
+        "tone": "blue",
+        "label": {
+          "vi": "Tính biểu thức chân cho từng nhóm con",
+          "en": "Compute the leg expression for each group"
+        },
+        "badge": {
+          "vi": "3 × 2 + 2 × 4 = 14",
+          "en": "3 × 2 + 2 × 4 = 14"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-animal-parts",
+        "tone": "mint",
+        "label": {
+          "vi": "Chỉ gà có cánh, không gộp vào chân",
+          "en": "Only chickens have wings, never count as legs"
+        },
+        "badge": {
+          "vi": "6 cánh → 6 : 2 = 3 con gà",
+          "en": "6 wings → 6 : 2 = 3 chickens"
+        }
+      },
+      {
+        "lesson": "m3-expressions",
+        "tone": "violet",
+        "label": {
+          "vi": "Lấy tổng số con trừ số gà",
+          "en": "Subtract chickens from the total"
+        },
+        "badge": {
+          "vi": "5 − 3 = 2 con thỏ",
+          "en": "5 − 3 = 2 rabbits"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-expressions",
+        "tone": "mint",
+        "label": {
+          "vi": "Nhóm có đúng 3 gà và 2 thỏ",
+          "en": "The group has exactly 3 chickens, 2 rabbits"
+        },
+        "badge": {
+          "vi": "Khớp cả 6 cánh và 14 chân",
+          "en": "Matches 6 wings and 14 legs"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi loài có số chân và cánh riêng",
+        "en": "Each animal has its own leg and wing count"
+      },
+      {
+        "vi": "Dùng phép nhân cộng tính tổng số chân",
+        "en": "Use multiplication and addition for total legs"
+      }
+    ],
+    [
+      {
+        "vi": "Đếm cánh tách ngay được số con gà",
+        "en": "Counting wings immediately finds the chickens"
+      },
+      {
+        "vi": "Tính biểu thức kiểm lại tổng số chân",
+        "en": "Evaluate the expression to verify total legs"
+      }
+    ],
+    [
+      {
+        "vi": "Ba gà có 6 cánh và 6 chân",
+        "en": "Three chickens have 6 wings and 6 legs"
+      },
+      {
+        "vi": "Hai thỏ thêm 8 chân, tổng đúng 14",
+        "en": "Two rabbits add 8 legs, making 14 total"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Con có thể đếm cánh trước để tìm số gà. Dùng số chân để kiểm tra lại.",
+    "en": "Count wings first to find the chickens. Check your result by counting legs."
+  },
+  "check": {
+    "question": {
+      "vi": "Có 4 con gà và thỏ, tổng cộng 12 chân. Nhóm nào đúng?",
+      "en": "Four chickens and rabbits have 12 legs altogether. Which group fits?"
+    },
+    "choices": [
+      {
+        "vi": "3 gà và 1 thỏ",
+        "en": "3 chickens and 1 rabbit"
+      },
+      {
+        "vi": "2 gà và 2 thỏ",
+        "en": "2 chickens and 2 rabbits"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai gà có 4 chân, hai thỏ có 8 chân. Tổng là 12. Ba gà và một thỏ chỉ có 10 chân.",
+      "en": "Two chickens have 4 legs and two rabbits have 8, making 12. Three chickens and one rabbit have only 10."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\"/>\n  \n  <line x1=\"6\" y1=\"50\" x2=\"46\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"54\" y1=\"50\" x2=\"94\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  \n  \n  <ellipse cx=\"14\" cy=\"29\" rx=\"5\" ry=\"2.8\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"1\"/>\n  <ellipse cx=\"38\" cy=\"29\" rx=\"5\" ry=\"2.8\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"1\"/>\n  \n  <ellipse cx=\"26\" cy=\"31\" rx=\"9\" ry=\"7.5\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.2\"/>\n  <circle cx=\"26\" cy=\"18.5\" r=\"5\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.2\"/>\n  \n  <circle cx=\"25\" cy=\"12.5\" r=\"1.5\" fill=\"#dc2626\"/>\n  <circle cx=\"27.5\" cy=\"13\" r=\"1.3\" fill=\"#dc2626\"/>\n  <polygon points=\"31,18 35,19.5 31,20.8\" fill=\"#ea580c\"/>\n  <circle cx=\"27.8\" cy=\"17.8\" r=\"0.9\" fill=\"#1e293b\"/>\n  \n  <line x1=\"22.5\" y1=\"38.5\" x2=\"22.5\" y2=\"49.5\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"29.5\" y1=\"38.5\" x2=\"29.5\" y2=\"49.5\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"20.5\" y1=\"49.5\" x2=\"24.5\" y2=\"49.5\" stroke=\"#ea580c\" stroke-width=\"1.4\"/>\n  <line x1=\"27.5\" y1=\"49.5\" x2=\"31.5\" y2=\"49.5\" stroke=\"#ea580c\" stroke-width=\"1.4\"/>\n  \n  \n  <ellipse cx=\"80\" cy=\"12\" rx=\"2.1\" ry=\"6.2\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.1\"/>\n  <ellipse cx=\"84.5\" cy=\"12.5\" rx=\"2.1\" ry=\"6\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.1\"/>\n  \n  <circle cx=\"59.5\" cy=\"31\" r=\"2.8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <ellipse cx=\"72\" cy=\"33\" rx=\"11.5\" ry=\"7.2\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <circle cx=\"83\" cy=\"23\" r=\"5.2\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <circle cx=\"84.8\" cy=\"22\" r=\"0.9\" fill=\"#1e293b\"/>\n  \n  <line x1=\"64\" y1=\"39.5\" x2=\"64\" y2=\"49.5\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"69\" y1=\"40\" x2=\"69\" y2=\"49.5\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"76\" y1=\"40\" x2=\"76\" y2=\"49.5\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"81\" y1=\"39.5\" x2=\"81\" y2=\"49.5\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <rect x=\"7\" y=\"8\" width=\"54\" height=\"20\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1\"/>\n  \n  <circle cx=\"17\" cy=\"15\" r=\"3.5\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"0.9\"/>\n  <line x1=\"15.5\" y1=\"19\" x2=\"15.5\" y2=\"25\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"18.5\" y1=\"19\" x2=\"18.5\" y2=\"25\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"34\" cy=\"15\" r=\"3.5\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"0.9\"/>\n  <line x1=\"32.5\" y1=\"19\" x2=\"32.5\" y2=\"25\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"35.5\" y1=\"19\" x2=\"35.5\" y2=\"25\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"51\" cy=\"15\" r=\"3.5\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"0.9\"/>\n  <line x1=\"49.5\" y1=\"19\" x2=\"49.5\" y2=\"25\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"52.5\" y1=\"19\" x2=\"52.5\" y2=\"25\" stroke=\"#ea580c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"7\" y=\"33\" width=\"54\" height=\"20\" rx=\"3\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  \n  <ellipse cx=\"21\" cy=\"40\" rx=\"6.5\" ry=\"3.3\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"16.5\" y1=\"43.8\" x2=\"16.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"19.5\" y1=\"43.8\" x2=\"19.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"22.5\" y1=\"43.8\" x2=\"22.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"25.5\" y1=\"43.8\" x2=\"25.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <ellipse cx=\"47\" cy=\"40\" rx=\"6.5\" ry=\"3.3\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"42.5\" y1=\"43.8\" x2=\"42.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"45.5\" y1=\"43.8\" x2=\"45.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"48.5\" y1=\"43.8\" x2=\"48.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"51.5\" y1=\"43.8\" x2=\"51.5\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"66\" y=\"8\" width=\"27\" height=\"45\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  \n  <circle cx=\"72\" cy=\"15\" r=\"2.1\" fill=\"#ea580c\"/>\n  <circle cx=\"79.5\" cy=\"15\" r=\"2.1\" fill=\"#ea580c\"/>\n  <circle cx=\"87\" cy=\"15\" r=\"2.1\" fill=\"#ea580c\"/>\n  <circle cx=\"72\" cy=\"22\" r=\"2.1\" fill=\"#ea580c\"/>\n  <circle cx=\"79.5\" cy=\"22\" r=\"2.1\" fill=\"#ea580c\"/>\n  <circle cx=\"87\" cy=\"22\" r=\"2.1\" fill=\"#ea580c\"/>\n  <line x1=\"69\" y1=\"28.5\" x2=\"90\" y2=\"28.5\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <circle cx=\"70.5\" cy=\"35.5\" r=\"1.9\" fill=\"#334155\"/>\n  <circle cx=\"76.5\" cy=\"35.5\" r=\"1.9\" fill=\"#334155\"/>\n  <circle cx=\"82.5\" cy=\"35.5\" r=\"1.9\" fill=\"#334155\"/>\n  <circle cx=\"88.5\" cy=\"35.5\" r=\"1.9\" fill=\"#334155\"/>\n  <circle cx=\"70.5\" cy=\"43.5\" r=\"1.9\" fill=\"#334155\"/>\n  <circle cx=\"76.5\" cy=\"43.5\" r=\"1.9\" fill=\"#334155\"/>\n  <circle cx=\"82.5\" cy=\"43.5\" r=\"1.9\" fill=\"#334155\"/>\n  <circle cx=\"88.5\" cy=\"43.5\" r=\"1.9\" fill=\"#334155\"/>\n</svg>"
+  }
+},
+{
+  "id": "s94",
+  "grade": 3,
+  "course": "cross",
+  "title": {
+    "vi": "Gấp hình lá theo gân giữa có luôn khít nhau không?",
+    "en": "Does folding a leaf along its midrib always match evenly?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s3-plant-parts",
+        "tone": "mint",
+        "label": {
+          "vi": "Gấp chiếc lá theo gân giữa có khít?",
+          "en": "Does folding a leaf along its midrib match?"
+        },
+        "badge": {
+          "vi": "Lá đều mẫu và lá khuyết",
+          "en": "Ideal leaf vs notched leaf"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-plant-parts",
+        "tone": "blue",
+        "label": {
+          "vi": "Phiến lá có gân giữa nâng đỡ lá",
+          "en": "The leaf blade has a midrib for support"
+        },
+        "badge": {
+          "vi": "Gân lá là bộ phận thật",
+          "en": "Midrib is a real plant part"
+        }
+      },
+      {
+        "lesson": "m3-symmetry",
+        "tone": "gold",
+        "label": {
+          "vi": "Trục đối xứng chia hai nửa gấp khít",
+          "en": "A line of symmetry folds two halves evenly"
+        },
+        "badge": {
+          "vi": "Cặp điểm cách trục bằng nhau",
+          "en": "Paired points sit equally far"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-plant-parts",
+        "tone": "peach",
+        "label": {
+          "vi": "Lá bị khuyết một bên không còn đều",
+          "en": "A leaf notched on one side is uneven"
+        },
+        "badge": {
+          "vi": "Hai bên phiến lá lệch nhau",
+          "en": "Two sides of the blade differ"
+        }
+      },
+      {
+        "lesson": "m3-symmetry",
+        "tone": "violet",
+        "label": {
+          "vi": "Đo cặp điểm đối xứng qua đường gấp",
+          "en": "Measure paired points across the fold line"
+        },
+        "badge": {
+          "vi": "Mọi cặp đều phải khít",
+          "en": "All pairs must match"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-symmetry",
+        "tone": "mint",
+        "label": {
+          "vi": "Gân giữa chỉ là trục khi hai nửa khít",
+          "en": "The midrib is an axis only if halves match"
+        },
+        "badge": {
+          "vi": "Đo hai bên, không kết luận vội",
+          "en": "Measure both sides before deciding"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Gân giữa là bộ phận thật của lá",
+        "en": "The midrib is a real part of the leaf"
+      },
+      {
+        "vi": "Trục đối xứng là đường hình học chính xác",
+        "en": "An axis of symmetry is an exact geometric line"
+      }
+    ],
+    [
+      {
+        "vi": "Sâu ăn hay rách làm một bên hụt",
+        "en": "Insect bites or tears make one side shorter"
+      },
+      {
+        "vi": "Đo khoảng cách từng cặp điểm tới trục",
+        "en": "Measure each point pair's distance to the fold"
+      }
+    ],
+    [
+      {
+        "vi": "Lá hình mẫu đều hai bên nên gấp khít",
+        "en": "The ideal leaf is even and folds cleanly"
+      },
+      {
+        "vi": "Lá khuyết một bên có cặp điểm lệch",
+        "en": "The notched leaf has mismatched point pairs"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Gân giữa là một phần thật của lá. Để là trục đối xứng, đường gấp phải làm cả hai nửa hình chồng khít.",
+    "en": "The midrib is part of a leaf. For a line of symmetry, the two halves must match completely when folded."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng một hàng, mép trái cách gân 4 ô, mép phải cách 2 ô. Gấp theo gân có khít không?",
+      "en": "At one row the edges are 4 and 2 squares from the midrib. Will they match when folded?"
+    },
+    "choices": [
+      {
+        "vi": "Không khít",
+        "en": "No"
+      },
+      {
+        "vi": "Khít",
+        "en": "Yes"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai mép lệch nhau 4 − 2 = 2 ô. Chỉ một chỗ lệch đã đủ để biết hai nửa không khít.",
+      "en": "The edges differ by 4 − 2 = 2 squares. One mismatch rules out symmetry."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\"/>\n  \n  <path d=\"M 25,10 Q 41,22 39,36 Q 35,46 25,48 Q 15,46 11,36 Q 9,22 25,10 Z\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"1.3\"/>\n  \n  <line x1=\"25\" y1=\"48\" x2=\"25\" y2=\"54\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"25\" y1=\"22\" x2=\"17\" y2=\"19\" stroke=\"#16a34a\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"22\" x2=\"33\" y2=\"19\" stroke=\"#16a34a\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"32\" x2=\"14\" y2=\"28\" stroke=\"#16a34a\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"32\" x2=\"36\" y2=\"28\" stroke=\"#16a34a\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"41\" x2=\"16\" y2=\"38\" stroke=\"#16a34a\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"41\" x2=\"34\" y2=\"38\" stroke=\"#16a34a\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"25\" y1=\"6\" x2=\"25\" y2=\"52\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 1.8\"/>\n  \n  <path d=\"M 75,10 Q 91,22 89,29 L 81,32 L 81,37 L 88,40 Q 84,46 75,48 Q 65,46 61,36 Q 59,22 75,10 Z\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>\n  \n  <path d=\"M 89,29 Q 90,35 88,40\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"1.1\" stroke-dasharray=\"2 1.5\"/>\n  \n  <line x1=\"75\" y1=\"48\" x2=\"75\" y2=\"54\" stroke=\"#15803d\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"75\" y1=\"6\" x2=\"75\" y2=\"52\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 1.8\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"15\" y1=\"6\" x2=\"15\" y2=\"54\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"35\" y1=\"6\" x2=\"35\" y2=\"54\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"65\" y1=\"6\" x2=\"65\" y2=\"54\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"85\" y1=\"6\" x2=\"85\" y2=\"54\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"6\" y1=\"22\" x2=\"94\" y2=\"22\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"6\" y1=\"35\" x2=\"94\" y2=\"35\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\"/>\n  \n  <path d=\"M 25,10 Q 41,22 39,36 Q 35,46 25,48 Q 15,46 11,36 Q 9,22 25,10 Z\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/>\n  <line x1=\"25\" y1=\"6\" x2=\"25\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"2.5 1.8\"/>\n  \n  <line x1=\"13\" y1=\"22\" x2=\"37\" y2=\"22\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n  <circle cx=\"13\" cy=\"22\" r=\"2\" fill=\"#15803d\"/>\n  <circle cx=\"37\" cy=\"22\" r=\"2\" fill=\"#15803d\"/>\n  \n  <line x1=\"11\" y1=\"35\" x2=\"39\" y2=\"35\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n  <circle cx=\"11\" cy=\"35\" r=\"2\" fill=\"#15803d\"/>\n  <circle cx=\"39\" cy=\"35\" r=\"2\" fill=\"#15803d\"/>\n  \n  <path d=\"M 75,10 Q 91,22 89,29 L 81,32 L 81,37 L 88,40 Q 84,46 75,48 Q 65,46 61,36 Q 59,22 75,10 Z\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/>\n  <line x1=\"75\" y1=\"6\" x2=\"75\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"2.5 1.8\"/>\n  \n  <line x1=\"63\" y1=\"22\" x2=\"87\" y2=\"22\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n  <circle cx=\"63\" cy=\"22\" r=\"2\" fill=\"#15803d\"/>\n  <circle cx=\"87\" cy=\"22\" r=\"2\" fill=\"#15803d\"/>\n  \n  <line x1=\"61\" y1=\"35\" x2=\"75\" y2=\"35\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n  <line x1=\"75\" y1=\"35\" x2=\"81\" y2=\"35\" stroke=\"#ea580c\" stroke-width=\"1.8\"/>\n  <circle cx=\"61\" cy=\"35\" r=\"2\" fill=\"#2563eb\"/>\n  <circle cx=\"81\" cy=\"35\" r=\"2\" fill=\"#ea580c\"/>\n</svg>"
+  }
+},
+{
+  "id": "s95",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Kim la bàn gần nam châm lệch bao nhiêu so với ban đầu?",
+    "en": "How much does a compass needle deflect near a magnet?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-magnet",
+        "tone": "blue",
+        "label": {
+          "vi": "Đưa nam châm lại gần, kim la bàn lệch bao nhiêu?",
+          "en": "Near a magnet, how far does a compass needle turn?"
+        },
+        "badge": {
+          "vi": "So hướng trước và sau",
+          "en": "Compare before and after"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-magnet",
+        "tone": "peach",
+        "label": {
+          "vi": "Nam châm tác dụng lực từ làm kim la bàn xoay",
+          "en": "Magnetic force turns the needle away from north"
+        },
+        "badge": {
+          "vi": "Lệch khỏi hướng Bắc ban đầu",
+          "en": "Deflected from initial north"
+        }
+      },
+      {
+        "lesson": "m7-angles",
+        "tone": "gold",
+        "label": {
+          "vi": "Đặt tâm thước trùng trục kim, đọc góc nhỏ hai hướng",
+          "en": "Align protractor center to read the smaller angle"
+        },
+        "badge": {
+          "vi": "Lệch 35°, không lấy 325°",
+          "en": "35° deflection, not 325°"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-magnet",
+        "tone": "mint",
+        "label": {
+          "vi": "Góc lệch phụ thuộc khoảng cách, không suy ngay độ mạnh",
+          "en": "Deflection depends on distance, not magnet strength alone"
+        },
+        "badge": {
+          "vi": "Không suy độ mạnh từ góc",
+          "en": "Do not infer strength from angle"
+        }
+      },
+      {
+        "lesson": "m7-angles",
+        "tone": "violet",
+        "label": {
+          "vi": "So hai hướng và chọn góc nhỏ hơn",
+          "en": "Compare the directions and choose the smaller angle"
+        },
+        "badge": {
+          "vi": "Đo từ cùng một mốc",
+          "en": "Use the same reference"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-angles",
+        "tone": "mint",
+        "label": {
+          "vi": "Độ lệch kim đo bằng góc nhỏ giữa hai hướng cùng mốc",
+          "en": "Needle deflection is the smaller angle on one reference"
+        },
+        "badge": {
+          "vi": "Cùng tâm, cùng mốc, lấy góc nhỏ",
+          "en": "Same center, same zero, smaller angle"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Từ trường nam châm làm kim đổi hướng so với ban đầu",
+        "en": "The magnet's field shifts the needle from its start"
+      },
+      {
+        "vi": "Góc tạo bởi hai tia hướng đo tại cùng trục quay",
+        "en": "Measure the angle between both direction rays at the pivot"
+      }
+    ],
+    [
+      {
+        "vi": "Đặt nam châm gần hay xa làm góc lệch thay đổi",
+        "en": "Moving the magnet closer or farther changes the deflection"
+      },
+      {
+        "vi": "Đọc cùng vòng chia trên thước rồi trừ hai số đo",
+        "en": "Read both rays on the same scale and subtract"
+      }
+    ],
+    [
+      {
+        "vi": "Góc lệch chỉ mô tả độ xoay, chưa đo độ mạnh",
+        "en": "The angle describes turning, not absolute magnet strength"
+      },
+      {
+        "vi": "Nếu hiệu vượt 180°, lấy 360° trừ hiệu",
+        "en": "If the difference exceeds 180°, subtract it from 360°"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số đo góc lệch (35° hay 45°) là ví dụ minh hoạ khi giữ thước đo góc cố định cùng tâm trục kim và cùng mốc 0°. Không suy trực tiếp độ mạnh của nam châm chỉ từ góc lệch của kim la bàn, vì góc lệch còn phụ thuộc khoảng cách, hướng đặt nam châm và từ trường xung quanh.",
+    "en": "The deflection angles (35° or 45°) are sample readings with a fixed protractor sharing the needle's pivot and 0° reference. Do not infer magnet strength solely from deflection angle, since distance, orientation, and nearby fields also affect it."
+  },
+  "check": {
+    "question": {
+      "vi": "Trên cùng một vòng chia, kim đổi từ 350° sang 20°. Góc nhỏ giữa hai hướng là bao nhiêu?",
+      "en": "On the same scale, the needle moves from 350° to 20°. What is the smaller angle?"
+    },
+    "choices": [
+      {
+        "vi": "30°",
+        "en": "30°"
+      },
+      {
+        "vi": "330°",
+        "en": "330°"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ 350° đến 360° là 10°. Qua vạch 0° đi thêm 20°, được 30°. Góc này chưa cho biết độ mạnh của nam châm.",
+      "en": "From 350° to 360° is 10°. Add 20° past zero to get 30°. This angle alone does not measure magnet strength."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <circle cx=\"35\" cy=\"30\" r=\"20\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <circle cx=\"35\" cy=\"30\" r=\"17.5\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"0.8\"/>\n  \n  <line x1=\"35\" y1=\"11\" x2=\"35\" y2=\"49\" stroke=\"#94a3b8\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"16\" y1=\"30\" x2=\"54\" y2=\"30\" stroke=\"#e2e8f0\" stroke-width=\"0.8\"/>\n  \n  \n  <path d=\"M 35,19 A 11,11 0 0 1 41.3,21\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.6\"/>\n  \n  <polygon points=\"44.2,16.9 37.5,31.7 32.5,28.3\" fill=\"#dc2626\"/>\n  <polygon points=\"25.8,43.1 32.5,28.3 37.5,31.7\" fill=\"#2563eb\"/>\n  <circle cx=\"35\" cy=\"30\" r=\"2\" fill=\"#1e293b\"/>\n  \n  <rect x=\"66\" y=\"23\" width=\"13\" height=\"12\" rx=\"1\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.1\"/>\n  <rect x=\"79\" y=\"23\" width=\"13\" height=\"12\" rx=\"1\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.1\"/>\n  \n  <path d=\"M 64,25 Q 57,23 51,25\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <path d=\"M 64,33 Q 57,35 51,33\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <path d=\"M 16,48 A 34,34 0 0 1 84,48 Z\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"50\" y1=\"14\" x2=\"50\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  <line x1=\"67\" y1=\"18.6\" x2=\"65\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"79.4\" y1=\"31\" x2=\"76\" y2=\"33\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"33\" y1=\"18.6\" x2=\"35\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"20.6\" y1=\"31\" x2=\"24\" y2=\"33\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"50\" y1=\"48\" x2=\"50\" y2=\"10\" stroke=\"#475569\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/>\n  <polygon points=\"50,8 48,12 52,12\" fill=\"#475569\"/>\n  \n  <line x1=\"50\" y1=\"48\" x2=\"70.7\" y2=\"18.5\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"71.8,16.9 67.8,18.7 71.1,21\" fill=\"#dc2626\"/>\n  \n  <path d=\"M 50,30 A 18,18 0 0 1 60.3,33.3\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.2\"/>\n  \n  <circle cx=\"50\" cy=\"48\" r=\"2.4\" fill=\"#1e293b\"/>\n</svg>"
+  }
 }
 ];
