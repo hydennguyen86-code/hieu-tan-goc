@@ -60,13 +60,14 @@
   padding: 0;
   border-left: 3px solid var(--subj-soft);
 }
+.practice-stage li { margin: .2rem 0; }
 .practice-choice {
   text-decoration: none;
   border-radius: .7rem;
   color: #22344d;
   font-weight: 650;
-  padding: .65rem .55rem;
-  min-height: 48px;
+  padding: .75rem .65rem;
+  min-height: 52px;
 }
 .practice-name::first-letter, .practice-name > span::first-letter { text-transform: uppercase; }
 .practice-status {
@@ -83,7 +84,7 @@
 .practice-topics + .course-drills .lesson-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: .65rem;
+  gap: .8rem;
 }
 .practice-topics + .course-drills .btn {
   justify-content: flex-start;
@@ -96,7 +97,7 @@
   .practice-topic summary, .practice-choice {
     grid-template-columns: minmax(0, 1fr) 1.25rem;
     gap: .3rem;
-    padding: .7rem;
+    padding: .75rem;
   }
   .practice-topic summary > svg, .practice-choice > svg {
     grid-column: 2;
@@ -104,44 +105,15 @@
   }
   .practice-count, .practice-status { grid-column: 1; }
   .practice-stage { margin: .75rem .55rem; }
+  .practice-stage li { margin: .3rem 0; }
 }
 
-.atlas-filters { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
-.atlas-filters button {
-  border:1px solid #cbd5e1; border-radius:2rem; min-height:44px; padding:.4rem .9rem;
-  background:white; color:#334155; font:inherit; font-weight:700; cursor:pointer;
-}
-.atlas-filters button[aria-pressed=true] { background:#3730a3; color:white; }
-.atlas-lane { margin-block:1rem; overflow-wrap:anywhere; }
-.atlas-lane h2 { margin:.45rem 0; }
-.atlas-lane h2 .chip { font-size:1rem; height:auto; white-space:normal; }
-.atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr)); gap:.85rem; align-items:start; }
-.atlas-tile { background:white; border-radius:1rem; box-shadow:0 3px 14px #24325913; min-width:0; }
-.atlas .map-node {
-  position:relative; padding:.85rem; overflow:visible; gap:.55rem;
-  border:1px solid #dbe4ef; border-left:5px solid var(--subj); box-shadow:none;
-}
-.atlas .map-next { background:var(--subj-soft); border-color:var(--subj); }
-.atlas .st-node-locked { border-style:dashed; }
-.atlas .map-node-top > * { height:auto; white-space:normal; max-width:100%; }
-.atlas-title { font-size:1rem; font-weight:800; line-height:1.35; }
-.atlas summary { cursor:pointer; color:var(--subj); padding:.6rem .85rem; font-weight:700; min-height:44px; }
-.atlas-links { margin:.4rem .9rem .85rem; border-left:3px solid var(--subj-soft); padding-left:.6rem; }
-.atlas-links a { display:block; padding:.45rem 0; min-height:44px; }
-.atlas-links small { display:block; color:var(--muted); }
 .card-today .today-where-link { display:block; width:fit-content; }
 .course-actions .btn {
   min-width:0; max-width:100%; flex-wrap:wrap; white-space:normal; overflow-wrap:anywhere;
 }
 .course-actions .btn > * { min-width:0; max-width:100%; }
 .practice-topics > .card-today { margin:0 0 1rem; padding:.5rem; background:var(--subj-soft); box-shadow:none; }
-.atlas-links a { position:relative; padding-left:.6rem; }
-.atlas-links a::before {
-  content:""; position:absolute; left:-.7rem; top:1.1rem;
-  width:.85rem; border-top:2px solid var(--subj);
-}
-.atlas-links[data-relation="related"] { border-left-style:dashed; }
-.atlas-links[data-relation="related"] a::before { border-top-style:dashed; }
 .course-page .lesson-list, .course-page .lesson-card, .course-page .lesson-card > * {
   min-width:0; max-width:100%; overflow-wrap:anywhere;
 }

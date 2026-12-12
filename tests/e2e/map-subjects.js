@@ -22,11 +22,11 @@ const L = require('./lib');
       await page.evaluate(hash => { location.hash = hash; }, hash);
       await page.waitForFunction(all => document.querySelectorAll('.map-node').length ===
         KL.graph.forGrade(all ? null : 7).length, hash.endsWith('all'));
-      await page.locator('.atlas-filters button').nth(1).click();
-      assert.equal(await page.locator('.atlas-lane:visible').count(), 1);
-      await page.locator('.atlas-filters button').first().click();
-      await page.locator('.atlas-tile:has([data-lesson="p7-braking"]) summary').click();
-      assert.ok(await page.locator('.atlas-links a[href="#/lesson/p7-speed"]:visible').count());
+      await page.locator('.atlas-course:visible').nth(1).click();
+      assert.equal(await page.locator('.atlas-panel:visible').count(), 1);
+      await page.locator('.atlas-course[data-course="vatly7"]').click();
+      await page.locator('[data-lesson="p7-braking"] + .atlas-inspect').click();
+      assert.ok(await page.locator('.atlas-detail a[href="#/lesson/p7-speed"]:visible').count());
       await checkWidths(hash);
     }
     for (const id of ['hoahoc7', 'vatly7', 'sinhhoc7', 'toan7']) {

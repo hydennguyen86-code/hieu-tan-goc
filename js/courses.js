@@ -263,10 +263,10 @@
   // Keep the existing skill ids and evidence. A skill belongs to the chapter of its lesson.
   var skillStages = [
     { name: { vi: 'Hiểu và nhận biết', en: 'Understand and identify' }, icon: 'bulb',
-      ids: 'md-meaning fr-equal pa-which ms-unit ch-kind n4-read n5-read sm-circle sy-axis sy-solid r-sign ang-pair ang-bisect par-pairs pq-kind poly-root prob-kind tri-angle tri-perp cong-case prism-faces pow-sign real-sets data-kind rt-case tm-tell iso-axis p7-sound-travel p7-sound-pitch p7-light-beam p7-magnet-poles p7-force-friction'.split(' ') },
+      ids: 'md-meaning fr-equal pa-which ms-unit ch-kind n4-read n5-read sm-circle sy-axis sy-solid r-sign ang-pair ang-bisect par-pairs pq-kind poly-root prob-kind tri-angle tri-perp cong-case prism-faces pow-sign real-sets data-kind rt-case tm-tell iso-axis p7-sound-travel p7-sound-pitch p7-light-beam p7-magnet-poles p7-force-friction c7-atom-parts c7-atom-mass c7-element-id c7-element-table c7-table-layout c7-substance c7-bond-model c7-substance-properties c7-bond-ion c7-bond-share c7-formula-check-error b7-mt-exchange b7-mt-energy b7-ps-equation b7-ps-leaf b7-resp-process b7-wn-water b7-wn-diet b7-pt-vessels b7-pt-stomata b7-ae-gas b7-ae-matter b7-cu-plant b7-cu-behaviour b7-gr-define b7-gr-meristem b7-rp-asexual b7-rp-flower b7-wb-organs b7-wb-whole'.split(' ') },
     { name: { vi: 'Thực hành', en: 'Practise' }, icon: 'play' },
     { name: { vi: 'Vận dụng', en: 'Apply' }, icon: 'map',
-      ids: 'mo-change ch-make o5-story m5-story sm-compose dc-conclude ro-clock km-unit ang-proof par-test prop-share gr-measure gr-shortest dp-check dp-decide pop-check aexpr-words p7-method-plan p7-road-safety p7-echo p7-noise p7-em-design'.split(' ') }
+      ids: 'mo-change ch-make o5-story m5-story sm-compose dc-conclude ro-clock km-unit ang-proof par-test prop-share gr-measure gr-shortest dp-check dp-decide pop-check aexpr-words p7-method-plan p7-road-safety p7-echo p7-noise p7-em-design c7-formula-build c7-mass-percent c7-formula-write-ratio b7-ps-factors b7-resp-store b7-gr-factors b7-rp-control'.split(' ') }
   ];
   var skillLabels = {
     unknown: { vi: 'Cần kiểm tra thêm', en: 'Needs a check' },
@@ -275,7 +275,7 @@
     solid: { vi: 'Đã tự làm được', en: 'Done on your own' }
   };
 
-  // Some evidence labels are noun phrases. Give the three pilot lessons short action labels.
+  // Some evidence labels are noun phrases. Use short action labels where available.
   var practiceActions = {
     'pa-which': { vi: 'Chọn tính chu vi hay diện tích', en: 'Choose perimeter or area' },
     'pa-peri': { vi: 'Tính chu vi hình chữ nhật và hình vuông', en: 'Find the perimeter of rectangles and squares' },
@@ -284,7 +284,9 @@
     'pq-direct': { vi: 'Tìm số chưa biết khi hai đại lượng tỉ lệ thuận', en: 'Find a missing value in direct proportion' },
     'pq-inverse': { vi: 'Tìm số chưa biết khi hai đại lượng tỉ lệ nghịch', en: 'Find a missing value in inverse proportion' },
     'p7-sound-travel': { vi: 'Nhận ra nguồn âm và cách âm truyền đi', en: 'Identify a sound source and how sound travels' },
-    'p7-sound-pitch': { vi: 'Phân biệt âm cao và âm to', en: 'Tell pitch and loudness apart' }
+    'p7-sound-pitch': { vi: 'Phân biệt âm cao và âm to', en: 'Tell pitch and loudness apart' },
+    'c7-valence-read': { vi: 'Xác định và phân loại theo hoá trị', en: 'Determine and classify by valency' },
+    'c7-valence-from-formula': { vi: 'Tìm hoá trị của nguyên tố từ công thức', en: 'Find an element’s valency from a formula' }
   };
 
   function skillRow(item) {
@@ -322,15 +324,20 @@
     if (!T || T.coursesOf(p).indexOf(course.id) < 0) return null;
     var items = T.SKILLS.filter(function (skill) { return skill.course === course.id; }).map(function (skill) {
       var stage = skillStages.find(function (group) { return group.ids && group.ids.indexOf(skill.id) >= 0; });
+      var vi = skill.name && skill.name.vi || '', en = skill.name && skill.name.en || '';
+      if (!stage && (/-apply$/.test(skill.id) || /vận dụng|ứng dụng/i.test(vi) || /\bapplying\b/i.test(en))) stage = skillStages[2];
+      if (!stage && /^(nhận biết|phân biệt|xác định|đếm|đọc hiểu|đọc thông tin|khái niệm|đặc điểm|vai trò|cấu tạo|ý nghĩa|nguyên nhân|so sánh|phân loại|mô tả|nêu)|\b(identifying|distinguishing|recognising|recognizing|meaning of|properties of|parts of|comparing|classifying|describing)\b/i.test(vi + ' ' + en)) stage = skillStages[0];
       return { skill: skill, status: T.skillStatus(p, skill.id).status, stage: stage || skillStages[1] };
     });
     if (!items.length) return null;
     var tip = T.pick(p, null, course.id);
     var focus = tip.lesson || next;
-    var byLesson = T.isScience(course.id);
-    var stages = {};
+    var placed = {};
     var groups = chapters.map(function (ch) {
-      var rows = items.filter(function (item) { return ch.ids.indexOf(item.skill.lesson) >= 0; });
+      var rows = items.filter(function (item) { return !placed[item.skill.id] && ch.ids.indexOf(item.skill.lesson) >= 0; });
+      rows.forEach(function (item) { placed[item.skill.id] = true; });
+      var byLesson = T.isScience(course.id);
+      var stages = {};
       if (byLesson) {
         ch.ids.forEach(function (id) {
           stages[id] = { name: KL.nodes[id].title, icon: course.icon };
@@ -339,11 +346,15 @@
       }
       return { chapter: ch, rows: rows, stages: byLesson ? ch.ids.map(function (id) { return stages[id]; }) : skillStages };
     }).filter(function (group) { return group.rows.length; });
+    // Skills can be registered before their lesson is added to the chapter manifest.
+    // Keep those skills visible exactly once in a final catch-all topic.
+    var unplaced = items.filter(function (item) { return !placed[item.skill.id]; });
+    if (unplaced.length) groups.push({ chapter: { title: { vi: 'Chủ đề khác', en: 'Other topics' }, ids: [] }, rows: unplaced, stages: skillStages });
     var active = groups.find(function (group) { return group.chapter.ids.indexOf(focus) >= 0; }) || groups[0];
     return h('section.card.practice-topics', { 'data-role': T.isScience(course.id) ? 'science-skills' : 'math-skills' }, [
       h('div.practice-heading', null, [
         text('Con muốn luyện gì?', 'What would you like to practise?', 'h2'),
-        T.placementPlan(course.id).length ? h('a', { href: T.pathHref('where', course.id) },
+        tip.kind !== 'where' && T.placementPlan(course.id).length ? h('a', { href: T.pathHref('where', course.id) },
           text('Con đang ở đâu?', 'Where am I now?', 'span')) : null
       ]),
       groups.map(function (group) { return skillChapter(group.chapter, group.rows, group === active, group.stages); })
