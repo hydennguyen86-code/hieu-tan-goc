@@ -217,6 +217,7 @@
           h('section.keypoints', null, [bi(t('keyPoints'), 'h3'), cards
             ? h('ul.kp-cards', null, sm.keyPoints.map(function (k) { return h('li.kp-card', null, [picBody(k), early ? ui.speakBtn(k.text) : null]); }))
             : h('ul', null, sm.keyPoints.map(function (k) { return bi(k.text || k, 'li'); }))]),
+          KL.synthesisInLesson ? KL.synthesisInLesson(id) : null,
           h('section.links', null, [bi(t('links'), 'h3'), h('div.link-row', null, [
             linkCol('linkBefore', node.prerequisites, 'link-before'),
             h('div.link-col.link-this', null, [bi(t('thisLesson'), 'div', 'link-col-title'), h('div.link-node.link-node-this', null, bi(node.title, 'span', 'link-node-title'))]),

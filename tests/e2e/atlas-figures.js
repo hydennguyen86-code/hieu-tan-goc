@@ -64,7 +64,7 @@ const assert = require('node:assert/strict');
       total+=result;
       await L.assertNoHScroll(page,route.hash);
     }
-    assert.ok(total>=18);
+    assert.ok(total>=30);
     assert.deepEqual(errors,[]);
     console.log(routes.length,'maps and',total,'interactive models OK');
   } finally {await browser.close();}

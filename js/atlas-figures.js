@@ -231,6 +231,358 @@
         'Keep mass at 2 kg. Each orange square represents 1 J. In these units, kinetic energy equals speed squared. Speed is the nonnegative square root of '+n*n+', or '+n+' m/s.');
     });
 
+  // Lô 01 · Toán 3 (cùng môn): Tiền Việt Nam + Phép nhân, phép chia; Xem đồng hồ + Chữ số La Mã
+  register('m3-money','m3-mul-div',B('20 000 đồng mua được tối đa mấy quyển vở?','How many notebooks can 20,000 đồng buy?'),
+    B('Giá mỗi quyển (nghìn đồng)','Price per notebook (thousand đồng)'),[3,9,1,6],function(n) {
+      var q=Math.floor(20/n), r=20%n, w=n*16, remW=r*16;
+      var chunks=repeat(q,function(i) {
+        var x=20+i*w;
+        return box(x+2,68,w-4,46,i%2?'#7dcfc1':'#8ec6fa',6)+
+          line(x+8,75,x+8,107,i%2?teal:blue,2)+text(x+w/2+2,98,n,ink);
+      });
+      var remBox=r?('<rect x="'+(20+q*w+2)+'" y="68" width="'+(remW-4)+'" height="46" rx="6" fill="#ffe1bd" stroke="'+amber+'" stroke-width="2" stroke-dasharray="5 3"/>'+
+        text(Math.min(334,20+q*w+remW/2),98,r,amber)):'';
+      var ticks=repeat(5,function(i){var x=20+i*80;return line(x,30,x,50,ink,1.5);});
+      var cmp=r?text(180,152,r+' < '+n,amber):text(180,152,'0 < '+n,teal);
+      var vi=r
+        ?'Có cố định 20 000 đồng, mỗi quyển giá '+n+' 000 đồng. Chia 20 cho '+n+' được tối đa '+q+' quyển, hết '+(q*n)+' 000 đồng và còn dư '+r+' 000 đồng. Vì '+r+' < '+n+' nên tiền thừa không đủ mua thêm một quyển.'
+        :'Có cố định 20 000 đồng, mỗi quyển giá '+n+' 000 đồng. Chia hết 20 cho '+n+' được đúng '+q+' quyển, hết '+(q*n)+' 000 đồng và không còn tiền thừa (dư 0 đồng).';
+      var en=r
+        ?'With a fixed 20,000 đồng and '+n+',000 đồng per notebook, you can buy at most '+q+' notebooks for '+(q*n)+',000 đồng with '+r+',000 đồng left. Since '+r+' < '+n+', the remainder cannot buy another notebook.'
+        :'With a fixed 20,000 đồng and '+n+',000 đồng per notebook, 20 divides evenly by '+n+' into '+q+' notebooks for '+(q*n)+',000 đồng with 0 đồng left.';
+      return pair(text(180,22,'20 000 đ',ink)+box(20,30,320,20,'#dce9f7',5)+ticks+
+        chunks+remBox+cmp+text(180,198,q+' × '+n+' + '+r+' = 20',ink),vi,en);
+    });
+
+  register('m3-clock','m3-roman',B('Kim giờ chỉ số La Mã nào vào giờ đúng?','Which Roman numeral shows each exact hour?'),
+    B('Giờ đúng','Exact hour'),[1,12,1,4],function(n) {
+      var romans=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+      var rom=romans[n-1], cx=112, cy=112, a=(n%12)*Math.PI/6-Math.PI/2;
+      var hx=Math.round((cx+44*Math.cos(a))*10)/10, hy=Math.round((cy+44*Math.sin(a))*10)/10;
+      var rx=Math.round((cx+84*Math.cos(a))*10)/10, ry=Math.round((cy+84*Math.sin(a))*10)/10;
+      var ticks=repeat(12,function(i) {
+        var ang=i*Math.PI/6-Math.PI/2, r1=i%3?82:78;
+        return line(Math.round((cx+r1*Math.cos(ang))*10)/10,Math.round((cy+r1*Math.sin(ang))*10)/10,
+          Math.round((cx+90*Math.cos(ang))*10)/10,Math.round((cy+90*Math.sin(ang))*10)/10,ink,i%3?2:3);
+      });
+      var cardinals=text(112,51,'XII',ink)+text(180,119,'III',ink)+text(112,187,'VI',ink)+text(44,119,'IX',ink);
+      var otherHours=repeat(12,function(i){
+        if(i%3===0) return '';
+        var rad=i*Math.PI/6-Math.PI/2;
+        return '<text x="'+(112+68*Math.cos(rad))+'" y="'+(118+68*Math.sin(rad))+'" text-anchor="middle" font-size="19" font-weight="700" fill="'+ink+'">'+romans[i-1]+'</text>';
+      });
+      var minHand=line(cx,cy,112,61,teal,4)+'<path d="M107 64L112 55L117 64Z" fill="'+teal+'"/>';
+      var hrHand=line(cx,cy,hx,hy,amber,7);
+      var noteVi=n===4?' Lưu ý IV = 5 − 1 = 4 (một số đồng hồ ngoài đời in IIII, ở đây dùng chuẩn IV).':
+        n===9?' Lưu ý IX = 10 − 1 = 9 (đặt I bên trái X để bớt 1).':
+        n===12?' Lúc 12 giờ, kim ngắn (cam) chồng lên kim dài (xanh) cùng chỉ XII.':'';
+      var noteEn=n===4?' Note IV = 5 − 1 = 4 (some real clocks print IIII; here we use standard IV).':
+        n===9?' Note IX = 10 − 1 = 9 (I before X subtracts 1).':
+        n===12?' At 12:00, the shorter orange hour hand overlaps the longer teal minute hand at XII.':'';
+      return pair('<circle cx="'+cx+'" cy="'+cy+'" r="94" fill="#ffffff" stroke="#8aa8d1" stroke-width="4"/>'+
+        ticks+cardinals+otherHours+dot(rx,ry,4,amber)+minHand+hrHand+dot(cx,cy,6,ink)+
+        '<rect x="228" y="34" width="118" height="156" rx="14" fill="#eef5ff" stroke="#b6cde9" stroke-width="2"/>'+
+        '<text x="287" y="102" text-anchor="middle" font-size="38" font-weight="800" fill="'+amber+'">'+rom+'</text>'+
+        line(248,122,326,122,'#bdd2ee',2)+text(287,162,n+':00',blue),
+        'Kim phút cố định ở XII để chỉ giờ đúng. Kim giờ chỉ vào '+rom+', ứng với '+n+' giờ đúng.'+noteVi,
+        'The minute hand stays fixed at XII for an exact hour. The hour hand points to '+rom+', showing '+n+':00.'+noteEn);
+    });
+
+  // Lô 02 · Liên môn Lớp 3: Cây đậu + Bảng số liệu; Ngày đêm + Đồng hồ 24 giờ
+  register('s3-plant-parts','m3-data-tables',B('Đếm lá cây đậu rồi ghi vào bảng như thế nào?','How do we record a bean plant’s leaves in a table?'),
+    B('Ngày quan sát','Observation day'),[2,8,2,4],function(n) {
+      var days=[2,4,6,8], counts=[0,2,4,6], idx=days.indexOf(n), c=counts[idx];
+      var stemTop=150-(28+idx*24);
+      var roots=line(86,154,86,184,'#7c4d25',3)+line(86,164,62,188,'#7c4d25',2.5)+
+        line(86,164,110,188,'#7c4d25',2.5)+line(86,174,72,196,'#7c4d25',2)+line(86,174,100,196,'#7c4d25',2);
+      var leavesSvg=repeat(c/2,function(i) {
+        var ly=126-i*26;
+        return '<path d="M86 '+ly+'Q54 '+(ly-14)+' 46 '+(ly-2)+'Q58 '+(ly+10)+' 86 '+ly+'Z" fill="#44b984" stroke="'+teal+'" stroke-width="1.5"/>'+
+          '<path d="M86 '+ly+'Q118 '+(ly-14)+' 126 '+(ly-2)+'Q114 '+(ly+10)+' 86 '+ly+'Z" fill="#44b984" stroke="'+teal+'" stroke-width="1.5"/>'+
+          line(86,ly,54,ly-2,teal,1.5)+line(86,ly,118,ly-2,teal,1.5);
+      });
+      var shoot=c===0?dot(86,stemTop,5,'#8ad49c'):'';
+      var header='<rect x="184" y="20" width="158" height="32" rx="8" fill="#dce9f7"/>'+
+        dot(224,36,8,'#f0aa13')+line(224,24,224,21,'#f0aa13',2)+line(224,48,224,51,'#f0aa13',2)+
+        '<path d="M294 42Q304 24 316 32Q308 46 294 42Z" fill="#44b984" stroke="'+teal+'" stroke-width="1.5"/>'+
+        line(264,20,264,196,'#b6cde9',1.5);
+      var rows=repeat(4,function(i) {
+        var y=58+i*34, active=i===idx;
+        return '<rect x="184" y="'+y+'" width="158" height="30" rx="6" fill="'+(active?'#ffe5c2':'#f7faff')+
+          '" stroke="'+(active?amber:'#c8daef')+'" stroke-width="'+(active?2.2:1.2)+'"/>'+
+          (active?'<path d="M170 '+(y+9)+'L180 '+(y+15)+'L170 '+(y+21)+'Z" fill="'+amber+'"/>':'')+
+          text(224,y+22,days[i],active?amber:ink)+text(304,y+22,counts[i],active?amber:teal);
+      });
+      return pair(box(20,154,132,52,'#dfc09a',8)+line(20,154,152,154,'#8f6234',2.5)+
+        roots+line(86,154,86,stemTop,teal,5)+leavesSvg+shoot+header+rows,
+        'Số liệu mẫu giả định của một cây đậu: rễ ở dưới đất, thân ở giữa, lá xanh có gân. Ở ngày '+n+', hàng ngày '+n+' và cột số lá cắt nhau ở '+c+' lá thật. Không phải mọi loài cây đều mọc lá đúng theo lịch này.',
+        'Assumed sample data for one bean plant: roots stay in soil, stem stands upright, and green veined leaves grow above. On day '+n+', row '+n+' meets the leaf column at '+c+' true leaves. Not all plants follow this exact schedule.');
+    });
+
+  register('s3-day-night','m3-clock',B('Trái Đất quay thì giờ và ngày đêm đổi ra sao?','How does Earth’s spin link day, night, and clock time?'),
+    B('Giờ Mặt Trời (24 giờ)','Solar hour (24-hour)'),[0,20,4,12],function(n) {
+      var cx=146, cy=112, r=66;
+      var rad=Math.PI-(n-12)*Math.PI/12;
+      var mx=Math.round((cx+r*Math.cos(rad))*10)/10, my=Math.round((cy+r*Math.sin(rad))*10)/10;
+      var isDay=(n===8||n===12||n===16);
+      var sunRays=repeat(5,function(i){var y=44+i*34;return line(16,y,54,y,'#f0aa13',3.5)+'<path d="M50 '+(y-6)+'L62 '+y+'L50 '+(y+6)+'Z" fill="#f0aa13"/>';});
+      var earth='<path d="M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 0 '+cx+' '+(cy+r)+'Z" fill="#bce4ff"/>'+
+        '<path d="M'+cx+' '+(cy-r)+'A'+r+' '+r+' 0 0 1 '+cx+' '+(cy+r)+'Z" fill="#1e335c"/>'+
+        '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+ink+'" stroke-width="2.5"/>'+
+        '<line x1="'+cx+'" y1="'+(cy-r)+'" x2="'+cx+'" y2="'+(cy+r)+'" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>'+
+        dot(176,84,2.5,'#ffffff')+dot(192,126,2,'#ffffff')+dot(172,148,2.5,'#ffffff')+
+        '<path d="M132 104A16 16 0 1 0 158 100" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
+        '<path d="M153 96L161 101L152 106Z" fill="'+ink+'"/>'+dot(cx,cy,3.5,ink);
+      var marker=dot(mx,my,10,'#d93829')+dot(mx,my,4,'#ffffff');
+      var hAng=(n%12)*Math.PI/6-Math.PI/2;
+      var chx=Math.round((294+22*Math.cos(hAng))*10)/10, chy=Math.round((96+22*Math.sin(hAng))*10)/10;
+      var hh=(n<10?'0':'')+n+':00';
+      var badge=isDay?dot(294,42,10,'#f0aa13'):'<path d="M298 33A10 10 0 1 0 298 51A7.5 7.5 0 1 1 298 33Z" fill="#2c4a82"/>';
+      var clockCard='<rect x="240" y="22" width="108" height="178" rx="14" fill="'+(isDay?'#eef7ff':'#e6ecf7')+'" stroke="#b6cde9" stroke-width="2"/>'+
+        badge+'<circle cx="294" cy="96" r="34" fill="#ffffff" stroke="#8aa8d1" stroke-width="3"/>'+
+        line(294,96,294,70,teal,3)+line(294,96,chx,chy,amber,5)+dot(294,96,4,ink)+
+        text(294,168,hh,isDay?amber:ink);
+      var phaseVi=n===12?'chính trưa (nửa sáng, đối diện Mặt Trời)':n===0?'nửa đêm (nửa tối, khuất hẳn nắng)':isDay?'ban ngày (trong nửa sáng)':'ban đêm (trong nửa tối)';
+      var phaseEn=n===12?'solar noon (lit half, facing the Sun)':n===0?'midnight (dark half, facing away)':isDay?'daytime (inside the lit half)':'nighttime (inside the dark half)';
+      return pair(sunRays+earth+marker+clockCard,
+        'Nhìn từ trên cực Bắc, nắng cố định từ bên trái còn Trái Đất tự quay ngược chiều kim đồng hồ. Lúc '+hh+', điểm đỏ ở '+phaseVi+'. Mô hình dùng quy ước đơn giản 12:00 trưa, 00:00 nửa đêm ở xích đạo; không phải mọi nơi đều mọc lúc 6:00.',
+        'Viewed from above the North Pole, sunlight comes from the left while Earth spins counter-clockwise. At '+hh+', the red marker is in '+phaseEn+'. This simplified equatorial solar-time model uses 12:00 noon and 00:00 midnight; sunrise is not 6:00 everywhere.');
+    });
+
+  // Lô 03 · Toán 7 (cùng môn): Bất đẳng thức tam giác + Tam giác cân; Đa thức + Biểu thức đại số
+  register('m7-triangle-sides','m7-isosceles',B('Hai cạnh bên 5 cm, cạnh đáy nào ghép thành tam giác cân?','With two 5 cm sides, which bases form an isosceles triangle?'),
+    B('Độ dài cạnh đáy (cm)','Base length (cm)'),[2,12,1,6],function(n) {
+      var u=24, cx=180, by=158, xL=Math.round((cx-n*u/2)*10)/10, xR=Math.round((cx+n*u/2)*10)/10;
+      var svg='', vi='', en='';
+      if (n<10) {
+        var h=Math.sqrt(25-n*n/4)*u, ay=Math.round((by-h)*10)/10;
+        var mLx=Math.round(((xL+cx)/2-18)*10)/10, mRx=Math.round(((xR+cx)/2+18)*10)/10, mY=Math.round(((by+ay)/2-4)*10)/10;
+        svg='<polygon points="'+xL+','+by+' '+xR+','+by+' '+cx+','+ay+'" fill="'+(n===5?'#d8f5ea':'#dcebff')+'"/>'+
+          line(xL,by,cx,ay,blue,4)+line(xR,by,cx,ay,blue,4)+line(xL,by,xR,by,n===5?blue:amber,4)+
+          dot(xL,by,4,ink)+dot(xR,by,4,ink)+dot(cx,ay,4,ink)+
+          text(mLx,mY,'5',blue)+text(mRx,mY,'5',blue)+text(cx,182,n+' cm',n===5?blue:amber)+
+          text(cx,212,n===5?'5 = 5 = 5 (5 + 5 > 5)':'5 + 5 > '+n,teal);
+        vi=n===5
+          ?'Hai cạnh bên cố định đều 5 cm. Khi đáy cũng bằng 5 cm, bất đẳng thức 5 + 5 > 5 đúng và cả ba cạnh bằng nhau, tạo thành tam giác đều (trường hợp đặc biệt của tam giác cân).'
+          :'Hai cạnh bên cố định đều 5 cm. Vì tổng hai cạnh bên 5 + 5 = 10 cm lớn hơn đáy '+n+' cm nên hai đầu que khép kín thành một tam giác cân có đáy '+n+' cm.';
+        en=n===5
+          ?'Both fixed legs are 5 cm. With a 5 cm base, 5 + 5 > 5 holds and all three sides are equal, forming an equilateral triangle (a special isosceles triangle).'
+          :'Both fixed legs are 5 cm. Since 5 + 5 = 10 cm is greater than the '+n+' cm base, the two legs meet above the base to form an isosceles triangle.';
+      } else if (n===10) {
+        svg=line(xL,by,xR,by,amber,4)+line(xL,142,cx-2,142,blue,4)+line(cx+2,142,xR,142,blue,4)+
+          dot(xL,by,4,ink)+dot(xR,by,4,ink)+'<circle cx="'+cx+'" cy="142" r="5" fill="#fff" stroke="'+amber+'" stroke-width="2.5"/>'+
+          text(cx-60,128,'5',blue)+text(cx+60,128,'5',blue)+text(cx,182,'10 cm',amber)+
+          text(cx,212,'5 + 5 = 10 (×)',amber);
+        vi='Khi đáy bằng 10 cm, tổng hai cạnh bên 5 + 5 = 10 cm chỉ vừa đủ nằm bẹt thành đoạn thẳng trên đáy, chiều cao bằng 0 nên không tạo thành tam giác.';
+        en='At a 10 cm base, 5 + 5 = 10 cm so the two legs lie flat along the base with zero height; no triangle can form.';
+      } else {
+        var eLx=Math.round((xL+118)*10)/10, eRx=Math.round((xR-118)*10)/10;
+        svg=line(xL,by,xR,by,amber,4)+line(xL,by,eLx,136,blue,4)+line(xR,by,eRx,136,blue,4)+
+          '<line x1="'+eLx+'" y1="136" x2="'+eRx+'" y2="136" stroke="#d93829" stroke-width="2.5" stroke-dasharray="4 3"/>'+
+          dot(xL,by,4,ink)+dot(xR,by,4,ink)+dot(eLx,136,4,'#d93829')+dot(eRx,136,4,'#d93829')+
+          text(Math.round((xL+eLx)/2),126,'5',blue)+text(Math.round((xR+eRx)/2),126,'5',blue)+
+          text(cx,182,n+' cm',amber)+text(cx,212,'5 + 5 < '+n+' (×)',amber);
+        vi='Khi đáy bằng '+n+' cm, tổng hai cạnh bên 5 + 5 = 10 cm nhỏ hơn '+n+' cm nên còn hở '+(n-10)+' cm, hai cạnh bên không chạm nhau và không tạo thành tam giác.';
+        en='At a '+n+' cm base, 5 + 5 = 10 cm is shorter than '+n+' cm, leaving a '+(n-10)+' cm gap; the legs cannot meet and no triangle forms.';
+      }
+      return pair(svg,vi,en);
+    });
+
+  register('m7-polynomial','m7-algebraic-expressions',B('Ghép n hình vuông liền nhau cần bao nhiêu que?','How many sticks build a row of n touching squares?'),
+    B('Số hình vuông (n)','Number of squares (n)'),[1,6,1,4],function(n) {
+      var s=46, x0=Math.round(180-n*s/2), y0=38, y1=84, total=3*n+1;
+      var first=line(x0,y0,x0,y1,blue,5)+line(x0,y0,x0+s,y0,blue,5)+line(x0,y1,x0+s,y1,blue,5)+line(x0+s,y0,x0+s,y1,blue,5);
+      var rest=repeat(n-1,function(k) {
+        var i=k+1, xL=x0+i*s, xR=xL+s;
+        return line(xL,y0,xR,y0,teal,5)+line(xL,y1,xR,y1,teal,5)+line(xR,y0,xR,y1,teal,5);
+      });
+      var joints=repeat(n+1,function(i){var x=x0+i*s;return dot(x,y0,3.5,ink)+dot(x,y1,3.5,ink);});
+      var nums=repeat(n,function(i){return text(x0+i*s+s/2,68,i+1,ink);});
+      var shared=n-1;
+      return pair(first+rest+joints+nums+
+        text(180,138,'4 + 3 × '+shared+' = '+total,teal)+
+        text(180,184,'3n + 1 = '+total,blue),
+        'Hình vuông đầu cần 4 que (xanh lam). Mỗi trong '+shared+' hình vuông nối tiếp dùng chung một cạnh đứng nên chỉ thêm 3 que (xanh ngọc). Tổng số que là 4 + 3(n − 1) = 3n + 1 = '+total+' que (không phải 4n = '+(4*n)+' vì tránh đếm trùng '+shared+' cạnh chung).',
+        'The first square uses 4 sticks (blue). Each of the '+shared+' added squares shares one vertical edge, adding only 3 sticks (teal). The total is 4 + 3(n − 1) = 3n + 1 = '+total+' sticks (not 4n = '+(4*n)+', which double-counts '+shared+' shared edges).');
+    });
+
+  // Lô 04 · Lý 7 & Liên môn Lớp 7: Sóng âm + Phản xạ âm; Phương pháp KHTN + Biểu đồ dữ liệu
+  register('p7-sound','p7-sound-reflection',B('Vì sao đứng gần tường không nghe thấy tiếng vang?','Why don’t you hear an echo close to a wall?'),
+    B('Khoảng cách tới tường (m)','Distance to wall (m)'),[5,35,5,15],function(n) {
+      var wx=40+n*8, t=(2*n)/340, tStr=t.toFixed(3), isEcho=t>=1/15;
+      var tx=Math.round((34+t*1200)*10)/10, threshX=114;
+      var wall=box(wx,24,14,82,'#8ea7c7',3)+repeat(4,function(i){return line(wx+3,34+i*18,wx+11,28+i*18,ink,1.5);});
+      var outRay=line(50,48,wx-6,48,blue,3.5)+'<path d="M'+(wx-12)+' 42L'+(wx-2)+' 48L'+(wx-12)+' 54Z" fill="'+blue+'"/>';
+      var retRay='<path d="M'+(wx-6)+' 82L50 82" stroke="'+teal+'" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>'+
+        '<path d="M56 76L46 82L56 88Z" fill="'+teal+'"/>';
+      var timeline=box(34,158,292,16,'#eaf2fb',6)+box(34,158,threshX-34,16,'#ffd9b8',6)+
+        '<line x1="'+threshX+'" y1="146" x2="'+threshX+'" y2="184" stroke="'+amber+'" stroke-width="2" stroke-dasharray="4 3"/>'+
+        dot(tx,166,7,isEcho?teal:amber);
+      return pair(dot(34,65,12,blue)+'<path d="M48 56Q54 65 48 74" fill="none" stroke="'+blue+'" stroke-width="2.5"/>'+
+        wall+outRay+retRay+text(180,130,'d = '+n+' m  →  2d = '+(2*n)+' m',ink)+timeline+
+        text(180,210,'t = '+tStr+' s '+(isEcho?'≥ 1/15 s':'< 1/15 s'),isEcho?teal:amber),
+        'Giả định tốc độ âm trong không khí là 340 m/s và tường cứng phẳng. Âm đi tới tường rồi dội về hết 2d = '+(2*n)+' m trong t = '+tStr+' s. '+(isEcho?'Vì t ≥ 1/15 s (≈ 0,067 s) nên tai tách được tiếng vang riêng biệt.':'Vì t < 1/15 s (≈ 0,067 s) nên âm phản xạ hòa vào âm trực tiếp, chưa thành tiếng vang.'),
+        'Assuming sound travels at 340 m/s in air off a hard wall, the round trip is 2d = '+(2*n)+' m in t = '+tStr+' s. '+(isEcho?'Since t ≥ 1/15 s (≈ 0.067 s), you hear a distinct echo.':'Since t < 1/15 s (≈ 0.067 s), the reflected sound blends with the original sound instead of forming an echo.'));
+    });
+
+  register('p7-methods','m7-data',B('Khi đo lặp lại 5 lần, điểm lệch hẳn nói lên điều gì?','In 5 repeated measurements, what does a far-off reading tell you?'),
+    B('Lần đo đang xem','Selected trial'),[1,5,1,4],function(n) {
+      var vals=[2.4,2.5,2.4,3.6,2.5], idx=n-1, v=vals[idx], diff=Math.abs(v-2.5).toFixed(1);
+      var hdr=box(14,14,132,26,'#dce9f7',6)+text(46,34,'#',ink)+text(106,34,'s',ink);
+      var rows=repeat(5,function(i) {
+        var y=44+i*33, active=i===idx, isOut=i===3;
+        return '<rect x="14" y="'+y+'" width="132" height="29" rx="6" fill="'+(active?'#ffe5c2':'#f7faff')+
+          '" stroke="'+(active?amber:isOut?'#d93829':'#c8daef')+'" stroke-width="'+(active?2.2:1.4)+'"'+(isOut&&!active?' stroke-dasharray="4 2"':'')+'/>'+
+          text(46,y+21,i+1,active?amber:ink)+text(106,y+21,vals[i].toFixed(1),active?amber:isOut?'#d93829':teal);
+      });
+      function py(val){return Math.round((174-(val-2.0)*62)*10)/10;}
+      var grid=line(188,44,188,178,ink,2)+line(188,178,346,178,ink,2)+
+        repeat(3,function(k){var val=2+k, y=py(val);return line(188,y,342,y,'#dce6f2',1.2)+text(172,y+6,val,ink);});
+      var pts=vals.map(function(val,i){return (206+i*32)+','+py(val);}).join(' ');
+      var marks=repeat(5,function(i) {
+        var x=206+i*32, y=py(vals[i]), active=i===idx, isOut=i===3;
+        var shape=isOut
+          ?'<path d="M'+x+' '+(y-8)+'L'+(x+8)+' '+y+'L'+x+' '+(y+8)+'L'+(x-8)+' '+y+'Z" fill="'+(active?amber:'#d93829')+'"/>'
+          :dot(x,y,active?7:5.5,active?amber:blue);
+        return (active?'<line x1="'+x+'" y1="44" x2="'+x+'" y2="178" stroke="'+amber+'" stroke-width="1.8" stroke-dasharray="4 3"/>':'')+
+          shape+text(x,204,i+1,active?amber:ink);
+      });
+      var noteVi=idx===3
+        ?'Số liệu giả định của 5 lần bấm giờ xe lăn (đơn vị s). Lần 4 đo được 3,6 s, lệch 1,1 s so với mốc 2,5 s của nhóm còn lại (2,4–2,5 s). Không tự ý xóa bỏ hay kết luận hỏng đồng hồ khi chưa có bằng chứng; cần kiểm tra thao tác và đo lại.'
+        :'Số liệu giả định của 5 lần bấm giờ xe lăn (đơn vị s). Lần '+n+' cho '+v.toFixed(1)+' s, chênh '+diff+' s so với mốc 2,5 s và nằm sát nhóm các lần đo ổn định. So sánh cùng lần 4 (3,6 s) để thấy vai trò của đo lặp lại.';
+      var noteEn=idx===3
+        ?'Assumed data for 5 repeated cart-timing trials (in seconds). Trial 4 reads 3.6 s, differing by 1.1 s from 2.5 s while the other four cluster at 2.4–2.5 s. Do not discard it or blame a broken timer without proof; check the procedure and re-measure.'
+        :'Assumed data for 5 repeated cart-timing trials (in seconds). Trial '+n+' reads '+v.toFixed(1)+' s, differing by '+diff+' s from 2.5 s and staying close to the main cluster. Compare with trial 4 (3.6 s) to see why repeated trials matter.';
+      return pair(hdr+rows+grid+'<polyline points="'+pts+'" fill="none" stroke="#7ca3d6" stroke-width="2.5"/>'+
+        marks+text(274,30,v.toFixed(1)+' s',amber),noteVi,noteEn);
+    });
+
+  // Lô 05 · Hóa 7 & Liên môn Lớp 7: Phân tử + Liên kết; Lập công thức theo hoá trị + Tỉ lệ thức
+  register('c7-molecules','c7-bonds',B('Chỉ số trong công thức có phải là số liên kết không?','Is a formula subscript the same as the number of bonds?'),
+    B('Phân tử (1: H₂, 2: O₂, 3: H₂O)','Molecule (1: H₂, 2: O₂, 3: H₂O)'),[1,3,1,2],function(n) {
+      function cross(x,y){return '<path d="M'+(x-4)+' '+(y-4)+'L'+(x+4)+' '+(y+4)+'M'+(x+4)+' '+(y-4)+'L'+(x-4)+' '+(y+4)+'" stroke="'+amber+'" stroke-width="2.5" stroke-linecap="round"/>';}
+      function sharedPair(x,y){return '<rect x="'+(x-14)+'" y="'+(y-11)+'" width="28" height="22" rx="11" fill="#e6f8f1" stroke="'+teal+'" stroke-width="1.8" stroke-dasharray="4 2"/>'+dot(x-5,y,4.5,blue)+cross(x+6,y);}
+      var svg='', vi='', en='';
+      if (n===1) {
+        svg='<circle cx="136" cy="92" r="52" fill="none" stroke="#8aa8d1" stroke-width="2.5"/>'+
+          '<circle cx="224" cy="92" r="52" fill="none" stroke="#d89b6a" stroke-width="2.5"/>'+
+          dot(114,92,19,'#dcebff')+text(114,99,'H',blue)+dot(246,92,19,'#ffe5c9')+text(246,99,'H',amber)+
+          sharedPair(180,92)+text(180,178,'H₂   (H — H)',blue)+text(180,210,'2 × H',ink);
+        vi='Phân tử H₂ gồm 2 nguyên tử H (chỉ số 2) góp chung 1 cặp electron tạo 1 liên kết đơn để mỗi H có 2 electron lớp ngoài. Chỉ số 2 cho biết số nguyên tử, không phải số liên kết. Đây là sơ đồ phẳng, không thể hiện hình dạng không gian thật.';
+        en='H₂ has 2 H atoms (subscript 2) sharing 1 electron pair (a single bond) so each H reaches 2 outer electrons. The subscript 2 counts atoms, not bonds. This flat diagram is a simplified model, not a true 3D shape.';
+      } else if (n===2) {
+        svg='<circle cx="132" cy="92" r="56" fill="none" stroke="#8aa8d1" stroke-width="2.5"/>'+
+          '<circle cx="228" cy="92" r="56" fill="none" stroke="#d89b6a" stroke-width="2.5"/>'+
+          dot(110,92,20,'#dcebff')+text(110,99,'O',blue)+dot(250,92,20,'#ffe5c9')+text(250,99,'O',amber)+
+          sharedPair(180,74)+sharedPair(180,110)+
+          dot(86,58,4,blue)+dot(96,52,4,blue)+dot(86,126,4,blue)+dot(96,132,4,blue)+
+          cross(274,58)+cross(264,52)+cross(274,126)+cross(264,132)+
+          text(180,178,'O₂   (O = O)',blue)+text(180,210,'2 × O',ink);
+        vi='Phân tử O₂ gồm 2 nguyên tử O (chỉ số 2) dùng chung 2 cặp electron (liên kết đôi) để mỗi O đủ 8 electron lớp ngoài. Chỉ số 2 chỉ số nguyên tử O; số cặp electron chung quyết định liên kết đôi. Sơ đồ phẳng không biểu diễn kích thước thật.';
+        en='O₂ has 2 O atoms (subscript 2) sharing 2 electron pairs (a double bond) so each O reaches 8 outer electrons. The subscript 2 counts O atoms, while the 2 shared pairs form a double bond. This flat model omits true 3D size.';
+      } else {
+        svg='<circle cx="90" cy="92" r="42" fill="none" stroke="#8aa8d1" stroke-width="2.5"/>'+
+          '<circle cx="180" cy="92" r="52" fill="none" stroke="#d89b6a" stroke-width="2.5"/>'+
+          '<circle cx="270" cy="92" r="42" fill="none" stroke="#8aa8d1" stroke-width="2.5"/>'+
+          dot(74,92,18,'#dcebff')+text(74,99,'H',blue)+dot(180,92,20,'#ffe5c9')+text(180,99,'O',amber)+
+          dot(286,92,18,'#dcebff')+text(286,99,'H',blue)+
+          sharedPair(130,92)+sharedPair(230,92)+
+          cross(172,50)+cross(188,50)+cross(172,134)+cross(188,134)+
+          text(180,178,'H₂O   (H — O — H)',blue)+text(180,210,'2 × H + 1 × O',ink);
+        vi='Phân tử H₂O gồm 2 nguyên tử H và 1 nguyên tử O. Nguyên tử O góp chung 1 cặp electron với mỗi H (tổng 2 cặp dùng chung) để O đạt 8 và mỗi H đạt 2 electron lớp ngoài. Sơ đồ phẳng chỉ minh hoạ sự dùng chung electron, không thể hiện góc liên kết thật.';
+        en='H₂O has 2 H atoms and 1 O atom. Oxygen shares 1 electron pair with each H (2 shared pairs total) so O reaches 8 and each H reaches 2 outer electrons. This flat diagram illustrates sharing only, not the real bent bond angle.';
+      }
+      return pair(svg,vi,en);
+    });
+
+  register('c7-formula-write','m7-proportion',B('Vì sao tỉ số nguyên tử ngược với tỉ số hoá trị?','Why is the atom ratio the inverse of the valence ratio?'),
+    B('Hợp chất (1: MgO, 2: Al₂O₃, 3: CO₂)','Compound (1: MgO, 2: Al₂O₃, 3: CO₂)'),[1,3,1,2],function(n) {
+      var list=[
+        {f:'MgO',aSym:'Mg',bSym:'O',a:2,b:2,x:1,y:1,romA:'II',romB:'II'},
+        {f:'Al₂O₃',aSym:'Al',bSym:'O',a:3,b:2,x:2,y:3,romA:'III',romB:'II'},
+        {f:'CO₂',aSym:'C',bSym:'O',a:4,b:2,x:1,y:2,romA:'IV',romB:'II'}
+      ];
+      var d=list[n-1], T=d.x*d.a, W=288, sw=W/T;
+      var topBar=repeat(d.x,function(i) {
+        var bx=36+i*d.a*sw, bw=d.a*sw;
+        var ticks=repeat(d.a-1,function(k){var tx=bx+(k+1)*sw;return '<line x1="'+tx+'" y1="42" x2="'+tx+'" y2="82" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 3"/>';});
+        return box(bx+2,42,bw-4,40,'#8ec6fa',7)+ticks+text(bx+bw/2,69,d.aSym+' ('+d.romA+')',ink);
+      });
+      var botBar=repeat(d.y,function(i) {
+        var bx=36+i*d.b*sw, bw=d.b*sw;
+        var ticks=repeat(d.b-1,function(k){var tx=bx+(k+1)*sw;return '<line x1="'+tx+'" y1="94" x2="'+tx+'" y2="134" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 3"/>';});
+        return box(bx+2,94,bw-4,40,'#7dcfc1',7)+ticks+text(bx+bw/2,121,d.bSym+' ('+d.romB+')',ink);
+      });
+      var guides='<line x1="36" y1="34" x2="36" y2="142" stroke="'+amber+'" stroke-width="2" stroke-dasharray="4 3"/>'+
+        '<line x1="324" y1="34" x2="324" y2="142" stroke="'+amber+'" stroke-width="2" stroke-dasharray="4 3"/>';
+      return pair(text(180,26,d.f,amber)+guides+topBar+botBar+
+        text(180,170,d.x+' × '+d.a+' = '+d.y+' × '+d.b+' = '+T,ink)+
+        text(180,204,d.x+'/'+d.y+' = '+d.b+'/'+d.a,blue),
+        'Sơ đồ đếm suất hoá trị cho '+d.f+': '+d.aSym+' hoá trị '+d.romA+', '+d.bSym+' hoá trị '+d.romB+'. Để hai tổng bằng nhau ('+d.x+' × '+d.a+' = '+d.y+' × '+d.b+' = '+T+'), tỉ số nguyên tử '+d.x+'/'+d.y+' bằng nghịch đảo tỉ số hoá trị '+d.b+'/'+d.a+'. Đây là sơ đồ đếm suất cho hợp chất hai nguyên tố thông thường (không tự ý rút gọn mọi công thức phân tử và khác cấu tạo liên kết thật).',
+        'Valence-slot diagram for '+d.f+': '+d.aSym+' has valence '+d.romA+' and '+d.bSym+' has valence '+d.romB+'. Equal totals ('+d.x+' × '+d.a+' = '+d.y+' × '+d.b+' = '+T+') force the atom ratio '+d.x+'/'+d.y+' to equal the inverse valence ratio '+d.b+'/'+d.a+'. This counting diagram applies to standard binary compounds—it is not a bond-structure drawing, and not every molecular formula can be reduced.');
+    });
+
+  // Lô 06 · Sinh 7 & Liên môn Lớp 7: Vận chuyển ở thực vật + Quang hợp; Sinh trưởng + Bài toán dữ liệu
+  register('b7-plant-transport','b7-photosynthesis',B('Nước và chất hữu cơ đi theo hai con đường nào trong cây?','Which two pathways carry water and organic sugar in a plant?'),
+    B('Dòng vận chuyển (0: mạch gỗ, 1: mạch rây)','Pathway (0: xylem, 1: phloem)'),[0,1,1,0],function(n) {
+      var isPhloem=n===1;
+      var soil=box(36,164,168,46,'#dfc09a',8)+line(36,164,204,164,'#8f6234',2.5)+
+        line(118,164,118,196,'#7c4d25',3)+line(118,174,90,198,'#7c4d25',2.5)+line(118,174,146,198,'#7c4d25',2.5);
+      var stem='<rect x="102" y="42" width="34" height="124" rx="8" fill="#daf2e6" stroke="'+teal+'" stroke-width="2"/>';
+      var bud=dot(119,30,11,'#62c28e')+dot(132,36,6,'#f0aa13');
+      var leaf='<path d="M136 102Q178 66 208 94Q178 126 136 102Z" fill="#44b984" stroke="'+teal+'" stroke-width="1.8"/>'+
+        line(136,102,194,95,teal,1.5)+dot(186,44,12,'#f0aa13');
+      var xylColor=isPhloem?'#b5c7de':blue, xylW=isPhloem?2:4.5;
+      var phlColor=isPhloem?amber:'#dec3ae', phlW=isPhloem?4.5:2;
+      var xylem=line(112,162,112,50,xylColor,xylW)+line(112,102,148,100,xylColor,isPhloem?1.5:3.5)+
+        (isPhloem?'':'<path d="M106 144L112 132L118 144Z" fill="'+blue+'"/><path d="M106 106L112 94L118 106Z" fill="'+blue+'"/><path d="M106 68L112 56L118 68Z" fill="'+blue+'"/>');
+      var phloem='<path d="M126 48L126 162" stroke="'+phlColor+'" stroke-width="'+phlW+'" stroke-dasharray="6 3" stroke-linecap="round"/>'+
+        '<path d="M150 104L126 104" stroke="'+phlColor+'" stroke-width="'+(isPhloem?3.5:1.5)+'" stroke-dasharray="5 3"/>'+
+        (isPhloem?'<path d="M120 68L126 56L132 68Z" fill="'+amber+'"/><path d="M120 134L126 146L132 134Z" fill="'+amber+'"/>':'');
+      var card='<rect x="224" y="34" width="122" height="148" rx="14" fill="'+(isPhloem?'#fff4e6':'#eef5ff')+'" stroke="'+(isPhloem?amber:blue)+'" stroke-width="2"/>'+
+        '<text x="285" y="92" text-anchor="middle" font-size="'+(isPhloem?'22':'28')+'" font-weight="800" fill="'+(isPhloem?amber:blue)+'">'+(isPhloem?'C₆H₁₂O₆':'H₂O')+'</text>'+
+        '<text x="285" y="144" text-anchor="middle" font-size="28" font-weight="800" fill="'+(isPhloem?amber:blue)+'">'+(isPhloem?'↑  ↓':'↑')+'</text>';
+      return pair(soil+stem+bud+leaf+xylem+phloem+card,
+        isPhloem
+          ?'Mạch rây (nét đứt cam) vận chuyển chất hữu cơ tạo ra từ quang hợp ở lá đến nơi cần dùng hoặc dự trữ: vừa có thể đi lên ngọn, quả non vừa có thể đi xuống thân và rễ (không phải luôn chỉ đi xuống).'
+          :'Mạch gỗ (nét liền xanh lam) vận chuyển nước và muối khoáng từ đất qua rễ lên thân tới lá để cung cấp nước cho quang hợp. Rễ hút nước và muối khoáng, không hút đường từ đất.',
+        isPhloem
+          ?'Phloem (dashed orange) carries organic sugar made by photosynthesis in leaves from source to sinks—moving both upward to growing shoots/fruits and downward to stems and roots, not strictly downward.'
+          :'Xylem (solid blue) carries water and dissolved minerals upward from roots through the stem to leaves to supply photosynthesis. Roots absorb water and minerals, not sugar from soil.');
+    });
+
+  register('b7-growth','m7-data-problems',B('Tuần cây cao nhất có phải tuần cây lớn nhanh nhất không?','Is the tallest week the same as the fastest-growing week?'),
+    B('Mốc tuần đang xem','Selected week'),[1,4,1,2],function(n) {
+      var hs=[0,4,14,20,22], hNow=hs[n], dh=hs[n]-hs[n-1];
+      function py(cm){return Math.round((184-cm*6)*10)/10;}
+      var yNow=py(hNow);
+      var ruler=box(44,36,12,148,'#dce9f7',4)+line(56,184,122,184,'#8f6234',2.5)+
+        repeat(3,function(k){var cm=k*10, y=py(cm);return line(44,y,60,y,ink,1.8)+text(24,y+6,cm,ink);});
+      var plant=line(88,184,88,yNow,teal,5)+
+        '<path d="M88 '+yNow+'Q72 '+(yNow-10)+' 66 '+(yNow-2)+'Q74 '+(yNow+6)+' 88 '+yNow+'Z" fill="#44b984"/>'+
+        '<path d="M88 '+yNow+'Q104 '+(yNow-10)+' 110 '+(yNow-2)+'Q102 '+(yNow+6)+' 88 '+yNow+'Z" fill="#44b984"/>'+
+        '<line x1="56" y1="'+yNow+'" x2="'+(166+n*40)+'" y2="'+yNow+'" stroke="'+amber+'" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      var axes=line(166,36,166,184,ink,2)+line(166,184,342,184,ink,2)+
+        line(166,py(10),336,py(10),'#dce6f2',1.2)+line(166,py(20),336,py(20),'#dce6f2',1.2)+
+        text(166,24,'cm',ink);
+      var pts=hs.map(function(v,i){return (166+i*40)+','+py(v);}).join(' ');
+      var seg=line(166+(n-1)*40,py(hs[n-1]),166+n*40,yNow,amber,5);
+      var dots=repeat(5,function(i) {
+        var x=166+i*40, y=py(hs[i]), active=i===n;
+        return dot(x,y,active?7:5,active?amber:blue)+text(x,208,i,active?amber:ink);
+      });
+      var cmpVi=n===2?'Đây là khoảng tuần tăng mạnh nhất (+10 cm), dù chưa phải tuần cây cao nhất (tuần 4 đạt 22 cm).':
+        n===4?'Đây là tuần cây cao nhất (22 cm), nhưng mức tăng tuần này chỉ +2 cm—thấp hơn nhiều so với khoảng tuần 1→2 (+10 cm).':
+        'So sánh độ dốc: tuần 1→2 tăng mạnh nhất (+10 cm), còn tuần 4 mới là điểm cao nhất (22 cm).';
+      var cmpEn=n===2?'This is the largest weekly increase (+10 cm), even though the plant is tallest at week 4 (22 cm).':
+        n===4?'This is the tallest week (22 cm), yet the weekly gain is only +2 cm—much smaller than week 1→2 (+10 cm).':
+        'Compare slope and height: week 1→2 has the largest jump (+10 cm), whereas week 4 reaches the greatest height (22 cm).';
+      return pair(ruler+plant+axes+'<polyline points="'+pts+'" fill="none" stroke="#7ca3d6" stroke-width="2.5"/>'+
+        seg+dots+text(274,26,hNow+' cm (+'+dh+')',amber),
+        'Số liệu giả định chiều cao cây (trục bắt đầu từ 0 cm). Tuần '+n+': cây cao '+hNow+' cm, tăng +'+dh+' cm so với tuần '+(n-1)+'. '+cmpVi+' Chiều cao tăng phản ánh sinh trưởng, không bao gồm toàn bộ phát triển và không suy đoán nguyên nhân ngoài dữ liệu.',
+        'Assumed plant height data (axis starts at 0 cm). Week '+n+': height is '+hNow+' cm, up +'+dh+' cm from week '+(n-1)+'. '+cmpEn+' Height gain reflects growth rather than full development, and no outside cause is assumed.');
+    });
+
   KL.atlasModelPairs = function () {
     return Array.from(models.keys(),function(k){return k.split('|');});
   };

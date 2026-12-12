@@ -154,13 +154,37 @@
     'p9-mechanical-energy':['Tăng tốc độ gấp đôi thì động năng thay đổi ra sao?', 'How does doubling speed change kinetic energy?'],
     'm9-square-roots':['Vì sao lấy căn không âm khi tìm tốc độ?', 'Why take the nonnegative square root for speed?']
   };
+  // Pair-keyed prompts for cross-subject models so shared lessons keep distinct questions.
+  var pairPrompts = {
+    'm3-data-tables|s3-plant-parts': {
+      's3-plant-parts': ['Ở ngày đang chọn, cây có rễ, thân và mấy lá thật?', 'On the chosen day, how many true leaves do you see beside roots and stem?'],
+      'm3-data-tables': ['Hàng ngày đang chọn và cột số lá cắt nhau ở số nào?', 'Which number sits where the chosen day row meets the leaf column?']
+    },
+    'm3-clock|s3-day-night': {
+      's3-day-night': ['Điểm đỏ đang ở nửa sáng hay nửa tối của Trái Đất?', 'Is the red marker on the lit or dark half of Earth?'],
+      'm3-clock': ['Vị trí đó ứng với mấy giờ trên đồng hồ 24 giờ?', 'What hour on the 24-hour clock matches that position?']
+    },
+    'm7-data|p7-methods': {
+      'p7-methods': ['Nếu một lần đo lệch hẳn các lần khác, em nên làm gì trước khi kết luận?', 'If one trial stands far apart from the rest, what should you do before concluding?'],
+      'm7-data': ['Giá trị lần đo đang chọn là bao nhiêu và chênh lệch bao nhiêu so với 2,5 s?', 'What is the selected reading, and how far is it from 2.5 s?']
+    },
+    'c7-formula-write|m7-proportion': {
+      'c7-formula-write': ['Tổng hoá trị hai nguyên tố có bằng nhau ở công thức này không?', 'Do the total valences of the two elements match in this formula?'],
+      'm7-proportion': ['Từ đẳng thức tích x · a = y · b, tỉ số x / y bằng tỉ số nào?', 'From x · a = y · b, what ratio equals x / y?']
+    },
+    'b7-growth|m7-data-problems': {
+      'b7-growth': ['Chiều cao cây tăng lên là biểu hiện của sinh trưởng hay phát triển?', 'Is an increase in plant height an example of growth or development?'],
+      'm7-data-problems': ['Tuần nào cây cao nhất, và khoảng tuần nào chiều cao tăng nhiều nhất?', 'Which week has the greatest height, and which week-to-week interval has the largest increase?']
+    }
+  };
   function bridgeCard(p, edge) {
     var model = KL.atlasFigures(edge);
     var a = endpoint(p, edge.a), b = endpoint(p, edge.b);
     if (model) {
       if (KL.nodes[edge.a].subject !== KL.nodes[edge.b].subject) {
+        var pairSet = pairPrompts[[edge.a, edge.b].sort().join('|')];
         [a,b].forEach(function(el) {
-          var prompt = prompts[el.dataset.stop];
+          var prompt = (pairSet && pairSet[el.dataset.stop]) || prompts[el.dataset.stop];
           if (prompt) el.querySelector('strong').after(label(prompt[0],prompt[1],'span','route-question'));
         });
       }
@@ -185,7 +209,7 @@
     return [featured,related];
   }
 
-  function subjectMap(p, course) {
+  function subjectMap(p, course, topic) {
     var ids = KL.courses.lessons(course), pairs = bridges(course.grade,course);
     var paths = ids.filter(function (id) { return KL.nodes[id].prerequisites.length; });
     // Join adjacent dependencies only when the next lesson has a single prerequisite.
@@ -219,6 +243,7 @@
     var roots = ids.filter(function(id){return !KL.nodes[id].prerequisites.length;});
     var map = h('section.route-map',null,[
       bi(course.full,'h2'),
+      KL.synthesisFor(course.id,null,topic),
       h('details.route-paths',{open:true},[
         h('summary',null,label('Nền tảng và cách mở bài','Foundations and unlocking')),
         paths.length ? label('Mũi tên chỉ bài cần học trước. Nếu nhiều bài cùng dẫn vào một bài, con cần đạt tất cả các bài đó.', 'Arrows show prerequisites. When several lessons lead to one, complete all of them.', 'p') :
@@ -303,12 +328,17 @@
       }));
       page.querySelector('.atlas-body').remove();
       picker.remove();
-      ui.add(diagram,[gradeList, label('Một ý, hai môn học','One idea, two subjects','h2'),
+      ui.add(diagram,[gradeList, KL.synthesisFor(null,gradeChoice,params.topic), label('Một ý, hai môn học','One idea, two subjects','h2'),
         pairs.length ? null : label('Lớp này chưa có liên hệ được giải thích. Con thử chọn lớp khác nhé.', 'No explained connections yet. Try another grade.', 'p'),
         gallery(p,pairs)]);
       return;
     }
-    if (!all && !subject) nav.after(journey(p,ids,recommended));
+    if (!all && !subject) {
+      var summary=journey(p,ids,recommended);
+      nav.after(summary);
+      var library=KL.synthesisIndex(p.grade);
+      if(library) summary.after(library);
+    }
     if (!selected) { page.appendChild(bi(t('gradeSoon'), 'p')); return; }
 
     var tabs = [], rows = new Map();
@@ -321,7 +351,7 @@
       if (subject && diagram.dataset.course !== course.id) {
         diagram.dataset.course = course.id;
         ui.clear(diagram);
-        diagram.appendChild(subjectMap(p,course));
+        diagram.appendChild(subjectMap(p,course,params.topic));
       }
       if (!all) nav.children[1].href = '#/map/subject/' + id;
       tabs.forEach(function (item) {

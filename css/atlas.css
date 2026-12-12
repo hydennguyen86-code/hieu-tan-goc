@@ -110,3 +110,77 @@
 .route-missing span { overflow-wrap:anywhere }
 .route-map .btn { white-space:normal; max-width:100%; flex-wrap:wrap }
 .route-chain .chip { max-width:100%; white-space:normal }
+
+/* Branch labels occupy their own rows. Lines are measured after text wraps. */
+.syn-frame { container-type:inline-size; margin:1rem 0; background:white; border-radius:1.4rem; padding:clamp(.6rem,2vw,1.4rem); box-shadow:0 6px 24px #273d7610 }
+.syn-frame h2,.syn-guide { text-align:center }
+.syn-frame h2 { margin:.2rem 0 }
+.syn-guide { color:#475b72; margin:.4rem 0 1.3rem; font-size:.93rem }
+.syn-grid { position:relative; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); row-gap:28px; align-items:stretch; isolation:isolate }
+.syn-grid > svg { width:100%; height:100%; position:absolute; inset:0; z-index:-1; pointer-events:none; stroke:#607994; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none }
+.syn-node,.syn-edge { grid-area:var(--wide-cell); text-align:center; align-self:center; margin-inline:clamp(4px,1cqw,12px); line-height:1.3; padding:.65rem .45rem; min-width:0 }
+.syn-node { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; border-radius:1rem; border:2px solid var(--edge); background:var(--tile); color:#103760; min-height:4.5rem; align-self:stretch; text-decoration:none; font-size:1.06rem }
+.syn-node:hover,.syn-node:focus-visible { outline:3px solid #233cab; outline-offset:2px }
+.syn-node.mint { --tile:#d6faec; --edge:#109574 }
+.syn-node.blue { --tile:#e1efff; --edge:#4c83cc }
+.syn-node.gold { --tile:#fff1c5; --edge:#d79323 }
+.syn-node.violet { --tile:#eee9ff; --edge:#8b6bd4 }
+.syn-node.rose { --tile:#ffe7f2; --edge:#ce6399 }
+.syn-node.peach { --tile:#fff0df; --edge:#cd702a }
+.syn-symbol { font-weight:750; color:#32577a; font-size:.9rem }
+.syn-edge { justify-self:center; background:#f4f8fd; color:#284665; border:1px solid #cbd8e7; border-radius:1rem; padding:.32rem .64rem; font-size:.93rem; font-weight:650 }
+.syn-foot { margin:1.2rem 0 0; background:#f5f7fc; padding:.8rem 1rem; border-radius:.8rem; font-size:.94rem }
+[data-summary-map=life] .syn-grid { max-width:44rem; margin:auto }
+@container (max-width: 46rem) {
+ .syn-node,.syn-edge { grid-area:var(--small-cell); margin-inline:3px; padding:.42rem .25rem; font-size:.94rem }
+ .syn-edge { font-size:.88rem }
+}
+.syn-frame,.syn-lessons { min-width:0; overflow-wrap:anywhere }
+.syn-panel { margin:.7rem 0; border-radius:1rem; background:#eef4ff; padding:.5rem }
+.syn-panel summary { padding:.7rem; cursor:pointer; font-weight:750; color:#253d6b }
+.syn-panel .syn-frame { margin:0; padding:clamp(.35rem,1.5vw,1rem) }
+.syn-node[aria-current] { border:3px solid #2645ba; box-shadow:0 0 0 3px #c1d3ff }
+.syn-here { border-radius:1rem; color:white; background:#233eaa; padding:.25rem .5rem; font-size:.8rem }
+.syn-here .en { --muted:white }
+.syn-check { border-top:1px solid #d8e2ef; margin-top:1rem; padding-top:.8rem }
+.syn-check h3,.syn-check p { margin:.4rem 0 }
+.syn-options { display:flex; gap:.6rem; flex-wrap:wrap }
+.syn-options button { white-space:normal; max-width:100%; border:1px solid #adbfdb }
+.syn-options [aria-pressed=true] { background:#e2ebff; border-color:#2349b4; color:#193e97 }
+.syn-answer:not(:empty) { margin-top:.8rem; display:grid; gap:.3rem }
+.syn-sketch { display:block; width:min(100%,5rem); line-height:0 }
+.syn-sketch svg { width:100%; height:auto }
+.syn-frame .syn-grid button.syn-edge { cursor:pointer; font-family:inherit; font-size:.92rem; font-weight:650; line-height:1.3; color:#284665; white-space:normal; overflow-wrap:anywhere; min-height:44px }
+.syn-frame .syn-edge[aria-pressed=true] { background:#233eaa; color:white!important; --muted:#eef3ff }
+.syn-node.syn-lit { outline:3px solid #2859c6; outline-offset:2px }
+.syn-grid path.syn-lit { stroke:#2859c6; stroke-width:3 }
+
+.syn-picker,.syn-lab { margin-top:1rem; padding:.65rem; border-radius:1rem; background:#f4f7ff; border:1px solid #d9e3f5 }
+.syn-picker summary,.syn-lab summary { font-weight:750; cursor:pointer; padding:.45rem; color:#223e83 }
+.syn-lab .icon { vertical-align:middle; margin-right:.4rem }
+.syn-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.5rem; margin-top:.6rem }
+.syn-choices .syn-choice { display:flex; text-align:left; align-items:center; gap:.6rem; font-weight:650; border:2px solid transparent; border-radius:.9rem; padding:.6rem; background:white; font-size:.95rem; color:#203456; overflow-wrap:anywhere }
+.syn-choices .syn-choice[aria-pressed=true] { background:#eaf1ff; border-color:#405fca }
+.syn-thumb { flex:none; width:3rem; color:#2447a2; font-weight:750; text-align:center }
+.syn-thumb img { width:100%; display:block }
+.syn-art { width:min(100%,9rem); height:auto; display:block; background:#fff; border-radius:.5rem }
+.syn-active { scroll-margin-top:7rem }
+.syn-frame .syn-recall-btn { display:block; margin:.75rem auto; padding:.5rem .9rem; min-height:44px; border-radius:1rem; color:#2447a2; background:#edf2ff; border:1px solid #beccef; cursor:pointer; font:inherit; font-weight:650 }
+.syn-frame .syn-recall-btn[aria-pressed=true] { background:#223e83;color:white;--muted:#eef3ff }
+.syn-recall .syn-edge:not(.syn-revealed)>.bi { visibility:hidden }
+.syn-recall .syn-edge:not(.syn-revealed) { position:relative; border:2px dashed #5374c4; background:#f6f9ff }
+.syn-recall .syn-edge:not(.syn-revealed)::after { content:'?'; display:grid; place-items:center; position:absolute; inset:0; font-weight:800; color:#2547ab; font-size:1.2rem }
+.syn-recall ~ .syn-foot { display:none }
+.syn-index { background:white; margin:1rem 0; padding:.8rem 1rem; border-radius:1rem }
+.syn-index summary { cursor:pointer; color:#253b86; font-size:1.05rem; padding:.45rem 0; font-weight:750 }
+.syn-count { display:inline-block; margin-left:.6rem; background:#edf3ff; padding:.3rem .6rem; border-radius:1rem; font-size:.9rem }
+.syn-index label { display:grid; gap:.4rem; margin:.8rem 0 }
+.syn-index select,.syn-index input { width:100%; min-width:0; padding:.75rem; border-radius:.8rem; border:1px solid #7e96bd; font:inherit }
+.syn-index-list { display:grid; gap:.55rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)) }
+.syn-index-entry { display:grid; grid-template-columns:1fr auto; align-items:center; color:#1c3455; background:#f1f6ff; text-decoration:none; padding:.9rem; border-radius:.8rem; gap:.2rem .6rem }
+.syn-index-entry > span { color:#3655a9; font-weight:700; font-size:.9rem }
+.syn-index-entry > strong { grid-area:2/1 }
+.syn-index-entry svg { grid-area:1/2/3/3 }
+.syn-index-entry:hover { outline:2px solid #325eb1 }
+.syn-edge .syn-reveal-label { display:none }
+.syn-recall .syn-edge:not(.syn-revealed) .syn-reveal-label { display:block; visibility:visible; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }

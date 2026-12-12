@@ -10,7 +10,7 @@
   .brand { min-width: 0; }
   .brand-mark { flex: none; }
   .brand-name { display: block; font-size: .78rem; line-height: 1.15; }
-  .header-right { margin: 0; gap: .25rem; }
+  .header-right { margin: 0; gap: .25rem; max-width: 70vw; flex-wrap: wrap; justify-content: flex-end; }
   .lang-btn { min-height: 40px; min-width: 32px; padding: .22rem .38rem; }
   .profile-chip { min-height: 44px; padding: .2rem .35rem; }
   .profile-chip .avatar { flex-shrink: 0; }
