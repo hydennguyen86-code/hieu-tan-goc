@@ -114,3 +114,35 @@ test('grade-3 wording: no long sentences in the main text, and minerals are neve
   assert.doesNotMatch(all, /quang hợp|thụ phấn|carbon dioxide/);
   assert.doesNotMatch(all.replace(/"en":"[^"]*"/g, ''), /khí oxygen|nhả oxygen/);
 });
+
+/* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, chủ đề Thực vật và động vật): s3-pp-whatif-soon (bước 5),
+ * đổi dữ kiện so với p-cup ("sau một ngày" thành "mới cắm được một lát"). Cánh hoa vẽ trắng, chỉ có dấu hỏi. */
+test('nguồn mở đợt 3: just after cutting, the petals are not blue yet; the picture only asks', () => {
+  assert.equal(lesson.version, 8);
+  const P = lesson.steps.practice.questions;
+  const qn = P.find((x) => x.id === 's3-pp-whatif-soon');
+  assert.ok(qn && qn.kind === 'what-if');
+  assert.equal(P.indexOf(qn), P.findIndex((x) => x.id === 'p-roots') + 1);
+  assert.ok(P.length >= 4 && P.length <= 8);
+  const right = qn.options.filter((o) => o.correct);
+  assert.equal(right.length, 1); assert.match(right[0].text.vi, /^Chưa ngả xanh/);
+  assert.doesNotMatch(JSON.stringify(qn), /cốc 2|cup 2/, 'only one cup in this question');
+  const words = (t) => t.split(/\s+/).filter(Boolean).length;
+  assert.ok(words(qn.prompt.vi) <= 22);
+  qn.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10); assert.ok(words(o.feedback.vi) <= 25, o.feedback.vi); });
+  assert.doesNotMatch(qn.prompt.en + qn.explain.en + qn.options.map((o) => o.text.en + o.feedback.en).join(' ') + qn.figure.alt.en, /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i);
+  const svg = qn.figure.svg;
+  const petals = [...svg.matchAll(/class="petal"[^>]* fill="([^"]+)"/g)].map((x) => x[1]);
+  assert.equal(petals.length, 6); petals.forEach((f) => assert.equal(f, '#ffffff', 'petals stay white: the answer is not drawn'));
+  assert.equal((svg.match(/class="cup"/g) || []).length, 1, 'one cup');
+  assert.match(svg, /class="blue-water"/);
+  /* the minute hand is 2 minutes (12 degrees) past twelve */
+  const h = /class="minute-hand" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  const deg = Math.atan2(h[2] - h[0], h[1] - h[3]) * 180 / Math.PI;
+  assert.ok(Math.abs(deg - 12) < 0.5, 'minute hand at ' + deg);
+  assert.match(svg, />Mới một lát</); assert.match(svg, />\?</);
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
+  });
+});

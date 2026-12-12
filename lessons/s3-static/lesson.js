@@ -102,8 +102,24 @@
     q('Tia chớp vàng từ mây xuống đất, bên phải đám mây có ba vòng âm thanh đi ra.',
       'A yellow bolt from the cloud to the ground, with three sound rings ringing out on the right of the cloud.'));
 
+  /* ---------- Added 12/12/2026 (Tự soạn; CẦN KIỂM SGK: TN&XH 3 (CT 2018) không có bài nhiễm điện, chưa rõ bài tương ứng; words and picture our own) ---------- */
+  /* apply, after a-more: a balloon, an arrow with "?" toward a dry wall (no wool cloth drawn, no rubbing shown) */
+  var figBalloonWall = card(
+    '<g class="balloon"><ellipse cx="84" cy="92" rx="42" ry="50" fill="#4ade80" stroke="#15803d" stroke-width="3"/>' +
+      '<path d="M78,150 L84,141 L90,150 Z" fill="#15803d"/>' +
+      '<path d="M84,150 q-8,10 0,18 q8,8 0,16" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' +
+      '<path d="M62,70 q8,-14 22,-16" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></g>' +
+    arrow(146, 100, 246, 100, MUTED) +
+    '<circle cx="200" cy="58" r="22" fill="#ea580c"/>' + T(200, 68, '?', '?', { size: 28, weight: 800, fill: '#ffffff' }) +
+    '<g class="wall"><rect x="262" y="18" width="114" height="152" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="3"/>' +
+      [48, 78, 108, 138].map(function (y) { return '<line x1="262" y1="' + y + '" x2="376" y2="' + y + '" stroke="#e7c58a" stroke-width="2"/>'; }).join('') +
+      [[300, 18], [338, 48], [300, 78], [338, 108], [300, 138]].map(function (b) {
+        return '<line x1="' + b[0] + '" y1="' + b[1] + '" x2="' + b[0] + '" y2="' + (b[1] + 30) + '" stroke="#e7c58a" stroke-width="2"/>';
+      }).join('') + '</g>' +
+    lbl(200, 210, 'Bóng bay và tường khô', 'A balloon and a dry wall', INK), 244);
+
   KL.registerLesson({
-    id: 's3-static', version: 6, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-static', version: 7, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Cọ xát làm thước nhựa nhiễm điện nên hút mẩu giấy, tóc dựng và xoè ra; tia chớp và tiếng sấm là nhiễm điện rất lớn trong mây.',
       'Rubbing leaves a plastic ruler charged, so it lifts paper and hair stands and fans out; lightning and thunder are a huge charge in the cloud.'),
     terms: [
@@ -205,7 +221,7 @@
           explain: q('Vào nhà, tránh cây cao, tránh kim loại và chỗ ướt.', 'Go indoors, away from tall trees, metal and wet places.') }
       ] },
       apply: {
-        intro: q('Con dùng hiểu biết về nhiễm điện để giải thích bốn chuyện trong nhà.', 'Use what you know about charge to explain four things at home.'),
+        intro: q('Con dùng hiểu biết về nhiễm điện để giải thích những chuyện quanh con.', 'Use what you know about charge to explain things around you.'),
         figure: picture(apartCard),
         questions: [
           question('a-fan', 'what-if', q('Cánh quạt nhựa quay lâu ngày bám nhiều bụi hơn vì sao?', 'Why does a plastic fan blade gather dust after a long run?'), [
@@ -222,7 +238,17 @@
             choice(q('Nhiều mẩu giấy nhảy lên hơn', 'More paper bits jump up'), q('Cọ 3 lần hút 1 mẩu, cọ 4 lần hút 2 mẩu.', 'Three rubs lift 1 bit, four rubs lift 2 bits.'), true),
             choice(q('Thước mất hết nhiễm điện', 'The ruler loses all its charge'), q('Cọ thêm thì nhiễm điện thêm, không mất đi.', 'More rubbing adds charge; it does not remove it.')),
             choice(q('Giấy vẫn nằm im như chưa cọ', 'The paper stays flat as before'), q('Đã quá 3 lần cọ thì thước đã đủ hút giấy.', 'Past 3 rubs the ruler already lifts paper.'))
-          ], q('Cọ càng nhiều lần, hút được càng nhiều giấy.', 'The more rubs, the more paper it lifts.'), rubCard)
+          ], q('Cọ càng nhiều lần, hút được càng nhiều giấy.', 'The more rubs, the more paper it lifts.'), rubCard),
+          /* Added 12/12/2026 (Tự soạn; CẦN KIỂM SGK: TN&XH 3 (CT 2018) không có bài nhiễm điện, chưa rõ bài tương ứng; words and picture our own) */
+          Object.assign(question('s3-sc-apply-balloon-wall', 'real-world', q('Con muốn quả bóng bay dính nhẹ lên bức tường khô mà không dùng băng dính. Con làm cách nào?',
+            'You want a balloon to stick lightly to a dry wall without tape. What should you do?'), [
+            choice(q('Cọ bóng bay vào khăn len khô rồi áp tường', 'Rub it on dry wool then touch the wall'), q('Đúng! Cọ xát vào khăn len khô làm bóng nhiễm điện nhẹ, giúp bóng hút dính lên tường khô.', 'Right! Rubbing on dry wool gives the balloon a mild charge so it sticks to the dry wall.'), true),
+            choice(q('Nhúng ướt quả bóng bay rồi ấn vào tường', 'Wet the balloon then press it on the wall'), q('Bóng ướt thì nhiễm điện chạy mất, nên bóng không dính tường.', 'On a wet balloon, the charge slips away, so the balloon will not stick to the wall.')),
+            choice(q('Chỉ cầm yên quả bóng bay rồi thả sát tường', 'Hold the balloon still and let go by the wall'), q('Chưa cọ xát thì bóng bay không nhiễm điện nên sẽ rơi xuống sàn ngay.', 'Without rubbing, the balloon is not charged, so it falls right down.'))
+          ], q('Cọ quả bóng bay vào khăn len khô làm bóng nhiễm điện, giúp bóng hút dính nhẹ lên bức tường khô. Nhờ người lớn thổi bóng giúp.',
+            'Rubbing a balloon on dry wool charges it, letting it stick lightly to a dry wall. Ask an adult to help blow up the balloon.')),
+            { figure: { svg: figBalloonWall, alt: q('Quả bóng bay bên trái hướng mũi tên kèm dấu hỏi về phía bức tường khô bên phải.',
+              'A balloon on the left with a question-mark arrow pointing toward a dry wall on the right.') } })
         ],
         mission: q('Làm cùng bố mẹ: xé giấy thành mẩu nhỏ bằng tay, cọ một chiếc thước nhựa khô vào áo len, rồi đưa lại gần mẩu giấy. Làm trong nhà, không lại gần ổ điện.', 'Do this with a parent: tear paper into tiny bits by hand, rub a dry plastic ruler on a wool jumper, then bring it near the bits. Stay indoors and away from power sockets.')
       },

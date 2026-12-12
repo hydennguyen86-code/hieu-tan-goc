@@ -417,3 +417,31 @@ test('grade-3 wording: short sentences in the main text; myths are named as myth
   assert.match(JSON.stringify(myths), /cá heo/i); assert.match(JSON.stringify(myths), /gà có cánh/i);
   assert.doesNotMatch(JSON.stringify(lesson).replace(/"en":"[^"]*"/g, ''), /động vật có xương sống|ngụy trang|thích nghi/);
 });
+
+/* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, chủ đề Thực vật và động vật): s3-ap-whatif-duck-swim (bước 5),
+ * đổi dữ kiện so với c-fish-move (con cá thành con vịt). Hình làm mờ phần dưới nước, không vẽ màng chân. */
+test('nguồn mở đợt 3: a duck swims with its webbed feet; the picture hides the feet behind a "?"', () => {
+  assert.equal(lesson.version, 6);
+  const P = S.practice.questions;
+  const qn = P.find((x) => x.id === 's3-ap-whatif-duck-swim');
+  assert.ok(qn && qn.kind === 'what-if');
+  assert.equal(P.indexOf(qn), P.findIndex((x) => x.id === 'p-connect') + 1);
+  assert.ok(P.length >= 4 && P.length <= 8);
+  const right = qn.options.filter((o) => o.correct);
+  assert.equal(right.length, 1); assert.equal(right[0].text.vi, 'Hai chân có màng');
+  const words = (t) => t.split(/\s+/).filter(Boolean).length;
+  assert.ok(words(qn.prompt.vi) <= 22);
+  qn.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10); assert.ok(words(o.feedback.vi) <= 25, o.feedback.vi); });
+  assert.ok(!hasVi(qn.prompt.en + qn.explain.en + qn.options.map((o) => o.text.en + o.feedback.en).join(' ') + qn.figure.alt.en));
+  const svg = qn.figure.svg;
+  assert.equal((svg.match(/class="duck"/g) || []).length, 1, 'one duck');
+  assert.equal(count(svg, 'web'), 0, 'no webbed feet drawn');
+  assert.equal(count(svg, 'leg'), 0);
+  assert.match(/class="feet-blur" opacity="([\d.]+)"/.exec(svg)[1], /^0\.[0-3]/, 'the feet are faint');
+  assert.deepEqual(labels(svg).filter((l) => l.vi !== '?').map((l) => [l.vi, l.en]), [['Vịt bơi trên ao', 'Duck on pond']]);
+  assert.match(svg, />\?</, 'the feet carry a "?"');
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
+  });
+});

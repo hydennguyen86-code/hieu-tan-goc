@@ -36,7 +36,7 @@ const TASK_IDS = steps.explore.tasks.map((t) => t.id);
 /* ---------- (a) schema, ids, owner ---------- */
 test('lesson registers, is version 3, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 5);   // 10/12: anh AI
+  assert.equal(lesson.version, 6);   // 10/12: anh AI; 12/12: nguồn mở đợt 3
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(KL.nodes[ID].grade, 3);
   assert.equal(KL.nodes[ID].subject, 'science');
@@ -445,4 +445,38 @@ test('widget: paper in the press test bends instead of denting', () => {
   assert.match(r.res.vi, /uốn cong/);
   assert.match(r.res.en, /bends/);
   assert.match(model.scene('push', 'paper'), /cong/);
+});
+
+/* Đợt nguồn mở 3 (tự soạn; TN&XH 3 không có bài này, nội dung theo Khoa học 4 Kết nối tri thức, Bài 13):
+ * s3-mt-whatif-ball-wood (bước 5, đổi cao su thành gỗ) và s3-mt-apply-wipe-table (bước 6, vật liệu thấm nước). */
+test('nguồn mở đợt 3: a wooden ball bounces low; a cotton cloth wipes the spill; the pictures only ask', () => {
+  const P = steps.practice.questions, A = steps.apply.questions;
+  const ball = P.find((x) => x.id === 's3-mt-whatif-ball-wood');
+  const wipe = A.find((x) => x.id === 's3-mt-apply-wipe-table');
+  assert.ok(ball && ball.kind === 'what-if');
+  assert.ok(wipe && wipe.kind === 'real-world');
+  assert.equal(P.indexOf(ball), P.findIndex((x) => x.id === 'p-count') + 1);
+  assert.equal(A.indexOf(wipe), A.findIndex((x) => x.id === 'a-box') + 1);
+  assert.ok(P.length >= 4 && P.length <= 8);
+  assert.ok(A.filter((x) => x.type !== 'open').length <= 5 && A[A.length - 1].type === 'open');
+  const right = (qn) => qn.options.filter((o) => o.correct);
+  assert.equal(right(ball).length, 1); assert.match(right(ball)[0].text.vi, /nảy thấp/);
+  assert.doesNotMatch(JSON.stringify(ball), /không nảy/, 'a wooden ball still bounces a little');
+  assert.equal(right(wipe).length, 1); assert.match(right(wipe)[0].text.vi, /^Khăn vải bông/);
+  [ball, wipe].forEach((qn) => {
+    assert.ok(words(qn.prompt.vi) <= 22, qn.id);
+    qn.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10, o.text.vi); assert.ok(words(o.feedback.vi) <= 25, o.feedback.vi); });
+    assert.doesNotMatch(qn.prompt.en + qn.explain.en + qn.options.map((o) => o.text.en + o.feedback.en).join(' ') + qn.figure.alt.en, VI_CHARS);
+    [...qn.figure.svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+      if (/class="en"/.test(t[1])) return;
+      assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, qn.id + ' ' + t[0]);
+    });
+    assert.match(qn.figure.svg, />\?</);
+  });
+  const b = ball.figure.svg;
+  assert.match(b, /class="rubber-ball"/); assert.match(b, /class="wood-ball"/);
+  assert.match(b, />Gỗ: \?</);
+  const w = wipe.figure.svg;
+  assert.match(w, /class="puddle"/); assert.match(w, /class="cup"/);
+  assert.doesNotMatch(w, /Khăn|vải|ni-lông|cloth|bag/i, 'no cloth or bag in the picture');
 });
