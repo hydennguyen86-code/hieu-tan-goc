@@ -60,13 +60,14 @@
   padding: 0;
   border-left: 3px solid var(--subj-soft);
 }
+.practice-stage li { margin: .2rem 0; }
 .practice-choice {
   text-decoration: none;
   border-radius: .7rem;
   color: #22344d;
   font-weight: 650;
-  padding: .65rem .55rem;
-  min-height: 48px;
+  padding: .75rem .65rem;
+  min-height: 52px;
 }
 .practice-name::first-letter, .practice-name > span::first-letter { text-transform: uppercase; }
 .practice-status {
@@ -83,7 +84,7 @@
 .practice-topics + .course-drills .lesson-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: .65rem;
+  gap: .8rem;
 }
 .practice-topics + .course-drills .btn {
   justify-content: flex-start;
@@ -96,7 +97,7 @@
   .practice-topic summary, .practice-choice {
     grid-template-columns: minmax(0, 1fr) 1.25rem;
     gap: .3rem;
-    padding: .7rem;
+    padding: .75rem;
   }
   .practice-topic summary > svg, .practice-choice > svg {
     grid-column: 2;
@@ -104,4 +105,5 @@
   }
   .practice-count, .practice-status { grid-column: 1; }
   .practice-stage { margin: .75rem .55rem; }
+  .practice-stage li { margin: .3rem 0; }
 }

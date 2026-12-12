@@ -285,9 +285,10 @@
   };
   var card = V.todayCard;
   V.todayCard = function (p, course) {
+    var home = !course;
     course = course || T.courseOf(p);
     var el = card(p, course), w = T.placement(p, course);
-    if (el.getAttribute('data-kind') !== 'where' && (!w || w.skipped)) {
+    if (home && el.getAttribute('data-kind') !== 'where' && (!w || w.skipped)) {
       var n = T.placementPlan(course).length;
       if (n) el.appendChild(h('a.today-where-link', { href: T.pathHref('where', course), 'data-act': 'today-where' }, bi(B('Con đang ở đâu? Làm ' + n + ' câu ngắn', 'Where are you now? ' + n + ' short questions'))));
     }

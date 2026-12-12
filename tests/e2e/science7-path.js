@@ -19,7 +19,7 @@ const COURSES = [['hoahoc7', 'c7-atom-parts'], ['vatly7', 'p7-speed-calc'], ['si
     for (const [course] of COURSES) {
       await route('#/subject/' + course, '[data-role="science-skills"]');
       await L.assertNoHScroll(page, course);
-      await page.click('[data-role="science-skills"] a[href^="#/today/where"]');
+      await page.click('[data-view="subject"] a[href^="#/today/where"]');
       await page.click('[data-act="where-start"]');
       const plan = await page.evaluate((c) => KL.today.placementPlan(c), course);
       for (const item of plan) {

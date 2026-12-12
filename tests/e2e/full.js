@@ -328,7 +328,12 @@ async function mapLocked(s, vp) {
   const page = s.page;
   const id = await page.evaluate(() => KL.graph.forGrade(KL.store.active().grade).find((x) => KL.mastery.state(KL.store.active(), x) === 'locked'));
   if (!id) return;
-  await page.click('.map-node[data-lesson="' + id + '"]');
+  const node = page.locator('.map-node[data-lesson="' + id + '"]');
+  if (!await node.isVisible()) {
+    const course = await page.evaluate(id => KL.courses.ofLesson(id).id, id);
+    await page.click('.atlas-course[data-course="' + course + '"]');
+  }
+  await node.click();
   const ok = await page.waitForSelector('[data-view="lesson-locked"]', { timeout: 3000 }).catch(() => null);
   if (!ok) find('Major', 'map', 'click-locked', vp, 'clicking locked node ' + id + ' did not show "learn first" screen');
 }
