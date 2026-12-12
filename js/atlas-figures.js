@@ -621,6 +621,98 @@
         'The original side stays at 6 cm. Rotate the blue piece and move it to the right. The same area forms a '+(6-n)+' cm × '+(6+n)+' cm rectangle.');
     });
 
+  register('b7-animal-exchange','m7-data',B('Một ngày đêm trong ao','A day and night in a pond'),
+    B('Số giờ kể từ 6 giờ sáng','Hours since 6 am'),[0,24,1,12],function(n){
+      // A fictional series for reading a graph, not an oxygen forecast.
+      var readings=[4,4,5,5,6,7,7,8,8,9,9,10,10,9,9,8,8,7,7,6,6,5,5,4,4];
+      function x(i){return 42+i*12;}
+      function y(i){return 174-11*readings[i];}
+      var hr=(6+n)%24, time=String(hr).padStart(2,'0')+':00';
+      var chart=box(42,50,144,124,'#fff1be')+box(186,50,144,124,'#d9defa')+
+        repeat(3,function(i){return text(23,180-55*i,5*i)+line(42,174-i*55,330,174-i*55,'#98a7c1',1);})+
+        repeat(24,function(i){return line(x(i),y(i),x(i+1),y(i+1),teal,3);})+
+        repeat(5,function(i){return text(x(i*6),202,['6h','12h','18h','0h','6h'][i]);});
+      return pair(chart+line(x(n),y(n),x(n),174,amber,2)+dot(x(n),y(n),6,amber)+
+        text(180,30,time+'   ·   O₂ '+readings[n]+' mg/L'),
+        'Số liệu minh họa. '+time+(n>=18?' hôm sau':'')+', mỗi lít nước có '+readings[n]+' mg O₂. '+(n<12?'Khi đủ sáng, quang hợp có thể tạo nhiều O₂ hơn lượng được dùng.':'Trong đêm, hô hấp vẫn dùng O₂ dù không còn quang hợp.'),
+        'Illustrative data. At '+time+(n>=18?' the next day':'')+', each litre contains '+readings[n]+' mg of O₂. '+(n<12?'In daylight, production can exceed use.':'At night, respiration continues using O₂ without photosynthesis.'));
+    });
+
+  register('b7-responses','p7-sound-reflection',B('Tiếng vọng đi qua mấy lượt?','How far does the echo travel?'),
+    B('Thời gian chờ tiếng vọng (ms)','Echo delay (ms)'),[5,40,5,20],function(n){
+      var end=55+n*7, d=Number((340*n/2000).toFixed(2));
+      var scene='<path d="M30 77 Q15 62 3 68 L12 91 Q21 88 30 103 Q39 88 48 91 L57 68 Q45 62 30 77" fill="#543479"/>'+
+        box(end,33,13,104,'#526688',3)+line(55,57,end-6,57,blue,3)+line(55,114,end-6,114,teal,3)+
+        '<path d="M'+(end-15)+' 50l11 7 -11 7Z" fill="'+blue+'"/><path d="M65 107l-11 7 11 7Z" fill="'+teal+'"/>';
+      function vi(v){return String(v).replace('.',',');}
+      return pair(scene+text(180,23,n+' ms')+text(180,169,'340 × '+n+' / 1000 = '+(2*d)+' m')+text(180,202,(2*d)+' m ÷ 2 = '+d+' m',teal),
+        'Âm đi '+vi(d)+' m rồi quay lại '+vi(d)+' m. Đó là '+vi(2*d)+' m cho cả hai lượt. Khoảng cách tới vật chỉ là '+vi(d)+' m.',
+        'Sound travels '+d+' m out and '+d+' m back. The round trip is '+(2*d)+' m. The obstacle is only '+d+' m away.');
+    });
+
+  register('m3-symmetry','m3-shapes-make',B('Gấp theo nét đứt có khít không?','Will the halves match along the fold?'),
+    B('Dời ô cam xuống bao nhiêu hàng?','Rows to move the orange tile down'),[0,3,1,1],function(n){
+      var grid=repeat(8,function(i){return repeat(4,function(j){return box(32+37*i,21+37*j,35,35,'#e6effa',4);});});
+      var tiles=[[0,0],[1,0],[1,1],[2,2]];
+      var pieces=tiles.map(function(t,i){
+        return box(143-37*t[0],21+37*t[1],35,35,blue,4)+box(180+37*t[0],21+37*(i===0?n:t[1]),35,35,i===0?'#f39b33':teal,4);
+      }).join('');
+      return pair(grid+pieces+'<path d="M179 9V180" stroke="'+ink+'" stroke-width="2" stroke-dasharray="5 4"/>'+
+        '<rect x="183" y="24" width="29" height="29" rx="4" stroke="'+ink+'" stroke-width="2" stroke-dasharray="4 3" fill="none"/>'+text(105,205,'4')+text(254,205,'4'),
+        n?'Mỗi bên có 4 ô. Ô cam cách vị trí cần gấp khít '+n+' hàng. Đưa ô cam lên để thử lại.':'Cả 4 cặp ô đều trùng nhau khi gấp. Nét đứt là trục đối xứng.',
+        n?'Four tiles on each side. The orange tile is '+n+' row(s) below its matching position. Move it up.':'All four pairs match when folded. The dashed line is an axis of symmetry.');
+    });
+
+  register('m7-powers','m7-real',B('Bình phương rồi lấy căn, dấu âm đi đâu?','Square and take the square root. Where did the minus sign go?'),
+    B('Số ban đầu a','Starting number a'),[-5,5,1,-3],function(n){
+      var m=Math.abs(n),x=180+n*29, y=180+m*29;
+      var squares=repeat(m,function(i){return repeat(m,function(j){return box(180-m*10+i*20,50+j*20,19,19,teal,2);});});
+      return pair(text(180,29,'√(('+String(n).replace('-','−')+')²) = √'+m*m+' = '+m)+squares+
+        line(35,176,325,176,ink,2)+repeat(11,function(i){return line(35+i*29,170,35+i*29,182,ink,2);})+
+        dot(x,176,7,blue)+'<circle cx="'+y+'" cy="176" r="10" fill="none" stroke="'+amber+'" stroke-width="3"/>'+
+        text(35,209,'−5')+text(180,209,'0')+text(325,209,'5'),
+        'Chấm xanh là '+n+', vòng cam là '+m+'. '+(n<0?'Hai số đối nhau cách 0 bằng nhau. Căn bậc hai số học luôn không âm.':'Hai dấu trùng nhau vì số ban đầu không âm.'),
+        'Blue dot: '+n+'. Orange ring: '+m+'. '+(n<0?'Opposites are equally far from zero. The principal square root is nonnegative.':'The markers coincide because the input is nonnegative.'));
+    });
+
+  register('b8-circulation','m8-functions-graphs',B('Dừng chạy thì tim đã về nhịp ban đầu chưa?','Does heart rate return to baseline as soon as running stops?'),
+    B('Phút từ lúc bắt đầu chạy','Minutes since starting the run'),[0,8,1,4],function(n){
+      var rate=[80,110,130,140,115,100,90,85,80],x=function(i){return 58+34*i;},y=function(i){return 162-1.6*(rate[i]-80);};
+      var graph=box(58,46,102,116,'#ffedd6')+box(160,46,170,116,'#d9f4f1')+
+        line(58,162,330,162,teal,2)+line(58,46,58,162,ink,2)+text(29,168,'80')+text(29,72,'140')+
+        repeat(8,function(i){return line(x(i),y(i),x(i+1),y(i+1),i<3?amber:blue,3);})+
+        repeat(9,function(i){return text(x(i),193,i);});
+      return pair(graph+line(x(n),y(n),x(n),162,ink,2)+dot(x(n),y(n),6,ink)+text(180,29,'t = '+n+' min   ·   '+rate[n]+' bpm'),
+        'Ví dụ giả định. Phút '+n+': '+rate[n]+' nhịp/phút. '+(n<3?'Mốc ban đầu là 80 nhịp/phút.':n===3?'Bạn vừa dừng chạy.':n===8?'Đã trở về mức ban đầu.':'Đã giảm nhưng vẫn cao hơn ban đầu '+(rate[n]-80)+' nhịp/phút.'),
+        'Illustrative data. Minute '+n+': '+rate[n]+' bpm. '+(n<3?'Baseline is 80 bpm.':n===3?'The runner stops now.':n===8?'Back at baseline.':'Falling but still '+(rate[n]-80)+' bpm above baseline.'));
+    });
+
+  register('p7-light-shadow','m7-proportional',B('Đo cây bằng bóng của cọc chuẩn','Measure a tree using a reference shadow'),
+    B('Bóng cây dài gấp mấy lần bóng cọc?','Tree shadow as a multiple of the stake shadow'),[1,4,1,3],function(n){
+      function ray(x,k){return '<path d="M'+x+' '+(165-32*k)+'l'+24*k+' '+32*k+'" stroke="'+amber+'" stroke-width="2.5" stroke-dasharray="5 4"/>'+line(x,165,x+24*k,165,blue,5);}
+      return pair(line(16,168,345,168,ink,2)+box(58,133,4,32,ink)+ray(60,1)+
+        box(201,165-24*n,6,24*n,'#885038')+'<ellipse cx="204" cy="'+(165-22*n)+'" rx="'+8*n+'" ry="'+10*n+'" fill="'+teal+'"/>'+ray(204,n)+
+        text(33,142,'2 m')+text(72,195,'1.5 m',blue)+text(151,165-16*n,2*n+' m')+text(246,195,1.5*n+' m',blue),
+        'Cọc cao 2 m, bóng dài 1,5 m. Cùng góc nắng, bóng cây dài '+String(1.5*n).replace('.',',')+' m, gấp '+n+' lần. Cây cao 2 × '+n+' = '+2*n+' m.',
+        'A 2 m stake casts a 1.5 m shadow. At the same sun angle the tree shadow is '+1.5*n+' m, a factor of '+n+'. Tree height: 2 × '+n+' = '+2*n+' m.');
+    });
+
+  register('p8-pressure','m8-functions-graphs',B('Cùng lực ép, đổi diện tích đế giày','Same force, different contact area'),
+    B('Diện tích tiếp xúc (cm²)','Contact area (cm²)'),[100,400,50,200],function(n){
+      // Top view of a contact patch of fixed length. The graph uses kPa.
+      function x(a){return 161+a*.44;}
+      function y(a){return 166-1.8*(6000/a);}
+      var g=line(161,38,161,166,ink,2)+line(161,166,346,166,ink,2)+
+        repeat(60,function(i){var a=100+5*i;return line(x(a),y(a),x(a+5),y(a+5),blue,3);})+
+        line(x(n),y(n),x(n),166,amber,2)+line(161,y(n),x(n),y(n),amber,2)+dot(x(n),y(n),6,amber);
+      var pressure=6000/n;
+      return pair(text(65,25,'600 N')+box(65-n*.12,47,n*.24,120,'#85ddc4',3)+
+        text(65,193,n+' cm²')+text(181,24,'kPa')+text(308,195,'cm²')+text(138,65,'60')+
+        text(138,146,'15')+g+text(276,42,Number(pressure.toFixed(2))+' kPa',blue),
+        'Nhìn từ trên xuống, phần xanh là diện tích chịu lực. Với lực ép 600 N, diện tích '+n+' cm² = '+String(n/10000).replace('.',',')+' m². Áp suất '+(6000000%n?'≈ ':'= ')+Math.round(6000000/n)+' Pa. Chưa thể suy ra độ lún.',
+        'The green area is the contact patch seen from above. At 600 N over '+n+' cm² = '+n/10000+' m², pressure '+(6000000%n?'≈ ':'= ')+Math.round(6000000/n)+' Pa. This alone does not tell us how deep the footprint is.');
+    });
+
   KL.atlasModelPairs = function () {
     return Array.from(models.keys(),function(k){return k.split('|');});
   };

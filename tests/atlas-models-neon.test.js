@@ -88,7 +88,7 @@ test('atlasModelPairs keeps all 18 baseline models plus unique new pairs without
   const pairs = KL.atlasModelPairs();
   const keys = pairs.map((p) => [p[0], p[1]].sort().join('|'));
   assert.equal(new Set(keys).size, pairs.length, 'Duplicate pair detected');
-  assert.equal(pairs.length, 33, `Expected 33 unique pairs, got ${pairs.length}`);
+  assert.equal(pairs.length, 40, `Expected 40 unique pairs, got ${pairs.length}`);
   for (const [a, b] of pairs) {
     assert.ok(KL.nodes[a], `Unknown node ${a}`);
     assert.ok(KL.nodes[b], `Unknown node ${b}`);
@@ -316,5 +316,39 @@ test('Sector count, aligned rulers and conserved area at every slider position',
     const areas=Array.from(svg.matchAll(/<rect [^>]*width="(\d+)" height="(\d+)" [^>]*fill="#(?:92bdfd|65d6b7)"/g), m=>m[1]*m[2]/225);
     assert.equal(areas[0]+areas[1],36-n*n);
     assert.equal(areas[2]+areas[3],36-n*n);
+  }
+});
+
+test('Pond readings are a 24-hour example and echoes use a round trip',()=>{
+  const env=loadAtlas();
+  const pond=runModelStates(env,'b7-animal-exchange','m7-data').states;
+  assert.equal(pond.length,25);
+  assert.match(pond[12].svg,/18:00.*10 mg\/L/);
+  assert.match(pond[23].svg,/05:00.*4 mg\/L/);
+  for (const {n,svg} of runModelStates(env,'b7-responses','p7-sound-reflection').states){
+    assert.ok(svg.includes('÷ 2 = '+(17*n/100)+' m'));
+  }
+});
+
+test('Folds, roots, recovery, shadows and pressure keep their reference quantities',()=>{
+  const env=loadAtlas();
+  for(const {n,svg} of runModelStates(env,'m3-symmetry','m3-shapes-make').states){
+    assert.ok(svg.includes('x="180" y="'+(21+37*n)+'" width="35"'));
+    assert.equal((svg.match(/fill="#2353bc"/g)||[]).length,4);
+  }
+  for(const {n,svg} of runModelStates(env,'m7-powers','m7-real').states){
+    assert.ok(svg.includes('√'+n*n+' = '+Math.abs(n)));
+    assert.equal((svg.match(/<rect /g)||[]).length,n*n);
+  }
+  const recovery=runModelStates(env,'b8-circulation','m8-functions-graphs').states;
+  assert.match(recovery[3].svg,/140 bpm/);
+  assert.match(recovery[4].svg,/115 bpm/);
+  assert.match(recovery[8].svg,/80 bpm/);
+  for(const {n,svg} of runModelStates(env,'p7-light-shadow','m7-proportional').states){
+    assert.ok(svg.includes('l'+24*n+' '+32*n+'"'));
+    assert.ok(svg.includes('1.5 m') && svg.includes('>'+2*n+' m<'));
+  }
+  for(const {n,svg,vi} of runModelStates(env,'p8-pressure','m8-functions-graphs').states){
+    assert.ok(svg.includes('600 N') && vi.includes(Math.round(600/(n/10000))+' Pa'));
   }
 });

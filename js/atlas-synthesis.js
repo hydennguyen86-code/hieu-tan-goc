@@ -271,6 +271,11 @@
 
   // Reuse the actual lab in a disclosure. Opening it cannot change lesson progress.
   var experiments={
+    s79:['p7-speed','m7-proportional'],s80:['p8-pressure','m8-functions-graphs'],
+    s57:['s3-heat','m3-measure'],s59:['m3-symmetry','m3-shapes-make'],s60:['m3-clock','m3-roman'],
+    s64:['m7-powers','m7-real'],s73:['b7-photosynthesis','p7-light-shadow'],
+    s75:['b8-circulation','m8-functions-graphs'],s78:['p7-light-shadow','m7-proportional'],
+    s70:['b7-animal-exchange','m7-data'],s72:['b7-responses','p7-sound-reflection'],
     s40:['m7-probability','m7-rational'],s44:['p7-reflection','m7-angles'],
     s51:['p6-measuring','m6-fractions'],s52:['m8-identities','m8-factoring'],
     chemistry:['c7-atom','c7-elements'],life:['b7-photosynthesis','p7-light-shadow'],
@@ -355,6 +360,22 @@
     });
     return el;
   }
+  // Offer a concrete follow-up question rather than an unexplained related link.
+  var trails={
+    life:['s69','s70','s71'],s69:['life','s71'],s70:['life','s69'],s71:['life','s69'],
+    s15:['s72'],s18:['s72'],s72:['s15','s18','s74'],s74:['s72'],s73:['s78','s76'],s78:['s73'],s76:['s69','s73']
+  };
+  function followUp(kind){
+    if(!trails[kind]) return null;
+    return h('section.syn-next',null,[
+      bi(B('Từ đây, con muốn hiểu thêm điều gì?', 'What would you like to explore next?'),'h3'),
+      h('div.syn-index-list',null,trails[kind].map(function(id){
+        return h('a.syn-next-link',{href:'#/map/'+(id==='s15'||id==='s18'?'subject/p7-sound':'cross/7')+'/'+id},[
+          h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(id)),bi(diagrams[id].title,'strong'),ui.icon('next',18)
+        ]);
+      }))
+    ]);
+  }
   KL.synthesis = function (kind,current) {
     var data=diagrams[kind], nodes={}, paths=[];
     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -431,7 +452,7 @@
         p.to.classList.remove('syn-lit');
       });
     }},bi(B('Ẩn lời nối để tự kể lại','Hide links and retell')));
-    var frame=h('section.syn-frame',{'data-summary-map':kind},[current ? null : bi(data.title,'h2'),recall,guide,grid,bi(data.note,'p','syn-foot'),check(kind),experiment(kind)]);
+    var frame=h('section.syn-frame',{'data-summary-map':kind},[current ? null : bi(data.title,'h2'),recall,guide,grid,bi(data.note,'p','syn-foot'),check(kind),experiment(kind),followUp(kind)]);
     return frame;
   };
 })(window.KL);

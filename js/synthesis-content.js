@@ -5498,5 +5498,3225 @@ window.KL.synthesisContent = [
     "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  \n  <path d=\"M30 8 V48 M40 8 V48 M50 8 V48 M60 8 V48 M70 8 V48 M20 38 H76 M20 28 H76 M20 18 H76 M20 8 H76\" stroke=\"#e2e8f0\" stroke-width=\"0.9\"/>\n  <line x1=\"14\" y1=\"48\" x2=\"80\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"20\" y1=\"6\" x2=\"20\" y2=\"54\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  \n  <line x1=\"30\" y1=\"8\" x2=\"70\" y2=\"48\" stroke=\"#2563eb\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"20\" y1=\"38\" x2=\"52\" y2=\"6\" stroke=\"#0d9488\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"40\" y1=\"18\" x2=\"40\" y2=\"48\" stroke=\"#dc2626\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"20\" y1=\"18\" x2=\"40\" y2=\"18\" stroke=\"#dc2626\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2\"/>\n  \n  <circle cx=\"40\" cy=\"18\" r=\"3.4\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"1\"/>\n  \n  <circle cx=\"50\" cy=\"28\" r=\"2.6\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <line x1=\"47.5\" y1=\"25.5\" x2=\"52.5\" y2=\"30.5\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <line x1=\"52.5\" y1=\"25.5\" x2=\"47.5\" y2=\"30.5\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n</svg>",
     "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  \n  <line x1=\"10\" y1=\"36\" x2=\"90\" y2=\"36\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  <polygon points=\"92,36 87.5,33.5 87.5,38.5\" fill=\"#334155\"/>\n  \n  <path d=\"M14 32 V40 M28 33 V39 M42 32 V40 M56 32 V40 M70 33 V39 M84 32 V40\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  \n  \n  <path d=\"M28 14 Q49 63.5 70 14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n  \n  <circle cx=\"42\" cy=\"36\" r=\"3.6\" fill=\"#0d9488\" stroke=\"#ffffff\" stroke-width=\"1\"/>\n  <circle cx=\"56\" cy=\"36\" r=\"3.6\" fill=\"#0d9488\" stroke=\"#ffffff\" stroke-width=\"1\"/>\n  \n  <line x1=\"42\" y1=\"49\" x2=\"42\" y2=\"41.5\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <line x1=\"56\" y1=\"49\" x2=\"56\" y2=\"41.5\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n</svg>"
   }
+},
+{
+  "id": "s57",
+  "grade": 3,
+  "course": "cross",
+  "title": {
+    "vi": "Cốc có nhiều nước hơn có nhất thiết nóng hơn không?",
+    "en": "Is a cup with more water necessarily hotter?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng rót nước ấm vào hai cốc giống nhau",
+          "en": "Pour warm water into two identical cups"
+        },
+        "badge": "100 mL · 300 mL"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "blue",
+        "label": {
+          "vi": "Cốc A có 100 mL, đo được 40°C",
+          "en": "Cup A holds 100 mL and reads 40°C"
+        },
+        "badge": "100 mL · 40 °C"
+      },
+      {
+        "lesson": "s3-heat",
+        "tone": "violet",
+        "label": {
+          "vi": "Cốc B có 300 mL, vẫn là 40°C",
+          "en": "Cup B holds 300 mL and still reads 40°C"
+        },
+        "badge": "300 mL · 40 °C"
+      }
+    ],
+    [
+      {
+        "lesson": "s3-heat",
+        "tone": "mint",
+        "label": {
+          "vi": "Lượng nước khác nhau nhưng độ nóng bằng nhau",
+          "en": "Different water amounts can have the same temperature"
+        },
+        "badge": "300 mL > 100 mL · 40 °C = 40 °C"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đong bằng ca chia vạch mi-li-lít",
+        "en": "Measured with a milliliter scale"
+      },
+      {
+        "vi": "Đong lượng nước gấp ba lần cốc A",
+        "en": "Poured three times as much water as cup A"
+      }
+    ],
+    [
+      {
+        "vi": "Mi-li-lít cho biết cốc đựng nhiều hay ít",
+        "en": "Milliliters tell how much water is in the cup"
+      },
+      {
+        "vi": "Nhiệt kế cho biết nước nóng đến mức nào",
+        "en": "A thermometer tells how hot the water is"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mi-li-lít (mL) dùng để đo lượng chất lỏng, còn độ C (°C) trên nhiệt kế dùng để đo mức độ nóng hay lạnh. Hai cốc đựng lượng nước khác nhau vẫn có thể có cùng nhiệt độ nếu cùng lấy từ một nguồn nước ấm.",
+    "en": "Milliliters (mL) measure how much liquid there is, while degrees Celsius (°C) on a thermometer measure how hot or cold it is. Two cups with different amounts of water can still have the exact same temperature."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai ca nước đặt cạnh nhau, ca thứ nhất đầy hơn ca thứ hai. Muốn biết ca nào nóng hơn, con cần làm gì?",
+      "en": "Two pitchers of water sit side by side, and the first one is fuller than the second. What must you do to know which one is hotter?"
+    },
+    "choices": [
+      {
+        "vi": "Dùng nhiệt kế đo nhiệt độ nước trong cả hai ca",
+        "en": "Use a thermometer to measure the temperature in both pitchers"
+      },
+      {
+        "vi": "Nhìn mực nước cao hơn rồi chọn ca đầy hơn",
+        "en": "Look at the higher water level and pick the fuller pitcher"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mực nước cao hơn chỉ cho biết lượng nước nhiều hơn (mL), không cho biết nước nóng hơn hay nguội hơn. Chỉ khi đo bằng nhiệt kế (°C) mới so sánh được độ nóng của hai ca nước.",
+      "en": "A higher water level only shows a larger volume (mL), not a higher temperature. Only measuring with a thermometer (°C) tells which pitcher is hotter."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"16\" y=\"38\" width=\"36\" height=\"12\" rx=\"1.5\" fill=\"#60A5FA\" fill-opacity=\"0.75\"/>\n  <path d=\"M15 12 L15 50 Q15 52 17 52 L51 52 Q53 52 53 50 L53 12\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"15\" y1=\"38\" x2=\"23\" y2=\"38\" stroke=\"#1E293B\" stroke-width=\"1.6\"/>\n  <line x1=\"15\" y1=\"26\" x2=\"21\" y2=\"26\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  <line x1=\"15\" y1=\"14\" x2=\"23\" y2=\"14\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  \n  <circle cx=\"11\" cy=\"38\" r=\"2.2\" fill=\"#2563EB\"/>\n  \n  <rect x=\"70\" y=\"9\" width=\"8\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"1.6\"/>\n  <circle cx=\"74\" cy=\"46\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#1E293B\" stroke-width=\"1.6\"/>\n  <rect x=\"72\" y=\"24\" width=\"4\" height=\"20\" rx=\"1.5\" fill=\"#EF4444\"/>\n  \n  <line x1=\"78\" y1=\"14\" x2=\"83\" y2=\"14\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  <line x1=\"78\" y1=\"24\" x2=\"86\" y2=\"24\" stroke=\"#DC2626\" stroke-width=\"1.8\"/>\n  <line x1=\"78\" y1=\"34\" x2=\"83\" y2=\"34\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"62\" y1=\"24\" x2=\"70\" y2=\"24\" stroke=\"#DC2626\" stroke-width=\"1.4\" stroke-dasharray=\"2 1.5\"/>\n  <polygon points=\"88,24 93,21.5 93,26.5\" fill=\"#DC2626\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"16\" y=\"14\" width=\"36\" height=\"36\" rx=\"1.5\" fill=\"#60A5FA\" fill-opacity=\"0.75\"/>\n  <path d=\"M15 12 L15 50 Q15 52 17 52 L51 52 Q53 52 53 50 L53 12\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"15\" y1=\"38\" x2=\"21\" y2=\"38\" stroke=\"#1E293B\" stroke-width=\"1.2\"/>\n  <line x1=\"15\" y1=\"26\" x2=\"21\" y2=\"26\" stroke=\"#1E293B\" stroke-width=\"1.2\"/>\n  <line x1=\"15\" y1=\"14\" x2=\"23\" y2=\"14\" stroke=\"#1E293B\" stroke-width=\"1.6\"/>\n  \n  <circle cx=\"11\" cy=\"38\" r=\"2.2\" fill=\"#2563EB\"/>\n  <circle cx=\"11\" cy=\"26\" r=\"2.2\" fill=\"#2563EB\"/>\n  <circle cx=\"11\" cy=\"14\" r=\"2.2\" fill=\"#2563EB\"/>\n  \n  <rect x=\"70\" y=\"9\" width=\"8\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"1.6\"/>\n  <circle cx=\"74\" cy=\"46\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#1E293B\" stroke-width=\"1.6\"/>\n  <rect x=\"72\" y=\"24\" width=\"4\" height=\"20\" rx=\"1.5\" fill=\"#EF4444\"/>\n  \n  <line x1=\"78\" y1=\"14\" x2=\"83\" y2=\"14\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  <line x1=\"78\" y1=\"24\" x2=\"86\" y2=\"24\" stroke=\"#DC2626\" stroke-width=\"1.8\"/>\n  <line x1=\"78\" y1=\"34\" x2=\"83\" y2=\"34\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"62\" y1=\"24\" x2=\"70\" y2=\"24\" stroke=\"#DC2626\" stroke-width=\"1.4\" stroke-dasharray=\"2 1.5\"/>\n  <polygon points=\"88,24 93,21.5 93,26.5\" fill=\"#DC2626\"/>\n</svg>"
+  }
+},
+{
+  "id": "s58",
+  "grade": 3,
+  "course": "toan3",
+  "title": {
+    "vi": "Vì sao đôi khi phải viết chữ số 0 ở giữa thương?",
+    "en": "Why must we sometimes write a 0 in the middle of a quotient?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m3-numbers-100000",
+        "tone": "gold",
+        "label": {
+          "vi": "Chia đều 24 128 cho 4 theo từng hàng",
+          "en": "Divide 24,128 by 4 one place at a time"
+        },
+        "badge": "24 128 : 4"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-muldiv-100000",
+        "tone": "blue",
+        "label": {
+          "vi": "Hạ 1 trăm chia 4 được 0 trăm",
+          "en": "Bring down 1 hundred, 1 divided by 4 gives 0"
+        },
+        "badge": "1 < 4 → viết 0"
+      },
+      {
+        "lesson": "m3-numbers-100000",
+        "tone": "violet",
+        "label": {
+          "vi": "Đổi 1 trăm thành 10 chục rồi chia",
+          "en": "Regroup 1 hundred into 10 tens and divide"
+        },
+        "badge": "12 chục : 4 = 3 chục"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-muldiv-100000",
+        "tone": "mint",
+        "label": {
+          "vi": "Viết 0 giữ đúng hàng, thương là 6 032",
+          "en": "Zero holds the place, so the quotient is 6,032"
+        },
+        "badge": "6 032 × 4 = 24 128"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Chia xong 24 nghìn, còn 1 thẻ trăm",
+        "en": "After 24 thousands, 1 hundred remains"
+      },
+      {
+        "vi": "Không đủ 4 thẻ trăm chia đều bốn nhóm",
+        "en": "Not enough hundreds for 4 equal groups"
+      }
+    ],
+    [
+      {
+        "vi": "Ghi 0 ở cột trăm để giữ hàng",
+        "en": "Record 0 in hundreds to keep place value"
+      },
+      {
+        "vi": "Thử nhân ngược để kiểm tra lại thương",
+        "en": "Multiply back to check the quotient"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sau khi chia 24 nghìn cho 4, còn 128. Một trăm không đủ chia cho 4 nhóm mỗi nhóm một trăm. Ghi 0 ở hàng trăm, đổi 1 trăm và 2 chục thành 12 chục rồi chia tiếp.",
+    "en": "After sharing 24 thousand among 4 groups, 128 remains. One hundred cannot give each group a whole hundred. Write 0 in the hundreds place, regroup 1 hundred and 2 tens as 12 tens, and continue."
+  },
+  "check": {
+    "question": {
+      "vi": "Một bạn tính 16 124 : 4 và viết kết quả là 431. Làm sao nhận ra ngay thương này sai mà chưa cần đặt tính lại?",
+      "en": "A student computes 16,124 ÷ 4 and writes 431. How can you spot immediately that this quotient is wrong without redoing the long division?"
+    },
+    "choices": [
+      {
+        "vi": "Nhìn chữ số cuối là 1 nên đoán phép chia có dư",
+        "en": "Look at the last digit 1 and guess there is a remainder"
+      },
+      {
+        "vi": "Ước lượng 431 × 4 chỉ hơn 1 600, nhỏ hơn nhiều 16 124",
+        "en": "Estimate 431 × 4 is just over 1,600, far below 16,124"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Nhân ngược 431 × 4 = 1 724, nhỏ hơn 16 124 gần 10 lần vì bạn đã quên viết chữ số 0 ở hàng trăm. Thương đúng phải là 4 031 vì 4 031 × 4 = 16 124.",
+      "en": "Multiplying back gives 431 × 4 = 1,724, almost ten times smaller than 16,124 because the 0 in the hundreds place was skipped. The true quotient is 4,031 since 4,031 × 4 = 16,124."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"8\" y=\"18\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.6\"/>\n  <line x1=\"13.3\" y1=\"18\" x2=\"13.3\" y2=\"34\" stroke=\"#1D4ED8\" stroke-width=\"0.7\" stroke-opacity=\"0.5\"/>\n  <line x1=\"18.6\" y1=\"18\" x2=\"18.6\" y2=\"34\" stroke=\"#1D4ED8\" stroke-width=\"0.7\" stroke-opacity=\"0.5\"/>\n  <line x1=\"8\" y1=\"23.3\" x2=\"24\" y2=\"23.3\" stroke=\"#1D4ED8\" stroke-width=\"0.7\" stroke-opacity=\"0.5\"/>\n  <line x1=\"8\" y1=\"28.6\" x2=\"24\" y2=\"28.6\" stroke=\"#1D4ED8\" stroke-width=\"0.7\" stroke-opacity=\"0.5\"/>\n  \n  <line x1=\"27\" y1=\"26\" x2=\"43\" y2=\"26\" stroke=\"#EF4444\" stroke-width=\"1.6\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"33\" y1=\"22\" x2=\"39\" y2=\"30\" stroke=\"#EF4444\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"39\" y1=\"22\" x2=\"33\" y2=\"30\" stroke=\"#EF4444\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"47\" y=\"8\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  <rect x=\"72\" y=\"8\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  <rect x=\"47\" y=\"27\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  <rect x=\"72\" y=\"27\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  \n  <circle cx=\"57.5\" cy=\"15.5\" r=\"4\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.6\" stroke-dasharray=\"2 1.5\"/>\n  <circle cx=\"82.5\" cy=\"15.5\" r=\"4\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.6\" stroke-dasharray=\"2 1.5\"/>\n  <circle cx=\"57.5\" cy=\"34.5\" r=\"4\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.6\" stroke-dasharray=\"2 1.5\"/>\n  <circle cx=\"82.5\" cy=\"34.5\" r=\"4\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.6\" stroke-dasharray=\"2 1.5\"/>\n  \n  <rect x=\"10\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"1.2\"/>\n  <rect x=\"31\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#FEE2E2\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  <circle cx=\"40\" cy=\"50\" r=\"2.4\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  <rect x=\"52\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#E2E8F0\" stroke=\"#94A3B8\" stroke-width=\"1.1\"/>\n  <rect x=\"73\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#E2E8F0\" stroke=\"#94A3B8\" stroke-width=\"1.1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <g fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"0.6\">\n    <rect x=\"7\" y=\"10\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"10.2\" y=\"10\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"13.4\" y=\"10\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"16.6\" y=\"10\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"19.8\" y=\"10\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"7\" y=\"26\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"10.2\" y=\"26\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"13.4\" y=\"26\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"16.6\" y=\"26\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"19.8\" y=\"26\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n  </g>\n  <g fill=\"#A78BFA\" stroke=\"#6D28D9\" stroke-width=\"0.6\">\n    <rect x=\"24\" y=\"26\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n    <rect x=\"27.2\" y=\"26\" width=\"2.2\" height=\"14\" rx=\"0.5\"/>\n  </g>\n  \n  <line x1=\"32\" y1=\"25\" x2=\"43\" y2=\"25\" stroke=\"#059669\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"45,25 40.5,22.2 40.5,27.8\" fill=\"#059669\"/>\n  \n  <rect x=\"47\" y=\"8\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n  <rect x=\"72\" y=\"8\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n  <rect x=\"47\" y=\"27\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n  <rect x=\"72\" y=\"27\" width=\"21\" height=\"15\" rx=\"2.5\" fill=\"#FFFFFF\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n  <g fill=\"#7C3AED\">\n    <rect x=\"52\" y=\"10.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"56.2\" y=\"10.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"60.4\" y=\"10.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"77\" y=\"10.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"81.2\" y=\"10.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"85.4\" y=\"10.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"52\" y=\"29.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"56.2\" y=\"29.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"60.4\" y=\"29.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"77\" y=\"29.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"81.2\" y=\"29.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n    <rect x=\"85.4\" y=\"29.5\" width=\"2.6\" height=\"10\" rx=\"0.6\"/>\n  </g>\n  \n  <rect x=\"10\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"1.2\"/>\n  <rect x=\"31\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#FEE2E2\" stroke=\"#DC2626\" stroke-width=\"1.4\"/>\n  <circle cx=\"40\" cy=\"50\" r=\"2.4\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"1.4\"/>\n  <rect x=\"52\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#DDD6FE\" stroke=\"#6D28D9\" stroke-width=\"1.2\"/>\n  <rect x=\"73\" y=\"46\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"#A7F3D0\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n</svg>"
+  }
+},
+{
+  "id": "s59",
+  "grade": 3,
+  "course": "toan3",
+  "title": {
+    "vi": "Hai nửa có cùng số ô vuông có nhất thiết gấp khớp nhau không?",
+    "en": "Do two halves with the same number of grid squares always fold to match?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m3-shapes-make",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai hình ghép đều có 4 ô mỗi nửa",
+          "en": "Both grid shapes have 4 squares on each half"
+        },
+        "badge": "4 ô | 4 ô"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-symmetry",
+        "tone": "blue",
+        "label": {
+          "vi": "Hình A gấp dọc trục, mọi ô chồng khít",
+          "en": "Shape A folds along the axis with every square matching"
+        },
+        "badge": "Khớp 4/4 ô"
+      },
+      {
+        "lesson": "m3-shapes-make",
+        "tone": "violet",
+        "label": {
+          "vi": "Hình B gấp dọc trục, hai ô bị lệch",
+          "en": "Shape B folds along the axis with two squares misaligned"
+        },
+        "badge": "Lệch vị trí ô"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-symmetry",
+        "tone": "mint",
+        "label": {
+          "vi": "Bằng số ô chưa đủ, phải đúng vị trí",
+          "en": "Equal square counts are not enough without matching positions"
+        },
+        "badge": "Đối xứng = khớp vị trí"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi ô bên trái có ô soi gương",
+        "en": "Every left square has a mirror square across the fold"
+      },
+      {
+        "vi": "Đếm vẫn đủ 4 ô nhưng đặt lệch hàng",
+        "en": "Still 4 squares on each side, but placed in different rows"
+      }
+    ],
+    [
+      {
+        "vi": "Hai nửa chồng khít nên hình có đối xứng",
+        "en": "Matching halves mean the shape is symmetric"
+      },
+      {
+        "vi": "Hai nửa không chồng khít nên chưa đối xứng",
+        "en": "Mismatched halves mean the fold is not a symmetry axis"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai nửa có cùng số ô vuông chỉ chứng tỏ diện tích hai bên bằng nhau. Để một đường gấp là trục đối xứng, khi gấp đôi theo đường đó, từng ô vuông bên này phải chồng khít đúng vị trí từng ô vuông bên kia.",
+    "en": "Having the same number of grid squares on both sides only means the two halves have equal area. For a fold line to be an axis of symmetry, every square on one side must land exactly on top of a matching square on the other side."
+  },
+  "check": {
+    "question": {
+      "vi": "Một hình trên giấy ô vuông có đường gấp chia thành hai nửa đều gồm 6 ô vuông. Ta có kết luận ngay đường gấp đó là trục đối xứng không?",
+      "en": "A fold line divides a grid shape into two halves of 6 squares each. Can we conclude right away that this fold line is an axis of symmetry?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì hai nửa có số ô vuông bằng nhau",
+        "en": "Yes, because both halves have the same number of squares"
+      },
+      {
+        "vi": "Chưa, vì còn phải kiểm tra các ô có gấp khớp nhau không",
+        "en": "Not yet, because we must check whether the squares fold to match"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hai nửa có cùng 6 ô vuông vẫn có thể đặt lệch hàng hoặc lệch cột nên khi gấp lại không chồng khít. Muốn kết luận đối xứng, phải kiểm tra vị trí đối chiếu của từng ô qua đường gấp.",
+      "en": "Two halves of 6 squares can still sit in mismatched rows or columns and fail to overlap when folded. Symmetry requires checking each square's mirror position across the fold."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <g stroke=\"#CBD5E1\" stroke-width=\"0.8\" fill=\"none\">\n    <rect x=\"17\" y=\"8\" width=\"66\" height=\"44\"/>\n    <line x1=\"28\" y1=\"8\" x2=\"28\" y2=\"52\"/>\n    <line x1=\"39\" y1=\"8\" x2=\"39\" y2=\"52\"/>\n    <line x1=\"61\" y1=\"8\" x2=\"61\" y2=\"52\"/>\n    <line x1=\"72\" y1=\"8\" x2=\"72\" y2=\"52\"/>\n    <line x1=\"17\" y1=\"19\" x2=\"83\" y2=\"19\"/>\n    <line x1=\"17\" y1=\"30\" x2=\"83\" y2=\"30\"/>\n    <line x1=\"17\" y1=\"41\" x2=\"83\" y2=\"41\"/>\n  </g>\n  \n  <g fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.2\">\n    <rect x=\"28\" y=\"8\" width=\"11\" height=\"11\"/>\n    <rect x=\"39\" y=\"8\" width=\"11\" height=\"11\"/>\n    <rect x=\"39\" y=\"19\" width=\"11\" height=\"11\"/>\n    <rect x=\"39\" y=\"30\" width=\"11\" height=\"11\"/>\n  </g>\n  \n  <g fill=\"#34D399\" stroke=\"#047857\" stroke-width=\"1.2\">\n    <rect x=\"50\" y=\"8\" width=\"11\" height=\"11\"/>\n    <rect x=\"61\" y=\"8\" width=\"11\" height=\"11\"/>\n    <rect x=\"50\" y=\"19\" width=\"11\" height=\"11\"/>\n    <rect x=\"50\" y=\"30\" width=\"11\" height=\"11\"/>\n  </g>\n  \n  <line x1=\"50\" y1=\"4\" x2=\"50\" y2=\"56\" stroke=\"#DC2626\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/>\n  \n  <path d=\"M33.5 13.5 Q50 3 66.5 13.5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  <circle cx=\"33.5\" cy=\"13.5\" r=\"2\" fill=\"#1D4ED8\"/>\n  <circle cx=\"66.5\" cy=\"13.5\" r=\"2\" fill=\"#047857\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <g stroke=\"#CBD5E1\" stroke-width=\"0.8\" fill=\"none\">\n    <rect x=\"17\" y=\"8\" width=\"66\" height=\"44\"/>\n    <line x1=\"28\" y1=\"8\" x2=\"28\" y2=\"52\"/>\n    <line x1=\"39\" y1=\"8\" x2=\"39\" y2=\"52\"/>\n    <line x1=\"61\" y1=\"8\" x2=\"61\" y2=\"52\"/>\n    <line x1=\"72\" y1=\"8\" x2=\"72\" y2=\"52\"/>\n    <line x1=\"17\" y1=\"19\" x2=\"83\" y2=\"19\"/>\n    <line x1=\"17\" y1=\"30\" x2=\"83\" y2=\"30\"/>\n    <line x1=\"17\" y1=\"41\" x2=\"83\" y2=\"41\"/>\n  </g>\n  \n  <g fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.2\">\n    <rect x=\"28\" y=\"8\" width=\"11\" height=\"11\"/>\n    <rect x=\"39\" y=\"8\" width=\"11\" height=\"11\"/>\n    <rect x=\"39\" y=\"19\" width=\"11\" height=\"11\"/>\n    <rect x=\"39\" y=\"30\" width=\"11\" height=\"11\"/>\n  </g>\n  \n  <g fill=\"#A78BFA\" stroke=\"#6D28D9\" stroke-width=\"1.2\">\n    <rect x=\"50\" y=\"19\" width=\"11\" height=\"11\"/>\n    <rect x=\"50\" y=\"30\" width=\"11\" height=\"11\"/>\n    <rect x=\"50\" y=\"41\" width=\"11\" height=\"11\"/>\n    <rect x=\"61\" y=\"41\" width=\"11\" height=\"11\"/>\n  </g>\n  \n  <rect x=\"50.8\" y=\"8.8\" width=\"9.4\" height=\"9.4\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.4\" stroke-dasharray=\"2 1.5\"/>\n  <rect x=\"61.8\" y=\"8.8\" width=\"9.4\" height=\"9.4\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.4\" stroke-dasharray=\"2 1.5\"/>\n  \n  <line x1=\"53\" y1=\"44\" x2=\"58\" y2=\"49\" stroke=\"#DC2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"58\" y1=\"44\" x2=\"53\" y2=\"49\" stroke=\"#DC2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"64\" y1=\"44\" x2=\"69\" y2=\"49\" stroke=\"#DC2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"69\" y1=\"44\" x2=\"64\" y2=\"49\" stroke=\"#DC2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"50\" y1=\"4\" x2=\"50\" y2=\"56\" stroke=\"#DC2626\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/>\n</svg>"
+  }
+},
+{
+  "id": "s60",
+  "grade": 3,
+  "course": "toan3",
+  "title": {
+    "vi": "Một thời điểm có thể viết theo mấy cách và khác gì khoảng thời gian?",
+    "en": "How can one time be written in different ways, and how does it differ from elapsed time?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m3-roman",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng mốc 11 giờ có thể ghi là XI",
+          "en": "The 11 o'clock mark can also be written as XI"
+        },
+        "badge": "XI = 11 giờ"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-roman",
+        "tone": "blue",
+        "label": {
+          "vi": "Kim chỉ XI và II là hai mốc giờ",
+          "en": "Hands at XI and II mark two moments in time"
+        },
+        "badge": "XI = 11:00 · II = 2:00"
+      },
+      {
+        "lesson": "m3-clock",
+        "tone": "violet",
+        "label": {
+          "vi": "Từ XI qua XII đến II là 3 giờ",
+          "en": "From XI past XII to II is 3 hours"
+        },
+        "badge": "11 → 12 → 1 → 2"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-clock",
+        "tone": "mint",
+        "label": {
+          "vi": "Mốc kết thúc II khác khoảng 3 giờ",
+          "en": "The ending mark II differs from the 3-hour span"
+        },
+        "badge": "Mốc II ≠ 3 giờ"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi kí hiệu La Mã ứng một mốc giờ",
+        "en": "Each Roman numeral matches one hour mark"
+      },
+      {
+        "vi": "Đếm từng bước giờ khi kim qua mốc XII",
+        "en": "Count each hour step as the hand passes XII"
+      }
+    ],
+    [
+      {
+        "vi": "Mốc giờ trả lời câu hỏi mấy giờ",
+        "en": "A clock mark answers what time it is"
+      },
+      {
+        "vi": "Khoảng thời gian trả lời câu hỏi bao lâu",
+        "en": "Elapsed time answers how long it lasted"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trên mặt đồng hồ số La Mã (I đến XII), XI là 11 giờ và II là 2 giờ. Khi khoảng thời gian đi qua mốc XII, ta đếm từng giờ nối tiếp (11 → 12 → 1 → 2 được 3 giờ), chứ không đọc mốc kết thúc II hay lấy 11 trừ 2.",
+    "en": "On a Roman numeral clock (I to XII), XI is 11 o'clock and II is 2 o'clock. When an interval crosses XII, count each hour forward (11 → 12 → 1 → 2 gives 3 hours) rather than reading the ending mark II or subtracting 11 − 2."
+  },
+  "check": {
+    "question": {
+      "vi": "Một buổi ngoại khóa bắt đầu lúc kim giờ chỉ số X buổi sáng và kết thúc lúc kim giờ chỉ số I buổi chiều. Buổi ngoại khóa kéo dài mấy giờ?",
+      "en": "A field trip starts when the hour hand points to X in the morning and ends when it points to I in the afternoon. How many hours did it last?"
+    },
+    "choices": [
+      {
+        "vi": "3 giờ, vì đếm qua mốc XII từ 10 giờ đến 1 giờ chiều",
+        "en": "3 hours, counting past XII from 10 o'clock to 1 p.m."
+      },
+      {
+        "vi": "9 giờ, vì lấy mốc 10 giờ trừ đi mốc 1 giờ",
+        "en": "9 hours, by subtracting 1 o'clock from 10 o'clock"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Số X là 10 giờ sáng và số I buổi chiều là 1 giờ chiều. Đếm qua mốc XII gồm từ 10 đến 11 (1 giờ), 11 đến 12 (2 giờ), 12 đến 1 (3 giờ). Lấy 10 trừ 1 là sai vì thời gian đi xuôi qua 12 giờ.",
+      "en": "X is 10 a.m. and afternoon I is 1 p.m. Counting forward past XII gives 10→11, 11→12, and 12→1, totaling 3 hours. Subtracting 10 − 1 ignores crossing 12 o'clock."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <circle cx=\"50\" cy=\"30\" r=\"23\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\"/>\n  \n  <line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"12.5\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"72\" y1=\"30\" x2=\"67.5\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"50\" y1=\"52\" x2=\"50\" y2=\"47.5\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"28\" y1=\"30\" x2=\"32.5\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"60\" cy=\"12.7\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"67.3\" cy=\"20\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"67.3\" cy=\"40\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"60\" cy=\"47.3\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"40\" cy=\"47.3\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"32.7\" cy=\"40\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"32.7\" cy=\"20\" r=\"1.2\" fill=\"#64748B\"/>\n  \n  <circle cx=\"40\" cy=\"12.7\" r=\"3.2\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  \n  <line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"13\" stroke=\"#64748B\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"50\" y1=\"30\" x2=\"43.5\" y2=\"18.7\" stroke=\"#2563EB\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"2.2\" fill=\"#1E293B\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <circle cx=\"50\" cy=\"30\" r=\"23\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\"/>\n  \n  <path d=\"M50 30 L40 12.7 A20 20 0 0 1 67.3 20 Z\" fill=\"#34D399\" fill-opacity=\"0.35\"/>\n  \n  <path d=\"M40 12.7 A20 20 0 0 1 67.3 20\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"12.5\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"72\" y1=\"30\" x2=\"67.5\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"50\" y1=\"52\" x2=\"50\" y2=\"47.5\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"28\" y1=\"30\" x2=\"32.5\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"67.3\" cy=\"40\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"60\" cy=\"47.3\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"40\" cy=\"47.3\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"32.7\" cy=\"40\" r=\"1.2\" fill=\"#64748B\"/>\n  <circle cx=\"32.7\" cy=\"20\" r=\"1.2\" fill=\"#64748B\"/>\n  \n  <circle cx=\"40\" cy=\"12.7\" r=\"2.6\" fill=\"#2563EB\"/>\n  <circle cx=\"50\" cy=\"10\" r=\"2.4\" fill=\"#059669\"/>\n  <circle cx=\"60\" cy=\"12.7\" r=\"2.4\" fill=\"#059669\"/>\n  <circle cx=\"67.3\" cy=\"20\" r=\"3\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  \n  <line x1=\"50\" y1=\"30\" x2=\"43.5\" y2=\"18.7\" stroke=\"#2563EB\" stroke-width=\"1.6\" stroke-dasharray=\"2.2 1.8\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"50\" y1=\"30\" x2=\"61.3\" y2=\"23.5\" stroke=\"#7C3AED\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"2.2\" fill=\"#1E293B\"/>\n</svg>"
+  }
+},
+{
+  "id": "s61",
+  "grade": 3,
+  "course": "tnxh3",
+  "title": {
+    "vi": "Cùng là thước nhựa, vì sao lúc không hút giấy, lúc lại có thể hút?",
+    "en": "With the same plastic ruler, why does it not attract paper at first yet can after rubbing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s3-materials",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng thước nhựa đặt gần các mảnh giấy nhỏ",
+          "en": "The same plastic ruler held near small paper bits"
+        },
+        "badge": "Cùng vật liệu · cùng khoảng cách"
+      }
+    ],
+    [
+      {
+        "lesson": "s3-materials",
+        "tone": "blue",
+        "label": {
+          "vi": "Chưa cọ xát, mảnh giấy vẫn nằm yên",
+          "en": "Without rubbing, the paper bits stay still"
+        },
+        "badge": "Chưa cọ xát"
+      },
+      {
+        "lesson": "s3-static",
+        "tone": "violet",
+        "label": {
+          "vi": "Sau khi cọ xát, thước có thể hút giấy",
+          "en": "After rubbing, the ruler can attract paper bits"
+        },
+        "badge": "Đã cọ xát"
+      }
+    ],
+    [
+      {
+        "lesson": "s3-static",
+        "tone": "mint",
+        "label": {
+          "vi": "Chỉ biết vật liệu nhựa chưa đủ để đoán",
+          "en": "Knowing the material is plastic is not enough to predict"
+        },
+        "badge": "Vật liệu + trạng thái"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đưa thẳng thước nhựa lại gần mảnh giấy",
+        "en": "Bring the unrubbed plastic ruler close to paper"
+      },
+      {
+        "vi": "Cọ xát thước vào khăn khô rồi đưa gần",
+        "en": "Rub the ruler with a dry cloth, then hold it near"
+      }
+    ],
+    [
+      {
+        "vi": "Thước nhựa bình thường không tự hút giấy",
+        "en": "An ordinary plastic ruler does not attract paper on its own"
+      },
+      {
+        "vi": "Cọ xát tạo tĩnh điện, khác với nam châm",
+        "en": "Rubbing creates static charge, unlike a magnet"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cùng một chiếc thước nhựa, cùng các mảnh giấy và cùng khoảng cách, nhưng trước khi cọ xát giấy nằm yên còn sau khi cọ xát vào khăn khô thước có thể hút giấy nhẹ nhờ tĩnh điện. Hiện tượng này khác với nam châm hút sắt và phụ thuộc vào trạng thái đã cọ xát hay chưa.",
+    "en": "With the same plastic ruler, paper bits, and distance, the paper stays still before rubbing, while rubbing on a dry cloth can let the ruler attract light paper through static electricity. Unlike a magnet, plastic does not always attract on its own."
+  },
+  "check": {
+    "question": {
+      "vi": "Một bạn thấy thước nhựa của mình hút được giấy vụn nên nói mọi đồ bằng nhựa lúc nào cũng hút giấy như nam châm. Nhận xét nào đúng hơn?",
+      "en": "A student sees a plastic ruler pick up paper scraps and claims all plastic objects always attract paper like magnets. Which statement is more accurate?"
+    },
+    "choices": [
+      {
+        "vi": "Chưa đúng, vì thước nhựa chỉ có thể hút giấy sau khi cọ xát",
+        "en": "Not accurate, because plastic can attract paper only after rubbing"
+      },
+      {
+        "vi": "Đúng, vì bản thân chất liệu nhựa luôn có sẵn lực hút như nam châm",
+        "en": "Accurate, because plastic always has built-in magnetic pull"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cọ xát có thể làm thước nhựa nhiễm điện. Khi đó thước có thể hút giấy nhỏ ở gần. Chỉ biết thước làm bằng nhựa chưa đủ để kết luận.",
+      "en": "Rubbing can charge a plastic ruler, which may then attract small pieces of paper nearby. The material alone cannot tell us whether this will happen."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"12\" y=\"13\" width=\"68\" height=\"9\" rx=\"1.8\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.5\"/>\n  <g stroke=\"#1E3A8A\" stroke-width=\"1\">\n    <line x1=\"20\" y1=\"13\" x2=\"20\" y2=\"17\"/>\n    <line x1=\"28\" y1=\"13\" x2=\"28\" y2=\"16\"/>\n    <line x1=\"36\" y1=\"13\" x2=\"36\" y2=\"17\"/>\n    <line x1=\"44\" y1=\"13\" x2=\"44\" y2=\"16\"/>\n    <line x1=\"52\" y1=\"13\" x2=\"52\" y2=\"17\"/>\n    <line x1=\"60\" y1=\"13\" x2=\"60\" y2=\"16\"/>\n    <line x1=\"68\" y1=\"13\" x2=\"68\" y2=\"17\"/>\n  </g>\n  \n  <line x1=\"87\" y1=\"22\" x2=\"87\" y2=\"48\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"84\" y1=\"22\" x2=\"90\" y2=\"22\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  <line x1=\"84\" y1=\"48\" x2=\"90\" y2=\"48\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  \n  <line x1=\"10\" y1=\"50\" x2=\"82\" y2=\"50\" stroke=\"#94A3B8\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <g fill=\"#FEF08A\" stroke=\"#CA8A04\" stroke-width=\"1.1\">\n    <rect x=\"17\" y=\"46\" width=\"8\" height=\"3.5\" rx=\"0.8\"/>\n    <rect x=\"29\" y=\"46\" width=\"8\" height=\"3.5\" rx=\"0.8\"/>\n    <rect x=\"41\" y=\"46\" width=\"8\" height=\"3.5\" rx=\"0.8\"/>\n    <rect x=\"53\" y=\"46\" width=\"8\" height=\"3.5\" rx=\"0.8\"/>\n    <rect x=\"65\" y=\"46\" width=\"8\" height=\"3.5\" rx=\"0.8\"/>\n  </g>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"12\" y=\"13\" width=\"68\" height=\"9\" rx=\"1.8\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.5\"/>\n  <g stroke=\"#1E3A8A\" stroke-width=\"1\">\n    <line x1=\"20\" y1=\"13\" x2=\"20\" y2=\"17\"/>\n    <line x1=\"28\" y1=\"13\" x2=\"28\" y2=\"16\"/>\n    <line x1=\"36\" y1=\"13\" x2=\"36\" y2=\"17\"/>\n    <line x1=\"44\" y1=\"13\" x2=\"44\" y2=\"16\"/>\n    <line x1=\"52\" y1=\"13\" x2=\"52\" y2=\"17\"/>\n    <line x1=\"60\" y1=\"13\" x2=\"60\" y2=\"16\"/>\n    <line x1=\"68\" y1=\"13\" x2=\"68\" y2=\"17\"/>\n  </g>\n  \n  <path d=\"M24 8 L26 10.5 L28 8\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <path d=\"M44 7.5 L46 10.5 L48 7.5\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <path d=\"M64 8 L66 10.5 L68 8\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"87\" y1=\"22\" x2=\"87\" y2=\"48\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"84\" y1=\"22\" x2=\"90\" y2=\"22\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  <line x1=\"84\" y1=\"48\" x2=\"90\" y2=\"48\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n  \n  <line x1=\"10\" y1=\"50\" x2=\"82\" y2=\"50\" stroke=\"#94A3B8\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"33\" y1=\"45\" x2=\"33\" y2=\"30\" stroke=\"#7C3AED\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"45\" y1=\"45\" x2=\"45\" y2=\"27\" stroke=\"#7C3AED\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"57\" y1=\"45\" x2=\"57\" y2=\"31\" stroke=\"#7C3AED\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  \n  <g fill=\"#FEF08A\" stroke=\"#CA8A04\" stroke-width=\"1.1\">\n    <rect x=\"17\" y=\"46\" width=\"8\" height=\"3.5\" rx=\"0.8\"/>\n    <rect x=\"65\" y=\"46\" width=\"8\" height=\"3.5\" rx=\"0.8\"/>\n    <rect x=\"29\" y=\"25\" width=\"8\" height=\"3.5\" rx=\"0.8\" transform=\"rotate(-12 33 26.7)\"/>\n    <rect x=\"41\" y=\"23\" width=\"8\" height=\"3.5\" rx=\"0.8\" transform=\"rotate(8 45 24.7)\"/>\n    <rect x=\"53\" y=\"26\" width=\"8\" height=\"3.5\" rx=\"0.8\" transform=\"rotate(-8 57 27.7)\"/>\n  </g>\n</svg>"
+  }
+},
+{
+  "id": "s62",
+  "grade": 3,
+  "course": "tnxh3",
+  "title": {
+    "vi": "Nghe cùng một hiệu lệnh, vì sao lúc mệt ta có thể phản ứng chậm hơn?",
+    "en": "Hearing the same signal, why might someone react more slowly when tired?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s3-nervous",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng nghe một tiếng còi trong trò chơi",
+          "en": "Hearing the exact same whistle cue in a game"
+        },
+        "badge": "Cùng hiệu lệnh"
+      }
+    ],
+    [
+      {
+        "lesson": "s3-nervous",
+        "tone": "blue",
+        "label": {
+          "vi": "Khi tỉnh táo, thần kinh xử lí nhanh",
+          "en": "When well-rested, the nervous system processes quickly"
+        },
+        "badge": "Tỉnh táo → nhanh"
+      },
+      {
+        "lesson": "s3-harmful",
+        "tone": "violet",
+        "label": {
+          "vi": "Khi mệt, con có thể phản ứng chậm hơn",
+          "en": "When tired, you may react more slowly"
+        },
+        "badge": "Mệt mỏi → chậm hơn"
+      }
+    ],
+    [
+      {
+        "lesson": "s3-harmful",
+        "tone": "mint",
+        "label": {
+          "vi": "Nghỉ ngơi đủ giúp cơ quan thần kinh khỏe",
+          "en": "Enough rest helps keep the nervous system healthy"
+        },
+        "badge": "Ngủ đủ · tránh chất hại"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tai nhận tín hiệu rồi gửi về não",
+        "en": "The ear picks up the cue and signals the brain"
+      },
+      {
+        "vi": "Thiếu nghỉ ngơi làm cơ thể dễ mệt",
+        "en": "Too little rest leaves the body feeling tired"
+      }
+    ],
+    [
+      {
+        "vi": "Não phát lệnh nhanh giúp tay bắt kịp",
+        "en": "The brain sends a prompt command so the hand reacts"
+      },
+      {
+        "vi": "Phản ứng chậm hơn dễ lỡ nhịp trò chơi",
+        "en": "A slower response makes it easier to miss the cue"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khi nghe hiệu lệnh, tai tiếp nhận âm thanh, cơ quan thần kinh xử lí và điều khiển tay chân cử động. Lúc cơ thể mệt mỏi hoặc chịu tác động của thói quen có hại, quá trình xử lí này có thể chậm hơn so với lúc tỉnh táo.",
+    "en": "When you hear a cue, the ear receives the sound, the nervous system processes it, and it guides your movement. When you are tired or affected by harmful habits, this response can be slower than when you are well-rested."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong một lượt chơi bắt bóng, Nam chậm hơn Lan một chút. Ta có nên kết luận ngay Nam đang thiếu ngủ không?",
+      "en": "In one round of a catch game, Nam reacts slightly slower than Lan. Should we conclude right away that Nam is sleep-deprived?"
+    },
+    "choices": [
+      {
+        "vi": "Nên, vì cứ phản ứng chậm một lần là chắc chắn do thiếu ngủ",
+        "en": "Yes, because reacting slowly once proves lack of sleep"
+      },
+      {
+        "vi": "Chưa nên, vì một lần quan sát chưa đủ, còn có thể do mất tập trung",
+        "en": "Not yet, because one observation is not enough and distraction could explain it"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một lần phản ứng chậm có thể do nhiều nguyên nhân như đang nhìn hướng khác, chưa quen luật chơi hoặc vừa chạy mệt. Không thể chỉ dựa vào một lần quan sát để kết luận ngay nguyên nhân.",
+      "en": "A single slow reaction can have many causes, such as looking away, learning the rules, or just running. One observation alone is not enough to prove the cause."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  \n  <path d=\"M6 19 A7 7 0 0 1 6 29\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"16\" cy=\"24\" r=\"7.5\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n  <path d=\"M14.5 20.5 C18 20.5 18.5 24 16 25.5 C14.5 26.5 15 28 16.5 28\" fill=\"none\" stroke=\"#B45309\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"25.5\" y1=\"24\" x2=\"37.5\" y2=\"24\" stroke=\"#059669\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"40,24 35.5,21 35.5,27\" fill=\"#059669\"/>\n  \n  <circle cx=\"50\" cy=\"24\" r=\"8.5\" fill=\"#DBEAFE\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n  <path d=\"M46 24 C46 20 50 19.5 50 22 C50 19.5 54 20 54 24 C54 27 51 28 50 26.5 C49 28 46 27 46 24 Z\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"60.5\" y1=\"24\" x2=\"72.5\" y2=\"24\" stroke=\"#059669\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"75,24 70.5,21 70.5,27\" fill=\"#059669\"/>\n  \n  <circle cx=\"84\" cy=\"24\" r=\"7.5\" fill=\"#D1FAE5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n  <path d=\"M81 26 L81 21 M83.5 26 L83.5 19.5 M86 26 L86 20.5 M81 25.5 Q84 28.5 87 25.5\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"14\" y=\"43\" width=\"72\" height=\"7\" rx=\"3.5\" fill=\"#E2E8F0\"/>\n  <rect x=\"14\" y=\"43\" width=\"24\" height=\"7\" rx=\"3.5\" fill=\"#10B981\"/>\n  <line x1=\"26\" y1=\"43\" x2=\"26\" y2=\"50\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  \n  <path d=\"M6 19 A7 7 0 0 1 6 29\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"16\" cy=\"24\" r=\"7.5\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n  <path d=\"M14.5 20.5 C18 20.5 18.5 24 16 25.5 C14.5 26.5 15 28 16.5 28\" fill=\"none\" stroke=\"#B45309\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"25.5\" y1=\"24\" x2=\"37.5\" y2=\"24\" stroke=\"#7C3AED\" stroke-width=\"1.8\" stroke-dasharray=\"2.5 2.5\" stroke-linecap=\"round\"/>\n  <polygon points=\"40,24 36,21.5 36,26.5\" fill=\"#7C3AED\"/>\n  \n  <circle cx=\"50\" cy=\"24\" r=\"8.5\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n  <path d=\"M46 24 C46 20 50 19.5 50 22 C50 19.5 54 20 54 24 C54 27 51 28 50 26.5 C49 28 46 27 46 24 Z\" fill=\"#C4B5FD\" stroke=\"#6D28D9\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"60.5\" y1=\"24\" x2=\"72.5\" y2=\"24\" stroke=\"#7C3AED\" stroke-width=\"1.8\" stroke-dasharray=\"2.5 2.5\" stroke-linecap=\"round\"/>\n  <polygon points=\"75,24 71,21.5 71,26.5\" fill=\"#7C3AED\"/>\n  \n  <circle cx=\"84\" cy=\"24\" r=\"7.5\" fill=\"#F3E8FF\" stroke=\"#7C3AED\" stroke-width=\"1.5\"/>\n  <path d=\"M81 26 L81 21 M83.5 26 L83.5 19.5 M86 26 L86 20.5 M81 25.5 Q84 28.5 87 25.5\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"14\" y=\"43\" width=\"72\" height=\"7\" rx=\"3.5\" fill=\"#E2E8F0\"/>\n  <rect x=\"14\" y=\"43\" width=\"60\" height=\"7\" rx=\"3.5\" fill=\"#8B5CF6\"/>\n  <line x1=\"26\" y1=\"43\" x2=\"26\" y2=\"50\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n  <line x1=\"38\" y1=\"43\" x2=\"38\" y2=\"50\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n  <line x1=\"50\" y1=\"43\" x2=\"50\" y2=\"50\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n  <line x1=\"62\" y1=\"43\" x2=\"62\" y2=\"50\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n</svg>"
+  }
+},
+{
+  "id": "s63",
+  "grade": 3,
+  "course": "tnxh3",
+  "title": {
+    "vi": "Trong cùng một đới khí hậu, hai nơi có thể có địa hình khác nhau không?",
+    "en": "Within the same climate zone, can two places have different landforms?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s3-climate-zones",
+        "tone": "gold",
+        "label": {
+          "vi": "Nơi A và nơi B cùng thuộc đới nóng",
+          "en": "Place A and Place B are both in the warm zone"
+        },
+        "badge": "Cùng đới khí hậu"
+      }
+    ],
+    [
+      {
+        "lesson": "s3-climate-zones",
+        "tone": "blue",
+        "label": {
+          "vi": "Cả hai đều nằm gần đường xích đạo",
+          "en": "Both places lie near the equator on Earth"
+        },
+        "badge": "Vị trí trên Trái Đất"
+      },
+      {
+        "lesson": "s3-landforms",
+        "tone": "violet",
+        "label": {
+          "vi": "Nơi A là đồng bằng, nơi B là núi",
+          "en": "Place A is a flat plain while Place B is mountainous"
+        },
+        "badge": "Bề mặt khác nhau"
+      }
+    ],
+    [
+      {
+        "lesson": "s3-landforms",
+        "tone": "mint",
+        "label": {
+          "vi": "Đới khí hậu khác với dạng địa hình",
+          "en": "Climate zone and landform are two different features"
+        },
+        "badge": "Khí hậu ≠ địa hình"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xác định vị trí theo dải quanh Trái Đất",
+        "en": "Locate places by their climate band around Earth"
+      },
+      {
+        "vi": "Quan sát bề mặt đất cao thấp khác nhau",
+        "en": "Compare high and low shapes of the land surface"
+      }
+    ],
+    [
+      {
+        "vi": "Cùng dải gần xích đạo nên chung đới nóng",
+        "en": "Same equatorial band means the same warm zone"
+      },
+      {
+        "vi": "Cùng một đới vẫn có đồng bằng và núi",
+        "en": "One climate zone can contain both plains and mountains"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đới khí hậu được chia theo vị trí các dải quanh Trái Đất và đặc điểm thời tiết nhiều năm, còn địa hình là hình dạng bề mặt đất như đồng bằng, đồi, núi hay cao nguyên. Vì vậy, hai nơi trong cùng một đới khí hậu vẫn có thể có địa hình rất khác nhau.",
+    "en": "Climate zones depend on position in bands around Earth and long-term weather patterns, whereas landforms describe the shape of the ground such as plains, hills, or mountains. Two places in the same climate zone can therefore have very different landforms."
+  },
+  "check": {
+    "question": {
+      "vi": "Một địa phương có nhiều đồi núi cao và hôm nay trời rất nắng. Chỉ dựa vào hai chi tiết đó, ta có kết luận ngay nơi ấy thuộc đới lạnh hay đới nóng không?",
+      "en": "A region has high mountains and today is very sunny. Using only those two clues, can we immediately decide whether it is in a cold zone or a warm zone?"
+    },
+    "choices": [
+      {
+        "vi": "Có, vì cứ có núi cao là thuộc đới lạnh hoặc cứ nắng là đới nóng",
+        "en": "Yes, because high mountains mean a cold zone and a sunny day means a warm zone"
+      },
+      {
+        "vi": "Không, vì phải xem vị trí trên Trái Đất và thời tiết nhiều năm",
+        "en": "No, because we must check its band on Earth and its multi-year weather"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đồi núi là dạng địa hình, còn một ngày nắng chỉ là thời tiết nhất thời. Muốn xác định đới khí hậu, cần biết vị trí nơi đó nằm ở dải nào trên Trái Đất và đặc điểm thời tiết lặp lại trong nhiều năm.",
+      "en": "Mountains describe landform, and one sunny day is only short-term weather. Determining a climate zone requires knowing its position on Earth and its weather patterns over many years."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"23\" fill=\"#BAE6FD\"/><path fill=\"#A7F3D0\" d=\"M33.47728835814169 14H66.52271164185831A23 23 0 0 1 66.52271164185831 46H33.47728835814169A23 23 0 0 1 33.47728835814169 14Z\"/><path fill=\"#FDE68A\" d=\"M28.091097699793355 23H71.90890230020665A23 23 0 0 1 71.90890230020665 37H28.091097699793355A23 23 0 0 1 28.091097699793355 23Z\"/><path d=\"M27 30H73\" stroke=\"#D97706\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/>\n  \n  <circle cx=\"50\" cy=\"30\" r=\"23\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"1.8\"/>\n  \n  <circle cx=\"40\" cy=\"28\" r=\"3.4\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n  <circle cx=\"61\" cy=\"32\" r=\"3.4\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M77 23 L81 23 L81 37 L77 37\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"8\" y=\"6\" width=\"84\" height=\"5\" rx=\"2.5\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"1\"/>\n  \n  <line x1=\"50\" y1=\"14\" x2=\"50\" y2=\"54\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 2\"/>\n  \n  <path d=\"M8 42 L46 42 L46 53 L8 53 Z\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.3\"/>\n  <path d=\"M16 42 Q26 46 22 53 L30 53 Q34 46 24 42 Z\" fill=\"#60A5FA\"/>\n  <circle cx=\"15\" cy=\"20\" r=\"3.2\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  \n  <polygon points=\"54,53 65,24 76,53\" fill=\"#C4B5FD\" stroke=\"#5B21B6\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n  <polygon points=\"68,53 81,18 92,53\" fill=\"#A78BFA\" stroke=\"#5B21B6\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n  <circle cx=\"58\" cy=\"20\" r=\"3.2\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n</svg>"
+  }
+},
+{
+  "id": "s64",
+  "grade": 7,
+  "course": "toan7",
+  "title": {
+    "vi": "Bình phương một số rồi lấy căn bậc hai số học có luôn ra số ban đầu?",
+    "en": "Does squaring a number and taking the principal square root always return the starting number?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "gold",
+        "label": {
+          "vi": "Lấy hai số đối nhau −5 và 5 rồi cùng bình phương",
+          "en": "Take two opposite numbers, −5 and 5, and square both"
+        },
+        "badge": "(−5)² = 5² = 25"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-powers",
+        "tone": "blue",
+        "label": {
+          "vi": "Cả −5 và 5 đều cho cùng bình phương bằng 25",
+          "en": "Both −5 and 5 produce the exact same square, 25"
+        },
+        "badge": "−5 → 25 ← +5"
+      },
+      {
+        "lesson": "m7-real",
+        "tone": "violet",
+        "label": {
+          "vi": "Căn bậc hai số học của 25 là số không âm 5",
+          "en": "The principal square root of 25 is the nonnegative number 5"
+        },
+        "badge": "√25 = 5 ≥ 0"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-real",
+        "tone": "mint",
+        "label": {
+          "vi": "Kết quả luôn không âm, không trả về số âm ban đầu",
+          "en": "The result is always nonnegative, never returning a negative input"
+        },
+        "badge": "√((−5)²) = 5 ≠ −5"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai số đối nhau cách đều gốc 0 trên trục số",
+        "en": "Opposite numbers sit equally far from 0 on the number line"
+      },
+      {
+        "vi": "Diện tích hình vuông cạnh 5 luôn là số không âm",
+        "en": "A square of side 5 has nonnegative area 25"
+      }
+    ],
+    [
+      {
+        "vi": "Bình phương làm mất dấu trừ nên không phân biệt −5 với 5",
+        "en": "Squaring erases the minus sign, merging −5 and 5"
+      },
+      {
+        "vi": "Kí hiệu √25 chỉ chọn một số không âm duy nhất",
+        "en": "√25 picks only the nonnegative value, unlike solving x² = 25"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với số dương a = 5 hoặc a = 0, ta có √(5²) = 5 và √(0²) = 0 nên kết quả trùng số ban đầu. Nhưng với số âm a = −5, ta tính (−5)² = 25 rồi √25 = 5 ≠ −5 vì căn bậc hai số học luôn không âm. Cần phân biệt giá trị duy nhất √25 = 5 với bài toán tìm x thỏa mãn x² = 25 (có hai giá trị 5 và −5).",
+    "en": "For a = 5 or a = 0, √(5²) = 5 and √(0²) = 0 match the starting number. For a negative number like a = −5, (−5)² = 25 and √25 = 5 ≠ −5 because the principal square root is always nonnegative. Distinguish the single value √25 = 5 from solving x² = 25, which has two solutions 5 and −5."
+  },
+  "check": {
+    "question": {
+      "vi": "Với a = −7, bạn An viết √(a²) = −7 vì nghĩ phép căn luôn khử phép bình phương. Bạn An đúng hay sai?",
+      "en": "For a = −7, An writes √(a²) = −7, thinking the square root always cancels squaring. Is An right or wrong?"
+    },
+    "choices": [
+      {
+        "vi": "Sai, vì a² = (−7)² = 49 nên căn bậc hai số học √49 = 7",
+        "en": "Wrong, because a² = (−7)² = 49 and the principal square root is √49 = 7"
+      },
+      {
+        "vi": "Đúng, vì lấy bình phương rồi lấy căn luôn quay lại đúng số a",
+        "en": "Right, because squaring and taking the square root always returns a"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khi thay a = −7 vào biểu thức, ta tính trong căn trước được (−7)² = 49, rồi lấy căn bậc hai số học của 49 là số không âm 7, không phải −7.",
+      "en": "Substituting a = −7 gives (−7)² = 49 inside the radical first, and the principal square root of 49 is the nonnegative number 7, not −7."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"40\" y=\"6\" width=\"20\" height=\"20\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n  <g stroke=\"#F59E0B\" stroke-width=\"0.6\" stroke-opacity=\"0.7\">\n    <line x1=\"44\" y1=\"6\" x2=\"44\" y2=\"26\"/>\n    <line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"26\"/>\n    <line x1=\"52\" y1=\"6\" x2=\"52\" y2=\"26\"/>\n    <line x1=\"56\" y1=\"6\" x2=\"56\" y2=\"26\"/>\n    <line x1=\"40\" y1=\"10\" x2=\"60\" y2=\"10\"/>\n    <line x1=\"40\" y1=\"14\" x2=\"60\" y2=\"14\"/>\n    <line x1=\"40\" y1=\"18\" x2=\"60\" y2=\"18\"/>\n    <line x1=\"40\" y1=\"22\" x2=\"60\" y2=\"22\"/>\n  </g>\n  \n  <line x1=\"10\" y1=\"46\" x2=\"90\" y2=\"46\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <polygon points=\"92,46 87,43.5 87,48.5\" fill=\"#334155\"/>\n  \n  <line x1=\"50\" y1=\"42\" x2=\"50\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  \n  <circle cx=\"20\" cy=\"46\" r=\"3.4\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  <circle cx=\"80\" cy=\"46\" r=\"3.4\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  \n  <path d=\"M20 42 Q22 20 37 16\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"39.5,15.5 34.8,13.5 35.8,18.5\" fill=\"#7C3AED\"/>\n  <path d=\"M80 42 Q78 20 63 16\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"60.5,15.5 64.2,18.5 65.2,13.5\" fill=\"#2563EB\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"10\" y=\"14\" width=\"20\" height=\"20\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.4\"/>\n  <g stroke=\"#F59E0B\" stroke-width=\"0.6\" stroke-opacity=\"0.7\">\n    <line x1=\"14\" y1=\"14\" x2=\"14\" y2=\"34\"/>\n    <line x1=\"18\" y1=\"14\" x2=\"18\" y2=\"34\"/>\n    <line x1=\"22\" y1=\"14\" x2=\"22\" y2=\"34\"/>\n    <line x1=\"26\" y1=\"14\" x2=\"26\" y2=\"34\"/>\n    <line x1=\"10\" y1=\"18\" x2=\"30\" y2=\"18\"/>\n    <line x1=\"10\" y1=\"22\" x2=\"30\" y2=\"22\"/>\n    <line x1=\"10\" y1=\"26\" x2=\"30\" y2=\"26\"/>\n    <line x1=\"10\" y1=\"30\" x2=\"30\" y2=\"30\"/>\n  </g>\n  \n  <line x1=\"10\" y1=\"37\" x2=\"30\" y2=\"37\" stroke=\"#059669\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  \n  <path d=\"M33 24 Q62 12 82 39\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"83.5,41.5 83.8,36.2 79,38.8\" fill=\"#059669\"/>\n  \n  <line x1=\"42\" y1=\"46\" x2=\"64\" y2=\"46\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n  <line x1=\"64\" y1=\"46\" x2=\"90\" y2=\"46\" stroke=\"#059669\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"92,46 87.5,43.5 87.5,48.5\" fill=\"#059669\"/>\n  \n  <line x1=\"64\" y1=\"41.5\" x2=\"64\" y2=\"50.5\" stroke=\"#1E293B\" stroke-width=\"1.8\"/>\n  \n  <circle cx=\"46\" cy=\"46\" r=\"3\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.3\" stroke-dasharray=\"1.8 1.2\"/>\n  <line x1=\"43.5\" y1=\"43.5\" x2=\"48.5\" y2=\"48.5\" stroke=\"#EF4444\" stroke-width=\"1.5\"/>\n  <line x1=\"48.5\" y1=\"43.5\" x2=\"43.5\" y2=\"48.5\" stroke=\"#EF4444\" stroke-width=\"1.5\"/>\n  \n  <circle cx=\"82\" cy=\"46\" r=\"3.6\" fill=\"#059669\" stroke=\"#FFFFFF\" stroke-width=\"1.1\"/>\n</svg>"
+  }
+},
+{
+  "id": "s65",
+  "grade": 7,
+  "course": "toan7",
+  "title": {
+    "vi": "Bậc của tổng hai đa thức có luôn bằng bậc cao nhất của hai đa thức không?",
+    "en": "Does the degree of a sum of two polynomials always equal the highest degree of the two?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m7-polynomial",
+        "tone": "gold",
+        "label": {
+          "vi": "Cộng hai đa thức bậc 3 bằng cách nhóm cùng bậc",
+          "en": "Add two degree-3 polynomials by grouping like-degree terms"
+        },
+        "badge": "P(x) = 3x³ + 2x + 1"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-polynomial-operations",
+        "tone": "blue",
+        "label": {
+          "vi": "Hệ số x³ cộng lại khác 0 nên tổng giữ bậc 3",
+          "en": "The x³ coefficients add to a nonzero number, keeping degree 3"
+        },
+        "badge": "3x³ + x³ = 4x³ → bậc 3"
+      },
+      {
+        "lesson": "m7-polynomial-operations",
+        "tone": "violet",
+        "label": {
+          "vi": "Hai hạng tử bậc ba triệt tiêu, ví dụ này còn bậc hai",
+          "en": "The cubic terms cancel, leaving degree two in this example"
+        },
+        "badge": "3x³ − 3x³ = 0 → bậc 2"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-polynomial",
+        "tone": "mint",
+        "label": {
+          "vi": "Phải thu gọn hết rồi mới đọc bậc của tổng đa thức",
+          "en": "Always simplify completely before reading the degree of the sum"
+        },
+        "badge": "Bậc tổng ≤ bậc lớn nhất"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cộng với x³ + x² − 2, cùng dấu ở bậc cao nhất",
+        "en": "Add x³ + x² − 2, same sign on the leading term"
+      },
+      {
+        "vi": "Cộng với −3x³ + x² − 2, trái dấu ở bậc cao nhất",
+        "en": "Add −3x³ + x² − 2, opposite sign on the leading term"
+      }
+    ],
+    [
+      {
+        "vi": "Tổng 4x³ + x² + 2x − 1 còn hạng tử bậc 3",
+        "en": "The sum 4x³ + x² + 2x − 1 keeps its degree-3 term"
+      },
+      {
+        "vi": "Tổng x² + 2x − 1 chỉ còn bậc cao nhất là 2",
+        "en": "The sum x² + 2x − 1 now has highest degree 2"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Bậc của tổng hai đa thức khác không không vượt quá bậc lớn nhất của hai đa thức ban đầu, nhưng có thể nhỏ hơn nếu các hạng tử bậc cao nhất triệt tiêu nhau. Nếu mọi hạng tử đều triệt tiêu hết cho ra đa thức 0 thì đa thức 0 không có bậc.",
+    "en": "The degree of the sum of two polynomials cannot exceed the highest original degree, yet it can drop whenever the leading terms cancel. If every term cancels to give the zero polynomial, remember that the zero polynomial has no degree."
+  },
+  "check": {
+    "question": {
+      "vi": "Cho A(x) = 4x³ − 2x + 5 và B(x) = ax³ + 3x² + x. Muốn đa thức tổng A(x) + B(x) có bậc 2 thì hệ số a phải bằng bao nhiêu?",
+      "en": "Given A(x) = 4x³ − 2x + 5 and B(x) = ax³ + 3x² + x, what value of a makes the sum A(x) + B(x) have degree 2?"
+    },
+    "choices": [
+      {
+        "vi": "a = −4, để hạng tử x³ triệt tiêu và còn lại 3x² bậc 2",
+        "en": "a = −4, so the x³ terms cancel and 3x² remains as degree 2"
+      },
+      {
+        "vi": "a = 0, vì bỏ hệ số x³ ở B(x) sẽ làm tổng giảm bậc",
+        "en": "a = 0, because removing x³ from B(x) lowers the sum's degree"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ta có A(x) + B(x) = (4 + a)x³ + 3x² − x + 5. Để tổng có bậc 2 thì 4 + a = 0 nên a = −4. Nếu chọn a = 0 thì vẫn còn 4x³ nên tổng vẫn có bậc 3.",
+      "en": "Adding gives A(x) + B(x) = (4 + a)x³ + 3x² − x + 5. For degree 2 we need 4 + a = 0, so a = −4. Choosing a = 0 leaves 4x³, keeping degree 3."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  \n  <rect x=\"9\" y=\"8\" width=\"32\" height=\"44\" rx=\"3\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.5\"/>\n  <g fill=\"#3B82F6\" stroke=\"#1D4ED8\" stroke-width=\"1\">\n    <rect x=\"13\" y=\"13\" width=\"11\" height=\"8\" rx=\"1.2\"/>\n    <rect x=\"26\" y=\"13\" width=\"11\" height=\"8\" rx=\"1.2\"/>\n    <rect x=\"13\" y=\"24\" width=\"11\" height=\"8\" rx=\"1.2\"/>\n    <rect x=\"26\" y=\"24\" width=\"11\" height=\"8\" rx=\"1.2\"/>\n  </g>\n  \n  <rect x=\"13\" y=\"42\" width=\"24\" height=\"5.5\" rx=\"2\" fill=\"#10B981\"/>\n  \n  <rect x=\"46\" y=\"16\" width=\"22\" height=\"36\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#94A3B8\" stroke-width=\"1.1\"/>\n  <rect x=\"51\" y=\"24\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"#34D399\" stroke=\"#047857\" stroke-width=\"1.1\"/>\n  \n  <rect x=\"73\" y=\"24\" width=\"19\" height=\"28\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#94A3B8\" stroke-width=\"1.1\"/>\n  <rect x=\"77\" y=\"31\" width=\"11\" height=\"5\" rx=\"1\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"1\"/>\n  <rect x=\"77\" y=\"39\" width=\"11\" height=\"5\" rx=\"1\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"9\" y=\"8\" width=\"32\" height=\"44\" rx=\"3\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 2\"/>\n  \n  <g fill=\"#3B82F6\" stroke=\"#1D4ED8\" stroke-width=\"0.9\">\n    <rect x=\"12\" y=\"12\" width=\"11\" height=\"6.5\" rx=\"1\"/>\n    <rect x=\"12\" y=\"21\" width=\"11\" height=\"6.5\" rx=\"1\"/>\n    <rect x=\"12\" y=\"30\" width=\"11\" height=\"6.5\" rx=\"1\"/>\n  </g>\n  \n  <g fill=\"#FFFFFF\" stroke=\"#DC2626\" stroke-width=\"1.1\" stroke-dasharray=\"2 1.2\">\n    <rect x=\"27\" y=\"12\" width=\"11\" height=\"6.5\" rx=\"1\"/>\n    <rect x=\"27\" y=\"21\" width=\"11\" height=\"6.5\" rx=\"1\"/>\n    <rect x=\"27\" y=\"30\" width=\"11\" height=\"6.5\" rx=\"1\"/>\n  </g>\n  \n  <line x1=\"11\" y1=\"38\" x2=\"39\" y2=\"11\" stroke=\"#DC2626\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"25\" cy=\"44.5\" r=\"3.2\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  \n  <rect x=\"46\" y=\"14\" width=\"22\" height=\"38\" rx=\"3\" fill=\"#F5F3FF\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n  <rect x=\"51\" y=\"22\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"#A78BFA\" stroke=\"#5B21B6\" stroke-width=\"1.2\"/>\n  <rect x=\"50\" y=\"42\" width=\"14\" height=\"5.5\" rx=\"2\" fill=\"#7C3AED\"/>\n  \n  <rect x=\"73\" y=\"24\" width=\"19\" height=\"28\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#94A3B8\" stroke-width=\"1.1\"/>\n  <rect x=\"77\" y=\"31\" width=\"11\" height=\"5\" rx=\"1\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"1\"/>\n  <rect x=\"77\" y=\"39\" width=\"11\" height=\"5\" rx=\"1\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"1\"/>\n</svg>"
+  }
+},
+{
+  "id": "s66",
+  "grade": 7,
+  "course": "toan7",
+  "title": {
+    "vi": "Vì sao biết cạnh huyền và một cạnh góc vuông là đủ kết luận hai tam giác vuông bằng nhau?",
+    "en": "Why are the hypotenuse and one leg enough to prove two right triangles congruent?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m7-congruent-triangles",
+        "tone": "gold",
+        "label": {
+          "vi": "So sánh hai tam giác vuông có cạnh huyền bằng nhau",
+          "en": "Compare two right triangles with equal hypotenuses"
+        },
+        "badge": "∠A = ∠D = 90° · BC = EF"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-congruent-triangles",
+        "tone": "blue",
+        "label": {
+          "vi": "Chỉ biết cạnh huyền, vẫn vẽ được nhiều tam giác khác hình",
+          "en": "Knowing only the hypotenuse still allows differently shaped triangles"
+        },
+        "badge": "Chỉ 1 cạnh huyền → chưa đủ"
+      },
+      {
+        "lesson": "m7-right-triangle-congruence",
+        "tone": "violet",
+        "label": {
+          "vi": "Thêm một cạnh góc vuông bằng nhau, hình dáng được khóa chặt",
+          "en": "Adding one equal leg locks the triangle into a single shape"
+        },
+        "badge": "BC = EF · AB = DE"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-right-triangle-congruence",
+        "tone": "mint",
+        "label": {
+          "vi": "Huyền và một cạnh góc vuông đủ kết luận bằng nhau",
+          "en": "Hypotenuse and one leg suffice for right-triangle congruence"
+        },
+        "badge": "△ABC = △DEF (ch–cgv)"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai cạnh góc vuông còn lại có thể dài ngắn khác nhau",
+        "en": "The two legs can still vary in length"
+      },
+      {
+        "vi": "Góc vuông cố định và hai cạnh khóa duy nhất đỉnh còn lại",
+        "en": "The right angle and two sides fix the remaining vertex uniquely"
+      }
+    ],
+    [
+      {
+        "vi": "Cùng cạnh huyền nhưng các góc nhọn lệch nên không bằng nhau",
+        "en": "Same hypotenuse but different acute angles mean not congruent"
+      },
+      {
+        "vi": "Kể cả khi xoay hay lật, viết đúng thứ tự đỉnh tương ứng",
+        "en": "Even when rotated or flipped, match corresponding vertices in order"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với tam giác thường, biết hai cạnh bất kì chưa đủ để kết luận bằng nhau. Riêng với tam giác vuông, góc 90° đã biết sẵn nên nếu có thêm cạnh huyền bằng nhau và một cạnh góc vuông bằng nhau (trường hợp cạnh huyền – cạnh góc vuông), hai tam giác vuông chắc chắn bằng nhau dù có xoay hay lật vị trí.",
+    "en": "For general triangles, two equal sides alone do not prove congruence. In right triangles, the 90° angle is already fixed, so an equal hypotenuse and one equal leg (HL congruence) guarantee the two triangles are congruent regardless of rotation or reflection."
+  },
+  "check": {
+    "question": {
+      "vi": "Hai tam giác vuông ABC (vuông tại A) và DEF (vuông tại E) có BC = DF và AB = DE. Cách viết bằng nhau nào đúng thứ tự đỉnh tương ứng?",
+      "en": "Right triangles ABC (right angle at A) and DEF (right angle at E) satisfy BC = DF and AB = DE. Which congruence statement lists corresponding vertices in the right order?"
+    },
+    "choices": [
+      {
+        "vi": "△ABC = △DEF vì đọc theo thứ tự bảng chữ cái",
+        "en": "△ABC = △DEF by listing vertices in alphabetical order"
+      },
+      {
+        "vi": "△ABC = △EDF vì đỉnh góc vuông A ứng với E và B ứng với D",
+        "en": "△ABC = △EDF because right vertex A matches E and B matches D"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đỉnh góc vuông A phải tương ứng với đỉnh góc vuông E. Vì cạnh góc vuông AB = DE nên đỉnh B tương ứng với D, suy ra C tương ứng với F và cạnh huyền BC ứng với DF. Do đó viết đúng là △ABC = △EDF.",
+      "en": "Right vertex A must match right vertex E. Since leg AB = DE, vertex B matches D, leaving C to match F and hypotenuse BC to match DF. Thus △ABC = △EDF."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M18 48 A32 32 0 0 1 82 48\" fill=\"none\" stroke=\"#CBD5E1\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 2\"/>\n  \n  <polygon points=\"18,48 50,16 82,48\" fill=\"#A7F3D0\" fill-opacity=\"0.35\" stroke=\"#059669\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n  \n  <polyline points=\"46.5,19.5 50,23 53.5,19.5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  \n  <polygon points=\"18,48 75.6,28.8 82,48\" fill=\"#DDD6FE\" fill-opacity=\"0.45\" stroke=\"#7C3AED\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n  \n  <polyline points=\"71.3,30.2 72.8,34.5 77.0,33.1\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"18\" y1=\"48\" x2=\"82\" y2=\"48\" stroke=\"#2563EB\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"48.5\" y1=\"45\" x2=\"48.5\" y2=\"51\" stroke=\"#1D4ED8\" stroke-width=\"1.4\"/>\n  <line x1=\"51.5\" y1=\"45\" x2=\"51.5\" y2=\"51\" stroke=\"#1D4ED8\" stroke-width=\"1.4\"/>\n  \n  <circle cx=\"50\" cy=\"16\" r=\"2.4\" fill=\"#059669\"/>\n  <circle cx=\"75.6\" cy=\"28.8\" r=\"2.4\" fill=\"#7C3AED\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <polygon points=\"14,48 14,20 35,48\" fill=\"#DBEAFE\" fill-opacity=\"0.45\" stroke=\"#64748B\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n  \n  <polyline points=\"14,43 19,43 19,48\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n  \n  <line x1=\"14\" y1=\"48\" x2=\"14\" y2=\"20\" stroke=\"#059669\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>\n  <line x1=\"11.2\" y1=\"34\" x2=\"16.8\" y2=\"34\" stroke=\"#047857\" stroke-width=\"1.5\"/>\n  \n  <line x1=\"14\" y1=\"20\" x2=\"35\" y2=\"48\" stroke=\"#2563EB\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>\n  <line x1=\"21.5\" y1=\"34.5\" x2=\"25.5\" y2=\"31.5\" stroke=\"#1D4ED8\" stroke-width=\"1.4\"/>\n  <line x1=\"23.5\" y1=\"37\" x2=\"27.5\" y2=\"34\" stroke=\"#1D4ED8\" stroke-width=\"1.4\"/>\n  \n  <polygon points=\"86,48 86,20 65,48\" fill=\"#EDE9FE\" fill-opacity=\"0.55\" stroke=\"#64748B\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n  \n  <polyline points=\"86,43 81,43 81,48\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n  \n  <line x1=\"86\" y1=\"48\" x2=\"86\" y2=\"20\" stroke=\"#059669\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>\n  <line x1=\"83.2\" y1=\"34\" x2=\"88.8\" y2=\"34\" stroke=\"#047857\" stroke-width=\"1.5\"/>\n  \n  <line x1=\"86\" y1=\"20\" x2=\"65\" y2=\"48\" stroke=\"#2563EB\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>\n  <line x1=\"78.5\" y1=\"34.5\" x2=\"74.5\" y2=\"31.5\" stroke=\"#1D4ED8\" stroke-width=\"1.4\"/>\n  <line x1=\"76.5\" y1=\"37\" x2=\"72.5\" y2=\"34\" stroke=\"#1D4ED8\" stroke-width=\"1.4\"/>\n  \n  <path d=\"M36 22 Q50 10 64 22\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.4\" stroke-dasharray=\"2.5 2\"/>\n  <polygon points=\"65.5,23.5 63.8,18.8 60.5,22.2\" fill=\"#7C3AED\"/>\n  \n  <circle cx=\"14\" cy=\"48\" r=\"2.3\" fill=\"#D97706\"/>\n  <circle cx=\"86\" cy=\"48\" r=\"2.3\" fill=\"#D97706\"/>\n  <circle cx=\"14\" cy=\"20\" r=\"2.3\" fill=\"#059669\"/>\n  <circle cx=\"86\" cy=\"20\" r=\"2.3\" fill=\"#059669\"/>\n  <circle cx=\"35\" cy=\"48\" r=\"2.3\" fill=\"#2563EB\"/>\n  <circle cx=\"65\" cy=\"48\" r=\"2.3\" fill=\"#2563EB\"/>\n</svg>"
+  }
+},
+{
+  "id": "s67",
+  "grade": 7,
+  "course": "toan7",
+  "title": {
+    "vi": "Muốn đặt một điểm cách đều hai cổng A và B, có nhất thiết phải đặt đúng trung điểm?",
+    "en": "To place a point equidistant from two gates A and B, must it be at the midpoint?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m7-geo-real",
+        "tone": "gold",
+        "label": {
+          "vi": "Tìm vị trí đặt trạm nước cách đều hai cổng A và B",
+          "en": "Find where to place a water station equidistant from gates A and B"
+        },
+        "badge": "PA = PB"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-geo-real",
+        "tone": "blue",
+        "label": {
+          "vi": "Trên đoạn nối AB, chỉ có duy nhất trung điểm M cách đều",
+          "en": "On segment AB itself, only the midpoint M is equidistant"
+        },
+        "badge": "MA = MB (1 điểm)"
+      },
+      {
+        "lesson": "m7-isosceles",
+        "tone": "violet",
+        "label": {
+          "vi": "Mọi điểm trên đường trung trực đều cách đều A và B",
+          "en": "Every point on the perpendicular bisector is equidistant from A and B"
+        },
+        "badge": "P₁A = P₁B · P₂A = P₂B"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-isosceles",
+        "tone": "mint",
+        "label": {
+          "vi": "Không nhất thiết ở trung điểm, cả đường trung trực đều hợp lệ",
+          "en": "Not limited to the midpoint, the whole perpendicular bisector works"
+        },
+        "badge": "Vô số vị trí trên trung trực"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét các điểm nằm thẳng trên lối đi nối A và B",
+        "en": "Consider points lying directly on the straight path AB"
+      },
+      {
+        "vi": "Dựng đường thẳng vuông góc với AB ngay tại trung điểm M",
+        "en": "Draw the line perpendicular to AB right at midpoint M"
+      }
+    ],
+    [
+      {
+        "vi": "Dịch khỏi M trên đoạn AB sẽ gần một cổng hơn cổng kia",
+        "en": "Moving off M along AB makes one gate closer than the other"
+      },
+      {
+        "vi": "Mỗi điểm P tạo tam giác cân PAB có PA = PB",
+        "en": "Each point P forms an isosceles triangle PAB with PA = PB"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trung điểm M chỉ là một điểm trong rất nhiều vị trí cách đều A và B. Theo tính chất đường trung trực và tam giác cân, mọi điểm nằm trên đường trung trực của đoạn thẳng AB đều cách đều hai đầu mút A và B, giúp ta chọn được vị trí thuận tiện mà không chắn lối đi thẳng AB.",
+    "en": "The midpoint M is only one of infinitely many points equidistant from A and B. By the perpendicular bisector and isosceles triangle properties, every point on the perpendicular bisector of AB is equally far from A and B, allowing convenient placement off the direct path AB."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhà trường muốn đặt một bảng tin cách đều hai cổng A và B nhưng không chắn lối đi thẳng nối A với B. Có thể đặt được không và đặt ở đâu?",
+      "en": "A school wants to place a notice board equidistant from gates A and B without blocking the straight path AB. Is it possible, and where?"
+    },
+    "choices": [
+      {
+        "vi": "Không thể đặt, vì chỉ có duy nhất trung điểm M của đoạn AB mới cách đều hai cổng",
+        "en": "Not possible, because only the midpoint M of segment AB is equidistant from both gates"
+      },
+      {
+        "vi": "Đặt được tại bất kì điểm nào nằm trên đường trung trực của AB và khác trung điểm M",
+        "en": "Yes, at any point on the perpendicular bisector of AB other than the midpoint M"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mọi điểm trên đường trung trực của đoạn thẳng AB đều cách đều A và B. Chỉ cần chọn một điểm trên đường trung trực đó nằm lệch khỏi đoạn thẳng AB (khác M) là vừa cách đều hai cổng vừa không chắn lối đi.",
+      "en": "Every point on the perpendicular bisector of AB is equidistant from A and B. Picking any point on that line other than M keeps the distance equal without blocking the path AB."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"16\" y1=\"36\" x2=\"84\" y2=\"36\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"33\" y1=\"33\" x2=\"33\" y2=\"39\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <line x1=\"67\" y1=\"33\" x2=\"67\" y2=\"39\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  \n  <path d=\"M16 24 Q26 17 36 24\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.3\" stroke-dasharray=\"2 1.5\"/>\n  <path d=\"M36 24 Q60 12 84 24\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.3\" stroke-dasharray=\"2 1.5\"/>\n  <circle cx=\"36\" cy=\"36\" r=\"2.8\" fill=\"#FFFFFF\" stroke=\"#DC2626\" stroke-width=\"1.6\"/>\n  <line x1=\"34\" y1=\"43\" x2=\"38\" y2=\"47\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  <line x1=\"38\" y1=\"43\" x2=\"34\" y2=\"47\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  \n  <circle cx=\"50\" cy=\"36\" r=\"3.6\" fill=\"#059669\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n  \n  <circle cx=\"16\" cy=\"36\" r=\"3.2\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"1.1\"/>\n  <circle cx=\"84\" cy=\"36\" r=\"3.2\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"1.1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"20\" y1=\"46\" x2=\"80\" y2=\"46\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#059669\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <polyline points=\"50,41 55,41 55,46\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n  \n  <line x1=\"35\" y1=\"43.5\" x2=\"35\" y2=\"48.5\" stroke=\"#1E293B\" stroke-width=\"1.4\"/>\n  <line x1=\"65\" y1=\"43.5\" x2=\"65\" y2=\"48.5\" stroke=\"#1E293B\" stroke-width=\"1.4\"/>\n  \n  <line x1=\"50\" y1=\"12\" x2=\"20\" y2=\"46\" stroke=\"#7C3AED\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"50\" y1=\"12\" x2=\"80\" y2=\"46\" stroke=\"#7C3AED\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n  \n  <line x1=\"33\" y1=\"27\" x2=\"37\" y2=\"31\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n  <line x1=\"67\" y1=\"27\" x2=\"63\" y2=\"31\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n  \n  <line x1=\"50\" y1=\"27\" x2=\"20\" y2=\"46\" stroke=\"#2563EB\" stroke-width=\"1.7\"/>\n  <line x1=\"50\" y1=\"27\" x2=\"80\" y2=\"46\" stroke=\"#2563EB\" stroke-width=\"1.7\"/>\n  \n  <circle cx=\"50\" cy=\"12\" r=\"3\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  <circle cx=\"50\" cy=\"27\" r=\"3\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  <circle cx=\"50\" cy=\"46\" r=\"2.8\" fill=\"#059669\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  \n  <circle cx=\"20\" cy=\"46\" r=\"3.2\" fill=\"#1E293B\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n  <circle cx=\"80\" cy=\"46\" r=\"3.2\" fill=\"#1E293B\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>\n</svg>"
+  }
+},
+{
+  "id": "s68",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Hai nhóm cùng đo một hiện tượng, phép so sánh nào đáng tin hơn?",
+    "en": "When two groups measure the same phenomenon, which comparison is more trustworthy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-methods",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai nhóm đo thời gian tan đường ở 20°C và 60°C",
+          "en": "Two groups time sugar dissolving at 20°C and 60°C"
+        },
+        "badge": "Cùng thang đo 0–100 s"
+      }
+    ],
+    [
+      {
+        "lesson": "p7-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Nhóm 1 chỉ đổi nhiệt độ, giữ nguyên các điều kiện khác",
+          "en": "Group 1 changes only temperature and keeps other conditions fixed"
+        },
+        "badge": "90 s → 30 s · đổi 1 biến"
+      },
+      {
+        "lesson": "m7-data-problems",
+        "tone": "violet",
+        "label": {
+          "vi": "Nhóm 2 vừa tăng nhiệt độ vừa khuấy thêm ở cốc ấm",
+          "en": "Group 2 raises temperature and also stirs the warmer cup"
+        },
+        "badge": "90 s → 15 s · đổi 2 biến"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data-problems",
+        "tone": "mint",
+        "label": {
+          "vi": "Phép đo chỉ đáng tin kết luận khi giữ nguyên yếu tố khác",
+          "en": "A comparison supports a fair conclusion only when other factors stay constant"
+        },
+        "badge": "Quan sát ≠ kết luận nguyên nhân"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cả hai cốc cùng 100 mL nước và đều không khuấy",
+        "en": "Both cups hold 100 mL of water and neither is stirred"
+      },
+      {
+        "vi": "Cốc 60°C lại được khuấy nên trộn lẫn hai tác động",
+        "en": "The 60°C cup is also stirred, mixing two effects together"
+      }
+    ],
+    [
+      {
+        "vi": "Chênh lệch 60 giây chỉ do thay đổi nhiệt độ nước",
+        "en": "The 60-second drop comes solely from changing water temperature"
+      },
+      {
+        "vi": "Thấy tan nhanh 15 giây nhưng chưa tách được nguyên nhân",
+        "en": "It dissolves in 15 seconds, but the cause cannot be isolated"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cả hai biểu đồ đều vẽ trên cùng một thang đo từ 0 đến 100 giây và ghi nhận kết quả quan sát thật. Tuy nhiên, chỉ thí nghiệm công bằng của nhóm 1 (chỉ thay đổi nhiệt độ, giữ nguyên lượng nước, lượng đường và cách khuấy) mới đủ cơ sở kết luận nhiệt độ làm đường tan nhanh hơn.",
+    "en": "Both charts use the exact same 0–100 s scale and report real observations. However, only Group 1's fair test—changing temperature alone while keeping water volume, sugar amount, and stirring identical—supports concluding that higher temperature speeds up dissolving."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn kiểm tra ánh sáng có giúp cây đậu cao nhanh hơn không, nhóm A đặt hai chậu cùng lượng nước ở chỗ sáng và chỗ tối, còn nhóm B đặt chậu ở chỗ sáng nhưng tưới gấp đôi nước. Kết luận của nhóm nào đáng tin hơn?",
+      "en": "To test whether light helps bean plants grow taller, Group A gives equal water to pots in light and dark, while Group B gives the lit pot twice as much water. Whose conclusion is more trustworthy?"
+    },
+    "choices": [
+      {
+        "vi": "Nhóm A, vì chỉ thay đổi ánh sáng và giữ nguyên lượng nước",
+        "en": "Group A, because only light is changed while water is held constant"
+      },
+      {
+        "vi": "Nhóm B, vì chậu ở chỗ sáng cao vượt trội hơn hẳn trên biểu đồ",
+        "en": "Group B, because the lit plant's bar looks much taller on the chart"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nhóm B thay đổi cùng lúc cả ánh sáng và lượng nước nên không thể biết cây cao hơn là nhờ ánh sáng hay nhờ nhiều nước hơn. Nhóm A kiểm soát lượng nước như nhau nên phép so sánh mới công bằng và đáng tin.",
+      "en": "Group B changes both light and water at once, so you cannot tell which factor caused the extra growth. Group A holds water constant, making the comparison fair and trustworthy."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"16\" y1=\"48\" x2=\"66\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  \n  <g stroke=\"#CBD5E1\" stroke-width=\"0.8\" stroke-dasharray=\"2 1.5\">\n    <line x1=\"16\" y1=\"39\" x2=\"66\" y2=\"39\"/>\n    <line x1=\"16\" y1=\"30\" x2=\"66\" y2=\"30\"/>\n    <line x1=\"16\" y1=\"21\" x2=\"66\" y2=\"21\"/>\n    <line x1=\"16\" y1=\"12\" x2=\"66\" y2=\"12\"/>\n  </g>\n  \n  <rect x=\"23\" y=\"15.6\" width=\"14\" height=\"32.4\" rx=\"1.5\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"44\" y=\"37.2\" width=\"14\" height=\"10.8\" rx=\"1.5\" fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"71\" y=\"12\" width=\"21\" height=\"36\" rx=\"3\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n  \n  <circle cx=\"81.5\" cy=\"20\" r=\"3\" fill=\"#F59E0B\"/>\n  \n  <rect x=\"75.5\" y=\"28\" width=\"12\" height=\"3.5\" rx=\"1.5\" fill=\"#10B981\"/>\n  \n  <rect x=\"75.5\" y=\"36\" width=\"12\" height=\"3.5\" rx=\"1.5\" fill=\"#10B981\"/>\n  \n  <polyline points=\"77.5,43.5 80.5,46 85.5,41.5\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"16\" y1=\"48\" x2=\"66\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  \n  <g stroke=\"#CBD5E1\" stroke-width=\"0.8\" stroke-dasharray=\"2 1.5\">\n    <line x1=\"16\" y1=\"39\" x2=\"66\" y2=\"39\"/>\n    <line x1=\"16\" y1=\"30\" x2=\"66\" y2=\"30\"/>\n    <line x1=\"16\" y1=\"21\" x2=\"66\" y2=\"21\"/>\n    <line x1=\"16\" y1=\"12\" x2=\"66\" y2=\"12\"/>\n  </g>\n  \n  <rect x=\"23\" y=\"15.6\" width=\"14\" height=\"32.4\" rx=\"1.5\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"44\" y=\"42.6\" width=\"14\" height=\"5.4\" rx=\"1.5\" fill=\"#A78BFA\" stroke=\"#6D28D9\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M47 36 Q51 32 55 36 Q51 39 48 36\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"71\" y=\"12\" width=\"21\" height=\"36\" rx=\"3\" fill=\"#FEF2F2\" stroke=\"#DC2626\" stroke-width=\"1.3\"/>\n  \n  <circle cx=\"81.5\" cy=\"20\" r=\"3\" fill=\"#F59E0B\"/>\n  \n  <circle cx=\"81.5\" cy=\"29\" r=\"3\" fill=\"#7C3AED\"/>\n  \n  <rect x=\"75.5\" y=\"36\" width=\"12\" height=\"3.5\" rx=\"1.5\" fill=\"#10B981\"/>\n  \n  <line x1=\"78.5\" y1=\"41.5\" x2=\"84.5\" y2=\"46.5\" stroke=\"#DC2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"84.5\" y1=\"41.5\" x2=\"78.5\" y2=\"46.5\" stroke=\"#DC2626\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n</svg>"
+  }
+},
+{
+  "id": "s69",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Gỗ trong thân cây lấy carbon từ đâu?",
+    "en": "Where does the carbon in wood come from?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "blue",
+        "label": {
+          "vi": "Khí carbon dioxide trong không khí",
+          "en": "Carbon dioxide in air"
+        },
+        "badge": "CO₂"
+      },
+      {
+        "lesson": "b7-plant-transport",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước do rễ hút từ đất",
+          "en": "Water absorbed by roots"
+        },
+        "badge": "H₂O"
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "mint",
+        "label": {
+          "vi": "Lá quang hợp nhờ năng lượng ánh sáng",
+          "en": "Leaves use light energy for photosynthesis"
+        },
+        "badge": {
+          "vi": "Sinh học × Vật lý",
+          "en": "Biology × Physics"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "gold",
+        "label": {
+          "vi": "Đường có chứa carbon",
+          "en": "Sugar contains carbon"
+        },
+        "badge": "C₆H₁₂O₆"
+      },
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "blue",
+        "label": {
+          "vi": "Khí oxygen thoát ra",
+          "en": "Oxygen is released"
+        },
+        "badge": "O₂"
+      }
+    ],
+    [
+      {
+        "lesson": "b7-growth",
+        "tone": "peach",
+        "label": {
+          "vi": "Cây tạo cellulose trong thành tế bào gỗ",
+          "en": "Plants build cellulose in wood cell walls"
+        },
+        "badge": {
+          "vi": "Thân cây",
+          "en": "Tree trunk"
+        }
+      },
+      {
+        "lesson": "b7-respiration",
+        "tone": "violet",
+        "label": {
+          "vi": "Sinh vật hô hấp hiếu khí",
+          "en": "Organisms respire aerobically"
+        },
+        "badge": {
+          "vi": "Hô hấp",
+          "en": "Respiration"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đi qua khí khổng vào lá",
+        "en": "Enters the leaf through stomata"
+      },
+      {
+        "vi": "Theo mạch gỗ lên lá",
+        "en": "Travels to leaves in xylem"
+      }
+    ],
+    [
+      {
+        "vi": "Carbon từ CO₂ đi vào đường",
+        "en": "Carbon from CO₂ enters sugars"
+      },
+      {
+        "vi": "Quang hợp cũng giải phóng O₂",
+        "en": "Photosynthesis also releases O₂"
+      }
+    ],
+    [
+      {
+        "vi": "Một phần đường dùng để tạo vật liệu",
+        "en": "Some sugar supplies building material"
+      },
+      {
+        "vi": "O₂ có thể được dùng cho",
+        "en": "O₂ can be used for"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trong mô hình CO₂, chấm sẫm là carbon. Hãy tìm chữ C trong công thức đường. Ánh sáng cung cấp năng lượng, còn carbon để tạo gỗ chủ yếu đến từ CO₂. Rễ vẫn cần hút nước và chất khoáng.",
+    "en": "The dark dot in CO₂ is carbon. Find C in the sugar formula. Light supplies energy, while most carbon in wood comes from CO₂. Roots still take up water and minerals."
+  },
+  "check": {
+    "question": {
+      "vi": "Một cây được trồng trong nước có đủ chất khoáng, không dùng đất. Carbon để tạo thân mới chủ yếu đến từ đâu?",
+      "en": "A plant grows without soil in water with minerals. Where does most carbon in its new stem come from?"
+    },
+    "choices": [
+      {
+        "vi": "Từ khoáng chất hòa tan",
+        "en": "From dissolved minerals"
+      },
+      {
+        "vi": "Từ CO₂ lá hấp thụ",
+        "en": "From CO₂ taken up by leaves"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Không cần đất để lá nhận CO₂ từ không khí. Chính nguyên tử C trong CO₂ đi vào chất hữu cơ của cây.",
+      "en": "Leaves take up CO₂ from air even without soil. Its carbon enters organic compounds in the plant."
+    }
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M23 30H77\" stroke=\"#334870\" stroke-width=\"8\"/><circle cx=\"22\" cy=\"30\" r=\"14\" fill=\"#d45745\"/><circle cx=\"78\" cy=\"30\" r=\"14\" fill=\"#d45745\"/><circle cx=\"50\" cy=\"30\" r=\"12\" fill=\"#223754\"/></svg>",
+    "0-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M50 3Q9 54 50 56Q91 54 50 3\" fill=\"#429de8\"/><path d=\"M36 35Q32 45 44 49\" stroke=\"white\" stroke-width=\"4\" fill=\"none\"/></svg>",
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M17 47Q12 6 86 6Q79 59 17 47\" fill=\"#30ad74\"/><path d=\"M7 54L74 14M34 39L37 21M51 29L67 31\" stroke=\"#074d47\" stroke-width=\"3\" fill=\"none\"/></svg>",
+    "3-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M24 10H74V50H24Q6 30 24 10\" fill=\"#d99548\"/><path d=\"M25 20h43M18 35h47M32 42h31\" stroke=\"#965632\" stroke-width=\"2\"/><ellipse cx=\"74\" cy=\"30\" rx=\"16\" ry=\"20\" fill=\"#ffe0a0\" stroke=\"#925029\" stroke-width=\"2\"/><ellipse cx=\"74\" cy=\"30\" rx=\"11\" ry=\"14\" fill=\"#ffe0a0\" stroke=\"#925029\" stroke-width=\"2\"/><ellipse cx=\"74\" cy=\"30\" rx=\"6\" ry=\"8\" fill=\"#ffe0a0\" stroke=\"#925029\" stroke-width=\"2\"/></svg>"
+  }
+},
+{
+  "id": "s70",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao ao nhiều rong vẫn có thể thiếu O₂ gần sáng?",
+    "en": "Why can a pond full of plants run low on O₂ near dawn?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "gold",
+        "label": {
+          "vi": "Ban ngày có ánh sáng",
+          "en": "Daylight"
+        },
+        "badge": {
+          "vi": "Vật lý",
+          "en": "Physics"
+        }
+      },
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "violet",
+        "label": {
+          "vi": "Ban đêm không đủ ánh sáng",
+          "en": "Too little light at night"
+        },
+        "badge": {
+          "vi": "Sinh học",
+          "en": "Biology"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "mint",
+        "label": {
+          "vi": "Rong và tảo quang hợp, tạo O₂",
+          "en": "Aquatic plants and algae release O₂"
+        },
+        "badge": {
+          "vi": "Quang hợp",
+          "en": "Photosynthesis"
+        }
+      },
+      {
+        "lesson": "b7-respiration",
+        "tone": "rose",
+        "label": {
+          "vi": "Hô hấp vẫn tiêu thụ O₂",
+          "en": "Respiration still uses O₂"
+        },
+        "badge": {
+          "vi": "Hô hấp",
+          "en": "Respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "blue",
+        "label": {
+          "vi": "Lượng O₂ hòa tan trong nước",
+          "en": "Dissolved oxygen in water"
+        },
+        "badge": {
+          "vi": "Hóa học",
+          "en": "Chemistry"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data",
+        "tone": "gold",
+        "label": {
+          "vi": "Cuối chiều có thể cao",
+          "en": "May be high in late afternoon"
+        },
+        "badge": {
+          "vi": "Ví dụ · 17:00",
+          "en": "Example · 5 pm"
+        }
+      },
+      {
+        "lesson": "m7-data",
+        "tone": "violet",
+        "label": {
+          "vi": "Gần sáng có thể thấp",
+          "en": "May be low near dawn"
+        },
+        "badge": {
+          "vi": "Ví dụ · 05:00",
+          "en": "Example · 5 am"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-animal-exchange",
+        "tone": "peach",
+        "label": {
+          "vi": "Cá lấy O₂ hòa tan qua mang",
+          "en": "Fish take up dissolved O₂ through their gills"
+        },
+        "badge": {
+          "vi": "Cá trong ao",
+          "en": "Pond fish"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cung cấp năng lượng cho quang hợp",
+        "en": "Provides energy for photosynthesis"
+      },
+      {
+        "vi": "Quang hợp ngừng, hô hấp tiếp diễn",
+        "en": "Photosynthesis stops, respiration continues"
+      }
+    ],
+    [
+      {
+        "vi": "Bổ sung O₂ vào nước",
+        "en": "Adds O₂ to the water"
+      },
+      {
+        "vi": "Lấy bớt O₂ từ nước",
+        "en": "Removes O₂ from the water"
+      }
+    ],
+    [
+      {
+        "vi": "Khi lượng tạo ra lớn hơn lượng dùng",
+        "en": "When production exceeds use"
+      },
+      {
+        "vi": "Sau một đêm liên tục tiêu thụ O₂",
+        "en": "After a night of continuous O₂ use"
+      }
+    ],
+    [
+      {
+        "vi": "Nhiều O₂ hơn để cá sử dụng",
+        "en": "More O₂ available to fish"
+      },
+      {
+        "vi": "Ít O₂ hơn để cá sử dụng",
+        "en": "Less O₂ available to fish"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Rong cũng hô hấp cả ngày lẫn đêm. Cá và nhiều vi sinh vật cũng dùng O₂. Gió, nhiệt độ và dòng nước còn có thể làm thay đổi lượng O₂ hòa tan. Hai giờ trên chỉ là ví dụ.",
+    "en": "Aquatic plants also respire day and night. Fish and many microbes use O₂ too. Wind, temperature and currents also affect dissolved O₂. The times are examples."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn kiểm tra lượng O₂ có giảm qua đêm, con nên so hai lần đo nào ở cùng chỗ và cùng độ sâu?",
+      "en": "Which two readings at the same location and depth would test for an overnight drop?"
+    },
+    "choices": [
+      {
+        "vi": "Chiều nay và sáng sớm mai",
+        "en": "This afternoon and early tomorrow"
+      },
+      {
+        "vi": "Trưa nay và chiều hôm nay",
+        "en": "Noon and this afternoon"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Hai lần đo cần nằm ở hai đầu khoảng thời gian muốn tìm hiểu. Lặp lại nhiều đêm để xem kết quả có giống nhau không.",
+      "en": "Measure on either side of the period in question. Repeat over several nights to see if the pattern holds."
+    }
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><g transform=\"translate(14 0) scale(.62)\"><circle cx=\"50\" cy=\"26\" r=\"15\" fill=\"#ffbd30\"/><path d=\"M50 2v6m0 36v7M26 26h6m36 0h6M32 8l5 5m26 26 5 5M32 44l5-5M63 13l5-5\" stroke=\"#c45b0c\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><path d=\"M3 34H97V58H3Z\" fill=\"#99ddfa\"/><path d=\"M18 58Q14 40 10 38M18 58Q23 37 35 36M71 58Q68 44 62 41M71 58L82 38\" stroke=\"#138461\" stroke-width=\"4\" fill=\"none\"/></svg>",
+    "0-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M55 2A15 15 0 1 0 68 23Q48 24 55 2\" fill=\"#6653b4\"/><path d=\"M3 34H97V58H3Z\" fill=\"#99ddfa\"/><path d=\"M18 58Q14 40 10 38M18 58Q23 37 35 36M71 58Q68 44 62 41M71 58L82 38\" stroke=\"#138461\" stroke-width=\"4\" fill=\"none\"/></svg>",
+    "4-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M3 22L26 33 3 47Z\" fill=\"#de701d\"/><ellipse cx=\"44\" cy=\"33\" rx=\"29\" ry=\"15\" fill=\"#f69b35\"/><circle cx=\"60\" cy=\"29\" r=\"3\" fill=\"#172e50\"/><path d=\"M49 22Q41 34 50 44\" fill=\"none\" stroke=\"#a44621\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#267cc2\" stroke-width=\"2\"><circle cx=\"80\" cy=\"24\" r=\"4\"/><circle cx=\"90\" cy=\"11\" r=\"6\"/></g></svg>"
+  }
+},
+{
+  "id": "s71",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Từ hạt gạo đến vòng quay bánh xe",
+    "en": "From a grain of rice to a turning wheel"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "mint",
+        "label": {
+          "vi": "Cây lúa tạo đường nhờ ánh sáng",
+          "en": "Rice plants use light to make sugars"
+        },
+        "badge": {
+          "vi": "Quang hợp",
+          "en": "Photosynthesis"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-water-nutrients",
+        "tone": "gold",
+        "label": {
+          "vi": "Tinh bột dự trữ trong hạt gạo",
+          "en": "Starch stored in rice grains"
+        },
+        "badge": {
+          "vi": "Thức ăn",
+          "en": "Food"
+        }
+      },
+      {
+        "lesson": "b7-animal-exchange",
+        "tone": "blue",
+        "label": {
+          "vi": "O₂ trong không khí",
+          "en": "O₂ in the air"
+        },
+        "badge": {
+          "vi": "Hơi thở",
+          "en": "Breathing"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-respiration",
+        "tone": "violet",
+        "label": {
+          "vi": "Tế bào cơ phân giải glucose nhờ O₂",
+          "en": "Muscle cells break down glucose using O₂"
+        },
+        "badge": {
+          "vi": "Hô hấp hiếu khí",
+          "en": "Aerobic respiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-metabolism",
+        "tone": "peach",
+        "label": {
+          "vi": "Cơ co, chân đạp bàn đạp",
+          "en": "Muscles contract to push the pedals"
+        },
+        "badge": {
+          "vi": "Sinh học",
+          "en": "Biology"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-friction",
+        "tone": "mint",
+        "label": {
+          "vi": "Bánh sau đẩy mặt đường về sau",
+          "en": "The rear tyre pushes back on the road"
+        },
+        "badge": {
+          "vi": "Vật lý",
+          "en": "Physics"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "Xe có thể tăng tốc về phía trước",
+          "en": "The bike can speed up forwards"
+        },
+        "badge": {
+          "vi": "Chuyển động",
+          "en": "Motion"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Một phần đường chuyển thành tinh bột",
+        "en": "Some sugar is converted to starch"
+      },
+      {
+        "vi": "Quang hợp còn bổ sung O₂ vào không khí",
+        "en": "Photosynthesis also adds O₂ to the air"
+      }
+    ],
+    [
+      {
+        "vi": "Tinh bột được tiêu hóa thành glucose, máu vận chuyển đến cơ",
+        "en": "Starch is digested into glucose, carried to muscles by blood"
+      },
+      {
+        "vi": "O₂ từ phổi theo máu tới cơ",
+        "en": "Blood carries O₂ from lungs to muscles"
+      }
+    ],
+    [
+      {
+        "vi": "Một phần năng lượng giải phóng giúp cơ co",
+        "en": "Some released energy powers muscle contraction"
+      }
+    ],
+    [
+      {
+        "vi": "Xích truyền chuyển động đến bánh sau",
+        "en": "The chain drives the rear wheel"
+      }
+    ],
+    [
+      {
+        "vi": "Ma sát của mặt đường đẩy bánh sau về trước",
+        "en": "Road friction pushes the rear tyre forwards"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Có hai câu hỏi khác nhau. Năng lượng để đạp đến từ đâu? Lực nào từ bên ngoài giúp xe tiến lên? Thức ăn cung cấp năng lượng, còn mặt đường tạo lực đẩy lên bánh xe chủ động khi lốp bám đường.",
+    "en": "Where does the energy to pedal come from? What external force helps the bike move? Food supplies energy. The road pushes the driving tyre forward when it grips."
+  },
+  "check": {
+    "question": {
+      "vi": "Xe được kê để bánh sau quay trong không khí. Vì sao chân vẫn đạp mà xe đứng yên?",
+      "en": "The rear wheel spins in the air on a stand. Why does the bike stay in place despite pedalling?"
+    },
+    "choices": [
+      {
+        "vi": "Bánh sau không đẩy được mặt đường",
+        "en": "The rear wheel cannot push the road"
+      },
+      {
+        "vi": "Cơ chân không còn dùng năng lượng",
+        "en": "Leg muscles no longer use energy"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Cơ vẫn dùng năng lượng để quay bánh. Bánh sau không chạm đường nên không nhận được lực ma sát đẩy tới từ đường.",
+      "en": "Muscles still use energy to turn the wheel. Without contact, the rear tyre gets no forward friction force from the road."
+    }
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M17 47Q12 6 86 6Q79 59 17 47\" fill=\"#30ad74\"/><path d=\"M7 54L74 14M34 39L37 21M51 29L67 31\" stroke=\"#074d47\" stroke-width=\"3\" fill=\"none\"/></svg>",
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path fill=\"white\" stroke=\"#b77b37\" stroke-width=\"2\" d=\"M12 30Q10 15 27 16Q36 0 48 12Q62 4 70 16Q87 12 88 30Z\"/><path d=\"M7 28H93Q86 54 50 54Q14 54 7 28\" fill=\"#2875bc\"/><path d=\"M24 35Q50 49 76 35\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/></svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><g fill=\"#ca5042\" stroke=\"#923138\" stroke-width=\"2\"><circle cx=\"35\" cy=\"30\" r=\"17\"/><circle cx=\"65\" cy=\"30\" r=\"17\"/></g></svg>",
+    "4-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><g stroke=\"#224267\" fill=\"none\" stroke-width=\"3\"><circle cx=\"20\" cy=\"39\" r=\"16\"/><circle cx=\"80\" cy=\"39\" r=\"16\"/><path d=\"M32 10H46M63 6H72\"/></g><path d=\"M20 39L39 17H70L48 39H20M36 10L48 39M66 6L80 39\" stroke=\"#118568\" fill=\"none\" stroke-width=\"4\"/><circle cx=\"48\" cy=\"39\" r=\"5\" fill=\"#e18922\"/></svg>"
+  }
+},
+{
+  "id": "s72",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Trong tối, dơi biết vật cản ở xa hay gần bằng cách nào?",
+    "en": "How can a bat judge distance in the dark?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-sound",
+        "tone": "violet",
+        "label": {
+          "vi": "Dơi phát một xung siêu âm",
+          "en": "A bat sends out an ultrasonic pulse"
+        },
+        "badge": {
+          "vi": "Vật lý",
+          "en": "Physics"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-sound-reflection",
+        "tone": "blue",
+        "label": {
+          "vi": "Âm tới vật cản rồi phản xạ về tai",
+          "en": "Sound reflects from an obstacle back to the ears"
+        },
+        "badge": {
+          "vi": "Hai lượt",
+          "en": "Round trip"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "gold",
+        "label": {
+          "vi": "Tốc độ âm trong không khí",
+          "en": "Speed of sound in air"
+        },
+        "badge": "≈ 340 m/s"
+      },
+      {
+        "lesson": "m7-rational",
+        "tone": "mint",
+        "label": {
+          "vi": "Thời gian chờ tiếng vọng",
+          "en": "Echo delay"
+        },
+        "badge": "0,02 s · 20 ms"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "blue",
+        "label": {
+          "vi": "Âm đi cả hai lượt dài 6,8 m",
+          "en": "Sound travels 6.8 m in total"
+        },
+        "badge": "340 × 0,02 = 6,8"
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "peach",
+        "label": {
+          "vi": "Vật cản cách dơi khoảng 3,4 m",
+          "en": "The obstacle is about 3.4 m away"
+        },
+        "badge": "6,8 : 2 = 3,4"
+      }
+    ],
+    [
+      {
+        "lesson": "b7-responses",
+        "tone": "mint",
+        "label": {
+          "vi": "Dơi có thể đổi hướng để tránh vật cản",
+          "en": "The bat can turn to avoid the obstacle"
+        },
+        "badge": {
+          "vi": "Cảm ứng",
+          "en": "Response"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Âm truyền trong không khí",
+        "en": "Sound travels through air"
+      }
+    ],
+    [
+      {
+        "vi": "Muốn tính đường đi, cần biết tốc độ",
+        "en": "To find the path length we need speed"
+      },
+      {
+        "vi": "Tính từ lúc phát đến lúc nhận",
+        "en": "Measure from emission to reception"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân tốc độ với thời gian",
+        "en": "Multiply speed by time"
+      },
+      {
+        "vi": "Dùng thời gian cho cả hai lượt",
+        "en": "Use the full round-trip time"
+      }
+    ],
+    [
+      {
+        "vi": "Chia đôi vì âm đi rồi quay lại",
+        "en": "Halve the distance for the one-way trip"
+      }
+    ],
+    [
+      {
+        "vi": "Thông tin từ tiếng vọng giúp định hướng",
+        "en": "The echo helps the bat navigate"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ta coi dơi và vật cản đứng yên trong lúc âm đi và về. Dơi không cần làm phép nhân như con. Hệ thần kinh của dơi dùng độ trễ của tiếng vọng để ước lượng khoảng cách.",
+    "en": "Treat the bat and obstacle as stationary during the round trip. The bat does not do written arithmetic. Its nervous system uses the echo delay to estimate distance."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng tốc độ âm, tiếng vọng thứ hai về sau thời gian gấp đôi. Vật thứ hai ở đâu?",
+      "en": "At the same sound speed, the second echo takes twice as long. Where is the second object?"
+    },
+    "choices": [
+      {
+        "vi": "Cách dơi bằng một nửa",
+        "en": "Half as far away"
+      },
+      {
+        "vi": "Cách dơi xa gấp đôi",
+        "en": "Twice as far away"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thời gian gấp đôi thì cả đường đi lẫn đường về đều dài gấp đôi. Chia cả hai tổng cho 2 vẫn giữ nguyên tỉ lệ.",
+      "en": "Doubling the delay doubles the round trip. Halving both round trips preserves that ratio."
+    }
+  },
+  "art": {
+    "0-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path fill=\"#503e87\" d=\"M50 25Q22 0 2 15Q15 18 11 36Q26 28 33 44Q44 39 50 55Q56 39 67 44Q74 28 89 36Q85 18 98 15Q78 0 50 25\"/><path d=\"M39 26L41 6 50 16 59 6 61 26Z\" fill=\"#352b65\"/><circle cx=\"46\" cy=\"22\" r=\"2\" fill=\"white\"/><circle cx=\"54\" cy=\"22\" r=\"2\" fill=\"white\"/></svg>",
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><path d=\"M87 5V55\" stroke=\"#4a5272\" stroke-width=\"7\"/><path d=\"M8 18H81L70 10M81 18L70 26\" fill=\"none\" stroke=\"#2860c6\" stroke-width=\"4\"/><path d=\"M81 42H8L20 34M8 42L20 50\" stroke=\"#168664\" fill=\"none\" stroke-width=\"4\"/></svg>"
+  }
+},
+{
+  "id": "s73",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao đứng dưới tán cây thường thấy mát hơn ngoài nắng?",
+    "en": "Why does standing under a tree canopy usually feel cooler than in direct sun?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng một sân trường và cùng thời điểm trưa nắng",
+          "en": "Same schoolyard at the exact same sunny noon moment"
+        },
+        "badge": {
+          "vi": "Cùng sân · cùng giờ",
+          "en": "Same yard · same time"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Tán lá chắn một phần tia nắng chiếu xuống người",
+          "en": "The leaf canopy blocks part of the sunlight"
+        },
+        "badge": {
+          "vi": "Vật lý · bóng râm",
+          "en": "Physics · shade"
+        }
+      },
+      {
+        "lesson": "b7-water-nutrients",
+        "tone": "mint",
+        "label": {
+          "vi": "Rễ hút nước từ đất theo mạch gỗ lên lá",
+          "en": "Roots absorb soil water and lift it through xylem"
+        },
+        "badge": {
+          "vi": "Sinh học · mạch gỗ",
+          "en": "Biology · xylem"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "peach",
+        "label": {
+          "vi": "Người và mặt sân nhận ít năng lượng bức xạ hơn",
+          "en": "Body and ground receive less direct solar radiation"
+        },
+        "badge": {
+          "vi": "Ít bức xạ trực tiếp",
+          "en": "Less direct radiation"
+        }
+      },
+      {
+        "lesson": "b7-plant-transport",
+        "tone": "violet",
+        "label": {
+          "vi": "Nước bay hơi trong lá, hơi nước thoát qua khí khổng",
+          "en": "Water evaporates inside leaves and vapour exits through stomata"
+        },
+        "badge": {
+          "vi": "Thoát hơi nước",
+          "en": "Transpiration"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-plant-transport",
+        "tone": "mint",
+        "label": {
+          "vi": "Hai cơ chế hội tụ giúp vùng dưới tán dễ mát hơn",
+          "en": "Both mechanisms combine to help cool the space beneath"
+        },
+        "badge": {
+          "vi": "Che nắng + bay hơi",
+          "en": "Shade + evaporation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Phân biệt cảm giác mát, nhiệt độ mặt sân và không khí",
+          "en": "Distinguish how cool it feels, surface temperature, and air temperature"
+        },
+        "badge": {
+          "vi": "Đo có kiểm soát",
+          "en": "Fair measurement"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Ánh sáng truyền thẳng gặp tán lá dày",
+        "en": "Straight light rays strike the leafy canopy"
+      },
+      {
+        "vi": "Cây có dòng nước liên tục từ đất lên tán",
+        "en": "A steady stream of water moves from soil to leaves"
+      }
+    ],
+    [
+      {
+        "vi": "Vùng tối dưới tán giảm nắng chiếu trực tiếp",
+        "en": "Shade beneath the canopy cuts direct sunlight"
+      },
+      {
+        "vi": "Sự bay hơi nước ở lá cần hấp thụ năng lượng",
+        "en": "Evaporating water from leaves absorbs energy"
+      }
+    ],
+    [
+      {
+        "vi": "Da và mặt sân đỡ nóng lên vì nắng",
+        "en": "Skin and pavement heat up less under shade"
+      },
+      {
+        "vi": "Lá và không khí sát tán có thể hạ nhiệt thêm",
+        "en": "Leaves and nearby air can cool further"
+      }
+    ],
+    [
+      {
+        "vi": "Đo nhiệt độ không khí cần che nắng cho nhiệt kế",
+        "en": "Measure air temperature with a shaded, ventilated thermometer"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cảm giác mát dưới tán cây đến từ hai nhánh kết hợp là chắn bớt bức xạ nắng trực tiếp và hơi nước thoát ra từ lá bay hơi lấy bớt năng lượng. Tuy nhiên không thể khẳng định dưới cây luôn mát hơn mọi mái che (còn tùy độ dày tán, gió, độ ẩm và vật liệu mái). Khi so sánh nhiệt độ không khí, tuyệt đối không phơi trực tiếp nhiệt kế dưới nắng vì nhiệt kế sẽ nóng lên do hấp thụ bức xạ.",
+    "en": "Feeling cooler under a tree comes from two combined pathways—blocking direct solar radiation and evaporative cooling from leaf transpiration. A tree is not guaranteed to be cooler than every roof (canopy density, breeze, humidity, and roof material all matter). Never leave a thermometer in direct sunlight to measure air temperature."
+  },
+  "check": {
+    "question": {
+      "vi": "Vào buổi trưa đất quá khô, cây đóng bớt khí khổng nên giảm thoát hơi nước. Khi đó đứng dưới tán cây có còn mát hơn ngoài nắng không và vì sao?",
+      "en": "On a very dry noon, a tree partially closes its stomata and reduces transpiration. Can standing under its canopy still feel cooler than direct sun, and why?"
+    },
+    "choices": [
+      {
+        "vi": "Vẫn có thể mát hơn, vì tán lá vẫn chắn bớt ánh nắng chiếu trực tiếp",
+        "en": "It can still feel cooler, because the canopy still blocks direct sunlight"
+      },
+      {
+        "vi": "Không còn mát hơn chút nào, vì cây chỉ làm mát nhờ thoát hơi nước",
+        "en": "Not at all cooler, because trees cool only through transpiration"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Khi thoát hơi nước giảm, hiệu ứng làm mát do bay hơi yếu đi nhưng nhánh vật lý là tán lá chắn bớt bức xạ mặt trời chiếu xuống da và mặt sân vẫn còn tác dụng.",
+      "en": "Reduced transpiration weakens evaporative cooling, yet the physical shading effect of the canopy blocking direct solar radiation still remains."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <circle cx=\"15\" cy=\"12\" r=\"5\" fill=\"#FBBF24\" stroke=\"#D97706\" stroke-width=\"1.3\"/>\n  \n  <line x1=\"6\" y1=\"50\" x2=\"94\" y2=\"50\" stroke=\"#64748B\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"8\" y=\"48.5\" width=\"34\" height=\"3\" rx=\"1\" fill=\"#FCA5A5\"/>\n  \n  <rect x=\"48\" y=\"48.5\" width=\"42\" height=\"3\" rx=\"1\" fill=\"#93C5FD\"/>\n  \n  <g stroke=\"#F59E0B\" stroke-width=\"1.4\" stroke-linecap=\"round\">\n    <line x1=\"15\" y1=\"19\" x2=\"21\" y2=\"46\"/>\n    <line x1=\"21\" y1=\"17\" x2=\"31\" y2=\"46\"/>\n    \n    <line x1=\"26\" y1=\"14\" x2=\"54\" y2=\"21\"/>\n    <line x1=\"28\" y1=\"10\" x2=\"66\" y2=\"16\"/>\n  </g>\n  \n  <circle cx=\"26\" cy=\"36\" r=\"2.6\" fill=\"#EF4444\"/>\n  <line x1=\"26\" y1=\"39\" x2=\"26\" y2=\"47\" stroke=\"#EF4444\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"65\" y=\"30\" width=\"6\" height=\"20\" rx=\"1\" fill=\"#92400E\"/>\n  <ellipse cx=\"68\" cy=\"22\" rx=\"20\" ry=\"11\" fill=\"#34D399\" stroke=\"#047857\" stroke-width=\"1.5\"/>\n  \n  <circle cx=\"56\" cy=\"38\" r=\"2.6\" fill=\"#2563EB\"/>\n  <line x1=\"56\" y1=\"41\" x2=\"56\" y2=\"48\" stroke=\"#2563EB\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n</svg>",
+    "2-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"6\" y=\"45\" width=\"88\" height=\"10\" rx=\"2\" fill=\"#E7D8C9\" stroke=\"#A16207\" stroke-width=\"1\"/>\n  \n  <path d=\"M50 45 L42 52 M50 45 L50 53 M50 45 L58 52\" fill=\"none\" stroke=\"#92400E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"45\" y=\"26\" width=\"10\" height=\"19\" fill=\"#B45309\" stroke=\"#78350F\" stroke-width=\"1.1\"/>\n  <line x1=\"50\" y1=\"44\" x2=\"50\" y2=\"27\" stroke=\"#38BDF8\" stroke-width=\"2.4\" stroke-dasharray=\"2.5 2\"/>\n  <polygon points=\"50,24.5 47.5,28.5 52.5,28.5\" fill=\"#0284C7\"/>\n  \n  <ellipse cx=\"50\" cy=\"21\" rx=\"22\" ry=\"10\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.5\"/>\n  \n  <circle cx=\"38\" cy=\"49\" r=\"1.8\" fill=\"#0284C7\"/>\n  <circle cx=\"62\" cy=\"49\" r=\"1.8\" fill=\"#0284C7\"/>\n  \n  <g fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <path d=\"M36 14 Q34 10 37 7\"/>\n    <path d=\"M50 11 Q48 7 51 4\"/>\n    <path d=\"M64 14 Q62 10 65 7\"/>\n  </g>\n  \n  <path d=\"M22 22 Q26 16 32 15\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.4\" stroke-dasharray=\"2 1.5\"/>\n  <polygon points=\"33.5,14.8 29.8,13.2 30.5,16.8\" fill=\"#7C3AED\"/>\n  <path d=\"M78 22 Q74 16 68 15\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.4\" stroke-dasharray=\"2 1.5\"/>\n  <polygon points=\"66.5,14.8 69.5,16.8 70.2,13.2\" fill=\"#7C3AED\"/>\n</svg>"
+  }
+},
+{
+  "id": "s74",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao thấy chớp rồi mới nghe sấm, và khoảng chờ cho biết gì?",
+    "en": "Why do we see lightning before hearing thunder, and what does the delay tell us?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "gold",
+        "label": {
+          "vi": "Một tia sét phóng điện làm nóng không khí cực nhanh",
+          "en": "A lightning discharge heats surrounding air extremely rapidly"
+        },
+        "badge": {
+          "vi": "Cùng 1 sự kiện",
+          "en": "One single event"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Ánh sáng chớp truyền gần như tức thì tới mắt",
+          "en": "The flash of light reaches our eyes almost instantly"
+        },
+        "badge": "≈ 300 000 km/s"
+      },
+      {
+        "lesson": "p7-sound",
+        "tone": "violet",
+        "label": {
+          "vi": "Không khí giãn nở đột ngột tạo sóng âm tiếng sấm",
+          "en": "Rapid air expansion creates the thunder sound wave"
+        },
+        "badge": "≈ 340 m/s"
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "peach",
+        "label": {
+          "vi": "Cùng quãng đường, tín hiệu đi nhanh hơn đến trước",
+          "en": "Over the same distance, the faster signal arrives first"
+        },
+        "badge": {
+          "vi": "Vật lý · tốc độ",
+          "en": "Physics · speed"
+        }
+      },
+      {
+        "lesson": "p7-speed",
+        "tone": "mint",
+        "label": {
+          "vi": "Ví dụ ghi hình đo tiếng sấm trễ sau 4 giây",
+          "en": "A recorded example measures thunder arriving 4 seconds later"
+        },
+        "badge": "Δt = 4 s"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "blue",
+        "label": {
+          "vi": "Quãng đường tỉ lệ thuận thời gian chờ một chiều",
+          "en": "Distance is proportional to the one-way delay time"
+        },
+        "badge": "340 × 4 = 1 360 m"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "gold",
+        "label": {
+          "vi": "Chỉ là khoảng ước lượng gần đúng từ nơi an toàn",
+          "en": "Only a rough distance estimate made from indoors"
+        },
+        "badge": "≈ 1,36 km"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phát ra ánh sáng truyền cực nhanh qua không khí",
+        "en": "Emits light travelling extremely fast through air"
+      },
+      {
+        "vi": "Sóng âm truyền chậm hơn ánh sáng rất nhiều lần",
+        "en": "Sound travels vastly slower than light"
+      }
+    ],
+    [
+      {
+        "vi": "Ta bỏ qua thời gian truyền ánh sáng rất nhỏ",
+        "en": "Light travel time is tiny enough to ignore"
+      },
+      {
+        "vi": "Thời gian trễ gần bằng thời gian âm đi một chiều",
+        "en": "The delay roughly equals one-way sound travel time"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân tốc độ âm 340 m/s với thời gian chờ",
+        "en": "Multiply 340 m/s sound speed by the delay"
+      },
+      {
+        "vi": "Không chia đôi vì âm chỉ đi từ sét tới người",
+        "en": "Do not halve because sound travels one way only"
+      }
+    ],
+    [
+      {
+        "vi": "Nhiệt độ không khí và điểm phóng điện làm số liệu xấp xỉ",
+        "en": "Air temperature and bolt path make the value approximate"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Chớp và sấm sinh ra cùng một lúc từ sự phóng điện, nhưng ánh sáng đi nhanh hơn âm thanh rất nhiều lần nên ta thấy chớp trước. Với ví dụ ghi hình giả định trễ 4 giây và tốc độ âm gần đúng 340 m/s, khoảng cách ước lượng là 340 × 4 = 1 360 m (khoảng 1,36 km). Đây chỉ là ước lượng gần đúng, không phải phép đo chính xác và tuyệt đối không dùng làm mốc an toàn khi có giông sét; khi có giông hãy ở trong nhà an toàn.",
+    "en": "Lightning and thunder start at the exact same instant, but light travels far faster than sound. For a 4-second recorded delay at roughly 340 m/s, the estimated one-way distance is 340 × 4 = 1,360 m (about 1.36 km). This is only an approximation, never a safety rule—always stay indoors during thunderstorms."
+  },
+  "check": {
+    "question": {
+      "vi": "Ở bài con dơi (s72), ta lấy tốc độ nhân thời gian rồi chia đôi, còn khi ước lượng khoảng cách tia sét từ khoảng chờ chớp – sấm thì không chia đôi. Vì sao?",
+      "en": "In the bat diagram (s72) we multiply speed by time and divide by 2, whereas for lightning-to-thunder delay we do not divide by 2. Why?"
+    },
+    "choices": [
+      {
+        "vi": "Vì sóng âm của tiếng sấm truyền nhanh gấp đôi sóng siêu âm của dơi",
+        "en": "Because thunder travels twice as fast as a bat's ultrasound"
+      },
+      {
+        "vi": "Vì tiếng sấm chỉ đi một chiều từ sét tới người, không đi rồi dội ngược lại",
+        "en": "Because thunder travels one way from lightning to listener, not out and back"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Cả hai đều truyền trong không khí với tốc độ âm xấp xỉ 340 m/s. Tiếng vọng của dơi đi hai lượt (đi tới vật cản rồi phản xạ quay về) nên phải chia đôi, còn tiếng sấm chỉ truyền một lượt từ tia sét đến tai người.",
+      "en": "Both travel through air at roughly 340 m/s. A bat's echo makes a round trip (out and back) so we halve it, while thunder travels only one way from the bolt to the listener."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M8 16 Q8 10 14 10 Q18 7 23 11 Q27 11 27 16 Z\" fill=\"#64748B\"/>\n  <polyline points=\"17,16 12,29 17,29 13,44\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  \n  <polygon points=\"80,28 87,21 94,28\" fill=\"#475569\"/>\n  <rect x=\"81.5\" y=\"28\" width=\"11\" height=\"17\" fill=\"#E2E8F0\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  <rect x=\"84.5\" y=\"32\" width=\"5\" height=\"5\" fill=\"#FEF08A\" stroke=\"#475569\" stroke-width=\"1\"/>\n  \n  <line x1=\"22\" y1=\"24\" x2=\"77\" y2=\"24\" stroke=\"#F59E0B\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"80,24 75,21.5 75,26.5\" fill=\"#F59E0B\"/>\n  \n  <line x1=\"22\" y1=\"40\" x2=\"77\" y2=\"40\" stroke=\"#CBD5E1\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 2\"/>\n  <path d=\"M28 34 A7 7 0 0 1 28 46\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M36 32 A10 10 0 0 1 36 48\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M45 31 A12 12 0 0 1 45 49\" fill=\"none\" stroke=\"#A78BFA\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"17\" y1=\"53\" x2=\"87\" y2=\"53\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"17\" y1=\"50.5\" x2=\"17\" y2=\"55.5\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"87\" y1=\"50.5\" x2=\"87\" y2=\"55.5\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n</svg>",
+    "2-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  \n  <circle cx=\"14\" cy=\"24\" r=\"3.5\" fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"1.2\"/>\n  \n  <g stroke=\"#7C3AED\" stroke-width=\"2.2\" stroke-linecap=\"round\">\n    <line x1=\"18\" y1=\"24\" x2=\"31\" y2=\"24\"/>\n    <line x1=\"33\" y1=\"24\" x2=\"49\" y2=\"24\"/>\n    <line x1=\"51\" y1=\"24\" x2=\"67\" y2=\"24\"/>\n    <line x1=\"69\" y1=\"24\" x2=\"82\" y2=\"24\"/>\n  </g>\n  <polygon points=\"85,24 80,21.2 80,26.8\" fill=\"#7C3AED\"/>\n  \n  <g stroke=\"#1E293B\" stroke-width=\"1.4\">\n    <line x1=\"32\" y1=\"19\" x2=\"32\" y2=\"29\"/>\n    <line x1=\"50\" y1=\"19\" x2=\"50\" y2=\"29\"/>\n    <line x1=\"68\" y1=\"19\" x2=\"68\" y2=\"29\"/>\n  </g>\n  \n  <rect x=\"85\" y=\"19\" width=\"7\" height=\"10\" rx=\"1\" fill=\"#2563EB\"/>\n  \n  <g fill=\"#A7F3D0\" stroke=\"#059669\" stroke-width=\"1.2\">\n    <rect x=\"15\" y=\"38\" width=\"16\" height=\"8\" rx=\"2\"/>\n    <rect x=\"33\" y=\"38\" width=\"16\" height=\"8\" rx=\"2\"/>\n    <rect x=\"51\" y=\"38\" width=\"16\" height=\"8\" rx=\"2\"/>\n    <rect x=\"69\" y=\"38\" width=\"16\" height=\"8\" rx=\"2\"/>\n  </g>\n  \n  <path d=\"M16 14 Q50 5 83 14\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/>\n  <polygon points=\"85,14.5 80.5,11.5 79.8,15.5\" fill=\"#059669\"/>\n</svg>"
+  }
+},
+{
+  "id": "s75",
+  "grade": 8,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao chạy xong, tim vẫn đập nhanh dù chân đã dừng?",
+    "en": "Why does the heart keep beating fast right after running even though the legs have stopped?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "gold",
+        "label": {
+          "vi": "Khi chạy, cơ chân co mạnh và tiêu thụ nhiều năng lượng",
+          "en": "While running, leg muscles contract strongly and use much energy"
+        },
+        "badge": {
+          "vi": "Vận động bên ngoài",
+          "en": "External motion"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-breathing",
+        "tone": "blue",
+        "label": {
+          "vi": "Ta thở nhanh hơn để lấy O₂ và thải CO₂",
+          "en": "We breathe faster to take in O₂ and release CO₂"
+        },
+        "badge": {
+          "vi": "Hô hấp · O₂/CO₂",
+          "en": "Breathing · O₂/CO₂"
+        }
+      },
+      {
+        "lesson": "b8-circulation",
+        "tone": "rose",
+        "label": {
+          "vi": "Tim đập nhanh hơn, tăng lượng máu đến cơ",
+          "en": "The heart beats faster to supply more blood to muscles"
+        },
+        "badge": {
+          "vi": "Tuần hoàn · máu",
+          "en": "Circulation · blood"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "peach",
+        "label": {
+          "vi": "Lúc t = 3 phút, chân dừng lại ngay trên sân",
+          "en": "At t = 3 minutes, the legs stop moving right away"
+        },
+        "badge": {
+          "vi": "t = 3 phút (dừng)",
+          "en": "t = 3 min (stop)"
+        }
+      },
+      {
+        "lesson": "b8-circulation",
+        "tone": "violet",
+        "label": {
+          "vi": "Bên trong cơ thể vẫn cần thời gian hồi phục dần",
+          "en": "Internal recovery processes still take time to settle"
+        },
+        "badge": {
+          "vi": "Hồi phục bên trong",
+          "en": "Internal recovery"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "mint",
+        "label": {
+          "vi": "Đồ thị mẫu cho thấy nhịp tim giảm dần về 80 nhịp/phút",
+          "en": "The sample graph shows heart rate drifting down to 80 bpm"
+        },
+        "badge": "140 → 115 → 80 nhịp/phút"
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "blue",
+        "label": {
+          "vi": "Đang giảm không có nghĩa là đã về mức ban đầu",
+          "en": "Decreasing does not mean it has returned to baseline"
+        },
+        "badge": "115 > 80 (t = 4 phút)"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhu cầu trao đổi khí của cơ tăng cao",
+        "en": "Working muscles demand faster gas exchange"
+      },
+      {
+        "vi": "Cần tăng tốc độ vận chuyển khí và tỏa nhiệt",
+        "en": "Faster blood flow moves gases and helps release heat"
+      }
+    ],
+    [
+      {
+        "vi": "Hoạt động chạy bên ngoài ngừng ở phút thứ 3",
+        "en": "External running stops at minute 3"
+      },
+      {
+        "vi": "Tim và phổi tiếp tục hỗ trợ cơ hồi phục",
+        "en": "Heart and lungs keep supporting muscle recovery"
+      }
+    ],
+    [
+      {
+        "vi": "Mốc t = 3 phút đánh dấu điểm bắt đầu hạ nhịp",
+        "en": "t = 3 min marks when the rate begins to drop"
+      },
+      {
+        "vi": "Máu vẫn chuyển O₂, thải CO₂ và điều hòa nhiệt",
+        "en": "Blood keeps delivering O₂, clearing CO₂, and shedding heat"
+      }
+    ],
+    [
+      {
+        "vi": "So giá trị tại t = 4 phút với mức ban đầu",
+        "en": "Compare the reading at t = 4 min with baseline"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cử động chân có thể dừng tức thì, nhưng bên trong cơ thể vẫn cần thêm thời gian để tiếp tục vận chuyển O₂, thải CO₂, tỏa bớt nhiệt và đưa hoạt động điều hòa thần kinh về trạng thái nghỉ. Số liệu 80, 140, 115 nhịp/phút trong đồ thị chỉ là dữ liệu minh họa hư cấu để học cách đọc xu hướng, không phải ngưỡng chẩn đoán sức khỏe.",
+    "en": "Leg motion can stop immediately, yet inside the body it takes extra time to finish transporting O₂ and CO₂, releasing heat, and letting autonomic control settle back to rest. The numbers 80, 140, and 115 bpm are fictional illustrative data for reading trends, not medical thresholds."
+  },
+  "check": {
+    "question": {
+      "vi": "Trên đồ thị minh họa, lúc t = 3 phút chân dừng chạy (140 nhịp/phút), đến t = 4 phút nhịp tim còn 115 nhịp/phút (mức ban đầu là 80 nhịp/phút). Nhận xét nào đúng?",
+      "en": "In the sample graph, running stops at t = 3 min (140 bpm) and by t = 4 min heart rate is 115 bpm (baseline is 80 bpm). Which statement is right?"
+    },
+    "choices": [
+      {
+        "vi": "Nhịp tim đã giảm nên cơ thể đã hồi phục hoàn toàn về mức ban đầu",
+        "en": "Heart rate dropped, so the body has already returned to baseline"
+      },
+      {
+        "vi": "Nhịp tim đang giảm dần nhưng vẫn cao hơn mức ban đầu 35 nhịp/phút",
+        "en": "Heart rate is decreasing yet still sits 35 bpm above baseline"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ phút thứ 3 đến phút thứ 4, nhịp tim giảm 140 − 115 = 25 nhịp/phút (xu hướng đang giảm), nhưng 115 vẫn lớn hơn mức ban đầu 80 tới 35 nhịp/phút nên chưa trở về mức nghỉ.",
+      "en": "From minute 3 to 4, heart rate falls by 140 − 115 = 25 bpm (decreasing), yet 115 is still 35 bpm above the 80 bpm baseline, so recovery is not finished."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M18 16 C11 16 9 25 10 34 C11 39 16 40 18 37 Z\" fill=\"#BFDBFE\" stroke=\"#2563EB\" stroke-width=\"1.3\"/>\n  <path d=\"M21 16 C28 16 30 25 29 34 C28 39 23 40 21 37 Z\" fill=\"#BFDBFE\" stroke=\"#2563EB\" stroke-width=\"1.3\"/>\n  <line x1=\"19.5\" y1=\"10\" x2=\"19.5\" y2=\"20\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <path d=\"M50 38 C42 32 39 26 42 21 C45 17 49 19 50 22 C51 19 55 17 58 21 C61 26 58 32 50 38 Z\" fill=\"#FCA5A5\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  <path d=\"M40 16 A13 13 0 0 1 60 16\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.3\" stroke-dasharray=\"2.5 2\"/>\n  \n  <rect x=\"74\" y=\"18\" width=\"16\" height=\"20\" rx=\"6\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"1.4\"/>\n  <line x1=\"78\" y1=\"22\" x2=\"86\" y2=\"34\" stroke=\"#B45309\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"86\" y1=\"22\" x2=\"78\" y2=\"34\" stroke=\"#B45309\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  \n  <path d=\"M29 18 Q36 12 43 18\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <polygon points=\"44.5,19 42.5,15.2 40,17.8\" fill=\"#2563EB\"/>\n  <path d=\"M57 18 Q65 12 73 18\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <polygon points=\"74.5,19 72.5,15.2 70,17.8\" fill=\"#2563EB\"/>\n  \n  <path d=\"M74 40 Q65 48 56 41\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\" stroke-linecap=\"round\"/>\n  <polygon points=\"54.5,40 56.5,43.8 59,41.2\" fill=\"#7C3AED\"/>\n  <path d=\"M44 41 Q35 48 27 40\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\" stroke-linecap=\"round\"/>\n  <polygon points=\"25.5,39 27.5,42.8 30,40.2\" fill=\"#7C3AED\"/>\n</svg>",
+    "3-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"14\" y1=\"8\" x2=\"14\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"14,6 11.8,10 16.2,10\" fill=\"#334155\"/>\n  <line x1=\"14\" y1=\"48\" x2=\"92\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,48 90,45.8 90,50.2\" fill=\"#334155\"/>\n  \n  <line x1=\"14\" y1=\"40.4\" x2=\"90\" y2=\"40.4\" stroke=\"#059669\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\"/>\n  \n  <line x1=\"42.5\" y1=\"12\" x2=\"42.5\" y2=\"48\" stroke=\"#D97706\" stroke-width=\"1.3\" stroke-dasharray=\"2.5 2\"/>\n  \n  <line x1=\"52\" y1=\"27.1\" x2=\"52\" y2=\"40.4\" stroke=\"#7C3AED\" stroke-width=\"2\" stroke-dasharray=\"2 1.5\"/>\n  \n  <polyline points=\"14,40.4 23.5,27.1 33,19.5 42.5,17.6 52,27.1 71,35.8 90,40.4\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  \n  <circle cx=\"14\" cy=\"40.4\" r=\"2.4\" fill=\"#059669\"/>\n  <circle cx=\"42.5\" cy=\"17.6\" r=\"2.8\" fill=\"#D97706\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"52\" cy=\"27.1\" r=\"2.8\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"90\" cy=\"40.4\" r=\"2.6\" fill=\"#059669\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  \n  <g stroke=\"#64748B\" stroke-width=\"1.2\">\n    <line x1=\"42.5\" y1=\"48\" x2=\"42.5\" y2=\"51\"/>\n    <line x1=\"52\" y1=\"48\" x2=\"52\" y2=\"51\"/>\n    <line x1=\"71\" y1=\"48\" x2=\"71\" y2=\"51\"/>\n    <line x1=\"90\" y1=\"48\" x2=\"90\" y2=\"51\"/>\n  </g>\n</svg>"
+  }
+},
+{
+  "id": "s76",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao cây trong nhà kính vẫn cần được thông gió?",
+    "en": "Why do plants inside a greenhouse still need ventilation?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "gold",
+        "label": {
+          "vi": "Ban ngày, nắng chiếu qua mái nhà kính đang đóng cửa",
+          "en": "Daylight enters a greenhouse with closed vents"
+        },
+        "badge": {
+          "vi": "Ban ngày · không bơm CO₂",
+          "en": "Sunny day · no added CO₂"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b7-photosynthesis",
+        "tone": "mint",
+        "label": {
+          "vi": "Lá nhận ánh sáng, quang hợp và dùng dần khí CO₂",
+          "en": "Leaves use light to photosynthesize and consume CO₂"
+        },
+        "badge": {
+          "vi": "Sinh × Hóa · CO₂",
+          "en": "Bio × Chem · CO₂"
+        }
+      },
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "peach",
+        "label": {
+          "vi": "Không gian kín giữ lại không khí nóng nên nhiệt độ tăng",
+          "en": "The enclosed space traps warmed air, raising indoor temperature"
+        },
+        "badge": {
+          "vi": "Vật lý · tích nhiệt",
+          "en": "Physics · heat buildup"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c7-molecules",
+        "tone": "blue",
+        "label": {
+          "vi": "Khí bên ngoài khó vào, lượng phân tử CO₂ có thể giảm",
+          "en": "With limited air exchange, indoor CO₂ levels can drop"
+        },
+        "badge": {
+          "vi": "Hạn chế trao đổi khí",
+          "en": "Limited gas exchange"
+        }
+      },
+      {
+        "lesson": "b7-plant-transport",
+        "tone": "rose",
+        "label": {
+          "vi": "Quá nóng làm cây mất nước mạnh, dễ đóng bớt khí khổng",
+          "en": "Excess heat speeds water loss and can close stomata"
+        },
+        "badge": {
+          "vi": "Căng thẳng nhiệt",
+          "en": "Heat stress"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-methods",
+        "tone": "violet",
+        "label": {
+          "vi": "Mở thông gió giúp đổi không khí và thoát bớt nhiệt",
+          "en": "Ventilation helps refresh indoor air and release excess heat"
+        },
+        "badge": {
+          "vi": "Hai vai trò tách biệt",
+          "en": "Two distinct roles"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-methods",
+        "tone": "mint",
+        "label": {
+          "vi": "Cần đo riêng nhiệt độ và nồng độ CO₂ để kiểm chứng",
+          "en": "Measure temperature and CO₂ separately to test both effects"
+        },
+        "badge": {
+          "vi": "Tách 2 giả thuyết",
+          "en": "Test 2 hypotheses"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Năng lượng ánh sáng thúc đẩy quang hợp ở lá",
+        "en": "Light energy drives photosynthesis in leaves"
+      },
+      {
+        "vi": "Nắng làm ấm đất và khí bị vách kính giữ lại",
+        "en": "Sunlight warms soil and air trapped by glass walls"
+      }
+    ],
+    [
+      {
+        "vi": "Không khí kín khó tự bổ sung CO₂ từ ngoài",
+        "en": "Sealed walls slow fresh CO₂ from entering"
+      },
+      {
+        "vi": "Nhiệt độ quá cao không phải lúc nào cũng có lợi",
+        "en": "Excessive heat does not always help plants grow"
+      }
+    ],
+    [
+      {
+        "vi": "Luồng khí ngoài trời phù hợp giúp bổ sung CO₂",
+        "en": "Suitable outdoor air brings in fresh CO₂"
+      },
+      {
+        "vi": "Khí nóng thoát ra khi trời ngoài mát hơn trong nhà",
+        "en": "Warm air escapes when outside air is cooler"
+      }
+    ],
+    [
+      {
+        "vi": "Không gộp chung hai nguyên nhân khi chưa đo tách biệt",
+        "en": "Do not merge two causes without separate measurements"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Trong nhà kính trồng cây đóng kín vào ban ngày nắng (không bổ sung CO₂ nhân tạo), thông gió đóng hai vai trò khác nhau là trao đổi không khí (có thể bổ sung CO₂) và thoát bớt khí nóng khi ngoài trời mát hơn. Không phải mọi nhà kính lúc nào cũng thiếu CO₂, cũng không nên đồng nhất cơ chế giữ khí nóng của nhà kính trồng cây với hiệu ứng nhà kính của khí quyển Trái Đất.",
+    "en": "In a closed daytime greenhouse without added CO₂, ventilation serves two distinct roles—exchanging air (which can replenish CO₂) and letting trapped warm air escape when outdoor air is cooler. Not every greenhouse is always low in CO₂, and a plant greenhouse's trapped-air warming differs from Earth's atmospheric greenhouse effect."
+  },
+  "check": {
+    "question": {
+      "vi": "Một nhà kính đóng kín buổi trưa nắng thấy cây có dấu hiệu héo và quang hợp chậm lại. Phép đo nào giúp phân biệt nguyên nhân chính là do quá nóng hay do giảm CO₂?",
+      "en": "Plants in a closed sunny greenhouse wilt and slow down photosynthesis. Which measurement distinguishes whether excess heat or lower CO₂ is the main factor?"
+    },
+    "choices": [
+      {
+        "vi": "Đo riêng nhiệt độ không khí và nồng độ CO₂ bên trong so với bên ngoài",
+        "en": "Measure indoor air temperature and CO₂ concentration separately against outdoors"
+      },
+      {
+        "vi": "Chỉ cần mở cửa thấy cây tươi hơn là chứng minh chắc chắn do thiếu CO₂",
+        "en": "Simply opening vents and seeing plants recover proves CO₂ lack was the cause"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mở cửa thông gió làm thay đổi đồng thời cả nhiệt độ lẫn thành phần khí nên không tách được nguyên nhân. Muốn phân biệt hai giả thuyết, cần đo riêng nhiệt độ và nồng độ CO₂ ở trong và ngoài nhà kính.",
+      "en": "Opening vents changes both temperature and air composition at once, confounding the cause. Distinguishing the two hypotheses requires measuring temperature and CO₂ separately."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <circle cx=\"13\" cy=\"11\" r=\"4.2\" fill=\"#FBBF24\" stroke=\"#D97706\" stroke-width=\"1.2\"/>\n  <line x1=\"18\" y1=\"14\" x2=\"34\" y2=\"24\" stroke=\"#F59E0B\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <line x1=\"21\" y1=\"11\" x2=\"41\" y2=\"21\" stroke=\"#F59E0B\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  \n  <polygon points=\"22,26 50,10 78,26 78,52 22,52\" fill=\"#FEF3C7\" fill-opacity=\"0.45\" stroke=\"#475569\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n  \n  <line x1=\"50\" y1=\"51\" x2=\"50\" y2=\"34\" stroke=\"#15803D\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"43\" cy=\"39\" rx=\"6\" ry=\"3.2\" fill=\"#34D399\" stroke=\"#15803D\" stroke-width=\"1.1\" transform=\"rotate(-20 43 39)\"/>\n  <ellipse cx=\"57\" cy=\"39\" rx=\"6\" ry=\"3.2\" fill=\"#34D399\" stroke=\"#15803D\" stroke-width=\"1.1\" transform=\"rotate(20 57 39)\"/>\n  \n  <g fill=\"none\" stroke=\"#EF4444\" stroke-width=\"1.4\" stroke-linecap=\"round\">\n    <path d=\"M40 25 Q42 21 40 18\"/>\n    <path d=\"M50 23 Q52 19 50 16\"/>\n    <path d=\"M60 25 Q62 21 60 18\"/>\n  </g>\n  \n  <g fill=\"#2563EB\">\n    <circle cx=\"10\" cy=\"34\" r=\"1.8\"/>\n    <circle cx=\"14\" cy=\"40\" r=\"1.8\"/>\n    <circle cx=\"11\" cy=\"46\" r=\"1.8\"/>\n    <circle cx=\"86\" cy=\"34\" r=\"1.8\"/>\n    <circle cx=\"90\" cy=\"41\" r=\"1.8\"/>\n    <circle cx=\"85\" cy=\"47\" r=\"1.8\"/>\n  </g>\n  \n  <circle cx=\"33\" cy=\"44\" r=\"1.6\" fill=\"#60A5FA\"/>\n  <circle cx=\"67\" cy=\"43\" r=\"1.6\" fill=\"#60A5FA\"/>\n</svg>",
+    "3-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M22 33 L22 26 L50 10 L58 14.5 M68 20.3 L78 26 L78 52 L22 52 L22 45\" fill=\"#EFF6FF\" fill-opacity=\"0.4\" stroke=\"#475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  \n  <line x1=\"58\" y1=\"14.5\" x2=\"66\" y2=\"9\" stroke=\"#475569\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"50\" y1=\"51\" x2=\"50\" y2=\"33\" stroke=\"#15803D\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"43\" cy=\"38\" rx=\"6.5\" ry=\"3.4\" fill=\"#34D399\" stroke=\"#15803D\" stroke-width=\"1.1\" transform=\"rotate(-20 43 38)\"/>\n  <ellipse cx=\"57\" cy=\"38\" rx=\"6.5\" ry=\"3.4\" fill=\"#34D399\" stroke=\"#15803D\" stroke-width=\"1.1\" transform=\"rotate(20 57 38)\"/>\n  \n  <path d=\"M8 39 L33 39\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"35.5,39 30.8,36.5 30.8,41.5\" fill=\"#2563EB\"/>\n  <circle cx=\"14\" cy=\"34\" r=\"1.8\" fill=\"#2563EB\"/>\n  <circle cx=\"24\" cy=\"34\" r=\"1.8\" fill=\"#2563EB\"/>\n  <circle cx=\"34\" cy=\"45\" r=\"1.8\" fill=\"#2563EB\"/>\n  <circle cx=\"64\" cy=\"43\" r=\"1.8\" fill=\"#2563EB\"/>\n  \n  <path d=\"M54 27 Q62 20 71 11\" fill=\"none\" stroke=\"#EF4444\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"73,9 67.8,10.5 71.2,14\" fill=\"#EF4444\"/>\n</svg>"
+  }
+},
+{
+  "id": "s77",
+  "grade": 3,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao ngoài cốc nước lạnh có giọt nước dù cốc không rò?",
+    "en": "Why do water droplets form outside a cold cup even when it does not leak?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m3-measure",
+        "tone": "gold",
+        "label": {
+          "vi": "Hai cốc kín lau khô, đặt cùng một phòng",
+          "en": "Two sealed dry cups placed in the same room"
+        },
+        "badge": {
+          "vi": "0 phút · đều khô",
+          "en": "0 min · both dry"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s3-states",
+        "tone": "blue",
+        "label": {
+          "vi": "Không khí quanh cốc luôn có sẵn hơi nước",
+          "en": "Room air around both cups already holds water vapor"
+        },
+        "badge": {
+          "vi": "Nguồn hơi nước",
+          "en": "Water vapor source"
+        }
+      },
+      {
+        "lesson": "s3-heat",
+        "tone": "violet",
+        "label": {
+          "vi": "Nước cốc A 28 °C, cốc B 6 °C",
+          "en": "Water in A is 28 °C, in B 6 °C"
+        },
+        "badge": "A 28°C · B 6°C"
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "peach",
+        "label": {
+          "vi": "Sau 5 phút, chỉ ngoài cốc B đọng giọt",
+          "en": "After 5 minutes, only Cup B has outside droplets"
+        },
+        "badge": {
+          "vi": "Bảng 0 và 5 phút",
+          "en": "0 & 5 min table"
+        }
+      },
+      {
+        "lesson": "s3-states",
+        "tone": "mint",
+        "label": {
+          "vi": "Hơi nước ngưng tụ trên bề mặt đủ lạnh",
+          "en": "Water vapour condenses on a sufficiently cold surface"
+        },
+        "badge": {
+          "vi": "Khí → lỏng bên ngoài",
+          "en": "Gas → liquid outside"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m3-data-tables",
+        "tone": "blue",
+        "label": {
+          "vi": "Giọt nước từ không khí, không rò qua cốc",
+          "en": "Droplets come from room air, not leaking through the cup"
+        },
+        "badge": {
+          "vi": "Cốc kín · không rò",
+          "en": "Sealed · no leak"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hơi nước vô hình sẵn có trong phòng",
+        "en": "Invisible water vapor is already in the room"
+      },
+      {
+        "vi": "Đo nước trong cốc khác đo không khí",
+        "en": "Water temperature inside differs from room air temperature"
+      }
+    ],
+    [
+      {
+        "vi": "Ghi bảng hai mốc thời gian để đối chiếu",
+        "en": "Record two time points in a table to compare"
+      },
+      {
+        "vi": "Thành cốc đủ lạnh làm hơi nước ngưng tụ",
+        "en": "A cold enough surface causes vapor to condense"
+      }
+    ],
+    [
+      {
+        "vi": "Cả hai cốc kín nên không rò nước",
+        "en": "Both cups are sealed so water cannot leak"
+      },
+      {
+        "vi": "Hai điều kiện cùng đủ mới xuất hiện giọt",
+        "en": "Both vapor and a cold surface are needed"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Số đo 28°C và 6°C là nhiệt độ nước trong hai cốc ví dụ, không phải nhiệt độ không khí phòng. Khi hơi nước sẵn có trong không khí gặp bề mặt ngoài đủ lạnh của cốc B, hơi nước ngưng tụ thành giọt lỏng. Mức lạnh cần thiết còn phụ thuộc độ ẩm của phòng nên không có một mốc cố định duy nhất.",
+    "en": "The readings 28°C and 6°C are sample water temperatures inside the cups, not room air temperature. When water vapor in room air meets Cup B's cold outer wall, it condenses into droplets. How cold the surface must be depends on room humidity, so there is no single fixed threshold."
+  },
+  "check": {
+    "question": {
+      "vi": "Lấy một hộp kim loại kín, bên trong hoàn toàn rỗng và khô, vừa để lạnh trong tủ mát rồi đặt ra bàn. Một lát sau mặt ngoài hộp có giọt nước. Quan sát này giúp loại trừ điều gì?",
+      "en": "A sealed, completely empty, dry metal box is taken from a cold fridge onto a table. Soon droplets appear outside. What does this observation rule out?"
+    },
+    "choices": [
+      {
+        "vi": "Loại trừ việc không khí trong phòng có chứa hơi nước",
+        "en": "It rules out the presence of water vapor in room air"
+      },
+      {
+        "vi": "Loại trừ giả thuyết giọt nước thấm rò từ bên trong hộp ra",
+        "en": "It rules out water leaking from inside the box to the outside"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Bên trong hộp hoàn toàn rỗng và khô, không hề có nước để rò ra ngoài. Vậy các giọt nước bám bên ngoài chỉ có thể do hơi nước trong không khí phòng gặp mặt hộp lạnh rồi ngưng tụ.",
+      "en": "Because the sealed box is empty and dry inside, no water could leak out. The outside droplets must come from water vapor in the room air condensing on the cold surface."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"8\" y1=\"51\" x2=\"92\" y2=\"51\" stroke=\"#64748B\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <g fill=\"#60A5FA\" fill-opacity=\"0.7\">\n    <circle cx=\"10\" cy=\"14\" r=\"1.5\"/>\n    <circle cx=\"48\" cy=\"11\" r=\"1.5\"/>\n    <circle cx=\"52\" cy=\"24\" r=\"1.5\"/>\n    <circle cx=\"89\" cy=\"14\" r=\"1.5\"/>\n    <circle cx=\"91\" cy=\"34\" r=\"1.5\"/>\n    <circle cx=\"9\" cy=\"36\" r=\"1.5\"/>\n  </g>\n  \n  <rect x=\"17\" y=\"20\" width=\"24\" height=\"30\" rx=\"2\" fill=\"#FEF3C7\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <rect x=\"15\" y=\"16\" width=\"28\" height=\"4\" rx=\"1.5\" fill=\"#475569\"/>\n  \n  <rect x=\"59\" y=\"20\" width=\"24\" height=\"30\" rx=\"2\" fill=\"#BAE6FD\" stroke=\"#1D4ED8\" stroke-width=\"1.8\"/>\n  <rect x=\"57\" y=\"16\" width=\"28\" height=\"4\" rx=\"1.5\" fill=\"#475569\"/>\n  \n  <g fill=\"#2563EB\">\n    <circle cx=\"56.5\" cy=\"27\" r=\"2\"/>\n    <circle cx=\"56.5\" cy=\"35\" r=\"2.2\"/>\n    <circle cx=\"56.5\" cy=\"43\" r=\"1.9\"/>\n    <circle cx=\"85.5\" cy=\"29\" r=\"2.1\"/>\n    <circle cx=\"85.5\" cy=\"38\" r=\"2.2\"/>\n    <circle cx=\"85.5\" cy=\"45\" r=\"1.8\"/>\n  </g>\n</svg>",
+    "2-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"8\" y=\"8\" width=\"36\" height=\"44\" rx=\"2\" fill=\"#BAE6FD\"/>\n  \n  <rect x=\"14\" y=\"14\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.2\"/>\n  <rect x=\"27\" y=\"28\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"44\" y=\"6\" width=\"8\" height=\"48\" fill=\"#94A3B8\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  \n  <g fill=\"#60A5FA\">\n    <circle cx=\"84\" cy=\"14\" r=\"1.8\"/>\n    <circle cx=\"74\" cy=\"19\" r=\"1.8\"/>\n    <circle cx=\"86\" cy=\"30\" r=\"1.8\"/>\n    <circle cx=\"76\" cy=\"34\" r=\"1.8\"/>\n    <circle cx=\"82\" cy=\"46\" r=\"1.8\"/>\n  </g>\n  \n  <g stroke=\"#2563EB\" stroke-width=\"1.4\" stroke-dasharray=\"2 1.5\" stroke-linecap=\"round\">\n    <line x1=\"72\" y1=\"18\" x2=\"60\" y2=\"18\"/>\n    <line x1=\"74\" y1=\"33\" x2=\"60\" y2=\"33\"/>\n    <line x1=\"78\" y1=\"45\" x2=\"60\" y2=\"45\"/>\n  </g>\n  <polygon points=\"58,18 62,16 62,20\" fill=\"#2563EB\"/>\n  <polygon points=\"58,33 62,31 62,35\" fill=\"#2563EB\"/>\n  <polygon points=\"58,45 62,43 62,47\" fill=\"#2563EB\"/>\n  \n  <path d=\"M52 14 C57 14 58 21 52 22 Z\" fill=\"#1D4ED8\"/>\n  <path d=\"M52 29 C58 29 59 37 52 38 Z\" fill=\"#1D4ED8\"/>\n  <path d=\"M52 42 C57 42 57.5 48 52 49 Z\" fill=\"#1D4ED8\"/>\n</svg>"
+  }
+},
+{
+  "id": "s78",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao bóng của cột cờ có thể giúp đo chiều cao cây mà không cần trèo?",
+    "en": "Why can a flagpole's shadow help measure a tree's height without climbing?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng một thời điểm nắng chiếu gần song song xuống sân phẳng",
+          "en": "At the same moment, nearly parallel sun rays hit level ground"
+        },
+        "badge": {
+          "vi": "Cùng giờ · nền ngang",
+          "en": "Same time · level ground"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-light-shadow",
+        "tone": "blue",
+        "label": {
+          "vi": "Cọc chuẩn thẳng đứng cao 2 m đổ bóng dài 1,5 m",
+          "en": "A vertical 2 m reference pole casts a 1.5 m shadow"
+        },
+        "badge": "Cọc 2 m · bóng 1,5 m"
+      },
+      {
+        "lesson": "p7-methods",
+        "tone": "mint",
+        "label": {
+          "vi": "Cây thẳng đứng cùng lúc có bóng dài 4,5 m",
+          "en": "A vertical tree at the same time casts a 4.5 m shadow"
+        },
+        "badge": "Bóng cây 4,5 m"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "peach",
+        "label": {
+          "vi": "Bóng cây dài gấp 3 lần bóng cọc chuẩn",
+          "en": "The tree's shadow is 3 times as long as the pole's"
+        },
+        "badge": "4,5 : 1,5 = 3"
+      },
+      {
+        "lesson": "m7-proportional",
+        "tone": "violet",
+        "label": {
+          "vi": "Cùng góc nắng nên chiều cao và bóng tỉ lệ thuận",
+          "en": "With the same sun angle, height and shadow are proportional"
+        },
+        "badge": {
+          "vi": "Cùng nhân hệ số 3",
+          "en": "Both scaled by 3"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "mint",
+        "label": {
+          "vi": "Nhân chiều cao cọc với hệ số 3 được cây cao 6 m",
+          "en": "Scaling the 2 m pole height by 3 gives a 6 m tree"
+        },
+        "badge": "2 × 3 = 6 m"
+      }
+    ],
+    [
+      {
+        "lesson": "p7-methods",
+        "tone": "blue",
+        "label": {
+          "vi": "Cần cùng góc nắng, vật thẳng đứng và nền ngang",
+          "en": "Use the same sun angle, vertical objects and level ground"
+        },
+        "badge": {
+          "vi": "Điều kiện áp dụng",
+          "en": "Required conditions"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tia nắng truyền thẳng tạo góc nghiêng như nhau",
+        "en": "Straight sun rays strike at the same angle"
+      },
+      {
+        "vi": "Đo bóng cây ngay cùng lúc trên cùng mặt sân",
+        "en": "Measure the tree shadow immediately on the same ground"
+      }
+    ],
+    [
+      {
+        "vi": "So sánh hai độ dài bóng đo được trên sân",
+        "en": "Compare the two measured shadow lengths"
+      },
+      {
+        "vi": "Hai đại lượng cùng nhân một hệ số khi góc nắng không đổi",
+        "en": "Both quantities scale by the same factor at a fixed sun angle"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy chiều cao gốc 2 m nhân hệ số 3",
+        "en": "Multiply the original 2 m height by factor 3"
+      },
+      {
+        "vi": "Không cần trèo vẫn suy ra chiều cao cây",
+        "en": "Find the tree's height without climbing"
+      }
+    ],
+    [
+      {
+        "vi": "Đổi giờ đo sẽ làm góc nắng và tỉ số thay đổi",
+        "en": "Changing the time changes the sun angle and ratio"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Vì Mặt Trời ở rất xa, các tia nắng chiếu xuống sân trường tại cùng một thời điểm gần như song song. Khi cả cọc chuẩn và cây đều thẳng đứng trên nền nằm ngang, chiều dài bóng và chiều cao cùng nhân một hệ số. Từ bộ số đo gốc (cọc 2 m, bóng 1,5 m) và bóng cây 4,5 m (gấp 3 lần), ta suy ra cây cao 2 × 3 = 6 m.",
+    "en": "Because the Sun is very far away, sun rays hitting a schoolyard at the same moment are nearly parallel. When both pole and tree stand vertically on flat ground, shadow length and height scale by the same factor. From the 2 m pole with a 1.5 m shadow and the tree's 4.5 m shadow (3 times as long), the tree is 2 × 3 = 6 m tall."
+  },
+  "check": {
+    "question": {
+      "vi": "Bạn Nam đo bóng cọc chuẩn cao 2 m lúc 9 giờ sáng được 3 m, rồi đợi đến 12 giờ trưa mới ra đo bóng cây được 1,5 m. Bạn có thể dùng cùng tỉ số lúc 9 giờ để tính chiều cao cây không?",
+      "en": "Nam measures a 2 m pole's shadow as 3 m at 9 a.m., then waits until noon to measure a tree's shadow as 1.5 m. Can he use the 9 a.m. ratio to find the tree's height?"
+    },
+    "choices": [
+      {
+        "vi": "Không, vì hai lần đo khác giờ nên góc chiếu nắng đã thay đổi",
+        "en": "No, because measuring at different times means the sun angle changed"
+      },
+      {
+        "vi": "Có, vì chiều cao cọc chuẩn 2 m vẫn giữ nguyên từ sáng đến trưa",
+        "en": "Yes, because the reference pole's 2 m height stayed the same"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Đo khác giờ thì góc nắng có thể khác. Khi đó không thể dùng ngay tỉ số của cọc buổi sáng để tính chiều cao cây từ bóng lúc trưa.",
+      "en": "The sun angle can change between readings. A morning ratio may not apply to a shadow measured at noon."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"6\" y1=\"50\" x2=\"94\" y2=\"50\" stroke=\"#475569\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"10\" y1=\"30\" x2=\"25\" y2=\"50\" stroke=\"#F59E0B\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"50\" y1=\"6\" x2=\"83\" y2=\"50\" stroke=\"#F59E0B\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/>\n  \n  <line x1=\"16\" y1=\"38\" x2=\"16\" y2=\"50\" stroke=\"#2563EB\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <polyline points=\"16,46.5 19.5,46.5 19.5,50\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"25\" y2=\"50\" stroke=\"#D97706\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"56\" y1=\"26\" x2=\"56\" y2=\"50\" stroke=\"#92400E\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"56\" cy=\"21\" rx=\"9\" ry=\"7\" fill=\"#34D399\" stroke=\"#047857\" stroke-width=\"1.4\"/>\n  \n  <line x1=\"56\" y1=\"14\" x2=\"56\" y2=\"50\" stroke=\"#2563EB\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  <polyline points=\"56,46.5 59.5,46.5 59.5,50\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"50\" x2=\"83\" y2=\"50\" stroke=\"#D97706\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"65\" y1=\"47.5\" x2=\"65\" y2=\"52.5\" stroke=\"#1E293B\" stroke-width=\"1.3\"/>\n  <line x1=\"74\" y1=\"47.5\" x2=\"74\" y2=\"52.5\" stroke=\"#1E293B\" stroke-width=\"1.3\"/>\n</svg>",
+    "2-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <rect x=\"12\" y=\"14\" width=\"16\" height=\"10\" rx=\"2\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.4\"/>\n  <rect x=\"12\" y=\"34\" width=\"16\" height=\"10\" rx=\"2\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"1.4\"/>\n  \n  <line x1=\"31\" y1=\"19\" x2=\"42\" y2=\"19\" stroke=\"#2563EB\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"44.5,19 40,16.5 40,21.5\" fill=\"#2563EB\"/>\n  <line x1=\"31\" y1=\"39\" x2=\"42\" y2=\"39\" stroke=\"#D97706\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"44.5,39 40,36.5 40,41.5\" fill=\"#D97706\"/>\n  \n  <g fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.3\">\n    <rect x=\"47\" y=\"14\" width=\"14\" height=\"10\" rx=\"1.8\"/>\n    <rect x=\"62\" y=\"14\" width=\"14\" height=\"10\" rx=\"1.8\"/>\n    <rect x=\"77\" y=\"14\" width=\"14\" height=\"10\" rx=\"1.8\"/>\n  </g>\n  <g fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"1.3\">\n    <rect x=\"47\" y=\"34\" width=\"14\" height=\"10\" rx=\"1.8\"/>\n    <rect x=\"62\" y=\"34\" width=\"14\" height=\"10\" rx=\"1.8\"/>\n    <rect x=\"77\" y=\"34\" width=\"14\" height=\"10\" rx=\"1.8\"/>\n  </g>\n</svg>"
+  }
+},
+{
+  "id": "s79",
+  "grade": 7,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao hai bạn xuất phát cùng lúc, bạn đi nhanh hơn vẫn có thể đến sau?",
+    "en": "When two friends start at the same time, why can the faster one still arrive later?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "gold",
+        "label": {
+          "vi": "An và Bình cùng xuất phát từ A đến B, không nghỉ",
+          "en": "An and Binh leave A for B at the same time without stopping"
+        },
+        "badge": {
+          "vi": "Cùng A → B · không nghỉ",
+          "en": "Same A → B · no stops"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p7-speed",
+        "tone": "blue",
+        "label": {
+          "vi": "An đi đường thẳng 600 m với tốc độ 60 m/phút",
+          "en": "An walks the 600 m straight path at 60 m/min"
+        },
+        "badge": "600 m · 60 m/phút"
+      },
+      {
+        "lesson": "p7-speed",
+        "tone": "violet",
+        "label": {
+          "vi": "Bình đi đường vòng 1 200 m nhanh hơn, 80 m/phút",
+          "en": "Binh takes the 1,200 m detour faster, at 80 m/min"
+        },
+        "badge": "1 200 m · 80 m/phút"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "mint",
+        "label": {
+          "vi": "An đi hết 10 phút nên tới đích B trước",
+          "en": "An takes 10 minutes and reaches B first"
+        },
+        "badge": "600 : 60 = 10 phút"
+      },
+      {
+        "lesson": "m7-data",
+        "tone": "peach",
+        "label": {
+          "vi": "Đường của Bình dốc hơn, nhưng Bình mất 15 phút",
+          "en": "Bình’s line is steeper, but his trip takes 15 minutes"
+        },
+        "badge": "1 200 : 80 = 15 phút"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-data-problems",
+        "tone": "blue",
+        "label": {
+          "vi": "Thời gian phụ thuộc cả tốc độ lẫn quãng đường thực đi",
+          "en": "Arrival time depends on both speed and actual path length"
+        },
+        "badge": "t = s : v"
+      }
+    ],
+    [
+      {
+        "lesson": "m7-proportional",
+        "tone": "mint",
+        "label": {
+          "vi": "Đường dài gấp đôi cần tốc độ gấp đôi mới đến cùng lúc",
+          "en": "Twice the path length requires twice the speed to tie"
+        },
+        "badge": "1 200 : 10 = 120 m/phút"
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Quãng đường đi bằng đúng khoảng cách thẳng A đến B",
+        "en": "Path length equals the straight distance from A to B"
+      },
+      {
+        "vi": "Quãng đường thực đi dài gấp đôi khoảng cách thẳng",
+        "en": "Actual path length is twice the straight distance"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy quãng đường chia tốc độ tìm thời gian đi",
+        "en": "Divide path length by speed to find travel time"
+      },
+      {
+        "vi": "Đồ thị dốc hơn chứng tỏ Bình đi nhanh hơn An",
+        "en": "A steeper slope shows Binh moves faster than An"
+      }
+    ],
+    [
+      {
+        "vi": "Đường ngắn hơn giúp An chạm mốc đích sớm hơn",
+        "en": "The shorter route lets An reach the goal earlier"
+      },
+      {
+        "vi": "Đi nhanh hơn nhưng chưa đủ bù phần đường vòng",
+        "en": "Higher speed is not enough to offset the detour"
+      }
+    ],
+    [
+      {
+        "vi": "Đảo chiều câu hỏi tìm tốc độ để hai bạn đến cùng lúc",
+        "en": "Reverse the question to find the speed needed to arrive together"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Khoảng cách thẳng giữa A và B là 600 m, nhưng quãng đường thực đi phụ thuộc tuyến đường mỗi bạn chọn. Dù Bình đi đều nhanh hơn An (80 > 60 m/phút) và không hề nghỉ, đường vòng 1 200 m dài gấp đôi nên Bình mất 15 phút, chậm hơn An 5 phút. Đây là bài toán minh họa trên giấy, không cần thử nghiệm ngoài đường.",
+    "en": "The straight-line distance from A to B is 600 m, yet actual path length depends on the route chosen. Even though Binh moves steadily faster than An (80 > 60 m/min) with no stops, the 1,200 m detour is twice as long and takes 15 minutes—5 minutes longer than An."
+  },
+  "check": {
+    "question": {
+      "vi": "Giữ nguyên đường thẳng 600 m của An (đi đều 60 m/phút, hết 10 phút) và đường vòng 1 200 m của Bình. Muốn đến đích B cùng lúc với An mà không nghỉ, Bình cần đi đều với tốc độ bao nhiêu?",
+      "en": "Keeping An's 600 m straight route (60 m/min, 10 min) and Binh's 1,200 m detour, what steady speed must Binh keep to arrive at B at the exact same time as An?"
+    },
+    "choices": [
+      {
+        "vi": "120 m/phút, vì quãng đường dài gấp đôi nên tốc độ cũng phải gấp đôi",
+        "en": "120 m/min, because twice the path length requires twice the speed"
+      },
+      {
+        "vi": "70 m/phút, vì chỉ cần đi nhanh hơn An 10 m/phút là bù được đường vòng",
+        "en": "70 m/min, because going 10 m/min faster than An makes up for the detour"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Để đi hết 1 200 m trong đúng 10 phút, tốc độ cần đạt là 1 200 : 10 = 120 m/phút (gấp đôi tốc độ 60 m/phút của An). Nếu chỉ đi 70 m/phút thì Bình mất hơn 17 phút nên vẫn đến sau.",
+      "en": "Covering 1,200 m in exactly 10 minutes requires 1,200 ÷ 10 = 120 m/min (double An's 60 m/min). At 70 m/min Binh would need over 17 minutes and still arrive later."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <ellipse cx=\"50\" cy=\"28\" rx=\"18\" ry=\"8\" fill=\"#BBF7D0\" stroke=\"#16A34A\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"16\" y1=\"44\" x2=\"84\" y2=\"44\" stroke=\"#2563EB\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <polygon points=\"56,44 51,41.3 51,46.7\" fill=\"#2563EB\"/>\n  \n  <polyline points=\"16,44 16,10 84,10 84,44\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"2.2\" stroke-dasharray=\"4 2.5\" stroke-linejoin=\"round\"/>\n  <polygon points=\"56,10 51,7.3 51,12.7\" fill=\"#7C3AED\"/>\n  \n  <circle cx=\"16\" cy=\"44\" r=\"3.8\" fill=\"#059669\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n  <circle cx=\"84\" cy=\"44\" r=\"3.8\" fill=\"#DC2626\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>\n</svg>",
+    "2-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"14\" y1=\"8\" x2=\"14\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"14,6 11.8,10 16.2,10\" fill=\"#334155\"/>\n  <line x1=\"14\" y1=\"48\" x2=\"92\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,48 90,45.8 90,50.2\" fill=\"#334155\"/>\n  \n  <line x1=\"14\" y1=\"31.7\" x2=\"61.5\" y2=\"31.7\" stroke=\"#93C5FD\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"14\" y1=\"15.4\" x2=\"85.25\" y2=\"15.4\" stroke=\"#C4B5FD\" stroke-width=\"1.2\" stroke-dasharray=\"2.5 2\"/>\n  \n  <line x1=\"61.5\" y1=\"31.7\" x2=\"61.5\" y2=\"48\" stroke=\"#2563EB\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"85.25\" y1=\"15.4\" x2=\"85.25\" y2=\"48\" stroke=\"#7C3AED\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  \n  <line x1=\"14\" y1=\"48\" x2=\"61.5\" y2=\"31.7\" stroke=\"#2563EB\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"14\" y1=\"48\" x2=\"85.25\" y2=\"15.4\" stroke=\"#7C3AED\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"61.5\" cy=\"31.7\" r=\"2.8\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"85.25\" cy=\"15.4\" r=\"2.8\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  \n  <g stroke=\"#64748B\" stroke-width=\"1.2\">\n    <line x1=\"37.75\" y1=\"48\" x2=\"37.75\" y2=\"51\"/>\n    <line x1=\"61.5\" y1=\"48\" x2=\"61.5\" y2=\"51\"/>\n    <line x1=\"85.25\" y1=\"48\" x2=\"85.25\" y2=\"51\"/>\n  </g>\n</svg>"
+  }
+},
+{
+  "id": "s80",
+  "grade": 8,
+  "course": "cross",
+  "title": {
+    "vi": "Vì sao đi giày có đế rộng có thể ít lún hơn trên nền mềm?",
+    "en": "Why can wearing wider-soled shoes sink less into soft ground?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "gold",
+        "label": {
+          "vi": "Cùng một người tạo áp lực F = 600 N lên nền mềm",
+          "en": "The same person applies a constant 600 N force on soft ground"
+        },
+        "badge": "F = 600 N (không đổi)"
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "rose",
+        "label": {
+          "vi": "Đế hẹp S = 0,01 m² chịu áp suất tới 60 000 Pa",
+          "en": "A narrow 0.01 m² sole creates 60,000 Pa of pressure"
+        },
+        "badge": "600 : 0,01 = 60 000 Pa"
+      },
+      {
+        "lesson": "p8-pressure",
+        "tone": "blue",
+        "label": {
+          "vi": "Đế rộng S = 0,04 m² giảm áp suất còn 15 000 Pa",
+          "en": "A wide 0.04 m² sole drops pressure to 15,000 Pa"
+        },
+        "badge": "600 : 0,04 = 15 000 Pa"
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "violet",
+        "label": {
+          "vi": "Cùng áp lực, diện tích tiếp xúc thực tăng thì áp suất giảm",
+          "en": "At fixed force, larger contact area lowers pressure"
+        },
+        "badge": "p = F / S"
+      },
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "mint",
+        "label": {
+          "vi": "Đồ thị p theo S là đường cong giảm dần, không thẳng",
+          "en": "The pressure-vs-area graph is a decreasing curve, not a line"
+        },
+        "badge": "60 → 30 → 15 kPa"
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "peach",
+        "label": {
+          "vi": "Áp suất nhỏ hơn giúp đế giày có thể ít lún hơn",
+          "en": "Lower pressure helps the wider sole sink less deeply"
+        },
+        "badge": {
+          "vi": "Áp lực ≠ áp suất ≠ độ lún",
+          "en": "Force ≠ pressure ≠ sink depth"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "blue",
+        "label": {
+          "vi": "Độ lún không tự động giảm đúng một nửa khi S gấp đôi",
+          "en": "Sinking depth does not automatically halve when area doubles"
+        },
+        "badge": {
+          "vi": "Còn tùy tính chất nền",
+          "en": "Depends on ground softness"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lực ép tập trung vào diện tích tiếp xúc nhỏ",
+        "en": "The force concentrates onto a small contact area"
+      },
+      {
+        "vi": "Cùng lực ép nhưng dàn đều ra diện tích gấp 4",
+        "en": "The same force spreads over four times the area"
+      }
+    ],
+    [
+      {
+        "vi": "Thay F = 600 N và từng giá trị S vào công thức",
+        "en": "Substitute F = 600 N and each area S into p = F/S"
+      },
+      {
+        "vi": "Diện tích gấp đôi, áp suất còn một nửa",
+        "en": "Doubling the contact area halves the pressure"
+      }
+    ],
+    [
+      {
+        "vi": "Áp suất nhỏ giảm tác dụng ép lên từng phần nền",
+        "en": "Lower pressure reduces the push on each patch of ground"
+      },
+      {
+        "vi": "Quan hệ nghịch đảo giữa p và S tạo đường cong",
+        "en": "The inverse relationship between p and S forms a curve"
+      }
+    ],
+    [
+      {
+        "vi": "Áp lực, áp suất và độ lún là ba khái niệm khác nhau",
+        "en": "Force, pressure, and sinking depth are three distinct concepts"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với cùng áp lực F = 600 N, khi diện tích tiếp xúc thực S tăng từ 0,01 m² lên 0,02 m² rồi 0,04 m², áp suất p = F/S giảm phi tuyến từ 60 000 Pa xuống 30 000 Pa rồi 15 000 Pa. Áp suất nhỏ hơn giúp giày có thể ít lún hơn trên cùng nền mềm, nhưng không được suy ra S gấp đôi thì độ lún giảm đúng một nửa vì độ lún còn tùy cấu trúc và độ ẩm của nền đất.",
+    "en": "At constant force F = 600 N, increasing actual contact area S from 0.01 to 0.02 to 0.04 m² reduces pressure p = F/S nonlinearly from 60,000 to 30,000 to 15,000 Pa. Lower pressure helps shoes sink less on the same soft ground, yet doubling area does not guarantee halving sink depth because soil structure and moisture also matter."
+  },
+  "check": {
+    "question": {
+      "vi": "Một người đứng trên nền mềm mang thêm ba lô làm áp lực F tăng gấp đôi, đồng thời mang giày đế rộng hơn làm diện tích tiếp xúc S cũng tăng gấp đôi. Áp suất p tác dụng lên nền thay đổi thế nào?",
+      "en": "A person on soft ground adds a heavy pack that doubles force F while switching to wider soles that also double contact area S. How does pressure p change?"
+    },
+    "choices": [
+      {
+        "vi": "Tăng gấp đôi, vì áp lực F tăng gấp đôi đè mạnh hơn xuống nền",
+        "en": "It doubles, because doubling force F pushes twice as hard on the ground"
+      },
+      {
+        "vi": "Không đổi, vì cả F và S đều nhân 2 nên tỉ số p = F/S giữ nguyên",
+        "en": "It stays the same, because doubling both F and S leaves p = F/S unchanged"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Theo p = F/S, khi cả tử số F và mẫu số S cùng nhân 2 thì p mới bằng (2F)/(2S) = F/S, tức là áp suất giữ nguyên không đổi.",
+      "en": "From p = F/S, multiplying both numerator F and denominator S by 2 gives (2F)/(2S) = F/S, so the pressure remains unchanged."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M6 41 L20 41 Q27 51 34 41 L52 41 Q70 45 88 41 L94 41 L94 54 L6 54 Z\" fill=\"#E7D8C9\" stroke=\"#A16207\" stroke-width=\"1.3\"/>\n  \n  <rect x=\"21\" y=\"34\" width=\"12\" height=\"7\" rx=\"1.5\" fill=\"#FCA5A5\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  \n  <rect x=\"53\" y=\"34\" width=\"34\" height=\"7\" rx=\"1.5\" fill=\"#93C5FD\" stroke=\"#1D4ED8\" stroke-width=\"1.5\"/>\n  \n  <line x1=\"27\" y1=\"10\" x2=\"27\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <polygon points=\"27,33.5 23.8,28.5 30.2,28.5\" fill=\"#1E293B\"/>\n  <line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <polygon points=\"70,33.5 66.8,28.5 73.2,28.5\" fill=\"#1E293B\"/>\n  \n  <line x1=\"21\" y1=\"42.5\" x2=\"33\" y2=\"42.5\" stroke=\"#DC2626\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"53\" y1=\"42.5\" x2=\"87\" y2=\"42.5\" stroke=\"#1D4ED8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>",
+    "2-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"14\" y1=\"8\" x2=\"14\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"14,6 11.8,10 16.2,10\" fill=\"#334155\"/>\n  <line x1=\"14\" y1=\"48\" x2=\"92\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,48 90,45.8 90,50.2\" fill=\"#334155\"/>\n  \n  <g stroke=\"#CBD5E1\" stroke-width=\"1\" stroke-dasharray=\"2 1.5\">\n    <line x1=\"14\" y1=\"15.4\" x2=\"30.9\" y2=\"15.4\"/>\n    <line x1=\"30.9\" y1=\"15.4\" x2=\"30.9\" y2=\"48\"/>\n    <line x1=\"14\" y1=\"31.7\" x2=\"47.8\" y2=\"31.7\"/>\n    <line x1=\"47.8\" y1=\"31.7\" x2=\"47.8\" y2=\"48\"/>\n    <line x1=\"14\" y1=\"39.9\" x2=\"81.6\" y2=\"39.9\"/>\n    <line x1=\"81.6\" y1=\"39.9\" x2=\"81.6\" y2=\"48\"/>\n  </g>\n  \n  <path d=\"M28.52 10.13 L29.03 11.40 L29.54 12.60 L30.04 13.71 L30.55 14.76 L31.06 15.75 L31.56 16.68 L32.07 17.56 L32.58 18.39 L33.08 19.18 L33.59 19.92 L34.10 20.63 L34.60 21.30 L35.11 21.94 L35.62 22.55 L36.12 23.14 L36.63 23.69 L37.14 24.23 L37.64 24.73 L38.15 25.22 L38.66 25.69 L39.16 26.14 L39.67 26.57 L40.18 26.99 L40.68 27.39 L41.19 27.77 L41.70 28.14 L42.20 28.50 L42.71 28.84 L43.22 29.17 L43.72 29.49 L44.23 29.80 L44.74 30.10 L45.24 30.39 L45.75 30.67 L46.26 30.95 L46.76 31.21 L47.27 31.47 L47.78 31.71 L48.28 31.95 L48.79 32.19 L49.30 32.42 L49.80 32.64 L50.31 32.85 L50.82 33.06 L51.32 33.26 L51.83 33.46 L52.34 33.65 L52.84 33.84 L53.35 34.02 L53.86 34.20 L54.36 34.37 L54.87 34.54 L55.38 34.71 L55.88 34.87 L56.39 35.02 L56.90 35.18 L57.40 35.33 L57.91 35.47 L58.42 35.62 L58.92 35.76 L59.43 35.89 L59.94 36.03 L60.44 36.16 L60.95 36.28 L61.46 36.41 L61.96 36.53 L62.47 36.65 L62.98 36.77 L63.48 36.88 L63.99 37.00 L64.50 37.11 L65.00 37.21 L65.51 37.32 L66.02 37.42 L66.52 37.53 L67.03 37.63 L67.54 37.73 L68.04 37.82 L68.55 37.92 L69.06 38.01 L69.56 38.10 L70.07 38.19 L70.58 38.28 L71.08 38.36 L71.59 38.45 L72.10 38.53 L72.60 38.61 L73.11 38.69 L73.62 38.77 L74.12 38.85 L74.63 38.93 L75.14 39.00 L75.64 39.08 L76.15 39.15 L76.66 39.22 L77.16 39.29 L77.67 39.36 L78.18 39.43 L78.68 39.50 L79.19 39.56 L79.70 39.63 L80.20 39.69 L80.71 39.75 L81.22 39.82 L81.72 39.88 L82.23 39.94 L82.74 40.00 L83.24 40.06 L83.75 40.11 L84.26 40.17 L84.76 40.23 L85.27 40.28 L85.78 40.34 L86.28 40.39 L86.79 40.44 L87.30 40.50 L87.80 40.55 L88.31 40.60\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"30.9\" cy=\"15.4\" r=\"2.9\" fill=\"#DC2626\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"47.8\" cy=\"31.7\" r=\"2.9\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"81.6\" cy=\"39.9\" r=\"2.9\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  \n  <g stroke=\"#64748B\" stroke-width=\"1.2\">\n    <line x1=\"30.9\" y1=\"48\" x2=\"30.9\" y2=\"51\"/>\n    <line x1=\"47.8\" y1=\"48\" x2=\"47.8\" y2=\"51\"/>\n    <line x1=\"81.6\" y1=\"48\" x2=\"81.6\" y2=\"51\"/>\n  </g>\n</svg>"
+  }
 }
 ];

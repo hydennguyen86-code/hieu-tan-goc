@@ -185,3 +185,8 @@
 .syn-index-entry:hover { outline:2px solid #325eb1 }
 .syn-edge .syn-reveal-label { display:none }
 .syn-recall .syn-edge:not(.syn-revealed) .syn-reveal-label { display:block; visibility:visible; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+
+.syn-next {margin:1.2rem 0 .3rem}
+.syn-next-link {display:flex;align-items:center;gap:.65rem;min-width:0;padding:.85rem;background:#eff5ff;color:#203d72;text-decoration:none;border:1px solid #ccdcf5;border-radius:1rem}
+.syn-next-link strong {flex:1;overflow-wrap:anywhere;min-width:0}
+.syn-next-link:hover,.syn-next-link:focus-visible {outline:2px solid #305fca}
