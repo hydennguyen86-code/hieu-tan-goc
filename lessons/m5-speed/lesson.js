@@ -1,9 +1,44 @@
 /* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
 (function (root) {
   'use strict';
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0, https://im.kendallhunt.com/; words and pictures our own) ---------- */
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var INK = '#1e293b', BLUE = '#0369a1', ORANGE = '#c2410c';
+  var L22 = { size: 22, weight: 700, fill: INK };
+  function tick(x, y) { return '<line class="tick" x1="' + x + '" y1="' + (y - 9) + '" x2="' + x + '" y2="' + (y + 9) + '" stroke="' + INK + '" stroke-width="3"/>'; }
+  function line(x1, x2, y, color) { return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="' + color + '" stroke-width="7" stroke-linecap="round"/>'; }
+  function bracket(x1, x2, y) { return '<path d="M' + x1 + ',' + (y + 8) + ' V' + y + ' H' + x2 + ' V' + (y + 8) + '" fill="none" stroke="#64748b" stroke-width="3"/>'; }
+  /* why, before check-speed: two 12 km double number lines, 18 px per km (x = 150..366); An 2 hours, Binh 3 hours */
+  var X0 = 150, PX = 18, KM = 12;
+  function hourLine(y, hours, color, name, nameEn) {
+    var s = line(X0, X0 + KM * PX, y, color), step = KM * PX / hours;
+    for (var h = 0; h <= hours; h++) {
+      s += tick(X0 + h * step, y);
+      s += h === 0 ? T(X0, y + 30, '0', '', L22) : T(X0 + h * step, y + 30, h + ' giờ', h + ' h', L22);
+      if (h > 0) s += T(X0 + (h - 0.5) * step, y - 14, (KM / hours) + ' km', '', { size: 22, weight: 800, fill: color });
+    }
+    return s + T(8, y + 8, name, nameEn, { size: 22, weight: 800, fill: color, anchor: 'start' });
+  }
+  var picSameDistance = card(T(X0 + KM * PX / 2, 28, KM + ' km', '', { size: 22, weight: 800, fill: INK }) + bracket(X0, X0 + KM * PX, 38) +
+    hourLine(88, 2, BLUE, 'An: 2 giờ', 'An: 2 h') + hourLine(192, 3, ORANGE, 'Bình: 3 giờ', 'Binh: 3 h'), 256);
+  /* practice what-if after hours: 36 km bar in 2 equal hour parts (x = 60..340); one "? km/giờ" on the first hour */
+  var picLessTime = card(T(200, 34, '36 km', '', { size: 24, weight: 800, fill: INK }) + bracket(60, 340, 44) +
+    T(130, 84, '? km/giờ', '? km/h', { size: 22, weight: 800, fill: ORANGE }) +
+    '<rect x="60" y="112" width="280" height="26" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2"/>' +
+    '<rect class="hour-part" x="60" y="112" width="140" height="26" rx="6" fill="#fed7aa" opacity="0.8"/>' +
+    tick(60, 125) + tick(200, 125) + tick(340, 125) +
+    T(60, 170, '0', '', L22) + T(200, 170, '1 giờ', '1 h', L22) + T(340, 170, '2 giờ', '2 h', L22), 220);
+  /* apply after catch: two trips drawn to scale, 12 px per km from x = 115 (An 14 km, Binh 18 km); no speeds shown */
+  var A0 = 115, APX = 12;
+  var picCompare = card(
+    line(A0, A0 + 14 * APX, 92, BLUE) + T(A0 + 14 * APX / 2, 52, '14 km · 2 giờ', '14 km · 2 h', { size: 22, weight: 800, fill: BLUE }) +
+    T(20, 100, 'An', '', { size: 22, weight: 800, fill: BLUE, anchor: 'start' }) +
+    line(A0, A0 + 18 * APX, 182, ORANGE) + T(A0 + 18 * APX / 2, 142, '18 km · 3 giờ', '18 km · 3 h', { size: 22, weight: 800, fill: ORANGE }) +
+    T(20, 190, 'Bình', 'Binh', { size: 22, weight: 800, fill: ORANGE, anchor: 'start' }), 220);
+
   root.KL.registerLesson({
     "id": "m5-speed",
-    "version": 5,
+    "version": 6,
     "minutes": 25,
     "summary": {
       "vi": "Cùng đi một giờ, xe nào đi được xa hơn?",
@@ -213,6 +248,20 @@
             "text": {
               "vi": "Mô hình cho xe đi đều trên đường thẳng. Xe thật có lúc nhanh, lúc chậm.",
               "en": "The bikes move at steady speeds on a straight road. Real bikes can change speed."
+            }
+          },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0; words and pictures our own) */
+          {
+            "type": "figure",
+            "id": "m5-sp-chain-double-line",
+            "svg": picSameDistance,
+            "alt": {
+              "vi": "Hai tia số cùng dài 12 km: An đi hết 2 giờ (mỗi giờ 6 km), Bình đi hết 3 giờ (mỗi giờ 4 km).",
+              "en": "Two 12 km number lines: An takes 2 hours (6 km/h) and Binh takes 3 hours (4 km/h)."
+            },
+            "caption": {
+              "vi": "Cùng đi 12 km, ai hết ít thời gian hơn thì nhanh hơn.",
+              "en": "Over 12 km, taking less time means moving faster."
             }
           },
           {
@@ -497,6 +546,51 @@
                 }
               }
             ]
+          },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0; words and pictures our own) */
+          {
+            "id": "m5-sp-whatif-less-time",
+            "type": "mcq",
+            "kind": "what-if",
+            "figure": {
+              "svg": picLessTime,
+              "alt": {
+                "vi": "Đoạn đường 36 km chia hai phần bằng nhau ứng với 2 giờ kèm dấu hỏi vận tốc.",
+                "en": "A 36 km bar split into two equal hours with a question mark for speed."
+              }
+            },
+            "prompt": {
+              "vi": "Xe đi 36 km hết 3 giờ (12 km/giờ). Nếu chỉ đi hết 2 giờ, vận tốc mới là bao nhiêu?",
+              "en": "A bike rides 36 km in 3 hours (12 km/h). If it takes only 2 hours, what is the new speed?"
+            },
+            "explain": {
+              "vi": "Vận tốc mới bằng 36 : 2 = 18 km/giờ.",
+              "en": "The new speed is 36 / 2 = 18 km/h."
+            },
+            "options": [
+              {
+                "text": { "vi": "18 km/giờ", "en": "18 km/h" },
+                "feedback": {
+                  "vi": "Đúng! Ta lấy quãng đường chia thời gian: 36 : 2 = 18 km/giờ.",
+                  "en": "Right! Divide distance by time: 36 / 2 = 18 km/h."
+                },
+                "correct": true
+              },
+              {
+                "text": { "vi": "72 km/giờ", "en": "72 km/h" },
+                "feedback": {
+                  "vi": "Con đang nhân 36 với 2. Muốn tìm vận tốc, lấy quãng đường chia thời gian.",
+                  "en": "You multiplied 36 by 2. To find speed, divide distance by time."
+                }
+              },
+              {
+                "text": { "vi": "12 km/giờ", "en": "12 km/h" },
+                "feedback": {
+                  "vi": "Quãng đường vẫn 36 km mà đi ít giờ hơn, nên vận tốc phải lớn hơn 12 km/giờ.",
+                  "en": "The distance is still 36 km in less time, so the speed must be greater than 12 km/h."
+                }
+              }
+            ]
           }
         ]
       },
@@ -595,6 +689,51 @@
                 "feedback": {
                   "vi": "Xe trước cũng chạy tiếp nên con phải trừ quãng đường xe trước đi.",
                   "en": "The front bike moves too, so subtract its distance."
+                }
+              }
+            ]
+          },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0; words and pictures our own) */
+          {
+            "id": "m5-sp-apply-compare",
+            "type": "mcq",
+            "kind": "real-world",
+            "figure": {
+              "svg": picCompare,
+              "alt": {
+                "vi": "Hai đoạn đường theo tỉ lệ: An đạp 14 km hết 2 giờ và Bình đạp 18 km hết 3 giờ, chưa ghi vận tốc.",
+                "en": "Two scaled bars showing An cycling 14 km in 2 hours and Binh cycling 18 km in 3 hours, without speeds shown."
+              }
+            },
+            "prompt": {
+              "vi": "An đạp 14 km hết 2 giờ. Bình đạp 18 km hết 3 giờ. Ai đi nhanh hơn?",
+              "en": "An cycles 14 km in 2 hours. Binh cycles 18 km in 3 hours. Who is faster?"
+            },
+            "explain": {
+              "vi": "An đi 14 : 2 = 7 km/giờ, Bình đi 18 : 3 = 6 km/giờ. Vì 7 > 6 nên An đi nhanh hơn.",
+              "en": "An rides at 14 / 2 = 7 km/h and Binh at 18 / 3 = 6 km/h. Since 7 > 6, An is faster."
+            },
+            "options": [
+              {
+                "text": { "vi": "An", "en": "An" },
+                "feedback": {
+                  "vi": "Đúng! An đi 14 : 2 = 7 km/giờ, Bình đi 18 : 3 = 6 km/giờ, nên An đi nhanh hơn.",
+                  "en": "Right! An rides 14 / 2 = 7 km/h and Binh rides 18 / 3 = 6 km/h, so An is faster."
+                },
+                "correct": true
+              },
+              {
+                "text": { "vi": "Bình, vì đi được xa hơn", "en": "Binh, because he rides farther" },
+                "feedback": {
+                  "vi": "Bình đi xa hơn nhưng mất tới 3 giờ (6 km/giờ), còn An đi 7 km/giờ nên An nhanh hơn.",
+                  "en": "Binh rides farther but takes 3 hours (6 km/h), while An rides at 7 km/h, so An is faster."
+                }
+              },
+              {
+                "text": { "vi": "Nhanh như nhau", "en": "Equally fast" },
+                "feedback": {
+                  "vi": "Muốn so nhanh chậm khi khác cả quãng đường lẫn thời gian, ta tính vận tốc từng bạn: 7 km/giờ khác 6 km/giờ.",
+                  "en": "When both distance and time differ, find each speed first: 7 km/h is not equal to 6 km/h."
                 }
               }
             ]

@@ -187,9 +187,22 @@
       F(290, 96, 'x² + 2xy + y²', 22) + T(290, 146, 'hình vuông cạnh x + y', 'a square of side x + y', { size: 18, weight: 800, fill: GREEN }));
   })();
 
+  /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương I, Bài 1–2, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+  /* practice what-if: (x² + 3x) + 2x² as tiles at the shared ratio (u = 20), the result left as "?" */
+  var picAddCoef = (function () {
+    var u = 20, base = 92, s = tileOn('x2', 1, 30, base, u, { font: 22 }), i;
+    for (i = 0; i < 3; i++) s += tileOn('x', 1, 104 + i * 26, base, u, { font: 18 });
+    s += F(206, 70, '+', 30);
+    for (i = 0; i < 2; i++) s += tileOn('x2', 1, 232 + i * 72, base, u, { font: 22 });
+    s += F(200, 128, '(x² + 3x) + 2x²', 22);
+    s += box(70, 142, 260, 66, ORANGE, '#fff7ed', true) +
+      T(200, 170, 'Thu gọn và bậc = ?', 'Simplified, degree = ?', { size: 20, weight: 800, fill: ORANGE });
+    return card(s, 220);
+  })();
+
   KL.registerLesson({
     id: 'm8-polynomials',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: q('Vì sao 2x + 3x = 5x mà 2x + 3y lại không bằng 5xy? Con sẽ dùng thẻ đại số để gom các thẻ cùng loại, thu gọn và tìm bậc của đa thức.',
       'Why is 2x + 3x = 5x, but 2x + 3y is not 5xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),
@@ -419,7 +432,19 @@
               { text: q('Chọn bậc lớn nhất', 'Pick the highest degree') }
             ],
             wrongFeedback: q('Nếu tìm bậc trước khi thu gọn, con có thể tính cả hạng tử sẽ bị triệt tiêu.', 'If you find degrees before simplifying, you may count a term that later cancels.'),
-            explain: q('Thu gọn xong mới tìm bậc, và bậc đa thức là bậc lớn nhất.', 'Simplify first, then find the degrees; the polynomial\'s degree is the highest.') }
+            explain: q('Thu gọn xong mới tìm bậc, và bậc đa thức là bậc lớn nhất.', 'Simplify first, then find the degrees; the polynomial\'s degree is the highest.') },
+
+          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương I, Bài 1–2, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+          { id: 'm8-poly-whatif-change-coef', type: 'mcq', kind: 'what-if',
+            prompt: q('Đa thức x² + 3x có bậc 2. Nếu thay vì thêm −x², con thêm hạng tử 2x² thì đa thức thu gọn và bậc mới là gì?', 'The polynomial x² + 3x has degree 2. If you add 2x² instead of −x², what are the simplified polynomial and its degree?'),
+            figure: { svg: picAddCoef,
+              alt: q('Thẻ x² và ba thanh x cộng thêm hai thẻ x², bên dưới là khung dấu hỏi tìm đa thức thu gọn và bậc mới.', 'One x² tile and three x bars plus two x² tiles, with a question box below asking for the simplified polynomial and degree.') },
+            options: [
+              { text: q('3x² + 3x, bậc vẫn bằng 2', '3x² + 3x, degree stays 2'), correct: true, feedback: q('Đúng! Cộng hai đơn thức đồng dạng x² + 2x² = 3x². Hạng tử bậc cao nhất vẫn là 3x² nên bậc vẫn bằng 2.', 'Right! Adding like terms gives x² + 2x² = 3x². The highest-degree term is still 3x², so the degree stays 2.') },
+              { text: q('3x⁴ + 3x, bậc tăng lên 4', '3x⁴ + 3x, degree rises to 4'), feedback: q('Khi cộng đơn thức đồng dạng, ta cộng hệ số và giữ nguyên phần biến x², không cộng số mũ thành x⁴.', 'When adding like terms, add the coefficients and keep x² unchanged; do not add exponents to get x⁴.') },
+              { text: q('6x³, bậc tăng lên 3', '6x³, degree rises to 3'), feedback: q('Hạng tử 3x² và 3x khác phần biến nên không đồng dạng và không thể gộp thành 6x³.', 'The terms 3x² and 3x have different variable parts, so they are not like terms and cannot combine into 6x³.') }
+            ],
+            explain: q('Ta có (x² + 3x) + 2x² = 3x² + 3x. Cộng đơn thức đồng dạng giữ nguyên phần biến nên bậc vẫn là 2.', 'We get (x² + 3x) + 2x² = 3x² + 3x. Adding like terms keeps the variable part, so the degree remains 2.') }
         ]
       },
 

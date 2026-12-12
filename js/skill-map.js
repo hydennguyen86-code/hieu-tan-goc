@@ -364,7 +364,7 @@
   var sinh6 = [
     S('b6-cl-size', 'b6-cells', 'kích thước tế bào và quan sát bằng kính hiển vi', 'cell sizes and observing under a microscope', 'c-eye p-which-eye p-size-order p-cells-in-mm'),
     S('b6-cl-parts', 'b6-cells', 'ba thành phần chính, tế bào nhân sơ và nhân thực', 'three main cell parts, prokaryotic and eukaryotic cells', 'c-nucleoid p-sort p-wall-error p-no-wall a-handwash'),
-    S('b6-cl-plant-animal', 'b6-cells', 'phân biệt tế bào thực vật, động vật và lục lạp', 'comparing plant and animal cells and chloroplasts', 'c-chloro a-model a-stack a-green'),
+    S('b6-cl-plant-animal', 'b6-cells', 'phân biệt tế bào thực vật, động vật và lục lạp', 'comparing plant and animal cells and chloroplasts', 'c-chloro a-model a-stack a-green b6-cl-apply-root-cell'),
     S('b6-cd-process', 'b6-cell-division', 'sự lớn lên, phân chia tế bào và nối với cấu tạo tế bào', 'cell growth, division and link to cell parts', 'p-steps p-grow-or-divide p-connect-parts p-no-divide'),
     S('b6-cd-math', 'b6-cell-division', 'tính số tế bào sau các lần phân chia', 'calculating cell counts after repeated divisions', 'c-four p-six p-five p-reach'),
     S('b6-cd-meaning', 'b6-cell-division', 'ý nghĩa sinh sản tế bào trong lớn lên và hàn gắn vết thương', 'role of cell division in growth and healing', 'c-adult a-scratch a-breakfast a-soup'),
@@ -373,40 +373,40 @@
     S('b6-cf-key', 'b6-classification', 'xây dựng và sử dụng khoá lưỡng phân', 'building and using dichotomous keys', 'c-split p-whatif p-split p-count a-walk')
   ];
   var sinh9 = [
-    S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green'),
+    S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green b9-men-whatif-parent-dominant'),
     S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample')
   ];
 
   var ly8 = [
     S('p8-dn-concept', 'p8-density', 'ý nghĩa khối lượng riêng và phân biệt với khối lượng', 'meaning of density vs mass', 'c-same p-meaning p-cut p-error p-sort'),
-    S('p8-dn-units-calc', 'p8-density', 'công thức D = m/V và đổi đơn vị khối lượng riêng', 'D = m/V formula and density unit conversion', 'c-units p-calc p-same-mass a-tank'),
+    S('p8-dn-units-calc', 'p8-density', 'công thức D = m/V và đổi đơn vị khối lượng riêng', 'D = m/V formula and density unit conversion', 'c-units p-calc p-same-mass a-tank p8-den-whatif-swap-copper'),
     S('p8-dn-measure', 'p8-density', 'đo khối lượng riêng và nhận biết vật liệu', 'measuring density and identifying materials', 'p-steps a-ring a-bottle a-connect'),
     S('p8-pr-concept', 'p8-pressure', 'ý nghĩa áp suất và vai trò lực ép, diện tích tiếp xúc', 'meaning of pressure, force and contact area', 'c-double p-meaning p-stack p-foot p-friction'),
     S('p8-pr-calc', 'p8-pressure', 'công thức p = F/S và đổi đơn vị diện tích', 'p = F/S formula and area unit conversion', 'c-convert p-error p-order p-box a-feet'),
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
-    S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow'),
-    S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power'),
+    S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
+    S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons')
   ];
   var hoa8 = [
-    S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard'),
+    S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
     S('c8-rx-atoms', 'c8-reactions', 'bảo toàn số nguyên tử và viết phương trình chữ', 'conservation of atoms and word equations', 'c-methane p-ash-error p-steps p-excess p-count a-methane'),
     S('c8-rx-energy', 'c8-reactions', 'phản ứng toả nhiệt và phản ứng thu nhiệt', 'exothermic and endothermic reactions', 'c-baking a-rust a-kiln'),
     S('c8-ml-mass', 'c8-mole', 'mol, khối lượng mol và tính số mol từ khối lượng', 'moles, molar mass and mass-mole conversion', 'c-o2-mass p-units p-swap p-moles-co2 p-particles a-nh3'),
     S('c8-ml-vol', 'c8-mole', 'thể tích mol chất khí ở đkc và nối với phản ứng hoá học', 'molar gas volume at RTP and link to reactions', 'c-n2-volume p-liquid-error p-same-volume p-steps a-co2-mass a-water-mol'),
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
-    S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper'),
+    S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise')
   ];
 
   var toan8 = [
     S('m8-pl-terms', 'm8-polynomials', 'đơn thức đồng dạng, hệ số và phần biến', 'like terms, coefficients and variable parts', 'c-degree p-like p-error p-coef'),
-    S('m8-pl-degree', 'm8-polynomials', 'thu gọn đa thức và tìm bậc của đa thức', 'simplifying polynomials and finding degree', 'c-poly-degree p-whatif p-degree p-steps'),
+    S('m8-pl-degree', 'm8-polynomials', 'thu gọn đa thức và tìm bậc của đa thức', 'simplifying polynomials and finding degree', 'c-poly-degree p-whatif p-degree p-steps m8-poly-whatif-change-coef'),
     S('m8-pl-value', 'm8-polynomials', 'tính giá trị đa thức trong bài toán thực tế', 'evaluating polynomials in real-world problems', 'p-value a-area a-sales a-frame'),
     S('m8-id-square', 'm8-identities', 'bình phương của một tổng và một hiệu', 'square of a sum and of a difference', 'c-plus c-minus p-forget p-minus p-like'),
     S('m8-id-diff', 'm8-identities', 'hiệu hai bình phương và tính nhẩm nhanh', 'difference of squares and mental calculation', 'c-mental p-sort p-negative p-99'),
-    S('m8-id-apply', 'm8-identities', 'vận dụng hằng đẳng thức bậc hai vào hình và bài toán', 'applying quadratic identities to areas and problems', 'p-order a-plot a-pond a-books'),
+    S('m8-id-apply', 'm8-identities', 'vận dụng hằng đẳng thức bậc hai vào hình và bài toán', 'applying quadratic identities to areas and problems', 'p-order a-plot a-pond a-books m8-id-whatif-plot-2m m8-id-apply-tarp-area'),
     S('m8-po-addsub', 'm8-poly-ops', 'cộng, trừ đa thức và quy tắc đổi dấu ngoặc', 'adding and subtracting polynomials with sign rules', 'c-sub p-flip p-whatif a-extra a-extra-10'),
     S('m8-po-mul', 'm8-poly-ops', 'nhân đơn thức, đa thức và thu gọn kết quả', 'multiplying monomials and polynomials', 'c-mul p-pow p-connect p-expand a-cloth'),
     S('m8-po-div', 'm8-poly-ops', 'chia đa thức cho đơn thức và điều kiện chia hết', 'dividing a polynomial by a monomial', 'c-div p-divisible p-order p-div a-money'),
@@ -414,26 +414,26 @@
     S('m8-cb-sumdiff', 'm8-cubes', 'tổng và hiệu hai lập phương', 'sum and difference of two cubes', 'c-sum p-sort p-swap p-mixup p-21'),
     S('m8-cb-apply', 'm8-cubes', 'vận dụng hằng đẳng thức lập phương vào thể tích', 'applying cubic identities to volume problems', 'p-order a-shell a-rubik a-clay'),
     S('m8-py-theorem', 'm8-pythagoras', 'nhận biết cạnh huyền và dùng định lí Pythagore', 'identifying hypotenuse and Pythagoras theorem', 'check-hypotenuse hypotenuse sum double'),
-    S('m8-py-apply', 'm8-pythagoras', 'định lí Pythagore đảo và tính độ dài thực tế', 'converse of Pythagoras and practical lengths', 'converse ladder screen'),
+    S('m8-py-apply', 'm8-pythagoras', 'định lí Pythagore đảo và tính độ dài thực tế', 'converse of Pythagoras and practical lengths', 'converse ladder screen m8-py-apply-carpenter-frame m8-py-whatif-screen-20'),
     S('m8-fc-common', 'm8-factoring', 'đặt nhân tử chung và đổi dấu tạo nhân tử chung', 'taking out common factors and flipping signs', 'c-tich c-common p-factor p-forget p-bracket p-flip'),
     S('m8-fc-group', 'm8-factoring', 'nhóm hạng tử và dùng hằng đẳng thức để phân tích', 'grouping terms and factoring with identities', 'c-group c-identity p-sort p-identity p-connect'),
     S('m8-fc-apply', 'm8-factoring', 'dùng phân tích nhân tử để tìm nghiệm và tính nhanh', 'using factoring to solve equations and compute', 'p-roots a-path a-bill a-ball a-connect'),
     S('m8-fa-cond', 'm8-fractions-alg', 'nhận biết phân thức đại số và điều kiện xác định', 'identifying algebraic fractions and domain', 'c-notfrac c-value p-error p-dom'),
     S('m8-fa-equal', 'm8-fractions-alg', 'hai phân thức bằng nhau và tính chất cơ bản', 'equal algebraic fractions and cancellation', 'c-equal p-equal p-whatif p-connect'),
-    S('m8-fa-apply', 'm8-fractions-alg', 'tính giá trị và rút gọn phân thức đại số', 'evaluating and reducing algebraic fractions', 'p-value a-race a-reduce a-quiz'),
+    S('m8-fa-apply', 'm8-fractions-alg', 'tính giá trị và rút gọn phân thức đại số', 'evaluating and reducing algebraic fractions', 'p-value a-race a-reduce a-quiz m8-fa-whatif-x-zero m8-fa-apply-shirt-avg'),
     S('m8-fo-addsub', 'm8-fractions-alg-ops', 'quy đồng mẫu thức và cộng trừ phân thức', 'finding common denominators and adding/subtracting fractions', 'check-same-den check-mtc check-sign p-same-add p-mtc-choose p-diff-add'),
     S('m8-fo-muldiv', 'm8-fractions-alg-ops', 'nhân, chia phân thức và xử lí dấu ngoặc', 'multiplying, dividing fractions and handling signs', 'check-mult check-fast p-mtc-sign p-bracket p-div-error p-classify-op'),
     S('m8-fo-apply', 'm8-fractions-alg-ops', 'rút gọn biểu thức phân thức và bài toán chuyển động', 'simplifying fraction expressions and motion problems', 'p-fast a-boat a-mult-poly a-domain a-bracket-order a-value'),
     S('m8-le-form', 'm8-linear-eq', 'nhận biết phương trình bậc nhất một ẩn và nghiệm', 'identifying linear equations and solutions', 'c-form c-sol p-form p-sol p-order'),
-    S('m8-le-solve', 'm8-linear-eq', 'chuyển vế, bỏ ngoặc và khử mẫu giải phương trình', 'transposing, expanding brackets and clearing denominators', 'c-transpose c-clear p-error p-whatif p-connect p-clear'),
+    S('m8-le-solve', 'm8-linear-eq', 'chuyển vế, bỏ ngoặc và khử mẫu giải phương trình', 'transposing, expanding brackets and clearing denominators', 'c-transpose c-clear p-error p-whatif p-connect p-clear m8-le-whatif-change-term'),
     S('m8-le-apply', 'm8-linear-eq', 'vận dụng phương trình bậc nhất vào thực tế', 'applying linear equations to real problems', 'a-rate a-rate-num a-taxi a-temp'),
     S('m8-wp-setup', 'm8-word-problems', 'chọn ẩn, đặt điều kiện và lập bảng đại lượng', 'choosing unknowns, conditions and quantity tables', 'check-unknown check-table p-condition p-minutes'),
-    S('m8-wp-solve', 'm8-word-problems', 'lập và giải phương trình từ bài toán có lời văn', 'setting up and solving word-problem equations', 'p-equation p-interest p-solve p-answer-time'),
+    S('m8-wp-solve', 'm8-word-problems', 'lập và giải phương trình từ bài toán có lời văn', 'setting up and solving word-problem equations', 'p-equation p-interest p-solve p-answer-time m8-wp-whatif-car-120'),
     S('m8-wp-check', 'm8-word-problems', 'đối chiếu điều kiện nghiệm và trả lời bài toán', 'checking roots against conditions and answering', 'a-connect a-choose-short a-check-root a-salary'),
     S('m8-fg-func', 'm8-functions-graphs', 'khái niệm hàm số, bảng giá trị và tính f(x)', 'function concept, value tables and computing f(x)', 'c-func c-value c-table p-func-table p-value'),
     S('m8-fg-coords', 'm8-functions-graphs', 'mặt phẳng toạ độ, đọc toạ độ điểm và đồ thị', 'coordinate plane, reading points and graphs', 'c-coords p-read p-coords p-ongraph p-quarter'),
-    S('m8-fg-apply', 'm8-functions-graphs', 'nối phương trình với đồ thị và đọc biểu đồ thực tế', 'linking equations to graphs and real charts', 'p-connect p-whatif a-chart a-drive a-plant'),
-    S('m8-lf-form', 'm8-linear-function', 'nhận biết hàm số bậc nhất y = ax + b và hệ số a, b', 'identifying linear functions y = ax + b and a, b', 'check-linear-form which-linear coefficients value'),
+    S('m8-fg-apply', 'm8-functions-graphs', 'nối phương trình với đồ thị và đọc biểu đồ thực tế', 'linking equations to graphs and real charts', 'p-connect p-whatif a-chart a-drive a-plant m8-fg-apply-walk-rest'),
+    S('m8-lf-form', 'm8-linear-function', 'nhận biết hàm số bậc nhất y = ax + b và hệ số a, b', 'identifying linear functions y = ax + b and a, b', 'check-linear-form which-linear coefficients value m8-lf-whatif-value-a'),
     S('m8-lf-graph', 'm8-linear-function', 'đồ thị đường thẳng và kiểm tra điểm thuộc đồ thị', 'straight-line graphs and testing points', 'table-error on-graph tilt-what-if solve-for-x bus-graph'),
     S('m8-lf-apply', 'm8-linear-function', 'lập công thức hàm bậc nhất cho tình huống đời sống', 'modelling real situations with linear functions', 'taxi bus-distance shirts phone-bill'),
     S('m8-sl-calc', 'm8-slope', 'đọc và tính hệ số góc a từ đồ thị hoặc hai điểm', 'reading and computing slope a from graphs or two points', 'check-rise-run graph-slope two-points table-slope formula-a'),
@@ -613,14 +613,14 @@
     S('m6-in-order', 'm6-integers', 'so sánh số nguyên và thứ tự trên trục số', 'comparing integers on the number line', 'c-compare c-diff p-order p-sign p-whatif'),
     S('m6-in-ops', 'm6-integers', 'cộng, trừ số nguyên và quy tắc dấu', 'adding and subtracting integers with sign rules', 'c-sub p-err-add p-err-sub p-calc-add p-calc-sub'),
     S('m6-in-apply', 'm6-integers', 'vận dụng số nguyên vào độ sâu, nhiệt độ và tài chính', 'applying integers to depth, temperature and accounts', 'a-sub a-fridge a-shop a-lift'),
-    S('m6-sy-axis', 'm6-symmetry', 'nhận biết hình có trục đối xứng và đếm số trục', 'identifying line symmetry and counting axes', 'c-square p-sort p-rect p-rhombus p-hex'),
+    S('m6-sy-axis', 'm6-symmetry', 'nhận biết hình có trục đối xứng và đếm số trục', 'identifying line symmetry and counting axes', 'c-square p-sort p-rect p-rhombus p-hex m6-sy-whatif-hex'),
     S('m6-sy-center', 'm6-symmetry', 'nhận biết hình có tâm đối xứng', 'identifying point symmetry', 'c-letter-n p-turn-n p-tri p-multi'),
-    S('m6-sy-apply', 'm6-symmetry', 'vận dụng đối xứng trong cắt giấy, gương và hoa văn', 'applying symmetry to paper cutting, mirrors and patterns', 'a-cut a-snow a-mirror a-rug'),
+    S('m6-sy-apply', 'm6-symmetry', 'vận dụng đối xứng trong cắt giấy, gương và hoa văn', 'applying symmetry to paper cutting, mirrors and patterns', 'a-cut a-snow a-mirror a-rug m6-sy-apply-sign'),
     S('m6-fr-cmp', 'm6-fractions', 'phân số bằng nhau, rút gọn và so sánh phân số', 'equal, simplified and compared fractions', 'c-equal c-compare p-equal p-error p-order'),
     S('m6-fr-mixed', 'm6-fractions', 'dấu phân số, hỗn số và chuyển đổi dạng phân số', 'fraction signs and mixed numbers', 'c-mixed p-whatif p-simplify p-sign p-mixed'),
     S('m6-fr-apply', 'm6-fractions', 'vận dụng phân số vào chia phần và thời gian', 'applying fractions to sharing and time', 'a-pizza a-time a-share'),
     S('m6-pc-def', 'm6-percent', 'tỉ số phần trăm và đổi giữa phần trăm, phân số, thập phân', 'percentages and converting forms', 'c-bike c-gift p-order p-units p-grid'),
-    S('m6-pc-calc', 'm6-percent', 'tìm giá trị phần trăm của một số và tìm số khi biết phần trăm', 'finding percent of a number and the whole', 'p-updown p-two-problems p-of p-whole'),
+    S('m6-pc-calc', 'm6-percent', 'tìm giá trị phần trăm của một số và tìm số khi biết phần trăm', 'finding percent of a number and the whole', 'p-updown p-two-problems p-of p-whole m6-pc-whatif-whole'),
     S('m6-pc-apply', 'm6-percent', 'vận dụng phần trăm vào giảm giá, so sánh cửa hàng và lãi suất', 'applying percentages to discounts and interest', 'a-shoes a-two-shops a-wins a-interest')
   ];
   var ly6 = [
@@ -631,7 +631,7 @@
     S('p6-sp-scale', 'p6-spring', 'lực kế, biểu diễn vectơ lực và độ giãn lò xo', 'spring scales, force arrows and spring stretch', 'c-scale c-dl p-read p-arrow p-limit p-order'),
     S('p6-sp-apply', 'p6-spring', 'vận dụng tính đàn hồi lò xo để đo khối lượng', 'applying spring elasticity to measure mass', 'a-apple a-marks a-overload a-elastic'),
     S('p6-mn-light', 'p6-moon', 'ánh sáng phản xạ từ Mặt Trăng và phân biệt với nhật, nguyệt thực', 'reflected moonlight vs shadows and eclipses', 'c-full-where p-shadow p-glow p-where'),
-    S('p6-mn-phases', 'p6-moon', 'chu kì và thứ tự các pha của Mặt Trăng', 'lunar cycle and sequence of Moon phases', 'c-week-later p-order p-sort p-cycle p-half-wait'),
+    S('p6-mn-phases', 'p6-moon', 'chu kì và thứ tự các pha của Mặt Trăng', 'lunar cycle and sequence of Moon phases', 'c-week-later p-order p-sort p-cycle p-half-wait p6-mn-whatif-slow-orbit'),
     S('p6-mn-apply', 'p6-moon', 'nhận biết pha Mặt Trăng qua Trung thu, bình minh và mô hình', 'recognising Moon phases in daily life and models', 'a-mid-autumn a-dawn-crescent a-model')
   ];
   var hoa6 = [
@@ -645,41 +645,41 @@
   var toan9 = [
     S('m9-ls-concept', 'm9-linear-systems', 'khái niệm hệ hai phương trình bậc nhất và nghiệm cặp (x; y)', 'linear systems and solution pairs', 'c-count p-bracket p-pair p-change-c p-sort'),
     S('m9-ls-solve', 'm9-linear-systems', 'giải hệ bằng phương pháp thế và cộng đại số', 'solving systems by substitution and elimination', 'c-add p-read p-cancel p-find-y p-order'),
-    S('m9-ls-apply', 'm9-linear-systems', 'lập hệ phương trình giải bài toán thực tế', 'modelling real problems with linear systems', 'a-tickets a-rabbits a-shop'),
+    S('m9-ls-apply', 'm9-linear-systems', 'lập hệ phương trình giải bài toán thực tế', 'modelling real problems with linear systems', 'a-tickets a-rabbits a-shop m9-ls-apply-two-clubs'),
     S('m9-sr-def', 'm9-square-roots', 'khái niệm căn bậc hai số học và điều kiện xác định', 'arithmetic square roots and domain', 'c-roots c-domain p-plusminus p-classify p-domain'),
     S('m9-sr-ops', 'm9-square-roots', 'hằng đẳng thức √(A²) = |A|, ước lượng và so sánh căn', 'square-root identity, bounds and ordering', 'c-bound p-sum p-abs p-bound p-order p-abs-num'),
-    S('m9-sr-apply', 'm9-square-roots', 'vận dụng căn bậc hai vào diện tích và bài toán thực tế', 'applying square roots to real problems', 'a-floor a-fall a-double'),
-    S('m9-qd-disc', 'm9-quadratic', 'nhận biết phương trình bậc hai và xét số nghiệm qua biệt thức Δ', 'identifying quadratics and counting roots via discriminant', 'check-sign linear sign negative'),
-    S('m9-qd-apply', 'm9-quadratic', 'giải phương trình bậc hai và vận dụng vào bài toán thực tế', 'solving quadratics and real-world problems', 'repeat garden roots'),
+    S('m9-sr-apply', 'm9-square-roots', 'vận dụng căn bậc hai vào diện tích và bài toán thực tế', 'applying square roots to real problems', 'a-floor a-fall a-double m9-sr-apply-tile-perimeter'),
+    S('m9-qd-disc', 'm9-quadratic', 'nhận biết phương trình bậc hai và xét số nghiệm qua biệt thức Δ', 'identifying quadratics and counting roots via discriminant', 'check-sign linear sign negative m9-quad-whatif-flip-a'),
+    S('m9-qd-apply', 'm9-quadratic', 'giải phương trình bậc hai và vận dụng vào bài toán thực tế', 'solving quadratics and real-world problems', 'repeat garden roots m9-quad-apply-arch-height'),
     S('m9-ia-def', 'm9-inscribed-angles', 'nhận biết góc nội tiếp và liên hệ với cung, góc ở tâm', 'inscribed angles, arcs and central angles', 'check-vertex vertex same-arc half'),
-    S('m9-ia-apply', 'm9-inscribed-angles', 'góc nội tiếp chắn nửa đường tròn và tính số đo cung', 'angles in a semicircle and arc measures', 'major diameter arc')
+    S('m9-ia-apply', 'm9-inscribed-angles', 'góc nội tiếp chắn nửa đường tròn và tính số đo cung', 'angles in a semicircle and arc measures', 'major diameter arc m9-ia-whatif-move-vertex m9-ia-apply-set-square')
   ];
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),
     S('p9-me-transfer', 'p9-mechanical-energy', 'chuyển hoá cơ năng, bảo toàn cơ năng và hao phí do ma sát', 'energy conversion, conservation and friction losses', 'p-swing-up p-order p-coconut p-heat'),
     S('p9-me-apply', 'p9-mechanical-energy', 'vận dụng cơ năng trong phanh xe, thuỷ điện và trò chơi', 'applying mechanical energy in braking, dams and swings', 'a-brake a-dam a-slide a-kmh a-swing'),
-    S('p9-rf-law', 'p9-refraction', 'hiện tượng khúc xạ ánh sáng, góc tới và góc khúc xạ', 'refraction phenomenon, incidence and refraction angles', 'c-surface c-glass p-measure p-perp'),
+    S('p9-rf-law', 'p9-refraction', 'hiện tượng khúc xạ ánh sáng, góc tới và góc khúc xạ', 'refraction phenomenon, incidence and refraction angles', 'c-surface c-glass p-measure p-perp p9-ref-whatif-change-angle'),
     S('p9-rf-index', 'p9-refraction', 'chiết suất môi trường và chiều bẻ cong tia sáng', 'refractive index and bending direction', 'p-glass p-index p-sort p-why p-reverse'),
     S('p9-rf-apply', 'p9-refraction', 'giải thích hiện tượng đáy bể nông hơn và vật bị gãy khúc', 'explaining apparent depth and bent-straw illusions', 'a-pool a-pebble a-legs')
   ];
   var hoa9 = [
-    S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace'),
+    S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace c9-met-whatif-zinc-salt'),
     S('c9-mt-apply', 'c9-metals', 'tính chất vật lí, oxide kim loại và ứng dụng của đồng', 'metal properties, oxides and uses of copper', 'p-oxide a-wire a-copper')
   ];
 
   var toan4 = [
     S('m4-fr-def', 'm4-fractions', 'ý nghĩa phân số và phần bằng nhau', 'meaning of fractions and equal parts', 'c-five p-read p-error p-one'),
-    S('m4-fr-rel', 'm4-fractions', 'liên hệ phân số với phép chia và một phần mấy', 'fractions as division and unit fractions', 'c-share p-whatif p-order p-divide p-connect'),
+    S('m4-fr-rel', 'm4-fractions', 'liên hệ phân số với phép chia và một phần mấy', 'fractions as division and unit fractions', 'c-share p-whatif p-order p-divide p-connect m4-fr-whatif-den'),
     S('m4-fr-apply', 'm4-fractions', 'vận dụng phân số vào chia bánh, dây ruy băng', 'applying fractions to sharing food and ribbons', 'a-choco a-bread a-ribbon'),
-    S('m4-bn-read', 'm4-big-numbers', 'đọc, viết số đến lớp triệu và giá trị chữ số', 'reading, writing numbers to millions and place value', 'c-value c-read p-read p-error p-value'),
+    S('m4-bn-read', 'm4-big-numbers', 'đọc, viết số đến lớp triệu và giá trị chữ số', 'reading, writing numbers to millions and place value', 'c-value c-read p-read p-error p-value m4-bn-whatif-swap'),
     S('m4-bn-build', 'm4-big-numbers', 'phân lớp hàng và tạo số lớn đến lớp triệu', 'grouping periods and building large numbers', 'p-carry p-classify p-order p-build'),
     S('m4-bn-apply', 'm4-big-numbers', 'vận dụng số lớn vào tiền, khoảng cách và giá hàng', 'applying large numbers to money and prices', 'a-money a-sun a-price'),
-    S('m4-an-kinds', 'm4-angles', 'phân biệt góc nhọn, góc vuông, góc tù, góc bẹt', 'identifying acute, right, obtuse and straight angles', 'c-sides c-clock p-kinds p-order p-straight'),
+    S('m4-an-kinds', 'm4-angles', 'phân biệt góc nhọn, góc vuông, góc tù, góc bẹt', 'identifying acute, right, obtuse and straight angles', 'c-sides c-clock p-kinds p-order p-straight m4-ang-whatif-open'),
     S('m4-an-meas', 'm4-angles', 'đọc số đo góc bằng thước đo độ', 'measuring angles with a protractor', 'c-ring p-measure p-error p-whatif p-clock'),
-    S('m4-an-apply', 'm4-angles', 'nhận biết các loại góc trong đồ vật quanh ta', 'spotting angles in everyday objects', 'a-book a-laptop a-corner'),
+    S('m4-an-apply', 'm4-angles', 'nhận biết các loại góc trong đồ vật quanh ta', 'spotting angles in everyday objects', 'a-book a-laptop a-corner m4-ang-apply-door'),
     S('m4-ex-val', 'm4-expressions', 'tính giá trị biểu thức có chứa một, hai, ba chữ', 'evaluating expressions with letters', 'c-value p-abc p-error p-53'),
-    S('m4-ex-form', 'm4-expressions', 'lập công thức chu vi, diện tích và thứ tự tính', 'writing perimeter/area formulas and steps', 'c-rect p-whatif p-classify p-steps p-matches'),
-    S('m4-ex-apply', 'm4-expressions', 'vận dụng biểu thức chữ vào hàng rào, khung và vé', 'applying expressions to fences, frames and tickets', 'a-fence a-frame a-ticket'),
+    S('m4-ex-form', 'm4-expressions', 'lập công thức chu vi, diện tích và thứ tự tính', 'writing perimeter/area formulas and steps', 'c-rect p-whatif p-classify p-steps p-matches m4-ex-whatif-matches'),
+    S('m4-ex-apply', 'm4-expressions', 'vận dụng biểu thức chữ vào hàng rào, khung và vé', 'applying expressions to fences, frames and tickets', 'a-fence a-frame a-ticket m4-ex-apply-shop'),
     S('m4-cr-cmp', 'm4-compare-round', 'so sánh và sắp xếp số có nhiều chữ số', 'comparing and ordering multi-digit numbers', 'c-compare p-more-digits p-first-diff p-order p-biggest'),
     S('m4-cr-round', 'm4-compare-round', 'làm tròn số đến hàng nghìn, chục nghìn, trăm nghìn', 'rounding large numbers to nearest thousand or higher', 'c-round c-next p-carry-error p-middle p-classify p-next'),
     S('m4-cr-apply', 'm4-compare-round', 'đọc số lớn và làm tròn trong tin tức, mua sắm', 'reading and rounding large numbers in real life', 'a-connect a-news a-bikes a-tv')
@@ -703,9 +703,9 @@
     S('m5-dc-cmp', 'm5-decimals', 'so sánh số thập phân, chữ số 0 tận cùng và đổi phân số', 'comparing decimals, trailing zeros and conversions', 'c-compare p-zero-end p-zero-inside p-order p-classify p-convert'),
     S('m5-dc-apply', 'm5-decimals', 'vận dụng số thập phân vào cân nặng, chiều cao và thi chạy', 'applying decimals to mass, height and races', 'a-melon a-height a-half a-race'),
     S('m5-au-units', 'm5-area-units', 'nhận biết và đổi mét vuông, héc-ta, ki-lô-mét vuông', 'understanding and converting m², ha and km²', 'c-three-m2 c-forest p-error p-whatif p-which-unit'),
-    S('m5-au-calc', 'm5-area-units', 'tính và so sánh diện tích với héc-ta và km²', 'computing and comparing areas in ha and km²', 'p-order p-half-ha p-km-ha p-garden'),
+    S('m5-au-calc', 'm5-area-units', 'tính và so sánh diện tích với héc-ta và km²', 'computing and comparing areas in ha and km²', 'p-order p-half-ha p-km-ha p-garden m5-au-apply-compare'),
     S('m5-au-apply', 'm5-area-units', 'vận dụng đơn vị diện tích vào ruộng, sân bóng và địa lí', 'applying area units to fields, pitches and districts', 'a-field a-fence a-pitch a-district'),
-    S('m5-sp-calc', 'm5-speed', 'công thức vận tốc v = s : t và đổi đơn vị đo', 'speed formula v = s / t and unit conversion', 'check-speed double units time'),
+    S('m5-sp-calc', 'm5-speed', 'công thức vận tốc v = s : t và đổi đơn vị đo', 'speed formula v = s / t and unit conversion', 'check-speed double units time m5-sp-whatif-less-time m5-sp-apply-compare'),
     S('m5-sp-motion', 'm5-speed', 'bài toán chuyển động cùng chiều và ngược chiều', 'meeting and catching-up motion problems', 'hours meet catch')
   ];
   var kh5 = [
@@ -735,13 +735,13 @@
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
-    S('s3-pp-needs', 's3-plant-parts', 'nhu cầu nước, ánh sáng và chất khoáng của cây', 'plants needs for water, light and minerals', 'p-error p-soil p-whatif p-cup'),
+    S('s3-pp-needs', 's3-plant-parts', 'nhu cầu nước, ánh sáng và chất khoáng của cây', 'plants needs for water, light and minerals', 'p-error p-soil p-whatif p-cup s3-pp-whatif-soon'),
     S('s3-pp-care', 's3-plant-parts', 'chăm sóc cây trồng và tưới nước vừa đủ', 'caring for plants and watering properly', 'a-balcony a-fert a-dark a-eat a-own'),
     S('s3-dn-spin', 's3-day-night', 'Trái Đất tự quay tạo ngày, đêm và hướng mọc lặn', 'Earth spinning creates day, night and sunrise/sunset', 'c-half c-east p-cause p-order'),
     S('s3-dn-time', 's3-day-night', 'chu kì 24 giờ và so sánh sáng tối hai nửa Trái Đất', '24-hour spin and comparing day/night halves', 'p-error p-whatif p-noon p-sort'),
     S('s3-dn-apply', 's3-day-night', 'mô hình đèn pin, múi giờ và Mặt Trăng', 'torch model, time zones and the Moon', 'a-ball a-call a-moon a-own'),
     S('s3-ap-cover', 's3-animal-parts', 'lớp bao phủ cơ thể của các loài động vật', 'body coverings of different animals', 'p-cover p-error p-whatif p-frog'),
-    S('s3-ap-move', 's3-animal-parts', 'cơ quan di chuyển: chân, cánh, vây của động vật', 'body parts for moving: legs, wings and fins', 'c-fish-move c-hen-fly p-move p-legs'),
+    S('s3-ap-move', 's3-animal-parts', 'cơ quan di chuyển: chân, cánh, vây của động vật', 'body parts for moving: legs, wings and fins', 'c-fish-move c-hen-fly p-move p-legs s3-ap-whatif-duck-swim'),
     S('s3-ap-apply', 's3-animal-parts', 'so sánh cây với con vật và thích nghi môi trường', 'comparing plants with animals and adaptation', 'p-connect a-cat-winter a-hen a-legs a-own'),
     S('s3-dg-path', 's3-digestion', 'đường đi của thức ăn và các cơ quan tiêu hoá', 'food pathway and digestive organs', 'c-after-stomach p-order p-jobs p-glands p-length'),
     S('s3-dg-care', 's3-digestion', 'vai trò nhai kĩ, nước và nghỉ ngơi sau khi ăn', 'chewing well, water and resting after meals', 'c-run p-gulp p-water p-navel'),
@@ -753,18 +753,18 @@
     S('s3-cr-pulse', 's3-circulation', 'đo nhịp mạch lúc nghỉ, sau vận động và bảo vệ tim', 'counting pulse at rest, after exercise and heart care', 'p-rest a-compare a-habit p-heart-sort a-own s3-cr-whatif-after-rest'),
     S('s3-lf-land', 's3-landforms', 'phân biệt núi, đồi, cao nguyên và đồng bằng', 'distinguishing mountains, hills, plateaus and plains', 'c-flat p-area p-hill p-flat p-height-order a-own'),
     S('s3-lf-water', 's3-landforms', 'sông, hồ, đại dương và vị trí châu Á', 'rivers, lakes, oceans and locating Asia', 'p-flow a-lake a-asia p-land-sort'),
-    S('s3-mt-props', 's3-materials', 'tính chất cứng, mềm, trong suốt, nổi chìm của vật liệu', 'hard, soft, clear and floating properties of materials', 'c-floats c-handle p-sort p-error'),
+    S('s3-mt-props', 's3-materials', 'tính chất cứng, mềm, trong suốt, nổi chìm của vật liệu', 'hard, soft, clear and floating properties of materials', 'c-floats c-handle p-sort p-error s3-mt-whatif-ball-wood'),
     S('s3-mt-test', 's3-materials', 'dẫn nhiệt và thử nghiệm chọn vật liệu', 'heat conduction and testing materials', 'p-pot p-paper p-count'),
-    S('s3-mt-apply', 's3-materials', 'chọn vật liệu phù hợp làm cốc, cửa sổ, hộp', 'choosing materials for cups, windows and boxes', 'a-cup a-window a-box p-mat-sort a-own'),
+    S('s3-mt-apply', 's3-materials', 'chọn vật liệu phù hợp làm cốc, cửa sổ, hộp', 'choosing materials for cups, windows and boxes', 'a-cup a-window a-box p-mat-sort a-own s3-mt-apply-wipe-table'),
     S('s3-st-three', 's3-states', 'đặc điểm ba thể rắn, lỏng, khí của vật chất', 'properties of solids, liquids and gases', 'c-shape p-sort p-cup p-count'),
-    S('s3-st-change', 's3-states', 'nóng chảy, bay hơi và ngưng tụ của nước', 'melting, evaporation and condensation of water', 'c-lid p-route p-steam'),
-    S('s3-st-apply', 's3-states', 'giải thích gương mờ, vũng nước khô và thoát hơi nước ở lá', 'explaining foggy mirrors, drying puddles and leaf vapour', 'a-mirror a-puddle a-leaf a-own'),
+    S('s3-st-change', 's3-states', 'nóng chảy, bay hơi và ngưng tụ của nước', 'melting, evaporation and condensation of water', 'c-lid p-route p-steam s3-st-whatif-sun-shade'),
+    S('s3-st-apply', 's3-states', 'giải thích gương mờ, vũng nước khô và thoát hơi nước ở lá', 'explaining foggy mirrors, drying puddles and leaf vapour', 'a-mirror a-puddle a-leaf a-own s3-st-apply-ice-tray'),
     S('s3-ht-flow', 's3-heat', 'chiều truyền nhiệt từ vật nóng sang vật lạnh và nhiệt kế', 'heat flow from hot to cold and thermometers', 'c-way p-tool p-cup p-error p-temp-order'),
     S('s3-ht-safe', 's3-heat', 'vật dẫn nhiệt, cách nhiệt và đọc nhiệt kế an toàn', 'conductors, insulators and reading thermometers safely', 'p-spoon p-safe p-jobs p-cond-sort'),
     S('s3-ht-apply', 's3-heat', 'chọn muôi, cách giữ ấm và làm nguội an toàn', 'choosing ladles and cooling or keeping drinks warm', 'a-ladle a-wait a-cup a-own'),
     S('s3-sc-rub', 's3-static', 'nhiễm điện do cọ xát và lực hút vật nhẹ', 'static electricity from rubbing and attracting light bits', 'c-hair p-rub p-cold p-error p-static-order'),
     S('s3-sc-storm', 's3-static', 'sấm sét và quy tắc an toàn khi có dông', 'thunder, lightning and storm safety rules', 'p-dry p-thunder p-storm a-own p-storm-sort'),
-    S('s3-sc-apply', 's3-static', 'giải thích bụi bám quạt, tất dính và tia lửa nhỏ', 'explaining dusty fans, clinging socks and tiny sparks', 'a-fan a-sock a-more'),
+    S('s3-sc-apply', 's3-static', 'giải thích bụi bám quạt, tất dính và tia lửa nhỏ', 'explaining dusty fans, clinging socks and tiny sparks', 'a-fan a-sock a-more s3-sc-apply-balloon-wall'),
     S('s3-uw-use', 's3-use-wisely', 'nhận ra đồ dùng, thức ăn lấy từ thực vật và động vật', 'spotting things and food that come from plants and animals', 'c-paper c-hunt p-from-plants p-wild p-source-sort'),
     S('s3-uw-save', 's3-use-wisely', 'tìm chỗ sai khi dùng phí hay săn bắt bừa bãi', 'finding wasteful use and careless hunting', 'p-leftover p-baby-fish p-small-plants p-school-trees p-save-sort'),
     S('s3-uw-apply', 's3-use-wisely', 'dùng tiết kiệm giấy, thức ăn, không mua chim hoang dã', 'saving paper and food, not buying wild birds', 'a-blank-pages a-market-bird a-leftover-rice a-own s3-uw-apply-save-water'),

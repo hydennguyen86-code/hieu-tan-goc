@@ -477,7 +477,7 @@ test('the review cards and the summary reuse the 8-position figure', () => {
 /* ================= 4. answers ================= */
 test('every mcq has exactly one correct option, distinct texts, and no distractor equals the right answer; the hook answer exists', () => {
   const mcqs = questions.filter((q) => q.type === 'mcq');
-  same(mcqs.map((q) => q.id).sort(), ['a-dawn-crescent', 'a-mid-autumn', 'a-model', 'c-full-where', 'c-week-later', 'p-glow', 'p-shadow', 'p-where']);
+  same(mcqs.map((q) => q.id).sort(), ['a-dawn-crescent', 'a-mid-autumn', 'a-model', 'c-full-where', 'c-week-later', 'p-glow', 'p-shadow', 'p-where', 'p6-mn-whatif-slow-orbit']);   // + nguồn mở đợt 3
   mcqs.forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id);
     assert.equal(q.options.length, 3, q.id);
@@ -584,7 +584,7 @@ test('p-sort classify: lit on the right (dark edge on the left) is the first hal
 });
 
 test('all question ids are unique kebab-case, each question has a prompt and explanation in both languages', () => {
-  const ids = questions.map((q) => q.id); assert.equal(new Set(ids).size, ids.length); assert.equal(ids.length, 12);
+  const ids = questions.map((q) => q.id); assert.equal(new Set(ids).size, ids.length); assert.equal(ids.length, 13);   // 12 + p6-mn-whatif-slow-orbit (nguồn mở đợt 3)
   questions.forEach((q) => { assert.match(q.id, /^[a-z0-9][a-z0-9-]*$/); assert.ok(q.prompt.vi && q.prompt.en && q.explain.vi && q.explain.en, q.id); });
 });
 
@@ -819,4 +819,28 @@ test('widget: labels in both languages, the pictures have an accessible name, th
   assert.match(earthLit.attrs.d, / A28,28 0 0 0 /, 'day side of the Earth on the left, towards the Sun');
   const arrows = find(topSvg(host), (x) => x.tagName === 'line' && x.attrs.stroke === '#f59e0b');
   assert.equal(arrows.length, 5); arrows.forEach((a) => assert.ok(+a.attrs.x2 > +a.attrs.x1 && +a.attrs.x2 < EARTH.cx - 110 - 17, 'sunlight comes from the left'));
+});
+
+/* ================= nguồn mở đợt 3 (12/12/2026, tự soạn theo SGK KHTN 6 Bài 53 và p-half-wait) ================= */
+test('nguồn mở đợt 3: an illustrative 60-day lap -> full Moon after half a lap, 30 days; the picture marks the half lap but not the 30', () => {
+  assert.equal(lesson.version, 5);
+  const p = steps.practice.questions, ids = p.map((q) => q.id);
+  assert.equal(ids[ids.indexOf('p6-mn-whatif-slow-orbit') - 1], 'p-half-wait');
+  assert.ok(p.length <= 8);
+  const q = qOf('p6-mn-whatif-slow-orbit');
+  assert.equal(q.kind, 'what-if');
+  assert.match(q.prompt.vi, /\(minh hoạ\)/); assert.match(q.prompt.en, /for illustration/);
+  assert.equal(q.options.find((o) => o.correct).text.vi, 'Khoảng ' + (60 / 2) + ' ngày');
+  assert.equal(close(SYNODIC / 2, 15, 0.5), undefined);   // the "15 days" distractor is half of the real cycle
+  const svg = q.figure.svg;
+  // Không Trăng on the Sun side (left), Trăng tròn opposite (right); the orange arc runs between them, half a lap
+  const arc = svg.match(/class="half-lap" d="M([\d.]+),([\d.]+) A(\d+),\d+ 0 0 0 ([\d.]+),([\d.]+)"/);
+  assert.ok(arc, 'half-lap arc');
+  const [x1, y1, R, x2, y2] = arc.slice(1).map(Number);
+  assert.equal(y1, y2); assert.equal(x2 - x1, 2 * R, 'the two ends are opposite: half a lap');
+  assert.match(svg, />Không Trăng</); assert.match(svg, />Trăng tròn</); assert.match(svg, /60 ngày \(minh hoạ\)/);
+  assert.match(svg, />\? ngày</);
+  assert.ok(!/>30|30 ngày/.test(svg), 'the picture does not show 30');
+  const vi = [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].map((mm) => +mm[1]);
+  assert.ok(vi.length && vi.every((n) => n >= 18), 'Vietnamese text in the picture is at least 18');
 });

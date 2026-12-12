@@ -378,3 +378,37 @@ test('the explore tasks reach the angles the widget reports done: 90 right, past
   while (d < 180) d = m.turn(d, 10);
   assert.equal(m.kind(d), 'straight');
 });
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 4 Unit 7 "Angles and Angle Measurement", CC BY 4.0, chỉ lấy ý):
+ * m4-ang-whatif-open (bước 5, đổi độ mở của p-measure) và m4-ang-apply-door (bước 6, góc nhọn đời thật). */
+test('nguồn mở đợt 3: 120° closed by 30° is a right angle; a cabinet door opened 50° is acute', () => {
+  assert.equal(lesson.version, 4);
+  const sizes = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].filter((t) => !/class="en"/.test(t[1]))
+    .map((t) => +t[1].match(/font-size="([\d.]+)"/)[1]);
+
+  const w = practiceOf('m4-ang-whatif-open');
+  assert.equal(w.kind, 'what-if');
+  const pr = steps.practice.questions;
+  assert.equal(pr.indexOf(w), pr.findIndex((x) => x.id === 'p-straight') + 1, 'after p-straight');
+  assert.ok(pr.length <= 8);
+  same(w.options.map((o) => !!o.correct), [true, false, false]);
+  assert.equal(m.kind(120 - 30), 'right');
+  assert.equal(m.kind(practiceOf('p-measure').answer), 'obtuse', 'p-measure is the 120° the question starts from');
+  same(degs(measured(w.figure, 'm4-ang-whatif-open')), [120]);
+  assert.doesNotMatch(w.figure.svg, /data-deg="90"|>90°</, 'the new right angle is not drawn');
+  assert.match(w.figure.svg, />−30°</);
+  sizes(w.figure.svg).forEach((s) => assert.ok(s >= 22, 'font ' + s));
+
+  const d = applyOf('m4-ang-apply-door');
+  assert.equal(d.kind, 'real-world');
+  const ap = steps.apply.questions;
+  assert.equal(ap.indexOf(d), ap.findIndex((x) => x.id === 'a-corner') + 1, 'after a-corner');
+  assert.ok(ap.filter((x) => x.type !== 'open').length <= 5);
+  same(d.options.map((o) => !!o.correct), [true, false, false]);
+  const g = measured(d.figure, 'm4-ang-apply-door');
+  same(degs(g), [50]);
+  assert.equal(m.kind(g[0].deg), 'acute');
+  assert.doesNotMatch(d.figure.svg, /50°|90°|stroke-dasharray/, 'no degrees and no dashed right angle in the picture');
+  [d.prompt.vi, d.figure.alt.vi, d.explain.vi, ...d.options.map((o) => o.feedback.vi)].forEach((t) => assert.doesNotMatch(t, /hé/));
+  sizes(d.figure.svg).forEach((s) => assert.ok(s >= 22, 'font ' + s));
+});

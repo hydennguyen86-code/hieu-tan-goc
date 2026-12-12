@@ -433,7 +433,7 @@ test('review cards are unique, short and prefixed with the lesson id', () => {
 });
 
 test('the lesson metadata matches the wave contract', () => {
-  assert.equal(L.version, 4);   // v2: gates rewritten to test the error; v3: figure text raised to 18 for phones
+  assert.equal(L.version, 5);   // v2: gates rewritten to test the error; v3: figure text raised to 18 for phones; v5: nguồn mở đợt 3
   assert.ok(S.practice.questions.length >= 4 && S.practice.questions.length <= 8);
   assert.ok(S.apply.questions.length >= 2 && S.apply.questions.length <= 5);
   assert.ok(S.why.blocks.length >= 3 && S.why.blocks.length <= 14);
@@ -607,5 +607,34 @@ test('widget: SVG text obeys the same size and glyph rules as the lesson figures
       if (t.className.split(' ').includes('en')) assert.ok(size >= 12, 'en line ' + size + ': ' + label);
       else assert.ok(size >= 16, 'vi line ' + size + ': ' + label);
     });
+  });
+});
+
+/* ================= nguồn mở đợt 3 (nhóm N) ================= */
+test('nguồn mở đợt 3: m8-wp-whatif-car-120 — 40(x + 1) = 120x gives x = 0,5 h = 30 min; the picture is not to scale and hides it', () => {
+  const q = P('m8-wp-whatif-car-120');
+  assert.ok(q && q.kind === 'what-if');
+  assert.equal(S.practice.questions.indexOf(q), S.practice.questions.findIndex((x) => x.id === 'p-answer-time') + 1);
+  assert.ok(S.practice.questions.length <= 8);
+  assert.ok(holds('40(x + 1) = 60x', 2), 'p-equation: 2 hours at 60 km/h');
+  assert.ok(holds('40(x + 1) = 120x', 0.5));
+  assert.equal(120 * 0.5, 40 * 1.5, 'both have gone 60 km');
+  assert.equal(Math.round(40 / 120 * 60), 20, 'the 20-minute trap: 40 km / 120 km/h');
+  const ok = correctOf(q);
+  assert.equal(ok.length, 1); assert.equal(ok[0].text.en, '30 minutes');
+  // the picture: start 44, bike 154, meeting 330. Gaps 110 and 176 px: ratio 1.6, not 0.5, 2 or 1/3, so it cannot be measured
+  const svg = q.figure.svg;
+  const xOf = (cls) => +svg.match(new RegExp('class="' + cls + '" data-x="([\\d.]+)"'))[1];
+  const start = xOf('car'), bike = xOf('bike'), meet = xOf('meet');
+  assert.deepEqual([start, bike, meet], [44, 154, 330]);
+  const ratio = (meet - bike) / (bike - start);
+  [0.5, 2, 1 / 3].forEach((h) => assert.ok(Math.abs(ratio - h) > 0.25, 'gap ratio ' + ratio + ' must not suggest ' + h + ' h'));
+  assert.match(svg, />hình không theo tỉ lệ</);
+  assert.match(q.figure.alt.vi, /không theo tỉ lệ/);
+  assert.match(svg, />x = \?</);
+  assert.doesNotMatch(svg, /30 phút|0,5|km<|\d+ km</, 'no answer and no km marks on the road');
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
   });
 });

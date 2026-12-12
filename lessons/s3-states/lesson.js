@@ -230,8 +230,48 @@
       url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term) };
   }
 
+  /* ---------- Added 12/12/2026 (Tự soạn; TN&XH 3 (CT 2018) không có bài này, nội dung theo Khoa học 4 (Kết nối tri thức), Bài 2; words and pictures our own) ---------- */
+  /* practice, after p-count: two open cups, same water level, one in the sun and one in the shade; only a "?" (no level drop drawn) */
+  function openCup(x, y) {
+    /* glass 64 wide, 70 tall; the water top sits at y + 30 in both cups */
+    return cup(x, y, 64, 70) +
+      '<path class="water" d="M' + (x + 4) + ',' + (y + 30) + ' L' + (x + 60) + ',' + (y + 30) + ' L' + (x + 56) + ',' + (y + 70) + ' L' + (x + 8) + ',' + (y + 70) + ' Z" fill="' + WATER + '" fill-opacity="0.85"/>' +
+      '<line class="level" x1="' + (x + 4) + '" y1="' + (y + 30) + '" x2="' + (x + 60) + '" y2="' + (y + 30) + '" stroke="' + WATERL + '" stroke-width="3"/>';
+  }
+  var figSunShade = card(
+    '<rect x="14" y="14" width="172" height="166" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>' +
+    '<rect x="214" y="14" width="172" height="166" rx="14" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<g class="sun"><circle cx="52" cy="48" r="18" fill="#facc15" stroke="#d97706" stroke-width="3"/>' +
+      [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) {
+        var r = a * Math.PI / 180, c = Math.cos(r), d = Math.sin(r);
+        return '<line x1="' + (52 + 24 * c).toFixed(1) + '" y1="' + (48 + 24 * d).toFixed(1) + '" x2="' + (52 + 32 * c).toFixed(1) + '" y2="' + (48 + 32 * d).toFixed(1) + '" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>';
+      }).join('') + '</g>' +
+    '<g class="tree"><rect x="340" y="40" width="12" height="130" fill="#92400e"/>' +
+      '<ellipse cx="300" cy="48" rx="80" ry="26" fill="#4ade80" stroke="' + GREEN + '" stroke-width="3"/></g>' +
+    '<ellipse class="shade" cx="296" cy="168" rx="70" ry="8" fill="#cbd5e1"/>' +
+    openCup(72, 88) + openCup(264, 88) +
+    T(200, 108, '?', '?', { size: 34, weight: 800, fill: '#ea580c' }) +
+    lbl(104, 210, 'Ngoài nắng', 'In the sun', AMBER) + lbl(296, 210, 'Trong râm', 'In the shade', MUTED), 236);
+
+  /* apply, after a-leaf: a 6-cell tray of liquid water, an arrow "Qua đêm" and a box with "?" (no ice drawn) */
+  var figIceTray = (function () {
+    var cells = '';
+    for (var j = 0; j < 2; j++) for (var i = 0; i < 3; i++) {
+      var x = 26 + i * 48, y = 70 + j * 44;
+      cells += '<rect class="cell" x="' + x + '" y="' + y + '" width="42" height="38" rx="6" fill="#ffffff" stroke="' + WATERL + '" stroke-width="2"/>' +
+        '<path class="water" d="M' + (x + 3) + ',' + (y + 14) + ' q9,-5 18,0 t18,0 V' + (y + 35) + ' H' + (x + 3) + ' Z" fill="' + WATER + '"/>';
+    }
+    return card(
+      '<rect class="tray" x="18" y="62" width="156" height="104" rx="10" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' + cells +
+      arrow(190, 128, 272, 128, '#ea580c') +
+      lbl(230, 88, 'Qua đêm', 'Overnight', AMBER) +
+      '<rect class="box" x="288" y="62" width="94" height="104" rx="12" fill="#ffffff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 6"/>' +
+      T(335, 128, '?', '?', { size: 40, weight: 800, fill: '#ea580c' }) +
+      lbl(96, 200, 'Khay nước', 'Water tray', BLUE), 226);
+  })();
+
   KL.registerLesson({
-    id: 's3-states', version: 5, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-states', version: 6, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Nước là một chất nhưng có ba thể: đá rắn, nước lỏng, hơi. Đổi nóng hay lạnh thì đổi thể.',
       'Water is one substance with three states: solid ice, liquid water, vapour. Heating or cooling switches them.'),
     terms: [
@@ -363,7 +403,18 @@
           answer: 6, unit: q('cốc', 'cups'),
           wrongFeedback: q('Đếm 2 nhóm, mỗi nhóm 3 cốc.', 'Count 2 groups of 3 cups.'),
           commonErrors: [{ value: 5, feedback: q('2 + 3 = 5 là cộng số bình với số cốc. Mỗi bình cho 3 cốc nên phải lấy 2 × 3.', '2 + 3 = 5 adds jugs to cups. Each jug gives 3 cups, so take 2 × 3.') }],
-          explain: q('2 × 3 = 6. Nước vẫn là nước, chỉ đổi vật chứa.', '2 × 3 = 6. Same water, only the container changed.') }
+          explain: q('2 × 3 = 6. Nước vẫn là nước, chỉ đổi vật chứa.', '2 × 3 = 6. Same water, only the container changed.') },
+        /* Added 12/12/2026 (Tự soạn; TN&XH 3 (CT 2018) không có bài này, nội dung theo Khoa học 4 (Kết nối tri thức), Bài 2; words and pictures our own) */
+        Object.assign(question('s3-st-whatif-sun-shade', 'mcq', 'what-if',
+          q('Hai cốc nước mở nắp bằng nhau: một cốc ngoài nắng, một cốc trong râm. Cốc nào vơi nhanh hơn?',
+            'Two open cups hold equal water: one in the sun, one in the shade. Which drops faster?'), [
+            choice(q('Cốc ngoài nắng', 'The cup in the sun'), q('Đúng! Ngoài nắng ấm hơn nên nước bay hơi nhanh hơn cốc để trong bóng râm mát.', 'Right! Sunlight warms the water, so it evaporates faster than in the cool shade.'), true),
+            choice(q('Cốc trong râm', 'The cup in the shade'), q('Chỗ râm mát hơn nên nước bay hơi chậm hơn chỗ nắng ấm.', 'The shade is cooler, so water evaporates more slowly than in the warm sun.')),
+            choice(q('Hai cốc vơi nhanh bằng nhau', 'Both drop at the same speed'), q('Cả hai cốc đều bay hơi, nhưng chỗ nắng ấm làm nước bay hơi nhanh hơn.', 'Both cups evaporate, but the warm sunlight makes water evaporate faster.'))
+          ], q('Nhiệt độ càng ấm, nước bay hơi càng nhanh. Vì thế cốc đặt ngoài nắng vơi nhanh hơn cốc trong bóng râm.',
+            'Warmer air makes water evaporate faster, so the cup in the sun loses water faster than the shaded cup.')),
+          { figure: { svg: figSunShade, alt: q('Hai cốc nước mở nắp có mực nước ban đầu bằng nhau: một cốc đặt ngoài nắng bên trái, một cốc đặt trong bóng râm bên phải, có dấu hỏi.',
+            'Two open cups with equal starting water levels: one in the sun on the left, one in the shade on the right, with a question mark.') } })
       ] },
       apply: {
         intro: q('Trong bếp và ngoài sân có đủ ba thể. Con tìm thử rồi gọi tên.',
@@ -390,7 +441,18 @@
               choice(q('Bay hơi ra ngoài qua mặt lá', 'It evaporates out through the leaf surface'), q('Lá thoát hơi nước, nên không khí quanh cây có hơi.', 'Leaves give off vapour, so the air around a plant holds vapour.'), true),
               choice(q('Chảy ra ngoài thành giọt như mồ hôi lá', 'It runs out as drops, like a sweating leaf'), q('Đôi khi có giọt ở mép lá, nhưng phần lớn nước đi ra dưới dạng hơi.', 'Edge drops happen sometimes, but most water leaves as vapour.')),
               choice(q('Giữ lại mãi trong thân cây', 'It stays inside the stem forever'), q('Nước đi lên rồi đi ra; nếu giữ hết thì cây không cần rễ.', 'Water comes up and goes out; if it stayed, roots would be pointless.'))
-            ], q('Nước trong cây cũng đổi thể như nước trong ấm.', 'Water in a plant changes state just like water in a kettle.')), { figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Rễ hút nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Roots take water</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Lên thân → lá</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Up stem to leaf</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Bay hơi ra khí</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Evaporates</text></g></svg>", alt: { vi: 'Sơ đồ nước đi từ rễ lên lá rồi bay hơi ra không khí.', en: 'Diagram of water moving from roots to leaves and evaporating into air.' } } })
+            ], q('Nước trong cây cũng đổi thể như nước trong ấm.', 'Water in a plant changes state just like water in a kettle.')), { figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Rễ hút nước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Roots take water</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Lên thân → lá</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Up stem to leaf</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Bay hơi ra khí</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Evaporates</text></g></svg>", alt: { vi: 'Sơ đồ nước đi từ rễ lên lá rồi bay hơi ra không khí.', en: 'Diagram of water moving from roots to leaves and evaporating into air.' } } }),
+          /* Added 12/12/2026 (Tự soạn; TN&XH 3 (CT 2018) không có bài này, nội dung theo Khoa học 4 (Kết nối tri thức), Bài 2; words and pictures our own) */
+          Object.assign(question('s3-st-apply-ice-tray', 'mcq', 'real-world',
+            q('Con rót nước vào khay rồi để trong ngăn đá qua đêm. Sáng ra, nước trong khay thế nào?',
+              'You pour water into a tray and leave it in the freezer overnight. By morning, how is the water?'), [
+              choice(q('Thành đá rắn, giữ hình ô khay', 'Solid ice, keeping the tray shape'), q('Đúng! Nước lỏng đóng thành đá rắn.', 'Right! Liquid water freezes into solid ice.'), true),
+              choice(q('Vẫn là nước lỏng, chảy được như cũ', 'Still liquid water that flows as before'), q('Ngăn đá rất lạnh. Nước lạnh đi qua đêm sẽ đóng thành đá rắn chứ không còn chảy.', 'The freezer is very cold. Water cooled overnight freezes solid instead of flowing.')),
+              choice(q('Bay hơi hết, khay khô', 'All evaporated, dry tray'), q('Nóng mới làm nước bay hơi nhanh. Còn lạnh trong ngăn đá sẽ làm nước đóng thành đá.', 'Heat makes water evaporate fast. Cold in the freezer turns water into ice.'))
+            ], q('Ngăn đá rất lạnh. Qua đêm, nước lỏng đóng thành đá rắn, giữ đúng hình từng ô khay.',
+              'The freezer is very cold. Overnight, liquid water freezes into solid ice, keeping the shape of each tray cell.')),
+            { figure: { svg: figIceTray, alt: q('Khay nước lỏng 6 ô bên trái, mũi tên ghi chữ Qua đêm chỉ sang ô có dấu hỏi bên phải.',
+              'A 6-cell liquid water tray on the left with an arrow labelled Overnight pointing to a question mark box on the right.') } })
         ],
         mission: q('Cùng người lớn làm ba việc: rót nước vào cốc rồi ra bát, xem hình đổi; úp một chiếc đĩa lên cốc nước nóng, chờ một phút rồi nhìn mặt đĩa; thổi hơi vào gương. Ghi lại mỗi việc một câu.',
           'With a grown-up do three things: pour water from a cup into a bowl and watch the shape change; cover a cup of hot water with a plate, wait a minute, then look under it; breathe on a mirror. Write one line about each.')

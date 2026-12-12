@@ -1,9 +1,47 @@
 /* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
 (function (root) {
   'use strict';
+
+  /* Added 12/12/2026 (Tự soạn theo SGK Toán 9 Kết nối tri thức, tập hai, Bài 27 "Góc nội tiếp"; words and pictures our own) */
+  var T = root.KL.svg.t, card = root.KL.svg.card, onCircle = root.KL.svg.onCircle, INK = '#1e293b', ORANGE = '#ea580c', BLUE = '#0369a1', GREY = '#94a3b8';
+  function iaPt(cx, cy, r, mathDeg) { return onCircle(cx, cy, r, 90 - mathDeg); }   // angle counter-clockwise from 3 o'clock
+  function iaDot(p, fill) { return '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="' + fill + '"/>'; }
+  function iaLine(p, q, stroke, extra) { return '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '" stroke="' + stroke + '" stroke-width="3"' + (extra || '') + '/>'; }
+
+  /* Minor arc AB = 100° at the bottom (A at 220°, B at 320°); old C on the major arc (90°) faint, new C on the minor arc (270°) with "?°". */
+  var IA1 = { cx: 220, cy: 112, r: 76 };
+  var ia1A = iaPt(IA1.cx, IA1.cy, IA1.r, 220), ia1B = iaPt(IA1.cx, IA1.cy, IA1.r, 320), ia1C1 = iaPt(IA1.cx, IA1.cy, IA1.r, 90), ia1C2 = iaPt(IA1.cx, IA1.cy, IA1.r, 270);
+  var picMoveVertexQ = card(
+    '<circle cx="' + IA1.cx + '" cy="' + IA1.cy + '" r="' + IA1.r + '" fill="none" stroke="' + GREY + '" stroke-width="3"/>' +
+    '<path class="ia-minor" d="M' + ia1A.x + ' ' + ia1A.y + ' A' + IA1.r + ' ' + IA1.r + ' 0 0 0 ' + ia1B.x + ' ' + ia1B.y + '" fill="none" stroke="' + ORANGE + '" stroke-width="6"/>' +
+    iaLine(ia1C1, ia1A, GREY, ' stroke-dasharray="6 6"') + iaLine(ia1C1, ia1B, GREY, ' stroke-dasharray="6 6"') +
+    '<g class="ia-new">' + iaLine(ia1C2, ia1A, BLUE) + iaLine(ia1C2, ia1B, BLUE) + '</g>' +
+    iaDot(ia1A, INK) + iaDot(ia1B, INK) + iaDot(ia1C1, GREY) + iaDot(ia1C2, BLUE) +
+    '<g class="ia-pts" data-a="' + ia1A.x + ',' + ia1A.y + '" data-b="' + ia1B.x + ',' + ia1B.y + '" data-c="' + ia1C2.x + ',' + ia1C2.y + '"></g>' +
+    T(ia1A.x - 10, ia1A.y + 4, 'A', 'A', { size: 19, weight: 700, fill: INK, anchor: 'end' }) + T(ia1B.x + 10, ia1B.y + 4, 'B', 'B', { size: 19, weight: 700, fill: INK, anchor: 'start' }) +
+    T(ia1C1.x + 10, ia1C1.y - 2, 'C', 'C', { size: 19, weight: 700, fill: '#64748b', anchor: 'start' }) + T(ia1C2.x + 12, ia1C2.y + 16, 'C', 'C', { size: 19, weight: 700, fill: BLUE, anchor: 'start' }) +
+    T(ia1C2.x, ia1C2.y - 20, '?°', '?°', { size: 20, weight: 800, fill: ORANGE }) +
+    T(8, 28, 'Cung nhỏ AB = 100°', 'Minor arc AB = 100°', { size: 18, weight: 700, fill: ORANGE, anchor: 'start' }));
+
+  /* Set square: right-angle corner C on the rim at 100°, its edges cross the rim at A (190°) and B (10°), A and B opposite each other.
+     The centre is not marked; AB is a dashed segment with "?". */
+  var IA2 = { cx: 200, cy: 110, r: 80 };
+  var ia2C = iaPt(IA2.cx, IA2.cy, IA2.r, 100), ia2A = iaPt(IA2.cx, IA2.cy, IA2.r, 190), ia2B = iaPt(IA2.cx, IA2.cy, IA2.r, 10);
+  function iaAlong(p, q, len) { var d = Math.hypot(q.x - p.x, q.y - p.y); return { x: +(p.x + (q.x - p.x) * len / d).toFixed(2), y: +(p.y + (q.y - p.y) * len / d).toFixed(2) }; }
+  var ia2EndA = iaAlong(ia2C, ia2A, 140), ia2EndB = iaAlong(ia2C, ia2B, 140), ia2M1 = iaAlong(ia2C, ia2A, 14), ia2M2 = iaAlong(ia2C, ia2B, 14);
+  var picSetSquareQ = card(
+    '<circle cx="' + IA2.cx + '" cy="' + IA2.cy + '" r="' + IA2.r + '" fill="#fef3c7" stroke="#a16207" stroke-width="4"/>' +
+    '<path class="ia-square" d="M' + ia2C.x + ' ' + ia2C.y + ' L' + ia2EndA.x + ' ' + ia2EndA.y + ' L' + ia2EndB.x + ' ' + ia2EndB.y + ' Z" fill="#bfdbfe" fill-opacity="0.55" stroke="' + BLUE + '" stroke-width="3"/>' +
+    '<path d="M' + ia2M1.x + ' ' + ia2M1.y + ' L' + +(ia2M1.x + ia2M2.x - ia2C.x).toFixed(2) + ' ' + +(ia2M1.y + ia2M2.y - ia2C.y).toFixed(2) + ' L' + ia2M2.x + ' ' + ia2M2.y + '" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
+    '<line class="ia-ab" x1="' + ia2A.x + '" y1="' + ia2A.y + '" x2="' + ia2B.x + '" y2="' + ia2B.y + '" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 6"/>' +
+    iaDot(ia2A, INK) + iaDot(ia2B, INK) + iaDot(ia2C, INK) +
+    T(ia2A.x - 10, ia2A.y - 4, 'A', 'A', { size: 19, weight: 700, fill: INK, anchor: 'end' }) + T(ia2B.x + 6, ia2B.y - 10, 'B', 'B', { size: 19, weight: 700, fill: INK, anchor: 'start' }) +
+    T(ia2C.x + 10, 24, 'C (90°)', 'C (90°)', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
+    T(196, 100, '?', '?', { size: 20, weight: 800, fill: ORANGE }));
+
   root.KL.registerLesson({
     "id": "m9-inscribed-angles",
-    "version": 5,
+    "version": 6,
     "minutes": 25,
     "summary": {
       "vi": "Đứng ở đâu trên đường tròn để nhìn một đường kính dưới góc vuông?",
@@ -467,7 +505,19 @@
                 }
               }
             ]
-          }
+          },
+          { "id": "m9-ia-whatif-move-vertex", "type": "mcq", "kind": "what-if",
+            "prompt": { "vi": "Trên đường tròn, cung nhỏ AB đo 100°. Khi C ở cung lớn, góc ACB bằng 50°. Nếu dời C sang cung nhỏ AB, góc ACB mới bằng bao nhiêu độ?", "en": "On a circle, minor arc AB measures 100°, so angle ACB is 50° when C is on the major arc. If C moves onto minor arc AB, what is angle ACB?" },
+            "figure": { "svg": picMoveVertexQ, "alt": { "vi": "Đường tròn có cung nhỏ AB bằng 100°, đỉnh C dời từ cung lớn xuống cung nhỏ AB kèm dấu hỏi tại góc ACB mới.", "en": "Circle with minor arc AB = 100°; vertex C moves from the major arc to the minor arc with a question mark at angle ACB." } },
+            "options": [
+              { "text": { "vi": "130°", "en": "130°" }, "correct": true,
+                "feedback": { "vi": "Đúng! Khi C nằm trên cung nhỏ AB, góc ACB chắn cung lớn AB có số đo 360° − 100° = 260°, nên góc bằng 260° : 2 = 130°.", "en": "Right! With C on minor arc AB, angle ACB subtends major arc AB (360° − 100° = 260°), so it measures 260° ÷ 2 = 130°." } },
+              { "text": { "vi": "50°", "en": "50°" },
+                "feedback": { "vi": "Góc chỉ giữ nguyên 50° khi C trượt trên cùng cung lớn AB. Sang cung nhỏ, góc đã đổi sang chắn cung lớn 260°.", "en": "The angle stays 50° only while C remains on the major arc. On the minor arc, it subtends the 260° major arc." } },
+              { "text": { "vi": "260°", "en": "260°" },
+                "feedback": { "vi": "260° là số đo của cung lớn AB bị chắn. Góc nội tiếp bằng một nửa cung bị chắn, tức 130°.", "en": "260° is the measure of the subtended major arc AB. Divide by 2 to get the inscribed angle: 130°." } }
+            ],
+            "explain": { "vi": "Khi C ở cung nhỏ AB, góc ACB chắn cung lớn 360° − 100° = 260°, nên số đo bằng 260° : 2 = 130°.", "en": "When C is on minor arc AB, angle ACB subtends the 260° major arc, giving 260° ÷ 2 = 130°." } }
         ]
       },
       "apply": {
@@ -568,7 +618,19 @@
                 }
               }
             ]
-          }
+          },
+          { "id": "m9-ia-apply-set-square", "type": "mcq", "kind": "real-world",
+            "prompt": { "vi": "Bác thợ đặt đỉnh góc vuông của ê-ke chạm mép mặt bàn tròn. Hai cạnh ê-ke cắt mép bàn tại A và B. Đoạn AB là gì?", "en": "A carpenter places the right-angle vertex of a set square on the rim of a round tabletop. Its two edges cross the rim at A and B. What is segment AB?" },
+            "figure": { "svg": picSetSquareQ, "alt": { "vi": "Mặt bàn tròn có đỉnh góc vuông ê-ke đặt tại C trên mép bàn, hai cạnh cắt mép bàn tại A và B, đoạn nét đứt AB gắn dấu hỏi.", "en": "Round tabletop with a set square's right-angle corner at C on the rim, its edges crossing the rim at A and B, and a dashed segment AB marked with a question mark." } },
+            "options": [
+              { "text": { "vi": "Một đường kính của mặt bàn", "en": "A diameter of the tabletop" }, "correct": true,
+                "feedback": { "vi": "Đúng! Góc nội tiếp 90° chắn cung 180° (nửa đường tròn), nên dây AB đi qua tâm và là một đường kính của mặt bàn.", "en": "Right! A 90° inscribed angle subtends a 180° semicircle, so chord AB passes through the centre and is a diameter." } },
+              { "text": { "vi": "Một dây bất kì, ngắn hơn đường kính", "en": "Any chord shorter than a diameter" },
+                "feedback": { "vi": "Dây bất kì chỉ tạo góc nội tiếp khác 90°. Vì góc ở đỉnh ê-ke đúng bằng 90° nên dây AB phải là đường kính.", "en": "A non-diameter chord gives an inscribed angle different from 90°. Since the set-square angle is 90°, AB must be a diameter." } },
+              { "text": { "vi": "Một bán kính của mặt bàn", "en": "A radius of the tabletop" },
+                "feedback": { "vi": "Bán kính chỉ nối tâm với một điểm trên mép bàn. Hai điểm A, B đều nằm trên mép bàn nên AB là đường kính, dài gấp đôi bán kính.", "en": "A radius connects the centre to one rim point. Both A and B lie on the rim, so AB is a diameter, twice a radius." } }
+            ],
+            "explain": { "vi": "Góc nội tiếp 90° chắn cung 180° nên AB là đường kính. Đặt ê-ke hai lần như vậy, hai đường kính cắt nhau tại tâm mặt bàn.", "en": "A 90° inscribed angle subtends 180°, so AB is a diameter. Doing this twice locates the tabletop's centre where the two diameters meet." } }
         ]
       },
       "review": {

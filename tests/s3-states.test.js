@@ -36,7 +36,7 @@ const TASK_IDS = plain(steps.explore.tasks.map((t) => t.id));
 /* ---------- (a) schema, ids, owner ---------- */
 test('lesson registers, is version 3, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 5);   // 10/12: anh AI
+  assert.equal(lesson.version, 6);   // 10/12: anh AI; 12/12: nguồn mở đợt 3
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(KL.nodes[ID].grade, 3);
   assert.equal(KL.nodes[ID].subject, 'science');
@@ -484,4 +484,44 @@ test('model: open-pot water never goes above 100 °C', () => {
   for (let i = 0; i < 10; i++) w = model.heat(w);
   assert.equal(w.t, 100);
   assert.equal(model.stateAt(w.t), 'boiling');
+});
+
+/* Đợt nguồn mở 3 (tự soạn; TN&XH 3 không có bài này, nội dung theo Khoa học 4 Kết nối tri thức, Bài 2):
+ * s3-st-whatif-sun-shade (bước 5, đổi dữ kiện so với p-cup: đậy/hở thành nắng/râm) và s3-st-apply-ice-tray (bước 6). */
+test('nguồn mở đợt 3: sun vs shade and the ice tray; the pictures only ask', () => {
+  const P = steps.practice.questions, A = steps.apply.questions;
+  const sun = P.find((x) => x.id === 's3-st-whatif-sun-shade');
+  const tray = A.find((x) => x.id === 's3-st-apply-ice-tray');
+  assert.ok(sun && sun.kind === 'what-if');
+  assert.ok(tray && tray.kind === 'real-world');
+  assert.equal(P.indexOf(sun), P.findIndex((x) => x.id === 'p-count') + 1);
+  assert.equal(A.indexOf(tray), A.findIndex((x) => x.id === 'a-leaf') + 1);
+  assert.ok(P.length >= 4 && P.length <= 8);
+  assert.ok(A.filter((x) => x.type !== 'open').length <= 5 && A[A.length - 1].type === 'open');
+  const right = (qn) => qn.options.filter((o) => o.correct);
+  assert.equal(right(sun).length, 1); assert.equal(right(sun)[0].text.vi, 'Cốc ngoài nắng');
+  assert.equal(right(tray).length, 1); assert.equal(right(tray)[0].text.vi, 'Thành đá rắn, giữ hình ô khay');
+  assert.doesNotMatch(tray.prompt.vi + tray.explain.vi, /đóng băng/, 'the lesson says "đóng đá"');
+  [sun, tray].forEach((qn) => {
+    assert.ok(words(qn.prompt.vi) <= 22, qn.id);
+    qn.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10, o.text.vi); assert.ok(words(o.feedback.vi) <= 25, o.feedback.vi); });
+    assert.doesNotMatch(qn.prompt.en + qn.explain.en + qn.options.map((o) => o.text.en + o.feedback.en).join(' ') + qn.figure.alt.en, VI_CHARS);
+    [...qn.figure.svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+      if (/class="en"/.test(t[1])) return;
+      assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, qn.id + ' ' + t[0]);
+    });
+    assert.match(qn.figure.svg, />\?</);
+  });
+  /* sun/shade: two cups, both water tops at the same height (no answer drawn) */
+  const s = sun.figure.svg;
+  const levels = [...s.matchAll(/class="level" x1="[\d.]+" y1="([\d.]+)"/g)].map((m) => +m[1]);
+  assert.equal(levels.length, 2); assert.equal(levels[0], levels[1], 'equal starting levels');
+  assert.match(s, /class="sun"/); assert.match(s, /class="tree"/);
+  assert.match(s, />Ngoài nắng</); assert.match(s, />Trong râm</);
+  /* tray: exactly 6 cells of liquid water, nothing frozen, "Qua đêm" on the arrow */
+  const t = tray.figure.svg;
+  assert.equal((t.match(/class="cell"/g) || []).length, 6);
+  assert.equal((t.match(/class="water"/g) || []).length, 6);
+  assert.match(t, />Qua đêm</);
+  assert.doesNotMatch(t, /Đá|đá|ice|Ice|class="ice/, 'no ice drawn or named');
 });

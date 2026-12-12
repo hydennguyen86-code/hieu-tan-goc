@@ -235,9 +235,37 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 12/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), chủ đề Thực vật và động vật; CẦN KIỂM SGK: số bài; words and picture our own) ---------- */
+  /* practice, after p-roots: a white flower just put in blue water, a clock 2 minutes on, a "?" by the petals (petals stay white) */
+  var figJustNow = (function () {
+    var cx = 160, fy = 54, out = '';
+    out += '<path class="stem" d="M' + cx + ',180 L' + cx + ',' + (fy + 14) + '" stroke="#4d7c0f" stroke-width="7" stroke-linecap="round"/>' + leafAt(cx, 104, -1, 0.42) + leafAt(cx, 104, 1, 0.42);
+    for (var k = 0; k < 6; k++) {
+      var a = k * Math.PI / 3;
+      out += '<circle class="petal" cx="' + (cx + Math.cos(a) * 20).toFixed(1) + '" cy="' + (fy + Math.sin(a) * 20).toFixed(1) + '" r="14" fill="#ffffff" stroke="#64748b" stroke-width="3"/>';
+    }
+    out += '<circle cx="' + cx + '" cy="' + fy + '" r="10" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>';
+    out += '<path class="cup" d="M112,112 L208,112 L198,190 L122,190 Z" fill="#e0f2fe" fill-opacity="0.75" stroke="#0369a1" stroke-width="3"/>' +
+      '<path class="blue-water" d="M114,128 L206,128 L198,188 L122,188 Z" fill="#38bdf8" fill-opacity="0.85"/>';
+    /* clock: minute hand 2 minutes past 12 (12 degrees), hour hand at 3 */
+    var ox = 300, oy = 76, r = 34, m = 12 * Math.PI / 180;
+    out += '<g class="clock"><circle cx="' + ox + '" cy="' + oy + '" r="' + r + '" fill="#ffffff" stroke="' + INK + '" stroke-width="3"/>';
+    for (var h = 0; h < 12; h++) {
+      var b = h * Math.PI / 6;
+      out += '<line x1="' + (ox + Math.sin(b) * (r - 7)).toFixed(1) + '" y1="' + (oy - Math.cos(b) * (r - 7)).toFixed(1) + '" x2="' + (ox + Math.sin(b) * (r - 2)).toFixed(1) + '" y2="' + (oy - Math.cos(b) * (r - 2)).toFixed(1) + '" stroke="' + MUTED + '" stroke-width="2"/>';
+    }
+    out += '<path class="elapsed" d="M' + ox + ',' + oy + ' L' + ox + ',' + (oy - r + 4) + ' A' + (r - 4) + ',' + (r - 4) + ' 0 0 1 ' + (ox + Math.sin(m) * (r - 4)).toFixed(1) + ',' + (oy - Math.cos(m) * (r - 4)).toFixed(1) + ' Z" fill="#fdba74"/>' +
+      '<line class="minute-hand" x1="' + ox + '" y1="' + oy + '" x2="' + (ox + Math.sin(m) * (r - 8)).toFixed(1) + '" y2="' + (oy - Math.cos(m) * (r - 8)).toFixed(1) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<line class="hour-hand" x1="' + ox + '" y1="' + oy + '" x2="' + (ox + 18) + '" y2="' + oy + '" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="' + ox + '" cy="' + oy + '" r="3" fill="' + INK + '"/></g>';
+    out += '<circle cx="222" cy="40" r="20" fill="#ea580c"/>' + T(222, 49, '?', '?', lbl('#ffffff', 26));
+    out += T(300, 146, 'Mới một lát', 'Just a moment', lbl(AMBER, 22));
+    return pic(out, 220);
+  })();
+
   KL.registerLesson({
     id: 's3-plant-parts',
-    version: 7,
+    version: 8,
     minutes: 22,
     summary: q('Cốc đậu trong tối lại cao hơn cốc ngoài nắng. Vậy nó có khoẻ hơn không? Cây cần gì để sống?', 'The beans in the dark grow taller than the ones in the sun. Are they healthier? What does a plant need to live?'),
 
@@ -478,7 +506,18 @@
               { text: q('Cây đậu xanh', 'Mung bean'), bucket: 'tap', feedback: q('Cây đậu con có một rễ chính, mọc ra nhiều rễ con.', 'A young bean plant has one main root with many side roots.') },
               { text: q('Cây cải', 'Mustard greens'), bucket: 'tap', feedback: q('Cây cải có một rễ chính ở giữa.', 'Mustard greens have one main root in the middle.') }
             ],
-            explain: q('Rễ cọc có một rễ to và nhiều rễ con. Rễ chùm có nhiều rễ nhỏ gần bằng nhau.', 'Taproot: one big root with small ones. Fibrous: many thin roots of about the same size.') }
+            explain: q('Rễ cọc có một rễ to và nhiều rễ con. Rễ chùm có nhiều rễ nhỏ gần bằng nhau.', 'Taproot: one big root with small ones. Fibrous: many thin roots of about the same size.') },
+
+          /* Added 12/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), chủ đề Thực vật và động vật; CẦN KIỂM SGK: số bài; words and picture our own). Đổi dữ kiện so với p-cup: "sau một ngày" thành "mới cắm được một lát". */
+          { id: 's3-pp-whatif-soon', type: 'mcq', kind: 'what-if',
+            figure: { svg: figJustNow, alt: q('Bông hoa trắng cắm trong cốc nước màu xanh dương cạnh đồng hồ nhỏ ghi Mới một lát và dấu hỏi ở gần cánh hoa.', 'A white flower in a cup of blue water beside a small clock labelled Just a moment and a question mark near the petals.') },
+            prompt: q('Bông hoa trắng mới cắm vào cốc nước xanh được một lát. Cánh hoa thế nào?', 'A white flower was just placed in a cup of blue water a moment ago. How are the petals?'),
+            options: [
+              { text: q('Chưa ngả xanh, nước còn đang đi lên', 'Not blue yet; water is still moving up'), correct: true, feedback: q('Đúng! Nước màu cần thời gian đi từ gốc dọc theo thân mới lên tới cánh hoa.', 'Right! Coloured water needs time to travel up the stem before reaching the petals.') },
+              { text: q('Đã xanh hết ngay khi cắm', 'Already fully blue right away'), feedback: q('Nước phải đi dọc thân cây rồi mới tới cánh hoa nên cần thời gian, không đổi màu ngay.', 'Water must travel up the stem to reach the petals, so it takes time and does not turn blue at once.') },
+              { text: q('Không bao giờ ngả xanh', 'Never turns blue at all'), feedback: q('Thân có dẫn nước màu lên hoa. Để lâu, như một ngày, cánh hoa sẽ ngả xanh.', 'The stem does carry coloured water up. After longer, like a day, the petals turn blue.') }
+            ],
+            explain: q('Thân cây dẫn nước từ cốc lên cánh hoa dần dần. Mới cắm một lát nước chưa lên kịp, để lâu hơn cánh hoa sẽ ngả xanh.', 'The stem carries water from the cup up to the petals slowly. A moment is too soon, but after longer the petals turn blue.') }
         ]
       },
 

@@ -57,8 +57,52 @@
     label(313, 202, 'Cân bằng', 'Balance', INK, 18) +
     label(110, 254, 'M = F × d') + label(289, 254, 'F₁d₁ = F₂d₂'), 278);
 
+
+  /* Added 12/12/2026 (idea only from PhET "Balancing Act" (latest), University of Colorado Boulder, CC BY-NC 4.0; words and pictures our own) */
+  /* What-if from p-balance: 6 N moves in from 0,2 m to 0,1 m, 4 N stays at 0,3 m. 400 px per metre, O at x = 200:
+   * old 6 N at 200 - 80 = 120 (dashed), new 6 N at 200 - 40 = 160, 4 N at 200 + 120 = 320. The bar is drawn level with a "?" (no tilt shown). */
+  var LV_PX = 400, LV_O = 200, LV_OLD = LV_O - 0.2 * LV_PX, LV_NEW = LV_O - 0.1 * LV_PX, LV_R = LV_O + 0.3 * LV_PX;
+  function lvDim(x1, x2, y, vi, en, c, dash) {
+    return '<path d="M' + x1 + ',' + (y - 5) + 'v10 M' + x1 + ',' + y + 'H' + x2 + ' M' + x2 + ',' + (y - 5) + 'v10" fill="none" stroke="' + c + '" stroke-width="2"' +
+      (dash ? ' stroke-dasharray="5 4"' : '') + '/>' + label((x1 + x2) / 2, y + 26, vi, en, c);
+  }
+  var figLeftCloserQ = S.card(
+    '<path d="M' + LV_O + ',118l-16,30h32z" fill="#fde68a" stroke="' + GOLD + '" stroke-width="2"/>' +
+    '<path d="M38,113H362" stroke="#334155" stroke-width="8" stroke-linecap="round"/>' +
+    '<circle cx="' + LV_O + '" cy="113" r="5" fill="#f59e0b"/>' +
+    S.arrow(LV_OLD, 69, LV_OLD, 107, '#94a3b8', 3).replace('/>', ' stroke-dasharray="6 5"/>') +
+    S.arrow(LV_OLD + 6, 88, LV_NEW - 8, 88, '#c2410c', 3) +
+    S.arrow(LV_NEW, 69, LV_NEW, 107, BLUE, 3) + label(LV_NEW, 58, '6 N', '6 N', BLUE) +
+    S.arrow(LV_R, 77, LV_R, 107, RED, 3) + label(LV_R, 66, '4 N', '4 N', RED) +
+    label(LV_O, 82, '?', '?', '#c2410c', 30) +
+    lvDim(LV_NEW, LV_O, 163, '0,1 m', '0.1 m', INK) + lvDim(LV_O, LV_R, 163, '0,3 m', '0.3 m', INK) +
+    lvDim(LV_OLD, LV_O, 230, 'trước: 0,2 m', 'before: 0.2 m', '#64748b', true), 286);
+
+  /* Apply: brother 500 N sits 1,2 m from the pivot; the sister (300 N) still stands on the ground, off the seesaw,
+   * so the picture holds no seat for her that could be measured against 1,2 m (answer 2 m stays hidden).
+   * Two equal brackets cover the two halves of the beam (O at 180, ends at 36 and 324); the right one reads "d = ?". */
+  function person(x, headY, sitting) {
+    return '<circle cx="' + x + '" cy="' + headY + '" r="11" fill="#fcd34d" stroke="#334155" stroke-width="2"/>' +
+      '<path d="M' + x + ',' + (headY + 11) + 'V' + (headY + (sitting ? 33 : 38)) +
+      (sitting ? 'M' + (x - 13) + ',' + (headY + 20) + 'H' + (x + 13) : 'M' + (x - 10) + ',' + (headY + 20) + 'H' + (x + 10) +
+        'M' + x + ',' + (headY + 38) + 'L' + (x - 7) + ',' + (headY + 60) + 'M' + x + ',' + (headY + 38) + 'L' + (x + 7) + ',' + (headY + 60)) +
+      '" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>';
+  }
+  function lvBracket(x1, x2, y, c) {
+    return '<path d="M' + x1 + ',' + (y - 8) + 'V' + y + 'H' + x2 + 'V' + (y - 8) + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  var figSeesawQ = S.card(
+    label(200, 28, 'Hình không theo tỉ lệ', 'Not to scale', '#64748b') +
+    '<path d="M180,134L164,170H196Z" fill="#fde68a" stroke="' + GOLD + '" stroke-width="2"/>' +
+    '<path d="M36,130H324" stroke="#334155" stroke-width="8" stroke-linecap="round"/>' +
+    '<circle cx="180" cy="130" r="5" fill="#f59e0b"/>' + label(206, 166, 'O') +
+    person(96, 93, true) + label(96, 62, 'Anh: 500 N', 'Brother: 500 N', BLUE) +
+    '<path d="M96,145v10 M96,150H180 M180,145v10" fill="none" stroke="' + BLUE + '" stroke-width="2"/>' + label(138, 176, '1,2 m', '1.2 m', BLUE) +
+    '<path d="M336,200H396" stroke="#94a3b8" stroke-width="3"/>' + person(370, 140, false) + label(344, 100, 'Em: 300 N', 'Sister: 300 N', RED) +
+    lvBracket(36, 176, 204, '#94a3b8') + lvBracket(184, 324, 204, '#c2410c') + label(254, 230, 'd = ?', 'd = ?', '#c2410c', 19), 256);
+
   KL.registerLesson({
-    id: 'p8-lever', version: 7, minutes: 33,
+    id: 'p8-lever', version: 8, minutes: 33,
     summary: q('Vì sao tay nắm cửa nằm xa bản lề? Con dùng mô hình để xem lực và khoảng cách cùng làm vật quay thế nào.', 'Why is a door handle far from its hinges? Use a model to see how force and distance work together to turn things.'),
     terms: [
       q('trục quay', 'axis of rotation'), q('điểm tựa', 'fulcrum'), q('giá của lực', 'line of action'),
@@ -143,7 +187,14 @@
           o('Theo chiều kim đồng hồ.', 'Clockwise.', 'Moment theo chiều này lớn hơn.', 'The moment in that direction is larger.', true),
           o('Ngược chiều kim đồng hồ.', 'Anticlockwise.', 'Moment 1 N·m không thắng được moment 2 N·m theo chiều kia.', 'A 1 N·m moment does not overcome 2 N·m in the other direction.'),
           o('Hai moment giữ thanh đứng yên.', 'The moments hold the bar still.', 'Ngược chiều và bằng nhau mới cân bằng.', 'Opposite moments balance only if they are equal.')
-        ], 'So hai moment theo hai chiều. Moment lớn hơn quyết định chiều quay.', 'Compare moments in the two directions. The larger one determines the turning tendency.')
+        ], 'So hai moment theo hai chiều. Moment lớn hơn quyết định chiều quay.', 'Compare moments in the two directions. The larger one determines the turning tendency.'),
+        /* Added 12/12/2026 (idea only from PhET "Balancing Act" (latest), University of Colorado Boulder, CC BY-NC 4.0; words and pictures our own) */
+        mcq('p8-lev-whatif-left-closer', 'what-if', 'Thanh cân bằng: bên trái 6 N cách O 0,2 m, bên phải 4 N cách O 0,3 m. Nếu dịch lực 6 N gần O còn 0,1 m, thanh nghiêng về đâu?', 'A lever balances with 6 N at 0.2 m on the left and 4 N at 0.3 m on the right. If the 6 N force moves closer to 0.1 m, which way does it tilt?', [
+          o('Nghiêng xuống bên phải', 'Tilts down on the right', 'Đúng! Moment bên trái giảm còn 6 · 0,1 = 0,6 N·m, nhỏ hơn bên phải 4 · 0,3 = 1,2 N·m nên thanh nghiêng xuống bên phải.', 'Right! The left moment drops to 6 × 0.1 = 0.6 N·m, smaller than 4 × 0.3 = 1.2 N·m on the right, so the right side sinks.', true),
+          o('Nghiêng xuống bên trái, vì 6 N lớn hơn 4 N', 'Tilts down on the left, because 6 N is greater than 4 N', 'Cần so sánh moment F · d chứ không chỉ so lực. Bên trái chỉ còn 0,6 N·m, nhỏ hơn 1,2 N·m bên phải.', 'Compare moments F · d, not forces alone. The left side has only 0.6 N·m, less than 1.2 N·m on the right.'),
+          o('Vẫn cân bằng, vì hai lực không đổi', 'Stays balanced, because both forces stay unchanged', 'Khoảng cách d bên trái đã giảm từ 0,2 m còn 0,1 m nên moment bên trái giảm một nửa, không còn cân bằng.', 'The left lever arm dropped from 0.2 m to 0.1 m, halving the left moment, so it is no longer balanced.')
+        ], 'So sánh moment: M_trái = 6 · 0,1 = 0,6 N·m < M_phải = 4 · 0,3 = 1,2 N·m nên thanh nghiêng xuống bên phải.', 'Comparing moments: M_left = 0.6 N·m < M_right = 1.2 N·m, so the lever tilts down on the right.',
+        plot(figLeftCloserQ, 'Thanh đòn bẩy trên điểm tựa O có lực 6 N vừa dịch từ 0,2 m vào 0,1 m bên trái và lực 4 N giữ nguyên ở 0,3 m bên phải kèm dấu hỏi.', 'Lever on pivot O with 6 N shifted from 0.2 m to 0.1 m on the left and 4 N kept at 0.3 m on the right, with a question mark.'))
       ] },
       apply: {
         intro: q('Con tìm điểm tựa trước. Sau đó nhìn theo giá của lực để tìm khoảng cách vuông góc.', 'Find the pivot first. Then follow the line of action and look for the perpendicular distance.'),
@@ -169,7 +220,14 @@
             label(200, 316, 'd₁ ngắn → lực nâng F₂ nhỏ', 'Shorter d₁ → smaller lift F₂', INK, 18) +
             label(200, 362, '(giống đòn bẩy xương – cơ)', '(like bones & muscles)', INK, 18), 398),
             'Sơ đồ đòn bẩy xe cút kít nối với nguyên tắc đòn bẩy ở hệ vận động: điểm tựa O ở trục bánh xe, vật gần O có cánh tay đòn d₁ ngắn nên tay nâng xa O cần lực nhỏ hơn.',
-            'Wheelbarrow lever diagram linked to body levers: fulcrum O at the wheel axle, load close to O has short arm d₁ so handles farther from O need less lifting force.'))
+            'Wheelbarrow lever diagram linked to body levers: fulcrum O at the wheel axle, load close to O has short arm d₁ so handles farther from O need less lifting force.')),
+          /* Added 12/12/2026 (idea only from PhET "Balancing Act" (latest), University of Colorado Boulder, CC BY-NC 4.0; words and pictures our own) */
+          mcq('p8-lev-apply-park-seesaw', 'real-world', 'Trên bập bênh, anh có trọng lượng 500 N (minh hoạ) ngồi cách trục 1,2 m. Em gái 300 N ngồi bên kia, cách trục bao nhiêu mét thì cân bằng?', 'On a seesaw, an older brother with weight 500 N (illustrative) sits 1.2 m from the pivot. How far on the other side must his 300 N sister sit to balance?', [
+            o('2 m', '2 m', 'Đúng! Để cân bằng cần 300 · d = 500 · 1,2 = 600, suy ra d = 600 : 300 = 2 m.', 'Right! Balance needs 300 · d = 500 × 1.2 = 600, so d = 600 / 300 = 2 m.', true),
+            o('0,72 m', '0.72 m', 'Em gái nhẹ hơn anh nên phải ngồi xa trục hơn 1,2 m, không thể ngồi gần hơn ở 0,72 m.', 'The sister is lighter, so she must sit farther than 1.2 m from the pivot, not closer at 0.72 m.'),
+            o('1,2 m', '1.2 m', 'Nếu ngồi cùng 1,2 m thì moment của anh là 600 N·m, lớn hơn 360 N·m của em, nên bập bênh nghiêng về phía anh.', 'At the same 1.2 m distance, the brother\'s moment is 600 N·m, larger than her 360 N·m, so his side sinks.')
+          ], 'Áp dụng điều kiện cân bằng F₁·d₁ = F₂·d₂ ⇒ 500 · 1,2 = 300 · d₂ ⇒ d₂ = 600 : 300 = 2 m.', 'Using F₁·d₁ = F₂·d₂ gives 500 × 1.2 = 300 · d₂, so d₂ = 600 / 300 = 2 m.',
+          plot(figSeesawQ, 'Bập bênh (hình không theo tỉ lệ) có anh trọng lượng 500 N ngồi cách trục O là 1,2 m bên trái; em gái trọng lượng 300 N đứng dưới đất bên phải ngoài đầu bập bênh (chưa ngồi lên thanh), kèm ngoặc cam d = ? phủ cả nửa thanh bên phải.', 'Seesaw (not to scale) with a 500 N brother sitting 1.2 m left of pivot O; his 300 N sister stands on the ground past the right end (not seated yet), with an orange bracket d = ? spanning the whole right half of the beam.'))
         ],
         mission: q('Con quan sát tay nắm và bản lề của một cánh cửa. Chỉ ra điểm tựa rồi vẽ mũi tên đẩy cửa nhìn từ trên.', 'Look at a door handle and its hinges. Point out the pivot and sketch a push arrow as seen from above.')
       },

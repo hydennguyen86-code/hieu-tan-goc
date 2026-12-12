@@ -245,9 +245,21 @@
     return card(s, 254);
   })();
 
+  /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương VI, Bài 21–22, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+  /* practice what-if: the p-value fraction, old value x = 3 → 7 and new value x = 0 → ? */
+  var picXZero = card(fracAt(200, 50, '4x + 2', 'x − 1', 22) +
+    '<rect x="28" y="104" width="144" height="88" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' + F(100, 156, 'x = 3 → 7', 22, BLUE) +
+    arrow(182, 148, 218, 148, ORANGE, 4) +
+    '<rect x="228" y="104" width="144" height="88" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>' + F(300, 156, 'x = 0 → ?', 22, ORANGE), 220);
+  /* apply: setup fee and price per shirt, the average-cost fraction, x = 20 shirts and "?" */
+  var picShirt = card(L(120, 46, 'Khuôn: 600 nghìn', 'Setup: 600k', 19) + L(120, 98, 'Mỗi áo: 80 nghìn', 'Each shirt: 80k', 19) +
+    '<rect x="30" y="134" width="180" height="76" rx="12" fill="#ecfdf5" stroke="' + GREEN + '" stroke-width="3"/>' + fracAt(120, 166, '600 + 80x', 'x', 20, GREEN) +
+    '<path d="M282,60 L296,52 Q310,62 324,52 L338,60 L356,80 L344,92 L336,86 L336,132 L284,132 L284,86 L276,92 L264,80 Z" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>' +
+    F(310, 120, '?', 34, ORANGE) + L(310, 166, 'x = 20 áo', 'x = 20 shirts', 20, BLUE), 220);
+
   KL.registerLesson({
     id: 'm8-fractions-alg',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: q('Vì sao 36/v là một phân thức, và vì sao không được cắt x trong (x + 4)/(x + 2)? Con học tử thức, mẫu thức, điều kiện xác định và tính chất cơ bản.',
       'Why is 36/v an algebraic fraction, and why must you not cross x in (x + 4)/(x + 2)? Learn tops, bottoms, the domain, and the basic property.'),
@@ -500,7 +512,18 @@
               { text: q('x − 2', 'x − 2'), feedback: q('Mẫu x + 2 không có nhân tử x − 2, nên không cắt được.', 'The bottom x + 2 has no factor x − 2, so nothing crosses.') },
               { text: q('4', '4'), feedback: q('4 là hệ số của hạng tử −4, không phải nhân tử của cả tử.', '4 sits inside the term −4; it is not a factor of the whole top.') }
             ],
-            explain: q('Phân tích tử thành nhân tử bằng hằng đẳng thức bài trước, rồi nhìn nhân tử trùng với mẫu.', 'Factor the top with the identity from earlier, then spot the block matching the bottom.') }
+            explain: q('Phân tích tử thành nhân tử bằng hằng đẳng thức bài trước, rồi nhìn nhân tử trùng với mẫu.', 'Factor the top with the identity from earlier, then spot the block matching the bottom.') },
+
+          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương VI, Bài 21–22, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+          { id: 'm8-fa-whatif-x-zero', type: 'mcq', kind: 'what-if', skills: ['compute', 'reason'],
+            prompt: q('Phân thức (4x + 2)/(x − 1) có giá trị bằng 7 tại x = 3. Nếu đổi sang x = 0, giá trị của phân thức là bao nhiêu?', 'The rational expression (4x + 2)/(x − 1) equals 7 at x = 3. If x changes to 0, what is its value?'),
+            figure: { svg: picXZero, alt: q('Phân thức (4x + 2)/(x − 1) ở trên, bên dưới thẻ trái ghi x = 3 cho kết quả 7, mũi tên sang thẻ phải ghi x = 0 cho kết quả dấu hỏi.', 'Expression (4x + 2)/(x − 1) on top; left card shows x = 3 gives 7, arrow to right card showing x = 0 gives ?.') },
+            options: [
+              { text: q('−2', '−2'), correct: true, feedback: q('Đúng! Tại x = 0, tử bằng 4·0 + 2 = 2 và mẫu bằng 0 − 1 = −1, nên 2 : (−1) = −2.', 'Right! At x = 0, the numerator is 4·0 + 2 = 2 and the denominator is 0 − 1 = −1, so 2 / (−1) = −2.') },
+              { text: q('2', '2'), feedback: q('Cẩn thận dấu ở mẫu: khi x = 0 thì x − 1 = −1 chứ không phải 1, nên 2 : (−1) = −2.', 'Watch the denominator sign: at x = 0, x − 1 = −1 rather than 1, so 2 / (−1) = −2.') },
+              { text: q('Không có giá trị', 'Undefined'), feedback: q('Mẫu là x − 1, tại x = 0 bằng −1, khác 0. Chỉ x = 1 mới làm mẫu bằng 0.', 'The denominator is x − 1, which equals −1 at x = 0, not 0. Only x = 1 makes the denominator 0.') }
+            ],
+            explain: q('Kiểm tra mẫu tại x = 0: 0 − 1 = −1 ≠ 0 nên phân thức xác định. Tử là 2, mẫu là −1, kết quả là −2.', 'Check the denominator at x = 0: 0 − 1 = −1 ≠ 0, so it is defined. Numerator 2 divided by −1 gives −2.') }
         ]
       },
 
@@ -539,7 +562,18 @@
               { text: q('12x²y', '12x²y'), feedback: q('Vẫn dùng được nhưng lớn hơn 6x²y. Số ở mẫu chung lấy nhỏ nhất.', 'It works but is bigger than 6x²y; the common number should be the smallest.') },
               { text: q('6x³y²', '6x³y²'), feedback: q('Thừa mỗi bên một luỹ thừa. Mẫu chung lấy số mũ cao nhất, không cộng.', 'One power too many on each letter. Take the highest power, do not add.') }
             ],
-            explain: q('Mẫu chung = 6x²y, nhân tử phụ theo thứ tự là 3y và x.', 'The common bottom is 6x²y, with auxiliary factors 3y and x.') }
+            explain: q('Mẫu chung = 6x²y, nhân tử phụ theo thứ tự là 3y và x.', 'The common bottom is 6x²y, with auxiliary factors 3y and x.') },
+
+          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương VI, Bài 21–22, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+          { id: 'm8-fa-apply-shirt-avg', type: 'mcq', kind: 'real-world', skills: ['apply', 'compute'],
+            prompt: q('Xưởng in tính 600 nghìn đồng tiền khuôn và 80 nghìn đồng mỗi áo. Khi in x chiếc áo (x > 0), chi phí trung bình mỗi áo lúc x = 20 là bao nhiêu?', 'A print shop charges 600k VND for setup plus 80k VND per shirt. For x shirts (x > 0), what is the average cost per shirt when x = 20?'),
+            figure: { svg: picShirt, alt: q('Bảng ghi công thức chi phí trung bình (600 + 80x)/x bên trái và áo đồng phục với x = 20 kèm dấu hỏi bên phải.', 'Left shows the average cost formula (600 + 80x)/x; right shows a shirt with x = 20 and a question mark.') },
+            options: [
+              { text: q('110 nghìn đồng', '110k VND'), correct: true, feedback: q('Đúng! Chi phí trung bình là (600 + 80x)/x. Thay x = 20 ta có (600 + 1600)/20 = 2200/20 = 110 nghìn đồng.', 'Right! Average cost is (600 + 80x)/x. At x = 20, (600 + 1600)/20 = 110k VND.') },
+              { text: q('80 nghìn đồng', '80k VND'), feedback: q('80 nghìn đồng chỉ là giá in mỗi áo, chưa chia đều 600 nghìn đồng tiền khuôn (mỗi áo thêm 30 nghìn đồng).', '80k VND is only the per-shirt fee; you must also split the 600k setup fee (30k more per shirt).') },
+              { text: q('2 200 nghìn đồng', '2,200k VND'), feedback: q('2 200 nghìn là tổng tiền của 20 áo. Chi phí trung bình phải chia tiếp cho 20.', '2,200k is the total cost of 20 shirts. Average cost must divide that total by 20.') }
+            ],
+            explain: q('Phân thức chi phí trung bình là (600 + 80x)/x = 600/x + 80. Tại x = 20, giá mỗi áo là 30 + 80 = 110 nghìn đồng.', 'Average cost is (600 + 80x)/x = 600/x + 80. At x = 20, each shirt costs 30 + 80 = 110k VND.') }
         ]
       },
 

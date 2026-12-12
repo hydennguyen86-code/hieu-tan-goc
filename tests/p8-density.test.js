@@ -328,3 +328,29 @@ test('p-steps lists the five measuring steps (weigh dry, V1, V2, V = V2 - V1, D 
   assert.equal(q.items.length, 5);
   assert.ok(/m\b/.test(q.items[0].text.vi) && /V₁/.test(q.items[1].text.vi) && /V₂/.test(q.items[2].text.vi) && /V₂ − V₁/.test(q.items[3].text.vi) && /m\/V/.test(q.items[4].text.vi));
 });
+
+/* Nguồn mở đợt 3 nhóm O (12/12/2026): PhET "Density" (CC BY-NC 4.0), chỉ lấy ý. */
+test('nguồn mở đợt 3: same 40 cm³ swapped from aluminium to copper weighs 8,9 × 40 = 356 g; picture hides 356', () => {
+  assert.equal(lesson.version, 5);
+  const P = steps.practice.questions.map((q) => q.id);
+  assert.equal(P[P.indexOf('p-same-mass') + 1], 'p8-den-whatif-swap-copper');
+  assert.ok(P.length <= 8);
+  const q = practiceOf('p8-den-whatif-swap-copper');
+  assert.equal(q.kind, 'what-if');
+  assert.equal(2 * 5 * 4, 40);
+  close(m.toGcm3(m.substance('aluminium').D) * 40, 108, 1e-9);
+  close(m.toGcm3(m.substance('copper').D) * 40, 356, 1e-9);
+  close(40 / 8.9, 4.49, 0.01);
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  assert.equal(q.options.find((o) => o.correct).text.vi, '356 g');
+  assert.equal(q.options.filter((o) => !o.correct).map((o) => o.text.vi).join('|'), '108 g|khoảng 4,5 g');
+  const svg = q.figure.svg;
+  assert.doesNotMatch(svg, /356/);
+  const blocksDrawn = [...svg.matchAll(/<rect x="(\d+)" y="80" width="(\d+)" height="(\d+)"/g)];
+  assert.equal(blocksDrawn.length, 2); assert.equal(blocksDrawn[0][2], blocksDrawn[1][2]); assert.equal(blocksDrawn[0][3], blocksDrawn[1][3]);
+  ['>108 g<', '>? g<', '>nhôm 2,7 g/cm³<', '>đồng 8,9 g/cm³<'].forEach((t) => assert.ok(svg.includes(t), t));
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  });
+});

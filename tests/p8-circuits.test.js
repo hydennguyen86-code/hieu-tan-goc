@@ -35,11 +35,47 @@ test('component drawings and lesson answers agree with the circuit', () => {
   assert.doesNotMatch(m.schematic(true, false, false, true), /fill="#fde68a"/);
   const s = KL.lessons['p8-circuits'].steps;
   const expected = ['It goes out.', 'A path back to the other terminal.', 'They reverse.', 'The positive terminal.',
-    'In the opposite direction.', 'Close the switch.', 'The power source.'];
+    'In the opposite direction.', 'The other bulb goes out because the circuit opens', 'Close the switch.', 'The power source.',
+    'Reverse the battery terminals or the two LED legs'];
   const questions = [...s.why.blocks.filter(b => b.type === 'check').map(b => b.question), ...s.practice.questions, ...s.apply.questions];
   for (const [i, q] of questions.entries()) {
     assert.equal(q.options.filter(o => o.correct).length, 1, q.id);
     assert.equal(q.options.find(o => o.correct).text.en, expected[i], q.id);
   }
   assert.deepEqual(Array.from(KL.validate.lesson(KL.lessons['p8-circuits'])), []);
+});
+
+/* Nguồn mở đợt 3 nhóm O (12/12/2026): PhET "Circuit Construction Kit: DC" và OpenSciEd MS v2.0 (CC BY-NC 4.0), chỉ lấy ý. */
+const viFontsAtLeast18 = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: remove one of two bulbs on one loop, LED wired the wrong way; pictures hide the answers, no unsafe choice', () => {
+  const L = KL.lessons['p8-circuits'], s = L.steps;
+  assert.equal(L.version, 7);
+  const P = s.practice.questions.map((q) => q.id), A = s.apply.questions.map((q) => q.id);
+  assert.equal(P[P.indexOf('electrons') + 1], 'p8-cir-whatif-remove-bulb');
+  assert.equal(A[A.indexOf('power') + 1], 'p8-cir-apply-led-polarity');
+  assert.ok(P.length <= 8 && A.length <= 5);
+  const w = s.practice.questions.find((q) => q.id === 'p8-cir-whatif-remove-bulb');
+  const a = s.apply.questions.find((q) => q.id === 'p8-cir-apply-led-polarity');
+  assert.equal(w.kind, 'what-if'); assert.equal(a.kind, 'real-world');
+  // the model agrees: an open loop (empty holder) carries no current, so nothing on the loop lights
+  assert.equal(m.state(true, false, false).lit, false);
+  assert.match(a.prompt.vi, /người lớn/);
+  // no dangerous or out-of-lesson choices: no short-circuit, no mains, no volts
+  [w, a].forEach((q) => q.options.forEach((o) => assert.doesNotMatch(o.text.vi, /nối tắt|nối thẳng|điện lưới|\d\s?V\b/)));
+  assert.doesNotMatch(w.prompt.vi + a.prompt.vi, /nối tiếp|\d\s?V\b/);
+  // remove-bulb picture: empty holder = two open contacts, bulb 2 neither lit (#fde68a) nor plain white, shown with "?"
+  const sw = w.figure.svg;
+  assert.match(sw, /<circle cx="172" cy="64" r="4"/); assert.match(sw, /<circle cx="208" cy="64" r="4"/);
+  assert.doesNotMatch(sw, /#fde68a/);
+  assert.match(sw, /cx="286" cy="64" r="18" fill="#ffedd5"/);
+  assert.match(sw, />Đ2: \?</);
+  // LED picture: two cells, closed switch, the LED drawn with two equal legs (direction not given away), "?"
+  const sl = a.figure.svg;
+  assert.equal((sl.match(/v32 M/g) || []).length, 2, 'two cell symbols');
+  assert.match(sl, /M190,86V100 M210,86V100/);
+  assert.match(sl, />Đèn LED: \?</); assert.match(sl, />Hai pin mới</);
+  [sw, sl].forEach(viFontsAtLeast18);
 });

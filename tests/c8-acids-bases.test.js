@@ -34,7 +34,8 @@ test('bilingual schema, safety and correct choices', () => {
   const expected = {
     'check-ph': 'Acidic', 'p-ph-order': 'pH 3 is more acidic', 'p-base': 'Towards blue',
     'p-ions': 'OH⁻ ion', 'p-neutralise': 'Salt and water', 'a-garden': 'It is acidic',
-    'a-paper': 'pH paper and its colour chart'
+    'a-paper': 'pH paper and its colour chart', 'c8-ab-whatif-pure-water': 'Stays purple',
+    'c8-ab-apply-unlabeled': 'Cup 1 is soap water, cup 2 is vinegar'
   };
   const check = lesson.steps.why.blocks.find((block) => block.type === 'check').question;
   const questions = [check, ...lesson.steps.practice.questions, ...lesson.steps.apply.questions];
@@ -44,4 +45,35 @@ test('bilingual schema, safety and correct choices', () => {
     assert.equal(correct.length, 1, question.id);
     assert.equal(correct[0].text.en, expected[question.id], question.id);
   }
+});
+
+/* Nguồn mở đợt 3 nhóm O (12/12/2026): OpenSciEd MS v2.0 (CC BY-NC 4.0), chỉ lấy ý. */
+const viFontsAtLeast18 = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: pure water keeps litmus purple; blue cup is soap water, red cup is vinegar; no tasting choice', () => {
+  assert.equal(lesson.version, 8);
+  const s = lesson.steps;
+  const P = s.practice.questions.map((q) => q.id), A = s.apply.questions.map((q) => q.id);
+  assert.equal(P[P.indexOf('p-neutralise') + 1], 'c8-ab-whatif-pure-water');
+  assert.equal(A[A.indexOf('a-paper') + 1], 'c8-ab-apply-unlabeled');
+  const w = s.practice.questions.find((q) => q.id === 'c8-ab-whatif-pure-water');
+  const a = s.apply.questions.find((q) => q.id === 'c8-ab-apply-unlabeled');
+  assert.equal(w.kind, 'what-if'); assert.equal(a.kind, 'real-world');
+  // the lab model agrees: pH 7 purple, soap water basic (blue), vinegar acidic (red)
+  assert.equal(model.litmus(7), 'purple'); assert.equal(model.classify(7), 'neutral');
+  assert.equal(model.litmus(10), 'blue'); assert.equal(model.litmus(3), 'red');
+  // safety: tasting is never an option, the explain says never taste, the lab has a teacher
+  [w, a].forEach((q) => q.options.forEach((o) => assert.doesNotMatch(o.text.vi, /nếm/)));
+  assert.match(a.explain.vi, /không bao giờ nếm/); assert.match(a.prompt.vi, /thầy cô/);
+  assert.doesNotMatch(JSON.stringify(w), /nước cất/);
+  // pictures: the dry strip is only purple (no result colour) with "?"; cups carry "?" not names, wet ends blue / red
+  const sw = w.figure.svg, sa = a.figure.svg;
+  assert.doesNotMatch(sw, /#2563eb|#ef4444|#b91c1c"\/>/);
+  assert.match(sw, />Quỳ tím: \?</); assert.match(sw, /pH = 7/);
+  assert.match(sa, /fill="#2563eb"/); assert.match(sa, /fill="#ef4444"/);
+  assert.doesNotMatch(sa, /giấm|xà phòng/);
+  assert.equal((sa.match(/>\?</g) || []).length, 2);
+  [sw, sa].forEach(viFontsAtLeast18);
 });

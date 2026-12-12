@@ -237,9 +237,29 @@
     return card(s, 232);
   })();
 
+  /* ---------- Added 12/12/2026 (idea only from OpenSciEd Middle School Science (version and unit not checked), CC BY-NC 4.0, https://www.openscied.org/; Tự soạn theo SGK KHTN 6 (Kết nối tri thức), Bài 18–19; words and pictures our own) ---------- */
+  /* apply after a-handwash: a plant above and below the soil line; leaf-cell inset with chloroplasts, root-cell inset with
+     wall, nucleus and large vacuole but NO chloroplasts and a "?". Labels only "Lá" and "Rễ" (no "dark"/"light": it would answer) */
+  var picRootCell = (function () {
+    var K = 0.42, LC = { x: 296, y: 60 }, RC = { x: 296, y: 164 };
+    var s = '<rect x="12" y="114" width="376" height="96" fill="#d6b48a"/><line x1="12" y1="114" x2="388" y2="114" stroke="#92400e" stroke-width="3"/>';
+    s += '<path d="M110,114 V38" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round"/>' +
+      leafShape(84, 62, 52, 12) + leafShape(136, 82, 52, 12) + leafShape(90, 98, 44, 10);
+    s += '<g class="roots" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round">' +
+      '<path d="M110,114 V190"/><path d="M110,132 Q90,146 76,170"/><path d="M110,140 Q132,156 146,182"/><path d="M110,160 Q98,174 90,196"/><path d="M110,166 Q122,180 128,200"/></g>';
+    s += '<rect x="236" y="22" width="140" height="76" rx="10" fill="#fff" stroke="' + GREEN + '" stroke-width="3"/>' +
+      '<rect x="236" y="126" width="140" height="76" rx="10" fill="#fff" stroke="#92400e" stroke-width="3"/>';
+    s += '<g class="leaf-cell">' + cell('plant', ALL.plant, LC.x, LC.y, K) + '</g>';
+    s += '<g class="root-cell">' + cell('plant', ALL.plant.filter(function (p) { return p !== 'chloro'; }), RC.x, RC.y, K) + '</g>';
+    s += '<path d="M150,80 L236,60" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+      '<path d="M146,182 L236,164" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 4"/>';
+    s += lab(40, 40, 'Lá', 'Leaf', GREEN, 19) + lab(48, 150, 'Rễ', 'Root', '#fff', 19) + lab(362, 176, '?', '?', ORANGE, 30);
+    return card(s, 220);
+  })();
+
   KL.registerLesson({
     id: 'b6-cells',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Con voi to hơn con chuột hàng nghìn lần. Vậy tế bào của voi có to hơn tế bào của chuột không?',
       'An elephant is thousands of times bigger than a mouse. So are an elephant\'s cells bigger than a mouse\'s?'),
@@ -531,7 +551,18 @@
               { text: q('Vi khuẩn không phải là sinh vật sống', 'Bacteria are not living things'), feedback: q('Vi khuẩn là sinh vật, mỗi con là một tế bào nhân sơ. Chúng sống và sinh sản được.', 'Bacteria are living things; each one is a prokaryotic cell that can live and reproduce.') },
               { text: q('Xà phòng làm tế bào da to ra', 'Soap makes skin cells bigger'), feedback: q('Xà phòng không làm tế bào to ra. Rửa tay để loại bỏ vi khuẩn bám trên da.', 'Soap does not make cells bigger. We wash to remove bacteria on the skin.') }
             ],
-            explain: q('Không thấy bằng mắt không có nghĩa là không có. Nhiều vi khuẩn chỉ thấy được qua kính hiển vi.', 'Not seeing them does not mean they are not there. Many bacteria can only be seen with a microscope.') }
+            explain: q('Không thấy bằng mắt không có nghĩa là không có. Nhiều vi khuẩn chỉ thấy được qua kính hiển vi.', 'Not seeing them does not mean they are not there. Many bacteria can only be seen with a microscope.') },
+
+          /* Added 12/12/2026 (idea only from OpenSciEd Middle School Science (version and unit not checked), CC BY-NC 4.0; Tự soạn theo SGK KHTN 6, Bài 18–19; words and pictures our own) */
+          { id: 'b6-cl-apply-root-cell', type: 'mcq', kind: 'real-world',
+            figure: { svg: picRootCell, alt: q('Cây xanh có lá ở trên với ô phóng to tế bào có lục lạp và rễ ở dưới với ô phóng to tế bào không có lục lạp kèm dấu hỏi.', 'Plant showing leaves above with a chloroplast-filled cell inset and roots below with a chloroplast-free cell inset plus a question mark.') },
+            prompt: q('Khi quan sát tế bào rễ cây dưới đất qua kính hiển vi (cùng thầy cô), ta thấy có thành tế bào và không bào lớn nhưng không có lục lạp. Vì sao?', 'Looking at an underground root cell under a microscope (with your teacher), you see a cell wall and large vacuole but no chloroplasts. Why?'),
+            options: [
+              { text: q('Rễ nằm trong đất tối, không nhận ánh sáng để quang hợp', 'Roots grow in dark soil and get no light for photosynthesis'), correct: true, feedback: q('Đúng! Lục lạp cần ánh sáng mặt trời để quang hợp; rễ nằm dưới đất tối nên chuyên hút nước chứ không quang hợp.', 'Right! Chloroplasts need sunlight for photosynthesis; underground roots stay in the dark and focus on absorbing water instead.') },
+              { text: q('Vì tế bào rễ còn non, lớn lên sẽ có lục lạp', 'Because root cells are still young and will grow chloroplasts later'), feedback: q('Dù rễ non hay già, rễ vẫn nằm trong đất tối không có ánh sáng, nên có lục lạp cũng không quang hợp được.', 'Whether young or mature, roots stay in dark soil with no sunlight, so chloroplasts would not be able to photosynthesise anyway.') },
+              { text: q('Vì rễ cây là tế bào nhân sơ không có màng nhân', 'Because root cells are prokaryotic with no nuclear membrane'), feedback: q('Tế bào thực vật (kể cả tế bào rễ) đều là tế bào nhân thực có nhân hoàn chỉnh.', 'Plant cells, including root cells, are eukaryotic cells with a true nucleus.') }
+            ],
+            explain: q('Tế bào rễ là tế bào thực vật nhưng nằm trong đất tối, không nhận ánh sáng mặt trời để quang hợp nên không có lục lạp.', 'Root cells are plant cells that live underground without sunlight for photosynthesis, so they do not have chloroplasts.') }
         ],
         mission: q('Làm hai mô hình tế bào bằng đồ có sẵn: một túi nylon có khoá kéo đựng nước hoặc đất nặn làm tế bào động vật; một túi như thế đặt trong hộp nhựa làm tế bào thực vật. Thêm hạt đậu làm nhân, giấy xanh vo tròn làm lục lạp (chỉ ở tế bào thực vật). Xếp chồng thử xem cái nào gọn hơn.',
           'Make two model cells from things at home: a zip bag with water or modelling clay as an animal cell, and the same bag inside a plastic box as a plant cell. Add a bean as the nucleus and balls of green paper as chloroplasts (plant cell only). Try stacking them and see which is neater.')

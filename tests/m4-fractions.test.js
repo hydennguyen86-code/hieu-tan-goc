@@ -170,3 +170,29 @@ test('the sharing lab stops at fractions up to 1: never more cakes than friends'
     if (m.fits(cakes, friends)) assert.ok(!m.share(cakes, friends).each.lessThanOne === (cakes === friends));
   }
 });
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 4 Unit 2 "Fraction Equivalence and Comparison", CC BY 4.0, chỉ lấy ý):
+ * m4-fr-whatif-den (bước 5) đổi mẫu số của c-five (2/5 → 2/8), so bằng hai thanh dài bằng nhau chưa tô. */
+test('nguồn mở đợt 3: 2 of 8 equal parts is less than 2 of 5 equal parts', () => {
+  assert.equal(KL.lessons['m4-fractions'].version, 5);
+  const q = practiceOf('m4-fr-whatif-den');
+  assert.equal(q.kind, 'what-if');
+  const pr = steps.practice.questions;
+  assert.equal(pr.indexOf(q), pr.findIndex((x) => x.id === 'p-connect') + 1, 'after p-connect');
+  assert.ok(pr.length <= 8);
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  assert.equal(q.options.findIndex((o) => o.correct), 0);
+  assert.match(q.options[0].text.vi, /^Ít hơn/);
+  assert.ok(2 / 8 < 2 / 5);
+  const bars = [...q.figure.svg.matchAll(/<rect class="pc" x="([\d.]+)" y="(\d+)" width="([\d.]+)"/g)]
+    .map((r) => ({ x: +r[1], y: +r[2], w: +r[3] }));
+  const top = bars.filter((b) => b.y === 44), bottom = bars.filter((b) => b.y === 124);
+  assert.equal(top.length, 5); assert.equal(bottom.length, 8);
+  const total = (row) => row.reduce((s, b) => s + b.w, 0);
+  assert.ok(Math.abs(total(top) - 240) < 0.5 && Math.abs(total(bottom) - 240) < 0.5, 'the two bars are the same length');
+  assert.ok(Math.abs(top[0].w - 48) < 0.1 && Math.abs(bottom[0].w - 30) < 0.1);
+  assert.ok(2 * bottom[0].w < 2 * top[0].w, 'two eighths are shorter than two fifths');
+  assert.doesNotMatch(q.figure.svg, /class="pc on"/, 'nothing is coloured');
+  [...q.figure.svg.matchAll(/<text([^>]*)>/g)].filter((t) => !/class="en"/.test(t[1]))
+    .forEach((t) => assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]));
+});

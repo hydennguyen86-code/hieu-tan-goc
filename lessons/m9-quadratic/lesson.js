@@ -1,9 +1,55 @@
 /* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
 (function (root) {
   'use strict';
+
+  /* Added 12/12/2026 (Tự soạn theo SGK Toán 9 Kết nối tri thức, tập hai, Bài 18 "Hàm số y = ax² (a ≠ 0)"; words and pictures our own) */
+  var T = root.KL.svg.t, card = root.KL.svg.card, INK = '#1e293b', PURPLE = '#6d28d9', ORANGE = '#ea580c', AXIS = '#94a3b8';
+  function qdPath(fx, fy, x0, x1, step) {   // polyline through (fx(x), fy(x)) for x from x0 to x1
+    var pts = [];
+    for (var k = 0, n = Math.round((x1 - x0) / step); k <= n; k++) { var x = x0 + k * step; pts.push((k ? 'L' : 'M') + (+fx(x).toFixed(2)) + ' ' + (+fy(x).toFixed(2))); }
+    return pts.join(' ');
+  }
+  /* Table of y = x² and its graph: origin (270, 176), 32 px per unit on both axes. */
+  var QD_O = { x: 270, y: 176 }, QD_U = 32;
+  var QD_PTS = [-2, -1, 0, 1, 2].map(function (x) { return { x: x, y: x * x, px: QD_O.x + QD_U * x, py: QD_O.y - QD_U * x * x }; });
+  var picParabolaTable = card(
+    '<rect x="14" y="38" width="152" height="140" rx="8" fill="#ffffff" stroke="' + AXIS + '" stroke-width="2"/>' +
+    '<path d="M80 38 V178 M14 61 H166" stroke="' + AXIS + '" stroke-width="2"/>' +
+    T(47, 56, 'x', 'x', { size: 18, weight: 700, fill: INK }) + T(123, 56, 'y = x²', 'y = x²', { size: 18, weight: 700, fill: PURPLE }) +
+    QD_PTS.map(function (p, i) { var y = 80 + 23 * i; return T(47, y, String(p.x).replace('-', '−'), String(p.x).replace('-', '−'), { size: 18, fill: INK }) + T(123, y, String(p.y), String(p.y), { size: 18, fill: INK }); }).join('') +
+    '<path d="M196 ' + QD_O.y + ' H386 M' + QD_O.x + ' 208 V22" stroke="' + AXIS + '" stroke-width="2"/>' +
+    T(384, QD_O.y - 8, 'x', 'x', { size: 18, fill: INK, anchor: 'end' }) + T(QD_O.x - 8, 34, 'y', 'y', { size: 18, fill: INK, anchor: 'end' }) +
+    '<path class="qd-parabola" d="' + qdPath(function (x) { return QD_O.x + QD_U * x; }, function (x) { return QD_O.y - QD_U * x * x; }, -2.1, 2.1, 0.1) + '" fill="none" stroke="' + PURPLE + '" stroke-width="3"/>' +
+    QD_PTS.map(function (p) { return '<circle class="qd-pt" cx="' + p.px + '" cy="' + p.py + '" r="5" fill="#2563eb"/>'; }).join('') +
+    T(QD_O.x - 8, QD_O.y + 22, 'O', 'O', { size: 18, weight: 700, fill: INK, anchor: 'end' }) +
+    T(348, 46, '(2; 4)', '(2, 4)', { size: 18, weight: 700, fill: INK, anchor: 'start' }));
+
+  /* What-if on the hook: y = x² + 1 drawn faint (origin (200, 140), 36 px per unit across, 24 px per unit up); the new graph is NOT drawn. */
+  var picFlipQ = card(
+    '<path d="M40 140 H360 M200 150 V10" stroke="' + AXIS + '" stroke-width="2"/>' +
+    '<path class="qd-old" d="' + qdPath(function (x) { return 200 + 36 * x; }, function (x) { return 140 - 24 * (x * x + 1); }, -2, 2, 0.1) + '" fill="none" stroke="' + AXIS + '" stroke-width="3" stroke-dasharray="7 6"/>' +
+    T(300, 46, 'y = x² + 1', 'y = x² + 1', { size: 18, weight: 700, fill: '#64748b', anchor: 'start' }) +
+    '<rect x="104" y="160" width="192" height="44" rx="10" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2" stroke-dasharray="6 5"/>' +
+    T(200, 189, 'y = −x² + 1: ?', 'y = −x² + 1: ?', { size: 19, weight: 800, fill: ORANGE }));
+
+  /* Arch y = −0.25x², NOT to scale (so the drop cannot be measured): top O at (200, 44), 36 px per metre across, drawn drop 70 px at x = 2 m. */
+  var ARCH = { ox: 200, oy: 44, ux: 36, drop2: 70 };
+  function archY(x) { return ARCH.oy + ARCH.drop2 * (x / 2) * (x / 2); }
+  var picArchQ = card(
+    '<path d="M60 202 H340" stroke="#a16207" stroke-width="3"/>' +
+    '<path class="qd-arch" d="' + qdPath(function (x) { return ARCH.ox + ARCH.ux * x; }, archY, -3, 3, 0.1) + '" fill="none" stroke="' + PURPLE + '" stroke-width="5"/>' +
+    '<circle cx="' + ARCH.ox + '" cy="' + ARCH.oy + '" r="5" fill="' + INK + '"/>' + T(ARCH.ox - 10, ARCH.oy + 2, 'O', 'O', { size: 18, weight: 700, fill: INK, anchor: 'end' }) +
+    '<path class="qd-run" d="M' + ARCH.ox + ' ' + ARCH.oy + ' H' + (ARCH.ox + 2 * ARCH.ux) + '" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+    T(ARCH.ox + ARCH.ux, ARCH.oy - 12, 'x = 2 m', 'x = 2 m', { size: 18, weight: 700, fill: '#2563eb' }) +
+    '<path class="qd-drop" d="M' + (ARCH.ox + 2 * ARCH.ux) + ' ' + ARCH.oy + ' V' + archY(2) + '" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+    '<circle cx="' + (ARCH.ox + 2 * ARCH.ux) + '" cy="' + archY(2) + '" r="5" fill="' + ORANGE + '"/>' +
+    T(ARCH.ox + 2 * ARCH.ux + 10, 86, '? m', '? m', { size: 19, weight: 800, fill: ORANGE, anchor: 'start' }) +
+    T(80, 40, 'y = −0,25x²', 'y = −0.25x²', { size: 19, weight: 700, fill: PURPLE }) +
+    T(200, 152, '(không theo tỉ lệ)', '(not to scale)', { size: 18, fill: '#64748b' }));
+
   root.KL.registerLesson({
     "id": "m9-quadratic",
-    "version": 5,
+    "version": 6,
     "minutes": 25,
     "summary": {
       "vi": "Con nhìn biệt thức để biết phương trình có hai, một hay không có nghiệm thực.",
@@ -180,6 +226,9 @@
               }
             ]
           },
+          { "type": "figure", "id": "m9-quad-chain-parabola", "svg": picParabolaTable,
+            "alt": { "vi": "Bảng năm cặp giá trị của y = x² bên trái và đồ thị parabol đối xứng qua trục Oy đi qua năm điểm đó bên phải.", "en": "Table of five value pairs for y = x² on the left and the symmetric parabola through those five points on the right." },
+            "caption": { "vi": "Đồ thị y = x² là đường parabol nhận trục Oy làm trục đối xứng, đỉnh tại O(0; 0) và mở lên trên.", "en": "The graph of y = x² is a parabola symmetric about the y-axis, opening upward with vertex O(0, 0)." } },
           {
             "type": "callout",
             "kind": "myth",
@@ -478,7 +527,19 @@
                 }
               }
             ]
-          }
+          },
+          { "id": "m9-quad-whatif-flip-a", "type": "mcq", "kind": "what-if",
+            "prompt": { "vi": "Đồ thị y = x² + 1 không cắt trục hoành. Nếu đổi a = 1 thành a = −1 để thành y = −x² + 1, đồ thị mới cắt trục hoành mấy lần?", "en": "The graph of y = x² + 1 never crosses the x-axis. If a = 1 changes to a = −1 to make y = −x² + 1, how many times does it cross the x-axis?" },
+            "figure": { "svg": picFlipQ, "alt": { "vi": "Đồ thị y = x² + 1 vẽ mờ nằm phía trên trục hoành với đỉnh (0; 1) và khung dấu hỏi cho đồ thị y = −x² + 1.", "en": "Faint graph of y = x² + 1 above the x-axis with vertex (0, 1) and a question box for y = −x² + 1." } },
+            "options": [
+              { "text": { "vi": "Hai lần, tại x = 1 và x = −1", "en": "Twice, at x = 1 and x = −1" }, "correct": true,
+                "feedback": { "vi": "Đúng! Giải −x² + 1 = 0 được x² = 1 nên x = 1 hoặc x = −1 (Δ = 0 − 4·(−1)·1 = 4 > 0).", "en": "Right! Solving −x² + 1 = 0 gives x² = 1, so x = 1 or x = −1 (Δ = 4 > 0)." } },
+              { "text": { "vi": "Không lần nào, như đồ thị cũ", "en": "Never, just like the old graph" },
+                "feedback": { "vi": "Đổi a = −1 làm parabol lật úp xuống dưới. Đỉnh (0; 1) nằm trên trục hoành nên hai nhánh đi xuống cắt trục tại hai điểm.", "en": "Changing a to −1 flips the parabola downward. Since vertex (0, 1) is above the x-axis, both branches cross it twice." } },
+              { "text": { "vi": "Một lần, tại đỉnh", "en": "Once, at the vertex" },
+                "feedback": { "vi": "Đỉnh của y = −x² + 1 là (0; 1), nằm phía trên chứ không nằm trên trục hoành, nên đồ thị không tiếp xúc tại đỉnh.", "en": "The vertex of y = −x² + 1 is (0, 1), which lies above the x-axis, so it does not touch the axis at the vertex." } }
+            ],
+            "explain": { "vi": "Giao điểm với trục hoành thoả −x² + 1 = 0 ⇔ x² = 1 ⇔ x = 1 hoặc x = −1 (hai giao điểm).", "en": "The x-intercepts satisfy −x² + 1 = 0, giving x = 1 and x = −1 (two intersections)." } }
         ]
       },
       "apply": {
@@ -579,7 +640,19 @@
                 }
               }
             ]
-          }
+          },
+          { "id": "m9-quad-apply-arch-height", "type": "mcq", "kind": "real-world",
+            "prompt": { "vi": "Cổng vòm công viên có dạng parabol y = −0,25x², gốc O ở đỉnh (đơn vị mét). Tại x = 2 m, điểm trên vòm thấp hơn đỉnh bao nhiêu mét?", "en": "A park arch follows y = −0.25x² with O at the top (in metres). At x = 2 m, how many metres below the top is the arch?" },
+            "figure": { "svg": picArchQ, "alt": { "vi": "Cổng vòm parabol y = −0,25x² (hình không theo tỉ lệ) có đỉnh O ở trên cùng, đánh dấu khoảng cách ngang x = 2 m và dấu hỏi độ cao giảm xuống.", "en": "Parabolic arch y = −0.25x² (not to scale) with vertex O at the top, marking horizontal distance x = 2 m and a question mark for the vertical drop." } },
+            "options": [
+              { "text": { "vi": "1 m", "en": "1 m" }, "correct": true,
+                "feedback": { "vi": "Đúng! Thay x = 2 vào công thức được y = −0,25 · 2² = −0,25 · 4 = −1, tức thấp hơn đỉnh 1 m.", "en": "Right! Substituting x = 2 gives y = −0.25 × 4 = −1, so it is 1 m below the top." } },
+              { "text": { "vi": "0,5 m", "en": "0.5 m" },
+                "feedback": { "vi": "Con đang tính 0,25 · 2 = 0,5 và quên bình phương x. Phải tính x² = 2² = 4 rồi nhân 0,25.", "en": "You multiplied 0.25 × 2 = 0.5 without squaring x. Square first: 2² = 4, then 0.25 × 4 = 1." } },
+              { "text": { "vi": "4 m", "en": "4 m" },
+                "feedback": { "vi": "4 là giá trị của x² = 2². Con cần nhân thêm hệ số 0,25 để ra độ chênh 1 m.", "en": "4 is x² = 2². Multiply by 0.25 to get the drop of 1 m." } }
+            ],
+            "explain": { "vi": "Thay x = 2 vào y = −0,25x² được y = −1 m, nên điểm đó thấp hơn đỉnh cổng 1 m.", "en": "Plugging x = 2 into y = −0.25x² gives y = −1 m, which is 1 m below the vertex." } }
         ]
       },
       "review": {

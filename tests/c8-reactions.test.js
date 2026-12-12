@@ -524,3 +524,28 @@ test('lesson registers with the expected shape ', () => {
   lesson.terms.forEach((t) => assert.ok(t.vi && t.en));
   assert.ok(lesson.videos.length >= 1);
 });
+
+/* Nguồn mở đợt 3 nhóm O (12/12/2026): OpenSciEd MS v2.0 (CC BY-NC 4.0), chỉ lấy ý. */
+test('nguồn mở đợt 3: water instead of vinegar on baking soda only dissolves (physical); picture shows no result', () => {
+  assert.equal(lesson.version, 6);
+  const P = steps.practice.questions.map((q) => q.id);
+  assert.equal(P[P.indexOf('p-bubbles') + 1], 'c8-rx-whatif-water-soda');
+  assert.ok(P.length <= 8);
+  const q = practiceOf('c8-rx-whatif-water-soda');
+  assert.equal(q.kind, 'what-if');
+  assert.equal(q.options.filter((o) => o.correct).length, 1);
+  assert.match(q.options.find((o) => o.correct).text.vi, /tan dần, không sủi khí \(biến đổi vật lí\)/);
+  // the lab model: vinegar + soda is chemical, dissolving salt is physical
+  assert.equal(m.isChemical('vinegar-soda'), true); assert.equal(m.isChemical('salt-dissolve'), false);
+  // no formulas outside the lesson (NaHCO3, CH3COOH)
+  assert.doesNotMatch(JSON.stringify(q), /NaHCO|CH₃COOH|CH3COOH/);
+  // picture: bubbles only in the vinegar glass (x < 200); the water glass has a "?" and no bubbles
+  const svg = q.figure.svg;
+  const bub = [...svg.matchAll(/<circle cx="([\d.]+)" cy="[\d.]+" r="[\d.]+" fill="#fff" fill-opacity/g)].map((b) => +b[1]);
+  assert.ok(bub.length >= 5); assert.ok(bub.every((x) => x < 200));
+  assert.match(svg, />\?</); assert.match(svg, />Nước \+ muối nở: \?</);
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  });
+});

@@ -687,7 +687,8 @@ const blocks = steps.why.blocks;
 const chains = blocks.filter((b) => b.type === 'chain');
 const checks = blocks.filter((b) => b.type === 'check').map((b) => b.question);
 const callouts = blocks.filter((b) => b.type === 'callout');
-const figures = blocks.filter((b) => b.type === 'figure');
+const figures = blocks.filter((b) => b.type === 'figure' && b.id !== 'm6-pw-chain-stepdown');   // the step-down card (nguồn mở đợt 3) is checked on its own
+const stepDown = blocks.find((b) => b.id === 'm6-pw-chain-stepdown');
 const practice = steps.practice.questions, apply = steps.apply.questions;
 const byId = (list, id) => { const q = list.find((x) => x.id === id); assert.ok(q, id); return q; };
 const vi = (x) => x.vi, en = (x) => x.en;
@@ -698,7 +699,7 @@ const PIC = {
   square3: picOf(1, 0), cube2: picOf(1, 1), pow10: picOf(1, 2),
   mul: picOf(2, 0), div: picOf(2, 1), zero: picOf(2, 2), rules: picOf(2, 3),
   candy: picOf(3, 0), ladder: picOf(3, 1), tree: picOf(3, 2), leftRight: picOf(3, 3), brackets: picOf(3, 4),
-  twoWays: figures[0].svg, map: steps.summary.figure.svg
+  twoWays: figures[0].svg, stepDown: stepDown.svg, map: steps.summary.figure.svg
 };
 const textsOf = (svg, cls) => svgTexts(svg).filter((t) => (cls ? t.cls === cls : t.cls === '' ) ).map((t) => t.text);
 
@@ -751,7 +752,7 @@ test('every picture has Vietnamese and English labels in pairs, and a text for t
     assert.equal(cnt(svg, /<tspan/g), cnt(svg, /<\/tspan>/g), k + ': tspan tags balance');
   });
   // alt texts are inside the lesson walk (bilingual) and not empty
-  const alts = [steps.hook.figure.alt, steps.summary.figure.alt, figures[0].alt].concat(...chains.map((c) => c.items.map((i) => i.alt)), steps.summary.keyPoints.map((k) => k.alt), steps.review.cards.filter((c) => c.figure).map((c) => c.figure.alt));
+  const alts = [steps.hook.figure.alt, steps.summary.figure.alt, figures[0].alt, stepDown.alt].concat(...chains.map((c) => c.items.map((i) => i.alt)), steps.summary.keyPoints.map((k) => k.alt), steps.review.cards.filter((c) => c.figure).map((c) => c.figure.alt));
   alts.forEach((a) => { assert.ok(a.vi.length > 8 && a.en.length > 8); });
 });
 
@@ -1683,4 +1684,27 @@ test('check refuses a same-level reorder whose intermediate result is not a natu
 test('check refuses a same-level reorder whose intermediate result is not a whole number (fraction)', () => {
   // TODO(lesson bug): 4 · 3 : 6 with the : pressed first works out 3 : 6 = 0.5, then 4 · 0.5 = 2: same final value, so check accepts it.
   assert.equal(M.check(M.tokenize('4 · 3 : 6'), 3).ok, false);
+});
+
+/* Đợt nguồn mở 3 (tự soạn theo SGK KNTT Toán 6, Bài 6): hình m6-pw-chain-stepdown (bước 3, sau c-same-base):
+ * hạ số mũ đi 1 là chia 2, từ 2⁴ = 16 xuống 2⁰ = 1. */
+test('nguồn mở đợt 3: lowering the exponent by 1 halves the value, 16 → 8 → 4 → 2 → 1, so 2⁰ = 1', () => {
+  assert.equal(lesson.version, 3);
+  assert.ok(blocks.length <= 14);
+  const i = blocks.indexOf(stepDown);
+  assert.equal(blocks[i - 1].type, 'check'); assert.equal(blocks[i - 1].question.id, 'c-same-base');
+  const steps5 = [...stepDown.svg.matchAll(/<rect class="step" data-exp="(\d)" data-value="(\d+)" x="([\d.]+)"/g)].map((r) => ({ n: +r[1], v: +r[2], x: +r[3] }));
+  assert.deepEqual(steps5.map((s) => s.n), [4, 3, 2, 1, 0]);
+  steps5.forEach((s, k) => {
+    assert.equal(s.v, refPow(2, s.n));
+    assert.equal(s.v, M.pow(2, s.n));
+    if (k) { assert.equal(steps5[k - 1].v / 2, s.v, 'each step divides by 2'); assert.equal(s.x - steps5[k - 1].x, 78); }
+  });
+  assert.ok(steps5[4].x + 64 <= 400, 'the last card stays inside the frame');
+  const t = svgTexts(stepDown.svg).map((x) => x.text);
+  ['2⁴', '2³', '2²', '2¹', '2⁰', '16', '8', '4', '2', '1'].forEach((s) => assert.ok(t.includes(s), s));
+  assert.equal(t.filter((s) => s === ': 2').length, 4);
+  assert.ok(stepDown.caption.vi.trim().split(/\s+/).length <= 24);
+  assert.ok(!/\^/.test(stepDown.caption.en + stepDown.alt.en), 'no caret');
+  [...stepDown.svg.matchAll(/<text([^>]*)>/g)].forEach((x) => assert.ok(+x[1].match(/font-size="([\d.]+)"/)[1] >= 18, x[0]));
 });

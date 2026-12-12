@@ -213,8 +213,31 @@
       url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term) };
   }
 
+  /* ---------- Added 12/12/2026 (Tự soạn; TN&XH 3 (CT 2018) không có bài này, nội dung theo Khoa học 4 (Kết nối tri thức), Bài 13; words and pictures our own) ---------- */
+  /* practice, after p-count: a rubber ball (bounce arrow up) and a wooden ball falling to the ground with only a "?" */
+  var figBallWood = card(
+    '<line class="ground" x1="30" y1="176" x2="370" y2="176" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<g class="rubber-ball">' + at(ball(RUB, RUBL, 22), 110, 154) + '</g>' +
+    arrow(110, 124, 110, 52, RUBL, 5) +
+    '<g class="wood-ball"><circle cx="290" cy="66" r="22" fill="' + WOOD + '" stroke="' + WOODL + '" stroke-width="3"/>' +
+      '<path d="M276,56 q14,8 28,0 M274,68 q16,8 32,0 M278,80 q12,6 24,0" fill="none" stroke="' + WOODL + '" stroke-width="2"/></g>' +
+    arrow(290, 94, 290, 164, MUTED, 5) +
+    T(340, 140, '?', '?', { size: 34, weight: 800, fill: '#ea580c' }) +
+    lbl(110, 208, 'Cao su', 'Rubber', RUBL) + lbl(290, 208, 'Gỗ: ?', 'Wood: ?', WOODL), 232);
+
+  /* apply, after a-box: a tipped cup and a puddle on a desk, a "?" (no cloth or bag drawn) */
+  var figSpill = card(
+    lbl(200, 40, 'Lau bằng gì?', 'Wipe with what?', INK) +
+    '<circle cx="336" cy="74" r="24" fill="#ea580c"/>' + T(336, 84, '?', '?', { size: 30, weight: 800, fill: '#ffffff' }) +
+    '<path class="desk" d="M60,112 L340,112 L362,142 L38,142 Z" fill="#fde68a" stroke="' + AMBER + '" stroke-width="3"/>' +
+    '<rect x="38" y="142" width="324" height="14" fill="#f59e0b" stroke="' + AMBER + '" stroke-width="3"/>' +
+    '<rect x="54" y="156" width="12" height="44" fill="' + AMBER + '"/><rect x="334" y="156" width="12" height="44" fill="' + AMBER + '"/>' +
+    '<ellipse class="puddle" cx="214" cy="128" rx="74" ry="9" fill="' + GLASSF + '" stroke="' + BLUE + '" stroke-width="2"/>' +
+    '<g class="cup" transform="translate(110 106) rotate(-90)"><path d="M-16,-26 L16,-26 L12,26 L-12,26 Z" fill="#ffffff" stroke="' + GLASSL + '" stroke-width="3"/></g>' +
+    lbl(200, 226, 'Nước đổ ra bàn', 'Spilled water', BLUE), 256);
+
   KL.registerLesson({
-    id: 's3-materials', version: 5, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-materials', version: 6, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Sáu đồ vật trong bếp, bốn phép thử con tự làm: bấm, soi, thả nước, chạm thìa ấm.',
       'Six kitchen objects and four tests you can do yourself: press, hold to the light, drop in water, touch in warm water.'),
     terms: [
@@ -334,7 +357,17 @@
           answer: 2, unit: q('mẫu', 'samples'),
           wrongFeedback: q('Đếm lại: 6 mẫu tất cả, trừ 4 mẫu nổi.', 'Count again: 6 samples in all, minus the 4 that float.'),
           commonErrors: [{ value: 4, feedback: q('4 là số mẫu nổi, không phải mẫu chìm.', '4 is how many float, not how many sink.') }],
-          explain: q('6 – 4 = 2. Thìa inox và viên bi kính chìm.', '6 - 4 = 2. The metal spoon and the glass marble sink.') }
+          explain: q('6 – 4 = 2. Thìa inox và viên bi kính chìm.', '6 - 4 = 2. The metal spoon and the glass marble sink.') },
+        /* Added 12/12/2026 (Tự soạn; TN&XH 3 (CT 2018) không có bài này, nội dung theo Khoa học 4 (Kết nối tri thức), Bài 13; words and pictures our own) */
+        Object.assign(question('s3-mt-whatif-ball-wood', 'what-if', q('Nếu quả bóng chơi đập xuống sân làm bằng gỗ cứng thay vì cao su, chuyện gì xảy ra?',
+          'If a bouncy ball were made of hard wood instead of rubber, what would happen when bounced?'), [
+          choice(q('Bóng chỉ nảy thấp vì gỗ đàn hồi kém', 'It bounces low because wood is poorly elastic'), q('Đúng! Cao su đàn hồi tốt nên bóng nảy cao. Gỗ cứng, đàn hồi kém nên chỉ nảy thấp.', 'Right! Rubber is very elastic so it bounces high. Hard wood is poorly elastic, so it bounces low.'), true),
+          choice(q('Bóng nảy cao hơn vì gỗ nặng và cứng hơn', 'It bounces higher because wood is heavier and harder'), q('Cứng và nặng không làm bóng nảy cao. Quả bóng cần vật liệu đàn hồi tốt như cao su.', 'Being heavy and hard does not make a ball bounce high. It needs elastic rubber.')),
+          choice(q('Bóng gỗ sẽ mềm, bóp lún như cao su', 'The wooden ball feels soft and squashy like rubber'), q('Gỗ là vật liệu cứng, bấm không lún và không co giãn tốt như cao su.', 'Wood is a hard material; it does not dent or spring back like rubber.'))
+        ], q('Quả bóng nảy cao nhờ tính đàn hồi tốt của cao su. Đổi sang gỗ cứng, đàn hồi kém thì bóng chỉ nảy thấp.',
+          'A ball bounces high thanks to rubber\'s elasticity. Hard wood is poorly elastic, so a wooden ball only bounces low.')),
+          { figure: { svg: figBallWood, alt: q('Quả bóng cao su bên trái và quả bóng gỗ rơi xuống sân kèm dấu hỏi bên phải.',
+            'A rubber ball on the left and a wooden ball dropping to the ground with a question mark on the right.') } })
       ] },
       apply: {
         intro: q('Nhìn quanh nhà, con đoán vật liệu rồi thử lại bằng mắt.', 'Look around the house, guess the material, then check it yourself.'),
@@ -354,7 +387,17 @@
             choice(q('Chai chìm vì nhựa nặng hơn nước cùng kích thước', 'It sinks because plastic is heavier than the same bulk of water'), q('Vỏ chai mỏng, bên trong toàn không khí, nên cả chai nhẹ hơn nước cùng cỡ.', 'The bottle wall is thin and the inside is all air, so the whole bottle is lighter than the same bulk of water.')),
             choice(q('Chai nổi vì trong chai chứa đầy không khí', 'It floats because the bottle is full of air'), q('Chai rỗng nhẹ nên nổi; đổ đầy nước thì nó chìm dần.', 'An empty bottle floats; fill it with water and it sinks lower.'), true),
             choice(q('Chai lơ lửng giữa xô vì nhựa không dẫn nhiệt', 'It hangs in the middle because plastic conducts no heat'), q('Dẫn nhiệt không liên quan tới nổi hay chìm. Chai rỗng đậy kín đầy khí nên nổi.', 'Heat has nothing to do with floating. A sealed empty bottle full of air floats.'))
-          ], q('Đổi lượng khí bên trong thì kết quả thả nước đổi theo.', 'Change the air inside and the float test changes.'))
+          ], q('Đổi lượng khí bên trong thì kết quả thả nước đổi theo.', 'Change the air inside and the float test changes.')),
+          /* Added 12/12/2026 (Tự soạn; TN&XH 3 (CT 2018) không có bài này, nội dung theo Khoa học 4 (Kết nối tri thức), Bài 13; words and pictures our own) */
+          Object.assign(question('s3-mt-apply-wipe-table', 'real-world', q('Cốc nước bị đổ ra bàn học. Con nên chọn đồ vật làm bằng vật liệu nào để lau khô?',
+            'Water spills on your study desk. Which material should you pick to wipe it dry?'), [
+            choice(q('Khăn vải bông vì vải thấm nước tốt', 'A cotton cloth because cloth absorbs water'), q('Đúng! Vải bông mềm và thấm hút nước tốt nên lau nhanh khô mặt bàn.', 'Right! Cotton cloth is soft and absorbs water well, so it dries the desk quickly.'), true),
+            choice(q('Túi ni-lông vì ni-lông không thấm nước', 'A plastic bag because plastic blocks water'), q('Ni-lông không thấm nước nên chỉ đẩy vũng nước chạy quanh bàn chứ không hút khô được.', 'Plastic does not absorb water; it only pushes the puddle around instead of drying it.')),
+            choice(q('Tấm nhựa cứng vì nhựa rất bền và nhẹ', 'A hard plastic board because it is strong and light'), q('Nhựa cứng không hút được nước. Muốn lau khô nước đổ cần vật liệu thấm nước như vải bông.', 'Hard plastic cannot soak up water. You need an absorbent material like cotton cloth to dry a spill.'))
+          ], q('Áo mưa cần vật liệu không thấm nước, còn khăn lau bàn lại cần vải bông thấm nước tốt.',
+            'Raincoats need waterproof materials, while a wiping cloth needs cotton that absorbs water well.')),
+            { figure: { svg: figSpill, alt: q('Chiếc cốc nghiêng làm đổ vũng nước trên mặt bàn học, phía trên có dấu hỏi chọn đồ lau khô.',
+              'A tipped cup with a water puddle on a desk and a question mark asking what to wipe it with.') } })
         ],
         mission: q('Cùng người lớn chọn năm đồ vật trong bếp. Đoán trước: cái nào cứng, cái nào nổi. Sau đó thử: bấm tay, thả vào bát nước ấm. Ghi lại xem có mấy lần con đoán đúng.',
           'With a grown-up, pick five kitchen objects. Guess first: which are hard, which float. Then test them by pressing and dropping into a bowl of warm water. Count how many guesses were right.')

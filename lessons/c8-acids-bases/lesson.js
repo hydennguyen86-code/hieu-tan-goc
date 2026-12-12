@@ -57,8 +57,31 @@
     };
   }
 
+
+  /* Added 12/12/2026 (idea only from OpenSciEd Middle School Science v2.0, CC BY-NC 4.0; words and pictures our own) */
+  /* What-if: a fresh purple strip held above a beaker of pure water. Only the strip before dipping is drawn, with "?",
+   * so the result colour is not shown. Apply: two unlabelled cups, the wet end of the strip blue in cup 1 and red in cup 2. */
+  var ORANGE = '#c2410c';
+  function beaker(cx, top, bottom, half, level, water) {
+    return '<path d="M' + (cx - half) + ',' + level + 'H' + (cx + half) + 'V' + bottom + 'H' + (cx - half) + 'Z" fill="' + water + '"/>' +
+      '<path d="M' + (cx - half - 6) + ',' + top + 'H' + (cx - half) + 'V' + bottom + 'H' + (cx + half) + 'V' + top + 'H' + (cx + half + 6) + '" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  var figPureWaterQ = card(
+    beaker(200, 100, 190, 60, 126, '#e0f2fe') + rect(192, 18, 16, 74, PURPLE) +
+    KL.svg.arrow(222, 40, 222, 86, '#64748b') +
+    label(310, 60, 'Quỳ tím: ?', 'Litmus: ?', ORANGE, 19) +
+    label(200, 216, 'Nước tinh khiết (pH = 7)', 'Pure water (pH 7)', INK, 18), 246);
+  function unlabelledCup(cx, tip) {
+    return beaker(cx, 80, 190, 44, 112, '#f1f5f9') + rect(cx + 8, 36, 14, 76, PURPLE) + rect(cx + 8, 112, 14, 48, tip) +
+      '<rect x="' + (cx - 34) + '" y="132" width="34" height="34" rx="5" fill="#fff" stroke="#475569" stroke-width="2"/>' +
+      label(cx - 17, 158, '?', '?', ORANGE, 22);
+  }
+  var figUnlabelledQ = card(
+    unlabelledCup(112, '#2563eb') + unlabelledCup(288, '#ef4444') +
+    label(112, 216, 'Cốc 1: quỳ xanh', 'Cup 1: blue', BLUE, 19) + label(288, 216, 'Cốc 2: quỳ đỏ', 'Cup 2: red', RED, 19), 246);
+
   KL.registerLesson({
-    id: 'c8-acids-bases', version: 7, minutes: 22,
+    id: 'c8-acids-bases', version: 8, minutes: 22,
     summary: q('Giấy quỳ đổi màu thế nào trong nước chanh? Con dùng màu và pH để phân loại dung dịch.',
       'How does litmus change in lemon juice? Use colour and pH to classify solutions.'),
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
@@ -158,7 +181,17 @@
                 label(200, 240, 'không còn tính acid/base', 'no longer acidic/basic', INK, 20), 280),
               alt: q('Sơ đồ nối phản ứng hoá học với phản ứng trung hoà: Acid (H⁺) + Base (OH⁻) tạo sản phẩm mới.', 'Diagram linking chemical reactions to neutralisation: Acid (H⁺) + Base (OH⁻) forms new products.')
             }
-          })
+          }),
+          /* Added 12/12/2026 (idea only from OpenSciEd Middle School Science v2.0, CC BY-NC 4.0; words and pictures our own) */
+          { id: 'c8-ab-whatif-pure-water', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu thay nước chanh bằng nước tinh khiết (pH = 7) rồi nhúng một mẩu giấy quỳ tím mới vào, màu giấy quỳ sẽ thế nào?', 'If you replace lemon juice with pure water (pH = 7) and dip a fresh litmus strip, what happens to its colour?'),
+            figure: { svg: figPureWaterQ, alt: q('Mẩu giấy quỳ tím chuẩn bị nhúng vào cốc nước tinh khiết pH = 7 kèm dấu hỏi về màu giấy.', 'Purple litmus strip about to dip into pure water (pH 7) with a question mark for the colour.') },
+            options: [
+              { text: q('Giữ nguyên màu tím', 'Stays purple'), correct: true, feedback: q('Đúng! Nước tinh khiết có pH = 7 là môi trường trung tính, không có tính acid hay base nên giấy quỳ giữ nguyên màu tím.', 'Right! Pure water at pH = 7 is neutral, neither acidic nor basic, so litmus stays purple.') },
+              { text: q('Chuyển sang màu xanh lam nhạt', 'Turns light blue'), feedback: q('Giấy quỳ chỉ hoá xanh khi gặp dung dịch base (pH > 7). Nước tinh khiết pH = 7 là trung tính nên không đổi màu quỳ.', 'Litmus turns blue only in bases (pH > 7). Pure water at pH = 7 is neutral and causes no colour change.') },
+              { text: q('Ngả đỏ nhạt, vì nước làm ướt giấy', 'Turns light red, because water wets the paper'), feedback: q('Quỳ chỉ ngả đỏ khi gặp acid, pH dưới 7. Nước tinh khiết có pH 7 nên quỳ giữ màu tím.', 'Litmus turns red only in acids with pH below 7. Pure water has pH 7, so litmus stays purple.') }
+            ],
+            explain: q('Ở pH = 7 (môi trường trung tính như nước tinh khiết), giấy quỳ tím không đổi màu.', 'At pH = 7 (neutral, like pure water), purple litmus paper does not change colour.') }
         ]
       },
       apply: {
@@ -174,7 +207,17 @@
             q('Giấy pH và bảng màu', 'pH paper and its colour chart'), [
               [q('Giấy quỳ tím đơn lẻ', 'Purple litmus on its own'), q('Giấy quỳ cho biết tính acid hay base. Nhưng khó đọc ra số pH từ giấy quỳ.', 'Litmus indicates acidity or basicity, but it is hard to read a pH number from it.')],
               [q('Nhiệt kế để đo dung dịch', 'A thermometer to test the solution'), q('Nhiệt kế đo nhiệt độ.', 'A thermometer measures temperature.')]
-            ], q('Giấy pH có bảng màu đối chiếu từng khoảng pH.', 'pH paper has a colour chart for different pH ranges.'))
+            ], q('Giấy pH có bảng màu đối chiếu từng khoảng pH.', 'pH paper has a colour chart for different pH ranges.')),
+          /* Added 12/12/2026 (idea only from OpenSciEd Middle School Science v2.0, CC BY-NC 4.0; words and pictures our own) */
+          { id: 'c8-ab-apply-unlabeled', type: 'mcq', kind: 'real-world',
+            prompt: q('Trong giờ thực hành có thầy cô, hai cốc giấm ăn và nước xà phòng loãng mất nhãn. Thử quỳ tím thấy cốc 1 hoá xanh, cốc 2 hoá đỏ. Kết luận nào đúng?', 'In a supervised lab, two cups (vinegar and dilute soap water) lost their labels. Litmus turns blue in cup 1 and red in cup 2. Which is right?'),
+            figure: { svg: figUnlabelledQ, alt: q('Hai cốc mất nhãn có dấu hỏi: cốc 1 làm giấy quỳ hoá xanh bên trái, cốc 2 làm giấy quỳ hoá đỏ bên phải.', 'Two unlabeled cups with question marks: cup 1 turns litmus blue on the left, cup 2 turns litmus red on the right.') },
+            options: [
+              { text: q('Cốc 1 là nước xà phòng, cốc 2 là giấm ăn', 'Cup 1 is soap water, cup 2 is vinegar'), correct: true, feedback: q('Đúng! Nước xà phòng có tính base làm quỳ hoá xanh; giấm ăn có tính acid làm quỳ hoá đỏ.', 'Right! Soap water is basic (turns litmus blue), and vinegar is acidic (turns litmus red).') },
+              { text: q('Cốc 1 là giấm ăn, cốc 2 là nước xà phòng', 'Cup 1 is vinegar, cup 2 is soap water'), feedback: q('Con đang nhớ ngược màu quỳ: acid (giấm) làm quỳ hoá đỏ, còn base (xà phòng) mới làm quỳ hoá xanh.', 'The colours are reversed: acids (vinegar) turn litmus red, while bases (soap) turn it blue.') },
+              { text: q('Cả hai đều là acid, vì quỳ đều đổi màu', 'Both are acids, because litmus changes colour in both'), feedback: q('Quỳ đổi màu chưa đủ. Phải xem đổi sang màu gì: đỏ là acid, xanh là base.', 'A colour change alone is not enough. Check the exact colour: red means acid, blue means base.') }
+            ],
+            explain: q('Base làm quỳ tím hoá xanh (nước xà phòng), acid làm quỳ tím hoá đỏ (giấm ăn); không bao giờ nếm thử dung dịch.', 'Bases turn litmus blue (soap water) and acids turn it red (vinegar); never taste unknown liquids.') }
         ]
       },
       review: {

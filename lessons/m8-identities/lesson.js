@@ -236,9 +236,30 @@
     return s + '</svg>';
   })();
 
+  /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương II, Bài 6, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+  /* practice what-if: the same 20 m plot, each side 2 m longer, drawn to scale (1 m = 6 px); the added area is left as "?" */
+  var figPlot2 = (function () {
+    var x0 = 76, y0 = 44, u = 6, s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    s += piece(x0, y0, u, { x: 0, y: 0, w: 20, h: 20 }, 'b2') + piece(x0, y0, u, { x: 20, y: 0, w: 2, h: 20 }, 'ab') +
+      piece(x0, y0, u, { x: 0, y: 20, w: 20, h: 2 }, 'ab') + piece(x0, y0, u, { x: 20, y: 20, w: 2, h: 2 }, 'low');
+    s += topBars(x0, y0 - 10, u, [[20, '20 m', GREEN, 18], [2, '2 m', ORANGE, 18]]) + leftBars(x0 - 10, y0, u, [[20, '20 m', GREEN, 18], [2, '2 m', ORANGE, 18]]);
+    s += '<rect x="228" y="78" width="164" height="72" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>' +
+      T(310, 108, 'Tăng thêm: ? m²', 'Added: ? m²', { size: 19, weight: 800, fill: ORANGE });
+    return s + '</svg>';
+  })();
+  /* apply: a 10 m square tarp becomes 12 m by 8 m, both drawn to scale (1 m = 10 px); the new area is left as "?" */
+  var figTarp = (function () {
+    var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
+    s += piece(74, 74, 10, { x: 0, y: 0, w: 10, h: 10 }, 'a2') + topBars(74, 62, 10, [[10, '10 m', BLUE, 18]]) + leftBars(64, 74, 10, [[10, '10 m', BLUE, 18]]);
+    s += arrow(184, 124, 208, 124, ORANGE, 4);
+    s += piece(268, 84, 10, { x: 0, y: 0, w: 12, h: 8 }, 'ab') + topBars(268, 72, 10, [[12, '12 m', ORANGE, 18]]) + leftBars(258, 84, 10, [[8, '8 m', ORANGE, 18]]);
+    s += F(328, 134, '? m²', INK, 26);
+    return s + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'm8-identities',
-    version: 4,
+    version: 5,
     minutes: 32,
     summary: { vi: 'Vì sao (a + b)² không bằng a² + b², và cách tính nhẩm 101² hay 49 · 51 chỉ trong vài giây.', en: 'Why (a + b)² is not a² + b², and how to work out 101² or 49 · 51 in your head in seconds.' },
 
@@ -478,7 +499,18 @@
               { text: { vi: 'Cộng lại: 10 404', en: 'Add up: 10 404' } }
             ],
             wrongFeedback: { vi: 'Con tách số trước thì mới biết a, b là bao nhiêu. Sau đó mới áp dụng hằng đẳng thức, tính từng hạng tử rồi cộng lại.', en: 'Split the number first, so you know a and b. Then apply the identity, work out each term and add.' },
-            explain: { vi: 'Tách thành số tròn cộng phần lẻ, áp dụng (a + b)², tính ba hạng tử rồi cộng lại, ta được 102² = 10 404.', en: 'Split into a round number plus a bit, apply (a + b)², work out three terms, add: 102² = 10 404.' } }
+            explain: { vi: 'Tách thành số tròn cộng phần lẻ, áp dụng (a + b)², tính ba hạng tử rồi cộng lại, ta được 102² = 10 404.', en: 'Split into a round number plus a bit, apply (a + b)², work out three terms, add: 102² = 10 404.' } },
+
+          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương II, Bài 6, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+          { id: 'm8-id-whatif-plot-2m', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Mảnh đất hình vuông cạnh 20 m trong bài: nếu mỗi cạnh mở rộng thêm 2 m thay vì 1 m, diện tích tăng thêm bao nhiêu mét vuông?', en: 'For the 20 m square plot in the lesson, if each side is extended by 2 m instead of 1 m, by how many square metres does the area increase?' },
+            figure: { svg: figPlot2, alt: { vi: 'Mảnh đất hình vuông cạnh 20 m vẽ đúng tỉ lệ, mở rộng thêm 2 m ở hai cạnh kèm ô góc 2 m nhân 2 m và dấu hỏi phần diện tích tăng thêm.', en: 'A 20 m square plot drawn to scale, extended by 2 m along two sides with a 2 m by 2 m corner square and a question mark for the added area.' } },
+            options: [
+              { text: { vi: '84 m²', en: '84 m²' }, correct: true, feedback: { vi: 'Đúng! Phần tăng gồm hai dải 20 × 2 và ô góc 2 × 2: 2·20·2 + 2² = 80 + 4 = 84 m².', en: 'Right! The added area has two 20 × 2 strips plus a 2 × 2 corner: 2·20·2 + 2² = 80 + 4 = 84 m².' } },
+              { text: { vi: '80 m²', en: '80 m²' }, feedback: { vi: '80 m² mới là hai dải bên (2·20·2 = 80), còn thiếu ô vuông góc 2 × 2 = 4 m² ở góc mở rộng.', en: '80 m² only counts the two side strips (2·20·2 = 80) and misses the 2 × 2 = 4 m² corner square.' } },
+              { text: { vi: '44 m²', en: '44 m²' }, feedback: { vi: '44 m² mới cộng một dải 20 × 2 và góc 2 × 2, quên mất dải mở rộng ở cạnh vuông góc còn lại.', en: '44 m² counts only one 20 × 2 strip plus the 2 × 2 corner, missing the second strip along the other side.' } }
+            ],
+            explain: { vi: 'Cạnh mới là 20 + 2 = 22 m. Phần diện tích tăng là (20 + 2)² − 20² = 2·20·2 + 2² = 80 + 4 = 84 m².', en: 'The new side is 20 + 2 = 22 m. The increase is (20 + 2)² − 20² = 2·20·2 + 2² = 80 + 4 = 84 m².' } }
         ]
       },
 
@@ -518,7 +550,18 @@
               { value: 2500, feedback: { vi: 'Con quên trừ 1² = 1.', en: 'You forgot to subtract 1² = 1.' } }
             ],
             wrongFeedback: { vi: '49 và 51 cách đều 50. Dùng (a − b)(a + b) = a² − b² với a = 50, b = 1.', en: '49 and 51 are the same distance from 50. Use (a − b)(a + b) = a² − b² with a = 50, b = 1.' },
-            explain: { vi: '49 · 51 = (50 − 1)(50 + 1) = 2 500 − 1 = 2 499 nghìn đồng.', en: '49 · 51 = (50 − 1)(50 + 1) = 2 500 − 1 = 2 499 thousand dong.' } }
+            explain: { vi: '49 · 51 = (50 − 1)(50 + 1) = 2 500 − 1 = 2 499 nghìn đồng.', en: '49 · 51 = (50 − 1)(50 + 1) = 2 500 − 1 = 2 499 thousand dong.' } },
+
+          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương II, Bài 6, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+          { id: 'm8-id-apply-tarp-area', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Tấm bạt hình vuông cạnh 10 m được sửa thành hình chữ nhật dài thêm 2 m và rộng bớt 2 m. Diện tích tấm bạt mới thay đổi thế nào?', en: 'A 10 m square tarp is reshaped into a rectangle 2 m longer and 2 m narrower. How does its area change?' },
+            figure: { svg: figTarp, alt: { vi: 'Hình vuông cạnh 10 m bên trái biến đổi sang hình chữ nhật dài 12 m, rộng 8 m bên phải kèm dấu hỏi so sánh diện tích.', en: 'A 10 m square on the left reshaped into a 12 m by 8 m rectangle on the right with a question mark comparing areas.' } },
+            options: [
+              { text: { vi: 'Giảm đi 4 m²', en: 'Decreases by 4 m²' }, correct: true, feedback: { vi: 'Đúng! Diện tích mới là (10 + 2)(10 − 2) = 10² − 2² = 96 m², nhỏ hơn 100 m² đúng 4 m².', en: 'Right! The new area is (10 + 2)(10 − 2) = 10² − 2² = 96 m², which is 4 m² less than 100 m².' } },
+              { text: { vi: 'Giữ nguyên không đổi', en: 'Stays the same' }, feedback: { vi: 'Chu vi giữ nguyên (cùng bằng 40 m), nhưng diện tích giảm đi 2² = 4 m² theo hằng đẳng thức hiệu hai bình phương.', en: 'The perimeter stays 40 m, but the area drops by 2² = 4 m² by the difference of squares identity.' } },
+              { text: { vi: 'Giảm đi 2 m²', en: 'Decreases by 2 m²' }, feedback: { vi: 'Ta phải trừ 2² = 4 m², không phải trừ 2 m². Kiểm tra: 12 × 8 = 96 m², ít hơn 100 m² là 4 m².', en: 'Subtract 2² = 4 m², not 2 m². Check: 12 × 8 = 96 m², which is 4 m² less than 100 m².' } }
+            ],
+            explain: { vi: 'Diện tích mới là (10 + 2)(10 − 2) = 10² − 2² = 100 − 4 = 96 m², giảm 4 m² so với hình vuông ban đầu.', en: 'The new area is (10 + 2)(10 − 2) = 10² − 2² = 96 m², which is 4 m² smaller than the original square.' } }
         ],
         mission: { vi: 'Trên giấy kẻ ô, con vẽ hình vuông 7 × 7 ô, kẻ hai đường chia mỗi cạnh thành 5 và 2 rồi đếm số ô từng mảnh: 25, 10, 10, 4. Sau đó con vẽ hình vuông 5 × 5 ô, cắt bỏ góc 2 × 2 ô (nhớ nhờ bố mẹ nếu dùng kéo), cắt phần chữ L còn lại làm hai và ghép thành hình chữ nhật 7 × 3. Đếm lại xem có đúng 21 ô không nhé.', en: 'On squared paper, draw a 7 × 7 square, draw two lines that split each side into 5 and 2, and count the cells in each piece: 25, 10, 10, 4. Then draw a 5 × 5 square, cut off a 2 × 2 corner (ask a parent if you use scissors), cut the L that is left into two and rebuild it as a 7 × 3 rectangle. Count again: is it exactly 21 cells?' }
       },

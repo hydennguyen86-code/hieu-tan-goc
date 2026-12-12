@@ -45,7 +45,7 @@ const chains = () => steps.why.blocks.filter((b) => b.type === 'chain');
 /* ---------- (a) schema ---------- */
 test('lesson registers once, is version 3, grade 3 science, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 6, "review fixes: 4, later 5; 10/12 anh AI: 6");
+  assert.equal(lesson.version, 7, "review fixes: 4, later 5; 10/12 anh AI: 6; 12/12 nguồn mở đợt 3: 7");
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
   assert.equal(KL.nodes[ID].grade, 3);
@@ -728,4 +728,27 @@ test('review: thunder is never drawn before the flash, and 2 km is called close,
   assert.doesNotMatch(right.feedback.vi + right.feedback.en, /xa|far/);
   assert.equal(count(steps.hook.figure.svg, 'paper up'), 0, 'the hook picture does not show the answer');
   assert.equal(count(steps.hook.figure.svg, 'paper flat'), model.rub.BITS);
+});
+
+/* Đợt nguồn mở 3 (tự soạn; CẦN KIỂM SGK: TN&XH 3 (CT 2018) không có bài nhiễm điện): s3-sc-apply-balloon-wall (bước 6). */
+test('nguồn mở đợt 3: a balloon rubbed on dry wool sticks to a dry wall; the picture only asks', () => {
+  const A = steps.apply.questions;
+  const qn = A.find((x) => x.id === 's3-sc-apply-balloon-wall');
+  assert.ok(qn && qn.kind === 'real-world');
+  assert.equal(A.indexOf(qn), A.findIndex((x) => x.id === 'a-more') + 1);
+  assert.ok(A.filter((x) => x.type !== 'open').length <= 5 && A[A.length - 1].type === 'open');
+  const right = qn.options.filter((o) => o.correct);
+  assert.equal(right.length, 1); assert.match(right[0].text.vi, /^Cọ bóng bay vào khăn len khô/);
+  assert.doesNotMatch(JSON.stringify(qn), /tĩnh điện|điện tĩnh/, 'the lesson says "nhiễm điện"');
+  assert.match(qn.explain.vi, /người lớn/);
+  assert.ok(words(qn.prompt.vi) <= 22);
+  qn.options.forEach((o) => { assert.ok(words(o.text.vi) <= 10, o.text.vi); assert.ok(words(o.feedback.vi) <= 25, o.feedback.vi); });
+  assert.doesNotMatch(qn.prompt.en + qn.explain.en + qn.options.map((o) => o.text.en + o.feedback.en).join(' ') + qn.figure.alt.en, VI_CHARS);
+  const svg = qn.figure.svg;
+  assert.match(svg, /class="balloon"/); assert.match(svg, /class="wall"/); assert.match(svg, />\?</);
+  assert.doesNotMatch(svg, /len|wool|Cọ|rub/i, 'no wool and no rubbing in the picture');
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
+  });
 });

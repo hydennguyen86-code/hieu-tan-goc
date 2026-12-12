@@ -139,6 +139,7 @@ const [lifePic, jobsPic, shapesPic, sizesPic] = chains[0].items.map(svgOf);
 const [membranePic, cytoPic, nucleusPic, proEuPic] = chains[1].items.map(svgOf);
 const [pairPic, wallPic, chloroPic, vacuolePic] = chains[2].items.map(svgOf);
 const namPic = svgOf(checks[2].figure);
+const rootPic = svgOf(apply.find((q) => q.id === 'b6-cl-apply-root-cell').figure);   // nguồn mở đợt 3: a root cell, no chloroplasts
 const hookPic = svgOf(steps.hook.figure);
 const mapPic = svgOf(steps.summary.figure);
 const kp = steps.summary.keyPoints.map(svgOf);
@@ -149,7 +150,7 @@ const cards = steps.review.cards;
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);   // 12/12/2026: nguồn mở đợt 3
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'callout:warning', 'chain', 'check', 'callout:myth', 'chain', 'check', 'callout:myth', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -157,7 +158,7 @@ test('the lesson validates, has the expected id, version and structure', () => {
   assert.equal(checks.length, 3);
   assert.equal(steps.summary.keyPoints.length, 5);
   same(practice.map((q) => q.id), ['p-sort', 'p-wall-error', 'p-no-wall', 'p-which-eye', 'p-size-order', 'p-cells-in-mm']);
-  same(apply.map((q) => q.id), ['a-model', 'a-stack', 'a-green', 'a-handwash']);
+  same(apply.map((q) => q.id), ['a-model', 'a-stack', 'a-green', 'a-handwash', 'b6-cl-apply-root-cell']);
   same(checks.map((q) => q.id), ['c-eye', 'c-nucleoid', 'c-chloro']);
   same(cards.map((c) => c.id), ['unit', 'three-parts', 'pro-eu', 'plant-extra', 'wall-membrane', 'tiny', 'big-animal', 'hooke', 'to-division']);
 });
@@ -245,7 +246,7 @@ test('decimals: comma in Vietnamese, point in English, and the same numbers in b
 });
 
 test('every figure has an alt text in both languages, and every label inside a drawing has a vi and an en line', () => {
-  assert.equal(figures.length, 27);
+  assert.equal(figures.length, 28);   // + b6-cl-apply-root-cell (nguồn mở đợt 3)
   figures.forEach(({ where, fig }) => {
     if (fig.alt) bi(fig.alt, where + ' alt');
   });
@@ -517,7 +518,8 @@ test('every figure that draws a cell obeys the biology: parts per cell, counted 
       const has = (p) => nPart(c.svg, p) > 0;
       assert.equal(has('membrane') && has('cytoplasm'), true, w + ' has a membrane and cytoplasm');
       if (c.kind === 'plant') {
-        assert.ok(has('wall') && has('chloro') && has('vacuole') && has('nucleus') && has('mito'), w + ' plant: wall, chloroplasts, vacuole, nucleus, mitochondria');
+        const rootCell = fig.svg === rootPic && i === 1;   // the underground root cell: a plant cell with no chloroplasts
+        assert.ok(has('wall') && (rootCell ? !has('chloro') : has('chloro')) && has('vacuole') && has('nucleus') && has('mito'), w + ' plant: wall, chloroplasts (none in a root cell), vacuole, nucleus, mitochondria');
         assert.equal(nRing(c.svg), 1, w);
         assert.ok(!has('nucleoid'), w);
       } else if (c.kind === 'animal') {
@@ -739,7 +741,7 @@ test('hook: three options, the answer is "about the same size, the elephant has 
 });
 
 test('every multiple-choice question: exactly one correct option, no two options alike, every option has feedback', () => {
-  const want = { 'c-eye': 4, 'c-nucleoid': 4, 'c-chloro': 3, 'p-wall-error': 4, 'p-no-wall': 3, 'p-which-eye': 4, 'a-model': 4, 'a-stack': 3, 'a-green': 3, 'a-handwash': 3 };
+  const want = { 'c-eye': 4, 'c-nucleoid': 4, 'c-chloro': 3, 'p-wall-error': 4, 'p-no-wall': 3, 'p-which-eye': 4, 'a-model': 4, 'a-stack': 3, 'a-green': 3, 'a-handwash': 3, 'b6-cl-apply-root-cell': 3 };
   mcqs.filter((m) => m.id !== 'hook').forEach(({ id, q }) => {
     assert.equal(q.type, 'mcq', id);
     assert.equal(q.options.length, want[id], id + ' options');
@@ -1171,4 +1173,24 @@ test('widget: the drawing has an accessible description (alt) in both languages 
   assert.match(f.attrs['aria-label'], /màng tế bào, nhân/);
   // the aria-label is Vietnamese only (KL.i18n.plain); it must not be empty
   assert.ok(f.attrs['aria-label'].length > 10);
+});
+
+/* ================= nguồn mở đợt 3 (12/12/2026; idea only from OpenSciEd, CC BY-NC 4.0; tự soạn theo SGK KHTN 6 Bài 18–19) ================= */
+test('nguồn mở đợt 3: root cell has wall and large vacuole but no chloroplasts, because roots get no light; the picture labels only Lá / Rễ', () => {
+  const ids = apply.map((q) => q.id);
+  assert.equal(ids[ids.indexOf('b6-cl-apply-root-cell') - 1], 'a-handwash');
+  assert.ok(apply.filter((q) => q.type !== 'open').length <= 5);
+  const q = apply.find((x) => x.id === 'b6-cl-apply-root-cell');
+  assert.equal(q.kind, 'real-world');
+  assert.match(q.options.find((o) => o.correct).text.vi, /đất tối.*ánh sáng/);
+  assert.ok(!/muối khoáng/.test(JSON.stringify(q)), 'grade 6 words only');
+  same(cellsOf(rootPic).map((c) => c.kind), ['plant', 'plant']);
+  const [leaf, root] = cellsOf(rootPic);
+  assert.ok(nPart(leaf.svg, 'chloro') > 0, 'leaf cell has chloroplasts');
+  assert.equal(nPart(root.svg, 'chloro'), 0, 'root cell has none');
+  assert.ok(nPart(root.svg, 'wall') > 0 && nPart(root.svg, 'vacuole') > 0 && nRing(root.svg) === 1);
+  assert.ok(!/tối|dark|ánh sáng|light/.test(rootPic), 'the picture does not give the reason');
+  assert.match(rootPic, />Lá</); assert.match(rootPic, />Rễ</); assert.match(rootPic, />\?</);
+  const vi = [...rootPic.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].map((m) => +m[1]);
+  assert.ok(vi.length && vi.every((n) => n >= 18), 'Vietnamese text in the picture is at least 18');
 });

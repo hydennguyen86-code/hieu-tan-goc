@@ -260,9 +260,17 @@
       L(200, 256, 'Một điểm, hai số chỉ', 'One position, two readings', 18, MUTED), 284);
   })();
 
+  /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 4 "Linear Equations and Linear Systems", CC BY 4.0; words and pictures our own) */
+  /* practice what-if: 5x − 3 = 12 (x = 3) becomes 5x + 7 = 12; the new x is left as "?" */
+  var picChangeTerm = card('<rect x="50" y="22" width="300" height="56" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+    F(200, 58, '5x − 3 = 12  →  x = 3', 22, BLUE) +
+    arrow(110, 88, 110, 132, ORANGE, 4) + L(236, 106, 'Đổi −3 thành +7', 'Change −3 to +7', 20, ORANGE) +
+    '<rect x="50" y="142" width="300" height="56" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>' +
+    F(200, 178, '5x + 7 = 12  →  x = ?', 22, ORANGE), 220);
+
   KL.registerLesson({
     id: 'm8-linear-eq',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Vì sao 3x − 9 = 0 cho x = 3? Con hiểu phương trình bậc nhất một ẩn, nghiệm là gì, hai quy tắc biến đổi và cách khử mẫu.',
       'Why does 3x − 9 = 0 give x = 3? Understand linear equations in one unknown, what a solution is, the two transformation rules and clearing denominators.'),
@@ -594,7 +602,18 @@
               { value: 100, feedback: q('100 cũng khử được mẫu nhưng lớn hơn mức cần. Bội chung nhỏ nhất của 2, 5, 10 là 10.', '100 clears them too but is bigger than needed. The least common multiple of 2, 5, 10 is 10.') }
             ],
             wrongFeedback: q('Tìm số nhỏ nhất chia hết cho cả 2, 5 và 10.', 'Look for the smallest number divisible by 2, 5 and 10.'),
-            explain: q('Với mẫu chung 10 được 5(x + 1) − 2(2x − 3) = 3x − 1, không còn phân số nào.', 'With denominator 10 the line becomes 5(x + 1) − 2(2x − 3) = 3x − 1, no fractions left.') }
+            explain: q('Với mẫu chung 10 được 5(x + 1) − 2(2x − 3) = 3x − 1, không còn phân số nào.', 'With denominator 10 the line becomes 5(x + 1) − 2(2x − 3) = 3x − 1, no fractions left.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 4 "Linear Equations and Linear Systems", CC BY 4.0; words and pictures our own) */
+          { id: 'm8-le-whatif-change-term', type: 'mcq', kind: 'what-if', skills: ['reason'],
+            prompt: q('Phương trình 5x − 3 = 12 có nghiệm x = 3. Nếu đổi số hạng −3 thành +7 để thành 5x + 7 = 12, nghiệm x mới là bao nhiêu?', 'The equation 5x − 3 = 12 has solution x = 3. If −3 changes to +7 to make 5x + 7 = 12, what is the new value of x?'),
+            figure: { svg: picChangeTerm, alt: q('Hàng trên ghi 5x − 3 = 12 cho nghiệm x = 3, mũi tên đổi −3 thành +7 xuống hàng dưới ghi 5x + 7 = 12 với x = ?.', 'Top shows 5x − 3 = 12 giving x = 3; arrow changes −3 to +7 for 5x + 7 = 12 with x = ?.') },
+            options: [
+              { text: q('x = 1', 'x = 1'), correct: true, feedback: q('Đúng! Chuyển +7 sang vế phải thành −7 ta có 5x = 12 − 7 = 5, suy ra x = 1.', 'Right! Moving +7 to the right as −7 gives 5x = 12 − 7 = 5, so x = 1.') },
+              { text: q('x = 3,8', 'x = 3.8'), feedback: q('Con lấy 12 + 7 = 19 rồi chia 5, tức là quên đổi dấu +7 thành −7 khi chuyển vế.', 'You computed (12 + 7)/5 = 3.8, forgetting to flip +7 to −7 when moving it across.') },
+              { text: q('x = −1', 'x = −1'), feedback: q('Ta có 12 − 7 = 5 dương, không phải −5, nên x = 5 : 5 = 1.', 'Notice 12 − 7 = +5, not −5, so x = 5 / 5 = 1.') }
+            ],
+            explain: q('Từ 5x + 7 = 12, chuyển +7 sang vế phải đổi thành −7: 5x = 5 ⇒ x = 1.', 'From 5x + 7 = 12, subtract 7 from both sides: 5x = 5, so x = 1.') }
         ]
       },
 

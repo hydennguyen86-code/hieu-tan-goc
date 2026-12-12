@@ -563,3 +563,47 @@ test('summary.links point at m8-polynomials and a connect question exists', () =
   const node = KL.nodes && KL.nodes['m8-identities'];
   if (node) assert.ok((node.prerequisites || []).includes('m8-polynomials'), 'prerequisite in the manifest');
 });
+
+/* ================= nguồn mở đợt 3 (nhóm N) ================= */
+const bigFonts = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: m8-id-whatif-plot-2m — the 20 m plot grows 2 m a side: 22² − 20² = 84; drawn to scale, no 84 shown', () => {
+  assert.ok(lesson.version >= 5);
+  const q = practiceOf('m8-id-whatif-plot-2m');
+  assert.ok(q && q.kind === 'what-if');
+  const pq = steps.practice.questions;
+  assert.equal(pq.indexOf(q), pq.findIndex((x) => x.id === 'p-order') + 1);
+  assert.ok(pq.length <= 8);
+  assert.equal(22 * 22 - 20 * 20, 84); assert.equal(2 * 20 * 2 + 2 * 2, 84);
+  assert.equal(correctOption(q).text.en, '84 m²');
+  same(q.options.filter((o) => !o.correct).map((o) => o.text.en), ['80 m²', '44 m²']);
+  assert.equal(2 * 20 * 2, 80, 'forgot the corner'); assert.equal(20 * 2 + 2 * 2, 44, 'only one strip');
+  const p = pcs(q.figure.svg);
+  same(p.map((x) => [x.w, x.h]), [[20, 20], [2, 20], [20, 2], [2, 2]]);
+  const u = p[0].W / 20;
+  p.forEach((x) => assert.ok(Math.abs(x.W - x.w * u) < 0.15 && Math.abs(x.H - x.h * u) < 0.15, 'piece ' + x.w + ' x ' + x.h + ' to scale'));
+  assert.equal(p.reduce((t, x) => t + x.w * x.h, 0) - 400, 84);
+  assert.doesNotMatch(q.figure.svg, />[^<]*84[^<]*</, 'the answer is not written');
+  assert.match(q.figure.svg, />Tăng thêm: \? m²</);
+  bigFonts(q.figure.svg);
+});
+
+test('nguồn mở đợt 3: m8-id-apply-tarp-area — 10 m square becomes 12 m by 8 m: 96 = 100 − 4; drawn to scale, area left as "?"', () => {
+  const q = applyOf('m8-id-apply-tarp-area');
+  assert.ok(q && q.kind === 'real-world');
+  const aq = steps.apply.questions;
+  assert.equal(aq.indexOf(q), aq.findIndex((x) => x.id === 'a-books') + 1);
+  assert.ok(aq.filter((x) => x.type !== 'open').length <= 5);
+  assert.equal((10 + 2) * (10 - 2), 10 * 10 - 2 * 2); assert.equal(100 - 12 * 8, 4);
+  assert.equal(correctOption(q).text.en, 'Decreases by 4 m²');
+  assert.equal(2 * (12 + 8), 2 * (10 + 10), 'the perimeter really stays 40 m (the tempting wrong idea)');
+  const p = pcs(q.figure.svg);
+  same(p.map((x) => [x.w, x.h]), [[10, 10], [12, 8]]);
+  const u = p[0].W / 10;
+  assert.ok(Math.abs(p[1].W - 12 * u) < 0.15 && Math.abs(p[1].H - 8 * u) < 0.15, 'same scale for both');
+  ['10 m', '12 m', '8 m', '? m²'].forEach((l) => assert.ok(q.figure.svg.includes('>' + l + '<'), l));
+  assert.doesNotMatch(q.figure.svg, />[^<]*(96|100)[^<]*</, 'no area written');
+  bigFonts(q.figure.svg);
+});

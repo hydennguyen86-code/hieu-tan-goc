@@ -437,7 +437,7 @@ const checks = () => steps.why.blocks.filter((b) => b.type === 'check').map((b) 
 test('questions: ids unique; single-choice has exactly one correct option, no distractor repeats the correct answer', () => {
   const ids = allQs().map((q) => q.id).concat(checks().map((q) => q.id));
   assert.equal(new Set(ids).size, ids.length);
-  deq(plain(allQs().map((q) => q.id)), ['p-sort', 'p-rect', 'p-rhombus', 'p-hex', 'p-turn-n', 'p-tri', 'p-multi', 'a-cut', 'a-snow', 'a-mirror', 'a-rug']);
+  deq(plain(allQs().map((q) => q.id)), ['p-sort', 'p-rect', 'p-rhombus', 'p-hex', 'm6-sy-whatif-hex', 'p-turn-n', 'p-tri', 'p-multi', 'a-cut', 'a-snow', 'a-mirror', 'a-rug', 'm6-sy-apply-sign']);
   allQs().concat(checks()).filter((q) => q.type === 'mcq').forEach((q) => {
     assert.equal(q.options.filter((o) => o.correct === true).length, 1, q.id + ' exactly one correct');
     assert.ok(q.options.length >= 3, q.id);
@@ -984,4 +984,65 @@ test('widget: destroying it does not throw, and the live widget exposes the same
   const env = load({ lessons: [ID] });
   assert.equal(typeof env.KL.widgets[WIDGET], 'function');
   assert.equal(typeof env.KL.widgets[WIDGET].model.isAxis, 'function');
+});
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics 6–8, v3, Grade 8 Unit 1 "Rigid Transformations and Congruence", CC BY 4.0, chỉ lấy ý):
+ * hình lưới m6-sy-chain-grid (bước 3), câu m6-sy-whatif-hex (bước 5) và m6-sy-apply-sign (bước 6). */
+test('nguồn mở đợt 3: grid half built by counting squares; a hexagon with one red vertex keeps 1 axis; the No entry sign has 2', () => {
+  assert.equal(lesson.version, 4);
+  const blocks = steps.why.blocks;
+  assert.ok(blocks.length <= 14);
+  const gi = blocks.findIndex((b) => b.id === 'm6-sy-chain-grid');
+  assert.equal(gi, blocks.length - 1); assert.equal(blocks[gi - 1].kind, 'real');
+  const g = blocks[gi].svg;
+  const poly = (cls) => g.match(new RegExp('class="' + cls + '" points="([^"]*)"'))[1].split(' ').map((p) => p.split(',').map(Number));
+  const left = poly('half-given'), right = poly('half-built');
+  assert.equal(left.length, right.length);
+  left.forEach((p, k) => {
+    assert.equal(right[k][0] - 200, 200 - p[0], 'mirror across d (x = 200)');
+    assert.equal(right[k][1], p[1]);
+    assert.equal((p[0] - 80) % 30, 0, 'vertex on a grid line'); assert.equal((p[1] - 34) % 30, 0);
+  });
+  assert.equal((200 - 110) / 30, 3, 'the far vertex is 3 squares from d');
+  assert.equal(count(g, /class="grid"/g), 9 + 6, '8 × 5 squares need 9 + 6 lines');
+  assert.match(g, />3 ô</);
+
+  const ax = (o, deg) => ({ a: { x: 0, y: 0 }, b: { x: Math.cos(deg * Math.PI / 180), y: Math.sin(deg * Math.PI / 180) } });
+  const reflectPt = (p, l) => { const d = l.b, t = p.x * d.x + p.y * d.y; return { x: 2 * t * d.x - p.x, y: 2 * t * d.y - p.y }; };
+  const w = steps.practice.questions.find((q) => q.id === 'm6-sy-whatif-hex');
+  assert.equal(w.kind, 'what-if');
+  const pr = steps.practice.questions;
+  assert.equal(pr.indexOf(w), pr.findIndex((q) => q.id === 'p-hex') + 1); assert.ok(pr.length <= 8);
+  const dots = [...w.figure.svg.matchAll(/<circle class="v-(red|blue)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((d) => ({ red: d[1] === 'red', x: +d[2] - 165, y: 112 - +d[3] }));
+  assert.equal(dots.length, 6); assert.equal(dots.filter((d) => d.red).length, 1);
+  dots.forEach((d) => assert.ok(Math.abs(Math.hypot(d.x, d.y) - 68) < 0.1, 'every vertex on the circle r = 68'));
+  /* the 6 axes of the regular hexagon: every 30°; an axis survives if every dot lands on a dot of the same colour */
+  let kept = 0;
+  for (let deg = 0; deg < 180; deg += 30) {
+    const l = ax(null, deg);
+    const ok = dots.every((d) => { const r = reflectPt(d, l); return dots.some((e) => e.red === d.red && Math.hypot(e.x - r.x, e.y - r.y) < 0.2); });
+    const shapeOk = dots.every((d) => { const r = reflectPt(d, l); return dots.some((e) => Math.hypot(e.x - r.x, e.y - r.y) < 0.2); });
+    assert.ok(shapeOk, 'the hexagon itself has an axis at ' + deg + '°');
+    if (ok) kept++;
+  }
+  assert.equal(kept, 1);
+  assert.equal(parseInt(w.options.find((o) => o.correct).text.vi, 10), kept);
+  assert.equal(m.axisCount('hex'), 6);
+  assert.equal(dashedLines(w.figure.svg, GREEN), 0, 'no axis drawn');
+
+  const a = steps.apply.questions.find((q) => q.id === 'm6-sy-apply-sign');
+  assert.equal(a.kind, 'real-world');
+  const ap = steps.apply.questions;
+  assert.equal(ap.indexOf(a), ap.findIndex((q) => q.id === 'a-rug') + 1); assert.ok(ap.filter((q) => q.type !== 'open').length <= 5);
+  assert.equal(a.options.length, 3);
+  const bar = a.figure.svg.match(/class="bar" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number);
+  assert.equal(bar[0] + bar[2] / 2, 165); assert.equal(bar[1] + bar[3] / 2, 110, 'the bar is centred on the disc');
+  assert.ok(bar[2] !== bar[3], 'a rectangle, not a square: 2 axes, not 4');
+  assert.equal(m.axisCount('rect'), 2);
+  assert.equal(parseInt(a.options.find((o) => o.correct).text.vi, 10), m.axisCount('rect'));
+  assert.equal(dashedLines(a.figure.svg, GREEN), 0, 'no axis drawn');
+  [g, w.figure.svg, a.figure.svg].forEach((s) => [...s.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  }));
 });

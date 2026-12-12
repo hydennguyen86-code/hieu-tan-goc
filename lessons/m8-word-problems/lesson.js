@@ -50,9 +50,30 @@
     ]);
   }
 
+  /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 4 "Linear Equations and Linear Systems", CC BY 4.0; words and pictures our own) */
+  /* practice what-if: the car now drives 120 km/h. NOT to scale on purpose: start x = 44, bike x = 154, meeting point x = 330,
+   * so the gaps (110 px, 176 px; ratio 1.6) match none of the options (0.5 h, 2 h, 1/3 h). */
+  var picCar120 = (function () {
+    var s = '<line x1="24" y1="132" x2="376" y2="132" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>';
+    /* the car at x = 44 */
+    s += '<g class="car" data-x="44"><rect x="26" y="110" width="36" height="16" rx="4" fill="#1d4ed8"/><rect x="34" y="100" width="20" height="12" rx="3" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>' +
+      '<circle cx="34" cy="128" r="4.5" fill="#1e293b"/><circle cx="54" cy="128" r="4.5" fill="#1e293b"/></g>';
+    /* the bike at x = 154 */
+    s += '<g class="bike" data-x="154"><circle cx="142" cy="122" r="8" fill="none" stroke="#dc2626" stroke-width="3"/><circle cx="166" cy="122" r="8" fill="none" stroke="#dc2626" stroke-width="3"/>' +
+      '<path d="M142,122 L152,108 L166,122 M152,108 L160,106" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    /* dashed paths to the meeting point at x = 330 */
+    s += '<path d="M70,150 L292,150" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 6"/><path d="M282,144 L292,150 L282,156" fill="none" stroke="#1d4ed8" stroke-width="3"/>' +
+      '<path d="M176,112 L292,112" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/><path d="M282,106 L292,112 L282,118" fill="none" stroke="#dc2626" stroke-width="3"/>';
+    s += '<circle class="meet" data-x="330" cx="330" cy="132" r="36" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>' + F(330, 139, 'x = ?', 20, '#c2410c');
+    s += T(24, 180, 'Ô tô: 120 km/h', 'Car: 120 km/h', { size: 18, weight: 800, fill: '#1d4ed8', anchor: 'start' }) +
+      T(154, 62, 'Xe máy: 40 km/h', 'Bike: 40 km/h', { size: 18, weight: 800, fill: '#dc2626' }) +
+      T(380, 30, 'hình không theo tỉ lệ', 'not to scale', { size: 18, weight: 700, fill: '#64748b', anchor: 'end' });
+    return card(s, 220);
+  })();
+
   root.KL.registerLesson({
     id: 'm8-word-problems',
-    version: 4,
+    version: 5,
     minutes: 25,
     summary: {
       vi: 'Ba bước: chọn ẩn và đặt điều kiện, điền bảng để viết phương trình, giải rồi kiểm tra nghiệm. Con làm bài hai xe và bài tiền lãi.',
@@ -671,6 +692,24 @@
                 text: { vi: 'Quên kiểm tra điều kiện x > 0 trước khi kết luận', en: 'The condition x > 0 was not checked before concluding' },
                 feedback: { vi: 'x = 2 rõ ràng thoả x > 0. Việc còn thiếu là đổi sang giờ trong ngày.', en: 'x = 2 plainly fits x > 0. What is missing is the conversion to a clock time.' }
               }
+            ]
+          },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 4 "Linear Equations and Linear Systems", CC BY 4.0; words and pictures our own) */
+          {
+            id: 'm8-wp-whatif-car-120',
+            type: 'mcq',
+            kind: 'what-if',
+            skills: ['reason', 'apply'],
+            prompt: { vi: 'Xe máy chạy 40 km/h đi trước 1 giờ. Nếu ô tô chạy 120 km/h (thay vì 60 km/h, cùng tuyến), sau bao lâu ô tô đuổi kịp xe máy?', en: 'A motorbike at 40 km/h leaves 1 hour earlier. If the car drives at 120 km/h instead of 60 km/h on the same route, how long until it catches up?' },
+            figure: {
+              svg: picCar120,
+              alt: { vi: 'Sơ đồ tuyến đường (hình không theo tỉ lệ) có ô tô 120 km/h đuổi theo xe máy 40 km/h đi trước 1 giờ, điểm gặp nhau có dấu hỏi thời gian đuổi kịp.', en: 'Route diagram (not to scale) with a 120 km/h car chasing a 40 km/h motorbike that left 1 hour earlier, with a question mark at the meeting point.' }
+            },
+            explain: { vi: 'Khi ô tô đi được x giờ thì xe máy đi (x + 1) giờ. Giải 40(x + 1) = 120x được x = 0,5 giờ = 30 phút.', en: 'When the car drives x hours, the motorbike drives x + 1 hours. Solving 40(x + 1) = 120x gives x = 0.5 h = 30 min.' },
+            options: [
+              { text: { vi: '30 phút', en: '30 minutes' }, feedback: { vi: 'Đúng! Giải phương trình 40(x + 1) = 120x được 80x = 40, suy ra x = 0,5 giờ, tức 30 phút.', en: 'Right! Solving 40(x + 1) = 120x gives 80x = 40, so x = 0.5 hours, or 30 minutes.' }, correct: true },
+              { text: { vi: '2 giờ', en: '2 hours' }, feedback: { vi: '2 giờ là thời gian khi ô tô chạy 60 km/h. Chạy 120 km/h thì hiệu vận tốc tăng lên 80 km/h nên đuổi kịp nhanh hơn nhiều.', en: '2 hours is for 60 km/h. At 120 km/h, the speed gap jumps to 80 km/h, so it catches up much faster.' } },
+              { text: { vi: '20 phút', en: '20 minutes' }, feedback: { vi: '20 phút ứng với 40 : 120 = 1/3 giờ, tức là quên trừ vận tốc 40 km/h của xe máy đang chạy phía trước.', en: '20 minutes comes from 40 / 120 = 1/3 hour, forgetting that the motorbike keeps moving ahead at 40 km/h.' } }
             ]
           }
         ]

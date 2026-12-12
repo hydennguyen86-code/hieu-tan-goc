@@ -300,9 +300,26 @@
       '</svg>';
   })();
 
+  /* Added 12/12/2026 (idea only from PhET Interactive Simulations "Bending Light", University of Colorado Boulder, CC BY-NC 4.0, https://phet.colorado.edu: changing the angle of incidence; words and pictures our own) */
+  /* What-if on c-glass: the old pair (i = 30°, r = 19.5°) drawn faint; the new incident ray at 60° drawn bold; its refracted ray is NOT drawn ("r = ?"). */
+  var picAngle60Q = (function () {
+    var I = { x: 200, y: 110 };
+    var oldA = M.rayPoint(I.x, I.y, 92, 30, 'up', 'left'), oldB = M.rayPoint(I.x, I.y, 100, M.refract(30, 1, NG), 'down', 'right');
+    var newA = M.rayPoint(I.x, I.y, 160, 60, 'up', 'left');
+    return pic(medium(14, 386, I.y, 214, 'glass') + normalLine(I.x, 18, 210) +
+      ln(oldA, I, '#94a3b8', 3, rayData('incident', 30, 1, NG) + ' stroke-dasharray="8 6"') +
+      ln(I, oldB, '#94a3b8', 3, rayData('refracted', M.refract(30, 1, NG), 1, NG) + ' stroke-dasharray="8 6"') +
+      rl(newA, I, RED, 4.5, ' class="ray-new" data-deg="60"') +
+      dot(I, INK, 5) +
+      T(162, 24, '30°', '30°', lb('#64748b', 18)) + T(92, 96, 'i = 60°', 'i = 60°', lb(RED, 19)) +
+      T(330, 44, 'Không khí', 'Air', lb(INK, 18)) +
+      T(110, 186, 'Thuỷ tinh, n = 1,5', 'Glass, n = 1.5', lb(GLASS_EDGE, 18)) +
+      T(300, 170, 'r = ?', 'r = ?', lb(ORANGE, 20)), 220);
+  })();
+
   KL.registerLesson({
     id: 'p9-refraction',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Đồng xu khuất sau thành bát bỗng hiện ra khi rót nước vào. Ánh sáng đã đi đường nào?', 'A coin hidden by the side of a bowl comes into view when water is poured in. Which way did the light go?'),
 
@@ -563,7 +580,21 @@
               { text: q('Không gãy nữa, vẫn đi tiếp với r = 32°', 'No bending this time, still at r = 32°'),
                 feedback: q('Tia vẫn đi xiên qua mặt phân cách nên vẫn bị khúc xạ. Chỉ khi i = 0° thì tia mới không gãy.', 'The ray still crosses the boundary at a slant, so it still refracts. Only at i = 0° is there no bending.') }
             ],
-            explain: q('Khi đổi chiều, ánh sáng đi đúng đường cũ, nên từ nước ra không khí thì r > i.', 'Reversed, light retraces its path: from water into air, r > i.') }
+            explain: q('Khi đổi chiều, ánh sáng đi đúng đường cũ, nên từ nước ra không khí thì r > i.', 'Reversed, light retraces its path: from water into air, r > i.') },
+
+          { id: 'p9-ref-whatif-change-angle', type: 'mcq', kind: 'what-if',
+            prompt: q('Chiếu tia sáng từ không khí vào thuỷ tinh (n = 1,5) với góc tới 30° thì góc khúc xạ khoảng 19,5°. Nếu tăng góc tới lên 60°, góc khúc xạ mới thế nào?',
+              'Shining light from air into glass (n = 1.5) at 30° gives a 19.5° refracted angle. If you raise the angle of incidence to 60°, what happens to r?'),
+            figure: { svg: picAngle60Q, alt: q('Tia sáng chiếu từ không khí vào thuỷ tinh n = 1,5 với góc tới tăng từ 30° lên 60°, kèm dấu hỏi cho góc khúc xạ mới.', 'Light ray entering glass (n = 1.5) from air with incidence angle raised from 30° to 60°, with a question mark for the new refracted angle.') },
+            options: [
+              { text: q('Tăng lên khoảng 35°, nhưng vẫn nhỏ hơn 60°', 'Increases to about 35°, still smaller than 60°'), correct: true,
+                feedback: q('Đúng! Theo định luật khúc xạ, sin r = sin 60° / 1,5 ≈ 0,577 nên r ≈ 35,3° (lớn hơn 19,5° nhưng vẫn nhỏ hơn i = 60°).', 'Right! By Snell\'s law, sin r = sin 60° / 1.5 ≈ 0.577, so r ≈ 35.3° (larger than 19.5° but still less than 60°).') },
+              { text: q('Giữ nguyên 19,5° vì chiết suất thuỷ tinh không đổi', 'Stays 19.5° because glass keeps the same index'),
+                feedback: q('Tỉ số sin i / sin r không đổi bằng 1,5, nên khi góc tới i tăng thì góc khúc xạ r cũng phải tăng theo.', 'The ratio sin i / sin r stays 1.5, so when angle i increases, refracted angle r must also increase.') },
+              { text: q('Tăng gấp đôi lên đúng 39° vì góc tới tăng gấp đôi', 'Exactly doubles to 39° because i doubled'),
+                feedback: q('Định luật khúc xạ tỉ lệ theo sin i và sin r chứ không tỉ lệ thẳng theo số đo góc, nên r ≈ 35,3° chứ không phải 39°.', 'Refraction relates sin i and sin r, not the raw angles directly, so r ≈ 35.3° rather than 39°.') }
+            ],
+            explain: q('Vì sin i / sin r = 1,5 nên khi i = 60° ta có sin r = sin 60° / 1,5 ≈ 0,577 ⇒ r ≈ 35,3°.', 'Since sin i / sin r = 1.5, at i = 60° we get sin r = sin 60° / 1.5 ≈ 0.577, giving r ≈ 35.3°.') }
         ]
       },
 

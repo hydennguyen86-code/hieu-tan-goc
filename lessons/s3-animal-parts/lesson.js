@@ -173,9 +173,27 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 12/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), chủ đề Thực vật và động vật; CẦN KIỂM SGK: số bài; words and picture our own) ---------- */
+  /* practice, after p-connect: a duck on a pond; what is under the water is drawn faint, with a "?" (no webbed feet shown) */
+  var figDuckSwim = pic(
+    '<path d="M0,128 H400 V204 Q400,220 384,220 H16 Q0,220 0,204 Z" fill="#bae6fd"/>' +
+    '<g class="duck"><path class="duck-body" d="M150,118 Q140,92 166,96 L236,96 Q262,98 262,120 Q258,140 210,142 L170,142 Q148,138 150,118 Z" fill="#ffffff" stroke="#64748b" stroke-width="3"/>' +
+      '<path d="M150,112 L130,100 L148,124 Z" fill="#ffffff" stroke="#64748b" stroke-width="3"/>' +
+      '<path d="M178,108 Q200,98 222,110" fill="none" stroke="#94a3b8" stroke-width="3"/>' +
+      '<path d="M238,100 Q240,80 248,72" fill="none" stroke="#64748b" stroke-width="16" stroke-linecap="round"/>' +
+      '<path d="M238,100 Q240,80 248,72" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>' +
+      '<circle class="duck-head" cx="254" cy="64" r="17" fill="#ffffff" stroke="#64748b" stroke-width="3"/>' +
+      '<path d="M268,60 L292,64 L268,72 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/>' +
+      '<circle cx="258" cy="60" r="3" fill="' + INK + '"/></g>' +
+    '<rect class="under-water" x="0" y="128" width="400" height="20" fill="#bae6fd" fill-opacity="0.55"/>' +
+    '<path d="M0,128 q25,-6 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0" fill="none" stroke="#0284c7" stroke-width="3"/>' +
+    '<g class="feet-blur" opacity="0.28"><ellipse cx="186" cy="164" rx="12" ry="18" fill="#f97316"/><ellipse cx="222" cy="168" rx="12" ry="18" fill="#f97316"/></g>' +
+    '<circle cx="280" cy="176" r="20" fill="#ea580c"/>' + T(280, 185, '?', '?', lbl('#ffffff', 26)) +
+    T(110, 40, 'Vịt bơi trên ao', 'Duck on pond', lbl(BLUE)));
+
   KL.registerLesson({
     id: 's3-animal-parts',
-    version: 5,
+    version: 6,
     minutes: 22,
     summary: q('Rắn không có lông, không có chân. Vậy mình rắn có gì che phủ? Con vật đi lại bằng gì?', 'A snake has no fur and no legs. So what covers its body? How do animals get around?'),
 
@@ -420,7 +438,18 @@
               { text: q('Để hút nước bằng chân như rễ', 'To take in water through legs, like roots'), feedback: q('Chân không hút nước như rễ cây. Con vật uống nước bằng miệng.', 'Legs do not take in water like roots. Animals drink with their mouths.') },
               { text: q('Để tìm thức ăn, tránh nguy', 'To find food and avoid danger'), correct: true, feedback: q('Đúng. Con vật không tự làm thức ăn, nên phải đi tìm. Đi lại còn giúp con vật chạy trốn.', 'Yes. Animals cannot make their own food, so they go and find it. Moving also lets them escape danger.') }
             ],
-            explain: q('Cây tự làm thức ăn nhờ lá. Con vật phải đi tìm thức ăn.', 'Plants make food in their leaves. Animals have to go and find food.') }
+            explain: q('Cây tự làm thức ăn nhờ lá. Con vật phải đi tìm thức ăn.', 'Plants make food in their leaves. Animals have to go and find food.') },
+
+          /* Added 12/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), chủ đề Thực vật và động vật; CẦN KIỂM SGK: số bài; words and picture our own). Đổi dữ kiện so với c-fish-move: con cá thành con vịt. */
+          { id: 's3-ap-whatif-duck-swim', type: 'mcq', kind: 'what-if',
+            figure: { svg: figDuckSwim, alt: q('Con vịt đang bơi trên mặt ao xanh, phần chân dưới mặt nước được làm mờ kèm dấu hỏi.', 'A duck swimming on a pond with its underwater feet blurred and marked with a question mark.') },
+            prompt: q('Vịt bơi được trên ao nhờ bộ phận nào?', 'Which body part helps a duck swim on a pond?'),
+            options: [
+              { text: q('Hai chân có màng', 'Two webbed feet'), correct: true, feedback: q('Đúng! Màng nối giữa các ngón chân giúp vịt quạt nước, đẩy thân tiến lên trên mặt ao.', 'Right! Webbing between the toes helps the duck push water and move across the pond.') },
+              { text: q('Vây và đuôi', 'Fins and a tail'), feedback: q('Vịt không có vây. Vây và đuôi là bộ phận giúp cá bơi dưới nước.', 'Ducks do not have fins. Fins and a tail help fish swim underwater.') },
+              { text: q('Lớp lông vũ', 'A layer of feathers'), feedback: q('Lông vũ giúp vịt giữ ấm và không thấm nước, nhưng không đẩy vịt bơi đi được.', 'Feathers keep the duck warm and dry, but they do not push the duck forward.') }
+            ],
+            explain: q('Khác với cá bơi bằng vây và đuôi, vịt bơi trên mặt ao nhờ hai chân có màng quạt nước như mái chèo.', 'Unlike fish that swim with fins and a tail, ducks swim on a pond using two webbed feet like paddles.') }
         ]
       },
 

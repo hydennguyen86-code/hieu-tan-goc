@@ -153,12 +153,34 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4, CC BY 4.0; words and pictures our own) ---------- */
+  /* practice, after p-matches: n = 5 gives 1 + 5 × 3 = 16 (grey, known); an orange arrow turns the 5 into 6; the new line ends in "?". */
+  var picMatchN6 = card(num(64, 66, 'n = 5', 24, MUTED) + num(112, 66, '→  1 + 5 × 3 = 16', 24, MUTED, 'start') +
+    arrow(64, 84, 64, 128, DORANGE) +
+    num(64, 160, 'n = 6', 24, '#1d4ed8') + num(112, 160, '→  1 + 6 × 3 = ?', 24, '#1d4ed8', 'start'));
+  /* apply, after a-ticket: 3 notebooks marked a (price a thousand each), + one pen with a 12 thousand tag; "a = 8 → Total = ?".
+   * The total (36) is not written. "Minh hoạ" marks the prices as made up. */
+  var picShop = card((function () {
+    var s = '';
+    [28, 86, 144].forEach(function (x) {
+      s += '<rect class="book" x="' + x + '" y="44" width="48" height="72" rx="5" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>' +
+        '<line x1="' + (x + 8) + '" y1="44" x2="' + (x + 8) + '" y2="116" stroke="#1d4ed8" stroke-width="2"/>' + num(x + 28, 89, 'a', 26, A);
+    });
+    s += num(222, 92, '+', 32, INK);
+    s += '<g class="pen"><rect x="252" y="72" width="92" height="16" rx="4" fill="#fdba74" stroke="' + DORANGE + '" stroke-width="2.5"/>' +
+      '<path d="M344,72 L366,80 L344,88 Z" fill="#fde68a" stroke="' + DORANGE + '" stroke-width="2.5" stroke-linejoin="round"/></g>';
+    s += T(306, 126, '12 nghìn', '12 thousand', { size: 22, weight: 800, fill: DORANGE });
+    s += T(340, 28, 'Minh hoạ', 'Illustration', { size: 22, weight: 700, fill: MUTED });
+    s += T(200, 196, 'a = 8 → Tổng = ?', 'a = 8 → Total = ?', { size: 24, weight: 800, fill: INK });
+    return s;
+  })(), 234);
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm4-expressions',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q('Một bạn tính 5 + a ra 8, bạn kia ra 12. Ai đúng? Con sẽ hiểu chữ trong biểu thức và cách tính chu vi bằng công thức.', 'One friend gets 8 for 5 + a, another gets 12. Who is right? Learn what a letter means and use perimeter formulas.'),
 
@@ -367,7 +389,18 @@
               { value: 20, feedback: q('20 là 5 × 4, đó là khi mỗi hình vuông đứng riêng. Các hình nối nhau thì dùng chung một que.', '20 is 5 × 4, as if each square stood alone. Joined squares share a stick.') }
             ],
             wrongFeedback: q('Thay n = 5 rồi nhân trước: 5 × 3 = 15, sau đó cộng 1.', 'Put in n = 5 and multiply first: 5 × 3 = 15, then add 1.'),
-            explain: q('1 + 5 × 3 = 1 + 15 = 16 que.', '1 + 5 × 3 = 1 + 15 = 16 sticks.') }
+            explain: q('1 + 5 × 3 = 1 + 15 = 16 que.', '1 + 5 × 3 = 1 + 15 = 16 sticks.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4, CC BY 4.0; words and pictures our own) */
+          { id: 'm4-ex-whatif-matches', type: 'mcq', kind: 'what-if',
+            prompt: q('Với n = 5, 1 + n × 3 = 16. Đổi n = 6 thì giá trị mới bằng mấy?', 'For n = 5, 1 + n × 3 = 16. If n changes to 6, what is the new value?'),
+            figure: { svg: picMatchN6, alt: q('Dòng trên ghi n = 5 cho 1 + 5 × 3 = 16; mũi tên đổi 5 thành 6, dòng dưới ghi 1 + 6 × 3 = ?.', 'Top line shows n = 5 gives 1 + 5 × 3 = 16; arrow changes 5 to 6, bottom line shows 1 + 6 × 3 = ?.') },
+            options: [
+              { text: q('19', '19'), correct: true, feedback: q('Đúng! Thay n = 6, nhân trước cộng sau: 1 + 6 × 3 = 1 + 18 = 19.', 'Right! Put n = 6 and multiply first: 1 + 6 × 3 = 1 + 18 = 19.') },
+              { text: q('21', '21'), feedback: q('21 là (1 + 6) × 3, tức con đã cộng trước. Không có ngoặc phải nhân 6 × 3 trước.', '21 is (1 + 6) × 3, adding first. Without brackets, multiply 6 × 3 first.') },
+              { text: q('20', '20'), feedback: q('Con cộng thêm 4 que rồi. Mỗi hình vuông nối thêm chỉ cần thêm 3 que: 16 + 3 = 19.', 'You added 4 sticks. Each extra joined square needs only 3 more sticks: 16 + 3 = 19.') }
+            ],
+            explain: q('Thay n = 6 vào 1 + n × 3: nhân trước được 6 × 3 = 18, rồi cộng 1 được 19.', 'Put n = 6 into 1 + n × 3: multiply first to get 18, then add 1 to get 19.') }
         ]
       },
 
@@ -402,7 +435,18 @@
               { text: q('a + 4 (nghìn đồng)', 'a + 4 (thousand dong)'), feedback: q('a + 4 là giá một vé cộng thêm 4 nghìn. Mua 4 vé thì con phải lấy giá một vé nhân 4.', 'a + 4 is one ticket plus 4 thousand. For 4 tickets, one ticket’s price is taken 4 times.') },
               { text: q('4 × 4 (nghìn đồng)', '4 × 4 (thousand dong)'), feedback: q('4 × 4 là coi mỗi vé giá 4 nghìn. Giá một vé là a nghìn đồng, chưa chắc đã là 4.', '4 × 4 treats each ticket as 4 thousand. One ticket costs a thousand dong, and a is not 4.') }
             ],
-            explain: q('Giá một vé là a, mua 4 vé thì số tiền phải trả là a × 4.', 'One ticket costs a, so 4 tickets cost a × 4.') }
+            explain: q('Giá một vé là a, mua 4 vé thì số tiền phải trả là a × 4.', 'One ticket costs a, so 4 tickets cost a × 4.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4, CC BY 4.0; words and pictures our own) */
+          { id: 'm4-ex-apply-shop', type: 'mcq', kind: 'real-world',
+            prompt: q('Mỗi quyển vở giá a nghìn. Minh mua 3 quyển và bút 12 nghìn. Với a = 8, Minh trả mấy nghìn?', 'Each notebook costs "a" thousand dong. Minh buys 3 notebooks and a 12-thousand pen. For a = 8, how much does Minh pay?'),
+            figure: { svg: picShop, alt: q('Hình minh hoạ ba quyển vở mỗi quyển ghi giá a cộng với một cây bút giá 12 nghìn; bên dưới ghi a = 8, Tổng = ?.', 'Illustrative picture of three notebooks each labelled a plus one pen costing 12 thousand; below it says a = 8, Total = ?.') },
+            options: [
+              { text: q('36 nghìn đồng', '36 thousand dong'), correct: true, feedback: q('Đúng! Thay a = 8 rồi nhân trước: 8 × 3 + 12 = 24 + 12 = 36 nghìn đồng.', 'Right! Put a = 8 and multiply first: 8 × 3 + 12 = 24 + 12 = 36 thousand dong.') },
+              { text: q('24 nghìn đồng', '24 thousand dong'), feedback: q('24 nghìn mới là tiền 3 quyển vở (8 × 3). Con nhớ cộng thêm 12 nghìn tiền cây bút nữa.', '24 thousand is only for the 3 notebooks (8 × 3). Remember to add 12 thousand for the pen.') },
+              { text: q('23 nghìn đồng', '23 thousand dong'), feedback: q('23 là 8 + 3 + 12. Mua 3 quyển giá 8 nghìn phải lấy 8 × 3 = 24, rồi mới cộng 12.', '23 is 8 + 3 + 12. Buying 3 notebooks at 8 thousand each means 8 × 3 = 24 first, then add 12.') }
+            ],
+            explain: q('Tổng tiền là a × 3 + 12. Thay a = 8: tính nhân trước được 8 × 3 = 24, cộng 12 bằng 36 nghìn đồng.', 'The total cost is a × 3 + 12. Put a = 8: multiply first to get 24, then add 12 for 36 thousand dong.') }
         ],
         mission: q('Con chọn một đồ vật hình vuông hoặc hình chữ nhật ở nhà như quyển vở hay khăn tay. Con đo các cạnh, dùng công thức tính chu vi, rồi lấy thước dây đo vòng quanh để kiểm tra lại nhé.', 'Pick a square or rectangular thing at home, like a notebook or a handkerchief. Measure its sides, find the perimeter with the formula, then check by measuring round it with a tape.')
       },
