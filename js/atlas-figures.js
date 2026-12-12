@@ -154,6 +154,87 @@
           'In darkness photosynthesis stops. Aerobic respiration continues using glucose and oxygen and releases energy, carbon dioxide and water.');
     });
 
+  // Each model explains both the observation and the mathematical representation.
+  register('s1-sky','m1-numbers-10',B('Con nhìn thấy mấy ngôi sao?','How many stars can you see?'),
+    B('Số sao','Stars'),[1,10,1,5],function(n) {
+      return pair(box(0,0,360,224,'#162956',16)+repeat(n,function(i) {
+        return '<path transform="translate('+(48+66*(i%5))+' '+(54+68*Math.floor(i/5))+')" d="M0 -24L6 -7 24 -7 10 4 15 22 0 11 -15 22 -10 4 -24 -7 -6 -7Z" fill="#ffdd76"/>';
+      })+text(180,196,n,'white'), 'Nhìn trời đêm. Đếm từng sao một. Có '+n+' ngôi sao trong hình.',
+        'Look at the night sky. Count each star once. The picture shows '+n+' stars.');
+    });
+
+  register('s2-habitats','m2-more-less',B('Nhóm nào đông hơn bên bờ ao?','Which group is larger at the pond?'),
+    B('Số cá trong ao','Fish in the pond'),[1,7,1,6],function(n) {
+      var fish=repeat(n,function(i) {
+        return '<g transform="translate('+(32+48*i)+' 155)"><path d="M-7 0L-20 -10V10Z" fill="#de6420"/><ellipse rx="14" ry="9" fill="#ff9638"/>'+dot(7,-2,2,ink)+'</g>';
+      });
+      var birds=repeat(4,function(i) {
+        return '<g transform="translate('+(32+48*i)+' 63)">'+line(-4,3,-4,22,ink,2)+dot(0,0,13,teal)+dot(6,-11,8,teal)+dot(8,-13,2,'white')+'<path d="M13 -13l9 3 -9 3Z" fill="#e28221"/></g>';
+      });
+      var vi=n===4?'Hai nhóm bằng nhau.':n>4?'Cá nhiều hơn chim '+(n-4)+' con.':'Chim nhiều hơn cá '+(4-n)+' con.';
+      var en=n===4?'The groups are equal.':n>4?'There are '+(n-4)+' more fish than birds.':'There are '+(4-n)+' more birds than fish.';
+      return pair(box(0,82,360,28,'#94d590')+box(0,110,360,114,'#b9e6ff')+birds+fish+
+        text(180,207,Math.max(n,4)+' − '+Math.min(n,4)+' = '+Math.abs(n-4)),
+        'Chim đứng trên bờ. Cá sống dưới nước. Ghép từng cặp để so sánh. '+vi,
+        'Birds stand on the bank. Fish live in water. Match one to one. '+en);
+    });
+
+  register('s4-water','m4-fractions',B('Nước đá tan được mấy phần?','What fraction of the ice has melted?'),
+    B('Số viên đã tan hết','Fully melted cubes'),[0,8,1,3],function(n) {
+      return pair(repeat(8,function(i) {
+        var x=58+81*(i%4),y=52+78*Math.floor(i/4);
+        return i<n?'<path transform="translate('+x+' '+y+')" d="M0 -30Q34 9 13 23Q0 32 -13 23Q-34 9 0 -30" fill="#2472c5"/>':
+          box(x-26,y-26,52,52,'#a9def6',9)+line(x-16,y-7,x-7,y-16,'white',4);
+      })+text(180,202,n+'/8',blue),
+        'Ban đầu có 8 viên đá cùng khối lượng. '+n+' viên tan hết, các viên khác còn nguyên. Phần khối lượng đã chuyển từ rắn sang lỏng là '+n+'/8. Giọt nước là kí hiệu cho một viên tan hết.',
+        'Start with 8 equal masses of ice. Each drop represents a fully melted cube. The others remain intact. The liquid fraction by mass is '+n+'/8.');
+    });
+
+  register('s5-soil','m5-area-units',B('Vùng đất trồng cây rộng bao nhiêu?','How much land is planted?'),
+    B('Số dải đất đã trồng','Planted strips'),[1,10,1,4],function(n) {
+      return pair(box(96,28,160,160,'#eac7a1')+box(96,28,16*n,160,'#78ca93')+
+        repeat(11,function(i){return line(96+16*i,28,96+16*i,188,'white',1)+line(96,28+16*i,256,28+16*i,'white',1);})+
+        text(176,21,'1 km')+text(51,114,'1 km')+text(176,213,n*10+' ha',teal),
+        'Ô đất vuông cạnh 1 km rộng 100 ha. Mỗi ô nhỏ là 1 ha. Trồng cây phủ đất ở '+n+' dải tạo vùng phủ xanh '+n*10+' ha. Rễ cây giúp giữ đất.',
+        'The square is 1 km on each side, or 100 ha. Each cell is 1 ha. The '+n+' green strips cover '+n*10+' ha. Roots help hold soil in place.');
+    });
+
+  register('b6-cell-division','m6-powers',B('Vì sao số tế bào là một luỹ thừa của 2?','Why is the cell count a power of two?'),
+    B('Số lần phân chia đồng loạt','Rounds of division'),[1,5,1,3],function(n) {
+      var count=Math.pow(2,n);
+      return pair(repeat(count,function(i) {
+        var x=180-20*(Math.min(count,8)-1)+40*(i%8),y=89-20*(Math.ceil(count/8)-1)+40*Math.floor(i/8);
+        return dot(x,y,17,'#87d8bc')+dot(x+2,y-2,6,teal);
+      })+text(180,207,'2'+' ¹²³⁴⁵'[n]+' = '+count),
+        'Bắt đầu từ 1 tế bào. Mỗi lượt, tất cả tế bào đều chia đôi và không có tế bào chết. Sau '+n+' lượt có '+count+' tế bào.',
+        'Start with one cell. All cells split in two at each round and none die. After '+n+' rounds there are '+count+' cells.');
+    });
+
+  register('p8-density','m8-linear-function',B('Tại sao hai khối cùng chất có khối lượng khác nhau?','Why can blocks of the same material have different masses?'),
+    B('Thể tích (cm³)','Volume (cm³)'),[1,5,1,3],function(n) {
+      return pair(repeat(n,function(i){return box(22,149-i*26,70,24,'#79c7ca',3);})+
+        line(155,18,155,174,ink,2)+line(155,174,340,174,ink,2)+
+        line(155,174,315,34,blue,3)+line(155+32*n,174,155+32*n,174-n*28,teal,2)+
+        dot(155+32*n,174-28*n,6,amber)+text(155+32*n,198,n)+text(130,180-n*28,2*n)+
+        text(160,15,'g')+text(324,220,'cm³')+text(55,200,2*n+' g'),
+        'Vật liệu đồng nhất có khối lượng riêng 2 g/cm³. Mỗi khối 1 cm³ nặng 2 g. Khối lượng m = 2V nên đồ thị là đường thẳng đi qua gốc. Với V = '+n+' cm³, m = '+2*n+' g.',
+        'Density is 2 g/cm³. Each 1 cm³ block has mass 2 g. The graph of m = 2V passes through the origin. At '+n+' cm³ the mass is '+2*n+' g.');
+    });
+
+  register('p9-mechanical-energy','m9-square-roots',B('Động năng tăng bốn lần thì tốc độ tăng mấy lần?','What if kinetic energy quadruples?'),
+    B('Tốc độ (m/s)','Speed (m/s)'),[1,5,1,2],function(n) {
+      return pair(dot(42,44,20,blue)+line(68,44,68+n*48,44,teal,5)+
+        '<path transform="translate('+(68+n*48)+' 44)" d="M-6 -10L12 0 -6 10Z" fill="'+teal+'"/>'+
+        repeat(n*n,function(i){return box(31+i%5*25,78+24*Math.floor(i/5),22,21,'#f3aa50',4);})+
+        text(249,110,n*n+' J',amber)+text(249,153,'√'+n*n+' = '+n,blue),
+        'Giữ khối lượng 2 kg. Mỗi ô cam biểu diễn 1 J động năng. Với đơn vị đã chọn, động năng bằng bình phương tốc độ. Tốc độ là căn bậc hai không âm của '+n*n+', tức '+n+' m/s.',
+        'Keep mass at 2 kg. Each orange square represents 1 J. In these units, kinetic energy equals speed squared. Speed is the nonnegative square root of '+n*n+', or '+n+' m/s.');
+    });
+
+  KL.atlasModelPairs = function () {
+    return Array.from(models.keys(),function(k){return k.split('|');});
+  };
+
   KL.atlasFigures = function(paired) {
     var model=models.get(key(paired.a,paired.b));
     if (!model) return null;

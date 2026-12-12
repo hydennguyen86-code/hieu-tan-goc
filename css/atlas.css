@@ -102,3 +102,11 @@
  .model-links .route-arrow { justify-self:center }
  .model-links .route-stop { padding:.6rem }
 }
+.route-paths { margin:1rem 0; padding:1rem; background:#ffffffc9; border-radius:1rem }
+.route-paths summary { cursor:pointer; font-size:1.1rem; font-weight:750; padding:.4rem }
+.route-roots { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)) }
+.route-concepts { scroll-margin-top:7rem }
+.route-missing { display:grid; gap:.2rem; font-size:.88rem; background:#fff; padding:.5rem; border-radius:.6rem }
+.route-missing span { overflow-wrap:anywhere }
+.route-map .btn { white-space:normal; max-width:100%; flex-wrap:wrap }
+.route-chain .chip { max-width:100%; white-space:normal }

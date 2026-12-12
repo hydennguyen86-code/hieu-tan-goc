@@ -20,6 +20,31 @@ const assert = require('node:assert/strict');
         document.querySelector('.route-diagram .atlas-menu button[aria-pressed=true]')?.textContent.includes(hash.split('/')[1]) :
         document.querySelector('.route-diagram')?.dataset.course === KL.courses.ofLesson(hash.split('/')[1]).id,route.hash);
       const result = await page.evaluate(async () => {
+        const paths=document.querySelector('.route-paths');
+        if(paths) {
+          const course=KL.courses.get(document.querySelector('.route-diagram').dataset.course);
+          const ids=KL.courses.lessons(course);
+          const edges=[];
+          const roots=Array.from(paths.querySelectorAll('.route-roots [data-stop]'),a=>a.dataset.stop);
+          for(const chain of paths.querySelectorAll('.route-chain')) {
+            let sources=Array.from(chain.querySelectorAll('.route-sources [data-stop]'),a=>a.dataset.stop);
+            for(const target of chain.querySelectorAll(':scope > [data-stop]')) {
+              for(const source of sources) edges.push(source+'>'+target.dataset.stop);
+              sources=[target.dataset.stop];
+            }
+          }
+          const expected=ids.flatMap(id=>KL.nodes[id].prerequisites.map(before=>before+'>'+id));
+          if(JSON.stringify(edges.sort())!==JSON.stringify(expected.sort())) throw Error('incorrect edges '+course.id);
+          if(roots.join()!==ids.filter(id=>!KL.nodes[id].prerequisites.length).join()) throw Error('incorrect roots '+course.id);
+          if(!document.querySelector('.route-concepts')) throw Error('no examples '+course.id);
+        } else {
+          const grade=Number(location.hash.split('/').pop());
+          const local=Array.from(document.querySelectorAll('.model-card')).some(card=>{
+            const stops=Array.from(card.querySelectorAll('[data-stop]'),a=>KL.nodes[a.dataset.stop]);
+            return stops.length===2 && stops.every(n=>n.grade===grade) && stops[0].subject!==stops[1].subject;
+          });
+          if(!local) throw Error('no local cross-subject model '+grade);
+        }
         const cards = [...document.querySelectorAll('.model-card')];
         for (const card of cards) {
           const slider=card.querySelector('input');
@@ -39,7 +64,7 @@ const assert = require('node:assert/strict');
       total+=result;
       await L.assertNoHScroll(page,route.hash);
     }
-    assert.ok(total>=11);
+    assert.ok(total>=18);
     assert.deepEqual(errors,[]);
     console.log(routes.length,'maps and',total,'interactive models OK');
   } finally {await browser.close();}
