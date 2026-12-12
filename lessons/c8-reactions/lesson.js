@@ -226,9 +226,24 @@
     mol('CO2', 306, 86) + mol('H2O', 262, 154) + mol('H2O', 350, 154) +
     lab(200, 226, 'Khí methane cháy', 'Methane burning', ORANGE, 18), 250);
 
+
+  /* Added 12/12/2026 (idea only from OpenSciEd Middle School Science v2.0, CC BY-NC 4.0; words and pictures our own) */
+  /* What-if after p-bubbles: vinegar + baking soda fizzes (left); the same spoon of baking soda over plain water (right)
+   * is drawn before it is tipped in, with only a "?": no bubbles and no dissolved look, so the answer is not shown. */
+  var picWaterSodaQ = pic(
+    lab(200, 32, 'Đổi giấm → nước', 'Vinegar → water', PURPLE, 18) +
+    glass(96, 60, 170, 92, '#fef9c3') +
+    D.bubbles([[80, 150, 6], [98, 132, 8], [114, 152, 5], [106, 110, 6], [84, 116, 5]], '#a16207') +
+    D.bubbles([[78, 84, 8], [96, 76, 10], [114, 82, 8]], '#a16207') +
+    arrow(168, 115, 232, 115, MUTED, 4) +
+    glass(304, 60, 170, 92, '#e0f2fe') + D.spoon(316, 46, -8) + D.grains([[310, 44, 0], [320, 42, 20], [326, 48, 40], [314, 50, 10]]) +
+    T(304, 142, '?', '?', { size: 30, weight: 800, fill: ORANGE }) +
+    lab(96, 200, 'Giấm + muối nở', 'Vinegar + soda', INK, 18) +
+    lab(304, 200, 'Nước + muối nở: ?', 'Water + soda: ?', ORANGE, 18), 236);
+
   KL.registerLesson({
     id: 'c8-reactions',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: { vi: 'Đường khuấy vào nước thì biến mất, đường đun trên chảo thì hoá nâu. Lần nào đường thật sự biến thành chất khác?', en: 'Sugar stirred into water vanishes; sugar heated in a pan turns brown. Which time does it really become something else?' },
 
@@ -471,7 +486,18 @@
               { text: { vi: 'Không khác nhau, bọt nào cũng chỉ là biến đổi vật lí', en: 'No difference: bubbles are always just a physical change' }, feedback: { vi: 'Bọt trong cốc giấm là khí carbon dioxide mới sinh ra, không phải hơi giấm. Đó là biến đổi hoá học.', en: 'The bubbles in the vinegar are newly made carbon dioxide, not vinegar vapour: a chemical change.' } },
               { text: { vi: 'Giấm sôi ở nhiệt độ thấp nên dễ sủi bọt hơn', en: 'Vinegar boils at a low temperature, so it bubbles more easily' }, feedback: { vi: 'Giấm ở nhiệt độ phòng không sôi. Bọt sinh ra vì giấm phản ứng với muối nở.', en: 'Vinegar at room temperature is not boiling. The bubbles come from vinegar reacting with baking soda.' } }
             ],
-            explain: { vi: 'Cùng một dấu hiệu có thể đến từ biến đổi vật lí hoặc hoá học. Điều quyết định luôn là sau đó có chất mới hay không.', en: 'The same sign can come from a physical or a chemical change. The deciding question is always: is there a new substance?' } }
+            explain: { vi: 'Cùng một dấu hiệu có thể đến từ biến đổi vật lí hoặc hoá học. Điều quyết định luôn là sau đó có chất mới hay không.', en: 'The same sign can come from a physical or a chemical change. The deciding question is always: is there a new substance?' } },
+
+          /* Added 12/12/2026 (idea only from OpenSciEd Middle School Science v2.0, CC BY-NC 4.0; words and pictures our own) */
+          { id: 'c8-rx-whatif-water-soda', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Đổ giấm ăn vào muối nở thì sủi bọt khí mạnh (phản ứng hoá học). Nếu thay giấm ăn bằng nước lọc nguội đổ vào muối nở, hiện tượng nào xảy ra?', en: 'Pouring vinegar onto baking soda fizzes strongly (chemical reaction). If you use cool plain water instead of vinegar, what happens?' },
+            figure: { svg: picWaterSodaQ, alt: { vi: 'Cốc giấm trộn muối nở sủi bọt bên trái, mũi tên đổi sang cốc nước lọc trộn muối nở có dấu hỏi bên phải.', en: 'Left cup shows vinegar and baking soda fizzing; arrow points to a cup of water and baking soda with a question mark.' } },
+            options: [
+              { text: { vi: 'Muối nở tan dần, không sủi khí (biến đổi vật lí)', en: 'Baking soda dissolves gradually without fizzing (physical change)' }, correct: true, feedback: { vi: 'Đúng! Không có giấm (acid) nên không xảy ra phản ứng sinh khí mới; muối nở chỉ tan dần vào nước, là biến đổi vật lí.', en: 'Right! Without vinegar (acid), no new gas forms; baking soda simply dissolves in water, a physical change.' } },
+              { text: { vi: 'Vẫn sủi bọt khí mạnh giống hệt khi đổ giấm', en: 'It fizzes just as strongly as with vinegar' }, feedback: { vi: 'Bọt khí carbon dioxide chỉ sinh ra khi muối nở phản ứng với acid trong giấm, không xảy ra với nước lọc nguội.', en: 'Carbon dioxide bubbles form when baking soda reacts with vinegar\'s acid, not with plain cool water.' } },
+              { text: { vi: 'Muối nở biến mất nên đã thành chất mới', en: 'Baking soda disappears, so it became a new substance' }, feedback: { vi: 'Muối nở chỉ tan, các hạt xen vào giữa nước. Không có khí mới nên không có chất mới.', en: 'Baking soda only dissolves, with its particles mixing into the water. No new gas forms, so there is no new substance.' } }
+            ],
+            explain: { vi: 'Thay giấm bằng nước lọc nguội thì không có phản ứng tạo khí mới; quá trình hoà tan là biến đổi vật lí.', en: 'Replacing vinegar with cool water produces no new gas; dissolving is a physical change.' } }
         ]
       },
 

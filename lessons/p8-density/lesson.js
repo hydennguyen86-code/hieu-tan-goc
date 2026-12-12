@@ -218,9 +218,21 @@
     return s + '</svg>';
   })();
 
+
+  /* Added 12/12/2026 (idea only from PhET "Density" (latest), University of Colorado Boulder, CC BY-NC 4.0; words and pictures our own) */
+  /* What-if after p-calc: the same 2 x 5 x 4 = 40 cm3 block, aluminium (2,7 g/cm3, 108 g) then copper (8,9 g/cm3).
+   * Both blocks are drawn the same size (same V); the copper scale reads "? g", so 356 g is not shown. */
+  var picSwapCopperQ = pic(
+    T(200, 30, 'Cùng 40 cm³', 'Same 40 cm³', { size: 19, weight: 800, fill: INK }) +
+    rect(40, 80, 100, 50, AL, EDGE, 4) + T(90, 111, '40 cm³', '40 cm³', { size: 18, weight: 800, fill: INK }) + scale(90, 130, '108 g', 150) +
+    rect(260, 80, 100, 50, CU, EDGE, 4) + T(310, 111, '40 cm³', '40 cm³', { size: 18, weight: 800, fill: '#fff' }) + scale(310, 130, '? g', 150) +
+    arr(160, 108, 240, 108, MUTED, 4) + T(200, 76, 'đổi chất', 'swap', { size: 18, weight: 800, fill: MUTED }) +
+    T(90, 206, 'nhôm 2,7 g/cm³', 'aluminium 2.7 g/cm³', { size: 18, weight: 800, fill: INK }) +
+    T(310, 206, 'đồng 8,9 g/cm³', 'copper 8.9 g/cm³', { size: 18, weight: 800, fill: CU }), 236);
+
   KL.registerLesson({
     id: 'p8-density',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Cái nồi nhôm nặng hơn cái đinh sắt, sao người ta vẫn nói “sắt nặng hơn nhôm”? Muốn so các chất nặng nhẹ cho công bằng thì làm thế nào?',
       'An aluminium pot is heavier than an iron nail, so why do people say "iron is heavier than aluminium"? How do we compare substances fairly?'),
@@ -471,7 +483,21 @@
               { text: q('Bằng nhau, vì hai khối cùng nặng 1 kg', 'The same, because both have a mass of 1 kg'),
                 feedback: q('Cùng khối lượng chưa chắc cùng thể tích. Muốn biết thể tích, con chia khối lượng cho khối lượng riêng của từng chất.', 'The same mass does not mean the same volume. To find the volume, divide the mass by each substance\'s density.') }
             ],
-            explain: q('Từ D = m/V suy ra V = m/D, nên cùng khối lượng thì chất có D nhỏ sẽ chiếm nhiều chỗ hơn.', 'From D = m/V we get V = m/D: for the same mass, the substance with smaller D takes up more space.') }
+            explain: q('Từ D = m/V suy ra V = m/D, nên cùng khối lượng thì chất có D nhỏ sẽ chiếm nhiều chỗ hơn.', 'From D = m/V we get V = m/D: for the same mass, the substance with smaller D takes up more space.') },
+
+          /* Added 12/12/2026 (idea only from PhET "Density" (latest), University of Colorado Boulder, CC BY-NC 4.0; words and pictures our own) */
+          { id: 'p8-den-whatif-swap-copper', type: 'mcq', kind: 'what-if',
+            prompt: q('Khối hộp 40 cm³ bằng nhôm (D = 2,7 g/cm³) nặng 108 g. Nếu giữ thể tích 40 cm³ nhưng đổi sang đồng (D = 8,9 g/cm³), khối mới nặng bao nhiêu gam?', 'A 40 cm³ aluminium block (D = 2.7 g/cm³) has mass 108 g. If the same 40 cm³ block is made of copper (D = 8.9 g/cm³), what is its new mass in grams?'),
+            figure: { svg: picSwapCopperQ, alt: q('Khối nhôm 40 cm³ nặng 108 g bên trái, mũi tên đổi sang khối đồng cùng thể tích 40 cm³ có dấu hỏi khối lượng bên phải.', 'A 40 cm³ aluminium block of 108 g on the left, arrow to a 40 cm³ copper block with a question mark for mass on the right.') },
+            options: [
+              { text: q('356 g', '356 g'), correct: true,
+                feedback: q('Đúng! Ta áp dụng m = D · V = 8,9 · 40 = 356 g (nặng hơn gấp ba lần khối nhôm cùng thể tích).', 'Right! Using m = D · V = 8.9 × 40 = 356 g (more than three times heavier than the aluminium block).') },
+              { text: q('108 g', '108 g'),
+                feedback: q('Cùng thể tích 40 cm³ nhưng đồng có khối lượng riêng lớn hơn nhôm nhiều nên khối đồng phải nặng hơn 108 g.', 'Same 40 cm³ volume, but copper is much denser than aluminium, so the copper block must be heavier than 108 g.') },
+              { text: q('khoảng 4,5 g', 'about 4.5 g'),
+                feedback: q('Con đang lấy 40 : 8,9 ≈ 4,5. Muốn tìm khối lượng phải nhân m = D · V, không chia V cho D.', 'You divided 40 / 8.9 ≈ 4.5. To find mass, multiply m = D · V instead of dividing V by D.') }
+            ],
+            explain: q('Từ công thức D = m/V suy ra m = D · V = 8,9 · 40 = 356 g.', 'From D = m/V we get m = D · V = 8.9 × 40 = 356 g.') }
         ]
       },
 

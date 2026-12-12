@@ -53,8 +53,36 @@
     option('Đèn vẫn sáng.', 'It stays lit.', 'Giữa hai đầu dây bị đứt có một khoảng hở.', 'There is a gap between the broken ends.'),
     option('Đèn sáng hơn.', 'It gets brighter.', 'Không có dòng điện chạy qua đèn khi mạch bị hở.', 'An open loop carries no current through the lamp.')
   ]);
+
+  /* Added 12/12/2026 (idea only from PhET "Circuit Construction Kit: DC" (latest), University of Colorado Boulder, and OpenSciEd Middle School Science v2.0, both CC BY-NC 4.0; words and pictures our own) */
+  /* What-if: one loop with a cell, a closed switch and two bulbs. Bulb 1 is lifted out of its holder (two open contacts);
+   * bulb 2 is drawn neither lit (yellow) nor dark: a pale fill and "?" so the picture does not answer the question. */
+  var ORANGE = '#c2410c';
+  function wireP(d) { return '<path d="' + d + '" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>'; }
+  function holeP(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="4" fill="white" stroke="#334155" stroke-width="2"/>'; }
+  var figRemoveBulbQ = S.card(
+    wireP('M60,175V64H172 M208,64H268 M304,64H340V175H209 M60,175H100 M138,175H191') +
+    holeP(172, 64) + holeP(208, 64) +
+    M.symbolLamp(190, 26, false) + S.arrow(226, 42, 226, 10, ORANGE, 3) +
+    M.symbolLamp(286, 64, false).replace('fill="#fff"', 'fill="#ffedd5"') +
+    M.symbolSwitch(119, 175, true) + M.symbolCell(200, 175, false) +
+    S.t(190, 104, 'Tháo Đ1', 'Remove L1', { size: 19, weight: 800, fill: ORANGE }) +
+    S.t(290, 104, 'Đ2: ?', 'L2: ?', { size: 19, weight: 800, fill: ORANGE }) +
+    S.t(200, 214, 'Pin', 'Cell', { size: 19, weight: 800 }), 236);
+
+  /* Apply: two fresh cells, a closed switch and an LED that stays off. The LED is drawn as a small dome with two equal legs,
+   * not as a circuit symbol, so its direction (the answer) is not shown. */
+  var figLedQ = S.card(
+    wireP('M50,180V100H190 M210,100H350V180H223 M205,180H179 M161,180H128 M90,180H50') +
+    '<path d="M190,86V100 M210,86V100" stroke="#64748b" stroke-width="3"/>' +
+    '<path d="M184,78V58A16,16 0 0 1 216,58V78Z" fill="#fecaca" stroke="#991b1b" stroke-width="2.5"/>' +
+    '<rect x="180" y="78" width="40" height="8" rx="2" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/>' +
+    M.symbolSwitch(109, 180, true) + M.symbolCell(170, 180, false) + M.symbolCell(214, 180, false) +
+    S.t(300, 66, 'Đèn LED: ?', 'LED: ?', { size: 19, weight: 800, fill: ORANGE }) +
+    S.t(192, 218, 'Hai pin mới', 'Two fresh cells', { size: 19, weight: 800 }), 250);
+
   KL.registerLesson({
-    id: 'p8-circuits', version: 6, minutes: 28,
+    id: 'p8-circuits', version: 7, minutes: 28,
     summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),
@@ -148,6 +176,15 @@
             S.t(200, 278, 'Dòng điện quy ước: (+) → (−)', 'Conventional current: (+) → (−)', { size: 22, weight: 700, fill: '#991b1b' }), 316),
             'Sơ đồ nối electron mang điện âm (Hoá 7) với dòng điện trong dây kim loại: electron dịch chuyển từ cực âm sang cực dương, ngược chiều dòng điện quy ước (+ sang −).',
             'Diagram linking negatively charged electrons (Chem 7) to metal-wire circuits: electrons drift from negative to positive, opposite to conventional current (+ to −).')
+        }),
+        /* Added 12/12/2026 (idea only from PhET "Circuit Construction Kit: DC" (latest) and OpenSciEd Middle School Science v2.0, CC BY-NC 4.0; words and pictures our own) */
+        Object.assign(mcq('p8-cir-whatif-remove-bulb', 'what-if', 'Mạch có pin, công tắc đóng và hai bóng đèn pin trên cùng một vòng dây, cả hai đang sáng. Nếu con tháo một bóng ra khỏi đui, bóng còn lại thế nào?', 'A circuit has a cell, a closed switch, and two torch bulbs on one single wire loop, both lit. If you remove one bulb from its holder, what happens to the other?', [
+          option('Bóng còn lại tắt ngay vì mạch bị hở', 'The other bulb goes out because the circuit opens', 'Đúng! Hai bóng nằm trên cùng một vòng dây. Tháo một bóng tạo khoảng hở nên không còn dòng điện qua bóng kia.', 'Right! Both bulbs share one single wire loop. Removing one creates a gap, stopping electric current through the other.', true),
+          option('Bóng còn lại sáng mạnh hơn gấp đôi', 'The other bulb shines twice as bright', 'Đui trống là một khoảng hở. Không còn dòng điện chạy qua bóng kia, nên nó không thể sáng hơn.', 'An empty holder is a gap. No electric current flows through the other bulb, so it cannot shine brighter.'),
+          option('Bóng còn lại vẫn sáng bình thường', 'The other bulb stays lit as normal', 'Khi cả hai bóng nằm trên một vòng dây duy nhất, bất kì chỗ hở nào cũng làm dòng điện trong cả vòng ngừng lại.', 'When both bulbs share one single wire loop, any gap stops electric current everywhere in the loop.')
+        ]), {
+          explain: q('Cả hai bóng nằm trên một vòng dây duy nhất. Tháo một bóng làm mạch bị hở nên bóng còn lại tắt ngay.', 'Both bulbs share one single wire loop. Removing one bulb opens the loop, so the other bulb goes out.'),
+          figure: figure(figRemoveBulbQ, 'Mạch pin có công tắc đóng và hai bóng đèn pin trên cùng một vòng dây, bóng Đ1 đang được tháo rời, bóng Đ2 có dấu hỏi.', 'Closed battery circuit with two bulbs on one wire loop: bulb L1 is being removed, and bulb L2 has a question mark.')
         })
       ] },
       apply: {
@@ -164,7 +201,17 @@
               option('Nguồn điện.', 'The power source.', 'Pin cung cấp năng lượng để duy trì dòng điện trong mạch.', 'The cell supplies energy to maintain current in the circuit.', true),
               option('Bóng đèn.', 'The lamp.', 'Bóng đèn nhận năng lượng, còn nguồn cung cấp năng lượng.', 'The lamp receives energy. The source supplies it.'),
               option('Công tắc.', 'The switch.', 'Công tắc chỉ đóng hoặc ngắt đường dẫn.', 'A switch only opens or closes the path.')
-            ])
+            ]),
+          /* Added 12/12/2026 (idea only from OpenSciEd Middle School Science v2.0 and PhET "Circuit Construction Kit: DC" (latest), CC BY-NC 4.0; words and pictures our own) */
+          Object.assign(mcq('p8-cir-apply-led-polarity', 'real-world', 'Con lắp mạch kín với hai pin mới, công tắc đóng và một bóng đèn LED còn tốt (có người lớn đi cùng), nhưng đèn LED không sáng. Con thử cách nào trước?',
+            'With an adult, you build a closed circuit with two fresh cells, a closed switch, and a good LED, but the LED stays off. What should you try first?', [
+              option('Đảo ngược chiều hai cực pin hoặc hai chân đèn LED', 'Reverse the battery terminals or the two LED legs', 'Đúng! Khác với bóng sợi đốt, đèn LED chỉ cho dòng điện đi qua theo một chiều, nên lắp ngược cực đèn sẽ không sáng.', 'Right! Unlike filament bulbs, an LED only works in one current direction, so reversing polarity fixes it.', true),
+              option('Thay đèn LED khác', 'Replace it with another LED', 'Đề đã nói đèn LED còn tốt. Đèn sợi đốt đảo pin vẫn sáng, còn đèn LED thì cần đúng chiều.', 'The question already says the LED is good. A filament bulb lights either way, while an LED needs the right direction.'),
+              option('Thay pin khác', 'Replace the cells with other cells', 'Pin mới còn tốt. Lỗi nằm ở chiều lắp đèn LED, không phải ở nguồn.', 'The fresh cells are good. The problem is the LED direction, not the power source.')
+            ]), {
+            explain: q('Đèn LED chỉ phát sáng khi mạch kín và dòng điện đi đúng chiều quy định của hai chân đèn.', 'An LED lights only in a closed circuit when current enters in its allowed direction.'),
+            figure: figure(figLedQ, 'Sơ đồ mạch kín gồm hai pin mới, công tắc đóng và một đèn LED chưa sáng kèm dấu hỏi.', 'Closed circuit diagram with two fresh cells, a closed switch, and an unlit LED with a question mark.')
+          })
         ]
       },
       review: { cards: [
