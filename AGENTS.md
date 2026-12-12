@@ -21,6 +21,10 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 
 Áp dụng khi tạo hoặc sửa bài. Các ảnh dưới đây minh họa thiết kế, chưa mô tả tính năng đã phát hành.
 
+**Phạm vi đợt nâng cấp bài cũ.** Nội dung đã qua hai lượt rà. Không mở đợt rà hay biên tập lại toàn bộ bài. Ở cấp ứng dụng, sắp xếp lại trang kỹ năng và xây bộ vẽ sơ đồ dùng chung. Trong từng bài được giao, chỉ thêm phần khám phá tương tác và thay sơ đồ liên hệ. Đọc vừa đủ để khớp kiến thức với bài gốc, dùng lại mã kỹ năng hiện có. Giữ nguyên câu hỏi, đáp án, lời giải và cách chấm của bài cũ. Nếu tình cờ gặp lỗi ngoài phạm vi, ghi chú riêng khi bàn giao.
+
+Áp dụng mục nghiệm thu dưới đây cho phần mới và các luồng liên quan trực tiếp. Kiểm tra đường vào, quay lại bài, lưu tiến độ và mở đúng kỹ năng. Giữ các kiểm thử tự động hiện có của dự án.
+
 1. **Giữ bài gốc và tiến độ.** Giữ đủ 7 bước, ID bài, ID câu và liên kết kỹ năng đang dùng. Với ý có thể thao tác, bổ sung một bài khám phá cạnh bài gốc, có lối quay lại đúng bước. Cho trẻ dự đoán trước khi hiện lời giải. Bài khám phá bổ sung là tùy chọn.
 2. **Luôn thấy bài toán gốc.** Ghi dữ kiện, đơn vị, điều kiện giữ nguyên và điều cần tìm. Điều khiển mang tên đại lượng cụ thể. Chỉ phần thử bên dưới thay đổi. Hiển thị đồng bộ hình, số, phép suy luận, cách thử lại. Kết thúc bằng câu mới trẻ tự làm. Ví dụ, 1 mẻ dùng 2 quả cho 3 ly cùng dung tích, mỗi quả cho cùng lượng nước. Khi chọn 2 mẻ, số ly và số quả cùng gấp đôi. Giữ cặp gốc 3 ly, 2 quả. Viết 2 : 3 = x : 6 rồi tính x = (2 × 6) : 3 = 4 quả theo quy tắc tam suất thuận. Phân biệt thay số mẻ với nhân hai vế của phương trình.
 3. **Xếp kỹ năng theo chủ đề và việc trẻ làm được.** Dùng tên ngắn mở đầu bằng động từ. Nhóm theo tiến trình hiểu → thực hiện → vận dụng khi phù hợp. Hiện một việc nên luyện và lý do dựa trên dữ liệu của từng bé. Thiếu bằng chứng thì ghi “Cần kiểm tra thêm”. Dùng chung skill-map, kết quả luyện, ôn và báo cáo. Nhiều thao tác có thể cùng rèn một kỹ năng. Chạm nhánh để mở đúng ví dụ hoặc câu luyện, giữ đường về sơ đồ.

@@ -2,7 +2,7 @@
 
 Hướng dẫn đầy đủ nằm ở `AGENTS.md`. Codex, Qoder và Gemini cũng đọc tệp đó, nên mọi quy ước chung chỉ sửa ở `AGENTS.md`, không chép sang đây.
 
-Trước khi thêm bài khám phá bên cạnh bài gốc, sắp xếp kỹ năng hoặc thay sơ đồ cũ, đọc [chuẩn Khám phá, kỹ năng và sơ đồ liên hệ](AGENTS.md#khám-phá-kỹ-năng-và-sơ-đồ-liên-hệ) và xem bốn hình mẫu trong mục đó. Dùng tiêu chí nghiệm thu ở đó khi bàn giao.
+Trước khi thêm bài khám phá bên cạnh bài gốc, sắp xếp kỹ năng hoặc thay sơ đồ cũ, đọc [chuẩn Khám phá, kỹ năng và sơ đồ liên hệ](AGENTS.md#khám-phá-kỹ-năng-và-sơ-đồ-liên-hệ) và xem bốn hình mẫu trong mục đó. Với bài cũ, đọc kỹ mục “Phạm vi đợt nâng cấp bài cũ” trước khi làm. Chỉ bổ sung khám phá và thay sơ đồ, không rà lại toàn bộ nội dung. Dùng tiêu chí nghiệm thu ở đó khi bàn giao.
 
 ## Cấu trúc của app, tóm tắt
 
