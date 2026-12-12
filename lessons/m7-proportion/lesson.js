@@ -260,8 +260,60 @@
     return card(s, 216);
   })();
 
+  function drawTrial(batches) {
+    var groups = [];
+    for (var i = 0; i < batches; i++) {
+      var shapes = [];
+      for (var j = 0; j < 2; j++) {
+        shapes.push(KL.svg.el('g', { transform: 'translate(' + (14 + 37 * j) + ',3)' }, [
+          KL.svg.el('circle', { cx: 16, cy: 20, r: 15, fill: '#ffad32', stroke: '#ce6712' }),
+          KL.svg.el('path', { d: 'M16 6 Q19 -3 29 1 Q27 9 16 6', fill: '#237b51' }),
+          KL.svg.el('path', { d: 'M6 19 Q7 13 12 12', fill: 'none', stroke: '#fff3cf', 'stroke-width': 3 })
+        ]));
+      }
+      for (var k = 0; k < 3; k++) {
+        shapes.push(KL.svg.el('g', { transform: 'translate(' + (119 + k * 31) + ',4)' }, [
+          KL.svg.el('path', { d: 'M1 2H25L22 35H4Z', fill: 'white', stroke: '#37716e', 'stroke-width': 2 }),
+          KL.svg.el('path', { d: 'M4 10H22L20 32H6Z', fill: '#ffa526' }),
+          KL.svg.el('path', { d: 'M8 13L10 28', stroke: '#ffe4a7', 'stroke-width': 3 })
+        ]));
+      }
+      shapes.push(KL.svg.el('path', { d: 'M89 22H111M104 15L111 22L104 29', stroke: '#276b61', 'stroke-width': 2, fill: 'none' }));
+      groups.push(KL.svg.el('g', { transform: 'translate(0,' + i * 43 + ')' }, shapes));
+    }
+    return KL.explorations.picture(220, 43 * batches, q(2 * batches + ' quả cam cho ' + 3 * batches + ' ly.',
+      2 * batches + ' oranges for ' + 3 * batches + ' glasses.'), groups);
+  }
+
   KL.registerLesson({
     id: 'm7-proportion',
+    exploration: {
+      base: q('Một mẻ dùng 2 quả cam cho 3 ly. Mỗi quả cho cùng lượng nước. Các ly được rót đều nhau.',
+        'One batch uses 2 oranges for 3 glasses. Each orange gives the same amount of juice. Each glass gets an equal share.'),
+      draw: drawTrial, start: 1, first: 2,
+      predict: q('Pha 6 ly như thế cần mấy quả cam?', 'How many oranges do you need for 6 such glasses?'),
+      guesses: [q('3 quả', '3 oranges'), q('4 quả', '4 oranges')], correct: 1,
+      control: q('Chọn số mẻ cần pha', 'Choose the number of batches'),
+      choices: ['1', '2', '3', '4'], values: [1, 2, 3, 4],
+      explain: function (n) {
+        var cups = n * 3, fruit = n * 2;
+        return [
+          q('Theo số mẻ', 'By batch'),
+          q('3 × ' + n + ' = ' + cups + ' ly. 2 × ' + n + ' = ' + fruit + ' quả.',
+            '3 × ' + n + ' = ' + cups + ' glasses. 2 × ' + n + ' = ' + fruit + ' oranges.'),
+          q('Tam suất thuận · Gọi số quả cần tìm là x. Tỉ số giữa số quả và số ly không đổi.',
+            'Direct proportion · Let x be the number of oranges. The ratio of oranges to glasses stays the same.'),
+          '2 : 3 = x : ' + cups,
+          q('Nhân chéo, rồi chia hai vế cho 3.', 'Cross-multiply, then divide both sides by 3.'),
+          '3 × x = 2 × ' + cups,
+          'x = (2 × ' + cups + ') : 3 = ' + fruit
+        ];
+      },
+      transfer: q('Cùng công thức, 15 ly cần mấy quả cam?', 'Using the same recipe, how many oranges do you need for 15 glasses?'),
+      answers: [q('10 quả', '10 oranges'), q('12 quả', '12 oranges')], solution: 0,
+      hint: q('Tìm số mẻ bằng cách lấy 15 chia cho 3.', 'Divide 15 by 3 to find the number of batches.'),
+      proof: 'x = (2 × 15) : 3 = 10'
+    },
     version: 4,
     minutes: 30,
     summary: q('Thêm đường, thêm nước mà nước chanh vẫn ngọt như cũ? Bí mật nằm ở tỉ lệ thức và dãy tỉ số bằng nhau.', 'More sugar, more water, yet the lemonade tastes the same? The secret is proportions and equal ratios.'),
@@ -394,6 +446,28 @@
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
+        conceptMap: {
+          type: 'converge',
+          title: q('Cùng công thức pha, vì sao hai cách cho cùng kết quả?', 'Why do both methods give the same result?'),
+          nodes: [
+            { title: q('2 quả cam pha được 3 ly', '2 oranges make 3 glasses'),
+              svg: '<svg viewBox="0 0 160 54">' + row(80, 6, 3, 42, cup) + '</svg>',
+              body: q('Mỗi quả cho cùng lượng nước. Các ly đầy như nhau. Pha 6 ly cần x quả.',
+                'Each orange gives the same amount of juice. All glasses hold the same amount. We need x oranges for 6 glasses.') },
+            { via: q('Tìm số mẻ', 'Count batches'),
+              title: q('6 : 3 = 2 mẻ', '6 ÷ 3 = 2 batches'),
+              body: q('Mỗi mẻ cần 2 quả nên x = 2 × 2.', 'Each batch takes 2 oranges, so x = 2 × 2.'),
+              skill: 'pq-direct' },
+            { via: q('Giữ tỉ số quả cam trên số ly', 'Keep the ratio of oranges to glasses'),
+              title: q('Tam suất thuận', 'Direct proportion'),
+              body: q('2 : 3 = x : 6. Nhân chéo được 3 × x = 2 × 6. Vậy x = (2 × 6) : 3.',
+                '2 : 3 = x : 6. Cross multiply: 3 × x = 2 × 6. So x = (2 × 6) ÷ 3.'),
+              skill: 'prop-cross' },
+            { via: q('Cả hai cách đều cho', 'Both methods give'),
+              title: q('4 quả cam', '4 oranges'),
+              body: q('Thử lại: 4 : 6 = 2 : 3.', 'Check: 4 : 6 = 2 : 3.') }
+          ]
+        },
         figure: { svg: figMap,
           alt: q('Sơ đồ: tỉ lệ thức a/b = c/d ở giữa, bốn nhánh: tích chéo a · d = b · c; tìm x trong x/4 = 6/8 được x = 3; dãy tỉ số a/b = c/d = (a + c)/(b + d); chia 120 theo 3 : 5 được 45 và 75.', 'Map: the proportion a/b = c/d in the middle with four branches: cross products a · d = b · c; solving x/4 = 6/8 gives x = 3; equal ratios a/b = c/d = (a + c)/(b + d); sharing 120 in 3 : 5 gives 45 and 75.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },

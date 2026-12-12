@@ -192,8 +192,41 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  function drawTrial(rows) {
+    var cells = [];
+    for (var row = 0; row < rows; row++) {
+      for (var col = 0; col < 4; col++) {
+        cells.push(KL.svg.el('rect', { x: 42 + col * 28, y: 5 + row * 28, width: 28, height: 28,
+          fill: '#ffe5a8', stroke: '#bc852c' }));
+      }
+    }
+    cells.push(KL.svg.el('rect', { x: 42, y: 5, width: 112, height: rows * 28,
+      stroke: '#087660', 'stroke-width': 4, fill: 'none' }));
+    return KL.explorations.picture(196, 10 + rows * 28, q(rows + ' hàng, mỗi hàng 4 ô vuông.', rows + ' rows of 4 unit squares.'), cells);
+  }
+
   KL.registerLesson({
     id: 'm3-perimeter-area',
+    exploration: {
+      base: q('Tấm bìa dài 4 cm, rộng 2 cm. Mỗi ô có cạnh 1 cm.', 'A card is 4 cm by 2 cm. Each square has sides of 1 cm.'),
+      draw: drawTrial, start: 2, first: 4,
+      predict: q('Nếu rộng 4 cm, tấm bìa có hình gì?', 'If the width is 4 cm, what shape is the card?'),
+      guesses: [q('Hình vuông', 'A square'), q('Hình tam giác', 'A triangle')], correct: 0,
+      control: q('Giữ chiều dài 4 cm. Chọn chiều rộng.', 'Keep the length at 4 cm. Choose the width.'),
+      choices: ['1 cm', '2 cm', '3 cm', '4 cm'], values: [1, 2, 3, 4],
+      explain: function (n) {
+        return [
+          n === 4 ? q('Bốn cạnh bằng nhau, bốn góc vuông. Đây là hình vuông!', 'Four equal sides and four right angles make a square!') :
+            q('Hình chữ nhật có hai cạnh kề dài khác nhau.', 'The rectangle has adjacent sides of different lengths.'),
+          q('Viền xanh dài', 'Green border length'), '(4 + ' + n + ') × 2 = ' + (4 + n) * 2 + ' cm',
+          q('Diện tích phần vàng', 'Yellow area'), '4 × ' + n + ' = ' + 4 * n + ' cm²'
+        ];
+      },
+      transfer: q('Dán dây quanh tấm bìa 5 cm × 3 cm. Cần bao nhiêu dây?', 'How much ribbon goes around a 5 cm × 3 cm card?'),
+      answers: ['15 cm', '16 cm'], solution: 1,
+      hint: q('Cộng độ dài cả bốn cạnh.', 'Add all four side lengths.'),
+      proof: '5 + 3 + 5 + 3 = 16 cm'
+    },
     version: 8,
     minutes: 20,
     summary: q('Hai mảnh vườn cùng dùng 12 m hàng rào, mảnh nào trồng được nhiều rau hơn? Chu vi và diện tích khác nhau thế nào?', 'Two gardens use 12 m of fence each. Which grows more veggies? How do perimeter and area differ?'),
@@ -313,6 +346,23 @@
       },
 
       summary: {
+        conceptMap: {
+          type: 'special',
+          title: { vi: 'Khi nào hình chữ nhật là hình vuông?', en: 'When is a rectangle a square?' },
+          nodes: [
+            { title: { vi: 'Hình chữ nhật', en: 'Rectangle' },
+              svg: '<svg viewBox="0 0 160 100">' + grid(20, 5, 30, 4, 3, true) + '</svg>',
+              body: { vi: 'Ví dụ 4 cm × 3 cm. Đường viền dài (4 + 3) × 2 = 14 cm. Bên trong có 12 ô vuông 1 cm².',
+                en: 'Example: 4 cm by 3 cm. The perimeter is (4 + 3) × 2 = 14 cm. Inside are 12 squares of 1 cm² each.' },
+              skill: 'pa-peri' },
+            { via: { vi: 'Khi hai cạnh kề bằng nhau', en: 'When adjacent sides are equal' },
+              title: { vi: 'Hình vuông cũng là hình chữ nhật', en: 'A square is also a rectangle' },
+              svg: '<svg viewBox="0 0 160 100">' + grid(35, 5, 30, 3, 3, true) + '</svg>',
+              body: { vi: 'Cạnh 3 cm. Chu vi là 3 × 4 = 12 cm. Diện tích là 3 × 3 = 9 cm².',
+                en: 'Side length 3 cm. Perimeter: 3 × 4 = 12 cm. Area: 3 × 3 = 9 cm².' },
+              skill: 'pa-area' }
+          ]
+        },
         figure: { svg: figMapPic,
           alt: q('Sơ đồ 4 hình quanh một hình chữ nhật. Chu vi: kiến bò quanh viền, (4 + 3) × 2 = 14 cm. Diện tích: đếm ô, 4 × 3 = 12 cm². Cùng chu vi 12 cm: hình 5 × 1 được 5 cm², hình 3 × 3 được 9 cm². Hình vuông: 4 cạnh bằng nhau.', 'A map of 4 pictures around a rectangle. Perimeter: an ant walks round the border, (4 + 3) × 2 = 14 cm. Area: count squares, 4 × 3 = 12 cm². Same 12 cm perimeter: 5 × 1 gives 5 cm², 3 × 3 gives 9 cm². Square: 4 equal sides.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },

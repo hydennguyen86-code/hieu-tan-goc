@@ -1,0 +1,58 @@
+.xp-lab {
+  max-width: 42rem;
+  margin: 1rem auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.xp-lab p { margin: .5rem auto; }
+.xp-lab .xp-label { margin-top: 1rem; font-weight: 750; }
+.xp-lab .xp-picture {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  margin: .5rem auto;
+}
+.xp-lab[data-exploration="m3-perimeter-area"] .xp-picture { width: min(100%, 12rem); }
+.xp-lab .xp-base, .xp-lab .xp-result, .xp-lab .xp-transfer {
+  border-radius: 1rem;
+  padding: .75rem;
+  margin-block: .75rem;
+  color: #183e39;
+  background: #e5f6ef;
+  border: 1px solid #99d0ba;
+}
+.xp-lab .xp-result { background: #fff6de; border-color: #e6bf72; }
+.xp-lab .xp-transfer { background: #f1efff; border-color: #ccc3ee; }
+.xp-lab .xp-trial[hidden] { display: none; }
+.xp-lab .xp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+  margin: .65rem auto;
+}
+.xp-lab button {
+  min-height: 46px;
+  min-width: 46px;
+  max-width: 100%;
+  padding: .45rem .8rem;
+  background: white;
+  color: #135745;
+  border: 2px solid #78ad99;
+  border-radius: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.xp-lab button[aria-pressed="true"] {
+  background: #135745;
+  color: white;
+  border-color: #135745;
+  box-shadow: inset 0 -3px #073c31;
+}
+.xp-lab button[aria-pressed="true"] .en { color: inherit; }
+.xp-lab button:focus-visible { outline: 3px solid #af4b0f; outline-offset: 3px; }
+.xp-lab .xp-math { font-size: 1.1em; font-weight: 750; font-variant-numeric: tabular-nums; }
+.xp-lab .xp-caption { margin: .5rem auto .25rem; }

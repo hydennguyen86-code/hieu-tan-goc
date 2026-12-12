@@ -58,23 +58,5 @@
   .gold-parent-heading { gap: .5rem; }
   .gold-parent .ptable { min-width: 17rem; }
 
-  /* Accessible lesson links stay in curriculum order, with full titles and lock state. */
-  .map-wrap {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    height: auto !important;
-    gap: .5rem;
-  }
-  .map-page .map-edges, .map-page .map-lane-head { display: none; }
-  .map-node {
-    position: relative;
-    inset: auto !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: 4.25rem;
-    min-width: 0;
-    padding: .55rem .7rem;
-  }
-  .map-node-title { font-size: .88rem; overflow-wrap: anywhere; }
-  .map-node .st { font-size: .72rem; }
+
 }

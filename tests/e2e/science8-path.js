@@ -16,7 +16,7 @@ const L = require('./lib');
     await page.waitForSelector('.course-page[data-course="sinhhoc8"]');
     assert.equal(await page.locator('[data-role="science-skills"] li').count(), 36);
     await L.assertNoHScroll(page, 'Sinh 8');
-    await page.click('[data-role="science-skills"] a[href^="#/today/where"]');
+    await page.click('[data-view="subject"] a[href^="#/today/where"]');
     await page.click('[data-act="where-start"]');
     const plan = await page.evaluate(() => KL.today.placementPlan('sinhhoc8'));
     assert.ok(plan.length > 0);
