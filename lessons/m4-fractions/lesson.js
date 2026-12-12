@@ -119,12 +119,19 @@
     return card(s + T(200, 180, '8 ô bằng nhau', '8 equal squares', { size: 22, weight: 800, fill: INK }));
   })();
 
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 2 "Fraction Equivalence and Comparison", CC BY 4.0; words and pictures our own) ---------- */
+  /* practice, after p-connect: two equal bars (240 px), the top one cut into 5 equal pieces (48 px), the bottom one into 8 (30 px).
+   * Nothing is coloured: the child decides alone whether 2 of the eighths is more or less than 2 of the fifths. */
+  var picFiveEight = card(cut(40, 44, 240, 48, 5, 0) + cut(40, 124, 240, 48, 8, 0) +
+    T(340, 76, '5 phần', '5 parts', { size: 22, weight: 800, fill: DENC }) +
+    T(340, 156, '8 phần', '8 parts', { size: 22, weight: 800, fill: DENC }));
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm4-fractions',
-    version: 4,
+    version: 5,
     minutes: 20,
     summary: q('Chia đều 3 cái bánh cho 4 bạn thì mỗi bạn được bao nhiêu? Con sẽ hiểu rõ tử số, mẫu số và vì sao 3 : 4 = 3/4.', '3 cakes shared equally among 4 friends: how much does each get? Understand numerator, denominator and why 3 ÷ 4 = 3/4.'),
 
@@ -324,7 +331,18 @@
               { value: 1, feedback: q('1/4 chỉ là một phần. Con đếm xem 3/4 gồm mấy phần như thế.', '1/4 is just one piece. 3/4 has more of those pieces.') }
             ],
             wrongFeedback: q('Con nhìn lại thanh bánh có 4 phần đã tô 3 phần xem.', 'Look again at the 4-piece bar with 3 pieces coloured.'),
-            explain: q('3/4 là 3 phần, mỗi phần là 1/4.', '3/4 is 3 pieces, each of them 1/4.') }
+            explain: q('3/4 là 3 phần, mỗi phần là 1/4.', '3/4 is 3 pieces, each of them 1/4.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 2 "Fraction Equivalence and Comparison", CC BY 4.0; words and pictures our own) */
+          { id: 'm4-fr-whatif-den', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu chia bánh thành 8 phần bằng nhau thay vì 5, rồi vẫn lấy 2 phần, con được nhiều hay ít hơn?', 'If you cut the cake into 8 equal parts instead of 5 and still take 2, do you get more or less?'),
+            figure: { svg: picFiveEight, alt: q('Hai thanh bánh dài bằng nhau chưa tô màu: thanh trên chia 5 phần bằng nhau, thanh dưới chia 8 phần bằng nhau.', 'Two equal unshaded cake bars: top cut into 5 equal parts, bottom cut into 8 equal parts.') },
+            options: [
+              { text: q('Ít hơn, vì mỗi phần nhỏ hơn', 'Less, because each part is smaller'), correct: true, feedback: q('Đúng! Chia cùng cái bánh thành 8 phần thì mỗi phần 1/8 nhỏ hơn 1/5, nên 2/8 bé hơn 2/5.', 'Right! Cutting the same cake into 8 makes each 1/8 smaller than 1/5, so 2/8 is less than 2/5.') },
+              { text: q('Nhiều hơn, vì 8 lớn hơn 5', 'More, because 8 is bigger than 5'), feedback: q('Số phần chia càng nhiều thì từng miếng bánh càng nhỏ đi, nên 2 miếng 1/8 ít hơn 2 miếng 1/5.', 'More pieces means each slice is smaller, so 2 slices of 1/8 are less than 2 slices of 1/5.') },
+              { text: q('Bằng nhau, vì đều lấy 2 phần', 'The same, because both take 2 pieces'), feedback: q('Cùng lấy 2 miếng nhưng kích thước mỗi miếng khác nhau: miếng 1/8 nhỏ hơn miếng 1/5.', 'Both take 2 slices, but the slices are different sizes: 1/8 is smaller than 1/5.') }
+            ],
+            explain: q('Cùng một cái bánh, chia nhiều phần bằng nhau hơn (8 phần) thì mỗi phần nhỏ hơn, nên 2/8 < 2/5.', 'For the same cake, cutting into more equal parts (8) makes each part smaller, so 2/8 < 2/5.') }
         ]
       },
 

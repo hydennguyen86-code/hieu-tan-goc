@@ -380,3 +380,32 @@ test('explore tasks and the numbers they use: 3 002 000 has groups 3, 002, 000',
   assert.equal(m.groups(3002000)[2], '000');
   assert.equal(m.groups(3002000)[1], '002');
 });
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 4 Unit 4 "From Hundredths to Hundred-Thousands", CC BY 4.0, chỉ lấy ý):
+ * m4-bn-whatif-swap (bước 5) đổi chỗ chữ số 7 và 4 của p-value. */
+test('nguồn mở đợt 3: swapping 7 and 4 in 7 420 260 puts the 4 in the millions place', () => {
+  assert.equal(lesson.version, 4);
+  const q = practiceOf('m4-bn-whatif-swap');
+  assert.equal(q.kind, 'what-if');
+  const pr = steps.practice.questions;
+  assert.equal(pr.indexOf(q), pr.findIndex((x) => x.id === 'p-build') + 1, 'after p-build');
+  assert.ok(pr.length <= 8);
+  assert.equal(correctOf(q).length, 1);
+  const digits = [...q.figure.svg.matchAll(/<text class="digit"[^>]*>(\d)<\/text>/g)].map((x) => x[1]).join('');
+  assert.equal(digits, '7420260', 'the picture shows the old number digit by digit');
+  const swapped = digits[1] + digits[0] + digits.slice(2);
+  assert.equal(swapped, '4720260');
+  const value = (str, d) => Number(d) * 10 ** (str.length - 1 - str.indexOf(d));
+  assert.equal(value(swapped, '4'), 4000000);
+  assert.equal(value(swapped, '7'), 700000);
+  assert.equal(value(digits, '4'), 400000);
+  const n = (t) => Number(t.replace(/\s/g, ''));
+  assert.equal(n(correctOf(q)[0].text.vi), value(swapped, '4'));
+  assert.deepEqual([...wrongOf(q).map((o) => n(o.text.vi))], [value(digits, '4'), value(swapped, '7')]);
+  assert.equal(practiceOf('p-value').options.find((o) => o.correct).text.vi, '400 000');
+  assert.doesNotMatch(q.figure.svg, /4 720 260|4720260|4 000 000/, 'the new number is not shown');
+  const xs = [...q.figure.svg.matchAll(/<text class="digit" x="([\d.]+)"/g)].map((x) => +x[1]);
+  const circles = [...q.figure.svg.matchAll(/<circle class="swap" cx="([\d.]+)"/g)].map((x) => +x[1]);
+  assert.deepEqual(circles, [xs[0], xs[1]], 'the circles sit on the 7 and the 4');
+  [...q.figure.svg.matchAll(/<text([^>]*)>/g)].forEach((t) => assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]));
+});

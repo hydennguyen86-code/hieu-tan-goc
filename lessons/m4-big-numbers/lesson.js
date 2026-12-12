@@ -187,12 +187,25 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 4 "From Hundredths to Hundred-Thousands", CC BY 4.0; words and pictures our own) ---------- */
+  /* practice, after p-build: 7 420 260 drawn digit by digit (<text class="digit">), the 7 and the 4 circled in orange with a
+   * two-headed swap arrow; below only "?" (the new number 4 720 260 is NOT written, so the child has to move the digits). */
+  var picSwap74 = (function () {
+    var D = ['7', '4', '2', '0', '2', '6', '0'], X = [90, 140, 170, 200, 250, 280, 310], s = '', OR = '#ea580c';
+    D.forEach(function (d, i) { s += '<text class="digit" x="' + X[i] + '" y="122" text-anchor="middle" font-size="36" font-weight="800" fill="' + INK + '">' + d + '</text>'; });
+    [X[0], X[1]].forEach(function (x) { s += '<circle class="swap" cx="' + x + '" cy="110" r="20" fill="none" stroke="' + OR + '" stroke-width="3" stroke-dasharray="6 4"/>'; });
+    s += '<path d="M' + X[0] + ',86 Q115,50 ' + X[1] + ',86" fill="none" stroke="' + OR + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M' + (X[0] - 8) + ',74 L' + X[0] + ',86 L' + (X[0] + 10) + ',77 M' + (X[1] - 10) + ',77 L' + X[1] + ',86 L' + (X[1] + 8) + ',74" fill="none" stroke="' + OR + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<circle cx="200" cy="176" r="26" fill="#fff7ed" stroke="' + OR + '" stroke-width="3"/>' + num(200, 187, '?', 30, OR);
+    return card(s);
+  })();
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm4-big-numbers',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Vì sao ba triệu không trăm linh hai nghìn lại viết là 3 002 000? Con sẽ hiểu hàng, lớp và cách đọc số thật lớn.', 'Why is three million two thousand written 3 002 000? Learn places, periods and how to read really big numbers.'),
 
@@ -410,7 +423,18 @@
               { value: 3052, feedback: q('Con mới viết tới lớp nghìn thôi. Có 3 triệu thì số phải có đủ ba lớp.', 'That stops at the thousands. With 3 millions the number needs all three periods.') }
             ],
             wrongFeedback: q('Con vẽ ba ngôi nhà, đặt 3 vào phòng triệu, 5 vào phòng chục nghìn, 2 vào phòng đơn vị, các phòng còn lại ghi 0.', 'Draw the three houses: 3 in the millions room, 5 in ten thousands, 2 in ones, 0 everywhere else.'),
-            explain: q('3 | 050 | 002, tức là 3 050 002.', '3 | 050 | 002, that is 3 050 002.') }
+            explain: q('3 | 050 | 002, tức là 3 050 002.', '3 | 050 | 002, that is 3 050 002.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 4 "From Hundredths to Hundred-Thousands", CC BY 4.0; words and pictures our own) */
+          { id: 'm4-bn-whatif-swap', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu đổi chỗ chữ số 7 và 4 trong số 7 420 260, chữ số 4 có giá trị mới là mấy?', 'If you swap digits 7 and 4 in 7 420 260, what is the new value of digit 4?'),
+            figure: { svg: picSwap74, alt: q('Số 7 420 260 có chữ số 7 và 4 được khoanh tròn kèm mũi tên hai chiều đổi chỗ, bên dưới là dấu hỏi.', 'Number 7 420 260 with digits 7 and 4 circled and a double-headed swap arrow above them, with a question mark below.') },
+            options: [
+              { text: q('4 000 000', '4 000 000'), correct: true, feedback: q('Đúng! Số mới là 4 720 260, chữ số 4 đứng ở hàng triệu nên có giá trị 4 000 000.', 'Right! The new number is 4 720 260, so digit 4 is in the millions place: 4 000 000.') },
+              { text: q('400 000', '400 000'), feedback: q('400 000 là giá trị cũ khi chữ số 4 ở hàng trăm nghìn. Đổi chỗ với 7 thì 4 lên hàng triệu.', '400 000 was its old value in the hundred thousands. Swapping with 7 moves 4 to millions.') },
+              { text: q('700 000', '700 000'), feedback: q('700 000 là giá trị mới của chữ số 7. Đề hỏi chữ số 4, giờ đứng ở hàng triệu.', '700 000 is the new value of digit 7. The question asks for digit 4, now in the millions place.') }
+            ],
+            explain: q('Đổi chỗ 7 và 4 được số 4 720 260. Chữ số 4 ở hàng triệu nên có giá trị là 4 000 000.', 'Swapping 7 and 4 makes 4 720 260. Digit 4 is in the millions place, worth 4 000 000.') }
         ]
       },
 

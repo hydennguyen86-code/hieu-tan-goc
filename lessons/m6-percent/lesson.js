@@ -261,12 +261,34 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 6 Unit 3 "Unit Rates and Percentages", CC BY 4.0; words and pictures our own) ---------- */
+  /* why, after the "real" callout: a double number line. Both lines run x = 110..350, 60 px a step, so 0, 30, 60, 90, 120 books sit
+   * exactly over 0%, 25%, 50%, 75%, 100% (120 books = 100%). The pair 90 / 75% is boxed in green (x = 262..318). */
+  var picDoubleLine = (function () {
+    var X = [110, 170, 230, 290, 350], BOOKS = [0, 30, 60, 90, 120], PCT = [0, 25, 50, 75, 100], s = '';
+    s += '<rect class="pc-hi" x="262" y="36" width="56" height="148" rx="10" fill="' + SOFTG + '" fill-opacity="0.45" stroke="' + GREEN + '" stroke-width="3"/>';
+    s += '<line x1="110" y1="74" x2="350" y2="74" stroke="' + BLUE + '" stroke-width="3"/>' + '<line x1="110" y1="146" x2="350" y2="146" stroke="' + ORANGE + '" stroke-width="3"/>';
+    X.forEach(function (x, i) {
+      s += '<line class="pc-pair" x1="' + x + '" y1="74" x2="' + x + '" y2="146" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" data-books="' + BOOKS[i] + '" data-pct="' + PCT[i] + '"/>' +
+        '<line x1="' + x + '" y1="66" x2="' + x + '" y2="82" stroke="' + BLUE + '" stroke-width="3"/>' + '<line x1="' + x + '" y1="138" x2="' + x + '" y2="154" stroke="' + ORANGE + '" stroke-width="3"/>' +
+        tx(x, 56, BOOKS[i], DBLUE, 18) + tx(x, 174, PCT[i] + '%', DORANGE, 18);
+    });
+    s += T(14, 79, 'Số sách', 'Books', { size: 18, weight: 800, fill: DBLUE, anchor: 'start' }) +
+      T(14, 151, 'Phần trăm', 'Percent', { size: 18, weight: 800, fill: DORANGE, anchor: 'start' });
+    return card(s);
+  })();
+  /* practice, after p-whole: the known case (12 girls = 40% -> 30 pupils, grey), the change 40% -> 30% (orange badge), and the
+   * new case ending in "?" (blue). The answer 40 is not written. */
+  var picWhole30 = card(T(200, 50, '12 bạn = 40% → 30 học sinh', '12 girls = 40% → 30 pupils', { size: 20, weight: 800, fill: MUTED }) +
+    '<rect x="124" y="92" width="152" height="38" rx="19" fill="' + SOFTO + '" stroke="' + ORANGE + '" stroke-width="3"/>' + tx(200, 118, '40% → 30%', DORANGE, 20) +
+    T(200, 168, '12 bạn = 30% → ? học sinh', '12 girls = 30% → ? pupils', { size: 20, weight: 800, fill: DBLUE }));
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm6-percent',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Áo giảm 20% rồi tăng lại 20%, giá có về như cũ không? Tỉ số phần trăm sẽ trả lời.', 'A shirt goes 20% down, then 20% up. Is it back to the old price? Percentages give the answer.'),
 
@@ -389,8 +411,13 @@
               { text: q('450 000 đồng', '450 000 dong'), feedback: q('Nhân 45 000 với 10 là coi 45 000 như 10%. Nhưng 45 000 là 15%.', 'Multiplying 45 000 by 10 treats it as 10%. But 45 000 is 15%.') }
             ],
             explain: q('Biết m% của một số là b, số đó là b : m/100. Kết quả phải lớn hơn b khi m < 100.', 'If m% of a number is b, the number is b ÷ m/100. It must be bigger than b when m < 100.') } },
-          { type: 'callout', kind: 'real', text: q('Ngân hàng ghi lãi suất 6% một năm. Gửi 2 000 000 đồng thì sau một năm tiền lãi là 6% của 2 000 000, tức 120 000 đồng.', 'A bank pays 6% interest a year. Deposit 2 000 000 dong and after one year the interest is 6% of 2 000 000, that is 120 000 dong.') }
+          { type: 'callout', kind: 'real', text: q('Ngân hàng ghi lãi suất 6% một năm. Gửi 2 000 000 đồng thì sau một năm tiền lãi là 6% của 2 000 000, tức 120 000 đồng.', 'A bank pays 6% interest a year. Deposit 2 000 000 dong and after one year the interest is 6% of 2 000 000, that is 120 000 dong.') },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 6 Unit 3 "Unit Rates and Percentages", CC BY 4.0; words and pictures our own) */
+          { type: 'figure', id: 'm6-pc-chain-doubleline', svg: picDoubleLine,
+            alt: q('Hai tia số song song: tia trên ghi số sách 0, 30, 60, 90, 120; tia dưới ghi 0%, 25%, 50%, 75%, 100%; cặp 90 và 75% được khoanh nổi bật.', 'Two parallel number lines: top shows books 0, 30, 60, 90, 120; bottom shows 0%, 25%, 50%, 75%, 100%, with 90 and 75% highlighted.'),
+            caption: q('Trục số đôi: 120 cuốn sách là 100%, nên 25%, 50%, 75% là 30, 60, 90 cuốn.', 'Double number line: 120 books is 100%, so 25%, 50%, and 75% are 30, 60, and 90 books.') }
         ]
+
       },
 
       /* 4 ---------------------------------------------------------------- */
@@ -490,8 +517,20 @@
               { value: 480, feedback: q('12 · 40 = 480 là nhân. Biết phần, tìm cả thì chia cho m/100.', '12 · 40 = 480 multiplies. Know the part, find the whole: divide by m/100.') }
             ],
             wrongFeedback: q('Biết 40% số học sinh là 12, con tính 12 : 40/100.', '40% of the class is 12, so work out 12 ÷ 40/100.'),
-            explain: q('12 : 40/100 = 12 · 100 : 40 = 30. Thử lại: 40% của 30 là 12.', '12 ÷ 40/100 = 12 · 100 ÷ 40 = 30. Check: 40% of 30 is 12.') }
+            explain: q('12 : 40/100 = 12 · 100 : 40 = 30. Thử lại: 40% của 30 là 12.', '12 ÷ 40/100 = 12 · 100 ÷ 40 = 30. Check: 40% of 30 is 12.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 6 Unit 3 "Unit Rates and Percentages", CC BY 4.0; words and pictures our own) */
+          { id: 'm6-pc-whatif-whole', type: 'mcq', kind: 'what-if',
+            prompt: q('Nếu 12 bạn nữ bằng 40% thì cả lớp có 30 học sinh. Nếu 12 bạn nữ chỉ bằng 30% thì cả lớp có bao nhiêu học sinh?', 'If 12 girls are 40%, the class has 30 pupils. If 12 girls are only 30%, how many pupils are in the class?'),
+            figure: { svg: picWhole30, alt: q('Dòng trên ghi 12 bạn = 40% cho 30 học sinh; mũi tên đổi 40% thành 30%, dòng dưới hỏi số học sinh cả lớp.', 'Top line shows 12 girls = 40% gives 30 pupils; a badge changes 40% to 30%, bottom line asks for the total pupils.') },
+            options: [
+              { text: q('40 học sinh', '40 pupils'), correct: true, feedback: q('Đúng! Ta tính 12 : 30/100 = 12 · 100 : 30 = 40 học sinh. Cùng 12 bạn mà tỉ lệ nhỏ đi thì cả lớp phải đông hơn.', 'Right! Compute 12 ÷ 30/100 = 12 · 100 ÷ 30 = 40 pupils. When the same 12 girls are a smaller percent, the class must be larger.') },
+              { text: q('Vẫn 30 học sinh', 'Still 30 pupils'), feedback: q('12 bạn giờ chỉ là 30%, tức phần nhỏ hơn của cả lớp, nên cả lớp phải đông hơn 30. Thử lại: 30% của 30 là 9, không phải 12.', '12 girls are now only 30%, a smaller share of the class, so the class must exceed 30. Check: 30% of 30 is 9, not 12.') },
+              { text: q('360 học sinh', '360 pupils'), feedback: q('360 là 12 · 30. Muốn tìm cả lớp khi biết 30% là 12, con phải chia: 12 : 30/100 = 40.', '360 is 12 · 30. To find the whole when 30% is 12, divide: 12 ÷ 30/100 = 40.') }
+            ],
+            explain: q('Biết 30% số học sinh là 12, số học sinh cả lớp là 12 : 30/100 = 40 học sinh.', 'Knowing 30% of the class is 12, the total is 12 ÷ 30/100 = 40 pupils.') }
         ]
+
       },
 
       /* 6 ---------------------------------------------------------------- */

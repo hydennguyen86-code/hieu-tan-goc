@@ -252,12 +252,33 @@
     return s + '</svg>';
   })();
 
+  /* ---------- Added 12/12/2026 (Tự soạn theo SGK KNTT Toán 6, Bài 6 Luỹ thừa với số mũ tự nhiên; words and pictures our own) ---------- */
+  /* why, after c-same-base: five cards 2⁴ = 16, 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1 (x = 12, 90, 168, 246, 324; 64 wide, 14 apart),
+   * every value from M.pow; an orange arc labelled ": 2" joins each card to the next (lowering the exponent by 1 halves the value). */
+  var picStepDown = card((function () {
+    var s = '', X0 = 12, W = 64, GAP = 14;
+    [4, 3, 2, 1, 0].forEach(function (n, i) {
+      var x = X0 + i * (W + GAP), last = n === 0;
+      s += '<rect class="step" data-exp="' + n + '" data-value="' + M.pow(2, n) + '" x="' + x + '" y="82" width="' + W + '" height="94" rx="10" fill="' + (last ? '#dcfce7' : '#ffffff') +
+        '" stroke="' + (last ? GREEN : MUTED) + '" stroke-width="' + (last ? 3 : 2) + '"/>' +
+        mt(x + W / 2, 124, '2' + M.sup(n), 30, 'middle', { fill: last ? GREEN : INK }) +
+        mt(x + W / 2, 160, String(M.pow(2, n)), 26, 'middle', { fill: last ? GREEN : BLUE });
+      if (i < 4) {
+        var a = x + W / 2, b = a + W + GAP, c = (a + b) / 2;
+        s += '<path d="M' + a + ',78 Q' + c + ',30 ' + b + ',78" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' +
+          '<path d="M' + (b - 9) + ',68 L' + b + ',78 L' + (b + 3) + ',65" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+          mt(c, 40, ': 2', 18, 'middle', { fill: ORANGE });
+      }
+    });
+    return s;
+  })(), 200);
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm6-powers',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Gấp đôi tờ giấy 3 lần được mấy lớp? Con sẽ viết gọn phép nhân lặp lại bằng luỹ thừa và biết phép tính nào phải làm trước.', 'Fold a sheet in half 3 times: how many layers? Learn to write repeated multiplication as a power, and which operation comes first.'),
 
@@ -364,6 +385,10 @@
               { text: q('9⁶', '9⁶'), feedback: q('Cơ số không được nhân lên. Mọi thừa số vẫn là 3, nên cơ số giữ nguyên là 3.', 'The base is not multiplied. Every factor is still 3, so the base stays 3.') }
             ],
             explain: q('aᵐ · aⁿ = aᵐ⁺ⁿ.', 'aᵐ · aⁿ = aᵐ⁺ⁿ.') } },
+          /* Added 12/12/2026 (Tự soạn theo SGK KNTT Toán 6, Bài 6 Luỹ thừa với số mũ tự nhiên; words and pictures our own) */
+          { type: 'figure', id: 'm6-pw-chain-stepdown', svg: picStepDown,
+            alt: q('Năm thẻ xếp ngang từ 2⁴ = 16 giảm dần sang 2³ = 8, 2² = 4, 2¹ = 2 và 2⁰ = 1; giữa hai thẻ liên tiếp có mũi tên cong ghi : 2.', 'Five cards in a row from 2⁴ = 16 down to 2³ = 8, 2² = 4, 2¹ = 2, and 2⁰ = 1, with curved arrows labelled : 2 between them.'),
+            caption: q('Giảm số mũ đi 1 là chia 2: 16 xuống 8, 4, 2 rồi 1, nên 2¹ = 2 và 2⁰ = 1.', 'Lowering the exponent by 1 divides by 2: 16 to 8, 4, 2, then 1, so 2¹ = 2 and 2⁰ = 1.') },
           { type: 'chain', title: q('Phép tính nào làm trước?', 'Which operation comes first?'), items: [
             { svg: picCandy, alt: q('3 cái kẹo lẻ cộng 2 túi, mỗi túi 5 cái: tất cả 13 cái. 3 + 2 · 5 = 3 + 10 = 13, không phải 25.', '3 loose candies plus 2 bags of 5: 13 candies. 3 + 2 · 5 = 3 + 10 = 13, not 25.'),
               text: q('3 + 2 · 5 là 3 cái kẹo lẻ và 2 túi 5 cái: tất cả 13 cái, không phải 25.', '3 + 2 · 5 is 3 loose candies and 2 bags of 5: 13 in all, not 25.') },

@@ -558,7 +558,7 @@ test('apply a-interest: 6% of 5 000 000 = 300 000 dong = 300 thousand; 5 300, 30
 
 test('every multiple-choice question: exactly one correct option, distinct texts, feedback in both languages, "Đúng"/"Right" only on the right one', () => {
   const qs = allQuestions().filter((q) => q.type === 'mcq');
-  assert.equal(qs.length, 9);   // c-bike c-gift p-order p-units p-grid p-updown a-shoes a-two-shops a-wins
+  assert.equal(qs.length, 10);   // c-bike c-gift p-order p-units p-grid p-updown m6-pc-whatif-whole a-shoes a-two-shops a-wins
   qs.forEach((q) => {
     assert.equal(correct(q).length, 1, q.id);
     assert.equal(new Set(q.options.map((o) => o.text.vi)).size, q.options.length, q.id + ' vi');
@@ -1101,4 +1101,45 @@ test('widget: the fake-DOM run raises no warnings and all labels are bilingual',
   assert.doesNotMatch(w.host.textContent, /undefined|NaN|null/);
   w.press('mode', 'sale'); w.press('raise');
   assert.doesNotMatch(w.host.textContent, /undefined|NaN|null/);
+});
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics 6–8, v3, Grade 6 Unit 3 "Unit Rates and Percentages", CC BY 4.0, chỉ lấy ý):
+ * hình trục số đôi m6-pc-chain-doubleline (bước 3) và câu m6-pc-whatif-whole (bước 5, đổi 40% của p-whole thành 30%). */
+test('nguồn mở đợt 3: double number line 120 books = 100%; 12 girls = 30% -> 40 pupils', () => {
+  assert.equal(L.version, 4);
+  const blocks = S.why.blocks;
+  assert.ok(blocks.length <= 14);
+  const i = blocks.findIndex((b) => b.id === 'm6-pc-chain-doubleline');
+  assert.equal(i, blocks.length - 1, 'last block, after the "real" callout');
+  assert.equal(blocks[i - 1].kind, 'real');
+  const svg = blocks[i].svg;
+  const pairs = lines(svg).filter((l) => l.class === 'pc-pair');
+  assert.equal(pairs.length, 5);
+  pairs.forEach((l) => {
+    const books = Number(l['data-books']), pct = Number(l['data-pct']);
+    assert.equal(m.percentOf(pct, 120), books, pct + '% of 120');
+    assert.equal(Number(l.x1), 110 + books * 2, 'books to scale: 2 px a book');
+    assert.equal(Number(l.x1), 110 + pct * 2.4, 'percent to scale: 2.4 px a percent');
+    assert.ok(texts(svg).includes(String(books)) && texts(svg).includes(pct + '%'));
+  });
+  const hi = rects(svg).find((r) => r.class === 'pc-hi');
+  assert.ok(X(hi) < 290 && X(hi) + W(hi) > 290 && X(hi) > 230 && X(hi) + W(hi) < 350, 'the green box holds 90 / 75% only');
+  assert.match(blocks[i].caption.vi, /120 cuốn sách là 100%/);
+
+  const q = P('m6-pc-whatif-whole');
+  assert.equal(q.kind, 'what-if');
+  const pr = S.practice.questions;
+  assert.equal(pr.indexOf(q), pr.findIndex((x) => x.id === 'p-whole') + 1, 'after p-whole');
+  assert.ok(pr.length <= 8);
+  assert.equal(P('p-whole').answer, m.whole(12, 40));
+  assert.equal(num(correct(q)[0].text.vi), m.whole(12, 30));
+  assert.equal(m.whole(12, 30), 40);
+  assert.deepEqual(plain(q.options.filter((o) => !o.correct).map((o) => num(o.text.vi))), [m.whole(12, 40), 12 * 30]);
+  assert.equal(m.percentOf(30, 30), 9, '30% of 30 is 9, not 12');
+  assert.ok(!texts(q.figure.svg).some((t) => /\b40 (học sinh|pupils)/.test(t)), 'the answer is not drawn');
+  assert.ok(texts(q.figure.svg).some((t) => /\? học sinh/.test(t)));
+  [svg, q.figure.svg].forEach((g) => [...g.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  }));
 });

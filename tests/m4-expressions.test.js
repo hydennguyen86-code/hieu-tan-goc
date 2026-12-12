@@ -387,7 +387,7 @@ const correct = (q) => firstNumber(q.options.find((o) => o.correct));
 const allMcq = [...whyChecks, ...steps.practice.questions.filter((q) => q.type === 'mcq'), ...steps.apply.questions.filter((q) => q.type === 'mcq')];
 
 test('every multiple-choice question has one correct option and feedback on every wrong one', () => {
-  assert.equal(allMcq.length, 2 + 4 + 3);
+  assert.equal(allMcq.length, 2 + 5 + 4);   // + m4-ex-whatif-matches, m4-ex-apply-shop (nguồn mở đợt 3)
   allMcq.forEach(mcqOf);
   const ids = [...whyChecks, ...steps.practice.questions, ...steps.apply.questions].map((q) => q.id);
   assert.equal(new Set(ids).size, ids.length, 'question ids are unique');
@@ -543,4 +543,47 @@ test('lesson metadata', () => {
   assert.deepEqual(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
   assert.ok(steps.review.cards.length >= 5);
   for (const k of ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']) assert.ok(steps[k]);
+});
+
+/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 4, CC BY 4.0, chỉ lấy ý): m4-ex-whatif-matches (bước 5, đổi n của p-matches)
+ * và m4-ex-apply-shop (bước 6, 3 quyển vở giá a nghìn + bút 12 nghìn, a = 8). */
+test('nguồn mở đợt 3: 1 + n × 3 for n = 6 is 19; 3 notebooks at 8 thousand plus a 12 thousand pen cost 36 thousand', () => {
+  assert.equal(lesson.version, 2);
+  const sizes = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].filter((t) => !/class="en"/.test(t[1]))
+    .map((t) => +t[1].match(/font-size="([\d.]+)"/)[1]);
+  const val = (t) => Number(t.replace(/\D/g, ''));
+
+  const w = practiceOf('m4-ex-whatif-matches');
+  assert.equal(w.kind, 'what-if');
+  const pr = steps.practice.questions;
+  assert.equal(pr.indexOf(w), pr.findIndex((x) => x.id === 'p-matches') + 1, 'after p-matches');
+  assert.ok(pr.length <= 8);
+  assert.ok(pr.filter((x) => x.kind === 'compute').length <= 2);
+  assert.equal(practiceOf('p-matches').answer, 1 + 5 * 3);
+  const right = w.options.find((o) => o.correct);
+  assert.equal(w.options.filter((o) => o.correct).length, 1);
+  assert.equal(val(right.text.vi), 1 + 6 * 3);
+  JSON.parse(JSON.stringify(w.options.filter((o) => !o.correct).map((o) => val(o.text.vi))))
+    .forEach((v) => assert.ok([(1 + 6) * 3, 16 + 4].includes(v), 'wrong option ' + v));
+  assert.match(w.figure.svg, />→  1 \+ 5 × 3 = 16</);
+  assert.match(w.figure.svg, />→  1 \+ 6 × 3 = \?</);
+  assert.doesNotMatch(w.figure.svg, />19</, 'the new value is not shown');
+  sizes(w.figure.svg).forEach((s) => assert.ok(s >= 22, 'font ' + s));
+
+  const a = applyOf('m4-ex-apply-shop');
+  assert.equal(a.kind, 'real-world');
+  const ap = steps.apply.questions;
+  assert.equal(ap.indexOf(a), ap.findIndex((x) => x.id === 'a-ticket') + 1, 'after a-ticket');
+  assert.ok(ap.filter((x) => x.type !== 'open').length <= 5);
+  assert.equal(a.options.filter((o) => o.correct).length, 1);
+  assert.equal(val(a.options.find((o) => o.correct).text.vi), 8 * 3 + 12);
+  JSON.parse(JSON.stringify(a.options.filter((o) => !o.correct).map((o) => val(o.text.vi))))
+    .forEach((v) => assert.ok([8 * 3, 8 + 3 + 12].includes(v), 'wrong option ' + v));
+  assert.equal((a.figure.svg.match(/<rect class="book"/g) || []).length, 3, 'three notebooks');
+  assert.equal((a.figure.svg.match(/<g class="pen"/g) || []).length, 1, 'one pen');
+  assert.match(a.figure.svg, />12 nghìn</);
+  assert.match(a.figure.svg, />Minh hoạ</);
+  assert.doesNotMatch(a.figure.svg, />36|36 nghìn/, 'the total is not shown');
+  assert.doesNotMatch(a.prompt.en, /costs a thousand/, 'the letter a is quoted so it is not read as an article');
+  sizes(a.figure.svg).forEach((s) => assert.ok(s >= 22, 'font ' + s));
 });

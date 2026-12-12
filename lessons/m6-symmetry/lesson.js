@@ -246,12 +246,43 @@
     return s;
   })());
 
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 8 Unit 1 "Rigid Transformations and Congruence", CC BY 4.0; words and pictures our own) ---------- */
+  function TH(x, y, vi, en, o) { return T(x, y, vi, en, o).replace(/<text/g, '<text stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"'); }
+  /* why, after the "real" callout: an 8 × 5 grid of 30 px squares (x = 80..320, y = 34..184), axis d at x = 200. The left half is
+   * given (blue); the right half (orange, dashed) is built by counting squares: every vertex has its mirror image as far from d. */
+  var GRID_LEFT = [[200, 64], [140, 64], [110, 124], [170, 154], [200, 154]];
+  var picGridHalf = pic((function () {
+    var s = '', i;
+    for (i = 0; i <= 8; i++) s += '<line class="grid" x1="' + (80 + 30 * i) + '" y1="34" x2="' + (80 + 30 * i) + '" y2="184" stroke="#cbd5e1" stroke-width="1.5"/>';
+    for (i = 0; i <= 5; i++) s += '<line class="grid" x1="80" y1="' + (34 + 30 * i) + '" x2="320" y2="' + (34 + 30 * i) + '" stroke="#cbd5e1" stroke-width="1.5"/>';
+    var right = GRID_LEFT.map(function (p) { return [400 - p[0], p[1]]; });
+    right.forEach(function (p, k) { must(p[0] - 200 === 200 - GRID_LEFT[k][0], 'grid half: mirror point'); });
+    s += '<polygon class="half-given" points="' + GRID_LEFT.map(function (p) { return p.join(','); }).join(' ') + '" fill="' + FILL + '" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<polygon class="half-built" points="' + right.map(function (p) { return p.join(','); }).join(' ') + '" fill="#fed7aa" fill-opacity="0.8" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round"/>';
+    s += ln(200, 16, 200, 202, GREEN, 3.5, '10 7') + L(214, 30, 'd', GREEN, 20);
+    s += ln(110, 124, 290, 124, INK, 2.5, '3 5') + dot(110, 124, 6, BLUE) + dot(290, 124, 6, ORANGE);
+    s += TH(155, 100, '3 ô', '3 squares', { size: 18, weight: 800, fill: INK }) + TH(245, 100, '3 ô', '3 squares', { size: 18, weight: 800, fill: INK });
+    return s;
+  })());
+  /* practice, after p-hex: a regular hexagon drawn with a vertex on top (centre (165, 112), radius 68, KL.svg.onCircle every 60°),
+   * the top vertex red, the other five blue. No axis is drawn. */
+  var HEX_DOTS = [0, 60, 120, 180, 240, 300].map(function (a) { var p = KL.svg.onCircle(165, 112, 68, a); return { x: f(p.x), y: f(p.y), red: a === 0 }; });
+  var picHexRed = pic('<polygon class="hex" points="' + HEX_DOTS.map(function (p) { return p.x + ',' + p.y; }).join(' ') + '" fill="#eff6ff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    HEX_DOTS.map(function (p) { return '<circle class="' + (p.red ? 'v-red' : 'v-blue') + '" cx="' + p.x + '" cy="' + p.y + '" r="' + (p.red ? 10 : 8) + '" fill="' + (p.red ? RED : '#2563eb') + '"/>'; }).join('') +
+    T(318, 118, '? trục', '? axes', { size: 24, weight: 800, fill: PURPLE }));
+  /* apply, after a-rug: the "No entry" sign: a red disc (centre (165, 110), radius 74) with a white 104 × 30 bar whose centre is the
+   * disc's centre. No axis is drawn. */
+  var picNoEntry = pic('<circle cx="165" cy="110" r="77" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+    '<circle class="sign" cx="165" cy="110" r="74" fill="' + RED + '" stroke="#fff" stroke-width="3"/>' +
+    '<rect class="bar" x="113" y="95" width="104" height="30" rx="4" fill="#fff"/>' +
+    T(318, 116, '? trục', '? axes', { size: 24, weight: 800, fill: PURPLE }));
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm6-symmetry',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q('Vì sao gấp tờ giấy hình chữ nhật theo đường chéo lại không khít, còn chữ N quay ngược đầu vẫn là chữ N?',
       'Why does a rectangle folded along its diagonal not fit, while the letter N turned upside down is still an N?'),
@@ -370,8 +401,13 @@
           { type: 'callout', kind: 'model', text: q('Hình trong bài là hình lí tưởng. Chiếc lá, con bướm thật chỉ **gần** đối xứng: hai bên không giống hệt nhau đến từng đường gân.',
             'The pictures here are ideal shapes. A real leaf or butterfly is only **nearly** symmetric: the two sides are not identical down to every vein.') },
           { type: 'callout', kind: 'real', text: q('Người ta dùng đối xứng trong kiến trúc, biển báo, hoa văn vì nhìn cân đối, hài hoà. Muốn cắt chữ T bằng giấy, con chỉ cần gấp đôi tờ giấy và cắt một nửa.',
-            'People use symmetry in buildings, road signs and patterns because it looks balanced. To cut a letter T from paper, fold the sheet in half and cut only half of it.') }
+            'People use symmetry in buildings, road signs and patterns because it looks balanced. To cut a letter T from paper, fold the sheet in half and cut only half of it.') },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 8 Unit 1 "Rigid Transformations and Congruence", CC BY 4.0; words and pictures our own) */
+          { type: 'figure', id: 'm6-sy-chain-grid', svg: picGridHalf,
+            alt: q('Lưới ô vuông có trục đối xứng d ở giữa; nửa hình bên trái và nửa nét đứt dựng thêm bên phải đối xứng qua d, cặp đỉnh xa nhất đều cách trục d đúng 3 ô.', 'Square grid with vertical axis d in the middle; left half and dashed right half drawn across d, with the farthest vertices each 3 squares from d.'),
+            caption: q('Muốn vẽ nửa còn lại, đếm số ô từ mỗi đỉnh tới d, rồi đếm bằng ấy ô sang bên kia.', 'To draw the other half, count the squares from each vertex to d, then count the same number across.') }
         ]
+
       },
 
       /* 4 ---------------------------------------------------------------- */
@@ -456,6 +492,17 @@
             wrongFeedback: q('Đếm hai loại đường: nối hai đỉnh đối diện, và nối trung điểm hai cạnh đối diện.', 'Count two kinds of line: joining opposite vertices, and joining midpoints of opposite sides.'),
             explain: q('3 đường qua hai đỉnh đối diện + 3 đường qua trung điểm hai cạnh đối diện = 6 trục.', '3 lines through opposite vertices + 3 lines through midpoints of opposite sides = 6 axes.') },
 
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 8 Unit 1 "Rigid Transformations and Congruence", CC BY 4.0; words and pictures our own) */
+          { id: 'm6-sy-whatif-hex', type: 'mcq', kind: 'what-if',
+            figure: { svg: picHexRed, alt: q('Hình lục giác đều có một đỉnh trên cùng tô chấm đỏ và năm đỉnh còn lại chấm xanh dương; bên phải ghi ? trục.', 'A regular hexagon with one red vertex at the top and five blue vertices; ? axes on the right.') },
+            prompt: q('Hình lục giác đều có 6 trục đối xứng. Nếu con tô đỏ đúng 1 đỉnh (5 đỉnh còn lại giữ nguyên màu xanh) thì hình mới còn mấy trục đối xứng?', 'A regular hexagon has 6 axes of symmetry. If you colour exactly 1 vertex red (leaving the other 5 blue), how many axes remain?'),
+            options: [
+              { text: q('1 trục', '1 axis'), correct: true, feedback: q('Đúng! Chỉ còn 1 trục đi qua đỉnh đỏ và đỉnh đối diện: gấp theo trục này thì đỉnh đỏ nằm nguyên chỗ cũ, hai bên xanh chồng khít.', 'Right! Only the 1 axis through the red vertex and the opposite vertex keeps the red vertex in place and matches the blue sides.') },
+              { text: q('6 trục', '6 axes'), feedback: q('Khung ngoài vẫn là lục giác đều, nhưng gấp theo 5 trục kia sẽ làm đỉnh đỏ chồng lên đỉnh xanh nên không khít màu.', 'The outline is still a hexagon, but the other 5 folds map the red vertex onto a blue one, so the colours do not match.') },
+              { text: q('0 trục', '0 axes'), feedback: q('Chưa mất hết trục đâu. Nếu gấp theo đường nối đỉnh đỏ với đỉnh đối diện, hai nửa vẫn chồng khít hoàn toàn.', 'Not all axes are lost. Folding along the line from the red vertex to the opposite one still fits exactly.') }
+            ],
+            explain: q('Trục đối xứng phải đưa đỉnh đỏ về chính đỉnh đỏ, nên chỉ còn duy nhất 1 trục đi qua đỉnh đỏ và đỉnh đối diện.', 'An axis must map the red vertex to itself, leaving only the 1 axis through the red vertex and its opposite.') },
+
           { id: 'p-turn-n', type: 'mcq', kind: 'find-error',
             prompt: q('Lan nói: “Chữ N có trục đối xứng, vì quay nửa vòng thì nó vẫn là chữ N.” Lan nhầm ở đâu?', 'Lan says: “N has an axis of symmetry, because after a half-turn it is still an N.” What is Lan\'s mistake?'),
             options: [
@@ -531,7 +578,18 @@
               { text: q('Hoa văn chắc chắn có trục', 'The pattern surely has an axis'), feedback: q('Quay chỉ kiểm tra tâm. Hình bình hành và chữ N quay khít mà vẫn không có trục.', 'Turning only tests for a centre. A parallelogram and the letter N fit after a turn and still have no axis.') },
               { text: q('Hoa văn chắc chắn có 2 trục', 'The pattern surely has 2 axes'), feedback: q('Chưa thử gấp thì chưa biết có trục nào không. Nhiều hình có tâm mà không có trục.', 'Without folding you cannot know about axes. Many shapes have a centre and no axis.') }
             ],
-            explain: q('Quay nửa vòng mà khít cho biết có tâm. Muốn biết có trục, phải thử gấp.', 'A half-turn fit tells you there is a centre. For an axis you must try folding.') }
+            explain: q('Quay nửa vòng mà khít cho biết có tâm. Muốn biết có trục, phải thử gấp.', 'A half-turn fit tells you there is a centre. For an axis you must try folding.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 8 Unit 1 "Rigid Transformations and Congruence", CC BY 4.0; words and pictures our own) */
+          { id: 'm6-sy-apply-sign', type: 'mcq', kind: 'real-world',
+            prompt: q('Biển báo "Cấm đi ngược chiều" gồm hình tròn đỏ và vạch trắng hình chữ nhật nằm ngang, tâm vạch trùng tâm hình tròn. Hỏi biển báo này có bao nhiêu trục đối xứng?', 'A "No Entry" sign is a red circle with a horizontal white rectangle whose centre matches the circle\'s centre. How many axes of symmetry does it have?'),
+            figure: { svg: picNoEntry, alt: q('Biển báo hình tròn đỏ có vạch trắng hình chữ nhật nằm ngang ở chính giữa; bên phải ghi ? trục.', 'A red circular sign with a centered horizontal white rectangle; ? axes on the right.') },
+            options: [
+              { text: q('2 trục', '2 axes'), correct: true, feedback: q('Đúng! Gấp theo đường ngang dọc vạch trắng hoặc đường dọc qua giữa vạch trắng đều chồng khít, giống hình chữ nhật.', 'Right! Folding along the horizontal line or the vertical line through the middle both fit, just like a rectangle.') },
+              { text: q('Vô số trục', 'Infinitely many'), feedback: q('Vô số trục là của hình tròn trơn. Vì có thêm vạch trắng hình chữ nhật ở giữa nên gấp xiên sẽ bị lệch vạch trắng.', 'Infinitely many is for a plain circle. With the white rectangle inside, slanted folds leave the bar askew.') },
+              { text: q('4 trục', '4 axes'), feedback: q('Vạch trắng là hình chữ nhật (dài hơn rộng), không phải hình vuông, nên gấp theo đường chéo 45° không chồng khít.', 'The white bar is a rectangle (longer than it is tall), not a square, so diagonal folds do not fit.') }
+            ],
+            explain: q('Hình tròn có vô số trục, nhưng vạch trắng hình chữ nhật chỉ có 2 trục (ngang và dọc qua tâm), nên cả biển báo có 2 trục đối xứng.', 'A circle has infinitely many axes, but the centered white rectangle has only 2 (horizontal and vertical), so the sign has 2 axes.') }
         ],
         mission: q('Con gấp đôi một tờ giấy, vẽ nửa chữ T hoặc chữ H sát nếp gấp, cắt theo nét vẽ (dùng kéo cẩn thận, nhờ bố mẹ giúp nếu cần) rồi mở ra. Sau đó con viết tên mình bằng chữ in hoa và tìm xem chữ nào có trục, chữ nào có tâm.',
           'Fold a sheet in half, draw half a T or H against the fold, cut along the line (use scissors carefully, ask a parent if needed) and open it. Then write your name in capitals and find which letters have an axis and which have a centre.')

@@ -142,12 +142,33 @@
     '<rect x="150" y="181" width="180" height="8" rx="3" fill="#cbd5e1"/>' +
     '<rect x="20" y="190" width="360" height="10" rx="4" fill="#d6d3d1"/>');
 
+  /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 7 "Angles and Angle Measurement", CC BY 4.0; words and pictures our own) ---------- */
+  /* practice, after p-straight: angle AOB = 120° (vertex O = (200, 186), OA to the right), a blue curved arrow at radius 100 turns
+   * OB back from 120° towards 95° with the label −30°. The new side and the right-angle mark are NOT drawn (the answer stays hidden). */
+  var picClose30 = (function () {
+    var O = { x: 200, y: 186 }, p0 = pt(O.x, O.y, 100, 118), p1 = pt(O.x, O.y, 100, 95), tip = pt(O.x, O.y, 100, 93);
+    var back = pt(O.x, O.y, 88, 97.5), back2 = pt(O.x, O.y, 112, 97.5);
+    return card(ang(O.x, O.y, 0, 120, { len: 140, color: C.obtuse, r: 40 }) +
+      '<path class="turn" d="M' + f1(p0.x) + ',' + f1(p0.y) + ' A100,100 0 0 1 ' + f1(p1.x) + ',' + f1(p1.y) + '" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M' + f1(back.x) + ',' + f1(back.y) + ' L' + f1(tip.x) + ',' + f1(tip.y) + ' L' + f1(back2.x) + ',' + f1(back2.y) + '" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      big(250, 138, '120°', C.obtuse, 24) + big(234, 70, '−30°', '#2563eb', 24) +
+      letter(200, 214, 'O') + letter(344, 214, 'A') + letter(112, 62, 'B'));
+  })();
+  /* apply, after a-corner: a cabinet seen from above, hinge at (90, 160); the door (140 px) is opened 50° from the cabinet edge.
+   * Neither 50° nor a dashed 90° line is drawn: the child compares with a right angle on its own. */
+  var picDoor = card('<rect x="90" y="160" width="220" height="36" rx="4" fill="#fde68a" stroke="#78350f" stroke-width="3"/>' +
+    ang(90, 160, 0, 50, { len: 220, len2: 140, color: MUTED, r: 44, fill: false, sideColor: '#78350f', width: 3 }) +
+    line({ x: 90, y: 160 }, pt(90, 160, 140, 50), '#b45309', 8) +
+    '<circle cx="90" cy="160" r="8" fill="#78350f"/>' +
+    T(262, 84, 'Cánh cửa', 'Door', { size: 22, weight: 800, fill: '#b45309' }) +
+    T(200, 224, 'Mép tủ', 'Cabinet edge', { size: 22, weight: 800, fill: '#78350f' }), 256);
+
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm4-angles',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Cái quạt to và cái quạt nhỏ mở rộng như nhau, góc nào lớn hơn? Con sẽ biết đo góc bằng độ và gọi tên bốn loại góc.', 'A big fan and a small fan open the same amount. Which angle is bigger? Learn to measure angles in degrees and name four kinds.'),
 
@@ -364,7 +385,18 @@
               { text: q('Hà đúng, hai cạnh phải chụm lại', 'Ha is right: sides must close in'), feedback: q('Góc không cần hai cạnh chụm lại. Chỉ cần một đỉnh và hai cạnh, mà lúc 6 giờ vẫn có đủ.', 'The sides do not need to close in. An angle needs one vertex and two sides, and at 6 o\'clock we still have them.') },
               { text: q('Hà sai, đó là góc vuông 90°', 'Ha is wrong: a right angle, 90°'), feedback: q('Góc vuông là lúc 3 giờ. Lúc 6 giờ hai kim mở gấp đôi như thế, tức là 180°.', 'The right angle is at 3 o\'clock. At 6 the hands open twice as wide: 180°.') }
             ],
-            explain: q('Góc bẹt có hai cạnh nằm trên một đường thẳng và bằng 180°.', 'A straight angle has its two sides on one line and is 180°.') }
+            explain: q('Góc bẹt có hai cạnh nằm trên một đường thẳng và bằng 180°.', 'A straight angle has its two sides on one line and is 180°.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 7 "Angles and Angle Measurement", CC BY 4.0; words and pictures our own) */
+          { id: 'm4-ang-whatif-open', type: 'mcq', kind: 'what-if',
+            prompt: q('Góc AOB đang bằng 120°. Nếu khép cạnh OB bớt 30° thì góc AOB thành góc gì?', 'Angle AOB is 120°. If you close side OB by 30°, what kind of angle does AOB become?'),
+            figure: { svg: picClose30, alt: q('Góc AOB mở 120 độ với mũi tên cong cho biết cạnh OB khép bớt 30 độ về phía cạnh OA.', 'Angle AOB open to 120 degrees with a curved arrow showing side OB closing by 30 degrees toward OA.') },
+            options: [
+              { text: q('Góc vuông', 'A right angle'), correct: true, feedback: q('Đúng! Khép bớt 30° thì góc mới là 120° − 30° = 90°, đúng bằng góc vuông.', 'Right! Closing by 30° leaves 120° - 30° = 90°, which is a right angle.') },
+              { text: q('Góc tù', 'An obtuse angle'), feedback: q('120° là góc tù, nhưng khép bớt 30° thì chỉ còn 90°. Đúng 90° là góc vuông.', '120° is obtuse, but closing by 30° leaves 90°. Exactly 90° is a right angle.') },
+              { text: q('Góc nhọn', 'An acute angle'), feedback: q('Góc nhọn phải bé hơn 90°. Ở đây 120° − 30° = 90°, đúng bằng góc vuông.', 'An acute angle is less than 90°. Here 120° - 30° = 90°, a right angle.') }
+            ],
+            explain: q('Góc mới có số đo 120° − 30° = 90°. Góc bằng 90° là góc vuông.', 'The new angle is 120° - 30° = 90°. A 90° angle is a right angle.') }
         ]
       },
 
@@ -400,7 +432,18 @@
               { value: 45, feedback: q('45° là góc nhọn, nhỏ hơn góc trang vở. Con áp ê ke vào góc trang vở sẽ thấy khít.', '45° is acute, smaller than a page corner. Put a set square on the corner: it fits exactly.') }
             ],
             wrongFeedback: q('Con áp ê ke vào góc trang vở xem. Khít với góc ê ke thì đó là góc gì?', 'Put a set square on the corner. If it fits, what angle is it?'),
-            explain: q('Góc trang vở là góc vuông, bằng 90°.', 'The corner of a page is a right angle: 90°.') }
+            explain: q('Góc trang vở là góc vuông, bằng 90°.', 'The corner of a page is a right angle: 90°.') },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 4 Unit 7 "Angles and Angle Measurement", CC BY 4.0; words and pictures our own) */
+          { id: 'm4-ang-apply-door', type: 'mcq', kind: 'real-world',
+            prompt: q('Cánh cửa tủ mở ra như hình. Góc giữa cánh cửa và mép tủ là góc gì?', 'A cabinet door opens as shown. What angle do the door and cabinet edge make?'),
+            figure: { svg: picDoor, alt: q('Nhìn từ trên xuống, cánh cửa tủ mở một góc 50 độ so với mép tủ.', 'Top view of a cabinet door opened at 50 degrees from the cabinet edge.') },
+            options: [
+              { text: q('Góc nhọn', 'An acute angle'), correct: true, feedback: q('Đúng! Áp góc ê ke vào thì cánh cửa nằm lọt trong góc vuông, nên là góc nhọn.', 'Right! Placing a set square shows the door fits inside a right angle, so it is acute.') },
+              { text: q('Góc vuông', 'A right angle'), feedback: q('Góc vuông là khi cánh cửa mở thẳng góc 90° với mép tủ. Ở hình này cửa mở hẹp hơn nhiều.', 'A right angle is when the door opens straight out at 90°. Here the opening is much narrower.') },
+              { text: q('Góc tù', 'An obtuse angle'), feedback: q('Góc tù phải mở rộng hơn góc vuông. Cánh cửa này còn chưa tới góc vuông.', 'An obtuse angle must be wider than a right angle. This door has not reached a right angle yet.') }
+            ],
+            explain: q('Áp góc vuông của ê ke (90°) vào thì cánh cửa nằm lọt bên trong, nên góc giữa cánh cửa và mép tủ là góc nhọn.', 'Comparing with a 90° right angle shows the door fits inside, so the angle between the door and cabinet edge is acute.') }
         ],
         mission: q('Con gấp một tờ giấy làm đôi, rồi gấp đôi lần nữa sao cho nếp gấp chồng khít lên nhau. Góc ở chỗ gấp là một góc vuông. Con cầm tờ giấy đó đi quanh nhà, tìm 2 góc nhọn, 2 góc vuông và 2 góc tù nhé.', 'Fold a sheet of paper in half, then in half again so the fold lies exactly on itself. The folded corner is a right angle. Take it around your home and find 2 acute, 2 right and 2 obtuse angles.')
       },
