@@ -372,6 +372,7 @@
     page.appendChild(h('section.card.course-head', null, [
       progressBar(s, course),
       h('div.row.course-actions', null, [
+        C.lessons(course).length ? h('a.btn.btn-ghost', { href: '#/map/subject/' + (s.next || C.lessons(course)[0]) }, [ui.icon('map',18), text('Bản đồ môn này', 'Subject map', 'span')]) : null,
         s.next ? h('a.btn.btn-primary', { href: '#/lesson/' + s.next, 'data-act': 'course-next' }, [ui.icon('play', 18), text('Học tiếp: ', 'Continue: ', 'span'), bi(KL.nodes[s.next].title, 'span')]) : null,
         h('a.btn' + (s.due ? '' : '.btn-ghost'), { href: '#/review/' + course.id, 'data-act': 'course-review' }, [ui.icon('cards', 18), text('Ôn thẻ môn này', 'Review this subject', 'span'), s.due ? h('span.badge', { text: String(s.due) }) : null]),
         h('a.btn' + (s.open ? '' : '.btn-ghost'), { href: '#/mistakes/' + course.id, 'data-act': 'course-mistakes' }, [ui.icon('bulb', 18), text('Lỗi hay sai của môn này', 'Mistakes in this subject', 'span'), s.open ? h('span.badge', { text: String(s.open) }) : null])
