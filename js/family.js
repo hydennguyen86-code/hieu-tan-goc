@@ -39,7 +39,7 @@
         if (d.roster) return { learners: d.roster, ai: d.ai, aiLocal: d.aiLocal, offline: true };
         // No roster yet and the server did not answer (timeout, network, 5xx): the app falls back to this device
         // only, so say so on the home page. A 404 means the page is not served in family mode: nothing to warn.
-        if (error && error.status !== 404 && error.message !== 'roster') fam.unreachable = true;
+        if (error && error.status !== 404) fam.unreachable = true;
         return null;
       })
       .then(function (body) {
@@ -170,22 +170,119 @@
     name.focus();
   }
 
+  function changePin(main, p) {
+    function field(id, vi, en) {
+      return h('label', null, [bi({vi:vi,en:en}), h('input.text-input', {
+        id:id, type:'password', inputmode:'numeric', required:true, maxlength:6, pattern:'[0-9]{4,6}',
+        autocomplete:id==='pin-old'?'current-password':'new-password'
+      })]);
+    }
+    var msg=h('div',{role:'status'}), save=h('button.btn.btn-primary',{type:'submit'},bi({vi:'Lưu PIN mới',en:'Save new PIN'}));
+    function show(text){ msg.replaceChildren(bi(text)); }
+    var form=h('form.card.profile-create',{'data-view':'change-pin',onsubmit:async function(ev){
+      ev.preventDefault();
+      if(save.disabled) return;
+      var old=form.querySelector('#pin-old').value, pin=form.querySelector('#pin-new').value;
+      if(pin!==form.querySelector('#pin-repeat').value) return show({vi:'Hai lần nhập PIN mới chưa giống nhau.',en:'New PINs do not match.'});
+      if(old===pin) return show({vi:'Chọn PIN khác PIN cũ nhé.',en:'Choose a different PIN.'});
+      save.disabled=true;
+      try {
+        var response=await root.fetch('/api/learner-pin',{method:'POST',cache:'no-store',credentials:'same-origin',
+          headers:{'Content-Type':'application/json',Authorization:'Bearer '+fam.token(p.id)},
+          body:JSON.stringify({current:old,new:pin})});
+        var body=await response.json();
+        if(response.ok && body.who===p.id && body.token){
+          var data=read(); data.sessions=data.sessions||{}; data.sessions[p.id]=body.token; write(data);
+          form.reset();
+          if(form.isConnected){
+            KL.app.route();
+            main.prepend(bi({vi:'Đã đổi PIN. Dùng PIN mới khi đăng nhập trên máy khác.',en:'PIN changed. Use your new PIN on other devices.'},'p','card'));
+          }
+        } else if(response.status===401 && body.error==='Wrong PIN'){
+          show(msgFor({code:'wrong',left:body.left}));
+        } else if(response.status===423){
+          show(msgFor({code:'locked',minutes:Math.ceil(body.seconds/60)}));
+        } else if(response.status===401 || response.status===403){
+          fam.forget(p.id); root.location.hash='#/';
+        } else show({vi:'Chưa đổi được PIN. Hãy thử lại sau.',en:'Could not change PIN. Try again later.'});
+      } catch(e){ show(msgFor({code:'offline'})); }
+      finally { save.disabled=false; }
+    }},[
+      bi({vi:'Đổi PIN của '+p.name,en:'Change PIN for '+p.name},'h2'),
+      bi({vi:'Chọn mã riêng gồm 4–6 chữ số. Các máy khác sẽ cần nhập lại PIN mới.',en:'Choose a private 4–6 digit PIN. Other devices will need the new PIN.'},'p'),
+      field('pin-old','PIN hiện tại','Current PIN'),field('pin-new','PIN mới','New PIN'),field('pin-repeat','Nhập lại PIN mới','Repeat new PIN'),
+      msg,save,h('button.btn',{type:'button',onclick:function(){KL.app.route();}},bi({vi:'Quay lại',en:'Back'}))
+    ]);
+    main.replaceChildren(form);
+    form.querySelector('input').focus();
+  }
+
+  // Update only the visible picker, never replace a PIN form or in-progress lesson.
+  async function refreshRoster(button) {
+    if(!button || !button.isConnected || button.disabled || root.document.hidden) return;
+    button.disabled=true;
+    var status=button.nextElementSibling;
+    var ctl=new AbortController(), timer=root.setTimeout(function(){ctl.abort();},6000);
+    try {
+      var response=await root.fetch('/api/family',{cache:'no-store',credentials:'same-origin',signal:ctl.signal});
+      if(!response.ok) throw new Error('offline');
+      var rows=(await response.json()).learners;
+      if(!button.isConnected || !Array.isArray(rows) || !rows.length) throw new Error('roster');
+      if(JSON.stringify(rows)!==JSON.stringify(fam.learners)){
+        var data=read(); data.roster=rows; write(data);
+        fam.learners=rows; KL.store.roster=rosterOf(rows); KL.store.load(); KL.app.route();
+      } else status.replaceChildren(bi({vi:'Danh sách đã cập nhật.',en:'List up to date.'}));
+    } catch(e){
+      status.replaceChildren(bi({vi:'Đang xem danh sách đã lưu. Kiểm tra mạng rồi thử lại.',en:'Showing the saved list. Check your connection and retry.'}));
+    } finally { root.clearTimeout(timer); button.disabled=false; }
+  }
+
   function hook() {
     lazy();
     var V = KL.views;
+    var home=V.home;
+    V.home=function(main){
+      home(main);
+      var p=KL.store.active(), hello=main.querySelector('.home-hello');
+      if(fam.hosted && p && hello && fam.token(p.id)){
+        hello.after(h('div.row',null,ui.button({vi:'Đổi PIN của con',en:'Change my PIN'}, {
+          act:'learner-change-pin',onClick:function(){changePin(main,p);}
+        })));
+      }
+    };
+    function refreshVisible(){refreshRoster(root.document.querySelector('[data-act="refresh-roster"]'));}
+    if(fam.hosted){
+      root.addEventListener('online',refreshVisible);
+      root.addEventListener('pageshow',refreshVisible);
+      root.document.addEventListener('visibilitychange',refreshVisible);
+      root.setInterval(refreshVisible,30000);
+    }
     var pick = V.pickProfile;
     V.pickProfile = function (p, main) {
       if (!fam.needsPin(p.id)) { pick(p, main); return; }
       fam.pinCard(main, p.id, p.name, function () {
         KL.store.setActive(p.id);
         Promise.resolve(KL.goldSync && KL.goldSync.onOpen()).then(function () { root.location.hash = '#/home'; KL.app.route(); });
-      }, function () { KL.app.route(); });
+      }, function () { KL.app.route(); }, {
+        vi:'Sau khi vào, con có thể chọn “Đổi PIN của con” trên trang chủ.',
+        en:'Once signed in, choose “Change my PIN” on the home page.'
+      });
     };
     var profiles = V.profiles;
     V.profiles = function (main) {
+      if(fam.unreachable && !fam.hosted){
+        main.replaceChildren(h('section.center-col.card',null,[
+          bi({vi:'Chưa tải được danh sách gia đình. Kiểm tra mạng để tìm hồ sơ của con.',en:'Family list unavailable. Check your connection to find your profile.'},'p'),
+          ui.button({vi:'Thử lại',en:'Retry'},{onClick:function(){root.location.reload();}})
+        ]));
+        return;
+      }
       profiles(main);
       if (!fam.hosted) return;
       var col = main.querySelector('.center-col') || main;
+      var refresh=ui.button({vi:'Cập nhật danh sách',en:'Refresh list'},{act:'refresh-roster',onClick:refreshVisible});
+      col.appendChild(h('div.row',null,[refresh,h('span.small',{role:'status'})]));
+      refreshRoster(refresh);
       var create = ui.button(KL.t('learnerCreate'), { kind: 'primary', act: 'family-new-learner', onClick: function () {
         fam.pinCard(main, 'parent', KL.i18n.plain(KL.t('learnerCreate')), function () { createLearner(main); }, function () { KL.app.route(); },
           { vi: 'Bước 1: Bố mẹ nhập mã của mình. Bước 2: đặt tên, lớp và mã PIN mới cho bé.', en: 'Step 1: the parent enters their PIN. Step 2: choose the child’s name, grade and new PIN.' });

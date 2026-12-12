@@ -136,6 +136,26 @@ class FamilyMode(unittest.TestCase):
         self.login("p7", "1111")
         self.assertEqual(self.request("POST", "/api/login", body={"who": "p3", "pin": 2222})[0], 401, "PIN must be text")
 
+    def test_learner_pin_rotation(self):
+        first, other = self.login("p7", "1111"), self.login("p7", "1111")
+        parent = self.login("parent", "9999")
+        route = "/api/learner-pin"
+        data = {"current": "1111", "new": "028501"}
+        self.assertEqual(self.request("POST", route, parent, data)[0], 403)
+        self.assertEqual(self.request("POST", route, first, dict(data, who="p3"))[0], 400)
+        self.assertEqual(self.request("POST", route, first, dict(data, current="8888"))[0], 401)
+        self.assertEqual(self.request("POST", route, first, dict(data, new="1111"))[0], 400)
+        before = self.fam.learners()
+        status, reply = self.request("POST", route, first, data)
+        self.assertEqual(status, 200)
+        self.assertEqual(self.fam.learners(), before)
+        self.assertEqual(self.fam.whoami("Bearer " + reply["token"]), "p7")
+        self.assertIsNone(self.fam.whoami(other["Authorization"]))
+        self.assertEqual(self.fam.login("p7", "1111")[0], 401)
+        self.login("p3", "2222")
+        self.login("p7", "028501")
+        self.assertEqual(self.fam.whoami(parent["Authorization"]), "parent")
+
     def test_progress_scope(self):
         kali, soda, parent = self.login("p7", "1111"), self.login("p3", "2222"), self.login("parent", "9999")
         self.assertEqual(self.request("GET", "/api/progress/p7")[0], 401)

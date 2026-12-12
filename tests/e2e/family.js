@@ -149,6 +149,9 @@ async function main() {
     assert.ok(await friend.$('[data-lesson="m3-fractions"]'), 'grade-3 lessons are listed');
     assert.equal(await friend.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
 
+    const waiting = await device({width:390,height:844});
+    await waiting.waitForSelector('[data-act="refresh-roster"]:enabled');
+    assert.ok(!(await names(waiting)).includes('Minh'));
     // 7) Only the parent can add a learner using the profile picker.
     const status = await friend.evaluate(async pid => {
       const response = await fetch('/api/learners', { method: 'POST',
@@ -179,6 +182,22 @@ async function main() {
     const homeText = await friend.textContent('.home');
     assert.match(homeText, /Toán 9/, 'a grade 9 learner sees the grade 9 courses');
 
+    await waiting.evaluate(()=>window.dispatchEvent(new Event('online')));
+    const refreshed = waiting.locator('.profile-card').filter({hasText:'Minh'});
+    await refreshed.waitFor({timeout:5000});
+    await friend.click('[data-act="learner-change-pin"]');
+    await friend.fill('#pin-old','6688');
+    await friend.fill('#pin-new','017234');
+    await friend.fill('#pin-repeat','017234');
+    await friend.click('[data-view="change-pin"] button[type="submit"]');
+    await friend.waitForSelector('.home',{timeout:5000});
+    await refreshed.click();
+    await enterPin(waiting,'6688');
+    await waiting.waitForSelector('[data-pin-error="wrong"]',{timeout:5000});
+    await enterPin(waiting,'017234');
+    await waiting.waitForSelector('.home',{timeout:5000});
+    assert.equal(await waiting.evaluate(()=>KL.store.active().id),await friend.evaluate(()=>KL.store.active().id));
+    await L.assertNoHScroll(waiting,'learner PIN');
     assert.deepEqual(pages.map(p => p.errors).flat(), []);
     console.log('Family mode passed: PIN sign-in, cross-device sync, parent read-only view, server key status, PIN change sign-out, new friend, parent-created learner.');
   } finally {

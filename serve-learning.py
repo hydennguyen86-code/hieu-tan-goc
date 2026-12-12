@@ -157,6 +157,14 @@ class LearningHandler(gold.GoldHandler):
         if who is None:
             self.respond(401, {"error": "Unauthorized"})
             return True
+        if path == "/api/learner-pin" and self.command == "POST":
+            body = self.json_body(1024)
+            if body is not None:
+                try:
+                    self.respond(*fam.change_pin(self.headers.get("Authorization"), body))
+                except OSError:
+                    self.respond(503, {"error": "PIN change unavailable"})
+            return True
         if path == "/api/learners" and self.command == "POST":
             if who != family.PARENT:
                 self.respond(403, {"error": "Unauthorized"})

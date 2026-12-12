@@ -222,8 +222,41 @@ class Family:
         return hashlib.sha256(("pin|" + person["id"] + "|" + person["pin"]).encode()).hexdigest()[:16]
 
     # ----- sign in -----
-    def login(self, who, pin):
-        """Returns (status, payload). 200 {token, who}; 401 wrong; 423 locked {seconds}; 404 unknown person."""
+    def change_pin(self, authorization, body):
+        """Rotate only the signed-in learner's PIN and revoke even sessions from older PINs."""
+        with self.lock:
+            who = self.whoami(authorization)
+            if not who or who == PARENT:
+                return 403, {"error": "Forbidden"}
+            if not isinstance(body, dict) or set(body) != {"current", "new"}:
+                return 400, {"error": "Invalid"}
+            new = body["new"]
+            if not isinstance(new, str) or not re.fullmatch(r"[0-9]{4,6}", new) or new == body["current"]:
+                return 400, {"error": "Invalid"}
+            person = self.people()[who]
+            status, result = self._verify_pin(who, body["current"])
+            if status != 200:
+                return status, result
+            lines = self.pin_file.read_text(encoding="utf-8").splitlines(keepends=True)
+            if self.problems or self.pin_file.stat().st_mtime_ns != self._mtime:
+                return 409, {"error": "Reload"}
+            for i, line in enumerate(lines):
+                if line.lstrip().startswith("#") or "|" not in line:
+                    continue
+                if fold(line.split("|")[0].strip()) == fold(person["name"]):
+                    lines[i] = line.rsplit("|", 1)[0] + "| " + new + ("\n" if line.endswith("\n") else "")
+                    break
+            else:
+                return 409, {"error": "Reload"}
+            remaining = {k: v for k, v in self.sessions.items() if v["who"] != who}
+            write_private(self.sessions_path, json.dumps(remaining))
+            self.sessions = remaining
+            write_private(self.pin_file, "".join(lines))
+            self._mtime = None
+            return self.login(who, new)
+
+    def _verify_pin(self, who, pin):
+        """Returns (status, payload). 200 internal person record; 401 wrong; 423 locked {seconds}; 404 unknown person."""
         with self.lock:
             person = self.people().get(who) if isinstance(who, str) else None
             if person is None:
@@ -237,6 +270,13 @@ class Family:
                 self.fails[who] = (0, now + LOCK_SECONDS) if fails >= MAX_FAILS else (fails, 0)
                 return 401, {"error": "Wrong PIN", "left": max(0, MAX_FAILS - fails) if fails < MAX_FAILS else 0}
             self.fails.pop(who, None)
+            return 200, person
+
+    def login(self, who, pin):
+        with self.lock:
+            status, person = self._verify_pin(who, pin)
+            if status != 200:
+                return status, person
             token = secrets.token_urlsafe(32)
             digest = hashlib.sha256(token.encode()).hexdigest()
             self.sessions = {**self.sessions, digest: {"who": who, "mark": self._pin_mark(person),
