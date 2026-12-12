@@ -88,7 +88,7 @@ test('atlasModelPairs keeps all 18 baseline models plus unique new pairs without
   const pairs = KL.atlasModelPairs();
   const keys = pairs.map((p) => [p[0], p[1]].sort().join('|'));
   assert.equal(new Set(keys).size, pairs.length, 'Duplicate pair detected');
-  assert.equal(pairs.length, 30, `Expected 30 unique pairs (18 baseline + 12 new), got ${pairs.length}`);
+  assert.equal(pairs.length, 33, `Expected 33 unique pairs, got ${pairs.length}`);
   for (const [a, b] of pairs) {
     assert.ok(KL.nodes[a], `Unknown node ${a}`);
     assert.ok(KL.nodes[b], `Unknown node ${b}`);
@@ -298,4 +298,23 @@ test('Lô 06 · 12 b7-growth + m7-data-problems: zero baseline, tallest at week 
   const fs = require('node:fs');
   const src = fs.readFileSync(require('node:path').join(__dirname, '..', 'js/atlas.js'), 'utf8');
   assert.ok(src.includes("'b7-growth|m7-data-problems'"), 'Missing pairPrompts for 12');
+});
+
+test('Sector count, aligned rulers and conserved area at every slider position', () => {
+  const env=loadAtlas();
+  for(const {n,svg} of runModelStates(env,'m7-probability','m7-rational').states){
+    assert.equal((svg.match(/A84 84 /g)||[]).length,8);
+    assert.equal((svg.match(/fill="white"/g)||[]).length,n);
+    assert.ok(svg.includes((n/8*100)+'%'));
+  }
+  for(const {n,svg} of runModelStates(env,'p6-measuring','m6-fractions').states){
+    assert.equal((svg.match(/<circle /g)||[]).length,2);
+    assert.ok(svg.includes(n+'/5 cm') && svg.includes(2*n+'/10 cm'));
+    assert.equal(svg.split('cx="'+(40+56*n)+'"').length,3);
+  }
+  for(const {n,svg} of runModelStates(env,'m8-identities','m8-factoring').states){
+    const areas=Array.from(svg.matchAll(/<rect [^>]*width="(\d+)" height="(\d+)" [^>]*fill="#(?:92bdfd|65d6b7)"/g), m=>m[1]*m[2]/225);
+    assert.equal(areas[0]+areas[1],36-n*n);
+    assert.equal(areas[2]+areas[3],36-n*n);
+  }
 });

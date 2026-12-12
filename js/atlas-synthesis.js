@@ -174,6 +174,14 @@
     if(across[grade]) items.push({id:across[grade],course:'cross'});
     return items.concat(content.filter(function(d){return d.grade===grade;}));
   }
+  function thumbnail(id){
+      var art=diagrams[id].art;
+      return art ? sketch(id,Object.keys(art)[0]) : {
+        chemistry:'⚛', life:'☀', garden:'6 × 4', water:'❄', weather:'°C',
+        ratio:'2 ∶ 8', plant:'CO₂', stop:'m/s'
+      }[id];
+  }
+
   KL.synthesisIndex=function(grade) {
     var items=entries(grade);
     if(!items.length) return null;
@@ -208,7 +216,7 @@
       var words=[title,map.title,map.note].concat(map.nodes.map(function(n){return n[3];}),map.edges.map(function(e){return e[2];}));
       var term=normalize(words.map(function(t){return t.vi+' '+t.en;}).join(' '));
       var link=h('a.syn-index-entry',{href:'#/map/'+route+'/'+item.id,'data-search':term,'data-course':course},[
-        bi(title,'span'),bi(map.title,'strong'),ui.icon('next',20)
+        h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(item.id)),bi(title,'span'),bi(map.title,'strong'),ui.icon('next',20)
       ]);
       list.appendChild(link);
     });
@@ -250,11 +258,7 @@
       }
     }
     ids.forEach(function(id,i){
-      var art=diagrams[id].art;
-      var thumb=art ? sketch(id,Object.keys(art)[0]) : {
-        chemistry:'⚛', life:'☀', garden:'6 × 4', water:'❄', weather:'°C',
-        ratio:'2 ∶ 8', plant:'CO₂', stop:'m/s'
-      }[id];
+      var thumb=thumbnail(id);
       list.appendChild(h('button.syn-choice',{type:'button','data-topic':id,onclick:function(){select(id,true);}},[
         h('span.syn-thumb',{'aria-hidden':'true'},thumb || String(i+1)),bi(diagrams[id].title)
       ]));
@@ -267,6 +271,8 @@
 
   // Reuse the actual lab in a disclosure. Opening it cannot change lesson progress.
   var experiments={
+    s40:['m7-probability','m7-rational'],s44:['p7-reflection','m7-angles'],
+    s51:['p6-measuring','m6-fractions'],s52:['m8-identities','m8-factoring'],
     chemistry:['c7-atom','c7-elements'],life:['b7-photosynthesis','p7-light-shadow'],
     water:['s3-heat','m3-measure'],weather:['s3-heat','m3-measure'],garden:['m3-perimeter-area','m3-mul-div'],
     ratio:['m7-proportion','m7-proportional'],stop:['p7-speed','p7-braking'],plant:['b7-plant-transport','b7-photosynthesis'],

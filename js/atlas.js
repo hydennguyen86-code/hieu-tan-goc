@@ -156,6 +156,10 @@
   };
   // Pair-keyed prompts for cross-subject models so shared lessons keep distinct questions.
   var pairPrompts = {
+    'm6-fractions|p6-measuring':{
+      'p6-measuring':['Thước nào đo được khoảng nhỏ hơn?', 'Which ruler can measure a smaller interval?'],
+      'm6-fractions':['Vì sao 3/5 và 6/10 chỉ cùng một điểm?', 'Why do 3/5 and 6/10 mark the same point?']
+    },
     'm3-data-tables|s3-plant-parts': {
       's3-plant-parts': ['Ở ngày đang chọn, cây có rễ, thân và mấy lá thật?', 'On the chosen day, how many true leaves do you see beside roots and stem?'],
       'm3-data-tables': ['Hàng ngày đang chọn và cột số lá cắt nhau ở số nào?', 'Which number sits where the chosen day row meets the leaf column?']

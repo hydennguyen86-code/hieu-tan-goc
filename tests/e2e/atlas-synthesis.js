@@ -6,6 +6,13 @@ const L = require('./lib');
   try {
     page.setDefaultTimeout(5000);
     await L.pickProfile(page,'p7');
+    await page.evaluate(()=>{
+      window.testProfiles={3:'p3',7:'p7'};
+      for(const g of [4,5,6,8,9]) {
+        const p=KL.store.createProfile('Test '+g,g);
+        window.testProfiles[g]=p.id;
+      }
+    });
     const maps=[
       ['chemistry','subject/c7-atom',8,7],['life','cross/7',7,7],
       ['stop','subject/p7-speed',4,4],['ratio','subject/m7-proportion',4,4],
@@ -18,7 +25,7 @@ const L = require('./lib');
     ])));
     const lessons=new Set();
     for (const [kind,hash,count,edges,grade] of maps) {
-      if(grade) await page.evaluate(g=>KL.store.setActive('p'+g),grade);
+      if(grade) await page.evaluate(g=>KL.store.setActive(window.testProfiles[g]),grade);
       if(kind==='garden') await page.evaluate(()=>KL.store.setActive('p3'));
       await page.evaluate(hash=>{location.hash='#/map/'+hash;},hash);
       const frame=page.locator('[data-summary-map="'+kind+'"]');
@@ -92,7 +99,7 @@ const L = require('./lib');
     await page.setViewportSize({width:390,height:844});
     for (const id of lessons) {
       await page.evaluate(id=>{
-        KL.store.setActive('p'+KL.nodes[id].grade);
+        KL.store.setActive(window.testProfiles[KL.nodes[id].grade]);
         const p=KL.store.active();
         p.unlockAll=true;
         KL.STEPS.slice(0,3).forEach(step=>KL.mastery.stepDone(p,id,step));

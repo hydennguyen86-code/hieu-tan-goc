@@ -583,6 +583,44 @@
         'Assumed plant height data (axis starts at 0 cm). Week '+n+': height is '+hNow+' cm, up +'+dh+' cm from week '+(n-1)+'. '+cmpEn+' Height gain reflects growth rather than full development, and no outside cause is assumed.');
     });
 
+  register('m7-probability','m7-rational',B('Vẫn ba màu, cơ hội có đổi không?','Three colours. Do the odds change?'),
+    B('Số phần xanh trong 8 phần bằng nhau','Blue sectors out of 8 equal sectors'),[1,6,1,3],function(n){
+      var wheel=repeat(8,function(i){
+        function at(j){var a=j*Math.PI/4;return (108+84*Math.sin(a))+' '+(111-84*Math.cos(a));}
+        var fill=i<n?blue:i===7?teal:'#f7b54a';
+        return '<path d="M108 111 L'+at(i)+' A84 84 0 0 1 '+at(i+1)+'Z" fill="'+fill+'" stroke="white" stroke-width="2"/>'+
+          (i<n?dot(108+59*Math.sin((i+.5)*Math.PI/4),111-59*Math.cos((i+.5)*Math.PI/4),4,'white'):'');
+      });
+      return pair(wheel+dot(108,111,6,ink)+text(270,81,n+' / 8',blue)+text(270,111,'=',ink)+text(270,142,n*12.5+'%',blue),
+        'Kim quay công bằng. Có '+n+' phần xanh có chấm trắng trong 8 phần bằng nhau. Xác suất trúng màu xanh là '+n+'/8, tức '+String(n*12.5).replace('.',',')+'%.',
+        'On a fair spin, '+n+' of 8 equal sectors are blue with white dots. The probability of blue is '+n+'/8, or '+n*12.5+'%.');
+    });
+
+  register('p6-measuring','m6-fractions',B('Thêm vạch chia, điểm đo có đổi chỗ?','More ticks. Does the point move?'),
+    B('Số khoảng tính từ 0 trên thước trên','Intervals from zero on the top ruler'),[1,5,1,3],function(n){
+      function ruler(y,k,c){
+        var x=40+56*n;
+        return box(40,y,280,32,'#e8eff9',4)+box(40,y,56*n,32,c,3)+
+          repeat(k+1,function(i){return line(40+i*280/k,y,40+i*280/k,y+17,ink,2);})+
+          dot(x,y,6,'#c13c24')+text(40,y+57,'0')+text(300,y+57,'1 cm')+text(165,y+57,(n*k/5)+'/'+k+' cm',ink);
+      }
+      return pair(line(40+56*n,18,40+56*n,68,'#c13c24',2)+line(40+56*n,99,40+56*n,146,'#c13c24',2)+ruler(32,5,'#8ac5ff')+ruler(139,10,'#80ded0'),
+        'Hai chấm đỏ thẳng hàng. Mỗi khoảng trên được chia đôi ở thước dưới nên '+n+'/5 cm = '+2*n+'/10 cm.',
+        'The red dots line up. Each top interval is split in two below, so '+n+'/5 cm = '+2*n+'/10 cm.');
+    });
+
+  register('m8-identities','m8-factoring',B('Cắt một góc, diện tích còn bao nhiêu?','What area remains after cutting off a corner?'),
+    B('Cạnh hình vuông bị cắt (cm)','Side of the removed square (cm)'),[1,5,1,2],function(n){
+      var u=15,d=(6-n)*u,t=n*u;
+      return pair(text(77,29,'6² − '+n+'²')+text(249,29,'('+6+' − '+n+')('+6+' + '+n+')')+
+        box(32,57,d,t,'#92bdfd')+box(32,57+t,90,d,'#65d6b7')+
+        '<rect x="'+(32+d)+'" y="57" width="'+t+'" height="'+t+'" fill="#fff4ed" stroke="'+amber+'" stroke-dasharray="4 3"/>'+
+        text(144,109,'=')+box(166,102-d/2,90,d,'#65d6b7')+box(256,102-d/2,t,d,'#92bdfd')+
+        text(180,190,'36 − '+n*n+' = '+(6-n)+' × '+(6+n)+' = '+(36-n*n)+' cm²'),
+        'Cạnh ban đầu luôn là 6 cm. Xoay mảnh xanh lam rồi ghép vào bên phải. Hai mảnh giữ nguyên diện tích, được hình chữ nhật '+(6-n)+' cm × '+(6+n)+' cm.',
+        'The original side stays at 6 cm. Rotate the blue piece and move it to the right. The same area forms a '+(6-n)+' cm × '+(6+n)+' cm rectangle.');
+    });
+
   KL.atlasModelPairs = function () {
     return Array.from(models.keys(),function(k){return k.split('|');});
   };

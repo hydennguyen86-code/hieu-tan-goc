@@ -26,3 +26,15 @@ Trang Hành trình cho tìm theo tên môn, câu hỏi và nội dung các nút,
 - Đọc từng đường theo chiều mũi tên thành một câu đúng. Mặc định đi xuống. Trường `upward` liệt kê chỉ số đường đi ngược, đếm từ 0 theo hàng rồi theo cột. Ở s29, O₂ đi xuống từ phổi tới mô, CO₂ đi lên theo chiều ngược lại. Không dùng hướng này để biểu diễn thứ tự mở bài.
 - Thử ẩn lời nối và kể lại bằng hình. Bấm từng dấu hỏi rồi kiểm tra câu vận dụng. Chỉ ghép một mô hình trong `experiments` khi thao tác thực sự giúp kiểm chứng hoặc mở rộng ý trong sơ đồ.
 - Chạy thêm `node --test tests/synthesis-content.test.js` và `node tests/e2e/synthesis-index.js`. Kiểm tra tìm kiếm, đường dẫn sau khi tải lại và đổi môn. Dùng hồ sơ thử.
+
+## Kiểm tra mô hình gắn với sơ đồ
+
+Mỗi thanh kéo cần nêu rõ đại lượng thay đổi và giữ cố định các đại lượng còn lại. Kiểm tra cả hai đầu và từng nấc ở giữa. Đo trên hình thay vì chỉ đối chiếu lời giải.
+
+| Sơ đồ | Điều bé có thể tự kiểm |
+| --- | --- |
+| s40 · Xác suất | Vòng quay luôn có 8 phần bằng nhau và 3 màu. Đếm phần có chấm trắng rồi đối chiếu với phân số và phần trăm. |
+| s51 · Độ chia và phân số | Hai thước cùng mốc 0 và cùng độ dài 1 cm. Hai điểm đánh dấu phải thẳng hàng ở cả 5 vị trí. |
+| s52 · Hiệu hai bình phương | Cạnh hình vuông ban đầu giữ ở 6 cm. Hai mảnh sau khi chuyển chỗ có tổng diện tích bằng 36 − b² cm². |
+
+Dùng `tests/atlas-models-neon.test.js` để kiểm tra các giá trị và diện tích. Trong `tests/e2e/atlas-synthesis.js`, tạo hồ sơ thử đúng lớp và dùng ID do kho hồ sơ cấp. Tránh giả định mọi lớp đã có hồ sơ mặc định.
