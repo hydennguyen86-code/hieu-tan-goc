@@ -206,9 +206,39 @@
     F(300, 190, '1 = 0,5 · 4 − 1', 18, GREEN) + F(232, 82, '(4; 1)', 18, GREEN), 220);
 
   /* ================= BÀI ================= */
+  /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 3 "Linear Relationships", CC BY 4.0; words and pictures our own) */
+  /* why: the table of y = 2x + 1 for x = −1, 0, 1, 2, then the same four pairs as points: own grid, origin (268, 152), 26 px per unit */
+  var picTableLine = (function () {
+    var O = { x: 268, y: 152 }, U = 26, s = '', i, rows = [-1, 0, 1, 2];
+    function px(x) { return +(O.x + x * U).toFixed(1); }
+    function py(y) { return +(O.y - y * U).toFixed(1); }
+    s += F(85, 36, 'y = 2x + 1', 20, BLUE);
+    s += '<rect x="20" y="50" width="130" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>' + F(45, 72, 'x', 18) + F(110, 72, 'y', 18) +
+      '<line x1="70" y1="50" x2="70" y2="200" stroke="#94a3b8" stroke-width="1.5"/>';
+    rows.forEach(function (x, k) {
+      var y0 = 80 + k * 30;
+      s += '<rect class="row" data-x="' + x + '" data-y="' + (2 * x + 1) + '" x="20" y="' + y0 + '" width="130" height="30" fill="none" stroke="#94a3b8" stroke-width="1.5"/>' +
+        F(45, y0 + 22, String(x).replace('-', '−'), 18) + F(110, y0 + 22, String(2 * x + 1).replace('-', '−'), 18, BLUE);
+    });
+    s += '<path d="M158,124 L184,124 M175,117 L184,124 L175,131" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    for (i = -2; i <= 4; i++) s += '<line x1="' + px(i) + '" y1="14" x2="' + px(i) + '" y2="204" stroke="#e2e8f0" stroke-width="1"/>';
+    for (i = -1; i <= 5; i++) s += '<line x1="194" y1="' + py(i) + '" x2="386" y2="' + py(i) + '" stroke="#e2e8f0" stroke-width="1"/>';
+    s += '<line x1="194" y1="' + O.y + '" x2="386" y2="' + O.y + '" stroke="' + INK + '" stroke-width="2"/><line x1="' + O.x + '" y1="206" x2="' + O.x + '" y2="12" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<line class="lf-line" x1="' + px(-1.4) + '" y1="' + py(-1.8) + '" x2="' + px(2.1) + '" y2="' + py(5.2) + '" stroke="' + BLUE + '" stroke-width="3.5"/>';
+    rows.forEach(function (x) { s += '<circle class="lf-pt" data-x="' + x + '" data-y="' + (2 * x + 1) + '" cx="' + px(x) + '" cy="' + py(2 * x + 1) + '" r="6" fill="#1e3a8a"/>'; });
+    s += '<g stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + F(px(0) - 8, py(1) - 6, '(0; 1)', 18, INK, 'end') + F(O.x + 8, O.y + 20, 'O', 18, MUTED, 'start') + '</g>';
+    return card(s, 220);
+  })();
+  /* practice what-if: f(x) = −2x + 5, f(−3) = 11 → g(x) = 2x + 5, g(−3) = ? */
+  var picValueA = card(F(200, 36, 'a: −2 → 2', 20, ORANGE) +
+    box(22, 54, 150, 112, '#dbeafe', BLUE) + F(97, 100, 'f(x) = −2x + 5', 19, BLUE) + F(97, 140, 'f(−3) = 11', 19, BLUE) +
+    '<path d="M180,110 L220,110 M211,103 L220,110 L211,117" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<rect x="228" y="54" width="150" height="112" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+    F(303, 100, 'g(x) = 2x + 5', 19, ORANGE) + F(303, 140, 'g(−3) = ?', 19, ORANGE), 220);
+
   KL.registerLesson({
     id: 'm8-linear-function',
-    version: 4,
+    version: 5,
     minutes: 24,
     summary: q(
       'Hàm số bậc nhất có dạng y = ax + b với a khác 0. Con đọc được a và b, tính giá trị, vẽ đường thẳng qua hai điểm và dùng nó tính tiền taxi.',
@@ -313,6 +343,12 @@
                 }
               ]
             }
+          },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 3 "Linear Relationships", CC BY 4.0; words and pictures our own) */
+          {
+            type: 'figure', id: 'm8-lf-chain-table-line', svg: picTableLine,
+            alt: q('Bảng bốn cặp (x; y) của hàm số y = 2x + 1 bên trái, mũi tên sang bốn điểm thẳng hàng nối thành đường thẳng đi qua (0; 1) bên phải.', 'Table of four (x, y) pairs for y = 2x + 1 on the left, arrow to four collinear points forming a line through (0, 1) on the right.'),
+            caption: q('Mỗi cặp (x; y) trong bảng là một điểm trên mặt phẳng; các điểm của hàm số bậc nhất luôn thẳng hàng.', 'Each (x, y) pair in the table plots a point; points of a linear function always lie on one straight line.')
           }
         ]
       },
@@ -488,6 +524,18 @@
               { text: q('Giải phương trình −2x + 5 = 12', 'Solve the equation −2x + 5 = 12'), feedback: q('Đây chính là phương trình bậc nhất một ẩn ở bài trước.', 'That is exactly a first degree equation in one unknown.'), correct: true },
               { text: q('Thay x = 12 vào công thức rồi tính y', 'Put x = 12 into the formula and compute y'), feedback: q('12 là giá trị của y, không phải của x.', '12 is the value of y, not of x.') },
               { text: q('Cộng 5 vào 12 rồi chia cho −2', 'Add 5 to 12, then divide by −2'), feedback: q('Phải trừ 5 khỏi 12 trước, được 7 rồi mới chia cho −2.', 'Subtract 5 from 12 first to get 7, then divide by −2.') }
+            ]
+          },
+          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương VII, Bài 28, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+          {
+            id: 'm8-lf-whatif-value-a', type: 'mcq', kind: 'what-if', skills: ['compute', 'reason'],
+            figure: { alt: q('Thẻ trái ghi f(x) = −2x + 5 với f(−3) = 11; mũi tên đổi a từ −2 sang 2 tới thẻ phải ghi g(x) = 2x + 5 với g(−3) = ?.', 'Left card shows f(x) = −2x + 5 with f(−3) = 11; arrow changes a from −2 to 2 to right card showing g(x) = 2x + 5 with g(−3) = ?.'), svg: picValueA },
+            prompt: q('Cho f(x) = −2x + 5 có f(−3) = 11. Nếu đổi a = −2 thành a = 2 để thành g(x) = 2x + 5, thì g(−3) bằng bao nhiêu?', 'Given f(x) = −2x + 5 with f(−3) = 11, if a = −2 changes to a = 2 to make g(x) = 2x + 5, what is g(−3)?'),
+            explain: q('Thay x = −3 vào g(x) = 2x + 5: g(−3) = 2·(−3) + 5 = −6 + 5 = −1.', 'Substitute x = −3 into g(x) = 2x + 5: g(−3) = 2·(−3) + 5 = −6 + 5 = −1.'),
+            options: [
+              { text: q('−1', '−1'), feedback: q('Đúng! Thay x = −3 vào g(x) = 2x + 5 ta có 2·(−3) + 5 = −6 + 5 = −1.', 'Right! Plugging x = −3 into g(x) = 2x + 5 gives 2·(−3) + 5 = −6 + 5 = −1.'), correct: true },
+              { text: q('11', '11'), feedback: q('11 là giá trị của f(−3) khi a = −2. Khi a = 2 thì 2·(−3) = −6 âm, không phải +6.', '11 is f(−3) when a = −2. With a = 2, 2·(−3) = −6 is negative, not +6.') },
+              { text: q('−11', '−11'), feedback: q('Đổi dấu hệ số a không làm đổi dấu của cả kết quả. Ta cộng −6 + 5 = −1, không phải −11.', 'Flipping the sign of a does not flip the whole result. Adding −6 + 5 gives −1, not −11.') }
             ]
           }
         ]

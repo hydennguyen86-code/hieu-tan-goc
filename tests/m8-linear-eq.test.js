@@ -94,7 +94,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row for Bài 25', () => {
   const node = KL.nodes['m8-linear-eq'];
   assert.equal(L.id, 'm8-linear-eq');
-  assert.equal(L.version, 4);   // v2: c-transpose and p-error gates now test the error; v3: figure text raised to 18
+  assert.equal(L.version, 5);   // v2: c-transpose and p-error gates now test the error; v3: figure text raised to 18; v5: nguồn mở đợt 3
   assert.equal(node.grade, 8);
   assert.equal(node.subject, 'math');
   assert.equal(node.owner, 'Qoder-dot11');
@@ -169,14 +169,14 @@ test('why: four titled chains and four checks, blocks inside the 3-14 limit', ()
       'Hai quy tắc biến đổi hai vế', 'Bốn bước đưa về dạng ax + b = 0'].join(' | '));
 });
 
-test('practice has 7 questions with the required kinds; apply has 4; review 8 cards', () => {
+test('practice has 8 questions with the required kinds; apply has 4; review 8 cards', () => {
   const pr = plain(S.practice.questions);
   assert.ok(pr.length >= 4 && pr.length <= 8, 'practice ' + pr.length);
   const kinds = pr.map((q) => q.kind);
   assert.ok(kinds.indexOf('find-error') >= 0 && kinds.indexOf('what-if') >= 0 && kinds.indexOf('connect') >= 0);
   assert.equal(kinds.filter((k) => k === 'compute').length <= 2, true);
   assert.deepEqual(pr.map((q) => q.id).join(),
-    ['p-form', 'p-sol', 'p-error', 'p-whatif', 'p-order', 'p-connect', 'p-clear'].join());
+    ['p-form', 'p-sol', 'p-error', 'p-whatif', 'p-order', 'p-connect', 'p-clear', 'm8-le-whatif-change-term'].join());
   const ap = plain(S.apply.questions);
   assert.ok(ap.length >= 2 && ap.length <= 5);
   assert.deepEqual(ap.map((q) => q.id).join(), ['a-rate', 'a-rate-num', 'a-taxi', 'a-temp'].join());
@@ -987,4 +987,24 @@ test('the lesson stays inside its own files and names only its own widget', () =
   assert.ok(!/[\u{1D400}-\u{1D7FF}]/u.test(wsrc));
   assert.ok(!/https?:\/\/(?!www\.youtube\.com)/.test(lsrc.replace(/\/\*[\s\S]*?\*\//g, '')), 'only YouTube may be referenced');
   assert.equal(M.MINUS, '−', 'the model owns the minus sign the pictures use');
+});
+
+/* ================= nguồn mở đợt 3 (nhóm N) ================= */
+test('nguồn mở đợt 3: m8-le-whatif-change-term — 5x + 7 = 12 gives x = 1 (3.8 forgets the sign); the picture keeps "x = ?"', () => {
+  const q = Q('m8-le-whatif-change-term');
+  assert.ok(q && q.kind === 'what-if');
+  assert.equal(S.practice.questions.indexOf(q), S.practice.questions.findIndex((x) => x.id === 'p-clear') + 1);
+  assert.equal((12 + 3) / 5, 3, 'c-transpose: 5x − 3 = 12 has x = 3');
+  assert.equal((12 - 7) / 5, 1);
+  assert.equal(5 * 1 + 7, 12, 'check');
+  assert.equal((12 + 7) / 5, 3.8, 'the wrong option: sign not flipped');
+  const ok = q.options.filter((o) => o.correct);
+  assert.equal(ok.length, 1); assert.equal(ok[0].text.en, 'x = 1');
+  const svg = q.figure.svg;
+  assert.ok(svg.includes('>5x − 3 = 12  →  x = 3<') && svg.includes('>5x + 7 = 12  →  x = ?<'));
+  assert.doesNotMatch(svg, /x = 1</, 'the answer is not drawn');
+  [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  });
 });

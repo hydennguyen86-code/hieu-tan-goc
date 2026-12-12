@@ -68,7 +68,7 @@ test('loads with no warnings and passes the schema validator', () => {
 test('metadata matches the manifest row', () => {
   const node = KL.nodes['m8-fractions-alg'];
   assert.equal(L.id, 'm8-fractions-alg');
-  assert.equal(L.version, 4);   // v2: gate review (a-reduce feedback/gate, p-error gate on 2/x); v3: figure text 18+; v4: merge with connect bridges
+  assert.equal(L.version, 5);   // v2: gate review (a-reduce feedback/gate, p-error gate on 2/x); v3: figure text 18+; v4: merge with connect bridges; v5: nguồn mở đợt 3
   assert.equal(node.grade, 8);
   assert.equal(node.owner, 'Qoder-dot11');
   assert.ok(node.title.vi.includes('Phân thức') && node.title.en.length > 4);
@@ -492,4 +492,45 @@ test('English strings carry no Vietnamese diacritics', () => {
     Object.keys(o).forEach((k) => walk(o[k], p + '.' + k));
   })(plain(L), 'L');
   assert.deepEqual(bad, []);
+});
+
+/* ================= nguồn mở đợt 3 (nhóm N) ================= */
+const bigFonts = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+const okOpt = (q) => { const c = q.options.filter((o) => o.correct); assert.equal(c.length, 1, q.id); return c[0]; };
+test('nguồn mở đợt 3: m8-fa-whatif-x-zero — (4x + 2)/(x − 1) at x = 0 is 2/(−1) = −2; the picture keeps "?"', () => {
+  const q = qOf('m8-fa-whatif-x-zero');
+  assert.ok(q && q.kind === 'what-if');
+  const pq = L.steps.practice.questions;
+  assert.equal(pq.indexOf(q), pq.findIndex((x) => x.id === 'p-connect') + 1);
+  assert.ok(pq.length <= 8);
+  const f = (x) => (4 * x + 2) / (x - 1);
+  assert.equal(f(3), 7, 'the old value of p-value');
+  assert.equal(0 - 1, -1, 'the bottom is not 0 at x = 0');
+  assert.equal(f(0), -2);
+  assert.equal(okOpt(q).text.en, '−2');
+  assert.equal(qOf('p-value').answer, 7);
+  const svg = q.figure.svg;
+  assert.match(svg, />x = 3 → 7</); assert.match(svg, />x = 0 → \?</);
+  assert.doesNotMatch(svg, />[^<]*[−-]2[^<]*</, 'the answer is not drawn');
+  bigFonts(svg);
+});
+
+test('nguồn mở đợt 3: m8-fa-apply-shirt-avg — (600 + 80x)/x at x = 20 is 110 thousand; 2 200 is the total, 80 the fee', () => {
+  const q = qOf('m8-fa-apply-shirt-avg');
+  assert.ok(q && q.kind === 'real-world');
+  const aq = L.steps.apply.questions;
+  assert.equal(aq.indexOf(q), aq.findIndex((x) => x.id === 'a-quiz') + 1);
+  assert.ok(aq.filter((x) => x.type !== 'open').length <= 5);
+  const avg = (x) => (600 + 80 * x) / x;
+  assert.equal(avg(20), 110);
+  assert.equal(600 + 80 * 20, 2200, 'the total, not the average');
+  assert.equal(okOpt(q).text.en, '110k VND');
+  const svg = q.figure.svg;
+  assert.ok(svg.includes('>600 + 80x<') && svg.includes('>x = 20 áo<'));
+  assert.doesNotMatch(svg, />[^<]*110[^<]*</, 'the answer is not drawn');
+  bigFonts(svg);
+  assert.ok(words(q.prompt.vi) <= 35, 'prompt ' + words(q.prompt.vi) + ' words');
 });

@@ -76,7 +76,7 @@ test('five IXL clusters partition every scored question', () => {
   const CLUSTERS = {
     'nhan-dien-dang-y-=-ax-+-b': ['check-linear-form', 'which-linear'],
     'chi-ra-a-va-b': ['coefficients', 'taxi'],
-    'tinh-f-x': ['value', 'bus-distance', 'shirts'],
+    'tinh-f-x': ['value', 'bus-distance', 'shirts', 'm8-lf-whatif-value-a'],
     'tim-x-khi-biet-f-x': ['solve-for-x', 'phone-bill'],
     'diem-thuoc-do-thi-va-ve-hai-diem': ['table-error', 'on-graph', 'tilt-what-if', 'bus-graph']
   };
@@ -301,4 +301,48 @@ test('vi and en share the same numbers in every prompt, option and figure alt', 
     });
     if (q.figure) assert.equal(digits(q.figure.alt.vi), digits(q.figure.alt.en), q.id + ': alt lệch số');
   });
+});
+
+/* ================= nguồn mở đợt 3 (nhóm N) ================= */
+const bigFonts = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: why figure m8-lf-chain-table-line — the table of y = 2x + 1 and the same four points, 26 px per unit, on one line', () => {
+  assert.ok(lesson.version >= 5);
+  const blocks = steps.why.blocks;
+  assert.ok(blocks.length <= 14);
+  const i = blocks.findIndex((b) => b.type === 'figure' && b.id === 'm8-lf-chain-table-line');
+  assert.ok(i > 0);
+  assert.equal(blocks[i - 1].type, 'check'); assert.equal(blocks[i - 1].question.id, 'check-linear-form');
+  const svg = blocks[i].svg;
+  const rows = [...svg.matchAll(/class="row" data-x="(-?\d+)" data-y="(-?\d+)"/g)].map((m) => [+m[1], +m[2]]);
+  assert.deepEqual(rows, [[-1, -1], [0, 1], [1, 3], [2, 5]]);
+  rows.forEach(([x, y]) => assert.equal(y, 2 * x + 1));
+  const pts = [...svg.matchAll(/class="lf-pt" data-x="(-?\d+)" data-y="(-?\d+)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(pts.map((p) => [p[0], p[1]]), rows, 'one point per row of the table');
+  pts.forEach(([x, y, cx, cy]) => { assert.equal(cx, 268 + 26 * x); assert.equal(cy, 152 - 26 * y); });
+  // the four points are collinear and the drawn line passes through them
+  const [x1, y1, x2, y2] = svg.match(/class="lf-line" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/).slice(1).map(Number);
+  pts.forEach(([, , cx, cy]) => assert.ok(Math.abs((x2 - x1) * (cy - y1) - (y2 - y1) * (cx - x1)) / Math.hypot(x2 - x1, y2 - y1) < 0.5, 'on the line'));
+  assert.ok(Math.min(...pts.map((p) => p[3])) >= 18, 'inside the card');
+  assert.match(svg, />\(0; 1\)</);
+  bigFonts(svg);
+});
+
+test('nguồn mở đợt 3: m8-lf-whatif-value-a — g(x) = 2x + 5 gives g(−3) = −1 (11 is the old f(−3), −11 flips everything); the picture keeps "?"', () => {
+  const q = scored.find((x) => x.id === 'm8-lf-whatif-value-a');
+  assert.ok(q && q.kind === 'what-if');
+  const pq = steps.practice.questions;
+  assert.equal(pq.indexOf(q), pq.findIndex((x) => x.id === 'solve-for-x') + 1);
+  assert.ok(pq.length <= 8);
+  const f = (x) => -2 * x + 5, g = (x) => 2 * x + 5;
+  assert.equal(f(-3), 11); assert.equal(g(-3), -1);
+  assert.equal(-6 - 5, -11, 'the trap −11');
+  const ok = q.options.filter((o) => o.correct);
+  assert.equal(ok.length, 1); assert.equal(ok[0].text.en, '−1');
+  const svg = q.figure.svg;
+  assert.match(svg, />g\(−3\) = \?</); assert.match(svg, />f\(−3\) = 11</);
+  assert.doesNotMatch(svg, />[^<]*= −1</, 'the answer is not drawn');
+  bigFonts(svg);
 });

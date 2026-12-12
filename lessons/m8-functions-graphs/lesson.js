@@ -90,9 +90,41 @@
   var sqRow = { vi: 'x: ' + M.rowsOf('sq').map(function (r) { return fmt(r.x); }).join(' · ') + ' | y: ' + M.rowsOf('sq').map(function (r) { return fmt(r.y); }).join(' · '),
     en: 'x: ' + M.rowsOf('sq').map(function (r) { return fmt(r.x); }).join(' · ') + ' | y: ' + M.rowsOf('sq').map(function (r) { return fmt(r.y); }).join(' · ') };
 
+  /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 5 "Functions and Volume", CC BY 4.0; words and pictures our own) */
+  /** A distance-time graph on its own grid: o = { ox, oy, px (px per unit of t), py (px per unit of S), tMax, sMax, tTicks, sTicks,
+   *  pts: [[t, S], ...], tName, sName }. Every point is placed by the scale, so a test can measure it back. */
+  function distTime(o) {
+    var X = function (t) { return o.ox + t * o.px; }, Y = function (v) { return o.oy - v * o.py; }, s = '', d = '';
+    o.tTicks.forEach(function (t) { s += '<line x1="' + X(t) + '" y1="' + Y(0) + '" x2="' + X(t) + '" y2="' + Y(o.sMax) + '" stroke="#e2e8f0" stroke-width="1.5"/>' + M.t(X(t), o.oy + 22, String(t), String(t), { size: 18, weight: 700, fill: MUTED }); });
+    o.sTicks.forEach(function (v) { s += '<line x1="' + X(0) + '" y1="' + Y(v) + '" x2="' + X(o.tMax) + '" y2="' + Y(v) + '" stroke="#e2e8f0" stroke-width="1.5"/>' + (v ? M.t(X(0) - 8, Y(v) + 6, fmt(v), fmt(v), { size: 18, weight: 700, fill: MUTED, anchor: 'end' }) : ''); });
+    s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + (X(o.tMax) + 22) + '" y2="' + Y(0) + '" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + (Y(o.sMax) - 14) + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    o.pts.forEach(function (p, i) { d += (i ? ' L' : 'M') + X(p[0]) + ',' + Y(p[1]); });
+    s += '<path class="dt" d="' + d + '" fill="none" stroke="' + BLUE + '" stroke-width="4" stroke-linejoin="round"/>';
+    o.pts.forEach(function (p) { s += '<circle class="dt-pt" data-t="' + p[0] + '" data-s="' + p[1] + '" cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5" fill="' + BLUE + '"/>'; });
+    s += M.t(X(0) + 8, 24, o.sName[0], o.sName[1], { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+      M.t(392, o.oy - 28, o.tName[0], o.tName[1], { size: 18, weight: 800, fill: INK, anchor: 'end' });
+    return { s: s, X: X, Y: Y };
+  }
+  /* why: a trip (0; 0) → (2; 24) → (3; 24) → (4; 36); 72 px per hour, 44 px per 12 km */
+  var figDistRest = (function () {
+    var g = distTime({ ox: 58, oy: 178, px: 72, py: 44 / 12, tMax: 4, sMax: 36, tTicks: [0, 1, 2, 3, 4], sTicks: [0, 12, 24, 36],
+      pts: [[0, 0], [2, 24], [3, 24], [4, 36]], sName: ['S (km)', 'S (km)'], tName: ['t (giờ)', 't (h)'] });
+    return '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">' + M.plate(400, 220) + g.s +
+      M.t(150, 152, 'Đi đều', 'Moving', { size: 18, weight: 800, fill: BLUE, anchor: 'start' }) +
+      M.t(238, 116, 'Nghỉ (1 h)', 'Rest (1 h)', { size: 18, weight: 800, fill: DORANGE }) + '</svg>';
+  })();
+  /* apply: Minh walks (0; 0) → (15; 1200) → (25; 1200) → (35; 2000); 8 px per minute, 7 px per 100 m; the rest is "? phút" */
+  var figWalkRest = (function () {
+    var g = distTime({ ox: 62, oy: 178, px: 8, py: 7 / 100, tMax: 35, sMax: 2000, tTicks: [0, 15, 25, 35], sTicks: [0, 1200, 2000],
+      pts: [[0, 0], [15, 1200], [25, 1200], [35, 2000]], sName: ['S (m)', 'S (m)'], tName: ['t (phút)', 't (min)'] });
+    return '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">' + M.plate(400, 220) + g.s +
+      M.t(222, 62, '? phút', '? min', { size: 19, weight: 800, fill: DORANGE }) + '</svg>';
+  })();
+
   KL.registerLesson({
     id: 'm8-functions-graphs',
-    version: 4,
+    version: 5,
     minutes: 32,
     summary: { vi: 'Vì sao mỗi giá trị của x chỉ được phép có đúng một giá trị y, và làm sao đọc điểm (2; 3) trên đồ thị.', en: 'Why each x may have just one y, and how to read the point (2; 3) off a graph.' },
 
@@ -243,6 +275,10 @@
               ] }
             ],
             explain: { vi: 'Trên biểu đồ hay trong bảng, một giá trị của x chỉ có **một** điểm: đi thẳng từ điểm đó tới trục đứng.', en: 'On a chart or in a table, one x value has **one** point: go straight from that point to the vertical axis.' } } },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 5 "Functions and Volume", CC BY 4.0; words and pictures our own) */
+          { type: 'figure', id: 'm8-fg-chain-dist-time', svg: figDistRest,
+            alt: { vi: 'Đồ thị quãng đường theo thời gian đi từ (0; 0) đến (2; 24), nằm ngang từ (2; 24) đến (3; 24) chỉ lúc dừng nghỉ 1 giờ, rồi lên (4; 36).', en: 'Distance-time graph rising from (0, 0) to (2, 24), staying flat from (2, 24) to (3, 24) for a 1-hour rest, then rising to (4, 36).' },
+            caption: { vi: 'Trên đồ thị quãng đường – thời gian, đoạn đi lên là đang đi, còn đoạn nằm ngang là đang đứng yên nghỉ.', en: 'On a distance-time graph, a rising segment means moving, while a horizontal segment means resting in place.' } },
           { type: 'chain', title: { vi: 'Mặt phẳng toạ độ', en: 'The coordinate plane' }, items: [
             { svg: figPoint, alt: { vi: 'Mặt phẳng Oxy có lưới ô vuông. Điểm M ở ô ngang 2, ô dọc 3; hai nét đứt kẻ M về hai trục.', en: 'The plane Oxy with a square grid. M stands at 2 across and 3 up; two dashed lines run from M to the axes.' },
               text: { vi: 'Từ gốc O: đi **ngang 2 ô** rồi **dọc 3 ô**. Ta được điểm M(2; 3).', en: 'From O: go **2 squares across** then **3 squares up**. That is the point M(2; 3).' } },
@@ -448,7 +484,18 @@
               { text: { vi: 'Không, vì các ngày cách nhau 2 hôm chứ không phải 1', en: 'No, because the days jump by 2 instead of 1' }, feedback: { vi: 'Biến số không cần tăng đều. Hàm số chỉ cần mỗi giá trị cho đúng một kết quả.', en: 'The variable need not grow evenly. A function only needs each value to give one result.' } },
               { text: { vi: 'Có, vì cây cao thêm dần theo thời gian', en: 'Yes, because the plant keeps growing taller' }, feedback: { vi: 'Kết luận đúng nhưng lý do chưa chắc. Phải dựa vào quy tắc "một ngày một số đo", chứ không dựa vào việc cây lớn.', en: 'Right conclusion, shaky reason. Use the rule "one day, one measurement", not the fact that the plant grows.' } }
             ],
-            explain: { vi: 'Với mỗi ngày, Lan ghi đúng một số đo, nên chiều cao là hàm số của ngày. Muốn chắc, con kẻ bảng hai dòng rồi đọc theo cột.', en: 'For each day Lan writes one number, so the height is a function of the day. To be sure, draw a two-row table and read column by column.' } }
+            explain: { vi: 'Với mỗi ngày, Lan ghi đúng một số đo, nên chiều cao là hàm số của ngày. Muốn chắc, con kẻ bảng hai dòng rồi đọc theo cột.', en: 'For each day Lan writes one number, so the height is a function of the day. To be sure, draw a two-row table and read column by column.' } },
+
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 5 "Functions and Volume", CC BY 4.0; words and pictures our own) */
+          { id: 'm8-fg-apply-walk-rest', type: 'mcq', kind: 'real-world', skills: ['visual', 'apply'],
+            prompt: { vi: 'Đồ thị trên ghi quãng đường Minh đi bộ đến thư viện theo thời gian. Dựa vào đoạn nằm ngang, Minh đã dừng nghỉ uống nước bao nhiêu phút?', en: 'The graph shows Minh\'s walk to the library over time. From the horizontal segment, how many minutes did Minh stop to rest?' },
+            figure: { svg: figWalkRest, alt: { vi: 'Đồ thị đi bộ của Minh: đi từ 0 đến 1 200 m trong 15 phút đầu, nằm ngang từ phút 15 đến 25 kèm dấu hỏi, rồi đi tiếp lên 2 000 m ở phút 35.', en: 'Minh\'s walking graph: rises to 1,200 m at 15 min, stays flat from 15 to 25 min with a question mark, then rises to 2,000 m at 35 min.' } },
+            options: [
+              { text: { vi: '10 phút', en: '10 minutes' }, correct: true, feedback: { vi: 'Đúng! Đường đồ thị nằm ngang ở mức 1 200 m từ phút 15 đến phút 25, nên Minh nghỉ 25 − 15 = 10 phút.', en: 'Right! The graph stays flat at 1,200 m from minute 15 to minute 25, so Minh rested 25 − 15 = 10 minutes.' } },
+              { text: { vi: '25 phút', en: '25 minutes' }, feedback: { vi: 'Phút 25 là thời điểm Minh đi tiếp, không phải thời gian nghỉ. Cần lấy 25 − 15 = 10 phút.', en: 'Minute 25 is when Minh started walking again, not the rest duration. Subtract: 25 − 15 = 10 minutes.' } },
+              { text: { vi: '15 phút', en: '15 minutes' }, feedback: { vi: '15 phút đầu là quãng thời gian Minh đi bộ từ 0 m đến 1 200 m, trước khi dừng nghỉ.', en: 'The first 15 minutes were spent walking from 0 m to 1,200 m before stopping.' } }
+            ],
+            explain: { vi: 'Khi dừng nghỉ, quãng đường không đổi nên đồ thị nằm ngang từ phút 15 đến phút 25: thời gian nghỉ là 25 − 15 = 10 phút.', en: 'During a rest, distance stays constant so the graph is flat from minute 15 to 25, lasting 25 − 15 = 10 minutes.' } }
         ],
         mission: { vi: 'Con chọn hai số liệu của gia đình trong 5 ngày gần nhất (ví dụ: số phút đọc sách và điểm đọc, hoặc nhiệt độ ngoài trời lúc 7 giờ). Kẻ bảng hai dòng, mỗi cột một ngày, rồi trả lời: đại lượng thứ hai có phải hàm số của ngày không? Vẽ các điểm tương ứng lên mặt phẳng toạ độ rồi đếm xem có bao nhiêu điểm.', en: 'Pick two numbers your family records over the last 5 days (for example minutes of reading and the reading score, or the outdoor temperature at 7 a.m.). Draw a two-row table with one column per day, then answer: is the second quantity a function of the day? Plot the matching points on the coordinate plane and count them.' }
       },

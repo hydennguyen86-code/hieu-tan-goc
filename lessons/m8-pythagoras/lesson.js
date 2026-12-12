@@ -1,9 +1,28 @@
 /* [GPT] Đợt 7. Hình và câu hỏi tự soạn. */
 (function (root) {
   'use strict';
+  /* Added 12/12/2026 (nguồn mở đợt 3 nhóm N; words and pictures our own): two question figures, both drawn to scale */
+  var T = root.KL.svg.t, card = root.KL.svg.card;
+  function W(svg) { return '<g stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + svg + '</g>'; }
+  /* practice what-if: screen 48 cm by 20 cm at 4 px per cm (192 x 80 px); the diagonal is "? cm" */
+  var picScreen20 = card('<rect class="screen" data-w="48" data-h="20" x="104" y="86" width="192" height="80" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="3"/>' +
+    '<path d="M104,154 h12 v12" fill="none" stroke="#1d4ed8" stroke-width="2"/>' +
+    '<line class="diag" x1="104" y1="166" x2="296" y2="86" stroke="#c2410c" stroke-width="3" stroke-dasharray="8 6"/>' +
+    W(T(200, 74, '48 cm', '48 cm', { size: 19, weight: 800, fill: '#1d4ed8' }) + T(96, 133, '20 cm', '20 cm', { size: 19, weight: 800, fill: '#1d4ed8', anchor: 'end' }) +
+      T(176, 116, '? cm', '? cm', { size: 20, weight: 800, fill: '#c2410c' })), 220);
+  /* apply: a 50-120-130 cm frame at 1.6 px per cm, the 130 cm strip lying flat so the corner opposite it is not drawn square to the page;
+   * C is placed by the sides alone: foot at 50²/130 cm from A, height 50 · 120 / 130 cm */
+  var picFrame = (function () {
+    var k = 1.6, A = [96, 172], B = [96 + 130 * k, 172], C = [+(96 + 2500 / 130 * k).toFixed(2), +(172 - 6000 / 130 * k).toFixed(2)];
+    function seg(cls, P, Q) { return '<line class="' + cls + '" x1="' + P[0] + '" y1="' + P[1] + '" x2="' + Q[0] + '" y2="' + Q[1] + '" stroke="#92400e" stroke-width="7" stroke-linecap="round"/>'; }
+    return card(seg('s130', A, B) + seg('s50', A, C) + seg('s120', C, B) +
+      W(T(200, 198, '130 cm', '130 cm', { size: 19, weight: 800, fill: '#92400e' }) + T(100, 128, '50 cm', '50 cm', { size: 19, weight: 800, fill: '#92400e', anchor: 'end' }) +
+        T(226, 118, '120 cm', '120 cm', { size: 19, weight: 800, fill: '#92400e', anchor: 'start' }) + T(C[0], C[1] - 14, '?', '?', { size: 26, weight: 800, fill: '#c2410c' })), 220);
+  })();
+
   root.KL.registerLesson({
     "id": "m8-pythagoras",
-    "version": 5,
+    "version": 6,
     "minutes": 25,
     "summary": {
       "vi": "Chiếc thang, bức tường và mặt đất tạo thành một tam giác. Từ hai cạnh đã biết, con có thể tìm cạnh thứ ba.",
@@ -488,6 +507,51 @@
                 }
               }
             ]
+          },
+          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương IX, Bài 35, nguồn mở đợt 3 nhóm N; words and pictures our own) */
+          {
+            "id": "m8-py-whatif-screen-20",
+            "type": "mcq",
+            "kind": "what-if",
+            "prompt": {
+              "vi": "Màn hình rộng 48 cm, cao 36 cm có đường chéo 60 cm. Nếu giữ rộng 48 cm và giảm chiều cao xuống 20 cm, đường chéo mới dài bao nhiêu?",
+              "en": "A 48 cm by 36 cm screen has a 60 cm diagonal. If the width stays 48 cm and the height drops to 20 cm, what is the new diagonal?"
+            },
+            "figure": {
+              "svg": picScreen20,
+              "alt": {
+                "vi": "Màn hình hình chữ nhật vẽ đúng tỉ lệ rộng 48 cm, cao 20 cm với đường chéo ghi dấu hỏi.",
+                "en": "Scale 48 cm by 20 cm rectangular screen with a question mark on the diagonal."
+              }
+            },
+            "explain": {
+              "vi": "Đường chéo là cạnh huyền của tam giác vuông có hai cạnh 48 cm và 20 cm: √(48² + 20²) = √2 704 = 52 cm.",
+              "en": "The diagonal is the hypotenuse of a right triangle with legs 48 cm and 20 cm: √(48² + 20²) = √2,704 = 52 cm."
+            },
+            "options": [
+              {
+                "text": { "vi": "52 cm", "en": "52 cm" },
+                "feedback": {
+                  "vi": "Đúng! Ta có 48² + 20² = 2 304 + 400 = 2 704 = 52², nên đường chéo mới dài 52 cm.",
+                  "en": "Right! 48² + 20² = 2,304 + 400 = 2,704 = 52², so the new diagonal is 52 cm."
+                },
+                "correct": true
+              },
+              {
+                "text": { "vi": "68 cm", "en": "68 cm" },
+                "feedback": {
+                  "vi": "68 cm là tổng 48 + 20. Đường chéo là cạnh huyền nên luôn ngắn hơn tổng hai cạnh góc vuông.",
+                  "en": "68 cm is 48 + 20. The diagonal is the hypotenuse, so it is always shorter than the sum of the two legs."
+                }
+              },
+              {
+                "text": { "vi": "44 cm", "en": "44 cm" },
+                "feedback": {
+                  "vi": "44 cm lấy 60 − 16 khi thấy chiều cao giảm 16 cm, nhưng đường chéo không giảm tuyến tính và không thể ngắn hơn cạnh 48 cm.",
+                  "en": "44 cm subtracts 16 from 60, but the diagonal does not shrink linearly and cannot be shorter than the 48 cm side."
+                }
+              }
+            ]
           }
         ]
       },
@@ -585,6 +649,51 @@
                 "feedback": {
                   "vi": "Hiệu hai cạnh không ra độ dài đường chéo.",
                   "en": "The difference of the two edges does not give the diagonal."
+                }
+              }
+            ]
+          },
+          /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 8 "Pythagorean Theorem and Irrational Numbers", CC BY 4.0; words and pictures our own) */
+          {
+            "id": "m8-py-apply-carpenter-frame",
+            "type": "mcq",
+            "kind": "real-world",
+            "prompt": {
+              "vi": "Bác thợ mộc ghép 3 thanh gỗ dài 50 cm, 120 cm và 130 cm thành một khung tam giác để kê góc tường. Khung gỗ này có tạo được góc vuông không?",
+              "en": "A carpenter joins three wooden strips of 50 cm, 120 cm, and 130 cm into a triangular frame for a wall corner. Does it form a right angle?"
+            },
+            "figure": {
+              "svg": picFrame,
+              "alt": {
+                "vi": "Khung gỗ tam giác có ba thanh dài 50 cm, 120 cm và 130 cm kèm dấu hỏi tại góc đối diện thanh 130 cm.",
+                "en": "Triangular wooden frame with sides 50 cm, 120 cm, and 130 cm, with a question mark at the corner opposite 130 cm."
+              }
+            },
+            "explain": {
+              "vi": "So sánh bình phương cạnh dài nhất: 50² + 120² = 16 900 = 130². Vậy khung có góc vuông đối diện thanh 130 cm.",
+              "en": "Compare with the longest side squared: 50² + 120² = 16,900 = 130², so the right angle is opposite 130 cm."
+            },
+            "options": [
+              {
+                "text": { "vi": "Có, góc vuông nằm đối diện thanh 130 cm", "en": "Yes, the right angle is opposite the 130 cm strip" },
+                "feedback": {
+                  "vi": "Đúng! Vì 50² + 120² = 2 500 + 14 400 = 16 900 = 130², theo định lí đảo góc đối diện thanh 130 cm là 90°.",
+                  "en": "Right! Since 50² + 120² = 2,500 + 14,400 = 16,900 = 130², the angle opposite 130 cm is 90°."
+                },
+                "correct": true
+              },
+              {
+                "text": { "vi": "Không, vì 50 + 120 = 170 khác 130", "en": "No, because 50 + 120 = 170 does not equal 130" },
+                "feedback": {
+                  "vi": "Định lí đảo so sánh tổng hai bình phương (50² + 120²) với 130², không so sánh tổng độ dài 50 + 120.",
+                  "en": "The converse compares 50² + 120² with 130², not the plain sum 50 + 120."
+                }
+              },
+              {
+                "text": { "vi": "Có, góc vuông nằm đối diện thanh 50 cm", "en": "Yes, the right angle is opposite the 50 cm strip" },
+                "feedback": {
+                  "vi": "Góc vuông luôn đối diện cạnh dài nhất (cạnh huyền), tức là thanh 130 cm, không phải thanh 50 cm.",
+                  "en": "The right angle is always opposite the longest side (hypotenuse), which is 130 cm, not 50 cm."
                 }
               }
             ]

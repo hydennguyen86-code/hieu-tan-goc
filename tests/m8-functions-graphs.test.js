@@ -488,3 +488,52 @@ test('the widget model is exported without touching the DOM', () => {
   });
   assert.ok(!/document|window\./.test(Object.keys(M).map((k) => String(typeof M[k])).join(' ')));
 });
+
+/* ================= nguồn mở đợt 3 (nhóm N) ================= */
+/** the points of a distance-time figure, read back from the drawing: [{ t, s, cx, cy }] */
+const dtPoints = (svg) => [...svg.matchAll(/<circle class="dt-pt" data-t="([\d.]+)" data-s="([\d.]+)" cx="([\d.]+)" cy="([\d.]+)"/g)]
+  .map((m) => ({ t: +m[1], s: +m[2], cx: +m[3], cy: +m[4] }));
+const bigFonts = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+  if (/class="en"/.test(t[1])) return;
+  assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+});
+test('nguồn mở đợt 3: why figure m8-fg-chain-dist-time — (0; 0), (2; 24), (3; 24), (4; 36) at 72 px/h and 44 px per 12 km; flat part = 1 h rest', () => {
+  assert.ok(lesson.version >= 5);
+  const blocks = steps.why.blocks;
+  assert.ok(blocks.length <= 14);
+  const i = blocks.findIndex((b) => b.type === 'figure' && b.id === 'm8-fg-chain-dist-time');
+  assert.ok(i > 0);
+  assert.equal(blocks[i - 1].type, 'check'); assert.equal(blocks[i - 1].question.id, 'c-table');
+  const pts = dtPoints(blocks[i].svg);
+  assert.deepEqual(pts.map((p) => [p.t, p.s]), [[0, 0], [2, 24], [3, 24], [4, 36]]);
+  pts.forEach((p) => {
+    assert.ok(Math.abs(p.cx - (58 + 72 * p.t)) < 0.01, 't = ' + p.t);
+    assert.ok(Math.abs(p.cy - (178 - p.s * 44 / 12)) < 0.01, 'S = ' + p.s);
+  });
+  assert.equal(pts[1].cy, pts[2].cy, 'the rest is horizontal');
+  assert.equal(pts[2].t - pts[1].t, 1, 'Nghỉ (1 h)');
+  assert.match(blocks[i].svg, />Nghỉ \(1 h\)</);
+  bigFonts(blocks[i].svg);
+  assert.ok(words(blocks[i].caption.vi) <= 40);
+});
+
+test('nguồn mở đợt 3: m8-fg-apply-walk-rest — flat from minute 15 to 25 at 1 200 m: rest 10 min; 8 px/min, 7 px per 100 m; "? phút" only', () => {
+  const q = steps.apply.questions.find((x) => x.id === 'm8-fg-apply-walk-rest');
+  assert.ok(q && q.kind === 'real-world');
+  assert.equal(steps.apply.questions.indexOf(q), steps.apply.questions.findIndex((x) => x.id === 'a-plant') + 1);
+  assert.ok(steps.apply.questions.filter((x) => x.type !== 'open').length <= 5);
+  const pts = dtPoints(q.figure.svg);
+  assert.deepEqual(pts.map((p) => [p.t, p.s]), [[0, 0], [15, 1200], [25, 1200], [35, 2000]]);
+  pts.forEach((p) => {
+    assert.ok(Math.abs(p.cx - (62 + 8 * p.t)) < 0.01, 't = ' + p.t);
+    assert.ok(Math.abs(p.cy - (178 - p.s * 7 / 100)) < 0.01, 'S = ' + p.s);
+  });
+  assert.equal(pts[1].cy, pts[2].cy, 'flat while resting');
+  const rest = pts[2].t - pts[1].t;
+  assert.equal(rest, 10);
+  const ok = q.options.filter((o) => o.correct);
+  assert.equal(ok.length, 1); assert.equal(ok[0].text.en, rest + ' minutes');
+  assert.match(q.figure.svg, />\? phút</);
+  assert.doesNotMatch(q.figure.svg, />10</, 'the answer is not written');
+  bigFonts(q.figure.svg);
+});

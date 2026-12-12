@@ -737,3 +737,26 @@ test('every multiple-choice question of the lesson has exactly one correct optio
   });
   [['c-degree', 'check'], ['c-poly-degree', 'check']].forEach(([id]) => assert.ok(checkOf(id)));
 });
+
+/* ================= nguồn mở đợt 3 (nhóm N) ================= */
+test('nguồn mở đợt 3: m8-poly-whatif-change-coef — (x² + 3x) + 2x² = 3x² + 3x, degree 2; tiles 3 x² and 3 x, answer hidden', () => {
+  assert.ok(lesson.version >= 5);
+  const q = qOf('m8-poly-whatif-change-coef');
+  assert.ok(q && q.kind === 'what-if' && q.type === 'mcq');
+  const pq = steps.practice.questions;
+  assert.equal(pq.indexOf(q), pq.findIndex((x) => x.id === 'p-steps') + 1, 'after p-steps');
+  assert.ok(pq.length <= 8);
+  // the marked answer, from the model: collect x² + 3x + 2x²
+  const sum = m.normalize([T(1, 2, 0), T(3, 1, 0), T(2, 2, 0)]);
+  same(sum.map((t) => [t.c, t.x, t.y]), [[3, 2, 0], [3, 1, 0]]);
+  assert.match(correctOption(q).text.en, /^3x² \+ 3x, degree stays 2$/);
+  // the picture: one x² and three x, then two more x², all at the shared ratio; the result is only "?"
+  const ts = parseTiles(q.figure.svg);
+  assert.equal(nOf(ts, 'x2', 1), 3); assert.equal(nOf(ts, 'x', 1), 3); assert.equal(ts.length, 6);
+  assert.doesNotMatch(q.figure.svg, /3x²|3x⁴|6x³/, 'no answer in the picture');
+  assert.match(q.figure.svg, />\(x² \+ 3x\) \+ 2x²</);
+  [...q.figure.svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
+    if (/class="en"/.test(t[1])) return;
+    assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
+  });
+});
