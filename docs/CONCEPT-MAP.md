@@ -42,7 +42,9 @@ host.appendChild(KL.conceptMap.render(spec));
 
 Kiểm tra từng mũi tên với dữ kiện thật của bài, đổi VI, EN, VI+EN ở 390 px, tablet, máy tính và chữ 200%. Kiểm tra đường vào lượt luyện bằng phím Tab và Enter. Giữ ID, tiến độ, thẻ ghi nhớ và lời giải hiện có của bài gốc.
 
-## Bàn giao cho Claude Opus
+## Bàn giao cho người triển khai
+
+Ngày 12–13/12/2026, Gemini Desktop (Neon) thực hiện, Claude chỉ rà theo AGENTS.md. Ưu tiên lô Toán 3 gồm `m3-measure`, `m3-km`, `m3-clock`, tiếp đến Toán 7 gồm `m7-angles`, `m7-parallel`, `m7-triangle-sides`. Bỏ qua bài đã có người nhận. Bàn giao mỗi lô bằng một bản tóm tắt gồm commit, mã bài, ảnh, kết quả thử, điểm cần Claude xem. Khi đổi người phụ trách, giữ nguyên người đang làm dở lô đó tới lúc bàn giao.
 
 Lấy bản có đủ ba mẫu. Nếu nhánh chính chưa có `js/concept-map.js`, tách nhánh mới từ `origin/codex/ban-do-ky-nang`. Kiểm tra danh sách đang làm của Orca trước khi chọn bài. Mỗi lô gồm 3–5 bài cùng chủ đề. Ưu tiên Toán 3, Toán 7, rồi Lý 7, Hóa 7 và Sinh 7. Chỉ bổ sung nội dung được giao. Hai lượt rà bài cũ đã hoàn tất.
 

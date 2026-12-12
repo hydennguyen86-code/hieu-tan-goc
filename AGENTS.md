@@ -19,7 +19,9 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 
 ## Khám phá, kỹ năng và sơ đồ liên hệ
 
-**Đợt triển khai tiếp theo.** Claude Opus phụ trách phần lớn việc bổ sung tương tác và sơ đồ, kể cả Khoa học. Orca điều phối danh sách bài, nhánh và thứ tự ghép khi được giao. Codex phụ trách khung chung, tích hợp và lỗi dùng chung. Gemini hỗ trợ hình minh họa khi cần. Đọc [hướng dẫn và lệnh kiểm tra](docs/CONCEPT-MAP.md) trước khi chia lô. Chỉ giao một người sửa mỗi bài trong cùng thời điểm.
+**Phân công ngày 12–13/12/2026 theo giờ Việt Nam.** Gemini Desktop (Neon) làm chính các lô khám phá và sơ đồ, gồm cả Lý và Hóa 7. Claude chỉ xem phần thay đổi, ảnh và kết quả thử do Gemini bàn giao, ưu tiên lỗi kiến thức, sơ đồ và tiến độ. Gemini tự sửa theo nhận xét. Không giao trùng bài đang làm. Từ 14/12, áp dụng lại phân công mặc định cho lô mới.
+
+**Phân công mặc định.** Claude Opus phụ trách phần lớn việc bổ sung tương tác và sơ đồ, kể cả Khoa học. Orca điều phối danh sách bài, nhánh và thứ tự ghép khi được giao. Codex phụ trách khung chung, tích hợp và lỗi dùng chung. Gemini hỗ trợ hình minh họa khi cần. Đọc [hướng dẫn và lệnh kiểm tra](docs/CONCEPT-MAP.md) trước khi chia lô. Chỉ giao một người sửa mỗi bài trong cùng thời điểm.
 
 Áp dụng khi tạo hoặc sửa bài. Các ảnh dưới đây minh họa thiết kế, chưa mô tả tính năng đã phát hành.
 
