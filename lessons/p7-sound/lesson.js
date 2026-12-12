@@ -307,8 +307,47 @@
     return s + '</svg>';
   })();
 
+  function q(vi, en) { return { vi: vi, en: en }; }
+
+  // Each trace spans 10 ms.
+  function drawTrial(mode) {
+    var cycles = mode === 1 ? 4 : 2;
+    var amplitude = mode === 2 ? 36 : 18;
+    var points = [];
+    for (var x = 0; x <= 240; x++) {
+      points.push(x + ',' + (42 - amplitude * Math.sin(2 * Math.PI * cycles * x / 240)).toFixed(2));
+    }
+    return KL.explorations.picture(240, 84, q(cycles + ' dao động trong 10 ms.', cycles + ' cycles in 10 ms.'), [
+      KL.svg.el('path', { d: 'M0 42H240M0 24H240M0 60H240', stroke: '#94b0ae', 'stroke-dasharray': '4 4' }),
+      KL.svg.el('polyline', { points: points.join(' '), stroke: mode ? '#995509' : '#087660', 'stroke-width': 3, fill: 'none' })
+    ]);
+  }
+
   KL.registerLesson({
     id: 'p7-sound',
+    exploration: {
+      base: q('Âm ban đầu có tần số 200 Hz. Mỗi hình biểu diễn 10 ms, cùng thang đo biên độ.',
+        'The starting tone is 200 Hz. Each graph shows 10 ms on the same amplitude scale.'),
+      draw: drawTrial, start: 0, first: 1,
+      predict: q('Tăng tần số lên 400 Hz, giữ biên độ. Độ cao thay đổi thế nào?',
+        'Raise the frequency to 400 Hz at the same amplitude. What happens to pitch?'),
+      guesses: [q('Cao hơn', 'Higher'), q('Thấp hơn', 'Lower')], correct: 0,
+      control: q('So với âm ban đầu, chỉ đổi một yếu tố.', 'Change just one property of the starting tone.'),
+      choices: [q('Gấp đôi tần số', 'Double frequency'), q('Gấp đôi biên độ', 'Double amplitude')], values: [1, 2],
+      explain: function (mode) {
+        return mode === 1 ? [
+          q('400 Hz · 4 dao động trong 10 ms.', '400 Hz · 4 cycles in 10 ms.'),
+          q('Cùng biên độ, tần số lớn hơn nên âm cao hơn.', 'The amplitude is unchanged. Higher frequency means higher pitch.')
+        ] : [
+          q('200 Hz · Vẫn có 2 dao động trong 10 ms.', '200 Hz · Still 2 cycles in 10 ms.'),
+          q('Cùng tần số, biên độ sóng âm tại tai lớn hơn nên âm to hơn.', 'At the same frequency, a larger sound wave amplitude at the ear means a louder sound.')
+        ];
+      },
+      transfer: q('Hai âm có cùng biên độ. Âm nào cao hơn?', 'Two tones have equal amplitude. Which has the higher pitch?'),
+      answers: ['300 Hz', '600 Hz'], solution: 1,
+      hint: q('So sánh số dao động mỗi giây.', 'Compare the cycles per second.'),
+      proof: q('600 Hz có nhiều dao động mỗi giây hơn.', '600 Hz has more cycles per second.')
+    },
     version: 5,
     minutes: 35,
     summary: { vi: 'Âm thanh không phải không khí bay từ loa tới tai. Vậy thứ gì đang bay? Và vì sao ngoài vũ trụ lại im phăng phắc?', en: 'Sound is not air flying from the speaker to your ear. So what does travel? And why is outer space completely silent?' },
@@ -462,6 +501,24 @@
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
+        conceptMap: {
+          type: 'compare',
+          title: { vi: 'Âm cao hơn có nhất thiết to hơn?', en: 'Is a higher sound always louder?' },
+          nodes: [
+            { via: { vi: 'Giữ nguyên biên độ', en: 'Keep amplitude constant' },
+              title: { vi: 'Tần số tăng → âm cao hơn', en: 'Higher frequency → higher pitch' },
+              svg: '<svg viewBox="0 0 220 112">' + wave(6, 214, 27, 18, 2, '#536578') + wave(6, 214, 85, 18, 4, '#047857') + '</svg>',
+              body: { vi: 'Trong cùng thời gian, đường dưới có 4 dao động thay vì 2. Độ lệch lớn nhất vẫn như cũ.',
+                en: 'In the same time the lower trace shows 4 cycles instead of 2. The maximum displacement stays the same.' },
+              skill: 'p7-sound-pitch' },
+            { via: { vi: 'Giữ nguyên tần số', en: 'Keep frequency constant' },
+              title: { vi: 'Biên độ tăng → âm to hơn', en: 'Greater amplitude → louder sound' },
+              svg: '<svg viewBox="0 0 220 112">' + wave(6, 214, 27, 10, 2, '#536578') + wave(6, 214, 85, 22, 2, '#b45309') + '</svg>',
+              body: { vi: 'Cả hai đều có 2 dao động trong cùng thời gian. Đường dưới vươn xa trục giữa hơn.',
+                en: 'Both show 2 cycles in the same time. The lower trace extends farther from the centre line.' },
+              skill: 'p7-sound-pitch' }
+          ]
+        },
         figure: { svg: figMap2,
           alt: { vi: 'Bản đồ hình: ở giữa là sóng âm. Năm nhánh: nguồn âm dao động; hạt chỉ lắc tại chỗ, dao động mới đi tới tai; rắn nhanh hơn lỏng, lỏng nhanh hơn khí, chân không không truyền âm; biên độ lớn thì âm to (đo bằng dB); tần số lớn thì âm cao (đo bằng Hz).', en: 'Picture map: a sound wave in the middle. Five branches: sources vibrate; particles only shake in place, the vibration is what travels; solids faster than liquids, liquids faster than gases, no sound in a vacuum; bigger amplitude means louder (measured in dB); higher frequency means higher pitch (measured in Hz).' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },

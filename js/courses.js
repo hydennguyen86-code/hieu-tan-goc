@@ -260,6 +260,88 @@
     });
   };
 
+  // Keep the existing skill ids and evidence. A skill belongs to the chapter of its lesson.
+  var skillStages = [
+    { name: { vi: 'Hiểu và nhận biết', en: 'Understand and identify' }, icon: 'bulb',
+      ids: 'md-meaning fr-equal pa-which ms-unit ch-kind n4-read n5-read sm-circle sy-axis sy-solid r-sign ang-pair ang-bisect par-pairs pq-kind poly-root prob-kind tri-angle tri-perp cong-case prism-faces pow-sign real-sets data-kind rt-case tm-tell iso-axis p7-sound-travel p7-sound-pitch p7-light-beam p7-magnet-poles p7-force-friction'.split(' ') },
+    { name: { vi: 'Thực hành', en: 'Practise' }, icon: 'play' },
+    { name: { vi: 'Vận dụng', en: 'Apply' }, icon: 'map',
+      ids: 'mo-change ch-make o5-story m5-story sm-compose dc-conclude ro-clock km-unit ang-proof par-test prop-share gr-measure gr-shortest dp-check dp-decide pop-check aexpr-words p7-method-plan p7-road-safety p7-echo p7-noise p7-em-design'.split(' ') }
+  ];
+  var skillLabels = {
+    unknown: { vi: 'Cần kiểm tra thêm', en: 'Needs a check' },
+    needs: { vi: 'Cần luyện thêm', en: 'Practise again' },
+    hint: { vi: 'Thử tự làm', en: 'Try on your own' },
+    solid: { vi: 'Đã tự làm được', en: 'Done on your own' }
+  };
+
+  // Some evidence labels are noun phrases. Give the three pilot lessons short action labels.
+  var practiceActions = {
+    'pa-which': { vi: 'Chọn tính chu vi hay diện tích', en: 'Choose perimeter or area' },
+    'pa-peri': { vi: 'Tính chu vi hình chữ nhật và hình vuông', en: 'Find the perimeter of rectangles and squares' },
+    'pa-area': { vi: 'Tính diện tích hình chữ nhật', en: 'Find the area of a rectangle' },
+    'pq-kind': { vi: 'Phân biệt tỉ lệ thuận và tỉ lệ nghịch', en: 'Tell direct and inverse proportion apart' },
+    'pq-direct': { vi: 'Tìm số chưa biết khi hai đại lượng tỉ lệ thuận', en: 'Find a missing value in direct proportion' },
+    'pq-inverse': { vi: 'Tìm số chưa biết khi hai đại lượng tỉ lệ nghịch', en: 'Find a missing value in inverse proportion' },
+    'p7-sound-travel': { vi: 'Nhận ra nguồn âm và cách âm truyền đi', en: 'Identify a sound source and how sound travels' },
+    'p7-sound-pitch': { vi: 'Phân biệt âm cao và âm to', en: 'Tell pitch and loudness apart' }
+  };
+
+  function skillRow(item) {
+    var skill = item.skill, status = item.status;
+    return h('li', null, h('a.practice-choice', {
+      href: '#/today/skill/' + skill.id, 'data-skill-status': status
+    }, [
+      bi(practiceActions[skill.id] || skill.name, 'span', 'practice-name'),
+      bi(skillLabels[status], 'span', 'practice-status'),
+      ui.icon('next', 18)
+    ]));
+  }
+
+  function skillChapter(chapter, items, expanded) {
+    var ready = items.filter(function (item) { return item.status === 'solid'; }).length;
+    return h('details.practice-topic', { open: expanded }, [
+      h('summary', null, [
+        bi(chapter.title, 'strong'),
+        text(ready + '/' + items.length + ' đã vững', ready + '/' + items.length + ' solid', 'span', 'practice-count'),
+        ui.icon('down', 20)
+      ]),
+      skillStages.map(function (stage) {
+        var rows = items.filter(function (item) { return item.stage === stage; });
+        if (!rows.length) return null;
+        return h('div.practice-stage', null, [
+          h('h3', null, [ui.icon(stage.icon, 18), bi(stage.name)]),
+          h('ul', null, rows.map(skillRow))
+        ]);
+      })
+    ]);
+  }
+
+  function practiceTopics(p, course, chapters, next) {
+    var T = KL.today;
+    if (!T || ['toan3', 'toan7', 'vatly7'].indexOf(course.id) < 0) return null;
+    var items = T.SKILLS.filter(function (skill) { return skill.course === course.id; }).map(function (skill) {
+      var stage = skillStages.find(function (group) { return group.ids && group.ids.indexOf(skill.id) >= 0; });
+      return { skill: skill, status: T.skillStatus(p, skill.id).status, stage: stage || skillStages[1] };
+    });
+    if (!items.length) return null;
+    var tip = T.pick(p, null, course.id);
+    var focus = tip.lesson || next;
+    var groups = chapters.map(function (ch) {
+      var rows = items.filter(function (item) { return ch.ids.indexOf(item.skill.lesson) >= 0; });
+      return { chapter: ch, rows: rows };
+    }).filter(function (group) { return group.rows.length; });
+    var active = groups.find(function (group) { return group.chapter.ids.indexOf(focus) >= 0; }) || groups[0];
+    return h('section.card.practice-topics', { 'data-role': T.isScience(course.id) ? 'science-skills' : 'math-skills' }, [
+      h('div.practice-heading', null, [
+        text('Con muốn luyện gì?', 'What would you like to practise?', 'h2'),
+        T.placementPlan(course.id).length ? h('a', { href: T.pathHref('where', course.id) },
+          text('Con đang ở đâu?', 'Where am I now?', 'span')) : null
+      ]),
+      groups.map(function (group) { return skillChapter(group.chapter, group.rows, group === active); })
+    ]);
+  }
+
   /* ---------- subject page ---------- */
   V.subject = function (main, params) {
     var p = KL.store.active(), course = C.get(params && params.id);
@@ -277,15 +359,21 @@
       ])
     ]));
     if (exam) page.appendChild(h('section.card.course-exam', null, [bi(exam.title, 'h2'), examLink(course, exam)]));
+    var chapters = C.chapters(course);
+    var topics = practiceTopics(p, course, chapters, s.next);
+    if (topics) {
+      if (!KL.today.isScience(course.id)) page.appendChild(V.todayCard(p, course.id));
+      page.appendChild(topics);
+    }
     var drills = (KL.drillSets && KL.drillSets[course.id] || []).map(function (id) { return KL.semesterExams[id]; }).filter(Boolean);
     if (drills.length) page.appendChild(h('section.card.course-drills', { 'data-role': 'course-drills' }, [
-      text('Luyện kỹ năng', 'Skill practice', 'h2'),
+      topics ? text('Luyện cả bộ', 'Practise a full set', 'h2') : text('Luyện kỹ năng', 'Skill practice', 'h2'),
       text('Mỗi bộ chia theo kỹ năng, có câu tìm lỗi sai. Nộp bài để xem lời giải.', 'Each set is grouped by skill and has find-the-error questions. Submit to see the explanations.', 'p', 'muted small'),
       h('div.lesson-list', null, drills.map(function (d) {
         return h('a.btn', { href: '#/semester-review/' + d.id, 'data-act': 'open-drill', 'data-exam': d.id }, [ui.icon('cards', 18), bi(d.title, 'span')]);
       }))
     ]));
-    C.chapters(course).forEach(function (ch, i) {
+    chapters.forEach(function (ch, i) {
       var missing = ch.planned - ch.ids.length;
       page.appendChild(h('section.course-chapter', { 'data-chapter': String(i) }, [
         bi(ch.title, 'h2', 'chapter-title'),

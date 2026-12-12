@@ -301,6 +301,7 @@
     var page = main.querySelector('[data-view="subject"]');
     if (!page) return;
     page.insertBefore(V.todayCard(p, course), page.children[1] || null);
+    if (page.querySelector('[data-role="science-skills"]')) return;
     var list = h('section.card', { 'data-role': 'science-skills' }, [
       bi(B('Luyện theo kỹ năng', 'Practise by skill'), 'h2'),
       T.placementPlan(course).length ? h('a.btn', { href: T.pathHref('where', course) }, bi(B('Con đang ở đâu?', 'Where are you now?'))) : null,

@@ -212,7 +212,8 @@
         var related = KL.graph.relatedOf(id).concat(extraLinked.filter(function (x) { return KL.graph.relatedOf(id).indexOf(x) < 0; }));
         var cards = sm.keyPoints.every(function (k) { return k.svg; });
         script = function () { return [t('keyPoints')].concat(sm.keyPoints.map(textOf)); };
-        ui.add(body, [ui.figure(sm.figure, ctxBase),
+        var diagram = sm.conceptMap && KL.conceptMap && KL.conceptMap.render(sm.conceptMap);
+        ui.add(body, [diagram || ui.figure(sm.figure, ctxBase),
           h('section.keypoints', null, [bi(t('keyPoints'), 'h3'), cards
             ? h('ul.kp-cards', null, sm.keyPoints.map(function (k) { return h('li.kp-card', null, [picBody(k), early ? ui.speakBtn(k.text) : null]); }))
             : h('ul', null, sm.keyPoints.map(function (k) { return bi(k.text || k, 'li'); }))]),
@@ -317,10 +318,24 @@
       go('#/lesson/' + id + '/' + KL.STEPS[Math.min(stepIdx + 1, KL.STEPS.length - 1)]);
     } });
     var backBtn = stepIdx > 0 ? h('a.btn.btn-ghost', { href: '#/lesson/' + id + '/' + KL.STEPS[stepIdx - 1], 'data-act': 'step-back' }, [ui.icon('prev', 18), bi(t('back'))]) : h('span');
+    // Keep the current step mounted so opening an optional experiment never resets a task.
+    var extra = null;
+    if (KL.explorations && ['hook', 'explore', 'summary'].indexOf(stepName) >= 0) {
+      var panel = KL.explorations.render(id);
+      if (panel) {
+        var toggle = h('summary', null, [ui.icon('bulb', 21),
+          bi({ vi: 'Khám phá thêm', en: 'Try an experiment' })]);
+        var close = h('button.btn.btn-ghost', { type: 'button', onclick: function () {
+          extra.open = false;
+          toggle.focus();
+        } }, [ui.icon('prev', 18), bi({ vi: 'Quay lại bài', en: 'Back to the lesson' })]);
+        extra = h('details.lesson-extra', null, [toggle, panel, close]);
+      }
+    }
     shell([titleBar(), h('nav', { 'aria-label': 'steps' }, stepper),
       h('h2.step-title', null, [h('span.step-count', { text: (stepIdx + 1) + '/7' }), bi(t('step_' + stepName))]),
       early ? speakBar(function () { return script(); }, function () { return scriptTag(); }) : null,
-      body, h('div.step-nav', null, [backBtn, nextBtn])]);
+      extra, body, h('div.step-nav', null, [backBtn, nextBtn])]);
     // a new screen reads itself only right after the child's tap (Next, a step dot, a lesson card...)
     if (early && KL.speak && KL.speak.tappedRecently()) sayNow([t('step_' + stepName)].concat(script()), scriptTag());
 

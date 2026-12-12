@@ -1,4 +1,4 @@
-# Hướng dẫn cho agent soạn bài (Claude, Codex, Qoder/Qwen, Gemini…)
+# Hướng dẫn cho agent soạn bài (Claude, Codex, Gemini, Orca)
 
 App **Hiểu Tận Gốc**: học song ngữ Việt–Anh cho lớp 1 đến lớp 9 (lớp 1 mới có 2 bài mẫu), theo SGK Kết nối tri thức. Chạy tĩnh trong trình duyệt, không build. Mỗi bài là một cặp tệp `lessons/<id>/widgets.js` + `lessons/<id>/lesson.js`.
 
@@ -18,6 +18,8 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 - **Thưởng nhanh, phản hồi nhanh.** Mỗi câu đúng và mỗi bước xong đều được +1 Huy chương Vàng (`js/quick-gold.js`). Vì vậy câu hỏi nên ngắn, mỗi câu một ý.
 
 ## Khám phá, kỹ năng và sơ đồ liên hệ
+
+**Đợt triển khai tiếp theo.** Claude Opus phụ trách phần lớn việc bổ sung tương tác và sơ đồ, kể cả Khoa học. Orca điều phối danh sách bài, nhánh và thứ tự ghép khi được giao. Codex phụ trách khung chung, tích hợp và lỗi dùng chung. Gemini hỗ trợ hình minh họa khi cần. Đọc [hướng dẫn và lệnh kiểm tra](docs/CONCEPT-MAP.md) trước khi chia lô. Chỉ giao một người sửa mỗi bài trong cùng thời điểm.
 
 Áp dụng khi tạo hoặc sửa bài. Các ảnh dưới đây minh họa thiết kế, chưa mô tả tính năng đã phát hành.
 
@@ -162,7 +164,7 @@ onCircle(cx, cy, r, 150)             // điểm trên đường tròn: kim đồ
    - Lớp 6–9: chữ trong khung 400 cỡ **≥ 18** (ra khoảng 14–15px). Cỡ 16 cũ chỉ ra khoảng 13px, không đạt.
    - Widget vẽ khung rộng (640): chữ trong SVG **≥ 30** ở mọi lớp, hoặc thu khung lại. Câu hướng dẫn trong widget đưa ra HTML (`wk-msg`, `wk-value`, `wk-label`), không vẽ trong SVG.
    - Đo đúng: cỡ chữ thật = `getComputedStyle(text).fontSize` × (chiều rộng hiển thị của SVG ÷ chiều rộng `viewBox`). Đừng đo bằng chiều cao `getBoundingClientRect()` của `<text>`: viền trắng (`stroke`) làm nó cao hơn thật. `tests/e2e/grade4.js` hiện còn đo kiểu cũ. `tests/e2e/fig-font.js` (trong `critical.js`) đo đúng cách này cho mọi hình và widget của Toán 4–9; `FIG_FONT=all` đo mọi bài, `FIG_FONT=<id>,<id>` đo vài bài.
-   - Các bài viết trước 05/12/2026 theo mốc cũ (lớp 6–9 cỡ 16, widget 28) chưa được nâng; xem báo cáo rà của Qoder ngày 05/12/2026.
+   - Các bài viết trước 05/12/2026 theo mốc cũ (lớp 6–9 cỡ 16, widget 28) chưa được nâng; xem báo cáo rà ngày 05/12/2026.
 5. **Hình vẽ theo cảm tính.** Góc, tia sáng, kim đồng hồ phải tính bằng lượng giác (`onCircle`), không ước chừng.
 6. **Đổi nội dung đã kiểm định.** Không đổi id câu hỏi, đáp án đúng, đáp số, dung sai, widget, PhET, hay video đã có `verified`.
 
@@ -196,7 +198,7 @@ Chi tiết, việc đã làm và điều kiện của từng hướng: `docs/NAM
 
 ## Phân vai khi nhiều agent cùng làm
 
-- **Mọi yêu cầu giao bài** (prompt cho Claude, Codex, Qoder, Gemini, GPT, hay tài liệu đợt) phải có nguyên văn dòng này:
+- **Mọi yêu cầu giao bài** (prompt cho Claude, Codex, Gemini, Orca, hay tài liệu đợt) phải có nguyên văn dòng này:
   > Ghi rõ nguồn và phiên bản đã tham khảo. Nếu dùng lại hoặc chuyển thể hình, câu hỏi hay mô phỏng, ghi tác giả, liên kết gốc, giấy phép và phần đã sửa.
   
   Người rà trả lại bài nếu báo cáo hay spec thiếu mục "Nguồn tham khảo" (`docs/NGUON-THAM-KHAO.md` §3–4).

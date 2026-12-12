@@ -1,8 +1,10 @@
 # Hiểu Tận Gốc: hướng dẫn cho Claude
 
-Hướng dẫn đầy đủ nằm ở `AGENTS.md`. Codex, Qoder và Gemini cũng đọc tệp đó, nên mọi quy ước chung chỉ sửa ở `AGENTS.md`, không chép sang đây.
+Hướng dẫn đầy đủ nằm ở `AGENTS.md`. Codex, Orca và Gemini cũng đọc tệp đó, nên mọi quy ước chung chỉ sửa ở `AGENTS.md`, không chép sang đây.
 
 Trước khi thêm bài khám phá bên cạnh bài gốc, sắp xếp kỹ năng hoặc thay sơ đồ cũ, đọc [chuẩn Khám phá, kỹ năng và sơ đồ liên hệ](AGENTS.md#khám-phá-kỹ-năng-và-sơ-đồ-liên-hệ) và xem bốn hình mẫu trong mục đó. Với bài cũ, đọc kỹ mục “Phạm vi đợt nâng cấp bài cũ” trước khi làm. Chỉ bổ sung khám phá và thay sơ đồ, không rà lại toàn bộ nội dung. Dùng tiêu chí nghiệm thu ở đó khi bàn giao.
+
+Claude Opus phụ trách chính các lô bài sau ba mẫu. Dùng [hướng dẫn mở rộng và bàn giao](docs/CONCEPT-MAP.md). Làm từng lô độc lập trong thư mục bài, giữ mã kỹ năng và bảy bước. Báo lỗi chung cho Codex. Orca điều phối khi được giao.
 
 ## Cấu trúc của app, tóm tắt
 
