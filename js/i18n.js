@@ -53,7 +53,8 @@
     lockedBecause:  { vi: 'Con cần học vững bài này trước:', en: 'First get solid on:' },
     askParentUnlock: { vi: 'Hoặc nhờ bố mẹ mở khoá ở trang Bố mẹ.', en: 'Or ask a parent to unlock it on the Parents page.' },
     soonBody:       { vi: 'Bài này đang được soạn. Con quay lại sau nhé!', en: 'This lesson is being written. Come back later!' },
-    mapLegend:      { vi: 'Bài ở gốc mũi tên phải học vững trước. Dấu ↔ nối hai bài có liên quan.', en: 'Arrow: get solid on the lesson at its tail first. The ↔ mark: a related lesson.' },
+    mapLegend:      { vi: 'Chọn môn rồi mở “Xem liên hệ” để biết nên học bài nào trước.', en: 'Choose a subject and open “See connections” to find what to learn first.' },
+
     foundation:     { vi: 'Nền tảng', en: 'Foundation' },
     mapAllGrades:   { vi: 'Xem mọi lớp', en: 'Show all grades' },
     step_hook:      { vi: 'Đoán thử', en: 'Predict' },

@@ -137,65 +137,69 @@
     var all = params && params.all;
     var ids = KL.graph.forGrade(all ? null : p.grade);
     var layout = views.mapLayout(ids);
-    var wrap = h('div.map-wrap');
+    var wrap = h('div.atlas');
     var toggle = h('label.switch', null, [h('input', { type: 'checkbox', checked: all ? true : null, onchange: function () { go(all ? '#/map' : '#/map/all'); } }), bi(t('mapAllGrades'))]);
+    var filters = h('div.atlas-filters');
     main.appendChild(h('div.map-page', null, [
-      ui.pageBanner(t('map'), 'map', t('mapLegend'), toggle), wrap
+      ui.pageBanner(t('map'), 'map', t('mapLegend'), toggle), filters, wrap
     ]));
 
     var nextId = KL.mastery.recommended(p);
-    function draw() {
-      ui.clear(wrap);
-      var W = Math.max(300, wrap.clientWidth || 900);
-      var n = layout.lanes.length;
-      var colW = W / n, gutter = W < 600 ? 12 : 26, nodeW = Math.min(240, colW - gutter - 8), nodeH = nodeW < 195 ? 194 : 164, rowH = nodeH + 46, top = 46;
-      var H = top + layout.rows * rowH;
-      wrap.style.height = H + 'px';
-      var svg = KL.svg.el('svg', { class: 'map-edges', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
-      var arrow = KL.svg.arrowMarker(svg, '#64748b');
-      wrap.appendChild(svg);
-      function center(id) { var q = layout.pos[id]; return { x: q.lane * colW + colW / 2 + gutter / 2, y: top + q.row * rowH + nodeH / 2 }; }
-      layout.lanes.forEach(function (s, i) {
-        var head = subjectChip(s); head.classList.add('map-lane-head');
-        head.style.left = (i * colW + colW / 2 + gutter / 2) + 'px';
-        wrap.appendChild(head);
-      });
-      ids.forEach(function (id) {
-        var node = KL.nodes[id], c = center(id), me = layout.pos[id];
-        node.prerequisites.forEach(function (pre) {
-          var q = layout.pos[pre];
-          if (!q) return;
-          var a = center(pre), d, cls = 'edge edge-pre' + (KL.mastery.isPassed(p, pre) ? ' edge-done' : '');
-          if (q.lane === me.lane && me.row === q.row + 1) {            // neighbour: straight down
-            d = 'M' + a.x + ',' + (a.y + nodeH / 2) + ' L' + c.x + ',' + (c.y - nodeH / 2 - 4);
-          } else if (q.lane === me.lane) {                             // skips rows: go round in the left gutter
-            var xs = a.x - nodeW / 2, bend = xs - gutter + 4;
-            d = 'M' + xs + ',' + a.y + ' C' + bend + ',' + a.y + ' ' + bend + ',' + c.y + ' ' + (xs - 4) + ',' + c.y;
-          } else {                                                      // other subject: side to side
-            var dir = a.x < c.x ? 1 : -1, x0 = a.x + dir * nodeW / 2, x1 = c.x - dir * (nodeW / 2 + 4);
-            d = 'M' + x0 + ',' + a.y + ' C' + (x0 + dir * 30) + ',' + a.y + ' ' + (x1 - dir * 30) + ',' + c.y + ' ' + x1 + ',' + c.y;
-          }
-          svg.appendChild(KL.svg.el('path', { d: d, class: cls, 'marker-end': arrow }));
-        });
-      });
-      ids.forEach(function (id) {
-        var node = KL.nodes[id], c = center(id), state = KL.mastery.state(p, id), subj = KL.SUBJECTS[node.subject];
-        var el = h('a.map-node.st-node-' + state + (id === nextId ? '.map-next' : ''), { href: '#/lesson/' + id, 'data-lesson': id, 'data-state': state }, [
-          h('span.map-node-top', null, [ui.icon(state === 'locked' ? 'lock' : (state === 'passed' || state === 'mastered') ? 'check' : node.subject, 18),
-            all ? h('span.chip.chip-plain', { text: String(node.grade) }) : null, ui.statusChip(state)]),
-          bi(node.title, 'span', 'map-node-title'),
-          node.foundation ? bi(t('foundation'), 'span', 'chip chip-found') : null,
-          KL.graph.relatedOf(id).map(function (rel) { return h('span.map-rel', { title: I.plain(t('linkRelated')) }, [h('span', { text: '\u2194 ' }), bi(KL.nodes[rel].title)]); })
-        ]);
-        el.style.left = (c.x - nodeW / 2) + 'px'; el.style.top = (c.y - nodeH / 2) + 'px';
-        el.style.width = nodeW + 'px'; el.style.height = nodeH + 'px';
-        el.style.setProperty('--subj', subj.color); el.style.setProperty('--subj-soft', subj.soft);
-        wrap.appendChild(el);
-      });
+    function links(vi, en, targets, relation) {
+      if (!targets.length) return null;
+      return h('div.atlas-links', { 'data-relation': relation }, [
+        bi({ vi: vi, en: en }, 'strong'),
+        targets.map(function (id) {
+          var n = KL.nodes[id];
+          return h('a', { href: '#/lesson/' + id }, [
+            bi(n.title), bi({ vi: 'Lớp ' + n.grade, en: 'Grade ' + n.grade }, 'small')
+          ]);
+        })
+      ]);
     }
-    draw();
-    var onResize = function () { if (wrap.isConnected) draw(); else root.removeEventListener('resize', onResize); };
-    root.addEventListener('resize', onResize);
+    function tile(id) {
+      var node = KL.nodes[id], state = KL.mastery.state(p, id);
+      var after = Object.keys(KL.nodes).filter(function (key) {
+        return KL.nodes[key].prerequisites.indexOf(id) >= 0;
+      });
+      var related = KL.graph.relatedOf(id);
+      return h('article.atlas-tile', null, [
+        h('a.map-node.st-node-' + state + (id === nextId ? '.map-next' : ''), { href: '#/lesson/' + id, 'data-lesson': id, 'data-state': state }, [
+          h('span.map-node-top', null, [ui.statusChip(state),
+            id === nextId ? bi({ vi: 'Học tiếp', en: 'Up next' }, 'strong') : null,
+            node.foundation ? bi(t('foundation'), 'span', 'chip chip-found') : null]),
+          bi(node.title, 'span', 'atlas-title')
+        ]),
+        node.prerequisites.length || after.length || related.length ? h('details', null, [
+          h('summary', null, bi({ vi: 'Xem liên hệ', en: 'See connections' })),
+          links('Học trước', 'Learn first', node.prerequisites, 'before'),
+          links('Bài này giúp con học', 'Builds towards', after, 'after'),
+          links('Có liên quan', 'Related lessons', related, 'related')
+        ]) : null
+      ]);
+    }
+    var sections = layout.lanes.map(function (subject) {
+      var mine = ids.filter(function (id) { return KL.nodes[id].subject === subject; });
+      var section = h('section.atlas-lane', null, [h('h2', null, subjectChip(subject))]);
+      section.style.setProperty('--subj', KL.SUBJECTS[subject].color);
+      section.style.setProperty('--subj-soft', KL.SUBJECTS[subject].soft);
+      var grades = Array.from(new Set(mine.map(function (id) { return KL.nodes[id].grade; }))).sort();
+      grades.forEach(function (grade) {
+        if (all) section.appendChild(bi({ vi: 'Lớp ' + grade, en: 'Grade ' + grade }, 'h3'));
+        section.appendChild(h('div.atlas-grid', null, mine.filter(function (id) {
+          return KL.nodes[id].grade === grade;
+        }).map(tile)));
+      });
+      wrap.appendChild(section);
+      return section;
+    });
+    if (sections.length > 1) [null].concat(layout.lanes).forEach(function (subject) {
+      var button = h('button', { type: 'button', 'aria-pressed': String(!subject), onclick: function () {
+        Array.from(filters.children).forEach(function (el) { el.setAttribute('aria-pressed', String(el === button)); });
+        sections.forEach(function (section, i) { section.hidden = !!subject && layout.lanes[i] !== subject; });
+      } }, bi(subject ? KL.SUBJECTS[subject] : { vi: 'Tất cả', en: 'All' }));
+      filters.appendChild(button);
+    });
   };
 
   /* ---------- review queue ---------- */
