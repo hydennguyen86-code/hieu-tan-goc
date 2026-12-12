@@ -127,6 +127,31 @@ async function main() {
     assert.deepEqual(kept.lessons['p7-magnet'].stepsDone, ['hook', 'mine']);
     const old = await a.evaluate(() => JSON.parse(localStorage.getItem('kl.goldSync.v1.progress.p7.server')));
     assert.deepEqual(old.profile.lessons['p7-magnet'].stepsDone, ['hook', 'theirs']);
+    // Non-overlapping work must converge without either recovery button.
+    await b.evaluate(() => dispatchEvent(new Event('online')));
+    await b.waitForFunction(() => KL.store.active().lessons['p7-magnet'].stepsDone.includes('mine'));
+    const otherLesson = (page,id) => page.evaluate(id => {
+      const p = KL.store.active();
+      KL.store.lessonRec(p,id).stepsDone = ['hook'];
+      KL.store.logEvent(p,'step',{lesson:id});
+      KL.store.save();
+    },id);
+    a.context().progressOffline = true;
+    await otherLesson(a,'p7-sound');
+    await waitNote(a,'Đã giữ trên máy.');
+    await Promise.all([uploaded(b),otherLesson(b,'c7-atom')]);
+    a.context().progressOffline = false;
+    await Promise.all([uploaded(a),a.evaluate(() => dispatchEvent(new Event('online')))]);
+    await waitNote(a,'Tiến độ đã đồng bộ.');
+    await b.evaluate(() => dispatchEvent(new Event('online')));
+    for (const page of [a,b]) {
+      await page.waitForFunction(() => {
+        const p=KL.store.active();
+        return p.lessons['p7-sound'] && p.lessons['c7-atom'] && p.log.length===2;
+      },null,{timeout:6000});
+      assert.equal(await page.evaluate(()=>KL.store.active().days[KL.util.dayKey(KL.now())].steps),2);
+    }
+    console.log('Two offline branches on different lessons merged with both events and day totals.');
     console.log('Automatic send, refresh-free resume on a second device, offline conflict, local backup, auto-send over a server copy with nothing new, and "keep this copy" passed.');
   } finally {
     await browser.close();

@@ -214,25 +214,62 @@
     return profile.unlockAll || PROGRESS_FIELDS.slice(1).some(function (key) { return Object.keys(profile[key] || {}).length; });
   }
 
-  /** True when every piece of learning in `small` is also in `big`: then sending `big` loses nothing.
-   * The log is capped (oldest entries drop), so entries older than big's oldest kept entry are not required. */
-  function contains(big, small) {
-    var bigLog = big.log || [], smallLog = small.log || [];
-    var since = bigLog.length ? String(bigLog[0].t || '') : null;
-    var seen = new Set(bigLog.map(function (e) { return JSON.stringify(e); }));
-    if (!smallLog.every(function (e) { return (since !== null && String(e.t || '') < since) || seen.has(JSON.stringify(e)); })) return false;
-    var has = function (key) {
-      var b = big[key] || {};
-      return Object.keys(small[key] || {}).every(function (k) { return Object.prototype.hasOwnProperty.call(b, k); });
-    };
-    if (!['badges', 'days', 'cards'].every(has)) return false;
-    var lessons = big.lessons || {};
-    return Object.keys(small.lessons || {}).every(function (id) {
-      var a = lessons[id], b = small.lessons[id];
-      if (!a) return false;
-      if (String(a.updatedAt || '') < String(b.updatedAt || '')) return false;
-      return (b.stepsDone || []).every(function (step) { return (a.stepsDone || []).indexOf(step) >= 0; });
+  // Three-way merge. Keep a lesson, review card or exam attempt atomic: combining
+  // two versions of one attempt could create a result the learner never earned.
+  function mergeProgress(before, local, remote) {
+    if (!before || ![before,local,remote].every(function(p){
+      return PROGRESS_FIELDS.every(function(k){ return p[k] != null; }) &&
+        Array.isArray(p.log) && Array.isArray(p.mistakes);
+    })) return null;
+    var same = function (a,b) { return JSON.stringify(a) === JSON.stringify(b); };
+    var out = {}, changed = false;
+    function choose(b,l,r) {
+      if (same(l,r) || same(b,r)) return l;
+      if (same(b,l)) return r;
+      changed = true;
+    }
+    function combine(b,l,r,day) {
+      var pairs = [];
+      new Set(Object.keys(b).concat(Object.keys(l),Object.keys(r))).forEach(function(k){
+        var a = b[k], x = l[k], y = r[k], v;
+        if(day && x && y && !same(a,x) && !same(a,y)){
+          var counts = {};
+          if (!Object.keys(x).concat(Object.keys(y),Object.keys(a||{})).every(function(n){
+            var start = (a || {})[n] || 0;
+            if (!['steps','lessons','reviews'].includes(n) || !Number.isSafeInteger(x[n]) ||
+                !Number.isSafeInteger(y[n]) || x[n]<start || y[n]<start) return false;
+            counts[n] = x[n]+y[n]-start;
+            return true;
+          })) changed = true;
+          v = counts;
+        } else v = choose(a,x,y);
+        if (v !== undefined) pairs.push([k,v]);
+      });
+      return Object.fromEntries(pairs);
+    }
+    var separateLogs = false;
+    ['log','mistakes'].forEach(function(k){
+      var b=before[k], l=local[k], r=remote[k];
+      if (same(l,r) || same(l,b) || same(r,b)) { out[k]=choose(b,l,r); return; }
+      if (!same(l.slice(0,b.length),b) || !same(r.slice(0,b.length),b)) { changed=true; return; }
+      var left=l.slice(b.length), right=r.slice(b.length);
+      var seen=new Set(left.map(function(e){return JSON.stringify(e);}));
+      if (right.some(function(e){return seen.has(JSON.stringify(e));})) { changed=true; return; }
+      if(k==='log') separateLogs=true;
+      out[k]=b.concat(left.concat(right).sort(function(x,y){return String(x.t).localeCompare(String(y.t));}));
     });
+    PROGRESS_FIELDS.forEach(function(k){
+      if (k==='log'||k==='mistakes') return;
+      if (['lessons','cards','days','badges','guard','pending','drill','mock','today'].includes(k)) {
+        out[k]=combine(before[k],local[k],remote[k],k==='days' && separateLogs);
+      } else out[k]=choose(before[k],local[k],remote[k]);
+    });
+    return changed ? null : out;
+  }
+
+  function remember(storage,key,revision,hash,profile) {
+    try { storage.setItem(key,JSON.stringify({revision:revision,hash:hash,baseline:profile})); }
+    catch(e) { storage.setItem(key,JSON.stringify({revision:revision,hash:hash})); }
   }
 
   async function fingerprint(text) {
@@ -322,28 +359,39 @@
         var unchanged = localText === remoteText;
         var newer = remote.revision !== stamp.revision;
         var dirty = stamp.hash ? stamp.hash !== hash : hasLearning(local);
-        if (unchanged || (!remote.profile && !dirty)) {
-          storage.setItem(base, JSON.stringify({ revision: remote.revision, hash: hash }));
+        if (unchanged || (!remote.profile && !dirty) || (!newer && !dirty && !stamp.baseline && !options.force)) {
+          remember(storage,base,remote.revision,hash,JSON.parse(localText));
           paint('saved');
           return;
         }
         var remoteData = remote.profile ? profileData(remote.profile) : null;
-        var keepLocal = options.keepLocal || (dirty && newer && remoteData && contains(local, remoteData));
+        var keepLocal = options.keepLocal;
+        var merged = null;
+        if (dirty && newer && remoteData && !keepLocal && !options.force) {
+          // Older clients kept only a hash. A matching server copy can supply that missing base.
+          var common = stamp.baseline;
+          if (!common && stamp.hash && await fingerprint(remoteText) === stamp.hash) common = remoteData;
+          merged = mergeProgress(common, JSON.parse(localText), remoteData);
+          if (!merged) { paint('conflict'); return; }
+          keepLocal = JSON.stringify(merged) === localText;
+        }
         if (keepLocal && remoteData) {
           // This device already holds everything on the server (or the learner chose this copy): send it over the
           // server copy instead of stopping at "conflict". The server copy stays downloadable on this device.
+          if (storage.getItem(KL.store.KEY) !== persisted ||
+              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again=true; return; }
           storage.setItem(base + '.server', JSON.stringify(remote));
           paint('sync');
           var kept = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: remote.revision, profile: local,
             summary: KL.gold.snapshot().profiles.find(function (item) { return item.id === profileId; })
           }));
-          storage.setItem(base, JSON.stringify({ revision: kept.revision, hash: hash }));
+          remember(storage,base,kept.revision,hash,JSON.parse(localText));
           paint('saved');
           return;
         }
         if ((newer || options.force) && remote.profile) {
-          if (dirty && !options.force) { paint('conflict'); return; }
+          if (dirty && !options.force && !merged) { paint('conflict'); return; }
           var onHome = !root.location.hash || /^#\/(?:home)?$/.test(root.location.hash);
           if (!options.boot && !onHome) { paint('newer'); return; }
           if (JSON.stringify(profileData(KL.store.profile(profileId))) !== localText ||
@@ -351,15 +399,19 @@
           var previous = KL.store.exportJSON();
           if (options.force) storage.setItem(base + '.backup', previous);
           var state = JSON.parse(previous);
-          Object.assign(state.profiles[profileId], profileData(remote.profile));
+          Object.assign(state.profiles[profileId], merged || remoteData);
           var next = KL.store.normalize(state);
-          var receivedHash = await fingerprint(JSON.stringify(profileData(next.profiles[profileId])));
+          var uploadMerge = merged && JSON.stringify(merged) !== remoteText;
+          var receivedHash = await fingerprint(uploadMerge ? remoteText : JSON.stringify(profileData(next.profiles[profileId])));
           if (storage.getItem(KL.store.KEY) !== persisted ||
               JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again = true; return; }
+          // Save the combined copy before advancing the base. A failed write must not mark a newer revision as received.
+          next.updatedAt = KL.now().toISOString();
           storage.setItem(KL.store.KEY, JSON.stringify(next));
           KL.store.state = next;
-          storage.setItem(base, JSON.stringify({ revision: remote.revision, hash: receivedHash }));
+          remember(storage,base,remote.revision,receivedHash,uploadMerge ? remoteData : profileData(next.profiles[profileId]));
           if (!options.boot) KL.app.route();
+          if (uploadMerge) { again=true; paint('sync'); return; }
           paint('saved');
           return;
         }
@@ -371,10 +423,14 @@
           var saved = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: stamp.revision, profile: JSON.parse(localText), summary: summary
           }));
-          storage.setItem(base, JSON.stringify({ revision: saved.revision, hash: hash }));
+          remember(storage,base,saved.revision,hash,JSON.parse(localText));
         }
         paint('saved');
       } catch (error) {
+        if (error.message === 'HTTP 409' && !options.force && !options.keepLocal && !options.retried) {
+          inProgress.then(function(){ syncProgress({retried:true}); });
+          return;
+        }
         paint(error.message === 'HTTP 409' ? 'conflict' : error.message === 'HTTP 401' || error.message === 'HTTP 404' ? 'auth' : 'offline');
         if (error.message === 'HTTP 401' && KL.family && KL.family.hosted) {
           KL.family.forget(profileId);   // PIN changed or removed on the server: ask for it again
