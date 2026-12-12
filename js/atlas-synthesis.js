@@ -271,7 +271,13 @@
 
   // Reuse the actual lab in a disclosure. Opening it cannot change lesson progress.
   var experiments={
-    s79:['p7-speed','m7-proportional'],s80:['p8-pressure','m8-functions-graphs'],
+    s90:['p9-mechanical-energy','m9-quadratic'],
+    s89:['p8-circuits','m8-word-problems'],
+    s87:['p8-density','m8-slope'],s88:['b8-skin-temperature','m8-functions-graphs'],
+    s85:['b6-cell-division','m6-powers'],s86:['p6-measuring','m6-integers'],
+    s83:['s5-soil','m5-decimals'],s84:['s5-flowers','m5-decimals'],
+    s81:['s4-air','m4-fractions'],s82:['s4-wind','m4-angles'],
+    s79:['p7-speed','m7-data'],s80:['p8-pressure','m8-functions-graphs'],
     s57:['s3-heat','m3-measure'],s59:['m3-symmetry','m3-shapes-make'],s60:['m3-clock','m3-roman'],
     s64:['m7-powers','m7-real'],s73:['b7-photosynthesis','p7-light-shadow'],
     s75:['b8-circulation','m8-functions-graphs'],s78:['p7-light-shadow','m7-proportional'],
@@ -365,13 +371,49 @@
     life:['s69','s70','s71'],s69:['life','s71'],s70:['life','s69'],s71:['life','s69'],
     s15:['s72'],s18:['s72'],s72:['s15','s18','s74'],s74:['s72'],s73:['s78','s76'],s78:['s73'],s76:['s69','s73']
   };
+  // Each bridge has one explicit reason. Never infer an unlock from a bridge.
+  var reasons={};
+  function connect(a,b,why){
+    if(!diagrams[a] || !diagrams[b]) return;
+    [[a,b],[b,a]].forEach(function(ids){
+      var from=ids[0],to=ids[1],list=trails[from] || (trails[from]=[]);
+      if(list.indexOf(to)<0) list.push(to);
+      reasons[from+'|'+to]=why;
+    });
+  }
+  connect('s57','s77',B('Một nhiệt kế cho biết nước nóng hay lạnh. Nhiệt độ mặt cốc còn ảnh hưởng tới hơi nước bên ngoài.',
+    'A thermometer measures water temperature. The cup surface temperature also affects water vapour outside.'));
+  connect('s81','s82',B('Không khí khó nhìn thấy. Bọt nước và cờ gió cho ta hai cách nhận ra nó.',
+    'Air is hard to see. Bubbles and wind vanes make it visible in different ways.'));
+  connect('s83','s84',B('Cùng một cách tính cho hai khu vườn: lấy tổng nhân với tỉ lệ để tìm một phần.',
+    'Find a part by multiplying the total by a fraction, for both garden areas and flower counts.'));
+  connect('s51','s86',B('Trên thước hay nhiệt kế, hãy đếm khoảng giữa các vạch và tìm giá trị mỗi khoảng.',
+    'On rulers and thermometers, count intervals between marks and find the value of each interval.'));
+  connect('s31','s79',B('Đọc tên hai trục trước. Độ dốc và thời điểm đến trả lời hai câu hỏi khác nhau.',
+    'Read the axes first. Slope and arrival time answer different questions.'));
+  connect('s79','s74',B('Giờ giữ quãng đường bằng nhau. Hai tín hiệu khác tốc độ sẽ đến cách nhau bao lâu?',
+    'Now hold distance fixed. How far apart in time will two signals arrive?'));
+  connect('s20','s32',B('Số cuối cùng chưa kể hết câu chuyện. Con cần biết mốc ban đầu hoặc tổng số hạt.',
+    'The final count alone can mislead. Look for the starting height or total seed count.'));
+  connect('s30','s78',B('Góc nắng làm bóng dài ngắn khác nhau. Vì vậy cần đo hai bóng cùng lúc.',
+    'Sun angle changes shadow length. That is why both shadows must be measured together.'));
+  connect('s73','s70',B('Ban ngày và ban đêm, ánh sáng thay đổi. Hãy theo dõi tác động của cây lên môi trường.',
+    'Light changes from day to night. Follow how plants affect their surroundings.'));
+  connect('s75','s88',B('Khi chạy, tim đập nhanh và da tiết mồ hôi. Hai đồ thị cho biết hai điều khác nhau.',
+    'Running can raise heart rate and cause sweating. Each graph measures a different quantity.'));
+  connect('s80','s87',B('Áp suất là lực trên diện tích. Khối lượng riêng là khối lượng trên thể tích. Hãy để ý mẫu số.',
+    'Pressure is force per area. Density is mass per volume. Notice each denominator.'));
   function followUp(kind){
     if(!trails[kind]) return null;
     return h('section.syn-next',null,[
       bi(B('Từ đây, con muốn hiểu thêm điều gì?', 'What would you like to explore next?'),'h3'),
       h('div.syn-index-list',null,trails[kind].map(function(id){
-        return h('a.syn-next-link',{href:'#/map/'+(id==='s15'||id==='s18'?'subject/p7-sound':'cross/7')+'/'+id},[
-          h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(id)),bi(diagrams[id].title,'strong'),ui.icon('next',18)
+        var item=content.find(function(d){return d.id===id;});
+        var route=item && item.course!=='cross'?'subject/'+diagrams[id].nodes[0][1]:'cross/'+(item?item.grade:7);
+        var reason=reasons[kind+'|'+id];
+        return h('a.syn-next-link',{href:'#/map/'+route+'/'+id},[
+          h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(id)),
+          h('div.syn-connection',null,[bi(diagrams[id].title,'strong'),reason?bi(reason,'p'):null]),ui.icon('next',18)
         ]);
       }))
     ]);

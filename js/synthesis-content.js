@@ -8718,5 +8718,1525 @@ window.KL.synthesisContent = [
     "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <path d=\"M6 41 L20 41 Q27 51 34 41 L52 41 Q70 45 88 41 L94 41 L94 54 L6 54 Z\" fill=\"#E7D8C9\" stroke=\"#A16207\" stroke-width=\"1.3\"/>\n  \n  <rect x=\"21\" y=\"34\" width=\"12\" height=\"7\" rx=\"1.5\" fill=\"#FCA5A5\" stroke=\"#DC2626\" stroke-width=\"1.5\"/>\n  \n  <rect x=\"53\" y=\"34\" width=\"34\" height=\"7\" rx=\"1.5\" fill=\"#93C5FD\" stroke=\"#1D4ED8\" stroke-width=\"1.5\"/>\n  \n  <line x1=\"27\" y1=\"10\" x2=\"27\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <polygon points=\"27,33.5 23.8,28.5 30.2,28.5\" fill=\"#1E293B\"/>\n  <line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"30\" stroke=\"#1E293B\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <polygon points=\"70,33.5 66.8,28.5 73.2,28.5\" fill=\"#1E293B\"/>\n  \n  <line x1=\"21\" y1=\"42.5\" x2=\"33\" y2=\"42.5\" stroke=\"#DC2626\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"53\" y1=\"42.5\" x2=\"87\" y2=\"42.5\" stroke=\"#1D4ED8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>",
     "2-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"14\" y1=\"8\" x2=\"14\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"14,6 11.8,10 16.2,10\" fill=\"#334155\"/>\n  <line x1=\"14\" y1=\"48\" x2=\"92\" y2=\"48\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,48 90,45.8 90,50.2\" fill=\"#334155\"/>\n  \n  <g stroke=\"#CBD5E1\" stroke-width=\"1\" stroke-dasharray=\"2 1.5\">\n    <line x1=\"14\" y1=\"15.4\" x2=\"30.9\" y2=\"15.4\"/>\n    <line x1=\"30.9\" y1=\"15.4\" x2=\"30.9\" y2=\"48\"/>\n    <line x1=\"14\" y1=\"31.7\" x2=\"47.8\" y2=\"31.7\"/>\n    <line x1=\"47.8\" y1=\"31.7\" x2=\"47.8\" y2=\"48\"/>\n    <line x1=\"14\" y1=\"39.9\" x2=\"81.6\" y2=\"39.9\"/>\n    <line x1=\"81.6\" y1=\"39.9\" x2=\"81.6\" y2=\"48\"/>\n  </g>\n  \n  <path d=\"M28.52 10.13 L29.03 11.40 L29.54 12.60 L30.04 13.71 L30.55 14.76 L31.06 15.75 L31.56 16.68 L32.07 17.56 L32.58 18.39 L33.08 19.18 L33.59 19.92 L34.10 20.63 L34.60 21.30 L35.11 21.94 L35.62 22.55 L36.12 23.14 L36.63 23.69 L37.14 24.23 L37.64 24.73 L38.15 25.22 L38.66 25.69 L39.16 26.14 L39.67 26.57 L40.18 26.99 L40.68 27.39 L41.19 27.77 L41.70 28.14 L42.20 28.50 L42.71 28.84 L43.22 29.17 L43.72 29.49 L44.23 29.80 L44.74 30.10 L45.24 30.39 L45.75 30.67 L46.26 30.95 L46.76 31.21 L47.27 31.47 L47.78 31.71 L48.28 31.95 L48.79 32.19 L49.30 32.42 L49.80 32.64 L50.31 32.85 L50.82 33.06 L51.32 33.26 L51.83 33.46 L52.34 33.65 L52.84 33.84 L53.35 34.02 L53.86 34.20 L54.36 34.37 L54.87 34.54 L55.38 34.71 L55.88 34.87 L56.39 35.02 L56.90 35.18 L57.40 35.33 L57.91 35.47 L58.42 35.62 L58.92 35.76 L59.43 35.89 L59.94 36.03 L60.44 36.16 L60.95 36.28 L61.46 36.41 L61.96 36.53 L62.47 36.65 L62.98 36.77 L63.48 36.88 L63.99 37.00 L64.50 37.11 L65.00 37.21 L65.51 37.32 L66.02 37.42 L66.52 37.53 L67.03 37.63 L67.54 37.73 L68.04 37.82 L68.55 37.92 L69.06 38.01 L69.56 38.10 L70.07 38.19 L70.58 38.28 L71.08 38.36 L71.59 38.45 L72.10 38.53 L72.60 38.61 L73.11 38.69 L73.62 38.77 L74.12 38.85 L74.63 38.93 L75.14 39.00 L75.64 39.08 L76.15 39.15 L76.66 39.22 L77.16 39.29 L77.67 39.36 L78.18 39.43 L78.68 39.50 L79.19 39.56 L79.70 39.63 L80.20 39.69 L80.71 39.75 L81.22 39.82 L81.72 39.88 L82.23 39.94 L82.74 40.00 L83.24 40.06 L83.75 40.11 L84.26 40.17 L84.76 40.23 L85.27 40.28 L85.78 40.34 L86.28 40.39 L86.79 40.44 L87.30 40.50 L87.80 40.55 L88.31 40.60\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"30.9\" cy=\"15.4\" r=\"2.9\" fill=\"#DC2626\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"47.8\" cy=\"31.7\" r=\"2.9\" fill=\"#7C3AED\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"81.6\" cy=\"39.9\" r=\"2.9\" fill=\"#2563EB\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  \n  <g stroke=\"#64748B\" stroke-width=\"1.2\">\n    <line x1=\"30.9\" y1=\"48\" x2=\"30.9\" y2=\"51\"/>\n    <line x1=\"47.8\" y1=\"48\" x2=\"47.8\" y2=\"51\"/>\n    <line x1=\"81.6\" y1=\"48\" x2=\"81.6\" y2=\"51\"/>\n  </g>\n</svg>"
   }
+},
+{
+  "id": "s81",
+  "grade": 4,
+  "course": "cross",
+  "title": {
+    "vi": "Úp cốc xuống nước, vì sao nước không lấp đầy cốc ngay?",
+    "en": "Why doesn't water immediately fill a cup pushed upside down?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s4-air",
+        "tone": "gold",
+        "label": {
+          "vi": "Cốc tưởng rỗng nhưng chứa không khí",
+          "en": "An apparently empty cup contains air"
+        },
+        "badge": {
+          "vi": "4 phần bằng nhau",
+          "en": "4 equal parts"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-air",
+        "tone": "blue",
+        "label": {
+          "vi": "Nước vào một phần, khí còn chiếm ba phần",
+          "en": "Water fills one part and air occupies three"
+        },
+        "badge": {
+          "vi": "Ít nước",
+          "en": "Less water"
+        }
+      },
+      {
+        "lesson": "s4-water",
+        "tone": "mint",
+        "label": {
+          "vi": "Nước vào ba phần, khí còn chiếm một phần",
+          "en": "Water fills three parts and air occupies one"
+        },
+        "badge": {
+          "vi": "Nhiều nước",
+          "en": "More water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-fractions",
+        "tone": "peach",
+        "label": {
+          "vi": "Không khí chiếm ba phần tư cốc",
+          "en": "Air occupies three quarters"
+        },
+        "badge": {
+          "vi": "1/4 nước · 3/4 khí",
+          "en": "1/4 water · 3/4 air"
+        }
+      },
+      {
+        "lesson": "m4-fractions",
+        "tone": "violet",
+        "label": {
+          "vi": "Không khí chiếm một phần tư cốc",
+          "en": "Air occupies one quarter"
+        },
+        "badge": {
+          "vi": "3/4 nước · 1/4 khí",
+          "en": "3/4 water · 1/4 air"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-air",
+        "tone": "rose",
+        "label": {
+          "vi": "Muốn nước vào đầy, cần cho khí thoát ra",
+          "en": "Air must escape for water to fill the cup"
+        },
+        "badge": {
+          "vi": "Nghiêng cốc để khí thoát",
+          "en": "Tilt to let air out"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Úp cốc giữ lại nhiều khí",
+        "en": "Trap more air in the cup"
+      },
+      {
+        "vi": "Nghiêng cho khí thoát rồi dựng lại",
+        "en": "Tilt to release air, then straighten"
+      }
+    ],
+    [
+      {
+        "vi": "Còn 4 − 1 = 3 phần",
+        "en": "4 − 1 = 3 parts remain"
+      },
+      {
+        "vi": "Còn 4 − 3 = 1 phần",
+        "en": "4 − 3 = 1 part remains"
+      }
+    ],
+    [
+      {
+        "vi": "Khí chiếm chỗ nên nước chưa đầy",
+        "en": "Air still takes up space"
+      },
+      {
+        "vi": "Còn khí thì vẫn còn chỗ thiếu nước",
+        "en": "Air still occupies part of the cup"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Hai hình minh hoạ thể tích sau khi cho một phần khí thoát ra. Khi úp thẳng, nước giữ khí trong cốc. Khí có thể bị nén nên nước vẫn vào được một ít.",
+    "en": "Both diagrams show volumes after some air has escaped. Water traps air in an inverted cup. Air can compress, letting a little water in."
+  },
+  "check": {
+    "question": {
+      "vi": "Đang úp thẳng cốc hình trụ chia 4 phần bằng nhau trong chậu nước, con nghiêng cốc cho bọt khí thoát ra đến khi nước chiếm đúng 3/4 cốc. Phần cốc còn chứa khí lúc này là bao nhiêu?",
+      "en": "A cylindrical cup split into 4 equal parts is pushed into water, then tilted until bubbles escape and water fills exactly 3/4 of the cup. What fraction of the cup still holds air?"
+    },
+    "choices": [
+      {
+        "vi": "1/4 cốc, vì 3 phần đã có nước nên còn 1 trong 4 phần bằng nhau chứa khí",
+        "en": "1/4 of the cup, because 3 parts hold water leaving 1 of 4 equal parts for air"
+      },
+      {
+        "vi": "1/3 cốc, vì lấy 1 phần còn khí chia cho 3 phần đã có nước",
+        "en": "1/3 of the cup, comparing 1 air part against the 3 water parts"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mẫu số của phân số phải đếm tất cả 4 phần bằng nhau của cả cốc, không chỉ đếm 3 phần nước. Khi nước chiếm 3/4 cốc thì phần còn khí là 1/4 cốc.",
+      "en": "The denominator must count all 4 equal parts of the whole cup, not just the 3 water parts. With 3/4 filled by water, 1/4 holds air."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n<rect width=\"100\" height=\"60\" rx=\"6\" fill=\"#f5faff\"/>\n<path d=\"M6 39H94V55H6Z\" fill=\"#c3e6ff\"/>\n<path d=\"M6 11V55H94V11\" stroke=\"#446484\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M30 9H70V39H30Z\" fill=\"#ffdf9b\"/>\n<path d=\"M30 39H70V49H30Z\" fill=\"#78c6fc\"/>\n<path d=\"M30 19H70M30 29H70M30 39H70\" stroke=\"#426383\" stroke-dasharray=\"3 2\"/>\n<path d=\"M30 39H70\" stroke=\"#1766ab\" stroke-width=\"2\"/>\n<path d=\"M30 49V9H70V49\" stroke=\"#183860\" stroke-width=\"2.4\" fill=\"none\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n<rect width=\"100\" height=\"60\" rx=\"6\" fill=\"#f5faff\"/>\n<path d=\"M6 19H94V55H6Z\" fill=\"#c3e6ff\"/>\n<path d=\"M6 11V55H94V11\" stroke=\"#446484\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M30 9H70V19H30Z\" fill=\"#ffdf9b\"/>\n<path d=\"M30 19H70V49H30Z\" fill=\"#78c6fc\"/>\n<path d=\"M30 19H70M30 29H70M30 39H70\" stroke=\"#426383\" stroke-dasharray=\"3 2\"/>\n<path d=\"M30 19H70\" stroke=\"#1766ab\" stroke-width=\"2\"/>\n<path d=\"M30 49V9H70V49\" stroke=\"#183860\" stroke-width=\"2.4\" fill=\"none\"/>\n</svg>"
+  }
+},
+{
+  "id": "s82",
+  "grade": 4,
+  "course": "cross",
+  "title": {
+    "vi": "Đếm vòng quay của chong chóng có biết gió thổi từ đâu không?",
+    "en": "Can counting pinwheel turns tell us where wind comes from?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s4-wind",
+        "tone": "gold",
+        "label": {
+          "vi": "Không khí chuyển động tạo gió đẩy cánh và cờ",
+          "en": "Moving air creates wind that pushes blades and vanes"
+        },
+        "badge": {
+          "vi": "Nhìn từ trên xuống",
+          "en": "Top-down view"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s4-wind",
+        "tone": "blue",
+        "label": {
+          "vi": "Cùng một chong chóng, đếm số vòng trong một phút",
+          "en": "Count turns of the same pinwheel in one minute"
+        },
+        "badge": {
+          "vi": "Không rõ hướng gió",
+          "en": "No wind direction"
+        }
+      },
+      {
+        "lesson": "s4-wind",
+        "tone": "mint",
+        "label": {
+          "vi": "Đầu nhọn cờ gió quay về phía đón gió",
+          "en": "The vane points towards the source of the wind"
+        },
+        "badge": {
+          "vi": "Đầu nhọn đón gió",
+          "en": "Facing the wind"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-angles",
+        "tone": "peach",
+        "label": {
+          "vi": "Gió đổi hướng vuông góc làm cờ xoay góc 90°",
+          "en": "A right-angle wind shift turns the vane 90°"
+        },
+        "badge": {
+          "vi": "Góc vuông = 90°",
+          "en": "Right angle = 90°"
+        }
+      },
+      {
+        "lesson": "m4-angles",
+        "tone": "violet",
+        "label": {
+          "vi": "Gió đổi ngược chiều làm cờ xoay nửa vòng 180°",
+          "en": "An opposite wind shift turns the vane 180°"
+        },
+        "badge": {
+          "vi": "Góc bẹt = 180°",
+          "en": "Straight angle = 180°"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m4-angles",
+        "tone": "rose",
+        "label": {
+          "vi": "Đối chiếu đầu nhọn với la bàn để tìm hướng",
+          "en": "Read the pointer against a compass to find the wind direction"
+        },
+        "badge": {
+          "vi": "Góc xoay cho biết mức đổi hướng",
+          "en": "Angle measures the change"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cánh quay tròn quanh trục nên không chỉ hướng",
+        "en": "Spinning blades turn in place without pointing direction"
+      },
+      {
+        "vi": "Đuôi cờ bay xuôi, đầu nhọn hướng về nguồn gió",
+        "en": "The tail trails downwind while the tip faces upwind"
+      }
+    ],
+    [
+      {
+        "vi": "Nhìn từ trên xuống khi gió đổi sang hướng kề",
+        "en": "Seen from above when wind turns to a side direction"
+      },
+      {
+        "vi": "Hai hướng gió nằm thẳng hàng nhưng ngược chiều nhau",
+        "en": "The two wind directions lie opposite on one line"
+      }
+    ],
+    [
+      {
+        "vi": "Góc 90° giúp đo mức đổi hướng chính xác",
+        "en": "A 90° angle measures a quarter-turn shift clearly"
+      },
+      {
+        "vi": "Góc 180° cho thấy gió đã đổi ngược hẳn",
+        "en": "A 180° angle shows a complete wind reversal"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Đầu nhọn chỉ về nơi gió thổi đến từ đó. Ví dụ, gió từ Bắc thổi lá về Nam. Đếm số vòng trong cùng thời gian chỉ gợi ý gió mạnh hay nhẹ nếu đặt cùng chong chóng đón gió như nhau.",
+    "en": "The pointer faces into the wind. A north wind blows leaves south. Turn counts only suggest relative wind strength when the same pinwheel faces the wind for equal times."
+  },
+  "check": {
+    "question": {
+      "vi": "Nhìn từ trên xuống, đầu nhọn cờ gió đang hướng thẳng lên phía Bắc để đón gió thổi từ Bắc. Nếu gió đổi sang thổi từ phía Nam ngược lại hẳn, đầu nhọn cờ gió cần xoay một góc bao nhiêu độ?",
+      "en": "Seen from above, a wind vane's pointed tip faces North into a North wind. If the wind reverses to blow from the South, through what angle must the pointed tip turn?"
+    },
+    "choices": [
+      {
+        "vi": "Góc vuông 90°, vì gió đổi hướng sang phía khác nên cờ xoay một góc vuông",
+        "en": "A 90° right angle, because any shift to another direction is a right angle"
+      },
+      {
+        "vi": "Góc bẹt 180°, vì hướng Nam nằm thẳng hàng và ngược hẳn với hướng Bắc ban đầu",
+        "en": "A 180° straight angle, because South lies directly opposite North on a straight line"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Hướng Bắc và hướng Nam đối diện nhau trên cùng một đường thẳng, tạo thành góc bẹt 180° (nửa vòng tròn), còn góc vuông 90° chỉ ứng với hướng Đông hoặc Tây.",
+      "en": "North and South lie opposite each other on one straight line, forming a 180° straight angle (half a turn); 90° would point East or West."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <path d=\"M50 30 L50 13 L61 20 Z\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>\n  <path d=\"M50 30 L67 30 L60 41 Z\" fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>\n  <path d=\"M50 30 L50 47 L39 40 Z\" fill=\"#34D399\" stroke=\"#047857\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>\n  <path d=\"M50 30 L33 30 L40 19 Z\" fill=\"#F472B6\" stroke=\"#BE185D\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"3.2\" fill=\"#1E293B\"/>\n  <path d=\"M32 14 A24 24 0 0 1 68 14\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M64 10 L69 14 L63 17\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M68 46 A24 24 0 0 1 32 46\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <path d=\"M36 50 L31 46 L37 43\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#CBD5E1\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"18\" y1=\"30\" x2=\"82\" y2=\"30\" stroke=\"#CBD5E1\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n  <rect x=\"50\" y=\"24\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"1.4\"/>\n  <path d=\"M50 18 A12 12 0 0 1 62 30\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"1.6\"/>\n  <path d=\"M62 30 A12 12 0 0 1 50 42\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"50\" y1=\"44\" x2=\"50\" y2=\"10\" stroke=\"#1D4ED8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"50,6 46.5,13 53.5,13\" fill=\"#1D4ED8\"/>\n  <polygon points=\"46,42 54,42 52,48 48,48\" fill=\"#93C5FD\" stroke=\"#1D4ED8\" stroke-width=\"1\"/>\n  <line x1=\"36\" y1=\"30\" x2=\"72\" y2=\"30\" stroke=\"#DC2626\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"76,30 69,26.5 69,33.5\" fill=\"#DC2626\"/>\n  <polygon points=\"38,26 38,34 32,32 32,28\" fill=\"#FCA5A5\" stroke=\"#DC2626\" stroke-width=\"1\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"2.8\" fill=\"#1E293B\"/>\n</svg>"
+  }
+},
+{
+  "id": "s83",
+  "grade": 5,
+  "course": "cross",
+  "title": {
+    "vi": "Cùng tỉ lệ đất có cây che phủ, vườn nào còn nhiều đất trống hơn?",
+    "en": "With the same share of plant cover, which garden has more bare soil?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "m5-decimals",
+        "tone": "gold",
+        "label": {
+          "vi": "Mỗi vườn có cây che phủ 0,6 diện tích",
+          "en": "Plants cover six tenths of each garden"
+        },
+        "badge": {
+          "vi": "Đất trống cùng 0,4",
+          "en": "Both 0.4 bare soil"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-area-units",
+        "tone": "blue",
+        "label": {
+          "vi": "Vườn nhỏ rộng 0,5 ha chỉ còn 0,2 ha trống",
+          "en": "The smaller 0.5 ha garden leaves 0.2 ha bare"
+        },
+        "badge": {
+          "vi": "0,5 × 0,4 = 0,2 ha",
+          "en": "0.5 × 0.4 = 0.2 ha"
+        }
+      },
+      {
+        "lesson": "m5-area-units",
+        "tone": "peach",
+        "label": {
+          "vi": "Vườn lớn rộng 1,5 ha còn tới 0,6 ha trống",
+          "en": "The larger 1.5 ha garden leaves 0.6 ha bare"
+        },
+        "badge": {
+          "vi": "1,5 × 0,4 = 0,6 ha",
+          "en": "1.5 × 0.4 = 0.6 ha"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s5-soil",
+        "tone": "mint",
+        "label": {
+          "vi": "Rễ cây bám giữ đất, tán che bớt mưa rơi",
+          "en": "Plant roots grip soil and leaves soften falling rain"
+        },
+        "badge": {
+          "vi": "Có cây giữ đất",
+          "en": "Plants hold soil"
+        }
+      },
+      {
+        "lesson": "s5-soil",
+        "tone": "rose",
+        "label": {
+          "vi": "Đất trống thiếu lớp cây bảo vệ khi mưa",
+          "en": "Bare soil lacks plant cover during rain"
+        },
+        "badge": {
+          "vi": "0,6 ha > 0,2 ha",
+          "en": "0.6 ha > 0.2 ha"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s5-soil",
+        "tone": "violet",
+        "label": {
+          "vi": "Cần biết cả tổng diện tích, không chỉ tỉ lệ",
+          "en": "Check total area too, not just the plant-cover share"
+        },
+        "badge": {
+          "vi": "Xói mòn còn tùy dốc, mưa",
+          "en": "Erosion also depends on slope, rain"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trên cùng lưới tỉ lệ, vườn A gồm 5 ô",
+        "en": "On the same grid scale, garden A has 5 squares"
+      },
+      {
+        "vi": "Trên cùng lưới tỉ lệ, vườn B gồm 15 ô",
+        "en": "On the same grid scale, garden B has 15 squares"
+      }
+    ],
+    [
+      {
+        "vi": "Phần đất trồng cây chiếm 3 ô tức 0,3 ha",
+        "en": "Planted ground covers 3 squares, or 0.3 ha"
+      },
+      {
+        "vi": "Phần đất trống rộng tới 6 ô tức 0,6 ha",
+        "en": "Bare ground covers 6 squares, or 0.6 ha"
+      }
+    ],
+    [
+      {
+        "vi": "Cây xanh giúp giữ lớp đất mặt tốt hơn",
+        "en": "Plants help keep the topsoil in place"
+      },
+      {
+        "vi": "Mức xói mòn thực còn tùy độ dốc và mưa",
+        "en": "Actual erosion also depends on slope and rainfall"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Mỗi ô là 0,1 ha, tức 1 000 m². Phần trống ở B rộng gấp ba phần trống ở A. Muốn so mức xói mòn, còn cần biết độ dốc, loại đất và mưa.",
+    "en": "Each square is 0.1 ha or 1,000 m². B has three times as much bare land as A. Erosion also depends on slope, soil type and rain."
+  },
+  "check": {
+    "question": {
+      "vi": "Khu đất C rộng 2 ha, đã trồng cây che phủ 0,7 diện tích nên còn 0,3 diện tích là đất trống. So với vườn A (0,5 ha, đất trống 0,2 ha), khu nào còn diện tích đất trống lớn hơn?",
+      "en": "Plot C covers 2 ha, with 0.7 planted and 0.3 left bare. Compared with garden A (0.5 ha, with 0.2 ha bare), which one has a larger area of bare soil?"
+    },
+    "choices": [
+      {
+        "vi": "Vườn A, vì tỉ lệ đất trống 0,4 lớn hơn tỉ lệ 0,3 của khu C",
+        "en": "Garden A, because its bare share of 0.4 is larger than 0.3 in plot C"
+      },
+      {
+        "vi": "Khu C, vì 0,3 của 2 ha là 0,6 ha, lớn hơn 0,2 ha của vườn A",
+        "en": "Plot C, because 0.3 of 2 ha is 0.6 ha, larger than 0.2 ha in garden A"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Diện tích đất trống của khu C là 2 × 0,3 = 0,6 ha, lớn gấp 3 lần 0,2 ha của vườn A dù tỉ lệ đất trống của khu C nhỏ hơn.",
+      "en": "Plot C's bare area is 2 × 0.3 = 0.6 ha, three times garden A's 0.2 ha even though plot C has a smaller bare share."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <rect x=\"20\" y=\"24\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"32\" y=\"24\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"44\" y=\"24\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"56\" y=\"24\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <rect x=\"68\" y=\"24\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <circle cx=\"26\" cy=\"30\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"38\" cy=\"30\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"3.2\" fill=\"#16A34A\"/>\n  <rect x=\"20\" y=\"24\" width=\"60\" height=\"12\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"1.8\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <rect x=\"20\" y=\"12\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"32\" y=\"12\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"44\" y=\"12\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"56\" y=\"12\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <rect x=\"68\" y=\"12\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <rect x=\"20\" y=\"24\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"32\" y=\"24\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"44\" y=\"24\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"56\" y=\"24\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <rect x=\"68\" y=\"24\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <rect x=\"20\" y=\"36\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"32\" y=\"36\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"44\" y=\"36\" width=\"12\" height=\"12\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"1.2\"/>\n  <rect x=\"56\" y=\"36\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <rect x=\"68\" y=\"36\" width=\"12\" height=\"12\" fill=\"#D6A679\" stroke=\"#78350F\" stroke-width=\"1.2\"/>\n  <circle cx=\"26\" cy=\"18\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"38\" cy=\"18\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"50\" cy=\"18\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"26\" cy=\"30\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"38\" cy=\"30\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"26\" cy=\"42\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"38\" cy=\"42\" r=\"3.2\" fill=\"#16A34A\"/>\n  <circle cx=\"50\" cy=\"42\" r=\"3.2\" fill=\"#16A34A\"/>\n  <rect x=\"20\" y=\"12\" width=\"60\" height=\"36\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"1.8\"/>\n</svg>"
+  }
+},
+{
+  "id": "s84",
+  "grade": 5,
+  "course": "cross",
+  "title": {
+    "vi": "Cây có nhiều hoa hơn có chắc cho nhiều quả hơn?",
+    "en": "Does a plant with more flowers always produce more fruit?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "s5-flowers",
+        "tone": "gold",
+        "label": {
+          "vi": "Bầu nhuỵ hoa cà chua có thể lớn thành quả",
+          "en": "In tomatoes, the ovary can develop into a fruit"
+        },
+        "badge": {
+          "vi": "1 hoa → tối đa 1 quả",
+          "en": "1 flower → at most 1 fruit"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "s5-flowers",
+        "tone": "mint",
+        "label": {
+          "vi": "Cây A có 7 trong 10 hoa đậu quả",
+          "en": "On plant A, 7 of 10 flowers set fruit"
+        },
+        "badge": {
+          "vi": "7/10 = 0,7 · 7 quả",
+          "en": "7/10 = 0.7 · 7 fruits"
+        }
+      },
+      {
+        "lesson": "s5-flowers",
+        "tone": "rose",
+        "label": {
+          "vi": "Cây B có 6 trong 20 hoa đậu quả",
+          "en": "On plant B, 6 of 20 flowers set fruit"
+        },
+        "badge": {
+          "vi": "6/20 = 0,3 · 6 quả",
+          "en": "6/20 = 0.3 · 6 fruits"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimals",
+        "tone": "blue",
+        "label": {
+          "vi": "Cứ 10 hoa ở A có 7 quả",
+          "en": "A produces 7 fruits per 10 flowers"
+        },
+        "badge": {
+          "vi": "7/10",
+          "en": "7/10"
+        }
+      },
+      {
+        "lesson": "s5-flowers",
+        "tone": "peach",
+        "label": {
+          "vi": "Trung bình 10 hoa ở B có 3 quả",
+          "en": "B averages 3 fruits per 10 flowers"
+        },
+        "badge": {
+          "vi": "6/20 = 3/10",
+          "en": "6/20 = 3/10"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m5-decimals",
+        "tone": "violet",
+        "label": {
+          "vi": "Nhiều hoa hơn chưa chắc cho nhiều quả hơn",
+          "en": "Having more flowers does not guarantee more fruit"
+        },
+        "badge": {
+          "vi": "Cần xem tỉ lệ đậu quả",
+          "en": "Check the fruit-set rate"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo dõi 10 hoa trên cây A",
+        "en": "Track ten flowers on plant A"
+      },
+      {
+        "vi": "Theo dõi 20 hoa trên cây B",
+        "en": "Track twenty flowers on plant B"
+      }
+    ],
+    [
+      {
+        "vi": "Cây A đạt tỉ lệ đậu quả 7/10 tức 0,7",
+        "en": "Plant A reaches a fruit-set rate of 7/10, or 0.7"
+      },
+      {
+        "vi": "Cây B đạt tỉ lệ 6/20 bằng 3/10 tức 0,3",
+        "en": "Plant B reaches 6/20, equal to 3/10, or 0.3"
+      }
+    ],
+    [
+      {
+        "vi": "Cây A có 10 × 0,7 = 7 quả",
+        "en": "Plant A has 10 × 0.7 = 7 fruits"
+      },
+      {
+        "vi": "Cây B có 20 × 0,3 = 6 quả",
+        "en": "Plant B has 20 × 0.3 = 6 fruits"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ví dụ giả định với hai cây cà chua. Mỗi hoa cho tối đa một quả. Muốn tính số quả, lấy số hoa nhân với tỉ lệ đậu quả.",
+    "en": "In this example each tomato flower produces at most one fruit. Multiply the flower count by the fraction setting fruit."
+  },
+  "check": {
+    "question": {
+      "vi": "Một cây cà chua C cùng loài có 20 hoa. Nếu điều kiện thuận lợi giúp tỉ lệ đậu quả đạt 0,5 (tức 5/10 số hoa thành quả), cây C sẽ cho số quả thế nào so với cây A (7 quả)?",
+      "en": "Another tomato plant C of the same species has 20 flowers. If favourable conditions allow a 0.5 fruit-set rate (5/10 of flowers forming fruit), how will plant C's fruit count compare with plant A (7 fruits)?"
+    },
+    "choices": [
+      {
+        "vi": "Nhiều hơn cây A, vì 0,5 của 20 hoa là 10 quả, lớn hơn 7 quả của cây A",
+        "en": "More than plant A, because 0.5 of 20 flowers is 10 fruits, more than 7"
+      },
+      {
+        "vi": "Ít hơn cây A, vì tỉ lệ đậu quả 0,5 vẫn bé hơn tỉ lệ 0,7 của cây A",
+        "en": "Fewer than plant A, because a 0.5 rate is still lower than plant A's 0.7"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nếu tỉ lệ đậu quả của cây C đạt 0,5 trên 20 hoa thì số quả là 20 × 0,5 = 10 quả, nhiều hơn 7 quả của cây A dù tỉ lệ 0,5 < 0,7.",
+      "en": "At a 0.5 rate across 20 flowers, plant C yields 20 × 0.5 = 10 fruits—more than plant A's 7 fruits even though 0.5 < 0.7."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <circle cx=\"18\" cy=\"20\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1.2\"/>\n  <circle cx=\"34\" cy=\"20\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1.2\"/>\n  <circle cx=\"50\" cy=\"20\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1.2\"/>\n  <circle cx=\"66\" cy=\"20\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1.2\"/>\n  <circle cx=\"82\" cy=\"20\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1.2\"/>\n  <circle cx=\"18\" cy=\"40\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1.2\"/>\n  <circle cx=\"34\" cy=\"40\" r=\"5.5\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1.2\"/>\n  <path d=\"M16 14 L18 16 L20 14 M32 14 L34 16 L36 14 M48 14 L50 16 L52 14 M64 14 L66 16 L68 14 M80 14 L82 16 L84 14 M16 34 L18 36 L20 34 M32 34 L34 36 L36 34\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"50\" cy=\"40\" r=\"4.8\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  <circle cx=\"66\" cy=\"40\" r=\"4.8\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n  <circle cx=\"82\" cy=\"40\" r=\"4.8\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <circle cx=\"18\" cy=\"12\" r=\"4\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1\"/>\n  <circle cx=\"34\" cy=\"12\" r=\"4\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1\"/>\n  <circle cx=\"50\" cy=\"12\" r=\"4\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1\"/>\n  <circle cx=\"66\" cy=\"12\" r=\"4\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1\"/>\n  <circle cx=\"82\" cy=\"12\" r=\"4\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1\"/>\n  <circle cx=\"18\" cy=\"24\" r=\"4\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"1\"/>\n  <circle cx=\"34\" cy=\"24\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"50\" cy=\"24\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"66\" cy=\"24\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"82\" cy=\"24\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"18\" cy=\"36\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"34\" cy=\"36\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"50\" cy=\"36\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"66\" cy=\"36\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"82\" cy=\"36\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"18\" cy=\"48\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"34\" cy=\"48\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"50\" cy=\"48\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"66\" cy=\"48\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n  <circle cx=\"82\" cy=\"48\" r=\"3.6\" fill=\"#FEF08A\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 1.2\"/>\n</svg>"
+  }
+},
+{
+  "id": "s85",
+  "grade": 6,
+  "course": "cross",
+  "title": {
+    "vi": "Từ một tế bào, vì sao sau 4 lần phân chia đồng loạt không phải 8 tế bào?",
+    "en": "From one cell, why do 4 simultaneous divisions not give 8 cells?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b6-cell-division",
+        "tone": "mint",
+        "label": {
+          "vi": "Một tế bào chia đôi tạo hai tế bào con",
+          "en": "One cell divides into two daughter cells"
+        },
+        "badge": {
+          "vi": "1 tế bào → 2 tế bào con",
+          "en": "1 cell → 2 daughter cells"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-cell-division",
+        "tone": "blue",
+        "label": {
+          "vi": "Giả sử mọi tế bào đều lớn đủ và chia đôi đồng loạt",
+          "en": "Assume every cell grows enough and divides together"
+        },
+        "badge": {
+          "vi": "1 → 2 → 4 → 8 → 16",
+          "en": "1 → 2 → 4 → 8 → 16"
+        }
+      },
+      {
+        "lesson": "m6-powers",
+        "tone": "gold",
+        "label": {
+          "vi": "Nhân đôi bốn lần liên tiếp là luỹ thừa hai mũ bốn",
+          "en": "Doubling four times in a row is two to the fourth power"
+        },
+        "badge": {
+          "vi": "2⁴ = 2 · 2 · 2 · 2 = 16",
+          "en": "2⁴ = 2 · 2 · 2 · 2 = 16"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-powers",
+        "tone": "violet",
+        "label": {
+          "vi": "Số mũ cho biết số thừa số, không nhân với cơ số",
+          "en": "The exponent counts factors and is not multiplied by the base"
+        },
+        "badge": {
+          "vi": "2⁴ = 16 ≠ 2 · 4 = 8",
+          "en": "2⁴ = 16 ≠ 2 · 4 = 8"
+        }
+      },
+      {
+        "lesson": "b6-cell-division",
+        "tone": "peach",
+        "label": {
+          "vi": "Mọi tế bào con ở lượt trước đều tham gia chia tiếp",
+          "en": "Every daughter cell from the previous round divides again"
+        },
+        "badge": {
+          "vi": "Lượt 4 có 8 tế bào cùng chia",
+          "en": "Round 4 has 8 cells dividing together"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-powers",
+        "tone": "mint",
+        "label": {
+          "vi": "Từ một tế bào, n lượt chia đồng loạt cho 2ⁿ tế bào",
+          "en": "Starting with one cell, n simultaneous rounds give 2ⁿ cells"
+        },
+        "badge": {
+          "vi": "Sau 4 lần có 16 tế bào",
+          "en": "After 4 rounds there are 16 cells"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi lần phân chia, tất cả tế bào hiện có đều tách đôi",
+        "en": "At each division, every existing cell splits in two"
+      },
+      {
+        "vi": "Số tế bào gấp đôi mỗi lượt, tạo tích nhiều thừa số 2",
+        "en": "Cell count doubles each round, forming a product of 2s"
+      }
+    ],
+    [
+      {
+        "vi": "Lần 4 không chỉ thêm 2, mà cả 8 tế bào cùng chia",
+        "en": "Round 4 does not add 2; all 8 cells divide together"
+      },
+      {
+        "vi": "Bốn thừa số 2 nhân nhau ra 16, khác hẳn 2 · 4",
+        "en": "Four factors of 2 multiply to 16, unlike 2 · 4"
+      }
+    ],
+    [
+      {
+        "vi": "Đúng khi mọi tế bào đều lớn đủ và chia cùng lúc",
+        "en": "Holds when every cell grows enough and divides together"
+      },
+      {
+        "vi": "Trong cơ thể thật, tế bào chia lệch nhịp hoặc ngừng chia",
+        "en": "In a real body, cells divide out of sync or stop"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Công thức 2ⁿ áp dụng cho mô hình giả định mọi tế bào đều lớn đủ kích thước, phân chia đồng loạt thành 2 tế bào con và không tế bào nào chết đi. Trong cơ thể sinh vật thật, các tế bào phân chia không đồng loạt, có tế bào chết đi và có những tế bào trưởng thành (như tế bào thần kinh) không còn phân chia nữa.",
+    "en": "The formula 2ⁿ applies to an idealised model where every cell grows large enough, divides simultaneously into two daughter cells, and none die. In real organisms, cells divide at different times, some die, and certain mature cells (such as nerve cells) no longer divide."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ 1 tế bào ban đầu, 3 lần đầu mọi tế bào đều chia đôi đồng loạt nên tạo ra 8 tế bào. Đến lần thứ 4, có đúng 1 tế bào ngừng chia, chỉ 7 tế bào còn lại chia đôi. Sau lần thứ 4 có tất cả bao nhiêu tế bào?",
+      "en": "Starting from 1 cell, all cells double together for the first 3 rounds, making 8 cells. In round 4, exactly 1 cell stops dividing while the other 7 cells split in two. How many cells are there in total after round 4?"
+    },
+    "choices": [
+      {
+        "vi": "15 tế bào, vì 7 tế bào chia thành 14 tế bào con cộng thêm 1 tế bào không chia vẫn tồn tại",
+        "en": "15 cells, because 7 cells split into 14 daughter cells plus the 1 non-dividing cell that remains"
+      },
+      {
+        "vi": "14 tế bào, vì chỉ có 7 tế bào chia đôi và tế bào không chia sẽ biến mất ngay lập tức",
+        "en": "14 cells, because only 7 cells split in two and the non-dividing cell vanishes immediately"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Sau 3 lần có 2³ = 8 tế bào. Ở lần thứ 4, 7 tế bào chia đôi tạo 7 · 2 = 14 tế bào con, cộng thêm 1 tế bào không chia vẫn tồn tại nên tổng là 14 + 1 = 15 tế bào (ít hơn 2⁴ = 16 đúng 1 tế bào).",
+      "en": "After 3 rounds there are 2³ = 8 cells. In round 4, 7 cells split into 7 · 2 = 14 daughter cells, plus the 1 non-dividing cell that stays, giving 14 + 1 = 15 cells (1 fewer than 2⁴ = 16)."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  \n  <line x1=\"9\" y1=\"30\" x2=\"26\" y2=\"16\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <line x1=\"9\" y1=\"30\" x2=\"26\" y2=\"44\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"26\" y1=\"16\" x2=\"44\" y2=\"9\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"26\" y1=\"16\" x2=\"44\" y2=\"23\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"26\" y1=\"44\" x2=\"44\" y2=\"37\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"26\" y1=\"44\" x2=\"44\" y2=\"51\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  \n  <line x1=\"44\" y1=\"9\" x2=\"64\" y2=\"5.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"9\" x2=\"64\" y2=\"12.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"23\" x2=\"64\" y2=\"19.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"23\" x2=\"64\" y2=\"26.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"37\" x2=\"64\" y2=\"33.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"37\" x2=\"64\" y2=\"40.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"51\" x2=\"64\" y2=\"47.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"51\" x2=\"64\" y2=\"54.5\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"64\" y1=\"5.5\" x2=\"88\" y2=\"3.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"5.5\" x2=\"88\" y2=\"7.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"12.5\" x2=\"88\" y2=\"10.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"12.5\" x2=\"88\" y2=\"14.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"19.5\" x2=\"88\" y2=\"17.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"19.5\" x2=\"88\" y2=\"21.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"26.5\" x2=\"88\" y2=\"24.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"26.5\" x2=\"88\" y2=\"28.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"33.5\" x2=\"88\" y2=\"31.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"33.5\" x2=\"88\" y2=\"35.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"40.5\" x2=\"88\" y2=\"38.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"40.5\" x2=\"88\" y2=\"42.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"47.5\" x2=\"88\" y2=\"45.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"47.5\" x2=\"88\" y2=\"49.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"54.5\" x2=\"88\" y2=\"52.75\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  <line x1=\"64\" y1=\"54.5\" x2=\"88\" y2=\"56.25\" stroke=\"#94a3b8\" stroke-width=\"0.7\"/>\n  \n  <circle cx=\"9\" cy=\"30\" r=\"3.4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/>\n  <circle cx=\"9\" cy=\"30\" r=\"1.1\" fill=\"#7c3aed\"/>\n  \n  <circle cx=\"26\" cy=\"16\" r=\"2.8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"0.9\"/>\n  <circle cx=\"26\" cy=\"16\" r=\"0.9\" fill=\"#7c3aed\"/>\n  <circle cx=\"26\" cy=\"44\" r=\"2.8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"0.9\"/>\n  <circle cx=\"26\" cy=\"44\" r=\"0.9\" fill=\"#7c3aed\"/>\n  \n  <circle cx=\"44\" cy=\"9\" r=\"2.3\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"0.8\"/>\n  <circle cx=\"44\" cy=\"9\" r=\"0.8\" fill=\"#7c3aed\"/>\n  <circle cx=\"44\" cy=\"23\" r=\"2.3\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"0.8\"/>\n  <circle cx=\"44\" cy=\"23\" r=\"0.8\" fill=\"#7c3aed\"/>\n  <circle cx=\"44\" cy=\"37\" r=\"2.3\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"0.8\"/>\n  <circle cx=\"44\" cy=\"37\" r=\"0.8\" fill=\"#7c3aed\"/>\n  <circle cx=\"44\" cy=\"51\" r=\"2.3\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"0.8\"/>\n  <circle cx=\"44\" cy=\"51\" r=\"0.8\" fill=\"#7c3aed\"/>\n  \n  <circle cx=\"64\" cy=\"5.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"5.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  <circle cx=\"64\" cy=\"12.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"12.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  <circle cx=\"64\" cy=\"19.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"19.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  <circle cx=\"64\" cy=\"26.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"26.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  <circle cx=\"64\" cy=\"33.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"33.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  <circle cx=\"64\" cy=\"40.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"40.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  <circle cx=\"64\" cy=\"47.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"47.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  <circle cx=\"64\" cy=\"54.5\" r=\"1.8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"0.7\"/>\n  <circle cx=\"64\" cy=\"54.5\" r=\"0.6\" fill=\"#6d28d9\"/>\n  \n  <circle cx=\"88\" cy=\"3.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"3.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"7.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"7.25\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"10.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"10.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"14.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"14.25\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"17.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"17.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"21.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"21.25\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"24.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"24.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"28.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"28.25\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"31.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"31.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"35.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"35.25\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"38.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"38.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"42.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"42.25\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"45.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"45.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"49.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"49.25\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"52.75\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"52.75\" r=\"0.45\" fill=\"#15803d\"/>\n  <circle cx=\"88\" cy=\"56.25\" r=\"1.35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.6\"/>\n  <circle cx=\"88\" cy=\"56.25\" r=\"0.45\" fill=\"#15803d\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  \n  <rect x=\"6\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"15\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"24\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"33\" y=\"12\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"6\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"15\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"24\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"33\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"6\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"15\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"24\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"33\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"6\" y=\"39\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"15\" y=\"39\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"24\" y=\"39\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"33\" y=\"39\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"46\" y1=\"27\" x2=\"54\" y2=\"27\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"46\" y1=\"33\" x2=\"54\" y2=\"33\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"47.5\" y1=\"37\" x2=\"52.5\" y2=\"23\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <rect x=\"59\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  <rect x=\"68\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  <rect x=\"77\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  <rect x=\"86\" y=\"21\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  <rect x=\"59\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  <rect x=\"68\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  <rect x=\"77\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  <rect x=\"86\" y=\"30\" width=\"8\" height=\"8\" rx=\"1.2\" fill=\"#fecdd3\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n</svg>"
+  }
+},
+{
+  "id": "s86",
+  "grade": 6,
+  "course": "cross",
+  "title": {
+    "vi": "Nhiệt độ thấp hơn 0 °C thì thay đổi 5 độ nghĩa là gì?",
+    "en": "Below 0 °C, what does a 5-degree temperature change mean?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "blue",
+        "label": {
+          "vi": "Ở áp suất thường, đá tinh khiết tan tại 0 °C",
+          "en": "At normal pressure, pure ice melts at 0 °C"
+        },
+        "badge": {
+          "vi": "Mốc 0 °C",
+          "en": "Zero on the Celsius scale"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "violet",
+        "label": {
+          "vi": "Nhiệt độ là vị trí, còn đổi 5 độ là bước dịch chuyển",
+          "en": "Temperature is a position, while a 5-degree change is a shift"
+        },
+        "badge": {
+          "vi": "−3 + 5 = 2 · −3 − 5 = −8",
+          "en": "−3 + 5 = 2 · −3 − 5 = −8"
+        }
+      },
+      {
+        "lesson": "p6-measuring",
+        "tone": "gold",
+        "label": {
+          "vi": "Thang nhiệt kế chia đều nên mỗi bước 5 °C dài bằng nhau",
+          "en": "Even thermometer divisions make every 5 °C step equal"
+        },
+        "badge": {
+          "vi": "Đọc ngang tầm mắt",
+          "en": "Read at eye level"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "rose",
+        "label": {
+          "vi": "Giảm 5 độ từ −3 °C đi sang trái tới −8 °C",
+          "en": "Dropping 5 degrees from −3 °C moves left to −8 °C"
+        },
+        "badge": {
+          "vi": "(−3) + (−5) = −8 °C",
+          "en": "(−3) + (−5) = −8 °C"
+        }
+      },
+      {
+        "lesson": "c6-states",
+        "tone": "mint",
+        "label": {
+          "vi": "Tăng 5 độ từ −3 °C vượt 0 °C lên 2 °C",
+          "en": "Rising 5 degrees from −3 °C crosses 0 °C to 2 °C"
+        },
+        "badge": {
+          "vi": "Đá tan ở 0 °C cần thêm nhiệt",
+          "en": "Melting at 0 °C needs heat"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-states",
+        "tone": "blue",
+        "label": {
+          "vi": "Cần tách rõ nhiệt độ hiện tại, chiều đổi và mốc 0 °C",
+          "en": "Distinguish current temperature, direction of change, and 0 °C"
+        },
+        "badge": {
+          "vi": "Chạm 0 °C chưa đông đặc ngay",
+          "en": "Reaching 0 °C is not instant freezing"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Điểm −3 °C nằm dưới mốc 0 ba đơn vị trên trục số",
+        "en": "The point −3 °C lies three units below zero on the line"
+      },
+      {
+        "vi": "Cùng 5 độ nhưng tăng hay giảm đi theo hai chiều ngược nhau",
+        "en": "The same 5 degrees goes opposite ways for rising or falling"
+      }
+    ],
+    [
+      {
+        "vi": "Cộng hai số âm giữ dấu âm, không làm nhiệt độ ấm lên",
+        "en": "Adding two negatives stays negative and does not warm up"
+      },
+      {
+        "vi": "Đi sang phải 5 đơn vị, vượt qua mốc 0",
+        "en": "Go five steps right, crossing zero"
+      }
+    ],
+    [
+      {
+        "vi": "Không nhầm nhiệt độ −5 °C với mức giảm 5 °C",
+        "en": "Do not confuse −5 °C with a 5 °C drop"
+      },
+      {
+        "vi": "Nước chạm 0 °C cần toả thêm nhiệt mới đông đặc hết",
+        "en": "Water at 0 °C must lose more heat to freeze completely"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Xét nước tinh khiết ở áp suất khí quyển bình thường (mốc nóng chảy và đông đặc cùng ở 0 °C). Trong suốt quá trình nước đá đang tan hoặc nước đang đông đặc, nhiệt độ đứng yên ở 0 °C; vì vậy vừa chạm 0 °C không có nghĩa là toàn bộ nước đông đặc ngay lập tức.",
+    "en": "This refers to pure water at normal atmospheric pressure (melting and freezing point at 0 °C). While ice is melting or water is freezing, temperature stays constant at 0 °C; simply touching 0 °C does not mean all the water freezes instantaneously."
+  },
+  "check": {
+    "question": {
+      "vi": "Một cốc nước tinh khiết ở áp suất thường đang có nhiệt độ 3 °C. Nếu nhiệt độ giảm đi 5 °C, nhiệt độ mới là bao nhiêu và nước có đông đặc hoàn toàn ngay lúc vừa chạm 0 °C không?",
+      "en": "A cup of pure water at normal pressure is at 3 °C. If the temperature drops by 5 °C, what is the new temperature, and does all the water freeze completely the instant it hits 0 °C?"
+    },
+    "choices": [
+      {
+        "vi": "Nhiệt độ mới là 2 °C, và nước đông đặc hoàn toàn ngay khoảnh khắc vừa chạm 0 °C",
+        "en": "The new temperature is 2 °C, and all the water freezes completely the moment it touches 0 °C"
+      },
+      {
+        "vi": "Nhiệt độ mới là −2 °C, và lúc vừa chạm 0 °C nước chưa đông đặc hết ngay mà cần tiếp tục toả nhiệt",
+        "en": "The new temperature is −2 °C, and upon touching 0 °C it does not freeze completely right away without losing more heat"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Giảm 5 °C từ 3 °C là 3 − 5 = 3 + (−5) = −2 °C. Ở áp suất thường, nước tinh khiết bắt đầu đông đặc ở 0 °C và giữ nguyên 0 °C trong lúc tiếp tục toả nhiệt chuyển thể; chạm 0 °C không làm nước đóng băng tức thì.",
+      "en": "Dropping 5 °C from 3 °C gives 3 − 5 = 3 + (−5) = −2 °C. At normal pressure, pure water freezes at 0 °C while staying at 0 °C as it keeps releasing heat; reaching 0 °C does not freeze it instantaneously."
+    }
+  },
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  \n  <rect x=\"4\" y=\"6\" width=\"64\" height=\"48\" rx=\"3\" fill=\"#eff6ff\"/>\n  <rect x=\"68\" y=\"6\" width=\"28\" height=\"48\" rx=\"3\" fill=\"#fff7ed\"/>\n  \n  <line x1=\"68\" y1=\"8\" x2=\"68\" y2=\"52\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"2.5 2\"/>\n  \n  <line x1=\"6\" y1=\"34\" x2=\"94\" y2=\"34\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"96,34 92,31.5 92,36.5\" fill=\"#1e293b\"/>\n  \n  <line x1=\"8\" y1=\"31.5\" x2=\"8\" y2=\"36.5\" stroke=\"#475569\" stroke-width=\"1\"/>\n  <line x1=\"14\" y1=\"32\" x2=\"14\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"20\" y1=\"31.5\" x2=\"20\" y2=\"36.5\" stroke=\"#dc2626\" stroke-width=\"1.3\"/>\n  <line x1=\"26\" y1=\"32\" x2=\"26\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"32\" y1=\"32\" x2=\"32\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"38\" y1=\"31.5\" x2=\"38\" y2=\"36.5\" stroke=\"#475569\" stroke-width=\"1\"/>\n  <line x1=\"44\" y1=\"32\" x2=\"44\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"50\" y1=\"31\" x2=\"50\" y2=\"37\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <line x1=\"56\" y1=\"32\" x2=\"56\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"62\" y1=\"32\" x2=\"62\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"68\" y1=\"30\" x2=\"68\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <line x1=\"74\" y1=\"32\" x2=\"74\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"80\" y1=\"31.5\" x2=\"80\" y2=\"36.5\" stroke=\"#15803d\" stroke-width=\"1.3\"/>\n  <line x1=\"86\" y1=\"32\" x2=\"86\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n  <line x1=\"92\" y1=\"31.5\" x2=\"92\" y2=\"36.5\" stroke=\"#475569\" stroke-width=\"1\"/>\n  \n  <line x1=\"50\" y1=\"18\" x2=\"50\" y2=\"31\" stroke=\"#15803d\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"80\" y1=\"18\" x2=\"80\" y2=\"31\" stroke=\"#15803d\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"50\" y1=\"18\" x2=\"77\" y2=\"18\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"80,18 75.5,15.5 75.5,20.5\" fill=\"#15803d\"/>\n  \n  <line x1=\"50\" y1=\"37\" x2=\"50\" y2=\"48\" stroke=\"#dc2626\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"20\" y1=\"37\" x2=\"20\" y2=\"48\" stroke=\"#dc2626\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"50\" y1=\"48\" x2=\"23\" y2=\"48\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"20,48 24.5,45.5 24.5,50.5\" fill=\"#dc2626\"/>\n  \n  <circle cx=\"50\" cy=\"34\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"80\" cy=\"34\" r=\"2.2\" fill=\"#15803d\"/>\n  <circle cx=\"20\" cy=\"34\" r=\"2.2\" fill=\"#dc2626\"/>\n  <circle cx=\"68\" cy=\"34\" r=\"1.8\" fill=\"#1e293b\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  \n  <rect x=\"54\" y=\"6\" width=\"40\" height=\"12\" rx=\"2\" fill=\"#ccfbf1\"/>\n  <rect x=\"54\" y=\"18\" width=\"40\" height=\"8\" rx=\"1\" fill=\"#e0f2fe\"/>\n  <rect x=\"54\" y=\"26\" width=\"40\" height=\"28\" rx=\"2\" fill=\"#dbeafe\"/>\n  \n  <line x1=\"26\" y1=\"18\" x2=\"94\" y2=\"18\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-dasharray=\"2.5 2\"/>\n  \n  <rect x=\"17\" y=\"5\" width=\"8\" height=\"45\" rx=\"4\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  <rect x=\"19\" y=\"27\" width=\"4\" height=\"24\" fill=\"#dc2626\"/>\n  <circle cx=\"21\" cy=\"52\" r=\"5\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"1.3\"/>\n  \n  <line x1=\"25\" y1=\"6\" x2=\"29\" y2=\"6\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"12\" x2=\"29\" y2=\"12\" stroke=\"#15803d\" stroke-width=\"1.1\"/>\n  <line x1=\"25\" y1=\"18\" x2=\"31\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <line x1=\"25\" y1=\"24\" x2=\"29\" y2=\"24\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"30\" x2=\"29\" y2=\"30\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"36\" x2=\"29\" y2=\"36\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"25\" y1=\"42\" x2=\"29\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"1.1\"/>\n  <line x1=\"25\" y1=\"48\" x2=\"29\" y2=\"48\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"25\" y1=\"27\" x2=\"46\" y2=\"27\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"2 1.5\"/>\n  \n  <line x1=\"36\" y1=\"27\" x2=\"36\" y2=\"14.5\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"36,12 33.5,16 38.5,16\" fill=\"#15803d\"/>\n  <line x1=\"43\" y1=\"27\" x2=\"43\" y2=\"39.5\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"43,42 40.5,38 45.5,38\" fill=\"#dc2626\"/>\n  \n  <path d=\"M58,13 Q63,10 68,13 T78,13 T88,13\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <path d=\"M84,7.5 C86,10 86,11.5 84,11.5 C82,11.5 82,10 84,7.5 Z\" fill=\"#0d9488\"/>\n  \n  <rect x=\"60\" y=\"19.5\" width=\"5.5\" height=\"5.5\" rx=\"1\" fill=\"#ffffff\" stroke=\"#38bdf8\" stroke-width=\"1\"/>\n  <path d=\"M74,19.5 C76,22 76,24.5 74,24.5 C72,24.5 72,22 74,19.5 Z\" fill=\"#0284c7\"/>\n  <rect x=\"82\" y=\"19.5\" width=\"5.5\" height=\"5.5\" rx=\"1\" fill=\"#ffffff\" stroke=\"#38bdf8\" stroke-width=\"1\"/>\n  \n  <rect x=\"60\" y=\"31\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n  <rect x=\"75\" y=\"33\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n  <rect x=\"67\" y=\"42\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n</svg>"
+  }
+},
+{
+  "id": "s87",
+  "grade": 8,
+  "course": "cross",
+  "title": {
+    "vi": "Hai khối có cùng thể tích, vì sao cân lên lại khác?",
+    "en": "Two blocks have the same volume, why do they weigh differently?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "label": {
+          "vi": "Hai khối đặc cùng thể tích, cân lên khối lượng khác hẳn",
+          "en": "Two solid blocks of equal volume have very different masses"
+        },
+        "badge": {
+          "vi": "Cùng 10 cm³, nhôm 27 g, sắt 78 g",
+          "en": "Same 10 cm³, aluminium 27 g, iron 78 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "mint",
+        "label": {
+          "vi": "Khối lượng riêng đặc trưng từng chất đặc đồng chất",
+          "en": "Density characterises each solid homogeneous material"
+        },
+        "badge": {
+          "vi": "D = m : V (g/cm³)",
+          "en": "D = m : V (g/cm³)"
+        }
+      },
+      {
+        "lesson": "m8-linear-function",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồ thị m = D · V đi qua gốc tọa độ",
+          "en": "The graph of m = D · V passes through the origin"
+        },
+        "badge": {
+          "vi": "m = D · V đi qua (0; 0)",
+          "en": "m = D · V passes through (0, 0)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "peach",
+        "label": {
+          "vi": "Cùng điều kiện, sắt 7,8 g/cm³ lớn hơn nhôm 2,7 g/cm³",
+          "en": "Under equal conditions, iron at 7.8 exceeds aluminium at 2.7 g/cm³"
+        },
+        "badge": {
+          "vi": "D sắt gần gấp 3 lần D nhôm",
+          "en": "Iron density is nearly 3× aluminium"
+        }
+      },
+      {
+        "lesson": "m8-slope",
+        "tone": "violet",
+        "label": {
+          "vi": "Đường biểu diễn của sắt dốc hơn vì D lớn hơn",
+          "en": "The iron line is steeper because its density is higher"
+        },
+        "badge": {
+          "vi": "a = 7,8 dốc hơn a = 2,7",
+          "en": "Slope 7.8 is steeper than 2.7"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "mint",
+        "label": {
+          "vi": "Cùng thể tích V, đường dốc hơn cho khối lượng lớn hơn",
+          "en": "At equal volume V, the steeper line gives a larger mass"
+        },
+        "badge": {
+          "vi": "Cùng V, m sắt > m nhôm",
+          "en": "Same V gives iron mass > aluminium mass"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Mỗi chất đặc đồng chất có một khối lượng riêng xác định",
+        "en": "Each solid homogeneous substance has its own fixed density"
+      },
+      {
+        "vi": "Với chất không đổi, m phụ thuộc bậc nhất vào thể tích V",
+        "en": "For a fixed material, mass varies linearly with volume V"
+      }
+    ],
+    [
+      {
+        "vi": "So sánh số liệu cùng đơn vị cho thấy sắt đặc hơn nhôm",
+        "en": "Comparing data in the same units shows iron is denser"
+      },
+      {
+        "vi": "Trên cùng hệ trục, D càng lớn thì đường càng dốc",
+        "en": "On the same axes, greater density makes a steeper line"
+      }
+    ],
+    [
+      {
+        "vi": "Cùng thể tích, điểm biểu diễn sắt nằm cao hơn",
+        "en": "At equal volume, the iron point is higher"
+      },
+      {
+        "vi": "Mỗi cm³ sắt có khối lượng lớn hơn mỗi cm³ nhôm",
+        "en": "A cubic centimetre of iron has more mass than one of aluminium"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Cách so sánh này đúng cho các khối đặc đồng chất đo ở cùng điều kiện và cùng hệ đơn vị (g và cm³, hoặc kg và m³). Nếu khối rỗng bên trong hoặc pha lẫn tạp chất thì tỉ số m : V đo được chỉ là khối lượng riêng trung bình chứ không còn là khối lượng riêng của chất nguyên chất.",
+    "en": "This comparison holds for solid homogeneous blocks measured under the same conditions and in compatible units (g and cm³, or kg and m³). If a block is hollow or mixed with other materials, m : V gives only an average density rather than the pure material's density."
+  },
+  "check": {
+    "question": {
+      "vi": "Đảo ngược bài toán sang cùng khối lượng. Hai khối đặc đồng chất bằng nhôm (2,7 g/cm³) và sắt (7,8 g/cm³) đều cân nặng đúng 78 g. Khối nào có thể tích lớn hơn?",
+      "en": "Now reverse the problem to equal mass. Two solid homogeneous blocks of aluminium (2.7 g/cm³) and iron (7.8 g/cm³) both have mass 78 g. Which block has the larger volume?"
+    },
+    "choices": [
+      {
+        "vi": "Khối sắt có thể tích lớn hơn vì đường biểu diễn sắt có hệ số góc 7,8 lớn hơn",
+        "en": "The iron block has a larger volume because its graph line has the steeper slope 7.8"
+      },
+      {
+        "vi": "Khối nhôm có thể tích lớn hơn vì V = m : D, lấy 78 : 2,7 ra gần 28,9 cm³, lớn hơn 78 : 7,8 = 10 cm³",
+        "en": "The aluminium block has a larger volume because V = m : D gives 78 : 2.7 ≈ 28.9 cm³, larger than 78 : 7.8 = 10 cm³"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Từ m = D · V suy ra V = m : D. Khi cùng khối lượng m = 78 g (kẻ đường nằm ngang trên đồ thị), đường ít dốc hơn của nhôm cắt tại hoành độ V lớn hơn nhiều (khoảng 28,9 cm³ so với 10 cm³ của sắt).",
+      "en": "From m = D · V we get V = m : D. At equal mass m = 78 g (a horizontal line on the graph), the less steep aluminium line crosses at a much larger volume V (about 28.9 cm³ versus 10 cm³ for iron)."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <rect x=\"36\" y=\"51\" width=\"28\" height=\"4\" rx=\"2\" fill=\"#475569\"/>\n  <polygon points=\"50,30 43,51 57,51\" fill=\"#64748b\"/>\n  \n  <line x1=\"22\" y1=\"24\" x2=\"78\" y2=\"36\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"2.2\" fill=\"#0f172a\"/>\n  \n  <line x1=\"22\" y1=\"24\" x2=\"15\" y2=\"33\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"22\" y1=\"24\" x2=\"29\" y2=\"33\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <rect x=\"12\" y=\"33\" width=\"20\" height=\"2.6\" rx=\"1.2\" fill=\"#334155\"/>\n  \n  <rect x=\"15\" y=\"19\" width=\"14\" height=\"14\" rx=\"1.5\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.3\"/>\n  <circle cx=\"19\" cy=\"23\" r=\"1.1\" fill=\"#1d4ed8\"/>\n  <circle cx=\"25\" cy=\"23\" r=\"1.1\" fill=\"#1d4ed8\"/>\n  <circle cx=\"19\" cy=\"29\" r=\"1.1\" fill=\"#1d4ed8\"/>\n  <circle cx=\"25\" cy=\"29\" r=\"1.1\" fill=\"#1d4ed8\"/>\n  \n  <line x1=\"78\" y1=\"36\" x2=\"71\" y2=\"45\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"78\" y1=\"36\" x2=\"85\" y2=\"45\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <rect x=\"68\" y=\"45\" width=\"20\" height=\"2.6\" rx=\"1.2\" fill=\"#334155\"/>\n  \n  <rect x=\"71\" y=\"31\" width=\"14\" height=\"14\" rx=\"1.5\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"1.3\"/>\n  <circle cx=\"74\" cy=\"34\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"78\" cy=\"34\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"82\" cy=\"34\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"74\" cy=\"38\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"78\" cy=\"38\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"82\" cy=\"38\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"74\" cy=\"42\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"78\" cy=\"42\" r=\"1\" fill=\"#9a3412\"/>\n  <circle cx=\"82\" cy=\"42\" r=\"1\" fill=\"#9a3412\"/>\n  \n  <line x1=\"15\" y1=\"14\" x2=\"29\" y2=\"14\" stroke=\"#0f766e\" stroke-width=\"1.2\"/>\n  <line x1=\"15\" y1=\"12\" x2=\"15\" y2=\"16\" stroke=\"#0f766e\" stroke-width=\"1.2\"/>\n  <line x1=\"29\" y1=\"12\" x2=\"29\" y2=\"16\" stroke=\"#0f766e\" stroke-width=\"1.2\"/>\n  <line x1=\"71\" y1=\"26\" x2=\"85\" y2=\"26\" stroke=\"#0f766e\" stroke-width=\"1.2\"/>\n  <line x1=\"71\" y1=\"24\" x2=\"71\" y2=\"28\" stroke=\"#0f766e\" stroke-width=\"1.2\"/>\n  <line x1=\"85\" y1=\"24\" x2=\"85\" y2=\"28\" stroke=\"#0f766e\" stroke-width=\"1.2\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"16\" y1=\"42\" x2=\"90\" y2=\"42\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"32\" x2=\"90\" y2=\"32\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"22\" x2=\"90\" y2=\"22\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"12\" x2=\"90\" y2=\"12\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"46\" y1=\"8\" x2=\"46\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"76\" y1=\"8\" x2=\"76\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"92\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,52 90,50 90,54\" fill=\"#1e293b\"/>\n  <line x1=\"16\" y1=\"52\" x2=\"16\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"16,6 14,10 18,10\" fill=\"#1e293b\"/>\n  \n  <line x1=\"46\" y1=\"50.5\" x2=\"46\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  <line x1=\"76\" y1=\"50.5\" x2=\"76\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  <line x1=\"14.5\" y1=\"42\" x2=\"17.5\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  <line x1=\"14.5\" y1=\"32\" x2=\"17.5\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  <line x1=\"14.5\" y1=\"22\" x2=\"17.5\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  <line x1=\"14.5\" y1=\"12\" x2=\"17.5\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  \n  <line x1=\"76\" y1=\"52\" x2=\"76\" y2=\"13\" stroke=\"#0f766e\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2\"/>\n  \n  <line x1=\"16\" y1=\"38.5\" x2=\"76\" y2=\"38.5\" stroke=\"#2563eb\" stroke-width=\"0.9\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"16\" y1=\"13\" x2=\"76\" y2=\"13\" stroke=\"#ea580c\" stroke-width=\"0.9\" stroke-dasharray=\"2.5 2\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"88\" y2=\"35.8\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"82\" y2=\"9.1\" stroke=\"#ea580c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"16\" cy=\"52\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"76\" cy=\"38.5\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n  <circle cx=\"76\" cy=\"13\" r=\"2.6\" fill=\"#ea580c\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n  \n  <path d=\"M 32,52 A 16,16 0 0 0 31.6,48.5\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <path d=\"M 27,52 A 11,11 0 0 0 25.2,46\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"1.2\"/>\n</svg>"
+  }
+},
+{
+  "id": "s88",
+  "grade": 8,
+  "course": "cross",
+  "title": {
+    "vi": "Mồ hôi làm mát lúc tiết ra hay lúc bay hơi?",
+    "en": "Does sweat cool the skin when secreted or when it evaporates?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "peach",
+        "label": {
+          "vi": "Trời nóng đổ mồ hôi nhưng nồm ẩm vẫn thấy oi bức",
+          "en": "Sweating on a humid still day still feels hot and stuffy"
+        },
+        "badge": {
+          "vi": "Tiết ra hay bay hơi?",
+          "en": "Secreted or evaporated?"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-nerves-senses",
+        "tone": "blue",
+        "label": {
+          "vi": "Não nhận tín hiệu nhiệt và điều khiển tuyến mồ hôi",
+          "en": "The brain receives temperature signals and regulates sweat glands"
+        },
+        "badge": {
+          "vi": "Da → Não → Tuyến mồ hôi",
+          "en": "Skin → Brain → Sweat glands"
+        }
+      },
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "gold",
+        "label": {
+          "vi": "Trục ngang là thời gian, trục dọc là lượng đã bay hơi",
+          "en": "Time runs horizontally and the amount evaporated runs vertically"
+        },
+        "badge": {
+          "vi": "Cùng lượng nước mẫu ban đầu",
+          "en": "Same starting water amount"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "mint",
+        "label": {
+          "vi": "Mồ hôi bay hơi lấy nhiệt từ da và môi trường",
+          "en": "Evaporating sweat draws heat from skin and surroundings"
+        },
+        "badge": {
+          "vi": "Bay hơi cần nhiệt",
+          "en": "Evaporation needs heat"
+        }
+      },
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "violet",
+        "label": {
+          "vi": "Đường gió khô dốc và cao hơn đường trời ẩm lặng gió",
+          "en": "The breezy dry line rises steeper and higher than humid still"
+        },
+        "badge": {
+          "vi": "So tại cùng thời điểm",
+          "en": "Compare at the same time"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-skin-temperature",
+        "tone": "mint",
+        "label": {
+          "vi": "Mồ hôi giúp làm mát da khi bay hơi",
+          "en": "Sweat helps cool the skin as it evaporates"
+        },
+        "badge": {
+          "vi": "Không khí ẩm cản bay hơi",
+          "en": "Humidity slows evaporation"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cơ thể phản ứng khi nóng",
+        "en": "The body responds to heat"
+      },
+      {
+        "vi": "So hai môi trường với cùng lượng nước ban đầu",
+        "en": "Compare two settings with equal starting amounts"
+      }
+    ],
+    [
+      {
+        "vi": "Giọt nước trên da có thể chuyển thành hơi",
+        "en": "Liquid on skin can turn to vapour"
+      },
+      {
+        "vi": "Đường dốc hơn cho thấy nước bay hơi nhanh hơn",
+        "en": "The steeper line indicates faster evaporation"
+      }
+    ],
+    [
+      {
+        "vi": "Trời ẩm, mồ hôi khó bay hơi",
+        "en": "Sweat evaporates less readily in humid air"
+      },
+      {
+        "vi": "Đồ thị không cho biết thân nhiệt",
+        "en": "The graph does not measure body temperature"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Ví dụ giả định. Đường xanh là nơi có gió khô, đường xám là nơi ẩm và lặng gió. Vì cả gió và độ ẩm đều khác, ta không thể tách riêng tác động của gió từ hai đường này.",
+    "en": "Illustrative example. Blue represents dry moving air, grey represents humid still air. Since both humidity and airflow change, the graph cannot isolate airflow alone."
+  },
+  "check": {
+    "question": {
+      "vi": "Muốn biết riêng ảnh hưởng của gió tới tốc độ bay hơi, nên so sánh hai mẫu nước giống nhau thế nào?",
+      "en": "How should we compare two identical water samples to isolate the effect of airflow on evaporation?"
+    },
+    "choices": [
+      {
+        "vi": "Giữ cùng nhiệt độ và độ ẩm, chỉ thay đổi tốc độ gió",
+        "en": "Keep temperature and humidity equal and vary only airflow"
+      },
+      {
+        "vi": "Cho một mẫu ở nơi khô có gió, mẫu kia ở nơi ẩm lặng gió",
+        "en": "Compare dry moving air with humid still air"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Nếu cả độ ẩm và gió đều thay đổi, ta chưa biết phần chênh lệch nào do riêng gió gây ra.",
+      "en": "When both humidity and airflow change, the difference cannot be attributed to airflow alone."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n  \n  \n  <rect x=\"6\" y=\"42\" width=\"40\" height=\"6\" rx=\"1\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"0.9\"/>\n  <rect x=\"6\" y=\"48\" width=\"40\" height=\"6\" rx=\"1\" fill=\"#fdba74\"/>\n  \n  <ellipse cx=\"14\" cy=\"40.5\" rx=\"3.4\" ry=\"2.2\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"0.9\"/>\n  <ellipse cx=\"26\" cy=\"40.5\" rx=\"3.8\" ry=\"2.4\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"0.9\"/>\n  <ellipse cx=\"38\" cy=\"40.5\" rx=\"3.4\" ry=\"2.2\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"0.9\"/>\n  \n  <ellipse cx=\"18\" cy=\"22\" rx=\"9\" ry=\"5\" fill=\"#cbd5e1\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <ellipse cx=\"29\" cy=\"20\" rx=\"10\" ry=\"5.5\" fill=\"#cbd5e1\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <ellipse cx=\"36\" cy=\"24\" rx=\"7\" ry=\"4\" fill=\"#cbd5e1\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"26\" y1=\"36\" x2=\"26\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <polygon points=\"26,28 24,31 28,31\" fill=\"#64748b\"/>\n  \n  \n  <rect x=\"54\" y=\"42\" width=\"40\" height=\"6\" rx=\"1\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"0.9\"/>\n  <rect x=\"54\" y=\"48\" width=\"40\" height=\"6\" rx=\"1\" fill=\"#fdba74\"/>\n  \n  <ellipse cx=\"62\" cy=\"41.2\" rx=\"2.1\" ry=\"1.1\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"0.8\"/>\n  <ellipse cx=\"74\" cy=\"41.2\" rx=\"2.1\" ry=\"1.1\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"0.8\"/>\n  <ellipse cx=\"86\" cy=\"41.2\" rx=\"2.1\" ry=\"1.1\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"0.8\"/>\n  \n  <path d=\"M 55,14 Q 68,11 82,14 L 91,14\" fill=\"none\" stroke=\"#0ea5e9\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <polygon points=\"94,14 90,12 90,16\" fill=\"#0ea5e9\"/>\n  <path d=\"M 55,22 Q 68,19 82,22 L 91,22\" fill=\"none\" stroke=\"#0ea5e9\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <polygon points=\"94,22 90,20 90,24\" fill=\"#0ea5e9\"/>\n  \n  <line x1=\"62\" y1=\"38\" x2=\"62\" y2=\"26\" stroke=\"#f97316\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <polygon points=\"62,24 60,27.5 64,27.5\" fill=\"#f97316\"/>\n  <line x1=\"74\" y1=\"38\" x2=\"74\" y2=\"18\" stroke=\"#f97316\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <polygon points=\"74,16 72,19.5 76,19.5\" fill=\"#f97316\"/>\n  <line x1=\"86\" y1=\"38\" x2=\"86\" y2=\"26\" stroke=\"#f97316\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <polygon points=\"86,24 84,27.5 88,27.5\" fill=\"#f97316\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"16\" y1=\"43\" x2=\"90\" y2=\"43\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"34\" x2=\"90\" y2=\"34\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"25\" x2=\"90\" y2=\"25\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"16\" x2=\"90\" y2=\"16\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"44\" y1=\"8\" x2=\"44\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"72\" y1=\"8\" x2=\"72\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"86\" y1=\"8\" x2=\"86\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"92\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,52 90,50 90,54\" fill=\"#1e293b\"/>\n  <line x1=\"16\" y1=\"52\" x2=\"16\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"16,6 14,10 18,10\" fill=\"#1e293b\"/>\n  \n  <line x1=\"44\" y1=\"50.5\" x2=\"44\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"72\" y1=\"50.5\" x2=\"72\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"86\" y1=\"50.5\" x2=\"86\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"43\" x2=\"17.5\" y2=\"43\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"34\" x2=\"17.5\" y2=\"34\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"25\" x2=\"17.5\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"16\" x2=\"17.5\" y2=\"16\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"86\" y1=\"52\" x2=\"86\" y2=\"18.25\" stroke=\"#0f766e\" stroke-width=\"1.1\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"16\" y1=\"18.25\" x2=\"86\" y2=\"18.25\" stroke=\"#0284c7\" stroke-width=\"0.8\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"16\" y1=\"43\" x2=\"86\" y2=\"43\" stroke=\"#64748b\" stroke-width=\"0.8\" stroke-dasharray=\"2.5 2\"/>\n  \n  <polyline points=\"16,52 44,38.5 72,25 86,18.25\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>\n  \n  <polyline points=\"16,52 44,48.4 72,44.8 86,43\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.1\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"16\" cy=\"52\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"44\" cy=\"38.5\" r=\"2\" fill=\"#0284c7\"/>\n  <circle cx=\"72\" cy=\"25\" r=\"2\" fill=\"#0284c7\"/>\n  <circle cx=\"86\" cy=\"18.25\" r=\"2.6\" fill=\"#0284c7\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n  <circle cx=\"44\" cy=\"48.4\" r=\"1.9\" fill=\"#64748b\"/>\n  <circle cx=\"72\" cy=\"44.8\" r=\"1.9\" fill=\"#64748b\"/>\n  <circle cx=\"86\" cy=\"43\" r=\"2.6\" fill=\"#64748b\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n</svg>"
+  }
+},
+{
+  "id": "s89",
+  "grade": 8,
+  "course": "cross",
+  "title": {
+    "vi": "Khi nào đèn sáng và 100 nghìn mua được mấy bóng?",
+    "en": "When will the lamp light, and how many lamps can the budget buy?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-circuits",
+        "tone": "blue",
+        "label": {
+          "vi": "Trên giấy, xét riêng điều kiện đèn sáng và chi phí",
+          "en": "On paper, check the lamp circuit and the budget separately"
+        },
+        "badge": {
+          "vi": "Đọc mạch giấy và lập phương trình",
+          "en": "Read diagram and solve equation"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-circuits",
+        "tone": "mint",
+        "label": {
+          "vi": "Bên phải, công tắc đóng nên đèn sáng",
+          "en": "On the right, the closed switch lets the lamp light"
+        },
+        "badge": {
+          "vi": "Công tắc đóng → mạch kín",
+          "en": "Closed switch → closed loop"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "gold",
+        "label": {
+          "vi": "Bộ đế và công tắc giá 40 nghìn, mỗi bóng 15 nghìn",
+          "en": "The holder and switch cost 40 thousand, each lamp 15 thousand"
+        },
+        "badge": {
+          "vi": "40 + 15x = 100 (nghìn đồng)",
+          "en": "40 + 15x = 100 (thousand VND)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-circuits",
+        "tone": "peach",
+        "label": {
+          "vi": "Bên trái, công tắc mở nên đèn tắt",
+          "en": "On the left, the switch is open and the lamp is off"
+        },
+        "badge": {
+          "vi": "Mạch hở → không có dòng",
+          "en": "Open loop → no current"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "violet",
+        "label": {
+          "vi": "Giải phương trình bậc nhất tìm đúng số bóng đèn mua được",
+          "en": "Solve the linear equation to find the exact bulb count"
+        },
+        "badge": {
+          "vi": "15x = 60 → x = 4 bóng",
+          "en": "15x = 60 → x = 4 bulbs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "mint",
+        "label": {
+          "vi": "Mua được bốn bóng, cần mạch kín để đèn sáng",
+          "en": "The budget buys four lamps. A closed loop lets a lamp light."
+        },
+        "badge": {
+          "vi": "Ví dụ trên giấy",
+          "en": "Paper example"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Kiểm tra kí hiệu nguồn pin, công tắc và đường nối trên giấy",
+        "en": "Check battery, switch, and wire symbols on the paper diagram"
+      },
+      {
+        "vi": "Gọi x là số bóng đèn cần mua",
+        "en": "Let x be the number of lamps"
+      }
+    ],
+    [
+      {
+        "vi": "So sánh hai hình, tìm chỗ hở",
+        "en": "Compare the drawings to find the gap"
+      },
+      {
+        "vi": "Trừ phần cố định trước rồi mới chia cho đơn giá từng bóng",
+        "en": "Subtract the fixed cost first before dividing by unit bulb price"
+      }
+    ],
+    [
+      {
+        "vi": "Đủ vật liệu vẫn cần mạch kín",
+        "en": "Having all the parts still requires a closed loop"
+      },
+      {
+        "vi": "Thử lại bằng 40 + 15 × 4 = 100",
+        "en": "Check with 40 + 15 × 4 = 100"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Sơ đồ giả định pin còn điện, đèn và dây đều tốt. Hình mạch chỉ minh hoạ một bóng. Bài toán tính số bóng có thể mua cho cả bộ học cụ.",
+    "en": "Assume a working battery, lamp and wires. Each circuit shows one lamp. The budget covers the lamps for the entire kit."
+  },
+  "check": {
+    "question": {
+      "vi": "Trên sơ đồ giấy, công tắc đang đóng tạo mạch kín. Bộ đế pin và công tắc mô hình giá 40 nghìn đồng, mỗi bóng đèn mô hình giá 15 nghìn đồng. Với đúng 115 nghìn đồng (không mua thêm dây), mua được tối đa mấy bóng đèn?",
+      "en": "On a paper diagram, the switch is closed forming a complete loop. A battery holder and switch set costs 40 thousand VND, and each model bulb costs 15 thousand VND. With 115 thousand VND, how many bulbs can be bought?"
+    },
+    "choices": [
+      {
+        "vi": "7 bóng đèn, vì lấy 115 : 15 được thương là 7 mà chưa trừ 40 nghìn phần cố định",
+        "en": "7 bulbs, by dividing 115 : 15 to get 7 without subtracting the 40 thousand fixed cost"
+      },
+      {
+        "vi": "5 bóng đèn, vì giải 40 + 15x = 115 được 15x = 75, suy ra x = 5",
+        "en": "5 bulbs, because solving 40 + 15x = 115 gives 15x = 75, so x = 5"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tổng chi phí gồm phần cố định 40 nghìn (đế pin và công tắc) cộng 15x nghìn cho x bóng đèn. Từ 40 + 15x = 115, trừ hai vế cho 40 được 15x = 75, chia cho 15 được x = 5 bóng đèn (thử lại 40 + 15 · 5 = 115).",
+      "en": "Total cost equals the fixed 40 thousand (holder and switch) plus 15x thousand for x bulbs. From 40 + 15x = 115, subtracting 40 gives 15x = 75, and dividing by 15 gives x = 5 bulbs (check 40 + 15 · 5 = 115)."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#cbd5e1\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\"/>\n  \n  \n  <polyline points=\"12,26 12,14 21,14\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <polyline points=\"31,14 40,14 40,46 31,46\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <polyline points=\"21,46 12,46 12,34\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"7\" y1=\"26\" x2=\"17\" y2=\"26\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n  <line x1=\"9.5\" y1=\"31\" x2=\"14.5\" y2=\"31\" stroke=\"#1e293b\" stroke-width=\"2.6\"/>\n  <line x1=\"12\" y1=\"31\" x2=\"12\" y2=\"34\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  \n  <circle cx=\"21\" cy=\"14\" r=\"1.6\" fill=\"#1e293b\"/>\n  <circle cx=\"31\" cy=\"14\" r=\"1.6\" fill=\"#1e293b\"/>\n  <line x1=\"21\" y1=\"14\" x2=\"29.5\" y2=\"8.5\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  \n  <circle cx=\"26\" cy=\"46\" r=\"5\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <line x1=\"23\" y1=\"43\" x2=\"29\" y2=\"49\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <line x1=\"29\" y1=\"43\" x2=\"23\" y2=\"49\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  \n  \n  <polyline points=\"60,26 60,14 69,14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <polyline points=\"79,14 88,14 88,46 79,46\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <polyline points=\"69,46 60,46 60,34\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  \n  <line x1=\"55\" y1=\"26\" x2=\"65\" y2=\"26\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n  <line x1=\"57.5\" y1=\"31\" x2=\"62.5\" y2=\"31\" stroke=\"#1e293b\" stroke-width=\"2.6\"/>\n  <line x1=\"60\" y1=\"31\" x2=\"60\" y2=\"34\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  \n  <circle cx=\"69\" cy=\"14\" r=\"1.6\" fill=\"#1e293b\"/>\n  <circle cx=\"79\" cy=\"14\" r=\"1.6\" fill=\"#1e293b\"/>\n  <line x1=\"69\" y1=\"14\" x2=\"79\" y2=\"14\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  \n  <polygon points=\"88,31 86,27 90,27\" fill=\"#ea580c\"/>\n  <polygon points=\"64,14 67,12 67,16\" fill=\"#ea580c\" transform=\"rotate(180 65.5 14)\"/>\n  \n  <circle cx=\"74\" cy=\"46\" r=\"5\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <line x1=\"71\" y1=\"43\" x2=\"77\" y2=\"49\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n  <line x1=\"77\" y1=\"43\" x2=\"71\" y2=\"49\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n  <line x1=\"74\" y1=\"37\" x2=\"74\" y2=\"39.2\" stroke=\"#eab308\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <line x1=\"74\" y1=\"52.8\" x2=\"74\" y2=\"55\" stroke=\"#eab308\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <line x1=\"67\" y1=\"39.5\" x2=\"68.8\" y2=\"41.2\" stroke=\"#eab308\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <line x1=\"81\" y1=\"39.5\" x2=\"79.2\" y2=\"41.2\" stroke=\"#eab308\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  \n  <rect x=\"10\" y=\"12\" width=\"80\" height=\"12\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  \n  <line x1=\"10\" y1=\"24\" x2=\"10\" y2=\"34\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"42\" y1=\"24\" x2=\"42\" y2=\"34\" stroke=\"#d97706\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"90\" y1=\"24\" x2=\"90\" y2=\"34\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  \n  <rect x=\"10\" y=\"34\" width=\"32\" height=\"12\" rx=\"2\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  \n  <line x1=\"20\" y1=\"37\" x2=\"20\" y2=\"43\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n  <line x1=\"23\" y1=\"38.5\" x2=\"23\" y2=\"41.5\" stroke=\"#b45309\" stroke-width=\"2.2\"/>\n  <line x1=\"27\" y1=\"40\" x2=\"33\" y2=\"40\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n  \n  <rect x=\"42\" y=\"34\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <circle cx=\"48\" cy=\"40\" r=\"2.8\" fill=\"#fef08a\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"54\" y=\"34\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <circle cx=\"60\" cy=\"40\" r=\"2.8\" fill=\"#fef08a\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"66\" y=\"34\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <circle cx=\"72\" cy=\"40\" r=\"2.8\" fill=\"#fef08a\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  <rect x=\"78\" y=\"34\" width=\"12\" height=\"12\" rx=\"1.5\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <circle cx=\"84\" cy=\"40\" r=\"2.8\" fill=\"#fef08a\" stroke=\"#15803d\" stroke-width=\"0.9\"/>\n  \n  <line x1=\"42\" y1=\"51\" x2=\"90\" y2=\"51\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <line x1=\"42\" y1=\"49\" x2=\"42\" y2=\"53\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <line x1=\"90\" y1=\"49\" x2=\"90\" y2=\"53\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n</svg>"
+  }
+},
+{
+  "id": "s90",
+  "grade": 9,
+  "course": "cross",
+  "title": {
+    "vi": "Động năng tăng gấp bốn, tốc độ có tăng gấp bốn không?",
+    "en": "If kinetic energy quadruples, does speed also quadruple?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "peach",
+        "label": {
+          "vi": "Xe 2 kg tăng động năng từ 4 J lên 16 J",
+          "en": "A 2 kg toy car goes from 4 J to 16 J of kinetic energy"
+        },
+        "badge": {
+          "vi": "Xe đồ chơi m = 2 kg cố định",
+          "en": "Fixed 2 kg toy car"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "blue",
+        "label": {
+          "vi": "Động năng tỉ lệ với bình phương tốc độ xe",
+          "en": "Kinetic energy varies with the square of speed"
+        },
+        "badge": {
+          "vi": "Wđ = ½ · m · v²",
+          "en": "KE = ½ · m · v²"
+        }
+      },
+      {
+        "lesson": "m9-quadratic",
+        "tone": "gold",
+        "label": {
+          "vi": "Đồ thị động năng theo tốc độ là một nhánh parabol",
+          "en": "Kinetic energy versus speed follows half a parabola"
+        },
+        "badge": {
+          "vi": "Cong bậc hai, khác đường thẳng",
+          "en": "Quadratic curve, unlike linear"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-square-roots",
+        "tone": "violet",
+        "label": {
+          "vi": "Lấy căn bậc hai không âm vì tốc độ v ≥ 0",
+          "en": "Take the non-negative square root since speed v ≥ 0"
+        },
+        "badge": {
+          "vi": "v² gấp 4 → v gấp √4 = 2",
+          "en": "v² × 4 → v × √4 = 2"
+        }
+      },
+      {
+        "lesson": "p9-mechanical-energy",
+        "tone": "mint",
+        "label": {
+          "vi": "Nếu giữ tốc độ, động năng tỉ lệ thuận với khối lượng",
+          "en": "At fixed speed, kinetic energy is proportional to mass"
+        },
+        "badge": {
+          "vi": "m × 4 → Wđ × 4 (bậc nhất)",
+          "en": "m × 4 → KE × 4 (linear)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m9-square-roots",
+        "tone": "mint",
+        "label": {
+          "vi": "Giữ nguyên khối lượng, tốc độ tăng từ 2 lên 4 m/s",
+          "en": "At fixed mass, speed rises from 2 to 4 m/s"
+        },
+        "badge": {
+          "vi": "Wđ × 4 ⇒ v × 2 (cùng m)",
+          "en": "KE × 4 ⇒ v × 2 (same m)"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Trong công thức động năng, tốc độ mang luỹ thừa bậc hai",
+        "en": "In the kinetic energy formula, speed is squared"
+      },
+      {
+        "vi": "Giữ khối lượng, tốc độ tăng gấp đôi thì năng lượng gấp bốn",
+        "en": "With fixed mass, doubling speed quadruples kinetic energy"
+      }
+    ],
+    [
+      {
+        "vi": "Giải phương trình v² = 16 chọn nghiệm dương v = 4",
+        "en": "Solving v² = 16 keeps the positive root v = 4"
+      },
+      {
+        "vi": "Động năng phụ thuộc bậc nhất vào m, bậc hai vào v",
+        "en": "Kinetic energy is linear in mass m, quadratic in speed v"
+      }
+    ],
+    [
+      {
+        "vi": "Tốc độ gấp bốn sẽ làm động năng gấp mười sáu lần",
+        "en": "Quadrupling speed would multiply kinetic energy by sixteen"
+      },
+      {
+        "vi": "Ở đây khối lượng không đổi, chỉ tốc độ thay đổi",
+        "en": "In this example only speed changes, not mass"
+      }
+    ]
+  ],
+  "note": {
+    "vi": "Với xe 2 kg, số đo động năng theo J bằng bình phương số đo tốc độ theo m/s. Nếu đổi khối lượng, con cần dùng lại công thức đầy đủ.",
+    "en": "For a 2 kg car, kinetic energy in joules equals the square of speed in metres per second. If mass changes, use the full formula."
+  },
+  "check": {
+    "question": {
+      "vi": "Một xe đồ chơi khối lượng cố định 2 kg đang chạy 2 m/s nên có động năng 4 J. Nếu giữ nguyên khối lượng và muốn động năng tăng gấp 9 lần (lên 36 J), tốc độ xe phải là bao nhiêu?",
+      "en": "A 2 kg toy car moves at 2 m/s with 4 J of kinetic energy. Keeping the same mass, what speed is needed to make its kinetic energy 9 times larger (36 J)?"
+    },
+    "choices": [
+      {
+        "vi": "6 m/s, vì v² = 36 với v ≥ 0 cho v = √36 = 6 m/s (tốc độ chỉ gấp √9 = 3 lần)",
+        "en": "6 m/s, because v² = 36 with v ≥ 0 gives v = √36 = 6 m/s (speed is only √9 = 3 times larger)"
+      },
+      {
+        "vi": "18 m/s, vì động năng tăng gấp 9 lần nên tốc độ cũng tăng gấp 9 lần từ 2 m/s lên 18 m/s",
+        "en": "18 m/s, because 9 times the kinetic energy means 9 times the speed, from 2 m/s to 18 m/s"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Với m = 2 kg, Wđ = ½ · 2 · v² = v². Khi Wđ = 36 J, ta giải phương trình bậc hai v² = 36. Vì tốc độ không âm (v ≥ 0), ta chọn căn bậc hai số học v = √36 = 6 m/s, tức gấp √9 = 3 lần tốc độ ban đầu 2 m/s (nếu tăng lên 18 m/s thì động năng lên tới 324 J, gấp 81 lần).",
+      "en": "For m = 2 kg, KE = ½ · 2 · v² = v². When KE = 36 J, solving v² = 36 with v ≥ 0 gives the principal root v = √36 = 6 m/s, which is √9 = 3 times the starting 2 m/s (18 m/s would give 324 J, 81 times larger)."
+    }
+  },
+  "art": {
+    "1-0": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"6\" y1=\"26\" x2=\"94\" y2=\"26\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <rect x=\"10\" y=\"17\" width=\"16\" height=\"6\" rx=\"1.5\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1\"/>\n  <rect x=\"13\" y=\"13.5\" width=\"9\" height=\"4\" rx=\"1\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"0.9\"/>\n  <circle cx=\"14\" cy=\"24\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"22\" cy=\"24\" r=\"2\" fill=\"#1e293b\"/>\n  \n  <line x1=\"10\" y1=\"9\" x2=\"20\" y2=\"9\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"23,9 19,7 19,11\" fill=\"#16a34a\"/>\n  \n  <rect x=\"44\" y=\"15\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"6\" y1=\"53\" x2=\"94\" y2=\"53\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <rect x=\"10\" y=\"44\" width=\"16\" height=\"6\" rx=\"1.5\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1\"/>\n  <rect x=\"13\" y=\"40.5\" width=\"9\" height=\"4\" rx=\"1\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"0.9\"/>\n  <circle cx=\"14\" cy=\"51\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"22\" cy=\"51\" r=\"2\" fill=\"#1e293b\"/>\n  \n  <line x1=\"10\" y1=\"36\" x2=\"32\" y2=\"36\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"35,36 31,34 31,38\" fill=\"#16a34a\"/>\n  \n  <rect x=\"44\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  <rect x=\"56\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  <rect x=\"68\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  <rect x=\"80\" y=\"42\" width=\"12\" height=\"8\" rx=\"1.2\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"44\" y1=\"23\" x2=\"44\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"0.9\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"56\" y1=\"23\" x2=\"56\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"0.9\" stroke-dasharray=\"2 2\"/>\n</svg>",
+    "1-1": "<svg viewBox=\"0 0 100 60\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"2\" y=\"2\" width=\"96\" height=\"56\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  \n  <line x1=\"16\" y1=\"42\" x2=\"90\" y2=\"42\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"32\" x2=\"90\" y2=\"32\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"22\" x2=\"90\" y2=\"22\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"12\" x2=\"90\" y2=\"12\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"34\" y1=\"8\" x2=\"34\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"52\" y1=\"8\" x2=\"52\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"70\" y1=\"8\" x2=\"70\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"88\" y1=\"8\" x2=\"88\" y2=\"52\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"92\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"94,52 90,50 90,54\" fill=\"#1e293b\"/>\n  <line x1=\"16\" y1=\"52\" x2=\"16\" y2=\"8\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"16,6 14,10 18,10\" fill=\"#1e293b\"/>\n  \n  <line x1=\"34\" y1=\"50.5\" x2=\"34\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"52\" y1=\"50.5\" x2=\"52\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"70\" y1=\"50.5\" x2=\"70\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"88\" y1=\"50.5\" x2=\"88\" y2=\"53.5\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"42\" x2=\"17.5\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"32\" x2=\"17.5\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"22\" x2=\"17.5\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"12\" x2=\"17.5\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n  \n  <line x1=\"16\" y1=\"52\" x2=\"88\" y2=\"32\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/>\n  \n  <line x1=\"52\" y1=\"52\" x2=\"52\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"16\" y1=\"42\" x2=\"52\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"88\" y1=\"52\" x2=\"88\" y2=\"12\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"16\" y1=\"12\" x2=\"88\" y2=\"12\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  \n  <polyline points=\"16,52 25,51.4 34,49.5 43,46.4 52,42 61,36.4 70,29.5 79,21.4 88,12\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  \n  <circle cx=\"16\" cy=\"52\" r=\"2\" fill=\"#1e293b\"/>\n  <circle cx=\"52\" cy=\"42\" r=\"2.6\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n  <circle cx=\"88\" cy=\"12\" r=\"2.6\" fill=\"#ea580c\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n</svg>"
+  }
 }
 ];

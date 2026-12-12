@@ -37,9 +37,9 @@ const L = require('./lib');
       assert.equal(await frame.locator('.syn-edge > .bi:first-child:visible').count(),1);
       await frame.locator('.syn-recall-btn').click();
       if(await frame.locator('.syn-lab').count()){
-        await frame.locator('.syn-lab summary').click();
+        await frame.locator('.syn-lab > summary').click();
         await frame.locator('.syn-lab input').waitFor();
-        await frame.locator('.syn-lab summary').click();
+        await frame.locator('.syn-lab > summary').click();
       }
       for (const lang of ['vi','both','en']) {
         await page.click('[data-lang-btn="'+lang+'"]');

@@ -200,12 +200,12 @@
     });
 
   register('b6-cell-division','m6-powers',B('Vì sao số tế bào là một luỹ thừa của 2?','Why is the cell count a power of two?'),
-    B('Số lần phân chia đồng loạt','Rounds of division'),[1,5,1,3],function(n) {
+    B('Số lần phân chia đồng loạt','Rounds of division'),[0,5,1,3],function(n) {
       var count=Math.pow(2,n);
       return pair(repeat(count,function(i) {
         var x=180-20*(Math.min(count,8)-1)+40*(i%8),y=89-20*(Math.ceil(count/8)-1)+40*Math.floor(i/8);
         return dot(x,y,17,'#87d8bc')+dot(x+2,y-2,6,teal);
-      })+text(180,207,'2'+' ¹²³⁴⁵'[n]+' = '+count),
+      })+text(180,207,'2'+'⁰¹²³⁴⁵'[n]+' = '+count),
         'Bắt đầu từ 1 tế bào. Mỗi lượt, tất cả tế bào đều chia đôi và không có tế bào chết. Sau '+n+' lượt có '+count+' tế bào.',
         'Start with one cell. All cells split in two at each round and none die. After '+n+' rounds there are '+count+' cells.');
     });
@@ -216,7 +216,7 @@
         line(155,18,155,174,ink,2)+line(155,174,340,174,ink,2)+
         line(155,174,315,34,blue,3)+line(155+32*n,174,155+32*n,174-n*28,teal,2)+
         dot(155+32*n,174-28*n,6,amber)+text(155+32*n,198,n)+text(130,180-n*28,2*n)+
-        text(160,15,'g')+text(324,220,'cm³')+text(55,200,2*n+' g'),
+        text(134,22,'g')+text(272,215,'cm³')+text(55,200,2*n+' g'),
         'Vật liệu đồng nhất có khối lượng riêng 2 g/cm³. Mỗi khối 1 cm³ nặng 2 g. Khối lượng m = 2V nên đồ thị là đường thẳng đi qua gốc. Với V = '+n+' cm³, m = '+2*n+' g.',
         'Density is 2 g/cm³. Each 1 cm³ block has mass 2 g. The graph of m = 2V passes through the origin. At '+n+' cm³ the mass is '+2*n+' g.');
     });
@@ -713,13 +713,342 @@
         'The green area is the contact patch seen from above. At 600 N over '+n+' cm² = '+n/10000+' m², pressure '+(6000000%n?'≈ ':'= ')+Math.round(6000000/n)+' Pa. This alone does not tell us how deep the footprint is.');
     });
 
+  register('p7-speed','m7-data',B('Đi nhanh hơn, có chắc đến trước?','Does faster mean arriving first?'),
+    B('Tốc độ của Bình (m/phút)','Binh’s speed (m/min)'),[60,150,10,80],function(n){
+      // Both start at t=0. Keep the scales fixed as Bình changes speed.
+      var t=1200/n, x=200+7*t, minutes=(1200%n?'≈ ':'= ')+Number(t.toFixed(2));
+      var routes=line(15,138,129,138,blue,5)+
+        '<path d="M15 138V81H129V138" fill="none" stroke="'+amber+'" stroke-width="4" stroke-dasharray="7 4"/>'+
+        dot(15,138,5,ink)+dot(129,138,5,ink)+text(15,164,'A')+text(129,164,'B')+
+        text(72,62,'1 200 m',amber)+text(72,186,'600 m',blue);
+      var chart=line(200,35,200,173,ink,2)+line(200,173,345,173,ink,2)+
+        text(200,23,'m')+text(191,196,'0')+text(270,196,'10')+text(340,196,'20')+text(302,218,'min')+
+        '<path d="M200 53H'+x+'V173M200 113H270V173" fill="none" stroke="#8492ab" stroke-dasharray="3 3"/>'+
+        line(200,173,270,113,blue,4)+dot(270,113,5,blue)+
+        '<path d="M200 173L'+x+' 53" stroke="'+amber+'" stroke-width="4" stroke-dasharray="6 3"/>'+box(x-5,48,10,10,amber);
+      return pair(routes+chart+dot(22,18,5,blue)+text(48,25,'An',blue)+box(84,13,10,10,amber)+text(125,25,'Bình',amber),
+        'An đi 600 m với tốc độ 60 m/phút, mất 10 phút. Bình đi đường vòng dài gấp đôi, mất 1 200 : '+n+' '+minutes.replace('.',',')+' phút. '+
+        (n===120?'Hai bạn đến cùng lúc.':n<120?'An đến trước.':'Bình đến trước.')+' Từ mỗi điểm cuối, dóng xuống trục thời gian để so sánh.',
+        'An travels 600 m at 60 m/min in 10 minutes. Bình travels twice as far in 1,200 ÷ '+n+' '+minutes+' min. '+
+        (n===120?'They arrive together.':n<120?'An arrives first.':'Bình arrives first.')+' Trace down from each endpoint to compare arrival times.');
+    });
+
+  register('s4-air','m4-fractions',B('Trong cốc còn bao nhiêu chỗ cho không khí?','How much space is left for air?'),
+    B('Số phần nước trong 4 phần bằng nhau','Parts filled with water out of four'),[0,4,1,1],function(n){
+      // A volume diagram, not a prediction of the water level at a given tilt.
+      var water=40*n,air=4-n;
+      return pair(box(36,30,112,160,'#ffdf9b')+box(36,190-water,112,water,'#78c6fc')+
+        '<path d="M36 190V30H148V190" fill="none" stroke="'+ink+'" stroke-width="4"/>'+
+        repeat(3,function(i){return '<path d="M36 '+(70+i*40)+'h112" stroke="'+ink+'" stroke-width="2" stroke-dasharray="4 4"/>';})+
+        repeat(4,function(i){return text(92,57+40*i,i<air?'○':'≈',ink);})+
+        box(190,35,42,40,'#ffdf9b',8)+text(211,62,'○')+text(280,62,air+'/4')+
+        box(190,95,42,40,'#78c6fc',8)+text(211,122,'≈')+text(280,122,n+'/4')+
+        text(260,177,air+'/4 + '+n+'/4 = 1'),
+        'Cốc hình trụ chia thành 4 phần bằng nhau. Nước (≈) chiếm '+n+'/4 cốc. Không khí (○) chiếm '+air+'/4 cốc. Hình cho biết thể tích, không đo lượng khí.',
+        'The cylinder has four equal parts. Water (≈) fills '+n+'/4 and air (○) fills '+air+'/4. This shows volume, not the amount of gas.');
+    });
+
+  register('s4-wind','m4-angles',B('Gió thổi từ đâu?','Where is the wind coming from?'),
+    B('Góc quay theo chiều kim đồng hồ từ hướng Bắc (°)','Clockwise angle from north (°)'),[0,270,90,90],function(n){
+      var direction=[B('Bắc','north'),B('Đông','east'),B('Nam','south'),B('Tây','west')];
+      var from=direction[n/90],to=direction[(n/90+2)%4];
+      var arc=n?'<path d="M112 49A63 63 0 '+(n>180?1:0)+' 1 '+({90:'175 112',180:'112 175',270:'49 112'})[n]+'" fill="none" stroke="'+amber+'" stroke-width="5"/>':'';
+      return pair(dot(112,112,77,'#d9ecfa')+text(112,26,'N')+text(207,119,'E')+text(112,215,'S')+text(16,119,'W')+
+        line(112,38,112,186,'#96afcc',1)+line(38,112,186,112,'#96afcc',1)+arc+
+        '<g transform="rotate('+n+' 112 112)"><path d="M112 57l-18 32h14v48l-14 16v15l18-8 18 8v-15l-14-16V89h14Z" fill="'+blue+'"/></g>'+
+        dot(112,112,6,ink)+text(288,42,n+'°',amber)+
+        '<g transform="rotate('+n+' 288 123)">'+repeat(3,function(i){var x=260+i*28;return line(x,80,x,159,teal,4)+'<path d="M'+(x-8)+' 153l8 13 8-13Z" fill="'+teal+'"/>';})+'</g>',
+        'Đầu nhọn cờ gió chỉ về phía '+from.vi+'. Gió thổi từ '+from.vi+' sang '+to.vi+', theo các mũi tên xanh lá. N là Bắc, E là Đông, S là Nam, W là Tây.',
+        'The vane points '+from.en+'. The green arrows show air moving from '+from.en+' to '+to.en+'. N, E, S and W mean north, east, south and west.');
+    });
+
+  register('s5-soil','m5-decimals',B('Cùng tỉ lệ cây che phủ, đất trống có bằng nhau?','Same cover fraction, same bare area?'),
+    B('Số dải có cây trong 5 dải ở mỗi vườn','Planted strips out of five in each garden'),[0,5,1,3],function(n){
+      function garden(left,rows){
+        return repeat(5*rows,function(i){
+          var x=left+(i%5)*29,y=68+Math.floor(i/5)*29;
+          return box(x,y,27,27,i%5<n?'#8ae1b6':'#f6cea1',3)+(i%5<n?dot(x+13,y+13,6,teal):line(x+8,y+13,x+18,y+13,amber,3));
+        });
+      }
+      var a=5-n,b=3*a;
+      return pair(text(86,42,'A · 0.5 ha')+text(270,42,'B · 1.5 ha')+garden(14,1)+garden(198,3)+
+        text(86,188,a+' × 0.1 ha',amber)+text(270,188,b+' × 0.1 ha',amber),
+        'Mỗi ô là 0,1 ha. Cây che '+n+'/5 mỗi vườn. Đếm ô có dấu gạch ngang: A còn '+a+' ô đất trống ('+String(a/10).replace('.',',')+' ha), B còn '+b+' ô ('+String(b/10).replace('.',',')+' ha). Chưa thể kết luận lượng đất bị rửa trôi.',
+        'Each square is 0.1 ha. Plants cover '+n+'/5 of each garden. Count the dashes: A has '+a+' bare squares ('+a/10+' ha), B has '+b+' ('+b/10+' ha). This alone cannot tell us soil loss.');
+    });
+
+  register('s5-flowers','m5-decimals',B('Nhiều hoa hơn, có chắc nhiều quả hơn?','Do more flowers guarantee more fruit?'),
+    B('Số hoa đậu quả trên 20 hoa của cây B','Flowers that set fruit out of 20 on plant B'),[0,20,1,6],function(n){
+      function crop(y,size,fruit){
+        return repeat(size,function(i){
+          var x=36+32*(i%10),cy=y+32*Math.floor(i/10);
+          if(i<fruit) return dot(x,cy,11,'#df503a')+line(x-4,cy-9,x+5,cy-9,teal,4);
+          return repeat(5,function(k){return dot(x+7*Math.cos(k*2*Math.PI/5),cy+7*Math.sin(k*2*Math.PI/5),5,'#ffcd6b');})+dot(x,cy,4,amber);
+        });
+      }
+      return pair(text(180,27,'A · 7 / 10')+crop(54,10,7)+line(20,84,340,84,'#b4cada',1)+
+        text(180,113,'B · '+n+' / 20')+crop(140,20,n)+text(180,214,'7 '+(n<7?'>':n===7?'=':'<')+' '+n,teal),
+        'Mỗi hình ứng với một hoa ban đầu. Quả đỏ là hoa đã đậu quả. Tỉ lệ đậu quả của A là 0,7, của B là '+String(n/20).replace('.',',')+'. '+(n===7?'Hai cây có số quả bằng nhau.':n>7?'B có nhiều quả hơn.':'A có nhiều quả hơn.'),
+        'Each symbol stands for one original flower. Red fruits show successful fruit set. The fractions are 0.7 for A and '+n/20+' for B. '+(n===7?'Both have the same count.':n>7?'B has more fruit.':'A has more fruit.'));
+    });
+
+  register('p6-measuring','m6-integers',B('Từ −3 °C, tăng hay giảm 5 độ?','From −3 °C, up or down five degrees?'),
+    B('Thay đổi nhiệt độ (°C)','Temperature change (°C)'),[-5,5,1,5],function(n){
+      var t=n-3,x=210+n*25,y=65-t*14;
+      var eq='−3 '+(n<0?'− ':'+ ')+Math.abs(n)+' = '+String(t).replace('-','−')+' °C';
+      var vi=n>0?'Sang phải '+n+' đơn vị':n<0?'Sang trái '+(-n)+' đơn vị':'Đứng yên';
+      var en=n>0?'Move '+n+' steps right':n<0?'Move '+(-n)+' steps left':'Stay at the starting point';
+      return pair(box(16,21,18,174,'#dce6f5',9)+box(21,y,8,199-y,blue,4)+dot(25,199,14,blue)+
+        repeat(11,function(i){return line(35,177-14*i,i===8?54:44,177-14*i,ink,2);})+
+        text(61,72,'0')+line(80,147,341,147,ink,2)+
+        repeat(11,function(i){var xi=85+i*25;return line(xi,142,xi,153,ink,2)+text(xi,i%2?201:177,String(i-8).replace('-','−'));})+
+        line(210,118,x,118,teal,4)+dot(210,118,5,ink)+dot(x,118,7,teal)+
+        text(210,43,eq,teal)+text(210,84,'ΔT = '+(n>0?'+':'')+String(n).replace('-','−')+' °C',blue),
+        'Ban đầu −3 °C. '+vi+', nhiệt độ là '+String(t).replace('-','−')+' °C. '+(t===0?'Chạm 0 °C chưa cho biết nước đã đông hết hay chưa.':'Độ thay đổi khác với số chỉ cuối cùng.'),
+        'Start at −3 °C. '+en+' to reach '+t+' °C. '+(t===0?'A reading of 0 °C alone cannot tell us whether the water has frozen completely.':'The change differs from the final reading.'));
+    });
+
+  register('p8-density','m8-slope',B('Cùng thể tích, vì sao cân khác nhau?','Same volume, different masses?'),
+    B('Thể tích mỗi mẫu (cm³)','Volume of each sample (cm³)'),[0,10,1,10],function(n){
+      var x=170+16*n,al=27*n/10,fe=78*n/10;
+      function sample(y,c){return repeat(n,function(i){return box(9+i%5*21,y+Math.floor(i/5)*20,19,18,c,3);});}
+      function vi(m){return String(m).replace('.',',');}
+      return pair(sample(22,blue)+sample(122,amber)+text(60,89,'Al · '+al+' g',blue)+text(60,189,'Fe · '+fe+' g',amber)+
+        line(170,34,170,174,ink,2)+line(170,174,344,174,ink,2)+text(170,22,'g')+text(279,216,'cm³')+
+        line(170,174,330,133.5,blue,3)+line(170,174,330,57,amber,3)+line(x,174,x,174-1.5*fe,ink,1)+
+        dot(x,174-1.5*al,5,blue)+box(x-5,169-1.5*fe,10,10,amber)+text(x,195,n)+
+        text(145,62,'78',amber)+text(145,139,'27',blue)+
+        '<path d="M170 57H330M170 133.5H330" stroke="#7086a3" stroke-dasharray="3 4" fill="none"/>',
+        'Mỗi ô là 1 cm³. Trong ví dụ, 1 cm³ nhôm có khối lượng 2,7 g, 1 cm³ sắt là 7,8 g. Với '+n+' cm³, nhôm (Al) có khối lượng '+vi(al)+' g, sắt (Fe) '+vi(fe)+' g. Đường biểu diễn của sắt dốc hơn.',
+        'Each square is 1 cm³. Here each cubic centimetre adds 2.7 g of aluminium or 7.8 g of iron. At '+n+' cm³, aluminium (Al) has mass '+al+' g and iron (Fe) '+fe+' g. The iron line is steeper.');
+    });
+
+  register('b8-skin-temperature','m8-functions-graphs',B('Nước trên da hay nước bay hơi làm mát?','Water on skin or evaporation?'),
+    B('Thời gian trong ví dụ (phút)','Time in the example (min)'),[0,5,1,2],function(n){
+      // Two illustrative cumulative readings, equal starting amount (10 units).
+      var a=[0,3,5,7,8,9],b=[0,1,2,3,4,5];
+      function x(i){return 174+32*i;}
+      function y(v){return 177-v*14;}
+      function curve(series,color,square){
+        return repeat(5,function(i){return line(x(i),y(series[i]),x(i+1),y(series[i+1]),color,3);})+
+          (square?box(x(n)-5,y(series[n])-5,10,10,color):dot(x(n),y(series[n]),6,color));
+      }
+      function strip(v,top,c){
+        return repeat(10,function(i){return box(16+i%5*20,top+20*Math.floor(i/5),17,17,i<v?c:'#dbe3ef',3);});
+      }
+      return pair(strip(a[n],43,teal)+strip(b[n],137,blue)+text(66,31,'A · '+a[n]+'/10',teal)+text(66,125,'B · '+b[n]+'/10',blue)+
+        line(174,30,174,177,ink,2)+line(174,177,344,177,ink,2)+text(148,43,10)+text(157,183,0)+text(275,216,'min')+
+        line(x(n),37,x(n),177,'#98afc7',1)+curve(a,teal,false)+curve(b,blue,true)+text(x(n),197,n),
+        'A có gió khô, B ẩm và lặng gió. Mỗi bên ban đầu có 10 phần nước. Sau '+n+' phút, A đã bay hơi '+a[n]+' phần, B '+b[n]+' phần (ô màu). Nước bay hơi lấy nhiệt từ da và môi trường. Đồ thị không đo thân nhiệt.',
+        'A has dry moving air, B humid still air. Both start with 10 units of water. At '+n+' min, '+a[n]+' units have evaporated in A and '+b[n]+' in B (coloured squares). Evaporation takes heat from skin and surroundings. These sample curves do not show body temperature.');
+    });
+
+  register('p8-circuits','m8-linear-eq',B('Có đủ thẻ để ghép mấy sơ đồ kín?','How many closed loops can the cards make?'),
+    B('Số thẻ công tắc đóng trong 4 thẻ','Closed switch cards out of four'),[0,4,1,2],function(n){
+      return pair(repeat(4,function(i){
+        var closed=i<n;
+        return '<g transform="translate('+(12+86*i)+' 18)">'+
+          '<path d="M18 30H4V118H30 M40 118H66V30H52" stroke="'+ink+'" stroke-width="3" fill="none"/>'+
+          line(30,101,30,135,ink,3)+line(40,109,40,127,ink,3)+
+          line(18,30,52,closed?30:9,blue,4)+dot(18,30,4,blue)+dot(52,30,4,blue)+
+          dot(66,73,15,ink)+dot(66,73,12,closed?'#ffd255':'white')+
+          line(58,65,74,81,ink,2)+line(58,81,74,65,ink,2)+'</g>';
+      })+text(180,193,n+' + '+(4-n)+' = 4'),
+        'Mô hình giấy. Mỗi sơ đồ có một thẻ công tắc và các phần khác đều bình thường. Có '+n+' mạch kín. Số thẻ mở x thỏa mãn '+n+' + x = 4, nên x = '+(4-n)+'.',
+        'Paper models with one switch each. All other parts work. There are '+n+' closed circuits. The open switches satisfy '+n+' + x = 4, so x = '+(4-n)+'.');
+    });
+
+  register('p9-mechanical-energy','m9-quadratic',B('Tốc độ tăng đều, động năng có tăng đều?','Equal speed steps, equal energy steps?'),
+    B('Tốc độ xe đồ chơi (m/s)','Toy car speed (m/s)'),[0,5,1,2],function(n){
+      function x(v){return 166+34*v;}
+      function y(v){return 175-5.6*v*v;}
+      return pair(text(69,27,'2 kg')+text(69,197,n*n+' J',amber)+
+        repeat(n*n,function(i){return box(15+i%n*22,148-22*Math.floor(i/n),20,20,'#ec973e',3);})+
+        line(166,30,166,175,ink,2)+line(166,175,344,175,ink,2)+text(184,22,'J')+text(265,216,'m/s')+
+        repeat(50,function(i){return line(x(i/10),y(i/10),x((i+1)/10),y((i+1)/10),blue,3);})+
+        line(x(n),y(n),x(n),175,amber,2)+line(166,y(n),x(n),y(n),amber,2)+dot(x(n),y(n),6,teal)+
+        text(x(n),196,n)+text(146,y(n)+5,n*n),
+        'Xe có khối lượng 2 kg. Mỗi ô là 1 J. Động năng bằng ½ × 2 × '+n+'² = '+n*n+' J. '+(n?'So với '+(n-1)+' m/s, tăng thêm '+(2*n-1)+' J.':'Xe đứng yên.'),
+        'The car has mass 2 kg. Each square is 1 J. Kinetic energy is ½ × 2 × '+n+'² = '+n*n+' J. '+(n?'That is '+(2*n-1)+' J more than at '+(n-1)+' m/s.':'The car is at rest.'));
+    });
+
+  register('p8-circuits','m8-word-problems',B('Tách chi phí cố định khỏi tiền mua bóng đèn','Separate the fixed cost from the cost of lamps'),
+    B('Số thẻ bóng đèn trong bộ mô hình','Lamp cards in the model kit'),[0,6,1,4],function(n){
+      // Each unit on both cost bars is 2.4 px per thousand dong.
+      var total=40+15*n;
+      return pair(text(180,29,'40 + 15 × '+n+' = '+total)+
+        box(24,49,96,42,blue,4)+text(72,77,'40','white')+
+        repeat(n,function(i){return box(120+36*i,49,36,42,teal,5)+text(138+36*i,77,'15','white');})+
+        box(24,104,total*2.4,30,'#c3e4fa',4)+text(24+total*1.2,126,total)+
+        repeat(n,function(i){var x=50+i*50;return dot(x,178,17,amber)+dot(x,178,14,'#ffedb2')+
+          line(x-10,168,x+10,188,amber,2)+line(x-10,188,x+10,168,amber,2);}),
+        'Ví dụ trên giấy, đơn vị nghìn đồng. Bộ đế pin và công tắc luôn giá 40. Mỗi thẻ bóng đèn thêm 15. Từ tổng '+total+', lấy ('+total+' − 40) : 15 = '+n+' thẻ.',
+        'Paper example in thousands of dong. The holder and switch cost 40 together. Each lamp card adds 15. Work backwards: ('+total+' − 40) ÷ 15 = '+n+' cards.');
+    });
+
   KL.atlasModelPairs = function () {
     return Array.from(models.keys(),function(k){return k.split('|');});
   };
 
+  // Optional transfer questions. These experiments never write to assessed progress.
+  var challenges = {};
+  function challenge(a,b,question,choices,answer,hint,why) {
+    challenges[key(a,b)]={question:question,choices:choices,answer:answer,hint:hint,why:why};
+  }
+  challenge('p7-speed','m7-data',
+    B('Hai bạn xuất phát cùng lúc. An mất 10 phút. Bình đi 900 m với tốc độ 100 m/phút. Ai tới trước?',
+      'Both start together. An takes 10 minutes. Binh travels 900 m at 100 m/min. Who arrives first?'),
+    [B('An','An'),B('Bình','Binh')],1,
+    B('Chia quãng đường của Bình cho tốc độ rồi so với 10 phút.','Divide the distance by the speed, then compare with 10 minutes.'),
+    B('Bình mất 900 : 100 = 9 phút, sớm hơn An 1 phút.','Binh takes 900 ÷ 100 = 9 minutes, one minute less than An.'));
+  challenge('p8-pressure','m8-functions-graphs',
+    B('Lực ép và diện tích tiếp xúc đều tăng gấp đôi. Áp suất thay đổi thế nào?',
+      'Both force and contact area double. What happens to pressure?'),
+    [B('Giữ nguyên','It stays the same'),B('Tăng gấp đôi','It doubles')],0,
+    B('Diện tích cũng tăng. Thử chia cả lực mới và diện tích mới cho 2.','The area grows too. Divide both new quantities by two.'),
+    B('Hai lần lực trải trên hai lần diện tích. (2F) : (2S) = F : S.','Twice the force acts over twice the area. (2F) ÷ (2S) = F ÷ S.'));
+  challenge('p7-light-shadow','m7-proportional',
+    B('Trên nền phẳng ngang, cùng lúc cọc thẳng đứng cao 1 m có bóng 2 m, cột cờ thẳng đứng có bóng 8 m. Cột cao bao nhiêu?',
+      'On level ground a vertical 1 m stake casts a 2 m shadow. At the same time a vertical flagpole casts an 8 m shadow. How tall is it?'),
+    [B('4 m','4 m'),B('16 m','16 m')],0,
+    B('Bóng cọc dài gấp đôi chiều cao. Cột cờ cũng vậy.','The shadow is twice the height for both objects.'),
+    B('Bóng dài gấp 8 : 2 = 4 lần, nên cột cao 1 × 4 = 4 m.','The shadow is 8 ÷ 2 = 4 times as long. The pole is 1 × 4 = 4 m tall.'));
+  challenge('b7-responses','p7-sound-reflection',
+    B('Âm truyền với tốc độ 340 m/s. Sau 0,1 giây, âm phản xạ trở về chỗ phát. Vách cách đó bao xa?',
+      'Sound travels at 340 m/s. An echo returns to its source in 0.1 s. How far away is the wall?'),
+    [B('34 m','34 m'),B('17 m','17 m')],1,
+    B('Thời gian chờ tính cả lượt đi và lượt về.','The wait includes both the outward and return trips.'),
+    B('Âm đi tổng cộng 34 m. Một lượt dài 34 : 2 = 17 m.','Sound travels 34 m in total. One way is 34 ÷ 2 = 17 m.'));
+  challenge('b8-circulation','m8-functions-graphs',
+    B('Mai có nhịp ban đầu 75 nhịp/phút. Sau khi chạy, hai lần đo lần lượt là 110 và 85. Lần sau đã về mức ban đầu chưa?',
+      'Mai starts at 75 bpm. Two readings after a run are 110 and 85 bpm. Is the second reading back at baseline?'),
+    [B('Đã về','Yes'),B('Chưa về','No')],1,
+    B('So với lúc trước khi chạy, thay vì lần đo ngay trước đó.','Compare with the reading before the run.'),
+    B('Đã giảm 25 nhịp/phút nhưng vẫn cao hơn mức ban đầu 10 nhịp/phút.','It fell by 25 bpm but is still 10 bpm above baseline.'));
+  challenge('b7-animal-exchange','m7-data',
+    B('Một ao khác có 8 mg O₂/L lúc 18 giờ và 5 mg O₂/L lúc 6 giờ sáng hôm sau. Hai số đo có chứng minh O₂ giảm đều suốt đêm?',
+      'Another pond has 8 mg O₂/L at 6 pm and 5 mg O₂/L at 6 am. Do these readings prove a steady fall all night?'),
+    [B('Chưa đủ dữ liệu','Not enough data'),B('Có','Yes')],0,
+    B('Con có biết số đo lúc nửa đêm không?','Do you know the midnight reading?'),
+    B('Chỉ biết mức cuối thấp hơn 3 mg/L. Cần đo thêm giữa hai mốc để biết diễn biến.','The final reading is 3 mg/L lower. We need more readings in between to see how it changed.'));
+
+  challenge('s4-air','m4-fractions',
+    B('Một bình có 8 phần bằng nhau, nước chiếm 5 phần. Không khí chiếm phần nào của cả bình?',
+      'Water fills five of eight equal parts in a jar. What fraction of the jar is air?'),
+    [B('3/8','3/8'),B('3/5','3/5')],0,
+    B('Mẫu số đếm số phần của cả bình.','Count all the parts for the denominator.'),
+    B('Còn 8 − 5 = 3 phần trong 8 phần của bình.','There are 8 − 5 = 3 parts left out of 8.'));
+  challenge('s4-wind','m4-angles',
+    B('Nếu lá khô bay theo gió về phía Đông, đầu nhọn cờ gió chỉ phía nào?',
+      'Dry leaves blow east. Which way does the wind vane point?'),
+    [B('Đông','East'),B('Tây','West')],1,
+    B('Lá bay xuôi gió. Đầu nhọn đón gió.','The leaves move with the wind. The pointer faces into it.'),
+    B('Gió thổi từ Tây sang Đông nên đầu nhọn chỉ hướng Tây.','Air moves from west to east, so the pointer faces west.'));
+
+  challenge('s5-soil','m5-decimals',
+    B('Vườn A rộng 1 ha, còn trống 0,4 diện tích. Vườn B rộng 2 ha. Muốn hai vườn có cùng diện tích trống thì B cần để trống phần nào?',
+      'Garden A has 0.4 of its 1 ha bare. Garden B is 2 ha. What fraction of B must be bare to match the bare area of A?'),
+    [B('0,4','0.4'),B('0,2','0.2')],1,
+    B('Cùng một phần của vườn rộng gấp đôi sẽ cho diện tích gấp đôi.','The same fraction of a garden twice as large gives twice the area.'),
+    B('A còn 0,4 ha trống. Ở B, 0,4 : 2 = 0,2 diện tích.','A has 0.4 ha bare. In B the fraction is 0.4 ÷ 2 = 0.2.'));
+  challenge('s5-flowers','m5-decimals',
+    B('Cây C có 12 quả từ 30 hoa. Cây D có 9 quả từ 15 hoa. Cây nào có tỉ lệ đậu quả cao hơn?',
+      'C has 12 fruits from 30 flowers. D has 9 fruits from 15 flowers. Which has a higher fruit set rate?'),
+    [B('Cây D','Plant D'),B('Cây C','Plant C')],0,
+    B('So số quả trên cùng 30 hoa. Nhân cả hai số của D với 2.','Compare both per 30 flowers. Double both counts for D.'),
+    B('D đạt 9/15 = 18/30, cao hơn 12/30 của C dù ít quả hơn.','D has 9/15 = 18/30, higher than 12/30 despite having fewer fruits.'));
+  challenge('b6-cell-division','m6-powers',
+    B('Sau ba lượt chia đôi đồng loạt có 24 tế bào. Không tế bào nào chết. Ban đầu có mấy tế bào?',
+      'After three rounds of doubling there are 24 cells. None died. How many were there at first?'),
+    [B('8 tế bào','8 cells'),B('3 tế bào','3 cells')],1,
+    B('Đi ngược một lượt thì chia cho 2. Hãy làm ba lần.','Going back one round halves the count. Go back three times.'),
+    B('Đi ngược từ 24 → 12 → 6 → 3. Kiểm tra lại bằng 3 × 2³ = 24.','Work backwards: 24 → 12 → 6 → 3. Check that 3 × 2³ = 24.'));
+  challenge('p6-measuring','m6-integers',
+    B('Sau khi ấm thêm 4 °C, nhiệt kế chỉ −1 °C. Lúc đầu là bao nhiêu?',
+      'After a rise of 4 °C the thermometer reads −1 °C. What was the starting temperature?'),
+    [B('−5 °C','−5 °C'),B('3 °C','3 °C')],0,
+    B('Muốn tìm mốc ban đầu, đi ngược chiều tăng.','Undo the rise to find the start.'),
+    B('−1 − 4 = −5. Thử lại, −5 + 4 = −1.','−1 − 4 = −5. Check: −5 + 4 = −1.'));
+  challenge('p8-density','m8-slope',
+    B('Hai mẫu có khối lượng riêng 2 và 4 g/cm³. Muốn tăng khối lượng mỗi mẫu thêm 8 g, mẫu nào cần thêm ít thể tích hơn?',
+      'Two materials have densities of 2 and 4 g/cm³. Which needs less added volume to gain 8 g?'),
+    [B('2 g/cm³','2 g/cm³'),B('4 g/cm³','4 g/cm³')],1,
+    B('Đường dốc hơn thì để tăng cùng số gam, cần đi ngang ít hơn.','A steeper line needs less horizontal change for the same rise.'),
+    B('Với 4 g/cm³ cần 8 : 4 = 2 cm³. Với 2 g/cm³ cần 4 cm³.','At 4 g/cm³ the added volume is 8 ÷ 4 = 2 cm³. At 2 g/cm³ it is 4 cm³.'));
+  challenge('b8-skin-temperature','m8-functions-graphs',
+    B('Hai đường cùng kết thúc ở mức 6 phần nước bay hơi sau 5 phút. Có chắc trong phút đầu hai bên bay hơi bằng nhau?',
+      'Both curves end at 6 units evaporated after five minutes. Must the first minute be the same?'),
+    [B('Chưa chắc','Not necessarily'),B('Chắc chắn','Yes')],0,
+    B('Điểm cuối có cho biết độ dốc của đoạn đầu không?','Does the endpoint determine the first slope?'),
+    B('Một bên có thể bay hơi nhanh lúc đầu rồi chậm lại. Cần so ở phút thứ nhất.','One may start faster and then slow down. Compare the values at one minute.'));
+  challenge('p8-circuits','m8-linear-eq',
+    B('Trên giấy có 5 sơ đồ, mỗi sơ đồ một đèn và một công tắc. Ba đèn sáng. Chỉ công tắc có thể ngắt mạch. Phương trình nào tìm số công tắc mở x?',
+      'Five paper loops have one lamp and one switch each. Three lamps glow. Only a switch can break a loop. Which equation gives the open switch count x?'),
+    [B('x + 3 = 5','x + 3 = 5'),B('x − 3 = 5','x − 3 = 5')],0,
+    B('Hai nhóm mạch kín và mạch hở hợp lại thành cả năm.','Closed and open loops together make five.'),
+    B('Ba mạch kín, còn 5 − 3 = 2 mạch hở.','Three are closed, so 5 − 3 = 2 are open.'));
+  challenge('p9-mechanical-energy','m9-quadratic',
+    B('Xe B có khối lượng gấp đôi xe A và tốc độ bằng một nửa. Động năng của B bằng bao nhiêu so với A?',
+      'B has twice the mass and half the speed of A. How does its kinetic energy compare?'),
+    [B('Bằng nhau','The same'),B('Bằng một nửa','Half as much')],1,
+    B('Khối lượng nhân 2. Hệ số tốc độ phải được bình phương.','Mass doubles. Square the speed factor.'),
+    B('Tỉ số động năng là 2 × (1/2)² = 1/2.','The kinetic energy ratio is 2 × (1/2)² = 1/2.'));
+
+  challenge('p8-circuits','m8-word-problems',
+    B('Bộ đế và công tắc giá 40 nghìn. Sau khi mua thêm 3 thẻ bóng đèn cùng giá, tổng là 94 nghìn. Mỗi thẻ giá bao nhiêu?',
+      'A holder and switch cost 40 thousand dong. With three equally priced lamp cards, the total is 94 thousand. How much is each card?'),
+    [B('18 nghìn','18 thousand'),B('54 nghìn','54 thousand')],0,
+    B('Phần còn lại sau khi trừ 40 là tiền của cả ba thẻ.','The amount left after subtracting 40 pays for all three cards.'),
+    B('Mỗi thẻ giá (94 − 40) : 3 = 18 nghìn đồng.','Each card costs (94 − 40) ÷ 3 = 18 thousand dong.'));
+
+  function transfer(q) {
+    if (!q) return null;
+    var feedback=h('div.model-feedback',{role:'status'});
+    var buttons=q.choices.map(function(choice,i){
+      return h('button',{type:'button',onclick:function(){
+        var right=i===q.answer;
+        buttons.forEach(function(btn,j){btn.setAttribute('aria-pressed',String(i===j));});
+        KL.ui.clear(feedback);
+        feedback.appendChild(bi(right?B('Đúng rồi!','Correct!'):B('Thử lại nhé','Try again'),'strong'));
+        feedback.appendChild(bi(right?q.why:q.hint,'div'));
+      }},bi(choice));
+    });
+    return h('details.model-transfer',null,[
+      h('summary',null,bi(B('Thử một tình huống mới','Try a new situation'))),
+      bi(q.question,'p'),h('div.model-actions',null,buttons),feedback
+    ]);
+  }
+
+  // Slider targets use the same units as the controls. No account or score required.
+  var goals={};
+  function target(a,b,value,vi,en){
+    var id=key(a,b),r=models.get(id).range;
+    if(value===r[3] || value<r[0] || value>r[1] || (value-r[0])%r[2]) return;
+    goals[id]={value:value,question:B(vi,en)};
+  }
+  target('p7-speed','m7-data',120,'Tìm tốc độ để Bình đến cùng lúc với An.','Find the speed that brings Binh and An in together.');
+  target('p8-pressure','m8-functions-graphs',400,'Giữ lực ép 600 N. Tìm diện tích để áp suất còn 15 kPa.','Keep the force at 600 N. Find the area that gives 15 kPa.');
+  target('s4-air','m4-fractions',2,'Chia đều chỗ trong cốc cho nước và khí.','Give water and air equal space.');
+  target('s4-wind','m4-angles',270,'Chỉnh cờ để gió thổi lá về phía Đông.','Set the vane so leaves blow east.');
+  target('s5-soil','m5-decimals',4,'Để vườn A còn đúng một ô đất trống. Vườn B còn mấy ô?','Leave one bare square in A. How many remain in B?');
+  target('s5-flowers','m5-decimals',14,'Chỉnh để hai cây có cùng tỉ lệ đậu quả.','Make the two fruit set rates equal.');
+  target('b6-cell-division','m6-powers',4,'Tìm lượt đầu tiên có hơn 10 tế bào.','Find the first round with more than ten cells.');
+  target('p6-measuring','m6-integers',3,'Đưa nhiệt độ từ −3 °C về đúng 0 °C.','Move from −3 °C to exactly 0 °C.');
+  target('p8-density','m8-slope',5,'Tìm thể tích để mẫu sắt có khối lượng 39 g.','Find the volume for 39 g of iron.');
+  target('b8-skin-temperature','m8-functions-graphs',3,'Tìm mốc phút đầu tiên A đã bay hơi hơn một nửa.','Find the first whole minute when more than half has evaporated in A.');
+  target('p8-circuits','m8-linear-eq',3,'Để đúng một đèn tắt trong bốn sơ đồ.','Leave exactly one of the four lamps off.');
+  target('p8-circuits','m8-word-problems',2,'Chọn số thẻ để tổng chi phí là 70 nghìn đồng.','Choose a card count that costs 70 thousand dong in total.');
+  target('p9-mechanical-energy','m9-quadratic',4,'Tìm tốc độ để xe 2 kg có động năng 16 J.','Find the speed that gives the 2 kg car 16 J.');
+  target('b7-responses','p7-sound-reflection',10,'Tìm thời gian chờ nếu vật cản cách 1,7 m.','Find the echo delay for an obstacle 1.7 m away.');
+  target('b8-circulation','m8-functions-graphs',8,'Sau khi dừng chạy, lúc nào nhịp tim về lại 80 nhịp/phút?','After the run, when does heart rate return to 80 bpm?');
+  target('p7-light-shadow','m7-proportional',4,'Tìm tỉ số bóng khi cây cao 8 m.','Find the shadow ratio for an 8 m tree.');
+  target('b7-animal-exchange','m7-data',9,'Tìm lần đầu lượng O₂ đạt 9 mg/L trong ngày mẫu.','Find the first reading of 9 mg/L in the sample day.');
+
   KL.atlasFigures = function(paired) {
-    var model=models.get(key(paired.a,paired.b));
+    var id=key(paired.a,paired.b),model=models.get(id);
     if (!model) return null;
+    var goal=goals[id],mark=h('strong',{role:'status'});
+    var mission=goal?h('div.model-mission',null,[bi(goal.question),mark]):null;
     var canvas=h('div.model-canvas'), result=h('p.model-result',{'aria-live':'polite'});
     var value=h('output'), r=model.range;
     var slider=h('input',{type:'range',min:String(r[0]),max:String(r[1]),step:String(r[2]),value:String(r[3])});
@@ -727,13 +1056,49 @@
       var n=Number(slider.value), state=model.draw(n);
       canvas.innerHTML='<svg viewBox="0 0 360 224" aria-hidden="true">'+state.svg+'</svg>';
       value.textContent=n;
+      if(goal){
+        var reached=n===goal.value;
+        mission.setAttribute('data-reached',String(reached));
+        KL.ui.clear(mark);
+        if(reached) mark.appendChild(bi(B('✓ Đúng rồi!','✓ That’s it!')));
+      }
       KL.ui.clear(result);result.appendChild(bi(state.explain));
     }
     slider.addEventListener('input',update);update();
+    var now=h('strong.model-now',{hidden:true});
+    var saved=h('div.model-saved',{hidden:true}), live=h('div.model-live',null,[now,canvas,result]);
+    var grid=h('div.model-grid',null,[saved,live]);
+    var pinLabel=B('Ghim để so sánh','Pin to compare');
+    var pin=h('button.model-pin',{type:'button','aria-pressed':'false'},bi(pinLabel));
+    var reset=h('button.model-reset',{type:'button'},bi(B('Về ban đầu','Reset')));
+    var pinned=false;
+    function togglePin() {
+      pinned=!pinned;
+      saved.hidden=now.hidden=!pinned;
+      KL.ui.clear(now);now.appendChild(bi(B('Đang thử','Current trial')));
+      grid.setAttribute('data-compare',String(pinned));
+      pin.setAttribute('aria-pressed',String(pinned));
+      KL.ui.clear(saved);KL.ui.clear(pin);
+      pin.appendChild(bi(pinned?B('Bỏ ghim','Unpin'):pinLabel));
+      if (!pinned) return;
+      var n=Number(slider.value),snapshot=model.draw(n),figure=h('div.model-canvas');
+      figure.innerHTML=canvas.innerHTML;
+      saved.appendChild(bi(B('Đã ghim · '+n,'Pinned · '+n),'strong'));
+      saved.appendChild(figure);
+      saved.appendChild(bi(snapshot.explain,'p'));
+    }
+    pin.addEventListener('click',togglePin);
+    var quiz=challenges[id],task=h('div.model-task',null,transfer(quiz));
+    reset.addEventListener('click',function(){
+      if(pinned) togglePin();
+      slider.value=String(r[3]);update();
+      if(quiz){KL.ui.clear(task);task.appendChild(transfer(quiz));}
+    });
+    var controls=h('div.model-tools',null,[
+      h('label',null,[bi(model.control),value,slider]),h('div.model-actions',null,[pin,reset])
+    ]);
     return h('article.model-card',null,[
-      bi(model.title,'h3'),h('div.model-grid',null,[canvas,h('div.model-tools',null,[
-        h('label',null,[bi(model.control),value,slider]),result
-      ])])
+      bi(model.title,'h3'),mission,controls,grid,task
     ]);
   };
 })(window.KL);

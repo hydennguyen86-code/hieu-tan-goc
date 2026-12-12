@@ -156,6 +156,50 @@
   };
   // Pair-keyed prompts for cross-subject models so shared lessons keep distinct questions.
   var pairPrompts = {
+    'm8-word-problems|p8-circuits':{
+      'p8-circuits':['Chi tiết nào có thể đóng hoặc ngắt mạch?', 'Which part opens or closes a circuit?'],
+      'm8-word-problems':['Vì sao phải trừ chi phí cố định trước khi chia?', 'Why subtract the fixed cost before dividing?']
+    },
+    'm5-decimals|s5-soil':{
+      's5-soil':['Rễ cây giúp giữ lớp đất mặt thế nào?', 'How do roots help hold topsoil in place?'],
+      'm5-decimals':['Phần trống bằng 0,4 của mỗi vườn. Vì sao diện tích khác nhau?', 'Why does 0.4 of each garden give different areas?']
+    },
+    'm5-decimals|s5-flowers':{
+      's5-flowers':['Có phải hoa nào cũng đậu quả?', 'Does every flower set fruit?'],
+      'm5-decimals':['Khi B có 8 quả, cây nào có tỉ lệ đậu quả cao hơn?', 'When B has eight fruits, which plant has the higher success rate?']
+    },
+    'm6-integers|p6-measuring':{
+      'p6-measuring':['Vạch nào ứng với số chỉ cuối cùng?', 'Which mark shows the final temperature?'],
+      'm6-integers':['Từ −3, đi sang phải 5 đơn vị đến đâu?', 'Move five units right from −3. Where do you land?']
+    },
+    'm8-slope|p8-density':{
+      'p8-density':['Vì sao cùng thể tích mà B nặng hơn A?', 'Why is B heavier for the same volume?'],
+      'm8-slope':['Thể tích tăng 1 cm³, đường nào tăng nhiều hơn?', 'Which line rises more for an extra cubic centimetre?']
+    },
+    'b8-skin-temperature|m8-functions-graphs':{
+      'b8-skin-temperature':['Khi nước bay hơi, nhiệt đến từ đâu?', 'Where does the energy for evaporation come from?'],
+      'm8-functions-graphs':['Khoảng phút nào đường A tăng nhanh nhất?', 'During which minute does curve A rise fastest?']
+    },
+    'm8-linear-eq|p8-circuits':{
+      'p8-circuits':['Khe hở ở công tắc ảnh hưởng đến đèn thế nào?', 'How does a gap at the switch affect the lamp?'],
+      'm8-linear-eq':['Nếu 3 mạch kín thì x + 3 = 4 cho biết gì?', 'If three loops are closed, what does x + 3 = 4 tell us?']
+    },
+    'm9-quadratic|p9-mechanical-energy':{
+      'p9-mechanical-energy':['Giữ nguyên khối lượng và tăng tốc độ gấp đôi thì sao?', 'What if speed doubles at constant mass?'],
+      'm9-quadratic':['Vì sao chỉ vẽ nửa bên phải của parabol?', 'Why is only the right half of the parabola shown?']
+    },
+    'm4-fractions|s4-air':{
+      's4-air':['Không khí còn chiếm chỗ nào trong cốc?', 'Where is there still air in the cup?'],
+      'm4-fractions':['Hai phần thể tích cộng lại bằng bao nhiêu?', 'What do the two fractions add up to?']
+    },
+    'm4-angles|s4-wind':{
+      's4-wind':['Vì sao đầu nhọn chỉ ngược chiều lá bay?', 'Why does the pointer face against the moving leaves?'],
+      'm4-angles':['Từ Bắc quay theo chiều kim đồng hồ đến Tây là mấy góc vuông?', 'How many right angles clockwise from north to west?']
+    },
+    'm7-data|p7-speed':{
+      'p7-speed':['An đi 600 m với tốc độ 60 m/phút. Bình đi 1 200 m. Bình cần đi nhanh bao nhiêu để hai bạn đến cùng lúc?', 'An travels 600 m at 60 m/min. How fast must Bình travel 1,200 m to arrive at the same time?'],
+      'm7-data':['Đường trên đồ thị dốc hơn có luôn kết thúc sớm hơn không?', 'Does a steeper distance–time line always end sooner?']
+    },
     'm6-fractions|p6-measuring':{
       'p6-measuring':['Thước nào đo được khoảng nhỏ hơn?', 'Which ruler can measure a smaller interval?'],
       'm6-fractions':['Vì sao 3/5 và 6/10 chỉ cùng một điểm?', 'Why do 3/5 and 6/10 mark the same point?']
@@ -210,7 +254,28 @@
     var cards = pairs.map(function (pair) { return bridgeCard(p,pair); });
     var featured = cards.filter(function (el) { return el.matches('.model-card'); });
     var related = cards.filter(function (el) { return el.matches('.route-pair'); });
-    return [featured,related];
+    if(featured.length<2) return [featured,related];
+    var menu=h('details.model-directory');
+    var summary=h('summary',null,label('Chọn nhanh · '+featured.length+' mô hình','Jump to a model · '+featured.length));
+    menu.appendChild(summary);
+    var choices=h('div');
+    featured.forEach(function(card){
+      var title=card.querySelector('h3');
+      title.tabIndex=-1;
+      var name=h('span.bi');
+      Array.from(title.childNodes).forEach(function(child){name.appendChild(child.cloneNode(true));});
+      choices.appendChild(h('button',{type:'button',onclick:function(){
+        title.focus({preventScroll:true});
+        title.scrollIntoView({block:'center'});
+      }},name));
+      card.appendChild(h('button.model-return',{type:'button',onclick:function(){
+        menu.open=true;
+        summary.focus({preventScroll:true});
+        menu.scrollIntoView({block:'start'});
+      }},label('↑ Chọn mô hình khác','↑ Choose another model')));
+    });
+    menu.appendChild(choices);
+    return [menu,featured,related];
   }
 
   function subjectMap(p, course, topic) {

@@ -46,15 +46,57 @@ const assert = require('node:assert/strict');
           if(!local) throw Error('no local cross-subject model '+grade);
         }
         const cards = [...document.querySelectorAll('.model-card')];
+        if (cards.length>1) {
+          const menu=document.querySelector('.model-directory');
+          menu.open=true;
+          const links=menu.querySelectorAll('button');
+          if(links.length!==cards.length) throw Error('incomplete directory');
+          links[links.length-1].click();
+          if(document.activeElement!==cards[cards.length-1].querySelector('h3')) throw Error('wrong experiment');
+          cards[cards.length-1].querySelector('.model-return').click();
+          if(document.activeElement!==menu.querySelector('summary')) throw Error('return focus');
+        }
         for (const card of cards) {
           const slider=card.querySelector('input');
           const outcomes=new Set();
+          const mission=card.querySelector('.model-mission');
+          let hits=0;
           for(let v=+slider.min;v<=+slider.max;v+=+slider.step) {
             slider.value=v;
             slider.dispatchEvent(new Event('input'));
             if (/NaN|Infinity/.test(card.querySelector('svg').outerHTML)) throw Error('invalid SVG');
+            if(mission?.dataset.reached==='true') hits++;
             outcomes.add(card.querySelector('.model-result').textContent);
           }
+          if(card.querySelector('.model-task details') && (!mission || hits!==1)) throw Error('invalid target '+card.querySelector('h3').textContent);
+          const first=slider.defaultValue;
+          const pin=card.querySelector('.model-pin');
+          const saved=card.querySelector('.model-saved');
+          const live=card.querySelector('.model-live');
+          const reset=card.querySelector('.model-reset');
+          reset.click();
+          pin.click();
+          const snapshot=saved.querySelector('svg').outerHTML;
+          if(saved.hidden || snapshot!==live.querySelector('svg').outerHTML) throw Error('pin mismatch');
+          slider.value=first===slider.max?slider.min:slider.max;
+          slider.dispatchEvent(new Event('input'));
+          if(saved.querySelector('svg').outerHTML!==snapshot ||
+             live.querySelector('svg').outerHTML===snapshot) throw Error('comparison failed');
+          const task=card.querySelector('.model-transfer');
+          if(task) {
+            task.open=true;
+            const answers=task.querySelectorAll('button');
+            const status=task.querySelector('[role=status]');
+            for(const b of answers){
+              b.click();
+              if(!status.textContent || b.getAttribute('aria-pressed')!=='true') throw Error('missing feedback');
+            }
+          }
+          if(card.scrollWidth>card.clientWidth+1) throw Error('comparison overflow '+card.querySelector('h3').textContent);
+          reset.click();
+          if(!saved.hidden || saved.children.length || slider.value!==first ||
+             card.querySelector('.model-transfer[open]') || live.querySelector('svg').outerHTML!==snapshot)
+            throw Error('reset failed');
           if(outcomes.size<2) throw Error('unchanged result');
         }
         const images=[...document.querySelectorAll('.route-picture')];

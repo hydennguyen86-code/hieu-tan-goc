@@ -88,7 +88,7 @@ test('atlasModelPairs keeps all 18 baseline models plus unique new pairs without
   const pairs = KL.atlasModelPairs();
   const keys = pairs.map((p) => [p[0], p[1]].sort().join('|'));
   assert.equal(new Set(keys).size, pairs.length, 'Duplicate pair detected');
-  assert.equal(pairs.length, 40, `Expected 40 unique pairs, got ${pairs.length}`);
+  assert.equal(pairs.length, 51, `Expected 51 unique pairs, got ${pairs.length}`);
   for (const [a, b] of pairs) {
     assert.ok(KL.nodes[a], `Unknown node ${a}`);
     assert.ok(KL.nodes[b], `Unknown node ${b}`);
@@ -351,4 +351,52 @@ test('Folds, roots, recovery, shadows and pressure keep their reference quantiti
   for(const {n,svg,vi} of runModelStates(env,'p8-pressure','m8-functions-graphs').states){
     assert.ok(svg.includes('600 N') && vi.includes(Math.round(600/(n/10000))+' Pa'));
   }
+});
+
+test('s79 keeps both routes fixed and compares arrival times on one scale', () => {
+  const {states,start}=runModelStates(loadAtlas(),'p7-speed','m7-data');
+  assert.equal(start,80);
+  assert.equal(states.length,10);
+  for (const {n,svg,vi,en} of states) {
+    assert.ok(svg.includes('M15 138V81H129V138') && svg.includes('M15 138L129 138'));
+    assert.ok(svg.includes('M200 173L270 113'));
+    assert.ok(svg.includes('M200 173L'+(200+7*(1200/n))+' 53'));
+    assert.ok(vi.includes(n===120?'đến cùng lúc':n<120?'An đến trước':'Bình đến trước'));
+    assert.ok(en.includes(n===120?'arrive together':n<120?'An arrives first':'Bình arrives first'));
+    assert.ok(vi.includes(String(Number((1200/n).toFixed(2))).replace('.',',')+' phút'));
+  }
+});
+
+test('cup fractions, compass directions and garden tiles follow every control position', () => {
+  const env=loadAtlas();
+  for(const {n,svg} of runModelStates(env,'s4-air','m4-fractions').states){
+    assert.ok(svg.includes((4-n)+'/4 + '+n+'/4 = 1'));
+    assert.equal((svg.match(/>≈</g)||[]).length,n+1);
+  }
+  for(const {n,vi,en} of runModelStates(env,'s4-wind','m4-angles').states){
+    assert.ok(vi.includes(['Bắc sang Nam','Đông sang Tây','Nam sang Bắc','Tây sang Đông'][n/90]));
+    assert.ok(en.includes(['north to south','east to west','south to north','west to east'][n/90]));
+  }
+  for(const {n,svg} of runModelStates(env,'s5-soil','m5-decimals').states){
+    assert.equal((svg.match(/#8ae1b6/g)||[]).length,4*n);
+    assert.equal((svg.match(/#f6cea1/g)||[]).length,20-4*n);
+  }
+  for(const {n,svg} of runModelStates(env,'s5-flowers','m5-decimals').states){
+    assert.equal((svg.match(/#df503a/g)||[]).length,7+n);
+    assert.equal((svg.match(/#ffcd6b/g)||[]).length,5*(23-n));
+  }
+});
+
+test('negative temperatures, masses, evaporation, paper circuits and energy stay consistent', () => {
+  const env=loadAtlas();
+  for(const {n,svg} of runModelStates(env,'p6-measuring','m6-integers').states)
+    assert.ok(svg.includes('−3 '+(n<0?'− ':'+ ')+Math.abs(n)+' = '+String(n-3).replace('-','−')+' °C'));
+  for(const {n,svg} of runModelStates(env,'p8-density','m8-slope').states)
+    assert.ok(svg.includes('Al · '+27*n/10+' g') && svg.includes('Fe · '+78*n/10+' g'));
+  for(const {n,svg} of runModelStates(env,'b8-skin-temperature','m8-functions-graphs').states)
+    assert.ok(svg.includes('A · '+[0,3,5,7,8,9][n]+'/10') && svg.includes('B · '+n+'/10'));
+  for(const {n,svg} of runModelStates(env,'p8-circuits','m8-linear-eq').states)
+    assert.equal((svg.match(/#ffd255/g)||[]).length,n);
+  for(const {n,svg} of runModelStates(env,'p9-mechanical-energy','m9-quadratic').states)
+    assert.equal((svg.match(/#ec973e/g)||[]).length,n*n);
 });
