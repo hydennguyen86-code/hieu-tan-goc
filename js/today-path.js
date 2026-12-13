@@ -292,6 +292,56 @@
       h('a.btn.btn-primary', { href: href, 'data-act': 'root-go', 'data-mode': rc.next.mode, onclick: parent ? openFor(p, href) : null }, bi(goLabel(rc.next, name)))
     ]);
   };
+  function when(iso) { return iso ? fmt(iso) : '?'; }
+  var SURE = { high: B('chắc chắn cao', 'high certainty'), mid: B('chắc chắn vừa', 'medium certainty'), low: B('cần kiểm tra thêm', 'needs more checking') };
+  function skillLine(p, r, extra) {
+    var t = r.trace, bits = [];
+    bits.push(B(t.n + ' câu', t.n + ' answers'));
+    if (t.missQs.length) bits.push(B('sai ' + t.missQs.length + ' câu khác nhau', 'wrong on ' + t.missQs.length + ' different questions'));
+    if (t.blanks) bits.push(B('bỏ trống ' + t.blanks, t.blanks + ' left blank'));
+    bits.push(B('gần nhất ' + when(t.lastAt), 'last on ' + when(t.lastAt)));
+    if (t.kind === 'retained' && t.recheck) bits.push(B('ôn lại ngày ' + when(t.recheck.at) + ': đúng', 're-checked on ' + when(t.recheck.at) + ': right'));
+    var go = G.target(p, r.skill.id);
+    return h('li', { 'data-skill': r.skill.id, 'data-kind': t.kind, 'data-certainty': r.certainty || G.certainty(t) }, [bi(cap(r.skill.name), 'strong'), ' ', V.skillChip(p, r.skill.id),
+      h('div.muted.small', null, [bi(B(bits.map(function (x) { return x.vi; }).join(' · ') + ' · ' + SURE[r.certainty || G.certainty(t)].vi,
+        bits.map(function (x) { return x.en; }).join(' · ') + ' · ' + SURE[r.certainty || G.certainty(t)].en), 'span')]),
+      extra && go ? h('a', { href: go.href, 'data-act': 'insight-practise', 'data-skill': r.skill.id, onclick: openFor(p, go.href) }, bi(go.mode === 'practise' ? B('Luyện đúng phần này', 'Practise exactly this') : go.mode === 'unlock' ? B('Cách mở bài', 'How to unlock') : B('Mở bài', 'Open the lesson'), 'span')) : null]);
+  }
+  /** The five questions parents asked for, answered from this child's own evidence. */
+  V.parentInsight = function (p, course) {
+    if (!G) return null;
+    var r = G.parentInsight(p, course);
+    var none = function (vi, en) { return bi(B(vi, en), 'p', 'muted'); };
+    function q(n, vi, en, body, attr) {
+      return h('section.insight-q', { 'data-insight': attr }, [bi(B(n + '. ' + vi, n + '. ' + en), 'h4'), body]);
+    }
+    var a = r.action;
+    var rec = r.retention;
+    var act = q(5, 'Hôm nay bố mẹ nên giúp con thế nào?', 'How can parents help today?', h('div.today-next', { 'data-insight-action': a.kind }, [bi(a.what, 'p'),
+      h('p', null, [bi(B('Câu bố mẹ có thể hỏi:', 'A question to ask:'), 'strong'), ' ', bi(a.ask, 'span')]),
+      h('a.btn.btn-primary', { href: a.href, 'data-act': 'insight-go', onclick: openFor(p, a.href) }, [ui.icon('play', 16), bi(a.mode === 'unlock' ? B('Xem cách mở bài', 'See how to unlock') : B('Mở cho ' + p.name, 'Open for ' + p.name), 'span')])]), 'action');
+    if (!r.seen) return h('div.parent-insight', { 'data-parent-insight': p.id, 'data-course': course, 'data-empty': '1' }, [
+      bi(B('Chưa có câu trả lời nào về ' + r.label.vi + ': cần kiểm tra thêm trước khi trả lời bốn câu đầu.', 'No answers on ' + r.label.en + ' yet: needs more checking before the first four questions can be answered.'), 'p', 'insight-warn'), act]);
+    return h('div.parent-insight', { 'data-parent-insight': p.id, 'data-course': course }, [
+      r.seen < 2 ? bi(B('Còn ít dữ liệu về ' + r.label.vi + ': mọi kết luận dưới đây cần kiểm tra thêm.', 'Little data on ' + r.label.en + ' yet: everything below needs more checking.'), 'p', 'insight-warn') : null,
+      q(1, 'Con đã hiểu gì?', 'What does the child understand?', r.understood.length ? h('ul.today-skills', null, r.understood.slice(0, 5).map(function (x) { return skillLine(p, x); }))
+        : none('Chưa có phần nào con tự làm đúng đủ 2 lần: cần kiểm tra thêm.', 'Nothing done right on their own twice yet: needs more checking.'), 'understood'),
+      q(2, 'Con đang vướng ở đâu?', 'Where is the child stuck?', h('div', null, [
+        r.stuck.length ? h('ul.today-skills', null, r.stuck.slice(0, 5).map(function (x) { return skillLine(p, x, true); })) : none('Không có phần nào đang sai.', 'Nothing is going wrong now.'),
+        r.blanks.length ? bi(B('Bỏ trống trong đề (chưa kết luận): ' + r.blanks.map(function (x) { return x.skill.name.vi; }).join('; '), 'Left blank in a test (no conclusion): ' + r.blanks.map(function (x) { return x.skill.name.en; }).join('; ')), 'p', 'muted small') : null]), 'stuck'),
+      q(3, 'Nguyên nhân có thể là gì?', 'What might be the cause?', r.causes.length ? h('div', null, r.causes.slice(0, 2).map(function (c) { return V.rootCause(p, c.target.id, true); }))
+        : none(r.stuck.length ? 'Chưa phần nào sai ở hai câu khác nhau, nên chưa tìm nguyên nhân: cần kiểm tra thêm.' : 'Chưa có lỗi lặp để tìm nguyên nhân.',
+          r.stuck.length ? 'No skill is wrong on two different questions yet, so no cause is searched: needs more checking.' : 'No repeated mistake to explain.'), 'causes'),
+      q(4, 'Con có còn nhớ sau khi ôn không?', 'Does the child remember after a re-check?', h('div', null, [
+        rec.rechecks.length ? h('ul.today-skills', null, rec.rechecks.map(function (x) {
+          return h('li', { 'data-recheck': x.ok ? 'right' : 'wrong', 'data-skill': x.skill.id }, bi(B(when(x.at) + ' · ' + x.skill.name.vi + ': ' + (x.ok ? 'vẫn đúng với câu khác' : 'còn sai với câu khác'),
+            when(x.at) + ' · ' + x.skill.name.en + ': ' + (x.ok ? 'still right with another question' : 'still wrong with another question')), 'span'));
+        })) : none('Chưa có lần ôn nào sau vài ngày: chưa biết con có nhớ lâu không.', 'No re-check some days later yet: no way to know if it lasts.'),
+        rec.redo ? bi(B(rec.redo + ' câu con làm lại đúng ngay sau gợi ý. Như vậy là làm lại được, chưa phải nhớ lâu.', rec.redo + ' answers right straight after a hint. That is a redo, not yet long-term memory.'), 'p', 'muted small') : null,
+        rec.pending.length ? bi(B('Hẹn hỏi lại: ' + rec.pending.map(function (f) { return f.skill.name.vi + ' (' + when(f.dueAt) + ')'; }).join('; '), 'Re-checks booked: ' + rec.pending.map(function (f) { return f.skill.name.en + ' (' + when(f.dueAt) + ')'; }).join('; ')), 'p', 'muted small') : null]), 'retention'),
+      act
+    ]);
+  };
   V.pathReport = function (p, course) {
     var r = T.report(p, null, course);
     if (!r) return null;
@@ -314,8 +364,8 @@
       : B(r.unknown + ' kỹ năng mới có 1 câu: cần kiểm tra thêm.', r.unknown + ' skills have only 1 answer: need more checking.'), 'span', 'muted')));
     return h('div.today-report', { 'data-path-report': p.id, 'data-course': r.course }, [
       bi(B('Lộ trình ' + r.label.vi, r.label.en + ' learning path'), 'h3'),
-      h('ul.today-report-rows', null, rows),
-      r.course === 'toan3' || r.course === 'toan7' ? T.SKILLS.filter(function (s) { return s.course === r.course; }).map(function (s) { return V.rootCause(p, s.id, true); }) : null,
+      V.parentInsight(p, r.course),
+      h('details.today-report-more', { open: true }, [h('summary', null, bi(B('Tóm tắt theo kỹ năng', 'Summary by skill'))), h('ul.today-report-rows', null, rows)]),
       h('div.today-next', { 'data-report': 'next', 'data-kind': r.next.kind }, [bi(B('Việc nên làm tiếp', 'What to do next'), 'strong'), bi(r.next.reason, 'p'),
         h('a.btn.btn-primary', { href: r.next.href, 'data-act': 'report-go', onclick: openFor(p, r.next.href) }, [ui.icon('play', 16), bi(B('Mở cho ' + p.name, 'Open for ' + p.name), 'span')])])
     ]);
