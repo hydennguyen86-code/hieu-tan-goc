@@ -135,7 +135,7 @@
     activity.answers = counter(activity.answers) + 1;
   };
 
-  KL.gold = { snapshot: snapshot, hasMedal: hasMedal, setTarget: setTarget };
+  KL.gold = { snapshot: snapshot, hasMedal: hasMedal, setTarget: setTarget, parentProfile: function (p) { return parentProfile(p); } };   // parentProfile: one child's gold table (js/parent-layout.js)
   if (!root.document) return;
 
   var views = KL.views;

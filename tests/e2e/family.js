@@ -92,6 +92,20 @@ async function main() {
     assert.deepEqual(await phone.evaluate(() => KL.store.active().lessons['p7-friction'].stepsDone), ['hook']);
     assert.deepEqual(await phone.evaluate(() => { const m = KL.store.active().mock; return [m.early, m.exams['toan7-t1'].attempts.length]; }), [true, 1]);
     assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    // Kali's parents look inside Kali's own account: the Parents tab shows Kali only, no parent PIN, no admin tools.
+    await phone.click('.nav [href="#/parent"], .nav [data-nav="parent"]').catch(() => phone.evaluate(() => { location.hash = '#/parent'; }));
+    await phone.waitForSelector('[data-view="parent-child"][data-profile="p7"]');
+    assert.equal(await phone.locator('[data-view="family-pin"]').count(), 0, 'no parent PIN inside the child account');
+    assert.equal(await phone.locator('[data-profile="p3"], [data-parent-tab], [data-act="unlock"], [data-act="unlock-all"], .btn-danger, [data-role="ai-key"], [data-act="export"]').count(), 0, 'only Kali, no admin tools');
+    assert.ok(!(await phone.locator('#view').innerText()).includes('Soda'), "no other child's name");
+    assert.ok(await phone.locator('[data-view="parent-child"] [data-course-fold]').count() >= 1, 'Kali has course reports');
+    assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    if (process.env.SHOTS) await phone.waitForTimeout(600), await phone.screenshot({ path: process.env.SHOTS + '/parent-child.png', fullPage: true });
+    // The manager can still open the full page from here with the parent PIN.
+    await phone.click('[data-act="parent-admin"]');
+    await phone.waitForSelector('[data-view="family-pin"][data-who="parent"]');
+    await phone.evaluate(() => { location.hash = '#/home'; });
+    await phone.waitForSelector('.home');
     // Soda's card on Kali's phone still asks for Soda's PIN.
     await phone.goto(site + '/');
     await phone.waitForSelector('html[data-ready="1"]');

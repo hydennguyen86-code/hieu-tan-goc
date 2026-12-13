@@ -27,20 +27,8 @@
     if (!vi.length) { vi.push('đã có ' + c.seen + ' kỹ năng có câu trả lời'); en.push(c.seen + ' skills answered'); }
     return B(vi.join(' · '), en.join(' · '));
   }
-  function child(box, p, gold) {
-    var pick = function (sel) { var el = box.querySelector(sel); return el; };
-    var head = pick('.card-head'), stats = pick('.stat-row'), chart = pick('.activity');
-    var chartTitle = chart && chart.previousElementSibling && chart.previousElementSibling.tagName === 'H3' ? chart.previousElementSibling : null;
-    var nameRow = pick('[data-name-input]') ? pick('[data-name-input]').closest('.row') : null;
-    var table = pick('.table-scroll');
-    var unlockAll = pick('[data-act="unlock-all"]') ? pick('[data-act="unlock-all"]').closest('label') : null;
-    var early = pick('[data-act="mock-early"]') ? pick('[data-act="mock-early"]').closest('label') : null;
-    var reset = pick('.btn-danger') ? pick('.btn-danger').closest('.row') : null;
-    var oldRows = pick('[data-today-parent]');
-    if (oldRows) oldRows.remove();
-    var goldBox = gold ? gold.querySelector('[data-gold-profile="' + p.id + '"]') : null;
-    var rest = Array.prototype.slice.call(box.children).filter(function (el) { return [head, stats, chartTitle, chart, nameRow, table, unlockAll, early, reset].indexOf(el) < 0; });
-
+  /** Course folds of one child (open when something is stuck), the total of stuck skills and the one-line overview. */
+  function courseFolds(p) {
     var courses = T.coursesOf(p).map(function (c) { return { id: c, n: V.pathCounts(p, c), el: V.pathReport(p, c) }; }).filter(function (c) { return c.el; });
     var any = courses.some(function (c) { return c.n.stuck || c.n.causes; });
     var firstSeen = courses.filter(function (c) { return c.n.seen; })[0] || courses[0];
@@ -55,6 +43,23 @@
       ? B('Đang vướng ' + stuck + ' phần. Mở môn có dấu 🔴 để xem nguyên nhân và việc nên làm hôm nay.', stuck + (stuck === 1 ? ' part is' : ' parts are') + ' stuck. Open a course marked 🔴 for the cause and what to do today.')
       : B('Không có phần nào đang vướng. Mỗi môn có một việc nên làm hôm nay.', 'Nothing is stuck. Each course has one thing to do today.'), 'span'));
 
+    return { folds: folds, stuck: stuck, overview: overview };
+  }
+  function child(box, p, gold) {
+    var pick = function (sel) { var el = box.querySelector(sel); return el; };
+    var head = pick('.card-head'), stats = pick('.stat-row'), chart = pick('.activity');
+    var chartTitle = chart && chart.previousElementSibling && chart.previousElementSibling.tagName === 'H3' ? chart.previousElementSibling : null;
+    var nameRow = pick('[data-name-input]') ? pick('[data-name-input]').closest('.row') : null;
+    var table = pick('.table-scroll');
+    var unlockAll = pick('[data-act="unlock-all"]') ? pick('[data-act="unlock-all"]').closest('label') : null;
+    var early = pick('[data-act="mock-early"]') ? pick('[data-act="mock-early"]').closest('label') : null;
+    var reset = pick('.btn-danger') ? pick('.btn-danger').closest('.row') : null;
+    var oldRows = pick('[data-today-parent]');
+    if (oldRows) oldRows.remove();
+    var goldBox = gold ? gold.querySelector('[data-gold-profile="' + p.id + '"]') : null;
+    var rest = Array.prototype.slice.call(box.children).filter(function (el) { return [head, stats, chartTitle, chart, nameRow, table, unlockAll, early, reset].indexOf(el) < 0; });
+
+    var made = courseFolds(p), folds = made.folds, stuck = made.stuck, overview = made.overview;
     ui.clear(box);
     ui.add(box, [head, overview, stats,
       h('div.parent-courses', null, folds),
@@ -64,6 +69,42 @@
     ].concat(rest));
     return stuck;
   }
+
+  /** Hosted family mode, shared with other families: the parents of one child look inside that child's own account.
+   *  Only this child's results; no other child, no unlock, rename, reset, backup or AI key (those need the manager's parent PIN). */
+  V.parentChild = function (main, p, onAdmin) {
+    var made = courseFolds(p);
+    var ids = KL.graph.forGrade(p.grade), passed = ids.filter(function (id) { return KL.mastery.isPassed(p, id); }).length;
+    var days = [];
+    for (var i = 13; i >= 0; i--) {
+      var d = KL.now(); d.setDate(d.getDate() - i);
+      var rec = (p.days || {})[KL.util.dayKey(d)] || { reviews: 0, steps: 0 };
+      days.push({ d: d, n: (rec.reviews || 0) + (rec.steps || 0) });
+    }
+    var maxN = Math.max(1, Math.max.apply(null, days.map(function (x) { return x.n; })));
+    var chart = h('div.activity', { role: 'img', 'aria-label': KL.i18n.plain(KL.t('activity')) }, days.map(function (x) {
+      var bar = h('span.act-bar', { title: x.d.getDate() + '/' + (x.d.getMonth() + 1) + ': ' + x.n });
+      bar.style.height = Math.round(6 + 44 * x.n / maxN) + 'px';
+      if (!x.n) bar.classList.add('act-empty');
+      return h('span.act-col', null, [bar, h('span.act-day', { text: String(x.d.getDate()) })]);
+    }));
+    function stat(v, label) { return h('div.stat', null, [h('span.stat-value', { text: v }), bi(label, 'span', 'stat-label')]); }
+    var page = h('div.parent-page', { 'data-view': 'parent-child', 'data-profile': p.id }, [
+      ui.pageBanner(B('Bố mẹ xem cùng ' + p.name, 'Parents: ' + p.name), 'parent'),
+      h('section.card.parent-child-note', null, [
+        bi(B('Trang này chỉ có kết quả của ' + p.name + '. Bố mẹ và con cùng xem được.', 'This page holds ' + p.name + "'s results only. Parents and child can both read it."), 'p'),
+        bi(B('Mở khoá bài, đổi tên, sao lưu và xem các bé khác cần mã Bố mẹ của người quản lý.', "Unlocking lessons, renaming, backups and other children need the manager's parent PIN."), 'p', 'muted small'),
+        onAdmin ? h('button.btn.btn-small', { type: 'button', 'data-act': 'parent-admin', onclick: onAdmin }, [ui.icon('lock', 16), bi(B('Người quản lý: nhập mã Bố mẹ', 'Manager: enter the parent PIN'), 'span')]) : null]),
+      h('section.card', { 'data-child-report': p.id }, [
+        h('div.card-head', null, [V.avatar ? V.avatar(p, 26) : null, h('h2', { text: p.name }), bi(KL.t('grade', { n: p.grade }), 'span', 'chip')]),
+        made.overview,
+        h('div.stat-row', null, [stat(passed + '/' + ids.length, KL.t('lessonsPassed')), stat(String(KL.srs.due(p).length), KL.t('dueNow'))]),
+        h('div.parent-courses', null, made.folds),
+        fold(p.id + ':activity', B('Hoạt động 14 ngày và Cúp Vàng', 'Last 14 days and gold cups'), [bi(KL.t('activity'), 'h3'), chart, KL.gold && KL.gold.parentProfile ? KL.gold.parentProfile(p) : null], false)
+      ])
+    ]);
+    main.appendChild(page);
+  };
 
   var show = V.parent;
   V.parent = function (main) {
