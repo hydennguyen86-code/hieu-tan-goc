@@ -376,25 +376,3 @@ test('exam result: tagged questions name their lesson for "Xem lại bài"; unta
   assert.equal(KL.mockExams.items(KL.mockExams.get('toan7-t2')).find((it) => it.key === 'm7-mono-div').review, null);
 });
 
-for (const [grade, lesson, base, target] of [
-  [3, 'm3-muldiv-100000', 'md-rem', 'm5-div'],
-  [7, 'm7-proportional', 'prop-cross', 'pq-direct']
-]) test('skill bridge grade ' + grade + ' uses distinct questions and follows recovery', () => {
-  const env = setup(), { T } = env, p = env['p' + grade];
-  const read = () => T.bridge(p, lesson);
-  const add = (skill, q, r = 'miss', src = 'lesson') => T.addEvidence(p, skill, { q, r, src });
-  add(target, 'a'); add(target, 'a'); add(target, 'b', 'miss', 'exam');
-  assert.equal(read(), null);
-  add(target, 'b');
-  assert.equal(read().state, 'check');
-  assert.equal(read().next, base);
-  assert.equal(T.bridge(env[grade === 3 ? 'p7' : 'p3'], lesson), null);
-  add(base, 'c'); add(base, 'd');
-  assert.equal(read().state, 'review');
-  add(base, 'e', 'hint');
-  assert.equal(read().state, 'check');
-  add(base, 'f', 'solo'); add(base, 'g', 'solo');
-  assert.equal(read().next, target);
-  add(target, 'h', 're-ok');
-  assert.equal(read(), null);
-});

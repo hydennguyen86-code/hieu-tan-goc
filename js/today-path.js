@@ -11,7 +11,7 @@
   'use strict';
   var KL = root.KL;
   if (!KL || !KL.today || !KL.views || !KL.ui) return;
-  var T = KL.today, V = KL.views, ui = KL.ui, h = ui.h, bi = ui.bi;
+  var T = KL.today, V = KL.views, ui = KL.ui, h = ui.h, bi = ui.bi, G = KL.skillGraph || null;
   function B(vi, en) { return { vi: vi, en: en }; }
   function st(p) { if (!p.today || typeof p.today !== 'object') p.today = {}; return p.today; }
   /** "đọc, viết số…" -> "Đọc, viết số…" for a heading. */
@@ -137,7 +137,7 @@
   /* ---------- #/today/skill/<id> ---------- */
   function skillPage(main, skillId) {
     var p = KL.store.active(), skill = T.skill(skillId), s = st(p);
-    if (!skill || T.coursesOf(p).indexOf(skill.course) < 0) { go('#/home'); return; }
+    if (!skill || !(T.coursesOf(p).indexOf(skill.course) >= 0 || (G && G.reachable(p, skill.id)))) { go('#/home'); return; }
     var page = h('div.lesson.today-path', { 'data-view': 'today-skill', 'data-skill': skill.id }, [titlebar(B('Luyện kỹ năng', 'Practise a skill'), cap(skill.name))]);
     main.appendChild(page);
     var sessionKey = skill.course === T.courseOf(p) ? 'session' : 'session-' + skill.course;
@@ -148,6 +148,8 @@
     }
     var status = T.skillStatus(p, skill.id);
     page.appendChild(h('p.muted', { 'data-skill-status': status.status }, bi(statusText(status), 'span')));
+    var cause = V.rootCause ? V.rootCause(p, skill.id, false) : null;
+    if (cause) page.appendChild(cause);
     var doneBox = h('div');
     function check() {
       var all = sess.items.every(function (it) { return sess.res[it.lesson + '|' + it.q] && sess.res[it.lesson + '|' + it.q].done; });
@@ -155,10 +157,13 @@
       var solo = sess.items.filter(function (it) { return sess.res[it.lesson + '|' + it.q].first; }).length;
       var f = T.afterSession(p, skill.id, sess.items.map(function (it) { return it.q; }));
       delete s[sessionKey]; save();
+      var back = G ? G.returnTo(p, skill.id) : null;   // sent here from a later skill: offer the way back to it
       ui.clear(doneBox).appendChild(h('section.card.center-col', { 'data-skill-done': '1' }, [ui.icon('star', 40),
         bi(B('Con tự làm đúng ngay ' + solo + '/' + sess.items.length + ' câu.', solo + ' of ' + sess.items.length + ' right on the first try.'), 'p', 'big-number-line'),
         f ? bi(B('Ngày ' + fmt(f.dueAt) + ' app sẽ hỏi lại 1 câu khác của phần này.', 'On ' + fmt(f.dueAt) + ' the app will ask 1 other question on this.'), 'p') : null,
-        h('a.btn.btn-primary', { href: '#/home', 'data-act': 'skill-home' }, bi(B('Về trang chủ', 'Back home')))]));
+        back ? h('a.btn.btn-primary', { href: back.href, 'data-act': 'skill-back', 'data-skill': back.skill.id },
+          bi(B('Quay lại bài gốc: ' + back.skill.name.vi, 'Back to the first skill: ' + back.skill.name.en))) : null,
+        h('a.btn' + (back ? '' : '.btn-primary'), { href: '#/home', 'data-act': 'skill-home' }, bi(B('Về trang chủ', 'Back home')))]));
     }
     sess.items.forEach(function (it, i) {
       if (!questionOf(it.lesson, it.q)) return;
@@ -235,23 +240,56 @@
       go(href);
     };
   }
-  V.skillBridge = function (p, lesson, parent) {
-    var b = T.bridge(p, lesson);
-    if (!b) return null;
-    var href = '#/today/skill/' + b.next;
-    var action = b.state === 'ready' ? B('Thử lại bài đang học', 'Retry the current skill') :
-      b.state === 'review' ? B('Ôn bước nền', 'Review the earlier skill') : B('Thử bước nền', 'Check the earlier skill');
-    var status = b.state === 'ready' ? B('Đã tự làm được', 'Solved independently') :
-      b.state === 'review' ? B('Còn nhầm ở hai câu', 'Two different mistakes') : B('Cần kiểm tra thêm', 'Needs more evidence');
-    var why = lesson === 'm3-muldiv-100000' ?
-      B('Khi chia từng hàng, con ghép số dư với chữ số tiếp theo.', 'In long division, bring the next digit down beside the remainder.') :
-      B('Với hai đại lượng tỉ lệ thuận, con có thể lập tỉ lệ thức để tìm số còn thiếu.', 'For direct proportion, use equal ratios to find the missing value.');
-    return h('section.today-next', { 'data-bridge': b.state }, [
-      bi(parent ? B('Cùng con tìm bước còn vướng', 'Find the tricky step together') : B('Hai bước nối với nhau thế nào?', 'How are these steps connected?'), 'h4'),
-      bi(cap(b.base.name), 'strong'), bi(status, 'div'),
-      h('div', { 'aria-hidden': 'true', text: '↓' }), bi(why, 'p'),
-      bi(cap(b.target.name), 'strong'), bi(B('Con vừa sai ở hai câu khác nhau.', 'Two different questions were missed.'), 'p'),
-      h('a.btn', { href: href, onclick: parent ? openFor(p, href) : null }, bi(action))
+  /* ---------- shared skill pieces: status chip, root-cause card, parents' five answers ---------- */
+  /** Status of one skill for one child: icon + words (+ colour), never colour alone. */
+  V.skillChip = function (p, id) {
+    var t = G.trace(p, id), look = G.LOOK[t.kind];
+    return h('span.skill-chip', { 'data-tone': look.tone, 'data-kind': t.kind, 'data-chip': id }, [h('span', { 'aria-hidden': 'true', text: look.icon + ' ' }), bi(B(look.vi, look.en), 'span')]);
+  };
+  function gradeTag(s, from) {
+    var a = KL.nodes[s.lesson], b = from && KL.nodes[from.lesson];
+    if (!a) return null;
+    var c = KL.courses && KL.courses.ofLesson ? KL.courses.ofLesson(s.lesson) : null;
+    var other = b && (a.grade !== b.grade || a.subject !== b.subject);
+    return other && c ? h('span.skill-tag', null, bi(B(c.title.vi + (a.grade !== b.grade && c.title.vi.indexOf(String(a.grade)) < 0 ? ' · lớp ' + a.grade : ''), c.title.en))) : null;
+  }
+  function goLabel(next, name) {
+    if (next.mode === 'unlock') return B('Cách mở bài “' + name.vi + '”', 'How to unlock "' + name.en + '"');
+    if (next.mode === 'lesson') return B('Mở bài có “' + name.vi + '”', 'Open the lesson with "' + name.en + '"');
+    if (next.action === 'check') return B('Kiểm tra nhanh: ' + name.vi, 'Quick check: ' + name.en);
+    if (next.action === 'retry') return B('Thử lại: ' + name.vi, 'Retry: ' + name.en);
+    return B('Luyện bước nền: ' + name.vi, 'Practise the earlier step: ' + name.en);
+  }
+  function edgeWhy(e) {
+    return h('div.root-why', { 'data-edge-kind': e.kind }, [h('span.root-arrow', { 'aria-hidden': 'true', text: '↑' }),
+      bi(G.KIND[e.kind], 'strong'), bi(e.why, 'div', 'root-why-text')]);
+  }
+  /** "Tìm bước còn vướng" for one skill of one child, or null when that skill is not wrong on two different questions. */
+  V.rootCause = function (p, id, parent) {
+    if (!G) return null;
+    var rc = G.rootCause(p, id);
+    if (!rc.active) return null;
+    var steps = [h('li', { 'data-step': rc.target.id, 'data-verdict': 'target' }, [bi(cap(rc.target.name), 'strong'), ' ', V.skillChip(p, rc.target.id)])];
+    rc.path.forEach(function (n) {
+      steps.push(h('li', { 'data-step': n.skill.id, 'data-verdict': n.verdict }, [edgeWhy(n.edge),
+        h('div', null, [bi(cap(n.skill.name), 'strong'), ' ', gradeTag(n.skill, rc.target), ' ', V.skillChip(p, n.skill.id)])]));
+    });
+    var others = [];
+    (function walk(list) { list.forEach(function (n) { if (rc.path.indexOf(n) < 0) others.push(n); walk(n.children); }); })(rc.tree);
+    var title = parent ? B('Cùng con tìm bước còn vướng', 'Find the tricky step together') : B('Bước nào đang làm con vướng?', 'Which step is tripping you up?');
+    var lead = rc.state === 'nobase' ? B('Chưa có bước nền nào được kiểm chứng cho phần này. Luyện tiếp với câu mới.', 'No checked earlier step for this yet. Keep practising with new questions.')
+      : rc.state === 'ready' ? B('Các bước nền con đã tự làm được. Giờ thử lại phần đang học.', 'The earlier steps are done on your own. Now retry the current skill.')
+      : rc.state === 'check' ? B('Chưa đủ dữ liệu ở bước nền: cần kiểm tra thêm bằng câu khác.', 'Not enough data on the earlier step: check it with other questions.')
+      : B('Bước nền cũng còn sai ở chính câu của nó. Luyện bước đó trước.', 'The earlier step is also wrong on its own questions. Practise it first.');
+    var href = rc.next.href, name = rc.next.skill.name;
+    return h('section.today-next.root-cause', { 'data-root-cause': rc.state, 'data-target': rc.target.id, 'data-next': rc.next.skill.id }, [
+      bi(title, 'h4'), bi(lead, 'p'),
+      h('ol.root-chain', null, steps),
+      others.length ? h('details.root-others', null, [h('summary', null, bi(B('Các nhánh khác (' + others.length + ')', 'Other branches (' + others.length + ')'))),
+        h('ul', null, others.map(function (n) { return h('li', { 'data-step': n.skill.id, 'data-verdict': n.verdict }, [bi(cap(n.skill.name), 'span'), ' ', V.skillChip(p, n.skill.id),
+          h('div.muted.small', null, [bi(G.KIND[n.edge.kind], 'strong'), bi(n.edge.why, 'div')])]); }))]) : null,
+      bi(B('Mỗi bước chỉ kết luận từ câu con tự làm ở chính bước đó.', 'Each step is judged only on its own questions.'), 'p', 'muted small'),
+      h('a.btn.btn-primary', { href: href, 'data-act': 'root-go', 'data-mode': rc.next.mode, onclick: parent ? openFor(p, href) : null }, bi(goLabel(rc.next, name)))
     ]);
   };
   V.pathReport = function (p, course) {
@@ -277,8 +315,7 @@
     return h('div.today-report', { 'data-path-report': p.id, 'data-course': r.course }, [
       bi(B('Lộ trình ' + r.label.vi, r.label.en + ' learning path'), 'h3'),
       h('ul.today-report-rows', null, rows),
-      r.course === 'toan3' ? V.skillBridge(p, 'm3-muldiv-100000', true) :
-        r.course === 'toan7' ? V.skillBridge(p, 'm7-proportional', true) : null,
+      r.course === 'toan3' || r.course === 'toan7' ? T.SKILLS.filter(function (s) { return s.course === r.course; }).map(function (s) { return V.rootCause(p, s.id, true); }) : null,
       h('div.today-next', { 'data-report': 'next', 'data-kind': r.next.kind }, [bi(B('Việc nên làm tiếp', 'What to do next'), 'strong'), bi(r.next.reason, 'p'),
         h('a.btn.btn-primary', { href: r.next.href, 'data-act': 'report-go', onclick: openFor(p, r.next.href) }, [ui.icon('play', 16), bi(B('Mở cho ' + p.name, 'Open for ' + p.name), 'span')])])
     ]);
