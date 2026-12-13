@@ -568,6 +568,29 @@
     });
     return { skills: list.filter(function (r) { return r.wrong; }).sort(function (a, b) { return b.wrong - a.wrong || b.total - a.total; }), untagged: untagged };
   };
+  // A possible bridge, never a lock or a diagnosis. Ignore blanks from exams.
+  today.bridge = function (p, lesson) {
+    var pair = { 'm3-muldiv-100000': ['md-rem', 'm5-div'],
+      'm7-proportional': ['prop-cross', 'pq-direct'] }[lesson];
+    if (!Array.isArray(pair) || !BY_ID[pair[0]] || !BY_ID[pair[1]]) return null;
+    function recent(id) {
+      return (evidenceOf(p)[id] || []).filter(function (e) { return e.q && e.src !== 'exam'; }).slice(-4);
+    }
+    function repeated(list) {
+      var ids = new Set();
+      for (var i = list.length - 1; i >= 0 && !RIGHT[list[i].r]; i--) ids.add(list[i].q);
+      return ids.size >= 2;
+    }
+    var base = recent(pair[0]), target = recent(pair[1]);
+    if (!repeated(target) || skillStatus(p, pair[1]).status !== 'needs') return null;
+    var independent = new Set(base.slice(-3).filter(function (e) {
+      return e.r === 'solo' || e.r === 're-ok';
+    }).map(function (e) { return e.q; }));
+    var ready = independent.size >= 2 && skillStatus(p, pair[0]).status === 'solid';
+    return { base: BY_ID[pair[0]], target: BY_ID[pair[1]], next: ready ? pair[1] : pair[0],
+      state: ready ? 'ready' : repeated(base) ? 'review' : 'check' };
+  };
+
   /** Parent report for one child (one course): what the evidence says, and what to do next.
    *  { course, label, solid:[{skill,name}], repeating:[{skill,name,wrong,open,status}], hinted:[…], unknown, lastReview, next: pick(), counts } */
   today.report = function (profile, at, course) {

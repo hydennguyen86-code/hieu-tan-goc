@@ -50,6 +50,7 @@
             label('Vào bài', 'Open lesson'), ui.icon('next', 18)
         ])
       ]),
+      canPractise && KL.views.skillBridge ? KL.views.skillBridge(p, id, false) : null,
       group(bi(t('linkAfter')), after, 'down'),
       group(label('Kết nối trong môn', 'In this subject'), Array.from(related).filter(function (x) {
         return KL.nodes[x] && KL.nodes[x].subject === node.subject;

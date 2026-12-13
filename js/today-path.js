@@ -235,6 +235,25 @@
       go(href);
     };
   }
+  V.skillBridge = function (p, lesson, parent) {
+    var b = T.bridge(p, lesson);
+    if (!b) return null;
+    var href = '#/today/skill/' + b.next;
+    var action = b.state === 'ready' ? B('Thử lại bài đang học', 'Retry the current skill') :
+      b.state === 'review' ? B('Ôn bước nền', 'Review the earlier skill') : B('Thử bước nền', 'Check the earlier skill');
+    var status = b.state === 'ready' ? B('Đã tự làm được', 'Solved independently') :
+      b.state === 'review' ? B('Còn nhầm ở hai câu', 'Two different mistakes') : B('Cần kiểm tra thêm', 'Needs more evidence');
+    var why = lesson === 'm3-muldiv-100000' ?
+      B('Khi chia từng hàng, con ghép số dư với chữ số tiếp theo.', 'In long division, bring the next digit down beside the remainder.') :
+      B('Với hai đại lượng tỉ lệ thuận, con có thể lập tỉ lệ thức để tìm số còn thiếu.', 'For direct proportion, use equal ratios to find the missing value.');
+    return h('section.today-next', { 'data-bridge': b.state }, [
+      bi(parent ? B('Cùng con tìm bước còn vướng', 'Find the tricky step together') : B('Hai bước nối với nhau thế nào?', 'How are these steps connected?'), 'h4'),
+      bi(cap(b.base.name), 'strong'), bi(status, 'div'),
+      h('div', { 'aria-hidden': 'true', text: '↓' }), bi(why, 'p'),
+      bi(cap(b.target.name), 'strong'), bi(B('Con vừa sai ở hai câu khác nhau.', 'Two different questions were missed.'), 'p'),
+      h('a.btn', { href: href, onclick: parent ? openFor(p, href) : null }, bi(action))
+    ]);
+  };
   V.pathReport = function (p, course) {
     var r = T.report(p, null, course);
     if (!r) return null;
@@ -258,6 +277,8 @@
     return h('div.today-report', { 'data-path-report': p.id, 'data-course': r.course }, [
       bi(B('Lộ trình ' + r.label.vi, r.label.en + ' learning path'), 'h3'),
       h('ul.today-report-rows', null, rows),
+      r.course === 'toan3' ? V.skillBridge(p, 'm3-muldiv-100000', true) :
+        r.course === 'toan7' ? V.skillBridge(p, 'm7-proportional', true) : null,
       h('div.today-next', { 'data-report': 'next', 'data-kind': r.next.kind }, [bi(B('Việc nên làm tiếp', 'What to do next'), 'strong'), bi(r.next.reason, 'p'),
         h('a.btn.btn-primary', { href: r.next.href, 'data-act': 'report-go', onclick: openFor(p, r.next.href) }, [ui.icon('play', 16), bi(B('Mở cho ' + p.name, 'Open for ' + p.name), 'span')])])
     ]);
