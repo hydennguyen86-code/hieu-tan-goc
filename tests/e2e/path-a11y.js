@@ -74,7 +74,8 @@ async function noDrag(page, label) {
   /* 2: the parents' report at 200% */
   await L.enterParent(page);
   await page.addStyleTag({ content: 'html{font-size:200%!important}' });
-  await page.waitForSelector('[data-path-report]');
+  await page.waitForSelector('[data-path-report]', { state: 'attached' });
+  await page.evaluate(() => document.querySelectorAll('.parent-profile:not([hidden]) details').forEach((d) => { d.open = true; }));   // every fold of the shown child open
   /* the older parts of the Parents page (subject tabs, gold table) still overflow at 200%: listed as an open issue in the PR;
      here only the new report must fit */
   const over = await page.evaluate(() => Array.from(document.querySelectorAll('[data-path-report] *')).filter((e) => e.getBoundingClientRect().right > innerWidth + 1).length);

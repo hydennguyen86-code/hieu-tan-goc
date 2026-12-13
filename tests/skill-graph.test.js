@@ -228,3 +228,13 @@ test("parents' action: old wrong answers left in the log do not contradict a ski
   assert.equal(r.action.kind, 'drill');
   assert.match(r.action.what.vi, /đã tự làm đúng .* câu sai cũ/);
 });
+
+test('a locked lesson stays locked on the map, unless the child already answered that skill (a test): then it can be practised', () => {
+  const { T, G, p3 } = setup();
+  p3.unlockAll = false;
+  assert.equal(G.target(p3, 'm5-div').mode, 'unlock');
+  T.addEvidence(p3, 'm5-div', { q: 'p-rem', r: 'miss', src: 'exam', lesson: 'm3-muldiv-100000' });
+  assert.equal(G.target(p3, 'm5-div').mode, 'practise');
+  T.addEvidence(p3, 'o4-muldiv', { q: 'p-zero', r: 'blank', src: 'exam', lesson: 'm3-ops-10000' });
+  assert.equal(G.target(p3, 'o4-muldiv').mode, 'unlock', 'a blank is no answer');
+});

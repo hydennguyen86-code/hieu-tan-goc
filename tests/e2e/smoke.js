@@ -249,7 +249,9 @@ async function main() {
     await L.assertNoHScroll(page, 'parent');
     await L.shot(page, 'core-07-parent-desktop');
     assert.equal(await page.locator('[data-view="parent-insights"] [data-insight]').count(), 2);
+    await L.reveal(page, '[data-view="parent-insights"]');
     assert.match(await page.locator('[data-insight="p7"] [data-effort="fastRate"] strong').innerText(), /%/);
+    await L.reveal(page, '[data-act="export-mistakes"]');
     const [dm] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export-mistakes"]')]);
     const sum = JSON.parse(require('fs').readFileSync(await dm.path(), 'utf8'));
     assert.equal(sum.kind, 'mistake-summary'); assert.equal(sum.learners.length, 2);
@@ -266,6 +268,7 @@ async function main() {
     });
     assert.equal(await page.locator('[data-ai-profile="p7"] [data-ai-source="local"]').count(), 1, 'local analysis is shown without any key');
     assert.equal(await page.locator('[data-act="ai-run"]').count(), 0);
+    await L.reveal(page, '[data-role="ai-key"]');
     await page.fill('[data-role="ai-key"]', 'sk-ant-E2E-SECRET-KEY'); await page.click('[data-act="ai-save"]');
     await page.click('[data-act="ai-test"]'); await page.waitForSelector('[data-ai-msg="ok"]');
     await page.click('[data-ai-profile="p7"] [data-act="ai-run"]');
@@ -278,11 +281,13 @@ async function main() {
     await page.locator('[data-view="parent-ai"]').screenshot({ path: L.ROOT + '/docs/screenshots/core-15-parent-ai-desktop.png' });
     await page.click('[data-act="ai-delete"]');
     assert.equal(await page.evaluate(() => KL.ai.configured()), false);
+    await L.reveal(page, '[data-view="parent-insights"]');
     await page.locator('[data-view="parent-insights"]').screenshot({ path: L.ROOT + '/docs/screenshots/core-14-parent-insights-desktop.png' });
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export"]')]);
     const json = JSON.parse(require('fs').readFileSync(await dl.path(), 'utf8'));
     assert.equal(json.app, 'kid-learning');
     assert.equal(json.profiles.p7.lessons[GOLD].passed, true);
+    await L.reveal(page, '[data-profile="p7"] tr[data-lesson="c7-elements"] [data-act="unlock"]');
     await page.click('[data-profile="p7"] tr[data-lesson="c7-elements"] [data-act="unlock"]');
     assert.equal(await page.evaluate(() => KL.mastery.isUnlocked(KL.store.profile('p7'), 'c7-elements')), true);
   });

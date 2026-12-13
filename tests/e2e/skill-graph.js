@@ -191,6 +191,11 @@ async function openMap(page, lesson) {
     check(/Bỏ trống/.test(await page.locator(bi + ' [data-insight="stuck"]').innerText()), '4. blank listed apart');
     check(await page.locator(bi + ' [data-insight="causes"] [data-root-cause][data-target="m5-div"]').count() === 1, '4. Bé Ba report: cause search');
     check(await page.locator(ins + ' [data-recheck="right"][data-skill="pq-direct"]').count() === 1, '4. An Bảy report unchanged');
+    check(await page.locator('[data-parent-tab]').count() === await page.evaluate(() => window.KL.store.profiles().length) && await page.locator('.parent-profile[data-profile]:not([hidden])').count() === 1, '4. one child at a time');
+    check(await page.locator('.parent-profile[data-profile="' + b + '"] [data-course-fold="toan3"][open]').count() === 1, '4. the course with a stuck skill is open');
+    check(await page.locator('[data-today-parent]').count() === 0, '4. no duplicate old rows');
+    await L.assertNoHScroll(page, 'parents page');
+    await L.shot(page, 'goc-' + tag + '-9-trang-bo-me');
     log.push('4 tải lại, đổi bé: không lẫn dữ liệu; lớp 3 chia ← nhân chia 4 chữ số / bảng chia; bài khoá → Cách mở bài');
 
     /* 5 */

@@ -225,11 +225,12 @@
     var s = KL.today.skill(id);
     return !!(s && KL.mastery && KL.lessons[s.lesson] && KL.mastery.state(p, s.lesson) === 'locked');
   }
-  /** Where a tap on a skill goes: { href, mode: 'practise' | 'lesson' | 'unlock' }. */
+  /** Where a tap on a skill goes: { href, mode: 'practise' | 'lesson' | 'unlock' }. A locked lesson the child never answered
+   *  stays locked (the lesson page says how to open it); a skill already answered, in a test for instance, can be practised. */
   function target(p, id) {
     var s = KL.today.skill(id);
     if (!s) return null;
-    if (locked(p, id)) return { href: '#/lesson/' + s.lesson, mode: 'unlock' };
+    if (locked(p, id) && !trace(p, id).n) return { href: '#/lesson/' + s.lesson, mode: 'unlock' };   // met in a test already: practise it like the test result offers
     if (reachable(p, id) && KL.today.poolOf(s, p).length) return { href: '#/today/skill/' + id, mode: 'practise' };
     return { href: '#/lesson/' + s.lesson, mode: 'lesson' };
   }
@@ -347,7 +348,8 @@
    *   stuck       skills still wrong or only right after a hint (two, same, once, hint), plus blank-only skills apart;
    *   causes      for each skill wrong on two different questions, the earlier step to look at (rootCause), never a guess;
    *   retention   re-checks with another question some days later (remembered) kept apart from a redo right after a hint;
-   *   action      ONE thing to do today, with a question the parent can ask and the button that opens it. */
+   *   action      ONE thing to do today, with a question the parent can ask and the button that opens it: the earlier step of a
+   *               root cause when there is one, otherwise the same suggestion as the child's "Hôm nay học gì?" card. */
   function parentInsight(p, course, at) {
     var T = KL.today, now = at ? new Date(at) : KL.now();
     var rows = T.SKILLS.filter(function (s) { return s.course === course; }).map(function (s) { return { skill: s, trace: trace(p, s.id) }; });
@@ -382,16 +384,6 @@
           : { vi: 'Bước nền đã ổn. Cho con thử lại “' + y.vi + '” với câu mới.', en: 'The earlier steps look fine. Let them retry "' + y.en + '" with new questions.' },
         ask: c.next.action === 'retry' ? { vi: 'Lần trước con sai ở bước nào? Lần này con sẽ làm khác chỗ nào?', en: 'Which step went wrong last time? What will you do differently now?' }
           : { vi: 'Khi làm “' + y.vi + '”, con dùng “' + x.vi + '” ở bước nào? Con lấy một ví dụ nhé.', en: 'When you do "' + y.en + '", at which step do you use "' + x.en + '"? Show me an example.' } };
-    } else if (pending.some(function (f) { return f.due; })) {
-      var f = pending.filter(function (q) { return q.due; })[0], fx = named(f.skill);
-      action = { kind: 'recheck', skill: f.skill, href: T.pathHref('variant', course), mode: 'practise',
-        what: { vi: 'Hỏi lại 1 câu mới về “' + fx.vi + '” để xem con còn nhớ.', en: 'Ask 1 new question on "' + fx.en + '" to see if it stuck.' },
-        ask: { vi: 'Trước khi làm, con nói lại cách làm “' + fx.vi + '” mà không nhìn bài nhé?', en: 'Before you start, can you explain how to do "' + fx.en + '" without looking?' } };
-    } else if (stuck.length) {
-      var s0 = stuck[0].skill, sx = named(s0), go = target(p, s0.id);
-      action = { kind: 'practise', skill: s0, href: go.href, mode: go.mode,
-        what: { vi: 'Luyện “' + sx.vi + '” với câu mới.', en: 'Practise "' + sx.en + '" with new questions.' },
-        ask: { vi: 'Con chỉ cho bố mẹ chỗ con thấy khó nhất trong “' + sx.vi + '”?', en: 'Show me the hardest part of "' + sx.en + '" for you.' } };
     } else {
       var tip = T.pick(p, now, course), what = tip.reason, ts = tip.skill ? T.skill(tip.skill) : null;
       if (tip.kind === 'drill' && ts && VERDICT[trace(p, ts.id).kind] === 'ok')   // old wrong answers still in "Lỗi hay sai", the skill itself is fine now

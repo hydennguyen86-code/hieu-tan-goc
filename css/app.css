@@ -1039,3 +1039,21 @@ html[data-lang="both"] .buddy-steps li .en { display: none; }
 .web-kind { font-size: .875rem; }
 .parent-insight .small, .root-cause .small, .skill-web .small { font-size: .875rem; }
 .skill-summary { font-size: .875rem; font-weight: 700; }
+
+/* Parents' page layout (js/parent-layout.js): one child at a time, folded sections. */
+.parent-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.parent-tab { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .35rem .8rem; border-radius: 999px; border: 2px solid var(--line); background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.parent-tab[aria-pressed="true"] { border-color: var(--primary, #4f46e5); background: var(--soft); }
+.parent-tab-flag { font-size: .875rem; }
+.parent-overview { margin: .2rem 0 .4rem; }
+.parent-courses { display: grid; gap: .5rem; margin: .5rem 0; }
+.parent-fold { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.parent-fold > summary { cursor: pointer; padding: .6rem .8rem; display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; min-height: 44px; }
+.parent-fold-title { font-weight: 800; }
+.parent-fold-note { font-size: .875rem; color: var(--muted); }
+.parent-fold-body { padding: 0 .8rem .8rem; min-width: 0; }
+.parent-fold .today-report { margin-top: 0; border-top: 0; padding-top: 0; }
+.parent-fold .today-report > h3 { display: none; }
+.parent-profile .parent-fold + .parent-fold { margin-top: .5rem; }
+.parent-page > .parent-fold { background: #fff; }
+.root-cause .btn, .insight-q .btn { border-radius: 16px; text-align: left; white-space: normal; }

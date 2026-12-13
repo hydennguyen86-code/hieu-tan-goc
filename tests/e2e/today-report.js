@@ -103,6 +103,7 @@ async function makeOld(page, lesson, q) {
   check(px >= 14, '3. Vietnamese text in the report ' + px + 'px');
   await L.assertNoHScroll(page, 'parent report');
   await L.shot(page, 'lotrinh-parent-report');
+  await L.reveal(page, '[data-path-report="' + n3 + '"] [data-act="report-practise"][data-skill="o5-add"]');
   await page.click('[data-path-report="' + n3 + '"] [data-act="report-practise"][data-skill="o5-add"]');
   await page.waitForSelector('[data-view="today-skill"][data-skill="o5-add"]');
   const active = await page.evaluate(() => window.KL.store.active().id);

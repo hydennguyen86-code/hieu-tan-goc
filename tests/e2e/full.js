@@ -547,6 +547,7 @@ async function parentFlowBody(s, vp) {
   if (!(await page.locator('[data-view="parent-gate"]').count())) find('Minor', 'parent', 'gate', vp, 'gate does not close again after leaving the parent page');
   await L.enterParent(page);
   // rename
+  await L.reveal(page, '[data-name-input="p7"]');
   await page.fill('[data-name-input="p7"]', 'Be Thu Nghiem'); await page.click('[data-profile="p7"] [data-act="save-name"]');
   await page.waitForSelector('[data-view="parent"]');
   const nm = await page.evaluate(() => KL.store.profile('p7').name);
@@ -555,6 +556,7 @@ async function parentFlowBody(s, vp) {
   // unlock one locked lesson
   const tgt = 'c7-elements';
   if ((await stateOf(page, tgt)) !== 'locked') find('Minor', 'parent', 'unlock', vp, tgt + ' not locked before unlocking test');
+  await L.reveal(page, '[data-profile="p7"] tr[data-lesson="' + tgt + '"] [data-act="unlock"]');
   await page.click('[data-profile="p7"] tr[data-lesson="' + tgt + '"] [data-act="unlock"]');
   await page.waitForSelector('[data-view="parent"]');
   if ((await stateOf(page, tgt)) !== 'available') find('Major', 'parent', 'unlock', vp, 'parent unlock did not open ' + tgt);
