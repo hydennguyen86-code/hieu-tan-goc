@@ -16,8 +16,7 @@
     var related = new Set(KL.graph.relatedOf(id).concat(Object.keys(notes)));
     node.prerequisites.concat(after, [id]).forEach(function (other) { related.delete(other); });
     var missing = M.missingPrereqs(p, id);
-    var canPractise = KL.today.coursesOf(p).indexOf(KL.courses.ofLesson(id).id) >= 0;
-    var skills = canPractise ? KL.today.SKILLS.filter(function (s) { return s.lesson === id; }) : [];
+    var skills = KL.today.SKILLS.filter(function (s) { return s.lesson === id; });
 
     function group(title, ids, icon) {
       var rows = ids.filter(function (other) { return KL.nodes[other]; });
@@ -50,6 +49,7 @@
             label('Vào bài', 'Open lesson'), ui.icon('next', 18)
         ])
       ]),
+      skills.map(function (s) { return KL.views.rootCause ? KL.views.rootCause(p, s.id, false) : null; }),
       group(bi(t('linkAfter')), after, 'down'),
       group(label('Kết nối trong môn', 'In this subject'), Array.from(related).filter(function (x) {
         return KL.nodes[x] && KL.nodes[x].subject === node.subject;
@@ -57,13 +57,60 @@
       group(label('Liên hệ liên môn', 'Across subjects'), Array.from(related).filter(function (x) {
         return KL.nodes[x] && KL.nodes[x].subject !== node.subject;
       }), 'map'),
-      skills.length ? h('section.atlas-group', null, [
-        label('Luyện kỹ năng', 'Practise skills', 'h4'),
-        skills.map(function (s) {
-          return h('a.atlas-link', { href: '#/today/skill/' + s.id }, bi(s.name));
-        })
-      ]) : null
+      skills.length && KL.skillGraph && KL.views.skillChip ? skillWeb(p, id, skills) : null
     ];
+  }
+
+
+  /* The live skill map of one lesson for the active child: each skill with its status, the skills it is built on and the
+   * skills built on it (from js/skill-graph.js), why they are linked, and a button that opens the right practice set or lesson.
+   * 'needs' (needed first, a manifest prerequisite) and 'link' (related, not required) are told apart in words. */
+  function skillWeb(p, id, skills) {
+    var G = KL.skillGraph, V = KL.views;
+    function go(sid, from) {
+      var tgt = G.target(p, sid), s = KL.today.skill(sid);
+      var text = tgt.mode === 'unlock' ? label('Cách mở bài', 'How to unlock') : tgt.mode === 'lesson' ? label('Học bài này', 'Learn it') : label('Luyện', 'Practise');
+      return h('a.btn.btn-small', { href: tgt.href, 'data-act': 'web-go', 'data-skill': sid, 'data-mode': tgt.mode }, [ui.icon(tgt.mode === 'unlock' ? 'lock' : tgt.mode === 'lesson' ? 'bulb' : 'play', 16), text]);
+    }
+    function other(e, sid, dir) {
+      var s = KL.today.skill(sid), n = KL.nodes[s.lesson], here = KL.nodes[id];
+      var c = KL.courses.ofLesson(s.lesson);
+      return h('li.web-edge', { 'data-edge': dir, 'data-edge-kind': e.kind, 'data-other': sid, 'data-cross': e.crossSubject ? 'subject' : e.crossGrade ? 'grade' : '' }, [
+        h('div', null, [h('span', { 'aria-hidden': 'true', text: dir === 'in' ? '↑ ' : '↓ ' }), bi(G.KIND[e.kind], 'strong', 'web-kind'),
+          n && here && (n.grade !== here.grade || n.subject !== here.subject) ? h('span.skill-tag', null, [ui.icon(c.icon, 14), bi(c.title)]) : null]),
+        h('div', null, [bi({ vi: s.name.vi.charAt(0).toUpperCase() + s.name.vi.slice(1), en: s.name.en.charAt(0).toUpperCase() + s.name.en.slice(1) }, 'span'), ' ', V.skillChip(p, sid)]),
+        bi(e.why, 'p', 'atlas-note'),
+        go(sid)
+      ]);
+    }
+    return h('section.atlas-group.skill-web', { 'data-skill-web': id, 'data-profile': p.id }, [
+      label('Kỹ năng của ' + p.name + ' trong bài này', p.name + "'s skills in this lesson", 'h4'),
+      bi({ vi: '↑ bước nền, ↓ phần dùng tiếp. “Cần học trước” là bài tiền đề; “Liên hệ” chỉ là ý dùng chung, không khoá bài.', en: '↑ earlier step, ↓ used next. "Needed first" is a prerequisite lesson; "Related" is a shared idea, never a lock.' }, 'p', 'muted small'),
+      skills.map(function (s) {
+        var into = G.into(s.id), out = G.outOf(s.id);
+        return h('article.web-skill', { 'data-web-skill': s.id }, [
+          h('div.web-head', null, [bi({ vi: s.name.vi.charAt(0).toUpperCase() + s.name.vi.slice(1), en: s.name.en.charAt(0).toUpperCase() + s.name.en.slice(1) }, 'strong'), ' ', V.skillChip(p, s.id), ' ', go(s.id)]),
+          into.length || out.length ? h('ul.web-edges', null, into.map(function (e) { return other(e, e.from, 'in'); }).concat(out.map(function (e) { return other(e, e.to, 'out'); })))
+            : bi({ vi: 'Chưa có liên hệ kỹ năng nào được kiểm chứng.', en: 'No checked skill link yet.' }, 'p', 'muted small')
+        ]);
+      })
+    ]);
+  }
+  /** Small live summary on a lesson row: how this child's skills of the lesson stand (only when there is evidence). */
+  function skillSummary(p, id) {
+    if (!KL.skillGraph) return null;
+    var count = { ok: 0, weak: 0, hint: 0, check: 0 }, any = false;
+    KL.today.SKILLS.forEach(function (s) {
+      if (s.lesson !== id) return;
+      var t = KL.skillGraph.trace(p, s.id);
+      if (!t.n && !t.blanks) return;
+      any = true; count[KL.skillGraph.VERDICT[t.kind]]++;
+    });
+    if (!any) return null;
+    var parts = [['ok', '🟢', 'vững', 'solid'], ['hint', '🟡', 'sau gợi ý', 'after a hint'], ['weak', '🔴', 'còn sai', 'still wrong'], ['check', '⚪', 'cần kiểm tra', 'to check']]
+      .filter(function (x) { return count[x[0]]; });
+    return h('span.skill-summary', { 'data-skill-summary': id }, bi({ vi: parts.map(function (x) { return x[1] + ' ' + count[x[0]] + ' ' + x[2]; }).join(' · '),
+      en: parts.map(function (x) { return x[1] + ' ' + count[x[0]] + ' ' + x[3]; }).join(' · ') }, 'span'));
   }
 
   // A curriculum dependency is directional. A shared idea is not a lock.
@@ -483,7 +530,7 @@
             bi(node.title, 'strong'),
             h('span.atlas-context', null, [ui.statusChip(state),
               node.foundation ? bi(t('foundation'), 'span', 'chip chip-found') : null,
-              id === recommended ? label('Gợi ý hôm nay', 'Suggested today', 'span', 'atlas-tip') : null])
+              id === recommended ? label('Gợi ý hôm nay', 'Suggested today', 'span', 'atlas-tip') : null, skillSummary(p, id)])
           ])
         ]),
         h('button.atlas-inspect', { type: 'button', 'aria-controls': 'atlas-detail', onclick: function () {

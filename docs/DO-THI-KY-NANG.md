@@ -1,0 +1,43 @@
+# Đồ thị kỹ năng: Toán 3 và Toán 7
+
+Tệp này do `node tools/skill-graph-report.js --write` tạo từ `js/skill-graph.js`. Không sửa tay.
+
+Mỗi liên hệ “kỹ năng sau ← kỹ năng nền” lấy lời giải thích từ chính phần Sơ đồ (summary links) của bài.
+Khi hai bài không có lời nối, liên hệ chỉ được thêm nếu cả hai bài cùng ghi một quy tắc (`proof`, test kiểm chữ).
+“Cần học trước” là bài tiền đề trong `lessons/manifest.js`; “Liên hệ” là ý dùng chung, không khoá bài.
+
+| Môn | Kỹ năng | Có bước nền | Dẫn tới kỹ năng khác | Cần học trước | Liên hệ | Xuyên lớp | Xuyên môn | Chưa có liên hệ |
+|---|---|---|---|---|---|---|---|---|
+| Toán 3 | 48 | 25 | 21 | 23 | 8 | 5 | 1 | 11 |
+| Toán 7 | 58 | 33 | 17 | 16 | 22 | 9 | 1 | 16 |
+
+## Chuỗi dài nhất
+
+- thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau ← nhân số có năm chữ số với số có một chữ số ← phép cộng có nhớ trong phạm vi 100 000 ← đặt tính cộng, trừ trong phạm vi 10 000 ← đọc, viết và phân tích số có bốn chữ số
+- chia số có năm chữ số cho số có một chữ số ← nhân, chia số có bốn chữ số cho số có một chữ số ← phép chia có dư
+- cách tính với đại lượng tỉ lệ thuận ← nhân chéo trong tỉ lệ thức ← cách cộng, nhân, chia phân số ← ý nghĩa phân số và phần bằng nhau
+- thứ tự thực hiện các phép tính ← cách tính giá trị của một luỹ thừa ← cách cộng, nhân, chia phân số ← ý nghĩa phân số và phần bằng nhau
+- chia đa thức một biến: thương, dư và thử lại ← dấu khi cộng, trừ đa thức ← cách thu gọn, sắp xếp và tìm bậc của đa thức
+- đo gián tiếp bằng tam giác bằng nhau và tam giác cân ← góc ở đáy và góc ở đỉnh của tam giác cân ← tổng ba góc của tam giác ← góc đối đỉnh với góc kề bù
+- cách tính với đại lượng tỉ lệ thuận ← nhân chéo trong tỉ lệ thức ← phân số bằng nhau, rút gọn và so sánh phân số (xuyên lớp: Toán 6)
+
+## Liên hệ xuyên lớp, xuyên môn
+
+- nhân chéo trong tỉ lệ thức (m7-proportion) ← phân số bằng nhau, rút gọn và so sánh phân số (m6-fractions) · liên hệ
+- cách cộng, nhân, chia phân số (m7-rational) ← ý nghĩa phân số và phần bằng nhau (m4-fractions) · liên hệ
+- so sánh số hữu tỉ trên trục số (m7-rational) ← ý nghĩa phân số và phần bằng nhau (m4-fractions) · liên hệ
+- loại dữ liệu và cách thu thập cho đại diện (m7-data) ← tìm đúng ô trong bảng số liệu (m3-data-tables) · liên hệ
+- biến cố chắc chắn, không thể, ngẫu nhiên (m7-probability) ← chắc chắn, có thể hay không thể (m3-chance) · liên hệ
+- cách tính xác suất bằng các phần bằng nhau (m7-probability) ← ý nghĩa phân số và phần bằng nhau (m4-fractions) · liên hệ
+- diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng (m7-prisms) ← chu vi hình chữ nhật, hình vuông (m3-perimeter-area) · liên hệ
+- hình hộp chữ nhật, hình lập phương: yếu tố và thể tích (m7-prisms) ← diện tích hình chữ nhật (m3-perimeter-area) · liên hệ
+- mặt, cạnh và hình khai triển của lăng trụ (m7-prisms) ← khối lập phương, khối hộp, khối trụ, khối cầu (m3-symmetry) · liên hệ
+- dùng định luật phản xạ ánh sáng (p7-reflection) ← góc đối đỉnh với góc kề bù (m7-angles) · liên hệ
+- chiều truyền nhiệt từ vật nóng sang vật lạnh và nhiệt kế (s3-heat) ← chọn đơn vị và đọc dụng cụ đo (m3-measure) · liên hệ
+
+## Kỹ năng chưa có liên hệ nào
+
+Các bài này chưa có lời nối giữa kỹ năng trong phần Sơ đồ, nên chưa thêm. Khi bài có lời nối, thêm cạnh vào `js/skill-graph.js`.
+
+- Toán 3: một phần mấy: các phần phải bằng nhau (`fr-equal`); so sánh một phần hai, một phần ba, một phần tư (`fr-compare`); khi nào tính chu vi, khi nào tính diện tích (`pa-which`); tính tiền trả lại (`mo-change`); cách tính khoảng thời gian (`ck-dur`); đổi đồ vật để được khả năng cần có (`ch-make`); giữ đúng số chữ số 0 khi tính nhẩm (`mm-zeros`); tâm, bán kính và đường kính của đường tròn (`sm-circle`); đọc, viết số La Mã (`ro-read`); chọn đơn vị đo độ dài cho hợp lý (`km-unit`); đường đối xứng của một hình (`sy-axis`)
+- Toán 7: lập luận thay cho đo góc (`ang-proof`); cách dùng góc để kiểm tra hai đường song song (`par-test`); tỉ lệ thuận với tỉ lệ nghịch (`pq-kind`); nghiệm của đa thức (`poly-root`); đường vuông góc và đường xiên (`tri-perp`); thể tích lăng trụ đứng (`prism-volume`); nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa (`pow-rules`); số vô tỉ, số thực và giá trị tuyệt đối (`real-sets`); cách làm tròn số (`real-round`); cách đọc biểu đồ đoạn thẳng (`data-line`); cách đặt câu hỏi và quyết định từ dữ liệu (`dp-decide`); cách thử lại kết quả bằng một số cụ thể (`pop-check`); chia đơn thức cho đơn thức, đa thức cho đơn thức (`pdiv-mono`); lập biểu thức đại số từ lời văn, tình huống (`aexpr-words`); trung tuyến và trọng tâm (`tm-centroid`); trọng tâm với giao điểm ba đường phân giác (`tm-tell`)

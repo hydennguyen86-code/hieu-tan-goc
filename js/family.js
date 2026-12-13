@@ -1,8 +1,9 @@
 /* Hosted family mode (served over https by serve-learning.py --family).
  * - The list of learners comes from the server (/api/family): names and grades only, never PINs.
  * - Each learner enters their own PIN once per device; the device then keeps a session token for that learner.
- * - The Parents page asks the parent PIN on every visit; the parent session also lets this browser receive a
- *   read-only copy of every learner's progress.
+ * - The Parents page of a signed-in learner shows that learner's results only, inside their own account (families who
+ *   share the app have no parent account of their own). The manager's parent PIN opens the full page: every learner
+ *   (read-only copy of their progress), unlocking, backups, new learners. It is asked on every visit.
  * - Tokens live under their own localStorage key, never in the progress document or its backups.
  * Opened from file:// nothing here changes: the app keeps its offline, per-computer behaviour.
  */
@@ -304,6 +305,11 @@
         Promise.resolve(KL.goldSync && KL.goldSync.mirror()).then(function () { ui.clear(main); parent(main); });
       }
       if (fam.parentFresh || (V.parentIsOpen && V.parentIsOpen())) { fam.parentFresh = false; if (V.parentIsOpen && V.parentIsOpen()) parent(main); else open(); return; }
+      function admin() { ui.clear(main); fam.pinCard(main, 'parent', KL.i18n.plain({ vi: 'Bố mẹ', en: 'Parents' }), open, function () { KL.app.route(); }); }
+      // Shared with other families: the parents of a signed-in child see that child's results inside the child's account,
+      // without the manager's parent PIN (which reads every child). Nobody else's data is on this page.
+      var me = KL.store.active();
+      if (me && fam.token(me.id) && V.parentChild) { V.parentChild(main, me, admin); return; }
       fam.pinCard(main, 'parent', KL.i18n.plain({ vi: 'Bố mẹ', en: 'Parents' }), open, function () { root.history.back(); });
     };
   }

@@ -185,7 +185,8 @@
   /* ---------------- evidence per skill (profile.today.evidence) ----------------
    * { <skill id>: [ { r, q, lesson, src, at } ] }, newest last, at most EVIDENCE_CAP per skill.
    *   r: 'solo' right on the first try, by themself | 'hint' right after a wrong try and its explanation (or in a drill of an
-   *      earlier mistake) | 'miss' not right | 're-ok' / 're-miss' a later re-check with ANOTHER question of the skill.
+   *      earlier mistake) | 'miss' not right | 're-ok' / 're-miss' a later re-check with ANOTHER question of the skill |
+   *      'blank' a mock-exam question left empty: kept for the parents' report, never counted as right or wrong.
    *   src: 'lesson' | 'drill' | 'where' (start check) | 'skill' (skill practice) | 'mix' (mixed re-check) | 'variant' | 'exam'. */
   var RIGHT = { solo: 1, hint: 1, 're-ok': 1 }, RECHECK = { 're-ok': 1, 're-miss': 1 };
   function evidenceOf(profile) {
@@ -209,7 +210,7 @@
    *  Older profiles have no evidence: then the mistake log speaks (an open mistake = needs; else unknown). Lesson progress
    *  alone never makes a skill "solid". */
   function skillStatus(profile, skillId) {
-    var list = evidenceOf(profile)[skillId] || [];
+    var list = (evidenceOf(profile)[skillId] || []).filter(function (e) { return e.r !== 'blank'; });
     var out = { skill: skillId, status: 'unknown', n: list.length, solo: 0, hint: 0, miss: 0, lastAt: null, lastRight: null, recheck: null, legacy: false };
     list.forEach(function (e) {
       if (e.r === 'solo' || e.r === 're-ok') out.solo++; else if (e.r === 'hint') out.hint++; else out.miss++;
@@ -542,15 +543,16 @@
   };
 
   /** A mock exam was handed in: each question tagged with a skill (or borrowed from a lesson) becomes evidence of that skill
-   *  (right = 'solo', wrong or blank = 'miss'). Untagged questions say nothing about a skill. Returns the number recorded. */
+   *  (right = 'solo', wrong = 'miss', left empty = 'blank': a blank says nothing about what the child knows). Untagged
+   *  questions say nothing about a skill. Returns the number recorded. */
   today.noteExam = function (profile, exam, result, at) {
     if (!exam || !result || !inCourse('exam:' + exam.id)) return 0;
     var n = 0, wrongKeys = {};
-    (result.wrong || []).forEach(function (w) { wrongKeys[w.key] = 1; });
+    (result.wrong || []).forEach(function (w) { wrongKeys[w.key] = w.opt == null ? 'blank' : 'miss'; });
     KL.mockExams.items(exam).forEach(function (it) {
       var s = it.lesson ? skillOf(it.lesson, it.ref) : skillOf('exam:' + exam.id, it.key);
       if (s.fallback) return;
-      addEvidence(profile, s.id, { r: wrongKeys[it.key] ? 'miss' : 'solo', q: it.ref || it.key, lesson: it.lesson || 'exam:' + exam.id, src: 'exam', at: at });
+      addEvidence(profile, s.id, { r: wrongKeys[it.key] || 'solo', q: it.ref || it.key, lesson: it.lesson || 'exam:' + exam.id, src: 'exam', at: at });
       n++;
     });
     return n;
@@ -558,7 +560,7 @@
   /** Skills of a graded attempt, most wrong first: [{ skill, name, wrong, total }]; untagged wrong questions: [{ key, review }]. */
   today.examSkills = function (exam, result) {
     var rows = {}, list = [], untagged = [], wrongKeys = {};
-    (result.wrong || []).forEach(function (w) { wrongKeys[w.key] = 1; });
+    (result.wrong || []).forEach(function (w) { wrongKeys[w.key] = 1; });   // a blank still needs practice after an exam: listed here, but recorded as 'blank'
     KL.mockExams.items(exam).forEach(function (it) {
       var s = it.lesson ? skillOf(it.lesson, it.ref) : skillOf('exam:' + exam.id, it.key);
       if (s.fallback) { if (wrongKeys[it.key]) untagged.push({ key: it.key, review: it.review || it.lesson || null }); return; }

@@ -92,6 +92,20 @@ async function main() {
     assert.deepEqual(await phone.evaluate(() => KL.store.active().lessons['p7-friction'].stepsDone), ['hook']);
     assert.deepEqual(await phone.evaluate(() => { const m = KL.store.active().mock; return [m.early, m.exams['toan7-t1'].attempts.length]; }), [true, 1]);
     assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    // Kali's parents look inside Kali's own account: the Parents tab shows Kali only, no parent PIN, no admin tools.
+    await phone.click('.nav [href="#/parent"], .nav [data-nav="parent"]').catch(() => phone.evaluate(() => { location.hash = '#/parent'; }));
+    await phone.waitForSelector('[data-view="parent-child"][data-profile="p7"]');
+    assert.equal(await phone.locator('[data-view="family-pin"]').count(), 0, 'no parent PIN inside the child account');
+    assert.equal(await phone.locator('[data-profile="p3"], [data-parent-tab], [data-act="unlock"], [data-act="unlock-all"], .btn-danger, [data-role="ai-key"], [data-act="export"]').count(), 0, 'only Kali, no admin tools');
+    assert.ok(!(await phone.locator('#view').innerText()).includes('Soda'), "no other child's name");
+    assert.ok(await phone.locator('[data-view="parent-child"] [data-course-fold]').count() >= 1, 'Kali has course reports');
+    assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    if (process.env.SHOTS) await phone.waitForTimeout(600), await phone.screenshot({ path: process.env.SHOTS + '/parent-child.png', fullPage: true });
+    // The manager can still open the full page from here with the parent PIN.
+    await phone.click('[data-act="parent-admin"]');
+    await phone.waitForSelector('[data-view="family-pin"][data-who="parent"]');
+    await phone.evaluate(() => { location.hash = '#/home'; });
+    await phone.waitForSelector('.home');
     // Soda's card on Kali's phone still asks for Soda's PIN.
     await phone.goto(site + '/');
     await phone.waitForSelector('html[data-ready="1"]');
@@ -105,7 +119,7 @@ async function main() {
     await enterPin(mom, '9999');
     await mom.waitForSelector('[data-view="parent"]');
     assert.equal(await mom.evaluate(() => KL.store.profile('p7').mistakes.length), 1);
-    await mom.waitForSelector('[data-ai-server="missing"]');
+    await mom.waitForSelector('[data-ai-server="missing"]', { state: 'attached' });   // inside the folded "Phân tích thêm bằng AI"
     if (process.env.SHOTS) await mom.waitForTimeout(900), await mom.screenshot({ path: process.env.SHOTS + '/parent.png' });
     // Leaving and coming back asks the parent PIN again.
     await mom.evaluate(() => { location.hash = '#/'; });
@@ -119,7 +133,7 @@ async function main() {
     await mom.waitForSelector('html[data-ready="1"]');
     await mom.click('[data-act="family-parent"]');
     await enterPin(mom, '9999');
-    await mom.waitForSelector('[data-ai-server="ready"]');
+    await mom.waitForSelector('[data-ai-server="ready"]', { state: 'attached' });
     assert.equal(await mom.evaluate(() => KL.ai.configured()), true);
     assert.ok(!(await mom.content()).includes('k'.repeat(40)), 'the key never reaches the browser');
 

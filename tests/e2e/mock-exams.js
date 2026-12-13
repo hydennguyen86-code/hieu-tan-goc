@@ -152,9 +152,10 @@ async function takeExam(page, viewport, examId, opts) {
       await L.assertNoHScroll(page, 'home ' + viewport);
       // 4. parent page: mistake summary shows the test, and the "open early" switch is there and works
       await L.enterParent(page);
-      await page.waitForSelector('[data-view="parent-insights"]');
+      await page.waitForSelector('[data-view="parent-insights"]', { state: 'attached' });
       check(await page.locator('[data-act="mock-early"]').count() >= 1, 'parent can open tests early');
       const kidId = await page.evaluate(() => { const st = window.KL.store, me = st.active(); return Object.keys(st.state.profiles).find((k) => st.state.profiles[k] === me); });
+      await L.reveal(page, '.parent-profile[data-profile="' + kidId + '"] [data-act="mock-early"]');
       await page.locator('.parent-profile[data-profile="' + kidId + '"] [data-act="mock-early"]').check();
       check(await page.evaluate(() => { const p = window.KL.store.active(); return !!(p.mock && p.mock.early === true); }), 'early switch is saved for this learner');
       // 5. "Mở sớm" is on: the tests of February to May open before their month; take them all and see the score

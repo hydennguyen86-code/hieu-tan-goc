@@ -79,6 +79,17 @@ async function enterParent(page, pin) {
   await page.waitForSelector('[data-view="parent"]');
 }
 
+/** Parents' page (js/parent-layout.js): show the child that holds `sel` and open every folded section around it, like a parent would. */
+async function reveal(page, sel) {
+  await page.evaluate((s) => {
+    const el = document.querySelector(s);
+    if (!el) return;
+    const box = el.closest('.parent-profile[data-profile]');
+    if (box && box.hidden) { const tab = document.querySelector('[data-parent-tab="' + box.getAttribute('data-profile') + '"]'); if (tab) tab.click(); }
+    for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  }, sel);
+}
+
 async function next(page) { await page.click('[data-act="step-next"]'); }
 async function waitStep(page, step) { await page.waitForSelector('.step-body[data-step="' + step + '"]'); }
 
@@ -247,4 +258,4 @@ async function forward(url, init, tries = 4) {
     catch (e) { if (!again || i >= tries) throw e; await new Promise((r) => setTimeout(r, 150 * i)); }
   }
 }
-module.exports = { forward, wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };
+module.exports = { reveal, forward, wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };

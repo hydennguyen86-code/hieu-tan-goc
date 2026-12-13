@@ -73,7 +73,7 @@ const COURSES = [['hoahoc7', 'c7-atom-parts'], ['vatly7', 'p7-speed-calc'], ['si
     await L.enterParent(page);
     for (const [course] of COURSES) {
       const report = page.locator('[data-path-report][data-course="' + course + '"][data-path-report="' + learner + '"] [data-report="last-review"]');
-      assert.match(await report.innerText(), /đúng/);
+      assert.match(await report.textContent(), /đúng/);   // folded courses: read the text, not what is painted
       assert.equal(await page.locator('[data-path-report][data-course="' + course + '"]:not([data-path-report="' + learner + '"])').filter({ hasText: /chưa ôn lần nào/ }).count(), 1);
     }
     assert.deepEqual(errors, []);

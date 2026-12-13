@@ -1005,3 +1005,55 @@ html[data-lang="both"] .buddy-steps li .en { display: none; }
 .lesson-extra > summary::after { content: "+"; margin-left: auto; font-size: 1.3em; }
 .lesson-extra[open] > summary::after { content: "−"; }
 .lesson-extra > button { margin-block: 12px; }
+
+/* Skill status, root cause, live skill map and the parents' five answers (js/skill-graph.js, js/today-path.js, js/atlas.js).
+ * Every status has an icon and words; colour only repeats them. */
+.skill-chip { display: inline-flex; align-items: center; gap: .15rem; padding: .05rem .5rem; border-radius: 999px; font-size: .875rem; font-weight: 700; border: 1px solid transparent; white-space: normal; }
+.skill-chip[data-tone="unknown"] { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+.skill-chip[data-tone="once"] { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.skill-chip[data-tone="weak"] { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+.skill-chip[data-tone="hint"] { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.skill-chip[data-tone="solo-once"], .skill-chip[data-tone="solid"] { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.skill-chip[data-tone="retained"] { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+.skill-tag { display: inline-flex; align-items: center; gap: .2rem; font-size: .875rem; font-weight: 700; padding: 0 .45rem; border-radius: 6px; background: var(--soft); }
+.root-cause h4 { margin: 0 0 .25rem; }
+.root-chain { list-style: none; margin: .4rem 0; padding: 0; }
+.root-chain > li { padding: .35rem 0; overflow-wrap: anywhere; }
+.root-chain > li + li { border-top: 1px dashed var(--line); }
+.root-why { font-size: .9rem; margin-bottom: .2rem; }
+.root-arrow { font-weight: 900; margin-right: .3rem; }
+.root-others ul { padding-left: 1.1rem; margin: .3rem 0; }
+.parent-insight { display: grid; gap: .5rem; margin: .5rem 0; }
+.insight-q h4 { margin: .2rem 0; }
+.insight-q .today-skills li { margin: .35rem 0; overflow-wrap: anywhere; }
+.insight-warn { background: #fff7ed; border-radius: var(--radius); padding: .4rem .6rem; }
+.today-report-more summary { cursor: pointer; font-weight: 700; }
+.skill-web .web-skill { padding: .5rem 0; border-top: 1px solid var(--line); }
+.skill-web .web-head { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.skill-web .web-head .btn { margin-left: auto; }
+.web-edges { list-style: none; padding: 0 0 0 .6rem; margin: .3rem 0 0; display: grid; gap: .4rem; }
+.web-edge { border-left: 3px solid var(--line); padding: .2rem .5rem; overflow-wrap: anywhere; }
+.web-edge[data-edge-kind="needs"] { border-left-style: solid; border-left-color: #6366f1; }
+.web-edge[data-edge-kind="link"] { border-left-style: dashed; }
+.web-edge .atlas-note { margin: .15rem 0 .3rem; }
+.web-kind { font-size: .875rem; }
+.parent-insight .small, .root-cause .small, .skill-web .small { font-size: .875rem; }
+.skill-summary { font-size: .875rem; font-weight: 700; }
+
+/* Parents' page layout (js/parent-layout.js): one child at a time, folded sections. */
+.parent-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.parent-tab { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .35rem .8rem; border-radius: 999px; border: 2px solid var(--line); background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.parent-tab[aria-pressed="true"] { border-color: var(--primary, #4f46e5); background: var(--soft); }
+.parent-tab-flag { font-size: .875rem; }
+.parent-overview { margin: .2rem 0 .4rem; }
+.parent-courses { display: grid; gap: .5rem; margin: .5rem 0; }
+.parent-fold { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.parent-fold > summary { cursor: pointer; padding: .6rem .8rem; display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; min-height: 44px; }
+.parent-fold-title { font-weight: 800; }
+.parent-fold-note { font-size: .875rem; color: var(--muted); }
+.parent-fold-body { padding: 0 .8rem .8rem; min-width: 0; }
+.parent-fold .today-report { margin-top: 0; border-top: 0; padding-top: 0; }
+.parent-fold .today-report > h3 { display: none; }
+.parent-profile .parent-fold + .parent-fold { margin-top: .5rem; }
+.parent-page > .parent-fold { background: #fff; }
+.root-cause .btn, .insight-q .btn { border-radius: 16px; text-align: left; white-space: normal; }

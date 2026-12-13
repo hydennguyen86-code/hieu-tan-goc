@@ -99,8 +99,8 @@ async function travel(page, days) {
     check(kept >= 1, '6. follow-up result kept after reload');
     await home(page); await travel(page, 3);
     await L.enterParent(page);
-    const rows = await page.locator('[data-today-parent] li').allInnerTexts();
-    check(rows.some((r) => /hỏi lại câu khác: đúng ngay/.test(r)), '6. parent rows: ' + JSON.stringify(rows));
+    const rows = await page.locator('[data-path-report][data-course="toan7"] [data-insight="retention"] [data-recheck]').evaluateAll((els) => els.map((e) => e.getAttribute('data-recheck') + ' ' + e.textContent));
+    check(rows.some((r) => /^right .*vẫn đúng với câu khác/.test(r)), '6. parent report, question 4: ' + JSON.stringify(rows));
     if (viewport === 'phone') await L.shot(page, 'today-parent-phone');
 
     /* 7: other learners */

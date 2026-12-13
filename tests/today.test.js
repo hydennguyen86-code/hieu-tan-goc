@@ -375,3 +375,4 @@ test('exam result: tagged questions name their lesson for "Xem lại bài"; unta
   delete KL.skillMap.tags['exam:toan7-t2']['m7-mono-div'];   // a topic without a lesson: no "Xem lại bài"
   assert.equal(KL.mockExams.items(KL.mockExams.get('toan7-t2')).find((it) => it.key === 'm7-mono-div').review, null);
 });
+
