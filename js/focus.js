@@ -1,9 +1,10 @@
-/* Focus mode for touch screens (iPad, iPhone): once a child opens a lesson, the screen shows that lesson only.
+/* How a lesson works on touch screens (iPad, iPhone), by default, with no switch: once a child opens a lesson, the screen shows that lesson only.
  *  - The app header, subject bar and step dots are hidden or inert; the home button becomes "Exit", which asks first.
  *  - Questions in Practice and Apply come one per screen with "Next question" (lesson-view.js asks KL.focus.paged()).
  *  - Leaving the lesson any other way (swipe back, a link to another lesson, a video that opens a new tab) asks first.
  *  - CSS (css/focus.css) stops pull-to-refresh, double-tap zoom and long-press menus while the lesson is open.
- * On by default where the main pointer is a finger; KL.focus.setPref('on'|'off'|'auto') overrides it (localStorage).
+ * Always on where the main pointer is a finger; desktops with a mouse keep the page as it was. There is no setting for children
+ * or parents. localStorage 'kl-focus' = 'on' | 'off' exists only so tests and screenshots can force one layout.
  */
 (function (root) {
   'use strict';

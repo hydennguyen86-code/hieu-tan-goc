@@ -1,4 +1,4 @@
-/* Focus mode on touch screens (js/focus.js): a lesson shows that lesson only, one question per screen, and nothing leaves it by accident.
+/* Lessons on touch screens (js/focus.js, always on, no switch): a lesson shows that lesson only, one question per screen, and nothing leaves it by accident.
  *  1. iPhone (375×812, touch), grade 3: no app header; Exit asks first ("Keep learning" stays); a swipe back (history back) to home
  *     keeps the lesson on screen and asks; a link out of the app asks; the whole lesson can be done with "Next question".
  *     The question's picture stays on screen while the child scrolls to the answers.

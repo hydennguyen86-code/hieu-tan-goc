@@ -18,7 +18,7 @@ const FLOWS = [
   ['mock-exams', 'đề thi thử: làm, nộp, xem lại'],
   ['family', 'chế độ gia đình: PIN, đồng bộ hai máy'],
   ['resilience', 'tải lại giữa bài, mất mạng rồi có lại, máy thứ hai, sao lưu và phục hồi'],
-  ['focus-mode', 'iPad/iPhone: học tập trung một bài, từng câu một, thoát và vuốt lùi đều hỏi lại'],
+  ['focus-mode', 'iPad/iPhone: vào bài chỉ thấy bài đó, từng câu một, thoát và vuốt lùi đều hỏi lại'],
   ['path-a11y', 'bàn phím, chữ 200 %, 390 px, không cần kéo thả'],
   ['keep-right', 'xếp nhóm, sắp thứ tự: làm lại chỉ sửa mục sai, mục đúng được giữ (cả khi tải lại)'],
   ['fig-font', 'chữ trong hình và widget Toán 4–9 cao ≥ 14px trên điện thoại']
