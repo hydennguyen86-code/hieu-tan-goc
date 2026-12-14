@@ -1730,7 +1730,7 @@ window.KL.synthesisContent = [
           "vi": "Cùng đi 2 km từ cổng trường",
           "en": "Travel 2 km from the school gate"
         },
-        "badge": "2 km = 2 000 m"
+        "badge": "2 km = 2 000 m"
       }
     ],
     [
@@ -1802,23 +1802,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Từ cổng trường, nhà Nam cách 1 km về phía Tây, còn hiệu sách cách 1 km về phía Nam. Chỉ biết một nơi cách cổng trường 1 km, em có chắc tìm đúng hiệu sách không?",
-      "en": "From the school gate, Nam’s house is 1 km West and the bookstore is 1 km South. Knowing only that a place is 1 km from the gate, can you be sure you will find the bookstore?"
+      "vi": "Từ trường học, Minh đi 3 km về phía Đông đến công viên, rồi quay theo hướng Tây đi 7 km trên cùng con đường thẳng đó. Lúc này Minh ở đâu so với trường học?",
+      "en": "From school, Minh walks 3 km east to the park, then turns west and walks 7 km along the same straight road. Where is Minh relative to the school now?"
     },
     "choices": [
       {
-        "vi": "Chắc chắn tìm đúng, vì chỉ cần đo đúng 1 km",
-        "en": "Yes, measuring exactly 1 km is enough"
+        "vi": "Ở phía Đông trường học, cách trường 10 000 m",
+        "en": "East of the school, 10,000 m away"
       },
       {
-        "vi": "Chưa chắc, vì còn phải biết đi về phía Nam",
-        "en": "No, you must also know to head South"
+        "vi": "Ở phía Tây trường học, cách trường 4 000 m",
+        "en": "West of the school, 4,000 m away"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Cả nhà Nam và hiệu sách đều cách cổng trường 1 km nhưng nằm ở hai hướng khác nhau. Muốn tới đúng hiệu sách, em cần biết cả khoảng cách 1 km lẫn phương Nam.",
-      "en": "Both Nam’s house and the bookstore are 1 km from the gate in different directions. Reaching the bookstore requires knowing both the 1 km distance and the South direction."
+      "vi": "Phía Đông và phía Tây là hai hướng ngược nhau nên Minh đi ngược qua trường 3 km và đi tiếp 7 - 3 = 4 km = 4 000 m về phía Tây. Chọn 10 000 m về phía Đông là sai vì cộng gộp hai quãng đường ngược hướng.",
+      "en": "East and west are opposite directions, so Minh passes back through the school after 3 km and goes 7 - 3 = 4 km = 4,000 m west. Choosing 10,000 m east is wrong because it adds two distances in opposite directions."
     }
   },
   "art": {
@@ -4916,23 +4916,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trên đoạn từ 0 đến 1 cm của một thước có tất cả 5 vạch chia đều nhau (tính cả vạch 0 và vạch 1). Độ dài mỗi khoảng nhỏ là bao nhiêu?",
-      "en": "Between 0 and 1 cm on a ruler there are 5 equally spaced ticks in total (including 0 and 1). How long is each small interval?"
+      "vi": "Khoa quan sát một chiếc thước kẻ và thấy đoạn từ vạch 2 cm đến vạch 4 cm có đúng 9 vạch chia đều nhau (tính cả hai đầu). Hỏi độ chia nhỏ nhất (ĐCNN) của chiếc thước đó là bao nhiêu?",
+      "en": "Khoa looks at a ruler and sees that the segment from the 2 cm mark to the 4 cm mark has exactly 9 evenly spaced marks (including both ends). What is the smallest division of that ruler?"
     },
     "choices": [
       {
-        "vi": "1/4 cm (0,25 cm), vì 5 vạch tạo thành 4 khoảng bằng nhau",
-        "en": "1/4 cm (0.25 cm), because 5 ticks form 4 equal intervals"
+        "vi": "0,25 cm",
+        "en": "0.25 cm"
       },
       {
-        "vi": "1/5 cm (0,2 cm), vì trên đoạn đó đếm được tất cả 5 vạch",
-        "en": "1/5 cm (0.2 cm), because there are 5 ticks in total"
+        "vi": "2/9 cm",
+        "en": "2/9 cm"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Độ dài mỗi khoảng nhỏ tính theo số khoảng giữa các vạch liên tiếp, không tính theo số vạch. Năm vạch (kể cả vạch 0 và vạch 1) tạo ra 5 − 1 = 4 khoảng bằng nhau, nên mỗi khoảng dài 1/4 cm = 0,25 cm.",
-      "en": "Each division depends on the intervals between ticks, not the tick count. Five ticks (including 0 and 1) create 5 − 1 = 4 equal intervals, so each interval is 1/4 cm = 0.25 cm."
+      "vi": "Đoạn từ vạch 2 cm đến vạch 4 cm dài 2 cm, còn 9 vạch chia đều tạo thành 8 khoảng bằng nhau. Do đó ĐCNN của thước là 2/8 = 0,25 cm; đáp án 2/9 cm là sai vì đã lấy số vạch chia thay cho số khoảng.",
+      "en": "The segment from 2 cm to 4 cm is 2 cm long, and 9 evenly spaced marks form 8 equal intervals. Thus the ruler's smallest division is 2/8 = 0.25 cm; 2/9 cm is wrong because it divides by the number of marks instead of intervals."
     }
   },
   "art": {
@@ -6723,23 +6723,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Muốn kiểm tra ánh sáng có giúp cây đậu cao nhanh hơn không, nhóm A đặt hai chậu cùng lượng nước ở chỗ sáng và chỗ tối, còn nhóm B đặt chậu ở chỗ sáng nhưng tưới gấp đôi nước. Kết luận của nhóm nào đáng tin hơn?",
-      "en": "To test whether light helps bean plants grow taller, Group A gives equal water to pots in light and dark, while Group B gives the lit pot twice as much water. Whose conclusion is more trustworthy?"
+      "vi": "Hai nhóm học sinh đo thời gian tan muối ăn trong nước ở nhiệt độ 25 °C và 75 °C rồi vẽ biểu đồ so sánh. Nhóm A dùng cùng lượng nước, cùng lượng muối và đều không khuấy để giữ nguyên các điều kiện khác, còn Nhóm B khuấy mạnh thêm cốc nước 75 °C nên muối tan nhanh hơn hẳn. Kết luận về ảnh hưởng của nhiệt độ từ biểu đồ của nhóm nào đáng tin cậy hơn?",
+      "en": "Two student groups measure how long table salt takes to dissolve in water at 25 °C and 75 °C, then plot a comparison chart. Group A uses the same amounts of water and salt without stirring to keep all other conditions constant, while Group B also stirs the 75 °C cup vigorously so the salt dissolves much faster. Whose chart supports a more reliable conclusion about the effect of temperature?"
     },
     "choices": [
       {
-        "vi": "Nhóm A, vì chỉ thay đổi ánh sáng và giữ nguyên lượng nước",
-        "en": "Group A, because only light is changed while water is held constant"
+        "vi": "Nhóm A",
+        "en": "Group A"
       },
       {
-        "vi": "Nhóm B, vì chậu ở chỗ sáng cao vượt trội hơn hẳn trên biểu đồ",
-        "en": "Group B, because the lit plant's bar looks much taller on the chart"
+        "vi": "Nhóm B",
+        "en": "Group B"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Nhóm B thay đổi cùng lúc cả ánh sáng và lượng nước nên không thể biết cây cao hơn là nhờ ánh sáng hay nhờ nhiều nước hơn. Nhóm A kiểm soát lượng nước như nhau nên phép so sánh mới công bằng và đáng tin.",
-      "en": "Group B changes both light and water at once, so you cannot tell which factor caused the extra growth. Group A holds water constant, making the comparison fair and trustworthy."
+      "vi": "Thí nghiệm công bằng chỉ thay đổi duy nhất yếu tố nhiệt độ và giữ nguyên các điều kiện khác, nên dữ liệu biểu đồ của Nhóm A phản ánh đúng ảnh hưởng của nhiệt độ. Phương án Nhóm B sai vì nhóm này thay đổi đồng thời cả nhiệt độ lẫn thao tác khuấy, khiến biểu đồ không tách riêng được nguyên nhân nào làm muối tan nhanh hơn.",
+      "en": "A fair test changes only temperature while keeping all other conditions constant, so Group A's chart accurately reflects the effect of temperature. The Group B option is wrong because they changed both temperature and stirring at the same time, so the chart cannot separate which factor made the salt dissolve faster."
     }
   },
   "art": {
@@ -7903,23 +7903,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trên đồ thị minh họa, lúc t = 3 phút chân dừng chạy (140 nhịp/phút), đến t = 4 phút nhịp tim còn 115 nhịp/phút (mức ban đầu là 80 nhịp/phút). Nhận xét nào đúng?",
-      "en": "In the sample graph, running stops at t = 3 min (140 bpm) and by t = 4 min heart rate is 115 bpm (baseline is 80 bpm). Which statement is right?"
+      "vi": "Nhịp tim lúc nghỉ của Hà là 72 lần/phút. Sau khi chạy nhanh trên sân, Hà dừng lại ở phút thứ 5 khi tim đập 152 lần/phút; đến phút thứ 6, đồ thị cho thấy nhịp tim giảm còn 126 lần/phút. Hỏi đến phút thứ 7, nhịp tim của Hà trên đồ thị sẽ thay đổi như thế nào?",
+      "en": "Ha's resting heart rate is 72 beats/min. After sprinting on the field, Ha stops at minute 5 with a heart rate of 152 beats/min; by minute 6, the graph shows it drops to 126 beats/min. How will Ha's heart rate change on the graph by minute 7?"
     },
     "choices": [
       {
-        "vi": "Nhịp tim đã giảm nên cơ thể đã hồi phục hoàn toàn về mức ban đầu",
-        "en": "Heart rate dropped, so the body has already returned to baseline"
+        "vi": "Tụt ngay về mức nghỉ 72 lần/phút vì cơ chân đã ngừng co",
+        "en": "Drops immediately to 72 beats/min because leg muscles stopped contracting"
       },
       {
-        "vi": "Nhịp tim đang giảm dần nhưng vẫn cao hơn mức ban đầu 35 nhịp/phút",
-        "en": "Heart rate is decreasing yet still sits 35 bpm above baseline"
+        "vi": "Tiếp tục giảm dần về gần mức nghỉ 72 lần/phút để cơ thể hồi phục",
+        "en": "Continues decreasing gradually toward 72 beats/min as the body recovers"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Từ phút thứ 3 đến phút thứ 4, nhịp tim giảm 140 − 115 = 25 nhịp/phút (xu hướng đang giảm), nhưng 115 vẫn lớn hơn mức ban đầu 80 tới 35 nhịp/phút nên chưa trở về mức nghỉ.",
-      "en": "From minute 3 to 4, heart rate falls by 140 − 115 = 25 bpm (decreasing), yet 115 is still 35 bpm above the 80 bpm baseline, so recovery is not finished."
+      "vi": "Từ phút thứ 5 đến phút thứ 6, nhịp tim giảm 26 lần/phút nhưng vẫn cao hơn mức nghỉ 54 lần/phút. Sau khi chạy, cơ thể cần thời gian hồi phục dần để lấy O₂ và thải CO₂, nên ở phút thứ 7 đường đồ thị tiếp tục giảm dần chứ không tụt ngay về 72 lần/phút.",
+      "en": "From minute 5 to minute 6, the heart rate drops by 26 beats/min yet remains 54 beats/min above resting level. After running, the body needs time to recover gradually by taking in O₂ and releasing CO₂, so at minute 7 the graph continues decreasing gradually rather than dropping immediately to 72 beats/min."
     }
   },
   "art": {
@@ -8445,10 +8445,10 @@ window.KL.synthesisContent = [
         "lesson": "p7-speed",
         "tone": "violet",
         "label": {
-          "vi": "Bình đi đường vòng 1 200 m nhanh hơn, 80 m/phút",
+          "vi": "Bình đi đường vòng 1 200 m nhanh hơn, 80 m/phút",
           "en": "Binh takes the 1,200 m detour faster, at 80 m/min"
         },
-        "badge": "1 200 m · 80 m/phút"
+        "badge": "1 200 m · 80 m/phút"
       }
     ],
     [
@@ -8468,7 +8468,7 @@ window.KL.synthesisContent = [
           "vi": "Đường của Bình dốc hơn, nhưng Bình mất 15 phút",
           "en": "Bình’s line is steeper, but his trip takes 15 minutes"
         },
-        "badge": "1 200 : 80 = 15 phút"
+        "badge": "1 200 : 80 = 15 phút"
       }
     ],
     [
@@ -8490,7 +8490,7 @@ window.KL.synthesisContent = [
           "vi": "Đường dài gấp đôi cần tốc độ gấp đôi mới đến cùng lúc",
           "en": "Twice the path length requires twice the speed to tie"
         },
-        "badge": "1 200 : 10 = 120 m/phút"
+        "badge": "1 200 : 10 = 120 m/phút"
       }
     ]
   ],
@@ -8533,28 +8533,28 @@ window.KL.synthesisContent = [
     ]
   ],
   "note": {
-    "vi": "Khoảng cách thẳng giữa A và B là 600 m, nhưng quãng đường thực đi phụ thuộc tuyến đường mỗi bạn chọn. Dù Bình đi đều nhanh hơn An (80 > 60 m/phút) và không hề nghỉ, đường vòng 1 200 m dài gấp đôi nên Bình mất 15 phút, chậm hơn An 5 phút. Đây là bài toán minh họa trên giấy, không cần thử nghiệm ngoài đường.",
+    "vi": "Khoảng cách thẳng giữa A và B là 600 m, nhưng quãng đường thực đi phụ thuộc tuyến đường mỗi bạn chọn. Dù Bình đi đều nhanh hơn An (80 > 60 m/phút) và không hề nghỉ, đường vòng 1 200 m dài gấp đôi nên Bình mất 15 phút, chậm hơn An 5 phút. Đây là bài toán minh họa trên giấy, không cần thử nghiệm ngoài đường.",
     "en": "The straight-line distance from A to B is 600 m, yet actual path length depends on the route chosen. Even though Binh moves steadily faster than An (80 > 60 m/min) with no stops, the 1,200 m detour is twice as long and takes 15 minutes—5 minutes longer than An."
   },
   "check": {
     "question": {
-      "vi": "Giữ nguyên đường thẳng 600 m của An (đi đều 60 m/phút, hết 10 phút) và đường vòng 1 200 m của Bình. Muốn đến đích B cùng lúc với An mà không nghỉ, Bình cần đi đều với tốc độ bao nhiêu?",
-      "en": "Keeping An's 600 m straight route (60 m/min, 10 min) and Binh's 1,200 m detour, what steady speed must Binh keep to arrive at B at the exact same time as An?"
+      "vi": "Trên đường chạy thẳng, An và Bình cùng xuất phát và chạy không nghỉ. An chạy 700 m với tốc độ 50 m/phút; Bình chạy 1 050 m với tốc độ 75 m/phút nên hai bạn về đích cùng lúc. Nếu đường chạy của Bình kéo dài thành 1 400 m mà vẫn muốn về đích cùng lúc với An, tốc độ của Bình phải là bao nhiêu?",
+      "en": "On straight tracks, An and Binh start together and run without stopping. An runs 700 m at 50 m/min and Binh runs 1,050 m at 75 m/min, so they finish together. If Binh's track is extended to 1,400 m and they still finish together, what speed must Binh run at?"
     },
     "choices": [
       {
-        "vi": "120 m/phút, vì quãng đường dài gấp đôi nên tốc độ cũng phải gấp đôi",
-        "en": "120 m/min, because twice the path length requires twice the speed"
+        "vi": "100 m/phút",
+        "en": "100 m/min"
       },
       {
-        "vi": "70 m/phút, vì chỉ cần đi nhanh hơn An 10 m/phút là bù được đường vòng",
-        "en": "70 m/min, because going 10 m/min faster than An makes up for the detour"
+        "vi": "150 m/phút",
+        "en": "150 m/min"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Để đi hết 1 200 m trong đúng 10 phút, tốc độ cần đạt là 1 200 : 10 = 120 m/phút (gấp đôi tốc độ 60 m/phút của An). Nếu chỉ đi 70 m/phút thì Bình mất hơn 17 phút nên vẫn đến sau.",
-      "en": "Covering 1,200 m in exactly 10 minutes requires 1,200 ÷ 10 = 120 m/min (double An's 60 m/min). At 70 m/min Binh would need over 17 minutes and still arrive later."
+      "vi": "An chạy hết 700 : 50 = 14 phút; cùng thời gian nên tốc độ tỉ lệ thuận với quãng đường, suy ra Bình cần chạy 1 400 : 14 = 100 m/phút (gấp đôi tốc độ của An). Chọn 150 m/phút là sai vì nhân đôi nhầm tốc độ cũ 75 m/phút của Bình.",
+      "en": "An takes 700 / 50 = 14 min; for the same time, speed is directly proportional to distance, so Binh needs 1,400 / 14 = 100 m/min (twice An's speed). Choosing 150 m/min is wrong because it mistakenly doubles Binh's old speed of 75 m/min."
     }
   },
   "art": {
@@ -8847,23 +8847,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Đang úp thẳng cốc hình trụ chia 4 phần bằng nhau trong chậu nước, con nghiêng cốc cho bọt khí thoát ra đến khi nước chiếm đúng 3/4 cốc. Phần cốc còn chứa khí lúc này là bao nhiêu?",
-      "en": "A cylindrical cup split into 4 equal parts is pushed into water, then tilted until bubbles escape and water fills exactly 3/4 of the cup. What fraction of the cup still holds air?"
+      "vi": "Lan úp ngược một chiếc cốc thủy tinh chia thành 7 phần bằng nhau xuống chậu nước rồi nghiêng nhẹ để không khí thoát ra ngoài. Sau đó, Lan thấy không khí bên trong cốc chỉ còn chiếm 2/7 chiếc cốc. Hỏi lúc này nước đang chiếm mấy phần của chiếc cốc?",
+      "en": "Lan inverts a glass cup divided into 7 equal parts into a basin of water and tilts it slightly to let air escape. Afterward, Lan sees that air inside the cup occupies only 2/7 of the cup. What fraction of the cup does water occupy now?"
     },
     "choices": [
       {
-        "vi": "1/4 cốc, vì 3 phần đã có nước nên còn 1 trong 4 phần bằng nhau chứa khí",
-        "en": "1/4 of the cup, because 3 parts hold water leaving 1 of 4 equal parts for air"
+        "vi": "5/7 chiếc cốc",
+        "en": "5/7 of the cup"
       },
       {
-        "vi": "1/3 cốc, vì lấy 1 phần còn khí chia cho 3 phần đã có nước",
-        "en": "1/3 of the cup, comparing 1 air part against the 3 water parts"
+        "vi": "2/7 chiếc cốc",
+        "en": "2/7 of the cup"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Mẫu số của phân số phải đếm tất cả 4 phần bằng nhau của cả cốc, không chỉ đếm 3 phần nước. Khi nước chiếm 3/4 cốc thì phần còn khí là 1/4 cốc.",
-      "en": "The denominator must count all 4 equal parts of the whole cup, not just the 3 water parts. With 3/4 filled by water, 1/4 holds air."
+      "vi": "Khi không khí thoát ra, nước tràn vào đúng phần chỗ trống còn lại nên nước và không khí lấp đầy 7/7 chiếc cốc. Vì không khí còn chiếm 2/7 cốc nên nước chiếm 7/7 − 2/7 = 5/7 chiếc cốc; chọn 2/7 là nhầm phần không khí còn lại với phần nước.",
+      "en": "As air escapes, water fills the remaining space, so air and water together make up 7/7 of the cup. Since air still occupies 2/7 of the cup, water occupies 7/7 − 2/7 = 5/7 of the cup; choosing 2/7 confuses the remaining air with the water."
     }
   },
   "art": {
@@ -9607,23 +9607,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Một cốc nước tinh khiết ở áp suất thường đang có nhiệt độ 3 °C. Nếu nhiệt độ giảm đi 5 °C, nhiệt độ mới là bao nhiêu và nước có đông đặc hoàn toàn ngay lúc vừa chạm 0 °C không?",
-      "en": "A cup of pure water at normal pressure is at 3 °C. If the temperature drops by 5 °C, what is the new temperature, and does all the water freeze completely the instant it hits 0 °C?"
+      "vi": "Ở áp suất thường, Minh lấy một mẫu nước đá tinh khiết đang ở −11 °C rồi đun nóng để nhiệt độ trên thang nhiệt kế chia đều vượt lên cao hơn mốc tan của nước đá tinh khiết 4 °C. Hỏi Minh đã làm nhiệt độ của mẫu tăng thêm bao nhiêu độ C?",
+      "en": "At standard atmospheric pressure, Minh takes a sample of pure ice at −11 °C and heats it until its temperature on an evenly divided thermometer scale rises 4 °C above the melting point of pure ice. By how many degrees Celsius did Minh raise the sample's temperature?"
     },
     "choices": [
       {
-        "vi": "Nhiệt độ mới là 2 °C, và nước đông đặc hoàn toàn ngay khoảnh khắc vừa chạm 0 °C",
-        "en": "The new temperature is 2 °C, and all the water freezes completely the moment it touches 0 °C"
+        "vi": "7 °C",
+        "en": "7 °C"
       },
       {
-        "vi": "Nhiệt độ mới là −2 °C, và lúc vừa chạm 0 °C nước chưa đông đặc hết ngay mà cần tiếp tục toả nhiệt",
-        "en": "The new temperature is −2 °C, and upon touching 0 °C it does not freeze completely right away without losing more heat"
+        "vi": "15 °C",
+        "en": "15 °C"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Giảm 5 °C từ 3 °C là 3 − 5 = 3 + (−5) = −2 °C. Ở áp suất thường, nước tinh khiết bắt đầu đông đặc ở 0 °C và giữ nguyên 0 °C trong lúc tiếp tục toả nhiệt chuyển thể; chạm 0 °C không làm nước đóng băng tức thì.",
-      "en": "Dropping 5 °C from 3 °C gives 3 − 5 = 3 + (−5) = −2 °C. At normal pressure, pure water freezes at 0 °C while staying at 0 °C as it keeps releasing heat; reaching 0 °C does not freeze it instantaneously."
+      "vi": "Ở áp suất thường, mốc tan của nước đá tinh khiết là 0 °C nên nhiệt độ cuối cùng là +4 °C. Trên thang nhiệt kế chia đều, độ tăng nhiệt độ là 4 − (−11) = 15 °C; chọn 7 °C là tính nhẩm 11 − 4, quên cộng thêm phần nhiệt độ vượt qua mốc 0 °C.",
+      "en": "At standard atmospheric pressure, pure ice melts at 0 °C, so the final temperature is +4 °C. On an evenly divided thermometer scale, the temperature rise is 4 − (−11) = 15 °C; choosing 7 °C mistakenly computes 11 − 4 instead of crossing the 0 °C mark."
     }
   },
   "art": {
@@ -10671,23 +10671,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Có 4 con gà và thỏ, tổng cộng 12 chân. Nhóm nào đúng?",
-      "en": "Four chickens and rabbits have 12 legs altogether. Which group fits?"
+      "vi": "Trong một chuồng chỉ nuôi gà và thỏ, Lan đếm được tất cả 8 cái cánh và 36 cái chân. Hỏi trong chuồng có bao nhiêu con gà và bao nhiêu con thỏ?",
+      "en": "In a pen with only chickens and rabbits, Lan counts 8 wings and 36 legs in total. How many chickens and how many rabbits are in the pen?"
     },
     "choices": [
       {
-        "vi": "3 gà và 1 thỏ",
-        "en": "3 chickens and 1 rabbit"
+        "vi": "4 con gà và 9 con thỏ",
+        "en": "4 chickens and 9 rabbits"
       },
       {
-        "vi": "2 gà và 2 thỏ",
-        "en": "2 chickens and 2 rabbits"
+        "vi": "4 con gà và 7 con thỏ",
+        "en": "4 chickens and 7 rabbits"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Hai gà có 4 chân, hai thỏ có 8 chân. Tổng là 12. Ba gà và một thỏ chỉ có 10 chân.",
-      "en": "Two chickens have 4 legs and two rabbits have 8, making 12. Three chickens and one rabbit have only 10."
+      "vi": "Chỉ gà mới có cánh (2 cánh/con) nên có 8 : 2 = 4 con gà, tương ứng 4 × 2 = 8 cái chân; số chân thỏ là 36 - 8 = 28, suy ra có 28 : 4 = 7 con thỏ. Chọn 9 con thỏ là sai vì lấy cả 36 chân chia cho 4 mà quên trừ chân gà.",
+      "en": "Only chickens have wings (2 each), so there are 8 / 2 = 4 chickens with 4 × 2 = 8 legs; the remaining 36 - 8 = 28 legs belong to 28 / 4 = 7 rabbits. Choosing 9 rabbits is wrong because it divides all 36 legs by 4 without subtracting the chickens' legs."
     }
   },
   "art": {
@@ -13941,8 +13941,8 @@ window.KL.synthesisContent = [
         "lesson": "m3-measure",
         "tone": "peach",
         "label": {
-          "vi": "Hai đoạn 600 m thành 1 200 m",
-          "en": "Two 600 m segments total 1 200 m"
+          "vi": "Hai đoạn 600 m thành 1 200 m",
+          "en": "Two 600 m segments total 1 200 m"
         },
         "badge": {
           "vi": "Đo độ dài",
@@ -13953,8 +13953,8 @@ window.KL.synthesisContent = [
         "lesson": "m3-km",
         "tone": "violet",
         "label": {
-          "vi": "1 km bằng đúng 1 000 m",
-          "en": "1 km equals exactly 1 000 m"
+          "vi": "1 km bằng đúng 1 000 m",
+          "en": "1 km equals exactly 1 000 m"
         },
         "badge": {
           "vi": "Ki-lô-mét",
@@ -14000,38 +14000,38 @@ window.KL.synthesisContent = [
     ],
     [
       {
-        "vi": "1 200 m dài hơn 800 m",
-        "en": "1 200 m is longer than 800 m"
+        "vi": "1 200 m dài hơn 800 m",
+        "en": "1 200 m is longer than 800 m"
       },
       {
-        "vi": "Hơn 1 000 m là hơn 1 km",
-        "en": "Over 1 000 m is over 1 km"
+        "vi": "Hơn 1 000 m là hơn 1 km",
+        "en": "Over 1 000 m is over 1 km"
       }
     ]
   ],
   "note": {
-    "vi": "Số liệu 800 m và 1 200 m là số liệu minh hoạ giả định để so sánh đường vòng an toàn quanh đồi với khoảng cách chim bay đo trên bản đồ.",
-    "en": "The values 800 m and 1 200 m are illustrative hypothetical numbers comparing a safe winding road around a hill with the straight-line map distance."
+    "vi": "Số liệu 800 m và 1 200 m là số liệu minh hoạ giả định để so sánh đường vòng an toàn quanh đồi với khoảng cách chim bay đo trên bản đồ.",
+    "en": "The values 800 m and 1 200 m are illustrative hypothetical numbers comparing a safe winding road around a hill with the straight-line map distance."
   },
   "check": {
     "question": {
-      "vi": "Trên bản đồ, nhà An cách trường 700 m theo đường thẳng. Đường vòng an toàn quanh đồi gồm hai đoạn 450 m và 550 m. Quãng đường An đi dài bao nhiêu?",
-      "en": "On a map, An's home is 700 m from school in a straight line. The safe road around the hill has two segments of 450 m and 550 m. How long is An's trip?"
+      "vi": "Nhìn qua đồi, Huy thấy trường ngay trước mắt cách 1 500 m, nhưng phải đi đường an toàn uốn quanh chân đồi gồm hai đoạn 950 m và 1 450 m. Quãng đường an toàn Huy phải đi dài bao nhiêu?",
+      "en": "Looking across the hill, Huy sees the school right ahead 1,500 m away, but must take the safe road winding around the foot of the hill in two stretches of 950 m and 1,450 m. How long is the safe route Huy must take?"
     },
     "choices": [
       {
-        "vi": "Dài đúng 1 km theo đường vòng quanh đồi",
-        "en": "Exactly 1 km along the road around the hill"
+        "vi": "2 km 400 m",
+        "en": "2 km 400 m"
       },
       {
-        "vi": "Dài đúng 700 m theo đường thẳng bản đồ",
-        "en": "Exactly 700 m along the straight map line"
+        "vi": "2 km 300 m",
+        "en": "2 km 300 m"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "An đi hết hai đoạn đường vòng 450 m cộng 550 m bằng 1 000 m, đúng bằng 1 km. Đoạn 700 m chỉ là khoảng cách chim bay đo trên bản đồ, không đi băng qua đồi.",
-      "en": "An travels both winding road segments of 450 m plus 550 m, totaling 1 000 m or 1 km. The 700 m line only measures straight map distance and is not a path over the hill."
+      "vi": "Do đồi dốc nên Huy không băng thẳng 1 500 m mà đi đường an toàn quanh chân đồi dài 950 + 1 450 = 2 400 m = 2 km 400 m. Chọn 2 km 300 m là sai vì cộng 950 + 1 450 bị quên nhớ 1 trăm từ 50 + 50 = 100.",
+      "en": "Because the hill is steep, Huy cannot cut straight across 1,500 m and must follow the safe road around the base: 950 + 1,450 = 2,400 m = 2 km 400 m. Choosing 2 km 300 m is wrong because it forgets to carry 100 from 50 + 50 = 100."
     }
   },
   "art": {
@@ -14319,23 +14319,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Ban đầu, hơi nước chiếm 1/8 tổng lượng nước. Thêm 2/8 bay hơi và 1/8 ngưng tụ. Hơi nước giờ chiếm bao nhiêu?",
-      "en": "At first, 1/8 of all the water is vapor. Another 2/8 evaporates and 1/8 condenses. What fraction is vapor now?"
+      "vi": "Nam đặt một bình đậy kín chứa lượng nước chia thành 10 phần bằng nhau ra ngoài nắng. Một lúc sau, Nam thấy 4/10 lượng nước ở đáy bình và 3/10 lượng nước ngưng tụ trên nắp bình. Vì hơi nước không thoát ra ngoài, hỏi lượng hơi nước trong không khí bên trong bình chiếm mấy phần lượng nước ban đầu?",
+      "en": "Nam places a sealed container holding water divided into 10 equal parts out in the sun. After a while, Nam sees 4/10 of the water at the bottom and 3/10 condensed on the lid. Since water vapor cannot escape outside, what fraction of the initial water is now water vapor in the air inside the container?"
     },
     "choices": [
       {
-        "vi": "3/8 tổng khối lượng nước",
-        "en": "3/8 of the total water mass"
+        "vi": "7/10 lượng nước ban đầu",
+        "en": "7/10 of the initial water"
       },
       {
-        "vi": "2/8 tổng khối lượng nước",
-        "en": "2/8 of the total water mass"
+        "vi": "3/10 lượng nước ban đầu",
+        "en": "3/10 of the initial water"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Bay hơi làm tăng lượng hơi, ngưng tụ làm giảm. Ta có 1/8 + 2/8 − 1/8 = 2/8. Kiểm lại cả bình gồm 3/8 ở đáy, 3/8 trên nắp và 2/8 ở dạng hơi, vừa đủ 8/8.",
-      "en": "Evaporation adds vapor and condensation removes it. So 1/8 + 2/8 − 1/8 = 2/8. The bottom, lid and vapor account for 3/8 + 3/8 + 2/8 = 8/8."
+      "vi": "Vì bình đậy kín nên nước chỉ bay hơi và ngưng tụ bên trong, không thoát ra ngoài; tổng lượng nước vẫn là 10/10. Hai phần nhìn thấy gồm 4/10 + 3/10 = 7/10, nên lượng hơi nước còn lại chiếm 10/10 − 7/10 = 3/10 lượng nước ban đầu; chọn 7/10 là nhầm tổng phần nhìn thấy với phần hơi nước.",
+      "en": "Because the container is sealed, water only evaporates and condenses inside without escaping, so the total remains 10/10. The two visible parts total 4/10 + 3/10 = 7/10, leaving 10/10 − 7/10 = 3/10 of the initial water as water vapor; choosing 7/10 confuses the visible water with the vapor."
     }
   },
   "art": {
@@ -14775,23 +14775,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trong không khí lặng có tốc độ truyền âm 340 m/s và bỏ qua phản xạ, hai bạn A và B đứng cách nhau 100 m. Người ta dời trống T khỏi đường trung trực AB sang vị trí cách B 51 m và cách A 119 m. Khi đánh một tiếng trống, ai nghe trước và sớm hơn bao lâu?",
-      "en": "In still air with a sound speed of 340 m/s and no echoes, students A and B stand 100 m apart. The drum T is moved off the perpendicular bisector of AB to a spot 51 m from B and 119 m from A. When struck once, who hears it first and by how much?"
+      "vi": "Ban đầu trống đặt trên đường trung trực của đoạn thẳng AB nên hai bạn A và B nghe tiếng trống cùng lúc. Nếu dời trống lại gần A hơn để cách A 68 m và cách B 170 m (tốc độ sóng âm là 340 m/s), hai bạn sẽ nghe tiếng trống chênh nhau thế nào?",
+      "en": "Initially, a drum sits on the perpendicular bisector of segment AB so students A and B hear it at the same time. If the drum is moved closer to A so it is 68 m from A and 170 m from B (speed of sound is 340 m/s), what is the difference in when they hear the drum?"
     },
     "choices": [
       {
-        "vi": "Bạn B nghe trước bạn A đúng 0,5 giây",
-        "en": "Student B hears it 0.5 second before student A"
+        "vi": "Bạn A nghe sớm hơn bạn B 0,7 s",
+        "en": "Student A hears it 0.7 s earlier than B"
       },
       {
-        "vi": "Bạn B nghe trước bạn A đúng 0,2 giây",
-        "en": "Student B hears it 0.2 second before student A"
+        "vi": "Bạn A nghe sớm hơn bạn B 0,3 s",
+        "en": "Student A hears it 0.3 s earlier than B"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Âm truyền thẳng cùng tốc độ 340 m/s nên thời gian tới B là 51 / 340 = 0,15 giây và tới A là 119 / 340 = 0,35 giây. Vì TB ngắn hơn TA nên bạn B nghe trước bạn A một khoảng 0,35 - 0,15 = 0,2 giây. Đáp án 0,5 giây sai do cộng nhầm hai thời gian 0,15 + 0,35 thay vì trừ.",
-      "en": "Sound travels straight at 340 m/s, so it takes 51 / 340 = 0.15 s to reach B and 119 / 340 = 0.35 s to reach A. Since TB is shorter than TA, student B hears it 0.35 - 0.15 = 0.2 second before student A. The choice 0.5 second is wrong because it adds 0.15 + 0.35 instead of subtracting."
+      "vi": "Sóng âm chạm tai A sau 68 : 340 = 0,2 s và chạm tai B sau 170 : 340 = 0,5 s nên bạn A nghe sớm hơn bạn B là 0,5 - 0,2 = 0,3 s. Chọn 0,7 s là sai vì cộng nhầm hai thời gian 0,5 + 0,2 thay vì lấy hiệu.",
+      "en": "The sound wave reaches A in 68 / 340 = 0.2 s and B in 170 / 340 = 0.5 s, so A hears it 0.5 - 0.2 = 0.3 s earlier than B. Choosing 0.7 s is wrong because it adds the two travel times (0.5 + 0.2) instead of subtracting them."
     }
   },
   "art": {
@@ -15687,23 +15687,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trong phòng thí nghiệm ảo, hộp cùng loại giống nhau, mỗi hộp gồm 5 mẫu Fe hoặc Cu sạch tách riêng. Trong dung dịch CuSO₄ dư, khay I (2X + 1Y) có 8 mẫu Fe phủ đồng mới, Khay II (1X + 2Y) có 10 mẫu. Hộp X và Y có mấy mẫu Cu ban đầu?",
-      "en": "In the virtual lab, identical boxes per type each hold 5 separate pure Fe or Cu samples. In excess CuSO₄, Tray I (2X + 1Y) has 8 Fe samples with new copper, and Tray II (1X + 2Y) has 10. How many initial Cu samples are in box X and box Y?"
+      "vi": "Khoa chuẩn bị các hộp A và hộp B, mỗi hộp chứa 10 mẫu kim loại chỉ gồm Fe hoặc Cu. Khi nhúng toàn bộ mẫu vào dung dịch CuSO₄ dư, chỉ các mẫu Fe bị phủ lớp đồng mới còn mẫu Cu ban đầu không đổi. Biết một khay gồm một hộp A và một hộp B có 14 mẫu phủ đồng mới, còn một khay gồm 6 hộp A và một hộp B có 44 mẫu phủ đồng mới. Hỏi mỗi hộp B chứa bao nhiêu mẫu Fe?",
+      "en": "Khoa prepares boxes A and B, each holding 10 metal samples made only of Fe or Cu. When dipped into excess CuSO₄ solution, only the Fe samples become coated with new copper while the original Cu samples remain unchanged. A tray with one box A and one box B has 14 newly copper-coated samples, while a tray with 6 boxes A and one box B has 44 newly copper-coated samples. How many Fe samples are in each box B?"
     },
     "choices": [
       {
-        "vi": "Hộp X có 3 mẫu Cu và hộp Y có 1 mẫu Cu",
-        "en": "Box X has 3 Cu samples and box Y has 1 Cu sample"
+        "vi": "8 mẫu",
+        "en": "8 samples"
       },
       {
-        "vi": "Hộp X có 2 mẫu Cu và hộp Y có 4 mẫu Cu",
-        "en": "Box X has 2 Cu samples and box Y has 4 Cu samples"
+        "vi": "6 mẫu",
+        "en": "6 samples"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Chỉ mẫu Fe phủ đồng mới, còn Cu ban đầu không bám thêm đồng. Gọi x, y là số Fe mỗi hộp X, Y (nguyên, 0 đến 5), ta có 2x + y = 8 và x + 2y = 10. Cộng hai phương trình được 3x + 3y = 18, tức x + y = 6, suy ra x = 2 và y = 4 mẫu Fe. Lấy 5 trừ số Fe được 3 mẫu Cu ở hộp X và 1 mẫu Cu ở hộp Y. Phương án còn lại nhầm số Fe thành số Cu.",
-      "en": "Only Fe gains new copper, while initial Cu gains none. Let x and y be Fe counts per box X and Y (integers 0 to 5), giving 2x + y = 8 and x + 2y = 10. Adding gives 3x + 3y = 18, so x + y = 6, so x = 2 and y = 4 Fe samples. Subtracting from 5 gives 3 Cu in box X and 1 Cu in box Y. The other choice mistakes Fe counts for Cu counts."
+      "vi": "Vì chỉ Fe đẩy được Cu ra khỏi dung dịch CuSO₄ nên số mẫu phủ đồng mới chính là số mẫu Fe. Gọi số mẫu Fe ở mỗi hộp A, B lần lượt là x, y, ta có x + y = 14 và 6x + y = 44; trừ hai phương trình được 5x = 30 nên x = 6, suy ra y = 14 − 6 = 8 mẫu. Chọn 6 mẫu là nhầm kết quả của hộp A sang hộp B.",
+      "en": "Because only Fe displaces Cu from CuSO₄ solution, the number of newly copper-coated samples equals the number of Fe samples. Letting x and y be the Fe samples per box A and box B gives x + y = 14 and 6x + y = 44; subtracting yields 5x = 30, so x = 6 and y = 14 − 6 = 8 samples. Choosing 6 samples mistakes box A's count for box B's."
     }
   },
   "art": {
@@ -17967,23 +17967,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Hai ong cùng xuất phát. A bay 12 m với vận tốc 2 m/s. B bay 15 m với vận tốc 3 m/s. Chỉ B nghỉ 2 giây giữa đường. Ong nào tới trước?",
-      "en": "The bees start together. A flies 12 m at 2 m/s. B flies 15 m at 3 m/s. Only B rests for 2 seconds along the way. Which arrives first?"
+      "vi": "Hai con ong M và N cùng lúc xuất phát bay tới một bông hoa mướp để hạt phấn rơi đúng đầu nhụy. Con ong M mang hạt phấn cùng loài bay quãng đường 56 m với vận tốc 7 m/s, còn con ong N mang hạt phấn khác loài bay quãng đường 36 m với vận tốc 9 m/s. Hỏi sau mấy giây kể từ lúc xuất phát thì bông hoa nhận được hạt phấn phù hợp để thụ phấn và đậu quả?",
+      "en": "Two bees, M and N, set off at the same time toward a luffa flower so their pollen lands directly on the stigma. Bee M carries pollen from the same species and flies 56 m at 7 m/s, while bee N carries pollen from a different species and flies 36 m at 9 m/s. How many seconds after departure does the flower receive suitable pollen for pollination and fruit set?"
     },
     "choices": [
       {
-        "vi": "Ong B tới hoa trước",
-        "en": "Bee B arrives first"
+        "vi": "4 giây",
+        "en": "4 seconds"
       },
       {
-        "vi": "Ong A tới hoa trước",
-        "en": "Bee A arrives first"
+        "vi": "8 giây",
+        "en": "8 seconds"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Ong A không nghỉ nên mất 12 / 2 = 6 s. Ong B bay mất 15 / 3 = 5 s, cộng thêm 2 s dừng nghỉ thành 7 s. Vì 6 s < 7 s nên Ong A tới hoa trước 1 s. Tuy vậy, tới hoa trước vẫn chưa chắc thụ phấn hay đậu quả.",
-      "en": "Bee A flies nonstop in 12 / 2 = 6 s. Bee B flies in 15 / 3 = 5 s plus 2 s resting, totaling 7 s. Since 6 s < 7 s, Bee A arrives 1 s earlier. Still, arriving first does not guarantee pollination or fruiting."
+      "vi": "Để bông hoa thụ phấn và đậu quả, hạt phấn rơi đúng đầu nhụy phải phù hợp (cùng loài), nên cần tính thời gian bay của con ong M: 56 : 7 = 8 giây. Chọn 4 giây là tính theo con ong N (36 : 9 = 4 giây) vì thấy ong N tới trước nhưng quên hạt phấn khác loài không thể thụ phấn.",
+      "en": "For the flower to be pollinated and set fruit, the pollen landing on the stigma must be suitable (from the same species), so we calculate bee M's flight time: 56 ÷ 7 = 8 seconds. Choosing 4 seconds uses bee N (36 ÷ 9 = 4 seconds) because it arrives first, forgetting that pollen from a different species cannot pollinate the flower."
     }
   },
   "art": {
@@ -18575,23 +18575,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Cùng diện tích và cách đếm, nếu ở t2 cả loài X lẫn tổng nhóm đều giảm một nửa so với t1 (loài X từ 40 xuống 20, tổng nhóm từ 200 xuống 100), tỉ lệ loài X thay đổi thế nào?",
-      "en": "Using the same area and method, if both species X and the total group halve at t2 compared to t1 (species X from 40 to 20, total group from 200 to 100), how does species X share change?"
+      "vi": "Trong hai đợt khảo sát một hệ sinh thái, nhà sinh học ghi nhận số cá thể loài A giảm từ 70 xuống 63 cá thể, còn tổng số cá thể cả nhóm giảm từ 350 xuống 180 cá thể. Hỏi sau đợt khảo sát thứ hai, tỉ lệ tương đối của loài A trong nhóm là bao nhiêu phần trăm?",
+      "en": "Across two surveys of an ecosystem, a biologist records that species A drops from 70 to 63 individuals, while the group's total drops from 350 to 180 individuals. After the second survey, what percentage is species A's relative proportion in the group?"
     },
     "choices": [
       {
-        "vi": "Tỉ lệ loài X tăng lên",
-        "en": "Species X share rises"
+        "vi": "18%",
+        "en": "18%"
       },
       {
-        "vi": "Tỉ lệ loài X giữ nguyên",
-        "en": "Species X share stays the same"
+        "vi": "35%",
+        "en": "35%"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Ở t2, tỉ lệ là 20 / 100 = 20%, bằng đúng 40 / 200 = 20% ban đầu. Khi cả tử số và mẫu số cùng giảm theo cùng mức tương đối 50% thì tỉ lệ không đổi. Tỉ lệ chỉ tăng khi tổng nhóm khảo sát có mức giảm phần trăm lớn hơn loài X.",
-      "en": "At t2, the share is 20 / 100 = 20%, matching the initial 40 / 200 = 20%. When both numerator and denominator decrease by the same relative 50%, the ratio stays unchanged. The share rises only when the surveyed total drops by a larger percentage than species X."
+      "vi": "Tỉ lệ tương đối của loài A phản ánh phần loài A chiếm trên tổng số cá thể hiện tại của cả nhóm, nên sau đợt khảo sát thứ hai tỉ lệ này là 63 : 180 = 0,35 = 35% (tăng lên dù số cá thể loài A giảm). Chọn 18% là chia nhầm 63 cho tổng cũ 350, quên rằng tổng cả nhóm cũng đã giảm.",
+      "en": "Species A's relative proportion reflects its share of the group's current total, so after the second survey it is 63 ÷ 180 = 0.35 = 35% (rising even though species A's count fell). Choosing 18% mistakenly divides 63 by the old total of 350, forgetting that the group total also decreased."
     }
   },
   "art": {
@@ -19183,23 +19183,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Ở phép lai Aa × aa, xác suất lý thuyết tạo aa là 1/2 × 1 = 1/2. Vì sao không lấy √(1/2) để tìm xác suất cho alen a của từng bên?",
-      "en": "In cross Aa × aa, the theoretical probability of aa is 1/2 × 1 = 1/2. Why not take √(1/2) to find each parent's probability of passing allele a?"
+      "vi": "Trong một mô hình phép lai, bố và mẹ đều truyền alen lặn a độc lập với cùng xác suất p, nên xác suất lý thuyết tạo hợp tử aa bằng 9/25. Xác suất truyền alen a của mỗi bên là bao nhiêu?",
+      "en": "In a genetic cross model, both parents transmit the recessive allele a independently with the same probability p, so the theoretical probability of forming an aa zygote is 9/25. What is the probability that each parent transmits allele a?"
     },
     "choices": [
       {
-        "vi": "Vì 1/2 không viết được thành số thập phân hữu hạn sau khi lấy căn bậc hai",
-        "en": "Because 1/2 cannot be written as a terminating decimal after taking a square root"
+        "vi": "−3/5",
+        "en": "−3/5"
       },
       {
-        "vi": "Vì hai bên có xác suất 1/2 và 1 khác nhau nên √(1/2) không phải của từng bên",
-        "en": "Because the two parents have different probabilities 1/2 and 1, so √(1/2) fits neither"
+        "vi": "3/5",
+        "en": "3/5"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Về số học, (√(1/2))² = 1/2 vẫn đúng. Tuy nhiên ở phép lai Aa × aa, hai bên truyền alen a với hai xác suất khác nhau là 1/2 và 1, nên lấy căn bậc hai của tích 1/2 cho ra √(1/2) chứ không cho xác suất truyền của từng bên.",
-      "en": "Arithmetically, (√(1/2))² = 1/2 still holds. However, in cross Aa × aa the two parents pass allele a with different probabilities 1/2 and 1, so taking the square root of product 1/2 gives √(1/2) rather than either parent's transmission probability."
+      "vi": "Vì bố và mẹ truyền alen a độc lập nên p² = 9/25, suy ra p = 3/5 hoặc p = −3/5. Xác suất không thể âm nên loại −3/5 và chọn căn bậc hai số học là 3/5.",
+      "en": "Because both parents transmit allele a independently, p² = 9/25, giving p = 3/5 or p = −3/5. Since a probability cannot be negative, we reject −3/5 and take the principal square root 3/5."
     }
   },
   "art": {
@@ -19487,23 +19487,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Nếu được cắt mảnh 1×8 rồi dán hai dải sát cạnh bằng băng dính không chồng mép, con làm được tối đa mấy nhãn 2×2 và vì sao?",
-      "en": "If you may cut the 1×8 strip and tape two strips edge to edge without overlapping, how many 2×2 labels can you make at most and why?"
+      "vi": "Để tiết kiệm giấy, Hà muốn tận dụng hai miếng bìa thừa kích thước 3×6 ô và 2×9 ô (đều có diện tích 18 ô vuông) để cắt nhãn nguyên hình vuông cạnh 3 ô mà không ghép. Miếng bìa nào cắt được nhãn nguyên?",
+      "en": "To save paper, Ha wants to reuse two scrap cardboard pieces sized 3×6 squares and 2×9 squares (both with an area of 18 square units) to cut whole 3×3 square labels without piecing scraps together. Which piece can yield whole labels?"
     },
     "choices": [
       {
-        "vi": "Làm được 2 nhãn vì ghép hai dải rộng 1 ô sát cạnh tạo chiều rộng 2 ô",
-        "en": "Make 2 labels because taping two 1-square strips edge to edge gives a width of 2 squares"
+        "vi": "Chỉ miếng 3×6 ô cắt được 2 nhãn nguyên",
+        "en": "Only the 3×6 piece gives 2 whole labels"
       },
       {
-        "vi": "Vẫn 0 nhãn vì mảnh ban đầu chỉ rộng 1 ô nên dán thêm vẫn thiếu chiều rộng",
-        "en": "Still 0 labels because the starting strip is 1 square wide so taping still lacks enough width"
+        "vi": "Cả hai miếng đều cắt được 2 nhãn nguyên",
+        "en": "Both cardboard pieces give 2 whole labels"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Khi cắt mảnh 1×8 thành hai dải 1×4 rồi dán sát cạnh dọc không chồng mép, hai dải ghép thành hình chữ nhật 2×4 gồm đủ 8 ô vuông. Chiều rộng mới đạt 2 ô nên cắt được đúng 2 nhãn 2×2, tận dụng hết bìa thừa.",
-      "en": "Cutting the 1×8 strip into two 1×4 strips and taping them along their long edge without overlap forms a 2×4 rectangle of 8 squares. The new width reaches 2 squares, so you can cut 2 whole 2×2 labels and use all the scrap."
+      "vi": "Mỗi nhãn nguyên 3×3 ô cần cả hai cạnh ít nhất 3 ô, nên miếng 3×6 ô cắt được 6 : 3 = 2 nhãn nguyên còn miếng 2×9 ô rộng chỉ 2 ô nên không cắt được nhãn nào. Chọn cả hai miếng là sai vì chỉ chia diện tích 18 : 9 = 2 mà quên kiểm tra độ dài cạnh.",
+      "en": "Each whole 3×3 label requires both sides to be at least 3 units, so the 3×6 piece yields 6 / 3 = 2 whole labels while the 2×9 piece is only 2 units wide and yields none. Choosing both pieces is wrong because it only divides area 18 / 9 = 2 without checking side lengths."
     }
   },
   "art": {
@@ -19931,23 +19931,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Giữ nguyên Đèn 1, màn chắn và lá nhưng tắt Đèn 2 (không có nguồn sáng hay phản xạ đáng kể khác). Điều kiện ánh sáng tại điểm P và hoạt động của tế bào lá lúc này ra sao?",
-      "en": "Keep Lamp 1, the screen, and the leaf fixed, but turn off Lamp 2 (with no other significant light or reflection). What happens to light at point P and leaf cell processes now?"
+      "vi": "Trong thí nghiệm kiểm tra điều kiện quang hợp của lá dưới hai đèn A và B, màn chắn đục đã cản tia sáng thẳng từ đèn A tới điểm P. Nếu đặt thêm màn chắn đục thứ hai cản nốt tia sáng thẳng từ đèn B tới P, điểm P nằm trong vùng bóng nào và có quang hợp không?",
+      "en": "In an experiment testing light conditions for leaf photosynthesis under lamps A and B, an opaque screen already blocks straight light rays from lamp A to point P. If a second opaque screen also blocks straight rays from lamp B to P, which shadow region is P in and can it photosynthesize?"
     },
     "choices": [
       {
-        "vi": "Điểm P không còn nhận tia sáng thẳng nào nên thiếu điều kiện ánh sáng cho quang hợp, nhưng tế bào lá vẫn tiếp tục hô hấp.",
-        "en": "Point P receives no straight light rays, so it lacks the light condition for photosynthesis, while leaf cells still continue respiration."
+        "vi": "Điểm P rơi vào vùng bóng tối và không thực hiện được quang hợp.",
+        "en": "Point P falls into the umbra (full shadow) and cannot carry out photosynthesis."
       },
       {
-        "vi": "Điểm P không còn nhận tia sáng thẳng nào nên cả quang hợp lẫn hô hấp ở tế bào lá đều dừng lại ngay khi tắt đèn.",
-        "en": "Point P receives no straight light rays, so both photosynthesis and respiration in the leaf cells stop as soon as the lamp turns off."
+        "vi": "Điểm P nằm trong vùng bóng nửa tối và vẫn quang hợp bình thường.",
+        "en": "Point P lies in the penumbra (partial shadow) and still photosynthesizes normally."
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Tia thẳng từ Đèn 1 đã bị màn chắn đục chặn nên khi tắt Đèn 2, không còn tia sáng nào chiếu tới điểm P. Quang hợp cần ánh sáng làm điều kiện đầu vào nên không thể diễn ra tại P. Ngược lại, hô hấp ở tế bào thực vật diễn ra liên tục cả khi không có ánh sáng để duy trì hoạt động sống.",
-      "en": "Straight rays from Lamp 1 are already blocked by the opaque screen, so turning off Lamp 2 leaves point P with no light. Photosynthesis requires light as an input condition and cannot occur at P. By contrast, cellular respiration in plant cells continues even in the dark to sustain life."
+      "vi": "Ánh sáng truyền theo đường thẳng nên khi hai màn chắn đục cùng cản tia sáng từ đèn A và đèn B, điểm P không nhận được ánh sáng và rơi vào vùng bóng tối; thiếu ánh sáng nên lá không quang hợp được tại P. Phương án còn lại sai vì nhầm rằng ánh sáng vòng qua vật chắn đục để tạo bóng nửa tối cho lá quang hợp.",
+      "en": "Light travels in straight lines, so when opaque screens block rays from both lamps A and B, point P receives no light and falls into the umbra (full shadow); without light, photosynthesis stops at P. The other choice wrongly assumes light bends around opaque barriers to leave partial light for photosynthesis."
     }
   },
   "art": {
@@ -20219,23 +20219,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Nếu dùng thùng rỗng 10 lít và hứng 9 lít nước mưa thì sao?",
-      "en": "What happens if an empty 10-liter bucket catches 9 liters of rainwater?"
+      "vi": "Vào một ngày mùa mưa, Nam đặt thùng tưới cây chứa tối đa 14 lít ra sân để hứng nước mưa. Trong thùng đang có sẵn 5 lít nước, cơn mưa rơi thêm vào thùng 13 lít nước nữa. Cơn mưa làm tràn ra ngoài mấy lít nước?",
+      "en": "On a rainy-season day, Nam puts a watering bucket that holds at most 14 litres outside to collect rainwater. The bucket already has 5 litres of water, and the rain adds 13 more litres into it. How many litres of water overflow from the bucket?"
     },
     "choices": [
       {
-        "vi": "Tràn ra ngoài, giữ được 10 lít",
-        "en": "Spills over, keeping 10 liters"
+        "vi": "18 lít",
+        "en": "18 litres"
       },
       {
-        "vi": "Không tràn, giữ đủ cả 9 lít",
-        "en": "No spill, keeping all 9 liters"
+        "vi": "4 lít",
+        "en": "4 litres"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Thùng rỗng có 0 lít, hứng thêm 9 lít được 0 + 9 = 9 lít, nhỏ hơn sức chứa 10 lít (còn trống 10 − 9 = 1 lít) nên không tràn và giữ đủ 9 lít.",
-      "en": "An empty bucket has 0 liters, adding 9 liters gives 0 + 9 = 9 liters, below its 10-liter capacity (10 − 9 = 1 liter empty), so it keeps all 9 liters without spilling."
+      "vi": "Tổng lượng nước là 5 + 13 = 18 lít, vượt sức chứa 14 lít của thùng nên tràn ra 18 − 14 = 4 lít. Chọn 18 lít là nhầm tổng lượng nước với phần nước bị tràn.",
+      "en": "The total water is 5 + 13 = 18 litres, which exceeds the bucket's 14-litre capacity, so 18 − 14 = 4 litres overflow. Choosing 18 litres confuses the total water with the overflow."
     }
   },
   "art": {
@@ -20355,23 +20355,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Từ 9h đến 10h, nếu pH đổi liên tục từ 8 xuống 6, ta chắc chắn điều gì?",
-      "en": "From 9:00 to 10:00, if pH changes continuously from 8 to 6, what is certain?"
+      "vi": "Lúc 13 giờ, Lan đo mẫu nước thấy pH bằng 5 (có tính acid); lúc 15 giờ, Lan đo lại thấy pH bằng 11 (có tính base), còn khoảng giữa không có số đo trực tiếp nào. Biết pH thay đổi liên tục trong khoảng thời gian đó, Lan có thể kết luận chắc chắn điều gì về thời điểm mẫu nước đạt mức trung tính?",
+      "en": "At 13:00, Lan measures a water sample and gets pH 5 (acidic); at 15:00, she measures it again and gets pH 11 (basic), with no direct measurements in between. Assuming pH changes continuously over that time, what can Lan conclude with certainty about when the water sample is neutral?"
     },
     "choices": [
       {
-        "vi": "Có lúc qua pH 7, chưa rõ giờ",
-        "en": "Crosses pH 7 sometime, exact time unknown"
+        "vi": "Mẫu nước có đi qua mức trung tính nhưng chưa xác định được đúng giờ",
+        "en": "The water sample passes through neutral, but the exact time cannot be determined"
       },
       {
-        "vi": "Chắc chắn đạt pH 7 đúng 9h30",
-        "en": "Definitely reaches pH 7 at 9:30"
+        "vi": "Mẫu nước chắc chắn đạt mức trung tính đúng lúc 14 giờ",
+        "en": "The water sample is definitely neutral at exactly 14:00"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Vì pH đổi liên tục từ 8 (base) xuống 6 (acid) nên chắc chắn có lúc qua mức trung tính pH 7. Tuy nhiên, không biết dạng đồ thị nên chưa xác định được đúng giờ nào, không nhất thiết lúc 9h30.",
-      "en": "Because pH changes continuously from 8 (basic) to 6 (acidic), it must cross neutral pH 7 at some point. Without knowing the curve shape, the exact time is unknown and need not be 9:30."
+      "vi": "Vì pH tăng liên tục từ 5 (acid) lên 11 (base) nên chắc chắn đi qua mức trung tính (pH = 7), nhưng do thiếu mốc đo ở giữa, ta không biết đồ thị đi theo đường thẳng hay cong nên không thể khẳng định đúng 14 giờ.",
+      "en": "Because pH rises continuously from 5 (acidic) to 11 (basic), it must cross neutral (pH = 7), yet without intermediate measurements we do not know whether the graph is linear or curved, so we cannot conclude it happens at exactly 14:00."
     }
   },
   "art": {
@@ -21755,23 +21755,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trường hợp C bơm 60 nhịp/phút, mỗi nhịp 80 mL. Trường hợp D bơm 80 nhịp/phút, mỗi nhịp 60 mL. Đồ thị V(t) của hai trường hợp ra sao?",
-      "en": "Case C pumps 60 beats/min at 80 mL/beat. Case D pumps 80 beats/min at 60 mL/beat. How do their V(t) graphs compare?"
+      "vi": "Khi nghỉ ngơi, Minh có nhịp tim 50 nhịp/phút với mỗi nhịp bơm 90 mL máu, còn Huy có nhịp tim 45 nhịp/phút với mỗi nhịp bơm 100 mL máu. Trên cùng hệ trục toạ độ biểu diễn lượng máu tim bơm theo thời gian, đường đồ thị của Minh và Huy có vị trí như thế nào?",
+      "en": "At rest, Minh has a heart rate of 50 beats/min pumping 90 mL of blood per beat, while Huy has a heart rate of 45 beats/min pumping 100 mL of blood per beat. On the same coordinate axes plotting blood volume pumped over time, how do Minh's and Huy's graph lines compare?"
     },
     "choices": [
       {
-        "vi": "Đường D dốc hơn, nhịp cao hơn.",
-        "en": "Line D is steeper, faster beat rate."
+        "vi": "Đường đồ thị của Minh nằm dốc hơn đường của Huy",
+        "en": "Minh's graph line is steeper than Huy's"
       },
       {
-        "vi": "Hai đường trùng nhau, cùng 4800 mL/phút.",
-        "en": "Both lines overlap, same 4800 mL/min flow."
+        "vi": "Hai đường đồ thị của Minh và Huy trùng khít lên nhau",
+        "en": "Minh's and Huy's graph lines completely overlap"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Cả hai đều có lưu lượng Q = 60 × 80 = 80 × 60 = 4800 mL/phút, nên cùng hệ số góc và đồ thị trùng nhau.",
-      "en": "Both have flow rate Q = 60 × 80 = 80 × 60 = 4800 mL/min, giving the same slope and overlapping graphs."
+      "vi": "Lưu lượng máu của Minh là 50 × 90 = 4 500 mL/phút và của Huy là 45 × 100 = 4 500 mL/phút. Vì cùng hệ số góc và đều đi qua gốc toạ độ nên hai đường đồ thị trùng nhau; chỉ nhìn nhịp tim cao hơn để kết luận Minh dốc hơn là bỏ sót lượng máu mỗi nhịp.",
+      "en": "Minh's blood flow rate is 50 × 90 = 4,500 mL/min and Huy's is 45 × 100 = 4,500 mL/min. Because both lines share the same slope and pass through the origin, they completely overlap; judging steepness from heart rate alone ignores the volume pumped per beat."
     }
   },
   "art": {
@@ -21907,23 +21907,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Cùng 16 ô cắt thành 4 miếng, kiểu nào có tổng mép dài hơn?",
-      "en": "From 16 tiles cut into 4 pieces, which has longer total edges?"
+      "vi": "Một miếng bánh hình chữ nhật gồm 2 hàng, mỗi hàng 5 ô vuông. Khi răng nhai kĩ miếng bánh trong miệng thành 10 mẩu nhỏ rời nhau (mỗi mẩu 1 ô vuông), tổng số cạnh tiếp xúc và việc tiêu hoá ở dạ dày thay đổi thế nào?",
+      "en": "A rectangular piece of cake has 2 rows of 5 unit squares each. When teeth chew it thoroughly in the mouth into 10 separate 1-square pieces, how do the total exposed edges and digestion in the stomach change?"
     },
     "choices": [
       {
-        "vi": "4 dải 1×4 dài và hẹp",
-        "en": "4 long 1×4 rectangular strips"
+        "vi": "Tổng số cạnh tăng từ 14 lên 40 cạnh và dạ dày tiêu hoá nhẹ nhàng hơn.",
+        "en": "Total edges increase from 14 to 40, making digestion in the stomach easier."
       },
       {
-        "vi": "4 miếng 2×2 đều và vuông",
-        "en": "4 small 2×2 square pieces"
+        "vi": "Tổng số cạnh giữ nguyên là 14 cạnh và dạ dày tiêu hoá vất vả hơn.",
+        "en": "Total edges stay at 14, making digestion in the stomach harder."
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Mỗi dải 1×4 có 10 mép nên 4 dải là 40 mép, dài hơn 4 miếng 2×2 chỉ 32 mép.",
-      "en": "Each 1×4 strip has 10 edges, so 4 strips give 40 edges, longer than 32 edges for four 2×2 squares."
+      "vi": "Ban đầu miếng bánh 2 × 5 ô có chu vi là (2 + 5) × 2 = 14 cạnh; khi răng nhai kĩ thành 10 mẩu nhỏ rời nhau (mỗi mẩu 4 cạnh), tổng số cạnh tiếp xúc tăng lên 10 × 4 = 40 cạnh giúp thức ăn nhỏ, mềm, dễ nuốt và dạ dày tiêu hoá nhẹ nhàng hơn. Phương án còn lại sai vì nhầm rằng lượng bánh không đổi thì số cạnh cũng giữ nguyên và nhiều mẩu hơn làm dạ dày vất vả hơn.",
+      "en": "Initially, the 2 × 5 cake piece has a perimeter of (2 + 5) × 2 = 14 edges; chewing it into 10 separate 1-square pieces (4 edges each) raises total exposed edges to 10 × 4 = 40, making the food softer, easier to swallow, and gentler on the stomach. The other choice wrongly assumes the edge count stays unchanged and that more pieces make the stomach work harder."
     }
   },
   "art": {
@@ -22195,23 +22195,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Cùng thể tích 8 cm³, khối lập phương 2×2×2 cm hay khối hộp 1×1×8 cm có diện tích toàn phần lớn hơn?",
-      "en": "With the same 8 cm³ volume, does a 2×2×2 cm cube or a 1×1×8 cm prism have larger total surface area?"
+      "vi": "Giả sử một phần phổi dạng hình lập phương cạnh 3 cm được chia thành 27 phế nang nhỏ hình lập phương cạnh 1 cm để tăng mặt tiếp xúc với máu. Tổng diện tích toàn phần và tốc độ khuếch tán O₂, CO₂ thay đổi ra sao?",
+      "en": "Suppose a cube-shaped lung section with a 3 cm edge is divided into 27 small cube-shaped alveoli with a 1 cm edge to increase contact surface with blood. How do the total surface area and the diffusion rate of O₂ and CO₂ change?"
     },
     "choices": [
       {
-        "vi": "Khối lập phương 2×2×2 cm lớn hơn",
-        "en": "The 2×2×2 cm cube is larger"
+        "vi": "Diện tích toàn phần giữ nguyên 54 cm², nên tốc độ khuếch tán O₂ và CO₂ không đổi.",
+        "en": "Total surface area stays at 54 cm², so the diffusion rate of O₂ and CO₂ stays unchanged."
       },
       {
-        "vi": "Khối hộp 1×1×8 cm lớn hơn",
-        "en": "The 1×1×8 cm prism is larger"
+        "vi": "Diện tích toàn phần tăng lên 162 cm², nên O₂ và CO₂ khuếch tán nhanh hơn.",
+        "en": "Total surface area rises to 162 cm², so O₂ and CO₂ diffuse faster."
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Lập phương có Sxq = 16 cm² và 2 đáy = 8 cm² nên tổng 24 cm². Khối hộp 1×1×8 cm có Sxq = 2×(1+1)×8 = 32 cm² và 2 đáy = 2 cm² nên tổng 34 cm², lớn hơn 24 cm².",
-      "en": "The cube has lateral area 16 cm² plus 2 bases of 8 cm², totaling 24 cm². The 1×1×8 cm prism has lateral area 2×(1+1)×8 = 32 cm² plus 2 bases of 2 cm², totaling 34 cm², which is larger."
+      "vi": "Khối lập phương cạnh 3 cm có diện tích toàn phần 6 × 3² = 54 cm²; khi chia thành 27 phế nang cạnh 1 cm (mỗi khối 6 cm²), tổng diện tích toàn phần tăng gấp 3 lần lên 27 × 6 = 162 cm² nên O₂ khuếch tán nhanh vào máu và CO₂ đi ngược lại nhanh hơn. Phương án còn lại sai vì nhầm thể tích giữ nguyên 27 cm³ thì diện tích toàn phần cũng không đổi.",
+      "en": "A 3 cm cube has a surface area of 6 × 3² = 54 cm²; dividing it into 27 cubes of 1 cm edge (6 cm² each) triples the total surface area to 27 × 6 = 162 cm², speeding up O₂ diffusion into the blood and CO₂ diffusion out. The other choice wrongly assumes that because total volume stays 27 cm³, surface area remains unchanged."
     }
   },
   "art": {
@@ -22519,23 +22519,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Bạn Chi ngủ lúc 9 giờ tối, dậy lúc 6 giờ 30 sáng. So với bạn An, ai ngủ lâu hơn?",
-      "en": "Chi goes to bed at 9:00 pm and wakes up at 6:30 am. Compared to An, who sleeps longer?"
+      "vi": "Minh đi ngủ lúc 20 giờ và thức dậy lúc 6 giờ 15 phút sáng hôm sau. Minh đã ngủ bao lâu và điều đó có giúp cơ quan thần kinh khỏe mạnh không?",
+      "en": "Minh goes to sleep at 20:00 (8:00 PM) and wakes up at 6:15 AM the next morning. How long does Minh sleep, and does this help keep the nervous system healthy?"
     },
     "choices": [
       {
-        "vi": "Bạn An ngủ lâu hơn bạn Chi",
-        "en": "An sleeps longer than Chi"
+        "vi": "Minh ngủ 14 giờ 15 phút, ngủ quá lâu nên cơ quan thần kinh mệt mỏi.",
+        "en": "Minh sleeps 14 hours 15 minutes, which is too long and tires the nervous system."
       },
       {
-        "vi": "Bạn Chi ngủ lâu hơn bạn An",
-        "en": "Chi sleeps longer than An"
+        "vi": "Minh ngủ 10 giờ 15 phút, đã ngủ đủ giấc nên cơ quan thần kinh khỏe mạnh.",
+        "en": "Minh sleeps 10 hours 15 minutes, which is enough sleep to keep the nervous system healthy."
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Từ 9 giờ tối đến 12 giờ đêm là 3 giờ, cộng thêm 6 giờ 30 phút buổi sáng thành 9 giờ 30 phút. Chi vừa ngủ sớm hơn vừa dậy muộn hơn nên ngủ nhiều hơn An 1 giờ.",
-      "en": "From 9:00 pm to midnight is 3 hours, plus 6 hours 30 minutes in the morning makes 9 hours 30 minutes. Chi sleeps earlier and wakes later, getting 1 hour more than An."
+      "vi": "Từ 20 giờ đến 24 giờ (nửa đêm) là 4 giờ, cộng thêm 6 giờ 15 phút buổi sáng được 10 giờ 15 phút; trẻ lớp 3 cần ngủ khoảng 9 đến 11 giờ mỗi đêm nên Minh đã ngủ đủ giấc, giúp cơ quan thần kinh khỏe mạnh. Phương án còn lại sai vì lấy thẳng 20 − 6 = 14 giờ thay vì tính thời gian qua nửa đêm.",
+      "en": "From 20:00 to 24:00 (midnight) is 4 hours, plus 6 hours 15 minutes in the morning equals 10 hours 15 minutes; third graders need about 9 to 11 hours per night, so Minh gets enough sleep to keep the nervous system healthy. The other choice wrongly subtracts 20 − 6 = 14 hours instead of counting across midnight."
     }
   },
   "art": {
@@ -23707,23 +23707,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Lò xo dài tự nhiên 10 cm đang nén còn 7 cm, kéo thành 12 cm trong giới hạn đàn hồi. Độ dài lò xo tăng bao nhiêu?",
-      "en": "A 10 cm natural spring is compressed to 7 cm, then stretched to 12 cm within its elastic limit. How much longer is it?"
+      "vi": "Một lò xo có chiều dài tự nhiên 20 cm được chọn làm mốc. Nam nén lò xo còn 16 cm, rồi kéo lò xo trong giới hạn đàn hồi thành 31 cm. Từ lúc nén đến lúc kéo, chiều dài lò xo đã tăng thêm bao nhiêu xentimét?",
+      "en": "A spring has a natural length of 20 cm taken as the reference mark. Nam compresses the spring to 16 cm, then stretches it within its elastic limit to 31 cm. By how many centimetres does the spring's length increase from the compressed state to the stretched state?"
     },
     "choices": [
       {
-        "vi": "1 cm vì 3 − 2",
-        "en": "1 cm since 3 − 2"
+        "vi": "7 cm",
+        "en": "7 cm"
       },
       {
-        "vi": "5 cm vì 2 − (−3)",
-        "en": "5 cm since 2 − (−3)"
+        "vi": "15 cm",
+        "en": "15 cm"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Nén còn 7 cm ứng độ biến dạng −3 cm, kéo thành 12 cm ứng +2 cm. Hiệu số nguyên 2 − (−3) = 2 + 3 = 5 cm, khớp phép trừ trên thước 12 − 7 = 5 cm. Cách 3 − 2 = 1 cm sai vì bỏ dấu âm của trạng thái nén.",
-      "en": "Compressing to 7 cm gives −3 cm deformation, and stretching to 12 cm gives +2 cm. The integer difference 2 − (−3) = 2 + 3 = 5 cm matches ruler subtraction 12 − 7 = 5 cm. Using 3 − 2 = 1 cm fails because it drops the negative sign of compression."
+      "vi": "So với chiều dài tự nhiên 20 cm, lúc nén độ biến dạng là −4 cm và lúc kéo là +11 cm, nên chiều dài tăng thêm 11 − (−4) = 15 cm (khớp với 31 − 16 = 15 cm). Chọn 7 cm là lấy 11 − 4, quên dấu âm khi lò xo bị nén.",
+      "en": "Relative to the 20 cm natural length, the change is −4 cm when compressed and +11 cm when stretched, so the length increases by 11 − (−4) = 15 cm (matching 31 − 16 = 15 cm). Choosing 7 cm calculates 11 − 4, ignoring the negative sign of compression."
     }
   },
   "note": {
@@ -26203,7 +26203,7 @@ window.KL.synthesisContent = [
           "en": "Math 3"
         },
         "label": {
-          "vi": "Tách 40 075 theo năm hàng số",
+          "vi": "Tách 40 075 theo năm hàng số",
           "en": "Split 40,075 into five place values"
         }
       }
@@ -26243,7 +26243,7 @@ window.KL.synthesisContent = [
           "en": "Math 3"
         },
         "label": {
-          "vi": "Vòng xích đạo dài gần 40 000 km",
+          "vi": "Vòng xích đạo dài gần 40 000 km",
           "en": "The equator is about 40,000 km"
         }
       }
@@ -26256,7 +26256,7 @@ window.KL.synthesisContent = [
         "en": "Earth's middle belt is the hot zone"
       },
       {
-        "vi": "Chu vi xích đạo khoảng 40 075 km",
+        "vi": "Chu vi xích đạo khoảng 40 075 km",
         "en": "Equator circumference is about 40,075 km"
       }
     ],
@@ -26287,27 +26287,27 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Số 40 075 làm tròn đến hàng nghìn là bao nhiêu?",
-      "en": "What is 40,075 rounded to the nearest thousand?"
+      "vi": "Một con tàu đi dọc theo vòng xích đạo chia đôi nửa cầu Bắc và nửa cầu Nam được quãng đường dài 12 680 km. Làm tròn quãng đường này đến hàng nghìn và cho biết tàu đang đi trong đới khí hậu nào?",
+      "en": "A ship sails 12,680 km along the equator that divides the Northern and Southern Hemispheres. Round this distance to the nearest thousand and identify which climate zone the ship is in."
     },
     "choices": [
       {
-        "vi": "40 000 km",
-        "en": "40,000 km"
+        "vi": "Khoảng 13 000 km và con tàu đang đi trong đới nóng.",
+        "en": "About 13,000 km, and the ship is sailing in the tropical zone."
       },
       {
-        "vi": "41 000 km",
-        "en": "41,000 km"
+        "vi": "Khoảng 12 000 km và con tàu đang đi trong đới ôn hoà.",
+        "en": "About 12,000 km, and the ship is sailing in the temperate zone."
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Chữ số hàng trăm của 40 075 là 0, nhỏ hơn 5 nên giữ nguyên hàng nghìn và được 40 000 km.",
-      "en": "The hundreds digit of 40,075 is 0, which is less than 5, so we keep the thousands digit and get 40,000 km."
+      "vi": "Số 12 680 có chữ số hàng trăm là 6 (lớn hơn 5) nên khi làm tròn đến hàng nghìn ta làm tròn lên thành 13 000 km; vùng hai bên đường xích đạo nhận nhiều ánh nắng mặt trời nên thuộc đới nóng. Phương án còn lại sai vì quên làm tròn lên ở hàng trăm và nhầm đới nóng thành đới ôn hoà.",
+      "en": "In 12,680, the hundreds digit is 6 (5 or greater), so rounding to the nearest thousand gives 13,000 km; the region on both sides of the equator receives intense sunlight and lies in the tropical zone. The other choice wrongly rounds down and mistakes the tropical zone for the temperate zone."
     }
   },
   "note": {
-    "vi": "Theo NASA Earth Fact Sheet và chuẩn trắc địa WGS84, chu vi xích đạo dài 40 075 km. Số này đọc là bốn mươi nghìn không trăm bảy mươi lăm, gồm 4 chục nghìn, 0 nghìn, 0 trăm, 7 chục và 5 đơn vị.",
+    "vi": "Theo NASA Earth Fact Sheet và chuẩn trắc địa WGS84, chu vi xích đạo dài 40 075 km. Số này đọc là bốn mươi nghìn không trăm bảy mươi lăm, gồm 4 chục nghìn, 0 nghìn, 0 trăm, 7 chục và 5 đơn vị.",
     "en": "According to the NASA Earth Fact Sheet and the WGS84 geodetic standard, Earth's equatorial circumference is 40,075 km. This number has 4 ten-thousands, 0 thousands, 0 hundreds, 7 tens, and 5 ones, read as forty thousand seventy-five."
   }
 },
@@ -26895,23 +26895,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Nước hồ A có pH 6,5, hồ B có pH 4,5, hồ nào chua hơn?",
-      "en": "Lake A has pH 6.5 and lake B has pH 4.5, which is more acidic?"
+      "vi": "Sau một đợt mưa gần khu công nghiệp có nhiều khí thải, Mai đo được nước hồ X có pH bằng 4,2 và nước hồ Y có pH bằng 5,4. Hồ nào có nước gây hại cho cá mạnh hơn do độ chua của mưa acid?",
+      "en": "After a rainstorm near an industrial zone with heavy emissions, Mai measures a pH of 4.2 in Lake X and 5.4 in Lake Y. Which lake's water harms fish more severely due to the acidity of acid rain?"
     },
     "choices": [
       {
-        "vi": "Hồ A chua hơn",
-        "en": "Lake A is more acidic"
+        "vi": "Hồ Y",
+        "en": "Lake Y"
       },
       {
-        "vi": "Hồ B chua hơn",
-        "en": "Lake B is more acidic"
+        "vi": "Hồ X",
+        "en": "Lake X"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Dưới mức trung tính 7, giá trị pH càng nhỏ thì tính acid càng mạnh. Vì 4,5 nhỏ hơn 6,5 nên nước hồ B chua hơn nước hồ A.",
-      "en": "Below neutral 7, a smaller pH value means stronger acidity. Since 4.5 is lower than 6.5, lake B is more acidic than lake A."
+      "vi": "Cả hai hồ đều có pH thấp hơn 5,6 (nhiễm mưa acid), nhưng trong môi trường acid, pH càng nhỏ thì độ chua càng mạnh. Vì 4,2 < 5,4 nên nước hồ X chua hơn và gây hại cho cá mạnh hơn; chọn hồ Y là nhầm số pH lớn hơn thì chua hơn.",
+      "en": "Both lakes have a pH below 5.6 (affected by acid rain), and in acidic water a lower pH means stronger acidity. Since 4.2 < 5.4, Lake X is more acidic and harms fish more severely; choosing Lake Y mistakenly assumes a higher pH means stronger acidity."
     }
   },
   "note": {
@@ -27915,8 +27915,8 @@ window.KL.synthesisContent = [
           "en": "Synthesis"
         },
         "label": {
-          "vi": "Giả sử cỏ 10 000 đơn vị, mỗi bậc nhân khoảng 1/10",
-          "en": "Suppose grass has 10 000 units, each next level keeps about 1/10"
+          "vi": "Giả sử cỏ 10 000 đơn vị, mỗi bậc nhân khoảng 1/10",
+          "en": "Suppose grass has 10 000 units, each next level keeps about 1/10"
         }
       }
     ]
@@ -27948,8 +27948,8 @@ window.KL.synthesisContent = [
         "en": "Next level stores about 10%"
       },
       {
-        "vi": "Châu chấu 1 000, ếch 100, rắn 10",
-        "en": "Grasshopper 1 000, frog 100, snake 10"
+        "vi": "Châu chấu 1 000, ếch 100, rắn 10",
+        "en": "Grasshopper 1 000, frog 100, snake 10"
       }
     ]
   ],
@@ -27958,28 +27958,28 @@ window.KL.synthesisContent = [
     "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F4F8FD\" />\n\n  <line x1=\"16\" y1=\"12\" x2=\"90\" y2=\"12\" stroke=\"#D5E3F2\" stroke-width=\"0.7\" stroke-dasharray=\"2,2\" />\n  <line x1=\"16\" y1=\"22\" x2=\"90\" y2=\"22\" stroke=\"#D5E3F2\" stroke-width=\"0.7\" stroke-dasharray=\"2,2\" />\n  <line x1=\"16\" y1=\"32\" x2=\"90\" y2=\"32\" stroke=\"#D5E3F2\" stroke-width=\"0.7\" stroke-dasharray=\"2,2\" />\n  <line x1=\"16\" y1=\"42\" x2=\"90\" y2=\"42\" stroke=\"#D5E3F2\" stroke-width=\"0.7\" stroke-dasharray=\"2,2\" />\n\n  <line x1=\"16\" y1=\"52\" x2=\"16\" y2=\"8\" stroke=\"#1E3A5F\" stroke-width=\"1.3\" />\n  <polygon points=\"13.8,10.5 16,6 18.2,10.5\" fill=\"#1E3A5F\" />\n\n  <line x1=\"16\" y1=\"52\" x2=\"92\" y2=\"52\" stroke=\"#1E3A5F\" stroke-width=\"1.3\" />\n  <polygon points=\"89.5,49.8 94,52 89.5,54.2\" fill=\"#1E3A5F\" />\n\n  <line x1=\"14.2\" y1=\"12\" x2=\"17.8\" y2=\"12\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n  <line x1=\"14.2\" y1=\"22\" x2=\"17.8\" y2=\"22\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n  <line x1=\"14.2\" y1=\"32\" x2=\"17.8\" y2=\"32\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n  <line x1=\"14.2\" y1=\"42\" x2=\"17.8\" y2=\"42\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n\n  <line x1=\"30\" y1=\"50.2\" x2=\"30\" y2=\"53.8\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n  <line x1=\"48\" y1=\"50.2\" x2=\"48\" y2=\"53.8\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n  <line x1=\"66\" y1=\"50.2\" x2=\"66\" y2=\"53.8\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n  <line x1=\"84\" y1=\"50.2\" x2=\"84\" y2=\"53.8\" stroke=\"#1E3A5F\" stroke-width=\"1.1\" />\n\n  <line x1=\"30\" y1=\"14.6\" x2=\"30\" y2=\"52\" stroke=\"#64B5F6\" stroke-width=\"0.9\" stroke-dasharray=\"2,1.5\" />\n  <line x1=\"48\" y1=\"42.4\" x2=\"48\" y2=\"52\" stroke=\"#64B5F6\" stroke-width=\"0.9\" stroke-dasharray=\"2,1.5\" />\n  <line x1=\"66\" y1=\"48.7\" x2=\"66\" y2=\"52\" stroke=\"#64B5F6\" stroke-width=\"0.9\" stroke-dasharray=\"2,1.5\" />\n  <line x1=\"84\" y1=\"51.4\" x2=\"84\" y2=\"52\" stroke=\"#64B5F6\" stroke-width=\"0.9\" stroke-dasharray=\"2,1.5\" />\n\n  <line x1=\"16\" y1=\"12\" x2=\"27.4\" y2=\"12\" stroke=\"#64B5F6\" stroke-width=\"0.9\" stroke-dasharray=\"2,1.5\" />\n  <line x1=\"16\" y1=\"40\" x2=\"45.6\" y2=\"40\" stroke=\"#64B5F6\" stroke-width=\"0.9\" stroke-dasharray=\"2,1.5\" />\n\n  <circle cx=\"30\" cy=\"12\" r=\"2.6\" fill=\"#1565C0\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" />\n  <circle cx=\"48\" cy=\"40\" r=\"2.4\" fill=\"#1565C0\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" />\n  <circle cx=\"66\" cy=\"46.5\" r=\"2.2\" fill=\"#1565C0\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" />\n  <circle cx=\"84\" cy=\"49.5\" r=\"2.0\" fill=\"#1565C0\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" />\n</svg>"
   },
   "note": {
-    "vi": "Mức 10 000 đơn vị ở cỏ chỉ là giả sử minh họa. Theo quy tắc 10% (Lindeman, 1942), mỗi bậc sau thường tích lại khoảng 10% năng lượng bậc trước. Tỉ lệ thực tế thay đổi tùy hệ sinh thái.",
-    "en": "The 10 000 units for grass is an assumed value for illustration. Under the ecological 10% rule (Lindeman, 1942), each higher level typically stores about 10% of the previous level's energy. Actual percentages vary across ecosystems."
+    "vi": "Mức 10 000 đơn vị ở cỏ chỉ là giả sử minh họa. Theo quy tắc 10% (Lindeman, 1942), mỗi bậc sau thường tích lại khoảng 10% năng lượng bậc trước. Tỉ lệ thực tế thay đổi tùy hệ sinh thái.",
+    "en": "The 10 000 units for grass is an assumed value for illustration. Under the ecological 10% rule (Lindeman, 1942), each higher level typically stores about 10% of the previous level's energy. Actual percentages vary across ecosystems."
   },
   "check": {
     "question": {
-      "vi": "Nếu chuỗi thức ăn dài thêm một bậc sau rắn, bậc đó nhận khoảng bao nhiêu?",
-      "en": "If the food chain adds one more level after the snake, about how much energy does it get?"
+      "vi": "Trong một đồng cỏ, sinh vật sản xuất là cỏ tích luỹ được 80 000 đơn vị năng lượng. Qua chuỗi thức ăn cỏ → châu chấu → ếch, mỗi bậc sinh vật tiêu thụ chỉ giữ lại khoảng một phần mười năng lượng của bậc trước do mất qua hô hấp và tỏa nhiệt. Hỏi bậc ếch nhận được khoảng bao nhiêu đơn vị năng lượng?",
+      "en": "In a grassland, grass (the producer) stores 80,000 units of energy. Along the food chain grass → grasshopper → frog, each consumer level retains only about one-tenth of the previous level's energy due to losses through respiration and heat. About how many units of energy does the frog level receive?"
     },
     "choices": [
       {
-        "vi": "Khoảng 1 đơn vị",
-        "en": "About 1 unit"
+        "vi": "Khoảng 800 đơn vị năng lượng",
+        "en": "About 800 units of energy"
       },
       {
-        "vi": "Khoảng 100 đơn vị",
-        "en": "About 100 units"
+        "vi": "Khoảng 8 000 đơn vị năng lượng",
+        "en": "About 8,000 units of energy"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Rắn có khoảng 10 đơn vị, nhân 1/10 thì bậc kế tiếp nhận 10 × 1/10 = 1 đơn vị. Năng lượng cạn dần qua mỗi bậc nên chuỗi thức ăn tự nhiên thường ngắn, khoảng 4–5 bậc.",
-      "en": "The snake holds about 10 units, so multiplying by 1/10 gives 10 × 1/10 = 1 unit for the next level. Because energy runs out quickly, natural food chains are usually short, around 4–5 levels."
+      "vi": "Từ cỏ sang châu chấu, năng lượng giảm mười lần còn 8 000 đơn vị; từ châu chấu sang ếch lại giảm thêm mười lần nên chỉ còn khoảng 800 đơn vị. Mức 8 000 đơn vị là năng lượng ở bậc châu chấu, chưa tính lần hao hụt tiếp theo sang ếch.",
+      "en": "From grass to grasshoppers, energy drops tenfold to 8,000 units; from grasshoppers to frogs, it drops tenfold again to about 800 units. 8,000 units is the energy at the grasshopper level, before the next loss to frogs."
     }
   }
 },
@@ -29635,23 +29635,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trên trời có 6 ngôi sao, mây che mất 1 ngôi sao, còn thấy mấy ngôi sao?",
-      "en": "There are 6 stars in the sky, and a cloud covers 1 star. How many stars can you still see?"
+      "vi": "Ban đêm trời quang, bé Lan nhìn lên bầu trời và đếm thấy 9 ngôi sao. Một đám mây bay qua che khuất mất 1 ngôi sao. Hỏi lúc này bé Lan còn nhìn thấy mấy ngôi sao?",
+      "en": "On a clear night, Lan looks up at the sky and counts 9 stars. A cloud drifts by and hides 1 star. How many stars can Lan still see now?"
     },
     "choices": [
       {
-        "vi": "Còn 5 ngôi sao",
-        "en": "5 stars are left"
+        "vi": "8 ngôi sao",
+        "en": "8 stars"
       },
       {
-        "vi": "Còn 7 ngôi sao",
-        "en": "7 stars are left"
+        "vi": "10 ngôi sao",
+        "en": "10 stars"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Mây che bớt 1 ngôi sao nên ta làm phép trừ 6 − 1 = 5 ngôi sao. Không làm phép cộng 6 + 1 = 7 vì mây không tạo thêm sao.",
-      "en": "The cloud hides 1 star, so we subtract 6 − 1 = 5 stars. We do not add 6 + 1 = 7 because clouds do not add new stars."
+      "vi": "Mây che khuất làm giảm số ngôi sao nhìn thấy, nên ta lấy 9 − 1 = 8 ngôi sao. Chọn 10 ngôi sao là do cộng nhầm 9 + 1 thay vì trừ đi ngôi sao bị mây che.",
+      "en": "A cloud hiding a star reduces the number of visible stars, so we subtract: 9 − 1 = 8 stars. Choosing 10 stars comes from adding 9 + 1 instead of subtracting the hidden star."
     }
   }
 },
@@ -30091,23 +30091,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Miền Nam có 2 mùa, miền Bắc nhiều hơn 2 mùa. Miền Bắc có mấy mùa?",
-      "en": "The South has 2 seasons, and the North has 2 more. How many seasons does the North have?"
+      "vi": "Mỗi mùa, Minh chuẩn bị 2 bộ quần áo hợp thời tiết của mùa đó. Ở miền Bắc, Minh cần nhiều hơn ở miền Nam mấy bộ?",
+      "en": "For each season Minh prepares 2 outfits suited to its weather. How many more outfits does Minh need in the North than in the South?"
     },
     "choices": [
       {
-        "vi": "Có 2 mùa",
-        "en": "Has 2 seasons"
+        "vi": "2 bộ",
+        "en": "2 outfits"
       },
       {
-        "vi": "Có 4 mùa",
-        "en": "Has 4 seasons"
+        "vi": "4 bộ",
+        "en": "4 outfits"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Đây là bài toán nhiều hơn. Muốn tìm số mùa ở miền Bắc, con lấy 2 + 2 = 4 mùa, không lấy lại số 2.",
-      "en": "This is a more-than problem. To find the North's seasons, add 2 + 2 = 4 seasons instead of repeating 2."
+      "vi": "Miền Bắc có 4 mùa nên cần 2 × 4 = 8 bộ; miền Nam có 2 mùa (mùa mưa, mùa khô) nên cần 2 × 2 = 4 bộ. Miền Bắc nhiều hơn 8 − 4 = 4 bộ. Chọn 2 bộ là chỉ lấy số mùa chênh lệch 4 − 2 mà quên mỗi mùa có 2 bộ.",
+      "en": "The North has 4 seasons, so 2 × 4 = 8 outfits; the South has 2 seasons (rainy and dry), so 2 × 2 = 4. The North needs 8 − 4 = 4 more. “2” only counts the extra seasons, 4 − 2, forgetting 2 outfits per season."
     }
   }
 },
@@ -30547,23 +30547,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Số 28 có chia hết cho 4 không và mỗi phần mấy ngày?",
-      "en": "Is 28 divisible by 4, and how many days is each part?"
+      "vi": "Bạn An tạm làm tròn một chu kì tuần trăng thành 30 ngày rồi chia đều số ngày này cho bốn pha chính của Mặt Trăng. Hỏi phép chia đó còn dư mấy ngày?",
+      "en": "An rounds one lunar cycle to 30 days and divides those days equally among the four main phases of the Moon. How many days are left over from this division?"
     },
     "choices": [
       {
-        "vi": "Không chia hết, dư 1",
-        "en": "Not divisible, remainder 1"
+        "vi": "Không dư ngày nào",
+        "en": "No days left over"
       },
       {
-        "vi": "Chia hết, mỗi phần 7 ngày",
-        "en": "Divisible, 7 days per part"
+        "vi": "Còn dư 2 ngày",
+        "en": "2 days left over"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Vì 28 ÷ 4 = 7 và số dư bằng 0 nên 28 chia hết cho 4, mỗi phần đúng 7 ngày. Đây là số làm tròn minh hoạ; thực tế 29,5 ÷ 4 khoảng 7,4 ngày.",
-      "en": "Since 28 ÷ 4 = 7 with remainder 0, 28 is divisible by 4 and each part is exactly 7 days. This is a rounded illustration; in reality, 29.5 ÷ 4 is about 7.4 days."
+      "vi": "30 chia cho bốn được thương là bảy và còn dư 2 ngày, vì 30 không là bội của bốn. Nhiều bạn thấy 30 là số chẵn nên nhầm là không dư, nhưng dấu hiệu chia hết cho bốn khác với chia hết cho hai.",
+      "en": "Dividing 30 by four gives a quotient of seven with 2 days left over, since 30 is not a multiple of four. Because 30 is even, it is easy to mistake it as having no remainder, but divisibility by four differs from divisibility by two."
     }
   }
 },
@@ -31611,23 +31611,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "(1/10)³ bằng bao nhiêu?",
-      "en": "What is (1/10)³ equal to?"
+      "vi": "Mọi vật đều gồm các nguyên tử nhỏ bé với hạt nhân ở tâm và vỏ electron quay quanh. Biết đường kính nguyên tử cỡ (1/10)^10 m còn đường kính hạt nhân cỡ (1/10)^15 m, đường kính nguyên tử lớn gấp hạt nhân bao nhiêu lần và bên trong nguyên tử có đặc điểm gì?",
+      "en": "All matter is made of tiny atoms with a central nucleus and an orbiting electron shell. Given an atomic diameter of about (1/10)^10 m and a nuclear diameter of about (1/10)^15 m, how many times larger is the atom than its nucleus, and what does this show about the atom's interior?"
     },
     "choices": [
       {
-        "vi": "1/1000",
-        "en": "1/1000"
+        "vi": "Lớn gấp 100 000 lần, nên bên trong nguyên tử gần như rỗng.",
+        "en": "100,000 times larger, so the inside of an atom is mostly empty space."
       },
       {
-        "vi": "3/10",
-        "en": "3/10"
+        "vi": "Lớn gấp 5 lần, nên hạt nhân chiếm gần kín nguyên tử.",
+        "en": "5 times larger, so the nucleus fills nearly the entire atom."
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Luỹ thừa (1/10)³ là nhân ba thừa số 1/10 với nhau, nên (1/10) × (1/10) × (1/10) = 1/1000. Nhiều bạn hay nhầm thành lấy 3 × (1/10) = 3/10.",
-      "en": "The power (1/10)³ multiplies three factors of 1/10 together, giving (1/10) × (1/10) × (1/10) = 1/1000. It is not the same as 3 × (1/10) = 3/10."
+      "vi": "Chia hai lũy thừa cùng cơ số: (1/10)^10 : (1/10)^15 = 10^15 : 10^10 = 10^5 = 100 000 lần. Vì hạt nhân ở tâm cực nhỏ so với toàn bộ nguyên tử còn vỏ electron quay quanh ở rất xa, nên bên trong nguyên tử gần như rỗng. Phương án còn lại sai vì chỉ trừ số mũ 15 − 10 = 5 mà quên tính lũy thừa 10^5, dẫn đến hiểu nhầm hạt nhân chiếm gần kín nguyên tử.",
+      "en": "Dividing powers with the same base gives (1/10)^10 ÷ (1/10)^15 = 10^15 ÷ 10^10 = 10^5 = 100,000 times. Because the central nucleus is tiny compared to the whole atom while electrons orbit far out, the inside of an atom is mostly empty space. The other choice subtracts the exponents (15 − 10 = 5) without computing 10^5 and wrongly concludes the nucleus nearly fills the atom."
     }
   }
 },
@@ -31915,23 +31915,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Với n = 2 (C₂H₆), khối lượng phân tử theo đa thức 14n + 2 bằng bao nhiêu?",
-      "en": "For n = 2 (C₂H₆), what is the molecular mass given by the polynomial 14n + 2?"
+      "vi": "Một phân tử trong dãy alkane nặng 72 amu thì chứa mấy nguyên tử C?",
+      "en": "A molecule in the alkane series has a molecular mass of 72 amu. How many C atoms does it contain?"
     },
     "choices": [
       {
-        "vi": "30 amu",
-        "en": "30 amu"
+        "vi": "5 nguyên tử C",
+        "en": "5 C atoms"
       },
       {
-        "vi": "28 amu",
-        "en": "28 amu"
+        "vi": "6 nguyên tử C",
+        "en": "6 C atoms"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Thay n = 2 vào 14n + 2 được 14 × 2 + 2 = 30 amu, khớp với 2 × 12 + 6 × 1 = 30 amu. Chọn 28 amu là do quên cộng hạng tử tự do +2.",
-      "en": "Substituting n = 2 into 14n + 2 gives 14 × 2 + 2 = 30 amu, matching 2 × 12 + 6 × 1 = 30 amu. Choosing 28 amu comes from forgetting the constant term +2."
+      "vi": "Theo công thức khối lượng phân tử 14n + 2 = 72 (amu), ta có 14n = 70 nên n = 5 nguyên tử C (ứng với C₅H₁₂). Chọn 6 nguyên tử C là do chỉ lấy 72 : 12 = 6 mà quên tính khối lượng các nguyên tử H.",
+      "en": "From the molecular mass formula 14n + 2 = 72 amu, we get 14n = 70, so n = 5 C atoms (C₅H₁₂). Choosing 6 C atoms comes from dividing 72 by 12 alone and forgetting the mass of the H atoms."
     }
   }
 },
@@ -32675,23 +32675,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/4 của 8 cây rau là mấy cây?",
-      "en": "How many stalks is 1/4 of 8 vegetable stalks?"
+      "vi": "Nhà có 21 cây rau xanh, mỗi bữa chỉ cần nấu 1/3 số rau để ăn vừa đủ, tiết kiệm và không đổ bỏ. Nếu mẹ lấy luôn 10 cây để nấu một bữa thì dư mấy cây rau?",
+      "en": "A family has 21 green vegetable plants and only needs to cook 1/3 of them per meal to have just enough, save food, and avoid waste. If Mom cooks 10 plants for one meal, how many extra plants are there?"
     },
     "choices": [
       {
-        "vi": "4 cây",
-        "en": "4 stalks"
+        "vi": "7 cây rau",
+        "en": "7 vegetable plants"
       },
       {
-        "vi": "2 cây",
-        "en": "2 stalks"
+        "vi": "3 cây rau",
+        "en": "3 vegetable plants"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Chia đều 8 cây rau thành 4 phần bằng nhau thì mỗi phần có 8 ÷ 4 = 2 cây. Chọn 4 cây là do chia đôi 8 ÷ 2 = 4 thay vì chia làm 4 phần bằng nhau.",
-      "en": "Splitting 8 stalks into 4 equal parts gives 8 ÷ 4 = 2 stalks per part. Picking 4 stalks comes from halving 8 ÷ 2 = 4 instead of dividing into 4 equal parts."
+      "vi": "Mức nấu vừa đủ cho một bữa là 21 : 3 = 7 cây rau, nên nấu 10 cây sẽ dư 10 - 7 = 3 cây dễ gây lãng phí. Chọn 7 cây rau là nhầm số rau vừa đủ cho một bữa thành số rau bị dư.",
+      "en": "Just enough for one meal is 21 ÷ 3 = 7 vegetable plants, so cooking 10 leaves 10 − 7 = 3 extra plants that could go to waste. Choosing 7 vegetable plants confuses the right portion for one meal with the leftover amount."
     }
   }
 },
@@ -36323,23 +36323,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Tháng có 31 ngày, 18 ngày mưa, mấy ngày không mưa?",
-      "en": "A 31-day month has 18 rainy days, how many dry days?"
+      "vi": "Trong một tháng mùa mưa có 30 ngày ở miền Nam, bạn Hà ghi lại thấy 16 ngày trời nổi mây đen và có mưa nên phải mang áo mưa. Hỏi trong tháng đó có bao nhiêu ngày không mưa?",
+      "en": "During a 30-day rainy-season month in the South, Ha records 16 days with dark clouds and rain when she has to bring a raincoat. How many days without rain are there in that month?"
     },
     "choices": [
       {
-        "vi": "49 ngày",
-        "en": "49 days"
+        "vi": "46 ngày",
+        "en": "46 days"
       },
       {
-        "vi": "13 ngày",
-        "en": "13 days"
+        "vi": "14 ngày",
+        "en": "14 days"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Lấy tổng số ngày trừ số ngày mưa, 31 − 18 = 13 ngày không mưa (trừ có nhớ vì 1 không trừ được 8, mượn 1 chục thành 11 − 8 = 3, trả 1 ở hàng chục thành 3 − 2 = 1). Chọn 49 ngày là nhầm sang phép cộng 31 + 18 = 49.",
-      "en": "Subtract rainy days from total days, 31 − 18 = 13 dry days (regroup 1 ten so 11 − 8 = 3, then 3 − 2 = 1). Choosing 49 days confuses subtraction with addition, 31 + 18 = 49."
+      "vi": "Để tìm số ngày không mưa, ta lấy tổng số ngày trong tháng trừ đi số ngày mưa: 30 − 16 = 14 ngày. Chọn 46 ngày là do cộng nhầm 30 + 16, lớn hơn cả số ngày của một tháng.",
+      "en": "To find the days without rain, subtract the rainy days from the total days in the month: 30 − 16 = 14 days. Choosing 46 days comes from adding 30 + 16, which is even more than the days in a month."
     }
   }
 },
@@ -36779,23 +36779,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Rút ngẫu nhiên 1 trong 10 thẻ đó, xác suất rút được thẻ O là bao nhiêu?",
-      "en": "Drawing 1 of those 10 cards at random, what is the probability of getting O?"
+      "vi": "Thêm 3 thẻ nguyên tố tiếp theo (sodium, magnesium, aluminium) vào bộ 10 thẻ nguyên tố đầu tiên để được 13 thẻ khác nhau. Rút ngẫu nhiên một thẻ, xác suất của biến cố lấy được nguyên tố có kí hiệu hóa học gồm 2 chữ cái là bao nhiêu?",
+      "en": "Add 3 cards for the next elements (sodium, magnesium, aluminium) to the set of the first 10 element cards to make 13 different cards. Drawing one card at random, what is the probability of getting an element with a 2-letter chemical symbol?"
     },
     "choices": [
       {
-        "vi": "1/10",
-        "en": "1/10"
+        "vi": "7/13",
+        "en": "7/13"
       },
       {
-        "vi": "1/2",
-        "en": "1/2"
+        "vi": "4/13",
+        "en": "4/13"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Bộ thẻ có 10 kết quả đồng khả năng và chỉ có duy nhất 1 thẻ mang kí hiệu O nên xác suất rút được thẻ O là 1/10. Nếu xác suất là 1/2 thì bộ thẻ phải có tới 5 thẻ O, trái với 10 nguyên tố đầu khác nhau.",
-      "en": "There are 10 equally likely outcomes and only 1 card shows O, so the probability of drawing O is 1/10. A probability of 1/2 would require 5 cards labeled O, which contradicts a deck of 10 distinct elements."
+      "vi": "Cả 3 nguyên tố thêm vào đều có kí hiệu hóa học gồm 2 chữ cái (Na, Mg, Al), nâng số thẻ thuận lợi từ 4 lên 7 trong 13 kết quả đồng khả năng, nên xác suất của biến cố là 7/13. Chọn 4/13 là quên cộng thêm 3 kí hiệu 2 chữ cái mới vào tử số.",
+      "en": "All 3 added elements have 2-letter chemical symbols (Na, Mg, Al), raising the favorable cards from 4 to 7 out of 13 equally likely outcomes, so the probability of the event is 7/13. Choosing 4/13 forgets to add the 3 new 2-letter symbols to the numerator."
     }
   }
 },
@@ -37387,23 +37387,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Theo hình khay 12 viên đá, 1/3 số viên đá là mấy viên?",
-      "en": "In a 12-cube tray, how many cubes is 1/3 of the tray?"
+      "vi": "Một khay có 20 viên đá để dưới ánh nắng, sau một lúc 1/4 số viên đã tan thành nước lỏng. Hỏi còn lại mấy viên đá vẫn ở thể rắn?",
+      "en": "A tray has 20 ice cubes left in the sunlight, and after a while 1/4 of them have melted into liquid water. How many ice cubes are still in the solid state?"
     },
     "choices": [
       {
-        "vi": "4 viên",
-        "en": "4 cubes"
+        "vi": "15 viên đá",
+        "en": "15 ice cubes"
       },
       {
-        "vi": "3 viên",
-        "en": "3 cubes"
+        "vi": "5 viên đá",
+        "en": "5 ice cubes"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Muốn tìm 1/3 của 12 viên đá, ta chia 12 viên thành 3 phần bằng nhau, lấy 12 chia 3 bằng 4 viên. Chọn 3 viên là nhầm số phần chia 3 thành số viên đá đã tan.",
-      "en": "To find 1/3 of 12 ice cubes, split 12 cubes into 3 equal groups, so 12 divided by 3 equals 4 cubes. Picking 3 cubes mixes up the 3 groups with the number of melted cubes."
+      "vi": "Số viên đá đã tan thành nước lỏng là 20 : 4 = 5 viên, nên số viên còn lại ở thể rắn là 20 - 5 = 15 viên. Chọn 5 viên đá là nhầm số viên đã tan sang thể lỏng thành số viên còn ở thể rắn.",
+      "en": "The number of ice cubes melted into liquid water is 20 ÷ 4 = 5, so 20 − 5 = 15 cubes remain in the solid state. Choosing 5 ice cubes confuses the melted cubes with those still solid."
     }
   }
 },
@@ -38451,23 +38451,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Số 361 000 000 đọc là gì?",
-      "en": "How do you read the number 361,000,000?"
+      "vi": "Thái Bình Dương là đại dương trải rộng khoảng 165 250 000 km², nơi nước biển bốc hơi mạnh để tạo thành mây và mưa. Khi bạn Minh tách số 165 250 000 thành từng lớp ba chữ số từ phải sang trái, lớp triệu của số đó là bao nhiêu?",
+      "en": "The Pacific Ocean stretches across about 165,250,000 km², where seawater evaporates strongly to form clouds and rain. When Minh splits 165,250,000 into three-digit periods from right to left, what is the millions period of that number?"
     },
     "choices": [
       {
-        "vi": "Ba trăm sáu mươi mốt nghìn",
-        "en": "Three hundred sixty-one thousand"
+        "vi": "250",
+        "en": "250"
       },
       {
-        "vi": "Ba trăm sáu mươi mốt triệu",
-        "en": "Three hundred sixty-one million"
+        "vi": "165",
+        "en": "165"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Tách từ phải sang trái mỗi lớp ba chữ số, ta có lớp đơn vị 000, lớp nghìn 000 và lớp triệu 361 nên đọc là ba trăm sáu mươi mốt triệu. Chọn nghìn là đã bỏ sót một lớp gồm ba chữ số 0.",
-      "en": "Grouping three digits per period from right to left gives 000 in the ones period, 000 in the thousands period, and 361 in the millions period, so it reads three hundred sixty-one million. Choosing thousand drops one full three-zero period."
+      "vi": "Tách số 165 250 000 từ phải sang trái theo từng lớp ba chữ số, ta có lớp đơn vị ở cuối, lớp nghìn là 250 và lớp triệu là 165. Chọn 250 là do nhầm sang lớp nghìn.",
+      "en": "Splitting 165,250,000 into three-digit periods from right to left gives the ones period at the end, 250 in the thousands period, and 165 in the millions period. Choosing 250 confuses the thousands period with the millions period."
     }
   }
 },
@@ -38907,23 +38907,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "840 phút bớt 210 phút còn bao nhiêu phút?",
-      "en": "If you reduce 840 minutes by 210 minutes, how many minutes remain?"
+      "vi": "Tuần trước Nam xem màn hình 560 phút nên bị mỏi mắt. Để bảo vệ mắt và cơ quan thần kinh, tuần này Nam giảm bớt 180 phút. Tuần này Nam xem màn hình bao nhiêu phút?",
+      "en": "Last week Nam watched screens for 560 minutes and got tired eyes. To protect his eyes and nervous system, this week he cuts 180 minutes. How many minutes does he watch screens this week?"
     },
     "choices": [
       {
-        "vi": "630 phút",
-        "en": "630 minutes"
+        "vi": "380 phút",
+        "en": "380 minutes"
       },
       {
-        "vi": "1 050 phút",
-        "en": "1,050 minutes"
+        "vi": "740 phút",
+        "en": "740 minutes"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Bớt đi nên làm phép trừ 840 − 210 = 630 phút. Chọn 1 050 phút là đã cộng nhầm 840 + 210 thay vì trừ.",
-      "en": "Reducing means subtracting, so 840 − 210 = 630 minutes. Choosing 1,050 minutes comes from mistakenly adding 840 + 210 instead of subtracting."
+      "vi": "Xem màn hình lâu gây mỏi mắt và hại cơ quan thần kinh, nên Nam giảm bớt: 560 − 180 = 380 phút. Chọn 740 phút là cộng 560 + 180, khiến thời gian xem tăng lên và càng hại mắt hơn.",
+      "en": "Long screen time tires the eyes and harms the nervous system, so Nam cuts it: 560 − 180 = 380 minutes. 740 adds 560 + 180, which increases screen time and harms the eyes more."
     }
   }
 },
@@ -40123,23 +40123,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Theo biểu đồ, nguyên tố nào trong chu kì 2 có 8 electron lớp ngoài cùng?",
-      "en": "According to the chart, which Period 2 element has 8 outer electrons?"
+      "vi": "Trong chu kì 2 xếp từ Li sang phải, nguyên tố carbon (C) đứng ở vị trí thứ 4 sẽ có cấu tạo lớp electron như thế nào?",
+      "en": "In period 2 going right from Li, carbon (C) is in the 4th position. How are its electron shells arranged?"
     },
     "choices": [
       {
-        "vi": "Ne",
-        "en": "Ne"
+        "vi": "2 lớp electron, 4 electron lớp ngoài cùng",
+        "en": "2 electron shells, 4 outer-shell electrons"
       },
       {
-        "vi": "Li",
-        "en": "Li"
+        "vi": "4 lớp electron, 2 electron lớp ngoài cùng",
+        "en": "4 electron shells, 2 outer-shell electrons"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Chu kì 2 đi từ Li đến Ne với số electron lớp ngoài cùng tăng đều từ 1 đến 8 nên nguyên tố cuối chu kì là Ne có 8 electron lớp ngoài cùng, còn Li ở đầu chu kì chỉ có 1.",
-      "en": "Period 2 runs from Li to Ne with outer electrons rising evenly from 1 to 8, so the last element Ne has 8 outer electrons while the first element Li has only 1."
+      "vi": "Mọi nguyên tố ở chu kì 2 đều có 2 lớp electron; đi từ Li (1 electron lớp ngoài cùng) sang phải đến vị trí thứ 4 là carbon thì số electron lớp ngoài cùng tăng dần lên 4. Chọn phương án còn lại là nhầm số thứ tự chu kì (số lớp electron) với số thứ tự trong chu kì (số electron lớp ngoài cùng).",
+      "en": "Every element in period 2 has 2 electron shells; moving right from Li (1 outer-shell electron) to the 4th position gives carbon 4 outer-shell electrons. Choosing the other option swaps the period number (electron shells) with the position in the period (outer-shell electrons)."
     }
   }
 },
@@ -40731,23 +40731,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "4 nồi, mỗi nồi 2 tay cầm gỗ, có tất cả bao nhiêu tay cầm?",
-      "en": "There are 4 pots, each with 2 wooden handles. How many handles in all?"
+      "vi": "Trong bếp có 6 chiếc nồi kim loại gắn tay cầm gỗ và 3 chiếc nồi gắn tay cầm sắt, mỗi nồi có 2 tay cầm. Khi tất cả nồi đều đang nóng, có bao nhiêu tay cầm giúp bưng nồi an toàn bằng tay không?",
+      "en": "A kitchen has 6 metal pots with wooden handles and 3 metal pots with iron handles, with 2 handles on each pot. When all the pots are hot, how many handles are safe to carry bare-handed?"
     },
     "choices": [
       {
-        "vi": "8 tay cầm",
-        "en": "8 handles"
+        "vi": "12 tay cầm",
+        "en": "12 handles"
       },
       {
-        "vi": "6 tay cầm",
-        "en": "6 handles"
+        "vi": "18 tay cầm",
+        "en": "18 handles"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Mỗi nồi có 2 tay cầm gỗ nên 4 nồi có 2 × 4 = 8 tay cầm. Chọn 6 tay cầm là cộng nhầm 4 + 2 thay vì nhân.",
-      "en": "Each pot has 2 wooden handles, so 4 pots have 2 × 4 = 8 handles. Choosing 6 handles comes from adding 4 + 2 instead of multiplying."
+      "vi": "Gỗ dẫn nhiệt kém nên chỉ 6 chiếc nồi gắn tay cầm gỗ là bưng an toàn bằng tay không: 6 × 2 = 12 tay cầm. Chọn 18 tay cầm là tính gộp cả 3 chiếc nồi tay cầm sắt, nhưng sắt là kim loại dẫn nhiệt tốt nên sẽ rất nóng, dễ gây bỏng.",
+      "en": "Wood conducts heat poorly, so only the 6 pots with wooden handles are safe to carry bare-handed: 6 × 2 = 12 handles. Choosing 18 handles includes the 3 pots with iron handles, but iron is a metal that conducts heat well and gets dangerously hot."
     }
   }
 },
@@ -42251,23 +42251,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/2 của 8 con vịt là mấy con?",
-      "en": "What is 1/2 of 8 ducks?"
+      "vi": "Quanh bờ ao có 14 con vịt và 6 con gà. Hiện có 1/2 số con vật có chân màng da giúp đẩy nước bơi dễ dàng đang bơi dưới ao. Hỏi dưới ao có bao nhiêu con vật đang bơi?",
+      "en": "Around a pond there are 14 ducks and 6 chickens. Currently, 1/2 of the animals with webbed feet that push water to swim easily are swimming in the pond. How many animals are swimming in the pond?"
     },
     "choices": [
       {
-        "vi": "4 con",
-        "en": "4 ducks"
+        "vi": "7 con vật",
+        "en": "7 animals"
       },
       {
-        "vi": "6 con",
-        "en": "6 ducks"
+        "vi": "10 con vật",
+        "en": "10 animals"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Muốn tìm 1/2 của 8 con vịt, ta lấy 8 chia 2 bằng 4 con đang bơi dưới ao. Chọn 6 con là trừ nhầm 8 trừ 2 thay vì chia cho 2.",
-      "en": "To find 1/2 of 8 ducks, divide 8 by 2 to get 4 ducks swimming in the pond. Choosing 6 ducks mistakenly subtracts 2 from 8 instead of dividing by 2."
+      "vi": "Chỉ vịt mới có chân màng da nối liền các ngón để đẩy nước bơi dễ dàng, còn gà không có màng da ở chân. Vì vậy số con vật đang bơi là 1/2 số vịt: 14 : 2 = 7 con vật. Chọn 10 con vật là đã tính nhầm 1/2 của cả đàn vịt và gà (20 : 2 = 10).",
+      "en": "Only ducks have webbed feet to push water and swim easily, whereas chickens do not have webbed feet. So the number swimming is 1/2 of the ducks: 14 ÷ 2 = 7 animals. Choosing 10 animals mistakenly takes 1/2 of both ducks and chickens together (20 ÷ 2 = 10)."
     }
   }
 },
@@ -42403,8 +42403,8 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/2 của 24 giờ là bao nhiêu giờ?",
-      "en": "How many hours is 1/2 of 24 hours?"
+      "vi": "Vào một ngày mùa đông ở vùng ôn đới, khi Trái Đất tự quay tạo ra ngày và đêm, ban ngày chỉ dài bằng 1/3 một ngày đêm. Hỏi ban đêm hôm đó dài bao nhiêu giờ?",
+      "en": "On a winter day in a temperate region, as the Earth rotates to create day and night, daytime lasts only 1/3 of a full day-and-night cycle. How many hours does nighttime last that day?"
     },
     "choices": [
       {
@@ -42412,14 +42412,14 @@ window.KL.synthesisContent = [
         "en": "8 hours"
       },
       {
-        "vi": "12 giờ",
-        "en": "12 hours"
+        "vi": "16 giờ",
+        "en": "16 hours"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Muốn tìm 1/2 của 24 giờ, ta lấy 24 chia 2 bằng 12 giờ. Chọn 8 giờ là chia nhầm cho 3 thay vì chia cho 2.",
-      "en": "To find 1/2 of 24 hours, divide 24 by 2 to get 12 hours. Choosing 8 hours comes from dividing by 3 instead of 2."
+      "vi": "Trái Đất tự quay một vòng tạo ra 1 ngày đêm gồm 24 giờ. Ban ngày dài 1/3 ngày đêm nên bằng 24 : 3 = 8 giờ, suy ra ban đêm dài 24 − 8 = 16 giờ. Chọn 8 giờ là nhầm thời gian của ban ngày sang ban đêm.",
+      "en": "One full rotation of the Earth makes 1 day-and-night cycle of 24 hours. Daytime is 1/3 of the cycle, or 24 ÷ 3 = 8 hours, so nighttime lasts 24 − 8 = 16 hours. Choosing 8 hours confuses daytime with nighttime."
     }
   }
 },
@@ -42555,23 +42555,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/4 của 8 miếng dưa là mấy miếng?",
-      "en": "How many slices is 1/4 of 8 watermelon slices?"
+      "vi": "Trên bàn có đĩa dưa hấu tươi cắt thành 12 miếng đều nhau và đĩa bánh chiên có 20 miếng. Để thêm nước và chất xơ giúp tiêu hoá tốt, Lan chỉ ăn vừa đủ 1/4 số miếng ở đĩa thức ăn phù hợp. Hỏi Lan đã ăn bao nhiêu miếng?",
+      "en": "On the table are a plate of fresh watermelon cut into 12 equal pieces and a plate of 20 fried pastries. To get water and fiber for good digestion, Lan eats just 1/4 of the pieces on the suitable plate. How many pieces did Lan eat?"
     },
     "choices": [
       {
-        "vi": "2 miếng",
-        "en": "2 slices"
+        "vi": "3 miếng",
+        "en": "3 pieces"
       },
       {
-        "vi": "4 miếng",
-        "en": "4 slices"
+        "vi": "5 miếng",
+        "en": "5 pieces"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Muốn tìm 1/4 của 8 miếng dưa hấu, ta lấy 8 chia 4 bằng 2 miếng. Chọn 4 miếng là chia nhầm cho 2 hoặc trừ nhầm 8 trừ 4 thay vì chia cho 4.",
-      "en": "To find 1/4 of 8 watermelon slices, divide 8 by 4 to get 2 slices. Choosing 4 slices comes from dividing by 2 or subtracting 4 from 8 instead of dividing by 4."
+      "vi": "Dưa hấu là quả tươi giàu nước và chất xơ giúp tiêu hoá tốt, còn bánh chiên nhiều dầu mỡ không có lợi cho tiêu hoá. Lan ăn 1/4 đĩa dưa hấu nên số miếng là 12 : 4 = 3 miếng. Chọn 5 miếng là đã tính nhầm 1/4 đĩa bánh chiên (20 : 4 = 5).",
+      "en": "Watermelon is a fresh fruit rich in water and fiber that supports good digestion, whereas fried pastries are oily and less healthy for digestion. Lan eats 1/4 of the watermelon plate, which is 12 ÷ 4 = 3 pieces. Choosing 5 pieces mistakenly takes 1/4 of the fried pastries (20 ÷ 4 = 5)."
     }
   }
 },
@@ -42707,23 +42707,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trong bảng có mấy cây được nhân giống bằng sinh sản vô tính?",
-      "en": "How many plants in the table are propagated by asexual reproduction?"
+      "vi": "Nông dân ghi bổ sung vào bảng 4 cây quen thuộc: mía (giâm cành), hoa hồng (giâm cành), chanh (chiết cành) và lạc (gieo hạt). Khi đó, cả bảng có tất cả bao nhiêu cây nhân giống bằng sinh sản vô tính?",
+      "en": "A farmer adds 4 familiar plants to the table: sugarcane (stem cutting), rose (stem cutting), lime (layering), and peanut (sowing seeds). How many plants in the updated table are propagated by asexual reproduction?"
     },
     "choices": [
       {
-        "vi": "2 cây",
-        "en": "2 plants"
+        "vi": "7 cây",
+        "en": "7 plants"
       },
       {
-        "vi": "3 cây",
-        "en": "3 plants"
+        "vi": "6 cây",
+        "en": "6 plants"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Sắn giâm cành, rau muống giâm cành và cam chiết cành đều là sinh sản vô tính nên có 3 cây. Chọn 2 cây là đếm nhầm sang hai cây sinh sản hữu tính qua hạt là đậu xanh và ngô.",
-      "en": "Cassava by cuttings, water spinach by cuttings, and orange by layering are all asexual reproduction, giving 3 plants. Choosing 2 plants miscounts the two sexually propagated seed plants, mung bean and corn."
+      "vi": "Giâm cành và chiết cành là sinh sản vô tính, còn gieo hạt (như lạc) là sinh sản hữu tính. Trong 4 cây thêm vào có 3 cây vô tính (mía, hoa hồng, chanh), cộng với 3 cây vô tính ban đầu trong bảng được 3 + 3 = 6 cây. Chọn 7 cây là đã tính nhầm cả cây lạc gieo hạt vào nhóm vô tính.",
+      "en": "Stem cutting and layering are asexual reproduction, whereas sowing seeds (as with peanuts) is sexual reproduction. Of the 4 added plants, 3 are asexual (sugarcane, rose, lime); adding them to the 3 asexual plants already in the table gives 3 + 3 = 6 plants. Choosing 7 plants mistakenly counts seed-grown peanuts as asexual."
     }
   }
 },
@@ -42859,13 +42859,13 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trong bảng có mấy công thức viết đúng?",
-      "en": "How many formulas in the table are written correctly?"
+      "vi": "Cho bảng gồm 6 công thức hợp chất: Na₂O, MgO, CaCl₂, Al₂O₃, KCl và AlO (biết K có hoá trị I, các nguyên tố khác giữ nguyên hoá trị đã cho). Theo quy tắc hoá trị, có bao nhiêu công thức viết đúng?",
+      "en": "A table lists 6 compound formulas: Na₂O, MgO, CaCl₂, Al₂O₃, KCl, and AlO (given K has valence I, and the other elements keep their given valences). By the valence rule, how many formulas are written correctly?"
     },
     "choices": [
       {
-        "vi": "3 công thức",
-        "en": "3 formulas"
+        "vi": "5 công thức",
+        "en": "5 formulas"
       },
       {
         "vi": "4 công thức",
@@ -42874,8 +42874,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "NaCl (1×I = 1×I), CaO (1×II = 1×II) và AlCl₃ (1×III = 3×I) đều có tích chỉ số và hoá trị hai bên bằng nhau nên có 3 công thức đúng. Riêng MgCl sai vì Mg hoá trị II và Cl hoá trị I (1×II khác 1×I) nên viết đúng phải là MgCl₂.",
-      "en": "NaCl (1×I = 1×I), CaO (1×II = 1×II), and AlCl₃ (1×III = 3×I) all have equal index-by-valence products on both sides, giving 3 correct formulas. MgCl is wrong because Mg has valence II and Cl has valence I (1×II ≠ 1×I), so it should be MgCl₂."
+      "vi": "Áp dụng quy tắc hoá trị (tích chỉ số và hoá trị hai bên bằng nhau), có 5 công thức đúng: Na₂O (2 × I = 1 × II), MgO (1 × II = 1 × II), CaCl₂ (1 × II = 2 × I), Al₂O₃ (2 × III = 3 × II) và KCl (1 × I = 1 × I). Chỉ AlO sai vì 1 × III ≠ 1 × II. Chọn 4 công thức thường do kiểm tra nhầm tích của Al₂O₃ (2 × III = 3 × II = 6) là sai.",
+      "en": "By the valence rule (the product of subscript and valence must be equal on both sides), 5 formulas are correct: Na₂O (2 × I = 1 × II), MgO (1 × II = 1 × II), CaCl₂ (1 × II = 2 × I), Al₂O₃ (2 × III = 3 × II), and KCl (1 × I = 1 × I). Only AlO is wrong since 1 × III ≠ 1 × II. Choosing 4 formulas usually comes from mischecking Al₂O₃ (2 × III = 3 × II = 6)."
     }
   }
 },
@@ -43163,23 +43163,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/4 của 12 đồ dùng là mấy đồ dùng?",
-      "en": "How many items is 1/4 of 12 items?"
+      "vi": "Một tủ có 20 đồ dùng làm từ gỗ, nhựa, thuỷ tinh và kim loại, trong đó 1/4 số đồ dùng có tính chất cứng, bóng và dẫn nhiệt tốt. Hỏi tủ có bao nhiêu đồ dùng làm bằng kim loại?",
+      "en": "A cabinet holds 20 items made of wood, plastic, glass, and metal, and 1/4 of the items are hard, shiny, and conduct heat well. How many metal items are in the cabinet?"
     },
     "choices": [
       {
-        "vi": "3 đồ dùng",
-        "en": "3 items"
+        "vi": "5 đồ dùng",
+        "en": "5 items"
       },
       {
-        "vi": "4 đồ dùng",
-        "en": "4 items"
+        "vi": "15 đồ dùng",
+        "en": "15 items"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Chia 12 đồ dùng thành 4 phần bằng nhau, mỗi phần có 12 ÷ 4 = 3 đồ dùng bằng kim loại. Chọn 4 đồ dùng là nhầm với số phần 4 hoặc chia 3 thay vì chia 4.",
-      "en": "Divide 12 items into 4 equal parts, so each part has 12 ÷ 4 = 3 metal items. Picking 4 items confuses the 4 parts or divides by 3 instead of 4."
+      "vi": "Kim loại là vật liệu cứng, bóng và dẫn nhiệt tốt, chiếm 1/4 số đồ dùng nên có 20 : 4 = 5 đồ dùng. Chọn 15 đồ dùng là nhầm sang phần đồ dùng còn lại bằng gỗ, nhựa, thuỷ tinh (20 − 5 = 15).",
+      "en": "Metal is hard, shiny, and conducts heat well, making up 1/4 of the items, so there are 20 ÷ 4 = 5 metal items. Choosing 15 items mistakes the remaining wood, plastic, and glass items (20 − 5 = 15) for metal."
     }
   }
 },
@@ -43315,23 +43315,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/2 của 6 chiếc thìa là mấy chiếc?",
-      "en": "How many spoons is 1/2 of 6 spoons?"
+      "vi": "Một hộp có 16 chiếc thìa gồm thìa kim loại và thìa gỗ, trong đó 1/4 số thìa làm bằng gỗ giúp cầm đỡ nóng tay. Hỏi hộp có bao nhiêu chiếc thìa dẫn nhiệt kém?",
+      "en": "A box contains 16 spoons made of metal and wood, and 1/4 of them are wooden spoons that keep your hand from getting hot quickly. How many spoons in the box are poor conductors of heat?"
     },
     "choices": [
       {
-        "vi": "2 chiếc",
-        "en": "2 spoons"
+        "vi": "12 chiếc thìa",
+        "en": "12 spoons"
       },
       {
-        "vi": "3 chiếc",
-        "en": "3 spoons"
+        "vi": "4 chiếc thìa",
+        "en": "4 spoons"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Chia đều 6 chiếc thìa thành 2 phần bằng nhau, mỗi phần có 6 ÷ 2 = 3 chiếc thìa kim loại. Chọn 2 chiếc là nhầm với số phần 2 hoặc lấy 6 chia cho 3 thay vì chia cho 2.",
-      "en": "Splitting 6 spoons into 2 equal parts gives 6 ÷ 2 = 3 metal spoons in each part. Picking 2 spoons confuses the answer with the 2 parts or divides 6 by 3 instead of 2."
+      "vi": "Gỗ dẫn nhiệt kém nên cầm đỡ nóng tay; số thìa gỗ là 16 : 4 = 4 chiếc thìa. Chọn 12 chiếc thìa là nhầm sang số thìa kim loại còn lại (16 − 4 = 12), vốn là vật liệu dẫn nhiệt tốt.",
+      "en": "Wood is a poor conductor of heat so it stays cooler in your hand; the number of wooden spoons is 16 ÷ 4 = 4 spoons. Choosing 12 spoons counts the remaining metal spoons (16 − 4 = 12), which are good conductors of heat."
     }
   }
 },
@@ -43467,23 +43467,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Mỗi bán cầu có 2 đới ôn hoà và lạnh, hai bán cầu có tất cả bao nhiêu đới như thế?",
-      "en": "Each hemisphere has 2 temperate and frigid zones; how many such zones do both hemispheres have?"
+      "vi": "Một lớp học trưng bày 3 mô hình quả địa cầu giống nhau, mỗi mô hình vẽ đủ các đới khí hậu của Trái Đất gồm đới nóng quanh xích đạo, đới ôn hoà và đới lạnh ở hai bán cầu. Hỏi trên cả 3 mô hình có tất cả bao nhiêu đới khí hậu?",
+      "en": "A class displays 3 identical globe models, each showing all climate zones of Earth including the tropical zone around the equator and the temperate and polar zones in both hemispheres. How many climate zones are shown in total across all 3 models?"
     },
     "choices": [
       {
-        "vi": "4 đới",
-        "en": "4 zones"
+        "vi": "15 đới khí hậu",
+        "en": "15 climate zones"
       },
       {
-        "vi": "3 đới",
-        "en": "3 zones"
+        "vi": "12 đới khí hậu",
+        "en": "12 climate zones"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Mỗi bán cầu có 2 đới là đới ôn hoà và đới lạnh nên 2 bán cầu có 2 × 2 = 4 đới như thế, thêm 1 đới nóng ở giữa thành 5 đới của Trái Đất. Chọn 3 đới là đếm thiếu 1 đới hoặc nhầm sang 3 tên gọi nóng, ôn hoà, lạnh.",
-      "en": "Each hemisphere has 2 zones, temperate and frigid, so 2 hemispheres have 2 × 2 = 4 such zones, plus 1 central hot zone making all 5 climate zones on Earth. Picking 3 zones either undercounts by 1 zone or confuses the count with the 3 zone names hot, temperate, and frigid."
+      "vi": "Mỗi Trái Đất có 5 đới khí hậu (1 đới nóng quanh xích đạo, 2 đới ôn hoà và 2 đới lạnh ở hai bán cầu), nên 3 mô hình có 5 × 3 = 15 đới khí hậu. Chọn 12 đới khí hậu là quên đới nóng quanh xích đạo, chỉ tính 4 × 3 = 12.",
+      "en": "Each Earth has 5 climate zones (1 tropical zone around the equator, 2 temperate zones, and 2 polar zones across both hemispheres), so 3 models have 5 × 3 = 15 climate zones. Choosing 12 climate zones forgets the tropical zone and only multiplies 4 × 3 = 12."
     }
   }
 },
@@ -43619,23 +43619,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Xác suất rút được thẻ đơn chất là bao nhiêu?",
-      "en": "What is the probability of drawing a simple substance card?"
+      "vi": "Thêm 2 thẻ ghi Fe và MgO vào bộ thẻ công thức hoá học trong sơ đồ để được 12 thẻ rồi rút ngẫu nhiên 1 thẻ (các kết quả đồng khả năng). Xác suất của biến cố rút được thẻ đơn chất là bao nhiêu?",
+      "en": "Add 2 cards labeled Fe and MgO to the chemical formula deck in the diagram to make 12 cards, then draw 1 card at random (equally likely outcomes). What is the probability of drawing a simple substance (element) card?"
     },
     "choices": [
       {
-        "vi": "3/5",
-        "en": "3/5"
+        "vi": "7/12",
+        "en": "7/12"
       },
       {
-        "vi": "2/5",
-        "en": "2/5"
+        "vi": "5/12",
+        "en": "5/12"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Trong 10 thẻ đồng khả năng có 4 đơn chất là O₂, N₂, H₂, Cl₂ nên xác suất rút được thẻ đơn chất là 4/10 = 2/5. Chọn 3/5 là tính nhầm sang xác suất rút được 6 hợp chất gồm H₂O, CO₂, NaCl, CH₄, NH₃, HCl với tỉ số 6/10 = 3/5.",
-      "en": "Among 10 equally likely cards, 4 are simple substances (O₂, N₂, H₂, Cl₂), so the probability of drawing a simple substance is 4/10 = 2/5. Choosing 3/5 mistakenly calculates the probability of drawing one of the 6 compounds (H₂O, CO₂, NaCl, CH₄, NH₃, HCl), which is 6/10 = 3/5."
+      "vi": "Fe được tạo từ một nguyên tố nên là đơn chất, còn MgO tạo từ hai nguyên tố nên là hợp chất. Bộ 12 thẻ lúc này có 4 + 1 = 5 thẻ đơn chất, nên xác suất của biến cố là 5/12. Chọn 7/12 là tính nhầm sang xác suất rút được thẻ hợp chất (6 + 1 = 7 thẻ).",
+      "en": "Fe is made of one element so it is a simple substance, while MgO is made of two elements so it is a compound. The 12-card deck now has 4 + 1 = 5 element cards, giving a probability of 5/12. Choosing 7/12 mistakenly computes the probability of drawing a compound card (6 + 1 = 7 cards)."
     }
   }
 },
@@ -43923,23 +43923,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Xác suất chọn được kim loại là bao nhiêu?",
-      "en": "What is the probability of choosing a metal?"
+      "vi": "Nếu bỏ thẻ khí hiếm Ar khỏi bộ thẻ chu kì 3, còn lại 7 thẻ từ Na đến Cl và chọn ngẫu nhiên 1 thẻ (các kết quả đồng khả năng), xác suất của biến cố chọn được nguyên tố phi kim là bao nhiêu?",
+      "en": "If the noble gas card Ar is removed from the Period 3 deck, leaving 7 cards from Na to Cl, and 1 card is chosen at random (equally likely outcomes), what is the probability of selecting a nonmetal element?"
     },
     "choices": [
       {
-        "vi": "5/8",
-        "en": "5/8"
+        "vi": "3/7",
+        "en": "3/7"
       },
       {
-        "vi": "3/8",
-        "en": "3/8"
+        "vi": "4/7",
+        "en": "4/7"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Chu kì 3 có 3 kim loại là Na, Mg, Al trong tổng số 8 nguyên tố đồng khả năng nên xác suất chọn được kim loại là 3/8. Chọn 5/8 là tính nhầm sang 5 nguyên tố còn lại gồm 4 phi kim và 1 khí hiếm.",
-      "en": "Period 3 has 3 metals (Na, Mg, Al) out of 8 equally likely elements, so the probability of picking a metal is 3/8. Choosing 5/8 mistakenly counts the other 5 elements, which are 4 nonmetals and 1 noble gas."
+      "vi": "Trong 7 nguyên tố còn lại của chu kì 3 có 4 nguyên tố phi kim là Si, P, S, Cl nên xác suất của biến cố là 4/7. Chọn 3/7 là nhầm sang 3 nguyên tố kim loại (Na, Mg, Al) hoặc bỏ sót một nguyên tố phi kim.",
+      "en": "Among the 7 remaining Period 3 elements, 4 are nonmetals (Si, P, S, Cl), so the probability is 4/7. Choosing 3/7 mistakes the 3 metals (Na, Mg, Al) for nonmetals or leaves out one nonmetal."
     }
   }
 },
@@ -44075,23 +44075,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/3 của 30 bạn là mấy bạn?",
-      "en": "How many students is 1/3 of 30 students?"
+      "vi": "Buổi sáng, một lớp có 27 học sinh chia thành hai nhóm: 1/3 số học sinh chạy bộ vừa sức, số còn lại chỉ ngồi yên một chỗ. Hỏi có bao nhiêu học sinh đang vận động giúp tim mạch khoẻ và máu lưu thông tốt?",
+      "en": "In the morning, a class of 27 students splits into two groups: 1/3 of the students jog at a moderate pace, while the rest sit still. How many students are doing an activity that keeps the heart healthy and improves blood circulation?"
     },
     "choices": [
       {
-        "vi": "10 bạn",
-        "en": "10 students"
+        "vi": "9 học sinh",
+        "en": "9 students"
       },
       {
-        "vi": "3 bạn",
-        "en": "3 students"
+        "vi": "18 học sinh",
+        "en": "18 students"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Chia 30 bạn thành 3 phần bằng nhau, mỗi phần có 30 ÷ 3 = 10 bạn tham gia chạy bộ buổi sáng. Chọn 3 bạn là nhầm với số phần 3 hoặc chia 10 thay vì chia 3.",
-      "en": "Splitting 30 students into 3 equal parts gives 30 ÷ 3 = 10 students joining the morning jog. Picking 3 students confuses the 3 equal parts with the answer or divides by 10 instead of 3."
+      "vi": "Chạy bộ vừa sức là hoạt động giúp tim mạch khoẻ và máu lưu thông tốt, gồm 27 : 3 = 9 học sinh. Chọn 18 học sinh là nhầm sang nhóm còn lại chỉ ngồi yên một chỗ (27 − 9 = 18).",
+      "en": "Moderate jogging is the activity that keeps the heart healthy and helps blood circulate well, which includes 27 ÷ 3 = 9 students. Choosing 18 students counts the remaining group sitting still (27 − 9 = 18)."
     }
   }
 },
@@ -44227,23 +44227,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "1/4 của 40 phút là mấy phút?",
-      "en": "How many minutes is 1/4 of 40 minutes?"
+      "vi": "Bạn An học liền 60 phút không nghỉ. Bạn Bình cũng học 60 phút nhưng dành 1/4 thời gian đứng dậy vận động. Bạn nào giúp thần kinh đỡ mệt hơn, và bạn ấy nghỉ mấy phút?",
+      "en": "An studies 60 minutes without a break. Binh also studies 60 minutes but spends 1/4 of the time standing up to move. Who helps the nervous system tire less, and how many minutes is that break?"
     },
     "choices": [
       {
-        "vi": "4 phút",
-        "en": "4 minutes"
+        "vi": "An, không nghỉ phút nào",
+        "en": "An, with no break"
       },
       {
-        "vi": "10 phút",
-        "en": "10 minutes"
+        "vi": "Bình, nghỉ 15 phút",
+        "en": "Binh, a 15-minute break"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Chia 40 phút thành 4 phần bằng nhau, mỗi phần có 40 ÷ 4 = 10 phút vận động thư giãn. Chọn 4 phút là nhầm với số phần 4 hoặc chia 10 thay vì chia 4.",
-      "en": "Dividing 40 minutes into 4 equal parts gives 40 ÷ 4 = 10 minutes for relaxing movement. Picking 4 minutes confuses the answer with the 4 parts or divides by 10 instead of 4."
+      "vi": "Học xen nghỉ hợp lí giúp thần kinh đỡ mệt, nên Bình đúng. 1/4 của 60 phút là 60 : 4 = 15 phút. Học liền không nghỉ làm não nhanh mệt.",
+      "en": "Mixing study with sensible breaks keeps the nervous system from tiring, so Binh is right. 1/4 of 60 minutes is 60 ÷ 4 = 15 minutes. Studying without a break tires the brain quickly."
     }
   }
 },
@@ -44379,23 +44379,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Xác suất rút được vật cản sáng là bao nhiêu?",
-      "en": "What is the probability of drawing an opaque object?"
+      "vi": "Nếu bỏ thêm vào túi 2 tấm bìa gỗ và 3 tấm kính trong cùng cỡ để tạo thành 15 vật đồng khả năng, xác suất của biến cố rút ngẫu nhiên được vật cản sáng tạo bóng tối là bao nhiêu?",
+      "en": "If 2 wooden boards and 3 clear glass plates of the same size are added to the bag to make 15 equally likely objects, what is the probability of randomly drawing an opaque object that casts a shadow?"
     },
     "choices": [
       {
-        "vi": "3/5",
-        "en": "3/5"
+        "vi": "8/15",
+        "en": "8/15"
       },
       {
-        "vi": "2/5",
-        "en": "2/5"
+        "vi": "7/15",
+        "en": "7/15"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Túi có 6 vật cản sáng trong tổng số 10 vật giống cỡ đồng khả năng nên xác suất rút được vật cản sáng là 6/10 = 3/5. Chọn 2/5 là tính nhầm sang xác suất rút được 4 tấm kính trong là 4/10 = 2/5.",
-      "en": "The bag holds 6 opaque objects among 10 equal-sized, equally likely pieces, so the probability of drawing an opaque object is 6/10 = 3/5. Choosing 2/5 mistakenly calculates the probability of drawing one of the 4 clear glass pieces, which is 4/10 = 2/5."
+      "vi": "Tấm bìa gỗ là vật cản sáng tạo bóng tối nên số vật cản sáng tăng từ 6 lên 6 + 2 = 8 trong tổng số 15 kết quả đồng khả năng, suy ra xác suất của biến cố là 8/15. Chọn 7/15 là nhầm sang số tấm kính trong (4 + 3 = 7), vốn cho ánh sáng đi qua gần hết chứ không tạo bóng tối.",
+      "en": "Wooden boards are opaque objects that cast shadows, so the number of opaque objects increases from 6 to 6 + 2 = 8 out of 15 equally likely outcomes, giving a probability of 8/15. Choosing 7/15 mistakenly counts the clear glass plates (4 + 3 = 7), which let almost all light pass through instead of casting a dark shadow."
     }
   }
 },
@@ -44683,23 +44683,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Xác suất chọn được cây lá vàng là bao nhiêu?",
-      "en": "What is the probability of picking a yellow-leaf plant?"
+      "vi": "Sau khi bón bổ sung chất khoáng đạm giúp cây con tạo chất diệp lục, có 1 cây lá vàng hồi xanh và người trồng thêm 2 cây lá xanh mới vào luống. Chọn ngẫu nhiên một cây trong luống, xác suất của biến cố chọn được cây lá xanh khoẻ mạnh là bao nhiêu?",
+      "en": "After adding nitrogen mineral fertilizer to help the seedlings produce chlorophyll, 1 yellow-leafed seedling turns green again and 2 new green-leafed seedlings are planted in the bed. If one seedling is chosen at random, what is the probability of selecting a healthy green-leafed seedling?"
     },
     "choices": [
       {
-        "vi": "3/10",
-        "en": "3/10"
+        "vi": "5/6",
+        "en": "5/6"
       },
       {
-        "vi": "7/10",
-        "en": "7/10"
+        "vi": "1/6",
+        "en": "1/6"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Luống có 3 cây lá vàng do thiếu đạm trong tổng số 10 cây đồng khả năng nên xác suất chọn được cây lá vàng là 3/10. Chọn 7/10 là tính nhầm sang xác suất chọn được 7 cây lá xanh còn lại.",
-      "en": "The bed has 3 nitrogen-deficient yellow-leaf plants out of 10 equally likely seedlings, so the probability of picking a yellow-leaf plant is 3/10. Choosing 7/10 mistakenly calculates the probability of picking one of the 7 remaining green-leaf plants."
+      "vi": "Ban đầu luống có 7 cây lá xanh và 3 cây lá vàng. Sau khi có đạm để tạo chất diệp lục, 1 cây lá vàng hồi xanh và thêm 2 cây lá xanh mới nên luống có 10 + 2 = 12 cây đồng khả năng, trong đó có 7 + 1 + 2 = 10 cây lá xanh; xác suất là 10/12 = 5/6. Chọn 1/6 là tính nhầm xác suất chọn cây vẫn còn lá vàng (2/12 = 1/6).",
+      "en": "The bed starts with 7 green-leafed and 3 yellow-leafed seedlings. With nitrogen to produce chlorophyll, 1 yellow-leafed seedling recovers and 2 new green ones are added, making 10 + 2 = 12 equally likely seedlings with 7 + 1 + 2 = 10 green-leafed ones; the probability is 10/12 = 5/6. Choosing 1/6 mistakenly calculates the probability of picking a seedling that is still yellow-leafed (2/12 = 1/6)."
     }
   }
 },
@@ -44835,23 +44835,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Số La Mã IX trên mặt đồng hồ là mấy giờ?",
-      "en": "What hour is the Roman numeral IX on the clock?"
+      "vi": "Buổi tối, kim giờ trên mặt đồng hồ số La Mã chỉ vào số XI nhưng Minh vẫn chưa đi ngủ. Lúc đó là mấy giờ tối và thói quen này ảnh hưởng thế nào đến cơ quan thần kinh?",
+      "en": "In the evening, the hour hand on a Roman numeral clock points to XI, yet Minh is still not in bed. What time is it in the evening, and how does this habit affect the nervous system?"
     },
     "choices": [
       {
-        "vi": "11 giờ",
-        "en": "11 o'clock"
+        "vi": "9 giờ tối, đi ngủ đúng giờ giúp bộ não nghỉ ngơi",
+        "en": "9 p.m.; going to bed on time helps the brain rest"
       },
       {
-        "vi": "9 giờ",
-        "en": "9 o'clock"
+        "vi": "11 giờ tối, thức khuya làm hại cơ quan thần kinh",
+        "en": "11 p.m.; staying up late harms the nervous system"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Trong số La Mã, X là 10, đặt I bên trái X nghĩa là bớt 1 nên IX bằng 9 giờ. Chọn 11 giờ là đọc nhầm sang XI khi I đứng bên phải X.",
-      "en": "In Roman numerals, X is 10, and placing I to the left of X subtracts 1, so IX is 9 o'clock. Picking 11 o'clock confuses it with XI, where I sits to the right of X."
+      "vi": "Trong số La Mã, chữ số I đứng sau X mang nghĩa cộng thêm 1 nên XI là 10 + 1 = 11 giờ tối; thức khuya giờ này làm hại cơ quan thần kinh. Chọn 9 giờ tối là nhầm vị trí chữ số I như trong IX (10 - 1 = 9).",
+      "en": "In Roman numerals, placing I after X means adding 1, so XI is 10 + 1 = 11 p.m.; staying up that late harms the nervous system. Choosing 9 p.m. confuses the position of I with IX (10 - 1 = 9)."
     }
   }
 },
@@ -47419,23 +47419,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Rút ngẫu nhiên một trong 8 thẻ nguyên tử có số proton từ 1 đến 8, xác suất gặp nguyên tử có số proton lớn hơn 5 là bao nhiêu?",
-      "en": "Drawing one card at random from 8 atom cards with proton counts from 1 to 8, what is the probability of getting more than 5 protons?"
+      "vi": "Nếu bổ sung thêm 3 thẻ nguyên tố Be (4 proton), F (9 proton) và Ne (10 proton) vào bộ thẻ ban đầu thành 9 thẻ đồng khả năng, xác suất của biến cố rút ngẫu nhiên được thẻ nguyên tử có số proton trong hạt nhân là số chẵn bằng bao nhiêu?",
+      "en": "If 3 element cards—Be (4 protons), F (9 protons), and Ne (10 protons)—are added to the original set to make 9 equally likely cards, what is the probability of randomly drawing an atom card with an even number of protons in its nucleus?"
     },
     "choices": [
       {
-        "vi": "3/8",
-        "en": "3/8"
+        "vi": "5/9",
+        "en": "5/9"
       },
       {
-        "vi": "5/8",
-        "en": "5/8"
+        "vi": "4/9",
+        "en": "4/9"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Các thẻ có số proton lớn hơn 5 là 6, 7, 8, gồm 3 thẻ thuận lợi trên 8 thẻ đồng khả năng, nên xác suất là 3/8. Chọn 5/8 là đếm nhầm các số từ 1 đến 5 thay vì các số lớn hơn 5.",
-      "en": "Cards with more than 5 protons are 6, 7, and 8, giving 3 favorable cards out of 8 equally likely cards, so the probability is 3/8. Choosing 5/8 counts 1 to 5 instead of the numbers greater than 5."
+      "vi": "Trong 9 thẻ đồng khả năng, có 5 nguyên tử mang số proton chẵn trong hạt nhân là He (2), Be (4), C (6), O (8) và Ne (10), nên xác suất của biến cố là 5/9. Chọn 4/9 là đếm nhầm sang 4 thẻ có số proton lẻ là H (1), N (7), F (9) và Na (11).",
+      "en": "Out of 9 equally likely cards, 5 atoms have an even number of protons in their nucleus—He (2), Be (4), C (6), O (8), and Ne (10)—so the probability is 5/9. Choosing 4/9 mistakenly counts the 4 cards with an odd number of protons: H (1), N (7), F (9), and Na (11)."
     }
   }
 },
@@ -49395,23 +49395,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Khay đá có 6 viên đã tan và 9 viên chưa tan. Hỏi khay có tất cả mấy viên đá?",
-      "en": "An ice tray has 6 melted cubes and 9 unmelted cubes. How many ice cubes were in the tray in total?"
+      "vi": "Một khay đá để ngoài nóng có 9 viên đã tan thành nước lỏng và 4 viên còn ở thể rắn chưa tan. Lúc đầu khay có bao nhiêu viên đá ở thể rắn?",
+      "en": "An ice tray left outside in the heat has 9 cubes already melted into liquid water and 4 cubes still solid and unmelted. How many solid ice cubes were in the tray at first?"
     },
     "choices": [
       {
-        "vi": "3 viên",
-        "en": "3 cubes"
+        "vi": "14 viên",
+        "en": "14 cubes"
       },
       {
-        "vi": "15 viên",
-        "en": "15 cubes"
+        "vi": "13 viên",
+        "en": "13 cubes"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Ta cộng nhẩm qua 10 bằng cách tách 9 thành 4 và 5, rồi tính 6 + 4 = 10 và 10 + 5 = 15 viên (hoặc 9 + 1 = 10 và 10 + 5 = 15 viên). Chọn 3 viên là sai vì đã lấy nhầm phép trừ 9 - 6 thay vì cộng gộp cả hai nhóm.",
-      "en": "Make 10 to add both groups by taking 6 + 4 = 10 and 10 + 5 = 15 cubes (or 9 + 1 = 10 and 10 + 5 = 15 cubes). Choosing 3 cubes is wrong because it subtracts 9 - 6 instead of adding all cubes together."
+      "vi": "Nước đá tan chảy chỉ chuyển từ thể rắn sang thể lỏng nên số viên đá ban đầu gồm cả phần đã tan và phần chưa tan. Cộng nhẩm qua 10: tách 4 thành 1 và 3, lấy 9 + 1 = 10 rồi 10 + 3 = 13 viên. Chọn 14 viên là lỗi quên bớt 1 sau khi đã gộp 1 với 9 để đủ 10.",
+      "en": "Melting only changes ice from a solid to a liquid, so the original number of ice cubes includes both melted and unmelted cubes. Using mental addition across 10: split 4 into 1 and 3, add 9 + 1 = 10, then 10 + 3 = 13 cubes. Choosing 14 cubes forgets to subtract 1 after using it with 9 to make 10."
     }
   }
 },
@@ -49547,23 +49547,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "4 con gà và 2 con mèo có tất cả mấy chân?",
-      "en": "How many legs do 4 chickens and 2 cats have?"
+      "vi": "Trong sân có 5 con gà và 2 con chó. Tất cả các loài vật này có bao nhiêu cái chân?",
+      "en": "There are 5 chickens and 2 dogs in the yard. How many legs do all these animals have in total?"
     },
     "choices": [
       {
-        "vi": "16 chân",
-        "en": "16 legs"
+        "vi": "18 cái chân",
+        "en": "18 legs"
       },
       {
-        "vi": "6 chân",
-        "en": "6 legs"
+        "vi": "7 cái chân",
+        "en": "7 legs"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "4 con gà có 8 chân và 2 con mèo có 8 chân. Tách 8 thành 2 và 6, lấy 8 cộng 2 bằng 10, rồi 10 cộng 6 bằng 16 chân. Chọn 6 chân là sai vì chỉ cộng số con vật 4 cộng 2 bằng 6, chưa tính số chân của từng con.",
-      "en": "4 chickens have 8 legs and 2 cats have 8 legs. Split 8 into 2 and 6, add 8 plus 2 to get 10, then 10 plus 6 makes 16 legs. Choosing 6 legs is wrong because it only adds the animals 4 plus 2 equals 6 instead of counting their legs."
+      "vi": "Mỗi con gà có 2 chân nên 5 con gà có 5 × 2 = 10 chân; mỗi con chó có 4 chân nên 2 con chó có 2 × 4 = 8 chân. Cộng nhẩm 10 + 8 = 18 cái chân. Chọn 7 cái chân là nhầm sang cộng số con vật (5 + 2 = 7) mà chưa tính số chân của từng loài.",
+      "en": "Each chicken has 2 legs, so 5 chickens have 5 × 2 = 10 legs; each dog has 4 legs, so 2 dogs have 2 × 4 = 8 legs. Adding mentally gives 10 + 8 = 18 legs. Choosing 7 legs mistakenly adds the number of animals (5 + 2 = 7) instead of counting each species' legs."
     }
   }
 },
@@ -49724,8 +49724,8 @@ window.KL.synthesisContent = [
   "course": "cross",
   "grade": 7,
   "title": {
-    "vi": "Rút một thẻ phương tiện, xác suất gặp tốc độ trên 30 km/h là bao nhiêu?",
-    "en": "When drawing one vehicle card, what is the probability of a speed over 30 km/h?"
+    "vi": "Rút ngẫu nhiên một thẻ, xác suất của biến cố “thẻ ghi tốc độ lớn hơn 30 km/h” bằng bao nhiêu?",
+    "en": "Drawing one card at random, what is the probability of the event “the card shows a speed greater than 30 km/h”?"
   },
   "rows": [
     [
@@ -49763,8 +49763,8 @@ window.KL.synthesisContent = [
           "en": "Math 7"
         },
         "label": {
-          "vi": "Năm thẻ giống hệt nhau nên cơ hội rút như nhau",
-          "en": "Five identical cards give each outcome an equal chance"
+          "vi": "Năm thẻ giống hệt nhau nên năm kết quả đồng khả năng",
+          "en": "Five identical cards give five equally likely outcomes"
         }
       }
     ],
@@ -49789,8 +49789,8 @@ window.KL.synthesisContent = [
           "en": "Probability"
         },
         "label": {
-          "vi": "Xác suất bằng số thẻ thoả mãn chia tổng số thẻ",
-          "en": "Probability equals matching cards divided by total cards"
+          "vi": "Xác suất bằng số kết quả thuận lợi chia tổng số kết quả",
+          "en": "Probability = favourable outcomes ÷ all outcomes"
         }
       }
     ],
@@ -49803,8 +49803,8 @@ window.KL.synthesisContent = [
           "en": "Result"
         },
         "label": {
-          "vi": "Xác suất rút một thẻ tốc độ trên 30 km/h là 3/5",
-          "en": "The probability of drawing a speed over 30 km/h is 3/5"
+          "vi": "Xác suất của biến cố “tốc độ lớn hơn 30 km/h” là 3/5",
+          "en": "The probability of the event “speed greater than 30 km/h” is 3/5"
         }
       }
     ]
@@ -49851,8 +49851,8 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Bộ 8 thẻ giống nhau có 3 thẻ tốc độ nhỏ hơn 20 km/h. Rút ngẫu nhiên 1 thẻ, xác suất gặp tốc độ từ 20 km/h trở lên là bao nhiêu?",
-      "en": "A set of 8 identical cards has 3 cards with speeds under 20 km/h. If you draw 1 card at random, what is the probability of a speed of 20 km/h or more?"
+      "vi": "Bộ 8 thẻ giống nhau, có 3 thẻ ghi tốc độ nhỏ hơn 20 km/h. Rút ngẫu nhiên một thẻ. Xác suất của biến cố “thẻ rút được ghi tốc độ từ 20 km/h trở lên” là bao nhiêu?",
+      "en": "A set of 8 identical cards has 3 cards showing speeds below 20 km/h. One card is drawn at random. What is the probability of the event “the card drawn shows a speed of 20 km/h or more”?"
     },
     "choices": [
       {
@@ -49866,8 +49866,8 @@ window.KL.synthesisContent = [
     ],
     "correct": 0,
     "why": {
-      "vi": "Trong 8 thẻ giống nhau có 8 - 3 = 5 thẻ đạt tốc độ từ 20 km/h trở lên nên xác suất đúng là 5/8. Đáp án 3/8 là sai vì đó là xác suất rút trúng 3 thẻ tốc độ nhỏ hơn 20 km/h, ngược với điều đề bài hỏi.",
-      "en": "Out of 8 identical cards, 8 - 3 = 5 cards have speeds of 20 km/h or more, so the probability is 5/8. The choice 3/8 is wrong because it gives the probability of drawing the 3 cards under 20 km/h, the opposite of what is asked."
+      "vi": "Có 8 kết quả đồng khả năng; số kết quả thuận lợi là 8 − 3 = 5 thẻ, nên xác suất là 5/8. Đáp án 3/8 là xác suất của biến cố ngược lại, “thẻ ghi tốc độ nhỏ hơn 20 km/h”.",
+      "en": "There are 8 equally likely outcomes; the favourable ones are 8 − 3 = 5 cards, so the probability is 5/8. 3/8 is the probability of the opposite event, “speed below 20 km/h”."
     }
   }
 },
@@ -50155,23 +50155,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Bộ 10 thẻ giống nhau có 4 thẻ mặt nhẵn bóng, còn lại là mặt nhám. Rút ngẫu nhiên 1 thẻ, xác suất được mặt phản xạ khuếch tán là bao nhiêu?",
-      "en": "A set of 10 identical cards has 4 smooth shiny surfaces and the rest are rough. Draw 1 card at random, what is the probability of getting a diffuse reflection surface?"
+      "vi": "An rút ngẫu nhiên một thẻ từ hộp gồm 9 thẻ, trong đó có 2 thẻ vẽ gương và tấm nhôm bóng, còn 7 thẻ vẽ bề mặt giấy nhám. Xác suất của biến cố An rút được thẻ có bề mặt gây phản xạ khuếch tán là bao nhiêu?",
+      "en": "An randomly draws one card from a box of 9 cards, where 2 cards show a mirror and a polished aluminum sheet, and 7 cards show rough sandpaper surfaces. What is the probability of the event that An draws a card showing a surface that produces diffuse reflection?"
     },
     "choices": [
       {
-        "vi": "3/5",
-        "en": "3/5"
+        "vi": "7/9",
+        "en": "7/9"
       },
       {
-        "vi": "2/5",
-        "en": "2/5"
+        "vi": "2/9",
+        "en": "2/9"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Trong 10 thẻ có 10 - 4 = 6 thẻ mặt nhám cho phản xạ khuếch tán, nên xác suất là 6/10 = 3/5. Lựa chọn 2/5 sai vì đó là xác suất 4/10 của 4 thẻ mặt nhẵn bóng cho phản xạ gương, không phải phản xạ khuếch tán.",
-      "en": "Among 10 cards, 10 - 4 = 6 rough cards give diffuse reflection, so the probability is 6/10 = 3/5. Choosing 2/5 is wrong because 4/10 is the probability of the 4 smooth shiny cards giving specular reflection, not diffuse reflection."
+      "vi": "Bề mặt giấy nhám gây phản xạ khuếch tán, còn gương và tấm nhôm bóng gây phản xạ gương. Trong 9 kết quả đồng khả năng, có 7 kết quả thuận lợi nên xác suất của biến cố là 7/9. Chọn 2/9 là nhầm sang các mặt nhẵn bóng gây phản xạ gương.",
+      "en": "Rough sandpaper surfaces produce diffuse reflection, while mirrors and polished aluminum produce specular reflection. Out of 9 equally likely outcomes, 7 are favorable, so the probability of the event is 7/9. Choosing 2/9 confuses diffuse reflection with specular reflection from smooth, shiny surfaces."
     }
   }
 },
@@ -51371,23 +51371,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Em học 35 phút rồi nghỉ 10 phút, tất cả bao nhiêu phút?",
-      "en": "You study for 35 minutes then rest for 10 minutes. How many minutes in total?"
+      "vi": "Để hệ thần kinh luôn khoẻ và bộ não bớt mệt, Minh dành tổng cộng 40 phút để học xen nghỉ. Biết Minh đã đọc sách 32 phút, hỏi Minh cần nghỉ bao nhiêu phút?",
+      "en": "To keep the nervous system healthy and help the brain feel less tired, Minh spends a total of 40 minutes alternating between studying and resting. If Minh reads for 32 minutes, how many minutes does Minh need to rest?"
     },
     "choices": [
       {
-        "vi": "45 phút",
-        "en": "45 minutes"
+        "vi": "8 phút",
+        "en": "8 minutes"
       },
       {
-        "vi": "25 phút",
-        "en": "25 minutes"
+        "vi": "18 phút",
+        "en": "18 minutes"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Cộng tổng thời gian học và nghỉ, ta nhẩm 35 + 10 = 45 phút. Chọn 25 phút là sai vì trừ nhầm 35 - 10 thay vì cộng hai khoảng thời gian lại với nhau.",
-      "en": "Adding study time and rest time gives 35 + 10 = 45 minutes. Choosing 25 minutes is wrong because it subtracts 35 - 10 instead of adding both durations together."
+      "vi": "Học xen nghỉ đúng lúc giúp bộ não bớt mệt và bảo vệ hệ thần kinh. Ta tính nhẩm 40 − 32 = 8 phút nghỉ. Chọn 18 phút là do khi trừ nhẩm đã quên bớt hàng chục.",
+      "en": "Taking timely breaks while studying helps the brain feel less tired and protects the nervous system. Mental math gives 40 − 32 = 8 minutes of rest. Choosing 18 minutes comes from forgetting to regroup the tens place when subtracting."
     }
   }
 },
@@ -52739,23 +52739,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Với C = 12 amu và O = 16 amu, khối lượng phân tử CO₂ là bao nhiêu?",
-      "en": "Given C = 12 amu and O = 16 amu, what is the molecular mass of CO₂?"
+      "vi": "Trong giờ Khoa học tự nhiên, Hà tính khối lượng phân tử của khí NF₃ biết nguyên tử N nặng 14 amu và nguyên tử F nặng 19 amu. Tổng khối lượng của phân tử NF₃ bằng bao nhiêu?",
+      "en": "In Natural Science class, Ha calculates the molecular mass of NF₃ gas given that an N atom has a mass of 14 amu and an F atom has a mass of 19 amu. What is the total molecular mass of NF₃?"
     },
     "choices": [
       {
-        "vi": "28 amu",
-        "en": "28 amu"
+        "vi": "33 amu",
+        "en": "33 amu"
       },
       {
-        "vi": "44 amu",
-        "en": "44 amu"
+        "vi": "71 amu",
+        "en": "71 amu"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Phân tử CO₂ có 1 nguyên tử C và 2 nguyên tử O nên thay vào biểu thức được 1·12 + 2·16 = 44 amu. Đáp án 28 amu sai do chỉ cộng 12 + 16 = 28 amu mà quên nhân đôi khối lượng của 2 nguyên tử O.",
-      "en": "A CO₂ molecule has 1 C atom and 2 O atoms, so substituting into the expression gives 1·12 + 2·16 = 44 amu. Choosing 28 amu is wrong because it only adds 12 + 16 = 28 amu and forgets to double the mass of the 2 O atoms."
+      "vi": "Phân tử NF₃ gồm một nguyên tử N và 3 nguyên tử F nên tổng khối lượng phân tử bằng 14 + 3 × 19 = 71 amu. Chọn 33 amu là chỉ cộng 14 + 19 mà quên nhân khối lượng nguyên tử F với 3.",
+      "en": "An NF₃ molecule contains one N atom and 3 F atoms, so its molecular mass is 14 + 3 × 19 = 71 amu. Choosing 33 amu only adds 14 + 19 and forgets to multiply the atomic mass of F by 3."
     }
   }
 },
@@ -55475,23 +55475,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Theo quy luật này, phân tử SiH₄ có mấy cặp electron dùng chung?",
-      "en": "Following this pattern, how many shared electron pairs does SiH₄ have?"
+      "vi": "Khi lắp mô hình cho bài trình bày, Minh ghép 6 phân tử CH₄ riêng biệt. Tổng số cặp electron dùng chung mà các nguyên tử tạo thành trong mô hình đó là bao nhiêu?",
+      "en": "While building a presentation model, Minh assembles 6 separate CH₄ molecules. What is the total number of shared electron pairs formed by the atoms in that model?"
     },
     "choices": [
       {
-        "vi": "5 cặp",
-        "en": "5 pairs"
+        "vi": "18 cặp electron",
+        "en": "18 electron pairs"
       },
       {
-        "vi": "4 cặp",
-        "en": "4 pairs"
+        "vi": "24 cặp electron",
+        "en": "24 electron pairs"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "SiH₄ có 4 nguyên tử H, mỗi nguyên tử H dùng chung 1 cặp electron với Si nên có 4 cặp dùng chung. Chọn 5 cặp là sai vì đếm nhầm tổng số nguyên tử 1 Si + 4 H = 5 thay vì đếm số cặp liên kết.",
-      "en": "SiH₄ has 4 H atoms, and each H shares 1 electron pair with Si, giving 4 shared pairs. Choosing 5 pairs is wrong because it counts total atoms (1 Si + 4 H = 5) instead of shared bond pairs."
+      "vi": "Mỗi phân tử CH₄ có nguyên tử trung tâm carbon tạo bốn liên kết đơn với hydrogen nên có bốn cặp electron dùng chung. Với 6 phân tử CH₄, tổng số cặp electron dùng chung là 6 × 4 = 24 cặp. Chọn 18 cặp là nhầm mỗi phân tử chỉ có ba cặp electron dùng chung như NH₃.",
+      "en": "Each CH₄ molecule has a central carbon atom forming four single bonds with hydrogen, giving four shared electron pairs. Across 6 CH₄ molecules, the total is 6 × 4 = 24 electron pairs. Choosing 18 pairs mistakes CH₄ for having only three shared pairs like NH₃."
     }
   }
 },
@@ -56539,23 +56539,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Đứng cách vách đá 17 m, âm đi đến vách rồi quay về được bao nhiêu mét?",
-      "en": "Standing 17 m from a cliff, how many meters does sound travel there and back?"
+      "vi": "Lan đứng trước vách đá cách vách đá 45 m rồi hét to và nghe thấy tiếng vọng. Tổng quãng đường âm đã truyền để tạo ra tiếng vọng tới tai Lan dài bao nhiêu?",
+      "en": "Lan stands 45 m in front of a cliff, shouts loudly, and hears an echo. What is the total distance the sound travels to produce the echo reaching Lan's ears?"
     },
     "choices": [
       {
-        "vi": "34 m",
-        "en": "34 m"
+        "vi": "90 m",
+        "en": "90 m"
       },
       {
-        "vi": "17 m",
-        "en": "17 m"
+        "vi": "45 m",
+        "en": "45 m"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Âm đi đến vách rồi phản xạ quay về nên s = 2 × 17 = 34 m. Chọn 17 m là sai vì đó chỉ là khoảng cách một chiều đến vách, quên tính lượt âm phản xạ quay về.",
-      "en": "Sound travels to the cliff and reflects back, so s = 2 × 17 = 34 m. Choosing 17 m is wrong because it only counts the one-way distance to the cliff and misses the return trip."
+      "vi": "Để nghe thấy tiếng vọng, âm phải truyền từ Lan đến vách đá rồi phản xạ quay lại tai Lan nên quãng đường là 45 + 45 = 90 m. Chọn 45 m là chỉ tính lượt âm truyền đi mà quên lượt âm dội lại.",
+      "en": "To hear an echo, sound must travel from Lan to the cliff and reflect back to her ears, so the total distance is 45 + 45 = 90 m. Choosing 45 m counts only the one-way trip and forgets the reflected return path."
     }
   }
 },
@@ -56691,23 +56691,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Khi chạy, nhịp thở tăng từ 18 lên 42 lần/phút, vậy nhịp thở tăng thêm bao nhiêu?",
-      "en": "While running, breathing rate rises from 18 to 42 breaths/min. How much does it increase?"
+      "vi": "Trước khi chạy vòng sân, nhịp tim của Nam đo được 75 lần/phút. Ngay sau khi chạy nhanh, hệ tuần hoàn phối hợp với hệ hô hấp bơm máu cung cấp thêm oxygen làm nhịp tim của Nam thay đổi 45 lần/phút so với lúc nghỉ. Nhịp tim của Nam lúc đó là bao nhiêu?",
+      "en": "Before running around the yard, Nam's heart rate is 75 beats/min. Right after running fast, his circulatory and respiratory systems work together to pump blood and supply extra oxygen, changing his heart rate by 45 beats/min compared to rest. What is Nam's heart rate right after running?"
     },
     "choices": [
       {
-        "vi": "60 lần/phút",
-        "en": "60 breaths/min"
+        "vi": "30 lần/phút",
+        "en": "30 beats/min"
       },
       {
-        "vi": "24 lần/phút",
-        "en": "24 breaths/min"
+        "vi": "120 lần/phút",
+        "en": "120 beats/min"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Lấy nhịp thở sau khi chạy trừ nhịp thở lúc nghỉ được 42 - 18 = 24 lần/phút. Chọn 60 lần/phút là sai vì cộng nhầm 18 + 42 = 60 thay vì trừ để tìm phần tăng thêm.",
-      "en": "Subtracting resting rate from post-run rate gives 42 - 18 = 24 breaths/min. Choosing 60 breaths/min is wrong because it adds 18 + 42 = 60 instead of subtracting to find the increase."
+      "vi": "Khi chạy nhanh, cơ thể cần nhiều oxygen hơn nên hệ tuần hoàn phối hợp với hệ hô hấp làm tim đập nhanh hơn, tức là nhịp tim tăng thêm. Do đó nhịp tim của Nam là 75 + 45 = 120 lần/phút. Chọn 30 lần/phút là lấy 75 − 45 do nhầm rằng nhịp tim giảm khi vận động.",
+      "en": "During fast running, the body needs more oxygen, so the circulatory and respiratory systems work together to make the heart beat faster, increasing heart rate. Therefore, Nam's heart rate is 75 + 45 = 120 beats/min. Choosing 30 beats/min subtracts 75 − 45 by mistakenly assuming heart rate drops during exercise."
     }
   }
 },
@@ -57147,23 +57147,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Có 20 mẩu giấy vụn, mỗi lần đưa lược nhiễm điện hút được 5 mẩu. Cần mấy lần để nhặt hết?",
-      "en": "There are 20 paper bits, and a charged comb lifts 5 bits each time. How many times does it take to pick them all up?"
+      "vi": "Mai cọ xát chiếc lược nhựa vào tóc khô 3 lần, mỗi lần đưa lại gần thì hút được 5 mẩu giấy. Sau đó, Mai dùng một chiếc lược nhựa chưa cọ xát đưa lại gần thêm 2 lần nữa. Hỏi Mai hút được tất cả bao nhiêu mẩu giấy?",
+      "en": "Mai rubs a plastic comb against dry hair 3 times, picking up 5 paper scraps each time she brings it close. Next, she brings an unrubbed plastic comb close 2 more times. How many paper scraps does Mai pick up in total?"
     },
     "choices": [
       {
-        "vi": "4 lần",
-        "en": "4 times"
+        "vi": "15 mẩu giấy",
+        "en": "15 paper scraps"
       },
       {
-        "vi": "25 lần",
-        "en": "25 times"
+        "vi": "25 mẩu giấy",
+        "en": "25 paper scraps"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Đúng là 4 lần vì ta chia đều 20 mẩu giấy thành từng nhóm 5 mẩu, được 20 ÷ 5 = 4 lần. Đáp án 25 lần là sai vì cộng nhầm 20 + 5 = 25 thay vì chia cho 5.",
-      "en": "4 times is right because splitting 20 paper bits into equal groups of 5 gives 20 ÷ 5 = 4 times. 25 times is wrong because it adds 20 + 5 = 25 instead of dividing by 5."
+      "vi": "Lược nhựa chỉ bị nhiễm điện và hút được mẩu giấy khi cọ xát vào tóc khô, nên 3 lần cọ xát hút được 3 × 5 = 15 mẩu giấy. Chiếc lược chưa cọ xát không nhiễm điện nên không hút thêm được mẩu giấy nào, vì vậy 25 mẩu giấy là sai.",
+      "en": "A plastic comb only becomes electrically charged and attracts paper scraps when rubbed against dry hair, so 3 rubbed tries pick up 3 × 5 = 15 paper scraps. The unrubbed comb is not charged and picks up none, making 25 paper scraps incorrect."
     }
   }
 },
@@ -58971,23 +58971,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Khay đá có 3 hàng, mỗi hàng 4 ô nước đã đông cứng. Lấy dùng 5 viên thì khay còn mấy viên?",
-      "en": "An ice tray has 3 rows of 4 frozen cubes. If you use 5 cubes, how many cubes remain?"
+      "vi": "Minh đổ nước lỏng vào 4 khay, mỗi khay có 8 ô. Minh đặt 3 khay vào ngăn đá tủ lạnh và để 1 khay còn lại trên bàn bếp. Sau một đêm, hỏi Minh thu được bao nhiêu viên đá rắn?",
+      "en": "Minh pours liquid water into 4 trays with 8 slots each. He puts 3 trays in the freezer and leaves the remaining 1 tray on the kitchen table. After one night, how many solid ice cubes does Minh get?"
     },
     "choices": [
       {
-        "vi": "7 viên",
-        "en": "7 cubes"
+        "vi": "24 viên đá rắn",
+        "en": "24 solid ice cubes"
       },
       {
-        "vi": "17 viên",
-        "en": "17 cubes"
+        "vi": "32 viên đá rắn",
+        "en": "32 solid ice cubes"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Tính nhân trước trừ sau, 3 × 4 − 5 = 12 − 5 = 7 viên. Chọn 17 viên là sai vì đã cộng nhầm 12 + 5 = 17 thay vì trừ 5 viên đã dùng.",
-      "en": "Multiply first then subtract, 3 × 4 − 5 = 12 − 5 = 7 cubes. Choosing 17 cubes is wrong because it adds 12 + 5 = 17 instead of subtracting the 5 used cubes."
+      "vi": "Nước lỏng chỉ đông đặc thành đá rắn khi gặp lạnh trong ngăn đá, nên Minh thu được (4 − 1) × 8 = 24 viên đá rắn. Khay để trên bàn bếp không gặp lạnh nên nước vẫn ở thể lỏng, vì vậy 32 viên đá rắn là sai.",
+      "en": "Liquid water only freezes into solid ice when cooled in the freezer, so Minh gets (4 − 1) × 8 = 24 solid ice cubes. The tray on the kitchen table does not freeze and stays liquid, making 32 solid ice cubes incorrect."
     }
   }
 },
@@ -59883,23 +59883,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Đi về phía Đông 4 đoạn, mỗi đoạn 40 m, rồi quay lại 30 m thì còn cách chỗ xuất phát bao nhiêu?",
-      "en": "If you walk east 4 segments of 40 m each, then turn back 30 m, how far are you from the start?"
+      "vi": "Buổi sáng, An đi thẳng về phía Mặt Trời mọc 4 đoạn, mỗi đoạn dài 40 m. Sau đó, An quay sang phía Tây đi thẳng thêm 35 m. Hỏi lúc này An cách điểm xuất phát bao nhiêu mét?",
+      "en": "In the morning, An walks straight toward the rising Sun for 4 stretches of 40 m each. Then, An turns toward the West and walks straight for another 35 m. How many meters is An from the starting point now?"
     },
     "choices": [
       {
-        "vi": "130 m",
-        "en": "130 m"
+        "vi": "125 m",
+        "en": "125 m"
       },
       {
-        "vi": "190 m",
-        "en": "190 m"
+        "vi": "195 m",
+        "en": "195 m"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Đúng là 130 m vì nhân trước trừ sau ta có 40 × 4 − 30 = 160 − 30 = 130 m. Chọn 190 m là sai vì đã cộng nhầm 160 + 30 = 190 thay vì trừ đi 30 m quay ngược lại.",
-      "en": "130 m is right because multiplying before subtracting gives 40 × 4 − 30 = 160 − 30 = 130 m. Choosing 190 m is wrong because it adds 160 + 30 = 190 instead of subtracting the 30 m walked back."
+      "vi": "Mặt Trời mọc ở phía Đông, còn phía Tây là hướng đối diện nên An đang quay ngược lại, làm bớt quãng đường cách điểm xuất phát còn 4 × 40 − 35 = 125 m. Đáp án 195 m là sai vì đã cộng thêm 35 m thay vì trừ đi.",
+      "en": "The Sun rises in the East and West is the opposite direction, so An walks back toward the start, leaving 4 × 40 − 35 = 125 m. The answer 195 m is wrong because it adds 35 m instead of subtracting."
     }
   }
 },
@@ -60795,23 +60795,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Sáng 26 °C, đến trưa tăng thêm 2 lần, mỗi lần 4 °C. Trưa bao nhiêu độ?",
-      "en": "Morning is 26 °C, and by midday it rises 2 times by 4 °C each. How many degrees is midday?"
+      "vi": "Vào một ngày hè nắng ở Việt Nam thuộc đới nóng, Lan đo nhiệt độ ngoài trời buổi sáng được 27 °C. Trong 4 giờ tiếp theo cho đến trưa, nhiệt độ ngoài trời thay đổi đều 1 °C mỗi giờ. Hỏi đến trưa Lan đo được nhiệt độ ngoài trời là bao nhiêu?",
+      "en": "On a sunny summer day in Vietnam, which lies in the hot zone, Lan measures the outdoor temperature in the morning at 27 °C. Over the next 4 hours until noon, the outdoor temperature changes steadily by 1 °C each hour. What outdoor temperature does Lan measure at noon?"
     },
     "choices": [
       {
-        "vi": "34 °C",
-        "en": "34 °C"
+        "vi": "31 °C",
+        "en": "31 °C"
       },
       {
-        "vi": "60 °C",
-        "en": "60 °C"
+        "vi": "23 °C",
+        "en": "23 °C"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Thực hiện phép nhân trước rồi cộng sau nên 26 + 4 × 2 = 26 + 8 = 34 °C. Nếu cộng trước rồi nhân sau sẽ tính nhầm thành (26 + 4) × 2 = 60 °C.",
-      "en": "Multiply before adding, so 26 + 4 × 2 = 26 + 8 = 34 °C. Adding first mistakenly gives (26 + 4) × 2 = 60 °C."
+      "vi": "Việt Nam nằm gần xích đạo, thuộc đới nóng nên ngày hè nắng nhiều và nóng dần lên đến trưa. Nhiệt độ tăng thêm nên Lan đo được 27 + 4 × 1 = 31 °C, còn 23 °C là sai vì đã trừ đi thay vì cộng thêm.",
+      "en": "Vietnam lies near the equator in the hot zone, so sunny summer days get progressively hotter toward noon. Since the temperature rises, Lan measures 27 + 4 × 1 = 31 °C, while 23 °C is wrong because it subtracts instead of adding."
     }
   }
 },
@@ -64899,23 +64899,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Túi gạo ghi 200 g nhưng cân lại chỉ được 196 g. Túi gạo thiếu bao nhiêu phần trăm so với mức ghi trên bao?",
-      "en": "A rice bag labeled 200 g weighs only 196 g on a scale. What percent is missing compared with the labeled mass?"
+      "vi": "Trước khi cân, kim cân chưa chỉnh về 0 mà đã chỉ sẵn 10 g. Đặt túi đường ghi 500 g lên, kim chỉ 510 g. Túi đường thật sự lệch so với nhãn bao nhiêu phần trăm?",
+      "en": "Before weighing, the scale pointer was not set to 0 and already read 10 g. With a bag labelled 500 g on it, the pointer reads 510 g. By what percentage does the bag really differ from its label?"
     },
     "choices": [
       {
-        "vi": "4 %",
-        "en": "4%"
+        "vi": "Thừa 2 %",
+        "en": "2 % too much"
       },
       {
-        "vi": "2 %",
-        "en": "2%"
+        "vi": "Đủ, lệch 0 %",
+        "en": "Correct, 0 % off"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Khối lượng thiếu là 200 − 196 = 4 g, nên tỉ số phần trăm thiếu so với mức ghi trên bao là 4 / 200 · 100 % = 2 %. Chọn 4 % là nhầm luôn số gam thiếu 4 g thành 4 %, quên chia cho mốc chuẩn 200 g.",
-      "en": "The missing mass is 200 − 196 = 4 g, so the missing percentage of the labeled mass is 4 / 200 · 100% = 2%. Picking 4% mistakes the 4 g shortfall directly for 4%, forgetting to divide by the 200 g benchmark."
+      "vi": "Kim lệch sẵn 10 g nên khối lượng thật là 510 − 10 = 500 g, đúng nhãn, lệch 0 %. Chọn “thừa 2 %” là quên trừ 10 g do cân chưa chỉnh về 0.",
+      "en": "The pointer was already 10 g off, so the real mass is 510 − 10 = 500 g, matching the label: 0 % off. “2 % too much” forgets to remove the 10 g from the unzeroed scale."
     }
   }
 },
@@ -65051,23 +65051,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Một khu vực có mật độ 3 con/m² và đếm được 450 con thì diện tích là bao nhiêu?",
-      "en": "If a region has a density of 3 animals/m² and 450 animals are counted, what is its area?"
+      "vi": "Hai đồi keo đều có 600 cây. Đồi A có mật độ 3 cây/m², đồi B có mật độ 2 cây/m². Đồi nào rộng hơn và rộng hơn bao nhiêu m²?",
+      "en": "Two acacia hills each have 600 trees. Hill A has a density of 3 trees/m², hill B 2 trees/m². Which hill is larger, and by how many m²?"
     },
     "choices": [
       {
-        "vi": "150 m²",
-        "en": "150 m²"
+        "vi": "Đồi B, rộng hơn 100 m²",
+        "en": "Hill B, larger by 100 m²"
       },
       {
-        "vi": "1 350 m²",
-        "en": "1,350 m²"
+        "vi": "Đồi A, rộng hơn 100 m²",
+        "en": "Hill A, larger by 100 m²"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Đặt diện tích là S (m²), ta có 3S = 450 nên S = 450 / 3 = 150 m². Chọn 1 350 m² là nhân nhầm 450 × 3 thay vì chia cho mật độ 3 con/m².",
-      "en": "Letting the area be S (m²) gives 3S = 450, so S = 450 / 3 = 150 m². Choosing 1,350 m² mistakenly multiplies 450 × 3 instead of dividing by the density of 3 animals/m²."
+      "vi": "Đồi A: 3S = 600 nên S = 200 m². Đồi B: 2S = 600 nên S = 300 m². Cùng số cây, mật độ thấp hơn thì diện tích lớn hơn, nên đồi B rộng hơn 100 m². Chọn đồi A là nhầm mật độ cao với diện tích lớn.",
+      "en": "Hill A: 3S = 600, so S = 200 m². Hill B: 2S = 600, so S = 300 m². With the same number of trees, lower density means a larger area, so hill B is 100 m² larger. Choosing hill A confuses high density with large area."
     }
   }
 },
@@ -65203,23 +65203,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Nếu ngày nóng tiết mồ hôi gấp 5 lần ngày mát và tổng hai ngày là 3 lít, thì ngày mát tiết bao nhiêu lít mồ hôi?",
-      "en": "If a hot day produces 5 times the sweat of a cool day and both days total 3 L, how much sweat does the cool day produce?"
+      "vi": "Ngày nóng tiết mồ hôi gấp 4 lần ngày mát, hai ngày tổng 3 lít. Ngày nóng tiết bao nhiêu lít, và vì sao nhiều hơn?",
+      "en": "On a hot day a person sweats 4 times as much as on a cool day; the two days total 3 litres. How much is sweated on the hot day, and why more?"
     },
     "choices": [
       {
-        "vi": "0,6 lít",
-        "en": "0.6 L"
+        "vi": "1,5 lít, vì hai ngày tiết như nhau",
+        "en": "1.5 litres, because both days are the same"
       },
       {
-        "vi": "0,5 lít",
-        "en": "0.5 L"
+        "vi": "2,4 lít, vì trời nóng cần nhiều mồ hôi bay hơi để làm mát",
+        "en": "2.4 litres, because heat needs more sweat to evaporate for cooling"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Gọi ngày mát là x lít thì ngày nóng là 5x lít, lập x + 5x = 3 hay 6x = 3 nên x = 0,5 lít. Chọn 0,6 lít là sai vì quên cộng phần x của ngày mát rồi chia nhầm 3 cho 5.",
-      "en": "Let the cool day be x L and the hot day 5x L, so x + 5x = 3, or 6x = 3, giving x = 0.5 L. Choosing 0.6 L is wrong because it forgets the cool day's x and divides 3 by 5."
+      "vi": "Gọi ngày mát là x lít: x + 4x = 3 nên x = 0,6 lít, ngày nóng 4 · 0,6 = 2,4 lít. Trời nóng, da tiết nhiều mồ hôi để bay hơi làm mát, giữ thân nhiệt khoảng 37 °C. Chọn 1,5 lít là chia đôi tổng, bỏ qua “gấp 4 lần”.",
+      "en": "Let the cool day be x litres: x + 4x = 3, so x = 0.6 litres and the hot day is 4 · 0.6 = 2.4 litres. In heat the skin sweats more so evaporation cools the body near 37 °C. 1.5 litres just halves the total, ignoring “4 times”."
     }
   }
 },
@@ -65507,23 +65507,23 @@ window.KL.synthesisContent = [
   },
   "check": {
     "question": {
-      "vi": "Trong mô hình giả sử, hai loại tế bào có chu kì phân chia 15 phút và 20 phút, cùng phân chia lúc đầu thì sau bao lâu cùng phân chia lại lần đầu?",
-      "en": "In an assumed model, two cell types divide every 15 minutes and 20 minutes starting together; after how long do they first divide together again?"
+      "vi": "Trong mô hình giả sử, tế bào A cứ 12 phút phân chia một lần, tế bào B cứ 18 phút. Bắt đầu từ 1 tế bào A và 1 tế bào B cùng phân chia lúc 0 phút. Lần đầu cả hai cùng phân chia lại là sau bao lâu, và lúc ấy có mấy tế bào A?",
+      "en": "In an assumed model, cell A divides every 12 minutes and cell B every 18 minutes. Starting from 1 cell A and 1 cell B dividing together at minute 0, when do they first divide together again, and how many A cells are there then?"
     },
     "choices": [
       {
-        "vi": "35 phút",
-        "en": "35 minutes"
+        "vi": "30 phút, có 4 tế bào A",
+        "en": "30 minutes, 4 A cells"
       },
       {
-        "vi": "60 phút",
-        "en": "60 minutes"
+        "vi": "36 phút, có 8 tế bào A",
+        "en": "36 minutes, 8 A cells"
       }
     ],
     "correct": 1,
     "why": {
-      "vi": "Đáp án đúng là 60 phút vì BCNN(15, 20) = 60, là bội chung nhỏ nhất khác 0 của 15 và 20. Chọn 35 phút là cộng nhầm 15 + 20 = 35, trong khi 35 không chia hết cho cả 15 lẫn 20.",
-      "en": "The right answer is 60 minutes because LCM(15, 20) = 60, the smallest nonzero common multiple of 15 and 20. Choosing 35 minutes mistakenly adds 15 + 20 = 35, which is not divisible by either 15 or 20."
+      "vi": "BCNN(12, 18) = 36 phút. Trong 36 phút, A phân chia 36 : 12 = 3 lần; mỗi lần một tế bào tạo hai tế bào con nên 1 → 2 → 4 → 8 tế bào A. Chọn 30 phút là cộng 12 + 18, mà 30 không chia hết cho 12.",
+      "en": "LCM(12, 18) = 36 minutes. In 36 minutes A divides 36 ÷ 12 = 3 times; each division makes two cells, so 1 → 2 → 4 → 8 A cells. 30 minutes adds 12 + 18, but 30 is not a multiple of 12."
     }
   }
 },
@@ -65532,8 +65532,8 @@ window.KL.synthesisContent = [
   "course": "cross",
   "grade": 4,
   "title": {
-    "vi": "Gió mạnh thêm 3 vòng mỗi phút từ 12 vòng, 4 phút quay mấy vòng?",
-    "en": "Stronger wind adds 3 spins per minute to 12, how many spins in 4 minutes?"
+    "vi": "Chong chóng quay 12 vòng mỗi phút, gió mạnh hơn làm mỗi phút quay thêm 3 vòng; trong 4 phút quay mấy vòng?",
+    "en": "A pinwheel turns 12 times a minute; a stronger wind adds 3 turns a minute. How many turns in 4 minutes?"
   },
   "rows": [
     [
@@ -65559,8 +65559,8 @@ window.KL.synthesisContent = [
           "en": "Stronger wind"
         },
         "label": {
-          "vi": "Gió mạnh đẩy chong chóng quay thêm 3 vòng mỗi phút",
-          "en": "Stronger wind pushes the pinwheel 3 more spins each minute"
+          "vi": "Gió mạnh làm chong chóng mỗi phút quay thêm 3 vòng",
+          "en": "Strong wind adds 3 pinwheel turns each minute"
         }
       },
       {
@@ -65624,8 +65624,8 @@ window.KL.synthesisContent = [
         "en": "Watch the pinwheel spin faster as the wind grows stronger"
       },
       {
-        "vi": "Đếm 12 vòng cũ cùng 3 vòng thêm trong ngoặc",
-        "en": "Group the 12 old spins and 3 extra spins together"
+        "vi": "Ghi số vòng mỗi phút lúc đầu và phần tăng thêm",
+        "en": "Note the turns per minute at first and the increase"
       }
     ],
     [
@@ -65640,8 +65640,8 @@ window.KL.synthesisContent = [
     ],
     [
       {
-        "vi": "Mỗi phút gió mạnh đều quay đủ 15 vòng như nhau",
-        "en": "Each minute of stronger wind gives 15 steady spins"
+        "vi": "Gió mạnh đều nên mỗi phút quay 15 vòng",
+        "en": "Steady strong wind gives 15 turns each minute"
       },
       {
         "vi": "Kết quả phép nhân 15 × 4 cho tổng 60 vòng",
@@ -65654,28 +65654,28 @@ window.KL.synthesisContent = [
     "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  <circle cx=\"10\" cy=\"12\" r=\"2\" fill=\"#64748b\"/>\n  <rect x=\"18\" y=\"8\" width=\"48\" height=\"8\" fill=\"#3b82f6\"/>\n  <rect x=\"66\" y=\"8\" width=\"12\" height=\"8\" fill=\"#f97316\"/>\n  <rect x=\"18\" y=\"8\" width=\"60\" height=\"8\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"0.6\"/>\n  <circle cx=\"10\" cy=\"24\" r=\"2\" fill=\"#64748b\"/>\n  <rect x=\"18\" y=\"20\" width=\"48\" height=\"8\" fill=\"#3b82f6\"/>\n  <rect x=\"66\" y=\"20\" width=\"12\" height=\"8\" fill=\"#f97316\"/>\n  <rect x=\"18\" y=\"20\" width=\"60\" height=\"8\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"0.6\"/>\n  <circle cx=\"10\" cy=\"36\" r=\"2\" fill=\"#64748b\"/>\n  <rect x=\"18\" y=\"32\" width=\"48\" height=\"8\" fill=\"#3b82f6\"/>\n  <rect x=\"66\" y=\"32\" width=\"12\" height=\"8\" fill=\"#f97316\"/>\n  <rect x=\"18\" y=\"32\" width=\"60\" height=\"8\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"0.6\"/>\n  <circle cx=\"10\" cy=\"48\" r=\"2\" fill=\"#64748b\"/>\n  <rect x=\"18\" y=\"44\" width=\"48\" height=\"8\" fill=\"#3b82f6\"/>\n  <rect x=\"66\" y=\"44\" width=\"12\" height=\"8\" fill=\"#f97316\"/>\n  <rect x=\"18\" y=\"44\" width=\"60\" height=\"8\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"0.6\"/>\n  <line x1=\"66\" y1=\"6\" x2=\"66\" y2=\"54\" stroke=\"#475569\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\"/>\n  <path d=\"M 82 8 L 86 8 L 86 52 L 82 52\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <line x1=\"86\" y1=\"30\" x2=\"90\" y2=\"30\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"92\" cy=\"30\" r=\"2\" fill=\"#0f172a\"/>\n</svg>"
   },
   "note": {
-    "vi": "Gió mạnh làm chong chóng quay nhanh hơn. Giả sử ban đầu chong chóng quay 12 vòng mỗi phút, gió mạnh thêm 3 vòng mỗi phút. Trong 4 phút, chong chóng quay (12 + 3) × 4 = 60 vòng vì luôn tính trong ngoặc trước.",
-    "en": "Stronger wind makes a pinwheel spin faster. Suppose it starts at 12 spins per minute and stronger wind adds 3 spins per minute. In 4 minutes, it makes (12 + 3) × 4 = 60 spins because we calculate inside parentheses first."
+    "vi": "Gió mạnh làm chong chóng quay nhanh hơn. Giả sử lúc đầu chong chóng quay 12 vòng mỗi phút, gió mạnh hơn làm mỗi phút quay thêm 3 vòng. Trong 4 phút, chong chóng quay (12 + 3) × 4 = 60 vòng vì tính trong ngoặc trước.",
+    "en": "Stronger wind makes a pinwheel spin faster. Suppose it first turns 12 times a minute and a stronger wind adds 3 turns a minute. In 4 minutes it turns (12 + 3) × 4 = 60 times, working out the brackets first."
   },
   "check": {
     "question": {
-      "vi": "Chong chóng quay 10 vòng mỗi phút, gió mạnh thêm 2 vòng mỗi phút. Trong 3 phút, giá trị biểu thức (10 + 2) × 3 bằng bao nhiêu?",
-      "en": "A pinwheel spins 10 times per minute, and stronger wind adds 2 spins per minute. In 3 minutes, what is the value of (10 + 2) × 3?"
+      "vi": "Lúc gió nhẹ, chong chóng quay 10 vòng mỗi phút. Gió mạnh lên làm mỗi phút quay thêm 2 vòng. Trong 3 phút gió mạnh, chong chóng quay được bao nhiêu vòng?",
+      "en": "In a light wind a pinwheel turns 10 times a minute. A stronger wind adds 2 turns a minute. How many turns does it make in 3 minutes of strong wind?"
     },
     "choices": [
       {
-        "vi": "36",
-        "en": "36"
+        "vi": "36 vòng",
+        "en": "36 turns"
       },
       {
-        "vi": "16",
-        "en": "16"
+        "vi": "16 vòng",
+        "en": "16 turns"
       }
     ],
     "correct": 0,
     "why": {
-      "vi": "Ta tính trong ngoặc trước để tìm số vòng mỗi phút là 10 + 2 = 12 vòng, rồi nhân 3 phút được 12 × 3 = 36. Đáp án 16 sai thứ tự phép tính vì lấy 2 × 3 = 6 rồi mới cộng 10 như khi bỏ mất dấu ngoặc.",
-      "en": "Compute inside the parentheses first to get 10 + 2 = 12 spins per minute, then multiply by 3 minutes for 12 × 3 = 36. Choosing 16 uses the wrong order by calculating 2 × 3 = 6 and adding 10 as if the parentheses were missing."
+      "vi": "Gió mạnh làm mỗi phút quay 10 + 2 = 12 vòng, trong 3 phút được (10 + 2) × 3 = 36 vòng. Chọn 16 vòng là chỉ cộng phần tăng thêm 2 × 3 = 6 vào 10, quên rằng cả 3 phút chong chóng đều quay nhanh.",
+      "en": "The stronger wind gives 10 + 2 = 12 turns a minute, so 3 minutes give (10 + 2) × 3 = 36 turns. 16 only adds the extra 2 × 3 = 6 to 10, forgetting it spins fast for all 3 minutes."
     }
   }
 },
@@ -65828,6 +65828,4566 @@ window.KL.synthesisContent = [
     "why": {
       "vi": "Vì 1 ha = 10 000 m² nên lấy 5 000 chia cho 10 000 được 0,5 ha. Đáp án 50 ha sai vì chia nhầm cho 100 thay vì chia cho 10 000.",
       "en": "Since 1 ha = 10,000 m², divide 5,000 by 10,000 to get 0.5 ha. The answer 50 ha is wrong because it divides by 100 instead of 10,000."
+    }
+  }
+},
+{
+  "id": "s461",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Hai khối nhôm, sắt cùng thể tích nặng tổng 1 050 g, mỗi khối lớn mấy cm³?",
+    "en": "Equal-volume aluminum and iron blocks weigh 1,050 g in total, what is each volume?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Cân hai khối nhôm, sắt đặc cùng cỡ được 1 050 g",
+          "en": "Weighing equal-sized solid aluminum and iron blocks gives 1,050 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "blue",
+        "badge": {
+          "vi": "Vật lí 8",
+          "en": "Physics 8"
+        },
+        "label": {
+          "vi": "Khối lượng riêng nhôm 2,7 g/cm³, sắt 7,8 g/cm³",
+          "en": "Aluminum density is 2.7 g/cm³, iron is 7.8 g/cm³"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "gold",
+        "badge": {
+          "vi": "Toán 8",
+          "en": "Math 8"
+        },
+        "label": {
+          "vi": "Gọi V là thể tích mỗi khối theo cm³",
+          "en": "Let V be each block volume in cm³"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-density",
+        "tone": "violet",
+        "badge": {
+          "vi": "Khối lượng",
+          "en": "Mass"
+        },
+        "label": {
+          "vi": "Khối nhôm nặng 2,7V g, khối sắt nặng 7,8V g",
+          "en": "Aluminum weighs 2.7V g, iron weighs 7.8V g"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "peach",
+        "badge": {
+          "vi": "Phương trình",
+          "en": "Equation"
+        },
+        "label": {
+          "vi": "Tổng khối lượng 2,7V + 7,8V = 10,5V = 1 050",
+          "en": "Total mass 2.7V + 7.8V = 10.5V = 1,050"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Mỗi khối nhôm, sắt có thể tích 100 cm³",
+          "en": "Each aluminum and iron block has a volume of 100 cm³"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hai khối đặc bằng nhôm, sắt có khối lượng riêng khác nhau",
+        "en": "Two solid aluminum and iron blocks have different densities"
+      },
+      {
+        "vi": "Hai khối cùng cỡ nên đặt chung một ẩn thể tích",
+        "en": "Both blocks match in size, so assign one shared volume"
+      }
+    ],
+    [
+      {
+        "vi": "Dùng công thức m = D · V cho từng khối",
+        "en": "Apply m = D · V to find each block's mass"
+      },
+      {
+        "vi": "Gộp hệ số 2,7 và 7,8 thành 10,5 trước ẩn V",
+        "en": "Combine 2.7 and 7.8 into 10.5 before variable V"
+      }
+    ],
+    [
+      {
+        "vi": "Thử lại 270 g cộng 780 g bằng 1 050 g",
+        "en": "Check that 270 g plus 780 g equals 1,050 g"
+      },
+      {
+        "vi": "Lấy 1 050 chia cho 10,5 để tìm thể tích V",
+        "en": "Divide 1,050 by 10.5 to find volume V"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <line x1=\"22\" y1=\"12\" x2=\"40\" y2=\"12\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"22\" y1=\"10\" x2=\"22\" y2=\"14\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"14\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"55\" y1=\"12\" x2=\"73\" y2=\"12\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"55\" y1=\"10\" x2=\"55\" y2=\"14\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"73\" y1=\"10\" x2=\"73\" y2=\"14\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <polygon points=\"22,24 27,19 45,19 40,24\" fill=\"#E2E8F0\" stroke=\"#64748B\" stroke-width=\"1\" stroke-linejoin=\"round\"/>\n  <polygon points=\"40,24 45,19 45,37 40,42\" fill=\"#94A3B8\" stroke=\"#64748B\" stroke-width=\"1\" stroke-linejoin=\"round\"/>\n  <rect x=\"22\" y=\"24\" width=\"18\" height=\"18\" fill=\"#CBD5E1\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <circle cx=\"27\" cy=\"29\" r=\"1.1\" fill=\"#64748B\"/>\n  <circle cx=\"35\" cy=\"29\" r=\"1.1\" fill=\"#64748B\"/>\n  <circle cx=\"27\" cy=\"37\" r=\"1.1\" fill=\"#64748B\"/>\n  <circle cx=\"35\" cy=\"37\" r=\"1.1\" fill=\"#64748B\"/>\n  <polygon points=\"55,24 60,19 78,19 73,24\" fill=\"#475569\" stroke=\"#0F172A\" stroke-width=\"1\" stroke-linejoin=\"round\"/>\n  <polygon points=\"73,24 78,19 78,37 73,42\" fill=\"#1E293B\" stroke=\"#0F172A\" stroke-width=\"1\" stroke-linejoin=\"round\"/>\n  <rect x=\"55\" y=\"24\" width=\"18\" height=\"18\" fill=\"#334155\" stroke=\"#0F172A\" stroke-width=\"1\"/>\n  <circle cx=\"59\" cy=\"28\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"64\" cy=\"28\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"69\" cy=\"28\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"59\" cy=\"33\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"64\" cy=\"33\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"69\" cy=\"33\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"59\" cy=\"38\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"64\" cy=\"38\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <circle cx=\"69\" cy=\"38\" r=\"1.1\" fill=\"#94A3B8\"/>\n  <rect x=\"14\" y=\"42\" width=\"72\" height=\"4\" rx=\"1.5\" fill=\"#CBD5E1\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <rect x=\"46\" y=\"46\" width=\"8\" height=\"4\" fill=\"#94A3B8\"/>\n  <rect x=\"24\" y=\"50\" width=\"52\" height=\"8\" rx=\"2.5\" fill=\"#E2E8F0\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <circle cx=\"50\" cy=\"54\" r=\"2.8\" fill=\"#FFFFFF\" stroke=\"#475569\" stroke-width=\"0.9\"/>\n  <line x1=\"50\" y1=\"54\" x2=\"51.8\" y2=\"52.6\" stroke=\"#EF4444\" stroke-width=\"0.9\" stroke-linecap=\"round\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <polyline points=\"12,16 12,12 85.5,12 85.5,16\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"1.1\"/>\n  <circle cx=\"48.75\" cy=\"12\" r=\"1.4\" fill=\"#F59E0B\"/>\n  <rect x=\"12\" y=\"22\" width=\"18.9\" height=\"14\" fill=\"#CBD5E1\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <rect x=\"30.9\" y=\"22\" width=\"54.6\" height=\"14\" fill=\"#334155\" stroke=\"#0F172A\" stroke-width=\"1\"/>\n  <line x1=\"30.9\" y1=\"18\" x2=\"30.9\" y2=\"40\" stroke=\"#F59E0B\" stroke-width=\"1.2\"/>\n  <line x1=\"12\" y1=\"42\" x2=\"85.5\" y2=\"42\" stroke=\"#94A3B8\" stroke-width=\"1\"/>\n  <line x1=\"12\" y1=\"39\" x2=\"12\" y2=\"45\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"19\" y1=\"40\" x2=\"19\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"26\" y1=\"40\" x2=\"26\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"33\" y1=\"40\" x2=\"33\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"47\" y1=\"40\" x2=\"47\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"54\" y1=\"40\" x2=\"54\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"61\" y1=\"40\" x2=\"61\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"68\" y1=\"40\" x2=\"68\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"75\" y1=\"40\" x2=\"75\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"82\" y1=\"40\" x2=\"82\" y2=\"44\" stroke=\"#94A3B8\" stroke-width=\"0.8\"/>\n  <line x1=\"85.5\" y1=\"39\" x2=\"85.5\" y2=\"45\" stroke=\"#0F172A\" stroke-width=\"1\"/>\n  <rect x=\"38\" y=\"49\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#CBD5E1\" stroke=\"#64748B\" stroke-width=\"0.9\"/>\n  <line x1=\"48\" y1=\"52\" x2=\"52\" y2=\"52\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  <line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"54\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n  <rect x=\"56\" y=\"49\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#334155\" stroke=\"#0F172A\" stroke-width=\"0.9\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Dùng m = D · V với nhôm 2,7 g/cm³ và sắt 7,8 g/cm³. Giả sử hai khối đặc cùng thể tích V nặng tổng 1 050 g, ta lập 2,7V + 7,8V = 10,5V = 1 050, suy ra V = 100 cm³.",
+    "en": "Using m = D · V with aluminum at 2.7 g/cm³ and iron at 7.8 g/cm³. Assume two solid equal-volume blocks weigh 1,050 g in total, giving 2.7V + 7.8V = 10.5V = 1,050, so V = 100 cm³."
+  },
+  "check": {
+    "question": {
+      "vi": "Cùng khối nhôm (2,7 g/cm³) và sắt (7,8 g/cm³) đặc cùng thể tích V có tổng khối lượng 525 g thì V bằng bao nhiêu?",
+      "en": "If solid aluminum (2.7 g/cm³) and iron (7.8 g/cm³) blocks of equal volume V weigh 525 g in total, what is V?"
+    },
+    "choices": [
+      {
+        "vi": "50 cm³",
+        "en": "50 cm³"
+      },
+      {
+        "vi": "105 cm³",
+        "en": "105 cm³"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ta có 2,7V + 7,8V = 10,5V = 525 nên V = 525 / 10,5 = 50 cm³. Chọn 105 cm³ là chia nhầm cho 5 hoặc tính lệch chữ số thập phân thay vì chia đúng cho 10,5.",
+      "en": "We get 2.7V + 7.8V = 10.5V = 525, so V = 525 / 10.5 = 50 cm³. Picking 105 cm³ mistakenly divides by 5 or shifts the decimal instead of dividing by 10.5."
+    }
+  }
+},
+{
+  "id": "s462",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Hỗn hợp gồm 0,5 mol H₂O cùng x mol CO₂ nặng 53 g, x bằng mấy mol?",
+    "en": "A mixture of 0.5 mol H₂O with x mol CO₂ weighs 53 g, how many moles is x?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hỗn hợp",
+          "en": "Mixture"
+        },
+        "label": {
+          "vi": "Mẫu chứa 0,5 mol H₂O cùng x mol CO₂ nặng 53 g",
+          "en": "Sample with 0.5 mol H₂O and x mol CO₂ weighs 53 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "blue",
+        "badge": {
+          "vi": "Khối lượng mol",
+          "en": "Molar mass"
+        },
+        "label": {
+          "vi": "H₂O có M = 18 g/mol, CO₂ có M = 44 g/mol",
+          "en": "H₂O has M = 18 g/mol, CO₂ has M = 44 g/mol"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "gold",
+        "badge": {
+          "vi": "Tổng khối lượng",
+          "en": "Total mass"
+        },
+        "label": {
+          "vi": "Tổng khối lượng hai chất trong mẫu bằng 53 g",
+          "en": "Total mass of both substances in the sample equals 53 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "violet",
+        "badge": {
+          "vi": "Khối lượng từng chất",
+          "en": "Each mass"
+        },
+        "label": {
+          "vi": "Khối lượng H₂O là 9 g, khối lượng CO₂ là 44x g",
+          "en": "Mass of H₂O is 9 g, mass of CO₂ is 44x g"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "rose",
+        "badge": {
+          "vi": "Lập phương trình",
+          "en": "Set up equation"
+        },
+        "label": {
+          "vi": "Phương trình 9 + 44x = 53 cho 44x = 44",
+          "en": "Equation 9 + 44x = 53 gives 44x = 44"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "peach",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Số mol CO₂ trong hỗn hợp là x = 1 mol",
+          "en": "The amount of CO₂ in the mixture is x = 1 mol"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tra khối lượng mol của H₂O và CO₂ trong mẫu",
+        "en": "Look up molar masses of H₂O and CO₂ in the sample"
+      },
+      {
+        "vi": "Tách tổng khối lượng 53 g của mẫu thành hai phần",
+        "en": "Split the sample's 53 g total mass into two parts"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân số mol với M theo m = n · M",
+        "en": "Multiply moles by M using m = n · M"
+      },
+      {
+        "vi": "Đặt tổng khối lượng hai chất bằng 53 g",
+        "en": "Set the sum of both masses equal to 53 g"
+      }
+    ],
+    [
+      {
+        "vi": "Thay x = 1 vào 44x được đúng 44 g CO₂",
+        "en": "Substitute x = 1 into 44x to confirm 44 g CO₂"
+      },
+      {
+        "vi": "Lấy 44 chia cho 44 để tìm số mol CO₂",
+        "en": "Divide 44 by 44 to find the moles of CO₂"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <circle cx=\"27\" cy=\"30\" r=\"21\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.4\"/>\n  <circle cx=\"73\" cy=\"30\" r=\"21\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\" stroke-width=\"1.4\"/>\n  <line x1=\"27\" y1=\"24\" x2=\"17.5\" y2=\"36\" stroke=\"#475569\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"27\" y1=\"24\" x2=\"36.5\" y2=\"36\" stroke=\"#475569\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"27\" cy=\"24\" r=\"6.5\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"1.2\"/>\n  <circle cx=\"25\" cy=\"22\" r=\"1.8\" fill=\"#fca5a5\"/>\n  <circle cx=\"17.5\" cy=\"36\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <circle cx=\"36.5\" cy=\"36\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <line x1=\"58.5\" y1=\"28.3\" x2=\"87.5\" y2=\"28.3\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <line x1=\"58.5\" y1=\"31.7\" x2=\"87.5\" y2=\"31.7\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <circle cx=\"58.5\" cy=\"30\" r=\"5.2\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"1.2\"/>\n  <circle cx=\"56.8\" cy=\"28.4\" r=\"1.4\" fill=\"#fca5a5\"/>\n  <circle cx=\"87.5\" cy=\"30\" r=\"5.2\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"1.2\"/>\n  <circle cx=\"85.8\" cy=\"28.4\" r=\"1.4\" fill=\"#fca5a5\"/>\n  <circle cx=\"73\" cy=\"30\" r=\"5.8\" fill=\"#334155\" stroke=\"#0f172a\" stroke-width=\"1.2\"/>\n  <circle cx=\"71.2\" cy=\"28.2\" r=\"1.5\" fill=\"#94a3b8\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"12\" y1=\"15\" x2=\"86.2\" y2=\"15\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"18.5\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"86.2\" y1=\"15\" x2=\"86.2\" y2=\"18.5\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"49.1\" y1=\"11.5\" x2=\"49.1\" y2=\"15\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <rect x=\"12\" y=\"22\" width=\"12.6\" height=\"16\" fill=\"#3b82f6\"/>\n  <rect x=\"24.6\" y=\"22\" width=\"61.6\" height=\"16\" fill=\"#10b981\"/>\n  <line x1=\"24.6\" y1=\"22\" x2=\"24.6\" y2=\"38\" stroke=\"#ffffff\" stroke-width=\"1.2\"/>\n  <rect x=\"12\" y=\"22\" width=\"74.2\" height=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.2\"/>\n  <line x1=\"12\" y1=\"45\" x2=\"24.6\" y2=\"45\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <line x1=\"12\" y1=\"41.5\" x2=\"12\" y2=\"45\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <line x1=\"24.6\" y1=\"41.5\" x2=\"24.6\" y2=\"45\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <circle cx=\"18.3\" cy=\"51\" r=\"2.2\" fill=\"#3b82f6\"/>\n  <line x1=\"24.6\" y1=\"45\" x2=\"86.2\" y2=\"45\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  <line x1=\"86.2\" y1=\"41.5\" x2=\"86.2\" y2=\"45\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  <circle cx=\"55.4\" cy=\"51\" r=\"2.2\" fill=\"#10b981\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Dùng m = n · M với M(H₂O) = 18 g/mol và M(CO₂) = 44 g/mol. Giả sử mẫu có 0,5 mol H₂O cùng x mol CO₂ nặng 53 g, giải 9 + 44x = 53 được x = 1 mol.",
+    "en": "Use m = n · M with M(H₂O) = 18 g/mol and M(CO₂) = 44 g/mol. Suppose a sample has 0.5 mol H₂O and x mol CO₂ weighing 53 g, solving 9 + 44x = 53 gives x = 1 mol."
+  },
+  "check": {
+    "question": {
+      "vi": "Hỗn hợp có 1 mol H₂O và x mol CO₂ nặng tổng 106 g, x bằng bao nhiêu?",
+      "en": "A mixture of 1 mol H₂O and x mol CO₂ weighs 106 g in total, what is x?"
+    },
+    "choices": [
+      {
+        "vi": "2,4 mol",
+        "en": "2.4 mol"
+      },
+      {
+        "vi": "2 mol",
+        "en": "2 mol"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đúng là 2 mol vì 1 mol H₂O nặng 18 g nên 18 + 44x = 106, suy ra 44x = 88 và x = 2 mol. Chọn 2,4 mol là sai do quên trừ 18 g của 1 mol H₂O rồi lấy thẳng 106 / 44 ≈ 2,4 mol.",
+      "en": "2 mol is correct because 1 mol H₂O weighs 18 g, so 18 + 44x = 106, giving 44x = 88 and x = 2 mol. Choosing 2.4 mol is wrong because it forgets to subtract 18 g of 1 mol H₂O and divides 106 / 44 ≈ 2.4 mol directly."
+    }
+  }
+},
+{
+  "id": "s463",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Treo 200 g lò xo giãn 4 cm, treo 3/4 khối lượng thì giãn mấy cm?",
+    "en": "A 200 g load stretches a spring 4 cm, how far does 3/4 of it stretch?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p6-spring",
+        "tone": "mint",
+        "badge": {
+          "vi": "Vật lí 6",
+          "en": "Physics 6"
+        },
+        "label": {
+          "vi": "Lò xo giãn ít lại khi giảm khối lượng vật treo",
+          "en": "A spring stretches less when the hanging load is lighter"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-spring",
+        "tone": "blue",
+        "badge": {
+          "vi": "Độ giãn lò xo",
+          "en": "Spring stretch"
+        },
+        "label": {
+          "vi": "Trong giới hạn đàn hồi, độ giãn tỉ lệ với khối lượng",
+          "en": "Within the elastic limit, stretch scales with hanging mass"
+        }
+      },
+      {
+        "lesson": "m6-fractions",
+        "tone": "gold",
+        "badge": {
+          "vi": "Phân số của một số",
+          "en": "Fraction of a number"
+        },
+        "label": {
+          "vi": "Tìm phân số của một số bằng phép nhân",
+          "en": "Find a fraction of a number by multiplying"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-spring",
+        "tone": "violet",
+        "badge": {
+          "vi": "Tỉ lệ độ giãn",
+          "en": "Stretch ratio"
+        },
+        "label": {
+          "vi": "Khối lượng còn 3/4 nên độ giãn còn 3/4 của 4 cm",
+          "en": "Load drops to 3/4, so stretch becomes 3/4 of 4 cm"
+        }
+      },
+      {
+        "lesson": "m6-fractions",
+        "tone": "peach",
+        "badge": {
+          "vi": "Tính phân số",
+          "en": "Fraction calculation"
+        },
+        "label": {
+          "vi": "Lấy 4 cm nhân 3/4 được độ giãn 3 cm",
+          "en": "Multiplying 4 cm by 3/4 gives a 3 cm stretch"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-spring",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Treo 150 g, lò xo giãn 3 cm trong giới hạn đàn hồi",
+          "en": "Hanging 150 g stretches the spring 3 cm within its elastic limit"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Khi giảm vật treo, độ giãn lò xo giảm cùng tỉ lệ",
+        "en": "Reducing the load makes the spring stretch shrink in the same ratio"
+      },
+      {
+        "vi": "Khi vật treo còn một phần mấy, dùng phân số để tính",
+        "en": "When a load drops to a fraction, use fraction rules to compute"
+      }
+    ],
+    [
+      {
+        "vi": "Treo 3/4 khối lượng 200 g làm độ giãn còn 3/4",
+        "en": "Hanging 3/4 of the 200 g load leaves 3/4 of the stretch"
+      },
+      {
+        "vi": "Lấy 4 nhân với 3/4 để tìm độ giãn mới",
+        "en": "Multiply 4 by 3/4 to find the new stretch"
+      }
+    ],
+    [
+      {
+        "vi": "Tỉ lệ độ giãn giữ đúng khi lò xo còn đàn hồi",
+        "en": "This stretch ratio holds while the spring stays elastic"
+      },
+      {
+        "vi": "Kết quả 3 cm khớp với vật nặng 150 g",
+        "en": "The 3 cm result matches the 150 g hanging load"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"aliceblue\" />\n  <line x1=\"12\" y1=\"6\" x2=\"88\" y2=\"6\" stroke=\"slategray\" stroke-width=\"3\" stroke-linecap=\"round\" />\n  <line x1=\"10\" y1=\"20\" x2=\"90\" y2=\"20\" stroke=\"darkgray\" stroke-width=\"1\" stroke-dasharray=\"3,2\" />\n\n  <polyline points=\"32,6 32,10 27,13 37,17 27,21 37,25 27,29 37,33 27,37 32,40 32,44\" fill=\"none\" stroke=\"steelblue\" stroke-width=\"1.6\" stroke-linejoin=\"round\" />\n  <circle cx=\"32\" cy=\"44\" r=\"1.5\" fill=\"slategray\" />\n  <rect x=\"22\" y=\"44\" width=\"20\" height=\"12\" rx=\"1.5\" fill=\"steelblue\" stroke=\"navy\" stroke-width=\"1\" />\n  <line x1=\"22\" y1=\"47\" x2=\"42\" y2=\"47\" stroke=\"lightsteelblue\" stroke-width=\"0.6\" />\n  <line x1=\"22\" y1=\"50\" x2=\"42\" y2=\"50\" stroke=\"lightsteelblue\" stroke-width=\"0.6\" />\n  <line x1=\"22\" y1=\"53\" x2=\"42\" y2=\"53\" stroke=\"lightsteelblue\" stroke-width=\"0.6\" />\n  <line x1=\"16\" y1=\"44\" x2=\"30\" y2=\"44\" stroke=\"steelblue\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\" />\n  <line x1=\"16\" y1=\"20\" x2=\"16\" y2=\"44\" stroke=\"steelblue\" stroke-width=\"1.5\" />\n  <line x1=\"14\" y1=\"20\" x2=\"18\" y2=\"20\" stroke=\"steelblue\" stroke-width=\"1.2\" />\n  <line x1=\"14\" y1=\"44\" x2=\"18\" y2=\"44\" stroke=\"steelblue\" stroke-width=\"1.2\" />\n\n  <polyline points=\"68,6 68,10 63,12 73,16 63,19 73,23 63,26 73,30 63,33 68,35 68,38\" fill=\"none\" stroke=\"teal\" stroke-width=\"1.6\" stroke-linejoin=\"round\" />\n  <circle cx=\"68\" cy=\"38\" r=\"1.5\" fill=\"slategray\" />\n  <rect x=\"58\" y=\"38\" width=\"20\" height=\"9\" rx=\"1.5\" fill=\"teal\" stroke=\"darkslategray\" stroke-width=\"1\" />\n  <line x1=\"58\" y1=\"41\" x2=\"78\" y2=\"41\" stroke=\"paleturquoise\" stroke-width=\"0.6\" />\n  <line x1=\"58\" y1=\"44\" x2=\"78\" y2=\"44\" stroke=\"paleturquoise\" stroke-width=\"0.6\" />\n  <line x1=\"70\" y1=\"38\" x2=\"84\" y2=\"38\" stroke=\"teal\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\" />\n  <line x1=\"84\" y1=\"20\" x2=\"84\" y2=\"38\" stroke=\"teal\" stroke-width=\"1.5\" />\n  <line x1=\"82\" y1=\"20\" x2=\"86\" y2=\"20\" stroke=\"teal\" stroke-width=\"1.2\" />\n  <line x1=\"82\" y1=\"38\" x2=\"86\" y2=\"38\" stroke=\"teal\" stroke-width=\"1.2\" />\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"ivory\" />\n\n  <polyline points=\"14,16 14,12 86,12 86,16\" fill=\"none\" stroke=\"slategray\" stroke-width=\"1.2\" />\n\n  <rect x=\"14\" y=\"20\" width=\"18\" height=\"18\" fill=\"steelblue\" stroke=\"navy\" stroke-width=\"1\" />\n  <rect x=\"32\" y=\"20\" width=\"18\" height=\"18\" fill=\"steelblue\" stroke=\"navy\" stroke-width=\"1\" />\n  <rect x=\"50\" y=\"20\" width=\"18\" height=\"18\" fill=\"steelblue\" stroke=\"navy\" stroke-width=\"1\" />\n  <rect x=\"68\" y=\"20\" width=\"18\" height=\"18\" fill=\"whitesmoke\" stroke=\"navy\" stroke-width=\"1\" />\n  <rect x=\"14\" y=\"20\" width=\"72\" height=\"18\" fill=\"none\" stroke=\"darkslategray\" stroke-width=\"1.2\" />\n\n  <polyline points=\"14,42 14,46 68,46 68,42\" fill=\"none\" stroke=\"teal\" stroke-width=\"1.5\" />\n  <circle cx=\"41\" cy=\"46\" r=\"2\" fill=\"teal\" />\n</svg>"
+  },
+  "note": {
+    "vi": "Trong giới hạn đàn hồi, độ giãn của lò xo tăng theo khối lượng vật treo. Giả sử treo 200 g lò xo giãn 4 cm, khi treo 3/4 khối lượng đó là 150 g thì lò xo giãn 3/4 của 4 cm, tức 3 cm.",
+    "en": "Within its elastic limit, a spring's stretch increases with the hanging mass. Suppose a 200 g load stretches a spring 4 cm, then hanging 3/4 of that load, or 150 g, stretches it by 3/4 of 4 cm, which is 3 cm."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi treo vật nhẹ hơn, lò xo chỉ giãn bằng 2/5 của độ giãn 10 cm ban đầu, độ giãn mới là bao nhiêu?",
+      "en": "With a lighter load, a spring stretches to 2/5 of its initial 10 cm stretch. What is the new stretch?"
+    },
+    "choices": [
+      {
+        "vi": "4 cm",
+        "en": "4 cm"
+      },
+      {
+        "vi": "25 cm",
+        "en": "25 cm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Tìm 2/5 của 10 cm bằng cách lấy 10 × 2/5 = 4 cm. Chọn 25 cm là chia ngược 10 cho 2/5, ra độ giãn lớn hơn cả 10 cm ban đầu dù vật treo nhẹ hơn.",
+      "en": "Find 2/5 of 10 cm by computing 10 × 2/5 = 4 cm. Picking 25 cm divides 10 by 2/5 instead, giving a stretch larger than the initial 10 cm even though the load is lighter."
+    }
+  }
+},
+{
+  "id": "s464",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Cốc có 200 g nước đá, sau 10 phút chảy 2/5 thì được mấy gam nước lỏng?",
+    "en": "A cup holds 200 g of ice, if 2/5 melts in 10 minutes, how many grams of liquid water form?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c6-states",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Nước đá để ngoài trời ấm dần chuyển thành nước lỏng",
+          "en": "Ice left in warm air gradually turns into liquid water"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-states",
+        "tone": "blue",
+        "badge": {
+          "vi": "KHTN 6",
+          "en": "Science 6"
+        },
+        "label": {
+          "vi": "Gặp nóng, nước đá nóng chảy từ thể rắn sang lỏng",
+          "en": "When heated, ice melts from a solid into a liquid"
+        }
+      },
+      {
+        "lesson": "m6-fractions",
+        "tone": "gold",
+        "badge": {
+          "vi": "Toán 6",
+          "en": "Math 6"
+        },
+        "label": {
+          "vi": "Tìm phân số của một số, lấy số đó nhân phân số",
+          "en": "To find a fraction of a number, multiply it by that fraction"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-states",
+        "tone": "violet",
+        "badge": {
+          "vi": "Sự chuyển thể",
+          "en": "Phase change"
+        },
+        "label": {
+          "vi": "Cốc 200 g đá sau 10 phút chảy 2/5 thành nước lỏng",
+          "en": "After 10 minutes, 2/5 of the 200 g ice melts into liquid"
+        }
+      },
+      {
+        "lesson": "m6-fractions",
+        "tone": "peach",
+        "badge": {
+          "vi": "Tính khối lượng",
+          "en": "Mass calculation"
+        },
+        "label": {
+          "vi": "Lượng nước lỏng là 200 × 2/5 = 80 g",
+          "en": "The liquid water mass is 200 × 2/5 = 80 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-fractions",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Sau 10 phút, trong cốc có 80 g nước lỏng",
+          "en": "After 10 minutes, the cup contains 80 g of liquid water"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nước đá nhận nhiệt từ môi trường ấm nên dần nóng chảy",
+        "en": "Ice absorbs heat from warm air and gradually begins to melt"
+      },
+      {
+        "vi": "Để tính phần đá đã chảy, ta dùng quy tắc phân số",
+        "en": "To find how much ice melted, apply the fraction rule"
+      }
+    ],
+    [
+      {
+        "vi": "Trong cốc kín, phần nước đá nóng chảy tạo thành nước lỏng",
+        "en": "In a closed cup, melted ice turns into liquid water"
+      },
+      {
+        "vi": "Lấy 200 nhân với 2/5 để tính khối lượng nước lỏng",
+        "en": "Multiply 200 by 2/5 to find the liquid water mass"
+      }
+    ],
+    [
+      {
+        "vi": "Phần 2/5 đá nóng chảy chính là nước lỏng trong cốc",
+        "en": "The melted 2/5 portion becomes liquid water inside the cup"
+      },
+      {
+        "vi": "Kết quả phép nhân cho biết cốc có 80 g nước lỏng",
+        "en": "The product shows the cup holds 80 g of liquid water"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f7fbff\" />\n  <line x1=\"6\" y1=\"53\" x2=\"94\" y2=\"53\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" />\n\n  <rect x=\"12\" y=\"12\" width=\"26\" height=\"40\" rx=\"2\" fill=\"#ffffff\" />\n  <rect x=\"14\" y=\"38\" width=\"11\" height=\"12\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"26\" y=\"39\" width=\"10\" height=\"11\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"15\" y=\"25\" width=\"10\" height=\"12\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"26\" y=\"27\" width=\"10\" height=\"11\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"19\" y=\"15\" width=\"11\" height=\"10\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"12\" y=\"12\" width=\"26\" height=\"40\" rx=\"2\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\" />\n\n  <line x1=\"43\" y1=\"32\" x2=\"53\" y2=\"32\" stroke=\"#f97316\" stroke-width=\"2.6\" stroke-linecap=\"round\" />\n  <polygon points=\"52,27 58,32 52,37\" fill=\"#f97316\" />\n\n  <rect x=\"62\" y=\"12\" width=\"26\" height=\"40\" rx=\"2\" fill=\"#ffffff\" />\n  <rect x=\"62\" y=\"36\" width=\"26\" height=\"16\" fill=\"#2563eb\" />\n  <line x1=\"63\" y1=\"36\" x2=\"87\" y2=\"36\" stroke=\"#1d4ed8\" stroke-width=\"1\" />\n  <rect x=\"65\" y=\"29\" width=\"9\" height=\"8\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"76\" y=\"30\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"70\" y=\"22\" width=\"7\" height=\"7\" rx=\"1.5\" fill=\"#bae6fd\" stroke=\"#38bdf8\" stroke-width=\"0.9\" />\n  <rect x=\"62\" y=\"12\" width=\"26\" height=\"40\" rx=\"2\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.6\" />\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f7fbff\" />\n\n  <polyline points=\"15,15 15,11 85,11 85,15\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.2\" />\n\n  <rect x=\"15\" y=\"20\" width=\"14\" height=\"18\" fill=\"#2563eb\" />\n  <rect x=\"29\" y=\"20\" width=\"14\" height=\"18\" fill=\"#2563eb\" />\n  <rect x=\"43\" y=\"20\" width=\"14\" height=\"18\" fill=\"#bae6fd\" />\n  <rect x=\"57\" y=\"20\" width=\"14\" height=\"18\" fill=\"#bae6fd\" />\n  <rect x=\"71\" y=\"20\" width=\"14\" height=\"18\" fill=\"#bae6fd\" />\n\n  <line x1=\"29\" y1=\"20\" x2=\"29\" y2=\"38\" stroke=\"#1e3a8a\" stroke-width=\"1\" />\n  <line x1=\"43\" y1=\"20\" x2=\"43\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"1.4\" />\n  <line x1=\"57\" y1=\"20\" x2=\"57\" y2=\"38\" stroke=\"#0284c7\" stroke-width=\"1\" />\n  <line x1=\"71\" y1=\"20\" x2=\"71\" y2=\"38\" stroke=\"#0284c7\" stroke-width=\"1\" />\n  <rect x=\"15\" y=\"20\" width=\"70\" height=\"18\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\" />\n\n  <polyline points=\"15,43 15,47 43,47 43,43\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.4\" />\n  <circle cx=\"29\" cy=\"52\" r=\"2.2\" fill=\"#2563eb\" />\n\n  <polyline points=\"43,43 43,47 85,47 85,43\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"1.4\" />\n  <rect x=\"61.8\" y=\"49.8\" width=\"4.4\" height=\"4.4\" rx=\"0.8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1\" />\n</svg>"
+  },
+  "note": {
+    "vi": "Nước đá gặp nóng sẽ nóng chảy từ thể rắn sang thể lỏng. Trong ví dụ giả sử, cốc kín có 200 g nước đá sau 10 phút chảy 2/5 khối lượng sẽ tạo ra 80 g nước lỏng, không tính bay hơi đáng kể.",
+    "en": "Ice melts from solid to liquid water when heated. In this assumed example, a closed cup with 200 g of ice has 2/5 melted after 10 minutes, forming 80 g of liquid water with negligible evaporation."
+  },
+  "check": {
+    "question": {
+      "vi": "Cốc có 120 g nước đá, 3/4 khối lượng đã nóng chảy thì có bao nhiêu gam nước lỏng?",
+      "en": "A cup has 120 g of ice, if 3/4 of its mass melts, how many grams of liquid water are there?"
+    },
+    "choices": [
+      {
+        "vi": "160 g",
+        "en": "160 g"
+      },
+      {
+        "vi": "90 g",
+        "en": "90 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Tìm 3/4 của 120 g bằng cách lấy 120 × 3/4 = 90 g nước lỏng. Chọn 160 g là chia ngược 120 cho 3/4, vô lí vì lượng nước lỏng sinh ra không thể nặng hơn 120 g nước đá ban đầu.",
+      "en": "Find 3/4 of 120 g by multiplying 120 × 3/4 = 90 g of liquid water. Choosing 160 g divides 120 by 3/4 backwards, which is impossible because the melted water cannot weigh more than the initial 120 g of ice."
+    }
+  }
+},
+{
+  "id": "s465",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Thùng hàng 600 N gây áp suất 2 000 Pa lên sàn, đáy tiếp xúc rộng mấy m²?",
+    "en": "A 600 N crate exerts 2,000 Pa on the floor, what is its contact area?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "peach",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Thùng hàng nặng 600 N ép vuông góc xuống sàn ngang",
+          "en": "A 600 N crate presses straight down on a flat floor"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "blue",
+        "badge": {
+          "vi": "Công thức áp suất",
+          "en": "Pressure formula"
+        },
+        "label": {
+          "vi": "Áp suất bằng áp lực chia diện tích, p = F/S",
+          "en": "Pressure equals normal force over contact area, p = F/S"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "violet",
+        "badge": {
+          "vi": "Phương trình bậc nhất",
+          "en": "Linear equation"
+        },
+        "label": {
+          "vi": "Phương trình a·x = b (a ≠ 0) có nghiệm x = b/a",
+          "en": "The equation a·x = b (a ≠ 0) has solution x = b/a"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "gold",
+        "badge": {
+          "vi": "Số liệu thực tế",
+          "en": "Given values"
+        },
+        "label": {
+          "vi": "Áp lực 600 N tạo áp suất 2 000 Pa",
+          "en": "A 600 N normal force creates 2,000 Pa of pressure"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "rose",
+        "badge": {
+          "vi": "Giải phương trình",
+          "en": "Solve equation"
+        },
+        "label": {
+          "vi": "Giải 2 000 · S = 600 được S = 0,3 m²",
+          "en": "Solving 2,000 · S = 600 gives S = 0.3 m²"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "mint",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Diện tích mặt tiếp xúc giữa thùng hàng với sàn là 0,3 m²",
+          "en": "The contact area between the crate and the floor is 0.3 m²"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét áp suất thùng hàng gây ra lên mặt sàn ngang",
+        "en": "Examine the pressure the crate exerts on the flat floor"
+      },
+      {
+        "vi": "Đặt diện tích đáy thùng tiếp xúc sàn làm ẩn S",
+        "en": "Let the unknown crate contact area be the variable S"
+      }
+    ],
+    [
+      {
+        "vi": "Xác định áp lực 600 N và áp suất 2 000 Pa",
+        "en": "Identify the 600 N force and 2,000 Pa pressure"
+      },
+      {
+        "vi": "Lấy 600 chia cho 2 000 để tìm diện tích S",
+        "en": "Divide 600 by 2,000 to find the contact area S"
+      }
+    ],
+    [
+      {
+        "vi": "Từ N và Pa suy ra đơn vị diện tích là m²",
+        "en": "From N and Pa the resulting area unit is m²"
+      },
+      {
+        "vi": "Kết luận diện tích đáy thùng tiếp xúc sàn từ nghiệm S",
+        "en": "Conclude the crate contact area from the solved value S"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <rect x=\"0\" y=\"46\" width=\"100\" height=\"14\" fill=\"#E2E8F0\"/>\n  <line x1=\"6\" y1=\"46\" x2=\"94\" y2=\"46\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <line x1=\"16\" y1=\"46\" x2=\"12\" y2=\"51\" stroke=\"#94A3B8\" stroke-width=\"0.9\"/>\n  <line x1=\"28\" y1=\"46\" x2=\"24\" y2=\"51\" stroke=\"#94A3B8\" stroke-width=\"0.9\"/>\n  <line x1=\"76\" y1=\"46\" x2=\"72\" y2=\"51\" stroke=\"#94A3B8\" stroke-width=\"0.9\"/>\n  <line x1=\"88\" y1=\"46\" x2=\"84\" y2=\"51\" stroke=\"#94A3B8\" stroke-width=\"0.9\"/>\n  <rect x=\"32\" y=\"22\" width=\"36\" height=\"24\" rx=\"1.5\" fill=\"#D9A05B\" stroke=\"#7C4A15\" stroke-width=\"1.4\"/>\n  <rect x=\"36\" y=\"26\" width=\"28\" height=\"16\" fill=\"#E6B87A\" stroke=\"#9A6324\" stroke-width=\"1\"/>\n  <line x1=\"36\" y1=\"42\" x2=\"64\" y2=\"26\" stroke=\"#9A6324\" stroke-width=\"1.2\"/>\n  <line x1=\"36\" y1=\"34\" x2=\"64\" y2=\"34\" stroke=\"#B07A38\" stroke-width=\"0.8\"/>\n  <rect x=\"31\" y=\"44.5\" width=\"38\" height=\"3\" rx=\"1.2\" fill=\"#F97316\"/>\n  <line x1=\"32\" y1=\"53\" x2=\"68\" y2=\"53\" stroke=\"#EA580C\" stroke-width=\"1.4\"/>\n  <line x1=\"32\" y1=\"50.5\" x2=\"32\" y2=\"55.5\" stroke=\"#EA580C\" stroke-width=\"1.4\"/>\n  <line x1=\"68\" y1=\"50.5\" x2=\"68\" y2=\"55.5\" stroke=\"#EA580C\" stroke-width=\"1.4\"/>\n  <line x1=\"50\" y1=\"4\" x2=\"50\" y2=\"16\" stroke=\"#B91C1C\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <polygon points=\"50,21.5 44,14.5 56,14.5\" fill=\"#B91C1C\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <rect x=\"25\" y=\"5\" width=\"50\" height=\"50\" fill=\"#FFFFFF\"/>\n  <rect x=\"25\" y=\"5\" width=\"15\" height=\"50\" fill=\"#F97316\" fill-opacity=\"0.82\"/>\n  <line x1=\"30\" y1=\"5\" x2=\"30\" y2=\"55\" stroke=\"#9A3412\" stroke-width=\"0.8\"/>\n  <line x1=\"35\" y1=\"5\" x2=\"35\" y2=\"55\" stroke=\"#9A3412\" stroke-width=\"0.8\"/>\n  <line x1=\"40\" y1=\"5\" x2=\"40\" y2=\"55\" stroke=\"#C2410C\" stroke-width=\"1.4\"/>\n  <line x1=\"45\" y1=\"5\" x2=\"45\" y2=\"55\" stroke=\"#CBD5E1\" stroke-width=\"0.9\"/>\n  <line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"55\" stroke=\"#CBD5E1\" stroke-width=\"0.9\"/>\n  <line x1=\"55\" y1=\"5\" x2=\"55\" y2=\"55\" stroke=\"#CBD5E1\" stroke-width=\"0.9\"/>\n  <line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"55\" stroke=\"#CBD5E1\" stroke-width=\"0.9\"/>\n  <line x1=\"65\" y1=\"5\" x2=\"65\" y2=\"55\" stroke=\"#CBD5E1\" stroke-width=\"0.9\"/>\n  <line x1=\"70\" y1=\"5\" x2=\"70\" y2=\"55\" stroke=\"#CBD5E1\" stroke-width=\"0.9\"/>\n  <rect x=\"25\" y=\"5\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"25\" y1=\"57.5\" x2=\"40\" y2=\"57.5\" stroke=\"#EA580C\" stroke-width=\"1.4\"/>\n  <line x1=\"25\" y1=\"56\" x2=\"25\" y2=\"59\" stroke=\"#EA580C\" stroke-width=\"1.4\"/>\n  <line x1=\"40\" y1=\"56\" x2=\"40\" y2=\"59\" stroke=\"#EA580C\" stroke-width=\"1.4\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Áp suất theo công thức p = F / S, với F là áp lực, S là diện tích tiếp xúc. Giả sử F = 600 N, p = 2 000 Pa thì 2 000 · S = 600 nên S = 0,3 m².",
+    "en": "Pressure follows the formula p = F / S, where F is normal force and S is contact area. Assuming F = 600 N and p = 2,000 Pa gives 2,000 · S = 600, so S = 0.3 m²."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi áp suất lên sàn là p = 5 000 Pa và áp lực F = 1 000 N thì diện tích mặt tiếp xúc S bằng bao nhiêu?",
+      "en": "When the floor pressure is p = 5,000 Pa and the normal force is F = 1,000 N, what is the contact area S?"
+    },
+    "choices": [
+      {
+        "vi": "0,2 m²",
+        "en": "0.2 m²"
+      },
+      {
+        "vi": "5 m²",
+        "en": "5 m²"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ công thức p = F / S ta có phương trình 5 000 · S = 1 000, suy ra S = 1 000 / 5 000 = 0,2 m². Chọn 5 m² là sai vì đã chia ngược p / F = 5 000 / 1 000 = 5, trái với công thức S = F / p.",
+      "en": "From p = F / S we get the linear equation 5,000 · S = 1,000, so S = 1,000 / 5,000 = 0.2 m². Choosing 5 m² is wrong because it divides backward as p / F = 5,000 / 1,000 = 5 instead of S = F / p."
+    }
+  }
+},
+{
+  "id": "s466",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Hai bàn tay, hai bàn chân có 106 xương, tay hơn chân 1 xương, mỗi bên có mấy xương?",
+    "en": "Both hands and both feet total 106 bones with 1 more per hand, how many per side?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "mint",
+        "badge": {
+          "vi": "Bộ xương người",
+          "en": "Human skeleton"
+        },
+        "label": {
+          "vi": "Hai bàn tay, hai bàn chân chiếm 106 trong 206 xương người lớn",
+          "en": "Both hands and both feet hold 106 of 206 adult bones"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "gold",
+        "badge": {
+          "vi": "Giải phẫu xương chi",
+          "en": "Limb anatomy"
+        },
+        "label": {
+          "vi": "Mỗi bàn tay có nhiều hơn mỗi bàn chân đúng 1 xương",
+          "en": "Each hand contains exactly 1 more bone than each foot"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "blue",
+        "badge": {
+          "vi": "Lập phương trình",
+          "en": "Set up equation"
+        },
+        "label": {
+          "vi": "Gọi x là xương một bàn chân, có 2(x+1) + 2x = 106",
+          "en": "Let x be one foot's bones, then 2(x+1) + 2x = 106"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "peach",
+        "badge": {
+          "vi": "Phần chênh lệch",
+          "en": "Bone difference"
+        },
+        "label": {
+          "vi": "Hai bàn tay hơn hai bàn chân tổng cộng 2 xương",
+          "en": "Both hands together have 2 more bones than both feet"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "violet",
+        "badge": {
+          "vi": "Rút gọn phương trình",
+          "en": "Simplify equation"
+        },
+        "label": {
+          "vi": "Từ 4x + 2 = 106, ta được 4x = 104",
+          "en": "From 4x + 2 = 106, we get 4x = 104"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả giải",
+          "en": "Solved counts"
+        },
+        "label": {
+          "vi": "Mỗi bàn chân có 26 xương, mỗi bàn tay có 27 xương",
+          "en": "Each foot has 26 bones and each hand has 27 bones"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "So sánh số xương giữa mỗi bàn tay và mỗi bàn chân",
+        "en": "Compare the bone count of each hand and each foot"
+      },
+      {
+        "vi": "Chuyển tổng 106 xương bốn bàn tay chân thành phương trình",
+        "en": "Turn the 106 bones of hands and feet into an equation"
+      }
+    ],
+    [
+      {
+        "vi": "Xét tổng phần chênh lệch xương của cả hai bàn tay",
+        "en": "Count the total extra bones across both hands"
+      },
+      {
+        "vi": "Lấy tổng 106 trừ đi 2 xương dư của hai bàn tay",
+        "en": "Subtract the 2 extra hand bones from the total 106"
+      }
+    ],
+    [
+      {
+        "vi": "Cộng thêm 1 vào 26 để tìm số xương một bàn tay",
+        "en": "Add 1 to 26 to find one hand's bone count"
+      },
+      {
+        "vi": "Lấy 104 chia cho 4 để tìm số xương một bàn chân",
+        "en": "Divide 104 by 4 to find one foot's bone count"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\" />\n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"54\" stroke=\"#cbd5e1\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\" />\n\n  \n  <rect x=\"20\" y=\"46\" width=\"12\" height=\"6\" rx=\"2.5\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"0.9\" />\n  <circle cx=\"23\" cy=\"49\" r=\"1.1\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.7\" />\n  <circle cx=\"26\" cy=\"49\" r=\"1.1\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.7\" />\n  <circle cx=\"29\" cy=\"49\" r=\"1.1\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"0.7\" />\n\n  <line x1=\"21\" y1=\"46\" x2=\"14\" y2=\"36\" stroke=\"#92400e\" stroke-width=\"2\" stroke-linecap=\"round\" />\n  <line x1=\"23\" y1=\"45\" x2=\"20\" y2=\"30\" stroke=\"#92400e\" stroke-width=\"1.9\" stroke-linecap=\"round\" />\n  <line x1=\"26\" y1=\"45\" x2=\"26\" y2=\"28\" stroke=\"#92400e\" stroke-width=\"1.9\" stroke-linecap=\"round\" />\n  <line x1=\"29\" y1=\"45\" x2=\"32\" y2=\"30\" stroke=\"#92400e\" stroke-width=\"1.9\" stroke-linecap=\"round\" />\n  <line x1=\"31\" y1=\"46\" x2=\"37\" y2=\"33\" stroke=\"#92400e\" stroke-width=\"1.7\" stroke-linecap=\"round\" />\n\n  <line x1=\"13\" y1=\"34\" x2=\"10\" y2=\"29\" stroke=\"#d97706\" stroke-width=\"1.7\" stroke-linecap=\"round\" />\n  <line x1=\"9\" y1=\"27\" x2=\"7\" y2=\"23\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n\n  <line x1=\"20\" y1=\"27\" x2=\"19\" y2=\"22\" stroke=\"#d97706\" stroke-width=\"1.6\" stroke-linecap=\"round\" />\n  <line x1=\"19\" y1=\"20\" x2=\"18\" y2=\"16\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n  <line x1=\"18\" y1=\"14\" x2=\"17\" y2=\"11\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-linecap=\"round\" />\n\n  <line x1=\"26\" y1=\"25\" x2=\"26\" y2=\"20\" stroke=\"#d97706\" stroke-width=\"1.6\" stroke-linecap=\"round\" />\n  <line x1=\"26\" y1=\"18\" x2=\"26\" y2=\"13\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n  <line x1=\"26\" y1=\"11\" x2=\"26\" y2=\"8\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-linecap=\"round\" />\n\n  <line x1=\"32\" y1=\"27\" x2=\"33\" y2=\"22\" stroke=\"#d97706\" stroke-width=\"1.6\" stroke-linecap=\"round\" />\n  <line x1=\"33\" y1=\"20\" x2=\"34\" y2=\"16\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n  <line x1=\"34\" y1=\"14\" x2=\"35\" y2=\"11\" stroke=\"#d97706\" stroke-width=\"1.3\" stroke-linecap=\"round\" />\n\n  <line x1=\"37\" y1=\"30\" x2=\"39\" y2=\"26\" stroke=\"#d97706\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n  <line x1=\"39\" y1=\"24\" x2=\"41\" y2=\"20\" stroke=\"#d97706\" stroke-width=\"1.4\" stroke-linecap=\"round\" />\n  <line x1=\"41\" y1=\"18\" x2=\"42\" y2=\"15\" stroke=\"#d97706\" stroke-width=\"1.2\" stroke-linecap=\"round\" />\n\n  \n  <rect x=\"67\" y=\"40\" width=\"14\" height=\"12\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"0.9\" />\n  <circle cx=\"71\" cy=\"44\" r=\"1.2\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"0.7\" />\n  <circle cx=\"77\" cy=\"44\" r=\"1.2\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"0.7\" />\n  <circle cx=\"74\" cy=\"48\" r=\"1.3\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"0.7\" />\n\n  <line x1=\"68\" y1=\"39\" x2=\"64\" y2=\"25\" stroke=\"#1e40af\" stroke-width=\"2.4\" stroke-linecap=\"round\" />\n  <line x1=\"71\" y1=\"39\" x2=\"70\" y2=\"24\" stroke=\"#1e40af\" stroke-width=\"1.9\" stroke-linecap=\"round\" />\n  <line x1=\"74\" y1=\"39\" x2=\"75\" y2=\"25\" stroke=\"#1e40af\" stroke-width=\"1.8\" stroke-linecap=\"round\" />\n  <line x1=\"77\" y1=\"39\" x2=\"80\" y2=\"27\" stroke=\"#1e40af\" stroke-width=\"1.7\" stroke-linecap=\"round\" />\n  <line x1=\"80\" y1=\"40\" x2=\"85\" y2=\"30\" stroke=\"#1e40af\" stroke-width=\"1.6\" stroke-linecap=\"round\" />\n\n  <line x1=\"64\" y1=\"22\" x2=\"63\" y2=\"17\" stroke=\"#3b82f6\" stroke-width=\"2.1\" stroke-linecap=\"round\" />\n  <line x1=\"63\" y1=\"15\" x2=\"63\" y2=\"12\" stroke=\"#3b82f6\" stroke-width=\"1.9\" stroke-linecap=\"round\" />\n\n  <line x1=\"70\" y1=\"21\" x2=\"70\" y2=\"18\" stroke=\"#3b82f6\" stroke-width=\"1.6\" stroke-linecap=\"round\" />\n  <line x1=\"70\" y1=\"16\" x2=\"70\" y2=\"14\" stroke=\"#3b82f6\" stroke-width=\"1.4\" stroke-linecap=\"round\" />\n  <line x1=\"70\" y1=\"12\" x2=\"70\" y2=\"11\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-linecap=\"round\" />\n\n  <line x1=\"75\" y1=\"22\" x2=\"76\" y2=\"19\" stroke=\"#3b82f6\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n  <line x1=\"76\" y1=\"17\" x2=\"76\" y2=\"15\" stroke=\"#3b82f6\" stroke-width=\"1.3\" stroke-linecap=\"round\" />\n  <line x1=\"76\" y1=\"13\" x2=\"77\" y2=\"12\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-linecap=\"round\" />\n\n  <line x1=\"80\" y1=\"24\" x2=\"81\" y2=\"21\" stroke=\"#3b82f6\" stroke-width=\"1.4\" stroke-linecap=\"round\" />\n  <line x1=\"81\" y1=\"19\" x2=\"82\" y2=\"17\" stroke=\"#3b82f6\" stroke-width=\"1.3\" stroke-linecap=\"round\" />\n  <line x1=\"82\" y1=\"15\" x2=\"82\" y2=\"14\" stroke=\"#3b82f6\" stroke-width=\"1.1\" stroke-linecap=\"round\" />\n\n  <line x1=\"85\" y1=\"27\" x2=\"86\" y2=\"25\" stroke=\"#3b82f6\" stroke-width=\"1.3\" stroke-linecap=\"round\" />\n  <line x1=\"86\" y1=\"23\" x2=\"87\" y2=\"21\" stroke=\"#3b82f6\" stroke-width=\"1.2\" stroke-linecap=\"round\" />\n  <line x1=\"87\" y1=\"19\" x2=\"88\" y2=\"18\" stroke=\"#3b82f6\" stroke-width=\"1.1\" stroke-linecap=\"round\" />\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\" />\n\n  \n  <line x1=\"16\" y1=\"6\" x2=\"16\" y2=\"54\" stroke=\"#94a3b8\" stroke-width=\"0.9\" />\n  <line x1=\"68\" y1=\"6\" x2=\"68\" y2=\"54\" stroke=\"#94a3b8\" stroke-width=\"0.7\" stroke-dasharray=\"2 2\" />\n\n  \n  <circle cx=\"10\" cy=\"13.5\" r=\"2.2\" fill=\"#f97316\" />\n  <circle cx=\"10\" cy=\"24.5\" r=\"2.2\" fill=\"#f97316\" />\n  <circle cx=\"10\" cy=\"35.5\" r=\"2.2\" fill=\"#3b82f6\" />\n  <circle cx=\"10\" cy=\"46.5\" r=\"2.2\" fill=\"#3b82f6\" />\n\n  \n  <rect x=\"16\" y=\"10\" width=\"52\" height=\"7\" fill=\"#3b82f6\" />\n  <rect x=\"68\" y=\"10\" width=\"2\" height=\"7\" fill=\"#f97316\" />\n\n  \n  <rect x=\"16\" y=\"21\" width=\"52\" height=\"7\" fill=\"#3b82f6\" />\n  <rect x=\"68\" y=\"21\" width=\"2\" height=\"7\" fill=\"#f97316\" />\n\n  \n  <rect x=\"16\" y=\"32\" width=\"52\" height=\"7\" fill=\"#3b82f6\" />\n\n  \n  <rect x=\"16\" y=\"43\" width=\"52\" height=\"7\" fill=\"#3b82f6\" />\n\n  \n  <polyline points=\"75,10 80,10 80,50 75,50\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1\" />\n  <line x1=\"80\" y1=\"30\" x2=\"84\" y2=\"30\" stroke=\"#475569\" stroke-width=\"1\" />\n  <circle cx=\"89\" cy=\"30\" r=\"4\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.1\" />\n</svg>"
+  },
+  "note": {
+    "vi": "Bộ xương người trưởng thành có 206 xương gồm xương đầu, xương thân và xương chi. Hai bàn tay và hai bàn chân có tổng 106 xương, tay hơn chân 1 xương, giải phương trình được mỗi bàn chân 26 xương, mỗi bàn tay 27 xương.",
+    "en": "The adult human skeleton has 206 bones divided into head, trunk, and limb bones. Both hands and both feet total 106 bones with 1 more per hand than per foot, and solving the equation gives 26 bones per foot and 27 bones per hand."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ kết quả trên, hai bàn tay có tổng bao nhiêu xương?",
+      "en": "From the result above, how many bones do both hands have in total?"
+    },
+    "choices": [
+      {
+        "vi": "27 xương",
+        "en": "27 bones"
+      },
+      {
+        "vi": "54 xương",
+        "en": "54 bones"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đúng là 54 xương vì mỗi bàn tay có 27 xương nên hai bàn tay có 2 × 27 = 54 xương. Chọn 27 xương là sai vì đó chỉ là số xương của một bàn tay, quên nhân 2 cho cả hai bàn tay.",
+      "en": "54 bones is right because each hand has 27 bones, so both hands have 2 × 27 = 54 bones. Picking 27 bones is wrong because that counts only one hand and forgets to multiply by 2."
+    }
+  }
+},
+{
+  "id": "s467",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Nhịp thở lúc chạy gấp đôi lúc nghỉ, tổng 2 phút là 54 nhịp, lúc nghỉ mấy nhịp?",
+    "en": "Running breathing rate doubles resting rate, totaling 54 breaths in 2 minutes, what is the resting rate?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-breathing",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Khi chạy cơ thể cần thêm oxygen nên nhịp thở tăng nhanh",
+          "en": "Running raises oxygen demand so breathing speeds up noticeably"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-breathing",
+        "tone": "blue",
+        "badge": {
+          "vi": "Sinh 8",
+          "en": "Bio 8"
+        },
+        "label": {
+          "vi": "Ví dụ lúc chạy nhịp thở gấp đôi lúc ngồi nghỉ",
+          "en": "Suppose running breathing rate doubles the resting rate"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "gold",
+        "badge": {
+          "vi": "Toán 8",
+          "en": "Math 8"
+        },
+        "label": {
+          "vi": "Gọi x là nhịp lúc nghỉ thì lúc chạy là 2x",
+          "en": "Let x be resting breaths so running breaths equal 2x"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "violet",
+        "badge": {
+          "vi": "Lập phương trình",
+          "en": "Set equation"
+        },
+        "label": {
+          "vi": "Tổng hai phút lập được phương trình x + 2x = 54",
+          "en": "Two minutes total gives the equation x + 2x = 54"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "peach",
+        "badge": {
+          "vi": "Giải tìm x",
+          "en": "Solve for x"
+        },
+        "label": {
+          "vi": "Thu gọn 3x = 54 tìm được x = 18 nhịp",
+          "en": "Simplifying 3x = 54 gives x = 18 resting breaths"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-breathing",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Lúc nghỉ thở 18 nhịp mỗi phút, lúc chạy 36 nhịp mỗi phút",
+          "en": "Resting rate is 18 breaths per minute, running rate is 36"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Lúc chạy nhịp thở tăng cao hơn hẳn so với lúc nghỉ",
+        "en": "Running pushes the breathing rate much higher than resting"
+      },
+      {
+        "vi": "Đặt ẩn số cho nhịp thở lúc nghỉ để lập biểu thức",
+        "en": "Assign a variable to resting breaths to model the increase"
+      }
+    ],
+    [
+      {
+        "vi": "Cộng số nhịp phút nghỉ và phút chạy bằng 54 nhịp",
+        "en": "Add resting breaths and running breaths to equal 54"
+      },
+      {
+        "vi": "Lấy 54 chia cho 3 để tìm số nhịp lúc nghỉ",
+        "en": "Divide 54 by 3 to find the resting breathing rate"
+      }
+    ],
+    [
+      {
+        "vi": "Kiểm tra lại tổng 18 cộng 36 đúng bằng 54 nhịp",
+        "en": "Check that 18 plus 36 equals 54 total breaths"
+      },
+      {
+        "vi": "Nhân 18 với 2 để ra 36 nhịp lúc chạy",
+        "en": "Multiply 18 by 2 to get 36 running breaths"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  <line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"52\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <rect x=\"6\" y=\"7\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#bfdbfe\" stroke-width=\"1\"/>\n  <rect x=\"23.5\" y=\"17\" width=\"3\" height=\"11\" rx=\"1.5\" fill=\"#93c5fd\"/>\n  <ellipse cx=\"18.5\" cy=\"36\" rx=\"6.5\" ry=\"10\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"1.4\"/>\n  <ellipse cx=\"31.5\" cy=\"36\" rx=\"6.5\" ry=\"10\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"1.4\"/>\n  <line x1=\"25\" y1=\"27\" x2=\"20\" y2=\"32\" stroke=\"#60a5fa\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"25\" y1=\"27\" x2=\"30\" y2=\"32\" stroke=\"#60a5fa\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"25\" y1=\"9\" x2=\"25\" y2=\"16\" stroke=\"#3b82f6\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"22.5,14 27.5,14 25,17.5\" fill=\"#3b82f6\"/>\n  <rect x=\"56\" y=\"7\" width=\"38\" height=\"46\" rx=\"5\" fill=\"#fff7ed\" stroke=\"#fed7aa\" stroke-width=\"1\"/>\n  <rect x=\"73.5\" y=\"17\" width=\"3\" height=\"11\" rx=\"1.5\" fill=\"#fdba74\"/>\n  <ellipse cx=\"68\" cy=\"36\" rx=\"7.5\" ry=\"11\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.6\"/>\n  <ellipse cx=\"82\" cy=\"36\" rx=\"7.5\" ry=\"11\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.6\"/>\n  <line x1=\"75\" y1=\"27\" x2=\"69.5\" y2=\"32\" stroke=\"#f97316\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"75\" y1=\"27\" x2=\"80.5\" y2=\"32\" stroke=\"#f97316\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"71\" y1=\"9\" x2=\"71\" y2=\"16\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"68.5,14 73.5,14 71,17.5\" fill=\"#ea580c\"/>\n  <line x1=\"79\" y1=\"9\" x2=\"79\" y2=\"16\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"76.5,14 81.5,14 79,17.5\" fill=\"#ea580c\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  <polyline points=\"14,18 14,14 38,14 38,18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"26\" cy=\"10\" r=\"2.2\" fill=\"#3b82f6\"/>\n  <polyline points=\"38,18 38,14 86,14 86,18\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"58\" cy=\"10\" r=\"2.2\" fill=\"#f97316\"/>\n  <circle cx=\"66\" cy=\"10\" r=\"2.2\" fill=\"#f97316\"/>\n  <rect x=\"14\" y=\"22\" width=\"24\" height=\"14\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n  <rect x=\"38\" y=\"22\" width=\"24\" height=\"14\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"1\"/>\n  <rect x=\"62\" y=\"22\" width=\"24\" height=\"14\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"1\"/>\n  <polyline points=\"14,40 14,45 86,45 86,40\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"44\" cy=\"51\" r=\"2\" fill=\"#3b82f6\"/>\n  <circle cx=\"50\" cy=\"51\" r=\"2\" fill=\"#f97316\"/>\n  <circle cx=\"56\" cy=\"51\" r=\"2\" fill=\"#f97316\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Khi vận động, cơ thể cần nhiều oxygen hơn nên nhịp thở tăng. Giả sử lúc chạy nhịp thở gấp đôi lúc nghỉ và tổng 2 phút là 54 nhịp, phương trình x + 2x = 54 cho lúc nghỉ 18 nhịp, lúc chạy 36 nhịp.",
+    "en": "During exercise, the body needs more oxygen, so breathing rate rises. Assuming running doubles the resting rate with 54 total breaths across 2 minutes, solving x + 2x = 54 gives 18 resting breaths and 36 running breaths per minute."
+  },
+  "check": {
+    "question": {
+      "vi": "Vẫn giữ giả thiết lúc chạy nhịp thở gấp đôi lúc nghỉ, nếu tổng 1 phút nghỉ và 1 phút chạy là 48 nhịp thì lúc nghỉ mấy nhịp?",
+      "en": "Keeping the running rate double the resting rate, if 1 resting minute and 1 running minute total 48 breaths, how many breaths occur at rest?"
+    },
+    "choices": [
+      {
+        "vi": "16 nhịp",
+        "en": "16 breaths"
+      },
+      {
+        "vi": "24 nhịp",
+        "en": "24 breaths"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Gọi x là số nhịp lúc nghỉ thì lúc chạy là 2x, ta có x + 2x = 3x = 48 nên x = 48 / 3 = 16 nhịp. Chọn 24 nhịp là sai vì đã lấy 48 chia cho 2 thay vì chia cho 3; nếu lúc nghỉ 24 nhịp thì lúc chạy là 48 nhịp, tổng tới 72 nhịp chứ không phải 48 nhịp.",
+      "en": "Let x be resting breaths and 2x be running breaths, so x + 2x = 3x = 48 and x = 48 / 3 = 16 breaths. Choosing 24 breaths wrongly divides 48 by 2 instead of 3; 24 resting breaths would mean 48 running breaths, totaling 72 breaths rather than 48."
+    }
+  }
+},
+{
+  "id": "s468",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Oxygen hoá lỏng ở −183 °C, hoá rắn ở −218 °C, nhiệt độ đã giảm mấy độ?",
+    "en": "Oxygen liquefies at −183 °C and freezes at −218 °C, how many degrees did it drop?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c6-oxygen-air",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hóa học",
+          "en": "Chemistry"
+        },
+        "label": {
+          "vi": "Làm lạnh sâu oxygen lỏng đến khi đóng thành khối rắn",
+          "en": "Cooling liquid oxygen deeply until it turns into a solid block"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-oxygen-air",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hóa học",
+          "en": "Chemistry"
+        },
+        "label": {
+          "vi": "Oxygen hoá lỏng ở −183 °C, hoá rắn ở −218 °C",
+          "en": "Oxygen liquefies at −183 °C and freezes at −218 °C"
+        }
+      },
+      {
+        "lesson": "m6-integers",
+        "tone": "gold",
+        "badge": {
+          "vi": "Toán học",
+          "en": "Math"
+        },
+        "label": {
+          "vi": "Trên trục số, nhiệt độ −218 °C nằm bên trái −183 °C",
+          "en": "On the number line, −218 °C sits left of −183 °C"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-oxygen-air",
+        "tone": "violet",
+        "badge": {
+          "vi": "Hóa học",
+          "en": "Chemistry"
+        },
+        "label": {
+          "vi": "Độ giảm nhiệt độ là hiệu giữa −183 °C và −218 °C",
+          "en": "Temperature drop is the difference between −183 °C and −218 °C"
+        }
+      },
+      {
+        "lesson": "m6-integers",
+        "tone": "peach",
+        "badge": {
+          "vi": "Toán học",
+          "en": "Math"
+        },
+        "label": {
+          "vi": "Phép trừ (−183) − (−218) đổi thành −183 + 218",
+          "en": "Subtracting −218 turns (−183) − (−218) into −183 + 218"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-integers",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Từ −183 °C xuống −218 °C, nhiệt độ giảm đúng 35 °C",
+          "en": "From −183 °C down to −218 °C, the temperature drops by 35 °C"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Tra mốc nhiệt độ lúc oxygen lỏng đóng thành khối rắn",
+        "en": "Check the temperatures where liquid oxygen freezes into a solid"
+      },
+      {
+        "vi": "Đặt hai mốc nhiệt độ làm lạnh này lên trục số",
+        "en": "Place both cooling temperatures on a number line to compare"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy nhiệt độ đầu trừ nhiệt độ sau để tìm độ giảm",
+        "en": "Subtract the final temperature from the starting one"
+      },
+      {
+        "vi": "Đổi phép trừ số nguyên âm thành cộng với số đối",
+        "en": "Rewrite subtracting a negative integer as adding its opposite"
+      }
+    ],
+    [
+      {
+        "vi": "Đối chiếu hiệu vừa tính với khoảng cách giữa hai mốc nhiệt",
+        "en": "Match the computed difference to the gap between both points"
+      },
+      {
+        "vi": "Lấy −183 cộng với 218 để tìm độ giảm nhiệt độ",
+        "en": "Add −183 and 218 to find the temperature drop"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F4F8FC\"/>\n  <line x1=\"8\" y1=\"53\" x2=\"92\" y2=\"53\" stroke=\"#CBD5E1\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n\n  <path d=\"M 20 11 L 20 22 L 11 45 Q 9.5 51 15 51 L 33 51 Q 38.5 51 37 45 L 28 22 L 28 11 Z\" fill=\"#FFFFFF\" stroke=\"#475569\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n  <path d=\"M 15.8 35 Q 24 37 32.2 35 L 36 45 Q 37.2 49.8 32.8 49.8 L 15.2 49.8 Q 10.8 49.8 12 45 Z\" fill=\"#93C5FD\"/>\n  <ellipse cx=\"24\" cy=\"35\" rx=\"8.2\" ry=\"1.6\" fill=\"#DBEAFE\" stroke=\"#60A5FA\" stroke-width=\"0.8\"/>\n  <circle cx=\"19\" cy=\"43\" r=\"1.2\" fill=\"#EFF6FF\"/>\n  <circle cx=\"27\" cy=\"45\" r=\"1\" fill=\"#EFF6FF\"/>\n  <circle cx=\"23\" cy=\"40\" r=\"0.9\" fill=\"#EFF6FF\"/>\n  <line x1=\"17\" y1=\"27\" x2=\"14\" y2=\"35\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n  <rect x=\"18.5\" y=\"8.5\" width=\"11\" height=\"2.4\" rx=\"1.2\" fill=\"#FFFFFF\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n\n  <line x1=\"42\" y1=\"32\" x2=\"54\" y2=\"32\" stroke=\"#2563EB\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <polygon points=\"53,27.5 60,32 53,36.5\" fill=\"#2563EB\"/>\n  <line x1=\"50\" y1=\"15.8\" x2=\"50\" y2=\"24.2\" stroke=\"#3B82F6\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n  <line x1=\"46.4\" y1=\"17.9\" x2=\"53.6\" y2=\"22.1\" stroke=\"#3B82F6\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n  <line x1=\"46.4\" y1=\"22.1\" x2=\"53.6\" y2=\"17.9\" stroke=\"#3B82F6\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n  <circle cx=\"50\" cy=\"20\" r=\"1.1\" fill=\"#1D4ED8\"/>\n\n  <path d=\"M 72 11 L 72 22 L 63 45 Q 61.5 51 67 51 L 85 51 Q 90.5 51 89 45 L 80 22 L 80 11 Z\" fill=\"#FFFFFF\" stroke=\"#475569\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n  <polygon points=\"64.5,49.5 66,41 71,36 76,38.5 81,35 86,40.5 87.5,49.5\" fill=\"#1E3A8A\"/>\n  <polygon points=\"66,41 71,36 73,43 68,49.5 64.5,49.5\" fill=\"#1D4ED8\"/>\n  <polygon points=\"71,36 76,38.5 78.5,45 73,43\" fill=\"#2563EB\"/>\n  <polygon points=\"76,38.5 81,35 86,40.5 82,45.5 78.5,45\" fill=\"#3B82F6\"/>\n  <polygon points=\"73,43 78.5,45 76,49.5 68,49.5\" fill=\"#1E40AF\"/>\n  <polyline points=\"66,41 71,36 76,38.5 81,35 86,40.5\" fill=\"none\" stroke=\"#93C5FD\" stroke-width=\"0.7\" stroke-linejoin=\"miter\"/>\n  <line x1=\"69\" y1=\"27\" x2=\"66\" y2=\"35\" stroke=\"#FFFFFF\" stroke-width=\"1.2\" stroke-linecap=\"round\" opacity=\"0.85\"/>\n  <rect x=\"70.5\" y=\"8.5\" width=\"11\" height=\"2.4\" rx=\"1.2\" fill=\"#FFFFFF\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F8FAFC\"/>\n\n  <rect x=\"20.6\" y=\"18\" width=\"10.5\" height=\"16\" fill=\"#FFEDD5\" opacity=\"0.75\"/>\n\n  <line x1=\"9\" y1=\"34\" x2=\"91\" y2=\"34\" stroke=\"#94A3B8\" stroke-width=\"1.1\"/>\n  <polygon points=\"7,34 11,31.5 11,36.5\" fill=\"#94A3B8\"/>\n  <polygon points=\"93,34 89,31.5 89,36.5\" fill=\"#94A3B8\"/>\n\n  <line x1=\"14\" y1=\"34\" x2=\"86\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n\n  <line x1=\"14\" y1=\"30.5\" x2=\"14\" y2=\"37.5\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"23\" y1=\"32\" x2=\"23\" y2=\"36\" stroke=\"#CBD5E1\" stroke-width=\"0.8\"/>\n  <line x1=\"32\" y1=\"30.5\" x2=\"32\" y2=\"37.5\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"41\" y1=\"32\" x2=\"41\" y2=\"36\" stroke=\"#CBD5E1\" stroke-width=\"0.8\"/>\n  <line x1=\"50\" y1=\"30.5\" x2=\"50\" y2=\"37.5\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"59\" y1=\"32\" x2=\"59\" y2=\"36\" stroke=\"#CBD5E1\" stroke-width=\"0.8\"/>\n  <line x1=\"68\" y1=\"30.5\" x2=\"68\" y2=\"37.5\" stroke=\"#64748B\" stroke-width=\"1\"/>\n  <line x1=\"77\" y1=\"32\" x2=\"77\" y2=\"36\" stroke=\"#CBD5E1\" stroke-width=\"0.8\"/>\n  <line x1=\"86\" y1=\"28.5\" x2=\"86\" y2=\"39.5\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n  <circle cx=\"86\" cy=\"34\" r=\"2.2\" fill=\"#0F172A\"/>\n\n  <line x1=\"20.6\" y1=\"34\" x2=\"31.1\" y2=\"34\" stroke=\"#F97316\" stroke-width=\"4\" stroke-linecap=\"butt\"/>\n  <line x1=\"31.1\" y1=\"24\" x2=\"31.1\" y2=\"43\" stroke=\"#3B82F6\" stroke-width=\"0.9\" stroke-dasharray=\"1.5,1.2\"/>\n  <line x1=\"20.6\" y1=\"25\" x2=\"20.6\" y2=\"43\" stroke=\"#1E3A8A\" stroke-width=\"0.9\" stroke-dasharray=\"1.5,1.2\"/>\n\n  <path d=\"M 31.1 24 Q 25.85 16 21.8 24\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"1.3\"/>\n  <polygon points=\"20.6,25 23.6,23.2 22.8,26.2\" fill=\"#EA580C\"/>\n\n  <circle cx=\"31.1\" cy=\"34\" r=\"2.6\" fill=\"#60A5FA\" stroke=\"#1D4ED8\" stroke-width=\"1\"/>\n  <circle cx=\"20.6\" cy=\"34\" r=\"2.6\" fill=\"#1E3A8A\" stroke=\"#1E40AF\" stroke-width=\"1\"/>\n\n  <polyline points=\"20.6,44 20.6,47.5 31.1,47.5 31.1,44\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"1.2\" stroke-linejoin=\"miter\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Ở áp suất khí quyển thường, oxygen hoá lỏng ở −183 °C và hoá rắn ở −218 °C. Nhiệt độ đều âm nên ta dùng phép trừ số nguyên (−183) − (−218) = −183 + 218 = 35 °C để tính đúng độ giảm nhiệt độ.",
+    "en": "At standard atmospheric pressure, oxygen liquefies at −183 °C and freezes at −218 °C. Because both values are negative, integer subtraction (−183) − (−218) = −183 + 218 = 35 °C gives the exact temperature drop."
+  },
+  "check": {
+    "question": {
+      "vi": "Từ 20 °C xuống −183 °C thì nhiệt độ giảm bao nhiêu độ?",
+      "en": "How many degrees does the temperature drop from 20 °C down to −183 °C?"
+    },
+    "choices": [
+      {
+        "vi": "163 °C",
+        "en": "163 °C"
+      },
+      {
+        "vi": "203 °C",
+        "en": "203 °C"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Độ giảm nhiệt độ là 20 − (−183) = 20 + 183 = 203 °C, vì giảm từ 20 °C xuống 0 °C mất 20 °C rồi giảm tiếp xuống −183 °C mất thêm 183 °C. Đáp án 163 °C sai do lấy 183 − 20 = 163, quên quy tắc trừ số nguyên âm bằng cộng với số đối.",
+      "en": "The drop is 20 − (−183) = 20 + 183 = 203 °C, since falling from 20 °C to 0 °C drops 20 °C and falling further to −183 °C drops another 183 °C. Choosing 163 °C wrongly computes 183 − 20 = 163 and forgets that subtracting a negative integer equals adding its opposite."
+    }
+  }
+},
+{
+  "id": "s469",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Tế bào dài 0,1 mm đổi sang micromet viết dưới dạng luỹ thừa cơ số 10 là bao nhiêu?",
+    "en": "How is a 0.1 mm cell length written in micrometers as a power of 10?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b6-cells",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Đa số tế bào rất nhỏ nên cần kính hiển vi",
+          "en": "Most cells are so tiny they require a microscope"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-cells",
+        "tone": "blue",
+        "badge": {
+          "vi": "Sinh học",
+          "en": "Biology"
+        },
+        "label": {
+          "vi": "Tế bào đo bằng micromet với 1 mm = 1 000 µm",
+          "en": "Cells are measured in micrometers where 1 mm = 1,000 µm"
+        }
+      },
+      {
+        "lesson": "m6-powers",
+        "tone": "gold",
+        "badge": {
+          "vi": "Toán học",
+          "en": "Math"
+        },
+        "label": {
+          "vi": "Luỹ thừa cơ số 10 viết gọn tích nhiều thừa số 10",
+          "en": "Powers of 10 shorten products of repeated factors of 10"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-cells",
+        "tone": "violet",
+        "badge": {
+          "vi": "Đổi đơn vị",
+          "en": "Convert units"
+        },
+        "label": {
+          "vi": "Độ dài 0,1 mm đổi sang micromet bằng 100 µm",
+          "en": "A length of 0.1 mm converts to 100 µm"
+        }
+      },
+      {
+        "lesson": "m6-powers",
+        "tone": "peach",
+        "badge": {
+          "vi": "Luỹ thừa",
+          "en": "Power of 10"
+        },
+        "label": {
+          "vi": "Số 100 bằng 10 × 10 nên viết gọn là 10²",
+          "en": "100 equals 10 × 10, written concisely as 10²"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-powers",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Tế bào dài 0,1 mm bằng 100 µm hay 10² µm",
+          "en": "A 0.1 mm cell measures 100 µm, or 10² µm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đo tế bào rất nhỏ qua kính hiển vi bằng micromet",
+        "en": "Measure tiny cells under a microscope using micrometers"
+      },
+      {
+        "vi": "Viết gọn các số tròn chục khi đo tế bào rất nhỏ",
+        "en": "Shorten round numbers when measuring very tiny cells"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân 0,1 với 1 000 để đổi milimet sang micromet",
+        "en": "Multiply 0.1 by 1,000 to convert millimeters to micrometers"
+      },
+      {
+        "vi": "Tách 100 thành tích của hai thừa số 10",
+        "en": "Factor 100 into a product of two tens"
+      }
+    ],
+    [
+      {
+        "vi": "Giữ nguyên giá trị 100 µm của tế bào dài 0,1 mm",
+        "en": "Keep the 100 µm value for the 0.1 mm cell"
+      },
+      {
+        "vi": "Thay 100 bằng 10² để nêu kích thước theo luỹ thừa",
+        "en": "Replace 100 with 10² to state the length as a power"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f4f8fb\"/>\n  <polygon points=\"31,33 61,12 61,48 31,38\" fill=\"#bae6fd\" opacity=\"0.45\"/>\n  <line x1=\"31\" y1=\"33\" x2=\"61\" y2=\"12\" stroke=\"#0284c7\" stroke-width=\"0.8\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"31\" y1=\"38\" x2=\"61\" y2=\"48\" stroke=\"#0284c7\" stroke-width=\"0.8\" stroke-dasharray=\"2 1.5\"/>\n  <rect x=\"11\" y=\"49\" width=\"26\" height=\"4\" rx=\"2\" fill=\"#334155\"/>\n  <path d=\"M 18 49 C 11 42, 11 24, 21 18\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n  <rect x=\"19\" y=\"38\" width=\"18\" height=\"2.6\" rx=\"1\" fill=\"#64748b\"/>\n  <rect x=\"23\" y=\"36.2\" width=\"10\" height=\"1.8\" rx=\"0.6\" fill=\"#38bdf8\"/>\n  <ellipse cx=\"28\" cy=\"45\" rx=\"4.5\" ry=\"1.8\" fill=\"#fbbf24\" stroke=\"#d97706\" stroke-width=\"0.8\"/>\n  <rect x=\"25.5\" y=\"9\" width=\"5\" height=\"4\" rx=\"1\" fill=\"#1e293b\"/>\n  <rect x=\"24.5\" y=\"13\" width=\"7\" height=\"15\" rx=\"1.2\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"1\"/>\n  <rect x=\"26\" y=\"28\" width=\"4\" height=\"5\" rx=\"0.8\" fill=\"#334155\"/>\n  <circle cx=\"15\" cy=\"34\" r=\"2.6\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"0.9\"/>\n  <circle cx=\"72\" cy=\"30\" r=\"21\" fill=\"#ffffff\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n  <circle cx=\"72\" cy=\"30\" r=\"19\" fill=\"#ecfeff\"/>\n  <polygon points=\"57,26 62,18 71,19 72,27 65,31 58,29\" fill=\"#a7f3d0\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  <circle cx=\"65\" cy=\"24.5\" r=\"2.4\" fill=\"#047857\"/>\n  <polygon points=\"73,20 82,19 87,26 84,33 75,32 72,26\" fill=\"#bbf7d0\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  <circle cx=\"79.5\" cy=\"26\" r=\"2.4\" fill=\"#047857\"/>\n  <ellipse cx=\"71\" cy=\"39\" rx=\"9\" ry=\"5.5\" fill=\"#86efac\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n  <circle cx=\"71\" cy=\"39\" r=\"2.5\" fill=\"#047857\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#fffbeb\"/>\n  <line x1=\"15\" y1=\"6\" x2=\"85\" y2=\"6\" stroke=\"#334155\" stroke-width=\"0.9\"/>\n  <line x1=\"15\" y1=\"4.5\" x2=\"15\" y2=\"7.5\" stroke=\"#334155\" stroke-width=\"0.9\"/>\n  <line x1=\"85\" y1=\"4.5\" x2=\"85\" y2=\"7.5\" stroke=\"#334155\" stroke-width=\"0.9\"/>\n  <polygon points=\"15,22 22,22 80,40 20,40\" fill=\"#fed7aa\" opacity=\"0.5\"/>\n  <line x1=\"15\" y1=\"22\" x2=\"20\" y2=\"40\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"22\" y1=\"22\" x2=\"80\" y2=\"40\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"2 1.5\"/>\n  <rect x=\"15\" y=\"10\" width=\"70\" height=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <rect x=\"15\" y=\"10\" width=\"7\" height=\"12\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"1\"/>\n  <line x1=\"22\" y1=\"10\" x2=\"22\" y2=\"22\" stroke=\"#c2410c\" stroke-width=\"1\"/>\n  <line x1=\"29\" y1=\"10\" x2=\"29\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"36\" y1=\"10\" x2=\"36\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"43\" y1=\"10\" x2=\"43\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"22\" stroke=\"#334155\" stroke-width=\"1.1\"/>\n  <line x1=\"57\" y1=\"10\" x2=\"57\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"64\" y1=\"10\" x2=\"64\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"71\" y1=\"10\" x2=\"71\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <line x1=\"78\" y1=\"10\" x2=\"78\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <rect x=\"20\" y=\"40\" width=\"60\" height=\"12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.2\"/>\n  <rect x=\"20\" y=\"40\" width=\"6\" height=\"12\" fill=\"#fdba74\"/>\n  <line x1=\"26\" y1=\"40\" x2=\"26\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n  <line x1=\"32\" y1=\"40\" x2=\"32\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n  <line x1=\"38\" y1=\"40\" x2=\"38\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n  <line x1=\"44\" y1=\"40\" x2=\"44\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n  <line x1=\"50\" y1=\"40\" x2=\"50\" y2=\"52\" stroke=\"#9a3412\" stroke-width=\"1.1\"/>\n  <line x1=\"56\" y1=\"40\" x2=\"56\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n  <line x1=\"62\" y1=\"40\" x2=\"62\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n  <line x1=\"68\" y1=\"40\" x2=\"68\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n  <line x1=\"74\" y1=\"40\" x2=\"74\" y2=\"52\" stroke=\"#c2410c\" stroke-width=\"0.9\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Đa số tế bào rất nhỏ nên cần kính hiển vi quan sát và thường đo bằng micromet (µm), với 1 mm = 1 000 µm. Tế bào dài 0,1 mm bằng 100 µm, viết gọn theo luỹ thừa cơ số 10 thành 10² µm.",
+    "en": "Most cells are tiny, require a microscope to observe, and are measured in micrometers (µm), where 1 mm = 1,000 µm. A 0.1 mm cell equals 100 µm, written concisely as a power of 10 as 10² µm."
+  },
+  "check": {
+    "question": {
+      "vi": "10³ µm bằng mấy milimet?",
+      "en": "How many millimeters equal 10³ µm?"
+    },
+    "choices": [
+      {
+        "vi": "1 mm",
+        "en": "1 mm"
+      },
+      {
+        "vi": "3 mm",
+        "en": "3 mm"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Ta có 10³ = 10 × 10 × 10 = 1 000, mà 1 000 µm = 1 mm nên 10³ µm = 1 mm. Chọn 3 mm là nhầm số mũ 3 của 10³ thành giá trị 3 mm, vì 10³ là tích của ba thừa số 10 chứ không phải 3.",
+      "en": "Since 10³ = 10 × 10 × 10 = 1,000 and 1,000 µm = 1 mm, we get 10³ µm = 1 mm. Choosing 3 mm confuses the exponent 3 in 10³ with the value 3 mm, because 10³ is the product of three factors of 10, not 3."
+    }
+  }
+},
+{
+  "id": "s470",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Đĩa trăng bán nguyệt nhìn thấy có bao nhiêu trục đối xứng?",
+    "en": "How many lines of symmetry does the visible half-moon disk have?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p6-moon",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Hình dạng Mặt Trăng nhìn thấy đổi theo chu kì khoảng 29,5 ngày",
+          "en": "The Moon's visible shape changes over about 29.5 days"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-moon",
+        "tone": "gold",
+        "badge": {
+          "vi": "Pha Mặt Trăng",
+          "en": "Moon phases"
+        },
+        "label": {
+          "vi": "Mặt Trăng hình cầu nhưng từ Trái Đất thấy dạng đĩa phẳng",
+          "en": "The Moon is a sphere, yet appears as a flat bright disk"
+        }
+      },
+      {
+        "lesson": "m6-symmetry",
+        "tone": "violet",
+        "badge": {
+          "vi": "Trục đối xứng",
+          "en": "Line of symmetry"
+        },
+        "label": {
+          "vi": "Trục đối xứng chia hình phẳng thành hai nửa gấp khớp nhau",
+          "en": "A line of symmetry folds a flat shape into two matching halves"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-moon",
+        "tone": "peach",
+        "badge": {
+          "vi": "Trăng bán nguyệt",
+          "en": "Half-moon"
+        },
+        "label": {
+          "vi": "Pha bán nguyệt cho thấy đĩa sáng dạng nửa hình tròn phẳng",
+          "en": "At half-moon, the visible bright disk forms a flat semicircle"
+        }
+      },
+      {
+        "lesson": "m6-symmetry",
+        "tone": "rose",
+        "badge": {
+          "vi": "Nửa hình tròn",
+          "en": "Semicircle"
+        },
+        "label": {
+          "vi": "Nửa hình tròn chỉ gấp khớp theo trục vuông góc đường kính",
+          "en": "A semicircle folds evenly only along the line perpendicular to its diameter"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "mint",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Đĩa trăng bán nguyệt là nửa hình tròn, có 1 trục đối xứng",
+          "en": "The visible half-moon disk is a semicircle with 1 line of symmetry"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Quan sát các pha đổi trong 29,5 ngày qua hình đĩa sáng",
+        "en": "Track the 29.5 days of changing shapes as flat bright disks"
+      },
+      {
+        "vi": "Xét tính cân đối của mỗi hình dạng Mặt Trăng nhìn thấy",
+        "en": "Check the balance of each visible Moon shape over the cycle"
+      }
+    ],
+    [
+      {
+        "vi": "Chọn đúng pha trăng bán nguyệt trên bầu trời đêm",
+        "en": "Focus on the half-moon phase in the night sky"
+      },
+      {
+        "vi": "Thử gấp nửa hình tròn qua tâm theo nhiều hướng khác nhau",
+        "en": "Try folding a semicircle through its center in different directions"
+      }
+    ],
+    [
+      {
+        "vi": "Ghép hình dạng nửa hình tròn của trăng bán nguyệt vào toán",
+        "en": "Match the half-moon's semicircle shape to the symmetry rule"
+      },
+      {
+        "vi": "Đếm số đường gấp khớp khít qua tâm của nửa hình tròn",
+        "en": "Count the fold lines through the center that match both halves"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f0f6ff\"/>\n  <circle cx=\"10\" cy=\"12\" r=\"0.9\" fill=\"#93c5fd\"/>\n  <circle cx=\"36\" cy=\"11\" r=\"0.8\" fill=\"#93c5fd\"/>\n  <circle cx=\"64\" cy=\"49\" r=\"0.9\" fill=\"#93c5fd\"/>\n  <circle cx=\"90\" cy=\"13\" r=\"0.8\" fill=\"#93c5fd\"/>\n  <circle cx=\"22\" cy=\"30\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <path d=\"M 22 19 A 11 11 0 0 1 22 41 A 6 11 0 0 0 22 19 Z\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"0.8\"/>\n  <line x1=\"34.5\" y1=\"30\" x2=\"37.5\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <polyline points=\"36.2,28.5 37.7,30 36.2,31.5\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <path d=\"M 50 19 A 11 11 0 0 1 50 41 Z\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"0.8\"/>\n  <line x1=\"62.5\" y1=\"30\" x2=\"65.5\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <polyline points=\"64.2,28.5 65.7,30 64.2,31.5\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"0.9\"/>\n  <circle cx=\"78\" cy=\"30\" r=\"11\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"0.9\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"20\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"0.9\" stroke-dasharray=\"2.5 2\"/>\n  <path d=\"M 50 10 A 20 20 0 0 1 50 50 Z\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.2\"/>\n  <line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"50\" stroke=\"#92400e\" stroke-width=\"1.3\"/>\n  <polyline points=\"50,25 55,25 55,30\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"1\"/>\n  <line x1=\"22\" y1=\"30\" x2=\"82\" y2=\"30\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-dasharray=\"4 2.5\"/>\n  <line x1=\"64\" y1=\"16\" x2=\"64\" y2=\"44\" stroke=\"#2563eb\" stroke-width=\"0.9\" stroke-dasharray=\"2 2\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"1.8\" fill=\"#ea580c\"/>\n  <circle cx=\"64\" cy=\"16\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n  <circle cx=\"64\" cy=\"44\" r=\"2.2\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Hình dạng nhìn thấy của Mặt Trăng đổi theo tuần trăng khoảng 29,5 ngày. Mặt Trăng là hình cầu, còn hình xét đối xứng là đĩa sáng phẳng nhìn từ Trái Đất. Chẳng hạn, đĩa trăng bán nguyệt dạng nửa hình tròn có đúng 1 trục đối xứng.",
+    "en": "The Moon's visible shape changes over a lunar month of about 29.5 days. Although the Moon is a 3D sphere, symmetry is checked on the flat bright disk seen from Earth. For example, the semicircular half-moon disk has exactly 1 line of symmetry."
+  },
+  "check": {
+    "question": {
+      "vi": "Đĩa sáng hình tròn của trăng tròn có bao nhiêu trục đối xứng?",
+      "en": "How many lines of symmetry does the circular full-moon disk have?"
+    },
+    "choices": [
+      {
+        "vi": "1 trục",
+        "en": "1 line"
+      },
+      {
+        "vi": "Vô số trục",
+        "en": "Infinitely many"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Đĩa trăng tròn nhìn thấy là hình tròn nên mọi đường thẳng đi qua tâm đều chia hình tròn thành hai nửa khớp khít khi gấp lại, tức có vô số trục đối xứng. Chọn 1 trục là nhầm sang trăng bán nguyệt, vì nửa hình tròn chỉ gấp khớp theo đúng 1 trục vuông góc với đường kính.",
+      "en": "The visible full-moon disk is a circle, so every straight line through its center splits it into two halves that match when folded, giving infinitely many lines of symmetry. Choosing 1 line confuses it with a half-moon, whose semicircle folds evenly along only 1 line perpendicular to its diameter."
+    }
+  }
+},
+{
+  "id": "s471",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "A cách trục 1,5 m, B cách 2 m cân bằng, B nhẹ hơn A 100 N, A nặng mấy niutơn?",
+    "en": "A sits 1.5 m and B sits 2 m from a balanced seesaw fulcrum, B is 100 N lighter, what is A's weight?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "blue",
+        "badge": {
+          "vi": "Đòn bẩy",
+          "en": "Lever"
+        },
+        "label": {
+          "vi": "Bập bênh cân bằng khi bạn nặng hơn ngồi gần trục quay",
+          "en": "A seesaw balances when the heavier person sits closer to the pivot"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "mint",
+        "badge": {
+          "vi": "Lí 8 · Đòn bẩy",
+          "en": "Phys 8 · Lever"
+        },
+        "label": {
+          "vi": "Đòn bẩy cân bằng khi F₁·d₁ = F₂·d₂",
+          "en": "A lever balances when F₁·d₁ = F₂·d₂"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "gold",
+        "badge": {
+          "vi": "Toán 8 · Lập phương trình",
+          "en": "Math 8 · Word problems"
+        },
+        "label": {
+          "vi": "Gọi A nặng x N thì B nặng x − 100 N",
+          "en": "Let A weigh x N so B weighs x − 100 N"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "violet",
+        "badge": {
+          "vi": "Lập phương trình cân bằng",
+          "en": "Balance equation"
+        },
+        "label": {
+          "vi": "Phương trình cân bằng bập bênh là 1,5x = 2(x − 100)",
+          "en": "The seesaw balance equation is 1.5x = 2(x − 100)"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "peach",
+        "badge": {
+          "vi": "Thu gọn phương trình",
+          "en": "Simplify equation"
+        },
+        "label": {
+          "vi": "Phá ngoặc rồi chuyển vế thu gọn được 0,5x = 200",
+          "en": "Expanding and collecting like terms gives 0.5x = 200"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Bạn A nặng 400 N, bạn B nặng 300 N",
+          "en": "Person A weighs 400 N and person B weighs 300 N"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xem bập bênh cân bằng như đòn bẩy hai phía trục quay",
+        "en": "Model the balanced seesaw as a lever around its pivot"
+      },
+      {
+        "vi": "Biểu diễn trọng lượng hai bạn theo cùng một ẩn x",
+        "en": "Express both riders' weights using a single variable x"
+      }
+    ],
+    [
+      {
+        "vi": "Thay hai lực và hai cánh tay đòn vào công thức",
+        "en": "Substitute both weights and lever arms into the balance rule"
+      },
+      {
+        "vi": "Nhân 2 vào (x − 100) để khai triển vế phải",
+        "en": "Multiply 2 across (x − 100) to expand the right side"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 200 chia cho 0,5 để tìm trọng lượng bạn A",
+        "en": "Divide 200 by 0.5 to find person A's weight"
+      },
+      {
+        "vi": "Lấy 400 trừ 100 để tìm trọng lượng bạn B",
+        "en": "Subtract 100 from 400 to find person B's weight"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"6\" y1=\"52\" x2=\"94\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"46,36 39,52 53,52\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n  <rect x=\"13\" y=\"33\" width=\"75\" height=\"3\" rx=\"1.5\" fill=\"#64748b\"/>\n  <circle cx=\"46\" cy=\"34.5\" r=\"1.5\" fill=\"#0f172a\"/>\n  <rect x=\"13\" y=\"13\" width=\"12\" height=\"20\" rx=\"1.5\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"1\"/>\n  <rect x=\"76\" y=\"18\" width=\"12\" height=\"15\" rx=\"1.5\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"1\"/>\n  <line x1=\"19\" y1=\"36\" x2=\"19\" y2=\"52\" stroke=\"#93c5fd\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"82\" y1=\"36\" x2=\"82\" y2=\"52\" stroke=\"#fdba74\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"19\" y1=\"56\" x2=\"46\" y2=\"56\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <line x1=\"46\" y1=\"56\" x2=\"82\" y2=\"56\" stroke=\"#f97316\" stroke-width=\"1.2\"/>\n  <line x1=\"19\" y1=\"54\" x2=\"19\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <line x1=\"46\" y1=\"54\" x2=\"46\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"82\" y1=\"54\" x2=\"82\" y2=\"58\" stroke=\"#f97316\" stroke-width=\"1.2\"/>\n  <line x1=\"28\" y1=\"55\" x2=\"28\" y2=\"57\" stroke=\"#2563eb\" stroke-width=\"0.9\"/>\n  <line x1=\"37\" y1=\"55\" x2=\"37\" y2=\"57\" stroke=\"#2563eb\" stroke-width=\"0.9\"/>\n  <line x1=\"55\" y1=\"55\" x2=\"55\" y2=\"57\" stroke=\"#f97316\" stroke-width=\"0.9\"/>\n  <line x1=\"64\" y1=\"55\" x2=\"64\" y2=\"57\" stroke=\"#f97316\" stroke-width=\"0.9\"/>\n  <line x1=\"73\" y1=\"55\" x2=\"73\" y2=\"57\" stroke=\"#f97316\" stroke-width=\"0.9\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"20\" width=\"30\" height=\"20\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"40\" stroke=\"#93c5fd\" stroke-width=\"0.7\"/>\n  <line x1=\"28\" y1=\"20\" x2=\"28\" y2=\"40\" stroke=\"#93c5fd\" stroke-width=\"0.7\"/>\n  <line x1=\"8\" y1=\"25\" x2=\"38\" y2=\"25\" stroke=\"#93c5fd\" stroke-width=\"0.7\"/>\n  <line x1=\"8\" y1=\"30\" x2=\"38\" y2=\"30\" stroke=\"#93c5fd\" stroke-width=\"0.7\"/>\n  <line x1=\"8\" y1=\"35\" x2=\"38\" y2=\"35\" stroke=\"#93c5fd\" stroke-width=\"0.7\"/>\n  <line x1=\"42\" y1=\"28\" x2=\"48\" y2=\"28\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"42\" y1=\"32\" x2=\"48\" y2=\"32\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <rect x=\"52\" y=\"25\" width=\"40\" height=\"15\" fill=\"#ffedd5\" stroke=\"#f97316\" stroke-width=\"1.2\"/>\n  <line x1=\"62\" y1=\"25\" x2=\"62\" y2=\"40\" stroke=\"#fdba74\" stroke-width=\"0.7\"/>\n  <line x1=\"72\" y1=\"25\" x2=\"72\" y2=\"40\" stroke=\"#fdba74\" stroke-width=\"0.7\"/>\n  <line x1=\"82\" y1=\"25\" x2=\"82\" y2=\"40\" stroke=\"#fdba74\" stroke-width=\"0.7\"/>\n  <line x1=\"52\" y1=\"30\" x2=\"92\" y2=\"30\" stroke=\"#fdba74\" stroke-width=\"0.7\"/>\n  <line x1=\"52\" y1=\"35\" x2=\"92\" y2=\"35\" stroke=\"#fdba74\" stroke-width=\"0.7\"/>\n  <line x1=\"8\" y1=\"46\" x2=\"38\" y2=\"46\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n  <line x1=\"8\" y1=\"44\" x2=\"8\" y2=\"48\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n  <line x1=\"38\" y1=\"44\" x2=\"38\" y2=\"48\" stroke=\"#2563eb\" stroke-width=\"1.1\"/>\n  <line x1=\"52\" y1=\"46\" x2=\"92\" y2=\"46\" stroke=\"#f97316\" stroke-width=\"1.1\"/>\n  <line x1=\"52\" y1=\"44\" x2=\"52\" y2=\"48\" stroke=\"#f97316\" stroke-width=\"1.1\"/>\n  <line x1=\"92\" y1=\"44\" x2=\"92\" y2=\"48\" stroke=\"#f97316\" stroke-width=\"1.1\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Bỏ qua khối lượng ván và ma sát trục, bập bênh cân bằng khi F₁·d₁ = F₂·d₂. Ví dụ giả sử d₁ = 1,5 m, d₂ = 2 m và B nhẹ hơn A 100 N thì A nặng 400 N, B nặng 300 N.",
+    "en": "Ignoring plank mass and pivot friction, a seesaw balances when F₁·d₁ = F₂·d₂. For an assumed example with d₁ = 1.5 m, d₂ = 2 m, and B 100 N lighter than A, A weighs 400 N and B weighs 300 N."
+  },
+  "check": {
+    "question": {
+      "vi": "Trên một bập bênh đang cân bằng, bạn Minh ngồi cách trục quay 1,2 m, còn bạn Nam ngồi cách trục quay 1,8 m. Biết bạn Nam nhẹ hơn bạn Minh 160 N. Hỏi bạn Minh nặng bao nhiêu niutơn?",
+      "en": "On a balanced seesaw, Minh sits 1.2 m from the pivot and Nam sits 1.8 m from the pivot. Nam weighs 160 N less than Minh. How many newtons does Minh weigh?"
+    },
+    "choices": [
+      {
+        "vi": "480 N",
+        "en": "480 N"
+      },
+      {
+        "vi": "288 N",
+        "en": "288 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Gọi trọng lượng của bạn Minh là x (N), thì bạn Nam nặng x − 160 (N). Theo điều kiện cân bằng đòn bẩy, ta có phương trình 1,2x = 1,8(x − 160), suy ra 0,6x = 288 nên x = 480 N. Phương án 288 N sai vì dừng lại ở 0,6x = 288 mà quên chia cho 0,6.",
+      "en": "Let Minh's weight be x (N), so Nam's weight is x − 160 (N). By the lever balance condition, 1.2x = 1.8(x − 160), which gives 0.6x = 288 and x = 480 N. The 288 N option is wrong because it stops at 0.6x = 288 without dividing by 0.6."
+    }
+  }
+},
+{
+  "id": "s472",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Đốt cháy hết 12 g carbon tạo 44 g CO₂, cần bao nhiêu gam O₂?",
+    "en": "Burning 12 g of carbon completely produces 44 g of CO₂, how many grams of O₂ are needed?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c8-reactions",
+        "tone": "peach",
+        "badge": {
+          "vi": "Phản ứng cháy",
+          "en": "Combustion"
+        },
+        "label": {
+          "vi": "Đốt hoàn toàn 12 g carbon thu được 44 g khí CO₂",
+          "en": "Completely burning 12 g of carbon yields 44 g of CO₂ gas"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-reactions",
+        "tone": "mint",
+        "badge": {
+          "vi": "Bảo toàn khối lượng",
+          "en": "Mass conservation"
+        },
+        "label": {
+          "vi": "Tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm",
+          "en": "Total mass of reactants equals total mass of products"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "blue",
+        "badge": {
+          "vi": "Gọi ẩn số",
+          "en": "Set unknown"
+        },
+        "label": {
+          "vi": "Gọi khối lượng O₂ tham gia là x gam",
+          "en": "Let x grams be the mass of reacting O₂"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-reactions",
+        "tone": "gold",
+        "badge": {
+          "vi": "Lập phương trình",
+          "en": "Build equation"
+        },
+        "label": {
+          "vi": "Phương trình bảo toàn khối lượng là 12 + x = 44",
+          "en": "The mass conservation equation is 12 + x = 44"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "violet",
+        "badge": {
+          "vi": "Giải tìm ẩn",
+          "en": "Solve for x"
+        },
+        "label": {
+          "vi": "Giải phương trình được x = 44 − 12 = 32",
+          "en": "Solving the equation gives x = 44 − 12 = 32"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Phản ứng cần đúng 32 g khí O₂",
+          "en": "The reaction requires exactly 32 g of O₂ gas"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Áp dụng định luật hoá học cho phản ứng đốt carbon",
+        "en": "Apply the chemistry law to this carbon combustion reaction"
+      },
+      {
+        "vi": "Đặt ẩn cho lượng khí O₂ chưa biết trong phản ứng",
+        "en": "Assign a variable for the unknown O₂ gas mass"
+      }
+    ],
+    [
+      {
+        "vi": "Ghép khối lượng carbon, O₂ và CO₂ thành phương trình tổng",
+        "en": "Combine the carbon, O₂, and CO₂ masses into a sum equation"
+      },
+      {
+        "vi": "Lấy 44 trừ đi 12 để tìm khối lượng O₂",
+        "en": "Subtract 12 from 44 to find the O₂ mass"
+      }
+    ],
+    [
+      {
+        "vi": "Kiểm tra lại tổng 12 + 32 đúng bằng 44 g CO₂",
+        "en": "Verify that 12 + 32 equals 44 g of CO₂"
+      },
+      {
+        "vi": "Đối chiếu giá trị x dương và trả lời câu hỏi",
+        "en": "Confirm the positive x value and answer the question"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  <rect x=\"34\" y=\"53\" width=\"32\" height=\"3.5\" rx=\"1.5\" fill=\"#64748b\"/>\n  <rect x=\"48.5\" y=\"42\" width=\"3\" height=\"11\" fill=\"#64748b\"/>\n  <polygon points=\"46,44 54,44 50,39\" fill=\"#475569\"/>\n  <line x1=\"22\" y1=\"40\" x2=\"78\" y2=\"40\" stroke=\"#334155\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <circle cx=\"50\" cy=\"40\" r=\"1.8\" fill=\"#0f172a\"/>\n  <line x1=\"22\" y1=\"40\" x2=\"22\" y2=\"37\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <rect x=\"10\" y=\"35.5\" width=\"24\" height=\"2\" rx=\"1\" fill=\"#475569\"/>\n  <line x1=\"78\" y1=\"40\" x2=\"78\" y2=\"37\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <rect x=\"66\" y=\"35.5\" width=\"24\" height=\"2\" rx=\"1\" fill=\"#475569\"/>\n  <rect x=\"12\" y=\"13\" width=\"20\" height=\"22.5\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <rect x=\"19\" y=\"8.5\" width=\"6\" height=\"5\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <line x1=\"19.8\" y1=\"13\" x2=\"24.2\" y2=\"13\" stroke=\"#ffffff\" stroke-width=\"1.8\"/>\n  <rect x=\"18\" y=\"6\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#94a3b8\"/>\n  <circle cx=\"16.5\" cy=\"29.5\" r=\"2.2\" fill=\"#475569\"/>\n  <circle cx=\"23.5\" cy=\"30.5\" r=\"2.2\" fill=\"#475569\"/>\n  <circle cx=\"16.5\" cy=\"20\" r=\"1.9\" fill=\"#ef4444\"/>\n  <circle cx=\"20.1\" cy=\"20\" r=\"1.9\" fill=\"#ef4444\"/>\n  <circle cx=\"24.5\" cy=\"22.5\" r=\"1.9\" fill=\"#ef4444\"/>\n  <circle cx=\"28.1\" cy=\"22.5\" r=\"1.9\" fill=\"#ef4444\"/>\n  <line x1=\"40\" y1=\"24\" x2=\"57\" y2=\"24\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <polygon points=\"56,20.5 61,24 56,27.5\" fill=\"#0f172a\"/>\n  <rect x=\"68\" y=\"13\" width=\"20\" height=\"22.5\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <rect x=\"75\" y=\"8.5\" width=\"6\" height=\"5\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.4\"/>\n  <line x1=\"75.8\" y1=\"13\" x2=\"80.2\" y2=\"13\" stroke=\"#ffffff\" stroke-width=\"1.8\"/>\n  <rect x=\"74\" y=\"6\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#94a3b8\"/>\n  <circle cx=\"74.2\" cy=\"20.5\" r=\"1.9\" fill=\"#ef4444\"/>\n  <circle cx=\"81.8\" cy=\"20.5\" r=\"1.9\" fill=\"#ef4444\"/>\n  <circle cx=\"78\" cy=\"20.5\" r=\"2.2\" fill=\"#475569\"/>\n  <circle cx=\"74.2\" cy=\"29\" r=\"1.9\" fill=\"#ef4444\"/>\n  <circle cx=\"81.8\" cy=\"29\" r=\"1.9\" fill=\"#ef4444\"/>\n  <circle cx=\"78\" cy=\"29\" r=\"2.2\" fill=\"#475569\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  <line x1=\"17\" y1=\"9\" x2=\"17\" y2=\"51\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"83\" y1=\"9\" x2=\"83\" y2=\"51\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"35\" y1=\"12\" x2=\"35\" y2=\"28\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"1.5 1.5\"/>\n  <rect x=\"17\" y=\"14\" width=\"18\" height=\"12\" rx=\"2\" fill=\"#475569\"/>\n  <rect x=\"35\" y=\"14\" width=\"48\" height=\"12\" rx=\"2\" fill=\"#2563eb\"/>\n  <line x1=\"35\" y1=\"14\" x2=\"35\" y2=\"26\" stroke=\"#ffffff\" stroke-width=\"1.4\"/>\n  <line x1=\"46.5\" y1=\"29\" x2=\"53.5\" y2=\"29\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"46.5\" y1=\"31.5\" x2=\"53.5\" y2=\"31.5\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <rect x=\"17\" y=\"34\" width=\"66\" height=\"12\" rx=\"2\" fill=\"#f97316\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Trong phản ứng hoá học, định luật bảo toàn khối lượng cho biết tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm. Đốt cháy hết 12 g carbon với 32 g O₂ tạo ra 44 g CO₂, giúp lập phương trình tìm chất chưa biết.",
+    "en": "In a chemical reaction, the law of conservation of mass states that total reactant mass equals total product mass. Completely burning 12 g of carbon with 32 g of O₂ produces 44 g of CO₂, letting us write an equation to find an unknown mass."
+  },
+  "check": {
+    "question": {
+      "vi": "Đốt cháy hoàn toàn 3 g carbon tạo ra 11 g CO₂, cần bao nhiêu gam O₂?",
+      "en": "Burning 3 g of carbon completely produces 11 g of CO₂, how many grams of O₂ are needed?"
+    },
+    "choices": [
+      {
+        "vi": "14 g",
+        "en": "14 g"
+      },
+      {
+        "vi": "8 g",
+        "en": "8 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Theo bảo toàn khối lượng, ta có phương trình 3 + x = 11 nên x = 11 − 3 = 8 g O₂. Chọn 14 g là nhầm sang phép cộng 3 + 11 = 14 g thay vì trừ 11 − 3; nếu dùng 14 g O₂ phản ứng hết với 3 g carbon thì tổng khối lượng sản phẩm phải là 17 g chứ không phải 11 g.",
+      "en": "By conservation of mass, 3 + x = 11, so x = 11 − 3 = 8 g of O₂. Choosing 14 g mistakenly adds 3 + 11 = 14 g instead of subtracting 11 − 3; if 14 g of O₂ reacted completely with 3 g of carbon, the total product mass would be 17 g rather than 11 g."
+    }
+  }
+},
+{
+  "id": "s473",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Mỗi ngày thận tạo khoảng 1,5 lít nước tiểu, sau 7 ngày được mấy lít?",
+    "en": "If the kidneys form about 1.5 liters of urine daily, how many liters form in 7 days?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-excretion",
+        "tone": "gold",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Thận lọc máu liên tục và tạo nước tiểu mỗi ngày",
+          "en": "Kidneys filter blood continuously and form urine every day"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-excretion",
+        "tone": "mint",
+        "badge": {
+          "vi": "Bài tiết",
+          "en": "Excretion"
+        },
+        "label": {
+          "vi": "Trung bình mỗi ngày thận tạo khoảng 1,5 lít nước tiểu",
+          "en": "On average, the kidneys form about 1.5 liters of urine daily"
+        }
+      },
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hàm bậc nhất",
+          "en": "Linear function"
+        },
+        "label": {
+          "vi": "Hàm số bậc nhất y = ax + b (a ≠ 0)",
+          "en": "Linear function y = ax + b (a ≠ 0)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-excretion",
+        "tone": "mint",
+        "badge": {
+          "vi": "Tổng thể tích",
+          "en": "Total volume"
+        },
+        "label": {
+          "vi": "Sau t ngày ổn định 1,5 lít/ngày, thể tích V = 1,5t",
+          "en": "At 1.5 liters daily, volume after t days is V = 1.5t"
+        }
+      },
+      {
+        "lesson": "m8-linear-function",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hệ số hàm số",
+          "en": "Coefficients"
+        },
+        "label": {
+          "vi": "V = 1,5t có a = 1,5 ≠ 0, b = 0",
+          "en": "V = 1.5t has a = 1.5 ≠ 0, b = 0"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-function",
+        "tone": "violet",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Sau 7 ngày, lượng nước tiểu tạo ra khoảng 10,5 lít",
+          "en": "After 7 days, the kidneys form about 10.5 liters of urine"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đo lượng nước tiểu thận tạo ra trung bình mỗi ngày",
+        "en": "Measure the average urine volume kidneys form each day"
+      },
+      {
+        "vi": "Biểu diễn lượng nước tiểu tích lũy theo ngày bằng hàm số",
+        "en": "Model daily urine accumulation over time with a function"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân mức 1,5 lít mỗi ngày với số ngày t",
+        "en": "Multiply 1.5 liters per day by the number of days t"
+      },
+      {
+        "vi": "Xác định hệ số a và b trong V = 1,5t",
+        "en": "Identify coefficients a and b in V = 1.5t"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 1,5 nhân với 7 để tìm thể tích sau 7 ngày",
+        "en": "Multiply 1.5 by 7 to find the volume after 7 days"
+      },
+      {
+        "vi": "Thay t = 7 vào hàm bậc nhất để tính V",
+        "en": "Substitute t = 7 into the linear function to find V"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"30\" y1=\"8\" x2=\"30\" y2=\"38\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"21\" y1=\"19\" x2=\"39\" y2=\"19\" stroke=\"#ef4444\" stroke-width=\"1.4\"/>\n  <path d=\"M 19 11 C 12 11, 10 16, 10 19 C 10 22, 12 27, 19 27 C 22 27, 23 24, 21 21 C 20 19.5, 20 18.5, 21 17 C 23 14, 22 11, 19 11 Z\" fill=\"#dc6b5a\" stroke=\"#991b1b\" stroke-width=\"1.2\"/>\n  <path d=\"M 41 11 C 48 11, 50 16, 50 19 C 50 22, 48 27, 41 27 C 38 27, 37 24, 39 21 C 40 19.5, 40 18.5, 39 17 C 37 14, 38 11, 41 11 Z\" fill=\"#dc6b5a\" stroke=\"#991b1b\" stroke-width=\"1.2\"/>\n  <path d=\"M 21 20 Q 24 31, 27 42\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <path d=\"M 39 20 Q 36 31, 33 42\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"30\" cy=\"46\" rx=\"7\" ry=\"5.5\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.3\"/>\n  <line x1=\"30\" y1=\"51.5\" x2=\"30\" y2=\"55\" stroke=\"#ca8a04\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"53\" y1=\"32\" x2=\"61\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <polygon points=\"61,29.5 65,32 61,34.5\" fill=\"#64748b\"/>\n  <rect x=\"71\" y=\"23\" width=\"16\" height=\"27\" fill=\"#fde047\"/>\n  <line x1=\"71\" y1=\"23\" x2=\"87\" y2=\"23\" stroke=\"#ca8a04\" stroke-width=\"1.2\"/>\n  <rect x=\"70\" y=\"10\" width=\"18\" height=\"41\" rx=\"1.5\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <line x1=\"67\" y1=\"51\" x2=\"91\" y2=\"51\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"83\" y1=\"41\" x2=\"88\" y2=\"41\" stroke=\"#475569\" stroke-width=\"1.1\"/>\n  <line x1=\"83\" y1=\"32\" x2=\"88\" y2=\"32\" stroke=\"#475569\" stroke-width=\"1.1\"/>\n  <line x1=\"81\" y1=\"23\" x2=\"88\" y2=\"23\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n  <line x1=\"83\" y1=\"14\" x2=\"88\" y2=\"14\" stroke=\"#475569\" stroke-width=\"1.1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"26\" y1=\"8\" x2=\"26\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"36\" y1=\"8\" x2=\"36\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"46\" y1=\"8\" x2=\"46\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"56\" y1=\"8\" x2=\"56\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"66\" y1=\"8\" x2=\"66\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"76\" y1=\"8\" x2=\"76\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"86\" y1=\"8\" x2=\"86\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"16\" y1=\"39.5\" x2=\"88\" y2=\"39.5\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"16\" y1=\"29\" x2=\"88\" y2=\"29\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"16\" y1=\"18.5\" x2=\"88\" y2=\"18.5\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"16\" y1=\"8\" x2=\"88\" y2=\"8\" stroke=\"#e2e8f0\" stroke-width=\"0.6\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"93\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <polygon points=\"93,48.5 96,50 93,51.5\" fill=\"#334155\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"16\" y2=\"6\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <polygon points=\"14.5,6.5 16,3.5 17.5,6.5\" fill=\"#334155\"/>\n  <line x1=\"26\" y1=\"48.5\" x2=\"26\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"36\" y1=\"48.5\" x2=\"36\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"46\" y1=\"48.5\" x2=\"46\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"48.5\" x2=\"56\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"66\" y1=\"48.5\" x2=\"66\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"76\" y1=\"48.5\" x2=\"76\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"86\" y1=\"48.5\" x2=\"86\" y2=\"51.5\" stroke=\"#dc2626\" stroke-width=\"1.2\"/>\n  <line x1=\"14.5\" y1=\"39.5\" x2=\"17.5\" y2=\"39.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"29\" x2=\"17.5\" y2=\"29\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"18.5\" x2=\"17.5\" y2=\"18.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"8\" x2=\"17.5\" y2=\"8\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"13.25\" x2=\"17.5\" y2=\"13.25\" stroke=\"#dc2626\" stroke-width=\"1.2\"/>\n  <line x1=\"86\" y1=\"13.25\" x2=\"86\" y2=\"50\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"16\" y1=\"13.25\" x2=\"86\" y2=\"13.25\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"2.5 2\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"86\" y2=\"13.25\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <circle cx=\"16\" cy=\"50\" r=\"1.8\" fill=\"#2563eb\"/>\n  <circle cx=\"26\" cy=\"44.75\" r=\"2.1\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"0.7\"/>\n  <circle cx=\"86\" cy=\"13.25\" r=\"2.5\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"0.8\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Thận lọc máu tạo khoảng 1,5 lít nước tiểu mỗi ngày. Khi lượng hằng ngày ổn định, tổng nước tiểu sau t ngày theo hàm bậc nhất V = 1,5t (a ≠ 0), nên sau 7 ngày được khoảng 10,5 lít.",
+    "en": "The kidneys filter blood to form about 1.5 liters of urine daily. At a steady rate, total urine after t days follows the linear function V = 1.5t (a ≠ 0), giving about 10.5 liters after 7 days."
+  },
+  "check": {
+    "question": {
+      "vi": "Theo mô hình V = 1,5t, sau 4 ngày lượng nước tiểu V bằng bao nhiêu?",
+      "en": "Under the model V = 1.5t, how much urine V forms after 4 days?"
+    },
+    "choices": [
+      {
+        "vi": "6 lít",
+        "en": "6 liters"
+      },
+      {
+        "vi": "5,5 lít",
+        "en": "5.5 liters"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thay t = 4 vào V = 1,5t ta được V = 1,5 × 4 = 6 lít (vì mỗi ngày tạo 1,5 lít nên sau 4 ngày là 1,5 + 1,5 + 1,5 + 1,5 = 6 lít). Chọn 5,5 lít là sai do cộng 1,5 + 4 = 5,5 thay vì nhân 1,5 × 4.",
+      "en": "Substituting t = 4 into V = 1.5t gives V = 1.5 × 4 = 6 liters (1.5 liters each day for 4 days is 1.5 + 1.5 + 1.5 + 1.5 = 6 liters). Choosing 5.5 liters mistakenly adds 1.5 + 4 = 5.5 instead of multiplying 1.5 × 4."
+    }
+  }
+},
+{
+  "id": "s474",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Chia đều 36 mẫu vật vào 4 nhóm thì mỗi nhóm có mấy mẫu?",
+    "en": "If 36 specimens are split equally into 4 groups, how many are in each group?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b6-classification",
+        "tone": "mint",
+        "badge": {
+          "vi": "Phân loại",
+          "en": "Classify"
+        },
+        "label": {
+          "vi": "Phân loại sinh vật gom 36 mẫu vật theo đặc điểm chung",
+          "en": "Biological classification groups 36 specimens by shared traits"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-classification",
+        "tone": "blue",
+        "badge": {
+          "vi": "Chia 4 nhóm",
+          "en": "4 groups"
+        },
+        "label": {
+          "vi": "Xếp 36 mẫu vào 4 khay phân loại theo đặc điểm chung",
+          "en": "Sort 36 specimens into 4 classification trays by shared traits"
+        }
+      },
+      {
+        "lesson": "m6-divisibility",
+        "tone": "gold",
+        "badge": {
+          "vi": "Chia hết cho 5",
+          "en": "Divisible by 5"
+        },
+        "label": {
+          "vi": "Số tự nhiên tận cùng 0 hoặc 5 chia hết cho 5",
+          "en": "Natural numbers ending in 0 or 5 are divisible by 5"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-divisibility",
+        "tone": "violet",
+        "badge": {
+          "vi": "Phép chia 4",
+          "en": "Divide by 4"
+        },
+        "label": {
+          "vi": "36 = 4 × 9 nên chia hết cho 4, được 9 mẫu",
+          "en": "36 = 4 × 9, so 4 equal groups hold 9 each"
+        }
+      },
+      {
+        "lesson": "m6-divisibility",
+        "tone": "peach",
+        "badge": {
+          "vi": "Thử chia 5",
+          "en": "Test by 5"
+        },
+        "label": {
+          "vi": "Số 36 tận cùng là 6 nên không chia hết cho 5",
+          "en": "36 ends in 6, so it is not divisible by 5"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b6-classification",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Chia 4 nhóm được 9 mẫu mỗi nhóm, chia 5 nhóm bị dư",
+          "en": "4 equal groups have 9 specimens each, while 5 groups leave a remainder"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đặt 36 mẫu vật đã gom vào 4 khay phân loại",
+        "en": "Place the 36 grouped specimens into 4 classification trays"
+      },
+      {
+        "vi": "Xét xem 36 mẫu vật có chia đều cho 5 nhóm không",
+        "en": "Check whether the 36 grouped specimens split equally into 5 groups"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 36 chia cho 4 để tìm số mẫu mỗi nhóm",
+        "en": "Divide 36 by 4 to find the specimens per group"
+      },
+      {
+        "vi": "Nhìn chữ số tận cùng của 36 để xét chia hết cho 5",
+        "en": "Check the last digit of 36 for divisibility by 5"
+      }
+    ],
+    [
+      {
+        "vi": "Kết luận mỗi khay trong 4 nhóm có đúng 9 mẫu vật",
+        "en": "Conclude each of the 4 groups holds exactly 9 specimens"
+      },
+      {
+        "vi": "Khẳng định chia 36 mẫu vào 5 nhóm sẽ còn thừa mẫu",
+        "en": "Confirm splitting 36 specimens into 5 groups leaves a remainder"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <rect x=\"4\" y=\"3\" width=\"44\" height=\"25\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/>\n  <circle cx=\"14\" cy=\"9\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"26\" cy=\"9\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"38\" cy=\"9\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"14\" cy=\"15.5\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"26\" cy=\"15.5\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"38\" cy=\"15.5\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"14\" cy=\"22\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"26\" cy=\"22\" r=\"2.4\" fill=\"#15803d\"/>\n  <circle cx=\"38\" cy=\"22\" r=\"2.4\" fill=\"#15803d\"/>\n\n  <rect x=\"52\" y=\"3\" width=\"44\" height=\"25\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/>\n  <circle cx=\"62\" cy=\"9\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"74\" cy=\"9\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"86\" cy=\"9\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"62\" cy=\"15.5\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"74\" cy=\"15.5\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"86\" cy=\"15.5\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"62\" cy=\"22\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"74\" cy=\"22\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"86\" cy=\"22\" r=\"2.4\" fill=\"#1d4ed8\"/>\n\n  <rect x=\"4\" y=\"32\" width=\"44\" height=\"25\" rx=\"4\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1\"/>\n  <circle cx=\"14\" cy=\"38\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"26\" cy=\"38\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"38\" cy=\"38\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"14\" cy=\"44.5\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"26\" cy=\"44.5\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"38\" cy=\"44.5\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"14\" cy=\"51\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"26\" cy=\"51\" r=\"2.4\" fill=\"#a16207\"/>\n  <circle cx=\"38\" cy=\"51\" r=\"2.4\" fill=\"#a16207\"/>\n\n  <rect x=\"52\" y=\"32\" width=\"44\" height=\"25\" rx=\"4\" fill=\"#f3e8ff\" stroke=\"#9333ea\" stroke-width=\"1\"/>\n  <circle cx=\"62\" cy=\"38\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"74\" cy=\"38\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"86\" cy=\"38\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"62\" cy=\"44.5\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"74\" cy=\"44.5\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"86\" cy=\"44.5\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"62\" cy=\"51\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"74\" cy=\"51\" r=\"2.4\" fill=\"#7e22ce\"/>\n  <circle cx=\"86\" cy=\"51\" r=\"2.4\" fill=\"#7e22ce\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <rect x=\"4\" y=\"4\" width=\"72\" height=\"52\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1\"/>\n\n  <rect x=\"7\" y=\"6\" width=\"66\" height=\"8\" rx=\"2\" fill=\"#dbeafe\"/>\n  <circle cx=\"13\" cy=\"10\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"22\" cy=\"10\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"31\" cy=\"10\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"40\" cy=\"10\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"49\" cy=\"10\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"58\" cy=\"10\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"67\" cy=\"10\" r=\"2.4\" fill=\"#2563eb\"/>\n\n  <rect x=\"7\" y=\"16\" width=\"66\" height=\"8\" rx=\"2\" fill=\"#dbeafe\"/>\n  <circle cx=\"13\" cy=\"20\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"22\" cy=\"20\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"31\" cy=\"20\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"40\" cy=\"20\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"49\" cy=\"20\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"58\" cy=\"20\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"67\" cy=\"20\" r=\"2.4\" fill=\"#2563eb\"/>\n\n  <rect x=\"7\" y=\"26\" width=\"66\" height=\"8\" rx=\"2\" fill=\"#dbeafe\"/>\n  <circle cx=\"13\" cy=\"30\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"22\" cy=\"30\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"31\" cy=\"30\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"40\" cy=\"30\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"49\" cy=\"30\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"58\" cy=\"30\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"67\" cy=\"30\" r=\"2.4\" fill=\"#2563eb\"/>\n\n  <rect x=\"7\" y=\"36\" width=\"66\" height=\"8\" rx=\"2\" fill=\"#dbeafe\"/>\n  <circle cx=\"13\" cy=\"40\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"22\" cy=\"40\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"31\" cy=\"40\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"49\" cy=\"40\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"58\" cy=\"40\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"67\" cy=\"40\" r=\"2.4\" fill=\"#2563eb\"/>\n\n  <rect x=\"7\" y=\"46\" width=\"66\" height=\"8\" rx=\"2\" fill=\"#dbeafe\"/>\n  <circle cx=\"13\" cy=\"50\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"22\" cy=\"50\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"31\" cy=\"50\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"40\" cy=\"50\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"49\" cy=\"50\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"58\" cy=\"50\" r=\"2.4\" fill=\"#2563eb\"/>\n  <circle cx=\"67\" cy=\"50\" r=\"2.4\" fill=\"#2563eb\"/>\n\n  <rect x=\"81\" y=\"23\" width=\"14\" height=\"14\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1\" stroke-dasharray=\"2.5 2\"/>\n  <circle cx=\"88\" cy=\"30\" r=\"3\" fill=\"#ea580c\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Trong phân loại sinh vật, ta chia mẫu vật theo đặc điểm chung. Giả sử có 36 mẫu vật, chia đều vào 4 nhóm được 9 mẫu mỗi nhóm vì 36 chia hết cho 4, còn chia 5 nhóm bị dư vì chữ số tận cùng là 6.",
+    "en": "In biological classification, specimens are grouped by shared traits. Suppose there are 36 specimens; splitting them equally into 4 groups gives 9 each since 36 is divisible by 4, while 5 groups leave a remainder because 36 ends in 6."
+  },
+  "check": {
+    "question": {
+      "vi": "45 mẫu vật có chia đều cho 2 nhóm được không?",
+      "en": "Can 45 specimens be split equally into 2 groups?"
+    },
+    "choices": [
+      {
+        "vi": "Được, mỗi nhóm 22 mẫu",
+        "en": "Yes, 22 specimens each"
+      },
+      {
+        "vi": "Không, vì 45 là số lẻ",
+        "en": "No, 45 is odd"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Số tự nhiên chia hết cho 2 phải có chữ số tận cùng là 0, 2, 4, 6 hoặc 8. Vì 45 tận cùng là 5 (số lẻ) nên không chia hết cho 2 (45 = 2 × 22 + 1, dư 1 mẫu). Phương án \"Được, mỗi nhóm 22 mẫu\" sai vì 2 × 22 = 44, còn thiếu 1 mẫu so với 45 nên không thể chia đều.",
+      "en": "Natural numbers divisible by 2 must end in 0, 2, 4, 6, or 8. Since 45 ends in 5 (an odd number), it is not divisible by 2 (45 = 2 × 22 + 1, leaving 1 specimen). The choice \"Yes, 22 specimens each\" is wrong because 2 × 22 = 44, which is 1 specimen short of 45 and cannot be split equally."
+    }
+  }
+},
+{
+  "id": "s475",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Đàn hươu tăng 20 con mỗi năm, sau 3 năm đạt 260 con, ban đầu mấy con?",
+    "en": "A deer herd grows by 20 each year and reaches 260 after 3 years, how many were there initially?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-populations-communities",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Khi môi trường thuận lợi, đàn hươu tăng đều qua từng năm",
+          "en": "In favorable habitats, a deer herd grows steadily each year"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-populations-communities",
+        "tone": "blue",
+        "badge": {
+          "vi": "Sinh học",
+          "en": "Biology"
+        },
+        "label": {
+          "vi": "Mỗi năm đàn tăng 20 con, sau 3 năm đạt 260 con",
+          "en": "The herd adds 20 deer yearly and reaches 260 after 3 years"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "gold",
+        "badge": {
+          "vi": "Đặt ẩn",
+          "en": "Variable"
+        },
+        "label": {
+          "vi": "Gọi x là số con ban đầu, x nguyên dương",
+          "en": "Let x be the initial count, positive integer x > 0"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-word-problems",
+        "tone": "violet",
+        "badge": {
+          "vi": "Phần tăng",
+          "en": "Total growth"
+        },
+        "label": {
+          "vi": "Sau 3 năm đàn tăng thêm 3 · 20 = 60 con",
+          "en": "After 3 years the herd adds 3 · 20 = 60 deer"
+        }
+      },
+      {
+        "lesson": "m8-word-problems",
+        "tone": "peach",
+        "badge": {
+          "vi": "Phương trình",
+          "en": "Equation"
+        },
+        "label": {
+          "vi": "Phương trình biểu diễn tổng đàn là x + 60 = 260",
+          "en": "The equation for the total herd is x + 60 = 260"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-populations-communities",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Số cá thể ban đầu của đàn hươu là 200 con",
+          "en": "The deer herd started with 200 individuals"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Theo dõi mức tăng đều của đàn hươu qua 3 năm",
+        "en": "Track the deer herd's steady yearly growth over 3 years"
+      },
+      {
+        "vi": "Đặt ẩn cho số con ban đầu của đàn hươu",
+        "en": "Set a variable for the deer herd's initial count"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân 20 con mỗi năm với 3 năm để tính phần tăng",
+        "en": "Multiply 20 deer per year by 3 years for total growth"
+      },
+      {
+        "vi": "Cộng x với 60 con tăng thêm cho bằng 260 con",
+        "en": "Add 60 new deer to x to equal 260"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 260 trừ đi 60 để tìm số con ban đầu",
+        "en": "Subtract 60 from 260 to find the initial deer count"
+      },
+      {
+        "vi": "Đối chiếu x = 200 thỏa mãn điều kiện nguyên dương",
+        "en": "Verify that x = 200 satisfies the positive integer condition"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <line x1=\"12\" y1=\"22\" x2=\"90\" y2=\"22\" stroke=\"#CBD5E1\" stroke-width=\"0.6\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"12\" y1=\"13\" x2=\"90\" y2=\"13\" stroke=\"#CBD5E1\" stroke-width=\"0.6\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"10\" y1=\"52\" x2=\"92\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <rect x=\"18\" y=\"22\" width=\"12\" height=\"30\" fill=\"#86EFAC\" stroke=\"#16A34A\" stroke-width=\"0.7\"/>\n  <rect x=\"37\" y=\"22\" width=\"12\" height=\"30\" fill=\"#86EFAC\" stroke=\"#16A34A\" stroke-width=\"0.7\"/>\n  <rect x=\"37\" y=\"19\" width=\"12\" height=\"3\" fill=\"#16A34A\" stroke=\"#14532D\" stroke-width=\"0.6\"/>\n  <rect x=\"56\" y=\"22\" width=\"12\" height=\"30\" fill=\"#86EFAC\" stroke=\"#16A34A\" stroke-width=\"0.7\"/>\n  <rect x=\"56\" y=\"19\" width=\"12\" height=\"3\" fill=\"#16A34A\" stroke=\"#14532D\" stroke-width=\"0.6\"/>\n  <rect x=\"56\" y=\"16\" width=\"12\" height=\"3\" fill=\"#15803D\" stroke=\"#14532D\" stroke-width=\"0.6\"/>\n  <rect x=\"75\" y=\"22\" width=\"12\" height=\"30\" fill=\"#86EFAC\" stroke=\"#16A34A\" stroke-width=\"0.7\"/>\n  <rect x=\"75\" y=\"19\" width=\"12\" height=\"3\" fill=\"#16A34A\" stroke=\"#14532D\" stroke-width=\"0.6\"/>\n  <rect x=\"75\" y=\"16\" width=\"12\" height=\"3\" fill=\"#15803D\" stroke=\"#14532D\" stroke-width=\"0.6\"/>\n  <rect x=\"75\" y=\"13\" width=\"12\" height=\"3\" fill=\"#166534\" stroke=\"#14532D\" stroke-width=\"0.6\"/>\n  <polyline points=\"24,22 43,19 62,16 81,13\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"1\" stroke-dasharray=\"2,1.5\"/>\n  <circle cx=\"24\" cy=\"22\" r=\"1.4\" fill=\"#0F766E\"/>\n  <circle cx=\"43\" cy=\"19\" r=\"1.4\" fill=\"#0F766E\"/>\n  <circle cx=\"62\" cy=\"16\" r=\"1.4\" fill=\"#0F766E\"/>\n  <circle cx=\"81\" cy=\"13\" r=\"1.4\" fill=\"#0F766E\"/>\n  <line x1=\"24\" y1=\"52\" x2=\"24\" y2=\"54.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"43\" y1=\"52\" x2=\"43\" y2=\"54.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"62\" y1=\"52\" x2=\"62\" y2=\"54.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"81\" y1=\"52\" x2=\"81\" y2=\"54.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <line x1=\"11\" y1=\"10\" x2=\"11\" y2=\"51\" stroke=\"#94A3B8\" stroke-width=\"0.7\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"71\" y1=\"10\" x2=\"71\" y2=\"51\" stroke=\"#CBD5E1\" stroke-width=\"0.7\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"89\" y1=\"10\" x2=\"89\" y2=\"51\" stroke=\"#94A3B8\" stroke-width=\"0.7\" stroke-dasharray=\"2,2\"/>\n  <rect x=\"11\" y=\"13\" width=\"60\" height=\"12\" fill=\"#3B82F6\" stroke=\"#1D4ED8\" stroke-width=\"0.9\"/>\n  <rect x=\"71\" y=\"13\" width=\"6\" height=\"12\" fill=\"#22C55E\" stroke=\"#15803D\" stroke-width=\"0.8\"/>\n  <rect x=\"77\" y=\"13\" width=\"6\" height=\"12\" fill=\"#16A34A\" stroke=\"#15803D\" stroke-width=\"0.8\"/>\n  <rect x=\"83\" y=\"13\" width=\"6\" height=\"12\" fill=\"#15803D\" stroke=\"#14532D\" stroke-width=\"0.8\"/>\n  <line x1=\"46\" y1=\"29\" x2=\"54\" y2=\"29\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <line x1=\"46\" y1=\"32\" x2=\"54\" y2=\"32\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <rect x=\"11\" y=\"36\" width=\"78\" height=\"12\" fill=\"#F97316\" stroke=\"#C2410C\" stroke-width=\"0.9\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Số lượng cá thể quần thể có thể tăng theo thời gian khi môi trường thuận lợi. Giả sử đàn hươu tăng 20 con mỗi năm, sau 3 năm đạt 260 con, giải x + 60 = 260 tìm được ban đầu có 200 con.",
+    "en": "A population's size can grow over time under favorable conditions. Assuming a deer herd adds 20 deer each year and reaches 260 after 3 years, solving x + 60 = 260 shows it started with 200 deer."
+  },
+  "check": {
+    "question": {
+      "vi": "Một đàn hươu mỗi năm tăng 15 con, sau 4 năm có 160 con. Ban đầu đàn hươu có bao nhiêu con?",
+      "en": "A deer herd grows by 15 deer each year and has 160 after 4 years. How many deer were there initially?"
+    },
+    "choices": [
+      {
+        "vi": "100 con",
+        "en": "100 deer"
+      },
+      {
+        "vi": "220 con",
+        "en": "220 deer"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Gọi số con ban đầu là x (x > 0). Sau 4 năm đàn tăng 4 × 15 = 60 con nên x + 60 = 160, suy ra x = 160 − 60 = 100 con. Chọn 220 con là sai vì đã cộng 160 + 60 = 220 thay vì trừ; thử lại nếu ban đầu có 220 con rồi tăng thêm 60 con thì sau 4 năm phải là 280 con chứ không phải 160 con.",
+      "en": "Let x be the initial count (x > 0). After 4 years the herd adds 4 × 15 = 60 deer, so x + 60 = 160 and x = 160 − 60 = 100 deer. Choosing 220 deer is wrong because it adds 160 + 60 = 220 instead of subtracting; starting with 220 deer and adding 60 would give 280 deer after 4 years, not 160."
+    }
+  }
+},
+{
+  "id": "s476",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Đổi 1 kg ra gam thì bằng 10 mũ mấy gam?",
+    "en": "Converted to grams, 1 kg equals 10 to what power of grams?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Quả cân 1 kg trên đĩa cân nặng bằng 1 000 g",
+          "en": "A 1 kg weight on a balance scale equals 1,000 g"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "mint",
+        "badge": {
+          "vi": "Đo khối lượng",
+          "en": "Measuring mass"
+        },
+        "label": {
+          "vi": "Trong đo khối lượng, 1 kg bằng đúng 1 000 g",
+          "en": "In mass measurement, 1 kg equals exactly 1,000 g"
+        }
+      },
+      {
+        "lesson": "m6-powers",
+        "tone": "violet",
+        "badge": {
+          "vi": "Luỹ thừa của 10",
+          "en": "Powers of 10"
+        },
+        "label": {
+          "vi": "Tích ba thừa số 10 viết gọn thành luỹ thừa 10³",
+          "en": "The product of three factors of 10 is written as 10³"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "gold",
+        "badge": {
+          "vi": "Giá trị theo gam",
+          "en": "Value in grams"
+        },
+        "label": {
+          "vi": "Đổi ra gam, số 1 000 có đúng ba chữ số 0",
+          "en": "In grams, the number 1,000 has exactly three zeros"
+        }
+      },
+      {
+        "lesson": "m6-powers",
+        "tone": "peach",
+        "badge": {
+          "vi": "Viết luỹ thừa",
+          "en": "Write as power"
+        },
+        "label": {
+          "vi": "Tích ba số 10 là 10 × 10 × 10 = 10³",
+          "en": "Three 10s multiplied give 10 × 10 × 10 = 10³"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "1 kg bằng 1 000 g, viết gọn là 10³ g",
+          "en": "1 kg equals 1,000 g, written concisely as 10³ g"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét tỉ lệ quy đổi giữa kilôgam và gam trên cân đĩa",
+        "en": "Check the conversion ratio between kilograms and grams on the scale"
+      },
+      {
+        "vi": "Tìm cách viết gọn số 1 000 bằng luỹ thừa của 10",
+        "en": "Find a shorter way to write 1,000 using powers of 10"
+      }
+    ],
+    [
+      {
+        "vi": "Đếm số chữ số 0 của 1 000 để chọn số mũ",
+        "en": "Count the zeros in 1,000 to choose the exponent"
+      },
+      {
+        "vi": "Nhân liên tiếp ba thừa số 10 để kiểm tra 1 000",
+        "en": "Multiply three factors of 10 together to check 1,000"
+      }
+    ],
+    [
+      {
+        "vi": "Giữ đơn vị gam khi thay số đo bằng luỹ thừa",
+        "en": "Keep the gram unit after replacing the value with a power"
+      },
+      {
+        "vi": "Thay số 1 000 bằng 10³ để rút gọn kết quả đo",
+        "en": "Replace 1,000 with 10³ to shorten the measurement result"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"4\" fill=\"#f6f9fc\"/>\n  <rect x=\"34\" y=\"52\" width=\"32\" height=\"4\" rx=\"2\" fill=\"#475569\"/>\n  <rect x=\"48\" y=\"20\" width=\"4\" height=\"32\" fill=\"#64748b\"/>\n  <polygon points=\"45,20 55,20 50,14\" fill=\"#334155\"/>\n  <rect x=\"18\" y=\"13.5\" width=\"64\" height=\"3\" rx=\"1.5\" fill=\"#1e293b\"/>\n  <circle cx=\"50\" cy=\"15\" r=\"2.2\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"0.8\"/>\n  <line x1=\"22\" y1=\"16.5\" x2=\"10\" y2=\"39\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"22\" y1=\"16.5\" x2=\"34\" y2=\"39\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <path d=\"M 7 39 Q 22 45 37 39 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1\"/>\n  <polygon points=\"15,39 29,39 27,25 17,25\" fill=\"#2563eb\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n  <rect x=\"20\" y=\"22.5\" width=\"4\" height=\"2.5\" fill=\"#1d4ed8\"/>\n  <circle cx=\"22\" cy=\"21\" r=\"2.2\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"/>\n  <line x1=\"78\" y1=\"16.5\" x2=\"65\" y2=\"39\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"78\" y1=\"16.5\" x2=\"91\" y2=\"39\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <path d=\"M 63 39 Q 78 45 93 39 Z\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1\"/>\n  <rect x=\"68.4\" y=\"35.6\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"73.4\" y=\"35.6\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"78.4\" y=\"35.6\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"83.4\" y=\"35.6\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"70.9\" y=\"32.0\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"75.9\" y=\"32.0\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"80.9\" y=\"32.0\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"73.4\" y=\"28.4\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"78.4\" y=\"28.4\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n  <rect x=\"75.9\" y=\"24.8\" width=\"4.2\" height=\"3.2\" rx=\"0.6\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"0.6\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"4\" fill=\"#f6f9fc\"/>\n  <rect x=\"10\" y=\"15\" width=\"5\" height=\"30\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"0.9\"/>\n  <line x1=\"10\" y1=\"18\" x2=\"15\" y2=\"18\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"21\" x2=\"15\" y2=\"21\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"24\" x2=\"15\" y2=\"24\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"27\" x2=\"15\" y2=\"27\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"30\" x2=\"15\" y2=\"30\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"33\" x2=\"15\" y2=\"33\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"36\" x2=\"15\" y2=\"36\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"39\" x2=\"15\" y2=\"39\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"10\" y1=\"42\" x2=\"15\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"0.5\"/>\n  <line x1=\"19\" y1=\"30\" x2=\"26\" y2=\"30\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,27.5 29.5,30 25,32.5\" fill=\"#475569\"/>\n  <rect x=\"33\" y=\"19\" width=\"22\" height=\"22\" fill=\"#c4b5fd\" stroke=\"#6d28d9\" stroke-width=\"0.9\"/>\n  <line x1=\"35.2\" y1=\"19\" x2=\"35.2\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"37.4\" y1=\"19\" x2=\"37.4\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"39.6\" y1=\"19\" x2=\"39.6\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"41.8\" y1=\"19\" x2=\"41.8\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"44.0\" y1=\"19\" x2=\"44.0\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"46.2\" y1=\"19\" x2=\"46.2\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"48.4\" y1=\"19\" x2=\"48.4\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"50.6\" y1=\"19\" x2=\"50.6\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"52.8\" y1=\"19\" x2=\"52.8\" y2=\"41\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"21.2\" x2=\"55\" y2=\"21.2\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"23.4\" x2=\"55\" y2=\"23.4\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"25.6\" x2=\"55\" y2=\"25.6\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"27.8\" x2=\"55\" y2=\"27.8\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"30.0\" x2=\"55\" y2=\"30.0\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"32.2\" x2=\"55\" y2=\"32.2\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"34.4\" x2=\"55\" y2=\"34.4\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"36.6\" x2=\"55\" y2=\"36.6\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"33\" y1=\"38.8\" x2=\"55\" y2=\"38.8\" stroke=\"#7c3aed\" stroke-width=\"0.45\"/>\n  <line x1=\"59\" y1=\"30\" x2=\"66\" y2=\"30\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <polygon points=\"65,27.5 69.5,30 65,32.5\" fill=\"#475569\"/>\n  <polygon points=\"73,24 90,24 90,41 73,41\" fill=\"#6ee7b7\" stroke=\"#047857\" stroke-width=\"0.9\"/>\n  <polygon points=\"73,24 79,18 96,18 90,24\" fill=\"#a7f3d0\" stroke=\"#047857\" stroke-width=\"0.9\"/>\n  <polygon points=\"90,24 96,18 96,35 90,41\" fill=\"#34d399\" stroke=\"#047857\" stroke-width=\"0.9\"/>\n  <line x1=\"76.4\" y1=\"24\" x2=\"76.4\" y2=\"41\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"79.8\" y1=\"24\" x2=\"79.8\" y2=\"41\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"83.2\" y1=\"24\" x2=\"83.2\" y2=\"41\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"86.6\" y1=\"24\" x2=\"86.6\" y2=\"41\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"73\" y1=\"27.4\" x2=\"90\" y2=\"27.4\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"73\" y1=\"30.8\" x2=\"90\" y2=\"30.8\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"73\" y1=\"34.2\" x2=\"90\" y2=\"34.2\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"73\" y1=\"37.6\" x2=\"90\" y2=\"37.6\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"76.4\" y1=\"24\" x2=\"82.4\" y2=\"18\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"79.8\" y1=\"24\" x2=\"85.8\" y2=\"18\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"83.2\" y1=\"24\" x2=\"89.2\" y2=\"18\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"86.6\" y1=\"24\" x2=\"92.6\" y2=\"18\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"90\" y1=\"27.4\" x2=\"96\" y2=\"21.4\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"90\" y1=\"30.8\" x2=\"96\" y2=\"24.8\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"90\" y1=\"34.2\" x2=\"96\" y2=\"28.2\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n  <line x1=\"90\" y1=\"37.6\" x2=\"96\" y2=\"31.6\" stroke=\"#059669\" stroke-width=\"0.45\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Trong đo lường, ta chọn đơn vị phù hợp với vật rồi đổi theo bội mười như 1 kg = 1 000 g = 10³ g hay 1 m = 1 000 mm. Số mũ của 10 bằng số chữ số 0 sau số 1.",
+    "en": "In measurement, choose a unit suited to the object, then convert by powers of ten such as 1 kg = 1,000 g = 10³ g or 1 m = 1,000 mm. The exponent of 10 equals the number of zeros after 1."
+  },
+  "check": {
+    "question": {
+      "vi": "Bạn Lan đo khối lượng một lô hàng nặng đúng một tấn, rồi đổi sang đơn vị gam và viết gọn dưới dạng luỹ thừa cơ số mười. Hỏi số mũ của luỹ thừa thu được là bao nhiêu?",
+      "en": "Lan measures the mass of a shipment weighing one metric ton, converts it to grams, and writes it compactly as a power of ten. What exponent does she get?"
+    },
+    "choices": [
+      {
+        "vi": "Số mũ là 5",
+        "en": "Exponent of 5"
+      },
+      {
+        "vi": "Số mũ là 6",
+        "en": "Exponent of 6"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Một tấn bằng 1 000 kg và mỗi kg bằng 1 000 g, nên một tấn bằng 1 000 000 g. Số này có sáu chữ số không nên viết gọn là 10⁶ g, có số mũ là 6. Phương án số mũ là 5 sai vì nhầm một tấn chỉ bằng một tạ (100 kg), thiếu một bậc nhân mười.",
+      "en": "One metric ton equals 1,000 kg and each kg equals 1,000 g, so one metric ton equals 1,000,000 g. Since it has six zeros, it is written compactly as 10⁶ g, with an exponent of 6. The exponent of 5 option is wrong because it confuses a metric ton with a quintal (100 kg), missing one factor of ten."
+    }
+  }
+},
+{
+  "id": "s477",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Tinh thể băng hình lục giác đều có mấy trục đối xứng?",
+    "en": "How many lines of symmetry does a regular hexagonal ice crystal have?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c6-states",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Hơi nước gặp lạnh đông thành tinh thể băng lục giác đều",
+          "en": "Cold water vapor freezes into a regular hexagonal ice crystal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c6-states",
+        "tone": "mint",
+        "badge": {
+          "vi": "Chuyển thể",
+          "en": "State change"
+        },
+        "label": {
+          "vi": "Hơi nước chuyển sang thể rắn tạo lõi lục giác đều",
+          "en": "Water vapor turns solid and forms a regular hexagonal core"
+        }
+      },
+      {
+        "lesson": "m6-symmetry",
+        "tone": "violet",
+        "badge": {
+          "vi": "Lục giác đều",
+          "en": "Regular hexagon"
+        },
+        "label": {
+          "vi": "Hình lục giác đều có 6 đỉnh và 6 cạnh bằng nhau",
+          "en": "A regular hexagon has 6 equal sides and 6 vertices"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "rose",
+        "badge": {
+          "vi": "Trục qua đỉnh",
+          "en": "Vertex axes"
+        },
+        "label": {
+          "vi": "Có 3 trục đối xứng đi qua 3 cặp đỉnh đối diện",
+          "en": "3 lines of symmetry pass through 3 opposite vertex pairs"
+        }
+      },
+      {
+        "lesson": "m6-symmetry",
+        "tone": "gold",
+        "badge": {
+          "vi": "Trục qua cạnh",
+          "en": "Side axes"
+        },
+        "label": {
+          "vi": "Có 3 trục qua 3 cặp trung điểm cạnh đối diện",
+          "en": "3 lines pass through 3 opposite side midpoint pairs"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-symmetry",
+        "tone": "peach",
+        "badge": {
+          "vi": "Tổng số trục",
+          "en": "Total axes"
+        },
+        "label": {
+          "vi": "Tinh thể băng hình lục giác đều có 6 trục đối xứng",
+          "en": "A regular hexagonal ice crystal has 6 lines of symmetry"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Hạ nhiệt độ làm hơi nước đông lại thành tinh thể băng",
+        "en": "Cooling freezes water vapor into a solid ice crystal"
+      },
+      {
+        "vi": "Xét dạng hình học của tinh thể băng lục giác đều",
+        "en": "Examine the regular hexagonal shape of the ice crystal"
+      }
+    ],
+    [
+      {
+        "vi": "Nối từng cặp đỉnh đối diện của hình lục giác đều",
+        "en": "Connect each opposite pair of vertices on the hexagon"
+      },
+      {
+        "vi": "Nối từng cặp trung điểm cạnh đối diện của lục giác đều",
+        "en": "Connect each opposite pair of side midpoints on the hexagon"
+      }
+    ],
+    [
+      {
+        "vi": "Cộng 3 trục qua đỉnh với 3 trục qua cạnh đối diện",
+        "en": "Add the 3 vertex lines and 3 side midpoint lines"
+      },
+      {
+        "vi": "Tổng hợp hai nhóm 3 trục thành 6 trục đối xứng",
+        "en": "Combine both groups of 3 lines into 6 total lines"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F2F8FD\"/>\n  <g>\n    <circle cx=\"17\" cy=\"28\" r=\"5\" fill=\"#CFE8FA\"/>\n    <circle cx=\"23\" cy=\"24\" r=\"6\" fill=\"#BBE0F9\"/>\n    <circle cx=\"29\" cy=\"28\" r=\"5\" fill=\"#CFE8FA\"/>\n    <rect x=\"17\" y=\"27\" width=\"12\" height=\"6\" rx=\"2\" fill=\"#CFE8FA\"/>\n    <circle cx=\"15\" cy=\"39\" r=\"1.5\" fill=\"#7CC0F0\"/>\n    <circle cx=\"21\" cy=\"42\" r=\"1.8\" fill=\"#5BAEE8\"/>\n    <circle cx=\"27\" cy=\"38\" r=\"1.4\" fill=\"#7CC0F0\"/>\n    <circle cx=\"31\" cy=\"43\" r=\"1.6\" fill=\"#5BAEE8\"/>\n    <circle cx=\"16\" cy=\"18\" r=\"1.2\" fill=\"#9BD2F5\"/>\n    <circle cx=\"31\" cy=\"17\" r=\"1.3\" fill=\"#9BD2F5\"/>\n  </g>\n  <g>\n    <line x1=\"39\" y1=\"30\" x2=\"50\" y2=\"30\" stroke=\"#2563EB\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n    <polygon points=\"55,30 49,26 49,34\" fill=\"#2563EB\"/>\n    <polygon points=\"46,20 47.5,22 46,24 44.5,22\" fill=\"#60A5FA\"/>\n    <polygon points=\"46,36 47.5,38 46,40 44.5,38\" fill=\"#60A5FA\"/>\n  </g>\n  <g stroke=\"#1D4ED8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\">\n    <line x1=\"58\" y1=\"30\" x2=\"94\" y2=\"30\" stroke-width=\"1.8\"/>\n    <line x1=\"67\" y1=\"14.41\" x2=\"85\" y2=\"45.59\" stroke-width=\"1.8\"/>\n    <line x1=\"85\" y1=\"14.41\" x2=\"67\" y2=\"45.59\" stroke-width=\"1.8\"/>\n    <polyline points=\"89.25,26.1 87,30 89.25,33.9\" stroke-width=\"1.3\"/>\n    <polyline points=\"86,39.53 81.5,39.53 79.25,43.43\" stroke-width=\"1.3\"/>\n    <polyline points=\"72.75,43.43 70.5,39.53 66,39.53\" stroke-width=\"1.3\"/>\n    <polyline points=\"62.75,33.9 65,30 62.75,26.1\" stroke-width=\"1.3\"/>\n    <polyline points=\"66,20.47 70.5,20.47 72.75,16.57\" stroke-width=\"1.3\"/>\n    <polyline points=\"79.25,16.57 81.5,20.47 86,20.47\" stroke-width=\"1.3\"/>\n  </g>\n  <polygon points=\"81,30 78.5,34.33 73.5,34.33 71,30 73.5,25.67 78.5,25.67\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.2\"/>\n  <circle cx=\"76\" cy=\"30\" r=\"1.6\" fill=\"#1D4ED8\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <polygon points=\"70,30 60,47.32 40,47.32 30,30 40,12.68 60,12.68\" fill=\"#E0F2FE\" stroke=\"#1E3A8A\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n  <g stroke=\"#EA580C\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\" stroke-linecap=\"round\">\n    <line x1=\"25\" y1=\"30\" x2=\"75\" y2=\"30\"/>\n    <line x1=\"37.5\" y1=\"8.35\" x2=\"62.5\" y2=\"51.65\"/>\n    <line x1=\"62.5\" y1=\"8.35\" x2=\"37.5\" y2=\"51.65\"/>\n  </g>\n  <g stroke=\"#2563EB\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\" stroke-linecap=\"round\">\n    <line x1=\"28.35\" y1=\"17.5\" x2=\"71.65\" y2=\"42.5\"/>\n    <line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"55\"/>\n    <line x1=\"71.65\" y1=\"17.5\" x2=\"28.35\" y2=\"42.5\"/>\n  </g>\n  <g fill=\"#EA580C\">\n    <circle cx=\"70\" cy=\"30\" r=\"1.7\"/>\n    <circle cx=\"60\" cy=\"47.32\" r=\"1.7\"/>\n    <circle cx=\"40\" cy=\"47.32\" r=\"1.7\"/>\n    <circle cx=\"30\" cy=\"30\" r=\"1.7\"/>\n    <circle cx=\"40\" cy=\"12.68\" r=\"1.7\"/>\n    <circle cx=\"60\" cy=\"12.68\" r=\"1.7\"/>\n  </g>\n  <g fill=\"#2563EB\">\n    <circle cx=\"65\" cy=\"38.66\" r=\"1.5\"/>\n    <circle cx=\"50\" cy=\"47.32\" r=\"1.5\"/>\n    <circle cx=\"35\" cy=\"38.66\" r=\"1.5\"/>\n    <circle cx=\"35\" cy=\"21.34\" r=\"1.5\"/>\n    <circle cx=\"50\" cy=\"12.68\" r=\"1.5\"/>\n    <circle cx=\"65\" cy=\"21.34\" r=\"1.5\"/>\n  </g>\n  <circle cx=\"50\" cy=\"30\" r=\"2.8\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.3\"/>\n  <circle cx=\"50\" cy=\"30\" r=\"1.3\" fill=\"#0F172A\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Gặp lạnh, hơi nước chuyển thể thành tinh thể băng lục giác đều. Từ lõi này, bông tuyết mọc sáu cánh cân xứng. Hình lục giác đều có 3 + 3 = 6 trục đối xứng qua các cặp đỉnh và trung điểm cạnh đối diện.",
+    "en": "In cold air, water vapor turns into a regular hexagonal ice crystal. A snowflake grows six symmetrical arms from this core. A regular hexagon has 3 + 3 = 6 lines of symmetry through opposite vertices and opposite side midpoints."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi kết tinh ở thể rắn, một tinh thể muối ăn có mặt phẳng dạng hình vuông, khác với tinh thể băng hình lục giác đều do hơi nước gặp lạnh đông thành. Nếu bạn Hoa gấp mặt hình vuông đó theo từng đường đối xứng, bạn tìm được mấy trục đối xứng?",
+      "en": "When crystallizing into a solid, a table salt crystal has a square flat face, unlike a regular hexagonal ice crystal formed when water vapor freezes in the cold. If Hoa folds that square face along each line of symmetry, how many axes of symmetry does she find?"
+    },
+    "choices": [
+      {
+        "vi": "4 trục đối xứng",
+        "en": "4 axes of symmetry"
+      },
+      {
+        "vi": "2 trục đối xứng",
+        "en": "2 axes of symmetry"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Mặt hình vuông của tinh thể muối ăn có 2 trục đối xứng đi qua hai đường chéo và 2 trục đối xứng đi qua trung điểm các cặp cạnh đối diện, nên có tất cả 4 trục đối xứng. Phương án 2 trục đối xứng sai vì bỏ sót một trong hai cặp trục này.",
+      "en": "The square face of a salt crystal has 2 axes of symmetry along its diagonals and 2 axes passing through the midpoints of opposite sides, giving 4 axes of symmetry in total. The 2 axes of symmetry option is wrong because it misses one of those two pairs."
+    }
+  }
+},
+{
+  "id": "s478",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Với CO₂ có M = 44 g/mol, đồ thị m = 44n tại n = 2 mol cho m bằng mấy gam?",
+    "en": "For CO₂ with M = 44 g/mol, what mass m does the graph m = 44n give at n = 2 mol?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "mint",
+        "badge": {
+          "vi": "Khí CO₂",
+          "en": "CO₂ gas"
+        },
+        "label": {
+          "vi": "Tăng số mol khí CO₂ làm khối lượng mẫu khí tăng đều",
+          "en": "Increasing the moles of CO₂ gas raises its mass steadily"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "blue",
+        "badge": {
+          "vi": "Mol và M",
+          "en": "Moles and M"
+        },
+        "label": {
+          "vi": "Theo m = n · M, CO₂ có M = 44 g/mol",
+          "en": "With m = n · M, CO₂ has M = 44 g/mol"
+        }
+      },
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "gold",
+        "badge": {
+          "vi": "Đồ thị y = ax",
+          "en": "Graph of y = ax"
+        },
+        "label": {
+          "vi": "Đường thẳng y = ax (a ≠ 0) qua gốc toạ độ",
+          "en": "Line y = ax (a ≠ 0) passes through the origin"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "violet",
+        "badge": {
+          "vi": "Hàm m = 44n",
+          "en": "Function m = 44n"
+        },
+        "label": {
+          "vi": "Thay M = 44 vào công thức được m = 44n",
+          "en": "Substituting M = 44 gives the function m = 44n"
+        }
+      },
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "peach",
+        "badge": {
+          "vi": "Điểm trên đồ thị",
+          "en": "Graph points"
+        },
+        "label": {
+          "vi": "Đồ thị m theo n đi qua (0; 0) và (1; 44)",
+          "en": "Graph of m versus n passes through (0, 0) and (1, 44)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả tại n = 2",
+          "en": "Result at n = 2"
+        },
+        "label": {
+          "vi": "Tại n = 2 mol, điểm (2; 88) cho 88 g CO₂",
+          "en": "At n = 2 mol, point (2, 88) gives 88 g CO₂"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Liên hệ độ tăng khối lượng với số mol khí CO₂",
+        "en": "Link the steady mass increase to moles of CO₂"
+      },
+      {
+        "vi": "Biểu diễn mối liên hệ tăng đều bằng đồ thị đường thẳng",
+        "en": "Represent the steady increase with a straight line graph"
+      }
+    ],
+    [
+      {
+        "vi": "Thay M = 44 vào m = n · M",
+        "en": "Substitute M = 44 into m = n · M"
+      },
+      {
+        "vi": "Thay n = 0 và n = 1 để tìm hai điểm",
+        "en": "Evaluate at n = 0 and n = 1 to locate two points"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 44 nhân 2 để tính khối lượng tại n = 2",
+        "en": "Multiply 44 by 2 to find mass at n = 2"
+      },
+      {
+        "vi": "Đọc tung độ tại điểm có hoành độ n = 2",
+        "en": "Read the vertical coordinate at n = 2 on the graph"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <line x1=\"48\" y1=\"6\" x2=\"48\" y2=\"54\" stroke=\"#CBD5E1\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\"/>\n\n  <rect x=\"6\" y=\"47\" width=\"22\" height=\"5\" rx=\"1.5\" fill=\"#475569\"/>\n  <rect x=\"8\" y=\"45\" width=\"18\" height=\"2\" rx=\"0.8\" fill=\"#94A3B8\"/>\n  <rect x=\"10\" y=\"25\" width=\"14\" height=\"20\" rx=\"3\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.2\"/>\n  <rect x=\"14\" y=\"22\" width=\"6\" height=\"3\" rx=\"1\" fill=\"#0284C7\"/>\n  <line x1=\"12.5\" y1=\"35\" x2=\"21.5\" y2=\"35\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <circle cx=\"17\" cy=\"35\" r=\"2.6\" fill=\"#64748B\" stroke=\"#334155\" stroke-width=\"0.6\"/>\n  <circle cx=\"12.5\" cy=\"35\" r=\"2.1\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"0.6\"/>\n  <circle cx=\"21.5\" cy=\"35\" r=\"2.1\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"0.6\"/>\n  <rect x=\"34\" y=\"12\" width=\"8\" height=\"40\" rx=\"2\" fill=\"#E2E8F0\"/>\n  <rect x=\"34\" y=\"34\" width=\"8\" height=\"18\" rx=\"1.5\" fill=\"#0284C7\"/>\n  <line x1=\"32\" y1=\"34\" x2=\"43\" y2=\"34\" stroke=\"#0369A1\" stroke-width=\"0.8\"/>\n\n  <rect x=\"52\" y=\"47\" width=\"32\" height=\"5\" rx=\"1.5\" fill=\"#475569\"/>\n  <rect x=\"54\" y=\"45\" width=\"28\" height=\"2\" rx=\"0.8\" fill=\"#94A3B8\"/>\n  <rect x=\"55\" y=\"25\" width=\"12\" height=\"20\" rx=\"2.5\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.2\"/>\n  <rect x=\"58.5\" y=\"22\" width=\"5\" height=\"3\" rx=\"1\" fill=\"#0284C7\"/>\n  <line x1=\"57.2\" y1=\"35\" x2=\"64.8\" y2=\"35\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <circle cx=\"61\" cy=\"35\" r=\"2.2\" fill=\"#64748B\" stroke=\"#334155\" stroke-width=\"0.5\"/>\n  <circle cx=\"57.2\" cy=\"35\" r=\"1.8\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"0.5\"/>\n  <circle cx=\"64.8\" cy=\"35\" r=\"1.8\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"0.5\"/>\n  <rect x=\"69\" y=\"25\" width=\"12\" height=\"20\" rx=\"2.5\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.2\"/>\n  <rect x=\"72.5\" y=\"22\" width=\"5\" height=\"3\" rx=\"1\" fill=\"#0284C7\"/>\n  <line x1=\"71.2\" y1=\"35\" x2=\"78.8\" y2=\"35\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <circle cx=\"75\" cy=\"35\" r=\"2.2\" fill=\"#64748B\" stroke=\"#334155\" stroke-width=\"0.5\"/>\n  <circle cx=\"71.2\" cy=\"35\" r=\"1.8\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"0.5\"/>\n  <circle cx=\"78.8\" cy=\"35\" r=\"1.8\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"0.5\"/>\n  <rect x=\"87\" y=\"12\" width=\"8\" height=\"40\" rx=\"2\" fill=\"#E2E8F0\"/>\n  <rect x=\"87\" y=\"16\" width=\"8\" height=\"36\" rx=\"1.5\" fill=\"#0D9488\"/>\n  <line x1=\"87\" y1=\"34\" x2=\"95\" y2=\"34\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" stroke-dasharray=\"1.5 1.5\"/>\n  <line x1=\"85\" y1=\"16\" x2=\"96\" y2=\"16\" stroke=\"#0F766E\" stroke-width=\"0.8\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F8FAFC\"/>\n\n  <line x1=\"46\" y1=\"50\" x2=\"46\" y2=\"32.4\" stroke=\"#94A3B8\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"16\" y1=\"32.4\" x2=\"46\" y2=\"32.4\" stroke=\"#94A3B8\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"76\" y1=\"50\" x2=\"76\" y2=\"14.8\" stroke=\"#94A3B8\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"16\" y1=\"14.8\" x2=\"76\" y2=\"14.8\" stroke=\"#94A3B8\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n\n  <line x1=\"12\" y1=\"50\" x2=\"94\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <polygon points=\"95.5,50 92,48.2 92,51.8\" fill=\"#334155\"/>\n  <line x1=\"16\" y1=\"54\" x2=\"16\" y2=\"5.5\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <polygon points=\"16,4 14.2,7.5 17.8,7.5\" fill=\"#334155\"/>\n\n  <line x1=\"46\" y1=\"48.5\" x2=\"46\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1.1\"/>\n  <line x1=\"76\" y1=\"48.5\" x2=\"76\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1.1\"/>\n  <line x1=\"91\" y1=\"48.8\" x2=\"91\" y2=\"51.2\" stroke=\"#64748B\" stroke-width=\"0.9\"/>\n  <line x1=\"14.5\" y1=\"32.4\" x2=\"17.5\" y2=\"32.4\" stroke=\"#334155\" stroke-width=\"1.1\"/>\n  <line x1=\"14.5\" y1=\"14.8\" x2=\"17.5\" y2=\"14.8\" stroke=\"#334155\" stroke-width=\"1.1\"/>\n\n  <line x1=\"16\" y1=\"50\" x2=\"91\" y2=\"6\" stroke=\"#2563EB\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n  <circle cx=\"16\" cy=\"50\" r=\"2\" fill=\"#334155\"/>\n  <circle cx=\"46\" cy=\"32.4\" r=\"2.8\" fill=\"#0284C7\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n  <circle cx=\"76\" cy=\"14.8\" r=\"2.8\" fill=\"#E11D48\" stroke=\"#FFFFFF\" stroke-width=\"0.9\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Theo công thức m = n · M, khí CO₂ có M = 44 g/mol nên m = 44n (a = 44 ≠ 0). Đồ thị m theo n là đường thẳng qua (0; 0), (1; 44) và (2; 88).",
+    "en": "By m = n · M, CO₂ has M = 44 g/mol, giving m = 44n (a = 44 ≠ 0). The graph of m versus n is a straight line through (0, 0), (1, 44), and (2, 88)."
+  },
+  "check": {
+    "question": {
+      "vi": "Đọc trên đồ thị m = 44n của khí CO₂, khi n = 0,5 mol thì khối lượng m bằng bao nhiêu?",
+      "en": "On the CO₂ graph m = 44n, what is the mass m when n = 0.5 mol?"
+    },
+    "choices": [
+      {
+        "vi": "88 g",
+        "en": "88 g"
+      },
+      {
+        "vi": "22 g",
+        "en": "22 g"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Khi n = 0,5 mol, thay vào m = 44n được m = 44 × 0,5 = 22 g, ứng với điểm (0,5; 22) trên đường thẳng. Chọn 88 g là do chia nhầm 44 ÷ 0,5 = 88 hoặc đọc nhầm điểm (2; 88) tại n = 2 mol (44 × 2 = 88 g).",
+      "en": "When n = 0.5 mol, substituting into m = 44n gives m = 44 × 0.5 = 22 g, matching point (0.5, 22) on the line. Choosing 88 g comes from dividing 44 ÷ 0.5 = 88 by mistake or misreading point (2, 88) at n = 2 mol (44 × 2 = 88 g)."
+    }
+  }
+},
+{
+  "id": "s479",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Thu đều 2 kg giấy mỗi tuần, cần mấy tuần để đủ 24 kg?",
+    "en": "Collecting 2 kg of paper weekly, how many weeks to reach 24 kg?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-environment",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Lớp học thu gom giấy vụn mỗi tuần để tái chế",
+          "en": "A class collects scrap paper every week for recycling"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-environment",
+        "tone": "mint",
+        "badge": {
+          "vi": "Bảo vệ môi trường",
+          "en": "Environment"
+        },
+        "label": {
+          "vi": "Thu gom giấy, nhựa để tái chế giúp giảm rác thải",
+          "en": "Collecting paper and plastic for recycling reduces waste"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "blue",
+        "badge": {
+          "vi": "Phương trình bậc nhất",
+          "en": "Linear equation"
+        },
+        "label": {
+          "vi": "Nghiệm của ax = c (a ≠ 0) là x = c/a",
+          "en": "Equation ax = c (a ≠ 0) has solution x = c/a"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-environment",
+        "tone": "gold",
+        "badge": {
+          "vi": "Lập phương trình",
+          "en": "Set up equation"
+        },
+        "label": {
+          "vi": "Đặt số tuần là t (t > 0), lập 2t = 24",
+          "en": "Let t be the weeks (t > 0), giving 2t = 24"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "violet",
+        "badge": {
+          "vi": "Giải phương trình",
+          "en": "Solve equation"
+        },
+        "label": {
+          "vi": "Ta tính được t = 24 : 2 = 12 tuần",
+          "en": "We find t = 24 ÷ 2 = 12 weeks"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-environment",
+        "tone": "peach",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Lớp cần 12 tuần để thu gom đủ 24 kg giấy tái chế",
+          "en": "The class needs 12 weeks to collect 24 kg of paper"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Thu gom giấy vụn mỗi tuần gắn với lợi ích tái chế",
+        "en": "Weekly scrap paper collection links to recycling benefits"
+      },
+      {
+        "vi": "Lượng giấy thu đều mỗi tuần được mô tả bằng phương trình",
+        "en": "Steady weekly paper collection is modeled by a linear equation"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân 2 kg mỗi tuần với t tuần để bằng 24 kg",
+        "en": "Multiply 2 kg per week by t weeks to equal 24 kg"
+      },
+      {
+        "vi": "Chia hai vế của 2t = 24 cho 2 để tìm t",
+        "en": "Divide both sides of 2t = 24 by 2 to find t"
+      }
+    ],
+    [
+      {
+        "vi": "Phương trình 2t = 24 xác định thời gian đạt 24 kg",
+        "en": "Equation 2t = 24 determines the time to reach 24 kg"
+      },
+      {
+        "vi": "Nghiệm t = 12 cho ra số tuần lớp cần thu",
+        "en": "Solution t = 12 gives the weeks the class needs"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f0fdf4\"/>\n  <line x1=\"8\" y1=\"52\" x2=\"92\" y2=\"52\" stroke=\"#86efac\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n\n  <rect x=\"22\" y=\"12\" width=\"10\" height=\"4\" rx=\"1.5\" fill=\"#166534\"/>\n  <rect x=\"11\" y=\"16\" width=\"32\" height=\"5\" rx=\"2\" fill=\"#15803d\"/>\n  <polygon points=\"14,21 40,21 37,52 17,52\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n  <polygon points=\"27,29 31,34 23,34\" fill=\"none\" stroke=\"#f0fdf4\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n  <polyline points=\"23,36 21,41 26,41\" fill=\"none\" stroke=\"#f0fdf4\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <polyline points=\"31,36 33,41 28,41\" fill=\"none\" stroke=\"#f0fdf4\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n  <rect x=\"48\" y=\"48.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"48\" y=\"45\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"48\" y=\"41.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"48\" y=\"38\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"51\" y=\"38\" width=\"2\" height=\"14\" fill=\"#16a34a\"/>\n\n  <rect x=\"59\" y=\"48.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"59\" y=\"45\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"59\" y=\"41.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"59\" y=\"38\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"62\" y=\"38\" width=\"2\" height=\"14\" fill=\"#16a34a\"/>\n\n  <rect x=\"70\" y=\"48.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"70\" y=\"45\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"70\" y=\"41.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"70\" y=\"38\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"73\" y=\"38\" width=\"2\" height=\"14\" fill=\"#16a34a\"/>\n\n  <rect x=\"81\" y=\"48.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"81\" y=\"45\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"81\" y=\"41.5\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"81\" y=\"38\" width=\"8\" height=\"3.5\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"0.7\"/>\n  <rect x=\"84\" y=\"38\" width=\"2\" height=\"14\" fill=\"#16a34a\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#eff6ff\"/>\n\n  <path d=\"M 14 19 L 14 14 L 86 14 L 86 19\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <line x1=\"50\" y1=\"11\" x2=\"50\" y2=\"14\" stroke=\"#1d4ed8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n\n  <rect x=\"14\" y=\"22\" width=\"6\" height=\"16\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"20\" y=\"22\" width=\"6\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"26\" y=\"22\" width=\"6\" height=\"16\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"32\" y=\"22\" width=\"6\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"38\" y=\"22\" width=\"6\" height=\"16\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"44\" y=\"22\" width=\"6\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"50\" y=\"22\" width=\"6\" height=\"16\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"56\" y=\"22\" width=\"6\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"62\" y=\"22\" width=\"6\" height=\"16\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"68\" y=\"22\" width=\"6\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"74\" y=\"22\" width=\"6\" height=\"16\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"80\" y=\"22\" width=\"6\" height=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"14\" y=\"22\" width=\"72\" height=\"16\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"1.3\"/>\n\n  <path d=\"M 14 41 L 14 45 L 20 45 L 20 41\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"15.8\" cy=\"49.5\" r=\"1.1\" fill=\"#15803d\"/>\n  <circle cx=\"18.2\" cy=\"49.5\" r=\"1.1\" fill=\"#15803d\"/>\n\n  <circle cx=\"17\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"23\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"29\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"35\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"41\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"47\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"53\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"59\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"65\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"71\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"77\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n  <circle cx=\"83\" cy=\"54\" r=\"1.1\" fill=\"#2563eb\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Thu gom giấy, nhựa để tái chế giúp giảm rác thải ra môi trường. Các số liệu 2 kg giấy mỗi tuần, mục tiêu 24 kg và kết quả 12 tuần là ví dụ giả sử để minh họa cách giải phương trình bậc nhất.",
+    "en": "Collecting paper and plastic for recycling helps reduce environmental waste. The figures of 2 kg per week, a 24 kg goal, and 12 weeks are assumed example values illustrating how to set up and solve a linear equation."
+  },
+  "check": {
+    "question": {
+      "vi": "Thu đều 3 kg giấy mỗi tuần, cần mấy tuần để đủ 27 kg?",
+      "en": "Collecting 3 kg of paper weekly, how many weeks to reach 27 kg?"
+    },
+    "choices": [
+      {
+        "vi": "9 tuần",
+        "en": "9 weeks"
+      },
+      {
+        "vi": "81 tuần",
+        "en": "81 weeks"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Gọi số tuần là t (t > 0), ta lập phương trình 3t = 27 (a = 3 ≠ 0). Chia hai vế cho 3 được t = 27 : 3 = 9 tuần. Chọn 81 tuần là sai do nhân nhầm 27 × 3 = 81 thay vì chia 27 cho 3.",
+      "en": "Let t be the number of weeks (t > 0), giving 3t = 27 (a = 3 ≠ 0). Dividing both sides by 3 yields t = 27 ÷ 3 = 9 weeks. Choosing 81 weeks is wrong because it multiplies 27 × 3 = 81 instead of dividing 27 by 3."
+    }
+  }
+},
+{
+  "id": "s480",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Tim đập đều 75 lần/phút, cần mấy phút để đếm đủ 300 nhịp?",
+    "en": "At a steady 75 beats/min, how many minutes for 300 heartbeats?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-circulation",
+        "tone": "rose",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Đặt tay lên cổ tay cảm nhận tim đập đều lúc nghỉ",
+          "en": "Feel your steady pulse at the wrist while resting quietly"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-circulation",
+        "tone": "mint",
+        "badge": {
+          "vi": "Sinh học",
+          "en": "Biology"
+        },
+        "label": {
+          "vi": "Lúc nghỉ tim đập khoảng 75 lần/phút, tăng lên khi vận động",
+          "en": "At rest the heart beats about 75 beats/min, rising with exercise"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "blue",
+        "badge": {
+          "vi": "Toán học",
+          "en": "Math"
+        },
+        "label": {
+          "vi": "Với ax = c (a ≠ 0), chia hai vế cho a",
+          "en": "For ax = c (a ≠ 0), divide both sides by a"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-circulation",
+        "tone": "gold",
+        "badge": {
+          "vi": "Giả thiết",
+          "en": "Model"
+        },
+        "label": {
+          "vi": "Giả sử nhịp đều 75 lần/phút, sau t phút có 75t nhịp",
+          "en": "Assuming a steady 75 beats/min, t minutes give 75t beats"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "violet",
+        "badge": {
+          "vi": "Lập phương trình",
+          "en": "Equation"
+        },
+        "label": {
+          "vi": "Đếm 300 nhịp nên lập 75t = 300 với t > 0",
+          "en": "Counting 300 beats gives 75t = 300 with t > 0"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "peach",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Với nhịp đều 75 lần/phút, 300 nhịp tim ứng với 4 phút",
+          "en": "At a steady 75 beats/min, 300 heartbeats take 4 minutes"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Nhịp đập ở cổ tay lúc nghỉ cho biết tốc độ tim",
+        "en": "The resting wrist pulse shows the heart rate"
+      },
+      {
+        "vi": "Từ mạch đập đều lúc nghỉ, tìm thời gian bằng phương trình",
+        "en": "From a steady resting pulse, find time with an equation"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân nhịp đều 75 lần/phút với t phút ra tổng số nhịp",
+        "en": "Multiply 75 beats/min by t minutes for total beats"
+      },
+      {
+        "vi": "Thay hệ số a = 75 ≠ 0 và c = 300",
+        "en": "Substitute coefficient a = 75 ≠ 0 and c = 300"
+      }
+    ],
+    [
+      {
+        "vi": "Giữ nguyên nhịp đều 75 lần/phút trong suốt thời gian đếm",
+        "en": "Keep the steady 75 beats/min rate throughout counting"
+      },
+      {
+        "vi": "Chia hai vế của 75t = 300 cho 75 để tìm t",
+        "en": "Divide both sides of 75t = 300 by 75 to find t"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#fff5f7\"/>\n  <line x1=\"34\" y1=\"34\" x2=\"94\" y2=\"34\" stroke=\"#f3c6d0\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <path d=\"M20 44 C13 38 8 33 8 26 C8 21 12 18 16 18 C18.5 18 20 19.5 20 21 C20 19.5 21.5 18 24 18 C28 18 32 21 32 26 C32 33 27 38 20 44 Z\" fill=\"#e63956\"/>\n  <circle cx=\"15\" cy=\"24\" r=\"2\" fill=\"#ff8fa3\"/>\n  <polyline points=\"32,34 40,34 42,30 44,34 46,38 48,18 50,42 52,34 58,34 60,30 62,34 64,38 66,18 68,42 70,34 76,34 78,30 80,34 82,38 84,18 86,42 88,34 94,34\" fill=\"none\" stroke=\"#d9264c\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"48\" cy=\"18\" r=\"1.5\" fill=\"#e63956\"/>\n  <circle cx=\"66\" cy=\"18\" r=\"1.5\" fill=\"#e63956\"/>\n  <circle cx=\"84\" cy=\"18\" r=\"1.5\" fill=\"#e63956\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f3f8ff\"/>\n  <line x1=\"23\" y1=\"18\" x2=\"77\" y2=\"18\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/>\n  <line x1=\"23\" y1=\"22.5\" x2=\"23\" y2=\"32\" stroke=\"#3b82f6\" stroke-width=\"1.2\"/>\n  <line x1=\"41\" y1=\"22.5\" x2=\"41\" y2=\"32\" stroke=\"#3b82f6\" stroke-width=\"1.2\"/>\n  <line x1=\"59\" y1=\"22.5\" x2=\"59\" y2=\"32\" stroke=\"#3b82f6\" stroke-width=\"1.2\"/>\n  <line x1=\"77\" y1=\"22.5\" x2=\"77\" y2=\"32\" stroke=\"#3b82f6\" stroke-width=\"1.2\"/>\n  <circle cx=\"23\" cy=\"18\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"41\" cy=\"18\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"59\" cy=\"18\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"77\" cy=\"18\" r=\"4.5\" fill=\"#2563eb\"/>\n  <rect x=\"14\" y=\"32\" width=\"18\" height=\"12\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n  <rect x=\"32\" y=\"32\" width=\"18\" height=\"12\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n  <rect x=\"50\" y=\"32\" width=\"18\" height=\"12\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n  <rect x=\"68\" y=\"32\" width=\"18\" height=\"12\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n  <line x1=\"14\" y1=\"28\" x2=\"14\" y2=\"48\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/>\n  <line x1=\"32\" y1=\"28\" x2=\"32\" y2=\"48\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/>\n  <line x1=\"50\" y1=\"28\" x2=\"50\" y2=\"48\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/>\n  <line x1=\"68\" y1=\"28\" x2=\"68\" y2=\"48\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/>\n  <line x1=\"86\" y1=\"28\" x2=\"86\" y2=\"48\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/>\n  <polyline points=\"14,50 14,53 86,53 86,50\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Lúc nghỉ, tim đập khoảng 75 lần/phút và tăng khi vận động. Giả sử nhịp đều 75 lần/phút với t > 0 phút, phương trình 75t = 300 (a = 75 ≠ 0) cho t = 4 phút.",
+    "en": "At rest, the heart beats about 75 beats/min and speeds up during exercise. Assuming a steady 75 beats/min for t > 0 minutes, the linear equation 75t = 300 (a = 75 ≠ 0) gives t = 4 minutes."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi tim đập đều 70 lần/phút, đếm được 210 nhịp thì đã trôi qua mấy phút?",
+      "en": "At a steady 70 beats/min, how many minutes pass for 210 heartbeats?"
+    },
+    "choices": [
+      {
+        "vi": "140 phút",
+        "en": "140 minutes"
+      },
+      {
+        "vi": "3 phút",
+        "en": "3 minutes"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Gọi t là số phút (t > 0), ta lập 70t = 210 rồi chia hai vế cho 70 được t = 210 : 70 = 3 phút. Chọn 140 phút là trừ nhầm 210 − 70 = 140 thay vì chia tổng số nhịp cho nhịp mỗi phút.",
+      "en": "Let t be minutes (t > 0), set up 70t = 210 and divide both sides by 70 to get t = 210 : 70 = 3 minutes. Choosing 140 minutes wrongly subtracts 210 − 70 = 140 instead of dividing total beats by beats per minute."
+    }
+  }
+},
+{
+  "id": "s481",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Với F · d = 100 N·m, khi tăng cánh tay đòn từ 2 m lên 4 m thì lực F giảm còn mấy niutơn?",
+    "en": "With F · d = 100 N·m, when the lever arm increases from 2 m to 4 m, what does force F drop to?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Cầm xa điểm tựa đòn bẩy thì đẩy vật nhẹ tay hơn",
+          "en": "Pushing farther from the lever pivot lifts the load more easily"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "mint",
+        "badge": {
+          "vi": "Đòn bẩy",
+          "en": "Lever"
+        },
+        "label": {
+          "vi": "Cánh tay đòn d càng dài thì lực F cần càng nhỏ",
+          "en": "A longer lever arm d requires a smaller force F"
+        }
+      },
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "violet",
+        "badge": {
+          "vi": "Hàm số và đồ thị",
+          "en": "Function and graph"
+        },
+        "label": {
+          "vi": "F = 100/d (d > 0) có đồ thị đi xuống",
+          "en": "F = 100/d (d > 0) gives a falling F versus d graph"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-lever",
+        "tone": "gold",
+        "badge": {
+          "vi": "Tại d = 2 m",
+          "en": "At d = 2 m"
+        },
+        "label": {
+          "vi": "Khi d = 2 m thì lực cần F = 50 N",
+          "en": "When d = 2 m, required force is F = 50 N"
+        }
+      },
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "peach",
+        "badge": {
+          "vi": "Tại d = 4 m",
+          "en": "At d = 4 m"
+        },
+        "label": {
+          "vi": "Trên đồ thị, điểm (4, 25) cho F = 25 N",
+          "en": "On the graph, point (4, 25) gives F = 25 N"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-functions-graphs",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Ở 4 m, lực F giảm từ 50 N xuống 25 N",
+          "en": "At 4 m, force F drops from 50 N to 25 N"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Cầm xa điểm tựa làm tăng cánh tay đòn d",
+        "en": "Holding farther from the pivot increases lever arm d"
+      },
+      {
+        "vi": "Giả sử vật có tích F · d = 100 N·m",
+        "en": "Model the load with constant product F · d = 100 N·m"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 100 chia cho 2 để tìm F tại 2 m",
+        "en": "Divide 100 by 2 to find F at 2 m"
+      },
+      {
+        "vi": "Lấy 100 chia cho 4 để tìm F tại 4 m",
+        "en": "Divide 100 by 4 to find F at 4 m"
+      }
+    ],
+    [
+      {
+        "vi": "So sánh lực 50 N lúc đầu với mức tại 4 m",
+        "en": "Compare the starting 50 N force with the 4 m value"
+      },
+      {
+        "vi": "Đọc độ giảm từ điểm (2, 50) xuống điểm (4, 25)",
+        "en": "Read the drop from point (2, 50) to point (4, 25)"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  <line x1=\"6\" y1=\"50\" x2=\"94\" y2=\"50\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <polygon points=\"20,50 32,50 26,36\" fill=\"#64748b\"/>\n  <rect x=\"10\" y=\"33\" width=\"82\" height=\"3\" rx=\"1.5\" fill=\"#1e293b\"/>\n  <circle cx=\"26\" cy=\"36\" r=\"1.8\" fill=\"#0f172a\"/>\n  <rect x=\"11\" y=\"19\" width=\"10\" height=\"14\" rx=\"1.5\" fill=\"#475569\"/>\n  <line x1=\"13\" y1=\"26\" x2=\"19\" y2=\"26\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <line x1=\"26\" y1=\"38\" x2=\"26\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"0.9\"/>\n  <line x1=\"26\" y1=\"41\" x2=\"56\" y2=\"41\" stroke=\"#0ea5e9\" stroke-width=\"1.2\"/>\n  <line x1=\"56\" y1=\"38\" x2=\"56\" y2=\"43\" stroke=\"#0ea5e9\" stroke-width=\"1\"/>\n  <line x1=\"26\" y1=\"45\" x2=\"86\" y2=\"45\" stroke=\"#10b981\" stroke-width=\"1.2\"/>\n  <line x1=\"86\" y1=\"38\" x2=\"86\" y2=\"47\" stroke=\"#10b981\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"17\" x2=\"56\" y2=\"29\" stroke=\"#e11d48\" stroke-width=\"2.2\"/>\n  <polygon points=\"53,28 59,28 56,33\" fill=\"#e11d48\"/>\n  <circle cx=\"56\" cy=\"34.5\" r=\"1.8\" fill=\"#e11d48\"/>\n  <line x1=\"86\" y1=\"25\" x2=\"86\" y2=\"29\" stroke=\"#10b981\" stroke-width=\"2.2\"/>\n  <polygon points=\"83,28 89,28 86,33\" fill=\"#10b981\"/>\n  <circle cx=\"86\" cy=\"34.5\" r=\"1.8\" fill=\"#10b981\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#f8fafc\"/>\n  <line x1=\"14\" y1=\"50\" x2=\"94\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <polygon points=\"92,48 96,50 92,52\" fill=\"#334155\"/>\n  <line x1=\"14\" y1=\"50\" x2=\"14\" y2=\"6\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <polygon points=\"12,8 14,4 16,8\" fill=\"#334155\"/>\n  <line x1=\"28\" y1=\"48.5\" x2=\"28\" y2=\"51.5\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"42\" y1=\"48.5\" x2=\"42\" y2=\"51.5\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"48.5\" x2=\"56\" y2=\"51.5\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"70\" y1=\"48.5\" x2=\"70\" y2=\"51.5\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"12.5\" y1=\"32.5\" x2=\"15.5\" y2=\"32.5\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"12.5\" y1=\"15\" x2=\"15.5\" y2=\"15\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <line x1=\"42\" y1=\"15\" x2=\"42\" y2=\"50\" stroke=\"#e11d48\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"14\" y1=\"15\" x2=\"42\" y2=\"15\" stroke=\"#e11d48\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"70\" y1=\"32.5\" x2=\"70\" y2=\"50\" stroke=\"#10b981\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"14\" y1=\"32.5\" x2=\"70\" y2=\"32.5\" stroke=\"#10b981\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <polyline fill=\"none\" stroke=\"#6366f1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"36.4,6.25 39.2,11.1 42,15 49,22 56,26.7 63,30 70,32.5 77,34.4 84,36 91,37.3\"/>\n  <circle cx=\"42\" cy=\"15\" r=\"2.8\" fill=\"#e11d48\" stroke=\"#ffffff\" stroke-width=\"0.9\"/>\n  <circle cx=\"70\" cy=\"32.5\" r=\"2.8\" fill=\"#10b981\" stroke=\"#ffffff\" stroke-width=\"0.9\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Đòn bẩy có cánh tay đòn d càng dài thì F càng nhỏ. Giả sử F·d = 100 N·m nên F = 100/d (d > 0), d = 2 m → 50 N, d = 4 m → 25 N và đồ thị đi xuống.",
+    "en": "On a lever, a longer arm d needs a smaller force F. Assuming F·d = 100 N·m gives F = 100/d (d > 0), with d = 2 m → 50 N, d = 4 m → 25 N, and a falling F versus d graph."
+  },
+  "check": {
+    "question": {
+      "vi": "Trong mô hình F = 100/d (d > 0), khi cánh tay đòn d = 5 m thì lực F bằng bao nhiêu?",
+      "en": "In the model F = 100/d (d > 0), what is force F when lever arm d = 5 m?"
+    },
+    "choices": [
+      {
+        "vi": "20 N",
+        "en": "20 N"
+      },
+      {
+        "vi": "500 N",
+        "en": "500 N"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thay d = 5 m vào F = 100/d được F = 100/5 = 20 N. Chọn 500 N là nhân nhầm 100 × 5 = 500 thay vì chia 100 cho 5, vì cánh tay đòn dài hơn phải cần lực nhỏ hơn, không thể tăng lên 500 N.",
+      "en": "Substituting d = 5 m into F = 100/d gives F = 100/5 = 20 N. Choosing 500 N multiplies 100 × 5 = 500 instead of dividing 100 by 5, since a longer lever arm must require a smaller force, never 500 N."
+    }
+  }
+},
+{
+  "id": "s482",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Bộ xương người có 206 xương, trừ 126 xương chi thì phần đầu thân còn mấy xương?",
+    "en": "If an adult skeleton has 206 bones minus 126 limb bones, how many axial bones remain?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Bộ xương người trưởng thành có tổng cộng khoảng 206 chiếc xương",
+          "en": "An adult human skeleton contains about 206 individual bones in total"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hệ vận động",
+          "en": "Musculoskeletal"
+        },
+        "label": {
+          "vi": "Bộ xương gồm xương đầu, xương thân và khoảng 126 xương chi",
+          "en": "The skeleton comprises skull, trunk bones, and roughly 126 limb bones"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "gold",
+        "badge": {
+          "vi": "Phương trình bậc nhất",
+          "en": "Linear equation"
+        },
+        "label": {
+          "vi": "Phương trình bậc nhất ax + b = 0 (a ≠ 0)",
+          "en": "One-variable linear equation ax + b = 0 (a ≠ 0)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "violet",
+        "badge": {
+          "vi": "Lập phương trình",
+          "en": "Set up equation"
+        },
+        "label": {
+          "vi": "Gọi x là xương đầu thân, được x + 126 = 206",
+          "en": "Let x be axial bones, giving x + 126 = 206"
+        }
+      },
+      {
+        "lesson": "m8-linear-eq",
+        "tone": "peach",
+        "badge": {
+          "vi": "Giải tìm ẩn",
+          "en": "Solve for x"
+        },
+        "label": {
+          "vi": "Nghiệm của phương trình là x = 206 − 126 = 80",
+          "en": "The equation solution is x = 206 − 126 = 80"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-movement",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Phần xương đầu và xương thân gồm 80 xương",
+          "en": "The skull and trunk together consist of 80 bones"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Phân chia 206 xương người trưởng thành thành ba phần chính",
+        "en": "Divide the 206 adult bones into three main skeletal parts"
+      },
+      {
+        "vi": "Mô hình hóa tổng 206 xương bằng phương trình bậc nhất",
+        "en": "Model the total 206 bones using a linear equation"
+      }
+    ],
+    [
+      {
+        "vi": "Cộng ẩn x với 126 xương chi để bằng tổng 206",
+        "en": "Add unknown x to 126 limb bones to equal 206"
+      },
+      {
+        "vi": "Trừ 126 ở cả hai vế của x + 126 = 206",
+        "en": "Subtract 126 from both sides of x + 126 = 206"
+      }
+    ],
+    [
+      {
+        "vi": "Đối chiếu ẩn x với phần xương đầu và xương thân",
+        "en": "Match unknown x back to the skull and trunk bones"
+      },
+      {
+        "vi": "Thay nghiệm x = 80 vào bài toán bộ xương người",
+        "en": "Interpret solution x = 80 for the human skeleton problem"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <ellipse cx=\"50\" cy=\"56\" rx=\"18\" ry=\"2\" fill=\"#e2e8f0\"/>\n  <circle cx=\"50\" cy=\"11\" r=\"4.5\" fill=\"#2563eb\"/>\n  <rect x=\"48\" y=\"14.5\" width=\"4\" height=\"2.2\" rx=\"1\" fill=\"#2563eb\"/>\n  <line x1=\"50\" y1=\"16.7\" x2=\"50\" y2=\"33\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"44.5\" y1=\"20\" x2=\"55.5\" y2=\"20\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"44\" y1=\"22.8\" x2=\"56\" y2=\"22.8\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"44.8\" y1=\"25.6\" x2=\"55.2\" y2=\"25.6\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <line x1=\"46\" y1=\"28.4\" x2=\"54\" y2=\"28.4\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"50\" cy=\"20\" r=\"0.7\" fill=\"#dbeafe\"/>\n  <circle cx=\"50\" cy=\"22.8\" r=\"0.7\" fill=\"#dbeafe\"/>\n  <circle cx=\"50\" cy=\"25.6\" r=\"0.7\" fill=\"#dbeafe\"/>\n  <circle cx=\"50\" cy=\"28.4\" r=\"0.7\" fill=\"#dbeafe\"/>\n  <circle cx=\"50\" cy=\"31.2\" r=\"0.7\" fill=\"#dbeafe\"/>\n  <polygon points=\"48,32.5 52,32.5 50,35.5\" fill=\"#2563eb\"/>\n  <line x1=\"41\" y1=\"18.5\" x2=\"59\" y2=\"18.5\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <line x1=\"41\" y1=\"18.5\" x2=\"36.5\" y2=\"27\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"36.5\" y1=\"27\" x2=\"34\" y2=\"35.5\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <circle cx=\"41\" cy=\"18.5\" r=\"1.4\" fill=\"#fb923c\"/>\n  <circle cx=\"36.5\" cy=\"27\" r=\"1.2\" fill=\"#fb923c\"/>\n  <circle cx=\"34\" cy=\"35.5\" r=\"1.3\" fill=\"#ea580c\"/>\n  <line x1=\"59\" y1=\"18.5\" x2=\"63.5\" y2=\"27\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"63.5\" y1=\"27\" x2=\"66\" y2=\"35.5\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <circle cx=\"59\" cy=\"18.5\" r=\"1.4\" fill=\"#fb923c\"/>\n  <circle cx=\"63.5\" cy=\"27\" r=\"1.2\" fill=\"#fb923c\"/>\n  <circle cx=\"66\" cy=\"35.5\" r=\"1.3\" fill=\"#ea580c\"/>\n  <path d=\"M 44 33 Q 45 36.5 47.5 36 M 56 33 Q 55 36.5 52.5 36\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"45.5\" y1=\"35.5\" x2=\"43.5\" y2=\"45\" stroke=\"#ea580c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"43.5\" y1=\"45\" x2=\"42.5\" y2=\"54\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"42.5\" y1=\"54\" x2=\"39.5\" y2=\"54.5\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <circle cx=\"45.5\" cy=\"35.5\" r=\"1.4\" fill=\"#fb923c\"/>\n  <circle cx=\"43.5\" cy=\"45\" r=\"1.3\" fill=\"#fb923c\"/>\n  <line x1=\"54.5\" y1=\"35.5\" x2=\"56.5\" y2=\"45\" stroke=\"#ea580c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <line x1=\"56.5\" y1=\"45\" x2=\"57.5\" y2=\"54\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"57.5\" y1=\"54\" x2=\"60.5\" y2=\"54.5\" stroke=\"#ea580c\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <circle cx=\"54.5\" cy=\"35.5\" r=\"1.4\" fill=\"#fb923c\"/>\n  <circle cx=\"56.5\" cy=\"45\" r=\"1.3\" fill=\"#fb923c\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"10\" y1=\"15\" x2=\"90\" y2=\"15\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <line x1=\"10\" y1=\"13\" x2=\"10\" y2=\"19\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <line x1=\"90\" y1=\"13\" x2=\"90\" y2=\"19\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <circle cx=\"50\" cy=\"15\" r=\"1.5\" fill=\"#334155\"/>\n  <rect x=\"10\" y=\"24\" width=\"80\" height=\"14\" rx=\"2\" fill=\"#e2e8f0\"/>\n  <rect x=\"10\" y=\"24\" width=\"31.1\" height=\"14\" fill=\"#2563eb\"/>\n  <rect x=\"41.1\" y=\"24\" width=\"48.9\" height=\"14\" fill=\"#ea580c\"/>\n  <line x1=\"41.1\" y1=\"23\" x2=\"41.1\" y2=\"39\" stroke=\"#f8fafc\" stroke-width=\"1.2\"/>\n  <rect x=\"10\" y=\"24\" width=\"80\" height=\"14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <line x1=\"10\" y1=\"45\" x2=\"40.6\" y2=\"45\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <line x1=\"10\" y1=\"42\" x2=\"10\" y2=\"47\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <line x1=\"40.6\" y1=\"42\" x2=\"40.6\" y2=\"47\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <circle cx=\"25.3\" cy=\"51\" r=\"2.2\" fill=\"#2563eb\"/>\n  <line x1=\"41.6\" y1=\"45\" x2=\"90\" y2=\"45\" stroke=\"#ea580c\" stroke-width=\"1.4\"/>\n  <line x1=\"41.6\" y1=\"42\" x2=\"41.6\" y2=\"47\" stroke=\"#ea580c\" stroke-width=\"1.4\"/>\n  <line x1=\"90\" y1=\"42\" x2=\"90\" y2=\"47\" stroke=\"#ea580c\" stroke-width=\"1.4\"/>\n  <circle cx=\"65.8\" cy=\"51\" r=\"2.2\" fill=\"#ea580c\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Bộ xương người trưởng thành có khoảng 206 xương gồm ba phần là xương đầu, xương thân và xương chi. Biết xương chi có 126 xương, ta giải phương trình bậc nhất x + 126 = 206 → x = 80 để tìm số xương đầu và thân.",
+    "en": "An adult human skeleton has about 206 bones across three parts, namely the skull, trunk, and limbs. Knowing the limbs have 126 bones, solving the linear equation x + 126 = 206 → x = 80 gives the 80 skull and trunk bones."
+  },
+  "check": {
+    "question": {
+      "vi": "Phần xương đầu của bộ xương người trưởng thành (không tính các xương nhỏ ở tai và xương móng) có tổng cộng 22 chiếc xương, gồm 8 xương hộp sọ và các xương mặt. Khi bạn An lập phương trình bậc nhất để tìm số xương mặt, bạn thu được kết quả nào?",
+      "en": "The skull of an adult human skeleton (excluding the ear ossicles and hyoid bone) has 22 bones in total, consisting of 8 cranial bones and the facial bones. When An sets up a linear equation to find the number of facial bones, what result does she get?"
+    },
+    "choices": [
+      {
+        "vi": "30 chiếc xương",
+        "en": "30 bones"
+      },
+      {
+        "vi": "14 chiếc xương",
+        "en": "14 bones"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Gọi số xương mặt là x, ta lập phương trình bậc nhất x + 8 = 22. Chuyển vế đổi dấu thu được x = 22 − 8 = 14 chiếc xương. Phương án 30 chiếc xương sai vì khi chuyển 8 sang vế phải lại cộng thêm thành 22 + 8 thay vì trừ đi.",
+      "en": "Let x be the number of facial bones, giving the linear equation x + 8 = 22. Subtracting 8 from both sides gives x = 22 − 8 = 14 bones. The 30 bones option is wrong because it adds 8 to 22 instead of subtracting when moving 8 to the other side."
+    }
+  }
+},
+{
+  "id": "s483",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Giảm diện tích ép từ 0,5 m² xuống 0,25 m² làm hệ số góc đường p theo F tăng từ 2 lên mấy?",
+    "en": "Cutting the pressed area from 0.5 m² to 0.25 m² raises the slope of p versus F from 2 to what?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "peach",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Cùng lực F, đế 0,25 m² lún sâu hơn đế 0,5 m²",
+          "en": "With equal force F, 0.25 m² sinks deeper than 0.5 m²"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "blue",
+        "badge": {
+          "vi": "Áp suất",
+          "en": "Pressure"
+        },
+        "label": {
+          "vi": "Công thức áp suất p = F / S (S > 0)",
+          "en": "Pressure formula p = F / S (S > 0)"
+        }
+      },
+      {
+        "lesson": "m8-slope",
+        "tone": "violet",
+        "badge": {
+          "vi": "Hệ số góc",
+          "en": "Slope"
+        },
+        "label": {
+          "vi": "Đường p = aF (a ≠ 0) có hệ số góc a",
+          "en": "Line p = aF (a ≠ 0) has slope a"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "gold",
+        "badge": {
+          "vi": "Đế 0,5 m²",
+          "en": "Base 0.5 m²"
+        },
+        "label": {
+          "vi": "S = 0,5 m² cho p = 2F, hệ số góc 2",
+          "en": "S = 0.5 m² gives p = 2F with slope 2"
+        }
+      },
+      {
+        "lesson": "m8-slope",
+        "tone": "rose",
+        "badge": {
+          "vi": "Đế 0,25 m²",
+          "en": "Base 0.25 m²"
+        },
+        "label": {
+          "vi": "S = 0,25 m² cho p = 4F, hệ số góc 4",
+          "en": "S = 0.25 m² gives p = 4F with slope 4"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "mint",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Hệ số góc tăng từ 2 lên 4, áp suất tăng gấp đôi",
+          "en": "Slope rises from 2 to 4, doubling how fast pressure grows"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dùng công thức áp suất để giải thích vết lún sâu hơn",
+        "en": "Use the pressure formula to explain the deeper imprint"
+      },
+      {
+        "vi": "Vẽ đồ thị đường thẳng cho p theo F khi giữ S",
+        "en": "Plot p versus F as a straight line for each fixed base"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 1 chia cho 0,5 để tìm hệ số góc ban đầu",
+        "en": "Divide 1 by 0.5 to find the initial slope"
+      },
+      {
+        "vi": "Lấy 1 chia cho 0,25 để tìm hệ số góc mới",
+        "en": "Divide 1 by 0.25 to find the new slope"
+      }
+    ],
+    [
+      {
+        "vi": "Giữ mốc hệ số góc 2 làm chuẩn so sánh",
+        "en": "Keep slope 2 as the baseline for comparison"
+      },
+      {
+        "vi": "Chia 4 cho 2 để thấy hệ số góc tăng gấp đôi",
+        "en": "Divide 4 by 2 to see the slope double"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <path d=\"M 4 40 L 14 40 L 16 44 L 40 44 L 42 40 L 64 40 L 66 48 L 78 48 L 80 40 L 96 40 L 96 56 L 4 56 Z\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"1\"/>\n  <line x1=\"4\" y1=\"40\" x2=\"96\" y2=\"40\" stroke=\"#94A3B8\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <rect x=\"16\" y=\"38\" width=\"24\" height=\"6\" rx=\"1\" fill=\"#2563EB\"/>\n  <rect x=\"21\" y=\"30\" width=\"14\" height=\"8\" rx=\"1\" fill=\"#64748B\"/>\n  <line x1=\"28\" y1=\"12\" x2=\"28\" y2=\"23\" stroke=\"#DC2626\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"24,21 32,21 28,26\" fill=\"#DC2626\"/>\n  <line x1=\"43\" y1=\"40\" x2=\"43\" y2=\"44\" stroke=\"#2563EB\" stroke-width=\"1.4\"/>\n  <line x1=\"41.5\" y1=\"40\" x2=\"44.5\" y2=\"40\" stroke=\"#2563EB\" stroke-width=\"1\"/>\n  <line x1=\"41.5\" y1=\"44\" x2=\"44.5\" y2=\"44\" stroke=\"#2563EB\" stroke-width=\"1\"/>\n  <rect x=\"66\" y=\"42\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#EA580C\"/>\n  <rect x=\"65\" y=\"34\" width=\"14\" height=\"8\" rx=\"1\" fill=\"#64748B\"/>\n  <line x1=\"72\" y1=\"16\" x2=\"72\" y2=\"27\" stroke=\"#DC2626\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  <polygon points=\"68,25 76,25 72,30\" fill=\"#DC2626\"/>\n  <line x1=\"81\" y1=\"40\" x2=\"81\" y2=\"48\" stroke=\"#EA580C\" stroke-width=\"1.4\"/>\n  <line x1=\"79.5\" y1=\"40\" x2=\"82.5\" y2=\"40\" stroke=\"#EA580C\" stroke-width=\"1\"/>\n  <line x1=\"79.5\" y1=\"48\" x2=\"82.5\" y2=\"48\" stroke=\"#EA580C\" stroke-width=\"1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#F8FAFC\"/>\n  <line x1=\"16\" y1=\"35\" x2=\"46\" y2=\"35\" stroke=\"#CBD5E1\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"16\" y1=\"20\" x2=\"76\" y2=\"20\" stroke=\"#CBD5E1\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"46\" y1=\"50\" x2=\"46\" y2=\"20\" stroke=\"#CBD5E1\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"76\" y1=\"50\" x2=\"76\" y2=\"20\" stroke=\"#E2E8F0\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"90\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <polygon points=\"89,48 89,52 93,50\" fill=\"#334155\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"16\" y2=\"6\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <polygon points=\"14,7 18,7 16,3\" fill=\"#334155\"/>\n  <path d=\"M 28 50 A 12 12 0 0 0 26.7 44.6\" fill=\"none\" stroke=\"#2563EB\" stroke-width=\"1.1\"/>\n  <path d=\"M 34 50 A 18 18 0 0 0 28.7 37.3\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"1.1\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"76\" y2=\"20\" stroke=\"#2563EB\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"61\" y2=\"5\" stroke=\"#EA580C\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <circle cx=\"16\" cy=\"50\" r=\"2\" fill=\"#334155\"/>\n  <circle cx=\"46\" cy=\"35\" r=\"2.1\" fill=\"#2563EB\"/>\n  <circle cx=\"76\" cy=\"20\" r=\"2.1\" fill=\"#2563EB\"/>\n  <circle cx=\"46\" cy=\"20\" r=\"2.1\" fill=\"#EA580C\"/>\n  <circle cx=\"61\" cy=\"5\" r=\"2.1\" fill=\"#EA580C\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Từ p = F / S (S > 0), với S cố định ta được p = 2F và p = 4F có hệ số góc 2 và 4. Hệ số góc dương càng lớn thì góc nghiêng với trục hoành càng lớn.",
+    "en": "From p = F / S (S > 0), fixed areas give p = 2F and p = 4F with slopes 2 and 4. A larger positive slope creates a larger inclination angle with the horizontal axis."
+  },
+  "check": {
+    "question": {
+      "vi": "Bạn Khoa dùng công thức áp suất để vẽ đồ thị biểu diễn áp suất p theo áp lực F cho hai mặt đế có diện tích 0,1 m² và 0,2 m². Khi cùng chịu một áp lực, mặt đế nào tạo ra đường đồ thị có hệ số góc lớn hơn?",
+      "en": "Khoa uses the pressure formula to plot pressure p against force F for two base surfaces with areas of 0.1 m² and 0.2 m². Under the same force, which base surface produces a graph line with a greater slope?"
+    },
+    "choices": [
+      {
+        "vi": "Mặt đế 0,1 m²",
+        "en": "0.1 m² base"
+      },
+      {
+        "vi": "Mặt đế 0,2 m²",
+        "en": "0.2 m² base"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Từ công thức áp suất p = F / S, hệ số góc của đường đồ thị p theo F bằng nghịch đảo diện tích mặt đế. Mặt đế 0,1 m² cho hệ số góc bằng 10, lớn hơn hệ số góc bằng 5 của mặt đế 0,2 m², nên cũng làm vật lún sâu hơn dưới cùng áp lực. Phương án mặt đế 0,2 m² sai vì nhầm diện tích lớn hơn sẽ cho áp suất và hệ số góc lớn hơn.",
+      "en": "From the pressure formula p = F / S, the slope of the graph of p versus F equals the reciprocal of the base area. The 0.1 m² base gives a slope of 10, greater than the slope of 5 for the 0.2 m² base, so it also sinks deeper under the same force. The 0.2 m² base option is wrong because it mistakes a larger area for greater pressure and a steeper slope."
+    }
+  }
+},
+{
+  "id": "s484",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Khi vận động với V = 1n, hệ số góc đường V theo n bằng bao nhiêu?",
+    "en": "During exercise with V = 1n, what is the slope of V versus n?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-breathing",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hô hấp",
+          "en": "Breathing"
+        },
+        "label": {
+          "vi": "Khi chạy, người thở sâu hơn nên lượng khí mỗi nhịp tăng",
+          "en": "While running, deeper breaths bring more air in each breath"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-breathing",
+        "tone": "mint",
+        "badge": {
+          "vi": "Lượng khí",
+          "en": "Air volume"
+        },
+        "label": {
+          "vi": "Lúc nghỉ 0,5 lít mỗi nhịp, vận động 1 lít mỗi nhịp",
+          "en": "Rest draws 0.5 L each breath, exercise draws 1 L each breath"
+        }
+      },
+      {
+        "lesson": "m8-slope",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hệ số góc",
+          "en": "Slope"
+        },
+        "label": {
+          "vi": "Với y = ax (a ≠ 0), hệ số góc là a",
+          "en": "For line y = ax (a ≠ 0), the slope is a"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-breathing",
+        "tone": "gold",
+        "badge": {
+          "vi": "Công thức V",
+          "en": "Formula V"
+        },
+        "label": {
+          "vi": "Lúc nghỉ V = 0,5n, lúc vận động V = 1n",
+          "en": "At rest V = 0.5n, during exercise V = 1n"
+        }
+      },
+      {
+        "lesson": "m8-slope",
+        "tone": "violet",
+        "badge": {
+          "vi": "Độ dốc",
+          "en": "Steepness"
+        },
+        "label": {
+          "vi": "Với a > 0, hệ số góc càng lớn đường càng dốc",
+          "en": "For a > 0, a larger slope gives a steeper line"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-slope",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Đường V = 1n có hệ số góc 1, dốc hơn lúc nghỉ",
+          "en": "Line V = 1n has slope 1, steeper than at rest"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đo lượng khí mỗi nhịp khi nghỉ và khi vận động",
+        "en": "Compare air volume each breath at rest and during exercise"
+      },
+      {
+        "vi": "Biểu diễn lượng khí V theo nhịp n bằng đường thẳng",
+        "en": "Graph total air V versus breaths n as a straight line"
+      }
+    ],
+    [
+      {
+        "vi": "Nhân lượng khí mỗi nhịp với số nhịp thở n",
+        "en": "Multiply air volume each breath by the number of breaths n"
+      },
+      {
+        "vi": "So sánh độ dốc hai đường qua hệ số góc dương a",
+        "en": "Compare line steepness using the positive slope a"
+      }
+    ],
+    [
+      {
+        "vi": "Đọc hệ số đứng trước biến n trong V = 1n",
+        "en": "Read the coefficient before variable n in V = 1n"
+      },
+      {
+        "vi": "So sánh độ dốc khi vận động với lúc nghỉ",
+        "en": "Compare the steepness during exercise against at rest"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\" rx=\"4\"/>\n  <line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"52\" stroke=\"#cbd5e1\" stroke-width=\"0.8\" stroke-dasharray=\"2 2\"/>\n\n  <line x1=\"21\" y1=\"18\" x2=\"21\" y2=\"28\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"21\" y1=\"27\" x2=\"17\" y2=\"31\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"21\" y1=\"27\" x2=\"25\" y2=\"31\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"16\" cy=\"36\" rx=\"4.5\" ry=\"8\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n  <ellipse cx=\"26\" cy=\"36\" rx=\"4.5\" ry=\"8\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.2\"/>\n\n  <rect x=\"34\" y=\"16\" width=\"10\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"0.8\" rx=\"1.5\"/>\n  <rect x=\"34\" y=\"32\" width=\"10\" height=\"16\" fill=\"#2563eb\" rx=\"1\"/>\n  <line x1=\"32\" y1=\"32\" x2=\"34\" y2=\"32\" stroke=\"#2563eb\" stroke-width=\"1\"/>\n\n  <line x1=\"68\" y1=\"16\" x2=\"68\" y2=\"27\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"68\" y1=\"26\" x2=\"63\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"68\" y1=\"26\" x2=\"73\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"62\" cy=\"36\" rx=\"5.5\" ry=\"10\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"1.2\"/>\n  <ellipse cx=\"74\" cy=\"36\" rx=\"5.5\" ry=\"10\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"1.2\"/>\n\n  <rect x=\"84\" y=\"16\" width=\"10\" height=\"32\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"0.8\" rx=\"1.5\"/>\n  <rect x=\"84\" y=\"16\" width=\"10\" height=\"32\" fill=\"#ea580c\" rx=\"1\"/>\n  <line x1=\"84\" y1=\"32\" x2=\"94\" y2=\"32\" stroke=\"#fff7ed\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n\n  <line x1=\"8\" y1=\"48\" x2=\"96\" y2=\"48\" stroke=\"#64748b\" stroke-width=\"1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\" rx=\"4\"/>\n\n  <line x1=\"46\" y1=\"8\" x2=\"46\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"76\" y1=\"8\" x2=\"76\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"40\" x2=\"86\" y2=\"40\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"30\" x2=\"86\" y2=\"30\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"20\" x2=\"86\" y2=\"20\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n  <line x1=\"16\" y1=\"10\" x2=\"86\" y2=\"10\" stroke=\"#e2e8f0\" stroke-width=\"0.7\"/>\n\n  <line x1=\"16\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <polygon points=\"88,48 92,50 88,52\" fill=\"#334155\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"16\" y2=\"8\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n  <polygon points=\"14,8 16,4 18,8\" fill=\"#334155\"/>\n\n  <line x1=\"46\" y1=\"48.5\" x2=\"46\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"76\" y1=\"48.5\" x2=\"76\" y2=\"51.5\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"40\" x2=\"17.5\" y2=\"40\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"30\" x2=\"17.5\" y2=\"30\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"20\" x2=\"17.5\" y2=\"20\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"14.5\" y1=\"10\" x2=\"17.5\" y2=\"10\" stroke=\"#334155\" stroke-width=\"1\"/>\n\n  <line x1=\"46\" y1=\"50\" x2=\"46\" y2=\"40\" stroke=\"#2563eb\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n  <line x1=\"46\" y1=\"40\" x2=\"46\" y2=\"30\" stroke=\"#ea580c\" stroke-width=\"0.9\" stroke-dasharray=\"2 1.5\"/>\n\n  <line x1=\"16\" y1=\"50\" x2=\"76\" y2=\"30\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <line x1=\"16\" y1=\"50\" x2=\"76\" y2=\"10\" stroke=\"#ea580c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n  <circle cx=\"16\" cy=\"50\" r=\"2\" fill=\"#334155\"/>\n  <circle cx=\"46\" cy=\"40\" r=\"2.2\" fill=\"#2563eb\"/>\n  <circle cx=\"76\" cy=\"30\" r=\"2.2\" fill=\"#2563eb\"/>\n  <circle cx=\"46\" cy=\"30\" r=\"2.2\" fill=\"#ea580c\"/>\n  <circle cx=\"76\" cy=\"10\" r=\"2.2\" fill=\"#ea580c\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Khi vận động, mỗi nhịp thở sâu hơn nên lượng khí tăng. Mô hình giả sử V theo n là V = 0,5n lúc nghỉ và V = 1n lúc vận động. Đường vận động có hệ số góc bằng 1 nên dốc hơn lúc nghỉ.",
+    "en": "During exercise, deeper breaths increase air volume each breath. An assumed model of V versus n is V = 0.5n at rest and V = 1n during exercise. The exercise line has slope 1, so it is steeper than at rest."
+  },
+  "check": {
+    "question": {
+      "vi": "Đường V = 0,5n lúc nghỉ có hệ số góc bằng bao nhiêu?",
+      "en": "What is the slope of the rest line V = 0.5n?"
+    },
+    "choices": [
+      {
+        "vi": "n",
+        "en": "n"
+      },
+      {
+        "vi": "0,5",
+        "en": "0.5"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Trong đường thẳng y = ax (a ≠ 0), hệ số góc là số a nhân với biến, nên đường V = 0,5n có hệ số góc là 0,5 (ứng với 0,5 lít khí mỗi nhịp). Chọn n là sai vì n là biến số biểu thị số nhịp thở, không phải hệ số góc.",
+      "en": "In the line y = ax (a ≠ 0), the slope is the number a multiplying the variable, so V = 0.5n has slope 0.5 (representing 0.5 L of air each breath). Choosing n is wrong because n is the variable for the number of breaths, not the slope."
+    }
+  }
+},
+{
+  "id": "s485",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Có 36 g nước H₂O với M = 18 g/mol thì tính được bao nhiêu mol?",
+    "en": "How many moles are in 36 g of water H₂O with M = 18 g/mol?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Cân được 36 g nước H₂O nguyên chất trong cốc thí nghiệm",
+          "en": "Weigh 36 g of pure water H₂O in a lab beaker"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hóa học 8",
+          "en": "Chemistry 8"
+        },
+        "label": {
+          "vi": "Số mol n = m/M, nước H₂O có M = 18 g/mol",
+          "en": "Moles n = m/M, with water H₂O having M = 18 g/mol"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "gold",
+        "badge": {
+          "vi": "Toán 8",
+          "en": "Math 8"
+        },
+        "label": {
+          "vi": "Phân thức đại số A/B có nghĩa khi mẫu B ≠ 0",
+          "en": "An algebraic fraction A/B is defined when denominator B ≠ 0"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "c8-mole",
+        "tone": "peach",
+        "badge": {
+          "vi": "Công thức",
+          "en": "Formula"
+        },
+        "label": {
+          "vi": "Phân thức n = m/18 có mẫu M = 18 ≠ 0",
+          "en": "Fraction n = m/18 has nonzero denominator M = 18 ≠ 0"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "violet",
+        "badge": {
+          "vi": "Tính giá trị",
+          "en": "Evaluation"
+        },
+        "label": {
+          "vi": "Tại m = 36, giá trị phân thức là 36 / 18",
+          "en": "At m = 36, the fraction value is 36 / 18"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Thay m = 36 vào n = m/18 được 2 mol nước",
+          "en": "At m = 36, n = m/18 gives 2 mol of water"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đổi 36 g nước H₂O trong cốc sang số mol",
+        "en": "Convert 36 g of water H₂O in the beaker to moles"
+      },
+      {
+        "vi": "Xem phép chia khối lượng nước trong cốc là một phân thức",
+        "en": "Model dividing the beaker water mass as an algebraic fraction"
+      }
+    ],
+    [
+      {
+        "vi": "Thay M = 18 vào mẫu để lập phân thức cho nước",
+        "en": "Substitute M = 18 into the denominator to form water's fraction"
+      },
+      {
+        "vi": "Thay m = 36 vào tử để tính giá trị phân thức",
+        "en": "Substitute m = 36 into the numerator to evaluate the fraction"
+      }
+    ],
+    [
+      {
+        "vi": "Kiểm tra mẫu 18 ≠ 0 nên phân thức luôn xác định",
+        "en": "Confirm denominator 18 ≠ 0 so the fraction is defined"
+      },
+      {
+        "vi": "Lấy 36 chia cho 18 để tính giá trị phân thức",
+        "en": "Divide 36 by 18 to find the fraction value"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"6\" y1=\"54\" x2=\"94\" y2=\"54\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n\n  \n  <rect x=\"13\" y=\"34\" width=\"20\" height=\"18\" fill=\"#7dd3fc\"/>\n  <line x1=\"13\" y1=\"34\" x2=\"33\" y2=\"34\" stroke=\"#0284c7\" stroke-width=\"1\"/>\n  <path d=\"M12 12 L12 53 L34 53 L34 12\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"12\" y1=\"34\" x2=\"16\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"12\" y1=\"16\" x2=\"15\" y2=\"16\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/>\n\n  \n  <rect x=\"43\" y=\"16\" width=\"20\" height=\"36\" fill=\"#38bdf8\"/>\n  <line x1=\"43\" y1=\"34\" x2=\"63\" y2=\"34\" stroke=\"#0369a1\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"43\" y1=\"16\" x2=\"63\" y2=\"16\" stroke=\"#0284c7\" stroke-width=\"1\"/>\n  <path d=\"M42 12 L42 53 L64 53 L64 12\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <line x1=\"42\" y1=\"34\" x2=\"46\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <line x1=\"42\" y1=\"16\" x2=\"46\" y2=\"16\" stroke=\"#334155\" stroke-width=\"1\"/>\n\n  \n  <line x1=\"83\" y1=\"24\" x2=\"76\" y2=\"34\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"83\" y1=\"24\" x2=\"90\" y2=\"34\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <circle cx=\"83\" cy=\"24\" r=\"6.5\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1\"/>\n  <circle cx=\"76\" cy=\"34\" r=\"4\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1\"/>\n  <circle cx=\"90\" cy=\"34\" r=\"4\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n\n  \n  <rect x=\"6\" y=\"10\" width=\"30\" height=\"14\" rx=\"2\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.2\"/>\n  <rect x=\"36\" y=\"10\" width=\"30\" height=\"14\" rx=\"2\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"1.2\"/>\n\n  \n  <line x1=\"6\" y1=\"30\" x2=\"66\" y2=\"30\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n\n  \n  <rect x=\"21\" y=\"36\" width=\"30\" height=\"14\" rx=\"2\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n\n  \n  <line x1=\"71\" y1=\"28\" x2=\"77\" y2=\"28\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"71\" y1=\"32\" x2=\"77\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n\n  \n  <rect x=\"82\" y=\"15\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#34d399\" stroke=\"#047857\" stroke-width=\"1.2\"/>\n  <circle cx=\"88\" cy=\"21\" r=\"2.2\" fill=\"#047857\"/>\n  <rect x=\"82\" y=\"33\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#34d399\" stroke=\"#047857\" stroke-width=\"1.2\"/>\n  <circle cx=\"88\" cy=\"39\" r=\"2.2\" fill=\"#047857\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Công thức số mol n = m / M với nước H₂O có M = 18 g/mol cho phân thức đại số n = m / 18. Mẫu thức luôn khác 0 vì 18 ≠ 0. Thay m = 36 g vào phân thức được 2 mol nước.",
+    "en": "The mole formula n = m / M for water H₂O with M = 18 g/mol gives the algebraic fraction n = m / 18. Its denominator is nonzero since 18 ≠ 0. Substituting m = 36 g into the fraction yields 2 mol of water."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu chỉ có m = 9 g nước (M = 18 g/mol) thì số mol n bằng bao nhiêu?",
+      "en": "If there is only m = 9 g of water (M = 18 g/mol), what is the number of moles n?"
+    },
+    "choices": [
+      {
+        "vi": "0,5 mol",
+        "en": "0.5 mol"
+      },
+      {
+        "vi": "2 mol",
+        "en": "2 mol"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thay m = 9 vào phân thức n = m / 18 được n = 9 / 18 = 0,5 mol. Chọn 2 mol là sai vì đã chia ngược 18 / 9 = 2 (lấy M chia m, trái công thức n = m / M) hoặc chép nhầm kết quả 2 mol của mẫu 36 g.",
+      "en": "Substituting m = 9 into n = m / 18 gives n = 9 / 18 = 0.5 mol. Choosing 2 mol is wrong because it reverses the division to 18 / 9 = 2 (dividing M by m instead of n = m / M) or copies the 2 mol result from the 36 g sample."
+    }
+  }
+},
+{
+  "id": "s486",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Đứng một chân diện tích S so với đứng hai chân 2S tạo áp suất gấp mấy lần?",
+    "en": "How many times greater is pressure on one foot S than two feet 2S?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "blue",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Người đứng trên nệm khi co một chân thì lún sâu hơn",
+          "en": "A person standing on foam sinks deeper when lifting one foot"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "mint",
+        "badge": {
+          "vi": "Áp suất",
+          "en": "Pressure"
+        },
+        "label": {
+          "vi": "Áp suất p = F/S với F > 0, S > 0",
+          "en": "Pressure p = F/S with F > 0, S > 0"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg-ops",
+        "tone": "violet",
+        "badge": {
+          "vi": "Chia phân thức",
+          "en": "Fraction division"
+        },
+        "label": {
+          "vi": "Chia hai phân thức bằng nhân với phân thức nghịch đảo",
+          "en": "Dividing algebraic fractions means multiplying by the reciprocal"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "gold",
+        "badge": {
+          "vi": "Hai tư thế",
+          "en": "Two stances"
+        },
+        "label": {
+          "vi": "Một chân p₁ = F/S, hai chân p₂ = F/(2S)",
+          "en": "One foot p₁ = F/S, two feet p₂ = F/(2S)"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg-ops",
+        "tone": "peach",
+        "badge": {
+          "vi": "Lập tỉ số",
+          "en": "Ratio"
+        },
+        "label": {
+          "vi": "p₁/p₂ = (F/S)·(2S/F) = 2 (F, S > 0)",
+          "en": "p₁/p₂ = (F/S)·(2S/F) = 2 (F, S > 0)"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p8-pressure",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Thương bằng 2 nên áp suất đứng một chân gấp 2 lần",
+          "en": "The quotient is 2, so one-foot pressure is 2 times greater"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xét lực ép của người lên mặt tiếp xúc khi co chân",
+        "en": "Examine the person's force on the contact area when lifting"
+      },
+      {
+        "vi": "Muốn so sánh độ lún cần chia hai phân thức áp suất",
+        "en": "Comparing the sink depth requires dividing two pressure fractions"
+      }
+    ],
+    [
+      {
+        "vi": "Thay diện tích S và 2S vào công thức cùng lực F",
+        "en": "Substitute areas S and 2S using the same force F"
+      },
+      {
+        "vi": "Nhân phân thức đầu với nghịch đảo phân thức thứ hai",
+        "en": "Multiply the first fraction by the reciprocal of the second"
+      }
+    ],
+    [
+      {
+        "vi": "Diện tích giảm một nửa khi giữ nguyên áp lực F",
+        "en": "Contact area halves while pressing force F stays constant"
+      },
+      {
+        "vi": "Rút gọn nhân tử chung F và S khác 0",
+        "en": "Cancel the common nonzero factors F and S"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\" width=\"100\" height=\"60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"50\" y1=\"6\" x2=\"50\" y2=\"56\" stroke=\"#cbd5e1\" stroke-width=\"0.8\" stroke-dasharray=\"2,2\"/>\n  <line x1=\"4\" y1=\"41\" x2=\"96\" y2=\"41\" stroke=\"#94a3b8\" stroke-width=\"0.6\" stroke-dasharray=\"2,2\"/>\n\n  <g>\n    <line x1=\"25\" y1=\"3\" x2=\"25\" y2=\"11\" stroke=\"#ef4444\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    <polygon points=\"22.5,10 27.5,10 25,13\" fill=\"#ef4444\"/>\n    <circle cx=\"25\" cy=\"18\" r=\"3.5\" fill=\"#3b82f6\"/>\n    <rect x=\"21\" y=\"22.5\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#3b82f6\"/>\n    <line x1=\"23\" y1=\"32.5\" x2=\"17\" y2=\"42\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <line x1=\"27\" y1=\"32.5\" x2=\"33\" y2=\"42\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <polygon points=\"4,41 11,41 11,45 23,45 23,41 27,41 27,45 39,45 39,41 46,41 46,56 4,56\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"0.9\"/>\n    <rect x=\"11\" y=\"42\" width=\"12\" height=\"3\" rx=\"0.8\" fill=\"#1e3a8a\"/>\n    <rect x=\"27\" y=\"42\" width=\"12\" height=\"3\" rx=\"0.8\" fill=\"#1e3a8a\"/>\n    <line x1=\"41.5\" y1=\"41\" x2=\"41.5\" y2=\"45\" stroke=\"#0ea5e9\" stroke-width=\"1.4\"/>\n    <line x1=\"40\" y1=\"41\" x2=\"43\" y2=\"41\" stroke=\"#0ea5e9\" stroke-width=\"0.9\"/>\n    <line x1=\"40\" y1=\"45\" x2=\"43\" y2=\"45\" stroke=\"#0ea5e9\" stroke-width=\"0.9\"/>\n  </g>\n\n  <g>\n    <line x1=\"75\" y1=\"7\" x2=\"75\" y2=\"15\" stroke=\"#ef4444\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    <polygon points=\"72.5,14 77.5,14 75,17\" fill=\"#ef4444\"/>\n    <circle cx=\"75\" cy=\"22\" r=\"3.5\" fill=\"#3b82f6\"/>\n    <rect x=\"71\" y=\"26.5\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#3b82f6\"/>\n    <line x1=\"75\" y1=\"36.5\" x2=\"75\" y2=\"46\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <polyline points=\"77.5,35.5 84,36 83,39.5\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <rect x=\"82\" y=\"38.5\" width=\"5\" height=\"1.8\" rx=\"0.7\" fill=\"#1e3a8a\"/>\n    <polygon points=\"54,41 69,41 69,49 81,49 81,41 96,41 96,56 54,56\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"0.9\"/>\n    <rect x=\"69\" y=\"46\" width=\"12\" height=\"3\" rx=\"0.8\" fill=\"#1e3a8a\"/>\n    <line x1=\"83.5\" y1=\"41\" x2=\"83.5\" y2=\"49\" stroke=\"#e11d48\" stroke-width=\"1.4\"/>\n    <line x1=\"82\" y1=\"41\" x2=\"85\" y2=\"41\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n    <line x1=\"82\" y1=\"49\" x2=\"85\" y2=\"49\" stroke=\"#e11d48\" stroke-width=\"0.9\"/>\n  </g>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\" width=\"100\" height=\"60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n\n  <g>\n    <rect x=\"11\" y=\"14\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n    <line x1=\"8\" y1=\"29\" x2=\"28\" y2=\"29\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n    <rect x=\"13\" y=\"34\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#10b981\" stroke=\"#047857\" stroke-width=\"1\"/>\n    <line x1=\"9\" y1=\"25\" x2=\"27\" y2=\"13\" stroke=\"#ef4444\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  </g>\n\n  <circle cx=\"33\" cy=\"29\" r=\"1.7\" fill=\"#334155\"/>\n\n  <g>\n    <rect x=\"40\" y=\"14\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#10b981\" stroke=\"#047857\" stroke-width=\"1\"/>\n    <rect x=\"52\" y=\"14\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#10b981\" stroke=\"#047857\" stroke-width=\"1\"/>\n    <line x1=\"38\" y1=\"29\" x2=\"64\" y2=\"29\" stroke=\"#334155\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n    <rect x=\"44\" y=\"34\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n    <line x1=\"42\" y1=\"45\" x2=\"60\" y2=\"33\" stroke=\"#ef4444\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  </g>\n\n  <line x1=\"25\" y1=\"19\" x2=\"44\" y2=\"39\" stroke=\"#ef4444\" stroke-width=\"1\" stroke-dasharray=\"2,2\"/>\n\n  <g>\n    <line x1=\"69\" y1=\"26.5\" x2=\"75\" y2=\"26.5\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    <line x1=\"69\" y1=\"31.5\" x2=\"75\" y2=\"31.5\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  </g>\n\n  <g>\n    <rect x=\"79\" y=\"13\" width=\"16\" height=\"32\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"0.9\"/>\n    <rect x=\"81\" y=\"17\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"1\"/>\n    <rect x=\"81\" y=\"31\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"1\"/>\n  </g>\n</svg>"
+  },
+  "note": {
+    "vi": "Áp suất là p = F / S (S > 0). Cùng lực F > 0, đứng một chân cho p₁ = F / S, hai chân cho p₂ = F / (2S). Chia phân thức theo phép nhân nghịch đảo được thương 2.",
+    "en": "Pressure is p = F / S (S > 0). With constant force F > 0, one foot gives p₁ = F / S and two feet give p₂ = F / (2S). Dividing these algebraic fractions by multiplying by the reciprocal yields 2."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu diện tích tiếp xúc tăng gấp ba lên 3S với cùng áp lực F thì tỉ số p₁/p₃ bằng bao nhiêu?",
+      "en": "If the contact area triples to 3S under the same force F, what is the ratio p₁/p₃?"
+    },
+    "choices": [
+      {
+        "vi": "1/3",
+        "en": "1/3"
+      },
+      {
+        "vi": "3",
+        "en": "3"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Ta có p₁/p₃ = (F / S) ÷ (F / (3S)) = (F / S) · (3S / F) = 3 sau khi rút gọn F và S vì F > 0, S > 0. Chọn 1/3 là sai do tính ngược tỉ số p₃/p₁ hoặc quên đảo ngược phân thức F / (3S) khi chia.",
+      "en": "We get p₁/p₃ = (F / S) ÷ (F / (3S)) = (F / S) · (3S / F) = 3 after canceling F and S since F > 0, S > 0. Choosing 1/3 comes from computing the inverted ratio p₃/p₁ or forgetting to invert F / (3S) when dividing."
+    }
+  }
+},
+{
+  "id": "s487",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Tim đập đều 75 nhịp mỗi phút thì một chu kì tim dài mấy giây?",
+    "en": "If a heart beats evenly at 75 beats per minute, how many seconds is one cardiac cycle?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-circulation",
+        "tone": "rose",
+        "badge": {
+          "vi": "Tuần hoàn",
+          "en": "Circulation"
+        },
+        "label": {
+          "vi": "Tim người lớn lúc nghỉ co giãn nhịp nhàng suốt cả phút",
+          "en": "A resting adult heart beats steadily through every minute"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-circulation",
+        "tone": "peach",
+        "badge": {
+          "vi": "Nhịp tim nghỉ",
+          "en": "Resting pulse"
+        },
+        "label": {
+          "vi": "Lúc nghỉ ngơi, tim người trưởng thành đập khoảng 75 lần/phút",
+          "en": "At rest, an adult heart beats about 75 times per minute"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "blue",
+        "badge": {
+          "vi": "Phân thức đại số",
+          "en": "Algebraic fraction"
+        },
+        "label": {
+          "vi": "Một chu kì dài T = 60/n giây với n > 0",
+          "en": "One cycle lasts T = 60/n seconds with n > 0"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-circulation",
+        "tone": "gold",
+        "badge": {
+          "vi": "Đổi sang giây",
+          "en": "Convert to seconds"
+        },
+        "label": {
+          "vi": "1 phút = 60 giây gồm n = 75 chu kì đều",
+          "en": "1 minute = 60 seconds holds n = 75 equal cycles"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "violet",
+        "badge": {
+          "vi": "Giá trị phân thức",
+          "en": "Fraction value"
+        },
+        "label": {
+          "vi": "n = 75 thỏa n > 0 nên T = 60/75 giây",
+          "en": "For n = 75 > 0, T = 60/75 seconds"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "mint",
+        "badge": {
+          "vi": "Chu kì tim",
+          "en": "Cardiac cycle"
+        },
+        "label": {
+          "vi": "Thay n = 75 vào T = 60/n được 0,8 giây",
+          "en": "Substituting n = 75 into T = 60/n gives 0.8 seconds"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đếm số nhịp co giãn của tim nghỉ trong một phút",
+        "en": "Count how many resting heartbeats occur in one minute"
+      },
+      {
+        "vi": "Chia đều 60 giây của một phút cho n nhịp đều",
+        "en": "Divide 60 seconds in one minute evenly by n beats"
+      }
+    ],
+    [
+      {
+        "vi": "Đổi 1 phút thành 60 giây để tính theo giây",
+        "en": "Convert 1 minute into 60 seconds to work in seconds"
+      },
+      {
+        "vi": "Thay n = 75 vào phân thức T = 60/n",
+        "en": "Substitute n = 75 into the fraction T = 60/n"
+      }
+    ],
+    [
+      {
+        "vi": "Lấy 60 chia cho 75 để tính thời gian một chu kì",
+        "en": "Divide 60 by 75 to find one cycle duration"
+      },
+      {
+        "vi": "Rút gọn phân số 60/75 thành 4/5 hay 0,8 giây",
+        "en": "Simplify 60/75 to 4/5 or 0.8 seconds"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#FFF7F5\"/>\n  <path d=\"M 20 42 C 14 37, 9 32, 9 27 C 9 23.5, 12 21, 15 21 C 17.5 21, 19.2 22.5, 20 24.5 C 20.8 22.5, 22.5 21, 25 21 C 28 21, 31 23.5, 31 27 C 31 32, 26 37, 20 42 Z\" fill=\"#E15B64\" stroke=\"#B93844\" stroke-width=\"1.2\"/>\n  <polyline points=\"32,32 34,32 35.5,27 37,36 38.5,32 40,32\" fill=\"none\" stroke=\"#E15B64\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"58\" y=\"4\" width=\"8\" height=\"4\" rx=\"1.5\" fill=\"#D96B52\"/>\n  <rect x=\"60.5\" y=\"8\" width=\"3\" height=\"2\" fill=\"#D96B52\"/>\n  <circle cx=\"62\" cy=\"32\" r=\"22\" fill=\"#FFFFFF\" stroke=\"#D96B52\" stroke-width=\"2\"/>\n  <circle cx=\"62\" cy=\"32\" r=\"18.5\" fill=\"none\" stroke=\"#F6D5CC\" stroke-width=\"1\"/>\n  <path d=\"M 62 13.5 A 18.5 18.5 0 0 1 71.25 48.02\" fill=\"none\" stroke=\"#E15B64\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"62\" y1=\"16.5\" x2=\"62\" y2=\"11.5\" stroke=\"#B93844\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"69.75\" y1=\"18.58\" x2=\"72.25\" y2=\"14.25\" stroke=\"#B93844\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"75.42\" y1=\"24.25\" x2=\"79.75\" y2=\"21.75\" stroke=\"#B93844\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"77.5\" y1=\"32\" x2=\"82.5\" y2=\"32\" stroke=\"#B93844\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"75.42\" y1=\"39.75\" x2=\"79.75\" y2=\"42.25\" stroke=\"#B93844\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"69.75\" y1=\"45.42\" x2=\"72.25\" y2=\"49.75\" stroke=\"#B93844\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"66.79\" cy=\"14.13\" r=\"1.4\" fill=\"#E15B64\"/>\n  <circle cx=\"75.08\" cy=\"18.92\" r=\"1.4\" fill=\"#E15B64\"/>\n  <circle cx=\"79.87\" cy=\"27.21\" r=\"1.4\" fill=\"#E15B64\"/>\n  <circle cx=\"79.87\" cy=\"36.79\" r=\"1.4\" fill=\"#E15B64\"/>\n  <circle cx=\"75.08\" cy=\"45.08\" r=\"1.4\" fill=\"#E15B64\"/>\n  <line x1=\"62\" y1=\"48.5\" x2=\"62\" y2=\"51.5\" stroke=\"#D8B4AA\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <line x1=\"45.5\" y1=\"32\" x2=\"42.5\" y2=\"32\" stroke=\"#D8B4AA\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <line x1=\"62\" y1=\"32\" x2=\"69.5\" y2=\"19.01\" stroke=\"#B93844\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <circle cx=\"62\" cy=\"32\" r=\"2.2\" fill=\"#B93844\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F4F8FF\"/>\n  <rect x=\"12\" y=\"13\" width=\"75\" height=\"6\" rx=\"3\" fill=\"#D7E6FD\"/>\n  <rect x=\"12\" y=\"13\" width=\"15\" height=\"6\" rx=\"3\" fill=\"#3B82F6\"/>\n  <line x1=\"12\" y1=\"10\" x2=\"12\" y2=\"22\" stroke=\"#1E40AF\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"27\" y1=\"10\" x2=\"27\" y2=\"22\" stroke=\"#1E40AF\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"42\" y1=\"10\" x2=\"42\" y2=\"22\" stroke=\"#64748B\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <line x1=\"57\" y1=\"10\" x2=\"57\" y2=\"22\" stroke=\"#64748B\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <line x1=\"72\" y1=\"10\" x2=\"72\" y2=\"22\" stroke=\"#64748B\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n  <line x1=\"87\" y1=\"10\" x2=\"87\" y2=\"22\" stroke=\"#1E40AF\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n  <line x1=\"25\" y1=\"28\" x2=\"25\" y2=\"54\" stroke=\"#94A3B8\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"65\" y1=\"28\" x2=\"65\" y2=\"54\" stroke=\"#10B981\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\"/>\n  <rect x=\"25\" y=\"31\" width=\"50\" height=\"8\" rx=\"2.5\" fill=\"#CBD5E1\"/>\n  <line x1=\"35\" y1=\"31\" x2=\"35\" y2=\"39\" stroke=\"#F4F8FF\" stroke-width=\"1\"/>\n  <line x1=\"45\" y1=\"31\" x2=\"45\" y2=\"39\" stroke=\"#F4F8FF\" stroke-width=\"1\"/>\n  <line x1=\"55\" y1=\"31\" x2=\"55\" y2=\"39\" stroke=\"#F4F8FF\" stroke-width=\"1\"/>\n  <line x1=\"65\" y1=\"31\" x2=\"65\" y2=\"39\" stroke=\"#F4F8FF\" stroke-width=\"1\"/>\n  <rect x=\"25\" y=\"43\" width=\"40\" height=\"8\" rx=\"2.5\" fill=\"#10B981\"/>\n  <line x1=\"35\" y1=\"43\" x2=\"35\" y2=\"51\" stroke=\"#F4F8FF\" stroke-width=\"1\"/>\n  <line x1=\"45\" y1=\"43\" x2=\"45\" y2=\"51\" stroke=\"#F4F8FF\" stroke-width=\"1\"/>\n  <line x1=\"55\" y1=\"43\" x2=\"55\" y2=\"51\" stroke=\"#F4F8FF\" stroke-width=\"1\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Lúc nghỉ ngơi, tim người trưởng thành đập khoảng 75 lần/phút. Đổi 1 phút bằng 60 giây, thời gian một chu kì tim là phân thức đại số T = 60/n (với n > 0). Thay n = 75, ta tính được T = 0,8 giây.",
+    "en": "At rest, an adult heart beats about 75 times per minute. Since 1 minute equals 60 seconds, one cardiac cycle is given by the algebraic fraction T = 60/n (with n > 0). Substituting n = 75 yields T = 0.8 seconds."
+  },
+  "check": {
+    "question": {
+      "vi": "Khi tim đập n = 60 nhịp/phút thì thời gian một chu kì tim T bằng bao nhiêu?",
+      "en": "When a heart beats at n = 60 beats per minute, what is the duration T of one cardiac cycle?"
+    },
+    "choices": [
+      {
+        "vi": "1 giây",
+        "en": "1 second"
+      },
+      {
+        "vi": "3 600 giây",
+        "en": "3,600 seconds"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Thay n = 60 vào phân thức T = 60/n được T = 60/60 = 1 giây. Đáp án 3 600 giây sai vì nhân nhầm 60 × 60 = 3 600 thay vì chia 60 cho n.",
+      "en": "Substituting n = 60 into T = 60/n gives T = 60/60 = 1 second. The choice 3,600 seconds is wrong because it multiplies 60 × 60 = 3,600 instead of dividing 60 by n."
+    }
+  }
+},
+{
+  "id": "s488",
+  "course": "cross",
+  "grade": 8,
+  "title": {
+    "vi": "Khu vườn 200 m² có 600 cây thì mật độ quần thể là bao nhiêu?",
+    "en": "What is the population density of 600 trees in a 200 m² garden?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "b8-populations-communities",
+        "tone": "mint",
+        "badge": {
+          "vi": "Quần thể",
+          "en": "Population"
+        },
+        "label": {
+          "vi": "Mảnh vườn rộng 200 m² có 600 cây xanh cùng sinh sống",
+          "en": "A 200 m² garden plot holds 600 green trees living together"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-populations-communities",
+        "tone": "gold",
+        "badge": {
+          "vi": "Mật độ quần thể",
+          "en": "Population density"
+        },
+        "label": {
+          "vi": "Mật độ D là số cá thể N trên diện tích S",
+          "en": "Density D is individual count N per unit of area S"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "blue",
+        "badge": {
+          "vi": "Phân thức đại số",
+          "en": "Algebraic fraction"
+        },
+        "label": {
+          "vi": "Phân thức D = N/S có nghĩa khi mẫu S ≠ 0",
+          "en": "Algebraic fraction D = N/S is defined when S ≠ 0"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-populations-communities",
+        "tone": "peach",
+        "badge": {
+          "vi": "Số liệu vườn",
+          "en": "Garden data"
+        },
+        "label": {
+          "vi": "Đếm được N = 600 cây, S = 200 m² > 0",
+          "en": "Count N = 600 trees, area S = 200 m² > 0"
+        }
+      },
+      {
+        "lesson": "m8-fractions-alg",
+        "tone": "violet",
+        "badge": {
+          "vi": "Tính giá trị",
+          "en": "Evaluate fraction"
+        },
+        "label": {
+          "vi": "Tính giá trị phân thức tại N = 600, S = 200",
+          "en": "Evaluate the algebraic fraction at N = 600, S = 200"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "b8-populations-communities",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết quả",
+          "en": "Result"
+        },
+        "label": {
+          "vi": "Mật độ quần thể là D = 600/200 = 3 cây/m²",
+          "en": "Population density is D = 600/200 = 3 trees/m²"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Dùng khái niệm mật độ để đo độ dày cây trong vườn",
+        "en": "Use density to measure how crowded trees are in the garden"
+      },
+      {
+        "vi": "Viết tỉ số cây trên diện tích vườn thành phân thức",
+        "en": "Express the ratio of garden trees to area as a fraction"
+      }
+    ],
+    [
+      {
+        "vi": "Xác định hai số liệu N và S của khu vườn",
+        "en": "Identify the two values N and S from the garden"
+      },
+      {
+        "vi": "Thay N và S vào phân thức đại số để tính",
+        "en": "Substitute N and S into the algebraic fraction to evaluate"
+      }
+    ],
+    [
+      {
+        "vi": "Chia đều 600 cây cho 200 m² để tìm mật độ",
+        "en": "Divide 600 trees evenly across 200 m² to find density"
+      },
+      {
+        "vi": "Lấy 600 chia cho 200 để tìm mật độ trên 1 m²",
+        "en": "Divide 600 by 200 to get the density per 1 m²"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f4faf5\"/>\n  <rect x=\"8\" y=\"6\" width=\"84\" height=\"48\" rx=\"2\" fill=\"#e8f5e9\" stroke=\"#2e7d32\" stroke-width=\"1.2\"/>\n  <line x1=\"36\" y1=\"6\" x2=\"36\" y2=\"54\" stroke=\"#66bb6a\" stroke-width=\"0.9\"/>\n  <line x1=\"64\" y1=\"6\" x2=\"64\" y2=\"54\" stroke=\"#66bb6a\" stroke-width=\"0.9\"/>\n  <line x1=\"8\" y1=\"30\" x2=\"92\" y2=\"30\" stroke=\"#66bb6a\" stroke-width=\"0.9\"/>\n  <g fill=\"#795548\">\n    <rect x=\"13.7\" y=\"23\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"21.2\" y=\"16\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"28.7\" y=\"23\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"41.7\" y=\"23\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"49.2\" y=\"16\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"56.7\" y=\"23\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"69.7\" y=\"23\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"77.2\" y=\"16\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"84.7\" y=\"23\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"13.7\" y=\"47\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"21.2\" y=\"40\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"28.7\" y=\"47\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"41.7\" y=\"47\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"49.2\" y=\"40\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"56.7\" y=\"47\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"69.7\" y=\"47\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"77.2\" y=\"40\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n    <rect x=\"84.7\" y=\"47\" width=\"1.6\" height=\"4\" rx=\"0.4\"/>\n  </g>\n  <g fill=\"#2e7d32\" stroke=\"#1b5e20\" stroke-width=\"0.5\">\n    <circle cx=\"14.5\" cy=\"20.5\" r=\"3.2\"/>\n    <circle cx=\"22\" cy=\"13.5\" r=\"3.2\"/>\n    <circle cx=\"29.5\" cy=\"20.5\" r=\"3.2\"/>\n    <circle cx=\"42.5\" cy=\"20.5\" r=\"3.2\"/>\n    <circle cx=\"50\" cy=\"13.5\" r=\"3.2\"/>\n    <circle cx=\"57.5\" cy=\"20.5\" r=\"3.2\"/>\n    <circle cx=\"70.5\" cy=\"20.5\" r=\"3.2\"/>\n    <circle cx=\"78\" cy=\"13.5\" r=\"3.2\"/>\n    <circle cx=\"85.5\" cy=\"20.5\" r=\"3.2\"/>\n    <circle cx=\"14.5\" cy=\"44.5\" r=\"3.2\"/>\n    <circle cx=\"22\" cy=\"37.5\" r=\"3.2\"/>\n    <circle cx=\"29.5\" cy=\"44.5\" r=\"3.2\"/>\n    <circle cx=\"42.5\" cy=\"44.5\" r=\"3.2\"/>\n    <circle cx=\"50\" cy=\"37.5\" r=\"3.2\"/>\n    <circle cx=\"57.5\" cy=\"44.5\" r=\"3.2\"/>\n    <circle cx=\"70.5\" cy=\"44.5\" r=\"3.2\"/>\n    <circle cx=\"78\" cy=\"37.5\" r=\"3.2\"/>\n    <circle cx=\"85.5\" cy=\"44.5\" r=\"3.2\"/>\n  </g>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f5f8ff\"/>\n  <g stroke=\"#1b5e20\" stroke-width=\"0.8\">\n    <rect x=\"6\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#43a047\"/>\n    <rect x=\"13.5\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#43a047\"/>\n    <rect x=\"21\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#43a047\"/>\n    <rect x=\"30.5\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#66bb6a\"/>\n    <rect x=\"38\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#66bb6a\"/>\n    <rect x=\"45.5\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#66bb6a\"/>\n  </g>\n  <line x1=\"6\" y1=\"29\" x2=\"52.5\" y2=\"29\" stroke=\"#1e3a8a\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <rect x=\"6\" y=\"34\" width=\"22\" height=\"10\" rx=\"2\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <rect x=\"30.5\" y=\"34\" width=\"22\" height=\"10\" rx=\"2\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n  <line x1=\"57\" y1=\"29\" x2=\"66\" y2=\"29\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n  <polygon points=\"65,25.5 70,29 65,32.5\" fill=\"#334155\"/>\n  <g stroke=\"#1b5e20\" stroke-width=\"0.8\">\n    <rect x=\"73\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#43a047\"/>\n    <rect x=\"80.5\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#43a047\"/>\n    <rect x=\"88\" y=\"14\" width=\"7\" height=\"10\" rx=\"1.5\" fill=\"#43a047\"/>\n  </g>\n  <line x1=\"73\" y1=\"29\" x2=\"95\" y2=\"29\" stroke=\"#1e3a8a\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n  <rect x=\"73\" y=\"34\" width=\"22\" height=\"10\" rx=\"2\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"0.8\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Mật độ quần thể là phân thức đại số D = N / S với diện tích S > 0 (S ≠ 0). Giả sử khu vườn có N = 600 cây trên S = 200 m² thì D = 600/200 = 3 cây/m².",
+    "en": "Population density is the algebraic fraction D = N / S with area S > 0 (S ≠ 0). For example, assuming a garden has N = 600 trees on S = 200 m² gives D = 600/200 = 3 trees/m²."
+  },
+  "check": {
+    "question": {
+      "vi": "Lô A có 450 cây keo trên 150 m², lô B có 400 cây keo trên 200 m². Ở lô nào cây mọc dày hơn, và vì sao?",
+      "en": "Plot A has 450 acacia trees on 150 m², plot B has 400 on 200 m². On which plot do the trees grow more densely, and why?"
+    },
+    "choices": [
+      {
+        "vi": "Lô B, vì có diện tích lớn hơn",
+        "en": "Plot B, because its area is larger"
+      },
+      {
+        "vi": "Lô A, vì mật độ quần thể lớn hơn",
+        "en": "Plot A, because its population density is higher"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Mật độ D = N/S: lô A là 450/150, lô B là 400/200. Lô A có nhiều cây hơn trên mỗi m² nên cây mọc dày hơn. Chọn lô B là nhầm diện tích lớn với mọc dày; độ dày phải so bằng mật độ, không so bằng diện tích.",
+      "en": "Density D = N/S: plot A is 450/150, plot B is 400/200. Plot A has more trees per m², so its trees grow more densely. Choosing B confuses a larger area with denser growth; compare densities, not areas."
+    }
+  }
+},
+{
+  "id": "s489",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Ở pha trăng bán nguyệt thấy nửa đĩa sáng thì chiếm bao nhiêu phần trăm?",
+    "en": "At quarter moon, half the visible disk is lit, so what percent is that?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p6-moon",
+        "tone": "blue",
+        "badge": {
+          "vi": "KHTN 6 · Pha Mặt Trăng",
+          "en": "Science 6 · Moon Phases"
+        },
+        "label": {
+          "vi": "Phần sáng trên đĩa Mặt Trăng đổi dần theo từng tuần trăng",
+          "en": "The lit part of the Moon's visible disk changes across lunar phases"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-moon",
+        "tone": "gold",
+        "badge": {
+          "vi": "Pha Mặt Trăng",
+          "en": "Moon Phases"
+        },
+        "label": {
+          "vi": "Trăng tròn thấy trọn đĩa sáng, trăng bán nguyệt thấy nửa đĩa",
+          "en": "Full moon shows the whole lit disk, quarter moon shows half"
+        }
+      },
+      {
+        "lesson": "m6-percent",
+        "tone": "mint",
+        "badge": {
+          "vi": "Toán 6 · Phần trăm",
+          "en": "Math 6 · Percent"
+        },
+        "label": {
+          "vi": "Cả đĩa là 100 %, nửa đĩa ứng với phân số 1/2",
+          "en": "The whole disk is 100%, and half the disk is 1/2"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-moon",
+        "tone": "violet",
+        "badge": {
+          "vi": "Đĩa nhìn thấy",
+          "en": "Visible Disk"
+        },
+        "label": {
+          "vi": "Tỉ lệ này tính trên đĩa nhìn thấy, không phải mặt cầu",
+          "en": "This share measures the visible disk, not the whole lunar sphere"
+        }
+      },
+      {
+        "lesson": "m6-percent",
+        "tone": "peach",
+        "badge": {
+          "vi": "Đổi sang phần trăm",
+          "en": "To Percent"
+        },
+        "label": {
+          "vi": "Phân số 1/2 đổi ra 1/2 · 100 % = 50 %",
+          "en": "Converting 1/2 to percent gives 1/2 · 100% = 50%"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "m6-percent",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Trong mô hình, trăng bán nguyệt thấy 50 % đĩa sáng",
+          "en": "In this model, quarter moon shows 50% of the visible disk"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Đối chiếu phần đĩa sáng lúc trăng tròn với bán nguyệt",
+        "en": "Compare the lit disk at full moon and quarter moon"
+      },
+      {
+        "vi": "Biểu diễn phần đĩa sáng đang đổi đó bằng phân số",
+        "en": "Express that changing lit portion of the disk as a fraction"
+      }
+    ],
+    [
+      {
+        "vi": "Phân biệt đĩa tròn nhìn thấy với nửa mặt cầu sáng",
+        "en": "Distinguish the visible circular disk from the lit half sphere"
+      },
+      {
+        "vi": "Lấy 100 % chia cho 2 để đổi 1/2 sang phần trăm",
+        "en": "Divide 100% by 2 to convert 1/2 into a percentage"
+      }
+    ],
+    [
+      {
+        "vi": "Áp dụng mô hình đĩa nhìn thấy cho pha bán nguyệt",
+        "en": "Apply the visible-disk model to the quarter-moon phase"
+      },
+      {
+        "vi": "Chốt kết quả 50 % cho phần đĩa sáng lúc bán nguyệt",
+        "en": "Conclude that 50% of the visible disk is lit"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\" width=\"100\" height=\"60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"48\" stroke=\"#E2E8F0\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/>\n  <circle cx=\"28\" cy=\"30\" r=\"16\" fill=\"#FACC15\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n  <circle cx=\"72\" cy=\"30\" r=\"16\" fill=\"#334155\"/>\n  <path d=\"M 72 14 A 16 16 0 0 1 72 46 Z\" fill=\"#FACC15\"/>\n  <circle cx=\"72\" cy=\"30\" r=\"16\" fill=\"none\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\" width=\"100\" height=\"60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" rx=\"6\" fill=\"#F8FAFC\"/>\n  <rect x=\"25\" y=\"5\" width=\"25\" height=\"50\" fill=\"#E2E8F0\"/>\n  <rect x=\"50\" y=\"5\" width=\"25\" height=\"50\" fill=\"#FACC15\"/>\n  <line x1=\"30\" y1=\"5\" x2=\"30\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"35\" y1=\"5\" x2=\"35\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"40\" y1=\"5\" x2=\"40\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"45\" y1=\"5\" x2=\"45\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"55\" y1=\"5\" x2=\"55\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"65\" y1=\"5\" x2=\"65\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"70\" y1=\"5\" x2=\"70\" y2=\"55\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"10\" x2=\"75\" y2=\"10\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"15\" x2=\"75\" y2=\"15\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"20\" x2=\"75\" y2=\"20\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"25\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"30\" x2=\"75\" y2=\"30\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"35\" x2=\"75\" y2=\"35\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"40\" x2=\"75\" y2=\"40\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"45\" x2=\"75\" y2=\"45\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"25\" y1=\"50\" x2=\"75\" y2=\"50\" stroke=\"#94A3B8\" stroke-width=\"0.6\"/>\n  <line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"55\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <rect x=\"25\" y=\"5\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.2\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Phần sáng Mặt Trăng đổi theo tuần trăng. Giả sử xét đĩa nhìn thấy, trăng tròn sáng 100 % còn bán nguyệt sáng nửa đĩa, tức 50 %. Tỉ lệ này tính trên đĩa 2D, khác với mặt cầu luôn có một nửa được Mặt Trời chiếu sáng.",
+    "en": "The Moon's lit part changes across lunar phases. Assuming the simple visible-disk model, full moon shows 100% lit and quarter moon shows half, or 50%. This percentage measures the 2D visible disk, unlike the full 3D sphere, which always has one half lit by the Sun."
+  },
+  "check": {
+    "question": {
+      "vi": "Nếu nhìn thấy khoảng 1/4 đĩa Mặt Trăng được chiếu sáng thì phần sáng đó chiếm khoảng bao nhiêu phần trăm?",
+      "en": "If about 1/4 of the Moon's visible disk is lit, about what percentage of the disk is lit?"
+    },
+    "choices": [
+      {
+        "vi": "25 %",
+        "en": "25%"
+      },
+      {
+        "vi": "4 %",
+        "en": "4%"
+      }
+    ],
+    "correct": 0,
+    "why": {
+      "vi": "Để đổi tỉ số 1/4 sang tỉ số phần trăm, ta lấy (1 / 4) · 100 % = 25 %. Đáp án 4 % sai vì lấy nhầm mẫu số 4 rồi ghép ký hiệu % thay vì nhân 1/4 với 100 %.",
+      "en": "To convert the fraction 1/4 to a percentage, calculate (1 / 4) · 100% = 25%. Choosing 4% is wrong because it takes the denominator 4 and attaches the % sign instead of multiplying 1/4 by 100%."
+    }
+  }
+},
+{
+  "id": "s490",
+  "course": "cross",
+  "grade": 6,
+  "title": {
+    "vi": "Thước giả sử có ĐCNN 5 mm thì số đo nào đọc được giữa 123 mm hay 125 mm?",
+    "en": "On an assumed 5 mm ruler, can you read 123 mm or 125 mm?"
+  },
+  "rows": [
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "mint",
+        "badge": {
+          "vi": "Hiện tượng",
+          "en": "Phenomenon"
+        },
+        "label": {
+          "vi": "Dùng thước giả sử có ĐCNN 5 mm đo chiều dài vật",
+          "en": "An assumed ruler with 5 mm divisions measures an object"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "blue",
+        "badge": {
+          "vi": "Đo độ dài",
+          "en": "Length"
+        },
+        "label": {
+          "vi": "Số đo đọc theo vạch chia gần nhất cách đều 5 mm",
+          "en": "Readings follow the nearest ruler mark spaced every 5 mm"
+        }
+      },
+      {
+        "lesson": "m6-divisibility",
+        "tone": "gold",
+        "badge": {
+          "vi": "Chia hết",
+          "en": "Divisibility"
+        },
+        "label": {
+          "vi": "Số chia hết cho 5 tận cùng bằng 0 hoặc 5",
+          "en": "Numbers divisible by 5 end in 0 or 5"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "violet",
+        "badge": {
+          "vi": "Vạch thước",
+          "en": "Scale marks"
+        },
+        "label": {
+          "vi": "Vạch thước giả sử 0, 5, 10... mm chia hết cho 5",
+          "en": "Its assumed marks 0, 5, 10... mm are divisible by 5"
+        }
+      },
+      {
+        "lesson": "m6-divisibility",
+        "tone": "peach",
+        "badge": {
+          "vi": "Xét tận cùng",
+          "en": "Last digit"
+        },
+        "label": {
+          "vi": "125 tận cùng 5 chia hết cho 5, còn 123 thì không",
+          "en": "125 ends in 5 (divisible by 5), while 123 does not"
+        }
+      }
+    ],
+    [
+      {
+        "lesson": "p6-measuring",
+        "tone": "rose",
+        "badge": {
+          "vi": "Kết luận",
+          "en": "Conclusion"
+        },
+        "label": {
+          "vi": "Thước giả sử ĐCNN 5 mm đọc được 125 mm, loại 123 mm",
+          "en": "This assumed 5 mm ruler reads 125 mm, not 123 mm"
+        }
+      }
+    ]
+  ],
+  "captions": [
+    [
+      {
+        "vi": "Xem cách đọc kết quả trên thước giả sử ĐCNN 5 mm",
+        "en": "Check how to read the assumed 5 mm ruler"
+      },
+      {
+        "vi": "Nhớ dấu hiệu chia hết cho 5 với bước chia 5 mm",
+        "en": "Recall the divisibility rule for 5 with 5 mm steps"
+      }
+    ],
+    [
+      {
+        "vi": "Liệt kê các vạch chia liên tiếp cách nhau 5 mm",
+        "en": "List consecutive scale marks spaced 5 mm apart"
+      },
+      {
+        "vi": "Kiểm tra chữ số tận cùng của 125 và 123",
+        "en": "Check the last digit of 125 and 123"
+      }
+    ],
+    [
+      {
+        "vi": "Đối chiếu vạch thước để chọn số đo hợp lệ",
+        "en": "Match ruler marks to pick the valid reading"
+      },
+      {
+        "vi": "Chọn số chia hết cho 5 và loại số không chia hết",
+        "en": "Keep the multiple of 5 and drop the non-multiple"
+      }
+    ]
+  ],
+  "art": {
+    "1-0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <rect x=\"18\" y=\"34\" width=\"64\" height=\"18\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <line x1=\"30\" y1=\"34\" x2=\"30\" y2=\"45\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <line x1=\"40\" y1=\"34\" x2=\"40\" y2=\"42\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <line x1=\"50\" y1=\"34\" x2=\"50\" y2=\"45\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <line x1=\"60\" y1=\"34\" x2=\"60\" y2=\"45\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n  <line x1=\"70\" y1=\"34\" x2=\"70\" y2=\"45\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <rect x=\"30\" y=\"16\" width=\"30\" height=\"10\" rx=\"1.5\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.2\"/>\n  <line x1=\"30\" y1=\"26\" x2=\"30\" y2=\"34\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"2,1.5\"/>\n  <line x1=\"60\" y1=\"26\" x2=\"60\" y2=\"34\" stroke=\"#16a34a\" stroke-width=\"1.4\"/>\n  <circle cx=\"60\" cy=\"34\" r=\"2.4\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"0.8\"/>\n  <line x1=\"56\" y1=\"30\" x2=\"56\" y2=\"37\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"1.5,1.5\"/>\n  <circle cx=\"56\" cy=\"29\" r=\"2.6\" fill=\"#f97316\" stroke=\"#dc2626\" stroke-width=\"0.9\"/>\n</svg>",
+    "1-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\">\n  <rect x=\"0\" y=\"0\" width=\"100\" height=\"60\" fill=\"#f8fafc\"/>\n  <line x1=\"12\" y1=\"32\" x2=\"88\" y2=\"32\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n  <polygon points=\"88,29 94,32 88,35\" fill=\"#475569\"/>\n  <line x1=\"20\" y1=\"26\" x2=\"20\" y2=\"38\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <line x1=\"35\" y1=\"26\" x2=\"35\" y2=\"38\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <line x1=\"50\" y1=\"26\" x2=\"50\" y2=\"38\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <line x1=\"65\" y1=\"26\" x2=\"65\" y2=\"38\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <line x1=\"80\" y1=\"26\" x2=\"80\" y2=\"38\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <circle cx=\"20\" cy=\"32\" r=\"2.8\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"0.8\"/>\n  <circle cx=\"35\" cy=\"32\" r=\"2.8\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"0.8\"/>\n  <circle cx=\"50\" cy=\"32\" r=\"2.8\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"0.8\"/>\n  <circle cx=\"65\" cy=\"32\" r=\"2.8\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"0.8\"/>\n  <circle cx=\"80\" cy=\"32\" r=\"2.8\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"0.8\"/>\n  <circle cx=\"58\" cy=\"32\" r=\"2.6\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"0.8\"/>\n  <line x1=\"54.8\" y1=\"28.8\" x2=\"61.2\" y2=\"35.2\" stroke=\"#991b1b\" stroke-width=\"1.4\"/>\n  <line x1=\"54.8\" y1=\"35.2\" x2=\"61.2\" y2=\"28.8\" stroke=\"#991b1b\" stroke-width=\"1.4\"/>\n</svg>"
+  },
+  "note": {
+    "vi": "Kết quả đo độ dài luôn đọc theo vạch chia gần nhất ứng với ĐCNN của thước. Với thước giả sử ĐCNN 5 mm, nhờ dấu hiệu chia hết cho 5 (tận cùng 0 hoặc 5), ta đọc được 125 mm và không đọc 123 mm.",
+    "en": "Length readings always follow the nearest ruler mark set by its smallest division. On an assumed 5 mm ruler, using the divisibility rule for 5 (ending in 0 or 5), you can read 125 mm and not 123 mm."
+  },
+  "check": {
+    "question": {
+      "vi": "Một thước có ĐCNN là 2 mm (các vạch chia 0, 2, 4, 6... mm). Kết quả nào dưới đây đọc đúng theo vạch chia của thước?",
+      "en": "A ruler has a smallest division of 2 mm (marks at 0, 2, 4, 6... mm). Which reading below matches a mark on this ruler?"
+    },
+    "choices": [
+      {
+        "vi": "47 mm",
+        "en": "47 mm"
+      },
+      {
+        "vi": "46 mm",
+        "en": "46 mm"
+      }
+    ],
+    "correct": 1,
+    "why": {
+      "vi": "Thước có ĐCNN 2 mm chỉ có các vạch chia là bội của 2, tức số mm chia hết cho 2 (chữ số tận cùng là 0, 2, 4, 6, 8), nên 46 mm tận cùng là 6 đọc được. Số 47 mm sai vì 47 tận cùng là 7, là số lẻ không chia hết cho 2 nên không nằm trên vạch chia nào của thước.",
+      "en": "A ruler with 2 mm divisions only has marks that are multiples of 2, meaning mm values divisible by 2 (ending in 0, 2, 4, 6, or 8), so 46 mm (ending in 6) can be read. 47 mm is wrong because 47 ends in 7, an odd number not divisible by 2, so it falls between marks."
     }
   }
 }
