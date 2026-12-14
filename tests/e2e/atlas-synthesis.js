@@ -8,7 +8,7 @@ const L = require('./lib');
     await L.pickProfile(page,'p7');
     await page.evaluate(()=>{
       window.testProfiles={3:'p3',7:'p7'};
-      for(const g of [4,5,6,8,9]) {
+      for(const g of [1,2,4,5,6,8,9]) {
         const p=KL.store.createProfile('Test '+g,g);
         window.testProfiles[g]=p.id;
       }
