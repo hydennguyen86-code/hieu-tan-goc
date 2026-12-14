@@ -95,6 +95,7 @@
       if (root.console) root.console.error(e);
       main.appendChild(h('div.fb.fb-no', null, h('p', { text: 'Lỗi hiển thị / Display error: ' + (e && e.message) })));
     }
+    if (KL.focus) KL.focus.afterRoute(main, r);   // touch screens: an open lesson, today page or test shows only that work
     root.scrollTo(0, 0);
     main.focus({ preventScroll: true });
   };

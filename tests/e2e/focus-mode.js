@@ -3,7 +3,8 @@
  *     keeps the lesson on screen and asks; a link out of the app asks; the whole lesson can be done with "Next question".
  *     The question's picture stays on screen while the child scrolls to the answers.
  *  2. iPad (768×1024, touch), grade 7: practice shows 1 question at a time, the step's Next appears on the last one; a full lesson runs.
- *  3. Desktop (mouse): unchanged, the header stays and every question is on the page.
+ *  3. "Hôm nay học gì?" skill practice (iPhone) and a mock test (iPad): one question per screen, guarded, normal again at the result.
+ *  4. Desktop (mouse): unchanged, the header stays and every question is on the page.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core [CHROME_PATH=<chrome>] node tests/e2e/focus-mode.js
  */
 'use strict';
@@ -22,7 +23,7 @@ async function phone() {
     await L.waitStep(page, 'hook');
     check(await focusOn(page), 'phone: focus mode is on in a lesson');
     check(!(await page.isVisible('#header')), 'phone: the app header is hidden');
-    check(!(await page.locator('.lesson-titlebar a[href="#/home"]').count()), 'phone: no one-tap home link in the title bar');
+    check(!(await page.locator('.lesson-titlebar a[href="#/home"]:visible').count()), 'phone: no one-tap home link in the title bar');
     await L.assertNoHScroll(page, 'focus hook@375');
 
     // Exit asks; "Keep learning" stays
@@ -116,4 +117,71 @@ async function desktop() {
   } finally { await browser.close(); }
 }
 
-(async () => { await phone(); await tablet(); await desktop(); })().catch((e) => { console.error(e); process.exit(1); });
+async function today() {
+  const { browser, page, errors } = await L.open(touch({ width: 375, height: 812 }));
+  try {
+    await L.pickProfile(page, 'p3');
+    const skill = await page.evaluate(() => { const T = KL.today, p = KL.store.active(); return T.placementPlan(T.courseOf(p))[0].skill; });
+    await page.goto(URL + '#/today/skill/' + skill); await page.waitForSelector('[data-view="today-skill"] .question');
+    check(await focusOn(page), 'today: skill practice shows only itself');
+    check(!(await page.isVisible('#header')), 'today: header hidden');
+    const items = await page.evaluate(() => KL.store.active().today.session.items);
+    const qs = await page.evaluate((list) => list.map((it) => KL.guard.findQuestion(it.lesson, it.q).q), items);
+    check(await page.locator('.today-path > .q-wrap:visible').count() === 1, 'today: one question on screen');
+    check(!(await page.isVisible('[data-act="q-next"]')), 'today: "Next question" waits for an answer');
+    await page.goBack();   // swipe back
+    await page.waitForSelector('[data-view="focus-ask"]');
+    check(await page.isVisible('[data-view="today-skill"]'), 'today: swipe back keeps the page');
+    await page.click('[data-act="focus-stay"]');
+    for (let i = 0; i < qs.length; i++) {
+      if (i) { await page.click('[data-act="q-next"]:visible'); }
+      check((await page.textContent('.focus-pager-count')).trim() === (i + 1) + '/' + qs.length, 'today: counter ' + (i + 1));
+      await L.answer(page, items[i].lesson, 'skill', qs[i], 'right');
+    }
+    await page.waitForSelector('[data-skill-done]');
+    await page.waitForFunction(() => !document.documentElement.hasAttribute('data-focus'));
+    check(await page.isVisible('#header'), 'today: header back on the result');
+    check(await page.locator('.today-path > .q-wrap:visible').count() === qs.length, 'today: every question back on the result page');
+    check(!errors.length, errors.join('\n'));
+    console.log('ĐẠT  Hôm nay học gì? (iPhone): từng câu một, vuốt lùi hỏi lại, xong thì trở lại bình thường');
+  } finally { await browser.close(); }
+}
+
+async function mock() {
+  const { browser, page, errors } = await L.open(touch({ width: 768, height: 1024 }));
+  try {
+    await L.pickProfile(page, 'p7');
+    await page.evaluate((at) => { const off = at - Date.now(); KL.now = () => new Date(Date.now() + off); }, new Date('2027-01-15T08:00:00').getTime());
+    const id = await page.evaluate(() => { const M = KL.mockExams, p = KL.store.active(); return M.all().find((e) => e.grade === p.grade && M.status(p, e) !== 'locked').id; });
+    await page.goto(URL + '#/mock/' + id); await page.waitForSelector('[data-view="mock-intro"]');
+    check(!(await focusOn(page)), 'mock: the intro is the normal app');
+    await page.click('[data-act="mock-start"]'); await page.waitForSelector('[data-role="mock-timer"]');
+    check(await focusOn(page), 'mock: the test in progress shows only itself');
+    check(await page.locator('.semester-question:visible').count() === 1, 'mock: one question on screen');
+    check(!(await page.isVisible('[data-act="mock-submit"]')), 'mock: Submit only on the last question');
+    const plan = await page.evaluate((x) => {
+      const M = KL.mockExams, exam = M.get(x), cur = M.record(KL.store.active(), x).current;
+      return M.items(exam).map((it, i) => M.order(cur, i, it.question).indexOf(it.question.options.findIndex((o) => o.correct)));
+    }, id);
+    const total = await page.locator('.semester-question').count();
+    // skip ahead without answering, try to submit: the first unanswered question comes back on screen
+    for (let i = 1; i < total; i++) await page.click('[data-act="q-next"]:visible');
+    await page.click('[data-act="mock-submit"]');
+    await page.waitForSelector('.mock-warn');
+    await page.waitForSelector('[data-semester-question="1"]:visible');
+    for (let i = 0; i < plan.length; i++) {
+      await page.locator('[data-semester-question="' + (i + 1) + '"] input[type="radio"]').nth(plan[i]).check();
+      if (i < total - 1) await page.click('[data-act="q-next"]:visible');
+    }
+    while (await page.isVisible('[data-act="q-next"]')) await page.click('[data-act="q-next"]:visible');   // written part, if any
+    await page.click('[data-act="mock-submit"]');
+    await page.waitForSelector('[data-role="mock-result"]:not([hidden])');
+    await page.waitForFunction(() => !document.documentElement.hasAttribute('data-focus'));
+    check(await page.isVisible('#header'), 'mock: header back with the score');
+    check(await page.locator('.semester-question:visible').count() === total, 'mock: every question back for the review');
+    check(!errors.length, errors.join('\n'));
+    console.log('ĐẠT  Đề thi thử (iPad): từng câu một, Nộp bài ở câu cuối, câu bỏ trống quay lại, có điểm thì trở lại bình thường');
+  } finally { await browser.close(); }
+}
+
+(async () => { await phone(); await tablet(); await today(); await mock(); await desktop(); })().catch((e) => { console.error(e); process.exit(1); });

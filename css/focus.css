@@ -133,3 +133,18 @@ html[data-focus="lesson"] .opt-has-pic .opt-text { text-align: center; }
   html[data-focus="lesson"] .question:has(> .figure) > .q-extra { grid-column: 2; }
   html[data-focus="lesson"] .question > .figure .kl-svg { max-height: 55vh; }
 }
+
+/* Today pages and the mock test: "Previous / 2 of 8 / Next" right under the question on screen. */
+.focus-pager { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: 1rem 0 .5rem; }
+.focus-pager .btn { min-height: 52px; padding-inline: 1.2rem; }
+.focus-pager .btn-primary { margin-left: auto; font-size: 1.05rem; }
+.focus-pager-count { font-weight: 800; color: var(--subj, #6d28d9); }
+html[data-focus="lesson"] .today-path > .q-wrap > .q-num { display: none; }
+html[data-focus="lesson"] .page-banner { min-height: 0; padding: .55rem .8rem; margin-bottom: .6rem; border-radius: 18px; }
+html[data-focus="lesson"] .page-banner .page-emblem,
+html[data-focus="lesson"] .page-banner p { display: none; }
+html[data-focus="lesson"] .page-banner h1 { font-size: clamp(1rem, 3.6vw, 1.3rem); }
+html[data-focus="lesson"] .page-banner-actions { margin-left: auto; flex-basis: auto; }
+html[data-focus="lesson"] .mock-timer-bar { position: sticky; top: max(.35rem, env(safe-area-inset-top)); z-index: 15; }
+html[data-focus="lesson"] .semester-question > .figure .kl-svg { max-height: 30vh; width: auto; max-width: 100%; margin-inline: auto; display: block; }
+html[data-focus="lesson"] .semester-question { scroll-margin-top: 5rem; }
