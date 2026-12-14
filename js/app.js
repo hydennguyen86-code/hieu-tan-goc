@@ -58,6 +58,7 @@
   };
 
   app.route = function () {
+    if (KL.focus && KL.focus.blockRoute()) return;   // focus mode: leaving an open lesson asks first (js/focus.js)
     var main = doc.getElementById('view'), r = parseHash(), p = KL.store.active();
     ui.destroyWidgets();
     if (KL.speak) KL.speak.stop();   // leaving a screen silences it
