@@ -16,7 +16,7 @@ const drivers = require('./drivers-3');
 const id = 'm3-chance';
 const examId = 'toan3-t5';
 const missedExamQuestion = 't3-possible';
-const wrong = ['c-kind', 'p-kind', 'p-few', 'p-make', 'a-self'];
+const wrong = ['c-kind', 'p-kind', 'p-few', 'p-cards', 'p-make', 'a-self'];
 const viewport = process.env.VIEWPORT || 'phone';
 const done = '[data-view="lesson-done"]';
 process.env.SHOTS ||= fs.mkdtempSync(path.join(os.tmpdir(), 'toan3-xac-suat-'));
@@ -53,10 +53,10 @@ function progress(page) {
   }, id);
 }
 
-async function repairMistakes(page, lesson, errors) {
+async function repairMistakes(page, lesson, errors, open) {
   await page.click('[data-nav="mistakes"]');
   const mistakes = page.locator('[data-view="mistakes"]');
-  for (const qid of wrong) await mistakes.locator('[data-mistake="' + id + ':' + qid + '"]').waitFor();
+  for (const qid of open) await mistakes.locator('[data-mistake="' + id + ':' + qid + '"]').waitFor();
   await checkLayout(page, errors, 'Lỗi hay sai');
   await mistakes.locator('[data-lesson="' + id + '"] [data-act="drill"]').click();
   const questions = [...lesson.steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question),
@@ -64,10 +64,10 @@ async function repairMistakes(page, lesson, errors) {
   const drill = page.locator('[data-view="drill"]');
   await drill.locator('.question').first().waitFor();
   const ids = await drill.locator('.question').evaluateAll((els) => els.map((el) => el.dataset.qid));
-  assert.deepEqual(ids.sort(), [...wrong].sort(), 'the drill contains all five mistakes');
+  assert.deepEqual(ids.sort(), [...open].sort(), 'the drill contains every open mistake');
   for (const qid of ids) await L.answer(page, id, 'drill', questions.find((q) => q.id === qid), 'right');
   await drill.locator('[data-drill-done]').waitFor();
-  assert.deepEqual((await progress(page)).open, [], 'all five mistakes were repaired');
+  assert.deepEqual((await progress(page)).open, [], 'every open mistake was repaired');
   await checkLayout(page, errors, 'mistakes drill');
   await shot(page, 'drill');
 }
@@ -179,7 +179,7 @@ async function takeMayExam(page, errors) {
     await page.removeLocatorHandler(rating);
     assert.equal(seenCards.size, lesson.steps.review.cards.length, 'checked every flashcard while open');
 
-    // Four scored first-try misses leave 8/12, below 70%. Retake through the built-in redo button.
+    // Five scored first-try misses leave 9/14 (64%), below 70%. Since v4 the lesson has 14 scored questions, so four misses passed. Retake through the built-in redo button.
     await page.locator(done + '[data-passed="0"]').waitFor();
     assert.deepEqual((await progress(page)).open.sort(), [...wrong].sort());
     await page.click('[data-act="redo"]');
@@ -196,11 +196,14 @@ async function takeMayExam(page, errors) {
     assert.equal(completed.status, 'done');
     assert.equal(completed.passed, true);
     assert.deepEqual(completed.stepsDone.slice().sort(), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review'].sort());
-    assert.deepEqual(completed.open.sort(), [...wrong].sort(), 'all five mistakes are still queued after reload');
+    // The redo answered practice and apply right on the first try, which repairs those mistakes (#115). The why-step
+    // check is not part of the redo, so its mistake stays open until the mistakes drill, after a reload too.
+    const stillOpen = ['c-kind'];
+    assert.deepEqual(completed.open.sort(), stillOpen, 'only the why-step mistake is still queued after the redo and reload');
     await checkLayout(page, errors, 'lesson done after reload');
     await shot(page, 'done');
 
-    await repairMistakes(page, lesson, errors);
+    await repairMistakes(page, lesson, errors, stillOpen);
     await takeMayExam(page, errors);
     assert.deepEqual(errors, []);
   } finally {

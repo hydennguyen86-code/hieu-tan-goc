@@ -39,7 +39,8 @@ async function open(opts) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error' && !/phet\.colorado\.edu|youtube\.com|net::ERR_(INTERNET|NAME|TUNNEL|PROXY|CONNECTION|CERT)/.test(m.text() + ' ' + (m.location().url || ''))) errors.push('console: ' + m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  page.on('requestfailed', (r) => { if (r.url().startsWith('file:')) errors.push('requestfailed: ' + r.url()); });
+  // ERR_ABORTED: the page moved on (reload, new hash) while a font was still loading; nothing is missing
+  page.on('requestfailed', (r) => { const why = (r.failure() || {}).errorText || ''; if (r.url().startsWith('file:') && !/ERR_ABORTED/.test(why)) errors.push('requestfailed: ' + r.url() + ' ' + why); });
   await page.goto('file://' + path.join(ROOT, 'index.html') + (opts.hash || ''));
   await page.waitForSelector('html[data-ready="1"]');
   return { browser, context, page, errors };
@@ -195,6 +196,18 @@ async function answer(page, lessonId, where, q, mode) {
   void lessonId; void where;
 }
 
+/** One question per screen (focus mode on touch screens, grades 1–2): "Next question" brings q on screen.
+ *  False when q is already answered (a step the learner comes back to opens on its last question): nothing to do. */
+async function nextQuestion(page, q) {
+  const box = page.locator('.question[data-qid="' + q.id + '"]');
+  if ((await box.getAttribute('data-done')) === '1') return false;
+  if (await box.isVisible()) return true;
+  const btn = page.locator('[data-act="q-next"]:visible');
+  if (await btn.count()) await btn.first().click();
+  await box.waitFor({ state: 'visible' });
+  return true;
+}
+
 /** Walk a whole lesson through the UI. opts: { wrong: [question ids answered wrong first], rating: 'good', onStep(step) async hook, explore(page) async custom driver }.
  *  Ends on the "done" screen. Returns the lesson data read from the page. */
 async function runLesson(page, id, opts) {
@@ -217,23 +230,27 @@ async function runLesson(page, id, opts) {
   await hookFn('explore'); await next(page);
 
   await waitStep(page, 'why');
-  for (let guard = 0; guard < 40; guard++) {
+  // Focus mode and grades 1–2 open the chain piece by piece: a check appears once the chain before it is read, so open and answer in turn.
+  const checks = lesson.steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question), answered = new Set();
+  for (let guard = 0; guard < 80; guard++) {
     const more = page.locator('[data-act="chain-next"]:visible');
-    if (!(await more.count())) break;
-    await more.first().click();
+    if (await more.count()) { await more.first().click(); continue; }
+    const q = checks.find((c) => !answered.has(c.id));
+    if (!q || !(await page.locator('.question[data-qid="' + q.id + '"]').isVisible())) break;
+    await answer(page, id, 'why', q, mode(q)); answered.add(q.id);
   }
-  for (const b of lesson.steps.why.blocks) if (b.type === 'check') await answer(page, id, 'why', b.question, mode(b.question));
+  for (const q of checks) if (!answered.has(q.id)) await answer(page, id, 'why', q, mode(q));
   await hookFn('why'); await next(page);
 
   await waitStep(page, 'summary');
   await hookFn('summary'); await next(page);
 
   await waitStep(page, 'practice');
-  for (const q of lesson.steps.practice.questions) await answer(page, id, 'practice', q, mode(q));
+  for (const q of lesson.steps.practice.questions) { if (await nextQuestion(page, q)) await answer(page, id, 'practice', q, mode(q)); }
   await hookFn('practice'); await next(page);
 
   await waitStep(page, 'apply');
-  for (const q of lesson.steps.apply.questions) await answer(page, id, 'apply', q, mode(q));
+  for (const q of lesson.steps.apply.questions) { if (await nextQuestion(page, q)) await answer(page, id, 'apply', q, mode(q)); }
   await hookFn('apply'); await next(page);
 
   await waitStep(page, 'review');
@@ -258,4 +275,4 @@ async function forward(url, init, tries = 4) {
     catch (e) { if (!again || i >= tries) throw e; await new Promise((r) => setTimeout(r, 150 * i)); }
   }
 }
-module.exports = { reveal, forward, wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };
+module.exports = { nextQuestion, reveal, forward, wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };

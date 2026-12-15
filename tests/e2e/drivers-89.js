@@ -275,7 +275,7 @@ D['m8-word-problems'] = async function (page) {
   await slideTo(page, ranges.nth(0), 2);
   await waitTask(page, 'delay');
   const vCar = +(await ranges.nth(1).inputValue());
-  const svg = await svgOf(page, '0 0 400 300');
+  const svg = await svgOf(page, '0 0 400 336');
   const placed = {};
   for (const want of ['bike', 'car']) {
     const g = await page.evaluate((a) => {

@@ -49,6 +49,9 @@
     var gate = function () { return null; };  // returns a Bi message when the step is not finished yet
     // Grades 1–2 (docs/LOP1-LOP2.md): the screen is read aloud after a tap, one main task is visible at a time.
     var early = KL.isEarly(p.grade);
+    // Focus mode (touch screens, js/focus.js): one question per screen and the why-chain opens step by step, as in grades 1–2.
+    var paged = early || !!(KL.focus && KL.focus.paged());
+    var navSync = function () {};   // focus mode: shows the step's own "Next" only once the last question is on screen
     var script = function () { return []; };  // what "Listen again" reads on this screen
     var scriptTag = function () { return null; };   // 'q:<id>' when that is a question (anti-guessing clock, KL.speak)
     /** One reading at a time (a new one cuts the old): whatever appears together is read in ONE call. */
@@ -124,12 +127,12 @@
          *  caller reads it together with what the child just opened, in one reading. */
         function refresh() {
           var fresh = { say: [], tag: null };
-          if (!early) return fresh;
+          if (!paged) return fresh;
           var open = true;
           units.forEach(function (u) {
             var was = !u.el.hidden;
             u.el.hidden = !open;
-            if (open && !was) { fresh.say = fresh.say.concat(u.say()); if (u.tag) fresh.tag = u.tag; }
+            if (open && !was) { fresh.say = fresh.say.concat(u.say()); if (u.tag) fresh.tag = u.tag; if (!fresh.el) fresh.el = u.el; }
             if (open && !u.isDone()) open = false;
           });
           return fresh;
@@ -154,6 +157,7 @@
               shown++; draw();
               var fresh = refresh();   // the item just opened + whatever appears with it (a callout, the next question), read as one
               sayNow([textOf(b.items[shown - 1])].concat(fresh.say), fresh.tag);
+              bringIntoView(ol.lastElementChild);
             } });
             if (!already) pending++;
             var counted = already;
@@ -178,6 +182,7 @@
                 pending--;
                 var fresh = refresh();   // "Right!" + feedback, then whatever the answer unlocks, as one reading
                 if (fresh.say.length && qel.klLastSaid) { qel.klSpoken = true; sayNow(qel.klLastSaid.concat(fresh.say), fresh.tag); }
+                if (fresh.el) root.setTimeout(function () { bringIntoView(fresh.el); }, 900);   // after the child has seen the feedback
               }
             } });
             unit(qel, function () { return !!(rec.checks[q.id] && rec.checks[q.id].done); }, function () { return qel.klScript(); }, { task: true, tag: qel.klTag });
@@ -261,6 +266,15 @@
       }
     };
 
+    var stepNext = null;
+    /** Focus mode: the piece that just appeared slides into view, so the child does not have to scroll to find it. */
+    function bringIntoView(el) {
+      if (early || !paged || !el || !el.isConnected || !el.scrollIntoView) return;
+      var r = el.getBoundingClientRect(), vh = root.innerHeight || 0;
+      if (r.top >= 0 && r.bottom <= vh) return;
+      el.scrollIntoView({ behavior: 'smooth', block: r.height > vh * .8 ? 'start' : 'center' });
+    }
+    function toTop() { var bar = main.querySelector('.step-title'); if (bar && bar.scrollIntoView) bar.scrollIntoView({ block: 'start' }); }
     /** A chain item or key point: plain Bi, or a picture card { text, svg, alt } (picture first, words under it). */
     function textOf(it) { return it && it.text ? it.text : it; }
     function picBody(it) {
@@ -282,9 +296,11 @@
           if (r.done && !before) { pending--; if (nextBtn) nextBtn.hidden = false; }
         } });
         // grades 1–2: one question per screen, "Next question" moves on (and reads the new one: the child just tapped)
-        if (early && i < questions.length - 1) nextBtn = ui.button(t('earlyNextQ'), { kind: 'primary', icon: 'next', act: 'q-next', onClick: function () { show(i + 1); sayNow(qels[i + 1].klScript(), qels[i + 1].klTag); } });
+        if (paged && i < questions.length - 1) nextBtn = ui.button(t('earlyNextQ'), { kind: 'primary', icon: 'next', act: 'q-next', onClick: function () { show(i + 1); sayNow(qels[i + 1].klScript(), qels[i + 1].klTag); if (!early) toTop(); } });
         if (nextBtn) nextBtn.hidden = !isDone(q);
-        var wrap = h('div.q-wrap', { 'data-q-index': String(i) }, [h('span.q-num', { text: early ? (i + 1) + '/' + questions.length : String(i + 1) }), qel, nextBtn ? h('div.row.center.q-next-row', null, nextBtn) : null]);
+        // focus mode: the child can look back at an earlier question (grades 1–2 keep one big button)
+        var prevBtn = paged && !early && i > 0 ? ui.button({ vi: 'Câu trước', en: 'Previous question' }, { kind: 'ghost', icon: 'prev', act: 'q-prev', onClick: function () { show(i - 1); toTop(); } }) : null;
+        var wrap = h('div.q-wrap', { 'data-q-index': String(i) }, [h('span.q-num', { text: paged ? (i + 1) + '/' + questions.length : String(i + 1) }), qel, nextBtn || prevBtn ? h('div.row.center.q-next-row', null, [prevBtn, nextBtn]) : null]);
         wraps.push(wrap); qels.push(qel);
         body.appendChild(wrap);
       });
@@ -292,9 +308,11 @@
         cur = k;
         wraps.forEach(function (w, i) { w.hidden = i !== k; });
         if (tail) tail.hidden = k !== questions.length - 1;
+        navSync();
       }
       if (tail) body.appendChild(tail);
-      if (early) {
+      if (paged) {
+        if (!early) navSync = function () { if (stepNext) stepNext.hidden = cur < questions.length - 1; };
         var firstOpen = questions.map(isDone).indexOf(false);
         show(firstOpen < 0 ? questions.length - 1 : firstOpen);
         script = function () { return qels[cur].klScript(); };
@@ -310,7 +328,7 @@
     }
 
     var isLast = stepIdx === KL.STEPS.length - 1;
-    var nextBtn = ui.button(t(isLast ? 'finish' : 'next'), { kind: 'primary', icon: isLast ? 'check' : 'next', act: 'step-next', onClick: function () {
+    var nextBtn = stepNext = ui.button(t(isLast ? 'finish' : 'next'), { kind: 'primary', icon: isLast ? 'check' : 'next', act: 'step-next', onClick: function () {
       var msg = gate();
       if (msg) { ui.toast(msg, 'bad'); return; }
       M.stepDone(p, id, stepName);
@@ -318,6 +336,7 @@
       save();
       go('#/lesson/' + id + '/' + KL.STEPS[Math.min(stepIdx + 1, KL.STEPS.length - 1)]);
     } });
+    navSync();
     var backBtn = stepIdx > 0 ? h('a.btn.btn-ghost', { href: '#/lesson/' + id + '/' + KL.STEPS[stepIdx - 1], 'data-act': 'step-back' }, [ui.icon('prev', 18), bi(t('back'))]) : h('span');
     // Keep the current step mounted so opening an optional experiment never resets a task.
     var extra = null;
