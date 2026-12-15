@@ -33,6 +33,9 @@ html[data-lang="both"] .btn .bi > .en { color: inherit; opacity: .8; }
 html:not([data-lang="en"]) svg .en { fill: var(--muted); font-style: italic; }
 /* SVG label with no room for a second line: English drawn in the same place, shown only in EN mode (VI+EN keeps the Vietnamese). */
 html[data-lang="both"] svg .en-swap { display: none; }
+/* EN mode: an English line takes the place and weight of its hidden Vietnamese line (KL.svg.pairLabels sets the two values). */
+html[data-lang="en"] svg .bi-svg > text.en[data-en-up] { transform: translateY(var(--en-up, 0px)); }
+html[data-lang="en"] svg .bi-svg > text.en[data-en-w] { font-weight: var(--en-w); }
 svg text { font-family: var(--font); }
 
 /* ---------- layout ---------- */
