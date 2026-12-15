@@ -1,11 +1,11 @@
 /* How learning screens work on touch screens (iPad, iPhone), by default, with no switch. Once a child opens a lesson,
- * a "What to do today?" question page or a mock test, the screen shows that work only:
+ * a "What to do today?" question page, a mock test, a mistakes drill or a semester practice test, the screen shows that work only:
  *  - The app header and subject bar are hidden; the back/home link becomes "Exit", which asks first.
- *  - One question per screen. Lessons do it themselves (lesson-view.js asks KL.focus.paged()); the today pages and the
- *    mock test get a pager here: "Next question" / "Previous question" under the question on screen.
+ *  - One question per screen. Lessons do it themselves (lesson-view.js asks KL.focus.paged()); the today pages, the
+ *    tests and the mistakes drill get a pager here: "Next question" / "Previous question" under the question on screen.
  *  - Leaving any other way (swipe back, a link to another page, a video that opens a new tab) asks first.
  *  - CSS (css/focus.css) stops pull-to-refresh, double-tap zoom and long-press menus there.
- * Once the work is finished (the lesson's last page, the skill/mix/variant result, the mock test's score), the normal app is back.
+ * Once the work is finished (the lesson's last page, the skill/mix/variant result, a test's score, the drill's "done" card), the normal app is back.
  * Always on where the main pointer is a finger; desktops with a mouse keep the pages as they were. There is no setting for children
  * or parents. localStorage 'kl-focus' = 'on' | 'off' exists only so tests and screenshots can force one layout.
  */
@@ -141,7 +141,7 @@
       if (stopped) return;
       prev.hidden = k === 0;
       next.hidden = k >= items.length - 1 || !(opts.ready ? opts.ready(items[k]) : true);
-      count.textContent = (k + 1) + '/' + items.length;
+      count.textContent = opts.count ? opts.count(k, items.length) : (k + 1) + '/' + items.length;
       var tail = k >= items.length - 1 || (opts.tailAlways && opts.tailAlways());
       if (opts.tail) opts.tail().forEach(function (el) { el.hidden = !tail; });
     }
@@ -173,6 +173,7 @@
   /* ---------- which screens ---------- */
   var qDone = function (el) { var q = el.querySelector('.question'); return !q || q.getAttribute('data-done') === '1'; };
   var qTried = function (el) { var q = el.querySelector('.question'); if (!q || q.getAttribute('data-done') === '1') return true; var f = q.querySelector('.q-feedback'); return !!(f && f.firstChild); };
+  var cardDone = function (el) { return !el.matches('[data-card]') || (!!el.querySelector('.flashcard.fc-open') && !el.querySelector('.rating')); };
   var firstOpen = function (ready) { return function (items) { for (var i = 0; i < items.length; i++) if (!ready(items[i])) return i; return items.length - 1; }; };
 
   /** r: the route ({ name, a, b }). Returns { stay(hash), active(main), setup(main) -> pager|null } for a screen that works this way, or null. */
@@ -231,6 +232,75 @@
           });
           mo.observe(form, { subtree: true, childList: true });
           return { stop: function () { mo.disconnect(); pg.stop(); } };
+        }
+      };
+    }
+    if (r.name === 'drill' && r.a) {   // "Lỗi hay sai": the questions and cards of one lesson that went wrong (js/insight-views.js)
+      var drillHash = root.location.hash;
+      var drillReady = function (el) { return el.matches('[data-card]') ? cardDone(el) : qDone(el); };
+      return {
+        stay: function (hash) { return hash === drillHash; },
+        active: function (main) { return !!main.querySelector('[data-view="drill"] .q-wrap, [data-view="drill"] [data-card]') && !main.querySelector('[data-drill-done]'); },
+        setup: function (main) {
+          var page = main.querySelector('[data-view="drill"]');
+          swapBack(page.querySelector('.lesson-titlebar > a.icon-btn'));
+          return pager(page, { items: function () { return Array.prototype.filter.call(page.children, function (el) { return el.matches('.q-wrap, [data-card]'); }); }, ready: drillReady, start: firstOpen(drillReady) });
+        }
+      };
+    }
+    if (r.name === 'semester-review') {   // semester practice and skill drill sets (js/semester-review.js): no start screen, optional parts
+      var semHash = root.location.hash;
+      return {
+        stay: function (hash) { return hash === semHash; },
+        active: function (main) { var b = main.querySelector('[data-view="semester-review"] [data-act="semester-submit"]'); return !!b && !b.disabled; },
+        setup: function (main) {
+          var page = main.querySelector('[data-view="semester-review"]'), form = page.querySelector('form');
+          var intro = page.querySelector('.semester-intro'), status = form.querySelector('[role="status"]');
+          swapBack(page.querySelector('.page-banner-actions a'));
+          var toggles = function () { return Array.prototype.slice.call(page.querySelectorAll('[data-act="semester-optional"]')); };
+          var parts = function () { return Array.prototype.slice.call(form.querySelectorAll('.semester-part')); };
+          var off = function (part) {   // an optional part the child did not pick stays hidden
+            var i = parts().indexOf(part), t = toggles().filter(function (x) { return x.getAttribute('data-part') === String(i); })[0];
+            return !!t && !t.checked;
+          };
+          var items = function () {   // the intro (with the optional parts to tick) is a page of its own before question 1
+            return (intro ? [intro] : []).concat(Array.prototype.slice.call(form.querySelectorAll('.semester-question, .semester-game')).filter(function (el) {
+              var part = el.closest('.semester-part'); return !part || !off(part);
+            }));
+          };
+          var answered = function (el) { return !el.matches('fieldset') || !!el.querySelector('input:checked'); };
+          var pg = null;
+          function start(at) {
+            pg = pager(form, {
+              items: items,
+              groups: function () { var w = form.querySelector('[data-written]'); return parts().concat(w ? [w.parentNode] : []); },   // the written part has its own heading
+              tail: function () { return Array.prototype.slice.call(form.querySelectorAll('[data-act="semester-submit"]')); },
+              tailAlways: function () { return !!(status && status.firstChild); },   // "N unanswered" said once: Submit stays one tap away
+              start: function (list) { return at == null ? 0 : Math.min(at, list.length - 1); },
+              count: intro ? function (k, n) { return k ? k + '/' + (n - 1) : ''; } : null
+            });
+          }
+          function stopPager() {
+            if (!pg) return;
+            pg.stop(); pg = null;
+            parts().forEach(function (part) { part.hidden = off(part); });
+            var w = form.querySelector('[data-written]'); if (w) w.parentNode.hidden = false;
+          }
+          start(null);
+          // picking an optional part adds its questions: page again, from the intro where the box is
+          function onToggle() { stopPager(); start(0); }
+          toggles().forEach(function (t) { t.addEventListener('change', onToggle); });
+          // "N questions are unanswered": the first of them comes on screen
+          var seen = null;
+          var mo = new root.MutationObserver(function () {
+            var said = status && status.firstChild;
+            if (!said || said === seen || !pg) return;
+            seen = said;
+            var list = items();
+            for (var i = 0; i < list.length; i++) if (!answered(list[i])) { pg.show(i, true); var inp = list[i].querySelector('input'); if (inp) inp.focus({ preventScroll: true }); break; }
+          });
+          if (status) mo.observe(status, { childList: true });
+          return { stop: function () { mo.disconnect(); toggles().forEach(function (t) { t.removeEventListener('change', onToggle); }); stopPager(); } };
         }
       };
     }

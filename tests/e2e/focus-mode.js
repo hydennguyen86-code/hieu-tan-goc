@@ -4,7 +4,9 @@
  *     The question's picture stays on screen while the child scrolls to the answers.
  *  2. iPad (768×1024, touch), grade 7: practice shows 1 question at a time, the step's Next appears on the last one; a full lesson runs.
  *  3. "Hôm nay học gì?" skill practice (iPhone) and a mock test (iPad): one question per screen, guarded, normal again at the result.
- *  4. Desktop (mouse): unchanged, the header stays and every question is on the page.
+ *  4. "Lỗi hay sai" drill (iPhone) and the semester practice test (iPad): one question per screen, optional parts follow
+ *     their checkbox, an unanswered question comes back on "Submit", normal again at the end.
+ *  5. Desktop (mouse): unchanged, the header stays and every question is on the page.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core [CHROME_PATH=<chrome>] node tests/e2e/focus-mode.js
  */
 'use strict';
@@ -184,4 +186,92 @@ async function mock() {
   } finally { await browser.close(); }
 }
 
-(async () => { await phone(); await tablet(); await today(); await mock(); await desktop(); })().catch((e) => { console.error(e); process.exit(1); });
+async function drill() {
+  const { browser, page, errors } = await L.open(touch({ width: 375, height: 812 }));
+  try {
+    await L.pickProfile(page, 'p7');
+    const qs = await page.evaluate(() => {
+      const p = KL.store.active(), qs = KL.lessons['p7-friction'].steps.practice.questions.filter((q) => q.type === 'mcq').slice(0, 3);
+      qs.forEach((q) => KL.guard.logMistake(p, { lesson: 'p7-friction', step: 'practice', q: q.id, opt: q.options.findIndex((o) => !o.correct) }));
+      KL.store.save();
+      return KL.guard.byLesson(p).find((x) => x.lesson === 'p7-friction').items.map((g) => qs.find((q) => q.id === g.q));
+    });
+    await page.goto(URL + '#/drill/p7-friction'); await page.waitForSelector('[data-view="drill"] .question');
+    check(await focusOn(page), 'drill: the mistakes drill shows only itself');
+    check(!(await page.isVisible('#header')), 'drill: header hidden');
+    check(await page.locator('[data-view="drill"] > .q-wrap:visible').count() === 1, 'drill: one question on screen');
+    check(!(await page.isVisible('[data-act="q-next"]')), 'drill: "Next question" waits for an answer');
+    await page.click('[data-act="focus-exit"]');
+    await page.waitForSelector('[data-view="focus-ask"]');
+    await page.click('[data-act="focus-stay"]');
+    await page.goBack();
+    await page.waitForSelector('[data-view="focus-ask"]');
+    check(await page.isVisible('[data-view="drill"]'), 'drill: swipe back keeps the drill');
+    await page.click('[data-act="focus-stay"]');
+    for (let i = 0; i < qs.length; i++) {
+      if (i) await page.click('[data-act="q-next"]:visible');
+      check((await page.textContent('.focus-pager-count')).trim() === (i + 1) + '/' + qs.length, 'drill: counter ' + (i + 1));
+      await L.answer(page, 'p7-friction', 'drill', qs[i], 'right');
+    }
+    await page.waitForSelector('[data-drill-done]');
+    await page.waitForFunction(() => !document.documentElement.hasAttribute('data-focus'));
+    check(await page.isVisible('#header'), 'drill: header back on the done card');
+    check(await page.locator('[data-view="drill"] > .q-wrap:visible').count() === qs.length, 'drill: every question back at the end');
+    check(!errors.length, errors.join('\n'));
+    console.log('ĐẠT  Lỗi hay sai (iPhone): từng câu một, Thoát và vuốt lùi hỏi lại, xong thì trở lại bình thường');
+  } finally { await browser.close(); }
+}
+
+async function semester() {
+  const { browser, page, errors } = await L.open(touch({ width: 768, height: 1024 }));
+  try {
+    await L.pickProfile(page, 'p7');
+    await page.goto(URL + '#/semester-review'); await page.waitForSelector('[data-view="semester-review"]');
+    check(await focusOn(page), 'semester: the practice test shows only itself');
+    check(!(await page.isVisible('#header')), 'semester: header hidden');
+    const rows = page.locator('[data-semester-question]:visible');
+    check(await page.isVisible('.semester-intro') && await rows.count() === 0, 'semester: the intro (with the optional parts) is a page of its own');
+    check(!(await page.isVisible('[data-act="semester-submit"]')), 'semester: Submit only on the last question');
+    await page.locator('[data-act="semester-optional"]').nth(1).check();   // biology: 6 more
+    await page.click('[data-act="q-next"]:visible');
+    check(!(await page.isVisible('.semester-intro')) && await rows.count() === 1, 'semester: then one question on screen');
+    check((await page.textContent('.focus-pager-count')).trim() === '1/26', 'semester: the biology part adds 6');
+    await page.click('[data-act="q-prev"]:visible');
+    await page.locator('[data-act="semester-optional"]').nth(1).uncheck();
+    await page.click('[data-act="q-next"]:visible');
+    check((await page.textContent('.focus-pager-count')).trim() === '1/20', 'semester: unticked, back to 20');
+    // every question right but the second, then submit on the last one: question 2 comes back
+    const answers = await page.evaluate(() => KL.semesterReview.questions().slice(0, 3).flatMap((g) => g.items).map(({ question }) => {
+      const c = question.options.find((o) => o.correct); return KL.i18n.strip(c.text.vi) + (c.text.vi === c.text.en ? '' : KL.i18n.strip(c.text.en));
+    }));
+    const pick = async (i) => {
+      const labels = rows.first().locator('label');
+      const k = (await labels.allTextContents()).indexOf(answers[i]);
+      check(k >= 0, 'semester: answer of question ' + (i + 1));
+      await labels.nth(k).locator('input').check();
+    };
+    for (let i = 0; i < 20; i++) {
+      check((await page.textContent('.focus-pager-count')).trim() === (i + 1) + '/20', 'semester: counter ' + (i + 1));
+      if (i !== 1) await pick(i);
+      if (i < 19) await page.click('[data-act="q-next"]:visible');
+    }
+    await page.click('[data-act="semester-submit"]');
+    await page.waitForSelector('[data-semester-question="2"]:visible');
+    check(await rows.count() === 1, 'semester: still one question after the warning');
+    check(await page.isVisible('[data-act="semester-submit"]'), 'semester: Submit stays one tap away after the warning');
+    await pick(1);
+    await page.click('[data-act="semester-submit"]');
+    await page.waitForSelector('[data-role="semester-result"]:not([hidden])');
+    await page.waitForFunction(() => !document.documentElement.hasAttribute('data-focus'));
+    check(await page.isVisible('#header'), 'semester: header back with the score');
+    check(await rows.count() === 20, 'semester: every question back for the review');
+    check(!(await page.isVisible('[data-semester-question="21"]')), 'semester: the unticked part stays hidden');
+    await page.click('[data-role="semester-result"] button');   // "Try again": the test again, one question per screen
+    await page.waitForFunction(() => document.documentElement.getAttribute('data-focus') === 'lesson');
+    check(await page.isVisible('.semester-intro') && await rows.count() === 0, 'semester: try again starts at the intro page');
+    check(!errors.length, errors.join('\n'));
+    console.log('ĐẠT  Đề ôn học kỳ (iPad): trang giới thiệu riêng, từng câu một, phần thêm theo ô chọn, Nộp bài ở câu cuối, câu bỏ trống quay lại');
+  } finally { await browser.close(); }
+}
+
+(async () => { await phone(); await tablet(); await today(); await mock(); await drill(); await semester(); await desktop(); })().catch((e) => { console.error(e); process.exit(1); });
