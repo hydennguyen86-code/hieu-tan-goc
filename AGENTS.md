@@ -159,6 +159,8 @@ onCircle(cx, cy, r, 150)             // điểm trên đường tròn: kim đồ
 ### Lỗi hay gặp (đã gặp thật khi chuyển 25 bài)
 
 1. **Chữ tiếng Anh đè lên hình.** Khi `vi ≠ en`, `T()` vẽ dòng tiếng Anh ngay dưới dòng tiếng Việt, thấp hơn khoảng một cỡ chữ. Phải chừa chỗ cho dòng này. Số và công thức nên viết giống nhau ở hai ngôn ngữ để chỉ ra một dòng.
+   - Không có nhãn `<text>` nào chỉ có tiếng Việt: ở chế độ EN bé vẫn thấy chữ Việt trong hình. `node tools/svg-vi-scan.js --list` liệt kê các nhãn còn thiếu, và `tests/svg-en-labels.test.js` sẽ đỏ nếu còn. Ngoại lệ có lý do (địa danh, số tiền "2 000 đ") nằm trong `ALLOWED` của script.
+   - Chỗ quá chật cho dòng thứ hai (ô bảng, tiêu đề cột, chú thích đáy ô đáp án 200×140): đặt chữ Anh **cùng chỗ** với `class="en en-swap"`. Chữ này chỉ hiện ở chế độ EN; ở chế độ Việt + Anh hình giữ chữ Việt.
 2. **Số trong hình không khớp chữ.** Ví dụ chữ ghi "3 túi, mỗi túi 4" mà hình vẽ 11 viên. Hãy viết test đếm, giống `tests/m3-mul-div.test.js` ("pictures draw exactly…").
 3. **Bước 3 quá 14 khối.** Đưa câu giải thích vào `caption` của hình, hoặc gộp hai hình. Không được bỏ ý.
 4. **Chữ trong hình quá nhỏ.** Trên điện thoại (390px) khung 400 chỉ còn khoảng 320–340px, tức chữ nhỏ đi khoảng 0,8 lần; widget khung 640 còn khoảng 0,5 lần. Mốc cuối cùng là chữ tiếng Việt trong hình phải cao **≥ 14px** trên điện thoại. Vì vậy:

@@ -175,7 +175,7 @@ test('Vietnamese text in the 400-wide pictures is at least 22; English has no Vi
 
 /* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 16): câu s3-uw-apply-save-water (bước 6). */
 test('nguồn mở đợt 3: turn the tap off while soaping; the picture only asks about the tap', () => {
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   const qn = apply.questions.find((x) => x.id === 's3-uw-apply-save-water');
   assert.ok(qn && qn.kind === 'real-world');
   assert.equal(apply.questions.indexOf(qn), apply.questions.findIndex((x) => x.id === 'a-leftover-rice') + 1);

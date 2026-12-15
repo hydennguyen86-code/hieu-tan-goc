@@ -337,6 +337,12 @@
     wrap.appendChild(msg);
 
     function say(m) { KL.ui.clear(msg); msg.appendChild(bi(m)); }
+    /* bilingual SVG label: Vietnamese line, smaller English line under it (CSS hides one per language) */
+    function biT(x, y, vi, en, size, weight, fill) {
+      var a = ' x="' + x + '" text-anchor="middle" fill="' + fill + '"';
+      return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + size + '"' + (weight ? ' font-weight="' + weight + '"' : '') + '>' + vi + '</text>' +
+        '<text class="en"' + a + ' y="' + (y + Math.round(size * 1.05)) + '" font-size="' + Math.round(size * 0.8) + '">' + en + '</text></g>';
+    }
     function block(tok, side) {
       var d = tok[0] === '(' ? showTok(model.normToken(tok)) : showTok(tok);
       var w = 26 + d.length * 10.5;
@@ -367,10 +373,10 @@
       var s = '<g transform="translate(' + x0.toFixed(0) + ',34)">' + top.svg + '</g>' +
         '<rect x="' + (x0 - 12).toFixed(0) + '" y="86" width="' + (w + 24).toFixed(0) + '" height="5" rx="2.5" fill="' + INK + '"/>' +
         '<g transform="translate(' + x0.toFixed(0) + ',100)">' + bot.svg + '</g>' +
-        '<text x="180" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="' + MUTED + '">tử thức / mẫu thức</text>' +
-        '<text x="180" y="202" text-anchor="middle" font-size="16" fill="' + MUTED + '">' +
-        (conds.length ? 'ĐKXĐ: ' + conds.join(', ') : 'Mẫu luôn khác 0') + '</text>';
-      return { svg: s, height: 216 };
+        biT(180, 172, 'tử thức / mẫu thức', 'numerator / denominator', 17, '700', MUTED) +
+        biT(180, 212, conds.length ? 'ĐKXĐ: ' + conds.join(', ') : 'Mẫu luôn khác 0',
+          conds.length ? 'Domain: ' + conds.join(', ') : 'Denominator is never 0', 16, '', MUTED);
+      return { svg: s, height: 240 };
     }
     function drawVal() {
       var fr = st.fr, lab = model.fmtFrac(fr), v = model.valueAt(fr, st.x, 0);
@@ -379,8 +385,8 @@
         '<text x="180" y="88" text-anchor="middle" font-size="26" font-weight="800" fill="' + INK + '">' + lab.B + '</text>' +
         '<text x="180" y="126" text-anchor="middle" font-size="19" fill="' + MUTED + '">x = ' + model.vnum(st.x) + '</text>';
       s += v.ok ? '<text x="180" y="164" text-anchor="middle" font-size="21" font-weight="800" fill="' + GREEN + '">' + model.vnum(v.num) + ' / ' + model.vnum(v.den) + ' = ' + v.str + '</text>'
-        : '<text x="180" y="164" text-anchor="middle" font-size="19" font-weight="800" fill="' + RED + '">mẫu = 0, không tính được</text>';
-      return { svg: s, height: 186 };
+        : biT(180, 160, 'mẫu = 0, không tính được', 'denominator = 0, no value', 19, '800', RED);
+      return { svg: s, height: v.ok ? 186 : 196 };
     }
 
     bFactor.onclick = function () {

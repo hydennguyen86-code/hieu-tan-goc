@@ -123,7 +123,7 @@ test('lesson: has myth callouts about size/weight and reading from 1, and a safe
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 6, idea only; see docs/spec-lop3/m3-measure.md). */
 test('nguồn mở đợt 3: benchmark tiles keep the lesson values, the unit what-if and the milk estimate', () => {
   const L = KL.lessons['m3-measure'], st = L.steps;
-  assert.equal(L.version, 7);
+  assert.equal(L.version, 8);
   const bench = st.why.blocks[st.why.blocks.length - 1];
   assert.equal(bench.type, 'figure');
   assert.equal((bench.svg.match(/class="bench"/g) || []).length, 4);

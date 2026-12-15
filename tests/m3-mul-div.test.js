@@ -98,7 +98,7 @@ test('pictures draw exactly the objects their words count', () => {
 test('nguồn mở đợt 3: oranges, +1 candy and 24 pencils match their numbers; the pencils are not pre-grouped', () => {
   const { KL: K } = load({ lessons: ['m3-mul-div'] });
   const L = K.lessons['m3-mul-div'], s = L.steps;
-  assert.equal(L.version, 8);
+  assert.equal(L.version, 9);
   assert.ok(s.why.blocks.length <= 14);
   const circles = (svg) => (svg.match(/<circle/g) || []).length;
   const ids = s.why.blocks.map((b) => b.id || (b.question && b.question.id) || b.type);

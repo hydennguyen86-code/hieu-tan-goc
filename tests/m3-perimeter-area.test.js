@@ -60,7 +60,7 @@ const S = lesson.steps;
 const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 
 test('open-source batch 2: version, places, caps', () => {
-  assert.equal(lesson.version, 8);
+  assert.equal(lesson.version, 9);
   const b = S.why.blocks;
   assert.ok(b.length <= 14);
   const i = b.findIndex((x) => x.id === 'm3-pa-same-area-diff-peri');

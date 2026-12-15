@@ -902,7 +902,7 @@ test('the lesson passes the engine validation without warnings', () => {
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 3, idea only; see docs/spec-lop3/m3-ops-10000.md). */
 test('nguồn mở đợt 3: estimate with nearest whole thousands, what-if +1 000, shop estimate', () => {
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   assert.ok(steps.why.blocks.length <= 14);
   const est = steps.why.blocks.find((b) => b.id === 'm3-ops10k-fig-estimate');
   assert.match(est.svg, /2 915 → 3 000/); assert.match(est.svg, /3 120 → 3 000/);

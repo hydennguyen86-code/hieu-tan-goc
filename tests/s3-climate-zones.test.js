@@ -550,7 +550,7 @@ test('grade 3: decimals use a comma in Vietnamese and a point in English (no 23.
 /* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 27): câu s3-cz-apply-temperate (bước 6).
  * Hình: bốn ô mùa của cùng một cây; không tên đới, không gấu trắng, không chim cánh cụt, không quả địa cầu. */
 test('nguồn mở đợt 3: four clear seasons with a snowy winter and a warm summer is the temperate zone; the picture names no zone', () => {
-  assert.equal(L.version, 6);
+  assert.equal(L.version, 7);
   const A = L.steps.apply.questions;
   const q = A.filter((x) => x.id === 's3-cz-apply-temperate')[0];
   assert.ok(q && q.kind === 'real-world');

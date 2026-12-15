@@ -121,7 +121,9 @@ test('pictures: Vietnamese labels at least size 22, English has no Vietnamese le
   for (const [trail, e] of entries(lesson)) {
     if (typeof e.en === 'string') assert.doesNotMatch(e.en, VI, trail + '.en');
     if (typeof e.svg !== 'string') continue;
-    for (const [, size] of e.svg.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)) assert.ok(+size >= 22, `${trail}: size ${size}`);
+    // 22 in a 400-wide frame; a 200×140 answer tile is drawn at half the scale, so the same rule there is 11 (real size: tests/e2e/fig-font.js)
+    const vbw = +((e.svg.match(/viewBox="0 0 (\d+)/) || [])[1] || 400), min = Math.ceil(22 * vbw / 400);
+    for (const [, size] of e.svg.matchAll(/<text class="vi"[^>]*font-size="(\d+)"/g)) assert.ok(+size >= min, `${trail}: size ${size} < ${min}`);
     for (const [, label] of e.svg.matchAll(/<text class="en"[^>]*>([^<]*)<\/text>/g)) assert.doesNotMatch(label, VI, trail);
   }
 });

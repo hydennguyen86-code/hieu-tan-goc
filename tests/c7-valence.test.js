@@ -95,7 +95,7 @@ test('molecular mass and percentage by mass (numbers used in the lesson)', () =>
 /* Nguồn mở đợt 3 nhóm F (11/12/2026): tự soạn theo ý "móc nối hoá trị". */
 test('nguồn mở đợt 3: CaCl2 -> NaCl when Ca (II) is swapped for Na (I); picture shows 2 joins and 2 free hands', () => {
   const lesson = KL.lessons['c7-valence'], s = lesson.steps;
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.deepEqual([...KL.validate.lesson(lesson)], []);
   const P = s.practice.questions.map((q) => q.id);
   assert.equal(P[P.indexOf('p-iron-ii') + 1], 'c7-val-whatif-ca-to-na');

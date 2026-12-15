@@ -68,7 +68,7 @@ test('circulation lesson is bilingual and all answer keys agree with the science
 /* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 20): câu s3-cr-whatif-after-rest (bước 5), đổi một dữ kiện
  * so với hook (thêm: ngồi nghỉ yên một lúc). Hình không vẽ nhịp, chỉ có dấu hỏi. */
 test('nguồn mở đợt 3: after running, resting slows the heart back; the picture only asks', () => {
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   const P = steps.practice.questions;
   const qn = P.find((x) => x.id === 's3-cr-whatif-after-rest');
   assert.ok(qn && qn.kind === 'what-if');

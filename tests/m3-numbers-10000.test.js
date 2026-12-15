@@ -717,7 +717,7 @@ test('every text is bilingual: each {vi, en} pair has both, and pictures carry b
   const figs = [steps.hook.figure, steps.summary.figure, steps.apply.figure, ...chains.flatMap((c) => c.items), ...steps.summary.keyPoints, ...steps.review.cards.map((c) => c.figure).filter(Boolean)];
   figs.forEach((f, i) => { bi(f.alt, 'alt ' + i); assert.match(f.svg, /^<svg /); assert.match(f.svg, /<\/svg>$/); });
   chains.flatMap((c) => c.items).forEach((i) => bi(i.text, 'chain text'));
-  figs.filter((f) => /class="bi-svg"/.test(f.svg)).forEach((f) => assert.equal(count(f.svg, /<text class="vi"/g), count(f.svg, /<text class="en"/g), 'vi/en label pairs'));
+  figs.filter((f) => /class="bi-svg"/.test(f.svg)).forEach((f) => assert.equal(count(f.svg, /<text class="vi"/g), count(f.svg, /<text class="en[" ]/g), 'vi/en label pairs'));
 });
 
 test('numbers of 4 or more digits are written with a space group in both languages', () => {
@@ -749,7 +749,7 @@ test('the widget registers and the presets are inside the range', () => {
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 4 Unit 4, idea only; see docs/spec-lop3/m3-numbers-10000.md). */
 test('nguồn mở đợt 3: place table shows 6 in tens and hundreds; +300 steps and tree cards do not show the answer', () => {
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.ok(blocks.length <= 14);
   const fig = blocks.find((b) => b.id === 'm3-n10k-fig-place-table');
   assert.ok(fig);

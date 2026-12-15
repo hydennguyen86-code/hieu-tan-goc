@@ -48,7 +48,7 @@ test('the whole afternoon has more fruit than the morning although apples are fe
 /* Ideas added 08/12/2026 (IM K-5 grade 3, idea only; see docs/spec-lop3/m3-data-tables.md). */
 test('open-source batch 2: new poll row', () => {
   const L = KL.lessons['m3-data-tables'];
-  assert.equal(L.version, 8);
+  assert.equal(L.version, 9);
   assert.equal(L.steps.practice.questions.length, 8);
   const a = L.steps.apply.questions.map((x) => x.id);
   assert.equal(a.length, 6);   // + the own-words question (type 'open') added last

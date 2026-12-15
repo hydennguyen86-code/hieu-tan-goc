@@ -129,7 +129,8 @@
     }
     function draw(short) {
       var out = '<rect width="400" height="250" rx="16" fill="#f8fafc"/><rect x="6" y="40" width="388" height="200" fill="#fff" stroke="#475569" stroke-width="2"/><line x1="200" y1="6" x2="200" y2="240" stroke="#475569" stroke-width="3"/>' +
-        '<text x="100" y="30" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">chục</text><text x="300" y="30" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">đơn vị</text>', i, n = 0;
+        '<g class="bi-svg"><text class="vi" x="100" y="30" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">chục</text><text class="en en-swap" x="100" y="30" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">tens</text></g>' +
+        '<g class="bi-svg"><text class="vi" x="300" y="30" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">đơn vị</text><text class="en en-swap" x="300" y="30" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">ones</text></g>', i, n = 0;
       var rodsTotal = st.rods + st.blue.rods;
       for (i = 0; i < st.rods; i++) out += rod(model.rodAt(n).x, model.rodAt(n++).y, 'ab-orange', i >= st.rods - st.goneRods);
       for (i = 0; i < st.blue.rods; i++) out += rod(model.rodAt(n).x, model.rodAt(n++).y, 'ab-blue');

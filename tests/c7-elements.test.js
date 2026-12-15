@@ -80,7 +80,7 @@ test('data agrees with the atom workshop of the previous lesson', () => {
 /* Nguồn mở đợt 3 nhóm F (11/12/2026): PhET Build an Atom và OpenSciEd 7.1, chỉ lấy ý. */
 test('nguồn mở đợt 3: Mg + 1 p + 1 e = Al (13) and N (7 p) vs O (8 p), pictures match', () => {
   const lesson = KL.lessons['c7-elements'], s = lesson.steps;
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.deepEqual([...KL.validate.lesson(lesson)], []);
   const P = s.practice.questions.map((q) => q.id), A = s.apply.questions.map((q) => q.id);
   assert.equal(P[P.indexOf('p-same-element') + 1], 'c7-el-whatif-add-proton-mg');

@@ -118,7 +118,7 @@ test('grade-3 wording: no long sentences in the main text, and minerals are neve
 /* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, chủ đề Thực vật và động vật): s3-pp-whatif-soon (bước 5),
  * đổi dữ kiện so với p-cup ("sau một ngày" thành "mới cắm được một lát"). Cánh hoa vẽ trắng, chỉ có dấu hỏi. */
 test('nguồn mở đợt 3: just after cutting, the petals are not blue yet; the picture only asks', () => {
-  assert.equal(lesson.version, 8);
+  assert.equal(lesson.version, 9);
   const P = lesson.steps.practice.questions;
   const qn = P.find((x) => x.id === 's3-pp-whatif-soon');
   assert.ok(qn && qn.kind === 'what-if');

@@ -265,7 +265,7 @@
 
   KL.registerLesson({
     id: 's3-plant-parts',
-    version: 8,
+    version: 9,
     minutes: 22,
     summary: q('Cốc đậu trong tối lại cao hơn cốc ngoài nắng. Vậy nó có khoẻ hơn không? Cây cần gì để sống?', 'The beans in the dark grow taller than the ones in the sun. Are they healthier? What does a plant need to live?'),
 
@@ -602,7 +602,7 @@
 (function (root) { root.KL.extendLesson("s3-plant-parts", {
  "figures": {
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"64\" cy=\"40\" r=\"16\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><polygon points=\"74,116 126,116 120,168 80,168\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"100\" y1=\"116\" x2=\"100\" y2=\"82\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"90\" cy=\"90\" rx=\"10\" ry=\"5\" fill=\"#22c55e\"/><ellipse cx=\"110\" cy=\"86\" rx=\"10\" ry=\"5\" fill=\"#22c55e\"/><text x=\"100\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cốc A (nắng)</text><rect x=\"224\" y=\"42\" width=\"152\" height=\"134\" rx=\"8\" fill=\"#334155\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><polygon points=\"274,116 326,116 320,168 280,168\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"300\" y1=\"116\" x2=\"300\" y2=\"82\" stroke=\"#84cc16\" stroke-width=\"4\"/><ellipse cx=\"290\" cy=\"90\" rx=\"10\" ry=\"5\" fill=\"#fef08a\"/><ellipse cx=\"310\" cy=\"86\" rx=\"10\" ry=\"5\" fill=\"#fef08a\"/><text x=\"300\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cốc B (hộp tối)</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 232\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"232\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"64\" cy=\"40\" r=\"16\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><polygon points=\"74,116 126,116 120,168 80,168\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"100\" y1=\"116\" x2=\"100\" y2=\"82\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"90\" cy=\"90\" rx=\"10\" ry=\"5\" fill=\"#22c55e\"/><ellipse cx=\"110\" cy=\"86\" rx=\"10\" ry=\"5\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cốc A (nắng)</text><text class=\"en\" x=\"100\" y=\"221\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Cup A (sun)</text></g><rect x=\"224\" y=\"42\" width=\"152\" height=\"134\" rx=\"8\" fill=\"#334155\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><polygon points=\"274,116 326,116 320,168 280,168\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"300\" y1=\"116\" x2=\"300\" y2=\"82\" stroke=\"#84cc16\" stroke-width=\"4\"/><ellipse cx=\"290\" cy=\"90\" rx=\"10\" ry=\"5\" fill=\"#fef08a\"/><ellipse cx=\"310\" cy=\"86\" rx=\"10\" ry=\"5\" fill=\"#fef08a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cốc B (hộp tối)</text><text class=\"en\" x=\"300\" y=\"221\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Cup B (dark box)</text></g></svg>",
    "alt": {
     "vi": "Hai cốc đậu xanh: cốc A ngoài nắng thấp cứng xanh đậm.",
     "en": "Two bean cups: A in sun short sturdy green; B in dark tall thin pale yellow, with Ti asking if taller is healthier."
