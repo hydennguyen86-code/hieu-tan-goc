@@ -40,8 +40,9 @@
     doc.documentElement.setAttribute('data-grade', p ? String(p.grade) : '');
     doc.documentElement.setAttribute('data-tone', p ? KL.gradeTone(p.grade) : '');
     var due = p ? KL.srs.due(p).length : 0;
-    function nav(route, key, iconName, badge) {
-      return h('a.nav-link' + (r.name === route ? '.nav-active' : ''), { href: '#/' + route, 'data-nav': route }, [ui.icon(iconName, 20), bi(t(key), 'span', 'nav-text'), badge ? h('span.badge', { text: String(badge) }) : null]);
+    function nav(route, key, iconName, badge, shortKey) {   // shortKey: a shorter label for the tab bar on small screens
+      return h('a.nav-link' + (r.name === route ? '.nav-active' : ''), { href: '#/' + route, 'data-nav': route }, [ui.icon(iconName, 20), bi(t(key), 'span', 'nav-text' + (shortKey ? ' nav-long' : '')),
+        shortKey ? bi(t(shortKey), 'span', 'nav-text nav-short') : null, badge ? h('span.badge', { text: String(badge) }) : null]);
     }
     var mode = I.getMode();
     var lang = h('div.lang', { role: 'group', 'aria-label': 'Language' }, [['vi', 'VI'], ['both', 'VI+EN'], ['en', 'EN']].map(function (m) {
@@ -50,7 +51,7 @@
     }));
     ui.add(host, [
       h('a.brand', { href: p ? '#/home' : '#/' }, [h('span.brand-mark', null, ui.icon('bulb', 22)), bi(t('appName'), 'span', 'brand-name')]),
-      p ? h('nav.nav', { 'aria-label': 'Main' }, [nav('home', 'home', 'home'), nav('map', 'map', 'map'), nav('review', 'review', 'cards', due), nav('mistakes', 'mistakes', 'bulb', p ? KL.guard.groups(p).filter(KL.guard.isTodo).length : 0), nav('arena', 'arena', 'star'), nav('parent', 'parent', 'parent')]) : h('span.nav'),
+      p ? h('nav.nav', { 'aria-label': 'Main' }, [nav('home', 'home', 'home'), nav('map', 'map', 'map', 0, 'mapShort'), nav('review', 'review', 'cards', due), nav('mistakes', 'mistakes', 'bulb', p ? KL.guard.groups(p).filter(KL.guard.isTodo).length : 0, 'mistakesShort'), nav('arena', 'arena', 'star', 0, 'arenaShort'), nav('parent', 'parent', 'parent')]) : h('span.nav'),
       h('div.header-right', null, [lang,
         p ? h('a.profile-chip', { href: '#/', title: I.plain(t('switchProfile')), 'aria-label': I.plain(t('switchProfile')), 'data-act': 'switch-profile' }, [KL.views.avatar(p, 18), h('span.profile-chip-name', { text: p.name }), h('span.profile-switch-label', { text: I.plain(t('switchShort')) })]) : null])
     ]);

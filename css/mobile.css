@@ -60,3 +60,61 @@
 
 
 }
+
+/* Phones and iPad portrait: the six main pages become a tab bar at the bottom, in thumb reach, with labels big enough to read.
+ * The top keeps only the logo, the language switch and the profile. (A lesson, test or drill hides the whole header: css/focus.css.) */
+@media screen and (max-width: 900px) {
+  .header {
+    display: flex; flex-wrap: wrap; align-items: center;   /* wraps only when the text is very large (200 %) */
+    -webkit-backdrop-filter: none; backdrop-filter: none;   /* a blurred header would trap the fixed tab bar inside it */
+    background: rgba(255, 255, 255, .96);
+  }
+  .header-right { max-width: 100%; min-width: 0; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+  nav.nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .1rem;
+    width: auto; max-width: none; min-width: 0; margin: 0; order: 0; flex: none; overflow: visible;
+    padding: .3rem .3rem calc(.3rem + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .97);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px rgba(30, 41, 59, .08);
+  }
+  .nav-link {
+    flex-direction: column; justify-content: center; text-align: center;
+    min-height: 54px; min-width: 0; padding: .3rem .1rem; gap: .18rem;
+    font-size: .7rem; border-radius: .75rem; overflow: visible;
+  }
+  .nav-link .icon { width: 22px; height: 22px; }
+  .nav-link .nav-long { display: none; } .nav-link .nav-short { display: block; }
+  .nav-text { max-width: 100%; overflow: visible; }
+  .nav-text > span { display: block; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.12; overflow-wrap: anywhere; }
+  .nav-link .badge { position: absolute; top: .1rem; right: calc(50% - 1.45rem); }
+  .view { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
+  .toasts { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+  html[data-focus="lesson"] .view { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  html[data-focus="lesson"] .toasts { bottom: 1rem; }
+}
+
+@media screen and (min-width: 761px) and (max-width: 900px) { .brand-name { display: block; } }
+
+/* Laptops: the six links stay on one line next to the logo and the language switch. */
+@media screen and (min-width: 901px) and (max-width: 1400px) {
+  .nav { flex-wrap: nowrap; gap: 0; }
+  .nav-link { padding: .45rem .5rem; white-space: nowrap; }
+}
+@media screen and (min-width: 901px) and (max-width: 1400px) { .brand-name { display: none; } }
+@media screen and (min-width: 901px) and (max-width: 1150px) {   /* iPad landscape, small laptops */
+  .nav-link { padding: .4rem .35rem; gap: .25rem; font-size: 14px; }
+  .nav-link .nav-long { display: none; } .nav-link .nav-short { display: inline; }
+  .profile-chip-name { display: none; }
+  .header { gap: .4rem; }
+}
+
+/* Wide screens keep the full label. */
+.nav-short { display: none; }
+
+/* Optional parts of a practice test: a checkbox a finger can hit. */
+.semester-option input[type="checkbox"] { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .15rem; accent-color: var(--subj, var(--primary)); }
+
+/* Skip link: one language at a time (VI+EN shows the Vietnamese). */
+html[data-lang="both"] .skip > .en { display: none; }

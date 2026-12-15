@@ -285,6 +285,8 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: .35rem; text-al
 .radar-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; }
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 760px) { .radar-wrap, .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .radar-wrap { grid-template-columns: 1fr; } }   /* iPad portrait: the chart above its legend, so long EN labels never push the page sideways */
+.radar-row > :first-child { min-width: 0; } .radar-vals { min-width: 0; } .radar-val .one-line { white-space: normal; text-align: right; }
 @media (max-width: 760px) {
   .nav { gap: 0; } .nav-link { flex: 1 1 0; min-width: 0; padding: .35rem .15rem; font-size: .68rem; text-align: center; }
   .nav-text { max-width: 100%; overflow: hidden; } .nav-text > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -908,6 +910,7 @@ html[data-grade="1"] .step-body, html[data-grade="2"] .step-body { line-height: 
 html[data-grade="1"] .task, html[data-grade="2"] .task { display: flex; align-items: center; gap: .5rem; } html[data-grade="1"] .task > label, html[data-grade="2"] .task > label { flex: 1; }
 .kp-card { position: relative; } .kp-card > .speak-btn { margin: .3rem auto 0; display: flex; }
 .flashcard .fc-front, .flashcard .fc-back { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.flashcard .fc-back > .figure { align-self: stretch; min-width: 0; max-width: 100%; }   /* a wide (640) picture scrolls inside the card instead of spilling over the rating buttons */
 .rating-early .rating-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .rate-big { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 88px; font-size: 1.1rem; font-weight: 800; }
 .q-next-row { margin-top: .8rem; } .q-next-row .btn { min-height: 56px; font-size: 1.05rem; }

@@ -39,7 +39,8 @@ async function open(opts) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error' && !/phet\.colorado\.edu|youtube\.com|net::ERR_(INTERNET|NAME|TUNNEL|PROXY|CONNECTION|CERT)/.test(m.text() + ' ' + (m.location().url || ''))) errors.push('console: ' + m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  page.on('requestfailed', (r) => { if (r.url().startsWith('file:')) errors.push('requestfailed: ' + r.url()); });
+  // ERR_ABORTED: the page moved on (reload, new hash) while a font was still loading; nothing is missing
+  page.on('requestfailed', (r) => { const why = (r.failure() || {}).errorText || ''; if (r.url().startsWith('file:') && !/ERR_ABORTED/.test(why)) errors.push('requestfailed: ' + r.url() + ' ' + why); });
   await page.goto('file://' + path.join(ROOT, 'index.html') + (opts.hash || ''));
   await page.waitForSelector('html[data-ready="1"]');
   return { browser, context, page, errors };

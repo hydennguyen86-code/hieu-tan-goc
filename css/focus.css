@@ -148,3 +148,15 @@ html[data-focus="lesson"] .page-banner-actions { margin-left: auto; flex-basis: 
 html[data-focus="lesson"] .mock-timer-bar { position: sticky; top: max(.35rem, env(safe-area-inset-top)); z-index: 15; }
 html[data-focus="lesson"] .semester-question > .figure .kl-svg { max-height: 30vh; width: auto; max-width: 100%; margin-inline: auto; display: block; }
 html[data-focus="lesson"] .semester-question { scroll-margin-top: 5rem; }
+
+/* iPhone: the lesson's name gets the room (3 short lines); the gold counter and the sound button shrink. */
+@media (max-width: 600px) {
+  html[data-focus="lesson"] .lesson-titlebar { gap: .4rem; padding: .4rem .5rem; }
+  html[data-focus="lesson"] .lesson-titlebar > div:not(.qg-bar) { min-width: 0; }
+  html[data-focus="lesson"] .lesson-titlebar .lesson-h1 { font-size: .95rem; line-height: 1.15; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+  html[data-focus="lesson"][data-lang="both"] .lesson-titlebar .lesson-h1 { -webkit-line-clamp: 4; }
+  html[data-focus="lesson"] .lesson-titlebar .qg-counter { padding: .15rem .4rem .15rem .2rem; }
+  html[data-focus="lesson"] .lesson-titlebar .qg-counter .qg-count { font-size: .9rem; }
+  html[data-focus="lesson"] .lesson-titlebar .qg-sound { min-width: 40px; min-height: 40px; padding: 0; }
+  html[data-focus="lesson"] .focus-exit { padding: .3rem .5rem; }
+}
