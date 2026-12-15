@@ -12,7 +12,8 @@ const assert = require('node:assert/strict');
       if(mode !== 'journey') await page.click('.route-nav a[href^="#/map/' + mode + '"]');
       await page.waitForSelector(selector);
       if (mode === 'subject') await page.click('.atlas-course[data-course="hoahoc7"]');
-      if (mode === 'cross') assert.ok(await page.locator('.model-card a[href="#/lesson/m7-angles"]').count());
+      // cross mode keeps the course picked in subject mode (Hóa 7), so its models link chemistry lessons
+      if (mode === 'cross') assert.ok(await page.locator('.model-card a[href^="#/lesson/c7-"]').count());
       for (const width of [1280,390]) {
         await page.setViewportSize({width,height:900});
         await page.evaluate(()=>window.scrollTo(0,0));

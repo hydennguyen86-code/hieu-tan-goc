@@ -208,7 +208,7 @@ const LESSONS = [
     await page.waitForSelector('[data-view="lesson-locked"]');
     await L.enterParent(page);
     const row = '[data-profile="' + second + '"] tr[data-lesson="' + cfg.id + '"] [data-act="unlock"]';
-    await page.locator(row).scrollIntoViewIfNeeded();
+    await L.reveal(page, row);   // the lesson table sits in a folded block of the parents' page
     await L.assertNoHScroll(page, 'parent page');
     await page.click(row);
     await page.waitForSelector('[data-view="parent"]');

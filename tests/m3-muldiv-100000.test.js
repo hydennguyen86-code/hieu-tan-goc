@@ -769,7 +769,7 @@ test('muldiv-lab registers and offers valid examples with a quotient zero and a 
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 4 Unit 6, idea only; see docs/spec-lop3/m3-muldiv-100000.md). */
 test('nguồn mở đợt 3: split by five places adds to 64 281; what-if digit rings the thousands and does not show the answer', () => {
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.ok(steps.why.blocks.length <= 14);
   const ids = steps.why.blocks.map((b) => b.id || (b.question && b.question.id) || b.type);
   assert.equal(ids[ids.indexOf('m3-md100k-fig-split-places') - 1], 'chain');

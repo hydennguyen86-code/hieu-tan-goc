@@ -18,9 +18,19 @@ const site = 'https://family.test';
 const PINS = 'Kali | 7 | 1111\nBố mẹ | bố mẹ | 9999\n';
 const LESSON = ((process.argv.find((a) => a.startsWith('--lesson=')) || '').split('=')[1]) || 'm7-powers';
 
+function freePort(from, to) {
+  const net = require('net');
+  const tryPort = (p) => new Promise((resolve) => {
+    const srv = net.createServer().once('error', () => resolve(false)).once('listening', () => srv.close(() => resolve(true)));
+    srv.listen(p, '127.0.0.1');
+  });
+  return (async () => { for (let p = from; p <= to; p++) if (await tryPort(p)) return String(p); throw new Error('No free port in ' + from + '–' + to); })();
+}
+
 async function main() {
   const qa = path.join(os.homedir(), 'smartlearn-qa');
-  const port = process.env.FAMILY_TEST_PORT || '8942';
+  // a test server left over from an earlier run may still hold 8942: take the first free port of 8942–8949
+  const port = process.env.FAMILY_TEST_PORT || await freePort(8942, 8949);
   fs.mkdirSync(qa, { recursive: true });
   const dir = fs.mkdtempSync(path.join(qa, 'kl-t7-'));
   const pinFile = path.join(dir, 'MA-PIN.txt');
@@ -70,8 +80,10 @@ async function main() {
     await signIn(phone);
 
     /* 1. the six drills */
-    const sets = await phone.evaluate(() => KL.drillSets.toan7.map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })));
-    assert.equal(sets.length, 6, 'six Toán 7 drill sets');
+    // later batches register more sets after these six (js/drills.js and others); this flow checks the original six
+    const all = await phone.evaluate(() => KL.drillSets.toan7.length);
+    assert.ok(all >= 6, 'at least six Toán 7 drill sets, found ' + all);
+    const sets = await phone.evaluate(() => KL.drillSets.toan7.slice(0, 6).map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })));
     for (const set of sets) {
       await phone.click('[data-subject-tab="toan7"]');
       await phone.waitForSelector('[data-view="subject"][data-course="toan7"] [data-role="course-drills"]');
