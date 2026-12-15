@@ -224,3 +224,12 @@
 .model-mission { margin:0 0 .75rem; border-radius:.85rem; background:#fff4d6; color:#75430e; padding:.7rem .85rem; font-weight:650 }
 .model-mission[data-reached=true] { background:#daf8ed; color:#07594c }
 .model-mission strong:not(:empty) { display:inline-block; margin-inline-start:.5rem }
+/* Map library grouped by course, chapter and lesson */
+.syn-index-head { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .6rem; margin:.9rem 0 .1rem; color:#1c3455 }
+.syn-index-head .syn-index-course { font-weight:700; color:#3655a9; font-size:.85rem }
+.syn-index-head .syn-index-chapter { color:#5b6b85; font-size:.85rem }
+.syn-index-head strong { flex-basis:100%; font-size:1rem }
+.syn-use { margin:1rem 0 0; background:#effaf3; border-radius:.8rem; padding:.8rem 1rem }
+.syn-use h3 { margin:0 0 .4rem; font-size:1rem }
+.syn-use p { margin:0 0 .6rem }
+.syn-recall ~ .syn-use { display:none }

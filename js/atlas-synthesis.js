@@ -160,6 +160,7 @@
     });
     var map=diagrams[d.id]=topic(d.title,rows,d.captions,d.note);
     map.art=d.art;
+    map.home=d.home; map.apply=d.apply; map.video=d.video;
     map.upward=d.upward || [];
     var q=d.check;
     checks[d.id]=[q.question,q.choices[q.correct],q.choices[1-q.correct],q.why];
@@ -198,15 +199,39 @@
     var courses=new Set();
     function filter(){
       var term=normalize(search.value),found=0;
-      Array.from(list.children).forEach(function(row){
+      var shown={};
+      Array.from(list.querySelectorAll('.syn-index-entry')).forEach(function(row){
         row.hidden=!!(subject.value && subject.value!==row.dataset.course) || !row.dataset.search.includes(term);
-        if(!row.hidden) found++;
+        if(!row.hidden) { found++; shown[row.dataset.group]=true; }
       });
+      Array.from(list.querySelectorAll('.syn-index-head')).forEach(function(head){ head.hidden=!shown[head.dataset.head]; });
       status.textContent=found+' / '+items.length;
       if(!found) status.appendChild(bi(B(' · Thử từ khác nhé',' · Try another word')));
     }
+    // Group catalog items under the chapter and lesson they belong to.
+    function homeOf(id){ var m=diagrams[id]; return m.home || m.nodes[0][1]; }
+    var order={}, groups={}, n=0;
+    KL.courses.list.forEach(function(c){
+      if(c.grade!==grade || c.examOnly) return;
+      KL.courses.chapters(c).forEach(function(ch){
+        ch.ids.forEach(function(lid){ order[lid]={rank:n++,course:c,chapter:ch}; });
+      });
+    });
+    items=items.slice().sort(function(a,b){
+      var x=order[homeOf(a.id)], y=order[homeOf(b.id)];
+      return (x?x.rank:1e6)-(y?y.rank:1e6);
+    });
+    var lastHead=null;
     items.forEach(function(item){
-      var map=diagrams[item.id], course=item.course;
+      var map=diagrams[item.id], course=item.course, home=homeOf(item.id), where=order[home];
+      var head=where ? where.course.id+'|'+home : 'other';
+      if(head!==lastHead){
+        lastHead=head;
+        list.appendChild(h('div.syn-index-head',{'data-head':head},where ? [
+          bi(where.course.title,'span','syn-index-course'),bi(where.chapter.title,'span','syn-index-chapter'),
+          bi(KL.nodes[home].title,'strong')
+        ] : [bi(B('Chủ đề chung','General'),'strong')]));
+      }
       var title=course==='cross'?B('Liên môn','Across subjects'):KL.courses.get(course).title;
       if(!courses.has(course)) {
         courses.add(course);
@@ -215,7 +240,7 @@
       var route=course==='cross'?'cross/'+grade:'subject/'+map.nodes[0][1];
       var words=[title,map.title,map.note].concat(map.nodes.map(function(n){return n[3];}),map.edges.map(function(e){return e[2];}));
       var term=normalize(words.map(function(t){return t.vi+' '+t.en;}).join(' '));
-      var link=h('a.syn-index-entry',{href:'#/map/'+route+'/'+item.id,'data-search':term,'data-course':course},[
+      var link=h('a.syn-index-entry',{href:'#/map/'+route+'/'+item.id,'data-search':term,'data-course':course,'data-group':head},[
         h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(item.id)),bi(title,'span'),bi(map.title,'strong'),ui.icon('next',20)
       ]);
       list.appendChild(link);
@@ -324,10 +349,11 @@
 
   KL.synthesisInLesson=function(id) {
     var kinds=Object.keys(diagrams).filter(function(kind) {
-      return diagrams[kind].nodes.some(function(n){return n[1]===id;});
+      var home=diagrams[kind].home;
+      return home ? home===id : diagrams[kind].nodes.some(function(n){return n[1]===id;});
     });
     if (!kinds.length) return null;
-    var area=h('section.syn-lessons',null,[bi(B('Bài này giúp con hiểu điều gì?', 'What does this lesson explain?'),'h3')]);
+    var area=h('section.syn-lessons',null,[bi(B('Bài này dùng vào đâu? Nối sang môn khác', 'Where is this used? Links to other subjects'),'h3')]);
     kinds.forEach(function(kind,i){
       var panel=h('details.syn-panel',{open:i===0},[h('summary',null,bi(diagrams[kind].title))]);
       function show(){
@@ -420,6 +446,15 @@
       }))
     ]);
   }
+  // One real-life use and one checked video come before the question.
+  function uses(data){
+    if(!data.apply && !data.video) return null;
+    return h('section.syn-use',null,[
+      bi(B('Trong đời sống','In real life'),'h3'),
+      data.apply ? bi(data.apply,'p') : null,
+      data.video && ui.videoList ? ui.videoList([data.video],{title:false,compact:true}) : null
+    ]);
+  }
   KL.synthesis = function (kind,current) {
     var data=diagrams[kind], nodes={}, paths=[];
     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -496,7 +531,7 @@
         p.to.classList.remove('syn-lit');
       });
     }},bi(B('Ẩn lời nối để tự kể lại','Hide links and retell')));
-    var frame=h('section.syn-frame',{'data-summary-map':kind},[current ? null : bi(data.title,'h2'),recall,guide,grid,bi(data.note,'p','syn-foot'),check(kind),experiment(kind),followUp(kind)]);
+    var frame=h('section.syn-frame',{'data-summary-map':kind},[current ? null : bi(data.title,'h2'),recall,guide,grid,bi(data.note,'p','syn-foot'),uses(data),check(kind),experiment(kind),followUp(kind)]);
     return frame;
   };
 })(window.KL);

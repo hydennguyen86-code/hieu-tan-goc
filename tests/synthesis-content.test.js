@@ -36,3 +36,23 @@ test('Local illustrations only contain drawing primitives and point to existing 
     assert.doesNotMatch(svg,/<(?!\/?(?:svg|g|rect|circle|ellipse|path|line|polygon|polyline)\b)|\bon\w+\s*=|href\s*=|url\s*\(/i);
   }
 });
+
+test('Home lesson, real-life use and video follow the lesson rules', () => {
+  const perHome = {};
+  const yt = /^https:\/\/(www\.youtube\.com\/watch\?v=[\w-]{11}|youtu\.be\/[\w-]{11})$/;
+  for (const d of items) {
+    if (d.home) {
+      assert.ok(d.rows.flat().some(n => n.lesson === d.home), d.id + ': home must be a lesson in the map');
+      perHome[d.home] = (perHome[d.home] || 0) + 1;
+      assert.ok(perHome[d.home] <= 2, d.home + ': at most two maps per lesson');
+    }
+    if (d.apply) for (const lang of ['vi','en']) assert.ok(d.apply[lang].trim(), d.id);
+    if (d.video) {
+      const v = d.video;
+      assert.match(v.url, yt, d.id);
+      assert.ok(['vi','en'].includes(v.lang), d.id);
+      assert.ok(v.source && v.title.vi && v.title.en, d.id);
+      assert.match(v.verified, /^\d{4}-\d{2}-\d{2}$/, d.id + ': the link must be checked');
+    }
+  }
+});

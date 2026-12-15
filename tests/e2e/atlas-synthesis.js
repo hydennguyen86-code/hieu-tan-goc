@@ -102,18 +102,20 @@ const L = require('./lib');
         KL.store.setActive(window.testProfiles[KL.nodes[id].grade]);
         const p=KL.store.active();
         p.unlockAll=true;
-        KL.STEPS.slice(0,3).forEach(step=>KL.mastery.stepDone(p,id,step));
-        location.hash='#/lesson/'+id+'/summary';
+        KL.STEPS.slice(0,5).forEach(step=>KL.mastery.stepDone(p,id,step));
+        location.hash='#/lesson/'+id+'/apply';
       },id);
-      const summary=page.locator('.lesson[data-lesson="'+id+'"] .step-body[data-step="summary"]');
-      await summary.locator('.syn-here').first().waitFor();
+      // cross-subject maps sit after the basic exercises, in the apply step
+      const step=page.locator('.lesson[data-lesson="'+id+'"] .step-body[data-step="apply"]');
+      await step.locator('.syn-lessons .syn-here').first().waitFor({state:'attached'});
+      assert.equal(await page.locator('.step-body[data-step="summary"] .syn-lessons').count(),0);
       await L.assertNoHScroll(page,id);
-      for(const panel of await summary.locator('.syn-panel').all()) {
-        if(!await panel.evaluate(el=>el.open)) await panel.locator('summary').click();
-        await panel.locator('.syn-here').first().waitFor();
+      for(const panel of await step.locator('.syn-panel').all()) {
+        await panel.evaluate(el=>{ el.open=true; });
+        await panel.locator('.syn-here').first().waitFor({state:'attached'});
       }
     }
-    console.log(lessons.size,'lesson summaries');
+    console.log(lessons.size,'lessons show their maps in the apply step');
     assert.deepEqual(errors,[]);
     console.log(maps.length,'maps',maps.length*12,'layouts',maps.reduce((n,m)=>n+m[3],0),'edges and lesson links OK');
   } finally {await browser.close();}
