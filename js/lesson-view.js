@@ -222,7 +222,6 @@
           h('section.keypoints', null, [bi(t('keyPoints'), 'h3'), cards
             ? h('ul.kp-cards', null, sm.keyPoints.map(function (k) { return h('li.kp-card', null, [picBody(k), early ? ui.speakBtn(k.text) : null]); }))
             : h('ul', null, sm.keyPoints.map(function (k) { return bi(k.text || k, 'li'); }))]),
-          KL.synthesisInLesson ? KL.synthesisInLesson(id) : null,
           h('section.links', null, [bi(t('links'), 'h3'), h('div.link-row', null, [
             linkCol('linkBefore', node.prerequisites, 'link-before'),
             h('div.link-col.link-this', null, [bi(t('thisLesson'), 'div', 'link-col-title'), h('div.link-node.link-node-this', null, bi(node.title, 'span', 'link-node-title'))]),
@@ -237,8 +236,11 @@
       apply: function () {
         var ap = lesson.steps.apply;
         ui.add(body, [early ? h('div.speak-row', null, [bi(ap.intro, 'p', 'lead'), ui.speakBtn(ap.intro)]) : bi(ap.intro, 'p', 'lead'), ap.figure ? ui.figure(ap.figure, ctxBase) : null]);
-        questionStep(ap.questions, ap.mission ? h('section.callout.callout-real.mission', null, [bi(t('mission'), 'div', 'callout-title'), bi(ap.mission, 'div', 'callout-body'),
-          h('label.switch', null, [h('input', { type: 'checkbox', checked: rec.mission ? true : null, onchange: function (e) { rec.mission = e.target.checked; save(); } }), bi(t('missionDone'))])]) : null);
+        var mission = ap.mission ? h('section.callout.callout-real.mission', null, [bi(t('mission'), 'div', 'callout-title'), bi(ap.mission, 'div', 'callout-body'),
+          h('label.switch', null, [h('input', { type: 'checkbox', checked: rec.mission ? true : null, onchange: function (e) { rec.mission = e.target.checked; save(); } }), bi(t('missionDone'))])]) : null;
+        // cross-subject maps come after the basic exercises, with the last apply question
+        var links = KL.synthesisInLesson ? KL.synthesisInLesson(id) : null;
+        questionStep(ap.questions, mission || links ? h('div.apply-tail', null, [mission, links]) : null);
       },
 
       review: function () {
