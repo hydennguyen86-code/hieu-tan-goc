@@ -4,7 +4,7 @@
 const L=require('./lib');
 (async()=>{for (const vp of ['phone','desktop']) {const {browser,page,errors}=await L.open({viewport:vp});await L.pickProfile(page,'p7');await page.evaluate(()=>{KL.store.active().unlockAll=true;KL.store.save();});
 await page.goto('file://'+require('path').join(L.ROOT,'index.html')+'#/lesson/m8-word-problems/hook');await L.waitStep(page,'hook');await page.click('.step-body[data-step="hook"] .opt[data-opt="0"]');await L.next(page);await L.waitStep(page,'explore');
-const svg=page.locator('.step-body[data-step="explore"] svg[viewBox="0 0 400 300"]').first();await svg.scrollIntoViewIfNeeded();
+const svg=page.locator('.step-body[data-step="explore"] svg[viewBox="0 0 400 336"]').first();await svg.evaluate(s=>s.scrollIntoView({block:"center"}));/* centred: the bottom tab bar (narrow, non-touch) must not cover the cells */
 const vCar=+(await page.locator('.step-body[data-step="explore"] input.wk-range').nth(1).inputValue());
 const placed=[];
 for (const want of ['bike','car']) {

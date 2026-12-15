@@ -122,7 +122,7 @@
 
   KL.registerLesson({
     id: 'm3-muldiv-100000',
-    version: 5,
+    version: 6,
     minutes: 25,
     summary: q('12 408 : 4 = ? Lan ra 312. Cùng đặt tính nhân, chia số có năm chữ số và không bỏ quên số 0.', '12 408 ÷ 4 = ? Lan gets 312. Let\'s multiply and divide five-digit numbers in columns and keep every 0.'),
 
@@ -588,7 +588,7 @@
        "vi": "42 : 6 = 7",
        "en": "42 : 6 = 7"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">42 : 6 = 7</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">42 : 6 = 7</text></svg>",
       "alt": {
        "vi": "Bước 1: 42 : 6 = 7",
        "en": "Step 1: 42 : 6 = 7"
@@ -599,7 +599,7 @@
        "vi": "Hạ 1, viết 0",
        "en": "Bring 1, 1 : 6 = 0"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 : 6 = 0</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">1 : 6 = 0</text></svg>",
       "alt": {
        "vi": "Bước 2: Hạ 1, viết 0",
        "en": "Step 2: Bring 1, write 0"
@@ -610,7 +610,7 @@
        "vi": "Hạ 6, hạ 8",
        "en": "Bring 6 then 8"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7 028</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">7 028</text></svg>",
       "alt": {
        "vi": "Bước 3: Hạ 6, 8 ra 7 028",
        "en": "Step 3: Finish 7 028"
@@ -621,7 +621,7 @@
        "vi": "Thử 7 028 × 6",
        "en": "Check 7 028 x 6"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7 028 × 6</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">7 028 × 6</text></svg>",
       "alt": {
        "vi": "Bước 4: Thử 7 028 × 6",
        "en": "Step 4: Check 7 028 x 6"

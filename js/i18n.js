@@ -12,6 +12,9 @@
     appName:        { vi: 'Hiểu Tận Gốc', en: 'Learn From the Roots' },
     home:           { vi: 'Trang chủ', en: 'Home' },
     map:            { vi: 'Bản đồ kiến thức', en: 'Knowledge map' },
+    mapShort:       { vi: 'Bản đồ', en: 'Map' },
+    arenaShort:     { vi: 'Thành tích', en: 'Awards' },
+    mistakesShort:  { vi: 'Lỗi hay sai', en: 'Mistakes' },   // the tab bar on phones and iPad portrait (css/mobile.css)
     review:         { vi: 'Ôn tập', en: 'Review' },
     parent:         { vi: 'Bố mẹ', en: 'Parents' },
     switchProfile:  { vi: 'Đổi người học', en: 'Switch learner' },
