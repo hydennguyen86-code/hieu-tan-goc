@@ -64,7 +64,7 @@ test('the lesson is bilingual and every question marks the factual choice once',
 
 /* Nguồn mở đợt 3 nhóm F (11/12/2026): PhET Build an Atom, chỉ lấy ý. */
 test('nguồn mở đợt 3: Na -> Mg adds 1 proton, O and F share period 2, K cell 19 / 39, H on the left', () => {
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   const s = lesson.steps, P = s.practice.questions.map((q) => q.id), A = s.apply.questions.map((q) => q.id);
   assert.equal(P[P.indexOf('p-right') + 1], 'c7-pt-whatif-right-of-na');
   assert.equal(P[P.indexOf('p-error') + 1], 'c7-pt-err-period-group-o-f');

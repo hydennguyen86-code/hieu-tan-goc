@@ -252,7 +252,7 @@
 
   KL.registerLesson({
     id: 'm3-measure',
-    version: 7,
+    version: 8,
     minutes: 25,
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 
@@ -659,7 +659,7 @@
    }
   },
   "l-ml": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"60\" y=\"42\" width=\"90\" height=\"124\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\"/><text x=\"105\" y=\"112\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">1 lít</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"238\" y=\"68\" width=\"128\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"302\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 000 ml</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"60\" y=\"42\" width=\"90\" height=\"124\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"104\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">1 lít</text><text class=\"en\" x=\"105\" y=\"133\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">1 litre</text></g><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"238\" y=\"68\" width=\"128\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"302\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 000 ml</text></svg>",
    "alt": {
     "vi": "Bình 1 lít bằng 1 000 ml",
     "en": "1 litre jug equals 1 000 ml"

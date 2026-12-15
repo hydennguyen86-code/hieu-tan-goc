@@ -288,7 +288,7 @@
 
   KL.registerLesson({
     id: 'p7-friction',
-    version: 5,
+    version: 6,
     minutes: 30,
     summary: { vi: 'Vì sao tủ nặng đẩy mãi không đi, và vì sao không có ma sát thì con không thể bước nổi một bước.', en: 'Why a heavy cupboard refuses to move, and why you could not take one step without friction.' },
 
@@ -622,7 +622,7 @@
  },
  "figures": {
   "p-slope": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"48,184 352,184 352,96\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><g transform=\"translate(200,140) rotate(-16.14)\"><rect x=\"-38\" y=\"-26\" width=\"76\" height=\"26\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">Sách</text><line x1=\"-74\" y1=\"-13\" x2=\"-42\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"42\" y1=\"-13\" x2=\"74\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/></g><circle cx=\"290\" cy=\"68\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"112\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sách nằm yên trên dốc</text><text class=\"en\" x=\"112\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Book still on slope</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"48,184 352,184 352,96\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><g transform=\"translate(200,140) rotate(-16.14)\"><rect x=\"-38\" y=\"-26\" width=\"76\" height=\"26\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">Sách</text><text class=\"en en-swap\" x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">Book</text></g><line x1=\"-74\" y1=\"-13\" x2=\"-42\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"42\" y1=\"-13\" x2=\"74\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/></g><circle cx=\"290\" cy=\"68\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"112\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sách nằm yên trên dốc</text><text class=\"en\" x=\"112\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Book still on slope</text></g></svg>",
    "alt": {
     "vi": "Quyển sách nằm yên trên mặt bàn nghiêng nhẹ, mũi tên nét đứt dọc mặt bàn kèm dấu hỏi.",
     "en": "Book resting still on a tilted desk with a dashed arrow along the slope and ?."

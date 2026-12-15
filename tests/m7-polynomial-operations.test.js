@@ -318,7 +318,7 @@ test('widget: every task is reached by real presses', () => {
 
 /* Đợt nguồn mở 3 (10/12/2026; IM 6–8 grade 7 unit 6, area model, idea only). */
 test('nguồn mở đợt 3: new items in place, answers recomputed, old ids kept', () => {
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   const chk = blocks.filter((b) => b.type === 'check').map((b) => b.question);
   const ids = chk.map((x) => x.id);
   assert.equal(ids[ids.indexOf('c-area') + 1], 'm7-pop-chk-area-grid');

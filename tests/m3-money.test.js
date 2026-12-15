@@ -132,7 +132,7 @@ test('lesson has a numeric question, an order question and a classify question, 
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 2 Unit 6, idea only; see docs/spec-lop3/m3-money.md). */
 test('nguồn mở đợt 3: answers recomputed, notes drawn match the words, placed after the right questions', () => {
-  assert.equal(lesson.version, 7);
+  assert.equal(lesson.version, 8);
   const st = lesson.steps, all = st.practice.questions.concat(st.apply.questions), Q = (id) => all.find((x) => x.id === id);
   const right = (id) => Q(id).options.find((o) => o.correct).text.vi;
   const p = st.practice.questions.map((x) => x.id), a = st.apply.questions.map((x) => x.id);

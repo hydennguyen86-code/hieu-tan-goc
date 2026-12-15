@@ -187,7 +187,7 @@
 
   KL.registerLesson({
     id: 's3-day-night',
-    version: 9,
+    version: 10,
     minutes: 18,
     summary: { vi: 'Vì sao nơi này là ngày thì nơi kia là đêm? Vì Trái Đất tròn và đang tự quay.', en: 'Why is it day in one place and night in another? Because the Earth is round and spinning.' },
 
@@ -534,7 +534,7 @@
    }
   },
   "opposite": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"58\" cy=\"92\" r=\"28\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"72\" x2=\"146\" y2=\"72\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"92\" x2=\"146\" y2=\"92\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"112\" x2=\"146\" y2=\"112\" stroke=\"#eab308\" stroke-width=\"2.5\"/><path d=\"M236,30 A62,62 0 0,0 236,154 Z\" fill=\"#fef08a\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M236,30 A62,62 0 0,1 236,154 Z\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"206\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#854d0e\">Ngày</text><text x=\"266\" y=\"99\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">Đêm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hai nửa: một ngày, một đêm</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Opposite halves: day and night</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"58\" cy=\"92\" r=\"28\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"72\" x2=\"146\" y2=\"72\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"92\" x2=\"146\" y2=\"92\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"112\" x2=\"146\" y2=\"112\" stroke=\"#eab308\" stroke-width=\"2.5\"/><path d=\"M236,30 A62,62 0 0,0 236,154 Z\" fill=\"#fef08a\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M236,30 A62,62 0 0,1 236,154 Z\" fill=\"#334155\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"206\" y=\"91\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#854d0e\">Ngày</text><text class=\"en\" x=\"206\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" fill=\"#854d0e\">Day</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"266\" y=\"91\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\">Đêm</text><text class=\"en\" x=\"266\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ffffff\">Night</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hai nửa: một ngày, một đêm</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Opposite halves: day and night</text></g></svg>",
    "alt": {
     "vi": "Trái Đất có hai chấm đối diện: Việt Nam trưa, bên kia nửa đêm.",
     "en": "Earth with two opposite dots: Vietnam at noon and opposite side at midnight."

@@ -156,7 +156,7 @@
 
   KL.registerLesson({
     id: 'm3-mental-math',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: q('3 000 + 4 000 bằng bao nhiêu? Đọc số theo hàng nghìn, hàng trăm để tính nhẩm thật nhanh và đúng số chữ số 0.', 'What is 3 000 + 4 000? Read numbers as thousands or hundreds to work them out in your head, with the right zeros.'),
 
@@ -373,7 +373,7 @@
    }
   },
   "p-why": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><text x=\"200\" y=\"56\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">7 000 + 5 000</text><line x1=\"200\" y1=\"68\" x2=\"200\" y2=\"94\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"200,102 196.4,94 203.6,94\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">12 nghìn</text><text class=\"en\" x=\"200\" y=\"149\" text-anchor=\"middle\" font-size=\"18\" fill=\"#16a34a\">12 thousand</text></g><text x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">12 000 hay 1 200 ?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><text x=\"200\" y=\"56\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">7 000 + 5 000</text><line x1=\"200\" y1=\"68\" x2=\"200\" y2=\"94\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"200,102 196.4,94 203.6,94\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">12 nghìn</text><text class=\"en\" x=\"200\" y=\"149\" text-anchor=\"middle\" font-size=\"18\" fill=\"#16a34a\">12 thousand</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">12 000 hay 1 200 ?</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"19\" fill=\"#ea580c\">12 000 or 1 200?</text></g></svg>",
    "alt": {
     "vi": "7 000 + 5 000 là 12 nghìn: 12 000 hay 1 200?",
     "en": "7 000 + 5 000 is 12 thousand: 12 000 or 1 200?"

@@ -190,7 +190,34 @@
     return { x: +(cx + r * Math.cos(a)).toFixed(2), y: +(cy + r * Math.sin(a)).toFixed(2) };
   }
 
-  KL.svg = { NS: NS, t: t, card: card, arrow: arrow, heap: heap, onCircle: onCircle, esc: esc, el: el, create: create, biText: biText, arrowMarker: arrowMarker, point: point, drag: drag,
+  /** EN mode hides the Vietnamese line of a label pair (<g class="bi-svg"><text class="vi"/><text class="en"/></g>, from
+   *  KL.svg.t, biText or written out in lesson.js). Its English line was drawn one line lower and lighter, as a subtitle, so
+   *  in EN mode it sat low in its box with a gap above. Here each English line learns where its Vietnamese line is
+   *  (--en-up) and how bold it is (--en-w); css/app.css uses them only in EN mode. The font size stays, so no label gets wider. */
+  function pairLabels(node) {
+    if (!node || !node.querySelectorAll) return;
+    var groups = node.matches && node.matches('g.bi-svg') ? [node] : node.querySelectorAll('g.bi-svg');
+    Array.prototype.forEach.call(groups, function (g) {
+      var vi = g.querySelector(':scope > text.vi'), en = g.querySelector(':scope > text.en');
+      if (!vi || !en || en.hasAttribute('data-en-up')) return;
+      var up = parseFloat(vi.getAttribute('y')) - parseFloat(en.getAttribute('y'));
+      en.setAttribute('data-en-up', '');
+      if (up < 0 && up > -80) en.style.setProperty('--en-up', up + 'px');
+      var w = vi.getAttribute('font-weight');
+      if (w && !en.getAttribute('font-weight')) { en.style.setProperty('--en-w', w); en.setAttribute('data-en-w', ''); }
+    });
+  }
+  if (doc && root.MutationObserver) {
+    var watch = function () {
+      pairLabels(doc.body);
+      new root.MutationObserver(function (list) {
+        list.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) pairLabels(n); }); });
+      }).observe(doc.body, { childList: true, subtree: true });
+    };
+    if (doc.body) watch(); else doc.addEventListener('DOMContentLoaded', watch);
+  }
+
+  KL.svg = { NS: NS, t: t, pairLabels: pairLabels, card: card, arrow: arrow, heap: heap, onCircle: onCircle, esc: esc, el: el, create: create, biText: biText, arrowMarker: arrowMarker, point: point, drag: drag,
     polar: polar, arcPath: arcPath, clear: clear, animate: animate, reducedMotion: reducedMotion,
     /** Palette shared by all diagrams (same values as CSS variables in css/app.css). */
     colors: { ink: '#1e293b', muted: '#64748b', line: '#94a3b8', paper: '#ffffff', soft: '#f1f5f9',

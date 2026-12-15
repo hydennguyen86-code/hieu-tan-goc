@@ -268,7 +268,7 @@
 
   KL.registerLesson({
     id: 'c7-valence',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: { vi: 'Vì sao nước là H₂O mà không phải HO hay H₃O? Mỗi nguyên tử có một số "tay" nhất định, và trong hợp chất không tay nào được để thừa.', en: 'Why is water H₂O and not HO or H₃O? Each atom has a set number of "hands", and in a compound no hand is left free.' },
 
@@ -612,7 +612,7 @@
    }
   },
   "a-urea": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"312\" height=\"172\" rx=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#166534\">CO(NH₂)₂</text><text x=\"200\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">KLPT = 60 · 2N = 28</text><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">% N = ?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"312\" height=\"172\" rx=\"18\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#166534\">CO(NH₂)₂</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">KLPT = 60 · 2N = 28</text><text class=\"en\" x=\"200\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Molecular mass = 60 · 2N = 28</text></g><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">% N = ?</text></svg>",
    "alt": {
     "vi": "Bao phân đạm urê ghi CO(NH2)2, KLPT 60 amu, 2 nguyên tử N (28 amu), hỏi % N.",
     "en": "Urea fertilizer sack CO(NH2)2, mass 60 amu, 2 N atoms (28 amu), asking % N."
@@ -635,7 +635,7 @@
    }
   },
   "percent": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"360\" height=\"136\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">%A = (mA : KLPT) × 100%</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#78350f\">Phần trăm khối lượng nguyên tố</text><text class=\"en\" x=\"200\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#78350f\">Element mass percentage</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"360\" height=\"136\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"90\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">%A = (mA : KLPT) × 100%</text><text class=\"en\" x=\"200\" y=\"111\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">%A = (mA ÷ molecular mass) × 100%</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#78350f\">Phần trăm khối lượng nguyên tố</text><text class=\"en\" x=\"200\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#78350f\">Element mass percentage</text></g></svg>",
    "alt": {
     "vi": "Công thức phần trăm khối lượng %A bằng khối lượng A chia KLPT nhân 100%.",
     "en": "Mass percentage formula %A = (mass of A in molecule : molecular mass) × 100%."

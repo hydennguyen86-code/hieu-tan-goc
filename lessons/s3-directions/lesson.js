@@ -185,7 +185,7 @@
   function review(id, front, back) { return { id: id, front: front, back: back }; }
 
   KL.registerLesson({
-    id: 's3-directions', version: 1, minutes: 20,
+    id: 's3-directions', version: 2, minutes: 20,
     summary: q('Con tìm bốn phương nhờ Mặt Trời mọc, la bàn và sơ đồ.', 'Find the four directions with the sunrise, with a compass and on a map.'),
     terms: [
       { vi: 'phương đông', en: 'east', note: q('Phương Mặt Trời mọc vào buổi sáng.', 'The direction where the Sun rises in the morning.') },
@@ -365,7 +365,7 @@
    }
   },
   "compass": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"112\" r=\"54\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"200,66 209,112 191,112\" fill=\"#ef4444\"/><polygon points=\"200,158 209,112 191,112\" fill=\"#3b82f6\"/><circle cx=\"200\" cy=\"112\" r=\"5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Bắc</text><text class=\"en\" x=\"200\" y=\"46\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">North</text></g><text x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Nam (S)</text><text x=\"330\" y=\"119\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đông (E)</text><text x=\"70\" y=\"119\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tây (W)</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"112\" r=\"54\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"200,66 209,112 191,112\" fill=\"#ef4444\"/><polygon points=\"200,158 209,112 191,112\" fill=\"#3b82f6\"/><circle cx=\"200\" cy=\"112\" r=\"5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Bắc</text><text class=\"en\" x=\"200\" y=\"46\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">North</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Nam (S)</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">South</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"111\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đông (E)</text><text class=\"en\" x=\"330\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">East</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"70\" y=\"111\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tây (W)</text><text class=\"en\" x=\"70\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">West</text></g></svg>",
    "alt": {
     "vi": "Chiếc la bàn tròn có kim màu đỏ chỉ thẳng lên chữ Bắc, dưới ghi Kim đỏ luôn chỉ Bắc.",
     "en": "Round compass with red needle pointing straight up to North, labeled Red needle points North."
@@ -431,7 +431,7 @@
        "vi": "Trước mặt con",
        "en": "In front of you"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"100\" y1=\"42\" x2=\"100\" y2=\"16\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"100,8 93,20 107,20\" fill=\"#1e293b\"/><circle cx=\"100\" cy=\"56\" r=\"14\" fill=\"#1e293b\"/><rect x=\"84\" y=\"72\" width=\"32\" height=\"28\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Trước mặt con</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"100\" y1=\"42\" x2=\"100\" y2=\"16\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"100,8 93,20 107,20\" fill=\"#1e293b\"/><circle cx=\"100\" cy=\"56\" r=\"14\" fill=\"#1e293b\"/><rect x=\"84\" y=\"72\" width=\"32\" height=\"28\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Trước mặt con</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">In front of you</text></g></svg>",
       "alt": {
        "vi": "Bạn nhỏ nhìn thẳng lên mũi tên phía trước.",
        "en": "A child looking straight ahead along a forward arrow."
@@ -447,7 +447,7 @@
        "vi": "Sau lưng con",
        "en": "Behind your back"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"34\" r=\"14\" fill=\"#1e293b\"/><rect x=\"84\" y=\"50\" width=\"32\" height=\"26\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"78\" x2=\"100\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"100,106 93,94 107,94\" fill=\"#1e293b\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sau lưng con</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"34\" r=\"14\" fill=\"#1e293b\"/><rect x=\"84\" y=\"50\" width=\"32\" height=\"26\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"78\" x2=\"100\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"100,106 93,94 107,94\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sau lưng con</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Behind your back</text></g></svg>",
       "alt": {
        "vi": "Mũi tên chỉ về phía sau lưng bạn nhỏ.",
        "en": "An arrow pointing behind a child."
@@ -463,7 +463,7 @@
        "vi": "Bên tay phải",
        "en": "To your right"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"84\" cy=\"46\" r=\"14\" fill=\"#1e293b\"/><rect x=\"68\" y=\"62\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"72\" x2=\"144\" y2=\"72\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"72\" x2=\"168\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"176,72 164,66 164,78\" fill=\"#1e293b\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bên tay phải</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"84\" cy=\"46\" r=\"14\" fill=\"#1e293b\"/><rect x=\"68\" y=\"62\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"72\" x2=\"144\" y2=\"72\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"72\" x2=\"168\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"176,72 164,66 164,78\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bên tay phải</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">To your right</text></g></svg>",
       "alt": {
        "vi": "Bạn nhỏ giơ tay phải sang ngang.",
        "en": "A child pointing right with their right hand."
@@ -479,7 +479,7 @@
        "vi": "Bên tay trái",
        "en": "To your left"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"116\" cy=\"46\" r=\"14\" fill=\"#1e293b\"/><rect x=\"100\" y=\"62\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"72\" x2=\"56\" y2=\"72\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"72\" x2=\"32\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"24,72 36,66 36,78\" fill=\"#1e293b\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bên tay trái</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"116\" cy=\"46\" r=\"14\" fill=\"#1e293b\"/><rect x=\"100\" y=\"62\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"72\" x2=\"56\" y2=\"72\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"72\" x2=\"32\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"24,72 36,66 36,78\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Bên tay trái</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">To your left</text></g></svg>",
       "alt": {
        "vi": "Bạn nhỏ giơ tay trái sang ngang.",
        "en": "A child pointing left with their left hand."
@@ -514,7 +514,7 @@
        "vi": "Đặt la bàn phẳng",
        "en": "Hold compass flat"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"64\" width=\"112\" height=\"16\" rx=\"8\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"1.8\"/><circle cx=\"100\" cy=\"48\" r=\"24\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"100,28 105,48 95,48\" fill=\"#dc2626\"/><polygon points=\"100,68 105,48 95,48\" fill=\"#94a3b8\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đặt la bàn phẳng</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"64\" width=\"112\" height=\"16\" rx=\"8\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"1.8\"/><circle cx=\"100\" cy=\"48\" r=\"24\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"100,28 105,48 95,48\" fill=\"#dc2626\"/><polygon points=\"100,68 105,48 95,48\" fill=\"#94a3b8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đặt la bàn phẳng</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Hold compass flat</text></g></svg>",
       "alt": {
        "vi": "Bàn tay giữ la bàn nằm ngang phẳng.",
        "en": "A hand holding a compass flat and level."
@@ -525,7 +525,7 @@
        "vi": "Chờ kim đứng yên",
        "en": "Wait for needle"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"54\" r=\"34\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"100,24 107,54 93,54\" fill=\"#dc2626\"/><polygon points=\"100,84 107,54 93,54\" fill=\"#94a3b8\"/><circle cx=\"100\" cy=\"54\" r=\"4\" fill=\"#1e293b\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chờ kim đứng yên</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"54\" r=\"34\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"100,24 107,54 93,54\" fill=\"#dc2626\"/><polygon points=\"100,84 107,54 93,54\" fill=\"#94a3b8\"/><circle cx=\"100\" cy=\"54\" r=\"4\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chờ kim đứng yên</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Wait for needle</text></g></svg>",
       "alt": {
        "vi": "Kim đỏ la bàn đứng yên chỉ hướng.",
        "en": "A compass red needle resting steadily pointing North."
@@ -536,7 +536,7 @@
        "vi": "Xoay mặt về Bắc",
        "en": "Face toward North"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"100\" y1=\"42\" x2=\"100\" y2=\"18\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"100,10 93,22 107,22\" fill=\"#dc2626\"/><circle cx=\"100\" cy=\"56\" r=\"14\" fill=\"#1e293b\"/><rect x=\"84\" y=\"72\" width=\"32\" height=\"28\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Xoay mặt về Bắc</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"100\" y1=\"42\" x2=\"100\" y2=\"18\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"100,10 93,22 107,22\" fill=\"#dc2626\"/><circle cx=\"100\" cy=\"56\" r=\"14\" fill=\"#1e293b\"/><rect x=\"84\" y=\"72\" width=\"32\" height=\"28\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Xoay mặt về Bắc</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Face North</text></g></svg>",
       "alt": {
        "vi": "Bạn nhỏ quay người theo mũi tên đỏ phía Bắc.",
        "en": "A child turning to face the red arrow toward North."
@@ -547,7 +547,7 @@
        "vi": "Tay phải là Đông",
        "en": "Right hand is East"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"48\" r=\"14\" fill=\"#1e293b\"/><rect x=\"70\" y=\"64\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"102\" y1=\"74\" x2=\"146\" y2=\"74\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"74\" x2=\"170\" y2=\"74\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"178,74 166,68 166,80\" fill=\"#1e293b\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tay phải là Đông</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"48\" r=\"14\" fill=\"#1e293b\"/><rect x=\"70\" y=\"64\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"102\" y1=\"74\" x2=\"146\" y2=\"74\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"74\" x2=\"170\" y2=\"74\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"178,74 166,68 166,80\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tay phải là Đông</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Right hand is East</text></g></svg>",
       "alt": {
        "vi": "Bạn nhỏ giơ tay phải chỉ về phía Đông.",
        "en": "A child stretching their right hand toward East."

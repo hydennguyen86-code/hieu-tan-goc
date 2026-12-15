@@ -79,7 +79,7 @@ test('every question has one skill of this lesson; skills carry T3-HH-2', () => 
 
 test('validator, manifest', () => {
   deq(KL.validate.lesson(lesson), []);
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   deq(KL.nodes[id].prerequisites, ['m3-measure', 'm3-perimeter-area']);
   assert.match(KL.nodes[id].ref.vi, /cần kiểm/);
 });

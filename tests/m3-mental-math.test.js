@@ -100,7 +100,7 @@ test('every question has one skill of this lesson; skills carry T3-PT-3', () => 
 
 test('validator, manifest and course', () => {
   deq(KL.validate.lesson(lesson), []);
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   deq(KL.nodes[id].prerequisites, ['m3-ops-10000', 'm3-ops-100000']);
   assert.match(KL.nodes[id].ref.vi, /cần kiểm/, 'SGK lesson numbers are not guessed');
 });

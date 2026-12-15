@@ -339,7 +339,7 @@ test('bilingual text: English without Vietnamese marks, numbers space-grouped an
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3, idea only; see docs/spec-lop3/m3-expressions.md). */
 test('nguồn mở đợt 3: segment diagrams to scale, two children, answers recomputed', () => {
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   const segs = (svg) => Array.from(svg.matchAll(/class="seg" data-value="(\d+)" x="[^"]+" y="[^"]+" width="([\d.]+)"/g), (m) => [+m[1], +m[2]]);
   const bar = steps.why.blocks.find((b) => b.type === 'figure' && b.svg.includes('class="seg"'));
   deq(segs(bar.svg).map(([v]) => v), [2000, 3000, 3000]);

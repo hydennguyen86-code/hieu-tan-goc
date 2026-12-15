@@ -129,7 +129,7 @@
 
   var lesson = {
     id: 'm2-add-sub-100',
-    version: 2,
+    version: 3,
     minutes: 15,
     summary: q('38 + 25 bằng 53 hay 63? Đổi 10 khối lấy 1 thanh là biết.', 'Is 38 + 25 equal to 53 or 63? Swap 10 cubes for a rod and see.'),
     terms: [
