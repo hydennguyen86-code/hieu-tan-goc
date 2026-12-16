@@ -814,6 +814,22 @@ KL.defineManifest({
     { id: 'm8-rect-rhombus-square', grade: 8, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Hình chữ nhật, hình thoi và hình vuông', en: 'Rectangles, rhombuses and squares' },
       ref: { vi: 'Toán 8 · Chương III Bài 13–14', en: 'Math 8 · Chapter III Lessons 13–14' },
-      prerequisites: ['m8-parallelogram'], related: ['m8-pythagoras'] }
+      prerequisites: ['m8-parallelogram'], related: ['m8-pythagoras'] },
+    { id: 'm8-thales', grade: 8, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Định lí Thalès trong tam giác', en: 'Thales’ theorem in a triangle' },
+      ref: { vi: 'Toán 8 · Chương IV Bài 15', en: 'Math 8 · Chapter IV Lesson 15' },
+      prerequisites: ['m8-parallelogram'], related: ['m7-proportion', 'm8-similar'] },
+    { id: 'm8-midline', grade: 8, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Đường trung bình của tam giác', en: 'The midline of a triangle' },
+      ref: { vi: 'Toán 8 · Chương IV Bài 16', en: 'Math 8 · Chapter IV Lesson 16' },
+      prerequisites: ['m8-thales'], related: ['m8-parallelogram'] },
+    { id: 'm8-angle-bisector', grade: 8, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Tính chất đường phân giác của tam giác', en: 'The angle bisector property of a triangle' },
+      ref: { vi: 'Toán 8 · Chương IV Bài 17', en: 'Math 8 · Chapter IV Lesson 17' },
+      prerequisites: ['m8-thales'], related: ['m7-triangle-medians-bisectors'] },
+    { id: 'm8-data-charts', grade: 8, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Dữ liệu và biểu đồ', en: 'Data and charts' },
+      ref: { vi: 'Toán 8 · Chương V Bài 18–20', en: 'Math 8 · Chapter V Lessons 18–20' },
+      prerequisites: [], related: ['m7-data', 'm7-data-problems'] }
   ]
 });
