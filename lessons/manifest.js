@@ -722,6 +722,22 @@ KL.defineManifest({
     { id: 'm8-pyramids', grade: 8, subject: 'math', owner: 'Gemini-HK2',
       title: { vi: 'Hình chóp tam giác đều, hình chóp tứ giác đều', en: 'Regular triangular and square pyramids' },
       ref: { vi: 'Toán 8 tập hai · Chương X Bài 38–39', en: 'Maths 8 Book 2 · Chapter X Lessons 38–39' },
-      prerequisites: [], related: ['m7-prisms', 'm8-pythagoras'] }
+      prerequisites: [], related: ['m7-prisms', 'm8-pythagoras'] },
+    { id: 'p8-charges', grade: 8, subject: 'physics', owner: 'Gemini-HK2',
+      title: { vi: 'Hiện tượng nhiễm điện do cọ xát', en: 'Charging by friction' },
+      ref: { vi: 'KHTN 8 · Chương V Bài 20', en: 'Science 8 · Chapter V Lesson 20' },
+      prerequisites: [], related: ['p8-circuits', 'c7-atom'] },
+    { id: 'p8-current-effects', grade: 8, subject: 'physics', owner: 'Gemini-HK2',
+      title: { vi: 'Tác dụng của dòng điện', en: 'Effects of electric current' },
+      ref: { vi: 'KHTN 8 · Chương V Bài 23', en: 'Science 8 · Chapter V Lesson 23' },
+      prerequisites: ['p8-circuits'], related: [] },
+    { id: 'p8-meters', grade: 8, subject: 'physics', owner: 'Gemini-HK2',
+      title: { vi: 'Cường độ dòng điện và hiệu điện thế', en: 'Current and voltage' },
+      ref: { vi: 'KHTN 8 · Chương V Bài 24–25', en: 'Science 8 · Chapter V Lessons 24–25' },
+      prerequisites: ['p8-circuits'], related: ['p8-current-effects'] },
+    { id: 'p8-thermal-energy', grade: 8, subject: 'physics', owner: 'Gemini-HK2',
+      title: { vi: 'Năng lượng nhiệt và nội năng', en: 'Thermal energy and internal energy' },
+      ref: { vi: 'KHTN 8 · Chương VI Bài 26–27', en: 'Science 8 · Chapter VI Lessons 26–27' },
+      prerequisites: [], related: ['c7-molecules'] }
   ]
 });

@@ -387,7 +387,15 @@
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
-    S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons')
+    S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
+    S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
+    S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
+    S('p8-ce-effects', 'p8-current-effects', 'các tác dụng nhiệt, phát sáng, hoá học, sinh lí của dòng điện', 'heating, light, chemical and physiological effects of current', 'p8ce-chk1 p8ce-p1 p8ce-p3 p8ce-a2'),
+    S('p8-ce-use', 'p8-current-effects', 'lợi ích, tác hại và an toàn khi dùng điện', 'benefits, harms and electrical safety', 'p8ce-p2 p8ce-p4 p8ce-a1 p8ce-a3'),
+    S('p8-me-connect', 'p8-meters', 'mắc ampe kế nối tiếp, vôn kế song song', 'connecting ammeters in series and voltmeters in parallel', 'p8me-chk1 p8me-p1 p8me-p3 p8me-p4'),
+    S('p8-me-values', 'p8-meters', 'đơn vị, số ghi trên thiết bị và điện áp an toàn', 'units, device ratings and safe voltage', 'p8me-p2 p8me-a1 p8me-a2 p8me-a3'),
+    S('p8-te-internal', 'p8-thermal-energy', 'nội năng và chuyển động phân tử', 'internal energy and particle motion', 'p8te-chk1 p8te-p1 p8te-a1 p8te-a2'),
+    S('p8-te-measure', 'p8-thermal-energy', 'năng lượng nhiệt theo lượng chất và cách đo', 'thermal energy, amount of matter and measuring it', 'p8te-p2 p8te-p3 p8te-p4 p8te-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
