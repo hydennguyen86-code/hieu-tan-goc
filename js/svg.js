@@ -8,7 +8,8 @@
   var NS = 'http://www.w3.org/2000/svg';
   var uid = 0;
 
-  /** el('circle', {cx:10, cy:10, r:4, class:'x'}, [children]) -> SVG element. `text` attr sets textContent. */
+  /** el('circle', {cx:10, cy:10, r:4, class:'x'}, [children]) -> SVG element. `text` attr sets textContent; string or
+   *  number children become text nodes. */
   function el(tag, attrs, children) {
     var n = doc.createElementNS(NS, tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
@@ -18,7 +19,10 @@
       else if (k.slice(0, 2) === 'on' && typeof v === 'function') n.addEventListener(k.slice(2), v);
       else n.setAttribute(k, v);
     });
-    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    (children || []).forEach(function (c) {
+      if (typeof c === 'string' || typeof c === 'number') n.appendChild(doc.createTextNode(String(c)));
+      else if (c) n.appendChild(c);
+    });
     return n;
   }
 

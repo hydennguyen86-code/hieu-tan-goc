@@ -4,7 +4,8 @@
  *   halo makes it taller than it is)
  * Static figures are drawn in the same boxes the lesson uses (picture tiles, plain figures); every widget is opened and
  * each of its buttons pressed once, so labels that only appear after a click are measured too.
- * Scope: Toán 4–9 (FIG_FONT=all for every lesson, FIG_FONT=m7-angles,m8-slope for a list).
+ * Scope: Toán 4–9 (default FIG_FONT=math; science = KHTN lí, hoá, sinh 6–9; math+science both; all for every lesson;
+ *   FIG_FONT=m7-angles,m8-slope for a list).
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH=<chrome> node tests/e2e/fig-font.js
  */
 'use strict';
@@ -20,9 +21,12 @@ const URL = 'file://' + path.join(L.ROOT, 'index.html');
   await page.waitForSelector('html[data-ready="1"]');
   const scope = process.env.FIG_FONT || 'math';
   const ids = await page.evaluate((scope) => Object.keys(window.KL.lessons).filter((id) =>
-    scope === 'all' ? true : scope === 'math' ? /^m[4-9]-/.test(id) : scope.split(',').includes(id)).sort(), scope);
+    scope === 'all' ? true : scope === 'math' ? /^m[4-9]-/.test(id) : scope === 'science' ? /^[pcb][6-9]-/.test(id)
+      : scope === 'math+science' ? /^(m[4-9]|[pcb][6-9])-/.test(id) : scope.split(',').includes(id)).sort(), scope);
   const bad = [];
+  const errAt = [];
   for (const id of ids) {
+    const nErr = errors.length;
     const found = await page.evaluate(async ({ id, MIN }) => {
       const KL = window.KL, out = {}, view = document.getElementById('view'), grade = (KL.nodes[id] || {}).grade || 7;
       document.documentElement.setAttribute('data-grade', String(grade));
@@ -51,7 +55,9 @@ const URL = 'file://' + path.join(L.ROOT, 'index.html');
       })(KL.lessons[id].steps, '');
       for (const s of statics) {
         view.innerHTML = '<div class="step-body"><div class="chain-box"><div class="chain-pic"><div class="' + (s.tile ? 'pic-card' : 'plain') + '"></div></div></div></div>';
-        view.querySelector(s.tile ? '.pic-card' : '.plain').appendChild(KL.ui.figure({ svg: s.f.svg, alt: s.f.alt || { vi: '', en: '' } }));
+        const node = KL.ui.figure({ svg: s.f.svg, alt: s.f.alt || { vi: '', en: '' } });
+        if (!(node instanceof Node)) { note(s.w.replace(/^\./, '') + ' (không dựng được hình)', '?', 0); continue; }
+        view.querySelector(s.tile ? '.pic-card' : '.plain').appendChild(node);
         measure(view, s.w.replace(/^\./, ''));
       }
       const seen = {};
@@ -60,7 +66,9 @@ const URL = 'file://' + path.join(L.ROOT, 'index.html');
         if (seen[key]) continue; seen[key] = 1;
         KL.ui.destroyWidgets();
         view.innerHTML = '<div class="step-body"></div>';
-        view.firstChild.appendChild(KL.ui.figure({ widget: u.widget, props: u.props || {}, alt: u.alt || { vi: '', en: '' } }, { lessonId: id, grade }));
+        const wnode = KL.ui.figure({ widget: u.widget, props: u.props || {}, alt: u.alt || { vi: '', en: '' } }, { lessonId: id, grade });
+        if (!(wnode instanceof Node)) { note('widget ' + u.widget + ' (không dựng được)', '?', 0); continue; }
+        view.firstChild.appendChild(wnode);
         await wait(40);
         measure(view, 'widget ' + u.widget);
         const count = view.querySelectorAll('.widget button').length;
@@ -75,11 +83,13 @@ const URL = 'file://' + path.join(L.ROOT, 'index.html');
       return out;
     }, { id, MIN });
     Object.entries(found).forEach(([k, px]) => bad.push(id + ' | ' + k + ' ' + px + 'px'));
+    if (errors.length > nErr) errAt.push(id);
   }
   await browser.close();
-  if (errors.length) { console.error('page errors: ' + errors.join(' | ')); process.exit(1); }
-  if (bad.length) {
-    console.error(bad.length + ' labels under ' + MIN + ' px on a 390 px phone:\n  ' + bad.slice(0, 60).join('\n  ') + (bad.length > 60 ? '\n  …' : ''));
+  if (errors.length) console.error('page errors in ' + errAt.join(', ') + ': ' + errors.join(' | ').slice(0, 600));
+  if (bad.length || errors.length) {
+    if (!bad.length) process.exit(1);
+    console.error(bad.length + ' labels under ' + MIN + ' px on a 390 px phone:\n  ' + (process.env.FIG_FONT_ALL ? bad : bad.slice(0, 60)).join('\n  ') + (bad.length > 60 && !process.env.FIG_FONT_ALL ? '\n  … (FIG_FONT_ALL=1 lists all)' : ''));
     process.exit(1);
   }
   console.log('fig-font: ' + ids.length + ' lessons (' + scope + '), every Vietnamese label in figures and widgets ≥ ' + MIN + ' px on a 390 px phone: OK');
