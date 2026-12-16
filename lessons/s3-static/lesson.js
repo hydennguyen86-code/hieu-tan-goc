@@ -128,7 +128,15 @@
       q('tia chớp', 'lightning flash'), q('tiếng sấm', 'thunder')
     ],
     videos: [
-      search('vi', q('Cọ xát gây nhiễm điện – Khoa học lớp 3', 'Rubbing makes things charged – science grade 3'), 'Khoa học lớp 3 cọ xát nhiễm điện vật nào hút được'),
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cọ xát làm nhiễm điện: video 1', en: 'Rubbing makes things charged: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=YaWFnq9QcCA' },
+      { kind: 'video', lang: 'vi', source: 'Nguyễn Thị Lý', verified: '2026-12-16',
+        title: { vi: 'Cọ xát làm nhiễm điện: video 2', en: 'Rubbing makes things charged: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=UU3zYUjsT5g' },
+      { kind: 'video', lang: 'vi', source: 'Thí nghiệm Vật lý', verified: '2026-12-16',
+        title: { vi: 'Cọ xát làm nhiễm điện: video 3', en: 'Rubbing makes things charged: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=3Aj_1ZtBnwY' },
       search('en', q('Nhiễm điện tĩnh: thí nghiệm thước nhựa', 'Static electricity: the plastic ruler test'), 'static electricity experiments for kids balloon paper bits')
     ],
     steps: {

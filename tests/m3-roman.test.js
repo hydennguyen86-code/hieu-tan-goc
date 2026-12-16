@@ -418,8 +418,7 @@ test('nhiệm vụ explore khớp từng chữ với những gì widget làm', (
 /* ============================================================ 8) không có tiết học "chết": nội dung thật */
 test('video chỉ dùng tìm kiếm, không bịa link watch', () => {
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search', v.title.vi);
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/);
+    require('./helpers').assertVideo(v);
     assert.ok(v.source.length > 0);
   });
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));

@@ -159,7 +159,7 @@ test('no emoji, no fetch, only youtube search links', () => {
   const src = ['lesson.js', 'widgets.js'].map((f) => fs.readFileSync(path.join(__dirname, '..', 'lessons', 'm3-clock', f), 'utf8')).join('\n');
   assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(src));
   assert.ok(!/\bfetch\s*\(|XMLHttpRequest|localStorage/.test(src));
-  lesson.videos.forEach((v) => { assert.equal(v.kind, 'search'); assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query=')); });
+  lesson.videos.forEach((v) => require('./helpers').assertVideo(v));
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
 });
 

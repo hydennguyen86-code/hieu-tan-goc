@@ -120,7 +120,15 @@
       q('vật dẫn nhiệt tốt', 'good conductor'), q('vật dẫn nhiệt kém', 'poor conductor')
     ],
     videos: [
-      search('vi', q('Nóng và lạnh – nhiệt độ lớp 3', 'Hot and cold – temperature in grade 3'), 'Khoa học lớp 3 nóng và lạnh nhiệt độ dẫn nhiệt'),
+      { kind: 'video', lang: 'vi', source: 'LearnDock Vietnam', verified: '2026-12-16',
+        title: { vi: 'Nóng và lạnh: video 1', en: 'Hot and cold: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=TbKhy6aIZk0' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nóng và lạnh: video 2', en: 'Hot and cold: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=Sgg9ZlFxH8A' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nóng và lạnh: video 3', en: 'Hot and cold: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=v6KjofEVupA' },
       search('en', q('Nhiệt truyền từ nóng sang lạnh', 'Heat moves from hot to cold'), 'heat transfer hot to cold conductors insulators for kids grade 3')
     ],
     steps: {

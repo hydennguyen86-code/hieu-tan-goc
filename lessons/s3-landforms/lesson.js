@@ -69,7 +69,15 @@
       q('đồng bằng', 'plain'), q('cao nguyên', 'plateau'), q('sông', 'river'), q('hồ', 'lake'), q('biển', 'sea')
     ],
     videos: [
-      search('vi', q('Bề mặt Trái Đất lớp 3', 'Earth’s surface in Vietnamese'), 'Kết nối tri thức TNXH 3 Bài 28 Bề mặt Trái Đất'),
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Bề mặt Trái Đất: video 1', en: 'Earth’s surface: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=13oQWVEeOek' },
+      { kind: 'video', lang: 'vi', source: 'Tech12h - Kênh học tập tốt nhất', verified: '2026-12-16',
+        title: { vi: 'Bề mặt Trái Đất: video 2', en: 'Earth’s surface: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=zGWRnlW4Qr8' },
+      { kind: 'video', lang: 'vi', source: 'Nguyễn Hồng Vân', verified: '2026-12-16',
+        title: { vi: 'Bề mặt Trái Đất: video 3', en: 'Earth’s surface: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=zg0sUnfrU98' },
       search('en', q('Các dạng địa hình', 'Landforms and water for kids'), 'mountain hill plain plateau river lake geography for kids')
     ],
     steps: {

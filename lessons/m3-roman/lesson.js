@@ -166,7 +166,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Số La Mã Toán 3 (tiếng Việt)', 'Roman numerals, Maths 3 (Vietnamese)'), url: search('Toán lớp 3 Số La Mã I V X L C') },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Số La Mã: video 1', en: 'Roman numerals: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=QW_SF3hO7rU' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Số La Mã: video 2', en: 'Roman numerals: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=6VnQ8wXMyy0' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Số La Mã: video 3', en: 'Roman numerals: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=4OyhPXRNBMI' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Số La Mã từ 1 đến 20 (có hình)', 'Roman numerals 1 to 20 (with pictures)'), url: search('Roman numerals for kids 1 to 20') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Đọc mặt đồng hồ số La Mã', 'Reading a Roman numeral clock face'), url: search('how to read a roman numeral clock face for kids') }
     ],

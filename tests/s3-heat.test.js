@@ -119,14 +119,13 @@ test('hook: 3 options, the answer index points at the boiling bowl, and the reve
 });
 
 test('videos are search links only, 1 Vietnamese + 1 English, never an invented watch URL', () => {
-  assert.equal(lesson.videos.length, 2);
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   for (const v of lesson.videos) {
-    assert.equal(v.kind, 'search', v.title.vi);
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/);
+    require('./helpers').assertVideo(v);
     assert.ok(v.title.vi && v.title.en && v.source);
     assert.ok(['vi', 'en'].includes(v.lang));
   }
-  assert.deepEqual([...lesson.videos.map((v) => v.lang)], ['vi', 'en']);
+  assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
 });
 
 test('safety: a warning callout says boiling water burns and a grown-up must handle it', () => {

@@ -189,7 +189,15 @@
       { vi: 'cạn kiệt', en: 'run out', note: q('Ít dần đi cho tới khi không còn nữa.', 'Becoming fewer and fewer until none are left.') }
     ],
     videos: [
-      search('vi', q('Sử dụng hợp lí thực vật và động vật', 'Using plants and animals wisely (Vietnamese)'), 'Kết nối tri thức TNXH 3 Bài 16 Sử dụng hợp lí thực vật và động vật'),
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Sử dụng hợp lí thực vật và động vật: video 1', en: 'Using plants and animals wisely: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=vqvmO-vWJ7g' },
+      { kind: 'video', lang: 'vi', source: 'THẦY LIÊM', verified: '2026-12-16',
+        title: { vi: 'Sử dụng hợp lí thực vật và động vật: video 2', en: 'Using plants and animals wisely: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=5FQaCg3cMRQ' },
+      { kind: 'video', lang: 'vi', source: 'Tech12h - Kênh học tập tốt nhất', verified: '2026-12-16',
+        title: { vi: 'Sử dụng hợp lí thực vật và động vật: video 3', en: 'Using plants and animals wisely: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=GWjQwVxgYQU' },
       search('en', q('Bảo vệ rừng và động vật hoang dã', 'Protecting forests and wildlife'), 'why we should protect forests and wildlife for kids')
     ],
     steps: {

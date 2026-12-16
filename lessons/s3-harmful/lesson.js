@@ -197,7 +197,15 @@
       Object.assign(q('từ chối', 'say no'), { note: q('Nói “không” rõ ràng trước điều không an toàn.', 'Clearly saying no to something unsafe.') })
     ],
     videos: [
-      search('vi', q('Chất và hoạt động có hại cho thần kinh', 'Things that harm the nerves (Vietnamese)'), 'Kết nối tri thức TNXH 3 Bài 24 chất và hoạt động có hại cho cơ quan thần kinh'),
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Chất và hoạt động có hại cho cơ quan thần kinh: video 1', en: 'Things that harm the nervous system: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=yO0K4tb47cM' },
+      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
+        title: { vi: 'Chất và hoạt động có hại cho cơ quan thần kinh: video 2', en: 'Things that harm the nervous system: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=KJFzDjamdJI' },
+      { kind: 'video', lang: 'vi', source: 'Tech12h - Kênh học tập tốt nhất', verified: '2026-12-16',
+        title: { vi: 'Chất và hoạt động có hại cho cơ quan thần kinh: video 3', en: 'Things that harm the nervous system: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=GIj_HJbAkfI' },
       search('en', q('Giữ cho não khoẻ mạnh', 'Keeping your brain healthy'), 'healthy habits for your brain for kids')
     ],
     steps: {

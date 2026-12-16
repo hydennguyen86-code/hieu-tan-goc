@@ -136,12 +136,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Cơ quan thần kinh (Tự nhiên và Xã hội 3)', 'The nervous system (Nature and Society 3, Vietnamese)'),
-        url: searchUrl('cơ quan thần kinh tự nhiên và xã hội lớp 3') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Chăm sóc, bảo vệ cơ quan thần kinh (lớp 3)', 'Caring for the nervous system (grade 3, Vietnamese)'),
-        url: searchUrl('chăm sóc bảo vệ cơ quan thần kinh lớp 3') },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Cơ quan thần kinh: video 1', en: 'The nervous system: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=eRosQ4mpxiU' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Cơ quan thần kinh: video 2', en: 'The nervous system: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=yO0K4tb47cM' },
+      { kind: 'video', lang: 'vi', source: 'Trường Tiểu học Bàu Sen  - Phường Chợ Quán', verified: '2026-12-16',
+        title: { vi: 'Cơ quan thần kinh: video 3', en: 'The nervous system: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=0teK-yBjmx0' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Hệ thần kinh cho thiếu nhi (tiếng Anh)', 'The nervous system for kids (English)'),
         url: searchUrl('nervous system for kids') }

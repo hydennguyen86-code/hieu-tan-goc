@@ -215,8 +215,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: { vi: 'Các đới khí hậu trên Trái Đất (TNXH 3)', en: 'Climate zones on Earth (Vietnamese, grade 3)' },
-        url: searchUrl('các đới khí hậu trên Trái Đất tự nhiên và xã hội lớp 3') },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Trái Đất và các đới khí hậu: video 1', en: 'The Earth and its climate zones: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=7qyqRDEhySo' },
+      { kind: 'video', lang: 'vi', source: 'Ông Giáo Vlog', verified: '2026-12-16',
+        title: { vi: 'Trái Đất và các đới khí hậu: video 2', en: 'The Earth and its climate zones: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=32_CB17kuVg' },
+      { kind: 'video', lang: 'vi', source: 'Ngân Hà TV', verified: '2026-12-16',
+        title: { vi: 'Trái Đất và các đới khí hậu: video 3', en: 'The Earth and its climate zones: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=LUCSnc6DEUk' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: { vi: 'Các đới khí hậu cho thiếu nhi (tiếng Anh)', en: 'Climate zones for kids' },
         url: searchUrl('climate zones for kids equator poles') }
     ],

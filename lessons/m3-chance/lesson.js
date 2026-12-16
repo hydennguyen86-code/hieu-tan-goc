@@ -115,12 +115,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Khả năng xảy ra của một sự kiện', 'Maths 3: how likely is an event (Vietnamese)'),
-        url: search('toán lớp 3 khả năng xảy ra của một sự kiện kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Chắc chắn, có thể, không thể lớp 3', 'Certain, possible, impossible, grade 3 (Vietnamese)'),
-        url: search('chắc chắn có thể không thể toán lớp 3') },
+      { kind: 'video', lang: 'vi', source: 'Toán Trực Quan', verified: '2026-12-16',
+        title: { vi: 'Chắc chắn, có thể, không thể: video 1', en: 'Certain, possible, impossible: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=Pkzy5rZlWYE' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Chắc chắn, có thể, không thể: video 2', en: 'Certain, possible, impossible: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=S0XEKLPEQ74' },
+      { kind: 'video', lang: 'vi', source: 'Ngày Xưa', verified: '2026-12-16',
+        title: { vi: 'Chắc chắn, có thể, không thể: video 3', en: 'Certain, possible, impossible: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=SWmBFmKdKDE' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Chắc chắn, có thể, không thể (tiếng Anh)', 'Certain, possible, impossible for kids'),
         url: search('certain possible impossible probability for kids grade 3') }

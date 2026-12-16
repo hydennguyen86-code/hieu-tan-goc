@@ -285,7 +285,15 @@
       q('hình dạng', 'shape')
     ],
     videos: [
-      search('vi', q('Ba thể của nước (Khoa học 4)', 'The three states of water'), 'Khoa học 4 sự chuyển thể của nước rắn lỏng khí'),
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Ba thể của nước: video 1', en: 'The three states of water: video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=fTbHRuXh4nw' },
+      { kind: 'video', lang: 'vi', source: 'THẦY LIÊM', verified: '2026-12-16',
+        title: { vi: 'Ba thể của nước: video 2', en: 'The three states of water: video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=HW96zA-sL2M' },
+      { kind: 'video', lang: 'vi', source: 'Dạy và Học TH', verified: '2026-12-16',
+        title: { vi: 'Ba thể của nước: video 3', en: 'The three states of water: video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=9ivkmhxsTpo' },
       search('en', q('Thí nghiệm đá tan và hơi nước', 'Melting ice and vapour'), 'three states of water experiment for kids ice melt evaporation condensation')
     ],
     steps: {

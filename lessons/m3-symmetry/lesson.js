@@ -347,7 +347,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hình đối xứng Toán 3 (tiếng Việt)', 'Symmetrical shapes, Maths 3 (Vietnamese)'), url: search('Toán lớp 3 hình đối xứng đường đối xứng') },
+      { kind: 'video', lang: 'vi', source: 'Lớp Học Trực Quan', verified: '2026-12-16',
+        title: { vi: 'Khối hình và hình đối xứng (mở rộng): video 1', en: 'Solids and symmetry (extension): video 1 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=gxBA8D9bahM' },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Khối hình và hình đối xứng (mở rộng): video 2', en: 'Solids and symmetry (extension): video 2 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=cqkdxX11Hv4' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khối hình và hình đối xứng (mở rộng): video 3', en: 'Solids and symmetry (extension): video 3 (in Vietnamese)' },
+        url: 'https://www.youtube.com/watch?v=7gzRxhvXRAw' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tìm đường đối xứng bằng cách gấp giấy', 'Finding lines of symmetry by folding paper'), url: search('lines of symmetry folding paper for kids') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Khối lập phương, khối trụ, khối cầu', 'Cubes, cuboids, cylinders and spheres'), url: search('3d shapes for kids cube cuboid cylinder sphere') }
     ],
