@@ -235,7 +235,11 @@
 
       apply: function () {
         var ap = lesson.steps.apply;
-        ui.add(body, [early ? h('div.speak-row', null, [bi(ap.intro, 'p', 'lead'), ui.speakBtn(ap.intro)]) : bi(ap.intro, 'p', 'lead'), ap.figure ? ui.figure(ap.figure, ctxBase) : null]);
+        // a checked video of the real use, before the questions (Vietnamese first)
+        var real = (lesson.videos || []).filter(function (v) { return v.kind === 'video' && v.verified; })
+          .sort(function (x, y) { return (x.lang === 'vi' ? 0 : 1) - (y.lang === 'vi' ? 0 : 1); })[0];
+        ui.add(body, [early ? h('div.speak-row', null, [bi(ap.intro, 'p', 'lead'), ui.speakBtn(ap.intro)]) : bi(ap.intro, 'p', 'lead'), ap.figure ? ui.figure(ap.figure, ctxBase) : null,
+          real ? h('section.apply-video', null, [bi({ vi: 'Xem ngoài đời thật', en: 'See it in real life' }, 'h3'), ui.videoList([real], { title: false, compact: true })]) : null]);
         var mission = ap.mission ? h('section.callout.callout-real.mission', null, [bi(t('mission'), 'div', 'callout-title'), bi(ap.mission, 'div', 'callout-body'),
           h('label.switch', null, [h('input', { type: 'checkbox', checked: rec.mission ? true : null, onchange: function (e) { rec.mission = e.target.checked; save(); } }), bi(t('missionDone'))])]) : null;
         // cross-subject maps come after the basic exercises, with the last apply question
