@@ -706,6 +706,22 @@ KL.defineManifest({
     { id: 's3-local-production', grade: 3, subject: 'science', owner: 'Gemini-SGK',
       title: { vi: 'Hoạt động sản xuất nông nghiệp, thủ công và công nghiệp', en: 'Farming, crafts and factory work' },
       ref: { vi: 'TNXH 3 · Bài 9–10', en: 'Nature & Society 3 · Lessons 9–10' },
-      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] }
+      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] },
+    { id: 'm8-probability', grade: 8, subject: 'math', owner: 'Gemini-HK2',
+      title: { vi: 'Mở đầu về tính xác suất của biến cố', en: 'Introduction to the probability of an event' },
+      ref: { vi: 'Toán 8 tập hai · Chương VIII Bài 30–32', en: 'Maths 8 Book 2 · Chapter VIII Lessons 30–32' },
+      prerequisites: [], related: ['m7-probability'] },
+    { id: 'm8-similar', grade: 8, subject: 'math', owner: 'Gemini-HK2',
+      title: { vi: 'Hai tam giác đồng dạng và ba trường hợp đồng dạng', en: 'Similar triangles and the three similarity cases' },
+      ref: { vi: 'Toán 8 tập hai · Chương IX Bài 33–34', en: 'Maths 8 Book 2 · Chapter IX Lessons 33–34' },
+      prerequisites: [], related: ['m7-congruent-triangles'] },
+    { id: 'm8-similar-right', grade: 8, subject: 'math', owner: 'Gemini-HK2',
+      title: { vi: 'Đồng dạng của tam giác vuông. Hình đồng dạng', en: 'Similar right triangles. Similar figures' },
+      ref: { vi: 'Toán 8 tập hai · Chương IX Bài 36–37', en: 'Maths 8 Book 2 · Chapter IX Lessons 36–37' },
+      prerequisites: ['m8-similar'], related: ['m8-pythagoras'] },
+    { id: 'm8-pyramids', grade: 8, subject: 'math', owner: 'Gemini-HK2',
+      title: { vi: 'Hình chóp tam giác đều, hình chóp tứ giác đều', en: 'Regular triangular and square pyramids' },
+      ref: { vi: 'Toán 8 tập hai · Chương X Bài 38–39', en: 'Maths 8 Book 2 · Chapter X Lessons 38–39' },
+      prerequisites: [], related: ['m7-prisms', 'm8-pythagoras'] }
   ]
 });
