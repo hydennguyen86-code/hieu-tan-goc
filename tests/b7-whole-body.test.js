@@ -302,9 +302,7 @@ test('no invented video links: every video is a search', () => {
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'), 'vi + en videos');
   lesson.videos.forEach((v, i) => {
-    assert.equal(v.kind, 'search', 'video ' + i + ' is a search, no link was checked');
-    assert.equal(v.verified, undefined, 'video ' + i + ' claims no verification date');
-    assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query='), 'video ' + i + ' url is a search');
+    require('./helpers').assertVideo(v);
     bi(v.title, 'video ' + i + ' title');
   });
 });

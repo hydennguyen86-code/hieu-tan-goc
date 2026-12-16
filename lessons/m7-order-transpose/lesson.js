@@ -316,12 +316,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7 Bài 4: thứ tự thực hiện các phép tính, quy tắc chuyển vế', en: 'Vietnamese Maths 7 Lesson 4: order of operations and transposing' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('thứ tự thực hiện các phép tính quy tắc chuyển vế toán 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Tìm x bằng quy tắc chuyển vế, có ví dụ số thập phân', en: 'Finding x by moving terms across the equals sign' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('tìm x quy tắc chuyển vế số hữu tỉ toán 7') },
+      { kind: 'video', lang: 'vi', source: 'VietJack THPT Official', verified: '2026-12-16',
+        title: { vi: 'Cô giáo luyện tìm x bằng chuyển vế', en: 'A teacher practises finding x by moving terms' },
+        url: 'https://www.youtube.com/watch?v=T64n3erLv54' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Giang - Học Toán Không Khó', verified: '2026-12-16',
+        title: { vi: 'Chuyển vế phải đổi dấu: tránh nhầm dấu', en: 'Moving a term changes its sign: avoiding sign errors' },
+        url: 'https://www.youtube.com/watch?v=ch_ZHgrAKxM' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thứ tự phép tính với số hữu tỉ', en: 'Order of operations with rational numbers' },
+        url: 'https://www.youtube.com/watch?v=GkbIWiQvSyc' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Thứ tự phép tính và vì sao ngoặc đổi kết quả (tiếng Anh)', en: 'BODMAS and why brackets change the answer' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('order of operations brackets BODMAS grade 7') }

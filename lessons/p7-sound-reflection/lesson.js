@@ -291,8 +291,8 @@
     id: 'p7-sound-reflection',
     version: 5,
     minutes: 35,
-    summary: b('Vỗ tay trước dãy lớp học thì nghe "bốp... bốp", còn trong phòng ngủ chỉ nghe một tiếng. Vậy trong phòng, âm có dội lại không? Và làm sao để chặn tiếng karaoke?',
-      'Clap in front of the school building and you hear "clap... clap"; in a bedroom only once. Does sound reflect indoors? And how do you stop karaoke noise?'),
+    summary: b('Vỗ tay trước dãy lớp học nghe tiếng vang, trong phòng ngủ thì không. Vì sao? Và làm sao chặn tiếng karaoke nhà bên?',
+      'Clap by a row of classrooms and you hear an echo; in a bedroom you do not. Why? And how do you block next door\'s karaoke?'),
 
     terms: [
       b('âm phản xạ', 'reflected sound'),
@@ -522,8 +522,8 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: b('Tiếng ồn và tiếng vang có ở quanh con mỗi ngày, từ karaoke nhà bên, lớp học sát đường, quán cà phê đông khách đến chiếc tàu cá ngoài biển. Con hãy dùng chuỗi "nguồn → đường truyền → tai" và công thức tiếng vang để giải quyết.',
-          'Noise and echoes are around you every day: karaoke next door, a classroom by a busy road, a crowded cafe, a fishing boat at sea. Use the chain "source → path → ear" and the echo rule to deal with them.'),
+        intro: b('Từ tiếng karaoke nhà bên, lớp học sát đường đến máy đo sâu trên tàu cá, con dùng phản xạ âm và cách chặn đường truyền âm để xử lí từng tình huống.',
+          'From next door\'s karaoke and a classroom by a busy road to a fishing boat\'s depth finder, use sound reflection and ways of blocking sound to solve each case.'),
         questions: [
           mcq('a-karaoke', 'real-world', b('Nhà hàng xóm hát karaoke bằng loa kéo tới 11 giờ đêm, con không ngủ được. Cách nào giảm tiếng ồn ngay tại nguồn?', 'The neighbours sing karaoke on a big speaker until 11 at night and you cannot sleep. Which way reduces the noise right AT THE SOURCE?'), [
             ok(b('Nhà bên vặn nhỏ loa và hát sớm hơn', 'The neighbours turn it down and finish earlier'), b('Loa phát ra ít năng lượng âm hơn ngay từ đầu, nên mọi nhà trong xóm đều bớt ồn, không riêng nhà con. Người lớn nhà con có thể sang nói chuyện nhẹ nhàng.', 'The speaker sends out less sound energy in the first place, so every house nearby is quieter, not just yours. A grown-up from your family can go and ask politely.')),

@@ -459,8 +459,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Sinh trưởng và phát triển ở sinh vật (KHTN 7)', 'Growth and development in living things (Science 7, Vietnamese)'), url: search('sinh trưởng và phát triển ở sinh vật KHTN 7') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Ứng dụng sinh trưởng và phát triển (KHTN 7 Bài 37)', 'Using growth and development (Science 7 Lesson 37, Vietnamese)'), url: search('ứng dụng sinh trưởng và phát triển ở sinh vật vào thực tiễn KHTN 7') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhiệt độ, ánh sáng, nước, phân bón làm cây lớn nhanh hay chậm', en: 'How temperature, light, water and fertiliser speed or slow growth' },
+        url: 'https://www.youtube.com/watch?v=bYSAKFTawgs' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Sinh trưởng khác phát triển thế nào: các giai đoạn vòng đời', en: 'Growth versus development: stages of a life cycle' },
+        url: 'https://www.youtube.com/watch?v=bIbVVlXWDPo' },
+      { kind: 'video', lang: 'vi', source: 'VietJack THPT Official', verified: '2026-12-16',
+        title: { vi: 'Mô phân sinh giúp cây cao lên và to ra', en: 'Meristems make a plant taller and thicker' },
+        url: 'https://www.youtube.com/watch?v=csSQCBE_YHo' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Vòng đời bướm quay nhanh (tiếng Anh)', 'Butterfly life cycle time-lapse'), url: search('butterfly life cycle time lapse egg caterpillar chrysalis') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Mô phân sinh ở thực vật (tiếng Anh)', 'Plant meristems explained'), url: search('apical and lateral meristem plant growth for students') }
     ],

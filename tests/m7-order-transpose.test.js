@@ -105,8 +105,7 @@ test('schema: seven steps, unique ids, and the validator is silent', () => {
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms ' + lesson.terms.length);
   assert.equal(lesson.videos.length >= 2 && lesson.videos.length <= 6, true, 'videos');
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search', 'no invented URLs');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/);
+    require('./helpers').assertVideo(v);
   });
   const ids = allQuestions.map((q) => q.id);
   assert.equal(new Set(ids).size, ids.length, 'question ids unique: ' + ids.join(','));

@@ -183,6 +183,15 @@
       q('hai tam giác vuông bằng nhau', 'congruent right triangles')
     ],
     videos: [
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cạnh huyền – cạnh góc vuông: trường hợp riêng của tam giác vuông', en: 'Hypotenuse–leg: the special right-triangle case' },
+        url: 'https://www.youtube.com/watch?v=4SeSLxPpsr8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Hai cạnh góc vuông, cạnh góc vuông và góc nhọn kề', en: 'Two legs, or a leg and the next acute angle' },
+        url: 'https://www.youtube.com/watch?v=bt2Pt-TBg2U' },
+      { kind: 'video', lang: 'vi', source: 'VietJack THPT Official', verified: '2026-12-16',
+        title: { vi: 'Cô giáo chữa bài chứng minh tam giác vuông bằng nhau', en: 'A teacher works through right-triangle proofs' },
+        url: 'https://www.youtube.com/watch?v=kJEpm00hS2M' },
       video('vi', 'Các trường hợp bằng nhau của tam giác vuông', 'Congruent right triangles (Vietnamese)', 'toán 7 bài 15 các trường hợp bằng nhau của tam giác vuông kết nối tri thức'),
       video('en', 'Right triangle congruence: hypotenuse-leg and hypotenuse-angle', 'Right triangle congruence: hypotenuse-leg and hypotenuse-angle', 'right triangle congruence HL leg hypotenuse acute angle'),
       video('en', 'Why two sides and a non-included angle can fail', 'Why two sides and a non-included angle can fail', 'why SSA is not a congruence theorem right triangle')

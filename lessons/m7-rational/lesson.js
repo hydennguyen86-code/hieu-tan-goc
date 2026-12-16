@@ -377,12 +377,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7: tập hợp các số hữu tỉ (Bài 1)', en: 'Vietnamese Math 7 lessons: the set of rational numbers' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('số hữu tỉ toán 7 bài 1 tập hợp các số hữu tỉ') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7: cộng trừ nhân chia số hữu tỉ (Bài 2)', en: 'Vietnamese Math 7 lessons: adding, subtracting, multiplying, dividing rationals' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('cộng trừ nhân chia số hữu tỉ toán 7 bài 2') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chia đơn vị để đặt số hữu tỉ lên trục số', en: 'Splitting units to place rationals on a number line' },
+        url: 'https://www.youtube.com/watch?v=VWxgtyCTDDc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'So sánh và sắp xếp số hữu tỉ', en: 'Comparing and ordering rational numbers' },
+        url: 'https://www.youtube.com/watch?v=CLjtIxTJsvw' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Số hữu tỉ là gì, tập hợp Q', en: 'What a rational number is, the set Q' },
+        url: 'https://www.youtube.com/watch?v=W9X0zGGSgvI' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Số hữu tỉ trên trục số và cộng phân số (tiếng Anh)', en: 'Rational numbers on the number line and adding fractions' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('rational numbers number line adding fractions Khan Academy') }

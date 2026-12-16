@@ -852,7 +852,7 @@ test('lesson shape: id, minutes, seven steps, video links', () => {
   same(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
   assert.equal(steps.review.cards.length, 8);
   assert.ok(lesson.videos.length >= 3);
-  lesson.videos.forEach((v) => assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query=')));
+  lesson.videos.forEach((v) => require('./helpers').assertVideo(v));
 });
 
 /* ---------- doubtful facts, kept visible but non-failing ---------- */

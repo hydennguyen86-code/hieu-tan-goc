@@ -287,8 +287,8 @@
     id: 'b7-respiration',
     version: 5,
     minutes: 35,
-    summary: q('Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Phải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?',
-      'Sprouting beans in a closed box turn limewater cloudy. Do plants also "breathe out" carbon dioxide? Where does every living cell get its energy?'),
+    summary: q('Hạt đậu nảy mầm làm đục nước vôi trong: tế bào thực vật cũng hô hấp, phân giải chất hữu cơ tạo năng lượng và thải carbon dioxide.',
+      'Sprouting beans turn limewater cloudy: plant cells respire too, breaking down organic matter to release energy and carbon dioxide.'),
 
     terms: [
       { vi: 'hô hấp tế bào', en: 'cellular respiration', note: q('quá trình phân giải chất hữu cơ (chủ yếu là glucose) thành carbon dioxide và nước, giải phóng năng lượng', 'breaking down food (mainly glucose) into carbon dioxide and water, releasing energy') },
@@ -304,10 +304,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hô hấp tế bào (KHTN 7)', 'Cellular respiration (Science 7, Vietnamese)'),
-        url: search('hô hấp tế bào KHTN 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Thí nghiệm hạt nảy mầm và nước vôi trong', 'Sprouting seeds and limewater experiment (Vietnamese)'),
-        url: search('thí nghiệm hô hấp ở thực vật hạt nảy mầm nước vôi trong') },
+      { kind: 'video', lang: 'vi', source: 'VietJack THPT Official', verified: '2026-12-16',
+        title: { vi: 'Nhiệt độ, độ ẩm, khí oxygen: bảo quản rau quả, hạt giống', en: 'Temperature, moisture, oxygen: keeping fruit and seeds fresh' },
+        url: 'https://www.youtube.com/watch?v=0OZR2rDl660' },
+      { kind: 'video', lang: 'vi', source: 'VietJack THPT Official', verified: '2026-12-16',
+        title: { vi: 'Ti thể phân giải chất hữu cơ tạo năng lượng', en: 'Mitochondria break down food to release energy' },
+        url: 'https://www.youtube.com/watch?v=vv3TKOCc1Hc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Phương trình chữ của hô hấp tế bào', en: 'The word equation for cell respiration' },
+        url: 'https://www.youtube.com/watch?v=GVFBMD_kH44' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Hô hấp tế bào cho học sinh (tiếng Anh)', 'Cellular respiration for students (English)'),
         url: search('cellular respiration explained for kids') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Ti thể, “nhà máy năng lượng” của tế bào (tiếng Anh)', 'Mitochondria, the powerhouse of the cell (English)'),

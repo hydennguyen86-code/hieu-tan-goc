@@ -1015,8 +1015,8 @@ test('lesson structure: id, widget registered, steps, terms, videos, review card
   same(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
   assert.equal(lesson.terms.length, 12);
   lesson.terms.forEach((t) => assert.ok(t.vi && t.en && t.note.vi && t.note.en));
-  assert.equal(lesson.videos.length, 4);
-  lesson.videos.forEach((v) => { assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query=')); assert.ok(v.title.vi && v.title.en); });
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
+  lesson.videos.forEach((v) => { require('./helpers').assertVideo(v); assert.ok(v.title.vi && v.title.en); });
   assert.equal(new Set(steps.explore.tasks.map((t) => t.id)).size, 4);
   same(steps.explore.tasks.map((t) => t.id), ['not-like', 'degree', 'sort', 'root']);
   assert.ok(steps.summary.keyPoints.length === 6);

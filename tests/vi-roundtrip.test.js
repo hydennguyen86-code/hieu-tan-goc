@@ -249,19 +249,19 @@ test('apply-md on b7-respiration: Gemini wrapping a long vi: line no longer cuts
   run('export-md', 'b7-respiration', out);
   const mdFile = path.join(out, 'b7-respiration.md');
   let md = fs.readFileSync(mdFile, 'utf8');
-  const summary = 'Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục. Phải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?';
+  const summary = 'Hạt đậu nảy mầm làm đục nước vôi trong: tế bào thực vật cũng hô hấp, phân giải chất hữu cơ tạo năng lượng và thải carbon dioxide.';
   const scenario = 'Con ngâm một nắm hạt đậu xanh cho nảy mầm, rồi đặt đĩa hạt vào một chuông thuỷ tinh kín cùng một cốc nước vôi trong. Nước vôi trong gặp khí carbon dioxide sẽ vẩn đục.';
   assert.ok(md.includes('### lesson.js#66\n') && md.includes('vi: ' + summary + '\n'), 'summary is lesson.js#66');
   assert.ok(md.includes('### lesson.js#89\n') && md.includes('vi: ' + scenario + '\n'), 'scenario is lesson.js#89');
   // exactly what Gemini desktop returned in the review: the same summary wrapped, and an edited scenario wrapped
-  md = md.replace('vi: ' + summary + '\n', 'vi: Hạt đậu đang nảy mầm trong hộp kín làm nước vôi trong vẩn đục.\nPhải chăng cây cũng “thở ra” carbon dioxide? Năng lượng cho mọi tế bào sống đến từ đâu?\n');
+  md = md.replace('vi: ' + summary + '\n', 'vi: Hạt đậu nảy mầm làm đục nước vôi trong: tế bào thực vật cũng hô hấp,\nphân giải chất hữu cơ tạo năng lượng và thải carbon dioxide.\n');
   const edited = 'Con ngâm một nắm đậu xanh cho nảy mầm, rồi đặt đĩa hạt vào chuông thuỷ tinh kín cùng một cốc nước vôi trong. Nước vôi trong gặp khí carbon dioxide sẽ vẩn đục.';
   md = md.replace('vi: ' + scenario + '\n', 'vi: Con ngâm một nắm đậu xanh cho nảy mầm, rồi đặt đĩa hạt vào chuông thuỷ tinh kín\ncùng một cốc nước vôi trong.\nNước vôi trong gặp khí carbon dioxide sẽ vẩn đục.\n');
   fs.writeFileSync(path.join(out, 'b7-respiration-da-sua.md'), '```markdown\n' + md + '```\n');
   const log = run('apply-md', path.join(out, 'b7-respiration-da-sua.md'));
   assert.match(log, /accepted 1, unchanged \d+, rejected 0/);
   const src = fs.readFileSync(path.join(dir, 'lessons', 'b7-respiration', 'lesson.js'), 'utf8');
-  assert.ok(src.includes(summary), 'the wrapped but unchanged summary keeps both questions');
+  assert.ok(src.includes(summary), 'the wrapped but unchanged summary is kept whole');
   assert.ok(src.includes(edited), 'the edited scenario is written in full, last sentence included');
   // the answer must belong to the exported file
   fs.writeFileSync(path.join(out, 'b7-photosynthesis.md'), md);

@@ -25,14 +25,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Lập công thức theo hoá trị",
-          "en": "Write formulas from valencies"
+          "vi": "Từng bước lập công thức hoá học từ hoá trị",
+          "en": "Writing a formula from valencies, step by step"
         },
-        "url": "https://www.youtube.com/results?search_query=L%E1%BA%ADp+c%C3%B4ng+th%E1%BB%A9c+theo+ho%C3%A1+tr%E1%BB%8B"
+        "url": "https://www.youtube.com/watch?v=WVboK7CwyO4"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "BÀI HỌC THÚ VỊ",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Mẹo lập nhanh công thức hoá học",
+          "en": "Tips for writing formulas quickly"
+        },
+        "url": "https://www.youtube.com/watch?v=E7EEUNlOlCg"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "VietJack Tiểu học & THCS",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Luyện lập công thức và tính phần trăm khối lượng",
+          "en": "Practice: writing formulas and percentage by mass"
+        },
+        "url": "https://www.youtube.com/watch?v=jltuhBJoiPc"
       },
       {
         "kind": "search",

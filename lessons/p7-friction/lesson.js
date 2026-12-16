@@ -530,7 +530,7 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: { vi: 'Ma sát quyết định chuyện an toàn trên đường. Xe chỉ dừng được nhờ ma sát giữa lốp và mặt đường. Từ lúc bóp phanh đến lúc dừng hẳn, xe còn đi thêm một đoạn gọi là **quãng đường phanh**. Ma sát càng nhỏ thì quãng đường này càng dài.', en: 'Friction decides how safe we are on the road. A vehicle can stop only because of friction between tyres and road. From braking until fully stopped it travels a further stretch called the **braking distance**: the smaller the friction, the longer this stretch.' },
+        intro: { vi: 'Khi bóp phanh xe đạp trên mặt đường ướt, xe dừng được nhờ lực ma sát giữa lốp và mặt đường; ma sát càng nhỏ thì quãng đường phanh càng dài và dễ trượt ngã.', en: 'When you brake a bicycle on a wet road, friction between tyres and road stops you; less friction means a longer braking distance and a higher risk of skidding.' },
         figure: { svg: figBrake,
           alt: { vi: 'Hai chiếc xe đạp cùng tốc độ bóp phanh: trên đường khô quãng đường phanh ngắn, trên đường ướt quãng đường phanh dài hơn nhiều.', en: 'Two bicycles braking from the same speed: a short braking distance on a dry road, a much longer one on a wet road.' },
           caption: { vi: 'Cùng tốc độ, cùng xe, chỉ khác mặt đường.', en: 'Same speed, same bike, only the road surface differs.' } },
