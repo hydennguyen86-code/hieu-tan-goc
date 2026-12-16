@@ -738,6 +738,14 @@ KL.defineManifest({
     { id: 'p8-thermal-energy', grade: 8, subject: 'physics', owner: 'Gemini-HK2',
       title: { vi: 'Năng lượng nhiệt và nội năng', en: 'Thermal energy and internal energy' },
       ref: { vi: 'KHTN 8 · Chương VI Bài 26–27', en: 'Science 8 · Chapter VI Lessons 26–27' },
-      prerequisites: [], related: ['c7-molecules'] }
+      prerequisites: [], related: ['c7-molecules'] },
+    { id: 'p8-heat-transfer', grade: 8, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Sự truyền nhiệt', en: 'How heat travels' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 28', en: 'Natural Science 8 · Lesson 28' },
+      prerequisites: ['p8-thermal-energy'], related: ['c7-molecules'] },
+    { id: 'p8-thermal-expansion', grade: 8, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Sự nở vì nhiệt', en: 'Thermal expansion' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 29', en: 'Natural Science 8 · Lesson 29' },
+      prerequisites: ['p8-thermal-energy'], related: ['p8-density'] }
   ]
 });
