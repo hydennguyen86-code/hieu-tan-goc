@@ -706,6 +706,22 @@ KL.defineManifest({
     { id: 's3-local-production', grade: 3, subject: 'science', owner: 'Gemini-SGK',
       title: { vi: 'Hoạt động sản xuất nông nghiệp, thủ công và công nghiệp', en: 'Farming, crafts and factory work' },
       ref: { vi: 'TNXH 3 · Bài 9–10', en: 'Nature & Society 3 · Lessons 9–10' },
-      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] }
+      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] },
+    { id: 'm6-sets', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Tập hợp và số tự nhiên', en: 'Sets and natural numbers' },
+      ref: { vi: 'Toán 6 · Chương I Bài 1–3', en: 'Math 6 · Chapter I Lessons 1–3' },
+      prerequisites: [], related: ['m6-powers'] },
+    { id: 'm6-whole-ops', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Bốn phép tính với số tự nhiên', en: 'The four operations with natural numbers' },
+      ref: { vi: 'Toán 6 · Chương I Bài 4–5', en: 'Math 6 · Chapter I Lessons 4–5' },
+      prerequisites: ['m6-sets'], related: ['m6-powers'] },
+    { id: 'm6-integer-ops', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Dấu ngoặc, nhân và chia hết số nguyên', en: 'Brackets, multiplying and dividing integers' },
+      ref: { vi: 'Toán 6 · Chương III Bài 15–17', en: 'Math 6 · Chapter III Lessons 15–17' },
+      prerequisites: ['m6-integers'], related: ['m6-divisibility'] },
+    { id: 'm6-shapes', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Hình phẳng trong thực tiễn: chu vi và diện tích', en: 'Plane shapes in real life: perimeter and area' },
+      ref: { vi: 'Toán 6 · Chương IV Bài 18–20', en: 'Math 6 · Chapter IV Lessons 18–20' },
+      prerequisites: [], related: ['m6-symmetry', 'm5-area-units'] }
   ]
 });
