@@ -364,6 +364,15 @@
     ]);
   }
 
+  // Maps that connect this chapter's lessons, under the lessons (learn the theory first).
+  function chapterMaps(ch, course) {
+    var list = ch.ids.length && KL.synthesisForLessons ? KL.synthesisForLessons(ch.ids, course.grade) : null;
+    if (!list) return null;
+    return h('div.chapter-maps', { 'data-role': 'chapter-maps' }, [
+      text('Sơ đồ nối kiến thức: học xong bài rồi mở', 'Maps that connect ideas: open after the lessons', 'h3', 'chapter-maps-title'), list
+    ]);
+  }
+
   /* ---------- subject page ---------- */
   V.subject = function (main, params) {
     var p = KL.store.active(), course = C.get(params && params.id);
@@ -402,7 +411,8 @@
         bi(ch.title, 'h2', 'chapter-title'),
         ch.ids.length ? h('div.lesson-list', null, ch.ids.map(function (id) { return V.lessonCard(p, id); }))
           : text('Bài học chương này đang được soạn.', 'Lessons for this chapter are being written.', 'p', 'muted small'),
-        ch.ids.length && missing > 0 ? text('Còn ' + missing + ' bài của chương này đang được soạn.', missing + ' more lessons in this chapter are being written.', 'p', 'muted small') : null
+        ch.ids.length && missing > 0 ? text('Còn ' + missing + ' bài của chương này đang được soạn.', missing + ' more lessons in this chapter are being written.', 'p', 'muted small') : null,
+        chapterMaps(ch, course)
       ]));
     });
     page.appendChild(h('div.row', null, h('a.btn.btn-ghost', { href: '#/map' }, [ui.icon('map', 18), bi(KL.t('openMap'))])));
