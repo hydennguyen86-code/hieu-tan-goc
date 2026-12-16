@@ -270,6 +270,25 @@
     ]);
   };
 
+  // Map links for a chapter page: every map of the grade whose home is one of these lessons,
+  // in lesson order. Cross-subject maps and subject maps alike.
+  KL.synthesisForLessons=function(lessonIds,grade){
+    var want={}; lessonIds.forEach(function(id,i){ want[id]=i+1; });
+    var items=entries(grade).filter(function(it){ return diagrams[it.id] && want[homeOf(it.id)]; });
+    if(!items.length) return null;
+    items.sort(function(a,b){ return want[homeOf(a.id)]-want[homeOf(b.id)]; });
+    return h('div.syn-index-list.syn-chapter-maps',null,items.map(function(item){
+      var map=diagrams[item.id], cross=item.course==='cross';
+      var route=cross ? 'cross/'+grade : 'subject/'+map.nodes[0][1];
+      return h('a.syn-index-entry',{href:'#/map/'+route+'/'+item.id,'data-map':item.id,'data-home':homeOf(item.id)},[
+        h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(item.id)),
+        bi(cross ? B('Liên môn · '+KL.nodes[homeOf(item.id)].title.vi,'Across subjects · '+KL.nodes[homeOf(item.id)].title.en)
+          : B('Sơ đồ môn · '+KL.nodes[homeOf(item.id)].title.vi,'Subject map · '+KL.nodes[homeOf(item.id)].title.en),'span'),
+        bi(map.title,'strong'),ui.icon('next',20)
+      ]);
+    }));
+  };
+
   KL.synthesisFor=function(course,grade,requested) {
     var first=course ? topics[course] : across[grade];
     var ids=content.filter(function(d){
