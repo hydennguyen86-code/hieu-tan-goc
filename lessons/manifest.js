@@ -746,6 +746,22 @@ KL.defineManifest({
     { id: 'p8-thermal-expansion', grade: 8, subject: 'physics', owner: 'Gemini-SGK',
       title: { vi: 'Sự nở vì nhiệt', en: 'Thermal expansion' },
       ref: { vi: 'Khoa học tự nhiên 8 · Bài 29', en: 'Natural Science 8 · Lesson 29' },
-      prerequisites: ['p8-thermal-energy'], related: ['p8-density'] }
+      prerequisites: ['p8-thermal-energy'], related: ['p8-density'] },
+    { id: 'c8-solutions', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Dung dịch và nồng độ', en: 'Solutions and concentration' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 4', en: 'Natural Science 8 · Lesson 4' },
+      prerequisites: ['c8-mole'], related: ['c8-reactions'] },
+    { id: 'c8-conservation', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Định luật bảo toàn khối lượng và phương trình hoá học', en: 'Conservation of mass and chemical equations' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 5', en: 'Natural Science 8 · Lesson 5' },
+      prerequisites: ['c8-reactions'], related: ['c8-mole'] },
+    { id: 'c8-stoichiometry', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Tính theo phương trình hoá học', en: 'Calculating with chemical equations' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 6', en: 'Natural Science 8 · Lesson 6' },
+      prerequisites: ['c8-conservation', 'c8-mole'], related: ['c8-solutions'] },
+    { id: 'c8-reaction-rate', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Tốc độ phản ứng và chất xúc tác', en: 'Reaction rate and catalysts' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 7', en: 'Natural Science 8 · Lesson 7' },
+      prerequisites: ['c8-reactions'], related: ['p8-thermal-energy'] }
   ]
 });
