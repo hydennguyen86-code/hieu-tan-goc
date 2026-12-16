@@ -5,108 +5,89 @@
   var card = root.KL.svg.card;
 
   var picHook = card([
-    '<rect x="12" y="16" width="112" height="156" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
-    T(68, 42, 'Máu', 'Blood', { size: 12, weight: 700, fill: '#991b1b' }),
-    T(68, 86, 'Chở O2, glucose', 'O2 & glucose', { size: 10.5, fill: '#334155' }),
-    T(68, 126, 'và chất thải', '& wastes', { size: 10.5, fill: '#334155' }),
+    '<rect x="16" y="12" width="368" height="72" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
+    T(200, 38, 'Máu: chở O2, glucose, thải', 'Blood: carries O2, glucose, waste', { size: 18, weight: 700, fill: '#991b1b' }),
 
-    '<rect x="144" y="16" width="112" height="156" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(200, 42, 'Nước mô', 'Tissue fluid', { size: 12, weight: 700, fill: '#1d4ed8' }),
-    '<circle cx="182" cy="96" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>',
-    '<circle cx="218" cy="106" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>',
-    T(200, 146, 'Tế bào', 'Cells', { size: 11, weight: 700, fill: '#92400e' }),
+    '<line x1="186" y1="84" x2="186" y2="104" stroke="#1e293b" stroke-width="2"/>',
+    '<line x1="214" y1="104" x2="214" y2="84" stroke="#1e293b" stroke-width="2"/>',
 
-    '<rect x="276" y="16" width="112" height="156" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(332, 42, 'Bạch huyết', 'Lymph', { size: 12, weight: 700, fill: '#166534' }),
-    T(332, 86, 'Thu dịch thừa', 'Drains fluid', { size: 10.5, fill: '#334155' }),
-    T(332, 126, 'trả về máu', 'back to blood', { size: 10.5, fill: '#334155' }),
+    '<rect x="16" y="106" width="368" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 132, 'Nước mô: bao quanh tế bào', 'Tissue fluid: bathes body cells', { size: 18, weight: 700, fill: '#1d4ed8' }),
 
-    '<line x1="124" y1="80" x2="144" y2="80" stroke="#1e293b" stroke-width="2"/>',
-    '<line x1="144" y1="104" x2="124" y2="104" stroke="#1e293b" stroke-width="2"/>',
-    '<line x1="256" y1="92" x2="274" y2="92" stroke="#15803d" stroke-width="2"/>',
-    '<polygon points="270,88 276,92 270,96" fill="#15803d"/>'
-  ].join(''), 188);
+    '<line x1="200" y1="178" x2="200" y2="194" stroke="#15803d" stroke-width="2.2"/>',
+    '<polygon points="195,192 200,200 205,192" fill="#15803d"/>',
+
+    '<rect x="16" y="200" width="368" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 226, 'Bạch huyết: thu dịch về máu', 'Lymph: drains fluid to blood', { size: 18, weight: 700, fill: '#166534' })
+  ].join(''), 286);
 
   var picFluids = card([
-    '<rect x="16" y="14" width="368" height="132" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>',
-    T(200, 38, 'Môi trường trong cơ thể', 'Internal environment', { size: 12.5, weight: 700, fill: '#1e293b' }),
-    '<rect x="28" y="68" width="102" height="58" rx="8" fill="#fee2e2" stroke="#dc2626"/>',
-    T(79, 96, 'Máu', 'Blood', { size: 12, weight: 700, fill: '#991b1b' }),
-    '<rect x="149" y="68" width="102" height="58" rx="8" fill="#dbeafe" stroke="#2563eb"/>',
-    T(200, 96, 'Nước mô', 'Tissue fluid', { size: 12, weight: 700, fill: '#1d4ed8' }),
-    '<rect x="270" y="68" width="102" height="58" rx="8" fill="#dcfce7" stroke="#15803d"/>',
-    T(321, 96, 'Bạch huyết', 'Lymph', { size: 12, weight: 700, fill: '#166534' })
-  ].join(''), 162);
+    '<rect x="14" y="12" width="372" height="236" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>',
+    T(200, 36, 'Môi trường trong cơ thể', 'Internal environment', { size: 18, weight: 700, fill: '#1e293b' }),
+    '<rect x="28" y="72" width="344" height="50" rx="8" fill="#fee2e2" stroke="#dc2626"/>',
+    T(200, 94, '1. Máu', '1. Blood', { size: 18, weight: 700, fill: '#991b1b' }),
+    '<rect x="28" y="130" width="344" height="50" rx="8" fill="#dbeafe" stroke="#2563eb"/>',
+    T(200, 152, '2. Nước mô', '2. Tissue fluid', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    '<rect x="28" y="188" width="344" height="50" rx="8" fill="#dcfce7" stroke="#15803d"/>',
+    T(200, 210, '3. Bạch huyết', '3. Lymph', { size: 18, weight: 700, fill: '#166534' })
+  ].join(''), 260);
 
   var picBalance = card([
-    '<rect x="16" y="16" width="174" height="122" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(103, 44, 'Ổn định (cân bằng)', 'Balanced', { size: 12, weight: 700, fill: '#166534' }),
-    T(103, 86, 'Glucose, muối, pH', 'Glucose, salt, pH', { size: 10.5, fill: '#334155' }),
-    T(103, 114, 'giữ trong ngưỡng', 'stay in range', { size: 10.5, fill: '#334155' }),
+    '<rect x="14" y="12" width="372" height="104" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 38, 'Ổn định (cân bằng)', 'Balanced (homeostasis)', { size: 18, weight: 700, fill: '#166534' }),
+    T(200, 82, 'Glucose, muối, pH giữ ổn định', 'Glucose, salt, pH stay steady', { size: 18, fill: '#334155' }),
 
-    '<rect x="210" y="16" width="174" height="122" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
-    T(297, 44, 'Mất cân bằng', 'Imbalance', { size: 12, weight: 700, fill: '#991b1b' }),
-    T(297, 86, 'Tế bào rối loạn', 'Cells disrupted', { size: 10.5, fill: '#334155' }),
-    T(297, 114, 'dễ phát sinh bệnh', 'disease risk rises', { size: 10.5, fill: '#334155' })
-  ].join(''), 154);
+    '<rect x="14" y="126" width="372" height="104" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
+    T(200, 152, 'Mất cân bằng kéo dài', 'Prolonged imbalance', { size: 18, weight: 700, fill: '#991b1b' }),
+    T(200, 196, 'Tế bào rối loạn, dễ gây bệnh', 'Cells disrupted, disease risk', { size: 18, fill: '#334155' })
+  ].join(''), 242);
 
   var picLabTable = card([
-    '<rect x="12" y="12" width="376" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
-    '<rect x="12" y="12" width="376" height="36" rx="10" fill="#e2e8f0"/>',
-    T(105, 32, 'Chỉ số máu', 'Blood index', { size: 11.5, weight: 700, fill: '#1e293b' }),
-    T(295, 32, 'Khoảng bình thường', 'Normal range', { size: 11.5, weight: 700, fill: '#1e293b' }),
+    '<rect x="12" y="12" width="376" height="244" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
+    '<rect x="12" y="12" width="376" height="54" rx="10" fill="#e2e8f0"/>',
+    T(104, 34, 'Chỉ số máu', 'Blood index', { size: 18, weight: 700, fill: '#1e293b' }),
+    T(292, 34, 'Bình thường', 'Normal range', { size: 18, weight: 700, fill: '#1e293b' }),
 
-    '<line x1="12" y1="86" x2="388" y2="86" stroke="#e2e8f0"/>',
-    T(105, 66, 'Glucose (đói)', 'Fasting glucose', { size: 11, weight: 700, fill: '#1d4ed8' }),
-    '<text x="295" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">3,9 – 6,4 mmol/L</text>',
+    '<line x1="12" y1="128" x2="388" y2="128" stroke="#e2e8f0"/>',
+    T(104, 90, 'Glucose (đói)', 'Fasting glucose', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    '<text x="292" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">3,9 – 6,4 mmol/L</text>',
 
-    '<line x1="12" y1="130" x2="388" y2="130" stroke="#e2e8f0"/>',
-    T(105, 110, 'Uric acid (Nam)', 'Uric acid (Male)', { size: 11, weight: 700, fill: '#7c2d12' }),
-    '<text x="295" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">210 – 420 μmol/L</text>',
+    '<line x1="12" y1="192" x2="388" y2="192" stroke="#e2e8f0"/>',
+    T(104, 154, 'Uric acid (Nam)', 'Uric acid (Male)', { size: 18, weight: 700, fill: '#7c2d12' }),
+    '<text x="292" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">210 – 420 μmol/L</text>',
 
-    T(105, 152, 'Uric acid (Nữ)', 'Uric acid (Female)', { size: 11, weight: 700, fill: '#9d174d' }),
-    '<text x="295" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">150 – 350 μmol/L</text>'
-  ].join(''), 188);
+    T(104, 218, 'Uric acid (Nữ)', 'Uric acid (Female)', { size: 18, weight: 700, fill: '#9d174d' }),
+    '<text x="292" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">150 – 350 μmol/L</text>'
+  ].join(''), 268);
 
   var picConnect = card([
-    '<rect x="12" y="16" width="112" height="74" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>',
-    T(68, 38, 'Hệ tuần hoàn', 'Circulation', { size: 11, weight: 700, fill: '#991b1b' }),
-    T(68, 68, 'Đưa chất thải đi', 'Carries wastes', { size: 10, fill: '#334155' }),
+    '<rect x="14" y="12" width="372" height="64" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>',
+    T(200, 36, 'Tuần hoàn: đưa chất thải tới thận', 'Circulation: carries waste to kidneys', { size: 18, weight: 700, fill: '#991b1b' }),
 
-    '<line x1="124" y1="53" x2="142" y2="53" stroke="#1e293b" stroke-width="2"/>',
-    '<polygon points="140,49 146,53 140,57" fill="#1e293b"/>',
+    '<line x1="200" y1="76" x2="200" y2="90" stroke="#1e293b" stroke-width="2.2"/>',
+    '<polygon points="195,88 200,96 205,88" fill="#1e293b"/>',
 
-    '<rect x="146" y="16" width="108" height="74" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>',
-    T(200, 38, 'Hệ bài tiết', 'Excretion', { size: 11, weight: 700, fill: '#166534' }),
-    T(200, 68, 'Thận lọc máu', 'Kidneys filter', { size: 10, fill: '#334155' }),
+    '<rect x="14" y="96" width="372" height="64" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>',
+    T(200, 120, 'Bài tiết: thận lọc máu, giữ pH', 'Excretion: kidneys filter & steady pH', { size: 18, weight: 700, fill: '#166534' }),
 
-    '<line x1="254" y1="53" x2="272" y2="53" stroke="#1e293b" stroke-width="2"/>',
-    '<polygon points="270,49 276,53 270,57" fill="#1e293b"/>',
-
-    '<rect x="276" y="16" width="112" height="74" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>',
-    T(332, 38, 'Cân bằng pH', 'pH balance', { size: 11, weight: 700, fill: '#1d4ed8' }),
-    T(332, 68, 'pH máu ổn định', 'Blood pH steady', { size: 10, fill: '#334155' }),
-
-    '<rect x="20" y="106" width="360" height="58" rx="8" fill="#f8fafc" stroke="#94a3b8"/>',
-    '<rect x="34" y="138" width="128" height="12" rx="4" fill="#fca5a5"/>',
-    '<rect x="162" y="138" width="46" height="12" fill="#86efac"/>',
-    '<rect x="208" y="138" width="158" height="12" rx="4" fill="#93c5fd"/>',
-    T(98, 124, 'Acid (pH < 7)', 'Acidic (< 7)', { size: 10, fill: '#991b1b' }),
-    T(185, 124, 'Máu (~7,4)', 'Blood (~7.4)', { size: 10, weight: 700, fill: '#166534' }),
-    T(292, 124, 'Base (pH > 7)', 'Basic (> 7)', { size: 10, fill: '#1d4ed8' })
-  ].join(''), 178);
+    '<rect x="14" y="172" width="372" height="134" rx="8" fill="#f8fafc" stroke="#94a3b8"/>',
+    T(200, 196, 'pH máu ổn định (~7,4)', 'Steady blood pH (~7.4)', { size: 18, weight: 700, fill: '#166534' }),
+    '<rect x="28" y="232" width="136" height="16" rx="4" fill="#fca5a5"/>',
+    '<rect x="164" y="232" width="52" height="16" fill="#86efac"/>',
+    '<rect x="216" y="232" width="156" height="16" rx="4" fill="#93c5fd"/>',
+    T(96, 270, 'Acid (< 7)', 'Acidic (< 7)', { size: 18, fill: '#991b1b' }),
+    T(294, 270, 'Base (> 7)', 'Basic (> 7)', { size: 18, fill: '#1d4ed8' })
+  ].join(''), 318);
 
   var picSummary = card([
-    '<rect x="12" y="14" width="180" height="142" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>',
-    T(102, 38, 'Môi trường trong', 'Internal environment', { size: 11.5, weight: 700, fill: '#1d4ed8' }),
-    T(102, 76, 'Máu · Nước mô', 'Blood · Tissue fluid', { size: 10.5, fill: '#1e293b' }),
-    T(102, 114, 'Bạch huyết', 'Lymph', { size: 10.5, fill: '#1e293b' }),
+    '<rect x="14" y="12" width="372" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 38, 'Môi trường trong cơ thể', 'Internal environment', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    T(200, 82, 'Máu · Nước mô · Bạch huyết', 'Blood · Tissue fluid · Lymph', { size: 18, fill: '#1e293b' }),
 
-    '<rect x="208" y="14" width="180" height="142" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    T(298, 38, 'An toàn xét nghiệm', 'Lab reading safety', { size: 11.5, weight: 700, fill: '#b45309' }),
-    '<text x="298" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Glucose: 3,9–6,4</text>',
-    T(298, 116, 'Bất thường → gặp bác sĩ', 'Abnormal → see doctor', { size: 10.5, weight: 700, fill: '#b91c1c' })
-  ].join(''), 172);
+    '<rect x="14" y="130" width="372" height="106" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
+    T(200, 156, 'Glucose: 3,9 – 6,4 mmol/L', 'Fasting glucose: 3.9–6.4 mmol/L', { size: 18, weight: 700, fill: '#166534' }),
+    T(200, 200, 'Bất thường → gặp bác sĩ', 'Abnormal → see a doctor', { size: 18, weight: 700, fill: '#b91c1c' })
+  ].join(''), 248);
 
   root.KL.registerLesson({
     id: 'b8-homeostasis',

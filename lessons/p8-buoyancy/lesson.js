@@ -15,8 +15,8 @@
     '<rect class="scale-air" x="86" y="40" width="16" height="80" rx="3" fill="#dc2626"/>',
     '<line x1="94" y1="140" x2="94" y2="162" stroke="#334155" stroke-width="2"/>',
     '<rect x="74" y="162" width="40" height="36" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/>',
-    '<text x="94" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">P = 2,0 N</text>',
-    T(94, 226, 'Trong không khí', 'In air', { size: 16, weight: 700, fill: '#0f172a' }),
+    '<text x="94" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">P = 2,0 N</text>',
+    T(94, 228, 'Trong không khí', 'In air', { size: 18, weight: 700, fill: '#0f172a' }),
 
     /* Right scale: submerged in water (F1 = 1.2 N -> bar height 48 px) */
     '<rect x="276" y="34" width="36" height="106" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>',
@@ -24,12 +24,12 @@
     '<rect x="242" y="148" width="104" height="58" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>',
     '<line x1="294" y1="140" x2="294" y2="162" stroke="#334155" stroke-width="2"/>',
     '<rect x="274" y="162" width="40" height="36" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/>',
-    '<text x="294" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0284c7">F₁ = 1,2 N</text>',
-    T(294, 226, 'Nhúng trong nước', 'In water', { size: 16, weight: 700, fill: '#0f172a' }),
+    '<text x="294" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="#0284c7">F₁ = 1,2 N</text>',
+    T(294, 228, 'Trong nước', 'In water', { size: 18, weight: 700, fill: '#0f172a' }),
 
     /* Center difference badge */
-    '<text x="194" y="100" text-anchor="middle" font-size="17" font-weight="800" fill="#15803d">F_A = 0,8 N</text>'
-  ].join(''), 270);
+    '<text x="194" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#15803d">F_A = 0,8 N</text>'
+  ].join(''), 278);
 
   /* Why chain 1: Overflow can + measuring cylinder strictly to scale (1 px = 1 cm³).
      Cylinder height 100 px (y = 88..188); displaced water = 80 cm³ -> height = 80 px (y = 108..188). */
@@ -41,20 +41,20 @@
     /* Upward F_A arrow on block */
     '<line x1="96" y1="112" x2="96" y2="76" stroke="#16a34a" stroke-width="4"/>',
     '<polygon points="96,68 89,80 103,80" fill="#16a34a"/>',
-    '<text x="96" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">F_A = 0,8 N</text>',
+    '<text x="96" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">F_A = 0,8 N</text>',
 
     /* Measuring cylinder (100 cm³ = 100 px, y=88..188) */
     '<rect x="202" y="88" width="52" height="100" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>',
     '<rect class="displaced-water" x="204" y="108" width="48" height="80" fill="#38bdf8"/>',
-    '<text x="326" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">V = 80 cm³</text>',
-    T(326, 150, 'P tràn = 0,8 N', 'Spilled = 0.8 N', { size: 14, weight: 700, fill: '#0f172a' }),
-    '<text x="200" y="214" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">F_A = d · V</text>'
-  ].join(''), 236);
+    '<text x="326" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">V = 80 cm³</text>',
+    T(326, 150, 'P = 0,8 N', 'W = 0.8 N', { size: 18, weight: 700, fill: '#0f172a' }),
+    '<text x="200" y="218" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">F_A = d · V</text>'
+  ].join(''), 242);
 
   /* Why chain 2: Float vs Sink strictly to scale!
      Left: Wood (D = 600 kg/m³ in water 1000) -> 60% submerged (bh = 50 px: 20 px above, 30 px below y=110 -> y=90..140).
      Equal arrows F_A = 36 px, P = 36 px.
-     Right: Iron sinking -> F_A = 20 px upward, P = 60 px downward (strictly longer). */
+     Right: Iron sinking -> F_A = 20 px upward, P = 48 px downward (strictly longer). */
   var picFloatSink = card([
     /* Left tank: Wood floats (60% submerged) */
     '<rect x="24" y="54" width="160" height="140" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>',
@@ -64,7 +64,7 @@
     '<polygon points="104,44 97,56 111,56" fill="#16a34a"/>',
     '<line class="wood-p" x1="104" y1="142" x2="104" y2="178" stroke="#dc2626" stroke-width="4"/>',
     '<polygon points="104,186 97,174 111,174" fill="#dc2626"/>',
-    T(104, 210, 'Nổi: d_vật < d_lỏng', 'Floats: d_obj < d_liq', { size: 16, weight: 700, fill: '#15803d' }),
+    T(104, 214, 'Nổi: d_v < d_l', 'Floats: d_o < d_l', { size: 18, weight: 700, fill: '#15803d' }),
 
     /* Right tank: Iron sinks (P arrow 48 px > F_A arrow 20 px, cleanly inside tank) */
     '<rect x="216" y="54" width="160" height="140" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>',
@@ -74,40 +74,37 @@
     '<polygon points="296,66 289,78 303,78" fill="#16a34a"/>',
     '<line class="iron-p" x1="296" y1="136" x2="296" y2="184" stroke="#dc2626" stroke-width="4"/>',
     '<polygon points="296,192 289,180 303,180" fill="#dc2626"/>',
-    T(296, 210, 'Chìm: F_A < P', 'Sinks: F_A < P', { size: 16, weight: 700, fill: '#dc2626' })
-  ].join(''), 258);
+    T(296, 214, 'Chìm: F_A < P', 'Sinks: F_A < P', { size: 18, weight: 700, fill: '#dc2626' })
+  ].join(''), 266);
 
   /* Why chain 3: Steel ship (hollow shape increases V) vs clay lump */
   var picBoat = card([
     /* Left: clay ball sinks */
     '<rect x="24" y="44" width="160" height="146" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
     '<circle cx="104" cy="164" r="18" fill="#92400e" stroke="#451a03" stroke-width="2"/>',
-    T(104, 206, 'V nhỏ → chìm', 'Small V → sinks', { size: 15, weight: 700, fill: '#dc2626' }),
+    T(104, 212, 'V nhỏ → chìm', 'Small V → sinks', { size: 18, weight: 700, fill: '#dc2626' }),
 
     /* Right: clay shaped into wide boat floats */
     '<rect x="216" y="44" width="160" height="146" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
     '<path d="M 244 92 L 260 128 L 332 128 L 348 92 Z" fill="#b45309" stroke="#451a03" stroke-width="2"/>',
     '<path d="M 256 96 L 266 118 L 326 118 L 336 96 Z" fill="#fef3c7"/>',
-    T(296, 206, 'Rỗng → V lớn → nổi', 'Hollow → large V', { size: 15, weight: 700, fill: '#15803d' })
-  ].join(''), 252);
+    T(296, 212, 'Rỗng → V lớn', 'Hollow → large V', { size: 18, weight: 700, fill: '#15803d' })
+  ].join(''), 262);
 
   /* Summary figure */
   var picSummary = card([
-    '<rect x="8" y="18" width="122" height="196" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>',
-    '<text x="69" y="54" text-anchor="middle" font-size="19" font-weight="800" fill="#15803d">F_A = d · V</text>',
-    T(69, 98, 'Hướng lên', 'Upward force', { size: 14, weight: 700, fill: '#0f172a' }),
-    T(69, 154, 'V phần chìm', 'submerged V', { size: 13, fill: '#334155' }),
+    '<rect x="14" y="12" width="372" height="98" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>',
+    '<text x="200" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">F_A = d · V</text>',
+    T(200, 74, 'Hướng lên · V là phần chìm', 'Upward · V is submerged part', { size: 18, fill: '#0f172a' }),
 
-    '<rect x="139" y="18" width="122" height="196" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-    '<text x="200" y="54" text-anchor="middle" font-size="17" font-weight="800" fill="#0369a1">F_A = P − F₁</text>',
-    T(200, 98, 'Bằng P phần', 'Equals weight', { size: 14, weight: 700, fill: '#0f172a' }),
-    T(200, 154, 'lỏng bị chiếm', 'of spilled fluid', { size: 13, fill: '#334155' }),
+    '<rect x="14" y="118" width="372" height="98" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
+    '<text x="200" y="148" text-anchor="middle" font-size="20" font-weight="800" fill="#0369a1">F_A = P − F₁</text>',
+    T(200, 180, 'Bằng trọng lượng phần lỏng tràn', 'Equals weight of displaced fluid', { size: 18, fill: '#0f172a' }),
 
-    '<rect x="270" y="18" width="122" height="196" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-    T(331, 46, 'So sánh d', 'Compare d', { size: 16, weight: 800, fill: '#b45309' }),
-    T(331, 98, 'd_v < d_l: nổi', 'd_o < d_l: float', { size: 13, weight: 700, fill: '#0f172a' }),
-    T(331, 154, 'd_v > d_l: chìm', 'd_o > d_l: sink', { size: 13, fill: '#334155' })
-  ].join(''), 232);
+    '<rect x="14" y="224" width="372" height="98" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
+    T(200, 248, 'Nổi: d_v < d_l · Chìm: d_v > d_l', 'Float: d_o < d_l · Sink: d_o > d_l', { size: 18, weight: 700, fill: '#b45309' }),
+    T(200, 288, 'Tàu rỗng tăng V nên nổi', 'Hollow hull raises V to float', { size: 18, fill: '#334155' })
+  ].join(''), 334);
 
   /* Connect practice figure: same 100 cm³ cube submerged in oil (d = 8000 N/m³) vs water (d = 10000 N/m³).
      Upward F_A arrows strictly to scale: oil = 40 px (0.8 N), water = 50 px (1.0 N). Ratio 50/40 = 1.25! */
@@ -117,17 +114,17 @@
     '<rect x="80" y="130" width="48" height="44" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/>',
     '<line class="conn-oil" x1="104" y1="128" x2="104" y2="88" stroke="#16a34a" stroke-width="4"/>',
     '<polygon points="104,80 97,92 111,92" fill="#16a34a"/>',
-    '<text x="104" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">D = 800 kg/m³</text>',
-    T(104, 210, 'Dầu: V = 100 cm³', 'Oil: V = 100 cm³', { size: 15, weight: 700, fill: '#0f172a' }),
+    '<text x="104" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">D = 800 kg/m³</text>',
+    T(104, 214, 'Dầu: 100 cm³', 'Oil: 100 cm³', { size: 18, weight: 700, fill: '#0f172a' }),
 
     /* Water tank */
     '<rect x="216" y="48" width="160" height="148" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>',
     '<rect x="272" y="130" width="48" height="44" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/>',
     '<line class="conn-water" x1="296" y1="128" x2="296" y2="78" stroke="#16a34a" stroke-width="4"/>',
     '<polygon points="296,70 289,82 303,82" fill="#16a34a"/>',
-    '<text x="296" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0369a1">D = 1000 kg/m³</text>',
-    T(296, 210, 'Nước: V = 100 cm³', 'Water: V = 100 cm³', { size: 15, weight: 700, fill: '#0f172a' })
-  ].join(''), 256);
+    '<text x="296" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">D = 1000 kg/m³</text>',
+    T(296, 214, 'Nước: 100 cm³', 'Water: 100 cm³', { size: 18, weight: 700, fill: '#0f172a' })
+  ].join(''), 266);
 
   KL.registerLesson({
     id: 'p8-buoyancy',

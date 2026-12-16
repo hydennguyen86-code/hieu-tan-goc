@@ -6,164 +6,154 @@
 
   var picLabel = card([
     /* Bottle silhouette on the left */
-    '<rect x="46" y="18" width="44" height="16" rx="4" fill="#475569"/>',
-    '<rect x="52" y="34" width="32" height="16" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>',
-    '<rect x="24" y="50" width="88" height="144" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>',
+    '<rect x="39" y="24" width="40" height="16" rx="4" fill="#475569"/>',
+    '<rect x="45" y="40" width="28" height="16" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>',
+    '<rect x="16" y="56" width="86" height="172" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>',
 
     /* Self-drawn label on bottle */
-    '<rect x="30" y="66" width="76" height="112" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>',
-    '<rect x="30" y="66" width="76" height="24" rx="6" fill="#dbeafe"/>',
-    T(68, 79, 'HCl 37%', 'HCl 37%', { size: 10.5, weight: 700, fill: '#1e3a8a' }),
-    T(68, 106, 'Hydrochloric', 'acid', { size: 9.2, weight: 700, fill: '#0f172a' }),
+    '<rect x="22" y="72" width="74" height="140" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>',
+    '<rect x="22" y="72" width="74" height="30" rx="6" fill="#dbeafe"/>',
+    '<text x="59" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">HCl</text>',
+    '<text x="59" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">37%</text>',
 
     /* Simple red diamond warning icon on label */
-    '<polygon points="68,124 81,137 68,150 55,137" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>',
-    '<text x="68" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">!</text>',
-    T(68, 162, 'Đậy kín', 'Keep closed', { size: 8.2, fill: '#475569' }),
+    '<polygon points="59,140 76,157 59,174 42,157" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>',
+    '<text x="59" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">!</text>',
 
     /* 4 callouts on the right */
-    '<line x1="108" y1="78" x2="152" y2="38" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 2"/>',
-    '<rect x="152" y="18" width="234" height="38" rx="7" fill="#eff6ff" stroke="#2563eb"/>',
-    T(269, 34, '1. Tên, công thức & nồng độ', '1. Name, formula & concentration', { size: 10.5, weight: 700, fill: '#1d4ed8' }),
+    '<line x1="102" y1="86" x2="124" y2="44" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="124" y="14" width="264" height="58" rx="7" fill="#eff6ff" stroke="#2563eb"/>',
+    T(256, 38, '1. Tên, công thức, nồng độ', '1. Name, formula, conc.', { size: 18, weight: 700, fill: '#1d4ed8' }),
 
-    '<line x1="108" y1="108" x2="152" y2="86" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3 2"/>',
-    '<rect x="152" y="66" width="234" height="38" rx="7" fill="#f0fdfa" stroke="#0f766e"/>',
-    T(269, 82, '2. Khối lượng / thể tích, độ tinh khiết', '2. Mass / volume & purity', { size: 10.5, weight: 700, fill: '#115e59' }),
+    '<line x1="102" y1="120" x2="124" y2="112" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="124" y="82" width="264" height="58" rx="7" fill="#f0fdfa" stroke="#0f766e"/>',
+    T(256, 106, '2. Lượng & độ tinh khiết', '2. Amount & purity', { size: 18, weight: 700, fill: '#115e59' }),
 
-    '<line x1="108" y1="142" x2="152" y2="134" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>',
-    '<rect x="152" y="114" width="234" height="38" rx="7" fill="#fef2f2" stroke="#dc2626"/>',
-    T(269, 130, '3. Kí hiệu cảnh báo nguy hiểm', '3. Hazard warning symbols', { size: 10.5, weight: 700, fill: '#b91c1c' }),
+    '<line x1="102" y1="158" x2="124" y2="180" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="124" y="150" width="264" height="58" rx="7" fill="#fef2f2" stroke="#dc2626"/>',
+    T(256, 174, '3. Kí hiệu cảnh báo', '3. Hazard symbols', { size: 18, weight: 700, fill: '#b91c1c' }),
 
-    '<line x1="108" y1="168" x2="152" y2="182" stroke="#475569" stroke-width="1.4" stroke-dasharray="3 2"/>',
-    '<rect x="152" y="162" width="234" height="38" rx="7" fill="#f8fafc" stroke="#64748b"/>',
-    T(269, 178, '4. Điều kiện bảo quản & hạn dùng', '4. Storage & expiry date', { size: 10.5, weight: 700, fill: '#334155' })
-  ].join(''), 214);
+    '<line x1="102" y1="196" x2="124" y2="248" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="124" y="218" width="264" height="58" rx="7" fill="#f8fafc" stroke="#64748b"/>',
+    T(256, 242, '4. Bảo quản & hạn dùng', '4. Storage & expiry', { size: 18, weight: 700, fill: '#334155' })
+  ].join(''), 290);
 
   var picHazards = card([
     /* 3 countable red-bordered hazard diamonds */
-    '<rect x="12" y="14" width="118" height="156" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>',
-    '<polygon data-hazard="flammable" points="71,28 101,58 71,88 41,58" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
-    '<path d="M71 42 C76 50 80 56 76 66 C74 70 68 70 66 66 C62 56 66 50 71 42 Z" fill="#ea580c"/>',
-    T(71, 112, 'Dễ cháy', 'Flammable', { size: 11.5, weight: 700, fill: '#9a3412' }),
-    T(71, 144, 'Tránh xa lửa', 'Keep from flame', { size: 9.8, fill: '#475569' }),
+    '<rect x="14" y="12" width="372" height="76" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>',
+    '<polygon data-hazard="flammable" points="54,22 82,50 54,78 26,50" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
+    '<path d="M54 36 C59 44 63 50 59 59 C57 63 51 63 49 59 C45 50 49 44 54 36 Z" fill="#ea580c"/>',
+    T(100, 44, 'Dễ cháy — Tránh xa lửa', 'Flammable — Keep from flame', { size: 18, weight: 700, fill: '#9a3412', anchor: 'start' }),
 
-    '<rect x="141" y="14" width="118" height="156" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>',
-    '<polygon data-hazard="corrosive" points="200,28 230,58 200,88 170,58" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
-    '<rect x="184" y="64" width="32" height="6" rx="2" fill="#475569"/>',
-    '<path d="M200 42 C204 49 205 54 200 58 C195 54 196 49 200 42 Z" fill="#dc2626"/>',
-    T(200, 112, 'Ăn mòn', 'Corrosive', { size: 11.5, weight: 700, fill: '#991b1b' }),
-    T(200, 144, 'Hỏng da, kim loại', 'Burns skin/metal', { size: 9.8, fill: '#475569' }),
+    '<rect x="14" y="96" width="372" height="76" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>',
+    '<polygon data-hazard="corrosive" points="54,106 82,134 54,162 26,134" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
+    '<rect x="38" y="140" width="32" height="6" rx="2" fill="#475569"/>',
+    '<path d="M54 118 C58 125 59 130 54 134 C49 130 50 125 54 118 Z" fill="#dc2626"/>',
+    T(100, 128, 'Ăn mòn — Hỏng da, kim loại', 'Corrosive — Burns skin/metal', { size: 18, weight: 700, fill: '#991b1b', anchor: 'start' }),
 
-    '<rect x="270" y="14" width="118" height="156" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4"/>',
-    '<polygon data-hazard="toxic" points="329,28 359,58 329,88 299,58" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
-    '<line x1="319" y1="48" x2="339" y2="68" stroke="#1e293b" stroke-width="3"/>',
-    '<line x1="339" y1="48" x2="319" y2="68" stroke="#1e293b" stroke-width="3"/>',
-    T(329, 112, 'Chất độc', 'Toxic', { size: 11.5, weight: 700, fill: '#854d0e' }),
-    T(329, 144, 'Không ngửi, nếm', 'Never sniff/taste', { size: 9.8, fill: '#475569' })
-  ].join(''), 184);
+    '<rect x="14" y="180" width="372" height="76" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4"/>',
+    '<polygon data-hazard="toxic" points="54,190 82,218 54,246 26,218" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
+    '<line x1="44" y1="208" x2="64" y2="228" stroke="#1e293b" stroke-width="3"/>',
+    '<line x1="64" y1="208" x2="44" y2="228" stroke="#1e293b" stroke-width="3"/>',
+    T(100, 212, 'Chất độc — Không ngửi, nếm', 'Toxic — Never sniff or taste', { size: 18, weight: 700, fill: '#854d0e', anchor: 'start' })
+  ].join(''), 268);
 
   var picBench = card([
-    /* Bench top */
-    '<line x1="14" y1="114" x2="386" y2="114" stroke="#94a3b8" stroke-width="2.5"/>',
-
-    /* 1. Test tube */
+    /* 2x2 grid of 4 core lab tools */
+    '<rect x="12" y="12" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="test-tube">',
-    '<rect x="44" y="28" width="20" height="82" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>',
-    '<line x1="40" y1="28" x2="68" y2="28" stroke="#0284c7" stroke-width="2.2"/>',
-    '<rect x="46" y="74" width="16" height="34" rx="8" fill="#7dd3fc"/>',
+    '<rect x="93" y="20" width="20" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>',
+    '<line x1="89" y1="20" x2="117" y2="20" stroke="#0284c7" stroke-width="2.2"/>',
+    '<rect x="95" y="50" width="16" height="26" rx="8" fill="#7dd3fc"/>',
     '</g>',
-    T(54, 134, '1. Ống nghiệm', '1. Test tube', { size: 10, weight: 700, fill: '#0369a1' }),
+    T(103, 100, '1. Ống nghiệm', '1. Test tube', { size: 18, weight: 700, fill: '#0369a1' }),
 
-    /* 2. Beaker */
+    '<rect x="206" y="12" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="beaker">',
-    '<rect x="126" y="42" width="52" height="70" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>',
-    '<line x1="122" y1="42" x2="180" y2="42" stroke="#d97706" stroke-width="2.2"/>',
-    '<line x1="134" y1="62" x2="146" y2="62" stroke="#b45309" stroke-width="1.2"/>',
-    '<line x1="134" y1="80" x2="146" y2="80" stroke="#b45309" stroke-width="1.2"/>',
-    '<line x1="134" y1="98" x2="146" y2="98" stroke="#b45309" stroke-width="1.2"/>',
+    '<rect x="273" y="24" width="48" height="54" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>',
+    '<line x1="269" y1="24" x2="325" y2="24" stroke="#d97706" stroke-width="2.2"/>',
+    '<line x1="281" y1="40" x2="293" y2="40" stroke="#b45309" stroke-width="1.2"/>',
+    '<line x1="281" y1="54" x2="293" y2="54" stroke="#b45309" stroke-width="1.2"/>',
+    '<line x1="281" y1="68" x2="293" y2="68" stroke="#b45309" stroke-width="1.2"/>',
     '</g>',
-    T(152, 134, '2. Cốc thuỷ tinh', '2. Beaker', { size: 10, weight: 700, fill: '#b45309' }),
+    T(297, 100, '2. Cốc thuỷ tinh', '2. Beaker', { size: 18, weight: 700, fill: '#b45309' }),
 
-    /* 3. Graduated cylinder */
+    '<rect x="12" y="142" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="cylinder">',
-    '<rect x="236" y="24" width="24" height="86" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',
-    '<rect x="226" y="108" width="44" height="6" rx="2" fill="#15803d"/>',
-    '<line x1="242" y1="42" x2="254" y2="42" stroke="#166534" stroke-width="1.2"/>',
-    '<line x1="242" y1="62" x2="254" y2="62" stroke="#166534" stroke-width="1.2"/>',
-    '<line x1="242" y1="82" x2="254" y2="82" stroke="#166534" stroke-width="1.2"/>',
+    '<rect x="93" y="150" width="20" height="56" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',
+    '<rect x="83" y="204" width="40" height="6" rx="2" fill="#15803d"/>',
+    '<line x1="97" y1="164" x2="109" y2="164" stroke="#166534" stroke-width="1.2"/>',
+    '<line x1="97" y1="178" x2="109" y2="178" stroke="#166534" stroke-width="1.2"/>',
+    '<line x1="97" y1="192" x2="109" y2="192" stroke="#166534" stroke-width="1.2"/>',
     '</g>',
-    T(248, 134, '3. Ống đong', '3. Cylinder', { size: 10, weight: 700, fill: '#166534' }),
+    T(103, 230, '3. Ống đong', '3. Cylinder', { size: 18, weight: 700, fill: '#166534' }),
 
-    /* 4. Dropper */
+    '<rect x="206" y="142" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="dropper">',
-    '<ellipse cx="344" cy="36" rx="11" ry="15" fill="#dc2626"/>',
-    '<polygon points="339,50 349,50 346,104 342,104" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>',
-    '<circle cx="344" cy="109" r="2.5" fill="#2563eb"/>',
+    '<ellipse cx="297" cy="160" rx="10" ry="12" fill="#dc2626"/>',
+    '<polygon points="292,171 302,171 299,202 295,202" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>',
+    '<circle cx="297" cy="207" r="2.5" fill="#2563eb"/>',
     '</g>',
-    T(344, 134, '4. Ống hút giọt', '4. Dropper', { size: 10, weight: 700, fill: '#991b1b' })
-  ].join(''), 166);
+    T(297, 230, '4. Ống hút giọt', '4. Dropper', { size: 18, weight: 700, fill: '#991b1b' })
+  ].join(''), 276);
 
   var picCircuit = card([
     /* Complete DC circuit: DC power supply (with + and -), fuse, switch, ammeter, protective resistor + LED */
-    /* Wire loop */
-    '<rect x="44" y="54" width="312" height="112" rx="6" fill="none" stroke="#334155" stroke-width="2.2"/>',
+    '<rect x="52" y="74" width="304" height="130" rx="6" fill="none" stroke="#334155" stroke-width="2.2"/>',
 
     /* DC Power supply on left side */
-    '<rect x="16" y="74" width="60" height="72" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>',
-    '<circle cx="44" cy="80" r="6" fill="#dc2626"/>',
-    '<text x="44" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">+</text>',
-    '<circle cx="44" cy="140" r="6" fill="#0f172a"/>',
-    '<text x="44" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">–</text>',
-    T(46, 108, 'DC 6 V', 'Source', { size: 9.5, weight: 700, fill: '#1e293b' }),
+    '<rect x="14" y="94" width="76" height="90" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>',
+    '<circle cx="52" cy="106" r="10" fill="#dc2626"/>',
+    '<text x="52" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">+</text>',
+    '<circle cx="52" cy="172" r="10" fill="#0f172a"/>',
+    '<text x="52" y="178" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">–</text>',
+    '<text x="52" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">DC 6 V</text>',
 
     /* Conventional current arrow from + along top wire */
-    '<line x1="88" y1="54" x2="112" y2="54" stroke="#dc2626" stroke-width="2.8"/>',
-    '<polygon points="110,49 118,54 110,59" fill="#dc2626"/>',
+    '<line x1="78" y1="74" x2="96" y2="74" stroke="#dc2626" stroke-width="2.8"/>',
+    '<polygon points="94,69 102,74 94,79" fill="#dc2626"/>',
 
     /* Fuse on top wire */
-    '<rect x="132" y="44" width="44" height="20" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    '<line x1="132" y1="54" x2="176" y2="54" stroke="#d97706" stroke-width="1.4"/>',
-    T(154, 18, 'Cầu chì', 'Fuse', { size: 9.5, weight: 700, fill: '#b45309' }),
+    '<rect x="108" y="64" width="44" height="20" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
+    '<line x1="108" y1="74" x2="152" y2="74" stroke="#d97706" stroke-width="1.4"/>',
+    T(130, 26, 'Cầu chì', 'Fuse', { size: 18, weight: 700, fill: '#b45309' }),
 
     /* Switch on top wire */
-    '<rect x="206" y="46" width="44" height="16" fill="#f8fafc"/>',
-    '<circle cx="212" cy="54" r="3.5" fill="#1e293b"/>',
-    '<circle cx="244" cy="54" r="3.5" fill="#1e293b"/>',
-    '<line x1="212" y1="54" x2="244" y2="54" stroke="#1e293b" stroke-width="2.2"/>',
-    T(228, 18, 'Công tắc', 'Switch', { size: 9.5, weight: 700, fill: '#334155' }),
+    '<rect x="196" y="66" width="44" height="16" fill="#f8fafc"/>',
+    '<circle cx="202" cy="74" r="3.5" fill="#1e293b"/>',
+    '<circle cx="234" cy="74" r="3.5" fill="#1e293b"/>',
+    '<line x1="202" y1="74" x2="234" y2="74" stroke="#1e293b" stroke-width="2.2"/>',
+    T(218, 26, 'Công tắc', 'Switch', { size: 18, weight: 700, fill: '#334155' }),
 
     /* Ammeter on top-right */
-    '<circle cx="304" cy="54" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>',
-    '<text x="304" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">A</text>',
-    T(304, 18, 'Ampe kế', 'Ammeter', { size: 9.5, weight: 700, fill: '#1d4ed8' }),
+    '<circle cx="314" cy="74" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>',
+    '<text x="314" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">A</text>',
+    T(314, 26, 'Ampe kế', 'Ammeter', { size: 18, weight: 700, fill: '#1d4ed8' }),
 
     /* Protective resistor on bottom wire */
-    '<rect x="136" y="156" width="52" height="20" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>',
-    T(162, 192, 'Điện trở bảo vệ', 'Resistor', { size: 9.5, weight: 700, fill: '#166534' }),
+    '<rect x="114" y="194" width="52" height="20" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>',
+    T(140, 240, 'Điện trở bảo vệ', 'Resistor', { size: 18, weight: 700, fill: '#166534' }),
 
     /* LED on bottom wire */
-    '<circle cx="268" cy="166" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>',
-    '<polygon points="274,159 274,173 262,166" fill="#ca8a04"/>',
-    '<line x1="261" y1="159" x2="261" y2="173" stroke="#ca8a04" stroke-width="2"/>',
-    T(268, 192, 'Đèn LED (+ / –)', 'LED (+ / –)', { size: 9.5, weight: 700, fill: '#854d0e' })
-  ].join(''), 220);
+    '<circle cx="292" cy="204" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>',
+    '<polygon points="298,197 298,211 286,204" fill="#ca8a04"/>',
+    '<line x1="285" y1="197" x2="285" y2="211" stroke="#ca8a04" stroke-width="2"/>',
+    T(292, 240, 'Đèn LED (+/–)', 'LED (+/–)', { size: 18, weight: 700, fill: '#854d0e' })
+  ].join(''), 284);
 
   var picSummary = card([
-    '<rect x="10" y="14" width="122" height="148" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>',
-    T(71, 38, 'Hoá chất', 'Chemicals', { size: 11.5, weight: 700, fill: '#991b1b' }),
-    T(71, 78, 'Đọc kĩ nhãn', 'Read label first', { size: 10, fill: '#1e293b' }),
-    T(71, 118, 'Không đổ thừa lại', 'No return leftovers', { size: 9.5, weight: 700, fill: '#b91c1c' }),
+    '<rect x="14" y="12" width="372" height="96" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>',
+    T(200, 36, 'Hoá chất: đọc kĩ nhãn trước', 'Chemicals: read label first', { size: 18, weight: 700, fill: '#991b1b' }),
+    T(200, 76, 'Không đổ hoá chất thừa lại lọ', 'Never return leftovers to stock', { size: 18, fill: '#1e293b' }),
 
-    '<rect x="139" y="14" width="122" height="148" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
-    T(200, 38, 'Dụng cụ & đo', 'Tools & meters', { size: 11.5, weight: 700, fill: '#075985' }),
-    T(200, 78, 'Kẹp 1/3 ống, bóp giọt', 'Clamp 1/3, dropper', { size: 9.5, fill: '#1e293b' }),
-    T(200, 118, 'Máy đo pH, huyết áp', 'pH & BP meters', { size: 9.5, fill: '#1e293b' }),
+    '<rect x="14" y="116" width="372" height="96" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
+    T(200, 140, 'Dụng cụ: kẹp 1/3 ống nghiệm', 'Tools: clamp 1/3 test tube', { size: 18, weight: 700, fill: '#075985' }),
+    T(200, 180, 'Ống hút giọt · Máy đo pH', 'Dropper · pH & BP meters', { size: 18, fill: '#1e293b' }),
 
-    '<rect x="268" y="14" width="122" height="148" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(329, 38, 'Thiết bị điện', 'Electric tools', { size: 11.5, weight: 700, fill: '#166534' }),
-    T(329, 78, 'Nguồn DC: đỏ +, đen –', 'DC: red +, black –', { size: 9.5, fill: '#1e293b' }),
-    T(329, 118, 'Chọn đúng thang đo', 'Pick safe range', { size: 9.5, weight: 700, fill: '#15803d' })
-  ].join(''), 176);
+    '<rect x="14" y="220" width="372" height="96" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 244, 'Thiết bị điện: đỏ (+), đen (–)', 'Electric tools: red (+), black (–)', { size: 18, weight: 700, fill: '#166534' }),
+    T(200, 284, 'Chọn đúng thang đo an toàn', 'Pick a safe meter range', { size: 18, fill: '#1e293b' })
+  ].join(''), 328);
 
   root.KL.registerLesson({
     id: 'c8-lab-safety',

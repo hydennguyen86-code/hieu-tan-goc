@@ -77,32 +77,32 @@
       var xMax = xOf(TILAPIA.max);
       var xCur = xOf(state.temp);
       var act = activityLevel(state.temp);
-      var yCur = 130 - (act / 100) * 90;
+      var yCur = 140 - (act / 100) * 90;
       var z = zone(state.temp);
       var pinColor = z === 'optimal' ? '#15803d' : (z === 'stress' ? '#d97706' : '#dc2626');
 
       var ticks = [0, 10, 20, 30, 40, 50].map(function (t) {
         var x = xOf(t);
-        return '<line x1="' + x + '" y1="130" x2="' + x + '" y2="136" stroke="#475569" stroke-width="1.2" />' +
-          '<text x="' + x + '" y="148" font-size="10" fill="#334155" text-anchor="middle">' + t + '°C</text>';
+        return '<line x1="' + x + '" y1="140" x2="' + x + '" y2="146" stroke="#475569" stroke-width="1.4" />' +
+          '<text x="' + x + '" y="168" font-size="18" fill="#334155" text-anchor="middle">' + (t === 50 ? '50°C' : t + '°') + '</text>';
       }).join('');
 
-      stageEl.innerHTML = '<svg viewBox="0 0 400 165" width="100%" style="max-width:460px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px">' +
-        '<rect x="40" y="25" width="' + (xMin - 40).toFixed(1) + '" height="105" fill="#fee2e2" opacity="0.7" />' +
-        '<rect x="' + xMin.toFixed(1) + '" y="25" width="' + (xOptLow - xMin).toFixed(1) + '" height="105" fill="#fef3c7" opacity="0.7" />' +
-        '<rect x="' + xOptLow.toFixed(1) + '" y="25" width="' + (xOptHigh - xOptLow).toFixed(1) + '" height="105" fill="#dcfce7" opacity="0.8" />' +
-        '<rect x="' + xOptHigh.toFixed(1) + '" y="25" width="' + (xMax - xOptHigh).toFixed(1) + '" height="105" fill="#fef3c7" opacity="0.7" />' +
-        '<rect x="' + xMax.toFixed(1) + '" y="25" width="' + (360 - xMax).toFixed(1) + '" height="105" fill="#fee2e2" opacity="0.7" />' +
-        '<line x1="40" y1="22" x2="40" y2="130" stroke="#334155" stroke-width="1.5" />' +
-        '<line x1="40" y1="130" x2="365" y2="130" stroke="#334155" stroke-width="1.5" />' +
-        '<path d="M ' + xMin.toFixed(1) + ' 130 Q ' + xOptLow.toFixed(1) + ' 52 ' + xOpt.toFixed(1) + ' 40 Q ' + xOptHigh.toFixed(1) + ' 52 ' + xMax.toFixed(1) + ' 130" fill="none" stroke="#1d4ed8" stroke-width="2.6" />' +
-        '<line x1="' + xMin.toFixed(1) + '" y1="25" x2="' + xMin.toFixed(1) + '" y2="130" stroke="#dc2626" stroke-dasharray="3 2" />' +
-        '<line x1="' + xOpt.toFixed(1) + '" y1="25" x2="' + xOpt.toFixed(1) + '" y2="130" stroke="#15803d" stroke-dasharray="3 2" />' +
-        '<line x1="' + xMax.toFixed(1) + '" y1="25" x2="' + xMax.toFixed(1) + '" y2="130" stroke="#dc2626" stroke-dasharray="3 2" />' +
-        '<text x="' + xMin.toFixed(1) + '" y="19" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">5.6°C</text>' +
-        '<text x="' + xOpt.toFixed(1) + '" y="19" font-size="9.5" font-weight="700" fill="#15803d" text-anchor="middle">30°C</text>' +
-        '<text x="' + xMax.toFixed(1) + '" y="19" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">42°C</text>' +
-        '<line x1="' + xCur.toFixed(1) + '" y1="25" x2="' + xCur.toFixed(1) + '" y2="130" stroke="' + pinColor + '" stroke-width="2" />' +
+      stageEl.innerHTML = '<svg viewBox="0 0 400 182" width="100%" style="max-width:460px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px">' +
+        '<rect x="40" y="34" width="' + (xMin - 40).toFixed(1) + '" height="106" fill="#fee2e2" opacity="0.7" />' +
+        '<rect x="' + xMin.toFixed(1) + '" y="34" width="' + (xOptLow - xMin).toFixed(1) + '" height="106" fill="#fef3c7" opacity="0.7" />' +
+        '<rect x="' + xOptLow.toFixed(1) + '" y="34" width="' + (xOptHigh - xOptLow).toFixed(1) + '" height="106" fill="#dcfce7" opacity="0.8" />' +
+        '<rect x="' + xOptHigh.toFixed(1) + '" y="34" width="' + (xMax - xOptHigh).toFixed(1) + '" height="106" fill="#fef3c7" opacity="0.7" />' +
+        '<rect x="' + xMax.toFixed(1) + '" y="34" width="' + (360 - xMax).toFixed(1) + '" height="106" fill="#fee2e2" opacity="0.7" />' +
+        '<line x1="40" y1="30" x2="40" y2="140" stroke="#334155" stroke-width="1.5" />' +
+        '<line x1="40" y1="140" x2="365" y2="140" stroke="#334155" stroke-width="1.5" />' +
+        '<path d="M ' + xMin.toFixed(1) + ' 140 Q ' + xOptLow.toFixed(1) + ' 62 ' + xOpt.toFixed(1) + ' 50 Q ' + xOptHigh.toFixed(1) + ' 62 ' + xMax.toFixed(1) + ' 140" fill="none" stroke="#1d4ed8" stroke-width="2.6" />' +
+        '<line x1="' + xMin.toFixed(1) + '" y1="34" x2="' + xMin.toFixed(1) + '" y2="140" stroke="#dc2626" stroke-dasharray="3 2" />' +
+        '<line x1="' + xOpt.toFixed(1) + '" y1="34" x2="' + xOpt.toFixed(1) + '" y2="140" stroke="#15803d" stroke-dasharray="3 2" />' +
+        '<line x1="' + xMax.toFixed(1) + '" y1="34" x2="' + xMax.toFixed(1) + '" y2="140" stroke="#dc2626" stroke-dasharray="3 2" />' +
+        '<text x="' + xMin.toFixed(1) + '" y="24" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">5.6°C</text>' +
+        '<text x="' + xOpt.toFixed(1) + '" y="24" font-size="18" font-weight="700" fill="#15803d" text-anchor="middle">30°C</text>' +
+        '<text x="' + xMax.toFixed(1) + '" y="24" font-size="18" font-weight="700" fill="#b91c1c" text-anchor="middle">42°C</text>' +
+        '<line x1="' + xCur.toFixed(1) + '" y1="34" x2="' + xCur.toFixed(1) + '" y2="140" stroke="' + pinColor + '" stroke-width="2" />' +
         '<circle cx="' + xCur.toFixed(1) + '" cy="' + yCur.toFixed(1) + '" r="5.5" fill="' + pinColor + '" stroke="#ffffff" stroke-width="1.8" />' +
         ticks + '</svg>';
     }

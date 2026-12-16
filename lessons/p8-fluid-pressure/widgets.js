@@ -109,21 +109,21 @@
       KL.ui.clear(infoEl);
       KL.ui.clear(ctrlEl);
 
-      var s = svg.create(420, 230, {
+      var s = svg.create(380, 246, {
         alt: 'Water depth pressure tank and Pascal hydraulic press diagram'
       });
 
       /* Left panel: Water column (0..20 m, y = 40..200, scale 8 px per meter) */
       s.appendChild(svg.el('rect', {
-        x: 16, y: 24, width: 176, height: 186, rx: 10,
+        x: 10, y: 20, width: 166, height: 210, rx: 10,
         fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2
       }));
       s.appendChild(svg.el('rect', {
-        x: 16, y: 24, width: 176, height: 16, rx: 4,
+        x: 10, y: 20, width: 166, height: 20, rx: 4,
         fill: '#f8fafc', stroke: 'none'
       }));
       s.appendChild(svg.el('line', {
-        x1: 16, y1: 40, x2: 192, y2: 40,
+        x1: 10, y1: 40, x2: 176, y2: 40,
         stroke: '#0284c7', 'stroke-width': 2
       }));
 
@@ -131,28 +131,28 @@
       [0, 10, 20].forEach(function (m) {
         var ty = 40 + m * 8;
         s.appendChild(svg.el('line', {
-          x1: 16, y1: ty, x2: 24, y2: ty, stroke: '#0369a1', 'stroke-width': 1.5
+          x1: 10, y1: ty, x2: 18, y2: ty, stroke: '#0369a1', 'stroke-width': 1.5
         }));
         var lbl = svg.el('text', {
-          x: 28, y: ty + 4, 'font-size': 11, fill: '#0369a1', 'font-weight': 600
+          x: 21, y: ty + 6, 'font-size': 17, fill: '#0369a1', 'font-weight': 600
         });
         lbl.textContent = m + ' m';
         s.appendChild(lbl);
       });
 
       var diverY = 40 + state.depth * 8;
-      var diverX = 116;
-      var len = arrowLen(state.depth);
+      var diverX = 122;
+      var len = Math.min(28, arrowLen(state.depth) * 0.55);
 
       /* Diver capsule */
       s.appendChild(svg.el('circle', {
-        cx: diverX, cy: diverY, r: 12,
+        cx: diverX, cy: diverY, r: 20,
         fill: state.earPop ? '#fef3c7' : '#ffffff',
         stroke: state.earPop ? '#d97706' : '#0f172a',
         'stroke-width': 2
       }));
       var dTxt = svg.el('text', {
-        x: diverX, y: diverY + 4, 'text-anchor': 'middle', 'font-size': 10,
+        x: diverX, y: diverY + 6, 'text-anchor': 'middle', 'font-size': 17,
         'font-weight': 700, fill: '#0f172a'
       });
       dTxt.textContent = state.depth + 'm';
@@ -162,10 +162,10 @@
       if (state.depth > 0) {
         var color = state.depth >= 12 ? '#dc2626' : '#0284c7';
         var dirs = [
-          [diverX - 14 - len, diverY, diverX - 14, diverY],
-          [diverX + 14 + len, diverY, diverX + 14, diverY],
-          [diverX, Math.max(42, diverY - 14 - len * 0.6), diverX, diverY - 14],
-          [diverX, Math.min(206, diverY + 14 + len * 0.6), diverX, diverY + 14]
+          [diverX - 22 - len, diverY, diverX - 22, diverY],
+          [diverX + 22 + len, diverY, diverX + 22, diverY],
+          [diverX, Math.max(42, diverY - 22 - len * 0.6), diverX, diverY - 22],
+          [diverX, Math.min(224, diverY + 22 + len * 0.6), diverX, diverY + 22]
         ];
         dirs.forEach(function (pts) {
           s.appendChild(svg.el('line', {
@@ -178,51 +178,51 @@
       /* Right panel: Pascal Hydraulic Press (pistons scaled by S1:S2) */
       var res = transmit(state.F1, state.S1, state.S2);
       var w1 = 22;
-      var w2 = Math.min(96, Math.round(w1 * res.ratio));
-      var x1 = 232;
-      var x2 = 404 - w2;
+      var w2 = Math.min(82, Math.round(w1 * res.ratio));
+      var x1 = 202;
+      var x2 = 358 - w2;
 
       s.appendChild(svg.el('rect', {
-        x: 206, y: 24, width: 202, height: 186, rx: 10,
+        x: 184, y: 20, width: 186, height: 210, rx: 10,
         fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5
       }));
 
       /* U-tube fluid */
       s.appendChild(svg.el('path', {
-        d: 'M ' + x1 + ' 110 L ' + x1 + ' 182 L ' + (x2 + w2) + ' 182 L ' + (x2 + w2) + ' 110 L ' +
-           x2 + ' 110 L ' + x2 + ' 156 L ' + (x1 + w1) + ' 156 L ' + (x1 + w1) + ' 110 Z',
+        d: 'M ' + x1 + ' 112 L ' + x1 + ' 186 L ' + (x2 + w2) + ' 186 L ' + (x2 + w2) + ' 112 L ' +
+           x2 + ' 112 L ' + x2 + ' 160 L ' + (x1 + w1) + ' 160 L ' + (x1 + w1) + ' 112 Z',
         fill: '#bae6fd', stroke: '#0284c7', 'stroke-width': 2
       }));
 
       /* Pistons */
       s.appendChild(svg.el('rect', {
-        x: x1, y: 98, width: w1, height: 12, fill: '#475569'
+        x: x1, y: 100, width: w1, height: 12, fill: '#475569'
       }));
       s.appendChild(svg.el('rect', {
-        x: x2, y: 98, width: w2, height: 12, fill: '#1e293b'
+        x: x2, y: 100, width: w2, height: 12, fill: '#1e293b'
       }));
 
       /* Labels */
       var t1 = svg.el('text', {
-        x: x1 + w1 / 2, y: 84, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#0f172a'
+        x: 192, y: 52, 'text-anchor': 'start', 'font-size': 17, 'font-weight': 700, fill: '#0f172a'
       });
       t1.textContent = 'F1=' + state.F1 + 'N';
       s.appendChild(t1);
 
       var t2 = svg.el('text', {
-        x: x2 + w2 / 2, y: 84, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#dc2626'
+        x: 362, y: 84, 'text-anchor': 'end', 'font-size': 17, 'font-weight': 700, fill: '#dc2626'
       });
       t2.textContent = 'F2=' + res.F2 + 'N';
       s.appendChild(t2);
 
       var ts1 = svg.el('text', {
-        x: x1 + w1 / 2, y: 200, 'text-anchor': 'middle', 'font-size': 11, fill: '#334155'
+        x: 192, y: 216, 'text-anchor': 'start', 'font-size': 17, fill: '#334155'
       });
       ts1.textContent = 'S1=' + state.S1;
       s.appendChild(ts1);
 
       var ts2 = svg.el('text', {
-        x: x2 + w2 / 2, y: 200, 'text-anchor': 'middle', 'font-size': 11, fill: '#334155'
+        x: 362, y: 216, 'text-anchor': 'end', 'font-size': 17, fill: '#334155'
       });
       ts2.textContent = 'S2=' + state.S2;
       s.appendChild(ts2);

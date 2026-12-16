@@ -26,9 +26,9 @@
     /* Floor baseline */
     '<line x1="24" y1="224" x2="376" y2="224" stroke="#475569" stroke-width="2"/>',
     /* Depth labels inside water (pure measurements) */
-    '<text x="104" y="99" text-anchor="middle" font-size="16" font-weight="700" fill="#0c4a6e">A: 5 cm</text>',
-    '<text x="104" y="149" text-anchor="middle" font-size="16" font-weight="700" fill="#0c4a6e">B: 10 cm</text>',
-    '<text x="104" y="199" text-anchor="middle" font-size="16" font-weight="700" fill="#0c4a6e">C: 15 cm</text>',
+    '<text x="104" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#0c4a6e">A: 5 cm</text>',
+    '<text x="104" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#0c4a6e">B: 10 cm</text>',
+    '<text x="104" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#0c4a6e">C: 15 cm</text>',
     /* Bilingual title on right */
     T(316, 78, 'Càng sâu,', 'Deeper hole,', { size: 18, weight: 700, fill: '#0f172a' }),
     T(316, 134, 'tia nước càng xa', 'farther water jet', { size: 18, weight: 700, fill: '#0284c7' })
@@ -38,22 +38,22 @@
   var picAllDir = card([
     '<rect x="30" y="20" width="340" height="196" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
     '<line x1="30" y1="44" x2="370" y2="44" stroke="#0284c7" stroke-width="2"/>',
-    '<rect x="134" y="96" width="132" height="64" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>',
+    '<rect x="118" y="94" width="164" height="68" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>',
     /* Left, right, top, bottom inward arrows */
-    '<line x1="80" y1="128" x2="128" y2="128" stroke="#dc2626" stroke-width="3.5"/>',
-    '<polygon points="132,128 120,121 120,135" fill="#dc2626"/>',
-    '<line x1="320" y1="128" x2="272" y2="128" stroke="#dc2626" stroke-width="3.5"/>',
-    '<polygon points="268,128 280,121 280,135" fill="#dc2626"/>',
-    '<line x1="200" y1="54" x2="200" y2="90" stroke="#dc2626" stroke-width="3.5"/>',
-    '<polygon points="200,94 193,82 207,82" fill="#dc2626"/>',
-    '<line x1="200" y1="204" x2="200" y2="166" stroke="#dc2626" stroke-width="3.5"/>',
-    '<polygon points="200,162 193,174 207,174" fill="#dc2626"/>',
-    T(200, 122, 'Mọi phương', 'All directions', { size: 16, weight: 700, fill: '#0f172a' })
+    '<line x1="68" y1="128" x2="112" y2="128" stroke="#dc2626" stroke-width="3.5"/>',
+    '<polygon points="116,128 104,121 104,135" fill="#dc2626"/>',
+    '<line x1="332" y1="128" x2="288" y2="128" stroke="#dc2626" stroke-width="3.5"/>',
+    '<polygon points="284,128 296,121 296,135" fill="#dc2626"/>',
+    '<line x1="200" y1="54" x2="200" y2="88" stroke="#dc2626" stroke-width="3.5"/>',
+    '<polygon points="200,92 193,80 207,80" fill="#dc2626"/>',
+    '<line x1="200" y1="204" x2="200" y2="168" stroke="#dc2626" stroke-width="3.5"/>',
+    '<polygon points="200,164 193,176 207,176" fill="#dc2626"/>',
+    T(200, 122, 'Mọi phương', 'All directions', { size: 18, weight: 700, fill: '#0f172a' })
   ].join(''), 230);
 
   /* Why chain 2: Pascal Hydraulic Press strictly to 1:4 scale!
      Small piston width = 26 px (x=58..84), large piston width = 104 px (x=236..340) -> 104 / 26 = 4.0.
-     Force arrows: F1 shaft = 16 px (y=58..74), F2 shaft = 64 px (y=124..60) -> 64 / 16 = 4.0. */
+     Force arrows: F1 shaft = 16 px (y=66..82), F2 shaft = 64 px (y=120..56) -> 64 / 16 = 4.0. */
   var picPascal = card([
     /* U-tube fluid */
     '<path d="M 58 106 L 58 202 L 340 202 L 340 138 L 236 138 L 236 172 L 84 172 L 84 106 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>',
@@ -64,17 +64,17 @@
     /* Force arrow F1 = 100 N (shaft 16 px: 66 -> 82) */
     '<line class="force-f1" x1="71" y1="66" x2="71" y2="82" stroke="#0284c7" stroke-width="4"/>',
     '<polygon points="71,90 64,78 78,78" fill="#0284c7"/>',
-    '<text x="71" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#0284c7">F₁ = 100 N</text>',
+    '<text x="71" y="54" text-anchor="middle" font-size="18" font-weight="700" fill="#0284c7">F₁ = 100 N</text>',
     /* Force arrow F2 = 400 N (shaft 64 px: 120 -> 56) */
     '<line class="force-f2" x1="288" y1="120" x2="288" y2="56" stroke="#dc2626" stroke-width="4"/>',
     '<polygon points="288,46 280,60 296,60" fill="#dc2626"/>',
-    '<text x="288" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">F₂ = 400 N</text>',
+    '<text x="288" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">F₂ = 400 N</text>',
     /* Area labels */
-    '<text x="71" y="226" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">S₁ = 20 cm²</text>',
-    '<text x="288" y="226" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">S₂ = 80 cm²</text>',
+    '<text x="71" y="228" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">S₁ = 20 cm²</text>',
+    '<text x="288" y="228" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">S₂ = 80 cm²</text>',
     /* Equal pressure note */
-    '<text x="160" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">p₁ = p₂</text>'
-  ].join(''), 246);
+    '<text x="160" y="194" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">p₁ = p₂</text>'
+  ].join(''), 252);
 
   /* Why chain 3: Atmospheric pressure holding inverted cup + suction cup */
   var picAtm = card([
@@ -87,7 +87,7 @@
     '<polygon points="96,154 90,164 102,164" fill="#dc2626"/>',
     '<line x1="126" y1="194" x2="126" y2="158" stroke="#dc2626" stroke-width="3.5"/>',
     '<polygon points="126,154 120,164 132,164" fill="#dc2626"/>',
-    T(96, 212, 'Khí quyển đỡ nước', 'Air holds water up', { size: 16, weight: 700, fill: '#0f172a' }),
+    T(100, 214, 'Khí quyển đỡ nước', 'Air holds water', { size: 18, weight: 700, fill: '#0f172a' }),
     /* Right: suction cup on glass wall */
     '<rect x="218" y="26" width="14" height="164" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>',
     '<path d="M 232 68 Q 272 68 272 108 Q 272 148 232 148 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>',
@@ -95,26 +95,23 @@
     '<polygon points="274,88 286,81 286,95" fill="#dc2626"/>',
     '<line x1="332" y1="128" x2="280" y2="128" stroke="#dc2626" stroke-width="3.5"/>',
     '<polygon points="274,128 286,121 286,135" fill="#dc2626"/>',
-    T(306, 212, 'Khí quyển ép giác mút', 'Air presses cup tight', { size: 16, weight: 700, fill: '#0f172a' })
-  ].join(''), 256);
+    T(302, 214, 'Ép chặt giác mút', 'Presses cup tight', { size: 18, weight: 700, fill: '#0f172a' })
+  ].join(''), 266);
 
   /* Summary figure */
   var picSummary = card([
-    '<rect x="8" y="18" width="122" height="196" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-    '<text x="69" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="#0369a1">↓ h → ↑ p</text>',
-    T(69, 98, 'Mọi phương', 'All directions', { size: 14, weight: 700, fill: '#0f172a' }),
-    T(69, 154, 'Sâu → lớn hơn', 'Deeper → larger', { size: 13, fill: '#334155' }),
+    '<rect x="14" y="12" width="372" height="98" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
+    '<text x="200" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="#0369a1">↓ h → ↑ p</text>',
+    T(200, 74, 'Mọi phương · Càng sâu càng lớn', 'All directions · Deeper is larger', { size: 18, fill: '#0f172a' }),
 
-    '<rect x="139" y="18" width="122" height="196" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-    '<text x="200" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">F₁/S₁ = F₂/S₂</text>',
-    T(200, 98, 'Nguyên lí Pascal', 'Pascal’s law', { size: 14, weight: 700, fill: '#0f172a' }),
-    T(200, 154, 'Truyền nguyên vẹn', 'Transmits intact', { size: 13, fill: '#334155' }),
+    '<rect x="14" y="118" width="372" height="98" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
+    '<text x="200" y="148" text-anchor="middle" font-size="20" font-weight="800" fill="#b45309">F₁ / S₁ = F₂ / S₂</text>',
+    T(200, 180, 'Nguyên lí Pascal: truyền nguyên vẹn', 'Pascal’s law: transmits intact', { size: 18, fill: '#0f172a' }),
 
-    '<rect x="270" y="18" width="122" height="196" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>',
-    T(331, 46, 'Khí quyển', 'Atmosphere', { size: 16, weight: 800, fill: '#15803d' }),
-    T(331, 98, 'Bao quanh', 'Air presses', { size: 14, weight: 700, fill: '#0f172a' }),
-    T(331, 154, 'mọi phương', 'everywhere', { size: 13, fill: '#334155' })
-  ].join(''), 232);
+    '<rect x="14" y="224" width="372" height="98" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>',
+    T(200, 248, 'Áp suất khí quyển', 'Atmospheric pressure', { size: 18, weight: 800, fill: '#15803d' }),
+    T(200, 288, 'Tác dụng mọi phương lên mọi vật', 'Acts in all directions everywhere', { size: 18, fill: '#334155' })
+  ].join(''), 334);
 
   /* Connect practice figure: linking p8-pressure (p = F/S) with Pascal hydraulic lift.
      Pistons drawn strictly 1:5 scale: S1 = 10 cm² (width 18 px), S2 = 50 cm² (width 90 px). */
@@ -122,12 +119,12 @@
     '<path d="M 60 96 L 60 184 L 336 184 L 336 122 L 246 122 L 246 156 L 78 156 L 78 96 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>',
     '<rect class="connect-s1" x="60" y="84" width="18" height="12" fill="#475569"/>',
     '<rect class="connect-s2" x="246" y="110" width="90" height="12" fill="#1e293b"/>',
-    '<text x="69" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">F₁ = 60 N</text>',
-    '<text x="291" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">F₂ = ? N</text>',
-    '<text x="69" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">S₁ = 10 cm²</text>',
-    '<text x="291" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">S₂ = 50 cm²</text>',
-    T(162, 174, 'p = F / S', 'p = F / S', { size: 15, weight: 700, fill: '#1e40af' })
-  ].join(''), 234);
+    '<text x="69" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">F₁ = 60 N</text>',
+    '<text x="291" y="92" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">F₂ = ? N</text>',
+    '<text x="69" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">S₁ = 10 cm²</text>',
+    '<text x="291" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">S₂ = 50 cm²</text>',
+    '<text x="162" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">p = F / S</text>'
+  ].join(''), 240);
 
   KL.registerLesson({
     id: 'p8-fluid-pressure',

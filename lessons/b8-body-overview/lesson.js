@@ -5,126 +5,118 @@
   var card = root.KL.svg.card;
 
   var picHook = card([
-    '<rect x="14" y="12" width="154" height="214" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>',
-    '<circle cx="91" cy="38" r="15" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>',
-    '<rect x="85" y="53" width="12" height="10" rx="3" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
-    '<rect x="60" y="63" width="62" height="102" rx="15" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>',
-    '<rect x="66" y="70" width="50" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>',
-    '<path d="M66 114 Q91 106 116 114" fill="none" stroke="#dc2626" stroke-width="2.8"/>',
-    '<rect x="66" y="118" width="50" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>',
-    '<rect x="43" y="68" width="13" height="66" rx="6" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
-    '<rect x="126" y="68" width="13" height="66" rx="6" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
-    '<rect x="67" y="165" width="18" height="48" rx="7" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
-    '<rect x="97" y="165" width="18" height="48" rx="7" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
+    '<rect x="12" y="12" width="136" height="252" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>',
+    '<circle cx="80" cy="40" r="15" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>',
+    '<rect x="74" y="55" width="12" height="10" rx="3" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
+    '<rect x="49" y="65" width="62" height="114" rx="15" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>',
+    '<rect x="55" y="72" width="50" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>',
+    '<path d="M55 122 Q80 114 105 122" fill="none" stroke="#dc2626" stroke-width="2.8"/>',
+    '<rect x="55" y="128" width="50" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>',
+    '<rect x="32" y="70" width="13" height="70" rx="6" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
+    '<rect x="115" y="70" width="13" height="70" rx="6" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
+    '<rect x="56" y="179" width="18" height="60" rx="7" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
+    '<rect x="86" y="179" width="18" height="60" rx="7" fill="#ffedd5" stroke="#9a3412" stroke-width="1.2"/>',
 
-    '<line x1="106" y1="38" x2="182" y2="38" stroke="#64748b" stroke-dasharray="3 2"/>',
-    T(286, 36, 'Đầu (não bộ)', 'Head (brain)', { size: 12, weight: 700, fill: '#1e293b' }),
+    '<line x1="95" y1="38" x2="158" y2="38" stroke="#64748b" stroke-dasharray="3 2"/>',
+    T(164, 36, 'Đầu (não bộ)', 'Head (brain)', { size: 18, weight: 700, fill: '#1e293b', anchor: 'start' }),
 
-    '<line x1="116" y1="88" x2="182" y2="88" stroke="#2563eb" stroke-dasharray="3 2"/>',
-    T(286, 84, 'Khoang ngực (tim, phổi)', 'Thoracic (heart, lungs)', { size: 12, weight: 700, fill: '#1d4ed8' }),
+    '<line x1="105" y1="92" x2="158" y2="92" stroke="#2563eb" stroke-dasharray="3 2"/>',
+    T(164, 90, 'Khoang ngực (tim, phổi)', 'Thoracic (heart, lungs)', { size: 18, weight: 700, fill: '#1d4ed8', anchor: 'start' }),
 
-    '<line x1="116" y1="114" x2="182" y2="114" stroke="#dc2626" stroke-width="1.6"/>',
-    T(286, 118, 'Cơ hoành', 'Diaphragm', { size: 12, weight: 700, fill: '#b91c1c' }),
+    '<polyline points="105,122 132,142 158,142" fill="none" stroke="#dc2626" stroke-width="1.6"/>',
+    T(164, 140, 'Cơ hoành', 'Diaphragm', { size: 18, weight: 700, fill: '#b91c1c', anchor: 'start' }),
 
-    '<line x1="116" y1="144" x2="182" y2="144" stroke="#d97706" stroke-dasharray="3 2"/>',
-    T(286, 152, 'Khoang bụng (gan, ruột)', 'Abdominal (liver, gut)', { size: 11.5, weight: 700, fill: '#b45309' }),
+    '<polyline points="105,152 132,192 158,192" fill="none" stroke="#d97706" stroke-dasharray="3 2"/>',
+    T(164, 190, 'Khoang bụng (gan, ruột)', 'Abdominal (liver, gut)', { size: 18, weight: 700, fill: '#b45309', anchor: 'start' }),
 
-    '<line x1="115" y1="194" x2="182" y2="194" stroke="#64748b" stroke-dasharray="3 2"/>',
-    T(286, 196, 'Tay, chân (cơ, xương)', 'Limbs (muscles, bones)', { size: 12, weight: 700, fill: '#334155' })
-  ].join(''), 238);
+    '<polyline points="104,218 132,242 158,242" fill="none" stroke="#64748b" stroke-dasharray="3 2"/>',
+    T(164, 240, 'Tay, chân (cơ, xương)', 'Limbs (muscles, bones)', { size: 18, weight: 700, fill: '#334155', anchor: 'start' })
+  ].join(''), 280);
 
   var picLayers = card([
-    '<rect x="16" y="12" width="368" height="196" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>',
-    '<rect x="42" y="54" width="316" height="142" rx="11" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>',
-    '<rect x="70" y="96" width="260" height="88" rx="8" fill="#fecaca" stroke="#b91c1c" stroke-width="1.4"/>',
-    '<rect x="112" y="138" width="176" height="36" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>',
-    T(200, 28, '1. Da (ngoài cùng)', '1. Skin (outermost)', { size: 11, weight: 700, fill: '#9a3412' }),
-    T(200, 70, '2. Lớp mỡ', '2. Fat layer', { size: 11, weight: 700, fill: '#854d0e' }),
-    T(200, 112, '3. Lớp cơ', '3. Muscle layer', { size: 11, weight: 700, fill: '#991b1b' }),
-    T(200, 154, '4. Xương', '4. Bone', { size: 11.5, weight: 700, fill: '#1e293b' })
-  ].join(''), 220);
+    '<rect x="14" y="12" width="372" height="270" rx="14" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>',
+    '<rect x="36" y="72" width="328" height="198" rx="11" fill="#fef08a" stroke="#ca8a04" stroke-width="1.4"/>',
+    '<rect x="58" y="132" width="284" height="126" rx="8" fill="#fecaca" stroke="#b91c1c" stroke-width="1.4"/>',
+    '<rect x="86" y="192" width="228" height="54" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>',
+    T(200, 36, '1. Da (ngoài cùng)', '1. Skin (outermost)', { size: 18, weight: 700, fill: '#9a3412' }),
+    T(200, 96, '2. Lớp mỡ', '2. Fat layer', { size: 18, weight: 700, fill: '#854d0e' }),
+    T(200, 156, '3. Lớp cơ', '3. Muscle layer', { size: 18, weight: 700, fill: '#991b1b' }),
+    T(200, 214, '4. Xương', '4. Bone', { size: 18, weight: 700, fill: '#1e293b' })
+  ].join(''), 294);
 
   var picCavities = card([
-    '<rect x="18" y="18" width="162" height="122" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(99, 44, 'Khoang ngực', 'Thoracic cavity', { size: 13, weight: 700, fill: '#1d4ed8' }),
-    T(99, 86, 'Tim · Hai lá phổi', 'Heart · Two lungs', { size: 11.5, fill: '#1e3a8a' }),
-    T(99, 120, '(trên cơ hoành)', '(above diaphragm)', { size: 10.5, fill: '#334155' }),
+    '<rect x="16" y="12" width="368" height="96" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 38, 'Khoang ngực (trên cơ hoành)', 'Thoracic cavity (above)', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    T(200, 80, 'Tim · Hai lá phổi', 'Heart · Two lungs', { size: 18, fill: '#1e3a8a' }),
 
-    '<line x1="200" y1="18" x2="200" y2="140" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 3"/>',
-    T(200, 160, 'Cơ hoành', 'Diaphragm', { size: 11, weight: 700, fill: '#b91c1c' }),
+    '<line x1="16" y1="136" x2="112" y2="136" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 3"/>',
+    '<line x1="288" y1="136" x2="384" y2="136" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 3"/>',
+    T(200, 134, 'Cơ hoành', 'Diaphragm', { size: 18, weight: 700, fill: '#b91c1c' }),
 
-    '<rect x="220" y="18" width="162" height="122" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    T(301, 44, 'Khoang bụng', 'Abdominal cavity', { size: 13, weight: 700, fill: '#b45309' }),
-    T(301, 86, 'Dạ dày · Gan · Thận', 'Stomach · Liver · Kidneys', { size: 11, fill: '#78350f' }),
-    T(301, 120, '(dưới cơ hoành)', '(below diaphragm)', { size: 10.5, fill: '#334155' })
-  ].join(''), 186);
+    '<rect x="16" y="166" width="368" height="96" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
+    T(200, 192, 'Khoang bụng (dưới cơ hoành)', 'Abdominal cavity (below)', { size: 18, weight: 700, fill: '#b45309' }),
+    T(200, 234, 'Dạ dày · Gan · Ruột · Thận', 'Stomach · Liver · Gut · Kidneys', { size: 18, fill: '#78350f' })
+  ].join(''), 274);
 
   var picUnified = card([
-    '<rect x="86" y="14" width="228" height="44" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>',
-    T(200, 34, 'Thần kinh + Nội tiết (điều hoà)', 'Nervous + Endocrine (control)', { size: 11.5, weight: 700, fill: '#5b21b6' }),
+    '<rect x="16" y="12" width="368" height="62" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>',
+    T(200, 36, 'Thần kinh + Nội tiết (điều hoà)', 'Nervous + Endocrine (control)', { size: 18, weight: 700, fill: '#5b21b6' }),
 
-    '<line x1="140" y1="58" x2="69" y2="96" stroke="#6d28d9" stroke-width="1.6"/>',
-    '<line x1="200" y1="58" x2="200" y2="96" stroke="#6d28d9" stroke-width="1.6"/>',
-    '<line x1="260" y1="58" x2="331" y2="96" stroke="#6d28d9" stroke-width="1.6"/>',
+    '<line x1="200" y1="74" x2="200" y2="88" stroke="#6d28d9" stroke-width="2.2"/>',
+    '<polygon points="195,86 200,94 205,86" fill="#6d28d9"/>',
 
-    '<rect x="12" y="96" width="114" height="66" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>',
-    T(69, 118, 'Tiêu hoá · Hô hấp', 'Digest · Respire', { size: 10.5, weight: 700, fill: '#166534' }),
-    T(69, 146, 'Lấy chất & O2', 'Take food & O2', { size: 10, fill: '#334155' }),
+    '<rect x="16" y="94" width="368" height="64" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>',
+    T(200, 118, 'Tiêu hoá · Hô hấp: lấy chất, O2', 'Digest · Respire: food & O2', { size: 18, weight: 700, fill: '#166534' }),
 
-    '<rect x="143" y="96" width="114" height="66" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>',
-    T(200, 118, 'Tuần hoàn · Bài tiết', 'Circulate · Excrete', { size: 10.5, weight: 700, fill: '#991b1b' }),
-    T(200, 146, 'Chở & lọc thải', 'Carry & filter', { size: 10, fill: '#334155' }),
+    '<rect x="16" y="166" width="368" height="64" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>',
+    T(200, 190, 'Tuần hoàn · Bài tiết: chở & lọc', 'Circulate · Excrete: carry & filter', { size: 18, weight: 700, fill: '#991b1b' }),
 
-    '<rect x="274" y="96" width="114" height="66" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>',
-    T(331, 118, 'Vận động · Sinh dục', 'Move · Reproduce', { size: 10.5, weight: 700, fill: '#075985' }),
-    T(331, 146, 'Cử động & duy trì', 'Move & continue', { size: 10, fill: '#334155' })
-  ].join(''), 178);
+    '<rect x="16" y="238" width="368" height="64" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>',
+    T(200, 262, 'Vận động · Sinh dục: cử động', 'Move · Reproduce: motion & life', { size: 18, weight: 700, fill: '#075985' })
+  ].join(''), 314);
 
   var picConnect = card([
-    '<rect x="12" y="34" width="110" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    T(67, 58, 'Hệ tiêu hoá', 'Digestive', { size: 12, weight: 700, fill: '#b45309' }),
-    T(67, 94, 'Tạo dinh dưỡng', 'Makes nutrients', { size: 10.5, fill: '#334155' }),
+    '<rect x="16" y="12" width="368" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
+    T(200, 38, 'Hệ tiêu hoá: tạo dinh dưỡng', 'Digestive: makes nutrients', { size: 18, weight: 700, fill: '#b45309' }),
 
-    '<line x1="122" y1="80" x2="142" y2="80" stroke="#dc2626" stroke-width="2.5"/>',
-    '<polygon points="140,75 148,80 140,85" fill="#dc2626"/>',
+    '<line x1="200" y1="84" x2="200" y2="100" stroke="#dc2626" stroke-width="2.5"/>',
+    '<polygon points="195,98 200,106 205,98" fill="#dc2626"/>',
 
-    '<rect x="148" y="34" width="104" height="92" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
-    T(200, 58, 'Hệ tuần hoàn', 'Circulatory', { size: 12, weight: 700, fill: '#991b1b' }),
-    T(200, 94, 'Chở chất & O2', 'Carries to cells', { size: 10.5, fill: '#334155' }),
+    '<rect x="16" y="106" width="368" height="72" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
+    T(200, 132, 'Hệ tuần hoàn: chở chất & O2', 'Circulatory: carries to cells', { size: 18, weight: 700, fill: '#991b1b' }),
 
-    '<line x1="252" y1="80" x2="272" y2="80" stroke="#15803d" stroke-width="2.5"/>',
-    '<polygon points="270,75 278,80 270,85" fill="#15803d"/>',
+    '<line x1="200" y1="178" x2="200" y2="194" stroke="#15803d" stroke-width="2.5"/>',
+    '<polygon points="195,192 200,200 205,192" fill="#15803d"/>',
 
-    '<rect x="278" y="34" width="110" height="92" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(333, 58, 'Hệ vận động', 'Musculoskeletal', { size: 11.5, weight: 700, fill: '#166534' }),
-    T(333, 94, 'Cơ co, đá bóng', 'Muscles sprint', { size: 10.5, fill: '#334155' })
-  ].join(''), 156);
+    '<rect x="16" y="200" width="368" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 226, 'Hệ vận động: cơ co, đá bóng', 'Musculoskeletal: muscles sprint', { size: 18, weight: 700, fill: '#166534' })
+  ].join(''), 286);
 
   var picSummary = card([
-    '<rect x="12" y="14" width="182" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/>',
-    T(103, 34, '1. Vận động (cơ, xương)', '1. Musculoskeletal', { size: 11, weight: 700, fill: '#1e3a8a' }),
+    '<rect x="12" y="12" width="182" height="62" rx="8" fill="#dbeafe" stroke="#2563eb"/>',
+    T(103, 38, '1. Vận động', '1. Musculoskeletal', { size: 18, weight: 700, fill: '#1e3a8a' }),
 
-    '<rect x="206" y="14" width="182" height="44" rx="8" fill="#fee2e2" stroke="#dc2626"/>',
-    T(297, 34, '2. Tuần hoàn (tim, mạch)', '2. Circulatory', { size: 11, weight: 700, fill: '#991b1b' }),
+    '<rect x="206" y="12" width="182" height="62" rx="8" fill="#fee2e2" stroke="#dc2626"/>',
+    T(297, 38, '2. Tuần hoàn', '2. Circulatory', { size: 18, weight: 700, fill: '#991b1b' }),
 
-    '<rect x="12" y="66" width="182" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7"/>',
-    T(103, 86, '3. Hô hấp (khí quản, phổi)', '3. Respiratory', { size: 11, weight: 700, fill: '#075985' }),
+    '<rect x="12" y="82" width="182" height="62" rx="8" fill="#e0f2fe" stroke="#0284c7"/>',
+    T(103, 108, '3. Hô hấp', '3. Respiratory', { size: 18, weight: 700, fill: '#075985' }),
 
-    '<rect x="206" y="66" width="182" height="44" rx="8" fill="#fef3c7" stroke="#d97706"/>',
-    T(297, 86, '4. Tiêu hoá (ống, tuyến)', '4. Digestive', { size: 11, weight: 700, fill: '#92400e' }),
+    '<rect x="206" y="82" width="182" height="62" rx="8" fill="#fef3c7" stroke="#d97706"/>',
+    T(297, 108, '4. Tiêu hoá', '4. Digestive', { size: 18, weight: 700, fill: '#92400e' }),
 
-    '<rect x="12" y="118" width="182" height="44" rx="8" fill="#dcfce7" stroke="#15803d"/>',
-    T(103, 138, '5. Bài tiết (phổi, thận, da)', '5. Excretory', { size: 11, weight: 700, fill: '#166534' }),
+    '<rect x="12" y="152" width="182" height="62" rx="8" fill="#dcfce7" stroke="#15803d"/>',
+    T(103, 178, '5. Bài tiết', '5. Excretory', { size: 18, weight: 700, fill: '#166534' }),
 
-    '<rect x="206" y="118" width="182" height="44" rx="8" fill="#ede9fe" stroke="#6d28d9"/>',
-    T(297, 138, '6. Thần kinh & giác quan', '6. Nervous & senses', { size: 11, weight: 700, fill: '#5b21b6' }),
+    '<rect x="206" y="152" width="182" height="62" rx="8" fill="#ede9fe" stroke="#6d28d9"/>',
+    T(297, 178, '6. Thần kinh', '6. Nervous & senses', { size: 18, weight: 700, fill: '#5b21b6' }),
 
-    '<rect x="12" y="170" width="182" height="44" rx="8" fill="#fce7f3" stroke="#be185d"/>',
-    T(103, 190, '7. Nội tiết (hormone)', '7. Endocrine', { size: 11, weight: 700, fill: '#9d174d' }),
+    '<rect x="12" y="222" width="182" height="62" rx="8" fill="#fce7f3" stroke="#be185d"/>',
+    T(103, 248, '7. Nội tiết', '7. Endocrine', { size: 18, weight: 700, fill: '#9d174d' }),
 
-    '<rect x="206" y="170" width="182" height="44" rx="8" fill="#f1f5f9" stroke="#475569"/>',
-    T(297, 190, '8. Sinh dục (nòi giống)', '8. Reproductive', { size: 11, weight: 700, fill: '#334155' })
-  ].join(''), 228);
+    '<rect x="206" y="222" width="182" height="62" rx="8" fill="#f1f5f9" stroke="#475569"/>',
+    T(297, 248, '8. Sinh dục', '8. Reproductive', { size: 18, weight: 700, fill: '#334155' })
+  ].join(''), 296);
 
   root.KL.registerLesson({
     id: 'b8-body-overview',

@@ -5,94 +5,82 @@
   var card = root.KL.svg.card;
 
   var picHook = card([
-    '<circle cx="102" cy="94" r="74" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>',
-    '<circle cx="102" cy="94" r="56" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    '<circle cx="102" cy="94" r="38" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>',
-    T(102, 92, 'Sinh quyển', 'Biosphere', { size: 10, weight: 700, fill: '#1e293b' }),
+    '<circle cx="86" cy="110" r="72" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>',
+    '<circle cx="86" cy="110" r="52" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    '<circle cx="86" cy="110" r="32" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>',
+    T(86, 108, 'Sinh quyển', 'Biosphere', { size: 18, weight: 700, fill: '#1e293b' }),
 
-    '<line x1="158" y1="46" x2="196" y2="46" stroke="#2563eb" stroke-width="1.5"/>',
-    T(294, 44, 'Khí quyển (không khí)', 'Atmosphere (air)', { size: 11, weight: 700, fill: '#1d4ed8' }),
+    '<line x1="142" y1="46" x2="174" y2="46" stroke="#2563eb" stroke-width="1.6"/>',
+    T(180, 44, 'Khí quyển (khí)', 'Atmosphere (air)', { size: 18, weight: 700, fill: '#1d4ed8', anchor: 'start' }),
 
-    '<line x1="158" y1="94" x2="196" y2="94" stroke="#15803d" stroke-width="1.5"/>',
-    T(294, 92, 'Thuỷ quyển (sông, biển)', 'Hydrosphere (water)', { size: 11, weight: 700, fill: '#166534' }),
+    '<line x1="138" y1="110" x2="174" y2="110" stroke="#15803d" stroke-width="1.6"/>',
+    T(180, 108, 'Thuỷ quyển (nước)', 'Hydrosphere (water)', { size: 18, weight: 700, fill: '#166534', anchor: 'start' }),
 
-    '<polyline points="129,121 150,142 196,142" fill="none" stroke="#b45309" stroke-width="1.5"/>',
-    T(294, 140, 'Thạch quyển (lớp đất)', 'Lithosphere (soil)', { size: 11, weight: 700, fill: '#92400e' })
-  ].join(''), 188);
+    '<polyline points="112,136 140,174 174,174" fill="none" stroke="#b45309" stroke-width="1.6"/>',
+    T(180, 172, 'Thạch quyển (đất)', 'Lithosphere (soil)', { size: 18, weight: 700, fill: '#92400e', anchor: 'start' })
+  ].join(''), 220);
 
   var picTerrestrial = card([
-    '<polygon points="200,12 36,184 364,184" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>',
+    '<rect x="70" y="12" width="260" height="56" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
+    T(200, 34, 'Đồng rêu hàn đới', 'Arctic tundra', { size: 18, weight: 700, fill: '#075985' }),
 
-    '<rect x="132" y="18" width="136" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7"/>',
-    T(200, 34, 'Đồng rêu hàn đới', 'Arctic tundra', { size: 10, weight: 700, fill: '#075985' }),
+    '<rect x="44" y="76" width="312" height="56" rx="8" fill="#d1fae5" stroke="#047857" stroke-width="1.5"/>',
+    T(200, 98, 'Rừng lá kim phương bắc', 'Northern coniferous', { size: 18, weight: 700, fill: '#065f46' }),
 
-    '<rect x="102" y="56" width="196" height="32" rx="6" fill="#d1fae5" stroke="#047857"/>',
-    T(200, 72, 'Rừng lá kim phương bắc', 'Northern coniferous', { size: 10, weight: 700, fill: '#065f46' }),
+    '<rect x="14" y="140" width="182" height="62" rx="8" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>',
+    T(105, 164, 'Rừng ôn đới', 'Temperate forest', { size: 18, weight: 700, fill: '#166534' }),
+    '<rect x="204" y="140" width="182" height="62" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>',
+    T(295, 164, 'Đồng cỏ ôn đới', 'Temp. grassland', { size: 18, weight: 700, fill: '#854d0e' }),
 
-    '<rect x="66" y="94" width="84" height="36" rx="6" fill="#bbf7d0" stroke="#15803d"/>',
-    T(108, 110, 'Rừng ôn đới', 'Temp. forest', { size: 9.5, weight: 700, fill: '#166534' }),
-    '<rect x="156" y="94" width="88" height="36" rx="6" fill="#fef08a" stroke="#ca8a04"/>',
-    T(200, 110, 'Đồng cỏ ôn đới', 'Temp. grass', { size: 9.5, weight: 700, fill: '#854d0e' }),
-    '<rect x="250" y="94" width="84" height="36" rx="6" fill="#fed7aa" stroke="#c2410c"/>',
-    T(292, 110, 'Sa mạc', 'Desert', { size: 9.5, weight: 700, fill: '#9a3412' }),
+    '<rect x="14" y="210" width="208" height="62" rx="8" fill="#86efac" stroke="#15803d" stroke-width="1.6"/>',
+    T(118, 234, 'Rừng mưa nhiệt đới', 'Tropical rainforest', { size: 18, weight: 700, fill: '#14532d' }),
+    '<rect x="230" y="210" width="156" height="62" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>',
+    T(308, 234, 'Savan · Sa mạc', 'Savanna · Desert', { size: 18, weight: 700, fill: '#9a3412' }),
 
-    '<rect x="44" y="138" width="114" height="40" rx="6" fill="#86efac" stroke="#15803d" stroke-width="1.6"/>',
-    T(101, 156, 'Rừng mưa nhiệt đới', 'Tropical rainforest', { size: 9.8, weight: 700, fill: '#14532d' }),
-    '<rect x="164" y="138" width="90" height="40" rx="6" fill="#fde68a" stroke="#d97706"/>',
-    T(209, 156, 'Savan', 'Savanna', { size: 10, weight: 700, fill: '#92400e' }),
-    '<rect x="260" y="138" width="96" height="40" rx="6" fill="#fed7aa" stroke="#c2410c"/>',
-    T(308, 156, 'Sa mạc', 'Desert', { size: 10, weight: 700, fill: '#9a3412' }),
-
-    T(200, 204, 'Lạnh → Nóng (Cực → Nhiệt đới) · Ẩm → Khô', 'Cold → Warm · Wet → Dry', { size: 10, fill: '#475569' })
-  ].join(''), 228);
+    T(200, 298, 'Cực → Nhiệt đới · Ẩm → Khô', 'Cold → Warm · Wet → Dry', { size: 18, fill: '#475569' })
+  ].join(''), 336);
 
   var picMarine = card([
-    '<rect x="16" y="14" width="368" height="48" rx="7" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>',
-    T(200, 36, 'Tầng nước mặt (0 – 200 m): sinh vật nổi', 'Surface (0 – 200 m): plankton', { size: 11, weight: 700, fill: '#0c4a6e' }),
+    '<rect x="14" y="12" width="372" height="72" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>',
+    T(200, 38, '0 – 200 m: sinh vật nổi', 'Surface (0–200 m): plankton', { size: 18, weight: 700, fill: '#0c4a6e' }),
 
-    '<rect x="16" y="68" width="368" height="52" rx="7" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.4"/>',
-    T(200, 92, 'Tầng giữa (200 – 1 500 m): sinh vật tự bơi', 'Middle (200 – 1,500 m): swimmers', { size: 11, weight: 700, fill: '#0c4a6e' }),
+    '<rect x="14" y="94" width="372" height="72" rx="8" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>',
+    T(200, 120, '200 – 1 500 m: tự bơi', 'Middle (200–1,500 m): swimmers', { size: 18, weight: 700, fill: '#0c4a6e' }),
 
-    '<rect x="16" y="126" width="368" height="54" rx="7" fill="#38bdf8" stroke="#075985" stroke-width="1.4"/>',
-    T(200, 152, 'Tầng đáy (1 500 – 10 000 m): động vật đáy', 'Bottom (1,500 – 10,000 m): benthos', { size: 11, weight: 700, fill: '#082f49' })
-  ].join(''), 194);
+    '<rect x="14" y="176" width="372" height="72" rx="8" fill="#38bdf8" stroke="#075985" stroke-width="1.5"/>',
+    T(200, 202, '1 500 – 10 000 m: đáy', 'Bottom (1,500–10,000 m): benthos', { size: 18, weight: 700, fill: '#082f49' })
+  ].join(''), 262);
 
   var picConnect = card([
-    '<rect x="12" y="26" width="112" height="96" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    T(68, 52, 'Nhân tố sinh thái', 'Ecological factors', { size: 10.5, weight: 700, fill: '#92400e' }),
-    T(68, 88, 'Nhiệt độ, mưa', 'Temp & rainfall', { size: 10, fill: '#334155' }),
+    '<rect x="16" y="12" width="368" height="72" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
+    T(200, 38, 'Nhân tố sinh thái: nhiệt, mưa', 'Ecological factors: temp & rain', { size: 18, weight: 700, fill: '#92400e' }),
 
-    '<line x1="124" y1="74" x2="142" y2="74" stroke="#1e293b" stroke-width="2.2"/>',
-    '<polygon points="140,70 146,74 140,78" fill="#1e293b"/>',
+    '<line x1="200" y1="84" x2="200" y2="100" stroke="#1e293b" stroke-width="2.2"/>',
+    '<polygon points="195,98 200,106 205,98" fill="#1e293b"/>',
 
-    '<rect x="146" y="26" width="108" height="96" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(200, 52, 'Hệ sinh thái', 'Ecosystems', { size: 11, weight: 700, fill: '#166534' }),
-    T(200, 88, 'Rừng, hồ, biển', 'Forests & seas', { size: 10, fill: '#334155' }),
+    '<rect x="16" y="106" width="368" height="72" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 132, 'Hệ sinh thái: rừng, hồ, biển', 'Ecosystems: forests, lakes, seas', { size: 18, weight: 700, fill: '#166534' }),
 
-    '<line x1="254" y1="74" x2="272" y2="74" stroke="#1e293b" stroke-width="2.2"/>',
-    '<polygon points="270,70 276,74 270,78" fill="#1e293b"/>',
+    '<line x1="200" y1="178" x2="200" y2="194" stroke="#1e293b" stroke-width="2.2"/>',
+    '<polygon points="195,192 200,200 205,192" fill="#1e293b"/>',
 
-    '<rect x="276" y="26" width="112" height="96" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(332, 52, 'Sinh quyển', 'The Biosphere', { size: 11, weight: 700, fill: '#1d4ed8' }),
-    T(332, 88, 'Toàn Trái Đất', 'All of Earth', { size: 10, fill: '#334155' })
-  ].join(''), 148);
+    '<rect x="16" y="200" width="368" height="72" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 226, 'Sinh quyển: toàn Trái Đất', 'The Biosphere: all of Earth', { size: 18, weight: 700, fill: '#1d4ed8' })
+  ].join(''), 286);
 
   var picSummary = card([
-    '<rect x="10" y="14" width="122" height="148" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(71, 38, 'Trên cạn', 'Terrestrial', { size: 11.5, weight: 700, fill: '#166534' }),
-    T(71, 78, 'Theo nhiệt & ẩm', 'Temp & moisture', { size: 10, fill: '#1e293b' }),
-    T(71, 118, 'VN: Rừng mưa', 'VN: Rainforest', { size: 10, weight: 700, fill: '#15803d' }),
+    '<rect x="14" y="12" width="372" height="96" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 36, 'Trên cạn: theo nhiệt & ẩm', 'Terrestrial: temp & moisture', { size: 18, weight: 700, fill: '#166534' }),
+    T(200, 76, 'Việt Nam: Rừng mưa nhiệt đới', 'Vietnam: Tropical rainforest', { size: 18, fill: '#1e293b' }),
 
-    '<rect x="139" y="14" width="122" height="148" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
-    T(200, 38, 'Nước ngọt', 'Freshwater', { size: 11.5, weight: 700, fill: '#075985' }),
-    T(200, 78, 'Nước đứng: ao, hồ', 'Standing: lakes', { size: 10, fill: '#1e293b' }),
-    T(200, 118, 'Nước chảy: sông', 'Flowing: rivers', { size: 10, fill: '#1e293b' }),
+    '<rect x="14" y="116" width="372" height="96" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
+    T(200, 140, 'Nước ngọt: ao, hồ, sông', 'Freshwater: lakes & rivers', { size: 18, weight: 700, fill: '#075985' }),
+    T(200, 180, 'Gồm nước đứng & nước chảy', 'Standing & flowing water', { size: 18, fill: '#1e293b' }),
 
-    '<rect x="268" y="14" width="122" height="148" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(329, 38, 'Biển', 'Marine', { size: 11.5, weight: 700, fill: '#1d4ed8' }),
-    T(329, 78, '3 tầng độ sâu', '3 depth zones', { size: 10, fill: '#1e293b' }),
-    T(329, 118, 'Ven bờ giàu loài', 'Coast richest', { size: 10, weight: 700, fill: '#1d4ed8' })
-  ].join(''), 176);
+    '<rect x="14" y="220" width="372" height="96" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 244, 'Biển: 3 tầng độ sâu', 'Marine: 3 depth zones', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    T(200, 284, 'Ven bờ giàu loài hơn khơi', 'Coastal waters richest', { size: 18, fill: '#1e293b' })
+  ].join(''), 328);
 
   root.KL.registerLesson({
     id: 'b8-biosphere',

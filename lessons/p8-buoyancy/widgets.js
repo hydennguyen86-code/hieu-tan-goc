@@ -111,57 +111,57 @@
       var FA = buoyant(liq.d, vSub);
       var P = weight(obj.D, state.volume);
 
-      var s = svg.create(420, 220, {
+      var s = svg.create(380, 236, {
         alt: 'Liquid tank showing whether the selected block floats or sinks with scaled submerged fraction'
       });
 
       /* Tank */
       s.appendChild(svg.el('rect', {
-        x: 36, y: 20, width: 200, height: 184, rx: 10,
+        x: 12, y: 16, width: 164, height: 204, rx: 10,
         fill: '#f8fafc', stroke: '#334155', 'stroke-width': 2.5
       }));
-      /* Liquid surface at y = 70 */
+      /* Liquid surface at y = 72 */
       s.appendChild(svg.el('rect', {
-        x: 38, y: 70, width: 196, height: 132, rx: 6,
+        x: 14, y: 72, width: 160, height: 146, rx: 6,
         fill: liq.color
       }));
       s.appendChild(svg.el('line', {
-        x1: 36, y1: 70, x2: 236, y2: 70, stroke: liq.stroke, 'stroke-width': 2.5
+        x1: 12, y1: 72, x2: 176, y2: 72, stroke: liq.stroke, 'stroke-width': 2.5
       }));
 
-      /* Block strictly positioned by submergedFraction (height = 50 px) */
-      var bh = 50;
-      var bw = 64;
-      var bx = 104;
-      var by = isFloat ? Math.round(70 - bh * (1 - frac)) : 150;
+      /* Block strictly positioned by submergedFraction (height = 52 px) */
+      var bh = 52;
+      var bw = 72;
+      var bx = 58;
+      var by = isFloat ? Math.round(72 - bh * (1 - frac)) : 162;
       s.appendChild(svg.el('rect', {
         x: bx, y: by, width: bw, height: bh, rx: 5,
         fill: obj.color, stroke: '#0f172a', 'stroke-width': 2
       }));
 
       var bTxt = svg.el('text', {
-        x: bx + bw / 2, y: by + bh / 2 + 5, 'text-anchor': 'middle',
-        'font-size': 12, 'font-weight': 700, fill: '#ffffff'
+        x: bx + bw / 2, y: by + bh / 2 + 6, 'text-anchor': 'middle',
+        'font-size': 17, 'font-weight': 700, fill: '#ffffff'
       });
       bTxt.textContent = Math.round(frac * 100) + '%';
       s.appendChild(bTxt);
 
       /* Right data panel */
       s.appendChild(svg.el('rect', {
-        x: 252, y: 20, width: 152, height: 184, rx: 10,
+        x: 186, y: 16, width: 184, height: 204, rx: 10,
         fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5
       }));
 
       var lines = [
         'V = ' + state.volume + ' cm³',
         'P = ' + P + ' N',
-        'F_A (max) = ' + FAfull + ' N',
+        'F_A max = ' + FAfull + ' N',
         'F_A = ' + FA + ' N',
         isFloat ? 'NỔI / FLOATS' : 'CHÌM / SINKS'
       ];
       lines.forEach(function (txt, idx) {
         var el = svg.el('text', {
-          x: 266, y: 54 + idx * 32, 'font-size': idx === 4 ? 14 : 13,
+          x: 196, y: 48 + idx * 36, 'font-size': idx === 4 ? 18 : 17,
           'font-weight': idx === 4 ? 800 : 600,
           fill: idx === 4 ? (isFloat ? '#15803d' : '#dc2626') : '#0f172a'
         });

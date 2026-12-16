@@ -89,16 +89,16 @@
       var st = status(state.test, state.value, state.sex);
       var pinColor = st === 'normal' ? '#15803d' : (st === 'high' ? '#dc2626' : '#d97706');
 
-      stageEl.innerHTML = '<svg viewBox="0 0 380 78" width="100%" style="max-width:420px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px">' +
-        '<rect x="30" y="28" width="' + (xMin - 30).toFixed(1) + '" height="16" rx="3" fill="#fef3c7" stroke="#d97706" />' +
-        '<rect x="' + xMin.toFixed(1) + '" y="28" width="' + (xMax - xMin).toFixed(1) + '" height="16" fill="#dcfce7" stroke="#15803d" />' +
-        '<rect x="' + xMax.toFixed(1) + '" y="28" width="' + (350 - xMax).toFixed(1) + '" height="16" rx="3" fill="#fee2e2" stroke="#dc2626" />' +
-        '<line x1="' + xVal.toFixed(1) + '" y1="14" x2="' + xVal.toFixed(1) + '" y2="52" stroke="' + pinColor + '" stroke-width="3" />' +
-        '<circle cx="' + xVal.toFixed(1) + '" cy="14" r="5" fill="' + pinColor + '" />' +
-        '<text x="30" y="66" font-size="10" fill="#475569">' + cfg.scaleMin + '</text>' +
-        '<text x="' + xMin.toFixed(1) + '" y="66" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">' + b.min + '</text>' +
-        '<text x="' + xMax.toFixed(1) + '" y="66" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">' + b.max + '</text>' +
-        '<text x="350" y="66" font-size="10" fill="#475569" text-anchor="end">' + cfg.scaleMax + ' ' + b.unit + '</text>' +
+      stageEl.innerHTML = '<svg viewBox="0 0 380 100" width="100%" style="max-width:420px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px">' +
+        '<text x="' + xMin.toFixed(1) + '" y="22" font-size="17" font-weight="700" fill="#166534" text-anchor="middle">' + b.min + '</text>' +
+        '<text x="' + xMax.toFixed(1) + '" y="22" font-size="17" font-weight="700" fill="#166534" text-anchor="middle">' + b.max + '</text>' +
+        '<rect x="30" y="38" width="' + (xMin - 30).toFixed(1) + '" height="18" rx="3" fill="#fef3c7" stroke="#d97706" />' +
+        '<rect x="' + xMin.toFixed(1) + '" y="38" width="' + (xMax - xMin).toFixed(1) + '" height="18" fill="#dcfce7" stroke="#15803d" />' +
+        '<rect x="' + xMax.toFixed(1) + '" y="38" width="' + (350 - xMax).toFixed(1) + '" height="18" rx="3" fill="#fee2e2" stroke="#dc2626" />' +
+        '<line x1="' + xVal.toFixed(1) + '" y1="28" x2="' + xVal.toFixed(1) + '" y2="64" stroke="' + pinColor + '" stroke-width="3" />' +
+        '<circle cx="' + xVal.toFixed(1) + '" cy="28" r="5" fill="' + pinColor + '" />' +
+        '<text x="30" y="88" font-size="17" fill="#475569">' + cfg.scaleMin + '</text>' +
+        '<text x="350" y="88" font-size="17" fill="#475569" text-anchor="end">' + cfg.scaleMax + ' ' + b.unit + '</text>' +
         '</svg>';
     }
 

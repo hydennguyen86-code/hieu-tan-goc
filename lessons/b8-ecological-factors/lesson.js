@@ -5,108 +5,95 @@
   var card = root.KL.svg.card;
 
   var picHook = card([
-    '<rect x="12" y="14" width="182" height="82" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(103, 40, '1. Môi trường trên cạn', '1. Terrestrial habitat', { size: 11.5, weight: 700, fill: '#166534' }),
-    T(103, 74, 'Mặt đất & khí quyển', 'Land & air', { size: 10.5, fill: '#334155' }),
+    '<rect x="14" y="12" width="372" height="58" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 35, '1. Trên cạn: mặt đất, không khí', '1. Terrestrial: land & air', { size: 18, weight: 700, fill: '#166534' }),
 
-    '<rect x="206" y="14" width="182" height="82" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(297, 40, '2. Môi trường dưới nước', '2. Aquatic habitat', { size: 11.5, weight: 700, fill: '#1d4ed8' }),
-    T(297, 74, 'Nước ngọt, mặn, lợ', 'Fresh, salt, brackish', { size: 10.5, fill: '#334155' }),
+    '<rect x="14" y="78" width="372" height="58" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 101, '2. Dưới nước: ngọt, mặn, lợ', '2. Aquatic: fresh, salt, brackish', { size: 18, weight: 700, fill: '#1d4ed8' }),
 
-    '<rect x="12" y="106" width="182" height="82" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>',
-    T(103, 132, '3. Môi trường trong đất', '3. Soil habitat', { size: 11.5, weight: 700, fill: '#92400e' }),
-    T(103, 166, 'Giun đất, chuột chũi', 'Earthworms, moles', { size: 10.5, fill: '#334155' }),
+    '<rect x="14" y="144" width="372" height="58" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>',
+    T(200, 167, '3. Trong đất: giun, chuột chũi', '3. Soil: earthworms, moles', { size: 18, weight: 700, fill: '#92400e' }),
 
-    '<rect x="206" y="106" width="182" height="82" rx="9" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>',
-    T(297, 132, '4. Môi trường sinh vật', '4. Living-organism habitat', { size: 11.5, weight: 700, fill: '#9d174d' }),
-    T(297, 166, 'Tầm gửi, giun sán', 'Mistletoe, parasites', { size: 10.5, fill: '#334155' })
-  ].join(''), 202);
+    '<rect x="14" y="210" width="372" height="58" rx="9" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>',
+    T(200, 233, '4. Sinh vật: tầm gửi, giun sán', '4. Host organism: parasites', { size: 18, weight: 700, fill: '#9d174d' })
+  ].join(''), 280);
 
   var picFactors = card([
-    '<rect x="12" y="14" width="182" height="148" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
-    T(103, 38, 'Nhân tố vô sinh', 'Abiotic factors', { size: 12, weight: 700, fill: '#075985' }),
-    T(103, 76, 'Ánh sáng (ưa sáng / bóng)', 'Light (sun / shade)', { size: 10.2, fill: '#1e293b' }),
-    T(103, 108, 'Nhiệt độ, nước, độ ẩm', 'Temp, water, humidity', { size: 10.2, fill: '#1e293b' }),
-    T(103, 138, 'Gió, đất, chất khoáng', 'Wind, soil, minerals', { size: 10.2, fill: '#1e293b' }),
+    '<rect x="14" y="12" width="372" height="114" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
+    T(200, 38, 'Nhân tố vô sinh (không sống)', 'Abiotic factors (non-living)', { size: 18, weight: 700, fill: '#075985' }),
+    T(200, 86, 'Ánh sáng, nhiệt độ, nước, gió', 'Light, temp, water, humidity, wind', { size: 18, fill: '#1e293b' }),
 
-    '<rect x="206" y="14" width="182" height="148" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(297, 38, 'Nhân tố hữu sinh', 'Biotic factors', { size: 12, weight: 700, fill: '#166534' }),
-    T(297, 76, 'Sinh vật khác (hỗ trợ,', 'Other organisms', { size: 10.2, fill: '#1e293b' }),
-    T(297, 108, 'cạnh tranh, ăn thịt...)', '(mutual, prey...)', { size: 10.2, fill: '#1e293b' }),
-    T(297, 138, 'Con người: tác động lớn nhất', 'Humans: largest impact', { size: 10, weight: 700, fill: '#b91c1c' })
-  ].join(''), 176);
+    '<rect x="14" y="138" width="372" height="114" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 164, 'Nhân tố hữu sinh (sinh vật)', 'Biotic factors (living)', { size: 18, weight: 700, fill: '#166534' }),
+    T(200, 212, 'Sinh vật khác · Con người', 'Other organisms · Humans', { size: 18, weight: 700, fill: '#b91c1c' })
+  ].join(''), 264);
 
   /* Strictly evenly scaled temperature axis: x = 40 + t * 6.4 (0..50 °C -> 40..360)
      5.6 -> 75.84, 20 -> 168, 30 -> 232, 35 -> 264, 42 -> 308.8 */
   var picTolerance = card([
-    '<rect x="40" y="38" width="35.8" height="106" fill="#fee2e2" opacity="0.75"/>',
-    '<rect x="75.8" y="38" width="92.2" height="106" fill="#fef3c7" opacity="0.75"/>',
-    '<rect x="168.0" y="38" width="96.0" height="106" fill="#dcfce7" opacity="0.85"/>',
-    '<rect x="264.0" y="38" width="44.8" height="106" fill="#fef3c7" opacity="0.75"/>',
-    '<rect x="308.8" y="38" width="51.2" height="106" fill="#fee2e2" opacity="0.75"/>',
+    '<rect x="40" y="38" width="35.8" height="110" fill="#fee2e2" opacity="0.75"/>',
+    '<rect x="75.8" y="38" width="92.2" height="110" fill="#fef3c7" opacity="0.75"/>',
+    '<rect x="168.0" y="38" width="96.0" height="110" fill="#dcfce7" opacity="0.85"/>',
+    '<rect x="264.0" y="38" width="44.8" height="110" fill="#fef3c7" opacity="0.75"/>',
+    '<rect x="308.8" y="38" width="51.2" height="110" fill="#fee2e2" opacity="0.75"/>',
 
-    '<line x1="40" y1="32" x2="40" y2="144" stroke="#334155" stroke-width="1.5"/>',
-    '<line x1="40" y1="144" x2="366" y2="144" stroke="#334155" stroke-width="1.5"/>',
+    '<line x1="40" y1="32" x2="40" y2="148" stroke="#334155" stroke-width="1.5"/>',
+    '<line x1="40" y1="148" x2="366" y2="148" stroke="#334155" stroke-width="1.5"/>',
 
-    '<path d="M 75.8 144 Q 168.0 62 232.0 50 Q 264.0 62 308.8 144" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>',
+    '<path d="M 75.8 148 Q 168.0 64 232.0 52 Q 264.0 64 308.8 148" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>',
 
-    '<line class="tol-min" x1="75.8" y1="38" x2="75.8" y2="144" stroke="#dc2626" stroke-dasharray="3 2"/>',
-    '<line class="tol-opt" x1="232.0" y1="38" x2="232.0" y2="144" stroke="#15803d" stroke-dasharray="3 2"/>',
-    '<line class="tol-max" x1="308.8" y1="38" x2="308.8" y2="144" stroke="#dc2626" stroke-dasharray="3 2"/>',
+    '<line class="tol-min" x1="75.8" y1="38" x2="75.8" y2="148" stroke="#dc2626" stroke-dasharray="3 2"/>',
+    '<line class="tol-opt" x1="232.0" y1="38" x2="232.0" y2="148" stroke="#15803d" stroke-dasharray="3 2"/>',
+    '<line class="tol-max" x1="308.8" y1="38" x2="308.8" y2="148" stroke="#dc2626" stroke-dasharray="3 2"/>',
 
-    '<text x="75.8" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">5,6 °C</text>',
-    '<text x="232.0" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">30 °C</text>',
-    '<text x="308.8" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">42 °C</text>',
-    T(216, 108, 'Thuận lợi', 'Optimal', { size: 10.5, weight: 700, fill: '#166534' }),
+    '<text x="75.8" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">5,6 °C</text>',
+    '<text x="232.0" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">30 °C</text>',
+    '<text x="308.8" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">42 °C</text>',
+    T(216, 108, 'Thuận lợi', 'Optimal', { size: 18, weight: 700, fill: '#166534' }),
 
-    '<line class="tick-0" x1="40" y1="144" x2="40" y2="150" stroke="#475569"/>',
-    '<line class="tick-10" x1="104" y1="144" x2="104" y2="150" stroke="#475569"/>',
-    '<line class="tick-20" x1="168" y1="144" x2="168" y2="150" stroke="#475569"/>',
-    '<line class="tick-30" x1="232" y1="144" x2="232" y2="150" stroke="#475569"/>',
-    '<line class="tick-40" x1="296" y1="144" x2="296" y2="150" stroke="#475569"/>',
-    '<line class="tick-50" x1="360" y1="144" x2="360" y2="150" stroke="#475569"/>',
+    '<line class="tick-0" x1="40" y1="148" x2="40" y2="154" stroke="#475569"/>',
+    '<line class="tick-10" x1="104" y1="148" x2="104" y2="154" stroke="#475569"/>',
+    '<line class="tick-20" x1="168" y1="148" x2="168" y2="154" stroke="#475569"/>',
+    '<line class="tick-30" x1="232" y1="148" x2="232" y2="154" stroke="#475569"/>',
+    '<line class="tick-40" x1="296" y1="148" x2="296" y2="154" stroke="#475569"/>',
+    '<line class="tick-50" x1="360" y1="148" x2="360" y2="154" stroke="#475569"/>',
 
-    '<text x="40" y="164" font-size="10.5" fill="#334155" text-anchor="middle">0</text>',
-    '<text x="104" y="164" font-size="10.5" fill="#334155" text-anchor="middle">10</text>',
-    '<text x="168" y="164" font-size="10.5" fill="#334155" text-anchor="middle">20</text>',
-    '<text x="232" y="164" font-size="10.5" fill="#334155" text-anchor="middle">30</text>',
-    '<text x="296" y="164" font-size="10.5" fill="#334155" text-anchor="middle">40</text>',
-    '<text x="360" y="164" font-size="10.5" fill="#334155" text-anchor="middle">50 °C</text>',
+    '<text x="40" y="174" font-size="18" fill="#334155" text-anchor="middle">0</text>',
+    '<text x="104" y="174" font-size="18" fill="#334155" text-anchor="middle">10</text>',
+    '<text x="168" y="174" font-size="18" fill="#334155" text-anchor="middle">20</text>',
+    '<text x="232" y="174" font-size="18" fill="#334155" text-anchor="middle">30</text>',
+    '<text x="296" y="174" font-size="18" fill="#334155" text-anchor="middle">40</text>',
+    '<text x="360" y="174" font-size="18" fill="#334155" text-anchor="middle">50</text>',
 
-    T(200, 186, 'Cá rô phi Việt Nam (trục chia đều)', 'Vietnam tilapia (evenly scaled axis)', { size: 10.5, fill: '#475569' })
-  ].join(''), 212);
+    T(200, 206, 'Cá rô phi Việt Nam (°C)', 'Vietnam tilapia (°C, scaled)', { size: 18, fill: '#475569' })
+  ].join(''), 246);
 
   var picConnect = card([
-    '<rect x="12" y="26" width="112" height="96" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
-    T(68, 52, 'Nhân tố vô sinh', 'Abiotic shift', { size: 11, weight: 700, fill: '#991b1b' }),
-    T(68, 88, 'Ao > 42 °C', 'Pond > 42 °C', { size: 10.5, fill: '#334155' }),
+    '<rect x="16" y="12" width="368" height="72" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
+    T(200, 38, 'Nhân tố vô sinh: ao > 42 °C', 'Abiotic shift: pond > 42 °C', { size: 18, weight: 700, fill: '#991b1b' }),
 
-    '<line x1="124" y1="74" x2="142" y2="74" stroke="#1e293b" stroke-width="2.2"/>',
-    '<polygon points="140,70 146,74 140,78" fill="#1e293b"/>',
+    '<line x1="200" y1="84" x2="200" y2="100" stroke="#1e293b" stroke-width="2.2"/>',
+    '<polygon points="195,98 200,106 205,98" fill="#1e293b"/>',
 
-    '<rect x="146" y="26" width="108" height="96" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    T(200, 52, 'Quần thể cá', 'Fish population', { size: 11, weight: 700, fill: '#b45309' }),
-    T(200, 88, 'Số cá thể giảm', 'Count drops', { size: 10.5, fill: '#334155' }),
+    '<rect x="16" y="106" width="368" height="72" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
+    T(200, 132, 'Quần thể cá: số cá thể giảm', 'Fish population: count drops', { size: 18, weight: 700, fill: '#b45309' }),
 
-    '<line x1="254" y1="74" x2="272" y2="74" stroke="#1e293b" stroke-width="2.2"/>',
-    '<polygon points="270,70 276,74 270,78" fill="#1e293b"/>',
+    '<line x1="200" y1="178" x2="200" y2="194" stroke="#1e293b" stroke-width="2.2"/>',
+    '<polygon points="195,192 200,200 205,192" fill="#1e293b"/>',
 
-    '<rect x="276" y="26" width="112" height="96" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(332, 52, 'Quần xã ao', 'Pond community', { size: 11, weight: 700, fill: '#1d4ed8' }),
-    T(332, 88, 'Lưới thức ăn đổi', 'Food web shifts', { size: 10.5, fill: '#334155' })
-  ].join(''), 148);
+    '<rect x="16" y="200" width="368" height="72" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 226, 'Quần xã ao: lưới thức ăn đổi', 'Pond community: food web shifts', { size: 18, weight: 700, fill: '#1d4ed8' })
+  ].join(''), 286);
 
   var picSummary = card([
-    '<rect x="12" y="14" width="180" height="142" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>',
-    T(102, 38, 'Môi trường & Nhân tố', 'Habitats & Factors', { size: 11.5, weight: 700, fill: '#1d4ed8' }),
-    T(102, 76, 'Cạn · Nước · Đất · SV', 'Land · Water · Soil · Host', { size: 10, fill: '#1e293b' }),
-    T(102, 114, 'Vô sinh & Hữu sinh', 'Abiotic & Biotic', { size: 10.5, fill: '#1e293b' }),
+    '<rect x="14" y="12" width="372" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>',
+    T(200, 38, '4 môi trường · Vô sinh & Hữu sinh', '4 habitats · Abiotic & Biotic', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    T(200, 86, 'Cạn · Nước · Đất · Sinh vật', 'Land · Water · Soil · Host', { size: 18, fill: '#1e293b' }),
 
-    '<rect x="208" y="14" width="180" height="142" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(298, 38, 'Giới hạn sinh thái', 'Tolerance limits', { size: 11.5, weight: 700, fill: '#166534' }),
-    '<text x="298" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">5,6 °C – 30 °C – 42 °C</text>',
-    T(298, 118, 'Ngoài giới hạn → chết', 'Outside limits → lethal', { size: 10.5, weight: 700, fill: '#b91c1c' })
-  ].join(''), 172);
+    '<rect x="14" y="138" width="372" height="114" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 164, 'Cá rô phi: 5,6 – 30 – 42 °C', 'Tilapia: 5.6 – 30 – 42 °C', { size: 18, weight: 700, fill: '#166534' }),
+    T(200, 212, 'Ngoài giới hạn → chết', 'Outside limits → lethal', { size: 18, weight: 700, fill: '#b91c1c' })
+  ].join(''), 264);
 
   root.KL.registerLesson({
     id: 'b8-ecological-factors',
