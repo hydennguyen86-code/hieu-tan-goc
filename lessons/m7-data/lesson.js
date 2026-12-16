@@ -104,7 +104,7 @@
   }
   /* --- Bài 17: representative data --- */
   function picSample() {
-    var s = T(200, 30, 'Muốn biết ý kiến cả trường: hỏi ai?', 'To learn what the whole school thinks: ask whom?', { size: 20 });
+    var s = T(200, 30, 'Muốn biết ý kiến cả trường: hỏi ai?', 'Whole-school opinion: who should we ask?', { size: 20 });
     s += '<rect x="14" y="62" width="182" height="112" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>';
     s += dots(105, 96, 3, 6, 44, 14, RED);
     s += '<rect x="204" y="62" width="182" height="112" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
@@ -229,7 +229,7 @@
 
   KL.registerLesson({
     id: 'm7-data',
-    version: 5,
+    version: 6,
     minutes: 40,
     summary: q('Biểu đồ quạt ghi 40% là bao nhiêu bạn? Con phân loại dữ liệu, xét mẫu có đại diện không, đọc biểu đồ quạt và đoạn thẳng.',
       'A pie chart says 40%: how many classmates is that? Sort data, check if a sample is representative, read pie charts and line graphs.'),

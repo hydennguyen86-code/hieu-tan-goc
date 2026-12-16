@@ -90,14 +90,15 @@
 
   /* 6. Summary map */
   var figSummary = pic(
-    box(22, 26, 356, 54, '#ecfdf5', GREEN, 12) +
-    T(200, 58, 'Trao đổi chất: lấy chất, biến đổi, thải chất', 'Metabolism: take in, transform, release waste', { size: 18, weight: 800, fill: GREEN }) +
-    arr(200, 82, 200, 108, MUTED, 4) +
-    box(22, 110, 356, 54, '#fff7ed', ORANGE, 12) +
-    T(200, 142, 'Chuyển hoá năng lượng: đổi dạng năng lượng', 'Energy conversion: change energy forms', { size: 18, weight: 800, fill: ORANGE }) +
-    arr(200, 166, 200, 192, MUTED, 4) +
-    box(22, 194, 356, 54, '#eff6ff', BLUE, 12) +
-    T(200, 226, 'Giúp sinh vật tồn tại, lớn lên, cảm ứng, sinh sản', 'Keeps organisms alive, growing, responding, reproducing', { size: 18, weight: 800, fill: BLUE }), 270);
+    /* the long lines take two lines: on one line they ran past the box (and the picture) */
+    box(8, 16, 384, 56, '#ecfdf5', GREEN, 12) +
+    T(200, 46, 'Trao đổi chất: lấy chất, biến đổi, thải chất', 'Metabolism: take in, transform, release waste', { size: 18, weight: 800, fill: GREEN }) +
+    arr(200, 74, 200, 96, MUTED, 4) +
+    box(8, 98, 384, 76, '#fff7ed', ORANGE, 12) +
+    T(200, 124, ['Chuyển hoá năng lượng:', 'đổi dạng năng lượng'], 'Energy conversion: change energy forms', { size: 18, weight: 800, fill: ORANGE }) +
+    arr(200, 176, 200, 198, MUTED, 4) +
+    box(8, 200, 384, 92, '#eff6ff', BLUE, 12) +
+    T(200, 226, ['Giúp sinh vật tồn tại, lớn lên,', 'cảm ứng, sinh sản'], ['Keeps organisms alive, growing,', 'responding, reproducing'], { size: 18, weight: 800, fill: BLUE }), 304);
 
   /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
   /* practice: a sprouting potato inside a closed dark cupboard (no light source drawn), "?" beside it */
@@ -131,7 +132,7 @@
 
   KL.registerLesson({
     id: 'b7-metabolism',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: q('Vì sao khi chạy nhanh, người con nóng lên, đổ mồ hôi và thở gấp hơn lúc ngồi yên?',
       'Why do you warm up, sweat and breathe faster when running than when sitting still?'),

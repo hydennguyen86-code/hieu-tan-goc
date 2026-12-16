@@ -25,7 +25,8 @@ const WIDGETS_SRC = fs.readFileSync(path.join(__dirname, '..', 'lessons', 'b8-di
 /* ---------- reading SVG strings ---------- */
 const nums = (s) => (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
 const cnt = (svg, cls) => (svg.match(new RegExp('class="' + cls + '[ "]', 'g')) || []).length;
-const enTexts = (svg) => [...svg.matchAll(/<text class="en"[^>]*? x="(-?[\d.]+)"[^>]*? y="(-?[\d.]+)"[^>]*>([^<]*)<\/text>/g)].map((m) => ({ x: +m[1], y: +m[2], t: m[3] }));
+const enTexts = (svg) => [...svg.matchAll(/<text class="en"[^>]*? x="(-?[\d.]+)"[^>]*? y="(-?[\d.]+)"[^>]*>((?:[^<]|<\/?tspan[^>]*>)*)<\/text>/g)]
+  .map((m) => ({ x: +m[1], y: +m[2], t: m[3].replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<\/?tspan[^>]*>/g, '') }));   // lines (tspan) joined by a space
 const enSet = (svg) => enTexts(svg).map((t) => t.t);
 /* glucose hexagons / amino acids: centre = mean of the polygon points, or cx, cy */
 const glus = (svg) => [...svg.matchAll(/<polygon class="glu" points="([^"]+)"/g)].map((m) => {
@@ -97,7 +98,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(chainBlocks.map((c) => c.items.length), [5, 5, 3, 3]);
   assert.equal(checks.length, 4);
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   assert.equal(blocks.filter((b) => b.type === 'callout' && b.kind === 'myth').length, 3);
   assert.ok(lesson.terms.length > 0);
 });
