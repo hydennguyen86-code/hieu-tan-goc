@@ -196,7 +196,7 @@
     id: 'm6-fractions',
     version: 3,
     minutes: 35,
-    summary: q('Bẻ thanh sô-cô-la thành 3 phần lấy 2, hay thành 6 phần lấy 4: cách nào được nhiều hơn? Con sẽ biết khi nào hai phân số bằng nhau và cách so sánh chúng.',
+    summary: q('Bẻ sô-cô-la thành 3 phần lấy 2, hay 6 phần lấy 4: cách nào nhiều hơn? Con sẽ biết khi nào hai phân số bằng nhau và cách so sánh chúng.',
       'Break a chocolate bar into 3 and take 2, or into 6 and take 4: which gives more? Learn when two fractions are equal and how to compare them.'),
 
     terms: [
@@ -213,12 +213,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Phân số bằng nhau, tính chất cơ bản (Toán 6)', 'Equal fractions and the basic property (Grade 6, Vietnamese)'),
-        url: search('phân số bằng nhau tính chất cơ bản của phân số toán 6 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('So sánh phân số, hỗn số dương (Toán 6)', 'Comparing fractions and mixed numbers (Grade 6, Vietnamese)'),
-        url: search('so sánh phân số hỗn số dương toán 6 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'So sánh hai phân số cùng mẫu và khác mẫu dương', en: 'Comparing fractions with like and unlike denominators' },
+        url: 'https://www.youtube.com/watch?v=MnYlHFLZvkQ' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Nhận biết hai phân số bằng nhau qua tích chéo', en: 'Recognizing equal fractions using cross products' },
+        url: 'https://www.youtube.com/watch?v=gvt86IlyBD0' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Tính chất cơ bản và cách rút gọn phân số tối giản', en: 'Basic fraction properties and simplifying fractions' },
+        url: 'https://www.youtube.com/watch?v=KiOcDLWHkCQ' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Phân số bằng nhau (tiếng Anh)', 'Equivalent fractions (English)'),
         url: search('equivalent fractions explained') },

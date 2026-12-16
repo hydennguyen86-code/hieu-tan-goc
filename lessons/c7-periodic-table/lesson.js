@@ -95,8 +95,15 @@
       q('chu kì', 'period'), q('nhóm', 'group'), q('khí hiếm', 'noble gas')
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Đọc bảng tuần hoàn', 'Read the periodic table in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=KHTN+7+so+luoc+ve+bang+tuan+hoan' },
+      { kind: 'video', lang: 'vi', source: 'HỌC HÓA KHÔNG KHÓ', verified: '2026-12-16',
+        title: { vi: 'Đọc ô nguyên tố, chu kì và nhóm trong 5 phút', en: 'Reading an element box, periods and groups in 5 minutes' },
+        url: 'https://www.youtube.com/watch?v=UXxbl1MXByI' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Bảng tuần hoàn được sắp xếp theo nguyên tắc nào', en: 'How the periodic table is arranged' },
+        url: 'https://www.youtube.com/watch?v=9r_mZIms_KA' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tìm kim loại, phi kim, khí hiếm trên bảng', en: 'Finding metals, non-metals and noble gases on the table' },
+        url: 'https://www.youtube.com/watch?v=StXmAFkBU1I' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Chu kì và nhóm', 'Periodic table groups and periods'),
         url: 'https://www.youtube.com/results?search_query=periodic+table+groups+periods+middle+school' }
     ],

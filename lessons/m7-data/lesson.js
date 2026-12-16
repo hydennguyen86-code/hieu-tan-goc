@@ -231,8 +231,8 @@
     id: 'm7-data',
     version: 5,
     minutes: 40,
-    summary: q('Biểu đồ quạt ghi 40% nghĩa là bao nhiêu bạn? Con phân loại dữ liệu, xem mẫu có đại diện không, rồi đọc biểu đồ quạt tròn và biểu đồ đoạn thẳng.',
-      'A pie chart says 40%: how many students is that? Sort data into kinds, check that a sample is representative, then read pie charts and line graphs.'),
+    summary: q('Biểu đồ quạt ghi 40% là bao nhiêu bạn? Con phân loại dữ liệu, xét mẫu có đại diện không, đọc biểu đồ quạt và đoạn thẳng.',
+      'A pie chart says 40%: how many classmates is that? Sort data, check if a sample is representative, read pie charts and line graphs.'),
 
     terms: [
       { vi: 'thu thập dữ liệu', en: 'collecting data', note: q('ghi lại thông tin bằng quan sát, phỏng vấn hoặc bảng hỏi', 'recording information by watching, interviewing or a questionnaire') },
@@ -245,15 +245,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Thu thập và phân loại dữ liệu (Toán 7 Kết nối tri thức)', 'Collecting and sorting data (Grade 7, Vietnamese)'),
-        url: search('thu thập và phân loại dữ liệu toán 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Biểu đồ hình quạt tròn (Toán 7 Kết nối tri thức)', 'Pie charts (Grade 7, Vietnamese)'),
-        url: search('biểu đồ hình quạt tròn toán 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Biểu đồ đoạn thẳng (Toán 7 Kết nối tri thức)', 'Line graphs (Grade 7, Vietnamese)'),
-        url: search('biểu đồ đoạn thẳng toán 7 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Mẫu khảo sát có đại diện không, vì sao', en: 'Is a survey sample representative, and why' },
+        url: 'https://www.youtube.com/watch?v=ZnvPp6gnJ0U' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thu thập dữ liệu, tách số liệu và dữ liệu không là số', en: 'Collecting data: numbers and non-numbers' },
+        url: 'https://www.youtube.com/watch?v=2yNp7TAOcxY' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình: thu thập, phân loại, biểu diễn dữ liệu', en: 'Cartoon: collecting, sorting and showing data' },
+        url: 'https://www.youtube.com/watch?v=sWjpT07mmqg' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Biểu đồ quạt và biểu đồ đoạn thẳng (tiếng Anh)', 'Pie charts and line graphs explained (English)'),
         url: search('pie chart line graph grade 7') }

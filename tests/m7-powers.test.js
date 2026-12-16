@@ -24,8 +24,7 @@ test('lesson registers, validates clean and stays Bài 3 only', () => {
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search', 'no invented URLs');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/);
+    require('./helpers').assertVideo(v);
   });
   // Bài 3 only: nothing about the order of operations or the transpose rule belongs here.
   const all = JSON.stringify(lesson);

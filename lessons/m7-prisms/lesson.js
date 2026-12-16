@@ -86,7 +86,15 @@
       q('chiều cao của lăng trụ', 'height of a prism'), q('diện tích xung quanh', 'lateral surface area'), q('thể tích', 'volume')
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hình hộp và hình lăng trụ đứng trong Toán 7', 'Boxes and right prisms in Maths 7'), url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Toán 7 kết nối tri thức bài 36 37 hình hộp chữ nhật hình lăng trụ đứng') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tính thể tích lăng trụ: hộp, lều, bể nước', en: 'Volume of a prism: boxes, tents, tanks' },
+        url: 'https://www.youtube.com/watch?v=dELWVWQREh8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Diện tích xung quanh = chu vi đáy × chiều cao', en: 'Lateral area = base perimeter × height' },
+        url: 'https://www.youtube.com/watch?v=6CkfHT8xjHs' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Mặt đáy, mặt bên, cạnh bên của lăng trụ đứng', en: 'Bases, faces and edges of a right prism' },
+        url: 'https://www.youtube.com/watch?v=x4B-4ScoHA0' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Mặt bên, hình khai triển và thể tích lăng trụ', 'Prism sides, nets and volume'), url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('right prism lateral surface area nets volume cross section') }
     ],
     steps: {

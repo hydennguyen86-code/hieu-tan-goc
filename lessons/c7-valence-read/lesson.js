@@ -25,14 +25,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "KHO KIẾN THỨC PHỔ THÔNG",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Tìm hoá trị từ công thức",
-          "en": "Find valency from a formula"
+          "vi": "Đọc hoá trị từ công thức và mẹo ghi nhớ",
+          "en": "Reading valency from a formula, with memory tips"
         },
-        "url": "https://www.youtube.com/results?search_query=T%C3%ACm+ho%C3%A1+tr%E1%BB%8B+t%E1%BB%AB+c%C3%B4ng+th%E1%BB%A9c"
+        "url": "https://www.youtube.com/watch?v=Ejo-dR4szBs"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Hoá trị là gì, quy tắc hoá trị",
+          "en": "What valency is, and the valency rule"
+        },
+        "url": "https://www.youtube.com/watch?v=pb1wA4aqkLw"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "BÀI GIẢNG KHOA HỌC TỰ NHIÊN",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Lấy H và O làm mốc để tìm hoá trị",
+          "en": "Using H and O as reference to find valency"
+        },
+        "url": "https://www.youtube.com/watch?v=rBFChukBYBk"
       },
       {
         "kind": "search",

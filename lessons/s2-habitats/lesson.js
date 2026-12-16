@@ -126,7 +126,15 @@
       { vi: 'màng chân', en: 'webbed feet', note: q('Lớp da nối các ngón chân, giúp bơi giỏi.', 'Skin between the toes that helps an animal swim.') }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Nơi sống của thực vật và động vật', 'Where plants and animals live (Vietnamese)'), url: searchUrl('môi trường sống của thực vật và động vật lớp 2') },
+      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
+        title: { vi: 'Việc con làm để giữ nơi sống cây và vật sạch đẹp', en: 'Everyday actions to keep plant and animal homes clean' },
+        url: 'https://www.youtube.com/watch?v=cUvY2gkRflQ' },
+      { kind: 'video', lang: 'vi', source: 'Thắng Nguyễn Đình', verified: '2026-12-16',
+        title: { vi: 'Khám phá con vật sống trên cạn, dưới nước và cả hai', en: 'Animals on land, in water, and in both habitats' },
+        url: 'https://www.youtube.com/watch?v=Cy5b_SF7AfY' },
+      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
+        title: { vi: 'Tìm hiểu nơi sống phù hợp của nhiều loài động vật', en: 'Exploring where different animals live and thrive' },
+        url: 'https://www.youtube.com/watch?v=O5mRO8UmIHw' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Nơi sống của con vật bằng tiếng Anh', 'Animal habitats for kids'), url: searchUrl('animal habitats for kids land and water') }
     ],
     steps: {

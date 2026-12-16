@@ -73,9 +73,7 @@ test('m8-factoring: video chỉ là liên kết tìm kiếm YouTube, không có 
   const langs = L.videos.map((v) => v.lang).sort().join();
   assert.ok(/vi/.test(langs) && /en/.test(langs), 'cần đủ hai ngôn ngữ');
   L.videos.forEach((v) => {
-    assert.equal(v.kind, 'search');
-    assert.ok(/^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/.test(v.url), v.url);
-    assert.equal(/watch\?v=|youtu\.be/.test(v.url), false, 'không được nhét video id');
+    require('./helpers').assertVideo(v);
     assert.ok(v.title.vi !== v.title.en);
   });
 });

@@ -60,14 +60,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Vận tốc, quãng đường, thời gian",
-          "en": "Speed, distance and time"
+          "vi": "Thực hành đo và ước lượng vận tốc, quãng đường, thời gian",
+          "en": "Measuring and estimating speed, distance, and time"
         },
-        "url": "https://www.youtube.com/results?search_query=V%E1%BA%ADn%20t%E1%BB%91c%2C%20qu%C3%A3ng%20%C4%91%C6%B0%E1%BB%9Dng%2C%20th%E1%BB%9Di%20gian"
+        "url": "https://www.youtube.com/watch?v=vgUtSBQRzNE"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Hiểu khái niệm và cách tính vận tốc chuyển động đều",
+          "en": "Understanding speed and how to calculate it"
+        },
+        "url": "https://www.youtube.com/watch?v=Azuzbx-ZPDc"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Tính quãng đường bằng cách nhân vận tốc với thời gian",
+          "en": "Finding distance by multiplying speed and time"
+        },
+        "url": "https://www.youtube.com/watch?v=QwtwT79RqV0"
       },
       {
         "kind": "search",

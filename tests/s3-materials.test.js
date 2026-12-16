@@ -387,9 +387,7 @@ test('the answers are not padded: the correct option is rarely the longest one',
 
 test('the lesson has a video search for each language and never invents a watch URL', () => {
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/);
-    assert.ok(!/youtube\.com\/watch/.test(v.url), 'no fabricated watch link');
+    require('./helpers').assertVideo(v);
   });
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
 });

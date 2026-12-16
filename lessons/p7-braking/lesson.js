@@ -456,7 +456,7 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: { vi: 'Con chưa lái ô tô, nhưng ngày nào con cũng ra đường, khi thì đi bộ, đạp xe, khi thì ngồi sau xe bố mẹ. Hiểu quãng đường dừng xe sẽ giúp con biết vì sao người lớn phải lái chậm, và vì sao con không bao giờ nên lao ra đường chỉ vì "xe còn xa".', en: 'You do not drive yet, but you are on the road every day: walking, cycling, riding behind your parents. Understanding stopping distance tells you why adults must drive slowly, and why you should never dash across "because the car is still far away".' },
+        intro: { vi: 'Mỗi khi qua đường hay ngồi sau xe bố mẹ, hiểu quãng đường dừng xe giúp con biết vì sao phải đi chậm và không lao qua trước đầu xe.', en: 'Each time you cross the road or ride behind a parent, knowing the stopping distance shows why drivers slow down and why you never dash in front of a vehicle.' },
         figure: { svg: figGap,
           alt: { vi: 'Hai ô tô nối đuôi nhau trên đường, có một cột mốc bên đường. Khoảng cách giữa hai xe được đo bằng số giây xe sau mất để tới cột mốc sau khi xe trước đi qua.', en: 'Two cars one behind the other, with a roadside post. The gap is measured as the seconds the second car takes to reach the post after the first car passes it.' },
           caption: { vi: 'Đo khoảng cách bằng giây thay vì bằng mét.', en: 'Measuring the gap in seconds instead of metres.' } },

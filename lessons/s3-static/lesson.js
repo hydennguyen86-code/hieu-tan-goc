@@ -128,7 +128,15 @@
       q('tia chớp', 'lightning flash'), q('tiếng sấm', 'thunder')
     ],
     videos: [
-      search('vi', q('Cọ xát gây nhiễm điện – Khoa học lớp 3', 'Rubbing makes things charged – science grade 3'), 'Khoa học lớp 3 cọ xát nhiễm điện vật nào hút được'),
+      { kind: 'video', lang: 'vi', source: 'Nguyễn Thị Lý', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm: cọ thước nhựa rồi hút giấy vụn', en: 'Experiment: rub a plastic ruler and pick up paper bits' },
+        url: 'https://www.youtube.com/watch?v=UU3zYUjsT5g' },
+      { kind: 'video', lang: 'vi', source: 'Thí nghiệm Vật lý', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm vui: vật bị hút và bị đẩy', en: 'Fun experiments: things that attract and repel' },
+        url: 'https://www.youtube.com/watch?v=3Aj_1ZtBnwY' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Vì sao cọ xát làm vật hút được giấy', en: 'Why rubbing makes things pick up paper' },
+        url: 'https://www.youtube.com/watch?v=YaWFnq9QcCA' },
       search('en', q('Nhiễm điện tĩnh: thí nghiệm thước nhựa', 'Static electricity: the plastic ruler test'), 'static electricity experiments for kids balloon paper bits')
     ],
     steps: {

@@ -178,6 +178,15 @@
       q('góc – cạnh – góc (g.c.g)', 'angle–side–angle (ASA)')
     ],
     videos: [
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Ba cạnh bằng nhau thì hai tam giác bằng nhau', en: 'Three equal sides make two triangles congruent' },
+        url: 'https://www.youtube.com/watch?v=veapx_G9I28' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đỉnh, cạnh, góc tương ứng và cách viết kí hiệu', en: 'Matching vertices, sides, angles and the notation' },
+        url: 'https://www.youtube.com/watch?v=6IOPCRJ_C3o' },
+      { kind: 'video', lang: 'vi', source: 'Học Toán Cùng Thầy Kenka - Tiến Sĩ Trần Hoan', verified: '2026-12-16',
+        title: { vi: 'Thầy giáo luyện viết đúng thứ tự đỉnh tương ứng', en: 'A teacher practises writing matching vertices in order' },
+        url: 'https://www.youtube.com/watch?v=Pva8VQh4VNs' },
       video('vi', 'Tam giác bằng nhau trong Toán 7', 'Congruent triangles in Maths 7', 'Toán 7 kết nối tri thức tam giác bằng nhau tổng các góc c c c c g c g c g'),
       video('en', 'Ba cách kiểm tra tam giác bằng nhau', 'Three triangle congruence tests', 'triangle congruence SSS SAS ASA angle sum')
     ],

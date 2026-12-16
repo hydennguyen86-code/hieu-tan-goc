@@ -138,12 +138,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Nhân số có năm chữ số với số có một chữ số', 'Maths 3: five-digit × one-digit numbers (Vietnamese)'),
-        url: search('toán lớp 3 nhân số có năm chữ số với số có một chữ số kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Chia số có năm chữ số cho số có một chữ số', 'Maths 3: five-digit ÷ one-digit numbers (Vietnamese)'),
-        url: search('toán lớp 3 chia số có năm chữ số cho số có một chữ số kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cô giáo làm mẫu nhân số có năm chữ số, có nhớ', en: 'A teacher multiplies a five-digit number, with carrying' },
+        url: 'https://www.youtube.com/watch?v=4alhRmjz4UM' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chia số có năm chữ số: chữ số 0 ở thương và số dư', en: 'Dividing a five-digit number: zeros in the answer and remainders' },
+        url: 'https://www.youtube.com/watch?v=Smqjxj26LDc' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Chữa bài nhân số có năm chữ số', en: 'Worked exercises on five-digit multiplication' },
+        url: 'https://www.youtube.com/watch?v=_M84tQxmD2E' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Nhân số nhiều chữ số với số có một chữ số (tiếng Anh)', 'Multiplying by a one-digit number with regrouping'),
         url: search('multiply 5 digit by 1 digit with regrouping for kids') },
@@ -416,11 +419,11 @@
         questions: [
           { id: 'a-connect', type: 'mcq', kind: 'connect',
             figure: { svg: "<svg viewBox=\"0 0 400 512\" role=\"img\" aria-label=\"Sơ đồ nối cách nhân số có 4 chữ số với nhân số có 5 chữ số cho số có 1 chữ số\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân 4 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: 4-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"24\">1 427 × 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"141\" font-size=\"22\">Tính từ phải sang trái</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"164\" font-size=\"18\">Work from right to left</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"195\" font-size=\"22\">Bắt đầu từ hàng đơn vị</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"218\" font-size=\"18\">Start at the ones place</text></g><path d=\"M200,242 L200,270 M193,261 L200,270 L207,261\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"276\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"310\" font-size=\"22\">Nhân 5 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"333\" font-size=\"18\">5-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"369\" font-size=\"24\">21 427 × 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"403\" font-size=\"22\">Giữ đúng thứ tự ấy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"426\" font-size=\"18\">Keep the same order</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"457\" font-size=\"22\">Thêm 1 lượt ở hàng chục nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"480\" font-size=\"18\">One extra step at ten-thousands</text></g></svg>", alt: {"vi":"Nhân số có năm chữ số dùng cùng thứ tự từ phải sang trái như bài bốn chữ số, chỉ thêm hàng chục nghìn.","en":"Multiplying a 5-digit number follows the same right-to-left order, adding one step for ten-thousands."} },
-            prompt: q('Ở bài trước con tính 1 427 × 3 bắt đầu từ hàng đơn vị. Với 21 427 × 3, con bắt đầu từ hàng nào?', 'Last time you worked out 1 427 × 3 starting from the ones. Where do you start 21 427 × 3?'),
+            prompt: q('Đặt tính 21 427 × 3. Lượt nhân đầu tiên, con viết chữ số nào vào tích?', 'Set out 21 427 × 3. In the first step, which digit do you write in the answer?'),
             options: [
-              opt(['Hàng đơn vị', 'The ones'], 'Đúng! Nhân luôn bắt đầu từ hàng đơn vị, để số nhớ đi sang trái.', 'Yes! Multiplying always starts at the ones, so the carry moves left.', true),
-              opt(['Hàng chục nghìn', 'The ten thousands'], 'Nhân từ trái thì không biết nhớ vào đâu. Chia mới đi từ trái sang.', 'From the left you would not know where to carry. Only dividing goes from the left.'),
-              opt(['Hàng nào cũng được', 'Any place'], 'Thứ tự rất quan trọng: số nhớ của hàng phải được cộng vào hàng bên trái nó.', 'Order matters: each carry is added to the place on its left.')
+              opt(['1 (nhớ 2)', '1 (carry 2)'], 'Đúng! Bắt đầu ở hàng đơn vị: 7 × 3 = 21, viết 1 nhớ 2.', 'Yes! Start at the ones: 7 × 3 = 21, write 1, carry 2.', true),
+              opt(['6', '6'], '2 × 3 = 6 là hàng chục nghìn. Nhân phải bắt đầu từ hàng đơn vị, bên phải.', '2 × 3 = 6 is the ten thousands. Multiplying starts at the ones, on the right.'),
+              opt(['2 (nhớ 1)', '2 (carry 1)'], '21 gồm 2 chục và 1 đơn vị: viết 1 ở hàng đơn vị, nhớ 2 sang hàng chục.', '21 is 2 tens and 1 one: write 1 in the ones, carry 2 to the tens.')
             ],
             explain: q('Nhân từ phải sang trái, chia từ trái sang phải, như bài đến 10 000.', 'Multiply from right to left, divide from left to right, just as up to 10 000.') },
 

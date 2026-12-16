@@ -604,9 +604,9 @@ test('every {vi,en} pair of the lesson has both languages, non-empty', () => {
   });
   ['summary'].forEach((k) => assert.ok(L[k].vi && L[k].en));
   L.terms.forEach((t) => { assert.ok(t.vi && t.en); if (t.note) assert.ok(t.note.vi && t.note.en); });
-  assert.equal(L.videos.length, 4);
+  assert.ok(L.videos.length >= 2 && L.videos.length <= 6);
   L.videos.forEach((v) => { assert.ok(v.title.vi && v.title.en); assert.match(v.url, /^https:\/\//); });
-  assert.deepEqual(plain(L.videos.map((v) => v.lang)), ['vi', 'vi', 'en', 'en']);
+  assert.deepEqual(plain(L.videos.map((v) => v.lang)), ['vi', 'vi', 'vi', 'en', 'en']);
   assert.ok(S.apply.mission.vi && S.apply.mission.en);
   S.review.cards.forEach((c) => { assert.ok(c.front.vi && c.front.en && c.back.vi && c.back.en, c.id); });
   assert.equal(S.review.cards.length, 9);

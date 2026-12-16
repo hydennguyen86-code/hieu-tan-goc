@@ -261,8 +261,8 @@
     id: 'm8-fractions-alg',
     version: 6,
     minutes: 30,
-    summary: q('Vì sao 36/v là một phân thức, và vì sao không được cắt x trong (x + 4)/(x + 2)? Con học tử thức, mẫu thức, điều kiện xác định và tính chất cơ bản.',
-      'Why is 36/v an algebraic fraction, and why must you not cross x in (x + 4)/(x + 2)? Learn tops, bottoms, the domain, and the basic property.'),
+    summary: q('Vì sao 36/v là một phân thức, còn trong (x + 4)/(x + 2) lại không được gạch bỏ x? Con tìm hiểu điều kiện xác định và cách rút gọn đúng.',
+      'Why is 36/v an algebraic fraction, while in (x + 4)/(x + 2) you must not cross out x? Learn when it is defined and how to simplify correctly.'),
 
     terms: [
       { vi: 'phân thức đại số', en: 'algebraic fraction', note: q('biểu thức A/B với A, B là đa thức và B khác đa thức 0', 'an expression A/B where A and B are polynomials and B is not the zero polynomial') },
@@ -277,8 +277,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Phân thức đại số. Điều kiện xác định (Toán 8)', 'Algebraic fractions and the domain (Grade 8, Vietnamese)'), url: search('phân thức đại số điều kiện xác định toán 8 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Tính chất cơ bản của phân thức. Rút gọn (Toán 8)', 'Basic property and reducing fractions (Grade 8, Vietnamese)'), url: search('tính chất cơ bản của phân thức đại số rút gọn toán 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhận biết phân thức đại số và điều kiện xác định', en: 'Intro to algebraic fractions and domain rules' },
+        url: 'https://www.youtube.com/watch?v=h_T9Pjuuh_Y' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tính chất cơ bản và quy tắc đổi dấu phân thức', en: 'Core properties and sign rules of fractions' },
+        url: 'https://www.youtube.com/watch?v=xTGFjbLMQBc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Các bước rút gọn phân thức đại số nhanh gọn', en: 'Step-by-step simplifying algebraic fractions' },
+        url: 'https://www.youtube.com/watch?v=Sn-6A3gK4Lw' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Phân thức đại số nhập môn (tiếng Anh)', 'Rational expressions introduced (English)'), url: search('rational expressions introduction algebra') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Rút gọn phân thức đại số (tiếng Anh)', 'Simplifying rational expressions (English)'), url: search('simplifying rational expressions') }
     ],

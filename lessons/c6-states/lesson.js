@@ -245,12 +245,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Video tiếng Việt: các thể của chất và sự chuyển thể (KHTN 6)', en: 'Vietnamese videos: states of matter and changes of state (Science 6)' },
-        url: search('các thể của chất và sự chuyển thể KHTN 6 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Video tiếng Việt: thí nghiệm sự bay hơi và sự sôi', en: 'Vietnamese videos: evaporation and boiling experiments' },
-        url: search('thí nghiệm sự bay hơi và sự sôi KHTN 6') },
+      { kind: 'video', lang: 'vi', source: 'Lớp Học Trực Quan', verified: '2026-12-16',
+        title: { vi: 'Giọt nước trên nắp nồi và 5 quá trình chuyển thể', en: 'Pot lid droplets and 5 phase changes of matter' },
+        url: 'https://www.youtube.com/watch?v=AE_pcuCGSa4' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đặc điểm ba thể rắn, lỏng, khí và mô hình hạt', en: 'Solid, liquid, gas properties and particle model' },
+        url: 'https://www.youtube.com/watch?v=Usr28iz6p1M' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nóng chảy, đông đặc, bay hơi, ngưng tụ và sự sôi', en: 'Melting, freezing, evaporation, condensation, boiling' },
+        url: 'https://www.youtube.com/watch?v=B3V2X1k488A' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Video tiếng Anh: mô hình hạt của chất rắn, lỏng, khí', en: 'English videos: the particle model of solids, liquids and gases' },
         url: search('states of matter particle model solids liquids gases for kids') }

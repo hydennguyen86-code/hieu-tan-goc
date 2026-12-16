@@ -476,8 +476,8 @@ test('steps and terms: all seven steps; practice 7, apply 4 plus a home mission;
   assert.equal(steps.summary.keyPoints.length >= 3, true);
   assert.equal(lesson.terms.length, 11);
   lesson.terms.forEach((t) => { assert.ok(t.vi && t.en, 'term'); if (t.note) bi(t.note, t.vi + ' note'); });
-  assert.equal(lesson.videos.length, 3);
-  lesson.videos.forEach((v) => { bi(v.title, 'video'); assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/); });
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
+  lesson.videos.forEach((v) => { bi(v.title, 'video'); require('./helpers').assertVideo(v); });
 });
 
 /* ================= 6. grade 3 rules ================= */

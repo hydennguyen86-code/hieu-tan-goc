@@ -93,8 +93,7 @@ test('terms are the SGK words (3-12) and bilingual; videos are vi+en YouTube sea
   const langs = vids.map((v) => v.lang).sort().join();
   assert.ok(langs.includes('vi') && langs.includes('en'));
   vids.forEach((v) => {
-    assert.equal(v.kind, 'search');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/);
+    require('./helpers').assertVideo(v);
   });
 });
 

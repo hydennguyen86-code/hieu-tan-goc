@@ -215,9 +215,7 @@ test('không câu nào hai cách hiểu: số đếm trong câu khớp mô hình
 test('video chỉ kind search, không bịa URL video; mỗi video có từ khoá vi/en', () => {
   assert.ok(lesson.videos.length >= 2);
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search', v.title.vi);
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/, 'phải là trang tìm kiếm');
-    assert.doesNotMatch(v.url, /watch\?v=/, 'không được bịa id video');
+    require('./helpers').assertVideo(v);
     assert.ok(v.title.vi && v.title.en && v.lang);
   });
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));

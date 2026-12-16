@@ -97,7 +97,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hệ vận động ở người (KHTN 8)', 'Human musculoskeletal system (Science 8, Vietnamese)'), url: search('hệ vận động ở người KHTN 8') },
+      { kind: 'video', lang: 'vi', source: 'TRUNG TÂM KIỂM SOÁT BỆNH TẬT THÀNH PHỐ HỒ CHÍ MINH', verified: '2026-12-16',
+        title: { vi: 'Phòng ngừa cong vẹo cột sống ở tuổi học đường', en: 'Preventing scoliosis in school-age students' },
+        url: 'https://www.youtube.com/watch?v=8Hf8iyTTIDc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cấu tạo, bệnh hệ vận động và lợi ích thể thao', en: 'Movement system structure, diseases, and exercise' },
+        url: 'https://www.youtube.com/watch?v=6I2lXLYtXhA' },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Quan sát xương và cách cơ xương khớp cử động', en: 'Observing bones and how muscles and joints move' },
+        url: 'https://www.youtube.com/watch?v=AGjKGEHMBU4' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Xương, khớp và cơ hoạt động như đòn bẩy', 'How muscles and bones work as levers'), url: search('how muscles and bones work as levers biology') }
     ],
 

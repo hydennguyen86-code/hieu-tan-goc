@@ -615,9 +615,7 @@ test('videos are searches only, in both languages, with no invented watch URLs',
   const langs = lesson.videos.map((v) => v.lang);
   assert.ok(langs.includes('vi') && langs.includes('en'), 'both languages covered');
   lesson.videos.forEach((v, i) => {
-    assert.equal(v.kind, 'search', 'video ' + i + ' kind');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/, 'video ' + i + ' url');
-    assert.ok(!/watch\?v=/.test(v.url), 'no hard-coded video id');
+    require('./helpers').assertVideo(v);
     nonEmpty(v.title, 'video ' + i);
   });
 });

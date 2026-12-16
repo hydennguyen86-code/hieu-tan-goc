@@ -261,12 +261,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Làm quen với biến cố (Toán 7)', 'Getting to know events (Maths 7)'),
-        url: search('làm quen với biến cố toán 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Làm quen với xác suất của biến cố (Toán 7)', 'Getting to know probability (Maths 7)'),
-        url: search('làm quen với xác suất của biến cố toán 7 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'So sánh khả năng xảy ra trong tình huống thật', en: 'Comparing how likely real events are' },
+        url: 'https://www.youtube.com/watch?v=vzIMEupJsMg' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tính xác suất khi các kết quả có khả năng như nhau', en: 'Probability when outcomes are equally likely' },
+        url: 'https://www.youtube.com/watch?v=IouFp5Sbwbk' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Biến cố chắc chắn, không thể và ngẫu nhiên', en: 'Certain, impossible and random events' },
+        url: 'https://www.youtube.com/watch?v=o18f53YNRwM' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Xác suất đơn giản (Khan Academy, tiếng Anh)', 'Simple probability (Khan Academy)'),
         url: search('Khan Academy simple probability') }

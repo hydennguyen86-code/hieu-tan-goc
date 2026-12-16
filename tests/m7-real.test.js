@@ -27,7 +27,7 @@ test('lesson registers and validates clean', () => {
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
   ['số thập phân hữu hạn', 'số thập phân vô hạn tuần hoàn', 'chu kì', 'độ chính xác', 'số vô tỉ', 'căn bậc hai số học', 'số thực', 'số đối', 'giá trị tuyệt đối']
     .forEach((t) => assert.ok(lesson.terms.some((x) => x.vi === t), 'SGK term present: ' + t));
-  lesson.videos.forEach((v) => assert.equal(v.kind, 'search'));
+  lesson.videos.forEach((v) => require('./helpers').assertVideo(v));
 });
 
 test('picture-first limits (grade 7)', () => {

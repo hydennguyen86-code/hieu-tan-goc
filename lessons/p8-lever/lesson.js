@@ -109,7 +109,15 @@
       q('cánh tay đòn', 'lever arm'), q('moment lực', 'moment of a force'), q('đòn bẩy', 'lever')
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Moment lực và đòn bẩy KHTN 8', 'Moments and levers in Science 8'), url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('KHTN 8 kết nối tri thức moment lực đòn bẩy ứng dụng') },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Ứng dụng đòn bẩy qua kéo, kìm, búa nhổ đinh', en: 'Levers in daily tools: scissors, pliers, claw hammer' },
+        url: 'https://www.youtube.com/watch?v=xzMJU00DHy0' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Điểm tựa và cách đòn bẩy đổi hướng lực', en: 'Fulcrum and how levers change force direction' },
+        url: 'https://www.youtube.com/watch?v=ruXrDHc6JOc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Phân loại đòn bẩy theo vị trí điểm tựa O', en: 'Classifying levers by fulcrum position O' },
+        url: 'https://www.youtube.com/watch?v=3H4YnjGkUnU' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Moment lực và cân bằng đòn bẩy', 'Moments and balance of levers'), url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('moment of force lever perpendicular distance balance') }
     ],
     steps: {

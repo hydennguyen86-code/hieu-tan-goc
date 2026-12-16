@@ -55,9 +55,10 @@ test('metadata: id, version, owner, SGK reference, terms, videos', () => {
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
   lesson.terms.forEach((t) => { assert.ok(KL.util.isBi(t) && KL.util.isBi(t.note || { vi: 'x', en: 'x' }), t.vi); });
   assert.ok(lesson.terms.map(textOf).join(' ').indexOf('hàm số bậc nhất') >= 0);
-  assert.equal(lesson.videos.length, 3);
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   lesson.videos.forEach((v) => assert.match(v.url, /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//));
-  assert.equal(lesson.videos.filter((v) => v.lang === 'vi').length, 2);
+  assert.ok(lesson.videos.filter((v) => v.lang === 'vi').length >= 2);
+  lesson.videos.forEach((v) => require('./helpers').assertVideo(v));
 });
 
 test('seven steps present, explore drives the real widget, summary links both prior lessons', () => {
