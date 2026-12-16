@@ -126,7 +126,7 @@
     'prism-lateral': 'T7-HK-2',   // Sxq hình hộp, lập phương và lăng trụ đứng (PR #46): gắn ô lăng trụ đứng, ô chứa công thức chung
     'ang-pair': 'T7-HH-1', 'ang-bisect': 'T7-HH-1',
     'par-test': 'T7-HH-2', 'par-pairs': 'T7-HH-2',
-    'ang-proof': 'T7-HH-3',
+    'ang-proof': 'T7-HH-3', 'thm-gtkl': 'T7-HH-3', 'thm-proof': 'T7-HH-3',
     'cong-sum': 'T7-HH-4', 'rt-angle': 'T7-HH-4', 'tri-ineq': 'T7-HH-4', 'tri-angle': 'T7-HH-4',
     'cong-case': 'T7-HH-4', 'rt-case': 'T7-HH-4', 'iso-angle': 'T7-HH-4', 'iso-axis': 'T7-HH-4', 'tri-perp': 'T7-HH-4',
     'tm-centroid': 'T7-HH-4', 'tm-bisector': 'T7-HH-4', 'tm-tell': 'T7-HH-4', 'alt-foot': 'T7-HH-4', 'alt-circum': 'T7-HH-4',

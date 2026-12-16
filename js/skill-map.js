@@ -104,7 +104,9 @@
     S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m m3-km-check-err-100m c-mm c-order p-km-m p-error p-yes a-way m3-km-apply-park-loop p-len-order'),
     S('km-unit', 'm3-km', 'chọn đơn vị đo độ dài cho hợp lý', 'choosing a sensible unit of length', 'p-unit p-whatif p-mm p-connect a-sign a-est a-sort a-own'),
     S('sy-axis', 'm3-symmetry', 'đường đối xứng của một hình', 'lines of symmetry of a shape', 'c-most m3-sym-check-whatif-dot p-diag p-error p-size p-many p-total p-grid a-letter m3-sym-apply-butterfly a-cut a-sym-sort'),
-    S('sy-solid', 'm3-symmetry', 'khối lập phương, khối hộp, khối trụ, khối cầu', 'cubes, cuboids, cylinders and spheres', 'c-solid p-solid p-corners a-stack a-own')
+    S('sy-solid', 'm3-symmetry', 'khối lập phương, khối hộp, khối trụ, khối cầu', 'cubes, cuboids, cylinders and spheres', 'c-solid p-solid p-corners a-stack a-own'),
+    S('as-angle', 'm3-angles-shapes', 'góc vuông, góc không vuông và kiểm góc bằng ê ke', 'right angles, other angles and checking with a set square', 'm3as-p1 m3as-p2 m3as-p5 m3as-a1'),
+    S('as-shape', 'm3-angles-shapes', 'đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông', 'corners, sides and angles of triangles, quadrilaterals, rectangles and squares', 'm3as-c1 m3as-p3 m3as-p4 m3as-a2 m3as-a3')
   ];
 
   function T(map) { var o = {}; Object.keys(map).forEach(function (skill) { map[skill].split(' ').forEach(function (q) { o[q] = skill; }); }); return o; }
@@ -589,7 +591,7 @@
     'sm-tools': 'T3-HH-2', 'sm-circle': 'T3-HH-2', 'sm-compose': 'T3-HH-2',
     'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
     'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
-    'sy-solid': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
+    'sy-solid': 'T3-HH-1', 'as-angle': 'T3-HH-1', 'as-shape': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
     'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
     'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
     'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
@@ -784,7 +786,11 @@
     S('s3-ss-safe', 's3-school-safety', 'giữ an toàn ở cầu thang, sân, lớp học', 'staying safe on stairs, in the playground and in class', 's3ss-c1 s3ss-c2 s3ss-p1 s3ss-p2 s3ss-p3 s3ss-p6 s3ss-a1 s3ss-a2 s3ss-a-connect'),
     S('s3-ss-clean', 's3-school-safety', 'giữ vệ sinh lớp học và nhà vệ sinh ở trường', 'keeping the classroom and school toilets clean', 's3ss-p4 s3ss-p5 s3ss-a3 s3ss-a4'),
     S('s3-lp-groups', 's3-local-production', 'phân biệt nông nghiệp, thủ công, công nghiệp qua sản phẩm', 'telling farming, crafts and factory work apart by their products', 's3lp-c1 s3lp-c2 s3lp-p1 s3lp-p3 s3lp-p4 s3lp-a1 s3lp-a-connect s3lp-a4'),
-    S('s3-lp-respect', 's3-local-production', 'dùng tiết kiệm, trân trọng người lao động, giữ môi trường', 'using things carefully, respecting workers, caring for nature', 's3lp-p2 s3lp-p5 s3lp-p6 s3lp-a2 s3lp-a3')
+    S('s3-lp-respect', 's3-local-production', 'dùng tiết kiệm, trân trọng người lao động, giữ môi trường', 'using things carefully, respecting workers, caring for nature', 's3lp-p2 s3lp-p5 s3lp-p6 s3lp-a2 s3lp-a3'),
+    S('s3-ca-join', 's3-community-action', 'chọn hoạt động cộng đồng vừa sức, có ý nghĩa', 'choosing community activities that fit and help', 's3ca-c1 s3ca-p1 s3ca-p2 s3ca-p4 s3ca-a2 s3ca-a3'),
+    S('s3-ca-safe', 's3-community-action', 'giữ an toàn khi tham gia hoạt động cộng đồng', 'staying safe during community activities', 's3ca-p3 s3ca-p5 s3ca-a1'),
+    S('s3-lm-tell', 's3-landmarks', 'phân biệt di tích lịch sử, văn hoá với cảnh quan thiên nhiên', 'telling historic sites from natural landscapes', 's3lm-c1 s3lm-p5 s3lm-a2 s3lm-a3'),
+    S('s3-lm-care', 's3-landmarks', 'cư xử đúng và giữ gìn khi tham quan', 'behaving well and caring for places you visit', 's3lm-p1 s3lm-p2 s3lm-p3 s3lm-p4 s3lm-a1')
   ];
 
   KL.skillMap = { toan1: toan1, tnxh1: tnxh1, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

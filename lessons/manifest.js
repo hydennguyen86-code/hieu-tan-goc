@@ -706,6 +706,22 @@ KL.defineManifest({
     { id: 's3-local-production', grade: 3, subject: 'science', owner: 'Gemini-SGK',
       title: { vi: 'Hoạt động sản xuất nông nghiệp, thủ công và công nghiệp', en: 'Farming, crafts and factory work' },
       ref: { vi: 'TNXH 3 · Bài 9–10', en: 'Nature & Society 3 · Lessons 9–10' },
-      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] }
+      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] },
+    { id: 's3-community-action', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Hoạt động kết nối với cộng đồng', en: 'Joining in with the community' },
+      ref: { vi: 'TNXH 3 · Bài 5', en: 'Nature & Society 3 · Lesson 5' },
+      prerequisites: [], related: ['s3-school-safety', 's3-use-wisely'] },
+    { id: 's3-landmarks', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Di tích lịch sử, văn hoá và cảnh quan thiên nhiên', en: 'Historic sites and natural landscapes' },
+      ref: { vi: 'TNXH 3 · Bài 11', en: 'Nature & Society 3 · Lesson 11' },
+      prerequisites: [], related: ['s3-landforms', 's3-local-production'] },
+    { id: 'm3-angles-shapes', grade: 3, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Góc vuông, góc không vuông; tam giác, tứ giác', en: 'Right angles, other angles; triangles and quadrilaterals' },
+      ref: { vi: 'Toán 3 tập một · Bài 18–19', en: 'Maths 3 Book 1 · Lessons 18–19' },
+      prerequisites: [], related: ['m3-shapes-make', 'm3-perimeter-area'] },
+    { id: 'm7-theorems', grade: 7, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Định lí và chứng minh định lí', en: 'Theorems and proving them' },
+      ref: { vi: 'Toán 7 tập một · Chương III Bài 11', en: 'Maths 7 Book 1 · Chapter III Lesson 11' },
+      prerequisites: ['m7-parallel'], related: ['m7-angles'] }
   ]
 });
