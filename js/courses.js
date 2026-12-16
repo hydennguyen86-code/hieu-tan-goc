@@ -95,7 +95,7 @@
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
       chapters: [
         { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole', 'c8-solutions', 'c8-conservation', 'c8-stoichiometry', 'c8-reaction-rate'] },
-        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases'] }
+        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-oxides', 'c8-salts', 'c8-fertilizers'] }
       ] },
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },

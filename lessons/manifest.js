@@ -762,6 +762,18 @@ KL.defineManifest({
     { id: 'c8-reaction-rate', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
       title: { vi: 'Tốc độ phản ứng và chất xúc tác', en: 'Reaction rate and catalysts' },
       ref: { vi: 'Khoa học tự nhiên 8 · Bài 7', en: 'Natural Science 8 · Lesson 7' },
-      prerequisites: ['c8-reactions'], related: ['p8-thermal-energy'] }
+      prerequisites: ['c8-reactions'], related: ['p8-thermal-energy'] },
+    { id: 'c8-oxides', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Oxide', en: 'Oxides' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 10', en: 'Natural Science 8 · Lesson 10' },
+      prerequisites: ['c8-acids-bases'], related: ['c8-conservation'] },
+    { id: 'c8-salts', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Muối', en: 'Salts' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 11', en: 'Natural Science 8 · Lesson 11' },
+      prerequisites: ['c8-acids-bases', 'c8-oxides'], related: ['c8-solutions'] },
+    { id: 'c8-fertilizers', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Phân bón hoá học', en: 'Chemical fertilizers' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 12', en: 'Natural Science 8 · Lesson 12' },
+      prerequisites: ['c8-salts'], related: ['c8-solutions'] }
   ]
 });
