@@ -822,7 +822,7 @@ test('the animals in the lesson are only hydra, starfish, bee, carp, frog, hen, 
 
 /* ================= nguồn mở đợt 3 (11/12/2026, tự soạn theo picLayering) ================= */
 test('nguồn mở đợt 3: layering check right after the chain with picLayering; roots at the upper edge (phloem carries food down)', () => {
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   const i = blocks.findIndex((b) => b.type === 'check' && b.question.id === 'b7-rep-chk-layering-ring');
   assert.ok(i > 0, 'the check is in step 3');
   assert.equal(blocks[i - 1].type, 'chain');

@@ -76,8 +76,8 @@
         lab(lx, ly, vi, en, INK, 18, anchorEnd ? 'end' : 'start');
     }
     s += tag(104, 50, 187, 62, 'Miệng', 'Mouth', true) + tag(104, 96, 196, 88, 'Hầu', 'Pharynx', true) + tag(104, 140, 197, 128, 'Thực quản', 'Oesophagus', true) +
-      tag(100, 300, 134, 344, 'Ruột già', 'Large intestine', true) + tag(104, 378, 201, 432, 'Hậu môn', 'Anus', true) +
-      tag(300, 168, 272, 214, 'Dạ dày', 'Stomach', false) + tag(300, 266, 248, 340, 'Ruột non', 'Small intestine', false);
+      tag(100, 300, 134, 344, 'Ruột già', ['Large', 'intestine'], true) + tag(104, 378, 201, 432, 'Hậu môn', 'Anus', true) +
+      tag(300, 168, 272, 214, 'Dạ dày', 'Stomach', false) + tag(300, 266, 248, 340, 'Ruột non', ['Small', 'intestine'], false);
     return pic(s, 400);
   })();
 
@@ -91,7 +91,7 @@
     s += tag(140, 28, 166, 56, 'Tuyến nước bọt', 'Salivary glands', true, PURPLE) +
       tag(104, 158, 128, 208, 'Gan', 'Liver', true, '#7c2d12') + tag(104, 236, 156, 247, 'Túi mật', 'Gallbladder', true, GREEN) +
       tag(294, 150, 262, 200, 'Tuyến vị', 'Gastric glands', false, PURPLE) + tag(294, 222, 262, 274, 'Tuỵ', 'Pancreas', false, '#a16207') +
-      tag(294, 300, 228, 354, 'Tuyến ruột', 'Intestinal glands', false, PURPLE);
+      tag(294, 300, 228, 354, 'Tuyến ruột', ['Intestinal', 'glands'], false, PURPLE);
     return pic(s, 400);
   })();
 
@@ -294,7 +294,7 @@
 
   KL.registerLesson({
     id: 'b8-digestion',
-    version: 6,
+    version: 7,
     minutes: 35,
     summary: { vi: 'Nhai cơm thật lâu, con thấy miệng ngọt dần. Vậy bữa cơm đi qua những đâu, biến thành gì, và vào máu ở chỗ nào?', en: 'Chew rice for a long time and it starts to taste sweet. So where does a meal go, what does it become, and where does it enter the blood?' },
 

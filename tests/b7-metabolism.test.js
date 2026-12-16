@@ -17,8 +17,8 @@ const apply = steps.apply.questions;
 
 const same = (a, b, msg) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
 const VN = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
-const textsEn = (s) => [...s.matchAll(/<text class="en"[^>]*>([^<]*)<\/text>/g)].map((r) => r[1]);
-const textsVi = (s) => [...s.matchAll(/<text class="vi"[^>]*>([^<]*)<\/text>/g)].map((r) => r[1]);
+const textsEn = (s) => [...s.matchAll(/<text class="en"[^>]*>((?:[^<]|<\/?tspan[^>]*>)*)<\/text>/g)].map((r) => r[1].replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<\/?tspan[^>]*>/g, ''));   // lines (tspan) joined by a space
+const textsVi = (s) => [...s.matchAll(/<text class="vi"[^>]*>((?:[^<]|<\/?tspan[^>]*>)*)<\/text>/g)].map((r) => r[1].replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<\/?tspan[^>]*>/g, ''));   // lines (tspan) joined by a space
 
 const figures = [];
 (function walk(o, where) {
