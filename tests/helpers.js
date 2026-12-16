@@ -58,4 +58,16 @@ function pathScripts() {
 const PHOTO_SVG = /^<svg viewBox="0 0 400 (?:225|400)" xmlns="http:\/\/www\.w3\.org\/2000\/svg"><image href="img\/ai\/[a-z0-9-]+\/[a-z0-9-]+\.jpg" x="0" y="0" width="400" height="(?:225|400)" preserveAspectRatio="xMidYMid meet"\/><\/svg>$/;
 const isPhoto = (svg) => typeof svg === 'string' && PHOTO_SVG.test(svg);
 
-module.exports = { load, memoryStorage, ROOT, pathScripts, isPhoto };
+/** A lesson video is either a YouTube search link, or (from 2026-12-16) a single watch link checked by oEmbed with its check date. */
+function assertVideo(v) {
+  const assert = require('assert');
+  if (v.kind === 'video') {
+    assert.match(v.verified || '', /^\d{4}-\d{2}-\d{2}$/, 'video needs verified date');
+    assert.match(v.url, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/, 'checked video is one watch link');
+  } else {
+    assert.equal(v.kind, 'search');
+    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/);
+  }
+}
+
+module.exports = { load, memoryStorage, ROOT, pathScripts, isPhoto, assertVideo };

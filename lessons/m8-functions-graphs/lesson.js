@@ -144,12 +144,12 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 8: khái niệm hàm số và đồ thị (Bài 27)', en: 'Vietnamese Maths 8 lessons: functions and their graphs' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('khái niệm hàm số và đồ thị của hàm số toán 8 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Toạ độ của một điểm trên mặt phẳng Oxy', en: 'Coordinates of a point on the plane Oxy' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('toạ độ của một điểm mặt phẳng toạ độ toán 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm hàm số, biến số và cách tính giá trị', en: 'Functions, variables, and evaluating outputs' },
+        url: 'https://www.youtube.com/watch?v=zSCyL2DfvhU' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Biểu diễn điểm và đồ thị hàm số trên mặt phẳng', en: 'Plotting points and function graphs on Oxy' },
+        url: 'https://www.youtube.com/watch?v=gT1lqaUR22s' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Hàm số và đồ thị (tiếng Anh, có phụ đề)', en: 'Functions and graphs (English, subtitled)' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('what is a function coordinate plane graph middle school') }

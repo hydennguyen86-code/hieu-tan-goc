@@ -566,7 +566,7 @@ const strays = [];
   if ('vi' in o || 'en' in o) { bis.push({ where, vi: o.vi, en: o.en }); return; }
   Object.keys(o).forEach((k) => {
     const v = o[k];
-    if (typeof v === 'string' && k !== 'svg' && !['id', 'type', 'kind', 'bucket', 'widget', 'lesson', 'url', 'lang', 'source', 'version'].includes(k)) strays.push(where + '.' + k);
+    if (typeof v === 'string' && k !== 'svg' && !['id', 'type', 'kind', 'bucket', 'widget', 'lesson', 'url', 'lang', 'source', 'verified', 'version'].includes(k)) strays.push(where + '.' + k);
     collect(v, where + '.' + k);
   });
 })(lesson, ID);
@@ -621,8 +621,8 @@ test('units: N for forces and cm for lengths are written next to the numbers in 
 test('lesson shape: id, 35 minutes, steps, terms, 4 videos (2 vi, 2 en) and a link to the friction lesson', () => {
   assert.equal(lesson.id, ID); assert.equal(lesson.minutes, 35);
   assert.equal(lesson.terms.length, 12);
-  assert.equal(lesson.videos.length, 4); same(lesson.videos.map((v) => v.lang), ['vi', 'vi', 'en', 'en']);
-  lesson.videos.forEach((v) => assert.ok(/^https:\/\/www\.youtube\.com\/results\?search_query=/.test(v.url)));
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6); same(lesson.videos.map((v) => v.lang), ['vi', 'vi', 'vi', 'en', 'en']);
+  lesson.videos.forEach((v) => require('./helpers').assertVideo(v));
   same(steps.summary.links.map((l) => l.lesson), ['p7-friction']);
   assert.ok(KL.lessons['p7-friction'] === undefined || KL.lessons['p7-friction'].id === 'p7-friction');
   assert.equal(steps.summary.keyPoints.length, 6);

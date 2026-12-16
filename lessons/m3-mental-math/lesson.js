@@ -169,9 +169,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Tính nhẩm số tròn nghìn', 'Maths 3: mental maths with round thousands (Vietnamese)'),
-        url: search('toán lớp 3 tính nhẩm số tròn nghìn tròn chục nghìn') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cộng nhẩm, trừ nhẩm số tròn chục, tròn trăm', en: 'Adding and subtracting round tens and hundreds in your head' },
+        url: 'https://www.youtube.com/watch?v=Spn28n6ca38' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhân nhẩm số tròn chục, giữ đúng chữ số 0', en: 'Multiplying round tens in your head, keeping the zero' },
+        url: 'https://www.youtube.com/watch?v=HXLTy78XXJE' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chia nhẩm số tròn chục, tròn trăm', en: 'Dividing round tens and hundreds in your head' },
+        url: 'https://www.youtube.com/watch?v=rPq9bBqYc8Y' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Cộng, trừ nhẩm số tròn nghìn (tiếng Anh)', 'Adding and subtracting multiples of 1000 mentally'),
         url: search('mental math adding multiples of 1000 grade 3') }

@@ -94,8 +94,15 @@
     terms: [q('electron lớp ngoài cùng', 'outer-shell electron'), q('ion dương', 'positive ion'), q('ion âm', 'negative ion'),
       q('liên kết ion', 'ionic bond'), q('liên kết cộng hoá trị', 'covalent bond')],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Liên kết ion và cộng hoá trị', 'Ionic and covalent bonds in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=KHTN+7+gioi+thieu+ve+lien+ket+hoa+hoc' },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Muối ăn và nước: liên kết ion khác cộng hoá trị thế nào', en: 'Salt and water: how ionic and covalent bonds differ' },
+        url: 'https://www.youtube.com/watch?v=dgkiFgfPNV4' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Vỏ electron khí hiếm và cách nguyên tử liên kết', en: 'Noble gas shells and how atoms bond' },
+        url: 'https://www.youtube.com/watch?v=dWNoHdwiqlU' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Nhường, nhận hay dùng chung electron', en: 'Giving, taking or sharing electrons' },
+        url: 'https://www.youtube.com/watch?v=C3NR0ch8rSU' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Cặp electron dùng chung', 'Shared electron pairs'),
         url: 'https://www.youtube.com/results?search_query=ionic+covalent+bonds+middle+school+electrons' }
     ],

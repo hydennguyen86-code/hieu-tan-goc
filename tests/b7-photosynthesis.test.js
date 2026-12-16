@@ -636,8 +636,8 @@ test('summary link, apply intro / mission and terms / videos are bilingual', () 
   bi(lesson.summary, 'summary');
   assert.ok(lesson.terms.length >= 10);
   lesson.terms.forEach((t) => { assert.ok(t.vi.trim() && t.en.trim(), 'term'); assert.ok(!VN.test(t.en), t.en); if (t.note) bi(t.note, 'term note'); });
-  assert.equal(lesson.videos.length, 4);
-  lesson.videos.forEach((v) => { bi(v.title, 'video title'); assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/); assert.equal(v.kind, 'search'); });
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
+  lesson.videos.forEach((v) => { bi(v.title, 'video title'); require('./helpers').assertVideo(v); });
 });
 
 /* ================= 4. ids, text, explore ================= */

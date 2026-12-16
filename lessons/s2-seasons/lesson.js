@@ -163,7 +163,15 @@
       { vi: 'thời tiết', en: 'weather' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Các mùa trong năm cho bé', 'Seasons of the year (Vietnamese)'), url: searchUrl('các mùa trong năm tự nhiên và xã hội lớp 2') },
+      { kind: 'video', lang: 'vi', source: 'Trường Tiểu học Bàu Sen  - Phường Chợ Quán', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình chọn trang phục và sinh hoạt theo từng mùa', en: 'Animated guide to dressing and habits by season' },
+        url: 'https://www.youtube.com/watch?v=_TyjMEFfIrQ' },
+      { kind: 'video', lang: 'vi', source: 'Giáo dục số - GDS Media', verified: '2026-12-16',
+        title: { vi: 'Khác biệt bốn mùa miền Bắc và hai mùa miền Nam', en: 'Four northern seasons vs. two southern seasons' },
+        url: 'https://www.youtube.com/watch?v=7z5KRAsKkpc' },
+      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
+        title: { vi: 'Thực hành chọn quần áo, đồ dùng phù hợp từng mùa', en: 'Practicing how to pick clothes and gear by season' },
+        url: 'https://www.youtube.com/watch?v=ZtC088pUFxQ' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Bốn mùa bằng tiếng Anh', 'The four seasons for kids'), url: searchUrl('four seasons for kids') }
     ],
     steps: {

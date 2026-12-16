@@ -693,9 +693,7 @@ test('the safety callout covers lightning and sockets, and the home mission keep
 
 test('videos are search links only, never invented watch URLs', () => {
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/);
-    assert.ok(!/youtube\.com\/watch/.test(v.url));
+    require('./helpers').assertVideo(v);
     assert.ok(v.title.vi && v.title.en);
   });
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));

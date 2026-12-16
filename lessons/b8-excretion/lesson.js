@@ -108,7 +108,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hệ bài tiết ở người (KHTN 8)', 'The human excretory system (Science 8, Vietnamese)'), url: search('hệ bài tiết ở người KHTN 8 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Bệnh về thận, cách phòng tránh và ghép, chạy thận nhân tạo', en: 'Kidney diseases, prevention, dialysis, and transplant' },
+        url: 'https://www.youtube.com/watch?v=CFZ_Z1Op7TQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chức năng hệ bài tiết và cấu tạo hệ bài tiết nước tiểu', en: 'Excretory system functions and urinary tract structure' },
+        url: 'https://www.youtube.com/watch?v=u_-tUT7BMCs' },
+      { kind: 'video', lang: 'vi', source: 'KHTN EduTech', verified: '2026-12-16',
+        title: { vi: 'Mô phỏng 3D bệnh sỏi thận, viêm cầu thận và bảo vệ thận', en: '3D view of kidney stones, nephritis, and kidney care' },
+        url: 'https://www.youtube.com/watch?v=IyOngOZGAmg' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Thận lọc máu như thế nào (tiếng Anh)', 'How do your kidneys work?'), url: search('how do kidneys work urinary system animation') }
     ],
 

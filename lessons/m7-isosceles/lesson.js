@@ -211,6 +211,15 @@
       q('cách đều hai mút', 'equally far from both endpoints')
     ],
     videos: [
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tam giác cân: hai góc ở đáy bằng nhau', en: 'Isosceles triangle: equal base angles' },
+        url: 'https://www.youtube.com/watch?v=TSeeH_2SDls' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhận biết và vẽ tam giác cân, tam giác đều', en: 'Recognising and drawing isosceles and equilateral triangles' },
+        url: 'https://www.youtube.com/watch?v=16U6cdN-5K8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Điểm trên đường trung trực cách đều hai đầu', en: 'A point on the perpendicular bisector is equally far from both ends' },
+        url: 'https://www.youtube.com/watch?v=IMhVtKdJBQ8' },
       video('vi', 'Tam giác cân và đường trung trực của đoạn thẳng', 'Isosceles triangles and perpendicular bisectors (Vietnamese)', 'toán 7 bài 16 tam giác cân đường trung trực của đoạn thẳng kết nối tri thức'),
       video('en', 'Isosceles triangles: base angles and the vertex angle', 'Isosceles triangles: base angles and the vertex angle', 'isosceles triangle base angles theorem proof'),
       video('en', 'Constructing a perpendicular bisector with compass and straightedge', 'Constructing a perpendicular bisector with compass and straightedge', 'perpendicular bisector construction compass straightedge')

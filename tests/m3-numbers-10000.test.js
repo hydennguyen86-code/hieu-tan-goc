@@ -682,8 +682,8 @@ test('lesson passes the app validator and has the expected structure', () => {
   assert.equal(blocks.filter((b) => b.type === 'callout' && b.kind === 'myth').length, 3);
   assert.equal(steps.review.cards.length, 7);
   assert.ok(lesson.terms.length >= 4); lesson.terms.forEach((t, i) => bi(t, 'term ' + i));
-  assert.equal(lesson.videos.length, 4); lesson.videos.forEach((v, i) => { bi(v.title, 'video ' + i); assert.match(v.url, /^https:\/\//); });
-  same(lesson.videos.map((v) => v.lang), ['vi', 'vi', 'en', 'en']);
+  lesson.videos.forEach((v, i) => { bi(v.title, 'video ' + i); require('./helpers').assertVideo(v); });
+  same(lesson.videos.map((v) => v.lang), ['vi', 'vi', 'vi', 'en', 'en']);
   // prerequisite lessons exist in the manifest
   assert.ok(KL.nodeOrder.includes('m3-numbers-10000'));
 });
@@ -694,7 +694,7 @@ function* strings(x, path) {
   else if (Array.isArray(x)) for (let i = 0; i < x.length; i++) yield* strings(x[i], path + '[' + i + ']');
   else if (x && typeof x === 'object') for (const k of Object.keys(x)) yield* strings(x[k], path + '.' + k);
 }
-const SKIP = /\.(id|url|widget|lesson|kind|type|bucket|svg)$|\.source$|\.lang$|\.kind$/;
+const SKIP = /\.(id|url|widget|lesson|kind|type|bucket|svg)$|\.source$|\.lang$|\.kind$|\.verified$/;
 
 test('every text is bilingual: each {vi, en} pair has both, and pictures carry bilingual labels', () => {
   const pairs = [];

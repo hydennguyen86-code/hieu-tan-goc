@@ -87,11 +87,19 @@
       'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),
       q('công tắc', 'switch'), q('chiều dòng điện quy ước', 'conventional current direction')],
-    videos: ['vi', 'en'].map(function (lang) {
-      var title = q('Mạch điện đơn giản và chiều dòng điện', 'Simple circuits and conventional current');
-      return { kind: 'search', lang: lang, source: 'YouTube', title: title,
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(title[lang]) };
-    }),
+    videos: [
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Mạch điện đơn giản và cầu chì, cầu dao, chuông', en: 'Simple circuits, fuses, breakers, and bells' },
+        url: 'https://www.youtube.com/watch?v=0AgudISAmA0' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Dòng điện, nguồn điện, vật dẫn và cách điện', en: 'Electric current, sources, and conductors' },
+        url: 'https://www.youtube.com/watch?v=xRaV84tVNIk' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Thực hành vẽ và lắp mạch điện đơn giản', en: 'Drawing and building simple electric circuits' },
+        url: 'https://www.youtube.com/watch?v=PLlQgzguePE' },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Mạch điện đơn giản và chiều dòng điện', 'Simple circuits and conventional current'),
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Simple circuits and conventional current') }
+    ],
     steps: {
       hook: {
         scenario: q('Con bấm đèn pin mà đèn không sáng. Pin còn tốt, nhưng một đầu lò xo chưa chạm pin.',

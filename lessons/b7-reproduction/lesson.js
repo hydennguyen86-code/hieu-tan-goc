@@ -438,8 +438,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Sinh sản vô tính ở sinh vật (KHTN 7)', 'Asexual reproduction (Science 7, Vietnamese)'), url: search('sinh sản vô tính ở sinh vật KHTN 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Sinh sản hữu tính ở sinh vật (KHTN 7)', 'Sexual reproduction (Science 7, Vietnamese)'), url: search('sinh sản hữu tính ở sinh vật KHTN 7 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Giâm cành, chiết cành, ghép cây: sinh sản vô tính trong vườn', en: 'Cuttings, layering and grafting: asexual reproduction in the garden' },
+        url: 'https://www.youtube.com/watch?v=z6B8_uwJ5ik' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thụ phấn, thụ tinh, tạo hạt và quả', en: 'Pollination, fertilisation, seeds and fruit' },
+        url: 'https://www.youtube.com/watch?v=6WhSlMuOmI8' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Hoa và sinh sản hữu tính ở thực vật, động vật', en: 'Flowers and sexual reproduction in plants and animals' },
+        url: 'https://www.youtube.com/watch?v=k1n-swy9OWQ' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Thụ phấn và thụ tinh ở cây có hoa (tiếng Anh)', 'Pollination and fertilisation in flowering plants'), url: search('pollination and fertilization in flowering plants for students') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Giâm, chiết, ghép cây (tiếng Anh)', 'Plant propagation: cuttings, layering, grafting'), url: search('plant propagation cuttings air layering grafting explained') }
     ],

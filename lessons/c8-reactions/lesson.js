@@ -261,12 +261,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Biến đổi vật lí và biến đổi hoá học (KHTN 8)', en: 'Physical and chemical changes (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('biến đổi vật lí biến đổi hoá học KHTN 8') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Phản ứng toả nhiệt, phản ứng thu nhiệt (KHTN 8)', en: 'Exothermic and endothermic reactions (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('phản ứng toả nhiệt thu nhiệt KHTN 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Dấu hiệu phản ứng hóa học và ứng dụng phản ứng tỏa nhiệt', en: 'Signs of chemical reactions and exothermic uses' },
+        url: 'https://www.youtube.com/watch?v=QqPZPriJWhs' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm phân biệt biến đổi vật lí và hóa học', en: 'Experiments comparing physical and chemical changes' },
+        url: 'https://www.youtube.com/watch?v=bt1Zflvf2uE' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Diễn biến liên kết nguyên tử và năng lượng phản ứng', en: 'Bond breaking, atom rearrangement, and reaction heat' },
+        url: 'https://www.youtube.com/watch?v=4uIUmVHR1mY' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Biến đổi vật lí và hoá học (tiếng Anh)', en: 'Physical and chemical changes explained' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('physical and chemical changes explained for students') }

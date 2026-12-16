@@ -176,7 +176,15 @@
       { vi: 'sơ đồ tách – gộp', en: 'number bond' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Mấy và mấy, toán lớp 1', 'Number bonds (Vietnamese, grade 1)'), url: searchUrl('toán lớp 1 mấy và mấy') },
+      { kind: 'video', lang: 'vi', source: 'HIỂU BÀI – KÍCH HOẠT TƯ DUY', verified: '2026-12-16',
+        title: { vi: 'Tách gộp bọ rùa, bóng, ngón tay và hạt đậu ở nhà', en: 'Split and join objects, fingers, and beans at home' },
+        url: 'https://www.youtube.com/watch?v=VCu83fgx5k4' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tìm hiểu mấy và mấy trong phạm vi 10', en: 'Explore number bonds within 10' },
+        url: 'https://www.youtube.com/watch?v=kHTLlTVEOTo' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Xem tranh nói cách tách và gộp số qua sơ đồ', en: 'Split and join numbers with picture diagrams' },
+        url: 'https://www.youtube.com/watch?v=3T0DMkNhs7A' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tách số bằng tiếng Anh', 'Number bonds for kids'), url: searchUrl('number bonds for kids') }
     ],
     steps: {

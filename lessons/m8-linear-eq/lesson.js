@@ -291,9 +291,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Phương trình bậc nhất một ẩn, Toán 8 kết nối', 'Linear equations in one unknown, Grade 8 (Vietnamese)'), url: search('phương trình bậc nhất một ẩn toán 8 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Quy tắc chuyển vế và quy tắc nhân', 'The transpose rule and the multiplication rule'), url: search('quy tắc chuyển vế quy tắc nhân phương trình lớp 8') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Giải phương trình chứa phân số', 'Solving equations that contain fractions'), url: search('giải phương trình chứa phân số lớp 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Biến đổi phương trình đưa về dạng bậc nhất ax + b = 0', en: 'Reduce equations to linear form ax + b = 0 and solve' },
+        url: 'https://www.youtube.com/watch?v=yegkd6P9LUE' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm phương trình bậc nhất một ẩn và cách giải', en: 'One-variable linear equations and how to solve them' },
+        url: 'https://www.youtube.com/watch?v=_HVNoq3Z5Qo' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhận biết phương trình một ẩn và kiểm tra nghiệm', en: 'Identify one-variable equations and check solutions' },
+        url: 'https://www.youtube.com/watch?v=nRLxiWQ__7k' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Giải phương trình bậc nhất, một ẩn (tiếng Anh)', 'Solving linear equations in one variable (English)'), url: search('solving linear equations in one variable') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Khử mẫu khi giải phương trình (tiếng Anh)', 'Clearing fractions when solving equations (English)'), url: search('clearing fractions solving linear equations') }
     ],

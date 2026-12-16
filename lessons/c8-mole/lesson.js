@@ -233,12 +233,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Mol và tỉ khối của chất khí (KHTN 8)', en: 'The mole and relative density of gases (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('mol và tỉ khối chất khí KHTN 8 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài tập tính số mol, khối lượng, thể tích khí (KHTN 8)', en: 'Practice: moles, mass and gas volume (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('chuyển đổi khối lượng thể tích lượng chất KHTN 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thể tích mol khí và tỉ khối khí trong thực tế', en: 'Molar gas volume and relative gas density in practice' },
+        url: 'https://www.youtube.com/watch?v=tQGhKi0YWiE' },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Hình dung số Avogadro, khối lượng mol và tỉ khối khí', en: 'Visualizing Avogadro\'s number, molar mass, gas density' },
+        url: 'https://www.youtube.com/watch?v=I41i7-l-aEQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm mol, khối lượng mol và đổi số mol sang gam', en: 'Mole concept, molar mass, and mole-mass conversion' },
+        url: 'https://www.youtube.com/watch?v=a2_NM-cjybA' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Mol là gì? (tiếng Anh)', en: 'What is a mole? Explained' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('what is a mole chemistry explained for students') }

@@ -69,7 +69,15 @@
       q('đồng bằng', 'plain'), q('cao nguyên', 'plateau'), q('sông', 'river'), q('hồ', 'lake'), q('biển', 'sea')
     ],
     videos: [
-      search('vi', q('Bề mặt Trái Đất lớp 3', 'Earth’s surface in Vietnamese'), 'Kết nối tri thức TNXH 3 Bài 28 Bề mặt Trái Đất'),
+      { kind: 'video', lang: 'vi', source: 'Nguyễn Hồng Vân', verified: '2026-12-16',
+        title: { vi: 'Đại dương rộng hơn đất liền; núi, đồng bằng, sông, hồ', en: 'Oceans are bigger than land; mountains, plains, rivers, lakes' },
+        url: 'https://www.youtube.com/watch?v=zg0sUnfrU98' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Núi, đồi, đồng bằng, cao nguyên khác nhau thế nào', en: 'How mountains, hills, plains and plateaus differ' },
+        url: 'https://www.youtube.com/watch?v=13oQWVEeOek' },
+      { kind: 'video', lang: 'vi', source: 'Tech12h - Kênh học tập tốt nhất', verified: '2026-12-16',
+        title: { vi: 'Tóm tắt các dạng đất và nước trên Trái Đất', en: 'A short summary of land and water on Earth' },
+        url: 'https://www.youtube.com/watch?v=zGWRnlW4Qr8' },
       search('en', q('Các dạng địa hình', 'Landforms and water for kids'), 'mountain hill plain plateau river lake geography for kids')
     ],
     steps: {

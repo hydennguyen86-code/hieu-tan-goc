@@ -755,11 +755,9 @@ test('explore: the widget and four tasks that the widget can report (same, mixed
 });
 
 test('videos: all of kind "search", real YouTube search urls, bilingual titles', () => {
-  assert.equal(lesson.videos.length, 4);
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search');
-    assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query='), v.url);
-    assert.ok(decodeURIComponent(v.url.split('=')[1]).trim().length > 10);
+    require('./helpers').assertVideo(v);
     assert.ok(['vi', 'en'].includes(v.lang));
     bi(v.title, 'video title');
   });

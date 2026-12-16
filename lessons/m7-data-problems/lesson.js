@@ -128,8 +128,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Phân tích và xử lí dữ liệu (Toán 7 Kết nối tri thức)', 'Analysing data (Grade 7, Vietnamese)'),
-        url: search('phân tích và xử lí dữ liệu toán 7 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Dùng biểu đồ quạt để giải bài toán thực tế', en: 'Using a pie chart to solve real problems' },
+        url: 'https://www.youtube.com/watch?v=cOSYQDBxMHI' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đọc xu hướng tăng giảm trên biểu đồ đoạn thẳng', en: 'Reading rises and falls on a line graph' },
+        url: 'https://www.youtube.com/watch?v=fM4xH68gggc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đọc biểu đồ quạt và lập bảng phần trăm', en: 'Reading a pie chart and making a percentage table' },
+        url: 'https://www.youtube.com/watch?v=Sh_KnPK6dfU' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Biểu đồ gây hiểu lầm (tiếng Anh)', 'Misleading graphs explained (English)'),
         url: search('misleading graphs truncated axis') }
     ],

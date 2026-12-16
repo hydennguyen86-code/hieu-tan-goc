@@ -99,7 +99,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.equal(practice.length, 7);
   assert.equal(apply.length, 3);
   assert.equal(steps.summary.keyPoints.length, 5);
-  assert.equal(lesson.videos.length, 4);
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
 });
 
 test('manifest: grade 6 biology, needs b6-cells', () => {
@@ -155,7 +155,7 @@ test('terms exist in both languages and include the textbook words', () => {
 
 /* ================= 2. both languages everywhere, number formats, nothing scary ================= */
 test('every string has both vi and en, `en` has no Vietnamese letters, decimals follow each language', () => {
-  const plainKeys = new Set(['id', 'kind', 'lang', 'source', 'url', 'svg', 'widget', 'type', 'lesson', 'bucket']);
+  const plainKeys = new Set(['id', 'kind', 'lang', 'source', 'verified', 'url', 'svg', 'widget', 'type', 'lesson', 'bucket']);
   (function walk(o, where) {
     if (!o || typeof o !== 'object') return;
     if ('vi' in o || 'en' in o) { assert.equal(typeof o.vi, 'string', where + ' vi'); assert.equal(typeof o.en, 'string', where + ' en'); return; }

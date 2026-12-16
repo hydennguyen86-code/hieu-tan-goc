@@ -155,12 +155,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Cơ quan tiêu hoá (Tự nhiên và Xã hội 3)', 'The digestive system (Nature and Society 3, Vietnamese)'),
-        url: searchUrl('cơ quan tiêu hoá tự nhiên và xã hội lớp 3') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Hành trình của thức ăn trong cơ thể (hoạt hình)', 'The journey of food through the body (cartoon, Vietnamese)'),
-        url: searchUrl('hành trình của thức ăn trong cơ thể hoạt hình cho bé') },
+      { kind: 'video', lang: 'vi', source: 'LÂM THẢO TIỂU HỌC', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình: thức ăn đi qua miệng, dạ dày, ruột', en: 'Cartoon: food through the mouth, stomach and intestines' },
+        url: 'https://www.youtube.com/watch?v=XjEG4dtx77I' },
+      { kind: 'video', lang: 'vi', source: 'Kênh Ba Mẹ Học Sinh Tiểu Học', verified: '2026-12-16',
+        title: { vi: 'Hành trình của miếng ăn trong ống tiêu hoá', en: 'The journey of a bite of food through the gut' },
+        url: 'https://www.youtube.com/watch?v=5jtWIyWITx0' },
+      { kind: 'video', lang: 'vi', source: 'Hoạt Hình Khám Phá Khoa Học Cùng Dr.Binocs', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình: nước bọt, gan, tuỵ, ruột làm gì', en: 'Cartoon: what saliva, liver, pancreas and intestines do' },
+        url: 'https://www.youtube.com/watch?v=SXh_1bl72WU' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Hệ tiêu hoá cho thiếu nhi (tiếng Anh)', 'The digestive system for kids (English)'),
         url: searchUrl('digestive system for kids') }

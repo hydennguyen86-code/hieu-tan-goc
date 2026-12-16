@@ -347,8 +347,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hệ hô hấp ở người (KHTN 8)', 'The human respiratory system (Science 8, Vietnamese)'), url: search('hệ hô hấp ở người KHTN 8') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Cơ hoành và cử động hô hấp', 'The diaphragm and breathing movements (Vietnamese)'), url: search('cơ hoành hít vào thở ra mô hình bình chuông') },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Hành trình khí thở, trao đổi khí và phòng bệnh phổi', en: 'Airway journey, gas exchange, and lung disease safety' },
+        url: 'https://www.youtube.com/watch?v=wV5C9zlVeUs' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cấu tạo các cơ quan và chức năng của hệ hô hấp', en: 'Organs, structure, and functions of human breathing' },
+        url: 'https://www.youtube.com/watch?v=YEASC27dLp4' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Các bệnh đường hô hấp và tác hại của khói thuốc lá', en: 'Respiratory diseases and harms of tobacco smoke' },
+        url: 'https://www.youtube.com/watch?v=-GFkIAxwcQ4' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Phổi làm việc thế nào (tiếng Anh)', 'How do the lungs work?'), url: search('how do lungs work diaphragm alveoli gas exchange') }
     ],
 

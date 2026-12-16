@@ -263,8 +263,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Sự lớn lên và sinh sản của tế bào (KHTN 6)', 'How cells grow and divide (Science 6, Vietnamese)'), url: search('sự lớn lên và sinh sản của tế bào KHTN 6 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Tế bào phân chia dưới kính hiển vi', 'Cells dividing under a microscope (Vietnamese)'), url: search('tế bào phân chia dưới kính hiển vi') },
+      { kind: 'video', lang: 'vi', source: 'Chuyên Sinh', verified: '2026-12-16',
+        title: { vi: 'Tế bào lớn lên, phân chia 2ⁿ và giúp cơ thể trưởng thành', en: 'Cell growth, 2^n division, and how bodies grow and heal' },
+        url: 'https://www.youtube.com/watch?v=WGn_I2jMOAs' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Quá trình lớn lên, phân chia và ý nghĩa với cơ thể sống', en: 'Cell growth, division steps, and role in body growth' },
+        url: 'https://www.youtube.com/watch?v=kQT5EX9oVbg' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhân chia trước, tế bào chất chia sau và ý nghĩa phân chia', en: 'Nucleus then cytoplasm division and growth significance' },
+        url: 'https://www.youtube.com/watch?v=UdAzq2FogzM' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tế bào phân chia (tiếng Anh, cho học sinh)', 'Cell division for kids'), url: search('cell division for kids') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tế bào phân chia quay nhanh (tiếng Anh)', 'Cell division time-lapse'), url: search('cell division time lapse microscope') }
     ],

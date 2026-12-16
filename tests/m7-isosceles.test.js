@@ -28,8 +28,7 @@ test('lesson registers, validates clean and carries the bumped version', () => {
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'), 'both languages');
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search', 'no invented video ids');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/);
+    require('./helpers').assertVideo(v);
     assert.ok(v.title.vi && v.title.en, 'video title bilingual');
   });
 });

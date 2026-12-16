@@ -251,7 +251,15 @@
       { vi: 'đàn hồi', en: 'elastic', note: q('kéo giãn rồi trở lại hình cũ', 'stretches and returns to its old shape') }
     ],
     videos: [
-      search('vi', q('Tính chất của vật liệu quanh em', 'Common materials in Vietnamese'), 'tính chất vật liệu gỗ nhựa kim loại thuỷ tinh cho trẻ em'),
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Gỗ, nhựa, cao su, thuỷ tinh, kim loại: chọn đồ dùng theo tính chất', en: 'Wood, plastic, rubber, glass, metal: choosing by property' },
+        url: 'https://www.youtube.com/watch?v=yCuFa-lHlCM' },
+      { kind: 'video', lang: 'vi', source: 'Lớp Học Trực Quan', verified: '2026-12-16',
+        title: { vi: 'Thả đồ vật vào nước: vật nào nổi, vật nào chìm', en: 'Dropping things in water: which float, which sink' },
+        url: 'https://www.youtube.com/watch?v=bQ6nYubH7-8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chiếu đèn để biết vật nào cho ánh sáng đi qua', en: 'Shining a torch to see which things let light through' },
+        url: 'https://www.youtube.com/watch?v=ddaWebWQ8iU' },
       search('en', q('Thí nghiệm nổi và chìm', 'Floating and sinking'), 'floating and sinking experiment for kids materials properties')
     ],
     steps: {

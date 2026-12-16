@@ -44,14 +44,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Định lí Pythagore và ứng dụng",
-          "en": "Pythagoras’ theorem"
+          "vi": "Vận dụng định lí Pythagore đo độ dài và khoảng cách",
+          "en": "Apply the Pythagorean theorem to real-life distances"
         },
-        "url": "https://www.youtube.com/results?search_query=%C4%90%E1%BB%8Bnh%20l%C3%AD%20Pythagore%20v%C3%A0%20%E1%BB%A9ng%20d%E1%BB%A5ng"
+        "url": "https://www.youtube.com/watch?v=SA6AEkZpPb8"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Định lí Pythagore thuận và đảo trong tam giác vuông",
+          "en": "Pythagorean theorem and its converse in right triangles"
+        },
+        "url": "https://www.youtube.com/watch?v=_Z5XDBxQPA4"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Thực hành tính chiều cao và khoảng cách bằng Pythagore",
+          "en": "Practice finding real-world heights with Pythagoras"
+        },
+        "url": "https://www.youtube.com/watch?v=f5O_OTCRMA8"
       },
       {
         "kind": "search",

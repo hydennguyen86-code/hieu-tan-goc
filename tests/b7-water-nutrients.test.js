@@ -285,9 +285,7 @@ test('numbers follow Vietnamese house style and English stays free of diacritics
 test('videos are search links only, never invented video ids', () => {
   assert.ok(L.videos.length >= 3, 'the book asks the child to look things up');
   L.videos.forEach((v) => {
-    assert.equal(v.kind, 'search', (v.title.vi || '') + ' must be a search, not a claimed video');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=\S+$/);
-    assert.ok(!/youtu\.be\/|watch\?v=/.test(v.url), 'no invented watch url: ' + v.url);
+    require('./helpers').assertVideo(v);
     assert.ok((v.lang === 'vi' || v.lang === 'en') && v.title.vi && v.title.en, 'each video says what to look for in both languages');
   });
   assert.ok(L.videos.some((v) => v.lang === 'vi') && L.videos.some((v) => v.lang === 'en'), 'both a Vietnamese and an English search');

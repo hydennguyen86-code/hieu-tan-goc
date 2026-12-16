@@ -149,8 +149,15 @@
       Object.assign(b('ít nhất', 'least'), { note: b('mục có con số bé nhất khi so hết các hàng', 'the item with the smallest number in the table') })
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: b('Nhận xét bảng số liệu lớp 3', 'Grade 3: conclusions from a data table (Vietnamese)'),
-        url: search('toán lớp 3 bảng số liệu nhận xét kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Ngày Xưa', verified: '2026-12-16',
+        title: { vi: 'Tự khảo sát, lập bảng số liệu rồi nêu nhận xét', en: 'Doing a survey, making a table and commenting on it' },
+        url: 'https://www.youtube.com/watch?v=jlE1j0D_zQc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đọc bảng số liệu: nhiều nhất, ít nhất, hơn kém bao nhiêu', en: 'Reading a table: most, least, how many more' },
+        url: 'https://www.youtube.com/watch?v=Ny-DhUw1wnA' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Chữa bài so sánh và tính tổng từ bảng số liệu', en: 'Comparing and adding from a data table, worked exercises' },
+        url: 'https://www.youtube.com/watch?v=hSmz_aLJUSk' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: b('So sánh số liệu trong bảng (tiếng Anh)', 'Comparing data in a table'),
         url: search('grade 3 compare data in a table most least how many more') }
     ],

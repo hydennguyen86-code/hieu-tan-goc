@@ -95,7 +95,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hệ thần kinh và các giác quan ở người (KHTN 8)', 'Human nervous system and senses (Science 8, Vietnamese)'), url: search('hệ thần kinh và các giác quan KHTN 8 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cấu tạo mắt và cách phòng bệnh, tật khúc xạ', en: 'Eye structure and preventing vision disorders' },
+        url: 'https://www.youtube.com/watch?v=-piOGPlwQz0' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Hệ thần kinh và tác hại của chất gây nghiện', en: 'Nervous system and effects of addictive substances' },
+        url: 'https://www.youtube.com/watch?v=VvB_3ZF6lPY' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cấu tạo tai, cơ chế nghe và bệnh về thính giác', en: 'Ear structure, hearing mechanism, and ear diseases' },
+        url: 'https://www.youtube.com/watch?v=vTpNil99wBo' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Hệ thần kinh, mắt và tai hoạt động thế nào (tiếng Anh)', 'How the nervous system, eye and ear work'), url: search('how the nervous system eye and ear work animation') }
     ],
 

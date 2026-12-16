@@ -358,8 +358,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Cảm ứng ở sinh vật (KHTN 7)', 'Responses in living things (Science 7, Vietnamese)'), url: search('cảm ứng ở sinh vật KHTN 7') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Tập tính ở động vật (KHTN 7)', 'Animal behaviour (Science 7, Vietnamese)'), url: search('tập tính ở động vật KHTN 7') },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Dùng cảm ứng khi trồng trọt, huấn luyện vật nuôi', en: 'Using responses in farming and training pets' },
+        url: 'https://www.youtube.com/watch?v=D1-1w7A3uFE' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm: cây hướng sáng, hướng nước, hướng tiếp xúc', en: 'Experiment: plants grow towards light, water and touch' },
+        url: 'https://www.youtube.com/watch?v=Jck6peR506o' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Cảm ứng và tập tính bẩm sinh, học được', en: 'Responses and inborn or learned behaviour' },
+        url: 'https://www.youtube.com/watch?v=scGFxI0MSes' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tính hướng ở thực vật (tiếng Anh)', 'Plant tropisms explained'), url: search('plant tropisms phototropism time lapse for students') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Tập tính bẩm sinh và học được (tiếng Anh)', 'Innate and learned behaviour in animals'), url: search('innate and learned behaviour animals for students') }
     ],

@@ -136,12 +136,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Cơ quan thần kinh (Tự nhiên và Xã hội 3)', 'The nervous system (Nature and Society 3, Vietnamese)'),
-        url: searchUrl('cơ quan thần kinh tự nhiên và xã hội lớp 3') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Chăm sóc, bảo vệ cơ quan thần kinh (lớp 3)', 'Caring for the nervous system (grade 3, Vietnamese)'),
-        url: searchUrl('chăm sóc bảo vệ cơ quan thần kinh lớp 3') },
+      { kind: 'video', lang: 'vi', source: 'Trường Tiểu học Bàu Sen  - Phường Chợ Quán', verified: '2026-12-16',
+        title: { vi: 'Não và dây thần kinh nhận tin, ra lệnh cho cơ thể', en: 'The brain and nerves take in messages and give orders' },
+        url: 'https://www.youtube.com/watch?v=0teK-yBjmx0' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Não, tuỷ sống và dây thần kinh', en: 'Brain, spinal cord and nerves' },
+        url: 'https://www.youtube.com/watch?v=eRosQ4mpxiU' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Ngủ đủ, vui vẻ, đội mũ bảo hiểm để bảo vệ não', en: 'Sleep, a happy mood and a helmet protect the brain' },
+        url: 'https://www.youtube.com/watch?v=yO0K4tb47cM' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Hệ thần kinh cho thiếu nhi (tiếng Anh)', 'The nervous system for kids (English)'),
         url: searchUrl('nervous system for kids') }
