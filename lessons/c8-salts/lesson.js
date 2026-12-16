@@ -14,12 +14,12 @@
     '<text x="144" y="102" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text>' +
     T(103, 152, 'Thay H⁺ bằng Na⁺', 'Swap H⁺ for Na⁺', { size: 18, weight: 700, fill: '#1d4ed8' }) +
     '<rect x="206" y="14" width="182" height="196" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
-    '<g class="ion-na"><circle cx="242" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="242" y="70" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="800">Na⁺</text></g>' +
-    '<g class="ion-na"><circle cx="297" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="297" y="70" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="800">Na⁺</text></g>' +
-    '<g class="ion-na"><circle cx="352" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="352" y="70" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="800">Na⁺</text></g>' +
-    '<g class="ion-cl"><circle cx="242" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="242" y="122" text-anchor="middle" fill="#14532d" font-size="15" font-weight="800">Cl⁻</text></g>' +
-    '<g class="ion-cl"><circle cx="297" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="297" y="122" text-anchor="middle" fill="#14532d" font-size="15" font-weight="800">Cl⁻</text></g>' +
-    '<g class="ion-cl"><circle cx="352" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="352" y="122" text-anchor="middle" fill="#14532d" font-size="15" font-weight="800">Cl⁻</text></g>' +
+    '<g class="ion-na"><circle cx="242" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="242" y="70" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text></g>' +
+    '<g class="ion-na"><circle cx="297" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="297" y="70" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text></g>' +
+    '<g class="ion-na"><circle cx="352" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="352" y="70" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text></g>' +
+    '<g class="ion-cl"><circle cx="242" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="242" y="122" text-anchor="middle" fill="#14532d" font-size="18" font-weight="800">Cl⁻</text></g>' +
+    '<g class="ion-cl"><circle cx="297" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="297" y="122" text-anchor="middle" fill="#14532d" font-size="18" font-weight="800">Cl⁻</text></g>' +
+    '<g class="ion-cl"><circle cx="352" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="352" y="122" text-anchor="middle" fill="#14532d" font-size="18" font-weight="800">Cl⁻</text></g>' +
     T(297, 156, '3 Na⁺ và 3 Cl⁻', '3 Na⁺ and 3 Cl⁻', { size: 18, weight: 700, fill: '#15803d' }),
     224
   );
@@ -63,7 +63,7 @@
   /* 4. Summary figure */
   var picSummary = card(
     '<rect x="16" y="10" width="368" height="54" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 32, 'Muối: Kim loại (NH₄⁺) + Gốc acid', 'Salt: Metal (NH₄⁺) + Acid radical', { size: 17, weight: 800, fill: '#1d4ed8' }) +
+    T(200, 32, 'Muối: Kim loại (NH₄⁺) + Gốc acid', 'Salt: Metal (NH₄⁺) + Acid radical', { size: 18, weight: 800, fill: '#1d4ed8' }) +
     '<rect x="12" y="78" width="182" height="120" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
     T(103, 108, 'Dễ tan (t)', 'Soluble (t)', { size: 18, weight: 800, fill: '#15803d' }) +
     '<text x="103" y="174" text-anchor="middle" fill="#334155" font-size="18" font-weight="700">NO₃⁻, Na⁺, K⁺</text>' +

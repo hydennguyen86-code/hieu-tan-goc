@@ -11,7 +11,7 @@
     '<text x="72" y="103" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Ca</text>' +
     '<circle class="elem-oxide" cx="134" cy="96" r="22" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>' +
     '<text x="134" y="103" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="800">O</text>' +
-    T(103, 152, '2 nguyên tố: Oxide', '2 elements: Oxide', { size: 16, weight: 700, fill: '#15803d' }) +
+    T(103, 152, '2 nguyên tố: Oxide', '2 elements: Oxide', { size: 18, weight: 700, fill: '#15803d' }) +
     '<rect x="208" y="14" width="178" height="196" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>' +
     '<text x="297" y="46" text-anchor="middle" fill="#b91c1c" font-size="24" font-weight="800">NaOH</text>' +
     '<circle class="elem-nonoxide" cx="245" cy="96" r="20" fill="#fde68a" stroke="#d97706" stroke-width="2"/>' +
@@ -20,7 +20,7 @@
     '<text x="297" y="102" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="800">O</text>' +
     '<circle class="elem-nonoxide" cx="349" cy="96" r="20" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
     '<text x="349" y="102" text-anchor="middle" fill="#334155" font-size="18" font-weight="800">H</text>' +
-    T(297, 152, '3 nguyên tố: Không', '3 elements: No', { size: 16, weight: 700, fill: '#b91c1c' }),
+    T(297, 152, '3 nguyên tố: Không', '3 elements: No', { size: 18, weight: 700, fill: '#b91c1c' }),
     224
   );
 

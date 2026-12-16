@@ -5,7 +5,7 @@
 
   function dot(cx, cy, sign, color, cls) {
     return '<circle class="' + cls + '" cx="' + cx + '" cy="' + cy + '" r="10" fill="' + color + '"/>' +
-      '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">' + sign + '</text>';
+      '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">' + sign + '</text>';
   }
 
   /* 1. Hook figure: plastic comb attracting small paper scraps */

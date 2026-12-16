@@ -97,7 +97,7 @@
       rows.forEach(function (r) {
         board.appendChild(el('text', { x: 144, y: r.y + 22, fill: r.txt, 'font-size': 18, 'font-weight': 800 }, [r.label]));
         board.appendChild(el('rect', { x: 204, y: r.y, width: r.pct * scale, height: 28, rx: 6, fill: r.fill }));
-        board.appendChild(el('text', { x: 212 + r.pct * scale, y: r.y + 21, fill: '#0f172a', 'font-size': 16, 'font-weight': 700 }, [r.pct + '% (' + r.kg + ' kg)']));
+        board.appendChild(el('text', { x: 212 + r.pct * scale, y: r.y + 21, fill: '#0f172a', 'font-size': 18, 'font-weight': 700 }, [r.pct + '% (' + r.kg + ' kg)']));
       });
 
       KL.ui.clear(readout);

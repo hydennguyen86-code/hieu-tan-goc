@@ -130,8 +130,8 @@
       board.appendChild(el('rect', { x: 166, y: 26, width: 234, height: 158, rx: 12, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 2 }));
       board.appendChild(el('text', { x: 283, y: 62, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 24, 'font-weight': 800 }, [f]));
       board.appendChild(el('text', { x: 283, y: 92, 'text-anchor': 'middle', fill: '#334155', 'font-size': 18, 'font-weight': 700 }, [nm.en]));
-      board.appendChild(el('rect', { x: 184, y: 114, width: 198, height: 54, rx: 10, fill: lbl.fill, stroke: lbl.stroke, 'stroke-width': 2 }));
-      board.appendChild(svg.biText(283, 136, { vi: lbl.vi, en: lbl.en }, { size: 17, weight: 700, fill: lbl.text }));
+      board.appendChild(el('rect', { x: 170, y: 114, width: 226, height: 54, rx: 10, fill: lbl.fill, stroke: lbl.stroke, 'stroke-width': 2 }));
+      board.appendChild(svg.biText(283, 136, { vi: lbl.vi, en: lbl.en }, { size: 18, weight: 700, fill: lbl.text }));
 
       KL.ui.clear(readout);
       readout.appendChild(bi({
