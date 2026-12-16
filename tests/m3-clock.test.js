@@ -166,7 +166,7 @@ test('no emoji, no fetch, only youtube search links', () => {
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 6, idea only; see docs/spec-lop3/m3-clock.md). */
 test('nguồn mở đợt 3: two 5-minute timeline questions, answers recomputed, ticks match the times', () => {
   const s = lesson.steps;
-  assert.equal(lesson.version, 7);
+  assert.equal(lesson.version, 8);
   const p = s.practice.questions.map((x) => x.id), a = s.apply.questions.map((x) => x.id);
   assert.equal(p[p.indexOf('m3-clk-whatif-start') - 1], 'p-dur');
   assert.equal(a[a.indexOf('m3-clk-apply-art-timeline') - 1], 'a-school');

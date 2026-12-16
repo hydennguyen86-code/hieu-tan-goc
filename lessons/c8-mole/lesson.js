@@ -82,7 +82,9 @@
     D.sack(330, 112, 84, 92, '#fde68a', '#a16207') + subText(330, 92, [['N', false], ['A', true]], 22, '#78350f') +
     lab(70, 148, '1 tá', '1 dozen', INK, 19) + lab(200, 148, '1 ram giấy', '1 ream', INK, 19) + lab(330, 148, '1 mol', '1 mol', PURPLE, 19) +
     lab(70, 196, '12 quả', '12 eggs', TEAL, 18) + lab(200, 196, '500 tờ', '500 sheets', TEAL, 18) +
-    lab(330, 196, '6,022 × 10²³ hạt', '6.022 × 10²³ particles', PURPLE, 18), 228);
+    /* English on two lines: one line runs past the right edge */
+    '<g class="bi-svg"><text class="vi" x="330" text-anchor="middle" fill="' + PURPLE + '" font-weight="700" y="196" font-size="18">6,022 × 10²³ hạt</text>' +
+    '<text class="en" x="330" text-anchor="middle" fill="' + PURPLE + '" font-weight="700" y="215" font-size="14"><tspan x="330">6.022 × 10²³</tspan><tspan x="330" dy="16">particles</tspan></text></g>', 244);
 
   var picSacks = pic(
     D.sack(105, 150, 140, 116, '#fef3c7', '#a16207') + D.sack(295, 150, 140, 116, '#fef3c7', '#a16207') +
@@ -215,7 +217,7 @@
 
   KL.registerLesson({
     id: 'c8-mole',
-    version: 5,
+    version: 6,
     minutes: 40,
     summary: { vi: 'Nguyên tử nhỏ đến mức không ai đếm từng hạt được. Nhà hoá học đếm theo từng "gói" rất lớn gọi là mol, rồi cân và đo thể tích.', en: 'Atoms are far too small to count one by one. Chemists count them in huge "packets" called moles, then weigh them and measure volumes.' },
 

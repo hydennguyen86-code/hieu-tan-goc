@@ -51,12 +51,12 @@
   }
 
   /* Figure 1: the face of the clock, 8:45 */
-  var figFace = '<svg viewBox="0 0 400 572" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="572" fill="#f8fafc"/>' + clockG(200, 174, 120, 8 * 60 + 45, { num: 22, minSize: 22 }) +
-    T(200, 344, 'Kim ngắn chỉ giờ', 'Short hand: hours', { size: 22, weight: 800, fill: DORANGE }) +
-    T(200, 396, 'Kim dài chỉ phút', 'Long hand: minutes', { size: 22, weight: 800, fill: DBLUE }) +
-    T(200, 448, 'Mỗi số: 5 phút', 'Each number: 5 minutes', { size: 22, weight: 700, fill: INK }) +
-    T(200, 500, 'Mỗi vạch nhỏ: 1 phút', 'Each small tick: 1 minute', { size: 22, weight: 700, fill: INK }) +
-    T(200, 548, '8 giờ 45 phút', '8:45', { size: 26, weight: 800, fill: INK }) +
+  var figFace = '<svg viewBox="0 0 400 592" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="592" fill="#f8fafc"/>' + clockG(200, 174, 120, 8 * 60 + 45, { num: 22, minSize: 22 }) +
+    T(200, 358, 'Kim ngắn chỉ giờ', 'Short hand: hours', { size: 22, weight: 800, fill: DORANGE }) +
+    T(200, 408, 'Kim dài chỉ phút', 'Long hand: minutes', { size: 22, weight: 800, fill: DBLUE }) +
+    T(200, 458, 'Mỗi số: 5 phút', 'Each number: 5 minutes', { size: 22, weight: 700, fill: INK }) +
+    T(200, 508, 'Mỗi vạch nhỏ: 1 phút', 'Each small tick: 1 minute', { size: 22, weight: 700, fill: INK }) +
+    T(200, 556, '8 giờ 45 phút', '8:45', { size: 26, weight: 800, fill: INK }) +
     '</svg>';
 
   /* Figure (why, with the month tip): days in each month (3×4 card grid for crisp 400px readability) */
@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'm3-clock',
-    version: 7,
+    version: 8,
     minutes: 25,
     summary: q('Lúc 6 giờ 30, kim ngắn chỉ ở đâu? Đọc đồng hồ đến từng phút, tính thời gian và đọc lịch.', 'At 6:30, where is the short hand? Read a clock to the minute, work out how long things take, and read a calendar.'),
 
