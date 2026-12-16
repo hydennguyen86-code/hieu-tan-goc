@@ -152,13 +152,17 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   /** STRING version of biText for static SVG figures written as strings in lesson.js (no DOM needed):
-   *  KL.svg.t(120, 40, 'Lực kéo', 'Pull', { size: 16, anchor: 'middle', fill: '#2563eb', weight: 700 }) */
+   *  KL.svg.t(120, 40, 'Lực kéo', 'Pull', { size: 16, anchor: 'middle', fill: '#2563eb', weight: 700 })
+   *  vi and en may each be an array of lines when a label is too long for one line inside the picture: ['Large', 'intestine']. */
   function t(x, y, vi, en, opts) {
     opts = opts || {};
     var size = opts.size || 16;
     var a = ' x="' + x + '" text-anchor="' + (opts.anchor || 'middle') + '"' + (opts.fill ? ' fill="' + opts.fill + '"' : '') + (opts.weight ? ' font-weight="' + opts.weight + '"' : '');
-    var out = '<g class="bi-svg"><text' + (en && en !== vi ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + esc(vi) + '</text>';
-    if (en && en !== vi) out += '<text class="en"' + a + ' y="' + (y + Math.round(size * 1.05)) + '" font-size="' + Math.round(size * 0.8) + '">' + esc(en) + '</text>';
+    var two = !!en && en !== vi, enSize = Math.round(size * 0.8);
+    var lines = function (s, px) { return Array.isArray(s) ? s.map(function (line, i) { return '<tspan x="' + x + '"' + (i ? ' dy="' + Math.round(px * 1.15) + '"' : '') + '>' + esc(line) + '</tspan>'; }).join('') : esc(s); };
+    var below = Array.isArray(vi) ? (vi.length - 1) * Math.round(size * 1.15) : 0;   // the English starts under the last Vietnamese line
+    var out = '<g class="bi-svg"><text' + (two ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + lines(vi, size) + '</text>';
+    if (two) out += '<text class="en"' + a + ' y="' + (y + below + Math.round(size * 1.05)) + '" font-size="' + enSize + '">' + lines(en, enSize) + '</text>';
     return out + '</g>';
   }
 
@@ -193,7 +197,7 @@
   /** EN mode hides the Vietnamese line of a label pair (<g class="bi-svg"><text class="vi"/><text class="en"/></g>, from
    *  KL.svg.t, biText or written out in lesson.js). Its English line was drawn one line lower and lighter, as a subtitle, so
    *  in EN mode it sat low in its box with a gap above. Here each English line learns where its Vietnamese line is
-   *  (--en-up) and how bold it is (--en-w); css/app.css uses them only in EN mode. The font size stays, so no label gets wider. */
+   *  (--en-up) and how bold it is (--en-w); css/app.css uses them only in EN mode. fitEn below then sets its size. */
   function pairLabels(node) {
     if (!node || !node.querySelectorAll) return;
     var groups = node.matches && node.matches('g.bi-svg') ? [node] : node.querySelectorAll('g.bi-svg');
@@ -206,7 +210,47 @@
       var w = vi.getAttribute('font-weight');
       if (w && !en.getAttribute('font-weight')) { en.style.setProperty('--en-w', w); en.setAttribute('data-en-w', ''); }
     });
+    refit(node);
   }
+  /* EN mode: the English line is drawn at 0.8 of the Vietnamese size (it is the second line in VI+EN). Alone it can be as big
+   * as the Vietnamese line it replaces, as long as it stays inside the picture and no wider than that Vietnamese line (which
+   * already fits its box or bubble): measure the drawn lines (getComputedTextLength, so the real font, e.g. ui-rounded on
+   * Apple devices) and set --en-fs to the largest size that fits, never above the Vietnamese size. A hidden line measures 0 and is left as it is; it is measured again when the language changes and when
+   * web fonts arrive. Skipped: multi-line or styled text (tspan), text inside a transformed group (its room is not the viewBox). */
+  function fitEn(vi, en) {
+    var viSize = parseFloat(vi.getAttribute('font-size')), enSize = parseFloat(en.getAttribute('font-size'));
+    if (!(viSize > enSize + 0.5) || en.querySelector('tspan') || !root.getComputedStyle || !en.getComputedTextLength) return;
+    var svg = en.ownerSVGElement, vb = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width) return;
+    for (var p = en.parentNode; p && p !== svg; p = p.parentNode) if (p.getAttribute && p.getAttribute('transform')) return;
+    var len = 0, now = parseFloat(root.getComputedStyle(en).fontSize);
+    try { len = en.getComputedTextLength(); } catch (err) { return; }
+    if (!(len > 0) || !(now > 0)) return;
+    var perPx = len / now, viLen = 0;
+    var hide = vi.style.display; vi.style.display = 'inline';   // measure the hidden Vietnamese line(s) for a moment
+    try { viLen = vi.querySelector('tspan') ? Math.max.apply(null, Array.prototype.map.call(vi.querySelectorAll('tspan'), function (s) { return s.getComputedTextLength(); })) : vi.getComputedTextLength(); } catch (err) { viLen = 0; }
+    vi.style.display = hide;
+    if (!(viLen > 0)) return;
+    var x = parseFloat(en.getAttribute('x')), a = en.getAttribute('text-anchor') || 'start';
+    var left = x - vb.x - 3, right = vb.x + vb.width - x - 3;
+    var room = a === 'middle' ? 2 * Math.min(left, right) : a === 'end' ? left : right;
+    var size = Math.floor(Math.min(viSize, room / (perPx * 1.03), viLen / perPx) * 10) / 10;
+    if (size > enSize + 0.5) { en.style.setProperty('--en-fs', size + 'px'); en.setAttribute('data-en-fs', ''); }
+    else { en.style.removeProperty('--en-fs'); en.removeAttribute('data-en-fs'); }
+  }
+  function refit(node) {
+    if (!doc || !doc.body || doc.documentElement.getAttribute('data-lang') !== 'en') return;
+    node = node && node.querySelectorAll ? node : doc;
+    var groups = node.matches && node.matches('g.bi-svg') ? [node] : node.querySelectorAll('g.bi-svg');
+    Array.prototype.forEach.call(groups, function (g) {
+      var vi = g.querySelector(':scope > text.vi'), en = g.querySelector(':scope > text.en');
+      if (vi && en) fitEn(vi, en);
+    });
+  }
+  if (doc && doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { refit(); });   // a line measured before the web font arrived
+  if (doc && doc.documentElement && root.MutationObserver) new root.MutationObserver(function () { refit(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  // a tap can show a figure that was hidden (next question, an opened fold): measure once the tap's changes are in
+  if (doc && doc.addEventListener && root.requestAnimationFrame) doc.addEventListener('click', function () { root.requestAnimationFrame(function () { refit(); }); }, true);
   if (doc && root.MutationObserver) {
     var watch = function () {
       pairLabels(doc.body);
@@ -217,7 +261,7 @@
     if (doc.body) watch(); else doc.addEventListener('DOMContentLoaded', watch);
   }
 
-  KL.svg = { NS: NS, t: t, pairLabels: pairLabels, card: card, arrow: arrow, heap: heap, onCircle: onCircle, esc: esc, el: el, create: create, biText: biText, arrowMarker: arrowMarker, point: point, drag: drag,
+  KL.svg = { NS: NS, t: t, pairLabels: pairLabels, fitEn: fitEn, card: card, arrow: arrow, heap: heap, onCircle: onCircle, esc: esc, el: el, create: create, biText: biText, arrowMarker: arrowMarker, point: point, drag: drag,
     polar: polar, arcPath: arcPath, clear: clear, animate: animate, reducedMotion: reducedMotion,
     /** Palette shared by all diagrams (same values as CSS variables in css/app.css). */
     colors: { ink: '#1e293b', muted: '#64748b', line: '#94a3b8', paper: '#ffffff', soft: '#f1f5f9',

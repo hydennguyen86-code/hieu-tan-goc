@@ -42,7 +42,7 @@ const withClass = (svg, tag, cls) => els(svg, tag).filter((e) => (e.class || '')
 const nums = (s) => (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
 const pointsOf = (e) => e.points.trim().split(/\s+/).map((p) => { const [x, y] = p.split(',').map(Number); return { x, y }; });
 const rectOf = (e) => ({ x: +e.x, y: +e.y, w: +e.width, h: +e.height });
-const texts = (svg) => [...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].map((m) => { const a = parseAttrs(m[1]); return { cls: a.class || '', x: +a.x, y: +a.y, size: +a['font-size'], fill: a.fill || null, t: m[2] }; });
+const texts = (svg) => [...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].map((m) => { const a = parseAttrs(m[1]); return { cls: a.class || '', x: +a.x, y: +a.y, size: +a['font-size'], fill: a.fill || null, t: m[2].replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<\/?tspan[^>]*>/g, '') }; });   // lines (tspan) joined by a space
 const enTexts = (svg) => texts(svg).filter((t) => t.cls === 'en' || t.cls === '');   // en copy (a text with no class is the same in both languages)
 const findEn = (svg, re) => { const r = enTexts(svg).filter((t) => re.test(t.t)); assert.ok(r.length >= 1, 'text ' + re + ' exists'); return r[0]; };
 const arrows = (svg) => [...svg.matchAll(/<path d="M(-?[\d.]+),(-?[\d.]+) L(-?[\d.]+),(-?[\d.]+) M[^"]*" fill="none" stroke="([^"]+)" stroke-width="([\d.]+)"/g)]
@@ -902,7 +902,7 @@ test('ids are unique across questions, review cards, explore tasks and terms', (
   const ids = all.map((q) => q.id).concat(steps.review.cards.map((c) => c.id), steps.explore.tasks.map((t) => t.id));
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
   same(checks.map((q) => q.id), ['c-revise-model', 'c-pa', 'c-clot', 'c-one-loop']);
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   same(practice.map((q) => q.id), ['p-systemic-order', 'p-oxygen-sort', 'p-artery-error', 'p-cell-jobs', 'p-leaky-valve', 'p-narrow', 'p-thick-wall', 'p-heart-passes']);
   same(apply.map((q) => q.id), ['a-run-pulse', 'a-artery-wall', 'a-pus', 'a-heart-habits', 'a-breath-link']);
   assert.equal(lesson.terms.length, 12);

@@ -126,7 +126,7 @@
 
   /* ---------------- hook ---------------- */
   var picHook = pic(
-    D.plant('buoi', 78, 168, 1.05) + lab(78, 194, 'Bưởi ngon nhà ông', 'Grandpa\'s tasty pomelo', INK, 18) +
+    D.plant('buoi', 78, 168, 1.05) + lab(84, 194, 'Bưởi ngon nhà ông', ['Grandpa\'s', 'tasty pomelo'], INK, 18) +
     D.arrow(136, 96, 198, 78, MUTED, 4) + D.methodIcon('seed', 236, 74, 0.8) + lab(236, 118, 'gieo hạt', 'sow a seed', AMBER, 18) + D.arrow(268, 74, 302, 74, MUTED, 4) +
     '<rect x="310" y="38" width="76" height="72" rx="12" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>' + T(348, 86, '?', '?', { size: 34, weight: 800, fill: PURPLE }) +
     D.arrow(136, 152, 198, 172, MUTED, 4) + D.methodIcon('layering', 236, 178, 0.8) + lab(236, 226, 'chiết cành', 'air layering', GREEN, 18) + D.arrow(268, 178, 302, 178, MUTED, 4) +
@@ -417,7 +417,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 6,
+    version: 7,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),

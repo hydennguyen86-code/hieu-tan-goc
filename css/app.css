@@ -36,6 +36,7 @@ html[data-lang="both"] svg .en-swap { display: none; }
 /* EN mode: an English line takes the place and weight of its hidden Vietnamese line (KL.svg.pairLabels sets the two values). */
 html[data-lang="en"] svg .bi-svg > text.en[data-en-up] { transform: translateY(var(--en-up, 0px)); }
 html[data-lang="en"] svg .bi-svg > text.en[data-en-w] { font-weight: var(--en-w); }
+html[data-lang="en"] svg .bi-svg > text.en[data-en-fs] { font-size: var(--en-fs); }
 svg text { font-family: var(--font); }
 
 /* ---------- layout ---------- */

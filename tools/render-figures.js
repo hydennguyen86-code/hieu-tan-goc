@@ -57,7 +57,7 @@ const style = '<style>' +
   'html[data-lang="vi"] .en{display:none}html[data-lang="en"] .vi{display:none}' +
   'html:not([data-lang="en"]) svg .en{fill:#64748b;font-style:italic}' +
   'html[data-lang="both"] svg .en-swap{display:none}' +
-  'html[data-lang="en"] svg .bi-svg>text.en[data-en-up]{transform:translateY(var(--en-up,0px))}html[data-lang="en"] svg .bi-svg>text.en[data-en-w]{font-weight:var(--en-w)}' +
+  'html[data-lang="en"] svg .bi-svg>text.en[data-en-up]{transform:translateY(var(--en-up,0px))}html[data-lang="en"] svg .bi-svg>text.en[data-en-w]{font-weight:var(--en-w)}html[data-lang="en"] svg .bi-svg>text.en[data-en-fs]{font-size:var(--en-fs)}' +
   '.fig{border:1px solid #cbd5e1;border-radius:10px;padding:6px;margin:0 0 10px}' +
   '.where{font:600 13px monospace;color:#7c3aed;margin-bottom:4px}.fig svg{display:block;height:auto;max-height:330px;max-width:100%;margin:0 auto}' +
   '.cap{font-weight:700;margin-top:4px}.cap .en{display:block;font-weight:400;color:#64748b}html[data-lang="vi"] .cap .en{display:none}' +

@@ -287,7 +287,7 @@ test('lab: every task is reached by real presses', () => {
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics 6–8, idea only; nguồn mở đợt 3). */
 test('nguồn mở đợt 3: version, new blocks in place, old ids kept, 126° sector drawn true', () => {
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.ok(blocks.length <= 14);
   const chainAt = blocks.findIndex((b) => b.type === 'chain' && b.title.vi === 'Đọc biểu đồ đoạn thẳng');
   assert.equal(blocks[chainAt + 1].type, 'figure');

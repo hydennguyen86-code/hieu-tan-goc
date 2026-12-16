@@ -74,9 +74,9 @@
     return s;
   }
   var picValves = pic(valvePanel(100, 'atrium') + valvePanel(300, 'ventricle') +
-    '<line x1="200" y1="14" x2="200" y2="246" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
-    lab(100, 206, 'Tâm nhĩ co: van mở', 'Atrium squeezes: valve open', INK, 18) + lab(300, 206, 'Tâm thất co: van đóng', 'Ventricle squeezes: valve shut', INK, 18) +
-    lab(100, 240, 'máu xuống tâm thất', 'blood goes down', RICH, 18) + lab(300, 240, 'máu ra động mạch', 'blood goes out', RICH, 18), 262);
+    '<line x1="200" y1="14" x2="200" y2="278" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
+    lab(100, 206, 'Tâm nhĩ co: van mở', ['Atrium squeezes:', 'valve open'], INK, 18) + lab(300, 206, 'Tâm thất co: van đóng', ['Ventricle squeezes:', 'valve shut'], INK, 18) +
+    lab(100, 272, 'máu xuống tâm thất', 'blood goes down', RICH, 18) + lab(300, 272, 'máu ra động mạch', 'blood goes out', RICH, 18), 298);
 
   function ring(cx, cy, R, r, lumen) {
     return '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fb7185" stroke="' + HEART_EDGE + '" stroke-width="2"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + lumen + '" stroke="' + HEART_EDGE + '" stroke-width="2"/>';
@@ -289,7 +289,7 @@
 
   KL.registerLesson({
     id: 'b8-circulation',
-    version: 6,
+    version: 7,
     minutes: 35,
     summary: { vi: 'Máu nghèo oxygen từ chân chảy về tim. Từ tim, máu đi thẳng lên não hay phải đi đâu đó trước đã?', en: 'O₂-poor blood flows from your legs back to the heart. Does it then go straight to the brain, or somewhere else first?' },
 
