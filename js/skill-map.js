@@ -438,7 +438,9 @@
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
     S('c8-sa-react', 'c8-salts', 'phản ứng và điều chế muối', 'reactions and preparation of salts', 'c8sa-p2 c8sa-a1 c8sa-a2 c8sa-a3'),
     S('c8-fe-npk', 'c8-fertilizers', 'vai trò N, P, K và đọc nhãn phân bón', 'roles of N, P, K and reading fertilizer labels', 'c8fe-chk1 c8fe-p2 c8fe-p4 c8fe-a2'),
-    S('c8-fe-safe', 'c8-fertilizers', 'bón phân đúng cách và bảo vệ môi trường', 'using fertilizers safely for the environment', 'c8fe-p1 c8fe-p3 c8fe-a1 c8fe-a3')
+    S('c8-fe-safe', 'c8-fertilizers', 'bón phân đúng cách và bảo vệ môi trường', 'using fertilizers safely for the environment', 'c8fe-p1 c8fe-p3 c8fe-a1 c8fe-a3'),
+    S('c8-ls-chem', 'c8-lab-safety', 'đọc nhãn và dùng hoá chất, dụng cụ an toàn', 'reading labels and handling chemicals and glassware safely', 'c8ls-c1 c8ls-p1 c8ls-p2 c8ls-p3 c8ls-p4'),
+    S('c8-ls-elec', 'c8-lab-safety', 'dùng thiết bị điện trong phòng thí nghiệm an toàn', 'using lab electrical equipment safely', 'c8ls-p5 c8ls-p6 c8ls-a1 c8ls-a2')
   ];
 
   var toan8 = [

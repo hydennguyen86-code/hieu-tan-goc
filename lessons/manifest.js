@@ -798,6 +798,10 @@ KL.defineManifest({
     { id: 'b8-biosphere', grade: 8, subject: 'biology', owner: 'Gemini-SGK',
       title: { vi: 'Sinh quyển', en: 'The biosphere' },
       ref: { vi: 'Khoa học tự nhiên 8 · Bài 45', en: 'Natural Science 8 · Lesson 45' },
-      prerequisites: ['b8-ecosystem'], related: ['b8-ecological-factors'] }
+      prerequisites: ['b8-ecosystem'], related: ['b8-ecological-factors'] },
+    { id: 'c8-lab-safety', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Sử dụng hoá chất, thiết bị cơ bản trong phòng thí nghiệm', en: 'Using basic lab chemicals and equipment safely' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 1', en: 'Natural Science 8 · Lesson 1' },
+      prerequisites: [], related: ['c8-reactions', 'p8-circuits'] }
   ]
 });
