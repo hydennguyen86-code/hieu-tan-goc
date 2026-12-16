@@ -115,7 +115,7 @@
     arrow(12, 124, 36, 124, RED, 4) + arrow(128, 124, 104, 124, RED, 4) +
     syringe(182, 96, 166, 36, 106, 'water') + arrow(236, 66, 236, 92, RED, 4) +
     syringe(312, 96, 166, 36, 138, 'air', 106) + arrow(366, 66, 366, 104, RED, 4) +
-    lab(70, 192, 'rất khó nén', 'very hard to squash', INK, 18) + lab(200, 192, 'khó nén', 'hard to squash', INK, 18) + lab(330, 192, 'dễ bị nén', 'easy to squash', INK, 18), 220);
+    lab(70, 192, 'rất khó nén', 'barely squashes', INK, 18) + lab(200, 192, 'khó nén', 'hard to squash', INK, 18) + lab(330, 192, 'dễ bị nén', 'easy to squash', INK, 18), 220);
 
   var figFlow = card(heads(HEADS) +
     '<line x1="10" y1="150" x2="390" y2="150" stroke="' + GLASS + '" stroke-width="3"/>' +
@@ -219,13 +219,13 @@
     cycle({ r: 4.5, x: [28, 168, 308], by: 112 }) +
     '<line x1="20" y1="246" x2="380" y2="246" stroke="#cbd5e1" stroke-width="2"/>' +
     lab(59.5, 272, 'Rắn', 'Solid', AMBER, 20, 800) + lab(199.5, 272, 'Lỏng', 'Liquid', TEAL, 20, 800) + lab(339.5, 272, 'Khí', 'Gas', PURPLE, 20, 800) +
-    lab(59.5, 314, 'giữ hình dạng', 'keeps its shape', INK, 18) + lab(59.5, 350, 'rất khó nén', 'very hard to squash', INK, 18) +
+    lab(59.5, 314, 'giữ hình dạng', 'keeps its shape', INK, 18) + lab(59.5, 350, 'rất khó nén', 'barely squashes', INK, 18) +
     lab(199.5, 314, 'theo vật chứa', 'takes its shape', INK, 18) + lab(199.5, 350, 'khó nén', 'hard to squash', INK, 18) +
     lab(339.5, 314, 'đầy vật chứa', 'fills the jar', INK, 18) + lab(339.5, 350, 'dễ bị nén', 'easy to squash', INK, 18), 376);
 
   KL.registerLesson({
     id: 'c6-states',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Vì sao đá đang tan thì nhiệt độ đứng yên? Nhìn vào các hạt nhỏ xíu, con sẽ hiểu rắn, lỏng, khí và các lần nước đổi thể.', en: 'Why does the temperature stop rising while ice melts? Look at the tiny particles to understand solid, liquid, gas and how water changes state.' },
 

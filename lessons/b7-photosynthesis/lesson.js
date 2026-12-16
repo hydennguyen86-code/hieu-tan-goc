@@ -279,7 +279,9 @@
     s += sun(40, 194, 14, 8, 7) + arrow(66, 200, 102, 200, '#eab308', 4) + lab(48, 238, 'quang năng', 'light energy', '#a16207', 18);
     s += '<rect x="108" y="178" width="184" height="58" rx="18" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="4"/>' +
       T(200, 203, 'QUANG HỢP', 'PHOTOSYNTHESIS', { size: 20, weight: 800, fill: '#14532d' });
-    s += lab(346, 204, 'hoá năng', 'chemical energy', ORANGE, 18);
+    /* English on two lines: one line runs past the right edge */
+    s += '<g class="bi-svg"><text class="vi" x="346" text-anchor="middle" fill="' + ORANGE + '" font-weight="800" y="204" font-size="18">hoá năng</text>' +
+      '<text class="en" x="346" text-anchor="middle" fill="' + ORANGE + '" font-weight="800" y="223" font-size="14"><tspan x="346">chemical</tspan><tspan x="346" dy="16">energy</tspan></text></g>';
     /* bottom left: where */
     s += box(8, 262, 184, 140, '#86efac') + leaf(22, 312, 110, 34, { veins: false }) + chloro(158, 302, 1.1, 10) + chloro(160, 332, 1.1, -15) +
       lab(100, 370, 'Lá, lục lạp, diệp lục', 'Leaf, chlorophyll', GREEN, 18);
@@ -359,7 +361,7 @@
 
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 6,
+    version: 7,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
