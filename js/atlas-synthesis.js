@@ -432,10 +432,12 @@
   connect('s80','s87',B('Áp suất là lực trên diện tích. Khối lượng riêng là khối lượng trên thể tích. Hãy để ý mẫu số.',
     'Pressure is force per area. Density is mass per volume. Notice each denominator.'));
   function followUp(kind){
-    if(!trails[kind]) return null;
+    // a catalog clean-up may remove a map: skip links to maps that no longer exist
+    var next=(trails[kind] || []).filter(function(id){ return diagrams[id]; });
+    if(!next.length) return null;
     return h('section.syn-next',null,[
       bi(B('Từ đây, con muốn hiểu thêm điều gì?', 'What would you like to explore next?'),'h3'),
-      h('div.syn-index-list',null,trails[kind].map(function(id){
+      h('div.syn-index-list',null,next.map(function(id){
         var item=content.find(function(d){return d.id===id;});
         var route=item && item.course!=='cross'?'subject/'+diagrams[id].nodes[0][1]:'cross/'+(item?item.grade:7);
         var reason=reasons[kind+'|'+id];
