@@ -776,7 +776,15 @@
     S('s3-hm-apply', 's3-harmful', 'chọn cách sống lành mạnh ở nhà, ở hàng quán', 'choosing healthy habits at home and when eating out', 'a-restaurant a-tablet a-worry-home a-own'),
     S('s3-dr-four', 's3-directions', 'bốn phương chính và phương Mặt Trời mọc, lặn', 'the four directions and where the Sun rises and sets', 'c-behind p-four p-an-sunrise p-cloudy p-dir-sort'),
     S('s3-dr-map', 's3-directions', 'xác định phương trên sơ đồ và bằng la bàn', 'finding directions on a map and with a compass', 'c-map-east p-lan-gate p-walk-east p-lake'),
-    S('s3-dr-apply', 's3-directions', 'dùng Mặt Trời và sơ đồ để chỉ phương ngoài đời', 'using the Sun and maps to point directions outdoors', 'a-face-sunrise a-playground a-sunset-left p-sun-order a-own')
+    S('s3-dr-apply', 's3-directions', 'dùng Mặt Trời và sơ đồ để chỉ phương ngoài đời', 'using the Sun and maps to point directions outdoors', 'a-face-sunrise a-playground a-sunset-left p-sun-order a-own'),
+    S('s3-fs-hazard', 's3-fire-safety', 'nhận ra đồ vật, việc làm dễ gây cháy trong nhà', 'spotting things at home that can start a fire', 's3fs-p1 s3fs-p2 s3fs-a1 s3fs-a-connect'),
+    S('s3-fs-escape', 's3-fire-safety', 'thoát nạn khi có khói, cháy và gọi 114', 'escaping smoke and fire and calling 114', 's3fs-c1 s3fs-c2 s3fs-p3 s3fs-p4 s3fs-p5 s3fs-p6 s3fs-a2 s3fs-a3 s3fs-a4'),
+    S('s3-hh-mosquito', 's3-home-hygiene', 'dọn nước đọng để không có lăng quăng, muỗi', 'clearing standing water so mosquitoes cannot breed', 's3hh-c1 s3hh-p1 s3hh-p5 s3hh-a1'),
+    S('s3-hh-clean', 's3-home-hygiene', 'giữ sạch quanh nhà: phân loại rác, rửa tay, nhà vệ sinh', 'keeping home clean: sorting rubbish, washing hands, the toilet', 's3hh-c2 s3hh-p2 s3hh-p3 s3hh-p4 s3hh-p6 s3hh-a2 s3hh-a3 s3hh-a-connect s3hh-a4'),
+    S('s3-ss-safe', 's3-school-safety', 'giữ an toàn ở cầu thang, sân, lớp học', 'staying safe on stairs, in the playground and in class', 's3ss-c1 s3ss-c2 s3ss-p1 s3ss-p2 s3ss-p3 s3ss-p6 s3ss-a1 s3ss-a2 s3ss-a-connect'),
+    S('s3-ss-clean', 's3-school-safety', 'giữ vệ sinh lớp học và nhà vệ sinh ở trường', 'keeping the classroom and school toilets clean', 's3ss-p4 s3ss-p5 s3ss-a3 s3ss-a4'),
+    S('s3-lp-groups', 's3-local-production', 'phân biệt nông nghiệp, thủ công, công nghiệp qua sản phẩm', 'telling farming, crafts and factory work apart by their products', 's3lp-c1 s3lp-c2 s3lp-p1 s3lp-p3 s3lp-p4 s3lp-a1 s3lp-a-connect s3lp-a4'),
+    S('s3-lp-respect', 's3-local-production', 'dùng tiết kiệm, trân trọng người lao động, giữ môi trường', 'using things carefully, respecting workers, caring for nature', 's3lp-p2 s3lp-p5 s3lp-p6 s3lp-a2 s3lp-a3')
   ];
 
   KL.skillMap = { toan1: toan1, tnxh1: tnxh1, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
