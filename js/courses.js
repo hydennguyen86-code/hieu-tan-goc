@@ -168,6 +168,9 @@
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [
+        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-fire-safety', 's3-home-hygiene'] },
+        { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-school-safety'] },
+        { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-circulation', 's3-nervous', 's3-harmful'] },
         { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-directions', 's3-day-night', 's3-climate-zones', 's3-landforms'] },

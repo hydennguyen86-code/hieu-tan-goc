@@ -690,6 +690,22 @@ KL.defineManifest({
     { id: 's3-directions', grade: 3, subject: 'science', owner: 'Claude',
       title: { vi: 'Xác định các phương', en: 'Finding the four directions' },
       ref: { vi: 'TNXH 3 · Bài 26', en: 'Nature & Society 3 · Lesson 26' },
-      prerequisites: [], related: ['s3-day-night', 's3-climate-zones'] }
+      prerequisites: [], related: ['s3-day-night', 's3-climate-zones'] },
+    { id: 's3-fire-safety', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Phòng tránh hoả hoạn khi ở nhà', en: 'Staying safe from fire at home' },
+      ref: { vi: 'TNXH 3 · Bài 2', en: 'Nature & Society 3 · Lesson 2' },
+      prerequisites: [], related: ['s3-heat', 's3-harmful'] },
+    { id: 's3-home-hygiene', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Vệ sinh xung quanh nhà', en: 'Keeping the area around home clean' },
+      ref: { vi: 'TNXH 3 · Bài 3', en: 'Nature & Society 3 · Lesson 3' },
+      prerequisites: [], related: ['s3-digestion'] },
+    { id: 's3-school-safety', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Giữ an toàn và vệ sinh ở trường', en: 'Staying safe and clean at school' },
+      ref: { vi: 'TNXH 3 · Bài 7', en: 'Nature & Society 3 · Lesson 7' },
+      prerequisites: [], related: ['s3-fire-safety', 's3-home-hygiene'] },
+    { id: 's3-local-production', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Hoạt động sản xuất nông nghiệp, thủ công và công nghiệp', en: 'Farming, crafts and factory work' },
+      ref: { vi: 'TNXH 3 · Bài 9–10', en: 'Nature & Society 3 · Lessons 9–10' },
+      prerequisites: [], related: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] }
   ]
 });
