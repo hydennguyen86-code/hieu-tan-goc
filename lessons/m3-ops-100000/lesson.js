@@ -132,13 +132,13 @@
 
     videos: [
       { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
-        title: { vi: 'Cộng, trừ trong phạm vi 100 000: video 1', en: 'Adding and subtracting within 100 000: video 1 (in Vietnamese)' },
+        title: { vi: 'Hoạt hình: cộng, trừ số đến 100 000', en: 'Cartoon: adding and subtracting to 100 000' },
         url: 'https://www.youtube.com/watch?v=QupZoWv8lWk' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Cộng, trừ trong phạm vi 100 000: video 2', en: 'Adding and subtracting within 100 000: video 2 (in Vietnamese)' },
+        title: { vi: 'Cộng có nhớ trong phạm vi 100 000', en: 'Adding with carrying to 100 000' },
         url: 'https://www.youtube.com/watch?v=xUXi4EMGMcY' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Cộng, trừ trong phạm vi 100 000: video 3', en: 'Adding and subtracting within 100 000: video 3 (in Vietnamese)' },
+        title: { vi: 'Trừ có nhớ khi gặp chữ số 0', en: 'Subtracting with borrowing across a zero' },
         url: 'https://www.youtube.com/watch?v=8CO9n77JaEg' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Trừ qua chữ số 0 (tiếng Anh)', 'Subtracting across zeros'),

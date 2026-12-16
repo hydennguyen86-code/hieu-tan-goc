@@ -195,15 +195,15 @@
       { vi: 'la bàn', en: 'compass', note: q('Dụng cụ có đầu kim màu đỏ luôn chỉ phương bắc.', 'A tool whose red needle end always points north.') }
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Xác định các phương: video 1', en: 'Finding the four directions: video 1 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=kI-PrY1yDC4' },
       { kind: 'video', lang: 'vi', source: 'Học 1 biết 10', verified: '2026-12-16',
-        title: { vi: 'Xác định các phương: video 2', en: 'Finding the four directions: video 2 (in Vietnamese)' },
+        title: { vi: 'Cầm la bàn, đọc kim để tìm bốn phương', en: 'Holding a compass and reading the needle to find directions' },
         url: 'https://www.youtube.com/watch?v=qAZltd1zEjg' },
       { kind: 'video', lang: 'vi', source: 'Kênh Ba Mẹ Học Sinh Tiểu Học', verified: '2026-12-16',
-        title: { vi: 'Xác định các phương: video 3', en: 'Finding the four directions: video 3 (in Vietnamese)' },
+        title: { vi: 'Tìm phương đông nhờ Mặt Trời mọc', en: 'Finding east from the rising Sun' },
         url: 'https://www.youtube.com/watch?v=xLN0RYeockM' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Đông, tây, nam, bắc trên sơ đồ và ngoài trời', en: 'East, west, south and north on a map and outdoors' },
+        url: 'https://www.youtube.com/watch?v=kI-PrY1yDC4' },
       { kind: 'search', source: 'YouTube', lang: 'en', title: q('Bốn phương và la bàn', 'Cardinal directions and the compass'), url: searchUrl('cardinal directions compass for kids') }
     ],
     steps: {

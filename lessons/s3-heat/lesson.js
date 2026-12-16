@@ -120,15 +120,15 @@
       q('vật dẫn nhiệt tốt', 'good conductor'), q('vật dẫn nhiệt kém', 'poor conductor')
     ],
     videos: [
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm cốc nước nóng, cốc nước lạnh: nhiệt đi đâu', en: 'Hot and cold cups: where the heat goes' },
+        url: 'https://www.youtube.com/watch?v=v6KjofEVupA' },
       { kind: 'video', lang: 'vi', source: 'LearnDock Vietnam', verified: '2026-12-16',
-        title: { vi: 'Nóng và lạnh: video 1', en: 'Hot and cold: video 1 (in Vietnamese)' },
+        title: { vi: 'Thìa kim loại và thìa nhựa: cái nào nóng nhanh', en: 'Metal spoon or plastic spoon: which gets hot first' },
         url: 'https://www.youtube.com/watch?v=TbKhy6aIZk0' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Nóng và lạnh: video 2', en: 'Hot and cold: video 2 (in Vietnamese)' },
+        title: { vi: 'Đọc nhiệt kế đo độ nóng, lạnh', en: 'Reading a thermometer for hot and cold' },
         url: 'https://www.youtube.com/watch?v=Sgg9ZlFxH8A' },
-      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Nóng và lạnh: video 3', en: 'Hot and cold: video 3 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=v6KjofEVupA' },
       search('en', q('Nhiệt truyền từ nóng sang lạnh', 'Heat moves from hot to cold'), 'heat transfer hot to cold conductors insulators for kids grade 3')
     ],
     steps: {

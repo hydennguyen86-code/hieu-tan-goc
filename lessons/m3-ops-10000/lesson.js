@@ -208,13 +208,13 @@
 
     videos: [
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Cộng, trừ, nhân, chia trong phạm vi 10 000: video 1', en: 'Adding, subtracting, multiplying and dividing within 10 000: video 1 (in Vietnamese)' },
+        title: { vi: 'Cộng có nhớ trong phạm vi 10 000, đặt tính thẳng cột', en: 'Adding with carrying to 10 000, in columns' },
         url: 'https://www.youtube.com/watch?v=_4X6wHMwgrA' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Cộng, trừ, nhân, chia trong phạm vi 10 000: video 2', en: 'Adding, subtracting, multiplying and dividing within 10 000: video 2 (in Vietnamese)' },
+        title: { vi: 'Trừ có nhớ trong phạm vi 10 000', en: 'Subtracting with borrowing to 10 000' },
         url: 'https://www.youtube.com/watch?v=EoVdz9l7-LE' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Cộng, trừ, nhân, chia trong phạm vi 10 000: video 3', en: 'Adding, subtracting, multiplying and dividing within 10 000: video 3 (in Vietnamese)' },
+        title: { vi: 'Nhân số có bốn chữ số với số có một chữ số', en: 'Multiplying a four-digit number by one digit' },
         url: 'https://www.youtube.com/watch?v=UZwYenhydpI' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Cộng có nhớ số có bốn chữ số (tiếng Anh)', 'Adding four-digit numbers with regrouping'),

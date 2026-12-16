@@ -189,15 +189,15 @@
       { vi: 'cạn kiệt', en: 'run out', note: q('Ít dần đi cho tới khi không còn nữa.', 'Becoming fewer and fewer until none are left.') }
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Sử dụng hợp lí thực vật và động vật: video 1', en: 'Using plants and animals wisely: video 1 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=vqvmO-vWJ7g' },
       { kind: 'video', lang: 'vi', source: 'THẦY LIÊM', verified: '2026-12-16',
-        title: { vi: 'Sử dụng hợp lí thực vật và động vật: video 2', en: 'Using plants and animals wisely: video 2 (in Vietnamese)' },
+        title: { vi: 'Việc làm hợp lí và chưa hợp lí với cây, con vật hằng ngày', en: 'Everyday ways we use plants and animals well, or badly' },
         url: 'https://www.youtube.com/watch?v=5FQaCg3cMRQ' },
       { kind: 'video', lang: 'vi', source: 'Tech12h - Kênh học tập tốt nhất', verified: '2026-12-16',
-        title: { vi: 'Sử dụng hợp lí thực vật và động vật: video 3', en: 'Using plants and animals wisely: video 3 (in Vietnamese)' },
+        title: { vi: 'Khai thác quá mức gây hại gì, cần làm gì', en: 'What overuse harms and what we can do' },
         url: 'https://www.youtube.com/watch?v=GWjQwVxgYQU' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Tiết kiệm thức ăn, giấy vở để giữ tài nguyên', en: 'Saving food and paper to protect resources' },
+        url: 'https://www.youtube.com/watch?v=vqvmO-vWJ7g' },
       search('en', q('Bảo vệ rừng và động vật hoang dã', 'Protecting forests and wildlife'), 'why we should protect forests and wildlife for kids')
     ],
     steps: {

@@ -174,13 +174,13 @@
 
     videos: [
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Biểu thức số. Tính giá trị của biểu thức số: video 1', en: 'Number expressions and their values: video 1 (in Vietnamese)' },
+        title: { vi: 'Tính biểu thức không có ngoặc: tính từ trái sang phải', en: 'Expressions without brackets: work left to right' },
         url: 'https://www.youtube.com/watch?v=5PXxKz2hk8A' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Biểu thức số. Tính giá trị của biểu thức số: video 2', en: 'Number expressions and their values: video 2 (in Vietnamese)' },
+        title: { vi: 'Biểu thức có ngoặc: tính trong ngoặc trước', en: 'Expressions with brackets: brackets first' },
         url: 'https://www.youtube.com/watch?v=vekRNxuNpBA' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Biểu thức số. Tính giá trị của biểu thức số: video 3', en: 'Number expressions and their values: video 3 (in Vietnamese)' },
+        title: { vi: 'Luyện tính giá trị biểu thức đúng thứ tự', en: 'Practising the order of operations' },
         url: 'https://www.youtube.com/watch?v=NMrcKd1A7y8' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Thứ tự thực hiện phép tính cho trẻ em (tiếng Anh)', 'Order of operations for kids'),

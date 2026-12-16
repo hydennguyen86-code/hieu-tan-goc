@@ -252,13 +252,13 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Vật liệu quanh em: video 1', en: 'Materials around you: video 1 (in Vietnamese)' },
+        title: { vi: 'Gỗ, nhựa, cao su, thuỷ tinh, kim loại: chọn đồ dùng theo tính chất', en: 'Wood, plastic, rubber, glass, metal: choosing by property' },
         url: 'https://www.youtube.com/watch?v=yCuFa-lHlCM' },
       { kind: 'video', lang: 'vi', source: 'Lớp Học Trực Quan', verified: '2026-12-16',
-        title: { vi: 'Vật liệu quanh em: video 2', en: 'Materials around you: video 2 (in Vietnamese)' },
+        title: { vi: 'Thả đồ vật vào nước: vật nào nổi, vật nào chìm', en: 'Dropping things in water: which float, which sink' },
         url: 'https://www.youtube.com/watch?v=bQ6nYubH7-8' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Vật liệu quanh em: video 3', en: 'Materials around you: video 3 (in Vietnamese)' },
+        title: { vi: 'Chiếu đèn để biết vật nào cho ánh sáng đi qua', en: 'Shining a torch to see which things let light through' },
         url: 'https://www.youtube.com/watch?v=ddaWebWQ8iU' },
       search('en', q('Thí nghiệm nổi và chìm', 'Floating and sinking'), 'floating and sinking experiment for kids materials properties')
     ],

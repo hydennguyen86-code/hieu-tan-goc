@@ -139,13 +139,13 @@
 
     videos: [
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Nhân, chia trong phạm vi 100 000: video 1', en: 'Multiplying and dividing within 100 000: video 1 (in Vietnamese)' },
+        title: { vi: 'Cô giáo làm mẫu nhân số có năm chữ số, có nhớ', en: 'A teacher multiplies a five-digit number, with carrying' },
         url: 'https://www.youtube.com/watch?v=4alhRmjz4UM' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Nhân, chia trong phạm vi 100 000: video 2', en: 'Multiplying and dividing within 100 000: video 2 (in Vietnamese)' },
+        title: { vi: 'Chia số có năm chữ số: chữ số 0 ở thương và số dư', en: 'Dividing a five-digit number: zeros in the answer and remainders' },
         url: 'https://www.youtube.com/watch?v=Smqjxj26LDc' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Nhân, chia trong phạm vi 100 000: video 3', en: 'Multiplying and dividing within 100 000: video 3 (in Vietnamese)' },
+        title: { vi: 'Chữa bài nhân số có năm chữ số', en: 'Worked exercises on five-digit multiplication' },
         url: 'https://www.youtube.com/watch?v=_M84tQxmD2E' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Nhân số nhiều chữ số với số có một chữ số (tiếng Anh)', 'Multiplying by a one-digit number with regrouping'),

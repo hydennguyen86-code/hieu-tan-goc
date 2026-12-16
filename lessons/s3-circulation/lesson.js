@@ -108,15 +108,15 @@
       q('tĩnh mạch', 'vein'), q('mao mạch', 'capillary'), q('nhịp mạch', 'pulse')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Cơ quan tuần hoàn: video 1', en: 'The circulatory system: video 1 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=LBsINc2nRsU' },
       { kind: 'video', lang: 'vi', source: 'THẦY KIỆT', verified: '2026-12-16',
-        title: { vi: 'Cơ quan tuần hoàn: video 2', en: 'The circulatory system: video 2 (in Vietnamese)' },
+        title: { vi: 'Đếm nhịp mạch lúc ngồi yên và sau khi chạy nhảy', en: 'Counting your pulse at rest and after running' },
         url: 'https://www.youtube.com/watch?v=I0WNqNcmNRs' },
       { kind: 'video', lang: 'vi', source: 'KẾT NỐI TRI THỨC VỚI CUỘC SỐNG 2018', verified: '2026-12-16',
-        title: { vi: 'Cơ quan tuần hoàn: video 3', en: 'The circulatory system: video 3 (in Vietnamese)' },
+        title: { vi: 'Tim bơm máu mang chất bổ đi khắp cơ thể', en: 'The heart pumps blood with food and air around the body' },
         url: 'https://www.youtube.com/watch?v=hk_1RZNHZi0' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Tim, mạch máu và đường đi của máu', en: 'The heart, blood vessels and the path of blood' },
+        url: 'https://www.youtube.com/watch?v=LBsINc2nRsU' },
       search('en', q('Tim và đường đi của máu', 'The heart and blood flow'), 'circulatory system heart blood vessels for kids')
     ],
     steps: {

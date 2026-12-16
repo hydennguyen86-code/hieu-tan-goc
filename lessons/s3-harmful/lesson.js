@@ -197,15 +197,15 @@
       Object.assign(q('từ chối', 'say no'), { note: q('Nói “không” rõ ràng trước điều không an toàn.', 'Clearly saying no to something unsafe.') })
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Chất và hoạt động có hại cho cơ quan thần kinh: video 1', en: 'Things that harm the nervous system: video 1 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=yO0K4tb47cM' },
-      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
-        title: { vi: 'Chất và hoạt động có hại cho cơ quan thần kinh: video 2', en: 'Things that harm the nervous system: video 2 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=KJFzDjamdJI' },
       { kind: 'video', lang: 'vi', source: 'Tech12h - Kênh học tập tốt nhất', verified: '2026-12-16',
-        title: { vi: 'Chất và hoạt động có hại cho cơ quan thần kinh: video 3', en: 'Things that harm the nervous system: video 3 (in Vietnamese)' },
+        title: { vi: 'Thức khuya, chơi điện tử lâu và cách nói không', en: 'Staying up late, long gaming and how to say no' },
         url: 'https://www.youtube.com/watch?v=GIj_HJbAkfI' },
+      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
+        title: { vi: 'Chất có hại cho thần kinh và giấc ngủ lành mạnh', en: 'Things that harm the nerves, and healthy sleep' },
+        url: 'https://www.youtube.com/watch?v=KJFzDjamdJI' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Việc tốt và thói quen có hại cho bộ não', en: 'Good habits and harmful habits for the brain' },
+        url: 'https://www.youtube.com/watch?v=yO0K4tb47cM' },
       search('en', q('Giữ cho não khoẻ mạnh', 'Keeping your brain healthy'), 'healthy habits for your brain for kids')
     ],
     steps: {

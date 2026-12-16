@@ -115,15 +115,15 @@
     ],
 
     videos: [
+      { kind: 'video', lang: 'vi', source: 'Ngày Xưa', verified: '2026-12-16',
+        title: { vi: 'Đoán màu bi lấy ra từ túi: chắc chắn, có thể hay không thể', en: 'Guessing the colour of a marble from a bag: certain, possible or impossible' },
+        url: 'https://www.youtube.com/watch?v=SWmBFmKdKDE' },
       { kind: 'video', lang: 'vi', source: 'Toán Trực Quan', verified: '2026-12-16',
-        title: { vi: 'Chắc chắn, có thể, không thể: video 1', en: 'Certain, possible, impossible: video 1 (in Vietnamese)' },
+        title: { vi: 'Lấy bi, gieo xúc xắc: ba mức chắc chắn, có thể, không thể', en: 'Marbles and dice: certain, possible, impossible' },
         url: 'https://www.youtube.com/watch?v=Pkzy5rZlWYE' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Chắc chắn, có thể, không thể: video 2', en: 'Certain, possible, impossible: video 2 (in Vietnamese)' },
+        title: { vi: 'Cô giáo chữa bài tập khả năng xảy ra', en: 'A teacher works through chance exercises' },
         url: 'https://www.youtube.com/watch?v=S0XEKLPEQ74' },
-      { kind: 'video', lang: 'vi', source: 'Ngày Xưa', verified: '2026-12-16',
-        title: { vi: 'Chắc chắn, có thể, không thể: video 3', en: 'Certain, possible, impossible: video 3 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=SWmBFmKdKDE' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Chắc chắn, có thể, không thể (tiếng Anh)', 'Certain, possible, impossible for kids'),
         url: search('certain possible impossible probability for kids grade 3') }

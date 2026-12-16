@@ -308,13 +308,13 @@
 
     videos: [
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Xem đồng hồ, tháng và năm: video 1', en: 'Telling time, months and years: video 1 (in Vietnamese)' },
+        title: { vi: 'Đọc giờ, phút trên đồng hồ kim, cả giờ chiều và tối', en: 'Reading hours and minutes on a clock, afternoon and evening too' },
         url: 'https://www.youtube.com/watch?v=8cg6OXq8H2g' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Xem đồng hồ, tháng và năm: video 2', en: 'Telling time, months and years: video 2 (in Vietnamese)' },
+        title: { vi: '12 tháng, số ngày mỗi tháng và cách xem tờ lịch', en: 'The 12 months, days in each month and reading a calendar' },
         url: 'https://www.youtube.com/watch?v=EMp5Ekm8cUQ' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Xem đồng hồ, tháng và năm: video 3', en: 'Telling time, months and years: video 3 (in Vietnamese)' },
+        title: { vi: 'Cô giáo làm mẫu xem đồng hồ đến từng phút', en: 'A teacher shows reading a clock to the minute' },
         url: 'https://www.youtube.com/watch?v=hu7QJJag7M0' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Telling time to the minute on an analog clock (tiếng Anh)', 'Telling time to the minute on an analog clock (English)'),

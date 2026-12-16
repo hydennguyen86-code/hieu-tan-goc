@@ -215,15 +215,15 @@
     ],
 
     videos: [
+      { kind: 'video', lang: 'vi', source: 'Ngân Hà TV', verified: '2026-12-16',
+        title: { vi: 'Vì sao xích đạo nóng, hai cực lạnh', en: 'Why the equator is hot and the poles are cold' },
+        url: 'https://www.youtube.com/watch?v=LUCSnc6DEUk' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Trái Đất và các đới khí hậu: video 1', en: 'The Earth and its climate zones: video 1 (in Vietnamese)' },
+        title: { vi: 'Năm đới khí hậu và vị trí của Việt Nam', en: 'The five climate zones and where Viet Nam is' },
         url: 'https://www.youtube.com/watch?v=7qyqRDEhySo' },
       { kind: 'video', lang: 'vi', source: 'Ông Giáo Vlog', verified: '2026-12-16',
-        title: { vi: 'Trái Đất và các đới khí hậu: video 2', en: 'The Earth and its climate zones: video 2 (in Vietnamese)' },
+        title: { vi: 'Tìm xích đạo, cực Bắc, cực Nam trên quả địa cầu', en: 'Finding the equator and the poles on a globe' },
         url: 'https://www.youtube.com/watch?v=32_CB17kuVg' },
-      { kind: 'video', lang: 'vi', source: 'Ngân Hà TV', verified: '2026-12-16',
-        title: { vi: 'Trái Đất và các đới khí hậu: video 3', en: 'The Earth and its climate zones: video 3 (in Vietnamese)' },
-        url: 'https://www.youtube.com/watch?v=LUCSnc6DEUk' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: { vi: 'Các đới khí hậu cho thiếu nhi (tiếng Anh)', en: 'Climate zones for kids' },
         url: searchUrl('climate zones for kids equator poles') }
     ],
