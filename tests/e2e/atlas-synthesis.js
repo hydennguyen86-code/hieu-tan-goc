@@ -97,7 +97,11 @@ const L = require('./lib');
       await page.waitForSelector('.step-body,[data-view="lesson-locked"]');
     }
     await page.setViewportSize({width:390,height:844});
-    for (const id of lessons) {
+    // a map with a home lesson shows only there (max 2 per lesson); a map without one shows in every lesson it links
+    const homes=await page.evaluate(ids=>ids.filter(id=>KL.synthesisContent.some(d=>
+      d.home ? d.home===id : d.rows.some(row=>row.some(n=>n.lesson===id)))),[...lessons]);
+    assert.ok(homes.length>0);
+    for (const id of homes) {
       await page.evaluate(id=>{
         KL.store.setActive(window.testProfiles[KL.nodes[id].grade]);
         const p=KL.store.active();
@@ -115,7 +119,7 @@ const L = require('./lib');
         await panel.locator('.syn-here').first().waitFor({state:'attached'});
       }
     }
-    console.log(lessons.size,'lessons show their maps in the apply step');
+    console.log(homes.length,'lessons show their maps in the apply step');
     assert.deepEqual(errors,[]);
     console.log(maps.length,'maps',maps.length*12,'layouts',maps.reduce((n,m)=>n+m[3],0),'edges and lesson links OK');
   } finally {await browser.close();}

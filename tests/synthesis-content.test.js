@@ -56,3 +56,12 @@ test('Home lesson, real-life use and video follow the lesson rules', () => {
     }
   }
 });
+
+test('Maps that host an interactive model stay in the catalog', () => {
+  // atlas-synthesis.js attaches a lab to these maps; deleting one would hide its model
+  const src = fs.readFileSync(require.resolve('../js/atlas-synthesis.js'), 'utf8');
+  const block = src.match(/var experiments=\{([\s\S]*?)\n  \};/)[1];
+  const ids = new Set(Array.from(block.matchAll(/\b(s\d+)\s*:/g), m => m[1]));
+  const have = new Set(items.map(d => d.id));
+  for (const id of ids) assert.ok(have.has(id), id + ' has a model: keep it or move the model first');
+});

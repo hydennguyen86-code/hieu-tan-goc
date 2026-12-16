@@ -21,7 +21,8 @@ const FLOWS = [
   ['focus-mode', 'iPad/iPhone: vào bài chỉ thấy bài đó, từng câu một, thoát và vuốt lùi đều hỏi lại'],
   ['path-a11y', 'bàn phím, chữ 200 %, 390 px, không cần kéo thả'],
   ['keep-right', 'xếp nhóm, sắp thứ tự: làm lại chỉ sửa mục sai, mục đúng được giữ (cả khi tải lại)'],
-  ['fig-font', 'chữ trong hình và widget Toán 4–9 cao ≥ 14px trên điện thoại']
+  ['fig-font', 'chữ trong hình và widget Toán 4–9 cao ≥ 14px trên điện thoại'],
+  ['apply-video', 'bước Vận dụng: video đã kiểm hiện trước câu hỏi']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
