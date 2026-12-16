@@ -782,6 +782,22 @@ KL.defineManifest({
     { id: 'p8-buoyancy', grade: 8, subject: 'physics', owner: 'Gemini-SGK',
       title: { vi: 'Lực đẩy Archimedes', en: 'Archimedes’ buoyant force' },
       ref: { vi: 'Khoa học tự nhiên 8 · Bài 17', en: 'Natural Science 8 · Lesson 17' },
-      prerequisites: ['p8-fluid-pressure', 'p8-density'], related: ['p8-thermal-expansion'] }
+      prerequisites: ['p8-fluid-pressure', 'p8-density'], related: ['p8-thermal-expansion'] },
+    { id: 'b8-body-overview', grade: 8, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Khái quát về cơ thể người', en: 'Overview of the human body' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 30', en: 'Natural Science 8 · Lesson 30' },
+      prerequisites: [], related: ['b8-movement', 'b8-digestion'] },
+    { id: 'b8-homeostasis', grade: 8, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Điều hoà môi trường trong của cơ thể người', en: 'Keeping the body’s internal environment stable' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 36', en: 'Natural Science 8 · Lesson 36' },
+      prerequisites: ['b8-excretion'], related: ['b8-circulation', 'c8-acids-bases'] },
+    { id: 'b8-ecological-factors', grade: 8, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Môi trường và các nhân tố sinh thái', en: 'Habitats and ecological factors' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 41', en: 'Natural Science 8 · Lesson 41' },
+      prerequisites: [], related: ['b8-populations-communities'] },
+    { id: 'b8-biosphere', grade: 8, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Sinh quyển', en: 'The biosphere' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 45', en: 'Natural Science 8 · Lesson 45' },
+      prerequisites: ['b8-ecosystem'], related: ['b8-ecological-factors'] }
   ]
 });

@@ -357,7 +357,19 @@
     S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse b8-eco-whatif-drought-rice'),
     S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1 b8-en-whatif-duck-snails'),
     S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4 b8-en-err-instant-recovery'),
-    S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3')
+    S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3'),
+    S('b8-bo-parts', 'b8-body-overview', 'các phần, các lớp và khoang cơ thể', 'body parts, layers and cavities', 'b8bo-c1 b8bo-p4 b8bo-a3'),
+    S('b8-bo-organs', 'b8-body-overview', 'cơ quan thuộc hệ cơ quan nào', 'which system each organ belongs to', 'b8bo-p1 b8bo-p2 b8bo-a2'),
+    S('b8-bo-systems', 'b8-body-overview', 'sự phối hợp các hệ cơ quan', 'how organ systems work together', 'b8bo-p3 b8bo-p5 b8bo-p6 b8bo-a1'),
+    S('b8-ho-internal', 'b8-homeostasis', 'thành phần môi trường trong', 'parts of the internal environment', 'b8ho-c1 b8ho-p5 b8ho-a3'),
+    S('b8-ho-balance', 'b8-homeostasis', 'cân bằng môi trường trong và vai trò của thận', 'keeping the internal balance and the kidneys’ role', 'b8ho-p2 b8ho-p6 b8ho-a2'),
+    S('b8-ho-tests', 'b8-homeostasis', 'đọc kết quả xét nghiệm glucose, uric acid', 'reading glucose and uric acid test results', 'b8ho-p1 b8ho-p3 b8ho-p4 b8ho-a1'),
+    S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
+    S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
+    S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
+    S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
+    S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
   ];
 
 
