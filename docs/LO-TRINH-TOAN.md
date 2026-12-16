@@ -8,8 +8,14 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể | Sinh câu |
 |---|---|---|---|---|---|---|---|
+| Số và phép tính | m3-find-unknown | `fu-addsub` tìm số hạng, số bị trừ, số trừ chưa biết | 5 | — | — | 4 | — |
+| Số và phép tính | m3-find-unknown | `fu-muldiv` tìm thừa số, số bị chia, số chia chưa biết | 3 | — | — | 2 | — |
 | Số và phép tính | m3-mul-div | `md-meaning` ý nghĩa của phép nhân, phép chia | 4 | 3 | — | 6 | — |
 | Số và phép tính | m3-mul-div | `md-rem` phép chia có dư | 12 | 4 | — | 15 | — |
+| Số và phép tính | m3-times-more-less | `tm-scale` gấp lên, giảm đi một số lần | 5 | — | — | 4 | — |
+| Số và phép tính | m3-times-more-less | `tm-ratio` số lớn gấp mấy lần số bé | 3 | — | — | 2 | — |
+| Số và phép tính | m3-two-step | `ts-plan` tìm bước trung gian của bài toán hai bước | 5 | — | — | 4 | — |
+| Số và phép tính | m3-two-step | `ts-solve` giải và viết lời giải bài toán hai bước | 3 | — | — | 2 | — |
 | Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | 3 | — | 7 | — |
 | Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 6 | 3 | — | 8 | — |
 | Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 5 | 7 | — | 11 | — |
@@ -43,6 +49,10 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | 4 | hk2×1 | 6 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-order` thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau | 9 | — | t5×1 | 8 | 4 |
 | Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-left` biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia | 8 | 3 | — | 10 | 4 |
+| Hình học | m3-midpoint | `mp-between` ba điểm thẳng hàng, điểm ở giữa hai điểm | 2 | — | — | 1 | — |
+| Hình học | m3-midpoint | `mp-mid` tìm trung điểm bằng đo và gấp | 6 | — | — | 5 | — |
+| Hình học | m3-angles-shapes | `as-angle` góc vuông, góc không vuông và kiểm góc bằng ê ke | 4 | — | — | 3 | — |
+| Hình học | m3-angles-shapes | `as-shape` đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông | 4 | — | — | 3 | — |
 | Hình học | m3-perimeter-area | `pa-peri` chu vi hình chữ nhật, hình vuông | 5 | — | hk2×1, t2×5, t5×1 | 4 | — |
 | Hình học | m3-perimeter-area | `pa-area` diện tích hình chữ nhật | 6 | — | hk2×2, t2×5, t5×1 | 5 | — |
 | Hình học | m3-perimeter-area | `pa-which` khi nào tính chu vi, khi nào tính diện tích | 4 | 7 | — | 10 | — |
@@ -57,7 +67,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 10 | — | hk2×1, t5×3 | 9 | — |
 | Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 7 | 4 | — | 10 | — |
 
-48 kỹ năng, 319 câu bài đã gắn kỹ năng.
+58 kỹ năng, 359 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -68,13 +78,13 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3
 | T3-SO-1 | Số và phép tính | Số và cấu tạo thập phân của một số | 4 | `n4-read`, `n5-read`, `ro-read`, `ro-clock` | 32 | — |
 | T3-SO-2 | Số và phép tính | So sánh các số | 3 | `n4-compare`, `n5-compare` | 10 | — |
 | T3-SO-3 | Số và phép tính | Làm tròn số | 1 | `n4-round`, `n5-round` | 10 | — |
-| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub` | 22 | — |
-| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 41 | — |
+| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub`, `fu-addsub` | 27 | — |
+| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div`, `fu-muldiv`, `tm-scale`, `tm-ratio` | 54 | — |
 | T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | `mm-add-sub`, `mm-mul-div`, `mm-zeros` | 15 | — |
 | T3-PT-4 | Số và phép tính | Biểu thức số | 4 | `ex-order`, `ex-left` | 18 | 8 |
-| T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story` | 9 | — |
+| T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story`, `ts-plan`, `ts-solve` | 18 | — |
 | T3-PS-1 | Số và phép tính | Làm quen với phân số | 2 | `fr-equal`, `fr-compare`, `fr-of` | 17 | — |
-| T3-HH-1 | Hình học và đo lường | Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản | 5 | `sy-solid` | 5 | — |
+| T3-HH-1 | Hình học và đo lường | Quan sát, nhận biết, mô tả hình dạng và đặc điểm của một số hình phẳng và hình khối đơn giản | 5 | `sy-solid`, `as-angle`, `as-shape`, `mp-between`, `mp-mid` | 23 | — |
 | T3-HH-2 | Hình học và đo lường | Thực hành đo, vẽ, lắp ghép, tạo hình gắn với một số hình phẳng và hình khối đã học | 4 | `sm-tools`, `sm-circle`, `sm-compose` | 15 | — |
 | T3-DL-1 | Hình học và đo lường | Biểu tượng về đại lượng và đơn vị đo đại lượng | 8 | `mo-count`, `ck-cal` | 12 | — |
 | T3-DL-2 | Hình học và đo lường | Thực hành đo đại lượng | 2 | `ck-read`, `ms-unit` | 17 | — |
@@ -99,14 +109,25 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 
 Đề thi thử hiện chỉ có cho học kỳ 2 (5 đề, tháng 1–5), nên các kỹ năng học kỳ 1 không có câu thi là đúng phạm vi đề, không phải lỗi gắn.
 
+- `fu-addsub` (tìm số hạng, số bị trừ, số trừ chưa biết): chưa có câu trong đề thi thử.
+- `fu-muldiv` (tìm thừa số, số bị chia, số chia chưa biết): chưa có câu trong đề thi thử.
 - `md-meaning` (ý nghĩa của phép nhân, phép chia): chưa có câu trong đề thi thử.
 - `md-rem` (phép chia có dư): chưa có câu trong đề thi thử.
+- `tm-scale` (gấp lên, giảm đi một số lần): chưa có câu trong đề thi thử.
+- `tm-ratio` (số lớn gấp mấy lần số bé): chưa có câu trong đề thi thử.
+- `ts-plan` (tìm bước trung gian của bài toán hai bước): chưa có câu trong đề thi thử.
+- `ts-solve` (giải và viết lời giải bài toán hai bước): chưa có câu trong đề thi thử.
 - `fr-equal` (một phần mấy: các phần phải bằng nhau): chưa có câu trong đề thi thử.
 - `fr-compare` (so sánh một phần hai, một phần ba, một phần tư): chưa có câu trong đề thi thử.
 - `fr-of` (tìm một phần mấy của một số): chưa có câu trong đề thi thử.
 - `km-convert` (đổi ki-lô-mét, mét, mi-li-mét): chưa có câu trong đề thi thử.
 - `km-unit` (chọn đơn vị đo độ dài cho hợp lý): chưa có câu trong đề thi thử.
 - `ex-left` (biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia): chưa có câu trong đề thi thử.
+- `mp-between` (ba điểm thẳng hàng, điểm ở giữa hai điểm): chưa có câu trong đề thi thử.
+- `mp-between` (ba điểm thẳng hàng, điểm ở giữa hai điểm): chỉ 2 câu, chưa đủ để vừa luyện vừa hỏi lại bằng câu khác.
+- `mp-mid` (tìm trung điểm bằng đo và gấp): chưa có câu trong đề thi thử.
+- `as-angle` (góc vuông, góc không vuông và kiểm góc bằng ê ke): chưa có câu trong đề thi thử.
+- `as-shape` (đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông): chưa có câu trong đề thi thử.
 - `pa-which` (khi nào tính chu vi, khi nào tính diện tích): chưa có câu trong đề thi thử.
 - `sy-axis` (đường đối xứng của một hình): chưa có câu trong đề thi thử.
 - `sy-solid` (khối lập phương, khối hộp, khối trụ, khối cầu): chưa có câu trong đề thi thử.
@@ -134,6 +155,8 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | 6 | — | 7 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-pairs` cặp góc so le trong, đồng vị | 8 | 2 | — | 9 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-parallel | `par-test` cách dùng góc để kiểm tra hai đường song song | 7 | 2 | — | 8 | — |
+| Chương III · Góc và đường thẳng song song | m7-theorems | `thm-gtkl` định lí, giả thiết và kết luận | 4 | — | — | 3 | — |
+| Chương III · Góc và đường thẳng song song | m7-theorems | `thm-proof` chứng minh định lí bằng các bước có căn cứ | 4 | — | — | 3 | — |
 | Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-sum` tổng ba góc của tam giác | 5 | 2 | — | 6 | 3 |
 | Chương IV · Tam giác bằng nhau | m7-congruent-triangles | `cong-case` các trường hợp bằng nhau của tam giác | 10 | 2 | — | 11 | — |
 | Chương IV · Tam giác bằng nhau | m7-right-triangle-congruence | `rt-case` các trường hợp bằng nhau của tam giác vuông | 10 | 2 | — | 11 | — |
@@ -176,7 +199,7 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 4 | t5×3 | 5 | 2 |
 | Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | — | hk2×2, t5×3 | 5 | — |
 
-58 kỹ năng, 368 câu bài đã gắn kỹ năng.
+60 kỹ năng, 376 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -196,7 +219,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 | T7-HK-2 | Hình học và đo lường | Lăng trụ đứng tam giác, lăng trụ đứng tứ giác | 3 | `prism-faces`, `prism-volume`, `prism-lateral` | 13 | 6 |
 | T7-HH-1 | Hình học và đo lường | Góc ở vị trí đặc biệt. Tia phân giác của một góc | 3 | `ang-pair`, `ang-bisect` | 12 | 6 |
 | T7-HH-2 | Hình học và đo lường | Hai đường thẳng song song. Tiên đề Euclid về đường thẳng song song | 3 | `par-pairs`, `par-test` | 16 | 3 |
-| T7-HH-3 | Hình học và đo lường | Khái niệm định lí, chứng minh một định lí | 1 | `ang-proof` | 4 | — |
+| T7-HH-3 | Hình học và đo lường | Khái niệm định lí, chứng minh một định lí | 1 | `ang-proof`, `thm-gtkl`, `thm-proof` | 13 | — |
 | T7-HH-4 | Hình học và đo lường | Tam giác. Tam giác bằng nhau. Tam giác cân. Quan hệ giữa đường vuông góc và đường xiên. Các đường đồng quy của tam giác | 8 | `tri-ineq`, `tri-angle`, `tri-perp`, `cong-sum`, `cong-case`, `rt-case`, `rt-angle`, `tm-centroid`, `tm-bisector`, `tm-tell`, `iso-angle`, `iso-axis`, `alt-foot`, `alt-circum` | 100 | 15 |
 | T7-HH-5 | Hình học và đo lường | Giải bài toán có nội dung hình học và vận dụng giải quyết vấn đề thực tiễn liên quan đến hình học | 2 | `gr-measure`, `gr-shortest` | 16 | — |
 | T7-HH-6 | Hình học và đo lường | Thực hành trong phòng máy tính với phần mềm toán học (nếu nhà trường có điều kiện thực hiện) | 2 | **chưa có bài** | 0 | — |
@@ -236,6 +259,8 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 7
 - `ang-bisect` (tia phân giác của góc): chưa có câu trong đề thi thử.
 - `par-pairs` (cặp góc so le trong, đồng vị): chưa có câu trong đề thi thử.
 - `par-test` (cách dùng góc để kiểm tra hai đường song song): chưa có câu trong đề thi thử.
+- `thm-gtkl` (định lí, giả thiết và kết luận): chưa có câu trong đề thi thử.
+- `thm-proof` (chứng minh định lí bằng các bước có căn cứ): chưa có câu trong đề thi thử.
 - `cong-sum` (tổng ba góc của tam giác): chưa có câu trong đề thi thử.
 - `cong-case` (các trường hợp bằng nhau của tam giác): chưa có câu trong đề thi thử.
 - `rt-case` (các trường hợp bằng nhau của tam giác vuông): chưa có câu trong đề thi thử.

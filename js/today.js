@@ -42,6 +42,8 @@
     S('ang-bisect', 'm7-angles', 'tia phân giác của góc', 'the bisector of an angle', 'p-bisect a-bisect'),
     S('par-pairs', 'm7-parallel', 'cặp góc so le trong, đồng vị', 'alternate and corresponding angle pairs', 'c-corr p-recog-z p-recog-f p-connect p-multi a-shelf p-pair-sort m7-par-apply-gate-cointerior'),
     S('par-test', 'm7-parallel', 'cách dùng góc để kiểm tra hai đường song song', 'using angles to test whether two lines are parallel', 'c-sign p-reverse p-whatif5 p-compute a-rail a-eye a-test-order a-own'),
+    S('thm-gtkl', 'm7-theorems', 'định lí, giả thiết và kết luận', 'theorems, hypotheses and conclusions', 'm7th-c1 m7th-p1 m7th-p3 m7th-a2'),
+    S('thm-proof', 'm7-theorems', 'chứng minh định lí bằng các bước có căn cứ', 'proving a theorem with reasoned steps', 'm7th-p2 m7th-p4 m7th-p5 m7th-a1 m7th-a3'),
     S('prop-cross', 'm7-proportion', 'nhân chéo trong tỉ lệ thức', 'cross-multiplying in a proportion', 'c-ratio p-cross p-error p-whatif p-four p-x a-flag a-lemon a-photo m7-prp-whatif-add-same m7-prp-apply-paint-tape a-own'),
     S('prop-share', 'm7-proportion', 'chia theo tỉ lệ bằng dãy tỉ số bằng nhau', 'sharing in a ratio with equal ratios', 'c-share p-sum p-split a-trees'),
     S('pq-kind', 'm7-proportional', 'tỉ lệ thuận với tỉ lệ nghịch', 'direct and inverse proportion', 'c-neither p-classify p-error p-whatif p-ratio a-taxi m7-prop-apply-apple-table a-own'),

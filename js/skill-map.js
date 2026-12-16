@@ -104,7 +104,17 @@
     S('km-convert', 'm3-km', 'đổi ki-lô-mét, mét, mi-li-mét', 'converting kilometres, metres and millimetres', 'c-km-m m3-km-check-err-100m c-mm c-order p-km-m p-error p-yes a-way m3-km-apply-park-loop p-len-order'),
     S('km-unit', 'm3-km', 'chọn đơn vị đo độ dài cho hợp lý', 'choosing a sensible unit of length', 'p-unit p-whatif p-mm p-connect a-sign a-est a-sort a-own'),
     S('sy-axis', 'm3-symmetry', 'đường đối xứng của một hình', 'lines of symmetry of a shape', 'c-most m3-sym-check-whatif-dot p-diag p-error p-size p-many p-total p-grid a-letter m3-sym-apply-butterfly a-cut a-sym-sort'),
-    S('sy-solid', 'm3-symmetry', 'khối lập phương, khối hộp, khối trụ, khối cầu', 'cubes, cuboids, cylinders and spheres', 'c-solid p-solid p-corners a-stack a-own')
+    S('sy-solid', 'm3-symmetry', 'khối lập phương, khối hộp, khối trụ, khối cầu', 'cubes, cuboids, cylinders and spheres', 'c-solid p-solid p-corners a-stack a-own'),
+    S('as-angle', 'm3-angles-shapes', 'góc vuông, góc không vuông và kiểm góc bằng ê ke', 'right angles, other angles and checking with a set square', 'm3as-p1 m3as-p2 m3as-p5 m3as-a1'),
+    S('as-shape', 'm3-angles-shapes', 'đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông', 'corners, sides and angles of triangles, quadrilaterals, rectangles and squares', 'm3as-c1 m3as-p3 m3as-p4 m3as-a2 m3as-a3'),
+    S('mp-between', 'm3-midpoint', 'ba điểm thẳng hàng, điểm ở giữa hai điểm', 'collinear points and a point between two points', 'm3mp-p1 m3mp-p2 m3mp-a3'),
+    S('mp-mid', 'm3-midpoint', 'tìm trung điểm bằng đo và gấp', 'finding a midpoint by measuring and folding', 'm3mp-c1 m3mp-p3 m3mp-p4 m3mp-p5 m3mp-a1 m3mp-a2'),
+    S('ts-plan', 'm3-two-step', 'tìm bước trung gian của bài toán hai bước', 'finding the middle step of a two-step problem', 'm3ts-c1 m3ts-p1 m3ts-p2 m3ts-p4 m3ts-a2'),
+    S('ts-solve', 'm3-two-step', 'giải và viết lời giải bài toán hai bước', 'solving and writing up a two-step problem', 'm3ts-p3 m3ts-p5 m3ts-a1 m3ts-a3'),
+    S('fu-addsub', 'm3-find-unknown', 'tìm số hạng, số bị trừ, số trừ chưa biết', 'finding a missing addend, minuend or subtrahend', 'm3fu-c1 m3fu-p3 m3fu-p4 m3fu-a1 m3fu-a2'),
+    S('fu-muldiv', 'm3-find-unknown', 'tìm thừa số, số bị chia, số chia chưa biết', 'finding a missing factor, dividend or divisor', 'm3fu-p1 m3fu-p2 m3fu-p5 m3fu-a3'),
+    S('tm-scale', 'm3-times-more-less', 'gấp lên, giảm đi một số lần', 'making a number several times bigger or smaller', 'm3tm-c1 m3tm-p3 m3tm-p4 m3tm-p5 m3tm-a2 m3tm-a3'),
+    S('tm-ratio', 'm3-times-more-less', 'số lớn gấp mấy lần số bé', 'how many times bigger one number is', 'm3tm-p1 m3tm-p2 m3tm-a1')
   ];
 
   function T(map) { var o = {}; Object.keys(map).forEach(function (skill) { map[skill].split(' ').forEach(function (q) { o[q] = skill; }); }); return o; }
@@ -589,7 +599,7 @@
     'sm-tools': 'T3-HH-2', 'sm-circle': 'T3-HH-2', 'sm-compose': 'T3-HH-2',
     'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
     'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
-    'sy-solid': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
+    'sy-solid': 'T3-HH-1', 'as-angle': 'T3-HH-1', 'as-shape': 'T3-HH-1', 'mp-between': 'T3-HH-1', 'mp-mid': 'T3-HH-1', 'ts-plan': 'T3-PT-5', 'ts-solve': 'T3-PT-5', 'fu-addsub': 'T3-PT-1', 'fu-muldiv': 'T3-PT-2', 'tm-scale': 'T3-PT-2', 'tm-ratio': 'T3-PT-2',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
     'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
     'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
     'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
@@ -784,7 +794,15 @@
     S('s3-ss-safe', 's3-school-safety', 'giữ an toàn ở cầu thang, sân, lớp học', 'staying safe on stairs, in the playground and in class', 's3ss-c1 s3ss-c2 s3ss-p1 s3ss-p2 s3ss-p3 s3ss-p6 s3ss-a1 s3ss-a2 s3ss-a-connect'),
     S('s3-ss-clean', 's3-school-safety', 'giữ vệ sinh lớp học và nhà vệ sinh ở trường', 'keeping the classroom and school toilets clean', 's3ss-p4 s3ss-p5 s3ss-a3 s3ss-a4'),
     S('s3-lp-groups', 's3-local-production', 'phân biệt nông nghiệp, thủ công, công nghiệp qua sản phẩm', 'telling farming, crafts and factory work apart by their products', 's3lp-c1 s3lp-c2 s3lp-p1 s3lp-p3 s3lp-p4 s3lp-a1 s3lp-a-connect s3lp-a4'),
-    S('s3-lp-respect', 's3-local-production', 'dùng tiết kiệm, trân trọng người lao động, giữ môi trường', 'using things carefully, respecting workers, caring for nature', 's3lp-p2 s3lp-p5 s3lp-p6 s3lp-a2 s3lp-a3')
+    S('s3-lp-respect', 's3-local-production', 'dùng tiết kiệm, trân trọng người lao động, giữ môi trường', 'using things carefully, respecting workers, caring for nature', 's3lp-p2 s3lp-p5 s3lp-p6 s3lp-a2 s3lp-a3'),
+    S('s3-ca-join', 's3-community-action', 'chọn hoạt động cộng đồng vừa sức, có ý nghĩa', 'choosing community activities that fit and help', 's3ca-c1 s3ca-p1 s3ca-p2 s3ca-p4 s3ca-a2 s3ca-a3'),
+    S('s3-ca-safe', 's3-community-action', 'giữ an toàn khi tham gia hoạt động cộng đồng', 'staying safe during community activities', 's3ca-p3 s3ca-p5 s3ca-a1'),
+    S('s3-lm-tell', 's3-landmarks', 'phân biệt di tích lịch sử, văn hoá với cảnh quan thiên nhiên', 'telling historic sites from natural landscapes', 's3lm-c1 s3lm-p5 s3lm-a2 s3lm-a3'),
+    S('s3-lm-care', 's3-landmarks', 'cư xử đúng và giữ gìn khi tham quan', 'behaving well and caring for places you visit', 's3lm-p1 s3lm-p2 s3lm-p3 s3lm-p4 s3lm-a1'),
+    S('s3-fr-kin', 's3-family-relatives', 'họ nội, họ ngoại và cách xưng hô', 'relatives on each side and what to call them', 's3fr-c1 s3fr-p1 s3fr-p2 s3fr-p4'),
+    S('s3-fr-days', 's3-family-relatives', 'ngày kỉ niệm của gia đình và việc con làm', 'family celebrations and how to help', 's3fr-p3 s3fr-p5 s3fr-a1 s3fr-a2 s3fr-a3'),
+    S('s3-st-know', 's3-school-tradition', 'tìm hiểu truyền thống của trường', 'finding out about the school\'s traditions', 's3st-c1 s3st-p1 s3st-p2 s3st-p4'),
+    S('s3-st-keep', 's3-school-tradition', 'góp phần giữ gìn truyền thống trường', 'helping to keep school traditions alive', 's3st-p3 s3st-p5 s3st-a1 s3st-a2 s3st-a3')
   ];
 
   KL.skillMap = { toan1: toan1, tnxh1: tnxh1, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

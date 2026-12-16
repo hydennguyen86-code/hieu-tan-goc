@@ -12,7 +12,7 @@
       chapters: [
         { title: { vi: 'Chương I · Số hữu tỉ', en: 'Chapter I · Rational numbers' }, ids: ['m7-rational', 'm7-powers', 'm7-order-transpose'] },
         { title: { vi: 'Chương II · Số thực', en: 'Chapter II · Real numbers' }, ids: ['m7-real'] },
-        { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel'] },
+        { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel', 'm7-theorems'] },
         { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-congruent-triangles', 'm7-right-triangle-congruence', 'm7-isosceles'] },
         { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data', 'm7-data-problems'] },
         { title: { vi: 'Chương VI · Tỉ lệ thức và đại lượng tỉ lệ', en: 'Chapter VI · Proportions' }, ids: ['m7-proportion', 'm7-proportional'] },
@@ -51,12 +51,12 @@
     { id: 'toan3', grade: 3, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
       chapters: [
-        { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-fractions'] },
+        { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-find-unknown', 'm3-mul-div', 'm3-times-more-less', 'm3-two-step', 'm3-fractions'] },
         { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000', 'm3-roman'] },
         { title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ids: ['m3-numbers-100000', 'm3-ops-100000', 'm3-mental-math'] },
         { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-km', 'm3-clock', 'm3-money'] },
         { title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ids: ['m3-muldiv-100000', 'm3-expressions'] },
-        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-perimeter-area', 'm3-symmetry', 'm3-shapes-make'] },
+        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-midpoint', 'm3-angles-shapes', 'm3-perimeter-area', 'm3-symmetry', 'm3-shapes-make'] },
         { title: { vi: 'Thống kê và xác suất', en: 'Data and chance' }, ids: ['m3-data-tables', 'm3-data-compare', 'm3-chance'] }
       ] },
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
@@ -168,9 +168,9 @@
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [
-        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-fire-safety', 's3-home-hygiene'] },
-        { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-school-safety'] },
-        { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production'] },
+        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-family-relatives', 's3-fire-safety', 's3-home-hygiene'] },
+        { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-community-action', 's3-school-tradition', 's3-school-safety'] },
+        { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production', 's3-landmarks'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-circulation', 's3-nervous', 's3-harmful'] },
         { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-directions', 's3-day-night', 's3-climate-zones', 's3-landforms'] },
