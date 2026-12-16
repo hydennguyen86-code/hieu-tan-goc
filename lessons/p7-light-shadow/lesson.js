@@ -63,7 +63,7 @@
       rect(425, 168, 90, 22, '#fcd9b6', ' stroke="#9a3412" stroke-width="1.5" rx="10"') +
       rect(30, 200, 580, 8, '#cbd5e1') +
       label(150, 36, 'Đèn bàn nhỏ', 'Small desk lamp', 16) + label(475, 36, 'Đèn tuýp dài', 'Long tube light', 16) +
-      label(150, 232, 'Bàn tay cách mặt bàn 10 cm', 'Hand 10 cm above the table', 13) + label(475, 232, 'Bàn tay cách mặt bàn 10 cm', 'Hand 10 cm above the table', 13)),
+      label(150, 232, 'Bàn tay cách mặt bàn 10 cm', 'Hand 10 cm above the table', 16) + label(475, 232, 'Bàn tay cách mặt bàn 10 cm', 'Hand 10 cm above the table', 16)),
     alt: bi('Hai bàn tay đặt cách mặt bàn như nhau: một bàn tay dưới đèn bàn nhỏ, một bàn tay dưới đèn tuýp dài.', 'Two hands at the same height above a table: one under a small desk lamp, one under a long tube light.')
   };
 
@@ -106,7 +106,7 @@
   var figBeams = {
     svg: canvas(700, 262, panel(6, 8, 224, 246) + panel(238, 8, 224, 246) + panel(470, 8, 224, 246) +
       beamPanel(6, 'parallel') + beamPanel(238, 'convergent') + beamPanel(470, 'divergent') +
-      label(118, 204, 'Chùm song song', 'Parallel beam', 15) + label(350, 204, 'Chùm hội tụ', 'Convergent beam', 15) + label(582, 204, 'Chùm phân kì', 'Divergent beam', 15)),
+      label(118, 204, 'Chùm song song', 'Parallel beam', 17) + label(350, 204, 'Chùm hội tụ', 'Convergent beam', 17) + label(582, 204, 'Chùm phân kì', 'Divergent beam', 17)),
     alt: bi('Ba chùm sáng: song song (các tia cách đều nhau), hội tụ (các tia gặp nhau ở một điểm) và phân kì (các tia tỏa ra từ một điểm).', 'Three beams: parallel (rays stay the same distance apart), convergent (rays meet at a point) and divergent (rays spread from a point).')
   };
 
@@ -128,10 +128,10 @@
     return {
       svg: canvas(700, 306, panel(8, 8, 684, 290) + s +
         circle(x0, cy, H, '#fde68a', gold) + circle(x1, cy, b, '#94a3b8', edge) + circle(600, cy, 44, '#bfdbfe', '#1d4ed8') +
-        label(x0, 236, 'Mặt Trời (nguồn rộng)', 'Sun (wide source)', 15) + label(x1, 236, 'Mặt Trăng', 'Moon', 15) + label(618, 236, 'Trái Đất', 'Earth', 15) +
-        label(470, 36, 'Vùng nửa tối cho nhật thực một phần', 'Partial shadow: partial solar eclipse', 14, '#1d4ed8') +
-        label(470, 276, 'Vùng tối (rất nhỏ) cho nhật thực toàn phần', 'Full shadow (tiny): total solar eclipse', 14) +
-        label(170, 44, 'Không theo tỉ lệ', 'Not to scale', 13, edge)),
+        label(116, 236, 'Mặt Trời (nguồn rộng)', 'Sun (wide source)', 17) + label(x1, 236, 'Mặt Trăng', 'Moon', 17) + label(618, 236, 'Trái Đất', 'Earth', 17) +
+        label(476, 36, 'Vùng nửa tối cho nhật thực một phần', 'Partial shadow: partial solar eclipse', 17, '#1d4ed8') +
+        label(476, 276, 'Vùng tối (rất nhỏ) cho nhật thực toàn phần', 'Full shadow (tiny): total solar eclipse', 17) +
+        label(116, 40, 'Không theo tỉ lệ', 'Not to scale', 17, edge)),
       alt: bi('Mặt Trời là nguồn rộng, Mặt Trăng là vật chắn, Trái Đất là màn. Vùng nửa tối rộng, vùng tối rất nhỏ chạm tới Trái Đất. Hình không theo tỉ lệ.', 'The Sun is a wide source, the Moon is the blocker and the Earth is the screen. A broad partial shadow and a tiny full shadow reach the Earth. Not to scale.')
     };
   })();
@@ -143,7 +143,7 @@
     var kk = (gy - sunY) / hgt; sunX = tipX - len * kk;
     return line(px, gy, px + 300, gy, '#94a3b8', 3) + line(sunX, sunY, tipX, gy, '#f59e0b', 1.8, ' stroke-dasharray="5 4"') +
       line(tx, gy, tx + len, gy, '#1e293b', 7) + rect(tx - 4, top, 8, hgt, '#78350f') + circle(tx, top - 12, 22, '#4d7c0f') +
-      circle(sunX, sunY, 14, '#fde68a', gold) + label(px + 150, 244, lbVi, lbEn, 14);
+      circle(sunX, sunY, 14, '#fde68a', gold) + label(px + 150, 244, lbVi, lbEn, 17);
   }
   var treeFigure = {
     svg: canvas(700, 280, panel(8, 8, 342, 264) + panel(358, 8, 334, 264) + treePanel(26, 62, 'Lúc trưa Mặt Trời cao, bóng ngắn', 'Noon: Sun high, short shadow') +
@@ -227,7 +227,7 @@
   function artThree() {
     return grp(4, 4, 0.58, beamPanel(0, 'parallel')) + grp(136, 4, 0.58, beamPanel(0, 'convergent')) + grp(268, 4, 0.58, beamPanel(0, 'divergent'));
   }
-  var picThree = pic(artThree() + T(70, 140, 'song song', 'parallel', lb(ink, 16)) + T(200, 140, 'hội tụ', 'convergent', lb(ink, 16)) + T(332, 140, 'phân kì', 'divergent', lb(ink, 16)) +
+  var picThree = pic(artThree() + T(70, 140, 'song song', 'parallel', lb(ink, 18)) + T(200, 140, 'hội tụ', 'convergent', lb(ink, 18)) + T(332, 140, 'phân kì', 'divergent', lb(ink, 18)) +
     T(200, 200, 'mỗi tia vẫn là đường thẳng', 'every ray is still straight', lb(ray, 19)), 230);
 
   /* --- shadows: one cross-section used by several cards (to scale, computed, not drawn by eye) ---
@@ -304,7 +304,18 @@
   /* --- light carries energy --- */
   var picEnergy = pic(bulb(44, 60, 14) + rayLine(66, 54, 158, 46) + rayLine(66, 70, 292, 96) + fan(190, 46, true) + rect(300, 70, 30, 44, '#0f172a', ' rx="3"') + heat(342, 110, 2) +
     bulb(44, 166, 14) + line(66, 166, 102, 166, ray, 3.5) + rect(106, 130, 14, 72, '#94a3b8', ' stroke="' + edge + '" stroke-width="2" rx="3"') + fan(190, 160, false) + rect(300, 150, 30, 44, '#0f172a', ' rx="3"') +
-    T(113, 228, 'tấm chắn', 'shield', lb(ink, 17)) + T(290, 228, 'quạt đứng, bìa nguội', 'fan stops, card stays cool', lb(MUTED, 16)), 252);
+    T(113, 228, 'tấm chắn', 'shield', lb(ink, 18)) + T(286, 228, 'quạt đứng, bìa nguội', 'fan stops, card stays cool', lb(MUTED, 18)), 252);
+  var picEclipseSmall = pic(
+    poly([[180, 108], [326, 68], [326, 176], [180, 136]], '#93c5fd', 0.7) +
+    poly([[180, 108], [326, 118], [326, 126], [180, 136]], '#1e293b', 0.9) +
+    line(54, 88, 326, 118, gold, 1.2) + line(54, 156, 326, 126, gold, 1.2) +
+    line(54, 88, 326, 176, gold, 1.2) + line(54, 156, 326, 68, gold, 1.2) +
+    circle(54, 122, 34, '#fde68a', gold) + circle(180, 122, 14, '#94a3b8', edge) + circle(336, 122, 30, '#bfdbfe', '#1d4ed8') +
+    T(108, 28, 'nửa tối: một phần', 'partial shadow', lb('#1d4ed8', 18)) +
+    T(302, 28, 'vùng tối: toàn phần', 'full shadow', lb(ink, 18)) +
+    T(54, 194, 'Mặt Trời', 'Sun', lb('#b45309', 18)) +
+    T(180, 194, 'Mặt Trăng', 'Moon', lb(ink, 18)) +
+    T(336, 194, 'Trái Đất', 'Earth', lb('#1d4ed8', 18)), 230);
   var picBlackWhite = pic(bulb(200, 40, 16) + rayLine(186, 58, 116, 136) + rayLine(214, 58, 284, 136) +
     rect(70, 140, 90, 22, '#0f172a', ' rx="4"') + heat(74, 128, 3) + rect(240, 140, 90, 22, '#ffffff', ' stroke="' + edge + '" stroke-width="2" rx="4"') + rayLine(290, 138, 350, 70, '#f59e0b', 2.5) +
     T(115, 196, 'bìa đen: ấm hơn', 'black card: warmer', lb(RED, 17)) + T(290, 196, 'bìa trắng: ấm ít', 'white card: less warm', lb(MUTED, 17)), 226);
@@ -464,7 +475,7 @@
             text: bi('Nguồn điểm: bóng sắc. Nguồn rộng: dải nửa tối, rộng hơn khi màn xa.', 'Point source: sharp shadow. Wide source: a band that widens with a farther screen.') },
           { svg: picSolar, alt: bi('Nắng làm quạt chạy nhờ pin mặt trời.', 'Sunlight runs a fan through a solar panel.'),
             text: bi('Ánh sáng mang năng lượng: làm vật nóng lên, pin mặt trời tạo điện.', 'Light carries energy: it warms things, and solar panels make electricity.') },
-          { svg: eclipseFigure.svg, alt: eclipseFigure.alt,
+          { svg: picEclipseSmall, alt: eclipseFigure.alt,
             text: bi('Nhật thực, bóng cây dài ngắn: đều là bóng, giải thích bằng tia thẳng.', 'Eclipses and changing tree shadows are all shadows, explained by straight rays.') }
         ],
         links: [{ lesson: 'p7-reflection', note: bi('Bài sau, tia sáng chạm gương rồi đổi hướng. Ta vẫn dùng mô hình tia thẳng của bài này.', 'Next, a ray hits a mirror and changes direction. We keep this lesson’s straight-ray model.') }]
@@ -599,7 +610,7 @@
    }
   },
   "a-eclipse": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"48\" cy=\"110\" r=\"34\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><circle cx=\"176\" cy=\"110\" r=\"14\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"110\" r=\"32\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><polygon points=\"176,96 346,56 346,164 176,124\" fill=\"#94a3b8\" fill-opacity=\"0.35\"/><polygon points=\"176,98 316,104 316,116 176,122\" fill=\"#1e293b\" fill-opacity=\"0.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"48\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#854d0e\">Mặt Trời</text><text class=\"en\" x=\"48\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#854d0e\">Sun</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"176\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#475569\">Mặt Trăng</text><text class=\"en\" x=\"176\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">Moon</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0369a1\">Trái Đất</text><text class=\"en\" x=\"316\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0369a1\">Earth</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"48\" cy=\"110\" r=\"34\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><circle cx=\"176\" cy=\"110\" r=\"14\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"110\" r=\"32\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><polygon points=\"176,96 346,56 346,164 176,124\" fill=\"#94a3b8\" fill-opacity=\"0.35\"/><polygon points=\"176,98 316,104 316,116 176,122\" fill=\"#1e293b\" fill-opacity=\"0.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"52\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Mặt Trời</text><text class=\"en\" x=\"52\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" fill=\"#854d0e\">Sun</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"176\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">Mặt Trăng</text><text class=\"en\" x=\"176\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">Moon</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Trái Đất</text><text class=\"en\" x=\"316\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0369a1\">Earth</text></g></svg>",
    "alt": {
     "vi": "Mặt Trời, Mặt Trăng và Trái Đất thẳng hàng có vùng tối đen và vùng nửa tối xám.",
     "en": "Sun, Moon, and Earth aligned showing dark umbra and grey penumbra on Earth."

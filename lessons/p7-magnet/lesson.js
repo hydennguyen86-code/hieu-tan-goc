@@ -134,7 +134,7 @@
     var B = LAB.BAR, x = ox + s * B.x0, y = oy + s * B.y0, w = s * (B.x1 - B.x0), h = s * (B.y1 - B.y0);
     if (faint) return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w / 2) + '" height="' + f1(h) + '" fill="' + BLUE + '" opacity="0.3"/>' +
       '<rect x="' + f1(x + w / 2) + '" y="' + f1(y) + '" width="' + f1(w / 2) + '" height="' + f1(h) + '" fill="' + RED + '" opacity="0.3"/>';
-    return magnet(x, y, w, h, true, size || 16);
+    return magnet(x, y, w, h, true, size || 18);
   }
   function fieldArt(s, ox, oy, opt) {
     opt = opt || {};
@@ -188,48 +188,48 @@
     '<rect x="64" y="152" width="28" height="56" fill="#fcd9b6" stroke="#9a3412" stroke-width="2.5"/>' +
     seg(64, 124, 64, 134, '#9a3412', 2) + seg(78, 123, 78, 134, '#9a3412', 2) + seg(92, 124, 92, 134, '#9a3412', 2) +
     T(262, 182, 'dài bằng nhau, ngược chiều', 'equal and opposite', lb(INK, 17)));
-  var picGap = pic(magnet(12, 44, 90, 28, true, 16) + '<rect x="112" y="40" width="6" height="48" fill="#d6a756"/>' + magnet(128, 44, 90, 28, false, 16) +
-    T(115, 16, 'bìa', 'card', lb('#92400e', 16)) +
+  var picGap = pic(magnet(12, 44, 90, 28, true, 18) + '<rect x="112" y="40" width="6" height="48" fill="#d6a756"/>' + magnet(128, 44, 90, 28, false, 18) +
+    T(115, 18, 'bìa', 'card', lb('#92400e', 18)) +
     arrow(90, 100, 22, 100, '#7c2d12', 5) + arrow(140, 100, 208, 100, '#7c2d12', 5) + T(345, 64, 'gần: mạnh', 'close: strong', lb(RED, 18)) +
-    magnet(12, 150, 90, 28, true, 16) + '<rect x="150" y="136" width="6" height="56" fill="#d6a756"/>' + magnet(206, 150, 90, 28, false, 16) +
+    magnet(12, 150, 90, 28, true, 18) + '<rect x="150" y="136" width="6" height="56" fill="#d6a756"/>' + magnet(206, 150, 90, 28, false, 18) +
     arrow(66, 204, 38, 204, '#7c2d12', 4, 13) + arrow(242, 204, 270, 204, '#7c2d12', 4, 13) + T(350, 168, 'xa: yếu', 'far: weak', lb(BLUE, 18)), 220);
 
   /* Chain 2: magnetisation */
   var picClipChain = pic(magV(172, 14, 50, 90, true) + clip(197, 100, 40) + clip(197, 136, 40, 6) + clip(193, 172, 36, -5) +
     T(318, 110, 'kẹp hút kẹp', 'clip picks up clip', lb(INK, 18)));
-  var picTemp = pic(magV(76, 12, 44, 72, true, 16) + clip(98, 80, 34) + clip(98, 110, 34, 5) + clip(96, 140, 34, -4) +
-    T(98, 206, 'gần: thành nam châm', 'near: tiny magnets', lb(GREEN, 16)) +
+  var picTemp = pic(magV(76, 12, 44, 72, true, 18) + clip(98, 80, 34) + clip(98, 110, 34, 5) + clip(96, 140, 34, -4) +
+    T(104, 206, 'gần: thành nam châm', 'near: tiny magnets', lb(GREEN, 18)) +
     T(200, 40, 'nhiễm từ', 'magnetisation', lb(INK, 19)) +
     '<rect x="276" y="8" width="44" height="60" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>' + arrow(340, 66, 340, 14, '#94a3b8', 3, 12) +
     seg(250, 182, 360, 182, '#cbd5e1', 3) + clip(272, 168, 32, 78) + clip(312, 172, 32, 100) + clip(338, 164, 30, 64) +
     seg(296, 96, 296, 124, '#cbd5e1', 2.5) + seg(318, 100, 318, 136, '#cbd5e1', 2.5) +
-    T(304, 206, 'xa: rơi', 'away: they fall', lb(RED, 16)), 228);
+    T(310, 206, 'xa: rơi', 'away: they fall', lb(RED, 18)), 228);
   function artWhich() {
     return magnet(40, 20, 150, 32, true) +
       '<rect x="69" y="52" width="26" height="7" fill="#64748b"/><rect x="78" y="58" width="8" height="58" fill="#64748b"/><path d="M78 116l4 10 4-10z" fill="#64748b"/>' +
-      clip(150, 50, 46) + T(82, 150, 'Fe', 'Fe', lb(MUTED, 16)) + T(115, 192, 'bị hút', 'attracted', lb(GREEN, 18)) +
+      clip(150, 50, 46) + T(82, 150, 'Fe', 'Fe', lb(MUTED, 18)) + T(115, 192, 'bị hút', 'attracted', lb(GREEN, 18)) +
       seg(212, 126, 392, 126, '#94a3b8', 3) +
       '<rect x="222" y="74" width="34" height="52" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/><ellipse cx="239" cy="74" rx="17" ry="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
       '<ellipse cx="286" cy="104" rx="14" ry="6" fill="none" stroke="#c2410c" stroke-width="3"/><ellipse cx="286" cy="113" rx="14" ry="6" fill="none" stroke="#c2410c" stroke-width="3"/><ellipse cx="286" cy="122" rx="14" ry="4" fill="none" stroke="#c2410c" stroke-width="3"/>' +
       '<rect x="312" y="112" width="74" height="14" fill="#fde047" stroke="#a16207" stroke-width="2"/>' + seg(324, 112, 324, 118, '#a16207', 2) + seg(338, 112, 338, 118, '#a16207', 2) + seg(352, 112, 352, 118, '#a16207', 2) + seg(366, 112, 366, 118, '#a16207', 2) +
       seg(318, 100, 380, 94, '#92400e', 3) +
-      T(239, 150, 'Al', 'Al', lb(MUTED, 16)) + T(286, 150, 'Cu', 'Cu', lb(MUTED, 16)) + T(302, 192, 'không bị hút', 'not attracted', lb(RED, 18));
+      T(239, 150, 'Al', 'Al', lb(MUTED, 18)) + T(286, 150, 'Cu', 'Cu', lb(MUTED, 18)) + T(302, 192, 'không bị hút', 'not attracted', lb(RED, 18));
   }
   var picWhich = pic(artWhich(), 220);
   var picSoftHard = pic(
     '<rect x="68" y="8" width="44" height="36" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>' +
     '<rect x="81" y="50" width="18" height="84" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
     seg(20, 192, 180, 192, '#cbd5e1', 3) + clip(60, 180, 30, 84) + clip(104, 184, 30, 96) + clip(146, 176, 30, 70) +
-    T(100, 220, 'sắt non: mất nhanh', 'soft iron: loses it fast', lb(MUTED, 16)) +
+    T(100, 220, 'sắt non: mất nhanh', 'soft iron: loses it fast', lb(MUTED, 18)) +
     '<rect x="268" y="8" width="44" height="36" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>' +
     '<rect x="281" y="50" width="18" height="84" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>' +
     clip(290, 132, 30) + clip(290, 158, 30, 5) +
-    T(300, 220, 'thép: giữ lâu', 'steel: keeps it', lb(INK, 16)), 244);
+    T(300, 220, 'thép: giữ lâu', 'steel: keeps it', lb(INK, 18)), 244);
 
   /* Chain 3: the field */
   var picRegion = pic('<ellipse cx="200" cy="112" rx="170" ry="92" fill="#ddd6fe" opacity="0.35"/><ellipse cx="200" cy="112" rx="122" ry="64" fill="#c4b5fd" opacity="0.35"/><ellipse cx="200" cy="112" rx="80" ry="40" fill="#a78bfa" opacity="0.3"/>' +
     magnet(148, 97, 104, 30, true) + T(200, 46, 'từ trường', 'magnetic field', lb('#5b21b6', 20)) +
-    T(200, 172, 'vùng quanh nam châm', 'the space around a magnet', lb('#5b21b6', 16)));
+    T(200, 172, 'vùng quanh nam châm', 'the space around a magnet', lb('#5b21b6', 18)));
   var picDetect = (function () {
     var deg = LAB.needleAngle(300 + 190, 82 + 34, false, false);
     return pic(magnet(60, 110, 140, 32, true) + compass(300, 82, 34, deg) +
@@ -266,7 +266,7 @@
     T(300, 226, 'mau: mạnh', 'close: strong', lb(RED, 18)) + T(90, 226, 'thưa: yếu', 'spread: weak', lb(BLUE, 18)), 250);
   function artLoop() { return fieldArt(0.6, 8, 6, { inside: true }); }
   var picLoop = pic(artLoop() + T(110, 226, 'ra N, vào S', 'out of N, into S', lb(TEAL, 17)) +
-    T(290, 226, 'mỗi điểm một hướng', 'one direction at each point', lb(INK, 16)), 250);
+    T(292, 226, 'mỗi điểm một hướng', 'one direction at each point', lb(INK, 18)), 250);
 
   /* Chain 5: the Earth */
   function earthLines(cx, cy, R, Ls, sides) {
@@ -286,7 +286,7 @@
   function earth(cx, cy, R) {
     return '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#bfdbfe" stroke="#1e40af" stroke-width="3"/>' +
       '<path d="M' + f1(cx - 0.6 * R) + ' ' + f1(cy - 0.35 * R) + 'q' + f1(0.3 * R) + ' ' + f1(-0.3 * R) + ' ' + f1(0.5 * R) + ' 0t' + f1(0.1 * R) + ' ' + f1(0.45 * R) + 't' + f1(-0.5 * R) + ' ' + f1(0.1 * R) + 'z" fill="#86efac" opacity="0.8"/>' +
-      magV(cx - 0.13 * R, cy - 0.62 * R, 0.26 * R, 1.24 * R, false, 16);
+      magV(cx - 0.13 * R, cy - 0.62 * R, 0.26 * R, 1.24 * R, false, 18);
   }
   var picFar = pic('<rect x="0" y="168" width="400" height="52" fill="#bbf7d0"/><rect x="0" y="204" width="400" height="16" rx="0" fill="#bbf7d0"/>' +
     '<rect x="52" y="112" width="12" height="58" fill="#92400e"/><circle cx="58" cy="100" r="32" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>' +
@@ -319,9 +319,9 @@
       T(320, 62, 'gần cực:', 'near a pole:', lb(INK, 17)) + T(320, 108, 'kim nghiêng', 'the needle tilts', lb(INK, 17)), 214);
   })();
   var picNear = pic('<rect x="20" y="10" width="170" height="200" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>' + seg(36, 60, 36, 150, '#94a3b8', 5) +
-    magnet(120, 92, 66, 30, false, 16) + compass(262, 107, 40, 180) +
-    '<path d="M262 61V25" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>' + head(262, 20, -Math.PI / 2, '#94a3b8', 11) + T(296, 30, 'Bắc', 'North', lb(MUTED, 16)) +
-    T(104, 186, 'nam châm tủ lạnh', 'fridge magnet', lb(INK, 16)) + T(300, 186, 'kim lệch', 'the needle swings', lb(RED, 18)), 220);
+    magnet(120, 92, 66, 30, false, 18) + compass(262, 107, 40, 180) +
+    '<path d="M262 61V25" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>' + head(262, 20, -Math.PI / 2, '#94a3b8', 11) + T(298, 30, 'Bắc', 'North', lb(MUTED, 18)) +
+    T(104, 186, 'nam châm tủ lạnh', 'fridge magnet', lb(INK, 18)) + T(300, 186, 'kim lệch', 'the needle swings', lb(RED, 18)), 220);
 
   /* Summary map */
   var figMap = (function () {
@@ -612,7 +612,7 @@
    }
   },
   "p-lines": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"134\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"104\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"164\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M84,102 C84,60 184,60 184,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,70 130,65 130,75\" fill=\"#475569\"/><path d=\"M76,102 C38,26 230,26 192,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,44 130,39 130,49\" fill=\"#475569\"/><path d=\"M84,134 C84,176 184,176 184,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,166 130,161 130,171\" fill=\"#475569\"/><path d=\"M76,134 C38,210 230,210 192,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,192 130,187 130,197\" fill=\"#475569\"/><circle cx=\"134\" cy=\"58\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"150\" y=\"63\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">X</text><rect x=\"242\" y=\"24\" width=\"146\" height=\"90\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"52\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\">Mai: \"Ở X không</text><text class=\"en\" x=\"315\" y=\"69\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">Mai: \"No field</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"86\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\">có từ trường?\"</text><text class=\"en\" x=\"315\" y=\"103\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">at X?\"</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"134\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"104\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"164\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M84,102 C84,60 184,60 184,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,70 130,65 130,75\" fill=\"#475569\"/><path d=\"M76,102 C38,26 230,26 192,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,44 130,39 130,49\" fill=\"#475569\"/><path d=\"M84,134 C84,176 184,176 184,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,166 130,161 130,171\" fill=\"#475569\"/><path d=\"M76,134 C38,210 230,210 192,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,192 130,187 130,197\" fill=\"#475569\"/><circle cx=\"134\" cy=\"58\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"150\" y=\"63\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">X</text><rect x=\"230\" y=\"18\" width=\"162\" height=\"100\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Mai: \"Ở X không</text><text class=\"en\" x=\"311\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">Mai: \"No field</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">có từ trường?\"</text><text class=\"en\" x=\"311\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">at X?\"</text></g></svg>",
    "alt": {
     "vi": "Thanh nam châm có vài đường sức từ cong, chấm điểm X giữa hai đường kèm câu hỏi của Mai.",
     "en": "Bar magnet with curved field lines and point X between lines, with Mai asking if there is no field."
@@ -649,7 +649,7 @@
    }
   },
   "r-lines": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"140\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"200\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"170\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"230\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M150,92 C150,50 250,50 250,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,60 196,55 196,65\" fill=\"#475569\"/><path d=\"M142,92 C104,16 296,16 258,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,34 196,29 196,39\" fill=\"#475569\"/><path d=\"M150,124 C150,166 250,166 250,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,156 196,151 196,161\" fill=\"#475569\"/><path d=\"M142,124 C104,200 296,200 258,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,182 196,177 196,187\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Ra từ cực N, vào cực S</text><text class=\"en\" x=\"200\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Out of N, into S</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"140\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"200\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"170\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"230\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M150,92 C150,50 250,50 250,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,60 196,55 196,65\" fill=\"#475569\"/><path d=\"M142,92 C104,16 296,16 258,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,34 196,29 196,39\" fill=\"#475569\"/><path d=\"M150,124 C150,166 250,166 250,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,156 196,151 196,161\" fill=\"#475569\"/><path d=\"M142,124 C104,200 296,200 258,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,182 196,177 196,187\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ra từ cực N, vào cực S</text><text class=\"en\" x=\"200\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Out of N, into S</text></g></svg>",
    "alt": {
     "vi": "Thanh nam châm S–N có đường sức từ cong đi ra từ cực N và vào cực S.",
     "en": "Bar magnet with curved field lines exiting the red N pole and entering the blue S pole."
@@ -694,7 +694,7 @@
    "en": "A compass needle aligns with the strongest magnetic field around it, so nearby magnetic objects disturb readings."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"112\" r=\"56\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"200\" cy=\"112\" r=\"28\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"200,88 206,112 194,112\" fill=\"#ef4444\"/><polygon points=\"200,136 206,112 194,112\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">La bàn</text><text class=\"en\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Compass</text></g><rect x=\"44\" y=\"24\" width=\"32\" height=\"50\" rx=\"6\" fill=\"#334155\"/><rect x=\"48\" y=\"30\" width=\"24\" height=\"36\" rx=\"2\" fill=\"#93c5fd\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"60\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Điện thoại</text><text class=\"en\" x=\"60\" y=\"111\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Phone</text></g><rect x=\"296\" y=\"36\" width=\"32\" height=\"22\" rx=\"2\" fill=\"#ef4444\"/><text x=\"312\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"328\" y=\"36\" width=\"32\" height=\"22\" rx=\"2\" fill=\"#3b82f6\"/><text x=\"344\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\">S</text><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"78\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Nam châm</text><text class=\"en\" x=\"328\" y=\"93\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Magnet</text></g><rect x=\"316\" y=\"128\" width=\"24\" height=\"44\" rx=\"3\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"192\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cột sắt</text><text class=\"en\" x=\"328\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Iron post</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"112\" r=\"56\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"200\" cy=\"112\" r=\"28\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"200,88 206,112 194,112\" fill=\"#ef4444\"/><polygon points=\"200,136 206,112 194,112\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">La bàn</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Compass</text></g><rect x=\"44\" y=\"24\" width=\"32\" height=\"50\" rx=\"6\" fill=\"#334155\"/><rect x=\"48\" y=\"30\" width=\"24\" height=\"36\" rx=\"2\" fill=\"#93c5fd\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"60\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Điện thoại</text><text class=\"en\" x=\"60\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Phone</text></g><rect x=\"292\" y=\"32\" width=\"36\" height=\"26\" rx=\"2\" fill=\"#ef4444\"/><text x=\"310\" y=\"51\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"328\" y=\"32\" width=\"36\" height=\"26\" rx=\"2\" fill=\"#3b82f6\"/><text x=\"346\" y=\"51\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nam châm</text><text class=\"en\" x=\"328\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Magnet</text></g><rect x=\"316\" y=\"126\" width=\"24\" height=\"42\" rx=\"3\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cột sắt</text><text class=\"en\" x=\"328\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Iron post</text></g></svg>",
    "alt": {
     "vi": "La bàn ở giữa, xung quanh là điện thoại, khoá nam châm và cột sắt có vòng ngăn khoảng cách.",
     "en": "Compass in the centre surrounded by a phone, magnetic clasp, and iron post outside a dashed circle."

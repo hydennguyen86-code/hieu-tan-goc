@@ -46,14 +46,14 @@
       var sh = shellsOf(z), out = sh[sh.length - 1], noble = z === 2 || z === 10 || z === 18;
       var x = X0 + (z - 1) * BW + 4;
       s += '<rect x="' + x + '" y="' + (Y0 - out * U) + '" width="' + (BW - 8) + '" height="' + (out * U) + '" fill="' + (noble ? PURPLE : TEAL) + '"/>' +
-        '<text x="' + (x + (BW - 8) / 2) + '" y="' + (Y0 + 20) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">' + FIRST[z - 1] + '</text>';
+        '<text x="' + (x + (BW - 8) / 2) + '" y="' + (Y0 + 20) + '" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">' + FIRST[z - 1] + '</text>';
     }
     [[2, 'He'], [10, 'Ne'], [18, 'Ar']].forEach(function (n) { /* period breaks after noble gases */
       var x = X0 + n[0] * BW;
       s += '<line x1="' + x + '" y1="50" x2="' + x + '" y2="' + (Y0 + 4) + '" stroke="' + AMBER + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
     });
     s += T(350, 30, 'Số electron lớp ngoài cùng khi số proton tăng dần', 'Outer electrons as the proton number goes up', { size: 18, weight: 800, fill: INK }) +
-      T(350, 296, 'Sau khí hiếm (nét đứt), electron mới mở lớp mới và bắt đầu hàng mới', 'Dashed: after a noble gas the next electron opens a new shell and a new row', { size: 15, fill: AMBER, weight: 700 }) +
+      T(350, 296, 'Sau khí hiếm (nét đứt), electron mới mở lớp mới và bắt đầu hàng mới', 'Dashed: after a noble gas the next electron opens a new shell and a new row', { size: 17, fill: AMBER, weight: 700 }) +
       '</svg>';
     return s;
   })();
@@ -66,7 +66,7 @@
       z++;
       var hi = z <= 20, x = X0 + (col - 1) * C, y = Y0 + (row - 1) * C;
       s += '<rect x="' + x + '" y="' + y + '" width="' + (C - 3) + '" height="' + (C - 3) + '" rx="4" fill="' + (hi ? KIND_FILL[KIND[z - 1]] : '#e2e8f0') + '" stroke="' + (hi ? INK : '#cbd5e1') + '" stroke-width="' + (hi ? 2 : 1) + '"/>';
-      if (hi) s += '<text x="' + (x + (C - 3) / 2) + '" y="' + (y + 22) + '" text-anchor="middle" font-size="14" font-weight="800" fill="' + INK + '">' + FIRST[z - 1] + '</text>';
+      if (hi) s += '<text x="' + (x + (C - 3) / 2) + '" y="' + (y + 23) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">' + FIRST[z - 1] + '</text>';
       void label;
     }
     function cols(row, list) { list.forEach(function (c) { cell(c, row); }); }
@@ -125,7 +125,7 @@
   /* Bohr-style atom for proton number z (2, 8, 8, 2 filling); hi = colour of the outer shell, or null */
   function atom(cx, cy, z, r0, gap, hi, label) {
     var sh = shellsOf(z), nr = Math.min(17, r0 - 5), s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + nr + '" fill="#fecaca" stroke="' + RED + '" stroke-width="2"/>' +
-      (label === '' ? '' : T(cx, cy + 5, label || (z + '+'), label || (z + '+'), { size: 16, weight: 800, fill: '#7f1d1d' }));
+      (label === '' ? '' : T(cx, cy + 6, label || (z + '+'), label || (z + '+'), { size: 18, weight: 800, fill: '#7f1d1d' }));
     sh.forEach(function (k, i) {
       var r = r0 + i * gap, last = hi && i === sh.length - 1;
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (last ? hi : GREY) + '" stroke-width="' + (last ? 3.5 : 2) + '" stroke-dasharray="5 4"/>';
@@ -139,7 +139,7 @@
   /* a symbol tile; z and mass optional */
   function tile(x, y, w, h, sym, fill, z, size) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + (fill || '#fff') + '" stroke="' + INK + '" stroke-width="2.5"/>' +
-      (z ? T(x + 8, y + 20, String(z), String(z), { size: 16, weight: 800, fill: TEAL, anchor: 'start' }) : '') +
+      (z ? T(x + 8, y + 21, String(z), String(z), { size: 18, weight: 800, fill: TEAL, anchor: 'start' }) : '') +
       T(x + w / 2, y + h / 2 + (size || 32) * 0.36 + (z ? 6 : 0), sym, sym, { size: size || 32, weight: 900, fill: INK });
   }
   /* the first 20 elements in the short (8-column) layout */
@@ -152,7 +152,7 @@
     for (var z = 1; z <= 20; z++) {
       var p = posOf(z), x = x0 + p[0] * c, y = y0 + p[1] * c;
       s += '<rect x="' + x + '" y="' + y + '" width="' + (c - 3) + '" height="' + (c - 3) + '" rx="5" fill="' + fillOf(z) + '" stroke="' + (strokeOf ? strokeOf(z) : INK) + '" stroke-width="2"/>' +
-        T(x + (c - 3) / 2, y + (c - 3) / 2 + 6, FIRST[z - 1], FIRST[z - 1], { size: 16, weight: 800, fill: INK });
+        T(x + (c - 3) / 2, y + (c - 3) / 2 + 6, FIRST[z - 1], FIRST[z - 1], { size: 18, weight: 800, fill: INK });
     }
     return s;
   }
@@ -163,7 +163,7 @@
       return '<circle cx="' + a[0] + '" cy="104" r="44" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>' +
         T(a[0], 100, '8 p', '8 p', { size: 24, weight: 800, fill: RED }) + T(a[0], 128, a[1], a[1], { size: 19, weight: 700, fill: MUTED });
     }).join('') +
-    lab(80, 184, 'trong không khí', 'in air', INK, 16) + lab(320, 184, 'trong nước', 'in water', INK, 16), 220);
+    lab(86, 184, 'trong không khí', 'in air', INK, 18) + lab(316, 184, 'trong nước', 'in water', INK, 18), 220);
   var picSet = pic('<ellipse cx="118" cy="112" rx="98" ry="84" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="3" stroke-dasharray="8 6"/>' +
     [[80, 70], [150, 66], [60, 130], [126, 120], [170, 160], [100, 172]].map(function (a) {
       return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="19" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' + T(a[0], a[1] + 6, '8', '8', { size: 17, weight: 800, fill: RED });
@@ -196,7 +196,7 @@
     T(78, 178, 'cobalt', 'cobalt', { size: 19, weight: 700, fill: INK }) + T(284, 178, 'carbon + oxygen', 'carbon + oxygen', { size: 19, weight: 700, fill: INK }), 210);
   var picLatin = pic([[20, 'sodium', 'Na', 'natrium', 'sodium'], [145, 'potassium', 'K', 'kalium', 'potassium'], [270, 'sắt', 'Fe', 'ferrum', 'iron']].map(function (t) {
       return '<rect x="' + t[0] + '" y="20" width="110" height="140" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
-        T(t[0] + 55, 40, t[1], t[4], { size: 16, weight: 700, fill: MUTED }) + T(t[0] + 55, 102, t[2], t[2], { size: 44, weight: 900, fill: INK }) +
+        T(t[0] + 55, 40, t[1], t[4], { size: 18, weight: 700, fill: MUTED }) + T(t[0] + 55, 102, t[2], t[2], { size: 44, weight: 900, fill: INK }) +
         '<text x="' + (t[0] + 55) + '" y="142" text-anchor="middle" font-size="18" font-style="italic" font-weight="700" fill="' + TEAL + '">' + t[3] + '</text>';
     }).join('') + lab(200, 196, 'kí hiệu lấy từ tên Latin', 'the symbol comes from the Latin name', TEAL, 17), 226);
   var picOldName = pic(lab(70, 30, 'tên Latin', 'Latin name', TEAL, 17) + lab(200, 30, 'kí hiệu', 'symbol', INK, 17) + lab(326, 30, 'tên cũ', 'old name', MUTED, 17) +
@@ -210,7 +210,7 @@
   var picRowZ = pic(lab(200, 32, 'số proton tăng dần →', 'proton number goes up →', TEAL, 18) +
     ['H', 'He', 'Li', 'Be', 'B'].map(function (sym, i) { return tile(24 + i * 74, 60, 56, 66, sym, '#fff', i + 1, 26) + (i < 4 ? arrow(82 + i * 74, 93, 96 + i * 74, 93, MUTED, 3) : ''); }).join('') +
     lab(200, 168, 'mỗi ô sau: +1 proton, +1 electron', 'each next cell: +1 proton, +1 electron', INK, 17), 206);
-  var picNewShell = pic(atom(100, 104, 10, 26, 22) + arrow(170, 104, 196, 104, MUTED, 4) + lab(183, 86, '+1', '+1', MUTED, 16) + atom(286, 104, 11, 26, 22, AMBER) +
+  var picNewShell = pic(atom(100, 104, 10, 26, 22) + arrow(170, 104, 196, 104, MUTED, 4) + lab(183, 86, '+1', '+1', MUTED, 18) + atom(286, 104, 11, 26, 22, AMBER) +
     T(100, 204, 'neon: 2, 8', 'neon: 2, 8', { size: 17, weight: 700, fill: INK }) + T(286, 204, 'sodium: 2, 8, 1', 'sodium: 2, 8, 1', { size: 17, weight: 700, fill: INK }) +
     lab(200, 234, 'lớp mới → hàng mới', 'new shell → new row', AMBER, 19), 262);
   var picPeriod3 = pic([11, 12, 13].map(function (z, i) { return atom(75 + i * 125, 96, z, 22, 15) + T(75 + i * 125, 176, FIRST[z - 1], FIRST[z - 1], { size: 22, weight: 800, fill: INK }); }).join('') +
@@ -241,7 +241,7 @@
   var picRowCol = pic(grid20(24, 20, 38, function (z) { var p = posOf(z); return p[1] === 2 ? '#fde68a' : p[0] === 0 ? '#e9d5ff' : '#fff'; }) +
     '<rect x="20" y="92" width="306" height="40" rx="8" fill="none" stroke="' + AMBER + '" stroke-width="3.5"/>' +
     '<rect x="20" y="16" width="42" height="154" rx="8" fill="none" stroke="' + PURPLE + '" stroke-width="3.5"/>' +
-    lab(364, 110, 'chu kì', 'period', AMBER, 18) + lab(364, 156, '= số lớp', '= shells', AMBER, 16) +
+    lab(364, 110, 'chu kì', 'period', AMBER, 18) + lab(356, 156, '= số lớp', '= shells', AMBER, 18) +
     lab(42, 196, 'nhóm', 'group', PURPLE, 18) + lab(200, 196, '= số electron ngoài cùng', '= outer electrons', PURPLE, 17), 230);
   var picKinds = pic(grid20(14, 24, 32, function (z) { return KIND_FILL[KIND[z - 1]]; }) +
     [['metal', 'kim loại', 'metal', 46], ['nonmetal', 'phi kim', 'non-metal', 104], ['noble', 'khí hiếm', 'noble gas', 162]].map(function (k) {
@@ -256,9 +256,9 @@
     var s = '<svg viewBox="0 0 760 482" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="482" rx="12" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4"><path d="M164,184 V196 M596,184 V196 M164,284 V298 M596,284 V298"/></g>';
     s += boxAt(14, 14, '<ellipse cx="120" cy="70" rx="80" ry="48" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
-      [[84, 56], [126, 50], [164, 70], [104, 92], [146, 96]].map(function (a) { return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="16" fill="#fee2e2" stroke="' + RED + '" stroke-width="2"/>' + T(a[0], a[1] + 6, '8', '8', { size: 16, weight: 800, fill: RED }); }).join('') +
+      [[84, 56], [126, 50], [164, 70], [104, 92], [146, 96]].map(function (a) { return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="16" fill="#fee2e2" stroke="' + RED + '" stroke-width="2"/>' + T(a[0], a[1] + 6, '8', '8', { size: 18, weight: 800, fill: RED }); }).join('') +
       tile(220, 36, 64, 64, 'O', '#fff', 0, 34), 'Nguyên tố: cùng số proton', 'Element: same proton number');
-    s += boxAt(446, 14, tile(546, 22, 100, 100, 'Mg', KIND_FILL.metal, 12, 34) + T(596, 114, '24', '24', { size: 16, weight: 700, fill: INK }),
+    s += boxAt(446, 14, tile(546, 22, 100, 100, 'Mg', KIND_FILL.metal, 12, 34) + T(596, 114, '24', '24', { size: 18, weight: 700, fill: INK }),
       'Ô: Z, kí hiệu, khối lượng', 'Cell: Z, symbol, mass');
     s += boxAt(14, 298, [11, 12, 13].map(function (z, i) { return atom(74 + i * 90, 350, z, 14, 13, null, ''); }).join(''), 'Chu kì = số lớp electron', 'Period = number of shells');
     s += boxAt(446, 298, atom(546, 350, 11, 14, 13, AMBER, '') + atom(666, 350, 19, 12, 11, AMBER, ''), 'Nhóm = electron ngoài cùng', 'Group = outer electrons');
@@ -666,14 +666,14 @@
    }
   },
   "symbol": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"71\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#166534\">H</text><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"128\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#166534\">1 chữ hoa</text><text class=\"en\" x=\"71\" y=\"145\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">1 capital</text></g><rect x=\"143\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e40af\">Na</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"124\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">Chữ hoa</text><text class=\"vi\" x=\"200\" y=\"146\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">+ thường</text><text class=\"en\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Cap + lower</text></g><rect x=\"272\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"329\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#9a3412\">Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"128\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#9a3412\">Từ Latinh</text><text class=\"en\" x=\"329\" y=\"145\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">From Latin</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"71\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#166534\">H</text><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 chữ hoa</text><text class=\"en\" x=\"71\" y=\"147\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">1 capital</text></g><rect x=\"143\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e40af\">Na</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chữ hoa</text><text class=\"vi\" x=\"200\" y=\"147\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">+ thường</text><text class=\"en\" x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Cap + lower</text></g><rect x=\"272\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"329\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#9a3412\">Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Từ Latinh</text><text class=\"en\" x=\"329\" y=\"145\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">From Latin</text></g></svg>",
    "alt": {
     "vi": "Ba thẻ kí hiệu hoá học: H một chữ hoa, Na hoa và thường, Fe từ tiếng Latinh.",
     "en": "Three chemical symbol cards: H (one capital), Na (capital + lowercase), Fe (Latin Ferrum)."
    }
   },
   "period": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"40\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Chu kì 2: 8 nguyên tố (đều có 2 lớp e)</text><text class=\"en\" x=\"200\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Period 2: 8 elements (all have 2 shells)</text></g><rect x=\"16\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"37\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">3</text><text x=\"37\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Li</text><rect x=\"62\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"83\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">4</text><text x=\"83\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Be</text><rect x=\"108\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"129\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">5</text><text x=\"129\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">B</text><rect x=\"154\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"175\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">6</text><text x=\"175\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">C</text><rect x=\"200\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"221\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">7</text><text x=\"221\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">N</text><rect x=\"246\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"267\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">8</text><text x=\"267\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">O</text><rect x=\"292\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"313\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">9</text><text x=\"313\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">F</text><rect x=\"338\" y=\"82\" width=\"42\" height=\"58\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"359\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">10</text><text x=\"359\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ne</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#475569\">Cùng hàng ngang = cùng số lớp electron</text><text class=\"en\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">Same row = same number of electron shells</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chu kì 2: 8 nguyên tố (đều có 2 lớp e)</text><text class=\"en\" x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Period 2: 8 elements (all have 2 shells)</text></g><rect x=\"16\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"37\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">3</text><text x=\"37\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Li</text><rect x=\"62\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"83\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">4</text><text x=\"83\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Be</text><rect x=\"108\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"129\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">5</text><text x=\"129\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">B</text><rect x=\"154\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"175\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">6</text><text x=\"175\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">C</text><rect x=\"200\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"221\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">7</text><text x=\"221\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">N</text><rect x=\"246\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"267\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">8</text><text x=\"267\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">O</text><rect x=\"292\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"313\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">9</text><text x=\"313\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">F</text><rect x=\"338\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"359\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">10</text><text x=\"359\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ne</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">Cùng hàng ngang = cùng số lớp electron</text><text class=\"en\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">Same row = same number of electron shells</text></g></svg>",
    "alt": {
     "vi": "Hàng ngang chu kì 2 của bảng tuần hoàn gồm các nguyên tố có cùng 2 lớp electron.",
     "en": "Horizontal row of Period 2 showing elements sharing 2 electron shells."

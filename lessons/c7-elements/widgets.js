@@ -87,7 +87,7 @@
   function table(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
     var mode = 'none', selected = 0, opened = {}, mystery = 0, solved = 0, lastMystery = 0;
-    var LEFT = 46, TOP = 34, CW = 80, CH = 84, W = LEFT + 8 * CW + 8, H = TOP + 4 * CH + 8;
+    var LEFT = 44, TOP = 42, CW = 81, CH = 112, W = LEFT + 8 * CW + 8, H = TOP + 4 * CH + 8;
     KL.ui.addStyle('c7-elements', '.el-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem;font-size:.82rem;font-weight:700}' +
       '.el-legend span.el-sw{display:inline-flex;align-items:center;gap:.3rem;background:var(--soft);border-radius:10px;padding:.15rem .5rem}' +
       '.el-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid #64748b}' +
@@ -100,8 +100,8 @@
     var svg = S.create(W, H, { alt: { vi: 'Bảng tuần hoàn 20 nguyên tố đầu: 4 hàng (chu kì) và 8 cột (nhóm IA đến VIIIA)', en: 'Periodic table of the first 20 elements: 4 rows (periods) and 8 columns (groups IA to VIIIA)' } });
     var cellsG = el('g');
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc', rx: 12 }));
-    for (var g = 1; g <= 8; g++) svg.appendChild(el('text', { x: LEFT + (g - 0.5) * CW, y: 22, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#334155', text: ROMAN[g] + 'A' }));
-    for (var r = 1; r <= 4; r++) svg.appendChild(el('text', { x: LEFT / 2, y: TOP + (r - 0.5) * CH + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#334155', text: String(r) }));
+    for (var g = 1; g <= 8; g++) svg.appendChild(el('text', { x: LEFT + (g - 0.5) * CW, y: 31, 'text-anchor': 'middle', 'font-size': 29, 'font-weight': 700, fill: '#334155', text: ROMAN[g] + 'A' }));
+    for (var r = 1; r <= 4; r++) svg.appendChild(el('text', { x: LEFT / 2, y: TOP + (r - 0.5) * CH + 10, 'text-anchor': 'middle', 'font-size': 29, 'font-weight': 800, fill: '#334155', text: String(r) }));
     svg.appendChild(cellsG);
 
     var legend = h('div.el-legend', { 'data-role': 'legend' });
@@ -147,11 +147,14 @@
         var cell = el('g', { class: 'el-cell', 'data-role': 'cell', 'data-z': z, role: 'button', tabindex: 0,
           'aria-label': e.name + ', Z = ' + z });
         cell.appendChild(el('rect', { class: 'el-bg', x: x, y: y, width: CW - 6, height: CH - 6, rx: 10, fill: fillFor(e), stroke: sel ? '#0f766e' : '#64748b', 'stroke-width': sel ? 4.5 : 2 }));
-        cell.appendChild(el('text', { x: x + 7, y: y + 18, 'font-size': 14, 'font-weight': 700, fill: '#334155', text: String(z) }));
+        cell.appendChild(el('text', { x: x + 6, y: y + 28, 'font-size': 29, 'font-weight': 700, fill: '#334155', text: String(z) }));
         var b = badgeFor(e);
-        if (b) cell.appendChild(el('text', { x: x + CW - 13, y: y + 18, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 900, fill: '#0f172a', text: b }));
-        cell.appendChild(el('text', { x: x + (CW - 6) / 2, y: y + 50, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#0f172a', text: e.symbol }));
-        cell.appendChild(el('text', { x: x + (CW - 6) / 2, y: y + 70, 'text-anchor': 'middle', 'font-size': 13, fill: '#475569', text: model.massText(e.mass, lang) }));
+        cell.appendChild(el('text', { x: x + (CW - 6) / 2, y: y + 66, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 900, fill: '#0f172a', text: e.symbol }));
+        if (b) {
+          cell.appendChild(el('text', { x: x + (CW - 6) / 2, y: y + 99, 'text-anchor': 'middle', 'font-size': 29, 'font-weight': 900, fill: '#0f172a', text: b }));
+        } else {
+          cell.appendChild(el('text', { x: x + (CW - 6) / 2, y: y + 99, 'text-anchor': 'middle', 'font-size': 29, fill: '#475569', text: model.massText(e.mass, lang) }));
+        }
         cell.addEventListener('click', function () { pick(z); });
         cell.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(z); } });
         cellsG.appendChild(cell);
@@ -172,8 +175,8 @@
     function shellSvg(z, hidden) {
       var e = model.element(z), sv = S.create(260, 230, { maxWidth: 260, alt: hidden ? { vi: 'Sơ đồ lớp electron của nguyên tố bí ẩn', en: 'Electron shell diagram of the mystery element' } : { vi: 'Sơ đồ lớp electron của ' + e.name, en: 'Electron shell diagram of ' + e.name } });
       var cx = 130, cy = 115;
-      sv.appendChild(el('circle', { cx: cx, cy: cy, r: 20, fill: '#fecaca', stroke: '#dc2626', 'stroke-width': 2.5 }));
-      sv.appendChild(el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#7f1d1d', text: hidden ? '?' : z + '+' }));
+      sv.appendChild(el('circle', { cx: cx, cy: cy, r: 22, fill: '#fecaca', stroke: '#dc2626', 'stroke-width': 2.5 }));
+      sv.appendChild(el('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 900, fill: '#7f1d1d', text: hidden ? '?' : z + '+' }));
       e.shells.forEach(function (k, i) {
         var rr = 38 + i * 22;
         sv.appendChild(el('circle', { cx: cx, cy: cy, r: rr, fill: 'none', stroke: i === e.shells.length - 1 ? '#0f766e' : '#94a3b8', 'stroke-width': i === e.shells.length - 1 ? 3 : 2.5, 'stroke-dasharray': '5 5' }));

@@ -167,7 +167,7 @@
     labels.forEach(function (letter, i) {
       var start = x + i * width / 2;
       scene.appendChild(el('rect', { x: start, y: y, width: width / 2, height: 44, rx: 3, fill: letter === 'N' ? NORTH : SOUTH }));
-      scene.appendChild(S.biText(start + width / 4, y + 29, letter, { size: 21, fill: '#fff', weight: 800 }));
+      scene.appendChild(S.biText(start + width / 4, y + 32, letter, { size: 28, fill: '#fff', weight: 800 }));
     });
   }
 
@@ -236,7 +236,7 @@
     needle.appendChild(el('path', { d: 'M0,-6 L22,0 L0,6 Z', fill: NORTH }));
     needle.appendChild(el('path', { d: 'M0,-6 L-22,0 L0,6 Z', fill: SOUTH }));
     var pivot = el('circle', { r: 3.5, fill: INK });
-    var tipLabel = S.biText(0, 0, 'N', { size: 14, fill: NORTH, weight: 800 });
+    var tipLabel = S.biText(0, 0, 'N', { size: 27, fill: NORTH, weight: 800 });
     tipLabel.setAttribute('pointer-events', 'none');
     [hit, face, needle, pivot].forEach(function (n) { compass.appendChild(n); });
     var angle = -90;
@@ -275,7 +275,7 @@
         var len = 1.6 * Math.abs(i ? f.right : f.left), dir = (i ? f.right : f.left) > 0 ? 1 : -1;
         line(x, 220, x + dir * Math.max(6, len - 10), 220, SOUTH, 4, forceHead);
       });
-      scene.appendChild(S.biText(320, 270, { vi: 'Mũi tên là lực lên mỗi thanh (chỉ số minh hoạ ' + Math.round(Math.abs(f.left)) + ')', en: 'Arrows are the force on each magnet (illustrative index ' + Math.round(Math.abs(f.left)) + ')' }, { size: 17, fill: INK, weight: 700 }));
+      scene.appendChild(S.biText(320, 282, { vi: 'Lực mỗi thanh (minh hoạ ' + Math.round(Math.abs(f.left)) + ')', en: 'Force on each bar (index ' + Math.round(Math.abs(f.left)) + ')' }, { size: 27, fill: INK, weight: 700 }));
       var seen = st.seenForce[st.gap] = st.seenForce[st.gap] || {};
       seen[st.samePole ? 'same' : 'diff'] = true;
       var gaps = Object.keys(st.seenForce);
@@ -398,7 +398,7 @@
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, I = KL.i18n;
     var picked = null;
     KL.ui.addStyle('p7-magnet-materials', '.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin:.5rem 0}.mm-grid button{min-height:44px}');
-    var svg = S.create(640, 150, { alt: { vi: 'Nam châm thử với từng vật', en: 'A magnet tested on each object' } });
+    var svg = S.create(640, 190, { alt: { vi: 'Nam châm thử với từng vật', en: 'A magnet tested on each object' } });
     var scene = el('g');
     svg.appendChild(scene);
     var out = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'result' });
@@ -410,20 +410,20 @@
     });
     function draw() {
       S.clear(scene);
-      scene.appendChild(el('rect', { width: 640, height: 150, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      scene.appendChild(el('rect', { width: 640, height: 190, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
       var attracted = picked && picked.magnetic;
-      var objX = picked ? (attracted ? 300 : 440) : 440;
+      var objX = picked ? (attracted ? 290 : 440) : 440;
       // magnet
-      scene.appendChild(el('rect', { x: 120, y: 56, width: 80, height: 38, rx: 3, fill: SOUTH }));
-      scene.appendChild(el('rect', { x: 200, y: 56, width: 80, height: 38, rx: 3, fill: NORTH }));
-      scene.appendChild(S.biText(160, 82, 'S', { size: 20, fill: '#fff', weight: 800 }));
-      scene.appendChild(S.biText(240, 82, 'N', { size: 20, fill: '#fff', weight: 800 }));
+      scene.appendChild(el('rect', { x: 100, y: 74, width: 85, height: 42, rx: 3, fill: SOUTH }));
+      scene.appendChild(el('rect', { x: 185, y: 74, width: 85, height: 42, rx: 3, fill: NORTH }));
+      scene.appendChild(S.biText(142, 105, 'S', { size: 28, fill: '#fff', weight: 800 }));
+      scene.appendChild(S.biText(228, 105, 'N', { size: 28, fill: '#fff', weight: 800 }));
       if (picked) {
-        scene.appendChild(el('rect', { x: objX, y: 58, width: 56, height: 34, rx: 8, fill: attracted ? '#cbd5e1' : '#fef3c7', stroke: attracted ? '#475569' : '#a16207', 'stroke-width': 3 }));
-        scene.appendChild(S.biText(objX + 28, 134, { vi: picked.vi, en: picked.en }, { size: 14, fill: INK, weight: 700 }));
-        scene.appendChild(S.biText(objX + 28, 44, attracted ? { vi: 'Bị hút', en: 'Attracted' } : { vi: 'Không hút', en: 'Not attracted' }, { size: 16, fill: attracted ? '#15803d' : '#b91c1c', weight: 800 }));
+        scene.appendChild(el('rect', { x: objX, y: 76, width: 56, height: 38, rx: 8, fill: attracted ? '#cbd5e1' : '#fef3c7', stroke: attracted ? '#475569' : '#a16207', 'stroke-width': 3 }));
+        scene.appendChild(S.biText(objX + 28, 162, { vi: picked.vi, en: picked.en }, { size: 27, fill: INK, weight: 700 }));
+        scene.appendChild(S.biText(objX + 28, 44, attracted ? { vi: 'Bị hút', en: 'Attracted' } : { vi: 'Không hút', en: 'Not attracted' }, { size: 27, fill: attracted ? '#15803d' : '#b91c1c', weight: 800 }));
       } else {
-        scene.appendChild(S.biText(440, 80, { vi: 'Chọn một vật bên dưới', en: 'Choose an object below' }, { size: 16, fill: '#475569', weight: 700 }));
+        scene.appendChild(S.biText(450, 96, { vi: 'Chọn vật bên dưới', en: 'Choose below' }, { size: 27, fill: '#475569', weight: 700 }));
       }
       buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(picked === OBJECTS[i])); });
       KL.ui.clear(out);
@@ -439,9 +439,9 @@
   // ---------------------------------------------------------------------------------------------------------------
   function fieldmap(host) {
     var S = KL.svg, el = S.el;
-    var svg = S.create(W, H, { alt: { vi: 'Đường sức từ quanh thanh nam châm: đi ra từ N, đi vào S, mau gần cực và thưa ở xa; trong thanh nối từ S về N.', en: 'Field lines around a bar magnet: leaving N and entering S, close together near the poles and spread out far away; inside the bar they join S back to N.' } });
+    var svg = S.create(W, 360, { alt: { vi: 'Đường sức từ quanh thanh nam châm: đi ra từ N, đi vào S, mau gần cực và thưa ở xa; trong thanh nối từ S về N.', en: 'Field lines around a bar magnet: leaving N and entering S, close together near the poles and spread out far away; inside the bar they join S back to N.' } });
     var head = S.arrowMarker(svg, '#0f766e', { size: 9 });
-    svg.appendChild(el('rect', { width: W, height: H, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+    svg.appendChild(el('rect', { width: W, height: 360, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
     fieldLines(false).forEach(function (pts) {
       svg.appendChild(el('path', { d: pathOf(pts), fill: 'none', stroke: '#0f766e', 'stroke-width': 2.4 }));
       var k = Math.floor(pts.length * 0.5), m = pts[k], m2 = pts[Math.min(pts.length - 1, k + 2)];
@@ -450,9 +450,9 @@
     });
     svg.appendChild(el('line', { x1: BAR.x0 + 20, y1: 160, x2: BAR.x1 - 24, y2: 160, stroke: '#0f766e', 'stroke-width': 2.4, 'stroke-dasharray': '6 5', 'marker-end': head }));
     barRects(svg, BAR.x0, BAR.y0, BAR.x1 - BAR.x0, false, S, el);
-    svg.appendChild(S.biText(450, 62, { vi: 'Gần cực, đường sức mau, từ trường mạnh', en: 'Near a pole: lines close together, strong field' }, { size: 15, fill: '#0f766e', weight: 800 }));
-    svg.appendChild(S.biText(100, 290, { vi: 'Xa nam châm: thưa, từ trường yếu', en: 'Far away: spread out, weak field' }, { size: 15, fill: '#0f766e', weight: 800 }));
-    svg.appendChild(S.biText(320, 214, { vi: 'Trong thanh, nét đứt đi từ S về N', en: 'Inside the bar: dashed, from S to N' }, { size: 14, fill: '#475569', weight: 700 }));
+    svg.appendChild(S.biText(320, 34, { vi: 'Gần cực: mau, từ trường mạnh', en: 'Near pole: dense, strong field' }, { size: 27, fill: '#0f766e', weight: 800 }));
+    svg.appendChild(S.biText(320, 344, { vi: 'Xa nam châm: thưa, từ trường yếu', en: 'Far away: spread out, weak field' }, { size: 27, fill: '#0f766e', weight: 800 }));
+    svg.appendChild(S.biText(320, 224, { vi: 'Trong thanh: S → N (nét đứt)', en: 'Inside bar: S → N (dashed)' }, { size: 27, fill: '#475569', weight: 700 }));
     host.appendChild(svg);
   }
   fieldmap.model = { fieldLines: fieldLines };
@@ -461,9 +461,9 @@
   // ---------------------------------------------------------------------------------------------------------------
   function earth(host) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, I = KL.i18n;
-    var CX = 320, CY = 160, R = 74;
+    var CX = 320, CY = 180, R = 74, EH = 360;
     var lat = 10;
-    var svg = S.create(W, H, { alt: { vi: 'Trái Đất như một thanh nam châm và la bàn đặt ở một vĩ độ', en: 'Earth as a bar magnet with a compass at one latitude' } });
+    var svg = S.create(W, EH, { alt: { vi: 'Trái Đất như một thanh nam châm và la bàn đặt ở một vĩ độ', en: 'Earth as a bar magnet with a compass at one latitude' } });
     var head = S.arrowMarker(svg, '#0f766e', { size: 8 });
     var scene = el('g');
     svg.appendChild(scene);
@@ -479,7 +479,7 @@
     function pt(l, r) { var a = l / DEG; return { x: CX + r * Math.cos(a), y: CY - r * Math.sin(a) }; }
     function draw() {
       S.clear(scene);
-      scene.appendChild(el('rect', { width: W, height: H, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      scene.appendChild(el('rect', { width: W, height: EH, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
       // dipole field lines r = L cos^2(lat), both sides, arrows pointing towards the north end
       [1.5, 2.1, 2.9].forEach(function (L) {
         [1, -1].forEach(function (side) {
@@ -495,12 +495,12 @@
       });
       scene.appendChild(el('circle', { cx: CX, cy: CY, r: R, fill: '#dbeafe', stroke: '#1d4ed8', 'stroke-width': 3 }));
       // magnet inside: its S end is under the geographic north pole
-      scene.appendChild(el('rect', { x: CX - 14, y: CY - 54, width: 28, height: 54, fill: SOUTH, rx: 3 }));
-      scene.appendChild(el('rect', { x: CX - 14, y: CY, width: 28, height: 54, fill: NORTH, rx: 3 }));
-      scene.appendChild(S.biText(CX, CY - 24, 'S', { size: 18, fill: '#fff', weight: 800 }));
-      scene.appendChild(S.biText(CX, CY + 36, 'N', { size: 18, fill: '#fff', weight: 800 }));
-      scene.appendChild(S.biText(CX, CY - R - 26, { vi: 'Bắc địa lí', en: 'Geographic north' }, { size: 15, fill: INK, weight: 800 }));
-      scene.appendChild(S.biText(CX, CY + R + 22, { vi: 'Nam địa lí', en: 'Geographic south' }, { size: 15, fill: INK, weight: 800 }));
+      scene.appendChild(el('rect', { x: CX - 18, y: CY - 54, width: 36, height: 54, fill: SOUTH, rx: 3 }));
+      scene.appendChild(el('rect', { x: CX - 18, y: CY, width: 36, height: 54, fill: NORTH, rx: 3 }));
+      scene.appendChild(S.biText(CX, CY - 19, 'S', { size: 27, fill: '#fff', weight: 800 }));
+      scene.appendChild(S.biText(CX, CY + 39, 'N', { size: 27, fill: '#fff', weight: 800 }));
+      scene.appendChild(S.biText(CX, 34, { vi: 'Bắc địa lí', en: 'Geographic north' }, { size: 27, fill: INK, weight: 800 }));
+      scene.appendChild(S.biText(CX, EH - 24, { vi: 'Nam địa lí', en: 'Geographic south' }, { size: 27, fill: INK, weight: 800 }));
       // compass
       var p = pt(lat, R + 30), d = dipoleNeedle(lat), sx = d.x, sy = -d.y;
       scene.appendChild(el('circle', { cx: p.x, cy: p.y, r: 22, fill: '#fff', stroke: INK, 'stroke-width': 3 }));

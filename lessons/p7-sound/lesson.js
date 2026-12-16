@@ -51,23 +51,23 @@
     T(340, 26, 'Sóng âm trong không khí, các lớp không khí bị nén, dãn nối tiếp nhau', 'A sound wave in air: layers of air squeezed and stretched one after another', { size: 15, weight: 800, fill: INK }) +
     '<rect x="14" y="66" width="26" height="92" rx="5" fill="#334155"/>' +
     [80, 102, 124, 146].map(function (y) { return crowdRow(60, 650, y, 3, 1.6); }).join('') +
-    T(257, 186, 'vùng nén', 'compression', { size: 14, weight: 700, fill: BLUE }) +
-    T(355, 186, 'vùng dãn', 'rarefaction', { size: 14, weight: 700, fill: MUTED }) +
-    arrow(470, 196, 640, 196, GREEN, 'sw-go') + T(556, 222, 'dao động truyền đi', 'the vibration travels', { size: 14, weight: 700, fill: GREEN }) +
+    T(257, 186, 'vùng nén', 'compression', { size: 16, weight: 700, fill: BLUE }) +
+    T(355, 186, 'vùng dãn', 'rarefaction', { size: 16, weight: 700, fill: MUTED }) +
+    arrow(470, 196, 640, 196, GREEN, 'sw-go') + T(556, 222, 'dao động truyền đi', 'the vibration travels', { size: 16, weight: 700, fill: GREEN }) +
     '<line x1="100" y1="204" x2="70" y2="204" stroke="' + RED + '" stroke-width="4" marker-end="url(#sw-sh)"/><line x1="110" y1="204" x2="140" y2="204" stroke="' + RED + '" stroke-width="4" marker-end="url(#sw-sh)"/>' +
-    T(105, 234, 'mỗi lớp chỉ lắc tại chỗ', 'each layer only shakes in place', { size: 14, weight: 700, fill: RED }) +
+    T(115, 234, 'mỗi lớp chỉ lắc tại chỗ', 'each layer only shakes in place', { size: 16, weight: 700, fill: RED }) +
     '<line x1="20" y1="262" x2="660" y2="262" stroke="#cbd5e1" stroke-width="2"/>' +
-    T(340, 288, 'Đồ thị dao động (như trên dao động kí) chỉ là một cách vẽ, không phải hình dạng sóng', 'Vibration graph (as on an oscilloscope): a WAY TO SHOW it, not the shape of the wave', { size: 14, weight: 800, fill: INK }) +
+    T(340, 288, 'Đồ thị dao động (như trên dao động kí) chỉ là một cách vẽ, không phải hình dạng sóng', 'Vibration graph (as on an oscilloscope): a WAY TO SHOW it, not the shape of the wave', { size: 16, weight: 800, fill: INK }) +
     '<line x1="60" y1="350" x2="650" y2="350" stroke="#94a3b8" stroke-width="2"/><line x1="60" y1="310" x2="60" y2="390" stroke="#94a3b8" stroke-width="2"/>' +
     sine(60, 650, 350, 30, 3) +
-    T(640, 392, 'thời gian', 'time', { size: 13, fill: MUTED, anchor: 'end' }) +
+    T(640, 392, 'thời gian', 'time', { size: 16, fill: MUTED, anchor: 'end' }) +
     '</svg>';
 
   /* Why 3: speed of sound in different media */
   function bar(y, w, label, en, val, valEn, fill) {
     return T(20, y + 22, label, en, { size: 15, weight: 700, fill: INK, anchor: 'start' }) +
       '<rect x="190" y="' + y + '" width="' + w + '" height="30" rx="8" fill="' + fill + '"/>' +
-      T(200 + w, y + 22, val, valEn, { size: 14, weight: 800, fill: INK, anchor: 'start' });
+      T(200 + w, y + 22, val, valEn, { size: 16, weight: 800, fill: INK, anchor: 'start' });
   }
   var figMedia = '<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="680" height="300" fill="#f8fafc"/>' +
@@ -83,7 +83,7 @@
     '<rect width="640" height="250" fill="#f8fafc"/>' +
     T(30, 70, 'A', 'A', { size: 20, weight: 800, fill: INK }) + '<line x1="60" y1="64" x2="620" y2="64" stroke="#cbd5e1" stroke-width="2"/>' + sine(60, 620, 64, 14, 8) +
     T(30, 180, 'B', 'B', { size: 20, weight: 800, fill: INK }) + '<line x1="60" y1="174" x2="620" y2="174" stroke="#cbd5e1" stroke-width="2"/>' + sine(60, 620, 174, 46, 2) +
-    T(620, 240, 'cùng một khoảng thời gian, cùng thang đo', 'same stretch of time, same scale', { size: 13, fill: MUTED, anchor: 'end' }) +
+    T(620, 240, 'cùng một khoảng thời gian, cùng thang đo', 'same stretch of time, same scale', { size: 15, fill: MUTED, anchor: 'end' }) +
     '</svg>';
 
   /* ---------- Picture-first kit (SPEC §21): one idea per picture, short labels ---------- */
@@ -116,7 +116,7 @@
     return '<path d="M' + x + ',' + y + ' C' + (x + 40) + ',' + (y - 6) + ' ' + (x + 48) + ',' + (y + 58) + ' ' + (x + 16) + ',' + (y + 78) + ' C' + (x + 6) + ',' + (y + 86) + ' ' + (x + 10) + ',' + (y + 100) + ' ' + (x - 4) + ',' + (y + 100) +
       '" fill="#fde2c8" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/><path d="M' + (x + 8) + ',' + (y + 22) + ' C' + (x + 24) + ',' + (y + 22) + ' ' + (x + 26) + ',' + (y + 46) + ' ' + (x + 12) + ',' + (y + 54) + '" fill="none" stroke="#9a3412" stroke-width="3"/>';
   }
-  var LI = { size: 17, weight: 700, fill: INK }, LB = { size: 18, weight: 800, fill: INK };
+  var LI = { size: 18, weight: 700, fill: INK }, LB = { size: 18, weight: 800, fill: INK };
 
   /* every source vibrates: throat, drum, string */
   var picSources = pic(
@@ -162,7 +162,7 @@
     ln(226, 80, 300, 80, '#9a3412', 4) + ln(226, 140, 300, 140, '#9a3412', 4) +
     '<ellipse cx="304" cy="110" rx="7" ry="34" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>' + dbl(304, 164, 18, RED) +
     T(116, 196, 'sóng âm', 'sound wave', { size: 17, weight: 800, fill: BLUE }) + T(304, 200, 'màng nhĩ', 'eardrum', { size: 17, weight: 800, fill: '#9d174d' }) +
-    ln(314, 100, 338, 84, '#9d174d', 2.5, '5 4') + brainIcon(364, 70) + T(364, 124, 'não', 'brain', { size: 16, weight: 800, fill: '#9d174d' }), 230);
+    ln(314, 100, 338, 84, '#9d174d', 2.5, '5 4') + brainIcon(364, 70) + T(364, 124, 'não', 'brain', { size: 18, weight: 800, fill: '#9d174d' }), 230);
   function brainIcon(cx, cy) {
     return '<path d="M' + (cx - 22) + ',' + (cy + 4) + ' Q' + (cx - 26) + ',' + (cy - 16) + ' ' + (cx - 8) + ',' + (cy - 18) + ' Q' + cx + ',' + (cy - 28) + ' ' + (cx + 12) + ',' + (cy - 18) + ' Q' + (cx + 28) + ',' + (cy - 14) + ' ' + (cx + 22) + ',' + (cy + 4) +
       ' Q' + (cx + 16) + ',' + (cy + 18) + ' ' + cx + ',' + (cy + 12) + ' Q' + (cx - 18) + ',' + (cy + 20) + ' ' + (cx - 22) + ',' + (cy + 4) + ' Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="2.5"/>';
@@ -173,10 +173,10 @@
     T(20, 176, 'to', 'loud', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + wave(100, 380, 170, 42, 3) +
     ln(123, 170, 123, 136, BLUE, 3) + head(123, 128, -Math.PI / 2, BLUE, 9, 6) + T(150, 240, 'biên độ', 'amplitude', { size: 17, weight: 800, fill: BLUE }), 272);
   /* frequency: vibrations in 1 second */
-  var picFreq = pic(ln(100, 54, 380, 54, INK, 3) + ln(100, 46, 100, 62, INK, 3) + ln(380, 46, 380, 62, INK, 3) + T(240, 22, '1 giây', '1 second', { size: 16, weight: 800, fill: INK }) +
+  var picFreq = pic(ln(100, 54, 380, 54, INK, 3) + ln(100, 46, 100, 62, INK, 3) + ln(380, 46, 380, 62, INK, 3) + T(240, 22, '1 giây', '1 second', { size: 18, weight: 800, fill: INK }) +
     T(20, 112, 'ít', 'few', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + wave(100, 380, 106, 26, 2, GREEN) +
     T(20, 196, 'nhiều', 'many', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + wave(100, 380, 190, 26, 6, RED) +
-    T(240, 246, '440 Hz = 440 dao động mỗi giây', '440 Hz = 440 vibrations per second', { size: 16, weight: 800, fill: PURPLE }), 272);
+    T(240, 246, '440 Hz = 440 dao động mỗi giây', '440 Hz = 440 vibrations per second', { size: 18, weight: 800, fill: PURPLE }), 272);
   /* pitch: big drum low, flute high */
   var picPitch = pic('<ellipse cx="100" cy="46" rx="44" ry="11" fill="#fde68a" stroke="#92400e" stroke-width="3"/><path d="M56,46 L56,84 Q100,100 144,84 L144,46" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>' +
     '<rect x="230" y="56" width="140" height="16" rx="8" fill="#a16207"/>' + [262, 288, 314, 340].map(function (x) { return '<circle cx="' + x + '" cy="64" r="4" fill="#422006"/>'; }).join('') +
@@ -187,28 +187,28 @@
     ln(322, 14, 322, 206, GREEN, 3, '7 6') + ear(344, 8) + ear(344, 112) +
     T(200, 234, 'tới tai cùng lúc', 'reach the ear together', { size: 18, weight: 800, fill: GREEN }), 262);
   /* myth figure: high but quiet, low but loud */
-  var picMyth = pic(T(100, 30, 'Tiếng muỗi', 'Mosquito', LB) + wave(20, 180, 100, 10, 7, RED) + T(100, 160, 'cao mà nhỏ', 'high but quiet', { size: 17, weight: 800, fill: RED }) +
-    T(300, 30, 'Tiếng sấm', 'Thunder', LB) + wave(220, 380, 100, 40, 1.5, BLUE) + T(300, 160, 'trầm mà to', 'low but loud', { size: 17, weight: 800, fill: BLUE }), 190);
+  var picMyth = pic(T(100, 30, 'Tiếng muỗi', 'Mosquito', LB) + wave(20, 180, 100, 10, 7, RED) + T(100, 160, 'cao mà nhỏ', 'high but quiet', { size: 18, weight: 800, fill: RED }) +
+    T(300, 30, 'Tiếng sấm', 'Thunder', LB) + wave(220, 380, 100, 40, 1.5, BLUE) + T(300, 160, 'trầm mà to', 'low but loud', { size: 18, weight: 800, fill: BLUE }), 190);
   /* decibels (rounded numbers) */
   function dbBar(y, label, db) {
-    return T(130, y + 4, label[0], label[1], { size: 17, weight: 800, fill: INK, anchor: 'end' }) +
+    return T(130, y + 4, label[0], label[1], { size: 18, weight: 800, fill: INK, anchor: 'end' }) +
       '<rect x="140" y="' + (y - 14) + '" width="' + (db * 3) + '" height="26" rx="5" fill="' + (db > 70 ? RED : BLUE) + '"/>' +
-      T(132 + db * 3, y + 5, db + ' dB', db + ' dB', { size: 16, weight: 800, fill: '#fff', anchor: 'end' });
+      T(132 + db * 3, y + 6, db + ' dB', db + ' dB', { size: 18, weight: 800, fill: '#fff', anchor: 'end' });
   }
   var picDb = pic(dbBar(40, ['thì thầm', 'whisper'], 30) + dbBar(100, ['nói chuyện', 'talking'], 60) + dbBar(160, ['phố đông xe', 'busy street'], 80) +
-    T(386, 22, 'số làm tròn', 'rounded', { size: 16, weight: 700, fill: MUTED, anchor: 'end' }) +
-    T(200, 222, 'rất to, kéo dài: hại tai', 'very loud for long: harms hearing', { size: 17, weight: 800, fill: RED }), 250);
+    T(386, 22, 'số làm tròn', 'rounded', { size: 18, weight: 700, fill: MUTED, anchor: 'end' }) +
+    T(200, 222, 'rất to, kéo dài: hại tai', 'very loud for long: harms hearing', { size: 18, weight: 800, fill: RED }), 250);
   /* what people hear */
   var picHearing = pic('<rect x="20" y="80" width="80" height="40" rx="6" fill="#cbd5e1"/><rect x="100" y="80" width="200" height="40" fill="#86efac"/><rect x="300" y="80" width="80" height="40" rx="6" fill="#cbd5e1"/>' +
-    T(60, 50, 'hạ âm', 'infrasound', LI) + T(200, 50, 'tai người', 'human ear', { size: 17, weight: 800, fill: GREEN }) + T(340, 50, 'siêu âm', 'ultrasound', LI) +
+    T(60, 50, 'hạ âm', 'infrasound', LI) + T(200, 50, 'tai người', 'human ear', { size: 18, weight: 800, fill: GREEN }) + T(340, 50, 'siêu âm', 'ultrasound', LI) +
     ln(100, 72, 100, 128, INK, 3) + ln(300, 72, 300, 128, INK, 3) +
-    T(100, 150, '20 Hz', '20 Hz', { size: 17, weight: 800, fill: INK }) + T(300, 150, '20 000 Hz', '20,000 Hz', { size: 17, weight: 800, fill: INK }) +
-    T(60, 200, 'voi', 'elephants', LI) + T(340, 200, 'dơi', 'bats', LI) + T(200, 200, 'không vẽ theo tỉ lệ', 'not to scale', { size: 16, weight: 700, fill: MUTED }), 226);
+    T(100, 150, '20 Hz', '20 Hz', { size: 18, weight: 800, fill: INK }) + T(300, 150, '20 000 Hz', '20,000 Hz', { size: 18, weight: 800, fill: INK }) +
+    T(50, 200, 'voi', 'elephants', LI) + T(350, 200, 'dơi', 'bats', LI) + T(200, 200, 'không vẽ theo tỉ lệ', 'not to scale', { size: 18, weight: 700, fill: MUTED }), 226);
   /* media: bars to scale (5000 m/s = 240 px) */
   function mBar(y, label, w, val, fill, inside) {
     return T(20, y + 4, label[0], label[1], { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
       (w ? '<rect x="130" y="' + (y - 13) + '" width="' + w + '" height="24" rx="5" fill="' + fill + '"/>' : '') +
-      T(inside ? 130 + w - 8 : 138 + w, y + 5, val[0], val[1], { size: 16, weight: 800, fill: inside ? '#fff' : INK, anchor: inside ? 'end' : 'start' });
+      T(inside ? 130 + w - 8 : 138 + w, y + 6, val[0], val[1], { size: 18, weight: 800, fill: inside ? '#fff' : INK, anchor: inside ? 'end' : 'start' });
   }
   var picMedium = pic(mBar(36, ['thép', 'steel'], 240, ['hơn 5 000 m/s', 'over 5,000 m/s'], '#475569', true) + mBar(90, ['nước', 'water'], 72, ['≈ 1 500 m/s', '≈ 1,500 m/s'], '#0ea5e9') +
     mBar(144, ['không khí', 'air'], 16, ['≈ 340 m/s', '≈ 340 m/s'], '#93c5fd') +
@@ -296,7 +296,7 @@
     s += cell(260, 10, arr(290, 44, 470, 44, GREEN, 5) + range(290, 470, 20).map(function (x) { return '<circle cx="' + x + '" cy="86" r="6" fill="' + (x === 370 ? RED : '#93c5fd') + '"/>'; }).join('') + dbl(370, 114, 20, RED),
       'Hạt chỉ lắc tại chỗ', 'Particles shake in place', BLUE);
     s += cell(510, 10, '<rect x="540" y="36" width="150" height="16" rx="4" fill="#475569"/><rect x="540" y="62" width="46" height="16" rx="4" fill="#0ea5e9"/><rect x="540" y="88" width="12" height="16" rx="4" fill="#93c5fd"/>' +
-      '<path d="M546,112 l14,14 M560,112 l-14,14" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' + T(570, 125, 'chân không', 'vacuum', { size: 16, weight: 700, fill: RED, anchor: 'start' }),
+      '<path d="M546,112 l14,14 M560,112 l-14,14" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' + T(570, 125, 'chân không', 'vacuum', { size: 18, weight: 700, fill: RED, anchor: 'start' }),
       'Rắn > lỏng > khí', 'Solid > liquid > gas', MUTED);
     s += cell(85, 400, wave(120, 340, 460, 8, 3) + wave(120, 340, 460, 34, 3, BLUE), 'Biên độ lớn: to (dB)', 'Bigger amplitude: louder (dB)', BLUE, 290);
     s += cell(385, 400, wave(420, 640, 460, 26, 2, GREEN) + wave(420, 640, 460, 26, 6, RED, 3), 'Tần số lớn: cao (Hz)', 'Higher frequency: higher (Hz)', RED, 290);
@@ -789,7 +789,7 @@
    "en": "Light travels far faster than sound in air, so we always see a distant event before hearing it."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,78 Q24,54 52,50 Q66,30 96,46 Q120,48 112,78 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"74,78 60,114 76,114 66,146 98,104 80,104 90,78\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"68\" x2=\"274\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"3.5\"/><polygon points=\"282,68 272,73 272,63\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"42\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#a16207\">Chớp</text><text class=\"en\" x=\"204\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#a16207\">Flash</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"104\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">Sấm (t = 2 s)</text><text class=\"en\" x=\"204\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Thunder (t = 2 s)</text></g><line x1=\"126\" y1=\"138\" x2=\"274\" y2=\"138\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-dasharray=\"6 4\"/><polygon points=\"282,138 272,143 272,133\" fill=\"#2563eb\"/><circle cx=\"330\" cy=\"84\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"316\" y=\"104\" width=\"28\" height=\"44\" rx=\"8\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Khoảng cách: ? m</text><text class=\"en\" x=\"204\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Distance: ? m</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,78 Q24,54 52,50 Q66,30 96,46 Q120,48 112,78 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"74,78 60,114 76,114 66,146 98,104 80,104 90,78\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"68\" x2=\"274\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"3.5\"/><polygon points=\"282,68 272,73 272,63\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#a16207\">Chớp</text><text class=\"en\" x=\"204\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#a16207\">Flash</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Sấm (t = 2 s)</text><text class=\"en\" x=\"204\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Thunder (t = 2 s)</text></g><line x1=\"126\" y1=\"138\" x2=\"274\" y2=\"138\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-dasharray=\"6 4\"/><polygon points=\"282,138 272,143 272,133\" fill=\"#2563eb\"/><circle cx=\"330\" cy=\"84\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"316\" y=\"104\" width=\"28\" height=\"44\" rx=\"8\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Khoảng cách: ? m</text><text class=\"en\" x=\"204\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Distance: ? m</text></g></svg>",
    "alt": {
     "vi": "Tia chớp trên mây gửi ánh sáng và âm 340 m/s tới bạn nhỏ sau 2 s.",
     "en": "Lightning cloud sending light and 340 m/s sound to a child with a 2 s delay."

@@ -84,9 +84,9 @@
 
   function airRow(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
-    var W = 640, H = 384, XS = 74, X_END = 556, ROW0 = 58, ROWS = 6, ROW_GAP = 28, COL_GAP = 10;
+    var W = 640, H = 456, XS = 74, X_END = 556, ROW0 = 84, ROWS = 6, ROW_GAP = 28, COL_GAP = 10;
     var EAR_X = 596, EAR_Y = ROW0 + (ROWS - 1) * ROW_GAP / 2;
-    var GX0 = 70, GX1 = 610, GY = 326, GH = 26;            // oscillation graph of the red particle
+    var GX0 = 70, GX1 = 610, GY = 376, GH = 26;            // oscillation graph of the red particle
     var RED_COL = 22, RED_ROW = 2;
     var cfg = { on: false, amp: 1, freq: 1 };
     var air = 1, airTarget = 1;                             // fraction of air left in the box
@@ -101,14 +101,14 @@
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc' }));
     var box = el('rect', { x: XS + 6, y: ROW0 - 20, width: X_END - XS + 6, height: (ROWS - 1) * ROW_GAP + 40, rx: 12, fill: '#eef6ff', stroke: '#bfdbfe', 'stroke-width': 2.5 });
     svg.appendChild(box);
-    svg.appendChild(S.biText(W / 2, 22, { vi: 'Chỗ các hạt dồn sát là vùng nén, chỗ thưa là vùng dãn.', en: 'Where particles crowd together: compression. Where they spread out: rarefaction.' }, { size: 14, weight: 700, fill: C.ink }));
+    svg.appendChild(S.biText(W / 2, 30, { vi: 'Dồn sát = vùng nén, thưa = vùng dãn', en: 'Crowded = compression, spread = rarefaction' }, { size: 27, weight: 700, fill: C.ink }));
 
     // speaker
     svg.appendChild(el('rect', { x: 8, y: EAR_Y - 34, width: 30, height: 68, rx: 6, fill: '#334155' }));
     svg.appendChild(el('path', { d: 'M38,' + (EAR_Y - 22) + ' L62,' + (EAR_Y - 50) + ' L62,' + (EAR_Y + 50) + ' L38,' + (EAR_Y + 22) + ' Z', fill: '#64748b' }));
     var membrane = el('line', { y1: EAR_Y - 52, y2: EAR_Y + 52, stroke: '#0f172a', 'stroke-width': 6, 'stroke-linecap': 'round' });
     svg.appendChild(membrane);
-    svg.appendChild(S.biText(36, EAR_Y + 78, { vi: 'Màng loa', en: 'Membrane' }, { size: 13, weight: 700, fill: C.ink }));
+    svg.appendChild(S.biText(8, EAR_Y + 86, { vi: 'Màng loa', en: 'Membrane' }, { size: 27, weight: 700, fill: C.ink, anchor: 'start' }));
 
     // particles
     var parts = [], redRest = null;
@@ -128,7 +128,7 @@
     svg.appendChild(el('line', { x1: redRest.x, y1: redRest.y - 13, x2: redRest.x, y2: redRest.y + 13, stroke: C.red, 'stroke-width': 2.5, 'stroke-dasharray': '3 3' }));
     parts.forEach(function (p) { if (!p.red) svg.appendChild(p.node); });
     parts.forEach(function (p) { if (p.red) svg.appendChild(p.node); });
-    svg.appendChild(S.biText(redRest.x, ROW0 + (ROWS - 1) * ROW_GAP + 36, { vi: 'vạch đứt = chỗ cũ của hạt đỏ', en: 'dashed mark = red particle\'s home' }, { size: 13, weight: 700, fill: C.red }));
+    svg.appendChild(S.biText(redRest.x + 20, ROW0 + (ROWS - 1) * ROW_GAP + 48, { vi: 'vạch đứt = chỗ cũ hạt đỏ', en: 'dashed = red particle home' }, { size: 27, weight: 700, fill: C.red }));
 
     // ear + level meter
     svg.appendChild(el('path', { d: 'M' + (EAR_X + 26) + ',' + (EAR_Y - 30) + ' C' + (EAR_X - 6) + ',' + (EAR_Y - 40) + ' ' + (EAR_X - 14) + ',' + (EAR_Y + 6) + ' ' + (EAR_X + 6) + ',' + (EAR_Y + 14) +
@@ -137,21 +137,21 @@
     svg.appendChild(el('rect', { x: EAR_X - 6, y: EAR_Y + 48, width: 40, height: 10, rx: 5, fill: '#e2e8f0' }));
     var meter = el('rect', { x: EAR_X - 6, y: EAR_Y + 48, width: 0, height: 10, rx: 5, fill: C.green });
     svg.appendChild(meter);
-    svg.appendChild(S.biText(EAR_X + 14, EAR_Y - 48, { vi: 'Tai', en: 'Ear' }, { size: 14, weight: 800, fill: '#9a3412' }));
+    svg.appendChild(S.biText(EAR_X + 14, EAR_Y - 52, { vi: 'Tai', en: 'Ear' }, { size: 27, weight: 800, fill: '#9a3412' }));
 
     // vacuum label
     var vacLabel = el('g', { visibility: 'hidden' });
-    vacLabel.appendChild(el('rect', { x: 210, y: EAR_Y - 22, width: 250, height: 44, rx: 10, fill: '#ffffff', stroke: C.muted, 'stroke-width': 2 }));
-    vacLabel.appendChild(S.biText(335, EAR_Y - 2, { vi: 'Chân không, không có hạt nào', en: 'Vacuum: no particles at all' }, { size: 15, weight: 800, fill: C.ink }));
+    vacLabel.appendChild(el('rect', { x: 120, y: EAR_Y - 30, width: 400, height: 60, rx: 10, fill: '#ffffff', stroke: C.muted, 'stroke-width': 2 }));
+    vacLabel.appendChild(S.biText(320, EAR_Y + 2, { vi: 'Chân không (không có hạt)', en: 'Vacuum (no particles)' }, { size: 27, weight: 800, fill: C.ink }));
     svg.appendChild(vacLabel);
 
     // graph of the red particle
     svg.appendChild(el('line', { x1: GX0, y1: GY, x2: GX1, y2: GY, stroke: C.line, 'stroke-width': 2 }));
     svg.appendChild(el('line', { x1: GX0, y1: GY - GH - 4, x2: GX0, y2: GY + GH + 4, stroke: C.line, 'stroke-width': 2 }));
-    svg.appendChild(S.biText(GX0 + 4, GY - GH - 14, { vi: 'Đồ thị dao động của hạt đỏ (lệch khỏi chỗ cũ theo thời gian), không phải hình dạng sóng', en: 'Vibration graph of the red particle (shift from home over time), NOT the shape of the wave' }, { size: 13, weight: 700, fill: C.ink, anchor: 'start' }));
+    svg.appendChild(S.biText(GX0 + 4, GY - GH - 24, { vi: 'Dao động hạt đỏ theo thời gian', en: 'Red particle shift over time' }, { size: 27, weight: 700, fill: C.ink, anchor: 'start' }));
     var tracePath = el('path', { fill: 'none', stroke: C.red, 'stroke-width': 3, 'stroke-linejoin': 'round' });
     svg.appendChild(tracePath);
-    svg.appendChild(S.biText(GX1, GY + GH + 14, { vi: 'thời gian', en: 'time' }, { size: 13, fill: C.muted, anchor: 'end' }));
+    svg.appendChild(S.biText(GX1, GY + GH + 28, { vi: 'thời gian', en: 'time' }, { size: 27, fill: C.muted, anchor: 'end' }));
 
     var readout = h('div.wk-readout');
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
