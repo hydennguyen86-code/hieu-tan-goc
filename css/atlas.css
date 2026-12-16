@@ -233,3 +233,6 @@
 .syn-use h3 { margin:0 0 .4rem; font-size:1rem }
 .syn-use p { margin:0 0 .6rem }
 .syn-recall ~ .syn-use { display:none }
+/* maps under each chapter on the subject page */
+.chapter-maps { margin-top:.9rem }
+.chapter-maps-title { font-size:1rem; margin:0 0 .5rem; color:#1c3455 }
