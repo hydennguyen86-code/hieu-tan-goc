@@ -183,6 +183,33 @@
       }[id];
   }
 
+  // Where a map belongs: its home lesson, else the lesson of its first node.
+  function homeOf(id){ var m=diagrams[id]; return m.home || m.nodes[0][1]; }
+  // Lesson id -> {rank, course, chapter} in the order the grade's courses teach them.
+  function lessonOrder(grade){
+    var order={}, n=0;
+    KL.courses.list.forEach(function(c){
+      if(c.grade!==grade || c.examOnly) return;
+      KL.courses.chapters(c).forEach(function(ch){
+        ch.ids.forEach(function(lid){ if(!order[lid]) order[lid]={rank:n++,course:c,chapter:ch}; });
+      });
+    });
+    return order;
+  }
+  function byLesson(ids,order){
+    return ids.slice().sort(function(a,b){
+      var x=order[homeOf(a)], y=order[homeOf(b)];
+      return (x?x.rank:1e6)-(y?y.rank:1e6);
+    });
+  }
+  // Subject and chapter only when they change; the lesson title every time.
+  function lessonHead(home,where,prev){
+    if(!where) return [bi(B('Chủ đề chung','General'),'strong')];
+    var same=prev && prev.course===where.course && prev.chapter===where.chapter;
+    return [same ? null : bi(where.course.title,'span','syn-index-course'), same ? null : bi(where.chapter.title,'span','syn-index-chapter'),
+      bi(KL.nodes[home].title,'strong')];
+  }
+
   KL.synthesisIndex=function(grade) {
     var items=entries(grade);
     if(!items.length) return null;
@@ -209,28 +236,16 @@
       if(!found) status.appendChild(bi(B(' · Thử từ khác nhé',' · Try another word')));
     }
     // Group catalog items under the chapter and lesson they belong to.
-    function homeOf(id){ var m=diagrams[id]; return m.home || m.nodes[0][1]; }
-    var order={}, groups={}, n=0;
-    KL.courses.list.forEach(function(c){
-      if(c.grade!==grade || c.examOnly) return;
-      KL.courses.chapters(c).forEach(function(ch){
-        ch.ids.forEach(function(lid){ order[lid]={rank:n++,course:c,chapter:ch}; });
-      });
-    });
-    items=items.slice().sort(function(a,b){
-      var x=order[homeOf(a.id)], y=order[homeOf(b.id)];
-      return (x?x.rank:1e6)-(y?y.rank:1e6);
-    });
+    var order=lessonOrder(grade), rank={};
+    byLesson(items.map(function(it){return it.id;}),order).forEach(function(id,i){ rank[id]=i; });
+    items=items.slice().sort(function(a,b){ return rank[a.id]-rank[b.id]; });
     var lastHead=null;
     items.forEach(function(item){
       var map=diagrams[item.id], course=item.course, home=homeOf(item.id), where=order[home];
       var head=where ? where.course.id+'|'+home : 'other';
       if(head!==lastHead){
         lastHead=head;
-        list.appendChild(h('div.syn-index-head',{'data-head':head},where ? [
-          bi(where.course.title,'span','syn-index-course'),bi(where.chapter.title,'span','syn-index-chapter'),
-          bi(KL.nodes[home].title,'strong')
-        ] : [bi(B('Chủ đề chung','General'),'strong')]));
+        list.appendChild(h('div.syn-index-head',{'data-head':head},lessonHead(home,where,null)));
       }
       var title=course==='cross'?B('Liên môn','Across subjects'):KL.courses.get(course).title;
       if(!courses.has(course)) {
@@ -260,6 +275,9 @@
     var ids=content.filter(function(d){
       return course ? d.course===course : d.grade===grade && d.course==='cross';
     }).map(function(d){ return d.id; });
+    // same order as the lessons: chapter by chapter, lesson by lesson
+    var order=lessonOrder(course ? KL.courses.get(course).grade : grade);
+    ids=byLesson(ids,order);
     if(first) ids.unshift(first);
     if(!ids.length) return null;
     if(ids.length===1) return KL.synthesis(ids[0]);
@@ -269,7 +287,7 @@
       h('summary',null,bi(B('Chọn câu hỏi','Pick a question'))),list
     ]);
     function select(id,clicked){
-      Array.from(list.children).forEach(function(btn){
+      Array.from(list.querySelectorAll('.syn-choice')).forEach(function(btn){
         btn.setAttribute('aria-pressed',String(btn.dataset.topic===id));
       });
       target.replaceChildren(KL.synthesis(id));
@@ -282,8 +300,15 @@
         target.scrollIntoView({block:'start'});
       }
     }
+    var lastHead=null, lastWhere=null;
     ids.forEach(function(id,i){
-      var thumb=thumbnail(id);
+      var thumb=thumbnail(id), home=homeOf(id), where=order[home];
+      var head=id===first ? 'first' : where ? where.course.id+'|'+home : 'other';
+      if(head!==lastHead && head!=='first'){
+        list.appendChild(h('div.syn-index-head.syn-choice-head',{'data-head':head},lessonHead(home,where,lastWhere)));
+        lastWhere=where;
+      }
+      lastHead=head;
       list.appendChild(h('button.syn-choice',{type:'button','data-topic':id,onclick:function(){select(id,true);}},[
         h('span.syn-thumb',{'aria-hidden':'true'},thumb || String(i+1)),bi(diagrams[id].title)
       ]));
