@@ -124,7 +124,15 @@
       { vi: 'chạm', en: 'touch' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Năm giác quan cho bé', 'The five senses (Vietnamese)'), url: searchUrl('năm giác quan cho bé lớp 1') },
+      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
+        title: { vi: 'Cách giữ an toàn và bảo vệ năm giác quan', en: 'How to keep all five senses safe and healthy' },
+        url: 'https://www.youtube.com/watch?v=QCNs3pg13kU' },
+      { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
+        title: { vi: 'Nhận biết mắt, tai, mũi, lưỡi, da và chức năng', en: 'Meet eyes, ears, nose, tongue, skin and jobs' },
+        url: 'https://www.youtube.com/watch?v=6b-0rhzesj4' },
+      { kind: 'video', lang: 'vi', source: 'Hoạt Hình Khám Phá Khoa Học Cùng Dr.Binocs', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình khám phá năm giác quan trên cơ thể', en: 'Animated tour of how the five senses work' },
+        url: 'https://www.youtube.com/watch?v=v8qCXm9Om2Y' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Năm giác quan bằng tiếng Anh', 'The five senses for kids'), url: searchUrl('five senses for kids') }
     ],
     steps: {

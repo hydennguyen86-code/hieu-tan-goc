@@ -199,7 +199,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Ki-lô-mét Toán 3 (tiếng Việt)', 'Kilometre, Maths 3 (Vietnamese)'), url: search('Toán lớp 3 Ki-lô-mét km') },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Bảng đơn vị đo độ dài từ km đến mm và cách đổi', en: 'The length table from km to mm and converting' },
+        url: 'https://www.youtube.com/watch?v=1lH6jACj-W8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Quãng đường đo bằng ki-lô-mét: 1 km = 1 000 m', en: 'Distances in kilometres: 1 km = 1 000 m' },
+        url: 'https://www.youtube.com/watch?v=FBBcKvis6NY' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Mi-li-mét để đo những vật rất nhỏ', en: 'Millimetres for measuring very small things' },
+        url: 'https://www.youtube.com/watch?v=BB7zNmDMN0c' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Mi-li-mét, xăng-ti-mét, mét, ki-lô-mét', 'Millimetre, centimetre, metre, kilometre'), url: search('mm cm m km units of length for kids') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Ước lượng độ dài trong đời sống', 'Estimating lengths in real life'), url: search('estimating length metric units primary maths') }
     ],

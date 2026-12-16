@@ -285,7 +285,15 @@
       q('hình dạng', 'shape')
     ],
     videos: [
-      search('vi', q('Ba thể của nước (Khoa học 4)', 'The three states of water'), 'Khoa học 4 sự chuyển thể của nước rắn lỏng khí'),
+      { kind: 'video', lang: 'vi', source: 'Dạy và Học TH', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm: nước ở thể rắn, lỏng và khí', en: 'Experiment: water as a solid, liquid and gas' },
+        url: 'https://www.youtube.com/watch?v=9ivkmhxsTpo' },
+      { kind: 'video', lang: 'vi', source: 'THẦY LIÊM', verified: '2026-12-16',
+        title: { vi: 'Nước đá tan, nước sôi bốc hơi khi đun và làm lạnh', en: 'Ice melts, water boils away when heated or cooled' },
+        url: 'https://www.youtube.com/watch?v=HW96zA-sL2M' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Bay hơi, ngưng tụ, đông đặc, nóng chảy', en: 'Evaporating, condensing, freezing and melting' },
+        url: 'https://www.youtube.com/watch?v=fTbHRuXh4nw' },
       search('en', q('Thí nghiệm đá tan và hơi nước', 'Melting ice and vapour'), 'three states of water experiment for kids ice melt evaporation condensation')
     ],
     steps: {

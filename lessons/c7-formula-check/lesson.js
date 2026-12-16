@@ -29,14 +29,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "BÀI HỌC THÚ VỊ",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Tìm và sửa lỗi công thức",
-          "en": "Find and fix formula errors"
+          "vi": "Cách nhanh kiểm tra công thức hoá học bằng hoá trị",
+          "en": "A quick way to check a formula using valency"
         },
-        "url": "https://www.youtube.com/results?search_query=T%C3%ACm+v%C3%A0+s%E1%BB%ADa+l%E1%BB%97i+c%C3%B4ng+th%E1%BB%A9c"
+        "url": "https://www.youtube.com/watch?v=E7EEUNlOlCg"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Công thức hoá học cho biết gì, quy tắc hoá trị",
+          "en": "What a formula tells you, and the valency rule"
+        },
+        "url": "https://www.youtube.com/watch?v=pb1wA4aqkLw"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "VietJack Tiểu học & THCS",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Bảng hoá trị thường gặp và bài tập kiểm tra công thức",
+          "en": "Common valencies and formula-checking exercises"
+        },
+        "url": "https://www.youtube.com/watch?v=jltuhBJoiPc"
       },
       {
         "kind": "search",

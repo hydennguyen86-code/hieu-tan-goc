@@ -179,7 +179,15 @@
       { vi: 'tia số', en: 'number line' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Phép cộng, phép trừ trong phạm vi 10', 'Adding and subtracting within 10 (Vietnamese)'), url: searchUrl('toán lớp 1 phép cộng phép trừ trong phạm vi 10') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cộng, trừ trong phạm vi 10 qua vật nuôi quanh nhà', en: 'Add and subtract within 10 with family pets' },
+        url: 'https://www.youtube.com/watch?v=yGxvMUi8aF8' },
+      { kind: 'video', lang: 'vi', source: 'Bi và Bống', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình cộng thêm, đổi chỗ và cộng với 0', en: 'Animated addition, swapping order, and adding 0' },
+        url: 'https://www.youtube.com/watch?v=Ub8hpM3KfzA' },
+      { kind: 'video', lang: 'vi', source: 'Bi và Bống', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình bớt đi, trừ bằng ngón tay và trừ 0', en: 'Animated subtraction with fingers and minus 0' },
+        url: 'https://www.youtube.com/watch?v=YuZNkn8Mxg0' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Cộng trừ trong phạm vi 10 bằng tiếng Anh', 'Addition and subtraction within 10 for kids'), url: searchUrl('addition and subtraction within 10 for kids') }
     ],
     steps: {

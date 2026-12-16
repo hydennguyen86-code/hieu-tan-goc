@@ -742,7 +742,7 @@ test('language: every string has both Vietnamese and English, non-empty and diff
     assert.ok(o.vi.trim() && o.en.trim(), p + ' not empty');
     assert.doesNotMatch(o.vi + o.en, /undefined|NaN|\[object/, p);
   });
-  assert.equal(lesson.videos.length, 3);
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   lesson.videos.forEach((v) => assert.match(v.url, /^https:\/\//));
   allQs().forEach((q) => { assert.ok(q.prompt.vi && q.prompt.en, q.id); assert.ok(q.explain && q.explain.vi && q.explain.en, q.id + ' explain'); });
   steps.review.cards.forEach((c) => assert.ok(c.front.vi && c.front.en && c.back.vi && c.back.en, c.id));

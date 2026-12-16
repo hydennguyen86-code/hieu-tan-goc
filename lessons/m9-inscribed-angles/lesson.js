@@ -63,14 +63,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Góc ở tâm và góc nội tiếp",
-          "en": "Central and inscribed angles"
+          "vi": "Luyện tính góc và vận dụng góc nội tiếp đường tròn",
+          "en": "Practice finding inscribed angles in circles"
         },
-        "url": "https://www.youtube.com/results?search_query=G%C3%B3c%20%E1%BB%9F%20t%C3%A2m%20v%C3%A0%20g%C3%B3c%20n%E1%BB%99i%20ti%E1%BA%BFp"
+        "url": "https://www.youtube.com/watch?v=MoSEvwki3dE"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Góc nội tiếp bằng nửa góc ở tâm và góc chắn nửa tròn",
+          "en": "Inscribed angle theorem and right angle in semicircle"
+        },
+        "url": "https://www.youtube.com/watch?v=INEyc42u1Fs"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Nhận biết góc ở tâm và cung bị chắn trên đường tròn",
+          "en": "Central angles and intercepted arcs in a circle"
+        },
+        "url": "https://www.youtube.com/watch?v=6mmk_TSekH4"
       },
       {
         "kind": "search",

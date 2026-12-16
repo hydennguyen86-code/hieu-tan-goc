@@ -249,8 +249,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hệ số góc của đường thẳng Toán 8', 'Slope of a line, grade 8 (Vietnamese)'), url: searchUrl('hệ số góc của đường thẳng Toán 8 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Tìm a trong hàm số bậc nhất Toán 8', 'Finding a in a linear function (Vietnamese)'), url: searchUrl('tìm hệ số a hàm số bậc nhất Toán 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Ý nghĩa độ dốc của hệ số góc và góc với trục Ox', en: 'Visual meaning of slope and angle with the x-axis' },
+        url: 'https://www.youtube.com/watch?v=7grMZPvKouU' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm hệ số góc của đường thẳng y = ax + b', en: 'Concept of the slope of a line y = ax + b' },
+        url: 'https://www.youtube.com/watch?v=TiLWudbmLc0' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhận biết hai đường thẳng song song qua hệ số góc', en: 'Identify parallel lines using slope and y-intercept' },
+        url: 'https://www.youtube.com/watch?v=HtovaCXFyl0' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Slope from a graph and two points', 'Slope from a graph and two points'), url: searchUrl('slope from a graph and two points algebra') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Slope, rise over run explained', 'Slope, rise over run explained'), url: searchUrl('rise over run slope explained') }
     ],

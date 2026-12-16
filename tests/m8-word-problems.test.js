@@ -438,7 +438,7 @@ test('the lesson metadata matches the wave contract', () => {
   assert.ok(S.apply.questions.length >= 2 && S.apply.questions.length <= 5);
   assert.ok(S.why.blocks.length >= 3 && S.why.blocks.length <= 14);
   assert.equal(L.terms.length >= 3 && L.terms.length <= 12, true);
-  assert.ok(L.videos.every((v) => v.url.startsWith('https://www.youtube.com/results?search_query=')));
+  L.videos.forEach((v) => require('./helpers').assertVideo(v));
   assert.ok(L.videos.some((v) => v.lang === 'vi') && L.videos.some((v) => v.lang === 'en'));
   const kinds = S.practice.questions.map((q) => q.kind);
   assert.ok(kinds.includes('find-error') && kinds.includes('what-if'));

@@ -320,12 +320,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7 Bài 3: luỹ thừa với số mũ tự nhiên của một số hữu tỉ', en: 'Vietnamese Math 7 Lesson 3: powers with a natural exponent' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('luỹ thừa với số mũ tự nhiên của một số hữu tỉ toán 7 bài 3 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Nhân và chia hai luỹ thừa cùng cơ số, luỹ thừa của luỹ thừa', en: 'Multiplying and dividing powers with the same base' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('nhân chia hai luỹ thừa cùng cơ số luỹ thừa của luỹ thừa toán 7') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhân, chia hai luỹ thừa cùng cơ số', en: 'Multiplying and dividing powers with the same base' },
+        url: 'https://www.youtube.com/watch?v=k0dQQubCMm8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Luỹ thừa của số hữu tỉ và của phân số', en: 'Powers of rational numbers and fractions' },
+        url: 'https://www.youtube.com/watch?v=Uo_scokuhxQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Luỹ thừa của luỹ thừa', en: 'A power of a power' },
+        url: 'https://www.youtube.com/watch?v=as_ELzzlt3k' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Luỹ thừa của số âm và vai trò dấu ngoặc (tiếng Anh)', en: 'Negative bases and why brackets matter' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('negative base exponent parentheses order of operations') }

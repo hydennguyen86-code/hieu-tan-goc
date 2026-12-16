@@ -276,7 +276,7 @@
     s += box(208, 10, 184, 140, '#fdba74') + glucose(256, 56, 18) + T(300, 62, '+', '+', { size: 22, weight: 800, fill: INK }) + o2(346, 56, 12) +
       T(300, 100, 'glucose + O₂', 'glucose + O₂', { size: 18, weight: 800, fill: INK }) + lab(300, 128, 'Sản phẩm', 'Products', ORANGE, 18);
     /* centre: light energy in, chemical energy out */
-    s += sun(40, 194, 14, 8, 7) + arrow(66, 200, 102, 200, '#eab308', 4) + lab(48, 238, 'quang năng', 'light energy', '#a16207', 18);
+    s += sun(40, 194, 14, 8, 7) + arrow(66, 200, 102, 200, '#eab308', 4) + lab(56, 238, 'quang năng', 'light energy', '#a16207', 18);
     s += '<rect x="108" y="178" width="184" height="58" rx="18" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="4"/>' +
       T(200, 203, 'QUANG HỢP', 'PHOTOSYNTHESIS', { size: 20, weight: 800, fill: '#14532d' });
     /* English on two lines: one line runs past the right edge */
@@ -361,7 +361,7 @@
 
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 7,
+    version: 8,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
@@ -381,12 +381,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Quang hợp ở thực vật (KHTN 7)', 'Photosynthesis in plants (Science 7, Vietnamese)'),
-        url: search('quang hợp ở thực vật KHTN 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Thí nghiệm chứng minh quang hợp (KHTN 7, Bài 24)', 'The photosynthesis practical (Science 7, Vietnamese)'),
-        url: search('thực hành chứng minh quang hợp ở cây xanh KHTN 7') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Ánh sáng, nước, khí CO₂ ảnh hưởng quang hợp: áp dụng khi trồng cây', en: 'Light, water and CO₂ affect photosynthesis: using it in growing plants' },
+        url: 'https://www.youtube.com/watch?v=kKrZe_qNcH0' },
+      { kind: 'video', lang: 'vi', source: 'VietJack THPT Official', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm: lá tạo tinh bột và nhả khí oxygen', en: 'Experiment: leaves make starch and give off oxygen' },
+        url: 'https://www.youtube.com/watch?v=7oLtQ1opL_k' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Quang hợp: nguyên liệu, sản phẩm và vai trò của lá', en: 'Photosynthesis: inputs, outputs and the leaf\'s role' },
+        url: 'https://www.youtube.com/watch?v=_nmB096nlcM' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Quang hợp (tiếng Anh)', 'Photosynthesis explained (English)'),
         url: search('photosynthesis explained for students') },

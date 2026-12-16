@@ -141,7 +141,15 @@
       { vi: 'thử lại', en: 'check' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Phép cộng, phép trừ có nhớ trong phạm vi 100', 'Adding and subtracting with regrouping within 100 (Vietnamese)'), url: searchUrl('toán lớp 2 phép cộng phép trừ có nhớ trong phạm vi 100') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đặt tính thẳng cột cộng có nhớ trong phạm vi 100', en: 'Column addition with regrouping within 100' },
+        url: 'https://www.youtube.com/watch?v=sQf1Fw1y2nQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Trừ có nhớ hai số có hai chữ số bằng đổi 1 chục', en: 'Subtracting two-digit numbers by regrouping a ten' },
+        url: 'https://www.youtube.com/watch?v=4eTt1KsJrW8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Trừ có nhớ số hai chữ số cho số một chữ số', en: 'Regrouping to subtract one-digit from two-digit' },
+        url: 'https://www.youtube.com/watch?v=WoEpj1MYxBs' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Cộng, trừ có nhớ bằng khối chục (tiếng Anh)', 'Regrouping with base-ten blocks'), url: searchUrl('two digit addition subtraction regrouping base ten blocks grade 2') }
     ],
     steps: {

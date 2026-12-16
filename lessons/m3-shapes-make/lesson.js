@@ -160,12 +160,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Hình tròn, tâm, bán kính, đường kính', 'Maths 3: circles, centre, radius, diameter (Vietnamese)'),
-        url: search('toán lớp 3 hình tròn tâm bán kính đường kính kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Góc vuông, dùng ê ke kiểm tra góc vuông', 'Maths 3: right angles and the set square (Vietnamese)'),
-        url: search('toán lớp 3 góc vuông góc không vuông ê ke') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đặt ê ke kiểm tra góc vuông, góc không vuông', en: 'Checking right angles with a set square' },
+        url: 'https://www.youtube.com/watch?v=ryRrJm-vqLw' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Vẽ góc vuông bằng ê ke, vẽ đường tròn bằng compa', en: 'Drawing right angles with a set square and circles with compasses' },
+        url: 'https://www.youtube.com/watch?v=HgW0mOAWue0' },
+      { kind: 'video', lang: 'vi', source: 'Lớp Cô Giang', verified: '2026-12-16',
+        title: { vi: 'Thực hành từng bước vẽ hình vuông, hình chữ nhật', en: 'Step by step: drawing squares and rectangles' },
+        url: 'https://www.youtube.com/watch?v=pS2X4Qlma4k' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Bán kính và đường kính cho trẻ em (tiếng Anh)', 'Radius and diameter for kids'),
         url: search('radius and diameter of a circle for kids') }
@@ -300,11 +303,11 @@
           ], 'Khoảng cách từ tâm ra mép là bán kính, bằng 14 : 2 = 7 cm.', 'The distance from centre to rim is the radius: 14 ÷ 2 = 7 cm.',
             { svg: figBowl, alt: q('Miệng bát hình tròn nhìn từ trên xuống, đường kính nét đứt ghi 14 cm, chấm tâm O.', 'A round bowl rim seen from above, a dashed diameter labelled 14 cm, centre O.') }),
 
-          mcq('a-frame', 'real-world', 'Bác thợ áp ê ke vào góc khung ảnh, thấy khít hai cạnh góc vuông. Góc đó là góc gì?', 'A carpenter fits a set square into a picture frame corner and both edges match. What angle is it?', [
-            opt(['Góc không vuông', 'Not a right angle'], 'Hai cạnh khung đã trùng khít hai cạnh góc vuông ê ke nên đó là góc vuông.', 'Both frame edges match the set square\'s right-angle edges, so it is a right angle.'),
-            opt(['Góc vuông', 'A right angle'], 'Đúng! Khít hai cạnh góc vuông của ê ke là góc vuông.', 'Yes! Fitting both right-angle edges means a right angle.', true),
+          mcq('a-frame', 'real-world', 'Bác thợ áp góc vuông của ê ke vào góc khung ảnh. Một cạnh khung trùng cạnh ê ke, cạnh kia lại chĩa ra ngoài, hở khỏi ê ke. Góc khung ảnh là góc gì?', 'A carpenter puts the right-angle corner of a set square on a frame corner. One edge matches, but the other sticks out away from the set square. What angle is the frame corner?', [
+            opt(['Góc không vuông', 'Not a right angle'], 'Đúng! Cạnh thứ hai không khít cạnh ê ke nên góc khung không phải góc vuông.', 'Yes! The second edge does not fit the set square, so the corner is not a right angle.', true),
+            opt(['Góc vuông', 'A right angle'], 'Góc vuông phải khít cả hai cạnh ê ke. Ở đây có một cạnh bị hở.', 'A right angle must fit both edges of the set square. Here one edge does not.'),
             opt(['Không kiểm tra được', 'Cannot tell'], 'Ê ke sinh ra chính để kiểm tra góc vuông một cách nhanh và chuẩn.', 'A set square is made exactly for checking right angles.')
-          ], 'Khít hai cạnh góc vuông của ê ke nghĩa là góc khung ảnh đúng là góc vuông.', 'Matching both right-angle edges of the set square shows the corner is a right angle.'),
+          ], 'Chỉ khi khít cả hai cạnh góc vuông của ê ke, góc mới là góc vuông. Hở một cạnh là góc không vuông.', 'Only when both edges fit the set square\'s right angle is it a right angle. One edge off means not a right angle.'),
 
           mcq('a-cubes', 'connect', 'Xếp 6 khối lập phương giống nhau thành 2 hàng, mỗi hàng 3 khối. Đó là khối gì?', 'You put 6 identical cubes in 2 rows of 3, touching. What solid do you build?', [
             opt(['Khối lập phương', 'A cube'], 'Khối mới dài 3 khối, rộng 2 khối, cao 1 khối, không bằng nhau nên không phải lập phương.', 'It is 3 long, 2 wide and 1 high; the edges are not equal, so it is not a cube.'),

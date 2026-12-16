@@ -144,8 +144,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Khái quát về trao đổi chất và chuyển hoá năng lượng (KHTN 7)', 'Overview of metabolism and energy conversion (Vietnamese)'),
-        url: search('KHTN 7 bài 21 khái quát về trao đổi chất và chuyển hoá năng lượng') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Ăn, thở, thải: trao đổi chất nuôi sống cơ thể', en: 'Eating, breathing, excreting: metabolism keeps us alive' },
+        url: 'https://www.youtube.com/watch?v=NNRVD62bBpM' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Hô hấp tế bào: đốt chất hữu cơ lấy năng lượng', en: 'Cell respiration: breaking down food for energy' },
+        url: 'https://www.youtube.com/watch?v=GVFBMD_kH44' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Tóm tắt nhanh trao đổi chất và chuyển hoá năng lượng', en: 'Quick summary of metabolism and energy conversion' },
+        url: 'https://www.youtube.com/watch?v=9yQ0U2VOe-U' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Năng lượng trong cơ thể sống', 'Energy in living organisms (English)'),
         url: search('energy conversion in living organisms middle school science') }
     ],

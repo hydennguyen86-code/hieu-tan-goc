@@ -134,7 +134,15 @@
       { vi: 'sơ đồ hai thanh', en: 'bar diagram' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Bài toán về nhiều hơn, ít hơn một số đơn vị', 'More-than and fewer-than word problems (Vietnamese)'), url: searchUrl('toán lớp 2 bài toán về nhiều hơn ít hơn một số đơn vị') },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình giải bài toán nhiều hơn bằng phép cộng', en: 'Animated guide to solving \'more than\' word problems' },
+        url: 'https://www.youtube.com/watch?v=CTBmx61GEU8' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình giải bài toán ít hơn bằng phép trừ', en: 'Animated guide to solving \'fewer than\' problems' },
+        url: 'https://www.youtube.com/watch?v=RYq1h2uFcKc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cách tóm tắt và trình bày bài toán nhiều hơn, ít hơn', en: 'Modeling and writing solutions for more/fewer tasks' },
+        url: 'https://www.youtube.com/watch?v=baXf5URvhL4' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Bài toán so sánh bằng sơ đồ thanh (tiếng Anh)', 'Comparison word problems with bar models'), url: searchUrl('comparison word problems bar model grade 2') }
     ],
     steps: {

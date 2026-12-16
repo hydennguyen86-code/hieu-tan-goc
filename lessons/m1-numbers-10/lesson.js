@@ -144,7 +144,15 @@
       { vi: 'khung mười ô', en: 'ten frame' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Bé học đếm từ 1 đến 10', 'Counting from 1 to 10 (Vietnamese)'), url: searchUrl('dạy bé đếm số từ 1 đến 10') },
+      { kind: 'video', lang: 'vi', source: 'VTV7 KIDS', verified: '2026-12-16',
+        title: { vi: 'Đếm đồ vật quanh bé đến 10 cùng Kiến Tím', en: 'Count everyday objects to 10 with Purple Ant' },
+        url: 'https://www.youtube.com/watch?v=FvigNo3aD3Y' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đếm, đọc và viết các số từ 0 đến 5', en: 'Count, read, and write numbers 0 to 5' },
+        url: 'https://www.youtube.com/watch?v=THQBntZoHaI' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đếm, đọc và viết các số từ 6 đến 10', en: 'Count, read, and write numbers 6 to 10' },
+        url: 'https://www.youtube.com/watch?v=zzAdZZ-kgyk' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Đếm đến 10 bằng tiếng Anh', 'Counting to 10 for kids'), url: searchUrl('counting to 10 for kids') }
     ],
     steps: {

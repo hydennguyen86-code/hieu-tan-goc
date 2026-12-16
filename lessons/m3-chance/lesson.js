@@ -115,12 +115,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Khả năng xảy ra của một sự kiện', 'Maths 3: how likely is an event (Vietnamese)'),
-        url: search('toán lớp 3 khả năng xảy ra của một sự kiện kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Chắc chắn, có thể, không thể lớp 3', 'Certain, possible, impossible, grade 3 (Vietnamese)'),
-        url: search('chắc chắn có thể không thể toán lớp 3') },
+      { kind: 'video', lang: 'vi', source: 'Ngày Xưa', verified: '2026-12-16',
+        title: { vi: 'Đoán màu bi lấy ra từ túi: chắc chắn, có thể hay không thể', en: 'Guessing the colour of a marble from a bag: certain, possible or impossible' },
+        url: 'https://www.youtube.com/watch?v=SWmBFmKdKDE' },
+      { kind: 'video', lang: 'vi', source: 'Toán Trực Quan', verified: '2026-12-16',
+        title: { vi: 'Lấy bi, gieo xúc xắc: ba mức chắc chắn, có thể, không thể', en: 'Marbles and dice: certain, possible, impossible' },
+        url: 'https://www.youtube.com/watch?v=Pkzy5rZlWYE' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Cô giáo chữa bài tập khả năng xảy ra', en: 'A teacher works through chance exercises' },
+        url: 'https://www.youtube.com/watch?v=S0XEKLPEQ74' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Chắc chắn, có thể, không thể (tiếng Anh)', 'Certain, possible, impossible for kids'),
         url: search('certain possible impossible probability for kids grade 3') }

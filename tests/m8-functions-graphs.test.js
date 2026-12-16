@@ -74,9 +74,7 @@ test('metadata: id, version, bilingual title/ref, terms, videos', () => {
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
   const langs = { vi: 0, en: 0 };
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search');
-    assert.ok(/^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/.test(v.url), v.url);
-    assert.ok(!/watch\?v=|youtu\.be\//.test(v.url), 'no invented video ids');
+    require('./helpers').assertVideo(v);
     langs[v.lang]++;
   });
   assert.ok(langs.vi >= 1 && langs.en >= 1);

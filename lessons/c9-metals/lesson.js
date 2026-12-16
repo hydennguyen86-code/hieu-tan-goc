@@ -123,8 +123,15 @@
     terms: [q('ánh kim', 'metallic lustre'), q('tính dẻo', 'malleability'), q('oxide kim loại', 'metal oxide'),
       q('dãy hoạt động hoá học', 'metal activity series'), q('phản ứng thế', 'displacement reaction')],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Tính chất và dãy hoạt động của kim loại', 'Metals and the activity series in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=KHTN+9+tinh+chat+kim+loai+day+hoat+dong+hoa+hoc' },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Ứng dụng vật lí, phản ứng đẩy kim loại và mẹo nhớ dãy', en: 'Physical uses, metal displacement, and reactivity tips' },
+        url: 'https://www.youtube.com/watch?v=JlcuZZjkokI' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tính chất vật lí của kim loại: dẻo, dẫn điện, ánh kim', en: 'Physical properties of metals: ductility, conductivity' },
+        url: 'https://www.youtube.com/watch?v=S63mx47_szg' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Phản ứng của kim loại với oxygen, phi kim, acid và muối', en: 'Metal reactions with oxygen, nonmetals, acids, and salts' },
+        url: 'https://www.youtube.com/watch?v=Wh9jD9cBagc' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Kim loại đẩy nhau khỏi dung dịch muối', 'Metal displacement from salt solutions'),
         url: 'https://www.youtube.com/results?search_query=metal+reactivity+series+iron+copper+displacement' }
     ],

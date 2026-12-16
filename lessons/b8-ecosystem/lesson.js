@@ -240,12 +240,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Hệ sinh thái, chuỗi và lưới thức ăn (KHTN 8)', en: 'Ecosystems, food chains and food webs (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('hệ sinh thái chuỗi thức ăn lưới thức ăn KHTN 8') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Quần thể, quần xã sinh vật (KHTN 8)', en: 'Populations and communities (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('quần thể quần xã sinh vật KHTN 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chuỗi, lưới thức ăn và bảo vệ hệ sinh thái Việt Nam', en: 'Food chains, webs, and protecting Vietnam ecosystems' },
+        url: 'https://www.youtube.com/watch?v=wmSmWhKTmLk' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm hệ sinh thái và thành phần vô sinh, hữu sinh', en: 'Ecosystem concepts and biotic vs. abiotic factors' },
+        url: 'https://www.youtube.com/watch?v=FI3UAMTHYmU' },
+      { kind: 'video', lang: 'vi', source: 'vninfographic', verified: '2026-12-16',
+        title: { vi: 'Đồ họa tóm tắt chuỗi thức ăn, tháp và bảo vệ sinh thái', en: 'Infographic on food webs, pyramids, and conservation' },
+        url: 'https://www.youtube.com/watch?v=6VmDR2Lw8kc' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Chuỗi và lưới thức ăn (tiếng Anh)', en: 'Food chains and food webs explained' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('food chains and food webs explained for students') }

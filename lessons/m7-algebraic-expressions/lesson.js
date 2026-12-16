@@ -194,9 +194,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Biểu thức đại số, viết biểu thức từ bài toán (Toán 7 Kết nối tri thức)', 'Algebraic expressions from word problems (Grade 7, Vietnamese)'),
-        url: search('biểu thức đại số toán 7 kết nối tri thức viết biểu thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Lập biểu thức từ tình huống và tính giá trị', en: 'Writing an expression from a situation and evaluating it' },
+        url: 'https://www.youtube.com/watch?v=7qs98v-TxSs' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình: biến số và biểu thức đại số', en: 'Cartoon: variables and algebraic expressions' },
+        url: 'https://www.youtube.com/watch?v=noO405rnR50' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Biểu thức số khác biểu thức đại số thế nào', en: 'Number expressions versus algebraic expressions' },
+        url: 'https://www.youtube.com/watch?v=577CG4IdmnQ' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Viết biểu thức từ lời văn (tiếng Anh)', 'Writing expressions from words (English)'),
         url: search('writing algebraic expressions from words') }

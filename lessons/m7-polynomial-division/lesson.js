@@ -282,8 +282,8 @@
     id: 'm7-polynomial-division',
     version: 2,
     minutes: 35,
-    summary: q('Chia đa thức giống hệt chia số: chia hạng tử cao nhất, nhân lại, trừ, rồi lặp lại. Con tự đặt tính, biết lúc nào dừng và thử lại bằng A = B · Q + R.',
-      'Dividing polynomials works like long division of numbers: divide the top terms, multiply back, subtract, repeat. Learn when to stop and check with A = B · Q + R.'),
+    summary: q('Đặt tính chia đa thức một biến theo bậc giảm dần: chia hạng tử bậc cao nhất, nhân ngược, trừ dần đến khi dừng và kiểm tra A = B · Q + R.',
+      'Divide single-variable polynomials by descending degree: divide leading terms, multiply back, subtract until done, and check A = B · Q + R.'),
 
     terms: [
       { vi: 'đa thức bị chia', en: 'dividend', note: q('đa thức đem chia, viết bên trái khi đặt tính', 'the polynomial being divided, written on the left') },
@@ -296,12 +296,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Phép chia đa thức một biến (Toán 7 Kết nối tri thức)', 'Dividing polynomials in one variable (Grade 7, Vietnamese)'),
-        url: search('phép chia đa thức một biến toán 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Chia đa thức đã sắp xếp, đặt tính chia (Toán 7)', 'Long division of sorted polynomials (Grade 7, Vietnamese)'),
-        url: search('chia đa thức đặt tính chia toán 7') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chia đa thức có dư: khi nào dừng, viết A = B · Q + R', en: 'Division with remainder: when to stop, A = B · Q + R' },
+        url: 'https://www.youtube.com/watch?v=J5pBdk2WL-g' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đặt tính chia đa thức từng bước', en: 'Long division of polynomials, step by step' },
+        url: 'https://www.youtube.com/watch?v=hHbvEh7jB1I' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình: sắp xếp rồi chia hai đa thức', en: 'Cartoon: order the terms, then divide' },
+        url: 'https://www.youtube.com/watch?v=n3PEDmIvGIw' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Chia đa thức kiểu chia dài (tiếng Anh)', 'Polynomial long division (English)'),
         url: search('polynomial long division') }

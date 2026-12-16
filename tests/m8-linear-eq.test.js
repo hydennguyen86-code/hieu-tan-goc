@@ -132,8 +132,7 @@ test('videos are vi + en YouTube searches, never invented watch links', () => {
   assert.ok(vids.length >= 2 && vids.length <= 6);
   assert.equal(vids.filter((v) => v.lang === 'vi').length >= 1 && vids.filter((v) => v.lang === 'en').length >= 1, true);
   vids.forEach((v) => {
-    assert.equal(v.kind, 'search');
-    assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=[^\s]+$/);
+    require('./helpers').assertVideo(v);
     assert.ok(v.title.vi && v.title.en && v.source);
   });
 });

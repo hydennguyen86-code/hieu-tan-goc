@@ -95,9 +95,7 @@ test('every option of every question carries feedback and prompts stay bilingual
 
 test('videos are searches only, no invented links; one Vietnamese and one English at least', () => {
   lesson.videos.forEach((v) => {
-    assert.equal(v.kind, 'search', v.title.vi + ': kind search only (never invent a watch URL)');
-    assert.ok(/^https:\/\/www\.youtube\.com\/results\?search_query=\S+$/.test(v.url), v.url);
-    assert.ok(v.verified === undefined);
+    require('./helpers').assertVideo(v);
   });
   assert.ok(lesson.videos.some((v) => v.lang === 'vi') && lesson.videos.some((v) => v.lang === 'en'));
 });

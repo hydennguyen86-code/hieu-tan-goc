@@ -95,7 +95,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hệ nội tiết ở người (KHTN 8)', 'The human endocrine system (Science 8, Vietnamese)'), url: search('hệ nội tiết ở người KHTN 8 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'KHTN EduTech', verified: '2026-12-16',
+        title: { vi: 'Nguyên nhân và cách phòng bệnh đái tháo đường, bướu cổ', en: 'Causes and prevention of diabetes and iodine goiter' },
+        url: 'https://www.youtube.com/watch?v=d0MtJZpTlY8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Vai trò của tuyến yên, tuyến giáp và tuyến tụy', en: 'Roles of the pituitary, thyroid, and pancreas glands' },
+        url: 'https://www.youtube.com/watch?v=AgEUaSrhDHQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tuyến trên thận, tuyến sinh dục và bệnh về nội tiết', en: 'Adrenal, reproductive glands, and endocrine disorders' },
+        url: 'https://www.youtube.com/watch?v=k2a85tsG8Eg' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Hormone hoạt động thế nào (tiếng Anh)', 'How does the endocrine system work?'), url: search('how does the endocrine system work animation') }
     ],
 

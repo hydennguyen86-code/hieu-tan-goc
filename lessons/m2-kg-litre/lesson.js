@@ -159,7 +159,15 @@
       { vi: 'lít', en: 'litre' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Ki-lô-gam và lít, toán lớp 2', 'Kilograms and litres, grade 2 (Vietnamese)'), url: searchUrl('toán lớp 2 ki-lô-gam lít') },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình làm quen cân đĩa và đơn vị ki-lô-gam', en: 'Animated intro to balance scales and kilograms' },
+        url: 'https://www.youtube.com/watch?v=P5TGyT263tg' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình đo nước bằng ca 1 lít và đơn vị lít', en: 'Animated intro to measuring water with a 1-liter cup' },
+        url: 'https://www.youtube.com/watch?v=sq6w6YTOy2g' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'So sánh nặng nhẹ, cân thăng bằng và đọc số ki-lô-gam', en: 'Comparing weights, balance scales, and reading kg' },
+        url: 'https://www.youtube.com/watch?v=AfSluOrdVRM' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Cân đĩa và lít cho trẻ (tiếng Anh)', 'Balance scales and litres for kids'), url: searchUrl('balance scale heavier lighter kilograms litres for kids') }
     ],
     steps: {

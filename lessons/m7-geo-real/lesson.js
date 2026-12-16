@@ -175,8 +175,15 @@
       Object.assign(b('tam giác cân', 'isosceles triangle'), { note: b('tam giác có hai cạnh bằng nhau và hai góc ở đáy bằng nhau', 'a triangle with two equal sides and two equal base angles') })
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: b('Đo khoảng cách bằng tam giác bằng nhau', 'Measuring distances with congruent triangles (Vietnamese)'),
-        url: search('toán 7 đo khoảng cách hai điểm không đến được tam giác bằng nhau') },
+      { kind: 'video', lang: 'vi', source: 'Quế Trinh Bùi', verified: '2026-12-16',
+        title: { vi: 'Thực hành ngoài trời: dựng tam giác bằng nhau đo khoảng cách', en: 'Outdoors: building congruent triangles to measure a distance' },
+        url: 'https://www.youtube.com/watch?v=Z4--lPF4NZE' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cạnh – góc – cạnh: cơ sở để đo qua chướng ngại', en: 'Side–angle–side: the idea behind measuring across obstacles' },
+        url: 'https://www.youtube.com/watch?v=SK8EmFBK2n4' },
+      { kind: 'video', lang: 'vi', source: 'VietJack THPT Official', verified: '2026-12-16',
+        title: { vi: 'Đường vuông góc ngắn nhất: nối ống, đào rãnh', en: 'The perpendicular is shortest: laying pipes, digging ditches' },
+        url: 'https://www.youtube.com/watch?v=DvlI97YYWKM' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: b('Đo gián tiếp bằng tam giác bằng nhau (tiếng Anh)', 'Indirect measurement with congruent triangles'),
         url: search('indirect measurement congruent triangles river width') }
     ],

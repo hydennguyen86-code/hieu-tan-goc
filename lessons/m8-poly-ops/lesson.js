@@ -308,9 +308,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Cộng, trừ đa thức (Toán 8 Kết nối tri thức)', 'Adding and subtracting polynomials (Grade 8, Vietnamese)'), url: search('cộng trừ đa thức toán 8 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Phép nhân đa thức (Toán 8)', 'Multiplying polynomials (Grade 8, Vietnamese)'), url: search('phép nhân đa thức toán 8 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Chia đa thức cho đơn thức (Toán 8)', 'Dividing a polynomial by a monomial (Grade 8, Vietnamese)'), url: search('chia đa thức cho đơn thức toán 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhân hai đa thức và vận dụng rút gọn, tính diện tích', en: 'Multiply polynomials for simplifying and area problems' },
+        url: 'https://www.youtube.com/watch?v=Ge2eq1NM6rM' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Quy tắc bỏ dấu ngoặc để cộng và trừ hai đa thức', en: 'Use parentheses rules to add and subtract polynomials' },
+        url: 'https://www.youtube.com/watch?v=mBkSvJemnQ8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cách nhân đơn thức với đơn thức và với đa thức', en: 'Multiply monomials and multiply a monomial by a polynomial' },
+        url: 'https://www.youtube.com/watch?v=iYHaDF3tHeI' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Nhân đa thức bằng mô hình diện tích (tiếng Anh)', 'Multiplying polynomials with the area model (English)'), url: search('multiplying polynomials area model') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Chia đa thức cho đơn thức (tiếng Anh)', 'Dividing a polynomial by a monomial (English)'), url: search('dividing a polynomial by a monomial') }
     ],

@@ -283,8 +283,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Cơ thể sinh vật là một thể thống nhất (KHTN 7)', 'The body as one whole (Science 7, Vietnamese)'), url: search('cơ thể sinh vật là một thể thống nhất KHTN 7') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Các cấp độ tổ chức cơ thể: tế bào, mô, cơ quan', 'Body levels of organisation: cells, tissues, organs'), url: search('tế bào mô cơ quan hệ cơ quan KHTN 7') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tế bào, cơ thể, môi trường liên quan nhau thế nào', en: 'How cells, the body and the environment are linked' },
+        url: 'https://www.youtube.com/watch?v=7JSmlLsQbNE' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Các hoạt động sống phối hợp như một thể thống nhất', en: 'Life processes working together as one' },
+        url: 'https://www.youtube.com/watch?v=f8X_LHRJZuA' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Tóm tắt: cơ thể là một thể thống nhất', en: 'Summary: the body as one whole' },
+        url: 'https://www.youtube.com/watch?v=pLIMe-Oxg-g' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Các hệ cơ quan phối hợp (tiếng Anh)', 'Organ systems working together'), url: search('how human organ systems work together for students') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Vì sao tim đập nhanh khi chạy?', 'Why does the heart race when you run?'), url: search('why does heart rate increase during exercise for students') }
     ],

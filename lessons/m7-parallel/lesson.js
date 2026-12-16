@@ -446,7 +446,7 @@
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: { vi: 'Hai đường song song có ở khắp nơi, như thanh ray, bậc thang, kệ sách, vạch kẻ đường. Con hãy dùng đúng chiều của mệnh đề. Khi đã biết song song thì dùng **tính chất**. Khi muốn kiểm tra xem có song song không thì dùng **dấu hiệu**.', en: 'Parallel lines are everywhere: rails, stair steps, shelves, road markings. Use the right direction: the **property** when parallel is known, the **test** when you want to check.' },
+        intro: { vi: 'Khi kiểm tra thanh ray, bậc thang hay kệ gỗ có thật song song không, con nhớ: biết song song thì dùng tính chất, cần chứng minh song song thì dùng dấu hiệu nhận biết.', en: 'When you check whether rails, stairs or shelves are really parallel: if parallel is given, use the properties; to prove it, use the angle tests.' },
         figure: { svg: figRail, alt: { vi: 'Hai thanh ray a, b gần nằm ngang, thanh tà vẹt c gần thẳng đứng cắt cả hai. Hai góc đồng vị đo được 88° tại P và 90° tại Q.', en: 'Two rails a, b nearly horizontal, and a sleeper c nearly vertical cutting both. The corresponding angles measure 88° at P and 90° at Q.' } },
         questions: [
           { id: 'a-rail', type: 'mcq', kind: 'real-world',

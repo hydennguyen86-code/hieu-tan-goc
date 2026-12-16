@@ -173,12 +173,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Tính giá trị của biểu thức số', 'Maths 3: working out number expressions (Vietnamese)'),
-        url: search('toán lớp 3 tính giá trị của biểu thức số kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Toán 3: Biểu thức có dấu ngoặc', 'Maths 3: expressions with brackets (Vietnamese)'),
-        url: search('toán lớp 3 tính giá trị biểu thức có dấu ngoặc') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tính biểu thức không có ngoặc: tính từ trái sang phải', en: 'Expressions without brackets: work left to right' },
+        url: 'https://www.youtube.com/watch?v=5PXxKz2hk8A' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Biểu thức có ngoặc: tính trong ngoặc trước', en: 'Expressions with brackets: brackets first' },
+        url: 'https://www.youtube.com/watch?v=vekRNxuNpBA' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Luyện tính giá trị biểu thức đúng thứ tự', en: 'Practising the order of operations' },
+        url: 'https://www.youtube.com/watch?v=NMrcKd1A7y8' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Thứ tự thực hiện phép tính cho trẻ em (tiếng Anh)', 'Order of operations for kids'),
         url: search('order of operations for kids grade 3 no exponents') }

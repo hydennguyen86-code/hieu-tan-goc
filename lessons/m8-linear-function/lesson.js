@@ -252,8 +252,15 @@
       { vi: 'điểm thuộc đồ thị', en: 'point on the graph', note: q('toạ độ làm đúng công thức', 'its coordinates fit the formula') }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Hàm số bậc nhất và đồ thị', 'Linear functions and their graphs'), url: searchUrl('Hàm số bậc nhất và đồ thị của nó Toán 8') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Vẽ đồ thị hàm số y = ax + b', 'Drawing the graph of y = ax + b'), url: searchUrl('vẽ đồ thị hàm số bậc nhất lớp 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cách vẽ và vận dụng đồ thị hàm số bậc nhất', en: 'Graphing and applying linear functions on the plane' },
+        url: 'https://www.youtube.com/watch?v=m6-8LLJDx1Q' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhận biết hàm số bậc nhất y = ax + b qua ví dụ', en: 'Recognize linear functions y = ax + b with examples' },
+        url: 'https://www.youtube.com/watch?v=aRAVAEMuxu0' },
+      { kind: 'video', lang: 'vi', source: 'Học Toán Cùng Thầy Kenka - Tiến Sĩ Trần Hoan', verified: '2026-12-16',
+        title: { vi: 'Xác định hệ số a, b và tính giá trị hàm số bậc nhất', en: 'Find coefficients a, b and evaluate linear functions' },
+        url: 'https://www.youtube.com/watch?v=gBWC9bRI16I' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Hàm số bậc nhất và đồ thị', 'Linear functions and their graphs'), url: searchUrl('linear function graph y = mx + b grade 8') }
     ],
     steps: {

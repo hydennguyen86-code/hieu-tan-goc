@@ -324,12 +324,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7: đại lượng tỉ lệ thuận (Bài 22)', en: 'Vietnamese Math 7 lessons: directly proportional quantities' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('đại lượng tỉ lệ thuận toán 7 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 7: đại lượng tỉ lệ nghịch (Bài 23)', en: 'Vietnamese Math 7 lessons: inversely proportional quantities' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('đại lượng tỉ lệ nghịch toán 7 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Giải bài toán thực tế với tỉ lệ nghịch', en: 'Solving real problems with inverse proportion' },
+        url: 'https://www.youtube.com/watch?v=qAKsNisXk4Y' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tỉ lệ thuận y = ax và hệ số tỉ lệ', en: 'Direct proportion y = ax and the constant' },
+        url: 'https://www.youtube.com/watch?v=SVik5exJ-Qk' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tỉ lệ nghịch y = a/x qua ví dụ thật', en: 'Inverse proportion y = a/x with real examples' },
+        url: 'https://www.youtube.com/watch?v=rqEPA9mTrXM' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Tỉ lệ thuận và tỉ lệ nghịch (tiếng Anh)', en: 'Direct and inverse proportion' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('direct and inverse proportion Khan Academy') }

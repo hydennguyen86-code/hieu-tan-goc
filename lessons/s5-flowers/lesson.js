@@ -84,7 +84,15 @@
       q('bầu nhuỵ', 'ovary'), q('noãn', 'ovule'), q('thụ phấn', 'pollination'), q('thụ tinh', 'fertilisation')
     ],
     videos: [
-      search('vi', q('Sinh sản của thực vật có hoa', 'Flowering plant reproduction in Vietnamese'), 'Khoa học 5 Kết nối tri thức Bài 13 Sinh sản của thực vật có hoa'),
+      { kind: 'video', lang: 'vi', source: 'Hoạt Hình Khám Phá Khoa Học Cùng Dr.Binocs', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình theo dấu hạt phấn từ nhị sang đầu nhụy hoa', en: 'Animation tracing pollen from stamen to flower pistil' },
+        url: 'https://www.youtube.com/watch?v=BCgt_jZ-vJw' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhận biết nhị, nhụy và các bộ phận sinh sản của hoa', en: 'Identifying stamens, pistils, and flower parts' },
+        url: 'https://www.youtube.com/watch?v=aizYjRsfYhQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Quá trình thụ phấn, thụ tinh và tạo thành quả, hạt', en: 'Pollination, fertilization, and fruit-seed formation' },
+        url: 'https://www.youtube.com/watch?v=xOjP-wefAew' },
       search('en', q('Ong, hạt phấn và hạt cây', 'Bees, pollen and seeds'), 'flowering plants reproduction pollination seeds children')
     ],
     steps: {
