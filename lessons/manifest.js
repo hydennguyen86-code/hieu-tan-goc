@@ -722,6 +722,14 @@ KL.defineManifest({
     { id: 'm7-theorems', grade: 7, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Định lí và chứng minh định lí', en: 'Theorems and proving them' },
       ref: { vi: 'Toán 7 tập một · Chương III Bài 11', en: 'Maths 7 Book 1 · Chapter III Lesson 11' },
-      prerequisites: ['m7-parallel'], related: ['m7-angles'] }
+      prerequisites: ['m7-parallel'], related: ['m7-angles'] },
+    { id: 'm3-midpoint', grade: 3, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Điểm ở giữa, trung điểm của đoạn thẳng', en: 'Points in between and the midpoint of a segment' },
+      ref: { vi: 'Toán 3 tập một · Bài 16', en: 'Maths 3 Book 1 · Lesson 16' },
+      prerequisites: [], related: ['m3-angles-shapes', 'm3-measure', 'm3-shapes-make'] },
+    { id: 'm3-two-step', grade: 3, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Bài toán giải bằng hai bước tính', en: 'Word problems in two steps' },
+      ref: { vi: 'Toán 3 tập một · Bài 28', en: 'Maths 3 Book 1 · Lesson 28' },
+      prerequisites: [], related: ['m3-mul-div', 'm3-expressions'] }
   ]
 });

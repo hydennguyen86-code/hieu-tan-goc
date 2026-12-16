@@ -51,12 +51,12 @@
     { id: 'toan3', grade: 3, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
       chapters: [
-        { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-fractions'] },
+        { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-two-step', 'm3-fractions'] },
         { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000', 'm3-roman'] },
         { title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ids: ['m3-numbers-100000', 'm3-ops-100000', 'm3-mental-math'] },
         { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-km', 'm3-clock', 'm3-money'] },
         { title: { vi: 'Nhân, chia trong phạm vi 100 000', en: 'Multiplying and dividing within 100 000' }, ids: ['m3-muldiv-100000', 'm3-expressions'] },
-        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-angles-shapes', 'm3-perimeter-area', 'm3-symmetry', 'm3-shapes-make'] },
+        { title: { vi: 'Hình học', en: 'Shapes' }, ids: ['m3-midpoint', 'm3-angles-shapes', 'm3-perimeter-area', 'm3-symmetry', 'm3-shapes-make'] },
         { title: { vi: 'Thống kê và xác suất', en: 'Data and chance' }, ids: ['m3-data-tables', 'm3-data-compare', 'm3-chance'] }
       ] },
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',

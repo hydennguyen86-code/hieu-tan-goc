@@ -106,7 +106,11 @@
     S('sy-axis', 'm3-symmetry', 'đường đối xứng của một hình', 'lines of symmetry of a shape', 'c-most m3-sym-check-whatif-dot p-diag p-error p-size p-many p-total p-grid a-letter m3-sym-apply-butterfly a-cut a-sym-sort'),
     S('sy-solid', 'm3-symmetry', 'khối lập phương, khối hộp, khối trụ, khối cầu', 'cubes, cuboids, cylinders and spheres', 'c-solid p-solid p-corners a-stack a-own'),
     S('as-angle', 'm3-angles-shapes', 'góc vuông, góc không vuông và kiểm góc bằng ê ke', 'right angles, other angles and checking with a set square', 'm3as-p1 m3as-p2 m3as-p5 m3as-a1'),
-    S('as-shape', 'm3-angles-shapes', 'đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông', 'corners, sides and angles of triangles, quadrilaterals, rectangles and squares', 'm3as-c1 m3as-p3 m3as-p4 m3as-a2 m3as-a3')
+    S('as-shape', 'm3-angles-shapes', 'đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông', 'corners, sides and angles of triangles, quadrilaterals, rectangles and squares', 'm3as-c1 m3as-p3 m3as-p4 m3as-a2 m3as-a3'),
+    S('mp-between', 'm3-midpoint', 'ba điểm thẳng hàng, điểm ở giữa hai điểm', 'collinear points and a point between two points', 'm3mp-p1 m3mp-p2 m3mp-a3'),
+    S('mp-mid', 'm3-midpoint', 'tìm trung điểm bằng đo và gấp', 'finding a midpoint by measuring and folding', 'm3mp-c1 m3mp-p3 m3mp-p4 m3mp-p5 m3mp-a1 m3mp-a2'),
+    S('ts-plan', 'm3-two-step', 'tìm bước trung gian của bài toán hai bước', 'finding the middle step of a two-step problem', 'm3ts-c1 m3ts-p1 m3ts-p2 m3ts-p4 m3ts-a2'),
+    S('ts-solve', 'm3-two-step', 'giải và viết lời giải bài toán hai bước', 'solving and writing up a two-step problem', 'm3ts-p3 m3ts-p5 m3ts-a1 m3ts-a3')
   ];
 
   function T(map) { var o = {}; Object.keys(map).forEach(function (skill) { map[skill].split(' ').forEach(function (q) { o[q] = skill; }); }); return o; }
@@ -591,7 +595,7 @@
     'sm-tools': 'T3-HH-2', 'sm-circle': 'T3-HH-2', 'sm-compose': 'T3-HH-2',
     'ex-order': 'T3-PT-4', 'ex-left': 'T3-PT-4', 'o5-story': 'T3-PT-5', 'm5-story': 'T3-PT-5',
     'fr-equal': 'T3-PS-1', 'fr-compare': 'T3-PS-1', 'fr-of': 'T3-PS-1',
-    'sy-solid': 'T3-HH-1', 'as-angle': 'T3-HH-1', 'as-shape': 'T3-HH-1',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
+    'sy-solid': 'T3-HH-1', 'as-angle': 'T3-HH-1', 'as-shape': 'T3-HH-1', 'mp-between': 'T3-HH-1', 'mp-mid': 'T3-HH-1', 'ts-plan': 'T3-PT-5', 'ts-solve': 'T3-PT-5',   // sy-axis (đường đối xứng) không có trong yêu cầu lớp 3: phần mở rộng, để trống
     'mo-count': 'T3-DL-1', 'ck-cal': 'T3-DL-1', 'ms-unit': 'T3-DL-2', 'ck-read': 'T3-DL-2',
     'ms-convert': 'T3-DL-3', 'km-convert': 'T3-DL-3', 'km-unit': 'T3-DL-3', 'pa-peri': 'T3-DL-3', 'pa-area': 'T3-DL-3', 'pa-which': 'T3-DL-3',
     'ck-dur': 'T3-DL-3', 'mo-change': 'T3-DL-3',
