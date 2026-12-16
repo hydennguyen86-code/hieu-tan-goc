@@ -1198,8 +1198,8 @@ test('manifest: grade 8 biology, no prerequisites, related to the pressure lesso
   assert.ok(!(n.prerequisites || []).includes('b8-breathing'), 'no cycle');
   assert.equal(lesson.id, n.id);
   assert.ok(lesson.minutes > 0 && lesson.version >= 1);
-  assert.equal(lesson.videos.length, 3);
-  lesson.videos.forEach((v) => { assert.equal(v.kind, 'search'); assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query=')); bi(v.title, 'video'); });
+  assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
+  lesson.videos.forEach((v) => { require('./helpers').assertVideo(v); bi(v.title, 'video'); });
 });
 
 test('the files exist and the widget script registers exactly one widget for this lesson', () => {

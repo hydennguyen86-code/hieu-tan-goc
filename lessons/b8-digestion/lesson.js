@@ -313,12 +313,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Dinh dưỡng và tiêu hoá ở người (KHTN 8)', en: 'Nutrition and digestion in humans (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('dinh dưỡng và tiêu hoá ở người KHTN 8') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Hành trình của thức ăn trong hệ tiêu hoá', en: 'The journey of food through the digestive system (Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('hành trình thức ăn hệ tiêu hoá hoạt hình') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chế độ dinh dưỡng hợp lí và an toàn vệ sinh thực phẩm', en: 'Balanced nutrition and food safety practices' },
+        url: 'https://www.youtube.com/watch?v=JpnRZgLK2hk' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Chất dinh dưỡng và quá trình tiêu hóa ở người', en: 'Nutrients and the human digestive process' },
+        url: 'https://www.youtube.com/watch?v=eOwDeQrwLXg' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nguyên nhân và cách phòng sâu răng, viêm loét dạ dày', en: 'Causes and prevention of tooth decay and stomach ulcers' },
+        url: 'https://www.youtube.com/watch?v=cu0MM6k2GuA' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Hệ tiêu hoá của người (tiếng Anh)', en: 'The human digestive system explained' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('human digestive system explained for students') }

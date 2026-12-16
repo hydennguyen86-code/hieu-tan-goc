@@ -87,11 +87,15 @@
       { vi: 'đối chiếu điều kiện', en: 'check against the condition', note: { vi: 'Bước trả lời: nghiệm nằm ngoài điều kiện thì bị loại.', en: 'The answer step: a root outside the condition is rejected.' } }
     ],
     videos: [
-      {
-        kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Giải bài toán bằng cách lập phương trình Toán 8', en: 'Word problems with equations, grade 8' },
-        url: 'https://www.youtube.com/results?search_query=gi%E1%BA%A3i+b%C3%A0i+to%C3%A1n+b%E1%BA%B1ng+c%C3%A1ch+l%E1%BA%ADp+ph%C6%B0%C6%A1ng+tr%C3%ACnh+to%C3%A1n+8'
-      },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Lập phương trình giải bài toán chuyển động thực tế', en: 'Set up linear equations for real-world motion problems' },
+        url: 'https://www.youtube.com/watch?v=k10vkNlCHUw' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Giải bài toán năng suất và vòi nước bằng phương trình', en: 'Solve work-rate and water-pipe problems with equations' },
+        url: 'https://www.youtube.com/watch?v=GuPe1rUD0e0' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Quy trình 3 bước giải bài toán bằng lập phương trình', en: '3-step method to solve word problems using equations' },
+        url: 'https://www.youtube.com/watch?v=tsW7S8MBuLE' },
       {
         kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Linear equation word problems', en: 'Linear equation word problems' },
@@ -821,6 +825,20 @@
                 text: { vi: 'Nhận, nhưng hạ nghiệm xuống đúng bằng 500', en: 'Accept it, but pull the root down to 500' },
                 feedback: { vi: 'Không được sửa nghiệm cho khớp đề. Nghiệm sai thì loại.', en: 'You may not bend a root to fit the problem. A bad root is rejected.' }
               }
+            ]
+          },
+          {
+            id: 'a-shopping',
+            type: 'mcq',
+            kind: 'real-world',
+            skills: ['apply', 'compute'],
+            prompt: { vi: 'Minh mua vở giá 12 000 đồng/quyển và bút giá 6 000 đồng/chiếc, hết 132 000 đồng. Số bút nhiều hơn số vở 4 chiếc. Minh mua bao nhiêu quyển vở?', en: 'Minh buys notebooks at 12 000 dong each and pens at 6 000 dong each, paying 132 000 dong. He buys 4 more pens than notebooks. How many notebooks?' },
+            explain: { vi: 'Gọi x là số vở, số bút là x + 4: 12 000x + 6 000(x + 4) = 132 000, nên 18 000x = 108 000 và x = 6. Kiểm tra: 6 · 12 000 + 10 · 6 000 = 132 000.', en: 'Let x be the notebooks, so pens are x + 4: 12 000x + 6 000(x + 4) = 132 000, so 18 000x = 108 000 and x = 6. Check: 6 · 12 000 + 10 · 6 000 = 132 000.' },
+            options: [
+              { text: { vi: '6 quyển', en: '6 notebooks' }, feedback: { vi: 'Đúng. 6 quyển vở và 10 chiếc bút: 72 000 + 60 000 = 132 000 đồng.', en: 'Right. 6 notebooks and 10 pens: 72 000 + 60 000 = 132 000 dong.' }, correct: true },
+              { text: { vi: '7 quyển', en: '7 notebooks' }, feedback: { vi: 'Thử lại: 7 vở và 11 bút là 84 000 + 66 000 = 150 000 đồng, nhiều hơn số tiền đã trả.', en: 'Check: 7 notebooks and 11 pens cost 84 000 + 66 000 = 150 000 dong, more than he paid.' } },
+              { text: { vi: '10 quyển', en: '10 notebooks' }, feedback: { vi: '10 là số bút, không phải số vở. Đọc lại con đã gọi ẩn x là gì.', en: '10 is the number of pens, not notebooks. Check what you called x.' } },
+              { text: { vi: '8 quyển', en: '8 notebooks' }, feedback: { vi: '8 là 132 000 : 18 000 làm tròn, quên 4 chiếc bút thêm (24 000 đồng).', en: '8 comes from 132 000 : 18 000 rounded, forgetting the 4 extra pens (24 000 dong).' } }
             ]
           },
           {

@@ -76,7 +76,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Sinh sản ở người (KHTN 8)', 'Human reproduction (Science 8, Vietnamese)'), url: search('sinh sản ở người KHTN 8') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Phòng bệnh đường sinh dục và sức khỏe vị thành niên', en: 'Preventing STIs and teen reproductive health' },
+        url: 'https://www.youtube.com/watch?v=RHb6vxpYLaM' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Quá trình thụ tinh, thụ thai và chu kì kinh nguyệt', en: 'Fertilization, implantation, and menstrual cycle' },
+        url: 'https://www.youtube.com/watch?v=m_q02p2R2EE' },
+      { kind: 'video', lang: 'vi', source: 'vninfographic', verified: '2026-12-16',
+        title: { vi: 'Sơ đồ cơ quan sinh dục nam nữ và quá trình thụ thai', en: 'Visual guide to reproductive organs and conception' },
+        url: 'https://www.youtube.com/watch?v=3Og8cGr3xpQ' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Thụ tinh, thụ thai và chu kì kinh nguyệt', 'Human fertilization and menstrual cycle explained'), url: search('human fertilization implantation menstrual cycle biology') }
     ],
 

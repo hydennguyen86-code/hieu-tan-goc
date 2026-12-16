@@ -723,7 +723,7 @@ test('terms and videos: bilingual and non-empty', () => {
   assert.ok(lesson.terms.length >= 10);
   lesson.terms.forEach((t) => { assert.ok(t.vi.trim() && t.en.trim(), 'term'); assert.ok(!VN.test(t.en), t.en); if (t.note) bi(t.note, 'term note'); });
   assert.ok(lesson.videos.length >= 1);
-  lesson.videos.forEach((v) => { bi(v.title, 'video title'); assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/); assert.equal(v.kind, 'search'); });
+  lesson.videos.forEach((v) => { bi(v.title, 'video title'); require('./helpers').assertVideo(v); });
   bi(lesson.summary, 'lesson summary');
 });
 

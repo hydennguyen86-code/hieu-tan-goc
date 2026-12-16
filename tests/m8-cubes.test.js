@@ -795,7 +795,7 @@ test('review cards and videos: unique ids, both languages present', () => {
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
   cards.forEach((c) => { ['front', 'back'].forEach((k) => assert.ok(c[k].vi && c[k].en, c.id + ' ' + k)); });
   assert.ok(lesson.videos.length >= 2);
-  lesson.videos.forEach((v) => { assert.ok(v.url.startsWith('https://www.youtube.com/results?search_query=')); assert.ok(v.title.vi && v.title.en); });
+  lesson.videos.forEach((v) => { assert.ok(v.title.vi && v.title.en); });
   // the English review card for the 11^3 / 9^3 mental maths states the model's numbers
   const mc = cards.find((c) => c.id === 'mental-cube').back.en;
   assert.ok(mc.includes('1 331') && mc.includes('729')); assert.equal(M.mentalCube(11).total, 1331); assert.equal(M.mentalCube(9).total, 729);

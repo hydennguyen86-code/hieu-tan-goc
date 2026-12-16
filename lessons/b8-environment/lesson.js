@@ -99,7 +99,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Cân bằng tự nhiên và bảo vệ môi trường (KHTN 8)', 'Natural balance and environmental protection (Science 8, Vietnamese)'), url: search('cân bằng tự nhiên bảo vệ môi trường KHTN 8 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Chuyện con vịt suýt chết rét giải thích giới hạn sinh thái', en: 'Cold duck story explaining ecological limits and factors' },
+        url: 'https://www.youtube.com/watch?v=KU5SjSo_kmQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm và bốn loại môi trường sống của sinh vật', en: 'Definition and four main habitats of organisms' },
+        url: 'https://www.youtube.com/watch?v=Di2dJClLRXc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Nhân tố sinh thái vô sinh, hữu sinh và giới hạn sinh thái', en: 'Abiotic, biotic factors and ecological tolerance' },
+        url: 'https://www.youtube.com/watch?v=UIO0tnNc_Dc' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Con người tác động tới hệ sinh thái thế nào (tiếng Anh)', 'Human Impact on Ecosystems and Biodiversity'), url: search('human impact on ecosystems biodiversity conservation middle school') }
     ],
 

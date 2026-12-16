@@ -309,12 +309,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Máu và hệ tuần hoàn của cơ thể người (KHTN 8)', en: 'Blood and the human circulatory system (Science 8, Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('máu và hệ tuần hoàn KHTN 8') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Vòng tuần hoàn lớn và vòng tuần hoàn nhỏ', en: 'Systemic and pulmonary circulation (Vietnamese)' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('vòng tuần hoàn lớn vòng tuần hoàn nhỏ') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thực hành sơ cứu chảy máu, đột quỵ và đo huyết áp', en: 'First aid for bleeding, stroke, and blood pressure' },
+        url: 'https://www.youtube.com/watch?v=iui-pCUTvuc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Thành phần của máu, miễn dịch, vaccine và truyền máu', en: 'Blood components, immunity, vaccines, and transfusion' },
+        url: 'https://www.youtube.com/watch?v=Ji39Qx23Yr8' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cấu tạo hệ tuần hoàn và một số bệnh tim mạch', en: 'Circulatory system structure and heart diseases' },
+        url: 'https://www.youtube.com/watch?v=Pn8yhh9_Pk4' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Tim bơm máu thế nào (tiếng Anh)', en: 'How the heart pumps blood: double circulation' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('how the heart pumps blood double circulation for students') }

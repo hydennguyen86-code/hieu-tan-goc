@@ -429,7 +429,7 @@
     S('m8-le-apply', 'm8-linear-eq', 'vận dụng phương trình bậc nhất vào thực tế', 'applying linear equations to real problems', 'a-rate a-rate-num a-taxi a-temp'),
     S('m8-wp-setup', 'm8-word-problems', 'chọn ẩn, đặt điều kiện và lập bảng đại lượng', 'choosing unknowns, conditions and quantity tables', 'check-unknown check-table p-condition p-minutes'),
     S('m8-wp-solve', 'm8-word-problems', 'lập và giải phương trình từ bài toán có lời văn', 'setting up and solving word-problem equations', 'p-equation p-interest p-solve p-answer-time m8-wp-whatif-car-120'),
-    S('m8-wp-check', 'm8-word-problems', 'đối chiếu điều kiện nghiệm và trả lời bài toán', 'checking roots against conditions and answering', 'a-connect a-choose-short a-check-root a-salary'),
+    S('m8-wp-check', 'm8-word-problems', 'đối chiếu điều kiện nghiệm và trả lời bài toán', 'checking roots against conditions and answering', 'a-connect a-choose-short a-check-root a-salary a-shopping'),
     S('m8-fg-func', 'm8-functions-graphs', 'khái niệm hàm số, bảng giá trị và tính f(x)', 'function concept, value tables and computing f(x)', 'c-func c-value c-table p-func-table p-value'),
     S('m8-fg-coords', 'm8-functions-graphs', 'mặt phẳng toạ độ, đọc toạ độ điểm và đồ thị', 'coordinate plane, reading points and graphs', 'c-coords p-read p-coords p-ongraph p-quarter'),
     S('m8-fg-apply', 'm8-functions-graphs', 'nối phương trình với đồ thị và đọc biểu đồ thực tế', 'linking equations to graphs and real charts', 'p-connect p-whatif a-chart a-drive a-plant m8-fg-apply-walk-rest'),

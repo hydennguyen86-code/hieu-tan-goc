@@ -87,8 +87,15 @@
     terms: [q('acid', 'acid'), q('base', 'base'), q('kiềm', 'alkali'), q('giấy quỳ tím', 'purple litmus paper'),
       q('trung hoà', 'neutralisation'), q('thang pH', 'pH scale')],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Acid, base và thang pH', 'Acids, bases and pH in Vietnamese'),
-        url: 'https://www.youtube.com/results?search_query=KHTN+8+acid+base+thang+pH' },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Đo pH sữa chua, hồ bơi, dạ dày và ao nuôi tôm', en: 'Testing pH of yogurt, pool water, stomach, and ponds' },
+        url: 'https://www.youtube.com/watch?v=NAPcRmrH1XI' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm, tính chất hóa học và ứng dụng của acid', en: 'Definition, chemical properties, and uses of acids' },
+        url: 'https://www.youtube.com/watch?v=pGvujfJRIZY' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm, phân loại, gọi tên và tính chất của base', en: 'Definition, naming, types, and properties of bases' },
+        url: 'https://www.youtube.com/watch?v=5zmePD6JMAc' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Giấy quỳ và pH', 'Litmus and pH'),
         url: 'https://www.youtube.com/results?search_query=acids+bases+litmus+pH+school' }
     ],

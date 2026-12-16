@@ -103,7 +103,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Quần thể và quần xã sinh vật (KHTN 8)', 'Populations and communities (Science 8, Vietnamese)'), url: search('quần thể sinh vật quần xã sinh vật KHTN 8 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Nhận biết và bảo vệ quần xã qua vườn thanh long', en: 'Exploring and protecting communities in a farm' },
+        url: 'https://www.youtube.com/watch?v=69SdKzWVftE' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Khái niệm, kích thước và mật độ quần thể sinh vật', en: 'Population concept, size, and density basics' },
+        url: 'https://www.youtube.com/watch?v=CN2f5WU0Fvc' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Các đặc trưng và biện pháp bảo vệ quần thể', en: 'Population traits and conservation measures' },
+        url: 'https://www.youtube.com/watch?v=MaxcWpx8g5c' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Quần thể và quần xã khác nhau ra sao (tiếng Anh)', 'Population vs Community in Ecology'), url: search('population vs community ecology middle school animation') }
     ],
 

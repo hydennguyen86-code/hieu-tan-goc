@@ -170,7 +170,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Da và điều hoà thân nhiệt (KHTN 8)', 'Skin and thermoregulation (Science 8, Vietnamese)'), url: search('da và điều hòa thân nhiệt KHTN 8 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'BV Hoan My Saigon', verified: '2026-12-16',
+        title: { vi: 'Hướng dẫn sơ cấp cứu khi bị say nóng, say nắng', en: 'First aid steps for heatstroke and sunstroke' },
+        url: 'https://www.youtube.com/watch?v=blu2Ho5ociQ' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cấu tạo ba lớp của da và cách vệ sinh bảo vệ da', en: 'Three layers of skin and daily skin protection' },
+        url: 'https://www.youtube.com/watch?v=1UlQlWaDJF4' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Cơ chế điều hòa thân nhiệt qua da và hệ thần kinh', en: 'Body temperature regulation via skin and nerves' },
+        url: 'https://www.youtube.com/watch?v=UeJhvX7Evpw' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Da giúp làm mát và giữ ấm thế nào (tiếng Anh)', 'How does skin regulate body temperature?'), url: search('how does skin regulate body temperature sweating shivering') }
     ],
 
