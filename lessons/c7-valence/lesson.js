@@ -24,8 +24,8 @@
     }
     function atom(cx, cy, sym, v, fill, stroke, down) {
       return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy + '" r="' + R + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
-        '<text x="' + cx.toFixed(1) + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="' + INK + '">' + sym + '</text>' +
-        '<text x="' + cx.toFixed(1) + '" y="' + (down ? cy - R - 8 : cy + R + 20) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">' + ROMAN[v] + '</text>';
+        '<text x="' + cx.toFixed(1) + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + INK + '">' + sym + '</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (down ? cy - R - 8 : cy + R + 20) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">' + ROMAN[v] + '</text>';
     }
     var atoms = '';
     for (var i = 0; i < x; i++) { var ax = x0 + w * (i + 0.5) / x; tips(ax, yA, vA, true, tA); atoms += atom(ax, yA, symA, vA, '#ccfbf1', '#0f766e', true); }
@@ -55,7 +55,7 @@
     '<rect x="30" y="18" width="320" height="230" rx="16" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 6"/>' +
     '<rect x="370" y="18" width="320" height="230" rx="16" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 6"/>' +
     handsSvg('C', 4, 1, 'O', 2, 2, 60, 260, 78, 196) + handsSvg('C', 4, 1, 'O', 2, 2, 400, 260, 78, 196) +
-    T(360, 272, 'Hai nhóm giống hệt nhau, mỗi nhóm 1 C và 2 O', 'Two identical units, each 1 C and 2 O', { size: 15, weight: 700, fill: '#5b21b6' }) +
+    T(360, 272, 'Hai nhóm giống hệt nhau, mỗi nhóm 1 C và 2 O', 'Two identical units, each 1 C and 2 O', { size: 18, weight: 700, fill: '#5b21b6' }) +
     '</svg>';
 
   /* ---- Picture kit: small cards for the why chains, key points and the summary map ---- */
@@ -69,7 +69,7 @@
   }
   var STY = { H: ['#e0f2fe', '#0369a1'], O: ['#fee2e2', BRED], A: ['#ccfbf1', TEAL] };
   function atomC(cx, cy, sym, r, kind, fs) {
-    var c = STY[kind || (sym === 'O' ? 'O' : sym === 'H' ? 'H' : 'A')]; fs = fs || Math.max(16, Math.round(r * 0.8));
+    var c = STY[kind || (sym === 'O' ? 'O' : sym === 'H' ? 'H' : 'A')]; fs = fs || Math.max(18, Math.round(r * 0.8));
     return '<circle cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + r + '" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="3"/>' + L(cx, cy + fs * 0.35, sym, INK, fs);
   }
   /** A free hand: a short arm with a round "hand" at its end, pointing at angle deg (maths convention, y up) */
@@ -97,7 +97,7 @@
       s += i < filled ? '<circle cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="6" fill="' + BLUE + '"/>' :
         '<circle cx="' + r1(p.x) + '" cy="' + r1(p.y) + '" r="7" fill="#fff" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="3 3"/>';
     });
-    s += T(100, 180, needVi, needEn, { size: 17, weight: 800, fill: INK });
+    s += T(100, 180, needVi, needEn, { size: 18, weight: 800, fill: INK });
     s += arrow(165, 100, 220, 100);
     hands.forEach(function (deg) { s += hand(290, 100, 26, deg, GREEN); });
     s += atomC(290, 100, sym, 26, kind);
@@ -126,8 +126,8 @@
     });
     s += atomC(O.x, O.y, 'O', 24) + atomC(H1.x, H1.y, 'H', 20) + atomC(H2.x, H2.y, 'H', 20);
     s += T(200, 34, 'O: 2 cặp chung → II', 'O: 2 shared pairs → II', { size: 18, weight: 800, fill: TEAL });
-    s += T(100, 204, 'H: 1 cặp → I', 'H: 1 pair → I', { size: 17, weight: 800, fill: TEAL });
-    s += T(300, 204, '1 cặp = 1 tay', '1 pair = 1 hand', { size: 17, weight: 800, fill: GREEN });
+    s += T(100, 204, 'H: 1 cặp → I', 'H: 1 pair → I', { size: 18, weight: 800, fill: TEAL });
+    s += T(300, 204, '1 cặp = 1 tay', '1 pair = 1 hand', { size: 18, weight: 800, fill: GREEN });
     return pic(s, 235);
   })();
   var picRef = (function () {
@@ -136,8 +136,8 @@
     s += bond(O, Ha) + bond(O, Hb) + atomC(O.x, O.y, 'O', 22) + atomC(Ha.x, Ha.y, 'H', 17) + atomC(Hb.x, Hb.y, 'H', 17);
     var C = { x: 300, y: 115 }, O1 = { x: 238, y: 115 }, O2 = { x: 362, y: 115 };
     s += bond(C, O1, 2) + bond(C, O2, 2) + atomC(C.x, C.y, 'C', 22) + atomC(O1.x, O1.y, 'O', 20) + atomC(O2.x, O2.y, 'O', 20);
-    s += T(100, 196, 'O nối 2 H → II', 'O joins 2 H → II', { size: 17, weight: 800, fill: TEAL });
-    s += T(300, 196, 'C: 2 O × 2 → IV', 'C: 2 O × 2 → IV', { size: 17, weight: 800, fill: TEAL });
+    s += T(100, 196, 'O nối 2 H → II', 'O joins 2 H → II', { size: 18, weight: 800, fill: TEAL });
+    s += T(300, 196, 'C: 2 O × 2 → IV', 'C: 2 O × 2 → IV', { size: 18, weight: 800, fill: TEAL });
     return pic(s, 230);
   })();
 
@@ -152,8 +152,8 @@
     return pic(s);
   })();
   var picTotals = pic(handsSvg('H', 1, 2, 'O', 2, 1, 20, 200, 60, 165) +
-    L(300, 58, 'a × x', TEAL, 22) + T(300, 90, '2 × I = 2 tay', '2 × I = 2 hands', { size: 17, weight: 800, fill: INK }) +
-    L(300, 160, 'b × y', BRED, 22) + T(300, 192, '1 × II = 2 tay', '1 × II = 2 hands', { size: 17, weight: 800, fill: INK }), 230);
+    L(300, 58, 'a × x', TEAL, 22) + T(300, 90, '2 × I = 2 tay', '2 × I = 2 hands', { size: 18, weight: 800, fill: INK }) +
+    L(300, 160, 'b × y', BRED, 22) + T(300, 192, '1 × II = 2 tay', '1 × II = 2 hands', { size: 18, weight: 800, fill: INK }), 230);
   function balance(cx, top, half, la, lb, sc) {
     sc = sc || 1;
     var s = seg(cx - half, top, cx + half, top, INK, 5) + '<path d="M' + cx + ',' + (top + 2) + ' L' + (cx - 20 * sc) + ',' + (top + 40 * sc) + ' L' + (cx + 20 * sc) + ',' + (top + 40 * sc) + ' z" fill="' + INK + '"/>';
@@ -166,14 +166,14 @@
     return s;
   }
   var picBalance = pic(balance(200, 62, 120, 'a × x', 'b × y') + L(200, 150, '=', INK, 40) +
-    T(80, 182, 'tay của A', 'hands of A', { size: 17, weight: 800, fill: TEAL }) + T(320, 182, 'tay của B', 'hands of B', { size: 17, weight: 800, fill: BRED }));
+    T(80, 182, 'tay của A', 'hands of A', { size: 18, weight: 800, fill: TEAL }) + T(320, 182, 'tay của B', 'hands of B', { size: 18, weight: 800, fill: BRED }));
   var picMeet6 = (function () {
     var X = function (v) { return 100 + 36 * v; }, s = '';
     function line(y, step, col, sym, rom, n) {
       var o = seg(X(0) - 6, y, X(6) + 16, y, INK, 3);
-      for (var v = 0; v <= 6; v++) o += seg(X(v), y - 6, X(v), y + 6, INK, 2.5) + L(X(v), y + 24, String(v), MUTED, 16);
+      for (var v = 0; v <= 6; v++) o += seg(X(v), y - 6, X(v), y + 6, INK, 2.5) + L(X(v), y + 24, String(v), MUTED, 18);
       for (var k = 0; k < 6; k += step) o += '<path d="M' + X(k) + ',' + (y - 4) + ' Q' + r1((X(k) + X(k + step)) / 2) + ',' + (y - 44) + ' ' + X(k + step) + ',' + (y - 4) + '" fill="none" stroke="' + col + '" stroke-width="3.5"/>';
-      return o + L(48, y - 4, sym, col, 22) + L(48, y + 18, rom, col, 17) + L(364, y + 6, n, col, 20);
+      return o + L(48, y - 4, sym, col, 22) + L(48, y + 18, rom, col, 18) + L(364, y + 6, n, col, 20);
     }
     s += line(76, 3, TEAL, 'Al', 'III', '2 Al') + line(162, 2, BRED, 'O', 'II', '3 O');
     s += seg(X(6), 108, X(6), 156, GREEN, 3, '6 5') + '<circle cx="' + X(6) + '" cy="76" r="7" fill="' + GREEN + '"/><circle cx="' + X(6) + '" cy="162" r="7" fill="' + GREEN + '"/>';
@@ -197,8 +197,8 @@
   /* key points */
   var picFormula = pic(L(150, 108, 'H', INK, 64) + L(190, 124, '2', ORANGE, 38) + L(244, 108, 'O', INK, 64) +
     arrow(186, 134, 140, 158, ORANGE) + arrow(248, 124, 290, 158, MUTED) +
-    T(112, 186, '2 nguyên tử H', '2 H atoms', { size: 17, weight: 800, fill: ORANGE }) +
-    T(300, 186, 'chỉ số 1 không viết', 'a 1 is not written', { size: 17, weight: 800, fill: MUTED }));
+    T(112, 186, '2 nguyên tử H', '2 H atoms', { size: 18, weight: 800, fill: ORANGE }) +
+    T(300, 186, 'chỉ số 1 không viết', 'a 1 is not written', { size: 18, weight: 800, fill: MUTED }));
   var picFe = pic(L(100, 30, 'FeO', INK, 22) + L(290, 30, 'Fe₂O₃', INK, 22) +
     handsSvg('Fe', 2, 1, 'O', 2, 1, 30, 140, 84, 200) + handsSvg('Fe', 3, 2, 'O', 2, 3, 190, 200, 84, 200) +
     seg(180, 50, 180, 240, '#cbd5e1', 2), 262);
@@ -207,7 +207,7 @@
     s += atomC(150, 76, 'C', 17) + atomC(200, 76, 'O', 17) + atomC(250, 76, 'O', 17);
     s += '<rect x="' + x0 + '" y="112" width="' + wc + '" height="44" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2.5"/>' +
       '<rect x="' + (x0 + wc) + '" y="112" width="' + r1(W - wc) + '" height="44" fill="#fee2e2" stroke="' + BRED + '" stroke-width="2.5"/>' +
-      L(x0 + wc / 2, 141, 'C 12', TEAL, 17) + L(x0 + wc + (W - wc) / 2, 141, 'O 32', BRED, 17);
+      L(x0 + wc / 2, 141, 'C 12', TEAL, 18) + L(x0 + wc + (W - wc) / 2, 141, 'O 32', BRED, 18);
     s += T(x0 + wc / 2, 184, '27,3%', '27.3%', { size: 20, weight: 800, fill: TEAL }) + T(x0 + wc + (W - wc) / 2, 184, '72,7%', '72.7%', { size: 20, weight: 800, fill: BRED });
     return pic(s, 230);
   })();
@@ -238,7 +238,7 @@
     /* bottom left: valences to formula */
     s += cell(10, 350, 240, 200, '#0f766e', 'Hoá trị → công thức', 'Valences → formula') +
       L(130, 384, 'Al(III) + O(II)', INK, 18) + L(130, 414, '3 × 2 = 2 × 3 = 6', TEAL, 17) + L(130, 448, '→ Al₂O₃', GREEN, 24) +
-      T(130, 476, 'CO₂, không C₂O₄', 'CO₂, not C₂O₄', { size: 16, weight: 800, fill: RED });
+      T(130, 476, 'CO₂, không C₂O₄', 'CO₂, not C₂O₄', { size: 18, weight: 800, fill: RED });
     /* bottom right: formula to valence */
     s += cell(510, 350, 240, 200, '#7c3aed', 'Công thức → hoá trị', 'Formula → valence') +
       L(630, 392, 'Fe₂O₃', INK, 24) + T(630, 428, 'O: 3 × II = 6 tay', 'O: 3 × II = 6 hands', { size: 17, weight: 800, fill: BRED }) +
@@ -249,8 +249,8 @@
       L(380, 402, 'CO₂ = 44 amu', INK, 18) +
       '<rect x="290" y="416" width="' + wc + '" height="30" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2"/>' +
       '<rect x="' + (290 + wc) + '" y="416" width="' + r1(180 - wc) + '" height="30" fill="#fee2e2" stroke="' + BRED + '" stroke-width="2"/>' +
-      L(290 + wc / 2, 437, 'C', TEAL, 16) + L(290 + wc + (180 - wc) / 2, 437, 'O', BRED, 16) +
-      T(290 + wc / 2, 470, '27,3%', '27.3%', { size: 16, weight: 800, fill: TEAL }) + T(290 + wc + (180 - wc) / 2, 470, '72,7%', '72.7%', { size: 16, weight: 800, fill: BRED });
+      L(290 + wc / 2, 437, 'C', TEAL, 18) + L(290 + wc + (180 - wc) / 2, 437, 'O', BRED, 18) +
+      T(290 + wc / 2, 470, '27,3%', '27.3%', { size: 18, weight: 800, fill: TEAL }) + T(290 + wc + (180 - wc) / 2, 470, '72,7%', '72.7%', { size: 18, weight: 800, fill: BRED });
     return s + '</svg>';
   })();
 
@@ -605,7 +605,7 @@
    }
   },
   "p-percent": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"260\" height=\"58\" rx=\"8\" fill=\"#3b82f6\"/><rect x=\"284\" y=\"64\" width=\"96\" height=\"58\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"150\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N: 14 amu (? %)</text><text x=\"332\" y=\"99\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0369a1\">3H: 3 amu</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng KLPT = 17 amu</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Total mass = 17 amu</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"260\" height=\"58\" rx=\"8\" fill=\"#3b82f6\"/><rect x=\"284\" y=\"64\" width=\"96\" height=\"58\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"150\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N: 14 amu (? %)</text><text x=\"332\" y=\"99\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">3H: 3 amu</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng KLPT = 17 amu</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Total mass = 17 amu</text></g></svg>",
    "alt": {
     "vi": "Thanh khối lượng NH3 gồm N (14 amu) và 3H (3 amu), tổng 17 amu, hỏi % N.",
     "en": "Mass bar of NH3 with N (14 amu) and 3H (3 amu), total 17 amu, asking % N."

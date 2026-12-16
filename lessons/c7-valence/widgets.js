@@ -60,7 +60,7 @@
 
   function hands(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var W = 720, H = 300, YA = 78, YB = 222, R = 26;
+    var W = 720, H = 324, YA = 90, YB = 234, R = 30;
     var caseId = 'ho', x = 1, y = 1, vFe = 3, made = {};
     KL.ui.addStyle('c7-valence', '.vh-row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:.5rem}' +
       '.vh-count{display:flex;align-items:center;gap:.4rem}.vh-count .wk-btn{min-width:44px;min-height:44px;font-size:1.1rem}' +
@@ -138,8 +138,8 @@
       function atom(cx, cy, sym, v, fill, stroke, down, list) {
         handTips(cx, cy, v, down).forEach(function (t) { list.push(t); });
         g.appendChild(el('circle', { cx: cx, cy: cy, r: R, fill: fill, stroke: stroke, 'stroke-width': 3 }));
-        g.appendChild(el('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#1e293b', text: sym }));
-        g.appendChild(el('text', { x: cx, y: down ? cy - R - 8 : cy + R + 22, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#475569', text: model.roman(v) }));
+        g.appendChild(el('text', { x: cx, y: cy + 10, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#1e293b', text: sym }));
+        g.appendChild(el('text', { x: cx, y: down ? cy - R - 10 : cy + R + 28, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#475569', text: model.roman(v) }));
       }
       for (var i = 0; i < x; i++) atom(spread(x, i), YA, o.c.a.sym, o.vA, colA, '#0f766e', true, tipsA);
       for (var j = 0; j < y; j++) atom(spread(y, j), YB, o.c.b.sym, o.vB, colB, '#b91c1c', false, tipsB);
@@ -157,7 +157,7 @@
         g.appendChild(el('circle', { cx: t.tip.x, cy: t.tip.y, r: joined ? 5 : 8, fill: joined ? '#16a34a' : '#fff', stroke: joined ? '#16a34a' : '#dc2626', 'stroke-width': 3 }));
       });
       if (k.freeA || k.freeB) {
-        g.appendChild(S.biText(W / 2, H / 2 + 6, { vi: 'Còn ' + (k.freeA || k.freeB) + ' tay thừa (vòng đỏ)', en: (k.freeA || k.freeB) + ' free hand' + ((k.freeA || k.freeB) > 1 ? 's' : '') + ' left (red rings)' }, { size: 16, weight: 800, fill: '#dc2626' }));
+        g.appendChild(S.biText(W / 2, H / 2 + 10, { vi: 'Còn ' + (k.freeA || k.freeB) + ' tay thừa (vòng đỏ)', en: (k.freeA || k.freeB) + ' free hand' + ((k.freeA || k.freeB) > 1 ? 's' : '') + ' left (red rings)' }, { size: 30, weight: 800, fill: '#dc2626' }));
       }
     }
 

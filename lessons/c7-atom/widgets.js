@@ -152,25 +152,25 @@
       for (var i = 0; i < nShellsShown; i++) {
         shellG.appendChild(el('circle', { cx: CX, cy: CY, r: RADII[i], fill: 'none', stroke: '#94a3b8', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }));
         var full = shells[i] === SHELL_CAP[i];
-        shellG.appendChild(el('text', { x: CX + RADII[i] * 0.72 + 6, y: CY - RADII[i] * 0.72 - 4, 'font-size': 14, 'font-weight': 800, fill: full ? '#15803d' : '#475569',
+        shellG.appendChild(el('text', { x: CX + RADII[i] * 0.72 + 6, y: CY - RADII[i] * 0.72 - 6, 'font-size': 27, 'font-weight': 800, fill: full ? '#15803d' : '#475569',
           text: (shells[i] || 0) + '/' + SHELL_CAP[i] }));
       }
       nucleusLayout(atom.p, atom.n).forEach(function (pt) {
-        nucG.appendChild(el('circle', { cx: pt.x, cy: pt.y, r: 9, fill: pt.kind === 'p' ? P_COL : N_COL, stroke: '#ffffff', 'stroke-width': 1.5 }));
-        if (pt.kind === 'p') nucG.appendChild(el('text', { x: pt.x, y: pt.y + 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: '#fff', text: '+' }));
+        nucG.appendChild(el('circle', { cx: pt.x, cy: pt.y, r: 12, fill: pt.kind === 'p' ? P_COL : N_COL, stroke: '#ffffff', 'stroke-width': 1.5 }));
+        if (pt.kind === 'p') nucG.appendChild(el('text', { x: pt.x, y: pt.y + 9, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 900, fill: '#fff', text: '+' }));
       });
       shells.forEach(function (k, si) {
         for (var j = 0; j < k; j++) {
           var a = -Math.PI / 2 + (j / k) * Math.PI * 2 + si * 0.3;
           var x = CX + RADII[si] * Math.cos(a), y = CY + RADII[si] * Math.sin(a);
-          elecG.appendChild(el('circle', { cx: x, cy: y, r: 9, fill: E_COL, stroke: '#fff', 'stroke-width': 1.5 }));
-          elecG.appendChild(el('text', { x: x, y: y + 4.5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#fff', text: '−' }));
+          elecG.appendChild(el('circle', { cx: x, cy: y, r: 12, fill: E_COL, stroke: '#fff', 'stroke-width': 1.5 }));
+          elecG.appendChild(el('text', { x: x, y: y + 9, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 900, fill: '#fff', text: '−' }));
         }
       });
       labelG.appendChild(S.biText(16, 30, info ? { vi: info.vi + ' (' + info.symbol + ')', en: info.en + ' (' + info.symbol + ')' } : { vi: 'Chưa là nguyên tố nào', en: 'Not an element yet' },
-        { size: 20, anchor: 'start', weight: 800, fill: '#0f766e' }));
-      labelG.appendChild(S.biText(W - 16, 30, { vi: 'Điện tích: ' + fmtCharge(q), en: 'Charge: ' + fmtCharge(q) }, { size: 17, anchor: 'end', weight: 800, fill: q === 0 ? '#15803d' : '#b45309' }));
-      labelG.appendChild(S.biText(16, H - 30, { vi: 'Không theo tỉ lệ', en: 'Not to scale' }, { size: 13, anchor: 'start', fill: '#64748b' }));
+        { size: 27, anchor: 'start', weight: 800, fill: '#0f766e' }));
+      labelG.appendChild(S.biText(W - 16, 30, { vi: 'Điện tích: ' + fmtCharge(q), en: 'Charge: ' + fmtCharge(q) }, { size: 27, anchor: 'end', weight: 800, fill: q === 0 ? '#15803d' : '#b45309' }));
+      labelG.appendChild(S.biText(16, H - 18, { vi: 'Không theo tỉ lệ', en: 'Not to scale' }, { size: 27, anchor: 'start', fill: '#64748b' }));
 
       counts.p.textContent = atom.p; counts.n.textContent = atom.n; counts.e.textContent = atom.e;
       KL.ui.clear(readout);

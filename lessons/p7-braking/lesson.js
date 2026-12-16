@@ -29,8 +29,8 @@
     bar(110, 330, 194, PURPLE) + bar(330, 630, 194, RED) +
     T(220, 236, 'Quãng đường phản ứng', 'Thinking distance', { size: 15, weight: 800, fill: PURPLE }) +
     T(480, 236, 'Quãng đường phanh', 'Braking distance', { size: 15, weight: 800, fill: RED }) +
-    T(232, 96, 'chưa phanh, xe giữ nguyên tốc độ', 'no braking yet: full speed', { size: 13.5, fill: PURPLE, weight: 700 }) +
-    T(480, 96, 'đang phanh, chậm dần nhờ ma sát', 'braking: friction slows it down', { size: 13.5, fill: RED, weight: 700 }) +
+    T(232, 96, 'chưa phanh, xe giữ nguyên tốc độ', 'no braking yet: full speed', { size: 16, fill: PURPLE, weight: 700 }) +
+    T(480, 96, 'đang phanh, chậm dần nhờ ma sát', 'braking: friction slows it down', { size: 16, fill: RED, weight: 700 }) +
     '<rect x="626" y="112" width="12" height="72" fill="#fde047" stroke="#713f12" stroke-width="2.5"/>' +
     T(632, 24, 'Dừng', 'Stop', { size: 15, weight: 800, fill: INK }) +
     '</svg>';
@@ -86,7 +86,7 @@
       [-18, -4, 10, 24].map(function (d) { return ln(cx + d, cy + 18, cx + d - 5, cy + 30, BLUE, 3); }).join('');
   }
   function phone(cx, cy) { return '<rect x="' + (cx - 11) + '" y="' + (cy - 18) + '" width="22" height="36" rx="4" fill="#0f172a"/><rect x="' + (cx - 8) + '" y="' + (cy - 13) + '" width="16" height="24" fill="#93c5fd"/>'; }
-  var LP = { size: 18, weight: 800, fill: PURPLE }, LR = { size: 18, weight: 800, fill: RED }, LI = { size: 17, weight: 700, fill: INK };
+  var LP = { size: 18, weight: 800, fill: PURPLE }, LR = { size: 18, weight: 800, fill: RED }, LI = { size: 18, weight: 700, fill: INK };
 
   /* 1. reaction: see, decide, press - about 1 s */
   var picReact = pic(eye(70, 66) + arr(104, 66, 150, 66, MUTED, 4) + brain(200, 70) + arr(240, 66, 286, 66, MUTED, 4) + pedal(330, 66) +
@@ -95,13 +95,13 @@
     T(200, 200, 'khoảng 1 giây', 'about 1 second', LP), 228);
   /* 2. thinking distance: no braking, even dots = same speed */
   var picThink = pic(T(200, 38, 's = v × t', 's = v × t', { size: 30, weight: 800, fill: PURPLE }) +
-    T(170, 74, 'chấm cách đều: chưa phanh', 'even dots: no braking yet', { size: 16, weight: 700, fill: INK }) +
+    T(170, 74, 'chấm cách đều: chưa phanh', 'even dots: no braking yet', { size: 18, weight: 700, fill: INK }) +
     road(120) + [50, 120, 190, 260].map(function (x) { return dot(x, 133); }).join('') + car(330, 84) +
     '<rect x="50" y="160" width="280" height="14" rx="3" fill="' + PURPLE + '"/>' + T(200, 202, 'quãng đường phản ứng', 'thinking distance', LP), 232);
   /* 3. braking distance: friction slows the car, dots get closer (gaps 7 : 5 : 3 : 1) */
-  var picBrake = pic(T(170, 34, 'chấm sít dần: chậm dần', 'dots closer: slowing down', { size: 17, weight: 700, fill: INK }) +
+  var picBrake = pic(T(170, 34, 'chấm sít dần: chậm dần', 'dots closer: slowing down', { size: 18, weight: 700, fill: INK }) +
     road(120) + [40, 180, 340, 360].map(function (x) { return dot(x, 133); }).join('') + car(280, 84) +
-    arr(262, 133, 206, 133, '#f87171', 5) + T(200, 92, 'ma sát', 'friction', { size: 17, weight: 800, fill: RED, anchor: 'end' }) +
+    arr(262, 133, 206, 133, '#f87171', 5) + T(200, 92, 'ma sát', 'friction', { size: 18, weight: 800, fill: RED, anchor: 'end' }) +
     '<rect x="40" y="160" width="320" height="14" rx="3" fill="' + RED + '"/>' + T(200, 202, 'quãng đường phanh', 'braking distance', LR), 232);
   /* 4. stopping distance = thinking + braking, must be shorter than the gap to the danger */
   var picStop = pic(T(220, 30, 'quãng đường dừng xe', 'stopping distance', { size: 18, weight: 800, fill: INK }) +
@@ -111,46 +111,46 @@
     T(160, 190, 'phản ứng', 'thinking', LP) + T(280, 190, 'phanh', 'braking', LR), 222);
 
   /* why four times: the same speed lost every second */
-  var picLoss = pic(T(380, 30, 'tốc độ', 'speed', { size: 16, weight: 700, fill: MUTED, anchor: 'end' }) + ln(30, 190, 380, 190, INK, 3) +
+  var picLoss = pic(T(380, 30, 'tốc độ', 'speed', { size: 18, weight: 700, fill: MUTED, anchor: 'end' }) + ln(30, 190, 380, 190, INK, 3) +
     [150, 100, 50].map(function (h, i) { return '<rect x="' + (48 + i * 90) + '" y="' + (190 - h) + '" width="44" height="' + h + '" rx="4" fill="' + BLUE + '"/>'; }).join('') +
     ln(318, 190, 362, 190, BLUE, 6) +
-    [1, 2, 3].map(function (i) { return T(70 + i * 90, 190 - 150 + i * 50 - 12, '−7 m/s', '−7 m/s', { size: 16, weight: 800, fill: RED }); }).join('') +
-    [0, 1, 2, 3].map(function (i) { return T(70 + i * 90, 214, i + ' s', i + ' s', { size: 16, weight: 700, fill: INK }); }).join(''), 226);
+    [1, 2, 3].map(function (i) { return T(70 + i * 90, 190 - 150 + i * 50 - 12, '−7 m/s', '−7 m/s', { size: 18, weight: 800, fill: RED }); }).join('') +
+    [0, 1, 2, 3].map(function (i) { return T(70 + i * 90, 214, i + ' s', i + ' s', { size: 18, weight: 700, fill: INK }); }).join(''), 226);
   /* speed-time sketch: v and 2v, same slope (same braking force) */
   function vt(inner) {
     return arr(60, 190, 370, 190, INK, 3) + arr(60, 190, 60, 22, INK, 3) +
-      T(70, 30, 'tốc độ', 'speed', { size: 16, weight: 700, fill: INK, anchor: 'start' }) + T(376, 214, 'thời gian', 'time', { size: 16, weight: 700, fill: INK, anchor: 'end' }) + inner;
+      T(70, 30, 'tốc độ', 'speed', { size: 18, weight: 700, fill: INK, anchor: 'start' }) + T(376, 214, 'thời gian', 'time', { size: 18, weight: 700, fill: INK, anchor: 'end' }) + inner;
   }
   var picTwice = pic(vt(ln(60, 120, 160, 190, GREEN, 6) + ln(60, 50, 260, 190, RED, 6) +
     T(48, 126, 'v', 'v', { size: 18, weight: 800, fill: GREEN, anchor: 'end' }) + T(48, 56, '2v', '2v', { size: 18, weight: 800, fill: RED, anchor: 'end' }) +
     T(160, 214, 't', 't', { size: 18, weight: 800, fill: GREEN }) + T(260, 214, '2t', '2t', { size: 18, weight: 800, fill: RED }) +
-    T(212, 96, 'gấp đôi số giây', 'twice the seconds', { size: 17, weight: 800, fill: RED, anchor: 'start' })), 240);
+    T(212, 96, 'gấp đôi số giây', 'twice the seconds', { size: 18, weight: 800, fill: RED, anchor: 'start' })), 240);
   var picHalf = pic(vt(ln(60, 60, 300, 190, RED, 6) + ln(60, 125, 300, 125, PURPLE, 3, '8 6') +
     T(48, 66, 'v', 'v', { size: 18, weight: 800, fill: RED, anchor: 'end' }) +
-    T(200, 96, 'tốc độ TB = v : 2', 'average = v / 2', { size: 17, weight: 800, fill: PURPLE, anchor: 'start' })), 240);
+    T(200, 96, 'tốc độ TB = v : 2', 'average = v / 2', { size: 18, weight: 800, fill: PURPLE, anchor: 'start' })), 240);
   /* distance = average speed x time: 2 x 2 = 4 */
   function blocks(x, y, n, m, c) {
     var s = '';
     for (var i = 0; i < n; i++) for (var j = 0; j < m; j++) s += '<rect x="' + (x + j * 56) + '" y="' + (y + i * 40) + '" width="56" height="40" fill="' + c + '" stroke="#fff" stroke-width="3"/>';
     return s;
   }
-  var picFour = pic(T(200, 30, 'quãng đường = tốc độ TB × thời gian', 'distance = average speed × time', { size: 16, weight: 800, fill: INK }) +
+  var picFour = pic(T(200, 30, 'quãng đường = tốc độ TB × thời gian', 'distance = average speed × time', { size: 18, weight: 800, fill: INK }) +
     blocks(50, 120, 1, 1, '#fca5a5') + T(78, 186, 'v', 'v', { size: 20, weight: 800, fill: INK }) +
     blocks(170, 80, 2, 2, RED) + T(226, 186, '2v', '2v', { size: 20, weight: 800, fill: INK }) +
     T(340, 134, '× 4', '× 4', { size: 32, weight: 800, fill: RED }) +
-    T(200, 220, 'gấp 3 tốc độ: 3 × 3 = 9', '3 times the speed: 3 × 3 = 9', { size: 17, weight: 700, fill: MUTED }), 246);
+    T(200, 220, 'gấp 3 tốc độ: 3 × 3 = 9', '3 times the speed: 3 × 3 = 9', { size: 18, weight: 700, fill: MUTED }), 246);
 
   /* wet road vs phone: which stretch grows? */
   function stretch(y, label, p, r) {
-    return T(140, y + 2, label[0], label[1], { size: 17, weight: 800, fill: INK, anchor: 'end' }) +
+    return T(140, y + 2, label[0], label[1], { size: 18, weight: 800, fill: INK, anchor: 'end' }) +
       '<rect x="150" y="' + (y - 12) + '" width="' + p + '" height="18" rx="3" fill="' + PURPLE + '"/><rect x="' + (150 + p) + '" y="' + (y - 12) + '" width="' + r + '" height="18" rx="3" fill="' + RED + '"/>';
   }
   var picWetPhone = pic(ln(290, 14, 290, 196, MUTED, 2, '6 5') +
     stretch(40, ['bình thường', 'normal'], 60, 80) + stretch(104, ['đường ướt', 'wet road'], 60, 140) + stretch(168, ['điện thoại', 'phone'], 120, 80), 212);
   /* keep a gap, bigger in the rain */
-  var picGap = pic(T(20, 28, 'Trời khô', 'Dry', { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
-    road(80) + car(120, 44) + car(300, 44) + T(181, 36, 'cách', 'gap', { size: 16, weight: 800, fill: GREEN }) + arr(181, 64, 126, 64, GREEN, 4) + arr(181, 64, 236, 64, GREEN, 4) +
-    T(20, 136, 'Trời mưa: xa hơn', 'Rain: further apart', { size: 17, weight: 800, fill: INK, anchor: 'start' }) + cloud(352, 140) +
+  var picGap = pic(T(20, 28, 'Trời khô', 'Dry', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    road(80) + car(120, 44) + car(300, 44) + T(181, 36, 'cách', 'gap', { size: 18, weight: 800, fill: GREEN }) + arr(181, 64, 126, 64, GREEN, 4) + arr(181, 64, 236, 64, GREEN, 4) +
+    T(20, 136, 'Trời mưa: xa hơn', 'Rain: further apart', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + cloud(352, 140) +
     road(230) + car(70, 194) + car(300, 194) + arr(156, 214, 74, 214, GREEN, 4) + arr(156, 214, 238, 214, GREEN, 4), 270);
 
   /* Summary map: stopping distance in the middle, five picture branches */

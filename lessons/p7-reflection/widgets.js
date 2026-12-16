@@ -213,9 +213,9 @@
       var i = st.inc, I = { x: IX, y: MY };
       var L = S.polar(IX, MY, R, 90 + i), O = S.polar(IX, MY, R, 90 - i);
       layer.appendChild(mirrorBar(70, 570, MY));
-      layer.appendChild(S.biText(560, MY + 44, { vi: 'Gương phẳng', en: 'Plane mirror' }, { size: 14, weight: 700, fill: C.ink, anchor: 'end' }));
+      layer.appendChild(S.biText(624, MY + 50, { vi: 'Gương phẳng', en: 'Plane mirror' }, { size: 27, weight: 700, fill: C.ink, anchor: 'end' }));
       layer.appendChild(line(IX, MY, IX, MY - R - 40, NORMAL, 2.5, null, '8 6'));
-      layer.appendChild(S.biText(IX, MY - R - 62, { vi: 'Pháp tuyến (vuông góc với gương)', en: 'Normal (at right angles to the mirror)' }, { size: 14, weight: 700, fill: NORMAL }));
+      layer.appendChild(S.biText(IX, 28, { vi: 'Pháp tuyến (vuông góc với gương)', en: 'Normal (at right angles to the mirror)' }, { size: 27, weight: 700, fill: NORMAL }));
       layer.appendChild(ray(L, I, LASER, mkIn));
       layer.appendChild(ray(I, O, OUT, mkOut));
       if (i >= 1) {
@@ -225,11 +225,11 @@
         layer.appendChild(el('path', { d: S.arcPath(IX, MY, 40, 90 + i, 180), fill: 'none', stroke: '#94a3b8', 'stroke-width': 2.5, 'stroke-dasharray': '4 4' }));
       }
       var pi = S.polar(IX, MY, 92, 90 + Math.max(i, 16) / 2), po = S.polar(IX, MY, 92, 90 - Math.max(i, 16) / 2);
-      layer.appendChild(el('text', { x: pi.x.toFixed(1), y: (pi.y + 6).toFixed(1), 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: LASER, text: 'i' }));
-      layer.appendChild(el('text', { x: po.x.toFixed(1), y: (po.y + 6).toFixed(1), 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: OUT, text: "i'" }));
-      layer.appendChild(S.biText(16, 100, { vi: 'Góc tới i = ' + i + '°', en: 'Incidence i = ' + i + '°' }, { size: 16, weight: 800, fill: LASER, anchor: 'start' }));
-      layer.appendChild(S.biText(W - 16, 100, { vi: "Góc phản xạ i' = " + i + '°', en: "Reflection i' = " + i + '°' }, { size: 16, weight: 800, fill: OUT, anchor: 'end' }));
-      layer.appendChild(S.biText(IX + 10, MY + 44, { vi: 'điểm tới', en: 'point of incidence' }, { size: 13, fill: C.muted, anchor: 'start' }));
+      layer.appendChild(el('text', { x: pi.x.toFixed(1), y: (pi.y + 8).toFixed(1), 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 800, fill: LASER, text: 'i' }));
+      layer.appendChild(el('text', { x: po.x.toFixed(1), y: (po.y + 8).toFixed(1), 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 800, fill: OUT, text: "i'" }));
+      layer.appendChild(S.biText(12, 100, { vi: 'Góc tới i = ' + i + '°', en: 'Incidence i = ' + i + '°' }, { size: 27, weight: 800, fill: LASER, anchor: 'start' }));
+      layer.appendChild(S.biText(W - 12, 100, { vi: "Góc phản xạ i' = " + i + '°', en: "Reflection i' = " + i + '°' }, { size: 27, weight: 800, fill: OUT, anchor: 'end' }));
+      layer.appendChild(S.biText(IX + 10, MY + 50, { vi: 'điểm tới', en: 'point of incidence' }, { size: 27, fill: C.muted, anchor: 'start' }));
       layer.appendChild(el('circle', { cx: IX, cy: MY, r: 5, fill: C.ink }));
       // laser body + drag handle
       S.clear(handle);
@@ -237,7 +237,7 @@
       handle.appendChild(el('circle', { cx: L.x, cy: L.y, r: 26, fill: '#fee2e2', stroke: LASER, 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
       handle.appendChild(el('rect', { x: L.x - 24, y: L.y - 10, width: 40, height: 20, rx: 5, fill: '#1e293b', transform: 'rotate(' + ang.toFixed(1) + ' ' + L.x.toFixed(1) + ' ' + L.y.toFixed(1) + ')' }));
       var lab = i < 30 ? { x: L.x - 34, y: L.y - 4, a: 'end' } : { x: Math.max(60, L.x), y: L.y - 38, a: 'middle' };
-      handle.appendChild(S.biText(lab.x, lab.y, { vi: 'Kéo đèn laze', en: 'Drag the laser' }, { size: 13, weight: 700, fill: LASER, anchor: lab.a }));
+      handle.appendChild(S.biText(lab.x, lab.y, { vi: 'Kéo đèn laze', en: 'Drag the laser' }, { size: 27, weight: 700, fill: LASER, anchor: lab.a }));
       chips([
         { vi: 'Góc tới: ' + i + '°', en: 'Angle of incidence: ' + i + '°' },
         { vi: 'Góc phản xạ: ' + model.reflectionAngle(i) + '°', en: 'Angle of reflection: ' + model.reflectionAngle(i) + '°' },
@@ -267,7 +267,7 @@
       var mid = rays[3];
       layer.appendChild(S.biText(W / 2, 26, st.surface === 'rough'
         ? { vi: 'Mặt gồ ghề, mỗi chỗ một pháp tuyến (nét đứt) nên tia phản xạ toả đi nhiều hướng', en: 'Bumpy surface: each spot has its own normal (dashed); reflected rays go many ways' }
-        : { vi: 'Gương nhẵn, mọi pháp tuyến cùng hướng nên các tia phản xạ song song', en: 'Smooth mirror: all normals point the same way; reflected rays stay parallel' }, { size: 15, weight: 800, fill: C.ink }));
+        : { vi: 'Gương nhẵn, mọi pháp tuyến cùng hướng nên các tia phản xạ song song', en: 'Smooth mirror: all normals point the same way; reflected rays stay parallel' }, { size: 27, weight: 800, fill: C.ink }));
       chips([
         { vi: 'Tia đậm: góc tới ' + Math.round(mid.i) + '°, góc phản xạ ' + Math.round(mid.r) + '° (đo từ pháp tuyến ở chỗ nó chạm)', en: 'Bold ray: incidence ' + Math.round(mid.i) + '°, reflection ' + Math.round(mid.r) + '° (from the normal where it lands)' },
         { vi: 'Độ toả của các tia phản xạ: ' + Math.round(model.spread(rays)) + '°', en: 'Spread of the reflected rays: ' + Math.round(model.spread(rays)) + '°' }
@@ -298,7 +298,7 @@
       layer.appendChild(el('rect', { x: MX, y: 40, width: 8, height: OBJ_BASE - 40, fill: '#cbd5e1' }));
       for (var y = 46; y < OBJ_BASE; y += 14) layer.appendChild(line(MX + 8, y, MX + 20, y - 8, '#94a3b8', 2.5));
       layer.appendChild(line(MX, 40, MX, OBJ_BASE, '#0f172a', 4));
-      layer.appendChild(S.biText(MX, 28, { vi: 'Gương phẳng', en: 'Plane mirror' }, { size: 14, weight: 700, fill: C.ink }));
+      layer.appendChild(S.biText(MX, 30, { vi: 'Gương phẳng', en: 'Plane mirror' }, { size: 27, weight: 700, fill: C.ink }));
       layer.appendChild(line(20, OBJ_BASE, W - 10, OBJ_BASE, '#cbd5e1', 2.5));
       // two rays from the tip into the eye (top and bottom of the pupil), with dashed backward extensions
       // ray 1 goes into the eye; ray 2 lands lower on the mirror and goes elsewhere. Both obey the law.
@@ -314,24 +314,24 @@
         layer.appendChild(line(MX, v.m.y, MX - 44, v.m.y, NORMAL, 2, null, '4 4'));
       });
       layer.appendChild(eyeIcon(EYE.x, EYE.y));
-      layer.appendChild(S.biText(EYE.x, EYE.y + 44, { vi: 'Mắt', en: 'Eye' }, { size: 14, weight: 700, fill: C.ink }));
+      layer.appendChild(S.biText(EYE.x, EYE.y + 52, { vi: 'Mắt', en: 'Eye' }, { size: 27, weight: 700, fill: C.ink }));
       // image (dashed) behind the mirror
       layer.appendChild(arrowObj(img.x, OBJ_BASE, OBJ_H, '#64748b', '7 6'));
-      layer.appendChild(S.biText(img.x, OBJ_BASE - OBJ_H - 30, { vi: 'Ảnh (ảo)', en: 'Image (virtual)' }, { size: 14, weight: 800, fill: '#475569' }));
+      layer.appendChild(S.biText(img.x, OBJ_BASE - OBJ_H - 30, { vi: 'Ảnh (ảo)', en: 'Image (virtual)' }, { size: 27, weight: 800, fill: '#475569' }));
       if (st.screen) {
         layer.appendChild(el('rect', { x: img.x + 16, y: OBJ_BASE - OBJ_H - 6, width: 12, height: OBJ_H + 6, fill: '#1e293b' }));
-        layer.appendChild(S.biText(Math.min(W - 105, img.x + 34), OBJ_BASE - OBJ_H - 58, { vi: 'Màn chắn không hiện ảnh của vật', en: 'Screen: no image of the object' }, { size: 13, weight: 800, fill: C.ink }));
+        layer.appendChild(S.biText(Math.min(W - 180, img.x + 34), OBJ_BASE - OBJ_H - 64, { vi: 'Màn chắn không hiện ảnh của vật', en: 'Screen: no image of the object' }, { size: 27, weight: 800, fill: C.ink }));
       }
       // distances
       var yD = OBJ_BASE + 22;
       layer.appendChild(line(ox, yD, MX - 2, yD, '#2563eb', 2.5)); layer.appendChild(line(MX + 2, yD, img.x, yD, '#64748b', 2.5, null, '6 4'));
-      layer.appendChild(S.biText((ox + MX) / 2, yD + 18, fmt(st.dist) + ' m', { size: 14, weight: 800, fill: '#2563eb' }));
-      layer.appendChild(S.biText((MX + img.x) / 2, yD + 18, fmt(st.dist) + ' m', { size: 14, weight: 800, fill: '#475569' }));
+      layer.appendChild(S.biText((ox + MX) / 2, yD + 26, fmt(st.dist) + ' m', { size: 27, weight: 800, fill: '#2563eb' }));
+      layer.appendChild(S.biText((MX + img.x) / 2, yD + 26, fmt(st.dist) + ' m', { size: 27, weight: 800, fill: '#475569' }));
       // object + handle
       S.clear(objHandle);
       objHandle.appendChild(el('rect', { x: ox - 26, y: OBJ_BASE - OBJ_H - 8, width: 52, height: OBJ_H + 8, rx: 10, fill: '#dbeafe', opacity: 0.6, stroke: '#2563eb', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
       objHandle.appendChild(arrowObj(ox, OBJ_BASE, OBJ_H, '#2563eb'));
-      layer.appendChild(S.biText(ox, OBJ_BASE - OBJ_H - 30, { vi: 'Vật (kéo được)', en: 'Object (drag me)' }, { size: 14, weight: 800, fill: '#2563eb' }));
+      layer.appendChild(S.biText(ox, OBJ_BASE - OBJ_H - 30, { vi: 'Vật (kéo được)', en: 'Object (drag me)' }, { size: 27, weight: 800, fill: '#2563eb' }));
       KL.ui.clear(screenBtn).appendChild(bi(st.screen ? { vi: 'Cất màn chắn', en: 'Remove the screen' } : { vi: 'Đặt màn chắn ở chỗ ảnh', en: 'Put a screen where the image is' }));
       chips([
         { vi: 'Vật cách gương: ' + fmt(st.dist) + ' m', en: 'Object to mirror: ' + fmt(st.dist).replace(',', '.') + ' m' },

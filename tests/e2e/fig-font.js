@@ -4,7 +4,7 @@
  *   halo makes it taller than it is)
  * Static figures are drawn in the same boxes the lesson uses (picture tiles, plain figures); every widget is opened and
  * each of its buttons pressed once, so labels that only appear after a click are measured too.
- * Scope: Toán 4–9 (default FIG_FONT=math; science = KHTN lí, hoá, sinh 6–9; math+science both; all for every lesson;
+ * Scope: Toán 4–9 and KHTN 6–9 (default FIG_FONT=math+science; math or science alone; all for every lesson;
  *   FIG_FONT=m7-angles,m8-slope for a list).
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH=<chrome> node tests/e2e/fig-font.js
  */
@@ -19,7 +19,7 @@ const URL = 'file://' + path.join(L.ROOT, 'index.html');
   const { browser, page, errors } = await L.open({ viewport: 'phone' });
   await page.goto(URL + '#/');
   await page.waitForSelector('html[data-ready="1"]');
-  const scope = process.env.FIG_FONT || 'math';
+  const scope = process.env.FIG_FONT || 'math+science';
   const ids = await page.evaluate((scope) => Object.keys(window.KL.lessons).filter((id) =>
     scope === 'all' ? true : scope === 'math' ? /^m[4-9]-/.test(id) : scope === 'science' ? /^[pcb][6-9]-/.test(id)
       : scope === 'math+science' ? /^(m[4-9]|[pcb][6-9])-/.test(id) : scope.split(',').includes(id)).sort(), scope);

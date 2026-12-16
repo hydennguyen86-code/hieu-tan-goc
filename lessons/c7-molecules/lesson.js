@@ -25,7 +25,7 @@
     atoms.forEach(function (a) {
       out += '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="' + a.r + '" fill="none" stroke="#16a34a" stroke-width="3"/>' +
         '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>' +
-        '<text x="' + a.x.toFixed(1) + '" y="' + (a.y + 6).toFixed(1) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#78350f">' + a.sym + '</text>';
+        '<text x="' + a.x.toFixed(1) + '" y="' + (a.y + 6).toFixed(1) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#78350f">' + a.sym + '</text>';
     });
     atoms.forEach(function (a, i) {
       var dirs = [];
@@ -125,14 +125,14 @@
       }
     });
     return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (o.nr || 17) + '" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' +
-      T(cx, cy + 6, label, label, { size: 16, weight: 800, fill: '#7f1d1d' });
+      T(cx, cy + 6, label, label, { size: 18, weight: 800, fill: '#7f1d1d' });
   }
   /* coloured ball for ball-and-stick pictures */
   var BALL = { H: ['#f1f5f9', '#475569'], O: ['#fecaca', RED], N: ['#bfdbfe', BLUE], C: ['#cbd5e1', INK], Cl: ['#bbf7d0', GREEN], Na: ['#ddd6fe', PURPLE] };
   function ball(x, y, r, sym, txt) {
     var c = BALL[sym];
     return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="2.5"/>' +
-      (txt ? T(x.toFixed(1), (y + 6).toFixed(1), sym, sym, { size: 16, weight: 800, fill: c[1] }) : '');
+      (txt ? T(x.toFixed(1), (y + 6).toFixed(1), sym, sym, { size: 18, weight: 800, fill: c[1] }) : '');
   }
   function waterBalls(x, y, R, rH, txt) {
     var d = R + rH * 0.6, a = polar(x, y, d, 217.75), b = polar(x, y, d, 322.25);
@@ -173,7 +173,7 @@
     atomB(100, 86, [2, 8, 1], '11+', { st: 1, hi: ORANGE }) +
     atomB(300, 86, [2, 8, 7], '17+', { st: 0, hi: TEAL }) +
     lab(100, 168, 'Na (2, 8, 1)', 'Na (2, 8, 1)') + lab(300, 168, 'Cl (2, 8, 7)', 'Cl (2, 8, 7)') +
-    lab(100, 198, 'dư 1 electron', '1 extra electron', ORANGE, 17) + lab(300, 198, 'thiếu 1 electron', '1 electron short', TEAL, 17), 230);
+    lab(100, 198, 'dư 1 electron', '1 extra electron', ORANGE, 18) + lab(300, 198, 'thiếu 1 electron', '1 electron short', TEAL, 18), 230);
 
   var picGive = (function () {
     var cl = atomB(306, 104, [2, 8, 8], '17+', { st: 0, hi: TEAL, alien: 1, rot: -150 }), al = lastAlien;
@@ -181,7 +181,7 @@
       atomB(94, 104, [2, 8], '11+', { st: 1, hi: ORANGE, ghost: true }) + cl +
       curve(94, 50, 190, -20, al.x - 10, al.y - 12, ORANGE) + eDot(178, 20, 1) +
       lab(94, 184, 'Na⁺ (2, 8)', 'Na⁺ (2, 8)', PURPLE) + lab(306, 184, 'Cl⁻ (2, 8, 8)', 'Cl⁻ (2, 8, 8)', GREEN) +
-      lab(94, 210, 'giống neon', 'like neon', INK, 17) + lab(306, 210, 'giống argon', 'like argon', INK, 17), 238);
+      lab(94, 210, 'giống neon', 'like neon', INK, 18) + lab(306, 210, 'giống argon', 'like argon', INK, 18), 238);
   })();
 
   function chargeSide(x0, sym, p, e, fill, stroke, vi, en) {
@@ -190,7 +190,7 @@
       '<circle cx="' + (x0 + 26) + '" cy="' + 100 + '" r="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' + T(x0 + 26, 107, '−', '−', { size: 20, weight: 800, fill: BLUE }) +
       T(x0 + 50, 106, e + ' electron', e + ' electrons', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
       '<rect x="' + (x0 + 46) + '" y="142" width="108" height="48" rx="24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>' +
-      T(x0 + 100, 175, sym, sym, { size: 26, weight: 800, fill: stroke }) + lab(x0 + 100, 216, vi, en, stroke, 17);
+      T(x0 + 100, 175, sym, sym, { size: 26, weight: 800, fill: stroke }) + lab(x0 + 100, 216, vi, en, stroke, 18);
   }
   var picCharge = pic(
     chargeSide(0, 'Na⁺', 11, 10, '#ede9fe', PURPLE, 'ion dương', 'positive ion') +
@@ -202,7 +202,7 @@
     '<circle cx="290" cy="96" r="40" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' + T(290, 104, 'Cl⁻', 'Cl⁻', { size: 24, weight: 800, fill: GREEN }) +
     arrow(148, 96, 192, 96, RED) + arrow(244, 96, 204, 96, RED) +
     lab(198, 50, 'hút nhau', 'attract', RED) +
-    lab(112, 160, 'kim loại: cho e', 'metal: gives e', PURPLE, 17) + lab(290, 160, 'phi kim: nhận e', 'non-metal: takes e', GREEN, 17) +
+    lab(112, 160, 'kim loại: cho e', 'metal: gives e', PURPLE, 18) + lab(290, 160, 'phi kim: nhận e', 'non-metal: takes e', GREEN, 18) +
     lab(200, 206, '= liên kết ion', '= ionic bond', INK, 20), 236);
 
   /* ---- why: chain 2 (sharing) ---- */
@@ -210,7 +210,7 @@
     mol([{ x: 100, y: 88, r: 54, sym: 'Cl', st: 0, lone: 7 }], []) + mol([{ x: 300, y: 88, r: 54, sym: 'Cl', st: 1, lone: 7 }], []) +
     T(200, 100, '?', '?', { size: 36, weight: 800, fill: MUTED }) +
     lab(100, 170, '7 e: thiếu 1', '7 e: 1 short') + lab(300, 170, '7 e: thiếu 1', '7 e: 1 short') +
-    lab(200, 212, 'Không bên nào chịu cho', 'Neither will give one', MUTED, 17), 240);
+    lab(200, 212, 'Không bên nào chịu cho', 'Neither will give one', MUTED, 18), 240);
 
   var picClShare = pic(
     mol([{ x: 154, y: 88, r: 54, sym: 'Cl', st: 0, lone: 6 }, { x: 246, y: 88, r: 54, sym: 'Cl', st: 1, lone: 6 }], [{ a: 0, b: 1, n: 1 }]) +
@@ -221,15 +221,15 @@
     mol([{ x: 154, y: 84, r: 54, sym: 'Cl', st: 0, lone: 6 }, { x: 246, y: 84, r: 54, sym: 'Cl', st: 1, lone: 6 }], [{ a: 0, b: 1, n: 1 }]) +
     '<circle cx="154" cy="84" r="60" fill="none" stroke="' + TEAL + '" stroke-width="3" stroke-dasharray="8 5"/>' +
     lab(100, 172, '6 + 2 = 8', '6 + 2 = 8', TEAL, 20) + lab(300, 172, 'hoặc 7 + 1 = 8', 'or 7 + 1 = 8', ORANGE, 18) +
-    lab(200, 214, 'Cặp chung tính cho cả hai', 'The pair counts for both', INK, 17), 240);
+    lab(200, 214, 'Cặp chung tính cho cả hai', 'The pair counts for both', INK, 18), 240);
 
   var picPull = pic(
-    lab(200, 28, 'phi kim + phi kim', 'non-metal + non-metal', MUTED, 17) +
+    lab(200, 28, 'phi kim + phi kim', 'non-metal + non-metal', MUTED, 18) +
     '<circle cx="80" cy="110" r="30" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(80, 117, '17+', '17+', { size: 18, weight: 800, fill: '#7f1d1d' }) +
     '<circle cx="320" cy="110" r="30" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(320, 117, '17+', '17+', { size: 18, weight: 800, fill: '#7f1d1d' }) +
     pairIcon(200, 110) + arrow(116, 110, 170, 110, RED) + arrow(284, 110, 230, 110, RED) +
-    lab(143, 72, 'hút', 'pulls', RED, 17) + lab(257, 72, 'hút', 'pulls', RED, 17) +
-    lab(80, 166, 'hạt nhân Cl', 'Cl nucleus', MUTED, 16) + lab(320, 166, 'hạt nhân Cl', 'Cl nucleus', MUTED, 16) +
+    lab(143, 72, 'hút', 'pulls', RED, 18) + lab(257, 72, 'hút', 'pulls', RED, 18) +
+    lab(80, 166, 'hạt nhân Cl', 'Cl nucleus', MUTED, 18) + lab(320, 166, 'hạt nhân Cl', 'Cl nucleus', MUTED, 18) +
     lab(200, 206, 'Liên kết cộng hoá trị', 'Covalent bond', INK, 20), 236);
 
   function needRow(y, sym, vi, en, n, f) {
@@ -258,13 +258,13 @@
     '<rect x="206" y="10" width="184" height="244" rx="14" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
     lab(102, 36, 'Đơn chất', 'Elementary substance', TEAL, 19) + lab(298, 36, 'Hợp chất', 'Compound', ORANGE, 19) +
     pairOf(58, 92, 10, 'H') + pairOf(146, 92, 13, 'O') + pairOf(58, 160, 13, 'N') + pairOf(146, 160, 14, 'Cl') +
-    lab(58, 130, 'H₂', 'H₂', INK, 17) + lab(146, 130, 'O₂', 'O₂', INK, 17) + lab(58, 198, 'N₂', 'N₂', INK, 17) + lab(146, 198, 'Cl₂', 'Cl₂', INK, 17) +
+    lab(58, 130, 'H₂', 'H₂', INK, 18) + lab(146, 130, 'O₂', 'O₂', INK, 18) + lab(58, 198, 'N₂', 'N₂', INK, 18) + lab(146, 198, 'Cl₂', 'Cl₂', INK, 18) +
     waterBalls(254, 86, 13, 9) +
     ball(320, 92, 12, 'O') + ball(364, 92, 12, 'O') + ball(342, 92, 13, 'C') +
     (function () { var p = [-30, -150, -90].map(function (d) { return polar(254, 158, 19, d); }); return p.map(function (q) { return ball(q.x, q.y, 9, 'H'); }).join('') + ball(254, 158, 14, 'N'); })() +
     ball(326, 152, 8, 'Na') + ball(352, 152, 12, 'Cl') + ball(326, 176, 12, 'Cl') + ball(352, 176, 8, 'Na') +
-    lab(254, 130, 'H₂O', 'H₂O', INK, 17) + lab(342, 130, 'CO₂', 'CO₂', INK, 17) + lab(254, 206, 'NH₃', 'NH₃', INK, 17) + lab(339, 206, 'NaCl', 'NaCl', INK, 16) +
-    lab(102, 230, '1 nguyên tố', '1 element', TEAL, 17) + lab(298, 230, 'từ 2 nguyên tố', '2 or more elements', ORANGE, 17), 262);
+    lab(254, 130, 'H₂O', 'H₂O', INK, 18) + lab(342, 130, 'CO₂', 'CO₂', INK, 18) + lab(254, 206, 'NH₃', 'NH₃', INK, 18) + lab(339, 206, 'NaCl', 'NaCl', INK, 18) +
+    lab(102, 230, '1 nguyên tố', '1 element', TEAL, 18) + lab(298, 230, 'từ 2 nguyên tố', '2 or more elements', ORANGE, 18), 262);
 
   var picAtomsOnly = (function () {
     var cu = '', he = '';
@@ -274,7 +274,7 @@
       '<rect x="40" y="40" width="136" height="98" rx="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>' + cu +
       '<ellipse cx="302" cy="84" rx="58" ry="56" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2.5"/>' + he +
       '<path d="M302,140 L296,148 L304,150 L300,158" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' +
-      lab(108, 178, 'Kim loại: Cu, Fe', 'Metals: Cu, Fe', '#9a3412', 17) + lab(302, 178, 'Khí hiếm: He, Ne', 'Noble gases: He, Ne', BLUE, 17) +
+      lab(108, 178, 'Kim loại: Cu, Fe', 'Metals: Cu, Fe', '#9a3412', 18) + lab(302, 178, 'Khí hiếm: He, Ne', 'Noble gases: He, Ne', BLUE, 18) +
       lab(200, 222, 'Mỗi hạt là một nguyên tử', 'Each particle is one atom'), 252);
   })();
 
@@ -287,7 +287,7 @@
   var picSaltHot = pic(
     miniLattice(44, 52, 5, 3, 32) +
     thermo(270, 26, 34, RED) + T(292, 72, '≈ 800 °C', '≈ 800 °C', { size: 20, weight: 800, fill: RED, anchor: 'start' }) +
-    lab(108, 160, 'phải phá cả mạng ion', 'must break the whole lattice', PURPLE, 17) +
+    lab(108, 160, 'phải phá cả mạng ion', 'must break the whole lattice', PURPLE, 18) +
     lab(200, 212, 'Muối ăn: rất khó nóng chảy', 'Salt: very hard to melt'), 240);
 
   var picSugar = pic(
@@ -295,8 +295,8 @@
     '<path d="M94,70 L136,70 M82,92 L98,120 M150,92 L130,120" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="2 5"/>' +
     arrow(186, 70, 220, 56, ORANGE, 3) +
     thermo(270, 26, 104, ORANGE) + T(292, 120, '< 200 °C', '< 200 °C', { size: 20, weight: 800, fill: ORANGE, anchor: 'start' }) +
-    lab(110, 190, 'trong: bền; giữa: hút yếu', 'inside: strong; between: weak', INK, 17) +
-    lab(290, 200, 'đường đã chảy', 'sugar melts', ORANGE, 17), 230);
+    lab(110, 190, 'trong: bền; giữa: hút yếu', 'inside: strong; between: weak', INK, 18) +
+    lab(290, 200, 'đường đã chảy', 'sugar melts', ORANGE, 18), 230);
 
   var picConduct = pic(
     '<path d="M110,92 L118,196 L282,196 L290,92" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
@@ -747,7 +747,7 @@
    }
   },
   "element-compound": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"178\" height=\"172\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"208\" y=\"24\" width=\"178\" height=\"172\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#166534\">Đơn chất (1 NT)</text><text class=\"en\" x=\"103\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">Simple substance<tspan x=\"103\" dy=\"16\">(1 element)</tspan></text></g><text x=\"103\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#166534\">O₂, Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e40af\">Hợp chất (≥ 2 NT)</text><text class=\"en\" x=\"297\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Compound<tspan x=\"297\" dy=\"16\">(≥ 2 elements)</tspan></text></g><text x=\"297\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">H₂O, NaCl</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"178\" height=\"172\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"208\" y=\"24\" width=\"178\" height=\"172\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Đơn chất (1 NT)</text><text class=\"en\" x=\"103\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">Simple substance<tspan x=\"103\" dy=\"16\">(1 element)</tspan></text></g><text x=\"103\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#166534\">O₂, Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hợp chất (≥ 2 NT)</text><text class=\"en\" x=\"297\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Compound<tspan x=\"297\" dy=\"16\">(≥ 2 elements)</tspan></text></g><text x=\"297\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">H₂O, NaCl</text></svg>",
    "alt": {
     "vi": "Trái: đơn chất gồm 1 nguyên tố (O2, Fe); phải: hợp chất từ 2 nguyên tố trở lên (H2O, NaCl).",
     "en": "Left: elements of 1 kind (O2, Fe); right: compounds of 2+ elements (H2O, NaCl)."

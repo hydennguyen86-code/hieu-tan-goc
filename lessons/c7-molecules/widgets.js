@@ -274,8 +274,8 @@
           var r = RING[k + 1], isOuter = k === shells.length - 1;
           g.appendChild(el('circle', { cx: p.x, cy: p.y, r: r, fill: 'none', stroke: isOuter ? (stable ? '#16a34a' : '#64748b') : '#cbd5e1', 'stroke-width': isOuter ? (stable ? 3.5 : 2.5) : 2 }));
         });
-        g.appendChild(el('circle', { cx: p.x, cy: p.y, r: 15, fill: '#fde68a', stroke: '#b45309', 'stroke-width': 2.5 }));
-        g.appendChild(el('text', { x: p.x, y: p.y + 6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: '#78350f', text: a.sym }));
+        g.appendChild(el('circle', { cx: p.x, cy: p.y, r: 19, fill: '#fde68a', stroke: '#b45309', 'stroke-width': 2.5 }));
+        g.appendChild(el('text', { x: p.x, y: p.y + 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 800, fill: '#78350f', text: a.sym }));
         gAtoms.appendChild(g);
         // inner electrons
         shells.forEach(function (n, k) {
@@ -311,7 +311,7 @@
           var r = radius(i) + 9;
           gTop.appendChild(el('path', { d: 'M' + (p.x - r + 8) + ',' + (p.y - r) + ' L' + (p.x - r) + ',' + (p.y - r) + ' L' + (p.x - r) + ',' + (p.y + r) + ' L' + (p.x - r + 8) + ',' + (p.y + r) +
             ' M' + (p.x + r - 8) + ',' + (p.y - r) + ' L' + (p.x + r) + ',' + (p.y - r) + ' L' + (p.x + r) + ',' + (p.y + r) + ' L' + (p.x + r - 8) + ',' + (p.y + r), fill: 'none', stroke: '#334155', 'stroke-width': 2.5 }));
-          gTop.appendChild(el('text', { x: p.x + r + 4, y: p.y - r + 6, 'font-size': 20, 'font-weight': 800, fill: q > 0 ? '#dc2626' : '#2563eb', text: (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '−') }));
+          gTop.appendChild(el('text', { x: p.x + r + 4, y: p.y - r + 8, 'font-size': 24, 'font-weight': 800, fill: q > 0 ? '#dc2626' : '#2563eb', text: (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '−') }));
         }
         // count badge (outward side)
         var mid = c.angles ? pos[0] : { x: W / 2, y: p.y };
@@ -320,7 +320,7 @@
         if (ol < 1) { bx = p.x; by = p.y - radius(i) - 16; }
         else { bx = p.x + ox / ol * (radius(i) + 30); by = p.y + oy / ol * (radius(i) + 22) + 6; }
         if (q) by = Math.max(by, 26);
-        gTop.appendChild(el('text', { x: bx, y: by, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: stable ? '#15803d' : '#475569',
+        gTop.appendChild(el('text', { x: bx, y: by, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 800, fill: stable ? '#15803d' : '#475569',
           text: model.counted(st, i) + '/' + model.target(st, i) + (stable ? ' ✓' : '') }));
       });
       // shared pairs
@@ -338,7 +338,7 @@
         var mk = S.arrowMarker(svg, '#7c3aed');
         var xa = pos[0].x + radius(0) + 14, xb = pos[1].x - radius(1) - 14;
         if (xb - xa > 20) gTop.appendChild(el('line', { x1: xa, y1: pos[0].y, x2: xb, y2: pos[1].y, stroke: '#7c3aed', 'stroke-width': 3.5, 'marker-end': mk, 'marker-start': mk }));
-        gTop.appendChild(S.biText(W / 2, 300, { vi: 'Hai ion trái dấu hút nhau', en: 'Opposite charges attract' }, { size: 15, weight: 800, fill: '#7c3aed' }));
+        gTop.appendChild(S.biText(W / 2, 304, { vi: 'Hai ion trái dấu hút nhau', en: 'Opposite charges attract' }, { size: 23, weight: 800, fill: '#7c3aed' }));
       }
       drops = { pos: pos };
       renderChips(status);
