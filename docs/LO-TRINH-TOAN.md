@@ -8,8 +8,12 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể | Sinh câu |
 |---|---|---|---|---|---|---|---|
+| Số và phép tính | m3-find-unknown | `fu-addsub` tìm số hạng, số bị trừ, số trừ chưa biết | 5 | — | — | 4 | — |
+| Số và phép tính | m3-find-unknown | `fu-muldiv` tìm thừa số, số bị chia, số chia chưa biết | 3 | — | — | 2 | — |
 | Số và phép tính | m3-mul-div | `md-meaning` ý nghĩa của phép nhân, phép chia | 4 | 3 | — | 6 | — |
 | Số và phép tính | m3-mul-div | `md-rem` phép chia có dư | 12 | 4 | — | 15 | — |
+| Số và phép tính | m3-times-more-less | `tm-scale` gấp lên, giảm đi một số lần | 5 | — | — | 4 | — |
+| Số và phép tính | m3-times-more-less | `tm-ratio` số lớn gấp mấy lần số bé | 3 | — | — | 2 | — |
 | Số và phép tính | m3-two-step | `ts-plan` tìm bước trung gian của bài toán hai bước | 5 | — | — | 4 | — |
 | Số và phép tính | m3-two-step | `ts-solve` giải và viết lời giải bài toán hai bước | 3 | — | — | 2 | — |
 | Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | 3 | — | 7 | — |
@@ -63,7 +67,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Thống kê và xác suất | m3-chance | `ch-kind` chắc chắn, có thể hay không thể | 10 | — | hk2×1, t5×3 | 9 | — |
 | Thống kê và xác suất | m3-chance | `ch-make` đổi đồ vật để được khả năng cần có | 7 | 4 | — | 10 | — |
 
-54 kỹ năng, 343 câu bài đã gắn kỹ năng.
+58 kỹ năng, 359 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -74,8 +78,8 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt lớp 3
 | T3-SO-1 | Số và phép tính | Số và cấu tạo thập phân của một số | 4 | `n4-read`, `n5-read`, `ro-read`, `ro-clock` | 32 | — |
 | T3-SO-2 | Số và phép tính | So sánh các số | 3 | `n4-compare`, `n5-compare` | 10 | — |
 | T3-SO-3 | Số và phép tính | Làm tròn số | 1 | `n4-round`, `n5-round` | 10 | — |
-| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub` | 22 | — |
-| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div` | 41 | — |
+| T3-PT-1 | Số và phép tính | Phép cộng, phép trừ | 2 | `o4-addsub`, `o5-add`, `o5-sub`, `fu-addsub` | 27 | — |
+| T3-PT-2 | Số và phép tính | Phép nhân, phép chia | 5 | `md-meaning`, `md-rem`, `o4-muldiv`, `m5-mul`, `m5-div`, `fu-muldiv`, `tm-scale`, `tm-ratio` | 54 | — |
 | T3-PT-3 | Số và phép tính | Tính nhẩm | 1 | `mm-add-sub`, `mm-mul-div`, `mm-zeros` | 15 | — |
 | T3-PT-4 | Số và phép tính | Biểu thức số | 4 | `ex-order`, `ex-left` | 18 | 8 |
 | T3-PT-5 | Số và phép tính | Thực hành giải quyết vấn đề liên quan đến các phép tính đã học | 1 | `o5-story`, `m5-story`, `ts-plan`, `ts-solve` | 18 | — |
@@ -105,8 +109,12 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 
 Đề thi thử hiện chỉ có cho học kỳ 2 (5 đề, tháng 1–5), nên các kỹ năng học kỳ 1 không có câu thi là đúng phạm vi đề, không phải lỗi gắn.
 
+- `fu-addsub` (tìm số hạng, số bị trừ, số trừ chưa biết): chưa có câu trong đề thi thử.
+- `fu-muldiv` (tìm thừa số, số bị chia, số chia chưa biết): chưa có câu trong đề thi thử.
 - `md-meaning` (ý nghĩa của phép nhân, phép chia): chưa có câu trong đề thi thử.
 - `md-rem` (phép chia có dư): chưa có câu trong đề thi thử.
+- `tm-scale` (gấp lên, giảm đi một số lần): chưa có câu trong đề thi thử.
+- `tm-ratio` (số lớn gấp mấy lần số bé): chưa có câu trong đề thi thử.
 - `ts-plan` (tìm bước trung gian của bài toán hai bước): chưa có câu trong đề thi thử.
 - `ts-solve` (giải và viết lời giải bài toán hai bước): chưa có câu trong đề thi thử.
 - `fr-equal` (một phần mấy: các phần phải bằng nhau): chưa có câu trong đề thi thử.

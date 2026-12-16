@@ -730,6 +730,22 @@ KL.defineManifest({
     { id: 'm3-two-step', grade: 3, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Bài toán giải bằng hai bước tính', en: 'Word problems in two steps' },
       ref: { vi: 'Toán 3 tập một · Bài 28', en: 'Maths 3 Book 1 · Lesson 28' },
-      prerequisites: [], related: ['m3-mul-div', 'm3-expressions'] }
+      prerequisites: [], related: ['m3-mul-div', 'm3-expressions'] },
+    { id: 's3-family-relatives', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Họ hàng và những ngày kỉ niệm của gia đình', en: 'Relatives and family days to remember' },
+      ref: { vi: 'Tự nhiên và Xã hội 3 · Bài 1', en: 'Nature and Society 3 · Lesson 1' },
+      prerequisites: [], related: ['s3-home-hygiene', 's3-fire-safety'] },
+    { id: 's3-school-tradition', grade: 3, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Truyền thống trường em', en: 'Our school’s traditions' },
+      ref: { vi: 'Tự nhiên và Xã hội 3 · Bài 6', en: 'Nature and Society 3 · Lesson 6' },
+      prerequisites: [], related: ['s3-school-safety', 's3-community-action'] },
+    { id: 'm3-find-unknown', grade: 3, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Tìm thành phần chưa biết trong phép tính', en: 'Finding the missing number in a calculation' },
+      ref: { vi: 'Toán 3 tập một · Bài 3 và Bài 13', en: 'Maths 3 Book 1 · Lessons 3 and 13' },
+      prerequisites: [], related: ['m3-mul-div', 'm3-two-step'] },
+    { id: 'm3-times-more-less', grade: 3, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Gấp lên, giảm đi một số lần; số lớn gấp mấy lần số bé', en: 'Times as many, a fraction as many, and how many times bigger' },
+      ref: { vi: 'Toán 3 tập một · Bài 24, 27, 39', en: 'Maths 3 Book 1 · Lessons 24, 27, 39' },
+      prerequisites: [], related: ['m3-mul-div', 'm3-two-step'] }
   ]
 });

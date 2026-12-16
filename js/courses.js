@@ -51,7 +51,7 @@
     { id: 'toan3', grade: 3, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 3', en: 'Grade 3 maths' },
       chapters: [
-        { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-mul-div', 'm3-two-step', 'm3-fractions'] },
+        { title: { vi: 'Số và phép tính', en: 'Numbers and operations' }, ids: ['m3-find-unknown', 'm3-mul-div', 'm3-times-more-less', 'm3-two-step', 'm3-fractions'] },
         { title: { vi: 'Các số đến 10 000', en: 'Numbers to 10 000' }, ids: ['m3-numbers-10000', 'm3-ops-10000', 'm3-roman'] },
         { title: { vi: 'Các số đến 100 000', en: 'Numbers to 100 000' }, ids: ['m3-numbers-100000', 'm3-ops-100000', 'm3-mental-math'] },
         { title: { vi: 'Đo lường, thời gian và tiền', en: 'Measuring, time and money' }, ids: ['m3-measure', 'm3-km', 'm3-clock', 'm3-money'] },
@@ -168,8 +168,8 @@
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [
-        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-fire-safety', 's3-home-hygiene'] },
-        { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-community-action', 's3-school-safety'] },
+        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-family-relatives', 's3-fire-safety', 's3-home-hygiene'] },
+        { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-community-action', 's3-school-tradition', 's3-school-safety'] },
         { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production', 's3-landmarks'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-circulation', 's3-nervous', 's3-harmful'] },
