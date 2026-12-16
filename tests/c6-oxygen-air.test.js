@@ -562,7 +562,7 @@ test('safety: the home mission does not involve fire, flame, matches, candles or
 test('every string has vi and en; decimals use a comma in vi and a point in en; negatives use the minus sign', () => {
   const pairsFound = [];
   const bare = [];
-  const ALLOWED_BARE = ['id', 'type', 'kind', 'lang', 'source', 'url', 'svg', 'widget', 'lesson', 'bucket', 'auto'];
+  const ALLOWED_BARE = ['id', 'type', 'kind', 'lang', 'source', 'verified', 'url', 'svg', 'widget', 'lesson', 'bucket', 'auto'];
   (function walk(o, p, key) {
     if (typeof o === 'string') { if (!ALLOWED_BARE.includes(key)) bare.push(p + ' = ' + o.slice(0, 40)); return; }
     if (!o || typeof o !== 'object') return;

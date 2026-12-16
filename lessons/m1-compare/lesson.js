@@ -204,7 +204,15 @@
       { vi: 'tia số', en: 'number line' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Nhiều hơn, ít hơn, bằng nhau lớp 1', 'More, fewer, the same (Vietnamese, grade 1)'), url: searchUrl('toán lớp 1 nhiều hơn ít hơn bằng nhau') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Ghép cặp so sánh hai nhóm đồ vật quanh con', en: 'Pair everyday objects to compare group sizes' },
+        url: 'https://www.youtube.com/watch?v=eFt1jHGAFYE' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình nhận biết nhiều hơn, ít hơn, bằng nhau', en: 'Animated guide to more, fewer, and equal' },
+        url: 'https://www.youtube.com/watch?v=Z8P-pmHMxDU' },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Cách dùng dấu lớn hơn, bé hơn và bằng nhau', en: 'How to use greater, less, and equal signs' },
+        url: 'https://www.youtube.com/watch?v=nz5PWLtaokw' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('So sánh số bằng tiếng Anh', 'Greater than, less than for kids'), url: searchUrl('greater than less than for kids') }
     ],
     steps: {

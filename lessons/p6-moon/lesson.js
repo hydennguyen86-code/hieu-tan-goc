@@ -227,10 +227,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: bi('Các pha của Mặt Trăng (KHTN 6)', 'Phases of the Moon (Science 6, Vietnamese)'),
-        url: 'https://www.youtube.com/results?search_query=c%C3%A1c+pha+c%E1%BB%A7a+M%E1%BA%B7t+Tr%C4%83ng+KHTN+6' },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: bi('Mô hình pha Mặt Trăng bằng quả bóng và đèn pin', 'A ball-and-torch model of the Moon\'s phases (Vietnamese)'),
-        url: 'https://www.youtube.com/results?search_query=m%C3%B4+h%C3%ACnh+pha+M%E1%BA%B7t+Tr%C4%83ng+qu%E1%BA%A3+b%C3%B3ng+%C4%91%C3%A8n+pin' },
+      { kind: 'video', lang: 'vi', source: 'Hành tinh kiến thức', verified: '2026-12-16',
+        title: { vi: 'Giải thích 8 pha Mặt Trăng từ đầu đến cuối tháng âm', en: 'Explaining all 8 Moon phases across the lunar month' },
+        url: 'https://www.youtube.com/watch?v=NS4BP-5gARo' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Các hình dạng nhìn thấy của Mặt Trăng và nguyên nhân', en: 'Visible shapes of the Moon and why they change' },
+        url: 'https://www.youtube.com/watch?v=n1438BQIEdQ' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Nguyễn Chí Sơn ', verified: '2026-12-16',
+        title: { vi: 'Mặt Trăng phản chiếu ánh sáng và đổi pha theo quỹ đạo', en: 'How reflected sunlight and orbit create Moon phases' },
+        url: 'https://www.youtube.com/watch?v=u0IrNzE1lJs' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: bi('Vì sao Mặt Trăng có pha (tiếng Anh)', 'Why the Moon has phases (English)'),
         url: 'https://www.youtube.com/results?search_query=why+does+the+moon+have+phases+for+kids' }
     ],

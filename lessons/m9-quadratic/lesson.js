@@ -71,14 +71,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Phương trình bậc hai một ẩn",
-          "en": "Quadratic equations in one variable"
+          "vi": "Lập phương trình bậc hai giải bài toán thực tế",
+          "en": "Solving real-world problems with quadratics"
         },
-        "url": "https://www.youtube.com/results?search_query=Ph%C6%B0%C6%A1ng%20tr%C3%ACnh%20b%E1%BA%ADc%20hai%20m%E1%BB%99t%20%E1%BA%A9n"
+        "url": "https://www.youtube.com/watch?v=b0DbMKsfQ9I"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Nhận biết và giải phương trình bậc hai dạng khuyết",
+          "en": "Quadratic equations and special missing-term forms"
+        },
+        "url": "https://www.youtube.com/watch?v=UECCCQAzJRk"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Tính biệt thức Delta và dùng công thức nghiệm",
+          "en": "Discriminant Delta and the quadratic formula"
+        },
+        "url": "https://www.youtube.com/watch?v=XHXNUMcy39E"
       },
       {
         "kind": "search",

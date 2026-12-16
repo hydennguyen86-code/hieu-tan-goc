@@ -338,12 +338,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 6: tập hợp các số nguyên', en: 'Vietnamese Math 6 lessons: the set of integers' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('toán 6 bài 13 tập hợp các số nguyên kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: { vi: 'Bài giảng Toán 6: phép cộng và phép trừ số nguyên', en: 'Vietnamese Math 6 lessons: adding and subtracting integers' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('toán 6 bài 14 phép cộng và phép trừ số nguyên') },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Làm quen số nguyên âm qua nhiệt độ, độ sâu, lãi lỗ', en: 'Negative integers in temperature, depth, and money' },
+        url: 'https://www.youtube.com/watch?v=TgsHBrbrCRM' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Biểu diễn và so sánh các số nguyên trên trục số', en: 'Plotting and comparing integers on a number line' },
+        url: 'https://www.youtube.com/watch?v=uRP7rFtbSwk' },
+      { kind: 'video', lang: 'vi', source: 'Thầy Giang - Học Toán Không Khó', verified: '2026-12-16',
+        title: { vi: 'Quy tắc cộng hai số nguyên cùng dấu, khác dấu và trừ', en: 'Adding and subtracting same- and opposite-sign integers' },
+        url: 'https://www.youtube.com/watch?v=xxjJiJBF5kw' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Cộng, trừ số nguyên trên trục số (tiếng Anh)', en: 'Adding and subtracting integers on the number line' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('adding subtracting integers number line Khan Academy') }

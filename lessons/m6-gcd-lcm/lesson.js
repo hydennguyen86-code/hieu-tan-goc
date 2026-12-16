@@ -198,12 +198,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Ước chung lớn nhất, Toán 6 Kết nối tri thức', 'Greatest common divisor, Maths 6 (Vietnamese)'),
-        url: search('ước chung lớn nhất toán 6 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube',
-        title: q('Bội chung nhỏ nhất, Toán 6 Kết nối tri thức', 'Least common multiple, Maths 6 (Vietnamese)'),
-        url: search('bội chung nhỏ nhất toán 6 kết nối tri thức') },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Giải bài toán thực tế chia đều bằng ƯC và ƯCLN', en: 'Solving real-world equal-sharing problems with GCD' },
+        url: 'https://www.youtube.com/watch?v=LGCa8EWBwmE' },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Giải bài toán thực tế lặp lại cùng lúc bằng BCNN', en: 'Solving repeating-cycle word problems with LCM' },
+        url: 'https://www.youtube.com/watch?v=e_GxjE0-EOM' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tìm ƯCLN và ứng dụng rút gọn về phân số tối giản', en: 'Finding GCD and simplifying fractions to lowest terms' },
+        url: 'https://www.youtube.com/watch?v=K67bkhE93I4' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('ƯCLN và BCNN bằng thừa số nguyên tố (tiếng Anh)', 'GCD and LCM with prime factorization (English)'),
         url: search('greatest common factor least common multiple prime factorization') }

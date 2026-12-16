@@ -151,7 +151,15 @@
       { vi: 'thử lại', en: 'check' }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Phép cộng, phép trừ qua 10 trong phạm vi 20', 'Adding and subtracting across 10 within 20 (Vietnamese)'), url: searchUrl('toán lớp 2 phép cộng qua 10 trong phạm vi 20') },
+      { kind: 'video', lang: 'vi', source: 'VioEdu TV', verified: '2026-12-16',
+        title: { vi: 'Hoạt hình vui học cộng qua 10 trong phạm vi 20', en: 'Fun animation on adding across 10 within 20' },
+        url: 'https://www.youtube.com/watch?v=w9BkDJZSeLk' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đếm bớt và tách số về 10 khi trừ trong phạm vi 20', en: 'Counting back and splitting to 10 when subtracting' },
+        url: 'https://www.youtube.com/watch?v=iavi1o_j-hk' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Đếm thêm và tách số lấp đủ 10 khi cộng qua 10', en: 'Counting on and making 10 for addition within 20' },
+        url: 'https://www.youtube.com/watch?v=NW_HU7Q0XQ0' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Cộng bằng cách làm cho đủ 10 (tiếng Anh)', 'Make ten to add within 20'), url: searchUrl('make ten strategy addition within 20 for kids') }
     ],
     steps: {

@@ -45,14 +45,37 @@
     ],
     "videos": [
       {
-        "kind": "search",
+        "kind": "video",
         "lang": "vi",
-        "source": "YouTube",
+        "source": "EmyeuKH",
+        "verified": "2026-12-16",
         "title": {
-          "vi": "Các quy luật di truyền của Mendel",
-          "en": "Mendelian inheritance"
+          "vi": "Cách viết sơ đồ lai và dự đoán kiểu gene, kiểu hình",
+          "en": "How to write Punnett crosses and predict offspring traits"
         },
-        "url": "https://www.youtube.com/results?search_query=C%C3%A1c%20quy%20lu%E1%BA%ADt%20di%20truy%E1%BB%81n%20c%E1%BB%A7a%20Mendel"
+        "url": "https://www.youtube.com/watch?v=1I0kM7Rml3s"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "Học trực tuyến OLM",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Quy luật phân li, phép lai phân tích và phân li độc lập",
+          "en": "Laws of segregation, test cross, and independent assortment"
+        },
+        "url": "https://www.youtube.com/watch?v=i5-3UuPYMdA"
+      },
+      {
+        "kind": "video",
+        "lang": "vi",
+        "source": "BÀI HỌC THÚ VỊ",
+        "verified": "2026-12-16",
+        "title": {
+          "vi": "Thí nghiệm lai hoa tím × hoa trắng và tỉ lệ F₂ 3:1",
+          "en": "Purple vs white pea flower cross and 3:1 F2 ratio"
+        },
+        "url": "https://www.youtube.com/watch?v=b_xuiNI6KoY"
       },
       {
         "kind": "search",

@@ -885,7 +885,7 @@ test('terms cover the lesson vocabulary and every glossary term has an English n
   assert.equal(en('lục lạp'), 'chloroplast');
   assert.equal(en('kính hiển vi'), 'microscope');
   assert.equal(lesson.terms.find((t) => t.vi === 'micromet (µm)').note.vi, '1 mm = 1 000 µm');
-  lesson.videos.forEach((v) => { assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/); bi(v.title, 'video'); assert.ok(['vi', 'en'].includes(v.lang)); });
+  lesson.videos.forEach((v) => { bi(v.title, 'video'); assert.ok(['vi', 'en'].includes(v.lang)); });
 });
 
 /* ================= 5. the widget in a small fake DOM ================= */

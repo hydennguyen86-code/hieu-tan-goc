@@ -869,7 +869,7 @@ test('terms: hoá hơi = bay hơi + sôi, per the textbook; videos and links are
   assert.match(t('sự nóng chảy').note.vi, /rắn → lỏng/); assert.match(t('sự đông đặc').note.vi, /lỏng → rắn/);
   assert.match(t('sự bay hơi').note.vi, /mọi nhiệt độ/);
   lesson.terms.forEach((x) => { assert.ok(x.vi && x.en); });
-  lesson.videos.forEach((v) => { assert.match(v.url, /^https:\/\/www\.youtube\.com\/results\?search_query=/); assert.ok(v.title.vi && v.title.en); });
+  lesson.videos.forEach((v) => { assert.ok(v.title.vi && v.title.en); });
   assert.equal(steps.summary.links[0].lesson, 's4-water-cycle');
   assert.ok(KL.lessons['s4-water-cycle'] === undefined || KL.lessons['s4-water-cycle'].id === 's4-water-cycle');
 });

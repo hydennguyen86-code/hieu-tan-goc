@@ -277,7 +277,7 @@
     id: 'p9-mechanical-energy',
     version: 5,
     minutes: 40,
-    summary: q('Vì sao vật ở trên cao rơi xuống lại nhanh dần? Vì sao xe chạy nhanh gấp đôi lại nguy hiểm hơn gấp bốn? Câu trả lời nằm ở động năng và thế năng.',
+    summary: q('Vì sao vật rơi từ trên cao nhanh dần, còn xe chạy nhanh gấp đôi lại nguy hiểm gấp bốn? Câu trả lời nằm ở động năng và thế năng.',
       'Why does a falling object speed up? Why is a car going twice as fast four times as dangerous? The answer lies in kinetic and potential energy.'),
 
     terms: [
@@ -292,10 +292,15 @@
     ],
 
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Động năng, thế năng, cơ năng (KHTN 9)', 'Kinetic, potential and mechanical energy (Science 9, Vietnamese)'),
-        url: search('động năng thế năng cơ năng KHTN 9 kết nối tri thức') },
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Thí nghiệm con lắc: động năng và thế năng chuyển hoá', 'Pendulum experiment: kinetic and potential energy change into each other (Vietnamese)'),
-        url: search('thí nghiệm con lắc chuyển hoá động năng thế năng') },
+      { kind: 'video', lang: 'vi', source: 'BÀI HỌC THÚ VỊ', verified: '2026-12-16',
+        title: { vi: 'Ví dụ đời sống về động năng, thế năng và cơ năng', en: 'Everyday examples of kinetic and potential energy' },
+        url: 'https://www.youtube.com/watch?v=lLybosotLTg' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Công thức tính động năng và thế năng trọng trường', en: 'Kinetic and gravitational potential energy formulas' },
+        url: 'https://www.youtube.com/watch?v=5bYlFrS-xTw' },
+      { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
+        title: { vi: 'Tổng cơ năng và sự chuyển hóa động năng, thế năng', en: 'Mechanical energy and kinetic-potential conversion' },
+        url: 'https://www.youtube.com/watch?v=jgAvivRrsxA' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Động năng và thế năng (tiếng Anh)', 'Kinetic and potential energy (English)'),
         url: search('kinetic and potential energy explained') },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Bảo toàn cơ năng với con lắc (tiếng Anh)', 'Conservation of mechanical energy with a pendulum (English)'),

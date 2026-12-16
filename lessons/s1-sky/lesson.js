@@ -178,7 +178,15 @@
       { vi: 'bóng', en: 'shadow', note: q('Vùng tối in dưới đất khi nắng chiếu vào vật.', 'The dark shape on the ground made by sunlight.') }
     ],
     videos: [
-      { kind: 'search', lang: 'vi', source: 'YouTube', title: q('Bầu trời ban ngày và ban đêm cho bé', 'The day and night sky (Vietnamese)'), url: searchUrl('bầu trời ban ngày và ban đêm lớp 1') },
+      { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
+        title: { vi: 'Quan sát bầu trời ban ngày và ban đêm quanh con', en: 'Observe the daytime and nighttime sky around you' },
+        url: 'https://www.youtube.com/watch?v=C_8ymvPoONQ' },
+      { kind: 'video', lang: 'vi', source: 'Bé iu khoa học', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm đèn bàn giải thích ngày, đêm và sao', en: 'Lamp experiment explaining day, night, and stars' },
+        url: 'https://www.youtube.com/watch?v=p1Ssp87BhI0' },
+      { kind: 'video', lang: 'vi', source: 'Bé iu khoa học', verified: '2026-12-16',
+        title: { vi: 'Thí nghiệm ngắm trăng đêm và trăng mờ ban ngày', en: 'Moon phases experiment and spotting daytime Moon' },
+        url: 'https://www.youtube.com/watch?v=YsF5A5E-g1I' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Mặt Trời và bóng bằng tiếng Anh', 'The Sun and shadows for kids'), url: searchUrl('sun shadows for kids day and night sky') }
     ],
     steps: {
