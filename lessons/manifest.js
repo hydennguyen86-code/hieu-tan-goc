@@ -774,6 +774,14 @@ KL.defineManifest({
     { id: 'c8-fertilizers', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
       title: { vi: 'Phân bón hoá học', en: 'Chemical fertilizers' },
       ref: { vi: 'Khoa học tự nhiên 8 · Bài 12', en: 'Natural Science 8 · Lesson 12' },
-      prerequisites: ['c8-salts'], related: ['c8-solutions'] }
+      prerequisites: ['c8-salts'], related: ['c8-solutions'] },
+    { id: 'p8-fluid-pressure', grade: 8, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Áp suất chất lỏng. Áp suất khí quyển', en: 'Liquid pressure and atmospheric pressure' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 16', en: 'Natural Science 8 · Lesson 16' },
+      prerequisites: ['p8-pressure'], related: ['p8-density'] },
+    { id: 'p8-buoyancy', grade: 8, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Lực đẩy Archimedes', en: 'Archimedes’ buoyant force' },
+      ref: { vi: 'Khoa học tự nhiên 8 · Bài 17', en: 'Natural Science 8 · Lesson 17' },
+      prerequisites: ['p8-fluid-pressure', 'p8-density'], related: ['p8-thermal-expansion'] }
   ]
 });
