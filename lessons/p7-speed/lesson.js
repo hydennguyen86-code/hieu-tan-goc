@@ -23,8 +23,8 @@
     function gx(t) { return (X0 + (X1 - X0) * t / o.tMax).toFixed(1); }
     function gy(s) { return (Y0 - (Y0 - Y1) * s / o.sMax).toFixed(1); }
     out += '<rect x="' + X0 + '" y="' + Y1 + '" width="' + (X1 - X0) + '" height="' + (Y0 - Y1) + '" fill="#fff" stroke="#94a3b8" stroke-width="2"/>';
-    for (var s = 0; s <= o.sMax; s += o.sStep) out += line(X0, gy(s), X1, gy(s), '#e2e8f0', 1.5) + '<text x="' + (X0 - 8) + '" y="' + (+gy(s) + 5) + '" text-anchor="end" font-size="13" fill="' + MUTED + '">' + s + '</text>';
-    for (var t = 0; t <= o.tMax; t += o.tStep) out += line(gx(t), Y0, gx(t), Y1, '#e2e8f0', 1.5) + '<text x="' + gx(t) + '" y="' + (Y0 + 18) + '" text-anchor="middle" font-size="13" fill="' + MUTED + '">' + t + '</text>';
+    for (var s = 0; s <= o.sMax; s += o.sStep) out += line(X0, gy(s), X1, gy(s), '#e2e8f0', 1.5) + '<text x="' + (X0 - 8) + '" y="' + (+gy(s) + 5) + '" text-anchor="end" font-size="15" fill="' + MUTED + '">' + s + '</text>';
+    for (var t = 0; t <= o.tMax; t += o.tStep) out += line(gx(t), Y0, gx(t), Y1, '#e2e8f0', 1.5) + '<text x="' + gx(t) + '" y="' + (Y0 + 18) + '" text-anchor="middle" font-size="15" fill="' + MUTED + '">' + t + '</text>';
     out += T(X1, Y0 + 40, 'Thời gian (s)', 'Time (s)', { size: 14, weight: 700, fill: INK, anchor: 'end' });
     out += T(X0 + 6, Y1 - 12, 'Quãng đường (m)', 'Distance (m)', { size: 14, weight: 700, fill: INK, anchor: 'start' });
     (o.lines || []).forEach(function (l) {
@@ -49,7 +49,7 @@
     T(240, 30, 'An: 60 m', 'An: 60 m', { size: 17, weight: 800, fill: BLUE }) +
     T(180, 146, 'Bình: 40 m', 'Binh: 40 m', { size: 17, weight: 800, fill: ORANGE }) +
     stopwatch(480, 80, '15 s') + stopwatch(480, 210, '8 s') +
-    T(320, 268, 'Hình minh hoạ, không theo tỉ lệ', 'Illustration, not to scale', { size: 13, fill: MUTED }) +
+    T(320, 268, 'Hình minh hoạ, không theo tỉ lệ', 'Illustration, not to scale', { size: 15, fill: MUTED }) +
     '</svg>';
 
   /* Figure 3 (check): higher is not the same as faster */
@@ -92,8 +92,8 @@
   /* small distance-time axes: origin (ox, oy), width w, height h */
   function axes(ox, oy, w, h, labels) {
     return arr(ox, oy, ox + w, oy, INK, 3) + arr(ox, oy, ox, oy - h, INK, 3) +
-      (labels === false ? '' : T(ox + w + 6, oy + 26, 'thời gian', 'time', { size: 16, weight: 700, fill: INK, anchor: 'end' }) +
-        T(ox + 10, oy - h + 4, 'quãng đường đã đi', 'distance travelled', { size: 16, weight: 700, fill: INK, anchor: 'start' }));
+      (labels === false ? '' : T(ox + w + 6, oy + 26, 'thời gian', 'time', { size: 18, weight: 700, fill: INK, anchor: 'end' }) +
+        T(ox + 10, oy - h + 4, 'quãng đường đã đi', 'distance travelled', { size: 18, weight: 700, fill: INK, anchor: 'start' }));
   }
   function poly(pts, color, w, dash) { return '<polyline fill="none" stroke="' + color + '" stroke-width="' + (w || 6) + '" stroke-linejoin="round" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>'; }
   var LBL = { size: 18, weight: 700, fill: INK };
@@ -119,7 +119,7 @@
     T(40, 106, 'mỗi giây 4 m', '4 m each second', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     T(40, 152, 'Bình: 40 m trong 8 s', 'Binh: 40 m in 8 s', { size: 18, weight: 800, fill: ORANGE, anchor: 'start' }) + perSec(178, 8, 5, ORANGE) +
     T(40, 224, 'mỗi giây 5 m: nhanh hơn', '5 m each second: faster', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
-    T(384, 34, '1 ô = 1 s', '1 box = 1 s', { size: 16, weight: 700, fill: MUTED, anchor: 'end' }), 250);
+    T(384, 34, '1 ô = 1 s', '1 box = 1 s', { size: 18, weight: 700, fill: MUTED, anchor: 'end' }), 250);
   /* the formula */
   var picFormula = pic(
     '<rect x="80" y="16" width="240" height="108" rx="16" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
@@ -154,7 +154,7 @@
   var picAvg = pic(
     T(80, 44, '6 m/s', '6 m/s', { size: 20, weight: 800, fill: BLUE }) + T(240, 44, '2 m/s', '2 m/s', { size: 20, weight: 800, fill: GREEN }) +
     '<rect x="40" y="58" width="80" height="40" fill="' + BLUE + '"/><rect x="120" y="58" width="240" height="40" fill="' + GREEN + '"/>' +
-    T(80, 84, '60 m', '60 m', { size: 17, weight: 800, fill: '#fff' }) + T(240, 84, '60 m', '60 m', { size: 17, weight: 800, fill: '#fff' }) +
+    T(80, 84, '60 m', '60 m', { size: 18, weight: 800, fill: '#fff' }) + T(240, 84, '60 m', '60 m', { size: 18, weight: 800, fill: '#fff' }) +
     T(80, 124, '10 s', '10 s', { size: 20, weight: 800, fill: BLUE }) + T(240, 124, '30 s', '30 s', { size: 20, weight: 800, fill: GREEN }) +
     T(200, 172, '120 m : 40 s = 3 m/s', '120 m / 40 s = 3 m/s', { size: 24, weight: 800, fill: INK }) +
     T(200, 228, 'không phải (6 + 2) : 2 = 4', 'not (6 + 2) / 2 = 4', { size: 18, weight: 700, fill: RED }), 256);
@@ -162,28 +162,28 @@
   var picAxes = pic(axes(70, 196, 300, 170) + line(70, 124, 250, 124, MUTED, 2.5, '6 5') + line(250, 196, 250, 124, MUTED, 2.5, '6 5') +
     '<circle cx="250" cy="124" r="9" fill="' + BLUE + '"/>' +
     T(250, 218, 't', 't', { size: 20, weight: 800, fill: BLUE }) + T(56, 130, 's', 's', { size: 20, weight: 800, fill: BLUE, anchor: 'end' }) +
-    T(250, 88, 'đến lúc t: đã đi s mét', 'by time t: s metres', { size: 16, weight: 800, fill: BLUE }), 240);
+    T(250, 88, 'đến lúc t: đã đi s mét', 'by time t: s metres', { size: 18, weight: 800, fill: BLUE }), 240);
   var picSteady = pic(axes(70, 196, 300, 170) +
     [0, 1, 2, 3].map(function (i) { var x = 70 + i * 66, y = 196 - i * 40; return line(x, y, x + 66, y, MUTED, 2.5, '5 4') + line(x + 66, y, x + 66, y - 40, ORANGE, 4); }).join('') +
     poly([[70, 196], [334, 36]], BLUE) +
-    T(300, 150, 'mỗi giây thêm đều', 'same gain each second', { size: 16, weight: 800, fill: ORANGE }), 240);
+    T(294, 150, 'mỗi giây thêm đều', 'same gain each second', { size: 18, weight: 800, fill: ORANGE }), 240);
   var picSteeper = pic(axes(70, 196, 300, 170) + poly([[70, 196], [190, 62]], BLUE) + poly([[70, 196], [350, 116]], GREEN) +
     T(204, 74, 'dốc: nhanh', 'steep: fast', { size: 18, weight: 800, fill: BLUE, anchor: 'start' }) +
     T(346, 170, 'thoải: chậm', 'gentle: slow', { size: 18, weight: 800, fill: GREEN, anchor: 'end' }), 240);
   var picFlat = pic(axes(70, 196, 300, 170) + poly([[70, 196], [150, 120]], BLUE) + poly([[150, 120], [230, 120]], PURPLE) + poly([[230, 120], [330, 70]], GREEN) +
     T(190, 86, 'ngang: đứng yên', 'flat: not moving', { size: 18, weight: 800, fill: PURPLE }) +
     line(330, 70, 370, 130, RED, 3, '6 5') + '<path d="M338,88 l24,24 M362,88 l-24,24" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>' +
-    T(300, 160, 'không đi xuống', 'never goes down', { size: 16, weight: 800, fill: RED }), 240);
+    T(296, 160, 'không đi xuống', 'never goes down', { size: 18, weight: 800, fill: RED }), 240);
   /* measuring: three tools */
   function measRow(y, icon, name, desc) {
     return '<rect x="10" y="' + y + '" width="380" height="94" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + icon +
-      T(150, y + 28, name[0], name[1], { size: 18, weight: 800, fill: INK, anchor: 'start' }) + T(150, y + 70, desc[0], desc[1], { size: 16, weight: 700, fill: '#475569', anchor: 'start' });
+      T(150, y + 28, name[0], name[1], { size: 18, weight: 800, fill: INK, anchor: 'start' }) + T(150, y + 70, desc[0], desc[1], { size: 18, weight: 700, fill: '#475569', anchor: 'start' });
   }
   var picMeasure = pic(
     measRow(10, '<rect x="24" y="70" width="70" height="12" fill="#facc15" stroke="#a16207" stroke-width="2"/>' + watch(110, 56, 20, 0.4, BLUE),
       ['Đồng hồ bấm giây', 'Stopwatch'], ['tay người bấm hơi trễ', 'fingers press a bit late']) +
     measRow(110, line(36, 132, 36, 186, INK, 5) + line(116, 132, 116, 186, INK, 5) + line(36, 144, 116, 144, RED, 3, '6 4') +
-      '<rect x="60" y="150" width="26" height="22" rx="4" fill="' + ORANGE + '"/>' + T(24, 132, '1', '1', { size: 16, weight: 800, fill: INK }) + T(128, 132, '2', '2', { size: 16, weight: 800, fill: INK }),
+      '<rect x="60" y="150" width="26" height="22" rx="4" fill="' + ORANGE + '"/>' + T(24, 132, '1', '1', { size: 18, weight: 800, fill: INK }) + T(128, 132, '2', '2', { size: 18, weight: 800, fill: INK }),
       ['Cổng quang điện', 'Light gates'], ['tự bấm giờ: chính xác hơn', 'automatic: more accurate']) +
     measRow(210, '<path d="M24,240 L76,240 L76,256 L50,256 L46,278 L32,278 L36,256 L24,256 Z" fill="#334155"/>' +
       '<path d="M86,236 q8,12 0,24 M98,230 q12,18 0,36" fill="none" stroke="' + BLUE + '" stroke-width="3"/>' +
@@ -626,7 +626,7 @@
    }
   },
   "flat": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"56\" y1=\"184\" x2=\"366\" y2=\"184\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"56\" y1=\"184\" x2=\"56\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"64\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">s</text><text x=\"366\" y=\"202\" text-anchor=\"end\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">t</text><polyline points=\"56,184 126,64 236,64 346,30\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"134\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e40af\">Nhanh</text><text class=\"en\" x=\"122\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Fast</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"182\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#dc2626\">Đứng yên</text><text class=\"en\" x=\"182\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">Stopped</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"78\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#16a34a\">Chậm</text><text class=\"en\" x=\"316\" y=\"94\" text-anchor=\"middle\" font-size=\"13\" fill=\"#16a34a\">Slow</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"56\" y1=\"184\" x2=\"366\" y2=\"184\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"56\" y1=\"184\" x2=\"56\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"64\" y=\"34\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">s</text><text x=\"366\" y=\"204\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">t</text><polyline points=\"56,184 126,64 236,64 346,30\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Nhanh</text><text class=\"en\" x=\"122\" y=\"151\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Fast</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"182\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Đứng yên</text><text class=\"en\" x=\"182\" y=\"109\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">Stopped</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\">Chậm</text><text class=\"en\" x=\"316\" y=\"94\" text-anchor=\"middle\" font-size=\"13\" fill=\"#16a34a\">Slow</text></g></svg>",
    "alt": {
     "vi": "Đồ thị s–t có 3 đoạn: dốc mạnh đi nhanh, nằm ngang đứng yên và dốc thoải đi chậm.",
     "en": "Distance-time graph with steep fast segment, flat stationary segment, and gentle slow segment."

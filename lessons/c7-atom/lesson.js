@@ -17,13 +17,13 @@
     var col = kind === 'p' ? RED : kind === 'n' ? GREY : BLUE;
     var sign = kind === 'p' ? '+' : kind === 'e' ? '−' : '';
     return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + col + '" stroke="#fff" stroke-width="1.5"/>' +
-      (sign ? '<text x="' + x + '" y="' + (y + r * 0.48) + '" text-anchor="middle" font-size="' + Math.max(13, Math.round(r * 1.4)) + '" font-weight="900" fill="#fff">' + sign + '</text>' : '');
+      (sign ? '<text x="' + x + '" y="' + (y + r * 0.48) + '" text-anchor="middle" font-size="' + Math.max(18, Math.round(r * 1.4)) + '" font-weight="900" fill="#fff">' + sign + '</text>' : '');
   }
   /** Bohr-style shell diagram as an SVG string fragment. */
   function shellDiagram(cx, cy, shells, label, scale) {
     scale = scale || 1;
     var out = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (16 * scale) + '" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' +
-      '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">' + label + '</text>';
+      '<text x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#7f1d1d">' + label + '</text>';
     shells.forEach(function (k, i) {
       var r = (32 + i * 20) * scale;
       out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + GREY + '" stroke-width="2.5" stroke-dasharray="5 5"/>';
@@ -88,7 +88,7 @@
   function lab(x, y, vi, en, color, size) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK }); }
   /* Bohr-style atom: nucleus with a label, shells r0, r0+gap, ...; outer: colour the outer shell amber */
   function atom(cx, cy, shells, label, r0, gap, outer) {
-    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' + T(cx, cy + 6, label, label, { size: 16, weight: 800, fill: '#7f1d1d' });
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' + T(cx, cy + 6, label, label, { size: 18, weight: 800, fill: '#7f1d1d' });
     shells.forEach(function (k, i) {
       var r = r0 + i * gap, last = outer && i === shells.length - 1, col = last ? AMBER : BLUE;
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (last ? AMBER : GREY) + '" stroke-width="' + (last ? 3.5 : 2.5) + '" stroke-dasharray="5 5"/>';
@@ -117,25 +117,25 @@
     '<line x1="76" y1="110" x2="214" y2="110" stroke="' + TEAL + '" stroke-width="3" stroke-dasharray="6 6"/>' + arrow(200, 110, 222, 110, TEAL, 3) +
     particle(104, 110, 'p', 10) + particle(142, 110, 'p', 10) + particle(180, 110, 'p', 10) +
     '<rect x="232" y="24" width="12" height="172" fill="#facc15" stroke="#a16207" stroke-width="2"/>' +
-    lab(44, 170, 'nguồn', 'source', INK, 17) + lab(150, 160, 'hạt (+)', '(+) particles', RED, 17) +
-    lab(320, 96, 'lá vàng', 'gold foil', '#854d0e', 21) + lab(320, 146, 'rất mỏng', 'very thin', '#854d0e', 17), 220);
+    lab(44, 170, 'nguồn', 'source', INK, 18) + lab(150, 160, 'hạt (+)', '(+) particles', RED, 18) +
+    lab(320, 96, 'lá vàng', 'gold foil', '#854d0e', 21) + lab(320, 146, 'rất mỏng', 'very thin', '#854d0e', 18), 220);
 
   /* gold foil, 2: what the old "filled ball" picture predicted */
   var ATOM_Y = [86, 142, 198], TRACK_Y = [72, 100, 128, 156, 184, 212];
   var picGuess = pic(ATOM_Y.map(function (y) {
       return '<circle cx="200" cy="' + y + '" r="28" fill="#fee2e2" stroke="' + RED + '" stroke-width="2"/>' +
-        T(188, y - 6, '+', '+', { size: 16, weight: 800, fill: RED }) + T(212, y + 4, '+', '+', { size: 16, weight: 800, fill: RED }) + T(194, y + 18, '+', '+', { size: 16, weight: 800, fill: RED }) +
+        T(188, y - 6, '+', '+', { size: 18, weight: 800, fill: RED }) + T(212, y + 4, '+', '+', { size: 18, weight: 800, fill: RED }) + T(194, y + 18, '+', '+', { size: 18, weight: 800, fill: RED }) +
         '<circle cx="210" cy="' + (y - 12) + '" r="4" fill="' + BLUE + '"/><circle cx="186" cy="' + (y + 8) + '" r="4" fill="' + BLUE + '"/>';
     }).join('') +
     TRACK_Y.map(function (y, i) { var e = y + (i % 2 ? 4 : -4); return track('M20,' + y + ' L200,' + y + ' L372,' + e) + arrow(352, e - (i % 2 ? 0.5 : -0.5), 374, e, TEAL, 3); }).join('') +
-    lab(96, 28, 'Dự đoán', 'Prediction', INK, 18) + lab(300, 28, 'chỉ lệch rất ít', 'only tiny turns', TEAL, 17), 236);
+    lab(96, 28, 'Dự đoán', 'Prediction', INK, 18) + lab(300, 28, 'chỉ lệch rất ít', 'only tiny turns', TEAL, 18), 236);
 
   /* gold foil, 3: almost all go straight */
   var picEmpty = pic(ATOM_Y.map(function (y) {
       return '<circle cx="200" cy="' + y + '" r="28" fill="none" stroke="' + GREY + '" stroke-width="2" stroke-dasharray="4 4"/><circle cx="200" cy="' + y + '" r="3" fill="' + RED + '"/>';
     }).join('') +
     TRACK_Y.map(function (y) { return track('M20,' + y + ' L366,' + y) + arrow(352, y, 374, y, TEAL, 3); }).join('') +
-    lab(96, 28, 'Thực tế', 'Result', INK, 18) + lab(296, 28, 'hầu hết đi thẳng', 'almost all go straight', TEAL, 17), 236);
+    lab(96, 28, 'Thực tế', 'Result', INK, 18) + lab(296, 28, 'hầu hết đi thẳng', 'almost all go straight', TEAL, 18), 236);
 
   /* gold foil, 4: a few swerve, very rarely one bounces back: a tiny, heavy, positive nucleus */
   var picHit = pic('<circle cx="220" cy="130" r="88" fill="none" stroke="' + GREY + '" stroke-width="2" stroke-dasharray="5 5"/>' +
@@ -144,12 +144,12 @@
     track('M20,116 L196,116 Q214,114 232,94 L292,30', AMBER) + arrow(282, 41, 292, 30, AMBER, 3) +
     track('M20,132 L204,132 L44,166', RED) + arrow(64, 162, 44, 166, RED, 3) +
     particle(220, 130, 'p', 10) +
-    lab(356, 128, 'lệch mạnh', 'sharp turn', AMBER, 17) + lab(92, 196, 'bật ngược', 'bounces back', RED, 17) + lab(228, 176, 'hạt nhân (+)', 'nucleus (+)', '#7f1d1d', 17), 250);
+    lab(356, 128, 'lệch mạnh', 'sharp turn', AMBER, 18) + lab(92, 196, 'bật ngược', 'bounces back', RED, 18) + lab(228, 176, 'hạt nhân (+)', 'nucleus (+)', '#7f1d1d', 18), 250);
 
   /* gold foil, 5: electrons outside, around the nucleus */
   var picShellRegion = pic(atom(130, 110, [2, 4], '+', 40, 28) +
     '<path d="M150,104 L246,72 M200,136 L238,144" stroke="' + MUTED + '" stroke-width="2"/>' +
-    lab(316, 70, 'hạt nhân (+)', 'nucleus (+)', '#7f1d1d', 17) + lab(316, 146, 'vỏ: electron (−)', 'shells: electrons (−)', BLUE, 17), 220);
+    lab(316, 70, 'hạt nhân (+)', 'nucleus (+)', '#7f1d1d', 18) + lab(316, 146, 'vỏ: electron (−)', 'shells: electrons (−)', BLUE, 18), 220);
 
   /* the three particles */
   function partPic(kind, vi1, en1, name) {
@@ -178,12 +178,12 @@
 
   /* shells */
   var picRings = pic(atom(130, 110, [0, 0, 0], '+', 34, 26) +
-    [34, 60, 86].map(function (r, i) { var x = 130 + r * Math.cos(-0.7), y = 110 + r * Math.sin(-0.7); return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="#fff" stroke="' + GREY + '" stroke-width="2"/>' + T(x.toFixed(1), (y + 6).toFixed(1), String(i + 1), String(i + 1), { size: 16, weight: 800, fill: INK }); }).join('') +
-    lab(316, 80, 'lớp electron', 'electron shells', BLUE, 19) + lab(316, 150, 'lớp 1 gần nhất', 'shell 1 is closest', INK, 17), 220);
-  var picNeon = pic(atom(120, 110, [2, 8], '10+', 38, 34) + lab(120, 206, 'neon: 2, 8', 'neon: 2, 8', INK, 17) +
+    [34, 60, 86].map(function (r, i) { var x = 130 + r * Math.cos(-0.7), y = 110 + r * Math.sin(-0.7); return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="#fff" stroke="' + GREY + '" stroke-width="2"/>' + T(x.toFixed(1), (y + 6).toFixed(1), String(i + 1), String(i + 1), { size: 18, weight: 800, fill: INK }); }).join('') +
+    lab(316, 80, 'lớp electron', 'electron shells', BLUE, 19) + lab(316, 150, 'lớp 1 gần nhất', 'shell 1 is closest', INK, 18), 220);
+  var picNeon = pic(atom(120, 110, [2, 8], '10+', 38, 34) + lab(120, 206, 'neon: 2, 8', 'neon: 2, 8', INK, 18) +
     lab(300, 76, 'lớp 1: tối đa 2', 'shell 1: up to 2', INK, 19) + lab(300, 146, 'lớp 2: tối đa 8', 'shell 2: up to 8', INK, 19), 222);
   var picNaK = pic(atom(100, 112, [2, 8, 1], '11+', 28, 20) + atom(290, 112, [2, 8, 8, 1], '19+', 28, 20) +
-    lab(100, 236, 'sodium: 2, 8, 1', 'sodium: 2, 8, 1', INK, 17) + lab(290, 236, 'potassium: 2, 8, 8, 1', 'potassium: 2, 8, 8, 1', INK, 17), 256);
+    lab(100, 236, 'sodium: 2, 8, 1', 'sodium: 2, 8, 1', INK, 18) + lab(290, 236, 'potassium: 2, 8, 8, 1', 'potassium: 2, 8, 8, 1', INK, 18), 256);
   var picOuter = pic(atom(120, 112, [2, 8, 1], '11+', 32, 26, true) +
     '<path d="M199,104 L246,86" stroke="' + AMBER + '" stroke-width="2.5"/>' +
     lab(316, 80, 'lớp ngoài cùng', 'outer shell', AMBER, 19) + lab(316, 150, '1 electron', '1 electron', AMBER, 19), 224);
@@ -198,13 +198,13 @@
   })();
   var picParts = pic('<circle cx="86" cy="110" r="64" fill="none" stroke="' + GREY + '" stroke-width="2.5" stroke-dasharray="5 5"/>' + cluster(86, 110, 2, 2, 11) +
     particle(86, 46, 'e', 8) + particle(86, 174, 'e', 8) +
-    particle(188, 62, 'p', 11) + lab(238, 68, 'proton', 'proton', RED, 17) + particle(188, 110, 'n', 11) + lab(238, 116, 'neutron', 'neutron', MUTED, 17) +
-    particle(188, 158, 'e', 11) + lab(238, 164, 'electron', 'electron', BLUE, 17) +
+    particle(188, 62, 'p', 11) + lab(238, 68, 'proton', 'proton', RED, 18) + particle(188, 110, 'n', 11) + lab(238, 116, 'neutron', 'neutron', MUTED, 18) +
+    particle(188, 158, 'e', 11) + lab(238, 164, 'electron', 'electron', BLUE, 18) +
     '<circle cx="342" cy="96" r="38" fill="none" stroke="' + GREY + '" stroke-width="2.5" stroke-dasharray="5 5"/>' + particle(342, 96, 'p', 11) + particle(342, 58, 'e', 8) +
-    lab(342, 170, 'hydrogen:', 'hydrogen:', INK, 17) + lab(342, 194, '0 neutron', '0 neutrons', INK, 17), 230);
+    lab(342, 170, 'hydrogen:', 'hydrogen:', INK, 18) + lab(342, 194, '0 neutron', '0 neutrons', INK, 18), 230);
   var picIdentity = pic('<circle cx="96" cy="96" r="54" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(96, 112, '6', '6', { size: 44, weight: 800, fill: '#7f1d1d' }) +
     '<circle cx="304" cy="96" r="54" fill="#fecaca" stroke="' + RED + '" stroke-width="3"/>' + T(304, 112, '7', '7', { size: 44, weight: 800, fill: '#7f1d1d' }) +
-    arrow(162, 96, 238, 96, MUTED, 4) + lab(200, 70, '+1 proton', '+1 proton', RED, 17) +
+    arrow(162, 96, 238, 96, MUTED, 4) + lab(200, 70, '+1 proton', '+1 proton', RED, 18) +
     lab(96, 184, 'carbon', 'carbon', INK, 20) + lab(304, 184, 'nitrogen', 'nitrogen', INK, 20), 210);
 
   /* ---------- Added 08/12/2026 (idea only from PhET Build an Atom and OpenSciEd 7.1, CC BY-NC 4.0; words and pictures our own) ---------- */

@@ -57,7 +57,7 @@
       half: 0, d1px: 200, d2px: 130, seenPoint: false, seenWide: false, bandMin: 1e9, bandMax: 0,
       on: true, shield: false, near: true, seenLit: false, seenShield: false
     };
-    var svg = S.create(640, 302, { alt: { vi: 'Phòng thí nghiệm ánh sáng và bóng', en: 'Light and shadow lab' } });
+    var svg = S.create(640, 336, { alt: { vi: 'Phòng thí nghiệm ánh sáng và bóng', en: 'Light and shadow lab' } });
     var scene = el('g'), out = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'observation' });
     var tabs = h('div.wk-seg'), ctrl = h('div.wk-controls'), read = h('div.wk-readout');
     var marker = S.arrowMarker(svg, RAY);
@@ -65,7 +65,7 @@
 
     function add(tag, attrs) { var n = el(tag, attrs); scene.appendChild(n); return n; }
     function line(x1, y1, x2, y2, attrs) { return add('line', Object.assign({ x1: x1, y1: y1, x2: x2, y2: y2 }, attrs)); }
-    function text(x, y, vi, en, size) { scene.appendChild(S.biText(x, y, { vi: vi, en: en }, { size: size || 15, fill: INK, weight: 700 })); }
+    function text(x, y, vi, en, size) { scene.appendChild(S.biText(x, y, { vi: vi, en: en }, { size: size || 27, fill: INK, weight: 700 })); }
     function pts(list) { return list.map(function (p) { return p.join(','); }).join(' '); }
     function ray(x1, y1, x2, y2, arrow, style) {
       var s = Object.assign({ stroke: RAY, 'stroke-width': 1.8 }, style || {});
@@ -91,7 +91,7 @@
       ui.clear(read);
       items.forEach(function (i) { read.appendChild(bi({ vi: i[0], en: i[1] }, 'span', 'wk-value')); });
     }
-    function bg() { add('rect', { width: 640, height: 302, rx: 12, fill: '#f8fafc' }); }
+    function bg() { add('rect', { width: 640, height: 336, rx: 12, fill: '#f8fafc' }); }
 
     /* ---------- part 1: straight line ---------- */
     var CARD_X = [190, 310, 430], HOLE = 7;
@@ -110,9 +110,9 @@
       add('rect', { x: 556, y: CENTER_Y - 110, width: 14, height: 220, fill: ok ? LIT : '#e2e8f0', stroke: BLOCK, 'stroke-width': 2 });
       if (ok) add('circle', { cx: 563, cy: CENTER_Y, r: 7, fill: '#f59e0b' });
       else add('circle', { cx: CARD_X[1] - 12, cy: CENTER_Y, r: 5, fill: '#f59e0b' });
-      text(78, 276, 'Đèn nhỏ', 'Small lamp');
-      text(CARD_X[0], 276, 'Bìa 1', 'Card 1'); text(CARD_X[1], 276, 'Bìa 2', 'Card 2'); text(CARD_X[2], 276, 'Bìa 3', 'Card 3');
-      text(563, 276, 'Màn', 'Screen');
+      text(70, 298, 'Đèn', 'Lamp');
+      text(CARD_X[0], 298, 'Bìa 1', 'Card 1'); text(CARD_X[1], 298, 'Bìa 2', 'Card 2'); text(CARD_X[2], 298, 'Bìa 3', 'Card 3');
+      text(563, 298, 'Màn', 'Screen');
       if (ok) st.seenAligned = true; else if (Math.abs(st.offset) >= 20) st.seenOff = true;
       if (st.seenAligned && st.seenOff) ctx.done('straight');
       if (ok) observe('Ba lỗ thẳng hàng nên chùm hẹp tới được màn và hiện một chấm sáng.', 'The three holes line up: the narrow beam reaches the screen and makes a bright spot.');
@@ -143,8 +143,8 @@
       var w = model.beamWidth(type, 1, 60);
       line(X1, CENTER_Y - w / 2, X1, CENTER_Y + w / 2, { stroke: '#f59e0b', 'stroke-width': 14 });
       add('rect', { x: X1 - 7, y: CENTER_Y - 110, width: 14, height: 220, fill: 'none', stroke: BLOCK, 'stroke-width': 2 });
-      if (type === 'convergent') { add('circle', { cx: X(FOCUS), cy: CENTER_Y, r: 6, fill: '#dc2626' }); text(X(FOCUS), 262, 'Điểm hội tụ', 'Meeting point'); }
-      text(X0, 276, 'Nguồn', 'Source'); text(X1, 276, 'Màn', 'Screen');
+      if (type === 'convergent') { add('circle', { cx: X(FOCUS), cy: CENTER_Y, r: 6, fill: '#dc2626' }); text(X(FOCUS), 298, 'Hội tụ', 'Focus'); }
+      text(X0, 298, 'Nguồn', 'Source'); text(X1, 298, 'Màn', 'Screen');
       st.beams[type] = true;
       if (st.beams.parallel && st.beams.convergent && st.beams.divergent) ctx.done('beams');
       observe(BEAMS[type][0], BEAMS[type][1]);
@@ -180,7 +180,7 @@
       line(screen, CENTER_Y - sy(e.outer), screen, CENTER_Y + sy(e.outer), { stroke: PENUMBRA, 'stroke-width': 16 });
       line(screen, CENTER_Y - sy(e.inner), screen, CENTER_Y + sy(e.inner), { stroke: UMBRA, 'stroke-width': 16 });
       add('rect', { x: screen - 8, y: CENTER_Y - 110, width: 16, height: 220, fill: 'none', stroke: BLOCK, 'stroke-width': 2 });
-      text(SOURCE_X, 275, 'Nguồn', 'Source'); text(blockX, 275, 'Vật chắn', 'Blocker'); text(screen, 275, 'Màn', 'Screen');
+      text(SOURCE_X, 298, 'Nguồn', 'Source'); text(blockX, 298, 'Vật chắn', 'Blocker'); text(screen, 298, 'Màn', 'Screen');
 
       var band = model.band(half, screen, blockX), bandCm = band * CM, umbraCm = 2 * e.inner * CM;
       if (!half) st.seenPoint = true;
@@ -237,8 +237,8 @@
       add('rect', { x: panelX, y: 192, width: 70, height: 44, rx: 3, fill: '#0f172a' });
       add('rect', { x: 560, y: 160, width: 14, height: 80, rx: 7, fill: '#fff', stroke: BLOCK, 'stroke-width': 2 });
       add('rect', { x: 563, y: 238 - lvl * 24, width: 8, height: lvl * 24, fill: '#dc2626' });
-      text(lampX, 262, 'Đèn', 'Lamp'); text(panelX + 35, 40, 'Pin mặt trời', 'Solar panel'); text(panelX + 35, 262, 'Bìa đen', 'Black card');
-      text(580, 40, 'Quạt', 'Fan'); text(567, 262, 'Nhiệt độ', 'Warmth');
+      text(lampX, 296, 'Đèn', 'Lamp'); text(panelX + 20, 38, 'Pin mặt trời', 'Solar panel'); text(panelX + 15, 296, 'Bìa đen', 'Black card');
+      text(588, 38, 'Quạt', 'Fan'); text(572, 296, 'Nhiệt', 'Warmth');
       if (st.on && !st.shield) st.seenLit = true;
       if (st.on && st.shield) st.seenShield = true;
       if (st.seenLit && st.seenShield) ctx.done('energy');

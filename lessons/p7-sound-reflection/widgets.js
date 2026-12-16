@@ -81,8 +81,8 @@
   /* ======================= echo lab ======================= */
   function echoLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
-    var W = 640, H = 418, PX = 70, WX0 = 96, WX1 = 600, SCENE_Y = 52, GROUND = 160;
-    var TL_X0 = 70, TL_X1 = 610, TL_Y = 350, TL_H = 70, TL_MAX = 0.3;    // timeline: 0 to 300 ms
+    var W = 640, H = 500, PX = 70, WX0 = 96, WX1 = 600, SCENE_Y = 74, GROUND = 178;
+    var TL_X0 = 56, TL_X1 = 604, TL_Y = 412, TL_H = 74, TL_MAX = 0.3;    // timeline: 0 to 300 ms
     var OUT = '#2563eb', BACK = '#ea580c';
     var st = { d: 3, sid: 'tile' };
     var seen = { bands: {}, at: {}, near: false, claps: 0 }, audio = null, soundOn = false;
@@ -100,10 +100,10 @@
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc' }));
     svg.appendChild(el('rect', { x: 0, y: GROUND, width: W, height: 8, fill: '#d6d3d1' }));
     // the listener (also the clapper)
-    svg.appendChild(el('circle', { cx: PX, cy: 70, r: 14, fill: '#fde68a', stroke: C.ink, 'stroke-width': 2.5 }));
-    svg.appendChild(el('path', { d: 'M' + PX + ',84 L' + PX + ',126 M' + PX + ',126 L' + (PX - 12) + ',' + GROUND + ' M' + PX + ',126 L' + (PX + 12) + ',' + GROUND +
-      ' M' + PX + ',96 L' + (PX + 20) + ',90 M' + PX + ',96 L' + (PX + 22) + ',100', stroke: C.ink, 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }));
-    svg.appendChild(S.biText(PX, 26, { vi: 'Con vỗ tay', en: 'You clap' }, { size: 14, weight: 800, fill: C.ink }));
+    svg.appendChild(el('circle', { cx: PX, cy: 90, r: 14, fill: '#fde68a', stroke: C.ink, 'stroke-width': 2.5 }));
+    svg.appendChild(el('path', { d: 'M' + PX + ',104 L' + PX + ',144 M' + PX + ',144 L' + (PX - 12) + ',' + GROUND + ' M' + PX + ',144 L' + (PX + 12) + ',' + GROUND +
+      ' M' + PX + ',116 L' + (PX + 20) + ',110 M' + PX + ',116 L' + (PX + 22) + ',120', stroke: C.ink, 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }));
+    svg.appendChild(S.biText(12, 34, { vi: 'Con vỗ tay', en: 'You clap' }, { size: 27, weight: 800, fill: C.ink, anchor: 'start' }));
     var gRays = el('g'), gWall = el('g', { 'data-role': 'wall', 'aria-label': KL.i18n.plain({ vi: 'Bức vách, kéo sang trái phải hoặc dùng phím mũi tên', en: 'The wall: drag left or right, or use the arrow keys' }) });
     var gDist = el('g'), gTL = el('g'), gFront = el('g');
     [gRays, gDist, gWall, gFront, gTL].forEach(function (n) { svg.appendChild(n); });
@@ -112,18 +112,18 @@
     var stat = el('g'); svg.insertBefore(stat, gTL);
     function band(t0, t1, fill, label, en, row) {
       stat.appendChild(el('rect', { x: tx(t0), y: TL_Y - TL_H - 8, width: tx(t1) - tx(t0), height: TL_H + 8, fill: fill }));
-      stat.appendChild(S.biText((tx(t0) + tx(t1)) / 2, TL_Y - TL_H - 14 - (row || 0) * 26, { vi: label, en: en }, { size: 13, weight: 700, fill: C.ink }));
+      stat.appendChild(S.biText((tx(t0) + tx(t1)) / 2, TL_Y - TL_H - 18 - (row || 0) * 34, { vi: label, en: en }, { size: 27, weight: 700, fill: C.ink }));
     }
     band(0, BLEND_S, '#e2e8f0', 'hoà vào', 'blended');
     band(BLEND_S, CLEAR_S, '#fef3c7', 'ranh giới', 'borderline', 1);
-    band(CLEAR_S, TL_MAX, '#dcfce7', 'tách thành tiếng vang', 'heard as an echo');
+    band(CLEAR_S, TL_MAX, '#dcfce7', 'tiếng vang', 'echo');
     stat.appendChild(el('line', { x1: TL_X0, y1: TL_Y, x2: TL_X1, y2: TL_Y, stroke: C.muted, 'stroke-width': 2.5 }));
-    for (var k = 0; k <= 6; k++) {
+    for (var k = 0; k <= 6; k += 2) {
       var xx = tx(k * 0.05);
       stat.appendChild(el('line', { x1: xx, y1: TL_Y, x2: xx, y2: TL_Y + 7, stroke: C.muted, 'stroke-width': 2.5 }));
-      stat.appendChild(el('text', { x: xx, y: TL_Y + 24, 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, text: (k * 50) + ' ms' }));
+      stat.appendChild(el('text', { x: xx, y: TL_Y + 32, 'text-anchor': 'middle', 'font-size': 27, fill: C.muted, text: (k * 50) + ' ms' }));
     }
-    stat.appendChild(S.biText(TL_X1, TL_Y + 44, { vi: 'thời gian kể từ lúc vỗ tay (1 ms = 0,001 s)', en: 'time after the clap (1 ms = 0.001 s)' }, { size: 13, fill: C.muted, anchor: 'end' }));
+    stat.appendChild(S.biText(TL_X1, TL_Y + 66, { vi: 'Thời gian sau khi vỗ tay (ms)', en: 'Time after the clap (ms)' }, { size: 27, fill: C.muted, anchor: 'end' }));
 
     var readout = h('div.wk-readout');
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
@@ -184,26 +184,26 @@
     function draw() {
       var d = st.d, s = surface(st.sid), x = wx(d), t = model.delay(d), str = model.strength(d, st.sid), bnd = model.band(d), faint = model.faint(d, st.sid);
       S.clear(gWall); gWall.appendChild(wallPattern(x, s));
-      gWall.appendChild(x < 250 ? S.biText(x + 32, SCENE_Y + 14, s.name, { size: 13, weight: 800, fill: C.ink, anchor: 'start' }) : S.biText(x + 11, SCENE_Y - 22, s.name, { size: 13, weight: 800, fill: C.ink }));
+      gWall.appendChild(x < 340 ? S.biText(x + 30, SCENE_Y + 24, s.name, { size: 27, weight: 800, fill: C.ink, anchor: 'start' }) : S.biText(x - 10, SCENE_Y - 22, s.name, { size: 27, weight: 800, fill: C.ink, anchor: 'end' }));
       S.clear(gRays);
       var tip = Math.max(PX + 30, x - 4);
-      gRays.appendChild(el('line', { x1: PX + 26, y1: 88, x2: tip, y2: 88, stroke: OUT, 'stroke-width': 4, 'marker-end': mkOut }));
-      gRays.appendChild(el('line', { x1: tip, y1: 112, x2: PX + 26, y2: 112, stroke: BACK, 'stroke-width': Math.max(1.5, 1.5 + 6 * str), 'stroke-dasharray': '9 6', opacity: 0.35 + 0.65 * str, 'marker-end': mkBack }));
+      gRays.appendChild(el('line', { x1: PX + 26, y1: 108, x2: tip, y2: 108, stroke: OUT, 'stroke-width': 4, 'marker-end': mkOut }));
+      gRays.appendChild(el('line', { x1: tip, y1: 132, x2: PX + 26, y2: 132, stroke: BACK, 'stroke-width': Math.max(1.5, 1.5 + 6 * str), 'stroke-dasharray': '9 6', opacity: 0.35 + 0.65 * str, 'marker-end': mkBack }));
       S.clear(gDist);
-      gDist.appendChild(el('line', { x1: PX, y1: GROUND + 22, x2: x, y2: GROUND + 22, stroke: C.ink, 'stroke-width': 2.5 }));
-      gDist.appendChild(el('line', { x1: PX, y1: GROUND + 14, x2: PX, y2: GROUND + 30, stroke: C.ink, 'stroke-width': 2.5 }));
-      gDist.appendChild(el('line', { x1: x, y1: GROUND + 14, x2: x, y2: GROUND + 30, stroke: C.ink, 'stroke-width': 2.5 }));
-      var lx = Math.max(PX + 70, Math.min(W - 80, (PX + x) / 2));
-      gDist.appendChild(S.biText(lx, GROUND + 50, { vi: 'd = ' + num(d, 1).vi + ' m', en: 'd = ' + num(d, 1).en + ' m' }, { size: 15, weight: 800, fill: C.ink }));
+      gDist.appendChild(el('line', { x1: PX, y1: GROUND + 20, x2: x, y2: GROUND + 20, stroke: C.ink, 'stroke-width': 2.5 }));
+      gDist.appendChild(el('line', { x1: PX, y1: GROUND + 12, x2: PX, y2: GROUND + 28, stroke: C.ink, 'stroke-width': 2.5 }));
+      gDist.appendChild(el('line', { x1: x, y1: GROUND + 12, x2: x, y2: GROUND + 28, stroke: C.ink, 'stroke-width': 2.5 }));
+      var lx = Math.max(PX + 80, Math.min(W - 90, (PX + x) / 2));
+      gDist.appendChild(S.biText(lx, GROUND + 54, { vi: 'd = ' + num(d, 1).vi + ' m', en: 'd = ' + num(d, 1).en + ' m' }, { size: 27, weight: 800, fill: C.ink }));
       // timeline spikes
       S.clear(gTL);
       gTL.appendChild(el('rect', { x: tx(0), y: TL_Y - TL_H, width: 7, height: TL_H, fill: OUT }));
-      gTL.appendChild(S.biText(tx(0) + 10, TL_Y - TL_H + 26, { vi: 'âm trực tiếp', en: 'direct' }, { size: 13, weight: 800, fill: OUT, anchor: 'start' }));
+      gTL.appendChild(S.biText(tx(0) + 12, TL_Y - TL_H + 30, { vi: 'trực tiếp', en: 'direct' }, { size: 27, weight: 800, fill: OUT, anchor: 'start' }));
       var ex = tx(t), eh = Math.max(4, TL_H * str);
       if (t <= TL_MAX) {
         gTL.appendChild(el('rect', { x: ex, y: TL_Y - eh, width: 7, height: eh, fill: BACK }));
-        var labRight = ex < TL_X1 - 120;
-        gTL.appendChild(S.biText(labRight ? ex + 10 : ex - 4, TL_Y - eh - 6 < TL_Y - TL_H + 26 ? TL_Y - 10 : TL_Y - eh - 6, { vi: 'âm phản xạ', en: 'reflected' }, { size: 13, weight: 800, fill: BACK, anchor: labRight ? 'start' : 'end' }));
+        var labRight = ex < TL_X1 - 170;
+        gTL.appendChild(S.biText(labRight ? ex + 12 : ex - 6, TL_Y - 12, { vi: 'phản xạ', en: 'reflected' }, { size: 27, weight: 800, fill: BACK, anchor: labRight ? 'start' : 'end' }));
       }
 
       KL.ui.clear(readout);
@@ -302,14 +302,14 @@
 
   function sonar(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
-    var W = 640, H = 270, SEA = 60, SHIP_X = 200;
+    var W = 640, H = 300, SEA = 76, SHIP_X = 160;
     var idx = 2, pinged = false, solved = false, anim = null;
     var svg = S.create(W, H, { alt: { vi: 'Một con tàu trên mặt biển phát sóng âm xuống đáy biển. Độ sâu bị che, con phải tự tính từ thời gian sóng đi và về.', en: 'A ship on the sea sends a sound pulse down to the sea floor. The depth is hidden; you work it out from the round-trip time.' } });
     svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: SEA, fill: '#e0f2fe' }));
     svg.appendChild(el('rect', { x: 0, y: SEA, width: W, height: H - SEA, fill: '#1e3a8a' }));
     svg.appendChild(el('path', { d: 'M' + (SHIP_X - 60) + ',' + (SEA - 18) + ' L' + (SHIP_X + 60) + ',' + (SEA - 18) + ' L' + (SHIP_X + 44) + ',' + (SEA + 6) + ' L' + (SHIP_X - 44) + ',' + (SEA + 6) + ' Z', fill: '#f8fafc', stroke: C.ink, 'stroke-width': 2.5 }));
     svg.appendChild(el('rect', { x: SHIP_X - 20, y: SEA - 36, width: 36, height: 18, fill: '#fca5a5', stroke: C.ink, 'stroke-width': 2.5 }));
-    svg.appendChild(S.biText(SHIP_X + 150, 28, { vi: 'Máy phát và thu sóng ở đáy tàu', en: 'Transmitter and receiver under the hull' }, { size: 13, weight: 700, fill: C.ink }));
+    svg.appendChild(S.biText(SHIP_X + 260, 38, { vi: 'Máy phát – thu ở đáy tàu', en: 'Sonar under the hull' }, { size: 27, weight: 700, fill: C.ink }));
     var gFloor = el('g'), gPulse = el('g');
     svg.appendChild(gFloor); svg.appendChild(gPulse);
     var info = h('div.wk-readout');
@@ -328,7 +328,7 @@
       var y = floorY(), d = 'M0,' + (y + 6);
       for (var x = 0; x <= W; x += 40) d += ' L' + x + ',' + (y + ((x / 40) % 2 ? -6 : 6));
       gFloor.appendChild(el('path', { d: d + ' L' + W + ',' + H + ' L0,' + H + ' Z', fill: '#a16207', stroke: '#713f12', 'stroke-width': 2.5 }));
-      gFloor.appendChild(S.biText(SHIP_X + 150, (SEA + y) / 2 + 6, solved ? { vi: 'sâu ' + DEPTHS[idx] + ' m', en: DEPTHS[idx] + ' m deep' } : { vi: 'sâu ? m', en: '? m deep' }, { size: 16, weight: 800, fill: '#ffffff' }));
+      gFloor.appendChild(S.biText(SHIP_X + 200, (SEA + y) / 2 + 10, solved ? { vi: 'sâu ' + DEPTHS[idx] + ' m', en: DEPTHS[idx] + ' m deep' } : { vi: 'sâu ? m', en: '? m deep' }, { size: 27, weight: 800, fill: '#ffffff' }));
       KL.ui.clear(info);
       info.appendChild(bi(pinged ? { vi: 'Thời gian sóng đi xuống rồi dội về: t = ' + num(sonarModel.roundTrip(DEPTHS[idx]), 1).vi + ' s', en: 'Time for the pulse to go down and come back: t = ' + num(sonarModel.roundTrip(DEPTHS[idx]), 1).en + ' s' }
         : { vi: 'Bấm "Phát sóng" để đo thời gian đi và về', en: 'Press "Send a ping" to measure the round-trip time' }, 'span', 'wk-value'));

@@ -81,12 +81,12 @@
 
   function race(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
-    var W = 640, H = 545;
+    var W = 640, H = 590;
     var TX0 = 46, TX1 = 600;                       // track start / finish x
-    var GX0 = 78, GX1 = 610, GY0 = 480, GY1 = 222;  // graph plot box (y0 = bottom)
+    var GX0 = 86, GX1 = 610, GY0 = 492, GY1 = 248;  // graph plot box (y0 = bottom)
     var RUN = {
-      a: { id: 'a', color: C.blue, name: { vi: 'Bạn A', en: 'Runner A' }, lane: 66 },
-      b: { id: 'b', color: C.orange, name: { vi: 'Bạn B', en: 'Runner B' }, lane: 120 }
+      a: { id: 'a', color: C.blue, name: { vi: 'Bạn A', en: 'Runner A' }, lane: 78 },
+      b: { id: 'b', color: C.orange, name: { vi: 'Bạn B', en: 'Runner B' }, lane: 132 }
     };
     var cfg = { a: { v: 6, delay: 0, rest: 0 }, b: { v: 4, delay: 0, rest: 0 } };
     var mystery = null, guessed = false;
@@ -111,10 +111,10 @@
     function gy(s) { return GY0 - (GY0 - GY1) * s / TRACK; }
 
     function marker(id, x, y, big) {
-      var r = RUN[id], k = big ? 1 : 0.8, g = el('g');
-      if (id === 'a') g.appendChild(el('circle', { cx: x, cy: y, r: 15 * k, fill: r.color, stroke: '#1e3a8a', 'stroke-width': 2.5 }));
-      else g.appendChild(el('rect', { x: x - 14 * k, y: y - 14 * k, width: 28 * k, height: 28 * k, rx: 5, fill: r.color, stroke: '#7c2d12', 'stroke-width': 2.5 }));
-      g.appendChild(el('text', { x: x, y: y + 6 * k, 'text-anchor': 'middle', 'font-size': 17 * k, 'font-weight': 800, fill: '#fff', text: id.toUpperCase() }));
+      var r = RUN[id], k = big ? 1 : 0.85, g = el('g');
+      if (id === 'a') g.appendChild(el('circle', { cx: x, cy: y, r: 19 * k, fill: r.color, stroke: '#1e3a8a', 'stroke-width': 2.5 }));
+      else g.appendChild(el('rect', { x: x - 18 * k, y: y - 18 * k, width: 36 * k, height: 36 * k, rx: 5, fill: r.color, stroke: '#7c2d12', 'stroke-width': 2.5 }));
+      g.appendChild(el('text', { x: x, y: y + 9, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 800, fill: '#fff', text: id.toUpperCase() }));
       return g;
     }
 
@@ -122,17 +122,17 @@
       S.clear(gStatic);
       gStatic.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#f8fafc' }));
       // track
-      gStatic.appendChild(el('rect', { x: TX0 - 20, y: 40, width: TX1 - TX0 + 40, height: 108, rx: 12, fill: '#fde4cf' }));
-      [93, 147].forEach(function (y) { gStatic.appendChild(el('line', { x1: TX0 - 20, y1: y, x2: TX1 + 20, y2: y, stroke: '#fff', 'stroke-width': 3 })); });
-      gStatic.appendChild(el('line', { x1: TX0 - 20, y1: 40, x2: TX1 + 20, y2: 40, stroke: '#fff', 'stroke-width': 3 }));
-      gStatic.appendChild(el('line', { x1: TX0, y1: 40, x2: TX0, y2: 148, stroke: C.ink, 'stroke-width': 3 }));
-      for (var i = 0; i < 6; i++) gStatic.appendChild(el('rect', { x: TX1 - 4, y: 40 + i * 18, width: 8, height: 9, fill: C.ink }));
+      gStatic.appendChild(el('rect', { x: TX0 - 20, y: 52, width: TX1 - TX0 + 40, height: 108, rx: 12, fill: '#fde4cf' }));
+      [105, 159].forEach(function (y) { gStatic.appendChild(el('line', { x1: TX0 - 20, y1: y, x2: TX1 + 20, y2: y, stroke: '#fff', 'stroke-width': 3 })); });
+      gStatic.appendChild(el('line', { x1: TX0 - 20, y1: 52, x2: TX1 + 20, y2: 52, stroke: '#fff', 'stroke-width': 3 }));
+      gStatic.appendChild(el('line', { x1: TX0, y1: 52, x2: TX0, y2: 160, stroke: C.ink, 'stroke-width': 3 }));
+      for (var i = 0; i < 6; i++) gStatic.appendChild(el('rect', { x: TX1 - 4, y: 52 + i * 18, width: 8, height: 9, fill: C.ink }));
       for (var m = 20; m < TRACK; m += 20) {
-        gStatic.appendChild(el('line', { x1: tx(m), y1: 142, x2: tx(m), y2: 148, stroke: C.muted, 'stroke-width': 2.5 }));
-        gStatic.appendChild(el('text', { x: tx(m), y: 168, 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, text: m + ' m' }));
+        gStatic.appendChild(el('line', { x1: tx(m), y1: 154, x2: tx(m), y2: 160, stroke: C.muted, 'stroke-width': 2.5 }));
+        if (m === 40 || m === 80) gStatic.appendChild(el('text', { x: tx(m), y: 188, 'text-anchor': 'middle', 'font-size': 27, fill: C.muted, text: m + ' m' }));
       }
-      gStatic.appendChild(S.biText(TX0, 16, { vi: 'Xuất phát', en: 'Start' }, { size: 14, weight: 700, fill: C.ink, anchor: 'start' }));
-      gStatic.appendChild(S.biText(TX1, 16, { vi: 'Đích 120 m', en: 'Finish 120 m' }, { size: 14, weight: 700, fill: C.ink, anchor: 'end' }));
+      gStatic.appendChild(S.biText(TX0, 32, { vi: 'Xuất phát', en: 'Start' }, { size: 27, weight: 700, fill: C.ink, anchor: 'start' }));
+      gStatic.appendChild(S.biText(TX1, 32, { vi: 'Đích 120 m', en: 'Finish 120 m' }, { size: 27, weight: 700, fill: C.ink, anchor: 'end' }));
     }
 
     function drawAxes() {
@@ -140,19 +140,20 @@
       gGraph.appendChild(el('rect', { x: GX0, y: GY1, width: GX1 - GX0, height: GY0 - GY1, fill: '#fff', stroke: C.line, 'stroke-width': 2 }));
       for (var s = 0; s <= TRACK; s += 20) {
         gGraph.appendChild(el('line', { x1: GX0, y1: gy(s), x2: GX1, y2: gy(s), stroke: '#e2e8f0', 'stroke-width': 1.5 }));
-        gGraph.appendChild(el('text', { x: GX0 - 8, y: gy(s) + 5, 'text-anchor': 'end', 'font-size': 13, fill: C.muted, text: String(s) }));
+        if (s % 40 === 0) gGraph.appendChild(el('text', { x: GX0 - 10, y: gy(s) + 9, 'text-anchor': 'end', 'font-size': 27, fill: C.muted, text: String(s) }));
       }
-      for (var t = 0; t <= tMax; t += (tMax > 40 ? 10 : 5)) {
+      var tStep = tMax > 30 ? 10 : 5;
+      for (var t = 0; t <= tMax; t += tStep) {
         gGraph.appendChild(el('line', { x1: gx(t), y1: GY0, x2: gx(t), y2: GY1, stroke: '#e2e8f0', 'stroke-width': 1.5 }));
-        gGraph.appendChild(el('text', { x: gx(t), y: GY0 + 18, 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, text: String(t) }));
+        gGraph.appendChild(el('text', { x: gx(t), y: GY0 + 28, 'text-anchor': 'middle', 'font-size': 27, fill: C.muted, text: String(t) }));
       }
-      gGraph.appendChild(S.biText(GX1, GY0 + 38, { vi: 'Thời gian (s)', en: 'Time (s)' }, { size: 14, weight: 700, fill: C.ink, anchor: 'end' }));
-      gGraph.appendChild(S.biText(GX0 - 60, GY1 - 28, { vi: 'Quãng đường đã đi (m)', en: 'Distance travelled (m)' }, { size: 14, weight: 700, fill: C.ink, anchor: 'start' }));
+      gGraph.appendChild(S.biText(GX1, GY0 + 62, { vi: 'Thời gian (s)', en: 'Time (s)' }, { size: 27, weight: 700, fill: C.ink, anchor: 'end' }));
+      gGraph.appendChild(S.biText(GX0 - 70, GY1 - 24, { vi: 'Quãng đường (m)', en: 'Distance (m)' }, { size: 27, weight: 700, fill: C.ink, anchor: 'start' }));
       // legend
-      gGraph.appendChild(el('line', { x1: GX1 - 170, y1: GY1 + 22, x2: GX1 - 140, y2: GY1 + 22, stroke: C.blue, 'stroke-width': 4 }));
-      gGraph.appendChild(el('text', { x: GX1 - 134, y: GY1 + 27, 'font-size': 14, 'font-weight': 700, fill: C.blue, text: 'A' }));
-      gGraph.appendChild(el('line', { x1: GX1 - 100, y1: GY1 + 22, x2: GX1 - 70, y2: GY1 + 22, stroke: C.orange, 'stroke-width': 4, 'stroke-dasharray': '8 5' }));
-      gGraph.appendChild(el('text', { x: GX1 - 64, y: GY1 + 27, 'font-size': 14, 'font-weight': 700, fill: C.orange, text: 'B' }));
+      gGraph.appendChild(el('line', { x1: GX1 - 200, y1: GY1 + 26, x2: GX1 - 165, y2: GY1 + 26, stroke: C.blue, 'stroke-width': 4 }));
+      gGraph.appendChild(el('text', { x: GX1 - 158, y: GY1 + 35, 'font-size': 27, 'font-weight': 700, fill: C.blue, text: 'A' }));
+      gGraph.appendChild(el('line', { x1: GX1 - 110, y1: GY1 + 26, x2: GX1 - 75, y2: GY1 + 26, stroke: C.orange, 'stroke-width': 4, 'stroke-dasharray': '8 5' }));
+      gGraph.appendChild(el('text', { x: GX1 - 68, y: GY1 + 35, 'font-size': 27, 'font-weight': 700, fill: C.orange, text: 'B' }));
     }
 
     /* ---------- controls ---------- */

@@ -112,7 +112,7 @@
       S.clear(blockG);
       var x0 = CX - b.w / 2, y0 = FLOOR - lift - b.h;
       blockG.appendChild(el('rect', { x: x0, y: y0, width: b.w, height: b.h, rx: 8, fill: ['#fdba74', '#fb923c', '#ea580c'][cfg.mass - 1], stroke: '#9a3412', 'stroke-width': 3 }));
-      blockG.appendChild(el('text', { x: CX, y: y0 + b.h / 2 + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#431407', text: cfg.mass + ' kg' }));
+      blockG.appendChild(el('text', { x: CX, y: y0 + b.h / 2 + 10, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 800, fill: '#431407', text: cfg.mass + ' kg' }));
       if (cfg.wheels) [x0 + 16, x0 + b.w - 16].forEach(function (wx) {
         blockG.appendChild(el('circle', { cx: wx, cy: FLOOR - 9, r: 9, fill: '#1e293b' }));
         blockG.appendChild(el('circle', { cx: wx, cy: FLOOR - 9, r: 3, fill: '#e2e8f0', class: 'fr-hub' }));
@@ -137,7 +137,7 @@
 
     function label(g, x, y, text, color, anchor) {
       S.clear(g);
-      g.appendChild(S.biText(x, y, text, { size: 15, fill: color, weight: 800, anchor: anchor }));
+      g.appendChild(S.biText(x, y, text, { size: 27, fill: color, weight: 800, anchor: anchor }));
     }
     var KIND = {
       none:    { vi: 'chưa có', en: 'none yet' },

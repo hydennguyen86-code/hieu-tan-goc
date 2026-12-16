@@ -69,7 +69,7 @@
 
   function stopLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
-    var W = 640, H = 262, X0 = 64, X1 = 616, VIEW = 90, ROAD_Y = 80, ROAD_H = 64;
+    var W = 640, H = 296, X0 = 64, X1 = 616, VIEW = 90, ROAD_Y = 98, ROAD_H = 64;
     var REACT_COL = '#7c3aed', BRAKE_COL = C.red;
     var cfg = { speed: 50, road: 'dry', react: 1 };
     var t = 0, running = false, done = false, crashed = false, runs = [], last = '';
@@ -100,21 +100,21 @@
       // distance ruler
       for (var m = 0; m <= VIEW; m += 10) {
         gRoad.appendChild(el('line', { x1: px(m), y1: ROAD_Y + ROAD_H, x2: px(m), y2: ROAD_Y + ROAD_H + 8, stroke: C.muted, 'stroke-width': 2.5 }));
-        gRoad.appendChild(el('text', { x: px(m), y: ROAD_Y + ROAD_H + 24, 'text-anchor': 'middle', 'font-size': 13, fill: C.muted, text: m + ' m' }));
+        if (m % 30 === 0) gRoad.appendChild(el('text', { x: px(m), y: ROAD_Y + ROAD_H + 30, 'text-anchor': 'middle', 'font-size': 27, fill: C.muted, text: m + ' m' }));
       }
-      gRoad.appendChild(S.biText(px(0) - 8, 18, { vi: 'Thấy nguy hiểm ở đây', en: 'Danger seen here' }, { size: 14, weight: 700, fill: C.ink, anchor: 'start' }));
+      gRoad.appendChild(S.biText(12, 28, { vi: 'Thấy nguy hiểm ở đây', en: 'Danger seen here' }, { size: 27, weight: 700, fill: C.ink, anchor: 'start' }));
       // legend
-      gRoad.appendChild(el('rect', { x: 446, y: 6, width: 16, height: 12, rx: 2, fill: REACT_COL }));
-      gRoad.appendChild(S.biText(468, 17, { vi: 'phản ứng', en: 'thinking' }, { size: 14, weight: 800, fill: REACT_COL, anchor: 'start' }));
-      gRoad.appendChild(el('rect', { x: 548, y: 6, width: 16, height: 12, rx: 2, fill: BRAKE_COL }));
-      gRoad.appendChild(S.biText(570, 17, { vi: 'phanh', en: 'braking' }, { size: 14, weight: 800, fill: BRAKE_COL, anchor: 'start' }));
+      gRoad.appendChild(el('rect', { x: 356, y: 12, width: 16, height: 16, rx: 2, fill: REACT_COL }));
+      gRoad.appendChild(S.biText(378, 28, { vi: 'phản ứng', en: 'thinking' }, { size: 27, weight: 800, fill: REACT_COL, anchor: 'start' }));
+      gRoad.appendChild(el('rect', { x: 518, y: 12, width: 16, height: 16, rx: 2, fill: BRAKE_COL }));
+      gRoad.appendChild(S.biText(540, 28, { vi: 'phanh', en: 'braking' }, { size: 27, weight: 800, fill: BRAKE_COL, anchor: 'start' }));
       gRoad.appendChild(el('line', { x1: px(0), y1: 36, x2: px(0), y2: ROAD_Y + ROAD_H, stroke: C.ink, 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
       // obstacle: a striped barrier
       S.clear(gObs);
       var ox = px(OBSTACLE);
       gObs.appendChild(el('rect', { x: ox, y: ROAD_Y + 4, width: 14, height: ROAD_H - 8, fill: '#fde047', stroke: '#713f12', 'stroke-width': 2.5 }));
       for (var s = 0; s < 4; s++) gObs.appendChild(el('rect', { x: ox, y: ROAD_Y + 8 + s * 14, width: 14, height: 6, fill: '#1e293b' }));
-      gObs.appendChild(S.biText(ox + 7, 18, { vi: 'Vật cản 40 m', en: 'Obstacle 40 m' }, { size: 14, weight: 800, fill: '#713f12' }));
+      gObs.appendChild(S.biText(ox + 7, 70, { vi: 'Vật cản 40 m', en: 'Obstacle 40 m' }, { size: 27, weight: 800, fill: '#713f12' }));
       gObs.appendChild(el('line', { x1: ox + 7, y1: 36, x2: ox + 7, y2: ROAD_Y, stroke: '#713f12', 'stroke-width': 2.5, 'stroke-dasharray': '4 4' }));
     }
 
@@ -148,8 +148,8 @@
         var yA = ROAD_Y + ROAD_H + 38;
         bar(yA, 0, rd, REACT_COL);
         bar(yA, rd, rd + br, BRAKE_COL);
-        gLabels.appendChild(S.biText(X0, yA + 34, { vi: 'Nếu không có vật cản, xe dừng sau ' + num(rd + br, 1).vi + ' m', en: 'With no obstacle the car would stop after ' + num(rd + br, 1).en + ' m' },
-          { size: 14, weight: 800, fill: C.ink, anchor: 'start' }));
+        gLabels.appendChild(S.biText(12, yA + 42, { vi: 'Nếu không có vật cản, xe dừng sau ' + num(rd + br, 1).vi + ' m', en: 'With no obstacle the car would stop after ' + num(rd + br, 1).en + ' m' },
+          { size: 27, weight: 800, fill: C.ink, anchor: 'start' }));
       }
     }
 

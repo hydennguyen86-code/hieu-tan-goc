@@ -40,16 +40,16 @@
   var figHook = '<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('srh-b', BLUE) + marker('srh-o', ORANGE) + '</defs>' +
     '<rect width="700" height="260" fill="#f8fafc"/>' +
     box(10, 10, 420, 240, '#ffffff', '#cbd5e1') + box(445, 10, 245, 240, '#ffffff', '#cbd5e1') +
-    T(220, 36, 'Sân trường, dãy lớp cách 30 m', 'Schoolyard: classrooms about 30 m away', { size: 15, weight: 800, fill: INK }) +
+    T(210, 36, 'Sân trường, dãy lớp cách 30 m', 'Schoolyard: classrooms about 30 m away', { size: 17, weight: 800, fill: INK }) +
     person(50, 120) + '<rect x="372" y="60" width="44" height="150" fill="#fcd34d" stroke="' + INK + '" stroke-width="2.5"/>' +
     [80, 115, 150].map(function (y) { return '<rect x="382" y="' + y + '" width="24" height="18" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>'; }).join('') +
     line(80, 132, 362, 132, BLUE, 4, ' marker-end="url(#srh-b)"') + line(362, 152, 80, 152, ORANGE, 4, ' stroke-dasharray="9 6" marker-end="url(#srh-o)"') +
     T(200, 196, '"Bốp!" ... "bốp"', '"Clap!" ... "clap"', { size: 17, weight: 800, fill: ORANGE }) +
-    T(200, 230, 'nghe hai tiếng tách nhau', 'two separate sounds', { size: 14, fill: INK }) +
-    T(567, 36, 'Phòng ngủ, tường cách 2 m', 'Bedroom: wall 2 m away', { size: 15, weight: 800, fill: INK }) +
+    T(200, 230, 'nghe hai tiếng tách nhau', 'two separate sounds', { size: 17, fill: INK }) +
+    T(567, 36, 'Phòng ngủ, tường cách 2 m', 'Bedroom: wall 2 m away', { size: 17, weight: 800, fill: INK }) +
     person(480, 120) + '<rect x="640" y="60" width="18" height="150" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
     T(560, 196, '"Bốp!"', '"Clap!"', { size: 17, weight: 800, fill: BLUE }) +
-    T(560, 230, 'chỉ nghe một tiếng', 'only one sound', { size: 14, fill: INK }) +
+    T(560, 230, 'chỉ nghe một tiếng', 'only one sound', { size: 17, fill: INK }) +
     '</svg>';
 
   /* Why 1: the two arrivals on a time ruler, small room vs big wall (to scale: 0 to 150 ms) */
@@ -74,13 +74,13 @@
   /* Why 2: noise path and where to act */
   var figNoise = (function () {
     function col(x, items) {
-      return items.map(function (it, k) { return T(x, 196 + k * 38, it[0], it[1], { size: 15, fill: INK }); }).join('');
+      return items.map(function (it, k) { return T(x, 196 + k * 38, it[0], it[1], { size: 17, fill: INK }); }).join('');
     }
     return '<svg viewBox="0 0 720 412" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('srn-a', '#94a3b8') + '</defs>' +
       '<rect width="720" height="412" fill="#f8fafc"/>' +
-      box(14, 16, 210, 92, '#fee2e2', RED) + T(119, 44, '1. Nguồn âm', '1. The source', { size: 17, weight: 800, fill: '#7f1d1d' }) + T(119, 86, 'loa karaoke, còi xe', 'karaoke speaker, horns', { size: 15, fill: INK }) +
-      box(255, 16, 210, 92, '#fef3c7', '#b45309') + T(360, 44, '2. Đường truyền', '2. The path', { size: 17, weight: 800, fill: '#78350f' }) + T(360, 86, 'không khí, cửa, tường', 'air, doors, walls', { size: 15, fill: INK }) +
-      box(496, 16, 210, 92, '#dcfce7', GREEN) + T(601, 44, '3. Người nghe', '3. The listener', { size: 17, weight: 800, fill: '#14532d' }) + T(601, 86, 'tai của con', 'your ears', { size: 15, fill: INK }) +
+      box(14, 16, 210, 92, '#fee2e2', RED) + T(119, 44, '1. Nguồn âm', '1. The source', { size: 17, weight: 800, fill: '#7f1d1d' }) + T(119, 86, 'loa karaoke, còi xe', 'karaoke speaker, horns', { size: 17, fill: INK }) +
+      box(255, 16, 210, 92, '#fef3c7', '#b45309') + T(360, 44, '2. Đường truyền', '2. The path', { size: 17, weight: 800, fill: '#78350f' }) + T(360, 86, 'không khí, cửa, tường', 'air, doors, walls', { size: 17, fill: INK }) +
+      box(496, 16, 210, 92, '#dcfce7', GREEN) + T(601, 44, '3. Người nghe', '3. The listener', { size: 17, weight: 800, fill: '#14532d' }) + T(601, 86, 'tai của con', 'your ears', { size: 17, fill: INK }) +
       line(226, 62, 250, 62, '#94a3b8', 4, ' marker-end="url(#srn-a)"') + line(467, 62, 491, 62, '#94a3b8', 4, ' marker-end="url(#srn-a)"') +
       box(14, 124, 210, 232, '#ffffff', MUTED) + box(255, 124, 210, 232, '#ffffff', MUTED) + box(496, 124, 210, 232, '#ffffff', MUTED) +
       T(119, 152, 'Giảm độ to', 'Make it quieter', { size: 16, weight: 800, fill: INK }) +
@@ -89,7 +89,7 @@
       col(360, [['cửa kín, kính dày', 'tight doors, thick glass'], ['rèm, thảm hút âm', 'curtains, rugs absorb'], ['tường chắn hắt âm đi', 'barriers deflect it'], ['dải cây xanh dày', 'a thick belt of trees']]) +
       T(601, 152, 'Bảo vệ tai', 'Protect the ears', { size: 16, weight: 800, fill: INK }) +
       col(601, [['ở xa nguồn ồn', 'stay far from the source'], ['nút bịt tai khi cần', 'earplugs when needed'], ['cho tai nghỉ', 'give ears a rest']]) +
-      T(360, 384, 'Cắt khâu nào cũng giảm ồn, khâu 1 có lợi cho mọi người', 'Cutting any link helps; link 1 helps everyone', { size: 15, weight: 700, fill: MUTED }) +
+      T(360, 384, 'Cắt khâu nào cũng giảm ồn, khâu 1 có lợi cho mọi người', 'Cutting any link helps; link 1 helps everyone', { size: 17, weight: 700, fill: MUTED }) +
       '</svg>';
   })();
 
@@ -175,7 +175,7 @@
     T(340, 144, 'tiếng vang', 'echo', lb(GREEN, 18)));
   var picEleven = pic(kid(40, 16) + wall(300, 12, 72, 'tile') + dim(64, 294, 48, INK) + T(179, 38, '≥ 11 m', '≥ 11 m', lb(INK, 20)) +
     T(179, 76, 'nghe tiếng vang', 'echo heard', lb(GREEN, 17)) +
-    kid(40, 124) + wall(122, 120, 72, 'tile') + dim(62, 118, 150, INK) + T(90, 180, '2–3 m', '2–3 m', lb(INK, 16)) +
+    kid(40, 124) + wall(122, 120, 72, 'tile') + dim(62, 118, 150, INK) + T(90, 180, '2–3 m', '2–3 m', lb(INK, 18)) +
     T(268, 154, 'không có tiếng vang', 'no echo', lb(RED, 17)));
 
   /* Chain 2 - what the surface does */
@@ -230,11 +230,11 @@
   var picSonar = pic(artSonar(20, 20, 360) + line(380 - 14, 70, 380 - 14, 160, INK, 2.5) + line(358, 70, 374, 70, INK, 2.5) + line(358, 160, 374, 160, INK, 2.5) +
     T(346, 120, 'h', 'h', { size: 22, weight: 800, fill: INK, anchor: 'end' }) +
     T(230, 104, 'h = 1 500 × t : 2', 'h = 1,500 × t / 2', lb(INK, 18)) +
-    T(200, 204, 'âm trong nước ~1 500 m/s', 'sound in water ~1,500 m/s', lb(BLUE, 16)), 230);
+    T(200, 204, 'âm trong nước ~1 500 m/s', 'sound in water ~1,500 m/s', lb(BLUE, 18)), 230);
 
   /* Chain 3 - noise */
   var picNoisy = pic(speaker(60, 110) + waves(70, 110, 3, RED, 30, 18, 5) +
-    '<circle cx="350" cy="44" r="18" fill="#fde68a"/><circle cx="360" cy="38" r="16" fill="#f8fafc"/>' + T(270, 50, 'tới khuya', 'late at night', lb(INK, 16)) +
+    '<circle cx="350" cy="44" r="18" fill="#fde68a"/><circle cx="360" cy="38" r="16" fill="#f8fafc"/>' + T(270, 50, 'tới khuya', 'late at night', lb(INK, 18)) +
     '<circle cx="300" cy="126" r="26" fill="#fde68a" stroke="' + INK + '" stroke-width="3"/>' + line(287, 120, 295, 120, INK, 3) + line(305, 120, 313, 120, INK, 3) +
     '<path d="M290,140 Q300,132 310,140" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
     T(200, 192, 'to + kéo dài = ô nhiễm', 'loud + long = pollution', lb(RED, 18)), 220);
@@ -244,7 +244,7 @@
   }
   var picChain = pic(artChain(46, 40) + line(128, 76, 128, 124, RED, 3, ' stroke-dasharray="6 5"') +
     T(76, 150, 'nguồn âm', 'source', lb(INK, 17)) + T(196, 150, 'đường truyền', 'path', lb(INK, 17)) + T(290, 150, 'tai', 'ear', lb(INK, 17)) +
-    T(200, 196, 'cắt một khâu: bớt ồn', 'cut one link: less noise', lb(RED, 16)));
+    T(200, 196, 'cắt một khâu: bớt ồn', 'cut one link: less noise', lb(RED, 18)));
   var picSource = pic(speaker(60, 96) + waves(70, 96, 3, RED, 30, 18, 5) + arr(170, 96, 214, 96, GREEN, 5) +
     speaker(270, 96) + waves(280, 96, 1, GREEN, 26, 18, 4) +
     T(200, 180, 'vặn nhỏ ngay tại nguồn', 'turn it down at the source', lb(GREEN, 18)));
@@ -256,7 +256,7 @@
     T(200, 192, 'chặn, hút, hắt đi, cây xanh', 'block, absorb, deflect, trees', lb(INK, 17)));
   var picListener = pic(speaker(46, 96) + waves(56, 96, 2, RED, 26, 18, 4) + dim(100, 300, 160, INK) + T(200, 130, 'ở xa nguồn', 'far from the source', lb(INK, 17)) +
     kid(340, 70) + '<circle cx="331" cy="80" r="5" fill="' + ORANGE + '" stroke="' + INK + '" stroke-width="1.5"/>' +
-    T(340, 44, 'nút bịt tai', 'earplugs', lb(ORANGE, 16)) +
+    T(336, 44, 'nút bịt tai', 'earplugs', lb(ORANGE, 18)) +
     T(200, 196, 'bảo vệ tai người nghe', 'protect the listener', lb(GREEN, 18)));
 
   /* Surfaces side by side (summary and key point) */
@@ -266,7 +266,7 @@
   }
   function artEcho(ox, oy) {
     return '<rect x="' + (ox + 40) + '" y="' + (oy + 30) + '" width="80" height="116" fill="#e2e8f0"/>' + line(ox + 120, oy + 30, ox + 120, oy + 146, MUTED, 2.5, ' stroke-dasharray="6 5"') +
-      T(ox + 120, oy + 22, '1/15 s', '1/15 s', lb(MUTED, 16)) +
+      T(ox + 120, oy + 22, '1/15 s', '1/15 s', lb(MUTED, 18)) +
       line(ox + 30, oy + 78, ox + 290, oy + 78, MUTED, 2.5) + tick(ox + 40, oy + 78, 30, BLUE) + tick(ox + 62, oy + 78, 22, ORANGE) +
       line(ox + 30, oy + 136, ox + 290, oy + 136, MUTED, 2.5) + tick(ox + 40, oy + 136, 30, BLUE) + tick(ox + 190, oy + 136, 22, ORANGE);
   }

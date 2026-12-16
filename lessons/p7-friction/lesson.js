@@ -149,7 +149,7 @@
     ground(10, 222, 180) + block(100, 158, 60, 32) + block(100, 190, 60, 32) + force(130, 222, 60, 222, RED) +
     ground(210, 112, 180) + block(300, 80, 60, 32) + force(330, 112, 295, 112, RED) +
     '<path d="' + jag(210, 390, 228, 8, 12, 0) + ' L390,236 L210,236 Z" fill="' + GROUND + '" stroke="#78716c" stroke-width="2"/>' + block(300, 188, 60, 32) + force(330, 220, 260, 220, RED) +
-    force(120, 256, 70, 256, RED, 5) + T(130, 262, 'ma sát', 'friction', { size: 17, weight: 800, fill: RED, anchor: 'start' }), 290);
+    force(120, 256, 70, 256, RED, 5) + T(130, 262, 'ma sát', 'friction', { size: 18, weight: 800, fill: RED, anchor: 'start' }), 290);
 
   /* 5. Static friction matches the push (20 N and 50 N from the hook) */
   var picStatic = pic(
@@ -157,7 +157,7 @@
     force(200, 80, 150, 80, RED) + T(140, 72, '20 N', '20 N', { size: 20, weight: 800, fill: RED, anchor: 'end' }) +
     ground(20, 176, 360) + block(160, 136, 80, 40) + force(240, 156, 365, 156, BLUE) + T(300, 140, '50 N', '50 N', { size: 20, weight: 800, fill: BLUE }) +
     force(200, 176, 75, 176, RED) + T(112, 162, '50 N', '50 N', { size: 20, weight: 800, fill: RED }) +
-    T(200, 214, 'Vẫn đứng yên: hai lực bằng nhau', 'Still at rest: the forces are equal', { size: 17, weight: 700, fill: INK }), 240);
+    T(200, 214, 'Vẫn đứng yên: hai lực bằng nhau', 'Still at rest: the forces are equal', { size: 18, weight: 700, fill: INK }), 240);
 
   /* 6. Friction against pull: grows with the pull, peaks, then drops a little and stays (sliding) */
   var picGraph = pic(
@@ -165,11 +165,11 @@
     '<path d="M60,190 L220,80" fill="none" stroke="' + BLUE + '" stroke-width="6" stroke-linecap="round"/>' +
     '<path d="M220,80 L236,100 L370,100" fill="none" stroke="' + RED + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<circle cx="220" cy="80" r="7" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
-    T(68, 30, 'ma sát', 'friction', { size: 17, weight: 700, fill: INK, anchor: 'start' }) +
-    T(240, 42, 'mức lớn nhất', 'largest value', { size: 17, weight: 800, fill: INK }) +
+    T(68, 30, 'ma sát', 'friction', { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
+    T(240, 42, 'mức lớn nhất', 'largest value', { size: 18, weight: 800, fill: INK }) +
     T(118, 108, 'nghỉ', 'static', { size: 18, weight: 800, fill: BLUE, anchor: 'end' }) +
     T(306, 130, 'trượt', 'sliding', { size: 18, weight: 800, fill: RED }) +
-    T(380, 214, 'lực kéo', 'pull', { size: 17, weight: 700, fill: INK, anchor: 'end' }), 240);
+    T(380, 214, 'lực kéo', 'pull', { size: 18, weight: 700, fill: INK, anchor: 'end' }), 240);
 
   /* 7. Sliding versus rolling: the same box, a much smaller resisting force on wheels */
   function motion(x, y) { return force(x, y, x + 60, y, GREEN, 4); }
@@ -177,7 +177,7 @@
     ground(20, 90, 360) + block(170, 50, 90, 40) + motion(185, 34) + force(215, 90, 85, 90, RED) + T(60, 56, 'trượt', 'sliding', { size: 18, weight: 800, fill: INK }) +
     ground(20, 200, 360) + block(170, 152, 90, 34) + wheel(192, 192, 9) + wheel(238, 192, 9) + motion(185, 138) + force(215, 200, 190, 200, RED) +
     T(60, 166, 'lăn', 'rolling', { size: 18, weight: 800, fill: INK }) +
-    T(200, 240, 'ma sát nhỏ hơn rất nhiều', 'far less friction', { size: 17, weight: 800, fill: RED }), 266);
+    T(200, 240, 'ma sát nhỏ hơn rất nhiều', 'far less friction', { size: 18, weight: 800, fill: RED }), 266);
 
   /* check: a crate on an accelerating truck */
   var picTruck = pic(ground(10, 172, 380) +
@@ -192,7 +192,7 @@
     ground(10, 120, 180) + block(40, 90, 110, 30) + force(150, 105, 190, 105, BLUE) + T(95, 160, 'nằm', 'flat', LBL) +
     ground(210, 120, 180) + block(255, 40, 40, 80) + force(295, 80, 335, 80, BLUE) + T(275, 160, 'dựng', 'upright', LBL) +
     T(200, 90, '=', '=', { size: 34, weight: 800, fill: INK }) +
-    T(200, 204, 'lực kéo để trượt gần như bằng nhau', 'about the same pull to slide', { size: 17, weight: 700, fill: INK }), 236);
+    T(200, 204, 'lực kéo để trượt gần như bằng nhau', 'about the same pull to slide', { size: 18, weight: 700, fill: INK }), 236);
 
   /* friend or enemy */
   var picHelpHarm = pic(
@@ -200,16 +200,16 @@
     '<rect x="205" y="10" width="185" height="216" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>' +
     T(102, 38, 'Có lợi', 'Helpful', { size: 20, weight: 800, fill: GREEN }) + T(298, 38, 'Có hại', 'Harmful', { size: 20, weight: 800, fill: RED }) +
     ground(24, 140, 156) + shoe(40, 140, 0.95) + force(112, 156, 160, 156, RED, 5) +
-    T(102, 190, 'Tăng: nhám, ép mạnh', 'More: rough, press hard', { size: 16, weight: 700, fill: INK }) +
+    T(102, 190, 'Tăng: nhám, ép mạnh', 'More: rough, press hard', { size: 18, weight: 700, fill: INK }) +
     '<circle cx="262" cy="110" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="4"/>' +
     [0, 1, 2, 3, 4, 5].map(function (i) { var a = i * Math.PI / 3; return '<circle cx="' + (262 + 22 * Math.cos(a)).toFixed(1) + '" cy="' + (110 + 22 * Math.sin(a)).toFixed(1) + '" r="7" fill="#94a3b8" stroke="#334155" stroke-width="2"/>'; }).join('') +
     '<circle cx="262" cy="110" r="10" fill="#334155"/>' +
     '<path d="M346,80 Q336,98 336,108 A10,10 0 0 0 356,108 Q356,98 346,80 Z" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>' +
-    T(298, 190, 'Giảm: dầu, ổ bi', 'Less: oil, bearings', { size: 16, weight: 700, fill: INK }), 236);
+    T(298, 190, 'Giảm: dầu, ổ bi', 'Less: oil, bearings', { size: 18, weight: 700, fill: INK }), 236);
 
   /* walking: the ground's friction pushes the foot forward */
   var picWalkSmall = pic(ground(10, 150, 380) + shoe(120, 150, 1.25) +
-    force(200, 166, 330, 166, RED) + T(270, 196, 'ma sát đẩy chân tới', 'friction pushes the foot ahead', { size: 17, weight: 800, fill: RED }) +
+    force(200, 166, 330, 166, RED) + T(270, 196, 'ma sát đẩy chân tới', 'friction pushes the foot ahead', { size: 18, weight: 800, fill: RED }) +
     force(250, 40, 350, 40, GREEN, 5) + T(170, 46, 'hướng đi', 'way you walk', { size: 18, weight: 800, fill: GREEN }), 226);
 
   /* the three kinds side by side: largest static, sliding a little less, rolling far less */
@@ -219,8 +219,8 @@
       '<line x1="' + (x - 10) + '" y1="' + y + '" x2="' + (x + 2 * gap + bw + 10) + '" y2="' + y + '" stroke="' + INK + '" stroke-width="3"/>';
   }
   var picKinds = pic(bars(60, 160, 1.3, 120) +
-    T(81, 188, 'nghỉ (lớn nhất)', 'static (max)', { size: 16, weight: 800, fill: BLUE }) + T(201, 188, 'trượt', 'sliding', { size: 16, weight: 800, fill: RED }) +
-    T(321, 188, 'lăn', 'rolling', { size: 16, weight: 800, fill: GREEN }) + T(380, 34, 'độ lớn ma sát', 'size of friction', { size: 16, weight: 700, fill: MUTED, anchor: 'end' }), 220);
+    T(81, 188, 'nghỉ (lớn nhất)', 'static (max)', { size: 18, weight: 800, fill: BLUE }) + T(201, 188, 'trượt', 'sliding', { size: 18, weight: 800, fill: RED }) +
+    T(321, 188, 'lăn', 'rolling', { size: 18, weight: 800, fill: GREEN }) + T(380, 34, 'độ lớn ma sát', 'size of friction', { size: 18, weight: 700, fill: MUTED, anchor: 'end' }), 220);
 
   /* Summary map: friction in the middle, five picture branches */
   var figMap2 = (function () {
@@ -622,14 +622,14 @@
  },
  "figures": {
   "p-slope": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"48,184 352,184 352,96\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><g transform=\"translate(200,140) rotate(-16.14)\"><rect x=\"-38\" y=\"-26\" width=\"76\" height=\"26\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">Sách</text><text class=\"en en-swap\" x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">Book</text></g><line x1=\"-74\" y1=\"-13\" x2=\"-42\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"42\" y1=\"-13\" x2=\"74\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/></g><circle cx=\"290\" cy=\"68\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"112\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sách nằm yên trên dốc</text><text class=\"en\" x=\"112\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Book still on slope</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"48,184 352,184 352,96\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><g transform=\"translate(200,140) rotate(-16.14)\"><rect x=\"-38\" y=\"-26\" width=\"76\" height=\"26\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">Sách</text><text class=\"en en-swap\" x=\"0\" y=\"-8\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">Book</text></g><line x1=\"-74\" y1=\"-13\" x2=\"-42\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"42\" y1=\"-13\" x2=\"74\" y2=\"-13\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/></g><circle cx=\"290\" cy=\"68\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"112\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sách nằm yên trên dốc</text><text class=\"en\" x=\"112\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Book still on slope</text></g></svg>",
    "alt": {
     "vi": "Quyển sách nằm yên trên mặt bàn nghiêng nhẹ, mũi tên nét đứt dọc mặt bàn kèm dấu hỏi.",
     "en": "Book resting still on a tilted desk with a dashed arrow along the slope and ?."
    }
   },
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"176\" x2=\"380\" y2=\"176\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"92\" cy=\"86\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"92\" y1=\"102\" x2=\"106\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"116\" x2=\"144\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106\" y1=\"144\" x2=\"86\" y2=\"174\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106\" y1=\"144\" x2=\"126\" y2=\"174\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"148\" y=\"102\" width=\"84\" height=\"74\" rx=\"6\" fill=\"#d97706\" fill-opacity=\"0.35\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"114\" y1=\"84\" x2=\"162\" y2=\"84\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,84 159,88 159,80\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"56\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e40af\">Lực đẩy</text><text class=\"en\" x=\"140\" y=\"71\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Push force</text></g><rect x=\"242\" y=\"38\" width=\"146\" height=\"92\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#9a3412\">Thùng đứng yên:</text><text class=\"en\" x=\"315\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">Crate stays still:</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"103\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#dc2626\">F<tspan dy=\"4\" font-size=\"12\">ms</tspan><tspan dy=\"-4\"> &gt; F</tspan><tspan dy=\"4\" font-size=\"12\">đẩy</tspan><tspan dy=\"-4\"> ?</tspan></text><text class=\"en\" x=\"315\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">Friction &gt; Push?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"176\" x2=\"380\" y2=\"176\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"92\" cy=\"86\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"92\" y1=\"102\" x2=\"106\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"116\" x2=\"144\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106\" y1=\"144\" x2=\"86\" y2=\"174\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106\" y1=\"144\" x2=\"126\" y2=\"174\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"148\" y=\"102\" width=\"84\" height=\"74\" rx=\"6\" fill=\"#d97706\" fill-opacity=\"0.35\" stroke=\"#92400e\" stroke-width=\"2.5\"/><line x1=\"114\" y1=\"84\" x2=\"162\" y2=\"84\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,84 159,88 159,80\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Lực đẩy</text><text class=\"en\" x=\"140\" y=\"71\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Push force</text></g><rect x=\"242\" y=\"38\" width=\"146\" height=\"92\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"66\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Thùng đứng yên:</text><text class=\"en\" x=\"315\" y=\"83\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">Crate stays still:</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"315\" y=\"103\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">F<tspan dy=\"4\" font-size=\"12\">ms</tspan><tspan dy=\"-4\"> &gt; F</tspan><tspan dy=\"4\" font-size=\"12\">đẩy</tspan><tspan dy=\"-4\"> ?</tspan></text><text class=\"en\" x=\"315\" y=\"121\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">Friction &gt; Push?</text></g></svg>",
    "alt": {
     "vi": "Nam đẩy thùng hàng đứng yên trên sàn kèm câu hỏi ma sát lớn hơn lực đẩy hay không.",
     "en": "Nam pushing a stationary crate asking whether friction is greater than the push."
