@@ -802,6 +802,18 @@ KL.defineManifest({
     { id: 'c8-lab-safety', grade: 8, subject: 'chemistry', owner: 'Gemini-SGK',
       title: { vi: 'Sử dụng hoá chất, thiết bị cơ bản trong phòng thí nghiệm', en: 'Using basic lab chemicals and equipment safely' },
       ref: { vi: 'Khoa học tự nhiên 8 · Bài 1', en: 'Natural Science 8 · Lesson 1' },
-      prerequisites: [], related: ['c8-reactions', 'p8-circuits'] }
+      prerequisites: [], related: ['c8-reactions', 'p8-circuits'] },
+    { id: 'm8-quadrilaterals', grade: 8, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Tứ giác. Hình thang cân', en: 'Quadrilaterals and isosceles trapezoids' },
+      ref: { vi: 'Toán 8 · Chương III Bài 10–11', en: 'Math 8 · Chapter III Lessons 10–11' },
+      prerequisites: [], related: ['m7-congruent-triangles', 'm7-isosceles'] },
+    { id: 'm8-parallelogram', grade: 8, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Hình bình hành', en: 'Parallelograms' },
+      ref: { vi: 'Toán 8 · Chương III Bài 12', en: 'Math 8 · Chapter III Lesson 12' },
+      prerequisites: ['m8-quadrilaterals'], related: ['m7-parallel'] },
+    { id: 'm8-rect-rhombus-square', grade: 8, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Hình chữ nhật, hình thoi và hình vuông', en: 'Rectangles, rhombuses and squares' },
+      ref: { vi: 'Toán 8 · Chương III Bài 13–14', en: 'Math 8 · Chapter III Lessons 13–14' },
+      prerequisites: ['m8-parallelogram'], related: ['m8-pythagoras'] }
   ]
 });

@@ -77,6 +77,7 @@
       chapters: [
         { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials', 'm8-poly-ops'] },
         { title: { vi: 'Chương II · Hằng đẳng thức đáng nhớ', en: 'Chapter II · Special products' }, ids: ['m8-identities', 'm8-cubes', 'm8-factoring'] },
+        { title: { vi: 'Chương III · Tứ giác', en: 'Chapter III · Quadrilaterals' }, ids: ['m8-quadrilaterals', 'm8-parallelogram', 'm8-rect-rhombus-square'] },
         { title: { vi: 'Chương VI · Phân thức đại số', en: 'Chapter VI · Algebraic fractions' }, ids: ['m8-fractions-alg', 'm8-fractions-alg-ops'] },
         { title: { vi: 'Chương VII · Phương trình bậc nhất và hàm số bậc nhất', en: 'Chapter VII · Linear equations and linear functions' }, ids: ['m8-linear-eq', 'm8-word-problems', 'm8-functions-graphs', 'm8-linear-function', 'm8-slope'] },
         { title: { vi: 'Chương VIII · Mở đầu về tính xác suất của biến cố', en: 'Chapter VIII · Introduction to probability' }, ids: ['m8-probability'] },
