@@ -16,7 +16,7 @@
       var tx = x0 + i * scale;
       s += '<line x1="' + tx + '" y1="' + (y + 18) + '" x2="' + tx + '" y2="' + (y + (i % 2 === 0 ? 31 : 26)) + '" stroke="#475569" stroke-width="2"/>';
       if (opts.everyTwo ? i % 2 === 0 : true) {
-        s += '<text x="' + tx + '" y="' + (y + 46) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">' + i + '</text>';
+        s += '<text x="' + tx + '" y="' + (y + 46) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">' + i + '</text>';
       }
     }
     return s;

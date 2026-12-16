@@ -102,7 +102,7 @@
       for (var i = 0; i <= 14; i++) {
         var tx = sx(i);
         ticks += '<line x1="' + tx + '" y1="112" x2="' + tx + '" y2="' + (i % 2 === 0 ? 128 : 122) + '" stroke="#475569" stroke-width="2"/>';
-        ticks += '<text x="' + tx + '" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">' + i + '</text>';
+        ticks += '<text x="' + tx + '" y="144" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">' + i + '</text>';
       }
 
       var statusText = {
