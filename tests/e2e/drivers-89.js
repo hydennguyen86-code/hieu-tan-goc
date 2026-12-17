@@ -430,4 +430,14 @@ D['b8-environment'] = async function (page) {
   await waitAll(page, 'b8-environment', ['predict', 'control', 'impact', 'action']);
 };
 
+D['m9-radical-simplify'] = async function (page) {
+  // two numbers through all steps of "factor out", then one simple and one conjugate rationalisation
+  await pick(page, 'mode', 'outside');
+  for (const n of ['12', '45']) { await pick(page, 'outside-pick', n); await taps(page, '[data-role="next-step"]', 2); }
+  await waitAll(page, 'm9-radical-simplify', ['out-step', 'out-second']);
+  await pick(page, 'mode', 'rat');
+  for (const r of ['r2', 'r3']) { await pick(page, 'rat-pick', r); await taps(page, '[data-role="next-step"]', 2); }
+  await waitAll(page, 'm9-radical-simplify', ['out-step', 'out-second', 'rat-simple', 'rat-conj']);
+};
+
 module.exports = D;
