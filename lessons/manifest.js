@@ -982,6 +982,22 @@ KL.defineManifest({
     { id: 'p9-induction-ac', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
       title: { vi: 'Cảm ứng điện từ và dòng điện xoay chiều', en: 'Electromagnetic induction and alternating current' },
       ref: { vi: 'KHTN 9 · Chương IV Bài 14–15', en: 'Science 9 · Chapter IV Lessons 14–15' },
-      prerequisites: ['p9-electric-power'], related: [] }
+      prerequisites: ['p9-electric-power'], related: [] },
+    { id: 'p9-energy-sources', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Vòng năng lượng, năng lượng hoá thạch và tái tạo', en: 'The energy cycle, fossil and renewable energy' },
+      ref: { vi: 'KHTN 9 · Chương V Bài 16–17', en: 'Science 9 · Chapter V Lessons 16–17' },
+      prerequisites: ['p9-induction-ac'], related: [] },
+    { id: 'c9-extraction-alloys', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Tách kim loại và sử dụng hợp kim', en: 'Extracting metals and using alloys' },
+      ref: { vi: 'KHTN 9 · Chương VI Bài 20', en: 'Science 9 · Chapter VI Lesson 20' },
+      prerequisites: ['c9-metals'], related: [] },
+    { id: 'c9-nonmetals', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Phi kim và kim loại khác nhau thế nào', en: 'How non-metals differ from metals' },
+      ref: { vi: 'KHTN 9 · Chương VI Bài 21', en: 'Science 9 · Chapter VI Lesson 21' },
+      prerequisites: ['c9-metals'], related: [] },
+    { id: 'c9-organic-alkanes', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Hợp chất hữu cơ và alkane', en: 'Organic compounds and alkanes' },
+      ref: { vi: 'KHTN 9 · Chương VII Bài 22–23', en: 'Science 9 · Chapter VII Lessons 22–23' },
+      prerequisites: [], related: [] }
   ]
 });

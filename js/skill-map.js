@@ -792,11 +792,19 @@
     S('p9-ep-power', 'p9-electric-power', 'công suất điện', 'electric power', 'p9ep-c1 p9ep-p2 p9ep-p4 p9ep-p5 p9ep-p6'),
     S('p9-ep-energy', 'p9-electric-power', 'năng lượng điện, kWh và tiết kiệm điện', 'electrical energy, kWh and saving', 'p9ep-p1 p9ep-p3 p9ep-a1 p9ep-a2 p9ep-a3 p9ep-a4'),
     S('p9-ia-induction', 'p9-induction-ac', 'cảm ứng điện từ, tạo dòng xoay chiều', 'induction and generating AC', 'p9ia-c1 p9ia-p2 p9ia-p3 p9ia-p4 p9ia-a3 p9ia-a4'),
-    S('p9-ia-effects', 'p9-induction-ac', 'tác dụng của dòng điện xoay chiều, an toàn điện', 'effects of AC and electrical safety', 'p9ia-p1 p9ia-p5 p9ia-p6 p9ia-a1 p9ia-a2')
+    S('p9-ia-effects', 'p9-induction-ac', 'tác dụng của dòng điện xoay chiều, an toàn điện', 'effects of AC and electrical safety', 'p9ia-p1 p9ia-p5 p9ia-p6 p9ia-a1 p9ia-a2'),
+    S('p9-es-fossil', 'p9-energy-sources', 'vòng năng lượng, năng lượng hoá thạch', 'the energy cycle and fossil energy', 'p9es-c1 p9es-p2 p9es-p5 p9es-a3'),
+    S('p9-es-renew', 'p9-energy-sources', 'năng lượng tái tạo và dùng năng lượng hiệu quả', 'renewable energy and efficient use', 'p9es-p1 p9es-p3 p9es-p4 p9es-p6 p9es-a1 p9es-a2 p9es-a4')
   ];
   var hoa9 = [
     S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace c9-met-whatif-zinc-salt'),
-    S('c9-mt-apply', 'c9-metals', 'tính chất vật lí, oxide kim loại và ứng dụng của đồng', 'metal properties, oxides and uses of copper', 'p-oxide a-wire a-copper')
+    S('c9-mt-apply', 'c9-metals', 'tính chất vật lí, oxide kim loại và ứng dụng của đồng', 'metal properties, oxides and uses of copper', 'p-oxide a-wire a-copper'),
+    S('c9-ea-extract', 'c9-extraction-alloys', 'các phương pháp tách kim loại', 'methods of extracting metals', 'c9ea-c1 c9ea-p1 c9ea-p2 c9ea-p3 c9ea-p6'),
+    S('c9-ea-alloys', 'c9-extraction-alloys', 'gang, thép và hợp kim', 'cast iron, steel and alloys', 'c9ea-p4 c9ea-p5 c9ea-a1 c9ea-a2 c9ea-a3 c9ea-a4'),
+    S('c9-nm-compare', 'c9-nonmetals', 'phi kim khác kim loại thế nào', 'how non-metals differ from metals', 'c9nm-p1 c9nm-p2 c9nm-p3 c9nm-a4'),
+    S('c9-nm-uses', 'c9-nonmetals', 'ứng dụng của một số phi kim', 'uses of some non-metals', 'c9nm-c1 c9nm-p4 c9nm-p5 c9nm-p6 c9nm-a1 c9nm-a2 c9nm-a3'),
+    S('c9-oa-organic', 'c9-organic-alkanes', 'hợp chất hữu cơ, công thức cấu tạo', 'organic compounds and structural formulas', 'c9oa-c1 c9oa-p1 c9oa-p4 c9oa-p6'),
+    S('c9-oa-alkanes', 'c9-organic-alkanes', 'alkane: công thức, tính chất, ứng dụng', 'alkanes: formula, properties, uses', 'c9oa-p2 c9oa-p3 c9oa-p5 c9oa-a1 c9oa-a2 c9oa-a3 c9oa-a4')
   ];
 
   var toan4 = [
