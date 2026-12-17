@@ -25,7 +25,15 @@ async function semesterFlow(viewport) {
     await toggles.nth(0).check();
     assert.equal(await rows.count(), 29);
 
-    const before = await page.evaluate(() => KL.store.exportJSON());
+    /* Lesson progress only: since fba690d the science7 review records skill evidence (profile.today.evidence, src 'exam')
+     * on purpose, for "Luyện phần con vừa sai". The rest of the profile must stay as it was. */
+    const progress = () => page.evaluate(() => {
+      const data = JSON.parse(KL.store.exportJSON());
+      delete data.updatedAt;
+      Object.values(data.profiles || {}).forEach((pr) => { if (pr && pr.today) delete pr.today.evidence; });
+      return JSON.stringify(data);
+    });
+    const before = await progress();
     const answers = await page.evaluate(() => KL.semesterReview.questions().flatMap(group => group.items).map(({ question }, i) => {
       const correct = question.options.filter(option => option.correct);
       if (correct.length !== 1) throw new Error('Ambiguous semester question: ' + question.id);
@@ -48,7 +56,10 @@ async function semesterFlow(viewport) {
     assert.match(await feedback.first().innerText(), /Đáp án đúng/);
     assert.equal(await feedback.count(), 29);
     assert.equal(await toggles.nth(1).isDisabled(), true, 'optional parts are locked after submitting');
-    assert.equal(await page.evaluate(() => KL.store.exportJSON()), before, 'practice does not change lesson progress');
+    assert.equal(await progress(), before, 'practice does not change lesson progress');
+    const ev = await page.evaluate(() => Object.values(KL.today.evidence(KL.store.active())).flat().filter((e) => e.src === 'exam'));
+    assert.ok(ev.length > 0, 'the science review records skill evidence (src exam)');
+    assert.ok(ev.some((e) => e.r === 'miss'), 'the wrong first answer is recorded as a miss');
     await L.assertNoHScroll(page, 'semester ' + viewport);
     assert.deepEqual(errors, []);
   } finally {
