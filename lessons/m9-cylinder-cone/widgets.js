@@ -76,7 +76,7 @@
       state.r = v;
       touchedR = true;
       render();
-      if (ctx && ctx.complete) ctx.complete('change-r');
+      if (ctx && ctx.done) ctx.done('change-r');
       if (ctx && ctx.onInteract) ctx.onInteract();
     });
 
@@ -84,7 +84,7 @@
       state.h = v;
       touchedH = true;
       render();
-      if (ctx && ctx.complete) ctx.complete('change-h');
+      if (ctx && ctx.done) ctx.done('change-h');
       if (ctx && ctx.onInteract) ctx.onInteract();
     });
 
@@ -105,9 +105,9 @@
         sH.inp.value = String(hh);
         sH.valSpan.textContent = hh + ' cm';
         render();
-        if (ctx && ctx.complete) {
-          ctx.complete('change-r');
-          ctx.complete('change-h');
+        if (ctx && ctx.done) {
+          ctx.done('change-r');
+          ctx.done('change-h');
         }
         if (ctx && ctx.onInteract) ctx.onInteract();
       });
