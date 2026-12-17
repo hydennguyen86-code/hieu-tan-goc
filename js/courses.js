@@ -175,7 +175,8 @@
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 9', en: 'Grade 9 chemistry' },
       chapters: [
         { title: { vi: 'Chương VI · Kim loại và phi kim', en: 'Chapter VI · Metals and nonmetals' }, ids: ['c9-metals', 'c9-extraction-alloys', 'c9-nonmetals'] },
-        { title: { vi: 'Chương VII · Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu', en: 'Chapter VII · Organic compounds. Hydrocarbons and fuels' }, ids: ['c9-organic-alkanes'] }
+        { title: { vi: 'Chương VII · Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu', en: 'Chapter VII · Organic compounds. Hydrocarbons and fuels' }, ids: ['c9-organic-alkanes', 'c9-alkenes', 'c9-fuels'] },
+        { title: { vi: 'Chương VIII · Ethylic alcohol và acetic acid', en: 'Chapter VIII · Ethanol and acetic acid' }, ids: ['c9-ethanol', 'c9-acetic-acid'] }
       ] },
     { id: 'sinhhoc9', grade: 9, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 9', en: 'Grade 9 biology' },

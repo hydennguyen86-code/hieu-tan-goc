@@ -804,7 +804,15 @@
     S('c9-nm-compare', 'c9-nonmetals', 'phi kim khác kim loại thế nào', 'how non-metals differ from metals', 'c9nm-p1 c9nm-p2 c9nm-p3 c9nm-a4'),
     S('c9-nm-uses', 'c9-nonmetals', 'ứng dụng của một số phi kim', 'uses of some non-metals', 'c9nm-c1 c9nm-p4 c9nm-p5 c9nm-p6 c9nm-a1 c9nm-a2 c9nm-a3'),
     S('c9-oa-organic', 'c9-organic-alkanes', 'hợp chất hữu cơ, công thức cấu tạo', 'organic compounds and structural formulas', 'c9oa-c1 c9oa-p1 c9oa-p4 c9oa-p6'),
-    S('c9-oa-alkanes', 'c9-organic-alkanes', 'alkane: công thức, tính chất, ứng dụng', 'alkanes: formula, properties, uses', 'c9oa-p2 c9oa-p3 c9oa-p5 c9oa-a1 c9oa-a2 c9oa-a3 c9oa-a4')
+    S('c9-oa-alkanes', 'c9-organic-alkanes', 'alkane: công thức, tính chất, ứng dụng', 'alkanes: formula, properties, uses', 'c9oa-p2 c9oa-p3 c9oa-p5 c9oa-a1 c9oa-a2 c9oa-a3 c9oa-a4'),
+    S('c9-al-structure', 'c9-alkenes', 'alkene: liên kết đôi, công thức', 'alkenes: double bond and formula', 'c9al-c1 c9al-p1 c9al-p3 c9al-p4 c9al-p6'),
+    S('c9-al-reactions', 'c9-alkenes', 'phản ứng và ứng dụng của ethylene', 'reactions and uses of ethylene', 'c9al-p2 c9al-p5 c9al-a1 c9al-a2 c9al-a3 c9al-a4'),
+    S('c9-fu-sources', 'c9-fuels', 'dầu mỏ, khí thiên nhiên và chưng cất', 'petroleum, natural gas and distillation', 'c9fu-c1 c9fu-p1 c9fu-p2 c9fu-p3 c9fu-p4 c9fu-p6'),
+    S('c9-fu-use', 'c9-fuels', 'dùng nhiên liệu an toàn, hiệu quả', 'using fuels safely and efficiently', 'c9fu-p5 c9fu-a1 c9fu-a2 c9fu-a3 c9fu-a4'),
+    S('c9-et-props', 'c9-ethanol', 'ethylic alcohol: cấu tạo, độ cồn, tính chất', 'ethanol: structure, alcohol content, properties', 'c9et-c1 c9et-p1 c9et-p2 c9et-p3 c9et-p5'),
+    S('c9-et-uses', 'c9-ethanol', 'điều chế, ứng dụng và tác hại của rượu bia', 'making, using and harms of alcohol', 'c9et-p4 c9et-p6 c9et-a1 c9et-a2 c9et-a3 c9et-a4'),
+    S('c9-aa-props', 'c9-acetic-acid', 'tính acid và ester hoá', 'acidity and esterification', 'c9aa-c1 c9aa-p2 c9aa-p4 c9aa-p5 c9aa-p6'),
+    S('c9-aa-uses', 'c9-acetic-acid', 'giấm ăn và ứng dụng acetic acid', 'vinegar and uses of acetic acid', 'c9aa-p1 c9aa-p3 c9aa-a1 c9aa-a2 c9aa-a3 c9aa-a4')
   ];
 
   var toan4 = [

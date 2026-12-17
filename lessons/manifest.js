@@ -998,6 +998,22 @@ KL.defineManifest({
     { id: 'c9-organic-alkanes', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
       title: { vi: 'Hợp chất hữu cơ và alkane', en: 'Organic compounds and alkanes' },
       ref: { vi: 'KHTN 9 · Chương VII Bài 22–23', en: 'Science 9 · Chapter VII Lessons 22–23' },
-      prerequisites: [], related: [] }
+      prerequisites: [], related: [] },
+    { id: 'c9-alkenes', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Alkene', en: 'Alkenes' },
+      ref: { vi: 'KHTN 9 · Chương VII Bài 24', en: 'Science 9 · Chapter VII Lesson 24' },
+      prerequisites: ['c9-organic-alkanes'], related: [] },
+    { id: 'c9-fuels', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Nguồn nhiên liệu', en: 'Fuel sources' },
+      ref: { vi: 'KHTN 9 · Chương VII Bài 25', en: 'Science 9 · Chapter VII Lesson 25' },
+      prerequisites: ['c9-organic-alkanes'], related: ['p9-energy-sources'] },
+    { id: 'c9-ethanol', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Ethylic alcohol', en: 'Ethanol' },
+      ref: { vi: 'KHTN 9 · Chương VIII Bài 26', en: 'Science 9 · Chapter VIII Lesson 26' },
+      prerequisites: ['c9-organic-alkanes'], related: [] },
+    { id: 'c9-acetic-acid', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Acetic acid', en: 'Acetic acid' },
+      ref: { vi: 'KHTN 9 · Chương VIII Bài 27', en: 'Science 9 · Chapter VIII Lesson 27' },
+      prerequisites: ['c9-ethanol'], related: [] }
   ]
 });
