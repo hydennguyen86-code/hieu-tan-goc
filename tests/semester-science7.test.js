@@ -5,24 +5,24 @@ const assert = require('node:assert/strict');
 const { load } = require('./helpers');
 
 const { KL, run } = load({ lessons: true });
-['js/components.js', 'js/semester-math7.js', 'js/semester-review.js', 'js/semester-khtn7-tuluan.js'].forEach(run);
+['js/components.js', 'js/semester-math7.js', 'js/semester-review.js', 'js/semester-khtn7-tuluan.js', 'js/semester-khtn7-moi.js'].forEach(run);
 const exam = KL.semesterExams.science7;
 const groups = exam.groups();
 const pairs = (g) => Array.from(g.items, (it) => it.lesson + '/' + it.question.id);   // plain arrays (vm objects live in another realm)
 const VI = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
 
-test('20 câu đề chính + 3 câu Nam châm + 6 câu Sinh = 29 câu', () => {
-  assert.equal(groups.length, 5);
-  assert.deepEqual(Array.from(groups, (g) => g.items.length), [8, 8, 4, 3, 6]);
-  assert.deepEqual(Array.from(groups, (g) => g.optional), [false, false, false, true, true]);
+test('20 câu đề chính + 3 câu Nam châm + 6 câu Sinh + 12 câu mới = 41 câu', () => {
+  assert.equal(groups.length, 6);
+  assert.deepEqual(Array.from(groups, (g) => g.items.length), [8, 8, 4, 3, 6, 12]);
+  assert.deepEqual(Array.from(groups, (g) => g.optional), [false, false, false, true, true, true]);
   assert.equal(groups.filter((g) => !g.optional).reduce((n, g) => n + g.items.length, 0), 20);
-  assert.equal(groups.reduce((n, g) => n + g.items.length, 0), 29);
+  assert.equal(groups.reduce((n, g) => n + g.items.length, 0), 41);
   assert.match(exam.entry.vi, /20 câu/);
 });
 
 test('mỗi câu có thật trong practice/apply của bài, là mcq, đúng một đáp án, không trùng', () => {
   const seen = new Set();
-  groups.forEach((g) => g.items.forEach(({ lesson, question }) => {
+  groups.slice(0, 5).forEach((g) => g.items.forEach(({ lesson, question }) => {
     const s = KL.lessons[lesson].steps;
     const own = s.practice.questions.concat(s.apply.questions).find((q) => q.id === question.id);
     assert.equal(own, question, lesson + '/' + question.id + ' is the lesson question itself, not a copy');
@@ -69,7 +69,8 @@ test('mẫu chữ ngữ cảnh bắt được đúng các câu đã bị loại 
 
 test('mỗi nhóm tuỳ chọn có nhãn riêng, song ngữ; câu giới thiệu nói rõ phần Sinh là tuỳ chọn', () => {
   const labels = groups.filter((g) => g.optional).map((g) => g.optionalLabel);
-  assert.equal(labels.length, 2);
+  assert.equal(labels.length, 3);
+  assert.match(labels[2].vi, /12 câu mới/);
   labels.forEach((l) => {
     assert.ok(l && l.vi && l.en, 'bilingual label');
     assert.doesNotMatch(l.en, VI);
@@ -96,4 +97,23 @@ test('4 bài tự luận (3 điểm), đáp số tính lại được (js/semest
   assert.match(sol(2), new RegExp('\\*\\*' + 2200 / 10 + ' Hz')); assert.match(sol(2), new RegExp('\\*\\*' + 4400 / 10 + ' Hz'));
   assert.match(sol(3), new RegExp('\\*\\*' + (90 - 35) + '°'));
   assert.match(exam.intro[1].vi, /4 bài tự luận/);
+});
+
+test('12 câu mới (js/semester-khtn7-moi.js, LO-36): không trùng câu bài học, đúng một đáp án, đáp số tính lại được', () => {
+  const extra = groups[5];
+  assert.match(extra.title.vi, /12 câu mới/);
+  const ids = new Set();
+  extra.items.forEach(({ lesson, question }) => {
+    assert.equal(KL.nodes[lesson].grade, 7, lesson);
+    const s = KL.lessons[lesson].steps;
+    assert.ok(!s.practice.questions.concat(s.apply.questions).some((q) => q.prompt.vi === question.prompt.vi), question.id + ' copies a lesson question');
+    assert.equal(question.options.filter((o) => o.correct).length, 1, question.id);
+    assert.ok(!ids.has(question.id)); ids.add(question.id);
+  });
+  const right = (id) => extra.items.find((it) => it.question.id === id).question.options.find((o) => o.correct).text.vi;
+  assert.match(right('k7m-c3'), new RegExp('^' + (40 + 12 + 3 * 16) + ' amu'));
+  assert.match(right('k7m-s2'), new RegExp('^' + 18 / 72 * 60 + ' phút'));
+  assert.match(right('k7m-a2'), new RegExp(1650 / 3 + ' Hz.*' + 500 / 2 + ' Hz'));
+  assert.match(right('k7m-a3'), /11,3 m/);   // 340 m/s × 1/15 s : 2
+  assert.match(right('k7m-l2'), new RegExp('^' + 110 / 2 + '°'));
 });
