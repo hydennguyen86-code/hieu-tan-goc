@@ -760,7 +760,15 @@
     S('m9-qp-setup', 'm9-quadratic-problems', 'chọn ẩn, điều kiện và lập phương trình', 'choosing the unknown and setting up', 'm9qp-chk-1 m9qp-chk-2 m9qp-p3 m9qp-p4 m9qp-a1'),
     S('m9-qp-solve', 'm9-quadratic-problems', 'giải và đối chiếu điều kiện', 'solving and checking conditions', 'm9qp-p1 m9qp-p2 m9qp-p5 m9qp-p6 m9qp-a2 m9qp-a3'),
     S('m9-fq-relative', 'm9-frequency', 'tần số và tần số tương đối', 'frequency and relative frequency', 'm9fq-chk-1 m9fq-p2 m9fq-p3 m9fq-p6 m9fq-a2'),
-    S('m9-fq-grouped', 'm9-frequency', 'mẫu số liệu ghép nhóm', 'grouped data', 'm9fq-chk-2 m9fq-p1 m9fq-p4 m9fq-p5 m9fq-a1 m9fq-a3')
+    S('m9-fq-grouped', 'm9-frequency', 'mẫu số liệu ghép nhóm', 'grouped data', 'm9fq-chk-2 m9fq-p1 m9fq-p4 m9fq-p5 m9fq-a1 m9fq-a3'),
+    S('m9-ss-space', 'm9-sample-space', 'phép thử và không gian mẫu', 'experiments and sample spaces', 'm9ss-w1 m9ss-p1 m9ss-p5 m9ss-p6 m9ss-a3'),
+    S('m9-ss-prob', 'm9-sample-space', 'tính xác suất của biến cố', 'computing the probability of an event', 'm9ss-w2 m9ss-p2 m9ss-p3 m9ss-p4 m9ss-a1 m9ss-a2'),
+    S('m9-cic-circum', 'm9-circum-incircle', 'đường tròn ngoại tiếp tam giác', 'the circumcircle of a triangle', 'm9cic-w1 m9cic-p3 m9cic-p4 m9cic-a2 m9cic-a3'),
+    S('m9-cic-in', 'm9-circum-incircle', 'đường tròn nội tiếp tam giác', 'the incircle of a triangle', 'm9cic-w2 m9cic-p1 m9cic-p2 m9cic-p5 m9cic-p6 m9cic-a1'),
+    S('m9-cq-angles', 'm9-cyclic-quad', 'tổng hai góc đối của tứ giác nội tiếp', 'opposite angles of a cyclic quadrilateral', 'm9cq-w2 m9cq-p1 m9cq-p4 m9cq-p5 m9cq-a2 m9cq-a3'),
+    S('m9-cq-shapes', 'm9-cyclic-quad', 'hình nội tiếp được và bán kính', 'shapes that are cyclic and their radius', 'm9cq-w1 m9cq-p2 m9cq-p3 m9cq-p6 m9cq-a1'),
+    S('m9-rp-angles', 'm9-regular-polygons', 'đa giác đều và số đo góc', 'regular polygons and their angles', 'm9rp-w1 m9rp-p4 m9rp-p5 m9rp-a1 m9rp-a3'),
+    S('m9-rp-rotate', 'm9-regular-polygons', 'phép quay giữ nguyên đa giác đều', 'rotations that keep a regular polygon', 'm9rp-w2 m9rp-p1 m9rp-p2 m9rp-p3 m9rp-p6 m9rp-a2')
   ];
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),

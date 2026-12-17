@@ -934,6 +934,22 @@ KL.defineManifest({
     { id: 'm9-frequency', grade: 9, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Tần số, tần số tương đối và mẫu số liệu ghép nhóm', en: 'Frequency, relative frequency and grouped data' },
       ref: { vi: 'Toán 9 tập hai · Chương VII Bài 22–24', en: 'Math 9 Volume 2 · Chapter VII Lessons 22–24' },
-      prerequisites: [], related: ['m8-data-charts'] }
+      prerequisites: [], related: ['m8-data-charts'] },
+    { id: 'm9-sample-space', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Phép thử ngẫu nhiên, không gian mẫu và xác suất của biến cố', en: 'Random experiments, sample spaces and probability' },
+      ref: { vi: 'Toán 9 tập hai · Chương VIII Bài 25–26', en: 'Math 9 Volume 2 · Chapter VIII Lessons 25–26' },
+      prerequisites: [], related: ['m8-probability'] },
+    { id: 'm9-circum-incircle', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Đường tròn ngoại tiếp và đường tròn nội tiếp tam giác', en: 'Circumcircle and incircle of a triangle' },
+      ref: { vi: 'Toán 9 tập hai · Chương IX Bài 28', en: 'Math 9 Volume 2 · Chapter IX Lesson 28' },
+      prerequisites: [], related: ['m9-line-circle', 'm9-inscribed-angles'] },
+    { id: 'm9-cyclic-quad', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Tứ giác nội tiếp', en: 'Cyclic quadrilaterals' },
+      ref: { vi: 'Toán 9 tập hai · Chương IX Bài 29', en: 'Math 9 Volume 2 · Chapter IX Lesson 29' },
+      prerequisites: ['m9-inscribed-angles'], related: ['m9-circum-incircle'] },
+    { id: 'm9-regular-polygons', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Đa giác đều và phép quay', en: 'Regular polygons and rotations' },
+      ref: { vi: 'Toán 9 tập hai · Chương IX Bài 30', en: 'Math 9 Volume 2 · Chapter IX Lesson 30' },
+      prerequisites: ['m9-circum-incircle'], related: [] }
   ]
 });
