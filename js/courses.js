@@ -184,7 +184,9 @@
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 9', en: 'Grade 9 biology' },
       chapters: [
         { title: { vi: 'Chương XI · Di truyền học Mendel', en: 'Chapter XI · Mendelian genetics' }, ids: ['b9-genetics-intro', 'b9-mendel', 'b9-dna-gene', 'b9-translation-mutation'] },
-        { title: { vi: 'Chương XII · Di truyền nhiễm sắc thể', en: 'Chapter XII · Chromosomal inheritance' }, ids: ['b9-chromosomes-division'] }
+        { title: { vi: 'Chương XII · Di truyền nhiễm sắc thể', en: 'Chapter XII · Chromosomal inheritance' }, ids: ['b9-chromosomes-division', 'b9-sex-linkage', 'b9-chromosome-mutation'] },
+        { title: { vi: 'Chương XIII · Di truyền học với con người và đời sống', en: 'Chapter XIII · Genetics, people and life' }, ids: ['b9-human-genetics'] },
+        { title: { vi: 'Chương XIV · Tiến hoá', en: 'Chapter XIV · Evolution' }, ids: ['b9-evolution'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },

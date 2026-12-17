@@ -1046,6 +1046,22 @@ KL.defineManifest({
     { id: 'b9-chromosomes-division', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
       title: { vi: 'Nhiễm sắc thể, nguyên phân và giảm phân', en: 'Chromosomes, mitosis and meiosis' },
       ref: { vi: 'KHTN 9 · Chương XII Bài 42–43', en: 'Science 9 · Chapter XII Lessons 42–43' },
-      prerequisites: ['b9-dna-gene'], related: [] }
+      prerequisites: ['b9-dna-gene'], related: [] },
+    { id: 'b9-sex-linkage', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Nhiễm sắc thể giới tính và di truyền liên kết', en: 'Sex chromosomes and genetic linkage' },
+      ref: { vi: 'KHTN 9 · Chương XII Bài 44–45', en: 'Science 9 · Chapter XII Lessons 44–45' },
+      prerequisites: ['b9-chromosomes-division'], related: [] },
+    { id: 'b9-chromosome-mutation', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Đột biến nhiễm sắc thể', en: 'Chromosome mutations' },
+      ref: { vi: 'KHTN 9 · Chương XII Bài 46', en: 'Science 9 · Chapter XII Lesson 46' },
+      prerequisites: ['b9-chromosomes-division'], related: ['b9-translation-mutation'] },
+    { id: 'b9-human-genetics', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Di truyền học với con người và công nghệ di truyền', en: 'Human genetics and genetic technology' },
+      ref: { vi: 'KHTN 9 · Chương XIII Bài 47–48', en: 'Science 9 · Chapter XIII Lessons 47–48' },
+      prerequisites: ['b9-chromosome-mutation'], related: [] },
+    { id: 'b9-evolution', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Tiến hoá và sự phát triển sự sống trên Trái Đất', en: 'Evolution and the development of life on Earth' },
+      ref: { vi: 'KHTN 9 · Chương XIV Bài 49–51', en: 'Science 9 · Chapter XIV Lessons 49–51' },
+      prerequisites: ['b9-genetics-intro'], related: [] }
   ]
 });

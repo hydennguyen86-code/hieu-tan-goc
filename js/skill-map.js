@@ -418,7 +418,15 @@
     S('b9-tm-translation', 'b9-translation-mutation', 'mã di truyền, dịch mã, gene đến tính trạng', 'genetic code, translation, gene to trait', 'b9tm-c1 b9tm-p1 b9tm-p2 b9tm-p4 b9tm-p6'),
     S('b9-tm-mutation', 'b9-translation-mutation', 'đột biến gene: dạng, nguyên nhân, ý nghĩa', 'gene mutations: types, causes, significance', 'b9tm-c2 b9tm-p3 b9tm-p5 b9tm-a1 b9tm-a2 b9tm-a3'),
     S('b9-cd-chromosomes', 'b9-chromosomes-division', 'nhiễm sắc thể và bộ nhiễm sắc thể', 'chromosomes and chromosome sets', 'b9cd-c1 b9cd-p2 b9cd-p5'),
-    S('b9-cd-division', 'b9-chromosomes-division', 'nguyên phân và giảm phân', 'mitosis and meiosis', 'b9cd-c2 b9cd-p1 b9cd-p3 b9cd-p4 b9cd-p6 b9cd-a1 b9cd-a2 b9cd-a3')
+    S('b9-cd-division', 'b9-chromosomes-division', 'nguyên phân và giảm phân', 'mitosis and meiosis', 'b9cd-c2 b9cd-p1 b9cd-p3 b9cd-p4 b9cd-p6 b9cd-a1 b9cd-a2 b9cd-a3'),
+    S('b9-sl-sex', 'b9-sex-linkage', 'NST giới tính và xác định giới tính', 'sex chromosomes and sex determination', 'b9sl-c1 b9sl-p1 b9sl-p2 b9sl-p3 b9sl-p6 b9sl-a1 b9sl-a2 b9sl-a3'),
+    S('b9-sl-linkage', 'b9-sex-linkage', 'di truyền liên kết', 'genetic linkage', 'b9sl-c2 b9sl-p4 b9sl-p5'),
+    S('b9-cm-types', 'b9-chromosome-mutation', 'các dạng đột biến NST', 'types of chromosome mutation', 'b9cm-c1 b9cm-c2 b9cm-p1 b9cm-p3 b9cm-p4 b9cm-p5'),
+    S('b9-cm-roles', 'b9-chromosome-mutation', 'nguyên nhân, tác hại và vai trò của đột biến NST', 'causes, harm and uses of chromosome mutation', 'b9cm-p2 b9cm-p6 b9cm-a1 b9cm-a2 b9cm-a3'),
+    S('b9-hg-human', 'b9-human-genetics', 'bệnh, tật di truyền ở người và phòng tránh', 'inherited diseases and prevention', 'b9hg-c1 b9hg-p1 b9hg-p3 b9hg-p4 b9hg-p6 b9hg-a3'),
+    S('b9-hg-tech', 'b9-human-genetics', 'công nghệ di truyền và ứng dụng', 'genetic technology and its uses', 'b9hg-c2 b9hg-p2 b9hg-p5 b9hg-a1 b9hg-a2'),
+    S('b9-ev-selection', 'b9-evolution', 'chọn lọc tự nhiên, nhân tạo và cơ chế tiến hoá', 'natural and artificial selection, evolution', 'b9ev-c1 b9ev-p1 b9ev-p2 b9ev-p3 b9ev-p5 b9ev-a1 b9ev-a2 b9ev-a3'),
+    S('b9-ev-history', 'b9-evolution', 'phát sinh sự sống và loài người', 'origin of life and of humans', 'b9ev-c2 b9ev-p4 b9ev-p6')
   ];
 
   var ly8 = [
