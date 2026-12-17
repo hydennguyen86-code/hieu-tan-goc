@@ -886,6 +886,22 @@ KL.defineManifest({
     { id: 'm6-shapes', grade: 6, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Hình phẳng trong thực tiễn: chu vi và diện tích', en: 'Plane shapes in real life: perimeter and area' },
       ref: { vi: 'Toán 6 · Chương IV Bài 18–20', en: 'Math 6 · Chapter IV Lessons 18–20' },
-      prerequisites: [], related: ['m6-symmetry', 'm5-area-units'] }
+      prerequisites: [], related: ['m6-symmetry', 'm5-area-units'] },
+    { id: 'm6-fraction-ops', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Phép tính với phân số và hai bài toán về phân số', en: 'Operations with fractions and two fraction problems' },
+      ref: { vi: 'Toán 6 · Chương VI Bài 25–27', en: 'Math 6 · Chapter VI Lessons 25–27' },
+      prerequisites: ['m6-fractions'], related: ['m6-percent'] },
+    { id: 'm6-decimals', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Số thập phân, tính toán, làm tròn và ước lượng', en: 'Decimals: computing, rounding and estimating' },
+      ref: { vi: 'Toán 6 · Chương VII Bài 28–30', en: 'Math 6 · Chapter VII Lessons 28–30' },
+      prerequisites: ['m6-fractions'], related: ['m5-decimals', 'm6-percent'] },
+    { id: 'm6-lines', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Điểm, đường thẳng, tia, đoạn thẳng, trung điểm', en: 'Points, lines, rays, segments and midpoints' },
+      ref: { vi: 'Toán 6 · Chương VIII Bài 32–35', en: 'Math 6 · Chapter VIII Lessons 32–35' },
+      prerequisites: [], related: [] },
+    { id: 'm6-angles', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Góc và số đo góc', en: 'Angles and measuring angles' },
+      ref: { vi: 'Toán 6 · Chương VIII Bài 36–37', en: 'Math 6 · Chapter VIII Lessons 36–37' },
+      prerequisites: ['m6-lines'], related: ['m7-angles'] }
   ]
 });

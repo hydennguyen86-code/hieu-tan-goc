@@ -128,8 +128,9 @@
         { title: { vi: 'Chương III · Số nguyên', en: 'Chapter III · Integers' }, ids: ['m6-integers', 'm6-integer-ops'] },
         { title: { vi: 'Chương IV · Một số hình phẳng trong thực tiễn', en: 'Chapter IV · Plane shapes in real life' }, ids: ['m6-shapes'] },
         { title: { vi: 'Chương V · Tính đối xứng của hình phẳng trong tự nhiên', en: 'Chapter V · Symmetry in nature' }, ids: ['m6-symmetry'] },
-        { title: { vi: 'Chương VI · Phân số', en: 'Chapter VI · Fractions' }, ids: ['m6-fractions'] },
-        { title: { vi: 'Chương VII · Số thập phân', en: 'Chapter VII · Decimals' }, ids: ['m6-percent'] }
+        { title: { vi: 'Chương VI · Phân số', en: 'Chapter VI · Fractions' }, ids: ['m6-fractions', 'm6-fraction-ops'] },
+        { title: { vi: 'Chương VII · Số thập phân', en: 'Chapter VII · Decimals' }, ids: ['m6-decimals', 'm6-percent'] },
+        { title: { vi: 'Chương VIII · Những hình hình học cơ bản', en: 'Chapter VIII · Basic geometric figures' }, ids: ['m6-lines', 'm6-angles'] }
       ] },
     { id: 'vatly6', grade: 6, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 6', en: 'Grade 6 physics' },
