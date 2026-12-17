@@ -125,12 +125,16 @@
     return out;
   }
 
-  /* ---------- picture (decorative; the words never sit on it). The drawing itself is js/htg2-art.js ---------- */
-  function art(grade) {
-    if (!KL.htg2Art) return null;
-    var box = h('div.htg-art', { 'aria-hidden': 'true' });
-    box.innerHTML = '<svg viewBox="0 0 550 330" focusable="false" preserveAspectRatio="xMaxYMax meet">' + KL.htg2Art(grade) + '</svg>';
-    return box;
+  /* ---------- picture (decorative: alt="", words never sit on it). The shared picture library is js/tranh.js:
+   * the suggested lesson's own picture, else its topic's, else the subject's for this age, else a light SVG. ---------- */
+  function lessonOf(pl) {
+    var sk = pl.tip.skill ? T.skill(pl.tip.skill) : null;
+    return pl.lesson || pl.tip.lesson || (sk && !sk.fallback ? sk.lesson : null) || null;
+  }
+  function artPick(p, pl) {
+    if (!KL.tranh) return null;
+    var c = KL.courses && KL.courses.get ? KL.courses.get(pl.course) : null;
+    return KL.tranh.pick({ lesson: lessonOf(pl), subject: c && c.subjects ? c.subjects[0] : null, grade: p.grade });
   }
 
   /* ---------- the hero ---------- */
@@ -162,7 +166,9 @@
       pl.check ? h('a.htg-link', { href: pl.check.href, 'data-act': pl.kind === 'explore' && pl.tip.kind === 'where' ? 'today-go' : 'today-where' },
         bi(B('Con đang ở đâu? Kiểm tra đầu vào ' + pl.label.vi + ', ' + pl.check.n + ' câu (tùy chọn)', 'Where are you now? ' + pl.label.en + ' start check, ' + pl.check.n + ' questions (optional)'), 'span', pl.kind === 'explore' ? 'today-reason' : null)) : null
     ]);
-    var section = h('section.htg-hero', { 'data-view': 'today', 'data-kind': pl.tip.kind, 'data-hero': pl.kind, 'data-skill': pl.tip.skill || null, 'data-course': course }, [intro, art(p.grade)]);
+    var pic = artPick(p, pl);
+    var section = h('section.htg-hero', { 'data-view': 'today', 'data-kind': pl.tip.kind, 'data-hero': pl.kind, 'data-skill': pl.tip.skill || null, 'data-course': course,
+      'data-lesson': lessonOf(pl), style: pic ? '--htg-hero:' + pic.bg : null }, [intro, pic ? KL.tranh.el(pic) : null]);
     return { el: section, plan: pl };
   }
   var GO = { where: B('Bắt đầu kiểm tra', 'Start the check'), skill: B('Luyện ngay', 'Practise now'), mix: B('Ôn trộn', 'Mixed re-check'),
