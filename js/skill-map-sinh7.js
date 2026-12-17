@@ -170,7 +170,12 @@
     'exam:khtn7-t5': T({ 'b7-gr-define': 'k7-bean-table', 'b7-gr-factors': 'k7-fair-test',
       'b7-rp-asexual': 'k7-asexual k7-kalanchoe k7-hydra k7-starfish k7-drone k7-cassava k7-keep-variety',
       'b7-rp-flower': 'k7-flower-3 k7-ovule k7-fruit k7-pollination k7-bisexual k7-hand-pollinate k7-spray',
-      'b7-rp-control': 'k7-internal k7-sexual-adv k7-dragonfruit k7-carp', 'b7-wb-organs': 'k7-run', 'b7-wb-whole': 'k7-drought' })
+      'b7-rp-control': 'k7-internal k7-sexual-adv k7-dragonfruit k7-carp', 'b7-wb-organs': 'k7-run', 'b7-wb-whole': 'k7-drought' }),
+    /* Ôn cuối năm KHTN 7 (exams/khtn7-hk2.js): phần Sinh, theo "xem lại" của đề. */
+    'exam:khtn7-hk2': T({ 'b7-mt-energy': 'hk7-05', 'b7-ps-equation': 'hk7-06', 'b7-ps-factors': 'hk7-07', 'b7-resp-link': 'hk7-08',
+      'b7-resp-process': 'hk7-09 hk7-10', 'b7-ae-gas': 'hk7-11', 'b7-wn-water': 'hk7-12 hk7-15', 'b7-pt-vessels': 'hk7-13', 'b7-pt-stomata': 'hk7-14',
+      'b7-cu-plant': 'hk7-16', 'b7-cu-behaviour': 'hk7-17', 'b7-gr-define': 'hk7-18', 'b7-gr-factors': 'hk7-19', 'b7-rp-asexual': 'hk7-20',
+      'b7-rp-control': 'hk7-21 hk7-22', 'b7-wb-whole': 'hk7-23', 'b7-wb-organs': 'hk7-24' })
   };
   M.tags = M.tags || {};
   Object.keys(examTags).forEach(function (exam) {

@@ -121,8 +121,13 @@ async function takeExam(page, viewport, examId, opts) {
       check(/Mở từ ngày 1\/1\/2027/.test(await page.locator('[data-mock-month="1"]').innerText()), 'locked row tells the opening date');
       check(await page.locator('.mock-row-planned').count() === 0, 'every month has its test written');
       for (const m of [2, 3, 4, 5]) check(await page.locator('[data-mock-month="' + m + '"][data-mock-status="locked"]').count() === 1, 'month ' + m + ' is locked in December');
-      check(await page.locator('[data-mock-final][data-mock-status="locked"]').count() === 1, 'the end-of-year review row is locked in December');
-      check(/Ôn cuối năm/.test(await page.locator('[data-mock-final]').innerText()) && /Mở từ ngày 1\/5\/2027/.test(await page.locator('[data-mock-final]').innerText()), 'end-of-year row label and opening date');
+      check(await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, 'the end-of-year review row is locked in December');
+      check(/Ôn cuối năm/.test(await page.locator('[data-mock-final="1"]').innerText()) && /Mở từ ngày 1\/5\/2027/.test(await page.locator('[data-mock-final="1"]').innerText()), 'end-of-year row label and opening date')
+      {   // Ôn giữa học kỳ 2 (final: 'mid', exams/<môn>-ghk2.js): its own row before the end-of-year one, opens with March
+        const mid = page.locator('[data-mock-final="mid"]');
+        check(await mid.count() === 1 && /Ôn giữa học kỳ 2/.test(await mid.innerText()) && /Mở từ ngày 1\/3\/2027/.test(await mid.innerText()), 'mid-semester row label and opening date');
+        check(await page.evaluate(() => { const r = [...document.querySelectorAll('[data-mock-final]')].map((e) => e.getAttribute('data-mock-final')); return r.join() === 'mid,1'; }), 'mid-semester row comes before the end-of-year row');
+      };
       check(await page.locator('[data-mock-month]').count() === 5, 'still exactly five monthly rows');
       if (shots) await L.shot(page, 'mock-subject-locked-' + kid.grade + '-' + viewport);
       // 2. January 15th 2027: open, take both tests of this grade

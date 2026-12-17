@@ -2,7 +2,7 @@
 
 Mỗi tháng một đề có tính giờ cho 4 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 4 môn. Toán 3 và Toán 7 có thêm đề **Ôn cuối năm** (xem mục dưới).
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 4 môn. Cả 4 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
 
 ## Lịch chia chương theo tháng
 
@@ -73,12 +73,14 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 
 ### Ôn cuối năm (cuối học kỳ 2)
 
-Hai đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên trang môn học, đề hiện thành một hàng riêng **"Ôn cuối năm · Cuối học kỳ 2"** sau Tháng 5, mở cùng ngày với đề tháng 5 (1/5/2027); bố mẹ bật "Mở sớm" thì mở trước được như đề tháng. Dữ liệu: `final: true`, `month: 5` (`KL.mockExams.finals`; `forCourse` vẫn chỉ trả 5 tháng).
+Bốn đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên trang môn học, đề hiện thành một hàng riêng **"Ôn cuối năm · Cuối học kỳ 2"** sau Tháng 5, mở cùng ngày với đề tháng 5 (1/5/2027); bố mẹ bật "Mở sớm" thì mở trước được như đề tháng. Dữ liệu: `final: true`, `month: 5` (`KL.mockExams.finals`; `forCourse` vẫn chỉ trả 5 tháng).
 
 | Đề | Số câu | Thời gian | Điểm |
 |---|---|---|---|
 | Toán 3 (`toan3-hk2`) | 20 câu trắc nghiệm, chia 8 phần theo Chủ đề 8–15; 7 câu có hình (hình chữ nhật 9 cm × 5 cm trên lưới, tấm bìa 12 cm × 7 cm cắt hình vuông 4 cm, đồng hồ 8 giờ 45 phút, hộp sữa 36 000 đồng và tờ 50 000 đồng, hai bảng số liệu theo tổ, hộp 5 bi đỏ) | 35 phút | 10 điểm trắc nghiệm |
+| Tự nhiên và Xã hội 3 (`tnxh3-hk2`) | 20 câu trắc nghiệm, chia 3 phần theo Chủ đề 4–6 (thực vật và động vật; con người và sức khoẻ; Trái Đất và bầu trời), 8 câu có hình (hoa đổi màu, ếch và rùa, sơ đồ tiêu hoá, đường đi của máu, sơ đồ thần kinh, sân trường có phương, quả địa cầu 5 đới, ngày và đêm). Gemini soạn theo các bài TNXH 3 của app, Claude kiểm | 35 phút | 10 điểm |
 | Toán 7 (`toan7-hk2`) | 25 câu trắc nghiệm, chia 5 phần theo Chương VI–X (Phần 4 có thêm `m7-gr-canal`, đo bề rộng kênh bằng tam giác bằng nhau, của bài Hình học trong thực tiễn) + 3 bài tự luận (chia theo tỉ lệ 4 : 5 : 6; cộng đa thức rồi tìm nghiệm; so sánh cạnh khi biết hai góc). 8 hình: vòng quay 8 ô, tam giác 80°–60°–40°, trọng tâm trên trung tuyến, đường vuông góc và hai đường xiên HB = 4 cm, HC = 7 cm, hình lập phương, hình hộp 8 × 5 × 4, lăng trụ đứng tam giác 2 m – 1,5 m – 2,5 m dài 3 m, tam giác 70°–50° của bài tự luận 3, và từ 12/2026 thêm hình đo bề rộng kênh (9 hình) | 60 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm; lời giải ghi điểm từng ý 0,25 / 0,5) |
+| KHTN 7 (`khtn7-hk2`) | 24 câu trắc nghiệm, chia 5 phần theo Chương VI–X (Từ; trao đổi chất, quang hợp, hô hấp; trao đổi khí, nước, chất dinh dưỡng; cảm ứng, sinh trưởng; sinh sản, cơ thể thống nhất), 6 câu có hình (hai nam châm, sơ đồ quang hợp, hai dòng mạch, vòng đời ếch, sơ đồ hợp tử…) + 3 bài tự luận (nam châm điện; quang hợp và hô hấp; điều khiển sinh trưởng, sinh sản). Gemini soạn, Claude đối chiếu SGK KHTN 7 | 60 phút | 7 điểm trắc nghiệm + 3 điểm tự luận |
 
 - Chữ chép y nguyên từ bản Gemini đã kiểm (mọi đáp án đúng, mỗi lựa chọn sai bắt một lỗi). Chỉ bỏ "Đúng rồi!", "Chính xác!", "Correct!" ở đầu phản hồi của lựa chọn đúng vì app đã có tiêu đề "Đúng rồi!". Dòng "lỗi" của từng lựa chọn sai, lời giải từng bước của câu trắc nghiệm (chỉ có tiếng Việt) và đáp số bài tự luận để ở chú thích trong tệp đề, không hiện trong app.
 - Mỗi câu có link **Xem lại bài** (theo dòng "xem lại" của nguồn) và được gắn kỹ năng trong `js/skill-map.js`, nên kết quả có nút "Luyện phần này".

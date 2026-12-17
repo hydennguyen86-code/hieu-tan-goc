@@ -63,3 +63,24 @@ module.exports = { longestShare, LIMIT };
     }
   }
 }
+
+/* Đề ôn học kỳ tự soạn (KL.semesterExams có câu riêng, không mượn bài học): cùng luật, xét riêng vi và en. */
+{
+  const { KL: S, run } = load({ lessons: true });
+  ['js/quick-gold.js', 'js/courses.js', 'js/components.js', 'js/semester-math7.js', 'js/semester-toan3.js', 'js/semester-tnxh3.js'].forEach(run);
+  for (const key of ['math3', 'tnxh3']) {
+    const exam = S.semesterExams[key];
+    for (const lang of ['vi', 'en']) {
+      test('semester exam ' + key + ' (' + lang + '): the correct option is not usually the longest', () => {
+        let n = 0; const hits = [];
+        (typeof exam.groups === 'function' ? exam.groups() : exam.groups).forEach((g) => g.items.forEach(({ question: q }) => {
+          if (!q || q.type !== 'mcq' || q.options.length < 3) return;
+          n++;
+          const len = q.options.map((o) => o.text[lang].length), c = q.options.findIndex((o) => o.correct), max = Math.max(...len);
+          if (len[c] === max && len.filter((l) => l === max).length === 1) hits.push(q.id);
+        }));
+        assert.ok(hits.length / n <= LIMIT, `${key} ${lang}: correct option is the longest in ${hits.length}/${n} questions: ${hits.join(', ')}`);
+      });
+    }
+  }
+}

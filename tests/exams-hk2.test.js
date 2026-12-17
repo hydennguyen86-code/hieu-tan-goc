@@ -84,10 +84,12 @@ test('"Ôn cuối năm" is its own row after May; the five monthly rows are unch
     assert.deepEqual([...rows.map((r) => r.month)], [1, 2, 3, 4, 5]);
     assert.deepEqual([...rows.map((r) => r.exam && r.exam.id)], [1, 2, 3, 4, 5].map((m) => course + '-t' + m));
   }
-  assert.deepEqual(JSON.parse(JSON.stringify(M.finals('toan3').map((r) => [r.exam.id, r.final, r.month]))), [[ID3, true, 5]]);
-  assert.deepEqual(JSON.parse(JSON.stringify(M.finals('toan7').map((r) => r.exam.id))), [ID7]);
-  assert.equal(M.finals("tnxh3").length, 0); assert.equal(M.finals("khtn7").length, 0);
-  assert.equal(M.finals('toan7')[0].scope, M.get(ID7).scope);
+  assert.deepEqual(JSON.parse(JSON.stringify(M.finals('toan3').map((r) => [r.exam.id, r.final, r.month]))), [['toan3-ghk2', true, 3], [ID3, true, 5]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(M.finals('toan7').map((r) => r.exam.id))), ['toan7-ghk2', ID7]);
+  assert.deepEqual(JSON.parse(JSON.stringify(M.finals('tnxh3').map((r) => [r.exam.id, r.final, r.month]))), [['tnxh3-ghk2', true, 3], ['tnxh3-hk2', true, 5]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(M.finals('khtn7').map((r) => [r.exam.id, r.final, r.month]))), [['khtn7-ghk2', true, 3], ['khtn7-hk2', true, 5]]);
+  assert.equal(M.finals('toan7')[1].scope, M.get(ID7).scope);
+  assert.equal(M.finals('toan7')[0].mid, true);
 });
 
 test('the end-of-year tests open with May (1/5/2027); parents can open them early', () => {
@@ -236,4 +238,33 @@ test('toan7-hk2: the other answers and the written solutions recomputed', () => 
     const sum = Array.from(w.solution.vi.matchAll(/\((\d+),(\d+) điểm\)/g)).reduce((s, m) => s + Number(m[1] + '.' + m[2]), 0);
     near(sum, w.points, 1e-9, w.id + ' step points add up');
   }
+});
+
+test("final: 'mid' (Ôn giữa học kỳ 2) hợp lệ, xếp trước Ôn cuối năm", () => {
+  const e = JSON.parse(JSON.stringify(M.get(ID7)));
+  e.final = 'mid'; e.month = 3;
+  assert.equal(M.validate(e).filter((x) => /final/.test(x)).length, 0);
+});
+
+/* ---------- Ôn giữa học kỳ 2 (LO-37, LO-38): đáp số tính lại ---------- */
+test('Ôn giữa học kỳ 2: đúng một đáp án, review là bài HK2 cùng lớp, đáp số Toán tính lại được', () => {
+  for (const id of ['toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2']) {
+    const e = M.get(id);
+    assert.equal(e.final, 'mid'); assert.equal(e.month, 3);
+    assert.equal(M.validate(e).length, 0, id);
+    M.items(e).forEach((it) => {
+      assert.equal(it.question.options.filter((o) => o.correct).length, 1, id + '/' + it.key);
+      if (it.review) assert.equal(KL.nodes[it.review].grade, e.grade, id + '/' + it.key);
+    });
+  }
+  const right = (id, n) => M.items(M.get(id))[n - 1].question.options.find((o) => o.correct).text.vi;
+  assert.match(right('toan3-ghk2', 14), new RegExp(String(4638 + 2594).replace(/(\d)(\d{3})$/, '$1 $2')));
+  assert.match(right('toan3-ghk2', 15), new RegExp(String(8304 - 3758).replace(/(\d)(\d{3})$/, '$1 $2')));
+  assert.match(right('toan3-ghk2', 16), new RegExp(String(1408 * 6).replace(/(\d)(\d{3})$/, '$1 $2')));
+  assert.match(right('toan3-ghk2', 17), new RegExp(Math.floor(4827 / 6) + ' \\(dư ' + 4827 % 6));
+  assert.match(right('toan3-ghk2', 19), new RegExp(String(1350 * 4).replace(/(\d)(\d{3})$/, '$1 $2')));
+  assert.match(right('toan7-ghk2', 6), new RegExp(45 / 3 * 7 + ' kg'));
+  assert.match(right('toan7-ghk2', 11), new RegExp(40 * 3 / 60 + ' giờ'));
+  assert.match(right('toan7-ghk2', 12), new RegExp(8 * 6 / 4 - 8 + ' công nhân'));
+  assert.match(right('toan7-ghk2', 17), new RegExp('^' + (2 * 4 - 3 * 3 + 1) + '$'));
 });
