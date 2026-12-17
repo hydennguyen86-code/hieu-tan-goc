@@ -902,6 +902,14 @@ KL.defineManifest({
     { id: 'm6-angles', grade: 6, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Góc và số đo góc', en: 'Angles and measuring angles' },
       ref: { vi: 'Toán 6 · Chương VIII Bài 36–37', en: 'Math 6 · Chapter VIII Lessons 36–37' },
-      prerequisites: ['m6-lines'], related: ['m7-angles'] }
+      prerequisites: ['m6-lines'], related: ['m7-angles'] },
+    { id: 'm6-data', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Thu thập dữ liệu, bảng thống kê và biểu đồ cột', en: 'Collecting data, tables and bar charts' },
+      ref: { vi: 'Toán 6 · Chương IX Bài 38–41', en: 'Math 6 · Chapter IX Lessons 38–41' },
+      prerequisites: [], related: ['m3-data-tables', 'm7-data'] },
+    { id: 'm6-chance', grade: 6, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Kết quả có thể, sự kiện và xác suất thực nghiệm', en: 'Outcomes, events and experimental probability' },
+      ref: { vi: 'Toán 6 · Chương IX Bài 42–43', en: 'Math 6 · Chapter IX Lessons 42–43' },
+      prerequisites: ['m6-data'], related: ['m7-probability'] }
   ]
 });

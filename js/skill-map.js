@@ -713,7 +713,11 @@
     S('m6-li-objects', 'm6-lines', 'điểm, đường thẳng, tia và tia đối', 'points, lines, rays and opposite rays', 'm6li-c1 m6li-p2 m6li-p3 m6li-a1'),
     S('m6-li-segments', 'm6-lines', 'đoạn thẳng, độ dài và trung điểm', 'segments, length and midpoints', 'm6li-p1 m6li-p4 m6li-p5 m6li-p6 m6li-a2 m6li-a3'),
     S('m6-an-kinds', 'm6-angles', 'góc, điểm trong góc và các loại góc', 'angles, interior points and kinds of angles', 'm6an-c1 m6an-p3 m6an-p4 m6an-a1 m6an-a3'),
-    S('m6-an-measure', 'm6-angles', 'đo và so sánh góc', 'measuring and comparing angles', 'm6an-p1 m6an-p2 m6an-p5 m6an-p6 m6an-a2')
+    S('m6-an-measure', 'm6-angles', 'đo và so sánh góc', 'measuring and comparing angles', 'm6an-p1 m6an-p2 m6an-p5 m6an-p6 m6an-a2'),
+    S('m6-da-collect', 'm6-data', 'dữ liệu, thu thập và kiểm tra tính hợp lí', 'data, collecting it and checking it makes sense', 'm6da-w1 m6da-p1 m6da-p5 m6da-p6 m6da-a3'),
+    S('m6-da-charts', 'm6-data', 'đọc biểu đồ tranh, cột và cột kép', 'reading picture, bar and double bar charts', 'm6da-p2 m6da-p3 m6da-p4 m6da-a1 m6da-a2'),
+    S('m6-ch-outcomes', 'm6-chance', 'kết quả có thể và sự kiện', 'possible outcomes and events', 'm6ch-w1 m6ch-p1 m6ch-p2 m6ch-a3'),
+    S('m6-ch-experimental', 'm6-chance', 'tính xác suất thực nghiệm', 'computing experimental probability', 'm6ch-p3 m6ch-p4 m6ch-p5 m6ch-p6 m6ch-a1 m6ch-a2')
   ];
   var ly6 = [
     S('p6-ms-tool', 'p6-measuring', 'chọn dụng cụ đo theo giới hạn đo và độ chia nhỏ nhất', 'choosing measuring tools by range and smallest division', 'c-ruler c-dial c-thermo p-units p-dcnn'),

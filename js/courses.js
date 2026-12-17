@@ -130,7 +130,8 @@
         { title: { vi: 'Chương V · Tính đối xứng của hình phẳng trong tự nhiên', en: 'Chapter V · Symmetry in nature' }, ids: ['m6-symmetry'] },
         { title: { vi: 'Chương VI · Phân số', en: 'Chapter VI · Fractions' }, ids: ['m6-fractions', 'm6-fraction-ops'] },
         { title: { vi: 'Chương VII · Số thập phân', en: 'Chapter VII · Decimals' }, ids: ['m6-decimals', 'm6-percent'] },
-        { title: { vi: 'Chương VIII · Những hình hình học cơ bản', en: 'Chapter VIII · Basic geometric figures' }, ids: ['m6-lines', 'm6-angles'] }
+        { title: { vi: 'Chương VIII · Những hình hình học cơ bản', en: 'Chapter VIII · Basic geometric figures' }, ids: ['m6-lines', 'm6-angles'] },
+        { title: { vi: 'Chương IX · Dữ liệu và xác suất thực nghiệm', en: 'Chapter IX · Data and experimental probability' }, ids: ['m6-data', 'm6-chance'] }
       ] },
     { id: 'vatly6', grade: 6, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 6', en: 'Grade 6 physics' },
