@@ -10,6 +10,7 @@ const FLOWS = [
   ['smoke', 'mở app, mở bài, đổi hồ sơ, 390 px'],
   ['today', '"Hôm nay học gì?": bắt đầu, học tiếp, luyện lỗi, hỏi lại sau 3 ngày, hai hồ sơ'],
   ['today-path', 'kiểm tra đầu vào, luyện kỹ năng, hỏi lại, ôn trộn, bài tiêu biểu (lớp 3, lớp 7)'],
+  ['htg2-home', 'Hiểu Tận Gốc 2.0 · Hôm nay: câu hỏi và nút chính trước khi cuộn, đổi môn, làm tiếp, quay về giao diện cũ'],
   ['today-report', 'nộp đề → luyện phần sai nhiều nhất, báo cáo bố mẹ, hồ sơ mới và cũ'],
   ['hoa7-bai-ngan', 'Hóa trị và công thức: ba bài đủ 7 bước và thao tác widget'],
   ['science8-path', 'Sinh học 8: đầu vào, luyện, ôn lại và báo cáo'],
