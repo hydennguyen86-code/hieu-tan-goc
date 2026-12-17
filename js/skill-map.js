@@ -724,7 +724,15 @@
     S('p6-sp-apply', 'p6-spring', 'vận dụng tính đàn hồi lò xo để đo khối lượng', 'applying spring elasticity to measure mass', 'a-apple a-marks a-overload a-elastic'),
     S('p6-mn-light', 'p6-moon', 'ánh sáng phản xạ từ Mặt Trăng và phân biệt với nhật, nguyệt thực', 'reflected moonlight vs shadows and eclipses', 'c-full-where p-shadow p-glow p-where'),
     S('p6-mn-phases', 'p6-moon', 'chu kì và thứ tự các pha của Mặt Trăng', 'lunar cycle and sequence of Moon phases', 'c-week-later p-order p-sort p-cycle p-half-wait p6-mn-whatif-slow-orbit'),
-    S('p6-mn-apply', 'p6-moon', 'nhận biết pha Mặt Trăng qua Trung thu, bình minh và mô hình', 'recognising Moon phases in daily life and models', 'a-mid-autumn a-dawn-crescent a-model')
+    S('p6-mn-apply', 'p6-moon', 'nhận biết pha Mặt Trăng qua Trung thu, bình minh và mô hình', 'recognising Moon phases in daily life and models', 'a-mid-autumn a-dawn-crescent a-model'),
+    S('p6-wg-concepts', 'p6-weight-gravity', 'khối lượng, trọng lượng, lực hấp dẫn', 'mass, weight and gravity', 'p6wg-w1 p6wg-w2 p6wg-p1 p6wg-p3 p6wg-p6 p6wg-a2'),
+    S('p6-wg-compute', 'p6-weight-gravity', 'tính trọng lượng từ khối lượng', 'computing weight from mass', 'p6wg-p2 p6wg-p4 p6wg-p5 p6wg-a1 p6wg-a3'),
+    S('p6-fd-friction', 'p6-friction-drag', 'lực ma sát nghỉ, trượt; có lợi, có hại', 'static and sliding friction; helpful and harmful', 'p6fd-w1 p6fd-w2 p6fd-p2 p6fd-p3 p6fd-p5 p6fd-a1 p6fd-a2'),
+    S('p6-fd-drag', 'p6-friction-drag', 'lực cản của nước và không khí', 'water and air resistance', 'p6fd-p1 p6fd-p4 p6fd-p6 p6fd-a3'),
+    S('p6-ef-transfer', 'p6-energy-forms', 'năng lượng và sự truyền năng lượng', 'energy and energy transfer', 'p6ef-w1 p6ef-w2 p6ef-p3 p6ef-p4 p6ef-p5'),
+    S('p6-ef-forms', 'p6-energy-forms', 'nhận biết các dạng năng lượng', 'recognising forms of energy', 'p6ef-p1 p6ef-p2 p6ef-p6 p6ef-a1 p6ef-a2 p6ef-a3'),
+    S('p6-es-convert', 'p6-energy-saving', 'chuyển hoá năng lượng và hao phí', 'energy conversion and waste', 'p6es-w1 p6es-p2 p6es-p3 p6es-p4 p6es-p5 p6es-p6'),
+    S('p6-es-renew', 'p6-energy-saving', 'năng lượng tái tạo và tiết kiệm năng lượng', 'renewable energy and saving energy', 'p6es-w2 p6es-p1 p6es-a1 p6es-a2 p6es-a3')
   ];
   var hoa6 = [
     S('c6-st-props', 'c6-states', 'đặc điểm ba thể rắn, lỏng, khí và tính nén được', 'properties of solids, liquids and gases', 'c-pump p-states p-syringe p-warm-up'),

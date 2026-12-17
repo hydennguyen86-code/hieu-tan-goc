@@ -135,7 +135,8 @@
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 6', en: 'Grade 6 physics' },
       chapters: [
         { title: { vi: 'Chương I · Các phép đo', en: 'Chapter I · Measurement' }, ids: ['p6-measuring'] },
-        { title: { vi: 'Chương VIII · Lực trong đời sống', en: 'Chapter VIII · Forces in everyday life' }, ids: ['p6-spring'] },
+        { title: { vi: 'Chương VIII · Lực trong đời sống', en: 'Chapter VIII · Forces in everyday life' }, ids: ['p6-spring', 'p6-weight-gravity', 'p6-friction-drag'] },
+        { title: { vi: 'Chương IX · Năng lượng', en: 'Chapter IX · Energy' }, ids: ['p6-energy-forms', 'p6-energy-saving'] },
         { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-moon'] }
       ] },
     { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',

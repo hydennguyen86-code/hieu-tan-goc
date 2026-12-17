@@ -918,6 +918,22 @@ KL.defineManifest({
     { id: 'b6-protists-fungi', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
       title: { vi: 'Nguyên sinh vật và nấm', en: 'Protists and fungi' },
       ref: { vi: 'KHTN 6 · Chương VII Bài 30, 32', en: 'Science 6 · Chapter VII Lessons 30, 32' },
-      prerequisites: ['b6-classification'], related: ['b6-bacteria'] }
+      prerequisites: ['b6-classification'], related: ['b6-bacteria'] },
+    { id: 'p6-weight-gravity', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Khối lượng, trọng lượng và lực hấp dẫn', en: 'Mass, weight and gravity' },
+      ref: { vi: 'KHTN 6 · Chương VIII Bài 43', en: 'Science 6 · Chapter VIII Lesson 43' },
+      prerequisites: ['p6-spring'], related: ['p6-measuring'] },
+    { id: 'p6-friction-drag', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Lực ma sát và lực cản của nước', en: 'Friction and water resistance' },
+      ref: { vi: 'KHTN 6 · Chương VIII Bài 44–45', en: 'Science 6 · Chapter VIII Lessons 44–45' },
+      prerequisites: ['p6-spring'], related: [] },
+    { id: 'p6-energy-forms', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Năng lượng, sự truyền năng lượng và một số dạng năng lượng', en: 'Energy, energy transfer and forms of energy' },
+      ref: { vi: 'KHTN 6 · Chương IX Bài 46–47', en: 'Science 6 · Chapter IX Lessons 46–47' },
+      prerequisites: [], related: ['p6-spring'] },
+    { id: 'p6-energy-saving', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Chuyển hoá năng lượng, năng lượng hao phí, tái tạo và tiết kiệm', en: 'Energy conversion, waste, renewables and saving energy' },
+      ref: { vi: 'KHTN 6 · Chương IX Bài 48–51', en: 'Science 6 · Chapter IX Lessons 48–51' },
+      prerequisites: ['p6-energy-forms'], related: ['c6-fuels-food'] }
   ]
 });
