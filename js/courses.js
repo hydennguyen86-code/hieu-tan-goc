@@ -150,9 +150,9 @@
     { id: 'sinhhoc6', grade: 6, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 6', en: 'Grade 6 biology' },
       chapters: [
-        { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division'] },
+        { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division', 'b6-lab-cells'] },
         { title: { vi: 'Chương VI · Từ tế bào đến cơ thể', en: 'Chapter VI · From cells to organisms' }, ids: ['b6-organisms'] },
-        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification', 'b6-bacteria', 'b6-viruses', 'b6-protists-fungi', 'b6-plants', 'b6-animals', 'b6-biodiversity'] }
+        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification', 'b6-bacteria', 'b6-viruses', 'b6-protists-fungi', 'b6-lab-microbes', 'b6-plants', 'b6-animals', 'b6-biodiversity', 'b6-lab-field'] }
       ] },
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
@@ -167,7 +167,7 @@
       chapters: [
         { title: { vi: 'Mở đầu · Dụng cụ, hoá chất, thuyết trình khoa học', en: 'Introduction · Lab equipment, chemicals, presenting science' }, ids: ['p9-lab-report'] },
         { title: { vi: 'Chương I · Năng lượng cơ học', en: 'Chapter I · Mechanical energy' }, ids: ['p9-mechanical-energy', 'p9-work-power'] },
-        { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction', 'p9-total-reflection-prism', 'p9-lenses'] },
+        { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction', 'p9-total-reflection-prism', 'p9-lenses', 'p9-lab-focal-length'] },
         { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-electric-power'] },
         { title: { vi: 'Chương IV · Điện từ', en: 'Chapter IV · Electromagnetism' }, ids: ['p9-induction-ac'] },
         { title: { vi: 'Chương V · Năng lượng với cuộc sống', en: 'Chapter V · Energy and life' }, ids: ['p9-energy-sources'] }

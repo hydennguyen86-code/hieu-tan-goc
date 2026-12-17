@@ -1070,6 +1070,22 @@ KL.defineManifest({
     { id: 'b9-dihybrid', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
       title: { vi: 'Lai hai cặp tính trạng và quy luật phân li độc lập', en: 'Dihybrid crosses and independent assortment' },
       ref: { vi: 'KHTN 9 · Chương XI Bài 37 (phần lai hai cặp tính trạng)', en: 'Science 9 · Chapter XI Lesson 37 (dihybrid crosses)' },
-      prerequisites: ['b9-mendel'], related: [] }
+      prerequisites: ['b9-mendel'], related: [] },
+    { id: 'b6-lab-cells', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Thực hành: quan sát tế bào, cơ thể đơn bào và đa bào', en: 'Practical: observing cells, single-celled and multicellular organisms' },
+      ref: { vi: 'KHTN 6 · Bài 21, 24 (thực hành)', en: 'Science 6 · Lessons 21, 24 (practicals)' },
+      prerequisites: ['p6-magnifier-microscope'], related: [] },
+    { id: 'b6-lab-microbes', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Thực hành: làm sữa chua, quan sát vi khuẩn, nguyên sinh vật và nấm', en: 'Practical: making yoghurt, observing bacteria, protists and fungi' },
+      ref: { vi: 'KHTN 6 · Bài 28, 31, 33 (thực hành)', en: 'Science 6 · Lessons 28, 31, 33 (practicals)' },
+      prerequisites: ['b6-bacteria', 'b6-protists-fungi'], related: [] },
+    { id: 'b6-lab-field', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Thực hành: nhận biết nhóm thực vật, động vật và tìm hiểu sinh vật ngoài thiên nhiên', en: 'Practical: identifying plant and animal groups, studying living things outdoors' },
+      ref: { vi: 'KHTN 6 · Bài 35, 37, 39 (thực hành)', en: 'Science 6 · Lessons 35, 37, 39 (practicals)' },
+      prerequisites: ['b6-plants', 'b6-animals'], related: [] },
+    { id: 'p9-lab-focal-length', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Thực hành: đo tiêu cự của thấu kính hội tụ', en: 'Practical: measuring the focal length of a converging lens' },
+      ref: { vi: 'KHTN 9 · Chương II Bài 9', en: 'Science 9 · Chapter II Lesson 9' },
+      prerequisites: ['p9-lenses'], related: [] }
   ]
 });

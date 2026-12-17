@@ -390,6 +390,8 @@
     S('b6-cd-process', 'b6-cell-division', 'sự lớn lên, phân chia tế bào và nối với cấu tạo tế bào', 'cell growth, division and link to cell parts', 'p-steps p-grow-or-divide p-connect-parts p-no-divide'),
     S('b6-cd-math', 'b6-cell-division', 'tính số tế bào sau các lần phân chia', 'calculating cell counts after repeated divisions', 'c-four p-six p-five p-reach'),
     S('b6-cd-meaning', 'b6-cell-division', 'ý nghĩa sinh sản tế bào trong lớn lên và hàn gắn vết thương', 'role of cell division in growth and healing', 'c-adult a-scratch a-breakfast a-soup'),
+    S('b6-lc-slide', 'b6-lab-cells', 'làm tiêu bản và lấy nét kính hiển vi', 'making slides and focusing a microscope', 'b6lc-c1 b6lc-p1 b6lc-p2 b6lc-p3 b6lc-a1 b6lc-a3'),
+    S('b6-lc-organisms', 'b6-lab-cells', 'nhận ra tế bào, cơ thể đơn bào và đa bào khi quan sát', 'recognising cells, single-celled and multicellular organisms', 'b6lc-c2 b6lc-p4 b6lc-p5 b6lc-p6 b6lc-a2'),
     S('b6-cf-ranks', 'b6-classification', 'bậc phân loại sinh vật và cách viết tên khoa học', 'taxonomic ranks and scientific naming', 'c-rank p-order p-error p-related'),
     S('b6-cf-kingdoms', 'b6-classification', 'năm giới sinh vật và nối với cấu tạo tế bào', 'five kingdoms of life and link to cell structure', 'p-kingdom p-bacteria a-names a-mushroom'),
     S('b6-cf-key', 'b6-classification', 'xây dựng và sử dụng khoá lưỡng phân', 'building and using dichotomous keys', 'c-split p-whatif p-split p-count a-walk'),
@@ -401,12 +403,16 @@
     S('b6-vi-roles', 'b6-viruses', 'vai trò của virus và phòng bệnh', 'roles of viruses and disease prevention', 'b6vi-w2 b6vi-p2 b6vi-p3 b6vi-p5 b6vi-a1 b6vi-a2 b6vi-a3'),
     S('b6-pf-protists', 'b6-protists-fungi', 'nguyên sinh vật và bệnh do chúng gây ra', 'protists and the diseases they cause', 'b6pf-w2 b6pf-p1 b6pf-p2 b6pf-p4 b6pf-a3'),
     S('b6-pf-fungi', 'b6-protists-fungi', 'nấm: đa dạng, vai trò và an toàn', 'fungi: diversity, roles and safety', 'b6pf-w1 b6pf-p3 b6pf-p5 b6pf-p6 b6pf-a1 b6pf-a2'),
+    S('b6-lm-yoghurt', 'b6-lab-microbes', 'làm sữa chua: nhiệt độ ủ và vai trò vi khuẩn lactic', 'making yoghurt: incubation temperature and lactic bacteria', 'b6lm-c2 b6lm-p1 b6lm-p2 b6lm-p3 b6lm-a1'),
+    S('b6-lm-observe', 'b6-lab-microbes', 'quan sát nguyên sinh vật, nấm và an toàn với mốc', 'observing protists and fungi safely', 'b6lm-c1 b6lm-p4 b6lm-p5 b6lm-p6 b6lm-a2 b6lm-a3'),
     S('b6-pl-groups', 'b6-plants', 'nhận biết các nhóm thực vật', 'recognising plant groups', 'b6pl-w1 b6pl-w2 b6pl-p1 b6pl-p2 b6pl-p3 b6pl-a3'),
     S('b6-pl-roles', 'b6-plants', 'vai trò và tác hại của thực vật', 'roles and harms of plants', 'b6pl-p4 b6pl-p5 b6pl-p6 b6pl-a1 b6pl-a2'),
     S('b6-an-groups', 'b6-animals', 'nhận biết các nhóm động vật', 'recognising animal groups', 'b6an-w1 b6an-w2 b6an-p1 b6an-p2 b6an-p3 b6an-p5'),
     S('b6-an-roles', 'b6-animals', 'vai trò và tác hại của động vật', 'roles and harms of animals', 'b6an-p4 b6an-p6 b6an-a1 b6an-a2 b6an-a3'),
     S('b6-bd-what', 'b6-biodiversity', 'đa dạng sinh học và nơi sống', 'biodiversity and habitats', 'b6bd-w1 b6bd-w2 b6bd-p1 b6bd-p2 b6bd-p4'),
-    S('b6-bd-protect', 'b6-biodiversity', 'vai trò và bảo vệ đa dạng sinh học', 'value and protection of biodiversity', 'b6bd-p3 b6bd-p5 b6bd-p6 b6bd-a1 b6bd-a2 b6bd-a3')
+    S('b6-bd-protect', 'b6-biodiversity', 'vai trò và bảo vệ đa dạng sinh học', 'value and protection of biodiversity', 'b6bd-p3 b6bd-p5 b6bd-p6 b6bd-a1 b6bd-a2 b6bd-a3'),
+    S('b6-lf-groups', 'b6-lab-field', 'nhận biết nhóm thực vật, động vật qua mẫu thật', 'identifying plant and animal groups from samples', 'b6lf-c1 b6lf-p5 b6lf-p6 b6lf-a2'),
+    S('b6-lf-fieldwork', 'b6-lab-field', 'dụng cụ, ghi chép và an toàn khi đi thực địa', 'tools, records and safety on field trips', 'b6lf-c2 b6lf-p1 b6lf-p2 b6lf-p3 b6lf-p4 b6lf-a1 b6lf-a3')
   ];
   var sinh9 = [
     S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green b9-men-whatif-parent-dominant'),
@@ -807,6 +813,8 @@
     S('p9-tr-prism', 'p9-total-reflection-prism', 'lăng kính, tán sắc, màu sắc', 'prisms, dispersion and colour', 'p9tr-c1 p9tr-p3 p9tr-p6 p9tr-a2 p9tr-a4'),
     S('p9-ln-rays', 'p9-lenses', 'thấu kính, đường truyền tia sáng, tính chất ảnh', 'lenses, ray paths and image properties', 'p9ln-c1 p9ln-p1 p9ln-p3 p9ln-p5 p9ln-p6 p9ln-a3'),
     S('p9-ln-magnifier', 'p9-lenses', 'kính lúp, số bội giác, đo tiêu cự', 'magnifiers, magnification and focal length', 'p9ln-p2 p9ln-p4 p9ln-a1 p9ln-a2 p9ln-a4'),
+    S('p9-lf-method', 'p9-lab-focal-length', 'các bước đo tiêu cự bằng cách đặt vật và màn đối xứng', 'steps to measure focal length with the symmetric method', 'p9lf-c1 p9lf-c2 p9lf-p1 p9lf-p2 p9lf-p5 p9lf-a2 p9lf-a3'),
+    S('p9-lf-compute', 'p9-lab-focal-length', 'tính tiêu cự từ số đo d và d phẩy', 'computing focal length from d and d prime', 'p9lf-p3 p9lf-p4 p9lf-p6 p9lf-a1'),
     S('p9-oh-law', 'p9-ohm', 'điện trở và định luật Ohm', 'resistance and Ohm’s law', 'p9oh-c1 p9oh-p4 p9oh-p6 p9oh-a1 p9oh-a2'),
     S('p9-oh-circuits', 'p9-ohm', 'đoạn mạch nối tiếp và song song', 'series and parallel circuits', 'p9oh-p1 p9oh-p2 p9oh-p3 p9oh-p5 p9oh-a3 p9oh-a4'),
     S('p9-ep-power', 'p9-electric-power', 'công suất điện', 'electric power', 'p9ep-c1 p9ep-p2 p9ep-p4 p9ep-p5 p9ep-p6'),
