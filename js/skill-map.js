@@ -696,7 +696,16 @@
     S('m6-fr-apply', 'm6-fractions', 'vận dụng phân số vào chia phần và thời gian', 'applying fractions to sharing and time', 'a-pizza a-time a-share'),
     S('m6-pc-def', 'm6-percent', 'tỉ số phần trăm và đổi giữa phần trăm, phân số, thập phân', 'percentages and converting forms', 'c-bike c-gift p-order p-units p-grid'),
     S('m6-pc-calc', 'm6-percent', 'tìm giá trị phần trăm của một số và tìm số khi biết phần trăm', 'finding percent of a number and the whole', 'p-updown p-two-problems p-of p-whole m6-pc-whatif-whole'),
-    S('m6-pc-apply', 'm6-percent', 'vận dụng phần trăm vào giảm giá, so sánh cửa hàng và lãi suất', 'applying percentages to discounts and interest', 'a-shoes a-two-shops a-wins a-interest')
+    S('m6-pc-apply', 'm6-percent', 'vận dụng phần trăm vào giảm giá, so sánh cửa hàng và lãi suất', 'applying percentages to discounts and interest', 'a-shoes a-two-shops a-wins a-interest'),
+    S('m6-st-sets', 'm6-sets', 'tập hợp: phần tử, kí hiệu và hai cách viết', 'sets: elements, symbols and two ways to describe', 'm6st-c1 m6st-p1 m6st-a2'),
+    S('m6-st-numbers', 'm6-sets', 'ghi số tự nhiên, số La Mã và thứ tự', 'writing natural numbers, Roman numerals and order', 'm6st-p2 m6st-p3 m6st-p4 m6st-p5 m6st-p6 m6st-a1 m6st-a3'),
+    S('m6-wo-props', 'm6-whole-ops', 'tính chất phép cộng, phép nhân để tính nhanh', 'using properties of addition and multiplication', 'm6wo-p1 m6wo-p5 m6wo-p6 m6wo-a2'),
+    S('m6-wo-divide', 'm6-whole-ops', 'phép trừ, phép chia hết và chia có dư', 'subtraction, exact division and division with remainder', 'm6wo-c1 m6wo-p2 m6wo-p3 m6wo-p4 m6wo-a1 m6wo-a3'),
+    S('m6-io-brackets', 'm6-integer-ops', 'quy tắc dấu ngoặc', 'the bracket rule', 'm6io-c1 m6io-p2 m6io-p5'),
+    S('m6-io-multiply', 'm6-integer-ops', 'nhân số nguyên và quy tắc dấu', 'multiplying integers and sign rules', 'm6io-p1 m6io-p4 m6io-a1 m6io-a2'),
+    S('m6-io-divisors', 'm6-integer-ops', 'chia hết, ước và bội trong số nguyên', 'divisibility, divisors and multiples of integers', 'm6io-p3 m6io-p6 m6io-a3'),
+    S('m6-sh-kinds', 'm6-shapes', 'nhận biết hình phẳng theo cạnh, góc, đường chéo', 'recognising plane shapes by sides, angles and diagonals', 'm6sh-p3 m6sh-p4 m6sh-a2'),
+    S('m6-sh-measure', 'm6-shapes', 'chu vi và diện tích các hình phẳng', 'perimeter and area of plane shapes', 'm6sh-c1 m6sh-p1 m6sh-p2 m6sh-p5 m6sh-p6 m6sh-a1 m6sh-a3')
   ];
   var ly6 = [
     S('p6-ms-tool', 'p6-measuring', 'chọn dụng cụ đo theo giới hạn đo và độ chia nhỏ nhất', 'choosing measuring tools by range and smallest division', 'c-ruler c-dial c-thermo p-units p-dcnn'),

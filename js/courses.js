@@ -123,9 +123,10 @@
     { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 6', en: 'Grade 6 maths' },
       chapters: [
-        { title: { vi: 'Chương I · Tập hợp các số tự nhiên', en: 'Chapter I · Natural numbers' }, ids: ['m6-powers'] },
+        { title: { vi: 'Chương I · Tập hợp các số tự nhiên', en: 'Chapter I · Natural numbers' }, ids: ['m6-sets', 'm6-whole-ops', 'm6-powers'] },
         { title: { vi: 'Chương II · Tính chia hết trong tập hợp các số tự nhiên', en: 'Chapter II · Divisibility' }, ids: ['m6-divisibility', 'm6-primes', 'm6-gcd-lcm'] },
-        { title: { vi: 'Chương III · Số nguyên', en: 'Chapter III · Integers' }, ids: ['m6-integers'] },
+        { title: { vi: 'Chương III · Số nguyên', en: 'Chapter III · Integers' }, ids: ['m6-integers', 'm6-integer-ops'] },
+        { title: { vi: 'Chương IV · Một số hình phẳng trong thực tiễn', en: 'Chapter IV · Plane shapes in real life' }, ids: ['m6-shapes'] },
         { title: { vi: 'Chương V · Tính đối xứng của hình phẳng trong tự nhiên', en: 'Chapter V · Symmetry in nature' }, ids: ['m6-symmetry'] },
         { title: { vi: 'Chương VI · Phân số', en: 'Chapter VI · Fractions' }, ids: ['m6-fractions'] },
         { title: { vi: 'Chương VII · Số thập phân', en: 'Chapter VII · Decimals' }, ids: ['m6-percent'] }
