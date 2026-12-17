@@ -137,7 +137,7 @@
         { title: { vi: 'Chương I · Các phép đo', en: 'Chapter I · Measurement' }, ids: ['p6-measuring'] },
         { title: { vi: 'Chương VIII · Lực trong đời sống', en: 'Chapter VIII · Forces in everyday life' }, ids: ['p6-spring', 'p6-weight-gravity', 'p6-friction-drag'] },
         { title: { vi: 'Chương IX · Năng lượng', en: 'Chapter IX · Energy' }, ids: ['p6-energy-forms', 'p6-energy-saving'] },
-        { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-moon'] }
+        { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-sun-solar-system', 'p6-moon'] }
       ] },
     { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 6', en: 'Grade 6 chemistry' },
@@ -151,7 +151,7 @@
       chapters: [
         { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division'] },
         { title: { vi: 'Chương VI · Từ tế bào đến cơ thể', en: 'Chapter VI · From cells to organisms' }, ids: ['b6-organisms'] },
-        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification', 'b6-bacteria', 'b6-viruses', 'b6-protists-fungi'] }
+        { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification', 'b6-bacteria', 'b6-viruses', 'b6-protists-fungi', 'b6-plants', 'b6-animals', 'b6-biodiversity'] }
       ] },
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },

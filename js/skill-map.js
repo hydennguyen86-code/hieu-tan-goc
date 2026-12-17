@@ -400,7 +400,13 @@
     S('b6-vi-structure', 'b6-viruses', 'cấu tạo và hình dạng virus', 'virus structure and shapes', 'b6vi-w1 b6vi-p1 b6vi-p4 b6vi-p6'),
     S('b6-vi-roles', 'b6-viruses', 'vai trò của virus và phòng bệnh', 'roles of viruses and disease prevention', 'b6vi-w2 b6vi-p2 b6vi-p3 b6vi-p5 b6vi-a1 b6vi-a2 b6vi-a3'),
     S('b6-pf-protists', 'b6-protists-fungi', 'nguyên sinh vật và bệnh do chúng gây ra', 'protists and the diseases they cause', 'b6pf-w2 b6pf-p1 b6pf-p2 b6pf-p4 b6pf-a3'),
-    S('b6-pf-fungi', 'b6-protists-fungi', 'nấm: đa dạng, vai trò và an toàn', 'fungi: diversity, roles and safety', 'b6pf-w1 b6pf-p3 b6pf-p5 b6pf-p6 b6pf-a1 b6pf-a2')
+    S('b6-pf-fungi', 'b6-protists-fungi', 'nấm: đa dạng, vai trò và an toàn', 'fungi: diversity, roles and safety', 'b6pf-w1 b6pf-p3 b6pf-p5 b6pf-p6 b6pf-a1 b6pf-a2'),
+    S('b6-pl-groups', 'b6-plants', 'nhận biết các nhóm thực vật', 'recognising plant groups', 'b6pl-w1 b6pl-w2 b6pl-p1 b6pl-p2 b6pl-p3 b6pl-a3'),
+    S('b6-pl-roles', 'b6-plants', 'vai trò và tác hại của thực vật', 'roles and harms of plants', 'b6pl-p4 b6pl-p5 b6pl-p6 b6pl-a1 b6pl-a2'),
+    S('b6-an-groups', 'b6-animals', 'nhận biết các nhóm động vật', 'recognising animal groups', 'b6an-w1 b6an-w2 b6an-p1 b6an-p2 b6an-p3 b6an-p5'),
+    S('b6-an-roles', 'b6-animals', 'vai trò và tác hại của động vật', 'roles and harms of animals', 'b6an-p4 b6an-p6 b6an-a1 b6an-a2 b6an-a3'),
+    S('b6-bd-what', 'b6-biodiversity', 'đa dạng sinh học và nơi sống', 'biodiversity and habitats', 'b6bd-w1 b6bd-w2 b6bd-p1 b6bd-p2 b6bd-p4'),
+    S('b6-bd-protect', 'b6-biodiversity', 'vai trò và bảo vệ đa dạng sinh học', 'value and protection of biodiversity', 'b6bd-p3 b6bd-p5 b6bd-p6 b6bd-a1 b6bd-a2 b6bd-a3')
   ];
   var sinh9 = [
     S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green b9-men-whatif-parent-dominant'),
@@ -732,7 +738,9 @@
     S('p6-ef-transfer', 'p6-energy-forms', 'năng lượng và sự truyền năng lượng', 'energy and energy transfer', 'p6ef-w1 p6ef-w2 p6ef-p3 p6ef-p4 p6ef-p5'),
     S('p6-ef-forms', 'p6-energy-forms', 'nhận biết các dạng năng lượng', 'recognising forms of energy', 'p6ef-p1 p6ef-p2 p6ef-p6 p6ef-a1 p6ef-a2 p6ef-a3'),
     S('p6-es-convert', 'p6-energy-saving', 'chuyển hoá năng lượng và hao phí', 'energy conversion and waste', 'p6es-w1 p6es-p2 p6es-p3 p6es-p4 p6es-p5 p6es-p6'),
-    S('p6-es-renew', 'p6-energy-saving', 'năng lượng tái tạo và tiết kiệm năng lượng', 'renewable energy and saving energy', 'p6es-w2 p6es-p1 p6es-a1 p6es-a2 p6es-a3')
+    S('p6-es-renew', 'p6-energy-saving', 'năng lượng tái tạo và tiết kiệm năng lượng', 'renewable energy and saving energy', 'p6es-w2 p6es-p1 p6es-a1 p6es-a2 p6es-a3'),
+    S('p6-ss-sun', 'p6-sun-solar-system', 'chuyển động nhìn thấy của Mặt Trời, thiên thể', 'apparent motion of the Sun, celestial bodies', 'p6ss-p1 p6ss-p2 p6ss-a1 p6ss-a2'),
+    S('p6-ss-system', 'p6-sun-solar-system', 'Hệ Mặt Trời và Ngân Hà', 'the Solar System and the Milky Way', 'p6ss-w1 p6ss-w2 p6ss-p3 p6ss-p4 p6ss-p5 p6ss-p6 p6ss-a3')
   ];
   var hoa6 = [
     S('c6-st-props', 'c6-states', 'đặc điểm ba thể rắn, lỏng, khí và tính nén được', 'properties of solids, liquids and gases', 'c-pump p-states p-syringe p-warm-up'),

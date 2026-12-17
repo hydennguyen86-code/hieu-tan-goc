@@ -934,6 +934,22 @@ KL.defineManifest({
     { id: 'p6-energy-saving', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
       title: { vi: 'Chuyển hoá năng lượng, năng lượng hao phí, tái tạo và tiết kiệm', en: 'Energy conversion, waste, renewables and saving energy' },
       ref: { vi: 'KHTN 6 · Chương IX Bài 48–51', en: 'Science 6 · Chapter IX Lessons 48–51' },
-      prerequisites: ['p6-energy-forms'], related: ['c6-fuels-food'] }
+      prerequisites: ['p6-energy-forms'], related: ['c6-fuels-food'] },
+    { id: 'b6-plants', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Thực vật', en: 'Plants' },
+      ref: { vi: 'KHTN 6 · Chương VII Bài 34', en: 'Science 6 · Chapter VII Lesson 34' },
+      prerequisites: ['b6-classification'], related: ['b6-organisms'] },
+    { id: 'b6-animals', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Động vật', en: 'Animals' },
+      ref: { vi: 'KHTN 6 · Chương VII Bài 36', en: 'Science 6 · Chapter VII Lesson 36' },
+      prerequisites: ['b6-classification'], related: ['b6-organisms'] },
+    { id: 'b6-biodiversity', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Đa dạng sinh học', en: 'Biodiversity' },
+      ref: { vi: 'KHTN 6 · Chương VII Bài 38', en: 'Science 6 · Chapter VII Lesson 38' },
+      prerequisites: ['b6-plants', 'b6-animals'], related: [] },
+    { id: 'p6-sun-solar-system', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Mặt Trời, Hệ Mặt Trời và Ngân Hà', en: 'The Sun, the Solar System and the Milky Way' },
+      ref: { vi: 'KHTN 6 · Chương X Bài 52, 54, 55', en: 'Science 6 · Chapter X Lessons 52, 54, 55' },
+      prerequisites: [], related: ['p6-moon'] }
   ]
 });
