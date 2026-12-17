@@ -36,6 +36,23 @@ async function newLearner(page, name, grade) {
     });
     check(c && c.skill === skill, grade + ' 1. focus on the hero skill: ' + JSON.stringify(c));
     check(c.branches >= 1 && c.branches <= 2 && c.kinds.every((k) => /Cần học trước|Liên hệ giúp hiểu|Dùng tiếp cho/.test(k)) && c.status, grade + ' 1. branches: ' + JSON.stringify(c));
+    // map7-v1 style: the lesson's picture behind the chain is decoration; real life hangs off the skill itself (parallel to "used next")
+    const m = await page.evaluate(() => {
+      const k = document.querySelector('.htg-know'), img = k.querySelector('.htg-chain .htg-art img'), ap = k.querySelector('.htg-apply-row a');
+      const focus = k.querySelector('.htg-focus'), after = k.querySelector('.htg-row[data-side="after"]');
+      return { alt: img && img.getAttribute('alt'), hidden: img && img.closest('.htg-art').getAttribute('aria-hidden'), apply: ap && ap.getAttribute('href'),
+        applyAfterFocus: !!(ap && focus && (focus.compareDocumentPosition(ap) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        parallel: after ? !!after.querySelector('.htg-apply-row') : null, cross: !!k.querySelector('[data-act="map-cross"]') };
+    });
+    check(m.alt === '' && m.hidden === 'true' && m.applyAfterFocus && /^#\/explore\//.test(m.apply) && m.parallel !== false, grade + ' 1. chain, picture, real life: ' + JSON.stringify(m));
+    check(m.cross === (grade === 7), grade + ' 1. cross-subject branch only where one has grounds: ' + JSON.stringify(m));
+    if (grade === 7) {
+      check(await page.isHidden('#htg-cross'), '7 1. cross-subject branches folded first');
+      await page.click('[data-act="map-cross"]');
+      const x = await page.evaluate(() => Array.from(document.querySelectorAll('#htg-cross .htg-cross')).map((li) => li.getAttribute('data-skill') + ' ' + li.innerText.replace(/\s+/g, ' ')));
+      check(x.length === 1 && /^p7-speed-calc /.test(x[0]) && /Liên môn · Vật lý 7/.test(x[0]) && /s = v × t/.test(x[0]), '7 1. cross-subject branch to Physics 7 with its reason: ' + JSON.stringify(x));
+      check(await page.getAttribute('[data-act="map-cross"]', 'aria-expanded') === 'true', '7 1. expander says it is open');
+    }
     /* 2 */
     const sel = '.htg-branch .htg-node';
     await page.focus(sel); await page.keyboard.press('Enter');

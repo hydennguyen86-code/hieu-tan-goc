@@ -129,3 +129,18 @@ test('wrong then fixed counts as "hint"; another learner and the other lab stay 
   assert.ok(!(KL.today.evidence(b)['pq-direct']));
   assert.equal(KL.labs.progress(a, 'm3-perimeter-area'), 0);
 });
+
+test('cross-subject branch of a lab: the other skill exists in another subject, and its rule is written in that lesson too', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => {
+    assert.ok(!lab.use || (lab.use.vi && lab.use.en && !/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(lab.use.en)), lab.lesson + ': use');
+    (lab.cross || []).forEach((c) => {
+      const s = KL.today.skill(c.skill);
+      assert.ok(s, lab.lesson + ': unknown skill ' + c.skill);
+      assert.notEqual(KL.nodes[s.lesson].subject, KL.nodes[lab.lesson].subject, c.skill + ' is in the same subject');
+      assert.ok(c.why.vi.includes(c.proof) && c.why.en.includes(c.proof), c.skill + ': the reason states the rule ' + c.proof);
+      const text = fs.readFileSync(path.join(ROOT, 'lessons', s.lesson, 'lesson.js'), 'utf8');
+      assert.ok(text.includes(c.proof), s.lesson + ' does not state ' + c.proof);
+    });
+  });
+});
