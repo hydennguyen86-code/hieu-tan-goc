@@ -235,11 +235,11 @@ async function semester() {
     await page.locator('[data-act="semester-optional"]').nth(1).check();   // biology: 6 more
     await page.click('[data-act="q-next"]:visible');
     check(!(await page.isVisible('.semester-intro')) && await rows.count() === 1, 'semester: then one question on screen');
-    check((await page.textContent('.focus-pager-count')).trim() === '1/26', 'semester: the biology part adds 6');
+    check((await page.textContent('.focus-pager-count')).trim() === '1/30', 'semester: the biology part adds 6 (20 + 6 + 4 written)');
     await page.click('[data-act="q-prev"]:visible');
     await page.locator('[data-act="semester-optional"]').nth(1).uncheck();
     await page.click('[data-act="q-next"]:visible');
-    check((await page.textContent('.focus-pager-count')).trim() === '1/20', 'semester: unticked, back to 20');
+    check((await page.textContent('.focus-pager-count')).trim() === '1/24', 'semester: unticked, back to 20 + 4 written');
     // every question right but the second, then submit on the last one: question 2 comes back
     const answers = await page.evaluate(() => KL.semesterReview.questions().slice(0, 3).flatMap((g) => g.items).map(({ question }) => {
       const c = question.options.find((o) => o.correct); return KL.i18n.strip(c.text.vi) + (c.text.vi === c.text.en ? '' : KL.i18n.strip(c.text.en));
@@ -251,10 +251,11 @@ async function semester() {
       await labels.nth(k).locator('input').check();
     };
     for (let i = 0; i < 20; i++) {
-      check((await page.textContent('.focus-pager-count')).trim() === (i + 1) + '/20', 'semester: counter ' + (i + 1));
+      check((await page.textContent('.focus-pager-count')).trim() === (i + 1) + '/24', 'semester: counter ' + (i + 1));
       if (i !== 1) await pick(i);
-      if (i < 19) await page.click('[data-act="q-next"]:visible');
+      await page.click('[data-act="q-next"]:visible');
     }
+    for (let i = 21; i < 24; i++) await page.click('[data-act="q-next"]:visible');   // 4 written problems (js/semester-khtn7-tuluan.js): Submit on the last
     await page.click('[data-act="semester-submit"]');
     await page.waitForSelector('[data-semester-question="2"]:visible');
     check(await rows.count() === 1, 'semester: still one question after the warning');

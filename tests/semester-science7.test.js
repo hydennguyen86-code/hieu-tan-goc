@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { load } = require('./helpers');
 
 const { KL, run } = load({ lessons: true });
-['js/components.js', 'js/semester-math7.js', 'js/semester-review.js'].forEach(run);
+['js/components.js', 'js/semester-math7.js', 'js/semester-review.js', 'js/semester-khtn7-tuluan.js'].forEach(run);
 const exam = KL.semesterExams.science7;
 const groups = exam.groups();
 const pairs = (g) => Array.from(g.items, (it) => it.lesson + '/' + it.question.id);   // plain arrays (vm objects live in another realm)
@@ -84,4 +84,16 @@ test('mỗi nhóm tuỳ chọn có nhãn riêng, song ngữ; câu giới thiệu
   assert.match(intro.en, /biology in semester 1/);
   assert.doesNotMatch(intro.en, VI);
   exam.intro.concat([exam.title, exam.entry]).concat(groups.map((g) => g.title)).forEach((t) => assert.doesNotMatch(t.en, VI));
+});
+
+test('4 bài tự luận (3 điểm), đáp số tính lại được (js/semester-khtn7-tuluan.js, LO-35)', () => {
+  const w = exam.written;
+  assert.equal(w.length, 4);
+  assert.equal(w.reduce((n, x) => n + x.points, 0), 3);
+  const sol = (i) => w[i].solution.vi;
+  assert.match(sol(0), /SO₂/); assert.match(sol(0), new RegExp('\\*\\*' + (32 + 2 * 16) + ' amu')); assert.match(sol(0), new RegExp('\\*\\*' + 32 / 64 * 100 + '%'));
+  assert.match(sol(1), new RegExp('\\*\\*' + 54 / 1.5 + ' km/h')); assert.match(sol(1), new RegExp('\\*\\*' + 36 / 3.6 + ' m/s'));
+  assert.match(sol(2), new RegExp('\\*\\*' + 2200 / 10 + ' Hz')); assert.match(sol(2), new RegExp('\\*\\*' + 4400 / 10 + ' Hz'));
+  assert.match(sol(3), new RegExp('\\*\\*' + (90 - 35) + '°'));
+  assert.match(exam.intro[1].vi, /4 bài tự luận/);
 });
