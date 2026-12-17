@@ -156,6 +156,7 @@
         { title: { vi: 'Chương II · Phương trình và bất phương trình bậc nhất một ẩn', en: 'Chapter II · Linear equations and inequalities in one unknown' }, ids: ['m9-reducible-eq', 'm9-inequalities'] },
         { title: { vi: 'Chương III · Căn bậc hai và căn bậc ba', en: 'Chapter III · Square roots and cube roots' }, ids: ['m9-square-roots'] },
         { title: { vi: 'Chương IV · Hệ thức lượng trong tam giác vuông', en: 'Chapter IV · Right-triangle trigonometry' }, ids: ['m9-trig-ratios', 'm9-right-triangle'] },
+        { title: { vi: 'Chương V · Đường tròn', en: 'Chapter V · Circles' }, ids: ['m9-circle-intro', 'm9-arc-length', 'm9-line-circle', 'm9-two-circles'] },
         { title: { vi: 'Đường tròn · Góc ở tâm và góc nội tiếp', en: 'Circles · Central and inscribed angles' }, ids: ['m9-inscribed-angles'] },
         { title: { vi: 'Chương VI · Phương trình bậc hai một ẩn', en: 'Chapter VI · Quadratic equations' }, ids: ['m9-quadratic'] }
       ] },

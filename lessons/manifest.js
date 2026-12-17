@@ -902,6 +902,22 @@ KL.defineManifest({
     { id: 'm9-right-triangle', grade: 9, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Hệ thức giữa cạnh và góc trong tam giác vuông', en: 'Relations between sides and angles in a right triangle' },
       ref: { vi: 'Toán 9 · Chương IV Bài 12', en: 'Math 9 · Chapter IV Lesson 12' },
-      prerequisites: ['m9-trig-ratios'], related: ['m8-pythagoras'] }
+      prerequisites: ['m9-trig-ratios'], related: ['m8-pythagoras'] },
+    { id: 'm9-circle-intro', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Mở đầu về đường tròn', en: 'Introduction to circles' },
+      ref: { vi: 'Toán 9 · Chương V Bài 13', en: 'Math 9 · Chapter V Lesson 13' },
+      prerequisites: [], related: ['m9-inscribed-angles'] },
+    { id: 'm9-arc-length', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Độ dài cung tròn, diện tích hình quạt và hình vành khuyên', en: 'Arc length, sector and annulus area' },
+      ref: { vi: 'Toán 9 · Chương V Bài 15', en: 'Math 9 · Chapter V Lesson 15' },
+      prerequisites: ['m9-circle-intro'], related: ['m9-inscribed-angles'] },
+    { id: 'm9-line-circle', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Vị trí tương đối của đường thẳng và đường tròn, tiếp tuyến', en: 'A line and a circle; tangents' },
+      ref: { vi: 'Toán 9 · Chương V Bài 16', en: 'Math 9 · Chapter V Lesson 16' },
+      prerequisites: ['m9-circle-intro'], related: ['m8-pythagoras'] },
+    { id: 'm9-two-circles', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Vị trí tương đối của hai đường tròn', en: 'Relative positions of two circles' },
+      ref: { vi: 'Toán 9 · Chương V Bài 17', en: 'Math 9 · Chapter V Lesson 17' },
+      prerequisites: ['m9-line-circle'], related: [] }
   ]
 });

@@ -744,7 +744,15 @@
     S('m9-tr-def', 'm9-trig-ratios', 'định nghĩa sin, cos, tan, cot', 'defining sin, cos, tan and cot', 'm9tr-w1 m9tr-p2 m9tr-p4 m9tr-p6 m9tr-a3'),
     S('m9-tr-values', 'm9-trig-ratios', 'góc đặc biệt và góc phụ nhau', 'special angles and complementary angles', 'm9tr-p1 m9tr-p3 m9tr-p5 m9tr-a1 m9tr-a2'),
     S('m9-rt-relations', 'm9-right-triangle', 'hệ thức giữa cạnh và góc', 'side–angle relations', 'm9rt-w1 m9rt-p1 m9rt-p2 m9rt-p3 m9rt-p6'),
-    S('m9-rt-apply', 'm9-right-triangle', 'đo chiều cao và khoảng cách', 'measuring heights and distances', 'm9rt-p4 m9rt-p5 m9rt-a1 m9rt-a2 m9rt-a3')
+    S('m9-rt-apply', 'm9-right-triangle', 'đo chiều cao và khoảng cách', 'measuring heights and distances', 'm9rt-p4 m9rt-p5 m9rt-a1 m9rt-a2 m9rt-a3'),
+    S('m9-ci-position', 'm9-circle-intro', 'điểm và đường tròn, đường tròn và hình tròn', 'points and circles; circle versus disc', 'm9ci-w1 m9ci-p1 m9ci-p2 m9ci-a1 m9ci-a3'),
+    S('m9-ci-symmetry', 'm9-circle-intro', 'tính đối xứng, dây và đường kính', 'symmetry, chords and diameters', 'm9ci-p3 m9ci-p4 m9ci-p5 m9ci-p6 m9ci-a2'),
+    S('m9-al-arc', 'm9-arc-length', 'độ dài cung tròn', 'arc length', 'm9al-w1 m9al-p5 m9al-p6 m9al-a2'),
+    S('m9-al-area', 'm9-arc-length', 'diện tích hình quạt và hình vành khuyên', 'sector and annulus area', 'm9al-p1 m9al-p2 m9al-p3 m9al-p4 m9al-a1 m9al-a3'),
+    S('m9-lc-position', 'm9-line-circle', 'vị trí đường thẳng và đường tròn', 'a line and a circle', 'm9lc-w1 m9lc-p1 m9lc-p4 m9lc-p6 m9lc-a2'),
+    S('m9-lc-tangent', 'm9-line-circle', 'tiếp tuyến và hai tiếp tuyến cắt nhau', 'tangents and two tangents from a point', 'm9lc-w2 m9lc-p2 m9lc-p3 m9lc-p5 m9lc-a1 m9lc-a3'),
+    S('m9-tc-compare', 'm9-two-circles', 'so sánh OO′ với R + r và R − r', 'comparing OO′ with R + r and R − r', 'm9tc-w1 m9tc-w2 m9tc-p1 m9tc-p3 m9tc-a3'),
+    S('m9-tc-apply', 'm9-two-circles', 'tính khoảng cách và bán kính', 'computing distances and radii', 'm9tc-p2 m9tc-p4 m9tc-p5 m9tc-p6 m9tc-a1 m9tc-a2')
   ];
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),
