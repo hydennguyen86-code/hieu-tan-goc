@@ -724,7 +724,15 @@
     S('c6-st-apply', 'c6-states', 'giải thích hiện tượng chuyển thể trong đời sống và tạo mây', 'explaining state changes in daily life and cloud formation', 'a-glass a-washing a-clouds'),
     S('c6-ox-comp', 'c6-oxygen-air', 'thành phần phần trăm các khí trong không khí', 'composition of air by volume', 'c-litres p-most p-error p-litres'),
     S('c6-ox-role', 'c6-oxygen-air', 'vai trò của oxygen đối với sự sống và sự cháy', 'role of oxygen in breathing and burning', 'c-natural p-bigcup p-sort p-fish'),
-    S('c6-ox-apply', 'c6-oxygen-air', 'vận dụng kiến thức không khí và bảo vệ bầu không khí sạch', 'applying air knowledge and keeping air clean', 'a-diver a-fan a-co2 a-clean')
+    S('c6-ox-apply', 'c6-oxygen-air', 'vận dụng kiến thức không khí và bảo vệ bầu không khí sạch', 'applying air knowledge and keeping air clean', 'a-diver a-fan a-co2 a-clean'),
+    S('c6-mt-materials', 'c6-materials', 'tính chất và cách dùng vật liệu', 'properties and uses of materials', 'c6mt-w1 c6mt-p1 c6mt-p3 c6mt-p4 c6mt-a1 c6mt-a3'),
+    S('c6-mt-raw', 'c6-materials', 'nguyên liệu và khai thác bền vững', 'raw materials and sustainable use', 'c6mt-w2 c6mt-p2 c6mt-p5 c6mt-p6 c6mt-a2'),
+    S('c6-ff-fuels', 'c6-fuels-food', 'nhiên liệu và dùng an toàn, tiết kiệm', 'fuels and using them safely', 'c6ff-w1 c6ff-p1 c6ff-p2 c6ff-a2 c6ff-a3'),
+    S('c6-ff-food', 'c6-fuels-food', 'lương thực, thực phẩm và các nhóm chất', 'staple foods and nutrient groups', 'c6ff-w2 c6ff-p3 c6ff-p4 c6ff-p5 c6ff-p6 c6ff-a1'),
+    S('c6-mx-kinds', 'c6-mixtures', 'chất tinh khiết, dung dịch, huyền phù, nhũ tương', 'pure substances, solutions, suspensions, emulsions', 'c6mx-w2 c6mx-p3 c6mx-p4 c6mx-a1 c6mx-a3'),
+    S('c6-mx-dissolve', 'c6-mixtures', 'sự hoà tan và yếu tố ảnh hưởng', 'dissolving and what affects it', 'c6mx-w1 c6mx-p1 c6mx-p2 c6mx-p5 c6mx-p6 c6mx-a2'),
+    S('c6-sp-choose', 'c6-separation', 'chọn cách tách theo tính chất', 'choosing a separation method', 'c6sp-w1 c6sp-p2 c6sp-p3 c6sp-p4 c6sp-a3'),
+    S('c6-sp-methods', 'c6-separation', 'lọc, cô cạn, chiết trong thực tế', 'filtering, evaporating and decanting in real life', 'c6sp-w2 c6sp-p1 c6sp-p5 c6sp-p6 c6sp-a1 c6sp-a2')
   ];
   var toan9 = [
     S('m9-ls-concept', 'm9-linear-systems', 'khái niệm hệ hai phương trình bậc nhất và nghiệm cặp (x; y)', 'linear systems and solution pairs', 'c-count p-bracket p-pair p-change-c p-sort'),

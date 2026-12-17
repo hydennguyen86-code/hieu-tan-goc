@@ -141,7 +141,9 @@
     { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 6', en: 'Grade 6 chemistry' },
       chapters: [
-        { title: { vi: 'Chương II · Chất quanh ta', en: 'Chapter II · Substances around us' }, ids: ['c6-states', 'c6-oxygen-air'] }
+        { title: { vi: 'Chương II · Chất quanh ta', en: 'Chapter II · Substances around us' }, ids: ['c6-states', 'c6-oxygen-air'] },
+        { title: { vi: 'Chương III · Một số vật liệu, nguyên liệu, nhiên liệu, lương thực – thực phẩm thông dụng', en: 'Chapter III · Common materials, raw materials, fuels and foods' }, ids: ['c6-materials', 'c6-fuels-food'] },
+        { title: { vi: 'Chương IV · Hỗn hợp. Tách chất ra khỏi hỗn hợp', en: 'Chapter IV · Mixtures and separating them' }, ids: ['c6-mixtures', 'c6-separation'] }
       ] },
     { id: 'sinhhoc6', grade: 6, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 6', en: 'Grade 6 biology' },

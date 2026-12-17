@@ -886,6 +886,22 @@ KL.defineManifest({
     { id: 'm6-shapes', grade: 6, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Hình phẳng trong thực tiễn: chu vi và diện tích', en: 'Plane shapes in real life: perimeter and area' },
       ref: { vi: 'Toán 6 · Chương IV Bài 18–20', en: 'Math 6 · Chapter IV Lessons 18–20' },
-      prerequisites: [], related: ['m6-symmetry', 'm5-area-units'] }
+      prerequisites: [], related: ['m6-symmetry', 'm5-area-units'] },
+    { id: 'c6-materials', grade: 6, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Một số vật liệu và nguyên liệu', en: 'Some materials and raw materials' },
+      ref: { vi: 'KHTN 6 · Chương III Bài 12–13', en: 'Science 6 · Chapter III Lessons 12–13' },
+      prerequisites: ['c6-states'], related: [] },
+    { id: 'c6-fuels-food', grade: 6, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Một số nhiên liệu, lương thực và thực phẩm', en: 'Some fuels and foods' },
+      ref: { vi: 'KHTN 6 · Chương III Bài 14–15', en: 'Science 6 · Chapter III Lessons 14–15' },
+      prerequisites: ['c6-oxygen-air'], related: ['c6-materials'] },
+    { id: 'c6-mixtures', grade: 6, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Hỗn hợp các chất', en: 'Mixtures of substances' },
+      ref: { vi: 'KHTN 6 · Chương IV Bài 16', en: 'Science 6 · Chapter IV Lesson 16' },
+      prerequisites: ['c6-states'], related: [] },
+    { id: 'c6-separation', grade: 6, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Tách chất khỏi hỗn hợp', en: 'Separating substances from a mixture' },
+      ref: { vi: 'KHTN 6 · Chương IV Bài 17', en: 'Science 6 · Chapter IV Lesson 17' },
+      prerequisites: ['c6-mixtures'], related: [] }
   ]
 });
