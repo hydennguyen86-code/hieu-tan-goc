@@ -705,7 +705,19 @@
     S('m6-io-multiply', 'm6-integer-ops', 'nhân số nguyên và quy tắc dấu', 'multiplying integers and sign rules', 'm6io-p1 m6io-p4 m6io-a1 m6io-a2'),
     S('m6-io-divisors', 'm6-integer-ops', 'chia hết, ước và bội trong số nguyên', 'divisibility, divisors and multiples of integers', 'm6io-p3 m6io-p6 m6io-a3'),
     S('m6-sh-kinds', 'm6-shapes', 'nhận biết hình phẳng theo cạnh, góc, đường chéo', 'recognising plane shapes by sides, angles and diagonals', 'm6sh-p3 m6sh-p4 m6sh-a2'),
-    S('m6-sh-measure', 'm6-shapes', 'chu vi và diện tích các hình phẳng', 'perimeter and area of plane shapes', 'm6sh-c1 m6sh-p1 m6sh-p2 m6sh-p5 m6sh-p6 m6sh-a1 m6sh-a3')
+    S('m6-sh-measure', 'm6-shapes', 'chu vi và diện tích các hình phẳng', 'perimeter and area of plane shapes', 'm6sh-c1 m6sh-p1 m6sh-p2 m6sh-p5 m6sh-p6 m6sh-a1 m6sh-a3'),
+    S('m6-fo-calc', 'm6-fraction-ops', 'cộng, trừ, nhân, chia phân số', 'adding, subtracting, multiplying and dividing fractions', 'm6fo-c1 m6fo-p1 m6fo-p2 m6fo-p4 m6fo-p5'),
+    S('m6-fo-problems', 'm6-fraction-ops', 'hai bài toán về phân số', 'the two kinds of fraction problems', 'm6fo-p3 m6fo-p6 m6fo-a1 m6fo-a2 m6fo-a3'),
+    S('m6-de-calc', 'm6-decimals', 'so sánh và tính toán với số thập phân', 'comparing and computing with decimals', 'm6de-p1 m6de-p2 m6de-p3 m6de-p5 m6de-p6 m6de-a2'),
+    S('m6-de-round', 'm6-decimals', 'làm tròn và ước lượng', 'rounding and estimating', 'm6de-c1 m6de-p4 m6de-a1 m6de-a3'),
+    S('m6-li-objects', 'm6-lines', 'điểm, đường thẳng, tia và tia đối', 'points, lines, rays and opposite rays', 'm6li-c1 m6li-p2 m6li-p3 m6li-a1'),
+    S('m6-li-segments', 'm6-lines', 'đoạn thẳng, độ dài và trung điểm', 'segments, length and midpoints', 'm6li-p1 m6li-p4 m6li-p5 m6li-p6 m6li-a2 m6li-a3'),
+    S('m6-an-kinds', 'm6-angles', 'góc, điểm trong góc và các loại góc', 'angles, interior points and kinds of angles', 'm6an-c1 m6an-p3 m6an-p4 m6an-a1 m6an-a3'),
+    S('m6-an-measure', 'm6-angles', 'đo và so sánh góc', 'measuring and comparing angles', 'm6an-p1 m6an-p2 m6an-p5 m6an-p6 m6an-a2'),
+    S('m6-da-collect', 'm6-data', 'dữ liệu, thu thập và kiểm tra tính hợp lí', 'data, collecting it and checking it makes sense', 'm6da-w1 m6da-p1 m6da-p5 m6da-p6 m6da-a3'),
+    S('m6-da-charts', 'm6-data', 'đọc biểu đồ tranh, cột và cột kép', 'reading picture, bar and double bar charts', 'm6da-p2 m6da-p3 m6da-p4 m6da-a1 m6da-a2'),
+    S('m6-ch-outcomes', 'm6-chance', 'kết quả có thể và sự kiện', 'possible outcomes and events', 'm6ch-w1 m6ch-p1 m6ch-p2 m6ch-a3'),
+    S('m6-ch-experimental', 'm6-chance', 'tính xác suất thực nghiệm', 'computing experimental probability', 'm6ch-p3 m6ch-p4 m6ch-p5 m6ch-p6 m6ch-a1 m6ch-a2')
   ];
   var ly6 = [
     S('p6-ms-tool', 'p6-measuring', 'chọn dụng cụ đo theo giới hạn đo và độ chia nhỏ nhất', 'choosing measuring tools by range and smallest division', 'c-ruler c-dial c-thermo p-units p-dcnn'),
