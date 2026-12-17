@@ -39,7 +39,14 @@ html[data-lang="both"] .htg-title.bi > .en { font-size: .55em; font-weight: 600;
 .htg-courses { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
 .htg-courses[hidden] { display: none; }
 .htg-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; color: #146555; font-weight: 700; font-size: max(16px, .8rem); }
-.htg-hero :is(a, button):focus-visible, .htg-card :is(a, button):focus-visible { outline: 3px solid #db7519; outline-offset: 3px; }
+/* the optional start check: a quiet secondary button, lighter than "Thử ngay" and "Đổi môn" */
+.htg-sub { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; min-height: 44px; margin-top: .7rem; padding: .35rem .8rem; border-radius: 14px;
+  border: 1px solid #15393a1f; background: #ffffff66; color: var(--htg-muted); font-weight: 600; font-size: max(15px, .74rem); line-height: 1.3; text-decoration: none; }
+.htg-sub:hover { background: #ffffffb3; color: var(--htg-ink); }
+.htg-sub .bi > .en { font-size: .9em; }
+.htg-sub-tag { padding: 0 .45rem; border-radius: 8px; background: #15393a12; font-size: .85em; font-weight: 700; }
+html[data-lang="both"] .htg-sub-tag .en { display: none; }
+.htg-hero :is(a, button):focus-visible, .htg-sub:focus-visible, .htg-card :is(a, button):focus-visible { outline: 3px solid #db7519; outline-offset: 3px; }
 .htg-art { align-self: stretch; display: flex; align-items: flex-end; justify-content: flex-end; min-width: 0; }
 .htg-art svg { display: block; width: 100%; height: auto; max-height: 21rem; }
 /* Banana pictures (js/tranh.js): 5:3 WebP, the top of the picture has the hero colour, so words and picture read as one card.

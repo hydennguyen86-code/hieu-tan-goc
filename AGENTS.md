@@ -37,6 +37,10 @@ Soạn **đề thi thử học kỳ 2** (mỗi tháng một đề, `exams/*.js`)
 
 Mẫu Toán 7 — [Khám phá](docs/mau-kham-pha-1280.png) · [Hai cách giải](docs/mau-lien-he-1280.png) · [Khám phá trên điện thoại](docs/mau-kham-pha-390.png) · [Sơ đồ trên điện thoại](docs/mau-lien-he-390.png).
 
+**Phòng thử HTG 2.0** (`js/labs/<id-bài>.js`): đọc [quy tắc soạn và kiểm](docs/PHONG-THU.md) trước khi viết. Hai quy tắc bắt buộc:
+- **Chống lộ đáp án.** Engine tự đảo vị trí đáp án đúng giữa các câu; không tắt. Ít nhất 2 câu tự giải, mỗi câu ≥ 3 lựa chọn. Mọi lựa chọn sai có gợi ý riêng, không nêu đáp án. `tests/labs.test.js` chứng minh bấm mãi một vị trí không qua được.
+- **Kiểm điều kiện cần/đủ.** Câu có chữ "cần", "đủ", "chắc chắn", "chỉ khi" phải nói đúng loại điều kiện ở cả `vi` và `en`. Thử tìm phản ví dụ trước khi giao.
+
 ## Cấu trúc của app: 7 bước gốc + 4 cách bổ sung
 
 **7 bước gốc là xương sống và bắt buộc với mọi bài.** Bốn cách bổ sung là các lớp gắn thêm vào những bước đó. Tuỳ bài và chủ đề, bài có thể dùng một vài cách, dùng cả bốn, hoặc không dùng cách nào. Cách bổ sung không được thay một bước gốc và không được làm bài vượt giới hạn chữ.

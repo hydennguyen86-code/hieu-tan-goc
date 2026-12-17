@@ -41,7 +41,11 @@ async function run(page, grade, lesson, skill, ctl, transfer) {
   await page.reload(); await page.waitForSelector('[data-lab="' + lesson + '"] .lab-explain');
   check((await page.textContent('.lab-readout')) === after && await page.getAttribute('[data-predict="0"]', 'aria-pressed') === 'true', grade + ' 2. reload keeps the guess and the values');
   await L.assertNoHScroll(page, 'lab ' + grade);
-  /* 3 */
+  /* 3 · anti-guessing: the shown order is dealt per learner, saved, and the same after a reload */
+  const shown = () => page.evaluate(() => Array.from(document.querySelectorAll('.lab-q [data-pos]')).map((b) => b.getAttribute('data-pos') + '=' + b.getAttribute('data-answer')).join());
+  const o1 = await shown();
+  await page.reload(); await page.waitForSelector('[data-lab="' + lesson + '"] .lab-q');
+  check(o1 && (await shown()) === o1, grade + ' 3. same option order after a reload: ' + o1);
   const [q1, wrong, right1] = transfer[0], [q2, right2] = transfer[1];
   await page.click('[data-answer="' + q1 + ':' + wrong + '"]');
   await page.waitForSelector('[data-q="' + q1 + '"] .lab-hint');
@@ -69,6 +73,18 @@ async function run(page, grade, lesson, skill, ctl, transfer) {
   await page.waitForSelector('[data-lab-done="solo"]');
   check((await ev(page, skill)).join() === 'solo:explore', grade + ' 5. second learner: solo');
   if (grade === 7) await L.shot(page, 'htg2-lab7-390');
+  /* 5b · pressing the same place on every question never finishes the lab, for each place */
+  for (const pos of [0, 1, 2]) {
+    await newLearner(page, 'Be Bam ' + pos + ' ' + grade, grade);
+    await page.goto(URL + '#/explore/' + lesson); await page.waitForSelector('[data-lab]');
+    await page.click('[data-predict="0"]'); await page.click('[data-act="lab-show"]'); await page.waitForSelector('.lab-q');
+    for (let k = 0; k < 6; k++) {
+      const b = await page.$$('.lab-q [data-pos="' + pos + '"]:not([disabled])');
+      if (!b.length) break;
+      await b[b.length - 1].click();
+    }
+    check(!(await page.$('[data-lab-done]')) && !(await ev(page, skill)).length, grade + ' 5b. pressing place ' + (pos + 1) + ' every time does not pass');
+  }
   /* 6 */
   for (const lang of ['en', 'vi', 'both']) { await page.click('[data-lang-btn="' + lang + '"]'); await page.waitForSelector('[data-lab]'); await L.assertNoHScroll(page, 'lab ' + grade + ' ' + lang); }
   const tag = await page.addStyleTag({ content: 'html{font-size:200%!important}' });

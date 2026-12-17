@@ -89,13 +89,15 @@
         ], correct: 0,
         proof: B('1 giờ đầu: 10 × 1 = 10 km. Giờ nghỉ: thêm 0 km. Tổng 10 km.', 'First hour: 10 × 1 = 10 km. Rest hour: 0 km more. Total 10 km.') },
       { id: 'xp-pq-condition',
-        question: B('Cần điều kiện gì để Nam đi được 20 km sau 2 giờ?', 'What is needed for Nam to cover 20 km in 2 hours?'),
+        // asks for a way that is ENOUGH (sufficient), not for what is needed (necessary): riding faster, then resting, also makes 20 km
+        question: B('Cách đi nào chắc chắn giúp Nam đi được đúng 20 km sau 2 giờ?', 'Which way of riding surely takes Nam exactly 20 km in 2 hours?'),
         options: [
           { text: B('Đi đều 10 km/h suốt 2 giờ, không nghỉ', 'Ride a steady 10 km/h for the whole 2 hours, no rest') },
-          { text: B('Nghỉ lâu hơn', 'Rest for longer'), hint: B('Lúc nghỉ, quãng đường không tăng.', 'While resting, the distance does not grow.') },
+          { text: B('Đi đều 10 km/h, giữa chừng nghỉ một lúc', 'Ride a steady 10 km/h, with a break on the way'), hint: B('Lúc nghỉ, quãng đường không tăng. Đi 10 km/h ít hơn 2 giờ thì được bao nhiêu km?', 'While resting, the distance does not grow. Riding 10 km/h for less than 2 hours gives how many km?') },
           { text: B('Đi đều 5 km/h trong 2 giờ', 'Ride a steady 5 km/h for 2 hours'), hint: B('Thử tính: 5 × 2 bằng bao nhiêu km?', 'Work it out: 5 × 2 is how many km?') }
         ], correct: 0,
-        proof: B('10 km/h × 2 giờ = 20 km: tốc độ giữ nguyên nên thời gian gấp 2 thì quãng đường gấp 2.', '10 km/h × 2 h = 20 km: the speed stays the same, so twice the time gives twice the distance.') }
+        proof: B('10 km/h × 2 giờ = 20 km. Đây là một cách chắc chắn đủ, không phải cách duy nhất: đi nhanh hơn rồi nghỉ, miễn tổng quãng đường là 20 km, cũng được.',
+          '10 km/h × 2 h = 20 km. This way is sure to be enough, but it is not the only one: riding faster and then resting also works, as long as the total is 20 km.') }
     ],
     done: B('Thời gian gấp đôi chỉ cho quãng đường gấp đôi khi tốc độ giữ nguyên suốt chuyến đi.', 'Twice the time gives twice the distance only if the speed stays the same the whole way.')
   });

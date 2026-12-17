@@ -9,6 +9,12 @@
  * Evidence (js/today.js): once, when every new question is done. 'solo' if each was right on the first try, else 'hint'.
  *   A re-check with ANOTHER question of the skill is booked (KL.today.afterSession), so "solid" never rests on this lab alone.
  *   Reloading, re-opening or "Thử lại từ đầu" never records it twice.
+ * Anti-guessing (every lab, now and later): the new questions show their options in an order dealt per learner and per round
+ *   (deal()): the right answer sits at a DIFFERENT position in each question (while there are no more questions than options),
+ *   so pressing the same place again and again never solves them all, and never counts as "solo". Answers, hints and proofs stay
+ *   keyed by the option's own index in the content, so they always match; the order is saved in the state (same after a reload,
+ *   a new one after "Thử lại từ đầu"); progress saved before the order existed keeps working.
+ *   State also holds order: { qid: [option index shown 1st, 2nd, …] }.
  * Lesson gates, steps and scores are not touched.
  */
 (function (root) {
@@ -22,7 +28,7 @@
   function define(lab) { LABS[lab.lesson] = lab; return lab; }
   function get(id) { return LABS[id] || null; }
   function all() { return Object.keys(LABS).map(function (k) { return LABS[k]; }); }
-  function blank() { return { predict: null, tried: false, shown: false, values: {}, answers: {}, recorded: null }; }
+  function blank() { return { predict: null, tried: false, shown: false, values: {}, answers: {}, recorded: null, order: null }; }
   function state(p, id) {
     if (!p) return blank();
     if (!p.today || typeof p.today !== 'object') p.today = {};
@@ -50,6 +56,56 @@
     });
     return v;
   }
+  /* ---------- anti-guessing: the order the options of the new questions are shown in ---------- */
+  function shuffled(list, rnd) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  /** { qid: [option index shown at position 0, 1, …] }. The right answer's position differs from one question to the next
+   *  (the positions of a random permutation, cycled only if there are more questions than options). */
+  function deal(lab, rnd) {
+    rnd = rnd || KL.labs.random || Math.random;
+    var width = Math.min.apply(null, lab.transfer.map(function (q) { return q.options.length; }));
+    var spots = shuffled(Array.from({ length: width }, function (_, i) { return i; }), rnd), out = {};
+    lab.transfer.forEach(function (q, k) {
+      var n = q.options.length, at = spots[k % width];
+      var rest = shuffled(Array.from({ length: n }, function (_, i) { return i; }).filter(function (i) { return i !== q.correct; }), rnd);
+      rest.splice(at, 0, q.correct);
+      out[q.id] = rest;
+    });
+    return out;
+  }
+  function validOrder(o, n) {
+    if (!Array.isArray(o) || o.length !== n) return false;
+    var seen = {};
+    return o.every(function (x) { var ok = x === (x | 0) && x >= 0 && x < n && !seen[x]; seen[x] = 1; return ok; });
+  }
+  /** The saved order for this learner and round; dealt (and kept in the state) when missing or no longer matching the content. */
+  function order(p, id) {
+    var lab = get(id), s = state(p, id);
+    if (!lab) return null;
+    var o = s.order;
+    if (!o || typeof o !== 'object' || lab.transfer.some(function (q) { return !validOrder(o[q.id], q.options.length); })) o = s.order = deal(lab);
+    return o;
+  }
+  /** One press on a new question, by the option's own index in the content (never its shown position). Questions open one
+   *  after another: a press on a later one before the earlier ones are done does nothing. Returns the answer record or null. */
+  function answer(p, id, qid, i, at) {
+    var lab = get(id), s = state(p, id), k = lab ? lab.transfer.map(function (q) { return q.id; }).indexOf(qid) : -1;
+    if (k < 0) return null;
+    var q = lab.transfer[k];
+    if (!(i >= 0 && i < q.options.length)) return null;
+    if (lab.transfer.slice(0, k).some(function (x) { return !(s.answers[x.id] && s.answers[x.id].done); })) return null;
+    var r = s.answers[qid] || (s.answers[qid] = { first: null, tries: 0, done: false });
+    if (r.done) return r;
+    r.tries++; r.last = i;
+    if (r.first === null) r.first = i === q.correct;
+    if (i === q.correct) r.done = true;
+    record(p, lab, s, at);
+    return r;
+  }
+
   /** Evidence, once. Returns the entry or null. */
   function record(p, lab, s, at) {
     if (s.recorded || !KL.today || !p) return null;
@@ -152,23 +208,20 @@
       root0.appendChild(ex);
       /* 5 · new questions, solved alone */
       var tr = h('section.lab-card.lab-transfer', null, [h('p.lab-step', null, bi(B('3 · Tự giải câu mới', '3 · Solve a new one'))), bi(B('Con tự làm nhé', 'Your turn'), 'h2', 'lab-h')]);
-      var open = true;
+      var open = true, had = s.order, shown = order(p, id);
+      if (had !== s.order) save();   // a new order is kept at once: the same after a reload
       lab.transfer.forEach(function (q) {
         if (!open) return;
         var a = s.answers[q.id] || null, box = h('div.lab-q', { 'data-q': q.id });
         box.appendChild(bi(q.question, 'p', 'lab-qtext'));
         if (q.draw) box.appendChild(svgBox(q.draw(), q.alt));
         var g = h('div.lab-choices', { role: 'group', 'aria-label': KL.i18n.plain(q.question) });
-        q.options.forEach(function (o, i) {
-          var picked = a && a.last === i;
-          g.appendChild(h('button.lab-choice', { type: 'button', 'aria-pressed': String(!!picked), 'data-answer': q.id + ':' + i, disabled: a && a.done ? true : null, onclick: function () {
-            var r = s.answers[q.id] || (s.answers[q.id] = { first: null, tries: 0, done: false });
-            r.tries++; r.last = i;
-            if (r.first === null) r.first = i === q.correct;
-            if (i === q.correct) r.done = true;
-            record(p, lab, s);
+        shown[q.id].forEach(function (i, pos) {
+          var o = q.options[i], picked = a && a.last === i;
+          g.appendChild(h('button.lab-choice', { type: 'button', 'aria-pressed': String(!!picked), 'data-answer': q.id + ':' + i, 'data-pos': pos, disabled: a && a.done ? true : null, onclick: function () {
+            var r = answer(p, id, q.id, i);
             save(); draw();
-            focus(r.done ? '[data-q="' + q.id + '"] .lab-ok' : '[data-q="' + q.id + '"] .lab-hint');
+            if (r) focus(r.done ? '[data-q="' + q.id + '"] .lab-ok' : '[data-q="' + q.id + '"] .lab-hint');
           } }, bi(o.text)));
         });
         box.appendChild(g);
@@ -200,5 +253,6 @@
     return root0;
   }
 
-  KL.labs = { define: define, get: get, all: all, state: state, progress: progress, render: render, record: record };
+  KL.labs = { define: define, get: get, all: all, state: state, progress: progress, render: render, record: record,
+    deal: deal, order: order, answer: answer, random: Math.random };
 })(typeof window !== 'undefined' ? window : globalThis);

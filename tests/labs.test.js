@@ -144,3 +144,97 @@ test('cross-subject branch of a lab: the other skill exists in another subject, 
     });
   });
 });
+
+/* ---------- anti-guessing (every lab, now and later) ---------- */
+function rngs() {
+  let x = 7;
+  const lcg = () => { x = (x * 48271) % 2147483647; return x / 2147483647; };
+  return [Math.random, lcg, () => 0, () => 0.999999, () => 0.5];
+}
+
+test('deal: every new question gets a real order, and the right answer never sits at the same place in two questions', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => {
+    assert.ok(lab.transfer.length >= 2, lab.lesson + ': at least 2 new questions, so one place cannot fit all');
+    assert.ok(lab.transfer.every((q) => q.options.length >= lab.transfer.length), lab.lesson + ': enough options to spread the answers');
+    rngs().forEach((rnd) => {
+      for (let t = 0; t < 300; t++) {
+        const o = KL.labs.deal(lab, rnd), spots = new Set();
+        lab.transfer.forEach((q) => {
+          assert.deepEqual([...o[q.id]].sort(), q.options.map((_, i) => i), q.id + ': a permutation');
+          spots.add(o[q.id].indexOf(q.correct));
+        });
+        assert.equal(spots.size, lab.transfer.length, lab.lesson + ': right answers at different places ' + JSON.stringify(o));
+      }
+    });
+  });
+});
+
+test('pressing the same place again and again never solves every new question, and never counts as solo (both grades)', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => {
+    const width = Math.min(...lab.transfer.map((q) => q.options.length));
+    for (let pos = 0; pos < width; pos++) {
+      for (let n = 0; n < 60; n++) {
+        const p = KL.store.createProfile('Bấm ' + pos + '-' + n, KL.nodes[lab.lesson].grade);
+        const s = KL.labs.state(p, lab.lesson); s.predict = 0; s.tried = true;
+        const order = KL.labs.order(p, lab.lesson);
+        lab.transfer.forEach((q) => { for (let k = 0; k < 10; k++) KL.labs.answer(p, lab.lesson, q.id, order[q.id][pos]); });
+        assert.ok(KL.labs.progress(p, lab.lesson) < 3, lab.lesson + ': position ' + pos + ' solved everything');
+        assert.ok(!KL.today.evidence(p)[lab.skill], lab.lesson + ': position ' + pos + ' left evidence');
+      }
+    }
+  });
+});
+
+test('answers, hints and proofs stay with their own option after the shuffle; a fixed run gives "hint", a careful one "solo"', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => {
+    const p = KL.store.createProfile('Đọc kỹ', KL.nodes[lab.lesson].grade), order = KL.labs.order(p, lab.lesson);
+    lab.transfer.forEach((q) => {
+      // the shown option at each place is the content option with that index: its text, its hint and the right one move together
+      order[q.id].forEach((i) => assert.ok(q.options[i] && (i === q.correct || q.options[i].hint), q.id + ': option ' + i + ' has its hint'));
+      const r = KL.labs.answer(p, lab.lesson, q.id, q.correct);
+      assert.ok(r.done && r.first);
+    });
+    assert.equal(KL.today.evidence(p)[lab.skill].slice(-1)[0].r, 'solo');
+    const b = KL.store.createProfile('Sửa', KL.nodes[lab.lesson].grade);
+    lab.transfer.forEach((q, k) => {
+      if (k === 0) { const wrong = q.options.findIndex((_, i) => i !== q.correct); assert.equal(KL.labs.answer(b, lab.lesson, q.id, wrong).done, false); }
+      assert.ok(KL.labs.answer(b, lab.lesson, q.id, q.correct).done);
+    });
+    assert.equal(KL.today.evidence(b)[lab.skill].slice(-1)[0].r, 'hint');
+    // a later question cannot be answered before the earlier one is done
+    const c = KL.store.createProfile('Nhảy', KL.nodes[lab.lesson].grade), last = lab.transfer[lab.transfer.length - 1];
+    assert.equal(KL.labs.answer(c, lab.lesson, last.id, last.correct), null);
+  });
+});
+
+test('the order is kept after a reload (same round), dealt again after "start again", and old saved progress still works', () => {
+  const { KL } = env();
+  const lab = KL.labs.get('m7-proportional'), p = KL.store.createProfile('Tải lại', 7);
+  const first = JSON.stringify(KL.labs.order(p, lab.lesson));
+  KL.store.save(); KL.store.load();
+  const again = KL.store.profile(p.id);
+  assert.equal(JSON.stringify(KL.labs.order(again, lab.lesson)), first, 'same order after a reload');
+  // progress saved before orders existed: answers keyed by the content index, no order
+  const old = KL.store.createProfile('Cũ', 7);
+  old.today = { labs: { 'm7-proportional': { predict: 1, tried: true, shown: false, values: {}, answers: { 'xp-pq-rest': { first: true, tries: 1, done: true, last: 0 } }, recorded: null } } };
+  assert.equal(KL.labs.progress(old, lab.lesson), 2);
+  assert.ok(KL.labs.order(old, lab.lesson)['xp-pq-condition'].length === 3);
+  assert.equal(KL.labs.progress(old, lab.lesson), 2, 'dealing never changes progress');
+  assert.ok(KL.labs.answer(old, lab.lesson, 'xp-pq-condition', lab.transfer[1].correct).done);
+  assert.equal(KL.labs.progress(old, lab.lesson), 3);
+  // a broken saved order (content changed) is dealt again instead of breaking the page
+  const s = KL.labs.state(old, lab.lesson); s.order = { 'xp-pq-rest': [0, 0, 1] };
+  const fixed = KL.labs.order(old, lab.lesson);
+  assert.deepEqual([...fixed['xp-pq-rest']].sort(), [0, 1, 2]);
+});
+
+test('xp-pq-condition asks for a sufficient way, not a necessary condition (both languages)', () => {
+  const { KL } = env();
+  const q = KL.labs.get('m7-proportional').transfer.find((x) => x.id === 'xp-pq-condition');
+  assert.match(q.question.vi, /chắc chắn/); assert.doesNotMatch(q.question.vi, /^Cần điều kiện/);
+  assert.match(q.question.en, /surely/); assert.doesNotMatch(q.question.en, /needed/);
+  assert.match(q.proof.vi, /không phải cách duy nhất/); assert.match(q.proof.en, /not the only one/);
+});
