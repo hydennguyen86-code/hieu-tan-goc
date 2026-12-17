@@ -238,3 +238,9 @@ test('toan7-hk2: the other answers and the written solutions recomputed', () => 
     near(sum, w.points, 1e-9, w.id + ' step points add up');
   }
 });
+
+test("final: 'mid' (Ôn giữa học kỳ 2) hợp lệ, xếp trước Ôn cuối năm", () => {
+  const e = JSON.parse(JSON.stringify(M.get(ID7)));
+  e.final = 'mid'; e.month = 3;
+  assert.equal(M.validate(e).filter((x) => /final/.test(x)).length, 0);
+});

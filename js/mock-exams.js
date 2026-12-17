@@ -7,6 +7,8 @@
  *   - đề tháng chưa tới thì khóa (bố mẹ mở sớm được ở trang Bố mẹ).
  * Đề "Ôn cuối năm" (final: true, ví dụ exams/toan3-hk2.js): ôn cả học kỳ 2, hiện thành một hàng riêng sau Tháng 5 (finals),
  *   mở cùng ngày với đề tháng của nó; forCourse vẫn chỉ trả 5 tháng.
+ * Đề "Ôn giữa học kỳ 2" (final: 'mid', month: 3, ví dụ exams/toan3-ghk2.js): ôn nửa đầu học kỳ 2, cũng là hàng riêng (finals),
+ *   xếp theo tháng nên đứng trước "Ôn cuối năm".
  * Dữ liệu đề: exams/<id>.js gọi KL.mockExams.register({...}) (xem cuối SPEC.md §22). Phần logic thuần ở trên chạy được trong Node (tests/mock-exams.test.js).
  * Lưu trong hồ sơ: profile.mock = { early: bool, exams: { <id>: { current: Attempt|null, attempts: [Attempt] } } }.
  */
@@ -108,7 +110,8 @@
   /** "Ôn cuối năm" (final: true): end-of-semester review tests of a course, shown after the five months. They open with their month. */
   function finals(courseId) {
     return Object.keys(exams).filter(function (k) { return exams[k].course === courseId && exams[k].final; })
-      .map(function (k) { return { month: exams[k].month, exam: exams[k], scope: exams[k].scope || null, final: true }; });
+      .sort(function (a, b) { return exams[a].month - exams[b].month; })
+      .map(function (k) { return { month: exams[k].month, exam: exams[k], scope: exams[k].scope || null, final: true, mid: exams[k].final === 'mid' }; });
   }
 
   /* ----- khóa theo tháng ----- */
@@ -270,7 +273,7 @@
     else if (course && course.grade !== exam.grade) err('grade', 'course ' + course.id + ' is grade ' + course.grade);
     if (MONTHS.indexOf(exam.month) < 0) err('month', 'must be one of ' + MONTHS.join(', '));
     if (exam.year !== undefined && typeof exam.year !== 'number') err('year', 'must be a number');
-    if (exam.final !== undefined && exam.final !== true) err('final', 'must be true or left out');
+    if (exam.final !== undefined && exam.final !== true && exam.final !== 'mid') err('final', 'must be true, \'mid\' or left out');
     if (typeof exam.minutes !== 'number' || !(exam.minutes >= 15 && exam.minutes <= 90)) err('minutes', 'must be a number of minutes between 15 and 90');
     bi(exam.title, 'title');
     if (exam.scope !== undefined) bi(exam.scope, 'scope');
@@ -369,8 +372,8 @@
 
   /* ---------- danh sách đề theo tháng (trang môn học) ---------- */
   function examRow(p, course, row) {
-    var exam = row.exam, attrs = row.final ? { 'data-mock-final': '1' } : { 'data-mock-month': String(row.month) };
-    var label = row.final ? B('Ôn cuối năm · Cuối học kỳ 2', 'End-of-year review') : B('Tháng ' + row.month, monthName(row.month).en);
+    var exam = row.exam, attrs = row.final ? { 'data-mock-final': row.mid ? 'mid' : '1' } : { 'data-mock-month': String(row.month) };
+    var label = row.mid ? B('Ôn giữa học kỳ 2', 'Mid-semester 2 review') : row.final ? B('Ôn cuối năm · Cuối học kỳ 2', 'End-of-year review') : B('Tháng ' + row.month, monthName(row.month).en);
     var head = h('div.mock-row-head', null, [bi(label, 'strong', 'mock-month'), row.scope ? bi(row.scope, 'span', 'mock-scope') : null]);
     if (!exam) return h('li.mock-row.mock-row-planned', attrs, [head, text('Đề đang được soạn.', 'Test being written.', 'span', 'muted small')]);
     attrs['data-mock-exam'] = exam.id;
@@ -418,7 +421,7 @@
       var next = rows.filter(function (r) { return M.status(p, r.exam) !== 'done'; }).pop();
       var actions = card.querySelector('.course-home-actions');
       if (next && actions) actions.appendChild(h('a.btn.btn-primary', { href: '#/mock/' + next.exam.id, 'data-view': 'mock-entry', 'data-mock-exam': next.exam.id },
-        [ui.icon('clock', 17), bi(next.final ? B('Ôn cuối năm', 'End-of-year review') : B('Thi thử tháng ' + next.month, monthName(next.month).en + ' test'), 'span')]));
+        [ui.icon('clock', 17), bi(next.mid ? B('Ôn giữa học kỳ 2', 'Mid-semester 2 review') : next.final ? B('Ôn cuối năm', 'End-of-year review') : B('Thi thử tháng ' + next.month, monthName(next.month).en + ' test'), 'span')]));
     });
   };
   /* Bố mẹ: mở sớm đề các tháng chưa tới. */
