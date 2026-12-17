@@ -29,6 +29,11 @@
 
   KL.labs.define({
     lesson: 'm7-proportional', skill: 'pq-direct', minutes: [1, 3, 2],
+    // how the skill is used in real life (the live map's last step) and the cross-subject branch it opens
+    use: B('Khi đi đều, thời gian gấp đôi thì quãng đường cũng gấp đôi.', 'At a steady speed, twice the time means twice the distance.'),
+    cross: [{ skill: 'p7-speed-calc', proof: 's = v × t',
+      why: B('Vật lý 7: đi đều thì s = v × t. Giữ nguyên tốc độ v, quãng đường s tỉ lệ thuận với thời gian t, hệ số tỉ lệ là v.',
+        'Physics 7: at a steady speed, s = v × t. Keep the speed v the same and the distance s is directly proportional to the time t, with v as the constant.') }],
     hero: { tag: { vi: 'Toán × Vật lý 7 · Chuyến đạp xe', en: 'Maths × Physics 7 · The bike ride', own: true }, question: B('Đạp xe gấp đôi thời gian, có đi xa gấp đôi?', 'Ride twice as long: do you go twice as far?'),
       lead: B('Lượt đầu đạp 1 giờ với tốc độ 12 km/h. Thay đổi thời gian và tốc độ lượt sau rồi so sánh.', 'The first ride is 1 hour at 12 km/h. Change the time and speed of the second ride, then compare.') },
     base: {
