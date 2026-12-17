@@ -184,11 +184,12 @@
       store.save();
     },
     /** Language mode for a learner: their own last choice, else the device setting (bilingual by default).
-     *  Grades 1–2 start in Vietnamese only (they cannot read yet; two lines of text are just noise), still switchable. */
+     *  Grades 1–3 start in Vietnamese only (grades 1–2 cannot read yet; for grade 3 two lines of text are just noise), still switchable
+     *  with the VI / VI+EN / EN buttons, and that choice is kept per learner. */
     langFor: function (profile) {
       var settings = store.state.settings, own = settings.langBy && profile && settings.langBy[profile.id];
       if (own) return own;
-      if (profile && KL.isEarly && KL.isEarly(profile.grade)) return 'vi';
+      if (profile && typeof profile.grade === 'number' && profile.grade <= 3) return 'vi';
       return settings.lang;
     },
     /** Read-aloud switch of a learner (on unless turned off). */

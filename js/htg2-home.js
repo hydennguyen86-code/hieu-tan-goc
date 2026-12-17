@@ -1,0 +1,233 @@
+/* Hiểu Tận Gốc 2.0 · màn "Hôm nay" (Mau-HTG-2/GIAO-CLAUDE.md, PR A).
+ * One meaningful thing on the first screen: a question, why it is suggested, one main button, then a short journey.
+ * The suggestion itself is KL.today.pick() (js/today.js), unchanged. This file only decides how it is shown:
+ *   1. a half-done "Hôm nay" page (skill practice, mixed re-check, start check) is offered first: "Làm tiếp";
+ *   2. otherwise pick(); for a brand-new learner pick() says "where" (start check): the hero then opens an exploration
+ *      that needs no unlock, and the start check stays one optional link;
+ *   3. "Đổi môn" changes the course of the hero (remembered per learner), it never changes the grade.
+ * Only grades 3 and 7 have this design (V2_GRADES); other grades keep the old home.
+ * Way back to the old home: open index.html?giao-dien=cu once (remembered on this device), or KL.htg2.set(false);
+ * ?giao-dien=moi turns it on again.
+ * Route #/explore/<lessonId>: an optional exploration on its own page. Never touches lesson gates or scores.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL;
+  if (!KL || !KL.views || !KL.ui || !KL.today) return;
+  var V = KL.views, ui = KL.ui, h = ui.h, bi = ui.bi, T = KL.today, doc = root.document;
+  function B(vi, en) { return { vi: vi, en: en }; }
+  var V2_GRADES = { 3: 1, 7: 1 };
+  /** Explorations offered to a new learner, best first. The first one that exists in the grade wins. */
+  var FEATURED = { 3: ['m3-perimeter-area'], 7: ['m7-proportional', 'm7-proportion'] };
+  var KEY = 'kl-giao-dien';
+
+  /* ---------- on / off ---------- */
+  function readFlag() {
+    try {
+      var m = /[?&]giao-dien=(cu|moi)\b/.exec(root.location.search || '');
+      if (m) root.localStorage.setItem(KEY, m[1]);
+      return root.localStorage.getItem(KEY) || 'moi';
+    } catch (e) { return 'moi'; }
+  }
+  var flag = readFlag();
+  function on(p) { return flag !== 'cu' && !!p && !!V2_GRADES[p.grade] && T.applies(p); }
+
+  function st(p) { if (!p.today || typeof p.today !== 'object') p.today = {}; return p.today; }
+  function nodeTitle(id) { return (KL.nodes[id] && KL.nodes[id].title) || B(id, id); }
+  function minutesText(m) { return B(m + ' phút', m + (m === 1 ? ' min' : ' min')); }
+
+  /** The exploration a learner can open right now in this course, or null. */
+  function featured(p, course) {
+    var list = (FEATURED[p.grade] || []).filter(function (id) {
+      var L = KL.lessons[id];
+      return L && L.exploration && KL.nodes[id] && T.inCourse(id, course);
+    });
+    return list[0] || null;
+  }
+  function exploreInfo(id) {
+    var L = KL.lessons[id], x = L.exploration, hero = x.hero || {};
+    return { id: id, tag: hero.tag || null, question: hero.question || x.predict, lead: hero.lead || x.base,
+      minutes: x.minutes || [1, 3, 2] };
+  }
+  /** How far a learner got in an exploration: 0 predict, 1 try, 2 own question, 3 done (js/explorations.js may know). */
+  function exploreStep(p, id) { return KL.explorations && KL.explorations.progress ? KL.explorations.progress(p, id) : 0; }
+
+  /** A "Hôm nay" page left half-way (today-path.js keeps them as drafts). */
+  function draftOf(p, course) {
+    var s = st(p), main = course === T.courseOf(p), out = null;
+    var sess = s[main ? 'session' : 'session-' + course];
+    if (sess && sess.items && sess.items.length) {
+      var doneN = sess.items.filter(function (it) { var r = sess.res && sess.res[it.lesson + '|' + it.q]; return r && r.done; }).length;
+      var sk = T.skill(sess.skill);
+      if (sk && doneN < sess.items.length) out = { kind: 'session', href: '#/today/skill/' + sess.skill, done: doneN, total: sess.items.length, name: sk.name };
+    }
+    var mix = s[main ? 'mixDraft' : 'mixDraft-' + course];
+    if (!out && mix && mix.course === course && mix.items && mix.items.length) {
+      var md = mix.items.filter(function (it) { var r = mix.res && mix.res[it.lesson + '|' + it.q]; return r && r.done; }).length;
+      if (md < mix.items.length) out = { kind: 'mix', href: T.pathHref('mix', course), done: md, total: mix.items.length };
+    }
+    return out;
+  }
+
+  /** Everything the hero shows, from the app's own suggestion. */
+  function plan(p, course) {
+    var label = T.label(course) || B(course, course), tip = T.pick(p, null, course), d = draftOf(p, course);
+    var out = { course: course, label: label, tip: tip, href: tip.href, act: 'today-go', kind: tip.kind, reason: tip.reason, journey: [], check: null };
+    var plan0 = T.placementPlan(course), w = T.placement(p, course);
+    if (plan0.length && !w && tip.kind !== 'where') out.check = { href: T.pathHref('where', course), n: plan0.length };
+    if (d) {
+      out.kind = 'draft'; out.href = d.href; out.act = 'htg-resume';
+      out.title = d.kind === 'session' ? B('Làm tiếp: ' + d.name.vi, 'Carry on: ' + d.name.en) : B('Làm tiếp phần ôn trộn', 'Carry on with the mixed re-check');
+      out.reason = B('Con đã làm ' + d.done + '/' + d.total + ' câu. Làm nốt ' + (d.total - d.done) + ' câu còn lại.', 'You have done ' + d.done + '/' + d.total + '. Finish the last ' + (d.total - d.done) + '.');
+      out.go = B('Làm tiếp', 'Carry on');
+      out.journey = [{ label: B('Làm nốt ' + (d.total - d.done) + ' câu', 'Finish ' + (d.total - d.done) + ' questions'), min: Math.max(1, d.total - d.done), now: true }];
+      return out;
+    }
+    var ex = tip.kind === 'where' ? featured(p, course) : null;
+    if (ex) {
+      var info = exploreInfo(ex), at = exploreStep(p, ex);
+      out.kind = 'explore'; out.lesson = ex; out.href = '#/explore/' + ex; out.act = 'htg-explore';
+      out.tag = info.tag; out.title = info.question; out.reason = info.lead;
+      out.go = at > 0 && at < 3 ? B('Làm tiếp', 'Carry on') : B('Thử ngay', 'Try it now');
+      out.journey = [B('Dự đoán', 'Predict'), B('Thử trên mô hình', 'Try the model'), B('Tự giải câu mới', 'Solve a new one')].map(function (l, i) {
+        return { label: l, min: info.minutes[i], now: i === Math.min(at, 2) && at < 3, done: i < at };
+      });
+      out.check = plan0.length && !w ? { href: T.pathHref('where', course), n: plan0.length } : null;
+      return out;
+    }
+    var sk = tip.skill ? T.skill(tip.skill) : null, n = tip.count;
+    if (tip.kind === 'resume' || tip.kind === 'next' || tip.kind === 'start') {
+      var i = tip.kind === 'resume' ? KL.mastery.firstOpenStep(p, tip.lesson) : 0, L = KL.lessons[tip.lesson];
+      var per = Math.max(1, Math.round(((L && L.minutes) || 20) / KL.STEPS.length));
+      out.tag = tip.kind === 'resume' ? B('Học tiếp', 'Carry on') : B('Bài mới', 'New lesson');
+      out.title = nodeTitle(tip.lesson);
+      out.journey = KL.STEPS.slice(i, i + 3).map(function (s, k) {
+        return { label: KL.i18n.strings['step_' + s] || B(s, s), min: per, now: k === 0, step: i + k + 1 };
+      });
+      if (KL.STEPS.length - i > 3) out.more = KL.STEPS.length - i - 3;
+    } else {
+      out.title = {
+        where: B('Con đang ở đâu?', 'Where are you now?'),
+        variant: sk ? B('Con còn nhớ ' + sk.name.vi + '?', 'Do you still remember ' + sk.name.en + '?') : B('Hỏi lại 1 câu', 'One question again'),
+        drill: sk ? B('Sửa lỗi: ' + sk.name.vi, 'Fix it: ' + sk.name.en) : B('Sửa lỗi', 'Fix mistakes'),
+        skill: sk ? B('Luyện ' + sk.name.vi, 'Practise ' + sk.name.en) : B('Luyện một kỹ năng', 'Practise a skill'),
+        review: B('Ôn ' + n + ' thẻ khi còn nhớ', 'Review ' + n + ' cards while you remember'),
+        mix: B('Ôn trộn ' + n + ' kỹ năng', 'Mixed re-check of ' + n + ' skills'),
+        done: B('Con đã học hết các bài hiện có', 'You have done every lesson so far')
+      }[tip.kind] || label;
+      var one = {
+        where: B(n + ' câu ngắn', n + ' short questions'), variant: B('1 câu mới', '1 new question'),
+        drill: B('Làm lại ' + n + ' câu từng sai', 'Redo ' + n + ' missed questions'), skill: B('Làm ' + n + ' câu', 'Answer ' + n + ' questions'),
+        review: B('Lật ' + n + ' thẻ', 'Flip ' + n + ' cards'), mix: B(n + ' câu, mỗi kỹ năng 1 câu', n + ' questions, one per skill')
+      }[tip.kind];
+      if (one) out.journey = [{ label: one, min: tip.minutes, now: true }];
+    }
+    return out;
+  }
+
+  /* ---------- picture (decorative; the words never sit on it). The drawing itself is js/htg2-art.js ---------- */
+  function art(grade) {
+    if (!KL.htg2Art) return null;
+    var box = h('div.htg-art', { 'aria-hidden': 'true' });
+    box.innerHTML = '<svg viewBox="0 0 550 330" focusable="false" preserveAspectRatio="xMaxYMax meet">' + KL.htg2Art(grade) + '</svg>';
+    return box;
+  }
+
+  /* ---------- the hero ---------- */
+  function hero(p) {
+    var s = st(p), courses = T.coursesOf(p);
+    var course = courses.indexOf(s.heroCourse) >= 0 ? s.heroCourse : T.courseOf(p);
+    var pl = plan(p, course);
+    var picker = h('div.htg-courses', { id: 'htg-courses', hidden: true, role: 'group', 'aria-label': 'Đổi môn / Change subject' }, courses.map(function (c) {
+      return h('button.htg-chip', { type: 'button', 'aria-pressed': String(c === course), 'data-course': c, onclick: function () {
+        st(p).heroCourse = c; KL.store.save(); KL.app.route();
+        var again = doc.querySelector('.htg-go'); if (again) again.focus();
+      } }, bi(T.label(c) || B(c, c)));
+    }));
+    var swap = courses.length > 1 ? h('button.htg-ghost', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'htg-courses', 'data-act': 'htg-subject', onclick: function () {
+      picker.hidden = !picker.hidden; swap.setAttribute('aria-expanded', String(!picker.hidden));
+    } }, bi(B('Đổi môn', 'Change subject'))) : null;
+    var tag = pl.tag ? { vi: pl.label.vi + ' · ' + pl.tag.vi, en: pl.label.en + ' · ' + pl.tag.en } : pl.label;
+    var intro = h('div.htg-intro', null, [
+      h('p.htg-hello', null, [bi(B('Chào ' + p.name + '!', 'Hi ' + p.name + '!'), 'span')]),
+      bi(tag, 'p', 'htg-tag'),
+      bi(pl.title, 'h1', 'htg-title'),
+      bi(pl.reason, 'p', pl.kind === 'explore' ? 'htg-why' : 'today-reason htg-why'),
+      h('div.htg-actions', null, [
+        h('a.htg-go', { href: pl.href, 'data-act': pl.act, 'data-kind': pl.kind }, [bi(pl.go || GO[pl.kind] || B('Bắt đầu', 'Start')), h('span.htg-arrow', { 'aria-hidden': 'true', text: '→' })]),
+        swap
+      ]),
+      picker,
+      // For a new learner the app's own suggestion (pick() = "where") stays one optional link: it keeps data-act="today-go".
+      pl.check ? h('a.htg-link', { href: pl.check.href, 'data-act': pl.kind === 'explore' && pl.tip.kind === 'where' ? 'today-go' : 'today-where' },
+        bi(B('Con đang ở đâu? Kiểm tra đầu vào ' + pl.label.vi + ', ' + pl.check.n + ' câu (tùy chọn)', 'Where are you now? ' + pl.label.en + ' start check, ' + pl.check.n + ' questions (optional)'), 'span', pl.kind === 'explore' ? 'today-reason' : null)) : null
+    ]);
+    var section = h('section.htg-hero', { 'data-view': 'today', 'data-kind': pl.tip.kind, 'data-hero': pl.kind, 'data-skill': pl.tip.skill || null, 'data-course': course }, [intro, art(p.grade)]);
+    return { el: section, plan: pl };
+  }
+  var GO = { where: B('Bắt đầu kiểm tra', 'Start the check'), skill: B('Luyện ngay', 'Practise now'), mix: B('Ôn trộn', 'Mixed re-check'),
+    variant: B('Làm 1 câu', 'Try 1 question'), drill: B('Luyện ngay', 'Practise now'), review: B('Ôn ngay', 'Review now'),
+    resume: B('Học tiếp', 'Continue'), next: B('Bắt đầu', 'Start'), start: B('Bắt đầu', 'Start'), done: B('Xem các bài', 'See the lessons') };
+
+  function journey(pl) {
+    if (!pl.journey.length) return null;
+    var total = pl.journey.reduce(function (a, s) { return a + (s.min || 0); }, 0);
+    return h('section.htg-card.htg-journey', { 'data-view': 'htg-journey', 'aria-labelledby': 'htg-journey-h' }, [
+      h('div.htg-card-head', null, [bi(B('Hành trình hôm nay', 'Today\'s journey'), 'h2'), total ? bi(B('khoảng ' + total + ' phút', 'about ' + total + ' min'), 'span', 'htg-muted') : null]),
+      h('ol.htg-steps', null, pl.journey.map(function (s, i) {
+        var mark = s.done ? '✓' : String(s.step || i + 1);
+        return h('li' + (s.now ? '.htg-now' : '') + (s.done ? '.htg-done' : ''), { 'aria-current': s.now ? 'step' : null }, [
+          h('span.htg-num', { 'aria-hidden': 'true', text: mark }),
+          h('span.htg-step', null, [bi(s.label, 'strong'), s.now ? bi(B('Đang ở bước này', 'You are here'), 'span', 'htg-sr') : null, s.done ? bi(B('Đã xong', 'Done'), 'span', 'htg-sr') : null]),
+          s.min ? bi(minutesText(s.min), 'span', 'htg-muted') : null
+        ]);
+      })),
+      pl.more ? bi(B('Sau đó còn ' + pl.more + ' bước nữa của bài.', 'Then ' + pl.more + ' more steps of the lesson.'), 'p', 'htg-muted') : null
+    ]);
+  }
+
+  var showHome = V.home;
+  V.home = function (main) {
+    showHome.apply(V, arguments);
+    var p = KL.store.active(), home = main.querySelector('.home');
+    if (!home || !on(p)) { doc.documentElement.removeAttribute('data-ui'); return; }
+    doc.documentElement.setAttribute('data-ui', 'htg2');
+    home.classList.add('htg2');
+    // the old greeting, suggestion card and per-science suggestion cards are folded into the hero ("Đổi môn")
+    ['.home-hello', '[data-view="today"]', '[data-view="science-paths"]'].forEach(function (sel) {
+      var el = home.querySelector(sel); if (el) el.remove();
+    });
+    var made = hero(p), j = journey(made.plan);
+    home.insertBefore(h('div.htg-top', null, [made.el, j]), home.firstChild);
+  };
+
+  /* ---------- #/explore/<lessonId> ---------- */
+  V.explore = function (main, id) {
+    var p = KL.store.active(), L = KL.lessons[id], node = KL.nodes[id];
+    if (!L || !L.exploration || !node || !KL.explorations) { root.location.hash = '#/home'; return; }
+    var info = exploreInfo(id);
+    var panel = KL.explorations.render(id, { profile: p, page: true });
+    main.appendChild(h('div.lesson.htg-explore', { 'data-view': 'explore', 'data-lesson': id }, [
+      h('div.lesson-titlebar', null, [h('a.icon-btn', { href: '#/home', 'aria-label': KL.i18n.plain(B('Về trang Hôm nay', 'Back to Today')), 'data-act': 'explore-back' }, ui.icon('prev', 20)),
+        h('div', null, [bi(B('Khám phá · ' + node.title.vi, 'Explore · ' + node.title.en), 'span', 'muted'), bi(info.question, 'h1', 'lesson-h1')])]),
+      panel,
+      h('p.htg-explore-foot', null, h('a', { href: '#/lesson/' + id, 'data-act': 'explore-lesson' }, bi(B('Mở bài học 7 bước', 'Open the 7-step lesson'))))
+    ]));
+  };
+
+  /* ---------- tab label: "Lỗi hay sai" reads "Thử lại" (same #/mistakes link) ---------- */
+  function wrapHeader() {   // called by js/app.js once KL.app exists
+    var refresh = KL.app.refreshHeader;
+    KL.app.refreshHeader = function () {
+      refresh.apply(KL.app, arguments);
+      if (!on(KL.store.active())) return;
+      Array.prototype.forEach.call(doc.querySelectorAll('[data-nav="mistakes"] .nav-text'), function (el) {
+        var text = B('Thử lại', 'Try again'); KL.ui.clear(el); el.appendChild(bi(text, 'span'));
+      });
+    };
+  }
+
+  KL.htg2 = { on: on, plan: plan, featured: featured, draftOf: draftOf, V2_GRADES: V2_GRADES,
+    set: function (yes) { flag = yes ? 'moi' : 'cu'; try { root.localStorage.setItem(KEY, flag); } catch (e) { /* private mode */ } },
+    wrapHeader: wrapHeader };
+})(typeof window !== 'undefined' ? window : globalThis);
