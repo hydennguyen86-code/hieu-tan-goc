@@ -86,7 +86,8 @@ test('"Ôn cuối năm" is its own row after May; the five monthly rows are unch
   }
   assert.deepEqual(JSON.parse(JSON.stringify(M.finals('toan3').map((r) => [r.exam.id, r.final, r.month]))), [[ID3, true, 5]]);
   assert.deepEqual(JSON.parse(JSON.stringify(M.finals('toan7').map((r) => r.exam.id))), [ID7]);
-  assert.equal(M.finals("tnxh3").length, 0); assert.equal(M.finals("khtn7").length, 0);
+  assert.equal(M.finals("tnxh3").length, 0);
+  assert.deepEqual(JSON.parse(JSON.stringify(M.finals('khtn7').map((r) => [r.exam.id, r.final, r.month]))), [['khtn7-hk2', true, 5]]);
   assert.equal(M.finals('toan7')[0].scope, M.get(ID7).scope);
 });
 
