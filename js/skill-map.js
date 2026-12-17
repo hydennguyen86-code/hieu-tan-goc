@@ -390,13 +390,51 @@
     S('b6-cd-process', 'b6-cell-division', 'sự lớn lên, phân chia tế bào và nối với cấu tạo tế bào', 'cell growth, division and link to cell parts', 'p-steps p-grow-or-divide p-connect-parts p-no-divide'),
     S('b6-cd-math', 'b6-cell-division', 'tính số tế bào sau các lần phân chia', 'calculating cell counts after repeated divisions', 'c-four p-six p-five p-reach'),
     S('b6-cd-meaning', 'b6-cell-division', 'ý nghĩa sinh sản tế bào trong lớn lên và hàn gắn vết thương', 'role of cell division in growth and healing', 'c-adult a-scratch a-breakfast a-soup'),
+    S('b6-lc-slide', 'b6-lab-cells', 'làm tiêu bản và lấy nét kính hiển vi', 'making slides and focusing a microscope', 'b6lc-c1 b6lc-p1 b6lc-p2 b6lc-p3 b6lc-a1 b6lc-a3'),
+    S('b6-lc-organisms', 'b6-lab-cells', 'nhận ra tế bào, cơ thể đơn bào và đa bào khi quan sát', 'recognising cells, single-celled and multicellular organisms', 'b6lc-c2 b6lc-p4 b6lc-p5 b6lc-p6 b6lc-a2'),
     S('b6-cf-ranks', 'b6-classification', 'bậc phân loại sinh vật và cách viết tên khoa học', 'taxonomic ranks and scientific naming', 'c-rank p-order p-error p-related'),
     S('b6-cf-kingdoms', 'b6-classification', 'năm giới sinh vật và nối với cấu tạo tế bào', 'five kingdoms of life and link to cell structure', 'p-kingdom p-bacteria a-names a-mushroom'),
-    S('b6-cf-key', 'b6-classification', 'xây dựng và sử dụng khoá lưỡng phân', 'building and using dichotomous keys', 'c-split p-whatif p-split p-count a-walk')
+    S('b6-cf-key', 'b6-classification', 'xây dựng và sử dụng khoá lưỡng phân', 'building and using dichotomous keys', 'c-split p-whatif p-split p-count a-walk'),
+    S('b6-or-cells', 'b6-organisms', 'cơ thể đơn bào và đa bào', 'unicellular and multicellular organisms', 'b6or-p1 b6or-p2 b6or-a2 b6or-a3'),
+    S('b6-or-levels', 'b6-organisms', 'các cấp độ tổ chức cơ thể', 'levels of body organisation', 'b6or-w1 b6or-w2 b6or-p3 b6or-p4 b6or-p5 b6or-p6 b6or-a1'),
+    S('b6-ba-structure', 'b6-bacteria', 'hình dạng và cấu tạo vi khuẩn', 'shape and structure of bacteria', 'b6ba-w1 b6ba-p1 b6ba-p2 b6ba-p4'),
+    S('b6-ba-roles', 'b6-bacteria', 'vai trò của vi khuẩn và phòng bệnh', 'roles of bacteria and disease prevention', 'b6ba-w2 b6ba-p3 b6ba-p5 b6ba-p6 b6ba-a1 b6ba-a2 b6ba-a3'),
+    S('b6-vi-structure', 'b6-viruses', 'cấu tạo và hình dạng virus', 'virus structure and shapes', 'b6vi-w1 b6vi-p1 b6vi-p4 b6vi-p6'),
+    S('b6-vi-roles', 'b6-viruses', 'vai trò của virus và phòng bệnh', 'roles of viruses and disease prevention', 'b6vi-w2 b6vi-p2 b6vi-p3 b6vi-p5 b6vi-a1 b6vi-a2 b6vi-a3'),
+    S('b6-pf-protists', 'b6-protists-fungi', 'nguyên sinh vật và bệnh do chúng gây ra', 'protists and the diseases they cause', 'b6pf-w2 b6pf-p1 b6pf-p2 b6pf-p4 b6pf-a3'),
+    S('b6-pf-fungi', 'b6-protists-fungi', 'nấm: đa dạng, vai trò và an toàn', 'fungi: diversity, roles and safety', 'b6pf-w1 b6pf-p3 b6pf-p5 b6pf-p6 b6pf-a1 b6pf-a2'),
+    S('b6-lm-yoghurt', 'b6-lab-microbes', 'làm sữa chua: nhiệt độ ủ và vai trò vi khuẩn lactic', 'making yoghurt: incubation temperature and lactic bacteria', 'b6lm-c2 b6lm-p1 b6lm-p2 b6lm-p3 b6lm-a1'),
+    S('b6-lm-observe', 'b6-lab-microbes', 'quan sát nguyên sinh vật, nấm và an toàn với mốc', 'observing protists and fungi safely', 'b6lm-c1 b6lm-p4 b6lm-p5 b6lm-p6 b6lm-a2 b6lm-a3'),
+    S('b6-pl-groups', 'b6-plants', 'nhận biết các nhóm thực vật', 'recognising plant groups', 'b6pl-w1 b6pl-w2 b6pl-p1 b6pl-p2 b6pl-p3 b6pl-a3'),
+    S('b6-pl-roles', 'b6-plants', 'vai trò và tác hại của thực vật', 'roles and harms of plants', 'b6pl-p4 b6pl-p5 b6pl-p6 b6pl-a1 b6pl-a2'),
+    S('b6-an-groups', 'b6-animals', 'nhận biết các nhóm động vật', 'recognising animal groups', 'b6an-w1 b6an-w2 b6an-p1 b6an-p2 b6an-p3 b6an-p5'),
+    S('b6-an-roles', 'b6-animals', 'vai trò và tác hại của động vật', 'roles and harms of animals', 'b6an-p4 b6an-p6 b6an-a1 b6an-a2 b6an-a3'),
+    S('b6-bd-what', 'b6-biodiversity', 'đa dạng sinh học và nơi sống', 'biodiversity and habitats', 'b6bd-w1 b6bd-w2 b6bd-p1 b6bd-p2 b6bd-p4'),
+    S('b6-bd-protect', 'b6-biodiversity', 'vai trò và bảo vệ đa dạng sinh học', 'value and protection of biodiversity', 'b6bd-p3 b6bd-p5 b6bd-p6 b6bd-a1 b6bd-a2 b6bd-a3'),
+    S('b6-lf-groups', 'b6-lab-field', 'nhận biết nhóm thực vật, động vật qua mẫu thật', 'identifying plant and animal groups from samples', 'b6lf-c1 b6lf-p5 b6lf-p6 b6lf-a2'),
+    S('b6-lf-fieldwork', 'b6-lab-field', 'dụng cụ, ghi chép và an toàn khi đi thực địa', 'tools, records and safety on field trips', 'b6lf-c2 b6lf-p1 b6lf-p2 b6lf-p3 b6lf-p4 b6lf-a1 b6lf-a3')
   ];
   var sinh9 = [
     S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green b9-men-whatif-parent-dominant'),
-    S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample')
+    S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample'),
+    S('b9-dh-cross', 'b9-dihybrid', 'lai hai cặp tính trạng, tỉ lệ 9 : 3 : 3 : 1', 'dihybrid cross, 9 : 3 : 3 : 1 ratio', 'b9dh-c1 b9dh-p1 b9dh-p3 b9dh-p4 b9dh-a2'),
+    S('b9-dh-assort', 'b9-dihybrid', 'phân li độc lập và biến dị tổ hợp', 'independent assortment and recombination', 'b9dh-c2 b9dh-p2 b9dh-p5 b9dh-p6 b9dh-a1 b9dh-a3'),
+    S('b9-gi-terms', 'b9-genetics-intro', 'thuật ngữ di truyền: tính trạng, gene, kiểu gene, kiểu hình', 'genetics terms: trait, gene, genotype, phenotype', 'b9gi-chk1 b9gi-chk2 b9gi-p1 b9gi-p2 b9gi-a1 b9gi-a3'),
+    S('b9-gi-method', 'b9-genetics-intro', 'phương pháp và kí hiệu lai của Mendel', 'Mendel’s method and cross notation', 'b9gi-p3 b9gi-p4 b9gi-p5 b9gi-p6 b9gi-a2'),
+    S('b9-dg-structure', 'b9-dna-gene', 'cấu trúc DNA, RNA và gene', 'structure of DNA, RNA and genes', 'b9dg-chk1 b9dg-chk2 b9dg-p3 b9dg-p5 b9dg-p6 b9dg-a2 b9dg-a3'),
+    S('b9-dg-copy', 'b9-dna-gene', 'tái bản DNA và phiên mã', 'DNA replication and transcription', 'b9dg-p1 b9dg-p2 b9dg-p4 b9dg-a1'),
+    S('b9-tm-translation', 'b9-translation-mutation', 'mã di truyền, dịch mã, gene đến tính trạng', 'genetic code, translation, gene to trait', 'b9tm-c1 b9tm-p1 b9tm-p2 b9tm-p4 b9tm-p6'),
+    S('b9-tm-mutation', 'b9-translation-mutation', 'đột biến gene: dạng, nguyên nhân, ý nghĩa', 'gene mutations: types, causes, significance', 'b9tm-c2 b9tm-p3 b9tm-p5 b9tm-a1 b9tm-a2 b9tm-a3'),
+    S('b9-cd-chromosomes', 'b9-chromosomes-division', 'nhiễm sắc thể và bộ nhiễm sắc thể', 'chromosomes and chromosome sets', 'b9cd-c1 b9cd-p2 b9cd-p5'),
+    S('b9-cd-division', 'b9-chromosomes-division', 'nguyên phân và giảm phân', 'mitosis and meiosis', 'b9cd-c2 b9cd-p1 b9cd-p3 b9cd-p4 b9cd-p6 b9cd-a1 b9cd-a2 b9cd-a3'),
+    S('b9-sl-sex', 'b9-sex-linkage', 'NST giới tính và xác định giới tính', 'sex chromosomes and sex determination', 'b9sl-c1 b9sl-p1 b9sl-p2 b9sl-p3 b9sl-p6 b9sl-a1 b9sl-a2 b9sl-a3'),
+    S('b9-sl-linkage', 'b9-sex-linkage', 'di truyền liên kết', 'genetic linkage', 'b9sl-c2 b9sl-p4 b9sl-p5'),
+    S('b9-cm-types', 'b9-chromosome-mutation', 'các dạng đột biến NST', 'types of chromosome mutation', 'b9cm-c1 b9cm-c2 b9cm-p1 b9cm-p3 b9cm-p4 b9cm-p5'),
+    S('b9-cm-roles', 'b9-chromosome-mutation', 'nguyên nhân, tác hại và vai trò của đột biến NST', 'causes, harm and uses of chromosome mutation', 'b9cm-p2 b9cm-p6 b9cm-a1 b9cm-a2 b9cm-a3'),
+    S('b9-hg-human', 'b9-human-genetics', 'bệnh, tật di truyền ở người và phòng tránh', 'inherited diseases and prevention', 'b9hg-c1 b9hg-p1 b9hg-p3 b9hg-p4 b9hg-p6 b9hg-a3'),
+    S('b9-hg-tech', 'b9-human-genetics', 'công nghệ di truyền và ứng dụng', 'genetic technology and its uses', 'b9hg-c2 b9hg-p2 b9hg-p5 b9hg-a1 b9hg-a2'),
+    S('b9-ev-selection', 'b9-evolution', 'chọn lọc tự nhiên, nhân tạo và cơ chế tiến hoá', 'natural and artificial selection, evolution', 'b9ev-c1 b9ev-p1 b9ev-p2 b9ev-p3 b9ev-p5 b9ev-a1 b9ev-a2 b9ev-a3'),
+    S('b9-ev-history', 'b9-evolution', 'phát sinh sự sống và loài người', 'origin of life and of humans', 'b9ev-c2 b9ev-p4 b9ev-p6')
   ];
 
   var ly8 = [
@@ -728,7 +766,21 @@
     S('p6-sp-apply', 'p6-spring', 'vận dụng tính đàn hồi lò xo để đo khối lượng', 'applying spring elasticity to measure mass', 'a-apple a-marks a-overload a-elastic'),
     S('p6-mn-light', 'p6-moon', 'ánh sáng phản xạ từ Mặt Trăng và phân biệt với nhật, nguyệt thực', 'reflected moonlight vs shadows and eclipses', 'c-full-where p-shadow p-glow p-where'),
     S('p6-mn-phases', 'p6-moon', 'chu kì và thứ tự các pha của Mặt Trăng', 'lunar cycle and sequence of Moon phases', 'c-week-later p-order p-sort p-cycle p-half-wait p6-mn-whatif-slow-orbit'),
-    S('p6-mn-apply', 'p6-moon', 'nhận biết pha Mặt Trăng qua Trung thu, bình minh và mô hình', 'recognising Moon phases in daily life and models', 'a-mid-autumn a-dawn-crescent a-model')
+    S('p6-mn-apply', 'p6-moon', 'nhận biết pha Mặt Trăng qua Trung thu, bình minh và mô hình', 'recognising Moon phases in daily life and models', 'a-mid-autumn a-dawn-crescent a-model'),
+    S('p6-wg-concepts', 'p6-weight-gravity', 'khối lượng, trọng lượng, lực hấp dẫn', 'mass, weight and gravity', 'p6wg-w1 p6wg-w2 p6wg-p1 p6wg-p3 p6wg-p6 p6wg-a2'),
+    S('p6-wg-compute', 'p6-weight-gravity', 'tính trọng lượng từ khối lượng', 'computing weight from mass', 'p6wg-p2 p6wg-p4 p6wg-p5 p6wg-a1 p6wg-a3'),
+    S('p6-fd-friction', 'p6-friction-drag', 'lực ma sát nghỉ, trượt; có lợi, có hại', 'static and sliding friction; helpful and harmful', 'p6fd-w1 p6fd-w2 p6fd-p2 p6fd-p3 p6fd-p5 p6fd-a1 p6fd-a2'),
+    S('p6-fd-drag', 'p6-friction-drag', 'lực cản của nước và không khí', 'water and air resistance', 'p6fd-p1 p6fd-p4 p6fd-p6 p6fd-a3'),
+    S('p6-ef-transfer', 'p6-energy-forms', 'năng lượng và sự truyền năng lượng', 'energy and energy transfer', 'p6ef-w1 p6ef-w2 p6ef-p3 p6ef-p4 p6ef-p5'),
+    S('p6-ef-forms', 'p6-energy-forms', 'nhận biết các dạng năng lượng', 'recognising forms of energy', 'p6ef-p1 p6ef-p2 p6ef-p6 p6ef-a1 p6ef-a2 p6ef-a3'),
+    S('p6-es-convert', 'p6-energy-saving', 'chuyển hoá năng lượng và hao phí', 'energy conversion and waste', 'p6es-w1 p6es-p2 p6es-p3 p6es-p4 p6es-p5 p6es-p6'),
+    S('p6-es-renew', 'p6-energy-saving', 'năng lượng tái tạo và tiết kiệm năng lượng', 'renewable energy and saving energy', 'p6es-w2 p6es-p1 p6es-a1 p6es-a2 p6es-a3'),
+    S('p6-ss-sun', 'p6-sun-solar-system', 'chuyển động nhìn thấy của Mặt Trời, thiên thể', 'apparent motion of the Sun, celestial bodies', 'p6ss-p1 p6ss-p2 p6ss-a1 p6ss-a2'),
+    S('p6-ss-system', 'p6-sun-solar-system', 'Hệ Mặt Trời và Ngân Hà', 'the Solar System and the Milky Way', 'p6ss-w1 p6ss-w2 p6ss-p3 p6ss-p4 p6ss-p5 p6ss-p6 p6ss-a3'),
+    S('p6-is-science', 'p6-intro-safety', 'khoa học tự nhiên, vật sống và vật không sống', 'natural science, living and non-living things', 'p6is-c1 p6is-p1 p6is-p2 p6is-p5 p6is-a3'),
+    S('p6-is-safety', 'p6-intro-safety', 'an toàn trong phòng thực hành', 'lab safety', 'p6is-p3 p6is-p4 p6is-p6 p6is-a1 p6is-a2 p6is-a4'),
+    S('p6-mm-magnifier', 'p6-magnifier-microscope', 'dùng và bảo quản kính lúp', 'using and caring for a magnifier', 'p6mm-c1 p6mm-p6 p6mm-a1 p6mm-a4'),
+    S('p6-mm-microscope', 'p6-magnifier-microscope', 'cấu tạo và cách dùng kính hiển vi', 'parts and use of a microscope', 'p6mm-p1 p6mm-p2 p6mm-p3 p6mm-p4 p6mm-p5 p6mm-a2 p6mm-a3')
   ];
   var hoa6 = [
     S('c6-st-props', 'c6-states', 'đặc điểm ba thể rắn, lỏng, khí và tính nén được', 'properties of solids, liquids and gases', 'c-pump p-states p-syringe p-warm-up'),
@@ -736,7 +788,15 @@
     S('c6-st-apply', 'c6-states', 'giải thích hiện tượng chuyển thể trong đời sống và tạo mây', 'explaining state changes in daily life and cloud formation', 'a-glass a-washing a-clouds'),
     S('c6-ox-comp', 'c6-oxygen-air', 'thành phần phần trăm các khí trong không khí', 'composition of air by volume', 'c-litres p-most p-error p-litres'),
     S('c6-ox-role', 'c6-oxygen-air', 'vai trò của oxygen đối với sự sống và sự cháy', 'role of oxygen in breathing and burning', 'c-natural p-bigcup p-sort p-fish'),
-    S('c6-ox-apply', 'c6-oxygen-air', 'vận dụng kiến thức không khí và bảo vệ bầu không khí sạch', 'applying air knowledge and keeping air clean', 'a-diver a-fan a-co2 a-clean')
+    S('c6-ox-apply', 'c6-oxygen-air', 'vận dụng kiến thức không khí và bảo vệ bầu không khí sạch', 'applying air knowledge and keeping air clean', 'a-diver a-fan a-co2 a-clean'),
+    S('c6-mt-materials', 'c6-materials', 'tính chất và cách dùng vật liệu', 'properties and uses of materials', 'c6mt-w1 c6mt-p1 c6mt-p3 c6mt-p4 c6mt-a1 c6mt-a3'),
+    S('c6-mt-raw', 'c6-materials', 'nguyên liệu và khai thác bền vững', 'raw materials and sustainable use', 'c6mt-w2 c6mt-p2 c6mt-p5 c6mt-p6 c6mt-a2'),
+    S('c6-ff-fuels', 'c6-fuels-food', 'nhiên liệu và dùng an toàn, tiết kiệm', 'fuels and using them safely', 'c6ff-w1 c6ff-p1 c6ff-p2 c6ff-a2 c6ff-a3'),
+    S('c6-ff-food', 'c6-fuels-food', 'lương thực, thực phẩm và các nhóm chất', 'staple foods and nutrient groups', 'c6ff-w2 c6ff-p3 c6ff-p4 c6ff-p5 c6ff-p6 c6ff-a1'),
+    S('c6-mx-kinds', 'c6-mixtures', 'chất tinh khiết, dung dịch, huyền phù, nhũ tương', 'pure substances, solutions, suspensions, emulsions', 'c6mx-w2 c6mx-p3 c6mx-p4 c6mx-a1 c6mx-a3'),
+    S('c6-mx-dissolve', 'c6-mixtures', 'sự hoà tan và yếu tố ảnh hưởng', 'dissolving and what affects it', 'c6mx-w1 c6mx-p1 c6mx-p2 c6mx-p5 c6mx-p6 c6mx-a2'),
+    S('c6-sp-choose', 'c6-separation', 'chọn cách tách theo tính chất', 'choosing a separation method', 'c6sp-w1 c6sp-p2 c6sp-p3 c6sp-p4 c6sp-a3'),
+    S('c6-sp-methods', 'c6-separation', 'lọc, cô cạn, chiết trong thực tế', 'filtering, evaporating and decanting in real life', 'c6sp-w2 c6sp-p1 c6sp-p5 c6sp-p6 c6sp-a1 c6sp-a2')
   ];
   var toan9 = [
     S('m9-ls-concept', 'm9-linear-systems', 'khái niệm hệ hai phương trình bậc nhất và nghiệm cặp (x; y)', 'linear systems and solution pairs', 'c-count p-bracket p-pair p-change-c p-sort'),
@@ -789,14 +849,54 @@
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),
     S('p9-me-transfer', 'p9-mechanical-energy', 'chuyển hoá cơ năng, bảo toàn cơ năng và hao phí do ma sát', 'energy conversion, conservation and friction losses', 'p-swing-up p-order p-coconut p-heat'),
+    S('p9-lr-tools', 'p9-lab-report', 'dụng cụ, hoá chất và an toàn thí nghiệm', 'lab equipment, chemicals and safety', 'p9lr-c1 p9lr-c2 p9lr-p1 p9lr-p2 p9lr-p4 p9lr-a1 p9lr-k1'),
+    S('p9-lr-report', 'p9-lab-report', 'viết báo cáo và thuyết trình khoa học', 'writing reports and presenting science', 'p9lr-p3 p9lr-p5 p9lr-p6 p9lr-a2 p9lr-a3'),
     S('p9-me-apply', 'p9-mechanical-energy', 'vận dụng cơ năng trong phanh xe, thuỷ điện và trò chơi', 'applying mechanical energy in braking, dams and swings', 'a-brake a-dam a-slide a-kmh a-swing'),
     S('p9-rf-law', 'p9-refraction', 'hiện tượng khúc xạ ánh sáng, góc tới và góc khúc xạ', 'refraction phenomenon, incidence and refraction angles', 'c-surface c-glass p-measure p-perp p9-ref-whatif-change-angle'),
     S('p9-rf-index', 'p9-refraction', 'chiết suất môi trường và chiều bẻ cong tia sáng', 'refractive index and bending direction', 'p-glass p-index p-sort p-why p-reverse'),
-    S('p9-rf-apply', 'p9-refraction', 'giải thích hiện tượng đáy bể nông hơn và vật bị gãy khúc', 'explaining apparent depth and bent-straw illusions', 'a-pool a-pebble a-legs')
+    S('p9-rf-apply', 'p9-refraction', 'giải thích hiện tượng đáy bể nông hơn và vật bị gãy khúc', 'explaining apparent depth and bent-straw illusions', 'a-pool a-pebble a-legs'),
+    S('p9-wp-work', 'p9-work-power', 'công cơ học', 'mechanical work', 'p9wp-c1 p9wp-p1 p9wp-p2 p9wp-p6 p9wp-a4'),
+    S('p9-wp-power', 'p9-work-power', 'công suất', 'power', 'p9wp-p3 p9wp-p4 p9wp-p5 p9wp-a1 p9wp-a2 p9wp-a3'),
+    S('p9-tr-total', 'p9-total-reflection-prism', 'phản xạ toàn phần và ứng dụng', 'total internal reflection and uses', 'p9tr-p1 p9tr-p2 p9tr-p4 p9tr-p5 p9tr-a1 p9tr-a3'),
+    S('p9-tr-prism', 'p9-total-reflection-prism', 'lăng kính, tán sắc, màu sắc', 'prisms, dispersion and colour', 'p9tr-c1 p9tr-p3 p9tr-p6 p9tr-a2 p9tr-a4'),
+    S('p9-ln-rays', 'p9-lenses', 'thấu kính, đường truyền tia sáng, tính chất ảnh', 'lenses, ray paths and image properties', 'p9ln-c1 p9ln-p1 p9ln-p3 p9ln-p5 p9ln-p6 p9ln-a3'),
+    S('p9-ln-magnifier', 'p9-lenses', 'kính lúp, số bội giác, đo tiêu cự', 'magnifiers, magnification and focal length', 'p9ln-p2 p9ln-p4 p9ln-a1 p9ln-a2 p9ln-a4'),
+    S('p9-lf-method', 'p9-lab-focal-length', 'các bước đo tiêu cự bằng cách đặt vật và màn đối xứng', 'steps to measure focal length with the symmetric method', 'p9lf-c1 p9lf-c2 p9lf-p1 p9lf-p2 p9lf-p5 p9lf-a2 p9lf-a3'),
+    S('p9-lf-compute', 'p9-lab-focal-length', 'tính tiêu cự từ số đo d và d phẩy', 'computing focal length from d and d prime', 'p9lf-p3 p9lf-p4 p9lf-p6 p9lf-a1'),
+    S('p9-oh-law', 'p9-ohm', 'điện trở và định luật Ohm', 'resistance and Ohm’s law', 'p9oh-c1 p9oh-p4 p9oh-p6 p9oh-a1 p9oh-a2'),
+    S('p9-oh-circuits', 'p9-ohm', 'đoạn mạch nối tiếp và song song', 'series and parallel circuits', 'p9oh-p1 p9oh-p2 p9oh-p3 p9oh-p5 p9oh-a3 p9oh-a4'),
+    S('p9-ep-power', 'p9-electric-power', 'công suất điện', 'electric power', 'p9ep-c1 p9ep-p2 p9ep-p4 p9ep-p5 p9ep-p6'),
+    S('p9-ep-energy', 'p9-electric-power', 'năng lượng điện, kWh và tiết kiệm điện', 'electrical energy, kWh and saving', 'p9ep-p1 p9ep-p3 p9ep-a1 p9ep-a2 p9ep-a3 p9ep-a4'),
+    S('p9-ia-induction', 'p9-induction-ac', 'cảm ứng điện từ, tạo dòng xoay chiều', 'induction and generating AC', 'p9ia-c1 p9ia-p2 p9ia-p3 p9ia-p4 p9ia-a3 p9ia-a4'),
+    S('p9-ia-effects', 'p9-induction-ac', 'tác dụng của dòng điện xoay chiều, an toàn điện', 'effects of AC and electrical safety', 'p9ia-p1 p9ia-p5 p9ia-p6 p9ia-a1 p9ia-a2'),
+    S('p9-es-fossil', 'p9-energy-sources', 'vòng năng lượng, năng lượng hoá thạch', 'the energy cycle and fossil energy', 'p9es-c1 p9es-p2 p9es-p5 p9es-a3'),
+    S('p9-es-renew', 'p9-energy-sources', 'năng lượng tái tạo và dùng năng lượng hiệu quả', 'renewable energy and efficient use', 'p9es-p1 p9es-p3 p9es-p4 p9es-p6 p9es-a1 p9es-a2 p9es-a4')
   ];
   var hoa9 = [
     S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace c9-met-whatif-zinc-salt'),
-    S('c9-mt-apply', 'c9-metals', 'tính chất vật lí, oxide kim loại và ứng dụng của đồng', 'metal properties, oxides and uses of copper', 'p-oxide a-wire a-copper')
+    S('c9-mt-apply', 'c9-metals', 'tính chất vật lí, oxide kim loại và ứng dụng của đồng', 'metal properties, oxides and uses of copper', 'p-oxide a-wire a-copper'),
+    S('c9-ea-extract', 'c9-extraction-alloys', 'các phương pháp tách kim loại', 'methods of extracting metals', 'c9ea-c1 c9ea-p1 c9ea-p2 c9ea-p3 c9ea-p6'),
+    S('c9-ea-alloys', 'c9-extraction-alloys', 'gang, thép và hợp kim', 'cast iron, steel and alloys', 'c9ea-p4 c9ea-p5 c9ea-a1 c9ea-a2 c9ea-a3 c9ea-a4'),
+    S('c9-nm-compare', 'c9-nonmetals', 'phi kim khác kim loại thế nào', 'how non-metals differ from metals', 'c9nm-p1 c9nm-p2 c9nm-p3 c9nm-a4'),
+    S('c9-nm-uses', 'c9-nonmetals', 'ứng dụng của một số phi kim', 'uses of some non-metals', 'c9nm-c1 c9nm-p4 c9nm-p5 c9nm-p6 c9nm-a1 c9nm-a2 c9nm-a3'),
+    S('c9-oa-organic', 'c9-organic-alkanes', 'hợp chất hữu cơ, công thức cấu tạo', 'organic compounds and structural formulas', 'c9oa-c1 c9oa-p1 c9oa-p4 c9oa-p6'),
+    S('c9-oa-alkanes', 'c9-organic-alkanes', 'alkane: công thức, tính chất, ứng dụng', 'alkanes: formula, properties, uses', 'c9oa-p2 c9oa-p3 c9oa-p5 c9oa-a1 c9oa-a2 c9oa-a3 c9oa-a4'),
+    S('c9-al-structure', 'c9-alkenes', 'alkene: liên kết đôi, công thức', 'alkenes: double bond and formula', 'c9al-c1 c9al-p1 c9al-p3 c9al-p4 c9al-p6'),
+    S('c9-al-reactions', 'c9-alkenes', 'phản ứng và ứng dụng của ethylene', 'reactions and uses of ethylene', 'c9al-p2 c9al-p5 c9al-a1 c9al-a2 c9al-a3 c9al-a4'),
+    S('c9-fu-sources', 'c9-fuels', 'dầu mỏ, khí thiên nhiên và chưng cất', 'petroleum, natural gas and distillation', 'c9fu-c1 c9fu-p1 c9fu-p2 c9fu-p3 c9fu-p4 c9fu-p6'),
+    S('c9-fu-use', 'c9-fuels', 'dùng nhiên liệu an toàn, hiệu quả', 'using fuels safely and efficiently', 'c9fu-p5 c9fu-a1 c9fu-a2 c9fu-a3 c9fu-a4'),
+    S('c9-et-props', 'c9-ethanol', 'ethylic alcohol: cấu tạo, độ cồn, tính chất', 'ethanol: structure, alcohol content, properties', 'c9et-c1 c9et-p1 c9et-p2 c9et-p3 c9et-p5'),
+    S('c9-et-uses', 'c9-ethanol', 'điều chế, ứng dụng và tác hại của rượu bia', 'making, using and harms of alcohol', 'c9et-p4 c9et-p6 c9et-a1 c9et-a2 c9et-a3 c9et-a4'),
+    S('c9-aa-props', 'c9-acetic-acid', 'tính acid và ester hoá', 'acidity and esterification', 'c9aa-c1 c9aa-p2 c9aa-p4 c9aa-p5 c9aa-p6'),
+    S('c9-aa-uses', 'c9-acetic-acid', 'giấm ăn và ứng dụng acetic acid', 'vinegar and uses of acetic acid', 'c9aa-p1 c9aa-p3 c9aa-a1 c9aa-a2 c9aa-a3 c9aa-a4'),
+    S('c9-ls-lipid', 'c9-lipid-sugars', 'chất béo và xà phòng hoá', 'fats and saponification', 'c9ls-chk1 c9ls-p5 c9ls-a1 c9ls-a2'),
+    S('c9-ls-sugars', 'c9-lipid-sugars', 'glucose và saccharose', 'glucose and sucrose', 'c9ls-chk2 c9ls-p1 c9ls-p2 c9ls-p3 c9ls-p4 c9ls-p6 c9ls-a3'),
+    S('c9-sp-starch', 'c9-starch-protein', 'tinh bột và cellulose', 'starch and cellulose', 'c9sp-chk1 c9sp-p3 c9sp-p4 c9sp-p6 c9sp-a3'),
+    S('c9-sp-protein', 'c9-starch-protein', 'protein: cấu tạo, đông tụ, vai trò', 'proteins: structure, coagulation, roles', 'c9sp-chk2 c9sp-p1 c9sp-p2 c9sp-p5 c9sp-a1 c9sp-a2'),
+    S('c9-po-what', 'c9-polymers', 'polymer, monomer và phân loại', 'polymers, monomers and types', 'c9po-chk1 c9po-chk2 c9po-p1 c9po-p4 c9po-p5 c9po-p6'),
+    S('c9-po-use', 'c9-polymers', 'dùng và thải bỏ polymer an toàn', 'using and disposing of polymers safely', 'c9po-p2 c9po-p3 c9po-a1 c9po-a2 c9po-a3'),
+    S('c9-er-crust', 'c9-earth-resources', 'vỏ Trái Đất, đá vôi, silicate', 'Earth’s crust, limestone, silicates', 'c9er-chk1 c9er-p1 c9er-p3 c9er-p4 c9er-p6'),
+    S('c9-er-carbon', 'c9-earth-resources', 'nhiên liệu hoá thạch, chu trình carbon, khai thác bền vững', 'fossil fuels, carbon cycle, sustainable use', 'c9er-chk2 c9er-p2 c9er-p5 c9er-a1 c9er-a2 c9er-a3')
   ];
 
   var toan4 = [
