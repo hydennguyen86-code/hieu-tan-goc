@@ -736,7 +736,15 @@
     S('m9-qd-disc', 'm9-quadratic', 'nhận biết phương trình bậc hai và xét số nghiệm qua biệt thức Δ', 'identifying quadratics and counting roots via discriminant', 'check-sign linear sign negative m9-quad-whatif-flip-a'),
     S('m9-qd-apply', 'm9-quadratic', 'giải phương trình bậc hai và vận dụng vào bài toán thực tế', 'solving quadratics and real-world problems', 'repeat garden roots m9-quad-apply-arch-height'),
     S('m9-ia-def', 'm9-inscribed-angles', 'nhận biết góc nội tiếp và liên hệ với cung, góc ở tâm', 'inscribed angles, arcs and central angles', 'check-vertex vertex same-arc half'),
-    S('m9-ia-apply', 'm9-inscribed-angles', 'góc nội tiếp chắn nửa đường tròn và tính số đo cung', 'angles in a semicircle and arc measures', 'major diameter arc m9-ia-whatif-move-vertex m9-ia-apply-set-square')
+    S('m9-ia-apply', 'm9-inscribed-angles', 'góc nội tiếp chắn nửa đường tròn và tính số đo cung', 'angles in a semicircle and arc measures', 'major diameter arc m9-ia-whatif-move-vertex m9-ia-apply-set-square'),
+    S('m9-re-product', 'm9-reducible-eq', 'phương trình tích', 'product equations', 'm9re-p1 m9re-p2 m9re-p5 m9re-p6'),
+    S('m9-re-fraction', 'm9-reducible-eq', 'phương trình chứa ẩn ở mẫu và điều kiện xác định', 'equations with the unknown in a denominator', 'm9re-w1 m9re-p3 m9re-p4 m9re-a1 m9re-a2 m9re-a3'),
+    S('m9-in-props', 'm9-inequalities', 'bất đẳng thức và tính chất', 'inequalities and their properties', 'm9in-w1 m9in-p1 m9in-p4 m9in-p6'),
+    S('m9-in-solve', 'm9-inequalities', 'giải bất phương trình bậc nhất một ẩn', 'solving linear inequalities', 'm9in-p2 m9in-p3 m9in-p5 m9in-a1 m9in-a2 m9in-a3'),
+    S('m9-tr-def', 'm9-trig-ratios', 'định nghĩa sin, cos, tan, cot', 'defining sin, cos, tan and cot', 'm9tr-w1 m9tr-p2 m9tr-p4 m9tr-p6 m9tr-a3'),
+    S('m9-tr-values', 'm9-trig-ratios', 'góc đặc biệt và góc phụ nhau', 'special angles and complementary angles', 'm9tr-p1 m9tr-p3 m9tr-p5 m9tr-a1 m9tr-a2'),
+    S('m9-rt-relations', 'm9-right-triangle', 'hệ thức giữa cạnh và góc', 'side–angle relations', 'm9rt-w1 m9rt-p1 m9rt-p2 m9rt-p3 m9rt-p6'),
+    S('m9-rt-apply', 'm9-right-triangle', 'đo chiều cao và khoảng cách', 'measuring heights and distances', 'm9rt-p4 m9rt-p5 m9rt-a1 m9rt-a2 m9rt-a3')
   ];
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),

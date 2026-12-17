@@ -886,6 +886,22 @@ KL.defineManifest({
     { id: 'm6-shapes', grade: 6, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Hình phẳng trong thực tiễn: chu vi và diện tích', en: 'Plane shapes in real life: perimeter and area' },
       ref: { vi: 'Toán 6 · Chương IV Bài 18–20', en: 'Math 6 · Chapter IV Lessons 18–20' },
-      prerequisites: [], related: ['m6-symmetry', 'm5-area-units'] }
+      prerequisites: [], related: ['m6-symmetry', 'm5-area-units'] },
+    { id: 'm9-reducible-eq', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Phương trình quy về phương trình bậc nhất một ẩn', en: 'Equations that reduce to linear equations' },
+      ref: { vi: 'Toán 9 · Chương II Bài 4', en: 'Math 9 · Chapter II Lesson 4' },
+      prerequisites: [], related: ['m8-linear-eq', 'm9-linear-systems'] },
+    { id: 'm9-inequalities', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Bất đẳng thức và bất phương trình bậc nhất một ẩn', en: 'Inequalities and linear inequalities in one unknown' },
+      ref: { vi: 'Toán 9 · Chương II Bài 5–6', en: 'Math 9 · Chapter II Lessons 5–6' },
+      prerequisites: [], related: ['m8-linear-eq'] },
+    { id: 'm9-trig-ratios', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Tỉ số lượng giác của góc nhọn', en: 'Trigonometric ratios of an acute angle' },
+      ref: { vi: 'Toán 9 · Chương IV Bài 11', en: 'Math 9 · Chapter IV Lesson 11' },
+      prerequisites: [], related: ['m8-similar-right', 'm8-pythagoras'] },
+    { id: 'm9-right-triangle', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Hệ thức giữa cạnh và góc trong tam giác vuông', en: 'Relations between sides and angles in a right triangle' },
+      ref: { vi: 'Toán 9 · Chương IV Bài 12', en: 'Math 9 · Chapter IV Lesson 12' },
+      prerequisites: ['m9-trig-ratios'], related: ['m8-pythagoras'] }
   ]
 });
