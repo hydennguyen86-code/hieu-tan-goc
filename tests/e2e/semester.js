@@ -17,7 +17,7 @@ async function semesterFlow(viewport) {
     assert.match(await page.locator('.semester [role=status]').innerText(), /20 câu/);
     // one checkbox per optional part, each with its own label: magnets (3), then biology (6)
     const toggles = page.locator('[data-act="semester-optional"]');
-    assert.equal(await toggles.count(), 2);
+    assert.equal(await toggles.count(), 3);   // + 12 câu mới (js/semester-khtn7-moi.js)
     assert.match(await page.locator('.semester-intro').innerText(), /3 câu Nam châm[\s\S]*6 câu Sinh/);
     await toggles.nth(1).check();
     assert.equal(await rows.count(), 26, 'biology alone adds 6');
@@ -54,7 +54,8 @@ async function semesterFlow(viewport) {
     assert.match(await result.innerText(), /Nam châm[^/]*· 3\/3/);
     assert.match(await result.innerText(), /Sinh[^/]*· 6\/6/);
     assert.match(await feedback.first().innerText(), /Đáp án đúng/);
-    assert.equal(await feedback.count(), 29);
+    assert.equal(await feedback.count(), 33, '29 answered + 4 written solutions (js/semester-khtn7-tuluan.js)');
+    assert.equal(await page.locator('[data-written-solution]:visible').count(), 4);
     assert.equal(await toggles.nth(1).isDisabled(), true, 'optional parts are locked after submitting');
     assert.equal(await progress(), before, 'practice does not change lesson progress');
     const ev = await page.evaluate(() => Object.values(KL.today.evidence(KL.store.active())).flat().filter((e) => e.src === 'exam'));
