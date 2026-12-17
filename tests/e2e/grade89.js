@@ -23,8 +23,8 @@ const args = process.argv.slice(2);
 const arg = (k) => (args.find((a) => a.startsWith('--' + k + '=')) || '').split('=')[1];
 const ONLY = arg('only'), GRADE = arg('grade'), LESSONS = arg('lessons') ? arg('lessons').split(',') : null;
 const DRIVERS = Object.assign({}, require('../../scratchpad/sonnet-e2e/drivers.js'),
-  ...['drivers-89.js', 'drivers-3.js', 'drivers-7.js'].filter((f) => fs.existsSync(path.join(__dirname, f))).map((f) => require('./' + f)));
-/* grades 8 and 9 by default; --grade=3 or --grade=7 (or 3,7) runs those grades the same way */
+  ...fs.readdirSync(__dirname).filter((f) => /^drivers-[\w-]+\.js$/.test(f)).sort().map((f) => require('./' + f)));   // drivers-89, -3, -7, -6, -9 …
+/* grades 8 and 9 by default; --grade=3, 6, 7 or 9 (or a list) runs those grades the same way */
 const GRADES = GRADE ? GRADE.split(',').map(Number) : [8, 9];
 const OUT = process.env.SHOTS || path.join(L.ROOT, 'docs', 'screenshots');
 const MIN_PX = 14;

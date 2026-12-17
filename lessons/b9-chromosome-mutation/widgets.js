@@ -96,8 +96,8 @@
     var current = 'deletion';
     var seen = { deletion: true, duplication: false, inversion: false, translocation: false };
 
-    var rootEl = h('div', { className: 'wk-wrap' });
-    var ctrl = h('div', { className: 'wk-controls' });
+    var rootEl = h('div', { class: 'wk-wrap' });
+    var ctrl = h('div', { class: 'wk-controls' });
     var kinds = [
       { id: 'deletion', vi: 'Mất đoạn', en: 'Deletion' },
       { id: 'duplication', vi: 'Lặp đoạn', en: 'Duplication' },
@@ -107,7 +107,7 @@
     var btns = {};
     kinds.forEach(function (k) {
       var b = h('button', {
-        className: 'wk-btn' + (k.id === current ? ' is-active' : ''),
+        class: 'wk-btn' + (k.id === current ? ' is-active' : ''),
         type: 'button'
       }, [bi({ vi: k.vi, en: k.en }, 'span')]);
       b.addEventListener('click', function () {
@@ -128,7 +128,7 @@
         en: 'Comparison of chromosome segments A B C D E before and after structural mutation'
       }
     });
-    var msg = h('div', { className: 'wk-msg' });
+    var msg = h('div', { class: 'wk-msg' });
 
     rootEl.appendChild(ctrl);
     rootEl.appendChild(svg);
@@ -165,10 +165,10 @@
       msg.innerHTML = '';
       msg.appendChild(bi({ vi: info.viMsg, en: info.enMsg }, 'span'));
 
-      if (ctx && ctx.completeTask) {
-        if (seen.deletion && seen.duplication) ctx.completeTask('b9cm-t1');
-        if (seen.inversion) ctx.completeTask('b9cm-t2');
-        if (seen.translocation) ctx.completeTask('b9cm-t3');
+      if (ctx && ctx.done) {
+        if (seen.deletion && seen.duplication) ctx.done('b9cm-t1');
+        if (seen.inversion) ctx.done('b9cm-t2');
+        if (seen.translocation) ctx.done('b9cm-t3');
       }
     }
 

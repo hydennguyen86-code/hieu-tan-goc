@@ -54,15 +54,15 @@
     var seenAll = false;
     var showGrid = false;
 
-    var rootEl = h('div', { className: 'wk-wrap' });
-    var ctrl = h('div', { className: 'wk-controls' });
-    var btnX = h('button', { className: 'wk-btn is-active', type: 'button' }, [
+    var rootEl = h('div', { class: 'wk-wrap' });
+    var ctrl = h('div', { class: 'wk-controls' });
+    var btnX = h('button', { class: 'wk-btn is-active', type: 'button' }, [
       bi({ vi: 'Tinh trùng 22A + X', en: 'Sperm 22A + X' }, 'span')
     ]);
-    var btnY = h('button', { className: 'wk-btn', type: 'button' }, [
+    var btnY = h('button', { class: 'wk-btn', type: 'button' }, [
       bi({ vi: 'Tinh trùng 22A + Y', en: 'Sperm 22A + Y' }, 'span')
     ]);
-    var btnAll = h('button', { className: 'wk-btn', type: 'button' }, [
+    var btnAll = h('button', { class: 'wk-btn', type: 'button' }, [
       bi({ vi: 'Xem đủ 4 tổ hợp (1 : 1)', en: 'Show all 4 pairs (1 : 1)' }, 'span')
     ]);
     ctrl.appendChild(btnX);
@@ -75,7 +75,7 @@
         en: 'Fertilization diagram pairing sperm X or Y with egg X in humans'
       }
     });
-    var msg = h('div', { className: 'wk-msg' });
+    var msg = h('div', { class: 'wk-msg' });
 
     rootEl.appendChild(ctrl);
     rootEl.appendChild(svg);
@@ -172,10 +172,10 @@
         }, 'span'));
       }
 
-      if (ctx && ctx.completeTask) {
-        if (seenX) ctx.completeTask('b9sl-t1');
-        if (seenY) ctx.completeTask('b9sl-t2');
-        if (seenAll) ctx.completeTask('b9sl-t3');
+      if (ctx && ctx.done) {
+        if (seenX) ctx.done('b9sl-t1');
+        if (seenY) ctx.done('b9sl-t2');
+        if (seenAll) ctx.done('b9sl-t3');
       }
     }
 
