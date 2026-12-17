@@ -160,7 +160,8 @@
         { title: { vi: 'Chương VI · Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn', en: 'Chapter VI · y = ax² and quadratic equations' }, ids: ['m9-parabola', 'm9-quadratic', 'm9-vieta', 'm9-quadratic-problems'] },
         { title: { vi: 'Chương VII · Tần số và tần số tương đối', en: 'Chapter VII · Frequency and relative frequency' }, ids: ['m9-frequency'] },
         { title: { vi: 'Chương VIII · Xác suất của biến cố trong một số mô hình xác suất đơn giản', en: 'Chapter VIII · Probability in simple models' }, ids: ['m9-sample-space'] },
-        { title: { vi: 'Chương IX · Đường tròn ngoại tiếp và đường tròn nội tiếp', en: 'Chapter IX · Circumscribed and inscribed circles' }, ids: ['m9-inscribed-angles', 'm9-circum-incircle', 'm9-cyclic-quad', 'm9-regular-polygons'] }
+        { title: { vi: 'Chương IX · Đường tròn ngoại tiếp và đường tròn nội tiếp', en: 'Chapter IX · Circumscribed and inscribed circles' }, ids: ['m9-inscribed-angles', 'm9-circum-incircle', 'm9-cyclic-quad', 'm9-regular-polygons'] },
+        { title: { vi: 'Chương X · Một số hình khối trong thực tiễn', en: 'Chapter X · Solids in everyday life' }, ids: ['m9-cylinder-cone', 'm9-sphere'] }
       ] },
     { id: 'vatly9', grade: 9, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 9', en: 'Grade 9 physics' },

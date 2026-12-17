@@ -768,7 +768,11 @@
     S('m9-cq-angles', 'm9-cyclic-quad', 'tổng hai góc đối của tứ giác nội tiếp', 'opposite angles of a cyclic quadrilateral', 'm9cq-w2 m9cq-p1 m9cq-p4 m9cq-p5 m9cq-a2 m9cq-a3'),
     S('m9-cq-shapes', 'm9-cyclic-quad', 'hình nội tiếp được và bán kính', 'shapes that are cyclic and their radius', 'm9cq-w1 m9cq-p2 m9cq-p3 m9cq-p6 m9cq-a1'),
     S('m9-rp-angles', 'm9-regular-polygons', 'đa giác đều và số đo góc', 'regular polygons and their angles', 'm9rp-w1 m9rp-p4 m9rp-p5 m9rp-a1 m9rp-a3'),
-    S('m9-rp-rotate', 'm9-regular-polygons', 'phép quay giữ nguyên đa giác đều', 'rotations that keep a regular polygon', 'm9rp-w2 m9rp-p1 m9rp-p2 m9rp-p3 m9rp-p6 m9rp-a2')
+    S('m9-rp-rotate', 'm9-regular-polygons', 'phép quay giữ nguyên đa giác đều', 'rotations that keep a regular polygon', 'm9rp-w2 m9rp-p1 m9rp-p2 m9rp-p3 m9rp-p6 m9rp-a2'),
+    S('m9-cc-cylinder', 'm9-cylinder-cone', 'hình trụ: diện tích xung quanh và thể tích', 'cylinders: lateral area and volume', 'm9cc-w2 m9cc-p1 m9cc-p5 m9cc-a1 m9cc-a3'),
+    S('m9-cc-cone', 'm9-cylinder-cone', 'hình nón: đường sinh, diện tích và thể tích', 'cones: slant height, area and volume', 'm9cc-w1 m9cc-p2 m9cc-p3 m9cc-p4 m9cc-p6 m9cc-a2'),
+    S('m9-sp-formulas', 'm9-sphere', 'diện tích mặt cầu và thể tích hình cầu', 'sphere surface area and volume', 'm9sp-w1 m9sp-p1 m9sp-p2 m9sp-p4 m9sp-p5'),
+    S('m9-sp-apply', 'm9-sphere', 'hình cầu trong thực tế', 'spheres in real life', 'm9sp-w2 m9sp-p3 m9sp-p6 m9sp-a1 m9sp-a2 m9sp-a3')
   ];
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),

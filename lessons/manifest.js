@@ -950,6 +950,14 @@ KL.defineManifest({
     { id: 'm9-regular-polygons', grade: 9, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Đa giác đều và phép quay', en: 'Regular polygons and rotations' },
       ref: { vi: 'Toán 9 tập hai · Chương IX Bài 30', en: 'Math 9 Volume 2 · Chapter IX Lesson 30' },
-      prerequisites: ['m9-circum-incircle'], related: [] }
+      prerequisites: ['m9-circum-incircle'], related: [] },
+    { id: 'm9-cylinder-cone', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Hình trụ và hình nón', en: 'Cylinders and cones' },
+      ref: { vi: 'Toán 9 tập hai · Chương X Bài 31', en: 'Math 9 Volume 2 · Chapter X Lesson 31' },
+      prerequisites: ['m9-arc-length'], related: ['m8-pyramids', 'm7-prisms'] },
+    { id: 'm9-sphere', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Hình cầu', en: 'Spheres' },
+      ref: { vi: 'Toán 9 tập hai · Chương X Bài 32', en: 'Math 9 Volume 2 · Chapter X Lesson 32' },
+      prerequisites: ['m9-cylinder-cone'], related: [] }
   ]
 });
