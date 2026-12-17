@@ -950,6 +950,22 @@ KL.defineManifest({
     { id: 'p6-sun-solar-system', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
       title: { vi: 'Mặt Trời, Hệ Mặt Trời và Ngân Hà', en: 'The Sun, the Solar System and the Milky Way' },
       ref: { vi: 'KHTN 6 · Chương X Bài 52, 54, 55', en: 'Science 6 · Chapter X Lessons 52, 54, 55' },
-      prerequisites: [], related: ['p6-moon'] }
+      prerequisites: [], related: ['p6-moon'] },
+    { id: 'p6-intro-safety', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Khoa học tự nhiên và an toàn phòng thực hành', en: 'Natural science and lab safety' },
+      ref: { vi: 'KHTN 6 · Mở đầu Bài 1–2', en: 'Science 6 · Introduction Lessons 1–2' },
+      prerequisites: [], related: ['p6-magnifier-microscope'] },
+    { id: 'p6-magnifier-microscope', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Kính lúp và kính hiển vi quang học', en: 'Magnifying glass and light microscope' },
+      ref: { vi: 'KHTN 6 · Mở đầu Bài 3–4', en: 'Science 6 · Introduction Lessons 3–4' },
+      prerequisites: ['p6-intro-safety'], related: ['b6-cells'] },
+    { id: 'p9-work-power', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Công và công suất', en: 'Work and power' },
+      ref: { vi: 'KHTN 9 · Chương I Bài 4', en: 'Science 9 · Chapter I Lesson 4' },
+      prerequisites: ['p9-mechanical-energy'], related: [] },
+    { id: 'p9-total-reflection-prism', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Phản xạ toàn phần và lăng kính', en: 'Total internal reflection and prisms' },
+      ref: { vi: 'KHTN 9 · Chương II Bài 6–7', en: 'Science 9 · Chapter II Lessons 6–7' },
+      prerequisites: ['p9-refraction'], related: [] }
   ]
 });

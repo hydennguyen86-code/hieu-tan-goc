@@ -740,7 +740,11 @@
     S('p6-es-convert', 'p6-energy-saving', 'chuyển hoá năng lượng và hao phí', 'energy conversion and waste', 'p6es-w1 p6es-p2 p6es-p3 p6es-p4 p6es-p5 p6es-p6'),
     S('p6-es-renew', 'p6-energy-saving', 'năng lượng tái tạo và tiết kiệm năng lượng', 'renewable energy and saving energy', 'p6es-w2 p6es-p1 p6es-a1 p6es-a2 p6es-a3'),
     S('p6-ss-sun', 'p6-sun-solar-system', 'chuyển động nhìn thấy của Mặt Trời, thiên thể', 'apparent motion of the Sun, celestial bodies', 'p6ss-p1 p6ss-p2 p6ss-a1 p6ss-a2'),
-    S('p6-ss-system', 'p6-sun-solar-system', 'Hệ Mặt Trời và Ngân Hà', 'the Solar System and the Milky Way', 'p6ss-w1 p6ss-w2 p6ss-p3 p6ss-p4 p6ss-p5 p6ss-p6 p6ss-a3')
+    S('p6-ss-system', 'p6-sun-solar-system', 'Hệ Mặt Trời và Ngân Hà', 'the Solar System and the Milky Way', 'p6ss-w1 p6ss-w2 p6ss-p3 p6ss-p4 p6ss-p5 p6ss-p6 p6ss-a3'),
+    S('p6-is-science', 'p6-intro-safety', 'khoa học tự nhiên, vật sống và vật không sống', 'natural science, living and non-living things', 'p6is-c1 p6is-p1 p6is-p2 p6is-p5 p6is-a3'),
+    S('p6-is-safety', 'p6-intro-safety', 'an toàn trong phòng thực hành', 'lab safety', 'p6is-p3 p6is-p4 p6is-p6 p6is-a1 p6is-a2 p6is-a4'),
+    S('p6-mm-magnifier', 'p6-magnifier-microscope', 'dùng và bảo quản kính lúp', 'using and caring for a magnifier', 'p6mm-c1 p6mm-p6 p6mm-a1 p6mm-a4'),
+    S('p6-mm-microscope', 'p6-magnifier-microscope', 'cấu tạo và cách dùng kính hiển vi', 'parts and use of a microscope', 'p6mm-p1 p6mm-p2 p6mm-p3 p6mm-p4 p6mm-p5 p6mm-a2 p6mm-a3')
   ];
   var hoa6 = [
     S('c6-st-props', 'c6-states', 'đặc điểm ba thể rắn, lỏng, khí và tính nén được', 'properties of solids, liquids and gases', 'c-pump p-states p-syringe p-warm-up'),
@@ -776,7 +780,11 @@
     S('p9-me-apply', 'p9-mechanical-energy', 'vận dụng cơ năng trong phanh xe, thuỷ điện và trò chơi', 'applying mechanical energy in braking, dams and swings', 'a-brake a-dam a-slide a-kmh a-swing'),
     S('p9-rf-law', 'p9-refraction', 'hiện tượng khúc xạ ánh sáng, góc tới và góc khúc xạ', 'refraction phenomenon, incidence and refraction angles', 'c-surface c-glass p-measure p-perp p9-ref-whatif-change-angle'),
     S('p9-rf-index', 'p9-refraction', 'chiết suất môi trường và chiều bẻ cong tia sáng', 'refractive index and bending direction', 'p-glass p-index p-sort p-why p-reverse'),
-    S('p9-rf-apply', 'p9-refraction', 'giải thích hiện tượng đáy bể nông hơn và vật bị gãy khúc', 'explaining apparent depth and bent-straw illusions', 'a-pool a-pebble a-legs')
+    S('p9-rf-apply', 'p9-refraction', 'giải thích hiện tượng đáy bể nông hơn và vật bị gãy khúc', 'explaining apparent depth and bent-straw illusions', 'a-pool a-pebble a-legs'),
+    S('p9-wp-work', 'p9-work-power', 'công cơ học', 'mechanical work', 'p9wp-c1 p9wp-p1 p9wp-p2 p9wp-p6 p9wp-a4'),
+    S('p9-wp-power', 'p9-work-power', 'công suất', 'power', 'p9wp-p3 p9wp-p4 p9wp-p5 p9wp-a1 p9wp-a2 p9wp-a3'),
+    S('p9-tr-total', 'p9-total-reflection-prism', 'phản xạ toàn phần và ứng dụng', 'total internal reflection and uses', 'p9tr-p1 p9tr-p2 p9tr-p4 p9tr-p5 p9tr-a1 p9tr-a3'),
+    S('p9-tr-prism', 'p9-total-reflection-prism', 'lăng kính, tán sắc, màu sắc', 'prisms, dispersion and colour', 'p9tr-c1 p9tr-p3 p9tr-p6 p9tr-a2 p9tr-a4')
   ];
   var hoa9 = [
     S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace c9-met-whatif-zinc-salt'),
