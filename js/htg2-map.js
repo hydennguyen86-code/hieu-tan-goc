@@ -44,12 +44,31 @@
     return h('span.htg-status', { 'data-tone': l.tone }, [h('span.htg-status-icon', { 'aria-hidden': 'true', text: l.icon }), bi(B(l.vi, l.en), 'span')]);
   }
 
+  /** Cross-subject branches of a skill: graph edges whose two lessons are in different subjects, and the lab's own
+   *  cross-subject link (js/labs/<id>.js `cross`, its rule written in the other lesson too: tests/labs.test.js). */
+  function crossOf(id, lab) {
+    var out = G.into(id).concat(G.outOf(id)).filter(function (e) { return e.crossSubject; }).map(function (e) {
+      return { other: e.to === id ? e.from : e.to, why: e.why, edge: e };
+    });
+    ((lab && lab.cross) || []).forEach(function (c) {
+      if (T.skill(c.skill) && !out.some(function (x) { return x.other === c.skill; })) out.push({ other: c.skill, why: c.why, edge: { why: c.why } });
+    });
+    return out;
+  }
+  function subjectName(sid) {
+    var c = KL.courses && KL.courses.ofLesson ? KL.courses.ofLesson((T.skill(sid) || {}).lesson) : null;
+    return c ? c.full || T.label(c.id) || c.title : null;
+  }
+
+  /* Map in the style of the approved Banana picture (Mau-HTG-2/ket-qua-banana/map7-v1.png): one vertical chain
+   * "built on → the skill today → used for", each joint one sentence with its kind; the lesson's picture fades behind the cards.
+   * Every word, line and status is HTML/CSS; the picture is decoration (alt=""). */
   function card(p, pl) {
     var id = focusOf(p, pl), sk = id && T.skill(id);
     if (!sk) return null;
     var list = branches(id), lab = KL.labs && KL.labs.get(sk.lesson);
     var detail = h('div.htg-detail', { hidden: true, 'aria-live': 'polite' });
-    var opened = null;
+    var opened = null, box;
     function show(btn, sid, edge) {
       if (opened === btn && !detail.hidden) { close(); return; }
       Array.prototype.forEach.call(box.querySelectorAll('.htg-node'), function (b) { b.setAttribute('aria-expanded', String(b === btn)); });
@@ -79,24 +98,58 @@
         onclick: function () { show(btn, sid, edge); } }, [bi(cap(s.name), 'strong'), status(p, sid)]);
       return btn;
     }
+    // one joint of the chain: the kind of link and its first sentence, read top to bottom
+    function wire(kindKey, kindText, sentence) {
+      return h('div.htg-wire', { 'data-kind': kindKey }, [
+        h('span.htg-wire-arrow', { 'aria-hidden': 'true', text: '↓' }),
+        h('p.htg-edge', null, [h('span.htg-kind', { 'data-kind': kindKey }, bi(kindText)), sentence ? bi(sentence, 'span', 'htg-why-line') : null])
+      ]);
+    }
     detail.id = 'htg-detail';
     var said = {};
-    var rows = list.map(function (e) {
-      var before = e.to === id, other = before ? e.from : e.to;
-      var kind = !before ? B('Dùng tiếp cho', 'Used next in') : e.kind === 'needs' ? B('Cần học trước', 'Needed first') : B('Liên hệ giúp hiểu', 'Helps you understand');
-      var short = first(e.why), again = said[short.vi];
-      said[short.vi] = 1;
-      return h('li.htg-branch', { 'data-kind': before ? e.kind : 'next', 'data-from': e.from, 'data-to': e.to }, [
-        h('p.htg-edge', null, h('span.htg-kind', { 'data-kind': before ? e.kind : 'next' }, bi(kind))),
-        node(other, e, false),
-        again ? null : bi(short, 'p', 'htg-why-line')
-      ]);
+    function short(e) { var t = first(e.why), again = said[t.vi]; said[t.vi] = 1; return again ? null : t; }
+    var before = [], after = [];
+    list.forEach(function (e) {
+      if (e.to === id) {
+        var k = e.kind === 'needs' ? B('Cần học trước', 'Needed first') : B('Liên hệ giúp hiểu', 'Helps you understand');
+        before.push(h('li.htg-branch', { 'data-kind': e.kind, 'data-side': 'before', 'data-from': e.from, 'data-to': e.to }, [node(e.from, e, false), wire(e.kind, k, short(e))]));
+      } else {
+        after.push(h('li.htg-branch', { 'data-kind': 'next', 'data-side': 'after', 'data-from': e.from, 'data-to': e.to }, [wire('next', B('Dùng tiếp cho', 'Used next in'), short(e)), node(e.to, e, false)]));
+      }
     });
-    var box = h('section.htg-card.htg-know', { 'data-view': 'htg-know', 'data-skill': id }, [
-      bi(B('Kiến thức nối với nhau', 'How ideas connect'), 'h2'),
-      node(id, null, true),
-      rows.length ? h('ul.htg-branches', null, rows) : bi(B('Cần kiểm tra thêm: chưa có liên hệ nào có căn cứ cho kỹ năng này.', 'Needs more checking: no link with a stated reason yet.'), 'p', 'htg-muted'),
-      lab ? h('p.htg-edge.htg-apply', null, [h('span.htg-kind', { 'data-kind': 'apply' }, bi(B('Ứng dụng thực tế', 'Real life'))), bi(lab.hero.question, 'span')]) : null,
+    var apply = lab ? h('li.htg-apply-row', { 'data-kind': 'apply' }, [
+      wire('apply', B('Ứng dụng thực tế', 'Real life'), lab.use || null),
+      h('a.htg-node.htg-node-apply', { href: '#/explore/' + lab.lesson, 'data-act': 'map-lab' }, [bi(lab.hero.question, 'strong'),
+        bi(KL.labs.progress(p, lab.lesson) >= 3 ? B('Đã thử xong phòng thử', 'Lab done') : B('Thử trên mô hình →', 'Try the model →'), 'span', 'htg-lab-state')])
+    ]) : null;
+    // two branches on the same side are parallel (each links to the skill on its own), never a chain of their own
+    function side(items, name) {
+      if (items.length < 2) return items;
+      return [h('li.htg-row', { 'data-side': name }, h('ul.htg-par', { 'aria-label': name === 'before' ? 'Hai ý độc lập / Two separate ideas' : 'Hai hướng / Two ways on' }, items))];
+    }
+    var chain = h('ol.htg-branches', { 'aria-label': 'Chuỗi kiến thức / How the ideas link' },
+      side(before, 'before').concat([h('li.htg-focus', null, node(id, null, true))], side(after.concat(apply ? [apply] : []), 'after')));
+    var pic = KL.tranh ? KL.tranh.pick({ lesson: sk.lesson, grade: p.grade }) : null;
+    var stage = h('div.htg-chain' + (pic && pic.kind === 'img' ? '.htg-chain-pic' : ''), { style: pic ? '--htg-chain:' + pic.bg : null },
+      [pic && pic.kind === 'img' ? KL.tranh.el(pic) : null, chain]);
+    var cross = crossOf(id, lab), crossList = null, crossBtn = null;
+    if (cross.length) {
+      crossList = h('ul.htg-cross-list', { id: 'htg-cross', hidden: true }, cross.map(function (c) {
+        var sub = subjectName(c.other);
+        return h('li.htg-cross', { 'data-skill': c.other }, [
+          wire('cross', sub ? B('Liên môn · ' + sub.vi, 'Across subjects · ' + sub.en) : B('Liên môn', 'Across subjects'), first(c.why)),
+          node(c.other, c.edge, false)]);
+      }));
+      crossBtn = h('button.htg-ghost.htg-cross-btn', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'htg-cross', 'data-act': 'map-cross', onclick: function () {
+        crossList.hidden = !crossList.hidden; crossBtn.setAttribute('aria-expanded', String(!crossList.hidden));
+      } }, bi(B('Nhánh liên môn (' + cross.length + ')', 'Across subjects (' + cross.length + ')')));
+    }
+    box = h('section.htg-card.htg-know', { 'data-view': 'htg-know', 'data-skill': id }, [
+      h('div.htg-card-head', null, [bi(B('Kiến thức nối với nhau', 'How ideas connect'), 'h2')]),
+      bi(B('Chạm từng ý để xem vì sao chúng nối với nhau.', 'Tap an idea to see why they link.'), 'p', 'htg-muted'),
+      stage,
+      list.length ? null : bi(B('Cần kiểm tra thêm: chưa có liên hệ nào có căn cứ cho kỹ năng này.', 'Needs more checking: no link with a stated reason yet.'), 'p', 'htg-muted'),
+      crossBtn, crossList,
       detail,
       h('a.htg-link', { href: '#/map/grade/' + sk.lesson, 'data-act': 'map-open' }, bi(B('Mở bản đồ của con →', 'Open your map →')))
     ]);
@@ -115,4 +168,5 @@
   KL.htg2.knowCard = card;
   KL.htg2.focusOf = focusOf;
   KL.htg2.branches = branches;
+  KL.htg2.crossOf = crossOf;
 })(typeof window !== 'undefined' ? window : globalThis);
