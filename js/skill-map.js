@@ -784,7 +784,15 @@
     S('p9-wp-work', 'p9-work-power', 'công cơ học', 'mechanical work', 'p9wp-c1 p9wp-p1 p9wp-p2 p9wp-p6 p9wp-a4'),
     S('p9-wp-power', 'p9-work-power', 'công suất', 'power', 'p9wp-p3 p9wp-p4 p9wp-p5 p9wp-a1 p9wp-a2 p9wp-a3'),
     S('p9-tr-total', 'p9-total-reflection-prism', 'phản xạ toàn phần và ứng dụng', 'total internal reflection and uses', 'p9tr-p1 p9tr-p2 p9tr-p4 p9tr-p5 p9tr-a1 p9tr-a3'),
-    S('p9-tr-prism', 'p9-total-reflection-prism', 'lăng kính, tán sắc, màu sắc', 'prisms, dispersion and colour', 'p9tr-c1 p9tr-p3 p9tr-p6 p9tr-a2 p9tr-a4')
+    S('p9-tr-prism', 'p9-total-reflection-prism', 'lăng kính, tán sắc, màu sắc', 'prisms, dispersion and colour', 'p9tr-c1 p9tr-p3 p9tr-p6 p9tr-a2 p9tr-a4'),
+    S('p9-ln-rays', 'p9-lenses', 'thấu kính, đường truyền tia sáng, tính chất ảnh', 'lenses, ray paths and image properties', 'p9ln-c1 p9ln-p1 p9ln-p3 p9ln-p5 p9ln-p6 p9ln-a3'),
+    S('p9-ln-magnifier', 'p9-lenses', 'kính lúp, số bội giác, đo tiêu cự', 'magnifiers, magnification and focal length', 'p9ln-p2 p9ln-p4 p9ln-a1 p9ln-a2 p9ln-a4'),
+    S('p9-oh-law', 'p9-ohm', 'điện trở và định luật Ohm', 'resistance and Ohm’s law', 'p9oh-c1 p9oh-p4 p9oh-p6 p9oh-a1 p9oh-a2'),
+    S('p9-oh-circuits', 'p9-ohm', 'đoạn mạch nối tiếp và song song', 'series and parallel circuits', 'p9oh-p1 p9oh-p2 p9oh-p3 p9oh-p5 p9oh-a3 p9oh-a4'),
+    S('p9-ep-power', 'p9-electric-power', 'công suất điện', 'electric power', 'p9ep-c1 p9ep-p2 p9ep-p4 p9ep-p5 p9ep-p6'),
+    S('p9-ep-energy', 'p9-electric-power', 'năng lượng điện, kWh và tiết kiệm điện', 'electrical energy, kWh and saving', 'p9ep-p1 p9ep-p3 p9ep-a1 p9ep-a2 p9ep-a3 p9ep-a4'),
+    S('p9-ia-induction', 'p9-induction-ac', 'cảm ứng điện từ, tạo dòng xoay chiều', 'induction and generating AC', 'p9ia-c1 p9ia-p2 p9ia-p3 p9ia-p4 p9ia-a3 p9ia-a4'),
+    S('p9-ia-effects', 'p9-induction-ac', 'tác dụng của dòng điện xoay chiều, an toàn điện', 'effects of AC and electrical safety', 'p9ia-p1 p9ia-p5 p9ia-p6 p9ia-a1 p9ia-a2')
   ];
   var hoa9 = [
     S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace c9-met-whatif-zinc-salt'),

@@ -966,6 +966,22 @@ KL.defineManifest({
     { id: 'p9-total-reflection-prism', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
       title: { vi: 'Phản xạ toàn phần và lăng kính', en: 'Total internal reflection and prisms' },
       ref: { vi: 'KHTN 9 · Chương II Bài 6–7', en: 'Science 9 · Chapter II Lessons 6–7' },
-      prerequisites: ['p9-refraction'], related: [] }
+      prerequisites: ['p9-refraction'], related: [] },
+    { id: 'p9-lenses', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Thấu kính và kính lúp', en: 'Lenses and the magnifying glass' },
+      ref: { vi: 'KHTN 9 · Chương II Bài 8–10', en: 'Science 9 · Chapter II Lessons 8–10' },
+      prerequisites: ['p9-refraction'], related: ['p9-total-reflection-prism'] },
+    { id: 'p9-ohm', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Điện trở, định luật Ohm, đoạn mạch nối tiếp và song song', en: 'Resistance, Ohm’s law, series and parallel circuits' },
+      ref: { vi: 'KHTN 9 · Chương III Bài 11–12', en: 'Science 9 · Chapter III Lessons 11–12' },
+      prerequisites: [], related: [] },
+    { id: 'p9-electric-power', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Năng lượng của dòng điện và công suất điện', en: 'Electrical energy and electric power' },
+      ref: { vi: 'KHTN 9 · Chương III Bài 13', en: 'Science 9 · Chapter III Lesson 13' },
+      prerequisites: ['p9-ohm'], related: [] },
+    { id: 'p9-induction-ac', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Cảm ứng điện từ và dòng điện xoay chiều', en: 'Electromagnetic induction and alternating current' },
+      ref: { vi: 'KHTN 9 · Chương IV Bài 14–15', en: 'Science 9 · Chapter IV Lessons 14–15' },
+      prerequisites: ['p9-electric-power'], related: [] }
   ]
 });
