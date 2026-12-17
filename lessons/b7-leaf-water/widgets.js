@@ -54,13 +54,13 @@
       stage.appendChild(svg.el('rect', { x: 222, y: 26, width: 42, height: 112, rx: 6, fill: '#fff', stroke: '#1e293b', 'stroke-width': 2 }));
       var fillH = Math.min(104, Math.round((ml / 20) * 104));
       stage.appendChild(svg.el('rect', { x: 224, y: 136 - fillH, width: 38, height: fillH, rx: 4, fill: '#3b82f6' }));
-      stage.appendChild(svg.el('text', { x: 316, y: 66, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#1d4ed8', text: ml + ' mL' }));
-      stage.appendChild(svg.el('text', { x: 316, y: 96, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#15803d', text: leaves + ' lá' }));
-      stage.appendChild(svg.el('text', { x: 316, y: 124, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: sunny ? '#c2410c' : '#1d4ed8', text: ratio + ' mL/lá' }));
+      stage.appendChild(svg.el('text', { x: 316, y: 66, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#1d4ed8', text: String(ml).replace('.', ',') + ' mL' }));
+      stage.appendChild(svg.el('text', { x: 316, y: 96, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 700, fill: '#15803d', text: leaves + ' lá' }));
+      stage.appendChild(svg.el('text', { x: 316, y: 124, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: sunny ? '#c2410c' : '#1d4ed8', text: String(ratio).replace('.', ',') + ' mL/lá' }));
 
       while (readOut.firstChild) readOut.removeChild(readOut.firstChild);
       readOut.appendChild(ui.bi({
-        vi: (sunny ? 'Ngoài nắng' : 'Trong bóng râm') + ' · ' + leaves + ' lá → ' + ml + ' mL (tỉ số ' + ratio + ' mL/lá, giả sử).',
+        vi: (sunny ? 'Ngoài nắng' : 'Trong bóng râm') + ' · ' + leaves + ' lá → ' + String(ml).replace('.', ',') + ' mL (tỉ số ' + String(ratio).replace('.', ',') + ' mL/lá, giả sử).',
         en: (sunny ? 'Sunny' : 'Shaded') + ' · ' + leaves + ' leaves → ' + ml + ' mL (ratio ' + ratio + ' mL/leaf, assumed).'
       }, 'span'));
 

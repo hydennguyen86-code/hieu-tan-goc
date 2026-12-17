@@ -36,7 +36,7 @@
     var routeIdx = 0;
     var nearIron = false;
     var wrap = ui.h('div', { class: 'kl-widget p7cw-widget' }, []);
-    var stage = svg.el('svg', { viewBox: '0 0 380 176', class: 'kl-svg-stage', role: 'img', 'aria-label': 'Bản đồ lưới và kim la bàn' });
+    var stage = svg.el('svg', { viewBox: '0 0 380 212', class: 'kl-svg-stage', role: 'img', 'aria-label': 'Bản đồ lưới và kim la bàn' });
     var ctrlRow = ui.h('div', { class: 'kl-row' }, []);
     var readOut = ui.h('div', { class: 'kl-readout' }, []);
     var quizBox = ui.h('div', { class: 'kl-quiz' }, []);
@@ -47,7 +47,7 @@
       var detour = model.pathLength([r.ab, r.bc]);
       var diff = detour - r.ac;
 
-      stage.appendChild(svg.el('rect', { x: 8, y: 8, width: 364, height: 160, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      stage.appendChild(svg.el('rect', { x: 4, y: 4, width: 372, height: 204, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
       // Trail triangle on left
       stage.appendChild(svg.el('line', { x1: 36, y1: 136, x2: 112, y2: 36, stroke: '#c2410c', 'stroke-width': 3.2 }));
       stage.appendChild(svg.el('line', { x1: 112, y1: 36, x2: 236, y2: 136, stroke: '#c2410c', 'stroke-width': 3.2 }));
@@ -55,20 +55,20 @@
       stage.appendChild(svg.el('circle', { cx: 36, cy: 136, r: 5, fill: '#1d4ed8' }));
       stage.appendChild(svg.el('circle', { cx: 112, cy: 36, r: 5, fill: '#c2410c' }));
       stage.appendChild(svg.el('circle', { cx: 236, cy: 136, r: 5, fill: '#15803d' }));
-      stage.appendChild(svg.el('text', { x: 26, y: 154, 'font-size': 14, 'font-weight': 800, fill: '#1d4ed8', text: 'A' }));
-      stage.appendChild(svg.el('text', { x: 112, y: 26, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#c2410c', text: 'B' }));
-      stage.appendChild(svg.el('text', { x: 244, y: 154, 'font-size': 14, 'font-weight': 800, fill: '#15803d', text: 'C' }));
-      stage.appendChild(svg.el('text', { x: 136, y: 156, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#15803d', text: 'AC=' + r.ac + 'm (AB+BC=' + detour + 'm)' }));
+      stage.appendChild(svg.el('text', { x: 22, y: 162, 'font-size': 20, 'font-weight': 800, fill: '#1d4ed8', text: 'A' }));
+      stage.appendChild(svg.el('text', { x: 112, y: 26, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#c2410c', text: 'B' }));
+      stage.appendChild(svg.el('text', { x: 240, y: 162, 'font-size': 20, 'font-weight': 800, fill: '#15803d', text: 'C' }));
+      stage.appendChild(svg.el('text', { x: 190, y: 198, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#15803d', text: 'AC = ' + r.ac + ' m, đi vòng ' + detour + ' m' }));
 
       // Compass dial on right
       stage.appendChild(svg.el('circle', { cx: 316, cy: 84, r: 44, fill: nearIron ? '#fee2e2' : '#dbeafe', stroke: nearIron ? '#dc2626' : '#1d4ed8', 'stroke-width': 2.4 }));
-      stage.appendChild(svg.el('text', { x: 316, y: 54, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#1e293b', text: 'B (N)' }));
+      stage.appendChild(svg.el('text', { x: 316, y: 32, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#1e293b', text: 'Bắc (N)' }));
       if (nearIron) {
         stage.appendChild(svg.el('line', { x1: 292, y1: 100, x2: 344, y2: 70, stroke: '#dc2626', 'stroke-width': 3.6 }));
-        stage.appendChild(svg.el('text', { x: 316, y: 148, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#dc2626', text: 'Nhiễu sắt!' }));
+        stage.appendChild(svg.el('text', { x: 316, y: 156, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#dc2626', text: 'Nhiễu sắt!' }));
       } else {
         stage.appendChild(svg.el('line', { x1: 316, y1: 112, x2: 316, y2: 58, stroke: '#dc2626', 'stroke-width': 3.6 }));
-        stage.appendChild(svg.el('text', { x: 316, y: 148, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#15803d', text: 'Chuẩn B–N' }));
+        stage.appendChild(svg.el('text', { x: 316, y: 156, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#15803d', text: 'Đúng hướng' }));
       }
 
       while (readOut.firstChild) readOut.removeChild(readOut.firstChild);

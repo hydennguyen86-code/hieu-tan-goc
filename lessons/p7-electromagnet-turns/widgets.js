@@ -140,11 +140,11 @@
       var sat = turns >= 70;
       ui.clear(barWrap);
       barWrap.appendChild(ui.h('div', {
-        style: 'height:100%;background:' + (sat ? '#c2410c' : '#6d28d9') + ';color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;padding-left:8px;width:' + Math.round((c / 16) * 100) + '%'
+        style: 'height:100%;background:' + (sat ? '#c2410c' : '#6d28d9') + ';color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;padding-left:8px;width:' + Math.round((c / 16) * 100) + '%'
       }, [c + '']));
       ui.clear(readout);
       readout.appendChild(ui.bi({
-        vi: turns + ' vòng → ' + c + ' ghim (giả sử) · Tỉ số y/x = ' + r + (sat ? ' (Lõi sắt bắt đầu bão hoà!)' : ' (Tỉ lệ thuận k = 0,2)'),
+        vi: turns + ' vòng → ' + c + ' ghim (giả sử) · Tỉ số y/x = ' + String(r).replace('.', ',') + (sat ? ' (Lõi sắt bắt đầu bão hoà!)' : ' (Tỉ lệ thuận k = 0,2)'),
         en: turns + ' turns → ' + c + ' clips (assumed) · Ratio y/x = ' + r + (sat ? ' (Iron core saturating!)' : ' (Direct proportion k = 0.2)')
       }, 'strong'));
     }
