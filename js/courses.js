@@ -120,7 +120,7 @@
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] }
       ] },
-    { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+    { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math6',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 6', en: 'Grade 6 maths' },
       chapters: [
         { title: { vi: 'Chương I · Tập hợp các số tự nhiên', en: 'Chapter I · Natural numbers' }, ids: ['m6-sets', 'm6-whole-ops', 'm6-powers'] },
@@ -133,7 +133,7 @@
         { title: { vi: 'Chương VIII · Những hình hình học cơ bản', en: 'Chapter VIII · Basic geometric figures' }, ids: ['m6-lines', 'm6-angles'] },
         { title: { vi: 'Chương IX · Dữ liệu và xác suất thực nghiệm', en: 'Chapter IX · Data and experimental probability' }, ids: ['m6-data', 'm6-chance'] }
       ] },
-    { id: 'vatly6', grade: 6, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+    { id: 'vatly6', grade: 6, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics', exam: 'science6',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 6', en: 'Grade 6 physics' },
       chapters: [
         { title: { vi: 'Mở đầu · Giới thiệu KHTN, an toàn, kính lúp, kính hiển vi', en: 'Introduction · Science, lab safety, magnifiers, microscopes' }, ids: ['p6-intro-safety', 'p6-magnifier-microscope'] },
@@ -142,21 +142,21 @@
         { title: { vi: 'Chương IX · Năng lượng', en: 'Chapter IX · Energy' }, ids: ['p6-energy-forms', 'p6-energy-saving'] },
         { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-sun-solar-system', 'p6-moon'] }
       ] },
-    { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+    { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science6',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 6', en: 'Grade 6 chemistry' },
       chapters: [
         { title: { vi: 'Chương II · Chất quanh ta', en: 'Chapter II · Substances around us' }, ids: ['c6-states', 'c6-oxygen-air'] },
         { title: { vi: 'Chương III · Một số vật liệu, nguyên liệu, nhiên liệu, lương thực – thực phẩm thông dụng', en: 'Chapter III · Common materials, raw materials, fuels and foods' }, ids: ['c6-materials', 'c6-fuels-food'] },
         { title: { vi: 'Chương IV · Hỗn hợp. Tách chất ra khỏi hỗn hợp', en: 'Chapter IV · Mixtures and separating them' }, ids: ['c6-mixtures', 'c6-separation'] }
       ] },
-    { id: 'sinhhoc6', grade: 6, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+    { id: 'sinhhoc6', grade: 6, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science6',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 6', en: 'Grade 6 biology' },
       chapters: [
         { title: { vi: 'Chương V · Tế bào', en: 'Chapter V · Cells' }, ids: ['b6-cells', 'b6-cell-division', 'b6-lab-cells'] },
         { title: { vi: 'Chương VI · Từ tế bào đến cơ thể', en: 'Chapter VI · From cells to organisms' }, ids: ['b6-organisms'] },
         { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification', 'b6-bacteria', 'b6-viruses', 'b6-protists-fungi', 'b6-lab-microbes', 'b6-plants', 'b6-animals', 'b6-biodiversity', 'b6-lab-field'] }
       ] },
-    { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+    { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math9',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
       chapters: [
         { title: { vi: 'Chương I · Phương trình và hệ hai phương trình bậc nhất hai ẩn', en: 'Chapter I · Linear equations and systems in two unknowns' }, ids: ['m9-linear-systems'] },
@@ -170,7 +170,7 @@
         { title: { vi: 'Chương IX · Đường tròn ngoại tiếp và đường tròn nội tiếp', en: 'Chapter IX · Circumscribed and inscribed circles' }, ids: ['m9-inscribed-angles', 'm9-circum-incircle', 'm9-cyclic-quad', 'm9-regular-polygons'] },
         { title: { vi: 'Chương X · Một số hình khối trong thực tiễn', en: 'Chapter X · Solids in everyday life' }, ids: ['m9-cylinder-cone', 'm9-sphere'] }
       ] },
-    { id: 'vatly9', grade: 9, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+    { id: 'vatly9', grade: 9, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics', exam: 'science9',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 9', en: 'Grade 9 physics' },
       chapters: [
         { title: { vi: 'Mở đầu · Dụng cụ, hoá chất, thuyết trình khoa học', en: 'Introduction · Lab equipment, chemicals, presenting science' }, ids: ['p9-lab-report'] },
@@ -180,7 +180,7 @@
         { title: { vi: 'Chương IV · Điện từ', en: 'Chapter IV · Electromagnetism' }, ids: ['p9-induction-ac'] },
         { title: { vi: 'Chương V · Năng lượng với cuộc sống', en: 'Chapter V · Energy and life' }, ids: ['p9-energy-sources'] }
       ] },
-    { id: 'hoahoc9', grade: 9, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+    { id: 'hoahoc9', grade: 9, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science9',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 9', en: 'Grade 9 chemistry' },
       chapters: [
         { title: { vi: 'Chương VI · Kim loại và phi kim', en: 'Chapter VI · Metals and nonmetals' }, ids: ['c9-metals', 'c9-extraction-alloys', 'c9-nonmetals'] },
@@ -189,7 +189,7 @@
         { title: { vi: 'Chương IX · Lipid. Carbohydrate. Protein. Polymer', en: 'Chapter IX · Lipids. Carbohydrates. Proteins. Polymers' }, ids: ['c9-lipid-sugars', 'c9-starch-protein', 'c9-polymers'] },
         { title: { vi: 'Chương X · Khai thác tài nguyên từ vỏ Trái Đất', en: 'Chapter X · Resources from the Earth’s crust' }, ids: ['c9-earth-resources'] }
       ] },
-    { id: 'sinhhoc9', grade: 9, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+    { id: 'sinhhoc9', grade: 9, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science9',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 9', en: 'Grade 9 biology' },
       chapters: [
         { title: { vi: 'Chương XI · Di truyền học Mendel', en: 'Chapter XI · Mendelian genetics' }, ids: ['b9-genetics-intro', 'b9-mendel', 'b9-dihybrid', 'b9-dna-gene', 'b9-translation-mutation'] },
