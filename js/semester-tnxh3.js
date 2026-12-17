@@ -151,7 +151,7 @@
             'Thấy khói cháy trong nhà, Minh sợ quá chạy vào tủ quần áo trốn. Minh sai vì sao?',
             'Seeing smoke at home, Minh hides inside a wardrobe. Why is this wrong?',
             [
-              o('Khói độc làm ngạt và khó được cứu kịp', 'Smoke suffocates and rescuers cannot find him', 'Đúng rồi! Phải hô to, cúi thấp thoát ra ngoài ngay.', 'Correct! Shout, stay low, and get outside right away.', true),
+              o('Khói độc làm ngạt và khó được cứu kịp', 'Toxic smoke, no way out', 'Đúng rồi! Phải hô to, cúi thấp thoát ra ngoài ngay.', 'Correct! Shout, stay low, and get outside right away.', true),
               o('Trong tủ quần áo rất tối nên khó nhìn', 'The wardrobe is dark inside', 'Nguy hiểm lớn nhất là ngạt khói độc và bị mắc kẹt.', 'The real danger is toxic smoke and getting trapped.'),
               o('Sợ làm bẩn quần áo mới của gia đình', 'It might dirty clean clothes', 'Tính mạng quan trọng nhất; tuyệt đối không trốn trong tủ.', 'Safety comes first; never hide in a fire.'),
               o('Minh làm đúng để tránh lửa bén vào người', 'Minh is right to avoid flames', 'Trốn trong tủ không thoát được khói độc và rất nguy hiểm.', 'Hiding traps you in toxic smoke and heat.')
@@ -165,7 +165,7 @@
             'Vì sao cần đổ hết nước đọng và úp ngược xô chậu ngoài sân nhà?',
             'Why empty standing water and turn buckets upside down in the yard?',
             [
-              o('Để không cho muỗi đẻ trứng, sinh lăng quăng', 'Stop mosquitoes laying eggs and breeding larvae', 'Chính xác! Không có nước đọng thì muỗi không sinh sôi được.', 'Correct! No standing water means no mosquito larvae.', true),
+              o('Để không cho muỗi đẻ trứng, sinh lăng quăng', 'Stop mosquitoes breeding', 'Chính xác! Không có nước đọng thì muỗi không sinh sôi được.', 'Correct! No standing water means no mosquito larvae.', true),
               o('Để xô chậu nhanh khô rồi đem cất vào tủ', 'Just to dry buckets quickly', 'Mục đích chính là diệt nơi sinh sản của muỗi gây bệnh.', 'The main goal is stopping disease-carrying mosquitoes.'),
               o('Để thu hút ruồi và chuột tới sân nhà', 'To attract flies and mice', 'Giữ sân sạch, khô ráo giúp xua đuổi ruồi, muỗi, chuột.', 'A clean dry yard keeps pests away.'),
               o('Vì nước mưa làm thủng đáy xô nhựa', 'Because rainwater melts plastic buckets', 'Nước đọng là ổ đẻ của muỗi vằn, không làm thủng xô.', 'Standing water breeds mosquitoes; it does not melt buckets.')
@@ -181,7 +181,7 @@
             'After helping clean the kitchen, how do you sort vegetable peels and clean plastic bottles?',
             [
               o('Trộn chung cả hai vào một túi bỏ ra sân', 'Mix both in one bag in the yard', 'Không bỏ rác bừa ra sân và nên phân loại riêng.', 'Do not litter; sort waste properly.'),
-              o('Vỏ rau vào rác hữu cơ, chai vào rác tái chế', 'Peels in organic bin, bottle in recycling', 'Chuẩn xác! Phân loại giúp tái chế nhựa và giảm ô nhiễm.', 'Correct! Sorting helps recycling and reduces waste.', true),
+              o('Vỏ rau vào rác hữu cơ, chai vào rác tái chế', 'Peels: organic; bottle: recycle', 'Chuẩn xác! Phân loại giúp tái chế nhựa và giảm ô nhiễm.', 'Correct! Sorting helps recycling and reduces waste.', true),
               o('Chai nhựa vào rác hữu cơ, vỏ rau đem đốt', 'Bottle in organic bin, burn the peels', 'Nhựa không phân huỷ hữu cơ; vỏ rau mới là rác hữu cơ.', 'Plastic is recyclable; peels are organic waste.'),
               o('Vứt thẳng cả hai xuống cống thoát nước', 'Throw both down the drain', 'Bỏ rác xuống cống gây tắc nghẽn và ô nhiễm môi trường.', 'Dumping trash in drains causes clogs and pollution.')
             ],
@@ -204,7 +204,7 @@
             'Muốn tìm hiểu lịch sử và thành tích của trường mình, con nên làm gì?',
             'How can you learn about your school\'s history and achievements?',
             [
-              o('Xem phòng truyền thống và hỏi thầy cô', 'Visit the tradition room and ask teachers', 'Đúng rồi! Phòng truyền thống lưu giữ ảnh, bằng khen và lịch sử trường.', 'Correct! The history room and teachers have reliable records.', true),
+              o('Xem phòng truyền thống và hỏi thầy cô', 'Tradition room and teachers', 'Đúng rồi! Phòng truyền thống lưu giữ ảnh, bằng khen và lịch sử trường.', 'Correct! The history room and teachers have reliable records.', true),
               o('Tự đoán năm thành lập theo ý thích', 'Guess the founding year', 'Thông tin lịch sử cần tìm hiểu chính xác, không tự đoán.', 'History facts must be checked, not guessed.'),
               o('Chỉ cần xem thời khoá biểu hằng tuần', 'Only read the weekly timetable', 'Thời khoá biểu chỉ ghi tiết học, không ghi truyền thống trường.', 'Timetables list classes, not school history.'),
               o('Hỏi một người lạ ngoài cổng trường', 'Ask a stranger outside the gate', 'Không nói chuyện với người lạ; hãy hỏi thầy cô trong trường.', 'Avoid strangers; ask your teachers instead.')
@@ -234,7 +234,7 @@
             'You see a wet-floor sign in the school hallway. How should you walk?',
             [
               o('Chạy thật nhanh qua để khỏi ướt giày', 'Run fast across so shoes stay dry', 'Chạy trên sàn ướt rất dễ trượt ngã.', 'Running on wet floors causes slips and falls.'),
-              o('Đi chậm, tránh chỗ ướt, không xô đẩy', 'Walk slowly, avoid wet spots, do not push', 'Đúng rồi! Đi chậm cẩn thận giúp tránh trượt ngã.', 'Correct! Walking carefully prevents falls.', true),
+              o('Đi chậm, tránh chỗ ướt, không xô đẩy', 'Walk slowly, avoid wet spots', 'Đúng rồi! Đi chậm cẩn thận giúp tránh trượt ngã.', 'Correct! Walking carefully prevents falls.', true),
               o('Nhảy lò cò một chân qua vũng nước', 'Hop on one foot over the puddle', 'Nhảy một chân trên sàn trơn dễ té đập đầu.', 'Hopping on wet tiles is very risky.'),
               o('Rủ bạn đuổi bắt ngay trên hành lang', 'Play tag right in the hallway', 'Không đuổi bắt trên hành lang, nhất là khi sàn ướt.', 'Never play tag on a slippery hallway.')
             ],
@@ -248,7 +248,7 @@
             'An trượt trên tay vịn cầu thang từ tầng hai xuống sân cho nhanh. An sai vì sao?',
             'An slides down the stair handrail from the second floor. Why is this unsafe?',
             [
-              o('Dễ mất thăng bằng, ngã từ trên cao', 'Easy to lose balance and fall from height', 'Chính xác! Cầu thang phải đi chậm từng bậc và bám tay vịn.', 'Correct! Always walk slowly on stairs holding the handrail.', true),
+              o('Dễ mất thăng bằng, ngã từ trên cao', 'Lose balance and fall down', 'Chính xác! Cầu thang phải đi chậm từng bậc và bám tay vịn.', 'Correct! Always walk slowly on stairs holding the handrail.', true),
               o('Làm bẩn tay vịn cầu thang của lớp', 'It only makes the rail dusty', 'Nguy hiểm lớn nhất là ngã từ tầng hai gây chấn thương nặng.', 'The main danger is a serious fall from height.'),
               o('Sẽ xuống sân quá sớm trước giờ chơi', 'Arriving at the yard too early', 'An toàn là quan trọng nhất, không bao giờ trượt lan can.', 'Safety matters most; never slide on railings.'),
               o('An làm đúng để tránh chen chúc cầu thang', 'An is right to avoid crowds', 'Trượt lan can rất nguy hiểm; con cần xếp hàng đi từng bậc.', 'Sliding is dangerous; walk down step by step.')
@@ -263,7 +263,7 @@
             'Your school collects books for children in need. What should you donate?',
             [
               o('Vở đã viết kín và sách bị rách nát', 'Used-up notebooks and torn books', 'Sách rách nát các bạn không dùng học được.', 'Torn or full notebooks cannot be used for study.'),
-              o('Sách vở còn sạch đẹp, nguyên vẹn', 'Clean, intact books and notebooks', 'Rất tốt! Tặng đồ còn tốt thể hiện sự tôn trọng và sẻ chia.', 'Great! Sharing clean items shows care and respect.', true),
+              o('Sách vở còn sạch đẹp, nguyên vẹn', 'Clean, usable books', 'Rất tốt! Tặng đồ còn tốt thể hiện sự tôn trọng và sẻ chia.', 'Great! Sharing clean items shows care and respect.', true),
               o('Giấy vụn không còn dùng được nữa', 'Scrap paper no longer usable', 'Đồ quyên góp cần còn giá trị sử dụng cho bạn.', 'Donated items should still be helpful to others.'),
               o('Vỏ hộp bánh kẹo rỗng trong cặp', 'Empty snack wrappers', 'Vỏ bánh là rác cần bỏ thùng, không phải đồ quyên góp.', 'Empty wrappers are trash, not donations.')
             ],
@@ -277,7 +277,7 @@
             'When joining a class tree-planting activity at the park, what matters most?',
             [
               o('Tự ý tách đoàn đi chơi một mình', 'Wander off alone from the group', 'Đi một mình ngoài công viên dễ bị lạc hoặc gặp nguy hiểm.', 'Wandering alone risks getting lost or hurt.'),
-              o('Đi theo thầy cô, người lớn tin cậy', 'Stay with teachers and trusted adults', 'Đúng rồi! Luôn đi cùng người lớn tin cậy để đảm bảo an toàn.', 'Correct! Stay with trusted adults to keep safe.', true),
+              o('Đi theo thầy cô, người lớn tin cậy', 'Stay with trusted adults', 'Đúng rồi! Luôn đi cùng người lớn tin cậy để đảm bảo an toàn.', 'Correct! Stay with trusted adults to keep safe.', true),
               o('Nhổ thử cây mới trồng lên xem rễ', 'Pull up newly planted trees', 'Nhổ cây làm cây chết, mất công chăm sóc.', 'Pulling trees kills them.'),
               o('Xả vỏ chai nước xuống bãi cỏ', 'Drop empty bottles on the grass', 'Trồng cây đi đôi với giữ sạch công viên, bỏ rác đúng thùng.', 'Keep the park clean by binning all trash.')
             ],
@@ -300,7 +300,7 @@
             'Trồng lúa trên đồng ruộng và nuôi cá ao thuộc hoạt động sản xuất nào?',
             'Growing rice in fields and raising fish in ponds belong to which sector?',
             [
-              o('Sản xuất nông nghiệp', 'Agricultural production', 'Đúng rồi! Trồng trọt, chăn nuôi, nuôi thuỷ sản là nông nghiệp.', 'Correct! Farming and fish raising are agriculture.', true),
+              o('Sản xuất nông nghiệp', 'Agriculture', 'Đúng rồi! Trồng trọt, chăn nuôi, nuôi thuỷ sản là nông nghiệp.', 'Correct! Farming and fish raising are agriculture.', true),
               o('Sản xuất công nghiệp', 'Industrial production', 'Công nghiệp là chế biến, lắp ráp bằng máy móc ở nhà máy.', 'Industry uses factory machines to manufacture goods.'),
               o('Sản xuất thủ công', 'Handicraft production', 'Thủ công là làm gốm, đan lát, thêu tay ở làng nghề.', 'Handicrafts are handmade items like pottery or weaving.'),
               o('Hoạt động du lịch', 'Tourism activity', 'Đây là hoạt động tạo lương thực, thực phẩm (nông nghiệp).', 'This produces food, so it is agriculture.')
@@ -329,7 +329,7 @@
             'Điểm khác nhau dễ thấy giữa sản xuất công nghiệp và sản xuất thủ công là gì?',
             'What is a clear difference between industrial and handicraft production?',
             [
-              o('Công nghiệp dùng máy móc, làm ra số lượng lớn', 'Industry uses machines to make large quantities', 'Đúng rồi! Thủ công chủ yếu làm bằng tay với dụng cụ đơn giản.', 'Correct! Handicrafts rely mainly on skilled handwork.', true),
+              o('Công nghiệp dùng máy móc, làm ra số lượng lớn', 'Industry uses machines at scale', 'Đúng rồi! Thủ công chủ yếu làm bằng tay với dụng cụ đơn giản.', 'Correct! Handicrafts rely mainly on skilled handwork.', true),
               o('Công nghiệp chỉ làm ra rau xanh và trái cây', 'Industry only grows vegetables and fruit', 'Trồng rau, trái cây là nông nghiệp.', 'Growing fruit and vegetables is agriculture.'),
               o('Thủ công phải dùng dây chuyền rô-bốt khổng lồ', 'Handicrafts require giant robot lines', 'Ngược lại, thủ công dùng bàn tay khéo léo và công cụ đơn giản.', 'Handicrafts use simple tools and hand skills.'),
               o('Hai hoạt động này hoàn toàn giống hệt nhau', 'Both are exactly the same', 'Chúng khác nhau rõ về công cụ máy móc và quy mô sản phẩm.', 'They differ in machinery use and production scale.')
@@ -344,7 +344,7 @@
             'How can you save products and respect the people who make them?',
             [
               o('Lấy thật nhiều cơm rồi bỏ thừa lại', 'Take too much rice and leave leftovers', 'Bỏ thừa thức ăn là lãng phí công sức bác nông dân.', 'Wasting food wastes farmers\' hard work.'),
-              o('Ăn hết suất, giữ gìn sách vở đồ dùng', 'Finish meals and care for books and items', 'Rất ngoan! Tiết kiệm đồ ăn, sách vở là trân trọng người làm ra.', 'Great! Avoiding waste shows gratitude to workers.', true),
+              o('Ăn hết suất, giữ gìn sách vở đồ dùng', 'Finish meals, care for items', 'Rất ngoan! Tiết kiệm đồ ăn, sách vở là trân trọng người làm ra.', 'Great! Avoiding waste shows gratitude to workers.', true),
               o('Xé giấy trắng trong vở mới để gấp máy bay', 'Tear clean pages from new notebooks', 'Làm vậy rất lãng phí giấy và gỗ làm giấy.', 'Tearing clean notebook pages wastes paper.'),
               o('Làm hỏng đồ chơi để bố mẹ mua cái mới', 'Break toys to get new ones', 'Giữ gìn đồ dùng bền lâu giúp tiết kiệm cho gia đình.', 'Caring for belongings saves resources.')
             ],
@@ -358,7 +358,7 @@
             'Old village halls, ancient pagodas, and history museums belong to which group?',
             [
               o('Cảnh quan thiên nhiên', 'Natural landscapes', 'Cảnh quan thiên nhiên do tự nhiên tạo ra như núi, biển, thác.', 'Natural landscapes are formed by nature, not built.'),
-              o('Di tích lịch sử – văn hoá', 'Historical and cultural sites', 'Chính xác! Đây là công trình lưu giữ lịch sử, văn hoá dân tộc.', 'Correct! These preserve history and cultural heritage.', true),
+              o('Di tích lịch sử – văn hoá', 'Heritage sites', 'Chính xác! Đây là công trình lưu giữ lịch sử, văn hoá dân tộc.', 'Correct! These preserve history and cultural heritage.', true),
               o('Khu công nghiệp sản xuất', 'Industrial parks', 'Khu công nghiệp là nơi đặt nhà máy sản xuất hàng hoá.', 'Industrial parks are for factories.'),
               o('Cánh đồng nông nghiệp', 'Farmlands', 'Đình, chùa cổ là công trình văn hoá – lịch sử.', 'Ancient halls and pagodas are heritage sites.')
             ],
@@ -387,7 +387,7 @@
             'When visiting a historical site with family, which behaviour is respectful?',
             [
               o('Khắc tên mình lên tường cổ làm kỉ niệm', 'Carve your name on an old wall', 'Viết, vẽ, khắc tên làm hư hại di tích quý giá.', 'Carving damages priceless heritage.'),
-              o('Bỏ rác đúng thùng, không sờ hay vẽ lên hiện vật', 'Bin trash and do not touch or draw on exhibits', 'Tuyệt vời! Con đã góp phần bảo tồn di tích xanh sạch đẹp.', 'Great! You help protect and keep the site clean.', true),
+              o('Bỏ rác đúng thùng, không sờ hay vẽ lên hiện vật', 'Bin trash, do not touch relics', 'Tuyệt vời! Con đã góp phần bảo tồn di tích xanh sạch đẹp.', 'Great! You help protect and keep the site clean.', true),
               o('Chạy nhảy, la hét thật to trong khu tưởng niệm', 'Run and shout loudly in the memorial', 'Cần giữ trật tự, đi nhẹ nói khẽ ở nơi trang nghiêm.', 'Stay quiet and calm in respectful places.'),
               o('Bẻ cành hoa trong khuôn viên đem về nhà', 'Pick flowers from the grounds to take home', 'Không ngắt hoa bẻ cành để giữ vẻ đẹp chung cho mọi người.', 'Leave flowers intact for everyone to enjoy.')
             ],
