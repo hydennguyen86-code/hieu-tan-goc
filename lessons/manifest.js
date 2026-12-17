@@ -1014,6 +1014,22 @@ KL.defineManifest({
     { id: 'c9-acetic-acid', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
       title: { vi: 'Acetic acid', en: 'Acetic acid' },
       ref: { vi: 'KHTN 9 · Chương VIII Bài 27', en: 'Science 9 · Chapter VIII Lesson 27' },
-      prerequisites: ['c9-ethanol'], related: [] }
+      prerequisites: ['c9-ethanol'], related: [] },
+    { id: 'c9-lipid-sugars', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Lipid, glucose và saccharose', en: 'Lipids, glucose and sucrose' },
+      ref: { vi: 'KHTN 9 · Chương IX Bài 28–29', en: 'Science 9 · Chapter IX Lessons 28–29' },
+      prerequisites: ['c9-acetic-acid'], related: [] },
+    { id: 'c9-starch-protein', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Tinh bột, cellulose và protein', en: 'Starch, cellulose and proteins' },
+      ref: { vi: 'KHTN 9 · Chương IX Bài 30–31', en: 'Science 9 · Chapter IX Lessons 30–31' },
+      prerequisites: ['c9-lipid-sugars'], related: [] },
+    { id: 'c9-polymers', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Polymer', en: 'Polymers' },
+      ref: { vi: 'KHTN 9 · Chương IX Bài 32', en: 'Science 9 · Chapter IX Lesson 32' },
+      prerequisites: ['c9-alkenes'], related: [] },
+    { id: 'c9-earth-resources', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
+      title: { vi: 'Vỏ Trái Đất, đá vôi, silicate và nhiên liệu hoá thạch', en: 'The Earth’s crust, limestone, silicates and fossil fuels' },
+      ref: { vi: 'KHTN 9 · Chương X Bài 33–35', en: 'Science 9 · Chapter X Lessons 33–35' },
+      prerequisites: [], related: ['c9-fuels'] }
   ]
 });

@@ -812,7 +812,15 @@
     S('c9-et-props', 'c9-ethanol', 'ethylic alcohol: cấu tạo, độ cồn, tính chất', 'ethanol: structure, alcohol content, properties', 'c9et-c1 c9et-p1 c9et-p2 c9et-p3 c9et-p5'),
     S('c9-et-uses', 'c9-ethanol', 'điều chế, ứng dụng và tác hại của rượu bia', 'making, using and harms of alcohol', 'c9et-p4 c9et-p6 c9et-a1 c9et-a2 c9et-a3 c9et-a4'),
     S('c9-aa-props', 'c9-acetic-acid', 'tính acid và ester hoá', 'acidity and esterification', 'c9aa-c1 c9aa-p2 c9aa-p4 c9aa-p5 c9aa-p6'),
-    S('c9-aa-uses', 'c9-acetic-acid', 'giấm ăn và ứng dụng acetic acid', 'vinegar and uses of acetic acid', 'c9aa-p1 c9aa-p3 c9aa-a1 c9aa-a2 c9aa-a3 c9aa-a4')
+    S('c9-aa-uses', 'c9-acetic-acid', 'giấm ăn và ứng dụng acetic acid', 'vinegar and uses of acetic acid', 'c9aa-p1 c9aa-p3 c9aa-a1 c9aa-a2 c9aa-a3 c9aa-a4'),
+    S('c9-ls-lipid', 'c9-lipid-sugars', 'chất béo và xà phòng hoá', 'fats and saponification', 'c9ls-chk1 c9ls-p5 c9ls-a1 c9ls-a2'),
+    S('c9-ls-sugars', 'c9-lipid-sugars', 'glucose và saccharose', 'glucose and sucrose', 'c9ls-chk2 c9ls-p1 c9ls-p2 c9ls-p3 c9ls-p4 c9ls-p6 c9ls-a3'),
+    S('c9-sp-starch', 'c9-starch-protein', 'tinh bột và cellulose', 'starch and cellulose', 'c9sp-chk1 c9sp-p3 c9sp-p4 c9sp-p6 c9sp-a3'),
+    S('c9-sp-protein', 'c9-starch-protein', 'protein: cấu tạo, đông tụ, vai trò', 'proteins: structure, coagulation, roles', 'c9sp-chk2 c9sp-p1 c9sp-p2 c9sp-p5 c9sp-a1 c9sp-a2'),
+    S('c9-po-what', 'c9-polymers', 'polymer, monomer và phân loại', 'polymers, monomers and types', 'c9po-chk1 c9po-chk2 c9po-p1 c9po-p4 c9po-p5 c9po-p6'),
+    S('c9-po-use', 'c9-polymers', 'dùng và thải bỏ polymer an toàn', 'using and disposing of polymers safely', 'c9po-p2 c9po-p3 c9po-a1 c9po-a2 c9po-a3'),
+    S('c9-er-crust', 'c9-earth-resources', 'vỏ Trái Đất, đá vôi, silicate', 'Earth’s crust, limestone, silicates', 'c9er-chk1 c9er-p1 c9er-p3 c9er-p4 c9er-p6'),
+    S('c9-er-carbon', 'c9-earth-resources', 'nhiên liệu hoá thạch, chu trình carbon, khai thác bền vững', 'fossil fuels, carbon cycle, sustainable use', 'c9er-chk2 c9er-p2 c9er-p5 c9er-a1 c9er-a2 c9er-a3')
   ];
 
   var toan4 = [
