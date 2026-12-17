@@ -45,7 +45,7 @@ html[data-lang="both"] .htg-title.bi > .en { font-size: .55em; font-weight: 600;
 .htg-sub:hover { background: #ffffffb3; color: var(--htg-ink); }
 .htg-sub .bi > .en { font-size: .9em; }
 .htg-sub-tag { padding: 0 .45rem; border-radius: 8px; background: #15393a12; font-size: .85em; font-weight: 700; }
-html[data-lang="both"] .htg-sub-tag .en { display: none; }
+html[data-lang="both"] :is(.htg-sub, .htg-sub-tag) .bi > .en, html[data-lang="both"] .htg-sub > .bi > .en { display: none; }   /* VI+EN: the quiet button stays one line of Vietnamese */
 .htg-hero :is(a, button):focus-visible, .htg-sub:focus-visible, .htg-card :is(a, button):focus-visible { outline: 3px solid #db7519; outline-offset: 3px; }
 .htg-art { align-self: stretch; display: flex; align-items: flex-end; justify-content: flex-end; min-width: 0; }
 .htg-art svg { display: block; width: 100%; height: auto; max-height: 21rem; }
