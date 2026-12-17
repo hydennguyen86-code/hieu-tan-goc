@@ -163,8 +163,10 @@
       ]),
       picker,
       // For a new learner the app's own suggestion (pick() = "where") stays one optional link: it keeps data-act="today-go".
-      pl.check ? h('a.htg-link', { href: pl.check.href, 'data-act': pl.kind === 'explore' && pl.tip.kind === 'where' ? 'today-go' : 'today-where' },
-        bi(B('Con đang ở đâu? Kiểm tra đầu vào ' + pl.label.vi + ', ' + pl.check.n + ' câu (tùy chọn)', 'Where are you now? ' + pl.label.en + ' start check, ' + pl.check.n + ' questions (optional)'), 'span', pl.kind === 'explore' ? 'today-reason' : null)) : null
+      // a quiet secondary button: never as loud as the main one (Mau-HTG-2 review 17/12)
+      pl.check ? h('a.htg-sub', { href: pl.check.href, 'data-act': pl.kind === 'explore' && pl.tip.kind === 'where' ? 'today-go' : 'today-where' }, [
+        bi(B('Con đang ở đâu? Kiểm tra đầu vào ' + pl.label.vi + ' · ' + pl.check.n + ' câu', 'Where are you now? ' + pl.label.en + ' start check · ' + pl.check.n + ' questions'), 'span', pl.kind === 'explore' ? 'today-reason' : null),
+        bi(B('Tùy chọn', 'Optional'), 'span', 'htg-sub-tag')]) : null
     ]);
     var pic = artPick(p, pl);
     var section = h('section.htg-hero', { 'data-view': 'today', 'data-kind': pl.tip.kind, 'data-hero': pl.kind, 'data-skill': pl.tip.skill || null, 'data-course': course,

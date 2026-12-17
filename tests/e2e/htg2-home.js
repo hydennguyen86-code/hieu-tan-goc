@@ -32,7 +32,9 @@ const hero = (page) => page.evaluate(() => {
     goBottom: go.getBoundingClientRect().bottom, barTop, checks: document.querySelectorAll('.home a[href*="today/where"]').length,
     steps: document.querySelectorAll('.htg-steps li').length, now: document.querySelectorAll('.htg-steps [aria-current="step"]').length,
     oldCard: !!document.querySelector('.card-today'), wide: Array.from(s.querySelectorAll('*')).filter((e) => e.getBoundingClientRect().right > innerWidth + 1).length,
-    goH: go.getBoundingClientRect().height };
+    goH: go.getBoundingClientRect().height, sub: (() => { const a = s.querySelector('.htg-sub'); if (!a) return null; const cs = getComputedStyle(a), cg = getComputedStyle(go);
+      return { h: a.getBoundingClientRect().height, font: parseFloat(cs.fontSize), goFont: parseFloat(cg.fontSize), weight: +cs.fontWeight, goWeight: +cg.fontWeight,
+        bg: cs.backgroundColor, goBg: cg.backgroundColor, first: a.querySelector('.today-reason') ? a.querySelector('.today-reason').innerText.split('\n')[0] : '' }; })() };
 });
 
 (async () => {
@@ -46,6 +48,8 @@ const hero = (page) => page.evaluate(() => {
     check(c && c.hero === 'explore' && /^#\/explore\//.test(c.href), grade + ' 1. new learner gets an exploration: ' + JSON.stringify(c));
     check(c.titleTop >= 0 && c.goBottom <= c.barTop, grade + ' 1. question and main button before scrolling, above the tab bar: ' + JSON.stringify(c));
     check(c.checks === 1, grade + ' 1. one optional start check, not ' + c.checks);
+    check(c.sub && c.sub.h >= 44 && c.sub.font < c.sub.goFont && c.sub.weight < c.sub.goWeight && c.sub.bg !== c.sub.goBg && /^Con đang ở đâu\?/.test(c.sub.first),
+      grade + ' 1. the start check is a quiet secondary button, never as loud as the main one: ' + JSON.stringify(c.sub));
     check(c.steps === 3 && c.now === 1 && !c.oldCard && c.goH >= 44, grade + ' 1. journey of 3, one current step, no old card, big button: ' + JSON.stringify(c));
     // the picture comes from the shared library (js/tranh.js) for the suggested lesson: decorative, light, no layout shift
     const art = await page.evaluate(async () => {
