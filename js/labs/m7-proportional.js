@@ -29,7 +29,7 @@
 
   KL.labs.define({
     lesson: 'm7-proportional', skill: 'pq-direct', minutes: [1, 3, 2],
-    hero: { tag: B('Toán × Vật lý · Chuyến đạp xe', 'Maths × Physics · The bike ride'), question: B('Đạp xe gấp đôi thời gian, có đi xa gấp đôi?', 'Ride twice as long: do you go twice as far?'),
+    hero: { tag: { vi: 'Toán × Vật lý 7 · Chuyến đạp xe', en: 'Maths × Physics 7 · The bike ride', own: true }, question: B('Đạp xe gấp đôi thời gian, có đi xa gấp đôi?', 'Ride twice as long: do you go twice as far?'),
       lead: B('Lượt đầu đạp 1 giờ với tốc độ 12 km/h. Thay đổi thời gian và tốc độ lượt sau rồi so sánh.', 'The first ride is 1 hour at 12 km/h. Change the time and speed of the second ride, then compare.') },
     base: {
       text: B('Lượt đầu: đi đều 12 km/h trong 1 giờ, được 12 km. Lượt sau đi 2 giờ, con chưa biết tốc độ lượt sau.',
