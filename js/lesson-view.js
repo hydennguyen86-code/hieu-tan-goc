@@ -356,6 +356,8 @@
           toggle.focus();
         } }, [ui.icon('prev', 18), bi({ vi: 'Quay lại bài', en: 'Back to the lesson' })]);
         extra = h('details.lesson-extra', null, [toggle, panel, close]);
+      } else if (KL.labs && KL.labs.get(id)) {   // Hiểu Tận Gốc 2.0: the playable lab opens on its own page (js/labs.js)
+        extra = h('p.lesson-extra', null, h('a.btn.btn-ghost', { href: '#/explore/' + id, 'data-act': 'open-lab' }, [ui.icon('bulb', 21), bi({ vi: 'Phòng thử: tự đoán, tự thử', en: 'Try-it lab: predict, then test' })]));
       }
     }
     shell([titleBar(), h('nav', { 'aria-label': 'steps' }, stepper),

@@ -40,17 +40,18 @@
   function featured(p, course) {
     var list = (FEATURED[p.grade] || []).filter(function (id) {
       var L = KL.lessons[id];
-      return L && L.exploration && KL.nodes[id] && T.inCourse(id, course);
+      return L && (lab(id) || L.exploration) && KL.nodes[id] && T.inCourse(id, course);
     });
     return list[0] || null;
   }
+  function lab(id) { return KL.labs ? KL.labs.get(id) : null; }
   function exploreInfo(id) {
-    var L = KL.lessons[id], x = L.exploration, hero = x.hero || {};
+    var L = KL.lessons[id], x = lab(id) || L.exploration, hero = x.hero || {};
     return { id: id, tag: hero.tag || null, question: hero.question || x.predict, lead: hero.lead || x.base,
       minutes: x.minutes || [1, 3, 2] };
   }
   /** How far a learner got in an exploration: 0 predict, 1 try, 2 own question, 3 done (js/explorations.js may know). */
-  function exploreStep(p, id) { return KL.explorations && KL.explorations.progress ? KL.explorations.progress(p, id) : 0; }
+  function exploreStep(p, id) { return lab(id) ? KL.labs.progress(p, id) : 0; }
 
   /** A "Hôm nay" page left half-way (today-path.js keeps them as drafts). */
   function draftOf(p, course) {
@@ -204,9 +205,10 @@
   /* ---------- #/explore/<lessonId> ---------- */
   V.explore = function (main, id) {
     var p = KL.store.active(), L = KL.lessons[id], node = KL.nodes[id];
-    if (!L || !L.exploration || !node || !KL.explorations) { root.location.hash = '#/home'; return; }
+    if (on(p)) doc.documentElement.setAttribute('data-ui', 'htg2'); else doc.documentElement.removeAttribute('data-ui');
+    if (!L || !node || !(lab(id) || (L.exploration && KL.explorations))) { root.location.hash = '#/home'; return; }
     var info = exploreInfo(id);
-    var panel = KL.explorations.render(id, { profile: p, page: true });
+    var panel = lab(id) ? KL.labs.render(id, { profile: p }) : KL.explorations.render(id);
     main.appendChild(h('div.lesson.htg-explore', { 'data-view': 'explore', 'data-lesson': id }, [
       h('div.lesson-titlebar', null, [h('a.icon-btn', { href: '#/home', 'aria-label': KL.i18n.plain(B('Về trang Hôm nay', 'Back to Today')), 'data-act': 'explore-back' }, ui.icon('prev', 20)),
         h('div', null, [bi(B('Khám phá · ' + node.title.vi, 'Explore · ' + node.title.en), 'span', 'muted'), bi(info.question, 'h1', 'lesson-h1')])]),

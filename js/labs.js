@@ -1,0 +1,204 @@
+/* Hiểu Tận Gốc 2.0 · playable explorations ("phòng thử"), Mau-HTG-2/GIAO-CLAUDE.md PR B.
+ * A lab sits next to a lesson (never replaces a step) and follows: original problem always visible → predict (never graded)
+ * → try on a model (every drag has buttons too) → explanation (opens after a try, or with "Xem minh họa") → new questions
+ * the child solves alone (a wrong answer gets a hint about that answer, never the answer; try again as often as needed).
+ *
+ * Content: js/labs/<lessonId>.js calls KL.labs.define({ lesson, skill, hero, base, predict, model, explain, transfer }).
+ * State: profile.today.labs[lessonId] (saved with the profile: reload, offline, backup, family sync all keep it; one per learner).
+ *   { predict: index | null, tried: bool, shown: bool, values: {...}, answers: { qid: { first: bool, tries, done } }, recorded: ISO | null }
+ * Evidence (js/today.js): once, when every new question is done. 'solo' if each was right on the first try, else 'hint'.
+ *   A re-check with ANOTHER question of the skill is booked (KL.today.afterSession), so "solid" never rests on this lab alone.
+ *   Reloading, re-opening or "Thử lại từ đầu" never records it twice.
+ * Lesson gates, steps and scores are not touched.
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL;
+  if (!KL) return;
+  var ui = KL.ui, h = ui && ui.h, bi = ui && ui.bi;   // only render() needs the DOM; the rest also runs in the Node tests
+  function B(vi, en) { return { vi: vi, en: en }; }
+  var LABS = {};
+
+  function define(lab) { LABS[lab.lesson] = lab; return lab; }
+  function get(id) { return LABS[id] || null; }
+  function all() { return Object.keys(LABS).map(function (k) { return LABS[k]; }); }
+  function blank() { return { predict: null, tried: false, shown: false, values: {}, answers: {}, recorded: null }; }
+  function state(p, id) {
+    if (!p) return blank();
+    if (!p.today || typeof p.today !== 'object') p.today = {};
+    var labs = p.today.labs || (p.today.labs = {});
+    var s = labs[id];
+    if (!s || typeof s !== 'object') s = labs[id] = blank();
+    if (!s.values || typeof s.values !== 'object') s.values = {};
+    if (!s.answers || typeof s.answers !== 'object') s.answers = {};
+    return s;
+  }
+  function peek(p, id) { return p && p.today && p.today.labs && p.today.labs[id] || null; }
+  /** 0 predict, 1 try the model, 2 new questions, 3 done. */
+  function progress(p, id) {
+    var lab = get(id), s = peek(p, id);
+    if (!lab || !s) return 0;
+    if (lab.transfer.every(function (q) { return s.answers[q.id] && s.answers[q.id].done; })) return 3;
+    if (s.tried || s.shown) return 2;
+    return s.predict == null ? 0 : 1;
+  }
+  function valuesOf(lab, s) {
+    var v = {};
+    lab.model.controls.forEach(function (c) {
+      var x = s.values[c.id];
+      v[c.id] = c.values.indexOf(x) >= 0 ? x : c.start;
+    });
+    return v;
+  }
+  /** Evidence, once. Returns the entry or null. */
+  function record(p, lab, s, at) {
+    if (s.recorded || !KL.today || !p) return null;
+    var done = lab.transfer.every(function (q) { return s.answers[q.id] && s.answers[q.id].done; });
+    if (!done) return null;
+    var solo = lab.transfer.every(function (q) { return s.answers[q.id].first; });
+    var e = KL.today.addEvidence(p, lab.skill, { r: solo ? 'solo' : 'hint', q: lab.transfer[0].id, lesson: lab.lesson, src: 'explore', at: at });
+    s.recorded = (e && e.at) || new Date().toISOString();
+    if (KL.today.afterSession) KL.today.afterSession(p, lab.skill, lab.transfer.map(function (q) { return q.id; }), at);
+    return e;
+  }
+
+  function svgBox(markup, alt, cls) {
+    var box = h('div.lab-pic' + (cls ? '.' + cls : ''));
+    box.innerHTML = markup;
+    var svg = box.querySelector('svg');
+    if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', KL.i18n.plain(alt)); svg.setAttribute('focusable', 'false'); }
+    box.setAttribute('data-alt', KL.i18n.plain(alt));   // the words of the picture (also its aria-label), for tests and reviewers
+    return box;
+  }
+
+  /** The page body. opts: { profile, onDone } */
+  function render(id, opts) {
+    var lab = get(id);
+    if (!lab) return null;
+    opts = opts || {};
+    var p = opts.profile || (KL.store && KL.store.active()), s = state(p, id);
+    function save() { if (KL.store) KL.store.save(); }
+    var root0 = h('div.lab', { 'data-lab': id });
+
+    function draw() {
+      ui.clear(root0);
+      var v = valuesOf(lab, s), stage = progress(p, id);
+      root0.setAttribute('data-stage', String(stage));
+      /* 1 · the original problem, always visible */
+      root0.appendChild(h('section.lab-card.lab-base', { 'aria-labelledby': 'lab-base-h' }, [
+        bi(B('Bài toán gốc', 'The original problem'), 'h2', 'lab-h'),
+        bi(lab.base.text, 'p'), lab.base.keep ? bi(lab.base.keep, 'p', 'lab-keep') : null,
+        svgBox(lab.base.draw(), lab.base.alt)
+      ]));
+      root0.lastChild.querySelector('h2').id = 'lab-base-h';
+      /* 2 · predict (never graded, kept to compare) */
+      var pred = h('section.lab-card.lab-predict', null, [h('p.lab-step', null, bi(B('1 · Dự đoán', '1 · Predict'))), bi(lab.predict.question, 'h2', 'lab-h')]);
+      var group = h('div.lab-choices', { role: 'group', 'aria-label': KL.i18n.plain(lab.predict.question) });
+      lab.predict.options.forEach(function (o, i) {
+        group.appendChild(h('button.lab-choice', { type: 'button', 'aria-pressed': String(s.predict === i), 'data-predict': i, onclick: function () {
+          s.predict = i; save(); draw(); focus('[data-predict="' + i + '"]');
+        } }, bi(o)));
+      });
+      pred.appendChild(group);
+      pred.appendChild(bi(s.predict == null ? B('Đoán thử thôi, không tính đúng sai.', 'Just a guess: it is never marked right or wrong.')
+        : B('Con đoán: “' + lab.predict.options[s.predict].vi + '”. Giờ thử trên mô hình để kiểm tra.', 'Your guess: “' + lab.predict.options[s.predict].en + '”. Now check it on the model.'), 'p', 'lab-note'));
+      root0.appendChild(pred);
+      if (s.predict == null && !s.shown) return;
+      /* 3 · the model */
+      var m = lab.model, model = h('section.lab-card.lab-model', null, [h('p.lab-step', null, bi(B('2 · Thử trên mô hình', '2 · Try the model'))), bi(m.title, 'h2', 'lab-h'), m.keep ? bi(m.keep, 'p', 'lab-keep') : null]);
+      m.controls.forEach(function (c) {
+        var idx = c.values.indexOf(v[c.id]), wrap = h('div.lab-control', { 'data-control': c.id });
+        var name = KL.i18n.plain(c.label);
+        function set(x) { s.values[c.id] = x; s.tried = true; save(); draw(); }
+        wrap.appendChild(bi(c.label, 'label', 'lab-label'));
+        wrap.lastChild.setAttribute('for', 'lab-' + c.id);
+        var row = h('div.lab-row');
+        if (c.kind === 'range') {
+          row.appendChild(h('button.lab-step-btn', { type: 'button', 'aria-label': name + ' −', 'data-dec': c.id, disabled: idx <= 0 ? true : null, onclick: function () { set(c.values[idx - 1]); focus('[data-dec="' + c.id + '"]'); } }, '−'));
+          row.appendChild(h('input.lab-range', { id: 'lab-' + c.id, type: 'range', min: 0, max: c.values.length - 1, step: 1, value: idx,
+            'aria-valuetext': c.text(v[c.id]).vi + ' / ' + c.text(v[c.id]).en,
+            onchange: function (e) { set(c.values[+e.target.value]); focus('#lab-' + c.id); } }));
+          row.appendChild(h('button.lab-step-btn', { type: 'button', 'aria-label': name + ' +', 'data-inc': c.id, disabled: idx >= c.values.length - 1 ? true : null, onclick: function () { set(c.values[idx + 1]); focus('[data-inc="' + c.id + '"]'); } }, '+'));
+          row.appendChild(bi(c.text(v[c.id]), 'output', 'lab-value'));
+        } else {
+          row.setAttribute('role', 'group'); row.setAttribute('aria-label', name); row.id = 'lab-' + c.id;
+          c.values.forEach(function (x) {
+            row.appendChild(h('button.lab-choice.lab-small', { type: 'button', 'aria-pressed': String(v[c.id] === x), 'data-pick': c.id + ':' + x, onclick: function () { set(x); focus('[data-pick="' + c.id + ':' + x + '"]'); } }, bi(c.text(x))));
+          });
+        }
+        wrap.appendChild(row);
+        model.appendChild(wrap);
+      });
+      model.appendChild(svgBox(m.draw(v), m.alt(v), 'lab-trial'));
+      var out = h('div.lab-readout', { 'aria-live': 'polite' });
+      m.readout(v).forEach(function (line) { out.appendChild(bi(typeof line === 'string' ? B(line, line) : line, 'p')); });
+      model.appendChild(out);
+      if (!s.tried && !s.shown) {
+        model.appendChild(h('button.lab-ghost', { type: 'button', 'data-act': 'lab-show', onclick: function () { s.shown = true; save(); draw(); focus('[data-act="lab-explain"]'); } },
+          bi(B('Xem minh họa thay vì tự thử', 'Show me instead of trying'))));
+      }
+      root0.appendChild(model);
+      if (!s.tried && !s.shown) return;
+      /* 4 · explanation, compared with the guess */
+      var ex = h('section.lab-card.lab-explain', { 'data-act': 'lab-explain', tabindex: '-1' }, [h('p.lab-step', null, bi(B('Vì sao?', 'Why?'))), bi(lab.explain.title, 'h2', 'lab-h')]);
+      if (s.predict != null) {
+        var right = s.predict === lab.predict.answer;
+        ex.appendChild(bi(right ? B('Con đã đoán đúng: “' + lab.predict.options[s.predict].vi + '”.', 'Your guess was right: “' + lab.predict.options[s.predict].en + '”.')
+          : B('Con đoán “' + lab.predict.options[s.predict].vi + '”. Kết quả: “' + lab.predict.options[lab.predict.answer].vi + '”. Đoán khác kết quả là bình thường, mình học từ đó.',
+            'You guessed “' + lab.predict.options[s.predict].en + '”. Result: “' + lab.predict.options[lab.predict.answer].en + '”. A guess that differs is normal: that is how we learn.'), 'p', 'lab-note'));
+      }
+      if (lab.explain.draw) ex.appendChild(svgBox(lab.explain.draw(), lab.explain.alt));
+      lab.explain.lines.forEach(function (l) { ex.appendChild(bi(l, 'p')); });
+      root0.appendChild(ex);
+      /* 5 · new questions, solved alone */
+      var tr = h('section.lab-card.lab-transfer', null, [h('p.lab-step', null, bi(B('3 · Tự giải câu mới', '3 · Solve a new one'))), bi(B('Con tự làm nhé', 'Your turn'), 'h2', 'lab-h')]);
+      var open = true;
+      lab.transfer.forEach(function (q) {
+        if (!open) return;
+        var a = s.answers[q.id] || null, box = h('div.lab-q', { 'data-q': q.id });
+        box.appendChild(bi(q.question, 'p', 'lab-qtext'));
+        if (q.draw) box.appendChild(svgBox(q.draw(), q.alt));
+        var g = h('div.lab-choices', { role: 'group', 'aria-label': KL.i18n.plain(q.question) });
+        q.options.forEach(function (o, i) {
+          var picked = a && a.last === i;
+          g.appendChild(h('button.lab-choice', { type: 'button', 'aria-pressed': String(!!picked), 'data-answer': q.id + ':' + i, disabled: a && a.done ? true : null, onclick: function () {
+            var r = s.answers[q.id] || (s.answers[q.id] = { first: null, tries: 0, done: false });
+            r.tries++; r.last = i;
+            if (r.first === null) r.first = i === q.correct;
+            if (i === q.correct) r.done = true;
+            record(p, lab, s);
+            save(); draw();
+            focus(r.done ? '[data-q="' + q.id + '"] .lab-ok' : '[data-q="' + q.id + '"] .lab-hint');
+          } }, bi(o.text)));
+        });
+        box.appendChild(g);
+        if (a && a.done) box.appendChild(h('div.lab-ok', { role: 'status', tabindex: '-1' }, [bi(a.first ? B('Đúng rồi!', 'Right!') : B('Đúng rồi! Con đã tự sửa.', 'Right! You fixed it yourself.'), 'strong'), bi(q.proof, 'p')]));
+        else if (a && a.last != null) box.appendChild(h('div.lab-hint', { role: 'status', tabindex: '-1' }, [bi(q.options[a.last].hint || B('Chưa đúng. Đọc lại đề rồi thử lại nhé.', 'Not yet. Read it again and try once more.'), 'p'),
+          bi(B('Chọn lại nhé.', 'Pick again.'), 'p', 'lab-muted')]));
+        tr.appendChild(box);
+        open = !!(a && a.done);
+      });
+      root0.appendChild(tr);
+      if (progress(p, id) === 3) {
+        var ok = lab.transfer.every(function (q) { return s.answers[q.id].first; });
+        root0.appendChild(h('section.lab-card.lab-done', { 'data-lab-done': ok ? 'solo' : 'hint' }, [
+          bi(B('Con tìm ra rồi!', 'You worked it out!'), 'h2', 'lab-h'),
+          bi(lab.done, 'p'),
+          bi(ok ? B('Mấy hôm nữa app hỏi lại con một câu khác để chắc là con còn nhớ.', 'In a few days the app asks you another question to check it stuck.')
+            : B('Con đã tự sửa được. Mấy hôm nữa app hỏi lại một câu khác để luyện cho chắc.', 'You fixed it yourself. In a few days the app asks another question to make it stick.'), 'p', 'lab-muted'),
+          h('div.lab-row', null, [
+            h('a.lab-go', { href: '#/home', 'data-act': 'lab-home' }, bi(B('Về trang Hôm nay', 'Back to Today'))),
+            h('button.lab-ghost', { type: 'button', 'data-act': 'lab-again', onclick: function () {
+              var keep = s.recorded; p.today.labs[id] = blank(); p.today.labs[id].recorded = keep; s = p.today.labs[id]; save(); draw(); focus('[data-predict="0"]');
+            } }, bi(B('Thử lại từ đầu', 'Start again')))
+          ])
+        ]));
+      }
+    }
+    function focus(sel) { var el = root0.querySelector(sel); if (el) el.focus({ preventScroll: false }); }
+    draw();
+    return root0;
+  }
+
+  KL.labs = { define: define, get: get, all: all, state: state, progress: progress, render: render, record: record };
+})(typeof window !== 'undefined' ? window : globalThis);

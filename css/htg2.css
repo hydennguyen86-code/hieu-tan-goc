@@ -7,7 +7,7 @@ html[data-ui="htg2"] {
   --htg-go: #105a49; --htg-go-edge: #083e32; --htg-hero: #fff0ca; --htg-tag: #84520c; --htg-now: #ffda80;
 }
 html[data-ui="htg2"][data-grade="7"] { --htg-go: #174f77; --htg-go-edge: #0c3855; --htg-hero: #d9eef7; --htg-tag: #215b80; }
-html[data-ui="htg2"][data-route="home"] body { background: var(--htg-bg); background-image: none; color: var(--htg-ink); }
+html[data-ui="htg2"]:is([data-route="home"], [data-route="explore"]) body { background: var(--htg-bg); background-image: none; color: var(--htg-ink); }
 html[data-ui="htg2"][data-route="home"] body .header { background: #f6f7f2e8; }
 
 .htg2 .htg-top { display: grid; gap: 1rem; margin-bottom: 1.2rem; }
