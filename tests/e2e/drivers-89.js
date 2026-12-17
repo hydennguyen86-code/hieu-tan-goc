@@ -440,4 +440,29 @@ D['m9-radical-simplify'] = async function (page) {
   await waitAll(page, 'm9-radical-simplify', ['out-step', 'out-second', 'rat-simple', 'rat-conj']);
 };
 
+// Grade 6 (lô L6-1): a real Start/Stop run, the quick demo after changing the distance, then one tool card.
+D['p6-time'] = async function (page) {
+  await tap(page, '[data-role="start"]');
+  await page.waitForTimeout(1200);
+  await tap(page, '[data-role="stop"]');
+  await waitTask(page, 'run-once');
+  await tap(page, '[data-role="dist-row"] [data-value="30"]');
+  await tap(page, '[data-role="sim"]');                              // true time + 0.2 s reaction
+  await tap(page, '[data-role="tool-row"] [data-value]');
+  await waitAll(page, 'p6-time', ['run-once', 'change-dist', 'close-stop', 'pick-tool']);
+};
+
+D['c6-substances'] = async function (page) {
+  const board = {
+    origin: { bamboo: 'natural', pebble: 'natural', 'glass-cup': 'manmade', fish: 'natural', bowl: 'manmade' },
+    living: { bamboo: 'living', pebble: 'nonliving', 'glass-cup': 'nonliving', fish: 'living', bowl: 'nonliving' },
+    props: { 'sugar-dissolve': 'physical', 'sugar-burn': 'chemical', 'water-boil': 'physical', 'iron-rust': 'chemical', 'copper-conduct': 'physical' }
+  };
+  for (const mode of ['origin', 'living', 'props']) {
+    await pick(page, 'tabs', mode);
+    for (const [card, bucket] of Object.entries(board[mode])) await tap(page, '[data-card="' + card + '"][data-bucket="' + bucket + '"]');
+  }
+  await waitAll(page, 'c6-substances', ['sort-origin', 'sort-living', 'sort-props', 'full-board']);
+};
+
 module.exports = D;

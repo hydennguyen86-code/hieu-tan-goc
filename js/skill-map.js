@@ -765,6 +765,8 @@
     S('p6-ms-tool', 'p6-measuring', 'chọn dụng cụ đo theo giới hạn đo và độ chia nhỏ nhất', 'choosing measuring tools by range and smallest division', 'c-ruler c-dial c-thermo p-units p-dcnn'),
     S('p6-ms-read', 'p6-measuring', 'đọc đúng số đo, đặt mắt thẳng góc và tránh sai số vạch 0', 'reading scales accurately without parallax or zero error', 'p-error p-eye p-zero p-steps p-hand p-short-ruler'),
     S('p6-ms-apply', 'p6-measuring', 'vận dụng đo khối lượng, nhiệt độ và chiều dài trong đời sống', 'applying measurement to mass, temperature and length', 'a-egg a-fever a-door a-tape'),
+    S('p6-tm-convert', 'p6-time', 'đổi đơn vị thời gian theo hệ 60', 'converting time units in base 60', 'p6tm-c1 p6tm-p1 p6tm-p6 p6tm-a2 p6tm-a3'),
+    S('p6-tm-measure', 'p6-time', 'chọn đồng hồ, hiệu chỉnh về 0 và đọc đồng hồ bấm giây', 'choosing a clock, zeroing and reading a stopwatch', 'p6tm-c2 p6tm-p2 p6tm-p3 p6tm-p4 p6tm-p5 p6tm-a1'),
     S('p6-sp-force', 'p6-spring', 'tác dụng của lực, lực tiếp xúc và không tiếp xúc', 'effects of forces, contact and non-contact forces', 'c-contact p-effect p-contact p-error p-three'),
     S('p6-sp-scale', 'p6-spring', 'lực kế, biểu diễn vectơ lực và độ giãn lò xo', 'spring scales, force arrows and spring stretch', 'c-scale c-dl p-read p-arrow p-limit p-order'),
     S('p6-sp-apply', 'p6-spring', 'vận dụng tính đàn hồi lò xo để đo khối lượng', 'applying spring elasticity to measure mass', 'a-apple a-marks a-overload a-elastic'),
@@ -787,6 +789,8 @@
     S('p6-mm-microscope', 'p6-magnifier-microscope', 'cấu tạo và cách dùng kính hiển vi', 'parts and use of a microscope', 'p6mm-p1 p6mm-p2 p6mm-p3 p6mm-p4 p6mm-p5 p6mm-a2 p6mm-a3')
   ];
   var hoa6 = [
+    S('c6-sb-objects', 'c6-substances', 'vật thể tự nhiên, nhân tạo, vật sống, vật không sống và chất', 'natural and man-made objects, living things and substances', 'c6sb-c1 c6sb-p1 c6sb-p2 c6sb-p6 c6sb-a1'),
+    S('c6-sb-props', 'c6-substances', 'phân biệt tính chất vật lí và tính chất hoá học', 'telling physical from chemical properties', 'c6sb-c2 c6sb-p3 c6sb-p4 c6sb-p5 c6sb-a2 c6sb-a3'),
     S('c6-st-props', 'c6-states', 'đặc điểm ba thể rắn, lỏng, khí và tính nén được', 'properties of solids, liquids and gases', 'c-pump p-states p-syringe p-warm-up'),
     S('c6-st-change', 'c6-states', 'nóng chảy, đông đặc, bay hơi, sôi và ngưng tụ', 'melting, freezing, evaporation, boiling and condensation', 'c-boil-temp p-bubbles p-pond p-heat-order p-names'),
     S('c6-st-apply', 'c6-states', 'giải thích hiện tượng chuyển thể trong đời sống và tạo mây', 'explaining state changes in daily life and cloud formation', 'a-glass a-washing a-clouds'),
