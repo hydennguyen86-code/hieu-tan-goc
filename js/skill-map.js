@@ -392,7 +392,15 @@
     S('b6-cd-meaning', 'b6-cell-division', 'ý nghĩa sinh sản tế bào trong lớn lên và hàn gắn vết thương', 'role of cell division in growth and healing', 'c-adult a-scratch a-breakfast a-soup'),
     S('b6-cf-ranks', 'b6-classification', 'bậc phân loại sinh vật và cách viết tên khoa học', 'taxonomic ranks and scientific naming', 'c-rank p-order p-error p-related'),
     S('b6-cf-kingdoms', 'b6-classification', 'năm giới sinh vật và nối với cấu tạo tế bào', 'five kingdoms of life and link to cell structure', 'p-kingdom p-bacteria a-names a-mushroom'),
-    S('b6-cf-key', 'b6-classification', 'xây dựng và sử dụng khoá lưỡng phân', 'building and using dichotomous keys', 'c-split p-whatif p-split p-count a-walk')
+    S('b6-cf-key', 'b6-classification', 'xây dựng và sử dụng khoá lưỡng phân', 'building and using dichotomous keys', 'c-split p-whatif p-split p-count a-walk'),
+    S('b6-or-cells', 'b6-organisms', 'cơ thể đơn bào và đa bào', 'unicellular and multicellular organisms', 'b6or-p1 b6or-p2 b6or-a2 b6or-a3'),
+    S('b6-or-levels', 'b6-organisms', 'các cấp độ tổ chức cơ thể', 'levels of body organisation', 'b6or-w1 b6or-w2 b6or-p3 b6or-p4 b6or-p5 b6or-p6 b6or-a1'),
+    S('b6-ba-structure', 'b6-bacteria', 'hình dạng và cấu tạo vi khuẩn', 'shape and structure of bacteria', 'b6ba-w1 b6ba-p1 b6ba-p2 b6ba-p4'),
+    S('b6-ba-roles', 'b6-bacteria', 'vai trò của vi khuẩn và phòng bệnh', 'roles of bacteria and disease prevention', 'b6ba-w2 b6ba-p3 b6ba-p5 b6ba-p6 b6ba-a1 b6ba-a2 b6ba-a3'),
+    S('b6-vi-structure', 'b6-viruses', 'cấu tạo và hình dạng virus', 'virus structure and shapes', 'b6vi-w1 b6vi-p1 b6vi-p4 b6vi-p6'),
+    S('b6-vi-roles', 'b6-viruses', 'vai trò của virus và phòng bệnh', 'roles of viruses and disease prevention', 'b6vi-w2 b6vi-p2 b6vi-p3 b6vi-p5 b6vi-a1 b6vi-a2 b6vi-a3'),
+    S('b6-pf-protists', 'b6-protists-fungi', 'nguyên sinh vật và bệnh do chúng gây ra', 'protists and the diseases they cause', 'b6pf-w2 b6pf-p1 b6pf-p2 b6pf-p4 b6pf-a3'),
+    S('b6-pf-fungi', 'b6-protists-fungi', 'nấm: đa dạng, vai trò và an toàn', 'fungi: diversity, roles and safety', 'b6pf-w1 b6pf-p3 b6pf-p5 b6pf-p6 b6pf-a1 b6pf-a2')
   ];
   var sinh9 = [
     S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green b9-men-whatif-parent-dominant'),

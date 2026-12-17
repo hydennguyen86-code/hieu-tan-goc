@@ -902,6 +902,22 @@ KL.defineManifest({
     { id: 'c6-separation', grade: 6, subject: 'chemistry', owner: 'Gemini-SGK',
       title: { vi: 'Tách chất khỏi hỗn hợp', en: 'Separating substances from a mixture' },
       ref: { vi: 'KHTN 6 · Chương IV Bài 17', en: 'Science 6 · Chapter IV Lesson 17' },
-      prerequisites: ['c6-mixtures'], related: [] }
+      prerequisites: ['c6-mixtures'], related: [] },
+    { id: 'b6-organisms', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Cơ thể sinh vật và tổ chức cơ thể đa bào', en: 'Living organisms and multicellular organisation' },
+      ref: { vi: 'KHTN 6 · Chương VI Bài 22–23', en: 'Science 6 · Chapter VI Lessons 22–23' },
+      prerequisites: ['b6-cells'], related: ['b6-cell-division'] },
+    { id: 'b6-bacteria', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Vi khuẩn', en: 'Bacteria' },
+      ref: { vi: 'KHTN 6 · Chương VII Bài 27', en: 'Science 6 · Chapter VII Lesson 27' },
+      prerequisites: ['b6-classification'], related: [] },
+    { id: 'b6-viruses', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Virus', en: 'Viruses' },
+      ref: { vi: 'KHTN 6 · Chương VII Bài 29', en: 'Science 6 · Chapter VII Lesson 29' },
+      prerequisites: ['b6-bacteria'], related: [] },
+    { id: 'b6-protists-fungi', grade: 6, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Nguyên sinh vật và nấm', en: 'Protists and fungi' },
+      ref: { vi: 'KHTN 6 · Chương VII Bài 30, 32', en: 'Science 6 · Chapter VII Lessons 30, 32' },
+      prerequisites: ['b6-classification'], related: ['b6-bacteria'] }
   ]
 });
