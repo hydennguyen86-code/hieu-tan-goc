@@ -568,7 +568,9 @@
         { key: "p7-em-design", title: { vi: "Làm nam châm điện mạnh hơn", en: "Making an electromagnet stronger" }, count: 2 },
         { key: "p7-em-poles", title: { vi: "Cực của nam châm điện", en: "The poles of an electromagnet" }, count: 2 },
         { key: "p7-et-ratio", title: { vi: "Số vòng dây và số ghim hút được", en: "Coil turns and clips held" }, count: 2 },
-        { key: "p7-et-limits", title: { vi: "Khi nào tỉ lệ thuận dừng lại", en: "Where the proportion stops" }, count: 2 }],
+        { key: "p7-et-limits", title: { vi: "Khi nào tỉ lệ thuận dừng lại", en: "Where the proportion stops" }, count: 2 },
+        { key: "p7-cw-compass", title: { vi: "Đọc la bàn cho đúng", en: "Reading a compass correctly" }, count: 2 },
+        { key: "p7-cw-triangle", title: { vi: "Ba chặng đường và tam giác", en: "Three legs of a route and triangles" }, count: 2 }],
       questions: [
     q("p7-magnet-poles-de1", "explain", "p7-magnet-poles", "p7-magnet", "Nhìn hình hai thanh nam châm: đầu N của thanh 1 đẩy đầu X của thanh 2. Đầu X và Y của thanh 2 là cực nào?", "Look at two aligned bar magnets: pole N of magnet 1 repels end X of magnet 2. Which poles are ends X and Y of magnet 2?",
       [
@@ -672,7 +674,39 @@
         o("Quấn dây trần không có vỏ cách điện", "Wind bare wire with no insulation", "Dây trần làm các vòng chạm nhau, dòng điện đi tắt và nóng.", "Bare wire lets turns touch, short the current and heat up.", false),
         o("Quấn thêm vòng dây có vỏ, dùng pin nhỏ", "Add insulated turns, use a small cell", "Đúng: thêm vòng dây có vỏ cách điện làm nam châm mạnh hơn mà vẫn an toàn với pin nhỏ.", "Right: extra insulated turns make it stronger and stay safe with a small cell.", true)],
       "Thêm vòng dây có vỏ cách điện và chỉ dùng pin nhỏ, đóng mạch ngắn khi đo.",
-      "Add insulated turns, use only a small cell, and close the circuit briefly to measure.")] }
+      "Add insulated turns, use only a small cell, and close the circuit briefly to measure."),
+    q("p7-cw-compass-de1", "explain", "p7-cw-compass", "p7-compass-walk", "Đang đi dã ngoại, Hà đặt la bàn lên nắp hộp bút bằng sắt và thấy kim chỉ lệch hẳn so với la bàn của bạn đứng cách xa. Vì sao?", "On a field trip, Ha puts her compass on an iron pencil box lid and its needle points well away from a friend's compass held far off. Why?",
+      [
+        o("Sắt gần la bàn làm lệch kim", "Iron near the compass pulls the needle", "Đúng: vật bằng sắt ở sát la bàn tác dụng lực từ lên kim, làm kim không còn chỉ theo từ trường Trái Đất.", "Right: iron close by pulls on the needle, so it no longer follows the Earth's field.", true),
+        o("La bàn của Hà bị hết pin", "Ha's compass has a flat battery", "La bàn kim không dùng pin; kim quay nhờ từ trường.", "A needle compass uses no battery; magnetism turns the needle.", false),
+        o("Từ trường Trái Đất đổi hướng chỗ Hà đứng", "The Earth's field turns where Ha stands", "Hai bạn đứng gần nhau nên từ trường Trái Đất ở hai chỗ gần như giống nhau.", "The friends are close, so the Earth's field is almost the same at both spots.", false),
+        o("Kim la bàn chỉ hướng Mặt Trời", "The needle points to the Sun", "Kim la bàn chỉ theo từ trường, không theo Mặt Trời.", "The needle follows the magnetic field, not the Sun.", false)],
+      "Kim la bàn là một nam châm nhỏ; sắt hay nam châm đặt sát sẽ kéo lệch kim, nên phải đọc la bàn xa các vật đó.",
+      "The needle is a small magnet; iron or magnets close by pull it aside, so read the compass away from them."),
+    q("p7-cw-compass-de2", "real-world", "p7-cw-compass", "p7-compass-walk", "Lớp con cần tìm hướng Bắc bằng la bàn ở sân trường. Cách làm nào cho kết quả đúng nhất?", "Your class must find North with a compass in the schoolyard. Which way gives the most accurate result?",
+      [
+        o("Đặt la bàn lên khung xe đạp cho vững", "Rest it on a bicycle frame to keep it steady", "Khung xe bằng thép làm lệch kim, kết quả sai.", "A steel frame pulls the needle, so the reading is wrong.", false),
+        o("Cầm phẳng, xa sắt, chờ kim đứng yên", "Hold it flat, away from iron, wait for it to settle", "Đúng: la bàn phẳng, xa vật sắt và nam châm, chờ kim dừng thì đầu kim đỏ chỉ Bắc.", "Right: flat, away from iron and magnets, and once the needle settles its red tip points North.", true),
+        o("Lắc la bàn liên tục cho kim chạy nhanh", "Keep shaking it so the needle moves faster", "Lắc làm kim dao động mãi, không đọc được hướng.", "Shaking keeps the needle swinging, so no direction can be read.", false),
+        o("Để cạnh điện thoại có loa nam châm", "Put it next to a phone with a magnet speaker", "Nam châm trong loa làm kim lệch.", "The speaker magnet pulls the needle aside.", false)],
+      "Đặt la bàn nằm ngang, tránh xa sắt và nam châm, chờ kim đứng yên rồi mới đọc hướng.",
+      "Keep the compass level, away from iron and magnets, and read it once the needle settles."),
+    q("p7-cw-triangle-de1", "compute", "p7-cw-triangle", "p7-compass-walk", "Đi từ lều A tới suối B là 500 m, từ suối B tới cây C là 300 m (giả sử, A, B, C không thẳng hàng). Đoạn thẳng AC có thể dài bao nhiêu mét?", "From tent A to stream B is 500 m, from B to tree C is 300 m (assumed; A, B, C are not in a line). How long can the straight path AC be?",
+      [
+        o("150 m", "150 m", "150 m nhỏ hơn 500 − 300 = 200 m, ba đoạn không tạo thành tam giác.", "150 m is less than 500 − 300 = 200 m, so no triangle forms.", false),
+        o("800 m", "800 m", "800 m bằng 500 + 300, khi đó A, B, C thẳng hàng; đề cho không thẳng hàng.", "800 m equals 500 + 300, which puts A, B, C in a line; the task says they are not.", false),
+        o("650 m", "650 m", "Đúng: 200 < 650 < 800 nên ba đoạn tạo thành tam giác.", "Right: 200 < 650 < 800, so the three lengths make a triangle.", true),
+        o("900 m", "900 m", "900 m lớn hơn 500 + 300 = 800 m, đi thẳng không thể dài hơn đi vòng.", "900 m is more than 500 + 300 = 800 m; a straight path cannot beat the detour in length.", false)],
+      "Cạnh AC phải lớn hơn 500 − 300 = 200 m và nhỏ hơn 500 + 300 = 800 m; chỉ 650 m thoả mãn.",
+      "AC must be more than 500 − 300 = 200 m and less than 500 + 300 = 800 m; only 650 m fits."),
+    q("p7-cw-triangle-de2", "find-error", "p7-cw-triangle", "p7-compass-walk", "Tổ 3 vẽ bản đồ dã ngoại với ba chặng AB = 250 m, BC = 300 m, CA = 600 m và nói ba điểm tạo thành tam giác. Tổ 3 sai ở đâu?", "Group 3 draws a trip map with legs AB = 250 m, BC = 300 m, CA = 600 m and says the three points form a triangle. What is wrong?",
+      [
+        o("Ba đoạn phải dài bằng nhau mới là tam giác", "All three must be equal to make a triangle", "Tam giác không cần ba cạnh bằng nhau.", "A triangle does not need three equal sides.", false),
+        o("Phải đo bằng ki-lô-mét mới so được", "They must be in kilometres to compare", "Cùng đơn vị mét thì so được ngay.", "All in metres, so they compare directly.", false),
+        o("Cạnh dài nhất phải là AB", "AB must be the longest side", "Cạnh nào dài nhất cũng được, miễn đúng bất đẳng thức tam giác.", "Any side can be longest as long as the triangle rule holds.", false),
+        o("250 + 300 = 550 nhỏ hơn 600", "250 + 300 = 550 is less than 600", "Đúng: tổng hai cạnh ngắn nhỏ hơn cạnh dài nhất nên không thể khép thành tam giác.", "Right: the two shorter sides add to less than the longest, so they cannot close into a triangle.", true)],
+      "Ba độ dài tạo thành tam giác chỉ khi tổng hai cạnh bất kì lớn hơn cạnh còn lại; ở đây 250 + 300 < 600.",
+      "Three lengths make a triangle only if any two add to more than the third; here 250 + 300 < 600.")] }
   ];
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { vatly7: KL.vatly7ReviewDrills };
