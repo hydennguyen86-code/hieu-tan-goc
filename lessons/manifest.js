@@ -1030,6 +1030,22 @@ KL.defineManifest({
     { id: 'c9-earth-resources', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
       title: { vi: 'Vỏ Trái Đất, đá vôi, silicate và nhiên liệu hoá thạch', en: 'The Earth’s crust, limestone, silicates and fossil fuels' },
       ref: { vi: 'KHTN 9 · Chương X Bài 33–35', en: 'Science 9 · Chapter X Lessons 33–35' },
-      prerequisites: [], related: ['c9-fuels'] }
+      prerequisites: [], related: ['c9-fuels'] },
+    { id: 'b9-genetics-intro', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Khái quát về di truyền học', en: 'An overview of genetics' },
+      ref: { vi: 'KHTN 9 · Chương XI Bài 36', en: 'Science 9 · Chapter XI Lesson 36' },
+      prerequisites: [], related: ['b9-mendel'] },
+    { id: 'b9-dna-gene', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Nucleic acid, gene, tái bản DNA và phiên mã', en: 'Nucleic acids, genes, DNA replication and transcription' },
+      ref: { vi: 'KHTN 9 · Chương XI Bài 38–39', en: 'Science 9 · Chapter XI Lessons 38–39' },
+      prerequisites: ['b9-genetics-intro'], related: [] },
+    { id: 'b9-translation-mutation', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Dịch mã, từ gene đến tính trạng, đột biến gene', en: 'Translation, from gene to trait, gene mutations' },
+      ref: { vi: 'KHTN 9 · Chương XI Bài 40–41', en: 'Science 9 · Chapter XI Lessons 40–41' },
+      prerequisites: ['b9-dna-gene'], related: [] },
+    { id: 'b9-chromosomes-division', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Nhiễm sắc thể, nguyên phân và giảm phân', en: 'Chromosomes, mitosis and meiosis' },
+      ref: { vi: 'KHTN 9 · Chương XII Bài 42–43', en: 'Science 9 · Chapter XII Lessons 42–43' },
+      prerequisites: ['b9-dna-gene'], related: [] }
   ]
 });

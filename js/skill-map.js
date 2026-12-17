@@ -410,7 +410,15 @@
   ];
   var sinh9 = [
     S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green b9-men-whatif-parent-dominant'),
-    S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample')
+    S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample'),
+    S('b9-gi-terms', 'b9-genetics-intro', 'thuật ngữ di truyền: tính trạng, gene, kiểu gene, kiểu hình', 'genetics terms: trait, gene, genotype, phenotype', 'b9gi-chk1 b9gi-chk2 b9gi-p1 b9gi-p2 b9gi-a1 b9gi-a3'),
+    S('b9-gi-method', 'b9-genetics-intro', 'phương pháp và kí hiệu lai của Mendel', 'Mendel’s method and cross notation', 'b9gi-p3 b9gi-p4 b9gi-p5 b9gi-p6 b9gi-a2'),
+    S('b9-dg-structure', 'b9-dna-gene', 'cấu trúc DNA, RNA và gene', 'structure of DNA, RNA and genes', 'b9dg-chk1 b9dg-chk2 b9dg-p3 b9dg-p5 b9dg-p6 b9dg-a2 b9dg-a3'),
+    S('b9-dg-copy', 'b9-dna-gene', 'tái bản DNA và phiên mã', 'DNA replication and transcription', 'b9dg-p1 b9dg-p2 b9dg-p4 b9dg-a1'),
+    S('b9-tm-translation', 'b9-translation-mutation', 'mã di truyền, dịch mã, gene đến tính trạng', 'genetic code, translation, gene to trait', 'b9tm-c1 b9tm-p1 b9tm-p2 b9tm-p4 b9tm-p6'),
+    S('b9-tm-mutation', 'b9-translation-mutation', 'đột biến gene: dạng, nguyên nhân, ý nghĩa', 'gene mutations: types, causes, significance', 'b9tm-c2 b9tm-p3 b9tm-p5 b9tm-a1 b9tm-a2 b9tm-a3'),
+    S('b9-cd-chromosomes', 'b9-chromosomes-division', 'nhiễm sắc thể và bộ nhiễm sắc thể', 'chromosomes and chromosome sets', 'b9cd-c1 b9cd-p2 b9cd-p5'),
+    S('b9-cd-division', 'b9-chromosomes-division', 'nguyên phân và giảm phân', 'mitosis and meiosis', 'b9cd-c2 b9cd-p1 b9cd-p3 b9cd-p4 b9cd-p6 b9cd-a1 b9cd-a2 b9cd-a3')
   ];
 
   var ly8 = [
