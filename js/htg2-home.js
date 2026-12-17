@@ -148,7 +148,8 @@
     var swap = courses.length > 1 ? h('button.htg-ghost', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'htg-courses', 'data-act': 'htg-subject', onclick: function () {
       picker.hidden = !picker.hidden; swap.setAttribute('aria-expanded', String(!picker.hidden));
     } }, bi(B('Đổi môn', 'Change subject'))) : null;
-    var tag = pl.tag ? { vi: pl.label.vi + ' · ' + pl.tag.vi, en: pl.label.en + ' · ' + pl.tag.en } : pl.label;
+    // a lab tag that already names its subject ("Toán × Vật lý · …") stands alone, otherwise "Toán 7 · …"
+    var tag = !pl.tag ? pl.label : pl.tag.own ? pl.tag : { vi: pl.label.vi + ' · ' + pl.tag.vi, en: pl.label.en + ' · ' + pl.tag.en };
     var intro = h('div.htg-intro', null, [
       h('p.htg-hello', null, [bi(B('Chào ' + p.name + '!', 'Hi ' + p.name + '!'), 'span')]),
       bi(tag, 'p', 'htg-tag'),

@@ -72,3 +72,31 @@ html[data-lang="both"] .htg-title.bi > .en { font-size: .55em; font-weight: 600;
 @media (prefers-reduced-motion: reduce) { .htg-go { transition: none; } }
 /* VI+EN: the greeting and the subject tag stay one line (the English line adds nothing a child needs there) */
 html[data-lang="both"] :is(.htg-hello, .htg-tag) .bi > .en, html[data-lang="both"] .htg-tag.bi > .en { display: none; }
+
+/* ---------- PR C · "Kiến thức nối với nhau" (js/htg2-map.js) ---------- */
+@media (min-width: 900px) {
+  .htg2 .htg-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .htg2 .htg-top > .htg-hero { grid-column: 1 / -1; }
+}
+.htg-know h2 { margin-bottom: .6rem; }
+.htg-node { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; width: 100%; min-height: 48px; text-align: left; font: inherit; cursor: pointer;
+  padding: .6rem .9rem; border-radius: 16px; border: 2px solid #d8e2d6; background: #f6f7f2; color: var(--htg-ink); }
+.htg-node-main { background: #e6f3ed; border-color: #b9d9c8; }
+.htg-node[aria-expanded="true"] { border-color: var(--htg-go); }
+.htg-status { display: inline-flex; gap: .35rem; align-items: baseline; font-size: max(14px, .72rem); color: #48635e; font-weight: 600; }
+.htg-branches { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .7rem; }
+.htg-branch { border-left: 4px solid #b9d9c8; padding-left: .7rem; }
+.htg-branch[data-kind="link"] { border-left-style: dashed; }
+.htg-edge { margin: 0 0 .35rem; font-size: max(15px, .78rem); }
+.htg-kind { display: inline-block; margin-right: .4rem; padding: .05rem .5rem; border-radius: 8px; font-weight: 800; font-size: max(13px, .68rem); background: #ecf2ec; color: #10594b; }
+.htg-kind[data-kind="link"] { background: #eef1fb; color: #2b4a8a; }
+.htg-kind[data-kind="apply"] { background: #fff0ca; color: #84520c; }
+.htg-why-line { margin: .3rem 0 0; color: #48635e; font-size: max(15px, .76rem); }
+.htg-apply { margin-top: .8rem; }
+.htg-detail { margin-top: .8rem; padding: .8rem 1rem; border-radius: 16px; background: #fbf8ec; border: 1px solid #efe4c4; }
+.htg-detail[hidden] { display: none; }
+.htg-detail h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.htg-detail-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+.htg-go-small { min-height: 44px; padding: .5rem 1rem; }
+.htg-know .htg-node:focus-visible { outline: 3px solid #db7519; outline-offset: 3px; }
+.htg-parent-labs { margin-top: 1rem; }
