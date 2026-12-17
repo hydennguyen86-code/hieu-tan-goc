@@ -566,7 +566,9 @@
         { key: "p7-magnet-poles", title: { vi: "Hai cực của nam châm", en: "The two poles of a magnet" }, count: 2 },
         { key: "p7-magnet-field", title: { vi: "Từ trường và đường sức từ", en: "Magnetic fields and field lines" }, count: 2 },
         { key: "p7-em-design", title: { vi: "Làm nam châm điện mạnh hơn", en: "Making an electromagnet stronger" }, count: 2 },
-        { key: "p7-em-poles", title: { vi: "Cực của nam châm điện", en: "The poles of an electromagnet" }, count: 2 }],
+        { key: "p7-em-poles", title: { vi: "Cực của nam châm điện", en: "The poles of an electromagnet" }, count: 2 },
+        { key: "p7-et-ratio", title: { vi: "Số vòng dây và số ghim hút được", en: "Coil turns and clips held" }, count: 2 },
+        { key: "p7-et-limits", title: { vi: "Khi nào tỉ lệ thuận dừng lại", en: "Where the proportion stops" }, count: 2 }],
       questions: [
     q("p7-magnet-poles-de1", "explain", "p7-magnet-poles", "p7-magnet", "Nhìn hình hai thanh nam châm: đầu N của thanh 1 đẩy đầu X của thanh 2. Đầu X và Y của thanh 2 là cực nào?", "Look at two aligned bar magnets: pole N of magnet 1 repels end X of magnet 2. Which poles are ends X and Y of magnet 2?",
       [
@@ -638,7 +640,39 @@
         o("Thêm pin cùng chiều chỉ làm mạnh hơn, không đổi cực", "Adding a battery same way only strengthens it, not flips poles", "Chiều dòng điện không đổi nên hai cực từ giữ nguyên; chỉ khi đảo cực nguồn điện mới đổi cực nam châm điện.", "Current direction stays unchanged so poles stay the same; only reversing the battery flips polarity.", true)],
       "Mắc thêm pin cùng chiều làm tăng cường độ dòng điện (từ trường mạnh hơn), không đổi chiều dòng điện nên cực từ giữ nguyên.",
       "Adding a battery in the same direction increases current strength without reversing direction, so poles do not flip.",
-      FIG["p7-em-poles-de2"])] }
+      FIG["p7-em-poles-de2"]),
+    q("p7-et-ratio-de1", "compute", "p7-et-ratio", "p7-electromagnet-turns", "Thí nghiệm giả sử: cùng một pin, 20 vòng dây hút 4 ghim, 40 vòng hút 8 ghim. Coi số ghim tỉ lệ thuận với số vòng dây trong khoảng này, quấn 30 vòng thì hút khoảng mấy ghim?", "Assumed experiment: with the same cell, 20 turns hold 4 clips and 40 turns hold 8 clips. Treating clips as proportional to turns in this range, about how many clips do 30 turns hold?",
+      [
+        o("Khoảng 6 ghim", "About 6 clips", "Hệ số tỉ lệ là 4 : 20 = 0,2 ghim mỗi vòng, nên 30 vòng cho 0,2 × 30 = 6 ghim.", "The ratio is 4 : 20 = 0.2 clips per turn, so 30 turns give 0.2 × 30 = 6 clips.", true),
+        o("Khoảng 10 ghim", "About 10 clips", "Lấy 30 : 3 là nhầm; phải nhân số vòng với hệ số 0,2.", "Dividing 30 by 3 is a slip; multiply the turns by the ratio 0.2.", false),
+        o("Khoảng 5 ghim", "About 5 clips", "Không phải cộng thêm 1 ghim; mỗi 10 vòng thêm 2 ghim.", "It is not one more clip; every 10 turns add 2 clips.", false),
+        o("Khoảng 12 ghim", "About 12 clips", "12 ghim là của 60 vòng, không phải 30 vòng.", "12 clips belong to 60 turns, not 30.", false)],
+      "Số ghim y tỉ lệ thuận với số vòng x theo hệ số k = 4 : 20 = 0,2, nên y = 0,2 × 30 = 6.",
+      "Clips y are proportional to turns x with k = 4 : 20 = 0.2, so y = 0.2 × 30 = 6."),
+    q("p7-et-ratio-de2", "find-error", "p7-et-ratio", "p7-electromagnet-turns", "Bảng giả sử: 20 vòng hút 4 ghim, 40 vòng hút 8 ghim, 60 vòng hút 12 ghim. Lan nói: “Số vòng tăng thì số ghim tăng, vậy hai đại lượng tỉ lệ nghịch.” Lan sai ở đâu?", "Assumed table: 20 turns hold 4 clips, 40 hold 8, 60 hold 12. Lan says: “More turns give more clips, so the two are inversely proportional.” What is Lan's mistake?",
+      [
+        o("Tích x × y bằng nhau mới là tỉ lệ nghịch", "Inverse means x × y stays equal", "Ở đây tích thay đổi (80, 320, 720), nên không phải tỉ lệ nghịch.", "Here the product changes (80, 320, 720), so it is not inverse proportion.", false),
+        o("Tỉ số y : x luôn bằng 0,2 nên tỉ lệ thuận", "y : x stays 0.2, so it is direct", "Đúng: 4 : 20 = 8 : 40 = 12 : 60 = 0,2, tỉ số không đổi là dấu hiệu tỉ lệ thuận.", "Right: 4 : 20 = 8 : 40 = 12 : 60 = 0.2, a constant ratio means direct proportion.", true),
+        o("Hai đại lượng không liên quan gì nhau", "The two quantities are unrelated", "Bảng cho thấy số ghim tăng đều theo số vòng, nên chúng có liên hệ.", "The table shows clips rising steadily with turns, so they are related.", false),
+        o("Phải đổi số vòng sang mét dây trước", "Turns must be turned into metres first", "Đổi đơn vị không cần; chỉ cần so tỉ số y : x.", "No unit change is needed; just compare the ratio y : x.", false)],
+      "Tỉ số y : x không đổi (0,2) nên số ghim tỉ lệ thuận với số vòng dây trong khoảng thí nghiệm.",
+      "The ratio y : x stays 0.2, so clips are directly proportional to turns in the tested range."),
+    q("p7-et-limits-de1", "what-if", "p7-et-limits", "p7-electromagnet-turns", "Với cùng đinh sắt nhỏ và pin, 40 vòng hút 8 ghim. Bạn Nam quấn tới 200 vòng và đoán sẽ hút 40 ghim, nhưng chỉ hút khoảng 14 ghim. Lí do hợp lí nhất là gì?", "With the same small iron nail and cell, 40 turns hold 8 clips. Nam winds 200 turns and expects 40 clips, but it holds only about 14. What is the most sensible reason?",
+      [
+        o("Nam đếm sai, phải đúng 40 ghim", "Nam miscounted; it must be 40", "Thí nghiệm thật không theo tỉ lệ mãi; số đo nhỏ hơn dự đoán là chuyện thường gặp.", "Real experiments do not stay proportional forever; a smaller result is common.", false),
+        o("Nhiều vòng dây làm nam châm yếu đi", "More turns make the magnet weaker", "Nam châm vẫn mạnh hơn lúc 40 vòng (14 > 8), chỉ là tăng chậm lại.", "It is still stronger than at 40 turns (14 > 8); it just grows more slowly.", false),
+        o("Lõi sắt nhỏ gần bão hoà, dây dài cản dòng điện", "The small core nears saturation; long wire resists current", "Đúng: tỉ lệ thuận chỉ gần đúng trong khoảng nhỏ; lõi sắt có giới hạn và dây dài làm dòng điện yếu hơn.", "Right: the proportion holds only in a small range; the core has a limit and a long wire weakens the current.", true),
+        o("Ghim giấy bị nhiễm điện nên đẩy nhau", "The clips are charged and repel", "Ghim bị nhiễm từ chứ không nhiễm điện, và điều này không làm mất tỉ lệ ở đây.", "The clips are magnetised, not charged, and that is not why the pattern breaks here.", false)],
+      "Quy luật tỉ lệ thuận chỉ đúng gần đúng trong khoảng đã đo; quá xa thì lõi sắt và dây dẫn làm số ghim tăng chậm lại.",
+      "The direct proportion is only approximate inside the measured range; far beyond it the core and the wire slow the increase."),
+    q("p7-et-limits-de2", "real-world", "p7-et-limits", "p7-electromagnet-turns", "Tổ của con muốn làm nam châm điện hút được nhiều ghim hơn trong giờ thực hành. Việc nào an toàn và đúng?", "Your group wants an electromagnet that holds more clips in a practical lesson. Which step is safe and correct?",
+      [
+        o("Cắm cuộn dây thẳng vào ổ điện", "Plug the coil straight into a socket", "Điện ổ cắm rất nguy hiểm; chỉ dùng pin nhỏ khi làm thí nghiệm.", "Mains power is very dangerous; use only small cells in experiments.", false),
+        o("Để pin nối mạch suốt giờ học", "Leave the cell connected all lesson", "Nối lâu làm pin và cuộn dây nóng lên; chỉ đóng mạch khi đo.", "Long connection heats the cell and coil; close the circuit only to measure.", false),
+        o("Quấn dây trần không có vỏ cách điện", "Wind bare wire with no insulation", "Dây trần làm các vòng chạm nhau, dòng điện đi tắt và nóng.", "Bare wire lets turns touch, short the current and heat up.", false),
+        o("Quấn thêm vòng dây có vỏ, dùng pin nhỏ", "Add insulated turns, use a small cell", "Đúng: thêm vòng dây có vỏ cách điện làm nam châm mạnh hơn mà vẫn an toàn với pin nhỏ.", "Right: extra insulated turns make it stronger and stay safe with a small cell.", true)],
+      "Thêm vòng dây có vỏ cách điện và chỉ dùng pin nhỏ, đóng mạch ngắn khi đo.",
+      "Add insulated turns, use only a small cell, and close the circuit briefly to measure.")] }
   ];
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { vatly7: KL.vatly7ReviewDrills };

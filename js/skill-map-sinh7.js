@@ -37,6 +37,8 @@
     S('b7-gr-factors', 'b7-growth', 'yếu tố môi trường và cách điều khiển sinh trưởng', 'environmental factors and controlling growth', 'p-flood p-tilapia a-forest a-garlic a-sunbath b7-gro-apply-tilapia-cold'),
     S('b7-me-expr', 'b7-meal-energy', 'lập và tính biểu thức năng lượng E = 4p + 4c + 9f', 'building and evaluating the energy expression E = 4p + 4c + 9f', 'b7me-c1 b7me-p2 b7me-p3 b7me-p4 b7me-a1 b7me-a2'),
     S('b7-me-compare', 'b7-meal-energy', 'so sánh năng lượng các bữa; chất béo cho nhiều năng lượng nhất mỗi gam', 'comparing meals; fat gives the most energy per gram', 'b7me-c2 b7me-p1 b7me-p5 b7me-a3'),
+    S('b7-ft-volume', 'b7-fish-tank', 'thể tích nước và diện tích mặt thoáng của bể', 'water volume and surface area of a tank', 'b7ft-p1 b7ft-p2 b7ft-p3 b7ft-p4 b7ft-a1 b7ft-a2'),
+    S('b7-ft-gas', 'b7-fish-tank', 'cá lấy oxygen hoà tan qua mang', 'fish take dissolved oxygen through their gills', 'b7ft-c1 b7ft-c2 b7ft-p5 b7ft-a3'),
     S('b7-sg-conditions', 'b7-seed-germination', 'điều kiện nảy mầm: nước, không khí, nhiệt độ', 'germination needs water, air and warmth', 'b7sg-c1 b7sg-p1 b7sg-p3 b7sg-p5'),
     S('b7-sg-chance', 'b7-seed-germination', 'tỉ lệ thực nghiệm và loại biến cố khi gieo hạt', 'experimental rates and kinds of events when sowing seeds', 'b7sg-c2 b7sg-p2 b7sg-p4 b7sg-a1 b7sg-a2 b7sg-a3'),
     /* Chương X · Sinh sản; cơ thể là một thể thống nhất */
@@ -143,7 +145,7 @@
     'b7-wn-water': 'K7-VS-4', 'b7-wn-diet': 'K7-VS-4', 'b7-pt-vessels': 'K7-VS-4', 'b7-ae-matter': 'K7-VS-4',
     'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5',
     'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6',
-    'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
+    'b7-ft-volume': 'K7-VS-4', 'b7-ft-gas': 'K7-VS-4', 'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
     'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7',
     'b7-wb-organs': 'K7-VS-8', 'b7-wb-whole': 'K7-VS-8'
   };

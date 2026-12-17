@@ -80,7 +80,7 @@ test('yêu cầu cần đạt: verbatim entries, one code per skill, codes exist
     assert.equal(typeof y.checked, 'boolean');
   });
   const skills = KL.skillMap.sinhhoc7;
-  assert.equal(skills.length, 28);   // 22 + 2 của Bài 21 (b7-metabolism, PR #54) + 4 của hai bài liên môn (b7-meal-energy, b7-seed-germination)
+  assert.equal(skills.length, 30);   // 22 + 2 của Bài 21 (b7-metabolism, PR #54) + 6 của ba bài liên môn (b7-meal-energy, b7-seed-germination, b7-fish-tank)
   assert.deepEqual([...Object.keys(of)].sort(), [...skills.map((s) => s.id)].sort(), 'every skill has a code');
   Object.keys(of).forEach((sid) => assert.ok(codes.has(of[sid]), sid + ' -> ' + of[sid] + ' is a real code'));
   skills.forEach((s) => assert.equal(s.yccd, of[s.id]));

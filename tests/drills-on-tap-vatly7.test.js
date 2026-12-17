@@ -1,4 +1,4 @@
-/* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js): 18 kỹ năng, mỗi kỹ năng 2 câu, 36 câu.
+/* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js): 20 kỹ năng, mỗi kỹ năng 2 câu, 40 câu.
  * Kiểm khung, TÍNH LẠI đáp án, đo hình (khung 400, chữ ≥ 18, góc và tỉ lệ vẽ đúng), hình không ghi đáp án, cách js/drills.js đăng ký. */
 'use strict';
 const test = require('node:test');
@@ -15,10 +15,10 @@ const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềế
 const right = (q) => q.options.find((o) => o.correct);
 const nums = (s) => (String(s).replace(/−/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
 
-test('4 bộ, 18 kỹ năng Vật lý 7, mỗi kỹ năng 2 câu (de1, de2), 36 câu, mã không trùng, Xem lại bài đúng bài của kỹ năng', () => {
+test('4 bộ, 20 kỹ năng Vật lý 7, mỗi kỹ năng 2 câu (de1, de2), 40 câu, mã không trùng, Xem lại bài đúng bài của kỹ năng', () => {
   assert.equal(SETS.length, 4);
   const skills = SETS.flatMap((s) => s.levels.map((l) => l.key));
-  assert.equal(skills.length, 18);
+  assert.equal(skills.length, 20);
   assert.deepEqual([...skills].sort(), [...KL.today.SKILLS.filter((s) => s.course === 'vatly7').map((s) => s.id)].sort());
   SETS.forEach((s) => s.levels.forEach((l) => {
     assert.equal(l.count, 2);
@@ -26,7 +26,7 @@ test('4 bộ, 18 kỹ năng Vật lý 7, mỗi kỹ năng 2 câu (de1, de2), 36 
     const sk = KL.today.skill(l.key);
     s.questions.filter((q) => q.level === l.key).forEach((q) => { assert.equal(q.review, sk.lesson, q.id); assert.ok(KL.nodes[q.review], q.id); });
   }));
-  assert.equal(QS.length, 36);
+  assert.equal(QS.length, 40);
   const all = Object.values(KL.semesterExams).flatMap((e) => (typeof e.groups === 'function' ? [] : e.groups).flatMap((g) => g.items.map((i) => i.question.id)));
   QS.forEach((q) => assert.equal(all.filter((x) => x === q.id).length, 1, q.id + ' unique across drills'));
 });
@@ -44,13 +44,13 @@ test('mỗi câu: 4 lựa chọn, một đáp án đúng, song ngữ, tiếng An
     });
     pos[q.options.findIndex((o) => o.correct)]++;
   });
-  assert.deepEqual([...pos], [9, 9, 9, 9]);
+  assert.deepEqual([...pos], [10, 10, 10, 10]);
 });
 
 test('đáp án: tính lại trong test', () => {
   const want = {
     'p7-method-data-de1': (4.1 + 3.9 + 4.0) / 3, 'p7-speed-calc-de1': 400 / 50 * 3.6, 'p7-speed-calc-de2': 3 / (15 / 60),
-    'p7-road-safety-de1': 10 * 1.2, 'p7-sound-pitch-de1': 600 / 2, 'p7-echo-de1': 1500 * 0.4 / 2, 'p7-mirror-de1': 2 * (1.5 + 0.5)
+    'p7-road-safety-de1': 10 * 1.2, 'p7-et-ratio-de1': 4 / 20 * 30, 'p7-sound-pitch-de1': 600 / 2, 'p7-echo-de1': 1500 * 0.4 / 2, 'p7-mirror-de1': 2 * (1.5 + 0.5)
   };
   for (const [id, v] of Object.entries(want)) {
     const got = nums(right(byId[id]).text.vi);
@@ -121,7 +121,7 @@ test('hình vẽ đúng số đo: đo lại trên toạ độ SVG', () => {
   assert.deepEqual(rects, [110, 290]); near(200 - rects[0], rects[1] - 200, 'image distance');
 });
 
-test('js/drills.js đăng ký 4 bộ cho Vật lý 7; js/skill-map.js gắn đủ 36 câu đúng kỹ năng', () => {
+test('js/drills.js đăng ký 4 bộ cho Vật lý 7; js/skill-map.js gắn đủ 40 câu đúng kỹ năng', () => {
   const ids = SETS.map((s) => 'luyen-' + s.id);
   assert.deepEqual([...KL.drillSets.vatly7], [...ids]);
   ids.forEach((id) => { assert.equal(KL.semesterExams[id].grade, 7); assert.equal(KL.semesterExams[id].course, 'vatly7'); });
