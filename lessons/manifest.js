@@ -918,6 +918,22 @@ KL.defineManifest({
     { id: 'm9-two-circles', grade: 9, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Vị trí tương đối của hai đường tròn', en: 'Relative positions of two circles' },
       ref: { vi: 'Toán 9 · Chương V Bài 17', en: 'Math 9 · Chapter V Lesson 17' },
-      prerequisites: ['m9-line-circle'], related: [] }
+      prerequisites: ['m9-line-circle'], related: [] },
+    { id: 'm9-parabola', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Hàm số y = ax² (a ≠ 0)', en: 'The function y = ax² (a ≠ 0)' },
+      ref: { vi: 'Toán 9 tập hai · Chương VI Bài 18', en: 'Math 9 Volume 2 · Chapter VI Lesson 18' },
+      prerequisites: [], related: ['m9-quadratic'] },
+    { id: 'm9-vieta', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Định lí Viète và ứng dụng', en: "Vieta's theorem and its uses" },
+      ref: { vi: 'Toán 9 tập hai · Chương VI Bài 20', en: 'Math 9 Volume 2 · Chapter VI Lesson 20' },
+      prerequisites: ['m9-quadratic'], related: [] },
+    { id: 'm9-quadratic-problems', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Giải bài toán bằng cách lập phương trình bậc hai', en: 'Solving word problems with quadratic equations' },
+      ref: { vi: 'Toán 9 tập hai · Chương VI Bài 21', en: 'Math 9 Volume 2 · Chapter VI Lesson 21' },
+      prerequisites: ['m9-quadratic'], related: ['m8-word-problems'] },
+    { id: 'm9-frequency', grade: 9, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Tần số, tần số tương đối và mẫu số liệu ghép nhóm', en: 'Frequency, relative frequency and grouped data' },
+      ref: { vi: 'Toán 9 tập hai · Chương VII Bài 22–24', en: 'Math 9 Volume 2 · Chapter VII Lessons 22–24' },
+      prerequisites: [], related: ['m8-data-charts'] }
   ]
 });

@@ -158,7 +158,8 @@
         { title: { vi: 'Chương IV · Hệ thức lượng trong tam giác vuông', en: 'Chapter IV · Right-triangle trigonometry' }, ids: ['m9-trig-ratios', 'm9-right-triangle'] },
         { title: { vi: 'Chương V · Đường tròn', en: 'Chapter V · Circles' }, ids: ['m9-circle-intro', 'm9-arc-length', 'm9-line-circle', 'm9-two-circles'] },
         { title: { vi: 'Đường tròn · Góc ở tâm và góc nội tiếp', en: 'Circles · Central and inscribed angles' }, ids: ['m9-inscribed-angles'] },
-        { title: { vi: 'Chương VI · Phương trình bậc hai một ẩn', en: 'Chapter VI · Quadratic equations' }, ids: ['m9-quadratic'] }
+        { title: { vi: 'Chương VI · Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn', en: 'Chapter VI · y = ax² and quadratic equations' }, ids: ['m9-parabola', 'm9-quadratic', 'm9-vieta', 'm9-quadratic-problems'] },
+        { title: { vi: 'Chương VII · Tần số và tần số tương đối', en: 'Chapter VII · Frequency and relative frequency' }, ids: ['m9-frequency'] }
       ] },
     { id: 'vatly9', grade: 9, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 9', en: 'Grade 9 physics' },

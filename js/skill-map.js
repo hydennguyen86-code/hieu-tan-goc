@@ -752,7 +752,15 @@
     S('m9-lc-position', 'm9-line-circle', 'vị trí đường thẳng và đường tròn', 'a line and a circle', 'm9lc-w1 m9lc-p1 m9lc-p4 m9lc-p6 m9lc-a2'),
     S('m9-lc-tangent', 'm9-line-circle', 'tiếp tuyến và hai tiếp tuyến cắt nhau', 'tangents and two tangents from a point', 'm9lc-w2 m9lc-p2 m9lc-p3 m9lc-p5 m9lc-a1 m9lc-a3'),
     S('m9-tc-compare', 'm9-two-circles', 'so sánh OO′ với R + r và R − r', 'comparing OO′ with R + r and R − r', 'm9tc-w1 m9tc-w2 m9tc-p1 m9tc-p3 m9tc-a3'),
-    S('m9-tc-apply', 'm9-two-circles', 'tính khoảng cách và bán kính', 'computing distances and radii', 'm9tc-p2 m9tc-p4 m9tc-p5 m9tc-p6 m9tc-a1 m9tc-a2')
+    S('m9-tc-apply', 'm9-two-circles', 'tính khoảng cách và bán kính', 'computing distances and radii', 'm9tc-p2 m9tc-p4 m9tc-p5 m9tc-p6 m9tc-a1 m9tc-a2'),
+    S('m9-pb-values', 'm9-parabola', 'tính giá trị và tìm hệ số a', 'computing values and finding a', 'm9pb-chk-2 m9pb-p1 m9pb-p4 m9pb-p6 m9pb-a1 m9pb-a2'),
+    S('m9-pb-graph', 'm9-parabola', 'đồ thị parabol', 'the parabola graph', 'm9pb-chk-1 m9pb-p2 m9pb-p3 m9pb-p5 m9pb-a3'),
+    S('m9-vt-sumprod', 'm9-vieta', 'tổng và tích hai nghiệm, nhẩm nghiệm', 'sum and product of roots, quick roots', 'm9vt-chk-1 m9vt-p1 m9vt-p2 m9vt-p3 m9vt-p5 m9vt-p6'),
+    S('m9-vt-twonums', 'm9-vieta', 'tìm hai số biết tổng và tích', 'finding two numbers from sum and product', 'm9vt-chk-2 m9vt-p4 m9vt-a1 m9vt-a2 m9vt-a3'),
+    S('m9-qp-setup', 'm9-quadratic-problems', 'chọn ẩn, điều kiện và lập phương trình', 'choosing the unknown and setting up', 'm9qp-chk-1 m9qp-chk-2 m9qp-p3 m9qp-p4 m9qp-a1'),
+    S('m9-qp-solve', 'm9-quadratic-problems', 'giải và đối chiếu điều kiện', 'solving and checking conditions', 'm9qp-p1 m9qp-p2 m9qp-p5 m9qp-p6 m9qp-a2 m9qp-a3'),
+    S('m9-fq-relative', 'm9-frequency', 'tần số và tần số tương đối', 'frequency and relative frequency', 'm9fq-chk-1 m9fq-p2 m9fq-p3 m9fq-p6 m9fq-a2'),
+    S('m9-fq-grouped', 'm9-frequency', 'mẫu số liệu ghép nhóm', 'grouped data', 'm9fq-chk-2 m9fq-p1 m9fq-p4 m9fq-p5 m9fq-a1 m9fq-a3')
   ];
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),
