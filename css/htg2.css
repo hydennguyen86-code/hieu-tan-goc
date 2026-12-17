@@ -1,7 +1,8 @@
 /* Hiểu Tận Gốc 2.0 · "Hôm nay" (js/htg2-home.js). Only applies when html[data-ui="htg2"] (grades 3 and 7).
  * Colours from Mau-HTG-2/GIAO-CLAUDE.md: background #F6F7F2, text #153B39, buttons #105A49 (grade 3) / #174F77 (grade 7).
  * Body text ≥ 16px (rem: grade 3 has a 20px root, the larger standard of young grades is kept). Tap targets ≥ 44 × 44.
- * Phone: words, buttons, then the picture. Desktop: two columns. Words never sit on the picture. */
+ * Phone: words, buttons, then the picture. Desktop: two columns. Words never sit on the picture.
+ * The hero colour (--htg-hero) comes from the picture the library picks (js/tranh.js), set on the section. */
 html[data-ui="htg2"] {
   --htg-bg: #f6f7f2; --htg-ink: #153b39; --htg-muted: #48635e; --htg-line: #e3e9df;
   --htg-go: #105a49; --htg-go-edge: #083e32; --htg-hero: #fff0ca; --htg-tag: #84520c; --htg-now: #ffda80;
@@ -41,6 +42,10 @@ html[data-lang="both"] .htg-title.bi > .en { font-size: .55em; font-weight: 600;
 .htg-hero :is(a, button):focus-visible, .htg-card :is(a, button):focus-visible { outline: 3px solid #db7519; outline-offset: 3px; }
 .htg-art { align-self: stretch; display: flex; align-items: flex-end; justify-content: flex-end; min-width: 0; }
 .htg-art svg { display: block; width: 100%; height: auto; max-height: 21rem; }
+/* Banana pictures (js/tranh.js): 5:3 WebP, the top of the picture has the hero colour, so words and picture read as one card.
+ * Desktop: the picture fills the right column, its left edge fades into the card colour. */
+.htg-art img { display: block; width: 100%; height: 100%; min-height: 17rem; max-height: 24rem; object-fit: cover; object-position: 70% 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
 
 .htg-card { background: #fff; border-radius: 24px; border: 1px solid var(--htg-line); padding: 1.3rem 1.5rem; color: var(--htg-ink); box-shadow: 0 4px 18px #14393108; }
 .htg-card h2 { margin: 0; font-size: 1.05rem; }
@@ -67,6 +72,7 @@ html[data-lang="both"] .htg-title.bi > .en { font-size: .55em; font-weight: 600;
   .htg-title { font-size: 1.45rem; margin: .35rem 0 .5rem; }
   .htg-art { justify-content: flex-end; }
   .htg-art svg { width: 94%; max-height: 13.5rem; }
+  .htg-art img { height: auto; min-height: 0; max-height: none; aspect-ratio: 5 / 3; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%); mask-image: linear-gradient(180deg, transparent 0, #000 12%); }
   .htg-card { border-radius: 22px; padding: 1rem 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .htg-go { transition: none; } }

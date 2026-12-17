@@ -4,6 +4,7 @@
  *  2. 320 / 390 / 768 / 1280 px, VI / EN / VI+EN, text 200%: no horizontal scroll, nothing in the hero wider than the screen.
  *  3. Keyboard: Tab reaches the main button, "Đổi môn" opens the subject list, picking one keeps the grade and re-suggests.
  *  4. A half-done skill practice is offered first ("Làm tiếp"); after a reload too; another learner does not see it.
+ *     The hero picture comes from js/tranh.js for the suggested lesson (decorative, alt="", 3 WebP widths, width/height set).
  *  5. A grade-5 learner keeps the old home; ?giao-dien=cu brings the old home back, ?giao-dien=moi the new one.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core node tests/e2e/htg2-home.js
  */
@@ -46,6 +47,17 @@ const hero = (page) => page.evaluate(() => {
     check(c.titleTop >= 0 && c.goBottom <= c.barTop, grade + ' 1. question and main button before scrolling, above the tab bar: ' + JSON.stringify(c));
     check(c.checks === 1, grade + ' 1. one optional start check, not ' + c.checks);
     check(c.steps === 3 && c.now === 1 && !c.oldCard && c.goH >= 44, grade + ' 1. journey of 3, one current step, no old card, big button: ' + JSON.stringify(c));
+    // the picture comes from the shared library (js/tranh.js) for the suggested lesson: decorative, light, no layout shift
+    const art = await page.evaluate(async () => {
+      const box = document.querySelector('.htg-hero .htg-art'), img = box && box.querySelector('img');
+      if (img) { img.loading = 'eager'; await img.decode().catch(() => {}); }
+      return box && { id: box.dataset.art, level: box.dataset.artLevel, hidden: box.getAttribute('aria-hidden'), lesson: box.closest('.htg-hero').dataset.lesson,
+        img: !!img, alt: img && img.getAttribute('alt'), w: img && img.getAttribute('width'), h: img && img.getAttribute('height'), set: img && img.srcset.split(',').length,
+        ok: img ? img.naturalWidth > 0 : !!box.querySelector('svg'), text: box.textContent.trim() };
+    });
+    check(art && art.hidden === 'true' && art.ok && !art.text && (!art.img || (art.alt === '' && art.w && art.h && art.set === 3)),
+      grade + ' 1. decorative picture from the library, alt="", width/height, 3 WebP widths: ' + JSON.stringify(art));
+    check(art.id === { 3: 'vuon-rau', 7: 'dap-xe' }[grade] || art.level === 'fallback', grade + ' 1. picture follows the suggested lesson ' + JSON.stringify(art));
     await L.shot(page, 'htg2-home' + grade + '-390');
     await page.click('.htg-go');
     await page.waitForSelector('[data-view="explore"]');
