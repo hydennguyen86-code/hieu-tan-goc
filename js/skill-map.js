@@ -411,6 +411,8 @@
   var sinh9 = [
     S('b9-mn-gamete', 'b9-mendel', 'quy luật phân li, giao tử và alen trội lặn', 'law of segregation, gametes and dominant/recessive alleles', 'check-gamete hidden ratio green b9-men-whatif-parent-dominant'),
     S('b9-mn-cross', 'b9-mendel', 'phép lai phân tích, tỉ lệ 3:1 và xác suất đời con', 'test crosses, 3:1 ratios and offspring probability', 'unknown-yellow test-cross sample'),
+    S('b9-dh-cross', 'b9-dihybrid', 'lai hai cặp tính trạng, tỉ lệ 9 : 3 : 3 : 1', 'dihybrid cross, 9 : 3 : 3 : 1 ratio', 'b9dh-c1 b9dh-p1 b9dh-p3 b9dh-p4 b9dh-a2'),
+    S('b9-dh-assort', 'b9-dihybrid', 'phân li độc lập và biến dị tổ hợp', 'independent assortment and recombination', 'b9dh-c2 b9dh-p2 b9dh-p5 b9dh-p6 b9dh-a1 b9dh-a3'),
     S('b9-gi-terms', 'b9-genetics-intro', 'thuật ngữ di truyền: tính trạng, gene, kiểu gene, kiểu hình', 'genetics terms: trait, gene, genotype, phenotype', 'b9gi-chk1 b9gi-chk2 b9gi-p1 b9gi-p2 b9gi-a1 b9gi-a3'),
     S('b9-gi-method', 'b9-genetics-intro', 'phương pháp và kí hiệu lai của Mendel', 'Mendel’s method and cross notation', 'b9gi-p3 b9gi-p4 b9gi-p5 b9gi-p6 b9gi-a2'),
     S('b9-dg-structure', 'b9-dna-gene', 'cấu trúc DNA, RNA và gene', 'structure of DNA, RNA and genes', 'b9dg-chk1 b9dg-chk2 b9dg-p3 b9dg-p5 b9dg-p6 b9dg-a2 b9dg-a3'),
@@ -793,6 +795,8 @@
   var ly9 = [
     S('p9-me-forms', 'p9-mechanical-energy', 'nhận biết và tính động năng, thế năng trọng trường', 'identifying and calculating kinetic and potential energy', 'c-speed c-ball p-sort p-slower p-error'),
     S('p9-me-transfer', 'p9-mechanical-energy', 'chuyển hoá cơ năng, bảo toàn cơ năng và hao phí do ma sát', 'energy conversion, conservation and friction losses', 'p-swing-up p-order p-coconut p-heat'),
+    S('p9-lr-tools', 'p9-lab-report', 'dụng cụ, hoá chất và an toàn thí nghiệm', 'lab equipment, chemicals and safety', 'p9lr-c1 p9lr-c2 p9lr-p1 p9lr-p2 p9lr-p4 p9lr-a1 p9lr-k1'),
+    S('p9-lr-report', 'p9-lab-report', 'viết báo cáo và thuyết trình khoa học', 'writing reports and presenting science', 'p9lr-p3 p9lr-p5 p9lr-p6 p9lr-a2 p9lr-a3'),
     S('p9-me-apply', 'p9-mechanical-energy', 'vận dụng cơ năng trong phanh xe, thuỷ điện và trò chơi', 'applying mechanical energy in braking, dams and swings', 'a-brake a-dam a-slide a-kmh a-swing'),
     S('p9-rf-law', 'p9-refraction', 'hiện tượng khúc xạ ánh sáng, góc tới và góc khúc xạ', 'refraction phenomenon, incidence and refraction angles', 'c-surface c-glass p-measure p-perp p9-ref-whatif-change-angle'),
     S('p9-rf-index', 'p9-refraction', 'chiết suất môi trường và chiều bẻ cong tia sáng', 'refractive index and bending direction', 'p-glass p-index p-sort p-why p-reverse'),

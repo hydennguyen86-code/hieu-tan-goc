@@ -1062,6 +1062,14 @@ KL.defineManifest({
     { id: 'b9-evolution', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
       title: { vi: 'Tiến hoá và sự phát triển sự sống trên Trái Đất', en: 'Evolution and the development of life on Earth' },
       ref: { vi: 'KHTN 9 · Chương XIV Bài 49–51', en: 'Science 9 · Chapter XIV Lessons 49–51' },
-      prerequisites: ['b9-genetics-intro'], related: [] }
+      prerequisites: ['b9-genetics-intro'], related: [] },
+    { id: 'p9-lab-report', grade: 9, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Dụng cụ, hoá chất và thuyết trình một vấn đề khoa học', en: 'Lab equipment, chemicals and presenting a science topic' },
+      ref: { vi: 'KHTN 9 · Mở đầu Bài 1', en: 'Science 9 · Introduction Lesson 1' },
+      prerequisites: [], related: [] },
+    { id: 'b9-dihybrid', grade: 9, subject: 'biology', owner: 'Gemini-SGK',
+      title: { vi: 'Lai hai cặp tính trạng và quy luật phân li độc lập', en: 'Dihybrid crosses and independent assortment' },
+      ref: { vi: 'KHTN 9 · Chương XI Bài 37 (phần lai hai cặp tính trạng)', en: 'Science 9 · Chapter XI Lesson 37 (dihybrid crosses)' },
+      prerequisites: ['b9-mendel'], related: [] }
   ]
 });
