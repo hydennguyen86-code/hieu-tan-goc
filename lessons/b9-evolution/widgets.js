@@ -48,22 +48,22 @@
     var seenDarkBark = false;
     var seenMismatch = false;
 
-    var rootEl = h('div', { className: 'wk-wrap' });
-    var ctrl1 = h('div', { className: 'wk-controls' });
-    var btnBarkLight = h('button', { className: 'wk-btn is-active', type: 'button' }, [
+    var rootEl = h('div', { class: 'wk-wrap' });
+    var ctrl1 = h('div', { class: 'wk-controls' });
+    var btnBarkLight = h('button', { class: 'wk-btn is-active', type: 'button' }, [
       bi({ vi: 'Vỏ cây sáng (sạch)', en: 'Light bark (clean)' }, 'span')
     ]);
-    var btnBarkDark = h('button', { className: 'wk-btn', type: 'button' }, [
+    var btnBarkDark = h('button', { class: 'wk-btn', type: 'button' }, [
       bi({ vi: 'Vỏ cây sẫm (khói bụi)', en: 'Dark bark (soot)' }, 'span')
     ]);
     ctrl1.appendChild(btnBarkLight);
     ctrl1.appendChild(btnBarkDark);
 
-    var ctrl2 = h('div', { className: 'wk-controls' });
-    var btnMothLight = h('button', { className: 'wk-btn is-active', type: 'button' }, [
+    var ctrl2 = h('div', { class: 'wk-controls' });
+    var btnMothLight = h('button', { class: 'wk-btn is-active', type: 'button' }, [
       bi({ vi: 'Theo dõi bướm sáng', en: 'Track light moth' }, 'span')
     ]);
-    var btnMothDark = h('button', { className: 'wk-btn', type: 'button' }, [
+    var btnMothDark = h('button', { class: 'wk-btn', type: 'button' }, [
       bi({ vi: 'Theo dõi bướm sẫm', en: 'Track dark moth' }, 'span')
     ]);
     ctrl2.appendChild(btnMothLight);
@@ -75,7 +75,7 @@
         en: 'Illustrative natural selection of peppered moths on light and dark tree bark'
       }
     });
-    var msg = h('div', { className: 'wk-msg' });
+    var msg = h('div', { class: 'wk-msg' });
 
     rootEl.appendChild(ctrl1);
     rootEl.appendChild(ctrl2);
@@ -123,10 +123,10 @@
           : 'Moths contrasting with the bark are eaten more often; bark-matching moths gradually dominate over generations.'
       }, 'span'));
 
-      if (ctx && ctx.completeTask) {
-        if (seenLightBark && seenDarkBark) ctx.completeTask('b9ev-t1');
-        if (seenMismatch) ctx.completeTask('b9ev-t2');
-        if (bark === 'dark' && moth === 'dark') ctx.completeTask('b9ev-t3');
+      if (ctx && ctx.done) {
+        if (seenLightBark && seenDarkBark) ctx.done('b9ev-t1');
+        if (seenMismatch) ctx.done('b9ev-t2');
+        if (bark === 'dark' && moth === 'dark') ctx.done('b9ev-t3');
       }
     }
 

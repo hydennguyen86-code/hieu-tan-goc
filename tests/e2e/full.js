@@ -14,7 +14,7 @@ const { autoExplore } = require('./explore-auto');
 /* scripted drivers: the original set plus grades 8-9; lessons without one are walked by the generic explorer (explore-auto.js) */
 // the newer drivers (grades 3, 7, 8, 9) win over the first batch in scratchpad, like grade89.js; their selectors follow today's widgets
 const DRIVERS = Object.assign({}, require('../../scratchpad/sonnet-e2e/drivers.js'),
-  ...['drivers-89.js', 'drivers-3.js', 'drivers-7.js'].filter((f) => fs.existsSync(path.join(__dirname, f))).map((f) => require('./' + f)));
+  ...fs.readdirSync(__dirname).filter((f) => /^drivers-[\w-]+\.js$/.test(f)).sort().map((f) => require('./' + f)));
 const SCRATCH = path.join(L.ROOT, 'scratchpad', 'sonnet-e2e');
 const SHOTS = path.join(L.ROOT, 'docs', 'screenshots');
 fs.mkdirSync(SCRATCH, { recursive: true });

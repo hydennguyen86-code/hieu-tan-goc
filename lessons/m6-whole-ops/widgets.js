@@ -62,7 +62,7 @@
           max: 36,
           step: 1,
           value: state.a,
-          onInput: function (e) {
+          oninput: function (e) {
             state.a = Number(e.target.value);
             var r = divmod(state.a, state.b);
             if (r.exact) state.sawExact = true;
@@ -81,7 +81,7 @@
           max: 9,
           step: 1,
           value: state.b,
-          onInput: function (e) {
+          oninput: function (e) {
             state.b = Number(e.target.value);
             state.changedB = true;
             var r = divmod(state.a, state.b);

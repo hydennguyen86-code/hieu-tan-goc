@@ -68,7 +68,7 @@
         h('button', {
           type: 'button',
           class: 'wk-btn' + (state.shape === 'rectangle' ? ' is-active' : ''),
-          onClick: function () {
+          onclick: function () {
             state.shape = 'rectangle';
             state.cutMoved = false;
             render();
@@ -77,7 +77,7 @@
         h('button', {
           type: 'button',
           class: 'wk-btn' + (state.shape === 'parallelogram' ? ' is-active' : ''),
-          onClick: function () {
+          onclick: function () {
             state.shape = 'parallelogram';
             state.sawPara = true;
             sync();
@@ -95,7 +95,7 @@
           max: 8,
           step: 1,
           value: state.a,
-          onInput: function (e) {
+          oninput: function (e) {
             state.a = Number(e.target.value);
             if (state.shape === 'rectangle') state.resizedRect = true;
             sync();
@@ -116,7 +116,7 @@
           max: 5,
           step: 1,
           value: state.hVal,
-          onInput: function (e) {
+          oninput: function (e) {
             state.hVal = Number(e.target.value);
             if (state.shape === 'rectangle') state.resizedRect = true;
             sync();
@@ -131,7 +131,7 @@
           h('button', {
             type: 'button',
             class: 'wk-btn' + (state.cutMoved ? ' is-active' : ''),
-            onClick: function () {
+            onclick: function () {
               state.cutMoved = !state.cutMoved;
               if (state.cutMoved) state.didCutMove = true;
               sync();

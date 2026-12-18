@@ -40,8 +40,8 @@
       }
     });
 
-    ctrl.appendChild(h('label', { class: 'wk-label' }, bi({ vi: 'Cồn nguyên chất (mL): ', en: 'Pure ethanol (mL): ' }, 'span'), sEth));
-    ctrl.appendChild(h('label', { class: 'wk-label' }, bi({ vi: 'Nước (mL): ', en: 'Water (mL): ' }, 'span'), sWat));
+    ctrl.appendChild(h('label', { class: 'wk-label' }, [bi({ vi: 'Cồn nguyên chất (mL): ', en: 'Pure ethanol (mL): ' }, 'span'), sEth]));
+    ctrl.appendChild(h('label', { class: 'wk-label' }, [bi({ vi: 'Nước (mL): ', en: 'Water (mL): ' }, 'span'), sWat]));
 
     var svg = KL.svg.create(400, 220, {
       alt: {

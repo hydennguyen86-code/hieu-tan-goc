@@ -46,8 +46,8 @@
       state.R = parseFloat(inp.value);
       valSpan.textContent = state.R + ' cm';
       render();
-      if (ctx && ctx.complete) ctx.complete('drag-r');
-      if (state.R === 6 && ctx && ctx.complete) ctx.complete('hit-double');
+      if (ctx && ctx.done) ctx.done('drag-r');
+      if (state.R === 6 && ctx && ctx.done) ctx.done('hit-double');
       if (ctx && ctx.onInteract) ctx.onInteract();
     });
     sliderBox.appendChild(lbl);
@@ -69,9 +69,9 @@
         inp.value = String(p.R);
         valSpan.textContent = p.R + ' cm';
         render();
-        if (ctx && ctx.complete) {
-          ctx.complete('drag-r');
-          if (p.R === 6) ctx.complete('hit-double');
+        if (ctx && ctx.done) {
+          ctx.done('drag-r');
+          if (p.R === 6) ctx.done('hit-double');
         }
         if (ctx && ctx.onInteract) ctx.onInteract();
       });

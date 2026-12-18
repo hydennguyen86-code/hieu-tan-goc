@@ -73,8 +73,8 @@
       var g = groupOf(state);
       if (g) seen[g.id] = true;
       var count = Object.keys(seen).length;
-      if (count >= 2 && ctx && ctx.completeTask) ctx.completeTask('try-two');
-      if (count >= 4 && ctx && ctx.completeTask) ctx.completeTask('try-all');
+      if (count >= 2 && ctx && ctx.done) ctx.done('try-two');
+      if (count >= 4 && ctx && ctx.done) ctx.done('try-all');
       draw();
     }
 
@@ -84,11 +84,11 @@
       var btns = h('div.b6pl-btns');
       var bYes = h('button.b6pl-btn' + (state[key] ? ' on' : ''), {
         type: 'button',
-        onClick: function () { if (enabled) setTrait(key, true); }
+        onclick: function () { if (enabled) setTrait(key, true); }
       }, bi({ vi: 'Có', en: 'Yes' }, 'span'));
       var bNo = h('button.b6pl-btn' + (!state[key] ? ' on' : ''), {
         type: 'button',
-        onClick: function () { if (enabled) setTrait(key, false); }
+        onclick: function () { if (enabled) setTrait(key, false); }
       }, bi({ vi: 'Không', en: 'No' }, 'span'));
       btns.appendChild(bYes);
       btns.appendChild(bNo);

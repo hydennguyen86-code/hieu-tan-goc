@@ -662,4 +662,16 @@ D['p7-speed'] = async function (page) {
   await waitAll(page, 'p7-speed', ['run', 'tie', 'flat', 'read'], 30000);
 };
 
+// Bài liên môn b7-fish-tank (lô L37-1/2): chỉnh bể 5 × 3 × 3 dm, rồi kéo dài 6 dm, rồi trả lời hai câu kiểm.
+D['b7-fish-tank'] = async function (page) {
+  await tap(page, '[data-dim="l-5"]');
+  await tap(page, '[data-dim="w-3"]');
+  await tap(page, '[data-dim="h-3"]');
+  await waitTask(page, 'set-45l');
+  await tap(page, '[data-dim="l-6"]');
+  await tap(page, '[data-vol="45"]');
+  await tap(page, '[data-surf="a"]');
+  await waitAll(page, 'b7-fish-tank', ['set-45l', 'widen-surface', 'check-vol', 'check-surf']);
+};
+
 module.exports = D;
