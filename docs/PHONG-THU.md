@@ -66,8 +66,33 @@ Trước khi giao bài, với mỗi câu có chữ "cần", "đủ", "chắc ch�
   - Lời giải nói thêm đây không phải cách duy nhất.
   - Lựa chọn sai "nghỉ lâu hơn" mơ hồ, đã thay bằng "đi đều 10 km/h, giữa chừng nghỉ một lúc" (chắc chắn dưới 20 km).
 
+## 2b. Lỗi tích hợp Codex tìm ra (18/12/2026) và luật rút ra
+
+Codex ghép thử #150–152 và #158–161 trên một bản sao riêng, tìm ra 4 lỗi mà từng PR riêng lẻ không lộ ra.
+
+1. **Một bài có thể có nhiều hoạt động.** Ví dụ `m3-perimeter-area` có cả phòng thử lẫn "Con thử làm thầy cô" (`tc-m3-perimeter-area`).
+   - Mọi khóa trạng thái, tiến độ, báo cáo và `data-*` dùng `lab.id`. Chỉ dùng `lab.lesson` để quay về bài học.
+   - Không đọc `s.answers[q.id].first` khi câu chưa có câu trả lời.
+   - Lịch hỏi lại thuộc về hoạt động đã đặt nó (`followup.from` là câu của chính hoạt động đó). Nếu hoạt động khác cùng kỹ năng đã đặt, ghi là của kỹ năng, không gán cho hoạt động này.
+   - Test: `tests/e2e/htg2-map.js` 4b (chỉ làm một hoạt động, làm cả hai theo hai thứ tự, tải lại, đổi bé).
+2. **Phản ví dụ là phủ định đúng của mệnh đề.**
+   - Phủ định của "luôn lớn hơn" là "nhỏ hơn **hoặc bằng**". Ví dụ: 8 × 2 có chu vi 20 > 16 và diện tích 16 = 16, nên đã bác bỏ câu của Gấu Mập.
+   - `model.counter` phải nhận mọi tổ hợp bác bỏ được mệnh đề, không chỉ ví dụ tác giả nghĩ sẵn.
+   - Test duyệt hết các tổ hợp và so với một quy tắc viết lại độc lập. E2E đi theo đường bé tự đổi (dài 4 → 8, rộng 4 → 2).
+3. **Test kiểm theo ID, không theo số lượng hay vị trí.** Đồ thị kỹ năng sẽ có thêm liên hệ có căn cứ.
+   - Kiểm mỗi nhánh liên môn theo `data-skill`, đủ và không trùng, mỗi nhánh đúng lý do của nó.
+   - Không xóa một nhánh đúng chỉ để test qua.
+4. **Bé phải tìm được phòng mà không cần URL.**
+   - Mỗi phòng có đường vào từ trang bài: nút riêng, kể cả khi bài còn "Khám phá thêm" cũ.
+   - Từ trang môn có thẻ "Khám phá": phòng làm dở xếp trước, rồi phòng chưa thử. Chỉ mời phòng có bài đã mở theo luật thường; không mở khóa, không đổi lịch ôn.
+   - Test kiểm đúng `href="#/explore/<id>"` trên một hồ sơ thật giả lập (không `unlockAll`, không vào thẳng URL).
+5. **Kiểm trên bản ghép trước khi đề nghị gộp.**
+   - Ghép mọi PR liên quan theo thứ tự trên `qoder-noi-dung` mới nhất.
+   - Chạy `npm test`, `htg2-home`, `htg2-map`, `labs`, `labs-all`, báo cáo từng bé và lịch ôn.
+   - Ghi rõ phần nào chỉ kiểm offline.
+
 ## 3. Khi giao phòng thử mới cho agent
 
 Ghi trong yêu cầu giao bài:
 
-> Đọc `docs/PHONG-THU.md`. Không tắt cơ chế đảo đáp án. Mọi lựa chọn sai có gợi ý không lộ đáp án. Câu có chữ "cần/đủ/chắc chắn/chỉ khi" phải qua 5 bước kiểm điều kiện. `node --test tests/labs.test.js` và `tests/e2e/labs.js` phải xanh.
+> Đọc `docs/PHONG-THU.md`. Không tắt cơ chế đảo đáp án. Mọi lựa chọn sai có gợi ý không lộ đáp án. Câu có chữ "cần/đủ/chắc chắn/chỉ khi" phải qua 5 bước kiểm điều kiện. Mỗi hoạt động có `id` riêng; phản ví dụ là phủ định đúng của mệnh đề (gồm cả trường hợp bằng). `node --test tests/labs.test.js`, `tests/e2e/labs.js` và `tests/e2e/labs-all.js` phải xanh.
