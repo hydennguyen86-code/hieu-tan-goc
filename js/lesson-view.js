@@ -356,8 +356,14 @@
           toggle.focus();
         } }, [ui.icon('prev', 18), bi({ vi: 'Quay lại bài', en: 'Back to the lesson' })]);
         extra = h('details.lesson-extra', null, [toggle, panel, close]);
-      } else if (KL.labs && KL.labs.get(id)) {   // Hiểu Tận Gốc 2.0: the playable lab opens on its own page (js/labs.js)
-        extra = h('p.lesson-extra', null, h('a.btn.btn-ghost', { href: '#/explore/' + id, 'data-act': 'open-lab' }, [ui.icon('bulb', 21), bi({ vi: 'Phòng thử: tự đoán, tự thử', en: 'Try-it lab: predict, then test' })]));
+        // the older exploration stays; a "Con thử làm thầy cô" activity of the lesson is still offered next to it
+        var tcs = KL.labs ? KL.labs.forLesson(id).filter(KL.labs.teacher) : [];
+        if (tcs.length) extra = h('div', null, [extra, h('p.lesson-extra', null, tcs.map(function (x) {
+          return h('a.btn.btn-ghost', { href: '#/explore/' + x.id, 'data-act': 'open-teacher' }, [ui.icon('bulb', 21), bi({ vi: 'Con thử làm thầy cô', en: 'You be the teacher' })]); }))]);
+      } else if (KL.labs && KL.labs.forLesson(id).length) {   // Hiểu Tận Gốc 2.0: the lab and "Con thử làm thầy cô" open on their own page (js/labs.js)
+        extra = h('p.lesson-extra', null, KL.labs.forLesson(id).map(function (x) { return KL.labs.teacher(x)
+          ? h('a.btn.btn-ghost', { href: '#/explore/' + x.id, 'data-act': 'open-teacher' }, [ui.icon('bulb', 21), bi({ vi: 'Con thử làm thầy cô', en: 'You be the teacher' })])
+          : h('a.btn.btn-ghost', { href: '#/explore/' + x.id, 'data-act': 'open-lab' }, [ui.icon('bulb', 21), bi({ vi: 'Phòng thử: tự đoán, tự thử', en: 'Try-it lab: predict, then test' })]); }));
       }
     }
     shell([titleBar(), h('nav', { 'aria-label': 'steps' }, stepper),

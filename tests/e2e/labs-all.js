@@ -19,7 +19,7 @@ const only = process.argv.slice(2);
 const labs = fs.readdirSync(path.join(L.ROOT, 'js/labs')).filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3))
   .filter((id) => !only.length || only.includes(id));
 const NODES = require('../helpers').load({}).KL.nodes;
-const gradeOf = (id) => (NODES[id] && NODES[id].grade) || +id.match(/\d/)[0];
+const gradeOf = (id) => (NODES[id] && NODES[id].grade) || +id.match(/\d/)[0];  // tc-<lesson> is looked up by its lesson
 
 async function newLearner(page, name, grade) {
   await page.goto(URL + '#/');
@@ -32,12 +32,14 @@ async function newLearner(page, name, grade) {
 }
 
 async function run(page, lesson, width) {
-  const grade = gradeOf(lesson);
-  await newLearner(page, 'Be Thu ' + lesson.replace(/-/g, ' ') + ' ' + width, grade);
+  const home = lesson.replace(/^tc-/, ''), grade = gradeOf(home);
+  await newLearner(page, ('Be ' + width + ' ' + lesson.replace(/-/g, ' ')).slice(0, 24), grade);
   await page.goto(URL + '#/explore/' + lesson);
   await page.waitForSelector('[data-lab="' + lesson + '"]');
   check(await page.isVisible('.lab-base svg'), lesson + ' 1. original problem drawn');
   check(!(await page.$('.lab-model')), lesson + ' 1. the model waits for a guess');
+  const tc = await page.evaluate((id) => !!window.KL.labs.teacher(window.KL.labs.get(id)), lesson);
+  if (tc) check(await page.isVisible('.lab-teacher .lab-says'), lesson + ' 1. who says what is on screen');
   await page.focus('[data-predict="0"]'); await page.keyboard.press('Enter');
   await page.waitForSelector('.lab-model');
   /* 2 · every value of every control, by buttons */
@@ -55,6 +57,22 @@ async function run(page, lesson, width) {
     }
     check(await page.isVisible('.lab-base svg'), lesson + ' 2. original problem still on screen');
   }
+  if (tc) {
+    /* a teacher activity opens the explanation only once a counterexample is on the model: go to the lab's example by buttons */
+    const ex = await page.evaluate((id) => window.KL.labs.get(id).model.example, lesson);
+    for (const c of controls) {
+      const want = c.values.indexOf(ex[c.id]);
+      if (c.kind !== 'range') { await page.click('[data-pick="' + c.id + ':' + ex[c.id] + '"]'); continue; }
+      const now = await page.evaluate(([id, k]) => window.KL.labs.state(window.KL.store.active(), id).values[k], [lesson, c.id]);
+      for (let i = c.values.indexOf(now); i < want; i++) await page.click('[data-inc="' + c.id + '"]');
+      for (let i = c.values.indexOf(now); i > want; i--) await page.click('[data-dec="' + c.id + '"]');
+    }
+    await page.waitForSelector('[data-counter="yes"]');
+    const st = await page.evaluate((id) => window.KL.labs.state(window.KL.store.active(), id), lesson);
+    check(st.found && !st.shown, lesson + ' 2. found by the child, not shown: ' + JSON.stringify(st));
+    check(!(await page.$('[data-act="lab-show"]')), lesson + ' 2. "show me" goes away once found');
+    await page.reload(); await page.waitForSelector('[data-lab="' + lesson + '"] .lab-explain');
+  }
   await page.waitForSelector('.lab-explain');
   await L.assertNoHScroll(page, 'lab ' + lesson + ' ' + width);
   /* 3 · right first time, every question */
@@ -65,6 +83,15 @@ async function run(page, lesson, width) {
   const ev = await page.evaluate((s) => (window.KL.today.evidence(window.KL.store.active())[s] || []).map((e) => e.r + ':' + e.src).join(), skill);
   check(ev === 'solo:explore', lesson + ' 3. evidence once: ' + ev);
   await L.shot(page, 'lab-' + lesson + '-' + width);
+  if (tc) {
+    /* a second learner starts clean; switching back keeps the first learner's finished activity */
+    const first = await page.evaluate(() => window.KL.store.active().id);
+    await newLearner(page, ('Em ' + width + ' ' + home.replace(/-/g, ' ')).slice(0, 24), grade);
+    await page.goto(URL + '#/explore/' + lesson); await page.waitForSelector('[data-lab="' + lesson + '"]');
+    check(!(await page.$('.lab-model')) && !(await page.$('.lab-explain')), lesson + ' profiles: the new learner starts clean');
+    await page.evaluate((id) => { window.KL.store.setActive(id); }, first);
+    await page.reload(); await page.waitForSelector('[data-lab-done="solo"]');
+  }
   /* 4 · languages and big text */
   for (const lang of ['en', 'vi', 'both']) { await page.click('[data-lang-btn="' + lang + '"]'); await page.waitForSelector('[data-lab]'); await L.assertNoHScroll(page, 'lab ' + lesson + ' ' + lang); }
   const tag = await page.addStyleTag({ content: 'html{font-size:200%!important}' });
@@ -72,8 +99,9 @@ async function run(page, lesson, width) {
   check(wide === 0, lesson + ' 4. text 200%: ' + wide + ' elements too wide');
   await tag.evaluate((x) => x.remove());
   await page.evaluate(() => { window.KL.store.active().unlockAll = true; window.KL.store.save(); });
-  await page.goto(URL + '#/lesson/' + lesson + '/hook'); await L.waitStep(page, 'hook');
-  check(!!(await page.$('[data-act="open-lab"]')) || !!(await page.$('.lesson-extra')), lesson + ' 3. the lesson offers the lab or its older exploration');
+  await page.goto(URL + '#/lesson/' + home + '/hook'); await L.waitStep(page, 'hook');
+  if (tc) check(!!(await page.$('[data-act="open-teacher"][href="#/explore/' + lesson + '"]')), lesson + ' 3. the lesson offers "you be the teacher"');
+  else check(!!(await page.$('[data-act="open-lab"]')) || !!(await page.$('.lesson-extra')), lesson + ' 3. the lesson offers the lab or its older exploration');
 }
 
 (async () => {
