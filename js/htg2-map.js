@@ -169,4 +169,5 @@
   KL.htg2.focusOf = focusOf;
   KL.htg2.branches = branches;
   KL.htg2.crossOf = crossOf;
+  KL.htg2.firstSentence = first;   // the sentence a joint shows (tests compare against it)
 })(typeof window !== 'undefined' ? window : globalThis);
