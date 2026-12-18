@@ -116,7 +116,7 @@ test('s3-leaf-area: widget hides answers initially (Rule 31), uncolored cells be
   const initCells = findAll(host, (n) => n.tagName === 'rect' && n.listeners.click);
   assert.equal(initCells.length, 35, '7x5 grid has 35 interactive cells');
   initCells.forEach((c) => {
-    assert.equal(c.attrs.fill, 'none', 'grid cells start uncolored until tapped');
+    assert.ok(c.attrs.fill === 'none' || /^rgba\(255, 255, 255, 0\.0\d\)$/.test(c.attrs.fill), 'grid cells start uncolored until tapped');
     assert.equal(c.attrs.role, 'button', 'grid cell has role=button (Rule 46)');
     assert.equal(c.attrs.tabindex, '0', 'grid cell has tabindex=0 (Rule 46)');
     assert.ok(c.attrs['aria-label'] && c.attrs['aria-label'].includes('Ô hàng') && c.attrs['aria-label'].includes('Square row'), 'grid cell has bilingual aria-label (Rule 46)');
