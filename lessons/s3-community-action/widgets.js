@@ -181,19 +181,20 @@
   };
 
   function render(root, ctx) {
+    if (window.KL && KL.ui && KL.ui.addStyle) KL.ui.addStyle('s3-community-action', 'html[data-lang="both"] .s3ca-w .en{display:block;font-size:.85em;font-weight:500;opacity:.85}');
     var placement = {};
     var lastCard = null;
 
     root.innerHTML =
-      '<div class="kl-w" style="display:flex;flex-direction:column;gap:12px;">' +
+      '<div class="kl-w s3ca-w" style="display:flex;flex-direction:column;gap:12px;">' +
       '  <div class="kl-w-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-      '    <div class="s3ca-score" style="font-weight:700;font-size:15px;"></div>' +
-      '    <button type="button" class="kl-btn s3ca-reset" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">' +
+      '    <div class="s3ca-score" style="font-weight:700;font-size:18px;"></div>' +
+      '    <button type="button" class="kl-btn s3ca-reset" style="min-height:44px;padding:8px 14px;font-size:16px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">' +
       '      <span class="vi">Làm lại</span><span class="en">Reset</span>' +
       '    </button>' +
       '  </div>' +
       '  <div class="s3ca-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;"></div>' +
-      '  <div class="s3ca-note" style="min-height:44px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:14px;"></div>' +
+      '  <div class="s3ca-note" style="min-height:44px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:17px;"></div>' +
       '</div>';
 
     var scoreEl = root.querySelector('.s3ca-score');
@@ -220,7 +221,7 @@
           ';border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;';
 
         var title = document.createElement('div');
-        title.style.cssText = 'font-weight:700;font-size:14px;color:#0f172a;line-height:1.35;';
+        title.style.cssText = 'font-weight:700;font-size:17px;color:#0f172a;line-height:1.35;';
         title.innerHTML = '<span class="vi">' + c.vi + '</span><span class="en">' + c.en + '</span>';
 
         var btns = document.createElement('div');
@@ -229,11 +230,12 @@
         var bGood = document.createElement('button');
         bGood.type = 'button';
         bGood.style.cssText =
-          'flex:1;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;' +
+          'flex:1;min-height:48px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:700;' +
           (cur === 'good'
             ? 'background:#16a34a;color:#fff;border:1px solid #15803d;'
             : 'background:#f8fafc;color:#15803d;border:1px solid #bbf7d0;');
         bGood.innerHTML = '<span class="vi">Nên làm</span><span class="en">Helpful</span>';
+        bGood.setAttribute('data-role', 'good-' + c.id);
         bGood.addEventListener('click', function () {
           placement[c.id] = 'good';
           lastCard = c;
@@ -243,11 +245,12 @@
         var bBad = document.createElement('button');
         bBad.type = 'button';
         bBad.style.cssText =
-          'flex:1;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;' +
+          'flex:1;min-height:48px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:700;' +
           (cur === 'bad'
             ? 'background:#dc2626;color:#fff;border:1px solid #b91c1c;'
             : 'background:#f8fafc;color:#b91c1c;border:1px solid #fecaca;');
         bBad.innerHTML = '<span class="vi">Chưa nên</span><span class="en">Avoid</span>';
+        bBad.setAttribute('data-role', 'bad-' + c.id);
         bBad.addEventListener('click', function () {
           placement[c.id] = 'bad';
           lastCard = c;

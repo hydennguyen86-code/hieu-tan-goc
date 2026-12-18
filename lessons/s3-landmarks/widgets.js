@@ -210,22 +210,23 @@
   };
 
   function render(root, ctx) {
+    if (window.KL && KL.ui && KL.ui.addStyle) KL.ui.addStyle('s3-landmarks', 'html[data-lang="both"] .s3lm-w .en{display:block;font-size:.85em;font-weight:500;opacity:.85}');
     var placement = {};
     var picked = [];
     var lastPlace = null;
 
     root.innerHTML =
-      '<div class="kl-w" style="display:flex;flex-direction:column;gap:12px;">' +
+      '<div class="kl-w s3lm-w" style="display:flex;flex-direction:column;gap:12px;">' +
       '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-      '    <div class="s3lm-score" style="font-weight:700;font-size:15px;"></div>' +
-      '    <button type="button" class="kl-btn s3lm-reset" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">' +
+      '    <div class="s3lm-score" style="font-weight:700;font-size:18px;"></div>' +
+      '    <button type="button" class="kl-btn s3lm-reset" style="min-height:44px;padding:8px 14px;font-size:16px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">' +
       '      <span class="vi">Làm lại</span><span class="en">Reset</span>' +
       '    </button>' +
       '  </div>' +
       '  <div class="s3lm-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;"></div>' +
-      '  <div class="s3lm-note" style="min-height:40px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:14px;"></div>' +
+      '  <div class="s3lm-note" style="min-height:40px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:17px;"></div>' +
       '  <div style="padding:10px 12px;border-radius:12px;background:#fefce8;border:1px solid #fde047;">' +
-      '    <div style="font-weight:700;font-size:14px;margin-bottom:8px;color:#854d0e;">' +
+      '    <div style="font-weight:700;font-size:17px;margin-bottom:8px;color:#854d0e;">' +
       '      <span class="vi">Khi đi tham quan, chọn 2 việc NÊN làm:</span>' +
       '      <span class="en">When visiting, pick the 2 HELPFUL actions:</span>' +
       '    </div>' +
@@ -258,7 +259,7 @@
           ';border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;';
 
         var title = document.createElement('div');
-        title.style.cssText = 'font-weight:700;font-size:14px;color:#0f172a;';
+        title.style.cssText = 'font-weight:700;font-size:17px;color:#0f172a;';
         title.innerHTML = '<span class="vi">' + p.vi + '</span><span class="en">' + p.en + '</span>';
 
         var btns = document.createElement('div');
@@ -267,11 +268,12 @@
         var bH = document.createElement('button');
         bH.type = 'button';
         bH.style.cssText =
-          'flex:1;padding:6px 6px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;' +
+          'flex:1;min-height:48px;padding:8px 8px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:700;' +
           (cur === 'heritage'
             ? 'background:#b45309;color:#fff;border:1px solid #92400e;'
             : 'background:#fffbeb;color:#92400e;border:1px solid #fcd34d;');
         bH.innerHTML = '<span class="vi">Di tích</span><span class="en">Heritage</span>';
+        bH.setAttribute('data-role', 'heritage-' + p.id);
         bH.addEventListener('click', function () {
           placement[p.id] = 'heritage';
           lastPlace = p;
@@ -281,11 +283,12 @@
         var bN = document.createElement('button');
         bN.type = 'button';
         bN.style.cssText =
-          'flex:1;padding:6px 6px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;' +
+          'flex:1;min-height:48px;padding:8px 8px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:700;' +
           (cur === 'nature'
             ? 'background:#0284c7;color:#fff;border:1px solid #0369a1;'
             : 'background:#f0f9ff;color:#0369a1;border:1px solid #7dd3fc;');
         bN.innerHTML = '<span class="vi">Thiên nhiên</span><span class="en">Nature</span>';
+        bN.setAttribute('data-role', 'nature-' + p.id);
         bN.addEventListener('click', function () {
           placement[p.id] = 'nature';
           lastPlace = p;
@@ -318,8 +321,9 @@
         var st = selected
           ? (a.good ? 'background:#16a34a;color:#fff;border:2px solid #15803d;' : 'background:#dc2626;color:#fff;border:2px solid #b91c1c;')
           : 'background:#fff;color:#0f172a;border:1px solid #cbd5e1;';
-        btn.style.cssText = 'padding:8px 10px;border-radius:10px;text-align:left;cursor:pointer;font-size:13px;font-weight:600;' + st;
+        btn.style.cssText = 'min-height:48px;padding:10px 12px;border-radius:10px;text-align:left;cursor:pointer;font-size:16px;font-weight:600;' + st;
         btn.innerHTML = '<span class="vi">' + a.vi + '</span><span class="en">' + a.en + '</span>';
+        btn.setAttribute('data-role', a.id);
         btn.addEventListener('click', function () {
           var idx = picked.indexOf(a.id);
           if (idx === -1) picked.push(a.id);
