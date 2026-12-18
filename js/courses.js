@@ -25,7 +25,7 @@
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 7', en: 'Grade 7 physics' },
       chapters: [
         { title: { vi: 'Mở đầu · Phương pháp học KHTN', en: 'Introduction · How science works' }, ids: ['p7-methods'] },
-        { title: { vi: 'Chương III · Tốc độ', en: 'Chapter III · Speed' }, ids: ['p7-speed', 'p7-braking'] },
+        { title: { vi: 'Chương III · Tốc độ', en: 'Chapter III · Speed' }, ids: ['p7-speed', 'p7-trip-expression', 'p7-braking'] },
         { title: { vi: 'Chương IV · Âm thanh', en: 'Chapter IV · Sound' }, ids: ['p7-sound', 'p7-sound-reflection'] },
         { title: { vi: 'Chương V · Ánh sáng', en: 'Chapter V · Light' }, ids: ['p7-light-shadow', 'p7-reflection'] },
         { title: { vi: 'Chương VI · Từ', en: 'Chapter VI · Magnetism' }, ids: ['p7-magnet', 'p7-compass-walk', 'p7-electromagnet', 'p7-electromagnet-turns'] },
@@ -204,8 +204,8 @@
         { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-community-action', 's3-school-tradition', 's3-school-safety'] },
         { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production', 's3-landmarks'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-animal-parts', 's3-use-wisely'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-breakfast-budget', 's3-circulation', 's3-pulse-count', 's3-nervous', 's3-sleep-hours', 's3-harmful'] },
-        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-directions', 's3-sun-shadow', 's3-day-night', 's3-climate-zones', 's3-climate-temps', 's3-landforms', 's3-mountain-heights'] },
+        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-breakfast-budget', 's3-circulation', 's3-pulse-count', 's3-nervous', 's3-ruler-catch', 's3-sleep-hours', 's3-harmful'] },
+        { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-directions', 's3-sun-shadow', 's3-day-night', 's3-climate-zones', 's3-weather-chance', 's3-climate-temps', 's3-landforms', 's3-mountain-heights'] },
         { title: { vi: 'Chất và năng lượng quanh em (mở rộng)', en: 'Materials and energy around you (extension)' }, ids: ['s3-materials', 's3-states', 's3-heat', 's3-static'] }
       ] },
     { id: 'toan1', grade: 1, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 1', en: 'Grade 1 maths' }, chapters: [{ title: { vi: 'Các số từ 0 đến 10', en: 'Numbers 0 to 10' }, ids: ['m1-numbers-10', 'm1-compare', 'm1-part-whole'] }, { title: { vi: 'Phép cộng, phép trừ trong phạm vi 10', en: 'Adding and subtracting within 10' }, ids: ['m1-add-sub-10'] }] },
