@@ -310,7 +310,9 @@
         { key: "p7-speed-calc", title: { vi: "Tính tốc độ và đổi đơn vị", en: "Calculating speed and converting units" }, count: 2 },
         { key: "p7-speed-graph", title: { vi: "Đọc đồ thị quãng đường – thời gian", en: "Reading distance–time graphs" }, count: 2 },
         { key: "p7-road-safety", title: { vi: "Tốc độ và khoảng cách an toàn", en: "Speed and safe following distance" }, count: 2 },
-        { key: "p7-force-friction", title: { vi: "Lực ma sát có lợi và có hại", en: "Helpful and harmful friction" }, count: 2 }],
+        { key: "p7-force-friction", title: { vi: "Lực ma sát có lợi và có hại", en: "Helpful and harmful friction" }, count: 2 },
+        { key: "p7-te-expr", title: { vi: "Viết quãng đường nhiều chặng bằng biểu thức", en: "Writing a multi-stage distance as an expression" }, count: 2 },
+        { key: "p7-te-value", title: { vi: "Tính quãng đường từ biểu thức", en: "Working out distance from an expression" }, count: 2 }],
       questions: [
     q("p7-method-plan-de1", "find-error", "p7-method-plan", "p7-methods", "Muốn thử nước nóng có làm đường tan nhanh hơn không, An bỏ 10 g đường mịn vào nước nóng và 10 g đường phèn viên vào nước lạnh. An sai ở đâu?", "To test if hot water dissolves sugar faster than cold water, An puts 10 g fine sugar in hot water and 10 g rock sugar in cold water. What is wrong?",
       [
@@ -409,7 +411,39 @@
         o("Ma sát có cả mặt có ích giúp đi lại và phanh xe", "Friction is also useful for walking and braking", "Không có ma sát nghỉ và ma sát bám đường, người không thể bước đi, xe không thể tiến tới hay dừng lại an toàn.", "Without useful friction, people could not walk and vehicles could neither accelerate nor brake safely.", true),
         o("Bình nói đúng vì ma sát luôn làm mòn lốp và tốn sức", "Binh is right; friction always wears tires and wastes effort", "Ma sát có mặt có hại (làm mòn trục, cản chuyển động) nhưng cũng rất có ích (giúp bước đi, cầm nắm, phanh xe).", "Friction causes wear, yet it is essential for walking, gripping objects, and braking safely.")], // lỗi: chỉ nhìn mặt có hại của ma sát
       "Lực ma sát có thể có hại (gây mài mòn, cản trở) nhưng cũng rất có ích (giúp đi bộ, bám đường, phanh xe an toàn).",
-      "Friction can be harmful (wear) but is also vital (walking, road grip, and safe braking).")] },
+      "Friction can be harmful (wear) but is also vital (walking, road grip, and safe braking)."),
+    q("p7-te-expr-de1", "explain", "p7-te-expr", "p7-trip-expression", "Bạn Hoà đạp xe x km/h trong 20 phút rồi chạy bộ 8 km/h trong 15 phút (giả sử). Biểu thức nào là tổng quãng đường (km)?", "Hoa cycles at x km/h for 20 minutes, then jogs at 8 km/h for 15 minutes (assumed). Which expression is the total distance in km?",
+      [
+        o("x · 1/3 + 2", "x · 1/3 + 2", "Đúng: 20 phút = 1/3 giờ nên chặng 1 là x · 1/3 km; chặng 2 là 8 · 1/4 = 2 km.", "Right: 20 minutes = 1/3 hour, so leg 1 is x · 1/3 km; leg 2 is 8 · 1/4 = 2 km.", true),
+        o("20x + 120", "20x + 120", "Nhân thẳng với số phút: phải đổi phút ra giờ trước vì tốc độ tính theo km/h.", "This multiplies by minutes; convert minutes to hours first because speed is in km/h.", false),
+        o("(x + 8) · 35", "(x + 8) · 35", "Cộng hai tốc độ rồi nhân tổng thời gian chỉ đúng khi hai chặng có cùng tốc độ, và vẫn chưa đổi phút ra giờ.", "Adding the speeds and multiplying by total time is wrong for different speeds, and minutes are still not converted.", false),
+        o("x + 8", "x + 8", "Đây là tổng hai tốc độ, không phải quãng đường.", "This is the sum of two speeds, not a distance.", false)],
+      "Quãng đường mỗi chặng = tốc độ × thời gian tính bằng giờ; đổi 20 phút = 1/3 h và 15 phút = 1/4 h rồi cộng hai chặng.",
+      "Each leg's distance = speed × time in hours; convert 20 min = 1/3 h and 15 min = 1/4 h, then add the legs."),
+    q("p7-te-expr-de2", "find-error", "p7-te-expr", "p7-trip-expression", "Hai chặng đi xe máy với cùng tốc độ y km/h, chặng đầu 0,4 h, chặng sau 0,6 h. Nga thu gọn tổng quãng đường thành 0,24y. Nga sai ở đâu?", "Two motorbike legs at the same speed y km/h take 0.4 h and 0.6 h. Nga simplifies the total distance to 0.24y. What is wrong?",
+      [
+        o("Phải viết riêng từng chặng, không thu gọn được", "Each leg must stay separate; it cannot be simplified", "Hai hạng tử 0,4y và 0,6y đồng dạng nên thu gọn được.", "0.4y and 0.6y are like terms, so they can be combined.", false),
+        o("Nhân hai hệ số thay vì cộng: 0,4y + 0,6y = y", "She multiplied the coefficients instead of adding: 0.4y + 0.6y = y", "Đúng: cộng hạng tử đồng dạng thì cộng hệ số, 0,4 + 0,6 = 1, nên tổng là y km.", "Right: adding like terms adds the coefficients, 0.4 + 0.6 = 1, so the total is y km.", true),
+        o("Phải đổi 0,4 h và 0,6 h ra phút trước", "0.4 h and 0.6 h must first be turned into minutes", "Tốc độ tính theo km/h nên để thời gian theo giờ là đúng.", "Speed is in km/h, so time in hours is already right.", false),
+        o("Tổng quãng đường phải là y + 1", "The total must be y + 1", "Cộng thêm 1 là cộng thời gian vào quãng đường, sai đơn vị.", "Adding 1 mixes time into distance, which mixes units.", false)],
+      "Hai chặng cùng tốc độ y cho hai hạng tử đồng dạng 0,4y và 0,6y; cộng hệ số được 1 · y = y km.",
+      "Two legs at the same speed y give like terms 0.4y and 0.6y; adding coefficients gives 1 · y = y km."),
+    q("p7-te-value-de1", "compute", "p7-te-value", "p7-trip-expression", "Quãng đường một chuyến đi là s = 0,5v + 3 (km), v là tốc độ xe đạp (km/h). Tính s khi v = 14 (giả sử).", "A trip's distance is s = 0.5v + 3 (km), where v is the cycling speed (km/h). Find s when v = 14 (assumed).",
+      [
+        o("17 km", "17 km", "Đây là 14 + 3: quên nhân 0,5 với v.", "This is 14 + 3: the 0.5 multiplying v was forgotten.", false),
+        o("8,5 km", "8.5 km", "Đây là 0,5 · (14 + 3): nhân 0,5 cả số 3, sai thứ tự phép tính.", "This is 0.5 · (14 + 3): the 3 was halved too, which is the wrong order.", false),
+        o("10 km", "10 km", "Đúng: 0,5 · 14 + 3 = 7 + 3 = 10 km.", "Right: 0.5 · 14 + 3 = 7 + 3 = 10 km.", true),
+        o("7 km", "7 km", "Đây mới là chặng đạp xe; còn phải cộng 3 km chặng sau.", "That is only the cycling leg; the other 3 km still has to be added.", false)],
+      "Thay v = 14 vào biểu thức, nhân trước cộng sau: 0,5 · 14 = 7, rồi 7 + 3 = 10 km.",
+      "Put v = 14 into the expression, multiply before adding: 0.5 · 14 = 7, then 7 + 3 = 10 km."),
+    q("p7-te-value-de2", "real-world", "p7-te-value", "p7-trip-expression", "Từ nhà tới chỗ cắm trại, xe buýt chạy 30 km/h trong t giờ, rồi đi bộ thêm 2 km. Nếu t = 1,2 (giả sử), cả chuyến dài bao nhiêu km?", "From home to the campsite, a bus goes 30 km/h for t hours, then you walk another 2 km. If t = 1.2 (assumed), how long is the whole trip?",
+      [
+        o("32 km", "32 km", "Đây là 30 + 2: quên nhân 30 với t.", "This is 30 + 2: the 30 was not multiplied by t.", false),
+        o("36 km", "36 km", "Đây mới là chặng xe buýt 30 · 1,2; còn 2 km đi bộ.", "That is only the bus leg 30 · 1.2; the 2 km walk is missing.", false),
+        o("38,4 km", "38.4 km", "Đây là 30 · 1,2 + 2 · 1,2: nhân cả chặng đi bộ với t, nhưng chặng đi bộ đã cho sẵn 2 km.", "This is 30 · 1.2 + 2 · 1.2: the walk was multiplied by t, but it is already 2 km.", false),
+        o("38 km", "38 km", "Đúng: s = 30t + 2 = 30 · 1,2 + 2 = 36 + 2 = 38 km.", "Right: s = 30t + 2 = 30 · 1.2 + 2 = 36 + 2 = 38 km.", true)],
+      "Viết s = 30t + 2 rồi thay t = 1,2: 30 · 1,2 = 36, cộng 2 được 38 km.",
+      "Write s = 30t + 2, then put t = 1.2: 30 · 1.2 = 36, plus 2 gives 38 km.")] },
     { id: "on-ly7-am", title: { vi: "Ôn tập · Âm thanh", en: "Review · Sound" }, goal: GOAL,
       reviews: ["p7-sound","p7-sound-reflection"],
       levels: [

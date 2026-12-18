@@ -62,6 +62,8 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 2 | — | 4 |
 | Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 9 | 2 | HK1×2 | 10 |
 | Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 2 | HK1×1 | 7 |
+| Chương III · Tốc độ | p7-trip-expression | `p7-te-expr` viết và thu gọn biểu thức quãng đường nhiều chặng | 7 | 2 | — | 8 |
+| Chương III · Tốc độ | p7-trip-expression | `p7-te-value` tính giá trị biểu thức quãng đường, đổi phút ra giờ | 3 | 2 | — | 4 |
 | Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 16 | 2 | HK1×1 | 17 |
 | Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 2 | HK1×2 | 11 |
 | Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 2 | — | 7 |
@@ -81,7 +83,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 2 | — | 5 |
 | Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 2 | — | 17 |
 
-22 kỹ năng, 176 câu bài đã gắn kỹ năng.
+24 kỹ năng, 186 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -90,7 +92,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
 | K7-MODAU-1 | Mở đầu | Mở đầu | 5 | `p7-method-plan`, `p7-method-data` | 17 | — |
-| K7-TOCDO-1 | Tốc độ | Tốc độ chuyển động; Đo tốc độ; Đồ thị quãng đường – thời gian | 6 | `p7-speed-calc`, `p7-speed-graph`, `p7-road-safety` | 33 | — |
+| K7-TOCDO-1 | Tốc độ | Tốc độ chuyển động; Đo tốc độ; Đồ thị quãng đường – thời gian | 6 | `p7-speed-calc`, `p7-speed-graph`, `p7-te-expr`, `p7-te-value`, `p7-road-safety` | 43 | — |
 | K7-AMTHANH-1 | Âm thanh | Mô tả sóng âm; Độ to và độ cao của âm; Phản xạ âm | 8 | `p7-sound-travel`, `p7-sound-pitch`, `p7-echo`, `p7-noise` | 34 | — |
 | K7-ANHSANG-1 | Ánh sáng | Ánh sáng, tia sáng; Sự phản xạ ánh sáng; Ảnh của vật tạo bởi gương phẳng | 8 | `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror` | 32 | — |
 | K7-TU-1 | Từ | Nam châm; Từ trường (Trường từ); Từ trường Trái Đất; Nam châm điện | 11 | `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles` | 33 | — |

@@ -68,9 +68,9 @@ function findAll(n, pred, out = []) {
 
 test('s3-ruler-catch: pure model readMm, best, diffMm and check', () => {
   assert.equal(m.readMm(13, 5), 135);
-  assert.equal(m.readMm(22, 5), 225);
+  assert.equal(m.readMm(20, 8), 208);
   assert.equal(m.best(m.trials), 135);
-  assert.equal(m.diffMm(225, 135), 90);
+  assert.equal(m.diffMm(208, 142), 66);
   assert.equal(m.check({ kind: 'read', cm: 13, mm: 5 }, 135), true);
   assert.equal(m.check({ kind: 'read', cm: 13, mm: 5 }, 18), false);
   assert.equal(m.check({ kind: 'best', list: m.trials }, 135), true);
@@ -110,13 +110,16 @@ test('s3-ruler-catch: widget runs in fake DOM, hides answers at start, SVG font 
   assert.ok(texts.length >= 6);
   texts.forEach((t) => assert.ok(Number(t.attrs['font-size']) >= 18, 'widget SVG font-size >= 18'));
 
-  // Rule 31: initial state must not leak 135 mm or 90 mm
+  // Rule 31: initial state must not leak 135 mm or 66 mm
   const readout = findAll(host, (n) => n.className === 's3rc-card')[0];
   assert.ok(!readout.textContent.includes('135'), 'must not leak 135 mm before check-read');
-  assert.ok(!readout.textContent.includes('90'), 'must not leak 90 mm before check-faster');
+  assert.ok(!readout.textContent.includes('66'), 'must not leak 66 mm before check-faster');
 
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-catch'] === '1')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-trial'] === '3')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-catch'] === '1')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-mode'] === 'tired')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-catch'] === '1')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q1'] === '135')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q2'] === 'alert')[0].click();
 

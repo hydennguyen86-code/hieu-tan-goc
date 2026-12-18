@@ -199,14 +199,14 @@
               text: { vi: 'Phân biệt rõ **chắc chắn, có thể, không thể** theo khí hậu thật.', en: 'Sort **certain, possible, impossible** using real climate facts.' } }
           ] },
           { type: 'check', question: { id: 's3wc-c1', type: 'mcq',
-            prompt: { vi: 'Hàng "Mưa" trên bảng kiểm đếm có 3 bó 5 gạch và 1 gạch lẻ. Có bao nhiêu ngày mưa?', en: 'The "Rain" row has 3 bundles of 5 strokes plus 1 extra stroke. How many rainy days is that?' },
+            prompt: { vi: 'Ở một tháng khác (giả sử), hàng "Mưa" có 3 bó 5 gạch và 3 gạch lẻ. Có bao nhiêu ngày mưa?', en: 'In another assumed month, the "Rain" row has 3 bundles of 5 strokes plus 3 extra strokes. How many rainy days?' },
             options: [
-              { text: { vi: '16 ngày', en: '16 days' }, correct: true, feedback: { vi: 'Đúng! 5 + 5 + 5 + 1 = 16 ngày.', en: 'Right! 5 + 5 + 5 + 1 = 16 days.' } },
+              { text: { vi: '18 ngày', en: '18 days' }, correct: true, feedback: { vi: 'Đúng! 5 + 5 + 5 + 3 = 18 ngày.', en: 'Right! 5 + 5 + 5 + 3 = 18 days.' } },
+              { text: { vi: '15 ngày', en: '15 days' }, feedback: { vi: '3 bó là 15 ngày, con nhớ cộng thêm 3 gạch lẻ bên cạnh.', en: '3 bundles make 15 days; add the 3 extra strokes.' } },
               { text: { vi: '13 ngày', en: '13 days' }, feedback: { vi: 'Mỗi bó có gạch chéo là 5 ngày chứ không phải 4 ngày nhé.', en: 'Each crossed bundle is 5 days, not 4.' } },
-              { text: { vi: '15 ngày', en: '15 days' }, feedback: { vi: '3 bó là 15 ngày, con nhớ cộng thêm 1 gạch lẻ bên cạnh.', en: '3 bundles make 15 days; add the 1 extra stroke.' } },
-              { text: { vi: '20 ngày', en: '20 days' }, feedback: { vi: '20 ngày phải là 4 bó 5 gạch; ở đây chỉ có 3 bó và 1 gạch.', en: '20 days needs 4 bundles of 5; here there are 3 bundles plus 1.' } }
+              { text: { vi: '20 ngày', en: '20 days' }, feedback: { vi: '20 ngày phải là 4 bó 5 gạch; ở đây chỉ có 3 bó và 3 gạch.', en: '20 days needs 4 bundles of 5; here there are 3 bundles plus 3.' } }
             ],
-            explain: { vi: '3 bó 5 gạch là 15 ngày, cộng 1 gạch lẻ được 16 ngày.', en: '3 bundles of 5 make 15, plus 1 equals 16 days.' } } },
+            explain: { vi: '3 bó 5 gạch là 15 ngày, cộng 3 gạch lẻ được 18 ngày.', en: '3 bundles of 5 make 15, plus 3 equals 18 days.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Cẩn thận nhé:** "Ít khi xảy ra" vẫn là **có thể**. Chỉ dùng **không thể** khi sự kiện không bao giờ xảy ra được.',
             en: '**Watch out:** "Rarely happens" is still **possible**. Use **impossible** only when an event can never happen.'
@@ -355,12 +355,12 @@
             back: { vi: 'Để đếm nhẩm theo 5, 10, 15, 20 thật nhanh và ít bị đếm sót.', en: 'So we can skip-count by 5s quickly and avoid miscounting.' } },
           { id: 's3wc-r2', front: { vi: 'Hôm qua mưa to thì nói "ngày mai chắc chắn mưa" đúng hay sai?', en: 'If it rained heavily yesterday, is "tomorrow is certain to rain" right?' },
             back: { vi: 'Sai. Thời tiết thay đổi từng ngày nên ngày mai có mưa chỉ là "có thể".', en: 'Wrong. Weather changes daily, so rain tomorrow is only "possible".' } },
-          { id: 's3wc-r3', front: { vi: '"Ít khi xảy ra" và "không thể xảy ra" khác nhau thế nào?', en: 'How do "rarely happens" and "impossible" differ?' },
-            back: { vi: '"Ít khi" vẫn xảy ra được nên thuộc mức "có thể"; "không thể" là không bao giờ xảy ra.', en: '"Rarely" can still happen so it is "possible"; "impossible" can never happen.' } },
+          { id: 's3wc-r3', front: { vi: 'Vào mùa khô ít mưa, nói "mùa khô không thể có mưa" đúng hay sai?', en: 'During dry season with rare showers, is "rain is impossible in dry season" right?' },
+            back: { vi: 'Sai. Mùa khô vẫn có thể có mưa trái mùa; chỉ dùng "không thể" khi không bao giờ xảy ra.', en: 'Wrong. Dry season can still get rare showers; "impossible" means never.' } },
           { id: 's3wc-r4', front: { vi: 'Vì sao tuyết rơi tháng 7 ở TP Hồ Chí Minh là sự kiện "không thể"?', en: 'Why is July snow in Ho Chi Minh City "impossible"?' },
             back: { vi: 'Vì TP Hồ Chí Minh nằm ở đới nóng (nhiệt đới), trời ấm nóng quanh năm.', en: 'Because Ho Chi Minh City is in the hot tropical zone and stays warm year-round.' } },
-          { id: 's3wc-r5', front: { vi: 'Bảng có 19 ngày nắng và 4 ngày mưa. Muốn biết nắng nhiều hơn mưa mấy ngày, ta tính thế nào?', en: 'A table has 19 sunny days and 4 rainy days. How do you find how many more sunny days?' },
-            back: { vi: 'Lấy số ngày nắng trừ số ngày mưa: 19 − 4 = 15 ngày.', en: 'Subtract rainy days from sunny days: 19 − 4 = 15 days.' } }
+          { id: 's3wc-r5', front: { vi: 'Bảng có 22 ngày nắng và 5 ngày mưa. Muốn biết nắng nhiều hơn mưa mấy ngày, ta tính thế nào?', en: 'A table has 22 sunny days and 5 rainy days. How do you find how many more sunny days?' },
+            back: { vi: 'Lấy số ngày nắng trừ số ngày mưa: 22 − 5 = 17 ngày.', en: 'Subtract rainy days from sunny days: 22 − 5 = 17 days.' } }
         ]
       }
     }

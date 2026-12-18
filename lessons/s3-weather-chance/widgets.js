@@ -78,22 +78,22 @@
     host.appendChild(wrap);
 
     const COLORS = {
-      rain: { bg: '#dbeafe', bd: '#2563eb', tx: '#1d4ed8', vi: 'Mưa', en: 'R' },
-      cloud: { bg: '#e2e8f0', bd: '#64748b', tx: '#334155', vi: 'Mây', en: 'C' },
-      sun: { bg: '#fef3c7', bd: '#d97706', tx: '#92400e', vi: 'Nắng', en: 'S' }
+      rain: { bg: '#dbeafe', bd: '#2563eb', tx: '#1d4ed8', vi: 'Mưa', en: 'Rain' },
+      cloud: { bg: '#e2e8f0', bd: '#64748b', tx: '#334155', vi: 'Mây', en: 'Cloud' },
+      sun: { bg: '#fef3c7', bd: '#d97706', tx: '#92400e', vi: 'Nắng', en: 'Sun' }
     };
 
     function drawCalendar() {
       ui.clear(stage);
-      const svg = S.el('svg', { viewBox: '0 0 560 320', role: 'img', 'aria-label': '30-day July weather calendar' });
-      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 548, height: 308, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(280, 30, { vi: 'Lịch thời tiết 30 ngày tháng 7 (giả sử)', en: '30-day July weather log (assumed)' }, { size: 22, weight: 700, fill: '#0f172a' }));
+      const svg = S.el('svg', { viewBox: '0 0 600 400', role: 'img', 'aria-label': '30-day July weather calendar' });
+      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 588, height: 388, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(S.biText(300, 32, { vi: 'Lịch 30 ngày tháng 7', en: 'July: 30 days' }, { size: 27, weight: 700, fill: '#0f172a' }));
 
-      const cols = 6;
-      const cellW = 84;
-      const cellH = 44;
-      const x0 = 28;
-      const y0 = 64;
+      const cols = 5;
+      const cellW = 108;
+      const cellH = 46;
+      const x0 = 16;
+      const y0 = 72;
       DAYS.forEach((kind, i) => {
         const r = Math.floor(i / cols);
         const c = i % cols;
@@ -108,16 +108,12 @@
           'stroke-width': active ? 2 : 1,
           opacity: active ? 1 : 0.35
         }));
-        const tx = S.el('text', {
-          x: x + cellW / 2,
-          y: y + 29,
-          'text-anchor': 'middle',
-          'font-size': 18,
-          'font-weight': 700,
-          fill: active ? st.tx : '#94a3b8'
+        ['vi', 'en'].forEach((lang) => {
+          const t = S.el('text', { x: x + cellW / 2, y: y + 32, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700,
+            fill: active ? st.tx : '#94a3b8', class: lang === 'vi' ? 'vi' : 'en en-swap' });
+          t.textContent = st[lang];
+          svg.appendChild(t);
         });
-        tx.textContent = (i + 1) + '·' + st.vi;
-        svg.appendChild(tx);
       });
       stage.appendChild(svg);
     }

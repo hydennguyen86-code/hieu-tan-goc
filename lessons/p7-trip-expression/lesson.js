@@ -18,7 +18,7 @@
   }
   function cross(x, y) { return '<path d="M' + x + ',' + y + ' l16,16 M' + (x + 16) + ',' + y + ' l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
 
-  /* Hook figure: Bike 15 km/h for 0,8 h + Walk 5 km/h for 0,2 h (assumed) */
+  /* Hook figure: Bike 15 km/h for 0,8 h + Walk 5 km/h for 12 min (assumed) */
   var figHook = card(
     '<rect x="12" y="12" width="218" height="220" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(121, 44, 'Chặng 1: Đạp xe', 'Stage 1: Cycling', 19, BLUE) +
@@ -27,16 +27,16 @@
     '<rect x="242" y="12" width="146" height="220" rx="14" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
     B(315, 44, 'Chặng 2: Bộ', 'Stage 2: Walk', 18, GREEN) +
     F(315, 128, '5 km/h', GREEN, 22) +
-    B(315, 168, 'trong 0,2 h', 'for 0.2 h', 19, INK), 246);
+    B(315, 168, '12 phút', '12 min', 19, INK), 246);
 
-  /* Why figure 1: Building s = vt + 1 (12 min = 0,2 h) */
+  /* Why figure 1: Building s = vt + 1 (12 min = 0,2 h) and evaluating at v = 14, t = 0,5 -> 8 km */
   var picExpr = card(
     '<rect x="12" y="12" width="376" height="106" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(200, 38, 'Chặng 1: v·t | Chặng 2: 5·0,2 = 1', 'Stage 1: v·t | Stage 2: 5·0.2 = 1', 18, BLUE) +
     F(200, 98, 's = vt + 1 (km)', INK, 21) +
     '<rect x="12" y="130" width="376" height="114" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(200, 158, 'v = 15, t = 0,8 → s = 13 km', 'v = 15, t = 0.8 → s = 13 km', 18, ORANGE) +
-    B(200, 206, 'v_tb = 13 : 1 = 13 km/h', 'v_avg = 13 / 1 = 13 km/h', 18, INK), 258);
+    B(200, 158, 'Thay v = 14, t = 0,5 (giả sử)', 'Set v = 14, t = 0.5 (assumed)', 18, ORANGE) +
+    B(200, 206, 's = 14 · 0,5 + 1 = 8 km', 's = 14 · 0.5 + 1 = 8 km', 18, INK), 258);
 
   /* Why figure 2: Like terms vs unlike terms + min -> h */
   var picLike = card(
@@ -58,14 +58,14 @@
     F(298, 124, '8 km/h', GREEN, 21) +
     B(298, 162, 'trong 15 phút', 'for 15 min', 18, INK), 222);
 
-  /* Apply figure: Field trip bus 40 km/h for t = 1,5 h + walk 4 km/h for 30 min (0,5 h) */
+  /* Apply figure: Field trip bus 40 km/h for 1 h 30 min + electric shuttle w km/h for 30 min */
   var figApply = card(
     '<rect x="12" y="12" width="376" height="222" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     '<rect x="12" y="12" width="376" height="58" rx="10" fill="' + FILL.blue + '"/>' +
     B(200, 36, 'Chuyến dã ngoại 2 chặng (giả sử)', '2-stage field trip (assumed)', 18, BLUE) +
     seg(12, 70, 388, 70, BLUE, 2) + seg(12, 152, 388, 152, '#cbd5e1', 1.5) +
-    B(200, 92, 'Chặng 1: Xe buýt 40 km/h · 1,5 h', 'Stage 1: Bus 40 km/h · 1.5 h', 18, BLUE) +
-    B(200, 174, 'Chặng 2: Đi bộ 4 km/h · 0,5 h', 'Stage 2: Walk 4 km/h · 0.5 h', 18, GREEN), 248);
+    B(200, 92, 'Chặng 1: Xe buýt 40 km/h · 1 h 30 ph', 'Stage 1: Bus 40 km/h · 1 h 30 min', 18, BLUE) +
+    B(200, 174, 'Chặng 2: Xe điện w km/h · 30 phút', 'Stage 2: Shuttle w km/h · 30 min', 18, GREEN), 248);
 
   /* Summary concept map (480 x 620) */
   var figMap = (function () {
@@ -82,9 +82,9 @@
     s += cell(10, 322, PURPLE) + B(122, 362, 'Thu gọn đồng dạng', 'Like terms', 18, PURPLE) +
       B(122, 418, '0,5v + 0,3v = 0,8v', '0.5v + 0.3v = 0.8v', 18, GREEN) +
       B(122, 474, 'Khác biến để nguyên', 'Keep unlike terms', 18, RED);
-    s += cell(245, 322, ORANGE) + B(357, 362, 'Tốc độ trung bình', 'Average speed', 18, ORANGE) +
-      B(357, 418, 'v_tb = s : t (tổng)', 'v_avg = total s / t', 18, ORANGE) +
-      B(357, 474, 'Khác (v1 + v2) : 2', 'Not (v1 + v2) / 2', 18, RED);
+    s += cell(245, 322, ORANGE) + B(357, 362, 'Thay số nhiều biến', 'Evaluate variables', 18, ORANGE) +
+      B(357, 418, 'Thay đúng v, w (km/h)', 'Plug exact v, w', 18, ORANGE) +
+      B(357, 474, 'Nhân trước, cộng sau', 'Multiply then add', 18, INK);
     s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
       cross(38, 569) + B(258, 572, 'Quên đổi phút → giờ sai 60 lần!', 'Skipping min→h is off 60×!', 18, RED);
     return s + '</svg>';
@@ -97,22 +97,22 @@
     B(200, 134, 'Thay (v, t) tính giá trị ngay', 'Substitute (v, t) to evaluate', 18, INK), 210);
   var kpLike = card(B(200, 64, 'Thu gọn khi cùng biến tốc độ', 'Combine terms with same speed var', 18, PURPLE) +
     B(200, 134, '0,5v + 0,3v = 0,8v', '0.5v + 0.3v = 0.8v', 18, INK), 210);
-  var kpAvg = card(B(200, 64, 'v_tb = s_tổng : t_tổng', 'v_avg = total s / total t', 18, ORANGE) +
-    B(200, 134, 'Không phải trung bình cộng hai v', 'Not the simple mean of two speeds', 18, INK), 210);
+  var kpEval = card(B(200, 64, 'Biểu thức nhiều biến: thay đúng chữ', 'Multi-variable: match each letter', 18, ORANGE) +
+    B(200, 134, 'Đổi phút ra giờ trước khi thay', 'Convert minutes to hours first', 18, INK), 210);
 
   KL.registerLesson({
     id: 'p7-trip-expression',
     version: 1,
     minutes: 25,
     summary: {
-      vi: 'Đạp xe v km/h trong t giờ rồi đi bộ thêm một đoạn: viết tổng quãng đường bằng biểu thức thế nào và vì sao v_tb không phải trung bình cộng?',
-      en: 'Cycle at v km/h for t hours then walk: how do you write total distance as an expression, and why is average speed not a simple mean?'
+      vi: 'Đạp xe v km/h trong t giờ rồi đi bộ thêm một chặng: đổi phút sang giờ, lập biểu thức quãng đường và thu gọn hạng tử đồng dạng.',
+      en: 'Cycle at v km/h for t hours then walk: convert minutes to hours, build a total-distance expression, and combine like terms.'
     },
 
     terms: [
       { vi: 'biểu thức đại số', en: 'algebraic expression', note: { vi: 'biểu thức chứa chữ đại diện cho số như vt + 1 để tính cho mọi cặp (v, t)', en: 'an expression with variables like vt + 1 covering any (v, t)' } },
       { vi: 'hạng tử đồng dạng', en: 'like terms', note: { vi: 'các hạng tử có cùng phần biến (như 0,5v và 0,3v) nên cộng được hệ số', en: 'terms sharing the same variable part (e.g. 0.5v and 0.3v) whose coefficients add' } },
-      { vi: 'tốc độ trung bình', en: 'average speed', note: { vi: 'tổng quãng đường chia tổng thời gian cả chuyến: v_tb = s_tổng : t_tổng', en: 'total distance divided by total time for the whole trip' } }
+      { vi: 'đồng nhất đơn vị', en: 'matching units', note: { vi: 'đổi thời gian từ phút sang giờ trước khi nhân với tốc độ km/h', en: 'converting minutes to hours before multiplying by speed in km/h' } }
     ],
 
     videos: [
@@ -126,8 +126,8 @@
         title: { vi: 'KHTN 7: Tốc độ chuyển động (bài giảng 2)', en: 'Science 7: speed of motion (2)' },
         url: 'https://www.youtube.com/watch?v=knLmrwxE60o' },
       { kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Bài toán tốc độ trung bình nhiều chặng (tiếng Anh)', en: 'Average speed multi stage word problems algebra' },
-        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('average speed multi stage word problems algebra') },
+        title: { vi: 'Bài toán biểu thức quãng đường nhiều chặng (tiếng Anh)', en: 'Multi stage distance rate time algebra expressions' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('multi stage distance rate time algebra expressions') },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Thu gọn hạng tử đồng dạng lớp 7 (tiếng Anh)', en: 'Combining like terms distance rate time grade 7' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('combining like terms distance rate time grade 7') }
@@ -136,23 +136,23 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Minh đạp xe 15 km/h trong 0,8 h rồi đi bộ 5 km/h trong 0,2 h (giả sử). Minh nhẩm: "Trung bình cộng của 15 và 5 là 10, nên tốc độ trung bình cả chuyến là 10 km/h."',
-          en: 'Minh cycles at 15 km/h for 0.8 h then walks at 5 km/h for 0.2 h (assumed). Minh says: "The mean of 15 and 5 is 10, so average speed is 10 km/h."'
+          vi: 'Minh đạp xe 15 km/h trong 0,8 h rồi đi bộ 5 km/h trong 12 phút (giả sử). Minh bấm máy: "15 · 0,8 + 5 · 12 = 72 km, sao dài bất ngờ thế nhỉ?"',
+          en: 'Minh cycles at 15 km/h for 0.8 h then walks at 5 km/h for 12 min (assumed). Minh computes "15 · 0.8 + 5 · 12 = 72 km" and wonders why it is so huge.'
         },
         figure: {
           svg: figHook,
-          alt: { vi: 'Chuyến đi 2 chặng giả sử: Đạp xe 15 km/h trong 0,8 h và đi bộ 5 km/h trong 0,2 h.', en: 'Assumed 2-stage trip: Cycling 15 km/h for 0.8 h and walking 5 km/h for 0.2 h.' }
+          alt: { vi: 'Chuyến đi 2 chặng giả sử: Đạp xe 15 km/h trong 0,8 h và đi bộ 5 km/h trong 12 phút.', en: 'Assumed 2-stage trip: Cycling 15 km/h for 0.8 h and walking 5 km/h for 12 min.' }
         },
-        prompt: { vi: 'Theo con, cách tính tốc độ trung bình của Minh đúng hay sai?', en: 'Is Minh’s average speed calculation right or wrong?' },
+        prompt: { vi: 'Theo con, kết quả 72 km của Minh đúng hay sai?', en: 'Is Minh’s 72 km total distance right or wrong?' },
         options: [
-          { text: { vi: 'Sai, phải tính 13 km : 1 h = 13 km/h', en: 'Wrong, compute 13 km / 1 h = 13 km/h' } },
-          { text: { vi: 'Đúng, luôn lấy trung bình cộng (15 + 5) : 2', en: 'Right, always take the mean (15 + 5) / 2' } },
-          { text: { vi: 'Sai, phải cộng hai tốc độ thành 20 km/h', en: 'Wrong, add both speeds to get 20 km/h' } }
+          { text: { vi: 'Sai, phải đổi 12 phút = 0,2 h → 13 km', en: 'Wrong, convert 12 min = 0.2 h -> 13 km' } },
+          { text: { vi: 'Đúng, cứ nhân tốc độ với số phút ghi trên đề', en: 'Right, multiply speed directly by minutes' } },
+          { text: { vi: 'Sai, phải cộng 15 + 5 rồi nhân với 12', en: 'Wrong, add 15 + 5 then multiply by 12' } }
         ],
         answer: 0,
         reveal: {
-          vi: '**Sai!** Tổng quãng đường là 15 · 0,8 + 5 · 0,2 = 13 km, tổng thời gian là 0,8 + 0,2 = 1 h → tốc độ trung bình là **13 km/h**.',
-          en: '**Wrong!** Total distance is 15 · 0.8 + 5 · 0.2 = 13 km in 1 h -> average speed is **13 km/h**.'
+          vi: '**Sai!** Tốc độ là km/h nên phải đổi 12 phút = 0,2 h. Chặng 1 dài 15 · 0,8 = 12 km, chặng 2 dài 5 · 0,2 = 1 km → tổng là **13 km**.',
+          en: '**Wrong!** Speed is in km/h, so 12 min = 0.2 h. Stage 1 is 15 · 0.8 = 12 km, Stage 2 is 5 · 0.2 = 1 km -> total is **13 km**.'
         }
       },
 
@@ -166,7 +166,7 @@
           { id: 'try-v', auto: true, text: { vi: 'Thử đổi tốc độ đạp xe v sang một mức mới.', en: 'Change cycling speed v to a new value.' } },
           { id: 'try-t', auto: true, text: { vi: 'Thử đổi thời gian đạp xe t sang một mức mới.', en: 'Change cycling time t to a new value.' } },
           { id: 'check-eval', auto: true, text: { vi: 'Tính đúng tổng quãng đường s = vt + 1 tại v = 18 km/h, t = 0,5 h.', en: 'Evaluate s = vt + 1 at v = 18 km/h, t = 0.5 h.' } },
-          { id: 'check-avg', auto: true, text: { vi: 'Tính đúng tốc độ trung bình cả chuyến tại v = 15 km/h, t = 0,8 h.', en: 'Find the trip average speed at v = 15 km/h, t = 0.8 h.' } }
+          { id: 'check-avg', auto: true, text: { vi: 'Tính đúng tốc độ trung bình cả chuyến tại v = 12 km/h, t = 0,8 h.', en: 'Find the trip average speed at v = 12 km/h, t = 0.8 h.' } }
         ]
       },
 
@@ -177,7 +177,7 @@
             en: 'Combining s = v · t for each stage gives one algebraic expression that works for any speed and time.'
           } },
           { type: 'chain', title: { vi: 'Lập biểu thức và thu gọn đồng dạng', en: 'Building and simplifying trip expressions' }, items: [
-            { svg: picExpr, alt: { vi: 'Lập s = vt + 1 (12 phút = 0,2 h), thay v = 15, t = 0,8 được 13 km và v_tb = 13 km/h.', en: 'Build s = vt + 1 (12 min = 0.2 h); at v = 15, t = 0.8 get 13 km and v_avg = 13 km/h.' },
+            { svg: picExpr, alt: { vi: 'Lập s = vt + 1 (12 phút = 0,2 h), thay v = 14, t = 0,5 được 8 km.', en: 'Build s = vt + 1 (12 min = 0.2 h); at v = 14, t = 0.5 get 8 km.' },
               text: { vi: 'Đổi **12 phút = 0,2 h** trước khi nhân: 5 · 0,2 = 1 km → **s = vt + 1**.', en: 'Convert **12 min = 0.2 h** first: 5 · 0.2 = 1 km → **s = vt + 1**.' } },
             { svg: picLike, alt: { vi: 'Cùng biến 0,5v + 0,3v = 0,8v; khác biến 0,5v + 0,3w giữ nguyên; đổi 12 ph = 0,2 h, 30 ph = 0,5 h.', en: 'Same variable 0.5v + 0.3v = 0.8v; unlike 0.5v + 0.3w stays; 12 min = 0.2 h, 30 min = 0.5 h.' },
               text: { vi: 'Chỉ **thu gọn hạng tử đồng dạng** khi hai chặng dùng chung biến tốc độ.', en: 'Only **combine like terms** when both stages share the same speed variable.' } }
@@ -210,7 +210,7 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: đổi phút sang giờ, lập biểu thức s = vt + 1, thu gọn đồng dạng, tốc độ trung bình s_tổng : t_tổng.', en: 'Four-box map: minutes to hours, build s = vt + 1, combine like terms, average speed = total s / total t.' },
+          alt: { vi: 'Sơ đồ 4 ô: đổi phút sang giờ, lập biểu thức s = vt + 1, thu gọn đồng dạng, thay số nhiều biến.', en: 'Four-box map: minutes to hours, build s = vt + 1, combine like terms, evaluate multiple variables.' },
           caption: { vi: 'Tóm tắt lập, thu gọn và tính giá trị biểu thức quãng đường nhiều chặng.', en: 'Summary of writing, simplifying, and evaluating multi-stage trip expressions.' }
         },
         keyPoints: [
@@ -220,8 +220,8 @@
             text: { vi: 'Tính s = v·t từng chặng rồi cộng thành biểu thức.', en: 'Compute s = v·t per stage and sum into an expression.' } },
           { svg: kpLike, alt: { vi: 'Thu gọn khi cùng biến tốc độ.', en: 'Combine terms with same speed variable.' },
             text: { vi: 'Chỉ thu gọn hạng tử đồng dạng cùng phần biến.', en: 'Combine like terms only when variables match.' } },
-          { svg: kpAvg, alt: { vi: 'v_tb = s_tổng : t_tổng.', en: 'v_avg = total s / total t.' },
-            text: { vi: 'Tốc độ trung bình bằng tổng quãng đường chia tổng thời gian.', en: 'Average speed equals total distance divided by total time.' } }
+          { svg: kpEval, alt: { vi: 'Thay đúng từng biến tốc độ cùng đơn vị.', en: 'Substitute each variable with matching units.' },
+            text: { vi: 'Thay đúng từng biến tốc độ sau khi đồng nhất đơn vị.', en: 'Substitute each speed variable after matching units.' } }
         ],
         links: [
           { lesson: 'p7-speed', note: { vi: 'Bài Tốc độ ôn lại công thức v = s : t, đổi đơn vị và đồ thị quãng đường – thời gian.', en: 'Speed reviews v = s / t, unit conversions, and distance-time graphs.' } },
@@ -246,14 +246,14 @@
             explain: { vi: 'Đổi 15 phút = 0,25 h → chặng 2 là 8 · 0,25 = 2 km, tổng là 0,5v + 2 (km).', en: '15 min = 0.25 h → Stage 2 is 8 · 0.25 = 2 km, total is 0.5v + 2 km.' } },
 
           { id: 'p7te-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một chuyến đi có biểu thức tổng quãng đường s = vt + 2 (km). Tính giá trị của s khi v = 16 km/h và t = 0,75 h (giả sử).', en: 'A trip has total distance s = vt + 2 (km). Evaluate s when v = 16 km/h and t = 0.75 h (assumed).' },
-            answer: 14, tolerance: 0, unit: { vi: 'km', en: 'km' },
+            prompt: { vi: 'Một chuyến đi gồm chặng đạp xe v km/h trong 45 phút (0,75 h) và chặng xe điện w km/h trong 18 phút (0,3 h), nên tổng quãng đường là 0,75v + 0,3w (km). Tính tổng quãng đường khi v = 16 km/h và w = 10 km/h (giả sử).', en: 'A trip bikes at v km/h for 45 min (0.75 h) and rides a shuttle at w km/h for 18 min (0.3 h), giving 0.75v + 0.3w (km). Evaluate when v = 16 km/h and w = 10 km/h (assumed).' },
+            answer: 15, tolerance: 0, unit: { vi: 'km', en: 'km' },
             commonErrors: [
-              { value: 12, feedback: { vi: '16 · 0,75 = 12 km mới là chặng 1; nhớ cộng thêm 2 km.', en: '16 · 0.75 = 12 km is Stage 1 only; add the 2 km.' } },
-              { value: 18, feedback: { vi: '16 + 2 = 18 là quên nhân 16 với 0,75 h rồi.', en: '16 + 2 = 18 forgets to multiply 16 by 0.75 h.' } }
+              { value: 12, feedback: { vi: '0,75 · 16 = 12 km mới là chặng 1; nhớ cộng thêm 0,3 · 10 = 3 km.', en: '0.75 · 16 = 12 km is Stage 1 only; add 0.3 · 10 = 3 km.' } },
+              { value: 900, feedback: { vi: '45 · 16 + 18 · 10 = 900 là quên dùng thời gian đã đổi sang giờ (0,75 h và 0,3 h).', en: '45 · 16 + 18 · 10 = 900 uses minutes instead of hours (0.75 h and 0.3 h).' } }
             ],
-            wrongFeedback: { vi: 'Thay v = 16 và t = 0,75: tính 16 · 0,75 rồi cộng 2.', en: 'Substitute v = 16 and t = 0.75: compute 16 · 0.75 then add 2.' },
-            explain: { vi: '16 · 0,75 + 2 = 12 + 2 = 14 (km).', en: '16 · 0.75 + 2 = 12 + 2 = 14 km.' } },
+            wrongFeedback: { vi: 'Thay v = 16 và w = 10: tính 0,75 · 16 + 0,3 · 10.', en: 'Substitute v = 16 and w = 10: compute 0.75 · 16 + 0.3 · 10.' },
+            explain: { vi: '0,75 · 16 + 0,3 · 10 = 12 + 3 = 15 (km).', en: '0.75 · 16 + 0.3 · 10 = 12 + 3 = 15 km.' } },
 
           { id: 'p7te-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Khoa đạp xe v km/h trong 30 phút rồi đi bộ 6 km/h trong 10 phút, viết tổng quãng đường là 30v + 60 (km). Khoa sai ở đâu?', en: 'Khoa bikes at v km/h for 30 min then walks 6 km/h for 10 min, writing 30v + 60 (km). What is Khoa’s mistake?' },
@@ -278,10 +278,10 @@
           { id: 'p7te-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Chặng 1 đi xe đạp v km/h trong 0,5 h, chặng 2 đi xe buýt w km/h trong 0,3 h (v ≠ w). Vì sao không viết gọn 0,5v + 0,3w thành 0,8(v + w)?', en: 'Stage 1 bikes at v km/h for 0.5 h and Stage 2 rides a bus at w km/h for 0.3 h (v ≠ w). Why can you not rewrite 0.5v + 0.3w as 0.8(v + w)?' },
             options: [
-              { text: { vi: 'Hai hạng tử khác biến, 0,8(v + w) = 0,8v + 0,8w', en: 'Unlike terms; 0.8(v + w) = 0.8v + 0.8w' }, correct: true, feedback: { vi: 'Đúng! Hai biến v và w khác nhau nên không cộng chung hệ số được.', en: 'Right! Variables v and w differ, so coefficients cannot merge.' } },
-              { text: { vi: 'Vì tốc độ xe buýt w luôn lớn hơn v', en: 'Because bus speed w is always bigger' }, feedback: { vi: 'Hai quãng đường vẫn cộng được thành 0,5v + 0,3w; chỉ là không gộp chung hệ số.', en: 'They still add as 0.5v + 0.3w; you just cannot merge coefficients.' } },
-              { text: { vi: 'Vì biểu thức đại số chỉ chứa được một chữ', en: 'Because expressions allow only one letter' }, feedback: { vi: 'Biểu thức đại số có thể chứa nhiều biến như v, w, t.', en: 'Algebraic expressions can have multiple variables like v, w, t.' } },
-              { text: { vi: 'Vì phải nhân 0,5 · 0,3 thành 0,15(v + w)', en: 'Because you must multiply 0.5 · 0.3' }, feedback: { vi: 'Không có quy tắc nhân hệ số ở đây; biểu thức 0,5v + 0,3w đã gọn nhất rồi.', en: 'Never multiply coefficients here; 0.5v + 0.3w is already simplified.' } }
+              { text: { vi: 'Khác biến nên không cộng chung hệ số', en: 'Unlike terms cannot merge coefficients' }, correct: true, feedback: { vi: 'Đúng! Hai biến v và w khác nhau nên 0,8(v + w) = 0,8v + 0,8w sai với biểu thức gốc.', en: 'Right! Variables v and w differ, and 0.8(v + w) = 0.8v + 0.8w does not match.' } },
+              { text: { vi: 'Vì tốc độ xe buýt w luôn lớn hơn hẳn v', en: 'Because bus speed w is always much higher' }, feedback: { vi: 'Hai quãng đường vẫn cộng được thành 0,5v + 0,3w; chỉ là không gộp chung hệ số.', en: 'They still add as 0.5v + 0.3w; you just cannot merge coefficients.' } },
+              { text: { vi: 'Vì biểu thức đại số chỉ chứa đúng một chữ', en: 'Because expressions allow only one letter' }, feedback: { vi: 'Biểu thức đại số có thể chứa nhiều biến như v, w, t.', en: 'Algebraic expressions can have multiple variables like v, w, t.' } },
+              { text: { vi: 'Vì phải nhân 0,5 · 0,3 thành 0,15(v + w)', en: 'Because you must multiply 0.5 by 0.3 first' }, feedback: { vi: 'Không có quy tắc nhân hệ số ở đây; biểu thức 0,5v + 0,3w đã gọn nhất rồi.', en: 'Never multiply coefficients here; 0.5v + 0.3w is already simplified.' } }
             ],
             explain: { vi: '0,5v và 0,3w là hai hạng tử không đồng dạng nên giữ nguyên, không gộp thành 0,8(v + w).', en: '0.5v and 0.3w are unlike terms and stay separate.' } }
         ]
@@ -294,40 +294,40 @@
         },
         figure: {
           svg: figApply,
-          alt: { vi: 'Chuyến dã ngoại giả sử: Xe buýt 40 km/h trong 1,5 h; Đi bộ 4 km/h trong 0,5 h.', en: 'Assumed field trip: Bus 40 km/h for 1.5 h; Walk 4 km/h for 0.5 h.' }
+          alt: { vi: 'Chuyến dã ngoại giả sử: Xe buýt 40 km/h trong 1 giờ 30 phút; Xe điện w km/h trong 30 phút.', en: 'Assumed field trip: Bus 40 km/h for 1 h 30 min; Electric shuttle w km/h for 30 min.' }
         },
         questions: [
           { id: 'p7te-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Theo sơ đồ chuyến dã ngoại trên, xe buýt chạy 40 km/h trong t giờ rồi đi bộ 4 km/h trong 30 phút (0,5 h), nên tổng quãng đường là 40t + 2 (km). Tính tổng quãng đường khi t = 1,5 h.', en: 'From the field trip diagram, total distance is 40t + 2 (km) (bus 40 km/h for t hours, walk 4 km/h for 0.5 h). Evaluate when t = 1.5 h.' },
-            answer: 62, tolerance: 0, unit: { vi: 'km', en: 'km' },
+            prompt: { vi: 'Theo sơ đồ chuyến dã ngoại trên, xe buýt chạy 40 km/h trong 1 giờ 30 phút (1,5 h) rồi đi xe điện w km/h trong 30 phút (0,5 h), nên tổng quãng đường là 60 + 0,5w (km). Tính tổng quãng đường khi w = 12 km/h.', en: 'From the diagram, the bus runs 40 km/h for 1 h 30 min (1.5 h) and the shuttle runs w km/h for 30 min (0.5 h), giving 60 + 0.5w (km). Evaluate when w = 12 km/h.' },
+            answer: 66, tolerance: 0, unit: { vi: 'km', en: 'km' },
             commonErrors: [
-              { value: 60, feedback: { vi: '40 · 1,5 = 60 km mới là chặng xe buýt; nhớ cộng thêm 2 km đi bộ.', en: '40 · 1.5 = 60 km is only the bus leg; add the 2 km walk.' } },
-              { value: 180, feedback: { vi: 'Đi bộ 4 km/h trong 30 phút là 4 · 0,5 = 2 km, không phải 4 · 30.', en: 'Walking 4 km/h for 30 min is 4 · 0.5 = 2 km, not 4 · 30.' } }
+              { value: 420, feedback: { vi: '30 · 12 = 360 là quên đổi 30 phút = 0,5 h; chặng xe điện chỉ dài 0,5 · 12 = 6 km.', en: '30 · 12 = 360 skips converting 30 min = 0.5 h; the shuttle leg is 0.5 · 12 = 6 km.' } },
+              { value: 72, feedback: { vi: '60 + 12 = 72 quên nhân 12 với 0,5 h rồi.', en: '60 + 12 = 72 forgets to multiply 12 by 0.5 h.' } }
             ],
-            wrongFeedback: { vi: 'Thay t = 1,5 vào 40t + 2: tính 40 · 1,5 rồi cộng 2.', en: 'Substitute t = 1.5 into 40t + 2: compute 40 · 1.5 then add 2.' },
-            explain: { vi: '40 · 1,5 + 2 = 60 + 2 = 62 (km).', en: '40 · 1.5 + 2 = 60 + 2 = 62 km.' } },
+            wrongFeedback: { vi: 'Thay w = 12 vào 60 + 0,5w: tính 0,5 · 12 rồi cộng 60.', en: 'Substitute w = 12 into 60 + 0.5w: compute 0.5 · 12 then add 60.' },
+            explain: { vi: '60 + 0,5 · 12 = 60 + 6 = 66 (km).', en: '60 + 0.5 · 12 = 60 + 6 = 66 km.' } },
 
           { id: 'p7te-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Vẫn chuyến dã ngoại giả sử ở trên (xe buýt 40 km/h trong 1,5 h và đi bộ 4 km/h trong 0,5 h). Tốc độ trung bình cả chuyến là bao nhiêu km/h?', en: 'For the same assumed field trip (bus 40 km/h for 1.5 h and walking 4 km/h for 0.5 h), what is the average speed in km/h?' },
-            answer: 31, tolerance: 0, unit: { vi: 'km/h', en: 'km/h' },
+            prompt: { vi: 'Vẫn chuyến dã ngoại giả sử ở trên khi xe điện chạy 12 km/h (xe buýt 40 km/h trong 1,5 h và xe điện 12 km/h trong 0,5 h). Tốc độ trung bình cả chuyến là bao nhiêu km/h?', en: 'For the same assumed field trip when the shuttle runs at 12 km/h (bus 40 km/h for 1.5 h and shuttle 12 km/h for 0.5 h), what is the average speed in km/h?' },
+            answer: 33, tolerance: 0, unit: { vi: 'km/h', en: 'km/h' },
             commonErrors: [
-              { value: 22, feedback: { vi: '22 km/h là trung bình cộng (40 + 4) : 2! Phải lấy tổng quãng đường chia tổng thời gian (2 h).', en: '22 km/h is the simple mean (40 + 4) / 2! Divide total distance by total time (2 h).' } }
+              { value: 26, feedback: { vi: '26 km/h là trung bình cộng (40 + 12) : 2! Phải lấy tổng quãng đường chia tổng thời gian (2 h).', en: '26 km/h is the simple mean (40 + 12) / 2! Divide total distance by total time (2 h).' } }
             ],
-            wrongFeedback: { vi: 'Tính tổng quãng đường (62 km) chia tổng thời gian (1,5 + 0,5 = 2 h).', en: 'Divide total distance (62 km) by total time (1.5 + 0.5 = 2 h).' },
-            explain: { vi: 'v_tb = 62 : (1,5 + 0,5) = 62 : 2 = 31 (km/h).', en: 'v_avg = 62 / (1.5 + 0.5) = 62 / 2 = 31 km/h.' } },
+            wrongFeedback: { vi: 'Tính tổng quãng đường (66 km) chia tổng thời gian (1,5 + 0,5 = 2 h).', en: 'Divide total distance (66 km) by total time (1.5 + 0.5 = 2 h).' },
+            explain: { vi: 'Tốc độ trung bình = 66 : (1,5 + 0,5) = 66 : 2 = 33 (km/h).', en: 'Average speed = 66 / (1.5 + 0.5) = 66 / 2 = 33 km/h.' } },
 
           { id: 'p7te-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Vì sao tốc độ trung bình của chuyến dã ngoại (31 km/h) lại cao hơn trung bình cộng của 40 và 4 (22 km/h)?', en: 'Why is the field trip average speed (31 km/h) higher than the simple mean of 40 and 4 (22 km/h)?' },
+            prompt: { vi: 'Nếu chặng xe điện trong sơ đồ trên kéo dài từ 30 phút lên 45 phút (vẫn tốc độ w km/h, chặng xe buýt giữ nguyên 60 km) thì biểu thức tổng quãng đường (km) đổi thành gì?', en: 'If the shuttle leg in the diagram extends from 30 min to 45 min (still at w km/h, bus leg unchanged at 60 km), what is the new total distance expression (km)?' },
             options: [
-              { text: { vi: 'Thời gian đi xe buýt dài gấp 3 lần đi bộ', en: 'Bus time is 3 times longer than walking' }, correct: true, feedback: { vi: 'Chính xác! Đi ở tốc độ cao trong thời gian lâu hơn kéo tốc độ trung bình gần về 40 km/h.', en: 'Exact! Spending more time at the higher speed pulls average speed closer to 40 km/h.' } },
-              { text: { vi: 'Xe buýt nặng hơn nên góp nhiều tốc độ hơn', en: 'The bus is heavier so it adds more speed' }, feedback: { vi: 'Khối lượng xe không nằm trong công thức v_tb = s_tổng : t_tổng.', en: 'Vehicle mass is not in v_avg = total s / total t.' } },
-              { text: { vi: 'Mọi chuyến hai chặng đều lớn hơn trung bình cộng', en: 'Every two-stage trip beats the simple mean' }, feedback: { vi: 'Không phải luôn vậy; nếu đi bộ lâu hơn đi xe buýt thì v_tb sẽ thấp hơn 22 km/h.', en: 'Not always; if walking lasted longer than the bus ride, v_avg would be below 22 km/h.' } },
-              { text: { vi: 'Vì tổng thời gian của chuyến đi bằng đúng 2 h', en: 'Because total trip time equals exactly 2 h' }, feedback: { vi: 'Điều quyết định là tỉ lệ thời gian hai chặng (1,5 h vs 0,5 h), không phải tổng bằng 2 h.', en: 'The ratio of stage times (1.5 h vs 0.5 h) decides it, not summing to 2 h.' } }
+              { text: { vi: '60 + 0,75w', en: '60 + 0.75w' }, correct: true, feedback: { vi: 'Chính xác! Đổi 45 phút = 45 : 60 = 0,75 h, nên tổng quãng đường là 60 + 0,75w (km).', en: 'Exact! 45 min = 45 / 60 = 0.75 h, giving 60 + 0.75w km.' } },
+              { text: { vi: '60 + 45w', en: '60 + 45w' }, feedback: { vi: '45 phút phải đổi sang 0,75 h trước khi nhân với w (km/h).', en: 'Convert 45 min to 0.75 h before multiplying by w (km/h).' } },
+              { text: { vi: '60,75w', en: '60.75w' }, feedback: { vi: '60 km là hằng số (không có w) nên không cộng gộp với 0,75w.', en: '60 km is a constant (no w) and cannot combine with 0.75w.' } },
+              { text: { vi: '60 + 0,45w', en: '60 + 0.45w' }, feedback: { vi: '1 giờ có 60 phút (không phải 100 phút), nên 45 phút = 0,75 h chứ không phải 0,45 h.', en: '1 hour has 60 minutes (not 100), so 45 min = 0.75 h, not 0.45 h.' } }
             ],
-            explain: { vi: 'Vì chặng xe buýt chiếm 1,5 h (gấp 3 lần 0,5 h đi bộ), nên tốc độ trung bình nghiêng gần về 40 km/h.', en: 'Because the bus takes 1.5 h (3 times the 0.5 h walk), average speed leans toward 40 km/h.' } }
+            explain: { vi: '45 phút = 45 : 60 = 0,75 h, nên biểu thức mới là 60 + 0,75w (km).', en: '45 min = 45 / 60 = 0.75 h, so the new expression is 60 + 0.75w km.' } }
         ],
         mission: {
-          vi: 'Con hãy ước lượng quãng đường đi học hằng ngày của mình (hoặc một chuyến đi chơi cuối tuần) gồm 2 chặng, viết biểu thức theo tốc độ v rồi thử thay hai giá trị của v để so sánh thời gian.',
+          vi: 'Con hãy ước lượng quãng đường đi học hằng ngày của mình (hoặc một chuyến đi chơi cuối tuần) gồm 2 chặng, viết biểu thức theo tốc độ v rồi thử thay hai giá trị của v để so sánh.',
           en: 'Model your daily school trip (or a weekend outing) as 2 stages, write a distance expression in v, and plug in two values of v to compare.'
         }
       },
@@ -339,11 +339,11 @@
           { id: 'p7te-r2', front: { vi: 'Đạp xe v km/h trong t giờ rồi đi bộ 5 km/h trong 0,2 h. Biểu thức tổng quãng đường là gì?', en: 'Cycle at v km/h for t hours then walk 5 km/h for 0.2 h. What is the total distance expression?' },
             back: { vi: 'vt + 1 (km), vì chặng đạp xe dài vt (km) và chặng đi bộ dài 5 · 0,2 = 1 (km).', en: 'vt + 1 (km), since cycling covers vt km and walking covers 5 · 0.2 = 1 km.' } },
           { id: 'p7te-r3', front: { vi: 'Khi nào thu gọn được hai hạng tử quãng đường? Cho ví dụ.', en: 'When can you combine two distance terms? Give an example.' },
-            back: { vi: 'Khi hai chặng có cùng phần biến, ví dụ 0,5v + 0,7v = 1,2v.', en: 'When both terms share the same variable, e.g. 0.5v + 0.7v = 1.2v.' } },
+            back: { vi: 'Khi hai chặng có cùng phần biến, ví dụ 0,4v + 0,6v = v.', en: 'When both terms share the same variable, e.g. 0.4v + 0.6v = v.' } },
           { id: 'p7te-r4', front: { vi: 'Có thu gọn được 0,5v + 0,3w thành 0,8(v + w) khi v ≠ w không?', en: 'Can you simplify 0.5v + 0.3w to 0.8(v + w) when v ≠ w?' },
             back: { vi: 'Không, vì v và w là hai biến khác nhau (hạng tử không đồng dạng).', en: 'No, because v and w are unlike terms with different variables.' } },
-          { id: 'p7te-r5', front: { vi: 'Công thức tính tốc độ trung bình cả chuyến nhiều chặng là gì?', en: 'What is the formula for average speed over a multi-stage trip?' },
-            back: { vi: 'v_tb = s_tổng : t_tổng (không lấy trung bình cộng hai tốc độ khi thời gian hai chặng khác nhau).', en: 'v_avg = total distance / total time (not the simple mean when stage times differ).' } }
+          { id: 'p7te-r5', front: { vi: 'Muốn tính giá trị biểu thức quãng đường có hai biến tốc độ (như 0,75v + 0,3w), ta làm theo thứ tự nào?', en: 'How do you evaluate a two-variable distance expression like 0.75v + 0.3w?' },
+            back: { vi: 'Kiểm tra cùng đơn vị km/h và giờ, thay đúng giá trị vào từng biến, tính tích mỗi chặng rồi cộng lại.', en: 'Check matching km/h and hour units, substitute each variable, multiply each stage, then add.' } }
         ]
       }
     }

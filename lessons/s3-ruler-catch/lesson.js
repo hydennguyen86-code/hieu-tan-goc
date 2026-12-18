@@ -40,17 +40,17 @@
     B(200, 168, 'Đổi 1 cm = 10 mm để đọc đủ', 'Use 1 cm = 10 mm to read all', 18, ORANGE) +
     F(200, 228, '14 cm 5 mm = 145 mm', INK, 20), 266);
 
-  /* Why figure 2: Assumed 5 alert trials of Nam vs sleepy */
+  /* Why figure 2: Assumed 3 alert trials of Nam vs sleepy */
   var picTable = card(
     '<rect x="10" y="10" width="380" height="260" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     '<rect x="10" y="10" width="380" height="54" rx="10" fill="' + FILL.blue + '"/>' +
-    B(200, 32, '5 lượt của Nam (giả sử)', 'Nam 5 trials (assumed)', 18, BLUE) +
+    B(200, 32, '3 lượt của Nam (giả sử)', 'Nam 3 trials (assumed)', 18, BLUE) +
     seg(10, 64, 390, 64, BLUE, 2) + seg(10, 114, 390, 114, '#cbd5e1', 1.5) +
     seg(10, 164, 390, 164, '#cbd5e1', 1.5) + seg(10, 214, 390, 214, '#cbd5e1', 1.5) +
     seg(210, 64, 210, 270, '#cbd5e1', 1.8) +
     B(110, 84, 'L1 · Tỉnh táo', 'T1 · Alert', 18, INK) + F(300, 96, '152 mm', INK, 19) +
-    B(110, 134, 'L4 · Nhanh nhất', 'T4 · Fastest', 18, GREEN) + F(300, 146, '126 mm', GREEN, 20) +
-    B(110, 184, 'L5 · Tỉnh táo', 'T5 · Alert', 18, INK) + F(300, 196, '140 mm', INK, 19) +
+    B(110, 134, 'L2 · Nhanh nhất', 'T2 · Fastest', 18, GREEN) + F(300, 146, '126 mm', GREEN, 20) +
+    B(110, 184, 'L3 · Tỉnh táo', 'T3 · Alert', 18, INK) + F(300, 196, '140 mm', INK, 19) +
     B(110, 234, 'Lúc buồn ngủ', 'When sleepy', 18, RED) + F(300, 246, '214 mm', RED, 20), 282);
 
   /* Connect figure: Zoomed ruler at 11 cm 4 mm + Eye -> Brain -> Hand */
@@ -166,15 +166,15 @@
 
       explore: {
         intro: {
-          vi: 'Bấm qua các lượt Tỉnh táo và Buồn ngủ (số đo giả sử), đọc vạch cm + mm rồi hoàn thành hai nhiệm vụ.',
-          en: 'Switch between Alert trials and Sleepy mode (assumed marks), read cm + mm, then complete both tasks.'
+          vi: 'Chọn lượt Tỉnh táo hoặc Buồn ngủ (số đo giả sử), bấm "Bắt!" để xem vạch cm + mm rồi hoàn thành hai nhiệm vụ.',
+          en: 'Pick Alert or Sleepy mode (assumed marks), press "Catch!" to reveal the cm + mm mark, then complete both tasks.'
         },
         widget: 's3-ruler-catch/ruler-drop',
         tasks: [
-          { id: 'try-alert', auto: true, text: { vi: 'Xem ít nhất 2 lượt ở chế độ Tỉnh táo.', en: 'Check at least 2 trials in Alert mode.' } },
-          { id: 'try-tired', auto: true, text: { vi: 'Chuyển sang chế độ Buồn ngủ để so vạch bắt.', en: 'Switch to Sleepy mode to compare the mark.' } },
+          { id: 'try-alert', auto: true, text: { vi: 'Bấm bắt ít nhất 2 lượt ở chế độ Tỉnh táo.', en: 'Catch at least 2 trials in Alert mode.' } },
+          { id: 'try-tired', auto: true, text: { vi: 'Chuyển sang chế độ Buồn ngủ và bấm bắt để so vạch.', en: 'Switch to Sleepy mode and catch to compare the mark.' } },
           { id: 'check-read', auto: true, text: { vi: 'Đổi đúng số đo Lượt 3 (13 cm 5 mm) sang mm.', en: 'Convert Trial 3 (13 cm 5 mm) to mm.' } },
-          { id: 'check-faster', auto: true, text: { vi: 'Chọn đúng lần phản ứng nhanh hơn giữa 13 cm 5 mm và 22 cm 5 mm.', en: 'Pick the faster catch between 13 cm 5 mm and 22 cm 5 mm.' } }
+          { id: 'check-faster', auto: true, text: { vi: 'Chọn đúng lần phản ứng nhanh hơn giữa 14 cm 2 mm và 20 cm 8 mm.', en: 'Pick the faster catch between 14 cm 2 mm and 20 cm 8 mm.' } }
         ]
       },
 
@@ -187,18 +187,18 @@
           { type: 'chain', title: { vi: 'Đường thần kinh và bảng đo mm', en: 'Nerve pathway and mm table' }, items: [
             { svg: picChain, alt: { vi: 'Mắt thấy → não ra lệnh → tay bắt; đổi 14 cm 5 mm = 145 mm.', en: 'Eyes see → brain orders → hand catches; 14 cm 5 mm = 145 mm.' },
               text: { vi: 'Đổi **1 cm = 10 mm**, cộng phần vạch nhỏ: 145 mm.', en: 'Use **1 cm = 10 mm**, then add extra ticks: 145 mm.' } },
-            { svg: picTable, alt: { vi: 'Bảng 5 lượt giả sử của Nam: L1 152 mm, L4 nhanh nhất 126 mm, L5 140 mm, lúc buồn ngủ 214 mm.', en: 'Nam assumed 5 trials: T1 152 mm, T4 fastest 126 mm, T5 140 mm, sleepy 214 mm.' },
+            { svg: picTable, alt: { vi: 'Bảng 3 lượt tỉnh táo giả sử của Nam: L1 152 mm, L2 nhanh nhất 126 mm, L3 140 mm, lúc buồn ngủ 214 mm.', en: 'Nam assumed 3 alert trials: T1 152 mm, T2 fastest 126 mm, T3 140 mm, sleepy 214 mm.' },
               text: { vi: 'Số **mm nhỏ là nhanh**; buồn ngủ làm vạch trôi tới 214 mm.', en: '**Smaller mm is faster**; sleepiness pushes the catch to 214 mm.' } }
           ] },
           { type: 'check', question: { id: 's3rc-c1', type: 'mcq',
-            prompt: { vi: 'Ngón tay con bắt đúng vạch 14 cm 5 mm. Số đo đó bằng bao nhiêu mm?', en: 'Your fingers catch at 14 cm 5 mm. How many mm is that?' },
+            prompt: { vi: 'Ngón tay con bắt đúng vạch 16 cm 7 mm. Số đo đó bằng bao nhiêu mm?', en: 'Your fingers catch at 16 cm 7 mm. How many mm is that?' },
             options: [
-              { text: { vi: '145 mm', en: '145 mm' }, correct: true, feedback: { vi: 'Đúng! 14 cm = 140 mm, cộng thêm 5 mm thành 145 mm.', en: 'Right! 14 cm = 140 mm, plus 5 mm makes 145 mm.' } },
-              { text: { vi: '19 mm', en: '19 mm' }, feedback: { vi: 'Con cộng nhầm 14 + 5 rồi; phải đổi 14 cm = 140 mm trước.', en: 'You added 14 + 5; convert 14 cm = 140 mm first.' } },
-              { text: { vi: '140 mm', en: '140 mm' }, feedback: { vi: '140 mm mới là 14 cm, con quên cộng 5 mm lẻ rồi.', en: '140 mm is only 14 cm; remember the extra 5 mm.' } },
-              { text: { vi: '154 mm', en: '154 mm' }, feedback: { vi: '154 mm là 15 cm 4 mm, không phải 14 cm 5 mm.', en: '154 mm is 15 cm 4 mm, not 14 cm 5 mm.' } }
+              { text: { vi: '167 mm', en: '167 mm' }, correct: true, feedback: { vi: 'Đúng! 16 cm = 160 mm, cộng thêm 7 mm thành 167 mm.', en: 'Right! 16 cm = 160 mm, plus 7 mm makes 167 mm.' } },
+              { text: { vi: '23 mm', en: '23 mm' }, feedback: { vi: 'Con cộng nhầm 16 + 7 rồi; phải đổi 16 cm = 160 mm trước.', en: 'You added 16 + 7; convert 16 cm = 160 mm first.' } },
+              { text: { vi: '160 mm', en: '160 mm' }, feedback: { vi: '160 mm mới là 16 cm, con quên cộng 7 mm lẻ rồi.', en: '160 mm is only 16 cm; remember the extra 7 mm.' } },
+              { text: { vi: '157 mm', en: '157 mm' }, feedback: { vi: '157 mm là 15 cm 7 mm, không phải 16 cm 7 mm.', en: '157 mm is 15 cm 7 mm, not 16 cm 7 mm.' } }
             ],
-            explain: { vi: '14 cm = 140 mm, thêm 5 mm được 145 mm.', en: '14 cm = 140 mm, plus 5 mm equals 145 mm.' } } },
+            explain: { vi: '16 cm = 160 mm, thêm 7 mm được 167 mm.', en: '16 cm = 160 mm, plus 7 mm equals 167 mm.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Mẹo đo công bằng:** Đặt sẵn hai ngón tay ở vạch **0 cm** và để bạn thả thước **bất ngờ**, không hô đếm trước.',
             en: '**Fair test tip:** Hold your fingers ready at **0 cm** and have your friend drop the ruler **by surprise**, without counting down.'
@@ -286,10 +286,10 @@
           { id: 's3rc-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nếu người thả thước hô "1, 2, 3 thả!" thay vì thả bất ngờ thì kết quả đo sẽ thế nào?', en: 'If the dropper counts "1, 2, 3, drop!" instead of dropping by surprise, what happens to the test?' },
             options: [
-              { text: { vi: 'Người bắt đoán trước nên không đúng phản ứng thật', en: 'Catcher anticipates, missing true reaction' }, correct: true, feedback: { vi: 'Chuẩn! Phải thả bất ngờ để mắt thật sự thấy thước rơi rồi não mới ra lệnh.', en: 'Right! Surprise drops ensure the eyes truly see the fall first.' } },
+              { text: { vi: 'Người bắt đoán trước, lệch kết quả', en: 'Catcher guesses early, skewing it' }, correct: true, feedback: { vi: 'Chuẩn! Phải thả bất ngờ để mắt thật sự thấy thước rơi rồi não mới ra lệnh.', en: 'Right! Surprise drops ensure the eyes truly see the fall first.' } },
               { text: { vi: 'Tiếng hô làm chiếc thước rơi chậm lại nhiều', en: 'Counting makes the ruler fall much slower' }, feedback: { vi: 'Tiếng hô không đổi tốc độ rơi của thước; nó chỉ làm bạn bắt đoán trước thời điểm.', en: 'Counting does not slow the ruler; it lets the catcher guess the timing.' } },
               { text: { vi: 'Kết quả chính xác hơn vì chuẩn bị kỹ hơn', en: 'Results get more accurate with warning' }, feedback: { vi: 'Đoán trước tạo ra số đo nhỏ giả tạo, không phản ánh tốc độ phản ứng thật.', en: 'Anticipation gives an artificially small mark, not true reaction speed.' } },
-              { text: { vi: 'Thước sẽ không rơi xuống được nữa', en: 'The ruler stops falling downward' }, feedback: { vi: 'Thước vẫn rơi bình thường, chỉ là phép đo không còn công bằng.', en: 'The ruler still falls; the test is just no longer fair.' } }
+              { text: { vi: 'Thước đứng yên không rơi xuống được nữa', en: 'The ruler stops falling down altogether' }, feedback: { vi: 'Thước vẫn rơi bình thường, chỉ là phép đo không còn công bằng.', en: 'The ruler still falls; the test is just no longer fair.' } }
             ],
             explain: { vi: 'Thả bất ngờ mới đo đúng thời gian từ lúc mắt thấy thước rơi tới lúc tay bóp lại.', en: 'A surprise drop is required to measure real eye-to-hand reaction.' } }
         ]
@@ -348,8 +348,8 @@
             back: { vi: 'Đổi 15 cm = 150 mm rồi cộng 4 mm, được 154 mm.', en: 'Convert 15 cm = 150 mm, then add 4 mm to get 154 mm.' } },
           { id: 's3rc-r3', front: { vi: 'Vì sao khi buồn ngủ vạch bắt thước thường trôi xuống dài hơn?', en: 'Why does the catch mark usually slide farther when sleepy?' },
             back: { vi: 'Vì não xử lý tin từ mắt và gửi lệnh xuống tay chậm lại khi cơ thể mệt mỏi.', en: 'Because the brain processes eye signals and sends hand orders slower when tired.' } },
-          { id: 's3rc-r4', front: { vi: 'Muốn biết lần buồn ngủ (186 mm) chậm hơn lần tỉnh táo (124 mm) bao nhiêu mm, ta tính thế nào?', en: 'How do you find how much farther 186 mm is than 124 mm?' },
-            back: { vi: 'Lấy số lớn trừ số bé: 186 − 124 = 62 mm.', en: 'Subtract the smaller mark from the larger: 186 − 124 = 62 mm.' } },
+          { id: 's3rc-r4', front: { vi: 'Muốn biết lần buồn ngủ (192 mm) chậm hơn lần tỉnh táo (138 mm) bao nhiêu mm, ta tính thế nào?', en: 'How do you find how much farther 192 mm is than 138 mm?' },
+            back: { vi: 'Lấy số lớn trừ số bé: 192 − 138 = 54 mm.', en: 'Subtract the smaller mark from the larger: 192 − 138 = 54 mm.' } },
           { id: 's3rc-r5', front: { vi: 'Khi chơi đo phản ứng bằng thước 30 cm, cần giữ hai quy tắc nào để đo công bằng?', en: 'What two rules keep a 30 cm ruler-drop test fair?' },
             back: { vi: 'Đặt sẵn ngón tay ở vạch 0 cm và thả thước bất ngờ, không đếm trước.', en: 'Start fingers at 0 cm and drop by surprise without counting down.' } }
         ]
