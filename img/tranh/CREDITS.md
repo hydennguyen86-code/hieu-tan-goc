@@ -33,5 +33,5 @@ Tranh lô phòng thử PT-1 (18/12): ảnh gốc 2688 × 1512 (16:9), cắt 5:3 
 
 Tranh lô PT-2, PT-3 (18/12): cùng cách cắt và nén; bản 1080 của cho-que dùng `-q 35`. bong-tay là bản sửa v2 (bản v1 đặt đèn giữa tay và tường, sai vật lý). Prompt: `Mau-HTG-2/PROMPT-BANANA-PT23.md` (ngoài repo).
 
-Vẽ lại 18/12 (luật: số đồ vật đếm được trong tranh không trùng số trong bất kỳ lựa chọn nào của phòng thử): dia-cam (m3-mul-div dùng 0–7, 9, 11, 20, 23, 29: bỏ đĩa, cam trên 40 quả không đếm được) và bi-ve (m3-times-more-less dùng 0, 2–6, 8, 12, 20, 24, 32, 96: còn 1 viên bi). Cùng cách cắt 5:3; bản 1080 của dia-cam dùng `-q 40`, của bi-ve `-q 45`.
+Vẽ lại 18/12 (luật: số vật vẽ ra không được giúp bé phân biệt các lựa chọn trả lời; trùng số tình cờ mà không giúp chọn thì giữ, như chia-banh): dia-cam (m3-mul-div dùng 0–7, 9, 11, 20, 23, 29: bỏ đĩa, cam trên 40 quả không đếm được) và bi-ve (m3-times-more-less dùng 0, 2–6, 8, 12, 20, 24, 32, 96: còn 1 viên bi). Cùng cách cắt 5:3; bản 1080 của dia-cam dùng `-q 40`, của bi-ve `-q 45`.
 Vẽ lại thêm 18/12: rot-nuoc (m3-measure; còn đúng 1 cốc như phần dữ kiện "một cốc đầy 250 ml") và tinh-the-muoi (c7-valence; NaCl là khối lập phương; bỏ các lọ để không có nhóm 2–4 vật; trong kính lúp là đống khối không đếm được). Cùng cách cắt 5:3, `-q 50`.
