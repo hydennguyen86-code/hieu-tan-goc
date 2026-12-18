@@ -100,8 +100,8 @@ async function run(page, lesson, width) {
   await tag.evaluate((x) => x.remove());
   await page.evaluate(() => { window.KL.store.active().unlockAll = true; window.KL.store.save(); });
   await page.goto(URL + '#/lesson/' + home + '/hook'); await L.waitStep(page, 'hook');
-  if (tc) check(!!(await page.$('[data-act="open-teacher"][href="#/explore/' + lesson + '"]')), lesson + ' 3. the lesson offers "you be the teacher"');
-  else check(!!(await page.$('[data-act="open-lab"]')) || !!(await page.$('.lesson-extra')), lesson + ' 3. the lesson offers the lab or its older exploration');
+  if (tc) check(!!(await page.$('[data-act="open-teacher"][href="#/explore/' + lesson + '"]')), lesson + ' 3. the lesson offers "you be the teacher" (exact href)');
+  else check(!!(await page.$('[data-act="open-lab"][href="#/explore/' + lesson + '"]')), lesson + ' 3. the lesson links this lab (exact href), also beside an older exploration');
 }
 
 /* Codex 18/12 · Gấu Mập: "chu vi lớn hơn thì diện tích LUÔN lớn hơn". On a fresh screen, length 4 → 8 first, then width 4 → 2:
@@ -125,6 +125,33 @@ async function bearPath(page, width) {
   check(/bằng/.test(await page.textContent('.lab-readout')), id + ' bear: the readout says the areas are equal');
 }
 
+/* Codex 18/12 · finding a lab without a URL: a fresh learner (no unlockAll) opens each subject from its tab; the "Khám phá" card
+ * offers only labs of that subject whose lesson the usual rules have unlocked, every link is exactly #/explore/<id>, and it opens. */
+async function subjectPaths(page, width) {
+  for (const grade of [3, 7]) {
+    await newLearner(page, ('Tim ' + width + ' lop ' + grade).slice(0, 24), grade);
+    const courses = await page.evaluate((g) => Array.from(new Set(window.KL.labs.all().map((x) => window.KL.courses.ofLesson(x.lesson)).filter((c) => c && c.grade === g).map((c) => c.id))), grade);
+    check(courses.length >= (grade === 3 ? 2 : 4), grade + ' subjects with labs: ' + courses);
+    for (const course of courses) {
+      await page.goto(URL + '#/home'); await page.waitForSelector('.home');
+      check(!!(await page.$('[data-subject-tab="' + course + '"]')), course + ': its tab is on the home page');
+      await page.click('[data-subject-tab="' + course + '"]'); await page.waitForSelector('[data-view="subject"]');
+      const got = await page.evaluate((course) => {
+        const K = window.KL, p = K.store.active();
+        const hrefs = Array.from(document.querySelectorAll('[data-act="subject-lab"]')).map((a) => a.getAttribute('href'));
+        const open = K.labs.all().filter((x) => K.courses.ofLesson(x.lesson).id === course && K.mastery.isUnlocked(p, x.lesson)).map((x) => '#/explore/' + (x.id || x.lesson));
+        return { hrefs, open, unlockAll: !!p.unlockAll };
+      }, course);
+      check(!got.unlockAll, course + ': a real learner, nothing unlocked');
+      check(got.hrefs.length === Math.min(3, got.open.length) && got.hrefs.every((x) => got.open.includes(x)), course + ': offers open labs only, exact hrefs: ' + JSON.stringify(got));
+      if (!got.hrefs.length) continue;
+      await page.click('[data-act="subject-lab"][href="' + got.hrefs[0] + '"]');
+      await page.waitForSelector('[data-lab="' + got.hrefs[0].slice('#/explore/'.length) + '"]');
+      await L.assertNoHScroll(page, 'subject ' + course + ' → ' + got.hrefs[0] + ' ' + width);
+    }
+  }
+}
+
 (async () => {
   for (const vp of ['phone', 'desktop']) {
     const { browser, context, page, errors } = await L.open({ viewport: vp });
@@ -132,6 +159,7 @@ async function bearPath(page, width) {
     const width = vp === 'phone' ? 390 : 1280;
     for (const id of labs) await run(page, id, width);
     if (labs.includes('tc-m3-perimeter-area')) await bearPath(page, width);
+    if (!only.length) await subjectPaths(page, width);
     check(!errors.length, 'errors: ' + errors.join(' | '));
     await browser.close();
   }
