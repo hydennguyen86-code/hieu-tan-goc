@@ -183,27 +183,27 @@
               text: { vi: 'Chỉ **thu gọn hạng tử đồng dạng** khi hai chặng dùng chung biến tốc độ.', en: 'Only **combine like terms** when both stages share the same speed variable.' } }
           ] },
           { type: 'check', question: { id: 'p7te-c1', type: 'mcq',
-            prompt: { vi: 'Chặng 1 đạp xe v km/h trong t giờ; chặng 2 đi bộ 5 km/h trong 12 phút (0,2 h). Biểu thức tổng quãng đường (km) là gì?', en: 'Stage 1 cycles at v km/h for t hours; Stage 2 walks at 5 km/h for 12 min (0.2 h). What is the total distance expression (km)?' },
+            prompt: { vi: 'Chặng 1 đạp xe v km/h trong t giờ; chặng 2 đi bộ 6 km/h trong 20 phút. Biểu thức tổng quãng đường (km) là gì?', en: 'Stage 1 cycles at v km/h for t hours; Stage 2 walks at 6 km/h for 20 min. What is the total distance expression (km)?' },
             options: [
-              { text: { vi: 'vt + 1', en: 'vt + 1' }, correct: true, feedback: { vi: 'Chính xác! Chặng 1 dài vt (km), chặng 2 dài 5 · 0,2 = 1 (km).', en: 'Spot on! Stage 1 is vt km and Stage 2 is 5 · 0.2 = 1 km.' } },
-              { text: { vi: 'vt + 60', en: 'vt + 60' }, feedback: { vi: '5 · 12 = 60 là quên đổi 12 phút sang 0,2 giờ rồi.', en: '5 · 12 = 60 forgets to convert 12 minutes to 0.2 hours.' } },
-              { text: { vi: '(v + 5)(t + 0,2)', en: '(v + 5)(t + 0.2)' }, feedback: { vi: 'Phải tính riêng s = v · t từng chặng rồi cộng lại, không cộng tốc độ trước.', en: 'Compute s = v · t per stage first; never add speeds together.' } },
-              { text: { vi: 'v + t + 1', en: 'v + t + 1' }, feedback: { vi: 'Quãng đường chặng 1 là tích v · t, không phải tổng v + t.', en: 'Stage 1 distance is the product v · t, not the sum v + t.' } }
+              { text: { vi: 'vt + 2', en: 'vt + 2' }, correct: true, feedback: { vi: 'Chính xác! 20 phút = 1/3 giờ, chặng 2 dài 6 · 1/3 = 2 (km).', en: 'Spot on! 20 min = 1/3 hour, so Stage 2 is 6 · 1/3 = 2 km.' } },
+              { text: { vi: 'vt + 120', en: 'vt + 120' }, feedback: { vi: '6 · 20 = 120 là quên đổi 20 phút sang giờ.', en: '6 · 20 = 120 forgets to convert 20 minutes to hours.' } },
+              { text: { vi: '(v + 6)(t + 20)', en: '(v + 6)(t + 20)' }, feedback: { vi: 'Phải tính riêng s = v · t từng chặng rồi cộng lại, không cộng tốc độ trước.', en: 'Compute s = v · t per stage first; never add speeds together.' } },
+              { text: { vi: 'v + t + 2', en: 'v + t + 2' }, feedback: { vi: 'Quãng đường chặng 1 là tích v · t, không phải tổng v + t.', en: 'Stage 1 distance is the product v · t, not the sum v + t.' } }
             ],
-            explain: { vi: 'Chặng 1 là vt (km), chặng 2 là 5 · 0,2 = 1 (km), nên tổng là vt + 1 (km).', en: 'Stage 1 is vt km and Stage 2 is 5 · 0.2 = 1 km, giving vt + 1 km.' } } },
+            explain: { vi: 'Chặng 1 là vt (km); 20 phút = 1/3 giờ nên chặng 2 là 6 · 1/3 = 2 (km); tổng là vt + 2 (km).', en: 'Stage 1 is vt km; 20 min = 1/3 h, so Stage 2 is 6 · 1/3 = 2 km; total vt + 2 km.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Luật đồng nhất đơn vị:** Tốc độ ghi **km/h** thì thời gian bắt buộc đổi ra **giờ (h)** bằng cách chia số phút cho 60.',
             en: '**Matching units rule:** When speed is in **km/h**, always convert minutes to **hours (h)** by dividing by 60.'
           } },
           { type: 'check', question: { id: 'p7te-c2', type: 'mcq',
-            prompt: { vi: 'Một bạn đi hai chặng với cùng tốc độ v km/h, chặng 1 hết 0,5 h và chặng 2 hết 0,3 h. Biểu thức thu gọn của tổng quãng đường (km) là gì?', en: 'A student travels two stages at the same speed v km/h for 0.5 h and 0.3 h. What is the simplified total distance (km)?' },
+            prompt: { vi: 'Một bạn đi hai chặng với cùng tốc độ v km/h, chặng 1 hết 0,4 h và chặng 2 hết 0,9 h. Biểu thức thu gọn của tổng quãng đường (km) là gì?', en: 'A student travels two stages at the same speed v km/h for 0.4 h and 0.9 h. What is the simplified total distance (km)?' },
             options: [
-              { text: { vi: '0,8v', en: '0.8v' }, correct: true, feedback: { vi: 'Đúng! Hai hạng tử đồng dạng 0,5v + 0,3v = (0,5 + 0,3)v = 0,8v.', en: 'Right! Combining like terms gives 0.5v + 0.3v = 0.8v.' } },
-              { text: { vi: '0,8v²', en: '0.8v²' }, feedback: { vi: 'Cộng hạng tử đồng dạng chỉ cộng hệ số, giữ nguyên biến v.', en: 'Adding like terms adds coefficients and keeps v, not v².' } },
-              { text: { vi: '0,15v', en: '0.15v' }, feedback: { vi: '0,5 · 0,3 = 0,15 là nhân nhầm thay vì cộng 0,5 + 0,3.', en: '0.5 · 0.3 = 0.15 multiplies instead of adding 0.5 + 0.3.' } },
-              { text: { vi: '0,8 + v', en: '0.8 + v' }, feedback: { vi: 'Quãng đường là tích tốc độ và thời gian: 0,8v, không phải 0,8 + v.', en: 'Distance is the product 0.8v, not the sum 0.8 + v.' } }
+              { text: { vi: '1,3v', en: '1.3v' }, correct: true, feedback: { vi: 'Đúng! Hai hạng tử đồng dạng: 0,4v + 0,9v = (0,4 + 0,9)v.', en: 'Right! Like terms: 0.4v + 0.9v = (0.4 + 0.9)v.' } },
+              { text: { vi: '1,3v²', en: '1.3v²' }, feedback: { vi: 'Cộng hạng tử đồng dạng chỉ cộng hệ số, giữ nguyên biến v.', en: 'Adding like terms adds coefficients and keeps v, not v².' } },
+              { text: { vi: '0,36v', en: '0.36v' }, feedback: { vi: '0,4 · 0,9 = 0,36 là nhân nhầm thay vì cộng hai hệ số.', en: '0.4 · 0.9 = 0.36 multiplies instead of adding the coefficients.' } },
+              { text: { vi: '1,3 + v', en: '1.3 + v' }, feedback: { vi: 'Quãng đường là tích tốc độ và thời gian, không phải tổng.', en: 'Distance is speed times time, not a sum.' } }
             ],
-            explain: { vi: '0,5v + 0,3v = (0,5 + 0,3)v = 0,8v.', en: '0.5v + 0.3v = (0.5 + 0.3)v = 0.8v.' } } }
+            explain: { vi: '0,4v + 0,9v = (0,4 + 0,9)v = 1,3v.', en: '0.4v + 0.9v = (0.4 + 0.9)v = 1.3v.' } } }
         ]
       },
 
