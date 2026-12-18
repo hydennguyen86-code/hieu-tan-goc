@@ -82,7 +82,7 @@ test('b7-cutting-roots: pure model rootedPct, bestTray and check', () => {
 test('b7-cutting-roots: recompute numeric answers, figure numbers and links', () => {
   const pq = lesson.steps.practice.questions;
   const aq = lesson.steps.apply.questions;
-  assert.equal(pq.find((q) => q.id === 'b7cr-p2').answer, m.rootedPct(11, 20));
+  assert.equal(pq.find((q) => q.id === 'b7cr-p2').answer, m.rootedPct(17, 25));
   assert.equal(pq.find((q) => q.id === 'b7cr-p4').answer, m.rootedPct(17, 20) - m.rootedPct(7, 20));
   assert.equal(aq.find((q) => q.id === 'b7cr-a1').answer, m.rootedPct(18, 25));
   assert.equal(aq.find((q) => q.id === 'b7cr-a2').answer, m.rootedPct(18, 25) - m.rootedPct(20, 40));
@@ -110,6 +110,9 @@ test('b7-cutting-roots: widget runs in fake DOM, SVG font-size >= 18, ticks all 
   const texts = findAll(host, (n) => n.tagName === 'text');
   assert.ok(texts.length >= 10);
   texts.forEach((t) => assert.ok(Number(t.attrs['font-size']) >= 18, 'widget font-size >= 18'));
+  assert.ok(!texts.some((t) => t.textContent.includes('55%')), 'must hide K2 55% before solving check-pct');
+  const q2Btns = findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q2']);
+  q2Btns.forEach((b) => assert.ok(!b.textContent.includes('%'), 'must not leak % on check-uneven buttons'));
 
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-tray'] === 'T1')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-tray'] === 'T3')[0].click();

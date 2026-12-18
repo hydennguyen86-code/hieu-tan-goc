@@ -101,7 +101,7 @@
       '.s3pn-ok{color:#15803d;font-weight:700}.s3pn-no{color:#dc2626;font-weight:700}');
 
     var pot = 'A', day = 9;
-    var seenDark = false, seenHealthy = false;
+    var seenDark = false, seenHealthy = false, growSolved = false;
     var rootEl = ui.h('div', { class: 's3pn-box' });
 
     var potRow = ui.h('div', { class: 's3pn-row' });
@@ -147,8 +147,10 @@
           var ok = check({ kind: 'grew', pot: 'A', d1: 3, d2: 9 }, val);
           ui.clear(q1Msg);
           if (ok) {
+            growSolved = true;
             ctx.done('check-grow');
             q1Msg.appendChild(ui.bi({ vi: 'Đúng! 19 − 4 = 15 cm.', en: 'Right! 19 − 4 = 15 cm.' }, 'span', 's3pn-ok'));
+            render();
           } else {
             q1Msg.appendChild(ui.bi({ vi: 'Lấy chiều cao ngày 9 (19 cm) trừ ngày 3 (4 cm).', en: 'Subtract Day 3 (4 cm) from Day 9 (19 cm).' }, 'span', 's3pn-no'));
           }
@@ -218,7 +220,7 @@
       svg.appendChild(S.el('line', { x1: 68, y1: topY, x2: 185, y2: topY, stroke: '#2563eb', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
       /* Height label (font-size >= 20) */
       svg.appendChild(S.el('text', { x: 306, y: 96, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#1d4ed8', text: h + ' cm' }));
-      svg.appendChild(S.el('text', { x: 306, y: 132, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#334155', text: 'Pot ' + pot + ' · D' + day }));
+      svg.appendChild(S.biText(306, 130, { vi: 'Chậu ' + pot + ' · N' + day, en: 'Pot ' + pot + ' · D' + day }, { size: 22, weight: 700, fill: '#334155' }));
       svgHost.appendChild(svg);
     }
 
@@ -235,10 +237,11 @@
       var p = POTS[pot];
       var h = heightAt(pot, day);
       var diff = day === 3 ? 0 : grew(pot, 3, day);
+      var showDiff = growSolved && day > 3;
       ui.clear(readout);
       readout.appendChild(ui.bi({
-        vi: p.label.vi + ' — Ngày ' + day + ': ' + h + ' cm' + (day > 3 ? ' (tăng ' + diff + ' cm từ ngày 3). ' : '. ') + p.status.vi,
-        en: p.label.en + ' — Day ' + day + ': ' + h + ' cm' + (day > 3 ? ' (+' + diff + ' cm since Day 3). ' : '. ') + p.status.en
+        vi: p.label.vi + ' — Ngày ' + day + ': ' + h + ' cm' + (showDiff ? ' (tăng ' + diff + ' cm từ ngày 3). ' : '. ') + p.status.vi,
+        en: p.label.en + ' — Day ' + day + ': ' + h + ' cm' + (showDiff ? ' (+' + diff + ' cm since Day 3). ' : '. ') + p.status.en
       }, 'strong'));
     }
 

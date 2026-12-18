@@ -86,7 +86,7 @@ test('s3-pet-food: recompute numeric answers, figure numbers and links', () => {
   assert.equal(pq.find((q) => q.id === 's3pf-p2').answer, m.weekGrams(120));
   assert.equal(pq.find((q) => q.id === 's3pf-p4').answer, 1000 / 5);
   assert.equal(aq.find((q) => q.id === 's3pf-a1').answer, (80 + 120) * 6);
-  assert.equal(aq.find((q) => q.id === 's3pf-a2').answer, 1000 - m.weekGrams(120));
+  assert.equal(aq.find((q) => q.id === 's3pf-a2').answer, 250 / 50);
 
   const hookSvg = lesson.steps.hook.figure.svg;
   assert.ok(hookSvg.includes('1 kg') && hookSvg.includes('80 g'));
@@ -111,7 +111,10 @@ test('s3-pet-food: widget runs in fake DOM, SVG font-size >= 18, ticks all 4 exp
   const texts = findAll(host, (n) => n.tagName === 'text');
   assert.ok(texts.length >= 4);
   texts.forEach((t) => assert.ok(Number(t.attrs['font-size']) >= 18, 'widget font-size >= 18'));
+  const readout = findAll(host, (n) => n.className === 's3pf-card')[0];
+  assert.ok(!readout.textContent.includes('560'), 'must not leak 560 g at start');
 
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-days'] === '7')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-g'] === '80')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-g'] === '120')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q1'] === '560')[0].click();

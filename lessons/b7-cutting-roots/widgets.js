@@ -63,7 +63,7 @@
       '.b7cr-card{padding:10px 12px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1}' +
       '.b7cr-ok{color:#15803d;font-weight:700}.b7cr-no{color:#dc2626;font-weight:700}');
 
-    var selected = 'T1';
+    var selected = 'T1', pctSolved = false;
     var rootEl = ui.h('div', { class: 'b7cr-box' });
 
     var trayRow = ui.h('div', { class: 'b7cr-row' });
@@ -95,8 +95,10 @@
           var ok = check({ kind: 'pct', rooted: 11, total: 20 }, val);
           ui.clear(q1Msg);
           if (ok) {
+            pctSolved = true;
             ctx.done('check-pct');
             q1Msg.appendChild(ui.bi({ vi: 'Đúng! (11 : 20) × 100% = 55%.', en: 'Right! (11 ÷ 20) × 100% = 55%.' }, 'span', 'b7cr-ok'));
+            render();
           } else {
             q1Msg.appendChild(ui.bi({ vi: 'Lấy số cành ra rễ (11) chia tổng số cành (20) rồi nhân 100%.', en: 'Divide rooted (11) by total (20) and multiply by 100%.' }, 'span', 'b7cr-no'));
           }
@@ -105,13 +107,13 @@
       q1Row.appendChild(b);
     });
 
-    /* Task 4: Compare uneven sample sizes: A 14/20 (70%) vs B 25/50 (50%) */
+    /* Task 4: Compare uneven sample sizes: A 14/20 vs B 25/50 */
     var q2Row = ui.h('div', { class: 'b7cr-row' });
     var q2Msg = ui.h('div');
     var uneven = [{ id: 'A', rooted: 14, total: 20 }, { id: 'B', rooted: 25, total: 50 }];
     [
-      ['A', { vi: 'Tổ A (14/20 = 70%)', en: 'Group A (14/20 = 70%)' }],
-      ['B', { vi: 'Tổ B (25/50 = 50%)', en: 'Group B (25/50 = 50%)' }]
+      ['A', { vi: 'Tổ A (14/20)', en: 'Group A (14/20)' }],
+      ['B', { vi: 'Tổ B (25/50)', en: 'Group B (25/50)' }]
     ].forEach(function (it) {
       var b = ui.h('button', {
         class: 'b7cr-btn', type: 'button', 'data-q2': it[0],
@@ -143,7 +145,8 @@
 
     function drawSvg() {
       ui.clear(svgHost);
-      var svg = S.create(380, 220, { alt: { vi: 'Biểu đồ cột tỉ lệ % ra rễ 4 khay: K1 85%, K2 55%, K3 35%, K4 10%.', en: 'Bar chart of rooting % for 4 trays: K1 85%, K2 55%, K3 35%, K4 10%.' } });
+      var k2Txt = pctSolved ? '55%' : '?%';
+      var svg = S.create(380, 220, { alt: { vi: 'Biểu đồ cột tỉ lệ % ra rễ 4 khay: K1 85%, K2 ' + k2Txt + ', K3 35%, K4 10%.', en: 'Bar chart of rooting % for 4 trays: K1 85%, K2 ' + k2Txt + ', K3 35%, K4 10%.' } });
       svg.appendChild(S.el('rect', { x: 0, y: 0, width: 380, height: 220, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
       /* Baseline y = 180, scale 1.3 px per % (100% -> y = 50) */
       svg.appendChild(S.el('line', { x1: 56, y1: 180, x2: 364, y2: 180, stroke: '#475569', 'stroke-width': 2.2 }));
@@ -155,12 +158,13 @@
       });
       TRAYS.forEach(function (tr, i) {
         var pct = rootedPct(tr.rooted, tr.total);
+        var hidePct = tr.id === 'T2' && !pctSolved;
         var x = 78 + i * 74;
         var h = Math.round(pct * 1.3);
         var y = 180 - h;
         var isSel = tr.id === selected;
         svg.appendChild(S.el('rect', { x: x, y: y, width: 46, height: h, rx: 6, fill: tr.color, opacity: isSel ? 1 : 0.45, stroke: isSel ? '#0f172a' : 'none', 'stroke-width': isSel ? 2.5 : 0 }));
-        svg.appendChild(S.el('text', { x: x + 23, y: y - 8, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: tr.color, text: pct + '%' }));
+        svg.appendChild(S.el('text', { x: x + 23, y: y - 8, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: tr.color, text: hidePct ? '?%' : (pct + '%') }));
         svg.appendChild(S.el('text', { x: x + 23, y: 204, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#1e293b', text: tr.short }));
       });
       svgHost.appendChild(svg);
@@ -171,11 +175,13 @@
       drawSvg();
       var tr = TRAYS.filter(function (x) { return x.id === selected; })[0];
       var pct = rootedPct(tr.rooted, tr.total);
-      var pctVi = String(pct).replace('.', ',');
+      var hidePct = tr.id === 'T2' && !pctSolved;
+      var pctVi = hidePct ? '?' : String(pct).replace('.', ',');
+      var pctEn = hidePct ? '?' : String(pct);
       ui.clear(readout);
       readout.appendChild(ui.bi({
         vi: tr.label.vi + ' → ' + tr.rooted + '/' + tr.total + ' cành (' + pctVi + '%). ' + tr.note.vi,
-        en: tr.label.en + ' → ' + tr.rooted + '/' + tr.total + ' cuttings (' + pct + '%). ' + tr.note.en
+        en: tr.label.en + ' → ' + tr.rooted + '/' + tr.total + ' cuttings (' + pctEn + '%). ' + tr.note.en
       }, 'strong'));
     }
 

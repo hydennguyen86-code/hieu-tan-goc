@@ -113,6 +113,8 @@ test('s3-plant-needs: widget runs in fake DOM, SVG font-size >= 18, ticks all 4 
   const texts = findAll(host, (n) => n.tagName === 'text');
   assert.ok(texts.length >= 4);
   texts.forEach((t) => assert.ok(Number(t.attrs['font-size']) >= 18, 'widget font-size >= 18'));
+  const readout = findAll(host, (n) => n.className === 's3pn-card')[0];
+  assert.ok(!readout.textContent.includes('15 cm'), 'must not leak 15 cm before solving check-grow');
 
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-pot'] === 'A')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-pot'] === 'C')[0].click();

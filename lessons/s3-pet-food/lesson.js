@@ -311,13 +311,14 @@
             explain: { vi: '(80 + 120) × 6 = 200 × 6 = 1 200 (g).', en: '(80 + 120) × 6 = 1200 g.' } },
 
           { id: 's3pf-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Mẹ mua gói cỏ khô 1 kg cho thỏ. Sau 1 tuần thỏ ăn hết 840 g thì trong gói còn lại bao nhiêu gam cỏ?', en: 'Mom buys a 1 kg hay bag for the rabbit. After eating 840 g in a week, how many grams remain?' },
-            answer: 160, tolerance: 0, unit: { vi: 'g', en: 'g' },
+            prompt: { vi: 'Mẹ chia túi hạt 1 kg vào 4 hộp bằng nhau, mỗi hộp 250 g. Giả sử mỗi ngày mèo con ăn 50 g thì một hộp 250 g đủ cho mèo ăn mấy ngày?', en: 'Mom splits a 1 kg bag into 4 equal jars of 250 g each. Assume a kitten eats 50 g/day; how many days does one 250 g jar last?' },
+            answer: 5, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
             commonErrors: [
-              { value: 260, feedback: { vi: 'Kiểm tra phép trừ có nhớ: 1 000 − 840 = 160 g.', en: 'Check borrowing: 1000 − 840 = 160 g.' } }
+              { value: 4, feedback: { vi: '4 là số hộp; lấy 250 : 50 = 5 ngày (vì 50 × 5 = 250).', en: '4 is the number of jars; 250 ÷ 50 = 5 days.' } },
+              { value: 200, feedback: { vi: 'Tìm đủ ăn mấy ngày thì chia 250 : 50 = 5 ngày, không trừ 250 − 50.', en: 'Divide 250 ÷ 50 = 5 days, do not subtract.' } }
             ],
-            wrongFeedback: { vi: 'Đổi 1 kg = 1 000 g rồi tính 1 000 − 840.', en: 'Convert 1 kg = 1000 g and subtract 840.' },
-            explain: { vi: '1 000 − 840 = 160 (g).', en: '1000 − 840 = 160 g.' } },
+            wrongFeedback: { vi: 'Nhẩm xem 50 g nhân mấy ngày thì bằng 250 g: 250 : 50.', en: 'Find how many 50 g days make 250 g: 250 ÷ 50.' },
+            explain: { vi: '250 : 50 = 5 (ngày), vì 50 × 5 = 250 g.', en: '250 ÷ 50 = 5 days, since 50 × 5 = 250 g.' } },
 
           { id: 's3pf-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Ở quê nhà bà nuôi gà. Gà ăn được cả thóc, rau xanh lẫn giun, sâu bọ. Gà thuộc nhóm động vật nào?', en: 'At grandma\'s farm, chickens eat rice grain, greens, and worms. Which diet group do chickens belong to?' },
@@ -337,8 +338,8 @@
 
       review: {
         cards: [
-          { id: 's3pf-r1', front: { vi: '1 ki-lô-gam (kg) bằng bao nhiêu gam (g)?', en: 'How many grams (g) are in 1 kilogram (kg)?' },
-            back: { vi: '1 kg = 1 000 g. Nhớ đổi cùng đơn vị trước khi tính.', en: '1 kg = 1000 g. Always match units before calculating.' } },
+          { id: 's3pf-r1', front: { vi: 'Vì sao trước khi tính túi hạt 1 kg đủ ăn mấy ngày (theo gam/ngày), ta phải đổi đơn vị?', en: 'Why must you convert units before finding how many days a 1 kg bag lasts at a daily gram ration?' },
+            back: { vi: 'Vì túi tính bằng kg còn bữa ăn tính bằng g; đổi 1 kg = 1 000 g để cùng đơn vị mới tính được.', en: 'The bag is in kg while daily rations are in g; convert 1 kg = 1000 g so both match.' } },
           { id: 's3pf-r2', front: { vi: 'Mèo và thỏ thuộc hai nhóm thức ăn nào?', en: 'Which diet groups do cats and rabbits belong to?' },
             back: { vi: 'Mèo ăn động vật (thịt, cá); thỏ ăn thực vật (cỏ khô, rau).', en: 'Cats eat animals (meat, fish); rabbits eat plants (hay, greens).' } },
           { id: 's3pf-r3', front: { vi: 'Muốn tính lượng thức ăn 1 tuần khi biết lượng ăn 1 ngày, ta làm thế nào?', en: 'How do you find a week\'s food from the daily amount?' },

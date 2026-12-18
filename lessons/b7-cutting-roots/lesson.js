@@ -28,9 +28,10 @@
     B(102, 176, 'Khay 1: Giữ 2 lá', 'Tray 1: 2 leaves', 18, GREEN) +
     '<rect x="208" y="12" width="180" height="224" rx="14" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
     '<line x1="298" y1="128" x2="298" y2="54" stroke="#a16207" stroke-width="5" stroke-linecap="round"/>' +
-    '<ellipse cx="282" cy="64" rx="12" ry="6" fill="#ca8a04"/><ellipse cx="314" cy="64" rx="12" ry="6" fill="#ca8a04"/>' +
-    '<ellipse cx="280" cy="82" rx="12" ry="6" fill="#ca8a04"/><ellipse cx="316" cy="82" rx="12" ry="6" fill="#ca8a04"/>' +
-    '<ellipse cx="282" cy="100" rx="12" ry="6" fill="#ca8a04"/><ellipse cx="314" cy="100" rx="12" ry="6" fill="#ca8a04"/>' +
+    '<ellipse cx="282" cy="60" rx="12" ry="5.5" fill="#ca8a04"/><ellipse cx="314" cy="60" rx="12" ry="5.5" fill="#ca8a04"/>' +
+    '<ellipse cx="280" cy="76" rx="12" ry="5.5" fill="#ca8a04"/><ellipse cx="316" cy="76" rx="12" ry="5.5" fill="#ca8a04"/>' +
+    '<ellipse cx="280" cy="92" rx="12" ry="5.5" fill="#ca8a04"/><ellipse cx="316" cy="92" rx="12" ry="5.5" fill="#ca8a04"/>' +
+    '<ellipse cx="282" cy="108" rx="12" ry="5.5" fill="#ca8a04"/><ellipse cx="314" cy="108" rx="12" ry="5.5" fill="#ca8a04"/>' +
     F(298, 42, '7/20 (35%)', ORANGE, 19) +
     B(298, 176, 'Khay 3: Giữ 8 lá', 'Tray 3: 8 leaves', 18, ORANGE), 250);
 
@@ -191,7 +192,7 @@
           { type: 'check', question: { id: 'b7cr-c1', type: 'mcq',
             prompt: { vi: 'Vì sao Khay 1 (giữ 2 lá, 85%) đạt tỉ lệ ra rễ cao hơn cả Khay 2 (bỏ hết lá, 55%) lẫn Khay 3 (giữ 8 lá, 35%)?', en: 'Why did Tray 1 (2 leaves, 85%) root better than both Tray 2 (0 leaves, 55%) and Tray 3 (8 leaves, 35%)?' },
             options: [
-              { text: { vi: 'Vừa quang hợp vừa hạn chế mất nước', en: 'Photosynthesises with low water loss' }, correct: true, feedback: { vi: 'Chuẩn! Bỏ hết lá thì thiếu quang hợp tạo chất nuôi rễ; giữ 8 lá lại thoát hơi nước quá mạnh khi chưa có rễ.', en: 'Right! 0 leaves limits food production; 8 leaves loses water too fast without roots.' } },
+              { text: { vi: 'Vừa quang hợp vừa hạn chế mất nước', en: 'Photosynthesises with low water loss' }, correct: true, feedback: { vi: 'Chuẩn! Với rau muống, bỏ hết lá thường làm giảm nguồn quang hợp tạo chất nuôi rễ; giữ 8 lá lại thoát hơi nước quá mạnh khi chưa có rễ.', en: 'Right! 0 leaves limits food production; 8 leaves loses water too fast without roots.' } },
               { text: { vi: 'Vì cành có 2 lá là sinh sản hữu tính', en: 'Because 2-leaf stems are sexual' }, feedback: { vi: 'Giâm cành ở mọi khay đều là sinh sản vô tính (sinh sản sinh dưỡng).', en: 'Stem cuttings in every tray are asexual reproduction.' } },
               { text: { vi: 'Vì đất Khay 1 khô hơn Khay 2 và 3', en: 'Because Tray 1 soil is drier' }, feedback: { vi: 'Cả 3 khay 1, 2, 3 đều dùng đất ẩm thoáng như nhau, chỉ khác số lá.', en: 'Trays 1, 2, and 3 all share the same moist soil; only leaf count changed.' } },
               { text: { vi: 'Vì lá ở Khay 3 hút hết nước trong đất', en: 'Because leaves in Tray 3 absorb soil water' }, feedback: { vi: 'Rễ mới hút nước từ đất; lá làm thoát hơi nước ra không khí.', en: 'Roots absorb soil water; leaves release water vapour into the air.' } }
@@ -252,24 +253,24 @@
             explain: { vi: 'Khay 1 đạt tỉ lệ ra rễ cao nhất (85%) và mọi cây con giâm cành đều giữ đặc tính của cây mẹ.', en: 'Tray 1 achieved the highest rooting rate (85%) and all cuttings match the parent plant.' } },
 
           { id: 'b7cr-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Ở Khay 2 (bỏ hết lá, đất ẩm), có 11 trên 20 cành ra rễ. Tỉ lệ phần trăm cành ra rễ của Khay 2 là bao nhiêu (%)?', en: 'In Tray 2 (0 leaves, moist soil), 11 of 20 cuttings rooted. What is Tray 2\'s rooting percentage (%)?' },
-            answer: 55, tolerance: 0, unit: { vi: '%', en: '%' },
+            prompt: { vi: 'Trong một khay giâm cành húng quế khác (số liệu giả sử), nhóm giâm 25 cành và có 17 cành ra rễ. Tỉ lệ phần trăm cành ra rễ của khay này là bao nhiêu (%)?', en: 'In another basil cutting tray (assumed data), 17 of 25 cuttings rooted. What is this tray\'s rooting percentage (%)?' },
+            answer: 68, tolerance: 0, unit: { vi: '%', en: '%' },
             commonErrors: [
-              { value: 11, feedback: { vi: '11 là số cành ra rễ; đổi sang %: (11 : 20) × 100 = 55%.', en: '11 is the count; convert to %: (11 ÷ 20) × 100 = 55%.' } },
-              { value: 45, feedback: { vi: '45% là tỉ lệ cành CHƯA ra rễ (9/20); đề hỏi tỉ lệ đã ra rễ (11/20 = 55%).', en: '45% is unrooted (9/20); rooted is 11/20 = 55%.' } }
+              { value: 17, feedback: { vi: '17 là số cành ra rễ; đổi sang %: (17 : 25) × 100 = 68%.', en: '17 is the count; convert to %: (17 ÷ 25) × 100 = 68%.' } },
+              { value: 32, feedback: { vi: '32% là tỉ lệ cành CHƯA ra rễ (8/25); đề hỏi tỉ lệ đã ra rễ (17/25 = 68%).', en: '32% is unrooted (8/25); rooted is 17/25 = 68%.' } }
             ],
-            wrongFeedback: { vi: 'Tính (11 : 20) × 100.', en: 'Compute (11 ÷ 20) × 100.' },
-            explain: { vi: '(11 : 20) × 100% = 55%.', en: '(11 ÷ 20) × 100% = 55%.' } },
+            wrongFeedback: { vi: 'Tính (17 : 25) × 100 = 17 × 4.', en: 'Compute (17 ÷ 25) × 100 = 17 × 4.' },
+            explain: { vi: '(17 : 25) × 100% = 68%.', en: '(17 ÷ 25) × 100% = 68%.' } },
 
           { id: 'b7cr-p3', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Tổ A giâm 20 cành, ra rễ 14 cành; Tổ B giâm 50 cành, ra rễ 25 cành. Minh bảo cách của Tổ B hiệu quả hơn vì 25 > 14. Minh sai ở đâu?', en: 'Group A planted 20 cuttings and rooted 14; Group B planted 50 and rooted 25. Minh claims Group B is more effective since 25 > 14. What is Minh\'s mistake?' },
+            prompt: { vi: 'Tổ 1 giâm 25 cành, ra rễ 15 cành; Tổ 2 giâm 48 cành, ra rễ 24 cành (giả sử). Minh bảo cách của Tổ 2 hiệu quả hơn vì 24 > 15. Minh sai ở đâu?', en: 'Group 1 planted 25 cuttings and rooted 15; Group 2 planted 48 and rooted 24 (assumed). Minh claims Group 2 is better since 24 > 15. What is Minh\'s mistake?' },
             options: [
-              { text: { vi: 'So số cành thô thay vì tỉ lệ %', en: 'Compared raw counts instead of %' }, correct: true, feedback: { vi: 'Chính xác! Tổ A đạt 14/20 = 70%, cao hơn hẳn Tổ B (25/50 = 50%).', en: 'Exact! Group A reached 14/20 = 70%, beating Group B\'s 25/50 = 50%.' } },
-              { text: { vi: 'Vì 25 thực ra nhỏ hơn 14 khi chia', en: 'Because 25 is actually smaller than 14' }, feedback: { vi: '25 > 14 đúng, nhưng tổng số cành giâm khác nhau (50 vs 20) nên phải so tỉ lệ %.', en: '25 > 14 is true, yet uneven totals (50 vs 20) require comparing percentages.' } },
-              { text: { vi: 'Vì Tổ B giâm quá nhiều nên không tính được', en: 'Because 50 cuttings cannot be computed' }, feedback: { vi: '50 cành tính % rất dễ: 25/50 = 50%.', en: '25/50 is easily calculated as 50%.' } },
+              { text: { vi: 'So số cành thô thay vì tỉ lệ %', en: 'Compared raw counts instead of %' }, correct: true, feedback: { vi: 'Chính xác! Tổ 1 đạt 15/25 = 60%, cao hơn hẳn Tổ 2 (24/48 = 50%).', en: 'Exact! Group 1 reached 15/25 = 60%, beating Group 2\'s 24/48 = 50%.' } },
+              { text: { vi: 'Vì 24 thực ra nhỏ hơn 15 khi chia', en: 'Because 24 is actually smaller than 15' }, feedback: { vi: '24 > 15 đúng, nhưng tổng số cành giâm khác nhau (48 vs 25) nên phải so tỉ lệ %.', en: '24 > 15 is true, yet uneven totals (48 vs 25) require comparing percentages.' } },
+              { text: { vi: 'Vì Tổ 2 giâm 48 cành không tính được %', en: 'Because 48 cuttings cannot give a %' }, feedback: { vi: '48 cành tính % rất dễ: 24/48 = 50%.', en: '24/48 is easily calculated as 50%.' } },
               { text: { vi: 'Minh nói đúng, cứ ra nhiều cành là hơn', en: 'Minh is right, more rooted always wins' }, feedback: { vi: 'Muốn so hiệu quả giữa hai cách khi số cành giâm khác nhau bắt buộc phải tính tỉ lệ %.', en: 'Effectiveness across different sample sizes must be compared by percentage.' } }
             ],
-            explain: { vi: 'Hai tổ giâm tổng số cành khác nhau nên phải so tỉ lệ %: Tổ A là 70%, cao hơn Tổ B (50%).', en: 'Different total cuttings require comparing percentages: Group A (70%) > Group B (50%).' } },
+            explain: { vi: 'Hai tổ giâm tổng số cành khác nhau nên phải so tỉ lệ %: Tổ 1 là 60%, cao hơn Tổ 2 (50%).', en: 'Different total cuttings require comparing percentages: Group 1 (60%) > Group 2 (50%).' } },
 
           { id: 'b7cr-p4', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Theo bảng 4 khay giả sử, Khay 1 đạt 85% ra rễ còn Khay 3 đạt 35%. Tỉ lệ ra rễ của Khay 1 cao hơn Khay 3 bao nhiêu điểm phần trăm?', en: 'From the assumed 4-tray data, Tray 1 rooted 85% and Tray 3 rooted 35%. By how many percentage points is Tray 1 higher?' },
@@ -312,23 +313,23 @@
             explain: { vi: '18 : 25 = 72/100 = 72%.', en: '18 ÷ 25 = 72%.' } },
 
           { id: 'b7cr-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Tổ 1 đạt 72% (18/25) còn Tổ 2 đạt 50% (20/40). Tỉ lệ ra rễ của Tổ 1 cao hơn Tổ 2 bao nhiêu điểm phần trăm?', en: 'Group 1 reached 72% (18/25) and Group 2 reached 50% (20/40). By how many percentage points is Group 1 higher?' },
+            prompt: { vi: 'Theo bảng trên, tỉ lệ phần trăm ra rễ của Tổ 1 (18/25) cao hơn Tổ 2 (20/40) bao nhiêu điểm phần trăm?', en: 'From the table above, by how many percentage points is Group 1 (18/25) higher than Group 2 (20/40)?' },
             answer: 22, tolerance: 0, unit: { vi: '%', en: '%' },
             commonErrors: [
-              { value: 2, feedback: { vi: '2 là hiệu số cành thô (20 − 18); hiệu tỉ lệ phần trăm là 72 − 50 = 22.', en: '2 is the raw count gap; percentage point gap is 72 − 50 = 22.' } }
+              { value: 2, feedback: { vi: '2 là hiệu số cành thô (20 − 18); đổi sang % trước: 72% − 50% = 22.', en: '2 is the raw count gap; convert to % first: 72% − 50% = 22.' } }
             ],
-            wrongFeedback: { vi: 'Lấy 72 trừ 50.', en: 'Subtract 50 from 72.' },
-            explain: { vi: '72% − 50% = 22 (điểm phần trăm).', en: '72% − 50% = 22 percentage points.' } },
+            wrongFeedback: { vi: 'Tính tỉ lệ % từng tổ (18/25 = 72%, 20/40 = 50%) rồi lấy 72 trừ 50.', en: 'Find each percentage (18/25 = 72%, 20/40 = 50%), then subtract.' },
+            explain: { vi: 'Tổ 1 đạt 72%, Tổ 2 đạt 50%; hiệu là 72% − 50% = 22 (điểm phần trăm).', en: 'Group 1 is 72%, Group 2 is 50%; difference is 72% − 50% = 22 percentage points.' } },
 
           { id: 'b7cr-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Cả 18 cành hoa giấy tím của Tổ 1 đều ra rễ và phát triển thành cây mới. Khi các cây này ra hoa, hoa sẽ có màu gì và vì sao?', en: 'All 18 purple bougainvillea cuttings from Group 1 root and grow. What colour will their flowers be, and why?' },
+            prompt: { vi: 'Trong bảng 4 khay rau muống (K1: 2 lá, đất ẩm 85%; K3: 8 lá, đất ẩm 35%; K4: 2 lá, đất khô 10%), muốn chứng minh K4 ra rễ thấp là do đất khô chứ không phải do số lá, cần so cặp khay nào?', en: 'From the 4-tray table (K1: 2 leaves, moist 85%; K3: 8 leaves, moist 35%; K4: 2 leaves, dry 10%), which pair proves K4 failed due to dry soil rather than leaf count?' },
             options: [
-              { text: { vi: 'Màu tím, vì là sinh sản vô tính', en: 'Purple, due to asexual cloning' }, correct: true, feedback: { vi: 'Chuẩn! Giâm cành là sinh sản sinh dưỡng (vô tính) nên cây con giữ nguyên đặc tính di truyền của cây mẹ hoa tím.', en: 'Right! Stem cuttings are vegetative (asexual) reproduction, keeping the parent\'s purple colour.' } },
-              { text: { vi: 'Đổi sang màu trắng do cắt bớt lá', en: 'Turns white from trimming leaves' }, feedback: { vi: 'Tỉa bớt lá chỉ giúp giảm mất nước, không làm thay đổi đặc tính di truyền của giống cây.', en: 'Trimming leaves reduces water loss; it does not alter flower colour genetics.' } },
-              { text: { vi: 'Nửa tím nửa đỏ như lai tạo hạt', en: 'Half purple, half red like seeds' }, feedback: { vi: 'Không có sự kết hợp giao tử đực và cái trong giâm cành nên không trộn tính trạng.', en: 'There is no gamete fusion in stem cuttings, so traits are not mixed.' } },
-              { text: { vi: 'Không bao giờ ra hoa được nữa', en: 'Can never produce flowers again' }, feedback: { vi: 'Cây nhân giống bằng giâm cành thậm chí còn rút ngắn thời gian sinh trưởng và sớm ra hoa (SGK tr. 161).', en: 'Plants grown from cuttings mature faster and flower normally.' } }
+              { text: { vi: 'Khay 1 và Khay 4', en: 'Tray 1 and Tray 4' }, correct: true, feedback: { vi: 'Chuẩn! K1 và K4 cùng giữ 2 lá, chỉ khác đất ẩm và đất khô nên cô lập đúng yếu tố độ ẩm đất.', en: 'Right! K1 and K4 both have 2 leaves, differing only in moist vs dry soil.' } },
+              { text: { vi: 'Khay 3 và Khay 4 vì tỉ lệ đều thấp', en: 'Tray 3 and Tray 4 since both are low' }, feedback: { vi: 'K3 và K4 khác cả số lá (8 vs 2) lẫn độ ẩm đất nên không tách riêng được nguyên nhân.', en: 'K3 and K4 differ in both leaf count and soil moisture.' } },
+              { text: { vi: 'Khay 1 và Khay 3 cùng có đất ẩm', en: 'Tray 1 and Tray 3 both have moist soil' }, feedback: { vi: 'K1 và K3 cùng đất ẩm, chỉ khác số lá nên cặp này kiểm tra yếu tố số lá.', en: 'K1 and K3 both have moist soil, so they test leaf count instead.' } },
+              { text: { vi: 'Chỉ cần nhìn riêng Khay 4 là đủ kết luận', en: 'Looking at Tray 4 alone proves the cause' }, feedback: { vi: 'Không có khay đối chứng cùng số lá nhưng đất ẩm thì không thể khẳng định nguyên nhân.', en: 'Without a control tray with 2 leaves and moist soil, you cannot prove the cause.' } }
             ],
-            explain: { vi: 'Giâm cành là sinh sản vô tính nên cây con mang đặc tính giống hệt cây mẹ, hoa vẫn có màu tím.', en: 'Cuttings are asexual reproduction, so the new plants keep the parent\'s purple flowers.' } }
+            explain: { vi: 'Khay 1 và Khay 4 cùng giữ 2 lá và chỉ khác nhau ở độ ẩm đất, nên so hai khay này chứng minh vai trò của đất ẩm.', en: 'Tray 1 and Tray 4 share 2 leaves and differ only in soil moisture, isolating dry soil as the cause.' } }
         ],
         mission: {
           vi: 'Cùng người lớn thử giâm 10 cành rau muống có mắt, chồi (5 cành giữ 2 lá, 5 cành giữ nhiều lá) vào giá thể ẩm, đếm số cành ra rễ sau 1 tuần và tính tỉ lệ phần trăm để tự kiểm chứng nhé.',
@@ -346,8 +347,8 @@
             back: { vi: 'So sánh tỉ lệ phần trăm cành ra rễ (số ra rễ ÷ tổng số cành × 100%), không so số cành thô.', en: 'Compare rooting percentages (rooted ÷ total × 100%), not raw counts.' } },
           { id: 'b7cr-r4', front: { vi: 'Vì sao không dùng biểu đồ quạt tròn cho tỉ lệ ra rễ của 4 khay độc lập?', en: 'Why not use a pie chart for rooting percentages of 4 independent trays?' },
             back: { vi: 'Vì 4 khay là 4 tỉ lệ độc lập có tổng không bằng 100%; cần dùng biểu đồ cột.', en: 'The 4 independent rates do not sum to 100%; a bar chart is appropriate.' } },
-          { id: 'b7cr-r5', front: { vi: 'Cây con mọc từ cành giâm của cây hoa giấy tím sẽ có hoa màu gì?', en: 'What flower colour will cuttings from a purple bougainvillea produce?' },
-            back: { vi: 'Màu tím giống hệt cây mẹ vì giâm cành là sinh sản vô tính (sinh sản sinh dưỡng).', en: 'Purple, identical to the parent, because stem cutting is asexual reproduction.' } }
+          { id: 'b7cr-r5', front: { vi: 'Muốn chứng minh một khay giâm ra rễ thấp là do đất khô chứ không phải do số lá, ta chọn cặp khay nào để so?', en: 'To prove a tray rooted poorly due to dry soil rather than leaf count, which pair of trays do you compare?' },
+            back: { vi: 'Chọn hai khay có cùng số lá và chỉ khác nhau ở độ ẩm đất (đất ẩm và đất khô).', en: 'Compare two trays with the same leaf count that differ only in soil moisture.' } }
         ]
       }
     }

@@ -56,7 +56,7 @@
       '.s3pf-card{padding:10px 12px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1}' +
       '.s3pf-ok{color:#15803d;font-weight:700}.s3pf-no{color:#dc2626;font-weight:700}');
 
-    var perDay = 80, days = 7, bagG = 1000;
+    var perDay = 50, days = 1, bagG = 1000;
     var rootEl = ui.h('div', { class: 's3pf-box' });
 
     var gRow = ui.h('div', { class: 's3pf-row' });
@@ -180,11 +180,10 @@
       drawSvg();
       var used = perDay * days;
       var left = bagG - used;
-      var fullDays = daysFromBag(bagG, perDay);
       ui.clear(readout);
       readout.appendChild(ui.bi({
-        vi: perDay + ' g × ' + days + ' ngày = ' + used + ' g. Túi 1 kg (1 000 g) còn ' + left + ' g (đủ ăn tròn ' + fullDays + ' ngày).',
-        en: perDay + ' g × ' + days + ' days = ' + used + ' g. A 1 kg (1000 g) bag has ' + left + ' g left (lasts ' + fullDays + ' full days).'
+        vi: perDay + ' g × ' + days + ' ngày = ' + used + ' g. Túi 1 kg (1 000 g) còn ' + left + ' g.',
+        en: perDay + ' g × ' + days + ' days = ' + used + ' g. A 1 kg (1000 g) bag has ' + left + ' g left.'
       }, 'strong'));
     }
 

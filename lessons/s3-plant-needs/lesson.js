@@ -100,7 +100,7 @@
   })();
 
   /* Key point cards (Grade 3: keyPoint <= 8 words) */
-  var kpNeeds = card(B(200, 64, 'Cây cần nước, nắng, khí, khoáng', 'Plants need water, light, air, soil', 18, GREEN) +
+  var kpNeeds = card(B(200, 64, 'Cây cần nước, nắng, khí, khoáng', 'Plants need water, light, air, minerals', 18, GREEN) +
     B(200, 134, 'Thiếu một thứ cây kém lớn', 'Missing one slows growth', 18, INK), 210);
   var kpFair = card(B(200, 64, 'Mỗi lần chỉ đổi một điều kiện', 'Change only one condition', 18, BLUE) +
     B(200, 134, 'Giữ nguyên các thứ còn lại', 'Keep everything else the same', 18, INK), 210);
@@ -246,14 +246,14 @@
               svg: picConnectAD,
               alt: { vi: 'Bảng so Chậu A (có đất: 4, 11, 19 cm) và Chậu D (giấy ướt: 4, 9, 12 cm) ở ngày 3, 6, 9.', en: 'Table comparing Pot A (soil: 4, 11, 19 cm) and Pot D (wet paper: 4, 9, 12 cm) on days 3, 6, 9.' }
             },
-            prompt: { vi: 'Nhìn bảng Chậu A và Chậu D (cùng đủ nước và nắng). Vì sao từ ngày 6 đến ngày 9 Chậu D lớn chậm hẳn lại?', en: 'Look at Pot A and Pot D (both have water and sun). Why did Pot D slow down from Day 6 to Day 9?' },
+            prompt: { vi: 'Nhìn bảng Chậu A (N3: 4 cm, N6: 11 cm, N9: 19 cm). Trong hai khoảng 3 ngày, khoảng nào Chậu A cao thêm nhiều hơn?', en: 'Look at Pot A (D3: 4 cm, D6: 11 cm, D9: 19 cm). In which 3-day span did Pot A grow more?' },
             options: [
-              { text: { vi: 'Thiếu chất khoáng trong đất', en: 'It lacks minerals from soil' }, correct: true, feedback: { vi: 'Chuẩn! Ngày 6–9 Chậu D chỉ tăng 3 cm còn Chậu A tăng 8 cm vì giấy ướt không có chất khoáng như đất.', en: 'Right! Wet paper has no soil minerals, so Pot D grew only 3 cm vs 8 cm.' } },
-              { text: { vi: 'Chậu D đặt trong tủ tối không có nắng', en: 'Pot D was kept inside a dark box' }, feedback: { vi: 'Đề nói rõ cả A và D đều có đủ nước và ánh nắng.', en: 'Both Pot A and Pot D receive sunlight.' } },
-              { text: { vi: 'Hạt đậu ở Chậu D chưa hề nảy mầm', en: 'Bean seeds in Pot D never sprouted' }, feedback: { vi: 'Bảng cho thấy ngày 3 Chậu D đã cao 4 cm rồi.', en: 'The table shows Pot D already reached 4 cm by Day 3.' } },
-              { text: { vi: 'Giấy ướt làm cây mọc cao vống lên', en: 'Wet paper makes plants stretch tall' }, feedback: { vi: 'Chậu D ngày 9 chỉ 12 cm, thấp hơn Chậu A (19 cm).', en: 'Pot D is shorter (12 cm) than Pot A (19 cm).' } }
+              { text: { vi: 'Từ ngày 6 đến ngày 9 (tăng 8 cm)', en: 'Day 6 to Day 9 (grew 8 cm)' }, correct: true, feedback: { vi: 'Chuẩn! N3→N6 tăng 11 − 4 = 7 cm; N6→N9 tăng 19 − 11 = 8 cm nên khoảng sau nhanh hơn.', en: 'Right! D3→D6 grew 7 cm; D6→D9 grew 8 cm, so the later span was faster.' } },
+              { text: { vi: 'Từ ngày 3 đến ngày 6 (tăng 11 cm)', en: 'Day 3 to Day 6 (grew 11 cm)' }, feedback: { vi: '11 cm là chiều cao ở ngày 6, không phải phần tăng; tăng là 11 − 4 = 7 cm.', en: '11 cm is total height on Day 6; growth is 11 − 4 = 7 cm.' } },
+              { text: { vi: 'Hai khoảng cao thêm bằng nhau hết', en: 'Both spans had the exact same growth' }, feedback: { vi: 'N3→N6 tăng 7 cm còn N6→N9 tăng 8 cm, không bằng nhau.', en: 'D3→D6 grew 7 cm while D6→D9 grew 8 cm.' } },
+              { text: { vi: 'Không tính được vì thiếu ngày 1', en: 'Cannot tell without Day 1 height' }, feedback: { vi: 'Đã có đủ mốc N3, N6, N9 nên trừ hai mốc liên tiếp là tính được ngay.', en: 'D3, D6, and D9 are enough to subtract each 3-day span.' } }
             ],
-            explain: { vi: 'Cả hai chậu đều có nước và nắng; Chậu D trên giấy ướt thiếu chất khoáng nên chậm lớn hơn Chậu A có đất.', en: 'Both have water and light, but wet paper lacks the minerals found in soil.' } },
+            explain: { vi: 'Đọc bảng rồi trừ từng khoảng: N3→N6 tăng 11 − 4 = 7 cm, N6→N9 tăng 19 − 11 = 8 cm.', en: 'Subtract each interval on the table: D3→D6 is 7 cm, D6→D9 is 8 cm.' } },
 
           { id: 's3pn-p2', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Chậu A ở ngày 3 cao 4 cm và ở ngày 9 cao 19 cm. Trong 6 ngày đó, Chậu A cao thêm bao nhiêu xăng-ti-mét?', en: 'Pot A is 4 cm tall on Day 3 and 19 cm on Day 9. How many centimetres did Pot A grow in those 6 days?' },
@@ -285,14 +285,14 @@
             explain: { vi: '14 − 9 = 5 (cm).', en: '14 − 9 = 5 cm.' } },
 
           { id: 's3pn-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Thấy Chậu B bị thiếu nước, nếu con đổ nước ngập đầy lên tận miệng chậu mỗi ngày thì cây có lớn khoẻ ngay không?', en: 'Seeing Pot B is dry, if you flood it with water to the rim every day, will it grow healthy right away?' },
+            prompt: { vi: 'Nếu chỉ nhìn hai dòng Chậu B (thiếu nước, có đất) và Chậu D (đủ nước, giấy ướt) trong bảng, con có kết luận được nước hay đất quan trọng hơn không?', en: 'Comparing only Pot B (dry, soil) and Pot D (wet, paper) in the table, can you conclude whether water or soil matters more?' },
             options: [
-              { text: { vi: 'Không, ngập nước làm rễ thiếu khí', en: 'No, flooding blocks air to roots' }, correct: true, feedback: { vi: 'Đúng! Rễ cây cần cả nước lẫn không khí trong đất; chỉ nên tưới vừa đủ ẩm.', en: 'Right! Roots need both water and air in soil; keep the soil just moist.' } },
-              { text: { vi: 'Có, cây uống càng nhiều càng tốt', en: 'Yes, the more water the better' }, feedback: { vi: 'Quá nhiều nước gây ngập úng, làm thối rễ và vàng lá.', en: 'Too much water waterlogs soil and harms roots.' } },
-              { text: { vi: 'Có, cây sẽ lập tức xanh cao 22 cm', en: 'Yes, it will jump to 22 cm fast' }, feedback: { vi: 'Cây cần thời gian hồi phục với độ ẩm vừa đủ, không thể tưới ngập.', en: 'Plants recover gradually with moderate moisture, not flooding.' } },
-              { text: { vi: 'Không, vì cây đậu không cần nước', en: 'No, bean plants need no water' }, feedback: { vi: 'Cây đậu rất cần nước, nhưng cần lượng vừa đủ chứ không phải ngập úng.', en: 'Bean plants do need water, just not flooded soil.' } }
+              { text: { vi: 'Không, vì khác cả nước lẫn đất', en: 'No, both water and soil differ' }, correct: true, feedback: { vi: 'Đúng! Hai chậu này khác cùng lúc hai điều kiện nên không phải cặp thử công bằng.', en: 'Right! Two conditions differ at once, so they cannot form a fair pair.' } },
+              { text: { vi: 'Có, cứ chậu nào cao hơn là yếu tố đó thắng', en: 'Yes, the taller pot proves its factor wins' }, feedback: { vi: 'Đổi cùng lúc nước và đất thì không tách riêng được tác dụng của từng thứ.', en: 'Changing water and soil together mixes both effects.' } },
+              { text: { vi: 'Có, vì cả hai chậu đều đo ở ngày 9', en: 'Yes, because both were measured on Day 9' }, feedback: { vi: 'Đo cùng ngày là đúng, nhưng hai chậu vẫn khác tới hai điều kiện chăm sóc.', en: 'Same measurement day helps, but two growing conditions still differ.' } },
+              { text: { vi: 'Không, vì bảng chỉ đọc được mỗi một hàng', en: 'No, tables only let you read one row' }, feedback: { vi: 'Ta so được hai hàng trên bảng miễn là hai chậu chỉ khác đúng một điều kiện.', en: 'You can compare two rows whenever only one condition differs.' } }
             ],
-            explain: { vi: 'Cây cần lượng nước vừa đủ; tưới ngập úng làm rễ thiếu không khí và dễ hỏng.', en: 'Plants need moderate water; flooding starves roots of air.' } }
+            explain: { vi: 'Chậu B và Chậu D khác nhau ở cả nước lẫn đất nên không thể kết luận riêng một điều kiện.', en: 'Pots B and D differ in both water and soil, so they are not a fair comparison.' } }
         ]
       },
 
@@ -343,16 +343,16 @@
 
       review: {
         cards: [
-          { id: 's3pn-r1', front: { vi: 'Cây xanh cần những điều kiện chính nào để lớn khoẻ?', en: 'What main conditions do plants need to grow healthy?' },
-            back: { vi: 'Nước vừa đủ, ánh sáng, không khí và chất khoáng (trong đất).', en: 'Moderate water, sunlight, air, and minerals (from soil).' } },
-          { id: 's3pn-r2', front: { vi: 'Làm sao để thí nghiệm so sánh hai chậu cây là công bằng?', en: 'How do you make a two-pot plant test fair?' },
-            back: { vi: 'Chỉ thay đổi đúng một điều kiện muốn thử, giữ nguyên mọi điều kiện khác.', en: 'Change only the one condition being tested; keep everything else the same.' } },
+          { id: 's3pn-r1', front: { vi: 'Trong bảng đo nhiều chậu theo nhiều ngày, làm sao đọc đúng chiều cao của một chậu ở một ngày?', en: 'In a multi-pot, multi-day table, how do you read one pot\'s height on a given day?' },
+            back: { vi: 'Dóng theo hàng của chậu đó và cột của ngày đo để đọc số ở ô giao nhau.', en: 'Follow the pot\'s row and the day\'s column to the cell where they meet.' } },
+          { id: 's3pn-r2', front: { vi: 'Trên bảng 4 chậu, cặp chậu nào mới so sánh công bằng với nhau được?', en: 'On a 4-pot table, which pair of pots can be compared fairly?' },
+            back: { vi: 'Cặp chậu chỉ khác nhau đúng một điều kiện (ví dụ A và C chỉ khác nắng/tối).', en: 'Two pots differing in only one condition (e.g. A and C differ only in light).' } },
           { id: 's3pn-r3', front: { vi: 'Muốn biết cây cao thêm bao nhiêu cm từ ngày 3 đến ngày 9, ta làm phép tính gì?', en: 'How do you find how many cm a plant grew from Day 3 to Day 9?' },
             back: { vi: 'Lấy chiều cao ngày 9 trừ đi chiều cao ngày 3.', en: 'Subtract the Day 3 height from the Day 9 height.' } },
-          { id: 's3pn-r4', front: { vi: 'Vì sao cây đậu trong tủ tối cao vọt (22 cm) nhưng không phải cây khoẻ nhất?', en: 'Why is the 22 cm bean plant in the dark not the healthiest?' },
-            back: { vi: 'Vì thiếu nắng nên cây vống lên, thân mảnh và lá vàng nhạt.', en: 'Lacking sunlight, it stretched spindly with a thin stem and yellow leaves.' } },
-          { id: 's3pn-r5', front: { vi: 'Tưới nước ngập đầy chậu mỗi ngày có giúp cây lớn nhanh hơn không?', en: 'Does flooding a pot every day make the plant grow faster?' },
-            back: { vi: 'Không, đất ngập nước làm rễ thiếu không khí và dễ hỏng.', en: 'No, flooded soil starves roots of air and harms the plant.' } }
+          { id: 's3pn-r4', front: { vi: 'Làm thế nào để tìm khoảng 3 ngày cây lớn nhanh nhất trên bảng số liệu?', en: 'How do you find which 3-day span a plant grew fastest from a table?' },
+            back: { vi: 'Tính hiệu chiều cao của từng khoảng (N6 − N3 và N9 − N6) rồi so sánh hai kết quả.', en: 'Subtract heights for each span (D6 − D3 and D9 − D6) and compare the gains.' } },
+          { id: 's3pn-r5', front: { vi: 'Ngoài cột số đo chiều cao (cm), vì sao bảng theo dõi cây nên ghi thêm màu lá và độ mập thân?', en: 'Besides height (cm), why should a plant table also note leaf colour and stem thickness?' },
+            back: { vi: 'Để biết cây cao khoẻ thật hay chỉ mảnh yếu, không kết luận sai chỉ từ một con số.', en: 'To tell healthy growth from a weak stem instead of judging by one number alone.' } }
         ]
       }
     }
