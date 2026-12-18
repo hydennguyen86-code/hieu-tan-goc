@@ -199,14 +199,14 @@
             en: '**Pet safety:** Never feed pets **chocolate, salty human food, or sharp small bones**, which can poison or choke them.'
           } },
           { type: 'check', question: { id: 's3pf-c2', type: 'mcq',
-            prompt: { vi: 'Giả sử mỗi ngày mèo ăn 80 g hạt. Trong 1 tuần (7 ngày), mèo ăn hết bao nhiêu gam?', en: 'Assume a cat eats 80 g of food each day. How many grams does it eat in 1 week (7 days)?' },
+            prompt: { vi: 'Giả sử mỗi ngày chó con ăn 90 g hạt. Trong 1 tuần (7 ngày), chó con ăn hết bao nhiêu gam?', en: 'Assume a puppy eats 90 g of food each day. How many grams does it eat in 1 week (7 days)?' },
             options: [
-              { text: { vi: '560 g', en: '560 g' }, correct: true, feedback: { vi: 'Chuẩn! 80 × 7 = 560 g.', en: 'Right! 80 × 7 = 560 g.' } },
-              { text: { vi: '87 g vì lấy 80 cộng 7', en: '87 g from adding 80 + 7' }, feedback: { vi: '7 ngày ăn 7 lần nên phải nhân 80 × 7, không cộng.', en: '7 days means multiplying 80 × 7, not adding.' } },
-              { text: { vi: '480 g vì chỉ tính 6 ngày', en: '480 g for only 6 days' }, feedback: { vi: '1 tuần có 7 ngày nên 80 × 7 = 560 g.', en: 'A week has 7 days, so 80 × 7 = 560 g.' } },
-              { text: { vi: '56 g vì quên chữ số 0', en: '56 g missing the zero' }, feedback: { vi: '8 chục × 7 = 56 chục = 560 g.', en: '80 × 7 = 560 g, not 56 g.' } }
+              { text: { vi: '630 g', en: '630 g' }, correct: true, feedback: { vi: 'Chuẩn! 90 × 7 = 630 g.', en: 'Right! 90 × 7 = 630 g.' } },
+              { text: { vi: '97 g vì lấy 90 cộng 7', en: '97 g from adding 90 + 7' }, feedback: { vi: '7 ngày ăn 7 lần nên phải nhân 90 × 7, không cộng.', en: '7 days means multiplying 90 × 7, not adding.' } },
+              { text: { vi: '540 g vì chỉ tính 6 ngày', en: '540 g for only 6 days' }, feedback: { vi: '1 tuần có 7 ngày nên phải nhân với 7.', en: 'A week has 7 days, so multiply by 7.' } },
+              { text: { vi: '63 g vì quên chữ số 0', en: '63 g missing the zero' }, feedback: { vi: '9 chục × 7 = 63 chục, nhớ viết thêm chữ số 0.', en: '9 tens × 7 = 63 tens; remember the zero.' } }
             ],
-            explain: { vi: 'Một tuần có 7 ngày: 80 × 7 = 560 (g).', en: 'One week has 7 days: 80 × 7 = 560 g.' } } }
+            explain: { vi: 'Một tuần có 7 ngày: 90 × 7 = 630 (g).', en: 'One week has 7 days: 90 × 7 = 630 g.' } } }
         ]
       },
 
@@ -249,14 +249,14 @@
             explain: { vi: 'Đổi 1 kg = 1 000 g; 5 ngày ăn 120 × 5 = 600 g; còn lại 1 000 − 600 = 400 g.', en: '1 kg = 1000 g; 5 days = 600 g; remaining = 1000 − 600 = 400 g.' } },
 
           { id: 's3pf-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Giả sử mỗi ngày thỏ ăn 120 g cỏ khô. Trong 1 tuần (7 ngày), thỏ ăn hết bao nhiêu gam cỏ khô?', en: 'Assume a rabbit eats 120 g of hay daily. How many grams of hay does it eat in 1 week (7 days)?' },
-            answer: 840, tolerance: 0, unit: { vi: 'g', en: 'g' },
+            prompt: { vi: 'Giả sử mỗi ngày thỏ ăn 110 g cỏ khô. Trong 1 tuần (7 ngày), thỏ ăn hết bao nhiêu gam cỏ khô?', en: 'Assume a rabbit eats 110 g of hay daily. How many grams of hay does it eat in 1 week (7 days)?' },
+            answer: 770, tolerance: 0, unit: { vi: 'g', en: 'g' },
             commonErrors: [
-              { value: 127, feedback: { vi: '7 ngày ăn 7 lần nên nhân 120 × 7 = 840 g, không cộng 120 + 7.', en: 'Multiply 120 × 7 = 840 g, do not add.' } },
-              { value: 740, feedback: { vi: 'Kiểm tra phép nhớ: 2 × 7 = 14 viết 4 nhớ 1; 1 × 7 + 1 = 8 → 840 g.', en: 'Check carrying: 120 × 7 = 840 g.' } }
+              { value: 117, feedback: { vi: '7 ngày ăn 7 lần nên phải nhân 110 × 7, không cộng 110 + 7.', en: 'Multiply 110 × 7; do not add 110 + 7.' } },
+              { value: 77, feedback: { vi: '11 chục × 7 = 77 chục, nhớ viết thêm chữ số 0.', en: '11 tens × 7 = 77 tens; remember the zero.' } }
             ],
-            wrongFeedback: { vi: 'Tính 120 × 7.', en: 'Compute 120 × 7.' },
-            explain: { vi: '120 × 7 = 840 (g).', en: '120 × 7 = 840 g.' } },
+            wrongFeedback: { vi: 'Tính 110 × 7.', en: 'Compute 110 × 7.' },
+            explain: { vi: '110 × 7 = 770 (g).', en: '110 × 7 = 770 g.' } },
 
           { id: 's3pf-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Hùng thấy nhà còn miếng sô-cô-la và cá kho mặn liền cho mèo ăn để tiết kiệm hạt. Hùng làm sai ở đâu?', en: 'Hung feeds his cat leftover chocolate and salty braised fish to save kibble. What is Hung\'s mistake?' },

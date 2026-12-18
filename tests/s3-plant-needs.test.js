@@ -86,7 +86,7 @@ test('s3-plant-needs: pure model heightAt, grew, fairTest and check', () => {
 test('s3-plant-needs: recompute numeric answers, figure numbers and links', () => {
   const pq = lesson.steps.practice.questions;
   const aq = lesson.steps.apply.questions;
-  assert.equal(pq.find((q) => q.id === 's3pn-p2').answer, m.grew('A', 3, 9));
+  assert.equal(pq.find((q) => q.id === 's3pn-p2').answer, 16 - 3);
   assert.equal(pq.find((q) => q.id === 's3pn-p4').answer, m.heightAt('C', 6) - m.heightAt('D', 6));
   assert.equal(aq.find((q) => q.id === 's3pn-a1').answer, 18 - 7);
 

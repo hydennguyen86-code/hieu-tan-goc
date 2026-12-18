@@ -83,7 +83,7 @@ test('s3-pet-food: pure model weekGrams, daysFromBag, eats and check', () => {
 test('s3-pet-food: recompute numeric answers, figure numbers and links', () => {
   const pq = lesson.steps.practice.questions;
   const aq = lesson.steps.apply.questions;
-  assert.equal(pq.find((q) => q.id === 's3pf-p2').answer, m.weekGrams(120));
+  assert.equal(pq.find((q) => q.id === 's3pf-p2').answer, m.weekGrams(110));
   assert.equal(pq.find((q) => q.id === 's3pf-p4').answer, 1000 / 5);
   assert.equal(aq.find((q) => q.id === 's3pf-a1').answer, (80 + 120) * 6);
   assert.equal(aq.find((q) => q.id === 's3pf-a2').answer, 250 / 50);

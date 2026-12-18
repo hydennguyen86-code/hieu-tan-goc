@@ -256,14 +256,14 @@
             explain: { vi: 'Đọc bảng rồi trừ từng khoảng: N3→N6 tăng 11 − 4 = 7 cm, N6→N9 tăng 19 − 11 = 8 cm.', en: 'Subtract each interval on the table: D3→D6 is 7 cm, D6→D9 is 8 cm.' } },
 
           { id: 's3pn-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Chậu A ở ngày 3 cao 4 cm và ở ngày 9 cao 19 cm. Trong 6 ngày đó, Chậu A cao thêm bao nhiêu xăng-ti-mét?', en: 'Pot A is 4 cm tall on Day 3 and 19 cm on Day 9. How many centimetres did Pot A grow in those 6 days?' },
-            answer: 15, tolerance: 0, unit: { vi: 'cm', en: 'cm' },
+            prompt: { vi: 'Một cây đậu khác trồng ngoài nắng: ngày 3 cao 3 cm, ngày 9 cao 16 cm (giả sử). Trong 6 ngày đó, cây cao thêm bao nhiêu xăng-ti-mét?', en: 'Another bean plant in the sun is 3 cm tall on Day 3 and 16 cm on Day 9 (assumed). How many centimetres did it grow in those 6 days?' },
+            answer: 13, tolerance: 0, unit: { vi: 'cm', en: 'cm' },
             commonErrors: [
-              { value: 23, feedback: { vi: 'Tìm phần cao thêm thì lấy 19 − 4 = 15 cm, không cộng 19 + 4.', en: 'Subtract 19 − 4 = 15 cm, do not add.' } },
+              { value: 19, feedback: { vi: 'Tìm phần cao thêm thì lấy chiều cao sau trừ chiều cao trước, không cộng.', en: 'To find the growth, subtract the earlier height from the later one; do not add.' } },
               { value: 6, feedback: { vi: '6 là số ngày (9 − 3), không phải chiều cao tăng thêm.', en: '6 is the number of days, not the height growth.' } }
             ],
-            wrongFeedback: { vi: 'Lấy chiều cao ngày 9 trừ chiều cao ngày 3: 19 − 4.', en: 'Subtract Day 3 height from Day 9 height: 19 − 4.' },
-            explain: { vi: '19 − 4 = 15 (cm).', en: '19 − 4 = 15 cm.' } },
+            wrongFeedback: { vi: 'Lấy chiều cao ngày 9 trừ chiều cao ngày 3: 16 − 3.', en: 'Subtract Day 3 height from Day 9 height: 16 − 3.' },
+            explain: { vi: '16 − 3 = 13 (cm).', en: '16 − 3 = 13 cm.' } },
 
           { id: 's3pn-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Lan muốn thử xem cây có cần ánh sáng không. Lan để Chậu 1 ngoài nắng và tưới nước, còn Chậu 2 vừa cất tủ tối vừa không tưới nước. Lan làm sai ở đâu?', en: 'Lan wants to test if plants need light. Pot 1 gets sun and water; Pot 2 is in the dark with no water. What is Lan\'s mistake?' },
