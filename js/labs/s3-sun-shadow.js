@@ -112,7 +112,7 @@
       options: [
         B('Ngắn đi', 'It gets shorter'),
         B('Dài ra', 'It gets longer'),
-        B('Giữ nguyên vì que không đổi', 'It stays the same because the stick does not change')
+        B('Giữ nguyên', 'Stays the same')
       ],
       answer: 0
     },
@@ -193,13 +193,13 @@
           'At 4:00 PM on a sunny afternoon, which way does the flagpole shadow point?'),
         options: [
           { text: B('Phía Đông', 'East') },
-          { text: B('Phía Tây vì buổi chiều Mặt Trời ở phía Tây', 'West because the afternoon Sun is in the West'),
+          { text: B('Phía Tây', 'West'),
             hint: B('Đúng là buổi chiều Mặt Trời ở phía Tây, nhưng bóng nằm cùng phía hay ngược phía Mặt Trời?',
               'The afternoon Sun is in the West, but does the shadow point toward or away from the Sun?') },
-          { text: B('Nằm thẳng đứng ngay dưới chân cột cờ', 'Straight under the base of the flagpole'),
+          { text: B('Ngay dưới chân cột cờ', 'Right under the flagpole'),
             hint: B('Lúc 4 giờ chiều Mặt Trời đã xuống thấp, không còn ở trên đỉnh đầu như buổi trưa nữa.',
               'At 4:00 PM the Sun is low in the sky, no longer overhead like at noon.') },
-          { text: B('Không thể biết vì cột cờ cao hơn cái que', 'Cannot tell because the flagpole is taller than a stick'),
+          { text: B('Không thể biết', 'Cannot tell'),
             hint: B('Chiều cao của vật làm đổi độ dài bóng, có làm đổi hướng bóng không?',
               'Object height changes shadow length; does it change shadow direction?') }
         ],

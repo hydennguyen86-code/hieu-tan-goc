@@ -215,13 +215,13 @@
           'Four cups of mung beans after 3 days: Cup 1 moist 28 °C viable; Cup 2 dry 28 °C viable; Cup 3 moist 4 °C viable; Cup 4 moist 28 °C damaged. Which cup sprouts?'),
         options: [
           { text: B('Chỉ Cốc 1', 'Only Cup 1') },
-          { text: B('Cốc 1 và Cốc 3 vì cả hai đều có bông ẩm và hạt chắc', 'Cup 1 and Cup 3 because both have moist cotton and viable seeds'),
+          { text: B('Cốc 1 và Cốc 3', 'Cup 1 and Cup 3'),
             hint: B('Cốc 3 đặt ở nhiệt độ 4 °C (tủ lạnh). Nhiệt độ đó có đủ ấm cho đậu xanh nảy mầm sau 3 ngày không?',
               'Cup 3 is at 4 °C (fridge). Is that warm enough for mung beans to sprout in 3 days?') },
-          { text: B('Cốc 1 và Cốc 4 vì cả hai đều đủ bông ẩm và 28 °C', 'Cup 1 and Cup 4 because both have moist cotton and 28 °C'),
+          { text: B('Cốc 1 và Cốc 4', 'Cup 1 and Cup 4'),
             hint: B('Nhìn kỹ chất lượng hạt của Cốc 4: hạt lép, hỏng có còn phôi sống để nảy mầm không?',
               'Check the seed quality in Cup 4: can damaged seeds without a living embryo sprout?') },
-          { text: B('Cốc 1 và Cốc 2 vì cả hai đều đặt ở 28 °C với hạt chắc', 'Cup 1 and Cup 2 because both are at 28 °C with viable seeds'),
+          { text: B('Cốc 1 và Cốc 2', 'Cup 1 and Cup 2'),
             hint: B('Cốc 2 dùng bông khô. Thiếu nước thì hạt có kích hoạt được quá trình nảy mầm không?',
               'Cup 2 has dry cotton. Without water, can germination begin?') }
         ],

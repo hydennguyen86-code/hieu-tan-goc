@@ -189,9 +189,9 @@
           { text: B('Số 2', 'The number 2'),
             hint: B('Thử tính với số 2: 2 × 2 = 4 và 2 + 2 = 4. Hai kết quả đang bằng nhau nên số 2 không bác bỏ được lời của Hùng.',
               'Check 2: 2 × 2 = 4 and 2 + 2 = 4. Since they match, 2 does not disprove Hung.') },
-          { text: B('Không có số nào, vì Hùng nói đúng với mọi số', 'No number, because Hung is right for every number'),
-            hint: B('Thử thay một số khác 2 (chẳng hạn 5) vào cả hai phép tính: gấp lên 2 lần so với thêm 2 có còn bằng nhau không?',
-              'Try a number other than 2 (such as 5) in both operations: do multiplying by 2 and adding 2 still match?') }
+          { text: B('Không có số nào', 'No number'),
+            hint: B('Thử thay một số khác 2 (chẳng hạn 3) vào cả hai phép tính: gấp lên 2 lần so với thêm 2 có còn bằng nhau không?',
+              'Try a number other than 2 (such as 3) in both operations: do multiplying by 2 and adding 2 still match?') }
         ],
         correct: 0,
         proof: B('Với số 5: gấp lên 2 lần được 5 × 2 = 10. Thêm 2 được 5 + 2 = 7. Vì 10 khác 7 nên câu nói «lúc nào cũng bằng nhau» của Hùng là sai.',
