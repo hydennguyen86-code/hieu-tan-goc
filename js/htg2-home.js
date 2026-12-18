@@ -225,6 +225,51 @@
     ]));
   };
 
+  /* ---------- trang môn: "Khám phá" (Codex 18/12: các phòng mới chỉ tìm được qua URL hoặc trang Hôm nay Toán) ---------- */
+  /** The labs of a course this learner may open now. Only lessons the usual rules have unlocked (KL.mastery.isUnlocked):
+   *  nothing is unlocked here and the review plan is not touched. Order: a lab left half-way, then one not tried yet,
+   *  then the ones already done; inside each group the lesson order, the try-it lab before "Con thử làm thầy cô". */
+  function courseLabs(p, course) {
+    if (!KL.labs || !p || !KL.courses || !KL.mastery) return [];
+    var order = KL.nodeOrder || [];
+    return KL.labs.all().filter(function (x) {
+      var c = KL.courses.ofLesson(x.lesson);
+      return c && c.id === course && KL.lessons[x.lesson] && KL.nodes[x.lesson] && KL.mastery.isUnlocked(p, x.lesson);
+    }).map(function (x) {
+      var id = x.id || x.lesson, s = p.today && p.today.labs && p.today.labs[id];
+      var step = KL.labs.progress(p, id), begun = !!(s && (s.predict != null || s.tried || s.shown));
+      return { lab: x, id: id, step: step, rank: step === 3 ? 2 : begun ? 0 : 1 };
+    }).sort(function (a, b) {
+      return a.rank - b.rank || order.indexOf(a.lab.lesson) - order.indexOf(b.lab.lesson) || (a.lab.kind === 'teacher') - (b.lab.kind === 'teacher');
+    });
+  }
+  var STATE = { 0: B('Đang làm dở', 'Half-way'), 1: B('Chưa thử', 'Not tried yet'), 2: B('Đã xong', 'Done') };
+  function labsCard(p, course) {
+    var list = courseLabs(p, course).slice(0, 3);
+    if (!list.length) return null;
+    return h('section.card.subject-labs', { 'data-subject-labs': course }, [
+      h('div.card-head', null, [ui.icon('bulb', 26), bi(B('Khám phá', 'Explore'), 'h2')]),
+      bi(B('Phòng thử của môn: con đoán trước, tự thử rồi tự giải câu mới. Không tính điểm bài học.',
+        'Try-it labs of this subject: guess first, test it, then solve new questions. Lesson scores are not touched.'), 'p', 'muted small'),
+      h('ul.subject-labs-list', null, list.map(function (x) {
+        var tc = x.lab.kind === 'teacher';
+        return h('li', null, h('a.btn.btn-ghost.subject-lab', { href: '#/explore/' + x.id, 'data-act': 'subject-lab', 'data-lab': x.id, 'data-rank': x.rank }, [
+          ui.icon('bulb', 21),
+          h('span', null, [bi(tc ? B('Con thử làm thầy cô', 'You be the teacher') : x.lab.hero.tag || B('Phòng thử', 'Try-it lab'), 'span', 'muted small'),
+            bi(x.lab.hero.question, 'strong'), bi(STATE[x.rank], 'span', 'muted small')])]));
+      }))]);
+  }
+  var showSubject = V.subject;
+  if (showSubject) V.subject = function (main, params) {
+    showSubject.apply(V, arguments);
+    var p = KL.store.active(), course = params && params.id, card = labsCard(p, course);
+    var page = main.querySelector('[data-view="subject"]') || main.firstElementChild;
+    if (!card || !page) return;
+    var today = page.querySelector('[data-view="today"]');
+    if (today && today.parentNode) today.parentNode.insertBefore(card, today.nextSibling);
+    else page.insertBefore(card, page.children[1] || null);
+  };
+
   /* ---------- tab label: "Lỗi hay sai" reads "Thử lại" (same #/mistakes link) ---------- */
   function wrapHeader() {   // called by js/app.js once KL.app exists
     var refresh = KL.app.refreshHeader;
@@ -237,7 +282,7 @@
     };
   }
 
-  KL.htg2 = { on: on, plan: plan, featured: featured, draftOf: draftOf, V2_GRADES: V2_GRADES,
+  KL.htg2 = { on: on, plan: plan, featured: featured, draftOf: draftOf, courseLabs: courseLabs, V2_GRADES: V2_GRADES,
     set: function (yes) { flag = yes ? 'moi' : 'cu'; try { root.localStorage.setItem(KEY, flag); } catch (e) { /* private mode */ } },
     wrapHeader: wrapHeader };
 })(typeof window !== 'undefined' ? window : globalThis);
