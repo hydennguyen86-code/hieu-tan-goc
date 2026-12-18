@@ -40,6 +40,7 @@ Mẫu Toán 7 — [Khám phá](docs/mau-kham-pha-1280.png) · [Hai cách giải]
 **Phòng thử HTG 2.0** (`js/labs/<id-bài>.js`): đọc [quy tắc soạn và kiểm](docs/PHONG-THU.md) trước khi viết. Hai quy tắc bắt buộc:
 - **Chống lộ đáp án.** Engine tự đảo vị trí đáp án đúng giữa các câu; không tắt. Ít nhất 2 câu tự giải, mỗi câu ≥ 3 lựa chọn. Mọi lựa chọn sai có gợi ý riêng, không nêu đáp án. `tests/labs.test.js` chứng minh bấm mãi một vị trí không qua được.
 - **Kiểm điều kiện cần/đủ.** Câu có chữ "cần", "đủ", "chắc chắn", "chỉ khi" phải nói đúng loại điều kiện ở cả `vi` và `en`. Thử tìm phản ví dụ trước khi giao.
+- **Một bài, nhiều hoạt động; bé tự tìm được phòng.** Khóa mọi trạng thái và báo cáo theo `lab.id`, không theo `lab.lesson`. Phản ví dụ là phủ định đúng của mệnh đề ("luôn lớn hơn" bị bác bỏ cả khi bằng). Mỗi phòng có đường vào từ trang bài và trang môn, test kiểm đúng `href`. Test kiểm theo ID, không theo số lượng hay vị trí. Kiểm trên bản ghép trước khi đề nghị gộp (mục 2b của tài liệu).
 
 ## Cấu trúc của app: 7 bước gốc + 4 cách bổ sung
 
