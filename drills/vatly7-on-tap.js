@@ -450,7 +450,9 @@
         { key: "p7-sound-travel", title: { vi: "Sự truyền âm", en: "How sound travels" }, count: 2 },
         { key: "p7-sound-pitch", title: { vi: "Độ cao và độ to của âm", en: "Pitch and loudness" }, count: 2 },
         { key: "p7-echo", title: { vi: "Tiếng vang", en: "Echoes" }, count: 2 },
-        { key: "p7-noise", title: { vi: "Chống ô nhiễm tiếng ồn", en: "Reducing noise" }, count: 2 }],
+        { key: "p7-noise", title: { vi: "Chống ô nhiễm tiếng ồn", en: "Reducing noise" }, count: 2 },
+        { key: "p7-nm-threshold", title: { vi: "So mức ồn với ngưỡng 70 dB", en: "Comparing noise with the 70 dB limit" }, count: 2 },
+        { key: "p7-nm-graph", title: { vi: "Đọc biểu đồ tiếng ồn theo giờ", en: "Reading a noise-by-hour line graph" }, count: 2 }],
       questions: [
     q("p7-sound-travel-de1", "real-world", "p7-sound-travel", "p7-sound", "Khi một bạn gõ nhẹ vào đầu bàn gỗ dài, bạn áp tai sát đầu bàn bên kia nghe tiếng gõ trước khi nghe tiếng truyền trong không khí. Vì sao?", "When a student taps one end of a long wooden table, a friend with an ear pressed to the other end hears it before the sound through air. Why?",
       [
@@ -515,7 +517,39 @@
         o("Để âm thanh biến thành ánh sáng", "To turn sound into light", "Vật liệu mềm, xốp, gồ ghề chỉ hấp thụ năng lượng âm thanh (giảm phản xạ), không biến thành ánh sáng.", "Soft, porous, rough surfaces absorb sound energy to reduce echoes; they do not make light."), // lỗi: hiểu sai cơ chế hấp thụ âm
         o("Vật mềm, xốp hấp thụ âm tốt, giảm vang", "Soft, porous materials absorb sound, cutting echo", "Bề mặt mềm, xốp, sần sùi phản xạ âm kém và hấp thụ âm tốt nên hạn chế tiếng vang lẫn vào âm gốc.", "Soft, porous, rough surfaces reflect little and absorb sound well, preventing echoes from muddying audio.", true)],
       "Mút xốp và rèm vải dày là vật liệu mềm, xốp, hấp thụ âm tốt giúp giảm tiếng vang trong phòng.",
-      "Foam and thick curtains are soft, porous sound absorbers that reduce room echo.")] },
+      "Foam and thick curtains are soft, porous sound absorbers that reduce room echo."),
+    q("p7-nm-threshold-de1", "real-world", "p7-nm-threshold", "p7-noise-map", "Nhóm đo ở bãi gửi xe lúc 6h30: 58 dB, 7h00: 74 dB, 7h30: 71 dB, 8h00: 55 dB (giả sử). Có mấy mốc vượt ngưỡng 70 dB?", "At the bike park the group measures 6:30: 58 dB, 7:00: 74 dB, 7:30: 71 dB, 8:00: 55 dB (assumed). How many readings are above 70 dB?",
+      [
+        o("2 mốc", "2 readings", "Đúng: chỉ 74 dB và 71 dB lớn hơn 70 dB.", "Right: only 74 dB and 71 dB are above 70 dB.", true),
+        o("1 mốc", "1 reading", "71 dB cũng lớn hơn 70 dB, dù chỉ hơn 1 dB.", "71 dB is also above 70 dB, even if only by 1 dB.", false),
+        o("4 mốc", "4 readings", "58 dB và 55 dB nhỏ hơn 70 dB, không vượt ngưỡng.", "58 dB and 55 dB are below 70 dB, so they do not count.", false),
+        o("3 mốc", "3 readings", "Chỉ hai mốc lớn hơn 70; đếm thêm một mốc dưới ngưỡng là sai.", "Only two readings are above 70; adding a lower one is wrong.", false)],
+      "So từng số đo với 70 dB: 74 và 71 lớn hơn, 58 và 55 nhỏ hơn, nên có 2 mốc vượt ngưỡng.",
+      "Compare each reading with 70 dB: 74 and 71 are above, 58 and 55 are below, so 2 readings exceed the limit."),
+    q("p7-nm-threshold-de2", "find-error", "p7-nm-threshold", "p7-noise-map", "Phòng nhạc đo 66 dB, phòng tin học đo 42 dB (giả sử). Hà nói: \"66 dB chưa tới 70 dB nên đặt góc đọc sách ở phòng nhạc cũng tốt như phòng tin học.\" Hà sai ở đâu?", "The music room measures 66 dB and the computer room 42 dB (assumed). Ha says: \"66 dB is under 70 dB, so a reading corner is just as good in the music room as in the computer room.\" What is wrong?",
+      [
+        o("Phải đo bằng thước mới biết phòng nào yên tĩnh", "Quietness must be measured with a ruler", "Độ to của âm đo bằng dB, không đo bằng thước.", "Loudness is measured in dB, not with a ruler.", false),
+        o("Dưới ngưỡng hại tai chưa có nghĩa là đủ yên để đọc", "Below the harmful limit does not mean quiet enough to read", "Đúng: 70 dB là mốc dễ gây hại khi kéo dài; góc đọc sách cần chỗ yên nhất, 42 dB yên hơn 66 dB nhiều.", "Right: 70 dB is the harmful level over time; a reading corner needs the quietest spot, and 42 dB is much quieter than 66 dB.", true),
+        o("66 dB thực ra lớn hơn 70 dB", "66 dB is actually above 70 dB", "66 nhỏ hơn 70, phần so sánh này Hà đúng.", "66 is below 70; that part Ha got right.", false),
+        o("Phòng tin học có máy tính nên luôn ồn hơn", "A computer room is always louder", "Số đo cho thấy phòng tin học chỉ 42 dB; phải tin số đo.", "The reading shows only 42 dB there; trust the measurement.", false)],
+      "Ngưỡng 70 dB cho biết lúc nào tiếng ồn dễ gây hại, còn chọn chỗ đọc sách thì so các chỗ với nhau và chọn chỗ có dB thấp nhất.",
+      "The 70 dB limit tells when noise may harm hearing; to pick a reading spot, compare places and choose the lowest dB."),
+    q("p7-nm-graph-de1", "compute", "p7-nm-graph", "p7-noise-map", "Biểu đồ đoạn thẳng ở cổng trường: 6h: 52 dB, 7h: 78 dB, 8h: 60 dB (giả sử). Từ 7h đến 8h, mức ồn giảm bao nhiêu dB?", "A line graph at the school gate: 6:00: 52 dB, 7:00: 78 dB, 8:00: 60 dB (assumed). From 7:00 to 8:00, by how many dB does the noise fall?",
+      [
+        o("26 dB", "26 dB", "26 = 78 − 52 là mức tăng từ 6h đến 7h, không phải mức giảm sau đó.", "26 = 78 − 52 is the rise from 6:00 to 7:00, not the fall after it.", false),
+        o("8 dB", "8 dB", "8 = 60 − 52 so 8h với 6h, không phải với 7h.", "8 = 60 − 52 compares 8:00 with 6:00, not with 7:00.", false),
+        o("18 dB", "18 dB", "Đúng: 78 − 60 = 18 dB.", "Right: 78 − 60 = 18 dB.", true),
+        o("138 dB", "138 dB", "138 = 78 + 60: cộng hai số đo thay vì lấy hiệu.", "138 = 78 + 60 adds the readings instead of subtracting.", false)],
+      "Mức giảm giữa hai mốc là hiệu hai số đo: 78 − 60 = 18 dB.",
+      "The fall between two readings is their difference: 78 − 60 = 18 dB."),
+    q("p7-nm-graph-de2", "explain", "p7-nm-graph", "p7-noise-map", "Hai đường trên một biểu đồ đoạn thẳng: đường Sân trường luôn nằm trên đường Thư viện ở mọi mốc giờ. Điều đó cho biết gì?", "Two lines on one line graph: the Schoolyard line is above the Library line at every hour. What does that tell you?",
+      [
+        o("Thư viện có nhiều người hơn sân trường", "The library has more people than the yard", "Biểu đồ chỉ cho mức dB, không cho số người.", "The graph shows dB, not how many people.", false),
+        o("Hai nơi ồn như nhau vì đường nào cũng đi lên đi xuống", "Both are equally loud because both lines go up and down", "Hình dạng giống nhau không có nghĩa mức ồn bằng nhau; phải xem đường nào cao hơn.", "Similar shapes do not mean equal loudness; look at which line is higher.", false),
+        o("Sân trường mỗi lúc đều cách thư viện đúng 70 dB", "The yard is always exactly 70 dB above the library", "Khoảng cách giữa hai đường thay đổi theo giờ, không cố định 70 dB.", "The gap between the lines changes by hour; it is not a fixed 70 dB.", false),
+        o("Ở mọi mốc đo, sân trường ồn hơn thư viện", "At every reading, the yard is louder than the library", "Đúng: đường cao hơn ở cùng mốc giờ nghĩa là số dB lớn hơn lúc đó.", "Right: a higher line at the same hour means a larger dB reading then.", true)],
+      "Trên biểu đồ đoạn thẳng, so hai nơi ở cùng một mốc: điểm nào cao hơn thì số đo lớn hơn.",
+      "On a line graph, compare two places at the same hour: the higher point has the larger reading.")] },
     { id: "on-ly7-anh-sang", title: { vi: "Ôn tập · Ánh sáng", en: "Review · Light" }, goal: GOAL,
       reviews: ["p7-light-shadow","p7-reflection"],
       levels: [

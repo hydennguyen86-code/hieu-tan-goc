@@ -25,6 +25,8 @@
     S('p7-sound-travel', 'p7-sound', 'nguồn âm và sự truyền âm', 'sound sources and transmission', 'c-travel p7-snd-c-revise-model p-wind p-bell p-media p7-snd-whatif-water p-louder-faster a-thunder a-desk p7-snd-a-fish a-own'),
     S('p7-sound-pitch', 'p7-sound', 'phân biệt độ cao và độ to của âm', 'distinguishing pitch and loudness', 'c-loud-speed p-graphs p-sort p-freq a-whistle a-ears'),
     S('p7-echo', 'p7-sound-reflection', 'nhận biết tiếng vang và tính khoảng cách', 'recognising echoes and calculating distance', 'c-delay c-sonar p-farther p-well p-connect p-order a-depth'),
+    S('p7-nm-threshold', 'p7-noise-map', 'so mức ồn với ngưỡng 70 dB, chọn chỗ yên tĩnh', 'comparing noise with 70 dB and choosing a quiet spot', 'p7nm-c1 p7nm-p1 p7nm-p3 p7nm-p5 p7nm-a3'),
+    S('p7-nm-graph', 'p7-noise-map', 'đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu', 'reading a noise line graph: rises, falls, differences', 'p7nm-c2 p7nm-p2 p7nm-p4 p7nm-a1 p7nm-a2'),
     S('p7-noise', 'p7-sound-reflection', 'chọn cách giảm tiếng ồn', 'choosing ways to reduce noise', 'c-noise p-close p-surface p-sort a-karaoke a-classroom a-cafe a-own p7-sr-whatif-curtain-wall p7-sr-apply-empty-room'),
     S('p7-light-beam', 'p7-light-shadow', 'nhận biết nguồn sáng và đường truyền ánh sáng', 'recognising light sources and light paths', 'p-beam p-energy p-sort a-street a-photo a-solar'),
     S('p7-shadow', 'p7-light-shadow', 'giải thích vùng tối và bóng', 'explaining shadows', 'c-source c-band p-point p-screen p-dark p-band p-height a-eclipse a-noon a-own'),
@@ -213,7 +215,7 @@
     'luyen-on-tnxh3-static': T({ 's3-sc-rub': 's3-sc-rub-de1 s3-sc-rub-de2', 's3-sc-storm': 's3-sc-storm-de1 s3-sc-storm-de2', 's3-sc-apply': 's3-sc-apply-de1 s3-sc-apply-de2' }),
     /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-te-expr': 'p7-te-expr-de1 p7-te-expr-de2', 'p7-te-value': 'p7-te-value-de1 p7-te-value-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
-    'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2' }),
+    'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2', 'p7-nm-threshold': 'p7-nm-threshold-de1 p7-nm-threshold-de2', 'p7-nm-graph': 'p7-nm-graph-de1 p7-nm-graph-de2' }),
     'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2' }),
     'luyen-on-ly7-tu': T({ 'p7-cw-compass': 'p7-cw-compass-de1 p7-cw-compass-de2', 'p7-cw-triangle': 'p7-cw-triangle-de1 p7-cw-triangle-de2', 'p7-et-ratio': 'p7-et-ratio-de1 p7-et-ratio-de2', 'p7-et-limits': 'p7-et-limits-de1 p7-et-limits-de2', 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
@@ -663,7 +665,7 @@
   var yccdOfKhtn7 = {
     'p7-method-plan': 'K7-MODAU-1', 'p7-method-data': 'K7-MODAU-1', 'p7-force-friction': 'K6-LUC-1',
     'p7-speed-calc': 'K7-TOCDO-1', 'p7-speed-graph': 'K7-TOCDO-1', 'p7-te-expr': 'K7-TOCDO-1', 'p7-te-value': 'K7-TOCDO-1', 'p7-road-safety': 'K7-TOCDO-1',
-    'p7-sound-travel': 'K7-AMTHANH-1', 'p7-sound-pitch': 'K7-AMTHANH-1', 'p7-echo': 'K7-AMTHANH-1', 'p7-noise': 'K7-AMTHANH-1',
+    'p7-sound-travel': 'K7-AMTHANH-1', 'p7-sound-pitch': 'K7-AMTHANH-1', 'p7-echo': 'K7-AMTHANH-1', 'p7-noise': 'K7-AMTHANH-1', 'p7-nm-threshold': 'K7-AMTHANH-1', 'p7-nm-graph': 'K7-AMTHANH-1',
     'p7-light-beam': 'K7-ANHSANG-1', 'p7-shadow': 'K7-ANHSANG-1', 'p7-reflect-law': 'K7-ANHSANG-1', 'p7-mirror': 'K7-ANHSANG-1',
     'p7-magnet-poles': 'K7-TU-1', 'p7-magnet-field': 'K7-TU-1', 'p7-em-design': 'K7-TU-1', 'p7-em-poles': 'K7-TU-1',
     'c7-atom-parts': 'K7-NGUYENTU-1', 'c7-atom-mass': 'K7-NGUYENTU-1', 'c7-element-id': 'K7-NGUYENTU-1',
@@ -1037,6 +1039,10 @@
     S('s3-sh-enough', 's3-sleep-hours', 'ngủ đủ 9–12 giờ giúp não nghỉ ngơi', 'sleeping 9–12 hours lets the brain rest', 's3sh-c2 s3sh-p5 s3sh-a3'),
     S('s3-ct-read', 's3-climate-temps', 'đọc nhiệt kế, tính hơn kém độ C', 'reading thermometers and temperature differences', 's3ct-c1 s3ct-p2 s3ct-p3 s3ct-p4 s3ct-a1 s3ct-a2'),
     S('s3-ct-zones', 's3-climate-temps', 'xếp đới nóng, ôn hoà, lạnh theo nhiệt độ', 'ordering hot, temperate and cold zones by temperature', 's3ct-c2 s3ct-p1 s3ct-p5 s3ct-a3'),
+    S('s3-la-count', 's3-leaf-area', 'ước lượng diện tích lá bằng đếm ô 1 cm²', 'estimating leaf area by counting 1 cm² squares', 's3la-c1 s3la-p1 s3la-p2 s3la-p4 s3la-p5 s3la-a1 s3la-a2'),
+    S('s3-la-shade', 's3-leaf-area', 'lá cây bóng râm to để hứng sáng; dài hơn chưa chắc rộng hơn', 'shade leaves grow wide to catch light; longer is not always bigger', 's3la-c2 s3la-p3 s3la-a3'),
+    S('s3-dl-time', 's3-day-length', 'tính độ dài ban ngày từ giờ mọc, giờ lặn', 'working out day length from sunrise and sunset', 's3dl-c1 s3dl-p1 s3dl-p2 s3dl-p3 s3dl-p5 s3dl-a1 s3dl-a2'),
+    S('s3-dl-season', 's3-day-length', 'mùa hè ngày dài, mùa đông ngày ngắn ở miền Bắc', 'longer days in summer, shorter in winter in the north', 's3dl-c2 s3dl-p4 s3dl-a3'),
     S('s3-rc-read', 's3-ruler-catch', 'đọc vạch cm, mm trên thước, đổi ra mm và so sánh', 'reading cm and mm on a ruler, converting to mm and comparing', 's3rc-c1 s3rc-p2 s3rc-p3 s3rc-a1 s3rc-a2'),
     S('s3-rc-react', 's3-ruler-catch', 'mắt thấy, não ra lệnh, tay bắt; tỉnh táo thì bắt sớm', 'eyes see, brain commands, hand catches; alert means faster', 's3rc-c2 s3rc-p1 s3rc-p4 s3rc-p5 s3rc-a3'),
     S('s3-wc-tally', 's3-weather-chance', 'kiểm đếm ngày bằng bó gạch, so số ngày', 'tallying days in bundles of five and comparing', 's3wc-c1 s3wc-p2 s3wc-p4 s3wc-a1 s3wc-a2'),
