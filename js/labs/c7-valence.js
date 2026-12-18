@@ -203,7 +203,7 @@
           'Calcium (Ca) has valence II and the sulfate group (SO₄) has valence II. What is the correct formula of calcium sulfate?'),
         options: [
           { text: B('CaSO₄', 'CaSO₄') },
-          { text: B('Ca₂(SO₄)₂ (bắt chéo nhưng chưa rút gọn tỉ lệ)', 'Ca₂(SO₄)₂ (criss-crossed without simplifying)'),
+          { text: B('Ca₂(SO₄)₂', 'Ca₂(SO₄)₂'),
             hint: B('Tỉ lệ chỉ số 2 : 2 rút gọn cho 2 thì còn mấy chia mấy? Khi chỉ số bằng 1 thì không ghi số 1 và không cần dấu ngoặc.',
               'Simplify the 2 : 2 ratio by dividing both by 2. When a subscript is 1, omit both the 1 and the parentheses.') },
           { text: B('Ca(SO₄)₂', 'Ca(SO₄)₂'),
@@ -222,7 +222,7 @@
         question: B('Biết aluminium (Al) có hoá trị III và oxygen (O) có hoá trị II, Nam viết công thức aluminium oxide là Al₃O₂. Nam sai ở đâu?',
           'Knowing aluminium (Al) has valence III and oxygen (O) has valence II, Nam writes Al₃O₂. What is Nam\'s mistake?'),
         options: [
-          { text: B('Sai quy tắc hoá trị (3 × 3 khác 2 × 2); đúng là Al₂O₃', 'Breaks the valence rule (3 × 3 != 2 × 2); correct is Al₂O₃') },
+          { text: B('Sai quy tắc hoá trị; công thức đúng là Al₂O₃', 'Breaks the valence rule; the correct formula is Al₂O₃') },
           { text: B('Nam quên đặt ngoặc tròn quanh oxygen nên đáng ra phải viết là Al₃(O)₂', 'Nam forgot parentheses around oxygen and should write Al₃(O)₂'),
             hint: B('Ngoặc tròn chỉ dùng cho nhóm nhiều nguyên tử (như NO₃, SO₄), không dùng cho một nguyên tử O. Hãy kiểm tra tích a × x và b × y.',
               'Parentheses are only for polyatomic groups (like NO₃ or SO₄), not a single O atom. Check a × x versus b × y.') },
@@ -243,7 +243,7 @@
           'Oxygen (O) has valence II and an iron oxide has the formula Fe₂O₃. What is the valence of iron (Fe) in this compound?'),
         options: [
           { text: B('III', 'III') },
-          { text: B('II (lấy luôn chỉ số 2 ở chân chữ Fe)', 'II (taking the subscript 2 of Fe directly)'),
+          { text: B('II', 'II'),
             hint: B('Áp dụng quy tắc hoá trị a × 2 = II × 3 = 6. Vậy a bằng 6 chia 2 là mấy?',
               'Apply the valence rule a × 2 = II × 3 = 6. What is 6 divided by 2?') },
           { text: B('VI', 'VI'),

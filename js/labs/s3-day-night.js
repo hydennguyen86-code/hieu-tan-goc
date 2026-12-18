@@ -183,8 +183,8 @@
         question: B('Trên hình nhìn từ cực Bắc, khi Việt Nam đang quay thẳng về phía Mặt Trời (giữa trưa), nơi nằm đúng phía đối diện bên kia Trái Đất đang là ban ngày hay ban đêm?',
           'In the North Pole view, when Vietnam faces the Sun directly (noon), is the place directly on the opposite side of Earth in day or night?'),
         options: [
-          { text: B('Ban đêm (nửa đêm)', 'Nighttime (midnight)') },
-          { text: B('Ban ngày (giữa trưa) giống như ở Việt Nam', 'Daytime (noon) just like in Vietnam'),
+          { text: B('Ban đêm, đang nửa đêm', 'Night, around midnight') },
+          { text: B('Ban ngày, giữa trưa giống như ở Việt Nam', 'Day, at noon just like in Vietnam'),
             hint: B('Ánh sáng Mặt Trời có xuyên qua lòng đất sang nửa phía bên kia hình cầu được không?',
               'Can sunlight pass straight through Earth to light the far side of the sphere?') },
           { text: B('Chiều tối đang chuyển sang ban đêm', 'Evening just turning into night'),

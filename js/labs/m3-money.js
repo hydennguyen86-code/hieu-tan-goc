@@ -202,7 +202,7 @@
           'You buy a pencil case for 37,000 dong and pay with a 50,000 dong note. How much change do you get back?'),
         options: [
           { text: B('13 000 đồng', '13,000 dong') },
-          { text: B('27 000 đồng (ở hàng nghìn lấy 7 − 0)', '27,000 dong (taking 7 - 0 in the thousands place)'),
+          { text: B('27 000 đồng', '27,000 dong'),
             hint: B('Thử đếm thêm từ 37 000 đồng lên 40 000 đồng rồi lên 50 000 đồng xem tổng cộng thêm mấy nghìn nhé.',
               'Try counting up from 37,000 dong to 40,000 dong and then to 50,000 dong to check the total.') },
           { text: B('17 000 đồng', '17,000 dong'),
@@ -221,7 +221,7 @@
         question: B('Mua quyển truyện 18 000 đồng, đưa tờ 50 000 đồng. Nam lấy 18 000 trừ 50 000 không được nên cộng hai số lại thành 68 000 đồng. Nam sai ở đâu?',
           'Buying an 18,000 dong book with a 50,000 dong note, Nam tries 18,000 minus 50,000, cannot subtract, and adds them to get 68,000 dong. What is Nam\'s mistake?'),
         options: [
-          { text: B('Phải lấy tiền đưa trừ giá tiền (50 000 − 18 000)', 'You must subtract the price from the amount paid (50,000 - 18,000)') },
+          { text: B('Phải lấy tiền đưa trừ đi giá tiền', 'You must subtract the price from the amount paid') },
           { text: B('Nam cộng sai, 50 000 cộng 18 000 phải bằng 78 000 đồng', 'Nam added wrong; 50,000 plus 18,000 should be 78,000 dong'),
             hint: B('Khi mua hàng, cô bán hàng lấy bớt tiền giá món từ tờ tiền con đưa, nên không dùng phép cộng.',
               'When buying an item, the seller takes the price out of the note you pay, so you do not add.') },
@@ -242,7 +242,7 @@
           'You buy a 9,000 dong ruler and a 17,000 dong crayon box, then pay with a 50,000 dong note. How much change do you get back?'),
         options: [
           { text: B('24 000 đồng', '24,000 dong') },
-          { text: B('33 000 đồng (chỉ trừ riêng tiền hộp sáp màu)', '33,000 dong (subtracting only the crayon box)'),
+          { text: B('33 000 đồng', '33,000 dong'),
             hint: B('Con mua cả hai món nên phải cộng giá thước kẻ và hộp sáp màu trước, rồi mới lấy 50 000 đồng trừ đi tổng đó.',
               'You bought both items, so add the ruler and crayon prices first before subtracting from 50,000 dong.') },
           { text: B('41 000 đồng', '41,000 dong'),

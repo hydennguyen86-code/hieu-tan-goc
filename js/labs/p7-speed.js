@@ -201,7 +201,7 @@
           'On a distance-time graph, a straight segment connects (1 h, 8 km) to (3 h, 28 km). What is the object\'s speed on this segment?'),
         options: [
           { text: B('10 km/h', '10 km/h') },
-          { text: B('14 km/h (lấy 28 chia 2 mà quên trừ 8 km ban đầu)', '14 km/h (dividing 28 by 2 without subtracting 8 km)'),
+          { text: B('14 km/h', '14 km/h'),
             hint: B('Vật không đi cả 28 km trong đoạn này mà đi từ mốc 8 km tới mốc 28 km. Quãng đường đi thêm bằng bao nhiêu?',
               'The object did not travel all 28 km in this interval—it went from 8 km to 28 km. What is the distance change?') },
           { text: B('20 km/h', '20 km/h'),

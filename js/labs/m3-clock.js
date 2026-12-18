@@ -227,7 +227,7 @@
           'Art class starts at 9:40 and ends at 10:10. How long does the class last?'),
         options: [
           { text: B('30 phút', '30 minutes') },
-          { text: B('70 phút (lấy 1010 trừ 940)', '70 minutes (subtracting 940 from 1010)'),
+          { text: B('70 phút', '70 minutes'),
             hint: B('Giờ và phút không trừ như số có ba, bốn chữ số vì 1 giờ chỉ có 60 phút. Hãy đếm từ 9 giờ 40 tới 10 giờ, rồi cộng thêm phần sau 10 giờ.',
               'Hours and minutes do not subtract like base-10 numbers because 1 hour is 60 minutes. Count from 9:40 to 10:00, then add the minutes after 10:00.') },
           { text: B('20 phút', '20 minutes'),
@@ -250,7 +250,7 @@
           { text: B('6 giờ 75', '6:75'),
             hint: B('Số phút không vượt quá 59: khi 50 cộng 25 được 75 phút, con đổi 60 phút thành 1 giờ rồi xem còn dư mấy phút nhé.',
               'Minutes never exceed 59: when 50 + 25 gives 75 minutes, convert 60 minutes into 1 hour and check how many minutes remain.') },
-          { text: B('7 giờ 25 (tăng 1 giờ rồi giữ 25 phút)', '7:25 (add 1 hour and keep 25 minutes)'),
+          { text: B('7 giờ 25', '7:25'),
             hint: B('Trong 25 phút đó, xe đã dùng mất 10 phút để đi từ 6 giờ 50 tới 7 giờ. Sau 7 giờ chỉ còn lại bao nhiêu phút?',
               'Out of the 25 minutes, 10 minutes are used getting from 6:50 to 7:00. How many minutes remain after 7:00?') },
           { text: B('7 giờ 05', '7:05'),
@@ -274,7 +274,7 @@
           'An analog clock showing the start time 10:50: hour hand near 11, minute hand pointing to 10.'),
         options: [
           { text: B('11 giờ 10', '11:10') },
-          { text: B('10 giờ 70 (cộng thẳng 50 với 20)', '10:70 (adding 50 and 20 directly)'),
+          { text: B('10 giờ 70', '10:70'),
             hint: B('Khi kim phút đi từ số 10 qua số 12 là đã sang giờ mới, 60 phút đổi thành 1 giờ rồi phần dư mới là số phút.',
               'When the minute hand moves from 10 past 12, a new hour starts: 60 minutes become 1 hour and only the remainder stays as minutes.') },
           { text: B('11 giờ 20', '11:20'),

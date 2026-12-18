@@ -67,7 +67,8 @@ test('m3-money: đáp án 3 câu tự giải tính lại độc lập', () => {
 
   // 2. 50000 - 18000 = 32000; must subtract price from paid
   assert.equal(50000 - 18000, 32000);
-  assert.ok(byId['xp-mo-error'].options[byId['xp-mo-error'].correct].text.vi.includes('50 000 − 18 000'));
+  assert.ok(byId['xp-mo-error'].proof.vi.includes('50 000 − 18 000 = 32 000'));
+  assert.ok(byId['xp-mo-error'].options[byId['xp-mo-error'].correct].text.vi.includes('tiền đưa trừ đi giá tiền'));
 
   // 3. 50000 - (9000 + 17000) = 24000 (khác tổng 26000, để cách chỉ cộng không ra đúng)
   assert.equal(50000 - (9000 + 17000), 24000);

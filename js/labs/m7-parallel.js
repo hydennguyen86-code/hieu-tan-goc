@@ -241,13 +241,13 @@
           'Parallel lines a // b are cut by transversal c. An obtuse angle between c and a is 125°. What is the measure of the acute alternate interior angle?'),
         options: [
           { text: B('55°', '55°') },
-          { text: B('125° (lấy luôn góc tù 125° mà quên tìm góc nhọn kề bù)', '125° (taking the obtuse angle directly instead of its acute supplement)'),
+          { text: B('125°', '125°'),
             hint: B('Đề hỏi góc nhọn (< 90°) kề bù với góc tù 125°. Tính 180° − 125° bằng bao nhiêu độ?',
               'The question asks for the acute (< 90°) angle supplementary to 125°. What is 180° - 125°?') },
-          { text: B('65° (tính nhầm 180° − 125° thành 65°)', '65° (miscalculating 180° - 125° as 65°)'),
+          { text: B('65°', '65°'),
             hint: B('Thử cộng ngược lại: 125° + 65° bằng 190°, lớn hơn 180° rồi!',
               'Check by adding back: 125° + 65° = 190°, which exceeds 180°!') },
-          { text: B('35° (lấy nhầm 125° − 90°)', '35° (subtracting 90° from 125° instead)'),
+          { text: B('35°', '35°'),
             hint: B('Hai góc kề bù có tổng bằng 180°, nên ta lấy 180° trừ 125°.',
               'Supplementary angles add up to 180°, so subtract 125° from 180°.') }
         ],

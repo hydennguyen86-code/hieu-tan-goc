@@ -273,3 +273,35 @@ test('options: the right one is not always the longest, not the only one with a 
     assert.ok(!/NaN|undefined/.test(lab.base.draw()));
   });
 });
+
+/* LUAT-PHONG-THU 18: the form of the options never points at the answer. A reason in brackets after an option ("70 phút (lấy
+ * 1010 trừ 940)") sits on every option of the question or on none; the reason for a wrong option goes in its hint. */
+test('no answer leak through the form of the options: a trailing "(…)" on every option or on none', () => {
+  const { KL } = env();
+  const tail = /\s\([^()]*\)$/;
+  KL.labs.all().forEach((lab) => {
+    const sets = [[lab.lesson + '/predict', lab.predict.options]].concat(lab.transfer.map((q) => [q.id, q.options.map((o) => o.text)]));
+    sets.forEach(([where, texts]) => ['vi', 'en'].forEach((l) => {
+      const n = texts.filter((t) => tail.test(t[l])).length;
+      assert.ok(n === 0 || n === texts.length, where + ' (' + l + '): ' + n + ' of ' + texts.length + ' options end with "(…)"');
+    }));
+  });
+});
+
+/* LUAT-PHONG-THU 20: every line of text in a picture (the English line too) sits inside the picture, nothing cut at an edge. */
+test('every picture: no text line cut at the top or bottom edge', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => {
+    const pics = [['base', lab.base.draw()]];
+    lab.model.controls.reduce((acc, c) => acc.flatMap((v) => c.values.map((x) => Object.assign({}, v, { [c.id]: x }))), [{}])
+      .forEach((v) => pics.push([JSON.stringify(v), lab.model.draw(v)]));
+    lab.transfer.forEach((q) => { if (q.draw) pics.push([q.id, q.draw()]); });
+    pics.forEach(([where, svg]) => {
+      const H = +svg.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1];
+      [...svg.matchAll(/<text\b([^>]*)>([^<]*)</g)].forEach((m) => {
+        const y = +((m[1].match(/\by="(-?[\d.]+)"/) || [])[1]), fs = +((m[1].match(/font-size="([\d.]+)"/) || [])[1] || 16);
+        if (!isNaN(y)) assert.ok(y + 0.2 * fs <= H && y - 0.8 * fs >= 0, lab.lesson + ' ' + where + ': "' + m[2] + '" at y ' + y + ' is cut (height ' + H + ')');
+      });
+    });
+  });
+});

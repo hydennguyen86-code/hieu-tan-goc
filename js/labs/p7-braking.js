@@ -163,13 +163,13 @@
           'A car drives at 90 km/h on a highway. If the driver takes 1.4 s to hit the brake, how far does the car travel during reaction time?'),
         options: [
           { text: B('35 m', '35 m') },
-          { text: B('126 m (lấy thẳng 90 × 1,4 mà quên đổi sang m/s)', '126 m (multiplying 90 × 1.4 without converting to m/s)'),
+          { text: B('126 m', '126 m'),
             hint: B('90 có đơn vị là km/h, còn 1,4 có đơn vị là giây! Cần đổi 90 km/h sang m/s bằng cách chia cho 3,6 trước.',
               '90 is in km/h while 1.4 is in seconds! Convert 90 km/h to m/s by dividing by 3.6 first.') },
-          { text: B('25 m (mới đổi tốc độ ra 25 m/s mà chưa nhân với 1,4 s)', '25 m (converted to 25 m/s without multiplying by 1.4 s)'),
+          { text: B('25 m', '25 m'),
             hint: B('25 m là quãng đường xe đi trong 1 giây. Trong 1,4 giây xe đi được 25 × 1,4 bằng bao nhiêu mét?',
               '25 m is the distance in 1 second. How far does it travel in 1.4 s (25 × 1.4)?') },
-          { text: B('26,4 m (lấy 25 + 1,4 thay vì nhân)', '26.4 m (adding 25 + 1.4 instead of multiplying)'),
+          { text: B('26,4 m', '26.4 m'),
             hint: B('Quãng đường đi đều bằng tốc độ nhân thời gian, không phải cộng tốc độ với thời gian.',
               'Distance equals speed times time, not speed plus time.') }
         ],
@@ -202,7 +202,7 @@
         question: B('Xe chạy 54 km/h (15 m/s), cách đuôi xe phía trước 25 m. So sánh khi người lái tỉnh táo (phản ứng 1 s) và khi nhìn điện thoại (phản ứng 2 s): trường hợp nào xe đã chạm mức 25 m trước khi kịp đạp phanh?',
           'A car at 54 km/h (15 m/s) is 25 m behind the car ahead. Comparing alert (1 s) vs. phone distraction (2 s): in which case does it reach the 25 m mark before braking?'),
         options: [
-          { text: B('Trường hợp nhìn điện thoại (30 m > 25 m), còn tỉnh táo đi 15 m', 'Phone distraction (30 m > 25 m), while alert covers 15 m') },
+          { text: B('Chỉ trường hợp nhìn điện thoại đi quá 25 m trước khi đạp phanh', 'Only the phone case goes past 25 m before braking starts') },
           { text: B('Cả hai trường hợp đều chưa chạm 25 m vì 54 km/h là tốc độ chậm', 'Neither reaches 25 m because 54 km/h is a slow speed'),
             hint: B('Thử tính quãng đường phản ứng khi nhìn điện thoại 2 s: 15 m/s × 2 s bằng bao nhiêu mét?',
               'Calculate reaction distance for 2 s on a phone: what is 15 m/s × 2 s?') },

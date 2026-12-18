@@ -205,10 +205,10 @@
           'A particle has 11 protons, 12 neutrons, and 10 electrons (Neon has 10p, Sodium 11p, Magnesium 12p). Which element is it and what is its charge?'),
         options: [
           { text: B('Sodium, điện tích +1', 'Sodium, charge +1') },
-          { text: B('Neon, điện tích 0 (vì có 10 electron)', 'Neon, charge 0 (because it has 10 electrons)'),
+          { text: B('Neon, điện tích 0', 'Neon, charge 0'),
             hint: B('Tên nguyên tố được xác định bởi số proton hay số electron? So sánh 11 proton với bảng đề bài cho nhé.',
               'Is an element identified by its proton count or its electron count? Match 11 protons against the table given.') },
-          { text: B('Magnesium, điện tích +1 (vì có 12 neutron)', 'Magnesium, charge +1 (because it has 12 neutrons)'),
+          { text: B('Magnesium, điện tích +1', 'Magnesium, charge +1'),
             hint: B('Neutron không mang điện và không quyết định tên nguyên tố. Hãy nhìn vào số proton (11).',
               'Neutrons have no charge and do not define the element. Look at the proton count (11).') },
           { text: B('Sodium, điện tích −1', 'Sodium, charge -1'),
