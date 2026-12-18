@@ -93,4 +93,11 @@
     lessons: ['m3-perimeter-area'], topics: ['t3-hinh-do-luong'], grades: [1, 5] });
   add({ id: 'dap-xe', src: 'img/tranh/m7-proportional/dap-xe', bg: '#d9eef7',
     lessons: ['m7-proportional'], topics: ['t7-ti-le-chuyen-dong'], grades: [6, 9] });
+  // Lô phòng thử PT-1 (18/12): mỗi tranh gắn đúng một bài, không chia sẻ theo chủ đề vì cảnh chỉ hợp bài đó
+  add({ id: 'chia-banh', src: 'img/tranh/m3-fractions/chia-banh', bg: '#fce7d6', lessons: ['m3-fractions'], grades: [1, 5] });
+  add({ id: 'dia-cam', src: 'img/tranh/m3-mul-div/dia-cam', bg: '#fff0ca', lessons: ['m3-mul-div'], grades: [1, 5] });
+  add({ id: 'xem-phim', src: 'img/tranh/m3-clock/xem-phim', bg: '#e3eef9', lessons: ['m3-clock'], grades: [1, 5] });
+  add({ id: 'que-tam-giac', src: 'img/tranh/m7-triangle-sides/que-tam-giac', bg: '#e6f0e8', lessons: ['m7-triangle-sides'], grades: [6, 9] });
+  add({ id: 'den-guong', src: 'img/tranh/p7-reflection/den-guong', bg: '#e8e6f5', lessons: ['p7-reflection'], grades: [6, 9] });
+  add({ id: 'phong-thi-nghiem', src: 'img/tranh/c7-atom/phong-thi-nghiem', bg: '#dff1f1', lessons: ['c7-atom'], grades: [6, 9] });
 })(typeof window !== 'undefined' ? window : globalThis);

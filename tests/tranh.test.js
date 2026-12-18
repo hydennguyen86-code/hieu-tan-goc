@@ -79,3 +79,15 @@ test('every grade 1–9 and every subject gets something to show, and fallbacks 
     }
   });
 });
+
+test('PT-1 lab pictures: each one belongs to its own lesson and age band only', () => {
+  [['m3-fractions', 'chia-banh', 3, '#fce7d6'], ['m3-mul-div', 'dia-cam', 3, '#fff0ca'], ['m3-clock', 'xem-phim', 3, '#e3eef9'],
+    ['m7-triangle-sides', 'que-tam-giac', 7, '#e6f0e8'], ['p7-reflection', 'den-guong', 7, '#e8e6f5'], ['c7-atom', 'phong-thi-nghiem', 7, '#dff1f1']]
+    .forEach(([lesson, id, grade, bg]) => {
+      const p = T.pick({ lesson, grade });
+      assert.equal(p.kind, 'img'); assert.equal(p.id, id); assert.equal(p.level, 'lesson'); assert.equal(p.bg, bg);
+    });
+  // no topic or subject sharing: another chemistry or maths lesson still gets the drawn fallback
+  assert.equal(T.pick({ lesson: 'c7-valence', grade: 7 }).kind, 'svg');
+  assert.equal(T.pick({ lesson: 'm3-money', grade: 3 }).kind, 'svg');
+});
