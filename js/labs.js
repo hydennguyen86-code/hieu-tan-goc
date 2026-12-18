@@ -214,6 +214,7 @@
       }
       if (lab.explain.draw) ex.appendChild(svgBox(lab.explain.draw(), lab.explain.alt));
       lab.explain.lines.forEach(function (l) { ex.appendChild(bi(l, 'p')); });
+      if (lab.explain.limit) ex.appendChild(h('p.lab-limit', null, [bi(B('Khi nào đúng: ', 'When it holds: '), 'strong'), bi(lab.explain.limit, 'span')]));
       root0.appendChild(ex);
       /* 5 · new questions, solved alone */
       var tr = h('section.lab-card.lab-transfer', null, [h('p.lab-step', null, bi(B('3 · Tự giải câu mới', '3 · Solve a new one'))), bi(B('Con tự làm nhé', 'Your turn'), 'h2', 'lab-h')]);
