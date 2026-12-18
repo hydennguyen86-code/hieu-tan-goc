@@ -115,8 +115,8 @@
       if (a && a.vertebrate === isVert) {
         solved[cur] = true;
         var count = Object.keys(solved).length;
-        if (count >= 2 && ctx && ctx.completeTask) ctx.completeTask('try-two');
-        if (count >= 4 && ctx && ctx.completeTask) ctx.completeTask('try-four');
+        if (count >= 2 && ctx && ctx.done) ctx.done('try-two');
+        if (count >= 4 && ctx && ctx.done) ctx.done('try-four');
       }
       draw();
     }
@@ -128,7 +128,7 @@
         var cls = 'b6an-btn' + (cur === id ? ' on' : '');
         row.appendChild(h('button.' + cls, {
           type: 'button',
-          onClick: function () { choose(id); }
+          onclick: function () { choose(id); }
         }, bi(a.name, 'span')));
       });
 
@@ -142,11 +142,11 @@
       var ansRow = h('div.b6an-grid');
       ansRow.appendChild(h('button.b6an-btn' + (guessed === true ? ' on' : ''), {
         type: 'button',
-        onClick: function () { answer(true); }
+        onclick: function () { answer(true); }
       }, bi({ vi: 'Có xương sống', en: 'Vertebrate (Yes)' }, 'span')));
       ansRow.appendChild(h('button.b6an-btn' + (guessed === false ? ' on' : ''), {
         type: 'button',
-        onClick: function () { answer(false); }
+        onclick: function () { answer(false); }
       }, bi({ vi: 'Không xương sống', en: 'Invertebrate (No)' }, 'span')));
       ask.appendChild(ansRow);
       askBox.appendChild(ask);

@@ -79,7 +79,7 @@
     return { svg: parts.join(''), match: match };
   }
 
-  function mount(container) {
+  function mount(container, ctx) {
     var ui = KL.ui;
     var angle = 72;
     var dir = 'cw';
@@ -103,6 +103,10 @@
     function update() {
       var res = renderSvg(angle, dir);
       svgHost.innerHTML = res.svg;
+      if (ctx && ctx.done) {
+        if (angle === 144) ctx.done('hit-144');
+        if (dir === 'ccw' && angle === 72) ctx.done('flip-dir');
+      }
       readout.innerHTML = '';
       var dirVi = dir === 'cw' ? 'thuận chiều kim đồng hồ' : 'ngược chiều kim đồng hồ';
       var dirEn = dir === 'cw' ? 'clockwise' : 'counterclockwise';

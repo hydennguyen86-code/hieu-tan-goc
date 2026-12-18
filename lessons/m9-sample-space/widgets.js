@@ -122,7 +122,7 @@
     return parts.join('');
   }
 
-  function mount(container) {
+  function mount(container, ctx) {
     var ui = KL.ui;
     var activeId = EVENTS[0].id;
 
@@ -168,6 +168,7 @@
         b.addEventListener('click', function () {
           activeId = ev.id;
           update();
+          if (ctx && ctx.done) ctx.done(ev.id === 'sum7' ? 'pick-sum7' : 'pick-other');
         });
         buttons.push({ id: ev.id, el: b });
         btnRow.appendChild(b);

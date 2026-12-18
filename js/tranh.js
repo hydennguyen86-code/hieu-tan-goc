@@ -93,4 +93,23 @@
     lessons: ['m3-perimeter-area'], topics: ['t3-hinh-do-luong'], grades: [1, 5] });
   add({ id: 'dap-xe', src: 'img/tranh/m7-proportional/dap-xe', bg: '#d9eef7',
     lessons: ['m7-proportional'], topics: ['t7-ti-le-chuyen-dong'], grades: [6, 9] });
+  // Lô phòng thử PT-1 (18/12): mỗi tranh gắn đúng một bài, không chia sẻ theo chủ đề vì cảnh chỉ hợp bài đó
+  add({ id: 'chia-banh', src: 'img/tranh/m3-fractions/chia-banh', bg: '#fce7d6', lessons: ['m3-fractions'], grades: [1, 5] });
+  add({ id: 'dia-cam', src: 'img/tranh/m3-mul-div/dia-cam', bg: '#fff0ca', lessons: ['m3-mul-div'], grades: [1, 5] });
+  add({ id: 'xem-phim', src: 'img/tranh/m3-clock/xem-phim', bg: '#e3eef9', lessons: ['m3-clock'], grades: [1, 5] });
+  add({ id: 'que-tam-giac', src: 'img/tranh/m7-triangle-sides/que-tam-giac', bg: '#e6f0e8', lessons: ['m7-triangle-sides'], grades: [6, 9] });
+  add({ id: 'den-guong', src: 'img/tranh/p7-reflection/den-guong', bg: '#e8e6f5', lessons: ['p7-reflection'], grades: [6, 9] });
+  add({ id: 'phong-thi-nghiem', src: 'img/tranh/c7-atom/phong-thi-nghiem', bg: '#dff1f1', lessons: ['c7-atom'], grades: [6, 9] });
+  // Lô phòng thử PT-2, PT-3 (18/12). p7-speed dùng tranh đạp xe qua chủ đề, không vẽ thêm
+  add({ id: 'rot-nuoc', src: 'img/tranh/m3-measure/rot-nuoc', bg: '#e3f2f5', lessons: ['m3-measure'], grades: [1, 5] });
+  add({ id: 'cho-que', src: 'img/tranh/m3-money/cho-que', bg: '#fbebd3', lessons: ['m3-money'], grades: [1, 5] });
+  add({ id: 'bi-ve', src: 'img/tranh/m3-times-more-less/bi-ve', bg: '#eaf3dc', lessons: ['m3-times-more-less'], grades: [1, 5] });
+  add({ id: 'tui-bi', src: 'img/tranh/m3-chance/tui-bi', bg: '#f3e6f4', lessons: ['m3-chance'], grades: [1, 5] });
+  add({ id: 'cam-que', src: 'img/tranh/s3-sun-shadow/cam-que', bg: '#fff0ca', lessons: ['s3-sun-shadow'], grades: [1, 5] });
+  add({ id: 'chang-vang', src: 'img/tranh/s3-day-night/chang-vang', bg: '#e3eef9', lessons: ['s3-day-night'], grades: [1, 5] });
+  add({ id: 'bong-tay', src: 'img/tranh/p7-light-shadow/bong-tay', bg: '#e8e6f5', lessons: ['p7-light-shadow'], grades: [6, 9] });
+  add({ id: 'tinh-the-muoi', src: 'img/tranh/c7-valence/tinh-the-muoi', bg: '#dff1f1', lessons: ['c7-valence'], grades: [6, 9] });
+  add({ id: 'hat-dau', src: 'img/tranh/b7-seed-germination/hat-dau', bg: '#e6f0e8', lessons: ['b7-seed-germination'], grades: [6, 9] });
+  add({ id: 'qua-duong', src: 'img/tranh/p7-braking/qua-duong', bg: '#e3eef9', lessons: ['p7-braking'], grades: [6, 9] });
+  add({ id: 'cau-vuot', src: 'img/tranh/m7-parallel/cau-vuot', bg: '#edebe3', lessons: ['m7-parallel'], grades: [6, 9] });
 })(typeof window !== 'undefined' ? window : globalThis);

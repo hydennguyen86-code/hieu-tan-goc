@@ -1,0 +1,121 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { load } = require('./helpers');
+
+const ID = 's3-sun-shadow';
+const W = ID + '/sun-dial';
+const { KL } = load({ lessons: [ID] });
+const lesson = KL.lessons[ID];
+const widget = KL.widgets[W];
+const m = widget.model;
+
+class FakeNode {
+  constructor(tag, type) { this.nodeType = type || 1; this.tagName = tag; this.children = []; this.attrs = {}; this.listeners = {}; this.parentNode = null; this.style = {}; this.className = ''; }
+  get firstChild() { return this.children[0] || null; }
+  appendChild(c) { if (c.parentNode) c.parentNode.removeChild(c); c.parentNode = this; this.children.push(c); return c; }
+  removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) { this.children.splice(i, 1); c.parentNode = null; } return c; }
+  setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); }
+  getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); }
+  click() { (this.listeners.click || []).forEach((f) => f({ target: this })); }
+  get textContent() { return this.nodeType === 3 ? this.data : this.children.map((c) => c.textContent).join(''); }
+  set textContent(v) { this.children = []; if (v !== '' && v != null) this.appendChild(Object.assign(new FakeNode('#text', 3), { data: String(v) })); }
+}
+function makeDoc() {
+  const doc = {
+    createElement: (t) => new FakeNode(String(t).toUpperCase()),
+    createElementNS: (ns, t) => new FakeNode(t),
+    createTextNode: (s) => Object.assign(new FakeNode('#text', 3), { data: String(s) }),
+    getElementById: () => null
+  };
+  doc.head = doc.createElement('head');
+  return doc;
+}
+function makeUi(doc) {
+  function add(el, ch) {
+    if (ch == null) return el;
+    (Array.isArray(ch) ? ch : [ch]).forEach((c) => { if (c == null || c === false) return; if (Array.isArray(c)) add(el, c); else el.appendChild(typeof c === 'string' ? doc.createTextNode(c) : c); });
+    return el;
+  }
+  function h(spec, attrs, ch) {
+    const parts = spec.split('.'), el = doc.createElement(parts[0] || 'div');
+    if (parts.length > 1) el.className = parts.slice(1).join(' ');
+    if (attrs) Object.keys(attrs).forEach((k) => {
+      const v = attrs[k];
+      if (v == null || v === false) return;
+      if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (k === 'text') el.textContent = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    });
+    return add(el, ch);
+  }
+  function bi(text, tag, cls) {
+    const el = doc.createElement(tag || 'span'); el.className = 'bi' + (cls ? ' ' + cls : '');
+    if (typeof text === 'string') text = { vi: text, en: text };
+    const vi = doc.createElement('span'), en = doc.createElement('span');
+    vi.className = 'vi'; en.className = 'en'; vi.textContent = text.vi; en.textContent = text.en;
+    el.appendChild(vi); el.appendChild(en); return el;
+  }
+  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
+  return { h, bi, clear, add, addStyle() {} };
+}
+function findAll(n, pred, out = []) {
+  if (n.nodeType === 1 && pred(n)) out.push(n);
+  (n.children || []).forEach((c) => findAll(c, pred, out));
+  return out;
+}
+
+test('s3-sun-shadow: pure model sunSide, shadowSide, shadowLength and check', () => {
+  assert.equal(m.sunSide(7), 'east');
+  assert.equal(m.sunSide(12), 'overhead');
+  assert.equal(m.sunSide(15), 'west');
+  assert.equal(m.shadowSide(7), 'west');
+  assert.equal(m.shadowSide(12), 'short');
+  assert.equal(m.shadowSide(17), 'east');
+  assert.equal(m.shadowLength(7), 150);
+  assert.equal(m.shadowLength(9), 80);
+  assert.equal(m.shadowLength(12), 20);
+  assert.equal(m.shadowLength(17), 160);
+  assert.equal(m.check({ kind: 'direction', hour: 15 }, 'east').ok, true);
+  assert.equal(m.check({ kind: 'diff', h1: 7, h2: 9 }, 70).ok, true);
+});
+
+test('s3-sun-shadow: independently recompute every numeric answer and figure numbers', () => {
+  const pq = lesson.steps.practice.questions;
+  const aq = lesson.steps.apply.questions;
+  assert.equal(pq.find((q) => q.id === 's3ss-p2').answer, 150 - 80);
+  assert.equal(pq.find((q) => q.id === 's3ss-p5').answer, 160 / 20);
+  assert.equal(aq.find((q) => q.id === 's3ss-a1').answer, 12 - 9);
+  assert.equal(aq.find((q) => q.id === 's3ss-a2').answer, 80 - 20);
+
+  const barSvg = lesson.steps.why.blocks.find((b) => b.type === 'chain').items[1].svg;
+  assert.ok(barSvg.includes('150 cm') && barSvg.includes('80 cm') && barSvg.includes('20 cm') && barSvg.includes('85 cm'));
+  const applySvg = lesson.steps.apply.figure.svg;
+  assert.ok(applySvg.includes('data-hour="9"') && applySvg.includes('data-hour="12"'));
+  assert.ok(applySvg.includes('80 cm') && applySvg.includes('20 cm'));
+
+  const warn = lesson.steps.why.blocks.find((b) => b.type === 'callout' && b.kind === 'warning');
+  assert.ok(warn && /không bao giờ nhìn thẳng vào Mặt Trời/i.test(warn.text.vi));
+});
+
+test('s3-sun-shadow: widget runs in fake DOM and ticks all 4 explore tasks', () => {
+  const env = load({ lessons: [ID] });
+  const doc = makeDoc();
+  env.ctx.document = doc;
+  env.run('js/svg.js');
+  env.KL.ui = makeUi(doc);
+  const done = {};
+  const host = doc.createElement('div');
+  env.KL.widgets[W](host, { done: (id) => { done[id] = true; } });
+
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-hour'] === '9')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-hour'] === '12')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-hour'] === '15')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-dir'] === 'east')[0].click();
+
+  assert.equal(done['pick-morning'], true);
+  assert.equal(done['pick-noon'], true);
+  assert.equal(done['pick-afternoon'], true);
+  assert.equal(done['check-dir'], true);
+});

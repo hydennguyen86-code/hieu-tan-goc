@@ -126,7 +126,7 @@
         h('button', {
           type: 'button',
           class: 'wk-btn' + (state.mode === 'brackets' ? ' is-active' : ''),
-          onClick: function () {
+          onclick: function () {
             state.mode = 'brackets';
             render();
           }
@@ -134,7 +134,7 @@
         h('button', {
           type: 'button',
           class: 'wk-btn' + (state.mode === 'divisors' ? ' is-active' : ''),
-          onClick: function () {
+          onclick: function () {
             state.mode = 'divisors';
             state.sawDivisors = true;
             sync();
@@ -152,17 +152,17 @@
           h('button', {
             type: 'button',
             class: 'wk-btn' + (state.exIdx === 0 ? ' is-active' : ''),
-            onClick: function () { loadExample(0); render(); }
+            onclick: function () { loadExample(0); render(); }
           }, [bi({ vi: 'Bài 1: dấu (−)', en: 'Ex 1: (−) bracket' })]),
           h('button', {
             type: 'button',
             class: 'wk-btn' + (state.exIdx === 1 ? ' is-active' : ''),
-            onClick: function () { loadExample(1); render(); }
+            onclick: function () { loadExample(1); render(); }
           }, [bi({ vi: 'Bài 2: dấu (−)', en: 'Ex 2: (−) bracket' })]),
           h('button', {
             type: 'button',
             class: 'wk-btn' + (state.exIdx === 2 ? ' is-active' : ''),
-            onClick: function () { loadExample(2); render(); }
+            onclick: function () { loadExample(2); render(); }
           }, [bi({ vi: 'Bài 3: dấu (+)', en: 'Ex 3: (+) bracket' })])
         ]);
         container.appendChild(exRow);
@@ -183,7 +183,7 @@
           return h('button', {
             type: 'button',
             class: 'wk-btn',
-            onClick: function () {
+            onclick: function () {
               state.userSigns[i] = state.userSigns[i] === '+' ? '-' : '+';
               state.checked = false;
               render();
@@ -198,7 +198,7 @@
           h('button', {
             type: 'button',
             class: 'wk-btn is-active',
-            onClick: function () {
+            onclick: function () {
               var ok = true;
               for (var i = 0; i < expected.terms.length; i++) {
                 if (state.userSigns[i] !== expected.terms[i].sign) ok = false;
@@ -241,7 +241,7 @@
           return h('button', {
             type: 'button',
             class: 'wk-btn' + (state.divN === v ? ' is-active' : ''),
-            onClick: function () {
+            onclick: function () {
               state.divN = v;
               state.sawDivisors = true;
               sync();
