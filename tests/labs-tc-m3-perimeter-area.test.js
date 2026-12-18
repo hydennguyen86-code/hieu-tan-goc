@@ -26,18 +26,26 @@ test('every garden A from 4–8 m by 1–4 m: squares drawn = length × width, g
   }
 });
 
-test('counterexample = larger fence and fewer squares than 4 m × 4 m; special case = larger on both; recomputed here', () => {
+test('counterexample to "always larger" = larger fence and NOT more squares than 4 m × 4 m (fewer OR equal); all 20 pairs recomputed here', () => {
   const L = lab();
   const found = [], both = [];
   for (const d of [4, 5, 6, 7, 8]) for (const r of [1, 2, 3, 4]) {
-    const P = 2 * d + 2 * r, S = d * r;   // written differently from the lab on purpose
-    assert.equal(L.model.counter({ d, r }), P > 16 && S < 16, 'counter ' + d + '×' + r);
+    // independent rule, written differently from the lab: the claim "P_A > P_B ⇒ S_A > S_B" fails exactly when P_A > P_B and not S_A > S_B
+    const P = 2 * d + 2 * r, S = d * r, claimFails = P > 16 && !(S > 16);
+    assert.equal(L.model.counter({ d, r }), claimFails, 'counter ' + d + '×' + r);
     assert.equal(L.model.special({ d, r }), P > 16 && S > 16, 'special ' + d + '×' + r);
-    if (P > 16 && S < 16) found.push(d + '×' + r);
+    assert.ok(!(L.model.counter({ d, r }) && L.model.special({ d, r })), 'never both ' + d + '×' + r);
+    if (claimFails) found.push(d + '×' + r);
     if (P > 16 && S > 16) both.push(d + '×' + r);
   }
-  assert.deepEqual(found, ['7×2', '8×1']);
-  assert.ok(!L.model.counter({ d: 8, r: 2 }) && !L.model.special({ d: 8, r: 2 }), '8 × 2: longer fence, same 16 m²: neither');
+  assert.deepEqual(found, ['7×2', '8×1', '8×2']);
+  // Codex 18/12: 8 × 2 (20 m, 16 m² = 16 m²) already refutes "always larger"; so does 8 × 1; 5 × 4 (18 m, 20 m²) does not
+  assert.ok(L.model.counter({ d: 8, r: 2 }) && L.model.counter({ d: 8, r: 1 }) && !L.model.counter({ d: 5, r: 4 }));
+  assert.ok(L.model.counter(L.model.example), 'the "show me" example is a counterexample');
+  // what the child reads says "not larger", not only "smaller", wherever it states the rule
+  assert.match(L.predict.options[L.predict.answer].vi, /không lớn hơn/);
+  assert.match(L.predict.options[L.predict.answer].en, /no larger/);
+  assert.ok(L.explain.lines.some((x) => /8 m × 2 m/.test(x.vi) && /8 m × 2 m/.test(x.en)), 'the equal case is explained in both languages');
   assert.deepEqual(both, ['5×4', '6×3', '6×4', '7×3', '7×4', '8×3', '8×4']);
   // "only when one side stays 4 m" would be false: 6 × 3 beats 4 × 4 on both with no side in common
   assert.ok(L.model.special({ d: 6, r: 3 }));

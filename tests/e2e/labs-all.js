@@ -104,12 +104,34 @@ async function run(page, lesson, width) {
   else check(!!(await page.$('[data-act="open-lab"]')) || !!(await page.$('.lesson-extra')), lesson + ' 3. the lesson offers the lab or its older exploration');
 }
 
+/* Codex 18/12 · Gấu Mập: "chu vi lớn hơn thì diện tích LUÔN lớn hơn". On a fresh screen, length 4 → 8 first, then width 4 → 2:
+ * 8 m × 2 m has 20 m and 16 m² (equal, not larger), which already refutes "always" and must open the explanation.
+ * 5 m × 4 m (18 m, 20 m²) holds the claim and opens nothing. */
+async function bearPath(page, width) {
+  const id = 'tc-m3-perimeter-area';
+  await newLearner(page, ('Gau ' + width + ' tam tam').slice(0, 24), 3);
+  await page.goto(URL + '#/explore/' + id); await page.waitForSelector('[data-lab="' + id + '"]');
+  await page.click('[data-predict="0"]'); await page.waitForSelector('.lab-model');
+  await page.click('[data-inc="d"]');
+  check(await page.getAttribute('[data-counter]', 'data-counter') === 'special' && !(await page.$('.lab-explain')), id + ' bear: 5 × 4 holds the claim, nothing opens');
+  for (let i = 0; i < 3; i++) await page.click('[data-inc="d"]');
+  for (let i = 0; i < 2; i++) await page.click('[data-dec="r"]');
+  const v = await page.evaluate((x) => window.KL.labs.state(window.KL.store.active(), x).values, id);
+  check(v.d === 8 && v.r === 2, id + ' bear: at 8 × 2: ' + JSON.stringify(v));
+  check(await page.getAttribute('[data-counter]', 'data-counter') === 'yes', id + ' bear: 8 × 2 (equal area) is a counterexample');
+  await page.waitForSelector('.lab-explain');
+  const st = await page.evaluate((x) => window.KL.labs.state(window.KL.store.active(), x), id);
+  check(st.found && !st.shown, id + ' bear: found by the child at 8 × 2, not shown: ' + JSON.stringify(st));
+  check(/bằng/.test(await page.textContent('.lab-readout')), id + ' bear: the readout says the areas are equal');
+}
+
 (async () => {
   for (const vp of ['phone', 'desktop']) {
     const { browser, context, page, errors } = await L.open({ viewport: vp });
     await context.setOffline(true);
     const width = vp === 'phone' ? 390 : 1280;
     for (const id of labs) await run(page, id, width);
+    if (labs.includes('tc-m3-perimeter-area')) await bearPath(page, width);
     check(!errors.length, 'errors: ' + errors.join(' | '));
     await browser.close();
   }

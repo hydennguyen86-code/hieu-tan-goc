@@ -1,7 +1,8 @@
 /* Con thử làm thầy cô · Toán 3 · m3-perimeter-area · kỹ năng pa-area (mẫu chuẩn cho lô TC, Claude viết 18/12/2026).
  * Gấu Mập says: "a rectangle with a larger perimeter always has a larger area". Garden B stays 4 m × 4 m (16 m, 16 m²);
  * the child sets garden A to length 4–8 m and width 1–4 m (20 pairs) and looks for a counterexample:
- * perimeter of A > 16 m but area of A < 16 m², e.g. 8 m × 1 m (18 m, 8 m²). The claim happens to hold for 5 m × 4 m (18 m, 20 m²).
+ * perimeter of A > 16 m but area of A NOT larger than 16 m² (smaller or equal), e.g. 8 m × 1 m (18 m, 8 m²) or 8 m × 2 m (20 m, 16 m²):
+ * "always larger" already fails when the area is only equal (Codex 18/12). The claim happens to hold for 5 m × 4 m (18 m, 20 m²).
  * Not "only when one side stays the same": 6 m × 3 m (18 m, 18 m²) beats 4 m × 4 m on both without a shared side.
  * Both gardens are drawn on the same scale (one square = 1 m × 1 m = 1 m²), sizes outside the shapes.
  * Question ids xp-tc-pa-* are new and appear in no lesson.
@@ -41,8 +42,8 @@
   KL.labs.define({
     id: 'tc-m3-perimeter-area', kind: 'teacher',
     lesson: 'm3-perimeter-area', skill: 'pa-area', minutes: [1, 3, 2],
-    use: B('Tìm trên lưới ô vuông một vườn có viền rào dài hơn mà bên trong lại ít ô hơn.',
-      'Find a garden on the square grid with a longer fence but fewer squares inside.'),
+    use: B('Tìm trên lưới ô vuông một vườn có viền rào dài hơn mà bên trong không nhiều ô hơn.',
+      'Find a garden on the square grid with a longer fence but no more squares inside.'),
     character: {
       name: B('Gấu Mập', 'Big Bear'),
       says: B('“Hình chữ nhật nào có chu vi lớn hơn thì diện tích luôn lớn hơn.”',
@@ -64,7 +65,7 @@
     predict: {
       question: B('Gấu Mập nói đúng không?', 'Is Big Bear right?'),
       options: [
-        B('Sai: có vườn chu vi lớn hơn mà diện tích lại nhỏ hơn', 'Wrong: a garden can have a larger perimeter but a smaller area'),
+        B('Sai: có vườn chu vi lớn hơn mà diện tích không lớn hơn', 'Wrong: a garden can have a larger perimeter but no larger area'),
         B('Đúng: viền rào dài hơn thì bên trong cũng rộng hơn', 'Right: a longer fence always holds more inside'),
         B('Đúng, miễn là hai vườn đều là hình chữ nhật', 'Right, as long as both gardens are rectangles')
       ],
@@ -85,8 +86,9 @@
             keep: B('vườn B 4 m × 4 m và chiều dài vườn A', 'garden B (4 m × 4 m) and the length of garden A'),
             rule: B('chu vi = (dài + rộng) × 2, diện tích = dài × rộng', 'perimeter = (length + width) × 2, area = length × width') } }
       ],
-      /** A counterexample: A's perimeter is larger than B's, A's area is smaller. */
-      counter: function (v) { return per(v.d, v.r) > per(REF, REF) && area(v.d, v.r) < area(REF, REF); },
+      /** A counterexample to "larger perimeter → ALWAYS larger area": A's perimeter is larger than B's and A's area is NOT larger
+       *  (smaller, or equal: 8 m × 2 m has 20 m and 16 m²). The child need not find the author's own example (Codex 18/12). */
+      counter: function (v) { return per(v.d, v.r) > per(REF, REF) && area(v.d, v.r) <= area(REF, REF); },
       /** Where the claim happens to hold: larger perimeter AND larger area. */
       special: function (v) { return per(v.d, v.r) > per(REF, REF) && area(v.d, v.r) > area(REF, REF); },
       example: { d: 8, r: 1 },
@@ -109,10 +111,12 @@
       lines: [
         B('Vườn A 8 m × 1 m: chu vi (8 + 1) × 2 = 18 m, diện tích 8 × 1 = 8 m².', 'Garden A, 8 m × 1 m: perimeter (8 + 1) × 2 = 18 m, area 8 × 1 = 8 m².'),
         B('Vườn B 4 m × 4 m: chu vi 16 m, diện tích 16 m².', 'Garden B, 4 m × 4 m: perimeter 16 m, area 16 m².'),
-        B('Viền rào của A dài hơn mà bên trong lại ít ô hơn. Vậy câu của Gấu Mập sai.', 'A has the longer fence but fewer squares inside. So Big Bear is wrong.')
+        B('Viền rào của A dài hơn mà bên trong lại ít ô hơn. Vậy câu của Gấu Mập sai.', 'A has the longer fence but fewer squares inside. So Big Bear is wrong.'),
+        B('Vườn 8 m × 2 m cũng là phản ví dụ: chu vi 20 m dài hơn mà diện tích 16 m² chỉ bằng vườn B, không lớn hơn.',
+          'Garden 8 m × 2 m is a counterexample too: its 20 m perimeter is longer, but its 16 m² area is only equal to B, not larger.')
       ],
-      limit: B('Có lúc chu vi lớn hơn thì diện tích cũng lớn hơn (5 m × 4 m), có lúc không (8 m × 1 m). Muốn so diện tích, con tính dài × rộng hoặc đếm ô.',
-        'Sometimes a larger perimeter comes with a larger area (5 m × 4 m), sometimes not (8 m × 1 m). To compare areas, work out length × width or count squares.')
+      limit: B('Có lúc chu vi lớn hơn thì diện tích cũng lớn hơn (5 m × 4 m), có lúc bằng (8 m × 2 m), có lúc nhỏ hơn (8 m × 1 m). Muốn so diện tích, con tính dài × rộng hoặc đếm ô.',
+        'Sometimes a larger perimeter comes with a larger area (5 m × 4 m), sometimes the same (8 m × 2 m), sometimes a smaller one (8 m × 1 m). To compare areas, work out length × width or count squares.')
     },
     transfer: [
       {
