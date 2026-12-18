@@ -93,7 +93,7 @@
           var v = leaf.grid[r][c];
           var key = curKey + ':' + r + ',' + c;
           var isMarked = !!marked[key];
-          var fill = 'none';
+          var fill = 'rgba(255, 255, 255, 0.01)';   // not 'none': an unfilled rect only takes taps on its border
           if (isMarked) {
             if (v === 2) fill = 'rgba(134, 239, 172, 0.78)';
             else if (v === 1) fill = 'rgba(187, 247, 208, 0.78)';
@@ -103,14 +103,24 @@
           var cell = S.el('rect', {
             x: ox + c * sz, y: oy + r * sz, width: sz, height: sz,
             fill: fill, stroke: isMarked ? '#1d4ed8' : '#94a3b8', 'stroke-width': isMarked ? 2.8 : 1.2,
+            role: 'button', tabindex: '0',
+            'aria-label': 'Ô hàng ' + (r + 1) + ' cột ' + (c + 1) + ' / Square row ' + (r + 1) + ' column ' + (c + 1),
             style: 'cursor:pointer'
           });
           (function (k) {
-            cell.addEventListener('click', function () {
+            function toggle() {
               marked[k] = !marked[k];
               var n = Object.keys(marked).filter(function (x) { return marked[x]; }).length;
               if (n >= 3) ctx.done('mark-cells');
               draw();
+            }
+            cell.addEventListener('click', toggle);
+            cell.addEventListener('keydown', function (e) {
+              var keyName = e && (e.key || e.code);
+              if (keyName === 'Enter' || keyName === ' ' || keyName === 'Spacebar') {
+                if (e && e.preventDefault) e.preventDefault();
+                toggle();
+              }
             });
           })(key);
           svg.appendChild(cell);
@@ -125,10 +135,11 @@
       svg.appendChild(S.biText(190, 326, { vi: 'Ô tô chưa tới nửa thì bỏ', en: 'Less than half covered: skip' }, { size: 22, weight: 800, fill: '#c2410c' }));
 
       var nMarked = Object.keys(marked).filter(function (x) { return marked[x] && x.indexOf(curKey + ':') === 0; }).length;
+      var showDetail = (curKey === 'mit' && solvedCount) || (curKey === 'muong' && solvedCompare);
       readout.textContent = '';
       readout.appendChild(ui.bi({
-        vi: leaf.vi + ': ' + leaf.full + ' ô trọn, ' + leaf.halfPlus + ' ô che nửa trở lên, ' + leaf.underHalf + ' ô chưa tới nửa · Đã chấm: ' + nMarked + ' ô' + (solvedCount && curKey === 'mit' ? ' · Kết quả: 16 cm²' : ''),
-        en: leaf.en + ': ' + leaf.full + ' full, ' + leaf.halfPlus + ' half or more, ' + leaf.underHalf + ' under half · Marked: ' + nMarked + (solvedCount && curKey === 'mit' ? ' · Result: 16 cm²' : '')
+        vi: leaf.vi + ' · Đã chấm: ' + nMarked + ' ô' + (showDetail ? ' · ' + leaf.full + ' ô trọn, ' + leaf.halfPlus + ' ô che nửa trở lên, ' + leaf.underHalf + ' ô chưa tới nửa · Kết quả: ' + countCells(leaf) + ' cm²' : ''),
+        en: leaf.en + ' · Marked: ' + nMarked + (showDetail ? ' · ' + leaf.full + ' full, ' + leaf.halfPlus + ' half or more, ' + leaf.underHalf + ' under half · Result: ' + countCells(leaf) + ' cm²' : '')
       }, 'span'));
     }
 
@@ -167,6 +178,7 @@
         solvedCompare = true;
         ctx.done('check-compare');
         msg.appendChild(ui.bi({ vi: 'Chuẩn! Lá mít 16 cm² lớn hơn lá rau muống 10 cm² dù lá rau muống dài hơn.', en: 'Spot on! Jackfruit (16 cm²) beats water spinach (10 cm²) even though spinach is longer.' }, 'span'));
+        draw();
       } else {
         msg.appendChild(ui.bi({ vi: 'Chưa đúng: hãy so tổng số ô của hai lá, đừng nhìn mỗi chiều dài.', en: 'Not yet: compare total counted squares, not just length.' }, 'span'));
       }

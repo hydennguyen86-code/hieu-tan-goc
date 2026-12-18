@@ -114,15 +114,26 @@ test('s3-leaf-area: widget hides answers initially (Rule 31), uncolored cells be
   assert.ok(!texts.some((t) => t.textContent.includes('≥') || t.textContent.includes('<')), 'no >= or < symbols in Grade 3 widget');
 
   const initCells = findAll(host, (n) => n.tagName === 'rect' && n.listeners.click);
-  initCells.forEach((c) => assert.equal(c.attrs.fill, 'none', 'grid cells start uncolored until tapped'));
+  assert.equal(initCells.length, 35, '7x5 grid has 35 interactive cells');
+  initCells.forEach((c) => {
+    assert.equal(c.attrs.fill, 'none', 'grid cells start uncolored until tapped');
+    assert.equal(c.attrs.role, 'button', 'grid cell has role=button (Rule 46)');
+    assert.equal(c.attrs.tabindex, '0', 'grid cell has tabindex=0 (Rule 46)');
+    assert.ok(c.attrs['aria-label'] && c.attrs['aria-label'].includes('Ô hàng') && c.attrs['aria-label'].includes('Square row'), 'grid cell has bilingual aria-label (Rule 46)');
+    assert.ok(c.listeners.keydown && c.listeners.keydown.length > 0, 'grid cell has keydown listener (Rule 46)');
+  });
 
   const readout = findAll(host, (n) => n.className === 'kl-readout')[0];
   assert.ok(!readout.textContent.includes('16 cm²'), 'initial state must not leak 16 cm²');
+  assert.ok(!readout.textContent.includes('10 ô trọn'), 'initial state must not leak full square count (Rule 46)');
+  assert.ok(!readout.textContent.includes('6 ô che nửa'), 'initial state must not leak half+ count (Rule 46)');
 
   const btns = findAll(host, (n) => n.tagName === 'BUTTON');
   btns[1].click(); // switch to muong
   const cells = findAll(host, (n) => n.tagName === 'rect' && n.listeners.click);
-  cells[0].click(); cells[1].click(); cells[2].click();
+  cells[0].click();
+  cells[1].listeners.keydown.forEach((fn) => fn({ key: 'Enter', preventDefault() {} }));
+  cells[2].listeners.keydown.forEach((fn) => fn({ key: ' ', preventDefault() {} }));
   btns.find((b) => b.textContent.includes('16 cm²')).click();
   btns.find((b) => b.textContent.includes('Jackfruit') && !b.textContent.includes('leaf')).click();
 

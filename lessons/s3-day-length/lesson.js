@@ -29,18 +29,18 @@
     return s;
   }
 
-  /* Hook figure: Hanoi Jun 21 vs Dec 21 sunrise & sunset */
+  /* Hook figure: Hanoi Jun 21 vs Dec 21 sunrise & sunset (neutral, no c2 leak) */
   var figHook = card(
     '<rect x="12" y="12" width="180" height="232" rx="14" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
     B(102, 38, '21/6 · Hà Nội', 'Jun 21 · Hanoi', 18, ORANGE) +
     B(102, 102, 'Mọc: 5:15', 'Rise: 5:15', 18, INK) +
     B(102, 154, 'Lặn: 18:40', 'Set: 18:40', 18, INK) +
-    B(102, 204, 'Sáng lâu hơn', 'Longer day', 18, ORANGE) +
+    B(102, 204, 'Dài mấy giờ?', 'How long?', 18, ORANGE) +
     '<rect x="208" y="12" width="180" height="232" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(298, 38, '21/12 · Hà Nội', 'Dec 21 · Hanoi', 18, BLUE) +
     B(298, 102, 'Mọc: 6:30', 'Rise: 6:30', 18, INK) +
     B(298, 154, 'Lặn: 17:20', 'Set: 17:20', 18, INK) +
-    B(298, 204, 'Tối sớm hơn', 'Earlier dark', 18, BLUE), 258);
+    B(298, 204, 'Dài mấy giờ?', 'How long?', 18, BLUE), 258);
 
   /* Why figure 1: Jumping hours + minutes (assumed example 6:05 -> 18:20) */
   var picJump = card(
@@ -51,16 +51,14 @@
     B(200, 166, 'Cộng thêm 18:05 → 18:20 (+15 ph)', 'Add 18:05 → 18:20 (+15 min)', 18, GREEN) +
     F(200, 228, '12 giờ 15 phút', GREEN, 21), 266);
 
-  /* Why figure 2: 24-hour bars for Hanoi Jun 21 vs Dec 21 (without leaking widget exact answers) */
+  /* Why figure 2: Hanoi Jun 21 vs Dec 21 sunrise-sunset milestones without comparative bars (no c2 leak) */
   var picSeasons = card(
     '<rect x="12" y="12" width="376" height="240" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 36, 'Thanh 24 giờ Hà Nội (tròn 5 ph)', 'Hanoi 24h bar (rounded 5 min)', 18, BLUE) +
-    B(200, 88, '21/6 (tháng 6): 5:15 → 18:40', 'Jun 21 (June): 5:15 → 18:40', 18, ORANGE) +
-    '<rect x="28" y="128" width="344" height="24" rx="6" fill="#1e293b"/>' +
-    '<rect x="103" y="128" width="192" height="24" rx="4" fill="#facc15"/>' +
-    B(200, 174, '21/12 (tháng 12): 6:30 → 17:20', 'Dec 21 (Dec): 6:30 → 17:20', 18, BLUE) +
-    '<rect x="28" y="214" width="344" height="24" rx="6" fill="#1e293b"/>' +
-    '<rect x="121" y="214" width="155" height="24" rx="4" fill="#facc15"/>', 266);
+    B(200, 36, 'Mốc mọc–lặn Hà Nội (tròn 5 ph)', 'Hanoi rise–set (rounded 5 min)', 18, BLUE) +
+    '<rect x="24" y="84" width="352" height="72" rx="10" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
+    B(200, 108, '21/6: mọc 5:15 · lặn 18:40', 'Jun 21: rise 5:15 · set 18:40', 18, ORANGE) +
+    '<rect x="24" y="168" width="352" height="72" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
+    B(200, 192, '21/12: mọc 6:30 · lặn 17:20', 'Dec 21: rise 6:30 · set 17:20', 18, BLUE), 266);
 
   /* Connect figure: April assumed clocks 5:40 sunrise (East) and 18:10 sunset (West) */
   var picConnect = card(
@@ -166,8 +164,8 @@
         ],
         answer: 0,
         reveal: {
-          vi: '**Chưa đúng!** Ngày 21/6 ở Hà Nội sáng **hơn 13 giờ**, còn ngày 21/12 sáng **chưa tới 11 giờ**. Hãy tự tính chính xác trong đồng hồ dưới đây!',
-          en: '**Not right!** Jun 21 in Hanoi has **over 13 hours** of daylight, while Dec 21 has **under 11 hours**. Compute the exact times below!'
+          vi: '**Chưa đúng!** Không phải ngày nào cũng dài đúng 12 giờ vì giờ mọc và giờ lặn đổi theo tháng. Hãy tự tính độ dài ban ngày 21/6 và 21/12 trong đồng hồ dưới đây!',
+          en: '**Not right!** Not every day has 12 hours of light because sunrise and sunset shift across months. Compute Jun 21 and Dec 21 daylight below!'
         }
       },
 
@@ -194,8 +192,8 @@
           { type: 'chain', title: { vi: 'Nhảy giờ tròn và so sánh hai mùa', en: 'Jumping hours and comparing seasons' }, items: [
             { svg: picJump, alt: { vi: 'Ví dụ giả sử: từ 6:05 nhảy 12 giờ tới 18:05, cộng 15 phút tới 18:20 được 12 giờ 15 phút.', en: 'Assumed example: jump 12 h from 6:05 to 18:05, add 15 min to 18:20 for 12 h 15 min.' },
               text: { vi: '**Nhảy giờ tròn** trước rồi cộng phút lẻ: 6:05 → 18:20.', en: '**Jump whole hours** first, then add extra minutes: 6:05 → 18:20.' } },
-            { svg: picSeasons, alt: { vi: 'Thanh 24 giờ Hà Nội: 21/6 từ 5:15 đến 18:40; 21/12 từ 6:30 đến 17:20.', en: 'Hanoi 24h bars: Jun 21 5:15 to 18:40; Dec 21 6:30 to 17:20.' },
-              text: { vi: 'Phần sáng trên **thanh 24 giờ** đổi độ dài theo từng mùa.', en: 'The bright part of the **24-hour bar** changes across seasons.' } }
+            { svg: picSeasons, alt: { vi: 'Mốc mọc–lặn Hà Nội: 21/6 từ 5:15 đến 18:40; 21/12 từ 6:30 đến 17:20.', en: 'Hanoi rise–set times: Jun 21 5:15 to 18:40; Dec 21 6:30 to 17:20.' },
+              text: { vi: 'Giờ mọc và giờ lặn **đổi theo mùa**, làm độ dài ban ngày đổi.', en: 'Sunrise and sunset **shift by season**, changing daylight length.' } }
           ] },
           { type: 'check', question: { id: 's3dl-c1', type: 'mcq',
             prompt: { vi: 'Mặt Trời mọc lúc 5 giờ 20 phút và lặn lúc 17 giờ 55 phút (giả sử). Ban ngày dài bao nhiêu?', en: 'Sunrise is 5:20 and sunset is 17:55 (assumed). How long is daylight?' },
@@ -356,8 +354,8 @@
             back: { vi: 'Nhảy giờ tròn từ 6:10 đến 18:10 (12 giờ), rồi cộng thêm 15 phút thành 12 giờ 15 phút.', en: 'Jump whole hours 6:10 → 18:10 (12 h), then add 15 min to get 12 h 15 min.' } },
           { id: 's3dl-r3', front: { vi: 'Khi trừ 17:15 − 6:40 mà 15 phút nhỏ hơn 40 phút, ta làm sao?', en: 'How do you subtract 17:15 − 6:40 when 15 min is less than 40 min?' },
             back: { vi: 'Mượn 1 giờ = 60 phút để đổi 17:15 thành 16 giờ 75 phút, rồi trừ được 10 giờ 35 phút.', en: 'Borrow 1 hour = 60 min to rewrite 17:15 as 16:75, then subtract to get 10 h 35 min.' } },
-          { id: 's3dl-r4', front: { vi: 'Biết ban ngày dài 14 giờ, làm sao tìm độ dài ban đêm trong ngày đó?', en: 'If daylight is 14 hours, how do you find nighttime length?' },
-            back: { vi: 'Một ngày đêm có 24 giờ nên ban đêm dài 24 − 14 = 10 giờ.', en: 'A full day is 24 hours, so night is 24 − 14 = 10 hours.' } },
+          { id: 's3dl-r4', front: { vi: 'Giả sử hôm nay Đà Nẵng sáng 12 giờ 45 phút, Hà Nội sáng 13 giờ 15 phút. Hà Nội sáng lâu hơn bao nhiêu phút?', en: 'Assume Da Nang has 12 h 45 min of daylight and Hanoi has 13 h 15 min. How many minutes longer is Hanoi?' },
+            back: { vi: 'Đổi 13 giờ 15 phút thành 12 giờ 75 phút rồi trừ 12 giờ 45 phút, được 30 phút.', en: 'Rewrite 13 h 15 min as 12 h 75 min, then subtract 12 h 45 min to get 30 minutes.' } },
           { id: 's3dl-r5', front: { vi: 'Nếu Mặt Trời mọc sớm hơn 15 phút và lặn muộn hơn 15 phút, ban ngày dài thêm mấy phút?', en: 'If sunrise is 15 min earlier and sunset is 15 min later, how much longer is daylight?' },
             back: { vi: 'Ban ngày dài thêm 15 + 15 = 30 phút (nửa giờ).', en: 'Daylight grows by 15 + 15 = 30 minutes (half an hour).' } }
         ]

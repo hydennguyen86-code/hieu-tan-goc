@@ -41,21 +41,20 @@
     F(64, 118, '70 dB', RED, 18, 'start') +
     /* x: 7h=78, 9h=207, 10h=271.5, 11h=336 (span 4h = 258 px); Yard: 62, 54, 84, 68 -> y = 224 - (db-30)/60*146 */
     '<polyline points="78,146 207,166 271.5,93 336,132" fill="none" stroke="' + ORANGE + '" stroke-width="3.5"/>' +
-    '<circle cx="78" cy="146" r="5" fill="' + ORANGE + '"/><circle cx="207" cy="166" r="5" fill="' + ORANGE + '"/><circle cx="271.5" cy="93" r="6" fill="' + RED + '"/><circle cx="336" cy="132" r="5" fill="' + ORANGE + '"/>' +
-    F(271.5, 84, '84', RED, 18) +
+    '<circle cx="78" cy="146" r="5" fill="' + ORANGE + '"/><circle cx="207" cy="166" r="5" fill="' + ORANGE + '"/><circle cx="271.5" cy="93" r="5" fill="' + ORANGE + '"/><circle cx="336" cy="132" r="5" fill="' + ORANGE + '"/>' +
     /* Library: 42, 38, 46, 40 */
     '<polyline points="78,195 207,205 271.5,185 336,200" fill="none" stroke="' + GREEN + '" stroke-width="3.5"/>' +
     '<circle cx="78" cy="195" r="5" fill="' + GREEN + '"/><circle cx="207" cy="205" r="5" fill="' + GREEN + '"/><circle cx="271.5" cy="185" r="5" fill="' + GREEN + '"/><circle cx="336" cy="200" r="5" fill="' + GREEN + '"/>' +
     F(78, 250, '7h', INK, 18) + F(207, 250, '9h', INK, 18) + F(271.5, 250, '10h', INK, 18) + F(336, 250, '11h', INK, 18), 282);
 
-  /* Why figure 2: Three core rules for dB & line graphs (no leaking 80 dB vs 40 dB) */
+  /* Why figure 2: Three core rules for dB & line graphs (no leaking p3 or p5) */
   var picRules = card(
     '<rect x="12" y="12" width="376" height="74" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
     B(200, 38, 'Trên 70 dB kéo dài dễ mệt, hại tai', 'Over 70 dB long-term harms ears', 18, RED) +
     '<rect x="12" y="96" width="376" height="74" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(200, 122, 'Đoạn thẳng nêu xu hướng theo giờ', 'Line graphs show hourly trends', 18, BLUE) +
     '<rect x="12" y="180" width="376" height="74" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(200, 206, 'So các vị trí ở cùng mốc giờ mới đúng', 'Compare places at the same hour', 18, ORANGE), 268);
+    B(200, 206, 'Điểm giữa hai mốc không là số đo', 'Midpoints are not measured data', 18, ORANGE), 268);
 
   /* Connect figure: Canteen line graph (8h:48, 10h:62, 12h:79, 14h:51 dB assumed) - uniform dot/label color so 12h is not visually spoiled */
   var picConnect = card(
@@ -93,12 +92,12 @@
     s += cell(245, 100, BLUE) + B(357, 140, 'Biểu đồ đoạn thẳng', 'Line graph', 18, BLUE) +
       B(357, 196, 'Theo dõi theo giờ', 'Track over time', 18, INK) +
       B(357, 252, 'Tìm đỉnh & mức tăng', 'Find peak & jump', 18, BLUE);
-    s += cell(10, 322, GREEN) + B(122, 362, 'Giảm tiếng ồn', 'Noise control', 18, GREEN) +
-      B(122, 418, 'Xa nguồn gây ồn', 'Away from source', 18, INK) +
-      B(122, 474, 'Cây xanh, rèm, tường', 'Trees, curtains', 18, GREEN);
+    s += cell(10, 322, GREEN) + B(122, 362, 'Chọn chỗ yên tĩnh', 'Pick quiet spot', 18, GREEN) +
+      B(122, 418, 'Đo đủ nhiều mốc giờ', 'Measure many hours', 18, INK) +
+      B(122, 474, 'Chọn nơi luôn < 70 dB', 'Stay under 70 dB', 18, GREEN);
     s += cell(245, 322, PURPLE) + B(357, 362, 'Tránh hiểu nhầm', 'Avoid traps', 18, PURPLE) +
       B(357, 418, 'Giữa 2 mốc ≠ số đo', 'Midpoint ≠ reading', 18, RED) +
-      B(357, 474, '80 dB ≠ 2 × 40 dB', '80 dB ≠ 2 × 40 dB', 18, RED);
+      B(357, 474, 'So cùng mốc giờ đo', 'Match hours first', 18, BLUE);
     s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
       cross(38, 569) + B(258, 572, 'Đo nhiều giờ mới chọn đúng chỗ yên!', 'Measure all hours to pick quiet!', 18, RED);
     return s + '</svg>';
@@ -110,8 +109,8 @@
   var kpLine = card(B(200, 64, 'Biểu đồ đoạn thẳng theo dõi theo giờ', 'Line graphs track change over hours', 18, BLUE) +
     B(200, 134, 'So nhiều đường tìm nơi yên ổn định', 'Compare lines to pick a quiet spot', 18, INK), 210);
   var kpTrap = card(B(200, 64, 'Điểm giữa hai mốc không phải số đo', 'Points between readings are not data', 18, PURPLE) +
-    B(200, 134, '80 dB không phải to gấp đôi 40 dB', '80 dB is not twice as loud as 40', 18, INK), 210);
-  var kpQuiet = card(B(200, 64, 'Giảm ồn: xa nguồn, cây, rèm', 'Cut noise: distance, trees, curtains', 18, GREEN) +
+    B(200, 134, 'Đoạn dốc hơn cho thấy tăng nhanh hơn', 'Steeper lines mean faster increases', 18, INK), 210);
+  var kpQuiet = card(B(200, 64, 'Đo nhiều khung giờ rồi đọc biểu đồ', 'Measure multiple hours and read graph', 18, GREEN) +
     B(200, 134, 'Đặt góc đọc sách ở nơi dưới 70 dB', 'Put reading corners well under 70 dB', 18, INK), 210);
 
   KL.registerLesson({
@@ -126,7 +125,7 @@
     terms: [
       { vi: 'đề-xi-ben (dB)', en: 'decibel (dB)', note: { vi: 'đơn vị đo độ to của âm; trên khoảng 70 dB kéo dài gây mệt và hại tai', en: 'unit of sound loudness; prolonged > 70 dB fatigues and harms ears' } },
       { vi: 'biểu đồ đoạn thẳng', en: 'line graph', note: { vi: 'biểu đồ nối các điểm dữ liệu theo thứ tự thời gian để thấy xu hướng tăng giảm', en: 'graph connecting ordered time points to show rising and falling trends' } },
-      { vi: 'chống ô nhiễm tiếng ồn', en: 'noise control', note: { vi: 'giảm nguồn âm, chắn đường truyền (tường, cây xanh, rèm) hoặc rời xa nguồn ồn', en: 'lowering sources, adding barriers (walls, trees, curtains), or increasing distance' } }
+      { vi: 'ngưỡng an toàn 70 dB', en: '70 dB guideline', note: { vi: 'mức tham chiếu để đánh giá địa điểm đủ yên tĩnh khi đo nhiều mốc giờ', en: 'reference level used across hourly readings to choose a quiet spot' } }
     ],
 
     videos: [
@@ -192,8 +191,8 @@
           { type: 'chain', title: { vi: 'So hai đường dB và ba quy tắc đọc biểu đồ', en: 'Comparing dB lines and three reading rules' }, items: [
             { svg: picLines, alt: { vi: 'Biểu đồ đoạn thẳng Sân trường (62, 54, 84, 68 dB) và Thư viện (42, 38, 46, 40 dB) với đường 70 dB.', en: 'Line graph of School yard (62, 54, 84, 68 dB) vs Library (42, 38, 46, 40 dB) with 70 dB line.' },
               text: { vi: 'Mỗi đường nối 4 mốc đo theo đúng khoảng cách thời gian, đặt cạnh đường tham chiếu **70 dB** để dễ đối chiếu.', en: 'Each line connects 4 time-spaced readings against the **70 dB** reference line for easy comparison.' } },
-            { svg: picRules, alt: { vi: 'Ba quy tắc: trên 70 dB kéo dài hại tai; biểu đồ đoạn thẳng theo dõi theo giờ; so các vị trí ở cùng mốc giờ.', en: 'Three rules: > 70 dB harms ears; line graphs track time trends; compare places at the same hour.' },
-              text: { vi: 'Độ to (dB) gắn với biên độ dao động; khi so sánh nhiều nơi cần đo cùng các mốc giờ.', en: 'Loudness (dB) tracks vibration amplitude; compare places at the same hours.' } }
+            { svg: picRules, alt: { vi: 'Ba quy tắc: trên 70 dB kéo dài hại tai; biểu đồ đoạn thẳng theo dõi theo giờ; điểm giữa hai mốc không phải số đo.', en: 'Three rules: > 70 dB harms ears; line graphs track time trends; midpoints are not measured data.' },
+              text: { vi: 'Độ to (dB) gắn với biên độ dao động; không tự suy diễn số liệu ở điểm giữa hai mốc đo.', en: 'Loudness (dB) tracks vibration amplitude; never treat midpoints between hours as readings.' } }
           ] },
           { type: 'check', question: { id: 'p7nm-c1', type: 'mcq',
             prompt: { vi: 'Trên biểu đồ Sân trường (7h: 62; 9h: 54; 10h: 84; 11h: 68 dB), có mấy mốc đo vượt ngưỡng an toàn 70 dB?', en: 'On the School yard graph (7h: 62, 9h: 54, 10h: 84, 11h: 68 dB), how many readings exceed the 70 dB safety threshold?' },
@@ -223,7 +222,7 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: độ to âm dB và ngưỡng 70 dB, biểu đồ đoạn thẳng theo giờ, giảm tiếng ồn, tránh lỗi điểm giữa và nhân đôi dB.', en: 'Four-box map: loudness dB & 70 dB limit, time line graphs, noise control, avoiding midpoint and doubling traps.' },
+          alt: { vi: 'Sơ đồ 4 ô: độ to âm dB và ngưỡng 70 dB, biểu đồ đoạn thẳng theo giờ, đo nhiều mốc chọn nơi dưới 70 dB, tránh lỗi điểm giữa và lệch giờ.', en: 'Four-box map: loudness dB & 70 dB limit, hourly line graphs, pick spots under 70 dB across hours, avoid midpoint and hour-mismatch traps.' },
           caption: { vi: 'Tóm tắt đo tiếng ồn bằng dB và đọc biểu đồ đoạn thẳng theo giờ.', en: 'Summary of measuring noise in dB and reading hourly line graphs.' }
         },
         keyPoints: [
@@ -231,10 +230,10 @@
             text: { vi: 'Độ to âm đo bằng dB; trên 70 dB kéo dài hại tai.', en: 'Loudness is measured in dB; prolonged > 70 dB harms ears.' } },
           { svg: kpLine, alt: { vi: 'Biểu đồ đoạn thẳng theo dõi xu hướng theo giờ.', en: 'Line graphs track change over hours.' },
             text: { vi: 'Biểu đồ đoạn thẳng theo dõi độ ồn theo giờ và tìm đỉnh.', en: 'Line graphs track hourly noise changes and spot peaks.' } },
-          { svg: kpTrap, alt: { vi: 'Điểm giữa hai mốc không phải số đo; 80 dB không gấp đôi 40 dB.', en: 'Midpoints are not readings; 80 dB is not twice 40 dB.' },
-            text: { vi: 'Điểm giữa không phải số đo; 80 dB không gấp đôi 40 dB.', en: 'Midpoints are not real data; 80 dB is not twice 40 dB.' } },
-          { svg: kpQuiet, alt: { vi: 'Giảm ồn bằng xa nguồn, cây xanh, rèm vải, tường.', en: 'Reduce noise via distance, trees, curtains, walls.' },
-            text: { vi: 'Giảm ồn bằng cách xa nguồn âm, trồng cây xanh, lắp rèm.', en: 'Reduce noise with distance, trees, fabric curtains, and walls.' } }
+          { svg: kpTrap, alt: { vi: 'Điểm giữa hai mốc không phải số đo; đoạn dốc hơn tăng nhanh hơn.', en: 'Midpoints are not readings; steeper lines rise faster.' },
+            text: { vi: 'Điểm giữa không phải số đo; đoạn dốc hơn cho thấy tăng nhanh hơn.', en: 'Midpoints are not real data; steeper lines show faster increases.' } },
+          { svg: kpQuiet, alt: { vi: 'Đo nhiều giờ, đọc biểu đồ và chọn nơi luôn dưới 70 dB.', en: 'Measure multiple hours, read the graph, pick spots under 70 dB.' },
+            text: { vi: 'Đo nhiều mốc giờ, đọc biểu đồ và chọn nơi luôn dưới 70 dB.', en: 'Measure multiple hours, read the graph, and pick spots under 70 dB.' } }
         ],
         links: [
           { lesson: 'p7-sound', note: { vi: 'Bài Âm thanh giải thích mối liên hệ giữa biên độ dao động, độ to (dB) và bảo vệ tai.', en: 'Sound explains how vibration amplitude determines loudness (dB) and ear safety.' } },
@@ -262,7 +261,7 @@
             prompt: { vi: 'Theo biểu đồ Nhà ăn ở trên (8h: 48 dB; 10h: 62 dB; 12h: 79 dB; 14h: 51 dB), từ 10 giờ đến 12 giờ độ ồn tăng thêm bao nhiêu dB?', en: 'From the Canteen graph above (8h: 48, 10h: 62, 12h: 79, 14h: 51 dB), how many dB does noise increase from 10h to 12h?' },
             answer: 17, tolerance: 0, unit: { vi: 'dB', en: 'dB' },
             commonErrors: [
-              { value: 31, feedback: { vi: '79 − 48 = 31 là so với 8h; đề hỏi tăng từ 10h (62 dB) lên 12h (79 dB).', en: '79 − 48 = 31 compares with 8h; compare 10h (62) to 12h (79).' } },
+              { value: 31, feedback: { vi: 'Số đó là so với mốc 8h; đề hỏi tăng từ 10h (62 dB) lên 12h (79 dB).', en: 'That compares with 8h; find the rise from 10h (62) to 12h (79).' } },
               { value: 28, feedback: { vi: '79 − 51 = 28 là mức giảm từ 12h xuống 14h.', en: '79 − 51 = 28 is the drop from 12h to 14h.' } }
             ],
             wrongFeedback: { vi: 'Lấy mức ồn lúc 12h (79 dB) trừ lúc 10h (62 dB).', en: 'Subtract 10h (62 dB) from 12h (79 dB).' },
@@ -354,8 +353,8 @@
             back: { vi: 'Biên độ dao động càng lớn thì âm phát ra càng to và số đo dB càng cao.', en: 'Larger vibration amplitude produces louder sound and a higher dB reading.' } },
           { id: 'p7nm-r3', front: { vi: 'Vì sao đo một mốc giờ duy nhất không đủ để kết luận một vị trí luôn yên tĩnh?', en: 'Why is a single-hour reading not enough to call a location quiet all day?' },
             back: { vi: 'Vì tiếng ồn thay đổi mạnh theo khung giờ (ra chơi, giờ trưa, tan học); cần đo nhiều mốc và so các vị trí ở cùng giờ.', en: 'Noise shifts sharply by hour (recess, lunch, dismissal); measure multiple hours and compare places at matching times.' } },
-          { id: 'p7nm-r4', front: { vi: 'Âm 60 dB có phải to gấp đúng 2 lần âm 30 dB không?', en: 'Is a 60 dB sound exactly twice as loud as a 30 dB sound?' },
-            back: { vi: 'Không. Số dB càng lớn âm càng to, nhưng thang dB không tăng tỉ lệ thuận kiểu nhân đôi.', en: 'No. Higher dB is louder, yet the dB scale does not scale linearly by doubling.' } },
+          { id: 'p7nm-r4', front: { vi: 'Trên biểu đồ đoạn thẳng độ ồn theo giờ (các mốc cách đều), làm sao nhận ra khung giờ tiếng ồn tăng nhanh nhất?', en: 'On an evenly spaced hourly noise line graph, how do you spot the fastest noise increase?' },
+            back: { vi: 'Tìm đoạn thẳng đi lên có độ dốc lớn nhất, tức hiệu số dB giữa hai mốc liên tiếp lớn nhất.', en: 'Find the steepest upward segment, where the dB jump between two consecutive hours is largest.' } },
           { id: 'p7nm-r5', front: { vi: 'Dựa vào biểu đồ đoạn thẳng nhiều mốc giờ, tiêu chí nào giúp chọn đúng vị trí đặt góc đọc sách?', en: 'Using a multi-hour line graph, what criterion picks the best reading-corner spot?' },
             back: { vi: 'Chọn nơi có đường biểu diễn luôn nằm thấp hơn hẳn ngưỡng 70 dB ở mọi mốc giờ, không bị đỉnh ồn giờ cao điểm.', en: 'Pick the spot whose line stays well below 70 dB at every hour with no high-peak spikes.' } }
         ]

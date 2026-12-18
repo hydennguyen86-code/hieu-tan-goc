@@ -88,7 +88,7 @@
     s += cell(10, 322, ORANGE) + B(122, 362, 'Ánh sáng & lá', 'Light & leaves', 18, ORANGE) +
       B(122, 418, 'Lá làm thức ăn', 'Leaves make food', 18, INK) +
       B(122, 474, 'Bóng râm lá to', 'Shade = wide leaf', 18, GREEN);
-    s += cell(245, 322, PURPLE) + B(357, 362, 'Chu vi ≠ diện tích', 'Peri ≠ area', 18, PURPLE) +
+    s += cell(245, 322, PURPLE) + B(357, 362, 'Chu vi khác mặt', 'Rim is not area', 18, PURPLE) +
       B(357, 418, 'Chu vi là viền mép', 'Perimeter = rim', 18, INK) +
       B(357, 474, 'Diện tích là bề mặt', 'Area = surface', 18, PURPLE);
     s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
@@ -324,7 +324,7 @@
             explain: { vi: '36 − 15 = 21 (cm²).', en: '36 − 15 = 21 cm².' } },
 
           { id: 's3la-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Trên cùng một cây, chiếc lá mọc ở tầng cành râm bên dưới thường rộng hơn lá mọc ở ngọn nhiều nắng. Khi đặt cả hai lên lưới 1 cm², ta thấy điều gì?', en: 'On the same tree, a leaf on a lower shaded branch is often wider than one at the sunny top. On a 1 cm² grid, what will you see?' },
+            prompt: { vi: 'Trên cùng một cây, ta hái một chiếc lá ở tầng cành râm bên dưới và một chiếc lá ở ngọn nhiều nắng. Khi đặt cả hai lên lưới 1 cm², điều nào thường xảy ra?', en: 'On the same tree, you pick one leaf from a lower shaded branch and one from the sunny top. Placed on a 1 cm² grid, what usually happens?' },
             options: [
               { text: { vi: 'Lá tầng râm phủ nhiều ô 1 cm² hơn', en: 'The shade leaf covers more 1 cm² squares' }, correct: true, feedback: { vi: 'Đúng! Lá tầng râm rộng hơn để bù lại ánh sáng yếu nên phủ nhiều ô 1 cm² hơn.', en: 'Right! Shaded leaves grow wider to gather scarce light, covering more cm² squares.' } },
               { text: { vi: 'Hai lá cùng cây nên phủ số ô bằng nhau', en: 'Leaves on one tree cover equal squares' }, feedback: { vi: 'Lá trên cùng một cây vẫn có diện tích khác nhau tuỳ lượng ánh sáng nhận được.', en: 'Leaves on the same tree still vary in area depending on light exposure.' } },
