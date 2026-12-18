@@ -71,8 +71,8 @@
     var current = 'unrelated';
     var seen = { unrelated: true, distant: false, close: false };
 
-    var rootEl = h('div', { className: 'wk-wrap' });
-    var ctrl = h('div', { className: 'wk-controls' });
+    var rootEl = h('div', { class: 'wk-wrap' });
+    var ctrl = h('div', { class: 'wk-controls' });
     var order = [
       { id: 'unrelated', vi: 'Không cùng huyết thống', en: 'Unrelated' },
       { id: 'distant', vi: 'Họ hàng xa (> 3 đời)', en: 'Distant (> 3 gen.)' },
@@ -81,7 +81,7 @@
     var btns = {};
     order.forEach(function (o) {
       var b = h('button', {
-        className: 'wk-btn' + (o.id === current ? ' is-active' : ''),
+        class: 'wk-btn' + (o.id === current ? ' is-active' : ''),
         type: 'button'
       }, [bi({ vi: o.vi, en: o.en }, 'span')]);
       b.addEventListener('click', function () {
@@ -102,7 +102,7 @@
         en: 'Relative risk of pairing recessive disease alleles by family relationship'
       }
     });
-    var msg = h('div', { className: 'wk-msg' });
+    var msg = h('div', { class: 'wk-msg' });
 
     rootEl.appendChild(ctrl);
     rootEl.appendChild(svg);
@@ -149,10 +149,10 @@
       msg.innerHTML = '';
       msg.appendChild(bi({ vi: item.viMsg, en: item.enMsg }, 'span'));
 
-      if (ctx && ctx.completeTask) {
-        if (seen.unrelated) ctx.completeTask('b9hg-t1');
-        if (seen.distant) ctx.completeTask('b9hg-t2');
-        if (seen.close) ctx.completeTask('b9hg-t3');
+      if (ctx && ctx.done) {
+        if (seen.unrelated) ctx.done('b9hg-t1');
+        if (seen.distant) ctx.done('b9hg-t2');
+        if (seen.close) ctx.done('b9hg-t3');
       }
     }
 

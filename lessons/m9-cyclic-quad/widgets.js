@@ -81,9 +81,10 @@
     ].join('');
   }
 
-  function mount(container) {
+  function mount(container, ctx) {
     var ui = KL.ui;
     var scaleD = 1.0;
+    var sawOut = false;
 
     var wrap = ui.h('div', { class: 'kl-widget kl-widget--cyclic-quad' });
     var presetRow = ui.h('div', { style: 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;' });
@@ -104,6 +105,11 @@
     function update() {
       var q = computeQuad(scaleD);
       svgHost.innerHTML = renderSvg(q);
+      if (q.pos === 'outside') sawOut = true;
+      if (ctx && ctx.done) {
+        if (q.pos === 'inside') ctx.done('hit-in');
+        if (q.pos === 'on' && sawOut) ctx.done('hit-out');
+      }
       readout.innerHTML = '';
       var bDeg = Math.round(q.angles[1] * 10) / 10;
       var dDeg = Math.round(q.angles[3] * 10) / 10;

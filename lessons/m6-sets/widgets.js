@@ -91,7 +91,7 @@
         h('button', {
           type: 'button',
           class: 'wk-btn' + (state.mode === 'decimal' ? ' is-active' : ''),
-          onClick: function () {
+          onclick: function () {
             state.mode = 'decimal';
             render();
           }
@@ -99,7 +99,7 @@
         h('button', {
           type: 'button',
           class: 'wk-btn' + (state.mode === 'roman' ? ' is-active' : ''),
-          onClick: function () {
+          onclick: function () {
             state.mode = 'roman';
             if (state.romanN === 14 || state.romanN === 19) state.sawRoman = true;
             sync();
@@ -143,7 +143,7 @@
           return h('button', {
             type: 'button',
             class: 'wk-btn' + (state.selectedPos === c.pos ? ' is-active' : ''),
-            onClick: function () {
+            onclick: function () {
               state.selectedPos = c.pos;
               state.inspected = true;
               sync();
@@ -159,7 +159,7 @@
           h('button', {
             type: 'button',
             class: 'wk-btn',
-            onClick: function () {
+            onclick: function () {
               var minD = selIdx === 0 ? 1 : 0;
               state.digits[selIdx] = state.digits[selIdx] > minD ? state.digits[selIdx] - 1 : 9;
               state.changedDigit = true;
@@ -170,7 +170,7 @@
           h('button', {
             type: 'button',
             class: 'wk-btn',
-            onClick: function () {
+            onclick: function () {
               state.digits[selIdx] = state.digits[selIdx] < 9 ? state.digits[selIdx] + 1 : (selIdx === 0 ? 1 : 0);
               state.changedDigit = true;
               sync();
@@ -203,7 +203,7 @@
             max: 30,
             step: 1,
             value: state.romanN,
-            onInput: function (e) {
+            oninput: function (e) {
               state.romanN = Number(e.target.value);
               if (state.romanN === 14 || state.romanN === 19) state.sawRoman = true;
               sync();
@@ -215,7 +215,7 @@
           return h('button', {
             type: 'button',
             class: 'wk-btn' + (state.romanN === v ? ' is-active' : ''),
-            onClick: function () {
+            onclick: function () {
               state.romanN = v;
               if (v === 14 || v === 19) state.sawRoman = true;
               sync();

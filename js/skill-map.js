@@ -31,7 +31,11 @@
     S('p7-magnet-poles', 'p7-magnet', 'cực và vật liệu bị nam châm hút', 'magnetic poles and materials', 'c-gap p-two-s p-two-arrows p-break p-materials a-fridge a-order a-safe'),
     S('p7-magnet-field', 'p7-magnet', 'đọc từ trường và dùng la bàn', 'interpreting magnetic fields and compasses', 'c-earth p-distance p-compass-end p-move p-lines a-hike a-earth a-own'),
     S('p7-em-design', 'p7-electromagnet', 'cấu tạo và độ mạnh của nam châm điện', 'electromagnet design and strength', 'c-off p-turns p-cells p-core p-error p-double p-core-class a-crane a-bell a-safe a-order a-own p7-em-chk-whatif-weak-cell'),
-    S('p7-em-poles', 'p7-electromagnet', 'xác định và đổi cực nam châm điện', 'finding and reversing electromagnet poles', 'c-needle p-flip p-connect a-compass')
+    S('p7-em-poles', 'p7-electromagnet', 'xác định và đổi cực nam châm điện', 'finding and reversing electromagnet poles', 'c-needle p-flip p-connect a-compass'),
+    S('p7-et-ratio', 'p7-electromagnet-turns', 'số ghim tỉ lệ thuận gần đúng với số vòng dây', 'clips roughly proportional to coil turns', 'p7et-c1 p7et-p1 p7et-p2 p7et-p4 p7et-a1 p7et-a2'),
+    S('p7-et-limits', 'p7-electromagnet-turns', 'giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm', 'where proportion stops, and lab safety', 'p7et-c2 p7et-p3 p7et-p5 p7et-a3'),
+    S('p7-cw-compass', 'p7-compass-walk', 'đọc la bàn đúng, tránh sắt và nam châm', 'reading a compass away from iron and magnets', 'p7cw-c1 p7cw-p5 p7cw-a3'),
+    S('p7-cw-triangle', 'p7-compass-walk', 'quan hệ ba cạnh tam giác trên đường đi', 'triangle side rules on a walking route', 'p7cw-c2 p7cw-p1 p7cw-p2 p7cw-p3 p7cw-p4 p7cw-a1 p7cw-a2')
   ];
   var hoa = [
     S('c7-atom-parts', 'c7-atom', 'đếm hạt và giải thích nguyên tử trung hòa', 'counting particles and explaining neutral atoms', 'c-count c-oxygen p-neutral p-error c7-at-err-neutron-element p-neutron c7-at-whatif-add-proton p-aluminium a-balloon a-carbon a-atom-shell-sort'),
@@ -209,7 +213,7 @@
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
     'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2' }),
     'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2' }),
-    'luyen-on-ly7-tu': T({ 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
+    'luyen-on-ly7-tu': T({ 'p7-cw-compass': 'p7-cw-compass-de1 p7-cw-compass-de2', 'p7-cw-triangle': 'p7-cw-triangle-de1 p7-cw-triangle-de2', 'p7-et-ratio': 'p7-et-ratio-de1 p7-et-ratio-de2', 'p7-et-limits': 'p7-et-limits-de1 p7-et-limits-de2', 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
 
   /* "Con đang ở đâu?": per course, the clusters asked first (in this order), each with the skills it checks. A cluster is used only if
@@ -765,6 +769,8 @@
     S('p6-ms-tool', 'p6-measuring', 'chọn dụng cụ đo theo giới hạn đo và độ chia nhỏ nhất', 'choosing measuring tools by range and smallest division', 'c-ruler c-dial c-thermo p-units p-dcnn'),
     S('p6-ms-read', 'p6-measuring', 'đọc đúng số đo, đặt mắt thẳng góc và tránh sai số vạch 0', 'reading scales accurately without parallax or zero error', 'p-error p-eye p-zero p-steps p-hand p-short-ruler'),
     S('p6-ms-apply', 'p6-measuring', 'vận dụng đo khối lượng, nhiệt độ và chiều dài trong đời sống', 'applying measurement to mass, temperature and length', 'a-egg a-fever a-door a-tape'),
+    S('p6-tm-convert', 'p6-time', 'đổi đơn vị thời gian theo hệ 60', 'converting time units in base 60', 'p6tm-c1 p6tm-p1 p6tm-p6 p6tm-a2 p6tm-a3'),
+    S('p6-tm-measure', 'p6-time', 'chọn đồng hồ, hiệu chỉnh về 0 và đọc đồng hồ bấm giây', 'choosing a clock, zeroing and reading a stopwatch', 'p6tm-c2 p6tm-p2 p6tm-p3 p6tm-p4 p6tm-p5 p6tm-a1'),
     S('p6-sp-force', 'p6-spring', 'tác dụng của lực, lực tiếp xúc và không tiếp xúc', 'effects of forces, contact and non-contact forces', 'c-contact p-effect p-contact p-error p-three'),
     S('p6-sp-scale', 'p6-spring', 'lực kế, biểu diễn vectơ lực và độ giãn lò xo', 'spring scales, force arrows and spring stretch', 'c-scale c-dl p-read p-arrow p-limit p-order'),
     S('p6-sp-apply', 'p6-spring', 'vận dụng tính đàn hồi lò xo để đo khối lượng', 'applying spring elasticity to measure mass', 'a-apple a-marks a-overload a-elastic'),
@@ -787,6 +793,8 @@
     S('p6-mm-microscope', 'p6-magnifier-microscope', 'cấu tạo và cách dùng kính hiển vi', 'parts and use of a microscope', 'p6mm-p1 p6mm-p2 p6mm-p3 p6mm-p4 p6mm-p5 p6mm-a2 p6mm-a3')
   ];
   var hoa6 = [
+    S('c6-sb-objects', 'c6-substances', 'vật thể tự nhiên, nhân tạo, vật sống, vật không sống và chất', 'natural and man-made objects, living things and substances', 'c6sb-c1 c6sb-p1 c6sb-p2 c6sb-p6 c6sb-a1'),
+    S('c6-sb-props', 'c6-substances', 'phân biệt tính chất vật lí và tính chất hoá học', 'telling physical from chemical properties', 'c6sb-c2 c6sb-p3 c6sb-p4 c6sb-p5 c6sb-a2 c6sb-a3'),
     S('c6-st-props', 'c6-states', 'đặc điểm ba thể rắn, lỏng, khí và tính nén được', 'properties of solids, liquids and gases', 'c-pump p-states p-syringe p-warm-up'),
     S('c6-st-change', 'c6-states', 'nóng chảy, đông đặc, bay hơi, sôi và ngưng tụ', 'melting, freezing, evaporation, boiling and condensation', 'c-boil-temp p-bubbles p-pond p-heat-order p-names'),
     S('c6-st-apply', 'c6-states', 'giải thích hiện tượng chuyển thể trong đời sống và tạo mây', 'explaining state changes in daily life and cloud formation', 'a-glass a-washing a-clouds'),
@@ -1019,6 +1027,18 @@
     S('s3-dr-four', 's3-directions', 'bốn phương chính và phương Mặt Trời mọc, lặn', 'the four directions and where the Sun rises and sets', 'c-behind p-four p-an-sunrise p-cloudy p-dir-sort'),
     S('s3-dr-map', 's3-directions', 'xác định phương trên sơ đồ và bằng la bàn', 'finding directions on a map and with a compass', 'c-map-east p-lan-gate p-walk-east p-lake'),
     S('s3-dr-apply', 's3-directions', 'dùng Mặt Trời và sơ đồ để chỉ phương ngoài đời', 'using the Sun and maps to point directions outdoors', 'a-face-sunrise a-playground a-sunset-left p-sun-order a-own'),
+    S('s3-ss-shadow', 's3-sun-shadow', 'bóng nằm ngược phía Mặt Trời, ngắn nhất lúc trưa', 'shadows point away from the Sun, shortest at noon', 's3ss-c1 s3ss-p3 s3ss-p4 s3ss-p6 s3ss-a3'),
+    S('s3-ss-clock', 's3-sun-shadow', 'đọc giờ và so độ dài bóng theo thời gian', 'reading clocks and comparing shadow lengths over time', 's3ss-c2 s3ss-p1 s3ss-p2 s3ss-p5 s3ss-a1 s3ss-a2'),
+    S('s3-pc-count', 's3-pulse-count', 'đếm mạch 15 giây rồi nhân 4 ra nhịp mỗi phút', 'counting the pulse for 15 seconds and multiplying by 4', 's3pc-c1 s3pc-p2 s3pc-p3 s3pc-p5'),
+    S('s3-pc-table', 's3-pulse-count', 'đọc bảng nhịp tim, so sánh trước và sau khi chạy', 'reading a heart-rate table, before and after running', 's3pc-c2 s3pc-p1 s3pc-p4 s3pc-a1 s3pc-a2 s3pc-a3'),
+    S('s3-sh-hours', 's3-sleep-hours', 'tính số giờ ngủ qua nửa đêm', 'counting hours of sleep across midnight', 's3sh-c1 s3sh-p1 s3sh-p2 s3sh-p3 s3sh-p4 s3sh-a1 s3sh-a2'),
+    S('s3-sh-enough', 's3-sleep-hours', 'ngủ đủ 9–12 giờ giúp não nghỉ ngơi', 'sleeping 9–12 hours lets the brain rest', 's3sh-c2 s3sh-p5 s3sh-a3'),
+    S('s3-ct-read', 's3-climate-temps', 'đọc nhiệt kế, tính hơn kém độ C', 'reading thermometers and temperature differences', 's3ct-c1 s3ct-p2 s3ct-p3 s3ct-p4 s3ct-a1 s3ct-a2'),
+    S('s3-ct-zones', 's3-climate-temps', 'xếp đới nóng, ôn hoà, lạnh theo nhiệt độ', 'ordering hot, temperate and cold zones by temperature', 's3ct-c2 s3ct-p1 s3ct-p5 s3ct-a3'),
+    S('s3-bb-money', 's3-breakfast-budget', 'cộng tiền suất ăn và tính tiền thừa', 'adding meal prices and working out change', 's3bb-c2 s3bb-p2 s3bb-p3 s3bb-p4 s3bb-a1 s3bb-a2'),
+    S('s3-bb-groups', 's3-breakfast-budget', 'chọn bữa sáng đủ nhóm chất trong số tiền có', 'choosing a balanced breakfast within budget', 's3bb-c1 s3bb-p1 s3bb-p5 s3bb-a3'),
+    S('s3-mh-numbers', 's3-mountain-heights', 'so sánh, làm tròn, tính hơn kém độ cao', 'comparing, rounding and subtracting heights', 's3mh-c2 s3mh-p2 s3mh-p3 s3mh-p4 s3mh-a1 s3mh-a2'),
+    S('s3-mh-landforms', 's3-mountain-heights', 'phân biệt núi, đồi, đồng bằng', 'telling mountains, hills and plains apart', 's3mh-c1 s3mh-p1 s3mh-p5 s3mh-a3'),
     S('s3-fs-hazard', 's3-fire-safety', 'nhận ra đồ vật, việc làm dễ gây cháy trong nhà', 'spotting things at home that can start a fire', 's3fs-p1 s3fs-p2 s3fs-a1 s3fs-a-connect'),
     S('s3-fs-escape', 's3-fire-safety', 'thoát nạn khi có khói, cháy và gọi 114', 'escaping smoke and fire and calling 114', 's3fs-c1 s3fs-c2 s3fs-p3 s3fs-p4 s3fs-p5 s3fs-p6 s3fs-a2 s3fs-a3 s3fs-a4'),
     S('s3-hh-mosquito', 's3-home-hygiene', 'dọn nước đọng để không có lăng quăng, muỗi', 'clearing standing water so mosquitoes cannot breed', 's3hh-c1 s3hh-p1 s3hh-p5 s3hh-a1'),
