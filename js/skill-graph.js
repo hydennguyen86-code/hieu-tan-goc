@@ -130,7 +130,28 @@
     /* TN&XH 3 with Toán 3 */
     E('s3-bb-money', 'mo-change'),
     E('s3-ct-read', 'ms-unit'),
-    E('s3-dr-four', 's3-dn-spin')
+    E('s3-dr-four', 's3-dn-spin'),
+    /* ---- Phòng thử PT-1…PT-3 (18/12/2026): base → the lab's skill, the lab's skill → where it is used. Each reason is a summary
+     * note of one of the two lessons. Left out on purpose (no note says it): fr-compare ← md-meaning, ck-dur ← md-rem,
+     * tri-ineq ← ang-pair, m4-fr-def ← fr-compare, s3-cz-* ← s3-dn-spin, ch-make ← dt-calc, p7-reflect-law ← p7-shadow
+     * (p7-reflect-law ← p7-light-beam already says it). ---- */
+    E('tm-scale', 'md-meaning'),
+    E('ts-plan', 'tm-scale'),
+    E('mo-change', 'md-meaning'),
+    E('s3-ss-shadow', 's3-dr-four'),
+    E('s3-ss-clock', 'ck-read'),
+    E('s3-sh-hours', 'ck-dur'),
+    E('prob-value', 'ch-make'),
+    E('par-test', 'ang-pair'),
+    E('thm-proof', 'par-test'),
+    E('m8-pa-props', 'par-test'),
+    E('p7-speed-graph', 'm5-sp-calc'),
+    E('p7-echo', 'p7-reflect-law'),
+    E('b7-ps-factors', 'p7-shadow'),
+    E('c7-formula-build', 'c7-bond-model'),
+    E('c7-formula-build', 'c7-element-table'),
+    E('p8-ch-transfer', 'c7-atom-parts'),
+    E('p8-cr-dir', 'c7-atom-parts')
   ];
 
   function skill(id) { return KL.today && KL.today.skill ? KL.today.skill(id) : null; }
