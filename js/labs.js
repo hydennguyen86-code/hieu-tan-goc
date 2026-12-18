@@ -118,6 +118,14 @@
     return e;
   }
 
+  /** What a control changes, in one short line: "Đổi: … (giới hạn), đơn vị … · Giữ nguyên: … · Quan hệ: …". */
+  function specLine(sp) {
+    function part(k) { return sp[k] || B('', ''); }
+    var c = part('change'), u = part('unit'), r = part('range'), k = part('keep'), q = part('rule');
+    return B('Đổi: ' + c.vi + (r.vi ? ' (' + r.vi + ')' : '') + (u.vi ? ', đơn vị ' + u.vi : '') + (k.vi ? ' · Giữ nguyên: ' + k.vi : '') + (q.vi ? ' · Quan hệ: ' + q.vi : ''),
+      'Change: ' + c.en + (r.en ? ' (' + r.en + ')' : '') + (u.en ? ', unit ' + u.en : '') + (k.en ? ' · Kept: ' + k.en : '') + (q.en ? ' · Rule: ' + q.en : ''));
+  }
+
   function svgBox(markup, alt, cls) {
     var box = h('div.lab-pic' + (cls ? '.' + cls : ''));
     box.innerHTML = markup;
@@ -168,6 +176,7 @@
         function set(x) { s.values[c.id] = x; s.tried = true; save(); draw(); }
         wrap.appendChild(bi(c.label, 'label', 'lab-label'));
         wrap.lastChild.setAttribute('for', 'lab-' + c.id);
+        if (c.spec) wrap.appendChild(bi(specLine(c.spec), 'p', 'lab-spec'));
         var row = h('div.lab-row');
         if (c.kind === 'range') {
           row.appendChild(h('button.lab-step-btn', { type: 'button', 'aria-label': name + ' −', 'data-dec': c.id, disabled: idx <= 0 ? true : null, onclick: function () { set(c.values[idx - 1]); focus('[data-dec="' + c.id + '"]'); } }, '−'));
@@ -254,5 +263,5 @@
   }
 
   KL.labs = { define: define, get: get, all: all, state: state, progress: progress, render: render, record: record,
-    deal: deal, order: order, answer: answer, random: Math.random };
+    deal: deal, order: order, answer: answer, specLine: specLine, random: Math.random };
 })(typeof window !== 'undefined' ? window : globalThis);

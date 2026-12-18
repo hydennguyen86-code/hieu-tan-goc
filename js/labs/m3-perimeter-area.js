@@ -57,7 +57,9 @@
       title: B('Đổi chiều rộng khu vườn', 'Change the width of the garden'),
       keep: B('Giữ nguyên 16 m hàng rào: chiều dài = 8 − chiều rộng.', 'Keep the 16 m of fence: length = 8 − width.'),
       controls: [{ id: 'w', kind: 'range', label: B('Chiều rộng (m)', 'Width (m)'), values: [1, 2, 3, 4], start: 2,
-        text: function (w) { return B(w + ' m', w + ' m'); } }],
+        text: function (w) { return B(w + ' m', w + ' m'); },
+        spec: { change: B('chiều rộng', 'the width'), unit: B('mét', 'metres'), range: B('số nguyên từ 1 đến 4', 'whole numbers 1 to 4'),
+          keep: B('hàng rào 16 m', '16 m of fence'), rule: B('dài = 8 − rộng, diện tích = dài × rộng', 'length = 8 − width, area = length × width') } }],
       draw: function (v) {
         var w = v.w, len = 8 - w, cell = 40;
         return svg(400, 50 + 4 * cell + 10, garden(64, 46, len, w, cell, { fill: '#cfe9bd' }));
@@ -101,8 +103,8 @@
         question: B('Sân B nhiều hàng hơn mà lại ít gạch hơn. Vì sao?', 'Yard B has more rows but fewer tiles. Why?'),
         options: [
           { text: B('Mỗi hàng của sân B ít viên hơn: 3 viên so với 4 viên', 'Each row of yard B has fewer tiles: 3, not 4') },
-          { text: B('Gạch ở sân B to hơn', 'The tiles in yard B are bigger'), hint: B('Đề nói hai sân dùng cùng một loại gạch.', 'Both yards use the same tiles.') },
-          { text: B('Sân B có khe giữa các viên gạch', 'Yard B has gaps between tiles'), hint: B('Đề nói lát kín, không có khe.', 'They are fully covered, with no gaps.') }
+          { text: B('Gạch ở sân B to hơn: 1 viên phủ 2 ô', 'The tiles in yard B are bigger: 1 tile covers 2 squares'), hint: B('Đề nói hai sân dùng cùng một loại gạch.', 'Both yards use the same tiles.') },
+          { text: B('Sân B chừa trống 1 hàng, không lát', 'Yard B leaves 1 row bare'), hint: B('Đề nói lát kín, không có khe.', 'They are fully covered, with no gaps.') }
         ], correct: 0,
         proof: B('Số viên = số hàng × số viên mỗi hàng. Nhiều hàng hơn mà mỗi hàng ít viên hơn thì chưa chắc nhiều viên hơn.',
           'Tiles = rows × tiles per row. More rows with fewer tiles in each row is not always more tiles.') }
