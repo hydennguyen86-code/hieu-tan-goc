@@ -333,3 +333,48 @@ test('teacher activities: the judgement choices are dealt per learner, so "Wrong
     assert.ok(at.size >= 2, lab.id + ': the right judgement moves between learners');
   });
 });
+
+/* LUAT-PHONG-THU 18: the form of the options never points at the answer (vi and en, predict and every new question).
+ *  - an explaining bracket "(lấy 1010 trừ 940)" sits on every option or on none (a formula like Ca(SO₄)₂ has no space inside);
+ *  - the right option is never the odd one out: not the only one with a calculation or a reason ("vì", "because", "since"),
+ *    nor the only one without, when all the others have it;
+ *  - its length stays between half the shortest and twice the longest of the others.
+ * The reason a wrong option is wrong goes in its hint. */
+test('no answer leak through the form of the options: brackets, calculations, reasons, length', () => {
+  const { KL } = env();
+  const PAR = /\([^()]*\s[^()]*\)/, CALC = /\d\s*[−+×:=<>]\s*\d|\d\s+-\s+\d|\d\s*!=\s*\d/;
+  const WHY = { vi: /(^|[\s,])vì\s/i, en: /\b(because|since)\b/i };
+  KL.labs.all().forEach((lab) => {
+    const sets = [[lab.id + '/predict', lab.predict.options, lab.predict.answer]]
+      .concat(lab.transfer.map((q) => [q.id, q.options.map((o) => o.text), q.correct]));
+    sets.forEach(([where, texts, right]) => ['vi', 'en'].forEach((l) => {
+      const n = texts.filter((t) => PAR.test(t[l])).length;
+      assert.ok(n === 0 || n === texts.length, where + ' (' + l + '): ' + n + ' of ' + texts.length + ' options have an explaining "(…)"');
+      [['a calculation', CALC], ['a reason', WHY[l]]].forEach(([what, re]) => {
+        const has = texts.map((t) => re.test(t[l])), m = has.filter(Boolean).length;
+        assert.ok(!(has[right] && m === 1), where + ' (' + l + '): only the right option has ' + what);
+        assert.ok(!(!has[right] && texts.length > 2 && m === texts.length - 1), where + ' (' + l + '): every wrong option has ' + what + ', the right one not');
+      });
+      const len = texts.map((t) => t[l].length), others = len.filter((_, i) => i !== right);
+      assert.ok(len[right] <= 2 * Math.max(...others) && len[right] >= 0.5 * Math.min(...others), where + ' (' + l + '): the right option stands out by length ' + len.join(','));
+    }));
+  });
+});
+
+/* LUAT-PHONG-THU 20: every line of text in a picture (the English line too) sits inside the picture, nothing cut at an edge. */
+test('every picture: no text line cut at the top or bottom edge', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => {
+    const pics = [['base', lab.base.draw()]];
+    lab.model.controls.reduce((acc, c) => acc.flatMap((v) => c.values.map((x) => Object.assign({}, v, { [c.id]: x }))), [{}])
+      .forEach((v) => pics.push([JSON.stringify(v), lab.model.draw(v)]));
+    lab.transfer.forEach((q) => { if (q.draw) pics.push([q.id, q.draw()]); });
+    pics.forEach(([where, svg]) => {
+      const H = +svg.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1];
+      [...svg.matchAll(/<text\b([^>]*)>([^<]*)</g)].forEach((m) => {
+        const y = +((m[1].match(/\by="(-?[\d.]+)"/) || [])[1]), fs = +((m[1].match(/font-size="([\d.]+)"/) || [])[1] || 16);
+        if (!isNaN(y)) assert.ok(y + 0.2 * fs <= H && y - 0.8 * fs >= 0, lab.lesson + ' ' + where + ': "' + m[2] + '" at y ' + y + ' is cut (height ' + H + ')');
+      });
+    });
+  });
+});

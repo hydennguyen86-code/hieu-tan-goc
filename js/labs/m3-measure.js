@@ -200,7 +200,7 @@
           'What is the fewest number of 200 ml cups needed to fill a 2-liter bottle?'),
         options: [
           { text: B('10 cốc', '10 cups') },
-          { text: B('5 cốc (chỉ mới đầy chai 1 lít)', '5 cups (fills only a 1-liter bottle)'),
+          { text: B('5 cốc', '5 cups'),
             hint: B('5 × 200 = 1 000 ml, mới bằng 1 lít thôi. Chai lần này đựng tới 2 lít (2 000 ml)!',
               '5 × 200 = 1,000 ml, which is only 1 liter. This bottle holds 2 liters (2,000 ml)!') },
           { text: B('20 cốc', '20 cups'),
@@ -240,7 +240,7 @@
           'A 1-liter pitcher already holds 350 ml of water. How many more milliliters are needed to fill it?'),
         options: [
           { text: B('650 ml', '650 ml') },
-          { text: B('750 ml (quên nhớ khi trừ hàng trăm)', '750 ml (forgetting to borrow in the hundreds place)'),
+          { text: B('750 ml', '750 ml'),
             hint: B('Thử cộng ngược lại: 350 + 750 bằng bao nhiêu ml? Có vượt quá 1 000 ml không?',
               'Check by adding back: what is 350 + 750 ml? Does it exceed 1,000 ml?') },
           { text: B('349 ml', '349 ml'),

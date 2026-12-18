@@ -176,10 +176,10 @@
           'Minh writes: 29 ÷ 5 = 4 (remainder 9). What is Minh\'s mistake?'),
         options: [
           { text: B('Số dư 9 lớn hơn số chia 5', 'Remainder 9 is greater than divisor 5') },
-          { text: B('Vì 4 × 5 + 9 không bằng 29', 'Because 4 × 5 + 9 does not equal 29'),
+          { text: B('4 × 5 + 9 không bằng 29', '4 × 5 + 9 does not equal 29'),
             hint: B('Thử cộng lại: 4 × 5 = 20, rồi 20 + 9 bằng mấy? Phép thử lại đó vẫn ra 29, nhưng còn quy tắc nào của số dư?',
               'Check: 4 × 5 = 20, and 20 + 9 equals 29. What other rule must every remainder follow?') },
-          { text: B('Vì 29 chia hết cho 5, không có dư', 'Because 29 is divisible by 5 with zero remainder'),
+          { text: B('29 chia hết cho 5, không có dư', '29 is divisible by 5 with zero remainder'),
             hint: B('Các số chia hết cho 5 có chữ số tận cùng là 0 hoặc 5. Số 29 tận cùng bằng 9 nên có chia hết cho 5 không?',
               'Numbers divisible by 5 end in 0 or 5. Does 29 divide evenly by 5?') }
         ],

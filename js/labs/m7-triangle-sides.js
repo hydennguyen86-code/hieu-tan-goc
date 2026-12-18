@@ -229,7 +229,7 @@
           'Which set of three lengths below can form a triangle?'),
         options: [
           { text: B('5 cm, 6 cm và 10 cm', '5 cm, 6 cm, and 10 cm') },
-          { text: B('5 cm, 6 cm và 11 cm (tổng hai cạnh bằng cạnh kia)', '5 cm, 6 cm, and 11 cm (sum equals third side)'),
+          { text: B('5 cm, 6 cm và 11 cm', '5 cm, 6 cm, and 11 cm'),
             hint: B('Khi 5 + 6 đúng bằng 11, hai cạnh ngắn duỗi thẳng vừa khít cạnh 11 cm. Như vậy có tạo được góc nhô lên không?',
               'When 5 + 6 equals 11 exactly, the two shorter sticks lie flat along the 11 cm stick. Can they lift to form a corner?') },
           { text: B('4 cm, 5 cm và 10 cm', '4 cm, 5 cm, and 10 cm'),
@@ -249,10 +249,10 @@
           'Two sides of a triangle measure 4 cm and 9 cm. Which length below can be the third side?'),
         options: [
           { text: B('8 cm', '8 cm') },
-          { text: B('5 cm (bằng hiệu 9 trừ 4)', '5 cm (equal to 9 minus 4)'),
+          { text: B('5 cm', '5 cm'),
             hint: B('Nếu cạnh thứ ba là 5 cm thì 4 + 5 đúng bằng 9: ba đoạn có tạo được đỉnh tam giác không hay bị bẹp thẳng hàng?',
               'If the third side is 5 cm, then 4 + 5 equals 9 exactly: do the segments form a triangle or collapse flat?') },
-          { text: B('13 cm (bằng tổng 9 cộng 4)', '13 cm (equal to 9 plus 4)'),
+          { text: B('13 cm', '13 cm'),
             hint: B('Cạnh thứ ba phải nhỏ hơn hẳn tổng 4 + 9 chứ không được bằng.',
               'The third side must be strictly less than 4 + 9, not equal to it.') },
           { text: B('15 cm', '15 cm'),
@@ -269,7 +269,7 @@
           'Nam says: "Any three sticks of different lengths, each shorter than 10 cm, always form a triangle." Which triple proves Nam wrong?'),
         options: [
           { text: B('2 cm, 3 cm và 8 cm', '2 cm, 3 cm, and 8 cm') },
-          { text: B('4 cm, 5 cm và 7 cm (cả ba đều dưới 10 cm)', '4 cm, 5 cm, and 7 cm (all under 10 cm)'),
+          { text: B('4 cm, 5 cm và 7 cm', '4 cm, 5 cm, and 7 cm'),
             hint: B('Kiểm tra tổng hai cạnh ngắn: 4 + 5 = 9 lớn hơn 7 nên bộ này vẫn ghép được tam giác, không bác bỏ được câu của Nam.',
               'Check the two shorter sides: 4 + 5 = 9 > 7, so this triple forms a triangle and does not refute Nam.') },
           { text: B('3 cm, 4 cm và 12 cm', '3 cm, 4 cm, and 12 cm'),

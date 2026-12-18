@@ -51,5 +51,6 @@ test('p7-braking: đáp án câu tự giải tính lại độc lập', () => {
 
   // xp-bk-obstacle: 54 km/h = 15 m/s; 1 s -> 15 m < 25 m; 2 s -> 30 m > 25 m
   assert.ok((54 / 3.6) * 1 < 25 && (54 / 3.6) * 2 > 25);
-  assert.ok(byId['xp-bk-obstacle'].options[byId['xp-bk-obstacle'].correct].text.vi.includes('30 m > 25 m'));
+  assert.ok(byId['xp-bk-obstacle'].proof.vi.includes('15 × 2 = 30 m (> 25 m)') && byId['xp-bk-obstacle'].proof.vi.includes('15 × 1 = 15 m (< 25 m)'));
+  assert.ok(byId['xp-bk-obstacle'].options[byId['xp-bk-obstacle'].correct].text.vi.includes('nhìn điện thoại'));
 });

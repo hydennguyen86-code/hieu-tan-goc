@@ -192,7 +192,7 @@
           'A point lamp is 120 cm from a screen. An 8 cm card is placed parallel to the screen, 30 cm from the lamp. How tall is its shadow?'),
         options: [
           { text: B('32 cm', '32 cm') },
-          { text: B('24 cm (lấy 8 nhân 3 vì chỉ tính khoảng bìa – màn)', '24 cm (multiplying 8 by 3 using only card-to-screen distance)'),
+          { text: B('24 cm', '24 cm'),
             hint: B('Tỉ số đồng dạng tính từ đèn tới màn (120 cm) chia cho khoảng cách từ đèn tới bìa (30 cm), không phải khoảng bìa – màn.',
               'The similar-triangle ratio is lamp-to-screen (120 cm) divided by lamp-to-card (30 cm), not card-to-screen.') },
           { text: B('16 cm', '16 cm'),

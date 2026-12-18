@@ -166,7 +166,7 @@
           'Binh has 6 flowers. Mai has 2 times as many flowers as Binh, and Lan has 2 more flowers than Binh. How many more flowers does Mai have than Lan?'),
         options: [
           { text: B('4 bông hoa', '4 flowers') },
-          { text: B('0 bông hoa (vì hai bạn có số hoa bằng nhau)', '0 flowers (because both have the same number)'),
+          { text: B('0 bông hoa', '0 flowers'),
             hint: B('Mai là «gấp 2 lần» nên dùng phép nhân (6 × 2), còn Lan là «nhiều hơn 2 bông» nên dùng phép cộng (6 + 2). Hai kết quả có bằng nhau không?',
               'Mai is "2 times" (6 × 2), while Lan is "2 more" (6 + 2). Are those two results equal?') },
           { text: B('6 bông hoa', '6 flowers'),
@@ -189,9 +189,9 @@
           { text: B('Số 2', 'The number 2'),
             hint: B('Thử tính với số 2: 2 × 2 = 4 và 2 + 2 = 4. Hai kết quả đang bằng nhau nên số 2 không bác bỏ được lời của Hùng.',
               'Check 2: 2 × 2 = 4 and 2 + 2 = 4. Since they match, 2 does not disprove Hung.') },
-          { text: B('Không có số nào, vì Hùng nói đúng với mọi số', 'No number, because Hung is right for every number'),
-            hint: B('Thử thay một số khác 2 (chẳng hạn 5) vào cả hai phép tính: gấp lên 2 lần so với thêm 2 có còn bằng nhau không?',
-              'Try a number other than 2 (such as 5) in both operations: do multiplying by 2 and adding 2 still match?') }
+          { text: B('Không có số nào', 'No number'),
+            hint: B('Thử thay một số khác 2 (chẳng hạn 3) vào cả hai phép tính: gấp lên 2 lần so với thêm 2 có còn bằng nhau không?',
+              'Try a number other than 2 (such as 3) in both operations: do multiplying by 2 and adding 2 still match?') }
         ],
         correct: 0,
         proof: B('Với số 5: gấp lên 2 lần được 5 × 2 = 10. Thêm 2 được 5 + 2 = 7. Vì 10 khác 7 nên câu nói «lúc nào cũng bằng nhau» của Hùng là sai.',
@@ -203,7 +203,7 @@
           'A ribbon is 24 m long. If its length is reduced by a factor of 4, how many meters long is it now?'),
         options: [
           { text: B('6 m', '6 m') },
-          { text: B('20 m (lấy 24 trừ đi 4)', '20 m (subtracting 4 from 24)'),
+          { text: B('20 m', '20 m'),
             hint: B('24 − 4 là «bớt đi 4 m». Còn đề bài nói «giảm đi 4 lần» thì dùng phép chia hay phép trừ?',
               '24 - 4 means "4 m shorter". When a problem says "reduced by a factor of 4", do you divide or subtract?') },
           { text: B('96 m', '96 m'),

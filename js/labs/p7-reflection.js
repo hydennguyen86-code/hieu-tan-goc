@@ -180,7 +180,7 @@
           'A light ray strikes a flat mirror at 50° to the mirror surface. What is the angle of reflection i\'?'),
         options: [
           { text: B('40°', '40°') },
-          { text: B('50° (lấy luôn góc tạo với mặt gương)', '50° (using the angle to the mirror directly)'),
+          { text: B('50°', '50°'),
             hint: B('Góc tới i đo từ tia tới đến pháp tuyến (vuông góc với gương), không đo từ mặt gương. Hãy lấy 90° trừ 50°.',
               'Angle i is measured from the normal (90° to the mirror), not from the mirror itself. Subtract 50° from 90°.') },
           { text: B('130°', '130°'),
@@ -200,7 +200,7 @@
           'The angle between the incident ray and the reflected ray is 80°. What is the incident angle i?'),
         options: [
           { text: B('40°', '40°') },
-          { text: B('80° (bằng đúng góc giữa hai tia)', '80° (equal to the angle between both rays)'),
+          { text: B('80°', '80°'),
             hint: B('Pháp tuyến nằm chính giữa chia đôi góc giữa tia tới và tia phản xạ thành hai góc bằng nhau là i và i\'.',
               'The normal bisects the angle between the incident and reflected rays into two equal angles, i and i\'.') },
           { text: B('10°', '10°'),
@@ -220,13 +220,13 @@
           'How must you aim a light ray so the reflected ray bounces straight back along the incident path?'),
         options: [
           { text: B('Vuông góc với mặt gương (i = 0°)', 'Perpendicular to the mirror (i = 0°)') },
-          { text: B('Hợp với mặt gương góc 45° để hai góc bằng nhau', 'At 45° to the mirror so both angles match'),
+          { text: B('Hợp với mặt gương góc 45° (i = 45°)', 'At 45° to the mirror (i = 45°)'),
             hint: B('Khi chiếu góc 45°, tia phản xạ cũng lệch 45° sang phía bên kia pháp tuyến nên tạo với tia tới góc 90°, không quay ngược lại.',
               'At 45°, the reflected ray leaves 45° on the other side of the normal (90° apart), rather than returning along the same path.') },
           { text: B('Song song với mặt gương (i = 90°)', 'Parallel to the mirror (i = 90°)'),
             hint: B('Tia song song với mặt gương sẽ lướt dọc theo gương chứ không dội ngược lại.',
               'A ray parallel to the mirror skims along the surface instead of bouncing back.') },
-          { text: B('Nghiêng 60° so với pháp tuyến', 'At 60° to the normal'),
+          { text: B('Nghiêng 60° so với pháp tuyến (i = 60°)', 'At 60° to the normal (i = 60°)'),
             hint: B('Khi i = 60° thì i\' = 60° ở phía bên kia pháp tuyến, hai tia tách nhau tới 120°.',
               'At i = 60°, i\' = 60° on the opposite side of the normal, so the rays are 120° apart.') }
         ],
