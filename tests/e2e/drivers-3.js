@@ -625,4 +625,53 @@ D['s3-nervous'] = async function (page) {
   await waitAll(page, 's3-nervous', ['parts', 'hot', 'ball']);
 };
 
+/* Yard clean-up: a wrong try first (the bucket into the organic bin: marked wrong, no task), then every item -> the
+ * action the pure model names. Tap an item card, then an action button. */
+D['s3-home-hygiene'] = async function (page) {
+  const m = (f, x) => page.evaluate(([f, x]) => KL.widgets['s3-home-hygiene/yard-clean'].model[f](x), [f, x]);
+  await tap(page, '[data-role="item-bucket"]'); await tap(page, '[data-role="act-organic"]');
+  if (await checked(page, 'clear-water')) throw new Error('s3-home-hygiene: a wrong bin ticked "clear-water"');
+  for (const it of await m('items')) { await tap(page, '[data-role="item-' + it + '"]'); await tap(page, '[data-role="act-' + (await m('rightAction', it)) + '"]'); }
+  await waitAll(page, 's3-home-hygiene', ['clear-water', 'sort-organic', 'clean-all']);
+};
+
+/* School tour: open each of the 4 place tabs and tap the choice the pure model calls safe (one unsafe try first). */
+D['s3-school-safety'] = async function (page) {
+  const model = (f, a, b) => page.evaluate(([f, a, b]) => JSON.parse(JSON.stringify(KL.widgets['s3-school-safety/school-tour'].model[f](a, b))), [f, a, b]);
+  const places = await model('places');
+  for (const pl of places) {
+    await tap(page, '[data-role="place-' + pl + '"]');
+    const ch = await model('choices', pl);
+    const bad = ch.find((c) => !c.safe), good = ch.find((c) => c.safe);
+    if (pl === places[0] && bad) { await tap(page, '[data-role="choice-' + bad.id + '"]'); if (await checked(page, 'safe-stairs')) throw new Error('s3-school-safety: an unsafe choice ticked a task'); }
+    await tap(page, '[data-role="choice-' + good.id + '"]');
+  }
+  await waitAll(page, 's3-school-safety', ['safe-stairs', 'safe-hygiene', 'safe-all']);
+};
+
+/* Where things come from: tap a card, then the group button the pure model names, for all 9 cards. */
+D['s3-local-production'] = async function (page) {
+  const m = (f, x) => page.evaluate(([f, x]) => KL.widgets['s3-local-production/where-from'].model[f](x), [f, x]);
+  for (const c of await m('cards')) { await tap(page, '[data-role="card-' + c + '"]'); await tap(page, '[data-role="group-' + (await m('groupOf', c)) + '"]'); }
+  await waitAll(page, 's3-local-production', ['sort-agri', 'sort-craft', 'sort-all']);
+};
+
+/* Good deeds: each of 8 cards has "Helpful" / "Avoid" buttons; one wrong tap first, then the side the model names. */
+D['s3-community-action'] = async function (page) {
+  const cards = await page.evaluate(() => KL.widgets['s3-community-action/good-deeds'].model.cards().map((c) => ({ id: c.id, good: c.good })));
+  await tap(page, '[data-role="' + (cards[0].good ? 'bad-' : 'good-') + cards[0].id + '"]');
+  for (const c of cards) await tap(page, '[data-role="' + (c.good ? 'good-' : 'bad-') + c.id + '"]');
+  await waitAll(page, 's3-community-action', ['t-good', 't-bad', 't-all']);
+};
+
+/* Heritage or nature: sort 8 places, then toggle on the 2 respectful visitor actions (one wrong action on and off first). */
+D['s3-landmarks'] = async function (page) {
+  const w = await page.evaluate(() => { const m = KL.widgets['s3-landmarks/site-sort'].model; return { places: m.places().map((p) => ({ id: p.id, kind: p.kind })), acts: m.actions().map((a) => ({ id: a.id, good: a.good })) }; });
+  for (const p of w.places) await tap(page, '[data-role="' + p.kind + '-' + p.id + '"]');
+  const bad = w.acts.find((a) => !a.good);
+  if (bad) { await tap(page, '[data-role="' + bad.id + '"]'); if (await checked(page, 't-behave')) throw new Error('s3-landmarks: a wrong action ticked "t-behave"'); await tap(page, '[data-role="' + bad.id + '"]'); }
+  for (const a of w.acts.filter((x) => x.good)) await tap(page, '[data-role="' + a.id + '"]');
+  await waitAll(page, 's3-landmarks', ['t-heritage', 't-nature', 't-behave']);
+};
+
 module.exports = D;
