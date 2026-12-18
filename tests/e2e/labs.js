@@ -5,7 +5,8 @@
  *  3. Wrong answer on the first new question: a hint about that answer, the answer itself is not shown; fixed → next question.
  *  4. Done: evidence 'hint' once; a reload or "Thử lại từ đầu" adds nothing; a re-check with another question is booked.
  *  5. A second learner goes straight through with "Xem minh họa": 'solo'; the first learner's lab is untouched.
- *  6. VI / EN / VI+EN and text 200 %: no horizontal scroll. The lesson offers the lab too.
+ *  6. VI / EN / VI+EN and text 200 %: no horizontal scroll. The lesson links the lab (exact href), also beside an older exploration.
+ *  7. The subject page ("Khám phá") offers the lab once its lesson is unlocked the usual way, and opens it.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core node tests/e2e/labs.js
  */
 'use strict';
@@ -93,7 +94,25 @@ async function run(page, grade, lesson, skill, ctl, transfer) {
   await tag.evaluate((x) => x.remove());
   await page.evaluate(() => { window.KL.store.active().unlockAll = true; window.KL.store.save(); });   // a fake learner: open the lesson directly
   await page.goto(URL + '#/lesson/' + lesson + '/hook'); await L.waitStep(page, 'hook');
-  check(!!(await page.$('[data-act="open-lab"]')) || !!(await page.$('.lesson-extra')), grade + ' 6. the lesson offers an exploration');
+  check(!!(await page.$('[data-act="open-lab"][href="#/explore/' + lesson + '"]')), grade + ' 6. the lesson links its own lab (exact href), also next to an older exploration');
+  /* 7 · the subject page offers the lab, only once its lesson is unlocked by the usual rules (no unlockAll, no URL) */
+  await newLearner(page, 'Be Tim Phong ' + grade, grade);
+  const course = await page.evaluate((id) => window.KL.courses.ofLesson(id).id, lesson);
+  const offered = async () => { await page.goto(URL + '#/home'); await page.waitForSelector('.home'); await page.click('[data-subject-tab="' + course + '"]'); await page.waitForSelector('[data-view="subject"]');
+    return page.$$eval('[data-act="subject-lab"]', (a) => a.map((x) => x.getAttribute('href'))); };
+  const locked = await page.evaluate((id) => !window.KL.mastery.isUnlocked(window.KL.store.active(), id), lesson);
+  if (locked) {
+    check(!(await offered()).includes('#/explore/' + lesson), grade + ' 7. a locked lesson\'s lab is not offered');
+    await page.evaluate((id) => { const p = window.KL.store.active();   // the prerequisites passed the usual way (a record, not unlockAll)
+      window.KL.mastery.missingPrereqs(p, id).forEach((x) => { p.lessons[x] = Object.assign(p.lessons[x] || {}, { status: 'done', passed: true, best: 100 }); });
+      window.KL.store.save(); }, lesson);
+  }
+  const hrefs = await offered();
+  check(hrefs.includes('#/explore/' + lesson), grade + ' 7. subject page offers the lab: ' + JSON.stringify(hrefs));
+  await page.click('[data-act="subject-lab"][href="#/explore/' + lesson + '"]');
+  await page.waitForSelector('[data-lab="' + lesson + '"]');
+  check(await page.evaluate(() => !window.KL.store.active().unlockAll), grade + ' 7. nothing was unlocked to get there');
+  await L.assertNoHScroll(page, 'subject labs ' + grade);
 }
 
 (async () => {
