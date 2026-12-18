@@ -12,6 +12,8 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 2 | — | 4 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 11 | 2 | HK1×1 | 12 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 2 | — | 5 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-element` đọc N, P₂O₅, K₂O trên nhãn phân bón và vai trò với cây | 6 | 2 | — | 7 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-mass` tính số kg chất từ phần trăm trên nhãn | 4 | 2 | — | 5 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 13 | 2 | — | 14 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 2 | — | 6 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 2 | HK1×3 | 7 |
@@ -25,7 +27,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 12 | 2 | — | 13 |
 | Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 11 | 2 | — | 12 |
 
-16 kỹ năng, 120 câu bài đã gắn kỹ năng.
+18 kỹ năng, 130 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -33,7 +35,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 
 | Mã | Mạch | Nội dung | Số yêu cầu | Kỹ năng | Câu bài | Sinh câu |
 |---|---|---|---|---|---|---|
-| K7-NGUYENTU-1 | Nguyên tử. Nguyên tố hoá học | Nguyên tử. Nguyên tố hoá học | 4 | `c7-atom-parts`, `c7-atom-mass`, `c7-element-id` | 27 | — |
+| K7-NGUYENTU-1 | Nguyên tử. Nguyên tố hoá học | Nguyên tử. Nguyên tố hoá học | 4 | `c7-atom-parts`, `c7-atom-mass`, `c7-element-id`, `c7-npk-element`, `c7-npk-mass` | 37 | — |
 | K7-BTH-1 | Sơ lược về bảng tuần hoàn các nguyên tố hoá học | Sơ lược về bảng tuần hoàn các nguyên tố hoá học | 3 | `c7-element-table`, `c7-table-layout` | 18 | — |
 | K7-PHANTU-1 | Phân tử | Phân tử; đơn chất; hợp chất | 2 | `c7-substance` | 5 | — |
 | K7-LIENKET-1 | Phân tử | Giới thiệu về liên kết hoá học (ion, cộng hoá trị) | 3 | `c7-bond-model`, `c7-substance-properties`, `c7-bond-ion`, `c7-bond-share` | 23 | — |
@@ -75,6 +77,8 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 2 | HK1×1 | 10 |
 | Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 2 | HK1×2 | 10 |
 | Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 2 | — | 7 |
+| Chương V · Ánh sáng | p7-periscope | `p7-ps-path` vẽ đường tia qua kính tiềm vọng hai gương song song | 5 | 2 | — | 6 |
+| Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 2 | — | 6 |
 | Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 2 | HK1×1, hk2×1, t1×3 | 9 |
 | Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 2 | HK1×2, hk2×1, t1×6 | 8 |
 | Chương VI · Từ | p7-compass-walk | `p7-cw-compass` đọc la bàn đúng, tránh sắt và nam châm | 3 | 2 | — | 4 |
@@ -85,7 +89,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 2 | — | 5 |
 | Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 2 | — | 17 |
 
-26 kỹ năng, 196 câu bài đã gắn kỹ năng.
+28 kỹ năng, 206 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -96,7 +100,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 | K7-MODAU-1 | Mở đầu | Mở đầu | 5 | `p7-method-plan`, `p7-method-data` | 17 | — |
 | K7-TOCDO-1 | Tốc độ | Tốc độ chuyển động; Đo tốc độ; Đồ thị quãng đường – thời gian | 6 | `p7-speed-calc`, `p7-speed-graph`, `p7-te-expr`, `p7-te-value`, `p7-road-safety` | 43 | — |
 | K7-AMTHANH-1 | Âm thanh | Mô tả sóng âm; Độ to và độ cao của âm; Phản xạ âm | 8 | `p7-sound-travel`, `p7-sound-pitch`, `p7-echo`, `p7-nm-threshold`, `p7-nm-graph`, `p7-noise` | 44 | — |
-| K7-ANHSANG-1 | Ánh sáng | Ánh sáng, tia sáng; Sự phản xạ ánh sáng; Ảnh của vật tạo bởi gương phẳng | 8 | `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror` | 32 | — |
+| K7-ANHSANG-1 | Ánh sáng | Ánh sáng, tia sáng; Sự phản xạ ánh sáng; Ảnh của vật tạo bởi gương phẳng | 8 | `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror`, `p7-ps-path`, `p7-ps-tilt` | 42 | — |
 | K7-TU-1 | Từ | Nam châm; Từ trường (Trường từ); Từ trường Trái Đất; Nam châm điện | 11 | `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles` | 33 | — |
 | K6-LUC-1 | Lực (lớp 6) | Lực và tác dụng của lực; Lực tiếp xúc và lực không tiếp xúc; Ma sát; Khối lượng và trọng lượng; Biến dạng của lò xo | 13 | `p7-force-friction` | 17 | — |
 

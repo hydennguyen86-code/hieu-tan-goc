@@ -1,4 +1,4 @@
-/* Ôn tập kỹ năng Hoá học 7 (drills/hoahoc7-on-tap.js): 16 kỹ năng c7-*, mỗi kỹ năng 2 câu, 32 câu.
+/* Ôn tập kỹ năng Hoá học 7 (drills/hoahoc7-on-tap.js): 18 kỹ năng c7-*, mỗi kỹ năng 2 câu, 36 câu.
  * Kiểm khung, TÍNH LẠI đáp án (số hạt, khối lượng, phần trăm, hoá trị, công thức), đo hình (khung 400, chữ ≥ 18,
  * số hạt và số electron vẽ đúng), hình không ghi đáp án, cách js/drills.js đăng ký và js/skill-map.js gắn kỹ năng. */
 'use strict';
@@ -13,12 +13,12 @@ const SETS = KL.hoahoc7ReviewDrills;
 const QS = SETS.flatMap((s) => s.questions);
 const byId = Object.fromEntries(QS.map((q) => [q.id, q]));
 const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-const SKILLS = ['c7-atom-parts', 'c7-atom-mass', 'c7-element-id', 'c7-element-table', 'c7-table-layout', 'c7-substance', 'c7-bond-model', 'c7-substance-properties',
+const SKILLS = ['c7-atom-parts', 'c7-atom-mass', 'c7-element-id', 'c7-element-table', 'c7-npk-element', 'c7-npk-mass', 'c7-table-layout', 'c7-substance', 'c7-bond-model', 'c7-substance-properties',
   'c7-bond-ion', 'c7-bond-share', 'c7-valence-read', 'c7-formula-build', 'c7-mass-percent', 'c7-valence-from-formula', 'c7-formula-write-ratio', 'c7-formula-check-error'];
 const right = (id) => byId[id].options.find((o) => o.correct).text.vi;
 const M = { H: 1, C: 12, N: 14, O: 16, Mg: 24, Al: 27, Cl: 35.5, Ca: 40, Fe: 56, S: 32, P: 31 };
 
-test('3 bộ, 16 kỹ năng, mỗi kỹ năng 2 câu, 32 câu, mỗi câu Xem lại bài đúng bài của kỹ năng', () => {
+test('3 bộ, 18 kỹ năng, mỗi kỹ năng 2 câu, 36 câu, mỗi câu Xem lại bài đúng bài của kỹ năng', () => {
   assert.equal(SETS.length, 3);
   assert.deepEqual(JSON.parse(JSON.stringify(SETS.flatMap((s) => s.levels.map((l) => l.key)))), SKILLS);
   SETS.forEach((s) => s.levels.forEach((l) => {
@@ -29,7 +29,7 @@ test('3 bộ, 16 kỹ năng, mỗi kỹ năng 2 câu, 32 câu, mỗi câu Xem l�
     assert.ok(sk && sk.course === 'hoahoc7', l.key);
     qs.forEach((q) => { assert.equal(q.review, sk.lesson, q.id); assert.ok(KL.lessons[q.review], q.review); });
   }));
-  assert.equal(QS.length, 32);
+  assert.equal(QS.length, 36);
   const all = Object.values(KL.semesterExams).flatMap((e) => e.groups.flatMap((g) => g.items.map((i) => i.question.id)));
   QS.forEach((q) => assert.equal(all.filter((x) => x === q.id).length, 1, q.id + ' unique across drills'));
 });
@@ -47,7 +47,7 @@ test('mỗi câu: 4 lựa chọn, một đáp án đúng, song ngữ, tiếng An
     });
     pos[q.options.findIndex((o) => o.correct)]++;
   });
-  assert.deepEqual(pos, [8, 8, 8, 8]);
+  assert.deepEqual(pos, [9, 9, 9, 9]);
 });
 
 test('đáp án: tính lại trong test', () => {
@@ -114,7 +114,7 @@ test('hình không ghi đáp án', () => {
   assert.ok(!/trung hoà/.test(svg('c7-atom-parts-de1')));
 });
 
-test('js/drills.js đăng ký 3 bộ cho Hoá học 7; js/skill-map.js gắn đủ 32 câu', () => {
+test('js/drills.js đăng ký 3 bộ cho Hoá học 7; js/skill-map.js gắn đủ 36 câu', () => {
   const ids = SETS.map((s) => 'luyen-' + s.id);
   assert.deepEqual([...KL.drillSets.hoahoc7], [...ids]);
   ids.forEach((id, i) => {

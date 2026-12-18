@@ -32,6 +32,8 @@
     S('p7-shadow', 'p7-light-shadow', 'giải thích vùng tối và bóng', 'explaining shadows', 'c-source c-band p-point p-screen p-dark p-band p-height a-eclipse a-noon a-own'),
     S('p7-reflect-law', 'p7-reflection', 'dùng định luật phản xạ ánh sáng', 'using the law of reflection', 'c-angle p-eye-arrow p-surface p-turn p-straight p-diffuse-law a-wet-road p7-ref-apply-corner-mirror a-reflect-type-sort'),
     S('p7-mirror', 'p7-reflection', 'xác định ảnh qua gương phẳng', 'locating images in a plane mirror', 'c-screen p-mirror-point p-image-facts p-step a-full a-ambulance a-own'),
+    S('p7-ps-path', 'p7-periscope', 'vẽ đường tia qua kính tiềm vọng hai gương song song', 'tracing the ray through a two-mirror periscope', 'p7ps-c2 p7ps-p1 p7ps-p5 p7ps-a1 p7ps-a3'),
+    S('p7-ps-tilt', 'p7-periscope', 'gương lệch x° thì tia lệch 2x°', 'a mirror off by x° tilts the ray by 2x°', 'p7ps-c1 p7ps-p2 p7ps-p3 p7ps-p4 p7ps-a2'),
     S('p7-magnet-poles', 'p7-magnet', 'cực và vật liệu bị nam châm hút', 'magnetic poles and materials', 'c-gap p-two-s p-two-arrows p-break p-materials a-fridge a-order a-safe'),
     S('p7-magnet-field', 'p7-magnet', 'đọc từ trường và dùng la bàn', 'interpreting magnetic fields and compasses', 'c-earth p-distance p-compass-end p-move p-lines a-hike a-earth a-own'),
     S('p7-em-design', 'p7-electromagnet', 'cấu tạo và độ mạnh của nam châm điện', 'electromagnet design and strength', 'c-off p-turns p-cells p-core p-error p-double p-core-class a-crane a-bell a-safe a-order a-own p7-em-chk-whatif-weak-cell'),
@@ -46,6 +48,8 @@
     S('c7-atom-mass', 'c7-atom', 'khối lượng và mô hình nguyên tử', 'atomic mass and models', 'p-mass p-sort a-microscope a-own'),
     S('c7-element-id', 'c7-elements', 'xác định nguyên tố từ số proton và kí hiệu', 'identifying elements by protons and symbols', 'c-symbol p-plus-one p-symbol p-count p-same-element p-kinds a-cell a-salt a-symbol-name-sort a-own c7-el-whatif-add-proton-mg c7-el-apply-n-vs-o'),
     S('c7-element-table', 'c7-elements', 'đọc thông tin nguyên tố trong bảng tuần hoàn', 'reading element information in the periodic table', 'c-place p-mass-order p-family a-balloon'),
+    S('c7-npk-element', 'c7-npk-label', 'đọc N, P₂O₅, K₂O trên nhãn phân bón và vai trò với cây', 'reading N, P₂O₅ and K₂O on a fertiliser label and what they do', 'c7npk-c1 c7npk-c2 c7npk-p1 c7npk-p3 c7npk-p5 c7npk-a3'),
+    S('c7-npk-mass', 'c7-npk-label', 'tính số kg chất từ phần trăm trên nhãn', 'working out kilograms from label percentages', 'c7npk-p2 c7npk-p4 c7npk-a1 c7npk-a2'),
     S('c7-table-layout', 'c7-periodic-table', 'đọc ô, nhóm và chu kì', 'reading element cells, groups and periods', 'check-row p-cell p-error p-right p-shell a-label a-balloon p-table-region-sort a-find-element-order a-own c7-pt-whatif-right-of-na c7-pt-err-period-group-o-f c7-pt-apply-cell-k c7-pt-apply-h-left'),
     S('c7-substance', 'c7-molecules', 'phân loại chất và đọc công thức phân tử', 'classifying substances and interpreting molecular formulas', 'p-sort-substances c7-mol-whatif-o2-o3 p-mass a-gas-label c7-mol-apply-ch4-co2'),
     S('c7-bond-model', 'c7-molecules', 'phân biệt cho nhận và dùng chung electron', 'distinguishing transfer and sharing of electrons', 'c-mgo c-nh3 p-ion-error p-na2o p-fluorine p-bond-type'),
@@ -194,7 +198,7 @@
     'luyen-on-du-lieu': T({ 'data-kind': 'data-kind-de1 data-kind-de2', 'data-pie': 'data-pie-de1 data-pie-de2', 'data-line': 'data-line-de1 data-line-de2' }),
     'luyen-on-hoc-ky-2': T({ 'pop-check': 'pop-check-de1 pop-check-de2', 'tm-tell': 'tm-tell-de1 tm-tell-de2', 'alt-foot': 'alt-foot-de1 alt-foot-de2' }),
     /* Ôn tập kỹ năng Hoá học 7 (drills/hoahoc7-on-tap.js, nguồn cau-de-khtn7/cau-de-hoa7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
-    'luyen-on-nguyen-tu': T({ 'c7-atom-parts': 'c7-atom-parts-de1 c7-atom-parts-de2', 'c7-atom-mass': 'c7-atom-mass-de1 c7-atom-mass-de2', 'c7-element-id': 'c7-element-id-de1 c7-element-id-de2', 'c7-element-table': 'c7-element-table-de1 c7-element-table-de2', 'c7-table-layout': 'c7-table-layout-de1 c7-table-layout-de2' }),
+    'luyen-on-nguyen-tu': T({ 'c7-atom-parts': 'c7-atom-parts-de1 c7-atom-parts-de2', 'c7-atom-mass': 'c7-atom-mass-de1 c7-atom-mass-de2', 'c7-element-id': 'c7-element-id-de1 c7-element-id-de2', 'c7-npk-element': 'c7-npk-element-de1 c7-npk-element-de2', 'c7-npk-mass': 'c7-npk-mass-de1 c7-npk-mass-de2', 'c7-element-table': 'c7-element-table-de1 c7-element-table-de2', 'c7-table-layout': 'c7-table-layout-de1 c7-table-layout-de2' }),
     'luyen-on-phan-tu-lien-ket': T({ 'c7-substance': 'c7-substance-de1 c7-substance-de2', 'c7-bond-model': 'c7-bond-model-de1 c7-bond-model-de2', 'c7-substance-properties': 'c7-substance-properties-de1 c7-substance-properties-de2', 'c7-bond-ion': 'c7-bond-ion-de1 c7-bond-ion-de2', 'c7-bond-share': 'c7-bond-share-de1 c7-bond-share-de2' }),
     'luyen-on-hoa-tri': T({ 'c7-valence-read': 'c7-valence-read-de1 c7-valence-read-de2', 'c7-formula-build': 'c7-formula-build-de1 c7-formula-build-de2', 'c7-mass-percent': 'c7-mass-percent-de1 c7-mass-percent-de2', 'c7-valence-from-formula': 'c7-valence-from-formula-de1 c7-valence-from-formula-de2', 'c7-formula-write-ratio': 'c7-formula-write-ratio-de1 c7-formula-write-ratio-de2', 'c7-formula-check-error': 'c7-formula-check-error-de1 c7-formula-check-error-de2' }),
     /* Ôn tập Tự nhiên và Xã hội 3 bản hình (drills/tnxh3-on-tap.js, nguồn cau-de-tnxh3/): mỗi bài một bộ, mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. Trò chơi (games) không gắn kỹ năng. */
@@ -216,7 +220,7 @@
     /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-te-expr': 'p7-te-expr-de1 p7-te-expr-de2', 'p7-te-value': 'p7-te-value-de1 p7-te-value-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
     'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2', 'p7-nm-threshold': 'p7-nm-threshold-de1 p7-nm-threshold-de2', 'p7-nm-graph': 'p7-nm-graph-de1 p7-nm-graph-de2' }),
-    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2' }),
+    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2' }),
     'luyen-on-ly7-tu': T({ 'p7-cw-compass': 'p7-cw-compass-de1 p7-cw-compass-de2', 'p7-cw-triangle': 'p7-cw-triangle-de1 p7-cw-triangle-de2', 'p7-et-ratio': 'p7-et-ratio-de1 p7-et-ratio-de2', 'p7-et-limits': 'p7-et-limits-de1 p7-et-limits-de2', 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
 
@@ -666,9 +670,9 @@
     'p7-method-plan': 'K7-MODAU-1', 'p7-method-data': 'K7-MODAU-1', 'p7-force-friction': 'K6-LUC-1',
     'p7-speed-calc': 'K7-TOCDO-1', 'p7-speed-graph': 'K7-TOCDO-1', 'p7-te-expr': 'K7-TOCDO-1', 'p7-te-value': 'K7-TOCDO-1', 'p7-road-safety': 'K7-TOCDO-1',
     'p7-sound-travel': 'K7-AMTHANH-1', 'p7-sound-pitch': 'K7-AMTHANH-1', 'p7-echo': 'K7-AMTHANH-1', 'p7-noise': 'K7-AMTHANH-1', 'p7-nm-threshold': 'K7-AMTHANH-1', 'p7-nm-graph': 'K7-AMTHANH-1',
-    'p7-light-beam': 'K7-ANHSANG-1', 'p7-shadow': 'K7-ANHSANG-1', 'p7-reflect-law': 'K7-ANHSANG-1', 'p7-mirror': 'K7-ANHSANG-1',
+    'p7-light-beam': 'K7-ANHSANG-1', 'p7-shadow': 'K7-ANHSANG-1', 'p7-reflect-law': 'K7-ANHSANG-1', 'p7-mirror': 'K7-ANHSANG-1', 'p7-ps-path': 'K7-ANHSANG-1', 'p7-ps-tilt': 'K7-ANHSANG-1',
     'p7-magnet-poles': 'K7-TU-1', 'p7-magnet-field': 'K7-TU-1', 'p7-em-design': 'K7-TU-1', 'p7-em-poles': 'K7-TU-1',
-    'c7-atom-parts': 'K7-NGUYENTU-1', 'c7-atom-mass': 'K7-NGUYENTU-1', 'c7-element-id': 'K7-NGUYENTU-1',
+    'c7-atom-parts': 'K7-NGUYENTU-1', 'c7-atom-mass': 'K7-NGUYENTU-1', 'c7-element-id': 'K7-NGUYENTU-1', 'c7-npk-element': 'K7-NGUYENTU-1', 'c7-npk-mass': 'K7-NGUYENTU-1',
     'c7-element-table': 'K7-BTH-1', 'c7-table-layout': 'K7-BTH-1',
     'c7-substance': 'K7-PHANTU-1',
     'c7-bond-model': 'K7-LIENKET-1', 'c7-substance-properties': 'K7-LIENKET-1', 'c7-bond-ion': 'K7-LIENKET-1', 'c7-bond-share': 'K7-LIENKET-1',
@@ -1047,6 +1051,8 @@
     S('s3-rc-react', 's3-ruler-catch', 'mắt thấy, não ra lệnh, tay bắt; tỉnh táo thì bắt sớm', 'eyes see, brain commands, hand catches; alert means faster', 's3rc-c2 s3rc-p1 s3rc-p4 s3rc-p5 s3rc-a3'),
     S('s3-wc-tally', 's3-weather-chance', 'kiểm đếm ngày bằng bó gạch, so số ngày', 'tallying days in bundles of five and comparing', 's3wc-c1 s3wc-p2 s3wc-p4 s3wc-a1 s3wc-a2'),
     S('s3-wc-chance', 's3-weather-chance', 'chắc chắn, có thể, không thể với thời tiết và mùa', 'certain, possible, impossible for weather and seasons', 's3wc-c2 s3wc-p1 s3wc-p3 s3wc-p5 s3wc-a3'),
+    S('s3-rg-measure', 's3-rain-gauge', 'đặt ống đo mưa đúng chỗ và đọc vạch mm', 'placing a rain gauge and reading its mm scale', 's3rg-c1 s3rg-c2 s3rg-p1 s3rg-p3 s3rg-p5 s3rg-a3'),
+    S('s3-rg-data', 's3-rain-gauge', 'cộng, so sánh lượng mưa trong bảng', 'adding and comparing rainfall in a table', 's3rg-p2 s3rg-p4 s3rg-a1 s3rg-a2'),
     S('s3-bb-money', 's3-breakfast-budget', 'cộng tiền suất ăn và tính tiền thừa', 'adding meal prices and working out change', 's3bb-c2 s3bb-p2 s3bb-p3 s3bb-p4 s3bb-a1 s3bb-a2'),
     S('s3-bb-groups', 's3-breakfast-budget', 'chọn bữa sáng đủ nhóm chất trong số tiền có', 'choosing a balanced breakfast within budget', 's3bb-c1 s3bb-p1 s3bb-p5 s3bb-a3'),
     S('s3-mh-numbers', 's3-mountain-heights', 'so sánh, làm tròn, tính hơn kém độ cao', 'comparing, rounding and subtracting heights', 's3mh-c2 s3mh-p2 s3mh-p3 s3mh-p4 s3mh-a1 s3mh-a2'),
