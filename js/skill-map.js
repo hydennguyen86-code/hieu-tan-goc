@@ -1073,6 +1073,8 @@
     S('s3-ca-safe', 's3-community-action', 'giữ an toàn khi tham gia hoạt động cộng đồng', 'staying safe during community activities', 's3ca-p3 s3ca-p5 s3ca-a1'),
     S('s3-bd-picto', 's3-bottle-drive', 'đọc biểu đồ tranh (1 hình = 10 chai), cộng so số chai', 'reading a pictogram (1 icon = 10 bottles), adding and comparing', 's3bd-c1 s3bd-p1 s3bd-p2 s3bd-p3 s3bd-p4 s3bd-p5 s3bd-a1 s3bd-a2'),
     S('s3-bd-recycle', 's3-bottle-drive', 'làm sạch, phân loại chai nhựa trước khi gom', 'cleaning and sorting plastic bottles before collecting', 's3bd-c2 s3bd-a3'),
+    S('s3-ec-habit', 's3-eye-care', 'giữ khoảng cách, ánh sáng, tư thế và nghỉ mắt khi đọc, xem màn hình', 'keeping distance, light, posture and eye breaks when reading or using screens', 's3ec-c1 s3ec-c2 s3ec-p1 s3ec-p3 s3ec-p4 s3ec-p5 s3ec-a2'),
+    S('s3-ec-plan', 's3-eye-care', 'tính giờ nghỉ, giờ chơi ngoài trời và nhận dấu hiệu mắt cần khám', 'counting breaks and outdoor time, and spotting signs that eyes need a check', 's3ec-p2 s3ec-p6 s3ec-a1 s3ec-a3'),
     S('s3-lm-tell', 's3-landmarks', 'phân biệt di tích lịch sử, văn hoá với cảnh quan thiên nhiên', 'telling historic sites from natural landscapes', 's3lm-c1 s3lm-p5 s3lm-a2 s3lm-a3'),
     S('s3-lm-care', 's3-landmarks', 'cư xử đúng và giữ gìn khi tham quan', 'behaving well and caring for places you visit', 's3lm-p1 s3lm-p2 s3lm-p3 s3lm-p4 s3lm-a1'),
     S('s3-mv-time', 's3-museum-visit', 'cộng giờ phút, tính thời gian tham quan', 'adding hours and minutes, working out visit time', 's3mv-c1 s3mv-p3 s3mv-p5 s3mv-a2 s3mv-a3'),
