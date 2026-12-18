@@ -89,6 +89,6 @@ html[data-lang="both"] :is(.htg-hello, .htg-tag) .bi > .en, html[data-lang="both
 /* Trang môn: "Khám phá" (js/htg2-home.js labsCard). Plain card, works with and without the HTG 2.0 home. */
 .subject-labs { margin-bottom: 1rem; }
 .subject-labs-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
-.subject-labs .subject-lab { display: flex; align-items: flex-start; gap: .6rem; width: 100%; min-height: 44px; text-align: left; justify-content: flex-start; white-space: normal; }
+.subject-labs .subject-lab { display: flex; align-items: flex-start; gap: .6rem; width: 100%; min-height: 44px; text-align: left; justify-content: flex-start; white-space: normal; border-radius: 18px; padding: .75rem 1rem; }
 .subject-labs .subject-lab > span { display: grid; gap: .15rem; min-width: 0; overflow-wrap: anywhere; }
 .lesson-labs { display: flex; flex-wrap: wrap; gap: .5rem; }
