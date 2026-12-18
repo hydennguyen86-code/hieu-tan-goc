@@ -25,7 +25,7 @@
   function B(vi, en) { return { vi: vi, en: en }; }
   var LABS = {};
 
-  function define(lab) { LABS[lab.lesson] = lab; return lab; }
+  function define(lab) { if (!lab.id) lab.id = lab.lesson; LABS[lab.id] = lab; return lab; }
   function get(id) { return LABS[id] || null; }
   function all() { return Object.keys(LABS).map(function (k) { return LABS[k]; }); }
   function blank() { return { predict: null, tried: false, shown: false, values: {}, answers: {}, recorded: null, order: null }; }
