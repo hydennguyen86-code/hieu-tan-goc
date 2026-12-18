@@ -8,8 +8,8 @@ Khi hai bài không có lời nối, liên hệ chỉ được thêm nếu cả 
 
 | Môn | Kỹ năng | Có bước nền | Dẫn tới kỹ năng khác | Cần học trước | Liên hệ | Xuyên lớp | Xuyên môn | Chưa có liên hệ |
 |---|---|---|---|---|---|---|---|---|
-| Toán 3 | 58 | 25 | 21 | 23 | 8 | 5 | 1 | 21 |
-| Toán 7 | 60 | 33 | 17 | 16 | 22 | 9 | 1 | 18 |
+| Toán 3 | 58 | 25 | 22 | 23 | 8 | 5 | 3 | 20 |
+| Toán 7 | 60 | 33 | 21 | 16 | 22 | 9 | 7 | 17 |
 
 ## Chuỗi dài nhất
 
@@ -34,10 +34,18 @@ Khi hai bài không có lời nối, liên hệ chỉ được thêm nếu cả 
 - mặt, cạnh và hình khai triển của lăng trụ (m7-prisms) ← khối lập phương, khối hộp, khối trụ, khối cầu (m3-symmetry) · liên hệ
 - dùng định luật phản xạ ánh sáng (p7-reflection) ← góc đối đỉnh với góc kề bù (m7-angles) · liên hệ
 - chiều truyền nhiệt từ vật nóng sang vật lạnh và nhiệt kế (s3-heat) ← chọn đơn vị và đọc dụng cụ đo (m3-measure) · liên hệ
+- quan hệ ba cạnh tam giác trên đường đi (p7-compass-walk) ← bất đẳng thức tam giác (m7-triangle-sides) · liên hệ
+- số ghim tỉ lệ thuận gần đúng với số vòng dây (p7-electromagnet-turns) ← cách tính với đại lượng tỉ lệ thuận (m7-proportional) · liên hệ
+- lập tỉ lệ thức để ước tính lượng nước (b7-leaf-water) ← nhân chéo trong tỉ lệ thức (m7-proportion) · liên hệ
+- thể tích nước và diện tích mặt thoáng của bể (b7-fish-tank) ← hình hộp chữ nhật, hình lập phương: yếu tố và thể tích (m7-prisms) · liên hệ
+- tỉ lệ thực nghiệm và loại biến cố khi gieo hạt (b7-seed-germination) ← biến cố chắc chắn, không thể, ngẫu nhiên (m7-probability) · liên hệ
+- lập và tính biểu thức năng lượng E = 4p + 4c + 9f (b7-meal-energy) ← lập biểu thức đại số từ lời văn, tình huống (m7-algebraic-expressions) · liên hệ
+- cộng tiền suất ăn và tính tiền thừa (s3-breakfast-budget) ← tính tiền trả lại (m3-money) · liên hệ
+- đọc nhiệt kế, tính hơn kém độ C (s3-climate-temps) ← chọn đơn vị và đọc dụng cụ đo (m3-measure) · liên hệ
 
 ## Kỹ năng chưa có liên hệ nào
 
 Các bài này chưa có lời nối giữa kỹ năng trong phần Sơ đồ, nên chưa thêm. Khi bài có lời nối, thêm cạnh vào `js/skill-graph.js`.
 
-- Toán 3: một phần mấy: các phần phải bằng nhau (`fr-equal`); so sánh một phần hai, một phần ba, một phần tư (`fr-compare`); khi nào tính chu vi, khi nào tính diện tích (`pa-which`); tính tiền trả lại (`mo-change`); cách tính khoảng thời gian (`ck-dur`); đổi đồ vật để được khả năng cần có (`ch-make`); giữ đúng số chữ số 0 khi tính nhẩm (`mm-zeros`); tâm, bán kính và đường kính của đường tròn (`sm-circle`); đọc, viết số La Mã (`ro-read`); chọn đơn vị đo độ dài cho hợp lý (`km-unit`); đường đối xứng của một hình (`sy-axis`); góc vuông, góc không vuông và kiểm góc bằng ê ke (`as-angle`); đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông (`as-shape`); ba điểm thẳng hàng, điểm ở giữa hai điểm (`mp-between`); tìm trung điểm bằng đo và gấp (`mp-mid`); tìm bước trung gian của bài toán hai bước (`ts-plan`); giải và viết lời giải bài toán hai bước (`ts-solve`); tìm số hạng, số bị trừ, số trừ chưa biết (`fu-addsub`); tìm thừa số, số bị chia, số chia chưa biết (`fu-muldiv`); gấp lên, giảm đi một số lần (`tm-scale`); số lớn gấp mấy lần số bé (`tm-ratio`)
-- Toán 7: lập luận thay cho đo góc (`ang-proof`); cách dùng góc để kiểm tra hai đường song song (`par-test`); định lí, giả thiết và kết luận (`thm-gtkl`); chứng minh định lí bằng các bước có căn cứ (`thm-proof`); tỉ lệ thuận với tỉ lệ nghịch (`pq-kind`); nghiệm của đa thức (`poly-root`); đường vuông góc và đường xiên (`tri-perp`); thể tích lăng trụ đứng (`prism-volume`); nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa (`pow-rules`); số vô tỉ, số thực và giá trị tuyệt đối (`real-sets`); cách làm tròn số (`real-round`); cách đọc biểu đồ đoạn thẳng (`data-line`); cách đặt câu hỏi và quyết định từ dữ liệu (`dp-decide`); cách thử lại kết quả bằng một số cụ thể (`pop-check`); chia đơn thức cho đơn thức, đa thức cho đơn thức (`pdiv-mono`); lập biểu thức đại số từ lời văn, tình huống (`aexpr-words`); trung tuyến và trọng tâm (`tm-centroid`); trọng tâm với giao điểm ba đường phân giác (`tm-tell`)
+- Toán 3: một phần mấy: các phần phải bằng nhau (`fr-equal`); so sánh một phần hai, một phần ba, một phần tư (`fr-compare`); khi nào tính chu vi, khi nào tính diện tích (`pa-which`); cách tính khoảng thời gian (`ck-dur`); đổi đồ vật để được khả năng cần có (`ch-make`); giữ đúng số chữ số 0 khi tính nhẩm (`mm-zeros`); tâm, bán kính và đường kính của đường tròn (`sm-circle`); đọc, viết số La Mã (`ro-read`); chọn đơn vị đo độ dài cho hợp lý (`km-unit`); đường đối xứng của một hình (`sy-axis`); góc vuông, góc không vuông và kiểm góc bằng ê ke (`as-angle`); đỉnh, cạnh, góc của tam giác, tứ giác, hình chữ nhật, hình vuông (`as-shape`); ba điểm thẳng hàng, điểm ở giữa hai điểm (`mp-between`); tìm trung điểm bằng đo và gấp (`mp-mid`); tìm bước trung gian của bài toán hai bước (`ts-plan`); giải và viết lời giải bài toán hai bước (`ts-solve`); tìm số hạng, số bị trừ, số trừ chưa biết (`fu-addsub`); tìm thừa số, số bị chia, số chia chưa biết (`fu-muldiv`); gấp lên, giảm đi một số lần (`tm-scale`); số lớn gấp mấy lần số bé (`tm-ratio`)
+- Toán 7: lập luận thay cho đo góc (`ang-proof`); cách dùng góc để kiểm tra hai đường song song (`par-test`); định lí, giả thiết và kết luận (`thm-gtkl`); chứng minh định lí bằng các bước có căn cứ (`thm-proof`); tỉ lệ thuận với tỉ lệ nghịch (`pq-kind`); nghiệm của đa thức (`poly-root`); đường vuông góc và đường xiên (`tri-perp`); thể tích lăng trụ đứng (`prism-volume`); nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa (`pow-rules`); số vô tỉ, số thực và giá trị tuyệt đối (`real-sets`); cách làm tròn số (`real-round`); cách đọc biểu đồ đoạn thẳng (`data-line`); cách đặt câu hỏi và quyết định từ dữ liệu (`dp-decide`); cách thử lại kết quả bằng một số cụ thể (`pop-check`); chia đơn thức cho đơn thức, đa thức cho đơn thức (`pdiv-mono`); trung tuyến và trọng tâm (`tm-centroid`); trọng tâm với giao điểm ba đường phân giác (`tm-tell`)
