@@ -17,5 +17,18 @@ Quy ước (`js/tranh.js`):
 | m7-triangle-sides/que-tam-giac-{480,720,1080}.webp | m7-triangle-sides | Bạn nam ngồi bàn học bên cửa sổ, xếp ba que gỗ dài ngắn khác nhau trên tờ giấy trơn, chưa ghép thành hình | que-tam-giac-v1.png | 2026-12-18 |
 | p7-reflection/den-guong-{480,720,1080}.webp | p7-reflection | Bạn nữ trong phòng tối chiếu đèn pin xiên xuống gương phẳng trên bàn, vệt sáng hắt lên tường, không vẽ góc | den-guong-v1.png | 2026-12-18 |
 | c7-atom/phong-thi-nghiem-{480,720,1080}.webp | c7-atom | Bạn nam đeo kính bảo hộ ngắm mô hình nguyên tử lắp ghép trong phòng thí nghiệm, không chữ, không bảng tuần hoàn | phong-thi-nghiem-v1.png | 2026-12-18 |
+| m3-measure/rot-nuoc-{480,720,1080}.webp | m3-measure | Bé trai rót nước từ bình vào cốc trong bếp, cạnh chai nhựa rỗng và vài cốc, không vạch chia hay nhãn | rot-nuoc-v1.png | 2026-12-18 |
+| m3-money/cho-que-{480,720,1080}.webp | m3-money | Bé gái cầm ví vải cùng mẹ mua hoa quả ở sạp chợ quê, không tiền giấy, không bảng giá | cho-que-v1.png | 2026-12-18 |
+| m3-times-more-less/bi-ve-{480,720,1080}.webp | m3-times-more-less | Hai bạn nhỏ ngồi xổm chơi bi ve trên sân gạch, mỗi bạn cầm túi vải, vài viên bi rải rác | bi-ve-v1.png | 2026-12-18 |
+| m3-chance/tui-bi-{480,720,1080}.webp | m3-chance | Bé gái nhắm mắt thò tay vào túi vải kín trong lớp học, bạn trai hồi hộp chờ, không thấy viên bi nào | tui-bi-v1.png | 2026-12-18 |
+| s3-sun-shadow/cam-que-{480,720,1080}.webp | s3-sun-shadow | Hai bạn nhỏ cắm que thẳng đứng vào bồn cát ở sân trường có cây phượng, bóng ngắn, không thấy Mặt Trời | cam-que-v1.png | 2026-12-18 |
+| s3-day-night/chang-vang-{480,720,1080}.webp | s3-day-night | Bé trai đứng bên cửa sổ nhìn trời chạng vạng, vài ngôi sao, đèn nhà hàng xóm sáng, không quả địa cầu | chang-vang-v1.png | 2026-12-18 |
+| p7-light-shadow/bong-tay-{480,720,1080}.webp | p7-light-shadow | Bạn nữ làm bóng tay hình con chim lên tường dưới đèn bàn đặt phía sau tay, bạn nam ngồi xem | bong-tay-v2.png | 2026-12-18 |
+| c7-valence/tinh-the-muoi-{480,720,1080}.webp | c7-valence | Bạn nữ đeo kính bảo hộ soi tinh thể muối trên đĩa thủy tinh bằng kính lúp, lọ không nhãn, không công thức | tinh-the-muoi-v1.png | 2026-12-18 |
+| b7-seed-germination/hat-dau-{480,720,1080}.webp | b7-seed-germination | Bạn nam bên bậu cửa sổ chuẩn bị thí nghiệm với cốc trống, đĩa đậu xanh khô, bình xịt và bông, hạt chưa nảy mầm | hat-dau-v1.png | 2026-12-18 |
+| p7-braking/qua-duong-{480,720,1080}.webp | p7-braking | Bạn học sinh đứng trên vỉa hè trước vạch qua đường, cất điện thoại và nhìn hai bên, xe máy đi xa | qua-duong-v1.png | 2026-12-18 |
+| m7-parallel/cau-vuot-{480,720,1080}.webp | m7-parallel | Hai bạn đứng trên cầu vượt đi bộ nhìn đường ray thẳng chạy giữa cánh đồng, một con đường cắt chéo, không vẽ góc | cau-vuot-v1.png | 2026-12-18 |
 
 Tranh lô phòng thử PT-1 (18/12): ảnh gốc 2688 × 1512 (16:9), cắt 5:3 bằng cách bỏ 168 px bên trái (`cwebp -crop 168 0 2520 1512 -resize <rộng> <cao> -q 50 -m 6 -sharp_yuv`, bản 1080 của chia-banh dùng `-q 45`). Prompt và nhận xét từng tranh: `Mau-HTG-2/PROMPT-BANANA-PT1.md` và `ket-qua-banana/TIEN-DO-ANH.md` (ngoài repo). Tranh chưa qua duyệt của người dùng; Claude đã kiểm: không chữ, số hay đồng hồ, không lộ đáp án phần đoán trước của phòng thử.
+
+Tranh lô PT-2, PT-3 (18/12): cùng cách cắt và nén; bản 1080 của cho-que dùng `-q 35`. bong-tay là bản sửa v2 (bản v1 đặt đèn giữa tay và tường, sai vật lý). Prompt: `Mau-HTG-2/PROMPT-BANANA-PT23.md` (ngoài repo).

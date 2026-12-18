@@ -55,7 +55,7 @@ test('pick: the lesson first, then its topic, then the subject for that age, els
   assert.equal(b.id, 'dap-xe'); assert.equal(b.level, 'lesson'); assert.equal(b.bg, '#d9eef7');
   const c = T.pick({ lesson: 'p7-speed', grade: 7 });                      // same topic (tỉ lệ, tốc độ), Physics
   assert.equal(c.id, 'dap-xe'); assert.equal(c.level, 'topic');
-  const d = T.pick({ lesson: 'm3-measure', grade: 3 });
+  const d = T.pick({ lesson: 'm3-shapes-make', grade: 3 });   // same topic; m3-measure now has its own picture
   assert.equal(d.id, 'vuon-rau'); assert.equal(d.level, 'topic');
   const e = T.pick({ lesson: 'm7-polynomial', grade: 7 });                  // no picture yet: drawn fallback for Maths, older band
   assert.equal(e.kind, 'svg'); assert.equal(e.level, 'fallback'); assert.equal(e.id, 'fallback-math-old'); assert.equal(e.bg, '#d9eef7');
@@ -88,6 +88,15 @@ test('PT-1 lab pictures: each one belongs to its own lesson and age band only', 
       assert.equal(p.kind, 'img'); assert.equal(p.id, id); assert.equal(p.level, 'lesson'); assert.equal(p.bg, bg);
     });
   // no topic or subject sharing: another chemistry or maths lesson still gets the drawn fallback
-  assert.equal(T.pick({ lesson: 'c7-valence', grade: 7 }).kind, 'svg');
-  assert.equal(T.pick({ lesson: 'm3-money', grade: 3 }).kind, 'svg');
+  assert.equal(T.pick({ lesson: 'c7-bonds', grade: 7 }).kind, 'svg');
+  assert.equal(T.pick({ lesson: 'm3-shapes-make', grade: 3 }).id, 'vuon-rau');
+});
+
+test('PT-2 and PT-3 lab pictures: each one belongs to its own lesson and age band only', () => {
+  [['m3-measure', 'rot-nuoc', 3, '#e3f2f5'], ['m3-money', 'cho-que', 3, '#fbebd3'], ['m3-times-more-less', 'bi-ve', 3, '#eaf3dc'], ['m3-chance', 'tui-bi', 3, '#f3e6f4'], ['s3-sun-shadow', 'cam-que', 3, '#fff0ca'], ['s3-day-night', 'chang-vang', 3, '#e3eef9'], ['p7-light-shadow', 'bong-tay', 7, '#e8e6f5'], ['c7-valence', 'tinh-the-muoi', 7, '#dff1f1'], ['b7-seed-germination', 'hat-dau', 7, '#e6f0e8'], ['p7-braking', 'qua-duong', 7, '#e3eef9'], ['m7-parallel', 'cau-vuot', 7, '#edebe3']]
+    .forEach(([lesson, id, grade, bg]) => {
+      const p = T.pick({ lesson, grade });
+      assert.equal(p.kind, 'img', lesson); assert.equal(p.id, id); assert.equal(p.level, 'lesson'); assert.equal(p.bg, bg);
+    });
+  assert.equal(T.pick({ lesson: 'p7-speed', grade: 7 }).id, 'dap-xe');   // still the bike ride, through its topic
 });
