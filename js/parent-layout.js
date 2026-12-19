@@ -45,6 +45,95 @@
 
     return { folds: folds, stuck: stuck, overview: overview };
   }
+  function fmtShort(iso) { if (!iso) return ''; var d = new Date(iso); return d.getDate() + '/' + (d.getMonth() + 1); }
+  function openForChild(p, href) {
+    return function (e) {
+      if (e) e.preventDefault();
+      KL.store.state.settings.activeProfile = p.id; KL.store.save();
+      if ((root.location.hash || '') === href) KL.app.route(); else root.location.hash = href;
+    };
+  }
+  /** D3: 1-minute weekly parent summary answering 5 evidence-backed questions + child's own open answers.
+   *  100% local & offline (never calls external AI); isolated strictly to learner `p`. */
+  V.parentWeeklyDigest = function (p, at) {
+    if (!KL.skillGraph || !KL.today) return null;
+    var G = KL.skillGraph, now = at ? new Date(at) : KL.now();
+    var weekAgo = new Date(now.getTime() - 7 * 864e5);
+    var weekAgoIso = weekAgo.toISOString();
+    var activeDays = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(now.getTime() - i * 864e5);
+      var dr = (p.days || {})[KL.util.dayKey(d)];
+      if (dr && ((dr.reviews || 0) + (dr.steps || 0) + (dr.lessons || 0)) > 0) activeDays++;
+    }
+    var evMap = T.evidence(p) || {}, weekAnswers = 0;
+    Object.keys(evMap).forEach(function (sid) {
+      (evMap[sid] || []).forEach(function (e) { if (e && e.at && e.at >= weekAgoIso && e.r !== 'blank') weekAnswers++; });
+    });
+    var insights = T.coursesOf(p).map(function (c) { return G.parentInsight(p, c, now); });
+    var understood = [], stuck = [], causes = [], rechecks = [], redoCount = 0;
+    insights.forEach(function (ins) {
+      ins.understood.forEach(function (x) { understood.push(x); });
+      ins.stuck.forEach(function (x) { stuck.push(x); });
+      ins.causes.forEach(function (x) { causes.push(x); });
+      (ins.retention.rechecks || []).forEach(function (x) { rechecks.push(x); });
+      redoCount += ins.retention.redo || 0;
+    });
+    var topAction = (insights.filter(function (ins) { return ins.causes.length; })[0]
+      || insights.filter(function (ins) { return ins.stuck.length; })[0]
+      || insights[0] || {}).action || null;
+    var openAns = KL.mastery && KL.mastery.openAnswers ? KL.mastery.openAnswers(p, 3) : [];
+    var labsDone = KL.labs ? KL.labs.all().filter(function (lab) { return KL.labs.progress(p, lab.id || lab.lesson) >= 3; }).length : 0;
+
+    function row(key, n, vi, en, content) {
+      return h('div.weekly-row', { 'data-weekly': key }, [bi(B(n + '. ' + vi, n + '. ' + en), 'strong', 'weekly-q'), content]);
+    }
+    return h('section.card.parent-weekly', { 'data-parent-weekly': p.id }, [
+      h('div.card-head', null, [bi(B('Tóm tắt 1 phút tuần qua · ' + p.name, '1-minute weekly summary · ' + p.name), 'h3')]),
+      h('p.muted.small', { 'data-weekly': 'strip' }, bi(B(
+        activeDays + '/7 ngày có học · ' + weekAnswers + ' câu trả lời tuần này' + (labsDone ? ' · ' + labsDone + ' phòng thử đã xong' : ''),
+        activeDays + '/7 active days · ' + weekAnswers + ' answers this week' + (labsDone ? ' · ' + labsDone + ' labs done' : '')
+      ), 'span')),
+      row('understood', 1, 'Con đã hiểu vững gì?', 'What does the child understand?',
+        understood.length ? h('ul.weekly-list', null, understood.slice(0, 4).map(function (x) {
+          return h('li', null, [bi(x.skill.name, 'span'), ' ', V.skillChip ? V.skillChip(p, x.skill.id) : null]);
+        })) : bi(B('Chưa có kỹ năng nào tự làm đúng đủ 2 lần: cần kiểm tra thêm.', 'No skill done right on their own twice yet: needs more checking.'), 'p', 'muted small')),
+      row('stuck', 2, 'Con đang vướng ở đâu?', 'Where is the child stuck?',
+        stuck.length ? h('ul.weekly-list', null, stuck.slice(0, 3).map(function (x) {
+          var tgt = G.target(p, x.skill.id);
+          return h('li', null, [bi(x.skill.name, 'span'), ' ', V.skillChip ? V.skillChip(p, x.skill.id) : null, ' ',
+            tgt ? h('a', { href: tgt.href, 'data-act': 'weekly-skill', onclick: openForChild(p, tgt.href) }, bi(B('Luyện ngay', 'Practise'), 'span')) : null]);
+        })) : bi(B('Không có kỹ năng nào đang vướng.', 'Nothing is stuck right now.'), 'p', 'muted small')),
+      row('causes', 3, 'Nguyên nhân có thể là gì?', 'What might be the cause?',
+        causes.length ? h('ul.weekly-list', null, causes.slice(0, 2).map(function (c) {
+          return h('li', null, bi(B(c.target.name.vi + ' ← ' + c.next.skill.name.vi, c.target.name.en + ' ← ' + c.next.skill.name.en), 'span'));
+        })) : bi(B('Chưa có kỹ năng nào sai lặp 2 câu khác nhau để kết luận nguyên nhân: cần kiểm tra thêm.', 'No skill missed on 2 different questions yet: needs more checking.'), 'p', 'muted small')),
+      row('retention', 4, 'Con có còn nhớ sau khi ôn không?', 'Does the child remember after re-check?',
+        rechecks.length ? h('ul.weekly-list', null, rechecks.slice(0, 3).map(function (x) {
+          return h('li', null, bi(B(fmtShort(x.at) + ' · ' + x.skill.name.vi + ': ' + (x.ok ? 'vẫn đúng với câu khác' : 'còn sai với câu khác'),
+            fmtShort(x.at) + ' · ' + x.skill.name.en + ': ' + (x.ok ? 'still right on new question' : 'still wrong on new question')), 'span'));
+        })) : bi(B(redoCount ? 'Chưa có lần ôn lại sau vài ngày (' + redoCount + ' câu làm lại ngay sau gợi ý chưa tính là nhớ lâu).' : 'Chưa có lần ôn lại sau vài ngày: chưa đủ bằng chứng nhớ lâu.',
+          redoCount ? 'No multi-day re-check yet (' + redoCount + ' same-session redos after hints do not prove long-term memory).' : 'No multi-day re-check yet: not enough retention evidence.'), 'p', 'muted small')),
+      topAction ? row('action', 5, 'Hôm nay bố mẹ nên giúp con thế nào?', 'How can parents help today?', h('div.weekly-action', null, [
+        bi(topAction.what, 'p'),
+        h('p.small', null, [bi(B('Câu gợi ý hỏi con: ', 'Question to ask: '), 'strong'), bi(topAction.ask, 'span')]),
+        h('a.btn.btn-primary.btn-small', { href: topAction.href, 'data-act': 'weekly-go', onclick: openForChild(p, topAction.href) }, bi(B('Mở cho ' + p.name, 'Open for ' + p.name), 'span'))
+      ])) : null,
+      openAns.length ? h('div.weekly-row', { 'data-weekly': 'open-answers' }, [
+        bi(B('Con tự giải thích bằng lời của mình (gần nhất)', 'In the child’s own words (latest)'), 'strong', 'weekly-q'),
+        h('ul.weekly-list', null, openAns.map(function (x) {
+          var node = KL.nodes[x.lesson];
+          return h('li', null, [
+            node ? bi(node.title, 'strong') : null, ': ',
+            x.open.said ? bi(B('Con đã kể miệng cho bố mẹ', 'Said aloud to parents'), 'span', 'muted')
+              : h('span', { text: '“' + x.open.text + '”' }),
+            ' ', h('span.chip', { text: x.open.got + '/' + x.open.n })
+          ]);
+        }))
+      ]) : null
+    ]);
+  };
+
   function child(box, p, gold) {
     var pick = function (sel) { var el = box.querySelector(sel); return el; };
     var head = pick('.card-head'), stats = pick('.stat-row'), chart = pick('.activity');
@@ -60,8 +149,9 @@
     var rest = Array.prototype.slice.call(box.children).filter(function (el) { return [head, stats, chartTitle, chart, nameRow, table, unlockAll, early, reset].indexOf(el) < 0; });
 
     var made = courseFolds(p), folds = made.folds, stuck = made.stuck, overview = made.overview;
+    var weekly = V.parentWeeklyDigest ? V.parentWeeklyDigest(p) : null;
     ui.clear(box);
-    ui.add(box, [head, overview, stats,
+    ui.add(box, [head, weekly, overview, stats,
       h('div.parent-courses', null, folds),
       fold(p.id + ':activity', B('Hoạt động 14 ngày và Cúp Vàng', 'Last 14 days and gold cups'), [chartTitle, chart, goldBox], false),
       fold(p.id + ':lessons', B('Bài học, mở khoá và đề thi thử', 'Lessons, unlocking and practice tests'), [table, unlockAll, early], false),
@@ -97,6 +187,7 @@
         onAdmin ? h('button.btn.btn-small', { type: 'button', 'data-act': 'parent-admin', onclick: onAdmin }, [ui.icon('lock', 16), bi(B('Người quản lý: nhập mã Bố mẹ', 'Manager: enter the parent PIN'), 'span')]) : null]),
       h('section.card', { 'data-child-report': p.id }, [
         h('div.card-head', null, [V.avatar ? V.avatar(p, 26) : null, h('h2', { text: p.name }), bi(KL.t('grade', { n: p.grade }), 'span', 'chip')]),
+        V.parentWeeklyDigest ? V.parentWeeklyDigest(p) : null,
         made.overview,
         h('div.stat-row', null, [stat(passed + '/' + ids.length, KL.t('lessonsPassed')), stat(String(KL.srs.due(p).length), KL.t('dueNow'))]),
         h('div.parent-courses', null, made.folds),

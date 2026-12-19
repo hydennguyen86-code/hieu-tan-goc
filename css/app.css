@@ -1067,3 +1067,15 @@ html[data-lang="both"] .buddy-steps li .en { display: none; }
 .parent-profile .parent-fold + .parent-fold { margin-top: .5rem; }
 .parent-page > .parent-fold { background: #fff; }
 .root-cause .btn, .insight-q .btn { border-radius: 16px; text-align: left; white-space: normal; }
+
+/* ---------- D2 living map evidence & D3 1-minute weekly parent digest ---------- */
+.web-evidence { margin: .2rem 0 .4rem; }
+.web-actions { margin: .3rem 0 .6rem; gap: .4rem; }
+.syn-live-state { display: block; font-size: .72rem; font-weight: 700; margin-top: .25rem; color: var(--muted); }
+.parent-weekly { margin: .8rem 0 1rem; background: #fafaf7; border-color: #d6e4da; }
+.weekly-row { padding: .45rem 0; border-top: 1px solid var(--line); }
+.weekly-row:first-of-type { border-top: 0; }
+.weekly-q { display: block; margin-bottom: .25rem; }
+.weekly-list { margin: .2rem 0 .2rem 1.2rem; padding: 0; }
+.weekly-list li { margin-bottom: .25rem; }
+.weekly-action p { margin: .2rem 0 .45rem; }
