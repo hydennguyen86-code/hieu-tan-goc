@@ -151,7 +151,15 @@
     E('c7-formula-build', 'c7-bond-model'),
     E('c7-formula-build', 'c7-element-table'),
     E('p8-ch-transfer', 'c7-atom-parts'),
-    E('p8-cr-dir', 'c7-atom-parts')
+    E('p8-cr-dir', 'c7-atom-parts'),
+    /* ---- Phòng thử PT-4 (18/12/2026): each reason is a summary note of one of the two lessons. b7-lw-transpire ← b7-pt-stomata
+     * is already above. Left out: as-shape ← mp-mid (m3-angles-shapes comes before m3-midpoint), m7-prisms and m7-proportion
+     * notes (already linked through b7-ft-volume and the leaf-water proportion skill). ---- */
+    E('mp-mid', 'ms-unit'),
+    E('s3-fs-hazard', 's3-ht-flow'),
+    E('p7-et-ratio', 'p7-em-design'),
+    E('p8-cr-loop', 'p7-em-design'),
+    E('b7-ft-gas', 'b7-ae-gas')
   ];
 
   function skill(id) { return KL.today && KL.today.skill ? KL.today.skill(id) : null; }
