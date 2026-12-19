@@ -308,13 +308,13 @@
             explain: { vi: '60 + 0,5 · 12 = 60 + 6 = 66 (km).', en: '60 + 0.5 · 12 = 60 + 6 = 66 km.' } },
 
           { id: 'p7te-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Vẫn chuyến dã ngoại giả sử ở trên khi xe điện chạy 12 km/h (xe buýt 40 km/h trong 1,5 h và xe điện 12 km/h trong 0,5 h). Tốc độ trung bình cả chuyến là bao nhiêu km/h?', en: 'For the same assumed field trip when the shuttle runs at 12 km/h (bus 40 km/h for 1.5 h and shuttle 12 km/h for 0.5 h), what is the average speed in km/h?' },
+            prompt: { vi: 'Vẫn chuyến dã ngoại giả sử ở trên khi xe điện chạy 12 km/h (xe buýt 40 km/h trong 1,5 h và xe điện 12 km/h trong 0,5 h), giả sử không có thời gian chờ đổi xe. Tốc độ trung bình cả chuyến là bao nhiêu km/h?', en: 'For the same assumed field trip when the shuttle runs at 12 km/h (bus 40 km/h for 1.5 h and shuttle 12 km/h for 0.5 h), assuming no waiting time between the two legs, what is the average speed in km/h?' },
             answer: 33, tolerance: 0, unit: { vi: 'km/h', en: 'km/h' },
             commonErrors: [
               { value: 26, feedback: { vi: '26 km/h là trung bình cộng (40 + 12) : 2! Phải lấy tổng quãng đường chia tổng thời gian (2 h).', en: '26 km/h is the simple mean (40 + 12) / 2! Divide total distance by total time (2 h).' } }
             ],
             wrongFeedback: { vi: 'Tính tổng quãng đường (66 km) chia tổng thời gian (1,5 + 0,5 = 2 h).', en: 'Divide total distance (66 km) by total time (1.5 + 0.5 = 2 h).' },
-            explain: { vi: 'Tốc độ trung bình = 66 : (1,5 + 0,5) = 66 : 2 = 33 (km/h).', en: 'Average speed = 66 / (1.5 + 0.5) = 66 / 2 = 33 km/h.' } },
+            explain: { vi: 'Không tính thời gian chờ (giả sử), tốc độ trung bình = 66 : (1,5 + 0,5) = 66 : 2 = 33 (km/h). Nếu phải chờ đổi xe thì tổng thời gian dài hơn và tốc độ trung bình nhỏ hơn.', en: 'With no waiting time (assumed), average speed = 66 / (1.5 + 0.5) = 66 / 2 = 33 km/h. Any waiting to change vehicles would add time and lower the average.' } },
 
           { id: 'p7te-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Nếu chặng xe điện trong sơ đồ trên kéo dài từ 30 phút lên 45 phút (vẫn tốc độ w km/h, chặng xe buýt giữ nguyên 60 km) thì biểu thức tổng quãng đường (km) đổi thành gì?', en: 'If the shuttle leg in the diagram extends from 30 min to 45 min (still at w km/h, bus leg unchanged at 60 km), what is the new total distance expression (km)?' },

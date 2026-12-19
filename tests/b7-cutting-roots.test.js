@@ -86,6 +86,9 @@ test('b7-cutting-roots: recompute numeric answers, figure numbers and links', ()
   assert.equal(pq.find((q) => q.id === 'b7cr-p4').answer, m.rootedPct(17, 20) - m.rootedPct(7, 20));
   assert.equal(aq.find((q) => q.id === 'b7cr-a1').answer, m.rootedPct(18, 25));
   assert.equal(aq.find((q) => q.id === 'b7cr-a2').answer, m.rootedPct(18, 25) - m.rootedPct(20, 40));
+  // Differences of two percentages are percentage points, not %
+  assert.equal(pq.find((q) => q.id === 'b7cr-p4').unit.vi, 'điểm phần trăm');
+  assert.equal(aq.find((q) => q.id === 'b7cr-a2').unit.en, 'percentage points');
 
   const hookSvg = lesson.steps.hook.figure.svg;
   assert.ok(hookSvg.includes('17/20 (85%)') && hookSvg.includes('7/20 (35%)'));

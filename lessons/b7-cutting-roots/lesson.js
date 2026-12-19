@@ -265,7 +265,7 @@
           { id: 'b7cr-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Tổ 1 giâm 25 cành, ra rễ 15 cành; Tổ 2 giâm 48 cành, ra rễ 24 cành (giả sử). Minh bảo cách của Tổ 2 hiệu quả hơn vì 24 > 15. Minh sai ở đâu?', en: 'Group 1 planted 25 cuttings and rooted 15; Group 2 planted 48 and rooted 24 (assumed). Minh claims Group 2 is better since 24 > 15. What is Minh\'s mistake?' },
             options: [
-              { text: { vi: 'So số cành thô thay vì tỉ lệ %', en: 'Compared raw counts instead of %' }, correct: true, feedback: { vi: 'Chính xác! Tổ 1 đạt 15/25 = 60%, cao hơn hẳn Tổ 2 (24/48 = 50%).', en: 'Exact! Group 1 reached 15/25 = 60%, beating Group 2\'s 24/48 = 50%.' } },
+              { text: { vi: 'So số cành thô thay vì tỉ lệ %', en: 'Compared raw counts instead of %' }, correct: true, feedback: { vi: 'Chính xác! Tổ 1 đạt 15/25 = 60%, cao hơn Tổ 2 (24/48 = 50%).', en: 'Exact! Group 1 reached 15/25 = 60%, beating Group 2\'s 24/48 = 50%.' } },
               { text: { vi: 'Vì 24 thực ra nhỏ hơn 15 khi chia', en: 'Because 24 is actually smaller than 15' }, feedback: { vi: '24 > 15 đúng, nhưng tổng số cành giâm khác nhau (48 vs 25) nên phải so tỉ lệ %.', en: '24 > 15 is true, yet uneven totals (48 vs 25) require comparing percentages.' } },
               { text: { vi: 'Vì Tổ 2 giâm 48 cành không tính được %', en: 'Because 48 cuttings cannot give a %' }, feedback: { vi: '48 cành tính % rất dễ: 24/48 = 50%.', en: '24/48 is easily calculated as 50%.' } },
               { text: { vi: 'Minh nói đúng, cứ ra nhiều cành là hơn', en: 'Minh is right, more rooted always wins' }, feedback: { vi: 'Muốn so hiệu quả giữa hai cách khi số cành giâm khác nhau bắt buộc phải tính tỉ lệ %.', en: 'Effectiveness across different sample sizes must be compared by percentage.' } }
@@ -274,7 +274,7 @@
 
           { id: 'b7cr-p4', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Theo bảng 4 khay giả sử, Khay 1 đạt 85% ra rễ còn Khay 3 đạt 35%. Tỉ lệ ra rễ của Khay 1 cao hơn Khay 3 bao nhiêu điểm phần trăm?', en: 'From the assumed 4-tray data, Tray 1 rooted 85% and Tray 3 rooted 35%. By how many percentage points is Tray 1 higher?' },
-            answer: 50, tolerance: 0, unit: { vi: '%', en: '%' },
+            answer: 50, tolerance: 0, unit: { vi: 'điểm phần trăm', en: 'percentage points' },
             commonErrors: [
               { value: 10, feedback: { vi: '10 là hiệu số cành (17 − 7); đề hỏi hiệu phần trăm: 85 − 35 = 50.', en: '10 is the cutting count difference (17 − 7); percentage difference is 85 − 35 = 50.' } }
             ],
@@ -314,7 +314,7 @@
 
           { id: 'b7cr-a2', type: 'numeric', kind: 'real-world',
             prompt: { vi: 'Theo bảng trên, tỉ lệ phần trăm ra rễ của Tổ 1 (18/25) cao hơn Tổ 2 (20/40) bao nhiêu điểm phần trăm?', en: 'From the table above, by how many percentage points is Group 1 (18/25) higher than Group 2 (20/40)?' },
-            answer: 22, tolerance: 0, unit: { vi: '%', en: '%' },
+            answer: 22, tolerance: 0, unit: { vi: 'điểm phần trăm', en: 'percentage points' },
             commonErrors: [
               { value: 2, feedback: { vi: '2 là hiệu số cành thô (20 − 18); đổi sang % trước: 72% − 50% = 22.', en: '2 is the raw count gap; convert to % first: 72% − 50% = 22.' } }
             ],

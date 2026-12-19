@@ -85,6 +85,9 @@ test('p7-trip-expression: recompute numeric answers, figure numbers and links', 
   assert.equal(pq.find((q) => q.id === 'p7te-p4').answer, m.total([{ v: 15, t: 0.5 }, { v: 15, t: 0.7 }]).s);
   assert.equal(aq.find((q) => q.id === 'p7te-a1').answer, m.total([{ v: 40, t: 1.5 }, { v: 12, t: 0.5 }]).s);
   assert.equal(aq.find((q) => q.id === 'p7te-a2').answer, m.avgSpeed([{ v: 40, t: 1.5 }, { v: 12, t: 0.5 }]));
+  // Average speed is only total distance / total moving time under the stated no-waiting assumption
+  assert.match(aq.find((q) => q.id === 'p7te-a2').prompt.vi, /không có thời gian chờ/);
+  assert.match(aq.find((q) => q.id === 'p7te-a2').prompt.en, /no waiting time/);
 
   const hookSvg = lesson.steps.hook.figure.svg;
   assert.ok(hookSvg.includes('15 km/h') && hookSvg.includes('0,8 h') && hookSvg.includes('5 km/h') && hookSvg.includes('12 phút'));

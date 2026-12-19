@@ -155,8 +155,8 @@
         ],
         answer: 2,
         reveal: {
-          vi: '**Sai!** Lọ rộng hứng được nhiều giọt nước hơn nhưng đáy cũng rộng tương ứng, nên chiều cao mực nước (**15 mm**) ở hai lọ thẳng thành luôn **bằng nhau**.',
-          en: '**Wrong!** The wide jar catches more rain, yet its base is equally wider, so the water depth (**15 mm**) in both straight-walled jars is **identical**.'
+          vi: '**Sai!** Lọ rộng hứng được nhiều giọt nước hơn nhưng đáy cũng rộng tương ứng, nên chiều cao mực nước (**15 mm**) ở hai lọ thẳng thành (miệng và đáy rộng như nhau) **bằng nhau**, miễn là nước chưa tràn.',
+          en: '**Wrong!** The wide jar catches more rain, yet its base is equally wider, so the water depth (**15 mm**) in both straight-walled jars (same width top to bottom) is **identical**, as long as neither overflows.'
         }
       },
 

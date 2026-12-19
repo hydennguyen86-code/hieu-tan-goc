@@ -217,8 +217,8 @@
       // Task 2: average speed at v = 12, t = 0.8 + walk 5 km/h for 0.2 h -> 10.6 km / 1 h = 10.6 km/h
       ui.clear(q2Box);
       q2Box.appendChild(ui.bi({
-        vi: 'Nhiệm vụ 2: Chọn v = 12 km/h, t = 0,8 h (cộng chặng đi bộ 5 km/h trong 0,2 h). Tốc độ trung bình cả chuyến là bao nhiêu km/h?',
-        en: 'Task 2: Set v = 12 km/h, t = 0.8 h (plus walking 5 km/h for 0.2 h). What is the average speed for the whole trip?'
+        vi: 'Nhiệm vụ 2: Chọn v = 12 km/h, t = 0,8 h (cộng chặng đi bộ 5 km/h trong 0,2 h), không nghỉ giữa hai chặng. Tốc độ trung bình cả chuyến là bao nhiêu km/h?',
+        en: 'Task 2: Set v = 12 km/h, t = 0.8 h (plus walking 5 km/h for 0.2 h), with no break between legs. What is the average speed for the whole trip?'
       }));
       const q2Row = ui.h('div.p7te-bar');
       [

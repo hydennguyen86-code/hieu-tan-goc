@@ -227,10 +227,10 @@
             options: [
               { text: { vi: 'Bóng người trên mặt đất dài gấp đôi chiều cao cơ thể', en: 'Your ground shadow is twice as long as your height' }, feedback: { vi: 'Bóng rất dài xảy ra lúc sáng sớm hoặc chiều muộn khi Mặt Trời thấp và UV dịu hơn.', en: 'Long shadows occur in early morning or late afternoon when UV is lower.' } },
               { text: { vi: 'Bóng người trên mặt đất có màu nhạt do nắng dịu', en: 'Your ground shadow looks faint under gentle light' }, feedback: { vi: 'Quy tắc bóng so sánh chiều dài bóng với chiều cao cơ thể, không xét độ đậm nhạt.', en: 'The Shadow Rule compares shadow length to height, not how dark it looks.' } },
-              { text: { vi: 'Bóng người trên mặt đất ngắn hơn chiều cao cơ thể mình', en: 'Your ground shadow is shorter than your own height' }, correct: true, feedback: { vi: 'Đúng! Khi góc nâng Mặt Trời vượt 45°, bóng ngắn hơn chiều cao người và tia UV xuyên khí quyển mạnh nhất.', en: 'Right! Above 45° solar elevation, shadows are shorter than your height and UV travels through less atmosphere.' } },
+              { text: { vi: 'Bóng người trên mặt đất ngắn hơn chiều cao cơ thể mình', en: 'Your ground shadow is shorter than your own height' }, correct: true, feedback: { vi: 'Đúng! Khi Mặt Trời cao hơn 45°, bóng ngắn hơn chiều cao người và tia UV đi qua ít khí quyển hơn. Đây là gợi ý nhanh; vẫn cần xem chỉ số UV.', en: 'Right! With the sun above 45°, your shadow is shorter than you and UV passes through less air. It is a quick hint; still check the UV Index.' } },
               { text: { vi: 'Bóng người chỉ ngắn hơn đúng chiều dài đôi giày đang đi', en: 'Your shadow only counts when shorter than your shoe' }, feedback: { vi: 'Chỉ cần bóng ngắn hơn chiều cao cơ thể là tia UV đã mạnh rồi, không phải đợi nhỏ bằng đôi giày.', en: 'UV is already strong as soon as your shadow is shorter than your height.' } }
             ],
-            explain: { vi: 'Theo US EPA, khi bóng trên đất ngắn hơn chiều cao cơ thể (góc Mặt Trời > 45°), tia UV đi quãng đường ngắn qua khí quyển nên cường độ rất mạnh.', en: 'Under the US EPA Shadow Rule, a shadow shorter than your height (sun > 45°) signals strong UV requiring shade.' } } }
+            explain: { vi: 'Theo US EPA, bóng ngắn hơn chiều cao cơ thể (Mặt Trời > 45°) là gợi ý tia UV đang mạnh, nên tìm bóng râm. Quy tắc bóng chỉ là gợi ý: mây, độ cao và mặt phản xạ cũng làm đổi UV, nên vẫn cần xem chỉ số UV.', en: 'Per the US EPA Shadow Rule, a shadow shorter than your height (sun > 45°) hints that UV is strong, so seek shade. It is only a hint: clouds, altitude and reflective ground also change UV, so still check the UV Index.' } } }
         ]
       },
 
@@ -246,7 +246,7 @@
           { svg: kpScale, alt: { vi: 'WHO dùng mốc 3+ và 8+; US EPA xếp 6 đến 7 là mức Cao.', en: 'WHO uses 3+ and 8+; US EPA rates 6–7 High.' },
             text: { vi: 'WHO: bảo vệ từ 3+, tăng cường 8+; EPA Cao 6–7.', en: 'WHO: protect 3+, extra 8+; EPA High 6–7.' } },
           { svg: kpShadow, alt: { vi: 'Quy tắc bóng US EPA so sánh độ dài bóng với chiều cao người.', en: 'US EPA Shadow Rule compares shadow length to height.' },
-            text: { vi: 'Bóng ngắn hơn người báo hiệu UV đang mạnh.', en: 'Shadow shorter than height means high UV.' } },
+            text: { vi: 'Bóng ngắn hơn người: gợi ý UV mạnh.', en: 'Shadow shorter than you hints at strong UV.' } },
           { svg: kpCare, alt: { vi: 'Chọn biện pháp bảo vệ da và mắt phù hợp theo điều kiện môi trường.', en: 'Match skin and eye protection to local outdoor conditions.' },
             text: { vi: 'Chọn cách che da, mắt theo môi trường.', en: 'Match skin and eye cover to settings.' } }
         ],
@@ -375,7 +375,7 @@
           { id: 'b8uv-r1', front: { vi: 'WHO (2002/2022) và US EPA đặt ngưỡng bảo vệ da trên thang UV như thế nào?', en: 'What UV protection thresholds do WHO (2002/2022) and US EPA set?' },
             back: { vi: 'WHO: cần bảo vệ từ UV 3+, bảo vệ tăng cường từ UV 8+; US EPA: mức Cao (6–7) đã khuyên che kín và hạn chế nắng 10h–16h.', en: 'WHO: protection at UV 3+, extra protection at UV 8+; US EPA: High (6–7) already advises cover and limiting 10 a.m.–4 p.m. sun.' } },
           { id: 'b8uv-r2', front: { vi: 'Quy tắc bóng (US EPA) giúp ước lượng nhanh cường độ tia UV ngoài trời thế nào?', en: 'How does the US EPA Shadow Rule estimate outdoor UV quickly?' },
-            back: { vi: 'Khi bóng người trên mặt đất ngắn hơn chiều cao cơ thể thì tia UV đang mạnh và cần tìm bóng râm/che chắn.', en: 'When your ground shadow is shorter than your height, UV is strong and you need shade or cover.' } },
+            back: { vi: 'Bóng người ngắn hơn chiều cao cơ thể là gợi ý tia UV đang mạnh, nên tìm bóng râm/che chắn. Đây chỉ là gợi ý nhanh; vẫn xem chỉ số UV.', en: 'A shadow shorter than your height hints that UV is strong, so seek shade or cover. It is only a quick hint; still check the UV Index.' } },
           { id: 'b8uv-r3', front: { vi: 'Bãi cát biển, kính tối không lọc UV hay vùng cao mát 22 °C ảnh hưởng thế nào tới bảo vệ UV?', en: 'How do beach sand, non-UV dark sunglasses, or cool 22 °C highlands affect UV safety?' },
             back: { vi: 'Cát/bọt sóng phản xạ thêm UV (~15–25%), kính tối thiếu UV400 làm giãn đồng tử, và vùng cao không khí loãng hơn vẫn có UV rất cao (WHO 2002).', en: 'Sand/sea foam reflect ~15–25% UV, non-UV400 dark lenses dilate pupils, and thinner highland air keeps UV very high even in cool weather (WHO 2002).' } },
           { id: 'b8uv-r4', front: { vi: 'Người có làn da ngăm nhiều melanin có cần bảo vệ da khi UV cao không?', en: 'Do people with darker, melanin-rich skin still need sun protection at high UV?' },
