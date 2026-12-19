@@ -281,9 +281,12 @@
     }
     function showStuck() {
       clear(extra);
-      if (q.hint && tries >= 1) extra.appendChild(h('div.fb.fb-info', null, [icon('bulb', 20), h('div', null, [bi(t('hint'), 'strong'), bi(q.hint, 'div')])]));
+      var smart = KL.smartHelp && KL.smartHelp.render ? KL.smartHelp.render(q, opts) : null;
+      if (smart) extra.appendChild(smart);
+      else if (q.hint && tries >= 1) extra.appendChild(h('div.fb.fb-info', null, [icon('bulb', 20), h('div', null, [bi(t('hint'), 'strong'), bi(q.hint, 'div')])]));
       if (tries >= 2 && opts.videos && opts.videos.length) {
-        extra.appendChild(h('div.stuck', null, [bi(t('stuckVideo'), 'p'), videoList(opts.videos.slice(0, 2), { compact: true, title: false })]));
+        var vids = KL.smartHelp && KL.smartHelp.sortVideos ? KL.smartHelp.sortVideos(opts.videos) : opts.videos;
+        extra.appendChild(h('div.stuck', null, [bi(t('stuckVideo'), 'p'), videoList(vids.slice(0, 2), { compact: true, title: false })]));
       }
     }
     function explainNode() { return h('div.q-explain', null, [bi(t('explainWhy'), 'strong'), bi(cur.explain, 'span')]); }
