@@ -27,7 +27,7 @@
     '<rect x="308" y="86" width="66" height="90" rx="8" fill="' + FILL.yellow + '" stroke="#f59e0b" stroke-width="2"/>' +
     B(341, 126, 'Sáng', 'Light', 18, ORANGE) +
     seg(60, 206, 330, 206, '#475569', 3) +
-    T(26, 176, 'Nền nằm ngang', 'Level ground', { size: 16, weight: 700, fill: '#475569', anchor: 'start' }) +
+    T(26, 176, 'Nền nằm ngang', 'Level ground', { size: 18, weight: 700, fill: '#475569', anchor: 'start' }) +
     '<line x1="170" y1="206" x2="170" y2="88" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,5"/>' +
     seg(170, 206, 236.0, 111.8, GREEN, 6) +
     F(200, 128, '35°', BLUE, 20) +
@@ -58,7 +58,7 @@
     '<rect x="26" y="88" width="66" height="78" rx="8" fill="' + FILL.yellow + '" stroke="#f59e0b" stroke-width="2"/>' +
     B(59, 122, 'Đèn', 'Lamp', 18, ORANGE) +
     seg(108, 194, 360, 194, '#475569', 3) +
-    T(376, 162, 'Nền nằm ngang', 'Level ground', { size: 16, weight: 700, fill: '#475569', anchor: 'end' }) +
+    T(376, 162, 'Nền nằm ngang', 'Level ground', { size: 18, weight: 700, fill: '#475569', anchor: 'end' }) +
     '<line x1="234" y1="194" x2="234" y2="92" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,5"/>' +
     seg(234, 194, 175.3, 107.0, GREEN, 6) +
     F(212, 120, '34°', BLUE, 20) + F(152, 184, '?°', RED, 20), 230);
