@@ -674,4 +674,18 @@ D['s3-landmarks'] = async function (page) {
   await waitAll(page, 's3-landmarks', ['t-heritage', 't-nature', 't-behave']);
 };
 
+D['s3-leaf-area'] = async function (page) {
+  // tap both leaves, mark 3 grid squares (SVG role=button cells), answer the count, then try the compare buttons until it ticks
+  const btn = (txt) => page.locator(EX + 'button', { hasText: txt }).first().click({ timeout: 5000 }).catch((e) => { throw new Error('s3-leaf-area: no button "' + txt + '": ' + e.message.split('\n')[0]); });
+  await btn('Xem Lá rau muống');
+  await btn('Xem Lá mít');
+  for (let i = 0; i < 3; i++) await page.locator(EX + 'svg [role="button"]').nth(i * 5).click({ timeout: 5000 });
+  await btn('16 cm²');
+  for (const name of ['Lá mít', 'Lá rau muống', 'Bằng nhau']) {
+    if (await checked(page, 'check-compare')) break;
+    await page.locator(EX + '.kl-row button', { hasText: name }).last().click({ timeout: 5000 });
+  }
+  await waitAll(page, 's3-leaf-area', ['tap-leaf', 'mark-cells', 'check-count', 'check-compare']);
+};
+
 module.exports = D;

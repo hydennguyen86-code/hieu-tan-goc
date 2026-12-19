@@ -31,10 +31,14 @@
     /* Chương VIII · Cảm ứng */
     S('b7-cu-plant', 'b7-responses', 'cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc', 'plant responses: towards light, water and touch', 'c-roots-left p-tropism p-no-nerves p-turn-pot p-opposite p-light-test p-shade a-trellis b7-res-whatif-water-both-sides'),
     S('b7-cu-behaviour', 'b7-responses', 'tập tính bẩm sinh với tập tính học được', 'inborn and learned behaviour', 'c-buffalo p-behaviour a-light-trap a-scarecrow a-habit a-own'),
+    S('b7-lb-angle', 'b7-light-bend', 'đo góc nghiêng thân cây, góc bù với mặt đất', 'measuring stem tilt and its supplement with the ground', 'b7lb-c1 b7lb-c2 b7lb-p2 b7lb-p3 b7lb-p4 b7lb-a1 b7lb-a2'),
+    S('b7-lb-tropism', 'b7-light-bend', 'cây hướng sáng: đọc chiều nghiêng và mức tăng theo ngày', 'phototropism: reading the lean and its daily change', 'b7lb-p1 b7lb-p5 b7lb-a3'),
     /* Chương IX · Sinh trưởng và phát triển */
     S('b7-gr-define', 'b7-growth', 'sinh trưởng với phát triển và các giai đoạn của vòng đời', 'growth and development, and the stages of a life cycle', 'c-develop c-mosquito p-grow-or-develop p-frog-order p-rate a-still-water'),
     S('b7-gr-meristem', 'b7-growth', 'mô phân sinh làm cây dài ra, to ra ở đâu', 'where meristems make a plant longer and thicker', 'c-root-tip p-even-growth p-cut-tip a-own b7-gro-whatif-bamboo-mark'),
     S('b7-gr-factors', 'b7-growth', 'yếu tố môi trường và cách điều khiển sinh trưởng', 'environmental factors and controlling growth', 'p-flood p-tilapia a-forest a-garlic a-sunbath b7-gro-apply-tilapia-cold'),
+    S('b7-hc-graph', 'b7-height-chart', 'vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ', 'plotting and reading a height line graph: slope and odd values', 'b7hc-c1 b7hc-p2 b7hc-p3 b7hc-p4 b7hc-p5 b7hc-a1 b7hc-a2'),
+    S('b7-hc-puberty', 'b7-height-chart', 'nhịp lớn dậy thì khác nhau và thói quen giúp lớn', 'different puberty timing and habits that help growth', 'b7hc-c2 b7hc-p1 b7hc-a3'),
     S('b7-me-expr', 'b7-meal-energy', 'lập và tính biểu thức năng lượng E = 4p + 4c + 9f', 'building and evaluating the energy expression E = 4p + 4c + 9f', 'b7me-c1 b7me-p2 b7me-p3 b7me-p4 b7me-a1 b7me-a2'),
     S('b7-me-compare', 'b7-meal-energy', 'so sánh năng lượng các bữa; chất béo cho nhiều năng lượng nhất mỗi gam', 'comparing meals; fat gives the most energy per gram', 'b7me-c2 b7me-p1 b7me-p5 b7me-a3'),
     S('b7-ft-volume', 'b7-fish-tank', 'thể tích nước và diện tích mặt thoáng của bể', 'water volume and surface area of a tank', 'b7ft-p1 b7ft-p2 b7ft-p3 b7ft-p4 b7ft-a1 b7ft-a2'),
@@ -47,6 +51,8 @@
     S('b7-rp-asexual', 'b7-reproduction', 'vì sao sinh sản vô tính cho con giống hệt mẹ', 'why asexual reproduction gives offspring just like the parent', 'c-rose p-cutting-colour p-animal-asexual a-orchid a-graft b7-rep-chk-layering-ring'),
     S('b7-rp-flower', 'b7-reproduction', 'thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa', 'pollination, fertilisation and making fruit and seeds', 'c-seeds p-no-bees p-stages p-fruit-from a-seedless'),
     S('b7-rp-control', 'b7-reproduction', 'phân biệt vô tính với hữu tính và điều khiển sinh sản', 'telling asexual from sexual reproduction, and controlling reproduction', 'p-sort p-fertilisation-type p-corn a-dragon a-carp a-own'),
+    S('b7-cr-cutting', 'b7-cutting-roots', 'giâm cành: giữ lá vừa đủ, cây con giống cây mẹ', 'cuttings: keep just enough leaves; new plants match the parent', 'b7cr-c1 b7cr-p1 b7cr-a3'),
+    S('b7-cr-percent', 'b7-cutting-roots', 'so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ', 'comparing rooting percentages, choosing a chart, wary of small samples', 'b7cr-c2 b7cr-p2 b7cr-p3 b7cr-p4 b7cr-p5 b7cr-a1 b7cr-a2'),
     S('b7-wb-organs', 'b7-whole-body', 'các cơ quan phối hợp khi cơ thể hoạt động', 'how the organs work together when the body is active', 'c-messenger p-chain p-organ-role p-sweat a-water a-brain'),
     S('b7-wb-whole', 'b7-whole-body', 'vì sao cơ thể là một thể thống nhất', 'why the body works as one whole', 'p-fish p-cell-out p-whole a-fever a-own b7-wb-whatif-cell-fed')
   ];
@@ -145,10 +151,10 @@
     'b7-resp-process': 'K7-VS-2', 'b7-resp-link': 'K7-VS-2', 'b7-resp-store': 'K7-VS-2',
     'b7-pt-stomata': 'K7-VS-3', 'b7-ae-gas': 'K7-VS-3',
     'b7-wn-water': 'K7-VS-4', 'b7-wn-diet': 'K7-VS-4', 'b7-pt-vessels': 'K7-VS-4', 'b7-ae-matter': 'K7-VS-4',
-    'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5',
-    'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6',
+    'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5', 'b7-lb-angle': 'K7-VS-5', 'b7-lb-tropism': 'K7-VS-5',
+    'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6', 'b7-hc-graph': 'K7-VS-6', 'b7-hc-puberty': 'K7-VS-6',
     'b7-lw-transpire': 'K7-VS-4', 'b7-lw-ratio': 'K7-VS-4', 'b7-ft-volume': 'K7-VS-4', 'b7-ft-gas': 'K7-VS-4', 'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
-    'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7',
+    'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7', 'b7-cr-cutting': 'K7-VS-7', 'b7-cr-percent': 'K7-VS-7',
     'b7-wb-organs': 'K7-VS-8', 'b7-wb-whole': 'K7-VS-8'
   };
   sinh.forEach(function (s) { s.yccd = yccdOf[s.id] || null; });
