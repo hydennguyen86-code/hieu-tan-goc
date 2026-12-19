@@ -37,7 +37,10 @@ KL.nodeOrder.forEach((id) => {
 
 test('card ids are unique across the app', () => {
   const seen = {};
-  Object.keys(KL.lessons).forEach((id) => KL.lessons[id].steps.review.cards.forEach((c) => {
-    const gid = id + ':' + c.id; assert.ok(!seen[gid], gid); seen[gid] = true;
-  }));
+  KL.nodeOrder.forEach((id) => {
+    assert.ok(KL.lessons[id], 'missing loaded lesson for manifest node ' + id);
+    KL.lessons[id].steps.review.cards.forEach((c) => {
+      const gid = id + ':' + c.id; assert.ok(!seen[gid], gid); seen[gid] = true;
+    });
+  });
 });
