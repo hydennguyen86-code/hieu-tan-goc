@@ -244,20 +244,26 @@
     });
   }
   var STATE = { 0: B('Đang làm dở', 'Half-way'), 1: B('Chưa thử', 'Not tried yet'), 2: B('Đã xong', 'Done') };
+  /* The first 3 labs show at once; every other open lab sits under "Xem thêm", so each lab stays reachable from its
+   * subject page however many labs a course gets (TC-2 19/12: a 4th lab of Toán 3 had dropped out of the card). */
   function labsCard(p, course) {
-    var list = courseLabs(p, course).slice(0, 3);
+    var all = courseLabs(p, course), list = all.slice(0, 3), more = all.slice(3);
     if (!list.length) return null;
+    function item(x) {
+      var tc = x.lab.kind === 'teacher';
+      return h('li', null, h('a.btn.btn-ghost.subject-lab', { href: '#/explore/' + x.id, 'data-act': 'subject-lab', 'data-lab': x.id, 'data-rank': x.rank }, [
+        ui.icon('bulb', 21),
+        h('span', null, [bi(tc ? B('Con thử làm thầy cô', 'You be the teacher') : x.lab.hero.tag || B('Phòng thử', 'Try-it lab'), 'span', 'muted small'),
+          bi(x.lab.hero.question, 'strong'), bi(STATE[x.rank], 'span', 'muted small')])]));
+    }
     return h('section.card.subject-labs', { 'data-subject-labs': course }, [
       h('div.card-head', null, [ui.icon('bulb', 26), bi(B('Khám phá', 'Explore'), 'h2')]),
       bi(B('Phòng thử của môn: con đoán trước, tự thử rồi tự giải câu mới. Không tính điểm bài học.',
         'Try-it labs of this subject: guess first, test it, then solve new questions. Lesson scores are not touched.'), 'p', 'muted small'),
-      h('ul.subject-labs-list', null, list.map(function (x) {
-        var tc = x.lab.kind === 'teacher';
-        return h('li', null, h('a.btn.btn-ghost.subject-lab', { href: '#/explore/' + x.id, 'data-act': 'subject-lab', 'data-lab': x.id, 'data-rank': x.rank }, [
-          ui.icon('bulb', 21),
-          h('span', null, [bi(tc ? B('Con thử làm thầy cô', 'You be the teacher') : x.lab.hero.tag || B('Phòng thử', 'Try-it lab'), 'span', 'muted small'),
-            bi(x.lab.hero.question, 'strong'), bi(STATE[x.rank], 'span', 'muted small')])]));
-      }))]);
+      h('ul.subject-labs-list', null, list.map(item)),
+      more.length ? h('details.subject-labs-more', null, [
+        h('summary', { 'data-act': 'subject-labs-more' }, bi(B('Xem thêm ' + more.length + ' phòng', 'See ' + more.length + ' more'))),
+        h('ul.subject-labs-list', null, more.map(item))]) : null]);
   }
   var showSubject = V.subject;
   if (showSubject) V.subject = function (main, params) {

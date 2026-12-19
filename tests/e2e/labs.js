@@ -109,7 +109,9 @@ async function run(page, grade, lesson, skill, ctl, transfer) {
   }
   const hrefs = await offered();
   check(hrefs.includes('#/explore/' + lesson), grade + ' 7. subject page offers the lab: ' + JSON.stringify(hrefs));
-  await page.click('[data-act="subject-lab"][href="#/explore/' + lesson + '"]');
+  const link = '[data-act="subject-lab"][href="#/explore/' + lesson + '"]';
+  if (!(await page.isVisible(link))) await page.click('[data-act="subject-labs-more"]');   // labs after the first 3 sit under "Xem thêm"
+  await page.click(link);
   await page.waitForSelector('[data-lab="' + lesson + '"]');
   check(await page.evaluate(() => !window.KL.store.active().unlockAll), grade + ' 7. nothing was unlocked to get there');
   await L.assertNoHScroll(page, 'subject labs ' + grade);
