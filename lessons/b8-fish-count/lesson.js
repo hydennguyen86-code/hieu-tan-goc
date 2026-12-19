@@ -151,11 +151,11 @@
         },
         prompt: { vi: 'Chỉ biết một mẻ lưới bắt được 50 con cá, làm cách nào khoa học để ước lượng cả ao có khoảng bao nhiêu con?', en: 'Knowing only one haul caught 50 fish, what scientific way can estimate the total fish in the pond?' },
         options: [
-          { text: { vi: 'Đánh dấu một nhóm, thả rồi bắt lại xem tỉ lệ dấu', en: 'Mark a group, release, then check marked share' } },
           { text: { vi: 'Kết luận ngay cả ao chỉ có đúng 50 con bằng số cá vừa bắt được', en: 'Conclude the whole pond holds exactly 50 fish from that single net' } },
-          { text: { vi: 'Nhân đôi số 50 thành 100 con vì mẻ lưới lúc nào cũng bắt đúng nửa ao', en: 'Double 50 to 100 because a net always catches exactly half a pond' } }
+          { text: { vi: 'Nhân đôi số 50 thành 100 con vì mẻ lưới lúc nào cũng bắt đúng nửa ao', en: 'Double 50 to 100 because a net always catches exactly half a pond' } },
+          { text: { vi: 'Đánh dấu một nhóm, thả rồi bắt lại xem tỉ lệ dấu', en: 'Mark a group, release, then check marked share' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**Bắt – đánh dấu – thả – bắt lại!** Tỉ lệ cá có dấu ở mẻ lưới lần 2 giúp ta suy ngược kích thước cả quần thể cá mà không cần tát cạn ao.',
           en: '**Mark–recapture sampling!** The marked share in the second net lets us infer the whole pond’s population without draining it.'
