@@ -26,10 +26,10 @@ test('s3-sugar-drink: 10 combos, independent grams & cubes, countable cubes, 25 
   const combos = allCombos(lab);
   assert.equal(combos.length, 10);
 
-  const perItem = { water: 0, milk: 12, orange: 24, soda: 36, milktea: 40 };
+  const perItem = { water: 0, tea: 12, orange: 24, soda: 36, milktea: 40 };
   const names = {
     water: 'nước lọc',
-    milk: 'sữa có đường',
+    tea: 'trà xanh có thêm đường',
     orange: 'nước cam có thêm đường',
     soda: 'nước ngọt có ga',
     milktea: 'trà sữa'
@@ -67,10 +67,10 @@ test('s3-sugar-drink: 10 combos, independent grams & cubes, countable cubes, 25 
     assert.equal(/%|[≥≤]|\d[.,]\d/.test(roVi), false, `Grade 3 forbidden symbol: ${roVi}`);
   }
 
-  // Separate check for equal case: 2 sweetened milk (24 g) = 1 boxed orange juice (24 g)
-  assert.equal(perItem.milk * 2, perItem.orange * 1);
-  assert.equal(perItem.milk * 2, 24);
-  const roMilk2 = Array.from(lab.model.readout({ drink: 'milk', count: 2 })).map(x => x.vi).join(' ');
+  // Separate check for equal case: 2 green tea with added sugar (24 g) = 1 orange drink with added sugar (24 g)
+  assert.equal(perItem.tea * 2, perItem.orange * 1);
+  assert.equal(perItem.tea * 2, 24);
+  const roMilk2 = Array.from(lab.model.readout({ drink: 'tea', count: 2 })).map(x => x.vi).join(' ');
   const roOrange1 = Array.from(lab.model.readout({ drink: 'orange', count: 1 })).map(x => x.vi).join(' ');
   assert.ok(roMilk2.includes('Ca bằng nhau') && roMilk2.includes('24 g'));
   assert.ok(roOrange1.includes('Ca bằng nhau') && roOrange1.includes('24 g'));

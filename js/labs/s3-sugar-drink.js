@@ -2,12 +2,12 @@
  * Reading nutrition labels and converting grams of sugar to 4 g sugar cubes (no brand names).
  * Simulated label data ("nhãn giả sử"), grams of sugar per 1 item (4 g per cube):
  *   water   (nước lọc, 500 ml):           0 g ->  0 cubes
- *   milk    (sữa có đường, 180 ml):      12 g ->  3 cubes
+ *   tea     (trà xanh có thêm đường, 250 ml): 12 g ->  3 cubes
  *   orange  (nước cam có thêm đường, 250 ml): 24 g ->  6 cubes
  *   soda    (nước ngọt có ga, 330 ml):   36 g ->  9 cubes
  *   milktea (trà sữa, 500 ml):           40 g -> 10 cubes
  * Controls: drink (5 choices) x count (1 or 2) = 10 combos. Reference mark: 25 g/day (~6 cubes).
- * Equal case: 2 cartons of sweetened milk (24 g, 6 cubes) = 1 carton of orange drink with added sugar (24 g, 6 cubes).
+ * Equal case: 2 bottles of green tea with added sugar (24 g, 6 cubes) = 1 carton of orange drink with added sugar (24 g, 6 cubes).
  * Grade 3 rules: font-size >= 22 in 400 px viewBox; no %, no decimals, no >=/<=.
  * Hints never write out the calculation to the answer (luật 19).
  * Question ids xp-sd-* are new and appear in no lesson.
@@ -26,7 +26,7 @@
 
   var DRINKS = {
     water:   { name: B('Nước lọc', 'Plain water'),               unit: B('chai', 'bottle'), vol: 500, g: 0,  color: '#38bdf8', stroke: '#0284c7', kind: 'bottle' },
-    milk:    { name: B('Sữa có đường', 'Sweetened milk'),        unit: B('hộp',  'carton'), vol: 180, g: 12, color: '#e0f2fe', stroke: '#0369a1', kind: 'carton' },
+    tea:     { name: B('Trà xanh có thêm đường', 'Green tea with added sugar'), unit: B('chai', 'bottle'), vol: 250, g: 12, color: '#bbf7d0', stroke: '#15803d', kind: 'bottle' },
     orange:  { name: B('Nước cam có thêm đường', 'Orange drink with added sugar'), unit: B('hộp', 'carton'), vol: 250, g: 24, color: '#fdba74', stroke: '#c2410c', kind: 'carton' },
     soda:    { name: B('Nước ngọt có ga', 'Fizzy soda'),         unit: B('chai', 'bottle'), vol: 330, g: 36, color: '#fca5a5', stroke: '#b91c1c', kind: 'bottle' },
     milktea: { name: B('Trà sữa', 'Milk tea'),                   unit: B('ly',   'cup'),    vol: 500, g: 40, color: '#fcd34d', stroke: '#92400e', kind: 'cup' }
@@ -158,14 +158,14 @@
       'Read simulated drink labels and convert grams of sugar into 4 g sugar cubes to compare with the 25 g daily added-sugar reference.'),
     hero: {
       tag: B('Đọc nhãn đồ uống', 'Reading drink labels'),
-      question: B('Nước trái cây đóng hộp có ít đường không? Đọc nhãn rồi đếm viên đường.',
-        'Is boxed fruit juice low in sugar? Read the label and count the sugar cubes.'),
+      question: B('Nước cam đóng hộp có ít đường không? Đọc nhãn rồi đếm viên đường.',
+        'Is a boxed orange drink low in sugar? Read the label and count the sugar cubes.'),
       lead: B('Chọn loại đồ uống và số lượng (nhãn giả sử) rồi đếm số viên đường 4 g và so với mốc tham khảo 25 g đường thêm vào mỗi ngày.',
         'Choose a drink and serving count (simulated labels), count the 4 g sugar cubes, and compare to the 25 g daily added-sugar reference.')
     },
     base: {
-      text: B('Mỗi viên đường vuông nặng khoảng 4 g. Bin cầm hộp nước cam có thêm đường 250 ml và nói: "Nước trái cây nên chắc không có đường." Trên nhãn giả sử ghi: đường 24 g.',
-        'Each sugar cube weighs about 4 g. Bin holds a 250 ml carton of orange drink with added sugar and says: "It is fruit juice, so it must have no sugar." The simulated label says: 24 g sugar.'),
+      text: B('Mỗi viên đường vuông nặng khoảng 4 g. Bin cầm hộp nước cam 250 ml và nói: "Nước trái cây nên chắc không có đường." Trên nhãn giả sử ghi: có thêm đường, đường 24 g.',
+        'Each sugar cube weighs about 4 g. Bin holds a 250 ml orange drink carton and says: "It is fruit juice, so it must have no sugar." The simulated label says: sugar added, 24 g sugar.'),
       draw: drawBase,
       alt: B('Hộp nước cam có thêm đường 250 ml có nhãn giả sử ghi đường 24 g, quy đổi 1 viên đường khoảng 4 g và câu nói của Bin.',
         'A 250 ml orange drink with added sugar carton with a simulated label reading 24 g sugar, 1 cube about 4 g, and Bin’s claim.')
@@ -188,16 +188,16 @@
         {
           id: 'drink', kind: 'choice',
           label: B('Loại đồ uống', 'Drink type'),
-          values: ['water', 'milk', 'orange', 'soda', 'milktea'], start: 'orange',
+          values: ['water', 'tea', 'orange', 'soda', 'milktea'], start: 'orange',
           text: function (id) { return DRINKS[id].name; },
           spec: {
             change: B('loại đồ uống và lượng đường ghi trên nhãn giả sử', 'drink type and sugar amount on the simulated label'),
             unit: B('loại đồ uống (g đường trên 1 phần)', 'drink type (g sugar per serving)'),
-            range: B('nước lọc 0 g, sữa có đường 12 g, nước cam có thêm đường 24 g, nước ngọt có ga 36 g, trà sữa 40 g',
-              'water 0 g, sweetened milk 12 g, orange drink with added sugar 24 g, soda 36 g, milk tea 40 g'),
+            range: B('nước lọc 0 g, trà xanh có thêm đường 12 g, nước cam có thêm đường 24 g, nước ngọt có ga 36 g, trà sữa 40 g',
+              'water 0 g, green tea with added sugar 12 g, orange drink with added sugar 24 g, soda 36 g, milk tea 40 g'),
             keep: B('số phần uống đã chọn và quy đổi 4 g một viên đường', 'selected serving count and 4 g per sugar cube'),
-            rule: B('cùng số phần trong bảng này, nước lọc có 0 g đường, còn nước cam có thêm đường, nước ngọt có ga và trà sữa có lượng đường nhiều hơn hẳn sữa có đường',
-              'for the same serving count in this table, water has 0 g sugar while orange drink with added sugar, soda, and milk tea have far more sugar than sweetened milk')
+            rule: B('cùng số phần trong bảng này, nước lọc có 0 g đường, còn nước cam có thêm đường, nước ngọt có ga và trà sữa có lượng đường nhiều hơn hẳn trà xanh có thêm đường',
+              'for the same serving count in this table, water has 0 g sugar while orange drink with added sugar, soda, and milk tea have far more sugar than green tea with added sugar')
           }
         },
         {
@@ -237,10 +237,10 @@
         } else if (grams < REF_GRAMS) {
           var under = REF_GRAMS - grams;
           var extraEq = grams === 24
-            ? ' Ca bằng nhau: 2 hộp sữa có đường (24 g) bằng đúng 1 hộp nước cam có thêm đường (24 g), cùng khoảng 6 viên đường.'
+            ? ' Ca bằng nhau: 2 chai trà xanh có thêm đường (24 g) bằng đúng 1 hộp nước cam có thêm đường (24 g), cùng khoảng 6 viên đường.'
             : '';
           var extraEqEn = grams === 24
-            ? ' Equal case: 2 cartons of sweetened milk (24 g) equal 1 carton of orange drink with added sugar (24 g), both about 6 cubes.'
+            ? ' Equal case: 2 bottles of green tea with added sugar (24 g) equal 1 carton of orange drink with added sugar (24 g), both about 6 cubes.'
             : '';
           lines.push(B('Ít hơn mốc tham khảo 25 g đường thêm vào mỗi ngày là ' + under + ' g.' + extraEq,
             under + ' g below the 25 g daily added-sugar reference.' + extraEqEn));
@@ -268,8 +268,8 @@
         B('Ngoài đời: khát nước thì ưu tiên uống nước lọc hoặc sữa không đường, hạn chế uống nhiều đồ uống có đường và nhớ đánh răng sạch sau khi ăn uống đồ ngọt.',
           'In real life: choose plain water or unsweetened milk when thirsty, limit sugary drinks, and brush teeth after sweet snacks or drinks.')
       ],
-      limit: B('Số gam đường trong bài là số giả sử trên nhãn tưởng tượng, không nêu tên hãng; mỗi sản phẩm thật ngoài đời có số gam khác nhau. Mốc 25 g mỗi ngày (AHA) chỉ tính đường thêm vào và là mốc tham khảo cho trẻ em, không phải con số cố định cho mọi bạn; trong bài, đường của các đồ uống (trừ nước lọc) được giả sử là đường thêm vào. Nước ép trái cây nguyên chất không có đường thêm vào, nhưng WHO vẫn tính đường trong nước ép là đường tự do, nên cũng chỉ nên uống vừa phải. Sữa tươi không đường vẫn có một ít đường tự nhiên có sẵn trong sữa; bài này xét số gam đường ghi trên nhãn giả sử.',
-        'Sugar values here are simulated with no brand names; real products vary. The 25 g daily mark (AHA) counts only added sugar and is a general reference for children, not an exact limit for every individual; here the sugar in every drink except water is assumed to be added sugar. 100% fruit juice has no added sugar, but WHO still counts the sugar in juice as free sugar, so drink it in moderation too. Plain unsweetened milk still contains natural milk sugar; this lab examines the grams printed on the simulated labels.')
+      limit: B('Số gam đường trong bài là số giả sử trên nhãn tưởng tượng, không nêu tên hãng; mỗi sản phẩm thật ngoài đời có số gam khác nhau. Mốc 25 g mỗi ngày (AHA) chỉ tính đường thêm vào và là mốc tham khảo cho trẻ em, không phải con số cố định cho mọi bạn; trong bài, đường của các đồ uống (trừ nước lọc) được giả sử gần hết là đường thêm vào (trà sữa có thêm một ít đường sữa). Nước ép trái cây nguyên chất không có đường thêm vào, nhưng WHO vẫn tính đường trong nước ép là đường tự do, nên cũng chỉ nên uống vừa phải. Sữa tươi không đường vẫn có một ít đường tự nhiên có sẵn trong sữa; bài này xét số gam đường ghi trên nhãn giả sử.',
+        'Sugar values here are simulated with no brand names; real products vary. The 25 g daily mark (AHA) counts only added sugar and is a general reference for children, not an exact limit for every individual; here the sugar in every drink except water is assumed to be almost all added sugar (milk tea also has a little milk sugar). 100% fruit juice has no added sugar, but WHO still counts the sugar in juice as free sugar, so drink it in moderation too. Plain unsweetened milk still contains natural milk sugar; this lab examines the grams printed on the simulated labels.')
     },
     transfer: [
       {
