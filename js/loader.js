@@ -1,0 +1,182 @@
+/* [AD · B3] Shared classic-script content loader (KL.loader).
+ * - Works from file:// and HTTP using relative <script> paths (no fetch, no ES modules).
+ * - Deduplicates concurrent loads, preserves dependency order (widgets.js before lesson.js),
+ *   cleans up failed tags so retries work, guards rapid route changes with navigation tokens,
+ *   and defaults to eager loading during transition (?load=eager or localStorage 'kl-load').
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL = root.KL || {};
+  var doc = root.document;
+
+  var loaded = {};      // src -> true once script executed
+  var inFlight = {};    // src -> Promise<boolean>
+  var navToken = 0;     // incremented on each navigation to prevent stale route renders
+  var MODE_KEY = 'kl-load';
+
+  /** Default 'eager' in B3 to preserve 100% current startup behavior while introducing KL.loader. */
+  function mode() {
+    try {
+      var search = (root.location && root.location.search) || '';
+      var m = /[?&]load=(eager|lazy)\b/.exec(search);
+      if (m) return m[1];
+      var saved = root.localStorage && root.localStorage.getItem(MODE_KEY);
+      if (saved === 'eager' || saved === 'lazy') return saved;
+    } catch (e) { /* private mode or VM without location/storage */ }
+    return loader.defaultMode;
+  }
+
+  /** Low-level script injector. Injectable via loader._inject for unit tests. */
+  function defaultInject(src) {
+    return new Promise(function (resolve) {
+      if (!doc || !doc.head) { resolve(false); return; }
+      var s = doc.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        if (KL.warn) KL.warn('Could not load ' + src);
+        resolve(false);
+      };
+      doc.head.appendChild(s);
+    });
+  }
+
+  function loadScript(src) {
+    if (!src || typeof src !== 'string') return Promise.resolve(false);
+    if (loaded[src]) return Promise.resolve(true);
+    if (inFlight[src]) return inFlight[src];
+    var p = Promise.resolve().then(function () {
+      return (loader._inject || defaultInject)(src);
+    }).then(function (ok) {
+      delete inFlight[src];
+      if (ok) loaded[src] = true;
+      return !!ok;
+    }, function () {
+      delete inFlight[src];
+      return false;
+    });
+    inFlight[src] = p;
+    return p;
+  }
+
+  function cleanId(id) {
+    return typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) ? id : null;
+  }
+
+  /** Ensure one lesson (widgets.js strictly before lesson.js). */
+  function ensureLesson(id) {
+    var safe = cleanId(id);
+    if (!safe) return Promise.resolve(false);
+    if (KL.lessons && KL.lessons[safe]) return Promise.resolve(true);
+    var wSrc = 'lessons/' + safe + '/widgets.js';
+    var lSrc = 'lessons/' + safe + '/lesson.js';
+    return loadScript(wSrc).then(function (okW) {
+      if (!okW) return false;
+      return loadScript(lSrc);
+    }).then(function (okL) {
+      return !!(okL && (!KL.lessons || KL.lessons[safe] || loaded[lSrc]));
+    });
+  }
+
+  /** Ensure a list of lessons in parallel (each lesson keeps its own widgets -> lesson order). */
+  function ensureLessons(ids) {
+    var unique = [];
+    (ids || []).forEach(function (id) {
+      var safe = cleanId(id);
+      if (safe && unique.indexOf(safe) < 0) unique.push(safe);
+    });
+    return Promise.all(unique.map(function (id) {
+      return ensureLesson(id).then(function (ok) { return { id: id, ok: ok }; });
+    })).then(function (rows) {
+      var okList = [], failList = [];
+      rows.forEach(function (r) { (r.ok ? okList : failList).push(r.id); });
+      return { ok: failList.length === 0, loaded: okList, failed: failList };
+    });
+  }
+
+  function ensureExam(id) {
+    var safe = cleanId(id);
+    if (!safe) return Promise.resolve(false);
+    if (KL.mockExams && KL.mockExams.get && KL.mockExams.get(safe)) return Promise.resolve(true);
+    return loadScript('exams/' + safe + '.js');
+  }
+
+  function ensureDrill(name) {
+    var safe = cleanId(name);
+    if (!safe) return Promise.resolve(false);
+    return loadScript('drills/' + safe + '.js');
+  }
+
+  function ensureLab(id) {
+    var safe = cleanId(id);
+    if (!safe) return Promise.resolve(false);
+    if (KL.labs && KL.labs.get && KL.labs.get(safe)) return Promise.resolve(true);
+    return loadScript('js/labs/' + safe + '.js');
+  }
+
+  function ensureSynthesis(idOrGrade) {
+    if (Array.isArray(KL.synthesisContent) && KL.synthesisContent.length) {
+      if (!idOrGrade) return Promise.resolve(true);
+      var hit = KL.synthesisContent.some(function (x) { return x && (x.id === idOrGrade || String(x.grade) === String(idOrGrade)); });
+      if (hit) return Promise.resolve(true);
+    }
+    return loadScript('js/synthesis-content.js');
+  }
+
+  /** Current eager boot path (identical to app.loadLessons before B3). */
+  function loadAll() {
+    var jobs = [];
+    (KL.nodeOrder || []).forEach(function (id) {
+      jobs.push(loadScript('lessons/' + id + '/widgets.js'));
+      jobs.push(loadScript('lessons/' + id + '/lesson.js'));
+    });
+    if (KL.mockExams && Array.isArray(KL.mockExams.FILES)) {
+      KL.mockExams.FILES.forEach(function (f) { jobs.push(loadScript('exams/' + f + '.js')); });
+    }
+    return Promise.all(jobs);
+  }
+
+  function beginNav() { return ++navToken; }
+  function isCurrent(token) { return token === navToken; }
+
+  /** Child-friendly bilingual error card with a retry button. */
+  function errorCard(main, onRetry) {
+    if (!main || !KL.ui) return null;
+    var ui = KL.ui, h = ui.h, bi = ui.bi;
+    var card = h('section.card.center-col', { 'data-view': 'load-error', role: 'alert' }, [
+      ui.icon ? ui.icon('wifi', 36) : null,
+      bi({ vi: 'Chưa mở được bài này.', en: 'Could not open this content yet.' }, 'h2'),
+      bi({ vi: 'Con kiểm tra mạng hoặc thử tải lại nhé. Tiến độ cũ vẫn an toàn.', en: 'Check your connection and try again. Your saved progress is safe.' }, 'p', 'muted'),
+      h('div.row.center', null, [
+        ui.button({ vi: 'Thử lại', en: 'Try again' }, { kind: 'primary', icon: 'retry', act: 'loader-retry', onClick: function () { if (onRetry) onRetry(); } }),
+        h('a.btn.btn-ghost', { href: '#/home' }, bi({ vi: 'Về trang chủ', en: 'Back home' }))
+      ])
+    ]);
+    ui.clear(main);
+    main.appendChild(card);
+    return card;
+  }
+
+  function reset() { loaded = {}; inFlight = {}; navToken = 0; }
+
+  var loader = KL.loader = {
+    defaultMode: 'eager',
+    mode: mode,
+    loadScript: loadScript,
+    ensureLesson: ensureLesson,
+    ensureLessons: ensureLessons,
+    ensureExam: ensureExam,
+    ensureDrill: ensureDrill,
+    ensureLab: ensureLab,
+    ensureSynthesis: ensureSynthesis,
+    loadAll: loadAll,
+    beginNav: beginNav,
+    isCurrent: isCurrent,
+    errorCard: errorCard,
+    isLoaded: function (src) { return !!loaded[src]; },
+    _inject: null,
+    _reset: reset
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
