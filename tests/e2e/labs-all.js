@@ -140,13 +140,17 @@ async function subjectPaths(page, width) {
         const K = window.KL, p = K.store.active();
         const hrefs = Array.from(document.querySelectorAll('[data-act="subject-lab"]')).map((a) => a.getAttribute('href'));
         const open = K.labs.all().filter((x) => K.courses.ofLesson(x.lesson).id === course && K.mastery.isUnlocked(p, x.lesson)).map((x) => '#/explore/' + (x.id || x.lesson));
-        return { hrefs, open, unlockAll: !!p.unlockAll };
+        const shown = document.querySelectorAll('.subject-labs > .subject-labs-list [data-act="subject-lab"]').length, more = !!document.querySelector('[data-act="subject-labs-more"]');
+        return { hrefs, open, shown, more, unlockAll: !!p.unlockAll };
       }, course);
       check(!got.unlockAll, course + ': a real learner, nothing unlocked');
-      check(got.hrefs.length === Math.min(3, got.open.length) && got.hrefs.every((x) => got.open.includes(x)), course + ': offers open labs only, exact hrefs: ' + JSON.stringify(got));
+      check(got.hrefs.length === got.open.length && got.hrefs.every((x) => got.open.includes(x)) && new Set(got.hrefs).size === got.hrefs.length, course + ': offers every open lab exactly once, open labs only, exact hrefs: ' + JSON.stringify(got));
+      check(got.shown === Math.min(3, got.open.length) && (got.open.length > 3) === got.more, course + ': 3 labs shown at once, the rest under "Xem thêm": ' + JSON.stringify(got));
       if (!got.hrefs.length) continue;
-      await page.click('[data-act="subject-lab"][href="' + got.hrefs[0] + '"]');
-      await page.waitForSelector('[data-lab="' + got.hrefs[0].slice('#/explore/'.length) + '"]');
+      const last = got.hrefs[got.hrefs.length - 1];   // the last one: under "Xem thêm" when there are more than 3
+      if (got.more) await page.click('[data-act="subject-labs-more"]');
+      await page.click('[data-act="subject-lab"][href="' + last + '"]');
+      await page.waitForSelector('[data-lab="' + last.slice('#/explore/'.length) + '"]');
       await L.assertNoHScroll(page, 'subject ' + course + ' → ' + got.hrefs[0] + ' ' + width);
     }
   }

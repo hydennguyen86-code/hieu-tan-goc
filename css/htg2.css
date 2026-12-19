@@ -91,4 +91,9 @@ html[data-lang="both"] :is(.htg-hello, .htg-tag) .bi > .en, html[data-lang="both
 .subject-labs-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
 .subject-labs .subject-lab { display: flex; align-items: flex-start; gap: .6rem; width: 100%; min-height: 44px; text-align: left; justify-content: flex-start; white-space: normal; border-radius: 18px; padding: .75rem 1rem; }
 .subject-labs .subject-lab > span { display: grid; gap: .15rem; min-width: 0; overflow-wrap: anywhere; }
+.subject-labs-more { margin-top: .5rem; }
+.subject-labs-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 .25rem; font-weight: 700; }
+.subject-labs-more > summary::-webkit-details-marker { display: none; }
+.subject-labs-more > summary::before { content: '▸'; margin-right: .5rem; }
+.subject-labs-more[open] > summary::before { content: '▾'; }
 .lesson-labs { display: flex; flex-wrap: wrap; gap: .5rem; }
