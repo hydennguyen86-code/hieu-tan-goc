@@ -1,0 +1,368 @@
+/* s3-weather-chance - Ngày mai có mưa không: chắc chắn, có thể hay không thể? (Liên môn TNXH 3 Các đới khí hậu x Toán 3 Khả năng xảy ra, kiểm đếm).
+ * Original text, problems and figures; aligned with CT GDPT 2018 (TT 32/2018/TT-BGDĐT).
+ * All weather logs and tally counts are assumed illustrative data (số liệu giả sử).
+ */
+(function (root) {
+  'use strict';
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var INK = '#1e293b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
+  var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
+
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function F(x, y, text, color, size, anchor) {
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) + '">' + text + '</text>';
+  }
+  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
+  function seg(x1, y1, x2, y2, color, w) {
+    return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"/>';
+  }
+  function cross(x, y) { return '<path d="M' + x + ',' + y + ' l16,16 M' + (x + 16) + ',' + y + ' l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
+  function bundle5(x, y, c) {
+    return seg(x, y, x, y + 20, c, 2.4) + seg(x + 7, y, x + 7, y + 20, c, 2.4) +
+      seg(x + 14, y, x + 14, y + 20, c, 2.4) + seg(x + 21, y, x + 21, y + 20, c, 2.4) +
+      seg(x - 2, y + 17, x + 23, y + 3, c, 2.4);
+  }
+  function strokes(x, y, n, c) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += seg(x + i * 7, y, x + i * 7, y + 20, c, 2.4);
+    return s;
+  }
+
+  /* Hook figure: Mon, Tue, Wed rainy -> Thu ? */
+  var figHook = card(
+    '<rect x="12" y="12" width="376" height="220" rx="14" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(200, 38, 'Nhật ký tháng 7 (giả sử)', 'July weather log (assumed)', 19, BLUE) +
+    '<rect x="24" y="90" width="82" height="122" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
+    B(65, 118, 'T2', 'Mon', 18, BLUE) + B(65, 168, 'Mưa', 'Rain', 18, INK) +
+    '<rect x="114" y="90" width="82" height="122" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
+    B(155, 118, 'T3', 'Tue', 18, BLUE) + B(155, 168, 'Mưa', 'Rain', 18, INK) +
+    '<rect x="204" y="90" width="82" height="122" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
+    B(245, 118, 'T4', 'Wed', 18, BLUE) + B(245, 168, 'Mưa', 'Rain', 18, INK) +
+    '<rect x="294" y="90" width="82" height="122" rx="10" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
+    B(335, 118, 'T5?', 'Thu?', 18, ORANGE) + F(335, 192, '?', ORANGE, 30), 246);
+
+  /* Why figure 1: Tally table for 30 July days (16 rain, 9 cloud, 5 sun) */
+  var picTally = card(
+    '<rect x="10" y="10" width="380" height="252" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    '<rect x="10" y="10" width="380" height="54" rx="10" fill="' + FILL.blue + '"/>' +
+    B(200, 32, 'Kiểm đếm 30 ngày tháng 7 (giả sử)', '30-day July tally (assumed)', 18, BLUE) +
+    seg(10, 64, 390, 64, BLUE, 2) + seg(10, 132, 390, 132, '#cbd5e1', 1.5) + seg(10, 200, 390, 200, '#cbd5e1', 1.5) +
+    B(66, 88, 'Mưa', 'Rain', 18, BLUE) + bundle5(132, 88, BLUE) + bundle5(172, 88, BLUE) + bundle5(212, 88, BLUE) + strokes(252, 88, 1, BLUE) + F(342, 106, '16', BLUE, 22) +
+    B(66, 156, 'Mây', 'Cloud', 18, INK) + bundle5(132, 156, '#475569') + strokes(172, 156, 4, '#475569') + F(342, 174, '9', INK, 22) +
+    B(66, 224, 'Nắng', 'Sun', 18, ORANGE) + bundle5(132, 224, ORANGE) + F(342, 242, '5', ORANGE, 22), 274);
+
+  /* Why figure 2: Three chance boxes */
+  var picThree = card(
+    '<rect x="12" y="12" width="376" height="74" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    B(200, 38, 'Chắc chắn: Mặt Trời mọc phía đông', 'Certain: Sun rises in the east', 18, GREEN) +
+    '<rect x="12" y="96" width="376" height="74" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(200, 122, 'Có thể: Ngày mai mưa mùa mưa', 'Possible: Rain tomorrow in season', 18, BLUE) +
+    '<rect x="12" y="180" width="376" height="74" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
+    B(200, 206, 'Không thể: Tuyết tháng 7 TP HCM', 'Impossible: July snow in HCM City', 18, RED), 268);
+
+  /* Connect figure: 30 assumed September days (14 rain, 9 cloud, 7 sun) */
+  var picConnect = card(
+    '<rect x="12" y="12" width="376" height="202" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(200, 38, 'Tháng 9 Cần Thơ (30 ngày giả sử)', 'Sep in Can Tho (30 assumed days)', 18, BLUE) +
+    '<rect x="24" y="94" width="110" height="104" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
+    B(79, 120, 'Mưa', 'Rain', 18, BLUE) + F(79, 184, '14', BLUE, 24) +
+    '<rect x="145" y="94" width="110" height="104" rx="10" fill="' + FILL.grey + '" stroke="#64748b" stroke-width="2"/>' +
+    B(200, 120, 'Mây', 'Cloud', 18, INK) + F(200, 184, '9', INK, 24) +
+    '<rect x="266" y="94" width="110" height="104" rx="10" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
+    B(321, 120, 'Nắng', 'Sun', 18, ORANGE) + F(321, 184, '7', ORANGE, 24), 226);
+
+  /* Apply figure: 31 assumed August days in Nha Trang (19 sun, 8 cloud, 4 rain) */
+  var figApply = card(
+    '<rect x="12" y="12" width="376" height="218" rx="12" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
+    '<rect x="12" y="12" width="376" height="58" rx="10" fill="' + FILL.yellow + '"/>' +
+    B(200, 36, 'Tháng 8 Nha Trang (31 ngày giả sử)', 'Aug Nha Trang (31 assumed days)', 18, ORANGE) +
+    seg(12, 70, 388, 70, ORANGE, 2) + seg(12, 122, 388, 122, '#cbd5e1', 1.5) + seg(12, 174, 388, 174, '#cbd5e1', 1.5) +
+    seg(254, 70, 254, 230, '#cbd5e1', 1.8) +
+    B(132, 92, 'Ngày nắng', 'Sunny days', 18, ORANGE) + F(320, 104, '19 ngày', ORANGE, 19) +
+    B(132, 144, 'Nhiều mây', 'Cloudy days', 18, INK) + F(320, 156, '8 ngày', INK, 19) +
+    B(132, 196, 'Ngày mưa', 'Rainy days', 18, BLUE) + F(320, 208, '4 ngày', BLUE, 19), 244);
+
+  /* Summary concept map (480 x 620) */
+  var figMap = (function () {
+    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
+    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
+    s += '<rect x="26" y="10" width="428" height="76" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
+      T(240, 42, 'THỜI TIẾT & KHẢ NĂNG XẢY RA', 'WEATHER & CHANCE', { size: 20, weight: 800, fill: '#1e3a8a' });
+    s += cell(10, 100, BLUE) + B(122, 140, 'Kiểm đếm bó 5', 'Bundles of 5', 18, BLUE) +
+      B(122, 196, 'Đếm nhanh 30 ngày', 'Count 30 days fast', 18, INK) +
+      B(122, 252, 'Trừ so nhiều, ít', 'Subtract to compare', 18, GREEN);
+    s += cell(245, 100, GREEN) + B(357, 140, 'Chắc chắn', 'Certain', 18, GREEN) +
+      B(357, 196, 'Luôn xảy ra', 'Always happens', 18, INK) +
+      B(357, 252, 'Mặt Trời mọc đông', 'Sun rises east', 18, GREEN);
+    s += cell(10, 322, ORANGE) + B(122, 362, 'Có thể', 'Possible', 18, ORANGE) +
+      B(122, 418, 'Lúc có, lúc không', 'May or may not', 18, INK) +
+      B(122, 474, 'Ngày mai có mưa', 'Rain tomorrow', 18, BLUE);
+    s += cell(245, 322, RED) + B(357, 362, 'Không thể', 'Impossible', 18, RED) +
+      B(357, 418, 'Không bao giờ có', 'Never happens', 18, INK) +
+      B(357, 474, 'Tuyết tháng 7 HCM', 'July snow in HCM', 18, RED);
+    s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
+      cross(38, 569) + B(258, 572, 'Ít khi KHÔNG phải là không thể!', 'Rare is NOT impossible!', 18, RED);
+    return s + '</svg>';
+  })();
+
+  /* Key point cards (Grade 3: keyPoint <= 8 words) */
+  var kpTally = card(B(200, 64, 'Gom bó 5 gạch để đếm nhanh', 'Group 5 tallies to count fast', 18, BLUE) +
+    B(200, 134, 'Trừ hai số tìm nhiều ít', 'Subtract to compare counts', 18, INK), 210);
+  var kpRain = card(B(200, 64, 'Mùa mưa vẫn có ngày nắng', 'Rainy season still has sun', 18, ORANGE) +
+    B(200, 134, 'Ngày mai mưa chỉ là có thể', 'Rain tomorrow is only possible', 18, INK), 210);
+  var kpRare = card(B(200, 64, 'Ít khi vẫn là có thể', 'Rare events are still possible', 18, PURPLE) +
+    B(200, 134, 'Không thể là không bao giờ', 'Impossible means never happens', 18, INK), 210);
+  var kpZone = card(B(200, 64, 'Vùng nhiệt đới không có tuyết', 'Tropical zones get no snow', 18, RED) +
+    B(200, 134, 'Khí hậu giúp đoán đúng mức', 'Climate guides chance words', 18, INK), 210);
+
+  KL.registerLesson({
+    id: 's3-weather-chance',
+    version: 1,
+    minutes: 20,
+    summary: {
+      vi: 'Tháng 7 đã mưa liền ba ngày: ngày mai có chắc chắn mưa không, và kiểm đếm lịch thời tiết giúp con trả lời thế nào?',
+      en: 'It rained three days in a row in July: is rain tomorrow certain, and how does tallying the calendar help?'
+    },
+
+    terms: [
+      { vi: 'kiểm đếm', en: 'tallying', note: { vi: 'vẽ gạch gom theo từng bó 5 để đếm số ngày thật nhanh', en: 'drawing strokes in bundles of 5 to count days quickly' } },
+      { vi: 'chắc chắn', en: 'certain', note: { vi: 'sự kiện luôn luôn xảy ra, không có trường hợp ngược lại', en: 'an event that always happens with no exception' } },
+      { vi: 'có thể', en: 'possible', note: { vi: 'sự kiện có lúc xảy ra, có lúc không (kể cả khi ít khi xảy ra)', en: 'an event that may or may not happen, even if rare' } },
+      { vi: 'không thể', en: 'impossible', note: { vi: 'sự kiện không bao giờ xảy ra được trong điều kiện đó', en: 'an event that can never happen under those conditions' } }
+    ],
+
+    videos: [
+      { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-18',
+        title: { vi: 'TNXH 3 Bài 27: Trái Đất và các đới khí hậu', en: 'Nature & Society 3: Earth and climate zones' },
+        url: 'https://www.youtube.com/watch?v=7qyqRDEhySo' },
+      { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-18',
+        title: { vi: 'Có thể, chắc chắn, không thể (Toán 3)', en: 'Possible, certain, impossible (Maths 3)' },
+        url: 'https://www.youtube.com/watch?v=QVQa6bH_vBM' },
+      { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-18',
+        title: { vi: 'Khí hậu các mùa ở Việt Nam', en: 'Seasons and climate in Viet Nam' },
+        url: 'https://www.youtube.com/watch?v=h8nSo_QumkE' },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: { vi: 'Chắc chắn, có thể, không thể lớp 3 (tiếng Anh)', en: 'Certain possible impossible probability grade 3' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('certain possible impossible probability grade 3') },
+      { kind: 'search', lang: 'en', source: 'YouTube',
+        title: { vi: 'Bảng kiểm đếm thời tiết cho thiếu nhi (tiếng Anh)', en: 'Tally charts weather graph for kids' },
+        url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('tally charts weather graph for kids') }
+    ],
+
+    steps: {
+      hook: {
+        scenario: {
+          vi: 'Tháng 7 ở miền Nam đang vào mùa mưa. Thứ Hai, Thứ Ba và Thứ Tư đều mưa rào (giả sử). Bạn Khôi nói: "Mưa ba ngày liền nên Thứ Năm CHẮC CHẮN sẽ mưa!"',
+          en: 'July in southern Vietnam is rainy season. Monday, Tuesday and Wednesday all rained (assumed). Khoi says: "Three rainy days mean Thursday is CERTAIN to rain!"'
+        },
+        figure: {
+          svg: figHook,
+          alt: { vi: 'Nhật ký giả sử: Thứ Hai, Thứ Ba, Thứ Tư đều mưa; Thứ Năm có dấu hỏi.', en: 'Assumed log: Mon, Tue, Wed rained; Thursday has a question mark.' }
+        },
+        prompt: { vi: 'Theo con, nhận xét của bạn Khôi đúng hay chưa đúng?', en: 'Is Khoi’s statement right or not?' },
+        options: [
+          { text: { vi: 'Chưa đúng, Thứ Năm chỉ là có thể mưa', en: 'Not right, rain Thursday is only possible' } },
+          { text: { vi: 'Đúng, mưa ba ngày liền thì mai chắc chắn mưa', en: 'Right, three rainy days guarantee rain' } },
+          { text: { vi: 'Chưa đúng, Thứ Năm không thể mưa nữa', en: 'Not right, rain Thursday is impossible' } }
+        ],
+        answer: 0,
+        reveal: {
+          vi: '**Chưa đúng!** Mùa mưa có nhiều ngày mưa nhưng vẫn xen ngày nắng và ngày mây, nên Thứ Năm chỉ là **"có thể"** mưa.',
+          en: '**Not right!** Rainy season still mixes in sunny and cloudy days, so rain on Thursday is only **"possible"**.'
+        }
+      },
+
+      explore: {
+        intro: {
+          vi: 'Lọc các ngày mưa trên lịch 30 ngày tháng 7 (giả sử), tự đếm số ngày mưa rồi xếp hai câu thời tiết vào đúng hộp.',
+          en: 'Filter rainy days on the 30-day July log (assumed), count them, then sort two weather cards.'
+        },
+        widget: 's3-weather-chance/weather-tally',
+        tasks: [
+          { id: 'filter-rain', auto: true, text: { vi: 'Bấm "Lọc ngày mưa" trên lịch 30 ngày.', en: 'Tap "Filter rain" on the 30-day calendar.' } },
+          { id: 'check-rain', auto: true, text: { vi: 'Đếm và chọn đúng số ngày mưa của tháng 7.', en: 'Count and pick the right number of rainy days.' } },
+          { id: 'check-snow', auto: true, text: { vi: 'Xếp đúng câu tuyết rơi tháng 7 ở TP Hồ Chí Minh.', en: 'Sort the July snow in Ho Chi Minh City card.' } },
+          { id: 'check-tomorrow', auto: true, text: { vi: 'Xếp đúng câu ngày mai trong tháng 7 có mưa.', en: 'Sort the rain tomorrow in July card.' } }
+        ]
+      },
+
+      why: {
+        blocks: [
+          { type: 'text', text: {
+            vi: 'Kiểm đếm lịch thời tiết và hiểu khí hậu giúp con chọn đúng mức khả năng.',
+            en: 'Tallying weather logs and knowing climate help you pick the right chance level.'
+          } },
+          { type: 'chain', title: { vi: 'Kiểm đếm bó 5 và ba mức khả năng', en: 'Bundles of 5 and three chance levels' }, items: [
+            { svg: picTally, alt: { vi: 'Bảng kiểm đếm 30 ngày tháng 7 giả sử: 16 mưa (3 bó 5 + 1), 9 mây, 5 nắng.', en: 'Assumed 30-day July tally: 16 rain (3 fives + 1), 9 cloud, 5 sun.' },
+              text: { vi: 'Gom **bó 5 gạch** để đếm nhanh: mùa mưa vẫn có ngày nắng.', en: 'Group **bundles of 5** to count fast: rainy season still has sun.' } },
+            { svg: picThree, alt: { vi: 'Chắc chắn: Mặt Trời mọc đông; Có thể: ngày mai mưa; Không thể: tuyết tháng 7 TP HCM.', en: 'Certain: Sun rises east; Possible: rain tomorrow; Impossible: July snow in HCM.' },
+              text: { vi: 'Phân biệt rõ **chắc chắn, có thể, không thể** theo khí hậu thật.', en: 'Sort **certain, possible, impossible** using real climate facts.' } }
+          ] },
+          { type: 'check', question: { id: 's3wc-c1', type: 'mcq',
+            prompt: { vi: 'Ở một tháng khác (giả sử), hàng "Mưa" có 3 bó 5 gạch và 3 gạch lẻ. Có bao nhiêu ngày mưa?', en: 'In another assumed month, the "Rain" row has 3 bundles of 5 strokes plus 3 extra strokes. How many rainy days?' },
+            options: [
+              { text: { vi: '18 ngày', en: '18 days' }, correct: true, feedback: { vi: 'Đúng! 5 + 5 + 5 + 3 = 18 ngày.', en: 'Right! 5 + 5 + 5 + 3 = 18 days.' } },
+              { text: { vi: '15 ngày', en: '15 days' }, feedback: { vi: '3 bó là 15 ngày, con nhớ cộng thêm 3 gạch lẻ bên cạnh.', en: '3 bundles make 15 days; add the 3 extra strokes.' } },
+              { text: { vi: '13 ngày', en: '13 days' }, feedback: { vi: 'Mỗi bó có gạch chéo là 5 ngày chứ không phải 4 ngày nhé.', en: 'Each crossed bundle is 5 days, not 4.' } },
+              { text: { vi: '20 ngày', en: '20 days' }, feedback: { vi: '20 ngày phải là 4 bó 5 gạch; ở đây chỉ có 3 bó và 3 gạch.', en: '20 days needs 4 bundles of 5; here there are 3 bundles plus 3.' } }
+            ],
+            explain: { vi: '3 bó 5 gạch là 15 ngày, cộng 3 gạch lẻ được 18 ngày.', en: '3 bundles of 5 make 15, plus 3 equals 18 days.' } } },
+          { type: 'callout', kind: 'tip', text: {
+            vi: '**Cẩn thận nhé:** "Ít khi xảy ra" vẫn là **có thể**. Chỉ dùng **không thể** khi sự kiện không bao giờ xảy ra được.',
+            en: '**Watch out:** "Rarely happens" is still **possible**. Use **impossible** only when an event can never happen.'
+          } },
+          { type: 'check', question: { id: 's3wc-c2', type: 'mcq',
+            prompt: { vi: 'Câu "Tuyết rơi ở Thành phố Hồ Chí Minh vào tháng 7" thuộc nhóm nào?', en: 'Which box fits "Snow falls in Ho Chi Minh City in July"?' },
+            options: [
+              { text: { vi: 'Không thể', en: 'Impossible' }, correct: true, feedback: { vi: 'Chuẩn! TP Hồ Chí Minh ở vùng nhiệt đới nóng quanh năm nên không thể có tuyết rơi.', en: 'Spot on! Ho Chi Minh City is warm and tropical year-round, so snow cannot fall.' } },
+              { text: { vi: 'Có thể', en: 'Possible' }, feedback: { vi: 'Tuyết chỉ rơi khi trời rất lạnh gần 0 °C; tháng 7 ở TP Hồ Chí Minh luôn ấm nóng.', en: 'Snow needs freezing temperatures near 0 °C; July in Ho Chi Minh City is warm.' } },
+              { text: { vi: 'Chắc chắn', en: 'Certain' }, feedback: { vi: 'Chắc chắn nghĩa là lúc nào cũng xảy ra — trái ngược với tuyết ở vùng nhiệt đới.', en: 'Certain means it always happens — the opposite of snow in the tropics.' } },
+              { text: { vi: 'Vừa có thể vừa chắc chắn', en: 'Both possible and certain' }, feedback: { vi: 'Mỗi sự kiện chỉ thuộc đúng một mức; tuyết tháng 7 ở TP Hồ Chí Minh là không thể.', en: 'Each event fits one level; July snow in Ho Chi Minh City is impossible.' } }
+            ],
+            explain: { vi: 'TP Hồ Chí Minh ở đới nóng nên tuyết rơi vào tháng 7 là sự kiện không thể.', en: 'Ho Chi Minh City lies in the tropical zone, so July snow is impossible.' } } }
+        ]
+      },
+
+      summary: {
+        figure: {
+          svg: figMap,
+          alt: { vi: 'Sơ đồ 4 ô: kiểm đếm bó 5, chắc chắn, có thể, không thể; ít khi không phải là không thể.', en: 'Four-box map: bundles of 5, certain, possible, impossible; rare is not impossible.' },
+          caption: { vi: 'Tóm tắt kiểm đếm lịch thời tiết và ba mức khả năng xảy ra.', en: 'Summary of weather tallies and the three chance levels.' }
+        },
+        keyPoints: [
+          { svg: kpTally, alt: { vi: 'Gom bó 5 gạch để đếm nhanh.', en: 'Group 5 tallies to count fast.' },
+            text: { vi: 'Gom bó 5 gạch để đếm nhanh.', en: 'Group 5 tallies to count fast.' } },
+          { svg: kpRain, alt: { vi: 'Mùa mưa vẫn có ngày nắng.', en: 'Rainy season still has sun.' },
+            text: { vi: 'Mùa mưa vẫn có ngày nắng.', en: 'Rainy season still has sun.' } },
+          { svg: kpRare, alt: { vi: 'Ít khi vẫn là có thể.', en: 'Rare events are still possible.' },
+            text: { vi: 'Ít khi vẫn là có thể.', en: 'Rare events are still possible.' } },
+          { svg: kpZone, alt: { vi: 'Vùng nhiệt đới không có tuyết.', en: 'Tropical zones get no snow.' },
+            text: { vi: 'Vùng nhiệt đới không có tuyết.', en: 'Tropical zones get no snow.' } }
+        ],
+        links: [
+          { lesson: 's3-climate-zones', note: { vi: 'Bài Các đới khí hậu giúp con biết vì sao Việt Nam thuộc đới nóng và không có tuyết tháng 7.', en: 'Climate zones explains why Vietnam is in the tropical zone with no July snow.' } },
+          { lesson: 'm3-chance', note: { vi: 'Bài Khả năng xảy ra giúp con luyện thêm chắc chắn, có thể, không thể với hộp bi.', en: 'Chance helps you practise certain, possible, and impossible with marbles.' } }
+        ]
+      },
+
+      practice: {
+        questions: [
+          { id: 's3wc-p1', type: 'mcq', kind: 'connect',
+            figure: {
+              svg: picConnect,
+              alt: { vi: 'Bảng 30 ngày tháng 9 giả sử ở Cần Thơ: 14 ngày mưa, 9 ngày mây, 7 ngày nắng.', en: 'Assumed 30-day September log in Can Tho: 14 rainy, 9 cloudy, 7 sunny.' }
+            },
+            prompt: { vi: 'Nhìn bảng 30 ngày tháng 9 giả sử ở Cần Thơ (mùa mưa đới nóng). Nói "Ngày mai trời có mưa" thuộc mức nào?', en: 'Look at the assumed 30-day September log in Can Tho (tropical rainy season). What level is "It will rain tomorrow"?' },
+            options: [
+              { text: { vi: 'Có thể, vì tháng có cả mưa và nắng', en: 'Possible, since both rain and sun occur' }, correct: true, feedback: { vi: 'Đúng! Có 14 ngày mưa nhưng vẫn có 16 ngày không mưa nên là "có thể".', en: 'Right! There are 14 rainy days and 16 dry days, so it is "possible".' } },
+              { text: { vi: 'Chắc chắn, vì ngày mưa nhiều nhất bảng', en: 'Certain, since rain has the highest count' }, feedback: { vi: 'Nhiều hơn không phải là chắc chắn; vẫn còn 9 ngày mây và 7 ngày nắng.', en: 'Most frequent is not certain; 9 cloudy and 7 sunny days still occur.' } },
+              { text: { vi: 'Không thể, vì mưa chưa đủ cả 30 ngày', en: 'Impossible, since it did not rain 30 days' }, feedback: { vi: 'Đã có tới 14 ngày mưa thì hoàn toàn có thể xảy ra mưa.', en: 'With 14 rainy days recorded, rain is definitely possible.' } },
+              { text: { vi: 'Không xếp được vì thiếu số phần trăm', en: 'Cannot sort without percentages' }, feedback: { vi: 'Chỉ cần biết có cả ngày mưa lẫn ngày không mưa là xếp được vào "có thể".', en: 'Seeing both rainy and dry days is enough to pick "possible".' } }
+            ],
+            explain: { vi: 'Tháng 9 có cả ngày mưa (14) lẫn ngày không mưa (16), nên ngày mai mưa là "có thể".', en: 'September has both rainy (14) and dry (16) days, so rain tomorrow is "possible".' } },
+
+          { id: 's3wc-p2', type: 'numeric', kind: 'compute',
+            prompt: { vi: 'Theo bảng tháng 9 giả sử ở Cần Thơ (14 ngày mưa, 9 ngày mây, 7 ngày nắng), số ngày mưa nhiều hơn số ngày nắng bao nhiêu ngày?', en: 'From the assumed September table in Can Tho (14 rainy, 9 cloudy, 7 sunny), how many more rainy days than sunny days are there?' },
+            answer: 7, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
+            commonErrors: [
+              { value: 21, feedback: { vi: 'So nhiều hơn bao nhiêu thì trừ: 14 − 7 = 7 ngày.', en: 'Subtract 14 − 7 = 7 days, do not add.' } },
+              { value: 5, feedback: { vi: '14 − 9 = 5 là so với ngày mây; đề hỏi so với ngày nắng (7).', en: '14 − 9 = 5 compares with cloudy; compare with sunny (7).' } }
+            ],
+            wrongFeedback: { vi: 'Lấy số ngày mưa (14) trừ số ngày nắng (7).', en: 'Subtract sunny days (7) from rainy days (14).' },
+            explain: { vi: '14 − 7 = 7 (ngày).', en: '14 − 7 = 7 days.' } },
+
+          { id: 's3wc-p3', type: 'mcq', kind: 'find-error',
+            prompt: { vi: 'Bảng tháng 2 mùa khô ở miền Nam (giả sử) chỉ ghi nhận 1 ngày mưa trái mùa. Bạn An nói: "Vậy tháng 2 KHÔNG THỂ có mưa." An sai ở đâu?', en: 'An assumed February dry-season log had only 1 rainy day. An says: "So rain in February is IMPOSSIBLE." What is An’s mistake?' },
+            options: [
+              { text: { vi: 'Nhầm giữa ít khi xảy ra với không thể', en: 'Confused rarely happens with impossible' }, correct: true, feedback: { vi: 'Chuẩn! Dù chỉ có 1 ngày mưa thì mưa vẫn xảy ra được, nên là "có thể".', en: 'Spot on! Even 1 rainy day shows rain can happen, so it is "possible".' } },
+              { text: { vi: 'Tháng 2 ở miền Nam là tháng mưa nhiều nhất', en: 'February is the rainiest month in the south' }, feedback: { vi: 'Tháng 2 là mùa khô, nhưng mùa khô vẫn có thể xuất hiện mưa trái mùa.', en: 'February is dry season, yet occasional showers can still occur.' } },
+              { text: { vi: 'Phải nói tháng 2 chắc chắn có mưa mỗi ngày', en: 'Should say February is certain to rain daily' }, feedback: { vi: '1 ngày mưa trên cả tháng càng không thể nói là "chắc chắn".', en: '1 rainy day in the month is certainly not "certain".' } },
+              { text: { vi: 'An nói đúng vì 1 ngày quá ít để tính', en: 'An is right since 1 day is too small' }, feedback: { vi: 'Chỉ cần có 1 ngày xảy ra là không còn là "không thể" nữa.', en: 'Even 1 occurrence rules out "impossible".' } }
+            ],
+            explain: { vi: 'Ít khi xảy ra vẫn thuộc mức "có thể", không phải "không thể".', en: 'Rare events are still "possible", never "impossible".' } },
+
+          { id: 's3wc-p4', type: 'numeric', kind: 'compute',
+            prompt: { vi: 'Khi kiểm đếm ngày nắng trong tháng 1 (giả sử), tổ con ghi được 4 bó 5 gạch và thêm 3 gạch lẻ. Đó là bao nhiêu ngày nắng?', en: 'When tallying sunny days in January (assumed), your group draws 4 bundles of 5 strokes plus 3 extra strokes. How many sunny days is that?' },
+            answer: 23, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
+            commonErrors: [
+              { value: 19, feedback: { vi: 'Mỗi bó là 5 gạch (không phải 4): 4 × 5 + 3 = 23.', en: 'Each bundle is 5 (not 4): 4 × 5 + 3 = 23.' } },
+              { value: 20, feedback: { vi: '4 bó là 20 ngày, nhớ cộng thêm 3 gạch lẻ nữa.', en: '4 bundles make 20; remember the 3 extra strokes.' } }
+            ],
+            wrongFeedback: { vi: 'Tính 4 × 5 = 20 rồi cộng thêm 3.', en: 'Compute 4 × 5 = 20, then add 3.' },
+            explain: { vi: '4 × 5 + 3 = 23 (ngày).', en: '4 × 5 + 3 = 23 days.' } },
+
+          { id: 's3wc-p5', type: 'mcq', kind: 'what-if',
+            prompt: { vi: 'Bản tin thời tiết báo: "Chiều mai có thể có mưa rào." Con nên hiểu và chuẩn bị thế nào khi đi học?', en: 'The forecast says: "Showers are possible tomorrow afternoon." How should you understand and prepare?' },
+            options: [
+              { text: { vi: 'Mang áo mưa phòng mưa, biết trời có thể tạnh', en: 'Pack rain gear, knowing it may stay dry' }, correct: true, feedback: { vi: 'Rất hợp lý! Dự báo nói khả năng xảy ra giúp con chủ động mang áo mưa.', en: 'Sensible! A forecast signals chance so you can prepare ahead.' } },
+              { text: { vi: 'Nghỉ học vì bản tin khẳng định chắc chắn bão', en: 'Skip school because a storm is guaranteed' }, feedback: { vi: '"Có thể có mưa rào" không phải bão lớn chắc chắn xảy ra.', en: '"Possible showers" does not mean a guaranteed severe storm.' } },
+              { text: { vi: 'Khỏi mang áo mưa vì có thể nghĩa là không mưa', en: 'Skip rain gear since possible means dry' }, feedback: { vi: '"Có thể" nghĩa là mưa hoàn toàn có khả năng xảy ra nên cần mang áo mưa.', en: '"Possible" means rain really can happen, so bring rain gear.' } },
+              { text: { vi: 'Mang áo khoác tuyết vì tháng 7 sắp rơi tuyết', en: 'Pack a snow coat for July snowfall' }, feedback: { vi: 'Mưa rào mùa hè ở Việt Nam không bao giờ đi kèm tuyết rơi.', en: 'Summer showers in Vietnam never bring snow.' } }
+            ],
+            explain: { vi: '"Có thể mưa" nghĩa là trời có thể mưa hoặc tạnh, nên mang áo mưa phòng trước là tốt nhất.', en: '"Possible rain" means it may rain or stay dry, so packing rain gear is wise.' } }
+        ]
+      },
+
+      apply: {
+        intro: {
+          vi: 'Quan sát bảng thời tiết tháng 8 giả sử ở Nha Trang (31 ngày) trên hình rồi trả lời 3 câu hỏi.',
+          en: 'Read the assumed 31-day August weather table in Nha Trang above and answer 3 questions.'
+        },
+        figure: {
+          svg: figApply,
+          alt: { vi: 'Bảng thời tiết tháng 8 giả sử ở Nha Trang: 19 ngày nắng, 8 ngày nhiều mây, 4 ngày mưa.', en: 'Assumed August weather in Nha Trang: 19 sunny, 8 cloudy, 4 rainy days.' }
+        },
+        questions: [
+          { id: 's3wc-a1', type: 'numeric', kind: 'real-world',
+            prompt: { vi: 'Theo bảng tháng 8 giả sử ở Nha Trang trên, tổng số ngày nắng (19) và ngày nhiều mây (8) là bao nhiêu ngày?', en: 'From the assumed August table in Nha Trang, what is the total of sunny days (19) and cloudy days (8)?' },
+            answer: 27, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
+            commonErrors: [
+              { value: 31, feedback: { vi: '31 là cả tháng gồm luôn 4 ngày mưa; chỉ cộng 19 + 8.', en: '31 includes the 4 rainy days; add only 19 + 8.' } },
+              { value: 23, feedback: { vi: '19 + 4 = 23 là cộng nhầm với ngày mưa; ngày mây là 8.', en: '19 + 4 = 23 added rainy days; cloudy days is 8.' } }
+            ],
+            wrongFeedback: { vi: 'Cộng ngày nắng và ngày nhiều mây: 19 + 8.', en: 'Add sunny and cloudy days: 19 + 8.' },
+            explain: { vi: '19 + 8 = 27 (ngày).', en: '19 + 8 = 27 days.' } },
+
+          { id: 's3wc-a2', type: 'numeric', kind: 'real-world',
+            prompt: { vi: 'Vẫn trong bảng tháng 8 ở Nha Trang trên, số ngày nắng (19) nhiều hơn số ngày mưa (4) bao nhiêu ngày?', en: 'In the same August table in Nha Trang, how many more sunny days (19) than rainy days (4) are there?' },
+            answer: 15, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
+            commonErrors: [
+              { value: 23, feedback: { vi: 'Tìm nhiều hơn bao nhiêu thì trừ: 19 − 4 = 15 ngày.', en: 'Subtract 19 − 4 = 15 days, do not add.' } },
+              { value: 11, feedback: { vi: '19 − 8 = 11 là so với ngày mây; đề hỏi so với ngày mưa (4).', en: '19 − 8 = 11 compares with cloudy; compare with rainy (4).' } }
+            ],
+            wrongFeedback: { vi: 'Lấy 19 trừ 4.', en: 'Subtract 4 from 19.' },
+            explain: { vi: '19 − 4 = 15 (ngày).', en: '19 − 4 = 15 days.' } },
+
+          { id: 's3wc-a3', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Trong bốn câu về thời tiết và thiên nhiên dưới đây, câu nào là sự kiện CHẮC CHẮN xảy ra?', en: 'Among the four statements below, which event is CERTAIN to happen?' },
+            options: [
+              { text: { vi: 'Sáng mai Mặt Trời mọc ở phía đông', en: 'Tomorrow morning the Sun rises in the east' }, correct: true, feedback: { vi: 'Đúng! Nhờ Trái Đất tự quay đều, Mặt Trời luôn mọc ở phía đông mỗi sáng.', en: 'Right! Because Earth rotates steadily, the Sun rises in the east every morning.' } },
+              { text: { vi: 'Chiều mai trời sẽ có mưa rào lớn', en: 'Tomorrow afternoon will have heavy rain' }, feedback: { vi: 'Mưa rào chiều mai chỉ là "có thể", không chắc chắn.', en: 'Afternoon rain is only "possible", not certain.' } },
+              { text: { vi: 'Giữa trưa tháng 7 ở Cần Thơ có tuyết rơi', en: 'Noon in July in Can Tho has snowfall' }, feedback: { vi: 'Cần Thơ ở đới nóng nên tuyết rơi tháng 7 là "không thể".', en: 'Can Tho is tropical, so July snow is "impossible".' } },
+              { text: { vi: 'Cả tháng 8 ở Nha Trang không có giọt mưa nào', en: 'All of August in Nha Trang has zero rain' }, feedback: { vi: 'Bảng tháng 8 vẫn có 4 ngày mưa nên không thể nói chắc chắn không mưa.', en: 'The August log still has 4 rainy days, so zero rain is not certain.' } }
+            ],
+            explain: { vi: 'Mặt Trời mọc ở phía đông là quy luật tự nhiên chắc chắn xảy ra mỗi sáng.', en: 'The Sun rising in the east is a natural rule that happens with certainty every morning.' } }
+        ],
+        mission: {
+          vi: 'Con hãy lập bảng kiểm đếm thời tiết (nắng, nhiều mây, mưa) trong 7 ngày tới ở nơi con sống bằng gạch bó 5 rồi so xem kiểu thời tiết nào nhiều nhất nhé.',
+          en: 'Keep a 7-day tally chart of sunny, cloudy, and rainy days where you live and see which type occurs most.'
+        }
+      },
+
+      review: {
+        cards: [
+          { id: 's3wc-r1', front: { vi: 'Vì sao khi kiểm đếm ngày mưa ta gom thành từng bó 5 gạch?', en: 'Why do we group tally strokes into bundles of 5?' },
+            back: { vi: 'Để đếm nhẩm theo 5, 10, 15, 20 thật nhanh và ít bị đếm sót.', en: 'So we can skip-count by 5s quickly and avoid miscounting.' } },
+          { id: 's3wc-r2', front: { vi: 'Hôm qua mưa to thì nói "ngày mai chắc chắn mưa" đúng hay sai?', en: 'If it rained heavily yesterday, is "tomorrow is certain to rain" right?' },
+            back: { vi: 'Sai. Thời tiết thay đổi từng ngày nên ngày mai có mưa chỉ là "có thể".', en: 'Wrong. Weather changes daily, so rain tomorrow is only "possible".' } },
+          { id: 's3wc-r3', front: { vi: 'Vào mùa khô ít mưa, nói "mùa khô không thể có mưa" đúng hay sai?', en: 'During dry season with rare showers, is "rain is impossible in dry season" right?' },
+            back: { vi: 'Sai. Mùa khô vẫn có thể có mưa trái mùa; chỉ dùng "không thể" khi không bao giờ xảy ra.', en: 'Wrong. Dry season can still get rare showers; "impossible" means never.' } },
+          { id: 's3wc-r4', front: { vi: 'Vì sao tuyết rơi tháng 7 ở TP Hồ Chí Minh là sự kiện "không thể"?', en: 'Why is July snow in Ho Chi Minh City "impossible"?' },
+            back: { vi: 'Vì TP Hồ Chí Minh nằm ở đới nóng (nhiệt đới), trời ấm nóng quanh năm.', en: 'Because Ho Chi Minh City is in the hot tropical zone and stays warm year-round.' } },
+          { id: 's3wc-r5', front: { vi: 'Bảng có 22 ngày nắng và 5 ngày mưa. Muốn biết nắng nhiều hơn mưa mấy ngày, ta tính thế nào?', en: 'A table has 22 sunny days and 5 rainy days. How do you find how many more sunny days?' },
+            back: { vi: 'Lấy số ngày nắng trừ số ngày mưa: 22 − 5 = 17 ngày.', en: 'Subtract rainy days from sunny days: 22 − 5 = 17 days.' } }
+        ]
+      }
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

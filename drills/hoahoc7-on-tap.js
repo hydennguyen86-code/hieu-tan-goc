@@ -198,12 +198,14 @@
   KL.hoahoc7ReviewDrills = [
     { id: "on-nguyen-tu", title: {vi: "Ôn tập · Nguyên tử, nguyên tố, bảng tuần hoàn",en: "Review · Atoms, elements, the periodic table"},
       goal: { vi: "Mỗi kỹ năng 2 câu kiểu đề thi: một câu thông hiểu, một câu vận dụng.", en: "Two exam-style questions per skill: one to check understanding, one to apply it." },
-      reviews: ["c7-atom","c7-elements","c7-periodic-table"],
+      reviews: ["c7-atom","c7-elements","c7-periodic-table","c7-npk-label"],
       levels: [
         { key: "c7-atom-parts", title: { vi: "Đếm proton, neutron, electron; vì sao nguyên tử trung hoà điện", en: "Counting particles and explaining neutral atoms" }, count: 2 },
         { key: "c7-atom-mass", title: { vi: "Khối lượng nguyên tử (amu), mô hình nguyên tử", en: "Atomic mass and models" }, count: 2 },
         { key: "c7-element-id", title: { vi: "Nhận ra nguyên tố từ số proton và kí hiệu", en: "Identifying elements by protons and symbols" }, count: 2 },
         { key: "c7-element-table", title: { vi: "Đọc thông tin một ô nguyên tố", en: "Reading element information in the periodic table" }, count: 2 },
+        { key: "c7-npk-element", title: { vi: "Đọc chữ N, P, K trên nhãn phân bón", en: "Reading N, P and K on a fertiliser label" }, count: 2 },
+        { key: "c7-npk-mass", title: { vi: "Tính số kg chất từ phần trăm trên nhãn", en: "Working out kilograms from label percentages" }, count: 2 },
         { key: "c7-table-layout", title: { vi: "Ô, nhóm, chu kì; kim loại, phi kim, khí hiếm", en: "Reading element cells, groups and periods" }, count: 2 }],
       questions: [
     q("c7-atom-parts-de1", "find-error", "c7-atom-parts", "c7-atom", "Nhìn mô hình nguyên tử fluorine (9 proton, 10 neutron, 9 electron). Minh nói nguyên tử mang điện dương vì hạt nhân có 19 hạt. Minh sai ở đâu?", "Look at the fluorine atom model (9 protons, 10 neutrons, 9 electrons). Minh says the atom is positive because the nucleus has 19 particles. What is wrong?",
@@ -285,7 +287,39 @@
         o("Khoa xếp đúng vì mọi nguyên tố chu kì 2 đều là kim loại", "Khoa is right; all period 2 elements are metals", "Chu kì 2 có kim loại (Li, Be), phi kim (B, C, N, O, F) và khí hiếm (Ne).", "Period 2 includes metals (Li, Be), nonmetals (B to F), and a noble gas (Ne)."), // lỗi: tưởng cả hàng đều là kim loại
         o("Cột VIIIA là nhóm khí hiếm", "Column VIIIA holds noble gases", "Nhóm VIIIA gồm các nguyên tố khí hiếm (He, Ne, Ar…) có lớp vỏ ngoài cùng bền vững.", "Group VIIIA contains noble gases (He, Ne, Ar) with stable outer shells.", true)],
       "Neon (Ne) thuộc nhóm VIIIA ở cột ngoài cùng bên phải bảng tuần hoàn nên là khí hiếm, không phải kim loại.",
-      "Neon sits in group VIIIA on the far right, making it a noble gas, not a metal.", FIG["c7-table-layout-de2"])
+      "Neon sits in group VIIIA on the far right, making it a noble gas, not a metal.", FIG["c7-table-layout-de2"]),
+    q("c7-npk-mass-de1", "compute", "c7-npk-mass", "c7-npk-label", "Một bao phân NPK 20-10-10 nặng 40 kg (giả sử). Trong bao có bao nhiêu ki-lô-gam đạm (N)?", "A 40 kg bag of NPK 20-10-10 (assumed). How many kilograms of nitrogen (N) does it hold?",
+      [
+        o("8 kg", "8 kg", "Đúng: 20% của 40 kg là 0,2 · 40 = 8 kg.", "Right: 20% of 40 kg is 0.2 · 40 = 8 kg.", true),
+        o("20 kg", "20 kg", "20 là phần trăm ghi trên nhãn, chưa nhân với khối lượng bao.", "20 is the percentage on the label, not yet multiplied by the bag mass.", false),
+        o("4 kg", "4 kg", "4 kg là 10% của 40 kg, ứng với số thứ hai hoặc thứ ba.", "4 kg is 10% of 40 kg, which matches the second or third number.", false),
+        o("16 kg", "16 kg", "16 kg là 40% của bao, cộng cả ba chỉ số thay vì chỉ lấy N.", "16 kg is 40% of the bag: it adds all three numbers instead of N only.", false)],
+      "Khối lượng N = 20% · 40 kg = 0,2 · 40 = 8 kg.",
+      "Mass of N = 20% · 40 kg = 0.2 · 40 = 8 kg."),
+    q("c7-npk-mass-de2", "find-error", "c7-npk-mass", "c7-npk-label", "Bao NPK 16-16-8 nặng 25 kg (giả sử). Hùng tính: \"Kali quy đổi K₂O là 8 kg vì nhãn ghi 8.\" Hùng sai ở đâu?", "A 25 kg bag of NPK 16-16-8 (assumed). Hung says: \"The K₂O is 8 kg because the label says 8.\" What is wrong?",
+      [
+        o("Số 8 là số kg cho mọi cỡ bao", "The 8 is kilograms for any bag size", "Số trên nhãn là phần trăm, nên số kg đổi theo cỡ bao.", "The label numbers are percentages, so the kilograms change with the bag size.", false),
+        o("8 là % nên K₂O là 8% · 25 = 2 kg", "8 is a %, so K₂O is 8% · 25 = 2 kg", "Đúng: 0,08 · 25 = 2 kg.", "Right: 0.08 · 25 = 2 kg.", true),
+        o("Phải cộng 16 + 16 + 8 = 40 kg", "You must add 16 + 16 + 8 = 40 kg", "Cộng ba chỉ số không cho khối lượng riêng của K₂O.", "Adding the three numbers does not give the K₂O mass.", false),
+        o("Số thứ ba là phần trăm lân", "The third number is phosphate", "Thứ tự trên nhãn là N – P₂O₅ – K₂O; số thứ ba là K₂O.", "The label order is N – P₂O₅ – K₂O; the third number is K₂O.", false)],
+      "Số trên nhãn là phần trăm khối lượng: K₂O = 8% · 25 kg = 2 kg.",
+      "Label numbers are mass percentages: K₂O = 8% · 25 kg = 2 kg."),
+    q("c7-npk-element-de1", "explain", "c7-npk-element", "c7-npk-label", "Trên nhãn phân bón, chữ N trong \"NPK\" là kí hiệu của nguyên tố nào?", "On a fertiliser label, the N in \"NPK\" is the symbol of which element?",
+      [
+        o("Natri, vì tên bắt đầu bằng N", "Sodium, since its name starts with N", "Natri có kí hiệu Na, không phải N.", "Sodium's symbol is Na, not N.", false),
+        o("Neon, một khí hiếm", "Neon, a noble gas", "Neon có kí hiệu Ne và không dùng làm phân bón.", "Neon's symbol is Ne and it is not used as fertiliser.", false),
+        o("Nitrogen, nguyên tố cây cần để ra lá", "Nitrogen, which plants need for leaves", "Đúng: N là nitrogen (nitơ), phần \"đạm\" của phân.", "Right: N is nitrogen, the nitrogen part of the fertiliser.", true),
+        o("Nickel, một kim loại", "Nickel, a metal", "Nickel có kí hiệu Ni.", "Nickel's symbol is Ni.", false)],
+      "Kí hiệu N là nitrogen; trên bao phân, N cho biết phần trăm đạm.",
+      "The symbol N is nitrogen; on a bag it gives the nitrogen percentage."),
+    q("c7-npk-element-de2", "real-world", "c7-npk-element", "c7-npk-label", "Hai bao có nhãn NPK 15-5-20 và NPK 20-20-15 (giả sử). Cây đang nuôi quả cần nhiều kali. Con chọn bao nào và nhìn số nào?", "Two bags read NPK 15-5-20 and NPK 20-20-15 (assumed). A fruiting tree needs a lot of potassium. Which bag, and which number do you look at?",
+      [
+        o("Bao 20-20-15, vì số đầu lớn nhất", "20-20-15, because its first number is largest", "Số đầu là N (đạm), không phải kali.", "The first number is N (nitrogen), not potassium.", false),
+        o("Hai bao như nhau vì đều có ba số", "Both are the same because both have three numbers", "Ba số khác nhau cho tỉ lệ chất khác nhau.", "Different numbers mean different nutrient shares.", false),
+        o("Bao 20-20-15, vì tổng ba số lớn hơn", "20-20-15, because its total is larger", "Tổng lớn hơn không nói phần kali lớn hơn.", "A larger total does not mean more potassium.", false),
+        o("Bao 15-5-20, vì số thứ ba (K₂O) lớn hơn", "15-5-20, because its third number (K₂O) is larger", "Đúng: số thứ ba là K₂O, 20 lớn hơn 15.", "Right: the third number is K₂O, and 20 is more than 15.", true)],
+      "Kali ứng với số thứ ba (K₂O); 20% lớn hơn 15% nên chọn bao 15-5-20.",
+      "Potassium is the third number (K₂O); 20% beats 15%, so pick 15-5-20.")
       ] },
     { id: "on-phan-tu-lien-ket", title: {vi: "Ôn tập · Đơn chất, hợp chất, liên kết hoá học",en: "Review · Elements, compounds, chemical bonds"},
       goal: { vi: "Mỗi kỹ năng 2 câu kiểu đề thi: một câu thông hiểu, một câu vận dụng.", en: "Two exam-style questions per skill: one to check understanding, one to apply it." },
