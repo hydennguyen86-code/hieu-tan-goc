@@ -2,8 +2,9 @@
 """Serve the learning app on loopback for a Cloudflare Access-protected tunnel."""
 
 import argparse
-import json
+import hashlib
 import importlib.util
+import json
 import re
 import threading
 from datetime import datetime, timezone
@@ -110,6 +111,19 @@ def public_origin(value):
     except ValueError as error:
         raise argparse.ArgumentTypeError("Invalid HTTPS port") from error
     return f"https://{url.hostname}" + (f":{port}" if port and port != 443 else "")
+
+
+def etag_matches(header_values, etag):
+    """Weak ETag comparison for If-None-Match (RFC 9110 §13.1.2), including Cloudflare W/ tags."""
+    target = etag.removeprefix("W/")
+    for raw in header_values:
+        for part in raw.split(","):
+            token = part.strip()
+            if token == "*":
+                return True
+            if target.startswith('"') and token.removeprefix("W/") == target:
+                return True
+    return False
 
 
 def asset_path(root, request_target):
@@ -428,10 +442,25 @@ class LearningHandler(gold.GoldHandler):
         except OSError:
             self.send_error(404)
             return
+        etag = f'"{hashlib.sha256(data).hexdigest()[:24]}"'
+        cache_control = (
+            "private, no-cache"
+            if file.name == "index.html"
+            else "private, max-age=0, must-revalidate"
+        )
+        if self.command in ("GET", "HEAD") and etag_matches(self.headers.get_all("If-None-Match", []), etag):
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", cache_control)
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.end_headers()
+            return
         self.send_response(200)
         self.send_header("Content-Type", CONTENT_TYPES[file.suffix])
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "private, no-store")
+        self.send_header("Cache-Control", cache_control)
+        self.send_header("ETag", etag)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.end_headers()
