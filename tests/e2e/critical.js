@@ -23,7 +23,9 @@ const FLOWS = [
   ['keep-right', 'xếp nhóm, sắp thứ tự: làm lại chỉ sửa mục sai, mục đúng được giữ (cả khi tải lại)'],
   ['fig-font', 'chữ trong hình và widget Toán 4–9, KHTN 6–9 cao ≥ 14px trên điện thoại'],
   ['apply-video', 'bước Vận dụng: video đã kiểm hiện trước câu hỏi'],
-  ['chapter-maps', 'trang môn: sơ đồ nằm dưới bài của đúng chương']
+  ['chapter-maps', 'trang môn: sơ đồ nằm dưới bài của đúng chương'],
+  ['synthesis-index', 'thư viện sơ đồ: tìm kiếm, mở sơ đồ, tải lại, đổi chủ đề'],
+  ['synthesis-eager', 'sơ đồ B4: nạp theo lớp và chế độ dự phòng ?load=eager / kl-load=eager (308/308)']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
