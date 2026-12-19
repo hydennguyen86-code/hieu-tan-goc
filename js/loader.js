@@ -116,18 +116,46 @@
     return loadScript('js/labs/' + safe + '.js');
   }
 
+  function synthesisGradeFor(idOrGrade) {
+    if (idOrGrade == null || idOrGrade === '' || idOrGrade === 'all') return null;
+    if (/^[1-9]$/.test(String(idOrGrade))) return String(idOrGrade);
+    var idx = KL.synthesisIndexData || [];
+    for (var i = 0; i < idx.length; i++) {
+      if (idx[i] && idx[i].id === idOrGrade) return String(idx[i].grade);
+    }
+    return null;
+  }
+
   function ensureSynthesis(idOrGrade) {
     if (Array.isArray(KL.synthesisContent) && KL.synthesisContent.length) {
-      if (!idOrGrade) return Promise.resolve(true);
-      var hit = KL.synthesisContent.some(function (x) { return x && (x.id === idOrGrade || String(x.grade) === String(idOrGrade)); });
-      if (hit) return Promise.resolve(true);
+      if (!idOrGrade || idOrGrade === 'all') {
+        var idx = KL.synthesisIndexData || [];
+        if (!idx.length || KL.synthesisContent.length >= idx.length) return Promise.resolve(true);
+      } else {
+        var hit = KL.synthesisContent.some(function (x) { return x && (x.id === idOrGrade || String(x.grade) === String(idOrGrade)); });
+        if (hit) return Promise.resolve(true);
+      }
     }
+    var grade = synthesisGradeFor(idOrGrade);
+    if (grade) return loadScript('js/synthesis/g' + grade + '.js');
     return loadScript('js/synthesis-content.js');
+  }
+
+  function eagerSynthesisRequested() {
+    try {
+      var search = (root.location && root.location.search) || '';
+      if (/[?&]load=eager\b/.test(search)) return true;
+      if (root.localStorage && root.localStorage.getItem(MODE_KEY) === 'eager') return true;
+    } catch (e) {}
+    return false;
   }
 
   /** Current eager boot path (identical to app.loadLessons before B3). */
   function loadAll() {
     var jobs = [];
+    if (eagerSynthesisRequested() && !(Array.isArray(KL.synthesisContent) && KL.synthesisContent.length)) {
+      jobs.push(loadScript('js/synthesis-content.js'));
+    }
     (KL.nodeOrder || []).forEach(function (id) {
       jobs.push(loadScript('lessons/' + id + '/widgets.js'));
       jobs.push(loadScript('lessons/' + id + '/lesson.js'));
