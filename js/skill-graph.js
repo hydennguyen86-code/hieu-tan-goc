@@ -95,7 +95,63 @@
     E('prism-faces', 'sy-solid'),
     /* ---- across subjects (the science lesson names the maths lesson) ---- */
     E('p7-reflect-law', 'ang-pair'),
-    E('s3-ht-flow', 'ms-unit')
+    E('s3-ht-flow', 'ms-unit'),
+    /* ---- HTG 2.0 (18/12/2026): science chains, every reason is a summary-link note of one of the two lessons ---- */
+    /* Hoá 7: atom → element → electrons in the outer shell → bonds → valence → formula */
+    E('c7-element-id', 'c7-atom-parts'),
+    E('c7-table-layout', 'c7-element-id'),
+    E('c7-bond-model', 'c7-element-table'),
+    E('c7-bond-share', 'c7-bond-model'),
+    E('c7-valence-read', 'c7-bond-model'),
+    E('c7-formula-write-ratio', 'c7-valence-from-formula'),
+    E('c7-formula-check-error', 'c7-formula-write-ratio'),
+    /* Vật lý 7: straight rays → reflection; speed → sound, echo, braking; magnets → electromagnets, compass */
+    E('p7-reflect-law', 'p7-light-beam'),
+    E('p7-sound-travel', 'p7-speed-calc'),
+    E('p7-echo', 'p7-sound-travel'),
+    E('p7-echo', 'p7-speed-calc'),
+    E('p7-road-safety', 'p7-speed-calc'),
+    E('p7-road-safety', 'p7-force-friction'),
+    E('p7-em-poles', 'p7-magnet-poles'),
+    E('p7-cw-compass', 'p7-magnet-field'),
+    E('p7-cw-triangle', 'tri-ineq'),
+    E('p7-et-ratio', 'pq-direct'),
+    /* Sinh 7: photosynthesis → respiration, transport, growth; and the maths they use */
+    E('b7-resp-process', 'b7-ps-equation'),
+    E('b7-pt-vessels', 'b7-ps-equation'),
+    E('b7-gr-factors', 'b7-ps-factors'),
+    E('b7-resp-process', 'b7-mt-energy'),
+    E('b7-lw-transpire', 'b7-pt-stomata'),
+    E('b7-lw-ratio', 'prop-cross'),
+    E('b7-ft-volume', 'box-cube'),
+    E('b7-sg-conditions', 'b7-gr-factors'),
+    E('b7-sg-chance', 'prob-kind'),
+    E('b7-me-expr', 'aexpr-words'),
+    /* TN&XH 3 with Toán 3 */
+    E('s3-bb-money', 'mo-change'),
+    E('s3-ct-read', 'ms-unit'),
+    E('s3-dr-four', 's3-dn-spin'),
+    /* ---- Phòng thử PT-1…PT-3 (18/12/2026): base → the lab's skill, the lab's skill → where it is used. Each reason is a summary
+     * note of one of the two lessons. Left out on purpose (no note says it): fr-compare ← md-meaning, ck-dur ← md-rem,
+     * tri-ineq ← ang-pair, m4-fr-def ← fr-compare, s3-cz-* ← s3-dn-spin, ch-make ← dt-calc, p7-reflect-law ← p7-shadow
+     * (p7-reflect-law ← p7-light-beam already says it). ---- */
+    E('tm-scale', 'md-meaning'),
+    E('ts-plan', 'tm-scale'),
+    E('mo-change', 'md-meaning'),
+    E('s3-ss-shadow', 's3-dr-four'),
+    E('s3-ss-clock', 'ck-read'),
+    E('s3-sh-hours', 'ck-dur'),
+    E('prob-value', 'ch-make'),
+    E('par-test', 'ang-pair'),
+    E('thm-proof', 'par-test'),
+    E('m8-pa-props', 'par-test'),
+    E('p7-speed-graph', 'm5-sp-calc'),
+    E('p7-echo', 'p7-reflect-law'),
+    E('b7-ps-factors', 'p7-shadow'),
+    E('c7-formula-build', 'c7-bond-model'),
+    E('c7-formula-build', 'c7-element-table'),
+    E('p8-ch-transfer', 'c7-atom-parts'),
+    E('p8-cr-dir', 'c7-atom-parts')
   ];
 
   function skill(id) { return KL.today && KL.today.skill ? KL.today.skill(id) : null; }

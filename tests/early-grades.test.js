@@ -77,7 +77,7 @@ test('stop() still runs the waiting onend, so a "Try again" button never waits f
   assert.equal(await r, 'stopped');
 });
 
-test('sound on/off is remembered per learner; grades 1–2 start in Vietnamese only', () => {
+test('sound on/off is remembered per learner; grades 1–3 start in Vietnamese only', () => {
   const { KL } = load({ manifest: false });
   const bin = KL.store.createProfile('Bin', 1), na = KL.store.createProfile('Na', 2), soda = KL.store.createProfile('Soda', 3);
   assert.ok(KL.store.soundOn(bin) && KL.store.soundOn(na));
@@ -85,7 +85,7 @@ test('sound on/off is remembered per learner; grades 1–2 start in Vietnamese o
   assert.equal(KL.store.soundOn(bin), false);
   assert.equal(KL.store.soundOn(na), true, 'another learner keeps the sound');
   assert.equal(KL.store.langFor(na), 'vi');
-  assert.equal(KL.store.langFor(soda), 'both');
+  assert.equal(KL.store.langFor(soda), 'vi', 'grade 3 without a choice starts in Vietnamese too (HTG 2.0)');
   const { KL: again } = load({ manifest: false, storage: KL.store.backend });
   assert.equal(again.store.soundOn(again.store.profile(bin.id)), false, 'survives a reload');
   assert.equal(again.store.soundOn(again.store.profile(na.id)), true);
