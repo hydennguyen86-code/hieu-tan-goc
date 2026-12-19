@@ -126,8 +126,15 @@
     return null;
   }
 
+  function registerLoadedSynthesis() {
+    if (typeof KL.registerSynthesis === 'function' && Array.isArray(KL.synthesisContent) && KL.synthesisContent.length) {
+      KL.registerSynthesis(KL.synthesisContent);
+    }
+  }
+
   function ensureSynthesis(idOrGrade) {
     if (Array.isArray(KL.synthesisContent) && KL.synthesisContent.length) {
+      registerLoadedSynthesis();
       if (!idOrGrade || idOrGrade === 'all') {
         var idx = KL.synthesisIndexData || [];
         if (!idx.length || KL.synthesisContent.length >= idx.length) return Promise.resolve(true);
@@ -137,8 +144,11 @@
       }
     }
     var grade = synthesisGradeFor(idOrGrade);
-    if (grade) return loadScript('js/synthesis/g' + grade + '.js');
-    return loadScript('js/synthesis-content.js');
+    var src = grade ? 'js/synthesis/g' + grade + '.js' : 'js/synthesis-content.js';
+    return loadScript(src).then(function (ok) {
+      if (ok) registerLoadedSynthesis();
+      return ok;
+    });
   }
 
   function eagerSynthesisRequested() {
@@ -154,7 +164,10 @@
   function loadAll() {
     var jobs = [];
     if (eagerSynthesisRequested() && !(Array.isArray(KL.synthesisContent) && KL.synthesisContent.length)) {
-      jobs.push(loadScript('js/synthesis-content.js'));
+      jobs.push(loadScript('js/synthesis-content.js').then(function (ok) {
+        if (ok) registerLoadedSynthesis();
+        return ok;
+      }));
     }
     (KL.nodeOrder || []).forEach(function (id) {
       jobs.push(loadScript('lessons/' + id + '/widgets.js'));

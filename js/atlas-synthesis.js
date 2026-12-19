@@ -154,9 +154,9 @@
   };
   // The same catalog feeds course maps, cross-subject maps and the lesson summary.
   // B4: lightweight metadata (KL.synthesisIndexData) loads at boot; full diagrams
-  // register lazily per grade via KL.registerSynthesis(items).
+  // register lazily per grade via KL.registerSynthesis(items) or eagerly via
+  // js/synthesis-content.js (?load=eager / localStorage kl-load=eager).
   var metaMap = {};
-  var content = KL.synthesisContent || (KL.synthesisContent = []);
   var seenContent = {};
 
   function ingestMeta(list) {
@@ -165,36 +165,52 @@
     });
   }
   function ingestContent(items) {
+    if (!Array.isArray(KL.synthesisContent)) KL.synthesisContent = [];
+    var store = KL.synthesisContent;
     (items || []).forEach(function (d) {
       if (!d || !d.id) return;
       if (!seenContent[d.id]) {
         seenContent[d.id] = true;
-        if (content.indexOf(d) < 0) content.push(d);
+        if (store.indexOf(d) < 0) store.push(d);
       }
-      var rows = d.rows.map(function (row) {
-        return row.map(function (n) { return [n.lesson, n.tone, n.label, n.badge]; });
-      });
-      var map = diagrams[d.id] = topic(d.title, rows, d.captions, d.note);
-      map.art = d.art;
-      map.home = d.home; map.apply = d.apply; map.video = d.video;
-      map.upward = d.upward || [];
-      var q = d.check;
-      checks[d.id] = [q.question, q.choices[q.correct], q.choices[1 - q.correct], q.why];
-      map.reverse = q.correct === 1;
+      if (!diagrams[d.id]) {
+        var rows = d.rows.map(function (row) {
+          return row.map(function (n) { return [n.lesson, n.tone, n.label, n.badge]; });
+        });
+        var map = diagrams[d.id] = topic(d.title, rows, d.captions, d.note);
+        map.art = d.art;
+        map.home = d.home; map.apply = d.apply; map.video = d.video;
+        map.upward = d.upward || [];
+        var q = d.check;
+        checks[d.id] = [q.question, q.choices[q.correct], q.choices[1 - q.correct], q.why];
+        map.reverse = q.correct === 1;
+      }
       if (!metaMap[d.id]) {
         var lessons = [];
-        rows.forEach(function (r) { r.forEach(function (n) { if (lessons.indexOf(n[0]) < 0) lessons.push(n[0]); }); });
+        d.rows.forEach(function (r) { r.forEach(function (n) { if (lessons.indexOf(n.lesson) < 0) lessons.push(n.lesson); }); });
         metaMap[d.id] = { id: d.id, grade: d.grade, course: d.course, home: d.home || null, title: d.title, firstLesson: lessons[0] || d.home || null, lessons: lessons };
       }
     });
   }
+  // Sync if js/synthesis-content.js replaced window.KL.synthesisContent after boot.
+  function syncContent() {
+    var list = KL.synthesisContent;
+    if (!Array.isArray(list) || !list.length) return;
+    var needsSync = false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id && !diagrams[list[i].id]) { needsSync = true; break; }
+    }
+    if (needsSync) ingestContent(list);
+  }
+  if (!Array.isArray(KL.synthesisContent)) KL.synthesisContent = [];
   ingestMeta(KL.synthesisIndexData);
-  ingestContent(content);
+  syncContent();
   KL.registerSynthesis = ingestContent;
 
   function catalog() {
+    syncContent();
     var idx = KL.synthesisIndexData;
-    return (Array.isArray(idx) && idx.length) ? idx : content;
+    return (Array.isArray(idx) && idx.length) ? idx : (KL.synthesisContent || []);
   }
   function hasDiagram(id) { return !!(diagrams[id] || metaMap[id]); }
   function titleOf(id) {
@@ -565,6 +581,7 @@
     ]);
   }
   KL.synthesis = function (kind,current) {
+    syncContent();
     var data=diagrams[kind];
     if (!data) {
       var placeholder = h('div.syn-frame-loading', { 'data-summary-loading': kind, role: 'status' }, [
@@ -572,6 +589,7 @@
       ]);
       if (KL.loader && KL.loader.ensureSynthesis) {
         KL.loader.ensureSynthesis(kind).then(function () {
+          syncContent();
           if (!placeholder.parentNode) return;
           if (diagrams[kind]) placeholder.replaceWith(KL.synthesis(kind, current));
           else KL.loader.errorCard(placeholder, function () { placeholder.replaceWith(KL.synthesis(kind, current)); });
