@@ -138,12 +138,17 @@
   function skillPage(main, skillId) {
     var p = KL.store.active(), skill = T.skill(skillId), s = st(p);
     if (!skill || !(T.coursesOf(p).indexOf(skill.course) >= 0 || (G && G.reachable(p, skill.id)))) { go('#/home'); return; }
-    var page = h('div.lesson.today-path', { 'data-view': 'today-skill', 'data-skill': skill.id }, [titlebar(B('Luyện kỹ năng', 'Practise a skill'), cap(skill.name))]);
+    var backPre = G ? G.returnTo(p, skill.id) : null;
+    var isDiag = !!(backPre && backPre.cause && backPre.cause.next && backPre.cause.next.skill.id === skill.id && backPre.cause.next.action === 'check');
+    var page = h('div.lesson.today-path', { 'data-view': 'today-skill', 'data-skill': skill.id, 'data-diag': isDiag ? '1' : '0' }, [
+      titlebar(isDiag ? B('Kiểm tra nhanh bước nền (2 câu)', 'Quick check of earlier step (2 questions)') : B('Luyện kỹ năng', 'Practise a skill'), cap(skill.name))
+    ]);
     main.appendChild(page);
     var sessionKey = skill.course === T.courseOf(p) ? 'session' : 'session-' + skill.course;
     var sess = s[sessionKey] && s[sessionKey].skill === skill.id ? s[sessionKey] : null;
     if (!sess) {
-      sess = s[sessionKey] = { skill: skill.id, at: KL.now().toISOString(), items: T.chooseQuestions(p, skill, T.practiceCount(skill)).map(function (x) { return { lesson: x.lesson, q: x.q }; }), res: {} };
+      var wantN = isDiag ? Math.min(2, T.practiceCount(skill)) : T.practiceCount(skill);
+      sess = s[sessionKey] = { skill: skill.id, at: KL.now().toISOString(), items: T.chooseQuestions(p, skill, wantN).map(function (x) { return { lesson: x.lesson, q: x.q }; }), res: {} };
       save();
     }
     var status = T.skillStatus(p, skill.id);
@@ -158,12 +163,16 @@
       var f = T.afterSession(p, skill.id, sess.items.map(function (it) { return it.q; }));
       delete s[sessionKey]; save();
       var back = G ? G.returnTo(p, skill.id) : null;   // sent here from a later skill: offer the way back to it
+      var nextRc = back ? G.rootCause(p, back.skill.id) : null;
+      var deeper = nextRc && nextRc.active && nextRc.next && nextRc.next.skill.id !== skill.id && nextRc.next.skill.id !== back.skill.id ? nextRc.next : null;
       ui.clear(doneBox).appendChild(h('section.card.center-col', { 'data-skill-done': '1' }, [ui.icon('star', 40),
         bi(B('Con tự làm đúng ngay ' + solo + '/' + sess.items.length + ' câu.', solo + ' of ' + sess.items.length + ' right on the first try.'), 'p', 'big-number-line'),
         f ? bi(B('Ngày ' + fmt(f.dueAt) + ' app sẽ hỏi lại 1 câu khác của phần này.', 'On ' + fmt(f.dueAt) + ' the app will ask 1 other question on this.'), 'p') : null,
-        back ? h('a.btn.btn-primary', { href: back.href, 'data-act': 'skill-back', 'data-skill': back.skill.id },
+        deeper ? h('a.btn.btn-primary', { href: deeper.href, 'data-act': 'skill-next-cause', 'data-skill': deeper.skill.id },
+          bi(B('Kiểm tra bước nền tiếp theo: ' + deeper.skill.name.vi, 'Check the next earlier step: ' + deeper.skill.name.en))) : null,
+        back ? h('a.btn' + (deeper ? '' : '.btn-primary'), { href: back.href, 'data-act': 'skill-back', 'data-skill': back.skill.id },
           bi(B('Quay lại bài gốc: ' + back.skill.name.vi, 'Back to the first skill: ' + back.skill.name.en))) : null,
-        h('a.btn' + (back ? '' : '.btn-primary'), { href: '#/home', 'data-act': 'skill-home' }, bi(B('Về trang chủ', 'Back home')))]));
+        h('a.btn' + (back || deeper ? '' : '.btn-primary'), { href: '#/home', 'data-act': 'skill-home' }, bi(B('Về trang chủ', 'Back home')))]));
     }
     sess.items.forEach(function (it, i) {
       if (!questionOf(it.lesson, it.q)) return;
