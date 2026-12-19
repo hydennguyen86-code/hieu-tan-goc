@@ -46,7 +46,9 @@
   }
   function lab(id) { return KL.labs ? KL.labs.get(id) : null; }
   function exploreInfo(id) {
-    var L = KL.lessons[id], x = lab(id) || L.exploration, hero = x.hero || {};
+    var x = lab(id), L = KL.lessons[x ? x.lesson : id];
+    x = x || (L && L.exploration);
+    var hero = (x && x.hero) || {};
     return { id: id, tag: hero.tag || null, question: hero.question || x.predict, lead: hero.lead || x.base,
       minutes: x.minutes || [1, 3, 2] };
   }
