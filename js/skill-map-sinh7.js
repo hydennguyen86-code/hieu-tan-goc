@@ -51,6 +51,8 @@
     S('b7-rp-asexual', 'b7-reproduction', 'vì sao sinh sản vô tính cho con giống hệt mẹ', 'why asexual reproduction gives offspring just like the parent', 'c-rose p-cutting-colour p-animal-asexual a-orchid a-graft b7-rep-chk-layering-ring'),
     S('b7-rp-flower', 'b7-reproduction', 'thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa', 'pollination, fertilisation and making fruit and seeds', 'c-seeds p-no-bees p-stages p-fruit-from a-seedless'),
     S('b7-rp-control', 'b7-reproduction', 'phân biệt vô tính với hữu tính và điều khiển sinh sản', 'telling asexual from sexual reproduction, and controlling reproduction', 'p-sort p-fertilisation-type p-corn a-dragon a-carp a-own'),
+    S('b7-ei-stages', 'b7-egg-incubator', 'các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở', 'the 21-day hatching timeline: candling, stopping turning, hatch day', 'b7ei-w1 b7ei-p2 b7ei-p3 b7ei-p5 b7ei-a1 b7ei-a4'),
+    S('b7-ei-conditions', 'b7-egg-incubator', 'nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà', 'how temperature, humidity and air affect the chick embryo', 'b7ei-p1 b7ei-p4 b7ei-p6 b7ei-a2 b7ei-a3'),
     S('b7-cr-cutting', 'b7-cutting-roots', 'giâm cành: giữ lá vừa đủ, cây con giống cây mẹ', 'cuttings: keep just enough leaves; new plants match the parent', 'b7cr-c1 b7cr-p1 b7cr-a3'),
     S('b7-cr-percent', 'b7-cutting-roots', 'so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ', 'comparing rooting percentages, choosing a chart, wary of small samples', 'b7cr-c2 b7cr-p2 b7cr-p3 b7cr-p4 b7cr-p5 b7cr-a1 b7cr-a2'),
     S('b7-wb-organs', 'b7-whole-body', 'các cơ quan phối hợp khi cơ thể hoạt động', 'how the organs work together when the body is active', 'c-messenger p-chain p-organ-role p-sweat a-water a-brain'),
@@ -154,7 +156,7 @@
     'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5', 'b7-lb-angle': 'K7-VS-5', 'b7-lb-tropism': 'K7-VS-5',
     'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6', 'b7-hc-graph': 'K7-VS-6', 'b7-hc-puberty': 'K7-VS-6',
     'b7-lw-transpire': 'K7-VS-4', 'b7-lw-ratio': 'K7-VS-4', 'b7-ft-volume': 'K7-VS-4', 'b7-ft-gas': 'K7-VS-4', 'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
-    'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7', 'b7-cr-cutting': 'K7-VS-7', 'b7-cr-percent': 'K7-VS-7',
+    'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7', 'b7-ei-stages': 'K7-VS-6', 'b7-ei-conditions': 'K7-VS-6', 'b7-cr-cutting': 'K7-VS-7', 'b7-cr-percent': 'K7-VS-7',
     'b7-wb-organs': 'K7-VS-8', 'b7-wb-whole': 'K7-VS-8'
   };
   sinh.forEach(function (s) { s.yccd = yccdOf[s.id] || null; });
