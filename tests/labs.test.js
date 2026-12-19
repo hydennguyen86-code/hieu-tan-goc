@@ -9,7 +9,12 @@ const { load, pathScripts, ROOT } = require('./helpers');
 
 function env() {
   const lessons = ['m3-perimeter-area', 'm7-proportional', 'm7-proportion'];
-  fs.readdirSync(path.join(ROOT, 'js/labs')).forEach((f) => { const id = f.replace(/\.js$/, '').replace(/^tc-/, ''); if (!lessons.includes(id)) lessons.push(id); });
+  // Each lab names its lesson in `lesson: '…'`; the file name is the activity id (a lesson can have several activities).
+  fs.readdirSync(path.join(ROOT, 'js/labs')).forEach((f) => {
+    const m = /\blesson:\s*'([a-z0-9-]+)'/.exec(fs.readFileSync(path.join(ROOT, 'js/labs', f), 'utf8'));
+    assert.ok(m, f + ': the lab names its lesson');
+    if (!lessons.includes(m[1])) lessons.push(m[1]);
+  });
   const e = load({ lessons, now: '2026-12-17T08:00:00Z' });
   pathScripts().forEach(e.run);
   e.run('js/labs.js');

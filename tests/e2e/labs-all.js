@@ -18,7 +18,10 @@ const URL = 'file://' + path.join(L.ROOT, 'index.html');
 const only = process.argv.slice(2);
 const labs = fs.readdirSync(path.join(L.ROOT, 'js/labs')).filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3))
   .filter((id) => !only.length || only.includes(id));
-const NODES = require('../helpers').load({}).KL.nodes;
+const H = require('../helpers'), ENV = H.load({}), NODES = ENV.KL.nodes;
+/* Each lab names its lesson (lab.lesson); the file name is the activity id, which may differ (tc-<lesson>, m3-clock-plan…). */
+H.pathScripts().forEach(ENV.run); ENV.run('js/labs.js'); labs.forEach((id) => ENV.run('js/labs/' + id + '.js'));
+const lessonOf = (id) => { const x = ENV.KL.labs.get(id); if (!x || !x.lesson) throw new Error(id + ': lab has no lesson'); return x.lesson; };
 const gradeOf = (id) => (NODES[id] && NODES[id].grade) || +id.match(/\d/)[0];  // tc-<lesson> is looked up by its lesson
 
 async function newLearner(page, name, grade) {
@@ -32,7 +35,7 @@ async function newLearner(page, name, grade) {
 }
 
 async function run(page, lesson, width) {
-  const home = lesson.replace(/^tc-/, ''), grade = gradeOf(home);
+  const home = lessonOf(lesson), grade = gradeOf(home);
   await newLearner(page, ('Be ' + width + ' ' + lesson.replace(/-/g, ' ')).slice(0, 24), grade);
   await page.goto(URL + '#/explore/' + lesson);
   await page.waitForSelector('[data-lab="' + lesson + '"]');
