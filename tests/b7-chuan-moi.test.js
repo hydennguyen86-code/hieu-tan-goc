@@ -1,4 +1,4 @@
-/* Tests verifying that ALL 58 Biology lessons across Grades 6, 7, 8, and 9
+/* Tests verifying that ALL 59 Biology lessons across Grades 6, 7, 8, and 9
  * meet the complete new standard:
  *   1. 100% question-to-skill coverage in KL.skillMap (sinhhoc6, sinhhoc7, sinhhoc8, sinhhoc9)
  *      with separate re-check questions (pool >= 3, pool > practiceCount).
@@ -20,11 +20,11 @@ function setup() {
 const GRADE_SPECS = [
   { grade: 6, course: 'sinhhoc6', expectedLessons: 13, expectedSkills: 29, minClusters: 3 },
   { grade: 7, course: 'sinhhoc7', expectedLessons: 17, expectedSkills: null, minClusters: 1 },
-  { grade: 8, course: 'sinhhoc8', expectedLessons: 18, expectedSkills: 54, minClusters: 18 },
+  { grade: 8, course: 'sinhhoc8', expectedLessons: 19, expectedSkills: 57, minClusters: 19 },
   { grade: 9, course: 'sinhhoc9', expectedLessons: 10, expectedSkills: 20, minClusters: 1 }
 ];
 
-test('all 58 Biology lessons (Grades 6-9) have 100% skill coverage and separate re-check questions', () => {
+test('all 59 Biology lessons (Grades 6-9) have 100% skill coverage and separate re-check questions', () => {
   const { KL } = setup();
   const T = KL.today;
   let totalLessons = 0;
@@ -55,15 +55,15 @@ test('all 58 Biology lessons (Grades 6-9) have 100% skill coverage and separate 
     }
   }
 
-  assert.equal(totalLessons, 58, 'expected 58 total Biology lessons across Grades 6-9');
+  assert.equal(totalLessons, 59, 'expected 59 total Biology lessons across Grades 6-9');
 });
 
-test('all 58 Biology lessons (Grades 6-9) have visual connect SVG bridges and summary links', () => {
+test('all 59 Biology lessons (Grades 6-9) have visual connect SVG bridges and summary links', () => {
   const { KL } = setup();
   const bioLessons = KL.manifest.lessons
     .filter((m) => m.subject === 'biology')
     .map((m) => m.id);
-  assert.equal(bioLessons.length, 58, 'expected 58 total Biology lessons');
+  assert.equal(bioLessons.length, 59, 'expected 59 total Biology lessons');
 
   for (const id of bioLessons) {
     const st = KL.lessons[id].steps;
