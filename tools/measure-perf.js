@@ -187,7 +187,7 @@ function formatMarkdownReport(report) {
     ['Total requests', (r) => String(r.network.totalRequests)],
     ['Status 200 / 304 / other / failed', (r) => [r.network.status200, r.network.status304, r.network.statusOther, r.network.failedRequests].join(' / ')],
     ['Uncompressed resource bytes', (r) => formatBytes(r.network.uncompressedBytes)],
-    ['Network transfer bytes (socket body)', (r) => formatBytes(r.network.transferBytes)],
+    ['Estimated response body bytes (0 B for 304; excludes headers/TLS)', (r) => formatBytes(r.network.transferBytes)],
     ['First usable screen (`html[data-ready="1"]`)', (r) => formatMs(r.timingsMs.ready)],
     ['Pick fake profile & render Home (`#/home`)', (r) => formatMs(r.timingsMs.home)],
     ['Open 1st lesson (`#/lesson/' + ROUTES.firstLesson + '`)', (r) => formatMs(r.timingsMs.firstLesson)],
