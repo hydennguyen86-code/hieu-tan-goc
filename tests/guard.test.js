@@ -250,7 +250,8 @@ test('a mistake on a retry wording (variants) keeps which wording it was, and op
 test('findQuestion: a question wins over a review card that reuses its id; the card is still found when no question has it', () => {
   const KL = load({ lessons: true }).KL;
   let clashes = 0;
-  Object.keys(KL.lessons).forEach((id) => {
+  KL.nodeOrder.forEach((id) => {
+    assert.ok(KL.lessons[id], 'missing loaded lesson for manifest node ' + id);
     const st = KL.lessons[id].steps;
     const qs = st.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).concat(st.practice.questions, st.apply.questions);
     (st.review.cards || []).forEach((c) => {

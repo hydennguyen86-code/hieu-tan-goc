@@ -580,7 +580,7 @@
     return mirroring;
   }
 
-  KL.goldSync = { panel: panel, mirror: mirror, onOpen: function () {
+  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, onOpen: function () {
     return syncProgress({ boot: true }).then(function () { return mirror(true); });
   } };
   KL.store.onChange(schedule);
