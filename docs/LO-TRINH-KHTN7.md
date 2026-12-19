@@ -167,12 +167,14 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-asexual` vì sao sinh sản vô tính cho con giống hệt mẹ | 6 | — | hk2×1, t5×7 | 5 |
 | Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-flower` thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa | 5 | — | t5×7 | 4 |
 | Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-control` phân biệt vô tính với hữu tính và điều khiển sinh sản | 5 | — | hk2×2, t5×4 | 4 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-stages` các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở | 6 | — | — | 5 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-conditions` nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà | 5 | — | — | 4 |
 | Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-cutting` giâm cành: giữ lá vừa đủ, cây con giống cây mẹ | 3 | — | — | 2 |
 | Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-percent` so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ | 7 | — | — | 6 |
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | — | hk2×1, t5×1 | 5 |
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | — | hk2×1, t5×1 | 4 |
 
-38 kỹ năng, 215 câu bài đã gắn kỹ năng.
+40 kỹ năng, 226 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -185,7 +187,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 | K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí | 3 | `b7-pt-stomata`, `b7-ae-gas` | 18 | — |
 | K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-pt-vessels`, `b7-ae-matter`, `b7-me-expr`, `b7-me-compare`, `b7-ft-volume`, `b7-ft-gas`, `b7-lw-transpire`, `b7-lw-ratio` | 60 | — |
 | K7-VS-5 | Cảm ứng ở sinh vật | Khái niệm cảm ứng; Cảm ứng ở thực vật; Cảm ứng ở động vật; Tập tính ở động vật: khái niệm, ví dụ minh hoạ; Vai trò cảm ứng đối với sinh vật | 7 | `b7-cu-plant`, `b7-cu-behaviour`, `b7-lb-angle`, `b7-lb-tropism` | 25 | — |
-| K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors`, `b7-hc-graph`, `b7-hc-puberty`, `b7-sg-conditions`, `b7-sg-chance` | 37 | — |
+| K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors`, `b7-hc-graph`, `b7-hc-puberty`, `b7-sg-conditions`, `b7-sg-chance`, `b7-ei-stages`, `b7-ei-conditions` | 48 | — |
 | K7-VS-7 | Sinh sản ở sinh vật | Khái niệm sinh sản ở sinh vật; Sinh sản vô tính; Sinh sản hữu tính; Các yếu tố ảnh hưởng đến sinh sản ở sinh vật; Điều hoà, điều khiển sinh sản ở sinh vật | 14 | `b7-rp-asexual`, `b7-rp-flower`, `b7-rp-control`, `b7-cr-cutting`, `b7-cr-percent` | 27 | — |
 | K7-VS-8 | Cơ thể sinh vật là một thể thống nhất | Cơ thể sinh vật là một thể thống nhất | 1 | `b7-wb-organs`, `b7-wb-whole` | 12 | — |
 
