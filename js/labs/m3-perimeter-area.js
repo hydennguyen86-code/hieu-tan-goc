@@ -36,6 +36,8 @@
   var CELL = 24;   // the two original gardens; the trial garden uses 40 px for 1 m (both say "1 ô = 1 m²")
   KL.labs.define({
     lesson: 'm3-perimeter-area', skill: 'pa-area', minutes: [1, 3, 2],
+    // how the skill is used in real life (the live map's last step)
+    use: B('Cùng 16 m hàng rào, khu vườn gần hình vuông nhất có nhiều chỗ trồng rau nhất.', 'With the same 16 m of fence, the garden closest to a square has the most room for vegetables.'),
     hero: { tag: B('Khu vườn rau', 'The vegetable garden'), question: B('Cùng một hàng rào, vườn nào rộng hơn?', 'Same fence: which garden is bigger?'),
       lead: B('Con có 16 m hàng rào. Thử đổi hình khu vườn nhé!', 'You have 16 m of fence. Try changing the shape of the garden!') },
     base: {
