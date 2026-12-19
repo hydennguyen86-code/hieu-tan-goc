@@ -41,6 +41,10 @@ KL.defineManifest({
       title: { vi: 'Năng lượng ánh sáng, tia sáng và vùng tối', en: 'Light energy, rays and shadows' },
       ref: { vi: 'KHTN 7 · Bài 15', en: 'Science 7 · Lesson 15' },
       prerequisites: [], related: ['p7-reflection'] },
+    { id: 'p7-eratosthenes', grade: 7, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Đo Trái Đất bằng một cái bóng', en: 'Measuring Earth with a shadow' },
+      ref: { vi: 'Liên môn KHTN 7 Chùm sáng song song · Toán 7 Hai đường thẳng song song, góc so le trong', en: 'Cross-subject: Science 7 Parallel light beams · Maths 7 Parallel lines, alternate angles' },
+      prerequisites: [], related: ['p7-light-shadow', 'm7-parallel'] },
     { id: 'p7-reflection', grade: 7, subject: 'physics', owner: 'Opus-B',
       title: { vi: 'Sự phản xạ ánh sáng', en: 'Reflection of light' },
       ref: { vi: 'KHTN 7 · Bài 16–17', en: 'Science 7 · Lessons 16–17' },
@@ -538,6 +542,10 @@ KL.defineManifest({
       prerequisites: [], related: ['s3-day-night'] },
 
     /* ---------- Đợt 7 (GPT) ---------- */
+    { id: 'p6-earth-moon-scale', grade: 6, subject: 'physics', owner: 'Gemini-SGK',
+      title: { vi: 'Mô hình Trái Đất – Mặt Trăng đúng tỉ lệ', en: 'A true-scale Earth–Moon model' },
+      ref: { vi: 'Liên môn KHTN 6 Mặt Trăng, hệ Mặt Trời · Toán 6 Số thập phân, làm tròn', en: 'Cross-subject: Science 6 The Moon, Solar System · Maths 6 Decimals, rounding' },
+      prerequisites: [], related: ['p6-moon', 'm6-decimals'] },
     { id: 'c7-periodic-table', grade: 7, subject: 'chemistry', owner: 'GPT',
       title: { vi: 'Sơ lược về bảng tuần hoàn các nguyên tố hoá học', en: 'The periodic table' },
       ref: { vi: 'KHTN 7 · Bài 4', en: 'Science 7 · Lesson 4' },
