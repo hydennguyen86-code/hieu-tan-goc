@@ -131,3 +131,14 @@ test('js/drills.js đăng ký 4 bộ cho Vật lý 7; js/skill-map.js gắn đ�
   }));
   KL.today.SKILLS.filter((s) => s.course === 'vatly7').forEach((s) => assert.equal(KL.today.poolOf(s).filter((x) => x.src === 'drill').length, 2, s.id));
 });
+
+test('p7-nm-threshold: 70 dB is a comparison mark, not a safety limit; level and listening time both matter', () => {
+  const set = SETS.find((s) => s.levels.some((l) => l.key === 'p7-nm-threshold'));
+  assert.match(set.levels.find((l) => l.key === 'p7-nm-threshold').title.vi, /mốc so sánh 70 dB/);
+  const qs = ['p7-nm-threshold-de1', 'p7-nm-threshold-de2'].map((id) => byId[id]);
+  const txt = JSON.stringify(qs);
+  assert.ok(!/ngưỡng|70 dB limit|harmful level|harmful limit/.test(txt), 'drills must not call 70 dB a safety limit');
+  assert.match(txt, /thời gian nghe/);
+  assert.match(txt, /listening time/);
+  assert.ok(!/ngưỡng/.test(JSON.stringify(KL.today.skill('p7-nm-threshold'))));
+});

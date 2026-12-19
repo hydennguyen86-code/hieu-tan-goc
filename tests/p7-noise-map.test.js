@@ -118,3 +118,29 @@ test('p7-noise-map: every numeric answer matches formula and links exist', () =>
   assert.ok(linked.includes('p7-sound'));
   assert.ok(linked.includes('m7-data'));
 });
+
+test('p7-noise-map: 70 dB is only a comparison mark; level and listening time both matter; no all-day overclaim', () => {
+  const src = JSON.stringify(lesson);
+  ['ngưỡng an toàn', 'vượt ngưỡng', 'ngưỡng 70', 'safety threshold', '70 dB guideline', '70 dB threshold', 'harms ears', 'well below 70 dB all day']
+    .forEach((bad) => assert.ok(!src.includes(bad), 'must not frame 70 dB as a safety threshold: ' + bad));
+  const term = lesson.terms.find((t) => /70 dB/.test(t.vi));
+  assert.match(term.vi, /mốc so sánh 70 dB/);
+  assert.match(term.note.vi, /không phải ranh giới an toàn/);
+  assert.match(term.note.vi, /thời gian nghe/);
+  const callout = lesson.steps.why.blocks.find((b) => b.type === 'callout');
+  assert.match(callout.text.vi, /chỉ để so sánh/);
+  assert.match(callout.text.vi, /cả mức âm và thời gian nghe/);
+  assert.match(callout.text.en, /both sound level and listening time/);
+  assert.match(lesson.steps.hook.reveal.vi, /mốc 70 dB dùng để so sánh trong bài/);
+  assert.ok(!/ngưỡng/.test(lesson.steps.hook.reveal.vi));
+  const c1 = lesson.steps.why.blocks.find((b) => b.question && b.question.id === 'p7nm-c1').question;
+  assert.match(c1.prompt.vi, /mốc 70 dB dùng để so sánh trong bài/);
+  const a3 = lesson.steps.apply.questions.find((q) => q.id === 'p7nm-a3');
+  assert.ok(!/cả ngày|suốt/.test(a3.prompt.vi) && !/all-day|all day/.test(a3.prompt.en));
+  assert.match(a3.prompt.vi, /4 mốc giờ đã đo/);
+  assert.match(a3.explain.vi, /chỉ đúng tại 4 mốc này/);
+  assert.match(a3.explain.en, /only for these 4 readings/);
+  const r1 = lesson.steps.review.cards.find((c) => c.id === 'p7nm-r1');
+  assert.match(r1.back.vi, /thời gian nghe/);
+  assert.match(r1.back.vi, /chỉ để so sánh/);
+});

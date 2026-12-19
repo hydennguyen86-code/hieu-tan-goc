@@ -17,10 +17,13 @@
     { id: 'left', vi: 'Đèn bên trái', en: 'Left-side lamp', ok: true }
   ];
 
+  // MARK: this lesson's 25 cm practice mark for measuring and subtracting (not a universal safe line).
+  var MARK = 25;
   var model = {
+    MARK: MARK,
     DIST_OPTS: DIST_OPTS,
     LAMP_OPTS: LAMP_OPTS,
-    distanceOk: function (cm) { return cm >= 25; },
+    distanceOk: function (cm) { return cm >= MARK; },
     breaksNeeded: function (minutes, every) {
       var step = every || 20;
       if (minutes <= step || step <= 0) return 0;
@@ -59,14 +62,14 @@
         if (ctx && ctx.done) ctx.done('check-dist');
         ui.clear(status);
         status.appendChild(ui.bi({
-          vi: cm <= 30 ? 'Đúng rồi! 28 cm nằm gọn trong khoảng chuẩn 25–30 cm, an toàn cho mắt.' : 'An toàn cho mắt! Đọc xa hơn 30 cm không gây hại mắt, chỉ tránh cúi quá gần dưới 25 cm.',
-          en: cm <= 30 ? 'Correct! 28 cm sits right inside the 25–30 cm safe range.' : 'Safe for eyes! Reading farther than 30 cm is not harmful; only avoid leaning closer than 25 cm.'
+          vi: 'Đúng rồi! ' + cm + ' cm xa hơn mốc 25 cm trong bài (' + cm + ' − 25 = ' + (cm - MARK) + ' cm).',
+          en: 'Correct! ' + cm + ' cm is past the lesson\u2019s 25 cm mark (' + cm + ' − 25 = ' + (cm - MARK) + ' cm).'
         }, 'span'));
       } else {
         ui.clear(status);
         status.appendChild(ui.bi({
-          vi: '15 cm quá gần (dưới 25 cm), cơ mắt phải gồng mạnh. Hãy chọn mốc từ 25 cm trở lên.',
-          en: '15 cm is too close (under 25 cm) and strains eyes. Pick 25 cm or farther.'
+          vi: cm + ' cm gần hơn mốc 25 cm trong bài, còn thiếu ' + (MARK - cm) + ' cm. Hãy chọn khoảng cách từ 25 cm trở lên.',
+          en: cm + ' cm is nearer than the lesson\u2019s 25 cm mark, ' + (MARK - cm) + ' cm short. Pick 25 cm or farther.'
         }, 'span'));
       }
       render();
@@ -95,9 +98,9 @@
     function render() {
       ui.clear(readout);
       var dVi = state.solvedDist ? 'Cự li đã chọn: Đạt' : 'Cự li đã chọn: ?';
-      var dEn = state.solvedDist ? 'Distance setup: Safe' : 'Distance setup: ?';
+      var dEn = state.solvedDist ? 'Distance: reached the mark' : 'Distance: ?';
       var lVi = state.solvedLamp ? 'Đèn bàn đã chọn: Đạt' : 'Đèn bàn đã chọn: ?';
-      var lEn = state.solvedLamp ? 'Lamp setup: Safe' : 'Lamp setup: ?';
+      var lEn = state.solvedLamp ? 'Lamp setup: OK' : 'Lamp setup: ?';
       readout.appendChild(ui.bi({ vi: dVi + ' · ' + lVi, en: dEn + ' · ' + lEn }, 'span'));
 
       ui.clear(svgWrap);
@@ -120,6 +123,11 @@
       svg.appendChild(S.el('line', { x1: 40, y1: 96, x2: active.x, y2: 96, stroke: barCol, 'stroke-width': 4, 'stroke-linecap': 'round' }));
       svg.appendChild(S.el('circle', { cx: active.x, cy: 96, r: 9, fill: barCol }));
       svg.appendChild(S.el('line', { x1: 40, y1: 150, x2: 324, y2: 150, stroke: '#64748b', 'stroke-width': 2 }));
+      // the lesson's 25 cm mark on the same 6 px/cm scale as DIST_OPTS (x = 40 + cm * 6)
+      var markX = 40 + MARK * 6;
+      svg.appendChild(S.el('line', { x1: markX, y1: 82, x2: markX, y2: 150, stroke: '#6d28d9', 'stroke-width': 2.5, 'stroke-dasharray': '6 5', 'data-mark': String(MARK) }));
+      svg.appendChild(S.el('text', { x: markX + 6, y: 80, class: 'vi', 'font-size': 18, 'font-weight': 700, fill: '#6d28d9', text: 'Mốc 25 cm' }));
+      svg.appendChild(S.el('text', { x: markX + 6, y: 80, class: 'en', 'font-size': 18, 'font-weight': 700, fill: '#6d28d9', text: '25 cm mark' }));
 
       DIST_OPTS.forEach(function (opt) {
         var isSel = state.dist === opt.cm;

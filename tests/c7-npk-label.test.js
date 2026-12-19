@@ -140,3 +140,28 @@ test('c7-npk-label: widget meets Rule 44/45/46, hides 8 kg & 5 kg before solve, 
   assert.equal(done['check-n'], true);
   assert.equal(done['check-k'], true);
 });
+
+test('c7-npk-label: 16-16-8 alone cannot tell what the other 60% is; P, K are equivalents; no counterfeit or filler claims', () => {
+  const src = JSON.stringify(lesson);
+  ['chất mang', 'chất độn,', 'hàng giả', 'fake', 'counterfeit', 'phụ gia tạo hạt', 'Carriers, moisture', 'filler;', 'it is carrier']
+    .forEach((bad) => assert.ok(!src.includes(bad), 'no stated-as-fact claim about the rest of the bag: ' + bad));
+  const c2 = lesson.steps.why.blocks.find((b) => b.question && b.question.id === 'c7npk-c2').question;
+  const c2ok = c2.options.filter((o) => o.correct);
+  assert.equal(c2ok.length, 1);
+  assert.match(c2ok[0].text.vi, /Không đủ thông tin/);
+  assert.match(c2ok[0].text.en, /Not enough information/);
+  assert.match(c2.explain.vi, /P₂O₅ quy đổi/);
+  assert.match(c2.explain.vi, /K₂O quy đổi/);
+  const p3 = lesson.steps.practice.questions.find((q) => q.id === 'c7npk-p3');
+  assert.match(p3.prompt.vi, /có kết luận được bao thiếu 60% hay biết 60% đó gồm gì không/);
+  const p3ok = p3.options.filter((o) => o.correct);
+  assert.equal(p3ok.length, 1);
+  assert.match(p3ok[0].text.vi, /không đủ thông tin/);
+  assert.match(p3.explain.vi, /không đủ thông tin/);
+  const r3 = lesson.steps.review.cards.find((c) => c.id === 'c7npk-r3');
+  assert.match(r3.back.vi, /Không đủ thông tin/);
+  // the % reading and the 5.5 kg P2O5 (equivalent) example stay
+  const a2 = lesson.steps.apply.questions.find((q) => q.id === 'c7npk-a2');
+  assert.equal(a2.answer, 0.16 * 50 - 0.05 * 50);
+  assert.match(a2.prompt.vi, /quy đổi theo P₂O₅/);
+});

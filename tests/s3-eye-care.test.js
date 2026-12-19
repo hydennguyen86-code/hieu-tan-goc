@@ -138,3 +138,32 @@ test('s3-eye-care: Grade-3 constraints (Rule 43), proportional why bars (Rule 42
   assert.ok(linked.includes('s3-nervous'));
   assert.ok(linked.includes('s3-sleep-hours'));
 });
+
+test('s3-eye-care: 25 cm is only the lesson\'s mark; c1 asks closest, p4 asks the 7 cm gap', () => {
+  assert.equal(m.MARK, 25);
+  const raw = JSON.stringify({ summary: lesson.summary, terms: lesson.terms, steps: lesson.steps });
+  [/25\s*(–|-|đến|to)\s*30 cm/, /an toàn 25/, /safe 25/i, /khoảng chuẩn/, /safe range/i, /mốc an toàn/, /Bộ Y tế/, /'Safe'/]
+    .forEach((re) => assert.ok(!re.test(raw), 'universal-threshold wording still present: ' + re));
+
+  const c1 = lesson.steps.why.blocks.find((b) => b.type === 'check' && b.question.id === 's3ec-c1').question;
+  assert.match(c1.prompt.vi, /gần vở nhất/);
+  assert.match(c1.prompt.en, /closest/);
+  assert.ok(!/lưng/.test(c1.prompt.vi) && !/straight/.test(c1.prompt.en), 'c1 must not infer back posture from distance');
+  const cms = c1.options.map((o) => Number(o.text.vi.match(/(\d+) cm/)[1]));
+  const right = c1.options.find((o) => o.correct);
+  assert.equal(Number(right.text.vi.match(/(\d+) cm/)[1]), Math.min(...cms));
+  assert.equal(c1.options.filter((o) => o.correct).length, 1);
+
+  const p4 = lesson.steps.practice.questions.find((q) => q.id === 's3ec-p4');
+  assert.equal(p4.answer, 25 - 18);
+  assert.match(p4.prompt.vi, /mốc 25 cm trong bài/);
+  assert.match(p4.prompt.en, /lesson\u2019s 25 cm mark/);
+  assert.ok(!/an toàn|safe/i.test(p4.prompt.vi + p4.prompt.en + p4.explain.vi + p4.explain.en));
+
+  const chain = lesson.steps.why.blocks.find((b) => b.type === 'chain');
+  assert.ok(chain.items[0].svg.includes('data-mark="25"'));
+  assert.ok(chain.items[0].svg.includes('x1="236"'), 'mark drawn at 36 + 25 * 8');
+
+  const r1 = lesson.steps.review.cards.find((c) => c.id === 's3ec-r1');
+  assert.match(r1.back.vi, /không phải ranh giới an toàn chung/);
+});

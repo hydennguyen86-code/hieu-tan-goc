@@ -125,8 +125,35 @@ test('b8-air-quality: widget hides color bands on wrong guess (Rule 41/60), does
 test('b8-air-quality: numeric answers verified, connect SVG dots exact, links both related', () => {
   const all = lesson.steps.practice.questions.concat(lesson.steps.apply.questions);
   const byId = Object.fromEntries(all.map((q) => [q.id, q]));
-  assert.equal(byId['b8aq-p2'].answer, ((125 - 50) / 50) * 100);
+  // QCVN 05:2023/BTNMT: PM2.5 24h limit 45 µg/m³ from 01/01/2026; assumed 90 -> excess 100% (level = 200% of limit)
+  const p2 = byId['b8aq-p2'];
+  assert.equal(p2.answer, ((90 - 45) / 45) * 100);
+  assert.equal(p2.answer, 100);
+  assert.match(p2.prompt.vi, /45 µg\/m³/);
+  assert.match(p2.prompt.vi, /01\/01\/2026/);
+  assert.match(p2.prompt.vi, /90 µg\/m³/);
+  assert.match(p2.prompt.vi, /[Gg]iả sử/);
+  const e200 = p2.commonErrors.find((e) => e.value === 200);
+  assert.ok(e200, '200% confusion must have targeted feedback');
+  assert.match(e200.feedback.vi, /200%/);
+  assert.match(e200.feedback.vi, /100%/);
+  assert.match(p2.explain.vi, /VN_AQI/);
   assert.equal(byId['b8aq-p3'].type, 'mcq');
+  // p3: compare two measured readings; correct action re-checks and ventilates; no forecast-based sealing
+  const p3ok = byId['b8aq-p3'].options.filter((o) => o.correct);
+  assert.equal(p3ok.length, 1);
+  assert.match(p3ok[0].text.vi, /xem lại số đo/);
+  assert.match(p3ok[0].text.vi, /thông gió/);
+  assert.doesNotMatch(byId['b8aq-p3'].prompt.vi, /dự báo/);
+  // a3: equally drawn 6h,7h,12h,13h with 1,5,1-hour gaps -> compute ΔAQI/Δt; slope is not banned outright
+  assert.match(byId['b8aq-a3'].prompt.vi, /1 giờ, 5 giờ, 1 giờ/);
+  assert.match(byId['b8aq-a3'].explain.vi, /ΔAQI\/Δt/);
+  assert.match(byId['b8aq-a3'].explain.vi, /tỉ lệ đúng với thời gian/);
+  const r5 = lesson.steps.review.cards.find((c) => c.id === 'b8aq-r5');
+  assert.match(r5.back.vi, /ΔAQI\/Δt/);
+  // No stale limit/answer or absolute-safety wording anywhere in the lesson
+  const blob = JSON.stringify(lesson);
+  assert.doesNotMatch(blob, /50 µg|150%|tuyệt đối|absolutely|đóng kín|sealed/i);
   assert.equal(byId['b8aq-a1'].type, 'mcq');
 
   const p1Svg = byId['b8aq-p1'].figure.svg;

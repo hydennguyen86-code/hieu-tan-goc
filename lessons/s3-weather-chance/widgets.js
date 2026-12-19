@@ -13,9 +13,12 @@
     'sun', 'rain', 'cloud', 'rain', 'cloud', 'sun'
   ];
 
+  // 'snow-card' and 'any-card': one draw from a closed box holding only Sun, Rain and Cloud cards.
+  const BOX = ['sun', 'rain', 'cloud'];
   const EVENTS = {
     'rain-tomorrow': 'possible',
-    'snow-hcm': 'impossible',
+    'snow-card': 'impossible',
+    'any-card': 'certain',
     'sun-east': 'certain'
   };
 
@@ -32,7 +35,7 @@
     return false;
   }
 
-  const model = { days: DAYS, events: EVENTS, tally, classify, check };
+  const model = { days: DAYS, box: BOX, events: EVENTS, tally, classify, check };
   KL.models = KL.models || {};
   KL.models[ID] = model;
 
@@ -177,11 +180,11 @@
       q1Box.appendChild(q1Row);
       if (q1Msg) q1Box.appendChild(ui.bi(q1Msg));
 
-      // Q2: classify snow in HCM July
+      // Q2: classify drawing a Snow card from the Sun/Rain/Cloud box
       ui.clear(q2Box);
       q2Box.appendChild(ui.bi({
-        vi: 'Nhiệm vụ 2: Xếp câu "Tuyết rơi ở TP Hồ Chí Minh vào tháng 7" vào đúng hộp:',
-        en: 'Task 2: Sort "Snow falls in Ho Chi Minh City in July" into the right box:'
+        vi: 'Nhiệm vụ 2: Hộp chỉ có 3 thẻ Nắng, Mưa, Mây. Rút 1 thẻ. Xếp câu "Rút được thẻ Tuyết" vào đúng nhóm:',
+        en: 'Task 2: A box has only 3 cards: Sun, Rain, Cloud. Draw 1. Sort "I draw a Snow card" into the right group:'
       }));
       const q2Row = ui.h('div.s3wc-bar');
       [
@@ -193,12 +196,12 @@
         q2Row.appendChild(ui.h('button.s3wc-btn' + cls, {
           'data-q2': b.id,
           onclick: () => {
-            if (check({ kind: 'classify', eventId: 'snow-hcm' }, b.id)) {
+            if (check({ kind: 'classify', eventId: 'snow-card' }, b.id)) {
               snowSolved = true;
-              q2Msg = { vi: 'Đúng! TP Hồ Chí Minh ở vùng nhiệt đới nóng quanh năm nên không thể có tuyết rơi.', en: 'Right! Ho Chi Minh City is in the hot tropical zone, so snow is impossible.' };
+              q2Msg = { vi: 'Đúng! Hộp không có thẻ Tuyết nên không thể rút được. Rút ra Nắng, Mưa hoặc Mây mới là chắc chắn.', en: 'Right! There is no Snow card in the box, so drawing one is impossible. Getting Sun, Rain or Cloud is certain.' };
               done('check-snow');
             } else {
-              q2Msg = { vi: 'Nghĩ lại nhé: tháng 7 ở TP Hồ Chí Minh rất nóng, có rơi tuyết được không?', en: 'Think again: July in Ho Chi Minh City is very warm — can it snow?' };
+              q2Msg = { vi: 'Nghĩ lại nhé: trong hộp có thẻ Tuyết nào không? Không có thì rút được không?', en: 'Think again: is there any Snow card in the box? If not, can you draw one?' };
             }
             render();
           }

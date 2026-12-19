@@ -73,11 +73,16 @@ test('s3-weather-chance: pure model tally, classify and check', () => {
   assert.equal(m.tally(m.days, 'sun'), 5);
   assert.equal(m.tally(m.days, 'rain') + m.tally(m.days, 'cloud') + m.tally(m.days, 'sun'), 30);
   assert.equal(m.classify('rain-tomorrow'), 'possible');
-  assert.equal(m.classify('snow-hcm'), 'impossible');
+  assert.equal(m.classify('snow-card'), 'impossible');
+  assert.equal(m.classify('any-card'), 'certain');
+  assert.equal(JSON.stringify(m.box), JSON.stringify(['sun', 'rain', 'cloud']));
+  assert.ok(!m.box.includes('snow'), 'the closed box has no snow card');
+  assert.equal(m.classify('snow-hcm'), null, 'no event claims snow in a real tropical city is impossible');
   assert.equal(m.classify('sun-east'), 'certain');
   assert.equal(m.check({ kind: 'tally', weather: 'rain' }, 16), true);
   assert.equal(m.check({ kind: 'tally', weather: 'rain' }, 14), false);
-  assert.equal(m.check({ kind: 'classify', eventId: 'snow-hcm' }, 'impossible'), true);
+  assert.equal(m.check({ kind: 'classify', eventId: 'snow-card' }, 'impossible'), true);
+  assert.equal(m.check({ kind: 'classify', eventId: 'snow-card' }, 'possible'), false);
 });
 
 test('s3-weather-chance: recompute numeric answers, figure numbers and links', () => {
@@ -125,4 +130,35 @@ test('s3-weather-chance: widget runs in fake DOM, hides 16 at start, SVG font >=
   assert.equal(done['check-rain'], true);
   assert.equal(done['check-snow'], true);
   assert.equal(done['check-tomorrow'], true);
+});
+
+test('s3-weather-chance: no claim that tropical places can never get snow; impossible uses a closed card box', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const src = ['lesson.js', 'widgets.js'].map((f) => fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, f), 'utf8')).join('\n');
+  [/nhiệt đới không có tuyết/i, /không thể có tuyết/i, /tropical[^'"\n]{0,40}no snow/i, /snow cannot fall/i,
+    /tuyết[^'"\n]{0,30}(Hồ Chí Minh|HCM|Cần Thơ)/i, /(Ho Chi Minh|HCM|Can Tho)[^'"\n]{0,40}snow/i, /snow[^'"\n]{0,30}(Ho Chi Minh|HCM|Can Tho)/i]
+    .forEach((re) => assert.ok(!re.test(src), 'overclaim still present: ' + re));
+
+  const blocks = lesson.steps.why.blocks;
+  const c2 = blocks.find((b) => b.type === 'check' && b.question.id === 's3wc-c2').question;
+  assert.match(c2.prompt.vi, /Nắng, Mưa, Mây/);
+  assert.match(c2.prompt.vi, /thẻ Tuyết/);
+  assert.match(c2.prompt.en, /Snow card/);
+  const right = c2.options.filter((o) => o.correct);
+  assert.equal(right.length, 1);
+  assert.equal(right[0].text.vi, 'Không thể');
+  assert.match(c2.explain.vi, /chắc chắn/);
+
+  const task = lesson.steps.explore.tasks.find((t) => t.id === 'check-snow');
+  assert.match(task.text.vi, /thẻ tuyết/);
+
+  const kp = lesson.steps.summary.keyPoints.map((k) => k.text.vi).join(' ');
+  assert.match(kp, /thẻ tuyết/);
+  const r4 = lesson.steps.review.cards.find((c) => c.id === 's3wc-r4');
+  assert.match(r4.front.vi, /Nắng, Mưa, Mây/);
+  assert.match(r4.back.vi, /chắc chắn/);
+
+  const a3 = lesson.steps.apply.questions.find((q) => q.id === 's3wc-a3');
+  assert.ok(a3.options.some((o) => /thẻ Tuyết/.test(o.text.vi) && !o.correct));
 });

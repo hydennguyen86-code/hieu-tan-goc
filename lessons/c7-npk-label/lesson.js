@@ -1,7 +1,11 @@
 /* c7-npk-label - Đọc bao phân bón: chữ N, P, K là nguyên tố gì? (Liên môn KHTN 7 Nguyên tố hoá học x Toán 7 Tỉ lệ thức, phần trăm).
  * Original text, problems and figures; aligned with KHTN 7 KNTT & Toán 7 KNTT.
  * Labelling convention follows Vietnam Decree 84/2019/ND-CP & QCVN 01-189:2019/BNNPTNT (Circular 09/2019/TT-BNNPTNT):
- * NPK numbers represent mass % of N, P2O5, and K2O. All bag masses and crop amounts are assumed (số liệu giả sử).
+ * NPK numbers represent mass % of N, P2O5, and K2O. P and K are stated as P2O5 / K2O equivalents (quy đổi), not pure P or K.
+ * The three numbers alone do not say what the rest of the bag is made of, and a total under 100% is not evidence of a short
+ * or counterfeit bag. See Clemson Cooperative Extension, "Reading a Fertilizer Label":
+ * https://hgic.clemson.edu/factsheet/reading-a-fertilizer-label/
+ * All bag masses and crop amounts are assumed (số liệu giả sử).
  */
 (function (root) {
   'use strict';
@@ -93,7 +97,7 @@
   var kpElem = card(B(200, 64, 'N (đạm), P (lân), K (kali)', 'N (nitrogen), P (phosphorus), K', 18, GREEN) +
     B(200, 134, 'Lá – rễ hoa – quả củ cần cả ba', 'Leaves, roots, and fruit need all 3', 18, INK), 210);
   var kpLabel = card(B(200, 64, '3 số NPK là % khối lượng bao', '3 NPK numbers are bag mass %', 18, ORANGE) +
-    B(200, 134, 'Ghi theo N, P₂O₅ và K₂O', 'Labelled as N, P₂O₅, and K₂O', 18, INK), 210);
+    B(200, 134, 'N, P₂O₅ và K₂O (P, K ghi quy đổi)', 'N, P₂O₅, K₂O (P, K as equivalents)', 18, INK), 210);
   var kpCalc = card(B(200, 64, 'Khối lượng chất = % × khối lượng bao', 'Nutrient kg = % × bag mass', 18, BLUE) +
     B(200, 134, 'Đổi ra kg rồi mới so hai bao', 'Convert to kg before comparing bags', 18, INK), 210);
   var kpSafe = card(B(200, 64, 'Bón thừa dễ cháy rễ, ô nhiễm nước', 'Excess burns roots, pollutes water', 18, RED) +
@@ -111,7 +115,7 @@
     terms: [
       { vi: 'phân bón NPK', en: 'NPK fertiliser', note: { vi: 'phân bón hỗn hợp cung cấp ba nguyên tố đa lượng Nitrogen (N), Phosphorus (P) và Potassium (K)', en: 'compound fertiliser supplying three macronutrients: Nitrogen (N), Phosphorus (P), and Potassium (K)' } },
       { vi: 'phần trăm khối lượng', en: 'mass percentage', note: { vi: 'tỉ số khối lượng chất dinh dưỡng trên tổng khối lượng bao phân tính theo 100 phần', en: 'ratio of nutrient mass to total bag mass expressed per 100 parts' } },
-      { vi: 'lân hữu hiệu (P₂O₅) và kali hữu hiệu (K₂O)', en: 'available P₂O₅ and K₂O', note: { vi: 'dạng quy đổi dùng để công bố hàm lượng P và K trên nhãn phân bón ở Việt Nam (QCVN 01-189:2019/BNNPTNT)', en: 'oxide reporting forms for P and K on Vietnamese fertiliser labels (QCVN 01-189:2019/BNNPTNT)' } }
+      { vi: 'lân hữu hiệu (P₂O₅) và kali hữu hiệu (K₂O)', en: 'available P₂O₅ and K₂O', note: { vi: 'dạng quy đổi dùng để công bố hàm lượng P và K trên nhãn phân bón ở Việt Nam (QCVN 01-189:2019/BNNPTNT)', en: 'equivalent (oxide) forms used to report P and K on Vietnamese fertiliser labels (QCVN 01-189:2019/BNNPTNT)' } }
     ],
 
     videos: [
@@ -184,7 +188,7 @@
           { type: 'check', question: { id: 'c7npk-c1', type: 'mcq',
             prompt: { vi: 'Trên bao phân bón ở Việt Nam ghi "NPK 16-16-8". Con số 16 thứ hai biểu thị phần trăm khối lượng của chất nào?', en: 'A Vietnamese fertiliser bag reads "NPK 16-16-8". What does the second 16 represent as a mass percentage?' },
             options: [
-              { text: { vi: 'Lân hữu hiệu quy đổi theo P₂O₅', en: 'Available phosphorus expressed as P₂O₅' }, correct: true, feedback: { vi: 'Chính xác! Theo quy chuẩn ghi nhãn, chỉ số thứ hai ghi theo dạng P₂O₅ (không phải nguyên tố P nguyên chất).', en: 'Exact! By labelling standard, the second number is reported as P₂O₅ (not elemental P).' } },
+              { text: { vi: 'Lân hữu hiệu quy đổi theo P₂O₅', en: 'Available phosphorus expressed as P₂O₅' }, correct: true, feedback: { vi: 'Chính xác! Theo quy chuẩn ghi nhãn, chỉ số thứ hai là % P₂O₅ quy đổi (không phải % nguyên tố P nguyên chất).', en: 'Exact! By labelling standard, the second number is the % of P₂O₅ equivalent (not elemental P).' } },
               { text: { vi: 'Nguyên tố phosphorus (P) nguyên chất', en: 'Pure elemental phosphorus (P) atoms' }, feedback: { vi: 'Nhãn không ghi theo P nguyên chất mà quy đổi theo P₂O₅ (chỉ số thứ hai).', en: 'Labels report phosphorus as P₂O₅ rather than pure elemental P.' } },
               { text: { vi: 'Đạm tổng số (N) có trong bao phân', en: 'Total nitrogen (N) inside the bag' }, feedback: { vi: 'Đạm tổng số (N) là con số đầu tiên, không phải con số thứ hai.', en: 'Nitrogen (N) is the first number, not the second.' } },
               { text: { vi: 'Kali hữu hiệu quy đổi theo K₂O', en: 'Available potassium expressed as K₂O' }, feedback: { vi: 'Kali hữu hiệu (K₂O) là con số thứ ba (8%), không phải số thứ hai.', en: 'Potassium (K₂O) is the third number (8%), not the second.' } }
@@ -195,14 +199,14 @@
             en: '**Environmental note:** Read the dose printed on the bag; spilt fertiliser is washed by rain into ponds and lakes.'
           } },
           { type: 'check', question: { id: 'c7npk-c2', type: 'mcq',
-            prompt: { vi: 'Bao NPK 16-16-8 có tổng ba chỉ số bằng 40%. Phần 60% khối lượng còn lại trong bao chủ yếu là gì?', en: 'NPK 16-16-8 totals 40% across its three numbers. What makes up the remaining 60% of the bag?' },
+            prompt: { vi: 'Bao NPK 16-16-8 có tổng ba chỉ số bằng 40%. Chỉ dựa vào ba số này, nhận xét nào đúng?', en: 'NPK 16-16-8 totals 40% across its three numbers. Using only these three numbers, which statement is right?' },
             options: [
-              { text: { vi: 'Chất mang, độ ẩm và vi lượng', en: 'Carriers, moisture, and trace nutrients' }, correct: true, feedback: { vi: 'Đúng! Phân bón cần chất mang để tạo hạt dễ rải, cùng độ ẩm và các nguyên tố trung, vi lượng.', en: 'Right! Fertilisers include carriers for granulation, moisture, and secondary/micronutrients.' } },
-              { text: { vi: 'Không khí rỗng làm bao nhẹ đi 60%', en: 'Empty air making the bag 60% lighter overall' }, feedback: { vi: '60% là phần khối lượng chất rắn/ẩm có thật trong 50 kg phân, không phải không khí.', en: 'That 60% is real solid/moisture mass inside the bag, not empty air.' } },
-              { text: { vi: 'Phần bị nhà sản xuất cân thiếu so với nhãn', en: 'Missing weight left out by the manufacturer' }, feedback: { vi: 'Bao vẫn đủ khối lượng cân; tổng ba chỉ số N–P₂O₅–K₂O thường dưới 100%.', en: 'The bag still has full weight; N–P₂O₅–K₂O percentages are typically below 100%.' } },
-              { text: { vi: 'Toàn bộ là thuốc trừ sâu trộn thêm vào bao', en: 'Entirely chemical pesticides mixed into the bag' }, feedback: { vi: 'Phân NPK không trộn thuốc trừ sâu làm 60% khối lượng; đó là chất mang và trung, vi lượng.', en: 'NPK bags do not use pesticides as 60% filler; it is carrier and micronutrients.' } }
+              { text: { vi: 'Không đủ thông tin để biết 60% còn lại gồm gì', en: 'Not enough information to tell what the other 60% is' }, correct: true, feedback: { vi: 'Đúng! 16-16-8 chỉ cho biết 16% N, 16% P₂O₅ quy đổi và 8% K₂O quy đổi. Chỉ từ ba số này không biết được thành phần cụ thể của phần còn lại.', en: 'Right! 16-16-8 only gives 16% N, 16% P₂O₅ equivalent and 8% K₂O equivalent. These three numbers alone cannot tell what the rest is made of.' } },
+              { text: { vi: '60% còn lại chắc chắn là chất độn vô ích', en: 'The other 60% is surely useless filler' }, feedback: { vi: 'Ba số không nói gì về phần còn lại, nên không thể khẳng định đó là chất gì.', en: 'The three numbers say nothing about the rest, so you cannot claim what it is.' } },
+              { text: { vi: 'Bao bị cân thiếu 60% so với khối lượng ghi', en: 'The bag is 60% short of its stated weight' }, feedback: { vi: 'Ba số là % của khối lượng cả bao; tổng 40% không cho biết bao bị cân thiếu.', en: 'The numbers are % of the whole bag mass; a 40% total does not show the bag is short.' } },
+              { text: { vi: 'Số 16 thứ hai là % nguyên tố P nguyên chất', en: 'The second 16 is the % of pure elemental P' }, feedback: { vi: 'Số thứ hai là % P₂O₅ quy đổi, không phải % P nguyên chất; số thứ ba cũng là % K₂O quy đổi.', en: 'The second number is % P₂O₅ equivalent, not pure P; the third is likewise % K₂O equivalent.' } }
             ],
-            explain: { vi: 'Ngoài N, P₂O₅, K₂O, phân bón còn có gốc muối liên kết, chất mang tạo hạt, độ ẩm và trung, vi lượng.', en: 'Besides N, P₂O₅, and K₂O, bags contain counter-ions, granulating carriers, moisture, and micronutrients.' } } }
+            explain: { vi: 'Ba số 16-16-8 là % N, % P₂O₅ quy đổi và % K₂O quy đổi theo khối lượng bao. Chúng không cho biết phần còn lại gồm chất gì, cũng không cho thấy bao bị thiếu.', en: 'The numbers 16-16-8 are % N, % P₂O₅ equivalent and % K₂O equivalent by bag mass. They do not tell what the rest is, nor show that the bag is short.' } } }
         ]
       },
 
@@ -255,14 +259,14 @@
             explain: { vi: '45 × 20% = 45 × 20 / 100 = 9 (kg).', en: '45 × 20% = 45 × 20 / 100 = 9 kg.' } },
 
           { id: 'c7npk-p3', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Cộng ba số trên bao NPK 16-16-8 thấy 16 + 16 + 8 = 40%, Nam bảo: "Bao này thiếu 60% dinh dưỡng, chắc là hàng giả!" Nam sai ở đâu?', en: 'Adding 16 + 16 + 8 = 40% on NPK 16-16-8, Nam claims: "60% is missing, so it must be fake!" What is Nam’s mistake?' },
+            prompt: { vi: 'Nam cộng ba số trên bao NPK 16-16-8: 16 + 16 + 8 = 40%. Nam nói: "Bao này thiếu 60%, và mình biết 60% đó gồm gì." Chỉ từ ba số này, có kết luận được bao thiếu 60% hay biết 60% đó gồm gì không?', en: 'Nam adds the numbers on NPK 16-16-8: 16 + 16 + 8 = 40%. Nam says: "This bag is missing 60%, and I know what that 60% is." From these three numbers alone, can you conclude the bag is missing 60%, or know what that 60% is?' },
             options: [
-              { text: { vi: 'Phân cần chất mang, gốc muối và vi lượng', en: 'Fertilisers need carriers, salts, and traces' }, correct: true, feedback: { vi: 'Chính xác! N, P, K tồn tại trong hợp chất muối cùng chất mang và vi lượng nên tổng % thường nhỏ hơn 100%.', en: 'Exact! N, P, K exist in salt compounds with carriers and micronutrients, so the sum is usually below 100%.' } },
-              { text: { vi: 'Nam cộng nhầm, 16 + 16 + 8 phải bằng 100%', en: 'Nam added wrong; 16 + 16 + 8 equals 100%' }, feedback: { vi: 'Phép cộng ba chỉ số đúng rồi; lỗi ở chỗ hiểu nhầm rằng tổng phải bằng 100%.', en: 'The addition itself is fine; the mistake is expecting a 100% total.' } },
-              { text: { vi: 'Ba số đó là số kg nên không cộng phần trăm', en: 'Those numbers are kg, not percentages' }, feedback: { vi: 'Ba số đó đúng là phần trăm khối lượng, nhưng không đại diện cho toàn bộ 100% khối lượng bao.', en: 'They really are mass percentages, just not 100% of the bag.' } },
-              { text: { vi: 'Nam đúng, phân thật phải có tổng đúng 100%', en: 'Nam is right; real bags must sum to 100%' }, feedback: { vi: 'Phân NPK thương mại thường có tổng 3 chỉ số dưới 100% vì các nguyên tố còn gắn với oxygen, hydrogen và chất mang.', en: 'Commercial NPK usually sums under 100% because nutrients are chemically bound in compounds with carriers.' } }
+              { text: { vi: 'Không, ba số này không đủ thông tin', en: 'No, these three numbers are not enough information' }, correct: true, feedback: { vi: 'Chính xác! 16-16-8 chỉ cho biết % N, % P₂O₅ quy đổi và % K₂O quy đổi. Tổng 40% không cho thấy bao bị thiếu, và ba số không nói phần còn lại gồm gì.', en: 'Exact! 16-16-8 only gives % N, % P₂O₅ equivalent and % K₂O equivalent. A 40% total does not show the bag is short, and the numbers do not say what the rest is.' } },
+              { text: { vi: 'Có, bao chắc chắn thiếu 60% khối lượng', en: 'Yes, the bag is surely missing 60% of its mass' }, feedback: { vi: 'Ba số là % của khối lượng cả bao; tổng 40% không cho biết bao bị thiếu.', en: 'The numbers are % of the whole bag mass; a 40% total does not show anything is missing.' } },
+              { text: { vi: 'Có, phần 60% chắc chắn là nước', en: 'Yes, the 60% is surely water' }, feedback: { vi: 'Ba số không nói gì về nước hay chất nào khác, nên không thể khẳng định như vậy.', en: 'The numbers say nothing about water or any other substance, so you cannot claim that.' } },
+              { text: { vi: 'Nam cộng sai, 16 + 16 + 8 phải bằng 100%', en: 'Nam added wrong; 16 + 16 + 8 makes 100%' }, feedback: { vi: 'Phép cộng đúng là 40; lỗi của Nam là kết luận vượt quá điều ba số cho biết.', en: 'The sum really is 40; Nam’s mistake is concluding more than the three numbers tell.' } }
             ],
-            explain: { vi: 'Các chất dinh dưỡng nằm trong hợp chất cùng chất mang và trung, vi lượng nên tổng % N–P₂O₅–K₂O thường dưới 100%.', en: 'Nutrients are bound in compounds alongside carriers and micronutrients, so the NPK % total is usually under 100%.' } },
+            explain: { vi: 'Ba số trên nhãn chỉ cho % N, % P₂O₅ quy đổi và % K₂O quy đổi. Chỉ từ chúng không kết luận được bao thiếu 60%, cũng không biết 60% đó gồm gì: không đủ thông tin.', en: 'The label numbers only give % N, % P₂O₅ equivalent and % K₂O equivalent. From them alone you cannot conclude the bag is missing 60% or know what that 60% is: not enough information.' } },
 
           { id: 'c7npk-p4', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Để bón đủ 6 kg đạm (N) cho vườn rau (giả sử) bằng loại NPK 15-5-20 (chứa 15% N), cần dùng bao nhiêu kg phân bón loại này?', en: 'To supply 6 kg of nitrogen (N) to a garden (assumed) using NPK 15-5-20 (15% N), how many kg of this fertiliser are needed?' },
@@ -336,8 +340,8 @@
             back: { vi: '20% × 30 kg = 6 kg P₂O₅.', en: '20% × 30 kg = 6 kg P₂O₅.' } },
           { id: 'c7npk-r2', front: { vi: 'Nêu nhanh vai trò chính của ba nguyên tố N, P, K với cây trồng.', en: 'Briefly state the main roles of N, P, and K for plants.' },
             back: { vi: 'N giúp phát triển thân lá; P hỗ trợ rễ và ra hoa; K giúp nuôi quả, củ và tăng sức chống chịu.', en: 'N grows stems/leaves; P supports roots/flowers; K nourishes fruit/tubers and strengthens plants.' } },
-          { id: 'c7npk-r3', front: { vi: 'Vì sao tổng ba số trên nhãn NPK (ví dụ 20-10-10) thường nhỏ hơn 100%?', en: 'Why is the sum of the three NPK numbers (e.g. 20-10-10) usually below 100%?' },
-            back: { vi: 'Vì N, P, K nằm trong hợp chất muối khoáng và cần thêm phụ gia tạo hạt cùng vi lượng.', en: 'Because N, P, and K are bound in mineral salts alongside granulating additives and micronutrients.' } },
+          { id: 'c7npk-r3', front: { vi: 'Bao NPK 20-10-10 có tổng ba số là 40%. Chỉ từ ba số đó, có biết 60% còn lại gồm gì, hay bao có bị thiếu không?', en: 'NPK 20-10-10 totals 40%. From those three numbers alone, can you tell what the other 60% is, or whether the bag is short?' },
+            back: { vi: 'Không đủ thông tin. Ba số chỉ cho % N, % P₂O₅ quy đổi và % K₂O quy đổi; chúng không cho biết thành phần cụ thể của phần còn lại.', en: 'Not enough information. The numbers only give % N, % P₂O₅ equivalent and % K₂O equivalent; they do not say what the rest is made of.' } },
           { id: 'c7npk-r4', front: { vi: 'Con số 20 đầu tiên trong nhãn NPK 20-10-10 có nghĩa là 20 kg hay 20%?', en: 'Does the first 20 on an NPK 20-10-10 label mean 20 kg or 20%?' },
             back: { vi: 'Nghĩa là 20% khối lượng bao phân là đạm tổng số (N), không phải 20 kg.', en: 'It means 20% of the bag mass is total nitrogen (N), not 20 kg.' } },
           { id: 'c7npk-r5', front: { vi: 'Bón phân NPK vượt quá liều khuyến cáo gây ra tác hại nào?', en: 'What harm does applying excess NPK fertiliser cause?' },

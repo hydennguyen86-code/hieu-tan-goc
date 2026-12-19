@@ -141,7 +141,7 @@
         if (check('check-corner', p)) {
           solvedCorner = true;
           ctx.done('check-corner');
-          msg.appendChild(ui.bi({ vi: 'Chuẩn! Thư viện luôn ở 38–46 dB, thấp hơn ngưỡng 70 dB ở mọi khung giờ.', en: 'Spot on! The Library stays at 38–46 dB, well below 70 dB at every hour.' }, 'span'));
+          msg.appendChild(ui.bi({ vi: 'Chuẩn! Ở cả 4 mốc đã đo, Thư viện chỉ 38–46 dB, thấp nhất trong 4 địa điểm.', en: 'Spot on! At all 4 measured hours the Library reads 38–46 dB, the lowest of the 4 places.' }, 'span'));
           draw();
         } else {
           msg.appendChild(ui.bi({ vi: 'Chưa đúng: hãy chọn nơi có đường dB nằm thấp nhất ở mọi mốc giờ.', en: 'Not yet: pick the place whose line stays lowest across all hours.' }, 'span'));

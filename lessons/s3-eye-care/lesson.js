@@ -1,6 +1,10 @@
 /* s3-eye-care - Đọc sách, xem màn hình: giữ mắt khoẻ thế nào? (Liên môn TNXH 3 Giác quan x Toán 3 Đo cm, xem giờ).
  * Original text, problems and SVG figures; aligned with Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT).
- * Eye distance (25-30 cm) & desk/chair posture: Thông tư liên tịch 13/2016/TTLT-BYT-BGDĐT (Bộ Y tế & Bộ GD&ĐT).
+ * School desks/chairs: Thông tư liên tịch 13/2016/TTLT-BYT-BGDĐT (Bộ Y tế & Bộ GD&ĐT) says desk and chair sizes follow
+ *   TTLT 26/2011/TTLT-BGDĐT-BKHCN-BYT; it gives NO eye-to-book reading distance. The 25 cm used here is only this lesson's
+ *   mark for measuring and subtracting practice, never a universal safe line (checked 2026-12-19).
+ * General reference on near work and myopia in children: AAPOS, https://aapos.org/glossary/myopia-and-treatment-of-myopia-in-children
+ *   (numbers in this lesson are not taken from it).
  * Break rule (20-20-20) & eye-strain checkup guidance: American Academy of Ophthalmology (AAO, 2025).
  * All student scenarios and measurements are assumed illustrative numbers (số liệu giả sử).
  */
@@ -29,18 +33,20 @@
     B(298, 152, 'Căn giờ cho mắt', 'Time eye breaks', 18, BLUE) +
     B(298, 200, 'Chuẩn bị ra sao?', 'How to prepare?', 18, RED), 250);
 
-  /* Why fig 1: Strictly proportional cm bars (Rule 57: width = cm * 8) */
+  /* Why fig 1: Strictly proportional cm bars (Rule 57: width = cm * 8); dashed line = the lesson's 25 cm mark (x = 36 + 25 * 8) */
   var picDistance = card(
-    '<rect x="10" y="10" width="380" height="236" rx="12" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>' +
+    '<rect x="10" y="10" width="380" height="256" rx="12" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>' +
     B(200, 34, 'Thước tỉ lệ khoảng cách mắt – vở', 'Scaled eye-to-book ruler', 18, GREEN) +
     '<rect x="36" y="72" width="120" height="32" rx="6" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2" data-bar="15"/>' +
     F(96, 94, '15 cm', RED, 18) +
-    B(258, 92, 'Quá gần!', 'Too close!', 18, RED) +
+    B(310, 90, 'Gần hơn mốc', 'Nearer than mark', 18, RED) +
     '<rect x="36" y="122" width="224" height="32" rx="6" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2" data-bar="28"/>' +
     F(148, 144, '28 cm', GREEN, 18) +
-    B(320, 142, 'Chuẩn', 'Safe', 18, GREEN) +
+    B(326, 140, 'Xa hơn mốc', 'Past the mark', 18, GREEN) +
+    '<line x1="236" y1="62" x2="236" y2="176" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5" data-mark="25"/>' +
     '<line x1="36" y1="176" x2="356" y2="176" stroke="#64748b" stroke-width="2"/>' +
-    B(200, 208, 'Chuẩn tiểu học: 25 đến 30 cm', 'Primary safe range: 25 to 30 cm', 18, INK), 256);
+    F(236, 198, '25 cm', PURPLE, 18) +
+    B(200, 232, 'Mốc 25 cm trong bài để luyện đo', 'The lesson\u2019s 25 cm mark, for practice', 18, INK), 276);
 
   /* Why fig 2: 20-20-20 break rhythm (AAO 2025) */
   var picBreak = card(
@@ -114,12 +120,12 @@
     version: 1,
     minutes: 18,
     summary: {
-      vi: 'Giữ mắt cách sách đúng cự li cm, căn giờ nghỉ 20-20-20, chọn bàn ghế, ánh sáng phù hợp và nhận biết sớm dấu hiệu mỏi mắt.',
-      en: 'Keep safe cm distance, time 20-20-20 breaks, fit your desk and lighting, and spot early signs of eye strain.'
+      vi: 'Đo khoảng cách mắt – sách bằng cm, căn giờ nghỉ 20-20-20, chọn bàn ghế, ánh sáng phù hợp và nhận biết sớm dấu hiệu mỏi mắt.',
+      en: 'Measure eye-to-book distance in cm, time 20-20-20 breaks, fit your desk and lighting, and spot early signs of eye strain.'
     },
 
     terms: [
-      { vi: 'khoảng cách chuẩn', en: 'safe distance', note: { vi: 'cự li từ mắt tới mặt sách khoảng 25 đến 30 cm cho học sinh tiểu học', en: 'about 25 to 30 cm from eyes to book for primary students' } },
+      { vi: 'khoảng cách mắt – vở', en: 'eye-to-book distance', note: { vi: 'đo từ mắt tới mặt vở bằng thước cm; bài này dùng mốc 25 cm để luyện đo và trừ', en: 'measured from eyes to the page with a cm ruler; this lesson uses a 25 cm mark for measuring practice' } },
       { vi: 'quy tắc 20-20-20', en: '20-20-20 rule', note: { vi: 'cứ 20 phút nhìn gần thì nghỉ 20 giây, nhìn vật ở xa khoảng 6 m', en: 'every 20 minutes of near work, rest 20 seconds looking 6 m away' } },
       { vi: 'ánh sáng thuận chiều', en: 'shadow-free light', note: { vi: 'ánh sáng chiếu từ phía không bị bàn tay viết đổ bóng lên vở', en: 'light shining from the side not blocked by your writing hand' } },
       { vi: 'dấu hiệu mỏi mắt', en: 'eye-strain signs', note: { vi: 'cảm giác cay rát, nhòe chữ, hay nheo mắt hoặc nhức đầu cần báo người lớn kiểm tra', en: 'stinging, blurry text, squinting, or headaches that need an adult eye check' } }
@@ -170,7 +176,7 @@
         },
         widget: 's3-eye-care/eye-desk',
         tasks: [
-          { id: 'check-dist', auto: true, text: { vi: 'Chọn khoảng cách mắt–sách an toàn cho học sinh lớp 3.', en: 'Pick the safe eye-to-book distance for Grade 3.' } },
+          { id: 'check-dist', auto: true, text: { vi: 'Chọn một khoảng cách mắt–sách đạt mốc 25 cm trong bài.', en: 'Pick an eye-to-book distance that reaches the lesson\u2019s 25 cm mark.' } },
           { id: 'check-lamp', auto: true, text: { vi: 'Chọn cách đặt đèn không che bóng cho người viết tay phải.', en: 'Pick the shadow-free lamp setup for a right-handed writer.' } }
         ]
       },
@@ -178,27 +184,27 @@
       why: {
         blocks: [
           { type: 'text', text: {
-            vi: 'Đo đúng cự li bằng cm và căn giờ nghỉ đều giúp đôi mắt học lâu vẫn thoải mái.',
+            vi: 'Đo cự li bằng cm và căn giờ nghỉ đều giúp đôi mắt học lâu vẫn thoải mái.',
             en: 'Measuring cm distance and timing breaks keeps eyes comfortable while studying.'
           } },
-          { type: 'chain', title: { vi: 'Khoảng cách 25–30 cm và nhịp nghỉ 20-20-20', en: '25–30 cm distance and 20-20-20 breaks' }, items: [
-            { svg: picDistance, alt: { vi: 'Thước tỉ lệ so sánh 15 cm quá gần và 28 cm nằm trong chuẩn 25 đến 30 cm.', en: 'Scaled ruler comparing 15 cm too close and 28 cm within the safe 25–30 cm range.' },
-              text: { vi: 'Theo khuyến nghị Bộ Y tế (2016), giữ mắt cách sách **25–30 cm**.', en: 'Health guidance recommends keeping eyes **25–30 cm** from the book.' } },
+          { type: 'chain', title: { vi: 'Mốc 25 cm trong bài và nhịp nghỉ 20-20-20', en: 'The lesson\u2019s 25 cm mark and 20-20-20 breaks' }, items: [
+            { svg: picDistance, alt: { vi: 'Thước tỉ lệ: 15 cm gần hơn mốc 25 cm trong bài, 28 cm xa hơn mốc đó.', en: 'Scaled ruler: 15 cm is nearer than the lesson\u2019s 25 cm mark, 28 cm is past it.' },
+              text: { vi: 'So số đo với **mốc 25 cm trong bài**, chỉ là mốc luyện đo.', en: 'Compare with **the lesson\u2019s 25 cm mark**, only a practice mark.' } },
             { svg: picBreak, alt: { vi: 'Quy tắc 20-20-20 (AAO 2025): cứ 20 phút đọc gần thì nghỉ 20 giây, nhìn xa 6 m.', en: '20-20-20 rule (AAO 2025): every 20 min near work, rest 20 sec looking 6 m away.' },
               text: { vi: 'Cứ **20 phút** nhìn gần, nghỉ **20 giây** nhìn xa **6 m** (AAO 2025).', en: 'Per AAO (2025), every **20 minutes** near, rest **20 seconds** looking **6 m** away.' } }
           ] },
           { type: 'check', question: { id: 's3ec-c1', type: 'mcq',
-            prompt: { vi: 'Đo khoảng cách mắt–vở 4 bạn (giả sử). Bạn nào cần ngồi thẳng lưng ngay?', en: 'Eye-to-book distances of 4 friends (assumed). Who must sit up straighter?' },
+            prompt: { vi: 'Đo khoảng cách mắt–vở của 4 bạn (giả sử). Ai có mắt gần vở nhất?', en: 'Eye-to-book distances of 4 friends (assumed). Whose eyes are closest to the book?' },
             options: [
-              { text: { vi: 'An: 14 cm', en: 'An: 14 cm' }, correct: true, feedback: { vi: 'Đúng! 14 cm nhỏ hơn hẳn chuẩn 25–30 cm nên An đang cúi quá sát.', en: 'Right! 14 cm is far below 25–30 cm, so An is leaning too close.' } },
-              { text: { vi: 'Bình: 26 cm', en: 'Binh: 26 cm' }, feedback: { vi: '26 cm nằm trong khoảng chuẩn 25–30 cm.', en: '26 cm is inside the safe 25–30 cm range.' } },
-              { text: { vi: 'Chi: 27 cm', en: 'Chi: 27 cm' }, feedback: { vi: '27 cm là khoảng cách đọc an toàn.', en: '27 cm is a safe reading distance.' } },
-              { text: { vi: 'Dũng: 29 cm', en: 'Dung: 29 cm' }, feedback: { vi: '29 cm vẫn nằm gọn trong chuẩn 25–30 cm.', en: '29 cm fits right inside 25–30 cm.' } }
+              { text: { vi: 'An: 14 cm', en: 'An: 14 cm' }, correct: true, feedback: { vi: 'Đúng! 14 cm là số đo nhỏ nhất nên mắt An gần vở nhất.', en: 'Right! 14 cm is the smallest distance, so An\u2019s eyes are closest.' } },
+              { text: { vi: 'Bình: 19 cm', en: 'Binh: 19 cm' }, feedback: { vi: '19 cm lớn hơn 14 cm, nên mắt Bình xa vở hơn mắt An.', en: '19 cm is more than 14 cm, so Binh\u2019s eyes are farther than An\u2019s.' } },
+              { text: { vi: 'Chi: 26 cm', en: 'Chi: 26 cm' }, feedback: { vi: '26 cm lớn hơn 14 cm; số càng lớn thì mắt càng xa vở.', en: '26 cm is more than 14 cm; a bigger number means farther from the book.' } },
+              { text: { vi: 'Dũng: 29 cm', en: 'Dung: 29 cm' }, feedback: { vi: '29 cm là số lớn nhất, nên mắt Dũng xa vở nhất chứ không phải gần nhất.', en: '29 cm is the biggest, so Dung\u2019s eyes are the farthest, not the closest.' } }
             ],
-            explain: { vi: '14 cm quá gần so với mốc an toàn 25–30 cm nên An cần ngồi thẳng lưng ngay.', en: '14 cm is much too close compared to 25–30 cm, so An needs to sit upright.' } } },
+            explain: { vi: '14 cm bé hơn 19 cm, 26 cm và 29 cm, nên mắt An gần vở nhất. Số đo này chỉ cho biết khoảng cách, chưa cho biết lưng An thẳng hay cong.', en: '14 cm is less than 19 cm, 26 cm and 29 cm, so An\u2019s eyes are closest. The number only tells distance; it does not show whether An\u2019s back is straight.' } } },
           { type: 'callout', kind: 'tip', text: {
-            vi: '**Mẹo tự kiểm:** Đặt thước 30 cm từ mép bàn lên ngang trán một lần để nhớ cảm giác ngồi thẳng lưng.',
-            en: '**Quick check:** Measure 30 cm from the desk once to remember how sitting upright feels.'
+            vi: '**Mẹo tự kiểm:** Nhờ người lớn đo khoảng cách mắt – vở bằng thước cm. Tư thế thì xem riêng: lưng thẳng, chân chạm sàn.',
+            en: '**Quick check:** Ask an adult to measure eye-to-book distance with a cm ruler. Check posture separately: back straight, feet on the floor.'
           } },
           { type: 'check', question: { id: 's3ec-c2', type: 'mcq',
             prompt: { vi: 'Đọc đủ 20 phút, đồng hồ báo nghỉ theo quy tắc 20-20-20. Cách nghỉ nào đúng?', en: 'After 20 minutes of reading, which 20-20-20 break is right?' },
@@ -244,7 +250,7 @@
               { text: { vi: 'Nằm sấp trên giường tì cằm lên gối để viết bài cho êm', en: 'Lie flat on a bed resting your chin on a pillow to write' }, feedback: { vi: 'Nằm sấp viết bài làm vẹo cột sống và mắt phải nhìn lệch rất nhanh mỏi.', en: 'Lying on a bed twists your spine and strains your eyes.' } },
               { text: { vi: 'Ngồi ghế thật cao để hai bàn chân đung đưa lơ lửng trên không', en: 'Sit on a tall chair with both feet dangling in midair' }, feedback: { vi: 'Chân không có điểm tựa khiến cơ thể dễ trượt gù lưng về phía trước.', en: 'Dangling feet give no support, causing you to slouch forward.' } }
             ],
-            explain: { vi: 'Theo hướng dẫn vệ sinh trường học của Bộ Y tế (2016), bàn ghế vừa tầm giúp ngồi thẳng lưng, hai chân đặt phẳng xuống sàn và khuỷu tay ngang mặt bàn.', en: 'School ergonomics guidelines advise a fitted desk and chair with back straight, feet flat on the floor, and elbows level with the desktop.' } },
+            explain: { vi: 'Bàn ghế vừa tầm giúp con ngồi thẳng lưng, hai chân đặt phẳng xuống sàn và khuỷu tay ngang mặt bàn.', en: 'A fitted desk and chair let you sit with back straight, feet flat on the floor, and elbows level with the desktop.' } },
 
           { id: 's3ec-p2', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Nhiều bác sĩ mắt khuyên trẻ em chơi ngoài trời khoảng 2 giờ (120 phút) mỗi ngày để giảm nguy cơ cận thị. Hôm nay Lan chơi ngoài sân 45 phút buổi sáng và 50 phút buổi chiều (giả sử). Lan cần ra ngoài thêm bao nhiêu phút nữa mới đủ?', en: 'Many eye doctors advise children to play outdoors about 2 hours (120 minutes) a day to lower the risk of short-sightedness. Today Lan played outside 45 minutes in the morning and 50 minutes in the afternoon (assumed). How many more minutes does Lan need outdoors?' },
@@ -267,14 +273,15 @@
             explain: { vi: 'Khi trời tối dần, cần bật đèn đủ sáng dịu trước khi đọc tiếp để mắt không phải điều tiết gắng sức.', en: 'Turn on gentle lighting as daylight fades so eyes do not strain in dim light.' } },
 
           { id: 's3ec-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Đo thử thấy mắt Bình chỉ cách vở 18 cm (giả sử). Bình cần ngồi thẳng thêm ít nhất mấy cm để chạm mốc an toàn 25 cm?', en: 'Binh’s eyes are only 18 cm from his notebook (assumed). At least how many cm farther back must he sit to reach 25 cm?' },
+            prompt: { vi: 'Đo thử thấy mắt Bình cách vở 18 cm (giả sử). Cần tăng khoảng cách mắt – vở thêm bao nhiêu cm để từ 18 cm lên mốc 25 cm trong bài?', en: 'Binh\u2019s eyes are 18 cm from his notebook (assumed). How many more cm does the eye-to-book distance need to go from 18 cm up to this lesson\u2019s 25 cm mark?' },
             answer: 7, tolerance: 0, unit: { vi: 'cm', en: 'cm' },
             commonErrors: [
-              { value: 12, feedback: { vi: '12 cm là khoảng tới mốc 30 cm; đề hỏi ít nhất để chạm mốc 25 cm (25 − 18).', en: '12 cm reaches 30 cm; the question asks for at least 25 cm (25 − 18).' } },
+              { value: 43, feedback: { vi: 'Đề hỏi còn thiếu bao nhiêu nên phải trừ: 25 − 18, không cộng.', en: 'The question asks how much is missing, so subtract 25 − 18; do not add.' } },
+              { value: 18, feedback: { vi: '18 cm là khoảng cách hiện có; hãy tìm phần còn thiếu tới 25 cm.', en: '18 cm is the current distance; find the part still missing to reach 25 cm.' } },
               { value: 8, feedback: { vi: 'Hãy trừ lại cẩn thận: 25 − 18 = 7 cm.', en: 'Check the subtraction carefully: 25 − 18 = 7 cm.' } }
             ],
-            wrongFeedback: { vi: 'Lấy mốc an toàn nhỏ nhất (25 cm) trừ khoảng cách hiện tại (18 cm).', en: 'Subtract current distance (18 cm) from the minimum safe mark (25 cm).' },
-            explain: { vi: '25 − 18 = 7 cm. Ngồi lùi thêm ít nhất 7 cm đưa mắt Bình vào vùng an toàn từ 25 cm trở lên.', en: '25 − 18 = 7 cm puts Binh’s eyes at or beyond the safe 25 cm mark.' } },
+            wrongFeedback: { vi: 'Lấy mốc 25 cm trong bài trừ khoảng cách hiện tại (18 cm).', en: 'Subtract the current distance (18 cm) from the lesson\u2019s 25 cm mark.' },
+            explain: { vi: '25 − 18 = 7 (cm). Tăng thêm 7 cm thì khoảng cách mắt – vở của Bình lên đúng mốc 25 cm trong bài.', en: '25 − 18 = 7 cm. Adding 7 cm brings Binh\u2019s eye-to-book distance up to the lesson\u2019s 25 cm mark.' } },
 
           { id: 's3ec-p5', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Nam nói: "Tắt hết đèn phòng khi xem máy tính bảng sẽ giúp màn hình rõ và đỡ hại mắt hơn." Nam sai ở điểm nào?', en: 'Nam says: "Turning off all room lights while watching a tablet makes the screen clearer and gentler on eyes." What is his mistake?' },
@@ -343,15 +350,15 @@
             explain: { vi: 'Khi thường xuyên phải nheo mắt nhìn bảng hoặc nhức đầu, học sinh cần báo ngay bố mẹ hoặc thầy cô để đi khám mắt sớm tại cơ sở y tế.', en: 'Frequent squinting at the board or headaches should be reported promptly to parents or teachers for an eye exam.' } }
         ],
         mission: {
-          vi: 'Tối nay con hãy nhờ người lớn dùng thước 30 cm kiểm tra khoảng cách mắt–vở, kiểm tra xem bàn chân ngồi học đã chạm sàn vững chưa và tập nghỉ 20 giây sau mỗi 20 phút học nhé.',
-          en: 'Tonight ask an adult to check your 30 cm eye-to-book distance, see if your feet rest flat at your desk, and practice a 20-second far break every 20 minutes.'
+          vi: 'Tối nay con hãy nhờ người lớn dùng thước cm đo khoảng cách mắt–vở của con rồi so với mốc 25 cm trong bài, kiểm tra xem bàn chân ngồi học đã chạm sàn vững chưa và tập nghỉ 20 giây sau mỗi 20 phút học nhé.',
+          en: 'Tonight ask an adult to measure your eye-to-book distance with a cm ruler and compare it with the lesson\u2019s 25 cm mark, see if your feet rest flat at your desk, and practise a 20-second far break every 20 minutes.'
         }
       },
 
       review: {
         cards: [
-          { id: 's3ec-r1', front: { vi: 'Khoảng cách mắt–sách an toàn ở tiểu học là bao nhiêu?', en: 'What is the safe eye-to-book distance in primary school?' },
-            back: { vi: 'Từ 25 đến 30 cm (tránh cúi gần dưới 25 cm), ngồi thẳng lưng theo khuyến nghị Bộ Y tế (2016).', en: '25 to 30 cm (avoid leaning closer than 25 cm) while sitting upright.' } },
+          { id: 's3ec-r1', front: { vi: 'Mắt cách vở 20 cm. Còn thiếu bao nhiêu cm để lên mốc 25 cm trong bài?', en: 'Eyes are 20 cm from the book. How many cm are missing to reach the lesson\u2019s 25 cm mark?' },
+            back: { vi: '25 − 20 = 5 cm. Mốc 25 cm là mốc luyện đo của bài, không phải ranh giới an toàn chung.', en: '25 − 20 = 5 cm. The 25 cm mark is this lesson\u2019s practice mark, not a universal safe line.' } },
           { id: 's3ec-r2', front: { vi: 'Quy tắc 20-20-20 (AAO 2025) nhắc ta làm gì?', en: 'What does the 20-20-20 rule (AAO 2025) recommend?' },
             back: { vi: 'Cứ 20 phút nhìn gần thì nghỉ 20 giây, nhìn vật ở xa khoảng 6 m.', en: 'Every 20 minutes near, rest 20 seconds looking about 6 m away.' } },
           { id: 's3ec-r3', front: { vi: 'Người viết tay phải nên đặt đèn bàn phía nào và có nên tắt đèn phòng khi xem màn hình không?', en: 'Where should a right-handed writer place a desk lamp, and should room lights be off with screens?' },

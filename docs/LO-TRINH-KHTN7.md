@@ -12,7 +12,7 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 2 | — | 4 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 11 | 2 | HK1×1 | 12 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 2 | — | 5 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-element` đọc N, P₂O₅, K₂O trên nhãn phân bón và vai trò với cây | 6 | 2 | — | 7 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-element` đọc % N, P₂O₅, K₂O quy đổi trên nhãn phân bón và vai trò với cây | 6 | 2 | — | 7 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-mass` tính số kg chất từ phần trăm trên nhãn | 4 | 2 | — | 5 |
 | Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 13 | 2 | — | 14 |
 | Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 2 | — | 6 |
@@ -71,7 +71,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 2 | — | 7 |
 | Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | 2 | — | 8 |
 | Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 9 | 2 | HK1×2 | 10 |
-| Chương IV · Âm thanh | p7-noise-map | `p7-nm-threshold` so mức ồn với ngưỡng 70 dB, chọn chỗ yên tĩnh | 5 | 2 | — | 6 |
+| Chương IV · Âm thanh | p7-noise-map | `p7-nm-threshold` so mức ồn với mốc so sánh 70 dB, chọn chỗ yên hơn ở các mốc đã đo | 5 | 2 | — | 6 |
 | Chương IV · Âm thanh | p7-noise-map | `p7-nm-graph` đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu | 5 | 2 | — | 6 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 2 | HK1×1 | 7 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 2 | HK1×1 | 10 |
