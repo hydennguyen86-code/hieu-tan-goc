@@ -78,10 +78,10 @@ test('every lesson is picture-first except the ones still pending', () => {
   assert.equal(missing.join(', '), '');
 });
 
-test('bilingual stays the default; each learner keeps their own language choice', () => {
+test('bilingual stays the default from grade 4; each learner keeps their own language choice', () => {
   const { KL: K } = load();
   const kid3 = K.store.createProfile('Bé', 3), kid7 = K.store.createProfile('Anh', 7), kid1 = K.store.createProfile('Bin', 1), kid2 = K.store.createProfile('Na', 2);
-  assert.equal(K.store.langFor(kid3), 'both');
+  assert.equal(K.store.langFor(kid3), 'vi', 'grade 3 without a choice starts in Vietnamese (HTG 2.0), English one tap away');
   assert.equal(K.store.langFor(kid7), 'both');
   assert.equal(K.store.langFor(kid1), 'vi', 'grade 1 starts in Vietnamese only (cannot read yet)');
   assert.equal(K.store.langFor(kid2), 'vi', 'grade 2 starts in Vietnamese only');
