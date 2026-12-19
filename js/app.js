@@ -90,6 +90,7 @@
       else if (r.name === 'today' && KL.views.todayRoute) KL.views.todayRoute(main, r.a, r.b);
       else if (r.name === 'today' && r.a === 'variant' && KL.views.todayVariant) KL.views.todayVariant(main);
       else if (r.name === 'lesson' && r.a) KL.views.lesson(main, { id: r.a, step: r.b });
+      else if (r.name === 'explore' && r.a && KL.views.explore) KL.views.explore(main, r.a);
       else main.appendChild(bi(t('notFound'), 'p'));
     } catch (e) {
       KL.warn('View error: ' + (e && e.message));
@@ -106,6 +107,7 @@
   };
   app.start = function () {
     KL.family.hook();
+    if (KL.htg2) KL.htg2.wrapHeader();   // Hiểu Tận Gốc 2.0: "Thử lại" tab label (js/htg2-home.js)
     KL.store.load();
     I.setMode(KL.store.state.settings.lang);
     return app.loadLessons().then(function () {
