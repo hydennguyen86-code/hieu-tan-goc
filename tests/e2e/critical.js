@@ -23,7 +23,8 @@ const FLOWS = [
   ['keep-right', 'xếp nhóm, sắp thứ tự: làm lại chỉ sửa mục sai, mục đúng được giữ (cả khi tải lại)'],
   ['fig-font', 'chữ trong hình và widget Toán 4–9, KHTN 6–9 cao ≥ 14px trên điện thoại'],
   ['apply-video', 'bước Vận dụng: video đã kiểm hiện trước câu hỏi'],
-  ['chapter-maps', 'trang môn: sơ đồ nằm dưới bài của đúng chương']
+  ['chapter-maps', 'trang môn: sơ đồ nằm dưới bài của đúng chương'],
+  ['c3-c4', 'đọc song ngữ VI/EN đủ 7 bước (lớp 3–9) và thẻ phần thưởng 4 chiều']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
