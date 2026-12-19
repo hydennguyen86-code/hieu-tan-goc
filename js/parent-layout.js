@@ -53,23 +53,58 @@
       if ((root.location.hash || '') === href) KL.app.route(); else root.location.hash = href;
     };
   }
+  var EVIDENCE_CAP = 20;   // matches js/today.js per-skill retention cap
+  /** Local-calendar 7-day window [midnight 6 days ago .. now] (excludes future timestamps). */
+  function weeklyStats(p, at) {
+    var now = at ? new Date(at) : KL.now();
+    var nowMs = now.getTime();
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6, 0, 0, 0, 0);
+    var startMs = start.getTime();
+    var inWindow = function (iso) {
+      if (!iso) return false;
+      var t = Date.parse(iso);
+      return !isNaN(t) && t >= startMs && t <= nowMs;
+    };
+    var activeDays = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i, 12, 0, 0, 0);
+      var dr = (p.days || {})[KL.util.dayKey(d)];
+      if (dr && ((dr.reviews || 0) + (dr.steps || 0) + (dr.lessons || 0)) > 0) activeDays++;
+    }
+    var evMap = T.evidence(p) || {}, weekEvidence = 0, evidenceCapped = false;
+    Object.keys(evMap).forEach(function (sid) {
+      var list = evMap[sid] || [];
+      if (list.length >= EVIDENCE_CAP) evidenceCapped = true;
+      list.forEach(function (e) { if (e && e.r !== 'blank' && inWindow(e.at)) weekEvidence++; });
+    });
+    var labsDoneTotal = 0, labsDoneWeek = 0;
+    if (KL.labs) {
+      var labRecs = (p.today && p.today.labs) || {};
+      KL.labs.all().forEach(function (lab) {
+        var key = lab.id || lab.lesson;
+        if (KL.labs.progress(p, key) >= 3) {
+          labsDoneTotal++;
+          var lr = labRecs[key];
+          if (lr && inWindow(lr.recorded)) labsDoneWeek++;
+        }
+      });
+    }
+    return {
+      now: now, start: start,
+      activeDays: activeDays,
+      weekEvidence: weekEvidence,
+      evidenceCapped: evidenceCapped,
+      labsDoneWeek: labsDoneWeek,
+      labsDoneTotal: labsDoneTotal
+    };
+  }
+  V.parentWeeklyStats = weeklyStats;
+
   /** D3: 1-minute weekly parent summary answering 5 evidence-backed questions + child's own open answers.
    *  100% local & offline (never calls external AI); isolated strictly to learner `p`. */
   V.parentWeeklyDigest = function (p, at) {
     if (!KL.skillGraph || !KL.today) return null;
-    var G = KL.skillGraph, now = at ? new Date(at) : KL.now();
-    var weekAgo = new Date(now.getTime() - 7 * 864e5);
-    var weekAgoIso = weekAgo.toISOString();
-    var activeDays = 0;
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(now.getTime() - i * 864e5);
-      var dr = (p.days || {})[KL.util.dayKey(d)];
-      if (dr && ((dr.reviews || 0) + (dr.steps || 0) + (dr.lessons || 0)) > 0) activeDays++;
-    }
-    var evMap = T.evidence(p) || {}, weekAnswers = 0;
-    Object.keys(evMap).forEach(function (sid) {
-      (evMap[sid] || []).forEach(function (e) { if (e && e.at && e.at >= weekAgoIso && e.r !== 'blank') weekAnswers++; });
-    });
+    var G = KL.skillGraph, ws = weeklyStats(p, at), now = ws.now;
     var insights = T.coursesOf(p).map(function (c) { return G.parentInsight(p, c, now); });
     var understood = [], stuck = [], causes = [], rechecks = [], redoCount = 0;
     insights.forEach(function (ins) {
@@ -83,17 +118,30 @@
       || insights.filter(function (ins) { return ins.stuck.length; })[0]
       || insights[0] || {}).action || null;
     var openAns = KL.mastery && KL.mastery.openAnswers ? KL.mastery.openAnswers(p, 3) : [];
-    var labsDone = KL.labs ? KL.labs.all().filter(function (lab) { return KL.labs.progress(p, lab.id || lab.lesson) >= 3; }).length : 0;
+
+    var evVi = ws.evidenceCapped
+      ? ws.weekEvidence + '+ bằng chứng gần đây còn lưu (mỗi kỹ năng giữ tối đa ' + EVIDENCE_CAP + ' mốc)'
+      : ws.weekEvidence + ' bằng chứng gần đây còn lưu';
+    var evEn = ws.evidenceCapped
+      ? ws.weekEvidence + '+ recent saved evidence (up to ' + EVIDENCE_CAP + ' kept per skill)'
+      : ws.weekEvidence + ' recent saved evidence';
+    var stripVi = '7 ngày qua: ' + ws.activeDays + '/7 ngày có học · ' + evVi + (ws.labsDoneWeek ? ' · ' + ws.labsDoneWeek + ' phòng thử xong tuần qua' : '');
+    var stripEn = 'Last 7 days: ' + ws.activeDays + '/7 active days · ' + evEn + (ws.labsDoneWeek ? ' · ' + ws.labsDoneWeek + ' labs finished this week' : '');
+    var curVi = 'Mức hiện tại (tích lũy): ' + understood.length + ' kỹ năng tự làm được · ' + stuck.length + ' đang vướng' + (ws.labsDoneTotal ? ' · ' + ws.labsDoneTotal + ' phòng thử đã hoàn tất' : '');
+    var curEn = 'Current level (cumulative): ' + understood.length + ' skills on their own · ' + stuck.length + ' stuck' + (ws.labsDoneTotal ? ' · ' + ws.labsDoneTotal + ' labs completed' : '');
 
     function row(key, n, vi, en, content) {
       return h('div.weekly-row', { 'data-weekly': key }, [bi(B(n + '. ' + vi, n + '. ' + en), 'strong', 'weekly-q'), content]);
     }
-    return h('section.card.parent-weekly', { 'data-parent-weekly': p.id }, [
-      h('div.card-head', null, [bi(B('Tóm tắt 1 phút tuần qua · ' + p.name, '1-minute weekly summary · ' + p.name), 'h3')]),
-      h('p.muted.small', { 'data-weekly': 'strip' }, bi(B(
-        activeDays + '/7 ngày có học · ' + weekAnswers + ' câu trả lời tuần này' + (labsDone ? ' · ' + labsDone + ' phòng thử đã xong' : ''),
-        activeDays + '/7 active days · ' + weekAnswers + ' answers this week' + (labsDone ? ' · ' + labsDone + ' labs done' : '')
-      ), 'span')),
+    return h('section.card.parent-weekly', {
+      'data-parent-weekly': p.id,
+      'data-ev-capped': ws.evidenceCapped ? '1' : '0',
+      'data-labs-week': String(ws.labsDoneWeek),
+      'data-labs-total': String(ws.labsDoneTotal)
+    }, [
+      h('div.card-head', null, [bi(B('Tóm tắt 1 phút · ' + p.name, '1-minute summary · ' + p.name), 'h3')]),
+      h('p.muted.small', { 'data-weekly': 'strip' }, bi(B(stripVi, stripEn), 'span')),
+      h('p.muted.small', { 'data-weekly': 'current' }, bi(B(curVi, curEn), 'span')),
       row('understood', 1, 'Con đã hiểu vững gì?', 'What does the child understand?',
         understood.length ? h('ul.weekly-list', null, understood.slice(0, 4).map(function (x) {
           return h('li', null, [bi(x.skill.name, 'span'), ' ', V.skillChip ? V.skillChip(p, x.skill.id) : null]);

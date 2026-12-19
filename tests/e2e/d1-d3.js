@@ -58,17 +58,63 @@ const L = require('./lib');
     // D3: Parents page shows 1-minute weekly digest with all 5 questions + openAnswers for p7, and none leaked to p3
     await L.enterParent(page);
     await page.waitForSelector('[data-parent-weekly="p7"]');
-    for (const key of ['strip', 'understood', 'stuck', 'causes', 'retention', 'action']) {
+    for (const key of ['strip', 'current', 'understood', 'stuck', 'causes', 'retention', 'action']) {
       assert.ok(await page.locator('[data-parent-weekly="p7"] [data-weekly="' + key + '"]').count() === 1, 'weekly row ' + key);
     }
     assert.ok(await page.locator('[data-parent-weekly="p7"] [data-weekly="open-answers"]').count() === 1, 'open answers shown in p7 weekly card');
     await page.click('[data-parent-tab="p3"]');
     await page.waitForSelector('[data-parent-weekly="p3"]');
     assert.equal(await page.locator('[data-parent-weekly="p3"] [data-weekly="open-answers"]').count(), 0, 'no cross-child openAnswers leak');
+
+    // D3 regression: 25 evidence items (hits EVIDENCE_CAP=20), old lab from last year, and future timestamp
+    const reg = await page.evaluate(() => {
+      const KL = window.KL, p = KL.store.createProfile('Test Weekly', 7);
+      const now = KL.now();
+      for (let i = 0; i < 25; i++) {
+        KL.today.addEvidence(p, 'pq-direct', { r: 'solo', q: 'q' + i, lesson: 'm7-proportional', at: now.toISOString() });
+      }
+      // Future timestamp must be excluded from 7-day window
+      const future = new Date(now.getTime() + 2 * 864e5).toISOString();
+      KL.today.addEvidence(p, 'r-sign', { r: 'solo', q: 'fut1', lesson: 'm7-rational', at: future });
+      // Lab completed last year: must count in cumulative total (1), NOT in this week (0)
+      const lab = KL.labs.get('m7-proportional');
+      const ans = {};
+      lab.transfer.forEach(q => { ans[q.id] = { first: true, done: true }; });
+      p.today.labs = { 'm7-proportional': { recorded: '2025-01-01T10:00:00Z', answers: ans } };
+      const stats = KL.views.parentWeeklyStats(p, now);
+      const card = KL.views.parentWeeklyDigest(p, now);
+      const stripText = card.querySelector('[data-weekly="strip"]').textContent;
+      const curText = card.querySelector('[data-weekly="current"]').textContent;
+      // Also check all 14 labs with id !== lesson route distinctly by lab.id
+      const distinct = KL.labs.all().filter(l => l.id && l.id !== l.lesson);
+      const distinctOk = distinct.every(l => KL.labs.get(l.id) === l);
+      return {
+        stats,
+        cappedAttr: card.getAttribute('data-ev-capped'),
+        labsWeekAttr: card.getAttribute('data-labs-week'),
+        labsTotalAttr: card.getAttribute('data-labs-total'),
+        stripText,
+        curText,
+        distinctCount: distinct.length,
+        distinctOk
+      };
+    });
+    assert.equal(reg.stats.evidenceCapped, true, '25 items must flag evidenceCapped');
+    assert.equal(reg.cappedAttr, '1');
+    assert.ok(reg.stripText.includes('20+'), 'capped count must show 20+ honest label, got: ' + reg.stripText);
+    assert.ok(!reg.stripText.includes('20 câu trả lời tuần này'), 'must not claim capped count is exact weekly total');
+    assert.equal(reg.stats.weekEvidence, 20, 'future evidence must be excluded');
+    assert.equal(reg.stats.labsDoneWeek, 0, 'lab from last year must NOT count in this week');
+    assert.equal(reg.stats.labsDoneTotal, 1, 'lab from last year counts in cumulative total');
+    assert.equal(reg.labsWeekAttr, '0');
+    assert.equal(reg.labsTotalAttr, '1');
+    assert.equal(reg.distinctCount, 14, 'all 14 labs with id !== lesson present');
+    assert.equal(reg.distinctOk, true, 'all 14 distinct labs resolve by lab.id');
+
     await L.assertNoHScroll(page, 'parent weekly digest 390px');
 
     assert.deepEqual(errors, []);
-    console.log('d1-d3: multi-hop 2-q diagnostic, living map 5 states + synthesis badges, and 1-min parent weekly digest: OK');
+    console.log('d1-d3: multi-hop 2-q diagnostic, living map 5 states, 14 lab.id routes, and honest weekly digest: OK');
   } finally {
     await browser.close();
   }
