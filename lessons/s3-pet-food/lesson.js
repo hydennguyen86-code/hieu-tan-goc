@@ -148,11 +148,11 @@
         },
         prompt: { vi: 'Vì sao Nam nhẩm nhầm khi lấy 1 chia cho 80?', en: 'Why was Nam wrong to divide 1 by 80?' },
         options: [
-          { text: { vi: 'Quên đổi 1 kg thành 1 000 g', en: 'Forgot to convert 1 kg to 1000 g' } },
           { text: { vi: 'Vì 1 kg nhỏ hơn 80 g rất nhiều', en: 'Because 1 kg is much less than 80 g' } },
+          { text: { vi: 'Quên đổi 1 kg thành 1 000 g', en: 'Forgot to convert 1 kg to 1000 g' } },
           { text: { vi: 'Vì phải lấy 80 cộng thêm 1 kg', en: 'Because you must add 80 and 1 kg' } }
         ],
-        answer: 0,
+        answer: 1,
         reveal: {
           vi: '**Chính xác!** Phải đổi cùng đơn vị trước: `1 kg = 1 000 g`. Với 1 000 g, mỗi ngày 80 g thì mèo ăn được cả tuần (560 g) mà vẫn còn dư nhiều!',
           en: '**Right!** Convert to the same unit first: `1 kg = 1000 g`. Eating 80 g/day, a cat eats 560 g in a week with plenty left!'

@@ -158,11 +158,11 @@
         },
         prompt: { vi: 'Theo con, nhận xét của Bình có đúng không?', en: 'Is Binh’s statement right?' },
         options: [
-          { text: { vi: 'Sai, chấm cao nhất chỉ là tổng chiều cao', en: 'No, highest dot is only total height' } },
           { text: { vi: 'Đúng, chấm nằm cao nhất luôn là năm lớn nhanh nhất', en: 'Yes, the highest dot is always the fastest growth year' } },
-          { text: { vi: 'Đúng, vì chiều cao 160 cm lớn hơn 145 cm rất nhiều', en: 'Yes, because 160 cm is much taller than 145 cm' } }
+          { text: { vi: 'Đúng, vì chiều cao 160 cm lớn hơn 145 cm rất nhiều', en: 'Yes, because 160 cm is much taller than 145 cm' } },
+          { text: { vi: 'Sai, chấm cao nhất chỉ là tổng chiều cao', en: 'No, highest dot is only total height' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**Sai rồi!** Chấm `160 cm` chỉ là chiều cao cộng dồn lúc 15 tuổi (tăng `+2 cm`). Muốn biết năm nào lớn nhanh nhất phải nhìn **đoạn dốc nhất** (`10 → 11 tuổi`, tăng tới `+11 cm`)!',
           en: '**Not right!** The `160 cm` dot is only total height at age 15 (`+2 cm`). Fastest growth shows up as the **steepest segment** (`age 10 → 11`, `+11 cm`)!'

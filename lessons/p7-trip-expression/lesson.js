@@ -145,11 +145,11 @@
         },
         prompt: { vi: 'Theo con, kết quả 72 km của Minh đúng hay sai?', en: 'Is Minh’s 72 km total distance right or wrong?' },
         options: [
-          { text: { vi: 'Sai, phải đổi 12 phút = 0,2 h → 13 km', en: 'Wrong, convert 12 min = 0.2 h -> 13 km' } },
           { text: { vi: 'Đúng, cứ nhân tốc độ với số phút ghi trên đề', en: 'Right, multiply speed directly by minutes' } },
+          { text: { vi: 'Sai, phải đổi 12 phút = 0,2 h → 13 km', en: 'Wrong, convert 12 min = 0.2 h -> 13 km' } },
           { text: { vi: 'Sai, phải cộng 15 + 5 rồi nhân với 12', en: 'Wrong, add 15 + 5 then multiply by 12' } }
         ],
-        answer: 0,
+        answer: 1,
         reveal: {
           vi: '**Sai!** Tốc độ là km/h nên phải đổi 12 phút = 0,2 h. Chặng 1 dài 15 · 0,8 = 12 km, chặng 2 dài 5 · 0,2 = 1 km → tổng là **13 km**.',
           en: '**Wrong!** Speed is in km/h, so 12 min = 0.2 h. Stage 1 is 15 · 0.8 = 12 km, Stage 2 is 5 · 0.2 = 1 km -> total is **13 km**.'

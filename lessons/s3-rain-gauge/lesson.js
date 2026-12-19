@@ -149,11 +149,11 @@
         },
         prompt: { vi: 'Theo con, nhận xét của Nam đúng hay sai?', en: 'Is Nam’s claim right or wrong?' },
         options: [
-          { text: { vi: 'Sai, hai lọ thẳng thành có mực nước cao bằng nhau', en: 'Wrong, both straight jars reach the same mm height' } },
           { text: { vi: 'Đúng, lọ rộng gấp đôi thì mực nước cao gấp đôi', en: 'Right, twice as wide means twice the water height' } },
-          { text: { vi: 'Sai, lọ hẹp mới có mực nước cao hơn gấp đôi', en: 'Wrong, the narrow jar gets twice as high instead' } }
+          { text: { vi: 'Sai, lọ hẹp mới có mực nước cao hơn gấp đôi', en: 'Wrong, the narrow jar gets twice as high instead' } },
+          { text: { vi: 'Sai, hai lọ thẳng thành có mực nước cao bằng nhau', en: 'Wrong, both straight jars reach the same mm height' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**Sai!** Lọ rộng hứng được nhiều giọt nước hơn nhưng đáy cũng rộng tương ứng, nên chiều cao mực nước (**15 mm**) ở hai lọ thẳng thành luôn **bằng nhau**.',
           en: '**Wrong!** The wide jar catches more rain, yet its base is equally wider, so the water depth (**15 mm**) in both straight-walled jars is **identical**.'

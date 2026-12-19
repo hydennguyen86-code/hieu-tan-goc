@@ -200,11 +200,11 @@
         },
         prompt: { vi: 'Vì sao gương trên đặt 30° lại khiến người nhìn ở dưới không thấy ảnh?', en: 'Why did placing the top mirror at 30° leave the bottom eyepiece dark?' },
         options: [
-          { text: { vi: 'Tia phản xạ không đi thẳng xuống mà chạm vào thành ống', en: 'The reflected ray misses straight down and hits the wall' } },
           { text: { vi: 'Gương nghiêng 30° không thể phản xạ tia sáng mặt trời', en: 'A 30° mirror cannot reflect incoming sunlight at all' } },
-          { text: { vi: 'Ánh sáng bị chặn ngay trước khi chạm tới gương phía trên', en: 'Light gets blocked before it reaches the upper mirror' } }
+          { text: { vi: 'Ánh sáng bị chặn ngay trước khi chạm tới gương phía trên', en: 'Light gets blocked before it reaches the upper mirror' } },
+          { text: { vi: 'Tia phản xạ không đi thẳng xuống mà chạm vào thành ống', en: 'The reflected ray misses straight down and hits the wall' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**Đúng rồi!** Với gương nghiêng 30°, tia phản xạ lệch 60° so với phương ngang nên **đập thẳng vào thành ống** thay vì đi xuống gương dưới. Chỉ khi gương nghiêng **45°**, tia sáng mới bẻ đúng **90°** thẳng xuống dọc thân ống.',
           en: '**Right!** At 30°, the reflected ray goes 60° below horizontal and **hits the tube wall** instead of the bottom mirror. Only at **45°** does it turn an exact **90°** straight down.'

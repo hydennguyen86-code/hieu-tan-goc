@@ -153,11 +153,11 @@
         },
         prompt: { vi: 'Theo con, ai phản ứng nhanh hơn trong hai bạn?', en: 'Who reacted faster between the two friends?' },
         options: [
-          { text: { vi: 'Nam nhanh hơn vì thước rơi ngắn hơn', en: 'Nam is faster with a shorter fall' } },
           { text: { vi: 'Bình nhanh hơn vì 22 lớn hơn 13', en: 'Binh is faster since 22 beats 13' } },
-          { text: { vi: 'Hai bạn nhanh bằng nhau vì cùng thước', en: 'Both are equal using the same ruler' } }
+          { text: { vi: 'Hai bạn nhanh bằng nhau vì cùng thước', en: 'Both are equal using the same ruler' } },
+          { text: { vi: 'Nam nhanh hơn vì thước rơi ngắn hơn', en: 'Nam is faster with a shorter fall' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**Nam nhanh hơn!** Vạch 0 cm ở đầu dưới: thước mới rơi 13 cm tay Nam đã bắt kịp, còn của Bình trôi tới 22 cm mới dừng.',
           en: '**Nam is faster!** 0 cm starts at the bottom: Nam caught it after 13 cm, while Binh’s ruler slipped to 22 cm.'

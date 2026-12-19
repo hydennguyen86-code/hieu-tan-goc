@@ -161,11 +161,11 @@
         },
         prompt: { vi: 'Theo con, nhận xét của bạn Khôi đúng hay chưa đúng?', en: 'Is Khoi’s statement right or not?' },
         options: [
-          { text: { vi: 'Chưa đúng, Thứ Năm chỉ là có thể mưa', en: 'Not right, rain Thursday is only possible' } },
           { text: { vi: 'Đúng, mưa ba ngày liền thì mai chắc chắn mưa', en: 'Right, three rainy days guarantee rain' } },
-          { text: { vi: 'Chưa đúng, Thứ Năm không thể mưa nữa', en: 'Not right, rain Thursday is impossible' } }
+          { text: { vi: 'Chưa đúng, Thứ Năm không thể mưa nữa', en: 'Not right, rain Thursday is impossible' } },
+          { text: { vi: 'Chưa đúng, Thứ Năm chỉ là có thể mưa', en: 'Not right, rain Thursday is only possible' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**Chưa đúng!** Mùa mưa có nhiều ngày mưa nhưng vẫn xen ngày nắng và ngày mây, nên Thứ Năm chỉ là **"có thể"** mưa.',
           en: '**Not right!** Rainy season still mixes in sunny and cloudy days, so rain on Thursday is only **"possible"**.'

@@ -158,11 +158,11 @@
         },
         prompt: { vi: 'Theo con, đề xuất của Nam có hợp lí không?', en: 'Is Nam’s suggestion reasonable?' },
         options: [
-          { text: { vi: 'Không, giờ tan học gần cổng vượt 80 dB', en: 'No, dismissal noise near the gate tops 80 dB' } },
           { text: { vi: 'Hợp lí, chỉ cần yên lúc 9 giờ là đủ', en: 'Yes, being quiet at 9h is enough' } },
+          { text: { vi: 'Không, giờ tan học gần cổng vượt 80 dB', en: 'No, dismissal noise near the gate tops 80 dB' } },
           { text: { vi: 'Hợp lí, trên 80 dB vẫn êm như 47 dB', en: 'Yes, over 80 dB is as quiet as 47 dB' } }
         ],
-        answer: 0,
+        answer: 1,
         reveal: {
           vi: '**Không hợp lí!** Đo một thời điểm dễ bỏ sót giờ cao điểm: giờ tan học gần cổng vượt **80 dB** (vượt xa ngưỡng 70 dB). Cùng mở biểu đồ bên dưới đo đủ 4 khu vực trong trường nhé!',
           en: '**Not reasonable!** One reading misses peak hours: dismissal near the gate tops **80 dB** (well over 70 dB). Let’s open the chart below to check 4 school zones!'

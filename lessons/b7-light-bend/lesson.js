@@ -149,11 +149,11 @@
         },
         prompt: { vi: 'Theo con, nhận xét của Bình đúng hay sai?', en: 'Is Binh’s claim right or wrong?' },
         options: [
-          { text: { vi: 'Sai, hai góc này phụ nhau (tổng 90°), chỉ bằng nhau ở 45°', en: 'Wrong, they are complementary (sum 90°), equal only at 45°' } },
           { text: { vi: 'Đúng, vì thân cây thẳng nên chia đều mọi góc quanh gốc', en: 'Right, a straight stem always splits angles equally' } },
+          { text: { vi: 'Sai, hai góc này phụ nhau (tổng 90°), chỉ bằng nhau ở 45°', en: 'Wrong, they are complementary (sum 90°), equal only at 45°' } },
           { text: { vi: 'Sai, hai góc này kề bù nên tổng luôn bằng 180°', en: 'Wrong, they are supplementary and always sum to 180°' } }
         ],
-        answer: 0,
+        answer: 1,
         reveal: {
           vi: '**Sai!** Phương thẳng đứng vuông góc mặt đất (**90°**), nên hai góc phụ nhau: 35° + 55° = 90°. Chúng chỉ bằng nhau khi cây nghiêng đúng 45°.',
           en: '**Wrong!** Vertical is perpendicular to the ground (**90°**), so the two angles are complementary: 35° + 55° = 90°, equal only at 45°.'

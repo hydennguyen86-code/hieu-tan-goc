@@ -152,11 +152,11 @@
         },
         prompt: { vi: 'Trước thí nghiệm, nhiều bạn đoán giữ càng nhiều lá thì quang hợp càng mạnh nên cành ra rễ càng nhiều. Kết quả trên cho thấy dự đoán đó đúng hay sai?', en: 'Before testing, many guessed keeping more leaves always gives more roots via photosynthesis. What does the result show?' },
         options: [
-          { text: { vi: 'Sai, quá nhiều lá làm cành mất nước nhanh', en: 'Wrong, too many leaves lose water fast' } },
           { text: { vi: 'Đúng, chỉ cần tưới ngập là Khay 3 thắng', en: 'Right, flooding soil makes Tray 3 win' } },
+          { text: { vi: 'Sai, quá nhiều lá làm cành mất nước nhanh', en: 'Wrong, too many leaves lose water fast' } },
           { text: { vi: 'Chưa biết, vì 20 cành không thể tính %', en: 'Unclear, 20 cuttings cannot give a %' } }
         ],
-        answer: 0,
+        answer: 1,
         reveal: {
           vi: '**Sai!** Đoạn cành mới cắt chưa có rễ để hút nước bù lại. Giữ quá nhiều lá (8 lá) khiến cành thoát hơi nước rất nhanh và héo trước khi kịp ra rễ. Giữ **2 lá vừa đủ** giúp cân bằng giữa quang hợp và giữ nước.',
           en: '**Wrong!** Fresh cuttings lack roots to replace lost water. Keeping 8 leaves causes rapid transpiration and wilting; keeping **2 leaves** balances photosynthesis and water retention.'

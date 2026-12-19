@@ -152,11 +152,11 @@
         },
         prompt: { vi: 'Trước khi bắt đầu giờ học, việc nào giúp Minh chủ động bảo vệ đôi mắt tốt nhất?', en: 'Before starting homework, what best helps Minh protect his eyes?' },
         options: [
-          { text: { vi: 'Kiểm tra chỗ ngồi, ánh sáng và hẹn giờ nghỉ mắt đều', en: 'Check seating, lighting, and set a steady break timer' } },
           { text: { vi: 'Đọc liền một mạch thật nhanh cho xong hết bài tập', en: 'Read nonstop as fast as possible to finish early' } },
-          { text: { vi: 'Chỉ cần chớp mắt vài cái là không cần quan tâm bàn học', en: 'Just blink a few times and ignore the study setup' } }
+          { text: { vi: 'Chỉ cần chớp mắt vài cái là không cần quan tâm bàn học', en: 'Just blink a few times and ignore the study setup' } },
+          { text: { vi: 'Kiểm tra chỗ ngồi, ánh sáng và hẹn giờ nghỉ mắt đều', en: 'Check seating, lighting, and set a steady break timer' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**Chuẩn bị góc học đúng cách rất quan trọng!** Đo cự li bằng cm, chọn ánh sáng dịu và căn giờ nghỉ giúp mắt học khỏe hơn.',
           en: '**Setting up your study space matters!** Measuring cm distance, gentle lighting, and timed breaks keep eyes healthy.'

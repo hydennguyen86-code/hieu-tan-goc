@@ -143,11 +143,11 @@
         },
         prompt: { vi: 'Theo con, nhận xét của Minh đúng hay chưa hợp lí?', en: 'Is Minh’s advice right or unsafe?' },
         options: [
-          { text: { vi: 'Chưa hợp lí, Đường B chỉ dài hơn 100 m nhưng an toàn hơn', en: 'Unsafe, Route B is just 100 m longer yet much safer' } },
           { text: { vi: 'Đúng, đường ngắn hơn bao giờ cũng là lựa chọn tốt nhất', en: 'Right, the shortest route is always the best choice' } },
+          { text: { vi: 'Chưa hợp lí, Đường B chỉ dài hơn 100 m nhưng an toàn hơn', en: 'Unsafe, Route B is just 100 m longer yet much safer' } },
           { text: { vi: 'Chưa hợp lí vì Đường B thật ra ngắn hơn Đường A', en: 'Wrong because Route B is actually shorter than Route A' } }
         ],
-        answer: 0,
+        answer: 1,
         reveal: {
           vi: '**Chưa hợp lí!** Đường A dài 600 m, Đường B dài 700 m (chỉ hơn **100 m**, đi bộ thêm khoảng 1–2 phút) nhưng có vỉa hè và đèn tín hiệu an toàn hơn nhiều.',
           en: '**Unsafe!** Route A is 600 m and Route B is 700 m (only **100 m** longer), yet sidewalks and traffic lights make Route B much safer.'

@@ -145,11 +145,11 @@
         },
         prompt: { vi: 'Theo con, mở vòi 2 phút như Minh thật ra tốn khoảng bao nhiêu nước?', en: 'How much water did Minh actually use in 2 minutes?' },
         options: [
-          { text: { vi: '12 lít (gấp 48 lần cốc 250 ml)', en: '12 litres (48 times a 250 ml cup)' } },
           { text: { vi: 'Đúng 1 lít vì 2 phút rất ngắn', en: 'Just 1 litre since 2 min is short' } },
-          { text: { vi: '8 lít vì lấy 6 cộng thêm 2', en: '8 litres from adding 6 plus 2' } }
+          { text: { vi: '8 lít vì lấy 6 cộng thêm 2', en: '8 litres from adding 6 plus 2' } },
+          { text: { vi: '12 lít (gấp 48 lần cốc 250 ml)', en: '12 litres (48 times a 250 ml cup)' } }
         ],
-        answer: 0,
+        answer: 2,
         reveal: {
           vi: '**12 lít!** Mỗi phút chảy 6 lít nên 2 phút chảy 6 × 2 = **12 lít** = 12 000 ml, gấp 48 cốc nước 250 ml chảy thẳng xuống cống.',
           en: '**12 litres!** At 6 L/min, 2 minutes uses 6 × 2 = **12 L** = 12 000 ml — equal to 48 cups wasted down the drain.'

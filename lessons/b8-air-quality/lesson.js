@@ -170,11 +170,11 @@
         },
         prompt: { vi: 'Cả lớp nên xử lí buổi chạy bộ thể dục thế nào cho an toàn?', en: 'How should the class handle the outdoor PE run safely?' },
         options: [
-          { text: { vi: 'Chuyển sang tập trong nhà hoặc dời sang giờ AQI thấp hơn', en: 'Move exercise indoors or reschedule for lower AQI' } },
           { text: { vi: 'Cứ chạy ngoài trời vì trời nắng không thấy khói mù', en: 'Run outside anyway since the sky looks clear' } },
+          { text: { vi: 'Chuyển sang tập trong nhà hoặc dời sang giờ AQI thấp hơn', en: 'Move exercise indoors or reschedule for lower AQI' } },
           { text: { vi: 'Chạy thật nhanh để xong sớm là không hít phải bụi', en: 'Sprint faster to finish early and inhale less dust' } }
         ],
-        answer: 0,
+        answer: 1,
         reveal: {
           vi: '**Phải tin vào số liệu quan trắc!** Biểu đồ AQI theo giờ giúp lớp chọn khung giờ sạch hơn.',
           en: '**Trust station measurements!** Hourly AQI charts help pick cleaner windows.'
