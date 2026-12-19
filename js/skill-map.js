@@ -30,6 +30,8 @@
     S('p7-noise', 'p7-sound-reflection', 'chọn cách giảm tiếng ồn', 'choosing ways to reduce noise', 'c-noise p-close p-surface p-sort a-karaoke a-classroom a-cafe a-own p7-sr-whatif-curtain-wall p7-sr-apply-empty-room'),
     S('p7-light-beam', 'p7-light-shadow', 'nhận biết nguồn sáng và đường truyền ánh sáng', 'recognising light sources and light paths', 'p-beam p-energy p-sort a-street a-photo a-solar'),
     S('p7-shadow', 'p7-light-shadow', 'giải thích vùng tối và bóng', 'explaining shadows', 'c-source c-band p-point p-screen p-dark p-band p-height a-eclipse a-noon a-own'),
+    S('p7-er-angle', 'p7-eratosthenes', 'góc bóng bằng góc ở tâm nhờ tia nắng song song', 'the shadow angle equals the centre angle thanks to parallel sunlight', 'p7er-w1 p7er-p4 p7er-p5 p7er-p3 p7er-a3 p7er-a4'),
+    S('p7-er-compute', 'p7-eratosthenes', 'tính chu vi Trái Đất bằng tỉ lệ góc : 360°', 'computing Earth\'s circumference with angle : 360°', 'p7er-p1 p7er-p2 p7er-p6 p7er-a1 p7er-a2'),
     S('p7-reflect-law', 'p7-reflection', 'dùng định luật phản xạ ánh sáng', 'using the law of reflection', 'c-angle p-eye-arrow p-surface p-turn p-straight p-diffuse-law a-wet-road p7-ref-apply-corner-mirror a-reflect-type-sort'),
     S('p7-mirror', 'p7-reflection', 'xác định ảnh qua gương phẳng', 'locating images in a plane mirror', 'c-screen p-mirror-point p-image-facts p-step a-full a-ambulance a-own'),
     S('p7-ps-path', 'p7-periscope', 'vẽ đường tia qua kính tiềm vọng hai gương song song', 'tracing the ray through a two-mirror periscope', 'p7ps-c2 p7ps-p1 p7ps-p5 p7ps-a1 p7ps-a3'),
@@ -220,7 +222,7 @@
     /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-te-expr': 'p7-te-expr-de1 p7-te-expr-de2', 'p7-te-value': 'p7-te-value-de1 p7-te-value-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
     'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2', 'p7-nm-threshold': 'p7-nm-threshold-de1 p7-nm-threshold-de2', 'p7-nm-graph': 'p7-nm-graph-de1 p7-nm-graph-de2' }),
-    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2' }),
+    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2' , 'p7-er-angle': 'p7-er-angle-de1 p7-er-angle-de2', 'p7-er-compute': 'p7-er-compute-de1 p7-er-compute-de2'}),
     'luyen-on-ly7-tu': T({ 'p7-cw-compass': 'p7-cw-compass-de1 p7-cw-compass-de2', 'p7-cw-triangle': 'p7-cw-triangle-de1 p7-cw-triangle-de2', 'p7-et-ratio': 'p7-et-ratio-de1 p7-et-ratio-de2', 'p7-et-limits': 'p7-et-limits-de1 p7-et-limits-de2', 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
 
@@ -791,6 +793,8 @@
     S('p6-mn-light', 'p6-moon', 'ánh sáng phản xạ từ Mặt Trăng và phân biệt với nhật, nguyệt thực', 'reflected moonlight vs shadows and eclipses', 'c-full-where p-shadow p-glow p-where'),
     S('p6-mn-phases', 'p6-moon', 'chu kì và thứ tự các pha của Mặt Trăng', 'lunar cycle and sequence of Moon phases', 'c-week-later p-order p-sort p-cycle p-half-wait p6-mn-whatif-slow-orbit'),
     S('p6-mn-apply', 'p6-moon', 'nhận biết pha Mặt Trăng qua Trung thu, bình minh và mô hình', 'recognising Moon phases in daily life and models', 'a-mid-autumn a-dawn-crescent a-model'),
+    S('p6-em-ratio', 'p6-earth-moon-scale', 'tỉ số kích thước và khoảng cách Trái Đất – Mặt Trăng', 'size and distance ratios of the Earth and Moon', 'p6em-w1 p6em-p4 p6em-p1 p6em-p2 p6em-a2'),
+    S('p6-em-model', 'p6-earth-moon-scale', 'dựng và kiểm mô hình đúng tỉ lệ, số liệu trung bình', 'building and checking a true-scale model, mean values', 'p6em-p3 p6em-p6 p6em-p5 p6em-a1 p6em-a3 p6em-a4'),
     S('p6-wg-concepts', 'p6-weight-gravity', 'khối lượng, trọng lượng, lực hấp dẫn', 'mass, weight and gravity', 'p6wg-w1 p6wg-w2 p6wg-p1 p6wg-p3 p6wg-p6 p6wg-a2'),
     S('p6-wg-compute', 'p6-weight-gravity', 'tính trọng lượng từ khối lượng', 'computing weight from mass', 'p6wg-p2 p6wg-p4 p6wg-p5 p6wg-a1 p6wg-a3'),
     S('p6-fd-friction', 'p6-friction-drag', 'lực ma sát nghỉ, trượt; có lợi, có hại', 'static and sliding friction; helpful and harmful', 'p6fd-w1 p6fd-w2 p6fd-p2 p6fd-p3 p6fd-p5 p6fd-a1 p6fd-a2'),
