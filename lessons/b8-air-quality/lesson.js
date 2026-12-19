@@ -22,14 +22,14 @@
   /* Hook figure: BEFORE decision (Rule 51) */
   var figHook = card(
     '<rect x="12" y="12" width="180" height="224" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(102, 40, 'Sân trường sáng nay', 'School yard today', 18, BLUE) +
+    B(102, 40, 'Sân trường', 'School yard', 18, BLUE) +
     B(102, 104, 'Trời nắng khá sáng', 'Bright sunny sky', 18, INK) +
-    B(102, 152, 'Lớp chuẩn bị chạy bộ', 'Class ready to jog', 18, GREEN) +
+    B(102, 152, 'Lớp sắp chạy bộ', 'Class about to jog', 18, GREEN) +
     B(102, 200, 'Có nên chạy ngay?', 'Safe to run now?', 18, RED) +
     '<rect x="208" y="12" width="180" height="224" rx="14" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
     B(298, 40, 'Trạm đo VN_AQI', 'VN_AQI station', 18, RED) +
     F(298, 114, 'AQI = 168', RED, 22) +
-    B(298, 156, 'Mức Đỏ · Xấu (giả sử)', 'Red · Unhealthy', 18, RED) +
+    B(298, 156, 'Mức Đỏ (giả sử)', 'Red level (assumed)', 18, RED) +
     B(298, 200, 'PM2.5 vượt ngưỡng', 'High PM2.5 dust', 18, INK), 250);
 
   /* Why fig 1: VN_AQI official 6-level scale (QĐ 1459/QĐ-TCMT, 2019) — neutral bottom line (Rule 52) */
