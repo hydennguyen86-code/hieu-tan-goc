@@ -8,7 +8,7 @@ html[data-ui="htg2"] {
   --htg-go: #105a49; --htg-go-edge: #083e32; --htg-hero: #fff0ca; --htg-tag: #84520c; --htg-now: #ffda80;
 }
 html[data-ui="htg2"][data-grade="7"] { --htg-go: #174f77; --htg-go-edge: #0c3855; --htg-hero: #d9eef7; --htg-tag: #215b80; }
-html[data-ui="htg2"][data-route="home"] body { background: var(--htg-bg); background-image: none; color: var(--htg-ink); }
+html[data-ui="htg2"]:is([data-route="home"], [data-route="explore"]) body { background: var(--htg-bg); background-image: none; color: var(--htg-ink); }
 html[data-ui="htg2"][data-route="home"] body .header { background: #f6f7f2e8; }
 
 .htg2 .htg-top { display: grid; gap: 1rem; margin-bottom: 1.2rem; }
@@ -85,3 +85,15 @@ html[data-lang="both"] :is(.htg-sub, .htg-sub-tag) .bi > .en, html[data-lang="bo
 @media (prefers-reduced-motion: reduce) { .htg-go { transition: none; } }
 /* VI+EN: the greeting and the subject tag stay one line (the English line adds nothing a child needs there) */
 html[data-lang="both"] :is(.htg-hello, .htg-tag) .bi > .en, html[data-lang="both"] .htg-tag.bi > .en { display: none; }
+
+/* Trang môn: "Khám phá" (js/htg2-home.js labsCard). Plain card, works with and without the HTG 2.0 home. */
+.subject-labs { margin-bottom: 1rem; }
+.subject-labs-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.subject-labs .subject-lab { display: flex; align-items: flex-start; gap: .6rem; width: 100%; min-height: 44px; text-align: left; justify-content: flex-start; white-space: normal; border-radius: 18px; padding: .75rem 1rem; }
+.subject-labs .subject-lab > span { display: grid; gap: .15rem; min-width: 0; overflow-wrap: anywhere; }
+.subject-labs-more { margin-top: .5rem; }
+.subject-labs-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 .25rem; font-weight: 700; }
+.subject-labs-more > summary::-webkit-details-marker { display: none; }
+.subject-labs-more > summary::before { content: '▸'; margin-right: .5rem; }
+.subject-labs-more[open] > summary::before { content: '▾'; }
+.lesson-labs { display: flex; flex-wrap: wrap; gap: .5rem; }

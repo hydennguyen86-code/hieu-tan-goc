@@ -3,6 +3,13 @@
  */
 (function (root) {
   'use strict';
+  /** The labs of a lesson (js/labs.js): the try-it lab first, then a "Con thử làm thầy cô" activity if there is one. */
+  function labsOf(id) {
+    var L = root.KL && root.KL.labs;
+    if (!L) return [];
+    var list = L.forLesson ? L.forLesson(id) : L.all().filter(function (x) { return x.lesson === id; });
+    return list.slice().sort(function (a, b) { return (a.kind === 'teacher') - (b.kind === 'teacher'); });
+  }
   var KL = root.KL = root.KL || {};
   var ui = KL.ui, h = ui.h, bi = ui.bi, t = KL.t, I = KL.i18n, M = KL.mastery;
   var views = KL.views = KL.views || {};
@@ -357,6 +364,14 @@
         } }, [ui.icon('prev', 18), bi({ vi: 'Quay lại bài', en: 'Back to the lesson' })]);
         extra = h('details.lesson-extra', null, [toggle, panel, close]);
       }
+      // Hiểu Tận Gốc 2.0: every lab of the lesson opens on its own page (js/labs.js), also when an older exploration is
+      // offered above (Codex 18/12: m3-perimeter-area, m7-proportion, p7-sound had no way into their new lab)
+      var labLinks = labsOf(id).map(function (x) {
+        var tc = x.kind === 'teacher';
+        return h('a.btn.btn-ghost', { href: '#/explore/' + (x.id || x.lesson), 'data-act': tc ? 'open-teacher' : 'open-lab', 'data-lab-link': x.id || x.lesson },
+          [ui.icon('bulb', 21), bi(tc ? { vi: 'Con thử làm thầy cô', en: 'You be the teacher' } : { vi: 'Phòng thử: tự đoán, tự thử', en: 'Try-it lab: predict, then test' })]);
+      });
+      if (labLinks.length) { var links = h('p.lesson-extra.lesson-labs', null, labLinks); extra = extra ? h('div', null, [extra, links]) : links; }
     }
     shell([titleBar(), h('nav', { 'aria-label': 'steps' }, stepper),
       h('h2.step-title', null, [h('span.step-count', { text: (stepIdx + 1) + '/7' }), bi(t('step_' + stepName))]),
