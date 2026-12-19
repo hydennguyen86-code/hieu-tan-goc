@@ -198,7 +198,8 @@
         if (!early) body.appendChild(h('details.video-details', null, [h('summary', null, bi(t('videos'))), ui.videoList(lesson.videos, { title: false })]));
         else unit(h('details.video-details', null, [h('summary', null, bi(t('videos'))), ui.videoList(lesson.videos, { title: false })]));
         refresh();
-        if (early) { script = function () { return whyScript().say; }; scriptTag = function () { return whyScript().tag; }; }
+        script = function () { return whyScript().say; };
+        scriptTag = function () { return whyScript().tag; };
         gate = function () { return pending <= 0 ? null : t('needAnswers'); };
         void wy;
       },
@@ -307,9 +308,18 @@
         // focus mode: the child can look back at an earlier question (grades 1–2 keep one big button)
         var prevBtn = paged && !early && i > 0 ? ui.button({ vi: 'Câu trước', en: 'Previous question' }, { kind: 'ghost', icon: 'prev', act: 'q-prev', onClick: function () { show(i - 1); toTop(); } }) : null;
         var wrap = h('div.q-wrap', { 'data-q-index': String(i) }, [h('span.q-num', { text: paged ? (i + 1) + '/' + questions.length : String(i + 1) }), qel, nextBtn || prevBtn ? h('div.row.center.q-next-row', null, [prevBtn, nextBtn]) : null]);
+        wrap.addEventListener('focusin', function () { activeIdx = i; });
+        wrap.addEventListener('click', function () { activeIdx = i; });
         wraps.push(wrap); qels.push(qel);
         body.appendChild(wrap);
       });
+      var activeIdx = null;
+      function currentQIndex() {
+        if (paged) return cur;
+        if (activeIdx !== null && qels[activeIdx]) return activeIdx;
+        var open = questions.map(isDone).indexOf(false);
+        return open >= 0 ? open : 0;
+      }
       function show(k) {
         cur = k;
         wraps.forEach(function (w, i) { w.hidden = i !== k; });
@@ -321,16 +331,25 @@
         if (!early) navSync = function () { if (stepNext) stepNext.hidden = cur < questions.length - 1; };
         var firstOpen = questions.map(isDone).indexOf(false);
         show(firstOpen < 0 ? questions.length - 1 : firstOpen);
-        script = function () { return qels[cur].klScript(); };
-        scriptTag = function () { return qels[cur].klTag; };
       }
+      script = function () {
+        var idx = currentQIndex();
+        return qels[idx] ? qels[idx].klScript() : [];
+      };
+      scriptTag = function () {
+        var idx = currentQIndex();
+        return qels[idx] ? qels[idx].klTag : null;
+      };
       gate = function () { return pending <= 0 ? null : t('needAnswers'); };
     }
 
     steps[stepName]();
-    if (stepName === 'apply' && early) {   // apply: the intro first, then the question on screen
+    if (stepName === 'apply') {   // apply: include intro with the question on screen
       var applyQ = script;
-      script = function () { return [lesson.steps.apply.intro].concat(applyQ()); };
+      script = function () {
+        var qItems = applyQ();
+        return [lesson.steps.apply.intro].concat(qItems);
+      };
     }
 
     var isLast = stepIdx === KL.STEPS.length - 1;
