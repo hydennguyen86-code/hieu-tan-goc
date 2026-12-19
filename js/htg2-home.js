@@ -211,17 +211,18 @@
   };
 
   /* ---------- #/explore/<lessonId> ---------- */
-  V.explore = function (main, id) {
-    var p = KL.store.active(), L = KL.lessons[id], node = KL.nodes[id];
+  V.explore = function (main, id) {   // id: a lesson, or a "Con thử làm thầy cô" activity (tc-<lesson>) of one
+    var x = lab(id), lid = x ? x.lesson : id;
+    var p = KL.store.active(), L = KL.lessons[lid], node = KL.nodes[lid];
     if (on(p)) doc.documentElement.setAttribute('data-ui', 'htg2'); else doc.documentElement.removeAttribute('data-ui');
     if (!L || !node || !(lab(id) || (L.exploration && KL.explorations))) { root.location.hash = '#/home'; return; }
-    var info = exploreInfo(id);
+    var info = x && KL.labs.teacher(x) ? { question: x.hero.question } : exploreInfo(id);
     var panel = lab(id) ? KL.labs.render(id, { profile: p }) : KL.explorations.render(id);
-    main.appendChild(h('div.lesson.htg-explore', { 'data-view': 'explore', 'data-lesson': id }, [
+    main.appendChild(h('div.lesson.htg-explore', { 'data-view': 'explore', 'data-lesson': lid, 'data-activity': id }, [
       h('div.lesson-titlebar', null, [h('a.icon-btn', { href: '#/home', 'aria-label': KL.i18n.plain(B('Về trang Hôm nay', 'Back to Today')), 'data-act': 'explore-back' }, ui.icon('prev', 20)),
-        h('div', null, [bi(B('Khám phá · ' + node.title.vi, 'Explore · ' + node.title.en), 'span', 'muted'), bi(info.question, 'h1', 'lesson-h1')])]),
+        h('div', null, [bi(x && KL.labs.teacher(x) ? B('Con thử làm thầy cô · ' + node.title.vi, 'You be the teacher · ' + node.title.en) : B('Khám phá · ' + node.title.vi, 'Explore · ' + node.title.en), 'span', 'muted'), bi(info.question, 'h1', 'lesson-h1')])]),
       panel,
-      h('p.htg-explore-foot', null, h('a', { href: '#/lesson/' + id, 'data-act': 'explore-lesson' }, bi(B('Mở bài học 7 bước', 'Open the 7-step lesson'))))
+      h('p.htg-explore-foot', null, h('a', { href: '#/lesson/' + lid, 'data-act': 'explore-lesson' }, bi(B('Mở bài học 7 bước', 'Open the 7-step lesson'))))
     ]));
   };
 

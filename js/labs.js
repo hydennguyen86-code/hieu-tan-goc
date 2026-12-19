@@ -16,6 +16,16 @@
  *   a new one after "Thử lại từ đầu"); progress saved before the order existed keeps working.
  *   State also holds order: { qid: [option index shown 1st, 2nd, …] }.
  * Lesson gates, steps and scores are not touched.
+ *
+ * "Con thử làm thầy cô" (kind: 'teacher', same engine, Mau-HTG-2 TC-1): a character makes a claim that sounds right; the child
+ *   judges it (predict, never graded), looks for a counterexample on the model, then picks how to re-explain it and solves a
+ *   new question (transfer: anti-guessing as above). Extra fields:
+ *     id: 'tc-<lesson>' (a lesson may have a lab AND a teacher activity; state is kept under the id),
+ *     character: { name: {vi,en}, says: {vi,en} },
+ *     model.counter(v) → true when the model now shows the claim is wrong (a counterexample the child can see),
+ *     model.example: control values that show one (used by "Xem minh họa"), model.special(v) (optional): the case where the
+ *     claim happens to hold, so "chỉ đúng khi" can be checked on the model too.
+ *   The explanation opens once a counterexample has been on the model (state.found) or after "Xem minh họa".
  */
 (function (root) {
   'use strict';
@@ -28,7 +38,10 @@
   function define(lab) { if (!lab.id) lab.id = lab.lesson; LABS[lab.id] = lab; return lab; }
   function get(id) { return LABS[id] || null; }
   function all() { return Object.keys(LABS).map(function (k) { return LABS[k]; }); }
-  function blank() { return { predict: null, tried: false, shown: false, values: {}, answers: {}, recorded: null, order: null }; }
+  /** Every activity of one lesson: its lab first, then a "Con thử làm thầy cô" activity if there is one. */
+  function forLesson(lesson) { return all().filter(function (l) { return l.lesson === lesson; }).sort(function (a, b) { return (a.kind === 'teacher') - (b.kind === 'teacher'); }); }
+  function teacher(lab) { return !!lab && lab.kind === 'teacher'; }
+  function blank() { return { predict: null, tried: false, shown: false, found: false, values: {}, answers: {}, recorded: null, order: null }; }
   function state(p, id) {
     if (!p) return blank();
     if (!p.today || typeof p.today !== 'object') p.today = {};
@@ -45,9 +58,11 @@
     var lab = get(id), s = peek(p, id);
     if (!lab || !s) return 0;
     if (lab.transfer.every(function (q) { return s.answers[q.id] && s.answers[q.id].done; })) return 3;
-    if (s.tried || s.shown) return 2;
+    if (opened(lab, s)) return 2;
     return s.predict == null ? 0 : 1;
   }
+  /** The explanation and new questions are open: after a try (lab), after a counterexample was on the model (teacher), or "show me". */
+  function opened(lab, s) { return !!(s.shown || (teacher(lab) ? s.found : s.tried)); }
   function valuesOf(lab, s) {
     var v = {};
     lab.model.controls.forEach(function (c) {
@@ -74,6 +89,8 @@
       rest.splice(at, 0, q.correct);
       out[q.id] = rest;
     });
+    // "Con thử làm thầy cô": the claims are mostly wrong, so "Wrong" must not sit in the same place every time
+    if (teacher(lab)) out._predict = shuffled(lab.predict.options.map(function (_, i) { return i; }), rnd);
     return out;
   }
   function validOrder(o, n) {
@@ -86,7 +103,8 @@
     var lab = get(id), s = state(p, id);
     if (!lab) return null;
     var o = s.order;
-    if (!o || typeof o !== 'object' || lab.transfer.some(function (q) { return !validOrder(o[q.id], q.options.length); })) o = s.order = deal(lab);
+    if (!o || typeof o !== 'object' || lab.transfer.some(function (q) { return !validOrder(o[q.id], q.options.length); }) ||
+      (teacher(lab) && !validOrder(o._predict, lab.predict.options.length))) o = s.order = deal(lab);
     return o;
   }
   /** One press on a new question, by the option's own index in the content (never its shown position). Questions open one
@@ -142,7 +160,7 @@
     opts = opts || {};
     var p = opts.profile || (KL.store && KL.store.active()), s = state(p, id);
     function save() { if (KL.store) KL.store.save(); }
-    var root0 = h('div.lab', { 'data-lab': id });
+    var tc = teacher(lab), root0 = h('div.lab' + (tc ? '.lab-tc' : ''), { 'data-lab': id });
 
     function draw() {
       ui.clear(root0);
@@ -155,10 +173,16 @@
         svgBox(lab.base.draw(), lab.base.alt)
       ]));
       root0.lastChild.querySelector('h2').id = 'lab-base-h';
+      if (tc) root0.appendChild(h('section.lab-card.lab-teacher', { 'data-teacher': lab.id }, [
+        bi(B(lab.character.name.vi + ' nói:', lab.character.name.en + ' says:'), 'p', 'lab-step'),
+        h('blockquote.lab-says', null, bi(lab.character.says, 'p')),
+        bi(B('Con làm thầy cô: bạn ấy nói đúng không? Thử trên mô hình rồi giải thích lại cho bạn.', 'You are the teacher: is that right? Check it on the model, then explain it back.'), 'p', 'lab-muted')
+      ]));
       /* 2 · predict (never graded, kept to compare) */
-      var pred = h('section.lab-card.lab-predict', null, [h('p.lab-step', null, bi(B('1 · Dự đoán', '1 · Predict'))), bi(lab.predict.question, 'h2', 'lab-h')]);
+      var pred = h('section.lab-card.lab-predict', null, [h('p.lab-step', null, bi(tc ? B('1 · Bạn ấy nói đúng không?', '1 · Is it right?') : B('1 · Dự đoán', '1 · Predict'))), bi(lab.predict.question, 'h2', 'lab-h')]);
       var group = h('div.lab-choices', { role: 'group', 'aria-label': KL.i18n.plain(lab.predict.question) });
-      lab.predict.options.forEach(function (o, i) {
+      (tc ? order(p, id)._predict : lab.predict.options.map(function (_, i) { return i; })).forEach(function (i) {
+        var o = lab.predict.options[i];
         group.appendChild(h('button.lab-choice', { type: 'button', 'aria-pressed': String(s.predict === i), 'data-predict': i, onclick: function () {
           s.predict = i; save(); draw(); focus('[data-predict="' + i + '"]');
         } }, bi(o)));
@@ -169,11 +193,11 @@
       root0.appendChild(pred);
       if (s.predict == null && !s.shown) return;
       /* 3 · the model */
-      var m = lab.model, model = h('section.lab-card.lab-model', null, [h('p.lab-step', null, bi(B('2 · Thử trên mô hình', '2 · Try the model'))), bi(m.title, 'h2', 'lab-h'), m.keep ? bi(m.keep, 'p', 'lab-keep') : null]);
+      var m = lab.model, model = h('section.lab-card.lab-model', null, [h('p.lab-step', null, bi(tc ? B('2 · Tìm phản ví dụ trên mô hình', '2 · Find a counterexample on the model') : B('2 · Thử trên mô hình', '2 · Try the model'))), bi(m.title, 'h2', 'lab-h'), m.keep ? bi(m.keep, 'p', 'lab-keep') : null]);
       m.controls.forEach(function (c) {
         var idx = c.values.indexOf(v[c.id]), wrap = h('div.lab-control', { 'data-control': c.id });
         var name = KL.i18n.plain(c.label);
-        function set(x) { s.values[c.id] = x; s.tried = true; save(); draw(); }
+        function set(x) { s.values[c.id] = x; s.tried = true; if (tc && m.counter(valuesOf(lab, s))) s.found = true; save(); draw(); }
         wrap.appendChild(bi(c.label, 'label', 'lab-label'));
         wrap.lastChild.setAttribute('for', 'lab-' + c.id);
         if (c.spec) wrap.appendChild(bi(specLine(c.spec), 'p', 'lab-spec'));
@@ -198,12 +222,21 @@
       var out = h('div.lab-readout', { 'aria-live': 'polite' });
       m.readout(v).forEach(function (line) { out.appendChild(bi(typeof line === 'string' ? B(line, line) : line, 'p')); });
       model.appendChild(out);
-      if (!s.tried && !s.shown) {
-        model.appendChild(h('button.lab-ghost', { type: 'button', 'data-act': 'lab-show', onclick: function () { s.shown = true; save(); draw(); focus('[data-act="lab-explain"]'); } },
-          bi(B('Xem minh họa thay vì tự thử', 'Show me instead of trying'))));
+      if (tc) {
+        var hit = !!m.counter(v), same = !hit && m.special && m.special(v);
+        model.appendChild(h('p.lab-counter', { 'data-counter': hit ? 'yes' : (same ? 'special' : 'no'), role: 'status' }, bi(hit
+          ? B('Đây là phản ví dụ: mô hình cho thấy câu của bạn ấy chưa đúng.', 'This is a counterexample: the model shows the claim is not right.')
+          : same ? B('Ở đây câu của bạn ấy đúng. Nhưng đúng ở vài trường hợp chưa đủ để nói “luôn đúng”. Đổi tiếp để tìm phản ví dụ.', 'Here the claim holds. But holding in some cases is not enough for “always”. Keep changing to find a counterexample.')
+            : B('Chưa thấy phản ví dụ. Đổi tiếp để tìm trường hợp câu của bạn ấy sai.', 'No counterexample yet. Keep changing to find a case where the claim fails.'))));
+      }
+      if (!opened(lab, s)) {
+        model.appendChild(h('button.lab-ghost', { type: 'button', 'data-act': 'lab-show', onclick: function () {
+          if (tc) { Object.keys(m.example).forEach(function (k) { s.values[k] = m.example[k]; }); }
+          s.shown = true; save(); draw(); focus('[data-act="lab-explain"]');
+        } }, bi(tc ? B('Chỉ cho con một phản ví dụ', 'Show me a counterexample') : B('Xem minh họa thay vì tự thử', 'Show me instead of trying'))));
       }
       root0.appendChild(model);
-      if (!s.tried && !s.shown) return;
+      if (!opened(lab, s)) return;
       /* 4 · explanation, compared with the guess */
       var ex = h('section.lab-card.lab-explain', { 'data-act': 'lab-explain', tabindex: '-1' }, [h('p.lab-step', null, bi(B('Vì sao?', 'Why?'))), bi(lab.explain.title, 'h2', 'lab-h')]);
       if (s.predict != null) {
@@ -217,7 +250,7 @@
       if (lab.explain.limit) ex.appendChild(h('p.lab-limit', null, [bi(B('Khi nào đúng: ', 'When it holds: '), 'strong'), bi(lab.explain.limit, 'span')]));
       root0.appendChild(ex);
       /* 5 · new questions, solved alone */
-      var tr = h('section.lab-card.lab-transfer', null, [h('p.lab-step', null, bi(B('3 · Tự giải câu mới', '3 · Solve a new one'))), bi(B('Con tự làm nhé', 'Your turn'), 'h2', 'lab-h')]);
+      var tr = h('section.lab-card.lab-transfer', null, [h('p.lab-step', null, bi(tc ? B('3 · Giải thích lại cho bạn', '3 · Explain it back') : B('3 · Tự giải câu mới', '3 · Solve a new one'))), bi(B('Con tự làm nhé', 'Your turn'), 'h2', 'lab-h')]);
       var open = true, had = s.order, shown = order(p, id);
       if (had !== s.order) save();   // a new order is kept at once: the same after a reload
       lab.transfer.forEach(function (q) {
@@ -263,6 +296,6 @@
     return root0;
   }
 
-  KL.labs = { define: define, get: get, all: all, state: state, progress: progress, render: render, record: record,
+  KL.labs = { define: define, get: get, all: all, forLesson: forLesson, teacher: teacher, state: state, progress: progress, render: render, record: record,
     deal: deal, order: order, answer: answer, specLine: specLine, random: Math.random };
 })(typeof window !== 'undefined' ? window : globalThis);
