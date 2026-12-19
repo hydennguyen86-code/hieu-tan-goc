@@ -37,6 +37,8 @@
     S('b7-gr-define', 'b7-growth', 'sinh trưởng với phát triển và các giai đoạn của vòng đời', 'growth and development, and the stages of a life cycle', 'c-develop c-mosquito p-grow-or-develop p-frog-order p-rate a-still-water'),
     S('b7-gr-meristem', 'b7-growth', 'mô phân sinh làm cây dài ra, to ra ở đâu', 'where meristems make a plant longer and thicker', 'c-root-tip p-even-growth p-cut-tip a-own b7-gro-whatif-bamboo-mark'),
     S('b7-gr-factors', 'b7-growth', 'yếu tố môi trường và cách điều khiển sinh trưởng', 'environmental factors and controlling growth', 'p-flood p-tilapia a-forest a-garlic a-sunbath b7-gro-apply-tilapia-cold'),
+    S('b7-tr-read', 'b7-tree-rings', 'đọc vòng gỗ để ước tuổi cây', 'reading tree rings to estimate age', 'b7tr-w1 b7tr-p1 b7tr-p3 b7tr-p6 b7tr-a1 b7tr-a4'),
+    S('b7-tr-climate', 'b7-tree-rings', 'vòng gỗ rộng hẹp và khí hậu, ước tuổi qua chu vi', 'ring width and climate, estimating age from girth', 'b7tr-p2 b7tr-p4 b7tr-p5 b7tr-a2 b7tr-a3'),
     S('b7-hc-graph', 'b7-height-chart', 'vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ', 'plotting and reading a height line graph: slope and odd values', 'b7hc-c1 b7hc-p2 b7hc-p3 b7hc-p4 b7hc-p5 b7hc-a1 b7hc-a2'),
     S('b7-hc-puberty', 'b7-height-chart', 'nhịp lớn dậy thì khác nhau và thói quen giúp lớn', 'different puberty timing and habits that help growth', 'b7hc-c2 b7hc-p1 b7hc-a3'),
     S('b7-me-expr', 'b7-meal-energy', 'lập và tính biểu thức năng lượng E = 4p + 4c + 9f', 'building and evaluating the energy expression E = 4p + 4c + 9f', 'b7me-c1 b7me-p2 b7me-p3 b7me-p4 b7me-a1 b7me-a2'),
@@ -152,7 +154,7 @@
     'b7-pt-stomata': 'K7-VS-3', 'b7-ae-gas': 'K7-VS-3',
     'b7-wn-water': 'K7-VS-4', 'b7-wn-diet': 'K7-VS-4', 'b7-pt-vessels': 'K7-VS-4', 'b7-ae-matter': 'K7-VS-4',
     'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5', 'b7-lb-angle': 'K7-VS-5', 'b7-lb-tropism': 'K7-VS-5',
-    'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6', 'b7-hc-graph': 'K7-VS-6', 'b7-hc-puberty': 'K7-VS-6',
+    'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-tr-read': 'K7-VS-6', 'b7-tr-climate': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6', 'b7-hc-graph': 'K7-VS-6', 'b7-hc-puberty': 'K7-VS-6',
     'b7-lw-transpire': 'K7-VS-4', 'b7-lw-ratio': 'K7-VS-4', 'b7-ft-volume': 'K7-VS-4', 'b7-ft-gas': 'K7-VS-4', 'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
     'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7', 'b7-cr-cutting': 'K7-VS-7', 'b7-cr-percent': 'K7-VS-7',
     'b7-wb-organs': 'K7-VS-8', 'b7-wb-whole': 'K7-VS-8'
