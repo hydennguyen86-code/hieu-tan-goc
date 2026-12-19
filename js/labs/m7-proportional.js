@@ -46,8 +46,10 @@
       title: B('Đổi thời gian và tốc độ lượt sau', 'Change the time and speed of ride 2'),
       keep: B('Lượt đầu giữ nguyên: 1 giờ, 12 km/h, 12 km. Hai thanh chung gốc 0 và chung tỉ lệ.', 'Ride 1 stays: 1 h, 12 km/h, 12 km. Both bars start at 0 on the same scale.'),
       controls: [
-        { id: 't', kind: 'range', label: B('Thời gian lượt sau (giờ)', 'Time of ride 2 (hours)'), values: [1, 2, 3, 4], start: 2, text: function (t) { return B(t + ' giờ', t + (t === 1 ? ' hour' : ' hours')); } },
-        { id: 'v', kind: 'choice', label: B('Tốc độ lượt sau', 'Speed of ride 2'), values: [6, 12], start: 12, text: function (v) { return B(v + ' km/h', v + ' km/h'); } }
+        { id: 't', kind: 'range', label: B('Thời gian lượt sau (giờ)', 'Time of ride 2 (hours)'), values: [1, 2, 3, 4], start: 2, text: function (t) { return B(t + ' giờ', t + (t === 1 ? ' hour' : ' hours')); },
+          spec: { change: B('thời gian lượt 2', 'the time of ride 2'), unit: B('giờ', 'hours'), range: B('1 đến 4 giờ', '1 to 4 hours'), keep: B('lượt 1: 12 km', 'ride 1: 12 km'), rule: B('s = v × t', 's = v × t') } },
+        { id: 'v', kind: 'choice', label: B('Tốc độ lượt sau', 'Speed of ride 2'), values: [6, 12], start: 12, text: function (v) { return B(v + ' km/h', v + ' km/h'); },
+          spec: { change: B('tốc độ lượt 2, đi đều', 'the steady speed of ride 2'), unit: B('km/h', 'km/h'), range: B('6 hoặc 12 km/h', '6 or 12 km/h'), keep: B('đi đều suốt lượt', 'steady for the whole ride'), rule: B('s = v × t', 's = v × t') } }
       ],
       draw: function (x) {
         var s2 = x.t * x.v;

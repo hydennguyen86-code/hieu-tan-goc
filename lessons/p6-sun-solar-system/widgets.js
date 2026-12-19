@@ -68,26 +68,26 @@
       cur[j] = tmp;
       moves++;
       checked = false;
-      if (moves >= 1 && ctx && ctx.completeTask) ctx.completeTask('try-move');
+      if (moves >= 1 && ctx && ctx.done) ctx.done('try-move');
       var r = checkOrder(cur);
-      if (r.exact && ctx && ctx.completeTask) ctx.completeTask('solve-order');
+      if (r.exact && ctx && ctx.done) ctx.done('solve-order');
       draw();
     }
 
     function doCheck() {
       checked = true;
       var r = checkOrder(cur);
-      if (ctx && ctx.completeTask) ctx.completeTask('try-move');
-      if (r.exact && ctx && ctx.completeTask) ctx.completeTask('solve-order');
+      if (ctx && ctx.done) ctx.done('try-move');
+      if (r.exact && ctx && ctx.done) ctx.done('solve-order');
       draw();
     }
 
     function doSolve() {
       cur = PLANETS.map(function (p) { return p.id; });
       checked = true;
-      if (ctx && ctx.completeTask) {
-        ctx.completeTask('try-move');
-        ctx.completeTask('solve-order');
+      if (ctx && ctx.done) {
+        ctx.done('try-move');
+        ctx.done('solve-order');
       }
       draw();
     }
@@ -104,11 +104,11 @@
         var ctrl = h('div.p6ss-ctrl');
         ctrl.appendChild(h('button.p6ss-btn', {
           type: 'button',
-          onClick: function () { swap(idx, idx - 1); }
+          onclick: function () { swap(idx, idx - 1); }
         }, bi({ vi: 'Lên', en: 'Up' }, 'span')));
         ctrl.appendChild(h('button.p6ss-btn', {
           type: 'button',
-          onClick: function () { swap(idx, idx + 1); }
+          onclick: function () { swap(idx, idx + 1); }
         }, bi({ vi: 'Xuống', en: 'Down' }, 'span')));
         row.appendChild(ctrl);
         listBox.appendChild(row);
@@ -117,11 +117,11 @@
       ui.clear(bar);
       bar.appendChild(h('button.p6ss-btn', {
         type: 'button',
-        onClick: doCheck
+        onclick: doCheck
       }, bi({ vi: 'Kiểm tra thứ tự', en: 'Check order' }, 'span')));
       bar.appendChild(h('button.p6ss-btn', {
         type: 'button',
-        onClick: doSolve
+        onclick: doSolve
       }, bi({ vi: 'Xem thứ tự chuẩn', en: 'Show exact order' }, 'span')));
 
       ui.clear(msgBox);

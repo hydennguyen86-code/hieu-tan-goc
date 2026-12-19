@@ -8,7 +8,9 @@ const path = require('path');
 const { load, pathScripts, ROOT } = require('./helpers');
 
 function env() {
-  const e = load({ lessons: ['m3-perimeter-area', 'm7-proportional', 'm7-proportion'], now: '2026-12-17T08:00:00Z' });
+  const lessons = ['m3-perimeter-area', 'm7-proportional', 'm7-proportion'];
+  fs.readdirSync(path.join(ROOT, 'js/labs')).forEach((f) => { const id = f.replace(/\.js$/, ''); if (!lessons.includes(id)) lessons.push(id); });
+  const e = load({ lessons, now: '2026-12-17T08:00:00Z' });
   pathScripts().forEach(e.run);
   e.run('js/labs.js');
   fs.readdirSync(path.join(ROOT, 'js/labs')).forEach((f) => e.run('js/labs/' + f));
@@ -22,16 +24,20 @@ function pairs(o, out) {
   return out;
 }
 
-test('index.html loads the engine before the two labs', () => {
+const LAB_FILES = fs.readdirSync(path.join(ROOT, 'js/labs')).filter((f) => f.endsWith('.js')).sort();
+
+test('index.html loads the engine, then every lab file in js/labs', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const a = html.indexOf('js/labs.js'), b = html.indexOf('js/labs/m3-perimeter-area.js'), c = html.indexOf('js/labs/m7-proportional.js');
-  assert.ok(a > 0 && b > a && c > a, 'script order');
+  const a = html.indexOf('js/labs.js');
+  assert.ok(a > 0, 'engine');
+  LAB_FILES.forEach((f) => assert.ok(html.indexOf('js/labs/' + f) > a, f + ' loaded after the engine'));
 });
 
 test('each lab: real lesson and skill, ≥ 3 options, a hint on every wrong one, bilingual without Vietnamese in en', () => {
   const { KL } = env();
   const labs = KL.labs.all();
-  assert.deepEqual(labs.map((l) => l.lesson).sort(), ['m3-perimeter-area', 'm7-proportional']);
+  assert.deepEqual(labs.map((l) => l.lesson + '.js').sort(), LAB_FILES, 'one lab per file, named after its lesson');
+  assert.ok(labs.length >= 2);
   labs.forEach((lab) => {
     assert.ok(KL.lessons[lab.lesson], lab.lesson);
     const sk = KL.today.skill(lab.skill);
@@ -50,7 +56,8 @@ test('new question ids are stable, unique and appear in no lesson', () => {
   const { KL } = env();
   const all = KL.nodeOrder.filter((id) => KL.lessons[id]);
   const ids = KL.labs.all().flatMap((l) => l.transfer.map((q) => q.id));
-  assert.deepEqual(ids, ['xp-pa-tiles', 'xp-pa-why', 'xp-pq-rest', 'xp-pq-condition']);
+  ['xp-pa-tiles', 'xp-pa-why', 'xp-pq-rest', 'xp-pq-condition'].forEach((id) => assert.ok(ids.includes(id), 'kept: ' + id));
+  ids.forEach((id) => assert.match(id, /^xp-[a-z0-9]+(-[a-z0-9]+)+$/, 'id shape ' + id));
   assert.equal(new Set(ids).size, ids.length);
   ids.forEach((id) => all.forEach((lid) => assert.ok(!KL.guard.findQuestion(lid, id), id + ' already used in ' + lid)));
   // and in no lesson file at all (the full bank, not only the lessons loaded here)
@@ -222,4 +229,92 @@ test('xp-pq-condition asks for a sufficient way, not a necessary condition (both
   assert.match(q.question.vi, /chắc chắn/); assert.doesNotMatch(q.question.vi, /^Cần điều kiện/);
   assert.match(q.question.en, /surely/); assert.doesNotMatch(q.question.en, /needed/);
   assert.match(q.proof.vi, /không phải cách duy nhất/); assert.match(q.proof.en, /not the only one/);
+});
+
+/* ---------- every control says what it changes (HTG 2.0, 18/12/2026) ---------- */
+test('every control states what changes, its unit, its limits, what stays the same and the rule', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => lab.model.controls.forEach((c) => {
+    assert.ok(c.spec, lab.lesson + '/' + c.id + ': spec');
+    ['change', 'unit', 'range', 'keep', 'rule'].forEach((k) => assert.ok(c.spec[k] && c.spec[k].vi && c.spec[k].en, lab.lesson + '/' + c.id + ': spec.' + k));
+    assert.ok(c.values.length >= 2 && c.values.includes(c.start), lab.lesson + '/' + c.id + ': start is one of the values');
+    c.values.forEach((x) => { const t = c.text(x); assert.ok(t && t.vi && t.en, lab.lesson + '/' + c.id + ' text ' + x); });
+    const line = KL.labs.specLine(c.spec);
+    assert.ok(line.vi.includes('Giữ nguyên') && line.en.includes('Kept'));
+  }));
+});
+
+/* ---------- the look of the options never gives the answer away ---------- */
+test('options: the right one is not always the longest, not the only one with a number, and no hint quotes it', () => {
+  const { KL } = env();
+  const len = (o) => o.text.vi.length;
+  KL.labs.all().forEach((lab) => {
+    const longest = lab.transfer.filter((q) => q.options.every((o, i) => i === q.correct || len(o) < len(q.options[q.correct])));
+    assert.ok(longest.length < lab.transfer.length, lab.lesson + ': the right answer is the longest in every question');
+    lab.transfer.forEach((q) => {
+      const right = q.options[q.correct].text;
+      if (/\d/.test(right.vi)) assert.ok(q.options.some((o, i) => i !== q.correct && /\d/.test(o.text.vi)), q.id + ': only the right answer has a number');
+      q.options.forEach((o, i) => {
+        if (i === q.correct) return;
+        const quotes = (hint, t) => new RegExp('(^|[^\\p{L}\\d])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\d/])', 'u').test(hint);
+        assert.ok(!quotes(o.hint.vi, right.vi) && !quotes(o.hint.en, right.en), q.id + ' option ' + i + ': the hint quotes the answer');
+      });
+      assert.equal(new Set(q.options.map((o) => o.text.vi)).size, q.options.length, q.id + ': two options read the same');
+    });
+    // the model and every drawing must render for every allowed value
+    const combos = lab.model.controls.reduce((acc, c) => acc.flatMap((v) => c.values.map((x) => Object.assign({}, v, { [c.id]: x }))), [{}]);
+    combos.forEach((v) => {
+      const svg = lab.model.draw(v);
+      assert.match(svg, /^<svg viewBox="0 0 \d+ \d+"/, lab.lesson + ' draw ' + JSON.stringify(v));
+      assert.ok(!/NaN|undefined/.test(svg), lab.lesson + ': NaN/undefined in the drawing ' + JSON.stringify(v));
+      const alt = lab.model.alt(v); assert.ok(alt.vi && alt.en);
+      lab.model.readout(v).forEach((l) => assert.ok(!/NaN|undefined/.test(JSON.stringify(l)), lab.lesson + ' readout ' + JSON.stringify(v)));
+    });
+    assert.ok(!/NaN|undefined/.test(lab.base.draw()));
+  });
+});
+
+/* LUAT-PHONG-THU 18: the form of the options never points at the answer (vi and en, predict and every new question).
+ *  - an explaining bracket "(lấy 1010 trừ 940)" sits on every option or on none (a formula like Ca(SO₄)₂ has no space inside);
+ *  - the right option is never the odd one out: not the only one with a calculation or a reason ("vì", "because", "since"),
+ *    nor the only one without, when all the others have it;
+ *  - its length stays between half the shortest and twice the longest of the others.
+ * The reason a wrong option is wrong goes in its hint. */
+test('no answer leak through the form of the options: brackets, calculations, reasons, length', () => {
+  const { KL } = env();
+  const PAR = /\([^()]*\s[^()]*\)/, CALC = /\d\s*[−+×:=<>]\s*\d|\d\s+-\s+\d|\d\s*!=\s*\d/;
+  const WHY = { vi: /(^|[\s,])vì\s/i, en: /\b(because|since)\b/i };
+  KL.labs.all().forEach((lab) => {
+    const sets = [[lab.id + '/predict', lab.predict.options, lab.predict.answer]]
+      .concat(lab.transfer.map((q) => [q.id, q.options.map((o) => o.text), q.correct]));
+    sets.forEach(([where, texts, right]) => ['vi', 'en'].forEach((l) => {
+      const n = texts.filter((t) => PAR.test(t[l])).length;
+      assert.ok(n === 0 || n === texts.length, where + ' (' + l + '): ' + n + ' of ' + texts.length + ' options have an explaining "(…)"');
+      [['a calculation', CALC], ['a reason', WHY[l]]].forEach(([what, re]) => {
+        const has = texts.map((t) => re.test(t[l])), m = has.filter(Boolean).length;
+        assert.ok(!(has[right] && m === 1), where + ' (' + l + '): only the right option has ' + what);
+        assert.ok(!(!has[right] && texts.length > 2 && m === texts.length - 1), where + ' (' + l + '): every wrong option has ' + what + ', the right one not');
+      });
+      const len = texts.map((t) => t[l].length), others = len.filter((_, i) => i !== right);
+      assert.ok(len[right] <= 2 * Math.max(...others) && len[right] >= 0.5 * Math.min(...others), where + ' (' + l + '): the right option stands out by length ' + len.join(','));
+    }));
+  });
+});
+
+/* LUAT-PHONG-THU 20: every line of text in a picture (the English line too) sits inside the picture, nothing cut at an edge. */
+test('every picture: no text line cut at the top or bottom edge', () => {
+  const { KL } = env();
+  KL.labs.all().forEach((lab) => {
+    const pics = [['base', lab.base.draw()]];
+    lab.model.controls.reduce((acc, c) => acc.flatMap((v) => c.values.map((x) => Object.assign({}, v, { [c.id]: x }))), [{}])
+      .forEach((v) => pics.push([JSON.stringify(v), lab.model.draw(v)]));
+    lab.transfer.forEach((q) => { if (q.draw) pics.push([q.id, q.draw()]); });
+    pics.forEach(([where, svg]) => {
+      const H = +svg.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1];
+      [...svg.matchAll(/<text\b([^>]*)>([^<]*)</g)].forEach((m) => {
+        const y = +((m[1].match(/\by="(-?[\d.]+)"/) || [])[1]), fs = +((m[1].match(/font-size="([\d.]+)"/) || [])[1] || 16);
+        if (!isNaN(y)) assert.ok(y + 0.2 * fs <= H && y - 0.8 * fs >= 0, lab.lesson + ' ' + where + ': "' + m[2] + '" at y ' + y + ' is cut (height ' + H + ')');
+      });
+    });
+  });
 });

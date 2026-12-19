@@ -54,9 +54,9 @@
     function pick(id) {
       cur = id;
       seen[id] = true;
-      if (Object.keys(seen).length >= 2 && ctx && ctx.completeTask) {
-        ctx.completeTask('compare-both');
-        ctx.completeTask('spot-water-role');
+      if (Object.keys(seen).length >= 2 && ctx && ctx.done) {
+        ctx.done('compare-both');
+        ctx.done('spot-water-role');
       }
       draw();
     }
@@ -68,7 +68,7 @@
         var cls = 'b6bd-btn' + (cur === id ? ' on' : '');
         btnRow.appendChild(h('button.' + cls, {
           type: 'button',
-          onClick: function () { pick(id); }
+          onclick: function () { pick(id); }
         }, bi(item.name, 'span')));
       });
 
