@@ -87,7 +87,7 @@
       B(357, 252, 'Trừ so độ chênh', 'Subtract to compare', 18, BLUE);
     s += cell(10, 322, ORANGE) + B(122, 362, 'Ánh sáng & lá', 'Light & leaves', 18, ORANGE) +
       B(122, 418, 'Lá làm thức ăn', 'Leaves make food', 18, INK) +
-      B(122, 474, 'Bóng râm lá to', 'Shade = wide leaf', 18, GREEN);
+      B(122, 474, 'Râm: lá thường to', 'Shade: often wide', 18, GREEN);
     s += cell(245, 322, PURPLE) + B(357, 362, 'Chu vi khác mặt', 'Rim is not area', 18, PURPLE) +
       B(357, 418, 'Chu vi là viền mép', 'Perimeter = rim', 18, INK) +
       B(357, 474, 'Diện tích là bề mặt', 'Area = surface', 18, PURPLE);
@@ -101,7 +101,7 @@
     B(200, 134, 'Bỏ qua ô chỉ che dưới nửa', 'Skip squares under half', 18, INK), 210);
   var kpUnit = card(B(200, 64, 'Diện tích lá đo bằng cm²', 'Leaf area uses cm²', 18, BLUE) +
     B(200, 134, 'Mỗi ô vuông cạnh 1 cm', 'Each square is 1 cm wide', 18, INK), 210);
-  var kpLight = card(B(200, 64, 'Lá bóng râm to để hứng nắng', 'Shade leaves grow wide for light', 18, ORANGE) +
+  var kpLight = card(B(200, 64, 'Nhiều lá bóng râm to để hứng sáng', 'Many shade leaves grow wide', 18, ORANGE) +
     B(200, 134, 'Lá dùng ánh sáng làm thức ăn', 'Leaves use light to make food', 18, INK), 210);
   var kpLong = card(B(200, 64, 'Lá dài hơn chưa chắc to hơn', 'Longer is not always larger', 18, RED) +
     B(200, 134, 'Chu vi khác với diện tích', 'Perimeter differs from area', 18, INK), 210);
@@ -216,7 +216,7 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: quy tắc đếm ô trọn + quá nửa, đơn vị cm², lá bóng râm to để hứng nắng, chu vi khác diện tích.', en: 'Four-box map: full + half+ rule, cm² unit, shade leaves grow wide, perimeter differs from area.' },
+          alt: { vi: 'Sơ đồ 4 ô: quy tắc đếm ô trọn + quá nửa, đơn vị cm², lá chỗ râm thường to để hứng sáng, chu vi khác diện tích.', en: 'Four-box map: full + half+ rule, cm² unit, shade leaves are often wide, perimeter differs from area.' },
           caption: { vi: 'Tóm tắt cách ước lượng diện tích lá bằng lưới cm² và ý nghĩa sinh học.', en: 'Summary of estimating leaf area on a cm² grid and its plant role.' }
         },
         keyPoints: [
@@ -224,8 +224,8 @@
             text: { vi: 'Đếm ô trọn và ô quá nửa.', en: 'Count full and half+ squares.' } },
           { svg: kpUnit, alt: { vi: 'Diện tích lá đo bằng cm².', en: 'Leaf area uses cm².' },
             text: { vi: 'Diện tích lá đo bằng cm².', en: 'Leaf area uses cm².' } },
-          { svg: kpLight, alt: { vi: 'Lá bóng râm to để hứng nắng.', en: 'Shade leaves grow wide for light.' },
-            text: { vi: 'Lá bóng râm to để hứng nắng.', en: 'Shade leaves grow wide for light.' } },
+          { svg: kpLight, alt: { vi: 'Nhiều lá bóng râm to để hứng sáng.', en: 'Many shade leaves grow wide for light.' },
+            text: { vi: 'Nhiều lá bóng râm to để hứng sáng.', en: 'Many shade leaves grow wide for light.' } },
           { svg: kpLong, alt: { vi: 'Lá dài hơn chưa chắc to hơn.', en: 'Longer is not always larger.' },
             text: { vi: 'Lá dài hơn chưa chắc to hơn.', en: 'Longer is not always larger.' } }
         ],
@@ -282,14 +282,14 @@
             explain: { vi: '42 − 25 = 17 (cm²).', en: '42 − 25 = 17 cm².' } },
 
           { id: 's3la-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu bạn đếm luôn cả 6 ô chỉ bị mép lá chạm một góc tí xíu (dưới nửa ô) vào diện tích lá thì kết quả sẽ ra sao?', en: 'If someone also counts 6 squares barely touched by the leaf edge (under half), what happens to the estimate?' },
+            prompt: { vi: 'Nếu bạn đếm luôn cả 6 ô chỉ bị mép lá chạm một góc tí xíu (dưới nửa ô), thì kết quả thay đổi thế nào so với khi đếm đúng quy tắc?', en: 'If someone also counts 6 squares barely touched by the leaf edge (under half), how does the result change compared with the counting rule?' },
             options: [
-              { text: { vi: 'Số cm² bị đội lên lớn hơn diện tích thật', en: 'The cm² count becomes too high' }, correct: true, feedback: { vi: 'Chuẩn! Bỏ ô dưới nửa để bù với phần trống của ô quá nửa, nên đếm luôn sẽ bị dư nhiều.', en: 'Right! Skipping under-half cells balances out half+ cells; counting them inflates the total.' } },
-              { text: { vi: 'Số cm² trở nên nhỏ hơn diện tích thật', en: 'The cm² count becomes too low' }, feedback: { vi: 'Cộng thêm 6 ô dư chỉ làm kết quả tăng vọt lên chứ không giảm đi.', en: 'Adding 6 extra cells increases the total rather than lowering it.' } },
-              { text: { vi: 'Kết quả chính xác tuyệt đối không sai số', en: 'The result becomes perfectly exact' }, feedback: { vi: 'Đếm một góc nhỏ thành cả 1 cm² tạo sai số dương rất lớn.', en: 'Counting a tiny corner as a full 1 cm² adds large error.' } },
-              { text: { vi: 'Đơn vị sẽ đổi từ cm² sang cm', en: 'The unit changes from cm² to cm' }, feedback: { vi: 'Vẫn là đếm ô vuông nên đơn vị là cm², chỉ là giá trị bị lớn quá mức.', en: 'You are still counting squares (cm²), just overcounting.' } }
+              { text: { vi: 'Tăng thêm 6 ô so với quy tắc đếm', en: '6 more squares than the counting rule' }, correct: true, feedback: { vi: 'Chuẩn! Mỗi ô tính thêm là 1 cm², nên kết quả tăng thêm 6 cm² so với khi làm đúng quy tắc (bỏ ô dưới nửa).', en: 'Right! Each extra square adds 1 cm², so the result is 6 cm² more than with the rule (skip under-half squares).' } },
+              { text: { vi: 'Giảm đi 6 ô so với quy tắc đếm', en: '6 fewer squares than the counting rule' }, feedback: { vi: 'Đếm thêm 6 ô thì kết quả tăng lên chứ không giảm đi.', en: 'Counting 6 extra squares makes the result go up, not down.' } },
+              { text: { vi: 'Vẫn bằng kết quả theo quy tắc đếm', en: 'Same as the counting rule result' }, feedback: { vi: 'Có thêm 6 ô được cộng vào nên kết quả không thể giữ nguyên.', en: '6 extra squares are added, so the result cannot stay the same.' } },
+              { text: { vi: 'Đơn vị sẽ đổi từ cm² sang cm', en: 'The unit changes from cm² to cm' }, feedback: { vi: 'Vẫn là đếm ô vuông nên đơn vị là cm²; chỉ có số ô tăng thêm 6.', en: 'You are still counting squares (cm²); only the count goes up by 6.' } }
             ],
-            explain: { vi: 'Đếm luôn các ô dưới nửa làm diện tích ước lượng bị lớn hơn thực tế nhiều.', en: 'Counting under-half squares overestimates the real leaf area.' } }
+            explain: { vi: 'Đếm luôn 6 ô dưới nửa thì kết quả nhiều hơn 6 ô (6 cm²) so với quy tắc đếm. Quy tắc bỏ ô dưới nửa để bù cho phần trống ở ô quá nửa, giúp mọi người đếm cùng một cách.', en: 'Counting the 6 under-half squares gives 6 squares (6 cm²) more than the counting rule. The rule skips under-half squares to balance the gaps in half+ squares, so everyone counts the same way.' } }
         ]
       },
 
@@ -324,14 +324,14 @@
             explain: { vi: '36 − 15 = 21 (cm²).', en: '36 − 15 = 21 cm².' } },
 
           { id: 's3la-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Trên cùng một cây, ta hái một chiếc lá ở tầng cành râm bên dưới và một chiếc lá ở ngọn nhiều nắng. Khi đặt cả hai lên lưới 1 cm², điều nào thường xảy ra?', en: 'On the same tree, you pick one leaf from a lower shaded branch and one from the sunny top. Placed on a 1 cm² grid, what usually happens?' },
+            prompt: { vi: 'Trên cùng một cây bàng, Mai hái 1 lá ở cành râm phía dưới và 1 lá ở ngọn nhiều nắng. Đếm trên lưới 1 cm²: lá cành râm được 34 cm², lá ngọn nắng được 21 cm² (giả sử). Câu nào đúng với hai lá này?', en: 'On one almond tree, Mai picks 1 leaf from a shaded lower branch and 1 from the sunny top. On a 1 cm² grid: shade leaf 34 cm², sunny leaf 21 cm² (assumed). Which is true for these two leaves?' },
             options: [
-              { text: { vi: 'Lá tầng râm phủ nhiều ô 1 cm² hơn', en: 'The shade leaf covers more 1 cm² squares' }, correct: true, feedback: { vi: 'Đúng! Lá tầng râm rộng hơn để bù lại ánh sáng yếu nên phủ nhiều ô 1 cm² hơn.', en: 'Right! Shaded leaves grow wider to gather scarce light, covering more cm² squares.' } },
-              { text: { vi: 'Hai lá cùng cây nên phủ số ô bằng nhau', en: 'Leaves on one tree cover equal squares' }, feedback: { vi: 'Lá trên cùng một cây vẫn có diện tích khác nhau tuỳ lượng ánh sáng nhận được.', en: 'Leaves on the same tree still vary in area depending on light exposure.' } },
-              { text: { vi: 'Lá ngọn nắng luôn phủ nhiều ô 1 cm² hơn', en: 'Sunny top leaves always cover more squares' }, feedback: { vi: 'Ngoài nắng gắt lá thường nhỏ gọn hơn, còn lá tầng râm rộng hơn để hứng đủ sáng.', en: 'Full-sun leaves are often smaller, while shaded leaves widen to catch enough light.' } },
-              { text: { vi: 'Không đếm được ô vì hai lá cùng một loại', en: 'Cannot count squares on the same species' }, feedback: { vi: 'Đặt từng chiếc lá lên lưới 1 cm² đều ước lượng và so sánh diện tích bình thường.', en: 'Any two leaves can be traced on a 1 cm² grid to compare their areas.' } }
+              { text: { vi: 'Lá cành râm này phủ nhiều hơn 13 ô', en: 'This shade leaf covers 13 more squares' }, correct: true, feedback: { vi: 'Đúng! 34 − 21 = 13 ô. Đây mới là 2 chiếc lá; muốn nói chung cho cả cây phải đo thêm nhiều lá.', en: 'Right! 34 − 21 = 13 squares. That is just 2 leaves; to say it for the whole tree, measure many more leaves.' } },
+              { text: { vi: 'Hai lá cùng cây nên phủ số ô bằng nhau', en: 'Leaves on one tree cover equal squares' }, feedback: { vi: 'Số đo là 34 cm² và 21 cm², không bằng nhau.', en: 'The measurements are 34 cm² and 21 cm², not equal.' } },
+              { text: { vi: 'Mọi lá ở chỗ râm đều to hơn lá ngoài nắng', en: 'Every shade leaf is bigger than sunny ones' }, feedback: { vi: 'Mới đo 2 chiếc lá thì chưa nói được cho mọi lá. Nhiều cây có lá chỗ râm to hơn, nhưng không phải lá nào cũng vậy.', en: 'Two leaves cannot prove it for every leaf. Many plants have bigger shade leaves, but not every leaf.' } },
+              { text: { vi: 'Lá ngọn nắng này phủ nhiều ô hơn', en: 'This sunny leaf covers more squares' }, feedback: { vi: 'Lá ngọn nắng chỉ 21 cm², ít hơn 34 cm² của lá cành râm.', en: 'The sunny leaf is only 21 cm², less than the shade leaf’s 34 cm².' } }
             ],
-            explain: { vi: 'Lá ở tầng cành râm thường có phiến rộng hơn để hứng thêm ánh sáng nên phủ nhiều ô 1 cm² hơn.', en: 'Lower shaded leaves grow wider to catch light, covering more 1 cm² squares.' } }
+            explain: { vi: 'So hai số đo: 34 − 21 = 13 (cm²), nên lá cành râm này phủ nhiều hơn 13 ô. Kết luận chỉ đúng cho hai lá đã đo; nhiều cây có lá chỗ râm rộng hơn để hứng sáng, nhưng phải đo nhiều lá mới nói chung được.', en: 'Compare the two numbers: 34 − 21 = 13 cm², so this shade leaf covers 13 more squares. This is only true for the two leaves measured; many plants grow wider shade leaves to catch light, but you must measure many leaves to say it in general.' } }
         ],
         mission: {
           vi: 'Con hãy nhặt 2 chiếc lá rụng khác loại ngoài sân, đặt lên giấy kẻ ô li (hoặc lưới 1 cm²), đếm ô theo luật quá nửa rồi so xem lá nào lớn hơn bao nhiêu ô nhé.',
@@ -348,7 +348,7 @@
           { id: 's3la-r3', front: { vi: 'Vì sao nhiều cây mọc trong bóng râm có phiến lá to và mỏng?', en: 'Why do many shade plants have wide, thin leaf blades?' },
             back: { vi: 'Để mở rộng bề mặt hứng ánh sáng giúp lá chế tạo đủ thức ăn cho cây.', en: 'To widen the surface catching sunlight so leaves can make enough food.' } },
           { id: 's3la-r4', front: { vi: 'Trên cùng một cây, lá mọc ở tầng cành râm và lá mọc trên ngọn nắng thường khác nhau thế nào về diện tích?', en: 'On the same tree, how do shaded lower leaves and sunny top leaves differ in area?' },
-            back: { vi: 'Lá ở tầng râm thường có diện tích lớn hơn để đón đủ ánh sáng, còn lá ngoài nắng gắt gọn nhỏ hơn.', en: 'Lower shaded leaves usually have larger area to gather enough light, while sunny leaves stay smaller.' } },
+            back: { vi: 'Ở nhiều cây, lá chỗ râm rộng hơn để đón đủ ánh sáng, nhưng không phải lá nào cũng vậy. Phải đo từng lá, ví dụ 34 cm² và 21 cm² (giả sử), rồi mới so.', en: 'On many plants, shaded leaves are wider to catch enough light, but not every leaf. Measure each leaf, e.g. 34 cm² vs 21 cm² (assumed), before comparing.' } },
           { id: 's3la-r5', front: { vi: 'Lá sen nhỏ 48 cm² và lá khế 22 cm². Muốn biết lá sen lớn hơn bao nhiêu cm², ta tính sao?', en: 'A small lotus leaf is 48 cm² and a starfruit leaf is 22 cm². How do you find the difference?' },
             back: { vi: 'Lấy số lớn trừ số bé: 48 − 22 = 26 cm².', en: 'Subtract the smaller area from the larger: 48 − 22 = 26 cm².' } }
         ]

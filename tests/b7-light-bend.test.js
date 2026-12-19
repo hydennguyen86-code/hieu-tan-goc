@@ -143,3 +143,35 @@ test('b7-light-bend: widget meets Rule 44, hides 66° and 125° before solve, ti
   assert.equal(done['check-comp'], true);
   assert.equal(done['check-supp'], true);
 });
+
+test('b7-light-bend: level ground and same-side lean are stated; "two angles summing to 90°" wording; 23, 117, 78, 114', () => {
+  const pq = lesson.steps.practice.questions, aq = lesson.steps.apply.questions;
+  const p2 = pq.find((q) => q.id === 'b7lb-p2');
+  assert.match(p2.prompt.vi, /nền nằm ngang/);
+  assert.match(p2.prompt.vi, /cùng một phía/);
+  assert.match(p2.prompt.en, /level ground/);
+  assert.match(p2.prompt.en, /same side/);
+  assert.match(lesson.steps.apply.intro.vi, /nền nằm ngang/);
+  assert.match(lesson.steps.apply.intro.vi, /cùng một phía/);
+  assert.match(lesson.steps.hook.scenario.vi, /nền nằm ngang/);
+  ['b7lb-p3', 'b7lb-p4', 'b7lb-p5'].forEach((id) => assert.match(pq.find((q) => q.id === id).prompt.vi, /nền (vẫn )?nằm ngang|Nền vẫn nằm ngang/i, id));
+  // "phụ nhau" only appears together with the "tổng 90°" explanation
+  const src = JSON.stringify(lesson.steps);
+  const term = lesson.terms.find((t) => t.vi === 'hai góc phụ nhau');
+  assert.match(term.note.vi, /tổng số đo bằng 90°/);
+  for (let i = src.indexOf('phụ nhau'); i >= 0; i = src.indexOf('phụ nhau', i + 1)) {
+    const near = src.slice(Math.max(0, i - 900), i + 200);
+    assert.match(near, /tổng (số đo bằng )?90°/, near);
+  }
+  assert.ok(!/góc phụ(?! nhau)/.test(src), 'use "hai góc có tổng 90°" instead of "góc phụ"');
+  const hook = lesson.steps.hook;
+  assert.match(hook.options[hook.answer].text.vi, /có tổng 90°/);
+  // figures show the level ground
+  assert.ok(hook.figure.svg.includes('Nền nằm ngang'));
+  assert.ok(pq.find((q) => q.id === 'b7lb-p1').figure.svg.includes('Nền nằm ngang'));
+  assert.equal(pq.find((q) => q.id === 'b7lb-p2').answer, 35 - 12);
+  assert.equal(pq.find((q) => q.id === 'b7lb-p4').answer, 180 - 63);
+  assert.equal(aq.find((q) => q.id === 'b7lb-a1').answer, 90 - 12);
+  assert.equal(aq.find((q) => q.id === 'b7lb-a2').answer, 180 - (90 - 24));
+  assert.deepEqual([23, 117, 78, 114], ['b7lb-p2', 'b7lb-p4'].map((id) => pq.find((q) => q.id === id).answer).concat(['b7lb-a1', 'b7lb-a2'].map((id) => aq.find((q) => q.id === id).answer)));
+});

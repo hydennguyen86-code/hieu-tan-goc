@@ -154,3 +154,30 @@ test('s3-leaf-area: every numeric answer matches formula and links exist', () =>
   assert.ok(linked.includes('s3-plant-parts'));
   assert.ok(linked.includes('m3-perimeter-area'));
 });
+
+test('s3-leaf-area: p5 compares with the counting rule (no claim about true area); a3 uses two concrete assumed measurements', () => {
+  const pq = lesson.steps.practice.questions;
+  const aq = lesson.steps.apply.questions;
+  const p5 = pq.find((q) => q.id === 's3la-p5');
+  const right5 = p5.options.find((o) => o.correct);
+  assert.match(right5.text.vi, /Tăng thêm 6 ô so với quy tắc đếm/);
+  assert.match(right5.text.en, /6 more squares than the counting rule/);
+  const p5raw = JSON.stringify(p5);
+  assert.ok(!/diện tích thật|thực tế|real leaf area|overestimat|too high/.test(p5raw), 'p5 must not assert the true area is exceeded');
+
+  const a3 = aq.find((q) => q.id === 's3la-a3');
+  assert.match(a3.prompt.vi, /34 cm²/);
+  assert.match(a3.prompt.vi, /21 cm²/);
+  assert.match(a3.prompt.vi, /giả sử/);
+  const right3 = a3.options.find((o) => o.correct);
+  assert.match(right3.text.vi, /13 ô/);
+  assert.equal(34 - 21, 13);
+  const overgen = a3.options.find((o) => /Mọi lá/.test(o.text.vi));
+  assert.ok(overgen && !overgen.correct, 'overgeneralisation "every shade leaf" must be a distractor');
+  assert.match(a3.explain.vi, /phải đo nhiều lá/);
+
+  const raw = JSON.stringify(lesson);
+  assert.ok(!/Lá bóng râm to để hứng nắng/.test(raw), 'key point must not claim every shade leaf is big');
+  const r4 = lesson.steps.review.cards.find((c) => c.id === 's3la-r4');
+  assert.match(r4.back.vi, /không phải lá nào cũng vậy/);
+});

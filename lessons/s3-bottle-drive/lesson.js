@@ -275,7 +275,7 @@
             explain: { vi: 'Vì 1 hình bằng 10 vỏ chai nên 6 hình chai biểu thị 6 × 10 = 60 vỏ chai.', en: 'Since 1 icon = 10 bottles, 6 icons represent 6 × 10 = 60 bottles.' } },
 
           { id: 's3bd-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Trong đợt gom tháng sau (giả sử): Lớp 3A gom 175 chai, Lớp 3B gom 140 chai, Lớp 3C gom 120 chai. Lớp 3A gom nhiều hơn Lớp 3C bao nhiêu vỏ chai?', en: 'In next month’s drive (assumed): Class 3A collected 175 bottles, 3B 140, and 3C 120. How many more bottles did 3A collect than 3C?' },
+            prompt: { vi: 'Đây là một đợt gom KHÁC: đợt tháng sau (giả sử). Đợt này Lớp 3A gom 175 chai, Lớp 3B gom 140 chai, Lớp 3C gom 120 chai. Lớp 3A gom nhiều hơn Lớp 3C bao nhiêu vỏ chai?', en: 'This is a DIFFERENT drive: next month’s round (assumed). In this round Class 3A collected 175 bottles, 3B 140, and 3C 120. How many more bottles did 3A collect than 3C?' },
             answer: 55, tolerance: 0, unit: { vi: 'chai', en: 'bottles' },
             commonErrors: [
               { value: 35, feedback: { vi: '175 − 140 = 35 là so 3A với 3B; đề hỏi 3A nhiều hơn 3C (120 chai).', en: '175 − 140 = 35 compares 3A with 3B; compare 3A (175) with 3C (120).' } },
@@ -285,14 +285,14 @@
             explain: { vi: '175 − 120 = 55 (vỏ chai).', en: '175 − 120 = 55 bottles.' } },
 
           { id: 's3bd-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu ở tuần 4, Lớp 3B gom thêm được 30 vỏ chai nữa (tổng 3B từ 140 tăng thêm 30), khi đó lớp nào dẫn đầu trong ba lớp 3A (160), 3B và 3C (120)?', en: 'If Class 3B collects 30 more bottles in week 4 (adding 30 to 140), which class leads among 3A (160), 3B, and 3C (120)?' },
+            prompt: { vi: 'Quay lại đợt gom 4 tuần ở phần Khám phá (không phải đợt tháng sau): 3A gom 160 chai, 3B gom 140 chai, 3C gom 120 chai. Nếu 3B gom thêm 30 vỏ chai nữa, còn 3A và 3C giữ nguyên, thì lớp nào dẫn đầu?', en: 'Go back to the 4-week drive in Explore (not next month’s round): 3A had 160 bottles, 3B 140, 3C 120. If 3B collects 30 more bottles while 3A and 3C stay the same, which class leads?' },
             options: [
               { text: { vi: 'Lớp 3B dẫn đầu với 170 chai', en: 'Class 3B leads with 170 bottles' }, correct: true, feedback: { vi: 'Chính xác! 140 + 30 = 170 vỏ chai, vượt qua Lớp 3A (160 chai).', en: 'Exact! 140 + 30 = 170 bottles, passing Class 3A (160).' } },
               { text: { vi: 'Lớp 3A vẫn dẫn đầu với 160 chai', en: 'Class 3A still leads with 160 bottles' }, feedback: { vi: 'Khi 3B thêm 30 chai thì tổng mới là 170 chai, lớn hơn 160 chai của 3A.', en: 'Adding 30 gives 3B a total of 170, which is more than 3A’s 160.' } },
               { text: { vi: 'Lớp 3A và Lớp 3B bằng nhau', en: 'Classes 3A and 3B are tied' }, feedback: { vi: '140 + 30 = 170, nhiều hơn 160 đúng 10 vỏ chai.', en: '140 + 30 = 170, which is 10 more than 160.' } },
               { text: { vi: 'Lớp 3C dẫn đầu vì 120 nhỏ gọn nhất', en: 'Class 3C leads with 120 bottles' }, feedback: { vi: '120 nhỏ hơn cả 160 và 170.', en: '120 is less than both 160 and 170.' } }
             ],
-            explain: { vi: 'Tổng mới của Lớp 3B là 140 + 30 = 170 chai, nhiều hơn Lớp 3A (160) và Lớp 3C (120).', en: 'Class 3B’s new total is 140 + 30 = 170 bottles, beating 3A (160) and 3C (120).' } }
+            explain: { vi: 'Trong đợt 4 tuần ở phần Khám phá, tổng mới của Lớp 3B là 140 + 30 = 170 chai, nhiều hơn Lớp 3A (160) và Lớp 3C (120). Lưu ý: 170 chỉ dẫn đầu khi so với 160; ở đợt tháng sau 3A có 175 thì 170 chưa dẫn đầu.', en: 'In the 4-week Explore drive, 3B’s new total is 140 + 30 = 170 bottles, more than 3A (160) and 3C (120). Note: 170 leads only against 160; in next month’s round 3A had 175, so 170 would not lead there.' } }
         ]
       },
 

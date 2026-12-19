@@ -50,7 +50,7 @@
   var picConnect = card(
     '<rect x="10" y="10" width="380" height="236" rx="12" fill="#fff" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
     '<rect x="10" y="10" width="380" height="54" rx="10" fill="' + FILL.purple + '"/>' +
-    B(200, 32, 'Văn Miếu – Quốc Tử Giám (giả sử)', 'Temple of Literature (assumed)', 18, PURPLE) +
+    B(200, 32, 'Văn Miếu (giá & giờ giả sử)', 'Temple of Literature: assumed', 18, PURPLE) +
     B(200, 86, 'Mở: 7:30–11:30 · 13:30–17:00', 'Open: 7:30–11:30 · 13:30–17:00', 18, BLUE) +
     B(200, 142, 'Vé người lớn: 30 000 đồng', 'Adult ticket: 30,000 VND', 18, INK) +
     B(200, 198, 'Vé trẻ em: 15 000 đồng', 'Child ticket: 15,000 VND', 18, GREEN), 258);
@@ -59,7 +59,7 @@
   var figApply = card(
     '<rect x="10" y="10" width="380" height="232" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     '<rect x="10" y="10" width="380" height="54" rx="10" fill="' + FILL.blue + '"/>' +
-    B(200, 32, 'Cố đô Hoa Lư (giá & giờ giả sử)', 'Hoa Lu Ancient Capital (assumed)', 18, BLUE) +
+    B(200, 32, 'Cố đô Hoa Lư (giá & giờ giả sử)', 'Hoa Lu Capital: assumed', 18, BLUE) +
     B(200, 88, 'Vé người lớn: 20 000 đồng', 'Adult ticket: 20,000 VND', 18, INK) +
     B(200, 142, 'Vé trẻ em: 10 000 đồng', 'Child ticket: 10,000 VND', 18, GREEN) +
     B(200, 196, 'Vào 8:15 · Ra về 10:10', 'Enter 8:15 · Leave 10:10', 18, ORANGE), 254);
@@ -160,7 +160,7 @@
           { id: 'try-plan', auto: true, text: { vi: 'Thử đổi giờ xuất phát hoặc số vé người lớn, trẻ em.', en: 'Try changing the departure time or ticket group.' } },
           { id: 'check-arrive', auto: true, text: { vi: 'Tính đúng giờ đến khi xuất phát lúc 7:30 (đi 45 phút).', en: 'Find the arrival time when leaving at 7:30 (45-min ride).' } },
           { id: 'check-lunch', auto: true, text: { vi: 'Kiểm tra xem đi lúc 10:55 có trúng giờ nghỉ trưa không.', en: 'Check whether leaving at 10:55 hits the lunch break.' } },
-          { id: 'check-cost', auto: true, text: { vi: 'Tính đúng tổng tiền vé cho 2 người lớn và 2 trẻ em.', en: 'Find the ticket total for 2 adults and 2 children.' } }
+          { id: 'check-cost', auto: true, text: { vi: 'Tính đúng tổng tiền vé cho 1 người lớn và 2 trẻ em.', en: 'Find the ticket total for 1 adult and 2 children.' } }
         ]
       },
 
@@ -228,7 +228,7 @@
           { id: 's3mv-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Bảng giả sử Văn Miếu: mở 7:30–11:30 và 13:30–17:00; vé người lớn 30 000 đ, vé trẻ em 15 000 đ.', en: 'Assumed Temple of Literature board: open 7:30–11:30 and 13:30–17:00; adult 30,000, child 15,000 VND.' }
+              alt: { vi: 'Bảng Văn Miếu với giá và giờ giả sử: mở 7:30–11:30 và 13:30–17:00; vé người lớn 30 000 đ, vé trẻ em 15 000 đ.', en: 'Assumed Temple of Literature board: open 7:30–11:30 and 13:30–17:00; adult 30,000, child 15,000 VND.' }
             },
             prompt: { vi: 'Nhìn bảng Văn Miếu giả sử nối bài Di tích và Đồng hồ. Nhà An có 2 người lớn, 1 trẻ em, đi lúc 13 giờ 00 (xe chạy 45 phút). Câu nào đúng?', en: 'Look at the assumed Temple board linking Landmarks and Time. An’s family (2 adults, 1 child) leaves at 13:00 (45-min ride). Which is true?' },
             options: [
@@ -240,14 +240,14 @@
             explain: { vi: 'Đến lúc 13:45 (đang mở cửa buổi chiều) và tổng vé là 30 000 × 2 + 15 000 = 75 000 đồng.', en: 'They arrive at 13:45 (open) and pay 30,000 × 2 + 15,000 = 75,000 VND.' } },
 
           { id: 's3mv-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Theo bảng giá giả sử trên (người lớn 30 000 đồng, trẻ em 15 000 đồng), nhóm gồm 2 người lớn và 3 trẻ em mua vé hết tất cả bao nhiêu đồng?', en: 'From the assumed prices above (adult 30,000 VND, child 15,000 VND), how much do tickets cost for 2 adults and 3 children?' },
-            answer: 105000, tolerance: 0, unit: { vi: 'đồng', en: 'VND' },
+            prompt: { vi: 'Ở Văn Miếu, giá vé giả sử là: người lớn 30 000 đồng/vé, trẻ em 15 000 đồng/vé. Nhóm gồm 2 người lớn và 2 trẻ em mua vé hết tất cả bao nhiêu đồng?', en: 'At the Temple of Literature, assume tickets cost 30,000 VND per adult and 15,000 VND per child. How much do tickets cost for 2 adults and 2 children?' },
+            answer: 90000, tolerance: 0, unit: { vi: 'đồng', en: 'VND' },
             commonErrors: [
-              { value: 75000, feedback: { vi: '75 000 đ mới tính 1 trẻ em; nhóm có 3 trẻ em (3 × 15 000 = 45 000 đ).', en: '75,000 counts only 1 child; there are 3 children (45,000 VND).' } },
-              { value: 90000, feedback: { vi: '90 000 đ mới tính 2 trẻ em; cộng thêm 1 vé trẻ em 15 000 đ nữa.', en: '90,000 counts only 2 children; add 1 more child ticket (15,000).' } }
+              { value: 75000, feedback: { vi: '75 000 đ mới tính 1 trẻ em; nhóm có 2 trẻ em (2 × 15 000 = 30 000 đ).', en: '75,000 counts only 1 child; there are 2 children (30,000 VND).' } },
+              { value: 60000, feedback: { vi: '60 000 đ mới là 2 vé người lớn; cộng thêm 2 vé trẻ em (30 000 đ) nữa.', en: '60,000 is only the 2 adult tickets; add the 2 child tickets (30,000).' } }
             ],
-            wrongFeedback: { vi: 'Tính 2 vé người lớn (60 000 đ) cộng 3 vé trẻ em (45 000 đ).', en: 'Add 2 adult tickets (60,000) and 3 child tickets (45,000).' },
-            explain: { vi: '30 000 × 2 + 15 000 × 3 = 60 000 + 45 000 = 105 000 (đồng).', en: '30,000 × 2 + 15,000 × 3 = 105,000 VND.' } },
+            wrongFeedback: { vi: 'Tính 2 vé người lớn (60 000 đ) cộng 2 vé trẻ em (30 000 đ).', en: 'Add 2 adult tickets (60,000) and 2 child tickets (30,000).' },
+            explain: { vi: '30 000 × 2 + 15 000 × 2 = 60 000 + 30 000 = 90 000 (đồng).', en: '30,000 × 2 + 15,000 × 2 = 60,000 + 30,000 = 90,000 VND.' } },
 
           { id: 's3mv-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Nam tính 7 giờ 35 phút + 45 phút = 7 giờ 80 phút, rồi đổi ngay thành 8 giờ 10 phút. Nam sai ở đâu?', en: 'Nam calculates 7:35 + 45 min = 7 h 80 min, then writes 8:10. What is Nam’s mistake?' },
@@ -292,7 +292,7 @@
         },
         questions: [
           { id: 's3mv-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Theo bảng giá giả sử trên (người lớn 20 000 đồng, trẻ em 10 000 đồng), gia đình gồm 2 người lớn và 3 trẻ em mua vé hết bao nhiêu đồng?', en: 'From the assumed prices above (adult 20,000, child 10,000 VND), how much do tickets cost for 2 adults and 3 children?' },
+            prompt: { vi: 'Ở Cố đô Hoa Lư, giá vé giả sử là: người lớn 20 000 đồng/vé, trẻ em 10 000 đồng/vé. Gia đình gồm 2 người lớn và 3 trẻ em mua vé hết bao nhiêu đồng?', en: 'At Hoa Lu Ancient Capital, assume tickets cost 20,000 VND per adult and 10,000 VND per child. How much do tickets cost for 2 adults and 3 children?' },
             answer: 70000, tolerance: 0, unit: { vi: 'đồng', en: 'VND' },
             commonErrors: [
               { value: 50000, feedback: { vi: '50 000 đ mới tính 1 trẻ em; gia đình có 3 trẻ em (30 000 đ).', en: '50,000 counts only 1 child; there are 3 children (30,000 VND).' } },

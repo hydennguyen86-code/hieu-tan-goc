@@ -129,3 +129,24 @@ test('b7-height-chart: picConnect dot count (5 An + 5 Chi), numeric answers & li
   assert.ok(linked.includes('b7-growth'));
   assert.ok(linked.includes('m7-data'));
 });
+
+test('b7-height-chart: highest dot = greatest height measured; fastest growth = steepest segment; 27, 6, 9, 28 recomputed', () => {
+  const src = JSON.stringify(lesson);
+  ['tổng chiều cao', 'cộng dồn', 'total height', 'only total height'].forEach((bad) => assert.ok(!src.includes(bad), 'no "total height" wording: ' + bad));
+  const hook = lesson.steps.hook;
+  assert.match(hook.options[hook.answer].text.vi, /chiều cao lớn nhất đã đo/);
+  assert.match(hook.options[hook.answer].text.en, /greatest height measured/);
+  assert.match(hook.reveal.vi, /chiều cao lớn nhất đã đo/);
+  assert.match(hook.reveal.vi, /đoạn dốc nhất/);
+  const r1 = lesson.steps.review.cards.find((c) => c.id === 'b7hc-r1');
+  assert.match(r1.back.vi, /chiều cao lớn nhất đã đo/);
+  const all = lesson.steps.practice.questions.concat(lesson.steps.apply.questions);
+  const byId = Object.fromEntries(all.map((q) => [q.id, q]));
+  const An = [136, 163], Chi = [138, 146, 151, 154, 156], Khoi = [141, 147, 156, 162, 169];
+  const gains = (a) => a.slice(1).map((v, i) => v - a[i]);
+  assert.equal(byId['b7hc-p2'].answer, An[1] - An[0]);
+  assert.equal(byId['b7hc-p4'].answer, Math.max(...gains(Chi)) - Math.min(...gains(Chi)));
+  assert.equal(byId['b7hc-a1'].answer, Math.max(...gains(Khoi)));
+  assert.equal(byId['b7hc-a2'].answer, Khoi[4] - Khoi[0]);
+  assert.deepEqual([27, 6, 9, 28], [byId['b7hc-p2'].answer, byId['b7hc-p4'].answer, byId['b7hc-a1'].answer, byId['b7hc-a2'].answer]);
+});

@@ -1,6 +1,8 @@
 /* b7-light-bend - Cây nghiêng về cửa sổ bao nhiêu độ? (Liên môn KHTN 7 Cảm ứng ở thực vật x Toán 7 Góc).
  * Original text, problems and figures; aligned with KHTN 7 KNTT (Bài 33-35 Cảm ứng) & Toán 7 KNTT (Góc ở vị trí đặc biệt).
  * All stem tilt angles across days are assumed illustrative data (số liệu giả sử), unified as Day 0: 0°, Day 2: 12°, Day 4: 24°, Day 6: 35°.
+ * Assumptions stated to learners: the ground is horizontal (nền nằm ngang) and the plant always leans to the same side (toward the light).
+ * Grade-7 wording: "hai góc có tổng 90°" is used for complementary angles.
  */
 (function (root) {
   'use strict';
@@ -25,6 +27,7 @@
     '<rect x="308" y="86" width="66" height="90" rx="8" fill="' + FILL.yellow + '" stroke="#f59e0b" stroke-width="2"/>' +
     B(341, 126, 'Sáng', 'Light', 18, ORANGE) +
     seg(60, 206, 330, 206, '#475569', 3) +
+    T(26, 176, 'Nền nằm ngang', 'Level ground', { size: 16, weight: 700, fill: '#475569', anchor: 'start' }) +
     '<line x1="170" y1="206" x2="170" y2="88" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,5"/>' +
     seg(170, 206, 236.0, 111.8, GREEN, 6) +
     F(200, 128, '35°', BLUE, 20) +
@@ -42,7 +45,7 @@
   /* Why figure 2: Complementary (90 deg) and supplementary (180 deg) example: 20 + 70 = 90, 70 + 110 = 180 */
   var picAngles = card(
     '<rect x="12" y="12" width="376" height="106" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 40, 'Hai góc phụ nhau (tổng 90°)', 'Complementary angles (sum 90°)', 18, BLUE) +
+    B(200, 40, 'Hai góc có tổng 90° (phụ nhau)', 'Two angles summing to 90°', 18, BLUE) +
     F(200, 98, '20° + 70° = 90°', INK, 20) +
     '<rect x="12" y="130" width="376" height="114" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
     B(200, 158, 'Hai góc kề bù (tổng 180°)', 'Supplementary angles (sum 180°)', 18, PURPLE) +
@@ -55,6 +58,7 @@
     '<rect x="26" y="88" width="66" height="78" rx="8" fill="' + FILL.yellow + '" stroke="#f59e0b" stroke-width="2"/>' +
     B(59, 122, 'Đèn', 'Lamp', 18, ORANGE) +
     seg(108, 194, 360, 194, '#475569', 3) +
+    T(376, 162, 'Nền nằm ngang', 'Level ground', { size: 16, weight: 700, fill: '#475569', anchor: 'end' }) +
     '<line x1="234" y1="194" x2="234" y2="92" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,5"/>' +
     seg(234, 194, 175.3, 107.0, GREEN, 6) +
     F(212, 120, '34°', BLUE, 20) + F(152, 184, '?°', RED, 20), 230);
@@ -80,9 +84,9 @@
     s += cell(10, 100, GREEN) + B(122, 140, 'Hướng sáng dương', 'Phototropism', 18, GREEN) +
       B(122, 196, 'Ngọn cong về sáng', 'Shoot bends to sun', 18, INK) +
       B(122, 252, 'Góc tăng theo ngày', 'Angle grows daily', 18, GREEN);
-    s += cell(245, 100, BLUE) + B(357, 140, 'Hai góc phụ nhau', 'Complementary', 18, BLUE) +
-      B(357, 196, 'Thẳng đứng ⊥ đất', 'Vertical ⊥ ground', 18, INK) +
-      B(357, 252, 'Tổng bằng 90°', 'Sum equals 90°', 18, BLUE);
+    s += cell(245, 100, BLUE) + B(357, 140, 'Hai góc tổng 90°', 'Two angles, sum 90°', 18, BLUE) +
+      B(357, 196, 'Đứng ⊥ nền ngang', 'Vertical ⊥ level', 18, INK) +
+      B(357, 252, '(gọi là phụ nhau)', '(complementary)', 18, BLUE);
     s += cell(10, 322, PURPLE) + B(122, 362, 'Hai góc kề bù', 'Supplementary', 18, PURPLE) +
       B(122, 418, 'Hai phía mặt đất', 'Both ground sides', 18, INK) +
       B(122, 474, 'Tổng bằng 180°', 'Sum equals 180°', 18, PURPLE);
@@ -90,7 +94,7 @@
       B(357, 418, 'Đặt 0° thẳng đứng', 'Align 0° vertical', 18, GREEN) +
       B(357, 474, 'So độ tăng từng đợt', 'Compare angle gains', 18, INK);
     s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(38, 569) + B(258, 572, 'Phụ nhau là 90°, KHÔNG phải 180°!', 'Complementary is 90°, NOT 180°!', 18, RED);
+      cross(38, 569) + B(258, 572, 'Tổng là 90°, KHÔNG phải 180°!', 'The sum is 90°, NOT 180°!', 18, RED);
     return s + '</svg>';
   })();
 
@@ -109,13 +113,13 @@
     version: 1,
     minutes: 25,
     summary: {
-      vi: 'Đặt chậu cây cạnh cửa sổ: làm sao đo góc nghiêng thân cây theo ngày và tính góc phụ, góc kề bù với mặt đất?',
-      en: 'Place a potted plant by a window: how do you track its tilt angle by day and compute its complementary and supplementary ground angles?'
+      vi: 'Đặt chậu cây cạnh cửa sổ trên nền nằm ngang: đo góc nghiêng thân cây theo ngày và tính góc với mặt đất (hai góc có tổng 90°, hai góc kề bù) thế nào?',
+      en: 'Place a potted plant by a window on level ground: how do you track its tilt by day and work out its angles with the ground (two angles summing to 90°, and a supplementary pair)?'
     },
 
     terms: [
       { vi: 'tính hướng sáng dương', en: 'positive phototropism', note: { vi: 'phản ứng sinh trưởng làm ngọn cây uốn cong về phía nguồn ánh sáng', en: 'growth response bending a plant shoot toward a light source' } },
-      { vi: 'hai góc phụ nhau', en: 'complementary angles', note: { vi: 'hai góc có tổng số đo bằng 90°, như góc với phương thẳng đứng và góc với mặt đất', en: 'two angles summing to 90°, such as vertical tilt and ground angle' } },
+      { vi: 'hai góc phụ nhau', en: 'complementary angles', note: { vi: 'hai góc có tổng số đo bằng 90°, như góc với phương thẳng đứng và góc với mặt đất nằm ngang', en: 'two angles whose sum is 90°, such as the tilt from vertical and the angle with level ground' } },
       { vi: 'hai góc kề bù', en: 'supplementary adjacent angles', note: { vi: 'hai góc chung cạnh và hai cạnh ngoài thẳng hàng, có tổng số đo bằng 180°', en: 'two adjacent angles along a straight line summing to 180°' } }
     ],
 
@@ -140,23 +144,23 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Đặt chậu cây đậu cạnh cửa sổ kín gió (giả sử). Sau 6 ngày thân cây nghiêng 35° so với phương thẳng đứng và tạo góc 55° với mặt đất. Bình nhận xét: "Góc với phương thẳng đứng và góc với mặt đất lúc nào cũng bằng nhau!"',
-          en: 'A potted bean sits by a closed window (assumed). After 6 days it tilts 35° from vertical and makes 55° with the ground. Binh says: "The angle with vertical and the angle with the ground are always equal!"'
+          vi: 'Đặt chậu cây đậu trên nền nằm ngang, cạnh cửa sổ kín gió (giả sử). Sau 6 ngày thân cây nghiêng về phía cửa sổ 35° so với phương thẳng đứng và tạo góc 55° với mặt đất. Bình nhận xét: "Góc với phương thẳng đứng và góc với mặt đất lúc nào cũng bằng nhau!"',
+          en: 'A potted bean sits on level ground by a closed window (assumed). After 6 days it leans toward the window, 35° from vertical, making 55° with the ground. Binh says: "The angle with vertical and the angle with the ground are always equal!"'
         },
         figure: {
           svg: figHook,
-          alt: { vi: 'Chậu đậu ngày 6 cạnh cửa sổ bên phải (giả sử): nghiêng 35° so với phương thẳng đứng, tạo góc 55° với mặt đất.', en: 'Day 6 potted bean by right window (assumed): 35° from vertical, 55° with ground.' }
+          alt: { vi: 'Chậu đậu ngày 6 trên nền nằm ngang, cạnh cửa sổ bên phải (giả sử): nghiêng về phía cửa sổ 35° so với phương thẳng đứng, tạo góc 55° với mặt đất.', en: 'Day 6 potted bean on level ground by a right-hand window (assumed): leans toward the window 35° from vertical, 55° with the ground.' }
         },
         prompt: { vi: 'Theo con, nhận xét của Bình đúng hay sai?', en: 'Is Binh’s claim right or wrong?' },
         options: [
           { text: { vi: 'Đúng, vì thân cây thẳng nên chia đều mọi góc quanh gốc', en: 'Right, a straight stem always splits angles equally' } },
-          { text: { vi: 'Sai, hai góc này phụ nhau (tổng 90°), chỉ bằng nhau ở 45°', en: 'Wrong, they are complementary (sum 90°), equal only at 45°' } },
+          { text: { vi: 'Sai, hai góc này có tổng 90°, chỉ bằng nhau ở 45°', en: 'Wrong, the two angles sum to 90°, equal only at 45°' } },
           { text: { vi: 'Sai, hai góc này kề bù nên tổng luôn bằng 180°', en: 'Wrong, they are supplementary and always sum to 180°' } }
         ],
         answer: 1,
         reveal: {
-          vi: '**Sai!** Phương thẳng đứng vuông góc mặt đất (**90°**), nên hai góc phụ nhau: 35° + 55° = 90°. Chúng chỉ bằng nhau khi cây nghiêng đúng 45°.',
-          en: '**Wrong!** Vertical is perpendicular to the ground (**90°**), so the two angles are complementary: 35° + 55° = 90°, equal only at 45°.'
+          vi: '**Sai!** Mặt đất nằm ngang nên phương thẳng đứng vuông góc với nó (**90°**). Vì vậy đây là hai góc có tổng 90° (hai góc phụ nhau): 35° + 55° = 90°. Chúng chỉ bằng nhau khi cây nghiêng đúng 45°.',
+          en: '**Wrong!** The ground is level, so the vertical is perpendicular to it (**90°**). The two angles therefore sum to 90° (complementary): 35° + 55° = 90°, equal only at 45°.'
         }
       },
 
@@ -169,7 +173,7 @@
         tasks: [
           { id: 'try-side', auto: true, text: { vi: 'Đổi cửa sổ sang bên trái để thấy cây đổi chiều nghiêng.', en: 'Move the window to the left to reverse the bend.' } },
           { id: 'try-days', auto: true, text: { vi: 'Chọn ngày thứ 6 để quan sát độ nghiêng tăng dần.', en: 'Select Day 6 to see the tilt grow over time.' } },
-          { id: 'check-comp', auto: true, text: { vi: 'Tính góc giữa thân cây và mặt đất ở ngày thứ 4 (góc phụ của 24°).', en: 'Find the ground angle on Day 4 (complement of 24°).' } },
+          { id: 'check-comp', auto: true, text: { vi: 'Tính góc giữa thân cây và mặt đất ở ngày thứ 4 (góc này và góc 24° có tổng 90°).', en: 'Find the ground angle on Day 4 (it and the 24° tilt sum to 90°).' } },
           { id: 'check-supp', auto: true, text: { vi: 'Tính góc kề bù phía đối diện trên mặt đất ở ngày thứ 6 (kề bù với 55°).', en: 'Find the opposite ground angle on Day 6 (supplement of 55°).' } }
         ]
       },
@@ -183,26 +187,26 @@
           { type: 'chain', title: { vi: 'Đo độ nghiêng hướng sáng và quan hệ góc 90°, 180°', en: 'Measuring phototropism tilt and 90° / 180° angle pairs' }, items: [
             { svg: picPhototropism, alt: { vi: 'Tính hướng sáng dương đẩy ngọn cong về sáng; đo góc nghiêng bằng cách đặt tâm thước ở gốc và vạch 0° theo phương thẳng đứng.', en: 'Positive phototropism bends shoots toward light; measure tilt with protractor centered at base and 0° on vertical.' },
               text: { vi: 'Đặt tâm thước ở gốc, **0° theo phương thẳng đứng** để đo góc nghiêng.', en: 'Place protractor center at the base with **0° on vertical** to read tilt.' } },
-            { svg: picAngles, alt: { vi: 'Hai góc phụ nhau cộng bằng 90° (ví dụ 20° + 70° = 90°); hai góc kề bù cộng bằng 180° (ví dụ 70° + 110° = 180°).', en: 'Complementary angles sum to 90° (e.g. 20° + 70° = 90°); supplementary angles sum to 180° (e.g. 70° + 110° = 180°).' },
-              text: { vi: 'Góc thẳng đứng và góc mặt đất **phụ nhau (90°)**; hai phía mặt đất **kề bù (180°)**.', en: 'Vertical and ground angles are **complementary (90°)**; both ground sides are **supplementary (180°)**.' } }
+            { svg: picAngles, alt: { vi: 'Hai góc có tổng 90° (phụ nhau) (ví dụ 20° + 70° = 90°); hai góc kề bù cộng bằng 180° (ví dụ 70° + 110° = 180°).', en: 'Complementary angles sum to 90° (e.g. 20° + 70° = 90°); supplementary angles sum to 180° (e.g. 70° + 110° = 180°).' },
+              text: { vi: 'Nền nằm ngang: góc nghiêng và góc với mặt đất có **tổng 90°**; hai góc hai phía mặt đất **kề bù (tổng 180°)**.', en: 'Level ground: the tilt and the ground angle **sum to 90°**; the two angles on either side along the ground are **supplementary (sum 180°)**.' } }
           ] },
           { type: 'check', question: { id: 'b7lb-c1', type: 'mcq',
             prompt: { vi: 'Khi đặt thước đo góc ở gốc cây để đo trực tiếp góc nghiêng so với phương thẳng đứng, vạch 0° cần trùng với đường nào?', en: 'When placing a protractor at the stem base to read tilt from vertical directly, which line should 0° align with?' },
             options: [
               { text: { vi: 'Phương thẳng đứng đi qua gốc cây', en: 'The vertical line through the base' }, correct: true, feedback: { vi: 'Chính xác! Căn vạch 0° dọc phương thẳng đứng giúp đọc ngay góc nghiêng của thân cây.', en: 'Exact! Aligning 0° along the vertical lets you read the tilt angle directly.' } },
-              { text: { vi: 'Mặt đất nằm ngang phía cửa sổ', en: 'The horizontal ground toward window' }, feedback: { vi: 'Căn 0° theo mặt đất sẽ đo góc với mặt đất (góc phụ), không phải góc với phương thẳng đứng.', en: 'Aligning 0° on the ground reads the ground angle (complement), not the vertical tilt.' } },
+              { text: { vi: 'Mặt đất nằm ngang phía cửa sổ', en: 'The horizontal ground toward window' }, feedback: { vi: 'Căn 0° theo mặt đất sẽ đo góc với mặt đất (góc còn lại để tổng là 90°), không phải góc với phương thẳng đứng.', en: 'Aligning 0° on the ground reads the ground angle (the one that makes the sum 90°), not the vertical tilt.' } },
               { text: { vi: 'Cạnh khung cửa sổ ở phía xa', en: 'The distant edge of the window frame' }, feedback: { vi: 'Góc nghiêng của thân cây phải lấy mốc ngay tại gốc cây, không căn theo cửa sổ ở xa.', en: 'Tilt must be referenced at the stem base, not a distant window frame.' } },
               { text: { vi: 'Bất kì hướng nào cũng ra cùng số đo', en: 'Any direction gives the same angle' }, feedback: { vi: 'Đổi đường mốc 0° sẽ đổi số đo góc đọc được trên thước.', en: 'Changing the 0° reference line changes the measured angle.' } }
             ],
             explain: { vi: 'Đặt tâm thước tại gốc cây và căn vạch 0° theo phương thẳng đứng để đọc trực tiếp góc nghiêng.', en: 'Center the protractor at the base and align 0° with the vertical line to read the tilt directly.' } } },
           { type: 'callout', kind: 'tip', text: {
-            vi: '**Mẹo tránh nhầm 90° và 180°:** Thẳng đứng và mặt đất tạo góc vuông **90°** (phụ nhau); hai phía trái – phải trên cùng mặt đất tạo góc bẹt **180°** (kề bù).',
-            en: '**Avoid mixing 90° and 180°:** Vertical and ground form a **90°** right angle (complementary); opposite sides along the flat ground form **180°** (supplementary).'
+            vi: '**Mẹo tránh nhầm 90° và 180°:** Nền nằm ngang nên góc nghiêng và góc với mặt đất có tổng **90°**; hai phía trên cùng mặt đất có tổng **180°** (kề bù). Các bài dưới coi cây nghiêng về cùng một phía.',
+            en: '**Avoid mixing 90° and 180°:** The ground is level, so the tilt and the ground angle sum to **90°**; the two sides along the same ground sum to **180°** (supplementary). The questions below assume the plant leans to one same side.'
           } },
           { type: 'check', question: { id: 'b7lb-c2', type: 'mcq',
-            prompt: { vi: 'Thân cây nghiêng 28° so với phương thẳng đứng (giả sử). Góc giữa thân cây và mặt đất phía nghiêng bằng bao nhiêu?', en: 'A stem tilts 28° from vertical (assumed). What is the angle between the stem and the ground on the tilted side?' },
+            prompt: { vi: 'Chậu cây đặt trên nền nằm ngang; thân cây nghiêng 28° so với phương thẳng đứng (giả sử). Góc giữa thân cây và mặt đất phía nghiêng bằng bao nhiêu?', en: 'A pot stands on level ground; the stem tilts 28° from vertical (assumed). What is the angle between the stem and the ground on the tilted side?' },
             options: [
-              { text: { vi: '62°', en: '62°' }, correct: true, feedback: { vi: 'Đúng! Hai góc phụ nhau nên 90° − 28° = 62°.', en: 'Right! Complementary angles give 90° − 28° = 62°.' } },
+              { text: { vi: '62°', en: '62°' }, correct: true, feedback: { vi: 'Đúng! Hai góc này có tổng 90° nên 90° − 28° = 62°.', en: 'Right! The two angles sum to 90°, so 90° − 28° = 62°.' } },
               { text: { vi: '28°', en: '28°' }, feedback: { vi: '28° là góc với phương thẳng đứng; hai góc chỉ bằng nhau khi đúng 45°.', en: '28° is the vertical tilt; the two angles are equal only at 45°.' } },
               { text: { vi: '152°', en: '152°' }, feedback: { vi: '180° − 28° = 152° là lấy nhầm góc bẹt thay vì góc vuông 90°.', en: '180° − 28° = 152° mistakenly uses 180° instead of 90°.' } },
               { text: { vi: '72°', en: '72°' }, feedback: { vi: 'Kiểm lại phép trừ: 90° − 28° = 62° (không phải 72°).', en: 'Check subtraction: 90° − 28° = 62° (not 72°).' } }
@@ -214,14 +218,14 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: tính hướng sáng dương, hai góc phụ nhau 90°, hai góc kề bù 180°, đo góc theo ngày.', en: 'Four-box map: positive phototropism, complementary 90°, supplementary 180°, daily angle tracking.' },
+          alt: { vi: 'Sơ đồ 4 ô: tính hướng sáng dương, hai góc có tổng 90° (phụ nhau), hai góc kề bù 180°, đo góc theo ngày.', en: 'Four-box map: positive phototropism, complementary 90°, supplementary 180°, daily angle tracking.' },
           caption: { vi: 'Tóm tắt cách đo độ nghiêng hướng sáng và các quan hệ góc liên quan.', en: 'Summary of measuring phototropism tilt and related angle pairs.' }
         },
         keyPoints: [
           { svg: kpPhoto, alt: { vi: 'Ngọn cây hướng sáng dương.', en: 'Shoots show positive phototropism.' },
             text: { vi: 'Ngọn cây hướng sáng dương nhờ tế bào phía tối giãn dài nhanh hơn.', en: 'Shoots bend toward light as shaded-side cells elongate faster.' } },
           { svg: kpComp, alt: { vi: 'Góc thẳng đứng + mặt đất = 90°, không nhất thiết bằng nhau.', en: 'Vertical + ground angle = 90°, not necessarily equal.' },
-            text: { vi: 'Hai góc thẳng đứng và mặt đất phụ nhau, không nhất thiết bằng nhau.', en: 'Vertical and ground angles are complementary, not necessarily equal.' } },
+            text: { vi: 'Nền nằm ngang: góc nghiêng và góc với mặt đất có tổng 90°.', en: 'Level ground: the tilt and the ground angle sum to 90°.' } },
           { svg: kpSupp, alt: { vi: 'Hai góc hai phía mặt đất = 180°.', en: 'Both ground-side angles = 180°.' },
             text: { vi: 'Hai góc hai phía thân cây trên mặt đất kề bù nhau (tổng 180°).', en: 'The two ground-side angles on opposite sides are supplementary (180°).' } },
           { svg: kpTurn, alt: { vi: 'Đặt tâm ở gốc, 0° thẳng đứng để theo dõi góc theo ngày.', en: 'Center at base, 0° on vertical to track daily angles.' },
@@ -238,7 +242,7 @@
           { id: 'b7lb-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Đèn bàn bên trái, ngày 5 (giả sử): thân cây nghiêng 34° so với phương thẳng đứng về phía đèn.', en: 'Desk lamp on left, Day 5 (assumed): stem tilts 34° from vertical toward the lamp.' }
+              alt: { vi: 'Đèn bàn bên trái, ngày 5 (giả sử), nền nằm ngang: thân cây nghiêng 34° so với phương thẳng đứng về phía đèn.', en: 'Desk lamp on left, Day 5 (assumed), level ground: stem tilts 34° from vertical toward the lamp.' }
             },
             prompt: { vi: 'Nhìn hình nối bài Cảm ứng và Góc (giả sử). Thân cây nghiêng về phía nào và tạo với mặt đất phía đèn góc bao nhiêu độ?', en: 'Look at the linked diagram (assumed). Which way does the stem tilt, and what angle does it form with the ground on the lamp side?' },
             options: [
@@ -247,10 +251,10 @@
               { text: { vi: 'Tránh xa đèn và góc 56°', en: 'Away from lamp and 56°' }, feedback: { vi: 'Góc 56° đúng, nhưng ngọn cây có tính hướng sáng dương nên nghiêng về phía đèn.', en: '56° is right, but shoots show positive phototropism toward the lamp.' } },
               { text: { vi: 'Về phía đèn và góc 34°', en: 'Toward lamp and 34°' }, feedback: { vi: '34° là góc với phương thẳng đứng; góc với mặt đất là 90° − 34° = 56°.', en: '34° is from vertical; the ground angle is 90° − 34° = 56°.' } }
             ],
-            explain: { vi: 'Ngọn cây hướng về nguồn sáng bên trái và tạo với mặt đất góc phụ 90° − 34° = 56°.', en: 'The shoot bends left toward the lamp, forming a complementary ground angle of 90° − 34° = 56°.' } },
+            explain: { vi: 'Ngọn cây hướng về nguồn sáng bên trái. Nền nằm ngang nên góc với mặt đất và góc nghiêng 34° có tổng 90°: 90° − 34° = 56°.', en: 'The shoot bends left toward the lamp. The ground is level, so the ground angle and the 34° tilt sum to 90°: 90° − 34° = 56°.' } },
 
           { id: 'b7lb-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Theo số liệu chậu đậu (giả sử): ngày thứ 2 thân cây nghiêng 12° so với phương thẳng đứng, đến ngày thứ 6 nghiêng 35°. Trong 4 ngày đó, góc nghiêng tăng thêm bao nhiêu độ?', en: 'Using the assumed bean data: on Day 2 the stem tilts 12° from vertical, and on Day 6 it tilts 35°. By how many degrees did the tilt increase?' },
+            prompt: { vi: 'Theo số liệu chậu đậu (giả sử), chậu đặt trên nền nằm ngang và thân cây luôn nghiêng về cùng một phía (phía cửa sổ): ngày thứ 2 nghiêng 12° so với phương thẳng đứng, ngày thứ 6 nghiêng 35°. Trong 4 ngày đó, góc nghiêng tăng thêm bao nhiêu độ?', en: 'Using the assumed bean data, the pot is on level ground and the stem always leans to the same side (toward the window): on Day 2 it tilts 12° from vertical, on Day 6 it tilts 35°. By how many degrees did the tilt increase?' },
             answer: 23, tolerance: 0, unit: { vi: 'độ', en: '°' },
             commonErrors: [
               { value: 47, feedback: { vi: 'Tìm tăng thêm bao nhiêu thì lấy 35 − 12 = 23°, không cộng.', en: 'Subtract 35 − 12 = 23° to find the increase, do not add.' } }
@@ -259,53 +263,53 @@
             explain: { vi: '35° − 12° = 23°.', en: '35° − 12° = 23°.' } },
 
           { id: 'b7lb-p3', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Thấy thân cây nghiêng 26° so với phương thẳng đứng, Khoa tính góc với mặt đất phía nghiêng là 180° − 26° = 154°. Khoa sai ở đâu?', en: 'Seeing a 26° tilt from vertical, Khoa computes the tilted-side ground angle as 180° − 26° = 154°. What is Khoa’s mistake?' },
+            prompt: { vi: 'Chậu cây trên nền nằm ngang, thân cây nghiêng 26° so với phương thẳng đứng. Khoa tính góc với mặt đất phía nghiêng là 180° − 26° = 154°. Khoa sai ở đâu?', en: 'A pot is on level ground and the stem tilts 26° from vertical. Khoa computes the tilted-side ground angle as 180° − 26° = 154°. What is Khoa’s mistake?' },
             options: [
-              { text: { vi: 'Nhầm góc phụ (90°) thành kề bù (180°)', en: 'Mixed up complementary (90°) and 180°' }, correct: true, feedback: { vi: 'Chính xác! Thẳng đứng vuông góc mặt đất (90°), nên góc đúng phải là 90° − 26° = 64°.', en: 'Exact! Vertical is perpendicular to the ground (90°), so the right angle is 90° − 26° = 64°.' } },
+              { text: { vi: 'Dùng nhầm tổng 180° thay cho tổng 90°', en: 'Used a 180° sum instead of a 90° sum' }, correct: true, feedback: { vi: 'Chính xác! Nền nằm ngang nên phương thẳng đứng vuông góc mặt đất (90°); góc đúng là 90° − 26° = 64°.', en: 'Exact! The ground is level, so the vertical is perpendicular to it (90°); the right answer is 90° − 26° = 64°.' } },
               { text: { vi: 'Khoa trừ nhầm số, đáng lẽ phải ra 164°', en: 'Arithmetic slip; 180 minus 26 is 164°' }, feedback: { vi: '180 − 26 = 154 tính đúng, nhưng sai ngay ở việc chọn tổng 180° thay vì 90°.', en: '180 − 26 = 154 is correct arithmetic; the error is using 180° instead of 90°.' } },
               { text: { vi: 'Phải cộng 180° + 26° mới ra góc mặt đất', en: 'Should add 180° + 26° for ground angle' }, feedback: { vi: 'Góc giữa thân cây và mặt đất phía nghiêng là góc nhọn (< 90°), không thể lớn hơn 180°.', en: 'The tilted-side ground angle is acute (< 90°), never over 180°.' } },
               { text: { vi: 'Khoa đúng vì mặt đất luôn tạo góc 180°', en: 'Khoa is right since ground is 180°' }, feedback: { vi: '180° là tổng hai góc hai phía mặt đất; còn với phương thẳng đứng thì chỉ là 90°.', en: '180° is both sides of the ground; with vertical it is only 90°.' } }
             ],
-            explain: { vi: 'Góc với phương thẳng đứng và góc với mặt đất phụ nhau (tổng 90°), nên phải lấy 90° − 26° = 64°.', en: 'Vertical tilt and ground angle are complementary (sum 90°), giving 90° − 26° = 64°.' } },
+            explain: { vi: 'Góc với phương thẳng đứng và góc với mặt đất nằm ngang là hai góc có tổng 90°, nên phải lấy 90° − 26° = 64°.', en: 'The tilt from vertical and the angle with level ground sum to 90°, giving 90° − 26° = 64°.' } },
 
           { id: 'b7lb-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một nhánh cây tạo với mặt đất phía cửa sổ góc 63° (giả sử). Tính góc kề bù ở phía đối diện giữa nhánh cây và mặt đất (đơn vị độ).', en: 'A plant stem makes a 63° angle with the ground toward the window (assumed). Find the supplementary angle on the opposite side of the ground (in degrees).' },
+            prompt: { vi: 'Trên nền nằm ngang, một nhánh cây tạo với mặt đất phía cửa sổ góc 63° (giả sử). Tính góc kề bù ở phía đối diện giữa nhánh cây và mặt đất (đơn vị độ).', en: 'On level ground, a plant stem makes a 63° angle with the ground toward the window (assumed). Find the supplementary angle on the opposite side of the ground (in degrees).' },
             answer: 117, tolerance: 0, unit: { vi: 'độ', en: '°' },
             commonErrors: [
-              { value: 27, feedback: { vi: '90° − 63° = 27° là góc phụ (với phương thẳng đứng); đề hỏi góc kề bù trên mặt đất (180° − 63°).', en: '90° − 63° = 27° is the complement; here we need the supplement (180° − 63°).' } }
+              { value: 27, feedback: { vi: '90° − 63° = 27° là góc với phương thẳng đứng; đề hỏi góc kề bù trên mặt đất (180° − 63°).', en: '90° − 63° = 27° is the tilt from vertical; here we need the supplement (180° − 63°).' } }
             ],
             wrongFeedback: { vi: 'Hai góc kề bù trên mặt đất cộng bằng 180°, nên lấy 180 − 63.', en: 'Supplementary ground angles sum to 180°, so compute 180 − 63.' },
             explain: { vi: '180° − 63° = 117°.', en: '180° − 63° = 117°.' } },
 
           { id: 'b7lb-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu sau 2 ngày nữa, góc nghiêng của thân cây so với phương thẳng đứng tăng thêm 8°, thì góc giữa thân cây và mặt đất phía cửa sổ thay đổi thế nào?', en: 'If two days later the stem’s tilt from vertical increases by 8°, how does the angle between the stem and the window-side ground change?' },
+            prompt: { vi: 'Nền vẫn nằm ngang và cây vẫn nghiêng về phía cửa sổ. Nếu sau 2 ngày nữa, góc nghiêng của thân cây so với phương thẳng đứng tăng thêm 8°, thì góc giữa thân cây và mặt đất phía cửa sổ thay đổi thế nào?', en: 'The ground is still level and the plant still leans toward the window. If two days later the stem’s tilt from vertical increases by 8°, how does the angle between the stem and the window-side ground change?' },
             options: [
-              { text: { vi: 'Giảm đi đúng 8°', en: 'Decreases by exactly 8°' }, correct: true, feedback: { vi: 'Đúng! Vì tổng hai góc phụ nhau luôn là 90°, góc này tăng 8° thì góc kia giảm 8°.', en: 'Right! Since complementary angles always sum to 90°, adding 8° to one subtracts 8° from the other.' } },
+              { text: { vi: 'Giảm đi đúng 8°', en: 'Decreases by exactly 8°' }, correct: true, feedback: { vi: 'Đúng! Hai góc này luôn có tổng 90°, nên góc này tăng 8° thì góc kia giảm 8°.', en: 'Right! The two angles always sum to 90°, so adding 8° to one takes 8° from the other.' } },
               { text: { vi: 'Tăng thêm đúng 8°', en: 'Increases by exactly 8°' }, feedback: { vi: 'Nếu cả hai góc cùng tăng 8° thì tổng sẽ vượt quá 90°.', en: 'If both angles increased by 8°, their sum would exceed 90°.' } },
               { text: { vi: 'Không thay đổi gì', en: 'Stays completely unchanged' }, feedback: { vi: 'Thân cây nghiêng thấp xuống gần mặt đất hơn nên góc với mặt đất phải nhỏ lại.', en: 'Leaning closer to the ground makes the ground angle smaller.' } },
               { text: { vi: 'Giảm đi đúng 16°', en: 'Decreases by exactly 16°' }, feedback: { vi: 'Tổng không đổi 90° nên mức giảm đúng bằng mức tăng 8°, không phải gấp đôi.', en: 'With a fixed 90° sum, the decrease equals 8°, not double.' } }
             ],
-            explain: { vi: 'Hai góc phụ nhau có tổng không đổi 90°, nên góc nghiêng tăng 8° thì góc với mặt đất giảm 8°.', en: 'Complementary angles have a constant 90° sum, so an 8° tilt increase causes an 8° ground-angle decrease.' } }
+            explain: { vi: 'Góc nghiêng và góc với mặt đất luôn có tổng 90°, nên góc nghiêng tăng 8° thì góc với mặt đất giảm 8°.', en: 'The tilt and the ground angle always sum to 90°, so an 8° tilt increase causes an 8° ground-angle decrease.' } }
         ]
       },
 
       apply: {
         intro: {
-          vi: 'Quan sát bảng theo dõi góc nghiêng giả sử của chậu đậu non trong 6 ngày trên hình rồi trả lời 3 câu hỏi.',
-          en: 'Read the assumed 6-day tilt log of a bean seedling above and answer 3 questions.'
+          vi: 'Quan sát bảng theo dõi góc nghiêng giả sử của chậu đậu non trong 6 ngày trên hình rồi trả lời 3 câu hỏi. Chậu đặt trên nền nằm ngang và cây luôn nghiêng về cùng một phía (phía cửa sổ).',
+          en: 'Read the assumed 6-day tilt log of a bean seedling above and answer 3 questions. The pot stands on level ground and the plant always leans to the same side (toward the window).'
         },
         figure: {
           svg: figApply,
-          alt: { vi: 'Bảng đo góc nghiêng đậu non so với phương thẳng đứng (giả sử): Ngày 0: 0°, Ngày 2: 12°, Ngày 4: 24°, Ngày 6: 35°.', en: 'Assumed bean tilt from vertical: Day 0: 0°, Day 2: 12°, Day 4: 24°, Day 6: 35°.' }
+          alt: { vi: 'Bảng đo góc nghiêng đậu non so với phương thẳng đứng (giả sử, nền nằm ngang, cây nghiêng về cùng một phía): Ngày 0: 0°, Ngày 2: 12°, Ngày 4: 24°, Ngày 6: 35°.', en: 'Assumed bean tilt from vertical: Day 0: 0°, Day 2: 12°, Day 4: 24°, Day 6: 35°.' }
         },
         questions: [
           { id: 'b7lb-a1', type: 'numeric', kind: 'real-world',
             prompt: { vi: 'Theo bảng trên, ở ngày thứ 2 thân cây nghiêng 12° so với phương thẳng đứng. Góc giữa thân cây và mặt đất phía cửa sổ là bao nhiêu độ?', en: 'From the table above, on Day 2 the stem tilts 12° from vertical. What is the angle between the stem and the ground on the window side?' },
             answer: 78, tolerance: 0, unit: { vi: 'độ', en: '°' },
             commonErrors: [
-              { value: 168, feedback: { vi: '180° − 12° = 168° là trừ nhầm từ 180°; góc với mặt đất phụ với 12° nên lấy 90° − 12°.', en: '180° − 12° = 168° uses 180° by mistake; subtract from 90° instead.' } }
+              { value: 168, feedback: { vi: '180° − 12° = 168° là trừ nhầm từ 180°; góc với mặt đất và góc 12° có tổng 90° nên lấy 90° − 12°.', en: '180° − 12° = 168° uses 180° by mistake; subtract from 90° instead.' } }
             ],
-            wrongFeedback: { vi: 'Hai góc phụ nhau cộng bằng 90°: lấy 90 − 12.', en: 'Complementary angles sum to 90°: compute 90 − 12.' },
+            wrongFeedback: { vi: 'Góc nghiêng và góc với mặt đất có tổng 90°: lấy 90 − 12.', en: 'The tilt and the ground angle sum to 90°: compute 90 − 12.' },
             explain: { vi: '90° − 12° = 78°.', en: '90° − 12° = 78°.' } },
 
           { id: 'b7lb-a2', type: 'numeric', kind: 'real-world',
@@ -338,12 +342,12 @@
           { id: 'b7lb-r1', front: { vi: 'Khi thân cây mọc thẳng đứng (góc nghiêng 0°), góc giữa thân cây và mặt đất hai bên bằng bao nhiêu?', en: 'When a stem stands straight up (0° tilt), what angle does it make with the ground on each side?' },
             back: { vi: 'Cả hai bên đều tạo góc vuông 90° với mặt đất.', en: 'Both sides form a 90° right angle with the ground.' } },
           { id: 'b7lb-r2', front: { vi: 'Thân cây nghiêng 18° so với phương thẳng đứng thì tạo với mặt đất phía nghiêng góc bao nhiêu?', en: 'If a stem tilts 18° from vertical, what angle does it make with the ground on that side?' },
-            back: { vi: 'Hai góc phụ nhau (tổng 90°) nên góc với mặt đất là 90° − 18° = 72°.', en: 'They are complementary (sum 90°), so the ground angle is 90° − 18° = 72°.' } },
+            back: { vi: 'Với nền nằm ngang, hai góc này có tổng 90° nên góc với mặt đất là 90° − 18° = 72°.', en: 'On level ground the two angles sum to 90°, so the ground angle is 90° − 18° = 72°.' } },
           { id: 'b7lb-r3', front: { vi: 'Góc giữa thân cây và mặt đất phía cửa sổ là 72°. Góc kề bù phía đối diện là bao nhiêu?', en: 'If the window-side ground angle is 72°, what is the opposite supplementary angle?' },
             back: { vi: 'Hai góc kề bù cộng bằng 180° nên 180° − 72° = 108°.', en: 'Supplementary angles sum to 180°, so 180° − 72° = 108°.' } },
           { id: 'b7lb-r4', front: { vi: 'Biết góc nghiêng so với phương thẳng đứng là 20°, tính nhanh góc tù phía đối diện trên mặt đất thế nào?', en: 'Given a 20° tilt from vertical, how do you quickly find the opposite obtuse ground angle?' },
-            back: { vi: 'Lấy 90° + 20° = 110° (hoặc tính góc phụ 70° rồi lấy 180° − 70° = 110°).', en: 'Compute 90° + 20° = 110° (or complement 70°, then 180° − 70° = 110°).' } },
-          { id: 'b7lb-r5', front: { vi: 'Ngày 1 thân cây nghiêng 10°, ngày 5 nghiêng 29° (giả sử). Độ nghiêng tăng thêm bao nhiêu độ?', en: 'A stem tilts 10° on Day 1 and 29° on Day 5 (assumed). By how many degrees did the tilt grow?' },
+            back: { vi: 'Lấy 90° + 20° = 110° (hoặc tính góc phía nghiêng 90° − 20° = 70° rồi lấy 180° − 70° = 110°).', en: 'Compute 90° + 20° = 110° (or the tilted-side angle 90° − 20° = 70°, then 180° − 70° = 110°).' } },
+          { id: 'b7lb-r5', front: { vi: 'Cây nghiêng về cùng một phía: ngày 1 nghiêng 10°, ngày 5 nghiêng 29° so với phương thẳng đứng (giả sử). Độ nghiêng tăng thêm bao nhiêu độ?', en: 'A stem leans to the same side: 10° from vertical on Day 1 and 29° on Day 5 (assumed). By how many degrees did the tilt grow?' },
             back: { vi: '29° − 10° = 19°.', en: '29° − 10° = 19°.' } }
         ]
       }

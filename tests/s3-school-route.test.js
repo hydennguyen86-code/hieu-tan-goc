@@ -108,6 +108,14 @@ test('s3-school-route: recompute numeric answers, picConnect scale ratio (Rule 4
   assert.ok(lenV > lenH, '380 m leg must be drawn longer than 260 m leg');
   assert.ok(Math.abs(lenV / lenH - 380 / 260) < 0.02, 'picConnect scale ratio matches 380/260');
 
+  // The "Trường/School" label must clear the English title line "Map (↑ North · assumed)" (reviewer: labels touched)
+  const enTitleY = Number(p1Svg.match(/<text class="en"[^>]*y="(\d+)"[^>]*>Map \(/)[1]);
+  const schoolViY = Number(p1Svg.match(/<text class="vi"[^>]*y="(\d+)"[^>]*>Trường</)[1]);
+  assert.ok(schoolViY - 18 - enTitleY >= 24, 'at least 24 px between EN title baseline and top of "Trường" label');
+  const vb = Number(p1Svg.match(/viewBox="0 0 400 (\d+)"/)[1]);
+  const maxY = Math.max(...[...p1Svg.matchAll(/ y="(\d+)"/g)].map((x) => Number(x[1])));
+  assert.ok(maxY < vb - 6, 'all labels stay inside the card');
+
   const hookSvg = lesson.steps.hook.figure.svg;
   assert.ok(hookSvg.includes('250 + 350 m') && hookSvg.includes('300 + 400 m'));
   const applySvg = lesson.steps.apply.figure.svg;

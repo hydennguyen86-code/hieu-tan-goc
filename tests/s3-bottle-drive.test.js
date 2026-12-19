@@ -132,3 +132,22 @@ test('s3-bottle-drive: picConnect bottle count matches 5+3+4=12 (Rule 42), numer
   assert.ok(linked.includes('s3-community-action'));
   assert.ok(linked.includes('m3-data-compare'));
 });
+
+test('s3-bottle-drive: p4 (other round, 3A 175) and p5 (Explore round, 3A 160) keep consistent data', () => {
+  const qs = lesson.steps.practice.questions;
+  const p4 = qs.find((q) => q.id === 's3bd-p4');
+  const p5 = qs.find((q) => q.id === 's3bd-p5');
+  assert.match(p4.prompt.vi, /đợt gom KHÁC/);
+  assert.match(p4.prompt.en, /DIFFERENT drive/);
+  assert.match(p5.prompt.vi, /Khám phá/);
+  assert.match(p5.prompt.vi, /3A gom 160/);
+  assert.ok(!/175/.test(p5.prompt.vi + p5.prompt.en), 'p5 must not use the next-month 175 figure');
+  const right = p5.options.find((o) => o.correct);
+  assert.match(right.text.vi, /3B dẫn đầu với 170/);
+  // 170 leads only if 3A has 160 (from the Explore widget data)
+  assert.equal(m.total('3A'), 160);
+  assert.equal(m.total('3B'), 140);
+  assert.ok(m.total('3B') + 30 > m.total('3A'), '170 leads only against 160');
+  assert.ok(!(m.total('3B') + 30 > 175), '170 would not lead against 175');
+  assert.match(p5.explain.vi, /chỉ dẫn đầu khi so với 160/);
+});

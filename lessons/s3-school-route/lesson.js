@@ -47,14 +47,15 @@
     B(200, 158, 'Cộng từng đoạn ra tổng đường', 'Add each leg for total length', 18, BLUE) +
     B(200, 208, 'Ưu tiên vỉa hè & đèn tín hiệu', 'Prefer sidewalks & crossings', 18, GREEN), 258);
 
-  /* Connect figure: Home -> West 260 m (78 px) -> North 380 m (114 px) -> School (exact 0.3 px/m scale) */
+  /* Connect figure: Home -> West 260 m (78 px) -> North 380 m (114 px) -> School (exact 0.3 px/m scale).
+   * The map sits 34 px below the title so the "Trường/School" label clears the English title line. */
   var picConnect = card(
-    '<rect x="12" y="12" width="376" height="214" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    '<rect x="12" y="12" width="376" height="248" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(200, 38, 'Sơ đồ (↑ Bắc · giả sử)', 'Map (↑ North · assumed)', 18, BLUE) +
-    seg(244, 186, 166, 186, BLUE, 4) + seg(166, 186, 166, 72, GREEN, 4) +
-    '<circle cx="244" cy="186" r="7" fill="' + BLUE + '"/><circle cx="166" cy="72" r="7" fill="' + GREEN + '"/>' +
-    B(296, 178, 'Nhà', 'Home', 18, BLUE) + B(234, 70, 'Trường', 'School', 18, GREEN) +
-    F(205, 210, '260 m', BLUE, 19) + F(116, 134, '380 m', GREEN, 19), 238);
+    seg(244, 220, 166, 220, BLUE, 4) + seg(166, 220, 166, 106, GREEN, 4) +
+    '<circle cx="244" cy="220" r="7" fill="' + BLUE + '"/><circle cx="166" cy="106" r="7" fill="' + GREEN + '"/>' +
+    B(296, 212, 'Nhà', 'Home', 18, BLUE) + B(234, 104, 'Trường', 'School', 18, GREEN) +
+    F(205, 244, '260 m', BLUE, 19) + F(116, 168, '380 m', GREEN, 19), 272);
 
   /* Apply figure: Lan's 2 routes (assumed): Route 1 Bus station 480 + 460 m vs Route 2 Library 620 + 500 m */
   var figApply = card(

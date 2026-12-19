@@ -17,6 +17,7 @@
   ];
 
   // M1: removed 2a1k (75 000 d) preset so widget does not leak s3mv-p1
+  // check-cost uses 1 adult + 2 children (60 000 d) so it does not pre-solve s3mv-p2 (2 + 2 = 90 000 d)
   var GROUPS = [
     { key: '1a1k', adults: 1, kids: 1, vi: '1 người lớn, 1 trẻ em', en: '1 adult, 1 child' },
     { key: '2a2k', adults: 2, kids: 2, vi: '2 người lớn, 2 trẻ em', en: '2 adults, 2 children' },
@@ -46,7 +47,7 @@
   function check(task, answer) {
     if (task === 'check-arrive') return answer === '8:15';
     if (task === 'check-lunch') return answer === 'closed';
-    if (task === 'check-cost') return Number(answer) === ticketTotal(2, 2);
+    if (task === 'check-cost') return Number(answer) === ticketTotal(1, 2);
     return false;
   }
 
@@ -104,7 +105,7 @@
       var open = isOpen(arr.h, arr.m);
       var cost = ticketTotal(grp.adults, grp.kids);
       var canShowArrive = (slot.key === '7:30' && state.solvedArrive) || (slot.key === '10:55' && state.solvedLunch) || (slot.key === '13:15' && state.solvedArrive && state.solvedLunch);
-      var canShowCost = state.solvedCost && grp.key === '2a2k';
+      var canShowCost = state.solvedCost && grp.key === '1a2k';
 
       ui.clear(slotRow);
       DEPART_SLOTS.forEach(function (s) {
@@ -206,23 +207,23 @@
       });
 
       ui.clear(q3Row);
-      q3Row.appendChild(ui.bi({ vi: '3) Tổng tiền vé cho 2 người lớn và 2 trẻ em?', en: '3) Ticket total for 2 adults and 2 children?' }, 'span'));
+      q3Row.appendChild(ui.bi({ vi: '3) Tổng tiền vé cho 1 người lớn và 2 trẻ em?', en: '3) Ticket total for 1 adult and 2 children?' }, 'span'));
       [
-        { v: 80000, vi: '80 000 đ', en: '80,000 d' },
-        { v: 90000, vi: '90 000 đ', en: '90,000 d' },
-        { v: 110000, vi: '110 000 đ', en: '110,000 d' }
+        { v: 45000, vi: '45 000 đ', en: '45,000 d' },
+        { v: 60000, vi: '60 000 đ', en: '60,000 d' },
+        { v: 70000, vi: '70 000 đ', en: '70,000 d' }
       ].forEach(function (o) {
         q3Row.appendChild(ui.h('button', {
           type: 'button',
-          class: 'kl-btn' + (state.solvedCost && o.v === 90000 ? ' is-on' : ''),
+          class: 'kl-btn' + (state.solvedCost && o.v === 60000 ? ' is-on' : ''),
           onclick: function () {
             if (check('check-cost', o.v)) {
               state.solvedCost = true;
-              state.groupKey = '2a2k';
-              state.msg = { vi: 'Chuẩn! 2 vé lớn (60 000 đ) + 2 vé trẻ em (30 000 đ) = 90 000 đồng.', en: 'Spot on! 2 adults (60,000) + 2 children (30,000) = 90,000 VND.' };
+              state.groupKey = '1a2k';
+              state.msg = { vi: 'Chuẩn! 1 vé lớn (30 000 đ) + 2 vé trẻ em (30 000 đ) = 60 000 đồng.', en: 'Spot on! 1 adult (30,000) + 2 children (30,000) = 60,000 VND.' };
               api.done('check-cost');
             } else {
-              state.msg = { vi: 'Tính riêng 2 vé người lớn (mỗi vé 30 000 đ) và 2 vé trẻ em (mỗi vé 15 000 đ) rồi cộng lại.', en: 'Find 2 adult tickets (30,000 each) and 2 child tickets (15,000 each), then add.' };
+              state.msg = { vi: 'Tính 1 vé người lớn (30 000 đ) và 2 vé trẻ em (mỗi vé 15 000 đ) rồi cộng lại.', en: 'Find 1 adult ticket (30,000) and 2 child tickets (15,000 each), then add.' };
             }
             render();
           }

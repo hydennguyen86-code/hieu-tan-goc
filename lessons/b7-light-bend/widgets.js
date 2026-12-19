@@ -166,8 +166,8 @@
 
       if (hideComp) {
         readout.appendChild(ui.bi({
-          vi: 'Ngày thứ 4: thân cây nghiêng 24° so với phương thẳng đứng. Hãy tính góc phụ (với mặt đất) ở Nhiệm vụ 1 nhé.',
-          en: 'Day 4: stem tilts 24° from vertical. Compute its complementary ground angle in Task 1.'
+          vi: 'Ngày thứ 4: thân cây nghiêng 24° so với phương thẳng đứng. Hãy tính góc với mặt đất nằm ngang (hai góc có tổng 90°) ở Nhiệm vụ 1 nhé.',
+          en: 'Day 4: stem tilts 24° from vertical. Work out the angle with the level ground (the two sum to 90°) in Task 1.'
         }));
       } else if (hideSupp) {
         readout.appendChild(ui.bi({
@@ -204,10 +204,10 @@
           onclick: () => {
             if (check({ kind: 'comp', day: 4 }, v)) {
               compSolved = true;
-              q1Msg = { vi: 'Đúng! Hai góc phụ nhau cộng bằng 90° nên 90° − 24° = 66°.', en: 'Right! Complementary angles sum to 90°, so 90° − 24° = 66°.' };
+              q1Msg = { vi: 'Đúng! Hai góc này có tổng 90° nên 90° − 24° = 66°.', en: 'Right! The two angles sum to 90°, so 90° − 24° = 66°.' };
               done('check-comp');
             } else {
-              q1Msg = { vi: 'Phương thẳng đứng vuông góc mặt đất (90°); lấy 90° trừ 24° nhé.', en: 'Vertical is perpendicular to the ground (90°); subtract 24° from 90°.' };
+              q1Msg = { vi: 'Mặt đất nằm ngang nên phương thẳng đứng vuông góc với nó (90°); lấy 90° trừ 24° nhé.', en: 'The ground is level, so the vertical is perpendicular to it (90°); subtract 24° from 90°.' };
             }
             render();
           }

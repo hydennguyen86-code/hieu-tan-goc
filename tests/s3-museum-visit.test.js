@@ -80,7 +80,9 @@ test('s3-museum-visit: model computes arrival, opening status, and ticket totals
   assert.equal(m.ticketTotal(1, 3), 75000);
   assert.equal(m.check('check-arrive', '8:15'), true);
   assert.equal(m.check('check-lunch', 'closed'), true);
-  assert.equal(m.check('check-cost', 90000), true);
+  assert.equal(m.ticketTotal(1, 2), 60000);
+  assert.equal(m.check('check-cost', 60000), true);
+  assert.equal(m.check('check-cost', 90000), false, 'widget must not pre-solve s3mv-p2 (2 adults + 2 children)');
 });
 
 test('s3-museum-visit: widget hides arrival & total initially (Rule 31), font >= 18, no Grade-3 banned symbols (Rule 43)', () => {
@@ -104,13 +106,13 @@ test('s3-museum-visit: widget hides arrival & total initially (Rule 31), font >=
   assert.ok(readout.textContent.includes('? giờ ? phút'), 'initial readout hides arrival');
   assert.ok(readout.textContent.includes('? đồng'), 'initial readout hides total cost');
   assert.ok(!readout.textContent.includes('8:15'), 'must not leak 8:15 initially');
-  assert.ok(!readout.textContent.includes('90'), 'must not leak 90,000 initially');
+  assert.ok(!readout.textContent.includes('60 000'), 'must not leak 60,000 initially');
 
   const btns = findAll(host, (n) => n.tagName === 'BUTTON');
   btns[1].click(); // 10:55
   btns.find((b) => b.textContent.includes('8 giờ 15')).click();
   btns.find((b) => b.textContent.includes('Trúng giờ nghỉ trưa')).click();
-  btns.find((b) => b.textContent.includes('90 000')).click();
+  btns.find((b) => b.textContent.includes('60 000')).click();
 
   assert.equal(done['try-plan'], true);
   assert.equal(done['check-arrive'], true);
@@ -121,7 +123,15 @@ test('s3-museum-visit: widget hides arrival & total initially (Rule 31), font >=
 test('s3-museum-visit: numeric answers match formulas, no Grade-3 banned symbols, links exist', () => {
   const all = lesson.steps.practice.questions.concat(lesson.steps.apply.questions);
   const byId = Object.fromEntries(all.map((q) => [q.id, q]));
-  assert.equal(byId['s3mv-p2'].answer, 2 * 30000 + 3 * 15000);
+  assert.equal(byId['s3mv-p2'].answer, 2 * 30000 + 2 * 15000);
+  assert.equal(byId['s3mv-p2'].answer, 90000);
+  assert.match(byId['s3mv-p2'].prompt.vi, /Văn Miếu, giá vé giả sử/);
+  assert.match(byId['s3mv-a1'].prompt.vi, /Hoa Lư, giá vé giả sử/);
+  all.filter((q) => q.type === 'numeric').forEach((q) => {
+    assert.ok(q.answer <= 100000, q.id + ' answer must stay within 100 000 (Toán 3)');
+    (q.commonErrors || []).forEach((e) => assert.ok(e.value <= 100000, q.id + ' distractor within 100 000'));
+  });
+  assert.ok(!/105 000|105,000/.test(JSON.stringify(lesson)), 'no 105 000 left');
   assert.equal(byId['s3mv-p4'].answer, 100000 - (2 * 30000 + 5000));
   assert.equal(byId['s3mv-a1'].answer, 2 * 20000 + 3 * 10000);
   assert.equal(byId['s3mv-a2'].answer, (10 * 60 + 10) - (8 * 60 + 15));

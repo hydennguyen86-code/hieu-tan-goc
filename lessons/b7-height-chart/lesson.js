@@ -32,8 +32,8 @@
   /* Why figure 1: Height of dot vs Slope of segment */
   var picSlope = card(
     '<rect x="12" y="12" width="376" height="104" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 38, 'Vị trí chấm = tổng chiều cao lúc đó', 'Dot height = total height then', 18, BLUE) +
-    B(200, 86, 'Tuổi lớn hơn thì chấm nằm cao hơn', 'Older age sits higher on the chart', 18, INK) +
+    B(200, 38, 'Vị trí chấm = chiều cao đo lúc đó', 'Dot height = height measured then', 18, BLUE) +
+    B(200, 86, 'Chấm cao nhất = chiều cao lớn nhất', 'Highest dot = greatest height measured', 18, INK) +
     '<rect x="12" y="128" width="376" height="104" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
     B(200, 154, 'Độ dốc đoạn = tốc độ lớn mỗi năm', 'Segment slope = yearly growth rate', 18, GREEN) +
     B(200, 202, 'Tuổi dậy thì thường tạo đoạn dốc', 'Puberty often creates steeper climb', 18, INK), 246);
@@ -105,7 +105,7 @@
 
   /* Key point cards (Grade 7: <= 14 words) */
   var kpSlope = card(B(200, 64, 'Đoạn dốc nhất chỉ năm lớn nhanh nhất', 'Steepest segment marks fastest growth', 18, BLUE) +
-    B(200, 134, 'Chấm cao nhất chỉ là tổng chiều cao', 'Highest dot is only total height', 18, INK), 210);
+    B(200, 134, 'Chấm cao nhất: chiều cao lớn nhất đã đo', 'Highest dot: greatest height measured', 18, INK), 210);
   var kpAxis = card(B(200, 64, 'Luôn kiểm tra thang chia trục tung', 'Always check the vertical axis scale', 18, RED) +
     B(200, 134, 'Đọc hiệu số cm thật giữa hai mốc', 'Read the real cm gap between ages', 18, INK), 210);
   var kpPace = card(B(200, 64, 'Mỗi bạn bước vào dậy thì lúc khác nhau', 'Puberty timing differs for each person', 18, PURPLE) +
@@ -160,12 +160,12 @@
         options: [
           { text: { vi: 'Đúng, chấm nằm cao nhất luôn là năm lớn nhanh nhất', en: 'Yes, the highest dot is always the fastest growth year' } },
           { text: { vi: 'Đúng, vì chiều cao 160 cm lớn hơn 145 cm rất nhiều', en: 'Yes, because 160 cm is much taller than 145 cm' } },
-          { text: { vi: 'Sai, chấm cao nhất chỉ là tổng chiều cao', en: 'No, highest dot is only total height' } }
+          { text: { vi: 'Sai, chấm cao nhất cho biết chiều cao lớn nhất đã đo', en: 'No, the highest dot shows the greatest height measured' } }
         ],
         answer: 2,
         reveal: {
-          vi: '**Sai rồi!** Chấm `160 cm` chỉ là chiều cao cộng dồn lúc 15 tuổi (tăng `+2 cm`). Muốn biết năm nào lớn nhanh nhất phải nhìn **đoạn dốc nhất** (`10 → 11 tuổi`, tăng tới `+11 cm`)!',
-          en: '**Not right!** The `160 cm` dot is only total height at age 15 (`+2 cm`). Fastest growth shows up as the **steepest segment** (`age 10 → 11`, `+11 cm`)!'
+          vi: '**Sai rồi!** Chấm `160 cm` cho biết **chiều cao lớn nhất đã đo** (lúc 15 tuổi), nhưng năm 14 → 15 chỉ tăng `+2 cm`. "Cao nhất" khác "tăng nhanh nhất": muốn biết năm nào lớn nhanh nhất phải nhìn **đoạn dốc nhất** (`10 → 11 tuổi`, tăng tới `+11 cm`)!',
+          en: '**Not right!** The `160 cm` dot shows the **greatest height measured** (at age 15), but age 14 → 15 adds only `+2 cm`. "Highest" is not "fastest growth": the fastest year is the **steepest segment** (`age 10 → 11`, `+11 cm`)!'
         }
       },
 
@@ -189,7 +189,7 @@
             en: 'Height line graphs highlight puberty growth spurts when you read segment slope rather than dot height and remember that each person grows on their own schedule.'
           } },
           { type: 'chain', title: { vi: 'Độ dốc đoạn thẳng và nhịp sinh trưởng riêng', en: 'Segment slope and individual growth pace' }, items: [
-            { svg: picSlope, alt: { vi: 'Vị trí chấm là tổng chiều cao; độ dốc đoạn thẳng là tốc độ tăng mỗi năm.', en: 'Dot height shows total height; segment slope shows yearly growth speed.' },
+            { svg: picSlope, alt: { vi: 'Vị trí chấm là chiều cao đo lúc đó, chấm cao nhất là chiều cao lớn nhất đã đo; độ dốc đoạn thẳng là tốc độ tăng mỗi năm.', en: 'Dot height is the height measured then, the highest dot is the greatest height measured; segment slope shows yearly growth speed.' },
               text: { vi: 'Mỗi mốc cách nhau 1 năm nên đoạn nào nghiêng dốc hơn nghĩa là năm đó cơ thể **sinh trưởng nhanh hơn**.', en: 'With 1-year steps, a steeper segment means **faster growth** that year.' } },
             { svg: picPubertyPace, alt: { vi: 'Nam và Hùng cùng 12 tuổi, Nam đang cao hơn. Câu hỏi: lúc 15 tuổi ai cao hơn?', en: 'Nam and Hung are both 12 and Nam is taller now. Question: who is taller at 15?' },
               text: { vi: 'Biểu đồ hôm nay cho biết ai cao hơn **bây giờ**. Còn sau này thì sao? Con nghĩ rồi trả lời ở câu dưới.', en: 'Today\'s graph shows who is taller **now**. What about later? Think, then answer below.' } }
@@ -209,7 +209,7 @@
               { text: { vi: 'Mỗi người dậy thì vào tuổi khác nhau', en: 'People hit puberty at different ages' }, correct: true, feedback: { vi: 'Đúng! Nam có thể lớn vọt sớm ở tuổi 11–12, còn Hùng lớn vọt muộn hơn ở tuổi 13–15.', en: 'Right! Nam may spurt early at 11–12 while Hung spurts later at 13–15.' } },
               { text: { vi: 'Vì từ 12 đến 16 tuổi cơ thể không cao thêm nữa', en: 'Because human bodies stop growing after age 12' }, feedback: { vi: 'Giai đoạn 12–16 tuổi vẫn là thời kỳ tăng chiều cao mạnh ở nhiều bạn.', en: 'Ages 12–16 are often peak growth years for many teens.' } },
               { text: { vi: 'Vì biểu đồ đoạn thẳng luôn đổi vị trí hai bạn', en: 'Because line graphs always swap two people around' }, feedback: { vi: 'Không phải lúc nào cũng đổi, nhưng hoàn toàn có thể đổi nếu nhịp dậy thì khác nhau.', en: 'They do not always swap, yet they easily can when growth spurts occur at different ages.' } },
-              { text: { vi: 'Vì chiều cao của Nam sẽ giảm đi theo từng năm', en: 'Because Nam’s total height will shrink every year' }, feedback: { vi: 'Nam vẫn tăng chiều cao nhưng chậm lại, còn Hùng có thể tăng nhanh hơn trong giai đoạn sau.', en: 'Nam keeps growing more slowly while Hung may grow faster later.' } }
+              { text: { vi: 'Vì chiều cao của Nam sẽ giảm đi theo từng năm', en: 'Because Nam’s height will shrink every year' }, feedback: { vi: 'Nam vẫn tăng chiều cao nhưng chậm lại, còn Hùng có thể tăng nhanh hơn trong giai đoạn sau.', en: 'Nam keeps growing more slowly while Hung may grow faster later.' } }
             ],
             explain: { vi: 'Nhịp sinh trưởng và thời điểm dậy thì khác nhau ở từng người nên thứ tự chiều cao ở tuổi 12 có thể thay đổi sau vài năm.', en: 'Growth timing differs per individual, so height order at age 12 can shift in later years.' } } },
           { type: 'callout', kind: 'tip', text: {
@@ -226,8 +226,8 @@
           caption: { vi: 'Tóm tắt đọc biểu đồ chiều cao theo tuổi và đặc điểm sinh trưởng tuổi dậy thì.', en: 'Summary of height line graphs and puberty growth patterns.' }
         },
         keyPoints: [
-          { svg: kpSlope, alt: { vi: 'Đoạn dốc nhất chỉ năm lớn nhanh nhất; chấm cao nhất chỉ là tổng chiều cao.', en: 'Steepest segment means fastest growth; highest dot is total height.' },
-            text: { vi: 'Đoạn dốc nhất chỉ năm lớn nhanh nhất, không phải chấm cao nhất.', en: 'The steepest segment shows fastest growth, not the highest dot.' } },
+          { svg: kpSlope, alt: { vi: 'Đoạn dốc nhất chỉ năm lớn nhanh nhất; chấm cao nhất cho biết chiều cao lớn nhất đã đo.', en: 'Steepest segment means fastest growth; the highest dot shows the greatest height measured.' },
+            text: { vi: 'Chấm cao nhất: chiều cao lớn nhất; đoạn dốc nhất: năm lớn nhanh nhất.', en: 'Highest dot: greatest height measured; steepest segment: fastest-growth year.' } },
           { svg: kpAxis, alt: { vi: 'Luôn kiểm tra thang chia trục tung và đọc hiệu số cm thật.', en: 'Always check the y-axis scale and read real cm differences.' },
             text: { vi: 'Luôn kiểm tra thang trục tung và đọc đúng số cm thật.', en: 'Always check the y-axis scale and read actual cm values.' } },
           { svg: kpPace, alt: { vi: 'Mỗi bạn bước vào giai đoạn lớn vọt dậy thì ở tuổi khác nhau.', en: 'Each person enters the puberty growth spurt at a different age.' },
@@ -348,7 +348,7 @@
       review: {
         cards: [
           { id: 'b7hc-r1', front: { vi: 'Trên biểu đồ chiều cao theo từng năm, "chấm cao nhất" và "đoạn dốc nhất" khác nhau thế nào?', en: 'On a yearly height graph, how do the "highest dot" and "steepest segment" differ?' },
-            back: { vi: 'Chấm cao nhất là tổng chiều cao lớn nhất; đoạn dốc nhất là năm có mức tăng chiều cao (cm) nhanh nhất.', en: 'The highest dot is total height; the steepest segment is the year with the largest cm gain.' } },
+            back: { vi: 'Chấm cao nhất cho biết chiều cao lớn nhất đã đo; đoạn dốc nhất là năm có mức tăng chiều cao (cm) lớn nhất, tức tăng nhanh nhất.', en: 'The highest dot shows the greatest height measured; the steepest segment is the year with the largest cm gain, i.e. the fastest growth.' } },
           { id: 'b7hc-r2', front: { vi: 'Trên biểu đồ 2 đường chiều cao, hai đường cắt nhau cho ta biết điều gì?', en: 'On a two-line height graph, what does it mean when the two lines cross?' },
             back: { vi: 'Tại tuổi đó hai bạn cao bằng nhau, và sau đó bạn vốn thấp hơn đã vượt lên cao hơn.', en: 'At that age both students are the same height, and the shorter one overtakes the other.' } },
           { id: 'b7hc-r3', front: { vi: 'Nếu một bạn 11 tuổi thấp hơn bạn cùng lớp thì sau tuổi dậy thì có chắc chắn vẫn thấp hơn không?', en: 'If a student is shorter at age 11, will they definitely stay shorter after puberty?' },
