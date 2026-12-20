@@ -19,7 +19,7 @@ function setup() {
 
 const GRADE_SPECS = [
   { grade: 6, course: 'sinhhoc6', expectedLessons: 13, expectedSkills: 29, minClusters: 3 },
-  { grade: 7, course: 'sinhhoc7', expectedLessons: 17, expectedSkills: null, minClusters: 1 },
+  { grade: 7, course: 'sinhhoc7', expectedLessons: 18, expectedSkills: null, minClusters: 1 },
   { grade: 8, course: 'sinhhoc8', expectedLessons: 19, expectedSkills: 57, minClusters: 19 },
   { grade: 9, course: 'sinhhoc9', expectedLessons: 10, expectedSkills: 20, minClusters: 1 }
 ];

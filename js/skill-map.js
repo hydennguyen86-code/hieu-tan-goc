@@ -32,6 +32,8 @@
     S('p7-shadow', 'p7-light-shadow', 'giải thích vùng tối và bóng', 'explaining shadows', 'c-source c-band p-point p-screen p-dark p-band p-height a-eclipse a-noon a-own'),
     S('p7-reflect-law', 'p7-reflection', 'dùng định luật phản xạ ánh sáng', 'using the law of reflection', 'c-angle p-eye-arrow p-surface p-turn p-straight p-diffuse-law a-wet-road p7-ref-apply-corner-mirror a-reflect-type-sort'),
     S('p7-mirror', 'p7-reflection', 'xác định ảnh qua gương phẳng', 'locating images in a plane mirror', 'c-screen p-mirror-point p-image-facts p-step a-full a-ambulance a-own'),
+    S('p7-ma-count', 'p7-mirror-angles', 'đếm số ảnh qua hai gương ghép góc', 'counting images in two angled mirrors', 'p7ma-w1 p7ma-p1 p7ma-p2 p7ma-p4 p7ma-a2 p7ma-a3'),
+    S('p7-ma-flip', 'p7-mirror-angles', 'ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song', 'flipped or not after odd/even reflections, parallel mirrors', 'p7ma-p3 p7ma-p5 p7ma-p6 p7ma-a1 p7ma-a4'),
     S('p7-ps-path', 'p7-periscope', 'vẽ đường tia qua kính tiềm vọng hai gương song song', 'tracing the ray through a two-mirror periscope', 'p7ps-c2 p7ps-p1 p7ps-p5 p7ps-a1 p7ps-a3'),
     S('p7-ps-tilt', 'p7-periscope', 'gương lệch x° thì tia lệch 2x°', 'a mirror off by x° tilts the ray by 2x°', 'p7ps-c1 p7ps-p2 p7ps-p3 p7ps-p4 p7ps-a2'),
     S('p7-tb-cone', 'p7-truck-blindspot', 'dựng vùng nhìn thấy qua gương từ ảnh của mắt', 'building a mirror\'s field of view from the eye\'s image', 'p7tb-c1 p7tb-p1 p7tb-p2 p7tb-p5'),
@@ -222,7 +224,7 @@
     /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-te-expr': 'p7-te-expr-de1 p7-te-expr-de2', 'p7-te-value': 'p7-te-value-de1 p7-te-value-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
     'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2', 'p7-nm-threshold': 'p7-nm-threshold-de1 p7-nm-threshold-de2', 'p7-nm-graph': 'p7-nm-graph-de1 p7-nm-graph-de2' }),
-    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-tb-cone': 'p7-tb-cone-de1 p7-tb-cone-de2', 'p7-tb-safe': 'p7-tb-safe-de1 p7-tb-safe-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2' }),
+    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-tb-cone': 'p7-tb-cone-de1 p7-tb-cone-de2', 'p7-tb-safe': 'p7-tb-safe-de1 p7-tb-safe-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2', 'p7-ma-count': 'p7-ma-count-de1 p7-ma-count-de2', 'p7-ma-flip': 'p7-ma-flip-de1 p7-ma-flip-de2'}),
     'luyen-on-ly7-tu': T({ 'p7-cw-compass': 'p7-cw-compass-de1 p7-cw-compass-de2', 'p7-cw-triangle': 'p7-cw-triangle-de1 p7-cw-triangle-de2', 'p7-et-ratio': 'p7-et-ratio-de1 p7-et-ratio-de2', 'p7-et-limits': 'p7-et-limits-de1 p7-et-limits-de2', 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
 
@@ -808,6 +810,8 @@
     S('p6-es-renew', 'p6-energy-saving', 'năng lượng tái tạo và tiết kiệm năng lượng', 'renewable energy and saving energy', 'p6es-w2 p6es-p1 p6es-a1 p6es-a2 p6es-a3'),
     S('p6-ss-sun', 'p6-sun-solar-system', 'chuyển động nhìn thấy của Mặt Trời, thiên thể', 'apparent motion of the Sun, celestial bodies', 'p6ss-p1 p6ss-p2 p6ss-a1 p6ss-a2'),
     S('p6-ss-system', 'p6-sun-solar-system', 'Hệ Mặt Trời và Ngân Hà', 'the Solar System and the Milky Way', 'p6ss-w1 p6ss-w2 p6ss-p3 p6ss-p4 p6ss-p5 p6ss-p6 p6ss-a3'),
+    S('p6-sn-find', 'p6-star-north', 'tìm sao Bắc Cực và xác định hướng Bắc', 'finding Polaris and true north', 'p6sn-w1 p6sn-p3 p6sn-p5 p6sn-p6 p6sn-a1 p6sn-a4'),
+    S('p6-sn-height', 'p6-star-north', 'đo độ cao góc bằng nắm tay, liên hệ vĩ độ', 'measuring altitude with a fist and linking it to latitude', 'p6sn-p1 p6sn-p2 p6sn-p4 p6sn-a2 p6sn-a3'),
     S('p6-is-science', 'p6-intro-safety', 'khoa học tự nhiên, vật sống và vật không sống', 'natural science, living and non-living things', 'p6is-c1 p6is-p1 p6is-p2 p6is-p5 p6is-a3'),
     S('p6-is-safety', 'p6-intro-safety', 'an toàn trong phòng thực hành', 'lab safety', 'p6is-p3 p6is-p4 p6is-p6 p6is-a1 p6is-a2 p6is-a4'),
     S('p6-mm-magnifier', 'p6-magnifier-microscope', 'dùng và bảo quản kính lúp', 'using and caring for a magnifier', 'p6mm-c1 p6mm-p6 p6mm-a1 p6mm-a4'),
