@@ -157,7 +157,9 @@
   function skill(id) { return KL.today && KL.today.skill ? KL.today.skill(id) : null; }
   function linksOf(lesson) {
     var L = KL.lessons && KL.lessons[lesson], s = L && L.steps && L.steps.summary;
-    return (s && s.links) || [];
+    if (s && s.links) return s.links;
+    var M = KL.lessonMeta && KL.lessonMeta[lesson];
+    return (M && M.links) || [];
   }
   function noteBetween(a, b) {
     var x = linksOf(a).filter(function (l) { return l.lesson === b && l.note; })[0] || linksOf(b).filter(function (l) { return l.lesson === a && l.note; })[0];

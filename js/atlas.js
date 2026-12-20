@@ -6,7 +6,9 @@
 
   function links(id) {
     var steps = KL.lessons[id] && KL.lessons[id].steps;
-    return steps && steps.summary && steps.summary.links || [];
+    if (steps && steps.summary && steps.summary.links) return steps.summary.links;
+    var M = KL.lessonMeta && KL.lessonMeta[id];
+    return (M && M.links) || [];
   }
 
   function connections(p, id) {

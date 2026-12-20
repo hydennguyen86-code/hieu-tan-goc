@@ -77,3 +77,57 @@ test('B7b: 331-lesson parity between eager (KL.lessons loaded) and lazy (KL.less
   const oaL = Array.from(lazy.KL.mastery.openAnswers(pLazy, 5)).map(x => ({ lesson: x.lesson, qid: x.q.id, text: x.open.text }));
   assert.deepEqual(oaL, oaE, 'mastery.openAnswers must match 100% with 0 lessons loaded');
 });
+
+test('D1: guard.radar(), skillGraph.edges(), mastery.isUnlocked(), and rewards badges match 100% between eager and lazy (0 lessons loaded)', () => {
+  const { pathScripts } = require('./helpers');
+  const eager = load({ lessons: true });
+  eager.run('lessons/meta.js');
+  pathScripts().forEach(eager.run);
+  eager.run('js/skill-graph.js');
+  eager.run('js/rewards.js');
+
+  const lazy = load({ lessons: false });
+  lazy.run('lessons/meta.js');
+  pathScripts().forEach(lazy.run);
+  lazy.run('js/skill-graph.js');
+  lazy.run('js/rewards.js');
+
+  const pE = eager.KL.store.createProfile('Radar E', 7);
+  const pL = lazy.KL.store.createProfile('Radar L', 7);
+  const now = new Date('2026-12-20T10:00:00Z');
+
+  // Seed answers across 10 lessons to populate guard.radar() and badges
+  eager.KL.nodeOrder.slice(0, 10).forEach((id) => {
+    const L = eager.KL.lessons[id];
+    const qs = eager.KL.mastery.scoredQuestions(L);
+    for (const p of [pE, pL]) {
+      p.lessons[id] = { status: 'done', passed: true, best: 1, stepsDone: eager.KL.STEPS.slice(), checks: {}, answers: {}, history: {}, tasks: {} };
+      qs.forEach((q, qi) => {
+        const rec = { first: qi % 3 !== 0, tries: 1, done: true, at: now.toISOString() };
+        p.lessons[id].answers[q.id] = rec;
+        p.lessons[id].history[q.id] = { first: rec.first, at: rec.at };
+      });
+    }
+  });
+
+  // 1. guard.radar() parity
+  const rE = JSON.parse(JSON.stringify(eager.KL.guard.radar(pE, now)));
+  const rL = JSON.parse(JSON.stringify(lazy.KL.guard.radar(pL, now)));
+  assert.deepEqual(rL, rE, 'guard.radar() must match 100% with 0 lessons loaded');
+
+  // 2. skillGraph.edges() parity (including bilingual why explanations!)
+  const eE = JSON.parse(JSON.stringify(eager.KL.skillGraph.edges()));
+  const eL = JSON.parse(JSON.stringify(lazy.KL.skillGraph.edges()));
+  assert.equal(eL.length, eE.length);
+  assert.deepEqual(eL, eE, 'skillGraph.edges() must match 100% with 0 lessons loaded');
+
+  // 3. mastery.isUnlocked() across all 331 lessons
+  for (const id of eager.KL.nodeOrder) {
+    assert.equal(lazy.KL.mastery.isUnlocked(pL, id), eager.KL.mastery.isUnlocked(pE, id), id + ': isUnlocked mismatch');
+  }
+
+  // 4. rewards.week() parity
+  const wE = JSON.parse(JSON.stringify(eager.KL.rewards.week(pE, now)));
+  const wL = JSON.parse(JSON.stringify(lazy.KL.rewards.week(pL, now)));
+  assert.deepEqual(wL, wE, 'rewards.week() must match 100% with 0 lessons loaded');
+});
