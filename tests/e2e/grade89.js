@@ -26,7 +26,7 @@ const DRIVERS = Object.assign({}, require('../../scratchpad/sonnet-e2e/drivers.j
   ...fs.readdirSync(__dirname).filter((f) => /^drivers-[\w-]+\.js$/.test(f)).sort().map((f) => require('./' + f)));   // drivers-89, -3, -7, -6, -9 …
 /* grades 8 and 9 by default; --grade=3, 6, 7 or 9 (or a list) runs those grades the same way */
 const GRADES = GRADE ? GRADE.split(',').map(Number) : [8, 9];
-const OUT = process.env.SHOTS || path.join(L.ROOT, 'docs', 'screenshots');
+const OUT = L.shotsDir('grade89');
 const MIN_PX = 14;
 
 function check(cond, msg) { if (!cond) throw new Error(msg); }
