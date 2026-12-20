@@ -51,8 +51,19 @@ async function pickProfile(page, id) {
   await page.waitForSelector('.home');
 }
 
+let _defaultShotsDir = null;
+/** Output directory for screenshots/reports: honors SHOTS env var (CI/custom), else per-run dir outside worktree. */
+function shotsDir(label) {
+  if (process.env.SHOTS) return process.env.SHOTS;
+  if (!_defaultShotsDir) {
+    const outMgr = require(path.join(ROOT, 'tools', 'test-output'));
+    _defaultShotsDir = outMgr.createRunDir({ label: label || 'e2e' }).runDir;
+  }
+  return _defaultShotsDir;
+}
+
 async function shot(page, name) {
-  const dir = process.env.SHOTS || path.join(ROOT, 'docs', 'screenshots');
+  const dir = shotsDir('e2e');
   fs.mkdirSync(dir, { recursive: true });
   // full-page captures repeat sticky elements mid-page, so pin the header and hide toasts just for the picture
   const tag = await page.addStyleTag({ content: '.header{position:static!important}.toasts{display:none!important}' });
@@ -275,4 +286,4 @@ async function forward(url, init, tries = 4) {
     catch (e) { if (!again || i >= tries) throw e; await new Promise((r) => setTimeout(r, 150 * i)); }
   }
 }
-module.exports = { nextQuestion, reveal, forward, wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };
+module.exports = { nextQuestion, reveal, forward, wrongNumber, enterParent, passGate, ackRead, clickOpt, liveVariant, ROOT, VIEWPORTS, open, pickProfile, shot, shotsDir, assertNoHScroll, next, waitStep, answer, runLesson, requirePlaywright, browserType };

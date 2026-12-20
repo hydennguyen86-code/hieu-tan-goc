@@ -60,7 +60,7 @@ async function mapShot(page, name) {
 }
 /** Picture of one block only (the parents' page holds every course of every child). */
 async function blockShot(page, sel, name) {
-  const fs = require('fs'), dir = process.env.SHOTS || path.join(L.ROOT, 'docs', 'screenshots');
+  const fs = require('fs'), dir = L.shotsDir('skill-graph');
   fs.mkdirSync(dir, { recursive: true });
   await page.locator(sel).screenshot({ path: path.join(dir, name + '.png'), animations: 'disabled' });
 }
