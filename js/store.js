@@ -417,7 +417,7 @@
       store._lastRaw = effective;
       store._lastDiskAt = remote.updatedAt || store._lastDiskAt;
       store._baseline = clone(remote);
-      store._listeners.slice().forEach(function (fn) { try { fn(store.state); } catch (e) { /* ignore */ } });
+      store._listeners.slice().forEach(function (fn) { try { fn(store.state, { remoteTab: true }); } catch (e) { /* ignore */ } });
       return true;
     },
 
@@ -480,7 +480,7 @@
         if (bc) { try { bc.postMessage({ tabId: TAB_ID, at: store.state.updatedAt }); } catch (e) { /* ignore */ } }
       }
       store.persistent = ok;
-      store._listeners.slice().forEach(function (fn) { try { fn(store.state); } catch (e) { /* ignore */ } });
+      store._listeners.slice().forEach(function (fn) { try { fn(store.state, { remoteTab: false }); } catch (e) { /* ignore */ } });
       return ok;
     },
 

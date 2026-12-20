@@ -294,8 +294,8 @@ test('D6.1-claude: receiving tab keeps disk updatedAt, notifies listeners, and p
   KL.store.save();
   const p7Ref = KL.store.profile('p7');
 
-  let notified = 0;
-  KL.store.onChange(() => { notified++; });
+  let notified = 0, lastMeta = null;
+  KL.store.onChange((_, meta) => { notified++; lastMeta = meta; });
 
   // Other tab updates ONLY p3's m3-mul-div (leaves p7 and p3's m3-clock untouched)
   const other = JSON.parse(mem['kl.v1']);
@@ -309,6 +309,7 @@ test('D6.1-claude: receiving tab keeps disk updatedAt, notifies listeners, and p
   assert.equal(KL.store._syncFromRaw(mem['kl.v1']), true);
   assert.equal(KL.store.state.updatedAt, '2026-12-20T12:34:56.789Z', 'receiving tab updatedAt must match disk (no false gold-sync conflict)');
   assert.equal(notified, 1, '_syncFromRaw must notify listeners');
+  assert.equal(lastMeta && lastMeta.remoteTab, true, '_syncFromRaw must pass { remoteTab: true } so gold-sync skips duplicate PUT');
   assert.equal(KL.store.profile('p7'), p7Ref, 'unchanged profile p7 must keep object identity');
   assert.equal(KL.store.profile('p3').lessons['m3-clock'], recKeep, 'unchanged lesson m3-clock must keep object identity');
 });
