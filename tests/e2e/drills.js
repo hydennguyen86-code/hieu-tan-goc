@@ -20,7 +20,7 @@ const L = require('./lib');
     await L.pickProfile(page, profile);
     current = profile;
   }
-  const sets = await page.evaluate((c) => KL.drillSets[c].map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })), course);
+  const sets = await page.evaluate((c) => KL.drillSets[c].map((id) => ({ id, n: 0 })), course);  // n is read after the set opens: sets load lazily (B6), groups are empty before
   assert.equal(sets.length, total, course + ' drill sets');
   for (let k = 0; k < sets.length; k++) {
     const set = sets[k];
@@ -31,6 +31,8 @@ const L = require('./lib');
     const link = page.locator('[data-act="open-drill"][data-exam="' + set.id + '"]');
     await link.scrollIntoViewIfNeeded(); await link.click();
     await page.waitForSelector('[data-view="semester-review"][data-exam="' + set.id + '"]');
+    set.n = await page.evaluate((id) => KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0), set.id);
+    assert.ok(set.n > 0, set.id + ' has questions once opened');
     assert.equal(await page.getAttribute('[data-subject-tab="' + course + '"]', 'aria-current'), 'page', 'the ' + course + ' tab stays marked on a drill page');
     const qs = page.locator('[data-semester-question]');
     assert.equal(await qs.count(), set.n, set.id + ' question count');
