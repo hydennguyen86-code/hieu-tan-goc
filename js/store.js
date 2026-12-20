@@ -100,6 +100,239 @@
     return out;
   }
 
+  /* ---------- Cross-tab 3-way merge & synchronization (D6.1) ---------- */
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function choose3(b, l, r) {
+    if (same(l, r) || same(b, r)) return l;
+    if (same(b, l)) return r;
+    return l;
+  }
+  function mergeMap3(b, l, r, nested) {
+    b = b || {}; l = l || {}; r = r || {};
+    var out = {}, keys = {};
+    Object.keys(b).concat(Object.keys(l), Object.keys(r)).forEach(function (k) { keys[k] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      var bv = b[k], lv = l[k], rv = r[k], v;
+      if (same(lv, rv) || same(bv, rv)) v = lv;
+      else if (same(bv, lv)) v = rv;
+      else if (nested && lv && rv && typeof lv === 'object' && typeof rv === 'object' && !Array.isArray(lv) && !Array.isArray(rv)) {
+        v = nested(bv || {}, lv, rv, k);
+      } else v = lv;
+      if (v !== undefined) out[k] = v;
+    });
+    return out;
+  }
+  var STATUS_RANK = { 'new': 0, started: 1, in_progress: 1, done: 2 };
+  function mergeLessonRec(b, l, r) {
+    b = b || newLessonRec();
+    var ls = STATUS_RANK[l.status] || 0, rs = STATUS_RANK[r.status] || 0;
+    // When one side is 'done' and the other isn't, start from the 'done' record to preserve completion fields (score, completedAt, etc.)
+    var out = clone(rs > ls ? r : l);
+    // stepsDone: union when both progressed, preserving canonical order
+    var stepSet = {}, mergedSteps = [];
+    (l.stepsDone || []).concat(r.stepsDone || []).forEach(function (s) {
+      if (!stepSet[s]) { stepSet[s] = 1; mergedSteps.push(s); }
+    });
+    if (Array.isArray(KL.STEPS)) {
+      mergedSteps.sort(function (a, c) {
+        var ia = KL.STEPS.indexOf(a), ic = KL.STEPS.indexOf(c);
+        return (ia < 0 ? 99 : ia) - (ic < 0 ? 99 : ic);
+      });
+    }
+    out.stepsDone = mergedSteps;
+    ['answers', 'history', 'checks', 'tasks'].forEach(function (k) {
+      out[k] = mergeMap3(b[k], l[k], r[k]);
+    });
+    out.hook = choose3(b.hook, l.hook, r.hook);
+    out.status = rs > ls ? r.status : l.status;
+    out.passed = !!(l.passed || r.passed);
+    out.best = Math.max(Number(l.best) || 0, Number(r.best) || 0);
+    if ('runs' in l || 'runs' in r) out.runs = Math.max(Number(l.runs) || 0, Number(r.runs) || 0);
+    if (l.completedAt || r.completedAt) {
+      if (l.completedAt && r.completedAt) out.completedAt = String(l.completedAt) >= String(r.completedAt) ? l.completedAt : r.completedAt;
+      else out.completedAt = l.completedAt || r.completedAt;
+    }
+    return out;
+  }
+  function logDayMatches(ev, dayKey) {
+    if (!ev || !ev.t) return false;
+    try { return KL.util.dayKey(new Date(String(ev.t))) === dayKey; } catch (e) { return false; }
+  }
+  function newLogEvents(bLog, xLog, dayKey, type) {
+    var bSet = {};
+    (Array.isArray(bLog) ? bLog : []).forEach(function (e) { bSet[JSON.stringify(e)] = 1; });
+    var out = [];
+    (Array.isArray(xLog) ? xLog : []).forEach(function (e) {
+      if (e && e.type === type && logDayMatches(e, dayKey) && !bSet[JSON.stringify(e)]) out.push(e);
+    });
+    return out;
+  }
+  function addedCategoryItems(b, x, field) {
+    var out = {};
+    if (field === 'steps') {
+      var bl = b.lessons || {}, xl = x.lessons || {};
+      Object.keys(xl).forEach(function (lid) {
+        var bs = (bl[lid] && bl[lid].stepsDone) || [];
+        var xs = (xl[lid] && xl[lid].stepsDone) || [];
+        xs.forEach(function (st) { if (bs.indexOf(st) < 0) out[lid + ':' + st] = 1; });
+      });
+    } else if (field === 'lessons') {
+      var bl2 = b.lessons || {}, xl2 = x.lessons || {};
+      Object.keys(xl2).forEach(function (lid) {
+        if (xl2[lid] && xl2[lid].status === 'done' && !(bl2[lid] && bl2[lid].status === 'done')) out[lid] = 1;
+      });
+    } else if (field === 'reviews') {
+      var bc = b.cards || {}, xc = x.cards || {};
+      Object.keys(xc).forEach(function (cid) {
+        var bs2 = (bc[cid] && bc[cid].seen) || 0, xs2 = (xc[cid] && xc[cid].seen) || 0;
+        if (xs2 > bs2) out[cid] = xs2 - bs2;
+      });
+    }
+    return out;
+  }
+  function mergeDays3(bProf, lProf, rProf) {
+    var b = bProf.days || {}, l = lProf.days || {}, r = rProf.days || {};
+    var out = {}, keys = {};
+    Object.keys(b).concat(Object.keys(l), Object.keys(r)).forEach(function (k) { keys[k] = 1; });
+    var fields = [['steps', 'step'], ['lessons', 'lesson'], ['reviews', 'review']];
+    Object.keys(keys).forEach(function (dayKey) {
+      var bd = b[dayKey], ld = l[dayKey], rd = r[dayKey];
+      if (same(bd, rd)) { if (ld !== undefined) out[dayKey] = clone(ld); return; }
+      if (same(bd, ld)) { if (rd !== undefined) out[dayKey] = clone(rd); return; }
+      var merged = {};
+      fields.forEach(function (pair) {
+        var field = pair[0], logType = pair[1];
+        var bv = (bd && Number(bd[field])) || 0;
+        var lv = (ld && Number(ld[field])) || 0;
+        var rv = (rd && Number(rd[field])) || 0;
+        var lNew = newLogEvents(bProf.log, lProf.log, dayKey, logType);
+        var rNew = newLogEvents(bProf.log, rProf.log, dayKey, logType);
+        if (lNew.length || rNew.length) {
+          var seen = {}, unionCount = 0;
+          lNew.concat(rNew).forEach(function (e) {
+            var s = JSON.stringify(e);
+            if (!seen[s]) { seen[s] = 1; unionCount++; }
+          });
+          var lExtra = Math.max(0, (lv - bv) - lNew.length);
+          var rExtra = Math.max(0, (rv - bv) - rNew.length);
+          merged[field] = Math.max(0, bv + unionCount + Math.max(lExtra, rExtra));
+        } else {
+          var dl = Math.max(0, lv - bv), dr = Math.max(0, rv - bv);
+          if (dl > 0 && dr > 0) {
+            var lAdd = addedCategoryItems(bProf, lProf, field);
+            var rAdd = addedCategoryItems(bProf, rProf, field);
+            var lKeys = Object.keys(lAdd), rKeys = Object.keys(rAdd);
+            var distinctCat = (lKeys.length && rKeys.length && !same(lAdd, rAdd));
+            if (distinctCat || (!lKeys.length && !rKeys.length && lv !== rv)) {
+              merged[field] = bv + dl + dr;
+            } else {
+              merged[field] = Math.max(lv, rv);
+            }
+          } else {
+            merged[field] = bv + dl + dr;
+          }
+        }
+      });
+      out[dayKey] = merged;
+    });
+    return out;
+  }
+  function mergeAppendList(b, l, r, cap) {
+    b = Array.isArray(b) ? b : [];
+    l = Array.isArray(l) ? l : [];
+    r = Array.isArray(r) ? r : [];
+    if (same(l, r) || same(b, r)) return l.slice(-cap);
+    if (same(b, l)) return r.slice(-cap);
+    var out = l.slice(), seen = {};
+    out.forEach(function (x) { seen[JSON.stringify(x)] = 1; });
+    r.forEach(function (x) {
+      var s = JSON.stringify(x);
+      if (!seen[s]) { seen[s] = 1; out.push(x); }
+    });
+    out.sort(function (a, c) { return String((a && a.t) || '').localeCompare(String((c && c.t) || '')); });
+    return out.slice(-cap);
+  }
+  function mergeMistakes(b, l, r, cap) {
+    b = Array.isArray(b) ? b : [];
+    l = Array.isArray(l) ? l : [];
+    r = Array.isArray(r) ? r : [];
+    if (same(l, r) || same(b, r)) return clone(l).slice(-cap);
+    if (same(b, l)) return clone(r).slice(-cap);
+    var byKey = {}, order = [];
+    function mKey(m) { return String((m && m.t) || '') + '|' + String((m && m.lesson) || '') + '|' + String((m && m.q) || ''); }
+    function add(m) {
+      if (!m || typeof m !== 'object') return;
+      var k = mKey(m);
+      if (!(k in byKey)) { byKey[k] = clone(m); order.push(k); return; }
+      var prev = byKey[k];
+      // Prefer in-place fixed version over unfixed duplicate (guard.markFixed mutates fixed/fixedAt in place)
+      if (!prev.fixed && m.fixed) byKey[k] = clone(m);
+      else if (prev.fixed && m.fixed && m.fixedAt && (!prev.fixedAt || String(m.fixedAt) > String(prev.fixedAt))) byKey[k] = clone(m);
+    }
+    l.forEach(add);
+    r.forEach(add);
+    var out = order.map(function (k) { return byKey[k]; });
+    out.sort(function (a, c) { return String((a && a.t) || '').localeCompare(String((c && c.t) || '')); });
+    return out.slice(-cap);
+  }
+  function mergeProfile(b, l, r) {
+    if (same(l, r) || same(b, r)) return clone(l);
+    if (same(b, l)) return clone(r);
+    var out = clone(l);
+    out.name = choose3(b.name, l.name, r.name);
+    out.avatar = choose3(b.avatar, l.avatar, r.avatar);
+    out.unlockAll = choose3(b.unlockAll, l.unlockAll, r.unlockAll);
+    out.lessons = mergeMap3(b.lessons, l.lessons, r.lessons, function (bl, ll, rl) { return mergeLessonRec(bl, ll, rl); });
+    out.cards = mergeMap3(b.cards, l.cards, r.cards);
+    out.days = mergeDays3(b, l, r);
+    out.log = mergeAppendList(b.log, l.log, r.log, LOG_MAX);
+    out.mistakes = mergeMistakes(b.mistakes, l.mistakes, r.mistakes, 800);
+    ['badges', 'guard', 'pending', 'drill', 'mock'].forEach(function (k) {
+      out[k] = mergeMap3(b[k], l[k], r[k]);
+    });
+    out.today = mergeMap3(b.today, l.today, r.today, function (bt, lt, rt, k) {
+      return k === 'labs' ? mergeMap3(bt, lt, rt) : lt;
+    });
+    return out;
+  }
+  /** 3-way merge of two kl.v1 states; always keeps this tab's own activeProfile. */
+  function mergeStates(base, local, remote, tabActive) {
+    if (!base) return clone(local);
+    var out = clone(local);
+    out.createdAt = local.createdAt || remote.createdAt;
+    var localDirty = !same(base.profiles, local.profiles) || !same(base.rivals, local.rivals) ||
+      !same(base.settings && base.settings.langBy, local.settings && local.settings.langBy) ||
+      !same(base.settings && base.settings.soundBy, local.settings && local.settings.soundBy);
+    out.updatedAt = localDirty ? nowIso() : (remote.updatedAt || local.updatedAt);
+    var pKeys = {};
+    Object.keys(base.profiles || {}).concat(Object.keys(local.profiles || {}), Object.keys(remote.profiles || {})).forEach(function (k) { pKeys[k] = 1; });
+    out.profiles = {};
+    Object.keys(pKeys).forEach(function (pid) {
+      var bp = base.profiles && base.profiles[pid];
+      var lp = local.profiles && local.profiles[pid];
+      var rp = remote.profiles && remote.profiles[pid];
+      var merged;
+      if (same(lp, rp) || same(bp, rp)) merged = lp ? clone(lp) : undefined;
+      else if (same(bp, lp)) merged = rp ? clone(rp) : undefined;
+      else if (lp && rp) merged = mergeProfile(bp || newProfile(pid, lp.name, lp.grade, lp.avatar), lp, rp);
+      else merged = lp ? clone(lp) : (rp ? clone(rp) : undefined);
+      if (merged) out.profiles[pid] = merged;
+    });
+    var bs = base.settings || {}, ls = local.settings || {}, rs = remote.settings || {};
+    out.settings = {
+      lang: choose3(bs.lang, ls.lang, rs.lang),
+      activeProfile: (tabActive && out.profiles[tabActive]) ? tabActive : (ls.activeProfile && out.profiles[ls.activeProfile] ? ls.activeProfile : null),
+      langBy: mergeMap3(bs.langBy, ls.langBy, rs.langBy),
+      soundBy: mergeMap3(bs.soundBy, ls.soundBy, rs.soundBy)
+    };
+    out.rivals = mergeMap3(base.rivals, local.rivals, remote.rivals);
+    return out;
+  }
+
+  var TAB_ID = 't-' + Math.random().toString(36).slice(2, 10);
+  var bc = null;
+
   var store = {
     KEY: KEY, SCHEMA: SCHEMA,
     state: null,
@@ -111,10 +344,81 @@
     /** Injectable for tests: anything with getItem/setItem. Defaults to window.localStorage. */
     backend: null,
     _listeners: [],
+    _baseline: null,
+    _lastRaw: null,
+    _lastDiskAt: null,
+    _tabActive: null,
+    _skipNextMerge: false,
 
     _backend: function () {
       if (store.backend) return store.backend;
       try { return root.localStorage || null; } catch (e) { return null; }
+    },
+
+    _applyInPlace: function (merged) {
+      if (!store.state) { store.state = merged; return; }
+      store.state.createdAt = merged.createdAt;
+      store.state.updatedAt = merged.updatedAt;
+      store.state.settings = merged.settings;
+      store.state.rivals = merged.rivals;
+      var curP = store.state.profiles || {};
+      Object.keys(curP).forEach(function (pid) { if (!merged.profiles[pid]) delete curP[pid]; });
+      Object.keys(merged.profiles).forEach(function (pid) {
+        if (curP[pid]) {
+          if (same(curP[pid], merged.profiles[pid])) return;
+          var dst = curP[pid], src = merged.profiles[pid];
+          Object.keys(dst).forEach(function (k) { if (!(k in src)) delete dst[k]; });
+          Object.keys(src).forEach(function (k) {
+            if ((k === 'lessons' || k === 'cards') && dst[k] && src[k] && typeof dst[k] === 'object' && typeof src[k] === 'object') {
+              Object.keys(dst[k]).forEach(function (id) { if (!(id in src[k])) delete dst[k][id]; });
+              Object.keys(src[k]).forEach(function (id) {
+                if (!same(dst[k][id], src[k][id])) dst[k][id] = src[k][id];
+              });
+            } else if (!same(dst[k], src[k])) {
+              dst[k] = src[k];
+            }
+          });
+        } else {
+          curP[pid] = merged.profiles[pid];
+        }
+      });
+    },
+
+    /** Adopt a raw JSON snapshot written directly to localStorage (e.g., by gold-sync.js or importJSON) so baseline stays exact. */
+    adopt: function (raw, nextState) {
+      if (nextState) store.state = nextState;
+      else if (raw) { try { store.state = normalize(JSON.parse(raw)); } catch (e) { return false; } }
+      store._lastRaw = raw || (store.state ? JSON.stringify(store.state) : null);
+      store._lastDiskAt = (store.state && store.state.updatedAt) || null;
+      store._baseline = store.state ? clone(store.state) : null;
+      if (store.state && store.state.settings) store._tabActive = store.state.settings.activeProfile;
+      return true;
+    },
+
+    /** Merge incoming disk snapshot from another tab without writing back (no loop) and without switching this tab's profile.
+     *  Trusts the actual current disk value over stale delayed storage events (works even when device clock moves backward). */
+    _syncFromRaw: function (raw) {
+      if (!raw || !store.state) return false;
+      var be = store._backend();
+      var diskRaw = null;
+      if (be) { try { diskRaw = be.getItem(KEY); } catch (e) { diskRaw = null; } }
+      var effective = raw;
+      if (diskRaw) {
+        if (raw !== diskRaw) {
+          if (diskRaw === store._lastRaw) return false;
+          effective = diskRaw;
+        }
+      }
+      if (effective === store._lastRaw) return false;
+      var remote;
+      try { remote = normalize(JSON.parse(effective)); } catch (e) { return false; }
+      var merged = mergeStates(store._baseline, store.state, remote, store._tabActive);
+      store._applyInPlace(merged);
+      store._lastRaw = effective;
+      store._lastDiskAt = remote.updatedAt || store._lastDiskAt;
+      store._baseline = clone(remote);
+      store._listeners.slice().forEach(function (fn) { try { fn(store.state, { remoteTab: true }); } catch (e) { /* ignore */ } });
+      return true;
     },
 
     load: function () {
@@ -135,18 +439,48 @@
       } else {
         store.state = defaultState();
       }
+      store._tabActive = store.state.settings.activeProfile;
+      store._lastRaw = raw;
+      store._lastDiskAt = store.state.updatedAt || null;
+      store._baseline = clone(store.state);
       return store.state;
+    },
+
+    /** Called by external sync (gold-sync.js) after writing a normalized state directly to storage. */
+    _syncBaseline: function (raw, nextState) {
+      store._lastRaw = raw;
+      if (nextState) store._baseline = clone(nextState);
     },
 
     save: function () {
       if (!store.state) return false;
-      store.state.updatedAt = nowIso();
+      store._tabActive = store.state.settings.activeProfile;
       var be = store._backend(), ok = false;
+      // Pre-save merge against latest disk: protects against stale overwrite even on file:// where storage events may not fire!
+      if (be && !store._skipNextMerge && store._baseline) {
+        try {
+          var diskRaw = be.getItem(KEY);
+          if (diskRaw && diskRaw !== store._lastRaw) {
+            var disk = normalize(JSON.parse(diskRaw));
+            var merged = mergeStates(store._baseline, store.state, disk, store._tabActive);
+            store._applyInPlace(merged);
+          }
+        } catch (e) { /* ignore unreadable disk; proceed with local save */ }
+      }
+      store._skipNextMerge = false;
+      store.state.updatedAt = nowIso();
+      var serialized = JSON.stringify(store.state);
       if (be) {
-        try { be.setItem(KEY, JSON.stringify(store.state)); ok = true; } catch (e) { ok = false; }
+        try { be.setItem(KEY, serialized); ok = true; } catch (e) { ok = false; }
+      }
+      if (ok) {
+        store._lastRaw = serialized;
+        store._lastDiskAt = store.state.updatedAt;
+        store._baseline = clone(store.state);
+        if (bc) { try { bc.postMessage({ tabId: TAB_ID, at: store.state.updatedAt }); } catch (e) { /* ignore */ } }
       }
       store.persistent = ok;
-      store._listeners.slice().forEach(function (fn) { try { fn(store.state); } catch (e) { /* ignore */ } });
+      store._listeners.slice().forEach(function (fn) { try { fn(store.state, { remoteTab: false }); } catch (e) { /* ignore */ } });
       return ok;
     },
 
@@ -264,13 +598,32 @@
       try { parsed = JSON.parse(text); } catch (e) { throw new Error('not valid JSON'); }
       var next = normalize(parsed);
       store.state = next;
+      store._tabActive = next.settings.activeProfile;
+      store._skipNextMerge = true;
       store.save();
       return next;
     },
 
     normalize: normalize,
-    defaultState: defaultState
+    defaultState: defaultState,
+    _mergeStates: mergeStates
   };
+
+  if (root.addEventListener && root.location && root.location.protocol !== 'about:') {
+    root.addEventListener('storage', function (ev) {
+      if (ev && ev.key === KEY && ev.newValue) store._syncFromRaw(ev.newValue);
+    });
+    if (typeof root.BroadcastChannel === 'function' && root.location.protocol !== 'file:') {
+      try {
+        bc = new root.BroadcastChannel('kl.v1.sync');
+        bc.onmessage = function (ev) {
+          if (!ev || !ev.data || ev.data.tabId === TAB_ID) return;
+          var be = store._backend();
+          if (be) { try { store._syncFromRaw(be.getItem(KEY)); } catch (e) { /* ignore */ } }
+        };
+      } catch (e) { bc = null; }
+    }
+  }
 
   KL.store = store;
 })(typeof window !== 'undefined' ? window : globalThis);

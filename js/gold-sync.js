@@ -260,7 +260,31 @@
     });
     PROGRESS_FIELDS.forEach(function(k){
       if (k==='log'||k==='mistakes') return;
-      if (['lessons','cards','days','badges','guard','pending','drill','mock','today'].includes(k)) {
+      if (k==='today') {
+        var bt = before.today || {}, lt = local.today || {}, rt = remote.today || {};
+        if (lt.labs && rt.labs && !same(bt.labs, lt.labs) && !same(bt.labs, rt.labs)) {
+          var prevChanged = changed;
+          changed = false;
+          var mergedLabs = combine(bt.labs || {}, lt.labs, rt.labs, false);
+          var restToday = combine(
+            Object.assign({}, bt, { labs: null }),
+            Object.assign({}, lt, { labs: null }),
+            Object.assign({}, rt, { labs: null }),
+            false
+          );
+          if (!changed) {
+            restToday.labs = mergedLabs;
+            out.today = restToday;
+            changed = prevChanged;
+          } else {
+            changed = true;
+          }
+        } else {
+          out.today = combine(bt, lt, rt, false);
+        }
+        return;
+      }
+      if (['lessons','cards','days','badges','guard','pending','drill','mock'].includes(k)) {
         out[k]=combine(before[k],local[k],remote[k],k==='days' && separateLogs);
       } else out[k]=choose(before[k],local[k],remote[k]);
     });
@@ -294,8 +318,10 @@
     offline: ['Đã giữ trên máy. App sẽ đồng bộ lại khi có mạng.', 'Saved here. The app will sync again when online.'],
     auth: ['Cần nhập lại mã PIN trên máy này.', 'Enter the PIN again on this device.'],
     conflict: ['Hai máy có tiến độ khác nhau. App đã giữ cả hai bản.', 'Both devices have different progress. Both copies were kept.'],
+    backupFailed: ['Không lưu được bản sao dự phòng (bộ nhớ đầy). Đã dừng đồng bộ để giữ an toàn dữ liệu — bố mẹ hãy giải phóng dung lượng rồi thử lại.', 'Could not save the recovery backup (storage full). Sync stopped to protect your progress — please free space and try again.'],
     newer: ['Có tiến độ mới trên máy chủ. Về Trang chủ để nhận.', 'New progress is available. Return home to receive it.']
   };
+  function needsAction(st) { return st === 'conflict' || st === 'backupFailed'; }
   function paint(state) {
     uiState = state;
     var status = root.document.querySelector('[data-progress-status]');
@@ -304,7 +330,7 @@
       status.classList.toggle('progress-warn', WARN.indexOf(state) >= 0);
     }
     root.document.querySelectorAll('[data-progress-recovery], [data-progress-keep]').forEach(function (button) {
-      button.hidden = state !== 'conflict';
+      button.hidden = !needsAction(state);
     });
     placePanel();
   }
@@ -331,18 +357,43 @@
 
   function stampKey(profile) { return KEY + '.progress.' + profile; }
 
+  var queuedOpts = null;
+  function hasSavedServerRev(storage, key, rev, remoteText) {
+    try {
+      var raw = storage.getItem(key);
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      if (!parsed || parsed.revision !== rev) return false;
+      if (remoteText != null && parsed.profile && JSON.stringify(profileData(parsed.profile)) !== remoteText) return false;
+      return true;
+    } catch (e) { return false; }
+  }
   function syncProgress(options) {
     options = options || {};
+    root.clearTimeout(progressTimer);
     var settings = connected();
     if (!settings || !KL.store.state || !KL.app) return Promise.resolve();
     if (inProgress) {
-      if (!options.force) { again = true; return inProgress; }
+      if (!options.force) {
+        again = true;
+        if (options.keepLocal) queuedOpts = Object.assign({}, queuedOpts, { keepLocal: true });
+        return inProgress.then(function () { return inProgress || Promise.resolve(); });
+      }
       return inProgress.then(function () { return syncProgress(options); });
     }
 
     var profileId = settings.profile;
     var path = '/api/progress/' + profileId;
     var storage = root.localStorage, base = stampKey(profileId);
+    var nextRetryOpts = null;
+    function requeueSelf() {
+      again = true;
+      if (options.force || options.keepLocal) {
+        queuedOpts = Object.assign({}, queuedOpts,
+          options.force ? { force: true } : {},
+          options.keepLocal ? { keepLocal: true } : {});
+      }
+    }
     inProgress = (async function () {
       try {
         var local = profileData(KL.store.profile(profileId));
@@ -372,21 +423,53 @@
           var common = stamp.baseline;
           if (!common && stamp.hash && await fingerprint(remoteText) === stamp.hash) common = remoteData;
           merged = mergeProgress(common, JSON.parse(localText), remoteData);
-          if (!merged) { paint('conflict'); return; }
+          if (!merged) {
+            var savedServerCopy = hasSavedServerRev(storage, base + '.server', remote.revision, remoteText);
+            if (!savedServerCopy) {
+              try {
+                storage.setItem(base + '.server', JSON.stringify(remote));
+                savedServerCopy = true;
+              } catch (e) { /* handled fail-closed below */ }
+            }
+            if (!savedServerCopy) {
+              paint('backupFailed');
+              return;
+            }
+            try {
+              storage.setItem(base + '.conflict', JSON.stringify({
+                at: KL.now().toISOString(), profileId: profileId,
+                localRevision: stamp.revision, serverRevision: remote.revision,
+                note: { vi: 'Hai máy cùng sửa chung một mục khi ngoại tuyến. Cả hai bản đã được giữ an toàn cho bố mẹ kiểm tra.', en: 'Both devices edited the same item offline. Both copies are kept safely for parents to review.' }
+              }));
+            } catch (e) { /* server copy is already persisted safely */ }
+            paint('conflict');
+            return;
+          }
           keepLocal = JSON.stringify(merged) === localText;
         }
         if (keepLocal && remoteData) {
           // This device already holds everything on the server (or the learner chose this copy): send it over the
-          // server copy instead of stopping at "conflict". The server copy stays downloadable on this device.
+          // server copy instead of stopping at "conflict". The server copy MUST be persisted locally BEFORE overwriting server.
           if (storage.getItem(KL.store.KEY) !== persisted ||
-              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again=true; return; }
-          storage.setItem(base + '.server', JSON.stringify(remote));
+              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { requeueSelf(); return; }
+          if (!hasSavedServerRev(storage, base + '.server', remote.revision, remoteText)) {
+            try {
+              storage.setItem(base + '.server', JSON.stringify(remote));
+            } catch (e) {
+              paint('backupFailed');
+              return;
+            }
+          }
           paint('sync');
           var kept = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: remote.revision, profile: local,
             summary: KL.gold.snapshot().profiles.find(function (item) { return item.id === profileId; })
           }));
+          // Always persist stamp for profileId after a successful PUT (keyed by profileId, prevents false conflict next time)
           remember(storage,base,kept.revision,hash,JSON.parse(localText));
+          try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
+          var curAfterKeep = connected();
+          if (!curAfterKeep || curAfterKeep.profile !== profileId || curAfterKeep.kidToken !== settings.kidToken) return;
           paint('saved');
           return;
         }
@@ -395,21 +478,30 @@
           var onHome = !root.location.hash || /^#\/(?:home)?$/.test(root.location.hash);
           if (!options.boot && !onHome) { paint('newer'); return; }
           if (JSON.stringify(profileData(KL.store.profile(profileId))) !== localText ||
-              storage.getItem(KL.store.KEY) !== persisted) { again = true; return; }
+              storage.getItem(KL.store.KEY) !== persisted) { requeueSelf(); return; }
           var previous = KL.store.exportJSON();
-          if (options.force) storage.setItem(base + '.backup', previous);
+          if (options.force) {
+            try {
+              storage.setItem(base + '.backup', previous);
+            } catch (e) {
+              paint('backupFailed');
+              return;
+            }
+          }
           var state = JSON.parse(previous);
           Object.assign(state.profiles[profileId], merged || remoteData);
           var next = KL.store.normalize(state);
           var uploadMerge = merged && JSON.stringify(merged) !== remoteText;
           var receivedHash = await fingerprint(uploadMerge ? remoteText : JSON.stringify(profileData(next.profiles[profileId])));
           if (storage.getItem(KL.store.KEY) !== persisted ||
-              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again = true; return; }
+              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { requeueSelf(); return; }
           // Save the combined copy before advancing the base. A failed write must not mark a newer revision as received.
           next.updatedAt = KL.now().toISOString();
-          storage.setItem(KL.store.KEY, JSON.stringify(next));
-          KL.store.state = next;
+          var nextRaw = JSON.stringify(next);
+          storage.setItem(KL.store.KEY, nextRaw);
+          if (KL.store.adopt) KL.store.adopt(nextRaw, next); else KL.store.state = next;
           remember(storage,base,remote.revision,receivedHash,uploadMerge ? remoteData : profileData(next.profiles[profileId]));
+          try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
           if (!options.boot) KL.app.route();
           if (uploadMerge) { again=true; paint('sync'); return; }
           paint('saved');
@@ -423,12 +515,17 @@
           var saved = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: stamp.revision, profile: JSON.parse(localText), summary: summary
           }));
+          // Always persist stamp for profileId after a successful PUT (keyed by profileId, prevents false conflict next time)
           remember(storage,base,saved.revision,hash,JSON.parse(localText));
+          try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
+          var curAfterSave = connected();
+          if (!curAfterSave || curAfterSave.profile !== profileId || curAfterSave.kidToken !== settings.kidToken) return;
         }
         paint('saved');
       } catch (error) {
         if (error.message === 'HTTP 409' && !options.force && !options.keepLocal && !options.retried) {
-          inProgress.then(function(){ syncProgress({retried:true}); });
+          nextRetryOpts = { retried: true };
+          again = true;
           return;
         }
         paint(error.message === 'HTTP 409' ? 'conflict' : error.message === 'HTTP 401' || error.message === 'HTTP 404' ? 'auth' : 'offline');
@@ -440,24 +537,46 @@
       }
     })().finally(function () {
       inProgress = null;
-      if (again) { again = false; scheduleProgress(0); }
+      if (again) {
+        var mergedOpts = (queuedOpts || nextRetryOpts) ? Object.assign({}, queuedOpts || {}, nextRetryOpts || {}) : undefined;
+        again = false;
+        nextRetryOpts = null;
+        queuedOpts = null;
+        syncProgress(mergedOpts);
+      }
     });
     return inProgress;
   }
 
-  var WARN = ['conflict', 'auth'];
+  function syncNow(opts) {
+    return syncProgress(opts).then(function drain() {
+      if (inProgress) return inProgress.then(drain);
+      if (again) { again = false; return syncProgress(opts).then(drain); }
+    });
+  }
+
+  function syncStatus() {
+    var settings = connected();
+    var rev = 0;
+    if (settings && root.localStorage) {
+      try { var s = JSON.parse(root.localStorage.getItem(stampKey(settings.profile))); if (s && typeof s.revision === 'number') rev = s.revision; } catch (e) {}
+    }
+    return { state: uiState, inProgress: !!inProgress, queued: !!again, revision: rev, profile: settings ? settings.profile : null };
+  }
+
+  var WARN = ['conflict', 'auth', 'backupFailed'];
   function progressStatus() { return h('p.small' + (WARN.indexOf(uiState) >= 0 ? '.progress-warn' : ''), { role: 'status', 'data-progress-status': '1' },
     labels(messages[uiState][0], messages[uiState][1], 'span')); }
 
   function progressPanel(profile) {
     var id = profile.id, storage = root.localStorage;
     var base = stampKey(id);
-    var recovery = h('button.btn', { type: 'button', 'data-progress-recovery': '1', hidden: uiState !== 'conflict',
+    var recovery = h('button.btn', { type: 'button', 'data-progress-recovery': '1', hidden: !needsAction(uiState),
       onclick: function () {
         if (root.confirm(KL.i18n.plain({ vi: 'Nhận bản máy chủ và giữ bản hiện tại để tải lại?',
           en: 'Receive the server copy and keep the current copy for download?' }))) syncProgress({ force: true });
       } }, labels('Nhận bản máy chủ', 'Receive server copy', 'span'));
-    var keep = h('button.btn.btn-primary', { type: 'button', 'data-progress-keep': '1', hidden: uiState !== 'conflict',
+    var keep = h('button.btn.btn-primary', { type: 'button', 'data-progress-keep': '1', hidden: !needsAction(uiState),
       onclick: function () {
         if (root.confirm(KL.i18n.plain({ vi: 'Gửi bản trên máy này lên máy chủ? Bản cũ trên máy chủ vẫn được giữ lại trên máy này.',
           en: 'Send this device’s copy to the server? The old server copy is kept on this device.' }))) syncProgress({ keepLocal: true });
@@ -523,7 +642,7 @@
     }
   };
 
-  KL.store.onChange(function () { if (connected()) scheduleProgress(); });
+  KL.store.onChange(function (_, meta) { if (meta && meta.remoteTab) return; if (connected()) scheduleProgress(); });
   root.addEventListener('online', function () { scheduleProgress(0); });
   root.addEventListener('focus', function () { scheduleProgress(0); });
   root.document.addEventListener('visibilitychange', function () {
@@ -573,17 +692,18 @@
       var next = KL.store.normalize(state);
       if (hadLocal && !storage.getItem(mirrorKey)) storage.setItem(mirrorKey, KL.store.exportJSON());
       next.updatedAt = KL.store.state.updatedAt;
-      storage.setItem(KL.store.KEY, JSON.stringify(next));
-      KL.store.state = next;
+      var mirrorRaw = JSON.stringify(next);
+      storage.setItem(KL.store.KEY, mirrorRaw);
+      if (KL.store.adopt) KL.store.adopt(mirrorRaw, next); else KL.store.state = next;
       return true;
     }).catch(function () { return false; }).finally(function () { mirroring = null; });
     return mirroring;
   }
 
-  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, onOpen: function () {
+  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, syncNow: syncNow, status: syncStatus, onOpen: function () {
     return syncProgress({ boot: true }).then(function () { return mirror(true); });
   } };
-  KL.store.onChange(schedule);
+  KL.store.onChange(function (_, meta) { if (meta && meta.remoteTab) return; schedule(); });
   root.addEventListener('online', schedule);
   root.addEventListener('pageshow', schedule);
   root.setInterval(function () { if (!root.document.hidden) schedule(); }, 20000);

@@ -27,7 +27,7 @@
         { title: { vi: 'Mở đầu · Phương pháp học KHTN', en: 'Introduction · How science works' }, ids: ['p7-methods'] },
         { title: { vi: 'Chương III · Tốc độ', en: 'Chapter III · Speed' }, ids: ['p7-speed', 'p7-trip-expression', 'p7-braking'] },
         { title: { vi: 'Chương IV · Âm thanh', en: 'Chapter IV · Sound' }, ids: ['p7-sound', 'p7-sound-reflection', 'p7-noise-map'] },
-        { title: { vi: 'Chương V · Ánh sáng', en: 'Chapter V · Light' }, ids: ['p7-light-shadow', 'p7-reflection', 'p7-periscope'] },
+        { title: { vi: 'Chương V · Ánh sáng', en: 'Chapter V · Light' }, ids: ['p7-light-shadow', 'p7-eratosthenes', 'p7-reflection', 'p7-mirror-angles', 'p7-periscope', 'p7-truck-blindspot'] },
         { title: { vi: 'Chương VI · Từ', en: 'Chapter VI · Magnetism' }, ids: ['p7-magnet', 'p7-compass-walk', 'p7-electromagnet', 'p7-electromagnet-turns'] },
         { title: { vi: 'Nền tảng từ lớp 6', en: 'Grade 6 foundations' }, ids: ['p7-friction'] }
       ] },
@@ -42,8 +42,8 @@
       chapters: [
         { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-metabolism', 'b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-meal-energy', 'b7-plant-transport', 'b7-leaf-water', 'b7-animal-exchange', 'b7-fish-tank'] },
         { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses', 'b7-light-bend'] },
-        { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth', 'b7-height-chart', 'b7-seed-germination'] },
-        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-cutting-roots', 'b7-whole-body'] }
+        { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth', 'b7-tree-rings', 'b7-height-chart', 'b7-seed-germination'] },
+        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-egg-incubator', 'b7-cutting-roots', 'b7-whole-body'] }
       ] },
     { id: 'khtn7', grade: 7, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: '',
       title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 7', en: 'Grade 7 science exams' },
@@ -92,7 +92,7 @@
         { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-buoyancy'] },
         { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever'] },
         { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-circuits', 'p8-current-effects', 'p8-meters'] },
-        { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-heat-transfer', 'p8-thermal-expansion'] }
+        { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-bath-mix', 'p8-heat-transfer', 'p8-thermal-expansion'] }
       ] },
     { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
@@ -104,8 +104,8 @@
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
-        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-ecosystem', 'b8-biosphere', 'b8-environment', 'b8-air-quality'] }
+        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
+        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-biosphere', 'b8-environment', 'b8-air-quality'] }
       ] },
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
@@ -140,7 +140,7 @@
         { title: { vi: 'Chương I · Các phép đo', en: 'Chapter I · Measurement' }, ids: ['p6-measuring'] },
         { title: { vi: 'Chương VIII · Lực trong đời sống', en: 'Chapter VIII · Forces in everyday life' }, ids: ['p6-spring', 'p6-weight-gravity', 'p6-friction-drag'] },
         { title: { vi: 'Chương IX · Năng lượng', en: 'Chapter IX · Energy' }, ids: ['p6-energy-forms', 'p6-energy-saving'] },
-        { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-sun-solar-system', 'p6-moon'] }
+        { title: { vi: 'Chương X · Trái Đất và bầu trời', en: 'Chapter X · The Earth and the sky' }, ids: ['p6-sun-solar-system', 'p6-star-north', 'p6-moon', 'p6-earth-moon-scale'] }
       ] },
     { id: 'hoahoc6', grade: 6, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science6',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 6', en: 'Grade 6 chemistry' },
@@ -174,9 +174,9 @@
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 9', en: 'Grade 9 physics' },
       chapters: [
         { title: { vi: 'Mở đầu · Dụng cụ, hoá chất, thuyết trình khoa học', en: 'Introduction · Lab equipment, chemicals, presenting science' }, ids: ['p9-lab-report'] },
-        { title: { vi: 'Chương I · Năng lượng cơ học', en: 'Chapter I · Mechanical energy' }, ids: ['p9-mechanical-energy', 'p9-work-power'] },
+        { title: { vi: 'Chương I · Năng lượng cơ học', en: 'Chapter I · Mechanical energy' }, ids: ['p9-mechanical-energy', 'p9-pendulum-clock', 'p9-work-power'] },
         { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction', 'p9-total-reflection-prism', 'p9-lenses', 'p9-lab-focal-length'] },
-        { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-electric-power'] },
+        { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-electric-power', 'p9-power-bank'] },
         { title: { vi: 'Chương IV · Điện từ', en: 'Chapter IV · Electromagnetism' }, ids: ['p9-induction-ac'] },
         { title: { vi: 'Chương V · Năng lượng với cuộc sống', en: 'Chapter V · Energy and life' }, ids: ['p9-energy-sources'] }
       ] },
@@ -186,7 +186,7 @@
         { title: { vi: 'Chương VI · Kim loại và phi kim', en: 'Chapter VI · Metals and nonmetals' }, ids: ['c9-metals', 'c9-extraction-alloys', 'c9-nonmetals'] },
         { title: { vi: 'Chương VII · Giới thiệu về chất hữu cơ. Hydrocarbon và nguồn nhiên liệu', en: 'Chapter VII · Organic compounds. Hydrocarbons and fuels' }, ids: ['c9-organic-alkanes', 'c9-alkenes', 'c9-fuels'] },
         { title: { vi: 'Chương VIII · Ethylic alcohol và acetic acid', en: 'Chapter VIII · Ethanol and acetic acid' }, ids: ['c9-ethanol', 'c9-acetic-acid'] },
-        { title: { vi: 'Chương IX · Lipid. Carbohydrate. Protein. Polymer', en: 'Chapter IX · Lipids. Carbohydrates. Proteins. Polymers' }, ids: ['c9-lipid-sugars', 'c9-starch-protein', 'c9-polymers'] },
+        { title: { vi: 'Chương IX · Lipid. Carbohydrate. Protein. Polymer', en: 'Chapter IX · Lipids. Carbohydrates. Proteins. Polymers' }, ids: ['c9-lipid-sugars', 'c9-starch-protein', 'c9-fish-sauce-grade', 'c9-polymers'] },
         { title: { vi: 'Chương X · Khai thác tài nguyên từ vỏ Trái Đất', en: 'Chapter X · Resources from the Earth’s crust' }, ids: ['c9-earth-resources'] }
       ] },
     { id: 'sinhhoc9', grade: 9, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science9',
@@ -200,11 +200,11 @@
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [
-        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-family-relatives', 's3-fire-safety', 's3-home-hygiene', 's3-tap-water'] },
+        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-family-relatives', 's3-fire-safety', 's3-home-hygiene', 's3-sneeze-cover', 's3-tap-water'] },
         { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-community-action', 's3-bottle-drive', 's3-school-tradition', 's3-school-safety'] },
         { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production', 's3-landmarks', 's3-museum-visit'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-plant-needs', 's3-animal-parts', 's3-pet-food', 's3-use-wisely', 's3-leaf-area'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-breakfast-budget', 's3-circulation', 's3-pulse-count', 's3-nervous', 's3-ruler-catch', 's3-sleep-hours', 's3-eye-care', 's3-harmful'] },
+        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-baby-teeth', 's3-breakfast-budget', 's3-circulation', 's3-pulse-count', 's3-nervous', 's3-ruler-catch', 's3-sleep-hours', 's3-eye-care', 's3-harmful'] },
         { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-directions', 's3-school-route', 's3-sun-shadow', 's3-day-night', 's3-day-length', 's3-climate-zones', 's3-weather-chance', 's3-rain-gauge', 's3-climate-temps', 's3-landforms', 's3-mountain-heights'] },
         { title: { vi: 'Chất và năng lượng quanh em (mở rộng)', en: 'Materials and energy around you (extension)' }, ids: ['s3-materials', 's3-states', 's3-heat', 's3-static'] }
       ] },

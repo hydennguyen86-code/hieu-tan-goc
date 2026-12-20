@@ -354,9 +354,7 @@ test('A1.11: mergeProgress handles today.labs across 4 multi-device scenarios sa
   }
 
   // Scenario 4: Two devices concurrently modify TWO DIFFERENT activities inside today.labs ('m3-measure' vs 'tc-m3-measure')
-  // -> Documented current behavior: combine() merges `profile.today` at 1st-level keys (`today.labs` is one key),
-  //    so concurrent edits inside `today.labs` conservatively return `null` (conflict: keeps BOTH copies on device,
-  //    never auto-picks newest and never drops either lab's work).
+  // -> D6.2 upgraded mergeProgress() to merge `today.labs` per labId safely (same labId still fails closed / conflicts).
   {
     const base = emptySyncProfile({ today: { labs: {} } });
     const devA = JSON.parse(JSON.stringify(base));
@@ -366,7 +364,9 @@ test('A1.11: mergeProgress handles today.labs across 4 multi-device scenarios sa
     devB.today.labs['tc-m3-measure'] = { predict: 0, found: true, answers: {} };
 
     const res = merge(base, devA, devB);
-    assert.equal(res, null, 'current 1-level today combine fails closed (conflict) rather than risking partial overwrite');
+    assert.ok(res && res.today && res.today.labs, 'disjoint labIds inside today.labs must auto-merge safely');
+    assert.equal(res.today.labs['m3-measure'].tried, true);
+    assert.equal(res.today.labs['tc-m3-measure'].found, true);
   }
 });
 
