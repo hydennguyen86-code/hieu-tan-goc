@@ -34,10 +34,40 @@
   var ui = KL.ui, h = ui && ui.h, bi = ui && ui.bi;   // only render() needs the DOM; the rest also runs in the Node tests
   function B(vi, en) { return { vi: vi, en: en }; }
   var LABS = {};
+  var META = {};
+  var ORDER = [];
 
-  function define(lab) { if (!lab.id) lab.id = lab.lesson; LABS[lab.id] = lab; return lab; }
-  function get(id) { return LABS[id] || null; }
-  function all() { return Object.keys(LABS).map(function (k) { return LABS[k]; }); }
+  function trackOrder(id) { if (ORDER.indexOf(id) < 0) ORDER.push(id); }
+  function define(lab) {
+    if (!lab.id) lab.id = lab.lesson;
+    LABS[lab.id] = lab;
+    trackOrder(lab.id);
+    return lab;
+  }
+  function registerMeta(items) {
+    (items || []).forEach(function (m) {
+      if (!m || !m.id) return;
+      var stub = {
+        id: m.id,
+        lesson: m.lesson,
+        skill: m.skill || null,
+        kind: m.kind || undefined,
+        file: m.file || m.id,
+        hero: m.hero || null,
+        minutes: m.minutes || undefined,
+        transfer: (m.transferIds || []).map(function (tid) { return { id: tid }; }),
+        _meta: true
+      };
+      META[m.id] = stub;
+      trackOrder(m.id);
+    });
+  }
+  if (Array.isArray(KL.labIndexData)) registerMeta(KL.labIndexData);
+
+  function isLoaded(id) { return !!LABS[id]; }
+  function get(id) { return LABS[id] || META[id] || null; }
+  function all() { return ORDER.map(function (k) { return LABS[k] || META[k]; }).filter(Boolean); }
+  function metaList() { return ORDER.map(function (k) { return META[k] || LABS[k]; }).filter(Boolean); }
   /** Every activity of one lesson: its lab first, then a "Con thử làm thầy cô" activity if there is one. */
   function forLesson(lesson) { return all().filter(function (l) { return l.lesson === lesson; }).sort(function (a, b) { return (a.kind === 'teacher') - (b.kind === 'teacher'); }); }
   function teacher(lab) { return !!lab && lab.kind === 'teacher'; }
@@ -155,8 +185,23 @@
 
   /** The page body. opts: { profile, onDone } */
   function render(id, opts) {
-    var lab = get(id);
-    if (!lab) return null;
+    var lab = LABS[id] || null;
+    if (!lab) {
+      var meta = META[id];
+      if (!meta) return null;
+      var box = h('div.lab-loading', { 'data-lab-loading': id, role: 'status' }, [
+        bi(B('Đang mở phòng thử…', 'Loading try-it lab…'), 'p', 'muted')
+      ]);
+      if (KL.loader && KL.loader.ensureLab) {
+        var token = KL.loader.beginNav();
+        KL.loader.ensureLab(meta.file || id).then(function (ok) {
+          if (!box.isConnected || !KL.loader.isCurrent(token)) return;
+          if (ok && LABS[id]) box.replaceWith(render(id, opts));
+          else KL.loader.errorCard(box, function () { box.replaceWith(render(id, opts)); });
+        });
+      }
+      return box;
+    }
     opts = opts || {};
     var p = opts.profile || (KL.store && KL.store.active()), s = state(p, id);
     function save() { if (KL.store) KL.store.save(); }
@@ -296,6 +341,6 @@
     return root0;
   }
 
-  KL.labs = { define: define, get: get, all: all, forLesson: forLesson, teacher: teacher, state: state, progress: progress, render: render, record: record,
+  KL.labs = { define: define, registerMeta: registerMeta, isLoaded: isLoaded, metaList: metaList, get: get, all: all, forLesson: forLesson, teacher: teacher, state: state, progress: progress, render: render, record: record,
     deal: deal, order: order, answer: answer, specLine: specLine, random: Math.random };
 })(typeof window !== 'undefined' ? window : globalThis);
