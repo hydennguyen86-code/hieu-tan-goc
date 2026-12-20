@@ -9,7 +9,7 @@ const L=require('./lib'),assert=require('node:assert/strict');
     for (const grade of [3,7]) {
       await page.evaluate(g=>{ KL.store.setActive('p'+g); },grade);
       const courses=await page.evaluate(g=>KL.courses.forGrade(g).filter(c=>!c.examOnly).map(c=>c.id),grade);
-      const want=await page.evaluate(g=>KL.synthesisContent.filter(d=>d.grade===g && d.home).length,grade);
+      const want=await page.evaluate(g=>(KL.synthesisIndexData||KL.synthesisContent).filter(d=>d.grade===g && d.home).length,grade);
       let seen=new Set();
       for (const id of courses) {
         await page.evaluate(id=>{location.hash='#/subject/'+id;},id);
@@ -27,7 +27,7 @@ const L=require('./lib'),assert=require('node:assert/strict');
         await L.assertNoHScroll(page,id);
       }
       // every map with a home in this grade shows up once on some subject page
-      const homed=await page.evaluate(g=>KL.synthesisContent.filter(d=>d.grade===g && d.home).map(d=>d.id),grade);
+      const homed=await page.evaluate(g=>(KL.synthesisIndexData||KL.synthesisContent).filter(d=>d.grade===g && d.home).map(d=>d.id),grade);
       for (const id of homed) assert.ok(seen.has(id),'grade '+grade+': '+id+' is on a chapter');
       total+=seen.size;
       void want;

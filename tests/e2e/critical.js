@@ -34,6 +34,9 @@ const FLOWS = [
   ['d1-d3', 'nguyên nhân gốc nhiều tầng, bản đồ sống 5 trạng thái và báo cáo tuần bố mẹ']
 ,
   ['c3-c4', 'đọc song ngữ VI/EN đủ 7 bước (lớp 3–9) và thẻ phần thưởng 4 chiều']
+,
+  ['synthesis-index', 'thư viện sơ đồ: tìm kiếm, mở sơ đồ, tải lại, đổi chủ đề'],
+  ['synthesis-eager', 'sơ đồ B4: nạp theo lớp và chế độ dự phòng ?load=eager / kl-load=eager (308/308)']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
