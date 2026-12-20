@@ -75,6 +75,8 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương IV · Âm thanh | p7-noise-map | `p7-nm-graph` đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu | 5 | 2 | — | 6 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 2 | HK1×1 | 7 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 2 | HK1×1 | 10 |
+| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-angle` góc bóng bằng góc ở tâm nhờ tia nắng song song | 5 | 2 | — | 6 |
+| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-compute` tính chu vi Trái Đất bằng tỉ lệ góc : 360° | 5 | 2 | — | 6 |
 | Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 2 | HK1×2 | 10 |
 | Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 2 | — | 7 |
 | Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 2 | — | 7 |
@@ -93,7 +95,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 2 | — | 5 |
 | Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 2 | — | 17 |
 
-30 kỹ năng, 217 câu bài đã gắn kỹ năng.
+30 kỹ năng, 216 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -108,7 +110,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 | K7-TU-1 | Từ | Nam châm; Từ trường (Trường từ); Từ trường Trái Đất; Nam châm điện | 11 | `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles` | 33 | — |
 | K6-LUC-1 | Lực (lớp 6) | Lực và tác dụng của lực; Lực tiếp xúc và lực không tiếp xúc; Ma sát; Khối lượng và trọng lượng; Biến dạng của lò xo | 13 | `p7-force-friction` | 17 | — |
 
-Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-tb-cone`, `p7-tb-safe`, `p7-ma-count`, `p7-ma-flip`, `p7-et-ratio`, `p7-et-limits`, `p7-cw-compass`, `p7-cw-triangle`.
+Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-tb-cone`, `p7-tb-safe`, `p7-ma-count`, `p7-ma-flip`, `p7-er-angle`, `p7-er-compute`, `p7-et-ratio`, `p7-et-limits`, `p7-cw-compass`, `p7-cw-triangle`.
 
 ### "Con đang ở đâu?" (8 câu)
 

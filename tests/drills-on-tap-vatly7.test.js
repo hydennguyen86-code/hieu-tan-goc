@@ -50,7 +50,7 @@ test('mỗi câu: 4 lựa chọn, một đáp án đúng, song ngữ, tiếng An
 test('đáp án: tính lại trong test', () => {
   const want = {
     'p7-method-data-de1': (4.1 + 3.9 + 4.0) / 3, 'p7-tb-cone-de1': 25 * 300 / 50, 'p7-speed-calc-de1': 400 / 50 * 3.6, 'p7-speed-calc-de2': 3 / (15 / 60),
-    'p7-road-safety-de1': 10 * 1.2, 'p7-et-ratio-de1': 4 / 20 * 30, 'p7-cw-triangle-de1': 650, 'p7-te-value-de1': 0.5 * 14 + 3, 'p7-te-value-de2': 30 * 1.2 + 2, 'p7-nm-graph-de1': 78 - 60, 'p7-ps-tilt-de1': 2 * 6, 'p7-sound-pitch-de1': 600 / 2, 'p7-echo-de1': 1500 * 0.4 / 2, 'p7-mirror-de1': 2 * (1.5 + 0.5), 'p7-ma-count-de1': 360 / 45 - 1
+    'p7-road-safety-de1': 10 * 1.2, 'p7-et-ratio-de1': 4 / 20 * 30, 'p7-cw-triangle-de1': 650, 'p7-te-value-de1': 0.5 * 14 + 3, 'p7-te-value-de2': 30 * 1.2 + 2, 'p7-nm-graph-de1': 78 - 60, 'p7-ps-tilt-de1': 2 * 6, 'p7-sound-pitch-de1': 600 / 2, 'p7-echo-de1': 1500 * 0.4 / 2, 'p7-mirror-de1': 2 * (1.5 + 0.5), 'p7-ma-count-de1': 360 / 45 - 1, 'p7-er-compute-de1': 500 * 360 / 4.5
   };
   for (const [id, v] of Object.entries(want)) {
     const got = nums(right(byId[id]).text.vi);
