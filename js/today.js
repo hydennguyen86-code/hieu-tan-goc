@@ -499,8 +499,9 @@
       if (due.length >= MANY_DUE) return reviewTip();
       var open = ids.filter(function (id) { return stOf(id) === 'started'; })[0] || ids.filter(function (id) { return stOf(id) === 'needs-work'; })[0];
       if (open) {
-        var i = KL.mastery.firstOpenStep(profile, open), L = KL.lessons[open], step = KL.STEPS[Math.min(i, KL.STEPS.length - 1)];
-        var left = L && L.minutes ? minutes(L.minutes * (KL.STEPS.length - i) / KL.STEPS.length) : 10, sn = stepName(Math.min(i, KL.STEPS.length - 1)), tt = title(open);
+        var i = KL.mastery.firstOpenStep(profile, open), M = KL.lessonMeta && KL.lessonMeta[open], L = KL.lessons[open], step = KL.STEPS[Math.min(i, KL.STEPS.length - 1)];
+        var mins = (M && M.minutes) || (L && L.minutes) || 0;
+        var left = mins ? minutes(mins * (KL.STEPS.length - i) / KL.STEPS.length) : 10, sn = stepName(Math.min(i, KL.STEPS.length - 1)), tt = title(open);
         var redo = stOf(open) === 'needs-work';
         return { kind: 'resume', href: '#/lesson/' + open + (redo ? '/practice' : '/' + step), count: 1, minutes: left, lesson: open,
           reason: redo ? { vi: 'Bài “' + tt.vi + '” chưa đạt. Làm lại phần luyện tập, khoảng ' + left + ' phút.', en: '“' + tt.en + '” is not passed yet. Redo the practice, about ' + left + ' minutes.' }
@@ -516,7 +517,7 @@
       }
       var next = ids.filter(function (id) { return stOf(id) === 'available'; })[0];
       if (next) {
-        var tn = title(next), mn = (KL.lessons[next] && KL.lessons[next].minutes) || 20;
+        var tn = title(next), mn = (KL.lessonMeta && KL.lessonMeta[next] && KL.lessonMeta[next].minutes) || (KL.lessons[next] && KL.lessons[next].minutes) || 20;
         return { kind: started ? 'next' : 'start', href: '#/lesson/' + next, count: 1, minutes: mn, lesson: next,
           reason: !started ? { vi: 'Bắt đầu ' + label.vi + ' với bài “' + tn.vi + '”, khoảng ' + mn + ' phút.', en: 'Start ' + label.en + ' with “' + tn.en + '”, about ' + mn + ' minutes.' }
             : { vi: 'Bài tiếp theo: “' + tn.vi + '”, khoảng ' + mn + ' phút.', en: 'Next lesson: “' + tn.en + '”, about ' + mn + ' minutes.' } };

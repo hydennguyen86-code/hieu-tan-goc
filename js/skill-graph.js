@@ -281,7 +281,7 @@
   }
   function locked(p, id) {
     var s = KL.today.skill(id);
-    return !!(s && KL.mastery && KL.lessons[s.lesson] && KL.mastery.state(p, s.lesson) === 'locked');
+    return !!(s && KL.mastery && ((KL.lessonMeta && KL.lessonMeta[s.lesson]) || KL.lessons[s.lesson]) && KL.mastery.state(p, s.lesson) === 'locked');
   }
   /** Where a tap on a skill goes: { href, mode: 'practise' | 'lesson' | 'unlock' }. A locked lesson the child never answered
    *  stays locked (the lesson page says how to open it); a skill already answered, in a test for instance, can be practised. */

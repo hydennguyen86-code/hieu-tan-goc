@@ -472,7 +472,7 @@
       root.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     } }, labels('Tải bản dự phòng', 'Download previous copy', 'span')) : null;
     var last = Object.keys(profile.lessons).filter(function (lesson) {
-      return KL.lessons[lesson] && profile.lessons[lesson].status === 'started';
+      return ((KL.lessonMeta && KL.lessonMeta[lesson]) || KL.lessons[lesson]) && profile.lessons[lesson].status === 'started';
     }).sort(function (left, right) {
       return String(profile.lessons[right].updatedAt).localeCompare(String(profile.lessons[left].updatedAt));
     })[0];
