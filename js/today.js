@@ -49,6 +49,8 @@
     S('pq-kind', 'm7-proportional', 'tỉ lệ thuận với tỉ lệ nghịch', 'direct and inverse proportion', 'c-neither p-classify p-error p-whatif p-ratio a-taxi m7-prop-apply-apple-table a-own'),
     S('pq-direct', 'm7-proportional', 'cách tính với đại lượng tỉ lệ thuận', 'working with directly proportional quantities', 'c-coef p-connect p-share p-swap a-lemon'),
     S('pq-inverse', 'm7-proportional', 'cách tính với đại lượng tỉ lệ nghịch', 'working with inversely proportional quantities', 'c-speed p-pumps a-beans a-bike'),
+    S('m7-pk-direct', 'm7-paper-stack', 'độ dày chồng giấy tỉ lệ thuận với số tờ, đo nhiều tờ cho ít sai số', 'stack thickness is proportional to the sheet count; measure many sheets to cut error', 'm7pk-w1 m7pk-p1 m7pk-p2 m7pk-p4 m7pk-a2'),
+    S('m7-pk-cover', 'm7-paper-stack', 'bìa cố định: trừ bìa hoặc so hai quyển để tìm độ dày một tờ', 'fixed covers: subtract them or compare two books to find one sheet', 'm7pk-p3 m7pk-p5 m7pk-p6 m7pk-a1 m7pk-a3'),
     S('poly-value', 'm7-polynomial', 'dấu khi thay số âm vào đa thức', 'signs when putting a negative number into a polynomial', 'c-value p-error p-value a-garden a-ball a-pens m7-po-apply-parking-fee'),
     S('poly-collect', 'm7-polynomial', 'cách thu gọn, sắp xếp và tìm bậc của đa thức', 'collecting, ordering and finding the degree of a polynomial', 'c-degree p-collected p-whatif p-order p-constant m7-po-whatif-zero-coef m7-po-apply-print-shirts'),
     S('poly-root', 'm7-polynomial', 'nghiệm của đa thức', 'roots of a polynomial', 'c-root p-root a-own'),

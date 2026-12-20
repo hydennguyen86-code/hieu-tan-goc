@@ -49,6 +49,8 @@
     S('b7-ft-gas', 'b7-fish-tank', 'cá lấy oxygen hoà tan qua mang', 'fish take dissolved oxygen through their gills', 'b7ft-c1 b7ft-c2 b7ft-p5 b7ft-a3'),
     S('b7-lw-transpire', 'b7-leaf-water', 'lá thoát hơi nước qua khí khổng, nắng gió làm thay đổi', 'leaves lose water through stomata; sun and wind change it', 'b7lw-c1 b7lw-p3 b7lw-p5 b7lw-a2'),
     S('b7-lw-ratio', 'b7-leaf-water', 'lập tỉ lệ thức để ước tính lượng nước', 'using proportions to estimate water loss', 'b7lw-c2 b7lw-p1 b7lw-p2 b7lw-p4 b7lw-a1 b7lw-a3'),
+    S('b7-wb-split', 'b7-water-budget', 'cân cả chậu và chậu đối chứng để tách thoát hơi lá với bay hơi đất', 'whole-pot weighing with control pots to split leaf transpiration from soil evaporation', 'b7wb-w2 b7wb-p1 b7wb-p2 b7wb-p4 b7wb-p5 b7wb-a2 b7wb-a3'),
+    S('b7-wb-uptake', 'b7-water-budget', 'nước rễ hút khác nước thoát hơi; giới hạn khi suy luận', 'root uptake is not transpiration; the limits of an inference', 'b7wb-w1 b7wb-p3 b7wb-a1'),
     S('b7-sg-conditions', 'b7-seed-germination', 'điều kiện nảy mầm: nước, không khí, nhiệt độ', 'germination needs water, air and warmth', 'b7sg-c1 b7sg-p1 b7sg-p3 b7sg-p5'),
     S('b7-sg-chance', 'b7-seed-germination', 'tỉ lệ thực nghiệm và loại biến cố khi gieo hạt', 'experimental rates and kinds of events when sowing seeds', 'b7sg-c2 b7sg-p2 b7sg-p4 b7sg-a1 b7sg-a2 b7sg-a3'),
     /* Chương X · Sinh sản; cơ thể là một thể thống nhất */
@@ -161,7 +163,7 @@
     'b7-wn-water': 'K7-VS-4', 'b7-wn-diet': 'K7-VS-4', 'b7-sr-calc': 'K7-VS-4', 'b7-sr-refill': 'K7-VS-4', 'b7-pt-vessels': 'K7-VS-4', 'b7-ae-matter': 'K7-VS-4',
     'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5', 'b7-lb-angle': 'K7-VS-5', 'b7-lb-tropism': 'K7-VS-5',
     'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-tr-read': 'K7-VS-6', 'b7-tr-climate': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6', 'b7-hc-graph': 'K7-VS-6', 'b7-hc-puberty': 'K7-VS-6',
-    'b7-lw-transpire': 'K7-VS-4', 'b7-lw-ratio': 'K7-VS-4', 'b7-ft-volume': 'K7-VS-4', 'b7-ft-gas': 'K7-VS-4', 'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
+    'b7-lw-transpire': 'K7-VS-4', 'b7-lw-ratio': 'K7-VS-4', 'b7-wb-split': 'K7-VS-4', 'b7-wb-uptake': 'K7-VS-4', 'b7-ft-volume': 'K7-VS-4', 'b7-ft-gas': 'K7-VS-4', 'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
     'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7', 'b7-ei-stages': 'K7-VS-6', 'b7-ei-conditions': 'K7-VS-6', 'b7-dl-photoperiod': 'K7-VS-5', 'b7-dl-schedule': 'K7-VS-7', 'b7-cr-cutting': 'K7-VS-7', 'b7-cr-percent': 'K7-VS-7',
     'b7-wb-organs': 'K7-VS-8', 'b7-wb-whole': 'K7-VS-8'
   };

@@ -117,7 +117,7 @@
     'pow-sign': 'T7-SO-2', 'pow-rules': 'T7-SO-2', 'pow-value': 'T7-SO-2',
     'ot-order': 'T7-SO-2', 'ot-move': 'T7-SO-2',
     'real-sqrt': 'T7-SO-3', 'real-sets': 'T7-SO-4', 'real-line': 'T7-SO-4', 'real-round': 'T7-SO-4',
-    'prop-cross': 'T7-TL-1', 'prop-share': 'T7-TL-1', 'pq-kind': 'T7-TL-2', 'pq-direct': 'T7-TL-2', 'pq-inverse': 'T7-TL-2',
+    'prop-cross': 'T7-TL-1', 'prop-share': 'T7-TL-1', 'pq-kind': 'T7-TL-2', 'pq-direct': 'T7-TL-2', 'pq-inverse': 'T7-TL-2', 'm7-pk-direct': 'T7-TL-2', 'm7-pk-cover': 'T7-TL-2',
     'aexpr-words': 'T7-DS-1',   // PR #51 (lập biểu thức đại số), chưa có ở nhánh này
     'poly-collect': 'T7-DS-2', 'poly-root': 'T7-DS-2', 'poly-value': 'T7-DS-2',
     'pop-addsub': 'T7-DS-2', 'pop-mul': 'T7-DS-2', 'pop-check': 'T7-DS-2',

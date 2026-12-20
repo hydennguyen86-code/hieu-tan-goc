@@ -24,6 +24,8 @@
     S('p7-road-safety', 'p7-braking', 'tốc độ và khoảng cách an toàn', 'speed and safe following distance', 'c-react c-four c-phone p-phases p-error p-phone p-sort p-connect p-react p-three a-cross a-school a-seconds a-gap-seconds a-speed-bridge a-own p7-brk-whatif-wet-road'),
     S('p7-sound-travel', 'p7-sound', 'nguồn âm và sự truyền âm', 'sound sources and transmission', 'c-travel p7-snd-c-revise-model p-wind p-bell p-media p7-snd-whatif-water p-louder-faster a-thunder a-desk p7-snd-a-fish a-own'),
     S('p7-sound-pitch', 'p7-sound', 'phân biệt độ cao và độ to của âm', 'distinguishing pitch and loudness', 'c-loud-speed p-graphs p-sort p-freq a-whistle a-ears'),
+    S('p7-tp-scale', 'p7-tempo-pitch', 'đổi BPM ra phách mỗi giây, đọc thang giây và thang mili-giây', 'converting BPM to beats per second, reading the seconds and milliseconds scales', 'p7tp-w1 p7tp-p1 p7tp-p2 p7tp-a1 p7tp-a3'),
+    S('p7-tp-independent', 'p7-tempo-pitch', 'nhịp BPM và tần số Hz độc lập: đổi từng biến so với mẫu gốc', 'tempo (BPM) and frequency (Hz) are independent: change one at a time against a baseline', 'p7tp-w2 p7tp-p3 p7tp-p4 p7tp-p5 p7tp-a2'),
     S('p7-echo', 'p7-sound-reflection', 'nhận biết tiếng vang và tính khoảng cách', 'recognising echoes and calculating distance', 'c-delay c-sonar p-farther p-well p-connect p-order a-depth'),
     S('p7-nm-threshold', 'p7-noise-map', 'so mức ồn với mốc so sánh 70 dB, chọn chỗ yên hơn ở các mốc đã đo', 'comparing noise with a 70 dB comparison mark and choosing the quieter spot at the measured times', 'p7nm-c1 p7nm-p1 p7nm-p3 p7nm-p5 p7nm-a3'),
     S('p7-nm-graph', 'p7-noise-map', 'đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu', 'reading a noise line graph: rises, falls, differences', 'p7nm-c2 p7nm-p2 p7nm-p4 p7nm-a1 p7nm-a2'),
@@ -225,7 +227,7 @@
     'luyen-on-tnxh3-static': T({ 's3-sc-rub': 's3-sc-rub-de1 s3-sc-rub-de2', 's3-sc-storm': 's3-sc-storm-de1 s3-sc-storm-de2', 's3-sc-apply': 's3-sc-apply-de1 s3-sc-apply-de2' }),
     /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-te-expr': 'p7-te-expr-de1 p7-te-expr-de2', 'p7-te-value': 'p7-te-value-de1 p7-te-value-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
-    'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2', 'p7-nm-threshold': 'p7-nm-threshold-de1 p7-nm-threshold-de2', 'p7-nm-graph': 'p7-nm-graph-de1 p7-nm-graph-de2' }),
+    'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2', 'p7-nm-threshold': 'p7-nm-threshold-de1 p7-nm-threshold-de2', 'p7-nm-graph': 'p7-nm-graph-de1 p7-nm-graph-de2', 'p7-tp-scale': 'p7-tp-scale-de1 p7-tp-scale-de2', 'p7-tp-independent': 'p7-tp-independent-de1 p7-tp-independent-de2' }),
     'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-tb-cone': 'p7-tb-cone-de1 p7-tb-cone-de2', 'p7-tb-safe': 'p7-tb-safe-de1 p7-tb-safe-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2', 'p7-ma-count': 'p7-ma-count-de1 p7-ma-count-de2', 'p7-ma-flip': 'p7-ma-flip-de1 p7-ma-flip-de2', 'p7-er-angle': 'p7-er-angle-de1 p7-er-angle-de2', 'p7-er-compute': 'p7-er-compute-de1 p7-er-compute-de2'}),
     'luyen-on-ly7-tu': T({ 'p7-cw-compass': 'p7-cw-compass-de1 p7-cw-compass-de2', 'p7-cw-triangle': 'p7-cw-triangle-de1 p7-cw-triangle-de2', 'p7-et-ratio': 'p7-et-ratio-de1 p7-et-ratio-de2', 'p7-et-limits': 'p7-et-limits-de1 p7-et-limits-de2', 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
@@ -363,6 +365,8 @@
     S('b8-cr-blood', 'b8-circulation', 'thành phần máu và chức năng tế bào máu', 'blood components and blood cell jobs', 'c-clot p-cell-jobs a-pus a-heart-habits'),
     S('b8-cr-vessels', 'b8-circulation', 'cấu tạo tim, van tim và ba loại mạch máu', 'heart structure, valves and blood vessels', 'c-pa p-artery-error p-leaky-valve p-narrow p-thick-wall a-artery-wall'),
     S('b8-cr-loops', 'b8-circulation', 'hai vòng tuần hoàn và phối hợp trao đổi khí', 'two circulations and gas transport link', 'c-revise-model c-one-loop p-systemic-order p-oxygen-sort p-heart-passes a-run-pulse a-breath-link'),
+    S('b8-hi-threshold', 'b8-herd-immunity', 'ngưỡng miễn dịch cộng đồng (R₀ − 1)/R₀ và tỉ lệ cần tiêm', 'the herd immunity threshold (R₀ − 1)/R₀ and the share to vaccinate', 'b8hi-w1 b8hi-p2 b8hi-p3 b8hi-p4 b8hi-p5'),
+    S('b8-hi-protect', 'b8-herd-immunity', 'tiêm đủ mũi, che chở người không tiêm được, vùng tiêm thấp', 'full doses, protecting those who cannot be vaccinated, low-coverage pockets', 'b8hi-p1 b8hi-p6 b8hi-a1 b8hi-a2 b8hi-a3 b8hi-a4'),
     S('b8-bd-refill', 'b8-blood-donation', 'cơ thể bù lại máu sau khi hiến: huyết tương, hồng cầu, tiểu cầu', 'how the body refills after giving blood: plasma, red cells, platelets', 'b8bd-w1 b8bd-p2 b8bd-p3 b8bd-p5 b8bd-a3'),
     S('b8-bd-rules', 'b8-blood-donation', 'tính lượng máu được hiến và lịch hiến an toàn (9 mL/kg, tối đa 500 mL, cách 12 tuần)', 'working out a safe donation amount and schedule (9 mL/kg, at most 500 mL, 12 weeks apart)', 'b8bd-p1 b8bd-p4 b8bd-p6 b8bd-a1 b8bd-a2 b8bd-a4'),
     S('b8-br-airway', 'b8-breathing', 'đường dẫn khí và bảo vệ hệ hô hấp', 'airways and protecting the respiratory system', 'c-nose p-path p-volume a-smoke'),
@@ -688,7 +692,7 @@
   var yccdOfKhtn7 = {
     'p7-method-plan': 'K7-MODAU-1', 'p7-method-data': 'K7-MODAU-1', 'p7-force-friction': 'K6-LUC-1',
     'p7-speed-calc': 'K7-TOCDO-1', 'p7-speed-graph': 'K7-TOCDO-1', 'p7-te-expr': 'K7-TOCDO-1', 'p7-te-value': 'K7-TOCDO-1', 'p7-road-safety': 'K7-TOCDO-1',
-    'p7-sound-travel': 'K7-AMTHANH-1', 'p7-sound-pitch': 'K7-AMTHANH-1', 'p7-echo': 'K7-AMTHANH-1', 'p7-noise': 'K7-AMTHANH-1', 'p7-nm-threshold': 'K7-AMTHANH-1', 'p7-nm-graph': 'K7-AMTHANH-1',
+    'p7-sound-travel': 'K7-AMTHANH-1', 'p7-sound-pitch': 'K7-AMTHANH-1', 'p7-tp-scale': 'K7-AMTHANH-1', 'p7-tp-independent': 'K7-AMTHANH-1', 'p7-echo': 'K7-AMTHANH-1', 'p7-noise': 'K7-AMTHANH-1', 'p7-nm-threshold': 'K7-AMTHANH-1', 'p7-nm-graph': 'K7-AMTHANH-1',
     'p7-light-beam': 'K7-ANHSANG-1', 'p7-shadow': 'K7-ANHSANG-1', 'p7-reflect-law': 'K7-ANHSANG-1', 'p7-mirror': 'K7-ANHSANG-1', 'p7-ps-path': 'K7-ANHSANG-1', 'p7-ps-tilt': 'K7-ANHSANG-1',
     'p7-magnet-poles': 'K7-TU-1', 'p7-magnet-field': 'K7-TU-1', 'p7-em-design': 'K7-TU-1', 'p7-em-poles': 'K7-TU-1',
     'c7-atom-parts': 'K7-NGUYENTU-1', 'c7-atom-mass': 'K7-NGUYENTU-1', 'c7-element-id': 'K7-NGUYENTU-1', 'c7-npk-element': 'K7-NGUYENTU-1', 'c7-npk-mass': 'K7-NGUYENTU-1',
@@ -924,7 +928,9 @@
     S('p9-ia-induction', 'p9-induction-ac', 'cảm ứng điện từ, tạo dòng xoay chiều', 'induction and generating AC', 'p9ia-c1 p9ia-p2 p9ia-p3 p9ia-p4 p9ia-a3 p9ia-a4'),
     S('p9-ia-effects', 'p9-induction-ac', 'tác dụng của dòng điện xoay chiều, an toàn điện', 'effects of AC and electrical safety', 'p9ia-p1 p9ia-p5 p9ia-p6 p9ia-a1 p9ia-a2'),
     S('p9-es-fossil', 'p9-energy-sources', 'vòng năng lượng, năng lượng hoá thạch', 'the energy cycle and fossil energy', 'p9es-c1 p9es-p2 p9es-p5 p9es-a3'),
-    S('p9-es-renew', 'p9-energy-sources', 'năng lượng tái tạo và dùng năng lượng hiệu quả', 'renewable energy and efficient use', 'p9es-p1 p9es-p3 p9es-p4 p9es-p6 p9es-a1 p9es-a2 p9es-a4')
+    S('p9-es-renew', 'p9-energy-sources', 'năng lượng tái tạo và dùng năng lượng hiệu quả', 'renewable energy and efficient use', 'p9es-p1 p9es-p3 p9es-p4 p9es-p6 p9es-a1 p9es-a2 p9es-a4'),
+    S('p9-rs-count', 'p9-rooftop-solar', 'giờ nắng tương đương, điện mỗi tấm và bất phương trình số tấm pin', 'peak sun hours, energy per panel and the inequality for panel count', 'p9rs-w1 p9rs-p1 p9rs-p4 p9rs-p6 p9rs-a1 p9rs-a4'),
+    S('p9-rs-conditions', 'p9-rooftop-solar', 'nhiệt độ, bóng che và vị trí lắp ảnh hưởng tới điện của pin', 'how heat, shading and placement change panel output', 'p9rs-p2 p9rs-p3 p9rs-p5 p9rs-a2 p9rs-a3')
   ];
   var hoa9 = [
     S('c9-mt-series', 'c9-metals', 'dãy hoạt động hoá học của kim loại và phản ứng thế', 'reactivity series of metals and displacement', 'check-salt p-series p-mistake p-replace c9-met-whatif-zinc-salt'),
@@ -968,6 +974,8 @@
     S('m4-ex-val', 'm4-expressions', 'tính giá trị biểu thức có chứa một, hai, ba chữ', 'evaluating expressions with letters', 'c-value p-abc p-error p-53'),
     S('m4-ex-form', 'm4-expressions', 'lập công thức chu vi, diện tích và thứ tự tính', 'writing perimeter/area formulas and steps', 'c-rect p-whatif p-classify p-steps p-matches m4-ex-whatif-matches'),
     S('m4-ex-apply', 'm4-expressions', 'vận dụng biểu thức chữ vào hàng rào, khung và vé', 'applying expressions to fences, frames and tickets', 'a-fence a-frame a-ticket m4-ex-apply-shop'),
+    S('m4-fg-gaps', 'm4-flag-gaps', 'đếm khoảng hở giữa các lá cờ trên dây thẳng và vòng khép kín', 'counting gaps between flags on a straight rope and a closed loop', 'm4fg-w1 m4fg-p3 m4fg-p5 m4fg-a2'),
+    S('m4-fg-length', 'm4-flag-gaps', 'lập và tính biểu thức độ dài dây cờ theo số cờ, khoảng hở, hai đầu', 'writing and evaluating the rope-length expression from flags, gaps and ends', 'm4fg-w2 m4fg-p1 m4fg-p2 m4fg-p4 m4fg-p6 m4fg-a1 m4fg-a3'),
     S('m4-cr-cmp', 'm4-compare-round', 'so sánh và sắp xếp số có nhiều chữ số', 'comparing and ordering multi-digit numbers', 'c-compare p-more-digits p-first-diff p-order p-biggest'),
     S('m4-cr-round', 'm4-compare-round', 'làm tròn số đến hàng nghìn, chục nghìn, trăm nghìn', 'rounding large numbers to nearest thousand or higher', 'c-round c-next p-carry-error p-middle p-classify p-next'),
     S('m4-cr-apply', 'm4-compare-round', 'đọc số lớn và làm tròn trong tin tức, mua sắm', 'reading and rounding large numbers in real life', 'a-connect a-news a-bikes a-tv')
