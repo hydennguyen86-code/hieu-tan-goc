@@ -83,13 +83,15 @@ async function main() {
     // later batches register more sets after these six (js/drills.js and others); this flow checks the original six
     const all = await phone.evaluate(() => KL.drillSets.toan7.length);
     assert.ok(all >= 6, 'at least six Toán 7 drill sets, found ' + all);
-    const sets = await phone.evaluate(() => KL.drillSets.toan7.slice(0, 6).map((id) => ({ id, n: KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0) })));
+    const sets = await phone.evaluate(() => KL.drillSets.toan7.slice(0, 6).map((id) => ({ id, n: 0 })));  // n is read after the set opens (lazy-loaded sets)
     for (const set of sets) {
       await phone.click('[data-subject-tab="toan7"]');
       await phone.waitForSelector('[data-view="subject"][data-course="toan7"] [data-role="course-drills"]');
       const link = phone.locator('[data-act="open-drill"][data-exam="' + set.id + '"]');
       await link.scrollIntoViewIfNeeded(); await link.click();
       await phone.waitForSelector('[data-view="semester-review"][data-exam="' + set.id + '"]');
+      set.n = await phone.evaluate((id) => KL.semesterExams[id].groups.reduce((a, g) => a + g.items.length, 0), set.id);
+      assert.ok(set.n > 0, set.id + ' has questions once opened');
       const rightAt = await phone.evaluate((id) => {
         const items = KL.semesterExams[id].groups.flatMap((g) => g.items);
         return Array.from(document.querySelectorAll('[data-semester-question]')).map((f, i) => {

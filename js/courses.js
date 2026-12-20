@@ -15,7 +15,7 @@
         { title: { vi: 'Chương III · Góc và đường thẳng song song', en: 'Chapter III · Angles and parallel lines' }, ids: ['m7-angles', 'm7-parallel', 'm7-theorems'] },
         { title: { vi: 'Chương IV · Tam giác bằng nhau', en: 'Chapter IV · Congruent triangles' }, ids: ['m7-congruent-triangles', 'm7-right-triangle-congruence', 'm7-isosceles'] },
         { title: { vi: 'Chương V · Thu thập và biểu diễn dữ liệu', en: 'Chapter V · Collecting and showing data' }, ids: ['m7-data', 'm7-data-problems'] },
-        { title: { vi: 'Chương VI · Tỉ lệ thức và đại lượng tỉ lệ', en: 'Chapter VI · Proportions' }, ids: ['m7-proportion', 'm7-proportional'] },
+        { title: { vi: 'Chương VI · Tỉ lệ thức và đại lượng tỉ lệ', en: 'Chapter VI · Proportions' }, ids: ['m7-proportion', 'm7-proportional', 'm7-paper-stack'] },
         { title: { vi: 'Chương VII · Biểu thức đại số và đa thức một biến', en: 'Chapter VII · Algebraic expressions and polynomials' }, ids: ['m7-algebraic-expressions', 'm7-polynomial', 'm7-polynomial-operations', 'm7-polynomial-division'] },
         { title: { vi: 'Chương VIII · Làm quen với biến cố và xác suất của biến cố', en: 'Chapter VIII · Events and probability' }, ids: ['m7-probability'] },
         { title: { vi: 'Chương IX · Quan hệ giữa các yếu tố trong một tam giác', en: 'Chapter IX · Relations inside a triangle' }, ids: ['m7-triangle-sides', 'm7-triangle-medians-bisectors', 'm7-triangle-perpendicular-altitudes', 'm7-geo-real'] },
@@ -26,7 +26,7 @@
       chapters: [
         { title: { vi: 'Mở đầu · Phương pháp học KHTN', en: 'Introduction · How science works' }, ids: ['p7-methods'] },
         { title: { vi: 'Chương III · Tốc độ', en: 'Chapter III · Speed' }, ids: ['p7-speed', 'p7-trip-expression', 'p7-braking'] },
-        { title: { vi: 'Chương IV · Âm thanh', en: 'Chapter IV · Sound' }, ids: ['p7-sound', 'p7-sound-reflection', 'p7-noise-map'] },
+        { title: { vi: 'Chương IV · Âm thanh', en: 'Chapter IV · Sound' }, ids: ['p7-sound', 'p7-tempo-pitch', 'p7-sound-reflection', 'p7-noise-map'] },
         { title: { vi: 'Chương V · Ánh sáng', en: 'Chapter V · Light' }, ids: ['p7-light-shadow', 'p7-eratosthenes', 'p7-reflection', 'p7-mirror-angles', 'p7-periscope', 'p7-truck-blindspot'] },
         { title: { vi: 'Chương VI · Từ', en: 'Chapter VI · Magnetism' }, ids: ['p7-magnet', 'p7-compass-walk', 'p7-electromagnet', 'p7-electromagnet-turns'] },
         { title: { vi: 'Nền tảng từ lớp 6', en: 'Grade 6 foundations' }, ids: ['p7-friction'] }
@@ -40,7 +40,7 @@
     { id: 'sinhhoc7', grade: 7, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 7', en: 'Grade 7 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-metabolism', 'b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-sweat-refill', 'b7-meal-energy', 'b7-plant-transport', 'b7-leaf-water', 'b7-animal-exchange', 'b7-fish-tank'] },
+        { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-metabolism', 'b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-sweat-refill', 'b7-meal-energy', 'b7-plant-transport', 'b7-leaf-water', 'b7-water-budget', 'b7-animal-exchange', 'b7-fish-tank'] },
         { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses', 'b7-light-bend'] },
         { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth', 'b7-tree-rings', 'b7-height-chart', 'b7-seed-germination'] },
         { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-egg-incubator', 'b7-dragonfruit-lights', 'b7-cutting-roots', 'b7-whole-body'] }
@@ -62,7 +62,7 @@
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },
       chapters: [
-        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-expressions'] },
+        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-expressions', 'm4-flag-gaps'] },
         { title: { vi: 'Góc và đơn vị đo góc', en: 'Angles' }, ids: ['m4-angles'] },
         { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers', 'm4-compare-round'] },
         { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions'] }
@@ -104,7 +104,7 @@
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
+        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
         { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-biosphere', 'b8-environment', 'b8-air-quality'] }
       ] },
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
@@ -178,7 +178,7 @@
         { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction', 'p9-total-reflection-prism', 'p9-lenses', 'p9-lab-focal-length'] },
         { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-electric-power', 'p9-power-bank'] },
         { title: { vi: 'Chương IV · Điện từ', en: 'Chapter IV · Electromagnetism' }, ids: ['p9-induction-ac'] },
-        { title: { vi: 'Chương V · Năng lượng với cuộc sống', en: 'Chapter V · Energy and life' }, ids: ['p9-energy-sources'] }
+        { title: { vi: 'Chương V · Năng lượng với cuộc sống', en: 'Chapter V · Energy and life' }, ids: ['p9-energy-sources', 'p9-rooftop-solar'] }
       ] },
     { id: 'hoahoc9', grade: 9, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science9',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 9', en: 'Grade 9 chemistry' },

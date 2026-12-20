@@ -69,6 +69,8 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 16 | 2 | HK1×1 | 17 |
 | Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 2 | HK1×2 | 11 |
 | Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 2 | — | 7 |
+| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-scale` đổi BPM ra phách mỗi giây, đọc thang giây và thang mili-giây | 4 | 2 | — | 5 |
+| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-independent` nhịp BPM và tần số Hz độc lập: đổi từng biến so với mẫu gốc | 5 | 2 | — | 6 |
 | Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | 2 | — | 8 |
 | Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 9 | 2 | HK1×2 | 10 |
 | Chương IV · Âm thanh | p7-noise-map | `p7-nm-threshold` so mức ồn với mốc so sánh 70 dB, chọn chỗ yên hơn ở các mốc đã đo | 5 | 2 | — | 6 |
@@ -95,7 +97,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 2 | — | 5 |
 | Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 2 | — | 17 |
 
-34 kỹ năng, 237 câu bài đã gắn kỹ năng.
+36 kỹ năng, 246 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -105,7 +107,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 |---|---|---|---|---|---|---|
 | K7-MODAU-1 | Mở đầu | Mở đầu | 5 | `p7-method-plan`, `p7-method-data` | 17 | — |
 | K7-TOCDO-1 | Tốc độ | Tốc độ chuyển động; Đo tốc độ; Đồ thị quãng đường – thời gian | 6 | `p7-speed-calc`, `p7-speed-graph`, `p7-te-expr`, `p7-te-value`, `p7-road-safety` | 43 | — |
-| K7-AMTHANH-1 | Âm thanh | Mô tả sóng âm; Độ to và độ cao của âm; Phản xạ âm | 8 | `p7-sound-travel`, `p7-sound-pitch`, `p7-echo`, `p7-nm-threshold`, `p7-nm-graph`, `p7-noise` | 44 | — |
+| K7-AMTHANH-1 | Âm thanh | Mô tả sóng âm; Độ to và độ cao của âm; Phản xạ âm | 8 | `p7-sound-travel`, `p7-sound-pitch`, `p7-tp-scale`, `p7-tp-independent`, `p7-echo`, `p7-nm-threshold`, `p7-nm-graph`, `p7-noise` | 54 | — |
 | K7-ANHSANG-1 | Ánh sáng | Ánh sáng, tia sáng; Sự phản xạ ánh sáng; Ảnh của vật tạo bởi gương phẳng | 8 | `p7-light-beam`, `p7-shadow`, `p7-reflect-law`, `p7-mirror`, `p7-ps-path`, `p7-ps-tilt` | 42 | — |
 | K7-TU-1 | Từ | Nam châm; Từ trường (Trường từ); Từ trường Trái Đất; Nam châm điện | 11 | `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles` | 33 | — |
 | K6-LUC-1 | Lực (lớp 6) | Lực và tác dụng của lực; Lực tiếp xúc và lực không tiếp xúc; Ma sát; Khối lượng và trọng lượng; Biến dạng của lò xo | 13 | `p7-force-friction` | 17 | — |
@@ -157,6 +159,8 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-stomata` khí khổng và vai trò của thoát hơi nước | 8 | — | hk2×1, t3×6 | 7 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-transpire` lá thoát hơi nước qua khí khổng, nắng gió làm thay đổi | 4 | — | — | 3 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-ratio` lập tỉ lệ thức để ước tính lượng nước | 6 | — | — | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-split` cân cả chậu và chậu đối chứng để tách thoát hơi lá với bay hơi đất | 6 | — | — | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-uptake` nước rễ hút khác nước thoát hơi; giới hạn khi suy luận | 3 | — | — | 2 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-gas` đường đi của khí oxygen và carbon dioxide trong cơ thể | 8 | — | hk2×1, t3×3 | 7 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-matter` đường đi của chất dinh dưỡng và chất thải ở động vật | 8 | — | t3×4 | 7 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-volume` thể tích nước và diện tích mặt thoáng của bể | 6 | — | — | 5 |
@@ -186,7 +190,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | — | hk2×1, t5×1 | 5 |
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | — | hk2×1, t5×1 | 4 |
 
-46 kỹ năng, 258 câu bài đã gắn kỹ năng.
+48 kỹ năng, 267 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -197,7 +201,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 | K7-VS-1 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Vai trò trao đổi chất và chuyển hoá năng lượng | 2 | `b7-mt-exchange`, `b7-mt-energy` | 12 | — |
 | K7-VS-2 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Khái quát trao đổi chất và chuyển hoá năng lượng: Chuyển hoá năng lượng ở tế bào (Quang hợp; Hô hấp tế bào) | 8 | `b7-ps-equation`, `b7-ps-leaf`, `b7-ps-factors`, `b7-resp-process`, `b7-resp-link`, `b7-resp-store` | 34 | — |
 | K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí | 3 | `b7-pt-stomata`, `b7-ae-gas` | 18 | — |
-| K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-sr-calc`, `b7-sr-refill`, `b7-pt-vessels`, `b7-ae-matter`, `b7-me-expr`, `b7-me-compare`, `b7-ft-volume`, `b7-ft-gas`, `b7-lw-transpire`, `b7-lw-ratio` | 71 | — |
+| K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-sr-calc`, `b7-sr-refill`, `b7-pt-vessels`, `b7-ae-matter`, `b7-me-expr`, `b7-me-compare`, `b7-ft-volume`, `b7-ft-gas`, `b7-lw-transpire`, `b7-lw-ratio`, `b7-wb-split`, `b7-wb-uptake` | 81 | — |
 | K7-VS-5 | Cảm ứng ở sinh vật | Khái niệm cảm ứng; Cảm ứng ở thực vật; Cảm ứng ở động vật; Tập tính ở động vật: khái niệm, ví dụ minh hoạ; Vai trò cảm ứng đối với sinh vật | 7 | `b7-cu-plant`, `b7-cu-behaviour`, `b7-lb-angle`, `b7-lb-tropism`, `b7-dl-photoperiod` | 30 | — |
 | K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors`, `b7-tr-read`, `b7-tr-climate`, `b7-hc-graph`, `b7-hc-puberty`, `b7-sg-conditions`, `b7-sg-chance`, `b7-ei-stages`, `b7-ei-conditions` | 59 | — |
 | K7-VS-7 | Sinh sản ở sinh vật | Khái niệm sinh sản ở sinh vật; Sinh sản vô tính; Sinh sản hữu tính; Các yếu tố ảnh hưởng đến sinh sản ở sinh vật; Điều hoà, điều khiển sinh sản ở sinh vật | 14 | `b7-rp-asexual`, `b7-rp-flower`, `b7-rp-control`, `b7-dl-schedule`, `b7-cr-cutting`, `b7-cr-percent` | 33 | — |
