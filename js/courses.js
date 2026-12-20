@@ -43,7 +43,7 @@
         { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-metabolism', 'b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-meal-energy', 'b7-plant-transport', 'b7-leaf-water', 'b7-animal-exchange', 'b7-fish-tank'] },
         { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses', 'b7-light-bend'] },
         { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth', 'b7-tree-rings', 'b7-height-chart', 'b7-seed-germination'] },
-        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-cutting-roots', 'b7-whole-body'] }
+        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-egg-incubator', 'b7-cutting-roots', 'b7-whole-body'] }
       ] },
     { id: 'khtn7', grade: 7, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: '',
       title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 7', en: 'Grade 7 science exams' },
@@ -104,7 +104,7 @@
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
+        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
         { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-biosphere', 'b8-environment', 'b8-air-quality'] }
       ] },
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
@@ -200,7 +200,7 @@
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [
-        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-family-relatives', 's3-fire-safety', 's3-home-hygiene', 's3-tap-water'] },
+        { title: { vi: 'Gia đình', en: 'Family' }, ids: ['s3-family-relatives', 's3-fire-safety', 's3-home-hygiene', 's3-sneeze-cover', 's3-tap-water'] },
         { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-community-action', 's3-bottle-drive', 's3-school-tradition', 's3-school-safety'] },
         { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production', 's3-landmarks', 's3-museum-visit'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-plant-needs', 's3-animal-parts', 's3-pet-food', 's3-use-wisely', 's3-leaf-area'] },
