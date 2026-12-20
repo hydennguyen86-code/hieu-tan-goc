@@ -436,6 +436,7 @@
       toggle.addEventListener('click', function () { KL.speak.setMuted(KL.store.soundOn(p)); paint(); });
       paint();
       var offSub = KL.speak.onChange(function () { if (viBtn.isConnected) paint(); else offSub(); });
+      if (ui.onUnmount) ui.onUnmount(offSub);
       return h('div.row.speak-bar-opt', { 'data-role': 'bilingual-speak-bar' }, [viBtn, enBtn, stopBtn, toggle]);
     }
 
@@ -461,6 +462,7 @@
       draw();
       if (KL.speak) {
         var off1 = KL.speak.onChange(function () { if (note.isConnected) draw(); else off1(); });
+        if (ui.onUnmount) ui.onUnmount(off1);
       }
       return h('div.speak-bar', { 'data-role': 'speak-bar' }, [again, toggle, note]);
     }

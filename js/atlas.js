@@ -622,6 +622,10 @@
     }
     inspect(selected, false);
     if (!subject && params.focus === selected) { expanded = true; placeDetail(); }
-    if (window.ResizeObserver) new ResizeObserver(placeDetail).observe(page);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { if (!page.isConnected) { ro.disconnect(); return; } placeDetail(); });
+      ro.observe(page);
+      if (ui.onUnmount) ui.onUnmount(function () { ro.disconnect(); });
+    }
   };
 })(window.KL);

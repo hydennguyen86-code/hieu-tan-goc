@@ -216,6 +216,7 @@
       }
       draw();
       var off = KL.speak.onChange(function () { if (line.isConnected) draw(); else off(); });
+      if (ui.onUnmount) ui.onUnmount(off);
       return h('section.card', { 'data-view': 'parent-voice' }, [h('div.card-head', null, bi(t('voiceTitle'), 'h2')), line,
         h('div.row', null, ui.button(t('voiceTest'), { kind: 'primary', icon: 'sound', act: 'voice-test', onClick: function () {
           ui.clear(result);
