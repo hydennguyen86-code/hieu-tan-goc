@@ -37,7 +37,8 @@ const FLOWS = [
 ,
   ['synthesis-index', 'thư viện sơ đồ: tìm kiếm, mở sơ đồ, tải lại, đổi chủ đề'],
   ['synthesis-eager', 'sơ đồ B4: nạp theo lớp và chế độ dự phòng ?load=eager / kl-load=eager (308/308)'],
-  ['labs-lazy', 'phòng thử B5: chỉ mục nhẹ, nạp theo nhu cầu, 12 làm thầy cô, ?load=eager và chống mở nhầm khi quay lại']
+  ['labs-lazy', 'phòng thử B5: chỉ mục nhẹ, nạp theo nhu cầu, 12 làm thầy cô, ?load=eager và chống mở nhầm khi quay lại'],
+  ['exams-drills-lazy', 'đề thi & bộ luyện B6: nạp theo nhu cầu (28 đề + 45 bộ luyện), tải lại giữa đề, ?load=eager']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });

@@ -99,6 +99,10 @@
   function ensureExam(id) {
     var safe = cleanId(id);
     if (!safe) return Promise.resolve(false);
+    if (KL.mockExams && KL.mockExams.isLoaded) {
+      if (KL.mockExams.isLoaded(safe)) return Promise.resolve(true);
+      return loadScript('exams/' + safe + '.js').then(function (ok) { return !!(ok && KL.mockExams.isLoaded(safe)); });
+    }
     if (KL.mockExams && KL.mockExams.get && KL.mockExams.get(safe)) return Promise.resolve(true);
     return loadScript('exams/' + safe + '.js');
   }
@@ -106,7 +110,36 @@
   function ensureDrill(name) {
     var safe = cleanId(name);
     if (!safe) return Promise.resolve(false);
-    return loadScript('drills/' + safe + '.js');
+    return loadScript('drills/' + safe + '.js').then(function (ok) {
+      if (ok && KL.drills && typeof KL.drills.syncGlobals === 'function') KL.drills.syncGlobals();
+      return ok;
+    });
+  }
+
+  function ensureCourseDrills(course) {
+    var safe = cleanId(course);
+    if (!safe || !KL.drills || typeof KL.drills.courseFiles !== 'function') return Promise.resolve(true);
+    if (KL.drills.isCourseLoaded && KL.drills.isCourseLoaded(safe)) return Promise.resolve(true);
+    var files = KL.drills.courseFiles(safe);
+    if (!files || !files.length) return Promise.resolve(true);
+    // Load sequentially so art files (tnxh3-hinh-1..4) and base drills run before dependents
+    var p = Promise.resolve(true);
+    files.forEach(function (f) {
+      p = p.then(function (prevOk) {
+        return loadScript('drills/' + f + '.js').then(function (ok) { return prevOk && ok; });
+      });
+    });
+    return p.then(function (ok) {
+      if (KL.drills && typeof KL.drills.syncGlobals === 'function') KL.drills.syncGlobals();
+      return ok;
+    });
+  }
+
+  function ensureDrillSet(id) {
+    var ex = KL.semesterExams && KL.semesterExams[id];
+    if (!ex) return Promise.resolve(false);
+    if (KL.drills && KL.drills.isLoaded && KL.drills.isLoaded(id)) return Promise.resolve(true);
+    return ex.course ? ensureCourseDrills(ex.course) : Promise.resolve(true);
   }
 
   function ensureLab(id) {
@@ -181,14 +214,17 @@
           if (m && m.id && !KL.labs.isLoaded(m.id)) jobs.push(ensureLab(m.id));
         });
       }
+      if (KL.mockExams && Array.isArray(KL.mockExams.FILES)) {
+        KL.mockExams.FILES.forEach(function (f) { jobs.push(ensureExam(f)); });
+      }
+      if (KL.drills && typeof KL.drills.courseFiles === 'function') {
+        Object.keys(KL.drills.courseFiles()).forEach(function (c) { jobs.push(ensureCourseDrills(c)); });
+      }
     }
     (KL.nodeOrder || []).forEach(function (id) {
       jobs.push(loadScript('lessons/' + id + '/widgets.js'));
       jobs.push(loadScript('lessons/' + id + '/lesson.js'));
     });
-    if (KL.mockExams && Array.isArray(KL.mockExams.FILES)) {
-      KL.mockExams.FILES.forEach(function (f) { jobs.push(loadScript('exams/' + f + '.js')); });
-    }
     return Promise.all(jobs);
   }
 
@@ -223,6 +259,8 @@
     ensureLessons: ensureLessons,
     ensureExam: ensureExam,
     ensureDrill: ensureDrill,
+    ensureCourseDrills: ensureCourseDrills,
+    ensureDrillSet: ensureDrillSet,
     ensureLab: ensureLab,
     ensureSynthesis: ensureSynthesis,
     loadAll: loadAll,

@@ -12,6 +12,14 @@
 
   var COURSE_GRADE = { toan3: 3, tnxh3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7, vatly7: 7 };
 
+  var COURSE_FILES = {};
+  var REGISTERED_GLOBALS = {};
+
+  function addToCourse(course, id) {
+    var list = KL.drillSets[course] || (KL.drillSets[course] = []);
+    if (list.indexOf(id) < 0) list.push(id);
+  }
+
   /** Register the sets of one course, after any already registered for it. Returns the new exam ids, in order. */
   function register(course, sets) {
     var grade = COURSE_GRADE[course];
@@ -29,19 +37,72 @@
         written: [],
         games: set.games || []   // classify / order picture games, shown after the questions (js/semester-review.js)
       };
+      addToCourse(course, id);
       return id;
     });
-    KL.drillSets[course] = (KL.drillSets[course] || []).concat(ids);
     return ids;
   }
 
-  KL.drills = { register: register };
-  if (KL.toan7Drills) register('toan7', KL.toan7Drills);
-  if (KL.sinhhoc7Drills) register('sinhhoc7', KL.sinhhoc7Drills);
-  if (KL.toan3SkillDrills) register('toan3', KL.toan3SkillDrills);
-  if (KL.toan7SkillDrills) register('toan7', KL.toan7SkillDrills);
-  if (KL.toan7ReviewDrills) register('toan7', KL.toan7ReviewDrills);
-  if (KL.hoahoc7ReviewDrills) register('hoahoc7', KL.hoahoc7ReviewDrills);
-  if (KL.vatly7ReviewDrills) register('vatly7', KL.vatly7ReviewDrills);
-  if (KL.tnxh3ReviewDrills) register('tnxh3', KL.tnxh3ReviewDrills);
+  /** B6: register lightweight metadata stubs so Subject pages list all drill sets without loading 1 MB of drills/*.js at boot. */
+  function registerMeta(sets, courseFiles) {
+    if (courseFiles && typeof courseFiles === 'object') {
+      Object.keys(courseFiles).forEach(function (c) { COURSE_FILES[c] = courseFiles[c].slice(); });
+    }
+    (sets || []).forEach(function (m) {
+      if (!m || !m.id || !m.course) return;
+      if (!KL.semesterExams[m.id]) {
+        KL.semesterExams[m.id] = {
+          id: m.id, grade: m.grade || COURSE_GRADE[m.course], drill: true, course: m.course,
+          title: m.title, groups: [], written: [], games: [], _meta: true
+        };
+      }
+      addToCourse(m.course, m.id);
+    });
+  }
+
+  function isLoaded(id) {
+    var ex = KL.semesterExams && KL.semesterExams[id];
+    return !!(ex && !ex._meta);
+  }
+  function isCourseLoaded(course) {
+    var ids = KL.drillSets && KL.drillSets[course];
+    if (!ids || !ids.length) return true;
+    return ids.every(isLoaded);
+  }
+  function courseFiles(course) {
+    return course ? (COURSE_FILES[course] || []).slice() : COURSE_FILES;
+  }
+
+  function syncGlobals() {
+    var pairs = [
+      ['toan7Drills', 'toan7'],
+      ['sinhhoc7Drills', 'sinhhoc7'],
+      ['toan3SkillDrills', 'toan3'],
+      ['toan7SkillDrills', 'toan7'],
+      ['toan7ReviewDrills', 'toan7'],
+      ['hoahoc7ReviewDrills', 'hoahoc7'],
+      ['vatly7ReviewDrills', 'vatly7'],
+      ['tnxh3ReviewDrills', 'tnxh3']
+    ];
+    pairs.forEach(function (pair) {
+      var key = pair[0], course = pair[1], arr = KL[key];
+      if (!Array.isArray(arr) || !arr.length) return;
+      var prevLen = REGISTERED_GLOBALS[key] || 0;
+      if (arr.length > prevLen) {
+        register(course, arr);
+        REGISTERED_GLOBALS[key] = arr.length;
+      }
+    });
+  }
+
+  KL.drills = {
+    register: register,
+    registerMeta: registerMeta,
+    isLoaded: isLoaded,
+    isCourseLoaded: isCourseLoaded,
+    courseFiles: courseFiles,
+    syncGlobals: syncGlobals
+  };
+  if (KL.drillIndexData) registerMeta(KL.drillIndexData.sets, KL.drillIndexData.courseFiles);
+  syncGlobals();
 })(typeof window === 'undefined' ? globalThis : window);

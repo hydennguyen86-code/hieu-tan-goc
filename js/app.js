@@ -75,19 +75,97 @@
     if (p && r.name !== 'parent') KL.views.celebrate(p);
     doc.documentElement.setAttribute('data-route', r.name || 'profiles');
     app.refreshHeader();
+    function awaitRouteLoad(mainEl, kind, promise) {
+      var token = KL.loader.beginNav();
+      var box = h('section.card.center-col', { 'data-route-loading': kind, role: 'status' }, [
+        bi({ vi: 'Đang mở nội dung…', en: 'Loading content…' }, 'p', 'muted')
+      ]);
+      mainEl.appendChild(box);
+      promise.then(function (ok) {
+        if (!KL.loader.isCurrent(token)) return;
+        if (ok) app.route();
+        else KL.loader.errorCard(mainEl, function () { app.route(); });
+      });
+    }
+    function neededCoursesForToday(rObj, prof) {
+      if (!KL.today) return [];
+      if (rObj.a === 'skill' && rObj.b) {
+        var sk = KL.today.skill && KL.today.skill(rObj.b);
+        return sk && sk.course ? [sk.course] : [];
+      }
+      if (rObj.a === 'where' || rObj.a === 'mix') {
+        var c = rObj.b || (prof && KL.today.courseOf ? KL.today.courseOf(prof) : null);
+        return c ? [c] : [];
+      }
+      return [];
+    }
+    function missingMistakeJobs(prof) {
+      if (!prof || !KL.loader) return [];
+      var jobs = [], seen = {};
+      (prof.mistakes || []).forEach(function (m) {
+        if (!m || !m.lesson || seen[m.lesson]) return;
+        if (m.lesson.indexOf('exam:') === 0) {
+          var eid = m.lesson.slice(5);
+          if (KL.mockExams && KL.mockExams.isLoaded && !KL.mockExams.isLoaded(eid) && KL.mockExams.get(eid)) {
+            seen[m.lesson] = true;
+            jobs.push(KL.loader.ensureExam(eid));
+          }
+        } else if (m.lesson.indexOf('luyen-') === 0) {
+          if (KL.drills && KL.drills.isLoaded && !KL.drills.isLoaded(m.lesson)) {
+            seen[m.lesson] = true;
+            jobs.push(KL.loader.ensureDrillSet(m.lesson));
+          }
+        }
+      });
+      return jobs;
+    }
+
     try {
       if (r.name === '') KL.views.profiles(main);
       else if (r.name === 'home') KL.views.home(main);
-      else if (r.name === 'semester-review') KL.views.semesterReview(main, r.a);
-      else if (r.name === 'mock' && r.a) KL.views.mockExam(main, { id: r.a, review: r.b });
+      else if (r.name === 'semester-review') {
+        if (r.a && r.a.indexOf('luyen-') === 0 && KL.drills && KL.drills.isLoaded && !KL.drills.isLoaded(r.a) && KL.semesterExams && KL.semesterExams[r.a] && KL.loader) {
+          awaitRouteLoad(main, 'drill', KL.loader.ensureDrillSet(r.a));
+          return;
+        }
+        KL.views.semesterReview(main, r.a);
+      }
+      else if (r.name === 'mock' && r.a) {
+        if (KL.mockExams && KL.mockExams.isLoaded && !KL.mockExams.isLoaded(r.a) && KL.mockExams.get(r.a) && KL.loader) {
+          awaitRouteLoad(main, 'mock', KL.loader.ensureExam(r.a));
+          return;
+        }
+        KL.views.mockExam(main, { id: r.a, review: r.b });
+      }
       else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all', focus: r.b, mode: r.a, topic:r.topic });
       else if (r.name === 'review') KL.views.review(main, { course: r.a });
       else if (r.name === 'subject' && r.a) KL.views.subject(main, { id: r.a });
       else if (r.name === 'parent') KL.views.parent(main);
-      else if (r.name === 'mistakes') KL.views.mistakes(main, { course: r.a });
+      else if (r.name === 'mistakes') {
+        var mJobs = missingMistakeJobs(p);
+        if (mJobs.length) {
+          awaitRouteLoad(main, 'mistakes', Promise.all(mJobs).then(function (rs) { return rs.every(Boolean); }));
+          return;
+        }
+        KL.views.mistakes(main, { course: r.a });
+      }
       else if (r.name === 'arena' || r.name === 'badges') KL.views.arena(main);
-      else if (r.name === 'drill' && r.a) KL.views.drill(main, { id: r.a });
-      else if (r.name === 'today' && KL.views.todayRoute) KL.views.todayRoute(main, r.a, r.b);
+      else if (r.name === 'drill' && r.a) {
+        var dJobs = missingMistakeJobs(p);
+        if (dJobs.length) {
+          awaitRouteLoad(main, 'drill', Promise.all(dJobs).then(function (rs) { return rs.every(Boolean); }));
+          return;
+        }
+        KL.views.drill(main, { id: r.a });
+      }
+      else if (r.name === 'today' && KL.views.todayRoute) {
+        var needC = neededCoursesForToday(r, p).filter(function (c) { return KL.drills && KL.drills.isCourseLoaded && !KL.drills.isCourseLoaded(c); });
+        if (needC.length && KL.loader && KL.loader.ensureCourseDrills) {
+          awaitRouteLoad(main, 'today', Promise.all(needC.map(KL.loader.ensureCourseDrills)).then(function (rs) { return rs.every(Boolean); }));
+          return;
+        }
+        KL.views.todayRoute(main, r.a, r.b);
+      }
       else if (r.name === 'today' && r.a === 'variant' && KL.views.todayVariant) KL.views.todayVariant(main);
       else if (r.name === 'lesson' && r.a) KL.views.lesson(main, { id: r.a, step: r.b });
       else if (r.name === 'explore' && r.a && KL.views.explore) KL.views.explore(main, r.a);
