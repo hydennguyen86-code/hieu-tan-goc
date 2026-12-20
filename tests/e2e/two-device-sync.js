@@ -174,13 +174,30 @@ async function main() {
     assert.equal(m2.totalSteps, 2, 'D2 steps must also be 2');
 
     // 2. Intentional resetLesson on Device 1 -> propagates to Device 2 and stays deleted!
+    //    Assert deterministic server revision bump (no sleep, no retry masking!)
+    const revBeforeReset = await d1.page.evaluate(() => KL.goldSync.status().revision);
     await d1.page.evaluate(() => {
       KL.store.resetLesson(KL.store.active(), 'm3-clock');
     });
     await syncNow(d1.page);
+    const d1AfterReset = await d1.page.evaluate(() => ({
+      rev: KL.goldSync.status().revision,
+      queued: KL.goldSync.status().queued,
+      inProgress: KL.goldSync.status().inProgress,
+      hasClk: !!KL.store.active().lessons['m3-clock']
+    }));
+    assert.ok(d1AfterReset.rev > revBeforeReset, 'D1 resetLesson must advance server revision (' + revBeforeReset + ' -> ' + d1AfterReset.rev + ')');
+    assert.equal(d1AfterReset.inProgress, false, 'D1 sync must be fully drained');
+    assert.equal(d1AfterReset.queued, false, 'D1 sync queue must be empty');
+    assert.equal(d1AfterReset.hasClk, false, 'D1 must not have m3-clock locally');
+
     await syncNow(d2.page);
-    const d2AfterReset = await d2.page.evaluate(() => !!KL.store.active().lessons['m3-clock']);
-    assert.equal(d2AfterReset, false, 'Intentional resetLesson on D1 must stay deleted on D2 (never resurrected)');
+    const d2AfterReset = await d2.page.evaluate(() => ({
+      rev: KL.goldSync.status().revision,
+      hasClk: !!KL.store.active().lessons['m3-clock']
+    }));
+    assert.equal(d2AfterReset.rev, d1AfterReset.rev, 'D2 must reach exact reset revision');
+    assert.equal(d2AfterReset.hasClk, false, 'Intentional resetLesson on D1 must stay deleted on D2 (never resurrected)');
 
     // 3. True conflict: both devices edit the SAME lesson (m3-mul-div) differently while offline
     d1.net.offline = true;
@@ -216,7 +233,25 @@ async function main() {
     assert.equal(conflictInfo.keptServerCopy, true, 'Conflict must keep server copy for parents');
     assert.equal(conflictInfo.hasParentNote, true, 'Conflict must record parent-facing explanation');
 
-    // 4. Sign-out mid-sync with delayed API response -> no uncaught error or wrong-profile write
+    // 3b. QuotaExceededError during conflict save -> no crash, local copy stays intact
+    const quotaOk = await d2.page.evaluate(async () => {
+      const origSet = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        if (String(k).includes('.server') || String(k).includes('.conflict')) {
+          const e = new Error('QuotaExceededError'); e.name = 'QuotaExceededError'; throw e;
+        }
+        return origSet.apply(this, arguments);
+      };
+      try {
+        await KL.goldSync.syncNow();
+        return !!(KL.store.active().lessons['m3-mul-div'] && KL.store.active().lessons['m3-mul-div'].checks.conflictB);
+      } finally {
+        Storage.prototype.setItem = origSet;
+      }
+    });
+    assert.equal(quotaOk, true, 'QuotaExceededError during conflict must not crash or lose local progress');
+
+    // 4. Switch account / sign-out mid-sync with delayed API response -> no uncaught error or wrong-profile write
     d1.net.delayApiMs = 250;
     await d1.page.evaluate(async () => {
       const p = KL.store.active();
@@ -224,10 +259,13 @@ async function main() {
       KL.store.save();
       const syncP = KL.goldSync.syncNow();
       await new Promise(r => setTimeout(r, 40));
+      KL.store.setActive('u1');
       if (KL.family && KL.family.forget) KL.family.forget('u2');
       await syncP;
     });
-    assert.deepEqual(d1.page.errors, [], 'Sign-out mid-sync must produce 0 pageerrors');
+    const u1Leak = await d1.page.evaluate(() => !!(KL.store.profile('u1') && KL.store.profile('u1').lessons['m3-measure']));
+    assert.equal(u1Leak, false, 'Switching account mid-sync must never leak u2 lesson into u1');
+    assert.deepEqual(d1.page.errors, [], 'Sign-out / account switch mid-sync must produce 0 pageerrors');
     assert.deepEqual(d2.page.errors, [], 'D2 must produce 0 pageerrors');
 
     // 5. Different children isolation (u1 An on D3 while u2 Binh exists on server)

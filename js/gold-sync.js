@@ -357,16 +357,21 @@
 
   function syncProgress(options) {
     options = options || {};
+    root.clearTimeout(progressTimer);
     var settings = connected();
     if (!settings || !KL.store.state || !KL.app) return Promise.resolve();
     if (inProgress) {
-      if (!options.force) { again = true; return inProgress; }
+      if (!options.force) {
+        again = true;
+        return inProgress.then(function () { return inProgress || Promise.resolve(); });
+      }
       return inProgress.then(function () { return syncProgress(options); });
     }
 
     var profileId = settings.profile;
     var path = '/api/progress/' + profileId;
     var storage = root.localStorage, base = stampKey(profileId);
+    var nextRetryOpts = null;
     inProgress = (async function () {
       try {
         var local = profileData(KL.store.profile(profileId));
@@ -415,7 +420,7 @@
           // server copy instead of stopping at "conflict". The server copy stays downloadable on this device.
           if (storage.getItem(KL.store.KEY) !== persisted ||
               JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again=true; return; }
-          storage.setItem(base + '.server', JSON.stringify(remote));
+          try { storage.setItem(base + '.server', JSON.stringify(remote)); } catch (e) { /* quota: keep in-memory conflict safe */ }
           paint('sync');
           var kept = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: remote.revision, profile: local,
@@ -435,7 +440,7 @@
           if (JSON.stringify(profileData(KL.store.profile(profileId))) !== localText ||
               storage.getItem(KL.store.KEY) !== persisted) { again = true; return; }
           var previous = KL.store.exportJSON();
-          if (options.force) storage.setItem(base + '.backup', previous);
+          if (options.force) { try { storage.setItem(base + '.backup', previous); } catch (e) { /* ignore quota */ } }
           var state = JSON.parse(previous);
           Object.assign(state.profiles[profileId], merged || remoteData);
           var next = KL.store.normalize(state);
@@ -472,7 +477,8 @@
         paint('saved');
       } catch (error) {
         if (error.message === 'HTTP 409' && !options.force && !options.keepLocal && !options.retried) {
-          inProgress.then(function(){ syncProgress({retried:true}); });
+          nextRetryOpts = { retried: true };
+          again = true;
           return;
         }
         paint(error.message === 'HTTP 409' ? 'conflict' : error.message === 'HTTP 401' || error.message === 'HTTP 404' ? 'auth' : 'offline');
@@ -484,9 +490,30 @@
       }
     })().finally(function () {
       inProgress = null;
-      if (again) { again = false; scheduleProgress(0); }
+      if (again) {
+        var opts = nextRetryOpts || undefined;
+        again = false;
+        nextRetryOpts = null;
+        syncProgress(opts);
+      }
     });
     return inProgress;
+  }
+
+  function syncNow(opts) {
+    return syncProgress(opts).then(function drain() {
+      if (inProgress) return inProgress.then(drain);
+      if (again) { again = false; return syncProgress(opts).then(drain); }
+    });
+  }
+
+  function syncStatus() {
+    var settings = connected();
+    var rev = 0;
+    if (settings && root.localStorage) {
+      try { var s = JSON.parse(root.localStorage.getItem(stampKey(settings.profile))); if (s && typeof s.revision === 'number') rev = s.revision; } catch (e) {}
+    }
+    return { state: uiState, inProgress: !!inProgress, queued: !!again, revision: rev, profile: settings ? settings.profile : null };
   }
 
   var WARN = ['conflict', 'auth'];
@@ -624,7 +651,7 @@
     return mirroring;
   }
 
-  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, syncNow: function (opts) { return syncProgress(opts); }, onOpen: function () {
+  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, syncNow: syncNow, status: syncStatus, onOpen: function () {
     return syncProgress({ boot: true }).then(function () { return mirror(true); });
   } };
   KL.store.onChange(schedule);
