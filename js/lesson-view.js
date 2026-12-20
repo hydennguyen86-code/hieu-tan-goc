@@ -205,7 +205,8 @@
         if (!early) body.appendChild(h('details.video-details', null, [h('summary', null, bi(t('videos'))), ui.videoList(lesson.videos, { title: false })]));
         else unit(h('details.video-details', null, [h('summary', null, bi(t('videos'))), ui.videoList(lesson.videos, { title: false })]));
         refresh();
-        if (early) { script = function () { return whyScript().say; }; scriptTag = function () { return whyScript().tag; }; }
+        script = function () { return whyScript().say; };
+        scriptTag = function () { return whyScript().tag; };
         gate = function () { return pending <= 0 ? null : t('needAnswers'); };
         void wy;
       },
@@ -314,9 +315,18 @@
         // focus mode: the child can look back at an earlier question (grades 1–2 keep one big button)
         var prevBtn = paged && !early && i > 0 ? ui.button({ vi: 'Câu trước', en: 'Previous question' }, { kind: 'ghost', icon: 'prev', act: 'q-prev', onClick: function () { show(i - 1); toTop(); } }) : null;
         var wrap = h('div.q-wrap', { 'data-q-index': String(i) }, [h('span.q-num', { text: paged ? (i + 1) + '/' + questions.length : String(i + 1) }), qel, nextBtn || prevBtn ? h('div.row.center.q-next-row', null, [prevBtn, nextBtn]) : null]);
+        wrap.addEventListener('focusin', function () { activeIdx = i; });
+        wrap.addEventListener('click', function () { activeIdx = i; });
         wraps.push(wrap); qels.push(qel);
         body.appendChild(wrap);
       });
+      var activeIdx = null;
+      function currentQIndex() {
+        if (paged) return cur;
+        if (activeIdx !== null && qels[activeIdx]) return activeIdx;
+        var open = questions.map(isDone).indexOf(false);
+        return open >= 0 ? open : 0;
+      }
       function show(k) {
         cur = k;
         wraps.forEach(function (w, i) { w.hidden = i !== k; });
@@ -328,16 +338,25 @@
         if (!early) navSync = function () { if (stepNext) stepNext.hidden = cur < questions.length - 1; };
         var firstOpen = questions.map(isDone).indexOf(false);
         show(firstOpen < 0 ? questions.length - 1 : firstOpen);
-        script = function () { return qels[cur].klScript(); };
-        scriptTag = function () { return qels[cur].klTag; };
       }
+      script = function () {
+        var idx = currentQIndex();
+        return qels[idx] ? qels[idx].klScript() : [];
+      };
+      scriptTag = function () {
+        var idx = currentQIndex();
+        return qels[idx] ? qels[idx].klTag : null;
+      };
       gate = function () { return pending <= 0 ? null : t('needAnswers'); };
     }
 
     steps[stepName]();
-    if (stepName === 'apply' && early) {   // apply: the intro first, then the question on screen
+    if (stepName === 'apply') {   // apply: include intro with the question on screen
       var applyQ = script;
-      script = function () { return [lesson.steps.apply.intro].concat(applyQ()); };
+      script = function () {
+        var qItems = applyQ();
+        return [lesson.steps.apply.intro].concat(qItems);
+      };
     }
 
     var isLast = stepIdx === KL.STEPS.length - 1;
@@ -393,10 +412,32 @@
     }
     shell([titleBar(), h('nav', { 'aria-label': 'steps' }, stepper),
       h('h2.step-title', null, [h('span.step-count', { text: (stepIdx + 1) + '/7' }), bi(t('step_' + stepName))]),
-      early ? speakBar(function () { return script(); }, function () { return scriptTag(); }) : null,
+      early ? speakBar(function () { return script(); }, function () { return scriptTag(); }) : bilingualSpeakBar(function () { return script(); }),
       extra, body, checkpoint, h('div.step-nav', null, [backBtn, nextBtn])]);
     // a new screen reads itself only right after the child's tap (Next, a step dot, a lesson card...)
     if (early && KL.speak && KL.speak.tappedRecently()) sayNow([t('step_' + stepName)].concat(script()), scriptTag());
+
+    /** C3 (grades 3–9): opt-in bilingual read-aloud bar (VI / EN / Stop / Mute). Never auto-plays on open. */
+    function bilingualSpeakBar(read) {
+      if (!KL.speak) return null;
+      var viBtn = ui.button({ vi: 'Đọc tiếng Việt', en: 'Read VI' }, { kind: 'small', icon: 'sound', act: 'speak-vi', onClick: function () { KL.speak.say(read(), { lang: 'vi' }); } });
+      var enBtn = ui.button({ vi: 'Đọc tiếng Anh', en: 'Read EN' }, { kind: 'small', icon: 'sound', act: 'speak-en', onClick: function () { KL.speak.say(read(), { lang: 'en' }); } });
+      var stopBtn = ui.button({ vi: 'Dừng', en: 'Stop' }, { kind: 'small', icon: 'mute', act: 'speak-stop', onClick: function () { KL.speak.stop(); } });
+      var toggle = h('button.btn.btn-ghost.btn-small.sound-toggle', { type: 'button', 'data-act': 'sound-toggle' });
+      function paint() {
+        var off = !KL.store.soundOn(p), stVi = KL.speak.status('vi'), stEn = KL.speak.status('en');
+        ui.clear(toggle);
+        toggle.setAttribute('aria-pressed', off ? 'true' : 'false');
+        ui.add(toggle, [ui.icon(off ? 'sound' : 'mute', 16), bi(t(off ? 'soundOn' : 'soundOff'))]);
+        viBtn.disabled = off || stVi === 'no-engine' || stVi === 'no-voice';
+        enBtn.disabled = off || stEn === 'no-engine' || stEn === 'no-voice';
+        stopBtn.hidden = !KL.speak.speaking();
+      }
+      toggle.addEventListener('click', function () { KL.speak.setMuted(KL.store.soundOn(p)); paint(); });
+      paint();
+      var offSub = KL.speak.onChange(function () { if (viBtn.isConnected) paint(); else offSub(); });
+      return h('div.row.speak-bar-opt', { 'data-role': 'bilingual-speak-bar' }, [viBtn, enBtn, stopBtn, toggle]);
+    }
 
     /** Grades 1–2: big "Listen again", sound on/off for this learner, and a plain note when the device cannot speak. */
     function speakBar(read, tag) {

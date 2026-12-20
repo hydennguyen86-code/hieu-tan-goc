@@ -37,6 +37,7 @@
       ? { plus: ' cộng ', minus: ' trừ ', times: ' nhân ', div: ' chia ', eqQ: ' bằng mấy', eq: ' bằng ', gt: ' lớn hơn ', lt: ' bé hơn ', range: ' đến ', units: UNITS_VI }
       : { plus: ' plus ', minus: ' minus ', times: ' times ', div: ' divided by ', eqQ: ' equals what', eq: ' equals ', gt: ' is greater than ', lt: ' is less than ', range: ' to ', units: UNITS_EN };
     s = String(s)
+      .replace(/<[^>]*>/g, ' ')
       .replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1')
       .replace(/([.!?…:])?\s*\n+\s*/g, function (m, p) { return p ? p + ' ' : '. '; })
       .replace(/(\d)\s*–\s*(?=\d)/g, '$1' + W.range)

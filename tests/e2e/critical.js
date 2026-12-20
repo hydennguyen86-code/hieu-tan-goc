@@ -32,6 +32,8 @@ const FLOWS = [
   ['checkpoint-help', 'điểm nghỉ sau bước 4 và trợ giúp 5 tầng khi làm sai (Toán 3/7)']
 ,
   ['d1-d3', 'nguyên nhân gốc nhiều tầng, bản đồ sống 5 trạng thái và báo cáo tuần bố mẹ']
+,
+  ['c3-c4', 'đọc song ngữ VI/EN đủ 7 bước (lớp 3–9) và thẻ phần thưởng 4 chiều']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
