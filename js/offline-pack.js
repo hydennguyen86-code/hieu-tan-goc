@@ -133,6 +133,9 @@
     }
     await purgeStale();
 
+    var expected = releaseHashes(id);
+    if (!expected) return { ok: false, reason: 'no-release-hash' };
+
     // 1. Fetch BOTH files completely into memory BEFORE touching Cache Storage (atomic!)
     var fetched = [];
     var totalBytes = 0;
@@ -153,8 +156,7 @@
         return { ok: false, reason: 'invalid-content' };
       }
       var digest = await hashText(text);
-      var expected = releaseHashes(id);
-      if (expected && expected[rel] && digest.indexOf('sha256:') === 0 && expected[rel] !== digest) {
+      if (expected[rel] && digest.indexOf('sha256:') === 0 && expected[rel] !== digest) {
         return { ok: false, reason: 'version-mismatch' };
       }
       totalBytes += text.length;
@@ -265,11 +267,17 @@
     if (meta.lessons[id]) { delete meta.lessons[id]; writeMeta(meta); }
   }
 
-  /** Verify version, content-derived metaFP, and SHA-256 hashes of BOTH files BEFORE executing via Blob URL. */
-  async function loadCachedLesson(id) {
+  /** Verify version, content-derived metaFP, and SHA-256 hashes of BOTH files BEFORE executing via Blob URL.
+   *  Fail-closed when release manifest is missing (refuses to run, does NOT evict valid cache if manifest failed to load). */
+  async function loadCachedLesson(id, opts) {
+    opts = opts || {};
     if (!enabled()) return false;
     var files = assetsFor(id);
     if (files.length !== 2 || !root.caches) return false;
+    // Fail-closed: if release hash manifest did not load, do NOT run and do NOT destroy existing cache
+    if (!KL.offlineVersions) return false;
+    var expected = releaseHashes(id);
+    if (!expected) return false;
     var meta = readMeta();
     var entry = meta.lessons[id];
     var expectedFP = metaFingerprint(id);
@@ -290,18 +298,18 @@
         }
         var text = await match.text();
         var actualHash = await hashText(text);
-        var expected = releaseHashes(id);
         if (!entry.hashes[rel] || actualHash !== entry.hashes[rel]) {
           await evictLesson(id);
           return false;
         }
-        if (expected && expected[rel] && actualHash.indexOf('sha256:') === 0 && actualHash !== expected[rel]) {
+        if (actualHash.indexOf('sha256:') === 0 && actualHash !== expected[rel]) {
           await evictLesson(id);
           return false;
         }
         codes.push(text);
       }
       for (var j = 0; j < codes.length; j++) {
+        if (j === 0 && opts.skipWidgets) continue;
         var ok = await execBlobScript(codes[j]);
         if (!ok) return false;
       }

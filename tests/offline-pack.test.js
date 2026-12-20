@@ -47,6 +47,9 @@ function loadOfflinePack(opts) {
     fetch: opts.fetch || (async (url) => ({ ok: true, status: 200, text: async () => '/* ' + url + ' */' })),
     KL: {
       lessons: {},
+      offlineVersions: opts.offlineVersions === undefined
+        ? { 'm3-mul-div': { w: 'fnv:w', l: 'fnv:l' }, 'm7-rational': { w: 'fnv:w7', l: 'fnv:l7' } }
+        : opts.offlineVersions,
       lessonMeta: opts.lessonMeta || { 'm3-mul-div': { minutes: 20, qIds: ['q1'] }, 'm7-rational': { minutes: 25, qIds: ['q2'] } },
       nodes: { 'm3-mul-div': { id: 'm3-mul-div', grade: 3, subject: 'math' }, 'm7-rational': { id: 'm7-rational', grade: 7, subject: 'math' } }
     }
@@ -173,4 +176,23 @@ test('D6.3-v8: changing lesson.js or widgets.js alone (with lessons/meta.js UNCH
   KL.offlineVersions['m3-mul-div'].w = 'sha256:w-v2-changed';
   assert.equal(await KL.offlinePack.loadCachedLesson('m3-mul-div'), false, 'widgets.js release change must refuse stale cache');
   assert.equal(cacheStore.get('kl-offline-pack-v1').size, 0, 'stale cache evicted');
+});
+
+test('D6.3-claude: index.html does NOT preload offline scripts; missing release manifest fails closed without evicting cache', async () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(!html.includes('offline-pack.js'), 'index.html must NOT load offline-pack.js by default');
+  assert.ok(!html.includes('offline-versions.js'), 'index.html must NOT load offline-versions.js by default');
+
+  // Missing release hash -> prefetch fails closed
+  const noVer = loadOfflinePack({ search: '?offline=1', offlineVersions: null });
+  const r = await noVer.KL.offlinePack.prefetch('m3-mul-div');
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'no-release-hash');
+
+  // Valid cache exists, then manifest fails to load -> loadCachedLesson refuses WITHOUT evicting cache!
+  const env = loadOfflinePack({ search: '?offline=1' });
+  assert.equal((await env.KL.offlinePack.prefetch('m3-mul-div')).ok, true);
+  env.KL.offlineVersions = null;
+  assert.equal(await env.KL.offlinePack.loadCachedLesson('m3-mul-div'), false);
+  assert.equal(env.cacheStore.get('kl-offline-pack-v1').size, 2, 'valid cache must NOT be evicted when manifest failed to load');
 });

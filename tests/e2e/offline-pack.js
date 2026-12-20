@@ -93,14 +93,16 @@ async function main() {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
 
-    // 1. Default URL (no ?offline=1): offlinePack is OFF and 0 Service Workers registered
+    // 1. Default URL (no ?offline=1): offline scripts are NOT loaded at all (0 extra requests!) and 0 Service Workers
     await page.goto(SITE + '/?load=lazy');
     await page.waitForSelector('html[data-ready="1"]');
     const defCheck = await page.evaluate(async () => ({
-      enabled: KL.offlinePack.enabled(),
+      loadedPack: !!window.KL.offlinePack,
+      loadedVersions: !!window.KL.offlineVersions,
       swCount: navigator.serviceWorker ? (await navigator.serviceWorker.getRegistrations()).length : 0
     }));
-    assert.equal(defCheck.enabled, false, 'offlinePack must be OFF by default');
+    assert.equal(defCheck.loadedPack, false, 'offline-pack.js must NOT be loaded by default');
+    assert.equal(defCheck.loadedVersions, false, 'offline-versions.js must NOT be loaded by default');
     assert.equal(defCheck.swCount, 0, 'Must NOT register any Service Worker');
 
     // 2. Opt-in ?load=lazy&offline=1 -> sign in as Binh (u2) and pre-download m3-mul-div + m7-rational

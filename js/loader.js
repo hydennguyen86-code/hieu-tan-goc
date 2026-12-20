@@ -78,7 +78,7 @@
     }).then(function (okL) {
       if (okL && (!KL.lessons || KL.lessons[safe] || loaded[lSrc])) return true;
       if (KL.offlinePack && KL.offlinePack.enabled && KL.offlinePack.enabled()) {
-        return KL.offlinePack.loadCachedLesson(safe);
+        return KL.offlinePack.loadCachedLesson(safe, { skipWidgets: !!loaded[wSrc] });
       }
       return false;
     });
@@ -207,13 +207,29 @@
     return mode() === 'lazy';
   }
 
+  function offlineRequested() {
+    try {
+      var search = (root.location && root.location.search) || '';
+      if (/[?&]offline=0\b/.test(search)) return false;
+      if (/[?&]offline=1\b/.test(search)) return true;
+      if (root.localStorage && root.localStorage.getItem('kl-offline') === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+
   /** Boot loader:
    *  - ?load=eager / kl-load=eager: preloads everything (synthesis, labs, exams, drills, 331 lessons).
    *  - Default (B7a): preloads 331 lessons eagerly; synthesis/labs/exams/drills stay lazy.
    *  - ?load=lazy / kl-load=lazy (B7b opt-in prototype): skips preloading the 331 lessons (loads on demand).
+   *  - ?offline=1 / kl-offline=1 (D6.3 opt-in prototype): dynamically loads offline-versions.js + offline-pack.js ONLY when enabled (0 default requests).
    */
   function loadAll() {
     var jobs = [];
+    if (offlineRequested()) {
+      jobs.push(loadScript('lessons/offline-versions.js').then(function () {
+        return loadScript('js/offline-pack.js');
+      }));
+    }
     if (eagerRequested()) {
       if (!(Array.isArray(KL.synthesisContent) && KL.synthesisContent.length)) {
         jobs.push(loadScript('js/synthesis-content.js').then(function (ok) {
