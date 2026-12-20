@@ -407,8 +407,9 @@
               JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again = true; return; }
           // Save the combined copy before advancing the base. A failed write must not mark a newer revision as received.
           next.updatedAt = KL.now().toISOString();
-          storage.setItem(KL.store.KEY, JSON.stringify(next));
-          KL.store.state = next;
+          var nextRaw = JSON.stringify(next);
+          storage.setItem(KL.store.KEY, nextRaw);
+          if (KL.store.adopt) KL.store.adopt(nextRaw, next); else KL.store.state = next;
           remember(storage,base,remote.revision,receivedHash,uploadMerge ? remoteData : profileData(next.profiles[profileId]));
           if (!options.boot) KL.app.route();
           if (uploadMerge) { again=true; paint('sync'); return; }
@@ -573,8 +574,9 @@
       var next = KL.store.normalize(state);
       if (hadLocal && !storage.getItem(mirrorKey)) storage.setItem(mirrorKey, KL.store.exportJSON());
       next.updatedAt = KL.store.state.updatedAt;
-      storage.setItem(KL.store.KEY, JSON.stringify(next));
-      KL.store.state = next;
+      var mirrorRaw = JSON.stringify(next);
+      storage.setItem(KL.store.KEY, mirrorRaw);
+      if (KL.store.adopt) KL.store.adopt(mirrorRaw, next); else KL.store.state = next;
       return true;
     }).catch(function () { return false; }).finally(function () { mirroring = null; });
     return mirroring;
