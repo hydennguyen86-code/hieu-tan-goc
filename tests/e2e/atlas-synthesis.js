@@ -19,9 +19,9 @@ const L = require('./lib');
       ['plant','subject/b7-plant-transport',6,6],['garden','subject/m3-perimeter-area',7,6],
       ['water','subject/s3-states',4,4],['weather','cross/3',5,5]
     ];
-    maps.push(...await page.evaluate(()=>KL.synthesisContent.map(d=>[
-      d.id,(d.course==='cross'?'cross/'+d.grade:'subject/'+d.rows[0][0].lesson)+'/'+d.id,
-      d.rows.flat().length,d.captions.flat().length,d.grade
+    maps.push(...await page.evaluate(()=>(KL.synthesisIndexData || KL.synthesisContent).map(d=>[
+      d.id,(d.course==='cross'?'cross/'+d.grade:'subject/'+(d.firstLesson || d.rows[0][0].lesson))+'/'+d.id,
+      d.nodeCount || d.rows.flat().length,d.edgeCount || d.captions.flat().length,d.grade
     ])));
     const lessons=new Set();
     for (const [kind,hash,count,edges,grade] of maps) {
@@ -98,8 +98,8 @@ const L = require('./lib');
     }
     await page.setViewportSize({width:390,height:844});
     // a map with a home lesson shows only there (max 2 per lesson); a map without one shows in every lesson it links
-    const homes=await page.evaluate(ids=>ids.filter(id=>KL.synthesisContent.some(d=>
-      d.home ? d.home===id : d.rows.some(row=>row.some(n=>n.lesson===id)))),[...lessons]);
+    const homes=await page.evaluate(ids=>ids.filter(id=>(KL.synthesisIndexData || KL.synthesisContent).some(d=>
+      d.home ? d.home===id : (d.lessons ? d.lessons.includes(id) : d.rows.some(row=>row.some(n=>n.lesson===id))))),[...lessons]);
     assert.ok(homes.length>0);
     for (const id of homes) {
       await page.evaluate(id=>{

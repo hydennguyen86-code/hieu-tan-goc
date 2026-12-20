@@ -125,22 +125,112 @@ class HostedRequests(unittest.TestCase):
     def test_static_get_head_and_methods(self):
         status, headers, body = self.request("GET", "/")
         self.assertEqual(status, 200)
-        self.assertEqual(headers["Cache-Control"], "private, no-store")
+        self.assertEqual(headers["Cache-Control"], "private, no-cache")
+        self.assertRegex(headers["ETag"], r'^"[0-9a-f]{24}"$')
         self.assertIn(b"js/app.js", body)
-        self.assertEqual(self.request("HEAD", "/")[2], b"")
+        status_idx, headers_idx, _ = self.request("GET", "/index.html")
+        self.assertEqual((status_idx, headers_idx["Cache-Control"], headers_idx["ETag"]),
+                         (200, "private, no-cache", headers["ETag"]))
+        for asset in ("/js/app.js", "/css/app.css", "/fonts/be-vietnam-pro-vietnamese-400-normal.woff2"):
+            with self.subTest(asset=asset):
+                st, hdrs, data = self.request("GET", asset)
+                self.assertEqual(st, 200)
+                self.assertEqual(hdrs["Cache-Control"], "private, max-age=0, must-revalidate")
+                self.assertRegex(hdrs["ETag"], r'^"[0-9a-f]{24}"$')
+                self.assertGreater(len(data), 0)
+        head_status, head_headers, head_body = self.request("HEAD", "/")
+        self.assertEqual((head_status, head_headers["ETag"], head_body), (200, headers["ETag"], b""))
         self.assertEqual(self.request("GET", "/.git/config")[0], 404)
         self.assertEqual(self.request("GET", "/docs/")[0], 404)
         self.assertEqual(self.request("PUT", "/index.html")[0], 404)
 
-    def test_error_pages_are_never_cached(self):
+    def test_etag_304_revalidation_weak_multi_and_invalidation(self):
+        for path, expected_cc in (("/", "private, no-cache"),
+                                  ("/index.html", "private, no-cache"),
+                                  ("/js/app.js", "private, max-age=0, must-revalidate"),
+                                  ("/css/app.css", "private, max-age=0, must-revalidate")):
+            status, headers, full_body = self.request("GET", path)
+            self.assertEqual(status, 200)
+            etag = headers["ETag"]
+            weak_etag = "W/" + etag
+            for method in ("GET", "HEAD"):
+                for inm in (etag, weak_etag, f'"other0000000000000000000", {weak_etag}, "third"', "*"):
+                    with self.subTest(path=path, method=method, inm=inm):
+                        st304, h304, b304 = self.request(method, path, {"If-None-Match": inm})
+                        self.assertEqual(st304, 304)
+                        self.assertEqual(b304, b"")
+                        self.assertEqual(h304["ETag"], etag)
+                        self.assertEqual(h304["Cache-Control"], expected_cc)
+                        self.assertEqual(h304["X-Content-Type-Options"], "nosniff")
+                        self.assertEqual(h304["X-Frame-Options"], "DENY")
+                        self.assertNotIn("Content-Type", h304)
+                        self.assertNotIn("Content-Length", h304)
+                for miss in ('"000000000000000000000000"', 'W/"000000000000000000000000"', "W/*"):
+                    with self.subTest(path=path, method=method, miss=miss):
+                        st200, h200, b200 = self.request(method, path, {"If-None-Match": miss})
+                        self.assertEqual(st200, 200)
+                        self.assertEqual(h200["ETag"], etag)
+                        self.assertEqual(b200, full_body if method == "GET" else b"")
+
+        # Modifying a static file changes its ETag so stale If-None-Match returns 200 with updated content.
+        with tempfile.TemporaryDirectory() as tmp:
+            temp_root = Path(tmp).resolve()
+            (temp_root / "js").mkdir()
+            js_file = temp_root / "js" / "app.js"
+            js_file.write_text("window.KL_V = 1;\n", encoding="utf-8")
+            self.server.app_root = temp_root
+            try:
+                st1, h1, b1 = self.request("GET", "/js/app.js")
+                self.assertEqual((st1, b1), (200, b"window.KL_V = 1;\n"))
+                etag1 = h1["ETag"]
+                self.assertEqual(self.request("GET", "/js/app.js", {"If-None-Match": etag1})[0], 304)
+
+                js_file.write_text("window.KL_V = 2;\n", encoding="utf-8")
+                st2, h2, b2 = self.request("GET", "/js/app.js", {"If-None-Match": etag1})
+                self.assertEqual((st2, b2), (200, b"window.KL_V = 2;\n"))
+                etag2 = h2["ETag"]
+                self.assertNotEqual(etag1, etag2)
+                self.assertEqual(self.request("GET", "/js/app.js", {"If-None-Match": "W/" + etag1})[0], 200)
+                self.assertEqual(self.request("GET", "/js/app.js", {"If-None-Match": "W/" + etag2})[0], 304)
+            finally:
+                self.server.app_root = ROOT
+
+    def test_error_pages_and_api_are_never_cached(self):
         # a lesson file that is not deployed yet: a cache in front of the server must not keep this 404
         for method, path in (("GET", "/lessons/chua-co/lesson.js"), ("HEAD", "/lessons/chua-co/lesson.js"),
                              ("GET", "/.git/config"), ("OPTIONS", "/")):
-            status, headers, _ = self.request(method, path)
+            status, headers, _ = self.request(method, path, {"If-None-Match": "*"})
             self.assertGreaterEqual(status, 400, path)
+            self.assertNotEqual(status, 304, path)
             self.assertEqual(headers.get("Cache-Control"), "no-store", method + " " + path)
+            self.assertNotIn("ETag", headers, method + " " + path)
         status, headers, _ = self.request("GET", "/")
-        self.assertEqual((status, headers["Cache-Control"]), (200, "private, no-store"))
+        self.assertEqual((status, headers["Cache-Control"]), (200, "private, no-cache"))
+
+        # /api/* endpoints always return no-store, have no ETag, and ignore If-None-Match: *
+        self.server.relay = origin.HostedRelay(self.config)
+        parent = {"Authorization": "Bearer " + self.tokens["parent"], "Origin": ORIGIN, "If-None-Match": "*"}
+        for api_path in ("/api/gold", "/api/progress/p3", "/api/unknown"):
+            with self.subTest(api_path=api_path):
+                api_status, api_headers, _ = self.request("GET", api_path, parent)
+                self.assertNotEqual(api_status, 304)
+                self.assertEqual(api_headers.get("Cache-Control"), "no-store")
+                self.assertNotIn("ETag", api_headers)
+
+        # Family mode /api/* endpoints also strictly return no-store with no ETag and never 304.
+        with tempfile.TemporaryDirectory() as fam_tmp:
+            base = Path(fam_tmp)
+            pin_file, key_file, state_dir = base / "MA-PIN.txt", base / "API-KEY.txt", base / "state"
+            pin_file.write_text("Kali | 7 | 1111\nSoda | 3 | 2222\nBố mẹ | bố mẹ | 9999\n", encoding="utf-8")
+            key_file.write_text(origin.family.KEY_TEMPLATE, encoding="utf-8")
+            self.server.family = origin.family.Family(pin_file, key_file, state_dir)
+            try:
+                fam_status, fam_headers, _ = self.request("GET", "/api/family", {"If-None-Match": "*"})
+                self.assertEqual(fam_status, 200)
+                self.assertEqual(fam_headers.get("Cache-Control"), "no-store")
+                self.assertNotIn("ETag", fam_headers)
+            finally:
+                self.server.family = None
 
     def test_gold_scope_and_exact_same_origin(self):
         data = json.dumps({"id": "p3", "target": 3, "days": {}})

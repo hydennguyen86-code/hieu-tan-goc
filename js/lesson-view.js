@@ -3,6 +3,13 @@
  */
 (function (root) {
   'use strict';
+  /** The labs of a lesson (js/labs.js): the try-it lab first, then a "Con thử làm thầy cô" activity if there is one. */
+  function labsOf(id) {
+    var L = root.KL && root.KL.labs;
+    if (!L) return [];
+    var list = L.forLesson ? L.forLesson(id) : L.all().filter(function (x) { return x.lesson === id; });
+    return list.slice().sort(function (a, b) { return (a.kind === 'teacher') - (b.kind === 'teacher'); });
+  }
   var KL = root.KL = root.KL || {};
   var ui = KL.ui, h = ui.h, bi = ui.bi, t = KL.t, I = KL.i18n, M = KL.mastery;
   var views = KL.views = KL.views || {};
@@ -198,7 +205,8 @@
         if (!early) body.appendChild(h('details.video-details', null, [h('summary', null, bi(t('videos'))), ui.videoList(lesson.videos, { title: false })]));
         else unit(h('details.video-details', null, [h('summary', null, bi(t('videos'))), ui.videoList(lesson.videos, { title: false })]));
         refresh();
-        if (early) { script = function () { return whyScript().say; }; scriptTag = function () { return whyScript().tag; }; }
+        script = function () { return whyScript().say; };
+        scriptTag = function () { return whyScript().tag; };
         gate = function () { return pending <= 0 ? null : t('needAnswers'); };
         void wy;
       },
@@ -307,9 +315,18 @@
         // focus mode: the child can look back at an earlier question (grades 1–2 keep one big button)
         var prevBtn = paged && !early && i > 0 ? ui.button({ vi: 'Câu trước', en: 'Previous question' }, { kind: 'ghost', icon: 'prev', act: 'q-prev', onClick: function () { show(i - 1); toTop(); } }) : null;
         var wrap = h('div.q-wrap', { 'data-q-index': String(i) }, [h('span.q-num', { text: paged ? (i + 1) + '/' + questions.length : String(i + 1) }), qel, nextBtn || prevBtn ? h('div.row.center.q-next-row', null, [prevBtn, nextBtn]) : null]);
+        wrap.addEventListener('focusin', function () { activeIdx = i; });
+        wrap.addEventListener('click', function () { activeIdx = i; });
         wraps.push(wrap); qels.push(qel);
         body.appendChild(wrap);
       });
+      var activeIdx = null;
+      function currentQIndex() {
+        if (paged) return cur;
+        if (activeIdx !== null && qels[activeIdx]) return activeIdx;
+        var open = questions.map(isDone).indexOf(false);
+        return open >= 0 ? open : 0;
+      }
       function show(k) {
         cur = k;
         wraps.forEach(function (w, i) { w.hidden = i !== k; });
@@ -321,20 +338,31 @@
         if (!early) navSync = function () { if (stepNext) stepNext.hidden = cur < questions.length - 1; };
         var firstOpen = questions.map(isDone).indexOf(false);
         show(firstOpen < 0 ? questions.length - 1 : firstOpen);
-        script = function () { return qels[cur].klScript(); };
-        scriptTag = function () { return qels[cur].klTag; };
       }
+      script = function () {
+        var idx = currentQIndex();
+        return qels[idx] ? qels[idx].klScript() : [];
+      };
+      scriptTag = function () {
+        var idx = currentQIndex();
+        return qels[idx] ? qels[idx].klTag : null;
+      };
       gate = function () { return pending <= 0 ? null : t('needAnswers'); };
     }
 
     steps[stepName]();
-    if (stepName === 'apply' && early) {   // apply: the intro first, then the question on screen
+    if (stepName === 'apply') {   // apply: include intro with the question on screen
       var applyQ = script;
-      script = function () { return [lesson.steps.apply.intro].concat(applyQ()); };
+      script = function () {
+        var qItems = applyQ();
+        return [lesson.steps.apply.intro].concat(qItems);
+      };
     }
 
     var isLast = stepIdx === KL.STEPS.length - 1;
-    var nextBtn = stepNext = ui.button(t(isLast ? 'finish' : 'next'), { kind: 'primary', icon: isLast ? 'check' : 'next', act: 'step-next', onClick: function () {
+    var isSummary = stepName === 'summary';
+    var nextLabel = isLast ? t('finish') : isSummary ? { vi: 'Tiếp tục luyện tập', en: 'Continue to practice' } : t('next');
+    var nextBtn = stepNext = ui.button(nextLabel, { kind: 'primary', icon: isLast ? 'check' : 'next', act: 'step-next', onClick: function () {
       var msg = gate();
       if (msg) { ui.toast(msg, 'bad'); return; }
       M.stepDone(p, id, stepName);
@@ -344,6 +372,22 @@
     } });
     navSync();
     var backBtn = stepIdx > 0 ? h('a.btn.btn-ghost', { href: '#/lesson/' + id + '/' + KL.STEPS[stepIdx - 1], 'data-act': 'step-back' }, [ui.icon('prev', 18), bi(t('back'))]) : h('span');
+    // C1: Optional micro-checkpoint after step 4 (summary). Never adds an 8th step or claims mastery;
+    // pausing saves summary as done so returning later resumes directly at step 5 (practice).
+    var checkpoint = null;
+    if (isSummary) {
+      var pauseBtn = ui.button({ vi: 'Nghỉ một chút', en: 'Take a short break' }, { kind: 'ghost', icon: 'home', act: 'step-pause', onClick: function () {
+        M.stepDone(p, id, 'summary');
+        save();
+        if (KL.focus && KL.focus.leave) KL.focus.leave('#/home'); else go('#/home');
+      } });
+      checkpoint = h('section.card.lesson-checkpoint', { 'data-view': 'lesson-checkpoint' }, [
+        bi({ vi: 'Điểm nghỉ giữa bài (4/7 bước)', en: 'Mid-lesson pause (4/7 steps)' }, 'h3'),
+        bi({ vi: 'Con đã xem xong sơ đồ ý chính. Con có thể nghỉ một chút — lần sau mở lại bài sẽ vào thẳng phần Luyện tập.',
+          en: 'You finished the summary map. You can take a short break — next time you open this lesson, you will start straight at Practice.' }, 'p', 'muted small'),
+        h('div.row', null, [pauseBtn])
+      ]);
+    }
     // Keep the current step mounted so opening an optional experiment never resets a task.
     var extra = null;
     if (KL.explorations && ['hook', 'explore', 'summary'].indexOf(stepName) >= 0) {
@@ -357,13 +401,44 @@
         } }, [ui.icon('prev', 18), bi({ vi: 'Quay lại bài', en: 'Back to the lesson' })]);
         extra = h('details.lesson-extra', null, [toggle, panel, close]);
       }
+      // Hiểu Tận Gốc 2.0: every lab of the lesson opens on its own page (js/labs.js), also when an older exploration is
+      // offered above (Codex 18/12: m3-perimeter-area, m7-proportion, p7-sound had no way into their new lab)
+      var labLinks = labsOf(id).map(function (x) {
+        var tc = x.kind === 'teacher';
+        return h('a.btn.btn-ghost', { href: '#/explore/' + (x.id || x.lesson), 'data-act': tc ? 'open-teacher' : 'open-lab', 'data-lab-link': x.id || x.lesson },
+          [ui.icon('bulb', 21), bi(tc ? { vi: 'Con thử làm thầy cô', en: 'You be the teacher' } : { vi: 'Phòng thử: tự đoán, tự thử', en: 'Try-it lab: predict, then test' })]);
+      });
+      if (labLinks.length) { var links = h('p.lesson-extra.lesson-labs', null, labLinks); extra = extra ? h('div', null, [extra, links]) : links; }
     }
     shell([titleBar(), h('nav', { 'aria-label': 'steps' }, stepper),
       h('h2.step-title', null, [h('span.step-count', { text: (stepIdx + 1) + '/7' }), bi(t('step_' + stepName))]),
-      early ? speakBar(function () { return script(); }, function () { return scriptTag(); }) : null,
-      extra, body, h('div.step-nav', null, [backBtn, nextBtn])]);
+      early ? speakBar(function () { return script(); }, function () { return scriptTag(); }) : bilingualSpeakBar(function () { return script(); }),
+      extra, body, checkpoint, h('div.step-nav', null, [backBtn, nextBtn])]);
     // a new screen reads itself only right after the child's tap (Next, a step dot, a lesson card...)
     if (early && KL.speak && KL.speak.tappedRecently()) sayNow([t('step_' + stepName)].concat(script()), scriptTag());
+
+    /** C3 (grades 3–9): opt-in bilingual read-aloud bar (VI / EN / Stop / Mute). Never auto-plays on open. */
+    function bilingualSpeakBar(read) {
+      if (!KL.speak) return null;
+      var viBtn = ui.button({ vi: 'Đọc tiếng Việt', en: 'Read VI' }, { kind: 'small', icon: 'sound', act: 'speak-vi', onClick: function () { KL.speak.say(read(), { lang: 'vi' }); } });
+      var enBtn = ui.button({ vi: 'Đọc tiếng Anh', en: 'Read EN' }, { kind: 'small', icon: 'sound', act: 'speak-en', onClick: function () { KL.speak.say(read(), { lang: 'en' }); } });
+      var stopBtn = ui.button({ vi: 'Dừng', en: 'Stop' }, { kind: 'small', icon: 'mute', act: 'speak-stop', onClick: function () { KL.speak.stop(); } });
+      var toggle = h('button.btn.btn-ghost.btn-small.sound-toggle', { type: 'button', 'data-act': 'sound-toggle' });
+      function paint() {
+        var off = !KL.store.soundOn(p), stVi = KL.speak.status('vi'), stEn = KL.speak.status('en');
+        ui.clear(toggle);
+        toggle.setAttribute('aria-pressed', off ? 'true' : 'false');
+        ui.add(toggle, [ui.icon(off ? 'sound' : 'mute', 16), bi(t(off ? 'soundOn' : 'soundOff'))]);
+        viBtn.disabled = off || stVi === 'no-engine' || stVi === 'no-voice';
+        enBtn.disabled = off || stEn === 'no-engine' || stEn === 'no-voice';
+        stopBtn.hidden = !KL.speak.speaking();
+      }
+      toggle.addEventListener('click', function () { KL.speak.setMuted(KL.store.soundOn(p)); paint(); });
+      paint();
+      var offSub = KL.speak.onChange(function () { if (viBtn.isConnected) paint(); else offSub(); });
+      if (ui.onUnmount) ui.onUnmount(offSub);
+      return h('div.row.speak-bar-opt', { 'data-role': 'bilingual-speak-bar' }, [viBtn, enBtn, stopBtn, toggle]);
+    }
 
     /** Grades 1–2: big "Listen again", sound on/off for this learner, and a plain note when the device cannot speak. */
     function speakBar(read, tag) {
@@ -387,6 +462,7 @@
       draw();
       if (KL.speak) {
         var off1 = KL.speak.onChange(function () { if (note.isConnected) draw(); else off1(); });
+        if (ui.onUnmount) ui.onUnmount(off1);
       }
       return h('div.speak-bar', { 'data-role': 'speak-bar' }, [again, toggle, note]);
     }

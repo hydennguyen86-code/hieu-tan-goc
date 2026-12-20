@@ -215,16 +215,24 @@
       var acc = {};
       SKILLS.forEach(function (s) { acc[s.id] = { w: 0, ok: 0, n: 0 }; });
       Object.keys(profile.lessons).forEach(function (lid) {
-        var lesson = KL.lessons[lid], rec = profile.lessons[lid];
-        if (!lesson) return;
+        var lesson = KL.lessons[lid], meta = KL.lessonMeta && KL.lessonMeta[lid], rec = profile.lessons[lid];
+        if (!lesson && !(meta && meta.qSkills)) return;
         var hist = {}; Object.keys(rec.answers || {}).forEach(function (k) { hist[k] = rec.answers[k]; }); Object.keys(rec.history || {}).forEach(function (k) { hist[k] = rec.history[k]; });
         [rec.checks || {}, hist].forEach(function (map) {
           Object.keys(map).forEach(function (qid) {
-            var a = map[qid], hit = guard.findQuestion(lid, qid);
-            if (!hit || !hit.q || typeof a.first !== 'boolean') return;
+            var a = map[qid];
+            if (!a || typeof a.first !== 'boolean') return;
+            var sks = null;
+            if (lesson) {
+              var hit = guard.findQuestion(lid, qid);
+              if (hit && hit.q) sks = guard.skillsOf(hit.q, hit.step);
+            } else if (meta && meta.qSkills && meta.qSkills[qid]) {
+              sks = meta.qSkills[qid];
+            }
+            if (!sks || !sks.length) return;
             var age = a.at ? Math.max(0, (now - new Date(a.at)) / 864e5) : 0;
             var w = Math.pow(0.5, age / config.halfLifeDays);
-            guard.skillsOf(hit.q, hit.step).forEach(function (sk) { acc[sk].w += w; acc[sk].n++; if (a.first) acc[sk].ok += w; });
+            sks.forEach(function (sk) { acc[sk].w += w; acc[sk].n++; if (a.first) acc[sk].ok += w; });
           });
         });
       });

@@ -1067,3 +1067,27 @@ html[data-lang="both"] .buddy-steps li .en { display: none; }
 .parent-profile .parent-fold + .parent-fold { margin-top: .5rem; }
 .parent-page > .parent-fold { background: #fff; }
 .root-cause .btn, .insight-q .btn { border-radius: 16px; text-align: left; white-space: normal; }
+
+/* ---------- C1 checkpoint & C2 smart in-app help ---------- */
+.lesson-checkpoint { margin-top: 1.2rem; background: var(--soft); border-style: dashed; }
+.smart-help { margin-top: .8rem; padding: .85rem; border-radius: var(--radius-sm); background: var(--info-soft); border: 2px solid #bfdbfe; display: flex; flex-direction: column; gap: .6rem; }
+.smart-help-head { display: flex; align-items: center; gap: .45rem; color: var(--info); }
+.help-fold { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: .5rem .75rem; }
+.help-fold > summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: .45rem; list-style: none; min-height: 44px; }
+.help-fold > summary::-webkit-details-marker { display: none; }
+.smart-help-body { margin-top: .6rem; }
+.help-hints { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: .6rem .85rem; }
+.smart-help-hints { margin: .4rem 0 .4rem 1.2rem; padding: 0; }
+.smart-help-hints li { margin-bottom: .3rem; }
+
+/* ---------- D2 living map evidence & D3 1-minute weekly parent digest ---------- */
+.web-evidence { margin: .2rem 0 .4rem; }
+.web-actions { margin: .3rem 0 .6rem; gap: .4rem; }
+.syn-live-state { display: block; font-size: .72rem; font-weight: 700; margin-top: .25rem; color: var(--muted); }
+.parent-weekly { margin: .8rem 0 1rem; background: #fafaf7; border-color: #d6e4da; }
+.weekly-row { padding: .45rem 0; border-top: 1px solid var(--line); }
+.weekly-row:first-of-type { border-top: 0; }
+.weekly-q { display: block; margin-bottom: .25rem; }
+.weekly-list { margin: .2rem 0 .2rem 1.2rem; padding: 0; }
+.weekly-list li { margin-bottom: .25rem; }
+.weekly-action p { margin: .2rem 0 .45rem; }

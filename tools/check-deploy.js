@@ -31,10 +31,33 @@ async function get(base, rel) {
   } catch (e) { return { status: 0, error: e.message, body: null }; }
 }
 /** The files a running copy must serve: index.html, its scripts and styles, every lesson of the served manifest, every mock exam. */
-function wanted(index, manifest, mockExams) {
+function wanted(index, manifest, mockExams, synthesisIndex, labsIndex, drillsIndex) {
   const list = ['index.html'];
   const re = /<(?:script[^>]*\ssrc|link[^>]*\shref)="([^"]+)"/g; let m;
   while ((m = re.exec(index))) if (!/^(https?:|data:)?\/\/|^data:/.test(m[1])) list.push(m[1].replace(/^\.?\//, ''));
+  if (list.includes('js/synthesis/index.js')) {
+    const grades = new Set();
+    if (typeof synthesisIndex === 'string' && synthesisIndex.length) {
+      const gRe = /"grade"\s*:\s*([1-9])/g;
+      while ((m = gRe.exec(synthesisIndex))) grades.add(m[1]);
+    }
+    const gradeList = grades.size ? Array.from(grades).sort() : ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    gradeList.forEach((g) => list.push('js/synthesis/g' + g + '.js'));
+    list.push('js/synthesis-content.js');
+  }
+  if (list.includes('js/labs-index.js') && typeof labsIndex === 'string' && labsIndex.length) {
+    const fRe = /"file"\s*:\s*"([a-z0-9-]+)"/g;
+    while ((m = fRe.exec(labsIndex))) list.push('js/labs/' + m[1] + '.js');
+  }
+  if (list.includes('js/drills-index.js') && typeof drillsIndex === 'string' && drillsIndex.length) {
+    const cfMatch = /"courseFiles"\s*:\s*(\{[^}]+\})/.exec(drillsIndex);
+    if (cfMatch) {
+      const dRe = /"([a-z0-9-]+)"/g;
+      let dm;
+      const keys = new Set(['toan3', 'tnxh3', 'toan7', 'sinhhoc7', 'hoahoc7', 'vatly7']);
+      while ((dm = dRe.exec(cfMatch[1]))) if (!keys.has(dm[1])) list.push('drills/' + dm[1] + '.js');
+    }
+  }
   const ids = []; const idRe = /\bid:\s*'([a-z0-9]+(?:-[a-z0-9]+)*)'/g;
   const body = manifest.slice(manifest.indexOf('lessons'));
   while ((m = idRe.exec(body))) ids.push(m[1]);
@@ -52,12 +75,19 @@ async function check(base, opts) {
   if (index.status !== 200) return { ok: false, fatal: 'index.html: ' + (index.error || 'HTTP ' + index.status) };
   const man = await get(base, 'lessons/manifest.js'), mock = await get(base, 'js/mock-exams.js');
   if (man.status !== 200 || mock.status !== 200) return { ok: false, fatal: 'lessons/manifest.js or js/mock-exams.js: HTTP ' + man.status + '/' + mock.status };
-  const w = wanted(index.body.toString('utf8'), man.body.toString('utf8'), mock.body.toString('utf8'));
+  const indexHtml = index.body.toString('utf8');
+  const synIdx = /src="\.?\/?js\/synthesis\/index\.js"/.test(indexHtml) ? await get(base, 'js/synthesis/index.js') : null;
+  const labIdx = /src="\.?\/?js\/labs-index\.js"/.test(indexHtml) ? await get(base, 'js/labs-index.js') : null;
+  const drillIdx = /src="\.?\/?js\/drills-index\.js"/.test(indexHtml) ? await get(base, 'js/drills-index.js') : null;
+  const w = wanted(indexHtml, man.body.toString('utf8'), mock.body.toString('utf8'),
+    synIdx && synIdx.status === 200 ? synIdx.body.toString('utf8') : undefined,
+    labIdx && labIdx.status === 200 ? labIdx.body.toString('utf8') : undefined,
+    drillIdx && drillIdx.status === 200 ? drillIdx.body.toString('utf8') : undefined);
   const served = {}, missing = [];
   const queue = w.files.slice();
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (queue.length) {
-      const rel = queue.shift(), r = rel === 'index.html' ? index : rel === 'lessons/manifest.js' ? man : rel === 'js/mock-exams.js' ? mock : await get(base, rel);
+      const rel = queue.shift(), r = rel === 'index.html' ? index : rel === 'lessons/manifest.js' ? man : rel === 'js/mock-exams.js' ? mock : (rel === 'js/synthesis/index.js' && synIdx) ? synIdx : (rel === 'js/labs-index.js' && labIdx) ? labIdx : (rel === 'js/drills-index.js' && drillIdx) ? drillIdx : await get(base, rel);
       if (r.status !== 200) missing.push(rel + ' (' + (r.error || 'HTTP ' + r.status) + ')'); else served[rel] = blobHash(r.body);
     }
   }));

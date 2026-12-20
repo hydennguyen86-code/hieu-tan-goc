@@ -20,15 +20,24 @@ const URL = 'file://' + path.join(L.ROOT, 'index.html');
   await page.goto(URL + '#/');
   await page.waitForSelector('html[data-ready="1"]');
   const scope = process.env.FIG_FONT || 'math+science';
-  const ids = await page.evaluate((scope) => Object.keys(window.KL.lessons).filter((id) =>
+  const ids = await page.evaluate((scope) => (window.KL.nodeOrder || []).filter((id) =>
     scope === 'all' ? true : scope === 'math' ? /^m[4-9]-/.test(id) : scope === 'science' ? /^[pcb][6-9]-/.test(id)
       : scope === 'math+science' ? /^(m[4-9]|[pcb][6-9])-/.test(id) : scope.split(',').includes(id)).sort(), scope);
+  if (!ids.length) {
+    await browser.close();
+    console.error('fig-font: manifest scope "' + scope + '" matched 0 lessons');
+    process.exit(1);
+  }
   const bad = [];
   const errAt = [];
   for (const id of ids) {
     const nErr = errors.length;
     const found = await page.evaluate(async ({ id, MIN }) => {
       const KL = window.KL, out = {}, view = document.getElementById('view'), grade = (KL.nodes[id] || {}).grade || 7;
+      if (!KL.lessons[id] && KL.loader && typeof KL.loader.ensureLesson === 'function') {
+        await KL.loader.ensureLesson(id);
+      }
+      if (!KL.lessons[id]) { out['missing lesson content (not loaded)'] = 0; return out; }
       document.documentElement.setAttribute('data-grade', String(grade));
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const note = (where, text, px) => { const k = where + ' «' + text.slice(0, 30) + '»'; out[k] = Math.min(out[k] || 99, Math.round(px * 10) / 10); };

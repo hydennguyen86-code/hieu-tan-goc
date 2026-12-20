@@ -55,9 +55,11 @@ test('all chemistry and physics lesson questions have one skill and a separate r
   const T = KL.today;
   for (const [course, prefix] of [['hoahoc7', 'c7-'], ['vatly7', 'p7-'], ['sinhhoc7', 'b7-']]) {
     const skills = T.SKILLS.filter((s) => s.course === course);
-    const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith(prefix));
+    const lessons = KL.nodeOrder.filter((id) => id.startsWith(prefix));
+    assert.ok(lessons.length > 0, 'manifest has lessons for ' + prefix);
     assert.ok(T.placementPlan(course).length);
     for (const id of lessons) {
+      assert.ok(KL.lessons[id], 'missing loaded lesson ' + id);
       const { why, practice, apply } = KL.lessons[id].steps;
       const expected = why.blocks.filter((b) => b.question).map((b) => b.question.id)
         .concat(practice.questions.concat(apply.questions).map((q) => q.id));

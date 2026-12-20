@@ -19,12 +19,12 @@
     });
   }
   app.loadLessons = function () {
+    if (KL.loader && KL.loader.loadAll) return KL.loader.loadAll();
     var jobs = [];
     KL.nodeOrder.forEach(function (id) {
       jobs.push(loadScript('lessons/' + id + '/widgets.js'));
       jobs.push(loadScript('lessons/' + id + '/lesson.js'));
     });
-    // Monthly mock exams load after the lessons they may borrow questions from (js/mock-exams.js).
     if (KL.mockExams) KL.mockExams.FILES.forEach(function (f) { jobs.push(loadScript('exams/' + f + '.js')); });
     return Promise.all(jobs);
   };
@@ -75,21 +75,181 @@
     if (p && r.name !== 'parent') KL.views.celebrate(p);
     doc.documentElement.setAttribute('data-route', r.name || 'profiles');
     app.refreshHeader();
+    function awaitRouteLoad(mainEl, kind, promise, profileId) {
+      var token = KL.loader.beginNav();
+      var box = h('section.card.center-col', { 'data-route-loading': kind, role: 'status' }, [
+        bi({ vi: 'Đang mở nội dung…', en: 'Loading content…' }, 'p', 'muted')
+      ]);
+      mainEl.appendChild(box);
+      promise.then(function (ok) {
+        var curP = KL.store.active();
+        if (!KL.loader.isCurrent(token)) return;
+        if (profileId && (!curP || curP.id !== profileId)) return;
+        if (ok) app.route();
+        else KL.loader.errorCard(mainEl, function () { app.route(); });
+      });
+    }
+    function neededCoursesForToday(rObj, prof) {
+      if (!KL.today) return [];
+      if (rObj.a === 'skill' && rObj.b) {
+        var sk = KL.today.skill && KL.today.skill(rObj.b);
+        return sk && sk.course ? [sk.course] : [];
+      }
+      if (rObj.a === 'where' || rObj.a === 'mix') {
+        var c = rObj.b || (prof && KL.today.courseOf ? KL.today.courseOf(prof) : null);
+        return c ? [c] : [];
+      }
+      return [];
+    }
+    function neededLessonsForToday(rObj, prof) {
+      if (!KL.today) return [];
+      var ids = [], add = function (id) { if (id && KL.nodes && KL.nodes[id] && !KL.lessons[id] && ids.indexOf(id) < 0) ids.push(id); };
+      if (rObj.a === 'skill' && rObj.b) {
+        var sk = KL.today.skill && KL.today.skill(rObj.b);
+        if (sk) add(sk.lesson);
+      } else if (rObj.a === 'where') {
+        var wc = rObj.b || (prof && KL.today.courseOf ? KL.today.courseOf(prof) : null);
+        (wc && KL.today.placementPlan ? KL.today.placementPlan(wc) : []).forEach(function (sid) {
+          var s = KL.today.skill && KL.today.skill(sid);
+          if (s) add(s.lesson);
+        });
+      } else if (rObj.a === 'mix') {
+        var mc = rObj.b || (prof && KL.today.courseOf ? KL.today.courseOf(prof) : null);
+        (KL.today.SKILLS || []).forEach(function (s) { if (s.course === mc) add(s.lesson); });
+      }
+      return ids;
+    }
+    function missingLessonIdsFromExam(exam) {
+      if (!exam || !exam.groups) return [];
+      var ids = [];
+      exam.groups.forEach(function (g) {
+        (g.items || []).forEach(function (it) {
+          if (it && it.lesson && KL.nodes && KL.nodes[it.lesson] && !KL.lessons[it.lesson] && ids.indexOf(it.lesson) < 0) {
+            ids.push(it.lesson);
+          }
+        });
+      });
+      return ids;
+    }
+    function missingMistakeJobs(prof, extraId) {
+      if (!prof || !KL.loader) return [];
+      var jobs = [], seen = {};
+      var addTarget = function (lid) {
+        if (!lid || seen[lid]) return;
+        if (lid.indexOf('exam:') === 0) {
+          var eid = lid.slice(5);
+          if (KL.mockExams && KL.mockExams.isLoaded && !KL.mockExams.isLoaded(eid) && KL.mockExams.get(eid)) {
+            seen[lid] = true;
+            jobs.push(KL.loader.ensureExam(eid));
+          }
+        } else if (lid.indexOf('luyen-') === 0) {
+          if (KL.drills && KL.drills.isLoaded && !KL.drills.isLoaded(lid)) {
+            seen[lid] = true;
+            jobs.push(KL.loader.ensureDrillSet(lid));
+          }
+        } else if (KL.nodes && KL.nodes[lid] && !KL.lessons[lid]) {
+          seen[lid] = true;
+          jobs.push(KL.loader.ensureLesson(lid));
+        }
+      };
+      (prof.mistakes || []).forEach(function (m) { if (m && m.lesson) addTarget(m.lesson); });
+      if (extraId) addTarget(extraId);
+      return jobs;
+    }
+    var activeId = p ? p.id : null;
+
     try {
       if (r.name === '') KL.views.profiles(main);
       else if (r.name === 'home') KL.views.home(main);
-      else if (r.name === 'semester-review') KL.views.semesterReview(main, r.a);
-      else if (r.name === 'mock' && r.a) KL.views.mockExam(main, { id: r.a, review: r.b });
+      else if (r.name === 'semester-review') {
+        if (r.a && r.a.indexOf('luyen-') === 0 && KL.drills && KL.drills.isLoaded && !KL.drills.isLoaded(r.a) && KL.semesterExams && KL.semesterExams[r.a] && KL.loader) {
+          awaitRouteLoad(main, 'drill', KL.loader.ensureDrillSet(r.a), activeId);
+          return;
+        }
+        var srEx = r.a && KL.semesterExams && KL.semesterExams[r.a];
+        var srMiss = missingLessonIdsFromExam(srEx);
+        if (srMiss.length && KL.loader) {
+          awaitRouteLoad(main, 'semester-review', KL.loader.ensureLessons(srMiss).then(function (rs) { return rs.failed.length === 0; }), activeId);
+          return;
+        }
+        KL.views.semesterReview(main, r.a);
+      }
+      else if (r.name === 'mock' && r.a) {
+        if (KL.mockExams && KL.mockExams.isLoaded && !KL.mockExams.isLoaded(r.a) && KL.mockExams.get(r.a) && KL.loader) {
+          awaitRouteLoad(main, 'mock', KL.loader.ensureExam(r.a).then(function (ok) {
+            if (!ok) return false;
+            var miss = missingLessonIdsFromExam(KL.mockExams.get(r.a));
+            return miss.length ? KL.loader.ensureLessons(miss).then(function (rs) { return rs.failed.length === 0; }) : true;
+          }), activeId);
+          return;
+        }
+        var mkMiss = missingLessonIdsFromExam(KL.mockExams && KL.mockExams.get(r.a));
+        if (mkMiss.length && KL.loader) {
+          awaitRouteLoad(main, 'mock', KL.loader.ensureLessons(mkMiss).then(function (rs) { return rs.failed.length === 0; }), activeId);
+          return;
+        }
+        KL.views.mockExam(main, { id: r.a, review: r.b });
+      }
       else if (r.name === 'map') KL.views.map(main, { all: r.a === 'all', focus: r.b, mode: r.a, topic:r.topic });
-      else if (r.name === 'review') KL.views.review(main, { course: r.a });
+      else if (r.name === 'review') {
+        var dueIds = [];
+        if (p && KL.srs && KL.loader) {
+          KL.srs.due(p).forEach(function (gid) {
+            var lid = gid.split(':')[0];
+            if (lid && KL.nodes && KL.nodes[lid] && !KL.lessons[lid] && dueIds.indexOf(lid) < 0) dueIds.push(lid);
+          });
+        }
+        if (dueIds.length) {
+          awaitRouteLoad(main, 'review', KL.loader.ensureLessons(dueIds).then(function (rs) { return rs.failed.length === 0; }), activeId);
+          return;
+        }
+        KL.views.review(main, { course: r.a });
+      }
       else if (r.name === 'subject' && r.a) KL.views.subject(main, { id: r.a });
       else if (r.name === 'parent') KL.views.parent(main);
-      else if (r.name === 'mistakes') KL.views.mistakes(main, { course: r.a });
+      else if (r.name === 'mistakes') {
+        var mJobs = missingMistakeJobs(p);
+        if (mJobs.length) {
+          awaitRouteLoad(main, 'mistakes', Promise.all(mJobs).then(function (rs) { return rs.every(Boolean); }), activeId);
+          return;
+        }
+        KL.views.mistakes(main, { course: r.a });
+      }
       else if (r.name === 'arena' || r.name === 'badges') KL.views.arena(main);
-      else if (r.name === 'drill' && r.a) KL.views.drill(main, { id: r.a });
-      else if (r.name === 'today' && KL.views.todayRoute) KL.views.todayRoute(main, r.a, r.b);
+      else if (r.name === 'drill' && r.a) {
+        var dJobs = missingMistakeJobs(p, r.a);
+        if (dJobs.length) {
+          awaitRouteLoad(main, 'drill', Promise.all(dJobs).then(function (rs) { return rs.every(Boolean); }), activeId);
+          return;
+        }
+        KL.views.drill(main, { id: r.a });
+      }
+      else if (r.name === 'today' && KL.views.todayRoute) {
+        var needC = neededCoursesForToday(r, p).filter(function (c) { return KL.drills && KL.drills.isCourseLoaded && !KL.drills.isCourseLoaded(c); });
+        var needL = neededLessonsForToday(r, p);
+        if ((needC.length || needL.length) && KL.loader) {
+          var tJobs = needC.map(KL.loader.ensureCourseDrills);
+          if (needL.length) tJobs.push(KL.loader.ensureLessons(needL).then(function (rs) { return rs.failed.length === 0; }));
+          awaitRouteLoad(main, 'today', Promise.all(tJobs).then(function (rs) { return rs.every(Boolean); }), activeId);
+          return;
+        }
+        KL.views.todayRoute(main, r.a, r.b);
+      }
       else if (r.name === 'today' && r.a === 'variant' && KL.views.todayVariant) KL.views.todayVariant(main);
-      else if (r.name === 'lesson' && r.a) KL.views.lesson(main, { id: r.a, step: r.b });
+      else if (r.name === 'lesson' && r.a) {
+        if (KL.nodes && KL.nodes[r.a] && !KL.lessons[r.a] && KL.loader) {
+          awaitRouteLoad(main, 'lesson', KL.loader.ensureLesson(r.a), activeId);
+          return;
+        }
+        KL.views.lesson(main, { id: r.a, step: r.b });
+      }
+      else if (r.name === 'explore' && r.a && KL.views.explore) {
+        if (!(KL.labs && KL.labs.get(r.a)) && KL.nodes && KL.nodes[r.a] && !KL.lessons[r.a] && KL.loader) {
+          awaitRouteLoad(main, 'explore', KL.loader.ensureLesson(r.a), activeId);
+          return;
+        }
+        KL.views.explore(main, r.a);
+      }
       else main.appendChild(bi(t('notFound'), 'p'));
     } catch (e) {
       KL.warn('View error: ' + (e && e.message));
@@ -106,6 +266,7 @@
   };
   app.start = function () {
     KL.family.hook();
+    if (KL.htg2) KL.htg2.wrapHeader();   // Hiểu Tận Gốc 2.0: "Thử lại" tab label (js/htg2-home.js)
     KL.store.load();
     I.setMode(KL.store.state.settings.lang);
     return app.loadLessons().then(function () {

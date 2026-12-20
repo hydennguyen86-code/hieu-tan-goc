@@ -24,6 +24,28 @@
     var page = h('div.arena-page', { 'data-view': 'arena' }, ui.pageBanner(t('arena'), 'star'));
     main.appendChild(page);
 
+    /* C4: Unified 4-dimension achievement overview (zero schema changes: separates Effort, Understanding, Retention, Contest). */
+    var ids = KL.graph.forGrade(p.grade);
+    var solidN = ids.filter(function (id) { return KL.mastery.isPassed(p, id); }).length;
+    var masteredN = ids.filter(function (id) { return KL.mastery.state(p, id) === 'mastered'; }).length;
+    var retainedSkills = KL.skillGraph && KL.today ? KL.today.SKILLS.filter(function (s) {
+      return KL.today.coursesOf(p).indexOf(s.course) >= 0 && KL.skillGraph.trace(p, s.id).kind === 'retained';
+    }).length : 0;
+    var qgToday = KL.quickGold ? KL.quickGold.today(p) : 0;
+    var streakN = R.streak(p, KL.now());
+    var mine0 = R.week(p);
+    page.appendChild(h('section.card.rewards-unified', { 'data-view': 'rewards-unified' }, [
+      h('div.card-head', null, [ui.icon('star', 24), bi({ vi: 'Bức tranh thành tích của ' + p.name, en: p.name + '’s achievement picture' }, 'h2')]),
+      bi({ vi: 'Tách rõ nỗ lực, mức độ hiểu, ghi nhớ sau ôn và thi đua tuần (làm nhiều lượt không thay cho hiểu sâu).',
+        en: 'Separates effort, understanding, long-term memory and weekly contest (more clicks never replace deep understanding).' }, 'p', 'muted small'),
+      h('div.stat-row', null, [
+        h('div.stat', { 'data-dim': 'effort' }, [h('span.stat-value', { text: streakN + 'd · ' + qgToday }), bi({ vi: 'Nỗ lực (chuỗi ngày · huy chương hôm nay)', en: 'Effort (streak · medals today)' }, 'span', 'stat-label')]),
+        h('div.stat', { 'data-dim': 'mastery' }, [h('span.stat-value', { text: solidN + '/' + ids.length }), bi({ vi: 'Mức độ hiểu (bài đã vững)', en: 'Understanding (solid lessons)' }, 'span', 'stat-label')]),
+        h('div.stat', { 'data-dim': 'retention' }, [h('span.stat-value', { text: masteredN + ' · ' + retainedSkills }), bi({ vi: 'Ghi nhớ sau ôn (bài nhớ lâu · kỹ năng ôn đúng)', en: 'Retention (mastered · re-checked)' }, 'span', 'stat-label')]),
+        h('div.stat', { 'data-dim': 'contest' }, [h('span.stat-value', { text: String(mine0.total) }), bi({ vi: 'Thi đua tuần công bằng', en: 'Fair weekly contest' }, 'span', 'stat-label')])
+      ])
+    ]));
+
     /* weekly contest */
     var board = R.board(state), mine = R.week(p), top = Math.max(1, board[0].total);
     var codeOut = R.codeId(p.id) ? h('input.text-input.code-input', { type: 'text', readonly: true, value: R.makeCode(p), 'data-role': 'my-code', 'aria-label': I.plain(t('myCode')) }) : null;

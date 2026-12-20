@@ -472,7 +472,7 @@
       root.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     } }, labels('Tải bản dự phòng', 'Download previous copy', 'span')) : null;
     var last = Object.keys(profile.lessons).filter(function (lesson) {
-      return KL.lessons[lesson] && profile.lessons[lesson].status === 'started';
+      return ((KL.lessonMeta && KL.lessonMeta[lesson]) || KL.lessons[lesson]) && profile.lessons[lesson].status === 'started';
     }).sort(function (left, right) {
       return String(profile.lessons[right].updatedAt).localeCompare(String(profile.lessons[left].updatedAt));
     })[0];
@@ -580,7 +580,7 @@
     return mirroring;
   }
 
-  KL.goldSync = { panel: panel, mirror: mirror, onOpen: function () {
+  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, onOpen: function () {
     return syncProgress({ boot: true }).then(function () { return mirror(true); });
   } };
   KL.store.onChange(schedule);

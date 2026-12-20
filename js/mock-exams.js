@@ -65,6 +65,9 @@
   };
 
   var exams = {};
+  var examMeta = {};
+  var examOrder = [];
+  function trackExam(id) { if (examOrder.indexOf(id) < 0) examOrder.push(id); }
 
   function isYoung(grade) { return grade <= 5; }
   function limitsFor(grade) { return isYoung(grade) ? LIMITS.young : LIMITS.old; }
@@ -93,25 +96,41 @@
     var s = tag && KL.today && KL.today.skill ? KL.today.skill(tag) : null;
     return s && KL.nodes && KL.nodes[s.lesson] ? s.lesson : null;
   }
-  function register(exam) {
-    exams[exam.id] = exam;
+  function ensureExamNode(exam) {
     var course = KL.courses ? KL.courses.get(exam.course) : null;
     KL.examNodes[nodeId(exam.id)] = { id: nodeId(exam.id), exam: exam.id, course: exam.course, grade: exam.grade, title: exam.title,
       subject: course ? course.subjects[0] : 'math', color: course ? course.color : '#7c3aed', soft: course ? course.soft : '#ede9fe', chip: course ? course.full : exam.title };
+  }
+  function register(exam) {
+    exams[exam.id] = exam;
+    trackExam(exam.id);
+    ensureExamNode(exam);
     return exam;
   }
-  function get(id) { return exams[id] || null; }
+  function registerMeta(items) {
+    (items || []).forEach(function (m) {
+      if (!m || !m.id) return;
+      examMeta[m.id] = Object.assign({ _meta: true, groups: [], written: [] }, m);
+      trackExam(m.id);
+      if (!KL.examNodes[nodeId(m.id)]) ensureExamNode(m);
+    });
+  }
+  if (Array.isArray(KL.mockExamIndexData)) registerMeta(KL.mockExamIndexData);
+  function isLoaded(id) { return !!exams[id]; }
+  function get(id) { return exams[id] || examMeta[id] || null; }
+  function all() { return examOrder.map(function (k) { return exams[k] || examMeta[k]; }).filter(Boolean); }
   function forCourse(courseId) {
+    var list = all();
     return MONTHS.map(function (m) {
-      var id = Object.keys(exams).filter(function (k) { return exams[k].course === courseId && exams[k].month === m && !exams[k].final; })[0];
-      return { month: m, exam: id ? exams[id] : null, scope: (PLAN[courseId] || [])[m - 1] || null };
+      var ex = list.filter(function (x) { return x.course === courseId && x.month === m && !x.final; })[0] || null;
+      return { month: m, exam: ex, scope: (PLAN[courseId] || [])[m - 1] || null };
     });
   }
   /** "Ôn cuối năm" (final: true): end-of-semester review tests of a course, shown after the five months. They open with their month. */
   function finals(courseId) {
-    return Object.keys(exams).filter(function (k) { return exams[k].course === courseId && exams[k].final; })
-      .sort(function (a, b) { return exams[a].month - exams[b].month; })
-      .map(function (k) { return { month: exams[k].month, exam: exams[k], scope: exams[k].scope || null, final: true, mid: exams[k].final === 'mid' }; });
+    return all().filter(function (x) { return x.course === courseId && x.final; })
+      .sort(function (a, b) { return a.month - b.month; })
+      .map(function (ex) { return { month: ex.month, exam: ex, scope: ex.scope || null, final: true, mid: ex.final === 'mid' }; });
   }
 
   /* ----- khóa theo tháng ----- */
@@ -348,7 +367,7 @@
 
   KL.mockExams = {
     YEAR: YEAR, MONTHS: MONTHS, PLAN: PLAN, FILES: FILES, LIMITS: LIMITS, BONUS: BONUS,
-    register: register, get: get, all: function () { return Object.keys(exams).map(function (k) { return exams[k]; }); }, forCourse: forCourse, finals: finals,
+    register: register, registerMeta: registerMeta, isLoaded: isLoaded, get: get, all: all, forCourse: forCourse, finals: finals,
     items: items, unlockDate: unlockDate, isOpen: isOpen, clock: clock, mmss: mmss, points: points, grade: grade, num: num,
     record: record, start: start, order: order, pick: pick, submit: submit, mark: mark, status: status, best: best,
     findQuestion: findQuestion, validate: validate, nodeId: nodeId, goldKey: goldKey

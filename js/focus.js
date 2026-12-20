@@ -341,6 +341,7 @@
     blockRoute: blockRoute,
     afterRoute: afterRoute,
     reset: reset,
+    leave: leave,
     askExit: askExit
   };
 })(window);

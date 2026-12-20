@@ -153,19 +153,76 @@
     plant:[B('Rễ bị ngập lâu dù xung quanh có nhiều nước. Rễ có thể thiếu gì để hô hấp hiếu khí?','Waterlogged roots have plenty of water. What might they lack for aerobic respiration?'),B('Oxygen','Oxygen'),B('Ánh sáng','Light'),B('Nước lấp các khe đất, làm oxygen khó đến rễ. Hô hấp hiếu khí cần oxygen.','Water fills soil pores, making it harder for oxygen to reach the roots. Aerobic respiration requires oxygen.')]
   };
   // The same catalog feeds course maps, cross-subject maps and the lesson summary.
-  var content=KL.synthesisContent || [];
-  content.forEach(function(d){
-    var rows=d.rows.map(function(row){
-      return row.map(function(n){ return [n.lesson,n.tone,n.label,n.badge]; });
+  // B4: lightweight metadata (KL.synthesisIndexData) loads at boot; full diagrams
+  // register lazily per grade via KL.registerSynthesis(items) or eagerly via
+  // js/synthesis-content.js (?load=eager / localStorage kl-load=eager).
+  var metaMap = {};
+  var seenContent = {};
+
+  function ingestMeta(list) {
+    (list || []).forEach(function (m) {
+      if (m && m.id && !metaMap[m.id]) metaMap[m.id] = m;
     });
-    var map=diagrams[d.id]=topic(d.title,rows,d.captions,d.note);
-    map.art=d.art;
-    map.home=d.home; map.apply=d.apply; map.video=d.video;
-    map.upward=d.upward || [];
-    var q=d.check;
-    checks[d.id]=[q.question,q.choices[q.correct],q.choices[1-q.correct],q.why];
-    map.reverse=q.correct===1;
-  });
+  }
+  function ingestContent(items) {
+    if (!Array.isArray(KL.synthesisContent)) KL.synthesisContent = [];
+    var store = KL.synthesisContent;
+    (items || []).forEach(function (d) {
+      if (!d || !d.id) return;
+      if (!seenContent[d.id]) {
+        seenContent[d.id] = true;
+        if (store.indexOf(d) < 0) store.push(d);
+      }
+      if (!diagrams[d.id]) {
+        var rows = d.rows.map(function (row) {
+          return row.map(function (n) { return [n.lesson, n.tone, n.label, n.badge]; });
+        });
+        var map = diagrams[d.id] = topic(d.title, rows, d.captions, d.note);
+        map.art = d.art;
+        map.home = d.home; map.apply = d.apply; map.video = d.video;
+        map.upward = d.upward || [];
+        var q = d.check;
+        checks[d.id] = [q.question, q.choices[q.correct], q.choices[1 - q.correct], q.why];
+        map.reverse = q.correct === 1;
+      }
+      if (!metaMap[d.id]) {
+        var lessons = [];
+        d.rows.forEach(function (r) { r.forEach(function (n) { if (lessons.indexOf(n.lesson) < 0) lessons.push(n.lesson); }); });
+        metaMap[d.id] = { id: d.id, grade: d.grade, course: d.course, home: d.home || null, title: d.title, firstLesson: lessons[0] || d.home || null, lessons: lessons };
+      }
+    });
+  }
+  // Sync if js/synthesis-content.js replaced window.KL.synthesisContent after boot.
+  function syncContent() {
+    var list = KL.synthesisContent;
+    if (!Array.isArray(list) || !list.length) return;
+    var needsSync = false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id && !diagrams[list[i].id]) { needsSync = true; break; }
+    }
+    if (needsSync) ingestContent(list);
+  }
+  if (!Array.isArray(KL.synthesisContent)) KL.synthesisContent = [];
+  ingestMeta(KL.synthesisIndexData);
+  syncContent();
+  KL.registerSynthesis = ingestContent;
+
+  function catalog() {
+    syncContent();
+    var idx = KL.synthesisIndexData;
+    return (Array.isArray(idx) && idx.length) ? idx : (KL.synthesisContent || []);
+  }
+  function hasDiagram(id) { return !!(diagrams[id] || metaMap[id]); }
+  function titleOf(id) {
+    if (diagrams[id]) return diagrams[id].title;
+    if (metaMap[id]) return metaMap[id].title;
+    return B(id, id);
+  }
+  function firstLessonOf(id) {
+    if (diagrams[id] && diagrams[id].nodes && diagrams[id].nodes[0]) return diagrams[id].nodes[0][1];
+    if (metaMap[id]) return metaMap[id].firstLesson || metaMap[id].home;
+    return null;
+  }
 
   function entries(grade) {
     var items=[];
@@ -173,18 +230,27 @@
       if(KL.courses.get(course).grade===grade) items.push({id:topics[course],course:course});
     });
     if(across[grade]) items.push({id:across[grade],course:'cross'});
-    return items.concat(content.filter(function(d){return d.grade===grade;}));
+    return items.concat(catalog().filter(function(d){return d.grade===grade;}));
   }
   function thumbnail(id){
-      var art=diagrams[id].art;
-      return art ? sketch(id,Object.keys(art)[0]) : {
+      var art=diagrams[id] && diagrams[id].art;
+      if (art) return sketch(id,Object.keys(art)[0]);
+      var builtIn = {
         chemistry:'⚛', life:'☀', garden:'6 × 4', water:'❄', weather:'°C',
         ratio:'2 ∶ 8', plant:'CO₂', stop:'m/s'
       }[id];
+      if (builtIn) return builtIn;
+      var m = metaMap[id];
+      return m && m.course === 'cross' ? '⇄' : '✦';
   }
 
   // Where a map belongs: its home lesson, else the lesson of its first node.
-  function homeOf(id){ var m=diagrams[id]; return m.home || m.nodes[0][1]; }
+  function homeOf(id){
+    var m=diagrams[id];
+    if (m) return m.home || m.nodes[0][1];
+    var meta=metaMap[id];
+    return meta ? (meta.home || meta.firstLesson) : null;
+  }
   // Lesson id -> {rank, course, chapter} in the order the grade's courses teach them.
   function lessonOrder(grade){
     var order={}, n=0;
@@ -241,7 +307,7 @@
     items=items.slice().sort(function(a,b){ return rank[a.id]-rank[b.id]; });
     var lastHead=null;
     items.forEach(function(item){
-      var map=diagrams[item.id], course=item.course, home=homeOf(item.id), where=order[home];
+      var map=diagrams[item.id], meta=metaMap[item.id], course=item.course, home=homeOf(item.id), where=order[home];
       var head=where ? where.course.id+'|'+home : 'other';
       if(head!==lastHead){
         lastHead=head;
@@ -252,11 +318,16 @@
         courses.add(course);
         subject.appendChild(h('option',{value:course,text:optionText(title)}));
       }
-      var route=course==='cross'?'cross/'+grade:'subject/'+map.nodes[0][1];
-      var words=[title,map.title,map.note].concat(map.nodes.map(function(n){return n[3];}),map.edges.map(function(e){return e[2];}));
-      var term=normalize(words.map(function(t){return t.vi+' '+t.en;}).join(' '));
+      var route=course==='cross'?'cross/'+grade:'subject/'+firstLessonOf(item.id);
+      var term;
+      if (map) {
+        var words=[title,map.title,map.note].concat(map.nodes.map(function(n){return n[3];}),map.edges.map(function(e){return e[2];}));
+        term=normalize(words.map(function(t){return t.vi+' '+t.en;}).join(' '));
+      } else {
+        term=normalize(title.vi+' '+title.en+' '+(meta && meta.search ? meta.search : ''));
+      }
       var link=h('a.syn-index-entry',{href:'#/map/'+route+'/'+item.id,'data-search':term,'data-course':course,'data-group':head},[
-        h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(item.id)),bi(title,'span'),bi(map.title,'strong'),ui.icon('next',20)
+        h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(item.id)),bi(title,'span'),bi(titleOf(item.id),'strong'),ui.icon('next',20)
       ]);
       list.appendChild(link);
     });
@@ -274,24 +345,24 @@
   // in lesson order. Cross-subject maps and subject maps alike.
   KL.synthesisForLessons=function(lessonIds,grade){
     var want={}; lessonIds.forEach(function(id,i){ want[id]=i+1; });
-    var items=entries(grade).filter(function(it){ return diagrams[it.id] && want[homeOf(it.id)]; });
+    var items=entries(grade).filter(function(it){ return hasDiagram(it.id) && want[homeOf(it.id)]; });
     if(!items.length) return null;
     items.sort(function(a,b){ return want[homeOf(a.id)]-want[homeOf(b.id)]; });
     return h('div.syn-index-list.syn-chapter-maps',null,items.map(function(item){
-      var map=diagrams[item.id], cross=item.course==='cross';
-      var route=cross ? 'cross/'+grade : 'subject/'+map.nodes[0][1];
+      var cross=item.course==='cross';
+      var route=cross ? 'cross/'+grade : 'subject/'+firstLessonOf(item.id);
       return h('a.syn-index-entry',{href:'#/map/'+route+'/'+item.id,'data-map':item.id,'data-home':homeOf(item.id)},[
         h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(item.id)),
         bi(cross ? B('Liên môn · '+KL.nodes[homeOf(item.id)].title.vi,'Across subjects · '+KL.nodes[homeOf(item.id)].title.en)
           : B('Sơ đồ môn · '+KL.nodes[homeOf(item.id)].title.vi,'Subject map · '+KL.nodes[homeOf(item.id)].title.en),'span'),
-        bi(map.title,'strong'),ui.icon('next',20)
+        bi(titleOf(item.id),'strong'),ui.icon('next',20)
       ]);
     }));
   };
 
   KL.synthesisFor=function(course,grade,requested) {
     var first=course ? topics[course] : across[grade];
-    var ids=content.filter(function(d){
+    var ids=catalog().filter(function(d){
       return course ? d.course===course : d.grade===grade && d.course==='cross';
     }).map(function(d){ return d.id; });
     // same order as the lessons: chapter by chapter, lesson by lesson
@@ -329,7 +400,7 @@
       }
       lastHead=head;
       list.appendChild(h('button.syn-choice',{type:'button','data-topic':id,onclick:function(){select(id,true);}},[
-        h('span.syn-thumb',{'aria-hidden':'true'},thumb || String(i+1)),bi(diagrams[id].title)
+        h('span.syn-thumb',{'aria-hidden':'true'},thumb || String(i+1)),bi(titleOf(id))
       ]));
     });
     var directed=ids.indexOf(requested)>=0;
@@ -392,14 +463,22 @@
   }
 
   KL.synthesisInLesson=function(id) {
-    var kinds=Object.keys(diagrams).filter(function(kind) {
+    var seen={}, kinds=[];
+    Object.keys(diagrams).forEach(function(kind) {
       var home=diagrams[kind].home;
-      return home ? home===id : diagrams[kind].nodes.some(function(n){return n[1]===id;});
+      if (home ? home===id : diagrams[kind].nodes.some(function(n){return n[1]===id;})) {
+        seen[kind]=true; kinds.push(kind);
+      }
+    });
+    catalog().forEach(function(m) {
+      if (!m || !m.id || seen[m.id]) return;
+      var hit = m.home ? m.home===id : (Array.isArray(m.lessons) && m.lessons.indexOf(id)>=0);
+      if (hit) { seen[m.id]=true; kinds.push(m.id); }
     });
     if (!kinds.length) return null;
     var area=h('section.syn-lessons',null,[bi(B('Bài này dùng vào đâu? Nối sang môn khác', 'Where is this used? Links to other subjects'),'h3')]);
     kinds.forEach(function(kind,i){
-      var panel=h('details.syn-panel',{open:i===0},[h('summary',null,bi(diagrams[kind].title))]);
+      var panel=h('details.syn-panel',{open:i===0},[h('summary',null,bi(titleOf(kind)))]);
       function show(){
         if(panel.open && panel.children.length===1) panel.appendChild(KL.synthesis(kind,id));
       }
@@ -446,7 +525,7 @@
   // Each bridge has one explicit reason. Never infer an unlock from a bridge.
   var reasons={};
   function connect(a,b,why){
-    if(!diagrams[a] || !diagrams[b]) return;
+    if(!hasDiagram(a) || !hasDiagram(b)) return;
     [[a,b],[b,a]].forEach(function(ids){
       var from=ids[0],to=ids[1],list=trails[from] || (trails[from]=[]);
       if(list.indexOf(to)<0) list.push(to);
@@ -477,17 +556,17 @@
     'Pressure is force per area. Density is mass per volume. Notice each denominator.'));
   function followUp(kind){
     // a catalog clean-up may remove a map: skip links to maps that no longer exist
-    var next=(trails[kind] || []).filter(function(id){ return diagrams[id]; });
+    var next=(trails[kind] || []).filter(function(id){ return hasDiagram(id); });
     if(!next.length) return null;
     return h('section.syn-next',null,[
       bi(B('Từ đây, con muốn hiểu thêm điều gì?', 'What would you like to explore next?'),'h3'),
       h('div.syn-index-list',null,next.map(function(id){
-        var item=content.find(function(d){return d.id===id;});
-        var route=item && item.course!=='cross'?'subject/'+diagrams[id].nodes[0][1]:'cross/'+(item?item.grade:7);
+        var item=metaMap[id] || catalog().find(function(d){return d.id===id;});
+        var route=item && item.course!=='cross'?'subject/'+firstLessonOf(id):'cross/'+(item?item.grade:7);
         var reason=reasons[kind+'|'+id];
         return h('a.syn-next-link',{href:'#/map/'+route+'/'+id},[
           h('span.syn-thumb',{'aria-hidden':'true'},thumbnail(id)),
-          h('div.syn-connection',null,[bi(diagrams[id].title,'strong'),reason?bi(reason,'p'):null]),ui.icon('next',18)
+          h('div.syn-connection',null,[bi(titleOf(id),'strong'),reason?bi(reason,'p'):null]),ui.icon('next',18)
         ]);
       }))
     ]);
@@ -502,13 +581,40 @@
     ]);
   }
   KL.synthesis = function (kind,current) {
-    var data=diagrams[kind], nodes={}, paths=[];
+    syncContent();
+    var data=diagrams[kind];
+    if (!data) {
+      var placeholder = h('div.syn-frame-loading', { 'data-summary-loading': kind, role: 'status' }, [
+        bi(B('Đang mở sơ đồ…', 'Loading diagram…'), 'p', 'muted')
+      ]);
+      if (KL.loader && KL.loader.ensureSynthesis) {
+        KL.loader.ensureSynthesis(kind).then(function () {
+          syncContent();
+          if (!placeholder.parentNode) return;
+          if (diagrams[kind]) placeholder.replaceWith(KL.synthesis(kind, current));
+          else KL.loader.errorCard(placeholder, function () { placeholder.replaceWith(KL.synthesis(kind, current)); });
+        });
+      }
+      return placeholder;
+    }
+    var nodes={}, paths=[];
     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('aria-hidden','true');
     var grid=h('div.syn-grid',null,[svg]), marked=false;
+    var activeP = KL.store && KL.store.active ? KL.store.active() : null;
+    function liveChip(lessonId) {
+      if (!activeP || !KL.mastery) return null;
+      var st = KL.mastery.state(activeP, lessonId);
+      var lbl = st === 'mastered' ? B('🔵 Còn nhớ sau ôn', '🔵 Remembered')
+        : st === 'passed' ? B('🟢 Đã tự làm được', '🟢 Solid')
+        : st === 'needs-work' ? B('🔴 Cần luyện thêm', '🔴 Needs practice')
+        : st === 'started' ? B('🟡 Đang khám phá', '🟡 Exploring')
+        : B('⚪ Chưa học', '⚪ Not started');
+      return bi(lbl, 'span', 'syn-live-state');
+    }
     data.nodes.forEach(function (n) {
       var badge=n[4] && (typeof n[4]==='string' ? h('span.syn-symbol',{text:n[4]}) : bi(n[4],'span','syn-symbol'));
-      var link=h('a.syn-node.'+n[2],{href:'#/lesson/'+n[1], 'data-concept':n[0]},[sketch(kind,n[0]),badge,bi(n[3],'strong')]);
+      var link=h('a.syn-node.'+n[2],{href:'#/lesson/'+n[1], 'data-concept':n[0]},[sketch(kind,n[0]),badge,bi(n[3],'strong'),liveChip(n[1])]);
       if(current===n[1]) {
         link.removeAttribute('href');
         link.setAttribute('aria-current','true');
@@ -560,9 +666,13 @@
           'm-4 -5l4 5 4 -5');
       });
     }
-    var observer=new ResizeObserver(draw);
+    var observer=new ResizeObserver(function(){
+      if(!grid.isConnected){ observer.disconnect(); return; }
+      draw();
+    });
     observer.observe(grid);
     Array.from(grid.children).slice(1).forEach(function(el){observer.observe(el);});
+    if(ui.onUnmount) ui.onUnmount(function(){ observer.disconnect(); });
     var guide=bi(B('Chạm vào lời nối để làm nổi hai ý. Chọn ô màu để mở bài.','Tap a link phrase to highlight both ideas. Select a coloured box to open a lesson.'),'p','syn-guide');
     var recall=h('button.syn-recall-btn',{type:'button','aria-pressed':'false',onclick:function(){
       var hidden=grid.classList.toggle('syn-recall');

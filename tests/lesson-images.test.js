@@ -18,9 +18,12 @@ function svgs(o, out) {
   return out;
 }
 const uses = [];
-Object.keys(KL.lessons).forEach((id) => svgs(KL.lessons[id], []).forEach((svg) => {
-  (svg.match(/<image\b[^>]*>/g) || []).forEach((tag) => uses.push({ id, tag, href: (/href="([^"]*)"/.exec(tag) || [])[1] }));
-}));
+KL.nodeOrder.forEach((id) => {
+  assert.ok(KL.lessons[id], 'missing loaded lesson for manifest node ' + id);
+  svgs(KL.lessons[id], []).forEach((svg) => {
+    (svg.match(/<image\b[^>]*>/g) || []).forEach((tag) => uses.push({ id, tag, href: (/href="([^"]*)"/.exec(tag) || [])[1] }));
+  });
+});
 
 test('every lesson picture is a plain local <image> tag of the allowed shape', () => {
   uses.forEach((u) => assert.match(u.tag, KL.validate.IMAGE, u.id + ': ' + u.tag));
