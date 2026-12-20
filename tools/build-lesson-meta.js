@@ -24,6 +24,15 @@ function buildLessonMeta() {
     const qIds = scored.map(q => q.id);
     const openIds = scored.filter(q => q.type === 'open').map(q => q.id);
     const cardIds = ((steps.review && steps.review.cards) || []).map(c => c.id);
+    const qSkills = {};
+    whyChecks.forEach(b => {
+      if (b.question && b.question.id) qSkills[b.question.id] = KL.guard.skillsOf(b.question, 'why');
+    });
+    prQs.forEach(q => { if (q && q.id) qSkills[q.id] = KL.guard.skillsOf(q, 'practice'); });
+    apQs.forEach(q => { if (q && q.id) qSkills[q.id] = KL.guard.skillsOf(q, 'apply'); });
+    const links = ((steps.summary && steps.summary.links) || [])
+      .filter(l => l && l.lesson && l.note)
+      .map(l => ({ lesson: l.lesson, note: l.note }));
     const entry = {
       minutes: L.minutes || 20,
       checks: whyChecks.length,
@@ -31,8 +40,10 @@ function buildLessonMeta() {
       apply: apQs.length,
       cards: cardIds.length,
       cardIds,
-      qIds
+      qIds,
+      qSkills
     };
+    if (links.length) entry.links = links;
     if (L.summary) entry.summary = L.summary;
     if (openIds.length) entry.openIds = openIds;
     if (L.exploration) entry.hasExploration = true;
