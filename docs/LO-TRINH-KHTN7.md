@@ -95,7 +95,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 2 | — | 5 |
 | Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 2 | — | 17 |
 
-30 kỹ năng, 216 câu bài đã gắn kỹ năng.
+34 kỹ năng, 237 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -110,7 +110,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 | K7-TU-1 | Từ | Nam châm; Từ trường (Trường từ); Từ trường Trái Đất; Nam châm điện | 11 | `p7-magnet-poles`, `p7-magnet-field`, `p7-em-design`, `p7-em-poles` | 33 | — |
 | K6-LUC-1 | Lực (lớp 6) | Lực và tác dụng của lực; Lực tiếp xúc và lực không tiếp xúc; Ma sát; Khối lượng và trọng lượng; Biến dạng của lò xo | 13 | `p7-force-friction` | 17 | — |
 
-Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-tb-cone`, `p7-tb-safe`, `p7-ma-count`, `p7-ma-flip`, `p7-er-angle`, `p7-er-compute`, `p7-et-ratio`, `p7-et-limits`, `p7-cw-compass`, `p7-cw-triangle`.
+Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-er-angle`, `p7-er-compute`, `p7-ma-count`, `p7-ma-flip`, `p7-tb-cone`, `p7-tb-safe`, `p7-et-ratio`, `p7-et-limits`, `p7-cw-compass`, `p7-cw-triangle`.
 
 ### "Con đang ở đâu?" (8 câu)
 
@@ -182,7 +182,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | — | hk2×1, t5×1 | 5 |
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | — | hk2×1, t5×1 | 4 |
 
-40 kỹ năng, 226 câu bài đã gắn kỹ năng.
+42 kỹ năng, 236 câu bài đã gắn kỹ năng.
 
 ### Yêu cầu cần đạt (Chương trình 2018)
 
@@ -195,7 +195,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 | K7-VS-3 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi khí | 3 | `b7-pt-stomata`, `b7-ae-gas` | 18 | — |
 | K7-VS-4 | Trao đổi chất và chuyển hoá năng lượng ở sinh vật | Trao đổi chất và chuyển hoá năng lượng: Trao đổi nước và các chất dinh dưỡng ở sinh vật | 13 | `b7-wn-water`, `b7-wn-diet`, `b7-pt-vessels`, `b7-ae-matter`, `b7-me-expr`, `b7-me-compare`, `b7-ft-volume`, `b7-ft-gas`, `b7-lw-transpire`, `b7-lw-ratio` | 60 | — |
 | K7-VS-5 | Cảm ứng ở sinh vật | Khái niệm cảm ứng; Cảm ứng ở thực vật; Cảm ứng ở động vật; Tập tính ở động vật: khái niệm, ví dụ minh hoạ; Vai trò cảm ứng đối với sinh vật | 7 | `b7-cu-plant`, `b7-cu-behaviour`, `b7-lb-angle`, `b7-lb-tropism` | 25 | — |
-| K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors`, `b7-hc-graph`, `b7-hc-puberty`, `b7-sg-conditions`, `b7-sg-chance`, `b7-ei-stages`, `b7-ei-conditions` | 48 | — |
+| K7-VS-6 | Sinh trưởng và phát triển ở sinh vật | Khái niệm sinh trưởng và phát triển; Cơ chế sinh trưởng ở thực vật và động vật; Các giai đoạn sinh trưởng và phát triển ở sinh vật; Các nhân tố ảnh hưởng – điều hoà sinh trưởng và các phương pháp điều khiển sinh trưởng, phát triển | 8 | `b7-gr-define`, `b7-gr-meristem`, `b7-gr-factors`, `b7-tr-read`, `b7-tr-climate`, `b7-hc-graph`, `b7-hc-puberty`, `b7-sg-conditions`, `b7-sg-chance`, `b7-ei-stages`, `b7-ei-conditions` | 59 | — |
 | K7-VS-7 | Sinh sản ở sinh vật | Khái niệm sinh sản ở sinh vật; Sinh sản vô tính; Sinh sản hữu tính; Các yếu tố ảnh hưởng đến sinh sản ở sinh vật; Điều hoà, điều khiển sinh sản ở sinh vật | 14 | `b7-rp-asexual`, `b7-rp-flower`, `b7-rp-control`, `b7-cr-cutting`, `b7-cr-percent` | 27 | — |
 | K7-VS-8 | Cơ thể sinh vật là một thể thống nhất | Cơ thể sinh vật là một thể thống nhất | 1 | `b7-wb-organs`, `b7-wb-whole` | 12 | — |
 

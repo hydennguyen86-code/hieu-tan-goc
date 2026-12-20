@@ -75,7 +75,7 @@ test('sinhhoc8 now has 20 lessons and 59 skills; new skills support placement, p
   const T = KL.today;
   const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith('b8-'));
   const skills = T.SKILLS.filter((s) => s.course === 'sinhhoc8');
-  assert.equal(lessons.length, 19, 'expected 19 Grade 8 Biology lessons');
+  assert.equal(lessons.length, 20, 'expected 20 Grade 8 Biology lessons');
   assert.equal(skills.length, 59, 'expected 59 sinhhoc8 skills');
 
   const plan = T.placementPlan('sinhhoc8');

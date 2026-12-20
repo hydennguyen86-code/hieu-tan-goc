@@ -15,10 +15,10 @@ const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềế
 const right = (q) => q.options.find((o) => o.correct);
 const nums = (s) => (String(s).replace(/−/g, '-').replace(/(\d) (?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
 
-test('4 bộ, 30 kỹ năng Vật lý 7, mỗi kỹ năng 2 câu (de1, de2), 60 câu, mã không trùng, Xem lại bài đúng bài của kỹ năng', () => {
+test('4 bộ, 34 kỹ năng Vật lý 7, mỗi kỹ năng 2 câu (de1, de2), 68 câu, mã không trùng, Xem lại bài đúng bài của kỹ năng', () => {
   assert.equal(SETS.length, 4);
   const skills = SETS.flatMap((s) => s.levels.map((l) => l.key));
-  assert.equal(skills.length, 30);
+  assert.equal(skills.length, 34);
   assert.deepEqual([...skills].sort(), [...KL.today.SKILLS.filter((s) => s.course === 'vatly7').map((s) => s.id)].sort());
   SETS.forEach((s) => s.levels.forEach((l) => {
     assert.equal(l.count, 2);
@@ -26,7 +26,7 @@ test('4 bộ, 30 kỹ năng Vật lý 7, mỗi kỹ năng 2 câu (de1, de2), 60 
     const sk = KL.today.skill(l.key);
     s.questions.filter((q) => q.level === l.key).forEach((q) => { assert.equal(q.review, sk.lesson, q.id); assert.ok(KL.nodes[q.review], q.id); });
   }));
-  assert.equal(QS.length, 60);
+  assert.equal(QS.length, 68);
   const all = Object.values(KL.semesterExams).flatMap((e) => (typeof e.groups === 'function' ? [] : e.groups).flatMap((g) => g.items.map((i) => i.question.id)));
   QS.forEach((q) => assert.equal(all.filter((x) => x === q.id).length, 1, q.id + ' unique across drills'));
 });
@@ -44,7 +44,7 @@ test('mỗi câu: 4 lựa chọn, một đáp án đúng, song ngữ, tiếng An
     });
     pos[q.options.findIndex((o) => o.correct)]++;
   });
-  assert.deepEqual([...pos], [15, 15, 15, 15]);
+  assert.deepEqual([...pos], [17, 17, 17, 17]);
 });
 
 test('đáp án: tính lại trong test', () => {
