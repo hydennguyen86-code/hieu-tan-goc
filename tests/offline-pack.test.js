@@ -128,3 +128,49 @@ test('D6.3-v7: changing lesson content while VERSION stays v1 invalidates stale 
   const loadedTampered = await KL.offlinePack.loadCachedLesson('m3-mul-div');
   assert.equal(loadedTampered, false, 'tampered cached script must fail hash verification');
 });
+
+test('D6.3-v8: lessons/offline-versions.js matches real SHA-256 of every widgets.js and lesson.js on disk (zero drift)', () => {
+  const { sha256, loadManifestIds } = require('../tools/build-offline-versions');
+  const ids = loadManifestIds();
+  assert.ok(ids.length >= 331, 'manifest must have >= 331 lessons');
+
+  const ctx = { window: {}, globalThis: {} };
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'lessons/offline-versions.js'), 'utf8'), ctx);
+  const versions = ctx.KL && ctx.KL.offlineVersions;
+  assert.ok(versions && typeof versions === 'object', 'lessons/offline-versions.js must define KL.offlineVersions');
+
+  const drift = [];
+  for (const id of ids) {
+    const rec = versions[id];
+    const wReal = sha256(path.join(ROOT, 'lessons', id, 'widgets.js'));
+    const lReal = sha256(path.join(ROOT, 'lessons', id, 'lesson.js'));
+    if (!rec || rec.w !== wReal || rec.l !== lReal) drift.push(id);
+  }
+  assert.deepEqual(drift, [], 'lessons/offline-versions.js out of date for: ' + drift.slice(0, 5).join(', ') + " — run 'node tools/build-offline-versions.js'");
+});
+
+test('D6.3-v8: changing lesson.js or widgets.js alone (with lessons/meta.js UNCHANGED) invalidates stale cache', async () => {
+  const { KL, cacheStore } = loadOfflinePack({ search: '?offline=1' });
+  KL.offlineVersions = {
+    'm3-mul-div': { w: 'sha256:w-v1', l: 'sha256:l-v1' }
+  };
+  const r1 = await KL.offlinePack.prefetch('m3-mul-div');
+  assert.equal(r1.ok, true);
+  assert.deepEqual(Array.from(KL.offlinePack.listSaved()), ['m3-mul-div']);
+
+  // New release updates ONLY lesson.js (meta.js completely unchanged!)
+  KL.offlineVersions['m3-mul-div'].l = 'sha256:l-v2-changed';
+  assert.deepEqual(Array.from(KL.offlinePack.listSaved()), [], 'lesson.js release change must drop from listSaved');
+  assert.equal(await KL.offlinePack.loadCachedLesson('m3-mul-div'), false, 'lesson.js release change must refuse stale cache');
+  assert.equal(cacheStore.get('kl-offline-pack-v1').size, 0, 'stale cache evicted');
+
+  // Re-prefetch, then new release updates ONLY widgets.js (meta.js completely unchanged!)
+  const r2 = await KL.offlinePack.prefetch('m3-mul-div');
+  assert.equal(r2.ok, true);
+  KL.offlineVersions['m3-mul-div'].w = 'sha256:w-v2-changed';
+  assert.equal(await KL.offlinePack.loadCachedLesson('m3-mul-div'), false, 'widgets.js release change must refuse stale cache');
+  assert.equal(cacheStore.get('kl-offline-pack-v1').size, 0, 'stale cache evicted');
+});

@@ -55,12 +55,26 @@
     return fnv1aHex(str);
   }
 
-  /** Content-derived fingerprint of a lesson's current metadata (detects lesson updates even when VERSION stays 'v1'). */
+  /** Pre-generated content hashes for this release (lessons/offline-versions.js).
+   *  Detects any release change to widgets.js or lesson.js even when lessons/meta.js is unchanged! */
+  function releaseHashes(id) {
+    var rec = KL.offlineVersions && KL.offlineVersions[id];
+    if (!rec || typeof rec.w !== 'string' || typeof rec.l !== 'string') return null;
+    var files = assetsFor(id);
+    if (files.length !== 2) return null;
+    var map = {};
+    map[files[0]] = rec.w;
+    map[files[1]] = rec.l;
+    return map;
+  }
+
+  /** Content-derived fingerprint of a lesson's current metadata + release script hashes. */
   function metaFingerprint(id) {
     var m = KL.lessonMeta && KL.lessonMeta[id];
     var n = KL.nodes && KL.nodes[id];
-    if (!m && !n) return 'none';
-    return fnv1aHex(JSON.stringify({ m: m || null, n: n ? { id: n.id, grade: n.grade, subject: n.subject } : null }));
+    var v = KL.offlineVersions && KL.offlineVersions[id];
+    if (!m && !n && !v) return 'none';
+    return fnv1aHex(JSON.stringify({ m: m || null, n: n ? { id: n.id, grade: n.grade, subject: n.subject } : null, v: v || null }));
   }
 
   function readMeta() {
@@ -139,6 +153,10 @@
         return { ok: false, reason: 'invalid-content' };
       }
       var digest = await hashText(text);
+      var expected = releaseHashes(id);
+      if (expected && expected[rel] && digest.indexOf('sha256:') === 0 && expected[rel] !== digest) {
+        return { ok: false, reason: 'version-mismatch' };
+      }
       totalBytes += text.length;
       fetched.push({ rel: rel, text: text, digest: digest });
     }
@@ -272,7 +290,12 @@
         }
         var text = await match.text();
         var actualHash = await hashText(text);
+        var expected = releaseHashes(id);
         if (!entry.hashes[rel] || actualHash !== entry.hashes[rel]) {
+          await evictLesson(id);
+          return false;
+        }
+        if (expected && expected[rel] && actualHash.indexOf('sha256:') === 0 && actualHash !== expected[rel]) {
           await evictLesson(id);
           return false;
         }
