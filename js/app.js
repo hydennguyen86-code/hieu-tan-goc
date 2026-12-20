@@ -19,12 +19,12 @@
     });
   }
   app.loadLessons = function () {
+    if (KL.loader && KL.loader.loadAll) return KL.loader.loadAll();
     var jobs = [];
     KL.nodeOrder.forEach(function (id) {
       jobs.push(loadScript('lessons/' + id + '/widgets.js'));
       jobs.push(loadScript('lessons/' + id + '/lesson.js'));
     });
-    // Monthly mock exams load after the lessons they may borrow questions from (js/mock-exams.js).
     if (KL.mockExams) KL.mockExams.FILES.forEach(function (f) { jobs.push(loadScript('exams/' + f + '.js')); });
     return Promise.all(jobs);
   };
