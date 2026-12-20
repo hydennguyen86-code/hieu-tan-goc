@@ -321,6 +321,7 @@
     backupFailed: ['Không lưu được bản sao dự phòng (bộ nhớ đầy). Đã dừng đồng bộ để giữ an toàn dữ liệu — bố mẹ hãy giải phóng dung lượng rồi thử lại.', 'Could not save the recovery backup (storage full). Sync stopped to protect your progress — please free space and try again.'],
     newer: ['Có tiến độ mới trên máy chủ. Về Trang chủ để nhận.', 'New progress is available. Return home to receive it.']
   };
+  function needsAction(st) { return st === 'conflict' || st === 'backupFailed'; }
   function paint(state) {
     uiState = state;
     var status = root.document.querySelector('[data-progress-status]');
@@ -329,7 +330,7 @@
       status.classList.toggle('progress-warn', WARN.indexOf(state) >= 0);
     }
     root.document.querySelectorAll('[data-progress-recovery], [data-progress-keep]').forEach(function (button) {
-      button.hidden = state !== 'conflict' && state !== 'backupFailed';
+      button.hidden = !needsAction(state);
     });
     placePanel();
   }
@@ -356,6 +357,15 @@
 
   function stampKey(profile) { return KEY + '.progress.' + profile; }
 
+  var queuedOpts = null;
+  function hasSavedServerRev(storage, key, rev) {
+    try {
+      var raw = storage.getItem(key);
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      return !!(parsed && parsed.revision === rev);
+    } catch (e) { return false; }
+  }
   function syncProgress(options) {
     options = options || {};
     root.clearTimeout(progressTimer);
@@ -364,6 +374,7 @@
     if (inProgress) {
       if (!options.force) {
         again = true;
+        if (options.keepLocal) queuedOpts = Object.assign({}, queuedOpts, { keepLocal: true });
         return inProgress.then(function () { return inProgress || Promise.resolve(); });
       }
       return inProgress.then(function () { return syncProgress(options); });
@@ -403,11 +414,13 @@
           if (!common && stamp.hash && await fingerprint(remoteText) === stamp.hash) common = remoteData;
           merged = mergeProgress(common, JSON.parse(localText), remoteData);
           if (!merged) {
-            var savedServerCopy = false;
-            try {
-              storage.setItem(base + '.server', JSON.stringify(remote));
-              savedServerCopy = true;
-            } catch (e) { /* handled fail-closed below */ }
+            var savedServerCopy = hasSavedServerRev(storage, base + '.server', remote.revision);
+            if (!savedServerCopy) {
+              try {
+                storage.setItem(base + '.server', JSON.stringify(remote));
+                savedServerCopy = true;
+              } catch (e) { /* handled fail-closed below */ }
+            }
             if (!savedServerCopy) {
               paint('backupFailed');
               return;
@@ -429,21 +442,24 @@
           // server copy instead of stopping at "conflict". The server copy MUST be persisted locally BEFORE overwriting server.
           if (storage.getItem(KL.store.KEY) !== persisted ||
               JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again=true; return; }
-          try {
-            storage.setItem(base + '.server', JSON.stringify(remote));
-          } catch (e) {
-            paint('backupFailed');
-            return;
+          if (!hasSavedServerRev(storage, base + '.server', remote.revision)) {
+            try {
+              storage.setItem(base + '.server', JSON.stringify(remote));
+            } catch (e) {
+              paint('backupFailed');
+              return;
+            }
           }
           paint('sync');
           var kept = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: remote.revision, profile: local,
             summary: KL.gold.snapshot().profiles.find(function (item) { return item.id === profileId; })
           }));
-          var curAfterKeep = connected();
-          if (!curAfterKeep || curAfterKeep.profile !== profileId || curAfterKeep.kidToken !== settings.kidToken) return;
+          // Always persist stamp for profileId after a successful PUT (keyed by profileId, prevents false conflict next time)
           remember(storage,base,kept.revision,hash,JSON.parse(localText));
           try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
+          var curAfterKeep = connected();
+          if (!curAfterKeep || curAfterKeep.profile !== profileId || curAfterKeep.kidToken !== settings.kidToken) return;
           paint('saved');
           return;
         }
@@ -473,8 +489,7 @@
           next.updatedAt = KL.now().toISOString();
           var nextRaw = JSON.stringify(next);
           storage.setItem(KL.store.KEY, nextRaw);
-          KL.store.state = next;
-          if (KL.store._syncBaseline) KL.store._syncBaseline(nextRaw, next);
+          if (KL.store.adopt) KL.store.adopt(nextRaw, next); else KL.store.state = next;
           remember(storage,base,remote.revision,receivedHash,uploadMerge ? remoteData : profileData(next.profiles[profileId]));
           try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
           if (!options.boot) KL.app.route();
@@ -490,10 +505,11 @@
           var saved = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: stamp.revision, profile: JSON.parse(localText), summary: summary
           }));
-          var curAfterSave = connected();
-          if (!curAfterSave || curAfterSave.profile !== profileId || curAfterSave.kidToken !== settings.kidToken) return;
+          // Always persist stamp for profileId after a successful PUT (keyed by profileId, prevents false conflict next time)
           remember(storage,base,saved.revision,hash,JSON.parse(localText));
           try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
+          var curAfterSave = connected();
+          if (!curAfterSave || curAfterSave.profile !== profileId || curAfterSave.kidToken !== settings.kidToken) return;
         }
         paint('saved');
       } catch (error) {
@@ -512,9 +528,10 @@
     })().finally(function () {
       inProgress = null;
       if (again) {
-        var opts = nextRetryOpts || undefined;
+        var opts = nextRetryOpts || queuedOpts || undefined;
         again = false;
         nextRetryOpts = null;
+        queuedOpts = null;
         syncProgress(opts);
       }
     });
@@ -544,12 +561,12 @@
   function progressPanel(profile) {
     var id = profile.id, storage = root.localStorage;
     var base = stampKey(id);
-    var recovery = h('button.btn', { type: 'button', 'data-progress-recovery': '1', hidden: uiState !== 'conflict',
+    var recovery = h('button.btn', { type: 'button', 'data-progress-recovery': '1', hidden: !needsAction(uiState),
       onclick: function () {
         if (root.confirm(KL.i18n.plain({ vi: 'Nhận bản máy chủ và giữ bản hiện tại để tải lại?',
           en: 'Receive the server copy and keep the current copy for download?' }))) syncProgress({ force: true });
       } }, labels('Nhận bản máy chủ', 'Receive server copy', 'span'));
-    var keep = h('button.btn.btn-primary', { type: 'button', 'data-progress-keep': '1', hidden: uiState !== 'conflict',
+    var keep = h('button.btn.btn-primary', { type: 'button', 'data-progress-keep': '1', hidden: !needsAction(uiState),
       onclick: function () {
         if (root.confirm(KL.i18n.plain({ vi: 'Gửi bản trên máy này lên máy chủ? Bản cũ trên máy chủ vẫn được giữ lại trên máy này.',
           en: 'Send this device’s copy to the server? The old server copy is kept on this device.' }))) syncProgress({ keepLocal: true });
@@ -665,8 +682,9 @@
       var next = KL.store.normalize(state);
       if (hadLocal && !storage.getItem(mirrorKey)) storage.setItem(mirrorKey, KL.store.exportJSON());
       next.updatedAt = KL.store.state.updatedAt;
-      storage.setItem(KL.store.KEY, JSON.stringify(next));
-      KL.store.state = next;
+      var mirrorRaw = JSON.stringify(next);
+      storage.setItem(KL.store.KEY, mirrorRaw);
+      if (KL.store.adopt) KL.store.adopt(mirrorRaw, next); else KL.store.state = next;
       return true;
     }).catch(function () { return false; }).finally(function () { mirroring = null; });
     return mirroring;

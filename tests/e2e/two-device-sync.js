@@ -60,7 +60,7 @@ async function main() {
     browser = await L.browserType().launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
     async function makeDevice(clockSkewMs) {
-      const netState = { offline: false, delayApiMs: 0, putCount: 0 };
+      const netState = { offline: false, delayPutMs: 0, putCount: 0 };
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
       await ctx.addInitScript((skew) => {
         window.__KL_TIME_SCALE = 0.01;
@@ -74,8 +74,8 @@ async function main() {
         const req = route.request();
         const url = new URL(req.url());
         if (netState.offline && url.pathname.startsWith('/api/')) return route.abort('internetdisconnected');
-        if (netState.delayApiMs > 0 && url.pathname.startsWith('/api/progress/')) {
-          await new Promise(r => setTimeout(r, netState.delayApiMs));
+        if (netState.delayPutMs > 0 && req.method() === 'PUT' && url.pathname.startsWith('/api/progress/')) {
+          await new Promise(r => setTimeout(r, netState.delayPutMs));
         }
         if (req.method() === 'PUT' && url.pathname.startsWith('/api/progress/')) netState.putCount++;
         const headers = await req.allHeaders();
@@ -241,6 +241,7 @@ async function main() {
     //     4) Once space is freed -> retry succeeds cleanly!
     const preQuota = await d2.page.evaluate(() => {
       localStorage.setItem('kl.goldSync.v1.progress.u2.backup', '{"old":"backup"}');
+      localStorage.removeItem('kl.goldSync.v1.progress.u2.server');
       return {
         disk: localStorage.getItem('kl.v1'),
         rev: KL.goldSync.status().revision
@@ -291,20 +292,33 @@ async function main() {
     assert.equal(afterRetry.hasServerA, true, 'Retry force accept server must apply server copy');
     assert.equal(afterRetry.backupUpdated, true, 'Retry force accept server must persist local copy into .backup');
 
-    // 4. Switch account / sign-out mid-sync with delayed API response -> no uncaught error or wrong-profile write
-    d1.net.delayApiMs = 250;
+    // 4. Switch account / sign-out mid-sync with delayed API response:
+    //    - u2's PUT still succeeds on server -> u2's stamp MUST advance (no false conflict next time!)
+    //    - u1 must NEVER receive u2's lesson data, and 0 pageerrors!
+    const u2RevBeforeSwitch = await d1.page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kl.goldSync.v1.progress.u2') || '{}');
+      return s.revision || 0;
+    });
+    d1.net.delayPutMs = 250;
     await d1.page.evaluate(async () => {
       const p = KL.store.active();
       p.lessons['m3-measure'] = { status: 'in_progress', passed: false, best: 0, stepsDone: ['hook'], checks: { preSignout: true }, answers: {}, history: {}, tasks: {} };
       KL.store.save();
       const syncP = KL.goldSync.syncNow();
-      await new Promise(r => setTimeout(r, 40));
+      await new Promise(r => setTimeout(r, 60));
       KL.store.setActive('u1');
       if (KL.family && KL.family.forget) KL.family.forget('u2');
       await syncP;
     });
-    const u1Leak = await d1.page.evaluate(() => !!(KL.store.profile('u1') && KL.store.profile('u1').lessons['m3-measure']));
-    assert.equal(u1Leak, false, 'Switching account mid-sync must never leak u2 lesson into u1');
+    const switchCheck = await d1.page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kl.goldSync.v1.progress.u2') || '{}');
+      return {
+        u2RevAfter: s.revision || 0,
+        u1Leak: !!(KL.store.profile('u1') && KL.store.profile('u1').lessons['m3-measure'])
+      };
+    });
+    assert.ok(switchCheck.u2RevAfter > u2RevBeforeSwitch, 'Successful u2 PUT before signout/switch must still advance u2 stamp (' + u2RevBeforeSwitch + ' -> ' + switchCheck.u2RevAfter + ')');
+    assert.equal(switchCheck.u1Leak, false, 'Switching account mid-sync must never leak u2 lesson into u1');
     assert.deepEqual(d1.page.errors, [], 'Sign-out / account switch mid-sync must produce 0 pageerrors');
     assert.deepEqual(d2.page.errors, [], 'D2 must produce 0 pageerrors');
 

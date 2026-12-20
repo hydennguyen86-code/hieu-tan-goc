@@ -277,3 +277,109 @@ test('D6.1-v8: backward-moving device clock still trusts actual disk state over 
   assert.equal(staleRes, false, 'stale storage event differing from current disk must be ignored even if its timestamp is newer');
   assert.equal(KL.store.profile('p7').lessons['m7-rational'].checks.newerBackwardClock, true);
 });
+
+test('D6.1-claude: receiving tab keeps disk updatedAt, notifies listeners, and preserves unchanged object identity', () => {
+  const { KL } = load({ lessons: false });
+  const mem = {};
+  KL.store.backend = {
+    getItem: (k) => (k in mem ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); },
+    removeItem: (k) => { delete mem[k]; }
+  };
+  KL.store.load();
+  KL.store.setActive('p3');
+  const p3Ref = KL.store.profile('p3');
+  const recKeep = KL.store.lessonRec(p3Ref, 'm3-clock');
+  recKeep.stepsDone.push('hook');
+  KL.store.save();
+  const p7Ref = KL.store.profile('p7');
+
+  let notified = 0;
+  KL.store.onChange(() => { notified++; });
+
+  // Other tab updates ONLY p3's m3-mul-div (leaves p7 and p3's m3-clock untouched)
+  const other = JSON.parse(mem['kl.v1']);
+  other.updatedAt = '2026-12-20T12:34:56.789Z';
+  other.profiles.p3.lessons['m3-mul-div'] = {
+    status: 'started', passed: false, best: 0,
+    stepsDone: ['hook'], checks: { x: true }, answers: {}, history: {}, tasks: {}
+  };
+  mem['kl.v1'] = JSON.stringify(other);
+
+  assert.equal(KL.store._syncFromRaw(mem['kl.v1']), true);
+  assert.equal(KL.store.state.updatedAt, '2026-12-20T12:34:56.789Z', 'receiving tab updatedAt must match disk (no false gold-sync conflict)');
+  assert.equal(notified, 1, '_syncFromRaw must notify listeners');
+  assert.equal(KL.store.profile('p7'), p7Ref, 'unchanged profile p7 must keep object identity');
+  assert.equal(KL.store.profile('p3').lessons['m3-clock'], recKeep, 'unchanged lesson m3-clock must keep object identity');
+});
+
+test('D6.1-claude: store.adopt updates baseline so subsequent save does not merge stale data', () => {
+  const { KL } = load({ lessons: false });
+  const mem = {};
+  KL.store.backend = {
+    getItem: (k) => (k in mem ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); },
+    removeItem: (k) => { delete mem[k]; }
+  };
+  KL.store.load();
+  KL.store.setActive('p3');
+  KL.store.lessonRec(KL.store.active(), 'm3-old').stepsDone.push('hook');
+  KL.store.save();
+
+  // Simulate gold-sync replacing kl.v1 directly (removing m3-old) and calling store.adopt()
+  const next = JSON.parse(mem['kl.v1']);
+  delete next.profiles.p3.lessons['m3-old'];
+  next.updatedAt = '2026-12-20T13:00:00.000Z';
+  const raw = JSON.stringify(next);
+  mem['kl.v1'] = raw;
+  KL.store.adopt(raw, next);
+
+  // Subsequent save in this tab must NOT resurrect m3-old from stale baseline
+  KL.store.lessonRec(KL.store.active(), 'm3-new').stepsDone.push('hook');
+  KL.store.save();
+  const disk = JSON.parse(mem['kl.v1']);
+  assert.equal(disk.profiles.p3.lessons['m3-old'], undefined, 'adopted removal must not be resurrected');
+  assert.ok(disk.profiles.p3.lessons['m3-new'], 'new lesson saved cleanly');
+});
+
+test('D6.1-claude: mistakes.fixed in-place mutation merges without duplicates; completed lesson preserves runs & completedAt', () => {
+  const { KL } = load({ lessons: false });
+  const base = KL.store.defaultState();
+  base.profiles.p3.mistakes = [
+    { t: '2026-12-20T01:00:00Z', lesson: 'm3-clock', q: 'q1', fixed: false }
+  ];
+  base.profiles.p3.lessons['m3-clock'] = {
+    status: 'started', passed: false, best: 0, runs: 1,
+    stepsDone: ['hook'], checks: {}, answers: {}, history: {}, tasks: {}
+  };
+
+  // Tab A marks mistake fixed in-place and completes lesson
+  const tabA = JSON.parse(JSON.stringify(base));
+  tabA.profiles.p3.mistakes[0].fixed = true;
+  tabA.profiles.p3.mistakes[0].fixedAt = '2026-12-20T01:10:00Z';
+  tabA.profiles.p3.lessons['m3-clock'].status = 'done';
+  tabA.profiles.p3.lessons['m3-clock'].passed = true;
+  tabA.profiles.p3.lessons['m3-clock'].best = 0.95;
+  tabA.profiles.p3.lessons['m3-clock'].runs = 2;
+  tabA.profiles.p3.lessons['m3-clock'].completedAt = '2026-12-20T01:12:00Z';
+
+  // Tab B still has unfixed mistake and adds another answer + another mistake
+  const tabB = JSON.parse(JSON.stringify(base));
+  tabB.profiles.p3.mistakes.push({ t: '2026-12-20T01:11:00Z', lesson: 'm3-clock', q: 'q2', fixed: false });
+  tabB.profiles.p3.lessons['m3-clock'].answers.q2 = { first: true, tries: 1, done: true };
+
+  // Test both orders (A,B) and (B,A)
+  for (const [x, y] of [[tabA, tabB], [tabB, tabA]]) {
+    const m = JSON.parse(JSON.stringify(KL.store._mergeStates(base, x, y, 'p3')));
+    assert.equal(m.profiles.p3.mistakes.length, 2, 'must not duplicate fixed vs unfixed mistake');
+    assert.equal(m.profiles.p3.mistakes[0].fixed, true, 'fixed version must win over unfixed');
+    assert.equal(m.profiles.p3.mistakes[0].fixedAt, '2026-12-20T01:10:00Z');
+    const L = m.profiles.p3.lessons['m3-clock'];
+    assert.equal(L.status, 'done');
+    assert.equal(L.passed, true);
+    assert.equal(L.best, 0.95);
+    assert.equal(L.runs, 2);
+    assert.equal(L.completedAt, '2026-12-20T01:12:00Z');
+    assert.equal(L.answers.q2.first, true);
+  }
+});
