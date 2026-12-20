@@ -1061,6 +1061,8 @@
     S('s3-nv-parts', 's3-nervous', 'não, tuỷ sống, dây thần kinh và đường đi của tin', 'brain, spinal cord, nerves and how messages travel', 'c-carry p-parts p-skull p-kick p-reflex-order'),
     S('s3-nv-protect', 's3-nervous', 'bảo vệ não: ngủ đủ, đội mũ bảo hiểm, phản xạ an toàn', 'protecting the brain: sleep, helmets and safe reflexes', 'c-protect p-hot p-late p-break p-nerve-sort a-own'),
     S('s3-nv-apply', 's3-nervous', 'giữ an toàn cho cơ quan thần kinh mỗi ngày', 'keeping the nervous system safe every day', 'a-helmet a-horn a-evening'),
+    S('s3-hf-fit', 's3-helmet-fit', 'đo vòng đầu, chọn cỡ mũ, chỉnh vành và cài quai vừa cằm', 'measuring head size, choosing a helmet size, setting the brim and buckling the strap', 's3hf-p1 s3hf-p2 s3hf-p3 s3hf-p5 s3hf-a1'),
+    S('s3-hf-protect', 's3-helmet-fit', 'lớp xốp mũ bảo vệ não: mũ đạt chuẩn, khi nào thay, giữ mũ đúng cách', 'how helmet foam protects the brain: certified helmets, when to replace, caring for a helmet', 's3hf-w1 s3hf-p4 s3hf-p6 s3hf-a2 s3hf-a3 s3hf-a4'),
     S('s3-hm-know', 's3-harmful', 'nhận biết chất và hoạt động có hại cho thần kinh', 'recognising things that harm the nervous system', 'c-drink c-stranger p-group p-activity p-safe-sort'),
     S('s3-hm-say-no', 's3-harmful', 'từ chối thuốc lá, rượu bia, chất kích thích và lo sợ kéo dài', 'saying no to smoke, alcohol, stimulants and lasting worry', 'p-tuan-smoke p-worry p-beer-party p-energy-night p-sayno-order'),
     S('s3-hm-apply', 's3-harmful', 'chọn cách sống lành mạnh ở nhà, ở hàng quán', 'choosing healthy habits at home and when eating out', 'a-restaurant a-tablet a-worry-home a-own'),
