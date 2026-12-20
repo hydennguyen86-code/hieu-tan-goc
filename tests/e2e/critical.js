@@ -40,7 +40,8 @@ const FLOWS = [
   ['labs-lazy', 'phòng thử B5: chỉ mục nhẹ, nạp theo nhu cầu, 12 làm thầy cô, ?load=eager và chống mở nhầm khi quay lại'],
   ['exams-drills-lazy', 'đề thi & bộ luyện B6: nạp theo nhu cầu (28 đề + 45 bộ luyện), tải lại giữa đề, ?load=eager'],
   ['lessons-lazy', 'bài học B7b: mặc định B7a, cờ ?load=lazy (file:// + HTTP), mất mạng/thử lại, đổi hồ sơ giữa lúc tải'],
-  ['resilience-b7b', '12 kịch bản bảo vệ dữ liệu & tiến độ dưới ?load=lazy (2 máy, đổi máy, mất mạng, tải lỗi, kl.v1 cũ, sao lưu)']
+  ['resilience-b7b', '12 kịch bản bảo vệ dữ liệu & tiến độ dưới ?load=lazy (2 máy, đổi máy, mất mạng, tải lỗi, kl.v1 cũ, sao lưu)'],
+  ['offline-pack', 'thử nghiệm học mất mạng bật cờ ?offline=1 (Blob URL, 0 eval, xác thực hash + metaFP, đồng bộ 1 lần, 0 SW)']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
