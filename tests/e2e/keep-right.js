@@ -16,7 +16,7 @@ const ID = 'p7-sound-reflection';
 const URL = 'file://' + path.join(L.ROOT, 'index.html') + '#/lesson/' + ID + '/practice';
 
 async function elShot(box, name) {
-  const dir = process.env.SHOTS || path.join(L.ROOT, 'docs', 'screenshots');
+  const dir = L.shotsDir('keep-right');
   fs.mkdirSync(dir, { recursive: true });
   await box.scrollIntoViewIfNeeded();
   await box.page().screenshot({ path: path.join(dir, name + '.png'), animations: 'disabled' });   // what the phone screen shows

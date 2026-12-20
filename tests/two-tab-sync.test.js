@@ -88,3 +88,100 @@ test('D6.1: _syncFromRaw updates in-memory state without writing back to backend
   assert.equal(KL.store.active().id, 'p3', 'must keep active profile p3');
   assert.equal(KL.store.profile('p3').lessons['m3-clock'].checks.ok, true);
 });
+
+test('D6.1-v7: two distinct steps on different lessons with identical days.today={steps:1} merge to steps=2 (both tab orders)', () => {
+  const { KL } = load({ lessons: false });
+  const base = KL.store.defaultState();
+  const today = KL.util.dayKey(KL.now());
+
+  const a = JSON.parse(JSON.stringify(base));
+  a.profiles.p3.lessons['m3-clock'] = {
+    status: 'in_progress', passed: false, best: 0,
+    stepsDone: ['hook'], checks: {}, answers: {}, history: {}, tasks: {}
+  };
+  a.profiles.p3.days[today] = { steps: 1, reviews: 0, lessons: 0 };
+
+  const r = JSON.parse(JSON.stringify(base));
+  r.profiles.p3.lessons['m3-mul-div'] = {
+    status: 'in_progress', passed: false, best: 0,
+    stepsDone: ['hook'], checks: {}, answers: {}, history: {}, tasks: {}
+  };
+  r.profiles.p3.days[today] = { steps: 1, reviews: 0, lessons: 0 };
+
+  const m1 = JSON.parse(JSON.stringify(KL.store._mergeStates(base, a, r, 'p3')));
+  assert.ok(m1.profiles.p3.lessons['m3-clock'] && m1.profiles.p3.lessons['m3-mul-div']);
+  assert.equal(m1.profiles.p3.days[today].steps, 2, 'two different events must sum to steps=2');
+
+  // Reversed tab order (r, a) must give the exact same result
+  const m2 = JSON.parse(JSON.stringify(KL.store._mergeStates(base, r, a, 'p3')));
+  assert.ok(m2.profiles.p3.lessons['m3-clock'] && m2.profiles.p3.lessons['m3-mul-div']);
+  assert.equal(m2.profiles.p3.days[today].steps, 2, 'reversed tab order must also sum to steps=2');
+});
+
+test('D6.1-v7: same event replayed on both sides stays steps=1 (no double-count), and repeated saves sum cleanly', () => {
+  const { KL } = load({ lessons: false });
+  const base = KL.store.defaultState();
+  const today = KL.util.dayKey(KL.now());
+
+  // Same event replayed (identical work on both sides)
+  const a = JSON.parse(JSON.stringify(base));
+  a.profiles.p3.lessons['m3-clock'] = {
+    status: 'in_progress', passed: false, best: 0,
+    stepsDone: ['hook'], checks: {}, answers: {}, history: {}, tasks: {}
+  };
+  a.profiles.p3.days[today] = { steps: 1, reviews: 0, lessons: 0 };
+  const rSame = JSON.parse(JSON.stringify(a));
+
+  const mSame = JSON.parse(JSON.stringify(KL.store._mergeStates(base, a, rSame, 'p3')));
+  assert.equal(mSame.profiles.p3.days[today].steps, 1, 'replayed same event must NOT double-count');
+
+  // Repeated saves: Tab A saves twice (+2 steps), Tab B saves once on another lesson (+1 step) -> 3
+  const a2 = JSON.parse(JSON.stringify(a));
+  a2.profiles.p3.lessons['m3-clock'].stepsDone.push('explore');
+  a2.profiles.p3.days[today].steps = 2;
+  const b1 = JSON.parse(JSON.stringify(base));
+  b1.profiles.p3.lessons['m3-mul-div'] = {
+    status: 'in_progress', passed: false, best: 0,
+    stepsDone: ['hook'], checks: {}, answers: {}, history: {}, tasks: {}
+  };
+  b1.profiles.p3.days[today] = { steps: 1, reviews: 0, lessons: 0 };
+
+  const mRep = JSON.parse(JSON.stringify(KL.store._mergeStates(base, a2, b1, 'p3')));
+  assert.equal(mRep.profiles.p3.days[today].steps, 3, 'repeated saves (+2 and +1) must sum to 3');
+});
+
+test('D6.1-v7: two profiles concurrent saves stay independent and stale storage event after BroadcastChannel is ignored', () => {
+  const { KL } = load({ lessons: false });
+  const mem = {};
+  KL.store.backend = {
+    getItem: (k) => (k in mem ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); },
+    removeItem: (k) => { delete mem[k]; }
+  };
+  KL.store.load();
+  KL.store.setActive('p3');
+
+  // Build S1 (older) and S2 (newer) written by another tab
+  const s1 = JSON.parse(mem['kl.v1']);
+  s1.updatedAt = '2026-12-20T10:00:01.000Z';
+  s1.profiles.p7.lessons['m7-rational'] = {
+    status: 'in_progress', passed: false, best: 0,
+    stepsDone: ['hook'], checks: { step1: true }, answers: {}, history: {}, tasks: {}
+  };
+
+  const s2 = JSON.parse(JSON.stringify(s1));
+  s2.updatedAt = '2026-12-20T10:00:05.000Z';
+  s2.profiles.p7.lessons['m7-rational'].stepsDone.push('explore');
+  s2.profiles.p7.lessons['m7-rational'].checks.step2 = true;
+
+  // BroadcastChannel delivers S2 first (disk holds S2)
+  mem['kl.v1'] = JSON.stringify(s2);
+  assert.equal(KL.store._syncFromRaw(mem['kl.v1']), true);
+  assert.equal(KL.store.profile('p7').lessons['m7-rational'].checks.step2, true);
+
+  // Delayed stale storage event for S1 arrives AFTER S2 -> must be ignored!
+  const staleApplied = KL.store._syncFromRaw(JSON.stringify(s1));
+  assert.equal(staleApplied, false, 'stale storage event older than last synced updatedAt must be ignored');
+  assert.equal(KL.store.profile('p7').lessons['m7-rational'].checks.step2, true, 'S2 progress must stay intact');
+  assert.equal(KL.store.active().id, 'p3', 'active profile p3 must remain unchanged');
+});
