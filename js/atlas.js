@@ -198,7 +198,8 @@
   }
 
   function illustration(id) {
-    var steps = KL.lessons[id].steps;
+    var L = KL.lessons[id], steps = L && L.steps;
+    if (!steps) return null;
     var fig = [steps.hook.figure,steps.apply.figure].find(function (f) { return f && f.svg && f.alt; });
     if (!fig) return null;
     // Each SVG has its own document, so reused gradient and marker IDs cannot collide.

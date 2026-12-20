@@ -199,7 +199,15 @@
     return false;
   }
 
-  /** Current eager boot path (identical to app.loadLessons before B3). */
+  function isLazyLessons() {
+    return mode() === 'lazy';
+  }
+
+  /** Boot loader:
+   *  - ?load=eager / kl-load=eager: preloads everything (synthesis, labs, exams, drills, 331 lessons).
+   *  - Default (B7a): preloads 331 lessons eagerly; synthesis/labs/exams/drills stay lazy.
+   *  - ?load=lazy / kl-load=lazy (B7b opt-in prototype): skips preloading the 331 lessons (loads on demand).
+   */
   function loadAll() {
     var jobs = [];
     if (eagerRequested()) {
@@ -221,10 +229,12 @@
         Object.keys(KL.drills.courseFiles()).forEach(function (c) { jobs.push(ensureCourseDrills(c)); });
       }
     }
-    (KL.nodeOrder || []).forEach(function (id) {
-      jobs.push(loadScript('lessons/' + id + '/widgets.js'));
-      jobs.push(loadScript('lessons/' + id + '/lesson.js'));
-    });
+    if (!isLazyLessons()) {
+      (KL.nodeOrder || []).forEach(function (id) {
+        jobs.push(loadScript('lessons/' + id + '/widgets.js'));
+        jobs.push(loadScript('lessons/' + id + '/lesson.js'));
+      });
+    }
     return Promise.all(jobs);
   }
 
@@ -254,6 +264,7 @@
   var loader = KL.loader = {
     defaultMode: 'eager',
     mode: mode,
+    isLazyLessons: isLazyLessons,
     loadScript: loadScript,
     ensureLesson: ensureLesson,
     ensureLessons: ensureLessons,

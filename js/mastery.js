@@ -42,12 +42,12 @@
 
     /** 'soon' | 'locked' | 'available' | 'started' | 'needs-work' | 'passed' | 'mastered' */
     state: function (profile, lessonId) {
-      var lesson = KL.lessons[lessonId], rec = profile.lessons[lessonId];
-      if (!lesson) return 'soon';
+      var lesson = KL.lessons[lessonId], meta = KL.lessonMeta && KL.lessonMeta[lessonId], rec = profile.lessons[lessonId];
+      if (!lesson && !meta) return 'soon';
       if (rec && rec.passed) {
-        var cards = (lesson.steps.review && lesson.steps.review.cards) || [];
-        var all = cards.length > 0 && cards.every(function (c) {
-          return KL.srs.isLongTerm(profile.cards[KL.srs.gid(lessonId, c.id)]);
+        var cardIds = lesson ? ((lesson.steps.review && lesson.steps.review.cards) || []).map(function (c) { return c.id; }) : ((meta && meta.cardIds) || []);
+        var all = cardIds.length > 0 && cardIds.every(function (cid) {
+          return KL.srs.isLongTerm(profile.cards[KL.srs.gid(lessonId, cid)]);
         });
         return all ? 'mastered' : 'passed';
       }
@@ -93,8 +93,12 @@
         var ans = (profile.lessons[lid] && profile.lessons[lid].answers) || {};
         Object.keys(ans).forEach(function (qid) {
           var a = ans[qid]; if (!a || !a.open) return;
-          var hit = KL.guard.findQuestion(lid, qid); if (!hit || !hit.q || hit.q.type !== 'open') return;
-          out.push({ lesson: lid, q: hit.q, open: a.open });
+          var hit = KL.guard.findQuestion(lid, qid);
+          if (hit && hit.q && hit.q.type === 'open') {
+            out.push({ lesson: lid, q: hit.q, open: a.open });
+          } else if (!KL.lessons[lid] && KL.lessonMeta && KL.lessonMeta[lid] && KL.lessonMeta[lid].openIds && KL.lessonMeta[lid].openIds.indexOf(qid) >= 0) {
+            out.push({ lesson: lid, q: { id: qid, type: 'open' }, open: a.open });
+          }
         });
       });
       out.sort(function (a, b) { return String(b.open.at || '').localeCompare(String(a.open.at || '')); });
