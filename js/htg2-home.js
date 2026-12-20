@@ -39,8 +39,8 @@
   /** The exploration a learner can open right now in this course, or null. */
   function featured(p, course) {
     var list = (FEATURED[p.grade] || []).filter(function (id) {
-      var L = KL.lessons[id];
-      return L && (lab(id) || L.exploration) && KL.nodes[id] && T.inCourse(id, course);
+      var M = KL.lessonMeta && KL.lessonMeta[id], L = KL.lessons[id];
+      return (M || L) && (lab(id) || (M && M.hasExploration) || (L && L.exploration)) && KL.nodes[id] && T.inCourse(id, course);
     });
     return list[0] || null;
   }
@@ -100,8 +100,9 @@
     }
     var sk = tip.skill ? T.skill(tip.skill) : null, n = tip.count;
     if (tip.kind === 'resume' || tip.kind === 'next' || tip.kind === 'start') {
-      var i = tip.kind === 'resume' ? KL.mastery.firstOpenStep(p, tip.lesson) : 0, L = KL.lessons[tip.lesson];
-      var per = Math.max(1, Math.round(((L && L.minutes) || 20) / KL.STEPS.length));
+      var i = tip.kind === 'resume' ? KL.mastery.firstOpenStep(p, tip.lesson) : 0;
+      var M = KL.lessonMeta && KL.lessonMeta[tip.lesson], L = KL.lessons[tip.lesson];
+      var per = Math.max(1, Math.round((((M && M.minutes) || (L && L.minutes) || 20)) / KL.STEPS.length));
       out.tag = tip.kind === 'resume' ? B('Học tiếp', 'Carry on') : B('Bài mới', 'New lesson');
       out.title = nodeTitle(tip.lesson);
       out.journey = KL.STEPS.slice(i, i + 3).map(function (s, k) {
@@ -237,7 +238,7 @@
     var order = KL.nodeOrder || [];
     return KL.labs.all().filter(function (x) {
       var c = KL.courses.ofLesson(x.lesson);
-      return c && c.id === course && KL.lessons[x.lesson] && KL.nodes[x.lesson] && KL.mastery.isUnlocked(p, x.lesson);
+      return c && c.id === course && ((KL.lessonMeta && KL.lessonMeta[x.lesson]) || KL.lessons[x.lesson]) && KL.nodes[x.lesson] && KL.mastery.isUnlocked(p, x.lesson);
     }).map(function (x) {
       var id = x.id || x.lesson, s = p.today && p.today.labs && p.today.labs[id];
       var step = KL.labs.progress(p, id), begun = !!(s && (s.predict != null || s.tried || s.shown));

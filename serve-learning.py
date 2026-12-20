@@ -27,7 +27,7 @@ family = importlib.util.module_from_spec(FAMILY_SPEC)
 FAMILY_SPEC.loader.exec_module(family)
 
 ASSETS = re.compile(
-    r"/(?:css/[a-z0-9-]+\.css|js/(?:labs/)?[a-z0-9-]+\.js|js/synthesis/(?:index|g[1-9])\.js|lessons/manifest\.js|"
+    r"/(?:css/[a-z0-9-]+\.css|js/(?:labs/)?[a-z0-9-]+\.js|js/synthesis/(?:index|g[1-9])\.js|lessons/(?:manifest|meta)\.js|"
     r"lessons/[a-z0-9]+(?:-[a-z0-9]+)*/(?:lesson|widgets)\.js|exams/[a-z0-9]+(?:-[a-z0-9]+)*\.js|drills/[a-z0-9]+(?:-[a-z0-9]+)*\.js|"
     r"img/(?:ai|commons)/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg|"
     r"img/tranh/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{3,4}\.webp|"

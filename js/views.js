@@ -75,7 +75,8 @@
 
   /* ---------- home ---------- */
   function lessonCard(profile, id) {
-    var node = KL.nodes[id], lesson = KL.lessons[id], state = KL.mastery.state(profile, id);
+    var node = KL.nodes[id], meta = KL.lessonMeta && KL.lessonMeta[id], lesson = KL.lessons[id], state = KL.mastery.state(profile, id);
+    var mins = (meta && meta.minutes) || (lesson && lesson.minutes) || 0;
     var subj = KL.SUBJECTS[node.subject];
     var label = state === 'started' ? 'resumeLesson' : (state === 'passed' || state === 'mastered') ? 'redoLesson' : state === 'needs-work' ? 'resumeLesson' : 'startLesson';
     var card = h('a.lesson-card.st-card-' + state, { href: '#/lesson/' + id, 'data-lesson': id }, [
@@ -83,7 +84,7 @@
       h('span.lesson-main', null, [
         bi(node.title, 'span', 'lesson-title'),
         lesson ? bi(lesson.summary, 'span', 'lesson-sum') : null,
-        h('span.lesson-meta', null, [ui.statusChip(state), node.foundation ? bi(t('foundation'), 'span', 'chip chip-found') : null, node.ref ? bi(node.ref, 'span', 'chip chip-plain') : null, lesson && lesson.minutes ? bi(t('minutes', { n: lesson.minutes }), 'span', 'chip chip-plain') : null])
+        h('span.lesson-meta', null, [ui.statusChip(state), node.foundation ? bi(t('foundation'), 'span', 'chip chip-found') : null, node.ref ? bi(node.ref, 'span', 'chip chip-plain') : null, mins ? bi(t('minutes', { n: mins }), 'span', 'chip chip-plain') : null])
       ]),
       state === 'locked' || state === 'soon' ? null : h('span.lesson-go', null, [bi(t(label)), ui.icon('next', 18)])
     ]);
