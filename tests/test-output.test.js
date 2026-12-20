@@ -22,7 +22,7 @@ test('default base directory stays outside the git worktree, while SHOTS and --d
   assert.equal(M.resolveBaseDir({ dir: '/tmp/custom-out', env: { SHOTS: ciShots } }), path.resolve('/tmp/custom-out'));
 });
 
-test('cleanRuns defaults to dry-run (list only), respects --keep evidence pin, and removes expired temp runs only with apply=true', () => {
+test('cleanRuns defaults to dry-run (list only), respects --keep evidence pin, and quarantines expired temp runs only with apply=true', () => {
   const base = mkTmp('htg-out-test-');
   try {
     const now = new Date('2026-12-19T12:00:00Z');
@@ -33,6 +33,10 @@ test('cleanRuns defaults to dry-run (list only), respects --keep evidence pin, a
     const oldKeep = M.createRunDir({ dir: base, label: 'old-evidence', now: oldDate, keep: true });
     const fresh = M.createRunDir({ dir: base, label: 'fresh', now: freshDate });
 
+    const other = path.join(path.dirname(oldTemp.runDir), 'unmanaged');
+    fs.mkdirSync(other);
+    fs.writeFileSync(path.join(oldTemp.runDir, 'proof.txt'), 'evidence');
+    assert.throws(() => M.cleanRuns({ dir: base, days: -1, apply: true }), /Invalid days/);
     // Default clean MUST be dry-run (delete nothing)
     const dry = M.cleanRuns({ dir: base, now });
     assert.equal(dry.dryRun, true);
@@ -46,6 +50,12 @@ test('cleanRuns defaults to dry-run (list only), respects --keep evidence pin, a
     assert.equal(applied.dryRun, false);
     assert.equal(applied.removed.length, 1);
     assert.equal(fs.existsSync(oldTemp.runDir), false);
+    assert.ok(fs.existsSync(other));
+    const dest = applied.removed[0].destination;
+    const manifest = JSON.parse(fs.readFileSync(path.join(path.dirname(dest), 'restore.json')));
+    assert.equal(M.cleanRuns({ dir: base, now, apply: true }).removed.length, 0);
+    fs.renameSync(manifest.destination, manifest.original);
+    assert.equal(fs.readFileSync(path.join(oldTemp.runDir, 'proof.txt'), 'utf8'), 'evidence');
     assert.equal(fs.existsSync(oldKeep.runDir), true, 'pinned evidence run must be preserved');
     assert.equal(fs.existsSync(fresh.runDir), true, 'fresh run (<7d) must be preserved');
   } finally {

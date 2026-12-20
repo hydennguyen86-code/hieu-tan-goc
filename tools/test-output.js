@@ -120,6 +120,7 @@ function listRuns(opts) {
   }
   const runs = [], skipped = [];
   for (const dayEntry of fs.readdirSync(baseDir)) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(dayEntry)) continue;
     const dayPath = path.join(baseDir, dayEntry);
     const dayStat = fs.lstatSync(dayPath);
     if (dayStat.isSymbolicLink()) { skipped.push({ path: dayPath, reason: 'symlink' }); continue; }
@@ -134,9 +135,15 @@ function listRuns(opts) {
       if (fs.existsSync(metaPath) && !fs.lstatSync(metaPath).isSymbolicLink()) {
         try { meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')); } catch {}
       }
+      if (!meta || typeof meta.createdAt !== 'string' || !Number.isFinite(Date.parse(meta.createdAt)) ||
+          !meta.createdAt.startsWith(dayEntry + 'T') || typeof meta.keep !== 'boolean' ||
+          typeof meta.repo !== 'string' || !meta.label || !runEntry.endsWith('-' + meta.label)) {
+        skipped.push({ path: runPath, reason: 'unverified-run' });
+        continue;
+      }
       const keep = Boolean((meta && meta.keep) || fs.existsSync(path.join(runPath, KEEP_FILE)));
       const createdMs = meta && meta.createdAt ? Date.parse(meta.createdAt) : runStat.mtimeMs;
-      const ageDays = +((nowMs - createdMs) / 86400000).toFixed(2);
+      const ageDays = (nowMs - createdMs) / 86400000;
       const stats = inspectTree(runPath);
       runs.push({
         path: runPath,
@@ -154,11 +161,12 @@ function listRuns(opts) {
   return { baseDir, runs, skipped };
 }
 
-/** Cleanup defaults to dry-run (list only). Only removes when opts.apply === true. */
+/** Cleanup defaults to dry-run (list only). Only quarantines when opts.apply === true. */
 function cleanRuns(opts) {
   opts = opts || {};
   const apply = opts.apply === true;
-  const maxAgeDays = typeof opts.days === 'number' && !isNaN(opts.days) ? opts.days : 7;
+  const maxAgeDays = opts.days === undefined ? 7 : opts.days;
+  if (!Number.isFinite(maxAgeDays) || maxAgeDays < 0) throw new Error('Invalid days');
   const { baseDir, runs, skipped } = listRuns(opts);
   const candidates = [];
   const removed = [];
@@ -166,7 +174,7 @@ function cleanRuns(opts) {
 
   for (const r of runs) {
     if (r.keep) continue;
-    if (r.ageDays < maxAgeDays) continue;
+    if (!Number.isFinite(r.ageDays) || r.ageDays < maxAgeDays) continue;
     if (r.hasSymlink) {
       rejected.push({ path: r.path, reason: 'contains-symlink' });
       continue;
@@ -175,8 +183,11 @@ function cleanRuns(opts) {
       const safe = assertSafeTarget(baseDir, r.path);
       candidates.push(r);
       if (apply) {
-        fs.rmSync(safe, { recursive: true, force: false });
-        removed.push(r);
+        const slot = fs.mkdtempSync(path.join(baseDir, '.quarantine-'));
+        const destination = path.join(slot, r.name);
+        fs.writeFileSync(path.join(slot, 'restore.json'), JSON.stringify({ original: safe, destination }), { flag: 'wx' });
+        fs.renameSync(safe, destination);
+        removed.push({ ...r, destination });
       }
     } catch (e) {
       rejected.push({ path: r.path, reason: e.message });
@@ -212,7 +223,8 @@ if (require.main === module) {
     }
   } else if (opts.cmd === 'clean') {
     const res = cleanRuns(opts);
-    console.log((res.dryRun ? '[DRY-RUN] ' : '[APPLIED] ') + 'Base:', res.baseDir, '| Eligible:', res.candidates.length, '| Removed:', res.removed.length, '| Rejected:', res.rejected.length);
+    console.log((res.dryRun ? '[DRY-RUN] ' : '[APPLIED] ') + 'Base:', res.baseDir, '| Eligible:', res.candidates.length, '| Quarantined:', res.removed.length, '| Rejected:', res.rejected.length);
+    for (const item of res.removed) console.log('  restore:', item.destination, '->', item.path);
     for (const c of res.candidates) console.log('  -', c.path, `(${c.ageDays}d, ${c.bytes}B)`);
     for (const r of res.rejected) console.log('  ! skipped:', r.path, '—', r.reason);
   } else {
