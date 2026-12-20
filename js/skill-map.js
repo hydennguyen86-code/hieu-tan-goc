@@ -34,6 +34,8 @@
     S('p7-mirror', 'p7-reflection', 'xác định ảnh qua gương phẳng', 'locating images in a plane mirror', 'c-screen p-mirror-point p-image-facts p-step a-full a-ambulance a-own'),
     S('p7-ps-path', 'p7-periscope', 'vẽ đường tia qua kính tiềm vọng hai gương song song', 'tracing the ray through a two-mirror periscope', 'p7ps-c2 p7ps-p1 p7ps-p5 p7ps-a1 p7ps-a3'),
     S('p7-ps-tilt', 'p7-periscope', 'gương lệch x° thì tia lệch 2x°', 'a mirror off by x° tilts the ray by 2x°', 'p7ps-c1 p7ps-p2 p7ps-p3 p7ps-p4 p7ps-a2'),
+    S('p7-tb-cone', 'p7-truck-blindspot', 'dựng vùng nhìn thấy qua gương từ ảnh của mắt', 'building a mirror\'s field of view from the eye\'s image', 'p7tb-c1 p7tb-p1 p7tb-p2 p7tb-p5'),
+    S('p7-tb-safe', 'p7-truck-blindspot', 'nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn', 'spotting blind zones and choosing a safe place by big vehicles', 'p7tb-c2 p7tb-p3 p7tb-p4 p7tb-a1 p7tb-a2 p7tb-a3'),
     S('p7-magnet-poles', 'p7-magnet', 'cực và vật liệu bị nam châm hút', 'magnetic poles and materials', 'c-gap p-two-s p-two-arrows p-break p-materials a-fridge a-order a-safe'),
     S('p7-magnet-field', 'p7-magnet', 'đọc từ trường và dùng la bàn', 'interpreting magnetic fields and compasses', 'c-earth p-distance p-compass-end p-move p-lines a-hike a-earth a-own'),
     S('p7-em-design', 'p7-electromagnet', 'cấu tạo và độ mạnh của nam châm điện', 'electromagnet design and strength', 'c-off p-turns p-cells p-core p-error p-double p-core-class a-crane a-bell a-safe a-order a-own p7-em-chk-whatif-weak-cell'),
@@ -220,7 +222,7 @@
     /* Ôn tập kỹ năng Vật lý 7 (drills/vatly7-on-tap.js, nguồn cau-de-ly7.md): mỗi kỹ năng 2 câu <kỹ năng>-de1, -de2. */
     'luyen-on-ly7-phuong-phap-chuyen-dong': T({ 'p7-method-plan': 'p7-method-plan-de1 p7-method-plan-de2', 'p7-method-data': 'p7-method-data-de1 p7-method-data-de2', 'p7-speed-calc': 'p7-speed-calc-de1 p7-speed-calc-de2', 'p7-speed-graph': 'p7-speed-graph-de1 p7-speed-graph-de2', 'p7-te-expr': 'p7-te-expr-de1 p7-te-expr-de2', 'p7-te-value': 'p7-te-value-de1 p7-te-value-de2', 'p7-road-safety': 'p7-road-safety-de1 p7-road-safety-de2', 'p7-force-friction': 'p7-force-friction-de1 p7-force-friction-de2' }),
     'luyen-on-ly7-am': T({ 'p7-sound-travel': 'p7-sound-travel-de1 p7-sound-travel-de2', 'p7-sound-pitch': 'p7-sound-pitch-de1 p7-sound-pitch-de2', 'p7-echo': 'p7-echo-de1 p7-echo-de2', 'p7-noise': 'p7-noise-de1 p7-noise-de2', 'p7-nm-threshold': 'p7-nm-threshold-de1 p7-nm-threshold-de2', 'p7-nm-graph': 'p7-nm-graph-de1 p7-nm-graph-de2' }),
-    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2' }),
+    'luyen-on-ly7-anh-sang': T({ 'p7-light-beam': 'p7-light-beam-de1 p7-light-beam-de2', 'p7-shadow': 'p7-shadow-de1 p7-shadow-de2', 'p7-reflect-law': 'p7-reflect-law-de1 p7-reflect-law-de2', 'p7-mirror': 'p7-mirror-de1 p7-mirror-de2', 'p7-ps-path': 'p7-ps-path-de1 p7-ps-path-de2', 'p7-tb-cone': 'p7-tb-cone-de1 p7-tb-cone-de2', 'p7-tb-safe': 'p7-tb-safe-de1 p7-tb-safe-de2', 'p7-ps-tilt': 'p7-ps-tilt-de1 p7-ps-tilt-de2' }),
     'luyen-on-ly7-tu': T({ 'p7-cw-compass': 'p7-cw-compass-de1 p7-cw-compass-de2', 'p7-cw-triangle': 'p7-cw-triangle-de1 p7-cw-triangle-de2', 'p7-et-ratio': 'p7-et-ratio-de1 p7-et-ratio-de2', 'p7-et-limits': 'p7-et-limits-de1 p7-et-limits-de2', 'p7-magnet-poles': 'p7-magnet-poles-de1 p7-magnet-poles-de2', 'p7-magnet-field': 'p7-magnet-field-de1 p7-magnet-field-de2', 'p7-em-design': 'p7-em-design-de1 p7-em-design-de2', 'p7-em-poles': 'p7-em-poles-de1 p7-em-poles-de2' })
   };
 
@@ -931,6 +933,8 @@
     S('c9-ls-sugars', 'c9-lipid-sugars', 'glucose và saccharose', 'glucose and sucrose', 'c9ls-chk2 c9ls-p1 c9ls-p2 c9ls-p3 c9ls-p4 c9ls-p6 c9ls-a3'),
     S('c9-sp-starch', 'c9-starch-protein', 'tinh bột và cellulose', 'starch and cellulose', 'c9sp-chk1 c9sp-p3 c9sp-p4 c9sp-p6 c9sp-a3'),
     S('c9-sp-protein', 'c9-starch-protein', 'protein: cấu tạo, đông tụ, vai trò', 'proteins: structure, coagulation, roles', 'c9sp-chk2 c9sp-p1 c9sp-p2 c9sp-p5 c9sp-a1 c9sp-a2'),
+    S('c9-fs-unit', 'c9-fish-sauce-grade', 'hiểu độ đạm °N và tính số gam nitơ', 'understanding °N and computing grams of nitrogen', 'c9fs-c1 c9fs-p3 c9fs-p4 c9fs-p5 c9fs-a1'),
+    S('c9-fs-mix', 'c9-fish-sauce-grade', 'pha trộn, pha loãng bằng hệ phương trình và bảo toàn nitơ', 'blending and diluting with simultaneous equations and nitrogen conservation', 'c9fs-c2 c9fs-p1 c9fs-p2 c9fs-p6 c9fs-a2 c9fs-a3'),
     S('c9-po-what', 'c9-polymers', 'polymer, monomer và phân loại', 'polymers, monomers and types', 'c9po-chk1 c9po-chk2 c9po-p1 c9po-p4 c9po-p5 c9po-p6'),
     S('c9-po-use', 'c9-polymers', 'dùng và thải bỏ polymer an toàn', 'using and disposing of polymers safely', 'c9po-p2 c9po-p3 c9po-a1 c9po-a2 c9po-a3'),
     S('c9-er-crust', 'c9-earth-resources', 'vỏ Trái Đất, đá vôi, silicate', 'Earth’s crust, limestone, silicates', 'c9er-chk1 c9er-p1 c9er-p3 c9er-p4 c9er-p6'),
