@@ -158,6 +158,20 @@
     });
     return out;
   }
+  function mergeDays3(b, l, r, distinctWork) {
+    b = b || {}; l = l || {}; r = r || {};
+    var out = {}, keys = {};
+    Object.keys(b).concat(Object.keys(l), Object.keys(r)).forEach(function (k) { keys[k] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      var bv = b[k], lv = l[k], rv = r[k], v;
+      if (same(bv, rv)) v = lv;
+      else if (same(bv, lv)) v = rv;
+      else if (lv && rv && (distinctWork || !same(lv, rv))) v = mergeDay(bv, lv, rv);
+      else v = lv;
+      if (v !== undefined) out[k] = v;
+    });
+    return out;
+  }
   function mergeAppendList(b, l, r, cap) {
     b = Array.isArray(b) ? b : [];
     l = Array.isArray(l) ? l : [];
@@ -180,9 +194,13 @@
     out.name = choose3(b.name, l.name, r.name);
     out.avatar = choose3(b.avatar, l.avatar, r.avatar);
     out.unlockAll = choose3(b.unlockAll, l.unlockAll, r.unlockAll);
+    var bWork = { lessons: b.lessons, cards: b.cards, log: b.log, today: b.today, mock: b.mock, drill: b.drill };
+    var lWork = { lessons: l.lessons, cards: l.cards, log: l.log, today: l.today, mock: l.mock, drill: l.drill };
+    var rWork = { lessons: r.lessons, cards: r.cards, log: r.log, today: r.today, mock: r.mock, drill: r.drill };
+    var distinctWork = !same(bWork, lWork) && !same(bWork, rWork) && !same(lWork, rWork);
     out.lessons = mergeMap3(b.lessons, l.lessons, r.lessons, function (bl, ll, rl) { return mergeLessonRec(bl, ll, rl); });
     out.cards = mergeMap3(b.cards, l.cards, r.cards);
-    out.days = mergeMap3(b.days, l.days, r.days, function (bd, ld, rd) { return mergeDay(bd, ld, rd); });
+    out.days = mergeDays3(b.days, l.days, r.days, distinctWork);
     out.log = mergeAppendList(b.log, l.log, r.log, LOG_MAX);
     out.mistakes = mergeAppendList(b.mistakes, l.mistakes, r.mistakes, 800);
     ['badges', 'guard', 'pending', 'drill', 'mock'].forEach(function (k) {
@@ -240,6 +258,7 @@
     _listeners: [],
     _baseline: null,
     _lastRaw: null,
+    _lastDiskAt: null,
     _tabActive: null,
     _skipNextMerge: false,
 
@@ -272,9 +291,11 @@
       if (!raw || !store.state || raw === store._lastRaw) return false;
       var remote;
       try { remote = normalize(JSON.parse(raw)); } catch (e) { return false; }
+      if (store._lastDiskAt && remote.updatedAt && String(remote.updatedAt) < String(store._lastDiskAt)) return false;
       var merged = mergeStates(store._baseline, store.state, remote, store._tabActive);
       store._applyInPlace(merged);
       store._lastRaw = raw;
+      store._lastDiskAt = remote.updatedAt || store._lastDiskAt;
       store._baseline = clone(remote);
       return true;
     },
@@ -299,6 +320,7 @@
       }
       store._tabActive = store.state.settings.activeProfile;
       store._lastRaw = raw;
+      store._lastDiskAt = store.state.updatedAt || null;
       store._baseline = clone(store.state);
       return store.state;
     },
@@ -326,6 +348,7 @@
       }
       if (ok) {
         store._lastRaw = serialized;
+        store._lastDiskAt = store.state.updatedAt;
         store._baseline = clone(store.state);
         if (bc) { try { bc.postMessage({ tabId: TAB_ID, at: store.state.updatedAt }); } catch (e) { /* ignore */ } }
       }
