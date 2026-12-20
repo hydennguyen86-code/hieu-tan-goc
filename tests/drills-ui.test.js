@@ -26,8 +26,14 @@ test('six Toán 7 drill sets become six grade-7 review exams, three levels of th
   assert.ok(!KL.semesterExams[ids[0]].id.startsWith('math'), 'drill ids never collide with the Toán 7 semester exam');
 });
 
-test('index.html loads the drill data before js/drills.js, and both before js/courses.js', () => {
+test('index.html loads drill engine & metadata/data before js/courses.js', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const at = (f) => html.indexOf('<script src="' + f + '"></script>');
-  assert.ok(at('drills/toan7-skills.js') > 0 && at('drills/toan7-skills.js') < at('js/drills.js') && at('js/drills.js') < at('js/courses.js'));
+  if (at('js/drills-index.js') > 0) {
+    assert.ok(at('js/drills.js') > 0 && at('js/drills.js') < at('js/drills-index.js') && at('js/drills-index.js') < at('js/courses.js'));
+    const idx = fs.readFileSync(path.join(__dirname, '..', 'js', 'drills-index.js'), 'utf8');
+    assert.ok(idx.includes('toan7-skills'), 'js/drills-index.js must register toan7-skills');
+  } else {
+    assert.ok(at('drills/toan7-skills.js') > 0 && at('drills/toan7-skills.js') < at('js/drills.js') && at('js/drills.js') < at('js/courses.js'));
+  }
 });
