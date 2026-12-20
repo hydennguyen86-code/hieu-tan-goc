@@ -39,7 +39,8 @@ const FLOWS = [
   ['synthesis-eager', 'sơ đồ B4: nạp theo lớp và chế độ dự phòng ?load=eager / kl-load=eager (308/308)'],
   ['labs-lazy', 'phòng thử B5: chỉ mục nhẹ, nạp theo nhu cầu, 12 làm thầy cô, ?load=eager và chống mở nhầm khi quay lại'],
   ['exams-drills-lazy', 'đề thi & bộ luyện B6: nạp theo nhu cầu (28 đề + 45 bộ luyện), tải lại giữa đề, ?load=eager'],
-  ['lessons-lazy', 'bài học B7b: mặc định B7a, cờ ?load=lazy (file:// + HTTP), mất mạng/thử lại, đổi hồ sơ giữa lúc tải']
+  ['lessons-lazy', 'bài học B7b: mặc định B7a, cờ ?load=lazy (file:// + HTTP), mất mạng/thử lại, đổi hồ sơ giữa lúc tải'],
+  ['resilience-b7b', '12 kịch bản bảo vệ dữ liệu & tiến độ dưới ?load=lazy (2 máy, đổi máy, mất mạng, tải lỗi, kl.v1 cũ, sao lưu)']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
