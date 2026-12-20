@@ -341,7 +341,9 @@
     }
 
     var isLast = stepIdx === KL.STEPS.length - 1;
-    var nextBtn = stepNext = ui.button(t(isLast ? 'finish' : 'next'), { kind: 'primary', icon: isLast ? 'check' : 'next', act: 'step-next', onClick: function () {
+    var isSummary = stepName === 'summary';
+    var nextLabel = isLast ? t('finish') : isSummary ? { vi: 'Tiếp tục luyện tập', en: 'Continue to practice' } : t('next');
+    var nextBtn = stepNext = ui.button(nextLabel, { kind: 'primary', icon: isLast ? 'check' : 'next', act: 'step-next', onClick: function () {
       var msg = gate();
       if (msg) { ui.toast(msg, 'bad'); return; }
       M.stepDone(p, id, stepName);
@@ -351,6 +353,22 @@
     } });
     navSync();
     var backBtn = stepIdx > 0 ? h('a.btn.btn-ghost', { href: '#/lesson/' + id + '/' + KL.STEPS[stepIdx - 1], 'data-act': 'step-back' }, [ui.icon('prev', 18), bi(t('back'))]) : h('span');
+    // C1: Optional micro-checkpoint after step 4 (summary). Never adds an 8th step or claims mastery;
+    // pausing saves summary as done so returning later resumes directly at step 5 (practice).
+    var checkpoint = null;
+    if (isSummary) {
+      var pauseBtn = ui.button({ vi: 'Nghỉ một chút', en: 'Take a short break' }, { kind: 'ghost', icon: 'home', act: 'step-pause', onClick: function () {
+        M.stepDone(p, id, 'summary');
+        save();
+        if (KL.focus && KL.focus.leave) KL.focus.leave('#/home'); else go('#/home');
+      } });
+      checkpoint = h('section.card.lesson-checkpoint', { 'data-view': 'lesson-checkpoint' }, [
+        bi({ vi: 'Điểm nghỉ giữa bài (4/7 bước)', en: 'Mid-lesson pause (4/7 steps)' }, 'h3'),
+        bi({ vi: 'Con đã xem xong sơ đồ ý chính. Con có thể nghỉ một chút — lần sau mở lại bài sẽ vào thẳng phần Luyện tập.',
+          en: 'You finished the summary map. You can take a short break — next time you open this lesson, you will start straight at Practice.' }, 'p', 'muted small'),
+        h('div.row', null, [pauseBtn])
+      ]);
+    }
     // Keep the current step mounted so opening an optional experiment never resets a task.
     var extra = null;
     if (KL.explorations && ['hook', 'explore', 'summary'].indexOf(stepName) >= 0) {
@@ -376,7 +394,7 @@
     shell([titleBar(), h('nav', { 'aria-label': 'steps' }, stepper),
       h('h2.step-title', null, [h('span.step-count', { text: (stepIdx + 1) + '/7' }), bi(t('step_' + stepName))]),
       early ? speakBar(function () { return script(); }, function () { return scriptTag(); }) : null,
-      extra, body, h('div.step-nav', null, [backBtn, nextBtn])]);
+      extra, body, checkpoint, h('div.step-nav', null, [backBtn, nextBtn])]);
     // a new screen reads itself only right after the child's tap (Next, a step dot, a lesson card...)
     if (early && KL.speak && KL.speak.tappedRecently()) sayNow([t('step_' + stepName)].concat(script()), scriptTag());
 

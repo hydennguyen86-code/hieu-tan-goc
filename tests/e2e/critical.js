@@ -28,6 +28,8 @@ const FLOWS = [
   ['apply-video', 'bước Vận dụng: video đã kiểm hiện trước câu hỏi'],
   ['chapter-maps', 'trang môn: sơ đồ nằm dưới bài của đúng chương'],
   ['arch-guard', 'bảo vệ kiến trúc: dữ liệu cũ kl.v1, khóa câu sai, file:// và đồng bộ today.labs hai máy']
+,
+  ['checkpoint-help', 'điểm nghỉ sau bước 4 và trợ giúp 5 tầng khi làm sai (Toán 3/7)']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
