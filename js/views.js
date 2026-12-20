@@ -83,7 +83,7 @@
       h('span.lesson-icon', null, ui.icon(state === 'locked' ? 'lock' : (state === 'passed' || state === 'mastered') ? 'check' : node.subject, 26)),
       h('span.lesson-main', null, [
         bi(node.title, 'span', 'lesson-title'),
-        lesson ? bi(lesson.summary, 'span', 'lesson-sum') : null,
+        (lesson && lesson.summary) || (meta && meta.summary) ? bi((lesson && lesson.summary) || meta.summary, 'span', 'lesson-sum') : null,
         h('span.lesson-meta', null, [ui.statusChip(state), node.foundation ? bi(t('foundation'), 'span', 'chip chip-found') : null, node.ref ? bi(node.ref, 'span', 'chip chip-plain') : null, mins ? bi(t('minutes', { n: mins }), 'span', 'chip chip-plain') : null])
       ]),
       state === 'locked' || state === 'soon' ? null : h('span.lesson-go', null, [bi(t(label)), ui.icon('next', 18)])

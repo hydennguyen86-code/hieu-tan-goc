@@ -45,7 +45,10 @@
   /** Số huy chương tối đa ở lần học đầu của một bài: 7 bước + mọi câu hỏi. */
   function possible(lessonId) {
     var lesson = KL.lessons[lessonId];
-    if (!lesson) return 0;
+    if (!lesson) {
+      var meta = KL.lessonMeta && KL.lessonMeta[lessonId];
+      return meta ? KL.STEPS.length + (meta.checks || 0) + (meta.practice || 0) + (meta.apply || 0) : 0;
+    }
     var checks = 0;
     ((lesson.steps.why && lesson.steps.why.blocks) || []).forEach(function (b) { if (b.type === 'check') checks++; });
     return KL.STEPS.length + checks + M.scoredQuestions(lesson).length;

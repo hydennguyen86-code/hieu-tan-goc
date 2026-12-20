@@ -103,12 +103,20 @@
       return null;
     },
 
+    /** Metadata-safe existence check so due() stays identical when lessons are lazy-loaded (B7b). */
+    hasCard: function (gid) {
+      if (srs.find(gid)) return true;
+      var i = gid.indexOf(':'), lessonId = gid.slice(0, i), cardId = gid.slice(i + 1);
+      var meta = KL.lessonMeta && KL.lessonMeta[lessonId];
+      return !!(meta && Array.isArray(meta.cardIds) && meta.cardIds.indexOf(cardId) >= 0);
+    },
+
     /** Global ids due today (or overdue), most overdue first, then interleaved across lessons. */
     due: function (profile, now) {
       now = toDate(now || KL.now());
       var ids = Object.keys(profile.cards).filter(function (gid) {
         var rec = profile.cards[gid];
-        return rec.seen > 0 && srs.isDue(rec, now) && srs.find(gid);
+        return rec.seen > 0 && srs.isDue(rec, now) && srs.hasCard(gid);
       });
       ids.sort(function (a, b) {
         return toDate(profile.cards[a].fsrs.due) - toDate(profile.cards[b].fsrs.due) || (a < b ? -1 : 1);

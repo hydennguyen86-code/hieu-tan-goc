@@ -218,7 +218,7 @@
     var x = lab(id), lid = x ? x.lesson : id;
     var p = KL.store.active(), L = KL.lessons[lid], node = KL.nodes[lid];
     if (on(p)) doc.documentElement.setAttribute('data-ui', 'htg2'); else doc.documentElement.removeAttribute('data-ui');
-    if (!L || !node || !(lab(id) || (L.exploration && KL.explorations))) { root.location.hash = '#/home'; return; }
+    if (!node || !(lab(id) || (L && L.exploration && KL.explorations))) { root.location.hash = '#/home'; return; }
     var info = x && KL.labs.teacher(x) ? { question: x.hero.question } : exploreInfo(id);
     var panel = lab(id) ? KL.labs.render(id, { profile: p }) : KL.explorations.render(id);
     main.appendChild(h('div.lesson.htg-explore', { 'data-view': 'explore', 'data-lesson': lid, 'data-activity': id }, [
