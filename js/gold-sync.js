@@ -358,12 +358,14 @@
   function stampKey(profile) { return KEY + '.progress.' + profile; }
 
   var queuedOpts = null;
-  function hasSavedServerRev(storage, key, rev) {
+  function hasSavedServerRev(storage, key, rev, remoteText) {
     try {
       var raw = storage.getItem(key);
       if (!raw) return false;
       var parsed = JSON.parse(raw);
-      return !!(parsed && parsed.revision === rev);
+      if (!parsed || parsed.revision !== rev) return false;
+      if (remoteText != null && parsed.profile && JSON.stringify(profileData(parsed.profile)) !== remoteText) return false;
+      return true;
     } catch (e) { return false; }
   }
   function syncProgress(options) {
@@ -384,6 +386,14 @@
     var path = '/api/progress/' + profileId;
     var storage = root.localStorage, base = stampKey(profileId);
     var nextRetryOpts = null;
+    function requeueSelf() {
+      again = true;
+      if (options.force || options.keepLocal) {
+        queuedOpts = Object.assign({}, queuedOpts,
+          options.force ? { force: true } : {},
+          options.keepLocal ? { keepLocal: true } : {});
+      }
+    }
     inProgress = (async function () {
       try {
         var local = profileData(KL.store.profile(profileId));
@@ -414,7 +424,7 @@
           if (!common && stamp.hash && await fingerprint(remoteText) === stamp.hash) common = remoteData;
           merged = mergeProgress(common, JSON.parse(localText), remoteData);
           if (!merged) {
-            var savedServerCopy = hasSavedServerRev(storage, base + '.server', remote.revision);
+            var savedServerCopy = hasSavedServerRev(storage, base + '.server', remote.revision, remoteText);
             if (!savedServerCopy) {
               try {
                 storage.setItem(base + '.server', JSON.stringify(remote));
@@ -441,8 +451,8 @@
           // This device already holds everything on the server (or the learner chose this copy): send it over the
           // server copy instead of stopping at "conflict". The server copy MUST be persisted locally BEFORE overwriting server.
           if (storage.getItem(KL.store.KEY) !== persisted ||
-              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again=true; return; }
-          if (!hasSavedServerRev(storage, base + '.server', remote.revision)) {
+              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { requeueSelf(); return; }
+          if (!hasSavedServerRev(storage, base + '.server', remote.revision, remoteText)) {
             try {
               storage.setItem(base + '.server', JSON.stringify(remote));
             } catch (e) {
@@ -468,7 +478,7 @@
           var onHome = !root.location.hash || /^#\/(?:home)?$/.test(root.location.hash);
           if (!options.boot && !onHome) { paint('newer'); return; }
           if (JSON.stringify(profileData(KL.store.profile(profileId))) !== localText ||
-              storage.getItem(KL.store.KEY) !== persisted) { again = true; return; }
+              storage.getItem(KL.store.KEY) !== persisted) { requeueSelf(); return; }
           var previous = KL.store.exportJSON();
           if (options.force) {
             try {
@@ -484,7 +494,7 @@
           var uploadMerge = merged && JSON.stringify(merged) !== remoteText;
           var receivedHash = await fingerprint(uploadMerge ? remoteText : JSON.stringify(profileData(next.profiles[profileId])));
           if (storage.getItem(KL.store.KEY) !== persisted ||
-              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again = true; return; }
+              JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { requeueSelf(); return; }
           // Save the combined copy before advancing the base. A failed write must not mark a newer revision as received.
           next.updatedAt = KL.now().toISOString();
           var nextRaw = JSON.stringify(next);
@@ -528,11 +538,11 @@
     })().finally(function () {
       inProgress = null;
       if (again) {
-        var opts = nextRetryOpts || queuedOpts || undefined;
+        var mergedOpts = (queuedOpts || nextRetryOpts) ? Object.assign({}, queuedOpts || {}, nextRetryOpts || {}) : undefined;
         again = false;
         nextRetryOpts = null;
         queuedOpts = null;
-        syncProgress(opts);
+        syncProgress(mergedOpts);
       }
     });
     return inProgress;
