@@ -40,10 +40,10 @@
     { id: 'sinhhoc7', grade: 7, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 7', en: 'Grade 7 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-metabolism', 'b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-meal-energy', 'b7-plant-transport', 'b7-leaf-water', 'b7-animal-exchange', 'b7-fish-tank'] },
+        { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-metabolism', 'b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-sweat-refill', 'b7-meal-energy', 'b7-plant-transport', 'b7-leaf-water', 'b7-animal-exchange', 'b7-fish-tank'] },
         { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses', 'b7-light-bend'] },
         { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth', 'b7-tree-rings', 'b7-height-chart', 'b7-seed-germination'] },
-        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-egg-incubator', 'b7-cutting-roots', 'b7-whole-body'] }
+        { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-egg-incubator', 'b7-dragonfruit-lights', 'b7-cutting-roots', 'b7-whole-body'] }
       ] },
     { id: 'khtn7', grade: 7, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: '',
       title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 7', en: 'Grade 7 science exams' },
@@ -204,7 +204,7 @@
         { title: { vi: 'Trường học', en: 'School' }, ids: ['s3-community-action', 's3-bottle-drive', 's3-school-tradition', 's3-school-safety'] },
         { title: { vi: 'Cộng đồng địa phương', en: 'The local community' }, ids: ['s3-local-production', 's3-landmarks', 's3-museum-visit'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s3-plant-parts', 's3-plant-needs', 's3-animal-parts', 's3-pet-food', 's3-use-wisely', 's3-leaf-area'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-baby-teeth', 's3-breakfast-budget', 's3-circulation', 's3-pulse-count', 's3-nervous', 's3-ruler-catch', 's3-sleep-hours', 's3-eye-care', 's3-harmful'] },
+        { title: { vi: 'Con người và sức khoẻ', en: 'People and health' }, ids: ['s3-digestion', 's3-baby-teeth', 's3-breakfast-budget', 's3-circulation', 's3-pulse-count', 's3-nervous', 's3-helmet-fit', 's3-ruler-catch', 's3-sleep-hours', 's3-eye-care', 's3-harmful'] },
         { title: { vi: 'Trái Đất và bầu trời', en: 'Earth and sky' }, ids: ['s3-directions', 's3-school-route', 's3-sun-shadow', 's3-day-night', 's3-day-length', 's3-climate-zones', 's3-weather-chance', 's3-rain-gauge', 's3-climate-temps', 's3-landforms', 's3-mountain-heights'] },
         { title: { vi: 'Chất và năng lượng quanh em (mở rộng)', en: 'Materials and energy around you (extension)' }, ids: ['s3-materials', 's3-states', 's3-heat', 's3-static'] }
       ] },

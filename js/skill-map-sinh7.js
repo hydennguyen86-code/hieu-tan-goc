@@ -24,6 +24,8 @@
     S('b7-resp-store', 'b7-respiration', 'dùng hô hấp để giải thích cách bảo quản nông sản', 'using respiration to explain how to store crops', 'c-peanuts p-wet p-co2 a-soil a-store a-own'),
     S('b7-wn-water', 'b7-water-nutrients', 'vai trò của nước với cơ thể', 'the roles of water in the body', 'c-solvent p-sweat p-error p-connect p-bodywater a-thirst a-own b7-wn-whatif-jellyfish'),
     S('b7-wn-diet', 'b7-water-nutrients', 'các nhóm chất dinh dưỡng và bữa ăn đủ chất', 'the nutrient groups and a balanced meal', 'p-plate p-lowfat p-hydro a-group a-breakfast a-meal-balance-sort b7-wn-apply-nodules'),
+    S('b7-sr-calc', 'b7-sweat-refill', 'tính lượng mồ hôi mất từ hai lần cân và nước đã uống', 'working out sweat loss from two weigh-ins and the water drunk', 'b7sr-w1 b7sr-p1 b7sr-p2 b7sr-p5 b7sr-p6 b7sr-a3'),
+    S('b7-sr-refill', 'b7-sweat-refill', 'bù nước và muối khoáng sau khi ra mồ hôi một cách an toàn', 'safely replacing water and salts after sweating', 'b7sr-p3 b7sr-p4 b7sr-a1 b7sr-a2 b7sr-a4'),
     S('b7-pt-vessels', 'b7-plant-transport', 'đường đi của nước, chất khoáng và chất hữu cơ trong cây', 'how water, minerals and food travel in a plant', 'c-tuber p-path p-vessels p-error a-fertiliser a-greens b7-pt-apply-sweet-potato-tips'),
     S('b7-pt-stomata', 'b7-plant-transport', 'khí khổng và vai trò của thoát hơi nước', 'stomata and why plants lose water vapour', 'c-noon p-night p-waste p-weather p-photo a-transplant a-shade a-own b7-pt-whatif-cut-leaves'),
     S('b7-ae-gas', 'b7-animal-exchange', 'đường đi của khí oxygen và carbon dioxide trong cơ thể', 'the path of oxygen and carbon dioxide in the body', 'c-o2 p-o2-order p-fish a-coal a-plasma a-own b7-ae-chk-gill-air b7-ae-whatif-skip-lung-loop b7-ae-err-earthworm-lungs'),
@@ -55,6 +57,8 @@
     S('b7-rp-control', 'b7-reproduction', 'phân biệt vô tính với hữu tính và điều khiển sinh sản', 'telling asexual from sexual reproduction, and controlling reproduction', 'p-sort p-fertilisation-type p-corn a-dragon a-carp a-own'),
     S('b7-ei-stages', 'b7-egg-incubator', 'các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở', 'the 21-day hatching timeline: candling, stopping turning, hatch day', 'b7ei-w1 b7ei-p2 b7ei-p3 b7ei-p5 b7ei-a1 b7ei-a4'),
     S('b7-ei-conditions', 'b7-egg-incubator', 'nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà', 'how temperature, humidity and air affect the chick embryo', 'b7ei-p1 b7ei-p4 b7ei-p6 b7ei-a2 b7ei-a3'),
+    S('b7-dl-photoperiod', 'b7-dragonfruit-lights', 'cảm ứng với ánh sáng: ngắt đoạn tối để thanh long ra hoa', 'responding to light: breaking the dark period makes dragon fruit flower', 'b7dl-w1 b7dl-p2 b7dl-p4 b7dl-a1 b7dl-a3'),
+    S('b7-dl-schedule', 'b7-dragonfruit-lights', 'tính số đêm, số giờ chong đèn và điều khiển cây ra hoa trái vụ', 'counting lighting nights and hours to control off-season flowering', 'b7dl-p1 b7dl-p3 b7dl-p5 b7dl-p6 b7dl-a2 b7dl-a4'),
     S('b7-cr-cutting', 'b7-cutting-roots', 'giâm cành: giữ lá vừa đủ, cây con giống cây mẹ', 'cuttings: keep just enough leaves; new plants match the parent', 'b7cr-c1 b7cr-p1 b7cr-a3'),
     S('b7-cr-percent', 'b7-cutting-roots', 'so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ', 'comparing rooting percentages, choosing a chart, wary of small samples', 'b7cr-c2 b7cr-p2 b7cr-p3 b7cr-p4 b7cr-p5 b7cr-a1 b7cr-a2'),
     S('b7-wb-organs', 'b7-whole-body', 'các cơ quan phối hợp khi cơ thể hoạt động', 'how the organs work together when the body is active', 'c-messenger p-chain p-organ-role p-sweat a-water a-brain'),
@@ -154,11 +158,11 @@
     'b7-ps-equation': 'K7-VS-2', 'b7-ps-leaf': 'K7-VS-2', 'b7-ps-factors': 'K7-VS-2',
     'b7-resp-process': 'K7-VS-2', 'b7-resp-link': 'K7-VS-2', 'b7-resp-store': 'K7-VS-2',
     'b7-pt-stomata': 'K7-VS-3', 'b7-ae-gas': 'K7-VS-3',
-    'b7-wn-water': 'K7-VS-4', 'b7-wn-diet': 'K7-VS-4', 'b7-pt-vessels': 'K7-VS-4', 'b7-ae-matter': 'K7-VS-4',
+    'b7-wn-water': 'K7-VS-4', 'b7-wn-diet': 'K7-VS-4', 'b7-sr-calc': 'K7-VS-4', 'b7-sr-refill': 'K7-VS-4', 'b7-pt-vessels': 'K7-VS-4', 'b7-ae-matter': 'K7-VS-4',
     'b7-cu-plant': 'K7-VS-5', 'b7-cu-behaviour': 'K7-VS-5', 'b7-lb-angle': 'K7-VS-5', 'b7-lb-tropism': 'K7-VS-5',
     'b7-gr-define': 'K7-VS-6', 'b7-gr-meristem': 'K7-VS-6', 'b7-tr-read': 'K7-VS-6', 'b7-tr-climate': 'K7-VS-6', 'b7-gr-factors': 'K7-VS-6', 'b7-hc-graph': 'K7-VS-6', 'b7-hc-puberty': 'K7-VS-6',
     'b7-lw-transpire': 'K7-VS-4', 'b7-lw-ratio': 'K7-VS-4', 'b7-ft-volume': 'K7-VS-4', 'b7-ft-gas': 'K7-VS-4', 'b7-me-expr': 'K7-VS-4', 'b7-me-compare': 'K7-VS-4', 'b7-sg-conditions': 'K7-VS-6', 'b7-sg-chance': 'K7-VS-6',
-    'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7', 'b7-ei-stages': 'K7-VS-6', 'b7-ei-conditions': 'K7-VS-6', 'b7-cr-cutting': 'K7-VS-7', 'b7-cr-percent': 'K7-VS-7',
+    'b7-rp-asexual': 'K7-VS-7', 'b7-rp-flower': 'K7-VS-7', 'b7-rp-control': 'K7-VS-7', 'b7-ei-stages': 'K7-VS-6', 'b7-ei-conditions': 'K7-VS-6', 'b7-dl-photoperiod': 'K7-VS-5', 'b7-dl-schedule': 'K7-VS-7', 'b7-cr-cutting': 'K7-VS-7', 'b7-cr-percent': 'K7-VS-7',
     'b7-wb-organs': 'K7-VS-8', 'b7-wb-whole': 'K7-VS-8'
   };
   sinh.forEach(function (s) { s.yccd = yccdOf[s.id] || null; });
