@@ -36,7 +36,8 @@ const FLOWS = [
   ['c3-c4', 'đọc song ngữ VI/EN đủ 7 bước (lớp 3–9) và thẻ phần thưởng 4 chiều']
 ,
   ['synthesis-index', 'thư viện sơ đồ: tìm kiếm, mở sơ đồ, tải lại, đổi chủ đề'],
-  ['synthesis-eager', 'sơ đồ B4: nạp theo lớp và chế độ dự phòng ?load=eager / kl-load=eager (308/308)']
+  ['synthesis-eager', 'sơ đồ B4: nạp theo lớp và chế độ dự phòng ?load=eager / kl-load=eager (308/308)'],
+  ['labs-lazy', 'phòng thử B5: chỉ mục nhẹ, nạp theo nhu cầu, 12 làm thầy cô, ?load=eager và chống mở nhầm khi quay lại']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });

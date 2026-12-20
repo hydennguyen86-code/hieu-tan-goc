@@ -31,11 +31,17 @@ function pairs(o, out) {
 
 const LAB_FILES = fs.readdirSync(path.join(ROOT, 'js/labs')).filter((f) => f.endsWith('.js')).sort();
 
-test('index.html loads the engine, then every lab file in js/labs', () => {
+test('index.html loads the engine, then every lab file in js/labs (directly or via js/labs-index.js)', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const a = html.indexOf('js/labs.js');
   assert.ok(a > 0, 'engine');
-  LAB_FILES.forEach((f) => assert.ok(html.indexOf('js/labs/' + f) > a, f + ' loaded after the engine'));
+  const idxPos = html.indexOf('js/labs-index.js');
+  if (idxPos > a) {
+    const idxSrc = fs.readFileSync(path.join(ROOT, 'js/labs-index.js'), 'utf8');
+    LAB_FILES.forEach((f) => assert.ok(idxSrc.includes('"file":"' + f.replace(/\.js$/, '') + '"'), f + ' listed in js/labs-index.js'));
+  } else {
+    LAB_FILES.forEach((f) => assert.ok(html.indexOf('js/labs/' + f) > a, f + ' loaded after the engine'));
+  }
 });
 
 test('each lab: real lesson and skill, ≥ 3 options, a hint on every wrong one, bilingual without Vietnamese in en', () => {

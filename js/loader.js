@@ -112,6 +112,12 @@
   function ensureLab(id) {
     var safe = cleanId(id);
     if (!safe) return Promise.resolve(false);
+    if (KL.labs && KL.labs.isLoaded) {
+      if (KL.labs.isLoaded(safe)) return Promise.resolve(true);
+      var meta = KL.labs.get && KL.labs.get(safe);
+      var file = (meta && meta.file) ? cleanId(meta.file) : safe;
+      return loadScript('js/labs/' + file + '.js').then(function (ok) { return !!(ok && KL.labs.isLoaded(safe)); });
+    }
     if (KL.labs && KL.labs.get && KL.labs.get(safe)) return Promise.resolve(true);
     return loadScript('js/labs/' + safe + '.js');
   }
@@ -151,7 +157,7 @@
     });
   }
 
-  function eagerSynthesisRequested() {
+  function eagerRequested() {
     try {
       var search = (root.location && root.location.search) || '';
       if (/[?&]load=eager\b/.test(search)) return true;
@@ -163,11 +169,18 @@
   /** Current eager boot path (identical to app.loadLessons before B3). */
   function loadAll() {
     var jobs = [];
-    if (eagerSynthesisRequested() && !(Array.isArray(KL.synthesisContent) && KL.synthesisContent.length)) {
-      jobs.push(loadScript('js/synthesis-content.js').then(function (ok) {
-        if (ok) registerLoadedSynthesis();
-        return ok;
-      }));
+    if (eagerRequested()) {
+      if (!(Array.isArray(KL.synthesisContent) && KL.synthesisContent.length)) {
+        jobs.push(loadScript('js/synthesis-content.js').then(function (ok) {
+          if (ok) registerLoadedSynthesis();
+          return ok;
+        }));
+      }
+      if (KL.labs && typeof KL.labs.metaList === 'function') {
+        KL.labs.metaList().forEach(function (m) {
+          if (m && m.id && !KL.labs.isLoaded(m.id)) jobs.push(ensureLab(m.id));
+        });
+      }
     }
     (KL.nodeOrder || []).forEach(function (id) {
       jobs.push(loadScript('lessons/' + id + '/widgets.js'));
