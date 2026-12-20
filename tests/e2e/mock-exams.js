@@ -15,7 +15,7 @@ const L = require('./lib');
 
 const path = require('path');
 /** Viewport-only picture (the full-page ones are very long). */
-function shotPath(name) { return path.join(process.env.SHOTS || path.join(__dirname, '..', '..', 'docs', 'screenshots'), name + '.png'); }
+function shotPath(name) { return path.join(L.shotsDir('mock-exams'), name + '.png'); }
 function check(cond, msg) { if (!cond) throw new Error(msg); }
 const JAN15 = new Date('2027-01-15T08:00:00').getTime();
 

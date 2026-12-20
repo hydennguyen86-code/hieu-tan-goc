@@ -100,3 +100,19 @@ test('assertSafeTarget rejects out-of-scope paths and symlinks pointing outside 
     fs.rmSync(outside, { recursive: true, force: true });
   }
 });
+
+test('tests/e2e/lib.js shotsDir() writes outside worktree by default and respects SHOTS env var', () => {
+  const lib = require('./e2e/lib');
+  const orig = process.env.SHOTS;
+  try {
+    delete process.env.SHOTS;
+    const def = lib.shotsDir('unit-check');
+    const rel = path.relative(REPO_ROOT, def);
+    assert.ok(rel.startsWith('..') || path.isAbsolute(rel), 'default shotsDir must stay outside worktree: ' + def);
+    process.env.SHOTS = '/tmp/ci-shots-custom';
+    assert.equal(lib.shotsDir('unit-check'), '/tmp/ci-shots-custom');
+  } finally {
+    if (orig === undefined) delete process.env.SHOTS;
+    else process.env.SHOTS = orig;
+  }
+});

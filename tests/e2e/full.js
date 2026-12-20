@@ -16,7 +16,7 @@ const { autoExplore } = require('./explore-auto');
 const DRIVERS = Object.assign({}, require('../../scratchpad/sonnet-e2e/drivers.js'),
   ...fs.readdirSync(__dirname).filter((f) => /^drivers-[\w-]+\.js$/.test(f)).sort().map((f) => require('./' + f)));
 const SCRATCH = path.join(L.ROOT, 'scratchpad', 'sonnet-e2e');
-const SHOTS = path.join(L.ROOT, 'docs', 'screenshots');
+const SHOTS = L.shotsDir('full');
 fs.mkdirSync(SCRATCH, { recursive: true });
 
 const args = process.argv.slice(2);
