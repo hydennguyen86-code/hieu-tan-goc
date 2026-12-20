@@ -60,7 +60,7 @@ async function main() {
     browser = await L.browserType().launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
     async function makeDevice(clockSkewMs) {
-      const netState = { offline: false, delayApiMs: 0 };
+      const netState = { offline: false, delayApiMs: 0, putCount: 0 };
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
       await ctx.addInitScript((skew) => {
         window.__KL_TIME_SCALE = 0.01;
@@ -77,6 +77,7 @@ async function main() {
         if (netState.delayApiMs > 0 && url.pathname.startsWith('/api/progress/')) {
           await new Promise(r => setTimeout(r, netState.delayApiMs));
         }
+        if (req.method() === 'PUT' && url.pathname.startsWith('/api/progress/')) netState.putCount++;
         const headers = await req.allHeaders();
         if (req.method() !== 'GET') headers.origin = SITE;
         const res = await L.forward(origin + url.pathname + url.search, {
@@ -233,23 +234,62 @@ async function main() {
     assert.equal(conflictInfo.keptServerCopy, true, 'Conflict must keep server copy for parents');
     assert.equal(conflictInfo.hasParentNote, true, 'Conflict must record parent-facing explanation');
 
-    // 3b. QuotaExceededError during conflict save -> no crash, local copy stays intact
-    const quotaOk = await d2.page.evaluate(async () => {
+    // 3b. Fail-closed backup protection under QuotaExceededError (only backup keys fail; kl.v1 still writable; old backup already present!)
+    //     1) Conflict sync with .server write blocked -> must report 'backupFailed', NEVER 'conflict' claiming both copies saved
+    //     2) "Nhận bản máy chủ" (force:true) with .backup write blocked -> RAM, disk kl.v1, and revision MUST remain unchanged
+    //     3) "Giữ bản máy này" (keepLocal:true) with .server write blocked -> MUST block PUT to server (0 PUTs), status 'backupFailed'
+    //     4) Once space is freed -> retry succeeds cleanly!
+    const preQuota = await d2.page.evaluate(() => {
+      localStorage.setItem('kl.goldSync.v1.progress.u2.backup', '{"old":"backup"}');
+      return {
+        disk: localStorage.getItem('kl.v1'),
+        rev: KL.goldSync.status().revision
+      };
+    });
+    d2.net.putCount = 0;
+    const quotaChecks = await d2.page.evaluate(async () => {
       const origSet = Storage.prototype.setItem;
       Storage.prototype.setItem = function (k, v) {
-        if (String(k).includes('.server') || String(k).includes('.conflict')) {
+        if (String(k).endsWith('.server') || String(k).endsWith('.backup') || String(k).endsWith('.conflict')) {
           const e = new Error('QuotaExceededError'); e.name = 'QuotaExceededError'; throw e;
         }
         return origSet.apply(this, arguments);
       };
       try {
         await KL.goldSync.syncNow();
-        return !!(KL.store.active().lessons['m3-mul-div'] && KL.store.active().lessons['m3-mul-div'].checks.conflictB);
+        const stConflict = KL.goldSync.status().state;
+
+        await KL.goldSync.syncNow({ force: true });
+        const stForce = KL.goldSync.status().state;
+        const ramAfterForce = !!(KL.store.active().lessons['m3-mul-div'] && KL.store.active().lessons['m3-mul-div'].checks.conflictB);
+        const diskAfterForce = localStorage.getItem('kl.v1');
+        const revAfterForce = KL.goldSync.status().revision;
+
+        await KL.goldSync.syncNow({ keepLocal: true });
+        const stKeep = KL.goldSync.status().state;
+        return { stConflict, stForce, ramAfterForce, diskAfterForce, revAfterForce, stKeep };
       } finally {
         Storage.prototype.setItem = origSet;
       }
     });
-    assert.equal(quotaOk, true, 'QuotaExceededError during conflict must not crash or lose local progress');
+    assert.equal(quotaChecks.stConflict, 'backupFailed', 'Conflict with .server quota error must report backupFailed, not conflict');
+    assert.equal(quotaChecks.stForce, 'backupFailed', 'force accept server with .backup quota error must abort with backupFailed');
+    assert.equal(quotaChecks.ramAfterForce, true, 'force abort must keep RAM intact');
+    assert.equal(quotaChecks.diskAfterForce, preQuota.disk, 'force abort must keep kl.v1 on disk intact');
+    assert.equal(quotaChecks.revAfterForce, preQuota.rev, 'force abort must keep revision unchanged');
+    assert.equal(quotaChecks.stKeep, 'backupFailed', 'keepLocal with .server quota error must abort with backupFailed');
+    assert.equal(d2.net.putCount, 0, 'keepLocal abort must send 0 PUT requests to server');
+
+    // Retry after space is freed -> force accept server succeeds cleanly!
+    await d2.page.evaluate(async () => { await KL.goldSync.syncNow({ force: true }); });
+    const afterRetry = await d2.page.evaluate(() => ({
+      state: KL.goldSync.status().state,
+      hasServerA: !!(KL.store.active().lessons['m3-mul-div'] && KL.store.active().lessons['m3-mul-div'].checks.conflictA),
+      backupUpdated: (localStorage.getItem('kl.goldSync.v1.progress.u2.backup') || '').includes('conflictB')
+    }));
+    assert.equal(afterRetry.state, 'saved', 'Retry after freeing space must succeed and paint saved');
+    assert.equal(afterRetry.hasServerA, true, 'Retry force accept server must apply server copy');
+    assert.equal(afterRetry.backupUpdated, true, 'Retry force accept server must persist local copy into .backup');
 
     // 4. Switch account / sign-out mid-sync with delayed API response -> no uncaught error or wrong-profile write
     d1.net.delayApiMs = 250;

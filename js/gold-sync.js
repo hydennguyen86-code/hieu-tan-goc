@@ -318,6 +318,7 @@
     offline: ['Đã giữ trên máy. App sẽ đồng bộ lại khi có mạng.', 'Saved here. The app will sync again when online.'],
     auth: ['Cần nhập lại mã PIN trên máy này.', 'Enter the PIN again on this device.'],
     conflict: ['Hai máy có tiến độ khác nhau. App đã giữ cả hai bản.', 'Both devices have different progress. Both copies were kept.'],
+    backupFailed: ['Không lưu được bản sao dự phòng (bộ nhớ đầy). Đã dừng đồng bộ để giữ an toàn dữ liệu — bố mẹ hãy giải phóng dung lượng rồi thử lại.', 'Could not save the recovery backup (storage full). Sync stopped to protect your progress — please free space and try again.'],
     newer: ['Có tiến độ mới trên máy chủ. Về Trang chủ để nhận.', 'New progress is available. Return home to receive it.']
   };
   function paint(state) {
@@ -328,7 +329,7 @@
       status.classList.toggle('progress-warn', WARN.indexOf(state) >= 0);
     }
     root.document.querySelectorAll('[data-progress-recovery], [data-progress-keep]').forEach(function (button) {
-      button.hidden = state !== 'conflict';
+      button.hidden = state !== 'conflict' && state !== 'backupFailed';
     });
     placePanel();
   }
@@ -402,14 +403,22 @@
           if (!common && stamp.hash && await fingerprint(remoteText) === stamp.hash) common = remoteData;
           merged = mergeProgress(common, JSON.parse(localText), remoteData);
           if (!merged) {
+            var savedServerCopy = false;
             try {
               storage.setItem(base + '.server', JSON.stringify(remote));
+              savedServerCopy = true;
+            } catch (e) { /* handled fail-closed below */ }
+            if (!savedServerCopy) {
+              paint('backupFailed');
+              return;
+            }
+            try {
               storage.setItem(base + '.conflict', JSON.stringify({
                 at: KL.now().toISOString(), profileId: profileId,
                 localRevision: stamp.revision, serverRevision: remote.revision,
                 note: { vi: 'Hai máy cùng sửa chung một mục khi ngoại tuyến. Cả hai bản đã được giữ an toàn cho bố mẹ kiểm tra.', en: 'Both devices edited the same item offline. Both copies are kept safely for parents to review.' }
               }));
-            } catch (e) { /* ignore quota */ }
+            } catch (e) { /* server copy is already persisted safely */ }
             paint('conflict');
             return;
           }
@@ -417,10 +426,15 @@
         }
         if (keepLocal && remoteData) {
           // This device already holds everything on the server (or the learner chose this copy): send it over the
-          // server copy instead of stopping at "conflict". The server copy stays downloadable on this device.
+          // server copy instead of stopping at "conflict". The server copy MUST be persisted locally BEFORE overwriting server.
           if (storage.getItem(KL.store.KEY) !== persisted ||
               JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again=true; return; }
-          try { storage.setItem(base + '.server', JSON.stringify(remote)); } catch (e) { /* quota: keep in-memory conflict safe */ }
+          try {
+            storage.setItem(base + '.server', JSON.stringify(remote));
+          } catch (e) {
+            paint('backupFailed');
+            return;
+          }
           paint('sync');
           var kept = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: remote.revision, profile: local,
@@ -440,7 +454,14 @@
           if (JSON.stringify(profileData(KL.store.profile(profileId))) !== localText ||
               storage.getItem(KL.store.KEY) !== persisted) { again = true; return; }
           var previous = KL.store.exportJSON();
-          if (options.force) { try { storage.setItem(base + '.backup', previous); } catch (e) { /* ignore quota */ } }
+          if (options.force) {
+            try {
+              storage.setItem(base + '.backup', previous);
+            } catch (e) {
+              paint('backupFailed');
+              return;
+            }
+          }
           var state = JSON.parse(previous);
           Object.assign(state.profiles[profileId], merged || remoteData);
           var next = KL.store.normalize(state);
@@ -516,7 +537,7 @@
     return { state: uiState, inProgress: !!inProgress, queued: !!again, revision: rev, profile: settings ? settings.profile : null };
   }
 
-  var WARN = ['conflict', 'auth'];
+  var WARN = ['conflict', 'auth', 'backupFailed'];
   function progressStatus() { return h('p.small' + (WARN.indexOf(uiState) >= 0 ? '.progress-warn' : ''), { role: 'status', 'data-progress-status': '1' },
     labels(messages[uiState][0], messages[uiState][1], 'span')); }
 
