@@ -1,0 +1,99 @@
+/* Hiểu Tận Gốc 2.0 · "Hôm nay" (js/htg2-home.js). Only applies when html[data-ui="htg2"] (grades 3 and 7).
+ * Colours from Mau-HTG-2/GIAO-CLAUDE.md: background #F6F7F2, text #153B39, buttons #105A49 (grade 3) / #174F77 (grade 7).
+ * Body text ≥ 16px (rem: grade 3 has a 20px root, the larger standard of young grades is kept). Tap targets ≥ 44 × 44.
+ * Phone: words, buttons, then the picture. Desktop: two columns. Words never sit on the picture.
+ * The hero colour (--htg-hero) comes from the picture the library picks (js/tranh.js), set on the section. */
+html[data-ui="htg2"] {
+  --htg-bg: #f6f7f2; --htg-ink: #153b39; --htg-muted: #48635e; --htg-line: #e3e9df;
+  --htg-go: #105a49; --htg-go-edge: #083e32; --htg-hero: #fff0ca; --htg-tag: #84520c; --htg-now: #ffda80;
+}
+html[data-ui="htg2"][data-grade="7"] { --htg-go: #174f77; --htg-go-edge: #0c3855; --htg-hero: #d9eef7; --htg-tag: #215b80; }
+html[data-ui="htg2"]:is([data-route="home"], [data-route="explore"]) body { background: var(--htg-bg); background-image: none; color: var(--htg-ink); }
+html[data-ui="htg2"][data-route="home"] body .header { background: #f6f7f2e8; }
+
+.htg2 .htg-top { display: grid; gap: 1rem; margin-bottom: 1.2rem; }
+.htg-hero {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end;
+  background: var(--htg-hero); color: var(--htg-ink); border-radius: 28px; border: 1px solid var(--htg-line);
+  box-shadow: 0 4px 18px #14393108; overflow: hidden;
+}
+.htg-intro { padding: 2rem 0 2rem 2rem; min-width: 0; align-self: center; }
+.htg-hello { margin: 0 0 .25rem; font-size: .8rem; color: var(--htg-muted); font-weight: 600; }
+.htg-tag { margin: 0; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--htg-tag); }
+.htg-title { margin: .5rem 0 .7rem; font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.18; letter-spacing: -.02em; color: var(--htg-ink); overflow-wrap: anywhere; }
+.htg-why { margin: 0; color: var(--htg-muted); font-size: max(16px, .85rem); max-width: 34rem; }
+html[data-lang="both"] .htg-title.bi > .en { font-size: .55em; font-weight: 600; letter-spacing: 0; margin-top: .3em; }
+.htg-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1.1rem; }
+.htg-go {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; min-width: 44px; padding: .7rem 1.3rem;
+  background: var(--htg-go); color: #fff; border-radius: 16px; font-weight: 800; text-decoration: none; box-shadow: 0 4px var(--htg-go-edge);
+}
+.htg-go:hover { filter: brightness(1.08); }
+.htg-go .bi > .en { color: #fff !important; opacity: .85; }
+.htg-arrow { font-size: 1.1em; }
+.htg-ghost, .htg-chip {
+  font: inherit; font-weight: 700; min-height: 44px; padding: .5rem 1rem; border-radius: 14px; cursor: pointer;
+  background: #ffffffb8; color: var(--htg-ink); border: 1px solid #15393a22;
+}
+.htg-chip[aria-pressed="true"] { background: #d4ebdd; color: #10594b; border-color: #10594b55; }
+.htg-courses { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.htg-courses[hidden] { display: none; }
+.htg-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; color: #146555; font-weight: 700; font-size: max(16px, .8rem); }
+/* the optional start check: a quiet secondary button, lighter than "Thử ngay" and "Đổi môn" */
+.htg-sub { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; min-height: 44px; margin-top: .7rem; padding: .35rem .8rem; border-radius: 14px;
+  border: 1px solid #15393a1f; background: #ffffff66; color: var(--htg-muted); font-weight: 600; font-size: max(15px, .74rem); line-height: 1.3; text-decoration: none; }
+.htg-sub:hover { background: #ffffffb3; color: var(--htg-ink); }
+.htg-sub .bi > .en { font-size: .9em; }
+.htg-sub-tag { padding: 0 .45rem; border-radius: 8px; background: #15393a12; font-size: .85em; font-weight: 700; }
+html[data-lang="both"] :is(.htg-sub, .htg-sub-tag) .bi > .en, html[data-lang="both"] .htg-sub > .bi > .en { display: none; }   /* VI+EN: the quiet button stays one line of Vietnamese */
+.htg-hero :is(a, button):focus-visible, .htg-sub:focus-visible, .htg-card :is(a, button):focus-visible { outline: 3px solid #db7519; outline-offset: 3px; }
+.htg-art { align-self: stretch; display: flex; align-items: flex-end; justify-content: flex-end; min-width: 0; }
+.htg-art svg { display: block; width: 100%; height: auto; max-height: 21rem; }
+/* Banana pictures (js/tranh.js): 5:3 WebP, the top of the picture has the hero colour, so words and picture read as one card.
+ * Desktop: the picture fills the right column, its left edge fades into the card colour. */
+.htg-art img { display: block; width: 100%; height: 100%; min-height: 17rem; max-height: 24rem; object-fit: cover; object-position: 70% 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+
+.htg-card { background: #fff; border-radius: 24px; border: 1px solid var(--htg-line); padding: 1.3rem 1.5rem; color: var(--htg-ink); box-shadow: 0 4px 18px #14393108; }
+.htg-card h2 { margin: 0; font-size: 1.05rem; }
+.htg-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.htg-muted { color: #60756f; font-size: max(14px, .72rem); }
+.htg-steps { list-style: none; margin: 0; padding: 0; }
+.htg-steps li { display: flex; align-items: center; gap: .8rem; padding: .6rem 0; border-top: 1px solid #edf0e9; }
+.htg-steps li > .htg-muted { margin-left: auto; white-space: nowrap; }
+.htg-num { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: #ecf2ec; display: grid; place-items: center; font-weight: 800; }
+.htg-now .htg-num { background: var(--htg-now); }
+.htg-done .htg-num { background: #d4ebdd; color: #10594b; }
+.htg-step { min-width: 0; overflow-wrap: anywhere; }
+.htg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.htg-explore-foot { text-align: center; margin: 1.2rem 0; }
+.htg-explore-foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+@media (min-width: 900px) {
+  .htg2 .htg-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .htg-hero { grid-template-columns: 1fr; border-radius: 22px; }
+  .htg-intro { padding: 1.2rem 1.1rem .4rem; }
+  .htg-title { font-size: 1.45rem; margin: .35rem 0 .5rem; }
+  .htg-art { justify-content: flex-end; }
+  .htg-art svg { width: 94%; max-height: 13.5rem; }
+  .htg-art img { height: auto; min-height: 0; max-height: none; aspect-ratio: 5 / 3; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%); mask-image: linear-gradient(180deg, transparent 0, #000 12%); }
+  .htg-card { border-radius: 22px; padding: 1rem 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .htg-go { transition: none; } }
+/* VI+EN: the greeting and the subject tag stay one line (the English line adds nothing a child needs there) */
+html[data-lang="both"] :is(.htg-hello, .htg-tag) .bi > .en, html[data-lang="both"] .htg-tag.bi > .en { display: none; }
+
+/* Trang môn: "Khám phá" (js/htg2-home.js labsCard). Plain card, works with and without the HTG 2.0 home. */
+.subject-labs { margin-bottom: 1rem; }
+.subject-labs-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.subject-labs .subject-lab { display: flex; align-items: flex-start; gap: .6rem; width: 100%; min-height: 44px; text-align: left; justify-content: flex-start; white-space: normal; border-radius: 18px; padding: .75rem 1rem; }
+.subject-labs .subject-lab > span { display: grid; gap: .15rem; min-width: 0; overflow-wrap: anywhere; }
+.subject-labs-more { margin-top: .5rem; }
+.subject-labs-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 .25rem; font-weight: 700; }
+.subject-labs-more > summary::-webkit-details-marker { display: none; }
+.subject-labs-more > summary::before { content: '▸'; margin-right: .5rem; }
+.subject-labs-more[open] > summary::before { content: '▾'; }
+.lesson-labs { display: flex; flex-wrap: wrap; gap: .5rem; }
