@@ -82,7 +82,8 @@ test('D6.1: _syncFromRaw updates in-memory state without writing back to backend
     status: 'in_progress', passed: false, best: 0, stepsDone: ['hook'], checks: { ok: true }, answers: {}, history: {}, tasks: {}
   };
   other.settings.activeProfile = 'p7';
-  const changed = KL.store._syncFromRaw(JSON.stringify(other));
+  mem['kl.v1'] = JSON.stringify(other);
+  const changed = KL.store._syncFromRaw(mem['kl.v1']);
   assert.equal(changed, true);
   assert.equal(writes, writesBefore, '_syncFromRaw must NOT write back to localStorage');
   assert.equal(KL.store.active().id, 'p3', 'must keep active profile p3');
@@ -184,4 +185,95 @@ test('D6.1-v7: two profiles concurrent saves stay independent and stale storage 
   assert.equal(staleApplied, false, 'stale storage event older than last synced updatedAt must be ignored');
   assert.equal(KL.store.profile('p7').lessons['m7-rational'].checks.step2, true, 'S2 progress must stay intact');
   assert.equal(KL.store.active().id, 'p3', 'active profile p3 must remain unchanged');
+});
+
+test('D6.1-v8: same logged step + unrelated today.labs change does NOT double days.steps (both orders)', () => {
+  const { KL } = load({ lessons: false });
+  const base = KL.store.defaultState();
+  const a = JSON.parse(JSON.stringify(base));
+  const r = JSON.parse(JSON.stringify(base));
+  for (const s of [a, r]) {
+    s.profiles.p3.lessons['m3-clock'] = {
+      status: 'in_progress', passed: false, best: 0,
+      stepsDone: ['hook'], checks: {}, answers: {}, history: {}, tasks: {}
+    };
+    s.profiles.p3.days['2026-12-20'] = { steps: 1, reviews: 0, lessons: 0 };
+    s.profiles.p3.log = [{ t: '2026-12-20T01:00:00Z', type: 'step', lesson: 'm3-clock', step: 'hook' }];
+  }
+  r.profiles.p3.today = { labs: { foo: { done: true } } };
+
+  const m1 = JSON.parse(JSON.stringify(KL.store._mergeStates(base, a, r, 'p3')));
+  assert.equal(m1.profiles.p3.log.length, 1);
+  assert.equal(m1.profiles.p3.days['2026-12-20'].steps, 1, '1 shared event + unrelated today.labs must keep steps=1');
+  assert.equal(m1.profiles.p3.today.labs.foo.done, true);
+
+  const m2 = JSON.parse(JSON.stringify(KL.store._mergeStates(base, r, a, 'p3')));
+  assert.equal(m2.profiles.p3.log.length, 1);
+  assert.equal(m2.profiles.p3.days['2026-12-20'].steps, 1, 'reversed order must also keep steps=1');
+});
+
+test('D6.1-v8: 1 shared event + 1 unique each -> 3; different days stay independent; capped/missing log keeps legacy count', () => {
+  const { KL } = load({ lessons: false });
+  const base = KL.store.defaultState();
+
+  const shared = { t: '2026-12-20T01:00:00Z', type: 'step', lesson: 'm3-clock', step: 'hook' };
+  const evA = { t: '2026-12-20T01:05:00Z', type: 'step', lesson: 'm3-clock', step: 'explore' };
+  const evR = { t: '2026-12-20T01:06:00Z', type: 'step', lesson: 'm3-mul-div', step: 'hook' };
+  const evNextDay = { t: '2026-12-21T02:00:00Z', type: 'step', lesson: 'm3-mul-div', step: 'explore' };
+
+  const a = JSON.parse(JSON.stringify(base));
+  a.profiles.p3.log = [shared, evA];
+  a.profiles.p3.days['2026-12-20'] = { steps: 2, reviews: 0, lessons: 0 };
+
+  const r = JSON.parse(JSON.stringify(base));
+  r.profiles.p3.log = [shared, evR, evNextDay];
+  r.profiles.p3.days['2026-12-20'] = { steps: 2, reviews: 0, lessons: 0 };
+  r.profiles.p3.days['2026-12-21'] = { steps: 1, reviews: 0, lessons: 0 };
+
+  const m1 = JSON.parse(JSON.stringify(KL.store._mergeStates(base, a, r, 'p3')));
+  assert.equal(m1.profiles.p3.days['2026-12-20'].steps, 3, '1 shared + 1 unique each on 2026-12-20 must equal 3');
+  assert.equal(m1.profiles.p3.days['2026-12-21'].steps, 1, 'separate day 2026-12-21 must stay 1');
+
+  const m2 = JSON.parse(JSON.stringify(KL.store._mergeStates(base, r, a, 'p3')));
+  assert.equal(m2.profiles.p3.days['2026-12-20'].steps, 3, 'reversed order must also equal 3');
+  assert.equal(m2.profiles.p3.days['2026-12-21'].steps, 1);
+});
+
+test('D6.1-v8: backward-moving device clock still trusts actual disk state over stale storage event', () => {
+  const { KL } = load({ lessons: false });
+  const mem = {};
+  KL.store.backend = {
+    getItem: (k) => (k in mem ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); },
+    removeItem: (k) => { delete mem[k]; }
+  };
+  KL.store.load();
+  KL.store.setActive('p3');
+
+  // S1 written at 10:00:10, then device clock jumps BACKWARD and S2 is written at 09:55:00!
+  const s1 = JSON.parse(mem['kl.v1']);
+  s1.updatedAt = '2026-12-20T10:00:10.000Z';
+  s1.profiles.p7.lessons['m7-rational'] = {
+    status: 'in_progress', passed: false, best: 0,
+    stepsDone: ['hook'], checks: { oldStep: true }, answers: {}, history: {}, tasks: {}
+  };
+
+  const s2 = JSON.parse(JSON.stringify(s1));
+  s2.updatedAt = '2026-12-20T09:55:00.000Z'; // clock moved backward!
+  s2.profiles.p7.lessons['m7-rational'].stepsDone.push('explore');
+  s2.profiles.p7.lessons['m7-rational'].checks.newerBackwardClock = true;
+
+  // First sync S1, then disk advances to S2 (with earlier timestamp!)
+  mem['kl.v1'] = JSON.stringify(s1);
+  assert.equal(KL.store._syncFromRaw(mem['kl.v1']), true);
+
+  mem['kl.v1'] = JSON.stringify(s2);
+  // Even though s2.updatedAt < s1.updatedAt, s2 IS the current disk value -> MUST sync!
+  assert.equal(KL.store._syncFromRaw(mem['kl.v1']), true, 'current disk state must sync even when device clock moved backward');
+  assert.equal(KL.store.profile('p7').lessons['m7-rational'].checks.newerBackwardClock, true);
+
+  // Now a delayed stale storage event for S1 (which has a NEWER timestamp!) arrives while disk is S2 -> MUST be ignored!
+  const staleRes = KL.store._syncFromRaw(JSON.stringify(s1));
+  assert.equal(staleRes, false, 'stale storage event differing from current disk must be ignored even if its timestamp is newer');
+  assert.equal(KL.store.profile('p7').lessons['m7-rational'].checks.newerBackwardClock, true);
 });

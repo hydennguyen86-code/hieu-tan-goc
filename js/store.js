@@ -149,26 +149,88 @@
     out.best = Math.max(Number(l.best) || 0, Number(r.best) || 0);
     return out;
   }
-  function mergeDay(b, l, r) {
-    b = b || {};
-    var out = {};
-    ['steps', 'lessons', 'reviews'].forEach(function (k) {
-      var bv = Number(b[k]) || 0, lv = Number(l[k]) || 0, rv = Number(r[k]) || 0;
-      out[k] = Math.max(0, bv + Math.max(0, lv - bv) + Math.max(0, rv - bv));
+  function logDayMatches(ev, dayKey) {
+    if (!ev || !ev.t) return false;
+    var s = String(ev.t);
+    if (s.slice(0, 10) === dayKey) return true;
+    try { return KL.util.dayKey(new Date(s)) === dayKey; } catch (e) { return false; }
+  }
+  function newLogEvents(bLog, xLog, dayKey, type) {
+    var bSet = {};
+    (Array.isArray(bLog) ? bLog : []).forEach(function (e) { bSet[JSON.stringify(e)] = 1; });
+    var out = [];
+    (Array.isArray(xLog) ? xLog : []).forEach(function (e) {
+      if (e && e.type === type && logDayMatches(e, dayKey) && !bSet[JSON.stringify(e)]) out.push(e);
     });
     return out;
   }
-  function mergeDays3(b, l, r, distinctWork) {
-    b = b || {}; l = l || {}; r = r || {};
+  function addedCategoryItems(b, x, field) {
+    var out = {};
+    if (field === 'steps') {
+      var bl = b.lessons || {}, xl = x.lessons || {};
+      Object.keys(xl).forEach(function (lid) {
+        var bs = (bl[lid] && bl[lid].stepsDone) || [];
+        var xs = (xl[lid] && xl[lid].stepsDone) || [];
+        xs.forEach(function (st) { if (bs.indexOf(st) < 0) out[lid + ':' + st] = 1; });
+      });
+    } else if (field === 'lessons') {
+      var bl2 = b.lessons || {}, xl2 = x.lessons || {};
+      Object.keys(xl2).forEach(function (lid) {
+        if (xl2[lid] && xl2[lid].status === 'done' && !(bl2[lid] && bl2[lid].status === 'done')) out[lid] = 1;
+      });
+    } else if (field === 'reviews') {
+      var bc = b.cards || {}, xc = x.cards || {};
+      Object.keys(xc).forEach(function (cid) {
+        var bs2 = (bc[cid] && bc[cid].seen) || 0, xs2 = (xc[cid] && xc[cid].seen) || 0;
+        if (xs2 > bs2) out[cid] = xs2 - bs2;
+      });
+    }
+    return out;
+  }
+  function mergeDays3(bProf, lProf, rProf) {
+    var b = bProf.days || {}, l = lProf.days || {}, r = rProf.days || {};
     var out = {}, keys = {};
     Object.keys(b).concat(Object.keys(l), Object.keys(r)).forEach(function (k) { keys[k] = 1; });
-    Object.keys(keys).forEach(function (k) {
-      var bv = b[k], lv = l[k], rv = r[k], v;
-      if (same(bv, rv)) v = lv;
-      else if (same(bv, lv)) v = rv;
-      else if (lv && rv && (distinctWork || !same(lv, rv))) v = mergeDay(bv, lv, rv);
-      else v = lv;
-      if (v !== undefined) out[k] = v;
+    var fields = [['steps', 'step'], ['lessons', 'lesson'], ['reviews', 'review']];
+    Object.keys(keys).forEach(function (dayKey) {
+      var bd = b[dayKey], ld = l[dayKey], rd = r[dayKey];
+      if (same(bd, rd)) { if (ld !== undefined) out[dayKey] = clone(ld); return; }
+      if (same(bd, ld)) { if (rd !== undefined) out[dayKey] = clone(rd); return; }
+      var merged = {};
+      fields.forEach(function (pair) {
+        var field = pair[0], logType = pair[1];
+        var bv = (bd && Number(bd[field])) || 0;
+        var lv = (ld && Number(ld[field])) || 0;
+        var rv = (rd && Number(rd[field])) || 0;
+        var lNew = newLogEvents(bProf.log, lProf.log, dayKey, logType);
+        var rNew = newLogEvents(bProf.log, rProf.log, dayKey, logType);
+        if (lNew.length || rNew.length) {
+          var seen = {}, unionCount = 0;
+          lNew.concat(rNew).forEach(function (e) {
+            var s = JSON.stringify(e);
+            if (!seen[s]) { seen[s] = 1; unionCount++; }
+          });
+          var lExtra = Math.max(0, (lv - bv) - lNew.length);
+          var rExtra = Math.max(0, (rv - bv) - rNew.length);
+          merged[field] = Math.max(0, bv + unionCount + Math.max(lExtra, rExtra));
+        } else {
+          var dl = Math.max(0, lv - bv), dr = Math.max(0, rv - bv);
+          if (dl > 0 && dr > 0) {
+            var lAdd = addedCategoryItems(bProf, lProf, field);
+            var rAdd = addedCategoryItems(bProf, rProf, field);
+            var lKeys = Object.keys(lAdd), rKeys = Object.keys(rAdd);
+            var distinctCat = (lKeys.length && rKeys.length && !same(lAdd, rAdd));
+            if (distinctCat || (!lKeys.length && !rKeys.length && lv !== rv)) {
+              merged[field] = bv + dl + dr;
+            } else {
+              merged[field] = Math.max(lv, rv);
+            }
+          } else {
+            merged[field] = bv + dl + dr;
+          }
+        }
+      });
+      out[dayKey] = merged;
     });
     return out;
   }
@@ -194,13 +256,9 @@
     out.name = choose3(b.name, l.name, r.name);
     out.avatar = choose3(b.avatar, l.avatar, r.avatar);
     out.unlockAll = choose3(b.unlockAll, l.unlockAll, r.unlockAll);
-    var bWork = { lessons: b.lessons, cards: b.cards, log: b.log, today: b.today, mock: b.mock, drill: b.drill };
-    var lWork = { lessons: l.lessons, cards: l.cards, log: l.log, today: l.today, mock: l.mock, drill: l.drill };
-    var rWork = { lessons: r.lessons, cards: r.cards, log: r.log, today: r.today, mock: r.mock, drill: r.drill };
-    var distinctWork = !same(bWork, lWork) && !same(bWork, rWork) && !same(lWork, rWork);
     out.lessons = mergeMap3(b.lessons, l.lessons, r.lessons, function (bl, ll, rl) { return mergeLessonRec(bl, ll, rl); });
     out.cards = mergeMap3(b.cards, l.cards, r.cards);
-    out.days = mergeDays3(b.days, l.days, r.days, distinctWork);
+    out.days = mergeDays3(b, l, r);
     out.log = mergeAppendList(b.log, l.log, r.log, LOG_MAX);
     out.mistakes = mergeAppendList(b.mistakes, l.mistakes, r.mistakes, 800);
     ['badges', 'guard', 'pending', 'drill', 'mock'].forEach(function (k) {
@@ -286,15 +344,26 @@
       });
     },
 
-    /** Merge incoming disk snapshot from another tab without writing back (no loop) and without switching this tab's profile. */
+    /** Merge incoming disk snapshot from another tab without writing back (no loop) and without switching this tab's profile.
+     *  Trusts the actual current disk value over stale delayed storage events (works even when device clock moves backward). */
     _syncFromRaw: function (raw) {
-      if (!raw || !store.state || raw === store._lastRaw) return false;
+      if (!raw || !store.state) return false;
+      var be = store._backend();
+      var diskRaw = null;
+      if (be) { try { diskRaw = be.getItem(KEY); } catch (e) { diskRaw = null; } }
+      var effective = raw;
+      if (diskRaw) {
+        if (raw !== diskRaw) {
+          if (diskRaw === store._lastRaw) return false;
+          effective = diskRaw;
+        }
+      }
+      if (effective === store._lastRaw) return false;
       var remote;
-      try { remote = normalize(JSON.parse(raw)); } catch (e) { return false; }
-      if (store._lastDiskAt && remote.updatedAt && String(remote.updatedAt) < String(store._lastDiskAt)) return false;
+      try { remote = normalize(JSON.parse(effective)); } catch (e) { return false; }
       var merged = mergeStates(store._baseline, store.state, remote, store._tabActive);
       store._applyInPlace(merged);
-      store._lastRaw = raw;
+      store._lastRaw = effective;
       store._lastDiskAt = remote.updatedAt || store._lastDiskAt;
       store._baseline = clone(remote);
       return true;
