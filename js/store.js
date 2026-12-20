@@ -303,6 +303,12 @@
       return store.state;
     },
 
+    /** Called by external sync (gold-sync.js) after writing a normalized state directly to storage. */
+    _syncBaseline: function (raw, nextState) {
+      store._lastRaw = raw;
+      if (nextState) store._baseline = clone(nextState);
+    },
+
     save: function () {
       if (!store.state) return false;
       store._tabActive = store.state.settings.activeProfile;

@@ -41,7 +41,8 @@ const FLOWS = [
   ['exams-drills-lazy', 'đề thi & bộ luyện B6: nạp theo nhu cầu (28 đề + 45 bộ luyện), tải lại giữa đề, ?load=eager'],
   ['lessons-lazy', 'bài học B7b: mặc định B7a, cờ ?load=lazy (file:// + HTTP), mất mạng/thử lại, đổi hồ sơ giữa lúc tải'],
   ['resilience-b7b', '12 kịch bản bảo vệ dữ liệu & tiến độ dưới ?load=lazy (2 máy, đổi máy, mất mạng, tải lỗi, kl.v1 cũ, sao lưu)'],
-  ['two-tab-sync', 'hai tab cùng trình duyệt không reload: gộp 3 chiều, giữ hồ sơ riêng, chống lặp và fallback file://']
+  ['two-tab-sync', 'hai tab cùng trình duyệt không reload: gộp 3 chiều, giữ hồ sơ riêng, chống lặp và fallback file://'],
+  ['two-device-sync', 'hai thiết bị: gộp today.labs/bài học, lệch đồng hồ, xung đột giữ 2 bản, resetLesson và đăng xuất giữa lúc đồng bộ']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });

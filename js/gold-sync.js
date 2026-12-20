@@ -260,7 +260,31 @@
     });
     PROGRESS_FIELDS.forEach(function(k){
       if (k==='log'||k==='mistakes') return;
-      if (['lessons','cards','days','badges','guard','pending','drill','mock','today'].includes(k)) {
+      if (k==='today') {
+        var bt = before.today || {}, lt = local.today || {}, rt = remote.today || {};
+        if (lt.labs && rt.labs && !same(bt.labs, lt.labs) && !same(bt.labs, rt.labs)) {
+          var prevChanged = changed;
+          changed = false;
+          var mergedLabs = combine(bt.labs || {}, lt.labs, rt.labs, false);
+          var restToday = combine(
+            Object.assign({}, bt, { labs: null }),
+            Object.assign({}, lt, { labs: null }),
+            Object.assign({}, rt, { labs: null }),
+            false
+          );
+          if (!changed) {
+            restToday.labs = mergedLabs;
+            out.today = restToday;
+            changed = prevChanged;
+          } else {
+            changed = true;
+          }
+        } else {
+          out.today = combine(bt, lt, rt, false);
+        }
+        return;
+      }
+      if (['lessons','cards','days','badges','guard','pending','drill','mock'].includes(k)) {
         out[k]=combine(before[k],local[k],remote[k],k==='days' && separateLogs);
       } else out[k]=choose(before[k],local[k],remote[k]);
     });
@@ -372,7 +396,18 @@
           var common = stamp.baseline;
           if (!common && stamp.hash && await fingerprint(remoteText) === stamp.hash) common = remoteData;
           merged = mergeProgress(common, JSON.parse(localText), remoteData);
-          if (!merged) { paint('conflict'); return; }
+          if (!merged) {
+            try {
+              storage.setItem(base + '.server', JSON.stringify(remote));
+              storage.setItem(base + '.conflict', JSON.stringify({
+                at: KL.now().toISOString(), profileId: profileId,
+                localRevision: stamp.revision, serverRevision: remote.revision,
+                note: { vi: 'Hai máy cùng sửa chung một mục khi ngoại tuyến. Cả hai bản đã được giữ an toàn cho bố mẹ kiểm tra.', en: 'Both devices edited the same item offline. Both copies are kept safely for parents to review.' }
+              }));
+            } catch (e) { /* ignore quota */ }
+            paint('conflict');
+            return;
+          }
           keepLocal = JSON.stringify(merged) === localText;
         }
         if (keepLocal && remoteData) {
@@ -386,7 +421,10 @@
             revision: remote.revision, profile: local,
             summary: KL.gold.snapshot().profiles.find(function (item) { return item.id === profileId; })
           }));
+          var curAfterKeep = connected();
+          if (!curAfterKeep || curAfterKeep.profile !== profileId || curAfterKeep.kidToken !== settings.kidToken) return;
           remember(storage,base,kept.revision,hash,JSON.parse(localText));
+          try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
           paint('saved');
           return;
         }
@@ -407,9 +445,12 @@
               JSON.stringify(profileData(KL.store.profile(profileId))) !== localText) { again = true; return; }
           // Save the combined copy before advancing the base. A failed write must not mark a newer revision as received.
           next.updatedAt = KL.now().toISOString();
-          storage.setItem(KL.store.KEY, JSON.stringify(next));
+          var nextRaw = JSON.stringify(next);
+          storage.setItem(KL.store.KEY, nextRaw);
           KL.store.state = next;
+          if (KL.store._syncBaseline) KL.store._syncBaseline(nextRaw, next);
           remember(storage,base,remote.revision,receivedHash,uploadMerge ? remoteData : profileData(next.profiles[profileId]));
+          try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
           if (!options.boot) KL.app.route();
           if (uploadMerge) { again=true; paint('sync'); return; }
           paint('saved');
@@ -423,7 +464,10 @@
           var saved = await request(settings.origin, path, settings.kidToken, JSON.stringify({
             revision: stamp.revision, profile: JSON.parse(localText), summary: summary
           }));
+          var curAfterSave = connected();
+          if (!curAfterSave || curAfterSave.profile !== profileId || curAfterSave.kidToken !== settings.kidToken) return;
           remember(storage,base,saved.revision,hash,JSON.parse(localText));
+          try { storage.removeItem(base + '.conflict'); } catch (e) { /* ignore */ }
         }
         paint('saved');
       } catch (error) {
@@ -580,7 +624,7 @@
     return mirroring;
   }
 
-  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, onOpen: function () {
+  KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, syncNow: function (opts) { return syncProgress(opts); }, onOpen: function () {
     return syncProgress({ boot: true }).then(function () { return mirror(true); });
   } };
   KL.store.onChange(schedule);
