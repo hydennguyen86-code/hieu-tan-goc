@@ -303,7 +303,7 @@
             text: q('Tần số Hz quyết định độ cao của âm (thang ms).', 'Frequency in Hz determines pitch (millisecond scale).')
           },
           {
-            svg: kpSvg('BPM và Hz độc lập nhau', 'BPM and Hz are independent', 'Thang s cho nhịp, thang ms cho sóng', 's scale: beats · ms scale: waves', '#dcfce7', '#15803d'),
+            svg: kpSvg('BPM và Hz độc lập nhau', 'BPM and Hz are independent', 'Nhịp: giây · Sóng: ms', 'Beats: s · Waves: ms', '#dcfce7', '#15803d'),
             alt: q('Tốc độ phách BPM và tần số Hz độc lập nhau; tăng nhịp không làm tăng cao độ.', 'Tempo BPM and frequency Hz are independent; faster tempo does not raise pitch.'),
             text: q('Mỗi đại lượng đọc trên thang thời gian riêng.', 'Read each quantity on its own time scale.')
           }
