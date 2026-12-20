@@ -100,6 +100,133 @@
     return out;
   }
 
+  /* ---------- Cross-tab 3-way merge & synchronization (D6.1) ---------- */
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function choose3(b, l, r) {
+    if (same(l, r) || same(b, r)) return l;
+    if (same(b, l)) return r;
+    return l;
+  }
+  function mergeMap3(b, l, r, nested) {
+    b = b || {}; l = l || {}; r = r || {};
+    var out = {}, keys = {};
+    Object.keys(b).concat(Object.keys(l), Object.keys(r)).forEach(function (k) { keys[k] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      var bv = b[k], lv = l[k], rv = r[k], v;
+      if (same(lv, rv) || same(bv, rv)) v = lv;
+      else if (same(bv, lv)) v = rv;
+      else if (nested && lv && rv && typeof lv === 'object' && typeof rv === 'object' && !Array.isArray(lv) && !Array.isArray(rv)) {
+        v = nested(bv || {}, lv, rv, k);
+      } else v = lv;
+      if (v !== undefined) out[k] = v;
+    });
+    return out;
+  }
+  var STATUS_RANK = { 'new': 0, in_progress: 1, done: 2 };
+  function mergeLessonRec(b, l, r) {
+    b = b || newLessonRec();
+    var out = clone(l);
+    // stepsDone: union when both progressed, preserving canonical order
+    var stepSet = {}, mergedSteps = [];
+    (l.stepsDone || []).concat(r.stepsDone || []).forEach(function (s) {
+      if (!stepSet[s]) { stepSet[s] = 1; mergedSteps.push(s); }
+    });
+    if (Array.isArray(KL.STEPS)) {
+      mergedSteps.sort(function (a, c) {
+        var ia = KL.STEPS.indexOf(a), ic = KL.STEPS.indexOf(c);
+        return (ia < 0 ? 99 : ia) - (ic < 0 ? 99 : ic);
+      });
+    }
+    out.stepsDone = mergedSteps;
+    ['answers', 'history', 'checks', 'tasks'].forEach(function (k) {
+      out[k] = mergeMap3(b[k], l[k], r[k]);
+    });
+    out.hook = choose3(b.hook, l.hook, r.hook);
+    var ls = STATUS_RANK[l.status] || 0, rs = STATUS_RANK[r.status] || 0;
+    out.status = rs > ls ? r.status : l.status;
+    out.passed = !!(l.passed || r.passed);
+    out.best = Math.max(Number(l.best) || 0, Number(r.best) || 0);
+    return out;
+  }
+  function mergeDay(b, l, r) {
+    b = b || {};
+    var out = {};
+    ['steps', 'lessons', 'reviews'].forEach(function (k) {
+      var bv = Number(b[k]) || 0, lv = Number(l[k]) || 0, rv = Number(r[k]) || 0;
+      out[k] = Math.max(0, bv + Math.max(0, lv - bv) + Math.max(0, rv - bv));
+    });
+    return out;
+  }
+  function mergeAppendList(b, l, r, cap) {
+    b = Array.isArray(b) ? b : [];
+    l = Array.isArray(l) ? l : [];
+    r = Array.isArray(r) ? r : [];
+    if (same(l, r) || same(b, r)) return l.slice(-cap);
+    if (same(b, l)) return r.slice(-cap);
+    var out = l.slice(), seen = {};
+    out.forEach(function (x) { seen[JSON.stringify(x)] = 1; });
+    r.forEach(function (x) {
+      var s = JSON.stringify(x);
+      if (!seen[s]) { seen[s] = 1; out.push(x); }
+    });
+    out.sort(function (a, c) { return String((a && a.t) || '').localeCompare(String((c && c.t) || '')); });
+    return out.slice(-cap);
+  }
+  function mergeProfile(b, l, r) {
+    if (same(l, r) || same(b, r)) return clone(l);
+    if (same(b, l)) return clone(r);
+    var out = clone(l);
+    out.name = choose3(b.name, l.name, r.name);
+    out.avatar = choose3(b.avatar, l.avatar, r.avatar);
+    out.unlockAll = choose3(b.unlockAll, l.unlockAll, r.unlockAll);
+    out.lessons = mergeMap3(b.lessons, l.lessons, r.lessons, function (bl, ll, rl) { return mergeLessonRec(bl, ll, rl); });
+    out.cards = mergeMap3(b.cards, l.cards, r.cards);
+    out.days = mergeMap3(b.days, l.days, r.days, function (bd, ld, rd) { return mergeDay(bd, ld, rd); });
+    out.log = mergeAppendList(b.log, l.log, r.log, LOG_MAX);
+    out.mistakes = mergeAppendList(b.mistakes, l.mistakes, r.mistakes, 800);
+    ['badges', 'guard', 'pending', 'drill', 'mock'].forEach(function (k) {
+      out[k] = mergeMap3(b[k], l[k], r[k]);
+    });
+    out.today = mergeMap3(b.today, l.today, r.today, function (bt, lt, rt, k) {
+      return k === 'labs' ? mergeMap3(bt, lt, rt) : lt;
+    });
+    return out;
+  }
+  /** 3-way merge of two kl.v1 states; always keeps this tab's own activeProfile. */
+  function mergeStates(base, local, remote, tabActive) {
+    if (!base) return clone(local);
+    var out = clone(local);
+    out.createdAt = local.createdAt || remote.createdAt;
+    out.updatedAt = nowIso();
+    var pKeys = {};
+    Object.keys(base.profiles || {}).concat(Object.keys(local.profiles || {}), Object.keys(remote.profiles || {})).forEach(function (k) { pKeys[k] = 1; });
+    out.profiles = {};
+    Object.keys(pKeys).forEach(function (pid) {
+      var bp = base.profiles && base.profiles[pid];
+      var lp = local.profiles && local.profiles[pid];
+      var rp = remote.profiles && remote.profiles[pid];
+      var merged;
+      if (same(lp, rp) || same(bp, rp)) merged = lp ? clone(lp) : undefined;
+      else if (same(bp, lp)) merged = rp ? clone(rp) : undefined;
+      else if (lp && rp) merged = mergeProfile(bp || newProfile(pid, lp.name, lp.grade, lp.avatar), lp, rp);
+      else merged = lp ? clone(lp) : (rp ? clone(rp) : undefined);
+      if (merged) out.profiles[pid] = merged;
+    });
+    var bs = base.settings || {}, ls = local.settings || {}, rs = remote.settings || {};
+    out.settings = {
+      lang: choose3(bs.lang, ls.lang, rs.lang),
+      activeProfile: (tabActive && out.profiles[tabActive]) ? tabActive : (ls.activeProfile && out.profiles[ls.activeProfile] ? ls.activeProfile : null),
+      langBy: mergeMap3(bs.langBy, ls.langBy, rs.langBy),
+      soundBy: mergeMap3(bs.soundBy, ls.soundBy, rs.soundBy)
+    };
+    out.rivals = mergeMap3(base.rivals, local.rivals, remote.rivals);
+    return out;
+  }
+
+  var TAB_ID = 't-' + Math.random().toString(36).slice(2, 10);
+  var bc = null;
+
   var store = {
     KEY: KEY, SCHEMA: SCHEMA,
     state: null,
@@ -111,10 +238,45 @@
     /** Injectable for tests: anything with getItem/setItem. Defaults to window.localStorage. */
     backend: null,
     _listeners: [],
+    _baseline: null,
+    _lastRaw: null,
+    _tabActive: null,
+    _skipNextMerge: false,
 
     _backend: function () {
       if (store.backend) return store.backend;
       try { return root.localStorage || null; } catch (e) { return null; }
+    },
+
+    _applyInPlace: function (merged) {
+      if (!store.state) { store.state = merged; return; }
+      store.state.createdAt = merged.createdAt;
+      store.state.updatedAt = merged.updatedAt;
+      store.state.settings = merged.settings;
+      store.state.rivals = merged.rivals;
+      var curP = store.state.profiles || {};
+      Object.keys(curP).forEach(function (pid) { if (!merged.profiles[pid]) delete curP[pid]; });
+      Object.keys(merged.profiles).forEach(function (pid) {
+        if (curP[pid]) {
+          var dst = curP[pid], src = merged.profiles[pid];
+          Object.keys(dst).forEach(function (k) { if (!(k in src)) delete dst[k]; });
+          Object.keys(src).forEach(function (k) { dst[k] = src[k]; });
+        } else {
+          curP[pid] = merged.profiles[pid];
+        }
+      });
+    },
+
+    /** Merge incoming disk snapshot from another tab without writing back (no loop) and without switching this tab's profile. */
+    _syncFromRaw: function (raw) {
+      if (!raw || !store.state || raw === store._lastRaw) return false;
+      var remote;
+      try { remote = normalize(JSON.parse(raw)); } catch (e) { return false; }
+      var merged = mergeStates(store._baseline, store.state, remote, store._tabActive);
+      store._applyInPlace(merged);
+      store._lastRaw = raw;
+      store._baseline = clone(remote);
+      return true;
     },
 
     load: function () {
@@ -135,15 +297,37 @@
       } else {
         store.state = defaultState();
       }
+      store._tabActive = store.state.settings.activeProfile;
+      store._lastRaw = raw;
+      store._baseline = clone(store.state);
       return store.state;
     },
 
     save: function () {
       if (!store.state) return false;
-      store.state.updatedAt = nowIso();
+      store._tabActive = store.state.settings.activeProfile;
       var be = store._backend(), ok = false;
+      // Pre-save merge against latest disk: protects against stale overwrite even on file:// where storage events may not fire!
+      if (be && !store._skipNextMerge && store._baseline) {
+        try {
+          var diskRaw = be.getItem(KEY);
+          if (diskRaw && diskRaw !== store._lastRaw) {
+            var disk = normalize(JSON.parse(diskRaw));
+            var merged = mergeStates(store._baseline, store.state, disk, store._tabActive);
+            store._applyInPlace(merged);
+          }
+        } catch (e) { /* ignore unreadable disk; proceed with local save */ }
+      }
+      store._skipNextMerge = false;
+      store.state.updatedAt = nowIso();
+      var serialized = JSON.stringify(store.state);
       if (be) {
-        try { be.setItem(KEY, JSON.stringify(store.state)); ok = true; } catch (e) { ok = false; }
+        try { be.setItem(KEY, serialized); ok = true; } catch (e) { ok = false; }
+      }
+      if (ok) {
+        store._lastRaw = serialized;
+        store._baseline = clone(store.state);
+        if (bc) { try { bc.postMessage({ tabId: TAB_ID, at: store.state.updatedAt }); } catch (e) { /* ignore */ } }
       }
       store.persistent = ok;
       store._listeners.slice().forEach(function (fn) { try { fn(store.state); } catch (e) { /* ignore */ } });
@@ -264,13 +448,32 @@
       try { parsed = JSON.parse(text); } catch (e) { throw new Error('not valid JSON'); }
       var next = normalize(parsed);
       store.state = next;
+      store._tabActive = next.settings.activeProfile;
+      store._skipNextMerge = true;
       store.save();
       return next;
     },
 
     normalize: normalize,
-    defaultState: defaultState
+    defaultState: defaultState,
+    _mergeStates: mergeStates
   };
+
+  if (root.addEventListener && root.location && root.location.protocol !== 'about:') {
+    root.addEventListener('storage', function (ev) {
+      if (ev && ev.key === KEY && ev.newValue) store._syncFromRaw(ev.newValue);
+    });
+    if (typeof root.BroadcastChannel === 'function' && root.location.protocol !== 'file:') {
+      try {
+        bc = new root.BroadcastChannel('kl.v1.sync');
+        bc.onmessage = function (ev) {
+          if (!ev || !ev.data || ev.data.tabId === TAB_ID) return;
+          var be = store._backend();
+          if (be) { try { store._syncFromRaw(be.getItem(KEY)); } catch (e) { /* ignore */ } }
+        };
+      } catch (e) { bc = null; }
+    }
+  }
 
   KL.store = store;
 })(typeof window !== 'undefined' ? window : globalThis);
