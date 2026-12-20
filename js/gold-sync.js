@@ -524,7 +524,7 @@
     }
   };
 
-  KL.store.onChange(function () { if (connected()) scheduleProgress(); });
+  KL.store.onChange(function (_, meta) { if (meta && meta.remoteTab) return; if (connected()) scheduleProgress(); });
   root.addEventListener('online', function () { scheduleProgress(0); });
   root.addEventListener('focus', function () { scheduleProgress(0); });
   root.document.addEventListener('visibilitychange', function () {
@@ -585,7 +585,7 @@
   KL.goldSync = { panel: panel, mirror: mirror, mergeProgress: mergeProgress, onOpen: function () {
     return syncProgress({ boot: true }).then(function () { return mirror(true); });
   } };
-  KL.store.onChange(schedule);
+  KL.store.onChange(function (_, meta) { if (meta && meta.remoteTab) return; schedule(); });
   root.addEventListener('online', schedule);
   root.addEventListener('pageshow', schedule);
   root.setInterval(function () { if (!root.document.hidden) schedule(); }, 20000);
