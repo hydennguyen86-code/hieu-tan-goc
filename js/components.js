@@ -134,9 +134,14 @@
     mounted.push(entry);
     return inst;
   }
+  /** Register a cleanup function (listener, ResizeObserver, etc.) to run before the next view change. */
+  function onUnmount(fn) {
+    if (typeof fn === 'function') mounted.push({ destroy: fn });
+  }
   /** Called by the router before every view change. */
   function destroyWidgets() {
-    mounted.splice(0).forEach(function (m) { m.destroy(); });
+    mounted.splice(0).forEach(function (m) { try { m.destroy(); } catch (e) { /* ignore */ } });
+    if (KL.speak && KL.speak.stop) { try { KL.speak.stop(); } catch (e) { /* ignore */ } }
   }
 
   /** Figure = { svg | widget, props?, alt, caption? } */
@@ -204,7 +209,9 @@
       }, 12000);
     }
     var openBtn = button(t('phetOpen'), { kind: 'primary', icon: 'play', act: 'phet-open', onClick: open });
-    root.addEventListener('offline', function () { if (stage.isConnected && stage.firstChild) showOffline(); });
+    var onOff = function () { if (stage.isConnected && stage.firstChild) showOffline(); };
+    root.addEventListener('offline', onOff);
+    onUnmount(function () { root.removeEventListener('offline', onOff); if (timer) root.clearTimeout(timer); });
     return h('section.phet', null, [
       h('div.phet-head', null, [bi(t('phetTitle'), 'h3'), bi(spec.title, 'p', 'phet-name')]),
       bi(spec.task, 'p'),
@@ -257,7 +264,9 @@
     try { // start the reading clock when the question actually scrolls into view
       var io = new root.IntersectionObserver(function (es) { if (es[0].isIntersecting) { shownAt = Date.now(); io.disconnect(); } }, { threshold: 0.4 });
       io.observe(root_);
+      onUnmount(function () { io.disconnect(); });
     } catch (e) { /* older browsers: clock starts at render */ }
+    onUnmount(function () { timers.splice(0).forEach(function (id) { root.clearTimeout(id); }); });
 
     function persist() { if (track) KL.store.save(); }
     function setLocked(v) { locked = v; root_.setAttribute('data-locked', v ? '1' : '0'); }
@@ -837,7 +846,7 @@
   }
 
   KL.ui = { openPoints: openPoints, addStyle: addStyle, h: h, add: add, bi: bi, clear: clear, icon: icon, pageBanner: pageBanner, button: button, callout: callout, figure: figure,
-    mountWidget: mountWidget, destroyWidgets: destroyWidgets, videoCard: videoCard, videoList: videoList,
+    mountWidget: mountWidget, onUnmount: onUnmount, destroyWidgets: destroyWidgets, videoCard: videoCard, videoList: videoList,
     phet: phet, phetUrl: phetUrl, question: question, flipCard: flipCard, ratingBar: ratingBar, speakBtn: speakBtn, optBody: optBody,
     termTable: termTable, statusChip: statusChip, toast: toast, feedback: fb };
 })(typeof window !== 'undefined' ? window : globalThis);

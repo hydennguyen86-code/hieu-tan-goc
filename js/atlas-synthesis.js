@@ -666,9 +666,13 @@
           'm-4 -5l4 5 4 -5');
       });
     }
-    var observer=new ResizeObserver(draw);
+    var observer=new ResizeObserver(function(){
+      if(!grid.isConnected){ observer.disconnect(); return; }
+      draw();
+    });
     observer.observe(grid);
     Array.from(grid.children).slice(1).forEach(function(el){observer.observe(el);});
+    if(ui.onUnmount) ui.onUnmount(function(){ observer.disconnect(); });
     var guide=bi(B('Chạm vào lời nối để làm nổi hai ý. Chọn ô màu để mở bài.','Tap a link phrase to highlight both ideas. Select a coloured box to open a lesson.'),'p','syn-guide');
     var recall=h('button.syn-recall-btn',{type:'button','aria-pressed':'false',onclick:function(){
       var hidden=grid.classList.toggle('syn-recall');
