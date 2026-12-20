@@ -506,9 +506,20 @@
     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('aria-hidden','true');
     var grid=h('div.syn-grid',null,[svg]), marked=false;
+    var activeP = KL.store && KL.store.active ? KL.store.active() : null;
+    function liveChip(lessonId) {
+      if (!activeP || !KL.mastery) return null;
+      var st = KL.mastery.state(activeP, lessonId);
+      var lbl = st === 'mastered' ? B('🔵 Còn nhớ sau ôn', '🔵 Remembered')
+        : st === 'passed' ? B('🟢 Đã tự làm được', '🟢 Solid')
+        : st === 'needs-work' ? B('🔴 Cần luyện thêm', '🔴 Needs practice')
+        : st === 'started' ? B('🟡 Đang khám phá', '🟡 Exploring')
+        : B('⚪ Chưa học', '⚪ Not started');
+      return bi(lbl, 'span', 'syn-live-state');
+    }
     data.nodes.forEach(function (n) {
       var badge=n[4] && (typeof n[4]==='string' ? h('span.syn-symbol',{text:n[4]}) : bi(n[4],'span','syn-symbol'));
-      var link=h('a.syn-node.'+n[2],{href:'#/lesson/'+n[1], 'data-concept':n[0]},[sketch(kind,n[0]),badge,bi(n[3],'strong')]);
+      var link=h('a.syn-node.'+n[2],{href:'#/lesson/'+n[1], 'data-concept':n[0]},[sketch(kind,n[0]),badge,bi(n[3],'strong'),liveChip(n[1])]);
       if(current===n[1]) {
         link.removeAttribute('href');
         link.setAttribute('aria-current','true');

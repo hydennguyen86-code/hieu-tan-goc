@@ -182,9 +182,11 @@
     if (!why) { why = noteBetween(a.lesson, b.lesson); source = why ? { lesson: a.lesson, link: b.lesson } : null; }
     if (!why && e.proof) { why = e.why; source = { proof: e.proof }; }
     if (!why) return null;
-    return { to: a.id, from: b.id, kind: kind, why: why, source: source, toSkill: a, fromSkill: b,
-      crossGrade: (KL.nodes[a.lesson] || {}).grade !== (KL.nodes[b.lesson] || {}).grade,
-      crossSubject: (KL.nodes[a.lesson] || {}).subject !== (KL.nodes[b.lesson] || {}).subject };
+    var crossGrade = (KL.nodes[a.lesson] || {}).grade !== (KL.nodes[b.lesson] || {}).grade;
+    var crossSubject = (KL.nodes[a.lesson] || {}).subject !== (KL.nodes[b.lesson] || {}).subject;
+    var role = kind === 'needs' ? 'needs' : crossSubject ? 'cross' : 'support';
+    return { to: a.id, from: b.id, kind: kind, role: role, why: why, source: source, toSkill: a, fromSkill: b,
+      crossGrade: crossGrade, crossSubject: crossSubject };
   }
   var cache = null;
   function all() {

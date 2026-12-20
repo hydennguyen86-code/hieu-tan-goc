@@ -83,31 +83,63 @@
         go(sid)
       ]);
     }
+    function fmtShort(iso) { if (!iso) return ''; var d = new Date(iso); return d.getDate() + '/' + (d.getMonth() + 1); }
+    function labFor(s) {
+      if (!KL.labs || !KL.mastery.isUnlocked(p, s.lesson)) return null;
+      var all = KL.labs.all ? KL.labs.all() : [];
+      return all.filter(function (x) { return x.skill === s.id && x.kind !== 'teacher'; })[0]
+        || (KL.labs.forLesson ? KL.labs.forLesson(s.lesson)[0] : null) || null;
+    }
+    function evidenceLine(sid) {
+      var tr = G.trace(p, sid);
+      if (!tr.n && !tr.blanks) return h('p.muted.small.web-evidence', { 'data-evidence': sid }, label('Chưa có câu trả lời nào.', 'No answers recorded yet.', 'span'));
+      var vi = [tr.n + ' câu (gần nhất ' + fmtShort(tr.lastAt) + ')'], en = [tr.n + ' answers (last ' + fmtShort(tr.lastAt) + ')'];
+      if (tr.recheck && tr.recheck.at) {
+        vi.push('ôn lại ngày ' + fmtShort(tr.recheck.at) + ': ' + (tr.recheck.ok ? 'vẫn đúng' : 'còn sai'));
+        en.push('re-checked ' + fmtShort(tr.recheck.at) + ': ' + (tr.recheck.ok ? 'still right' : 'still wrong'));
+      } else {
+        var fu = ((p.today && p.today.followups) || []).filter(function (x) { return x.skill === sid && !x.result; }).pop();
+        if (fu) { vi.push('hẹn ôn lại ngày ' + fmtShort(fu.dueAt)); en.push('re-check booked for ' + fmtShort(fu.dueAt)); }
+      }
+      return h('p.muted.small.web-evidence', { 'data-evidence': sid }, bi({ vi: 'Bằng chứng: ' + vi.join(' · '), en: 'Evidence: ' + en.join(' · ') }, 'span'));
+    }
+    function actionsOf(s) {
+      var lab = labFor(s), lid = lab ? (lab.id || lab.lesson) : null;
+      return h('div.row.web-actions', null, [
+        go(s.id),
+        KL.mastery.isUnlocked(p, s.lesson) ? h('a.btn.btn-small.btn-ghost', { href: '#/lesson/' + s.lesson + '/why', 'data-act': 'web-relearn', 'data-skill': s.id }, [ui.icon('bulb', 16), label('Xem bài giảng', 'Relearn')]) : null,
+        lab ? h('a.btn.btn-small.btn-ghost', { href: '#/explore/' + lid, 'data-act': 'web-lab', 'data-lab': lid }, [ui.icon('play', 16), label('Mở mô hình', 'Open model')]) : null
+      ]);
+    }
     return h('section.atlas-group.skill-web', { 'data-skill-web': id, 'data-profile': p.id }, [
       label('Kỹ năng của ' + p.name + ' trong bài này', p.name + "'s skills in this lesson", 'h4'),
       bi({ vi: '↑ bước nền, ↓ phần dùng tiếp. “Cần học trước” là bài tiền đề; “Liên hệ” chỉ là ý dùng chung, không khoá bài.', en: '↑ earlier step, ↓ used next. "Needed first" is a prerequisite lesson; "Related" is a shared idea, never a lock.' }, 'p', 'muted small'),
       skills.map(function (s) {
         var into = G.into(s.id), out = G.outOf(s.id);
         return h('article.web-skill', { 'data-web-skill': s.id }, [
-          h('div.web-head', null, [bi({ vi: s.name.vi.charAt(0).toUpperCase() + s.name.vi.slice(1), en: s.name.en.charAt(0).toUpperCase() + s.name.en.slice(1) }, 'strong'), ' ', V.skillChip(p, s.id), ' ', go(s.id)]),
+          h('div.web-head', null, [bi({ vi: s.name.vi.charAt(0).toUpperCase() + s.name.vi.slice(1), en: s.name.en.charAt(0).toUpperCase() + s.name.en.slice(1) }, 'strong'), ' ', V.skillChip(p, s.id)]),
+          evidenceLine(s.id),
+          actionsOf(s),
           into.length || out.length ? h('ul.web-edges', null, into.map(function (e) { return other(e, e.from, 'in'); }).concat(out.map(function (e) { return other(e, e.to, 'out'); })))
             : bi({ vi: 'Chưa có liên hệ kỹ năng nào được kiểm chứng.', en: 'No checked skill link yet.' }, 'p', 'muted small')
         ]);
       })
     ]);
   }
-  /** Small live summary on a lesson row: how this child's skills of the lesson stand (only when there is evidence). */
+  /** Small live summary on a lesson row: 5 distinct living states (text + icon, never color alone). */
   function skillSummary(p, id) {
     if (!KL.skillGraph) return null;
-    var count = { ok: 0, weak: 0, hint: 0, check: 0 }, any = false;
+    var count = { retained: 0, solid: 0, hint: 0, weak: 0, check: 0 }, any = false;
     KL.today.SKILLS.forEach(function (s) {
       if (s.lesson !== id) return;
       var t = KL.skillGraph.trace(p, s.id);
       if (!t.n && !t.blanks) return;
-      any = true; count[KL.skillGraph.VERDICT[t.kind]]++;
+      any = true;
+      var bucket = t.kind === 'retained' ? 'retained' : t.kind === 'solo' ? 'solid' : KL.skillGraph.VERDICT[t.kind];
+      count[bucket]++;
     });
     if (!any) return null;
-    var parts = [['ok', '🟢', 'vững', 'solid'], ['hint', '🟡', 'sau gợi ý', 'after a hint'], ['weak', '🔴', 'còn sai', 'still wrong'], ['check', '⚪', 'cần kiểm tra', 'to check']]
+    var parts = [['retained', '🔵', 'còn nhớ sau ôn', 'remembered'], ['solid', '🟢', 'tự làm được', 'on their own'], ['hint', '🟡', 'sau gợi ý', 'after a hint'], ['weak', '🔴', 'cần luyện thêm', 'needs practice'], ['check', '⚪', 'cần kiểm tra', 'to check']]
       .filter(function (x) { return count[x[0]]; });
     return h('span.skill-summary', { 'data-skill-summary': id }, bi({ vi: parts.map(function (x) { return x[1] + ' ' + count[x[0]] + ' ' + x[2]; }).join(' · '),
       en: parts.map(function (x) { return x[1] + ' ' + count[x[0]] + ' ' + x[3]; }).join(' · ') }, 'span'));

@@ -30,6 +30,8 @@ const FLOWS = [
   ['arch-guard', 'bảo vệ kiến trúc: dữ liệu cũ kl.v1, khóa câu sai, file:// và đồng bộ today.labs hai máy']
 ,
   ['checkpoint-help', 'điểm nghỉ sau bước 4 và trợ giúp 5 tầng khi làm sai (Toán 3/7)']
+,
+  ['d1-d3', 'nguyên nhân gốc nhiều tầng, bản đồ sống 5 trạng thái và báo cáo tuần bố mẹ']
 ];
 const only = process.argv.slice(2);
 const env = Object.assign({}, process.env, { QUICK: '1' });
