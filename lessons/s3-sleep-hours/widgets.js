@@ -79,43 +79,43 @@
     var readout = ui.h('div', { class: 's3sh-card' });
     var barWrap = ui.h('div', { class: 's3sh-bar' });
 
-    /* Check 1: 21:00 to 6:00 = 9 h */
+    /* Check 1: 20:00 to 7:00 = 11 h */
     var q1Row = ui.h('div', { class: 's3sh-row' });
     var q1Msg = ui.h('div');
-    [9, 15, 6].forEach(function (val) {
+    [11, 13, 7].forEach(function (val) {
       var b = ui.h('button', {
         class: 's3sh-btn', type: 'button', 'data-q1': String(val),
         onclick: function () {
-          var ok = check({ kind: 'hours', bed: 21, wake: 6 }, val);
+          var ok = check({ kind: 'hours', bed: 20, wake: 7 }, val);
           ui.clear(q1Msg);
           if (ok) {
             ctx.done('check-9h');
-            q1Msg.appendChild(ui.bi({ vi: 'Đúng! (24 − 21) + 6 = 9 giờ.', en: 'Right! (24 − 21) + 6 = 9 hours.' }, 'span', 's3sh-ok'));
+            q1Msg.appendChild(ui.bi({ vi: 'Đúng! (24 − 20) + 7 = 11 giờ.', en: 'Right! (24 − 20) + 7 = 11 hours.' }, 'span', 's3sh-ok'));
           } else {
-            q1Msg.appendChild(ui.bi({ vi: 'Nhớ tách qua 24 giờ: 3 + 6 = 9 giờ.', en: 'Split at 24:00: 3 + 6 = 9 hours.' }, 'span', 's3sh-no'));
+            q1Msg.appendChild(ui.bi({ vi: 'Nhớ tách qua 24 giờ: 4 + 7 = 11 giờ.', en: 'Split at 24:00: 4 + 7 = 11 hours.' }, 'span', 's3sh-no'));
           }
         }
       }, [val + ' h']);
       q1Row.appendChild(b);
     });
 
-    /* Check 2: 22:00 to 6:00 (8 h) -> not enough */
+    /* Check 2: 23:00 to 6:00 (7 h) -> not enough */
     var q2Row = ui.h('div', { class: 's3sh-row' });
     var q2Msg = ui.h('div');
     [
-      [false, 'no', { vi: 'Chưa đủ (8 giờ < 9 giờ)', en: 'Not enough (8 h < 9 h)' }],
+      [false, 'no', { vi: 'Chưa đủ (7 giờ < 9 giờ)', en: 'Not enough (7 h < 9 h)' }],
       [true, 'yes', { vi: 'Đủ giấc rồi', en: 'Enough sleep' }]
     ].forEach(function (it) {
       var b = ui.h('button', {
         class: 's3sh-btn', type: 'button', 'data-q2': it[1],
         onclick: function () {
-          var ok = check({ kind: 'enough', bed: 22, wake: 6 }, it[0]);
+          var ok = check({ kind: 'enough', bed: 23, wake: 6 }, it[0]);
           ui.clear(q2Msg);
           if (ok) {
             ctx.done('check-enough');
-            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! 8 giờ chưa đủ mức 9–12 giờ cho tuổi 6–12.', en: 'Exact! 8 hours is below the 9–12 hour range.' }, 'span', 's3sh-ok'));
+            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! 7 giờ chưa đủ mức 9–12 giờ cho tuổi 6–12.', en: 'Exact! 7 hours is below the 9–12 hour range.' }, 'span', 's3sh-ok'));
           } else {
-            q2Msg.appendChild(ui.bi({ vi: '22 giờ đến 6 giờ chỉ có 8 giờ, nhỏ hơn 9 giờ.', en: '22:00 to 6:00 is only 8 hours, under 9.' }, 'span', 's3sh-no'));
+            q2Msg.appendChild(ui.bi({ vi: '23 giờ đến 6 giờ chỉ có 7 giờ, nhỏ hơn 9 giờ.', en: '23:00 to 6:00 is only 7 hours, under 9.' }, 'span', 's3sh-no'));
           }
         }
       }, [ui.bi(it[2])]);
@@ -128,10 +128,10 @@
     rootEl.appendChild(wakeRow);
     rootEl.appendChild(barWrap);
     rootEl.appendChild(readout);
-    rootEl.appendChild(ui.bi({ vi: '3. Ngủ từ 21:00 đến 6:00 sáng là mấy giờ?', en: '3. How many hours from 21:00 to 6:00 AM?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '3. Ngủ từ 20:00 đến 7:00 sáng là mấy giờ?', en: '3. How many hours from 20:00 to 7:00 AM?' }, 'div'));
     rootEl.appendChild(q1Row);
     rootEl.appendChild(q1Msg);
-    rootEl.appendChild(ui.bi({ vi: '4. Ngủ từ 22:00 đến 6:00 sáng có đủ giấc không?', en: '4. Is sleeping 22:00 to 6:00 AM enough?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '4. Ngủ từ 23:00 đến 6:00 sáng có đủ giấc không?', en: '4. Is sleeping 23:00 to 6:00 AM enough?' }, 'div'));
     rootEl.appendChild(q2Row);
     rootEl.appendChild(q2Msg);
     host.appendChild(rootEl);

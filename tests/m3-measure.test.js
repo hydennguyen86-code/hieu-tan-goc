@@ -123,7 +123,7 @@ test('lesson: has myth callouts about size/weight and reading from 1, and a safe
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 6, idea only; see docs/spec-lop3/m3-measure.md). */
 test('nguồn mở đợt 3: benchmark tiles keep the lesson values, the unit what-if and the milk estimate', () => {
   const L = KL.lessons['m3-measure'], st = L.steps;
-  assert.equal(L.version, 8);
+  assert.equal(L.version, 9);
   const bench = st.why.blocks[st.why.blocks.length - 1];
   assert.equal(bench.type, 'figure');
   assert.equal((bench.svg.match(/class="bench"/g) || []).length, 4);
@@ -144,4 +144,31 @@ test('nguồn mở đợt 3: benchmark tiles keep the lesson values, the unit wh
   assert.ok(2 < 200 && 200 < 500 && 500 < 1000 && 1000 < 20 * 1000);
   assert.match(milk.explain.vi, /\(minh hoạ\)/);
   assert.ok(!/>200 ml</.test(milk.figure.svg), 'the picture does not show the answer');
+});
+
+test('luật 91: chữ trong các ô SVG không tràn chiều rộng khung', () => {
+  const svgs = [];
+  (function walk(o, p) {
+    if (typeof o === 'string' && o.indexOf('<svg') === 0) svgs.push({ p, svg: o });
+    else if (o && typeof o === 'object') Object.keys(o).forEach((k) => walk(o[k], p + '.' + k));
+  })(lesson, 'lesson');
+  const num = (t, k) => { const m2 = new RegExp(k + '="([\\d.]+)"').exec(t); return m2 ? parseFloat(m2[1]) : null; };
+  svgs.forEach(({ p, svg }) => {
+    const rs = (svg.match(/<rect\b[^>]*>/g) || []).map((t) => ({
+      x: num(t, 'x') || 0, y: num(t, 'y') || 0, w: num(t, 'width') || 0, h: num(t, 'height') || 0
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 390);
+    const re = /<text\b([^>]*)>([^<]*)<\/text>/g;
+    let m2;
+    while ((m2 = re.exec(svg)) !== null) {
+      const attrs = m2[1], content = m2[2].trim();
+      if (!content) continue;
+      const x = num(attrs, 'x'), y = num(attrs, 'y'), fs = num(attrs, 'font-size') || 18;
+      if (x === null || y === null) continue;
+      const box = rs.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 8)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!box) continue;
+      const est = content.length * 0.55 * fs;
+      assert.ok(est < box.w - 16, `${p}: "${content}" (${est.toFixed(1)}px) >= ${box.w - 16}px`);
+    }
+  });
 });

@@ -107,10 +107,44 @@ test('s3-climate-temps: widget runs in fake DOM and ticks all 4 explore tasks', 
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-place'] === 'hot')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-place'] === 'cold')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-order'] === 'hot-mild-cold')[0].click();
-  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-diff'] === '26')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-diff'] === '20')[0].click();
 
   assert.equal(done['visit-hot'], true);
   assert.equal(done['visit-cold'], true);
   assert.equal(done['check-order'], true);
   assert.equal(done['check-diff'], true);
+});
+
+test('s3-climate-temps: luật 91 chữ trong khung SVG vừa ô và cỡ chữ VI >= 18', () => {
+  assert.equal(lesson.version, 2);
+  const num = (s, k) => {
+    const mm = s.match(new RegExp(k + '="([\\d.]+)"'));
+    return mm ? +mm[1] : NaN;
+  };
+  const svgs = [];
+  (function walk(o, p) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push({ p, svg: o.svg });
+    Object.keys(o).forEach((k) => { if (k !== 'svg') walk(o[k], p + '.' + k); });
+  })(lesson.steps, 'steps');
+  assert.ok(svgs.length > 0);
+  svgs.forEach(({ p, svg }) => {
+    const boxes = [...svg.matchAll(/<rect\b[^>]*>/g)]
+      .map((r) => ({ x: num(r[0], 'x'), y: num(r[0], 'y'), w: num(r[0], 'width'), h: num(r[0], 'height') }))
+      .filter((b) => b.w >= 80 && b.w < 395 && b.h >= 36);
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = tm[1], txt = tm[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const isEn = /\bclass="[^"]*\ben\b/.test(attrs);
+      const fs = num(attrs, 'font-size');
+      if (!isEn && Number.isFinite(fs)) assert.ok(fs >= 18, p + ' fs ' + fs + ' < 18: ' + txt);
+      const x = num(attrs, 'x'), y = num(attrs, 'y');
+      const host = boxes.filter((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 6)
+        .sort((a, b) => a.w - b.w)[0];
+      if (!host) continue;
+      const mult = isEn ? 0.55 * 0.8 : 0.55;
+      const est = txt.length * mult * (fs || 18);
+      assert.ok(est < host.w - 16, p + ': "' + txt + '" (' + est.toFixed(1) + ') >= ' + (host.w - 16));
+    }
+  });
 });

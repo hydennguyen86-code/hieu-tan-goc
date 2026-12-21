@@ -202,8 +202,8 @@
         var len = model.ruler.objects[st.obj].mm;
         if (!st.fine) {
           var c = model.ruler.cmOnly(len);
-          setMsg({ vi: c === 0 ? 'Thước chỉ có cm nên con chỉ nói được “chưa tới 1 cm”. Hãy bật thước có vạch mm để đo.' : 'Thước chỉ có cm nên con chỉ nói được “hơn ' + c + ' cm, chưa tới ' + (c + 1) + ' cm”. Hãy bật thước có vạch mm để đo.',
-                   en: c === 0 ? 'A cm-only ruler can only say “less than 1 cm”. Switch on the mm marks to measure.' : 'A cm-only ruler can only say “more than ' + c + ' cm, less than ' + (c + 1) + ' cm”. Switch on the mm marks to measure.' });
+          setMsg({ vi: c === 0 ? 'Thước chỉ có vạch cm nên không đọc được vật ngắn hơn 1 cm. Hãy bật thước có vạch mm để đo.' : 'Thước chỉ có cm nên con chỉ ước lượng giữa ' + c + ' cm và ' + (c + 1) + ' cm. Hãy bật thước có vạch mm để đo.',
+                   en: c === 0 ? 'A cm-only ruler cannot read things shorter than 1 cm. Switch on the mm marks to measure.' : 'A cm-only ruler only places it between ' + c + ' cm and ' + (c + 1) + ' cm. Switch on the mm marks to measure.' });
           return;
         }
         var r = model.ruler.check(len, st.start, st.ans);

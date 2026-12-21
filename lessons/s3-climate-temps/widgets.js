@@ -84,8 +84,8 @@
     var q1Row = ui.h('div', { class: 's3ct-row' });
     var q1Msg = ui.h('div');
     [
-      ['hot-mild-cold', { vi: 'Đới nóng → Ôn hoà → Đới lạnh', en: 'Tropical → Temperate → Polar' }],
-      ['cold-mild-hot', { vi: 'Đới lạnh → Ôn hoà → Đới nóng', en: 'Polar → Temperate → Tropical' }]
+      ['hot-mild-cold', { vi: 'A → B → C', en: 'A → B → C' }],
+      ['cold-mild-hot', { vi: 'C → B → A', en: 'C → B → A' }]
     ].forEach(function (it) {
       var b = ui.h('button', {
         class: 's3ct-btn', type: 'button', 'data-order': it[0],
@@ -103,20 +103,20 @@
       q1Row.appendChild(b);
     });
 
-    /* Check 2: diff(hot, cold) = 26 */
+    /* Check 2: diff(30, 10) = 20 */
     var q2Row = ui.h('div', { class: 's3ct-row' });
     var q2Msg = ui.h('div');
-    [26, 38, 14].forEach(function (val) {
+    [20, 40, 10].forEach(function (val) {
       var b = ui.h('button', {
         class: 's3ct-btn', type: 'button', 'data-diff': String(val),
         onclick: function () {
-          var ok = check({ kind: 'diff', a: 'hot', b: 'cold' }, val);
+          var ok = check({ kind: 'diff', a: 30, b: 10 }, val);
           ui.clear(q2Msg);
           if (ok) {
             ctx.done('check-diff');
-            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! 32 − 6 = 26 °C.', en: 'Exact! 32 − 6 = 26 °C.' }, 'span', 's3ct-ok'));
+            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! 30 − 10 = 20 °C.', en: 'Exact! 30 − 10 = 20 °C.' }, 'span', 's3ct-ok'));
           } else {
-            q2Msg.appendChild(ui.bi({ vi: 'Lấy 32 trừ 6 nhé.', en: 'Subtract 6 from 32.' }, 'span', 's3ct-no'));
+            q2Msg.appendChild(ui.bi({ vi: 'Lấy 30 trừ 10 nhé.', en: 'Subtract 10 from 30.' }, 'span', 's3ct-no'));
           }
         }
       }, [val + ' °C']);
@@ -130,7 +130,7 @@
     rootEl.appendChild(ui.bi({ vi: '2. Xếp ba đới từ NÓNG đến LẠNH:', en: '2. Order the three zones from HOTTEST to COLDEST:' }, 'div'));
     rootEl.appendChild(q1Row);
     rootEl.appendChild(q1Msg);
-    rootEl.appendChild(ui.bi({ vi: '3. Đới nóng (32 °C) nóng hơn đới lạnh (6 °C) mấy °C?', en: '3. How many °C hotter is 32 °C than 6 °C?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '3. Nơi 30 °C nóng hơn nơi 10 °C mấy °C?', en: '3. How many °C hotter is 30 °C than 10 °C?' }, 'div'));
     rootEl.appendChild(q2Row);
     rootEl.appendChild(q2Msg);
     host.appendChild(rootEl);

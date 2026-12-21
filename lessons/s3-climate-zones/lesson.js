@@ -176,7 +176,7 @@
   var figMap = (function () {
     var g = { cx: 200, cy: 172, R: 104 }, s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" rx="16" fill="#f8fafc"/>';
     s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M140,250 L104,300"/><path d="M260,250 L296,300"/></g>';
-    s += T(200, 28, 'Trái Đất: 5 đới khí hậu', 'Earth: 5 climate zones', LB(INK));
+    s += T(200, 28, 'Trái Đất: năm đới khí hậu', 'Earth: five climate zones', LB(INK));
     s += D.globe({ cx: g.cx, cy: g.cy, R: g.R, vn: true });
     var c = D.vnCentre(g);
     s += line(c.x + 6, c.y, 322, 104, RED) + T(346, 100, 'Việt Nam', 'Viet Nam', { size: 22, weight: 800, fill: RED });
@@ -189,15 +189,15 @@
     s += cell(12, 470, '#e0f2fe', '#2563eb', D.ice(104, 548, 150) + art('polar-bear', 100, 526, 0.9) + D.snowflake(36, 492, 10) + D.snowflake(176, 496, 10), 'Đới lạnh', 'Cold zone', COLD);
     var gb = { cx: 334, cy: 524, R: 40 };
     s += cell(204, 470, '#fef9c3', '#a16207', D.earth(gb.cx, gb.cy, gb.R, { equator: true }) + D.beamOnGlobe(gb, 0, 7, 214) + D.beamOnGlobe(gb, 50, 7, 214, { patch: '#fdba74' }),
-      'Nắng xiên: lạnh', 'Slanted sun: cold', '#713f12');
+      'Nắng xiên', 'Slanted sun', '#713f12');
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's3-climate-zones',
-    version: 7,
+    version: 8,
     minutes: 20,
-    summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có 5 đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has 5 climate zones.' },
+    summary: { vi: 'Cùng một Mặt Trời, sao xích đạo nóng còn hai cực đầy băng? Trái Đất có năm đới khí hậu.', en: 'Same Sun, so why is the equator hot and the poles icy? The Earth has five climate zones.' },
 
     terms: [
       { vi: 'Trái Đất', en: 'the Earth' },
@@ -237,7 +237,7 @@
         prompt: { vi: 'Vì sao gần hai cực lại lạnh như thế?', en: 'Why is it so cold near the two poles?' },
         options: [
           { text: { vi: 'Hai cực ở xa Mặt Trời hơn nhiều.', en: 'The poles are much further from the Sun.' } },
-          { text: { vi: 'Nắng chiếu xiên, trải rộng ra nên yếu.', en: 'Sunlight comes in slanted, spreads out and gets weak.' } },
+          { text: { vi: 'Nắng chiếu xiên, trải rộng ra nên yếu.', en: 'Slanted sun spreads out, so it is weak.' } },
           { text: { vi: 'Mặt Trời không chiếu tới hai cực.', en: 'The Sun never shines on the poles.' } }
         ],
         answer: 1,
@@ -246,10 +246,10 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Đây là quả địa cầu tô 5 đới khí hậu. Cực Bắc ở trên, cực Nam ở dưới. Đường đỏ nét đứt là xích đạo. Con chơi lần lượt 4 trò ở nút trên cùng nhé.', en: 'This is a globe coloured in the 5 climate zones. The North Pole is at the top, the South Pole at the bottom. The red dashed line is the equator. Play the 4 games with the buttons at the top.' },
+        intro: { vi: 'Đây là quả địa cầu tô các đới khí hậu. Cực Bắc ở trên, cực Nam ở dưới. Đường đỏ nét đứt là xích đạo. Con chơi lần lượt 4 trò ở nút trên cùng nhé.', en: 'This is a globe coloured by climate zones. The North Pole is at the top, the South Pole at the bottom. The red dashed line is the equator. Play the 4 games with the buttons at the top.' },
         widget: 's3-climate-zones/globe',
         tasks: [
-          { id: 'zones', auto: true, text: { vi: 'Trò 1: bấm đủ 5 đới. Đới nào có hai đới giống hệt nhau?', en: 'Game 1: tap all 5 zones. Which kinds of zone come in pairs?' } },
+          { id: 'zones', auto: true, text: { vi: 'Trò 1: bấm đủ các đới trên địa cầu. Loại nào có hai đới giống hệt nhau?', en: 'Game 1: tap every zone on the globe. Which kinds come in pairs?' } },
           { id: 'sun', auto: true, text: { vi: 'Trò 2: đưa chùm nắng từ xích đạo lên gần cực. Vệt nắng dài ra hay ngắn lại?', en: 'Game 2: move the sunbeams from the equator to near a pole. Does the sunny patch get longer or shorter?' } },
           { id: 'home', auto: true, text: { vi: 'Trò 3: đưa 5 con vật về đúng đới của chúng.', en: 'Game 3: take the 5 animals back to their own zones.' } },
           { id: 'vietnam', auto: true, text: { vi: 'Trò 4: Việt Nam ở bán cầu nào, đới nào?', en: 'Game 4: which hemisphere and which zone is Viet Nam in?' } }
@@ -264,7 +264,7 @@
             { svg: picGlobeModel, alt: { vi: 'Bên trái là Trái Đất tròn như quả bóng. Mũi tên chỉ sang quả địa cầu nhỏ đặt trên chân đế.', en: 'On the left, the round Earth like a ball. An arrow points to a small globe on a stand.' },
               text: { vi: 'Trái Đất có dạng hình cầu. Quả địa cầu là mô hình thu nhỏ.', en: 'The Earth is shaped like a ball. A globe is a small model of it.' } },
             { svg: picEquator, alt: { vi: 'Trái Đất có cực Bắc ở trên, cực Nam ở dưới. Đường đỏ nét đứt ở giữa là xích đạo.', en: 'The Earth with the North Pole at the top and the South Pole at the bottom. The red dashed line around the middle is the equator.' },
-              text: { vi: 'Xích đạo là đường tưởng tượng ở giữa, cách đều hai cực.', en: 'The equator is an imaginary line around the middle, halfway between the poles.' } },
+              text: { vi: 'Xích đạo là đường tưởng tượng vòng quanh bụng Trái Đất.', en: 'The equator is an imaginary line circling the waist of the Earth.' } },
             { svg: picHalves, alt: { vi: 'Nửa trên Trái Đất tô xanh là bán cầu Bắc. Nửa dưới tô vàng là bán cầu Nam. Xích đạo ở giữa.', en: 'The top half of the Earth, in blue, is the Northern Hemisphere. The bottom half, in yellow, is the Southern Hemisphere. The equator is between them.' },
               text: { vi: 'Xích đạo chia đôi Trái Đất thành bán cầu Bắc và bán cầu Nam.', en: 'The equator splits the Earth in two: the Northern and the Southern Hemisphere.' } }
           ] },
@@ -284,34 +284,34 @@
             { svg: picThermos, alt: { vi: 'Trái Đất có ba nhiệt kế. Ở cực Bắc và cực Nam, nhiệt kế chỉ thấp vì lạnh. Ở xích đạo, nhiệt kế chỉ cao vì nóng.', en: 'The Earth with three thermometers. At the North and South Poles they read low: cold. At the equator it reads high: hot.' },
               text: { vi: 'Càng gần xích đạo càng nóng. Càng gần hai cực càng lạnh.', en: 'The closer to the equator, the hotter. The closer to the poles, the colder.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Hai cực lạnh vì ở xa Mặt Trời."** Chưa đúng. Mặt Trời rất xa, xích đạo và hai cực cách Mặt Trời gần bằng nhau. Lạnh vì nắng chiếu xiên.', en: '**"The poles are cold because they are far from the Sun."** Not true. The Sun is so far away that the equator and the poles are almost the same distance from it. They are cold because sunlight comes in slanted.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Hai cực lạnh vì ở xa Mặt Trời."** Chưa đúng. Xích đạo và hai cực cách Mặt Trời gần bằng nhau. Cực lạnh vì nắng chiếu xiên.', en: '**"The poles are cold because they are far from the Sun."** Not true. The equator and the poles are about the same distance from the Sun. The poles are cold because the sunlight hits them at a slant.' } },
           { type: 'chain', title: { vi: 'Năm đới khí hậu', en: 'The five climate zones' }, items: [
-            { svg: picZones, alt: { vi: 'Quả địa cầu tô 5 dải màu từ trên xuống: đới lạnh, đới ôn hoà, đới nóng, đới ôn hoà, đới lạnh. Hai nửa giống nhau qua xích đạo.', en: 'A globe in 5 coloured bands from top to bottom: cold, temperate, hot, temperate, cold. The two halves match across the equator.' },
-              text: { vi: 'Trái Đất có 5 đới khí hậu, giống nhau hai bên xích đạo.', en: 'The Earth has 5 climate zones, matching on both sides of the equator.' } },
+            { svg: picZones, alt: { vi: 'Quả địa cầu tô năm dải màu từ trên xuống: đới lạnh, đới ôn hoà, đới nóng, đới ôn hoà, đới lạnh. Hai nửa giống nhau qua xích đạo.', en: 'A globe in five coloured bands from top to bottom: cold, temperate, hot, temperate, cold. The two halves match across the equator.' },
+              text: { vi: 'Trái Đất có năm đới khí hậu, giống nhau hai bên xích đạo.', en: 'The Earth has five climate zones, matching on both sides of the equator.' } },
             { svg: picHot, alt: { vi: 'Dải giữa quả địa cầu tô màu cam là đới nóng. Bên cạnh có cây dừa và con voi.', en: 'The middle band of the globe, in orange, is the hot zone. Next to it are a coconut palm and an elephant.' },
               text: { vi: 'Đới nóng ở giữa, quanh xích đạo. Ở đó nóng quanh năm.', en: 'The hot zone is in the middle, around the equator. It is hot all year.' } },
             { svg: picTemp, alt: { vi: 'Hai dải màu xanh lá trên quả địa cầu là hai đới ôn hoà. Bên cạnh là bốn ô: hoa mùa xuân, nắng mùa hạ, lá đỏ mùa thu, bông tuyết mùa đông.', en: 'The two green bands on the globe are the temperate zones. Next to them are four boxes: spring flowers, summer sun, red autumn leaves, winter snow.' },
               text: { vi: 'Hai đới ôn hoà không quá nóng, không quá lạnh và có bốn mùa.', en: 'Two temperate zones: not too hot, not too cold, with four seasons.' } },
             { svg: picCold, alt: { vi: 'Hai chỏm trên cùng và dưới cùng của quả địa cầu là hai đới lạnh. Bên cạnh là tảng băng, bông tuyết và nhiệt kế chỉ rất thấp.', en: 'The top and bottom caps of the globe are the two cold zones. Next to them are ice, snowflakes and a thermometer reading very low.' },
               text: { vi: 'Hai đới lạnh ở quanh hai cực. Băng tuyết gần như quanh năm.', en: 'The two cold zones are around the poles. Ice and snow almost all year.' } },
-            { svg: picCount, alt: { vi: 'Năm thanh màu xếp chồng: đới lạnh, đới ôn hoà, đới nóng, đới ôn hoà, đới lạnh. Ngoặc gộp lại thành 5 đới.', en: 'Five coloured bars stacked: cold, temperate, hot, temperate, cold. A bracket groups them into 5 zones.' },
-              text: { vi: '1 đới nóng, 2 đới ôn hoà, 2 đới lạnh, tất cả 5 đới.', en: '1 hot zone, 2 temperate zones, 2 cold zones: 5 zones in all.' } }
+            { svg: picCount, alt: { vi: 'Năm thanh màu xếp chồng: đới lạnh, đới ôn hoà, đới nóng, đới ôn hoà, đới lạnh. Ngoặc gộp lại thành năm đới.', en: 'Five coloured bars stacked: cold, temperate, hot, temperate, cold. A bracket groups them into five zones.' },
+              text: { vi: 'Một đới nóng, hai đới ôn hoà, hai đới lạnh: năm đới.', en: 'One hot zone, two temperate zones, and two cold zones: five zones in all.' } }
           ] },
           { type: 'check', question: { id: 'c-count', type: 'mcq',
             prompt: { vi: 'Trên Trái Đất có mấy đới khí hậu?', en: 'How many climate zones are there on the Earth?' },
             options: [
-              { text: { vi: 'Ba đới: nóng, ôn hoà, lạnh.', en: 'Three: hot, temperate, cold.' }, feedback: { vi: 'Có ba loại đới, nhưng đới ôn hoà và đới lạnh mỗi loại có hai, ở hai bán cầu. Nên tất cả là 5 đới.', en: 'There are three kinds, but there are two temperate zones and two cold zones, one in each hemisphere. So there are 5 zones in all.' } },
+              { text: { vi: 'Ba đới: nóng, ôn hoà, lạnh.', en: 'Three: hot, temperate, cold.' }, feedback: { vi: 'Có ba loại đới, nhưng đới ôn hoà và đới lạnh mỗi loại có hai, ở hai bán cầu. Nên tất cả là năm đới.', en: 'There are three kinds, but there are two temperate zones and two cold zones, one in each hemisphere. So there are five zones in all.' } },
               { text: { vi: 'Năm đới, đối xứng qua xích đạo.', en: 'Five, matching across the equator.' }, correct: true, feedback: { vi: 'Đúng. Một đới nóng ở giữa, mỗi bên xích đạo có một đới ôn hoà và một đới lạnh.', en: 'Yes. One hot zone in the middle; on each side of the equator, one temperate zone and one cold zone.' } },
               { text: { vi: 'Hai đới: một nóng, một lạnh.', en: 'Two: one hot, one cold.' }, feedback: { vi: 'Giữa nóng và lạnh còn có đới ôn hoà, không quá nóng, không quá lạnh. Và hai cực đều lạnh.', en: 'Between hot and cold there are temperate zones, not too hot and not too cold. And both poles are cold.' } }
             ],
-            explain: { vi: '1 đới nóng + 2 đới ôn hoà + 2 đới lạnh = 5 đới.', en: '1 hot zone + 2 temperate zones + 2 cold zones = 5 zones.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Chỉ có 3 đới: nóng, ôn hoà, lạnh."** Chưa đủ. Đó là 3 loại. Mỗi bán cầu có một đới ôn hoà, một đới lạnh, nên tất cả là 5 đới.', en: '**"There are only 3 zones: hot, temperate, cold."** Not quite. Those are 3 kinds. Each hemisphere has its own temperate zone and its own cold zone, so there are 5 zones.' } },
+            explain: { vi: 'Một đới nóng, hai đới ôn hoà và hai đới lạnh hợp lại thành năm đới.', en: 'One hot zone, two temperate zones, and two cold zones make five zones.' } } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Chỉ có 3 đới: nóng, ôn hoà, lạnh."** Chưa đủ. Đó là ba loại. Mỗi bán cầu có một đới ôn hoà và một đới lạnh, nên tất cả là năm đới.', en: '**"There are only 3 zones: hot, temperate, cold."** Not quite. Those are three kinds. Each hemisphere has its own temperate zone and its own cold zone, so there are five zones.' } },
           { type: 'chain', title: { vi: 'Con vật, cây cối và Việt Nam', en: 'Animals, plants and Viet Nam' }, items: [
             { svg: picBear, alt: { vi: 'Chỏm trên cùng của quả địa cầu có tô màu. Mũi tên chỉ tới gấu trắng đứng trên tảng băng quanh Bắc Cực.', en: 'The top cap of the globe is coloured. An arrow points to a polar bear standing on ice around the North Pole.' },
               text: { vi: 'Gấu trắng sống ở đới lạnh phía bắc, quanh Bắc Cực.', en: 'Polar bears live in the northern cold zone, around the North Pole.' } },
             { svg: picPenguin, alt: { vi: 'Chỏm dưới cùng của quả địa cầu có tô màu. Mũi tên chỉ tới hai chú chim cánh cụt trên băng quanh Nam Cực.', en: 'The bottom cap of the globe is coloured. An arrow points to two penguins on ice around the South Pole.' },
               text: { vi: 'Chim cánh cụt sống ở phía nam, nhiều nhất quanh Nam Cực.', en: 'Penguins live in the south, most of them around the South Pole.' } },
-            { svg: picVN, alt: { vi: 'Quả địa cầu tô 5 đới. Việt Nam tô đỏ, có vòng tròn đánh dấu, nằm trong dải màu cam của đới nóng, phía trên xích đạo.', en: 'A globe in 5 zones. Viet Nam is red, circled, inside the orange band of the hot zone, above the equator.' },
+            { svg: picVN, alt: { vi: 'Quả địa cầu tô năm đới. Việt Nam tô đỏ, có vòng tròn đánh dấu, nằm trong dải màu cam của đới nóng, phía trên xích đạo.', en: 'A globe in five zones. Viet Nam is red, circled, inside the orange band of the hot zone, above the equator.' },
               text: { vi: 'Việt Nam nằm trong đới nóng, ở bán cầu Bắc.', en: 'Viet Nam is in the hot zone, in the Northern Hemisphere.' } },
             { svg: picHanoi, alt: { vi: 'Mười hai ô cho 12 tháng ở Hà Nội. Tháng 12, 1 và 2 màu xanh là rét. Chín tháng còn lại màu cam là ấm hoặc nóng.', en: 'Twelve boxes for the 12 months in Ha Noi. December, January and February are blue: chilly. The other nine months are orange: warm or hot.' },
               text: { vi: 'Hà Nội chỉ rét vài tháng. Việt Nam vẫn ở đới nóng.', en: 'Ha Noi is chilly for only a few months. Viet Nam is still in the hot zone.' } }
@@ -333,7 +333,7 @@
       summary: {
         links: [{ lesson: 's3-day-night', note: { vi: 'Ôn lại cách Trái Đất tự quay tạo ngày và đêm.', en: 'Review how Earth spinning creates day and night.' } }],
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: quả địa cầu tô 5 đới khí hậu, Việt Nam tô đỏ trong đới nóng. Bốn ô: đới nóng có cây dừa và voi; đới ôn hoà có bốn mùa với cây phong, cây táo; đới lạnh có băng tuyết và gấu trắng; gần cực nắng chiếu xiên.', en: 'Map: a globe in 5 climate zones, Viet Nam in red in the hot zone. Four boxes: the hot zone with a coconut palm and an elephant; the temperate zone with four seasons, a maple and an apple tree; the cold zone with ice, snow and a polar bear; near the poles sunlight is slanted.' },
+          alt: { vi: 'Sơ đồ: quả địa cầu tô năm đới khí hậu, Việt Nam tô đỏ trong đới nóng. Bốn ô: đới nóng có cây dừa và voi; đới ôn hoà có bốn mùa với cây phong, cây táo; đới lạnh có băng tuyết và gấu trắng; gần cực nắng chiếu xiên.', en: 'Map: a globe in five climate zones, Viet Nam in red in the hot zone. Four boxes: the hot zone with a coconut palm and an elephant; the temperate zone with four seasons, a maple and an apple tree; the cold zone with ice, snow and a polar bear; near the poles sunlight is slanted.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: picHalves, alt: { vi: 'Xích đạo chia Trái Đất thành bán cầu Bắc và bán cầu Nam.', en: 'The equator splits the Earth into the Northern and Southern Hemispheres.' },
@@ -519,7 +519,7 @@
    }
   },
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"46\" cy=\"28\" r=\"14\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"42\" cy=\"26\" r=\"1.8\" fill=\"#1e293b\"/><circle cx=\"50\" cy=\"26\" r=\"1.8\" fill=\"#1e293b\"/><path d=\"M42,34 Q46,31 50,34\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><path d=\"M32,54 Q46,42 60,54 Z\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"10\" width=\"224\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"76,26 64,30 76,34\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"188\" y=\"33\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Cực xa Mặt Trời?</text><text class=\"en\" x=\"188\" y=\"55\" text-anchor=\"middle\" font-size=\"17\" fill=\"#ea580c\">Poles far from the Sun?</text></g><circle cx=\"48\" cy=\"124\" r=\"24\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"76\" y1=\"92\" x2=\"206\" y2=\"92\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"212,92 204,96 204,88\" fill=\"#eab308\"/><line x1=\"76\" y1=\"124\" x2=\"188\" y2=\"124\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"194,124 186,128 186,120\" fill=\"#eab308\"/><line x1=\"76\" y1=\"156\" x2=\"206\" y2=\"156\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"212,156 204,160 204,152\" fill=\"#eab308\"/><circle cx=\"264\" cy=\"124\" r=\"54\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"210\" y1=\"124\" x2=\"318\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"264\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Xích đạo</text><text class=\"en\" x=\"264\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Equator</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"46\" cy=\"28\" r=\"14\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"42\" cy=\"26\" r=\"1.8\" fill=\"#1e293b\"/><circle cx=\"50\" cy=\"26\" r=\"1.8\" fill=\"#1e293b\"/><path d=\"M42,34 Q46,31 50,34\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><path d=\"M32,54 Q46,42 60,54 Z\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.6\"/><rect x=\"76\" y=\"10\" width=\"224\" height=\"58\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><polygon points=\"76,26 64,30 76,34\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"188\" y=\"33\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Cực xa Mặt Trời?</text><text class=\"en\" x=\"188\" y=\"55\" text-anchor=\"middle\" font-size=\"17\" fill=\"#ea580c\">Far from the Sun?</text></g><circle cx=\"48\" cy=\"124\" r=\"24\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"76\" y1=\"92\" x2=\"206\" y2=\"92\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"212,92 204,96 204,88\" fill=\"#eab308\"/><line x1=\"76\" y1=\"124\" x2=\"188\" y2=\"124\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"194,124 186,128 186,120\" fill=\"#eab308\"/><line x1=\"76\" y1=\"156\" x2=\"206\" y2=\"156\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"212,156 204,160 204,152\" fill=\"#eab308\"/><circle cx=\"264\" cy=\"124\" r=\"54\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"210\" y1=\"124\" x2=\"318\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"264\" y=\"198\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Xích đạo</text><text class=\"en\" x=\"264\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Equator</text></g></svg>",
    "alt": {
     "vi": "Mặt Trời chiếu tia song song tới Trái Đất.",
     "en": "Sun sending parallel rays to Earth with Bi asking if poles are farther from the Sun."

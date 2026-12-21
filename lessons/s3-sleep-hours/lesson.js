@@ -35,25 +35,25 @@
     return s;
   }
 
-  /* Hook figure: Bedtime 21:00 (9 PM) -> Wake 6:00 AM */
+  /* Hook figure: Bedtime 20:00 (8 PM) -> Wake 7:00 AM */
   var figHook = card(
     '<rect x="12" y="12" width="180" height="214" rx="14" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
-    clockFace(102, 86, 52, 9) +
-    B(102, 166, 'Ngủ: 21 giờ', 'Bed: 9:00 PM', 18, PURPLE) +
+    clockFace(102, 86, 52, 8) +
+    B(102, 166, 'Ngủ: 20 giờ', 'Bed: 8:00 PM', 18, PURPLE) +
     '<rect x="208" y="12" width="180" height="214" rx="14" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    clockFace(298, 86, 52, 6) +
-    B(298, 166, 'Dậy: 6 giờ', 'Wake: 6:00 AM', 18, ORANGE), 238);
+    clockFace(298, 86, 52, 7) +
+    B(298, 166, 'Dậy: 7 giờ', 'Wake: 7:00 AM', 18, ORANGE), 238);
 
-  /* Why chain 1: Split across midnight (21 -> 24 = 3h, 0 -> 6 = 6h, total 9h) */
+  /* Why chain 1: Split across midnight (20 -> 24 = 4h, 0 -> 7 = 7h, total 11h) */
   var picSplit = card(
     '<rect x="12" y="14" width="376" height="96" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    '<rect x="28" y="34" width="114" height="52" rx="8" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2"/>' +
-    F(85, 67, '21 → 24: 3h', PURPLE, 18) +
-    '<rect x="152" y="34" width="220" height="52" rx="8" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2"/>' +
-    F(262, 67, '0 → 6: 6h', GREEN, 18) +
+    '<rect x="24" y="34" width="150" height="52" rx="8" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2"/>' +
+    F(99, 67, '20 → 24: 4h', PURPLE, 18) +
+    '<rect x="184" y="34" width="188" height="52" rx="8" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2"/>' +
+    F(278, 67, '0 → 7: 7h', GREEN, 18) +
     '<rect x="12" y="124" width="376" height="98" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
     B(200, 154, 'Tách qua 24 giờ rồi cộng:', 'Split at midnight & add:', 18, ORANGE) +
-    F(200, 206, '3 + 6 = 9 giờ', INK, 20), 234);
+    F(200, 206, '4 + 7 = 11 giờ', INK, 20), 234);
 
   /* Why chain 2: Ages 6-12 need 9-12 hours for the brain */
   var picBrain = card(
@@ -61,7 +61,7 @@
     B(200, 36, '6–12 tuổi: ngủ 9–12 giờ', 'Ages 6–12: 9–12 hours', 18, GREEN) +
     B(200, 86, 'Não nghỉ ngơi, nhớ bài tốt', 'Brain rests & learns well', 18, INK) +
     '<rect x="12" y="124" width="376" height="104" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
-    B(200, 150, 'Ngủ < 9 giờ: mệt, khó tập trung', '< 9 hours: tired, unfocused', 18, RED) +
+    B(200, 150, 'Thiếu ngủ: mệt, khó tập trung', 'Too little sleep: tired, unfocused', 18, RED) +
     B(200, 200, 'Tắt màn hình trước khi ngủ', 'Turn off screens early', 18, INK), 242);
 
   /* Connect figure: Binh sleeps 22:00 (10 PM) to 6:00 AM */
@@ -103,13 +103,13 @@
       B(357, 418, 'Tắt điện thoại sớm', 'Screens off early', 18, INK) +
       B(357, 474, 'Ngủ đúng giờ', 'Regular bedtime', 18, BLUE);
     s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(40, 569) + B(258, 572, 'Không lấy 21 − 6 = 15 giờ!', 'Never subtract 21 − 6 = 15 h!', 18, RED);
+      cross(40, 569) + B(258, 572, 'Không lấy 20 − 7 = 13 giờ!', 'Never subtract 20 − 7 = 13 h!', 18, RED);
     return s + '</svg>';
   })();
 
   /* Key point cards (Grade 3: keyPoint <= 8 words) */
   var kpSplit = card(B(200, 62, 'Tách qua 24 giờ rồi cộng', 'Split at 24:00 then add', 20, PURPLE) +
-    B(200, 134, '21→24 (3h) + 0→6 (6h) = 9h', '21→24 (3h) + 0→6 (6h) = 9h', 18, INK), 210);
+    B(200, 134, '20→24 (4h) + 0→7 (7h) = 11h', '20→24 (4h) + 0→7 (7h) = 11h', 18, INK), 210);
   var kpNeed = card(B(200, 62, 'Trẻ 6–12 tuổi ngủ 9–12 giờ', 'Ages 6–12 need 9–12 hours', 20, GREEN) +
     B(200, 134, 'Ngủ đều mỗi đêm mới khoẻ', 'Consistent sleep every night', 18, INK), 210);
   var kpBrain = card(B(200, 62, 'Ngủ giúp não nghỉ ngơi', 'Sleep rests the brain', 20, BLUE) +
@@ -119,11 +119,11 @@
 
   KL.registerLesson({
     id: 's3-sleep-hours',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
-      vi: 'Con đi ngủ lúc 21 giờ và dậy lúc 6 giờ sáng: tính thế nào để biết não đã được ngủ đủ giấc chưa?',
-      en: 'You go to bed at 9 PM and wake at 6 AM: how do you count the hours to check if your brain got enough sleep?'
+      vi: 'Con đi ngủ lúc 20 giờ và dậy lúc 7 giờ sáng: tính thế nào để biết não đã được ngủ đủ giấc chưa?',
+      en: 'You go to bed at 8 PM and wake at 7 AM: how do you count the hours to check if your brain got enough sleep?'
     },
 
     terms: [
@@ -154,23 +154,23 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Bạn Nam đi ngủ lúc 21 giờ (9 giờ tối) và thức dậy lúc 6 giờ sáng hôm sau.',
-          en: 'Nam goes to bed at 21:00 (9:00 PM) and wakes up at 6:00 AM the next morning.'
+          vi: 'Bạn Nam đi ngủ lúc 20 giờ (8 giờ tối) và thức dậy lúc 7 giờ sáng hôm sau.',
+          en: 'Nam goes to bed at 20:00 (8:00 PM) and wakes up at 7:00 AM the next morning.'
         },
         figure: {
           svg: figHook,
-          alt: { vi: 'Đồng hồ bên trái chỉ 21 giờ (9 giờ tối), đồng hồ bên phải chỉ 6 giờ sáng.', en: 'Left clock shows 9:00 PM (21:00); right clock shows 6:00 AM.' }
+          alt: { vi: 'Đồng hồ bên trái chỉ 20 giờ (8 giờ tối), đồng hồ bên phải chỉ 7 giờ sáng.', en: 'Left clock shows 8:00 PM (20:00); right clock shows 7:00 AM.' }
         },
-        prompt: { vi: 'Bạn Nam nhẩm nhanh: "21 trừ 6 bằng 15 giờ, tớ ngủ 15 giờ!" Cách tính của Nam có đúng không?', en: 'Nam calculates "21 minus 6 is 15 hours!" Is Nam\'s subtraction correct?' },
+        prompt: { vi: 'Bạn Nam nhẩm nhanh: "20 trừ 7 bằng 13 giờ, tớ ngủ 13 giờ!" Cách tính của Nam có đúng không?', en: 'Nam calculates "20 minus 7 is 13 hours!" Is Nam\'s subtraction correct?' },
         options: [
           { text: { vi: 'Sai, phải đếm qua mốc 24 giờ', en: 'No, count across midnight first' } },
           { text: { vi: 'Đúng, chỉ cần lấy số lớn trừ bé', en: 'Yes, subtract small from large' } },
-          { text: { vi: 'Sai, phải lấy 21 cộng 6 bằng 27', en: 'No, add 21 and 6 to get 27' } }
+          { text: { vi: 'Sai, phải lấy 20 cộng 7 bằng 27', en: 'No, add 20 and 7 to get 27' } }
         ],
         answer: 0,
         reveal: {
-          vi: '**Sai!** Giấc ngủ đi qua nửa đêm (24 giờ): từ 21 giờ đến 24 giờ là **3 giờ**, từ 0 giờ đến 6 giờ là **6 giờ**. Tổng là `3 + 6 = 9 giờ` — vừa đủ cho trẻ 6–12 tuổi!',
-          en: '**No!** Sleep crosses midnight (24:00): from 21:00 to 24:00 is **3 hours**, plus **6 hours** after midnight = **9 hours** — right in the 9–12 hour range!'
+          vi: '**Sai!** Giấc ngủ đi qua nửa đêm (24 giờ): từ 20 giờ đến 24 giờ là **4 giờ**, từ 0 giờ đến 7 giờ là **7 giờ**. Tổng là `4 + 7 = 11 giờ` — nằm trong mức 9–12 giờ của trẻ 6–12 tuổi!',
+          en: '**No!** Sleep crosses midnight (24:00): from 20:00 to 24:00 is **4 hours**, plus **7 hours** after midnight = **11 hours** — right in the 9–12 hour range!'
         }
       },
 
@@ -183,8 +183,8 @@
         tasks: [
           { id: 'try-enough', auto: true, text: { vi: 'Chọn một cặp giờ đi ngủ và dậy cho đủ 9–12 giờ.', en: 'Pick a bedtime and wake time giving 9–12 hours.' } },
           { id: 'try-short', auto: true, text: { vi: 'Thử đi ngủ muộn (từ 22 giờ trở đi) để thấy số giờ chưa đủ.', en: 'Try a late bedtime (22:00 or later) to see too few hours.' } },
-          { id: 'check-9h', auto: true, text: { vi: 'Trả lời đúng số giờ ngủ từ 21 giờ đến 6 giờ sáng.', en: 'Answer the sleep hours from 21:00 to 6:00 AM.' } },
-          { id: 'check-enough', auto: true, text: { vi: 'Kiểm tra xem ngủ từ 22 giờ đến 6 giờ sáng có đủ giấc không.', en: 'Check whether 22:00 to 6:00 AM is enough sleep.' } }
+          { id: 'check-9h', auto: true, text: { vi: 'Trả lời đúng số giờ ngủ từ 20 giờ đến 7 giờ sáng.', en: 'Answer the sleep hours from 20:00 to 7:00 AM.' } },
+          { id: 'check-enough', auto: true, text: { vi: 'Kiểm tra xem ngủ từ 23 giờ đến 6 giờ sáng có đủ giấc không.', en: 'Check whether 23:00 to 6:00 AM is enough sleep.' } }
         ]
       },
 
@@ -195,7 +195,7 @@
             en: 'Counting across midnight lets you check if you get 9–12 hours to protect your brain.'
           } },
           { type: 'chain', title: { vi: 'Đếm qua nửa đêm và bảo vệ não', en: 'Count past midnight & protect the brain' }, items: [
-            { svg: picSplit, alt: { vi: 'Tách qua 24 giờ: 21 đến 24 là 3 giờ, 0 đến 6 là 6 giờ, tổng 9 giờ.', en: 'Split at 24:00: 3 h before midnight plus 6 h after = 9 h.' },
+            { svg: picSplit, alt: { vi: 'Tách qua 24 giờ: 20 đến 24 là 4 giờ, 0 đến 7 là 7 giờ, tổng 11 giờ.', en: 'Split at 24:00: 4 h before midnight plus 7 h after = 11 h.' },
               text: { vi: 'Tách qua **24 giờ**: đếm đến 24 giờ rồi cộng giờ sáng.', en: 'Split at **midnight**: count to 24:00 then add morning hours.' } },
             { svg: picBrain, alt: { vi: 'Trẻ 6–12 tuổi cần ngủ 9–12 giờ; ngủ ít hơn gây mệt, tắt màn hình sớm.', en: 'Ages 6–12 need 9–12 hours; less causes tiredness; screens off early.' },
               text: { vi: 'Trẻ 6–12 tuổi nên ngủ **9–12 giờ** để não nghỉ ngơi.', en: 'Ages 6–12 need **9–12 hours** so the brain can rest.' } }
@@ -267,10 +267,10 @@
             prompt: { vi: 'Bé Chi đi ngủ lúc 20 giờ (8 giờ tối) và thức dậy lúc 6 giờ sáng hôm sau. Chi ngủ được mấy giờ?', en: 'Chi goes to bed at 20:00 (8 PM) and wakes at 6:00 AM. How many hours did Chi sleep?' },
             answer: 10, tolerance: 0, unit: { vi: 'giờ', en: 'hours' },
             commonErrors: [
-              { value: 14, feedback: { vi: 'Không lấy 20 − 6 = 14! Đếm qua nửa đêm: (24 − 20) + 6 = 4 + 6 = 10 giờ.', en: 'Do not subtract 20 − 6! Count past midnight: 4 + 6 = 10 hours.' } }
+              { value: 14, feedback: { vi: 'Không trừ thẳng 20 cho 6! Đếm từ 20 giờ đến nửa đêm là 4 giờ, rồi cộng thêm 6 giờ sáng.', en: 'Do not subtract 20 − 6! Count 4 hours to midnight, then add 6 morning hours.' } }
             ],
             wrongFeedback: { vi: 'Tách qua 24 giờ: từ 20 giờ đến 24 giờ là 4 giờ, rồi cộng thêm 6 giờ.', en: 'Split at 24:00: (24 − 20) + 6.' },
-            explain: { vi: '(24 − 20) + 6 = 4 + 6 = 10 (giờ).', en: '(24 − 20) + 6 = 10 hours.' } },
+            explain: { vi: 'Từ 20 giờ đến 24 giờ là 4 giờ; cộng thêm 6 giờ sáng cho ra tổng số giờ ngủ.', en: 'Four hours before midnight plus six morning hours give the total sleep.' } },
 
           { id: 's3sh-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Minh tính thời gian ngủ từ 21 giờ đến 6 giờ sáng bằng phép trừ: 21 − 6 = 15 giờ. Minh sai ở đâu?', en: 'Minh calculates sleep from 21:00 to 6:00 AM as 21 − 6 = 15 hours. What is the mistake?' },
@@ -286,10 +286,10 @@
             prompt: { vi: 'Hoa ngủ 10 giờ mỗi đêm (21 giờ đến 7 giờ sáng), còn Lan ngủ 8 giờ (22 giờ đến 6 giờ sáng). Hoa ngủ nhiều hơn Lan mấy giờ?', en: 'Hoa sleeps 10 hours (21:00 to 7:00 AM) and Lan sleeps 8 hours (22:00 to 6:00 AM). How many more hours does Hoa sleep?' },
             answer: 2, tolerance: 0, unit: { vi: 'giờ', en: 'hours' },
             commonErrors: [
-              { value: 18, feedback: { vi: 'Hỏi nhiều hơn mấy giờ thì lấy 10 − 8 = 2, không cộng lại.', en: 'Subtract 10 − 8 = 2, do not add.' } }
+              { value: 18, feedback: { vi: 'Hỏi nhiều hơn mấy giờ thì lấy số giờ của Hoa trừ số giờ của Lan, không cộng lại.', en: 'To find how many more hours, subtract Lan\'s hours from Hoa\'s, do not add.' } }
             ],
             wrongFeedback: { vi: 'Lấy 10 trừ 8.', en: 'Subtract 8 from 10.' },
-            explain: { vi: '10 − 8 = 2 (giờ).', en: '10 − 8 = 2 hours.' } },
+            explain: { vi: 'Hiệu giữa 10 giờ của Hoa và 8 giờ của Lan cho biết số giờ chênh lệch.', en: 'Subtracting Lan\'s 8 hours from Hoa\'s 10 hours gives the difference.' } },
 
           { id: 's3sh-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Ngày đi học Minh chỉ ngủ 7 giờ mỗi đêm rồi định "chủ nhật ngủ bù 12 giờ là đủ cho não". Cách đó có ổn không?', en: 'Minh sleeps only 7 hours on school nights and plans to catch up with 12 hours on Sunday. Is that enough for the brain?' },
