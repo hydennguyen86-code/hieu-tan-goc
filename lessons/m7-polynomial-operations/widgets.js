@@ -68,12 +68,17 @@
       { id: 'N', coeffs: [-3, 1] },                // x − 3
       { id: 'U', coeffs: [3, 1] },                 // x + 3
       { id: 'D', coeffs: [4, -5, 2] },             // 2x² − 5x + 4
-      { id: 'L', coeffs: [0, 3] }                  // 3x
+      { id: 'L', coeffs: [0, 3] },                 // 3x
+      { id: 'F', coeffs: [1, 5] },                 // 5x + 1   (explore subtract pair, kept apart from the questions)
+      { id: 'G', coeffs: [-4, 2] },                // 2x − 4
+      { id: 'H', coeffs: [5, 1] },                 // x + 5    (explore multiply pair)
+      { id: 'K', coeffs: [-1, 1] }                 // x − 1
     ],
-    /** The subtract pair the lesson is built on: (2x + 5) − (x − 3) = x + 8, and the trap answer x + 2. */
-    HOOK: { A: [5, 2], B: [-3, 1], sum: [2, 3], diff: [8, 1], wrongDiff: [2, 1] },
-    /** The multiply pair: (x + 2)(x − 3) = x² − x − 6; at x = 5 both sides are 14. */
-    PRODUCT: { M: [2, 1], N: [-3, 1], ok: [-6, -1, 1], noCross: [-6, 0, 1] },
+    /** The subtract pair the widget opens with: (5x + 1) − (2x − 4) = 3x + 5, and the trap answer 3x − 3.
+     *  Different numbers from the lesson questions, so exploring does not hand out their answers. */
+    HOOK: { A: [1, 5], B: [-4, 2], sum: [-3, 7], diff: [5, 3], wrongDiff: [-3, 3] },
+    /** The multiply pair the widget opens with: (x + 5)(x − 1) = x² + 4x − 5; at x = 5 both sides are 40. */
+    PRODUCT: { M: [5, 1], N: [-1, 1], ok: [-5, 4, 1], noCross: [-5, 0, 1] },
     /** Values offered in the check panel (integers so the hand arithmetic stays easy). */
     XS: [-3, -2, -1, 0, 1, 2, 3, 5],
 
@@ -237,9 +242,9 @@
   function polyOps(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
     var W = 640, U = 42;                                 // 640-wide frame, 42 px per unit square
-    var ADD_SUB = ['A', 'B', 'P', 'Q', 'E', 'S'], MUL = ['M', 'U', 'N', 'L', 'D'];
+    var ADD_SUB = ['F', 'G', 'P', 'Q', 'E', 'S'], MUL = ['H', 'U', 'K', 'L', 'D'];
     var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', PURPLE = '#6d28d9';
-    var st = { mode: 'addsub', a: 'A', b: 'B', op: 'add', mulP: 'M', mulQ: 'N', opened: {}, cand: 'ok', x: null, tried: [] };
+    var st = { mode: 'addsub', a: 'F', b: 'G', op: 'add', mulP: 'H', mulQ: 'K', opened: {}, cand: 'ok', x: null, tried: [] };
     var bad = false, cells = [];
 
     KL.ui.addStyle('m7-polynomial-operations', '.po7 .wk-seg button,.po7 .wk-btn{min-height:46px;min-width:54px;font-size:1.05rem}' +

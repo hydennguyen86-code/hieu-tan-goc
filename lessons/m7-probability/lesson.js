@@ -134,9 +134,9 @@
   var picCoins = card(coin(110, 92, 46, 'S') + coin(290, 92, 46, 'N') +
     label(110, 166, 'sấp: 1/2', 'tails: 1/2', 20, PURPLE) + label(290, 166, 'ngửa: 1/2', 'heads: 1/2', 20, PURPLE) +
     label(200, 98, '=', '=', 30, MUTED));
-  var picWheel4 = card(wheel(110, 110, 88, 4, 26) + needle(110, 110, 70, 30) +
-    label(290, 70, '4 phần bằng nhau', '4 equal parts', 18, INK) + label(290, 112, 'mỗi phần 90°', 'each part 90°', 18, MUTED) +
-    label(290, 168, 'mỗi số: 1/4', 'each number: 1/4', 22, PURPLE));
+  var picWheel3 = card(wheel(110, 110, 88, 3, 26) + needle(110, 110, 70, 40) +
+    label(290, 70, '3 phần bằng nhau', '3 equal parts', 18, INK) + label(290, 112, 'mỗi phần 120°', 'each part 120°', 18, MUTED) +
+    label(290, 168, 'mỗi số: 1/3', 'each number: 1/3', 22, PURPLE));
   var picDie6 = card([1, 2, 3, 4, 5, 6].map(function (n, i) { return die(40 + i * 64, 70, 48, n); }).join('') +
     label(200, 136, '6 mặt đồng khả năng', '6 equally likely faces', 18, INK) + label(200, 182, 'mỗi mặt: 1/6', 'each face: 1/6', 22, PURPLE));
   var picRule = card((function () {
@@ -189,7 +189,7 @@
         label(x + 60, 304, title[0], title[1], 18, INK) + label(x + 60, 366, p, p, 26, PURPLE);
     }
     s += cell(10, coin(43, 246, 24, 'S') + coin(97, 246, 24, 'N'), ['đồng xu', 'coin'], '1/2');
-    s += cell(140, wheel(200, 246, 42, 4, 18), ['vòng quay', 'spinner'], '1/4');
+    s += cell(140, wheel(200, 246, 42, 3, 18), ['vòng quay', 'spinner'], '1/3');
     s += cell(270, [1, 2, 3, 4, 5, 6].map(function (n, i) { return die(295 + (i % 3) * 35, 228 + Math.floor(i / 3) * 36, 30, n); }).join(''), ['xúc xắc', 'die'], '1/6');
     s += label(200, 412, 'đồng khả năng: mỗi cái 1/k', 'equally likely: each 1/k', 18, INK);
     return s + '</svg>';
@@ -215,7 +215,7 @@
     smallCard(326, 66, 52, 72, 10, 24, '#ea580c', true) +
     label(352, 40, 'thêm 1 thẻ', '+1 card', 18, '#c2410c') +
     '<path d="M330,150 Q300,180 270,150" fill="none" stroke="#ea580c" stroke-width="3.5"/><path d="M270,150 l12,2 M270,150 l3,11" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>' +
-    label(146, 194, '1/4 → ?', '1/4 → ?', 20, PURPLE));
+    label(146, 194, '4 thẻ → 5 thẻ', '4 cards → 5 cards', 20, PURPLE));
   /* apply: box of 7 cards numbered 1..7, ask for card 9 */
   var picSevenCards = card('<rect x="20" y="44" width="360" height="104" rx="10" fill="#f1f5f9" stroke="' + MUTED + '" stroke-width="3"/>' +
     [1, 2, 3, 4, 5, 6, 7].map(function (n, i) { return smallCard(36 + i * 48, 64, 40, 66, n, 22, INK); }).join('') +
@@ -245,7 +245,7 @@
 
   KL.registerLesson({
     id: 'm7-probability',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: q('Gieo 5 lần chưa ra mặt 6, lần sau có “đến lượt” ra 6 không? Con sẽ đo khả năng xảy ra của một biến cố bằng một con số.', 'Five rolls and no six: is a six “due” next? Learn to measure how likely an event is with a number.'),
 
@@ -282,10 +282,10 @@
           alt: q('Năm con xúc xắc của 5 lần gieo đầu ra 3, 1, 4, 2, 5 chấm. Con xúc xắc thứ sáu có dấu hỏi.', 'Five dice for the first 5 rolls show 3, 1, 4, 2 and 5 dots. The sixth die has a question mark.') },
         prompt: q('Ở lần gieo thứ sáu, khả năng ra mặt 6 chấm thế nào?', 'On the sixth roll, how likely is a six?'),
         options: [
-          { text: q('Chắc chắn ra 6, vì đã đến lượt', 'Certain: a six is due') },
-          { text: q('Cao hơn lúc đầu', 'Higher than at the start') },
+          { text: q('Chắc chắn ra 6, vì đến lượt', 'Certain, because a six is due') },
+          { text: q('Cao hơn, vì mãi chưa ra 6', 'Higher, since no six came yet') },
           { text: q('Vẫn như mọi lần gieo khác', 'The same as on any other roll') },
-          { text: q('Thấp hơn, vì con xúc xắc này ít ra 6', 'Lower, because this die rarely shows six') }
+          { text: q('Thấp hơn, vì xúc xắc ít ra 6', 'Lower, as this die avoids six') }
         ],
         answer: 2,
         reveal: q('Khả năng vẫn như mọi lần. Xúc xắc không nhớ các lần trước.\nMỗi lần gieo, 6 mặt đều có khả năng xuất hiện như nhau, nên xác suất ra mặt 6 chấm lần nào cũng là **1/6**.', 'It is the same as always. A die does not remember earlier rolls.\nOn every roll the 6 faces are equally likely, so the probability of a six is always **1/6**.')
@@ -339,8 +339,8 @@
           { type: 'chain', title: q('Khi các kết quả có khả năng như nhau', 'When the results are equally likely'), items: [
             { svg: picCoins, alt: q('Hai mặt của đồng xu: mặt sấp và mặt ngửa, mỗi mặt 1/2.', 'The two sides of a coin, tails and heads, each 1/2.'),
               text: q('Với đồng xu cân đối, mặt sấp và mặt ngửa có khả năng như nhau. Ta nói hai biến cố này **đồng khả năng**.', 'A fair coin: tails and heads are just as likely. We say the two events are **equally likely**.') },
-            { svg: picWheel4, alt: q('Vòng quay chia 4 phần bằng nhau, mỗi phần 90°, ghi số 1 đến 4.', 'A spinner with 4 equal parts of 90°, numbered 1 to 4.'),
-              text: q('Vòng quay 4 phần bằng nhau. Mỗi lần quay luôn dừng ở đúng một phần, nên mỗi số có xác suất 1/4.', 'A spinner with 4 equal parts. Each spin stops on exactly one part, so each number has probability 1/4.') },
+            { svg: picWheel3, alt: q('Vòng quay chia 3 phần bằng nhau, mỗi phần 120°, ghi số 1 đến 3.', 'A spinner with 3 equal parts of 120°, numbered 1 to 3.'),
+              text: q('Vòng quay 3 phần bằng nhau. Mỗi lần quay luôn dừng ở đúng một phần, nên mỗi số có xác suất 1/3.', 'A spinner with 3 equal parts. Each spin stops on exactly one part, so each number has probability 1/3.') },
             { svg: picDie6, alt: q('Sáu mặt xúc xắc từ 1 đến 6 chấm, mỗi mặt 1/6.', 'The six faces of a die, 1 to 6 dots, each 1/6.'),
               text: q('Xúc xắc cân đối có 6 mặt đồng khả năng và luôn ra đúng một mặt. Mỗi mặt có xác suất 1/6.', 'A fair die has 6 equally likely faces and always shows exactly one. Each face has probability 1/6.') },
             { svg: picRule, alt: q('Một thanh chia 5 ô bằng nhau, mỗi ô 1/5: có k biến cố đồng khả năng thì mỗi biến cố là 1/k.', 'A bar cut into 5 equal cells of 1/5 each: k equally likely events, each 1/k.'),
@@ -372,9 +372,9 @@
           { type: 'check', question: { id: 'c-promise', type: 'mcq',
             prompt: q('Lan nói: “Xác suất ra mặt ngửa là 1/2, nên tung 2 lần chắc chắn có đúng 1 lần ngửa.” Lan đúng không?', 'Lan says: “Heads has probability 1/2, so in 2 tosses there will surely be exactly 1 head.” Is she right?'),
             options: [
-              { text: q('Sai, 2 lần có thể đều ra sấp', 'No, both tosses can be tails'), correct: true, feedback: q('Chính xác. Mỗi lần tung là một lần mới, đồng xu không nhớ. Hai lần đều sấp hay đều ngửa đều có thể xảy ra.', 'Exactly. Each toss is new and the coin has no memory. Two tails or two heads can both happen.') },
+              { text: q('Sai, cả 2 lần đều có thể ra sấp', 'No, both tosses can be tails'), correct: true, feedback: q('Chính xác. Mỗi lần tung là một lần mới, đồng xu không nhớ. Hai lần đều sấp hay đều ngửa đều có thể xảy ra.', 'Exactly. Each toss is new and the coin has no memory. Two tails or two heads can both happen.') },
               { text: q('Đúng, 1/2 nghĩa là 2 lần có 1', 'Yes, 1/2 means 1 in every 2'), feedback: q('Xác suất không phải lời hứa. Ở chế độ Túi bi, con đã thấy có lúc một màu ra mấy lần liền.', 'A probability is not a promise. In the bag game you saw one colour come out several times in a row.') },
-              { text: q('Sai, phải tung 4 lần mới chắc có 2', 'No, it takes 4 tosses to be sure of 2'), feedback: q('Tung 4 lần cũng không chắc có đúng 2 lần ngửa. Chỉ khi tung rất nhiều lần, tỉ lệ mới gần 1/2.', '4 tosses do not guarantee 2 heads either. Only over very many tosses does the share get close to 1/2.') }
+              { text: q('Sai, tung 4 lần mới chắc có 2 lần', 'No, 4 tosses guarantee 2 heads'), feedback: q('Tung 4 lần cũng không chắc có đúng 2 lần ngửa. Chỉ khi tung rất nhiều lần, tỉ lệ mới gần 1/2.', '4 tosses do not guarantee 2 heads either. Only over very many tosses does the share get close to 1/2.') }
             ],
             explain: q('Xác suất cho biết khả năng của mỗi lần. Tung rất nhiều lần thì tỉ lệ số lần ngửa mới gần 1/2.', 'A probability tells how likely each toss is. Only over very many tosses is the share of heads close to 1/2.') } }
         ]
@@ -382,7 +382,7 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: thang xác suất từ 0 (biến cố không thể) đến 1 (biến cố chắc chắn), biến cố ngẫu nhiên ở giữa. Bên dưới: đồng xu 2 mặt, mỗi mặt 1/2; vòng quay 4 phần, mỗi phần 1/4; xúc xắc 6 mặt, mỗi mặt 1/6. k kết quả đồng khả năng thì mỗi cái 1/k.', 'Map: a probability scale from 0 (impossible) to 1 (certain), random events in between. Below: a coin with 2 sides, 1/2 each; a spinner with 4 parts, 1/4 each; a die with 6 faces, 1/6 each. k equally likely results: each 1/k.'),
+          alt: q('Sơ đồ: thang xác suất từ 0 (biến cố không thể) đến 1 (biến cố chắc chắn), biến cố ngẫu nhiên ở giữa. Bên dưới: đồng xu 2 mặt, mỗi mặt 1/2; vòng quay 3 phần, mỗi phần 1/3; xúc xắc 6 mặt, mỗi mặt 1/6. k kết quả đồng khả năng thì mỗi cái 1/k.', 'Map: a probability scale from 0 (impossible) to 1 (certain), random events in between. Below: a coin with 2 sides, 1/2 each; a spinner with 3 parts, 1/3 each; a die with 6 faces, 1/6 each. k equally likely results: each 1/k.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picCertain, alt: q('Mọi viên bi đều đỏ hoặc xanh.', 'Every ball is red or blue.'), text: q('Chắc chắn: luôn xảy ra, xác suất bằng 1.', 'Certain: always happens, probability 1.') },
@@ -393,7 +393,7 @@
           { svg: picNoMemory, alt: q('Xúc xắc không nhớ lần trước.', 'A die has no memory.'), text: q('Xúc xắc không nhớ, lần nào ra mặt 6 cũng là 1/6.', 'A die has no memory: a six is always 1/6.') }
         ]
       ,
-        links: [{"lesson":"m3-chance","note":{"vi":"Ở lớp 3 con đã phân loại sự kiện chắc chắn, có thể, không thể. Lớp 7 đo độ “có thể” bằng con số xác suất từ 0 đến 1.","en":"In grade 3 you sorted certain, possible and impossible events. Grade 7 measures chance with a number from 0 to 1."}},{"lesson":"m4-fractions","note":{"vi":"Xác suất của biến cố đồng khả năng là một phân số: số kết quả thuận lợi chia cho tổng số kết quả.","en":"Probability for equally likely outcomes is a fraction: favourable outcomes over total outcomes."}}]
+        links: [{"lesson":"m3-chance","note":{"vi":"Ở lớp 3 con đã phân loại sự kiện chắc chắn, có thể, không thể. Lớp 7 đo độ “có thể” bằng con số xác suất từ 0 đến 1.","en":"In grade 3 you sorted certain, possible and impossible events. Grade 7 measures chance with a number from 0 to 1."}},{"lesson":"m4-fractions","note":{"vi":"Khi có k kết quả đồng khả năng và luôn xảy ra duy nhất một, xác suất mỗi biến cố là phân số 1/k.","en":"When k outcomes are equally likely and exactly one happens, each event has probability 1/k."}}]
       },
 
       practice: {
@@ -416,8 +416,8 @@
             prompt: q('An gieo xúc xắc cân đối 8 lần chưa ra mặt 1 chấm. An nói: “Lần sau xác suất ra mặt 1 chấm phải lớn hơn 1/6.” An sai ở đâu?', 'An rolls a fair die 8 times without a one. An says: “Next time the probability of a one must be more than 1/6.” What is wrong?'),
             options: [
               { text: q('Xúc xắc không nhớ, lần sau vẫn là 1/6', 'The die has no memory; it is still 1/6'), correct: true, feedback: q('Đúng. Lần gieo nào cũng có 6 mặt đồng khả năng, các lần trước không làm thay đổi điều đó.', 'Right. Every roll has 6 equally likely faces; earlier rolls do not change that.') },
-              { text: q('An đúng, mặt 1 chấm đã “đến lượt”', 'An is right: a one is “due”'), feedback: q('Xúc xắc không biết các lần trước đã ra mặt nào. Ở vòng quay 6 phần, con đã thấy có lúc nhiều lần liền không ra số 6.', 'The die does not know what came before. On the 6-part spinner you saw long runs with no 6.') },
-              { text: q('Xác suất ra mặt 1 chấm phải nhỏ hơn 1/6', 'The probability of a one must now be below 1/6'), feedback: q('Cũng không đúng. Xúc xắc cân đối thì các mặt luôn đồng khả năng, không mặt nào bị “ghét”.', 'Not right either. On a fair die the faces stay equally likely; no face is “unlucky”.') }
+              { text: q('An đúng, mặt 1 chấm giờ đã “đến lượt”', 'An is right: a one is “due” by now'), feedback: q('Xúc xắc không biết các lần trước đã ra mặt nào. Ở vòng quay 6 phần, con đã thấy có lúc nhiều lần liền không ra số 6.', 'The die does not know what came before. On the 6-part spinner you saw long runs with no 6.') },
+              { text: q('Xác suất ra mặt 1 chấm phải nhỏ hơn 1/6', 'The chance of a one must be below 1/6'), feedback: q('Cũng không đúng. Xúc xắc cân đối thì các mặt luôn đồng khả năng, không mặt nào bị “ghét”.', 'Not right either. On a fair die the faces stay equally likely; no face is “unlucky”.') }
             ],
             explain: q('Với xúc xắc cân đối, xác suất ra mỗi mặt luôn là 1/6, dù trước đó đã ra những gì.', 'With a fair die, each face always has probability 1/6, whatever came before.') },
 
@@ -434,9 +434,9 @@
           { id: 'p-equal', type: 'mcq', kind: 'find-error',
             prompt: q('Túi có 3 bi đỏ và 2 bi xanh. Bình nói: “Chỉ có 2 màu nên xác suất rút được bi đỏ là 1/2.” Bình sai ở đâu?', 'A bag holds 3 red and 2 blue balls. Binh says: “There are only 2 colours, so red has probability 1/2.” What is wrong?'),
             options: [
-              { text: q('Đỏ và xanh không đồng khả năng', 'Red and blue are not equally likely'), correct: true, feedback: q('Đúng. Bi đỏ nhiều hơn nên dễ rút hơn. Chỉ dùng 1/k khi các biến cố đồng khả năng.', 'Right. There are more red balls, so red is easier to draw. Use 1/k only for equally likely events.') },
-              { text: q('Bình đúng, 2 màu thì mỗi màu 1/2', 'Binh is right: 2 colours, 1/2 each'), feedback: q('Ở chế độ Túi bi, rút nhiều lần thì thanh đỏ dài hơn hẳn thanh xanh, không phải mỗi màu một nửa.', 'Try the bag game: after many draws the red bar is clearly longer than the blue one, not half and half.') },
-              { text: q('Phải là 1/3 vì có 3 bi đỏ', 'It should be 1/3, because there are 3 red'), feedback: q('3 là số bi đỏ, không phải số biến cố đồng khả năng. Rút đỏ còn dễ hơn rút xanh nên không thể nhỏ như 1/3.', '3 is the number of red balls, not a count of equally likely events. Red is more likely than blue, so it cannot be as small as 1/3.') }
+              { text: q('Hai màu đỏ và xanh không đồng khả năng', 'Red and blue are not equally likely'), correct: true, feedback: q('Đúng. Bi đỏ nhiều hơn nên dễ rút hơn. Chỉ dùng 1/k khi các biến cố đồng khả năng.', 'Right. There are more red balls, so red is easier to draw. Use 1/k only for equally likely events.') },
+              { text: q('Bình đúng, có 2 màu nên mỗi màu là 1/2', 'Binh is right: 2 colours mean 1/2 each'), feedback: q('Ở chế độ Túi bi, rút nhiều lần thì thanh đỏ dài hơn hẳn thanh xanh, không phải mỗi màu một nửa.', 'Try the bag game: after many draws the red bar is clearly longer than the blue one, not half and half.') },
+              { text: q('Phải là 1/3 vì trong túi có 3 bi đỏ', 'It must be 1/3 as there are 3 red'), feedback: q('3 là số bi đỏ, không phải số biến cố đồng khả năng. Rút đỏ còn dễ hơn rút xanh nên không thể nhỏ như 1/3.', '3 is the number of red balls, not a count of equally likely events. Red is more likely than blue, so it cannot be as small as 1/3.') }
             ],
             explain: q('Trước khi dùng 1/k, hãy hỏi: các biến cố có đồng khả năng không?', 'Before using 1/k, ask: are the events equally likely?') },
 
@@ -464,7 +464,7 @@
           { id: 'm7-pr-whatif-add-card', type: 'mcq', kind: 'what-if',
             prompt: q('Hộp có 4 thẻ 2, 4, 6, 8, xác suất rút thẻ 4 là 1/4. Thêm 1 thẻ cùng cỡ, ghi số 10 vào hộp, xác suất rút thẻ 4 đổi thế nào?', 'The box has 4 cards (2, 4, 6, 8), so drawing card 4 has probability 1/4. If one card of the same size numbered 10 is added, how does the probability of drawing 4 change?'),
             figure: { svg: picAddCard,
-              alt: q('Hộp chứa bốn thẻ 2, 4, 6, 8 và một mũi tên bỏ thêm thẻ cùng cỡ ghi số 10 vào hộp; bên dưới ghi 1/4 mũi tên dấu hỏi.', 'A box with cards 2, 4, 6, 8 and an arrow adding a same-size card numbered 10; below reads 1/4 → ?.') },
+              alt: q('Hộp chứa bốn thẻ 2, 4, 6, 8 và một mũi tên bỏ thêm thẻ cùng cỡ ghi số 10 vào hộp; bên dưới ghi 4 thẻ thành 5 thẻ.', 'A box with cards 2, 4, 6, 8 and an arrow adding a same-size card numbered 10; below reads 4 cards → 5 cards.') },
             options: [
               { text: q('Giảm từ 1/4 xuống 1/5', 'It drops from 1/4 to 1/5'), correct: true, feedback: q('Đúng. Hộp giờ có 5 thẻ đồng khả năng, luôn rút đúng 1 thẻ, nên mỗi thẻ có xác suất 1/5 (< 1/4).', 'Right. The box now has 5 equally likely cards and one is drawn, so each has probability 1/5 (< 1/4).') },
               { text: q('Tăng từ 1/4 lên 1/5', 'It rises from 1/4 to 1/5'), feedback: q('Mẫu số tăng từ 4 lên 5 làm phân số nhỏ đi: 1/5 < 1/4. Thêm thẻ khác thì càng khó rút trúng thẻ 4.', 'A larger denominator makes a smaller fraction: 1/5 < 1/4. Adding another card makes drawing 4 less likely.') },
@@ -495,9 +495,9 @@
             figure: { svg: "<svg viewBox=\"0 0 400 474\" role=\"img\" aria-label=\"Sơ đồ nối chia đều phần bằng nhau với tính công bằng của trò chơi\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Khả năng xảy ra</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Chance events</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">So sánh số phần thắng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Compare the winning parts</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Phần rộng hơn → dễ trúng hơn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Larger sector → more likely</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lớp 7: Xác suất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Gr 7: Probability</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">P(An)  ?  P(Bình)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">P(An)  ?  P(Binh)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Công bằng khi xác suất bằng</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"18\">Fair only when probabilities match</text></g></svg>", alt: {"vi":"Trò chơi chỉ công bằng khi xác suất thắng của An và Bình bằng nhau (các phần thắng có diện tích bằng nhau).","en":"A game is fair only when An and Binh have equal winning probabilities."} },
             prompt: q('Với vòng quay trong hình, trò chơi của An và Bình có công bằng không?', 'With the spinner in the picture, is the game between An and Binh fair?'),
             options: [
-              { text: q('Công bằng, mỗi bạn có xác suất 1/2', 'Fair: each has probability 1/2'), correct: true, feedback: q('Phần của An và phần của Bình bằng nhau (mỗi bạn nửa vòng), nên “An thắng” và “Bình thắng” đồng khả năng, luôn xảy ra một. Mỗi bạn 1/2.', 'Each owns half the wheel, so “An wins” and “Binh wins” are equally likely and one always happens. 1/2 each.') },
-              { text: q('Không công bằng, Bình có số lớn hơn', 'Unfair: Binh has bigger numbers'), feedback: q('Số ghi trên ô chỉ là tên. Điều quan trọng là phần của mỗi bạn rộng bao nhiêu.', 'The numbers are only names. What matters is how much of the wheel each player owns.') },
-              { text: q('Không biết được, vì quay là ngẫu nhiên', 'Cannot tell, because spins are random'), feedback: q('Từng lần quay là ngẫu nhiên, nhưng ta vẫn so được khả năng, vì hai phần bằng nhau thì xác suất bằng nhau.', 'Each spin is random, but we can still compare chances: equal parts mean equal probabilities.') }
+              { text: q('Công bằng, mỗi bạn có xác suất 1/2', 'Fair, each player has chance 1/2'), correct: true, feedback: q('Phần của An và phần của Bình bằng nhau (mỗi bạn nửa vòng), nên “An thắng” và “Bình thắng” đồng khả năng, luôn xảy ra một. Mỗi bạn 1/2.', 'Each owns half the wheel, so “An wins” and “Binh wins” are equally likely and one always happens. 1/2 each.') },
+              { text: q('Không công bằng, số của Bình to hơn', 'Unfair, Binh has larger numbers'), feedback: q('Số ghi trên ô chỉ là tên. Điều quan trọng là phần của mỗi bạn rộng bao nhiêu.', 'The numbers are only names. What matters is how much of the wheel each player owns.') },
+              { text: q('Chưa biết, vì quay là ngẫu nhiên', 'Cannot tell, as spins are random'), feedback: q('Từng lần quay là ngẫu nhiên, nhưng ta vẫn so được khả năng, vì hai phần bằng nhau thì xác suất bằng nhau.', 'Each spin is random, but we can still compare chances: equal parts mean equal probabilities.') }
             ],
             explain: q('Trò chơi công bằng khi mọi người chơi có xác suất thắng bằng nhau.', 'A game is fair when every player has the same probability of winning.') },
 
@@ -513,9 +513,9 @@
           { id: 'a-weather', type: 'mcq', kind: 'real-world',
             prompt: q('Bản tin ghi: khả năng có mưa ngày mai là 20%. Câu nào đúng?', 'A forecast says the chance of rain tomorrow is 20%. Which sentence is right?'),
             options: [
-              { text: q('Ít khả năng mưa, nhưng vẫn có thể mưa', 'Rain is unlikely, but it can still rain'), correct: true, feedback: q('20% = 0,2, gần 0 hơn gần 1 nên ít khả năng, nhưng không phải 0. Vẫn nên mang áo mưa nếu cần đi xa.', '20% = 0.2 is nearer 0 than 1: unlikely, but not 0. Packing a raincoat for a long trip is still wise.') },
+              { text: q('Ít khả năng, nhưng vẫn có thể mưa', 'Unlikely, though it can still rain'), correct: true, feedback: q('20% = 0,2, gần 0 hơn gần 1 nên ít khả năng, nhưng không phải 0. Vẫn nên mang áo mưa nếu cần đi xa.', '20% = 0.2 is nearer 0 than 1: unlikely, but not 0. Packing a raincoat for a long trip is still wise.') },
               { text: q('Chắc chắn ngày mai trời không mưa', 'It certainly will not rain tomorrow'), feedback: q('Chỉ xác suất 0 mới là không thể. 20% vẫn có thể mưa.', 'Only probability 0 means impossible. With 20% it can still rain.') },
-              { text: q('Ngày mai chỉ mưa trong 20% thời gian', 'It will rain for 20% of the day'), feedback: q('20% nói về khả năng có mưa, không nói mưa bao lâu.', '20% is about how likely rain is, not how long it lasts.') }
+              { text: q('Ngày mai mưa trong 20% thời gian', 'It will rain for 20% of tomorrow'), feedback: q('20% nói về khả năng có mưa, không nói mưa bao lâu.', '20% is about how likely rain is, not how long it lasts.') }
             ],
             explain: q('Xác suất càng gần 0 thì càng ít khả năng, nhưng khác 0 thì vẫn có thể xảy ra.', 'The closer to 0, the less likely; but anything above 0 can still happen.') },
 
@@ -524,9 +524,9 @@
             figure: { svg: picSevenCards,
               alt: q('Hộp chứa 7 tấm thẻ ghi các số từ 1 đến 7 và câu hỏi xác suất rút thẻ số 9 bên dưới.', 'A box containing 7 cards numbered 1 to 7 with a question below asking the probability of drawing card 9.') },
             options: [
-              { text: q('0 (biến cố không thể)', '0 (impossible event)'), correct: true, feedback: q('Đúng. Trong hộp chỉ có các số từ 1 đến 7, không có thẻ số 9 nên biến cố này không thể xảy ra, xác suất bằng 0.', 'Right. The box only has numbers 1 to 7 and no card 9, so this event is impossible and has probability 0.') },
-              { text: q('1/7', '1/7'), feedback: q('1/7 là xác suất rút mỗi thẻ CÓ trong hộp (từ 1 đến 7). Thẻ số 9 không nằm trong hộp nên xác suất là 0.', '1/7 is the probability for each card IN the box (1 to 7). Card 9 is not in the box, so its probability is 0.') },
-              { text: q('1/9', '1/9'), feedback: q('Số 9 là số ghi cần tìm, không phải số thẻ trong hộp. Vì không có thẻ số 9 nào nên xác suất bằng 0.', '9 is the target number, not the count of cards. With no card 9 in the box, the probability is 0.') }
+              { text: q('0, vì hộp không có thẻ 9', '0, as the box has no card 9'), correct: true, feedback: q('Đúng. Trong hộp chỉ có các số từ 1 đến 7, không có thẻ số 9 nên biến cố này không thể xảy ra, xác suất bằng 0.', 'Right. The box only has numbers 1 to 7 and no card 9, so this event is impossible and has probability 0.') },
+              { text: q('1/7, vì hộp có 7 tấm thẻ', '1/7, as the box has 7 cards'), feedback: q('1/7 là xác suất rút mỗi thẻ CÓ trong hộp (từ 1 đến 7). Thẻ số 9 không nằm trong hộp nên xác suất là 0.', '1/7 is the probability for each card IN the box (1 to 7). Card 9 is not in the box, so its probability is 0.') },
+              { text: q('1/9, vì rút thẻ ghi số 9', '1/9, as card 9 is wanted'), feedback: q('Số 9 là số ghi cần tìm, không phải số thẻ trong hộp. Vì không có thẻ số 9 nào nên xác suất bằng 0.', '9 is the target number, not the count of cards. With no card 9 in the box, the probability is 0.') }
             ],
             explain: q('Hộp chỉ chứa thẻ 1, 2, 3, 4, 5, 6, 7. Biến cố “rút được thẻ số 9” là biến cố không thể nên có xác suất bằng 0.', 'The box only holds cards 1 through 7. Drawing card 9 is an impossible event, so its probability is 0.') },
 
@@ -535,9 +535,9 @@
             figure: { svg: picSpinnerBag,
               alt: q('Hai khung so sánh: Trò A vẽ vòng quay 5 phần bằng nhau và Trò B vẽ túi 9 viên bi cùng cỡ, mỗi khung có dấu hỏi xác suất.', 'Two boxes comparing Game A (a 5-equal-part spinner) and Game B (a bag of 9 equal marbles), each with a probability question mark.') },
             options: [
-              { text: q('Trò A, vì 1/5 lớn hơn 1/9', 'Game A, because 1/5 is greater than 1/9'), correct: true, feedback: q('Đúng. Vòng quay có 5 phần đồng khả năng (1/5), túi bi có 9 khả năng (1/9); vì 1/5 > 1/9 nên trò A dễ trúng hơn.', 'Right. The spinner gives 1/5 and the marble bag gives 1/9; since 1/5 > 1/9, Game A is easier to win.') },
-              { text: q('Trò B, vì 9 lớn hơn 5', 'Game B, because 9 is greater than 5'), feedback: q('9 là số kết quả đồng khả năng ở mẫu số. Mẫu số càng lớn thì xác suất 1/k càng nhỏ: 1/9 < 1/5.', '9 is the denominator. A larger denominator gives a smaller probability 1/k: 1/9 < 1/5.') },
-              { text: q('Như nhau, vì đều chọn đúng số 1', 'The same, since both pick number 1'), feedback: q('Chọn 1 trong 5 phần dễ trúng hơn chọn 1 trong 9 viên bi, nên 1/5 khác 1/9.', 'Hitting 1 out of 5 equal sectors is more likely than 1 out of 9 marbles, so 1/5 ≠ 1/9.') }
+              { text: q('Trò A, vì xác suất 1/5 > 1/9', 'Game A, because 1/5 beats 1/9'), correct: true, feedback: q('Đúng. Vòng quay có 5 phần đồng khả năng (1/5), túi bi có 9 khả năng (1/9); vì 1/5 > 1/9 nên trò A dễ trúng hơn.', 'Right. The spinner gives 1/5 and the marble bag gives 1/9; since 1/5 > 1/9, Game A is easier to win.') },
+              { text: q('Trò B, vì có 9 bi nhiều hơn 5', 'Game B, as 9 marbles beat 5'), feedback: q('9 là số kết quả đồng khả năng ở mẫu số. Mẫu số càng lớn thì xác suất 1/k càng nhỏ: 1/9 < 1/5.', '9 is the denominator. A larger denominator gives a smaller probability 1/k: 1/9 < 1/5.') },
+              { text: q('Như nhau, vì đều chọn số 1', 'Same, as both pick number 1'), feedback: q('Chọn 1 trong 5 phần dễ trúng hơn chọn 1 trong 9 viên bi, nên 1/5 khác 1/9.', 'Hitting 1 out of 5 equal sectors is more likely than 1 out of 9 marbles, so 1/5 ≠ 1/9.') }
             ],
             explain: q('Xác suất trúng trò A là 1/5, trò B là 1/9. Vì 1/5 > 1/9, trò A có khả năng trúng cao hơn.', 'Game A has probability 1/5 and Game B has 1/9. Since 1/5 > 1/9, Game A is more likely to win.') }
         ],
@@ -595,7 +595,7 @@
    }
   },
   "p-percent": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"136\" cy=\"112\" r=\"72\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M136,112 L136,40 A72,72 0 0,1 208,112 Z\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M136,112 L208,112 A72,72 0 1,1 136,40 Z\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"172\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1/4</text><line x1=\"136\" y1=\"112\" x2=\"107.5\" y2=\"142.2\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"102,148 104.9,139.7 110.1,144.7\" fill=\"#dc2626\"/><circle cx=\"136\" cy=\"112\" r=\"6\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">1/4 = ? %</text><text class=\"en\" x=\"304\" y=\"127\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">1/4 = ? %</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"136\" cy=\"112\" r=\"72\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M136,112 L136,40 A72,72 0 0,1 208,112 Z\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M136,112 L208,112 A72,72 0 0,1 136,184 Z\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M136,112 L136,184 A72,72 0 0,1 64,112 Z\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M136,112 L64,112 A72,72 0 0,1 136,40 Z\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"170\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">1</text><text x=\"170\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">2</text><text x=\"102\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"102\" y=\"86\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">4</text><circle cx=\"136\" cy=\"112\" r=\"6\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Ô số 2: ? %</text><text class=\"en\" x=\"304\" y=\"127\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Part 2: ? %</text></g></svg>",
    "alt": {
     "vi": "Vòng quay chia 4 phần bằng nhau đánh số 1 đến 4, tô nhẹ ô 2 kèm dấu chấm hỏi.",
     "en": "Four-sector spinner numbered 1 to 4 with sector 2 highlighted and question percent."

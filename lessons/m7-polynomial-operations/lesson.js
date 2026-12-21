@@ -82,37 +82,37 @@
     return card(s + L(200, t.bottom + 34, 'E khuyết x²: để trống ô đó', 'E has no x²: leave that cell empty', 20, RED), t.bottom + 70);
   })();
   var picComm = (function () {
-    var s = box(20, 40, 176, 50, GREEN, '#f0fdf4') + box(204, 40, 176, 50, GREEN, '#f0fdf4') +
-      F(108, 73, 'A + B = 3x + 2', 22, GREEN) + F(292, 73, 'B + A = 3x + 2', 22, GREEN) +
+    var s = box(12, 40, 184, 50, GREEN, '#f0fdf4') + box(204, 40, 184, 50, GREEN, '#f0fdf4') +
+      F(104, 73, 'A + B = 3x + 2', 20, GREEN) + F(296, 73, 'B + A = 3x + 2', 20, GREEN) +
       F(200, 134, 'A + B = B + A', 30, BLUE) +
       L(200, 174, 'đổi chỗ vẫn ra cùng tổng, như cộng số', 'order does not matter, just like numbers', 20, MUTED) +
-      F(200, 232, '(A + B) + C = A + (B + C)', 24, PURPLE) +
+      F(200, 232, '(A + B) + E = A + (B + E)', 24, PURPLE) +
       L(200, 270, 'gộp nhóm nào cũng được', 'group them either way', 20, MUTED);
     return card(s, 304);
   })();
 
   /* ---------- chain B: subtracting = adding the opposite; the classic forgotten sign ---------- */
   var picSubFlip = (function () {
-    var s = F(200, 42, '(2x + 5) − (x − 3)', 28);
-    s += F(196, 94, '= 2x + 5', 28, INK, 'end') + F(204, 94, '− x + 3', 28, RED, 'start');
-    s += F(200, 142, '−(x − 3) = −x + 3', 24, RED) + L(200, 176, 'cả hai hạng tử đổi dấu', 'both terms change sign', 20, RED);
-    s += F(200, 232, '= (2x − x) + (5 + 3)', 26, BLUE);
-    return card(s + F(200, 280, '= x + 8', 34, GREEN), 306);
+    var s = F(200, 42, '(3x + 4) − (x − 2)', 28);
+    s += F(196, 94, '= 3x + 4', 28, INK, 'end') + F(204, 94, '− x + 2', 28, RED, 'start');
+    s += F(200, 142, '−(x − 2) = −x + 2', 24, RED) + L(200, 176, 'cả hai hạng tử đổi dấu', 'both terms change sign', 20, RED);
+    s += F(200, 232, '= (3x − x) + (4 + 2)', 26, BLUE);
+    return card(s + F(200, 280, '= 2x + 6', 34, GREEN), 306);
   })();
   var picSubBad = (function () {
     var s = box(40, 22, 150, 46, RED, '#fef2f2') + box(210, 22, 150, 46, GREEN, '#f0fdf4') +
-      F(115, 54, 'x + 2', 30, RED) + F(285, 54, 'x + 8', 30, GREEN);
-    s += F(200, 106, '(2x + 5) − (x − 3)', 22, MUTED);
-    s += F(115, 150, '2x + 5 − x − 3', 21, RED) + F(285, 150, '2x + 5 − x + 3', 21, GREEN);
-    s += L(115, 186, 'quên đổi dấu −3', 'forgot to flip −3', 20, RED) + L(285, 186, 'đổi dấu cả hai', 'both signs flipped', 20, GREEN);
-    s += F(200, 244, 'x = 1:  A = 7,  B = −2,  A − B = 9', 22, BLUE);
-    return card(s + F(115, 288, '1 + 2 = 3 ≠ 9', 22, RED) + F(285, 288, '1 + 8 = 9', 22, GREEN) + tick(346, 270, 0.6), 314);
+      F(115, 54, '2x + 2', 30, RED) + F(285, 54, '2x + 6', 30, GREEN);
+    s += F(200, 106, '(3x + 4) − (x − 2)', 22, MUTED);
+    s += F(115, 150, '3x + 4 − x − 2', 21, RED) + F(285, 150, '3x + 4 − x + 2', 21, GREEN);
+    s += L(115, 186, 'quên đổi dấu −2', 'forgot to flip −2', 20, RED) + L(285, 186, 'đổi dấu cả hai', 'both signs flipped', 20, GREEN);
+    s += F(200, 244, 'x = 1:  C = 7,  D = −1,  C − D = 8', 22, BLUE);
+    return card(s + F(115, 288, '2 + 2 = 4 ≠ 8', 22, RED) + F(285, 288, '2 + 6 = 8', 22, GREEN) + tick(346, 270, 0.6), 314);
   })();
   var picOpp = (function () {
-    var s = F(200, 44, 'B + (A − B) = A ?', 28, PURPLE);
-    s += F(200, 104, '(x − 3) + (x + 8)', 26) + F(200, 148, '= 2x + 5 = A', 28, GREEN);
+    var s = F(200, 44, 'D + (C − D) = C ?', 28, PURPLE);
+    s += F(200, 104, '(x − 2) + (2x + 6)', 26) + F(200, 148, '= 3x + 4 = C', 28, GREEN);
     s += arrow(200, 166, 200, 192, MUTED, 4);
-    return card(s + L(200, 224, 'cộng lại ra A ⇒ phép trừ đúng', 'adding back gives A, so the subtraction is right', 20, INK), 256);
+    return card(s + L(200, 224, 'cộng lại ra C ⇒ phép trừ đúng', 'adding back gives C, so the subtraction is right', 20, INK), 256);
   })();
 
   /* ---------- chain C: monomial × polynomial, and the two exponent rules ---------- */
@@ -128,7 +128,7 @@
   var picExpAdd = (function () {
     var s = box(14, 20, 182, 112, GREEN, '#f0fdf4') + box(204, 20, 182, 112, BLUE, '#eff6ff');
     s += F(105, 56, 'CỘNG', 24, GREEN) + F(295, 56, 'NHÂN', 24, BLUE);
-    s += F(105, 100, '2x² + 3x² = 5x²', 21, INK) + F(295, 100, '2x² · 3x = 6x³', 21, INK);
+    s += F(105, 100, '4x² + 3x² = 7x²', 18, INK) + F(295, 100, '4x² · 3x = 12x³', 18, INK);
     s += L(105, 166, 'số mũ giữ nguyên', 'the exponent stays', 20, GREEN) + L(295, 166, 'số mũ cộng lại', 'the exponents add', 20, BLUE);
     s += F(105, 224, 'x + x² ≠ 2x²', 24, RED) + F(295, 224, 'x · x² = x³', 24, GREEN);
     return card(s + L(200, 266, 'hai hạng tử khác bậc không gộp được', 'different powers cannot be combined', 20, MUTED), 300);
@@ -178,9 +178,9 @@
     return card(s, g.bottom + 100);
   })();
   var picAreaMN = (function () {
-    var g = gridFig([2, 1], [-3, 1], GX, GY, GU, { soft: '#dbeafe', font: 24 });
-    var s = F(200, 34, '(x + 2)(x − 3)', 26, PURPLE);
-    s += g.s + F(200, g.bottom + 40, 'x² − 3x + 2x − 6', 26, INK) + F(200, g.bottom + 78, '= x² − x − 6', 28, GREEN);
+    var g = gridFig([1, 1], [-4, 1], GX, GY, GU, { soft: '#dbeafe', font: 24 });
+    var s = F(200, 34, '(x + 1)(x − 4)', 26, PURPLE);
+    s += g.s + F(200, g.bottom + 40, 'x² − 4x + x − 4', 26, INK) + F(200, g.bottom + 78, '= x² − 3x − 4', 28, GREEN);
     return card(s + L(200, g.bottom + 112, 'ô đỏ mang dấu trừ', 'a red cell carries a minus sign', 20, RED), g.bottom + 140);
   })();
   var picGridOnly = (function () {
@@ -188,13 +188,13 @@
     return card(F(200, 34, '(x + 2)(x − 3)', 26, PURPLE) + g.s + L(200, g.bottom + 40, 'gom bốn ô thành một đa thức', 'collect the four cells into one polynomial', 20, MUTED), g.bottom + 72);
   })();
   var picNoCross = (function () {
-    var g = gridFig([2, 1], [-3, 1], GX, GY, GU, { soft: '#dbeafe', font: 24 });
-    var s = F(200, 34, '(x + 2)(x − 3)', 26, PURPLE) + g.s;
-    var cA = cellRect([2, 1], [-3, 1], 0, 1, GX, GY, GU), cB = cellRect([2, 1], [-3, 1], 1, 0, GX, GY, GU);
+    var g = gridFig([1, 1], [-4, 1], GX, GY, GU, { soft: '#dbeafe', font: 24 });
+    var s = F(200, 34, '(x + 1)(x − 4)', 26, PURPLE) + g.s;
+    var cA = cellRect([1, 1], [-4, 1], 0, 1, GX, GY, GU), cB = cellRect([1, 1], [-4, 1], 1, 0, GX, GY, GU);
     s += box(cA.x, cA.y, cA.w, cA.h, RED, 'rgba(220,38,38,0.10)', true) + box(cB.x, cB.y, cB.w, cB.h, RED, 'rgba(220,38,38,0.10)', true);
-    s += F(170, g.bottom + 44, 'x² − 6', 30, RED) + cross(232, g.bottom + 22, 0.55) +
-      F(170, g.bottom + 94, 'x² − x − 6', 30, GREEN) + tick(270, g.bottom + 76, 0.7);
-    return card(s + L(200, g.bottom + 134, 'bỏ hai ô −3x và 2x là thiếu', 'dropping the −3x and 2x cells loses terms', 20, RED), g.bottom + 164);
+    s += F(165, g.bottom + 44, 'x² − 4', 30, RED) + cross(228, g.bottom + 22, 0.55) +
+      F(165, g.bottom + 94, 'x² − 3x − 4', 28, GREEN) + tick(276, g.bottom + 76, 0.7);
+    return card(s + L(200, g.bottom + 134, 'bỏ hai ô −4x và x là thiếu', 'dropping the −4x and x cells loses terms', 20, RED), g.bottom + 164);
   })();
 
   /* ---------- chain E: checking by putting the same number into both sides ---------- */
@@ -202,14 +202,14 @@
     var s = F(200, 40, 'x = 5', 30, PURPLE);
     s += box(14, 60, 182, 144, BLUE, '#eff6ff') + box(204, 60, 182, 144, GREEN, '#f0fdf4');
     s += L(105, 88, 'vế trái', 'left side', 20, BLUE) + L(295, 88, 'vế phải', 'right side', 20, GREEN);
-    s += F(105, 146, '(5 + 2)(5 − 3)', 21, INK) + F(105, 184, '= 7 · 2 = 14', 22, BLUE);
-    s += F(295, 146, '5² − 5 − 6', 22, INK) + F(295, 184, '= 25 − 11 = 14', 22, GREEN);
-    s += F(186, 244, '14 = 14', 32, GREEN) + tick(254, 222, 0.8);
+    s += F(105, 146, '(5 + 1)(5 − 4)', 19, INK) + F(105, 184, '= 6 · 1 = 6', 20, BLUE);
+    s += F(295, 146, '5² − 3·5 − 4', 19, INK) + F(295, 184, '= 25 − 19 = 6', 19, GREEN);
+    s += F(186, 244, '6 = 6', 32, GREEN) + tick(244, 222, 0.8);
     return card(s + L(200, 284, 'cùng một số thay vào cả hai vế', 'the same number goes into both sides', 20, MUTED), 316);
   })();
   var picMany = (function () {
-    var rows = M.tableOfProduct([2, 1], [-3, 1], [-1, 0, 1, 5], 'vi');
-    var s = F(200, 34, '(x + 2)(x − 3) = x² − x − 6 ?', 24), x0 = 40, y = 62, rowH = 44;
+    var rows = M.tableOfProduct([1, 1], [-4, 1], [-1, 0, 1, 5], 'vi');
+    var s = F(200, 34, '(x + 1)(x − 4) = x² − 3x − 4 ?', 22), x0 = 40, y = 62, rowH = 44;
     rows.forEach(function (r, i) {
       var col = r.match ? GREEN : RED;
       s += box(x0, y + i * rowH, 320, rowH - 6, col, r.match ? '#f0fdf4' : '#fef2f2');
@@ -232,17 +232,17 @@
   /* ---------- summary map ---------- */
   var figMap = (function () {
     function cell(x, y, stroke, title, l1, l2, note) {
-      return box(x, y, 184, 186, stroke, '#fff') + L(x + 92, y + 32, title[0], title[1], 20, stroke) +
+      return box(x, y, 184, 186, stroke, '#fff') + L(x + 92, y + 32, title[0], title[1], 19, stroke) +
         F(x + 92, y + 92, l1, 19, INK) + F(x + 92, y + 126, l2, 19, stroke) + L(x + 92, y + 162, note[0], note[1], 18, MUTED);
     }
     var s = '<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="600" rx="16" fill="#f8fafc"/>';
     s += box(12, 12, 376, 86, PURPLE, '#faf5ff') + L(200, 42, 'Bài toán đoán tuổi', 'The age trick', 20, PURPLE) + F(200, 84, '(x + 1)² − (x − 1)² = 4x', 20, INK);
     s += '<path d="M200,98 L200,116 M170,170 L104,204 M230,170 L296,204 M180,184 L104,396 M220,184 L296,396" stroke="#a78bfa" stroke-width="3" fill="none"/>';
     s += '<circle cx="200" cy="148" r="34" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + F(200, 156, 'A, B', 20, '#4c1d95');
-    s += cell(10, 204, GREEN, ['Cộng / trừ', 'Add / subtract'], 'A + B = 3x + 2', 'A − B = x + 8', ['đổi dấu cả ngoặc', 'flip the whole bracket']);
-    s += cell(206, 204, BLUE, ['Nhân', 'Multiply'], '(x + 2)(x − 3)', '= x² − x − 6', ['mỗi ô một tích', 'one product per cell']);
-    s += cell(10, 404, ORANGE, ['Bậc của tổng', 'Degree of a sum'], 'P + Q = 8x + 2', 'x² − x² = 0', ['thu gọn rồi đọc bậc', 'collect, then read it']);
-    s += cell(206, 404, RED, ['Thay số kiểm tra', 'Check by substituting'], 'x = 5', '14 = 14', ['hai vế phải khớp', 'both sides must agree']);
+    s += cell(10, 204, GREEN, ['Cộng / trừ', 'Add / subtract'], 'A + B = 3x + 2', 'C − D = 2x + 6', ['đổi dấu cả ngoặc', 'flip every sign']);
+    s += cell(206, 204, BLUE, ['Nhân', 'Multiply'], '(x + 1)(x − 4)', '= x² − 3x − 4', ['mỗi ô một tích', 'one per cell']);
+    s += cell(10, 404, ORANGE, ['Bậc của tổng', 'Degree of a sum'], 'P + Q = 8x + 2', 'x² − x² = 0', ['thu gọn trước', 'collect first']);
+    s += cell(206, 404, RED, ['Thay số thử', 'Test a number'], 'x = 5', '6 = 6', ['hai vế phải khớp', 'both sides agree']);
     return s + '</svg>';
   })();
 
@@ -315,7 +315,7 @@
 
   KL.registerLesson({
     id: 'm7-polynomial-operations',
-    version: 6,
+    version: 7,
     minutes: 35,
     summary: q('Trừ một đa thức là đổi dấu MỌI hạng tử của nó, không chỉ hạng tử đầu. Con dùng cột thẳng bậc, lưới ô nhân và phép thay số để tự kiểm tra.',
       'Subtracting a polynomial flips ALL of its terms, not just the first. Line terms up by degree, use a product grid, then check by putting a number in for x.'),
@@ -357,9 +357,9 @@
           'A square of side x + 1 holding a grey square of side x − 1 in the top-left corner; the rest is a blue strip 2 wide, area 2(x + 1), and a green strip 2 wide, area 2(x − 1). At right: for x = 12, 13² − 11² = 169 − 121 = 48. Below: 2(x + 1) + 2(x − 1) = 4x.') },
         prompt: q('Vì sao anh chỉ cần nghe kết quả cuối là đoán đúng tuổi?', 'Why is the final result alone enough to tell the age?'),
         options: [
-          { text: q('Vì kết quả cuối luôn gấp 4 lần tuổi', 'The result is always four times the age') },
-          { text: q('Vì anh đoán mò, trúng thì nói', 'He guessed and got lucky') },
-          { text: q('Vì phải nói cả hai bình phương mới đoán được', 'He would need both squares first') }
+          { text: q('Kết quả luôn gấp 4 lần tuổi', 'It is always four times the age') },
+          { text: q('Anh đoán mò theo tuổi lớp 7, trúng thì nói', 'He guessed a grade-7 age and got lucky') },
+          { text: q('Phải đọc cả hai bình phương mới đoán được', 'He would need both square numbers first') }
         ],
         answer: 0,
         reveal: q('Gọi tuổi là x. Kết quả thứ nhất là (x + 1)² = x² + 2x + 1, kết quả thứ hai là (x − 1)² = x² − 2x + 1.\nTrừ hai đa thức thì x² và 1 đều triệt tiêu, chỉ còn 2x − (−2x) = 4x. Nên anh chỉ việc lấy kết quả chia cho 4: 48 : 4 = 12.',
@@ -371,9 +371,9 @@
           'The workbench has three panels: **Add / subtract** (columns by degree, the red row is the sign flip), **Multiply** (a grid: press each cell to open its product) and **Check by substituting** (type a value of x).'),
         widget: 'm7-polynomial-operations/poly-ops',
         tasks: [
-          { id: 'flip', auto: true, text: q('Chọn A trừ B. Dòng đổi dấu có cả hai hạng tử của B không?', 'Choose A minus B. Does the flip row change both terms of B?') },
+          { id: 'flip', auto: true, text: q('Chọn F trừ G. Dòng đổi dấu có cả hai hạng tử của G không?', 'Choose F minus G. Does the flip row change both terms of G?') },
           { id: 'drop', auto: true, text: q('Tìm hai đa thức bậc 2 mà tổng chỉ còn bậc 1.', 'Find two degree-2 polynomials whose sum has degree 1.') },
-          { id: 'cells', auto: true, text: q('Ở bảng Nhân, mở hết 4 ô của (x + 2) · (x − 3).', 'In the Multiply panel, open all 4 cells of (x + 2) · (x − 3).') },
+          { id: 'cells', auto: true, text: q('Ở bảng Nhân, mở hết 4 ô của (x + 5) · (x − 1).', 'In the Multiply panel, open all 4 cells of (x + 5) · (x − 1).') },
           { id: 'match', auto: true, text: q('Ở bảng Thay số, thử ít nhất hai giá trị x với kết quả đúng.', 'In the check panel, try at least two values of x on the correct result.') }
         ],
         phet: {
@@ -390,7 +390,7 @@
               text: q('Viết hai đa thức thẳng cột theo bậc: 2x với x, 5 với −3. Tổng là 3x + 2.', 'Line the terms up by degree: 2x with x, 5 with −3. The sum is 3x + 2.') },
             { svg: picGap, alt: q('Đặt tính E + S với E = −2x³ + 3x + 1 khuyết x²; cột x² được viền nét đứt màu đỏ để trống.', 'The layout of E + S, where E = −2x³ + 3x + 1 has no x² term; the x² column is boxed in red dashes and left empty.'),
               text: q('E = −2x³ + 3x + 1 khuyết x², nên cột x² vẫn để trống khi đặt tính.', 'E has no x² term, so the x² column stays empty in the layout.') },
-            { svg: picComm, alt: q('Hai khung: A + B = 3x + 2 và B + A = 3x + 2, dưới ghi A + B = B + A và (A + B) + C = A + (B + C).', 'Two boxes: A + B = 3x + 2 and B + A = 3x + 2, under them A + B = B + A and (A + B) + C = A + (B + C).'),
+            { svg: picComm, alt: q('Hai khung: A + B = 3x + 2 và B + A = 3x + 2, dưới ghi A + B = B + A và (A + B) + E = A + (B + E).', 'Two boxes: A + B = 3x + 2 and B + A = 3x + 2, under them A + B = B + A and (A + B) + E = A + (B + E).'),
               text: q('Đổi chỗ vẫn ra cùng tổng, như cộng số: A + B = B + A.', 'Swapping the order keeps the sum, just as with numbers: A + B = B + A.') }
           ] },
           { type: 'check', question: { id: 'c-add-like', type: 'mcq',
@@ -402,12 +402,12 @@
             ],
             explain: q('Chỉ cộng hệ số của hai hạng tử CÙNG Bậc. Muốn biết có cùng bậc không, nhìn số mũ của x.', 'Add coefficients only of terms with the SAME degree. Compare the exponents of x.') } },
           { type: 'chain', title: q('Trừ: đổi dấu mọi hạng tử', 'Subtracting: flip every term'), items: [
-            { svg: picSubFlip, alt: q('(2x + 5) − (x − 3) bỏ ngoặc thành 2x + 5 − x + 3 (phần − x + 3 tô đỏ), rồi nhóm (2x − x) + (5 + 3) = x + 8.', '(2x + 5) − (x − 3) opens to 2x + 5 − x + 3 (the part − x + 3 in red), then (2x − x) + (5 + 3) = x + 8.'),
-              text: q('Bỏ ngoặc sau dấu trừ: −(x − 3) thành −x + 3. Cả hai hạng tử đều đổi dấu.', 'After a minus, opening brackets flips both signs: −(x − 3) = −x + 3.') },
-            { svg: picSubBad, alt: q('Hai cột so sánh: x + 2 (quên đổi dấu −3) và x + 8 (đổi đủ). Thử x = 1 thì A − B = 9; cột trái ra 3, cột phải ra 9.', 'Two columns compared: x + 2 (−3 not flipped) and x + 8 (both flipped). At x = 1 the difference is 9; the left gives 3, the right gives 9.'),
-              text: q('Quên đổi dấu hạng tử sau thì ra x + 2. Ở x = 1, đáp đó bằng 3, hiệu thật bằng 9.', 'Forgetting the second flip gives x + 2. At x = 1 that is 3, while the difference is 9.') },
-            { svg: picOpp, alt: q('Cộng lại để thử: (x − 3) + (x + 8) = 2x + 5 = A.', 'Adding back to check: (x − 3) + (x + 8) = 2x + 5 = A.'),
-              text: q('Muốn thử phép trừ, cộng lại: B + (A − B) phải ra A.', 'To test a subtraction, add back: B + (A − B) must give A.') }
+            { svg: picSubFlip, alt: q('(3x + 4) − (x − 2) bỏ ngoặc thành 3x + 4 − x + 2 (phần − x + 2 tô đỏ), rồi nhóm (3x − x) + (4 + 2) = 2x + 6.', '(3x + 4) − (x − 2) opens to 3x + 4 − x + 2 (the part − x + 2 in red), then (3x − x) + (4 + 2) = 2x + 6.'),
+              text: q('Cho C = 3x + 4, D = x − 2. Bỏ ngoặc −(x − 2) thành −x + 2: đổi dấu cả hai.', 'With C = 3x + 4 and D = x − 2, opening −(x − 2) flips both signs: −x + 2.') },
+            { svg: picSubBad, alt: q('Hai cột so sánh: 2x + 2 (quên đổi dấu −2) và 2x + 6 (đổi đủ). Thử x = 1 thì C − D = 8; cột trái ra 4, cột phải ra 8.', 'Two columns compared: 2x + 2 (−2 not flipped) and 2x + 6 (both flipped). At x = 1 the difference is 8; the left gives 4, the right gives 8.'),
+              text: q('Quên đổi dấu hạng tử sau thì ra 2x + 2. Ở x = 1, đáp đó bằng 4, hiệu thật bằng 8.', 'Forgetting the second flip gives 2x + 2. At x = 1 that is 4, while the difference is 8.') },
+            { svg: picOpp, alt: q('Cộng lại để thử: (x − 2) + (2x + 6) = 3x + 4 = C.', 'Adding back to check: (x − 2) + (2x + 6) = 3x + 4 = C.'),
+              text: q('Muốn thử phép trừ, cộng lại: D + (C − D) phải ra C.', 'To test a subtraction, add back: D + (C − D) must give C.') }
           ] },
           { type: 'check', question: { id: 'c-sub-sign', type: 'mcq',
             prompt: q('(2x + 5) − (x − 3) bằng đa thức nào?', 'Which polynomial equals (2x + 5) − (x − 3)?'),
@@ -417,12 +417,12 @@
               { text: q('3x + 8', '3x + 8'), feedback: q('Phần dấu đúng, nhưng con cộng 2x + x thay vì trừ. 2x − x = x.', 'The signs are right, but you added 2x + x instead of subtracting. 2x − x = x.') }
             ],
             explain: q('Dấu trừ trước ngoặc đổi dấu TẤT CẢ hạng tử trong ngoặc, rồi mới cộng từng cột.', 'A minus in front of brackets changes every sign inside, then add down each column.') } },
-          { type: 'callout', kind: 'myth', text: q('**"Chỉ đổi dấu hạng tử đầu tiên."** Sai. Dấu trừ chia cho cả ngoặc, nên −(x − 3) = −x + 3. Viết thiếu dấu ở hạng tử cuối biến 8 thành 2. Cách bắt lỗi: thay một giá trị vào cả hai vế.',
-            '**"Only flip the first term."** Wrong. The minus spreads over the whole bracket, so −(x − 3) = −x + 3. Missing the last flip turns 8 into 2. Catch it by putting one value into both sides.') },
+          { type: 'callout', kind: 'myth', text: q('**"Chỉ đổi dấu hạng tử đầu tiên."** Sai. Dấu trừ áp cho cả ngoặc, nên −(x − 2) = −x + 2. Viết thiếu dấu ở hạng tử cuối biến 6 thành 2. Cách bắt lỗi: thay một giá trị vào cả hai vế.',
+            '**"Only flip the first term."** Wrong. The minus spreads over the whole bracket, so −(x − 2) = −x + 2. Missing the last flip turns 6 into 2. Catch it by putting one value into both sides.') },
           { type: 'chain', title: q('Nhân đơn thức với đa thức', 'Multiplying a monomial by a polynomial'), items: [
             { svg: picDist, alt: q('3x nhân từng hạng tử của 2x² − 5x + 4: được 6x³, −15x² và 12x, tổng là 6x³ − 15x² + 12x.', '3x times each term of 2x² − 5x + 4: 6x³, −15x² and 12x, which add up to 6x³ − 15x² + 12x.'),
               text: q('Nhân 3x với từng hạng tử rồi cộng: 6x³ − 15x² + 12x.', 'Multiply 3x by each term, then add: 6x³ − 15x² + 12x.') },
-            { svg: picExpAdd, alt: q('Hai khung: cộng thì 2x² + 3x² = 5x² giữ nguyên số mũ; nhân thì 2x² · 3x = 6x³ cộng số mũ.', 'Two boxes: adding gives 2x² + 3x² = 5x² with the exponent kept; multiplying gives 2x² · 3x = 6x³ with exponents added.'),
+            { svg: picExpAdd, alt: q('Hai khung: cộng thì 4x² + 3x² = 7x² giữ nguyên số mũ; nhân thì 4x² · 3x = 12x³ cộng số mũ.', 'Two boxes: adding gives 4x² + 3x² = 7x² with the exponent kept; multiplying gives 4x² · 3x = 12x³ with exponents added.'),
               text: q('Cộng thì giữ số mũ, nhân thì cộng số mũ: x · x² = x³.', 'Adding keeps the exponent, multiplying adds them: x · x² = x³.') },
             { svg: picDistCheck, alt: q('Tại x = 2: 3 · 2 · (2 · 4 − 5 · 2 + 4) = 6 · 2 = 12 và 6 · 8 − 15 · 4 + 12 · 2 = 48 − 60 + 24 = 12.', 'At x = 2: 3 · 2 · (2 · 4 − 5 · 2 + 4) = 6 · 2 = 12 and 6 · 8 − 15 · 4 + 12 · 2 = 48 − 60 + 24 = 12.'),
               text: q('Thay x = 2 vào cả hai dòng: 12 và 12, khớp nhau.', 'Put x = 2 into both lines: 12 and 12, they match.') }
@@ -430,17 +430,17 @@
           { type: 'chain', title: q('Nhân đa thức với đa thức: lưới ô', 'Multiplying two polynomials: a grid'), items: [
             { svg: picAreaPU, alt: q('Lưới 2 × 2 của (x + 2)(x + 3): bốn ô x² (cạnh 2,6), 3x, 2x và 6; ô vẽ đúng kích thước; tổng x² + 5x + 6.', 'The 2 by 2 grid for (x + 2)(x + 3): cells x² (side 2.6), 3x, 2x and 6, each drawn to scale; the total is x² + 5x + 6.'),
               text: q('Lưới 2 × 2: mỗi ô một tích, kích thước ô đúng bằng số trong ô.', 'A 2 by 2 grid: one product per cell, sized to match its number.') },
-            { svg: picAreaMN, alt: q('Lưới 2 × 2 của (x + 2)(x − 3): ô x² và 2x xanh, ô −3x và −6 đỏ; cột −3 rộng 3 ô đơn vị; cộng lại được x² − x − 6.', 'The 2 by 2 grid for (x + 2)(x − 3): the x² and 2x cells blue, the −3x and −6 cells red; the −3 column is 3 unit squares wide; together x² − x − 6.'),
-              text: q('Ô đỏ mang dấu trừ. Gom lại: −3x với 2x thành −x, nên tích là x² − x − 6.', 'Red cells carry a minus. −3x with 2x makes −x, so the product is x² − x − 6.') },
-            { svg: picNoCross, alt: q('Cùng lưới 4 ô nhưng gạch chéo hai ô −3x và 2x, bên dưới so sánh x² − 6 (sai) với x² − x − 6 (đúng).', 'The same four-cell grid with the −3x and 2x cells crossed out; below, x² − 6 (wrong) compared with x² − x − 6 (right).'),
-              text: q('Bỏ hai ô chéo thì còn x² − 6, thiếu mất −3x và 2x.', 'Dropping the two cross cells leaves x² − 6, missing −3x and 2x.') }
+            { svg: picAreaMN, alt: q('Lưới 2 × 2 của (x + 1)(x − 4): ô x² và x xanh, ô −4x và −4 đỏ; cột −4 rộng 4 ô đơn vị; cộng lại được x² − 3x − 4.', 'The 2 by 2 grid for (x + 1)(x − 4): the x² and x cells blue, the −4x and −4 cells red; the −4 column is 4 unit squares wide; together x² − 3x − 4.'),
+              text: q('Ô đỏ mang dấu trừ. Gom lại: −4x với x thành −3x, nên tích là x² − 3x − 4.', 'Red cells carry a minus. −4x with x makes −3x, so the product is x² − 3x − 4.') },
+            { svg: picNoCross, alt: q('Cùng lưới 4 ô nhưng gạch chéo hai ô −4x và x, bên dưới so sánh x² − 4 (sai) với x² − 3x − 4 (đúng).', 'The same four-cell grid with the −4x and x cells crossed out; below, x² − 4 (wrong) compared with x² − 3x − 4 (right).'),
+              text: q('Bỏ hai ô chéo thì còn x² − 4, thiếu mất −4x và x.', 'Dropping the two cross cells leaves x² − 4, missing −4x and x.') }
           ] },
           { type: 'check', question: { id: 'c-area', type: 'mcq',
             prompt: q('Tích (x + 2)(x − 3) cần bao nhiêu ô trong lưới?', 'How many grid cells does the product (x + 2)(x − 3) need?'),
             options: [
-              { text: q('4 ô, vì 2 hạng tử × 2 hạng tử', '4 cells: 2 terms × 2 terms'), correct: true, feedback: q('Đúng. Mỗi hạng tử của đa thức này nhân từng hạng tử của đa thức kia.', 'Right. Each term of one polynomial meets every term of the other.') },
-              { text: q('2 ô, đầu nhân đầu, cuối nhân cuối', '2 cells: first with first, last with last'), feedback: q('Như vậy thiếu −3x và 2x. Kết quả sẽ ra x² − 6, sai.', 'That misses −3x and 2x, leaving the wrong x² − 6.') },
-              { text: q('3 ô, vì hai ô cùng bậc gộp làm một', '3 cells, because two cells of the same degree merge'), feedback: q('Lúc vẽ lưới thì vẫn 4 ô; gộp hạng tử cùng bậc là bước SAU khi mở hết ô.', 'The grid still has 4 cells; collecting like degrees comes AFTER opening them.') }
+              { text: q('4 ô, do 2 hạng tử × 2 hạng tử', '4 cells: 2 terms × 2 terms'), correct: true, feedback: q('Đúng. Mỗi hạng tử của đa thức này nhân từng hạng tử của đa thức kia.', 'Right. Each term of one polynomial meets every term of the other.') },
+              { text: q('2 ô, chỉ lấy đầu nhân đầu, cuối nhân cuối', '2 cells: only first with first, last with last'), feedback: q('Như vậy thiếu −3x và 2x. Kết quả sẽ ra x² − 6, sai.', 'That misses −3x and 2x, leaving the wrong x² − 6.') },
+              { text: q('3 ô, vì hai ô cùng bậc gộp lại làm một', '3 cells, because two like-degree cells merge'), feedback: q('Lúc vẽ lưới thì vẫn 4 ô; gộp hạng tử cùng bậc là bước SAU khi mở hết ô.', 'The grid still has 4 cells; collecting like degrees comes AFTER opening them.') }
             ],
             explain: q('Đếm ô bằng số hạng tử của hai đa thức nhân nhau: (m hạng tử) × (n hạng tử) = m · n ô.', 'Count cells from the number of terms: m terms × n terms = m · n cells.') } },
           { type: 'check', question: { id: 'm7-pop-chk-area-grid', type: 'mcq',
@@ -453,21 +453,21 @@
             ],
             explain: q('Tổng 4 ô là x² + x + 4x + 4 = x² + 5x + 4. Thử x = 2: (6)(3) = 18 và 4 + 10 + 4 = 18.', 'The 4 cells add to x² + x + 4x + 4 = x² + 5x + 4. At x = 2: 6 · 3 = 18 and 4 + 10 + 4 = 18.') } },
           { type: 'chain', title: q('Thay số để kiểm tra', 'Checking by substituting'), items: [
-            { svg: picSides, alt: q('Tại x = 5: vế trái (5 + 2)(5 − 3) = 7 · 2 = 14; vế phải 5² − 5 − 6 = 25 − 11 = 14. Hai ô khớp nhau.', 'At x = 5: the left side (5 + 2)(5 − 3) = 7 · 2 = 14; the right side 5² − 5 − 6 = 25 − 11 = 14. The two boxes agree.'),
-              text: q('Ở x = 5, vế trái (5 + 2)(5 − 3) bằng 14; vế phải 5² − 5 − 6 cũng bằng 14.', 'At x = 5 the left side (5 + 2)(5 − 3) is 14; the right side 5² − 5 − 6 is 14 too.') },
-            { svg: picMany, alt: q('Bảng bốn hàng x = −1, 0, 1, 5; mỗi hàng ghi giá trị vế trái, dấu bằng, giá trị vế phải: −4 = −4, −6 = −6, −6 = −6, 14 = 14.', 'A four-row table for x = −1, 0, 1, 5; each row shows the left value, an equals sign and the right value: −4 = −4, −6 = −6, −6 = −6, 14 = 14.'),
+            { svg: picSides, alt: q('Tại x = 5: vế trái (5 + 1)(5 − 4) = 6 · 1 = 6; vế phải 5² − 3·5 − 4 = 25 − 19 = 6. Hai ô khớp nhau.', 'At x = 5: the left side (5 + 1)(5 − 4) = 6 · 1 = 6; the right side 5² − 3·5 − 4 = 25 − 19 = 6. The two boxes agree.'),
+              text: q('Ở x = 5, vế trái (5 + 1)(5 − 4) bằng 6; vế phải 5² − 3·5 − 4 cũng bằng 6.', 'At x = 5 the left side (5 + 1)(5 − 4) is 6; the right side 5² − 3·5 − 4 is 6 too.') },
+            { svg: picMany, alt: q('Bảng bốn hàng x = −1, 0, 1, 5; mỗi hàng ghi giá trị vế trái, dấu bằng, giá trị vế phải: 0 = 0, −4 = −4, −6 = −6, 6 = 6.', 'A four-row table for x = −1, 0, 1, 5; each row shows the left value, an equals sign and the right value: 0 = 0, −4 = −4, −6 = −6, 6 = 6.'),
               text: q('Thử thêm x = −1, 0, 1: cả bốn giá trị đều khớp.', 'Try x = −1, 0, 1 as well: all four values agree.') }
           ] },
           { type: 'check', question: { id: 'c-check', type: 'mcq',
-            prompt: q('Bạn Bình ra kết quả x² − 5x − 6. Thay x = 5 thì phát hiện gì?', 'Binh gets x² − 5x − 6. What does putting in x = 5 reveal?'),
+            prompt: q('Với (x + 3)(x − 2), Bình ra x² − 5x − 6. Thay x = 5 thì phát hiện gì?', 'For (x + 3)(x − 2), Binh gets x² − 5x − 6. What does putting in x = 5 reveal?'),
             options: [
-              { text: q('Vế trái 14, vế phải −6: kết quả sai', 'Left side 14, right side −6: the answer is wrong'), correct: true, feedback: q('Đúng. 5² − 5 · 5 − 6 = −6, khác 14, nên tích phải viết lại.', 'Right. 5² − 5 · 5 − 6 = −6, not 14, so the product needs redoing.') },
-              { text: q('Hai vế cùng bằng 14: kết quả đúng', 'Both sides are 14: the answer is right'), feedback: q('Con lấy vế trái cho cả vế phải. Ở x² − 5x − 6 thì 5² − 25 − 6 = −6.', 'You used the left side twice. For x² − 5x − 6 the value is 25 − 25 − 6 = −6.') },
-              { text: q('Không thử được vì chưa biết x', 'It cannot be tested because x is unknown'), feedback: q('Con tự chọn x. Chính việc thay một số tùy ý mới kiểm tra được nhanh.', 'You choose x. Putting in any number is exactly what makes checking fast.') }
+              { text: q('Vế trái 24, vế phải −6: kết quả sai', 'Left 24, right −6: the result is wrong'), correct: true, feedback: q('Đúng. 5² − 5 · 5 − 6 = −6, khác 8 · 3 = 24, nên tích phải viết lại.', 'Right. 25 − 25 − 6 = −6, not 8 · 3 = 24, so the product needs redoing.') },
+              { text: q('Hai vế cùng bằng 24 nên kết quả đúng', 'Both sides equal 24, so it is right'), feedback: q('Con lấy vế trái cho cả vế phải. Ở x² − 5x − 6 thì 5² − 25 − 6 = −6.', 'You used the left side twice. For x² − 5x − 6 the value is 25 − 25 − 6 = −6.') },
+              { text: q('Không thử được vì chưa biết giá trị x', 'Cannot test since x is still unknown'), feedback: q('Con tự chọn x. Chính việc thay một số tùy ý mới kiểm tra được nhanh.', 'You choose x. Putting in any number is exactly what makes checking fast.') }
             ],
             explain: q('Hai vế của một đẳng thức phải cho cùng một giá trị với MỌI x. Một giá trị lệch đủ để bác bỏ.', 'Both sides of an identity must give the same value for EVERY x. One mismatch is enough to reject it.') } },
-          { type: 'callout', kind: 'myth', text: q('**"(x + 2)(x − 3) = x² − 6."** Thiếu hai ô chéo −3x và 2x. Cũng sai khi viết x² + x − 6: dấu của −3x và 2x bị đảo ngược. Luôn mở đủ 4 ô rồi mới thu gọn.',
-            '**"(x + 2)(x − 3) = x² − 6."** This drops the cross cells −3x and 2x. x² + x − 6 is wrong too: the signs of −3x and 2x got swapped. Open all four cells before collecting.') },
+          { type: 'callout', kind: 'myth', text: q('**"(x + 1)(x − 4) = x² − 4."** Thiếu hai ô chéo −4x và x. Cũng sai khi viết x² + 3x − 4: dấu của −4x và x bị đảo ngược. Luôn mở đủ 4 ô rồi mới thu gọn.',
+            '**"(x + 1)(x − 4) = x² − 4."** This drops the cross cells −4x and x. x² + 3x − 4 is wrong too: the signs of −4x and x got swapped. Open all four cells before collecting.') },
           { type: 'callout', kind: 'model', text: q('Ô diện tích chỉ là mô hình: cạnh là độ dài nên chỉ vẽ được số dương, và ô mang dấu trừ phải hiểu là "bớt ra". Muốn nhân với đa thức bậc 2 thì dùng bảng tích, không vẽ ô theo diện tích nữa.',
             'Area cells are only a model: sides are lengths, so they show positive numbers, and a minus cell means "take away". For a degree-2 factor use a product table instead of areas.') }
         ]
@@ -475,16 +475,16 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: trên cùng là bài toán đoán tuổi (x + 1)² − (x − 1)² = 4x; giữa là hai đa thức A, B; bốn ô: Cộng/trừ (A + B = 3x + 2, A − B = x + 8, đổi dấu cả ngoặc), Nhân ((x + 2)(x − 3) = x² − x − 6, mỗi ô một tích), Bậc của tổng (P + Q = 8x + 2 vì x² − x² = 0, thu gọn rồi đọc bậc), Thay số kiểm tra (x = 5: 14 = 14).',
-            'Map: at the top the age trick (x + 1)² − (x − 1)² = 4x; in the middle polynomials A and B; four boxes: Add/subtract (A + B = 3x + 2, A − B = x + 8, flip the whole bracket), Multiply ((x + 2)(x − 3) = x² − x − 6, one product per cell), Degree of a sum (P + Q = 8x + 2 since x² − x² = 0, collect then read it), Check by substituting (x = 5: 14 = 14).'),
+          alt: q('Sơ đồ: trên cùng là bài toán đoán tuổi (x + 1)² − (x − 1)² = 4x; giữa là hai đa thức A, B; bốn ô: Cộng/trừ (A + B = 3x + 2, C − D = 2x + 6, đổi dấu cả ngoặc), Nhân ((x + 1)(x − 4) = x² − 3x − 4, mỗi ô một tích), Bậc của tổng (P + Q = 8x + 2 vì x² − x² = 0, thu gọn trước), Thay số thử (x = 5: 6 = 6).',
+            'Map: at the top the age trick (x + 1)² − (x − 1)² = 4x; in the middle polynomials A and B; four boxes: Add/subtract (A + B = 3x + 2, C − D = 2x + 6, flip every sign), Multiply ((x + 1)(x − 4) = x² − 3x − 4, one per cell), Degree of a sum (P + Q = 8x + 2 since x² − x² = 0, collect first), Test a number (x = 5: 6 = 6).'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picAddCol, alt: q('Đặt tính A + B ra 3x + 2.', 'The layout of A + B giving 3x + 2.'), text: q('Cộng theo cột: hạng tử cùng bậc thẳng hàng.', 'Add down columns: like powers line up.') },
-          { svg: picSubFlip, alt: q('(2x + 5) − (x − 3) = x + 8 sau khi đổi dấu.', '(2x + 5) − (x − 3) = x + 8 after the sign flip.'), text: q('Trừ: đổi dấu mọi hạng tử trong ngoặc.', 'Subtracting: flip every term inside the bracket.') },
+          { svg: picSubFlip, alt: q('(3x + 4) − (x − 2) = 2x + 6 sau khi đổi dấu.', '(3x + 4) − (x − 2) = 2x + 6 after the sign flip.'), text: q('Trừ: đổi dấu mọi hạng tử trong ngoặc.', 'Subtracting: flip every term inside the bracket.') },
           { svg: picComm, alt: q('A + B = B + A.', 'A + B = B + A.'), text: q('Phép cộng đa thức có tính chất như cộng số.', 'Polynomial addition obeys the number rules.') },
-          { svg: picAreaMN, alt: q('Lưới bốn ô của (x + 2)(x − 3).', 'The four-cell grid of (x + 2)(x − 3).'), text: q('Nhân: mỗi hạng tử × từng hạng tử kia.', 'Multiply: each term by every term of the other.') },
+          { svg: picAreaMN, alt: q('Lưới bốn ô của (x + 1)(x − 4).', 'The four-cell grid of (x + 1)(x − 4).'), text: q('Nhân: mỗi hạng tử × từng hạng tử kia.', 'Multiply: each term by every term of the other.') },
           { svg: picExpAdd, alt: q('Cộng giữ số mũ, nhân cộng số mũ.', 'Adding keeps exponents, multiplying adds them.'), text: q('Cộng giữ số mũ, nhân cộng số mũ.', 'Adding keeps the exponent; multiplying adds it.') },
-          { svg: picSides, alt: q('Tại x = 5 hai vế cùng bằng 14.', 'At x = 5 both sides are 14.'), text: q('Thay số vào hai vế để bắt lỗi.', 'Put a number into both sides to catch mistakes.') }
+          { svg: picSides, alt: q('Tại x = 5 hai vế cùng bằng 6.', 'At x = 5 both sides are 6.'), text: q('Thay số vào hai vế để bắt lỗi.', 'Put a number into both sides to catch mistakes.') }
         ],
         links: [
           { lesson: 'm7-polynomial', note: q('Bài trước cho con biết thu gọn, sắp xếp theo luỹ thừa giảm và đọc bậc, hệ số cao nhất, hệ số tự do. Ở đây con dùng ngay: đặt tính thẳng cột là xếp theo bậc, và sau mỗi phép cộng, trừ, nhân đều phải thu gọn rồi mới đọc bậc.', 'The last lesson gave you collecting, descending order and reading degree, leading coefficient and constant term. Here you use them straight away: lining terms in columns is sorting by degree, and after every sum, difference or product you collect before reading the degree.') },
@@ -498,18 +498,18 @@
             prompt: q('Hoa tính (x² + 3x − 2) − (−x² + 5x + 4) = x² + 3x − 2 + x² − 5x + 4 = 2x² − 2x + 2. Hoa sai ở đâu?', 'Hoa works out (x² + 3x − 2) − (−x² + 5x + 4) = x² + 3x − 2 + x² − 5x + 4 = 2x² − 2x + 2. Where is her mistake?'),
             figure: { svg: picSubCols, alt: q('Đặt tính P − Q: dòng P = x² + 3x − 2, dòng đỏ −Q = x² − 5x − 4, kết quả 2x² − 2x − 6.', 'The layout of P − Q: row P = x² + 3x − 2, red row −Q = x² − 5x − 4, result 2x² − 2x − 6.') },
             options: [
-              { text: q('Quên đổi dấu hạng tử cuối: phải là −4', 'She forgot to flip the last term: it must be −4'), correct: true, feedback: q('Đúng. −(+4) = −4, nên hạng tử tự do là −2 − 4 = −6. Kết quả là 2x² − 2x − 6.', 'Right. −(+4) = −4, so the constant is −2 − 4 = −6. The answer is 2x² − 2x − 6.') },
-              { text: q('Tính sai 3x − 5x = −2x', 'She got 3x − 5x = −2x wrong'), feedback: q('Phần đó đúng: 3x − 5x = −2x. Lỗi nằm ở dấu của hạng tử tự do.', 'That part is fine: 3x − 5x = −2x. The error is in the constant term sign.') },
-              { text: q('Hoa tính đúng, kết quả 2x² − 2x + 2', 'Hoa is right: 2x² − 2x + 2'), feedback: q('Thử x = 0: đa thức thứ nhất −2, thứ hai +4, hiệu −6. Đáp của Hoa ra +2 nên sai.', 'Try x = 0: the first gives −2, the second +4, so the difference is −6. Hoa\'s +2 cannot be right.') }
+              { text: q('Quên đổi dấu hạng tử cuối thành −4', 'Forgot to flip the last term to −4'), correct: true, feedback: q('Đúng. −(+4) = −4, nên hạng tử tự do là −2 − 4 = −6. Kết quả là 2x² − 2x − 6.', 'Right. −(+4) = −4, so the constant is −2 − 4 = −6. The answer is 2x² − 2x − 6.') },
+              { text: q('Hoa tính sai phép trừ 3x − 5x = −2x', 'Hoa got the middle step 3x − 5x = −2x wrong'), feedback: q('Phần đó đúng: 3x − 5x = −2x. Lỗi nằm ở dấu của hạng tử tự do.', 'That part is fine: 3x − 5x = −2x. The error is in the constant term sign.') },
+              { text: q('Hoa làm đúng hết, kết quả 2x² − 2x + 2', 'Hoa did every step right: 2x² − 2x + 2'), feedback: q('Thử x = 0: đa thức thứ nhất −2, thứ hai +4, hiệu −6. Đáp của Hoa ra +2 nên sai.', 'Try x = 0: the first gives −2, the second +4, so the difference is −6. Hoa\'s +2 cannot be right.') }
             ],
             explain: q('Dấu trừ đứng trước ngoặc đổi dấu cả ba hạng tử bên trong, kể cả hạng tử tự do.', 'The minus in front of the bracket flips all three terms inside, including the constant.') },
 
           { id: 'p-degdrop', type: 'mcq', kind: 'what-if',
             prompt: q('P = x² + 3x − 2 và Q = −x² + 5x + 4 đều bậc 2. Tổng P + Q có bậc bao nhiêu?', 'P = x² + 3x − 2 and Q = −x² + 5x + 4 both have degree 2. What is the degree of P + Q?'),
             options: [
-              { text: q('Bậc 1, vì hệ số x² triệt tiêu', 'Degree 1, since the x² coefficients cancel'), correct: true, feedback: q('Đúng. 1 + (−1) = 0 nên x² biến mất; P + Q = 8x + 2.', 'Right. 1 + (−1) = 0 kills x², and P + Q = 8x + 2.') },
-              { text: q('Bậc 2, vì tổng hai đa thức bậc 2 phải bậc 2', 'Degree 2, since two degree-2 polynomials add to degree 2'), feedback: q('Không chắc vậy. Nếu hạng tử bậc cao nhất khử nhau thì bậc giảm.', 'Not always. If the top terms cancel, the degree drops.') },
-              { text: q('Bậc 4, vì 2 + 2 = 4', 'Degree 4, since 2 + 2 = 4'), feedback: q('Cộng đa thức không nhân bậc với bậc. Chỉ cộng hệ số cùng bậc.', 'Adding polynomials does not add degrees; it adds coefficients of the same degree.') }
+              { text: q('Bậc 1, vì hệ số x² triệt tiêu', 'Degree 1, since x² cancels out'), correct: true, feedback: q('Đúng. 1 + (−1) = 0 nên x² biến mất; P + Q = 8x + 2.', 'Right. 1 + (−1) = 0 kills x², and P + Q = 8x + 2.') },
+              { text: q('Bậc 2, vì tổng hai đa thức bậc 2 luôn bậc 2', 'Degree 2, since such a sum always has degree 2'), feedback: q('Không chắc vậy. Nếu hạng tử bậc cao nhất khử nhau thì bậc giảm.', 'Not always. If the top terms cancel, the degree drops.') },
+              { text: q('Bậc 4, vì cộng hai bậc 2 + 2 = 4', 'Degree 4, since the degrees add: 2 + 2 = 4'), feedback: q('Cộng đa thức không nhân bậc với bậc. Chỉ cộng hệ số cùng bậc.', 'Adding polynomials does not add degrees; it adds coefficients of the same degree.') }
             ],
             explain: q('Bậc của tổng có thể nhỏ hơn bậc của mỗi số hạng, nên luôn thu gọn rồi mới đọc bậc.', 'A sum can have a lower degree than its parts, so collect before reading the degree.') },
 
@@ -547,12 +547,12 @@
             explain: q('Tính chất phân phối: đơn thức nhân với TỪNG hạng tử, kể cả hạng tử tự do.', 'The distributive property: the monomial hits EVERY term, including the constant.') },
 
           { id: 'p-check-value', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối tính giá trị đa thức ở bài trước với kiểm tra phép nhân đa thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Phép nhân đa thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Polynomial product</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">(x + 2)(x − 3)  =  x² − x − 6</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Hai vế phải bằng nhau mọi x</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Both sides equal for every x</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bài trước: Thay x = 5</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Earlier: Substitute x = 5</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">VT = 7 · 2  |  VP = 25 − 5 − 6</text><text class=\"en en-swap\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"21\">Left = 7 · 2  |  Right = 25 − 5 − 6</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">So hai số để kiểm tra nhanh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Compare numbers to verify</text></g></svg>", alt: {"vi":"Thay x = 5 vào cả hai vế của đẳng thức đa thức giúp kiểm tra nhanh kết quả phép nhân.","en":"Substituting x = 5 into both sides quickly checks whether the polynomial product is right."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối tính giá trị đa thức ở bài trước với kiểm tra phép nhân đa thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Phép nhân đa thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Polynomial product</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"21\">(x + 2)(x − 3) = x² − x − 6</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Hai vế phải bằng nhau mọi x</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Both sides equal for every x</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bài trước: Thay x = 5</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Earlier: Substitute x = 5</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"20\">VT = 7 · 2 | VP = 25 − 5 − 6</text><text class=\"en en-swap\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"18\">Left = 7 · 2 | Right = 25 − 5 − 6</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">So hai số để kiểm tra nhanh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Compare numbers to verify</text></g></svg>", alt: {"vi":"Thay x = 5 vào cả hai vế của đẳng thức đa thức giúp kiểm tra nhanh kết quả phép nhân.","en":"Substituting x = 5 into both sides quickly checks whether the polynomial product is right."} },
             prompt: q('Kiểm tra (x + 2)(x − 3) = x² − x − 6 bằng cách thay x = 5. Hai vế ra số nào?', 'Check (x + 2)(x − 3) = x² − x − 6 by putting x = 5. What do the two sides give?'),
             options: [
               { text: q('Cùng bằng 14', 'Both give 14'), correct: true, feedback: q('Đúng: (5 + 2)(5 − 3) = 7 · 2 = 14 và 5² − 5 − 6 = 14. Đây là giá trị của đa thức ở bài trước.', 'Right: 7 · 2 = 14 and 25 − 5 − 6 = 14. These are polynomial values from the last lesson.') },
-              { text: q('14 và −6', '14 and −6'), feedback: q('−6 là giá trị của x² − 5x − 6 tại 5, tức kết quả sai. Vậy thay số đã bắt được lỗi.', '−6 is the value of x² − 5x − 6 at 5, a wrong product. Substituting caught the error.') },
-              { text: q('7 và 2', '7 and 2'), feedback: q('7 và 2 là hai THỪA SỐ tại x = 5, chưa nhân. Tích của chúng mới là 14.', '7 and 2 are the two factors at x = 5, not yet multiplied. Their product is 14.') }
+              { text: q('Bằng 14 và −6', 'Give 14 and −6'), feedback: q('−6 là giá trị của x² − 5x − 6 tại 5, tức kết quả sai. Vậy thay số đã bắt được lỗi.', '−6 is the value of x² − 5x − 6 at 5, a wrong product. Substituting caught the error.') },
+              { text: q('Bằng 7 và 2', 'Give 7 and 2'), feedback: q('7 và 2 là hai THỪA SỐ tại x = 5, chưa nhân. Tích của chúng mới là 14.', '7 and 2 are the two factors at x = 5, not yet multiplied. Their product is 14.') }
             ],
             explain: q('Giá trị của đa thức là công cụ kiểm tra: hai vế của một đẳng thức phải cho cùng một số.', 'A polynomial value is a checking tool: both sides of an identity must give the same number.') },
 
@@ -641,28 +641,28 @@
 
       review: {
         cards: [
-          { id: 'po7-flip', front: q('Vì sao A − B phải đổi dấu CẢ hai hạng tử của B?', 'Why must A − B flip both terms of B?'),
-            back: q('Vì dấu trừ nhân vào cả ngoặc: −(x − 3) = −x + 3. Quên dấu cuối biến x + 8 thành x + 2.', 'Because the minus multiplies the whole bracket: −(x − 3) = −x + 3. Missing the last sign turns x + 8 into x + 2.'),
-            figure: { svg: picSubFlip, alt: q('(2x + 5) − (x − 3) bỏ ngoặc thành 2x + 5 − x + 3.', '(2x + 5) − (x − 3) opening to 2x + 5 − x + 3.') } },
+          { id: 'po7-flip', front: q('Vì sao trừ một đa thức phải đổi dấu CẢ hai hạng tử của nó?', 'Why does subtracting a polynomial flip BOTH of its terms?'),
+            back: q('Vì dấu trừ nhân vào cả ngoặc: −(x − 2) = −x + 2. Quên dấu cuối biến 2x + 6 thành 2x + 2.', 'Because the minus multiplies the whole bracket: −(x − 2) = −x + 2. Missing the last sign turns 2x + 6 into 2x + 2.'),
+            figure: { svg: picSubFlip, alt: q('(3x + 4) − (x − 2) bỏ ngoặc thành 3x + 4 − x + 2.', '(3x + 4) − (x − 2) opening to 3x + 4 − x + 2.') } },
           { id: 'po7-check-back', front: q('Làm sao biết mình trừ đa thức đúng mà không tính lại?', 'How can you know a subtraction is right without redoing it?'),
-            back: q('Cộng lại: B + (A − B) phải ra A. Hoặc thay một giá trị của x vào cả hai vế.', 'Add back: B + (A − B) must equal A. Or put one value of x into both sides.') },
+            back: q('Cộng lại: D + (C − D) phải ra C. Hoặc thay một giá trị của x vào cả hai vế.', 'Add back: D + (C − D) must equal C. Or put one value of x into both sides.') },
           { id: 'po7-degdrop', front: q('Hai đa thức bậc 2 cộng nhau có luôn ra bậc 2 không?', 'Do two degree-2 polynomials always add to degree 2?'),
             back: q('Không. P = x² + 3x − 2 với Q = −x² + 5x + 4 cho P + Q = 8x + 2, bậc 1, vì 1 − 1 = 0.', 'No. With P = x² + 3x − 2 and Q = −x² + 5x + 4 the sum is 8x + 2, degree 1, since 1 − 1 = 0.'),
             figure: { svg: picDrop, alt: q('Đặt tính P + Q: cột x² triệt tiêu, tổng 8x + 2.', 'The layout of P + Q: the x² column cancels, the sum is 8x + 2.') } },
-          { id: 'po7-cells', front: q('Vì sao (x + 2)(x − 3) cần 4 ô tích?', 'Why does (x + 2)(x − 3) need four product cells?'),
+          { id: 'po7-cells', front: q('Vì sao (x + 1)(x − 4) cần 4 ô tích?', 'Why does (x + 1)(x − 4) need four product cells?'),
             back: q('Vì mỗi hạng tử của đa thức này phải gặp từng hạng tử của đa thức kia: 2 × 2 = 4 ô.', 'Because every term of one meets every term of the other: 2 × 2 = 4 cells.'),
-            figure: { svg: picAreaMN, alt: q('Lưới 4 ô của (x + 2)(x − 3).', 'The four-cell grid of (x + 2)(x − 3).') } },
+            figure: { svg: picAreaMN, alt: q('Lưới 4 ô của (x + 1)(x − 4).', 'The four-cell grid of (x + 1)(x − 4).') } },
           { id: 'po7-addvsmul', front: q('Số mũ xử lí khác nhau thế nào khi cộng và khi nhân?', 'How are exponents handled when adding versus multiplying?'),
-            back: q('Cộng hạng tử cùng bậc thì số mũ giữ nguyên (2x² + 3x² = 5x²). Nhân thì số mũ cộng lại (2x² · 3x = 6x³).', 'Adding like terms keeps the exponent (2x² + 3x² = 5x²). Multiplying adds exponents (2x² · 3x = 6x³).'),
+            back: q('Cộng hạng tử cùng bậc thì số mũ giữ nguyên (4x² + 3x² = 7x²). Nhân thì số mũ cộng lại (4x² · 3x = 12x³).', 'Adding like terms keeps the exponent (4x² + 3x² = 7x²). Multiplying adds exponents (4x² · 3x = 12x³).'),
             figure: { svg: picExpAdd, alt: q('Bảng so sánh cộng và nhân số mũ.', 'A table comparing exponents when adding and multiplying.') } },
           { id: 'po7-gap', front: q('Đa thức khuyết x² thì khi đặt tính làm thế nào?', 'What do you do with a polynomial that has no x² term?'),
             back: q('Để một khoảng trống ở cột x², không dịch các hạng tử khác sang. Các hạng tử cùng bậc vẫn thẳng cột.', 'Leave a gap in the x² column and do not shift the other terms. Like powers stay in one column.'),
             figure: { svg: picGap, alt: q('Đặt tính E + S, ô x² của E để trống.', 'The layout of E + S with the x² cell of E left empty.') } },
           { id: 'po7-area', front: q('Ô diện tích có vẽ được cho (2x² − 5x + 4) · (x + 2) không?', 'Can area cells show (2x² − 5x + 4) · (x + 2)?'),
             back: q('Không, vì 2x² không phải một độ dài. Khi đó dùng bảng tích, mỗi ô một cặp nhân.', 'No: 2x² is not a length. Use a product table, one cell per pair instead.') },
-          { id: 'po7-check', front: q('Thay x = 5 vào hai vế của (x + 2)(x − 3) = x² − x − 6 để làm gì?', 'Why put x = 5 into both sides of (x + 2)(x − 3) = x² − x − 6?'),
-            back: q('Để kiểm tra: vế trái 7 · 2 = 14, vế phải 25 − 5 − 6 = 14. Khớp nhau thì phép nhân đáng tin.', 'To test it: 7 · 2 = 14 on the left and 25 − 5 − 6 = 14 on the right. Agreement makes the product trustworthy.'),
-            figure: { svg: picSides, alt: q('Hai khung tại x = 5 cùng cho 14.', 'Two boxes at x = 5, both giving 14.') } },
+          { id: 'po7-check', front: q('Thay x = 5 vào hai vế của (x + 1)(x − 4) = x² − 3x − 4 để làm gì?', 'Why put x = 5 into both sides of (x + 1)(x − 4) = x² − 3x − 4?'),
+            back: q('Để kiểm tra: vế trái 6 · 1 = 6, vế phải 25 − 19 = 6. Khớp nhau thì phép nhân đáng tin.', 'To test it: 6 · 1 = 6 on the left and 25 − 19 = 6 on the right. Agreement makes the product trustworthy.'),
+            figure: { svg: picSides, alt: q('Hai khung tại x = 5 cùng cho 6.', 'Two boxes at x = 5, both giving 6.') } },
           { id: 'po7-once', front: q('Thử một giá trị khớp có chứng minh đẳng thức đúng không?', 'Does one matching value PROVE the identity?'),
             back: q('Chưa chắc. Nó chỉ dễ bác bỏ: một giá trị lệch là đủ kết luận sai. Muốn tin, thử vài giá trị khác nhau.', 'Not necessarily. One mismatch is enough to reject it; to trust it, try several different values.') }
         ]

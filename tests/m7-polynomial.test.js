@@ -1031,7 +1031,7 @@ test('KL.nodes / manifest know the lesson', () => {
 
 /* Ideas added 10/12/2026 (nguồn mở đợt 3, Illustrative Mathematics 9–12 Algebra 1, idea only). */
 test('đợt 3: new items sit in the right place, one right answer, numbers recomputed', () => {
-  assert.equal(KL.lessons['m7-polynomial'].version, 4);
+  assert.equal(KL.lessons['m7-polynomial'].version, 5);
   assert.ok(blocks.length <= 14 && steps.practice.questions.length <= 8 && steps.apply.questions.filter((x) => x.type !== 'open').length <= 5);
   const fi = blocks.findIndex((b) => b.type === 'figure' && b.svg.includes('Q(x) = −x³ + 4x² − 3x + 6'));
   assert.equal(blocks[fi - 1].type, 'chain'); assert.equal(blocks[fi + 1].question.id, 'c-degree');
@@ -1050,4 +1050,32 @@ test('đợt 3: new items sit in the right place, one right answer, numbers reco
   assert.ok(!qOf('m7-po-apply-parking-fee').figure.svg.includes('27'), 'figure does not give the answer away');
   assert.equal((40 * 2 + 30) - (40 * 1 + 30), 40);
   assert.ok(!/Phí cố định|fixed/.test(qOf('m7-po-apply-print-shirts').figure.svg));
+});
+
+/* Luật 91 (NC-NEON-03): chữ nằm gọn trong khung và cỡ chữ Việt >= 18 */
+test('luật 91: chữ trong khung SVG vừa vặn và chữ tiếng Việt >= 18px', () => {
+  const numAttr = (tag, k) => {
+    const m = tag.match(new RegExp(k + '="([\\d.]+)"'));
+    return m ? +m[1] : null;
+  };
+  figures.forEach(({ path, svg }) => {
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((r) => ({
+      x: numAttr(r[0], 'x') ?? 0, y: numAttr(r[0], 'y') ?? 0,
+      w: numAttr(r[0], 'width') ?? 0, h: numAttr(r[0], 'height') ?? 0
+    })).filter((r) => r.w >= 80 && r.w < 395 && r.h >= 36);
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const fs = numAttr(attrs, 'font-size');
+      const isEn = /class="[^"]*\ben\b/.test(attrs);
+      if (!isEn && fs !== null) assert.ok(fs >= 18, `${path}: VI font-size ${fs} < 18 ("${txt}")`);
+      const x = numAttr(attrs, 'x'), y = numAttr(attrs, 'y');
+      if (x === null || y === null || fs === null) continue;
+      const hosts = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+      if (!hosts.length) continue;
+      const host = hosts.sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      const est = txt.length * 0.55 * fs;
+      assert.ok(est < host.w - 16, `${path}: "${txt}" est=${est.toFixed(1)} >= ${host.w - 16} (w=${host.w})`);
+    }
+  });
 });

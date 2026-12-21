@@ -204,3 +204,35 @@ test('result points in the new pictures sit at the right x on their number lines
   close(f.v, -1 / 4); close(f.x, 272, 0.06);
   assert.ok(/−3\/4 \+ 1\/2 ≠ −2\/6/.test(C['m7-rat-err-negfrac'].figure.svg));
 });
+
+test('luật 91: chữ trong khung SVG vừa bề rộng ô và cỡ chữ >= 18', () => {
+  assert.equal(L.version, 6);
+  const svgs = [];
+  (function walk(o, p) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push({ path: p, svg: o.svg });
+    Object.keys(o).forEach((k) => { if (k !== 'svg') walk(o[k], p + '.' + k); });
+  })(L.steps, 'steps');
+  const attr = (tag, k) => { const mm = tag.match(new RegExp('\\b' + k + '="([^"]+)"')); return mm ? mm[1] : null; };
+  const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  svgs.forEach(({ path: p, svg }) => {
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((r) => ({
+      x: Number(attr(r[0], 'x')), y: Number(attr(r[0], 'y')),
+      w: Number(attr(r[0], 'width')), h: Number(attr(r[0], 'height'))
+    })).filter((r) => Number.isFinite(r.x) && Number.isFinite(r.y) && r.w >= 80 && r.w < 395 && r.h >= 36);
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)) {
+      const attrs = tm[1], txt = decode(tm[2]).trim();
+      if (!txt) continue;
+      const fs = Number(attr(attrs, 'font-size'));
+      const x = Number(attr(attrs, 'x')), y = Number(attr(attrs, 'y'));
+      const isEn = /\bclass="[^"]*\ben\b/.test(attrs);
+      if (!isEn && Number.isFinite(fs)) assert.ok(fs >= 18, p + ' font-size ' + fs + ' < 18: ' + txt);
+      if (!Number.isFinite(fs) || !Number.isFinite(x) || !Number.isFinite(y)) continue;
+      const host = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 4)
+        .sort((a, b) => a.w - b.w)[0];
+      if (!host) continue;
+      const est = txt.length * 0.55 * fs;
+      assert.ok(est < host.w - 16, p + ': "' + txt + '" (' + est.toFixed(1) + 'px) tràn khung rộng ' + host.w + 'px');
+    }
+  });
+});

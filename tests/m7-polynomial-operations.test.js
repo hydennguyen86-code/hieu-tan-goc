@@ -68,9 +68,13 @@ test('model: format uses the real minus sign and SGK order (highest power first)
 });
 
 test('model: every polynomial the widget offers exists (N = x − 3 was missing at handoff)', () => {
-  ['A', 'B', 'P', 'Q', 'E', 'S', 'M', 'N', 'U', 'D', 'L'].forEach((id) => assert.ok(m.polyOf(id).length, id + ' is defined'));
+  ['A', 'B', 'P', 'Q', 'E', 'S', 'M', 'N', 'U', 'D', 'L', 'F', 'G', 'H', 'K'].forEach((id) => assert.ok(m.polyOf(id).length, id + ' is defined'));
   same(m.polyOf('N'), [-3, 1]);
   same(m.polyOf('M'), [2, 1]);
+  same(m.polyOf('F'), [1, 5]);
+  same(m.polyOf('G'), [-4, 2]);
+  same(m.polyOf('H'), [5, 1]);
+  same(m.polyOf('K'), [-1, 1]);
 });
 
 test('model: the area grid is to scale (side x = 2.6 squares, a number n = n squares)', () => {
@@ -93,7 +97,8 @@ test('why checks: the right option is the recomputed result, each wrong option i
   assert.match(correct(ar).text.vi, /^4 ô/);
   const c = checkOf('c-check');
   assert.equal(m.evalAt([-6, -5, 1], 5), -6, 'Binh’s x² − 5x − 6 at 5');
-  assert.match(correct(c).text.vi, /14.*−6/);
+  assert.match(correct(c).text.vi, /24.*−6/);
+  assert.equal(m.evalAt([3, 1], 5) * m.evalAt([-2, 1], 5), 24, '(x + 3)(x − 2) at 5 = 8 · 3');
 });
 
 test('practice: p-sub-sign, p-degdrop, p-mul-missing, p-check-value, p-exp-rule, p-mono-dist', () => {
@@ -280,21 +285,21 @@ function mount() {
 test('widget: nothing is ticked on load (the subtraction has to be chosen)', () => {
   const w = mount();
   same(w.done, []);
-  assert.match(w.svg(), /\(2x \+ 5\) \+ \(x − 3\)/, 'brackets around both polynomials');
+  assert.match(w.svg(), /\(5x \+ 1\) \+ \(2x − 4\)/, 'brackets around both polynomials');
 });
 
 test('widget: every task is reached by real presses', () => {
   const w = mount();
   w.press('op', 'sub');
   same(w.done, ['flip']);
-  assert.match(w.text('readout'), /A − B = x \+ 8/);
-  assert.match(w.svg(), />x<\/text>.*>8<\/text>|>8<\/text>/s);
+  assert.match(w.text('readout'), /F − G = 3x \+ 5/);
+  assert.match(w.svg(), />3x<\/text>.*>5<\/text>|>5<\/text>/s);
   w.press('op', 'add'); w.press('polyA', 'P'); w.press('polyB', 'Q');
   assert.ok(w.done.includes('drop'));
   assert.match(w.text('readout'), /P \+ Q = 8x \+ 2/);
 
   w.press('mode', 'mul');
-  assert.match(w.text('readout'), /\(x \+ 2\) · \(x − 3\) = x² − x − 6/);
+  assert.match(w.text('readout'), /\(x \+ 5\) · \(x − 1\) = x² \+ 4x − 5/);
   const cells = w.cells();
   assert.equal(cells.length, 4);
   cells.slice(0, 3).forEach(click);
@@ -305,20 +310,20 @@ test('widget: every task is reached by real presses', () => {
   w.press('mode', 'check');
   w.press('candidate', 'cross');
   w.quick(5);
-  assert.equal(m.evalAt(m.dropCross([2, 1], [-3, 1]), 5), 19, 'x² − 6 at 5');
-  assert.match(w.text('chips'), /x = 5: 14 ≠ 19/);
+  assert.equal(m.evalAt(m.dropCross([5, 1], [-1, 1]), 5), 20, 'x² − 5 at 5');
+  assert.match(w.text('chips'), /x = 5: 40 ≠ 20/);
   assert.ok(!w.done.includes('match'));
   w.press('candidate', 'ok');
   w.quick(5);
   assert.ok(!w.done.includes('match'), 'one value is not enough, and the wrong-candidate tries were cleared');
   w.quick(-1);
   assert.ok(w.done.includes('match'));
-  assert.match(w.text('chips'), /x = −1: −4 = −4/);
+  assert.match(w.text('chips'), /x = −1: −8 = −8/);
 });
 
 /* Đợt nguồn mở 3 (10/12/2026; IM 6–8 grade 7 unit 6, area model, idea only). */
 test('nguồn mở đợt 3: new items in place, answers recomputed, old ids kept', () => {
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   const chk = blocks.filter((b) => b.type === 'check').map((b) => b.question);
   const ids = chk.map((x) => x.id);
   assert.equal(ids[ids.indexOf('c-area') + 1], 'm7-pop-chk-area-grid');
@@ -341,4 +346,32 @@ test('nguồn mở đợt 3: new items in place, answers recomputed, old ids kep
   assert.equal((2 + 1) * (2 + 5), ev([5, 6, 1], 2));
   assert.equal(7 * 7 - 9, 8 * 3 + 16);
   assert.equal(all.find((x) => x.id === 'm7-pop-whatif-sign').kind, 'what-if');
+});
+
+/* Luật 91 (NC-NEON-03): chữ nằm gọn trong khung và cỡ chữ Việt >= 18 */
+test('luật 91: chữ trong khung SVG vừa vặn và chữ tiếng Việt >= 18px', () => {
+  const numAttr = (tag, k) => {
+    const m = tag.match(new RegExp(k + '="([\\d.]+)"'));
+    return m ? +m[1] : null;
+  };
+  allFigures().forEach(({ where, svg }) => {
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((r) => ({
+      x: numAttr(r[0], 'x') ?? 0, y: numAttr(r[0], 'y') ?? 0,
+      w: numAttr(r[0], 'width') ?? 0, h: numAttr(r[0], 'height') ?? 0
+    })).filter((r) => r.w >= 80 && r.w < 395 && r.h >= 36);
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const fs = numAttr(attrs, 'font-size');
+      const isEn = /class="[^"]*\ben\b/.test(attrs);
+      if (!isEn && fs !== null) assert.ok(fs >= 18, `${where}: VI font-size ${fs} < 18 ("${txt}")`);
+      const x = numAttr(attrs, 'x'), y = numAttr(attrs, 'y');
+      if (x === null || y === null || fs === null) continue;
+      const hosts = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+      if (!hosts.length) continue;
+      const host = hosts.sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      const est = txt.length * 0.55 * fs;
+      assert.ok(est < host.w - 16, `${where}: "${txt}" est=${est.toFixed(1)} >= ${host.w - 16} (w=${host.w})`);
+    }
+  });
 });
