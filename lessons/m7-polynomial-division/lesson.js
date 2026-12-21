@@ -28,7 +28,7 @@
   function ldFig(A, B, stage, o) {
     o = o || {};
     var Lo = M.layout(A, B, stage), n = Lo.cols.length;
-    var colW = o.colW || (n > 3 ? 58 : 72), x0 = o.x0 || 40, y0 = o.y0 || 44, rowH = o.rowH || 38, size = o.size || 20;
+    var colW = o.colW || (n > 3 ? 58 : 72), x0 = o.x0 || 40, y0 = o.y0 || 44, rowH = o.rowH || 38, size = o.size || 21;
     var barX = x0 + n * colW + 8, right = 392;
     function cx(e) { return x0 + (Lo.cols.indexOf(e) + 0.5) * colW; }
     var s = '', y = y0;
@@ -74,7 +74,7 @@
     var g = areaGrid([{ c: 1, e: 1 }, { c: 2, e: 0 }], [{ c: 1, e: 1 }, { c: 3, e: 0 }], x0, y0, u, [['x²', '3x'], ['2x', '6']]);
     var s = F(x0 + g.w / 2, 40, '?', 30, RED) + F(x0 - 14, y0 + g.h / 2 + 8, 'x + 2', 22, PURPLE, 'end');
     s += g.s + F(200, y0 + g.h + 40, 'x² + 5x + 6', 26, INK);
-    return card(s + L(200, y0 + g.h + 76, 'diện tích đã biết, cạnh kia là gì?', 'area known, what is the other side?', 20, MUTED), y0 + g.h + 108);
+    return card(s + L(200, y0 + g.h + 76, 'diện tích đã biết, tìm cạnh kia', 'area known — find the other side', 21, MUTED), y0 + g.h + 108);
   })();
 
   /* ---------- chain A: monomial : monomial ---------- */
@@ -85,21 +85,21 @@
     for (i = 0; i < 2; i++) s += cross(gx + i * (bw + 2) + 13, 66, 1) + cross(gx + i * (bw + 2) + 13, 130, 1);
     s += line(gx - 6, 118, gx + 5 * (bw + 2) + 4, 118, INK, 3);
     s += F(200, 214, 'x⁵ : x² = x³', 28, GREEN);
-    return card(s + L(200, 250, 'bớt 2 thừa số x: 5 − 2 = 3', 'cancel 2 factors of x: 5 − 2 = 3', 20, MUTED), 282);
+    return card(s + L(200, 250, 'bớt 2 thừa số x: 5 − 2 = 3', 'cancel 2 factors of x: 5 − 2 = 3', 21, MUTED), 282);
   })();
   var picMonoRule = (function () {
     var s = F(200, 44, '10x⁵ : 2x²', 30, PURPLE);
     s += box(20, 66, 170, 64, ORANGE, '#fff7ed') + box(210, 66, 170, 64, BLUE, '#eff6ff');
     s += F(105, 108, '10 : 2 = 5', 22, ORANGE) + F(295, 108, 'x⁵ : x² = x³', 22, BLUE);
-    s += L(105, 158, 'hệ số: chia', 'coefficients: divide', 20, ORANGE) + L(295, 158, 'số mũ: trừ', 'exponents: subtract', 20, BLUE);
+    s += L(105, 158, 'hệ số: chia', 'numbers: divide', 21, ORANGE) + L(295, 158, 'số mũ: trừ', 'powers: subtract', 21, BLUE);
     s += F(200, 222, '= 5x³', 32, GREEN);
-    return card(s + F(200, 266, 'thử lại: 2x² · 5x³ = 10x⁵', 22, MUTED) + tick(340, 246, 0.6), 290);
+    return card(s + F(185, 266, '2x² · 5x³ = 10x⁵', 21, MUTED) + tick(316, 246, 0.6), 290);
   })();
   var picNotDiv = (function () {
     var s = box(14, 20, 182, 160, GREEN, '#f0fdf4') + box(204, 20, 182, 160, RED, '#fef2f2');
-    s += F(105, 66, '7x³ : 7x³', 22, INK) + F(105, 110, '= x⁰ = 1', 24, GREEN) + L(105, 150, 'cùng bậc: ra số', 'same degree: a number', 18, GREEN);
-    s += F(295, 66, 'x² : x³', 22, INK) + F(295, 110, '= ?', 24, RED) + L(295, 150, 'bậc 2 < bậc 3', 'degree 2 < degree 3', 18, RED);
-    return card(s + L(200, 220, 'chia hết khi số mũ bị chia ≥ số mũ chia', 'it divides when the top exponent is not smaller', 18, MUTED), 252);
+    s += F(105, 66, '7x³ : 7x³', 22, INK) + F(105, 110, '= x⁰ = 1', 24, GREEN) + L(105, 148, 'cùng bậc → số', 'same degree', 21, GREEN);
+    s += F(295, 66, 'x² : x³', 22, INK) + F(295, 110, '= ?', 24, RED) + L(295, 148, 'bậc 2 < bậc 3', 'deg 2 < deg 3', 21, RED);
+    return card(s + L(200, 220, 'chia hết khi mũ bị chia ≥ mũ chia', 'divides when its power ≥ divisor\'s', 21, MUTED), 254);
   })();
 
   /* ---------- chain B: polynomial : monomial, term by term ---------- */
@@ -108,7 +108,7 @@
     var s = F(200, 38, '(8x³ − 4x² + 2x) : 2x', 24, PURPLE);
     xs.forEach(function (x, i) {
       s += box(x - 52, 60, 104, 50, BLUE, '#dbeafe') + F(x, 94, tops[i], 24, i === 1 ? RED : INK);
-      s += arrow(x, 116, x, 152, MUTED, 3) + F(x + 34, 142, ': 2x', 18, MUTED, 'start');
+      s += arrow(x, 116, x, 152, MUTED, 3) + F(x + 12, 142, ': 2x', 21, MUTED, 'start');
       s += box(x - 52, 160, 104, 50, GREEN, '#f0fdf4') + F(x, 194, bots[i], 24, i === 1 ? RED : GREEN);
     });
     return card(s + F(200, 252, '= 4x² − 2x + 1', 28, GREEN), 276);
@@ -117,25 +117,25 @@
     var s = F(200, 40, 'x = 1', 28, PURPLE);
     s += F(200, 86, '(8 − 4 + 2) : 2 = 3', 24, INK);
     s += box(20, 108, 170, 92, GREEN, '#f0fdf4') + box(210, 108, 170, 92, RED, '#fef2f2');
-    s += F(105, 144, '4x² − 2x + 1', 20, GREEN) + F(105, 182, '4 − 2 + 1 = 3', 20, GREEN);
-    s += F(295, 144, '4x² − 2x', 20, RED) + F(295, 182, '4 − 2 = 2', 20, RED);
+    s += F(105, 144, '4x² − 2x + 1', 21, GREEN) + F(105, 182, '4 − 2 + 1 = 3', 21, GREEN);
+    s += F(295, 144, '4x² − 2x', 21, RED) + F(295, 182, '4 − 2 = 2', 21, RED);
     s += tick(88, 214, 0.7) + cross(282, 214, 0.8);
-    return card(s + L(200, 284, '2x : 2x = 1, không phải 0', '2x : 2x = 1, not 0', 20, RED), 310);
+    return card(s + L(200, 284, '2x : 2x = 1, không phải 0', '2x : 2x = 1, not 0', 21, RED), 312);
   })();
 
   /* ---------- chain C: long division, exactly divisible ---------- */
   var picLD1 = (function () {
     var f = ldFig(PB.A, PB.B, 1, { y0: 60 });
-    var s = f.s + L(f.qx, f.y0 + 2 * f.rowH + 14, 'x² : x = x', 'x² : x = x', 20, ORANGE);
-    return card(s + L(200, f.bottom + 70, 'bậc cao nhất chia bậc cao nhất', 'highest term by highest term', 20, MUTED), f.bottom + 100);
+    var s = f.s + L(f.qx, f.y0 + 2 * f.rowH + 14, 'x² : x = x', 'x² : x = x', 21, ORANGE);
+    return card(s + L(200, f.bottom + 70, 'bậc cao nhất chia bậc cao nhất', 'highest term by highest term', 21, MUTED), f.bottom + 102);
   })();
   var picLD2 = (function () {
     var f = ldFig(PB.A, PB.B, 3, { y0: 60 });
-    return card(f.s + L(200, f.bottom + 44, 'nhân x(x + 2) rồi trừ: dư thứ nhất 3x + 6', 'multiply x(x + 2), subtract: first remainder 3x + 6', 18, PURPLE), f.bottom + 84);
+    return card(f.s + L(200, f.bottom + 44, 'nhân x(x + 2), trừ: dư 3x + 6', 'multiply x(x + 2), subtract: left 3x + 6', 21, PURPLE), f.bottom + 84);
   })();
   var picLD3 = (function () {
     var f = ldFig(PB.A, PB.B, 6, { y0: 60 });
-    return card(f.s + L(200, f.bottom + 44, 'dư cuối bằng 0: phép chia hết', 'last remainder 0: it divides exactly', 20, GREEN), f.bottom + 80);
+    return card(f.s + L(200, f.bottom + 44, 'dư cuối bằng 0: phép chia hết', 'last remainder 0: exact division', 21, GREEN), f.bottom + 80);
   })();
 
   /* ---------- chain D: with a remainder, when to stop, gaps ---------- */
@@ -145,15 +145,15 @@
   })();
   var picStop = (function () {
     var s = box(20, 18, 170, 168, GREEN, '#f0fdf4') + box(210, 18, 170, 168, BLUE, '#eff6ff');
-    s += L(105, 48, 'dư', 'remainder', 20, GREEN) + F(105, 118, '3', 36, GREEN) + L(105, 150, 'bậc 0', 'degree 0', 20, GREEN);
-    s += L(295, 48, 'đa thức chia', 'divisor', 20, BLUE) + F(295, 116, '2x − 1', 28, BLUE) + L(295, 150, 'bậc 1', 'degree 1', 20, BLUE);
+    s += L(105, 48, 'dư', 'remainder', 21, GREEN) + F(105, 118, '3', 36, GREEN) + L(105, 150, 'bậc 0', 'degree 0', 21, GREEN);
+    s += L(295, 48, 'đa thức chia', 'divisor', 21, BLUE) + F(295, 116, '2x − 1', 28, BLUE) + L(295, 150, 'bậc 1', 'degree 1', 21, BLUE);
     s += F(200, 230, '0 < 1', 32, ORANGE);
     return card(s + L(200, 268, 'bậc dư nhỏ hơn: dừng', 'smaller degree: stop', 22, ORANGE), 302);
   })();
   var picGap = (function () {
-    var f = ldFig(PG.A, PG.B, 9, { y0: 60, rowH: 34 });
+    var f = ldFig(PG.A, PG.B, 9, { y0: 60, rowH: 34, x0: 30, colW: 56, size: 19 });
     var s = f.s + box(f.cx(2) - 23, 34, 46, 36, RED, 'none', true) + box(f.cx(1) - 23, 34, 46, 36, RED, 'none', true);
-    return card(s + L(200, f.bottom + 40, 'x³ − 1 khuyết x² và x: để trống', 'x³ − 1 has no x² or x: leave gaps', 20, RED), f.bottom + 76);
+    return card(s + L(200, f.bottom + 40, 'x³ − 1 khuyết x² và x: để trống', 'x³ − 1 has no x² or x: leave gaps', 21, RED), f.bottom + 78);
   })();
 
   /* ---------- chain E: checking A = B · Q + R ---------- */
@@ -162,23 +162,23 @@
     s += F(200, 92, '(2x − 1)(3x − 2) + 3', 24, INK);
     s += F(200, 136, '= 6x² − 7x + 2 + 3', 24, BLUE);
     s += F(200, 182, '= 6x² − 7x + 5', 28, GREEN) + tick(330, 160, 0.7);
-    return card(s + L(200, 224, 'nhân lại, cộng dư: ra đúng A', 'multiply back, add the remainder: A again', 20, MUTED), 256);
+    return card(s + L(200, 224, 'nhân lại, cộng dư: ra đúng A', 'multiply back, add remainder: get A', 21, MUTED), 258);
   })();
   var picCheckX = (function () {
-    var xs = [0, 1, 2], d = M.divide(PR.A, PR.B), s = F(200, 34, 'A = 6x² − 7x + 5', 20, INK), y = 64;
-    s += F(160, y, 'A', 20, MUTED) + F(290, y, '(2x − 1)(3x − 2) + 3', 18, MUTED);
+    var xs = [0, 1, 2], d = M.divide(PR.A, PR.B), s = F(200, 34, 'A = 6x² − 7x + 5', 21, INK), y = 64;
+    s += F(155, y, 'A', 21, MUTED) + F(285, y, '(2x − 1)(3x − 2) + 3', 18, MUTED);
     xs.forEach(function (x, i) {
       var r = M.checkAt(PR.A, PR.B, d.q, d.r, x), yy = 104 + i * 48;
       s += '<g class="chk-row" data-x="' + x + '" data-lhs="' + r.lhs + '" data-rhs="' + r.rhs + '">' + box(30, yy - 30, 340, 42, GREEN, '#f0fdf4') +
-        F(44, yy, 'x = ' + x, 20, INK, 'start') + F(160, yy, M.num(r.lhs), 22, INK) + F(220, yy, '=', 22, GREEN) + F(290, yy, M.num(r.rhs), 22, INK) + '</g>';
+        F(44, yy, 'x = ' + x, 21, INK, 'start') + F(155, yy, M.num(r.lhs), 22, INK) + F(215, yy, '=', 22, GREEN) + F(285, yy, M.num(r.rhs), 22, INK) + '</g>';
     });
-    return card(s + L(200, 270, 'mọi giá trị x đều khớp', 'every value of x agrees', 20, GREEN), 300);
+    return card(s + L(200, 270, 'mọi giá trị x đều khớp', 'every value of x agrees', 21, GREEN), 302);
   })();
 
   /* ---------- questions' figures ---------- */
   var figLongQ = (function () {
     var f = ldFig(PR.A, PR.B, 0, { y0: 60 });
-    return card(f.s + L(200, f.bottom + 44, 'hạng tử đầu của thương?', 'first term of the quotient?', 20, MUTED), f.bottom + 80);
+    return card(f.s + L(200, f.bottom + 44, 'hạng tử đầu của thương?', 'first term of the quotient?', 21, MUTED), f.bottom + 82);
   })();
   var figSubErr = (function () {
     var s = F(200, 40, '6x² − 7x + 5', 26, INK) + F(70, 84, MI, 26, RED) + F(200, 84, '6x² − 3x', 26, BLUE);
@@ -189,15 +189,16 @@
   /* ---------- summary map ---------- */
   var figMap = (function () {
     function cell(x, y, stroke, title, l1, l2) {
-      return box(x, y, 184, 150, stroke, '#fff') + L(x + 92, y + 32, title[0], title[1], 18, stroke) + F(x + 92, y + 96, l1, 18, INK) + F(x + 92, y + 132, l2, 18, stroke);
+      var line1 = Array.isArray(l1) ? L(x + 92, y + 92, l1[0], l1[1], 18, INK) : F(x + 92, y + 96, l1, 19, INK);
+      return box(x, y, 184, 150, stroke, '#fff') + L(x + 92, y + 32, title[0], title[1], 20, stroke) + line1 + F(x + 92, y + 138, l2, 18, stroke);
     }
     var s = '<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" rx="16" fill="#f8fafc"/>';
     s += box(70, 14, 260, 70, PURPLE, '#faf5ff') + F(200, 60, 'A = B · Q + R', 30, PURPLE);
     s += '<path d="M150,84 L104,160 M250,84 L296,160 M170,84 L104,318 M230,84 L296,318" stroke="#a78bfa" stroke-width="3" fill="none"/>';
     s += cell(10, 160, ORANGE, ['Đơn thức', 'Monomials'], '10x⁵ : 2x²', '= 5x³');
-    s += cell(206, 160, BLUE, ['Chia từng hạng tử', 'Term by term'], '8x³ : 2x = 4x²', '2x : 2x = 1');
-    s += cell(10, 318, GREEN, ['Đặt tính chia', 'Long division'], 'x² + 5x + 6', '= (x + 2)(x + 3)');
-    s += cell(206, 318, RED, ['Dừng và thử lại', 'Stop, then check'], 'bậc R < bậc B', 'x = 2: 15 = 15');
+    s += cell(206, 160, BLUE, ['Từng hạng tử', 'Term by term'], '8x³ : 2x = 4x²', '2x : 2x = 1');
+    s += cell(10, 318, GREEN, ['Đặt tính chia', 'Long division'], 'x² + 5x + 6', '= (x+2)(x+3)');
+    s += cell(206, 318, RED, ['Dừng, thử lại', 'Stop & check'], ['bậc R < bậc B', 'deg R < deg B'], 'x = 2: 15 = 15');
     return s + '</svg>';
   })();
 
@@ -205,7 +206,7 @@
   var figWall = (function () {
     var s = box(70, 40, 260, 110, ORANGE, '#ffedd5') + F(200, 104, '6x³ + 4x²', 28, ORANGE);
     s += F(56, 102, '2x', 24, PURPLE, 'end') + F(200, 178, '?', 30, RED);
-    return card(s + L(200, 212, 'diện tích (dm²), chiều cao 2x dm', 'area (dm²), height 2x dm', 18, MUTED), 240);
+    return card(s + L(200, 212, 'diện tích (dm²), chiều cao 2x dm', 'area (dm²), height 2x dm', 20, MUTED), 244);
   })();
   /* x = 4: x² + 3x + 5 = 33 sweets for x + 1 = 5 friends; each gets x + 2 = 6, 3 are left */
   var CANDY = { x: 4, n: 33, kids: 5, each: 6, left: 3 };
@@ -218,7 +219,7 @@
       for (i = 0; i < CANDY.each; i++) { s += '<circle class="sweet" cx="' + (gx + 18 + (i % 2) * 28) + '" cy="' + (90 + Math.floor(i / 2) * 32) + '" r="11" fill="#f472b6"/>'; n++; }
     }
     for (i = 0; i < CANDY.left; i++) { s += '<circle class="sweet left" cx="' + (156 + i * 30) + '" cy="214" r="11" fill="#f59e0b"/>'; n++; }
-    return card(s + L(200, 262, 'mỗi bạn 6 viên, còn thừa 3 viên', 'each gets 6, and 3 are left over', 20, MUTED), 292);
+    return card(s + L(200, 262, 'mỗi bạn 6 viên, còn thừa 3 viên', 'each gets 6, and 3 are left over', 21, MUTED), 294);
   })();
   var figTiles = (function () {
     var u = 26, x0 = 96, y0 = 60;
@@ -250,7 +251,7 @@
       [{ t: '2x', fill: B.fill, stroke: B.stroke }, { t: '6', fill: G.fill, stroke: G.stroke }]]);
     var s = g.s + F(x0 - 12, y0 + g.hs[0] / 2 + 7, 'x', 20, PURPLE, 'end') + F(x0 - 12, y0 + g.hs[0] + g.hs[1] / 2 + 7, '+2', 20, PURPLE, 'end');
     s += F(x0 + g.ws[0] / 2, y0 - 12, 'x', 20, BLUE) + F(x0 + g.ws[0] + g.ws[1] / 2, y0 - 12, '+3', 20, GREEN);
-    return card(s + F(200, 202, '(x² + 5x + 6) : (x + 2) = x + 3', 18, INK), 220);
+    return card(s + F(200, 202, '(x² + 5x + 6) : (x + 2) = x + 3', 21, INK), 220);
   })();
   /* check: x² + 7x + 10 with side x + 2, 24 px per unit, x = 2.5 units; column 2 left blank */
   var figAreaSide = (function () {
@@ -258,12 +259,12 @@
     var g = revGrid(x0, y0, 24, 2.5, 5, 2, [[{ t: 'x²', fill: B, stroke: BLUE }, Q], [{ t: '2x', fill: B, stroke: BLUE }, Q]]);
     var s = g.s + F(x0 - 12, y0 + g.hs[0] / 2 + 7, 'x', 20, PURPLE, 'end') + F(x0 - 12, y0 + g.hs[0] + g.hs[1] / 2 + 7, '+2', 20, PURPLE, 'end');
     s += F(x0 + g.ws[0] / 2, y0 - 12, 'x', 20, BLUE) + F(x0 + g.ws[0] + g.ws[1] / 2, y0 - 12, '?', 20, RED);
-    return card(s + F(200, 198, 'S = x² + 7x + 10', 20, INK), 220);
+    return card(s + F(200, 198, 'S = x² + 7x + 10', 21, INK), 220);
   })();
   /* apply: a yard of area x² + 8x + 15, length x + 5, width unknown */
   var figYard = (function () {
-    var s = box(76, 52, 248, 110, GREEN, '#dcfce7') + F(200, 114, 'S = x² + 8x + 15', 20, INK);
-    s += F(200, 40, 'x + 5 (m)', 18, BLUE) + F(66, 114, '? (m)', 18, RED, 'end');
+    var s = box(76, 52, 248, 110, GREEN, '#dcfce7') + F(200, 114, 'S = x² + 8x + 15', 21, INK);
+    s += F(200, 40, 'x + 5 (m)', 21, BLUE) + F(66, 114, '? (m)', 21, RED, 'end');
     return card(s, 190);
   })();
   /* apply: the a-tiles rectangle (to scale, 20 px per unit, x = 2.6) plus 2 loose tiles */
@@ -271,16 +272,16 @@
     var x0 = 80, y0 = 56, C = { fill: '#dbeafe', stroke: BLUE };
     var g = revGrid(x0, y0, 20, 2.6, 4, 3, [[{ t: 'x²', fill: C.fill, stroke: C.stroke }, { t: '4x', fill: C.fill, stroke: C.stroke }],
       [{ t: '3x', fill: C.fill, stroke: C.stroke }, { t: '12', fill: C.fill, stroke: C.stroke }]]);
-    var s = g.s + F(x0 - 10, y0 + (g.hs[0] + g.hs[1]) / 2 + 7, 'x + 3', 18, PURPLE, 'end') + F(x0 + (g.ws[0] + g.ws[1]) / 2, y0 - 14, 'x + 4', 18, PURPLE);
+    var s = g.s + F(x0 - 10, y0 + (g.hs[0] + g.hs[1]) / 2 + 7, 'x + 3', 20, PURPLE, 'end') + F(x0 + (g.ws[0] + g.ws[1]) / 2, y0 - 14, 'x + 4', 20, PURPLE);
     s += '<rect class="extra-tile" x="266" y="96" width="30" height="30" rx="4" fill="#fdba74" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
       '<rect class="extra-tile" x="306" y="96" width="30" height="30" rx="4" fill="#fdba74" stroke="' + ORANGE + '" stroke-width="2.5"/>';
-    s += L(301, 154, 'thêm 2 viên', '+2 tiles', 18, ORANGE);
+    s += L(301, 154, 'thêm 2 viên', '+2 tiles', 20, ORANGE);
     return card(s + F(200, 210, 'x² + 7x + 14', 22, INK), 232);
   })();
 
   KL.registerLesson({
     id: 'm7-polynomial-division',
-    version: 2,
+    version: 3,
     minutes: 35,
     summary: q('Đặt tính chia đa thức một biến theo bậc giảm dần: chia hạng tử bậc cao nhất, nhân ngược, trừ dần đến khi dừng và kiểm tra A = B · Q + R.',
       'Divide single-variable polynomials by descending degree: divide leading terms, multiply back, subtract until done, and check A = B · Q + R.'),
@@ -318,9 +319,9 @@
           'A rectangle split into cells x², 3x, 2x, 6, drawn to scale with side x 2.6 squares long. The left side reads x + 2, the top side a question mark, below it x² + 5x + 6.') },
         prompt: q('Chiều dài tấm thảm là bao nhiêu?', 'How long is the rug?'),
         options: [
-          { text: q('x + 3 (m), vì (x + 2)(x + 3) = x² + 5x + 6', 'x + 3 (m), since (x + 2)(x + 3) = x² + 5x + 6') },
-          { text: q('x² + 4x + 4, lấy diện tích trừ chiều rộng', 'x² + 4x + 4, the area minus the width') },
-          { text: q('Không tìm được khi chưa biết x', 'It cannot be found without x') }
+          { text: q('x + 3 (m), vì (x + 2)(x + 3) = x² + 5x + 6', 'x + 3 (m), as (x + 2)(x + 3) = x² + 5x + 6') },
+          { text: q('x² + 4x + 4 (m), lấy diện tích trừ chiều rộng', 'x² + 4x + 4 (m), taking area minus the width') },
+          { text: q('Không tìm được chiều dài vì chưa biết x', 'Cannot find the length without knowing x') }
         ],
         answer: 0,
         reveal: q('Chiều dài = diện tích : chiều rộng, nên ta cần (x² + 5x + 6) : (x + 2). Chia đa thức làm giống chia số và được x + 3.\nThử lại: (x + 2)(x + 3) = x² + 5x + 6. Không cần biết x vẫn tìm được chiều dài.',
@@ -422,9 +423,9 @@
           { type: 'check', question: { id: 'c-check-div', type: 'mcq',
             prompt: q('Bình chia 2x² + 5x − 1 cho x + 3, được thương 2x − 1 và dư 4. Thử x = 0 thì thấy gì?', 'Binh divides 2x² + 5x − 1 by x + 3 and gets quotient 2x − 1, remainder 4. What does x = 0 show?'),
             options: [
-              { text: q('A = −1 còn B · Q + R = 1: Bình sai', 'A = −1 but B · Q + R = 1: Binh is wrong'), correct: true, feedback: q('Đúng. 3 · (−1) + 4 = 1 khác −1. Dư đúng là 2, vì 3 · (−1) + 2 = −1.', 'Right. 3 · (−1) + 4 = 1, not −1. The true remainder is 2, since 3 · (−1) + 2 = −1.') },
-              { text: q('Hai bên cùng bằng −1 nên Bình đã chia đúng', 'Both sides are −1, so Binh divided correctly'), feedback: q('Con quên cộng dư 4. B · Q + R = 3 · (−1) + 4 = 1.', 'You forgot to add the remainder 4. B · Q + R = 3 · (−1) + 4 = 1.') },
-              { text: q('Không thử được vì phép chia có dư', 'It cannot be checked because there is a remainder'), feedback: q('Thử được: chỉ cần cộng thêm dư, A = B · Q + R.', 'It can: just add the remainder, A = B · Q + R.') }
+              { text: q('A = −1 còn B · Q + R = 1: Bình chia sai', 'A = −1 while B · Q + R = 1, so Binh is wrong'), correct: true, feedback: q('Đúng. 3 · (−1) + 4 = 1 khác −1. Dư đúng là 2, vì 3 · (−1) + 2 = −1.', 'Right. 3 · (−1) + 4 = 1, not −1. The true remainder is 2, since 3 · (−1) + 2 = −1.') },
+              { text: q('Hai bên cùng bằng −1 nên Bình đã chia đúng', 'Both sides give −1, so Binh divided accurately'), feedback: q('Con quên cộng dư 4. B · Q + R = 3 · (−1) + 4 = 1.', 'You forgot to add the remainder 4. B · Q + R = 3 · (−1) + 4 = 1.') },
+              { text: q('Không thử được bằng x = 0 vì có số dư', 'Cannot check because there is a remainder'), feedback: q('Thử được: chỉ cần cộng thêm dư, A = B · Q + R.', 'It can: just add the remainder, A = B · Q + R.') }
             ],
             explain: q('Một giá trị x làm hai vế lệch nhau là đủ biết phép chia sai.', 'One value of x where the sides differ is enough to show the division is wrong.') } },
           { type: 'callout', kind: 'myth', text: q('**“Phải chia đến khi dư bằng 0.”** Sai. Dư 3 chia cho 2x − 1 không ra đơn thức, nên dừng khi bậc dư nhỏ hơn bậc đa thức chia. Dư khác 0 là phép chia có dư, vẫn đúng.',
@@ -457,18 +458,18 @@
           { id: 'p-mono-err', type: 'mcq', kind: 'find-error',
             prompt: q('An tính 12x⁶ : 3x² = 4x³, vì 6 : 2 = 3. An sai ở đâu?', 'An writes 12x⁶ : 3x² = 4x³, because 6 : 2 = 3. Where is the mistake?'),
             options: [
-              { text: q('Phải trừ số mũ: 6 − 2 = 4, được 4x⁴', 'Subtract exponents: 6 − 2 = 4, giving 4x⁴'), correct: true, feedback: q('Đúng. Thử lại: 3x² · 4x⁴ = 12x⁶.', 'Right. Check: 3x² · 4x⁴ = 12x⁶.') },
-              { text: q('Phải trừ hệ số: 12 − 3 = 9, được 9x³', 'Subtract coefficients: 12 − 3 = 9, giving 9x³'), feedback: q('Hệ số vẫn chia: 12 : 3 = 4. An đúng phần này.', 'Coefficients are divided: 12 : 3 = 4. An got that part right.') },
-              { text: q('An làm đúng rồi', 'An is right'), feedback: q('Thử lại: 3x² · 4x³ = 12x⁵, không phải 12x⁶. Vậy số mũ sai.', 'Check: 3x² · 4x³ = 12x⁵, not 12x⁶. So the exponent is wrong.') }
+              { text: q('Phải trừ số mũ: 6 − 2 = 4, kết quả là 4x⁴', 'Subtract the exponents: 6 − 2 = 4, giving 4x⁴'), correct: true, feedback: q('Đúng. Thử lại: 3x² · 4x⁴ = 12x⁶.', 'Right. Check: 3x² · 4x⁴ = 12x⁶.') },
+              { text: q('Phải trừ hệ số: 12 − 3 = 9, kết quả là 9x³', 'Subtract the coefficients: 12 − 3 = 9, giving 9x³'), feedback: q('Hệ số vẫn chia: 12 : 3 = 4. An đúng phần này.', 'Coefficients are divided: 12 : 3 = 4. An got that part right.') },
+              { text: q('An làm đúng vì hệ số và số mũ đều chia', 'An is right: divide both numbers and powers'), feedback: q('Thử lại: 3x² · 4x³ = 12x⁵, không phải 12x⁶. Vậy số mũ sai.', 'Check: 3x² · 4x³ = 12x⁵, not 12x⁶. So the exponent is wrong.') }
             ],
             explain: q('xᵐ : xⁿ = xᵐ⁻ⁿ. Thử lại bằng phép nhân là cách nhanh nhất để bắt lỗi số mũ.', 'xᵐ : xⁿ = xᵐ⁻ⁿ. Multiplying back is the quickest way to catch an exponent slip.') },
 
           { id: 'p-whatif-mono', type: 'mcq', kind: 'what-if',
             prompt: q('(6x³ + 4x) : 2x = 3x² + 2. Nếu chia 6x³ + 4x cho 2x² thì sao?', '(6x³ + 4x) : 2x = 3x² + 2. What if 6x³ + 4x is divided by 2x² instead?'),
             options: [
-              { text: q('Không chia hết, vì 4x : 2x² không ra đơn thức', 'It does not divide exactly: 4x : 2x² is not a monomial'), correct: true, feedback: q('Đúng. Bậc 1 của 4x nhỏ hơn bậc 2 của 2x², nên còn dư 4x.', 'Right. 4x has degree 1, less than 2, so 4x is left over.') },
-              { text: q('Được 3x + 2', 'It gives 3x + 2'), feedback: q('Thử lại: 2x² · (3x + 2) = 6x³ + 4x², không phải 6x³ + 4x.', 'Check: 2x² · (3x + 2) = 6x³ + 4x², not 6x³ + 4x.') },
-              { text: q('Được 3x, bỏ hạng tử 4x đi', 'It gives 3x; just drop 4x'), feedback: q('Không được bỏ hạng tử. 4x là phần dư: 6x³ + 4x = 2x² · 3x + 4x.', 'You cannot drop a term. 4x is the remainder: 6x³ + 4x = 2x² · 3x + 4x.') }
+              { text: q('Không chia hết vì bậc 4x nhỏ hơn bậc 2x²', 'Not divisible: 4x has lower degree than 2x²'), correct: true, feedback: q('Đúng. Bậc 1 của 4x nhỏ hơn bậc 2 của 2x², nên còn dư 4x.', 'Right. 4x has degree 1, less than 2, so 4x is left over.') },
+              { text: q('Được 3x + 2, vì 4 chia hết cho 2', 'It gives 3x + 2, since 4 is divisible by 2'), feedback: q('Thử lại: 2x² · (3x + 2) = 6x³ + 4x², không phải 6x³ + 4x.', 'Check: 2x² · (3x + 2) = 6x³ + 4x², not 6x³ + 4x.') },
+              { text: q('Được 3x, bỏ hạng tử 4x vì bậc nhỏ hơn', 'It gives 3x; drop 4x as its degree is lower'), feedback: q('Không được bỏ hạng tử. 4x là phần dư: 6x³ + 4x = 2x² · 3x + 4x.', 'You cannot drop a term. 4x is the remainder: 6x³ + 4x = 2x² · 3x + 4x.') }
             ],
             explain: q('Đa thức chia hết cho đơn thức khi MỌI hạng tử chia hết, tức số mũ mỗi hạng tử không nhỏ hơn số mũ của đơn thức.', 'A polynomial divides by a monomial when EVERY term does: no exponent smaller than the monomial\'s.') },
 
@@ -490,17 +491,17 @@
             figure: { svg: figSubErr, alt: q('6x² − 7x + 5, dấu trừ, 6x² − 3x, gạch ngang, kết quả −10x + 5 bị gạch chéo; dưới hỏi −7x − (−3x) = ?', '6x² − 7x + 5, a minus, 6x² − 3x, a rule, the result −10x + 5 crossed out; below: −7x − (−3x) = ?') },
             options: [
               { text: q('−7x − (−3x) = −4x, không phải −10x', '−7x − (−3x) = −4x, not −10x'), correct: true, feedback: q('Đúng. Trừ −3x là cộng 3x. Dư thứ nhất là −4x + 5.', 'Right. Taking away −3x adds 3x. The first remainder is −4x + 5.') },
-              { text: q('Phải giữ lại 6x² ở dư thứ nhất', '6x² must stay in the first remainder'), feedback: q('6x² − 6x² = 0, hạng tử đầu luôn mất. Đó chính là mục đích của bước nhân.', '6x² − 6x² = 0: the top term always vanishes. That is the point of the multiply step.') },
-              { text: q('Minh làm đúng', 'Minh is right'), feedback: q('Thử x = 1: 6 − 7 + 5 − (6 − 3) = 1, còn −10 + 5 = −5. Hai số khác nhau.', 'Try x = 1: 6 − 7 + 5 − (6 − 3) = 1, but −10 + 5 = −5. They differ.') }
+              { text: q('Phải giữ lại hạng tử 6x² ở dư thứ nhất', '6x² must stay in the first remainder'), feedback: q('6x² − 6x² = 0, hạng tử đầu luôn mất. Đó chính là mục đích của bước nhân.', '6x² − 6x² = 0: the top term always vanishes. That is the point of the multiply step.') },
+              { text: q('Minh đúng vì −7x − 3x = −10x', 'Minh is right because −7x − 3x = −10x'), feedback: q('Thử x = 1: 6 − 7 + 5 − (6 − 3) = 1, còn −10 + 5 = −5. Hai số khác nhau.', 'Try x = 1: 6 − 7 + 5 − (6 − 3) = 1, but −10 + 5 = −5. They differ.') }
             ],
             explain: q('Trừ cả dòng tích: đổi dấu mọi hạng tử của dòng đó rồi cộng theo cột.', 'Subtract the whole product row: flip every sign in it, then add down the columns.') },
 
           { id: 'p-stop', type: 'mcq', kind: 'what-if',
             prompt: q('Chia 6x² − 7x + 5 cho 2x − 1, đến lúc dư là 3. Nếu cố chia tiếp thì sao?', 'Dividing 6x² − 7x + 5 by 2x − 1, the remainder reaches 3. What if you try to go on?'),
             options: [
-              { text: q('Không chia tiếp được: 3 có bậc 0, nhỏ hơn bậc 1', 'You cannot: 3 has degree 0, less than degree 1'), correct: true, feedback: q('Đúng. 3 : 2x không ra đơn thức, nên dừng với thương 3x − 2, dư 3.', 'Right. 3 : 2x is no monomial, so stop: quotient 3x − 2, remainder 3.') },
-              { text: q('Phải chia tiếp cho đến khi phần dư bằng 0 mới xong', 'Keep dividing until the remainder is 0'), feedback: q('Không phải phép chia nào cũng chia hết. Dư 3 là kết quả đúng.', 'Not every division is exact. The remainder 3 is the right answer.') },
-              { text: q('Viết thêm 3 vào thương', 'Add 3 to the quotient'), feedback: q('Thử lại: (2x − 1)(3x + 1) = 6x² − x − 1, khác đa thức bị chia.', 'Check: (2x − 1)(3x + 1) = 6x² − x − 1, not the dividend.') }
+              { text: q('Không chia tiếp được vì bậc của 3 nhỏ hơn 2x − 1', 'Stop: degree of 3 is less than degree of 2x − 1'), correct: true, feedback: q('Đúng. 3 : 2x không ra đơn thức, nên dừng với thương 3x − 2, dư 3.', 'Right. 3 : 2x is no monomial, so stop: quotient 3x − 2, remainder 3.') },
+              { text: q('Phải chia tiếp cho đến khi phần dư bằng 0 mới xong', 'Keep dividing until the final remainder becomes 0'), feedback: q('Không phải phép chia nào cũng chia hết. Dư 3 là kết quả đúng.', 'Not every division is exact. The remainder 3 is the right answer.') },
+              { text: q('Ghi thêm + 3 vào cuối thương rồi coi là hết dư', 'Add + 3 onto the quotient to clear the rest'), feedback: q('Thử lại: (2x − 1)(3x + 1) = 6x² − x − 1, khác đa thức bị chia.', 'Check: (2x − 1)(3x + 1) = 6x² − x − 1, not the dividend.') }
             ],
             explain: q('Dư R bằng 0 hoặc có bậc nhỏ hơn bậc của đa thức chia B. Khi đó dừng.', 'The remainder R is 0 or has a smaller degree than the divisor B. Then you stop.') },
 
@@ -518,9 +519,9 @@
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Muốn thử lại (x² + 5x + 6) : (x + 2) = x + 3, con dùng phép tính nào của bài trước?', 'To check (x² + 5x + 6) : (x + 2) = x + 3, which operation from the last lesson do you use?'),
             options: [
-              { text: q('Nhân (x + 2)(x + 3), phải ra x² + 5x + 6', 'Multiply (x + 2)(x + 3); it must give x² + 5x + 6'), correct: true, feedback: q('Đúng. Lưới 4 ô cho x² + 3x + 2x + 6 = x² + 5x + 6.', 'Right. The 4-cell grid gives x² + 3x + 2x + 6 = x² + 5x + 6.') },
-              { text: q('Cộng (x + 2) + (x + 3) rồi so với x² + 5x + 6', 'Add (x + 2) + (x + 3) and compare with x² + 5x + 6'), feedback: q('Tổng 2x + 5 không liên quan. Chia là ngược của nhân, nên phải nhân lại.', 'The sum 2x + 5 says nothing here. Division undoes multiplication, so multiply back.') },
-              { text: q('Trừ (x² + 5x + 6) − (x + 2)', 'Subtract (x² + 5x + 6) − (x + 2)'), feedback: q('Trừ một lần chưa phải là chia. Thử lại phép chia bằng phép nhân.', 'One subtraction is not a division. Check a division by multiplying.') }
+              { text: q('Nhân (x + 2)(x + 3) xem có ra x² + 5x + 6', 'Multiply (x + 2)(x + 3) to get x² + 5x + 6'), correct: true, feedback: q('Đúng. Lưới 4 ô cho x² + 3x + 2x + 6 = x² + 5x + 6.', 'Right. The 4-cell grid gives x² + 3x + 2x + 6 = x² + 5x + 6.') },
+              { text: q('Cộng (x + 2) + (x + 3) rồi so với x² + 5x + 6', 'Add (x + 2) + (x + 3) and check x² + 5x + 6'), feedback: q('Tổng 2x + 5 không liên quan. Chia là ngược của nhân, nên phải nhân lại.', 'The sum 2x + 5 says nothing here. Division undoes multiplication, so multiply back.') },
+              { text: q('Trừ (x² + 5x + 6) − (x + 2) xem có khớp', 'Subtract (x² + 5x + 6) − (x + 2) to check'), feedback: q('Trừ một lần chưa phải là chia. Thử lại phép chia bằng phép nhân.', 'One subtraction is not a division. Check a division by multiplying.') }
             ],
             explain: q('A : B = Q đúng khi B · Q = A. Phép nhân đa thức ở bài trước chính là công cụ thử lại.', 'A : B = Q is right when B · Q = A. Last lesson\'s polynomial multiplication is the checking tool.') },
 
@@ -547,7 +548,7 @@
             prompt: q('x² + 7x + 12 viên gạch xếp đều thành x + 3 hàng. Mỗi hàng có bao nhiêu viên?', 'x² + 7x + 12 tiles are laid evenly in x + 3 rows. How many tiles are in each row?'),
             options: [
               { text: q('x + 4 viên', 'x + 4 tiles'), correct: true, feedback: q('Đúng. Thử lại: (x + 3)(x + 4) = x² + 7x + 12, chia hết.', 'Right. Check: (x + 3)(x + 4) = x² + 7x + 12, an exact division.') },
-              { text: q('x + 4 viên, thừa 12 viên', 'x + 4 tiles, 12 left over'), feedback: q('Không thừa: 12 nằm trong ô 3 · 4 = 12. Dư cuối bằng 0.', 'None are left: the 12 is the cell 3 · 4 = 12. The last remainder is 0.') },
+              { text: q('x + 4 viên, dư 12', 'x + 4 tiles, 12 left'), feedback: q('Không thừa: 12 nằm trong ô 3 · 4 = 12. Dư cuối bằng 0.', 'None are left: the 12 is the cell 3 · 4 = 12. The last remainder is 0.') },
               { text: q('x² + 4x + 9 viên', 'x² + 4x + 9 tiles'), feedback: q('Con lấy tổng trừ số hàng. Muốn biết mỗi hàng phải chia, không trừ.', 'You subtracted the rows from the total. Per row means divide, not subtract.') }
             ],
             explain: q('(x² + 7x + 12) : (x + 3) = x + 4 với dư 0: mỗi hàng x + 4 viên.', '(x² + 7x + 12) : (x + 3) = x + 4, remainder 0: x + 4 tiles per row.') },
@@ -652,7 +653,7 @@
    }
   },
   "p-divisible": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"24\" y=\"24\" width=\"224\" height=\"170\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"136\" y=\"64\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">(x² + 4x + a) : (x + 1)</text><line x1=\"40\" y1=\"84\" x2=\"232\" y2=\"84\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><rect x=\"64\" y=\"114\" width=\"144\" height=\"58\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"136\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Dư = ?</text><text class=\"en\" x=\"136\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Rem = ?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"324\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Chia hết</text><text class=\"en\" x=\"324\" y=\"121\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Divisible</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><rect x=\"14\" y=\"24\" width=\"256\" height=\"170\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"142\" y=\"64\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">(x² + 4x + a) : (x + 1)</text><line x1=\"30\" y1=\"84\" x2=\"254\" y2=\"84\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><rect x=\"70\" y=\"114\" width=\"144\" height=\"58\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"142\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Dư = ?</text><text class=\"en\" x=\"142\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Rem = ?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"335\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Chia hết</text><text class=\"en\" x=\"335\" y=\"121\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Divisible</text></g></svg>",
    "alt": {
     "vi": "Phép chia x² + 4x + a cho x + 1 có số dư chấm hỏi để chia hết.",
     "en": "Division of x squared + 4x + a by x + 1 showing remainder question mark for divisibility."

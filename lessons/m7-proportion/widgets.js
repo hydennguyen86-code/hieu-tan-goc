@@ -177,13 +177,13 @@
         for (var j = 0; j < r; j++) {
           var x = X0 + (k + j) * cw;
           spSvg.appendChild(el('rect', { x: x, y: Y0, width: cw, height: BH, fill: SOFT[i], stroke: COL[i], 'stroke-width': 2.5, class: 'mp-cell', 'data-person': i }));
-          if (cw >= 30) spSvg.appendChild(el('text', { x: x + cw / 2, y: Y0 + BH / 2 + 7, 'text-anchor': 'middle', 'font-size': cw >= 40 ? 20 : 16, 'font-weight': 800, fill: DARK[i], text: res ? String(res.unit) : '?' }));
+          if (cw >= 30) spSvg.appendChild(el('text', { x: x + cw / 2, y: Y0 + BH / 2 + 7, 'text-anchor': 'middle', 'font-size': cw >= 40 ? 20 : 18, 'font-weight': 800, fill: DARK[i], text: res ? String(res.unit) : '?' }));
         }
         var segW = r * cw;
         bracket(spSvg, segX + 2, segX + segW - 2, Y0 + BH + 6, false, COL[i]);
         if (segW >= 56) {
           spSvg.appendChild(el('text', { x: segX + segW / 2, y: Y0 + BH + 42, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: DARK[i], 'data-role': 'svg-part-' + i, text: res ? String(res.parts[i]) : '?' }));
-          spSvg.appendChild(S.biText(segX + segW / 2, Y0 + BH + 66, NAMES[i], { size: 17, weight: 700, fill: C.ink }));
+          spSvg.appendChild(S.biText(segX + segW / 2, Y0 + BH + 66, NAMES[i], { size: 18, weight: 700, fill: C.ink }));
         }
         k += r;
       });

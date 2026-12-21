@@ -98,7 +98,7 @@ test('pictures draw exactly the objects their words count', () => {
 test('nguồn mở đợt 3: oranges, +1 candy and 24 pencils match their numbers; the pencils are not pre-grouped', () => {
   const { KL: K } = load({ lessons: ['m3-mul-div'] });
   const L = K.lessons['m3-mul-div'], s = L.steps;
-  assert.equal(L.version, 9);
+  assert.equal(L.version, 10);
   assert.ok(s.why.blocks.length <= 14);
   const circles = (svg) => (svg.match(/<circle/g) || []).length;
   const ids = s.why.blocks.map((b) => b.id || (b.question && b.question.id) || b.type);
@@ -119,4 +119,34 @@ test('nguồn mở đợt 3: oranges, +1 candy and 24 pencils match their number
   assert.equal(pen.options.find((o) => o.correct).text.vi, Math.floor(24 / 5) + ' hộp đầy, dư ' + 24 % 5 + ' cây');
   assert.ok(!/\b23\b/.test(JSON.stringify([pen.prompt, pen.options, pen.explain, pen.figure.alt])), 'no leftover 23 from the draft');
   assert.ok(!/dư 4|4 hộp/.test(pen.figure.svg), 'the picture does not show the answer');
+});
+
+test('luật 91: chữ trong hộp SVG không tràn khung (cả VI và EN)', () => {
+  const { KL: K } = load({ lessons: ['m3-mul-div'] });
+  const svgs = [];
+  (function walk(o, p) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push({ p, svg: o.svg });
+    for (const k of Object.keys(o)) if (k !== 'svg') walk(o[k], p + '.' + k);
+  })(K.lessons['m3-mul-div'], 'm3-mul-div');
+  for (const { p, svg } of svgs) {
+    const vbM = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    const vbW = vbM ? +vbM[1] : 400;
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/>/g)].map((m) => {
+      const a = m[1];
+      const get = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : 0; };
+      return { x: get('x'), y: get('y'), w: get('width'), h: get('height') };
+    }).filter((r) => r.w > 0 && r.h > 0 && !(r.x === 0 && r.y === 0 && r.w >= vbW - 1));
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)) {
+      const a = tm[1], txt = tm[2].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (!txt) continue;
+      const xM = a.match(/\bx="([\d.]+)"/), yM = a.match(/\by="([\d.]+)"/), fsM = a.match(/font-size="([\d.]+)"/);
+      if (!xM || !yM || !fsM) continue;
+      const x = +xM[1], y = +yM[1], fs = +fsM[1];
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      const enc = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 15).sort((a, b) => a.w - b.w)[0];
+      if (enc) assert.ok(est < enc.w - 16, p + ': «' + txt + '» (' + est.toFixed(1) + 'px) >= ' + (enc.w - 16) + 'px');
+    }
+  }
 });

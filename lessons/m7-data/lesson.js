@@ -58,15 +58,16 @@
     s += T(mx + 26, my + 34, '?', '?', { size: 26, fill: RED });
     return s + '</svg>';
   }
-  /* centre angles: 1% of the circle is 3,6° */
+  /* centre angles: 1% of the circle is 3,6° (use [55, 20, 15, 10] so 30% = 108° is not leaked to sector-angle) */
+  var angleSlices = M.slices([55, 20, 15, 10]);
   function picAngle() {
     var cx = 92, cy = 150, r = 72, s = '';
-    sportSlices.forEach(function (x, i) {
+    angleSlices.forEach(function (x, i) {
       s += '<path class="slice" data-pct="' + x.pct + '" data-deg="' + x.deg + '" d="' + M.sectorPath(cx, cy, r, x.from, x.to) + '" fill="' + M.COLORS[i] + '" stroke="#f8fafc" stroke-width="3"/>';
       var row = 82 + i * 50, a = M.num(x.pct) + '% × 3,6° = ' + M.num(x.deg) + '°', b = M.num(x.pct, 'en') + '% × 3.6° = ' + M.num(x.deg, 'en') + '°';
       s += T(180, row, a, b, { size: 20, anchor: 'start', fill: M.COLORS[i] });
     });
-    s += T(200, 34, '100% ứng với 360°, nên 1% ứng với 3,6°', '100% is 360°, so 1% is 3.6°', { size: 20 });
+    s += T(200, 34, '100% = 360°, nên 1% = 3,6°', '100% = 360°, so 1% = 3.6°', { size: 21 });
     return card(s, 290);
   }
 
@@ -80,15 +81,15 @@
     s += T(300, 136, 'Không là số', 'Not numbers', { size: 22, fill: ORANGE }) + T(300, 186, '(định tính)', '(qualitative)', { size: 20, fill: ORANGE });
     s += arrow(270, 222, 110, 250, MUTED, 4) + arrow(310, 222, 300, 250, MUTED, 4);
     s += '<rect x="10" y="252" width="186" height="98" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2"/>';
-    s += T(103, 280, 'Không xếp thứ tự', 'No order', { size: 19 }) + T(103, 326, 'Huế, Vinh, Đà Lạt', 'Hue, Vinh, Da Lat', { size: 18, fill: MUTED });
+    s += T(103, 280, 'Không xếp thứ tự', 'No order', { size: 19 }) + T(103, 326, 'Huế, Đà Lạt', 'Hue, Da Lat', { size: 19, fill: MUTED });
     s += '<rect x="204" y="252" width="186" height="98" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2"/>';
-    s += T(297, 280, 'Xếp được thứ tự', 'Can be ordered', { size: 19 }) + T(297, 326, 'Tốt, Khá, Đạt', 'Good, Fair, Pass', { size: 18, fill: MUTED });
+    s += T(297, 280, 'Xếp được thứ tự', 'Can be ordered', { size: 19 }) + T(297, 326, 'Tốt, Khá, Đạt', 'Good, Fair, Pass', { size: 19, fill: MUTED });
     return card(s, 364);
   }
   function picKinds() {
     var rows = [
       { t: q('32; 35; 34 (kg)', '32; 35; 34 (kg)'), k: q('Là số', 'Numbers'), c: BLUE },
-      { t: q('Huế, Vinh, Đà Lạt', 'Hue, Vinh, Da Lat'), k: q('Không là số', 'Not numbers'), c: ORANGE },
+      { t: q('Huế, Đà Lạt', 'Hue, Da Lat'), k: q('Không là số', 'Not numbers'), c: ORANGE },
       { t: q('Tốt, Khá, Đạt', 'Good, Fair, Pass'), k: q('Có thứ tự', 'Ordered'), c: PURPLE },
       { t: q('Buýt 01; 02; 12', 'Bus 01; 02; 12'), k: q('Là tên tuyến', 'Route names'), c: RED }
     ];
@@ -104,7 +105,7 @@
   }
   /* --- Bài 17: representative data --- */
   function picSample() {
-    var s = T(200, 30, 'Muốn biết ý kiến cả trường: hỏi ai?', 'Whole-school opinion: who should we ask?', { size: 20 });
+    var s = T(200, 30, 'Ý kiến cả trường: nên hỏi ai?', 'School survey: whom to ask?', { size: 21 });
     s += '<rect x="14" y="62" width="182" height="112" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>';
     s += dots(105, 96, 3, 6, 44, 14, RED);
     s += '<rect x="204" y="62" width="182" height="112" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
@@ -212,7 +213,7 @@
     var cells = [
       { t: q('Phân loại', 'Sorting'), n: q('là số / không là số', 'numbers / not'), c: BLUE },
       { t: q('Tính đại diện', 'Representative'), n: q('chọn ngẫu nhiên', 'random picks'), c: GREEN },
-      { t: q('Quạt tròn', 'Pie chart'), n: q('tổng 100%; 1% = 3,6°', 'total 100%; 1% = 3.6°'), c: PURPLE },
+      { t: q('Quạt tròn', 'Pie chart'), n: q('100%; 1% = 3,6°', '100%; 1% = 3.6°'), c: PURPLE },
       { t: q('Đoạn thẳng', 'Line graph'), n: q('dốc = tăng nhanh', 'steep = fast rise'), c: ORANGE }
     ];
     var last = 96 + 3 * 84 + 36;
@@ -222,14 +223,14 @@
       s += arrow(22, y + 36, 38, y + 36, c.c, 3);
       s += '<rect x="40" y="' + y + '" width="350" height="72" rx="14" fill="#ffffff" stroke="' + c.c + '" stroke-width="3"/>';
       s += T(124, y + 32, c.t.vi, c.t.en, { size: 22, fill: c.c });
-      s += T(290, y + 32, c.n.vi, c.n.en, { size: 18, weight: 700 });
+      s += T(285, y + 32, c.n.vi, c.n.en, { size: 18, weight: 700 });
     });
     return card(s, 444);
   }
 
   KL.registerLesson({
     id: 'm7-data',
-    version: 6,
+    version: 7,
     minutes: 40,
     summary: q('Biểu đồ quạt ghi 40% là bao nhiêu bạn? Con phân loại dữ liệu, xét mẫu có đại diện không, đọc biểu đồ quạt và đoạn thẳng.',
       'A pie chart says 40%: how many classmates is that? Sort data, check if a sample is representative, read pie charts and line graphs.'),
@@ -267,9 +268,9 @@
         text: q('40% nghĩa là gì với lớp 40 bạn?', 'What does 40% mean for a class of 40?'),
         prompt: q('Có bao nhiêu bạn chọn bóng đá?', 'How many students picked football?'),
         options: [
-          { text: q('40 bạn, vì quạt ghi 40%', '40, because the sector says 40%') },
-          { text: q('16 bạn, vì 40% của 40 = 16', '16, since 40% of 40 = 16') },
-          { text: q('4 bạn, vì 40 : 10 = 4', '4, since 40 : 10 = 4') }
+          { text: q('40 bạn, vì hình quạt ghi 40%', '40, because the sector says 40%') },
+          { text: q('16 bạn, vì 40% của 40 = 16', '16, because 40% of 40 is 16') },
+          { text: q('4 bạn, vì lấy 40 : 10 = 4', '4, because 40 ÷ 10 = 4') }
         ],
         answer: 1,
         reveal: q('Sơn nhầm. 40% là 40 phần trăm của cả lớp, tức 40 · 40 : 100 = 16 bạn.\nBốn quạt 40% + 30% + 20% + 10% = 100%, ứng với 16 + 12 + 8 + 4 = 40 phiếu. Đọc biểu đồ quạt là đổi tỉ lệ thành số bạn.',
@@ -293,9 +294,9 @@
           {
             type: 'chain', title: q('Hai loại dữ liệu', 'Two kinds of data'),
             items: [
-              { svg: picTree(), alt: q('Sơ đồ: Dữ liệu chia thành Là số (định lượng) và Không là số (định tính); Không là số lại chia thành không xếp thứ tự (Huế, Vinh, Đà Lạt) và xếp được thứ tự (Tốt, Khá, Đạt).', 'Diagram: data splits into numbers (quantitative) and not numbers (qualitative); non-numerical data splits into no order (Hue, Vinh, Da Lat) and can be ordered (Good, Fair, Pass).'),
+              { svg: picTree(), alt: q('Sơ đồ: Dữ liệu chia thành Là số (định lượng) và Không là số (định tính); Không là số lại chia thành không xếp thứ tự (Huế, Đà Lạt) và xếp được thứ tự (Tốt, Khá, Đạt).', 'Diagram: data splits into numbers (quantitative) and not numbers (qualitative); non-numerical data splits into no order (Hue, Da Lat) and can be ordered (Good, Fair, Pass).'),
                 text: q('Dữ liệu là số gọi là định lượng; không là số gọi là định tính.', 'Numerical data is quantitative; non-numerical data is qualitative.') },
-              { svg: picKinds(), alt: q('Bốn dãy dữ liệu với mũi tên chỉ loại: 32; 35; 34 kg là số; Huế, Vinh, Đà Lạt không là số; Tốt, Khá, Đạt có thứ tự; buýt 01; 02; 12 là tên tuyến.', 'Four data lists with arrows to their kind: 32; 35; 34 kg are numbers; Hue, Vinh, Da Lat are not; Good, Fair, Pass can be ordered; bus 01; 02; 12 are route names.'),
+              { svg: picKinds(), alt: q('Bốn dãy dữ liệu với mũi tên chỉ loại: 32; 35; 34 kg là số; Huế, Đà Lạt không là số; Tốt, Khá, Đạt có thứ tự; buýt 01; 02; 12 là tên tuyến.', 'Four data lists with arrows to their kind: 32; 35; 34 kg are numbers; Hue, Da Lat are not; Good, Fair, Pass can be ordered; bus 01; 02; 12 are route names.'),
                 text: q('Số tuyến buýt trông như số nhưng là tên, cộng lại chẳng có nghĩa.', 'Bus route numbers look like numbers but are names; adding them means nothing.') }
             ]
           },
@@ -304,8 +305,8 @@
               id: 'bus-line', type: 'mcq', kind: 'explain',
               prompt: q('An đã đi các tuyến buýt 01; 02; 12; 15. Dãy này là loại dữ liệu nào?', 'An has ridden bus routes 01; 02; 12; 15. What kind of data is this list?'),
               options: [
-                { text: q('Không là số: đó là tên tuyến', 'Not numerical: they are route names'), correct: true, feedback: q('Đúng. 01 + 02 không có nghĩa gì; số tuyến chỉ để gọi tên.', 'Right. 01 + 02 means nothing; the number is just a name.') },
-                { text: q('Là số, vì được viết bằng chữ số', 'Numerical, because they are written in digits'), feedback: q('Viết bằng chữ số chưa đủ. Phải là số đo hay số đếm, cộng trừ có nghĩa.', 'Digits are not enough. It must be a measurement or count that can be added.') },
+                { text: q('Không là số, vì là tên tuyến xe', 'Not numerical: they are route names'), correct: true, feedback: q('Đúng. 01 + 02 không có nghĩa gì; số tuyến chỉ để gọi tên.', 'Right. 01 + 02 means nothing; the number is just a name.') },
+                { text: q('Là số, vì được viết bằng chữ số', 'Numerical, since written with digits'), feedback: q('Viết bằng chữ số chưa đủ. Phải là số đo hay số đếm, cộng trừ có nghĩa.', 'Digits are not enough. It must be a measurement or count that can be added.') },
                 { text: q('Là số, vì xếp được 01 < 02 < 12', 'Numerical, because 01 < 02 < 12'), feedback: q('Xếp thứ tự được chưa làm nó thành số liệu; Tốt, Khá, Đạt cũng xếp được.', 'Being orderable does not make it numerical; Good, Fair, Pass can be ordered too.') }
               ],
               explain: q('Dữ liệu là số khi đó là số đo hay số đếm. Số tuyến buýt chỉ là tên gọi.', 'Data is numerical when it is a measurement or a count. A bus route number is only a name.'),
@@ -333,8 +334,8 @@
                 text: q('Kiểm đếm xong: 16 + 12 + 8 + 4 = 40 phiếu.', 'Tallied: 16 + 12 + 8 + 4 = 40 votes.') },
               { svg: picPie(), alt: q('Biểu đồ quạt tròn bốn môn: Bóng đá 40%, Bơi 30%, Cờ vua 20%, Chạy 10%.', 'Pie chart of four sports: football 40%, swimming 30%, chess 20%, running 10%.'),
                 text: q('16 : 40 = 40%. Bốn tỉ lệ cộng lại đúng 100%.', '16 : 40 = 40%. The four shares add up to exactly 100%.') },
-              { svg: picAngle(), alt: q('Hình tròn bốn quạt và bốn dòng: 40% × 3,6° = 144°, 30% × 3,6° = 108°, 20% × 3,6° = 72°, 10% × 3,6° = 36°.', 'A four-sector circle and four lines: 40% × 3.6° = 144°, 30% × 3.6° = 108°, 20% × 3.6° = 72°, 10% × 3.6° = 36°.'),
-                text: q('Muốn tự vẽ: góc ở tâm = tỉ lệ × 3,6°, vì 360° ứng với 100%.', 'To draw it yourself: centre angle = share × 3.6°, since 360° is 100%.') }
+              { svg: picAngle(), alt: q('Hình tròn bốn quạt minh hoạ và bốn dòng: 55% × 3,6° = 198°, 20% × 3,6° = 72°, 15% × 3,6° = 54°, 10% × 3,6° = 36°.', 'A four-sector example circle and four lines: 55% × 3.6° = 198°, 20% × 3.6° = 72°, 15% × 3.6° = 54°, 10% × 3.6° = 36°.'),
+                text: q('Ví dụ khác (55%, 20%, 15%, 10%): góc ở tâm = tỉ lệ × 3,6°, vì 360° ứng với 100%.', 'Another example (55%, 20%, 15%, 10%): centre angle = share × 3.6°, since 360° is 100%.') }
             ]
           },
           {
@@ -347,9 +348,9 @@
               id: 'what-sector-means', type: 'mcq', kind: 'explain',
               prompt: q('Mỗi hình quạt trên biểu đồ hình quạt tròn biểu diễn gì?', 'What does each sector of a pie chart show?'),
               options: [
-                { text: q('Tỉ lệ của một phần so với toàn bộ', 'The share of one part in the whole'), correct: true, feedback: q('Đúng: quạt 40% là 40/100 cả lớp, tức 16 bạn.', 'Right: a 40% sector is 40/100 of the class, that is 16 students.') },
-                { text: q('Số bạn của nhóm đó', 'The number of students in that group'), feedback: q('Trong quạt ghi tỉ lệ, không ghi số bạn. Nhân tỉ lệ với tổng 40 mới ra số bạn.', 'The sector holds a share, not a count. Multiply the share by the total 40.') },
-                { text: q('Sự thay đổi theo thời gian', 'A change over time'), feedback: q('Thay đổi theo thời gian là việc của biểu đồ đoạn thẳng.', 'Change over time is what a line graph shows.') }
+                { text: q('Tỉ lệ của một phần trong cả tổng', 'The share of one part in the whole'), correct: true, feedback: q('Đúng: quạt 40% là 40/100 cả lớp, tức 16 bạn.', 'Right: a 40% sector is 40/100 of the class, that is 16 students.') },
+                { text: q('Số lượng bạn của riêng nhóm đó', 'The number of students in that group'), feedback: q('Trong quạt ghi tỉ lệ, không ghi số bạn. Nhân tỉ lệ với tổng 40 mới ra số bạn.', 'The sector holds a share, not a count. Multiply the share by the total 40.') },
+                { text: q('Mức tăng giảm dữ liệu theo thời gian', 'How a quantity changes over time'), feedback: q('Thay đổi theo thời gian là việc của biểu đồ đoạn thẳng.', 'Change over time is what a line graph shows.') }
               ],
               explain: q('Cả hình tròn ứng với 100%; mỗi hình quạt là tỉ lệ của một phần so với toàn bộ dữ liệu.', 'The whole circle is 100%; each sector is the share of one part in the whole data set.'),
               figure: { svg: picPie(), alt: q('Biểu đồ quạt tròn bốn môn thể thao kèm chú giải tỉ lệ phần trăm.', 'Pie chart of four sports with a percentage key.') }
@@ -360,9 +361,9 @@
             items: [
               { svg: picLine(), alt: q('Biểu đồ đoạn thẳng lượng mưa: trục ngang là tháng 3 đến 8, trục đứng là mm từ 0 đến 120; các điểm 20, 40, 60, 120, 80, 40 nối bằng đoạn thẳng.', 'Line graph of rain: months 3 to 8 across, mm from 0 to 120 up; the points 20, 40, 60, 120, 80, 40 are joined by segments.'),
                 text: q('Trục ngang là thời gian, trục đứng là lượng mưa. Mỗi điểm là một tháng.', 'Time runs across, rain goes up. Each point is one month.') },
-              { svg: picReadLine(), alt: q('Cùng biểu đồ, tháng 3 (20 mm) và tháng 6 (120 mm) tô đỏ, nét đứt ghi 100 mm.', 'The same graph, month 3 (20 mm) and month 6 (120 mm) in red, dashed lines marked 100 mm.'),
-                text: q('Hai tháng hơn kém nhau: lấy hai giá trị trừ nhau, 120 − 20 = 100 mm.', 'The gap between two months: subtract, 120 − 20 = 100 mm.') },
-              { svg: picLine({ hot: 3, changes: true, noValues: true, title: q('Mỗi đoạn tăng hay giảm bao nhiêu', 'How much each segment rises or falls') }), alt: q('Biểu đồ ghi mức thay đổi trên mỗi đoạn: +20, +20, +60, −40, −40; đoạn tháng 5 sang tháng 6 tô cam vì dốc lên nhiều nhất.', 'The graph labels each segment: +20, +20, +60, −40, −40; the month 5 to 6 segment is orange as the steepest rise.'),
+              { svg: picReadLine({ a: 1, b: 4 }), alt: q('Cùng biểu đồ, tháng 4 (40 mm) và tháng 7 (80 mm) tô đỏ, nét đứt ghi 40 mm.', 'The same graph, month 4 (40 mm) and month 7 (80 mm) in red, dashed lines marked 40 mm.'),
+                text: q('Hai tháng hơn kém nhau: lấy hai giá trị trừ nhau, 80 − 40 = 40 mm.', 'The gap between two months: subtract, 80 − 40 = 40 mm.') },
+              { svg: picLine({ hot: 3, changes: true, noValues: true, title: q('Mỗi đoạn tăng, giảm bao nhiêu', 'Rise or fall of each segment') }), alt: q('Biểu đồ ghi mức thay đổi trên mỗi đoạn: +20, +20, +60, −40, −40; đoạn tháng 5 sang tháng 6 tô cam vì dốc lên nhiều nhất.', 'The graph labels each segment: +20, +20, +60, −40, −40; the month 5 to 6 segment is orange as the steepest rise.'),
                 text: q('Đoạn dốc lên nhiều nhất là tăng nhanh nhất: tháng 5 sang tháng 6, thêm 60 mm.', 'The steepest rise is the fastest growth: month 5 to month 6, up 60 mm.') }
             ]
           },
@@ -396,7 +397,7 @@
               options: [
                 { text: q('(1) Quạt tròn, (2) Đoạn thẳng', '(1) Pie chart, (2) Line graph'), correct: true, feedback: q('Đúng. Bảng (1) so các phần trong tổng 100% nên dùng quạt tròn; bảng (2) theo ngày trong tuần nên dùng đoạn thẳng.', 'Right. Table (1) compares parts of 100% (pie chart); table (2) tracks daily changes across the week (line graph).') },
                 { text: q('(1) Đoạn thẳng, (2) Quạt tròn', '(1) Line graph, (2) Pie chart'), feedback: q('Con đổi ngược hai loại. Chi tiêu 4 mục không có trục thời gian, còn lượt mượn sách qua các ngày cần trục thời gian.', 'You swapped them. Spending shares have no time axis, while daily book loans need a time axis.') },
-                { text: q('Cả hai đều dùng quạt tròn', 'Pie charts for both'), feedback: q('Quạt tròn không cho thấy xu hướng tăng hay giảm từ thứ Hai đến thứ Sáu. Bảng (2) hợp với biểu đồ đoạn thẳng.', 'A pie chart cannot show rising or falling trends from Monday to Friday. Table (2) needs a line graph.') }
+                { text: q('Cả hai đều dùng quạt tròn', 'Both tables use a pie chart'), feedback: q('Quạt tròn không cho thấy xu hướng tăng hay giảm từ thứ Hai đến thứ Sáu. Bảng (2) hợp với biểu đồ đoạn thẳng.', 'A pie chart cannot show rising or falling trends from Monday to Friday. Table (2) needs a line graph.') }
               ],
               explain: q('Cơ cấu các phần trong 100% dùng biểu đồ quạt tròn; biến thiên theo thời gian (giờ, ngày, tháng) dùng biểu đồ đoạn thẳng.', 'Shares of 100% use a pie chart; changes over time (hours, days, months) use a line graph.'),
               figure: { svg: picPickPair(), alt: q('Hai bảng tóm tắt: bảng (1) ghi tỉ lệ chi tiêu 4 mục tổng 100%, bảng (2) ghi số lượt mượn sách từ thứ Hai đến thứ Sáu.', 'Two summary tables: (1) spending shares totalling 100%, and (2) library book loans from Monday to Friday.') }
@@ -418,9 +419,9 @@
         keyPoints: [
           { svg: picTree(), alt: q('Sơ đồ phân loại dữ liệu.', 'Diagram sorting data into kinds.'), text: q('Là số: định lượng. Không là số: định tính.', 'Numbers: quantitative. Not numbers: qualitative.') },
           { svg: picSample(), alt: q('Hai cách chọn người được hỏi.', 'Two ways of choosing whom to ask.'), text: q('Mẫu phải đại diện cho toàn bộ đối tượng', 'The sample must stand for the whole group') },
-          { svg: picPie({ title: q('Tổng các tỉ lệ = 100%', 'Shares total 100%') }), alt: q('Biểu đồ quạt tròn bốn quạt 40%, 30%, 20%, 10%.', 'Pie chart with sectors 40%, 30%, 20%, 10%.'), text: q('Các hình quạt cộng lại đúng 100%', 'The sectors add up to 100%') },
-          { svg: picAngle(), alt: q('Bốn góc ở tâm 144°, 108°, 72°, 36°.', 'Four centre angles 144°, 108°, 72°, 36°.'), text: q('Góc ở tâm = tỉ lệ × 3,6°', 'Centre angle = share × 3.6°') },
-          { svg: picReadLine(), alt: q('Biểu đồ đoạn thẳng với nét đứt chỉ chênh lệch 100 mm.', 'Line graph with dashed lines showing a 100 mm gap.'), text: q('Hơn kém: lấy hai giá trị trừ nhau', 'The gap: subtract the two values') },
+          { svg: picPie({ title: q('Tổng các tỉ lệ: 100%', 'Shares total 100%') }), alt: q('Biểu đồ quạt tròn bốn quạt 40%, 30%, 20%, 10%.', 'Pie chart with sectors 40%, 30%, 20%, 10%.'), text: q('Các hình quạt cộng lại đúng 100%', 'The sectors add up to 100%') },
+          { svg: picAngle(), alt: q('Bốn góc ở tâm minh hoạ 198°, 72°, 54°, 36°.', 'Four illustrative centre angles 198°, 72°, 54°, 36°.'), text: q('Góc ở tâm = tỉ lệ × 3,6°', 'Centre angle = share × 3.6°') },
+          { svg: picReadLine({ a: 1, b: 4 }), alt: q('Biểu đồ đoạn thẳng với nét đứt chỉ chênh lệch 40 mm.', 'Line graph with dashed lines showing a 40 mm gap.'), text: q('Hơn kém: lấy hai giá trị trừ nhau', 'The gap: subtract the two values') },
           { svg: picLine({ hot: 3, changes: true, noValues: true, title: q('Đoạn dốc nhất', 'The steepest segment') }), alt: q('Đoạn tháng 5 sang 6 tô cam, ghi +60.', 'The month 5 to 6 segment in orange, marked +60.'), text: q('Đoạn dốc nhất là tăng nhanh nhất', 'The steepest segment is the fastest rise') }
         ],
         links: [
@@ -437,8 +438,8 @@
             options: [
               { text: q('Đọc 40% thành 40 bạn; đúng là 16', 'He read 40% as 40 students; it is 16'), correct: true, feedback: q('40% của 40 = 16 bạn. Kiểm tra: 16 + 12 + 8 + 4 = 40.', '40% of 40 = 16. Check: 16 + 12 + 8 + 4 = 40.') },
               { text: q('Không nhầm, quạt to nhất là 40 bạn', 'No mistake: the biggest sector is 40'), feedback: q('Quạt to nhất chiếm 40% hình tròn, không phải 40 người.', 'The biggest sector covers 40% of the circle, not 40 people.') },
-              { text: q('Nhầm, phải là 4 bạn vì 40 : 10', 'Wrong: it is 4, since 40 : 10'), feedback: q('40 : 10 là 10% của 40, tức nhóm Chạy; bóng đá có 40% nên là 16 bạn.', '40 : 10 is 10% of 40, the running group; football has 40%, so 16.') },
-              { text: q('Nhầm, phải là 60 bạn vì 100 − 40', 'Wrong: it is 60, since 100 − 40'), feedback: q('100% − 40% = 60% là phần ba môn kia, mà lớp chỉ có 40 bạn.', '100% − 40% = 60% is the other three sports, and the class only has 40 students.') }
+              { text: q('Nhầm, phải là 4 bạn vì 40 : 10', 'Wrong: it is 4, from 40 ÷ 10 = 4'), feedback: q('40 : 10 là 10% của 40, tức nhóm Chạy; bóng đá có 40% nên là 16 bạn.', '40 : 10 is 10% of 40, the running group; football has 40%, so 16.') },
+              { text: q('Nhầm, phải là 60 bạn vì 100 − 40', 'Wrong: it is 60, from 100 − 40'), feedback: q('100% − 40% = 60% là phần ba môn kia, mà lớp chỉ có 40 bạn.', '100% − 40% = 60% is the other three sports, and the class only has 40 students.') }
             ],
             explain: q('Đọc quạt tròn gồm hai bước: đọc tỉ lệ, rồi nhân tỉ lệ với tổng số.', 'Reading a pie chart takes two steps: read the share, then multiply it by the total.')
           },
@@ -495,9 +496,9 @@
             prompt: q('Hà nói: "Đoạn nối tháng 5 và tháng 6 đi qua mức 90 mm, vậy giữa hai tháng đó đo được 90 mm." Hà sai ở đâu?', 'Ha says: "The segment from month 5 to month 6 passes 90 mm, so 90 mm was measured between them." What is wrong?'),
             figure: { svg: picBetween(), alt: q('Biểu đồ lượng mưa; điểm giữa đoạn tháng 5 sang 6 khoanh đỏ, có dấu hỏi.', 'The rain graph; the middle of the month 5 to 6 segment is circled in red with a question mark.') },
             options: [
-              { text: q('Chỉ có số liệu ở các tháng; đoạn thẳng chỉ cho thấy xu hướng', 'Only the months have data; a segment just shows the trend'), correct: true, feedback: q('Đúng. Bảng chỉ có 6 số đo, mỗi tháng một số.', 'Right. The table has only 6 values, one per month.') },
-              { text: q('Hà đúng, mọi điểm trên đoạn đều là số đo', 'Ha is right: every point on a segment was measured'), feedback: q('Không ai đo ở "tháng năm rưỡi". Đoạn nối chỉ giúp nhìn tăng hay giảm.', 'Nobody measured at "month five and a half". A segment only helps you see rise or fall.') },
-              { text: q('Sai số: giữa đoạn phải là 60 mm', 'A slip: the middle must be 60 mm'), feedback: q('60 mm là giá trị tháng 5. Ở giữa hai tháng không có số đo nào.', '60 mm is month 5’s value. There is no measurement between the months.') }
+              { text: q('Chỉ có số đo ở các tháng; đoạn nối chỉ tả xu thế', 'Only the months have data; the line shows trend'), correct: true, feedback: q('Đúng. Bảng chỉ có 6 số đo, mỗi tháng một số.', 'Right. The table has only 6 values, one per month.') },
+              { text: q('Hà đúng, mọi điểm nằm trên đoạn thẳng đều là số đo', 'Ha is right: every point on a segment was measured'), feedback: q('Không ai đo ở "tháng năm rưỡi". Đoạn nối chỉ giúp nhìn tăng hay giảm.', 'Nobody measured at "month five and a half". A segment only helps you see rise or fall.') },
+              { text: q('Hà nhầm số: điểm giữa đoạn phải bằng 60 mm', 'Ha misread it: the midpoint should be 60 mm'), feedback: q('60 mm là giá trị tháng 5. Ở giữa hai tháng không có số đo nào.', '60 mm is month 5’s value. There is no measurement between the months.') }
             ],
             explain: q('Mỗi điểm biểu diễn giá trị tại một thời điểm; hai điểm liên tiếp được nối bằng đoạn thẳng để thấy xu thế.', 'Each point is a value at one time; neighbouring points are joined to show the trend.')
           },
@@ -507,7 +508,7 @@
             options: [
               { text: q('Tỉ lệ các loại sách trong thư viện', 'The shares of book types in a library'), correct: true, feedback: q('Đúng: các loại sách là các phần của cả thư viện, cộng lại 100%.', 'Right: the book types are parts of the whole library, adding to 100%.') },
               { text: q('Nhiệt độ lúc 8 giờ, 10 giờ, 12 giờ', 'The temperature at 8, 10 and 12 o’clock'), feedback: q('Đây là đại lượng thay đổi theo thời gian: dùng biểu đồ đoạn thẳng.', 'This changes over time: use a line graph.') },
-              { text: q('Chiều cao của con qua từng năm', 'Your height year by year'), feedback: q('Chiều cao các năm không phải các phần của một tổng; dùng biểu đồ đoạn thẳng.', 'Heights in different years are not parts of one whole; use a line graph.') }
+              { text: q('Chiều cao của con qua từng năm', 'Your height measured year by year'), feedback: q('Chiều cao các năm không phải các phần của một tổng; dùng biểu đồ đoạn thẳng.', 'Heights in different years are not parts of one whole; use a line graph.') }
             ],
             explain: q('Biểu đồ quạt tròn so sánh các phần trong toàn bộ dữ liệu; biểu đồ đoạn thẳng cho thấy thay đổi theo thời gian.', 'A pie chart compares the parts of a whole; a line graph shows change over time.')
           },
@@ -517,8 +518,8 @@
             prompt: q('Bảng số liệu lớp 3 và biểu đồ lớp 7 giống nhau ở điểm nào?', 'What do the Grade 3 data table and the Grade 7 charts have in common?'),
             options: [
               { text: q('Đều từ cùng một bảng số liệu mà ra', 'Both come from the same data table'), correct: true, feedback: q('Đúng: bảng là nơi cất số, biểu đồ vẽ chính những số đó.', 'Right: the table stores the numbers; the chart draws those same numbers.') },
-              { text: q('Đều phải có trục thời gian', 'Both must have a time axis'), feedback: q('Bảng số liệu và biểu đồ quạt tròn đều không có trục thời gian.', 'Neither a data table nor a pie chart has a time axis.') },
-              { text: q('Đều chỉ dùng cho dữ liệu không là số', 'Both work only for non-numerical data'), feedback: q('Bảng và biểu đồ dùng được cho cả số đếm, số đo.', 'Tables and charts work for counts and measurements too.') }
+              { text: q('Đều bắt buộc có trục thời gian', 'Both must include a time axis'), feedback: q('Bảng số liệu và biểu đồ quạt tròn đều không có trục thời gian.', 'Neither a data table nor a pie chart has a time axis.') },
+              { text: q('Đều chỉ dùng cho dữ liệu không là số', 'Both work only for non-numeric data'), feedback: q('Bảng và biểu đồ dùng được cho cả số đếm, số đo.', 'Tables and charts work for counts and measurements too.') }
             ],
             explain: q('Biểu đồ là bảng số liệu được vẽ thành hình. Đọc biểu đồ là đọc lại các số trong bảng.', 'A chart is a data table drawn as a picture. Reading it means reading the table back.')
           }
@@ -567,9 +568,9 @@
             prompt: q('Trường muốn biết học sinh thích môn thể thao nào. Cách hỏi nào cho dữ liệu có tính đại diện?', 'The school wants to know which sports its students like. Which survey gives representative data?'),
             figure: { svg: picSample(), alt: q('Trái: 6 bạn nam tổ 1, chưa đại diện. Phải: 12 bạn chọn ngẫu nhiên từ mọi lớp.', 'Left: 6 boys from team 1, not representative. Right: 12 students picked at random from every class.') },
             options: [
-              { text: q('Chọn ngẫu nhiên vài bạn ở mỗi lớp', 'Pick a few students at random in every class'), correct: true, feedback: q('Đúng: lớp nào cũng có người được hỏi, nên kết quả nói được cho cả trường.', 'Right: every class is asked, so the result speaks for the whole school.') },
-              { text: q('Hỏi 6 bạn nam tổ 1', 'Ask the 6 boys of team 1'), feedback: q('Chỉ có nam, chỉ một tổ: chưa đại diện cho cả trường.', 'Only boys from one team: not representative of the school.') },
-              { text: q('Hỏi các bạn câu lạc bộ bóng đá', 'Ask the football club members'), feedback: q('Câu lạc bộ bóng đá dĩ nhiên chọn bóng đá; mẫu này nghiêng về một phía.', 'A football club will of course pick football; the sample is one-sided.') }
+              { text: q('Chọn ngẫu nhiên vài bạn ở mỗi lớp', 'Pick a few random students per class'), correct: true, feedback: q('Đúng: lớp nào cũng có người được hỏi, nên kết quả nói được cho cả trường.', 'Right: every class is asked, so the result speaks for the whole school.') },
+              { text: q('Hỏi riêng 6 bạn nam của tổ 1 lớp 7A', 'Ask just the 6 boys in team 1 of 7A'), feedback: q('Chỉ có nam, chỉ một tổ: chưa đại diện cho cả trường.', 'Only boys from one team: not representative of the school.') },
+              { text: q('Hỏi tất cả bạn trong CLB bóng đá', 'Ask all students in the football club'), feedback: q('Câu lạc bộ bóng đá dĩ nhiên chọn bóng đá; mẫu này nghiêng về một phía.', 'A football club will of course pick football; the sample is one-sided.') }
             ],
             explain: q('Dữ liệu có tính đại diện khi người được hỏi được chọn ngẫu nhiên trong toàn bộ đối tượng quan tâm.', 'Data is representative when the people asked are picked at random from the whole group of interest.')
           },

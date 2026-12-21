@@ -117,7 +117,7 @@ test('figures: line-graph points sit at value × unit above zero, in table order
   const hot = blocks[7].items[2].svg;
   assert.match(hot, /class="hot" data-from="2"/, 'month 5 to 6 highlighted');
   ['+20', '+20', '+60', '−40', '−40'].forEach((t) => assert.ok(textsOf(hot).includes(t), t));
-  assert.ok(textsOf(blocks[7].items[1].svg).includes('100 mm'), 'gap 120 − 20 drawn');
+  assert.ok(textsOf(blocks[7].items[1].svg).includes('40 mm'), 'gap 80 − 40 drawn');
 });
 
 test('figures: bars are value × unit tall', () => {
@@ -128,8 +128,8 @@ test('figures: bars are value × unit tall', () => {
 
 test('figures: angle rows, hook and number format', () => {
   const ang = blocks[4].items[2].svg;
-  ['40% × 3,6° = 144°', '30% × 3,6° = 108°', '20% × 3,6° = 72°', '10% × 3,6° = 36°'].forEach((t) => assert.ok(textsOf(ang).includes(t), t));
-  ['40% × 3.6° = 144°', '10% × 3.6° = 36°'].forEach((t) => assert.ok(textsOf(ang).includes(t), t));
+  ['55% × 3,6° = 198°', '20% × 3,6° = 72°', '15% × 3,6° = 54°', '10% × 3,6° = 36°'].forEach((t) => assert.ok(textsOf(ang).includes(t), t));
+  ['55% × 3.6° = 198°', '10% × 3.6° = 36°'].forEach((t) => assert.ok(textsOf(ang).includes(t), t));
   assert.ok(textsOf(steps.hook.figure.svg).includes('40% của 40 = 16'));
   assert.equal(40 * 40 / 100, 16);
   allFigures().forEach(({ where, svg }) => {
@@ -287,7 +287,7 @@ test('lab: every task is reached by real presses', () => {
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics 6–8, idea only; nguồn mở đợt 3). */
 test('nguồn mở đợt 3: version, new blocks in place, old ids kept, 126° sector drawn true', () => {
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   assert.ok(blocks.length <= 14);
   const chainAt = blocks.findIndex((b) => b.type === 'chain' && b.title.vi === 'Đọc biểu đồ đoạn thẳng');
   assert.equal(blocks[chainAt + 1].type, 'figure');
@@ -311,5 +311,37 @@ test('nguồn mở đợt 3: version, new blocks in place, old ids kept, 126° s
   assert.ok(Math.abs(ang(+mm[3], +mm[4]) - ang(+mm[1], +mm[2]) - 126) < 0.5);
   [blocks[chainAt + 1].svg, pair.figure.svg, q.figure.svg].forEach((svg) => {
     [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18, m[0]));
+  });
+});
+
+test('figures: text fits its canvas and enclosing box (luật 91)', () => {
+  allFigures().forEach(({ where, svg }) => {
+    const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+    assert.ok(vb, where + ' has viewBox');
+    const W = +vb[1];
+    const boxes = [...svg.matchAll(/<rect\b([^>]*)\/>/g)].map((mm) => {
+      const a = mm[1];
+      const val = (k) => { const r = new RegExp('\\b' + k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      return { x: val('x'), y: val('y'), w: val('width'), h: val('height') };
+    }).filter((r) => r.w > 0 && r.w < W - 1);
+    [...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].forEach((mm) => {
+      const attrsStr = mm[1];
+      if (/rotate\(/.test(attrsStr)) return;
+      const fsM = /font-size="([\d.]+)"/.exec(attrsStr);
+      const xM = /\bx="([\d.]+)"/.exec(attrsStr);
+      const yM = /\by="([\d.]+)"/.exec(attrsStr);
+      if (!fsM) return;
+      const fs = +fsM[1], x = xM ? +xM[1] : 0, y = yM ? +yM[1] : 0;
+      const raw = mm[2];
+      const lines = raw.includes('<tspan') ? [...raw.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1]) : [raw];
+      lines.forEach((txt) => {
+        const clean = txt.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+        if (!clean) return;
+        const est = clean.length * 0.55 * fs;
+        assert.ok(est < W - 16, where + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds canvas ' + (W - 16));
+        const box = boxes.filter((r) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h).sort((a, b) => a.w - b.w)[0];
+        if (box) assert.ok(est < box.w - 16, where + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds box ' + (box.w - 16));
+      });
+    });
   });
 });

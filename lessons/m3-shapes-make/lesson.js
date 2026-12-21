@@ -63,23 +63,23 @@
   var figHook = card(circle(200, 110, 3, 30) + '<line class="radius" x1="200" y1="110" x2="290" y2="110" stroke="' + ORANGE + '" stroke-width="5"/>' +
     dotO(200, 110) + num(245, 98, '3 cm', 22, ORANGE), 220);
 
-  /* why 1: ruler 0..8 cm (1 cm = 44 px), AB from 0 to 6 */
-  var figMeasure = card(seg(24, 44, 44, 0, 6, BLUE) + num(24, 30, 'A', 22, BLUE) + num(24 + 6 * 44, 30, 'B', 22, BLUE) +
-    ruler(24, 64, 8, 44, true) + T(200, 170, 'AB = 6 cm', 'AB = 6 cm', LBL), 210);
+  /* why 1: ruler 0..8 cm (1 cm = 44 px), AB from 0 to 5 */
+  var figMeasure = card(seg(24, 44, 44, 0, 5, BLUE) + num(24, 30, 'A', 22, BLUE) + num(24 + 5 * 44, 30, 'B', 22, BLUE) +
+    ruler(24, 64, 8, 44, true) + T(200, 170, 'AB = 5 cm', 'AB = 5 cm', LBL), 210);
 
   /* why 2: a right angle (blue) with the set square fitted in it */
   var figRight = card(setSquare(110, 180, 120, 100) +
     '<path class="angle" data-deg="90" d="M290,180 L110,180 L110,30" fill="none" stroke="' + BLUE + '" stroke-width="5" stroke-linecap="round"/>' + corner(110, 180, 18) +
     T(300, 90, 'Góc vuông', 'Right angle', { size: 22, weight: 800, fill: BLUE }), 220);
 
-  /* why 3: circle radius 4 cm (1 cm = 20 px), diameter AB in two halves */
-  var figDiam = card(circle(200, 112, 4, 20) +
-    '<line class="half" x1="120" y1="112" x2="200" y2="112" stroke="' + BLUE + '" stroke-width="6"/><line class="half" x1="200" y1="112" x2="280" y2="112" stroke="' + ORANGE + '" stroke-width="6"/>' +
-    dotO(200, 112) + num(160, 100, '4 cm', 22, BLUE) + num(240, 100, '4 cm', 22, ORANGE) + num(104, 120, 'A', 22) + num(296, 120, 'B', 22), 220);
+  /* why 3: circle radius 3 cm (1 cm = 26 px), diameter AB in two halves */
+  var figDiam = card(circle(200, 112, 3, 26) +
+    '<line class="half" x1="122" y1="112" x2="200" y2="112" stroke="' + BLUE + '" stroke-width="6"/><line class="half" x1="200" y1="112" x2="278" y2="112" stroke="' + ORANGE + '" stroke-width="6"/>' +
+    dotO(200, 112) + num(161, 100, '3 cm', 22, BLUE) + num(239, 100, '3 cm', 22, ORANGE) + num(104, 120, 'A', 22) + num(296, 120, 'B', 22), 220);
 
-  /* why 6: two 3 cm squares side by side on a grid (1 cm = 30 px) */
-  var figTwo = card(grid(80, 20, 8, 5, 30) + sq(110, 50, 3, 30, '#93c5fd') + sq(200, 50, 3, 30, '#86efac') +
-    num(200, 172, '6 cm', 22) + num(70, 104, '3 cm', 22), 200);
+  /* why 6: two 8 cm squares side by side on a grid (1 cm = 11 px -> 88 px each) */
+  var figTwo = card(grid(84, 24, 20, 12, 11) + sq(106, 46, 8, 11, '#93c5fd') + sq(194, 46, 8, 11, '#86efac') +
+    num(194, 174, '16 cm', 22) + num(60, 96, '8 cm', 22), 200);
 
   /* summary map: centre + 4 rows, each a label and a small picture */
   var figMap = (function () {
@@ -133,12 +133,12 @@
   })();
 
   /* ---------- Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0; words and pictures our own) ---------- */
-  /* why, after c-join: two 4 cm × 2 cm rectangles (1 cm = 25 px) join along their long sides into a 4 cm square */
+  /* why, after c-join: two 16 cm × 8 cm rectangles (1 cm = 6 px) join along their long sides into a 16 cm square */
   function piece(x, y, w, h, u, fill) { return '<rect class="piece" data-w="' + w + '" data-h="' + h + '" x="' + x + '" y="' + y + '" width="' + w * u + '" height="' + h * u + '" fill="' + fill + '" fill-opacity="0.8" stroke="' + INK + '" stroke-width="2.5"/>'; }
-  var figRectSq = card(piece(72, 52, 4, 2, 25, '#93c5fd') + piece(72, 118, 4, 2, 25, '#86efac') +
-    num(122, 42, '4 cm', 22) + num(36, 85, '2 cm', 22) + arrow(186, 110, 226, 110, MUTED) +
-    '<g class="joined">' + piece(240, 60, 4, 2, 25, '#93c5fd') + piece(240, 110, 4, 2, 25, '#86efac') + '</g>' +
-    num(290, 48, '4 cm', 22) + num(370, 116, '4 cm', 22), 200);
+  var figRectSq = card(piece(74, 52, 16, 8, 6, '#93c5fd') + piece(74, 116, 16, 8, 6, '#86efac') +
+    num(122, 42, '16 cm', 22) + num(36, 84, '8 cm', 22) + arrow(184, 110, 222, 110, MUTED) +
+    '<g class="joined">' + piece(234, 60, 16, 8, 6, '#93c5fd') + piece(234, 108, 16, 8, 6, '#86efac') + '</g>' +
+    num(282, 48, '16 cm', 22) + num(364, 114, '16 cm', 22), 200);
   /* apply, after a-cubes: four 2 cm square cards (1 cm = 30 px) in 2 rows of 2; the side of the big square is asked, not drawn */
   var figFourSq = card(sq(140, 44, 2, 30, '#fde68a') + sq(200, 44, 2, 30, '#bfdbfe') + sq(140, 104, 2, 30, '#bfdbfe') + sq(200, 104, 2, 30, '#fde68a') +
     num(170, 34, '2 cm', 22) + num(102, 82, '2 cm', 22) +
@@ -147,7 +147,7 @@
 
   KL.registerLesson({
     id: 'm3-shapes-make',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: q('Mở compa 3 cm thì đường kính dài bao nhiêu? Cùng đo bằng thước, kiểm góc vuông bằng ê ke, vẽ đường tròn và ghép hình.', 'Open a compass to 3 cm: how long is the diameter? Measure with a ruler, check right angles with a set square, draw circles and build shapes.'),
 
@@ -181,7 +181,7 @@
         prompt: q('Đường kính đường tròn đó dài bao nhiêu?', 'How long is its diameter?'),
         options: [{ text: q('3 cm', '3 cm') }, { text: q('6 cm', '6 cm') }, { text: q('9 cm', '9 cm') }, { text: q('1 cm', '1 cm') }],
         answer: 1,
-        reveal: q('Đường kính dài 6 cm. Độ mở compa chính là bán kính. Đường kính gồm hai bán kính nối thẳng qua tâm: 3 × 2 = 6 cm.\n3 cm mới là bán kính, từ tâm ra mép. Đường kính chỉ gấp đôi bán kính, không phải 3 × 3.', 'The diameter is 6 cm. The compass opening is the radius. A diameter is two radii straight through the centre: 3 × 2 = 6 cm.\n3 cm is only the radius, from centre to edge. The diameter is twice the radius, not 3 × 3.')
+        reveal: q('Độ mở compa chính là bán kính. Đường kính gồm hai bán kính nối thẳng qua tâm, nên dài gấp đôi bán kính đó.\n3 cm mới là bán kính, từ tâm ra mép. Đường kính chỉ gấp đôi bán kính, không phải 3 × 3.', 'The compass opening is the radius. A diameter is two radii straight through the centre, so it is twice that radius.\n3 cm is only the radius, from centre to edge. The diameter is twice the radius, not 3 × 3.')
       },
 
       explore: {
@@ -189,7 +189,7 @@
         widget: 'm3-shapes-make/tool-lab',
         tasks: [
           { id: 'right', auto: true, text: q('Dùng ê ke kiểm tra xem góc nào trong ba góc là góc vuông.', 'Use the set square to find which of the three angles is a right angle.') },
-          { id: 'circle', auto: true, text: q('Mở compa 4 cm rồi chọn độ dài đường kính.', 'Open the compass to 4 cm, then pick the length of the diameter.') },
+          { id: 'circle', auto: true, text: q('Chọn một độ mở compa rồi chọn đúng độ dài đường kính.', 'Pick a compass opening, then choose the matching diameter.') },
           { id: 'square', auto: true, text: q('Ghép hai mảnh tam giác vuông bằng nhau thành một hình vuông.', 'Join two equal right triangles to make one square.') }
         ]
       },
@@ -197,22 +197,22 @@
       why: {
         blocks: [
           { type: 'chain', title: q('Thước, ê ke và compa', 'Ruler, set square and compass'), items: [
-            { svg: figMeasure, alt: q('Thước chia vạch từ 0 đến 8 cm. Đoạn thẳng AB màu xanh từ vạch 0 đến vạch 6. AB = 6 cm.', 'A ruler marked 0 to 8 cm. Segment AB in blue runs from mark 0 to mark 6. AB = 6 cm.'),
+            { svg: figMeasure, alt: q('Thước chia vạch từ 0 đến 8 cm. Đoạn thẳng AB màu xanh từ vạch 0 đến vạch 5. AB = 5 cm.', 'A ruler marked 0 to 8 cm. Segment AB in blue runs from mark 0 to mark 5. AB = 5 cm.'),
               text: q('Đặt vạch 0 trùng đầu đoạn thẳng để đo đúng độ dài.', 'Put the ruler\'s 0 mark on one end to read the true length.') },
             { svg: figRight, alt: q('Ê ke màu vàng áp sát vào một góc vuông màu xanh có kí hiệu ô vuông nhỏ ở đỉnh.', 'A yellow set square fitted into a blue right angle with a small square mark at the vertex.'),
               text: q('Góc vuông khít đúng hai cạnh góc vuông của ê ke.', 'A right angle fits both right-angle edges of a set square.') },
-            { svg: figDiam, alt: q('Đường tròn tâm O, đường kính AB nằm ngang gồm đoạn xanh 4 cm và đoạn cam 4 cm.', 'A circle with centre O. Diameter AB is made of a blue 4 cm part and an orange 4 cm part.'),
+            { svg: figDiam, alt: q('Đường tròn tâm O, đường kính AB nằm ngang gồm đoạn xanh 3 cm và đoạn cam 3 cm.', 'A circle with centre O. Diameter AB is made of a blue 3 cm part and an orange 3 cm part.'),
               text: q('Đường kính đi qua tâm và dài gấp 2 lần bán kính.', 'The diameter goes through the centre and equals 2 radii.') }
           ] },
           { type: 'check', question: mcq('c-radius', 'compute', 'Đường tròn tâm O có đường kính dài 8 cm. Bán kính dài bao nhiêu?', 'A circle with centre O has a diameter of 8 cm. How long is its radius?', [
-            opt('4 cm', 'Đúng! Bán kính bằng nửa đường kính: 8 : 2 = 4 cm.', 'Yes! The radius is half the diameter: 8 ÷ 2 = 4 cm.', true),
-            opt('16 cm', 'Bán kính bằng một nửa đường kính, nên con lấy 8 : 2 = 4 cm.', 'The radius is half the diameter, so divide 8 ÷ 2 = 4 cm.'),
+            opt('4 cm', 'Đúng! Bán kính bằng một nửa đường kính 8 cm (lấy 8 chia 2).', 'Yes! The radius is half of 8 cm (divide 8 by 2).', true),
+            opt('16 cm', 'Bán kính nhỏ hơn đường kính, con lấy 8 chia 2 thay vì nhân 2.', 'The radius is half the diameter, so divide 8 by 2 instead of doubling.'),
             opt('8 cm', '8 cm là cả đường kính đi qua tâm. Bán kính chỉ tính từ tâm ra mép.', '8 cm is the whole diameter. The radius goes only from centre to edge.')
-          ], 'Bán kính bằng nửa đường kính, ta có 8 : 2 = 4 cm.', 'The radius is half the diameter: 8 ÷ 2 = 4 cm.') },
-          { type: 'callout', kind: 'myth', text: q('**“Đo từ vạch 1 cm đến vạch 7 cm thì đoạn dài 7 cm.”** Không phải. Bỏ 1 cm đầu nên độ dài thật là 7 − 1 = 6 cm.', '**“From the 1 cm mark to the 7 cm mark means 7 cm.”** No. The first 1 cm was skipped, so the true length is 7 − 1 = 6 cm.') },
+          ], 'Bán kính luôn bằng một nửa đường kính, nên con lấy 8 chia 2.', 'The radius is always half the diameter, so divide 8 by 2.') },
+          { type: 'callout', kind: 'myth', text: q('**“Đo từ vạch 1 cm đến vạch 9 cm thì đoạn dài 9 cm.”** Không phải. Bỏ 1 cm đầu nên độ dài thật là 9 − 1 = 8 cm.', '**“From the 1 cm mark to the 9 cm mark means 9 cm.”** No. The first 1 cm was skipped, so the true length is 9 − 1 = 8 cm.') },
           { type: 'chain', title: q('Ghép hình trên lưới', 'Building on a grid'), items: [
-            { svg: figTwo, alt: q('Lưới ô vuông. Hai hình vuông 3 × 3 ô đặt sát nhau, trái xanh dương, phải xanh lá. Dưới ghi 6 cm, bên trái ghi 3 cm.', 'A square grid. Two 3 by 3 squares side by side, blue on the left, green on the right. 6 cm below, 3 cm on the left.'),
-              text: q('Ghép 2 hình vuông cạnh 3 cm được hình chữ nhật dài 6 cm.', 'Two 3 cm squares side by side make a rectangle 6 cm long.') },
+            { svg: figTwo, alt: q('Lưới ô vuông. Hai hình vuông cạnh 8 cm đặt sát nhau, trái xanh dương, phải xanh lá. Dưới ghi 16 cm, bên trái ghi 8 cm.', 'A square grid. Two 8 cm squares side by side, blue on the left, green on the right. 16 cm below, 8 cm on the left.'),
+              text: q('Ghép 2 hình vuông cạnh 8 cm được hình chữ nhật dài 16 cm.', 'Two 8 cm squares side by side make a rectangle 16 cm long.') },
             { svg: kpBuild, alt: q('Hai hình vuông, mũi tên, một hình chữ nhật.', 'Two squares, an arrow, one rectangle.'),
               text: q('Ghép mảnh nhỏ thành hình lớn hơn.', 'Small pieces join into a bigger shape.') }
           ] },
@@ -223,8 +223,8 @@
           ], 'Hai cạnh 3 cm nối tiếp nhau tạo chiều dài 3 + 3 = 6 cm, chiều rộng giữ nguyên 3 cm.', 'Two 3 cm sides end to end give a length of 3 + 3 = 6 cm.') },
           /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0; words and pictures our own) */
           { type: 'figure', id: 'm3-sm-chain-rect-sq', svg: figRectSq,
-            alt: q('Hai hình chữ nhật dài 4 cm, rộng 2 cm đặt tách nhau, mũi tên chỉ sang hình vuông cạnh 4 cm ghép từ hai mảnh đó.', 'Two separate 4 cm by 2 cm rectangles, with an arrow pointing to a 4 cm square made by joining them.'),
-            caption: q('Hai hình chữ nhật dài 4 cm, rộng 2 cm ghép thành hình vuông.', 'Two 4 cm by 2 cm rectangles join into one square.') }
+            alt: q('Hai hình chữ nhật dài 16 cm, rộng 8 cm đặt tách nhau, mũi tên chỉ sang hình vuông cạnh 16 cm ghép từ hai mảnh đó.', 'Two separate 16 cm by 8 cm rectangles, with an arrow pointing to a 16 cm square made by joining them.'),
+            caption: q('Hai hình chữ nhật dài 16 cm, rộng 8 cm ghép thành hình vuông.', 'Two 16 cm by 8 cm rectangles join into one square.') }
         ]
       },
 
@@ -262,25 +262,25 @@
             { svg: figNam, alt: q('Thước chia vạch 0 đến 9 cm. Đoạn AB màu cam từ vạch 1 đến vạch 7.', 'A ruler marked 0 to 9 cm. Segment AB in orange from mark 1 to mark 7.') }),
 
           mcq('p-cut', 'what-if', 'Hình vuông cạnh 4 cm được cắt đôi thành hai hình chữ nhật bằng nhau. Mỗi hình rộng mấy cm?', 'A 4 cm square is cut down the middle into two equal rectangles. How wide is each?', [
-            opt('4 cm', '4 cm là chiều dài không đổi. Chiều rộng đã bị chia đôi nên còn 2 cm.', '4 cm is the length, which stays. The width is cut in half to 2 cm.'),
-            opt('2 cm', 'Đúng! 4 : 2 = 2 cm.', 'Yes! 4 ÷ 2 = 2 cm.', true),
-            opt('1 cm', 'Hình vuông chỉ cắt đôi một lần, nên lấy 4 : 2 = 2 cm.', 'The square is cut in half once, so 4 ÷ 2 = 2 cm.'),
+            opt('4 cm', '4 cm là chiều dài không đổi. Chiều rộng đã bị chia đôi còn một nửa.', '4 cm is the length, which stays. The width is cut in half.'),
+            opt('2 cm', 'Đúng! Cạnh 4 cm chia đôi nên chiều rộng mới bằng một nửa.', 'Yes! Half of the 4 cm side gives the new width.', true),
+            opt('1 cm', 'Hình vuông chỉ cắt đôi một lần, con lấy 4 chia 2 thôi.', 'The square is cut in half once, so just divide 4 by 2.'),
             opt('8 cm', 'Cắt nhỏ ra thì chiều rộng phải bé hơn cạnh hình vuông ban đầu.', 'Cutting makes the width smaller than the 4 cm side.')
-          ], 'Cạnh 4 cm chia đôi thành 4 : 2 = 2 cm. Mỗi hình chữ nhật dài 4 cm, rộng 2 cm.', 'Half of 4 cm is 2 cm. Each rectangle is 4 cm long and 2 cm wide.',
+          ], 'Cạnh 4 cm chia đôi nên chiều rộng mỗi hình chữ nhật bằng một nửa cạnh ban đầu.', 'Cutting the 4 cm side in half makes each rectangle half as wide.',
             { svg: figCut, alt: q('Lưới ô 1 cm. Hình vuông 4 × 4 ô màu xanh nhạt, nét đứt đỏ chia dọc đúng giữa. Cạnh ghi 4 cm.', 'A 1 cm grid. A light blue 4 by 4 square with a red dashed line down the middle. Sides marked 4 cm.') }),
 
           mcq('p-place', 'explain', 'Khi dùng ê ke kiểm tra một góc có vuông không, con đặt đỉnh góc vuông ê ke ở đâu?', 'When you check an angle with a set square, where do you put its right-angle corner?', [
-            opt(['Ở giữa một cạnh của góc', 'In the middle of one side'], 'Đặt giữa cạnh thì không so được độ mở tại đỉnh góc.', 'On the middle of a side you cannot check the opening at the corner.'),
-            opt(['Ở bất kì chỗ nào gần góc', 'Anywhere near the angle'], 'Phải đặt trùng khít đỉnh và một cạnh của góc mới kiểm chính xác được.', 'The corner and one edge must line up exactly to check it.'),
-            opt(['Trùng đúng đỉnh của góc cần kiểm', 'Right on the vertex of the angle'], 'Đúng! Đỉnh ê ke trùng đỉnh góc, một cạnh trùng cạnh góc, rồi xem cạnh kia.', 'Yes! Corner on the vertex, one edge on one side, then look at the other side.', true)
+            opt(['Đặt ở giữa một cạnh của góc đó', 'At the middle of one side'], 'Đặt giữa cạnh thì không so được độ mở tại đỉnh góc.', 'On the middle of a side you cannot check the opening at the corner.'),
+            opt(['Đặt ở bất kì chỗ nào gần góc đó', 'Anywhere close to the angle'], 'Phải đặt trùng khít đỉnh và một cạnh của góc mới kiểm chính xác được.', 'The corner and one edge must line up exactly to check it.'),
+            opt(['Đặt trùng đúng đỉnh của góc đó', 'Right on the angle vertex'], 'Đúng! Đỉnh ê ke trùng đỉnh góc, một cạnh trùng cạnh góc, rồi xem cạnh kia.', 'Yes! Corner on the vertex, one edge on one side, then look at the other side.', true)
           ], 'Đặt đỉnh góc vuông ê ke trùng đỉnh góc, một cạnh trùng cạnh góc, rồi xem cạnh kia có khít không.', 'Put the set square\'s corner on the vertex and one edge on one side, then check the other side.'),
 
           mcq('p-wider', 'what-if', 'Giữ nguyên tâm O, mở rộng compa từ 3 cm lên 5 cm. Đường kính tăng thêm bao nhiêu cm?', 'Keeping centre O, widen the compass from 3 cm to 5 cm. How much longer is the diameter?', [
-            opt('2 cm', '2 cm là phần tăng của bán kính. Đường kính tăng gấp đôi phần đó: 2 × 2 = 4 cm.', '2 cm is how much the radius grew. The diameter grows twice as much: 4 cm.'),
-            opt('10 cm', '10 cm là đường kính mới. Phần tăng thêm là 10 − 6 = 4 cm.', '10 cm is the new diameter. The increase is 10 − 6 = 4 cm.'),
-            opt('4 cm', 'Đúng! 6 cm lên 10 cm, tăng 4 cm.', 'Yes! From 6 cm to 10 cm: 4 cm longer.', true),
-            opt('8 cm', 'Đường kính cũ là 6 cm, mới là 10 cm, nên tăng thêm 10 − 6 = 4 cm.', 'Old diameter 6 cm, new 10 cm, so it grows by 4 cm.')
-          ], 'Đường kính cũ 3 × 2 = 6 cm, mới 5 × 2 = 10 cm. Tăng thêm 10 − 6 = 4 cm.', 'Old diameter 6 cm, new 10 cm. It grows by 10 − 6 = 4 cm.'),
+            opt('2 cm', '2 cm là phần tăng của bán kính. Đường kính tăng gấp đôi phần tăng đó.', '2 cm is how much the radius grew. The diameter grows twice as much.'),
+            opt('10 cm', '10 cm là đường kính mới. Con cần lấy đường kính mới trừ đường kính cũ 6 cm.', '10 cm is the new diameter. Subtract the old 6 cm diameter from it.'),
+            opt('4 cm', 'Đúng! Đường kính tăng từ 6 cm lên 10 cm, lấy 10 trừ 6.', 'Yes! The diameter grows from 6 cm to 10 cm: subtract 6 from 10.', true),
+            opt('8 cm', 'Đường kính cũ là 6 cm, mới là 10 cm; con lấy 10 trừ 6 để tìm phần tăng.', 'Old diameter 6 cm, new 10 cm; subtract 6 from 10 to find the increase.')
+          ], 'Đường kính cũ 3 × 2 = 6 cm, mới 5 × 2 = 10 cm. Lấy 10 trừ 6 để tìm phần tăng thêm.', 'Old diameter 6 cm, new 10 cm. Subtract 6 from 10 to find the increase.'),
 
           mcq('p-halves', 'compute', 'Mỗi tam giác vuông bằng nửa một ô vuông. Ghép 4 tam giác như thế được mấy ô vuông?', 'Each right triangle is half a grid square. How many squares do 4 such triangles make?', [
             opt(['4 ô vuông', '4 squares'], 'Phải 2 tam giác mới ghép đủ 1 ô vuông, nên 4 tam giác chỉ được 2 ô vuông.', 'Two triangles make 1 square, so 4 triangles make only 2 squares.'),
@@ -305,8 +305,8 @@
 
           mcq('a-frame', 'real-world', 'Bác thợ áp góc vuông của ê ke vào góc khung ảnh. Một cạnh khung trùng cạnh ê ke, cạnh kia lại chĩa ra ngoài, hở khỏi ê ke. Góc khung ảnh là góc gì?', 'A carpenter puts the right-angle corner of a set square on a frame corner. One edge matches, but the other sticks out away from the set square. What angle is the frame corner?', [
             opt(['Góc không vuông', 'Not a right angle'], 'Đúng! Cạnh thứ hai không khít cạnh ê ke nên góc khung không phải góc vuông.', 'Yes! The second edge does not fit the set square, so the corner is not a right angle.', true),
-            opt(['Góc vuông', 'A right angle'], 'Góc vuông phải khít cả hai cạnh ê ke. Ở đây có một cạnh bị hở.', 'A right angle must fit both edges of the set square. Here one edge does not.'),
-            opt(['Không kiểm tra được', 'Cannot tell'], 'Ê ke sinh ra chính để kiểm tra góc vuông một cách nhanh và chuẩn.', 'A set square is made exactly for checking right angles.')
+            opt(['Góc vuông chuẩn', 'A true right angle'], 'Góc vuông phải khít cả hai cạnh ê ke. Ở đây có một cạnh bị hở.', 'A right angle must fit both edges of the set square. Here one edge does not.'),
+            opt(['Chưa đo được rõ', 'Cannot tell at all'], 'Ê ke sinh ra chính để kiểm tra góc vuông một cách nhanh và chuẩn.', 'A set square is made exactly for checking right angles.')
           ], 'Chỉ khi khít cả hai cạnh góc vuông của ê ke, góc mới là góc vuông. Hở một cạnh là góc không vuông.', 'Only when both edges fit the set square\'s right angle is it a right angle. One edge off means not a right angle.'),
 
           mcq('a-cubes', 'connect', 'Xếp 6 khối lập phương giống nhau thành 2 hàng, mỗi hàng 3 khối. Đó là khối gì?', 'You put 6 identical cubes in 2 rows of 3, touching. What solid do you build?', [

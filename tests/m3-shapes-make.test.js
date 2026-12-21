@@ -55,12 +55,12 @@ test('every right answer re-computed', () => {
 
 test('pictures are drawn to scale and count right', () => {
   const chain = steps.why.blocks.filter((b) => b.type === 'chain').flatMap((b) => b.items).map((c) => c.svg);
-  assert.match(chain[0], /class="seg" data-from="0" data-to="6"/);
+  assert.match(chain[0], /class="seg" data-from="0" data-to="5"/);
   assert.match(chain[0], /class="ruler" data-cm="8"/);
   assert.match(chain[1], /data-deg="90"/);
-  assert.match(chain[2], /class="circle" data-r="4"/);
+  assert.match(chain[2], /class="circle" data-r="3"/);
   assert.equal(count(chain[2], /class="half"/g), 2);
-  assert.equal(count(chain[3], /class="sq" data-cm="3"/g), 2);
+  assert.equal(count(chain[3], /class="sq" data-cm="8"/g), 2);
   assert.match(steps.hook.figure.svg, /class="circle" data-r="3" cx="200" cy="110" r="90"/);
   assert.match(steps.hook.figure.svg, /x1="200" y1="110" x2="290"/, 'radius drawn 3 cm');
   assert.match(question('p-error').figure.svg, /data-from="1" data-to="7"/);
@@ -79,7 +79,7 @@ test('every question has one skill of this lesson; skills carry T3-HH-2', () => 
 
 test('validator, manifest', () => {
   deq(KL.validate.lesson(lesson), []);
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   deq(KL.nodes[id].prerequisites, ['m3-measure', 'm3-perimeter-area']);
   assert.match(KL.nodes[id].ref.vi, /cần kiểm/);
 });
@@ -117,7 +117,7 @@ test('exam tháng 5 (Phần 3 Ôn tập cuối năm): t3-sm-diameter, t3-sm-penc
 
 /* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 3 Unit 7, CC BY 4.0, chỉ lấy ý): hình m3-sm-chain-rect-sq (bước 3, 1 cm = 25 px)
  * và câu m3-sm-apply-four-sq (bước 6, 1 cm = 30 px). */
-test('nguồn mở đợt 3: two 4 × 2 rectangles make a 4 cm square; four 2 cm cards make a 4 cm square', () => {
+test('nguồn mở đợt 3: two 16 × 8 rectangles make a 16 cm square; four 2 cm cards make a 4 cm square', () => {
   const blocks = steps.why.blocks;
   assert.ok(blocks.length <= 14);
   const i = blocks.findIndex((b) => b.id === 'm3-sm-chain-rect-sq');
@@ -127,13 +127,13 @@ test('nguồn mở đợt 3: two 4 × 2 rectangles make a 4 cm square; four 2 cm
   const pieces = [...svg.matchAll(/class="piece" data-w="(\d+)" data-h="(\d+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)]
     .map((m) => m.slice(1).map(Number));
   assert.equal(pieces.length, 4);
-  pieces.forEach(([w, h, , , pw, ph]) => { assert.deepEqual([w, h], [4, 2]); assert.equal(pw, w * 25); assert.equal(ph, h * 25); });
+  pieces.forEach(([w, h, , , pw, ph]) => { assert.deepEqual([w, h], [16, 8]); assert.equal(pw, w * 6); assert.equal(ph, h * 6); });
   const joined = pieces.slice(2);   // the square on the right: same x, stacked
   assert.equal(joined[0][2], joined[1][2]);
   assert.equal(joined[0][3] + joined[0][5], joined[1][3]);
-  assert.equal(joined[0][5] + joined[1][5], joined[0][4], '2 + 2 = 4 cm: a square');
-  assert.equal(count(svg, />4 cm</g), 3);
-  assert.equal(count(svg, />2 cm</g), 1);
+  assert.equal(joined[0][5] + joined[1][5], joined[0][4], '8 + 8 = 16 cm: a square');
+  assert.equal(count(svg, />16 cm</g), 3);
+  assert.equal(count(svg, />8 cm</g), 1);
 
   const q = question('m3-sm-apply-four-sq');
   assert.equal(q.kind, 'real-world');
@@ -151,4 +151,29 @@ test('nguồn mở đợt 3: two 4 × 2 rectangles make a 4 cm square; four 2 cm
     assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
   }));
   assert.ok(steps.apply.questions.filter((x) => x.type !== 'open').length <= 5);
+});
+
+test('luật 91: chữ trong khung SVG vừa ô (kể cả EN)', () => {
+  const svgs = [];
+  (function collect(x) {
+    if (!x || typeof x !== 'object') return;
+    if (typeof x.svg === 'string') svgs.push(x.svg);
+    Object.values(x).forEach(collect);
+  })(steps);
+  for (const svg of svgs) {
+    const rects = [...svg.matchAll(/<rect\b([^>]*)>/g)].map((m) => {
+      const g = (k) => { const r = m[1].match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      return { x: g('x') || 0, y: g('y') || 0, w: g('width'), h: g('height') };
+    }).filter((r) => r.w && r.h && r.w < 395);
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)) {
+      const attrs = tm[1], txt = tm[2].trim();
+      const x = +(attrs.match(/\bx="([\d.]+)"/) || [0, 0])[1];
+      const y = +(attrs.match(/\by="([\d.]+)"/) || [0, 0])[1];
+      const fs = +(attrs.match(/font-size="([\d.]+)"/) || [0, 22])[1];
+      const isEn = /class="en"/.test(attrs);
+      const estW = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      const box = rects.find((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+      if (box) assert.ok(estW < box.w - 16, 'tràn khung: ' + txt + ' (' + estW.toFixed(1) + ' >= ' + (box.w - 16) + ')');
+    }
+  }
 });

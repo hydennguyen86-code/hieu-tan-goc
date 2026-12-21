@@ -217,6 +217,37 @@ test('figures: font size ≥ 18 in the 400 frame, U+2212 minus, no doubled minus
   });
 });
 
+test('figures: text fits its canvas and enclosing box (luật 91)', () => {
+  figs().forEach((f) => {
+    const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(f.svg);
+    assert.ok(vb, f.w + ' has viewBox');
+    const W = +vb[1];
+    const rects = [...f.svg.matchAll(/<rect\b([^>]*)\/>/g)].map((mm) => {
+      const a = mm[1];
+      const num = (k) => { const r = new RegExp('\\b' + k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      return { x: num('x'), y: num('y'), w: num('width'), h: num('height') };
+    }).filter((r) => r.w > 0 && r.w < W - 1);
+    [...f.svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].forEach((mm) => {
+      const attrs = mm[1];
+      const fsM = /font-size="([\d.]+)"/.exec(attrs);
+      const xM = /\bx="([\d.]+)"/.exec(attrs);
+      const yM = /\by="([\d.]+)"/.exec(attrs);
+      if (!fsM) return;
+      const fs = +fsM[1], x = xM ? +xM[1] : 0, y = yM ? +yM[1] : 0;
+      const raw = mm[2];
+      const lines = raw.includes('<tspan') ? [...raw.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1]) : [raw];
+      lines.forEach((txt) => {
+        const clean = txt.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+        if (!clean) return;
+        const est = clean.length * 0.55 * fs;
+        assert.ok(est < W - 16, f.w + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds canvas ' + (W - 16));
+        const box = rects.filter((r) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h).sort((a, b) => a.w - b.w)[0];
+        if (box) assert.ok(est < box.w - 16, f.w + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds box ' + (box.w - 16));
+      });
+    });
+  });
+});
+
 test('figures: every long-division picture shows exactly the model rows', () => {
   const ld3 = blocks.find((b) => b.type === 'chain' && /Đặt tính/.test(b.title.vi)).items[2].svg;
   const texts = [...ld3.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((x) => x[1]);
@@ -363,7 +394,7 @@ test('widget: every task is reached by real presses', () => {
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics 6–8 grade 7 unit 6, idea only; see docs/spec-lop7/m7-polynomial-division.md). */
 test('open-source batch 3: new items sit in the right place, old ids untouched', () => {
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   const kinds = blocks.map((b) => b.type === 'check' ? b.question.id : b.type);
   const iFig = blocks.findIndex((b) => b.type === 'figure');
   assert.ok(/Đặt tính/.test(blocks[iFig - 1].title.vi), 'reverse-area figure right after the long-division chain');

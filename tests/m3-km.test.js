@@ -47,7 +47,7 @@ const chainOf = (i) => steps.why.blocks.filter((b) => b.type === 'chain')[i].ite
 /* ============================================================ 1) schema và id */
 test('bài đủ 7 bước, qua validator mà không cảnh báo nào', () => {
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 6, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3); nâng cỡ chữ (version 4); 10/12: nguồn mở đợt 3 (version 5)');
+  assert.equal(lesson.version, 7, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3); nâng cỡ chữ (version 4); 10/12: nguồn mở đợt 3 (version 5)');
   assert.equal(lesson.owner, 'Qoder-dot9');
   same(KL.STEPS, ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
   KL.STEPS.forEach((k) => assert.ok(steps[k], 'thiếu bước ' + k));
@@ -416,7 +416,7 @@ test('p-unit + a-sign + p-error: khoảng cách giữa hai tỉnh dùng km', () 
   assert.equal(find('p-unit').options.findIndex((o) => o.correct), 0);
   assert.equal(num(rightOf(find('a-sign'))[0]), 120);
   const q = find('p-error');
-  assert.match(rightOf(q)[0], /bằng nhau/, 'Bi sai vì phải dùng dấu =');
+  assert.match(rightOf(q)[0], /bằng nhau/i, 'Bi sai vì phải dùng dấu =');
   assert.equal(inMetres(1, 'km'), 1000, '1 km đúng bằng 1000 m');
 });
 
@@ -760,4 +760,29 @@ test('nguồn mở đợt 3: tia số kép, câu tìm lỗi 1 km = 100 m, hai v�
   assert.equal((park.figure.svg.match(/class="lap"/g) || []).length, 2);
   const a = steps.apply.questions.map((q) => q.id);
   assert.equal(a[a.indexOf('m3-km-apply-park-loop') - 1], 'a-way');
+});
+
+test('luật 91: chữ trong ô khung SVG vừa bề rộng ô (kể cả EN)', () => {
+  const svgs = [];
+  (function collect(x) {
+    if (!x || typeof x !== 'object') return;
+    if (typeof x.svg === 'string') svgs.push(x.svg);
+    Object.values(x).forEach(collect);
+  })(steps);
+  for (const svg of svgs) {
+    const rects = [...svg.matchAll(/<rect\b([^>]*)>/g)].map((m) => {
+      const g = (k) => { const r = m[1].match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      return { x: g('x') || 0, y: g('y') || 0, w: g('width'), h: g('height') };
+    }).filter((r) => r.w && r.h && r.w < 395);
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)) {
+      const attrs = tm[1], txt = tm[2].replace(/&[a-z]+;/g, 'x').trim();
+      const x = +(attrs.match(/\bx="([\d.]+)"/) || [0, 0])[1];
+      const y = +(attrs.match(/\by="([\d.]+)"/) || [0, 0])[1];
+      const fs = +(attrs.match(/font-size="([\d.]+)"/) || [0, 22])[1];
+      const isEn = /class="en"/.test(attrs);
+      const estW = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      const box = rects.find((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+      if (box) assert.ok(estW < box.w - 16, 'tràn khung: ' + txt + ' (' + estW.toFixed(1) + ' >= ' + (box.w - 16) + ')');
+    }
+  }
 });

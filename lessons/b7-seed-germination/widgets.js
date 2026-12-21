@@ -101,7 +101,7 @@
           ui.clear(rankMsg);
           if (ok) {
             api.done('check-rank');
-            rankMsg.appendChild(ui.bi({ vi: 'Đúng! Cốc A (18/20 = 90%) cao nhất vì có đủ ẩm, ô-xi và ấm.', en: 'Right! Cup A (18/20 = 90%) is highest.' }, 'span', 'b7sg-ok'));
+            rankMsg.appendChild(ui.bi({ vi: 'Đúng! Cốc A (18/20 hạt) cao nhất vì có đủ ẩm, ô-xi và ấm.', en: 'Right! Cup A (18/20 seeds) is highest.' }, 'span', 'b7sg-ok'));
           } else {
             rankMsg.appendChild(ui.bi({ vi: 'Chưa đúng, thử so lại tỉ lệ thực nghiệm các cốc.', en: 'Try again: compare each cup\'s ratio.' }, 'span', 'b7sg-no'));
           }
@@ -150,13 +150,12 @@
         it.el.className = 'b7sg-btn' + (it.id === selected ? ' on' : '');
       });
       var c = CUPS[selected];
-      var pct = Math.round(ratio(c) * 100);
-      var evVi = c.event === 'impossible' ? 'Biến cố không thể (phôi chết)' : 'Biến cố ngẫu nhiên';
-      var evEn = c.event === 'impossible' ? 'Impossible event (dead embryo)' : 'Random event';
+      var evVi = c.event === 'impossible' ? 'Không thể (phôi chết)' : 'Ngẫu nhiên';
+      var evEn = c.event === 'impossible' ? 'Impossible (dead embryo)' : 'Random';
       ui.clear(infoCard);
       infoCard.appendChild(ui.bi({
-        vi: c.vi + ' → Nảy mầm (giả sử): ' + c.sprouted + '/' + c.total + ' (' + pct + '%) · ' + evVi + '.',
-        en: c.en + ' → Sprouted (assumed): ' + c.sprouted + '/' + c.total + ' (' + pct + '%) · ' + evEn + '.'
+        vi: c.vi + ' → Nảy mầm (giả sử): ' + c.sprouted + '/' + c.total + ' hạt · ' + evVi + '.',
+        en: c.en + ' → Sprouted (assumed): ' + c.sprouted + '/' + c.total + ' seeds · ' + evEn + '.'
       }, 'strong'));
     }
 

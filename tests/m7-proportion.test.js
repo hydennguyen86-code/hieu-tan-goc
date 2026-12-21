@@ -691,8 +691,8 @@ test('lesson shape: prerequisite links and the lab widget registration', () => {
 
 /* ---- open-source ideas, batch 2 (08/12/2026): tape diagrams, adding vs scaling, paint mix ---- */
 const fillCount = (svg, fill) => rects(svg).filter((r) => r.fill === fill).length;
-test('version 4; new ids in place; why <= 14 blocks, practice 8, apply 5', () => {
-  assert.equal(L.version, 4);
+test('version 5; new ids in place; why <= 14 blocks, practice 8, apply 5', () => {
+  assert.equal(L.version, 5);
   assert.ok(S.why.blocks.length <= 14);
   assert.equal(S.why.blocks[2].id, 'm7-prp-tape-scale');
   const p = plain(S.practice.questions.map((q) => q.id)), a = plain(S.apply.questions.map((q) => q.id));
@@ -723,4 +723,50 @@ test('m7-prp-apply-paint-tape: 15 : 5 = 3 per part, 3 parts = 9 L; 3 blue and 5 
   assert.match(correct(q)[0].text.vi, /^9 lít/);
   const svg = q.figure.svg;
   assert.equal(fillCount(svg, '#dbeafe'), 3); assert.equal(fillCount(svg, '#fde68a'), 5);
+});
+
+test('figures: text fits its canvas and enclosing box (luật 91)', () => {
+  const allFigs = [];
+  const add = (w, f) => { if (f && f.svg) allFigs.push({ w, svg: f.svg }); };
+  add('hook', S.hook.figure);
+  S.why.blocks.forEach((b, i) => {
+    if (b.type === 'chain') b.items.forEach((it, j) => add('why' + i + '.' + j, it));
+    if (b.type === 'figure') add('why' + i, b);
+    if (b.type === 'check') add(b.question.id, b.question.figure);
+  });
+  add('map', S.summary.figure);
+  S.summary.keyPoints.forEach((k, i) => add('kp' + i, k));
+  S.practice.questions.forEach((q) => add(q.id, q.figure));
+  add('apply', S.apply.figure);
+  S.apply.questions.forEach((q) => add(q.id, q.figure));
+  S.review.cards.forEach((c) => add(c.id, c.figure));
+
+  allFigs.forEach((f) => {
+    const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(f.svg);
+    assert.ok(vb, f.w + ' has viewBox');
+    const W = +vb[1];
+    const boxes = [...f.svg.matchAll(/<rect\b([^>]*)\/>/g)].map((mm) => {
+      const a = mm[1];
+      const val = (k) => { const r = new RegExp('\\b' + k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      return { x: val('x'), y: val('y'), w: val('width'), h: val('height') };
+    }).filter((r) => r.w > 0 && r.w < W - 1);
+    [...f.svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].forEach((mm) => {
+      const attrsStr = mm[1];
+      const fsM = /font-size="([\d.]+)"/.exec(attrsStr);
+      const xM = /\bx="([\d.]+)"/.exec(attrsStr);
+      const yM = /\by="([\d.]+)"/.exec(attrsStr);
+      if (!fsM) return;
+      const fs = +fsM[1], x = xM ? +xM[1] : 0, y = yM ? +yM[1] : 0;
+      const raw = mm[2];
+      const lines = raw.includes('<tspan') ? [...raw.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1]) : [raw];
+      lines.forEach((txt) => {
+        const clean = txt.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+        if (!clean) return;
+        const est = clean.length * 0.55 * fs;
+        assert.ok(est < W - 16, f.w + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds canvas ' + (W - 16));
+        const box = boxes.filter((r) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h).sort((a, b) => a.w - b.w)[0];
+        if (box) assert.ok(est < box.w - 16, f.w + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds box ' + (box.w - 16));
+      });
+    });
+  });
 });
