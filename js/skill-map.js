@@ -986,6 +986,8 @@
     S('m4-av-apply', 'm4-average', 'dùng trung bình cộng để tìm số còn thiếu, so mục tiêu và chọn cách làm', 'using the mean to find a missing value, check a target and compare choices', 'm4av-p1 m4av-p4 m4av-a1 m4av-a2 m4av-a4'),
     S('m4-ms-convert', 'm4-mass-units', 'đổi yến, tạ, tấn ra ki-lô-gam và ngược lại', 'converting yen, ta and tonnes to kilograms and back', 'm4ms-c1 m4ms-p2 m4ms-p3 m4ms-a2 m4ms-a3'),
     S('m4-ms-compare', 'm4-mass-units', 'chọn đơn vị, so sánh, sắp xếp khối lượng và xét tải trọng xe, cầu', 'choosing units, comparing and ordering masses, checking truck and bridge limits', 'm4ms-c2 m4ms-p1 m4ms-p4 m4ms-p5 m4ms-a1'),
+    S('m4-ct-which', 'm4-century', 'xác định năm thuộc thế kỉ nào: năm tròn trăm, cộng 1 và viết số La Mã', 'finding which century a year is in: round hundreds, adding 1 and Roman numerals', 'm4ct-c1 m4ct-p1 m4ct-p2 m4ct-p3 m4ct-p5 m4ct-a3'),
+    S('m4-ct-span', 'm4-century', 'tính khoảng thời gian theo thế kỉ, nửa thế kỉ để biết đủ tuổi, ngày kỉ niệm', 'working out spans of a century or half a century for ages and anniversaries', 'm4ct-c2 m4ct-p4 m4ct-a1 m4ct-a2'),
     S('m4-cr-cmp', 'm4-compare-round', 'so sánh và sắp xếp số có nhiều chữ số', 'comparing and ordering multi-digit numbers', 'c-compare p-more-digits p-first-diff p-order p-biggest'),
     S('m4-cr-round', 'm4-compare-round', 'làm tròn số đến hàng nghìn, chục nghìn, trăm nghìn', 'rounding large numbers to nearest thousand or higher', 'c-round c-next p-carry-error p-middle p-classify p-next'),
     S('m4-cr-apply', 'm4-compare-round', 'đọc số lớn và làm tròn trong tin tức, mua sắm', 'reading and rounding large numbers in real life', 'a-connect a-news a-bikes a-tv')
@@ -1013,6 +1015,8 @@
     S('m5-au-units', 'm5-area-units', 'nhận biết và đổi mét vuông, héc-ta, ki-lô-mét vuông', 'understanding and converting m², ha and km²', 'c-three-m2 c-forest p-error p-whatif p-which-unit'),
     S('m5-au-calc', 'm5-area-units', 'tính và so sánh diện tích với héc-ta và km²', 'computing and comparing areas in ha and km²', 'p-order p-half-ha p-km-ha p-garden m5-au-apply-compare'),
     S('m5-au-apply', 'm5-area-units', 'vận dụng đơn vị diện tích vào ruộng, sân bóng và địa lí', 'applying area units to fields, pitches and districts', 'a-field a-fence a-pitch a-district'),
+    S('m5-sc-real', 'm5-map-scale', 'từ tỉ lệ bản đồ tính độ dài thật và tìm lại tỉ lệ bị mất', 'using a map scale to find real distances and recover a missing scale', 'm5sc-c1 m5sc-c2 m5sc-p1 m5sc-p2 m5sc-p4 m5sc-a1 m5sc-a4'),
+    S('m5-sc-draw', 'm5-map-scale', 'đổi độ dài thật ra độ dài trên giấy và chọn tỉ lệ cho bản đồ vừa trang', 'turning real lengths into map lengths and choosing a scale that fits the page', 'm5sc-p3 m5sc-a2 m5sc-a3'),
     S('m5-sp-calc', 'm5-speed', 'công thức vận tốc v = s : t và đổi đơn vị đo', 'speed formula v = s / t and unit conversion', 'check-speed double units time m5-sp-whatif-less-time m5-sp-apply-compare'),
     S('m5-sp-motion', 'm5-speed', 'bài toán chuyển động cùng chiều và ngược chiều', 'meeting and catching-up motion problems', 'hours meet catch')
   ];

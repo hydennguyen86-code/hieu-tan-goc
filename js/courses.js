@@ -66,7 +66,7 @@
         { title: { vi: 'Góc và đơn vị đo góc', en: 'Angles' }, ids: ['m4-angles'] },
         { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers', 'm4-compare-round'] },
         { title: { vi: 'Phép cộng và phép trừ', en: 'Addition and subtraction' }, ids: ['m4-sum-difference'] },
-        { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units'] },
+        { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units', 'm4-century'] },
         { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-multiply-2digit', 'm4-divide-2digit'] },
         { title: { vi: 'Số trung bình cộng', en: 'The mean' }, ids: ['m4-average'] },
         { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions'] }
@@ -117,6 +117,7 @@
       chapters: [
         { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
+        { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-map-scale'] },
         { title: { vi: 'Chuyển động đều', en: 'Steady motion' }, ids: ['m5-speed'] }
       ] },
     { id: 'khoahoc5', grade: 5, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
