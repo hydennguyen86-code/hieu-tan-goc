@@ -204,7 +204,7 @@
 
   KL.registerLesson({
     id: 'm3-data-tables',
-    version: 9,
+    version: 10,
     minutes: 22,
     summary: b('Sạp trái cây của cô Ba: buổi nào bán nhiều quả hơn? Kiểm đếm bằng vạch rồi đọc bảng.', 'Co Ba sells fruit at the market: which half of the day sells more? Count with tally marks, then read the table.'),
     terms: [b('bảng số liệu', 'data table'), b('hàng', 'row'), b('cột', 'column'), b('ô', 'cell'), b('tổng', 'total'), b('kiểm đếm', 'tally'), b('vạch', 'tally mark')],
@@ -223,15 +223,15 @@
     ],
     steps: {
       hook: {
-        scenario: b('Cô Ba bán trái cây ở chợ. Cô ghi số quả đã bán vào bảng. Mai nói: “Sáng bán nhiều hơn, vì sáng bán được 4 quả táo.”',
-          'Co Ba sells fruit at the market. She writes the fruit she sold in a table. Mai says: “Morning sold more, because 4 apples were sold in the morning.”'),
+        scenario: b('Cô Ba bán trái cây ở chợ. Cô ghi số quả đã bán vào bảng. Mai nói: “Sáng bán nhiều hơn, vì ô Táo buổi sáng có số lớn hơn buổi chiều.”',
+          'Co Ba sells fruit at the market. She writes the fruit she sold in a table. Mai says: “Morning sold more, because the morning Apples cell is larger than the afternoon one.”'),
         figure: fruitFigure,
         prompt: b('Cả buổi nào cô Ba bán được nhiều quả hơn?', 'Which half of the day did Co Ba sell more fruit?'),
         options: [{ text: b('Buổi sáng', 'The morning') }, { text: b('Buổi chiều', 'The afternoon') },
           { text: b('Hai buổi bằng nhau', 'Both are the same') }],
         answer: 1,
-        reveal: b('Con phải cộng cả cột. Sáng: 4 + 2 + 3 = 9 quả. Chiều: 2 + 5 + 3 = 10 quả.\nMột ô to chưa đủ để kết luận. Bảng giúp con cộng đúng chỗ.',
-          'You must add the whole column. Morning: 4 + 2 + 3 = 9. Afternoon: 2 + 5 + 3 = 10.\nOne big cell is not enough. The table helps you add in the right place.')
+        reveal: b('Buổi chiều bán nhiều hơn! Con phải cộng cả cột thay vì chỉ nhìn một ô.\nTổng cột Chiều lớn hơn tổng cột Sáng. Bảng giúp con cộng đúng chỗ.',
+          'The afternoon sold more! You must add the whole column instead of looking at just one cell.\nThe Afternoon total beats the Morning total. The table helps you add in the right place.')
       },
       explore: {
         widget: 'm3-data-tables/fruit-table',
@@ -323,14 +323,14 @@
           Object.assign(q('p-swap', 'find-error', 'Bình đọc ô Chuối · Chiều khi cần số chuối buổi sáng. Bình nhầm gì?',
             'Binh reads Bananas · Afternoon when he needs morning bananas. What did he mix up?', [
               o('Bình lấy nhầm cột (buổi chiều, không phải sáng)', 'He took the wrong column (afternoon, not morning)', 'Con đã xem nhãn buổi ở đầu cột.', 'You checked the time at the top.', true),
-              o('Bình lấy nhầm hàng (đọc loại quả khác, không phải chuối)', 'He took the wrong row (a fruit other than bananas)', 'Bình vẫn đang đọc đúng loại quả.', 'Binh is still reading the requested fruit.'),
+              o('Bình lấy nhầm hàng (đọc loại quả khác, không phải chuối)', 'He picked the wrong row (another fruit)', 'Bình vẫn đang đọc đúng loại quả.', 'Binh is still reading the requested fruit.'),
               o('Bình phải cộng cả cột Chiều thì mới đúng được', 'He had to add the whole Afternoon column to be right', 'Câu hỏi chỉ cần một ô, không cần tổng. Chỉ cộng cột khi hỏi cả buổi.', 'The question needs one cell, not a total. We add a column only when asked about a whole time.')
             ], 'Chuối đúng hàng. Buổi sáng cần cột Sáng.', 'Bananas is the right row. Morning is the column he needs.'), { figure: fruitFigure }),
           q('p-move', 'what-if', 'Từ Táo · Sáng sang Táo · Chiều, con giữ nguyên gì?',
             'Move from Apples · Morning to Apples · Afternoon. What stays the same?', [
-              o('Cột', 'The column', 'Con đã chuyển sang một buổi khác.', 'You moved to a different time.'),
-              o('Số trong ô', 'The number in the cell', 'Hai ô táo ghi hai số khác nhau.', 'The two apple cells have different numbers.'),
-              o('Hàng', 'The row', 'Cả hai ô nói về táo.', 'Both cells are about apples.', true)
+              o('Tên cột', 'The column name', 'Con đã chuyển sang một buổi khác.', 'You moved to a different time.'),
+              o('Số trong ô', 'The cell number', 'Hai ô táo ghi hai số khác nhau.', 'The two apple cells have different numbers.'),
+              o('Tên hàng', 'The row name', 'Cả hai ô nói về táo.', 'Both cells are about apples.', true)
             ], 'Cùng loại quả nên cùng hàng. Hai buổi nằm ở hai cột.', 'Same fruit, same row. The two times are in different columns.'),
           { id: 'p-total', type: 'numeric', kind: 'compute', figure: fruitFigure,
             prompt: b('Cộng cả cột Chiều. Buổi chiều cô Ba bán được tất cả bao nhiêu quả?', 'Add the whole Afternoon column. How many fruits did Co Ba sell in the afternoon in all?'),
@@ -353,12 +353,12 @@
             explain: b('Một loại quả thì đọc hàng. Một buổi thì đọc cột.', 'One fruit: read a row. One time: read a column.') },
           Object.assign(q('p-equal-two', 'explain', 'Hai ô cùng ghi 2. Chúng có chắc đếm cùng loại quả không?',
             'Two cells both show 2. Must they count the same fruit?', [
-              o('Chắc chắn, vì hai số bằng nhau thì cùng loại', 'Sure, because equal numbers mean the same kind', 'Số cho biết bao nhiêu. Tên hàng mới cho biết loại quả.', 'The number tells how many. The row heading tells the kind.'),
+              o('Chắc chắn, vì số bằng nhau là cùng loại', 'Sure, equal numbers mean same fruit', 'Số cho biết bao nhiêu. Tên hàng mới cho biết loại quả.', 'The number tells how many. The row heading tells the kind.'),
               o('Chắc chắn, nếu hai ô cùng nằm trong cột Sáng', 'Sure, if both cells are in the Morning column', 'Cột cho biết buổi. Một buổi có nhiều loại quả.', 'The column tells the time. One time can include several fruits.'),
-              o('Chưa chắc, phải xem tên hàng của hai ô', 'Not sure, we must check both row headings', 'Hai hàng có thể ghi hai loại quả khác nhau.', 'Two rows can count two different kinds of fruit.', true)
+              o('Chưa chắc, con phải xem tên hàng của hai ô', 'Not sure, we must check both row headings', 'Hai hàng có thể ghi hai loại quả khác nhau.', 'Two rows can count two different kinds of fruit.', true)
             ], 'Táo · Chiều và Chuối · Sáng đều ghi 2, nhưng đếm hai loại quả khác nhau.', 'Apples · Afternoon and Bananas · Morning both show 2, but count different fruits.'), { figure: fruitFigure }),
           { id: 'p-fives', type: 'numeric', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân và cộng với đếm vạch thống kê nhóm 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân và cộng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Multiply &amp; add</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">3 × 5 + 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">3 bó năm vạch và 2 vạch lẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">3 bundles of 5 plus 2 marks</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bảng kiểm đếm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Tally table</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">15 + 2 = 17 quả</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">15 + 2 = 17 fruits</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Đếm theo bó 5 nhanh và ít nhầm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Grouping by 5 is fast and clear</text></g></svg>", alt: {"vi":"3 nhóm vạch 5 và 2 vạch lẻ được tính nhanh bằng phép nhân rồi cộng: 3 × 5 + 2.","en":"3 tally groups of 5 plus 2 extra marks are counted quickly as 3 × 5 + 2."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân và cộng với đếm vạch thống kê nhóm 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân và cộng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Multiply &amp; add</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">3 × 5 + 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">3 bó năm vạch và 2 vạch lẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">3 bundles of 5 plus 2 marks</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bảng kiểm đếm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Tally table</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">3 × 5 + 2 = ? quả</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">3 × 5 + 2 = ? fruits</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Đếm theo bó 5 rất nhanh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Grouping by 5 is fast and clear</text></g></svg>", alt: {"vi":"3 nhóm vạch 5 và 2 vạch lẻ được tính nhanh bằng phép nhân rồi cộng: 3 × 5 + 2.","en":"3 tally groups of 5 plus 2 extra marks are counted quickly as 3 × 5 + 2."} },
             prompt: b('Cô Ba kẻ 3 nhóm vạch gạch chéo, mỗi nhóm 5 quả, và thêm 2 vạch lẻ. Tất cả bao nhiêu quả?', 'Co Ba draws 3 crossed groups of 5 and 2 single marks. How many fruits in all?'),
             answer: 17, tolerance: 0, unit: b('quả', 'fruits'),
             commonErrors: [
@@ -369,9 +369,9 @@
             explain: b('3 × 5 = 15, rồi 15 + 2 = 17 quả. Đếm nhóm năm chính là phép nhân.', '3 × 5 = 15, then 15 + 2 = 17 fruits. Counting in fives is multiplication.') },
           q('p-add', 'what-if', 'Cô Ba bán thêm một quả táo vào buổi sáng. Chỉ ô nào đổi?',
             'Co Ba sells one more apple in the morning. Which cell changes?', [
-              o('Táo · Chiều', 'Apples · Afternoon', 'Hãy đọc buổi mà cô Ba bán thêm quả.', 'Check which time Co Ba sold the extra fruit.'),
-              o('Táo · Sáng', 'Apples · Morning', 'Ô này ghi số táo của đúng buổi đó.', 'This cell records apples at that time.', true),
-              o('Chuối · Sáng', 'Bananas · Morning', 'Buổi đúng rồi. Con hãy xem quả nào được bán thêm.', 'The time is right. Check which fruit was sold.')
+              o('Ô Táo · Chiều', 'Apples · Afternoon cell', 'Hãy đọc buổi mà cô Ba bán thêm quả.', 'Check which time Co Ba sold the extra fruit.'),
+              o('Ô Táo · Sáng', 'Apples · Morning cell', 'Ô này ghi số táo của đúng buổi đó.', 'This cell records apples at that time.', true),
+              o('Ô Chuối · Sáng', 'Bananas · Morning cell', 'Buổi đúng rồi. Con hãy xem quả nào được bán thêm.', 'The time is right. Check which fruit was sold.')
             ], 'Chỉ số táo buổi sáng tăng một. Tổng cột Sáng cũng tăng một.', 'Only the morning apples go up by one. The Morning total goes up by one too.')
         ]
       },
@@ -387,7 +387,7 @@
             ], 'Phở có 7 phiếu, nhiều hơn mọi món khác.', 'Pho has 7 votes, more than any other dish.'),
           Object.assign(q('m3-dt-whatif-new-row', 'what-if', 'Bảng cũ: Phở 7, Cơm tấm 5, Bún riêu 3, Hủ tiếu 5. Thêm Xôi: 8 phiếu. Món nào nhiều nhất?',
             'Old poll: Pho 7, Broken rice 5, Crab noodle soup 3, Hu tieu noodles 5. Add Sticky rice: 8 votes. Which wins now?', [
-              o('Xôi, vì 8 lớn hơn 7', 'Sticky rice, as 8 beats 7', 'So cả năm hàng (7, 5, 3, 5, 8), số 8 lớn nhất nên Xôi vượt qua Phở để đứng đầu.', 'Comparing all five rows (7, 5, 3, 5, 8), 8 is greatest, so Sticky rice passes Pho for first place.', true),
+              o('Xôi, vì 8 phiếu lớn hơn 7 phiếu', 'Sticky rice, since 8 beats 7', 'So cả năm hàng (7, 5, 3, 5, 8), số 8 lớn nhất nên Xôi vượt qua Phở để đứng đầu.', 'Comparing all five rows (7, 5, 3, 5, 8), 8 is greatest, so Sticky rice passes Pho for first place.', true),
               o('Vẫn là Phở vì Phở ở hàng đầu', 'Still Pho, as it is on top', 'Vị trí hàng trên cùng không quyết định món nhiều nhất. Con phải so số phiếu của mọi hàng kể cả hàng mới.', 'Being in the top row does not make it highest. Compare vote counts across every row, including the new one.'),
               o('Cơm tấm và Hủ tiếu vì cùng 5 phiếu', 'Broken rice and Hu tieu, both at 5', 'Hai món đó đều chỉ có 5 phiếu, ít hơn Phở (7 phiếu) và Xôi mới thêm (8 phiếu).', 'Both dishes have only 5 votes each, fewer than Pho (7 votes) and the newly added Sticky rice (8 votes).')
             ], 'Khi thêm hàng mới vào bảng, ta so lại cả năm số trong cột phiếu: 8 > 7 > 5 = 5 > 3.', 'When a new row is added, compare all five vote counts again: 8 > 7 > 5 = 5 > 3.'),
@@ -478,7 +478,7 @@
  },
  "cards": {
   "r-cell": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"40\" y=\"32\" width=\"180\" height=\"156\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><rect x=\"42\" y=\"84\" width=\"176\" height=\"52\" fill=\"#ffffff\" opacity=\"0.7\"/><rect x=\"100\" y=\"34\" width=\"60\" height=\"152\" fill=\"#ffffff\" opacity=\"0.7\"/><rect x=\"100\" y=\"84\" width=\"60\" height=\"52\" fill=\"#d97706\" opacity=\"0.55\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"130\" y=\"106\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 ô</text><text class=\"en\" x=\"130\" y=\"129\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 cell</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"312\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Giao 1 ô</text><text class=\"en\" x=\"312\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 cell</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"40\" y=\"32\" width=\"180\" height=\"156\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><rect x=\"42\" y=\"84\" width=\"176\" height=\"52\" fill=\"#ffffff\" opacity=\"0.7\"/><rect x=\"95\" y=\"34\" width=\"70\" height=\"152\" fill=\"#ffffff\" opacity=\"0.7\"/><rect x=\"95\" y=\"84\" width=\"70\" height=\"52\" fill=\"#d97706\" opacity=\"0.55\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"130\" y=\"106\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 ô</text><text class=\"en\" x=\"130\" y=\"129\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 cell</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"312\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Giao 1 ô</text><text class=\"en\" x=\"312\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 cell</text></g></svg>",
    "alt": {
     "vi": "Bảng 3x3 có 1 hàng và 1 cột giao nhau tại 1 ô",
     "en": "3x3 table showing 1 row and 1 column intersecting at 1 cell"

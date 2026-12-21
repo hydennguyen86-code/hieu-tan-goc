@@ -452,13 +452,16 @@ test('rounding figures: 4 350 between 4 000 and 5 000, zoom 4 300..4 400, arrow 
   });
 });
 
-test('money figure: 10 notes of 1 000 and 1 note of 10 000', () => {
+test('money figure: 5 notes of 1 000 make 5 000 (does not show the a-money answer)', () => {
   const svg = steps.apply.figure.svg;
-  same(attrs(svg, 'note', 'data-value').map(Number), [...Array(10).fill(1000), 10000]);
-  assert.equal(cls(svg, 'note'), 11);
-  assert.equal(10 * 1000, 10000);
-  assert.ok(texts(svg).includes('10 000'));
-  assert.equal(texts(svg).filter((x) => x === '1 000').length, 10);
+  same(attrs(svg, 'note', 'data-value').map(Number), [...Array(5).fill(1000), 5000]);
+  assert.equal(cls(svg, 'note'), 6);
+  assert.equal(5 * 1000, 5000);
+  assert.ok(texts(svg).includes('5 000'));
+  assert.ok(!texts(svg).includes('10 000'), 'the figure must not show 10 000');
+  assert.equal(texts(svg).filter((x) => x === '1 000').length, 5);
+  assert.equal(steps.apply.figure.caption.vi, '5 tờ 1 000 đồng là 5 000 đồng.');
+  assert.equal(steps.apply.figure.caption.en, 'Five 1 000 dong notes make 5 000 dong.');
 });
 
 test('summary figure and key points are the same pictures as the lesson body', () => {
@@ -550,7 +553,8 @@ test('p-compare: 5 099 is NOT bigger than 5 100 (hundreds 0 < 1)', () => {
   assert.equal(correctOf(q).length, 1);
   assert.match(correctOf(q)[0].text.vi, /^Sai/); assert.match(correctOf(q)[0].text.vi, /0 < 1/);
   assert.match(correctOf(q)[0].text.en, /^Wrong/);
-  wrongOf(q).forEach((o) => assert.ok(/^Đúng/.test(o.text.vi) || /5 100 nhiều chữ số hơn/.test(o.text.vi), 'distractors: "right" or "more digits"'));
+  wrongOf(q).forEach((o) => assert.ok(o.text.vi === 'Nam đúng, vì 9 lớn hơn 1' || /5 100 nhiều chữ số hơn/.test(o.text.vi), 'distractors: "Nam is right" or "more digits"'));
+  assert.ok(wrongOf(q).some((o) => o.text.en === 'Nam is right: 9 is bigger than 1'));
   assert.equal(String(5100).length, String(5099).length, 'both have four digits, so "more digits" is false');
 });
 
@@ -611,7 +615,9 @@ test('a-money: one 10 000 note trades for 10 notes of 1 000', () => {
   const q = applyOf('a-money');
   const want = 10000 / 1000;
   assert.equal(want, 10);
-  assert.equal(attrs(steps.apply.figure.svg, 'note', 'data-value').filter((v) => v === '1000').length, want, 'the figure shows that many notes');
+  const shown = attrs(steps.apply.figure.svg, 'note', 'data-value').filter((v) => v === '1000').length;
+  assert.equal(shown, 5, 'the figure shows 5 notes of 1 000');
+  q.options.forEach((o) => assert.notEqual(num(o.text.vi), shown, 'the figure count is not an option'));
   assert.equal(correctOf(q).length, 1); assert.equal(num(correctOf(q)[0].text.vi), want);
   wrongOf(q).forEach((o) => assert.notEqual(num(o.text.vi), want));
   same(q.options.map((o) => num(o.text.vi)), [10, 100, 1000]);
@@ -749,7 +755,7 @@ test('the widget registers and the presets are inside the range', () => {
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 4 Unit 4, idea only; see docs/spec-lop3/m3-numbers-10000.md). */
 test('nguồn mở đợt 3: place table shows 6 in tens and hundreds; +300 steps and tree cards do not show the answer', () => {
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   assert.ok(blocks.length <= 14);
   const fig = blocks.find((b) => b.id === 'm3-n10k-fig-place-table');
   assert.ok(fig);
@@ -766,4 +772,54 @@ test('nguồn mở đợt 3: place table shows 6 in tens and hundreds; +300 step
   const tr = applyOf('m3-n10k-apply-trees-compare');
   assert.equal(correctOf(tr)[0].text.vi, 'Trường trồng ' + m.format(Math.max(3480, 3408, 3840)) + ' cây');
   assert.ok(!/#dbeafe|#ffedd5/.test(tr.figure.svg), 'all three cards look the same');
+});
+
+test('m3-numbers-10000: version 7 and SVG text fits enclosing boxes (Rule 91)', () => {
+  assert.equal(lesson.version, 7, 'version should be 7');
+  function attr(tag, k) {
+    const m = tag.match(new RegExp(k + '="([\\d.]+)"'));
+    return m ? Number(m[1]) : null;
+  }
+  function checkSvg(svg) {
+    const rects = [];
+    const rr = /<rect\b[^>]*>/g;
+    let rm;
+    while ((rm = rr.exec(svg))) {
+      const x = attr(rm[0], 'x') || 0, y = attr(rm[0], 'y') || 0;
+      const w = attr(rm[0], 'width'), h = attr(rm[0], 'height');
+      if (w && h) rects.push({ x, y, w, h });
+    }
+    const overflows = [];
+    const tr = /<text\b([^>]*)>([\s\S]*?)<\/text>/g;
+    let tm;
+    while ((tm = tr.exec(svg))) {
+      const attrs = tm[1];
+      const txt = tm[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+      if (!txt) continue;
+      const x = attr(attrs, 'x'), y = attr(attrs, 'y'), fs = attr(attrs, 'font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(attrs);
+      if (x == null || y == null) continue;
+      const enc = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && r.w < 395);
+      if (!enc.length) continue;
+      enc.sort((a, b) => (a.w * a.h) - (b.w * b.h));
+      const box = enc[0];
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) overflows.push({ txt, est, lim: box.w - 16 });
+    }
+    return overflows;
+  }
+  const synth = '<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="60"/><text x="50" y="45" font-size="20">Overflowing label</text></svg>';
+  assert.ok(checkSvg(synth).length > 0, 'negative self-test must catch overflowing SVG text');
+
+  const svgs = [];
+  (function walk(v) {
+    if (!v) return;
+    if (typeof v === 'string' && v.includes('<svg')) svgs.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (typeof v === 'object') Object.keys(v).forEach((k) => walk(v[k]));
+  })(lesson);
+  for (const s of svgs) {
+    const bad = checkSvg(s);
+    assert.deepEqual(bad, [], 'SVG text overflow detected: ' + JSON.stringify(bad));
+  }
 });

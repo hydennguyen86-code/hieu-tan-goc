@@ -48,7 +48,7 @@ test('the whole afternoon has more fruit than the morning although apples are fe
 /* Ideas added 08/12/2026 (IM K-5 grade 3, idea only; see docs/spec-lop3/m3-data-tables.md). */
 test('open-source batch 2: new poll row', () => {
   const L = KL.lessons['m3-data-tables'];
-  assert.equal(L.version, 9);
+  assert.equal(L.version, 10);
   assert.equal(L.steps.practice.questions.length, 8);
   const a = L.steps.apply.questions.map((x) => x.id);
   assert.equal(a.length, 6);   // + the own-words question (type 'open') added last
@@ -68,4 +68,55 @@ test('open-source batch 2: new poll row', () => {
   assert.equal((svg.match(/>(\d)</g) || []).map((x) => +x[1]).join(','), votes.join(','));
   const sizes = [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].map((x) => +x[1]);
   assert.ok(sizes.length >= 12 && sizes.every((s) => s >= 22), 'sizes ' + sizes);
+});
+
+test('m3-data-tables: version 10 and SVG text fits enclosing boxes (Rule 91)', () => {
+  const L = KL.lessons['m3-data-tables'];
+  assert.equal(L.version, 10, 'version should be 10');
+  function attr(tag, k) {
+    const m = tag.match(new RegExp(k + '="([\\d.]+)"'));
+    return m ? Number(m[1]) : null;
+  }
+  function checkSvg(svg) {
+    const rects = [];
+    const rr = /<rect\b[^>]*>/g;
+    let rm;
+    while ((rm = rr.exec(svg))) {
+      const x = attr(rm[0], 'x') || 0, y = attr(rm[0], 'y') || 0;
+      const w = attr(rm[0], 'width'), h = attr(rm[0], 'height');
+      if (w && h) rects.push({ x, y, w, h });
+    }
+    const overflows = [];
+    const tr = /<text\b([^>]*)>([\s\S]*?)<\/text>/g;
+    let tm;
+    while ((tm = tr.exec(svg))) {
+      const attrs = tm[1];
+      const txt = tm[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+      if (!txt) continue;
+      const x = attr(attrs, 'x'), y = attr(attrs, 'y'), fs = attr(attrs, 'font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(attrs);
+      if (x == null || y == null) continue;
+      const enc = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && r.w < 395);
+      if (!enc.length) continue;
+      enc.sort((a, b) => (a.w * a.h) - (b.w * b.h));
+      const box = enc[0];
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) overflows.push({ txt, est, lim: box.w - 16 });
+    }
+    return overflows;
+  }
+  const synth = '<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="60"/><text x="50" y="45" font-size="20">Overflowing label</text></svg>';
+  assert.ok(checkSvg(synth).length > 0, 'negative self-test must catch overflowing SVG text');
+
+  const svgs = [];
+  (function walk(v) {
+    if (!v) return;
+    if (typeof v === 'string' && v.includes('<svg')) svgs.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (typeof v === 'object') Object.keys(v).forEach((k) => walk(v[k]));
+  })(L);
+  for (const s of svgs) {
+    const bad = checkSvg(s);
+    assert.deepEqual(bad, [], 'SVG text overflow detected: ' + JSON.stringify(bad));
+  }
 });

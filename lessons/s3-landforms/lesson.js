@@ -11,7 +11,7 @@
   function cardText(card, text) { return art(card.svg, card.alt, text); }
 
   var earth = art(S.card(D.world() + D.shareBar(), 316),
-    q('Lược đồ đất liền màu xanh lá, đại dương màu xanh biển. Thanh bên dưới cho thấy đại dương chiếm khoảng 71 phần trăm bề mặt.', 'A map shows land in green and ocean in blue. The bar below shows ocean covering about 71 percent of the surface.'),
+    q('Lược đồ đất liền màu xanh lá, đại dương màu xanh biển. Thanh bên dưới cho thấy phần đại dương lớn hơn hẳn phần đất liền.', 'A map shows land in green and ocean in blue. The bar below shows ocean covering much more of the surface than land.'),
     q('Đại dương chiếm phần lớn bề mặt Trái Đất.', 'The ocean covers most of Earth’s surface.'));
 
   var mountain = art(D.terrain('mountain'),
@@ -62,7 +62,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-landforms', version: 5, minutes: 20,
+    id: 's3-landforms', version: 6, minutes: 20,
     summary: q('Cùng nhìn Trái Đất từ xa, rồi tìm núi, đồi, đồng bằng, cao nguyên, sông, hồ và biển.', 'Look at Earth from far away, then find mountains, hills, plains, plateaus, rivers, lakes, and seas.'),
     terms: [
       q('châu lục', 'continent'), q('đại dương', 'ocean'), q('núi', 'mountain'), q('đồi', 'hill'),
@@ -88,7 +88,7 @@
           { text: q('Đất liền', 'Land') }, { text: q('Đại dương', 'Ocean') }, { text: q('Hai phần bằng nhau', 'Both cover the same amount') }
         ],
         answer: 1,
-        reveal: q('Đại dương rộng hơn. Trên lược đồ, phần xanh nước biển chiếm phần lớn.', 'The ocean covers more. The blue part takes up most of the map.')
+        reveal: q('Đại dương. Phần xanh biển chiếm gần hết lược đồ.', 'The ocean. The blue part covers most of the map.')
       },
       explore: {
         widget: 's3-landforms/surface-lab',
@@ -106,8 +106,8 @@
         { type: 'check', question: question('c-flat', 'explain',
           q('Vùng đất cao, mặt khá phẳng gọi là gì?', 'What do we call a high area with a fairly flat top?'), [
             choice(q('Cao nguyên', 'Plateau'), q('Con nhìn mặt khá phẳng nằm trên cao.', 'Look at the fairly flat surface higher up.'), true),
-            choice(q('Đồng bằng ven biển', 'Coastal plain'), q('Đồng bằng ven biển thường thấp và khá phẳng.', 'A coastal plain is usually low and fairly flat.')),
-            choice(q('Đồi có đỉnh tròn', 'Round hill'), q('Đỉnh đồi thường tròn hơn.', 'The top of a hill is usually rounder.'))
+            choice(q('Đồng bằng', 'Plain'), q('Đồng bằng thường thấp và khá phẳng.', 'A plain is usually low and fairly flat.')),
+            choice(q('Ngọn đồi thấp', 'A low hill'), q('Đỉnh đồi thường tròn hơn.', 'The top of a hill is usually rounder.'))
           ], q('Nhìn cả độ cao và hình dạng mặt đất.', 'Look at the height as well as the shape of the ground.')) },
         { type: 'chain', title: q('Nước có ở đâu?', 'Where is the water?'), items: [river, lake, sea] },
         { type: 'callout', kind: 'myth', text: q('“Sông nào cũng chảy thẳng.” Sông có thể uốn quanh nhiều đoạn.', '“Every river flows straight.” A river can have many bends.') },
@@ -119,7 +119,7 @@
         links: [{ lesson: 's3-climate-zones', note: { vi: 'Liên hệ địa hình với các đới khí hậu trên Trái Đất.', en: 'Connect landforms with Earth climate zones.' } }],
         figure: { svg: summary, alt: q('Lược đồ Trái Đất chia thành hai nhánh, đất liền vẽ hình núi và nước vẽ hình sóng.', 'An Earth map branches into land shown with a mountain and water shown with waves.') },
         keyPoints: [
-          cardText(earth, q('Đại dương rộng hơn đất liền.', 'The ocean covers more area than land.')),
+          cardText(earth, q('Đại dương phủ phần lớn Trái Đất.', 'Oceans cover most of Earth.')),
           cardText(mountain, q('Núi cao, sườn thường dốc.', 'Mountains are high and often steep.')),
           cardText(flat, q('Cao nguyên có mặt khá phẳng.', 'A plateau has a fairly flat top.')),
           cardText(river, q('Nước sông chảy theo dòng.', 'A river flows along a channel.')),
@@ -128,9 +128,9 @@
       },
       practice: { questions: [
         question('p-area', 'find-error', q('Mai bảo đất liền chiếm hơn nửa Trái Đất. Con sửa lại thế nào?', 'Mai says land covers more than half of Earth. How would you correct her?'), [
-          choice(q('Đất bằng đúng một nửa', 'Land covers exactly half'), q('Con nhìn thanh bên dưới, phần xanh biển dài hơn một nửa.', 'Look at the bar. The blue part is longer than half.')),
+          choice(q('Đất chiếm một nửa', 'Land covers half'), q('Con nhìn thanh bên dưới, phần xanh biển dài hơn một nửa.', 'Look at the bar. The blue part is longer than half.')),
           choice(q('Đại dương rộng hơn', 'The ocean covers more'), q('Phần xanh biển chiếm hơn nửa thanh.', 'The ocean part takes up more than half of the bar.'), true),
-          choice(q('Đất phủ kín bề mặt', 'Land covers the whole surface'), q('Trên lược đồ còn có vùng nước rộng.', 'The map shows wide areas of water too.'))
+          choice(q('Đất phủ kín cả Trái Đất', 'Land covers all of Earth'), q('Trên lược đồ còn có vùng nước rộng.', 'The map shows wide areas of water too.'))
         ], q('Diện tích đại dương lớn hơn diện tích đất liền.', 'Ocean covers more area than land.'), earth),
         question('p-hill', 'explain', q('Hình này là núi, đồi hay đồng bằng?', 'Is this picture a mountain, hill, or plain?'), [
           choice(q('Đồi', 'Hill'), q('Vùng đất nhô lên, đỉnh tròn và sườn thoải.', 'It rises with a rounded top and gentle slopes.'), true),
@@ -140,12 +140,12 @@
           svg: D.terrain('hill', false), alt: q('Một vùng đất nhô lên với đỉnh tròn và sườn thoải.', 'Raised land with a rounded top and gentle slopes.')
         }),
         question('p-flat', 'what-if', q('Hai nơi đều phẳng. Con so sánh gì để phân biệt đồng bằng với cao nguyên?', 'Two places are flat. What should you compare to tell a plain from a plateau?'), [
-          choice(q('Độ rộng của mặt đất', 'How wide the land is'), q('Cả hai dạng địa hình đều có thể rộng.', 'Both kinds of land can be broad.')),
-          choice(q('Màu của đất đá', 'The colour of the soil'), q('Màu đất khác nhau ở nhiều nơi.', 'Soil colour varies from place to place.')),
-          choice(q('Độ cao', 'Height'), q('Cao nguyên có mặt phẳng nằm cao hơn vùng xung quanh.', 'A plateau has a flat surface high above nearby land.'), true)
+          choice(q('Độ rộng của mặt đất', 'Width of the land'), q('Cả hai dạng địa hình đều có thể rộng.', 'Both kinds of land can be broad.')),
+          choice(q('Màu của đất đá', 'Color of the ground'), q('Màu đất khác nhau ở nhiều nơi.', 'Soil color varies from place to place.')),
+          choice(q('Độ cao của mặt đất', 'Height of the land'), q('Cao nguyên có mặt phẳng nằm cao hơn vùng xung quanh.', 'A plateau has a flat surface high above nearby land.'), true)
         ], q('Độ cao giúp phân biệt đồng bằng với cao nguyên.', 'Height helps tell a plain from a plateau.')),
         question('p-flow', 'explain', q('Vùng nước dài, uốn theo dòng trong hình gọi là gì?', 'What is the long, winding body of water in the picture?'), [
-          choice(q('Biển', 'Sea'), q('Biển là một vùng nước mặn rộng.', 'A sea is a wide area of salt water.')),
+          choice(q('Vùng biển', 'The sea'), q('Biển là một vùng nước mặn rộng.', 'A sea is a wide area of salt water.')),
           choice(q('Sông', 'River'), q('Nước sông chảy qua đất theo một dòng.', 'A river flows along a channel through the land.'), true),
           choice(q('Hồ', 'Lake'), q('Hồ là vùng nước có đất bao quanh.', 'A lake is a body of water with land around it.'))
         ], q('Mũi tên trong hình chỉ nước sông đang chảy.', 'The arrow in the picture shows river water flowing.'), {
@@ -233,14 +233,14 @@
  },
  "cards": {
   "area": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"68\" r=\"46\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M174.7,51.900000000000006 Q195.4,38.099999999999994 211.5,56.5 Q204.6,72.6 186.2,70.3 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M206.9,74.9 Q225.3,70.3 220.7,91 Q204.6,97.9 202.3,84.1 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"130\" width=\"236\" height=\"28\" rx=\"6\" fill=\"#0284c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"270\" y=\"130\" width=\"96\" height=\"28\" rx=\"6\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"152\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đại dương (&gt; 2/3)</text><text class=\"en\" x=\"152\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ocean (&gt; 2/3)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"318\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đất liền</text><text class=\"en\" x=\"318\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Land</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"68\" r=\"46\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M174.7,51.900000000000006 Q195.4,38.099999999999994 211.5,56.5 Q204.6,72.6 186.2,70.3 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M206.9,74.9 Q225.3,70.3 220.7,91 Q204.6,97.9 202.3,84.1 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"130\" width=\"236\" height=\"28\" rx=\"6\" fill=\"#0284c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"270\" y=\"130\" width=\"96\" height=\"28\" rx=\"6\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"152\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đại dương (phần lớn)</text><text class=\"en\" x=\"152\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ocean (most)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"318\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đất liền</text><text class=\"en\" x=\"318\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Land</text></g></svg>",
    "alt": {
-    "vi": "Quả địa cầu và thanh tỉ lệ dưới đáy: Đại dương hơn hai phần ba, Đất liền phần còn lại.",
-    "en": "Globe and proportion bar: Ocean over two-thirds in blue, Land in green."
+    "vi": "Quả địa cầu và thanh tỉ lệ dưới đáy: phần Đại dương màu xanh chiếm phần lớn, Đất liền phần còn lại.",
+    "en": "Globe and proportion bar: blue Ocean covers most of Earth, Land in green."
    }
   },
   "hill": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><polygon points=\"36,136 103,40 170,136\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Núi: cao, nhọn</text><text class=\"en\" x=\"103\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Mountain: tall, sharp</text></g><rect x=\"210\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M230,136 Q297,66 364,136 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đồi: tròn, thoải</text><text class=\"en\" x=\"297\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Hill: round, gentle</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"18\" width=\"188\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><polygon points=\"36,136 102,40 168,136\" fill=\"#64748b\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"168\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">Núi: cao, dốc</text><text class=\"en\" x=\"102\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Mountain: tall, steep</text></g><rect x=\"204\" y=\"18\" width=\"188\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><path d=\"M230,136 Q298,66 366,136 Z\" fill=\"#4ade80\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"168\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">Đồi: đỉnh tròn</text><text class=\"en\" x=\"298\" y=\"189\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Hill: round top</text></g></svg>",
    "alt": {
     "vi": "Chia đôi so sánh: trái Núi cao đỉnh nhọn sườn dốc, phải Đồi thấp hơn đỉnh tròn sườn thoải.",
     "en": "Split comparison: left Mountain tall sharp steep; right Hill lower rounded gentle."
@@ -254,7 +254,7 @@
    }
   },
   "river": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><polygon points=\"36,72 60,34 84,72\" fill=\"#94a3b8\"/><polygon points=\"62,72 90,28 118,72\" fill=\"#64748b\"/><path d=\"M68,62 Q112,86 76,112 Q122,128 156,136\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"12\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sông: chảy</text><text class=\"en\" x=\"103\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">River: flows</text></g><rect x=\"210\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"234\" y=\"38\" width=\"126\" height=\"96\" rx=\"14\" fill=\"#86efac\"/><ellipse cx=\"297\" cy=\"86\" rx=\"40\" ry=\"26\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hồ: kín bờ</text><text class=\"en\" x=\"297\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Lake: enclosed</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><polygon points=\"36,72 60,34 84,72\" fill=\"#94a3b8\"/><polygon points=\"62,72 90,28 118,72\" fill=\"#64748b\"/><path d=\"M68,62 Q112,86 76,112 Q122,128 156,136\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"12\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sông: chảy</text><text class=\"en\" x=\"103\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">River: flows</text></g><rect x=\"210\" y=\"18\" width=\"174\" height=\"184\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"234\" y=\"38\" width=\"126\" height=\"96\" rx=\"14\" fill=\"#86efac\"/><ellipse cx=\"297\" cy=\"86\" rx=\"40\" ry=\"26\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hồ: kín bờ</text><text class=\"en\" x=\"297\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Lake: enclosed</text></g></svg>",
    "alt": {
     "vi": "Dòng sông chảy dài từ núi ra biển cạnh hồ tròn kín bờ có nhãn Sông nước chảy.",
     "en": "Flowing river from mountains to sea beside an enclosed round lake labeled River flows and Lake enclosed."
