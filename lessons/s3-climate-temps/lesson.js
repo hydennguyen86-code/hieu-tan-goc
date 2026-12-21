@@ -29,16 +29,17 @@
     '<rect x="12" y="168" width="376" height="66" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
     B(200, 196, 'Đới nóng (xích đạo): 32 °C', 'Tropical (equator): 32 °C', 18, RED), 248);
 
-  /* Why chain 1: Thermometer scale where each small tick = 2 °C (showing 26 °C) */
+  /* Why chain 1: Thermometer scale where each small tick = 2 °C (showing 24 °C) */
   var picThermo = card(
     '<rect x="12" y="10" width="376" height="96" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
     '<rect x="34" y="38" width="332" height="24" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' +
-    '<rect x="36" y="40" width="212" height="20" rx="10" fill="' + RED + '"/>' +
-    seg(80, 30, 80, 70, INK, 2.2) + seg(160, 30, 160, 70, INK, 2.2) + seg(248, 30, 248, 70, RED, 2.8) + seg(320, 30, 320, 70, INK, 2.2) +
-    F(80, 92, '10°C', INK, 18) + F(160, 92, '20°C', INK, 18) + F(248, 92, '26°C', RED, 18) + F(320, 92, '30°C', INK, 18) +
+    '<rect x="36" y="40" width="192" height="20" rx="10" fill="' + RED + '"/>' +
+    seg(60, 30, 60, 70, INK, 2.2) + seg(180, 30, 180, 70, INK, 2.2) + seg(228, 30, 228, 70, RED, 2.8) + seg(300, 30, 300, 70, INK, 2.2) +
+    seg(204, 40, 204, 60, INK, 1.6) + seg(228, 40, 228, 60, INK, 1.6) +
+    F(60, 92, '10°C', INK, 18) + F(180, 92, '20°C', INK, 18) + F(228, 92, '24°C', RED, 18) + F(300, 92, '30°C', INK, 18) +
     '<rect x="12" y="116" width="376" height="108" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(200, 144, 'Mỗi vạch nhỏ = 2 °C', 'Each small tick = 2 °C', 18, BLUE) +
-    B(200, 194, '20 + 3 vạch × 2 = 26 °C', '20 + 3 ticks × 2 = 26 °C', 18, INK), 238);
+    B(200, 194, '20 + 2 vạch × 2 = 24 °C', '20 + 2 ticks × 2 = 24 °C', 18, INK), 238);
 
   /* Why chain 2: Compare & subtract natural °C across 3 zones */
   var picZones = card(
@@ -47,7 +48,7 @@
     B(200, 86, 'Gần hai cực: lạnh hơn', 'Near poles: colder', 18, BLUE) +
     '<rect x="12" y="124" width="376" height="104" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
     B(200, 154, 'Trừ để biết chênh lệch:', 'Subtract to compare:', 18, PURPLE) +
-    F(200, 208, '32 − 6 = 26 °C', INK, 20), 242);
+    B(200, 196, 'Giả sử: 30 − 10 = 20 °C', 'Assume: 30 − 10 = 20 °C', 20, INK), 242);
 
   /* Connect figure: Three thermometers side-by-side (32 °C, 18 °C, 6 °C, assumed) */
   var picThree = card(
@@ -110,7 +111,7 @@
 
   KL.registerLesson({
     id: 's3-climate-temps',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Cùng một ngày mùa hè, vì sao nơi gần xích đạo nóng 32 °C mà nơi gần cực chỉ 6 °C, và đọc nhiệt kế thế nào cho đúng?',
@@ -172,7 +173,7 @@
           { id: 'visit-hot', auto: true, text: { vi: 'Bấm chọn nơi thuộc Đới nóng để xem cột nhiệt kế 32 °C.', en: 'Click the Tropical place to see 32 °C on the thermometer.' } },
           { id: 'visit-cold', auto: true, text: { vi: 'Bấm chọn nơi thuộc Đới lạnh (mùa hè) để thấy 6 °C.', en: 'Click the Polar place (summer) to see 6 °C.' } },
           { id: 'check-order', auto: true, text: { vi: 'Chọn đúng thứ tự ba đới từ nóng đến lạnh.', en: 'Pick the right order from hottest to coldest zone.' } },
-          { id: 'check-diff', auto: true, text: { vi: 'Tính đúng độ chênh giữa 32 °C và 6 °C.', en: 'Compute the difference between 32 °C and 6 °C.' } }
+          { id: 'check-diff', auto: true, text: { vi: 'Tính đúng độ chênh giữa 30 °C và 10 °C.', en: 'Compute the difference between 30 °C and 10 °C.' } }
         ]
       },
 
@@ -183,20 +184,20 @@
             en: 'Reading thermometer ticks (°C) and subtracting lets you compare the three climate zones clearly.'
           } },
           { type: 'chain', title: { vi: 'Đọc nhiệt kế và so ba đới khí hậu', en: 'Read thermometers & compare zones' }, items: [
-            { svg: picThermo, alt: { vi: 'Nhiệt kế mỗi vạch nhỏ 2 °C: trên 20 °C ba vạch là 26 °C.', en: 'Thermometer with 2 °C ticks: three ticks past 20 °C is 26 °C.' },
+            { svg: picThermo, alt: { vi: 'Nhiệt kế mỗi vạch nhỏ 2 °C: trên 20 °C hai vạch là 24 °C.', en: 'Thermometer with 2 °C ticks: two ticks past 20 °C is 24 °C.' },
               text: { vi: 'Kiểm tra mỗi vạch nhỏ là **2 °C** hay 1 °C trước khi đọc.', en: 'Check if each tick is **2 °C** or 1 °C before reading.' } },
-            { svg: picZones, alt: { vi: 'Gần xích đạo nóng hơn, gần cực lạnh hơn; 32 trừ 6 bằng 26 °C.', en: 'Equator is hotter, poles colder; 32 minus 6 equals 26 °C.' },
+            { svg: picZones, alt: { vi: 'Gần xích đạo nóng hơn, gần cực lạnh hơn; 30 trừ 10 bằng 20 °C.', en: 'Equator is hotter, poles colder; 30 minus 10 equals 20 °C.' },
               text: { vi: 'Đới nóng cao nhất, ôn hoà ở giữa, đới lạnh thấp nhất.', en: 'Tropical is highest, temperate in the middle, polar is lowest.' } }
           ] },
           { type: 'check', question: { id: 's3ct-c1', type: 'mcq',
             prompt: { vi: 'Mỗi vạch nhỏ ứng với 2 °C. Trên vạch 20 °C thêm 3 vạch nhỏ là mấy °C?', en: 'Each small tick is 2 °C. What temperature is 3 ticks above 20 °C?' },
             options: [
-              { text: { vi: '26 °C', en: '26 °C' }, correct: true, feedback: { vi: 'Chuẩn! 20 + (3 × 2) = 26 °C.', en: 'Right! 20 + (3 × 2) = 26 °C.' } },
+              { text: { vi: '26 °C', en: '26 °C' }, correct: true, feedback: { vi: 'Chuẩn! Ba vạch nhỏ bằng 6 °C, cộng thêm vào mốc 20 °C.', en: 'Right! Three 2 °C ticks add 6 °C onto the 20 °C mark.' } },
               { text: { vi: '23 °C', en: '23 °C' }, feedback: { vi: '23 °C là đếm nhầm mỗi vạch 1 °C; mỗi vạch ở đây là 2 °C.', en: '23 °C counts 1 °C per tick; each tick here is 2 °C.' } },
-              { text: { vi: '22 °C', en: '22 °C' }, feedback: { vi: '22 °C chỉ mới lên 1 vạch nhỏ; lên 3 vạch là 26 °C.', en: '22 °C is only 1 tick up; 3 ticks give 26 °C.' } },
+              { text: { vi: '22 °C', en: '22 °C' }, feedback: { vi: '22 °C chỉ mới lên 1 vạch nhỏ; đề hỏi 3 vạch.', en: '22 °C is only 1 tick up; the question says 3 ticks.' } },
               { text: { vi: '30 °C', en: '30 °C' }, feedback: { vi: '30 °C cần tới 5 vạch nhỏ trên vạch 20 °C.', en: '30 °C would be 5 small ticks above 20 °C.' } }
             ],
-            explain: { vi: 'Mỗi vạch nhỏ ứng với 2 °C nên 3 vạch là 6 °C; 20 + 6 = 26 °C.', en: 'Three 2 °C ticks add 6 °C, so 20 + 6 = 26 °C.' } } },
+            explain: { vi: 'Mỗi vạch nhỏ ứng với 2 °C nên 3 vạch thêm 6 °C vào mốc 20 °C.', en: 'Three 2 °C ticks add 6 °C above the 20 °C mark.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Lưu ý đới lạnh:** Mùa hè đới lạnh có thể ấm nhẹ (giả sử 6 °C), còn mùa đông thì **rất lạnh, dưới 0 °C**, nhiều băng tuyết quanh năm.',
             en: '**Polar note:** Polar summers can be mild (assumed 6 °C), while winters drop **below 0 °C** with snow and ice.'
@@ -264,9 +265,9 @@
             prompt: { vi: 'Nhiệt kế có mỗi vạch nhỏ là 2 °C. Cột đỏ cao hơn vạch 10 °C đúng 4 vạch nhỏ, Minh đọc là 14 °C. Minh sai ở đâu?', en: 'Each small thermometer tick is 2 °C. The bar is 4 ticks above 10 °C, and Minh reads 14 °C. What is the mistake?' },
             options: [
               { text: { vi: 'Đếm 1 °C/vạch thay vì 2 °C', en: 'Counted 1 °C/tick not 2 °C' }, correct: true, feedback: { vi: 'Chính xác! 4 vạch × 2 °C = 8 °C, nên đúng là 10 + 8 = 18 °C.', en: 'Exact! 4 ticks × 2 °C = 8 °C, so 10 + 8 = 18 °C.' } },
-              { text: { vi: 'Cộng sai phép tính 10 + 4', en: 'Added 10 + 4 incorrectly' }, feedback: { vi: '10 + 4 = 14 đúng, nhưng mỗi vạch ứng với 2 °C chứ không phải 1 °C.', en: '10 + 4 = 14 is right addition, but each tick equals 2 °C.' } },
+              { text: { vi: 'Cộng sai phép tính 10 + 4', en: 'Added 10 + 4 incorrectly' }, feedback: { vi: 'Phép cộng 10 với 4 không sai, nhưng mỗi vạch ứng với 2 °C chứ không phải 1 °C.', en: 'Adding 4 to 10 is fine arithmetic, but each tick equals 2 °C.' } },
               { text: { vi: 'Phải trừ 4 thay vì cộng 4', en: 'Should subtract 4 instead' }, feedback: { vi: 'Cột đỏ cao hơn vạch 10 °C nên phải cộng thêm 4 × 2 = 8 °C.', en: 'The bar is above 10 °C, so add 4 × 2 = 8 °C.' } },
-              { text: { vi: 'Không sai, 14 °C là đúng', en: 'No mistake, 14 °C is right' }, feedback: { vi: '14 °C chỉ tương ứng với 2 vạch nhỏ (2 × 2 = 4 °C).', en: '14 °C is only 2 ticks above 10 °C.' } }
+              { text: { vi: 'Không sai, 14 °C là đúng', en: 'No mistake, 14 °C is right' }, feedback: { vi: 'Mức đó chỉ tương ứng với 2 vạch nhỏ (2 × 2 = 4 °C), chưa đủ 4 vạch.', en: 'That reading is only 2 small ticks above 10 °C, not 4 ticks.' } }
             ],
             explain: { vi: 'Mỗi vạch nhỏ bằng 2 °C nên 4 vạch là 8 °C; nhiệt độ đúng là 10 + 8 = 18 °C.', en: 'Four 2 °C ticks equal 8 °C, so 10 + 8 = 18 °C.' } },
 
@@ -274,11 +275,11 @@
             prompt: { vi: 'Nơi đới nóng là 32 °C, nơi đới ôn hoà là 18 °C (giả sử). Đới nóng cao hơn đới ôn hoà bao nhiêu °C?', en: 'The tropical place is 32 °C and the temperate place is 18 °C (assumed). How many °C higher is tropical?' },
             answer: 14, tolerance: 0, unit: { vi: '°C', en: '°C' },
             commonErrors: [
-              { value: 50, feedback: { vi: 'Lấy 32 − 18 = 14 °C, không cộng hai số.', en: 'Subtract 32 − 18 = 14 °C, do not add.' } },
-              { value: 24, feedback: { vi: 'Đặt tính cẩn thận có nhớ: 32 − 18 = 14 °C.', en: 'Check borrowing: 32 − 18 = 14 °C.' } }
+              { value: 50, feedback: { vi: 'Hỏi cao hơn bao nhiêu thì lấy 32 trừ 18, không cộng hai số.', en: 'To find how much higher, subtract 18 from 32; do not add.' } },
+              { value: 24, feedback: { vi: 'Đặt tính trừ có nhớ cẩn thận giữa 32 và 18.', en: 'Check borrowing carefully when subtracting 18 from 32.' } }
             ],
             wrongFeedback: { vi: 'Lấy 32 trừ 18.', en: 'Subtract 18 from 32.' },
-            explain: { vi: '32 − 18 = 14 (°C).', en: '32 − 18 = 14 °C.' } },
+            explain: { vi: 'Lấy nhiệt độ đới nóng trừ nhiệt độ đới ôn hoà (32 trừ 18).', en: 'Subtract the temperate temperature from the tropical one (32 minus 18).' } },
 
           { id: 's3ct-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nếu đến thăm một vùng đới lạnh vào mùa đông (rất lạnh, dưới 0 °C, có tuyết), con nên chọn trang phục nào?', en: 'If visiting a polar region in winter (below 0 °C with snow), what should you wear?' },

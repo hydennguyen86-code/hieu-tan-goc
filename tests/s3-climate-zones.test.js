@@ -550,7 +550,7 @@ test('grade 3: decimals use a comma in Vietnamese and a point in English (no 23.
 /* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 27): câu s3-cz-apply-temperate (bước 6).
  * Hình: bốn ô mùa của cùng một cây; không tên đới, không gấu trắng, không chim cánh cụt, không quả địa cầu. */
 test('nguồn mở đợt 3: four clear seasons with a snowy winter and a warm summer is the temperate zone; the picture names no zone', () => {
-  assert.equal(L.version, 7);
+  assert.equal(L.version, 8);
   const A = L.steps.apply.questions;
   const q = A.filter((x) => x.id === 's3-cz-apply-temperate')[0];
   assert.ok(q && q.kind === 'real-world');
@@ -571,4 +571,26 @@ test('nguồn mở đợt 3: four clear seasons with a snowy winter and a warm s
   assert.equal(placed(svg, PENGUIN).length, 0); assert.equal(placed(svg, BEAR).length, 0);
   assert.ok(!svg.includes('stroke="' + C.rim + '"'), 'no globe drawn');
   tags(svg, 'text').forEach((t) => { if (attr(t, 'class') !== 'en') assert.ok(+attr(t, 'font-size') >= 22, t); });
+});
+
+test('luật 91: chữ trong các ô SVG không tràn chiều rộng khung', () => {
+  const num = (t, k) => { const m2 = new RegExp(k + '="([\\d.]+)"').exec(t); return m2 ? parseFloat(m2[1]) : null; };
+  allSvgs().forEach(({ p, svg }) => {
+    const rs = (svg.match(/<rect\b[^>]*>/g) || []).map((t) => ({
+      x: num(t, 'x') || 0, y: num(t, 'y') || 0, w: num(t, 'width') || 0, h: num(t, 'height') || 0
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 390);
+    const re = /<text\b([^>]*)>([^<]*)<\/text>/g;
+    let m2;
+    while ((m2 = re.exec(svg)) !== null) {
+      const attrs = m2[1], content = m2[2].trim();
+      if (!content) continue;
+      const x = num(attrs, 'x'), y = num(attrs, 'y'), fs = num(attrs, 'font-size') || 18;
+      if (x === null || y === null) continue;
+      const box = rs.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 8)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!box) continue;
+      const est = content.length * 0.55 * fs;
+      assert.ok(est < box.w - 16, `${p}: "${content}" (${est.toFixed(1)}px) >= ${box.w - 16}px`);
+    }
+  });
 });

@@ -49,7 +49,7 @@
     '<rect x="30" y="92" width="100" height="46" rx="22" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>' +
     '<rect x="300" y="132" width="40" height="40" rx="3" fill="#475569" stroke="#1e293b" stroke-width="3"/>' +
     T(88, 224, 'Gối bông', 'Pillow', { size: 22, weight: 800, fill: INK }) + T(88, 286, '300 g', '300 g', { size: 24, weight: 800, fill: '#be185d' }) +
-    T(312, 224, 'Cục sắt', 'Iron block', { size: 22, weight: 800, fill: INK }) + T(312, 286, '800 g', '800 g', { size: 24, weight: 800, fill: '#334155' }) +
+    T(312, 224, 'Cục sắt', 'Iron block', { size: 22, weight: 800, fill: INK }) + T(312, 286, '900 g', '900 g', { size: 24, weight: 800, fill: '#334155' }) +
     '</svg>';
 
   /* Figure 4: thermometer with three landmarks */
@@ -147,22 +147,22 @@
   var picTwo = pic(eraser(30, 30 + 41 * 6.4, 22, 36) + T(120, 48, '≈ 4 cm', '≈ 4 cm', { size: 22, weight: 800, fill: INK }) +
     eraser(30, 30 + 48 * 6.4, 70, 36, '#f9a8d4') + T(120, 96, '≈ 4 cm', '≈ 4 cm', { size: 22, weight: 800, fill: INK }) +
     dashV((30 + 41 * 6.4).toFixed(1), 22, 118) + dashV((30 + 48 * 6.4).toFixed(1), 70, 118) + ruler(30, 118, 6.4, 0, 50, false, 34) +
-    T(382, 82, '≠', '≠', { size: 44, weight: 800, fill: RED }));
+    T(376, 82, '?', '?', { size: 38, weight: 800, fill: RED }));
   var picSplit = pic(bracket(50, 80, 40) + T(65, 28, '1 mm', '1 mm', { size: 22, weight: 800, fill: BLUE }) + ruler(50, 52, 30, 0, 10, true, 50) +
     '<rect x="51" y="53" width="28" height="22" fill="#7dd3fc" opacity="0.6"/>' + T(200, 198, '1 cm = 10 mm', '1 cm = 10 mm', BIG));
   var picRead42 = pic('<path d="M40 46H226Q232 46 232 52V76Q232 82 226 82H40L46 73L40 64L46 55Z" fill="#fb7185" stroke="#7f1d1d" stroke-width="3"/>' + dashV(232, 46, 98) + dashV(200, 36, 98, BLUE) + bracket(200, 232, 32) +
     T(216, 24, '2 mm', '2 mm', { size: 22, weight: 800, fill: BLUE }) + ruler(40, 98, 16, 30, 50, true, 40) +
     T(200, 208, '4 cm + 2 mm = 42 mm', '4 cm + 2 mm = 42 mm', { size: 24, weight: 800, fill: DPURPLE }));
   var picZero = pic(T(200, 32, 'bắt đầu ở vạch 1', 'starts at the 1 mark', { size: 22, weight: 800, fill: RED }) +
-    pencil(100, 340, 62, 30) + dashV(100, 62, 104) + dashV(340, 62, 104) + ruler(40, 104, 6, 0, 50, false, 34) +
-    '<circle cx="100" cy="155" r="15" fill="none" stroke="' + RED + '" stroke-width="3"/><circle cx="340" cy="155" r="15" fill="none" stroke="' + RED + '" stroke-width="3"/>' +
-    T(200, 210, '5 − 1 = 4 cm', '5 − 1 = 4 cm', { size: 26, weight: 800, fill: GREEN }));
+    pencil(90, 365, 62, 30) + dashV(90, 62, 104) + dashV(365, 62, 104) + ruler(35, 104, 5.5, 0, 60, false, 34) +
+    '<circle cx="90" cy="155" r="15" fill="none" stroke="' + RED + '" stroke-width="3"/><circle cx="365" cy="155" r="15" fill="none" stroke="' + RED + '" stroke-width="3"/>' +
+    T(200, 210, '6 − 1 = 5 cm', '6 − 1 = 5 cm', { size: 26, weight: 800, fill: GREEN }));
 
   /* why · chain 2: grams and kilograms */
   var picSweets = pic(candyBag(120, 104, 1.2) + T(300, 100, '≈ 100 g', '≈ 100 g', { size: 34, weight: 800, fill: '#9d174d' }) +
     T(300, 152, 'nhẹ', 'light', { size: 24, weight: 800, fill: INK }));
-  var picRice = pic(sack(110, 120, 1.05) + T(110, 150, '5 kg', '5 kg', { size: 30, weight: 800, fill: '#92400e' }) +
-    T(290, 96, '= 5 000 g', '= 5,000 g', { size: 34, weight: 800, fill: RED }) + T(290, 148, 'số dài quá!', 'too long!', { size: 22, weight: 800, fill: INK }));
+  var picRice = pic(sack(110, 120, 1.05) + T(110, 150, '3 kg', '3 kg', { size: 30, weight: 800, fill: '#92400e' }) +
+    T(290, 96, '= 3 000 g', '= 3,000 g', { size: 34, weight: 800, fill: RED }) + T(290, 148, 'số dài quá!', 'too long!', { size: 22, weight: 800, fill: INK }));
   var picKg = pic(kgBalance(true) + T(320, 150, '10 × 100 g', '10 × 100 g', { size: 22, weight: 800, fill: INK }) +
     T(200, 208, '1 kg = 1 000 g', '1 kg = 1,000 g', { size: 26, weight: 800, fill: GREEN }));
   var picPick = pic('<line x1="200" y1="24" x2="200" y2="196" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>' +
@@ -252,7 +252,7 @@
 
   KL.registerLesson({
     id: 'm3-measure',
-    version: 8,
+    version: 9,
     minutes: 25,
     summary: q('Hai cục tẩy đều “khoảng 4 cm” mà vẫn khác nhau. Con sẽ chọn đúng đơn vị: mm, cm, g, kg, ml, lít, °C.', 'Two erasers are both “about 4 cm” yet different. Pick the right unit: mm, cm, g, kg, ml, litre, °C.'),
 
@@ -332,13 +332,13 @@
             ],
             explain: q('Muốn đổi cm sang mm, con nhân với 10 rồi cộng thêm phần mm lẻ.', 'cm to mm: multiply by 10, then add the extra mm.') } },
           { type: 'figure', svg: picZero,
-            alt: q('Cây bút chì đặt từ vạch 1 đến vạch 5. Bút dài 5 − 1 = 4 cm.', 'A pencil lies from the 1 mark to the 5 mark. It is 5 − 1 = 4 cm long.') },
+            alt: q('Cây bút chì đặt từ vạch 1 đến vạch 6. Bút dài 6 − 1 = 5 cm.', 'A pencil lies from the 1 mark to the 6 mark. It is 6 − 1 = 5 cm long.') },
           { type: 'callout', kind: 'myth', text: q('**“Luôn đọc số ở đầu kia của vật.”** Không đúng! Vật bắt đầu ở vạch 1 cm thì số đó thừa 10 mm. Đặt vật đúng vạch 0 nhé.', '**“Always read the number at the far end.”** Not true! If the object starts at 1 cm, that number is 10 mm too big. Start the object at 0.') },
           { type: 'chain', title: q('Vì sao có cả gam và ki-lô-gam?', 'Why do we have both grams and kilograms?'), items: [
             { svg: picSweets, alt: q('Một gói kẹo nhẹ, khoảng 100 g.', 'A light bag of sweets, about 100 g.'),
               text: q('Gói kẹo nhẹ, khoảng 100 g. Đo bằng gam là vừa.', 'A bag of sweets is light, about 100 g. Grams fit well.') },
-            { svg: picRice, alt: q('Bao gạo 5 kg. Viết ra gam là 5 000 g, số dài quá.', 'A 5 kg bag of rice. In grams it is 5,000 g, a long number.'),
-              text: q('Bao gạo 5 kg. Viết ra gam là 5 000 g: số dài quá!', 'A bag of rice is 5 kg. In grams that is 5,000 g: too long!') },
+            { svg: picRice, alt: q('Bao gạo 3 kg. Viết ra gam là 3 000 g, số dài quá.', 'A 3 kg bag of rice. In grams it is 3,000 g, a long number.'),
+              text: q('Bao gạo 3 kg. Viết ra gam là 3 000 g: số dài quá!', 'A bag of rice is 3 kg. In grams that is 3,000 g: too long!') },
             { svg: picKg, alt: q('Cân đĩa thăng bằng: quả cân 1 kg ở một bên, 10 quả cân 100 g ở bên kia. 1 kg = 1 000 g.', 'A level pan balance: a 1 kg weight on one side, ten 100 g weights on the other. 1 kg = 1,000 g.'),
               text: q('Vật nặng dùng đơn vị lớn hơn: 1 kg = 1 000 g.', 'Heavy things use a bigger unit: 1 kg = 1,000 g.') },
             { svg: picPick, alt: q('Gói kẹo đi với gam. Bao gạo đi với ki-lô-gam.', 'Sweets go with grams. Rice goes with kilograms.'),
@@ -353,7 +353,7 @@
             ],
             explain: q('Muốn đổi kg sang g, con nhân với 1 000.', 'kg to g: multiply by 1,000.') } },
           { type: 'figure', svg: figPillow,
-            alt: q('Cân đĩa nghiêng. Cục sắt nhỏ nặng 800 g ở đĩa phải chúi xuống, gối bông to nặng 300 g ở đĩa trái bay lên. Đây là số minh hoạ.', 'A tilted balance: the small iron block of 800 g on the right sinks, the big pillow of 300 g on the left rises. Illustrative numbers.'),
+            alt: q('Cân đĩa nghiêng. Cục sắt nhỏ nặng 900 g ở đĩa phải chúi xuống, gối bông to nặng 300 g ở đĩa trái bay lên. Đây là số minh hoạ.', 'A tilted balance: the small iron block of 900 g on the right sinks, the big pillow of 300 g on the left rises. Illustrative numbers.'),
             caption: q('To không có nghĩa là nặng.', 'Big does not mean heavy.') },
           { type: 'callout', kind: 'myth', text: q('**“Vật to hơn thì nặng hơn.”** Không đúng! Gối bông to mà nhẹ. Cục sắt nhỏ mà nặng. Muốn biết phải cân.', '**“A bigger thing is heavier.”** Not true! A big pillow can be light. A small iron block can be heavy. To find out, weigh it.') },
           { type: 'chain', title: q('Vì sao có mi-li-lít và lít?', 'Why do we have millilitres and litres?'), items: [
@@ -393,7 +393,7 @@
             text: q('Đồ nhỏ thì dùng đơn vị nhỏ.', 'Small things need a small unit.') },
           { svg: picConvert, alt: q('1 cm = 10 mm. 1 kg = 1 000 g. 1 lít = 1 000 ml.', '1 cm = 10 mm. 1 kg = 1,000 g. 1 litre = 1,000 ml.'),
             text: q('Nhớ ba phép đổi này.', 'Remember these three.') },
-          { svg: picZero, alt: q('Bút đặt từ vạch 1 đến vạch 5: dài 4 cm.', 'A pencil from the 1 mark to the 5 mark: 4 cm long.'),
+          { svg: picZero, alt: q('Bút đặt từ vạch 1 đến vạch 6: dài 5 cm.', 'A pencil from the 1 mark to the 6 mark: 5 cm long.'),
             text: q('Đo từ vạch 0, hoặc trừ vạch đầu.', 'Start at 0, or take away the start mark.') },
           { svg: picPillowS, alt: q('Cân đĩa: gối to nhẹ bay lên, cục sắt nhỏ nặng chúi xuống.', 'A balance: the big light pillow goes up, the small heavy iron goes down.'),
             text: q('To chưa chắc nặng. Muốn biết, phải cân.', 'Big is not always heavy. Weigh it.') },
@@ -435,9 +435,9 @@
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu con đo hạt gạo dài 7 mm bằng thước chỉ có vạch cm thì sao?', 'What if you measure a 7 mm rice grain with a ruler that has cm marks only?'),
             options: [
-              { text: q('Chỉ nói được “chưa tới 1 cm”', 'You can only say “less than 1 cm”'), correct: true, feedback: q('Đúng! Thước cm không có vạch nhỏ để đọc 7 mm.', 'Yes! A cm ruler has no small marks to read 7 mm.') },
-              { text: q('Đo được đúng 7 cm', 'You measure exactly 7 cm'), feedback: q('7 cm là 70 mm, dài hơn hạt gạo rất nhiều.', '7 cm is 70 mm, far longer than a rice grain.') },
-              { text: q('Đo được đúng 1 cm', 'You measure exactly 1 cm'), feedback: q('Hạt gạo ngắn hơn 10 mm nên chưa tới 1 cm.', 'The grain is under 10 mm, so it is less than 1 cm.') }
+              { text: q('Chỉ biết chưa tới 1 cm', 'You only know: it is under 1 cm'), correct: true, feedback: q('Đúng! Thước cm không có vạch nhỏ để đọc 7 mm.', 'Yes! A cm ruler has no small marks to read 7 mm.') },
+              { text: q('Đo ra đúng 7 cm luôn', 'Measure it as exactly 7 cm'), feedback: q('7 cm là 70 mm, dài hơn hạt gạo rất nhiều.', '7 cm is 70 mm, far longer than a rice grain.') },
+              { text: q('Đo ra đúng 1 cm luôn', 'Measure it as exactly 1 cm'), feedback: q('Hạt gạo ngắn hơn 10 mm nên chưa tới 1 cm.', 'The grain is under 10 mm, so it is less than 1 cm.') }
             ],
             explain: q('Vật nhỏ cần thước có vạch mm.', 'A small thing needs a ruler with mm marks.') },
 
@@ -446,8 +446,8 @@
             figure: { svg: picUnitSwap, alt: q('Thìa thuốc ho ghi đơn vị ml có mũi tên đổi sang can dầu ăn lớn ghi dấu hỏi đơn vị.', 'A spoon of medicine marked ml with an arrow switching to a big oil can marked with a question mark.') },
             options: [
               { text: q('lít', 'litre'), correct: true, feedback: q('Đúng rồi. Can dầu ăn chứa nhiều chất lỏng nên dùng lít cho gọn, vì 1 lít = 1 000 ml.', 'Right. A big oil can holds a lot of liquid, so litres keep the number short since 1 litre = 1 000 ml.') },
-              { text: q('kg', 'kg'), feedback: q('Chưa đúng. Ki-lô-gam dùng để đo khối lượng nặng nhẹ, còn lượng chất lỏng trong can đo bằng lít.', 'Not yet. Kilograms measure mass, while the amount of liquid in a can is measured in litres.') },
-              { text: q('mm', 'mm'), feedback: q('Chưa đúng. Mi-li-mét dùng để đo độ dài rất nhỏ, không dùng để đo lượng chất lỏng trong can.', 'Not yet. Millimetres measure tiny lengths, not the amount of liquid inside a can.') }
+              { text: q('kg', 'kilogram'), feedback: q('Chưa đúng. Ki-lô-gam dùng để đo khối lượng nặng nhẹ, còn lượng chất lỏng trong can đo bằng lít.', 'Not yet. Kilograms measure mass, while the amount of liquid in a can is measured in litres.') },
+              { text: q('mm', 'millimetre'), feedback: q('Chưa đúng. Mi-li-mét dùng để đo độ dài rất nhỏ, không dùng để đo lượng chất lỏng trong can.', 'Not yet. Millimetres measure tiny lengths, not the amount of liquid inside a can.') }
             ],
             explain: q('Đổi từ vật chứa rất ít sang vật chứa rất nhiều nước hay dầu, con đổi từ ml sang lít cho gọn.', 'Switching from a tiny amount of liquid to a large can means switching from ml to litres.') },
 
@@ -482,7 +482,7 @@
             explain: q('800 g, 1 000 g, 1 100 g, 2 000 g. Đổi về cùng đơn vị rồi so sánh.', '800 g, 1,000 g, 1,100 g, 2,000 g. Change to the same unit, then compare.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 398\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân với đổi đơn vị cm sang mm\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"166\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><text x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">1 cm = 10 mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"82\" font-size=\"24\">Mỗi cm gồm 10 vạch mm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"19\">Each cm has 10 mm marks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"139\" font-size=\"22\">Đổi đơn vị lớn sang bé</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"18\">Larger unit to smaller unit</text></g><path d=\"M200,186 L200,214 M193,205 L200,214 L207,205\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"220\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"254\" font-size=\"22\">Bài trước: Phép nhân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"18\">Earlier: Multiplication</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"311\" font-size=\"24\">5 × 10 = 50 mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"343\" font-size=\"22\">Nhân số cm với 10</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"18\">Multiply cm by 10</text></g></svg>", alt: {"vi":"Vì 1 cm bằng 10 mm nên đổi 5 cm sang mm bằng phép nhân 5 × 10.","en":"Since 1 cm equals 10 mm, convert 5 cm to mm by multiplying 5 × 10."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 398\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân với đổi đơn vị cm sang mm\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"166\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><text x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">1 cm = 10 mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"82\" font-size=\"24\">Mỗi cm gồm 10 vạch mm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"19\">Each cm has 10 mm marks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"139\" font-size=\"22\">Đổi đơn vị lớn sang bé</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"18\">Larger unit to smaller unit</text></g><path d=\"M200,186 L200,214 M193,205 L200,214 L207,205\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"220\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"254\" font-size=\"22\">Bài trước: Phép nhân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"18\">Earlier: Multiplication</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"311\" font-size=\"24\">5 cm = ? mm</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"343\" font-size=\"22\">Chọn phép tính phù hợp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"18\">Pick the right operation</text></g></svg>", alt: {"vi":"Vì 1 cm bằng 10 mm, sơ đồ hỏi phép tính đổi 5 cm sang mm.","en":"Since 1 cm equals 10 mm, the diagram asks how to convert 5 cm to mm."} },
             prompt: q('Đổi 5 cm sang mm. Phép tính nào đúng?', 'Change 5 cm to mm. Which sum is right?'),
             options: [
               { text: q('5 × 10', '5 × 10'), correct: true, feedback: q('Đúng! Giống bài phép nhân, 5 nhóm, mỗi nhóm 10 mm, được 50 mm.', 'Yes! Like the multiplication lesson: 5 groups of 10 mm make 50 mm.') },
@@ -608,7 +608,7 @@
    }
   },
   "a-balance": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"56\" y1=\"138\" x2=\"344\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"200,138 182,188 218,188\" fill=\"#d97706\"/><rect x=\"64\" y=\"72\" width=\"82\" height=\"62\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"105\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">? g</text><rect x=\"220\" y=\"82\" width=\"46\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"243\" y=\"115\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">500</text><rect x=\"270\" y=\"92\" width=\"42\" height=\"42\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"291\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">200</text><rect x=\"316\" y=\"98\" width=\"40\" height=\"36\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"336\" y=\"122\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">100</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"28\" y1=\"138\" x2=\"372\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"200,138 182,188 218,188\" fill=\"#d97706\"/><rect x=\"64\" y=\"72\" width=\"82\" height=\"62\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"105\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">? g</text><rect x=\"204\" y=\"82\" width=\"56\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"232\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">500</text><rect x=\"264\" y=\"92\" width=\"52\" height=\"42\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">200</text><rect x=\"320\" y=\"98\" width=\"50\" height=\"36\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><text x=\"345\" y=\"122\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">100</text></svg>",
    "alt": {
     "vi": "Cân thăng bằng: trái túi ? g, phải 500 g, 200 g, 100 g",
     "en": "Balanced scale: left bag ? g, right 500 g, 200 g, 100 g"
@@ -652,14 +652,14 @@
  },
  "cards": {
   "kg-g": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><line x1=\"60\" y1=\"126\" x2=\"340\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"200,126 184,162 216,162\" fill=\"#16a34a\"/><rect x=\"70\" y=\"62\" width=\"84\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"112\" y=\"100\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 kg</text><rect x=\"238\" y=\"62\" width=\"98\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"287\" y=\"100\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 000 g</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 kg = 1 000 g</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><line x1=\"60\" y1=\"126\" x2=\"340\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"4\"/><polygon points=\"200,126 184,162 216,162\" fill=\"#16a34a\"/><rect x=\"70\" y=\"62\" width=\"84\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"112\" y=\"100\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 kg</text><rect x=\"232\" y=\"62\" width=\"110\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"287\" y=\"100\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 000 g</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 kg = 1 000 g</text></svg>",
    "alt": {
     "vi": "Cân thăng bằng 1 kg = 1 000 g",
     "en": "Balanced scale 1 kg = 1 000 g"
    }
   },
   "l-ml": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"60\" y=\"42\" width=\"90\" height=\"124\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"104\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">1 lít</text><text class=\"en\" x=\"105\" y=\"133\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">1 litre</text></g><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"238\" y=\"68\" width=\"128\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"302\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 000 ml</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"52\" y=\"42\" width=\"106\" height=\"124\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"104\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">1 lít</text><text class=\"en\" x=\"105\" y=\"133\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">1 litre</text></g><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"238\" y=\"68\" width=\"128\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><text x=\"302\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1 000 ml</text></svg>",
    "alt": {
     "vi": "Bình 1 lít bằng 1 000 ml",
     "en": "1 litre jug equals 1 000 ml"
@@ -704,7 +704,7 @@
    "en": "Only add or subtract measurements after converting them to the same unit."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"30\" y=\"56\" width=\"102\" height=\"106\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"81\" y=\"116\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">1 kg</text><line x1=\"140\" y1=\"108\" x2=\"178\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"186,108 178,111.6 178,104.4\" fill=\"#ea580c\"/><rect x=\"194\" y=\"72\" width=\"92\" height=\"74\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"240\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 300 g</text><circle cx=\"344\" cy=\"108\" r=\"26\" fill=\"#ea580c\"/><text x=\"344\" y=\"118\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"30\" y=\"56\" width=\"102\" height=\"106\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"81\" y=\"116\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">1 kg</text><line x1=\"140\" y1=\"108\" x2=\"178\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"186,108 178,111.6 178,104.4\" fill=\"#ea580c\"/><rect x=\"194\" y=\"72\" width=\"92\" height=\"74\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"240\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">−300 g</text><circle cx=\"344\" cy=\"108\" r=\"26\" fill=\"#ea580c\"/><text x=\"344\" y=\"118\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Túi đường 1 kg lấy ra 300 g hỏi còn mấy gam",
     "en": "1 kg sugar bag minus 300 g asking grams left"
