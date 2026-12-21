@@ -268,7 +268,7 @@ test('pictures draw exactly the pens, notebooks and boxes their words count', ()
   assert.ok(cmp.includes('>8 000<') && cmp.includes('>10 000<'));
   const [l1, , l3] = chain('Phép tính cùng loại');
   assert.ok(/data-from="0" data-to="2"/.test(l1.svg) && /data-from="0" data-to="2"/.test(l3.svg), 'left part boxed first');
-  assert.ok(l3.svg.includes('>18 000<'));
+  assert.ok(l3.svg.includes('>45 000<'));
   const shop = steps.apply.figure.svg;
   deq([count(shop, 'ruler'), count(shop, 'pen')], [1, 1]);
   // every number in a picture line is space-grouped and none is drawn below 22 in a 400-wide card
@@ -339,7 +339,7 @@ test('bilingual text: English without Vietnamese marks, numbers space-grouped an
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3, idea only; see docs/spec-lop3/m3-expressions.md). */
 test('nguồn mở đợt 3: segment diagrams to scale, two children, answers recomputed', () => {
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   const segs = (svg) => Array.from(svg.matchAll(/class="seg" data-value="(\d+)" x="[^"]+" y="[^"]+" width="([\d.]+)"/g), (m) => [+m[1], +m[2]]);
   const bar = steps.why.blocks.find((b) => b.type === 'figure' && b.svg.includes('class="seg"'));
   deq(segs(bar.svg).map(([v]) => v), [2000, 3000, 3000]);
@@ -356,4 +356,35 @@ test('nguồn mở đợt 3: segment diagrams to scale, two children, answers re
   assert.equal(snacks.options.find((o) => o.correct).text.vi, '10 000 + 4 000 × 3');
   assert.match(snacks.explain.vi, /= 22 000 đồng/); assert.equal(10000 + 4000 * 3, 22000);
   assert.ok(!/22 000/.test(snacks.figure.svg), 'the picture does not show the total');
+});
+
+test('luật 91: mọi chữ nằm trong ô chữ nhật SVG đều vừa bề rộng ô', () => {
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push({ p, svg: v.svg });
+    Object.keys(v).forEach((k) => walk(v[k], p + '.' + k));
+  })(lesson, 'lesson');
+  assert.ok(svgs.length > 0);
+  const num = (tag, k) => { const mm = tag.match(new RegExp(k + '="([\\d.]+)"')); return mm ? +mm[1] : null; };
+  const bad = [];
+  svgs.forEach(({ p, svg }) => {
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((x) => ({
+      x: num(x[0], 'x') || 0, y: num(x[0], 'y') || 0, w: num(x[0], 'width') || 0, h: num(x[0], 'height') || 0,
+      fill: (x[0].match(/fill="([^"]+)"/) || [])[1] || ''
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 380 && r.fill !== 'none');
+    [...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].forEach((x) => {
+      const attrs = x[1], txt = x[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) return;
+      const tx = num(attrs, 'x'), ty = num(attrs, 'y'), fs = num(attrs, 'font-size');
+      if (tx === null || ty === null || fs === null) return;
+      const isEn = /\bclass="[^"]*\ben\b/.test(attrs);
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!box) return;
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) bad.push(p + ': "' + txt + '" est=' + est.toFixed(1) + ' >= ' + (box.w - 16));
+    });
+  });
+  assert.deepEqual(bad, [], bad.join('\n'));
 });

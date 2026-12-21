@@ -35,7 +35,7 @@ const allQuestions = [].concat(
 test('bài qua validator mà không cảnh báo nào', () => {
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.deepEqual(env.warnings, [], 'no registration warnings');
-  assert.equal(lesson.version, 7, 'rà 05/12: bỏ L, C (version 2); 06/12: thêm câu biến thể đọc đồng hồ (version 3); 06/12: nâng cỡ chữ lớp 3 (version 4); 06/12: sơ đồ nối kiến thức (version 5)');
+  assert.equal(lesson.version, 8, 'nâng cấp NC-NEON-02: sửa luật 43, lộ đáp án, cân phương án (version 8)');
   assert.equal(lesson.owner, 'Qoder-dot9');
 });
 
@@ -462,4 +462,35 @@ test('rà 05/12: hình IX vẽ đúng 10 que (một que bị gạch), p-sum và 
   const err = KL.lessons[ID].steps.practice.questions.find((x) => x.id === 'p-error');
   assert.equal(m.toNumber('VIIII'), 9, 'VIIII là 9, nên phản hồi phải nói 9 chứ không phải 8');
   assert.match(err.options[2].feedback.vi, /9/);
+});
+
+test('luật 91: mọi chữ nằm trong ô chữ nhật SVG đều vừa bề rộng ô', () => {
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push({ p, svg: v.svg });
+    Object.keys(v).forEach((k) => walk(v[k], p + '.' + k));
+  })(lesson, 'lesson');
+  assert.ok(svgs.length > 0);
+  const num = (tag, k) => { const mm = tag.match(new RegExp(k + '="([\\d.]+)"')); return mm ? +mm[1] : null; };
+  const bad = [];
+  svgs.forEach(({ p, svg }) => {
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((x) => ({
+      x: num(x[0], 'x') || 0, y: num(x[0], 'y') || 0, w: num(x[0], 'width') || 0, h: num(x[0], 'height') || 0,
+      fill: (x[0].match(/fill="([^"]+)"/) || [])[1] || ''
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 380 && r.fill !== 'none');
+    [...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].forEach((x) => {
+      const attrs = x[1], txt = x[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) return;
+      const tx = num(attrs, 'x'), ty = num(attrs, 'y'), fs = num(attrs, 'font-size');
+      if (tx === null || ty === null || fs === null) return;
+      const isEn = /\bclass="[^"]*\ben\b/.test(attrs);
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!box) return;
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) bad.push(p + ': "' + txt + '" est=' + est.toFixed(1) + ' >= ' + (box.w - 16));
+    });
+  });
+  assert.deepEqual(bad, [], bad.join('\n'));
 });
