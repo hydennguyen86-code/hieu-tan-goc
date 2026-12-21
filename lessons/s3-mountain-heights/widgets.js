@@ -9,7 +9,7 @@
     hill:     { vi: 'Đồi gần trường (giả sử)', en: 'School hill (assumed)', h: 140,  color: '#15803d', kind: 'hill' },
     baden:    { vi: 'Núi Bà Đen',              en: 'Ba Den Mtn',            h: 986,  color: '#c2410c', kind: 'mountain' },
     bavi:     { vi: 'Núi Ba Vì',               en: 'Ba Vi Mtn',             h: 1296, color: '#1d4ed8', kind: 'mountain' },
-    fansipan: { vi: 'Phan-xi-păng',            en: 'Fansipan',              h: 3143, color: '#6d28d9', kind: 'mountain' }
+    fansipan: { vi: 'Phan-xi-păng',            en: 'Fansipan',              h: 3147, color: '#6d28d9', kind: 'mountain' }
   };
   var IDS = ['hill', 'baden', 'bavi', 'fansipan'];
 
@@ -27,7 +27,7 @@
       return Math.round(n / 100) * 100;
     },
     check: function (task, answer) {
-      if (task === 'check-order') return String(answer) === 'hill,baden,bavi,fansipan';
+      if (task === 'check-order') return String(answer) === 'fansipan,bavi,baden,hill';
       if (task === 'check-round') return Number(answer) === 1000;
       return false;
     }
@@ -91,10 +91,10 @@
       })(IDS[i]);
     }
 
-    var q1 = ui.h('div', { class: 'kl-q' }, [ui.bi({ vi: '1) Xếp 4 địa điểm từ THẤP đến CAO:', en: '1) Order all 4 places LOWEST to HIGHEST:' }, 'span')]);
+    var q1 = ui.h('div', { class: 'kl-q' }, [ui.bi({ vi: '1) Xếp 4 địa điểm từ CAO đến THẤP:', en: '1) Order all 4 places HIGHEST to LOWEST:' }, 'span')]);
     var q1Opts = [
-      { v: 'hill,baden,bavi,fansipan', vi: 'Đồi → Bà Đen → Ba Vì → Phan-xi-păng', en: 'Hill → Ba Den → Ba Vi → Fansipan' },
-      { v: 'hill,bavi,baden,fansipan', vi: 'Đồi → Ba Vì → Bà Đen → Phan-xi-păng', en: 'Hill → Ba Vi → Ba Den → Fansipan' }
+      { v: 'fansipan,bavi,baden,hill', vi: 'Phan-xi-păng > Ba Vì > Bà Đen > Đồi', en: 'Fansipan > Ba Vi > Ba Den > Hill' },
+      { v: 'fansipan,baden,bavi,hill', vi: 'Phan-xi-păng > Bà Đen > Ba Vì > Đồi', en: 'Fansipan > Ba Den > Ba Vi > Hill' }
     ];
     for (var a = 0; a < q1Opts.length; a++) {
       (function (opt) {
