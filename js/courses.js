@@ -41,7 +41,7 @@
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 7', en: 'Grade 7 biology' },
       chapters: [
         { title: { vi: 'Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật', en: 'Chapter VII · Metabolism and energy in living things' }, ids: ['b7-metabolism', 'b7-photosynthesis', 'b7-respiration', 'b7-water-nutrients', 'b7-sweat-refill', 'b7-meal-energy', 'b7-plant-transport', 'b7-leaf-water', 'b7-water-budget', 'b7-animal-exchange', 'b7-fish-tank'] },
-        { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses', 'b7-light-bend'] },
+        { title: { vi: 'Chương VIII · Cảm ứng ở sinh vật', en: 'Chapter VIII · Responses in living things' }, ids: ['b7-responses', 'b7-light-bend', 'b7-dog-bite', 'b7-sting-insects'] },
         { title: { vi: 'Chương IX · Sinh trưởng và phát triển ở sinh vật', en: 'Chapter IX · Growth and development' }, ids: ['b7-growth', 'b7-tree-rings', 'b7-height-chart', 'b7-seed-germination'] },
         { title: { vi: 'Chương X · Sinh sản ở sinh vật', en: 'Chapter X · Reproduction' }, ids: ['b7-reproduction', 'b7-egg-incubator', 'b7-dragonfruit-lights', 'b7-cutting-roots', 'b7-whole-body'] }
       ] },
