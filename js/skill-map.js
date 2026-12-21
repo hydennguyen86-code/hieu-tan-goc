@@ -1025,6 +1025,12 @@
     S('m5-au-apply', 'm5-area-units', 'vận dụng đơn vị diện tích vào ruộng, sân bóng và địa lí', 'applying area units to fields, pitches and districts', 'a-field a-fence a-pitch a-district'),
     S('m5-sc-real', 'm5-map-scale', 'từ tỉ lệ bản đồ tính độ dài thật và tìm lại tỉ lệ bị mất', 'using a map scale to find real distances and recover a missing scale', 'm5sc-c1 m5sc-c2 m5sc-p1 m5sc-p2 m5sc-p4 m5sc-a1 m5sc-a4'),
     S('m5-sc-draw', 'm5-map-scale', 'đổi độ dài thật ra độ dài trên giấy và chọn tỉ lệ cho bản đồ vừa trang', 'turning real lengths into map lengths and choosing a scale that fits the page', 'm5sc-p3 m5sc-a2 m5sc-a3'),
+    S('m5-dr-solve', 'm5-difference-ratio', 'vẽ sơ đồ, tìm hiệu số phần, giá trị 1 phần rồi tìm hai số khi biết hiệu và tỉ số', 'drawing a bar model, finding the gap in parts, one part and both numbers from difference and ratio', 'm5dr-c1 m5dr-p1 m5dr-p2 m5dr-p4 m5dr-p5'),
+    S('m5-dr-apply', 'm5-difference-ratio', 'vận dụng hiệu và tỉ số vào tiền tiết kiệm, tuổi, thùng nước và thử lại cả hai điều kiện', 'using difference and ratio for savings, ages and water tanks, checking both conditions', 'm5dr-p3 m5dr-a1 m5dr-a2 m5dr-a3 m5dr-a4'),
+    S('m5-ca-keys', 'm5-calculator', 'bấm phím, sửa lỗi bấm, đọc kết quả thập phân và tìm số dư trên máy tính cầm tay', 'pressing keys, fixing typos, reading decimal results and finding remainders on a calculator', 'm5ca-c1 m5ca-c2 m5ca-p2 m5ca-p3 m5ca-a2 m5ca-a4'),
+    S('m5-ca-check', 'm5-calculator', 'ước lượng để kiểm kết quả trên màn hình máy tính và phát hiện bấm nhầm', 'estimating to check a calculator result and spot a wrong keypress', 'm5ca-p1 m5ca-p4 m5ca-a1 m5ca-a3'),
+    S('m5-tc-mul', 'm5-time-calc', 'nhân số đo thời gian với một số và đổi theo mốc 60 phút, 24 giờ', 'multiplying a time measure by a number and regrouping by 60 minutes or 24 hours', 'm5tc-c1 m5tc-p1 m5tc-p2 m5tc-p4 m5tc-a1 m5tc-a2'),
+    S('m5-tc-div', 'm5-time-calc', 'chia số đo thời gian cho một số, đổi phần dư ra đơn vị nhỏ rồi chia tiếp', 'dividing a time measure by a number, converting leftovers to the smaller unit', 'm5tc-c2 m5tc-p3 m5tc-p5 m5tc-a3'),
     S('m5-sp-calc', 'm5-speed', 'công thức vận tốc v = s : t và đổi đơn vị đo', 'speed formula v = s / t and unit conversion', 'check-speed double units time m5-sp-whatif-less-time m5-sp-apply-compare'),
     S('m5-sp-motion', 'm5-speed', 'bài toán chuyển động cùng chiều và ngược chiều', 'meeting and catching-up motion problems', 'hours meet catch')
   ];

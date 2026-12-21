@@ -35,7 +35,7 @@ function freePort() {
 
     // 1. Default (no flag) stays B7a (331 lessons loaded)
     const defCount = await page.evaluate(() => Object.keys(KL.lessons).length);
-    assert.equal(defCount, 371, 'default B7a must keep all 371 lessons loaded');
+    assert.equal(defCount, 374, 'default B7a must keep all 374 lessons loaded');
 
     // 2. ?load=lazy on file:// -> 0 lessons loaded at boot
     await page.goto('file://' + L.ROOT + '/index.html?load=lazy');
@@ -45,7 +45,7 @@ function freePort() {
       meta: Object.keys(KL.lessonMeta).length
     }));
     assert.equal(bootLazy.loaded, 0, '?load=lazy boot must load 0 lessons');
-    assert.equal(bootLazy.meta, 371);
+    assert.equal(bootLazy.meta, 374);
 
     // Home, Subject, Map, Parent must NOT load all 331 lessons
     await L.pickProfile(page, 'p3');
@@ -140,7 +140,7 @@ function freePort() {
     await page.goto('file://' + L.ROOT + '/index.html?load=eager');
     await page.waitForSelector('html[data-ready="1"]');
     const eagerRollback = await page.evaluate(() => Object.keys(KL.lessons).length);
-    assert.equal(eagerRollback, 371, '?load=eager must override kl-load=lazy and preload all 371 lessons');
+    assert.equal(eagerRollback, 374, '?load=eager must override kl-load=lazy and preload all 374 lessons');
     await page.evaluate(() => { localStorage.removeItem('kl-load'); });
 
     assert.deepEqual(errors, []);
