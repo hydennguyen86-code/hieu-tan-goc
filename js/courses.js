@@ -65,6 +65,8 @@
         { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-expressions', 'm4-flag-gaps'] },
         { title: { vi: 'Góc và đơn vị đo góc', en: 'Angles' }, ids: ['m4-angles'] },
         { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers', 'm4-compare-round'] },
+        { title: { vi: 'Phép cộng và phép trừ', en: 'Addition and subtraction' }, ids: ['m4-sum-difference'] },
+        { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-multiply-2digit', 'm4-divide-2digit'] },
         { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions'] }
       ] },
     { id: 'khoahoc4', grade: 4, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
