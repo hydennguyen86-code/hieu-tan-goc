@@ -50,7 +50,8 @@ test('the numbers quoted in the lesson', () => {
   // no two notes make 35 000 or 65 000
   const pairs = []; m.DENOMS.forEach((a) => m.DENOMS.forEach((b) => pairs.push(a + b)));
   assert.ok(!pairs.includes(35000) && !pairs.includes(65000));
-  assert.deepEqual(Array.from(m.fewest(23000)), [20000, 2000, 1000]);   // change given back in the figure
+  assert.deepEqual(Array.from(m.fewest(23000)), [20000, 2000, 1000]);   // change for a-change
+  assert.deepEqual(Array.from(m.fewest(16000)), [10000, 5000, 1000]);   // change given back in figChange
   assert.equal(m.status(50000, 27000).change, 23000);
   assert.equal(m.status(10000, 8000).change, 2000);
   assert.equal(m.status(30000, 15000 + 8000).change, 7000);
@@ -132,7 +133,7 @@ test('lesson has a numeric question, an order question and a classify question, 
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 2 Unit 6, idea only; see docs/spec-lop3/m3-money.md). */
 test('nguồn mở đợt 3: answers recomputed, notes drawn match the words, placed after the right questions', () => {
-  assert.equal(lesson.version, 8);
+  assert.equal(lesson.version, 9);
   const st = lesson.steps, all = st.practice.questions.concat(st.apply.questions), Q = (id) => all.find((x) => x.id === id);
   const right = (id) => Q(id).options.find((o) => o.correct).text.vi;
   const p = st.practice.questions.map((x) => x.id), a = st.apply.questions.map((x) => x.id);
@@ -149,4 +150,35 @@ test('nguồn mở đợt 3: answers recomputed, notes drawn match the words, pl
   assert.deepEqual(notes(Q('m3-mon-apply-group-notes').figure.svg), ['50 000', '10 000', '10 000', '5 000']);
   assert.equal(notes(Q('m3-mon-whatif-swap-note').figure.svg).filter((n) => n === '2 000').length, 4);
   all.filter((x) => x.id.startsWith('m3-mon-')).forEach((x) => assert.ok(!/\d \d{3}/.test(JSON.stringify(x.prompt.en) + JSON.stringify(x.options.map((o) => o.text.en))), x.id + ': English uses commas'));
+});
+
+test('luật 91: mọi chữ nằm trong ô chữ nhật SVG đều vừa bề rộng ô', () => {
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push({ p, svg: v.svg });
+    Object.keys(v).forEach((k) => walk(v[k], p + '.' + k));
+  })(lesson, 'lesson');
+  assert.ok(svgs.length > 0);
+  const num = (tag, k) => { const mm = tag.match(new RegExp(k + '="([\\d.]+)"')); return mm ? +mm[1] : null; };
+  const bad = [];
+  svgs.forEach(({ p, svg }) => {
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((x) => ({
+      x: num(x[0], 'x') || 0, y: num(x[0], 'y') || 0, w: num(x[0], 'width') || 0, h: num(x[0], 'height') || 0,
+      fill: (x[0].match(/fill="([^"]+)"/) || [])[1] || ''
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 380 && r.fill !== 'none');
+    [...svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)].forEach((x) => {
+      const attrs = x[1], txt = x[2].trim();
+      if (!txt) return;
+      const tx = num(attrs, 'x'), ty = num(attrs, 'y'), fs = num(attrs, 'font-size');
+      if (tx === null || ty === null || fs === null) return;
+      const isEn = /\bclass="[^"]*\ben\b/.test(attrs);
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!box) return;
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) bad.push(p + ': "' + txt + '" est=' + est.toFixed(1) + ' >= ' + (box.w - 16));
+    });
+  });
+  assert.deepEqual(bad, [], bad.join('\n'));
 });

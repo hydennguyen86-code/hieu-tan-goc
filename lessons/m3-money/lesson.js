@@ -14,7 +14,8 @@
   function box(x, y, w, h, fill, stroke, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 14) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
   /* a note: w x w/2 rectangle, inner frame, big number */
   function bill(x, y, w, den) {
-    var l = LOOK[den], h = w / 2, size = Math.max(22, Math.round(w * [0.30, 0.25, 0.21][Math.min(2, Math.max(0, sp(den).length - 5))]));
+    var l = LOOK[den], h = w / 2, txt = sp(den), fit = Math.floor((w * 0.86 - 17) / (txt.length * 0.55));
+    var size = Math.max(18, Math.min(fit, Math.round(w * [0.30, 0.25, 0.21][Math.min(2, Math.max(0, txt.length - 5))])));
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="7" fill="' + l.f + '" stroke="' + l.s + '" stroke-width="3"/>' +
       '<rect x="' + (x + w * 0.07) + '" y="' + (y + h * 0.14) + '" width="' + (w * 0.86) + '" height="' + (h * 0.72) + '" rx="4" fill="none" stroke="' + l.t + '" stroke-width="1.5" opacity="0.45"/>' +
       '<text x="' + (x + w / 2) + '" y="' + (y + h * 0.65) + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + l.t + '">' + sp(den) + '</text>';
@@ -23,7 +24,7 @@
   /* hook: 5 notes of 1 000 vs one note of 50 000 */
   var figHook = (function () {
     var s = '<svg viewBox="0 0 400 296" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="296" fill="#f8fafc"/>', i;
-    for (i = 0; i < 5; i++) s += bill(14 + (i % 3) * 68, 28 + Math.floor(i / 3) * 44, 62, 1000);
+    for (i = 0; i < 5; i++) s += bill(10 + (i % 3) * 73, 28 + Math.floor(i / 3) * 44, 70, 1000);
     s += T(110, 154, 'Nam: 5 tờ', 'Nam: 5 notes', { size: 22, weight: 800, fill: INK });
     s += bill(234, 42, 152, 50000);
     s += T(310, 154, 'Mai: 1 tờ', 'Mai: 1 note', { size: 22, weight: 800, fill: INK });
@@ -66,24 +67,24 @@
   function lbl(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: size || 22, weight: 800, fill: fill || INK }); }
 
   /* chain 1: why one 10 000 note is worth ten 1 000 notes */
-  var picTwo = pic(bill(60, 45, 120, 1000) + sign(200, 90, '+', 40) + bill(220, 45, 120, 1000) + eq(200, 170, '1 000 + 1 000 = 2 000'));
+  var picTwo = pic(grid(16, 46, 68, 1000, 5, 5, 7) + eq(200, 165, '5 × 1 000 = 5 000'));
   var picTenRow = pic(grid(16, 22, 68, 1000, 10, 5, 7) + eq(200, 165, '10 × 1 000 = 10 000'));
   var picStack = pic(stack(20, 18, 112, 1000, 10) + sign(207, 86, '=', 44) + bill(235, 40, 140, 10000) +
     lbl(99, 160, '10 tờ', '10 notes', 22) + lbl(305, 160, '1 tờ', '1 note', 22));
-  var picFifty = pic(grid(16, 16, 68, 10000, 5, 5, 7) + sign(200, 92, '=', 40) + bill(130, 106, 140, 50000) +
+  var picFifty = pic(grid(6, 16, 76, 10000, 5, 5, 2) + sign(200, 92, '=', 40) + bill(130, 106, 140, 50000) +
     eq(200, 206, '5 × 10 000 = 50 000', 22, INK));
 
   /* myth: thirteen 2 000 notes against one 50 000 note */
-  var picMyth = pic(grid(14, 16, 60, 2000, 13, 4, 6) + bill(282, 50, 106, 50000) +
+  var picMyth = pic(grid(6, 16, 66, 2000, 13, 4, 3) + bill(282, 50, 106, 50000) +
     eq(200, 196, '26 000 < 50 000', 30, RED));
 
   /* one amount, three ways: 15 000 */
   var figWays = (function () {
     var s = '<svg viewBox="0 0 400 266" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="266" rx="16" fill="#f8fafc"/>';
-    [[10000, 5000], [5000, 5000, 5000], [10000, 2000, 2000, 1000]].forEach(function (row, r) {
-      var y = 14 + r * 84;
-      row.forEach(function (d, i) { s += bill(10 + i * 76, y, 70, d); });
-      s += lbl(354, y + 20, row.length + ' tờ', row.length + ' notes', 22, r ? INK : GREEN);
+    [[10000, 5000], [10000, 2000, 2000, 1000], [5000, 5000, 5000]].forEach(function (row, r) {
+      var y = 14 + r * 84, bw = 76, step = 80;
+      row.forEach(function (d, i) { s += bill(10 + i * step, y, bw, d); });
+      s += lbl(356, y + 20, row.length + ' tờ', row.length + ' notes', 22, r ? INK : GREEN);
     });
     return s + '</svg>';
   })();
@@ -97,10 +98,10 @@
   var picPick2 = pick('15 000', 20000, 10000, '15 000 − 10 000 = 5 000');
   var picPick3 = pick('5 000', 10000, 5000, '5 000 − 5 000 = 0');
   var picThree = pic(bill(16, 36, 104, 20000) + sign(134, 72, '+', 32) + bill(148, 36, 104, 10000) + sign(266, 72, '+', 32) + bill(280, 36, 104, 5000) +
-    eq(200, 140, '= 35 000', 32) + lbl(200, 184, 'chỉ 3 tờ', 'only 3 notes', 22, GREEN));
+    eq(200, 140, '= 35 000', 32) + lbl(200, 184, 'ít tờ nhất', 'fewest notes', 22, GREEN));
   var picPairs = pic(
-    bill(14, 20, 84, 20000) + sign(112, 50, '+', 28) + bill(126, 20, 84, 20000) + eq(282, 52, '= 40 000', 26, INK) + cross(372, 42, 14) + lbl(282, 84, 'thừa', 'too much', 22, RED) +
-    bill(14, 124, 84, 20000) + sign(112, 154, '+', 28) + bill(126, 124, 84, 10000) + eq(282, 156, '= 30 000', 26, INK) + cross(372, 146, 14) + lbl(282, 188, 'thiếu', 'too little', 22, RED), 232);
+    bill(10, 20, 100, 20000) + sign(121, 50, '+', 28) + bill(132, 20, 100, 20000) + eq(292, 52, '40 000', 26, INK) + cross(380, 42, 14) + lbl(292, 84, 'thừa', 'too much', 22, RED) +
+    bill(10, 124, 100, 20000) + sign(121, 154, '+', 28) + bill(132, 124, 100, 10000) + eq(292, 156, '30 000', 26, INK) + cross(380, 146, 14) + lbl(292, 188, 'thiếu', 'too little', 22, RED), 232);
 
   /* chain 3: change */
   function notebook(x, y) {
@@ -128,14 +129,14 @@
   var picSeven = pic([1000, 2000, 5000, 10000].map(function (d, i) { return bill(12 + i * 96, 14, 88, d); }).join('') +
     [20000, 50000, 100000].map(function (d, i) { return bill(60 + i * 96, 72, 88, d); }).join('') + lbl(200, 168, '7 loại tờ', '7 kinds of notes', 24));
 
-  /* 50 000 given for 27 000 -> change 23 000 */
+  /* 50 000 given for 34 000 -> change 16 000 */
   var figChange = (function () {
     var s = '<svg viewBox="0 0 400 374" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="374" rx="16" fill="#f8fafc"/>';
-    s += tag(26, 20, 134, 62, '27 000', 28) + lbl(93, 108, 'giá', 'price', 22);
+    s += tag(26, 20, 134, 62, '34 000', 28) + lbl(93, 108, 'giá', 'price', 22);
     s += bill(216, 18, 150, 50000) + lbl(291, 108, 'con đưa', 'you give', 22);
     s += arrow(200, 144, 200, 174);
-    s += bill(28, 184, 110, 20000) + bill(154, 184, 100, 2000) + bill(270, 184, 100, 1000) + lbl(200, 260, 'tiền thối', 'change', 22, GREEN);
-    s += eq(200, 314, '50 000 − 27 000 = 23 000', 24) + tick(14, 338) + eq(212, 356, '27 000 + 23 000 = 50 000', 22, GREEN);
+    s += bill(28, 184, 110, 10000) + bill(154, 184, 100, 5000) + bill(270, 184, 100, 1000) + lbl(200, 260, 'tiền thối', 'change', 22, GREEN);
+    s += eq(200, 314, '50 000 − 34 000 = 16 000', 24) + tick(14, 338) + eq(212, 356, '34 000 + 16 000 = 50 000', 22, GREEN);
     return s + '</svg>';
   })();
 
@@ -148,14 +149,14 @@
     }
     var s = '<svg viewBox="0 0 400 1092" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1092" fill="#f8fafc"/>';
     s += '<rect x="80" y="16" width="240" height="64" rx="32" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + T(200, 44, 'đồng', 'dong', { size: 24, weight: 800, fill: '#4c1d95' });
-    s += cell(20, 96, grid(34, 118, 62, 1000, 5, 3, 6) + sign(248, 160, '<', 36, RED) + bill(272, 124, 92, 50000),
+    s += cell(20, 96, grid(30, 118, 66, 1000, 5, 3, 4) + sign(248, 160, '<', 36, RED) + bill(272, 124, 92, 50000),
       ['Đọc số, không đếm tờ', 'Read the number'], '5 000 < 50 000', '#fff', MUTED);
     s += cell(20, 344, bill(42, 376, 116, 10000) + sign(186, 416, '=', 40) + stack(214, 360, 100, 1000, 10),
       ['Đổi tiền', 'Exchange'], '10 000 = 10 × 1 000', '#fff', MUTED);
     s += cell(20, 592, bill(36, 624, 94, 20000) + sign(144, 656, '+', 28) + bill(158, 624, 94, 10000) + sign(266, 656, '+', 28) + bill(280, 624, 86, 5000),
-      ['Ít tờ: tờ to trước', 'Fewest: big notes first'], ['35 000: 3 tờ', '35 000: 3 notes'], '#fff', MUTED);
-    s += cell(20, 840, bill(46, 872, 116, 50000) + sign(194, 910, '−', 36) + tag(224, 874, 130, 52, '27 000', 26),
-      ['Tiền thối = đưa − giá', 'Change = given − price'], '50 000 − 27 000 = 23 000', '#dcfce7', GREEN);
+      ['Ít tờ: tờ to trước', 'Fewest: big notes first'], ['20 000 + 10 000 + 5 000', '20,000 + 10,000 + 5,000'], '#fff', MUTED);
+    s += cell(20, 840, bill(46, 872, 116, 50000) + sign(194, 910, '−', 36) + tag(224, 874, 130, 52, '34 000', 26),
+      ['Tiền thối = đưa − giá', 'Change = given − price'], '50 000 − 34 000 = 16 000', '#dcfce7', GREEN);
     return s + '</svg>';
   })();
 
@@ -180,7 +181,7 @@
 
   KL.registerLesson({
     id: 'm3-money',
-    version: 8,
+    version: 9,
     minutes: 20,
     summary: q('Một tờ 50 000 đồng nhiều tiền hơn năm tờ 1 000 đồng. Con học đọc tiền, trả đúng giá và tính tiền thối.', 'One 50,000 dong note is worth more than five 1,000 dong notes. Learn to read money, pay the price and work out change.'),
 
@@ -241,8 +242,8 @@
             caption: q('Bảy tờ tiền, từ nhỏ đến lớn.', 'The seven notes, from smallest to biggest.') },
           { type: 'callout', kind: 'model', text: q('Tờ tiền ở đây chỉ là hình chữ nhật, màu gần giống tờ thật. Đừng nhận tiền bằng màu: 5 000 và 20 000 đều hơi xanh. Hãy đọc **số**.', 'The notes here are just rectangles with roughly the real colours. Do not go by colour: 5,000 and 20,000 are both bluish. Read the **number**.') },
           { type: 'chain', title: q('Vì sao 1 tờ 10 000 bằng 10 tờ 1 000?', 'Why is one 10,000 note worth ten 1,000 notes?'), items: [
-            { svg: picTwo, alt: q('Hai tờ 1 000 đồng. 1 000 + 1 000 = 2 000.', 'Two 1,000 dong notes. 1,000 + 1,000 = 2,000.'),
-              text: q('Hai tờ 1 000 là 2 000 đồng.', 'Two 1,000 notes make 2,000 dong.') },
+            { svg: picTwo, alt: q('Năm tờ 1 000 đồng xếp một hàng. 5 × 1 000 = 5 000.', 'Five 1,000 dong notes in a row. 5 × 1,000 = 5,000.'),
+              text: q('Năm tờ 1 000 là 5 000 đồng.', 'Five 1,000 notes make 5,000 dong.') },
             { svg: picTenRow, alt: q('Mười tờ 1 000 đồng xếp hai hàng. 10 × 1 000 = 10 000.', 'Ten 1,000 dong notes in two rows. 10 × 1,000 = 10,000.'),
               text: q('Thêm mỗi tờ là thêm 1 000. Đủ 10 tờ: 10 000.', 'Each note adds 1,000. Ten notes: 10,000.') },
             { svg: picStack, alt: q('Một xấp 10 tờ 1 000 bằng 1 tờ 10 000.', 'A pile of ten 1,000 notes equals one 10,000 note.'),
@@ -260,9 +261,9 @@
             explain: q('So tiền: cộng giá trị các tờ. Đừng chỉ đếm số tờ.', 'To compare money, add the values of the notes. Do not just count notes.') } },
           { type: 'callout', kind: 'myth', text: q('**“Nhiều tờ hơn là nhiều tiền hơn.”** Sai! 13 tờ 2 000 chỉ là 26 000. Một tờ 50 000 còn nhiều hơn.', '**“More notes means more money.”** Not true! Thirteen 2,000 notes are only 26,000. One 50,000 note is worth more.') },
           { type: 'figure', svg: picMyth,
-            alt: q('13 tờ 2 000 đồng bên trái, 1 tờ 50 000 đồng bên phải. 26 000 < 50 000.', 'Thirteen 2,000 dong notes on the left, one 50,000 dong note on the right. 26,000 < 50,000.') },
+            alt: q('13 tờ mệnh giá 2 000 bên trái, 1 tờ 50 000 đồng bên phải. 26 000 < 50 000.', 'Thirteen 2,000 notes on the left, one 50,000 dong note on the right. 26,000 < 50,000.') },
           { type: 'figure', svg: figWays,
-            alt: q('Ba cách trả 15 000 đồng. 10 000 + 5 000: 2 tờ. 5 000 + 5 000 + 5 000: 3 tờ. 10 000 + 2 000 + 2 000 + 1 000: 4 tờ.', 'Three ways to pay 15,000 dong. 10,000 + 5,000: 2 notes. 5,000 + 5,000 + 5,000: 3 notes. 10,000 + 2,000 + 2,000 + 1,000: 4 notes.'),
+            alt: q('Ba cách trả 15 000 đồng. 10 000 + 5 000: 2 tờ. 10 000 + 2 000 + 2 000 + 1 000: 4 tờ. 5 000 + 5 000 + 5 000: 3 tờ.', 'Three ways to pay 15,000 dong. 10,000 + 5,000: 2 notes. 10,000 + 2,000 + 2,000 + 1,000: 4 notes. 5,000 + 5,000 + 5,000: 3 notes.'),
             caption: q('Ba cách trả cùng 15 000. Chỉ khác số tờ.', 'Three ways to pay the same 15,000. Only the number of notes differs.') },
           { type: 'chain', title: q('Làm sao trả 35 000 bằng ít tờ nhất?', 'How can we pay 35,000 with the fewest notes?'), items: [
             { svg: picPick1, alt: q('Còn phải trả 35 000. Tờ 50 000 bị gạch vì quá lớn. Tờ 20 000 được chọn. 35 000 − 20 000 = 15 000.', '35,000 to pay. The 50,000 note is crossed out: too big. The 20,000 note is chosen. 35,000 − 20,000 = 15,000.'),
@@ -271,9 +272,9 @@
               text: q('Còn 15 000. Tờ to nhất không quá 15 000: tờ 10 000.', '15,000 is left. The biggest note not over 15,000: the 10,000 note.') },
             { svg: picPick3, alt: q('Còn 5 000. Tờ 10 000 bị gạch vì quá lớn. Tờ 5 000 được chọn. 5 000 − 5 000 = 0.', '5,000 left. The 10,000 note is crossed out: too big. The 5,000 note is chosen. 5,000 − 5,000 = 0.'),
               text: q('Còn 5 000: đúng một tờ 5 000. Xong!', '5,000 is left: exactly one 5,000 note. Done!') },
-            { svg: picThree, alt: q('20 000 + 10 000 + 5 000 = 35 000. Chỉ 3 tờ.', '20,000 + 10,000 + 5,000 = 35,000. Only 3 notes.'),
-              text: q('Chỉ 3 tờ là đủ 35 000.', 'Only 3 notes make 35,000.') },
-            { svg: picPairs, alt: q('Thử 2 tờ: 20 000 + 20 000 = 40 000 là thừa. 20 000 + 10 000 = 30 000 là thiếu.', 'Trying 2 notes: 20,000 + 20,000 = 40,000 is too much. 20,000 + 10,000 = 30,000 is too little.'),
+            { svg: picThree, alt: q('20 000 + 10 000 + 5 000 = 35 000, cách ít tờ nhất.', '20,000 + 10,000 + 5,000 = 35,000, fewest notes.'),
+              text: q('Ba tờ khác nhau là đủ 35 000.', 'Three different notes make 35,000.') },
+            { svg: picPairs, alt: q('Thử 2 tờ: 20 000 cộng 20 000 ra 40 000 là thừa. 20 000 cộng 10 000 ra 30 000 là thiếu.', 'Trying 2 notes: 20,000 plus 20,000 makes 40,000, too much. 20,000 plus 10,000 makes 30,000, too little.'),
               text: q('2 tờ thì không được: 40 000 thì thừa, 30 000 thì thiếu.', 'Two notes cannot do it: 40,000 is too much, 30,000 too little.') }
           ] },
           { type: 'chain', title: q('Vì sao có tiền thối, và tính thế nào?', 'Why is there change, and how do we work it out?'), items: [
@@ -287,8 +288,8 @@
               text: q('Tiền thối = đã đưa − giá. Cộng lại để kiểm tra.', 'Change = given − price. Add to check.') }
           ] },
           { type: 'figure', svg: figChange,
-            alt: q('Món 27 000 đồng, con đưa tờ 50 000, nhận lại 20 000, 2 000 và 1 000. 50 000 − 27 000 = 23 000. Kiểm tra: 27 000 + 23 000 = 50 000.', 'An item costs 27,000 dong, you give a 50,000 note and get back 20,000, 2,000 and 1,000. 50,000 − 27,000 = 23,000. Check: 27,000 + 23,000 = 50,000.'),
-            caption: q('Đưa 50 000 đồng cho món 27 000 đồng thì được thối 23 000 đồng.', 'Give 50,000 for 27,000: change is 23,000.') },
+            alt: q('Món 34 000 đồng, con đưa tờ 50 000, nhận lại 10 000, 5 000 và 1 000. 50 000 − 34 000 = 16 000. Kiểm tra: 34 000 + 16 000 = 50 000.', 'An item costs 34,000 dong, you give a 50,000 note and get back 10,000, 5,000 and 1,000. 50,000 − 34,000 = 16,000. Check: 34,000 + 16,000 = 50,000.'),
+            caption: q('Đưa 50 000 đồng cho món 34 000 đồng thì được thối 16 000 đồng.', 'Give 50,000 for 34,000: change is 16,000.') },
           { type: 'check', question: { id: 'c-change', type: 'numeric',
             prompt: q('Con mua hộp sữa 8 000 đồng, đưa tờ 10 000. Tiền thối là bao nhiêu đồng?', 'You buy a carton of milk for 8,000 dong and hand over a 10,000 note. How many dong is the change?'),
             figure: { svg: picMilk, alt: q('Hộp sữa giá 8 000 và tờ 10 000 con đưa.', 'A carton of milk at 8,000 and the 10,000 note you give.') },
@@ -297,14 +298,14 @@
             commonErrors: [{ value: 18000, feedback: q('18 000 là 10 000 + 8 000. Tiền thối là phần con nhận lại, nên ta trừ chứ không cộng.', '18,000 is 10,000 + 8,000. Change is what you get back, so we subtract, not add.') }, { value: 8000, feedback: q('8 000 là giá hộp sữa, người bán giữ số đó. Con nhận lại phần còn dư.', '8,000 is the price and the seller keeps it. You get back what is left over.') }],
             wrongFeedback: q('Lấy số đã đưa trừ đi giá: 10 000 − 8 000. Kiểm tra: giá + tiền thối = số đã đưa.', 'Take the money given and subtract the price: 10,000 − 8,000. Check: price + change = money given.'),
             explain: q('Tiền thối = đã đưa − giá: 10 000 − 8 000 = 2 000.', 'Change = given − price: 10,000 − 8,000 = 2,000.') } },
-          { type: 'callout', kind: 'tip', text: q('Người bán hay nhẩm bằng cách đếm thêm. Giá 27 000, đưa 50 000: 27 lên 30 là 3, 30 lên 50 là 20. Vậy thối 23 000.', 'Sellers often count up in their head. Price 27,000, given 50,000: 27 up to 30 is 3, 30 up to 50 is 20. So the change is 23,000.') },
+          { type: 'callout', kind: 'tip', text: q('Người bán hay nhẩm bằng cách đếm thêm. Giá 34 000, đưa 50 000: 34 lên 40 là 6, 40 lên 50 là 10. Vậy thối 16 000.', 'Sellers often count up in their head. Price 34,000, given 50,000: 34 up to 40 is 6, 40 up to 50 is 10. So the change is 16,000.') },
           { type: 'callout', kind: 'real', text: q('Đi chợ thì đi cùng người lớn. Đếm lại tiền thối ngay tại quầy. Mang tiền lẻ để dễ trả đúng giá.', 'Go to the market with a grown-up. Count your change at the counter. Carry small notes so you can pay the exact price.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: chữ "đồng" ở giữa, bốn hình xung quanh. Đọc số, không đếm tờ: 5 tờ 1 000 bé hơn 1 tờ 50 000. Đổi tiền: 1 tờ 10 000 bằng 10 tờ 1 000. Ít tờ, tờ to trước: 35 000 = 20 000 + 10 000 + 5 000, 3 tờ. Tiền thối = đưa − giá: 50 000 − 27 000 = 23 000.', 'Map: the word "dong" in the middle, four pictures around it. Read the number: five 1,000 notes are less than one 50,000 note. Exchange: one 10,000 note equals ten 1,000 notes. Fewest notes, big ones first: 35,000 = 20,000 + 10,000 + 5,000, 3 notes. Change = given − price: 50,000 − 27,000 = 23,000.'),
+          alt: q('Sơ đồ: chữ "đồng" ở giữa, bốn hình xung quanh. Đọc số, không đếm tờ: 5 tờ 1 000 bé hơn 1 tờ 50 000. Đổi tiền: 1 tờ 10 000 bằng 10 tờ 1 000. Ít tờ, tờ to trước: 35 000 = 20 000 + 10 000 + 5 000. Tiền thối = đưa − giá: 50 000 − 34 000 = 16 000.', 'Map: the word "dong" in the middle, four pictures around it. Read the number: five 1,000 notes are less than one 50,000 note. Exchange: one 10,000 note equals ten 1,000 notes. Fewest notes, big ones first: 35,000 = 20,000 + 10,000 + 5,000. Change = given − price: 50,000 − 34,000 = 16,000.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picCompare, alt: q('5 tờ 1 000 và 1 tờ 50 000. 5 000 < 50 000.', 'Five 1,000 notes and one 50,000 note. 5,000 < 50,000.'),
@@ -313,7 +314,7 @@
             text: q('Có 7 loại tờ. Màu chỉ giúp nhớ.', 'There are 7 notes. Colour only helps you remember.') },
           { svg: picStack, alt: q('10 tờ 1 000 bằng 1 tờ 10 000.', 'Ten 1,000 notes equal one 10,000 note.'),
             text: q('Đổi tiền: số tiền vẫn như cũ.', 'Exchanging: the amount stays the same.') },
-          { svg: picThree, alt: q('20 000 + 10 000 + 5 000 = 35 000, chỉ 3 tờ.', '20,000 + 10,000 + 5,000 = 35,000, only 3 notes.'),
+          { svg: picThree, alt: q('20 000 + 10 000 + 5 000 = 35 000, ít tờ nhất.', '20,000 + 10,000 + 5,000 = 35,000, fewest notes.'),
             text: q('Muốn ít tờ: lấy tờ to trước.', 'Fewest notes: take big notes first.') },
           { svg: picRule, alt: q('Tiền thối = đã đưa − giá. Kiểm tra: 12 000 + 8 000 = 20 000.', 'Change = given − price. Check: 12,000 + 8,000 = 20,000.'),
             text: q('Tiền thối = đã đưa − giá.', 'Change = money given − price.') }
@@ -349,7 +350,7 @@
             prompt: q('Mua bánh mì 15 000 đồng, đưa tờ 50 000. Bi nói thối 45 000 đồng. Bi sai ở đâu?', 'A bread roll costs 15,000 dong. You give a 50,000 note. Bi says the change is 45,000 dong. What is wrong?'),
             figure: { svg: picBiChange, alt: q('Thẻ giá 15 000 đồng và tờ tiền 50 000 đồng phía trên câu nói của Bi rằng tiền thối là 45 000 đồng.', 'A 15,000 price tag and a 50,000 note above Bi saying the change is 45,000 dong.') },
             options: [
-              { text: q('Trừ quên nhớ, đúng là 35 000 đồng', 'Forgot to regroup; the right change is 35,000 dong'), correct: true, feedback: q('Đúng rồi. 50 000 − 15 000 = 35 000 đồng. Kiểm tra lại: 15 000 + 35 000 = 50 000.', 'Right. 50,000 − 15,000 = 35,000 dong. Check: 15,000 + 35,000 = 50,000.') },
+              { text: q('Trừ quên nhớ, đúng là 35 000 đồng', 'Forgot to regroup; change is 35,000 dong'), correct: true, feedback: q('Đúng rồi. 50 000 − 15 000 = 35 000 đồng. Kiểm tra lại: 15 000 + 35 000 = 50 000.', 'Right. 50,000 − 15,000 = 35,000 dong. Check: 15,000 + 35,000 = 50,000.') },
               { text: q('Phải cộng lại thành 65 000 đồng', 'Should add them to get 65,000 dong'), feedback: q('Chưa đúng. Tiền thối là phần nhận lại nên phải trừ, không cộng giá với tiền đã đưa.', 'Not yet. Change is what you get back, so subtract instead of adding price and money given.') },
               { text: q('Bi tính đúng, vì 50 trừ 5 bằng 45', 'Bi is right, because 50 minus 5 is 45'), feedback: q('Chưa đúng. Giá là 15 000, không phải 5 000. Thử cộng lại: 15 000 + 45 000 = 60 000.', 'Not yet. The price is 15,000, not 5,000. Check by adding: 15,000 + 45,000 = 60,000.') }
             ],
@@ -398,7 +399,7 @@
             explain: q('65 000 = 50 000 + 10 000 + 5 000, vậy là 3 tờ.', '65,000 = 50,000 + 10,000 + 5,000: 3 notes.') },
 
           { id: 'p-mul', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân với đếm tổng số tiền nhiều tờ giống nhau\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phép nhân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Multiplication</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">6 nhóm × 5 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">6 groups × 5 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">6 tờ tiền mệnh giá giống nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">6 notes of the same value</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Tổng số tiền</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Total money</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">5 000 × 6 = 30 000 đ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">5 000 × 6 = 30 000 dong</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Nhân mệnh giá với số tờ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Multiply note value by count</text></g></svg>", alt: {"vi":"Có 6 tờ 5 000 đồng giống nhau nên dùng phép nhân 5 000 × 6 để tính tổng số tiền.","en":"Six identical 5 000 dong notes use multiplication 5 000 × 6 to find the total."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối phép nhân với đếm tổng số tiền nhiều tờ giống nhau\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phép nhân</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Multiplication</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">6 nhóm × 5 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">6 groups × 5 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">6 tờ tiền mệnh giá giống nhau</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">6 notes of the same value</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Tổng số tiền</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Total money</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">5 000 × 6 = ? đ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">5 000 × 6 = ? dong</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Nhân mệnh giá với số tờ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Multiply note value by count</text></g></svg>", alt: {"vi":"Có 6 tờ 5 000 đồng giống nhau nên dùng phép nhân 5 000 × 6 để tính tổng số tiền.","en":"Six identical 5 000 dong notes use multiplication 5 000 × 6 to find the total."} },
             prompt: q('Con có 6 tờ 5 000 đồng. Phép tính nào cho biết con có bao nhiêu tiền?', 'You have six 5,000 dong notes. Which calculation tells how much money you have?'),
             options: [
               { text: q('5 000 × 6 = 30 000', '5,000 × 6 = 30,000'), correct: true, feedback: q('Đúng! 6 nhóm bằng nhau, mỗi nhóm 5 000, nên là phép nhân.', 'Yes! Six equal groups of 5,000, so we multiply.') },
@@ -419,7 +420,7 @@
             commonErrors: [
               { value: 77000, feedback: q('77 000 là 50 000 + 27 000. Tiền thối là phần dư nên ta trừ.', '77,000 is 50,000 + 27,000. Change is the extra, so we subtract.') },
               { value: 27000, feedback: q('27 000 là giá món hàng. Người bán giữ số đó, con nhận lại phần còn lại.', '27,000 is the price. The seller keeps it and you get back the rest.') },
-              { value: 13000, feedback: q('Con trừ lệch rồi. Kiểm tra: 27 000 + 13 000 = 40 000, chưa đủ 50 000.', 'The subtraction slipped. Check: 27,000 + 13,000 = 40,000, not 50,000.') }
+              { value: 13000, feedback: q('Con trừ lệch rồi. Kiểm tra: 27 000 + 13 000 vẫn thiếu 10 000 so với 50 000.', 'The subtraction slipped. Check: 27,000 + 13,000 is still 10,000 short of 50,000.') }
             ],
             wrongFeedback: q('Lấy số đã đưa trừ đi giá: 50 000 − 27 000. Kiểm tra bằng cộng: giá + tiền thối phải ra 50 000.', 'Take the money given and subtract the price: 50,000 − 27,000. Check by adding: price + change must make 50,000.'),
             explain: q('50 000 − 27 000 = 23 000. Kiểm tra: 27 000 + 23 000 = 50 000.', '50,000 − 27,000 = 23,000. Check: 27,000 + 23,000 = 50,000.') },
@@ -438,9 +439,9 @@
           { id: 'a-compare', type: 'mcq', kind: 'real-world',
             prompt: q('Bố cho con xem hai cách trả 40 000 đồng. Cách A là 2 tờ 20 000. Cách B là 8 tờ 5 000. Ý nào đúng?', 'Dad shows two ways to pay 40,000 dong: (A) two 20,000 notes; (B) eight 5,000 notes. Which is true?'),
             options: [
-              { text: q('Bằng nhau, cách A chỉ gọn hơn', 'Equal; A is just neater'), correct: true, feedback: q('Đúng! 2 × 20 000 = 40 000 và 8 × 5 000 = 40 000. Cách A ít tờ nên gọn hơn.', 'Yes! 2 × 20,000 = 40,000 and 8 × 5,000 = 40,000. Way A uses fewer notes, so it is neater.') },
-              { text: q('Cách B nhiều tiền hơn vì có 8 tờ', 'B is more money because it has 8 notes'), feedback: q('8 × 5 000 = 40 000, đúng bằng cách A. Số tờ nhiều không làm tiền nhiều hơn.', '8 × 5,000 = 40,000, exactly the same as A. More notes does not make more money.') },
-              { text: q('Cách A nhiều tiền hơn vì tờ 20 000 to hơn', 'A is more money because 20,000 is a bigger note'), feedback: q('Tờ 20 000 to hơn, nhưng A chỉ có 2 tờ. Hãy nhân: 2 × 20 000 = 40 000, bằng cách B.', 'The 20,000 note is bigger, but A has only 2 of them. Multiply: 2 × 20,000 = 40,000, the same as B.') }
+              { text: q('Bằng nhau, cách A chỉ gọn hơn', 'Equal; A is just neater'), correct: true, feedback: q('Đúng! 2 × 20 000 và 8 × 5 000 đều ra 40 000. Cách A ít tờ nên gọn hơn.', 'Yes! Both 2 × 20,000 and 8 × 5,000 make 40,000. Way A uses fewer notes, so it is neater.') },
+              { text: q('Cách B nhiều tiền hơn vì có 8 tờ', 'B is more money because it has 8 notes'), feedback: q('8 × 5 000 ra đúng 40 000, bằng cách A. Số tờ nhiều không làm tiền nhiều hơn.', '8 × 5,000 makes 40,000, the same as A. More notes does not make more money.') },
+              { text: q('Cách A nhiều tiền hơn vì tờ 20 000 to hơn', 'A is more money because 20,000 is a bigger note'), feedback: q('Tờ 20 000 to hơn, nhưng A chỉ có 2 tờ. Nhân lên: 2 × 20 000 cũng bằng cách B.', 'The 20,000 note is bigger, but A has only 2 of them. Multiply: 2 × 20,000 equals B.') }
             ],
             explain: q('Hai cách trả có thể cùng số tiền. Chúng chỉ khác nhau ở số tờ.', 'Two ways to pay can be the same amount. They only differ in the number of notes.') },
 
@@ -481,9 +482,9 @@
             back: q('Tờ lớn nhất không vượt quá 35 000, là 20 000. Rồi đến 10 000, rồi 5 000. Chỉ cần 3 tờ.', 'The biggest note not over 35,000: the 20,000 note. Then 10,000, then 5,000: only 3 notes.') },
           { id: 'change-rule', front: q('Tiền thối tính thế nào? Kiểm tra ra sao?', 'How do you work out change? How do you check it?'),
             back: q('Tiền thối = tiền đã đưa − giá. Kiểm tra: giá + tiền thối = tiền đã đưa.', 'Change = money given − price. Check: price + change = money given.') },
-          { id: 'change-27', front: q('Con đưa 50 000 cho món 27 000. Thối bao nhiêu? Hãy nhẩm bằng cách đếm thêm.', 'Give 50,000 for a 27,000 item. What is the change? Count up in your head.'),
-            back: q('Từ 27 lên 30 là 3, từ 30 lên 50 là 20, cộng lại 23. Thối 23 000.', 'From 27 to 30 is 3, from 30 to 50 is 20, together 23. Change: 23,000.'),
-            figure: { svg: figChange, alt: q('Đưa 50 000, giá 27 000, thối 23 000.', 'Give 50,000, price 27,000, change 23,000.') } },
+          { id: 'change-27', front: q('Con đưa 50 000 cho món 34 000. Thối bao nhiêu? Hãy nhẩm bằng cách đếm thêm.', 'Give 50,000 for a 34,000 item. What is the change? Count up in your head.'),
+            back: q('Từ 34 lên 40 là 6, từ 40 lên 50 là 10, cộng lại 16. Thối 16 000.', 'From 34 to 40 is 6, from 40 to 50 is 10, together 16. Change: 16,000.'),
+            figure: { svg: figChange, alt: q('Đưa 50 000, giá 34 000, thối 16 000.', 'Give 50,000, price 34,000, change 16,000.') } },
           { id: 'mul-link', front: q('Con có 6 tờ 5 000. Tổng là bao nhiêu? Vì sao dùng phép nhân?', 'You have six 5,000 notes. How much in total? Why multiply?'),
             back: q('6 × 5 000 = 30 000, vì là 6 nhóm bằng nhau, mỗi nhóm 5 000.', '6 × 5,000 = 30,000, because they are 6 equal groups of 5,000.') }
         ]
@@ -516,7 +517,7 @@
    }
   },
   "p-fewest": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"46\" y=\"42\" width=\"136\" height=\"136\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"114\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">65 000 đ</text><line x1=\"194\" y1=\"110\" x2=\"232\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"240,110 232,113.6 232,106.4\" fill=\"#ea580c\"/><rect x=\"250\" y=\"60\" width=\"122\" height=\"100\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">? tờ ít nhất</text><text class=\"en\" x=\"311\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">? fewest</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"28\" y=\"42\" width=\"144\" height=\"136\" rx=\"20\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">65 000 đ</text><line x1=\"180\" y1=\"110\" x2=\"218\" y2=\"110\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"226,110 218,113.6 218,106.4\" fill=\"#ea580c\"/><rect x=\"234\" y=\"60\" width=\"146\" height=\"100\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">? tờ</text><text class=\"en\" x=\"307\" y=\"125\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">? fewest</text></g></svg>",
    "alt": {
     "vi": "Ba lô 65 000 đ hỏi số tờ tiền ít nhất",
     "en": "Backpack 65 000 asking fewest bills"
@@ -567,14 +568,14 @@
  },
  "cards": {
   "ten-thousand": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"48\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"88\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"124\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"164\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"240\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"276\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"316\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"352\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"12\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"48\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"88\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"164\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"200\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"240\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"276\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><rect x=\"316\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"352\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 tờ 1 000 đ = 10 000 đ</text><text class=\"en\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">10 × 1,000 VND = 10,000 VND</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"48\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"88\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"124\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"164\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"240\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"276\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"316\" y=\"24\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"352\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"12\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"48\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"88\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"164\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"200\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"240\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"276\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><rect x=\"316\" y=\"76\" width=\"72\" height=\"44\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"352\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 tờ 1 000 đ = 10 000 đ</text><text class=\"en\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">10 × 1,000 VND = 10,000 VND</text></g></svg>",
    "alt": {
     "vi": "1 tờ 10 000 đ bằng 10 tờ 1 000 đ",
     "en": "One 10 000 bill equals ten 1 000 bills"
    }
   },
   "change-rule": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"48\" width=\"110\" height=\"114\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"65\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tiền đưa</text><text class=\"en\" x=\"65\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e40af\">Paid</text></g><text x=\"131\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">−</text><rect x=\"142\" y=\"48\" width=\"106\" height=\"114\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"195\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Giá hàng</text><text class=\"en\" x=\"195\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#92400e\">Price</text></g><text x=\"259\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"270\" y=\"48\" width=\"120\" height=\"114\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"96\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Tiền thừa</text><text class=\"en\" x=\"330\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#166534\">Change</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"48\" width=\"112\" height=\"114\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"64\" y=\"96\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1e40af\">Tiền đưa</text><text class=\"en\" x=\"64\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e40af\">Paid</text></g><text x=\"129\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">−</text><rect x=\"138\" y=\"48\" width=\"112\" height=\"114\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"194\" y=\"96\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#92400e\">Giá hàng</text><text class=\"en\" x=\"194\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#92400e\">Price</text></g><text x=\"259\" y=\"112\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"268\" y=\"48\" width=\"124\" height=\"114\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"96\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#166534\">Tiền thối</text><text class=\"en\" x=\"330\" y=\"122\" text-anchor=\"middle\" font-size=\"17\" fill=\"#166534\">Change</text></g></svg>",
    "alt": {
     "vi": "Thanh ngang: Tiền đưa = Giá hàng + Tiền thối",
     "en": "Bar showing Paid = Price + Change"
@@ -615,7 +616,7 @@
    "en": "Multiplication quickly finds the cost of equal items before subtracting to get the change."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"24\" y=\"40\" width=\"64\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"56\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"98\" y=\"40\" width=\"64\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"130\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"172\" y=\"40\" width=\"64\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"204\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"258\" y=\"52\" width=\"118\" height=\"50\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"317\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">20 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Thối: ? đ</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Change: ?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"14\" y=\"40\" width=\"78\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"53\" y=\"84\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"98\" y=\"40\" width=\"78\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"137\" y=\"84\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"182\" y=\"40\" width=\"78\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"221\" y=\"84\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#2563eb\">5 000</text><rect x=\"268\" y=\"52\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"328\" y=\"84\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1e293b\">20 000 đ</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Thối: ? đ</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Change: ?</text></g></svg>",
    "alt": {
     "vi": "3 quyển vở 5 000 đ và tờ 20 000 đ hỏi tiền thối",
     "en": "3 notebooks at 5 000 and a 20 000 bill asking change"

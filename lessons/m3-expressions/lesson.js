@@ -35,7 +35,7 @@
     for (i = 0; i < tokens.length; i++) { x += gap(i); var w = tokenW(tokens[i], size); slots.push({ x0: x, x1: x + w }); x += w; }
     var s = '';
     (o.boxes || []).forEach(function (b) {
-      var x0 = slots[b.from].x0 - 0.18 * size, x1 = slots[b.to].x1 + 0.18 * size;
+      var pad = Math.max(0.42 * size, 12), x0 = Math.max(4, slots[b.from].x0 - pad), x1 = Math.min(396, slots[b.to].x1 + pad);
       s += '<rect class="box" data-from="' + b.from + '" data-to="' + b.to + '" x="' + x0.toFixed(1) + '" y="' + (y - 0.86 * size).toFixed(1) + '" width="' + (x1 - x0).toFixed(1) +
         '" height="' + (1.16 * size).toFixed(1) + '" rx="9" fill="' + (b.fill || '#fff7ed') + '" stroke="' + b.color + '" stroke-width="3.5"/>';
     });
@@ -82,10 +82,10 @@
     num(80, 206, '2 000', 24, BLUE) + num(220, 206, '3 000', 24, ORANGE) + num(310, 206, '3 000', 24, ORANGE), 226);
 
   /* ---------- chain 1: steps of the same kind, from left to right ---------- */
-  var picLR1 = stepPic('10 000 − 4 000 + 2 000');
-  var picLR2 = stepPic('6 000 + 2 000');
+  var picLR1 = stepPic('14 000 − 5 000 + 4 000');
+  var picLR2 = stepPic('9 000 + 4 000');
   var picLR3 = card((function () {
-    var a = tk('12 000 : 2 × 3'), r1 = M.reduceAt(a, M.nextAt(a)), r2 = M.reduceAt(r1.tokens, M.nextAt(r1.tokens));
+    var a = tk('27 000 : 3 × 5'), r1 = M.reduceAt(a, M.nextAt(a)), r2 = M.reduceAt(r1.tokens, M.nextAt(r1.tokens));
     var l1 = row(a, 200, 52, 30, { boxes: [box(0, 2)] }), l2 = row(['='].concat(r1.tokens), 200, 128, 30, { boxes: [box(1, 3)] }), l3 = row(['=', r2.value], 200, 204, 30, { boxes: [box(1, 1, GREEN, '#dcfce7')] });
     return l1.svg + l2.svg + l3.svg + tick(l3.slots[1].x1 + 26, 186);
   })(), 228);
@@ -149,18 +149,22 @@
     brk(24, 376, 154, 1, ORANGE) + num(200, 190, '2 000 + 6 000 = 8 000', 22, ORANGE), 210);
   /* why, after c-mixed: two children, two orders */
   function kidCard(x, nameVi, nameEn, line1, line2) {
-    return '<rect x="' + x + '" y="64" width="176" height="136" rx="14" fill="#ffffff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
-      T(x + 88, 96, nameVi, nameEn, { size: 22, weight: 800, fill: PURPLE }) + num(x + 88, 152, line1, 22) + num(x + 88, 184, line2, 22);
+    return '<rect x="' + x + '" y="64" width="188" height="136" rx="14" fill="#ffffff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+      T(x + 94, 96, nameVi, nameEn, { size: 22, weight: 800, fill: PURPLE }) + num(x + 94, 152, line1, 21) + num(x + 94, 184, line2, 21);
   }
-  var picTwoKids = card(num(200, 40, '12 000 − 2 000 × 4', 24) + kidCard(16, 'An', 'An', '12 000 − 8 000', '= 4 000') + kidCard(208, 'Bình', 'Binh', '10 000 × 4', '= 40 000'), 214);
+  var picTwoKids = card(num(200, 40, '12 000 − 2 000 × 4', 24) + kidCard(8, 'An', 'An', '12 000 − 8 000', '= 4 000') + kidCard(204, 'Bình', 'Binh', '10 000 × 4', '= 40 000'), 214);
   /* apply, after a-sets: milk 10 000 + three snacks of 4 000, to scale (16.7 px per 1 000) */
-  var picSnacks = card(T(99, 46, 'Sữa', 'Milk', { size: 22, weight: 800, fill: '#92400e' }) + T(284, 34, '3 gói bánh', '3 packs', { size: 22, weight: 800, fill: BLUE }) + brk(183, 384, 70, -1, BLUE) +
-    seg(16, 80, 167, 54, '#fef3c7', '10 000') + seg(183, 80, 67, 54, '#dbeafe', '4 000') + seg(250, 80, 67, 54, '#dbeafe', '4 000') + seg(317, 80, 67, 54, '#dbeafe', '4 000') +
-    brk(16, 384, 150, 1, ORANGE) + T(200, 184, '? đồng', '? dong', { size: 22, weight: 800, fill: ORANGE }), 220);
+  function segOut(x, y, w, h, fill, label) {
+    return '<rect class="seg" data-value="' + label.replace(/ /g, '') + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.5"/>' +
+      num(x + w / 2, y + h + 24, label, 21);
+  }
+  var picSnacks = card(T(99, 44, 'Sữa', 'Milk', { size: 22, weight: 800, fill: '#92400e' }) + T(284, 34, '3 gói bánh', '3 packs', { size: 22, weight: 800, fill: BLUE }) + brk(183, 384, 68, -1, BLUE) +
+    seg(16, 76, 167, 46, '#fef3c7', '10 000') + segOut(183, 76, 67, 46, '#dbeafe', '4 000') + segOut(250, 76, 67, 46, '#dbeafe', '4 000') + segOut(317, 76, 67, 46, '#dbeafe', '4 000') +
+    brk(16, 384, 166, 1, ORANGE) + T(200, 198, '? đồng', '? dong', { size: 22, weight: 800, fill: ORANGE }), 236);
 
   KL.registerLesson({
     id: 'm3-expressions',
-    version: 4,
+    version: 5,
     minutes: 20,
     summary: q('2 000 + 3 000 × 2 bằng 8 000 hay 10 000? Cùng học thứ tự tính giá trị của biểu thức.', '2 000 + 3 000 × 2: is it 8 000 or 10 000? Let\'s learn the order of steps in an expression.'),
 
@@ -207,7 +211,7 @@
         widget: 'm3-expressions/order-lab',
         tasks: [
           { id: 'mixed', auto: true, text: q('Chọn 2 000 + 3 000 × 2. Đoán phép tính làm trước rồi bấm, đến khi ra một số.', 'Pick 2 000 + 3 000 × 2. Guess the first step, tap it, and go on until one number is left.') },
-          { id: 'left-right', auto: true, text: q('Chọn 10 000 − 4 000 + 2 000 hoặc 12 000 : 2 × 3 và tính đến hết.', 'Pick 10 000 − 4 000 + 2 000 or 12 000 ÷ 2 × 3 and work it out to the end.') },
+          { id: 'left-right', auto: true, text: q('Chọn 14 000 − 5 000 + 4 000 hoặc 18 000 : 2 × 3 và tính đến hết.', 'Pick 14 000 − 5 000 + 4 000 or 18 000 ÷ 2 × 3 and work it out to the end.') },
           { id: 'brackets', auto: true, text: q('Chọn một biểu thức có dấu ngoặc và tính đến hết.', 'Pick an expression with brackets and work it out to the end.') },
           { id: 'compare', auto: true, text: q('Thử bấm sai thứ tự một lần, rồi tính đúng đến hết. Hai kết quả có giống nhau không?', 'Tap the wrong order once, then finish the right way. Are the two answers the same?') }
         ]
@@ -217,17 +221,17 @@
         blocks: [
           { type: 'text', text: q('**Biểu thức** gồm các số và dấu phép tính. Số tính ra là **giá trị của biểu thức**.', 'An **expression** is numbers joined by operation signs. The number you get is the **value of the expression**.') },
           { type: 'chain', title: q('Phép tính cùng loại: từ trái sang phải', 'Steps of the same kind: left to right'), items: [
-            { svg: picLR1, alt: q('10 000 − 4 000 + 2 000. Khoanh 10 000 − 4 000 trước, được 6 000 + 2 000.', '10 000 − 4 000 + 2 000. 10 000 − 4 000 is boxed first, giving 6 000 + 2 000.'),
+            { svg: picLR1, alt: q('14 000 − 5 000 + 4 000. Khoanh 14 000 − 5 000 trước, được 9 000 + 4 000.', '14 000 − 5 000 + 4 000. 14 000 − 5 000 is boxed first, giving 9 000 + 4 000.'),
               text: q('Chỉ có cộng, trừ: làm từ trái sang phải.', 'Only + and −: work from left to right.') },
-            { svg: picLR2, alt: q('6 000 + 2 000 = 8 000.', '6 000 + 2 000 = 8 000.'),
-              text: q('Rồi cộng: 6 000 + 2 000 = 8 000.', 'Then add: 6 000 + 2 000 = 8 000.') },
-            { svg: picLR3, alt: q('12 000 : 2 × 3 = 6 000 × 3 = 18 000.', '12 000 ÷ 2 × 3 = 6 000 × 3 = 18 000.'),
+            { svg: picLR2, alt: q('9 000 + 4 000 = 13 000.', '9 000 + 4 000 = 13 000.'),
+              text: q('Rồi cộng: 9 000 + 4 000 = 13 000.', 'Then add: 9 000 + 4 000 = 13 000.') },
+            { svg: picLR3, alt: q('27 000 : 3 × 5 = 9 000 × 5 = 45 000.', '27 000 ÷ 3 × 5 = 9 000 × 5 = 45 000.'),
               text: q('Chỉ có nhân, chia: cũng từ trái sang phải.', 'Only × and ÷: also from left to right.') }
           ] },
           { type: 'check', question: { id: 'c-left', type: 'mcq',
             prompt: q('Tính: 9 000 − 5 000 + 3 000 = ?', 'Work out: 9 000 − 5 000 + 3 000 = ?'),
             options: [
-              opt('7 000', 'Đúng! Từ trái sang: 9 000 − 5 000 = 4 000, rồi 4 000 + 3 000 = 7 000.', 'Yes! Left to right: 9 000 − 5 000 = 4 000, then 4 000 + 3 000 = 7 000.', true),
+              opt('7 000', 'Đúng! Từ trái sang: 9 000 trừ 5 000 còn 4 000, rồi 4 000 + 3 000 = 7 000.', 'Yes! Left to right: 9 000 minus 5 000 is 4 000, then 4 000 + 3 000 = 7 000.', true),
               opt('1 000', 'Con cộng 5 000 + 3 000 trước. Chỉ có cộng, trừ thì làm từ trái sang: trừ trước.', 'You added 5 000 + 3 000 first. With only + and −, go left to right: subtract first.'),
               opt('4 000', 'Con mới làm bước đầu. Còn phải cộng thêm 3 000.', 'That is only the first step. You still have to add 3 000.')
             ],
@@ -241,7 +245,7 @@
                 explain: q('Chỉ có nhân, chia thì làm từ trái sang phải.', 'With only × and ÷, work from left to right.') }
             ],
             explain: q('Chỉ có cộng, trừ thì làm từ trái sang phải.', 'With only + and −, work from left to right.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Cộng trước rồi mới trừ.”** Không phải. 10 000 − 4 000 + 2 000: làm từ trái sang, trừ trước được 6 000, rồi cộng ra 8 000.', '**“Add first, then subtract.”** No. 10 000 − 4 000 + 2 000: go left to right, subtract first to get 6 000, then add to get 8 000.') },
+          { type: 'callout', kind: 'myth', text: q('**“Cộng trước rồi mới trừ.”** Không phải. 14 000 − 5 000 + 4 000: làm từ trái sang, trừ trước được 9 000, rồi cộng ra 13 000.', '**“Add first, then subtract.”** No. 14 000 − 5 000 + 4 000: go left to right, subtract first to get 9 000, then add to get 13 000.') },
           { type: 'chain', title: q('Có cộng và nhân: nhân trước', 'With + and ×: multiply first'), items: [
             { svg: picM1, alt: q('2 000 + 3 000 × 2. Ô xanh quanh 2 000 là cái bút. Ô cam quanh 3 000 × 2 là hai quyển vở.', '2 000 + 3 000 × 2. A blue box round 2 000 is the pen. An orange box round 3 000 × 2 is the two notebooks.'),
               text: q('Hai quyển vở là 3 000 × 2. Tính phần này trước.', 'Two notebooks are 3 000 × 2. Work this part out first.') },
@@ -275,11 +279,11 @@
             figure: { svg: picTwoKids, alt: q('Biểu thức 12 000 trừ 2 000 nhân 4 ở trên, hai thẻ bên dưới ghi cách tính của An ra 4 000 và của Bình ra 40 000.', 'Expression 12 000 minus 2 000 times 4 above two cards showing An getting 4 000 and Binh getting 40 000.') },
             prompt: q('Với 12 000 − 2 000 × 4, An ra 4 000 còn Bình ra 40 000. Ai tính đúng?', 'For 12 000 − 2 000 × 4, An gets 4 000 and Binh gets 40 000. Who is right?'),
             options: [
-              opt(['An đúng, vì phải nhân trước trừ sau', 'An is right, multiply before subtract'], 'Đúng rồi. Nhân trước: 2 000 × 4 = 8 000, rồi lấy 12 000 − 8 000 = 4 000.', 'Right. Multiply first: 2 000 × 4 = 8 000, then 12 000 − 8 000 = 4 000.', true),
+              opt(['An đúng, vì phải nhân trước trừ sau', 'An is right, multiply before subtract'], 'Đúng rồi. Nhân trước: 2 000 nhân 4 là 8 000, rồi lấy 12 000 trừ 8 000 còn 4 000.', 'Right. Multiply first: 2 000 times 4 is 8 000, then 12 000 minus 8 000 leaves 4 000.', true),
               opt(['Bình đúng, vì tính từ trái sang phải', 'Binh is right, work left to right'], 'Chưa đúng. Biểu thức có cả trừ và nhân, nên không trừ trước từ trái sang phải.', 'Not yet. The expression has both subtraction and multiplication, so do not subtract first.'),
               opt(['Cả hai đều đúng', 'Both are right'], 'Chưa đúng. Một biểu thức chỉ có một giá trị. Phải nhân trước nên chỉ An đúng.', 'Not yet. An expression has only one value. Multiply first, so only An is right.')
             ],
-            explain: q('Có phép trừ và phép nhân thì làm nhân trước: 2 000 × 4 = 8 000, sau đó 12 000 − 8 000 = 4 000.', 'With subtraction and multiplication, multiply first: 2 000 × 4 = 8 000, then 12 000 − 8 000 = 4 000.') } },
+            explain: q('Có phép trừ và phép nhân thì làm nhân trước: 2 000 nhân 4 là 8 000, sau đó 12 000 trừ 8 000 còn 4 000.', 'With subtraction and multiplication, multiply first: 2 000 times 4 is 8 000, then 12 000 minus 8 000 leaves 4 000.') } },
           { type: 'chain', title: q('Có ngoặc: trong ngoặc trước', 'With brackets: inside first'), items: [
             { svg: picB1, alt: q('Hai bộ, mỗi bộ 1 bút và 1 vở, mỗi bộ 2 000 + 3 000. Biểu thức (2 000 + 3 000) × 2.', 'Two sets, each a pen and a notebook, each 2 000 + 3 000. The expression (2 000 + 3 000) × 2.'),
               text: q('2 bộ, mỗi bộ 1 bút và 1 vở.', '2 sets, each with a pen and a notebook.') },
@@ -291,7 +295,7 @@
           { type: 'check', question: { id: 'c-brackets', type: 'mcq',
             prompt: q('Tính: (4 000 + 2 000) × 3 = ?', 'Work out: (4 000 + 2 000) × 3 = ?'),
             options: [
-              opt('18 000', 'Đúng! Trong ngoặc trước: 6 000, rồi 6 000 × 3 = 18 000.', 'Yes! Brackets first: 6 000, then 6 000 × 3 = 18 000.', true),
+              opt('18 000', 'Đúng! Trong ngoặc trước được 6 000, rồi 6 000 nhân 3 ra 18 000.', 'Yes! Brackets first gives 6 000, then 6 000 times 3 makes 18 000.', true),
               opt('10 000', 'Con bỏ qua dấu ngoặc và nhân trước. Có ngoặc thì tính trong ngoặc trước.', 'You skipped the brackets and multiplied first. Work inside the brackets first.'),
               opt('6 000', 'Con mới tính trong ngoặc, còn quên nhân với 3.', 'You worked out the brackets but forgot to multiply by 3.')
             ],
@@ -321,7 +325,7 @@
           { lesson: 'm3-muldiv-100000', note: q('Ở bài nhân, chia đến 100 000, con đã nhẩm 20 000 × 3. Ở đây phép nhân, chia được làm trước.', 'In multiplying and dividing to 100 000 you worked out 20 000 × 3 in your head. Here × and ÷ come first.') }
         ],
         keyPoints: [
-          { svg: picLR1, alt: q('10 000 − 4 000 + 2 000, trừ trước.', '10 000 − 4 000 + 2 000, subtract first.'), text: q('Cùng loại: từ trái sang phải.', 'Same kind: left to right.') },
+          { svg: picLR1, alt: q('14 000 − 5 000 + 4 000, trừ trước.', '14 000 − 5 000 + 4 000, subtract first.'), text: q('Cùng loại: từ trái sang phải.', 'Same kind: left to right.') },
           { svg: picM2, alt: q('2 000 + 3 000 × 2, nhân trước.', '2 000 + 3 000 × 2, multiply first.'), text: q('Nhân, chia trước; cộng, trừ sau.', '× ÷ first, + − after.') },
           { svg: picB2, alt: q('(2 000 + 3 000) × 2, trong ngoặc trước.', '(2 000 + 3 000) × 2, brackets first.'), text: q('Có ngoặc: tính trong ngoặc trước.', 'Brackets: work inside first.') },
           { svg: picCompare, alt: q('8 000 và 10 000: cùng số, khác thứ tự.', '8 000 and 10 000: same numbers, different order.'), text: q('Sai thứ tự thì sai kết quả.', 'Wrong order, wrong answer.') }
@@ -334,7 +338,7 @@
           { id: 'p-first', type: 'mcq', kind: 'explain',
             prompt: q('Biểu thức 5 000 + 12 000 : 4 làm phép tính nào trước?', 'In 5 000 + 12 000 ÷ 4, which step comes first?'),
             options: [
-              opt(['12 000 : 4', '12 000 ÷ 4'], 'Đúng! Có cộng và chia thì chia trước: 12 000 : 4 = 3 000, rồi 5 000 + 3 000 = 8 000.', 'Yes! With + and ÷, divide first: 12 000 ÷ 4 = 3 000, then 5 000 + 3 000 = 8 000.', true),
+              opt(['12 000 : 4', '12 000 ÷ 4'], 'Đúng! Có cộng và chia thì chia trước: 12 000 : 4 = 3 000, rồi 5 000 cộng 3 000 ra 8 000.', 'Yes! With + and ÷, divide first: 12 000 ÷ 4 = 3 000, then 5 000 plus 3 000 makes 8 000.', true),
               opt('5 000 + 12 000', 'Phép cộng đứng trước nhưng không được làm trước. Có cộng và chia thì chia trước.', 'The addition comes first in the line, but it is not done first. With + and ÷, divide first.'),
               opt(['Phép nào cũng được', 'Either one'], 'Không được. Cộng trước ra 4 250, chia trước ra 8 000. Hai kết quả khác nhau.', 'No. Adding first gives 4 250, dividing first gives 8 000. The answers differ.')
             ],
@@ -475,8 +479,8 @@
           { id: 'what-expr', front: q('Biểu thức là gì? Giá trị của biểu thức là gì?', 'What is an expression? What is its value?'),
             back: q('Các số nối với nhau bằng dấu phép tính, như 2 000 + 3 000 × 2. Số tính ra là giá trị của biểu thức.', 'Numbers joined by operation signs, like 2 000 + 3 000 × 2. The number you get is its value.') },
           { id: 'same-kind', front: q('Chỉ có cộng, trừ thì tính thế nào?', 'With only + and −, how do you work it out?'),
-            back: q('Từ trái sang phải: 10 000 − 4 000 + 2 000 = 6 000 + 2 000 = 8 000.', 'From left to right: 10 000 − 4 000 + 2 000 = 6 000 + 2 000 = 8 000.'),
-            figure: { svg: picLR1, alt: q('10 000 − 4 000 làm trước.', '10 000 − 4 000 is done first.') } },
+            back: q('Từ trái sang phải: 14 000 − 5 000 + 4 000 = 9 000 + 4 000 = 13 000.', 'From left to right: 14 000 − 5 000 + 4 000 = 9 000 + 4 000 = 13 000.'),
+            figure: { svg: picLR1, alt: q('14 000 − 5 000 làm trước.', '14 000 − 5 000 is done first.') } },
           { id: 'mixed', front: q('2 000 + 3 000 × 2: làm phép nào trước? Vì sao?', '2 000 + 3 000 × 2: which step first? Why?'),
             back: q('Nhân trước: 3 000 × 2 = 6 000. Rồi cộng 2 000 được 8 000.', 'Multiply first: 3 000 × 2 = 6 000. Then add 2 000 to get 8 000.'),
             figure: { svg: picM2, alt: q('3 000 × 2 làm trước.', '3 000 × 2 is done first.') } },
@@ -523,7 +527,7 @@
    }
   },
   "p-brackets": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"360\" height=\"74\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\"><tspan fill=\"#ea580c\">(</tspan>12 000 − 4 000<tspan fill=\"#ea580c\">)</tspan> : 2 = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tính trong ngoặc trước</text><text class=\"en\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Calculate inside brackets first</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"42\" width=\"360\" height=\"74\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"90\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\"><tspan fill=\"#ea580c\">(</tspan>12 000 − 4 000<tspan fill=\"#ea580c\">)</tspan> : 2 = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tính trong ngoặc trước</text><text class=\"en\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Calculate inside brackets first</text></g></svg>",
    "alt": {
     "vi": "Biểu thức (12 000 − 4 000) : 2 với dấu ngoặc cam",
     "en": "Expression (12 000 - 4 000) : 2 with highlighted brackets"
@@ -550,7 +554,7 @@
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"36\" width=\"180\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000 + 12 000</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"36\" width=\"180\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1e293b\">5 000 + 12 000</text></svg>",
     "alt": {
      "vi": "Thẻ nổi bật 5 000 + 12 000 làm bước 1",
      "en": "Card highlighting 5 000 + 12 000 first"
@@ -567,7 +571,7 @@
  },
  "cards": {
   "what-expr": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"52\" width=\"222\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"125\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">2 000 + 3 000 × 2</text><line x1=\"242\" y1=\"86\" x2=\"274\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"282,86 272,81 272,91\" fill=\"#64748b\"/><rect x=\"288\" y=\"52\" width=\"98\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"337\" y=\"94\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">8 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"125\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Biểu thức</text><text class=\"en\" x=\"125\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Expression</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"337\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Giá trị</text><text class=\"en\" x=\"337\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Value</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"52\" width=\"222\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"125\" y=\"94\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1e293b\">2 000 + 3 000 × 2</text><line x1=\"242\" y1=\"86\" x2=\"274\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"282,86 272,81 272,91\" fill=\"#64748b\"/><rect x=\"288\" y=\"52\" width=\"98\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"337\" y=\"94\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">8 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"125\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Biểu thức</text><text class=\"en\" x=\"125\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Expression</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"337\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Giá trị</text><text class=\"en\" x=\"337\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Value</text></g></svg>",
    "alt": {
     "vi": "Biểu thức 2 000 + 3 000 × 2 nối mũi tên sang giá trị 8 000",
     "en": "Expression 2 000 + 3 000 x 2 pointing to value 8 000"

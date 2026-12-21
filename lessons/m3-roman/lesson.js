@@ -59,7 +59,7 @@
 
   /* 3) IV = 5 - 1 */
   var picIV = pic(sign(90, 100, 'IV', 62) + sticks(200, 44, 4) + T(265, 100, '4 que', '4 sticks', { size: 22, weight: 800, fill: INK }) +
-    BIG(200, 190, '5 − 1 = 4', DPURPLE));
+    T(200, 184, '5 trừ 1 là 4', '5 minus 1 is 4', { size: 26, weight: 800, fill: DPURPLE }));
 
   /* 4) IX = 10 - 1 */
   var picIX = pic(sign(90, 100, 'IX', 62) + sticks(200, 20, 5) + sticks(200, 64, 4) +
@@ -73,10 +73,10 @@
     BIG(200, 190, '10 + 2 = 12', GREEN));
 
   /* 6) đổi chỗ thì đổi số */
-  var picOrder = pic(sign(95, 92, 'IX', 56, DPURPLE) + T(95, 130, '= 9', '= 9', { size: 26, weight: 800, fill: INK }) +
-    sign(300, 92, 'XI', 56, BLUE) + T(300, 130, '= 11', '= 11', { size: 26, weight: 800, fill: INK }) +
-    '<text x="200" y="100" text-anchor="middle" font-size="46" font-weight="800" fill="' + RED + '">≠</text>' +
-    BIG(200, 196, 'IX ≠ XI', RED));
+  var picOrder = pic(sign(95, 92, 'IX', 56, DPURPLE) + T(95, 130, 'là 9', 'is 9', { size: 24, weight: 800, fill: INK }) +
+    sign(300, 92, 'XI', 56, BLUE) + T(300, 130, 'là 11', 'is 11', { size: 24, weight: 800, fill: INK }) +
+    T(200, 94, 'khác', 'not', { size: 24, weight: 800, fill: RED }) +
+    T(200, 184, 'IX khác XI', 'IX is not XI', { size: 26, weight: 800, fill: RED }));
 
   /* 7) XIX = 10 + 9 */
   var picXIX = pic(sign(96, 96, 'XIX', 58) + T(270, 74, 'X = 10', 'X = 10', { size: 24, weight: 800, fill: INK }) +
@@ -89,7 +89,7 @@
 
   /* 9) số 4 trên đồng hồ ghi IIII */
   var picIIII = pic(dial(118, 120, 102, 4, 4) + sign(306, 92, 'IIII', 40) +
-    T(306, 146, 'vẫn là 4 giờ', 'still 4 o’clock', { size: 24, weight: 800, fill: GREEN }), 240);
+    T(306, 146, 'cũng là số IV', 'same as IV', { size: 24, weight: 800, fill: GREEN }), 240);
 
   /* 10) câu biến thể đọc giờ: 11 giờ đúng, 7 giờ 30 phút (dùng cho luyện và hỏi lại) */
   var picEleven = pic(clockAt(200, 120, 102, 11, 0), 240);
@@ -134,8 +134,8 @@
     s += '<rect x="64" y="16" width="272" height="68" rx="34" fill="' + PURPLE + '"/>' +
       T(200, 44, 'SỐ LA MÃ', 'ROMAN NUMERALS', { size: 24, weight: 800, fill: '#ffffff' });
     s += cell(16, 100, sticks(26, 40, 3) + BIG(160, 66, 'I  V  X', DPURPLE) + BIG(160, 106, '1  5  10', INK), ['ba dấu, số đến 20', 'three signs, up to 20'], '#eef2ff', DPURPLE);
-    s += cell(16, 290, sign(78, 74, 'IV', 46) + T(78, 104, '= 4', '= 4', { size: 22, weight: 800, fill: INK }) +
-      sign(178, 74, 'IX', 46) + T(178, 104, '= 9', '= 9', { size: 22, weight: 800, fill: INK }), ['nhỏ trước: trừ', 'small in front: minus'], '#fff7ed', ORANGE);
+    s += cell(16, 290, sign(78, 74, 'IV', 46) + T(78, 104, '4', '4', { size: 24, weight: 800, fill: INK }) +
+      sign(178, 74, 'IX', 46) + T(178, 104, '9', '9', { size: 24, weight: 800, fill: INK }), ['nhỏ trước: trừ', 'small in front: minus'], '#fff7ed', ORANGE);
     s += cell(16, 480, sign(70, 92, 'XII', 44) + T(180, 92, '= 12', '= 12', { size: 28, weight: 800, fill: GREEN }), ['nhỏ sau: cộng', 'small behind: plus'], '#f0fdf4', GREEN);
     s += cell(16, 670, miniDial(72, 66, 50, 4) + '<path d="M112,92 L148,104" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="6 5"/>' +
       sign(196, 112, 'IIII', 34), ['đồng hồ hay ghi IIII', 'clocks often write IIII'], '#fef2f2', RED);
@@ -152,7 +152,7 @@
 
   KL.registerLesson({
     id: 'm3-roman',
-    version: 7,
+    version: 8,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('“Chương IV” là chương 4 chứ không phải 6. Con học đọc, viết và so sánh số La Mã, cả trên mặt đồng hồ.', '“Chapter IV” is chapter 4, not 6. Read, write and compare Roman numerals, even on a clock face.'),
@@ -255,7 +255,7 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ bốn ô: ba dấu I V X là 1, 5, 10; trừ ở IV và IX; cộng ở XII; đồng hồ chỉ 4 giờ ghi IIII. Giữa sơ đồ là nhãn “Số La Mã”.', 'A four-cell map: the signs I V X are 1, 5, 10; subtracting in IV and IX; adding in XII; a clock at 4 written IIII. The middle pill says “Roman numerals”.'),
+          alt: q('Sơ đồ bốn ô: ba dấu I V X là 1, 5, 10; trừ ở IV và IX; cộng ở XII; đồng hồ ghi IIII ở vị trí số IV. Giữa sơ đồ là nhãn “Số La Mã”.', 'A four-cell map: the signs I V X are 1, 5, 10; subtracting in IV and IX; adding in XII; a clock showing IIII at the IV position. The middle pill says “Roman numerals”.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picFive, alt: q('Năm que đếm và chữ V lớn.', 'Five sticks and a big V.'), text: q('Ba dấu: I, V, X.', 'Three signs: I, V, X.') },
@@ -290,9 +290,9 @@
 
           question('p-whatif', 'mcq', 'what-if', q('Nếu đổi chỗ hai dấu trong IV thành VI thì số thay đổi thế nào?', 'If you swap the signs of IV to make VI, what happens?'), {
             options: [
-              choice(q('Từ 4 thành 6', '4 becomes 6'), q('Đúng! I ra sau V thì thành cộng.', 'Yes! Once the I is after V, you add.'), true),
-              choice(q('Vẫn là 4', 'Still 4'), q('Vị trí đổi nghĩa: trước thì trừ, sau thì cộng.', 'Position changes the meaning: before takes away, after adds.')),
-              choice(q('Thành 11', 'It becomes 11'), q('11 phải có dấu X: XI. Ở đây chỉ có I và V.', '11 needs an X: XI. Here there is only I and V.'))
+              choice(q('Từ 4 thành 6', 'It becomes 6'), q('Đúng! I ra sau V thì thành cộng.', 'Yes! Once the I is after V, you add.'), true),
+              choice(q('Vẫn là số 4', 'It stays 4'), q('Vị trí đổi nghĩa: trước thì trừ, sau thì cộng.', 'Position changes the meaning: before takes away, after adds.')),
+              choice(q('Từ 4 thành 11', 'It becomes 11'), q('11 phải có dấu X: XI. Ở đây chỉ có I và V.', '11 needs an X: XI. Here there is only I and V.'))
             ],
             explain: q('Đổi chỗ dấu nhỏ là đổi phép tính.', 'Moving the small sign changes the sum.') }),
 
@@ -345,7 +345,7 @@
 
       apply: {
         intro: q('Số La Mã sống ở những chỗ con gặp mỗi ngày: đồng hồ, mục lục sách, số chương.', 'Roman numerals live where you look every day: clocks, contents pages, chapter numbers.'),
-        figure: { svg: picIIII, alt: q('Mặt đồng hồ La Mã chỉ 4 giờ, số 4 ghi IIII.', 'A Roman clock face at 4 o’clock, the 4 written IIII.') },
+        figure: { svg: picIIII, alt: q('Mặt đồng hồ La Mã ghi IIII thay cho IV.', 'A Roman clock face showing IIII instead of IV.') },
         questions: [
           question('a-clock', 'mcq', 'real-world', q('Đồng hồ nhà con chỉ IIII giờ. Lúc đó là mấy giờ?', 'Your clock shows IIII. What time is it?'), {
             options: [
