@@ -982,6 +982,10 @@
     S('m4-x2-apply', 'm4-multiply-2digit', 'ước lượng tích và vận dụng phép nhân vào mua vé, đặt hàng', 'estimating products and applying multiplication to tickets and orders', 'm4x2-p1 m4x2-p3 m4x2-a1 m4x2-a2 m4x2-a3'),
     S('m4-d2-trial', 'm4-divide-2digit', 'làm tròn số chia để ước lượng thương rồi điều chỉnh thương thử', 'rounding the divisor to estimate the quotient, then adjusting the trial quotient', 'm4d2-c1 m4d2-c2 m4d2-p1 m4d2-p2 m4d2-p5'),
     S('m4-d2-apply', 'm4-divide-2digit', 'chia cho số có hai chữ số, thử lại và vận dụng vào đóng hộp, thuê xe', 'dividing by a two-digit number, checking and applying it to packing and hiring buses', 'm4d2-p3 m4d2-p4 m4d2-a1 m4d2-a2 m4d2-a3'),
+    S('m4-av-find', 'm4-average', 'tìm số trung bình cộng: san đều, cộng rồi chia cho đủ số lần kể cả lần bằng 0', 'finding the mean: evening out, adding then dividing by every count including zeros', 'm4av-c1 m4av-c2 m4av-p2 m4av-p3 m4av-a3'),
+    S('m4-av-apply', 'm4-average', 'dùng trung bình cộng để tìm số còn thiếu, so mục tiêu và chọn cách làm', 'using the mean to find a missing value, check a target and compare choices', 'm4av-p1 m4av-p4 m4av-a1 m4av-a2 m4av-a4'),
+    S('m4-ms-convert', 'm4-mass-units', 'đổi yến, tạ, tấn ra ki-lô-gam và ngược lại', 'converting yen, ta and tonnes to kilograms and back', 'm4ms-c1 m4ms-p2 m4ms-p3 m4ms-a2 m4ms-a3'),
+    S('m4-ms-compare', 'm4-mass-units', 'chọn đơn vị, so sánh, sắp xếp khối lượng và xét tải trọng xe, cầu', 'choosing units, comparing and ordering masses, checking truck and bridge limits', 'm4ms-c2 m4ms-p1 m4ms-p4 m4ms-p5 m4ms-a1'),
     S('m4-cr-cmp', 'm4-compare-round', 'so sánh và sắp xếp số có nhiều chữ số', 'comparing and ordering multi-digit numbers', 'c-compare p-more-digits p-first-diff p-order p-biggest'),
     S('m4-cr-round', 'm4-compare-round', 'làm tròn số đến hàng nghìn, chục nghìn, trăm nghìn', 'rounding large numbers to nearest thousand or higher', 'c-round c-next p-carry-error p-middle p-classify p-next'),
     S('m4-cr-apply', 'm4-compare-round', 'đọc số lớn và làm tròn trong tin tức, mua sắm', 'reading and rounding large numbers in real life', 'a-connect a-news a-bikes a-tv')
@@ -998,7 +1002,9 @@
     S('s4-wc-apply', 's4-water-cycle', 'giải thích lọc nước giếng, vũng nước khô và tưới cây', 'explaining wells, drying puddles and farming water', 'a-well-filter a-puddle a-endless a-farm'),
     S('s4-wn-cause', 's4-wind', 'nguyên nhân sinh ra gió do chênh lệch nhiệt độ', 'how temperature differences create wind', 'c-box p-order p-error p-whatif'),
     S('s4-wn-role', 's4-wind', 'ích lợi, tác hại của gió và nối với bài không khí', 'benefits, hazards of wind and air link', 'c-safe p-help-harm p-connect p-ash'),
-    S('s4-wn-apply', 's4-wind', 'ứng phó bão gió và ứng dụng gió trong đời sống', 'storm safety and using wind in daily life', 'a-forecast a-glass a-dry')
+    S('s4-wn-apply', 's4-wind', 'ứng phó bão gió và ứng dụng gió trong đời sống', 'storm safety and using wind in daily life', 'a-forecast a-glass a-dry'),
+    S('s4-dr-risk', 's4-drowning-safety', 'nhận ra chỗ nước nguy hiểm, cờ bãi biển và dấu hiệu người đang đuối nước', 'spotting dangerous water, beach flags and the signs of someone drowning', 's4dr-c1 s4dr-c2 s4dr-p2 s4dr-p4 s4dr-a3'),
+    S('s4-dr-act', 's4-drowning-safety', 'chọn việc nên làm: áo phao đúng cỡ, không nhảy xuống cứu, gọi người lớn và số khẩn cấp', 'choosing safe actions: the right life jacket, not jumping in to rescue, calling adults and emergency numbers', 's4dr-p1 s4dr-p3 s4dr-p5 s4dr-a1 s4dr-a2')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),

@@ -12,7 +12,7 @@ test('B7b: 331-lesson parity between eager (KL.lessons loaded) and lazy (KL.less
   const lazy = load({ lessons: false });
   lazy.run('lessons/meta.js');
 
-  assert.equal(eager.KL.nodeOrder.length, 358);
+  assert.equal(eager.KL.nodeOrder.length, 361);
   assert.equal(Object.keys(lazy.KL.lessons).length, 0, 'lazy env starts with 0 lessons loaded');
 
   const pEager = eager.KL.store.createProfile('Parity Eager', 7);
