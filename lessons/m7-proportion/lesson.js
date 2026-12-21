@@ -85,10 +85,10 @@
   /* Hook: Lan's jug (2 spoons of sugar, 3 cups of water) and Mum's jug (4 spoons, 6 cups) */
   var figLemonade = (function () {
     var s = '<svg viewBox="0 0 640 290" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="290" rx="16" fill="#f8fafc"/>';
-    s += '<rect x="16" y="12" width="270" height="266" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>';
-    s += '<rect x="354" y="12" width="270" height="266" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>';
-    s += T(151, 42, 'Bình của Lan', 'Lan\'s jug', { size: 20, weight: 800, fill: INK });
-    s += T(489, 42, 'Bình của mẹ', 'Mum\'s jug', { size: 20, weight: 800, fill: INK });
+    s += '<rect x="6" y="12" width="290" height="266" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>';
+    s += '<rect x="344" y="12" width="290" height="266" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>';
+    s += T(151, 44, 'Bình của Lan', 'Lan\'s jug', { size: 24, weight: 800, fill: INK });
+    s += T(489, 44, 'Bình của mẹ', 'Mum\'s jug', { size: 24, weight: 800, fill: INK });
     s += row(151, 112, 2, 36, spoon) + row(151, 140, 3, 42, cup);
     s += row(489, 112, 4, 36, spoon) + row(489, 140, 6, 40, cup);
     s += T(151, 226, '2 thìa đường, 3 cốc nước', '2 spoons of sugar, 3 cups of water', { size: 18, weight: 700, fill: INK });
@@ -99,7 +99,7 @@
 
   /* Chain 1 */
   var picDouble = card(
-    T(66, 24, 'Lan', 'Lan', { size: 18, weight: 800, fill: INK }) + T(272, 24, 'Mẹ', 'Mum', { size: 18, weight: 800, fill: INK }) +
+    T(66, 24, 'Lan', 'Lan', { size: 20, weight: 800, fill: INK }) + T(272, 24, 'Mẹ', 'Mum', { size: 20, weight: 800, fill: INK }) +
     row(66, 94, 2, 30, spoon) + row(66, 120, 3, 34, cup) +
     '<rect x="150" y="52" width="118" height="116" rx="12" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
     '<rect x="276" y="52" width="118" height="116" rx="12" fill="none" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
@@ -111,7 +111,7 @@
   var picDef = card(
     T(200, 34, 'Tỉ lệ thức', 'Proportion', { size: 22, weight: 800, fill: PURPLE }) +
     eq(200, 104, [['a', 'b'], '=', ['c', 'd']], 32, PURPLE) +
-    tx(200, 176, 'a : b = c : d', INK, 24) + tx(200, 208, '2 : 3 = 4 : 6', MUTED, 20));
+    tx(200, 176, 'a : b = c : d', INK, 24) + tx(200, 208, '2 : 3 = 4 : 6', MUTED, 21));
 
   /* Chain 2: cross products */
   var picCross = card(
@@ -121,7 +121,7 @@
   var picWhy = card(
     eq(200, 50, [['a', 'b'], '=', ['c', 'd']], 26) +
     arrow(52, 90, 52, 146, MUTED) +
-    T(220, 118, 'nhân hai vế với b · d', 'multiply both sides by b · d', { size: 18, weight: 700, fill: MUTED }) +
+    T(220, 118, 'nhân hai vế với b · d', 'multiply both sides by b · d', { size: 21, weight: 700, fill: MUTED }) +
     tx(200, 186, 'a · d = b · c', PURPLE, 32));
   var picFour = card(
     tx(200, 40, '2 · 6 = 3 · 4', PURPLE, 28) +
@@ -133,7 +133,7 @@
     bar(30, 26, 240, 44, rep(6, '#bbf7d0').concat(rep(2, '#fff')), rep(8, GREEN)) + fr(330, 50, '6', '8', 26, INK) +
     bar(30, 100, 240, 44, rep(3, '#bbf7d0').concat(['#fff']), rep(4, GREEN)) + fr(330, 124, 'x', '4', 26, GREEN, INK) +
     '<line x1="210" y1="18" x2="210" y2="152" stroke="' + PURPLE + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
-    T(200, 192, 'Phần tô dài bằng nhau: x = 3', 'Same shaded length: x = 3', { size: 18, weight: 800, fill: GREEN }), 230);
+    T(200, 192, 'Phần tô dài bằng nhau: x = 3', 'Same shaded length: x = 3', { size: 21, weight: 800, fill: GREEN }), 232);
   var picCrossX = card(
     bands(200, 76, 104, 22, 20) +
     fr(130, 70, 'x', '4', 36, GREEN, DORANGE) + fr(270, 70, '6', '8', 36, DORANGE, DBLUE) + tx(200, 83, '=', INK, 36) +
@@ -141,34 +141,34 @@
   var picSolveX = card(
     tx(200, 50, 'x = 24 : 8 = 3', GREEN, 32) +
     eq(180, 118, [['3', '4', GREEN, INK], '=', ['6', '8']], 28) + tick(250, 118) +
-    T(200, 196, 'Thử lại: 3 · 8 = 4 · 6 = 24', 'Check: 3 · 8 = 4 · 6 = 24', { size: 18, weight: 700, fill: MUTED }));
+    T(200, 192, 'Thử lại: 3 · 8 = 4 · 6 = 24', 'Check: 3 · 8 = 4 · 6 = 24', { size: 21, weight: 700, fill: MUTED }), 228);
 
   /* Chain 4: equal ratios (pouring jugs together) */
   var picMerge = card(
     jug(60, 26) + tx(126, 70, '+', INK, 32) + jug(190, 26) + arrow(240, 62, 282, 62, MUTED) + jug(334, 22, 72) +
-    tx(60, 128, '2 : 3', BLUE, 20) + tx(190, 128, '4 : 6', ORANGE, 20) + tx(334, 128, '6 : 9', GREEN, 20) +
+    tx(60, 128, '2 : 3', BLUE, 21) + tx(190, 128, '4 : 6', ORANGE, 21) + tx(334, 128, '6 : 9', GREEN, 21) +
     eq(200, 176, [['2 + 4', '3 + 6'], '=', ['6', '9'], '=', ['2', '3']], 22, INK), 220);
   var picSub = card(
     jug(70, 26) + arrow(120, 62, 162, 62, MUTED) + jug(210, 26) + tx(272, 70, '+', INK, 32) + jug(334, 26) +
-    tx(70, 128, '4 : 6', ORANGE, 20) + tx(210, 128, '2 : 3', BLUE, 20) + tx(334, 128, '2 : 3', GREEN, 20) +
+    tx(70, 128, '4 : 6', ORANGE, 21) + tx(210, 128, '2 : 3', BLUE, 21) + tx(334, 128, '2 : 3', GREEN, 21) +
     eq(200, 176, [['4 − 2', '6 − 3'], '=', ['2', '3']], 22, INK));
   var picRule = card(
     eq(200, 56, [['a', 'b'], '=', ['c', 'd'], '=', ['a + c', 'b + d'], '=', ['a − c', 'b − d']], 24, PURPLE) +
     eq(200, 146, [['a', 'b'], '=', ['c', 'd'], '=', ['e', 'f'], '=', ['a + c + e', 'b + d + f']], 22, INK) +
-    T(200, 210, '(các tỉ số đều có nghĩa)', '(all the ratios are defined)', { size: 18, weight: 700, fill: MUTED }), 240);
+    T(200, 210, '(các tỉ số đều có nghĩa)', '(all the ratios are defined)', { size: 21, weight: 700, fill: MUTED }), 244);
 
   /* Chain 5: split 120 in the ratio 3 : 5 */
   var picParts8 = card(
-    T(200, 22, '120 quyển vở', '120 notebooks', { size: 20, weight: 800, fill: INK }) + bracket(20, 380, 66, true, INK) + splitBar(74, false) +
+    T(200, 24, '120 quyển vở', '120 notebooks', { size: 21, weight: 800, fill: INK }) + bracket(20, 380, 66, true, INK) + splitBar(74, false) +
     bracket(22, 153, 128, false, BLUE) + bracket(157, 378, 128, false, ORANGE) +
-    T(87.5, 170, 'An: 3 phần', 'An: 3 parts', { size: 18, weight: 800, fill: DBLUE }) + T(267.5, 170, 'Bình: 5 phần', 'Binh: 5 parts', { size: 18, weight: 800, fill: DORANGE }));
+    T(87.5, 170, 'An: 3 phần', 'An: 3 parts', { size: 21, weight: 800, fill: DBLUE }) + T(267.5, 170, 'Bình: 5 phần', 'Binh: 5 parts', { size: 21, weight: 800, fill: DORANGE }));
   var picUnit = card(
     tx(200, 40, '120 : 8 = 15', PURPLE, 28) + splitBar(64, true) +
-    T(200, 160, '3 + 5 = 8 phần bằng nhau', '3 + 5 = 8 equal parts', { size: 20, weight: 800, fill: INK }));
+    T(200, 160, '3 + 5 = 8 phần bằng nhau', '3 + 5 = 8 equal parts', { size: 21, weight: 800, fill: INK }));
   var picShares = card(
     splitBar(24, true) + bracket(22, 153, 78, false, BLUE) + bracket(157, 378, 78, false, ORANGE) +
-    T(87.5, 112, 'An', 'An', { size: 18, weight: 800, fill: DBLUE }) + tx(87.5, 160, '3 · 15 = 45', DBLUE, 20) +
-    T(267.5, 112, 'Bình', 'Binh', { size: 18, weight: 800, fill: DORANGE }) + tx(267.5, 160, '5 · 15 = 75', DORANGE, 20) +
+    T(87.5, 112, 'An', 'An', { size: 20, weight: 800, fill: DBLUE }) + tx(87.5, 160, '3 · 15 = 45', DBLUE, 21) +
+    T(267.5, 112, 'Bình', 'Binh', { size: 20, weight: 800, fill: DORANGE }) + tx(267.5, 160, '5 · 15 = 75', DORANGE, 21) +
     tx(200, 204, '45 + 75 = 120', GREEN, 24));
 
   /* Apply: the national flag, width : length = 2 : 3 */
@@ -195,18 +195,18 @@
     s += eq(200, 86, [['a', 'b'], '=', ['c', 'd']], 24, '#4c1d95');
     function cell(x, y, title, inner) {
       return '<rect x="' + x + '" y="' + y + '" width="186" height="196" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>' +
-        T(x + 93, y + 26, title[0], title[1], { size: 18, weight: 800, fill: INK }) + inner;
+        T(x + 93, y + 26, title[0], title[1], { size: 19, weight: 800, fill: INK }) + inner;
     }
     s += cell(8, 140, ['Tích chéo', 'Cross products'],
       bands(101, 222, 64, 16, 22) + fr(64, 218, 'a', 'b', 26, DBLUE, DORANGE) + fr(138, 218, 'c', 'd', 26, DORANGE, DBLUE) + tx(101, 227, '=', INK, 26) +
       tx(101, 312, 'a · d = b · c', PURPLE, 22));
     s += cell(206, 140, ['Tìm số chưa biết', 'Find the unknown'],
-      eq(299, 222, [['x', '4', GREEN, INK], '=', ['6', '8']], 24) + tx(299, 290, 'x = 4 · 6 : 8', INK, 18) + tx(299, 320, 'x = 3', GREEN, 22));
-    s += cell(8, 350, ['Dãy tỉ số bằng nhau', 'Equal ratios'],
+      eq(299, 222, [['x', '4', GREEN, INK], '=', ['6', '8']], 24) + tx(299, 290, 'x = 4 · 6 : 8', INK, 19) + tx(299, 320, 'x = 3', GREEN, 22));
+    s += cell(8, 350, ['Tỉ số bằng nhau', 'Equal ratios'],
       eq(101, 428, [['a', 'b'], '=', ['c', 'd'], '=', ['a + c', 'b + d']], 18, PURPLE) +
       eq(101, 494, [['2', '3'], '=', ['4', '6'], '=', ['6', '9']], 18, INK));
-    s += cell(206, 350, ['Chia theo tỉ lệ 3 : 5', 'Split in the ratio 3 : 5'],
-      bar(219, 402, 160, 30, SPLIT_FILLS, SPLIT_STROKES) + tx(299, 466, '120 : 8 = 15', PURPLE, 18) +
+    s += cell(206, 350, ['Chia theo 3 : 5', 'Share in 3 : 5'],
+      bar(219, 402, 160, 30, SPLIT_FILLS, SPLIT_STROKES) + tx(299, 466, '120 : 8 = 15', PURPLE, 19) +
       T(299, 500, '45 và 75', '45 and 75', { size: 20, weight: 800, fill: GREEN }));
     return s + '</svg>';
   })();
@@ -233,8 +233,8 @@
     s += '<rect x="112" y="148" width="20" height="20" fill="' + YEL + '" stroke="' + YELS + '" stroke-width="2.5"/>';
     s += '<rect x="112" y="180" width="20" height="20" fill="' + SKY + '" stroke="' + SKYS + '" stroke-width="2.5"/>';
     s += '<line x1="104" y1="140" x2="370" y2="140" stroke="#cbd5e1" stroke-width="2"/>';
-    s += T(200, 228, 'Nhân cùng hệ số', 'Scale both equally', { size: 18, weight: 800, fill: GREEN });
-    return card(s, 256);
+    s += T(200, 228, 'Nhân cùng hệ số', 'Scale both equally', { size: 21, weight: 800, fill: GREEN });
+    return card(s, 260);
   })();
   /* m7-prp-whatif-add-same: 4 : 6 (scaled) against 4 : 5 (added 2), the missing water cell dashed red */
   var picAddSame = (function () {
@@ -314,7 +314,7 @@
       hint: q('Tìm số mẻ bằng cách lấy 15 chia cho 3.', 'Divide 15 by 3 to find the number of batches.'),
       proof: 'x = (2 × 15) : 3 = 10'
     },
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: q('Thêm đường, thêm nước mà nước chanh vẫn ngọt như cũ? Bí mật nằm ở tỉ lệ thức và dãy tỉ số bằng nhau.', 'More sugar, more water, yet the lemonade tastes the same? The secret is proportions and equal ratios.'),
 
@@ -355,9 +355,9 @@
           alt: q('Bình của Lan: 2 thìa đường, 3 cốc nước. Bình của mẹ: 4 thìa đường, 6 cốc nước.', 'Lan\'s jug: 2 spoons of sugar, 3 cups of water. Mum\'s jug: 4 spoons of sugar, 6 cups of water.') },
         prompt: q('Bình của mẹ ngọt hơn, nhạt hơn hay ngọt như bình của Lan?', 'Is Mum\'s jug sweeter, less sweet, or just as sweet as Lan\'s?'),
         options: [
-          { text: q('Ngọt hơn, vì có nhiều đường hơn', 'Sweeter, because it has more sugar') },
-          { text: q('Nhạt hơn, vì có nhiều nước hơn', 'Less sweet, because it has more water') },
-          { text: q('Ngọt như nhau', 'Just as sweet') }
+          { text: q('Ngọt hơn, vì bình mẹ nhiều đường hơn', 'Sweeter, because it has more sugar') },
+          { text: q('Nhạt hơn, vì bình mẹ nhiều nước hơn', 'Less sweet, because it has more water') },
+          { text: q('Ngọt như nhau, vì cùng gấp đôi', 'Just as sweet, since both doubled') }
         ],
         answer: 2,
         reveal: q('Ngọt như nhau. Bình của mẹ đúng bằng hai bình của Lan gộp lại, đường gấp đôi và nước cũng gấp đôi.\nTỉ số đường : nước không đổi, 2 : 3 = 4 : 6. Một đẳng thức như vậy gọi là **tỉ lệ thức**.', 'Just as sweet. Mum\'s jug is exactly two of Lan\'s jugs put together: twice the sugar and twice the water.\nThe sugar : water ratio stays the same: 2 : 3 = 4 : 6. An equation like this is called a **proportion**.')
@@ -393,9 +393,9 @@
           { type: 'check', question: { id: 'c-ratio', type: 'mcq',
             prompt: q('Hai tỉ số 10 : 15 và 4 : 6 có lập thành một tỉ lệ thức không?', 'Do the ratios 10 : 15 and 4 : 6 form a proportion?'),
             options: [
-              { text: q('Có, cả hai đều bằng 2/3', 'Yes, both equal 2/3'), correct: true, feedback: q('Đúng. 10/15 rút gọn cho 5 được 2/3, còn 4/6 rút gọn cho 2 cũng được 2/3.', 'Right. 10/15 divided by 5 gives 2/3, and 4/6 divided by 2 also gives 2/3.') },
+              { text: q('Có, hai tỉ số cùng bằng 2/3', 'Yes, both simplify to 2/3'), correct: true, feedback: q('Đúng. 10/15 rút gọn cho 5 được 2/3, còn 4/6 rút gọn cho 2 cũng được 2/3.', 'Right. 10/15 divided by 5 gives 2/3, and 4/6 divided by 2 also gives 2/3.') },
               { text: q('Không, vì 15 − 10 khác 6 − 4', 'No, because 15 − 10 is not 6 − 4'), feedback: q('Tỉ số so sánh bằng phép chia, không bằng phép trừ. Rút gọn cả hai rồi so sánh.', 'A ratio compares by dividing, not subtracting. Simplify both and compare.') },
-              { text: q('Không, vì 10 và 4 khác nhau', 'No, because 10 and 4 are different'), feedback: q('Các số khác nhau vẫn có thể cho tỉ số bằng nhau, như 2 : 3 và 4 : 6 của hai bình nước chanh.', 'Different numbers can still give equal ratios, like 2 : 3 and 4 : 6 in the two jugs.') }
+              { text: q('Không, vì 10 và 4 khác nhau', 'No, because 10 and 4 differ'), feedback: q('Các số khác nhau vẫn có thể cho tỉ số bằng nhau, như 2 : 3 và 4 : 6 của hai bình nước chanh.', 'Different numbers can still give equal ratios, like 2 : 3 and 4 : 6 in the two jugs.') }
             ],
             explain: q('Muốn biết hai tỉ số có lập thành tỉ lệ thức không, con rút gọn cả hai rồi so sánh.', 'To see whether two ratios form a proportion, simplify them and compare.') } },
           { type: 'chain', title: q('Tính chất: hai tích chéo bằng nhau', 'Property: the cross products are equal'), items: [
@@ -503,9 +503,9 @@
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Minh tìm x trong x/4 = 6/8 như sau: “8 − 6 = 2, nên x = 4 − 2 = 2.” Minh sai ở đâu?', 'Minh solves x/4 = 6/8 like this: “8 − 6 = 2, so x = 4 − 2 = 2.” What is wrong?'),
             options: [
-              { text: q('Tỉ số dùng phép chia, phải lấy x = 4 · 6 : 8', 'Ratios use division: x = 4 · 6 ÷ 8'), correct: true, feedback: q('Đúng. Tích chéo cho x · 8 = 24, nên x = 3. Còn 2/4 = 1/2 thì khác 6/8 = 3/4.', 'Right. Cross products give x · 8 = 24, so x = 3. And 2/4 = 1/2 is not 6/8 = 3/4.') },
-              { text: q('Minh làm đúng, hai tỉ số hơn kém đều nhau', 'Minh is right, the gaps are the same'), feedback: q('Hai tỉ số bằng nhau khi thương bằng nhau, không phải khi hiệu bằng nhau. Thử lại: 2/4 = 0,5 còn 6/8 = 0,75.', 'Two ratios are equal when the quotients match, not the differences. Check: 2/4 = 0.5 but 6/8 = 0.75.') },
-              { text: q('Minh phải cộng: x = 4 + 2 = 6', 'Minh should add: x = 4 + 2 = 6'), feedback: q('Cộng hay trừ đều sai hướng. 6/4 lớn hơn 1, còn 6/8 bé hơn 1. Con dùng tích chéo nhé.', 'Adding or subtracting both go the wrong way. 6/4 is more than 1, but 6/8 is less than 1. Use the cross products.') }
+              { text: q('Tỉ số dùng phép chia: x = 4 · 6 : 8', 'Ratios use division: x = 4 · 6 ÷ 8'), correct: true, feedback: q('Đúng. Tích chéo cho x · 8 = 24, nên x = 3. Còn 2/4 = 1/2 thì khác 6/8 = 3/4.', 'Right. Cross products give x · 8 = 24, so x = 3. And 2/4 = 1/2 is not 6/8 = 3/4.') },
+              { text: q('Minh đúng, hai tỉ số hơn kém đều nhau', 'Minh is right, the gaps are the same'), feedback: q('Hai tỉ số bằng nhau khi thương bằng nhau, không phải khi hiệu bằng nhau. Thử lại: 2/4 = 0,5 còn 6/8 = 0,75.', 'Two ratios are equal when the quotients match, not the differences. Check: 2/4 = 0.5 but 6/8 = 0.75.') },
+              { text: q('Minh phải cộng thêm: x = 4 + 2 = 6', 'Minh should add instead: x = 4 + 2'), feedback: q('Cộng hay trừ đều sai hướng. 6/4 lớn hơn 1, còn 6/8 bé hơn 1. Con dùng tích chéo nhé.', 'Adding or subtracting both go the wrong way. 6/4 is more than 1, but 6/8 is less than 1. Use the cross products.') }
             ],
             explain: q('Tìm số hạng chưa biết bằng tích chéo: x = 4 · 6 : 8 = 3. Thử lại bằng hai tích chéo.', 'Find an unknown term with cross products: x = 4 · 6 ÷ 8 = 3. Check with the two cross products.') },
 
@@ -513,7 +513,7 @@
             prompt: q('Hà viết: “1/2 = 3/6 nên (1 + 3)/(2 + 6) = 1/2 + 3/6 = 1.” Kết quả đúng của (1 + 3)/(2 + 6) là bao nhiêu?', 'Ha writes: “1/2 = 3/6, so (1 + 3)/(2 + 6) = 1/2 + 3/6 = 1.” What does (1 + 3)/(2 + 6) really equal?'),
             options: [
               { text: q('4/8 = 1/2', '4/8 = 1/2'), correct: true, feedback: q('Đúng. Theo dãy tỉ số bằng nhau, (1 + 3)/(2 + 6) bằng chính 1/2.', 'Right. By the equal ratios property, (1 + 3)/(2 + 6) equals 1/2 itself.') },
-              { text: q('1, như Hà tính', '1, as Ha says'), feedback: q('Hà đã cộng hai phân số. Còn cộng tử với tử, mẫu với mẫu là việc khác, ra 4/8 = 1/2.', 'Ha added the two fractions. Adding tops and bottoms separately is different: 4/8 = 1/2.') },
+              { text: q('2/2 = 1', '2/2 = 1'), feedback: q('Hà đã cộng hai phân số. Còn cộng tử với tử, mẫu với mẫu là việc khác, ra 4/8 = 1/2.', 'Ha added the two fractions. Adding tops and bottoms separately is different: 4/8 = 1/2.') },
               { text: q('4/12 = 1/3', '4/12 = 1/3'), feedback: q('2 + 6 = 8, không phải 12. Mẫu là 8 nên được 4/8.', '2 + 6 is 8, not 12. The bottom is 8, giving 4/8.') }
             ],
             explain: q('(a + c)/(b + d) bằng a/b, không bằng a/b + c/d.', '(a + c)/(b + d) equals a/b, not a/b + c/d.') },
@@ -522,8 +522,8 @@
             prompt: q('Có tỉ lệ thức 2/3 = 4/6. Nếu đổi chỗ 2 và 6 cho nhau thì sao?', 'Take the proportion 2/3 = 4/6. What if we swap 2 and 6?'),
             options: [
               { text: q('Vẫn là tỉ lệ thức: 6/3 = 4/2', 'Still a proportion: 6/3 = 4/2'), correct: true, feedback: q('Đúng. Tích chéo vẫn là 6 · 2 và 3 · 4, cùng bằng 12. Cả hai tỉ số đều bằng 2.', 'Right. The cross products are still 6 · 2 and 3 · 4, both 12. Both ratios equal 2.') },
-              { text: q('Không còn là tỉ lệ thức', 'It is no longer a proportion'), feedback: q('Thử tính thấy 6/3 = 2 và 4/2 = 2. Đổi chỗ hai số chéo nhau không làm thay đổi tích chéo.', 'Try it: 6/3 = 2 and 4/2 = 2. Swapping two numbers that lie across does not change the cross products.') },
-              { text: q('Chỉ đúng khi đổi cả 3 và 4', 'Only if 3 and 4 swap too'), feedback: q('Đổi cả hai cặp cũng được (6/4 = 3/2), nhưng đổi riêng 2 với 6 cũng đã đúng.', 'Swapping both pairs also works (6/4 = 3/2), but swapping only 2 and 6 is already fine.') }
+              { text: q('Không còn là tỉ lệ thức nữa', 'It is no longer a proportion'), feedback: q('Thử tính thấy 6/3 = 2 và 4/2 = 2. Đổi chỗ hai số chéo nhau không làm thay đổi tích chéo.', 'Try it: 6/3 = 2 and 4/2 = 2. Swapping two numbers that lie across does not change the cross products.') },
+              { text: q('Chỉ đúng khi đổi chỗ cả 3 và 4', 'Only valid if 3 and 4 swap too'), feedback: q('Đổi cả hai cặp cũng được (6/4 = 3/2), nhưng đổi riêng 2 với 6 cũng đã đúng.', 'Swapping both pairs also works (6/4 = 3/2), but swapping only 2 and 6 is already fine.') }
             ],
             explain: q('Trong a/b = c/d, đổi chỗ a với d, hoặc b với c, vẫn được tỉ lệ thức vì tích chéo không đổi.', 'In a/b = c/d, swapping a with d, or b with c, still gives a proportion because the cross products stay the same.') },
 
@@ -531,9 +531,9 @@
             prompt: q('Công thức chuẩn là 2 thìa đường cho 3 cốc nước. Nếu ta cộng thêm 2 vào cả hai (4 thìa đường, 5 cốc nước), bình mới có giữ đúng độ ngọt không?', 'The recipe uses 2 spoons of sugar for 3 cups of water. If we add 2 to both (4 spoons, 5 cups), does it keep the same sweetness?'),
             figure: { svg: picAddSame, alt: q('So sánh hai sơ đồ thanh: trên là 4 phần đường và 6 phần nước đúng tỉ lệ 2 : 3; dưới là 4 phần đường và 5 phần nước bị thiếu 1 phần nước.', 'Two tape diagrams: top shows 4 sugar and 6 water matching 2 : 3; bottom shows 4 sugar and 5 water, short by 1 water part.') },
             options: [
-              { text: q('Không, bình mới ngọt hơn vì 4/5 lớn hơn 2/3', 'No, it tastes sweeter because 4/5 is greater than 2/3'), correct: true, feedback: q('Kiểm tích chéo: 4 · 3 = 12 > 5 · 2 = 10, nên 4/5 > 2/3. Muốn giữ nguyên tỉ số phải nhân (4/6), không được cộng cùng một số.', 'Cross products give 4 · 3 = 12 > 5 · 2 = 10, so 4/5 > 2/3. Keeping a ratio requires multiplying (4/6), not adding the same amount.') },
-              { text: q('Có, vì cả đường và nước đều tăng thêm đúng 2', 'Yes, because both sugar and water increased by 2'), feedback: q('Tỉ lệ thức giữ nguyên khi nhân cả hai với cùng một số (2→4, 3→6), không giữ nguyên khi cộng thêm cùng một số.', 'Ratios stay equal when both numbers are multiplied by the same factor (4 and 6), not when adding the same number.') },
-              { text: q('Không, bình mới nhạt hơn vì nước tăng lên 5 cốc', 'No, it tastes weaker because water rose to 5 cups'), feedback: q('Đường tăng gấp đôi (từ 2 lên 4) còn nước chưa tăng gấp đôi (chỉ lên 5 thay vì 6), nên bình mới ngọt hơn chứ không nhạt hơn.', 'Sugar doubled (2 to 4) while water did not double (5 instead of 6), so the new pitcher is sweeter, not weaker.') }
+              { text: q('Không, bình mới ngọt hơn vì 4/5 lớn hơn 2/3', 'No, it tastes sweeter since 4/5 exceeds 2/3'), correct: true, feedback: q('Kiểm tích chéo: 4 · 3 = 12 > 5 · 2 = 10, nên 4/5 > 2/3. Muốn giữ nguyên tỉ số phải nhân (4/6), không được cộng cùng một số.', 'Cross products give 4 · 3 = 12 > 5 · 2 = 10, so 4/5 > 2/3. Keeping a ratio requires multiplying (4/6), not adding the same amount.') },
+              { text: q('Có, vì cả đường và nước cùng tăng thêm 2', 'Yes, because sugar and water both grew by 2'), feedback: q('Tỉ lệ thức giữ nguyên khi nhân cả hai với cùng một số (2→4, 3→6), không giữ nguyên khi cộng thêm cùng một số.', 'Ratios stay equal when both numbers are multiplied by the same factor (4 and 6), not when adding the same number.') },
+              { text: q('Không, bình mới nhạt hơn vì nước thành 5 cốc', 'No, it tastes weaker as water rose to 5 cups'), feedback: q('Đường tăng gấp đôi (từ 2 lên 4) còn nước chưa tăng gấp đôi (chỉ lên 5 thay vì 6), nên bình mới ngọt hơn chứ không nhạt hơn.', 'Sugar doubled (2 to 4) while water did not double (5 instead of 6), so the new pitcher is sweeter, not weaker.') }
             ],
             explain: q('2/3 = 10/15 còn 4/5 = 12/15, nên 4/5 > 2/3. Cộng cùng một số làm đổi tỉ số; chỉ nhân cùng hệ số mới giữ tỉ lệ thức.', '2/3 = 10/15 while 4/5 = 12/15, so 4/5 > 2/3. Adding the same number breaks a proportion; only scaling preserves it.') },
 
@@ -626,9 +626,9 @@
             prompt: q('Để pha sơn xanh lá, thợ trộn 3 phần sơn xanh dương với 5 phần sơn vàng. Nếu thợ dùng 15 lít sơn vàng, cần bao nhiêu lít sơn xanh dương?', 'To mix green paint, a painter combines 3 parts blue with 5 parts yellow. If 15 litres of yellow are used, how many litres of blue are needed?'),
             figure: { svg: picPaint, alt: q('Sơ đồ thanh pha sơn: hàng trên 3 ô sơn xanh dương chưa biết số lít, hàng dưới 5 ô sơn vàng tổng 15 lít.', 'Paint mixing tape diagram: top row has 3 blue parts with unknown litres, bottom row has 5 yellow parts totalling 15 litres.') },
             options: [
-              { text: q('9 lít, vì mỗi phần ứng với 3 lít', '9 litres, because each part is 3 litres'), correct: true, feedback: q('5 phần sơn vàng ứng với 15 lít nên mỗi phần là 15 : 5 = 3 lít. Vậy 3 phần sơn xanh dương là 3 · 3 = 9 lít.', '5 parts of yellow make 15 litres, so 1 part is 15 ÷ 5 = 3 litres. Then 3 parts of blue give 3 × 3 = 9 litres.') },
-              { text: q('13 lít, vì 15 hơn 5 là 10 nên cộng 10 vào 3', '13 litres, because 15 is 10 more than 5, so add 10 to 3'), feedback: q('Tỉ lệ dùng phép nhân, không cộng chênh lệch. 15 gấp 3 lần 5 nên sơn xanh dương cũng gấp 3 lần 3, thành 9 lít.', 'Ratios scale by multiplying, not adding the difference. Since 15 is 3 times 5, blue paint is 3 times 3, which is 9 litres.') },
-              { text: q('25 lít, vì lấy 15 nhân 5 rồi chia 3', '25 litres, from 15 times 5 divided by 3'), feedback: q('Con đặt ngược tỉ số! Tỉ lệ thức đúng là x/15 = 3/5, nên x = (15 · 3) : 5 = 9 lít, nhỏ hơn 15 lít vàng.', 'The ratio was flipped! The right proportion is x/15 = 3/5, giving x = (15 × 3) ÷ 5 = 9 litres, less than 15 litres of yellow.') }
+              { text: q('9 lít, vì mỗi phần ứng với 3 lít sơn', '9 litres, because each part is 3 litres'), correct: true, feedback: q('5 phần sơn vàng ứng với 15 lít nên mỗi phần là 15 : 5 = 3 lít. Vậy 3 phần sơn xanh dương là 3 · 3 = 9 lít.', '5 parts of yellow make 15 litres, so 1 part is 15 ÷ 5 = 3 litres. Then 3 parts of blue give 3 × 3 = 9 litres.') },
+              { text: q('13 lít, vì 15 hơn 5 là 10 nên cộng vào 3', '13 litres, adding 10 to 3 since 15 − 5 = 10'), feedback: q('Tỉ lệ dùng phép nhân, không cộng chênh lệch. 15 gấp 3 lần 5 nên sơn xanh dương cũng gấp 3 lần 3, thành 9 lít.', 'Ratios scale by multiplying, not adding the difference. Since 15 is 3 times 5, blue paint is 3 times 3, which is 9 litres.') },
+              { text: q('25 lít, vì lấy 15 nhân 5 rồi chia 3', '25 litres, taking 15 times 5 then ÷ 3'), feedback: q('Con đặt ngược tỉ số! Tỉ lệ thức đúng là x/15 = 3/5, nên x = (15 · 3) : 5 = 9 lít, nhỏ hơn 15 lít vàng.', 'The ratio was flipped! The right proportion is x/15 = 3/5, giving x = (15 × 3) ÷ 5 = 9 litres, less than 15 litres of yellow.') }
             ],
             explain: q('Trên sơ đồ thanh, 5 phần vàng = 15 lít → 1 phần = 3 lít → 3 phần xanh dương = 9 lít (kiểm tra: 9/15 = 3/5).', 'On the tape diagram, 5 yellow parts = 15 L → 1 part = 3 L → 3 blue parts = 9 L (check: 9/15 = 3/5).') }
         ],
@@ -682,7 +682,7 @@
    }
   },
   "p-sum": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"60\" height=\"36\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"84\" y=\"42\" width=\"60\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"168\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1/2</text><rect x=\"24\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"144\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"192\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">3/6</text><rect x=\"224\" y=\"68\" width=\"160\" height=\"74\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"304\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">(1+3)/(2+6) = ?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"60\" height=\"36\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"84\" y=\"42\" width=\"60\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"168\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">1/2</text><rect x=\"24\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"126\" width=\"24\" height=\"36\" fill=\"#059669\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"96\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"144\" y=\"126\" width=\"24\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"192\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">3/6</text><rect x=\"212\" y=\"68\" width=\"176\" height=\"74\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"300\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">(1+3)/(2+6) = ?</text></svg>",
    "alt": {
     "vi": "Hai thanh tỉ lệ 1/2 và 3/6 kèm dấu ghép (1+3)/(2+6) chấm hỏi bên phải.",
     "en": "Two ratio bars for 1/2 and 3/6 beside the combined fraction (1+3)/(2+6) = ?."

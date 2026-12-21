@@ -121,3 +121,52 @@ test('b7-seed-germination: widget runs in fake DOM and ticks all 4 explore tasks
   assert.equal(done['check-rank'], true);
   assert.equal(done['check-event'], true);
 });
+
+test('b7-seed-germination: figures satisfy font size and text-in-frame rules (luật 21, 91)', () => {
+  const s = lesson.steps;
+  const figs = [];
+  const add = (w, f) => { if (f && f.svg) figs.push({ w, svg: f.svg }); };
+  add('hook', s.hook.figure);
+  s.why.blocks.forEach((b, i) => {
+    if (b.type === 'chain') b.items.forEach((it, j) => add('why' + i + '.' + j, it));
+    if (b.type === 'figure') add('why' + i, b);
+    if (b.type === 'check') add(b.question.id, b.question.figure);
+  });
+  add('map', s.summary.figure);
+  s.summary.keyPoints.forEach((k, i) => add('kp' + i, k));
+  s.practice.questions.forEach((q) => add(q.id, q.figure));
+  add('apply', s.apply.figure);
+  s.apply.questions.forEach((q) => add(q.id, q.figure));
+
+  assert.ok(figs.length >= 9);
+  figs.forEach((f) => {
+    const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(f.svg);
+    assert.ok(vb, f.w + ' has viewBox');
+    const W = +vb[1];
+    const rects = [...f.svg.matchAll(/<rect\b([^>]*)\/>/g)].map((mm) => {
+      const a = mm[1];
+      const num = (k) => { const r = new RegExp('\\b' + k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      return { x: num('x'), y: num('y'), w: num('width'), h: num('height') };
+    }).filter((r) => r.w > 0 && r.w < W - 1);
+    [...f.svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].forEach((mm) => {
+      const attrs = mm[1];
+      const fsM = /font-size="([\d.]+)"/.exec(attrs);
+      const xM = /\bx="([\d.]+)"/.exec(attrs);
+      const yM = /\by="([\d.]+)"/.exec(attrs);
+      if (!fsM) return;
+      const fs = +fsM[1], x = xM ? +xM[1] : 0, y = yM ? +yM[1] : 0;
+      const isEn = /class="[^"]*\ben\b/.test(attrs);
+      assert.ok(fs >= (isEn ? 14 : 18), f.w + ': font-size ' + fs + ' too small');
+      const raw = mm[2];
+      const lines = raw.includes('<tspan') ? [...raw.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1]) : [raw];
+      lines.forEach((txt) => {
+        const clean = txt.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+        if (!clean) return;
+        const est = clean.length * 0.55 * fs;
+        assert.ok(est < W - 16, f.w + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds canvas ' + (W - 16));
+        const box = rects.filter((r) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h).sort((a, b) => a.w - b.w)[0];
+        if (box) assert.ok(est < box.w - 16, f.w + ': "' + clean + '" (' + est.toFixed(1) + ') exceeds box ' + (box.w - 16));
+      });
+    });
+  });
+});

@@ -663,8 +663,8 @@ test('toan3-t4: both borrowed clock MCQs resolve and have the correct times', ()
 
   const film = math34('m3-clock/a-film');
   const [startHour, hours, minutes] = promptNumbers(film, 3);
-  checkLabel(film, `Hết lúc ${startHour + hours} giờ ${minutes} phút chiều`,
-    `It ends at ${startHour + hours}:${minutes} p.m.`);
+  checkLabel(film, `${startHour + hours} giờ ${minutes} phút chiều, cộng ${hours} giờ ${minutes} phút`,
+    `${startHour + hours}:${minutes} p.m., adding ${hours} hour and ${minutes} min`);
 });
 
 // Match table cells to their column headings by the drawn x coordinate.

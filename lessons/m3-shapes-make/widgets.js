@@ -21,7 +21,7 @@
   function fillsSquare(corner) { return corner === 'tr'; }
   function mission(tool, st) {
     if (tool === 'square' && st.angle === 'B' && st.verdict === 'yes') return 'right';
-    if (tool === 'compass' && st.r === 4 && st.d === 8) return 'circle';
+    if (tool === 'compass' && st.d === diameter(st.r)) return 'circle';
     if (tool === 'grid' && fillsSquare(st.corner)) return 'square';
     return null;
   }
