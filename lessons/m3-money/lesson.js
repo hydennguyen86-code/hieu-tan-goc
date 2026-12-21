@@ -14,8 +14,8 @@
   function box(x, y, w, h, fill, stroke, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 14) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
   /* a note: w x w/2 rectangle, inner frame, big number */
   function bill(x, y, w, den) {
-    var l = LOOK[den], h = w / 2, txt = sp(den), fit = Math.floor((w - 18) / (txt.length * 0.55));
-    var size = Math.max(12, Math.min(fit, Math.round(w * [0.30, 0.25, 0.21][Math.min(2, Math.max(0, txt.length - 5))])));
+    var l = LOOK[den], h = w / 2, txt = sp(den), fit = Math.floor((w * 0.86 - 17) / (txt.length * 0.55));
+    var size = Math.max(18, Math.min(fit, Math.round(w * [0.30, 0.25, 0.21][Math.min(2, Math.max(0, txt.length - 5))])));
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="7" fill="' + l.f + '" stroke="' + l.s + '" stroke-width="3"/>' +
       '<rect x="' + (x + w * 0.07) + '" y="' + (y + h * 0.14) + '" width="' + (w * 0.86) + '" height="' + (h * 0.72) + '" rx="4" fill="none" stroke="' + l.t + '" stroke-width="1.5" opacity="0.45"/>' +
       '<text x="' + (x + w / 2) + '" y="' + (y + h * 0.65) + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + l.t + '">' + sp(den) + '</text>';
@@ -24,7 +24,7 @@
   /* hook: 5 notes of 1 000 vs one note of 50 000 */
   var figHook = (function () {
     var s = '<svg viewBox="0 0 400 296" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="296" fill="#f8fafc"/>', i;
-    for (i = 0; i < 5; i++) s += bill(14 + (i % 3) * 68, 28 + Math.floor(i / 3) * 44, 62, 1000);
+    for (i = 0; i < 5; i++) s += bill(10 + (i % 3) * 73, 28 + Math.floor(i / 3) * 44, 70, 1000);
     s += T(110, 154, 'Nam: 5 tờ', 'Nam: 5 notes', { size: 22, weight: 800, fill: INK });
     s += bill(234, 42, 152, 50000);
     s += T(310, 154, 'Mai: 1 tờ', 'Mai: 1 note', { size: 22, weight: 800, fill: INK });
@@ -71,11 +71,11 @@
   var picTenRow = pic(grid(16, 22, 68, 1000, 10, 5, 7) + eq(200, 165, '10 × 1 000 = 10 000'));
   var picStack = pic(stack(20, 18, 112, 1000, 10) + sign(207, 86, '=', 44) + bill(235, 40, 140, 10000) +
     lbl(99, 160, '10 tờ', '10 notes', 22) + lbl(305, 160, '1 tờ', '1 note', 22));
-  var picFifty = pic(grid(16, 16, 68, 10000, 5, 5, 7) + sign(200, 92, '=', 40) + bill(130, 106, 140, 50000) +
+  var picFifty = pic(grid(6, 16, 76, 10000, 5, 5, 2) + sign(200, 92, '=', 40) + bill(130, 106, 140, 50000) +
     eq(200, 206, '5 × 10 000 = 50 000', 22, INK));
 
   /* myth: thirteen 2 000 notes against one 50 000 note */
-  var picMyth = pic(grid(14, 16, 60, 2000, 13, 4, 6) + bill(282, 50, 106, 50000) +
+  var picMyth = pic(grid(6, 16, 66, 2000, 13, 4, 3) + bill(282, 50, 106, 50000) +
     eq(200, 196, '26 000 < 50 000', 30, RED));
 
   /* one amount, three ways: 15 000 */
@@ -100,8 +100,8 @@
   var picThree = pic(bill(16, 36, 104, 20000) + sign(134, 72, '+', 32) + bill(148, 36, 104, 10000) + sign(266, 72, '+', 32) + bill(280, 36, 104, 5000) +
     eq(200, 140, '= 35 000', 32) + lbl(200, 184, 'ít tờ nhất', 'fewest notes', 22, GREEN));
   var picPairs = pic(
-    bill(14, 20, 84, 20000) + sign(112, 50, '+', 28) + bill(126, 20, 84, 20000) + eq(282, 52, '40 000', 26, INK) + cross(372, 42, 14) + lbl(282, 84, 'thừa', 'too much', 22, RED) +
-    bill(14, 124, 84, 20000) + sign(112, 154, '+', 28) + bill(126, 124, 84, 10000) + eq(282, 156, '30 000', 26, INK) + cross(372, 146, 14) + lbl(282, 188, 'thiếu', 'too little', 22, RED), 232);
+    bill(10, 20, 100, 20000) + sign(121, 50, '+', 28) + bill(132, 20, 100, 20000) + eq(292, 52, '40 000', 26, INK) + cross(380, 42, 14) + lbl(292, 84, 'thừa', 'too much', 22, RED) +
+    bill(10, 124, 100, 20000) + sign(121, 154, '+', 28) + bill(132, 124, 100, 10000) + eq(292, 156, '30 000', 26, INK) + cross(380, 146, 14) + lbl(292, 188, 'thiếu', 'too little', 22, RED), 232);
 
   /* chain 3: change */
   function notebook(x, y) {
@@ -149,7 +149,7 @@
     }
     var s = '<svg viewBox="0 0 400 1092" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1092" fill="#f8fafc"/>';
     s += '<rect x="80" y="16" width="240" height="64" rx="32" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + T(200, 44, 'đồng', 'dong', { size: 24, weight: 800, fill: '#4c1d95' });
-    s += cell(20, 96, grid(34, 118, 62, 1000, 5, 3, 6) + sign(248, 160, '<', 36, RED) + bill(272, 124, 92, 50000),
+    s += cell(20, 96, grid(30, 118, 66, 1000, 5, 3, 4) + sign(248, 160, '<', 36, RED) + bill(272, 124, 92, 50000),
       ['Đọc số, không đếm tờ', 'Read the number'], '5 000 < 50 000', '#fff', MUTED);
     s += cell(20, 344, bill(42, 376, 116, 10000) + sign(186, 416, '=', 40) + stack(214, 360, 100, 1000, 10),
       ['Đổi tiền', 'Exchange'], '10 000 = 10 × 1 000', '#fff', MUTED);
