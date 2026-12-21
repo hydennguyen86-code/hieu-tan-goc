@@ -1010,7 +1010,11 @@
     S('s4-nd-sign', 's4-nutrition-diseases', 'nhận ra dấu hiệu bệnh do ăn thiếu chất (quáng gà, còi xương, suy dinh dưỡng) và do ăn thừa chất (thừa cân, béo phì)', 'recognising signs of nutrient deficiency (night blindness, rickets, undernutrition) and of excess (overweight, obesity)', 's4nd-c1 s4nd-c2 s4nd-p1 s4nd-p2 s4nd-p4'),
     S('s4-nd-act', 's4-nutrition-diseases', 'điều chỉnh bữa ăn, vận động và khuyên đi khám thay vì tự uống thuốc bổ', 'adjusting meals and activity, and seeing a doctor instead of self-medicating', 's4nd-p3 s4nd-p5 s4nd-a1 s4nd-a2 s4nd-a3'),
     S('s4-fl-label', 's4-food-label', 'đọc nhãn thực phẩm: NSX, HSD, "sử dụng tốt nhất trước" và hạn dùng sau khi mở', 'reading food labels: manufacture date, expiry date, best-before and use-after-opening limits', 's4fl-c1 s4fl-c2 s4fl-p1 s4fl-p5 s4fl-a3'),
-    S('s4-fl-choose', 's4-food-label', 'chọn thực phẩm an toàn: bao bì nguyên vẹn, dấu hiệu tươi ngon, bỏ đồ hỏng', 'choosing safe food: intact packaging, signs of freshness, throwing out spoiled food', 's4fl-p2 s4fl-p3 s4fl-p4 s4fl-a1 s4fl-a2')
+    S('s4-fl-choose', 's4-food-label', 'chọn thực phẩm an toàn: bao bì nguyên vẹn, dấu hiệu tươi ngon, bỏ đồ hỏng', 'choosing safe food: intact packaging, signs of freshness, throwing out spoiled food', 's4fl-p2 s4fl-p3 s4fl-p4 s4fl-a1 s4fl-a2'),
+    S('s4-sn-light', 's4-be-seen', 'phân biệt vật phát sáng với vật được chiếu sáng; phản quang chỉ sáng khi có đèn chiếu tới', 'telling light sources from lit objects; reflectors only shine when a light hits them', 's4sn-c1 s4sn-c2 s4sn-p1 s4sn-p2 s4sn-p5'),
+    S('s4-sn-safe', 's4-be-seen', 'chọn cách để tài xế thấy mình khi đi bộ lúc trời tối: chỗ đứng, phản quang hai phía, đèn xe đạp', 'choosing how to be seen when walking after dark: where to stand, reflectors on all sides, bike lights', 's4sn-p3 s4sn-p4 s4sn-a1 s4sn-a2 s4sn-a3'),
+    S('s4-hc-heat', 's4-hot-car', 'nhiệt truyền từ vật nóng hơn sang vật lạnh hơn: vì sao ô tô đỗ nắng nóng lên và làm cơ thể nóng theo', 'heat flows from hotter to colder: why a car parked in the sun heats up and heats the body', 's4hc-c1 s4hc-p1 s4hc-p3 s4hc-p5 s4hc-a1'),
+    S('s4-hc-act', 's4-hot-car', 'giữ an toàn quanh ô tô: không ngồi chờ trong xe kín, cách cầu cứu khi bị kẹt, báo người lớn và gọi 112', 'staying safe around cars: not waiting in a closed car, signalling for help if trapped, telling adults and calling 112', 's4hc-p2 s4hc-p4 s4hc-a2 s4hc-a3 s4hc-a4')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),
@@ -1034,7 +1038,9 @@
     S('s5-fl-parts', 's5-flowers', 'cấu tạo hoa: nhị, nhuỵ, cánh hoa và vai trò', 'flower parts: stamen, pistil, petals and roles', 'c-pollen p-stage p-petal p-both'),
     S('s5-fl-poll', 's5-flowers', 'thụ phấn nhờ côn trùng, thụ tinh và tạo quả hạt', 'insect pollination, fertilisation and fruit/seed', 'p-seed a-pumpkin a-fruit'),
     S('s5-bs-rule', 's5-body-safety', 'quy tắc đồ bơi, bí mật vui và bí mật xấu, nhận ra cái chạm không an toàn kể cả từ người quen', 'the swimsuit rule, good and bad secrets, spotting unsafe touch even from people we know', 's5bs-c1 s5bs-c2 s5bs-p1 s5bs-p2 s5bs-a2'),
-    S('s5-bs-tell', 's5-body-safety', 'nói không, kể với người lớn tin cậy, không tự trách mình và gọi tổng đài 111', 'saying no, telling a trusted adult, not blaming yourself and calling the 111 hotline', 's5bs-p3 s5bs-p4 s5bs-p5 s5bs-a1 s5bs-a3')
+    S('s5-bs-tell', 's5-body-safety', 'nói không, kể với người lớn tin cậy, không tự trách mình và gọi tổng đài 111', 'saying no, telling a trusted adult, not blaming yourself and calling the 111 hotline', 's5bs-p3 s5bs-p4 s5bs-p5 s5bs-a1 s5bs-a3'),
+    S('s5-ls-stages', 's5-life-stages', 'phân biệt các giai đoạn phát triển chính của con người và đặc điểm từng giai đoạn', 'telling apart the main stages of human development and what marks each one', 's5ls-p1 s5ls-p2 s5ls-p4 s5ls-a1'),
+    S('s5-ls-care', 's5-life-stages', 'chăm sóc em bé và ông bà an toàn: đồ nhỏ, pin cúc áo, nhãn độ tuổi, phòng ngã và gọi 115', 'caring safely for babies and grandparents: small parts, button batteries, age labels, preventing falls and calling 115', 's5ls-c1 s5ls-c2 s5ls-p3 s5ls-a2 s5ls-a3 s5ls-a4')
   ];
 
   var toan1 = [
