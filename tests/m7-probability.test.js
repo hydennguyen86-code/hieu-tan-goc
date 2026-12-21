@@ -475,22 +475,22 @@ test('"bi đỏ" card: 3 ticks under the red balls and 2 crosses under the blue 
   assert.equal(m.kind(BAG32, (o) => o === 'red'), 'random');
 });
 
-test('picWheel4 (chain 3): 4 sectors of 90 degrees', () => {
+test('picWheel3 (chain 3): 3 sectors of 120 degrees', () => {
   const it = chainOf('Khi các kết quả')[1];
-  same(sectors(it.svg), [90, 90, 90, 90]);
+  same(sectors(it.svg), [120, 120, 120]);
   assert.equal(sectors(it.svg).reduce((s, x) => s + x, 0), 360);
-  assert.ok(texts(it.svg, 'vi').some((t) => /90°/.test(t)));
-  assert.equal(m.probability(1, 4).text, '1/4');
-  assert.ok(allTexts(it.svg).includes('mỗi số: 1/4'));
+  assert.ok(texts(it.svg, 'vi').some((t) => /120°/.test(t)));
+  assert.equal(m.probability(1, 3).text, '1/3');
+  assert.ok(allTexts(it.svg).includes('mỗi số: 1/3'));
 });
 
-test('summary map: the centre wheel has 4 sectors of 90 degrees; also coin (1/2) and die (1/6)', () => {
+test('summary map: the centre wheel has 3 sectors of 120 degrees; also coin (1/2) and die (1/6)', () => {
   const svg = steps.summary.figure.svg;
-  same(sectors(svg), [90, 90, 90, 90]);
+  same(sectors(svg), [120, 120, 120]);
   assert.equal(count(svg, /class="coin coin-S"/g), 1); assert.equal(count(svg, /class="coin coin-N"/g), 1);
   same(dice(svg).map((x) => x.n), [1, 2, 3, 4, 5, 6]);
   const t = allTexts(svg);
-  for (const s of ['1/2', '1/4', '1/6', '0', '1']) assert.ok(t.includes(s), s);
+  for (const s of ['1/2', '1/3', '1/6', '0', '1']) assert.ok(t.includes(s), s);
 });
 
 test('picWheel8 (check c-wheel8): 8 sectors of 45 degrees, needle on part 5', () => {
@@ -512,7 +512,7 @@ test('step-6 (apply) wheel figure: 8 sectors of 45 degrees, 4 blue for An and 4 
 });
 
 test('wheel sectors are drawn at the angles the model gives (sector paths touch onCircle points)', () => {
-  const svg = chainOf('Khi các kết quả')[1].svg, k = 4;
+  const svg = chainOf('Khi các kết quả')[1].svg, k = 3;
   const paths = [...svg.matchAll(/<path d="M110,110 L([\d.-]+),([\d.-]+) A88,88 0 0 1 ([\d.-]+),([\d.-]+) Z"/g)];
   assert.equal(paths.length, k);
   paths.forEach((p, i) => {
@@ -865,7 +865,7 @@ test('picMany groups thousands with a space in both languages', () => {
 /* Đợt nguồn mở 3 (IM 6–8 lớp 7 đơn vị 8, chỉ lấy ý): 3 câu mới, version 4. */
 test('nguồn mở đợt 3: new items, answers and pictures', () => {
   const L = KL.lessons['m7-probability'];
-  assert.equal(L.version, 4);
+  assert.equal(L.version, 5);
   const p = practiceOf('m7-pr-whatif-add-card');
   assert.equal(p.kind, 'what-if'); assert.equal(correctIdx(p), 0); assert.match(correctOf(p)[0].text.vi, /1\/5/);
   assert.equal((p.figure.svg.match(/class="num-card"/g) || []).length, 5);
@@ -877,4 +877,27 @@ test('nguồn mở đợt 3: new items, answers and pictures', () => {
   assert.equal((a2.figure.svg.match(/class="sector" data-deg="72"/g) || []).length, 5);
   assert.equal((a2.figure.svg.match(/class="marble"/g) || []).length, 9);
   [p, a1, a2].forEach((q) => [...q.figure.svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18, q.id)));
+});
+
+test('luật 91: chữ trong mọi khung SVG không tràn hộp', () => {
+  const attr = (s, k) => { const mt = s.match(new RegExp(k + '="([\\d.]+)"')); return mt ? Number(mt[1]) : NaN; };
+  const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  allFigures().forEach(({ where, svg }) => {
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((r) => ({
+      x: attr(r[0], 'x'), y: attr(r[0], 'y'), w: attr(r[0], 'width'), h: attr(r[0], 'height')
+    })).filter((r) => Number.isFinite(r.x) && Number.isFinite(r.y) && r.w >= 80 && r.w < 395 && r.h >= 36);
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)) {
+      const attrs = tm[1], txt = decode(tm[2]).trim();
+      if (!txt) continue;
+      const fs = attr(attrs, 'font-size'), x = attr(attrs, 'x'), y = attr(attrs, 'y');
+      const isEn = /\bclass="[^"]*\ben\b/.test(attrs);
+      if (!isEn && Number.isFinite(fs)) assert.ok(fs >= 18, where + ' font-size ' + fs + ' < 18: ' + txt);
+      if (!Number.isFinite(fs) || !Number.isFinite(x) || !Number.isFinite(y)) continue;
+      const host = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 4)
+        .sort((a, b) => a.w - b.w)[0];
+      if (!host) continue;
+      const est = txt.length * 0.55 * fs;
+      assert.ok(est < host.w - 16, where + ': "' + txt + '" (' + est.toFixed(1) + 'px) tràn khung rộng ' + host.w + 'px');
+    }
+  });
 });

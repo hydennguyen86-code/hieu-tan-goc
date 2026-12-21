@@ -212,7 +212,7 @@
       F(298, 410, '2 − x³ + 4x', 20) + arrow(298, 422, 298, 448, MUTED, 4) + F(298, 480, '−x³ + 4x + 2', 22, GREEN) +
       L(298, 507, 'luỹ thừa giảm', 'descending powers', 18, MUTED));
     /* degree and coefficients */
-    s += cell(8, 552, 188, 252, ORANGE, ['Bậc, hệ số', 'Degree, coefficients'],
+    s += cell(8, 552, 188, 252, ORANGE, ['Bậc, hệ số', 'Degree & coeffs'],
       F(102, 636, '−x³ + 4x + 2', 22) + L(102, 672, 'bậc 3', 'degree 3', 18, BLUE) +
       L(102, 716, 'hệ số cao nhất −1', 'leading coeff. −1', 18, ORANGE) + L(102, 760, 'hệ số tự do 2', 'constant term 2', 18, GREEN));   // 46 apart: room for each English line
     /* roots */
@@ -265,7 +265,7 @@
 
   KL.registerLesson({
     id: 'm7-polynomial',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: q('Vì sao 2x + 3x² không bằng 5x³, dù thử x = 1 thấy khớp? Con dùng thẻ đại số để thu gọn, sắp xếp đa thức và tìm nghiệm.',
       'Why is 2x + 3x² not 5x³, even though x = 1 seems to work? Use algebra tiles to collect, sort a polynomial and find its roots.'),
@@ -310,9 +310,9 @@
         figure: { svg: picHook, alt: q('2 thẻ x và 3 thẻ vuông x², bên cạnh ghi “= 5x³ ?”. Bên dưới ghi: với x = 1 thì 2 + 3 = 5 và 5 · 1 = 5.', 'Two x tiles and three square x² tiles, next to “= 5x³ ?”. Below: at x = 1, 2 + 3 = 5 and 5 · 1 = 5.') },
         prompt: q('Vậy 2x + 3x² = 5x³ có đúng với mọi x không?', 'So is 2x + 3x² = 5x³ true for every x?'),
         options: [
-          { text: q('Đúng, vì thử x = 1 thấy khớp', 'Yes, x = 1 shows it works') },
-          { text: q('Sai, 2x và 3x² khác bậc nên để nguyên', 'No: 2x and 3x² have different degrees, so leave them') },
-          { text: q('Sai, phải là 6x³ vì 2 · 3 = 6', 'No: it should be 6x³, since 2 · 3 = 6') }
+          { text: q('Đúng, vì thử x = 1 thấy hai vế khớp', 'Yes, because trying x = 1 makes both match') },
+          { text: q('Sai, 2x và 3x² khác bậc nhau', 'No, 2x and 3x² differ in degree') },
+          { text: q('Sai, phải là 6x³ vì 2·3=6', 'No, it is 6x³ since 2 · 3 = 6') }
         ],
         answer: 1,
         reveal: q('Minh viết sai. Thử x = 2 thì 2x + 3x² = 4 + 12 = 16, còn 5x³ = 5 · 8 = 40. Chỉ một giá trị khớp thì chưa đủ.\nThẻ x và thẻ x² khác hình, khác bậc, nên không gộp được. Chỉ đơn thức cùng bậc mới cộng được, như 2x² + 3x² = 5x².',
@@ -453,36 +453,36 @@
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: q('Bình tính P(x) = x² + 3x tại x = −2 như sau: −2² + 3 · (−2) = −4 − 6 = −10. Bình sai ở đâu?', 'Binh works out P(x) = x² + 3x at x = −2 like this: −2² + 3 · (−2) = −4 − 6 = −10. Where is the mistake?'),
             options: [
-              { text: q('Quên ngoặc, phải là (−2)² = 4', 'No brackets: it should be (−2)² = 4'), correct: true, feedback: q('Chuẩn rồi. (−2)² = 4, nên P(−2) = 4 − 6 = −2.', 'Exactly. (−2)² = 4, so P(−2) = 4 − 6 = −2.') },
-              { text: q('Phải là 3 · (−2) = 6', 'It should be 3 · (−2) = 6'), feedback: q('Số dương nhân số âm ra số âm, nên 3 · (−2) = −6. Phần này Bình làm đúng.', 'A positive times a negative is negative: 3 · (−2) = −6. Binh got this part right.') },
-              { text: q('Bình làm đúng, P(−2) = −10', 'Binh is right: P(−2) = −10'), feedback: q('−2² là −(2²) = −4, nhưng x² tại x = −2 là (−2)² = 4. Kết quả đúng là −2.', '−2² is −(2²) = −4, but x² at x = −2 is (−2)² = 4. The right answer is −2.') }
+              { text: q('Thiếu ngoặc: (−2)² = 4', 'Missing brackets: (−2)² = 4'), correct: true, feedback: q('Chuẩn rồi. (−2)² = 4, nên P(−2) = 4 − 6 = −2.', 'Exactly. (−2)² = 4, so P(−2) = 4 − 6 = −2.') },
+              { text: q('Sai ở phép nhân sau: 3 · (−2) = 6', 'Wrong product: it must be 3 · (−2) = 6'), feedback: q('Số dương nhân số âm ra số âm, nên 3 · (−2) = −6. Phần này Bình làm đúng.', 'A positive times a negative is negative: 3 · (−2) = −6. Binh got this part right.') },
+              { text: q('Bình tính đúng cả hai bước, P(−2) = −10', 'Binh did both steps right: P(−2) = −10'), feedback: q('−2² là −(2²) = −4, nhưng x² tại x = −2 là (−2)² = 4. Kết quả đúng là −2.', '−2² is −(2²) = −4, but x² at x = −2 is (−2)² = 4. The right answer is −2.') }
             ],
             explain: q('Thay số âm vào biến thì đặt trong ngoặc. Bình phương một số âm luôn ra số dương.', 'Put a negative number in brackets. The square of a negative number is always positive.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('P(x) = −2x³ + x² + 7 có bậc 3. Nếu cộng thêm hạng tử 2x³ thì sao?', 'P(x) = −2x³ + x² + 7 has degree 3. What happens if you add the term 2x³?'),
             options: [
-              { text: q('Bậc thành 2, hệ số cao nhất là 1', 'Degree becomes 2, leading coefficient 1'), correct: true, feedback: q('Đúng thế. −2x³ + 2x³ = 0, còn x² + 7 nên bậc 2, hệ số cao nhất 1.', 'Right. −2x³ + 2x³ = 0, leaving x² + 7: degree 2, leading coefficient 1.') },
+              { text: q('Bậc thành 2, hệ số cao nhất là 1', 'Now degree 2, leading coefficient 1'), correct: true, feedback: q('Đúng thế. −2x³ + 2x³ = 0, còn x² + 7 nên bậc 2, hệ số cao nhất 1.', 'Right. −2x³ + 2x³ = 0, leaving x² + 7: degree 2, leading coefficient 1.') },
               { text: q('Vẫn bậc 3, hệ số cao nhất là 0', 'Still degree 3, leading coefficient 0'), feedback: q('Hệ số cao nhất của đa thức thu gọn phải khác 0. Hạng tử bậc 3 đã mất nên bậc giảm.', 'The leading coefficient of a collected polynomial is never 0. The degree-3 term is gone, so the degree drops.') },
-              { text: q('Bậc thành 6, vì 3 + 3 = 6', 'Degree becomes 6, since 3 + 3 = 6'), feedback: q('Cộng hai đơn thức cùng bậc thì cộng hệ số, giữ nguyên số mũ. Số mũ không cộng lại.', 'Adding monomials of the same degree adds the coefficients and keeps the exponent. Exponents are not added.') }
+              { text: q('Bậc thành 6, vì cộng số mũ 3 + 3 = 6', 'Degree becomes 6, since 3 + 3 = 6'), feedback: q('Cộng hai đơn thức cùng bậc thì cộng hệ số, giữ nguyên số mũ. Số mũ không cộng lại.', 'Adding monomials of the same degree adds the coefficients and keeps the exponent. Exponents are not added.') }
             ],
             explain: q('Thêm một hạng tử có thể khử mất hạng tử bậc cao nhất, nên luôn thu gọn rồi mới đọc bậc.', 'A new term can cancel the highest term, so always collect before reading the degree.') },
           { id: 'm7-po-whatif-zero-coef', type: 'mcq', kind: 'what-if',
             prompt: q('Đa thức Q(x) = −x³ + 4x² − 3x + 6 có bậc 3. Nếu đổi hệ số của x² từ 4 thành 0, bậc của đa thức mới là bao nhiêu?', 'The polynomial Q(x) = −x³ + 4x² − 3x + 6 has degree 3. If the coefficient of x² changes from 4 to 0, what is the new degree?'),
             figure: { svg: picZeroCoef, alt: q('Bốn thẻ hạng tử của −x³ + 4x² − 3x + 6, trong đó thẻ 4x² đổi thành 0x² mờ nét đứt, ba thẻ kia giữ nguyên.', 'Four term cards for −x³ + 4x² − 3x + 6 with the 4x² card faded to dashed 0x² and the other three unchanged.') },
             options: [
-              { text: q('Vẫn là bậc 3, vì hạng tử −x³ vẫn còn', 'Still degree 3, because the term −x³ remains'), correct: true, feedback: q('Đúng. Đa thức mới là −x³ − 3x + 6; hạng tử bậc cao nhất vẫn là −x³ nên bậc không đổi.', 'Right. The new polynomial is −x³ − 3x + 6; its highest term is still −x³, so the degree stays 3.') },
+              { text: q('Vẫn là bậc 3, vì hạng tử −x³ còn', 'Still degree 3, since −x³ stays'), correct: true, feedback: q('Đúng. Đa thức mới là −x³ − 3x + 6; hạng tử bậc cao nhất vẫn là −x³ nên bậc không đổi.', 'Right. The new polynomial is −x³ − 3x + 6; its highest term is still −x³, so the degree stays 3.') },
               { text: q('Giảm xuống bậc 2, vì mất một hạng tử', 'Drops to degree 2, because one term vanished'), feedback: q('Bậc chỉ phụ thuộc số mũ cao nhất còn lại, không phụ thuộc số hạng tử. Hạng tử −x³ vẫn có bậc 3.', 'Degree depends on the highest power left, not the count of terms. The term −x³ still has degree 3.') },
-              { text: q('Giảm xuống bậc 1, vì không còn x²', 'Drops to degree 1, since x² is gone'), feedback: q('Khuyết x² chỉ làm đa thức thiếu bậc 2, còn hạng tử −x³ vẫn có số mũ 3 cao nhất.', 'Missing x² only leaves a gap at degree 2; −x³ still has the highest power, 3.') }
+              { text: q('Còn bậc 1, vì không còn x²', 'Now degree 1, since x² is gone'), feedback: q('Khuyết x² chỉ làm đa thức thiếu bậc 2, còn hạng tử −x³ vẫn có số mũ 3 cao nhất.', 'Missing x² only leaves a gap at degree 2; −x³ still has the highest power, 3.') }
             ],
             explain: q('Đổi một hệ số thành 0 chỉ làm giảm bậc khi đó là hệ số của hạng tử bậc cao nhất. Ở đây −x³ giữ nguyên nên bậc vẫn là 3.', 'Changing a coefficient to 0 lowers the degree only for the highest term. Since −x³ stays, the degree is still 3.') },
 
           { id: 'p-root', type: 'mcq', kind: 'explain',
             prompt: q('Q(x) = x² − 3x có Q(1) = −2. Lan nói: “−2 là một nghiệm của Q(x)”. Ý nào đúng?', 'Q(x) = x² − 3x has Q(1) = −2. Lan says: “−2 is a root of Q(x)”. Which is right?'),
             options: [
-              { text: q('Lan sai, −2 chỉ là giá trị Q(1)', 'Lan is wrong: −2 is just the value Q(1)'), correct: true, feedback: q('Đúng. Nghiệm là số x làm Q(x) = 0. Q(−2) = 4 + 6 = 10, khác 0.', 'Right. A root is a number x that makes Q(x) = 0. Q(−2) = 4 + 6 = 10, not 0.') },
-              { text: q('Lan đúng, vì Q(1) ra −2', 'Lan is right, because Q(1) gives −2'), feedback: q('Con đang lẫn giá trị với nghiệm. Muốn biết −2 có phải nghiệm không thì phải tính Q(−2).', 'You are mixing up value and root. To test −2 you must work out Q(−2).') },
-              { text: q('Lan sai, x = 1 mới là nghiệm', 'Lan is wrong: x = 1 is the root'), feedback: q('Q(1) = −2, khác 0, nên 1 không phải nghiệm. Hai nghiệm của Q(x) là 0 và 3.', 'Q(1) = −2, not 0, so 1 is not a root. The roots of Q(x) are 0 and 3.') }
+              { text: q('Lan sai, −2 chỉ là giá trị Q(1)', 'Lan is wrong: −2 is just Q(1)'), correct: true, feedback: q('Đúng. Nghiệm là số x làm Q(x) = 0. Q(−2) = 4 + 6 = 10, khác 0.', 'Right. A root is a number x that makes Q(x) = 0. Q(−2) = 4 + 6 = 10, not 0.') },
+              { text: q('Lan đúng, vì Q(1) ra −2', 'Lan is right, Q(1) is −2'), feedback: q('Con đang lẫn giá trị với nghiệm. Muốn biết −2 có phải nghiệm không thì phải tính Q(−2).', 'You are mixing up value and root. To test −2 you must work out Q(−2).') },
+              { text: q('Lan sai, vì số x = 1 mới là nghiệm', 'Lan is wrong: x = 1 is the real root'), feedback: q('Q(1) = −2, khác 0, nên 1 không phải nghiệm. Hai nghiệm của Q(x) là 0 và 3.', 'Q(1) = −2, not 0, so 1 is not a root. The roots of Q(x) are 0 and 3.') }
             ],
             explain: q('Nghiệm là số thay cho x làm đa thức bằng 0, còn giá trị là kết quả tính được.', 'A root is the number put in for x that makes the polynomial 0; the value is the result you get.') },
 
@@ -567,9 +567,9 @@
             prompt: q('Tiệm in áo lớp tính tiền theo đa thức T(x) = 40x + 30 (nghìn đồng), với x là số chiếc áo (minh hoạ). Số 30 cho biết điều gì?', 'A shop prints class T-shirts for T(x) = 40x + 30 (thousand dong), where x is the number of shirts (illustrative). What does the 30 tell you?'),
             figure: { svg: picShirts, alt: q('Bảng giá ghi T(x) = 40x + 30 với hai mũi tên cùng màu xám chỉ vào 40 và 30, mỗi mũi tên gắn dấu hỏi.', 'A price board showing T(x) = 40x + 30 with two identical grey arrows pointing to 40 and 30, each labelled with a question mark.') },
             options: [
-              { text: q('Phí cố định, in bao nhiêu áo cũng phải trả', 'A fixed fee paid however many shirts'), correct: true, feedback: q('Đúng. 30 là hệ số tự do, không đi với x, nên không đổi khi số áo thay đổi. Kể cả T(1) cũng có 30 nghìn này.', 'Right. 30 is the constant term, not multiplied by x, so it stays fixed no matter how many shirts are printed, even for T(1).') },
-              { text: q('Giá in mỗi chiếc áo', 'The price of each shirt'), feedback: q('Giá mỗi áo là hệ số của x, tức 40 nghìn đồng. In thêm 1 áo thì tiền tăng 40, không phải 30.', 'The price per shirt is the coefficient of x, 40 thousand dong. Each extra shirt adds 40, not 30.') },
-              { text: q('Số áo cả lớp đặt in', 'The number of shirts ordered'), feedback: q('Số áo là biến x. Số 30 đứng riêng, không phụ thuộc x, nên nó là một khoản tiền cố định.', 'The number of shirts is the variable x. The 30 stands alone, independent of x, so it is a fixed fee.') }
+              { text: q('Phí cố định cho mỗi đơn', 'A fixed fee per order'), correct: true, feedback: q('Đúng. 30 là hệ số tự do, không đi với x, nên không đổi khi số áo thay đổi. Kể cả T(1) cũng có 30 nghìn này.', 'Right. 30 is the constant term, not multiplied by x, so it stays fixed no matter how many shirts are printed, even for T(1).') },
+              { text: q('Giá tiền in cho từng chiếc áo', 'The printing cost of each shirt'), feedback: q('Giá mỗi áo là hệ số của x, tức 40 nghìn đồng. In thêm 1 áo thì tiền tăng 40, không phải 30.', 'The price per shirt is the coefficient of x, 40 thousand dong. Each extra shirt adds 40, not 30.') },
+              { text: q('Tổng số chiếc áo cả lớp đặt in', 'The total number of shirts ordered'), feedback: q('Số áo là biến x. Số 30 đứng riêng, không phụ thuộc x, nên nó là một khoản tiền cố định.', 'The number of shirts is the variable x. The 30 stands alone, independent of x, so it is a fixed fee.') }
             ],
             explain: q('Trong T(x) = 40x + 30, hạng tử 40x thay đổi theo số áo, còn hệ số tự do 30 là khoản trả một lần.', 'In T(x) = 40x + 30, the term 40x changes with the number of shirts, while the constant term 30 is a one-time fixed fee.') }
         ],
@@ -631,7 +631,7 @@
    }
   },
   "p-root": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><text x=\"46\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">x = 1</text><line x1=\"80\" y1=\"80\" x2=\"107\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"114,80 107,83.2 107,76.9\" fill=\"#2563eb\"/><rect x=\"118\" y=\"46\" width=\"144\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"190\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Q(x) = x² − 3x</text><line x1=\"266\" y1=\"80\" x2=\"293\" y2=\"80\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"300,80 293,83.2 293,76.9\" fill=\"#dc2626\"/><rect x=\"304\" y=\"54\" width=\"76\" height=\"52\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"342\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">−2</text><circle cx=\"66\" cy=\"168\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"60.2\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><circle cx=\"71.8\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><path d=\"M59.7,171.6 Q66,177.9 72.3,171.6\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"104\" y=\"138\" width=\"256\" height=\"60\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">−2 là nghiệm!</text><text class=\"en\" x=\"232\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">-2 is a root!</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><text x=\"42\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">x = 1</text><line x1=\"74\" y1=\"80\" x2=\"100\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"107,80 100,83.2 100,76.9\" fill=\"#2563eb\"/><rect x=\"110\" y=\"46\" width=\"160\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"190\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Q(x) = x² − 3x</text><line x1=\"274\" y1=\"80\" x2=\"295\" y2=\"80\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"302,80 295,83.2 295,76.9\" fill=\"#dc2626\"/><rect x=\"306\" y=\"54\" width=\"76\" height=\"52\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"344\" y=\"86\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">−2</text><circle cx=\"66\" cy=\"168\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"60.2\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><circle cx=\"71.8\" cy=\"164.4\" r=\"2\" fill=\"#1e293b\"/><path d=\"M59.7,171.6 Q66,177.9 72.3,171.6\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"104\" y=\"138\" width=\"256\" height=\"60\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">−2 là nghiệm!</text><text class=\"en\" x=\"232\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">-2 is a root!</text></g></svg>",
    "alt": {
     "vi": "Cỗ máy Q(x) = x² − 3x nhận x = 1 ra −2, cùng lời Lan nói −2 là nghiệm.",
     "en": "Function machine Q(x) = x^2 - 3x taking x = 1 and outputting -2 with Lan comment."
