@@ -99,3 +99,30 @@ test('nguồn mở đợt 3: sandbar distance with a 45° sight line, AB = BC = 
   });
   assert.ok(apply.questions.filter((x) => x.type !== 'open').length <= 5);
 });
+
+test('luật 91: chữ trong các ô SVG không tràn chiều rộng khung', () => {
+  const num = (t, k) => { const m2 = new RegExp(k + '="([\\d.]+)"').exec(t); return m2 ? parseFloat(m2[1]) : null; };
+  const svgs = [];
+  (function walk(o, p) {
+    if (typeof o === 'string') { if (o.indexOf('<svg') === 0) svgs.push({ p, svg: o }); }
+    else if (o && typeof o === 'object') for (const k in o) walk(o[k], p + '.' + k);
+  })(L, 'L');
+  svgs.forEach(({ p, svg }) => {
+    const rs = (svg.match(/<rect\b[^>]*>/g) || []).map((t) => ({
+      x: num(t, 'x') || 0, y: num(t, 'y') || 0, w: num(t, 'width') || 0, h: num(t, 'height') || 0
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 390);
+    const re = /<text\b([^>]*)>([^<]*)<\/text>/g;
+    let m2;
+    while ((m2 = re.exec(svg)) !== null) {
+      const attrs = m2[1], content = m2[2].replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+      if (!content) continue;
+      const x = num(attrs, 'x'), y = num(attrs, 'y'), fs = num(attrs, 'font-size') || 18;
+      if (x === null || y === null) continue;
+      const box = rs.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 8)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!box) continue;
+      const est = content.length * 0.55 * fs * (/class="en"/.test(attrs) ? 0.8 : 1);
+      assert.ok(est < box.w - 16, `${p}: "${content}" (${est.toFixed(1)}px) >= ${box.w - 16}px`);
+    }
+  });
+});
