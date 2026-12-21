@@ -1006,7 +1006,11 @@
     S('s4-wn-role', 's4-wind', 'ích lợi, tác hại của gió và nối với bài không khí', 'benefits, hazards of wind and air link', 'c-safe p-help-harm p-connect p-ash'),
     S('s4-wn-apply', 's4-wind', 'ứng phó bão gió và ứng dụng gió trong đời sống', 'storm safety and using wind in daily life', 'a-forecast a-glass a-dry'),
     S('s4-dr-risk', 's4-drowning-safety', 'nhận ra chỗ nước nguy hiểm, cờ bãi biển và dấu hiệu người đang đuối nước', 'spotting dangerous water, beach flags and the signs of someone drowning', 's4dr-c1 s4dr-c2 s4dr-p2 s4dr-p4 s4dr-a3'),
-    S('s4-dr-act', 's4-drowning-safety', 'chọn việc nên làm: áo phao đúng cỡ, không nhảy xuống cứu, gọi người lớn và số khẩn cấp', 'choosing safe actions: the right life jacket, not jumping in to rescue, calling adults and emergency numbers', 's4dr-p1 s4dr-p3 s4dr-p5 s4dr-a1 s4dr-a2')
+    S('s4-dr-act', 's4-drowning-safety', 'chọn việc nên làm: áo phao đúng cỡ, không nhảy xuống cứu, gọi người lớn và số khẩn cấp', 'choosing safe actions: the right life jacket, not jumping in to rescue, calling adults and emergency numbers', 's4dr-p1 s4dr-p3 s4dr-p5 s4dr-a1 s4dr-a2'),
+    S('s4-nd-sign', 's4-nutrition-diseases', 'nhận ra dấu hiệu bệnh do ăn thiếu chất (quáng gà, còi xương, suy dinh dưỡng) và do ăn thừa chất (thừa cân, béo phì)', 'recognising signs of nutrient deficiency (night blindness, rickets, undernutrition) and of excess (overweight, obesity)', 's4nd-c1 s4nd-c2 s4nd-p1 s4nd-p2 s4nd-p4'),
+    S('s4-nd-act', 's4-nutrition-diseases', 'điều chỉnh bữa ăn, vận động và khuyên đi khám thay vì tự uống thuốc bổ', 'adjusting meals and activity, and seeing a doctor instead of self-medicating', 's4nd-p3 s4nd-p5 s4nd-a1 s4nd-a2 s4nd-a3'),
+    S('s4-fl-label', 's4-food-label', 'đọc nhãn thực phẩm: NSX, HSD, "sử dụng tốt nhất trước" và hạn dùng sau khi mở', 'reading food labels: manufacture date, expiry date, best-before and use-after-opening limits', 's4fl-c1 s4fl-c2 s4fl-p1 s4fl-p5 s4fl-a3'),
+    S('s4-fl-choose', 's4-food-label', 'chọn thực phẩm an toàn: bao bì nguyên vẹn, dấu hiệu tươi ngon, bỏ đồ hỏng', 'choosing safe food: intact packaging, signs of freshness, throwing out spoiled food', 's4fl-p2 s4fl-p3 s4fl-p4 s4fl-a1 s4fl-a2')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),
@@ -1028,7 +1032,9 @@
     S('s5-mx-sep', 's5-mixtures', 'chọn cách tách chất: lọc, lắng gạn, nam châm, cô cạn', 'choosing separation methods: filter, magnet, evaporate', 'c-iron p-method p-filter-error p-foil-whatif p-sand-salt-order'),
     S('s5-mx-apply', 's5-mixtures', 'ứng dụng tách chất trong làm muối, lọc nước và tái chế', 'applying separation in salt pans, filtering and recycling', 'a-salt-field a-muddy-well a-soup-fat a-scrapyard'),
     S('s5-fl-parts', 's5-flowers', 'cấu tạo hoa: nhị, nhuỵ, cánh hoa và vai trò', 'flower parts: stamen, pistil, petals and roles', 'c-pollen p-stage p-petal p-both'),
-    S('s5-fl-poll', 's5-flowers', 'thụ phấn nhờ côn trùng, thụ tinh và tạo quả hạt', 'insect pollination, fertilisation and fruit/seed', 'p-seed a-pumpkin a-fruit')
+    S('s5-fl-poll', 's5-flowers', 'thụ phấn nhờ côn trùng, thụ tinh và tạo quả hạt', 'insect pollination, fertilisation and fruit/seed', 'p-seed a-pumpkin a-fruit'),
+    S('s5-bs-rule', 's5-body-safety', 'quy tắc đồ bơi, bí mật vui và bí mật xấu, nhận ra cái chạm không an toàn kể cả từ người quen', 'the swimsuit rule, good and bad secrets, spotting unsafe touch even from people we know', 's5bs-c1 s5bs-c2 s5bs-p1 s5bs-p2 s5bs-a2'),
+    S('s5-bs-tell', 's5-body-safety', 'nói không, kể với người lớn tin cậy, không tự trách mình và gọi tổng đài 111', 'saying no, telling a trusted adult, not blaming yourself and calling the 111 hotline', 's5bs-p3 s5bs-p4 s5bs-p5 s5bs-a1 s5bs-a3')
   ];
 
   var toan1 = [
