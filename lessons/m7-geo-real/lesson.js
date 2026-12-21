@@ -115,7 +115,7 @@
   var figCase = river({ angle: true });
   var figPond = pond({ cd: 'CD' });
   var figPondQ = pond({ cd: 'CD = 42 m' });
-  var figRoof100 = iso(40, { a: '100°', b: '40°', c: '40°' });
+  var figRoofEx = iso(52, { a: '76°', b: '52°', c: '52°' });
   var figRoof35 = iso(35, { a: '?', b: '35°' });
   var figRoof120 = iso(30, { a: '120°', b: '?' });
   var figRoof50 = iso(50, { b: '50°', c: '?' });
@@ -163,7 +163,7 @@
 
   KL.registerLesson({
     id: 'm7-geo-real',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: b('Dùng tam giác bằng nhau, tam giác cân, đường vuông góc và bất đẳng thức tam giác để đo sông, làm mái nhà, đào rãnh và ghép khung.',
       'Use congruent and isosceles triangles, perpendiculars and the triangle inequality to measure a river, build a roof, dig a trench and make a frame.'),
@@ -216,7 +216,7 @@
           { type: 'chain', title: b('Đo và dựng bằng tam giác', 'Measuring and building with triangles'), items: [
             { svg: figPond, alt: b('Hồ nước chắn giữa A và B. AC và BD cắt nhau tại O, OA = OC, OB = OD. Hai tam giác OAB và OCD bằng nhau.', 'A pond lies between A and B. AC and BD cross at O, OA = OC, OB = OD. Triangles OAB and OCD are congruent.'),
               text: b('Khi không đi tới hai đầu đoạn thẳng, ta dựng tam giác bằng nhau trên đất liền để đo gián tiếp.', 'When a segment is unreachable, we build a congruent triangle on land to measure it indirectly.') },
-            { svg: figRoof100, alt: b('Tam giác cân ABC đỉnh A, AB = AC, góc A 100°, góc B và góc C mỗi góc 40°.', 'Isosceles triangle ABC with apex A, AB = AC, angle A 100°, angles B and C 40° each.'),
+            { svg: figRoofEx, alt: b('Tam giác cân ABC đỉnh A, AB = AC, góc A 76°, góc B và góc C mỗi góc 52°.', 'Isosceles triangle ABC with apex A, AB = AC, angle A 76°, angles B and C 52° each.'),
               text: b('Mái nhà tam giác cân có hai cạnh bên và hai góc ở đáy bằng nhau, tổng ba góc là 180°.', 'In an isosceles roof truss, equal sides give equal base angles, and all three angles sum to 180°.') }
           ] },
           { type: 'check', question: q('c-roof', 'compute', 'Mái nhà hình tam giác cân ABC tại đỉnh A có góc ở đỉnh ∠A = 100°. Mỗi góc ở đáy bằng bao nhiêu độ?',
@@ -248,7 +248,7 @@
           caption: b('Bốn cách dùng tam giác ngoài đời.', 'Four ways to use triangles in real life.') },
         keyPoints: [
           { svg: figHook, alt: b('Hai tam giác ABC và EDC bằng nhau hai bên điểm C.', 'Triangles ABC and EDC are congruent on either side of C.'), text: b('Dựng tam giác bằng nhau để đo khoảng cách không đi tới được.', 'Build congruent triangles to measure unreachable distances.') },
-          { svg: figRoof100, alt: b('Tam giác cân, hai góc đáy 40°.', 'An isosceles triangle with two 40° base angles.'), text: b('Tam giác cân có hai góc đáy bằng nhau, tổng ba góc là 180°.', 'Isosceles triangles have equal base angles and angle sum 180°.') },
+          { svg: figRoofEx, alt: b('Tam giác cân, hai góc đáy 52°.', 'An isosceles triangle with two 52° base angles.'), text: b('Tam giác cân có hai góc đáy bằng nhau, tổng ba góc là 180°.', 'Isosceles triangles have equal base angles and angle sum 180°.') },
           { svg: figPerp, alt: b('AH = 12 m ngắn hơn AM = 15 m.', 'AH = 12 m is shorter than AM = 15 m.'), text: b('Đường vuông góc luôn ngắn hơn mọi đường xiên cùng đỉnh.', 'The perpendicular is always shorter than any slanted line.') },
           { svg: figBars, alt: b('30 + 40 < 75 nên không khép được.', '30 + 40 < 75, so the frame cannot close.'), text: b('Ba thanh tạo tam giác khi tổng hai thanh ngắn lớn hơn thanh dài.', 'Three bars make a triangle when the two shorter exceed the longest.') }
         ],
@@ -268,19 +268,19 @@
               o('Cạnh huyền – cạnh góc vuông', 'Hypotenuse – Leg (HL)', 'Ta chưa đo được cạnh huyền AC qua sông, mà dùng góc nhọn tại C và cạnh góc vuông BC = DC.', 'We have not measured hypotenuse AC across the river; we use angle C and leg BC = DC.')
             ], 'Cạnh BC = DC nằm xen giữa hai cặp góc bằng nhau (∠B = ∠D và ∠ACB = ∠ECD), nên bằng nhau theo g–c–g.', 'Equal sides BC = DC lie between two pairs of equal angles (∠B = ∠D and ∠ACB = ∠ECD), giving ASA.',
             fig(figCase, 'Hai tam giác vuông ABC (vuông tại B) và EDC (vuông tại D) chung đỉnh C, BC = DC, hai góc đối đỉnh tại C được đánh dấu.', 'Right triangles ABC (right angle at B) and EDC (right angle at D) share vertex C, BC = DC, the vertical angles at C are marked.')),
-          q('p-carpenter', 'find-error', 'Thợ mộc có ba thanh nẹp 50 cm, 60 cm, 110 cm và nói: "50 + 60 = 110 nên ghép vừa khít một khung tam giác." Thợ mộc sai ở đâu?',
-            'A carpenter has bars of 50 cm, 60 cm and 110 cm and says "50 + 60 = 110, so they fit tightly into a triangle." What is wrong?', [
+          q('p-carpenter', 'find-error', 'Thợ mộc có ba thanh nẹp 45 cm, 55 cm, 100 cm và nói: "45 + 55 = 100 nên ghép vừa khít một khung tam giác." Thợ mộc sai ở đâu?',
+            'A carpenter has bars of 45 cm, 55 cm and 100 cm and says "45 + 55 = 100, so they fit tightly into a triangle." What is wrong?', [
               o('Tổng hai cạnh phải lớn hơn hẳn cạnh thứ ba', 'Two sides must sum to more than the third', 'Đúng. Bằng nhau thì ba thanh nằm thẳng hàng.', 'Right. Equal sums only make a straight line.', true),
-              o('Thợ mộc cộng sai, 50 + 60 phải bằng 120', 'The carpenter added wrongly; 50 + 60 is 120', '50 + 60 = 110 là đúng. Sai ở chỗ điều kiện tam giác đòi hỏi tổng lớn hơn hẳn 110.', '50 + 60 = 110 is right. The error is that a triangle requires a sum strictly greater than 110.'),
-              o('Thợ mộc nói đúng, ghép được tam giác nhọn', 'The carpenter is right; it forms an acute triangle', 'Khi 50 + 60 = 110, hai thanh ngắn nằm bẹp lên thanh dài thành một đường thẳng.', 'When 50 + 60 = 110, the two shorter bars lie flat along the longest bar.'),
-              o('Cần ba thanh dài bằng nhau mới ghép được', 'All three bars must be equal', 'Không cần bằng nhau, chỉ cần thanh thứ ba ngắn hơn 110 cm (ví dụ 100 cm) là ghép được.', 'Equal bars are not needed; any third bar under 110 cm (e.g. 100 cm) works.')
-            ], 'Theo bất đẳng thức tam giác, tổng hai cạnh phải lớn hơn hẳn cạnh thứ ba. Khi 50 + 60 = 110, ba điểm thẳng hàng.', 'By the triangle inequality, two sides must sum to strictly more than the third; 50 + 60 = 110 collapses into a line.'),
+              o('Thợ mộc cộng sai, 45 + 55 phải bằng 110', 'The carpenter added wrongly; 45 + 55 is 110', '45 + 55 = 100 là đúng. Sai ở chỗ điều kiện tam giác đòi hỏi tổng lớn hơn hẳn 100.', '45 + 55 = 100 is right. The error is that a triangle requires a sum strictly greater than 100.'),
+              o('Thợ mộc nói đúng, ghép được tam giác nhọn', 'The carpenter is right; it forms an acute triangle', 'Khi 45 + 55 = 100, hai thanh ngắn nằm bẹp lên thanh dài thành một đường thẳng.', 'When 45 + 55 = 100, the two shorter bars lie flat along the longest bar.'),
+              o('Cần ba thanh dài bằng nhau mới ghép được', 'All three bars must be equal', 'Không cần bằng nhau, chỉ cần thanh thứ ba ngắn hơn 100 cm (ví dụ 90 cm) là ghép được.', 'Equal bars are not needed; any third bar under 100 cm (e.g. 90 cm) works.')
+            ], 'Theo bất đẳng thức tam giác, tổng hai cạnh phải lớn hơn hẳn cạnh thứ ba. Khi 45 + 55 = 100, ba điểm thẳng hàng.', 'By the triangle inequality, two sides must sum to strictly more than the third; 45 + 55 = 100 collapses into a line.'),
           q('p-closer', 'what-if', 'Từ A đến đường thẳng d, đường vuông góc AH = 12 m, đường xiên AM = 15 m. Nếu N nằm trên d gần H hơn M, AN thế nào?',
             'From gate A to straight road d, perpendicular AH = 12 m and slanted path AM = 15 m. If N on d is closer to H than M is, what about AN?', [
-              o('Dài hơn 15 m', 'Longer than 15 m', 'Càng gần chân đường vuông góc H thì đường xiên càng ngắn đi, nên AN < AM = 15 m.', 'Closer to the foot H means a shorter slanted segment, so AN < 15 m.'),
-              o('Ngắn hơn 12 m', 'Shorter than 12 m', 'AH = 12 m là đoạn ngắn nhất từ A đến d. Mọi đường xiên đều lớn hơn 12 m.', 'AH = 12 m is the shortest possible segment. Every slanted segment exceeds 12 m.'),
-              o('Lớn hơn 12 m và nhỏ hơn 15 m', 'Between 12 m and 15 m', 'Đúng. AH < AN < AM.', 'Right. AH < AN < AM.', true),
-              o('Bằng đúng 12 m', 'Equal to 12 m', 'Chỉ khi N trùng với H thì AN mới bằng 12 m. Vì N khác H nên AN > 12 m.', 'Only when N coincides with H is AN = 12 m. Since N ≠ H, AN > 12 m.')
+              o('Dài hơn cả 15 m', 'Longer than 15 m', 'Càng gần chân đường vuông góc H thì đường xiên càng ngắn đi, nên AN < AM = 15 m.', 'Closer to the foot H means a shorter slanted segment, so AN < 15 m.'),
+              o('Ngắn hơn cả 12 m', 'Shorter than 12 m', 'AH = 12 m là đoạn ngắn nhất từ A đến d. Mọi đường xiên đều lớn hơn 12 m.', 'AH = 12 m is the shortest possible segment. Every slanted segment exceeds 12 m.'),
+              o('Giữa 12 m và 15 m', 'Between 12 m and 15 m', 'Đúng. AH < AN < AM.', 'Right. AH < AN < AM.', true),
+              o('Bằng đúng AH = 12 m', 'Exactly equal to 12 m', 'Chỉ khi N trùng với H thì AN mới bằng 12 m. Vì N khác H nên AN > 12 m.', 'Only when N coincides with H is AN = 12 m. Since N ≠ H, AN > 12 m.')
             ], 'Đường xiên AN có chân gần H hơn M nên ngắn hơn AM (15 m), nhưng vẫn dài hơn đường vuông góc AH (12 m).', 'Since N is closer to H than M is, AN < 15 m, while still longer than perpendicular AH = 12 m.',
             fig(figPerpN, 'Đường thẳng d, A ở trên, AH vuông góc d dài 12 m, đường xiên AM dài 15 m, điểm N nằm giữa H và M, nối AN nét đứt.', 'Line d, A above, AH perpendicular to d is 12 m, oblique AM is 15 m, N lies between H and M, AN dashed.')),
           q('p-apex', 'compute', 'Khung kèo mái nhà hình tam giác cân tại đỉnh A có góc ở đáy ∠B = 35°. Góc ở đỉnh ∠A bằng bao nhiêu độ?',
@@ -294,8 +294,8 @@
           q('p-wrong-stake', 'what-if', 'Nhìn hình đo sông AB (∠B = ∠D = 90°, ∠ACB = ∠ECD). Nếu cắm cọc sai làm DC = 20 m, BC = 18 m thì DE có bằng AB không?',
             'When measuring river width AB using ΔABC and ΔEDC (∠B = ∠D = 90°, ∠ACB = ∠ECD), if DC = 20 m while BC = 18 m, does DE still equal AB?', [
               o('Có, vì hai tam giác vẫn có ba góc bằng nhau', 'Yes, because all three angles still match', 'Có ba góc bằng nhau nhưng cạnh BC ≠ DC thì hai tam giác chỉ cùng hình dạng, không bằng nhau.', 'Equal angles alone do not make triangles congruent when BC ≠ DC.'),
-              o('Không, vì BC khác DC nên hai tam giác không bằng nhau', 'No, since BC ≠ DC the triangles are not congruent', 'Đúng. Phải có BC = DC.', 'Right. We need BC = DC.', true),
-              o('Có, chỉ cần cộng thêm 2 m vào DE', 'Yes, just add 2 m to DE', 'Khi DC dài hơn BC, cạnh DE bị phóng to theo tỉ lệ chứ không cộng thêm đúng 2 m.', 'Changing DC scales DE proportionally rather than adding a fixed 2 m.')
+              o('Không, vì BC khác DC nên không bằng nhau', 'No, since BC ≠ DC they are not congruent', 'Đúng. Phải có BC = DC.', 'Right. We need BC = DC.', true),
+              o('Có, chỉ cần cộng thêm 2 m vào độ dài DE', 'Yes, just add 2 m to the length of DE', 'Khi DC dài hơn BC, cạnh DE bị phóng to theo tỉ lệ chứ không cộng thêm đúng 2 m.', 'Changing DC scales DE proportionally rather than adding a fixed 2 m.')
             ], 'Muốn ΔABC = ΔEDC để suy ra AB = DE, bắt buộc phải đo chính xác BC = DC.', 'For ΔABC = ΔEDC so that AB = DE, we must set BC = DC accurately.'),
           q('p-third-bar', 'compute', 'Em có hai thanh gỗ dài 40 cm và 70 cm. Thanh thứ ba dài bao nhiêu dưới đây thì ghép được thành khung tam giác?',
             'You have two wooden bars of 40 cm and 70 cm. Which third length below can complete a triangle?', [
@@ -303,7 +303,7 @@
               o('30 cm', '30 cm', '40 + 30 = 70 chỉ xếp thành đường thẳng, cần lớn hơn hẳn 30 cm.', '40 + 30 = 70 collapses into a straight line; the bar must exceed 30 cm.'),
               o('50 cm', '50 cm', 'Đúng. 30 < 50 < 110.', 'Right. 30 < 50 < 110.', true),
               o('110 cm', '110 cm', '40 + 70 = 110 không lớn hơn hẳn 110 nên không khép thành tam giác.', '40 + 70 = 110 is not strictly greater than 110.')
-            ], 'Độ dài thanh thứ ba phải lớn hơn 70 − 40 = 30 cm và nhỏ hơn 70 + 40 = 110 cm, nên chọn 50 cm.', 'The third bar must lie strictly between 70 − 40 = 30 cm and 70 + 40 = 110 cm, so 50 cm works.'),
+            ], 'Độ dài thanh thứ ba phải lớn hơn hiệu hai thanh đã cho (hơn 30 cm) và nhỏ hơn tổng hai thanh (110 cm), nên chọn 50 cm.', 'The third bar must exceed the difference of 70 cm and 40 cm (more than 30 cm) and stay under 110 cm, so 50 cm works.'),
           q('p-connect', 'connect', 'Bài tam giác cân cho biết hai góc ở đáy bằng nhau. Kèo mái ABC có AB = AC và ∠B = 50°. Góc C bằng bao nhiêu?',
             'The isosceles-triangle lesson says the base angles are equal. Roof truss ABC has AB = AC and ∠B = 50°. What is ∠C?', [
               o('50°', '50°', 'Đúng. AB = AC nên ∠C = ∠B = 50°.', 'Right. AB = AC, so ∠C = ∠B = 50°.', true),
@@ -366,10 +366,10 @@
 (function (root) { root.KL.extendLesson("m7-geo-real", {
  "figures": {
   "p-carpenter": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"34\" y=\"42\" width=\"110\" height=\"22\" rx=\"5\" fill=\"#b45309\"/><text x=\"89\" y=\"59\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">50 cm</text><rect x=\"176\" y=\"42\" width=\"132\" height=\"22\" rx=\"5\" fill=\"#d97706\"/><text x=\"242\" y=\"59\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">60 cm</text><rect x=\"34\" y=\"106\" width=\"242\" height=\"22\" rx=\"5\" fill=\"#92400e\"/><text x=\"155\" y=\"123\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">110 cm</text><polygon points=\"316,134 344,82 372,134\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"344\" y=\"124\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ghép tam giác được không?</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Can they form a triangle?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"34\" y=\"42\" width=\"99\" height=\"22\" rx=\"5\" fill=\"#b45309\"/><text x=\"83.5\" y=\"59\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">45 cm</text><rect x=\"176\" y=\"42\" width=\"121\" height=\"22\" rx=\"5\" fill=\"#d97706\"/><text x=\"236.5\" y=\"59\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">55 cm</text><rect x=\"34\" y=\"106\" width=\"220\" height=\"22\" rx=\"5\" fill=\"#92400e\"/><text x=\"144\" y=\"123\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">100 cm</text><polygon points=\"316,134 344,82 372,134\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"344\" y=\"124\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ghép tam giác được không?</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Can they form a triangle?</text></g></svg>",
    "alt": {
-    "vi": "Ba thanh nẹp gỗ 50 cm, 60 cm và 110 cm đặt rời kèm dấu chấm hỏi.",
-    "en": "Three wooden strips of 50 cm, 60 cm, and 110 cm placed apart with a question mark."
+    "vi": "Ba thanh nẹp gỗ 45 cm, 55 cm và 100 cm đặt rời kèm dấu chấm hỏi.",
+    "en": "Three wooden strips of 45 cm, 55 cm, and 100 cm placed apart with a question mark."
    }
   }
  },

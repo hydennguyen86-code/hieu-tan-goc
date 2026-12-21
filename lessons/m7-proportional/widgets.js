@@ -20,7 +20,7 @@
     GUESS: [
       { xs: [1, 2, 4, 5], ys: [3, 6, 12, 15], kind: 'direct' },      // y = 3x
       { xs: [2, 3, 4, 6], ys: [12, 8, 6, 4], kind: 'inverse' },      // xy = 24
-      { xs: [1, 2, 3, 4], ys: [9, 8, 7, 6], kind: 'neither' },       // y = 10 - x: one up, one down
+      { xs: [2, 3, 5, 6], ys: [10, 9, 7, 6], kind: 'neither' },      // y = 12 - x: one up, one down
       { xs: [1, 2, 3, 4], ys: [3, 4, 5, 6], kind: 'neither' },       // y = x + 2: both up
       { xs: [5, 10, 20, 25], ys: [2, 1, 0.5, 0.4], kind: 'inverse' },// xy = 10
       { xs: [2, 4, 6, 8], ys: [1, 2, 3, 4], kind: 'direct' },        // y = 0.5x

@@ -208,9 +208,10 @@ test('guess tables: every stored answer equals classify() of its pairs, with mat
 });
 
 test('guess tables: the "neither" tables are the traps the lesson names', () => {
-  // y = 10 - x: x goes up, y goes down, sum fixed
+  // y = 12 - x: x goes up, y goes down, sum fixed (not the lesson's own 11 - x table)
   const t3 = m.GUESS[2];
-  assert.ok(t3.xs.every((x, j) => x + t3.ys[j] === 10));
+  assert.ok(t3.xs.every((x, j) => x + t3.ys[j] === 12));
+  assert.notDeepEqual(plain(t3.xs), [1, 2, 3, 4], 'the guess table is not the c-neither table');
   assert.ok(t3.ys.every((y, j) => !j || y < t3.ys[j - 1]));
   // y = x + 2: both go up
   const t4 = m.GUESS[3];
@@ -248,8 +249,8 @@ test('checkGuess: right / wrong answer, computed kind, ratios and products', () 
   assert.equal(m.checkGuess(0, 'direct').right, true);
   assert.equal(m.checkGuess(0, 'inverse').right, false);
   assert.equal(m.checkGuess(0, undefined).right, false);
-  assert.deepEqual(plain(m.checkGuess(2, 'neither').products), [9, 16, 21, 24]);
-  assert.deepEqual(plain(m.checkGuess(2, 'neither').ratios), [9, 4, 7 / 3, 1.5].map((v) => Math.round(v * 1e6) / 1e6));
+  assert.deepEqual(plain(m.checkGuess(2, 'neither').products), [20, 27, 35, 36]);
+  assert.deepEqual(plain(m.checkGuess(2, 'neither').ratios), [5, 3, 1.4, 1]);
   assert.deepEqual(plain(m.checkGuess(4, 'inverse').products), [10, 10, 10, 10]);
 });
 
@@ -295,15 +296,15 @@ test('facts: 4 painters 6 days -> 8 painters 3 days (not 12); 4·6 = 8·3 = 24 p
   assert.notEqual(m.solveDirect(4, 6, 8), m.solveInverse(4, 6, 8));
 });
 
-test('facts: the two myths, y = x + 2 and y = 10 - x are neither', () => {
+test('facts: the two myths, y = x + 2 and y = 11 - x are neither', () => {
   const plus2 = [1, 2, 3, 4].map((x) => [x, x + 2]);
-  const ten = [1, 2, 3, 4].map((x) => [x, 10 - x]);
+  const eleven = [1, 2, 3, 4].map((x) => [x, 11 - x]);
   assert.equal(m.classify(plus2), 'neither');
-  assert.equal(m.classify(ten), 'neither');
+  assert.equal(m.classify(eleven), 'neither');
   assert.ok(3 / 1 !== 4 / 2);                                     // picTrap "3/1 ≠ 4/2"
-  assert.ok(1 * 9 !== 2 * 8);                                     // picTrap "1 · 9 ≠ 2 · 8"
-  assert.equal(9 / 1, 9); assert.equal(8 / 2, 4);                 // check c-neither: y/x is 9, 4, ...
-  assert.deepEqual(ten.map((p) => p[0] * p[1]), [9, 16, 21, 24]);
+  assert.ok(1 * 10 !== 2 * 9);                                    // picTrap "1 · 10 ≠ 2 · 9"
+  assert.equal(10 / 1, 10); assert.equal(9 / 2, 4.5);             // check c-neither: y/x is 10, 4.5, ...
+  assert.deepEqual(eleven.map((p) => p[0] * p[1]), [10, 18, 24, 28]);
 });
 
 test('facts: the ratio rule, direct 2/3 = 6/9 and inverse 2/3 = 4/6', () => {
@@ -351,15 +352,15 @@ test('check c-coef: x = 4, y = 10 gives a = 2.5 (not 0.4 or 40)', () => {
   assert.equal(2.5 * 4, 10);
 });
 
-test('check c-neither: the table figure is x 1-4, y 9-6, products 9, 16, 21, 24, answer "neither" (index 0)', () => {
+test('check c-neither: the table figure is x 1-4, y 10-7, products 10, 18, 24, 28, answer "neither" (index 0)', () => {
   const q = C('c-neither');
-  const pairs = pairsOf([1, 2, 3, 4], [9, 8, 7, 6]);
+  const pairs = pairsOf([1, 2, 3, 4], [10, 9, 8, 7]);
   assert.equal(m.classify(pairs), 'neither');
   assert.equal(correct(q).length, 1);
   assert.equal(q.options.indexOf(correct(q)[0]), 0);
   assert.match(correct(q)[0].text.en, /^Neither/); assert.match(correct(q)[0].text.vi, /^Không phải cả hai/);
-  assert.match(correct(q)[0].feedback.vi, /9, 16, 21, 24/); assert.match(correct(q)[0].feedback.en, /9, 16, 21, 24/);
-  assert.deepEqual(plain(pairs.map((p) => p[0] * p[1])), [9, 16, 21, 24]);
+  assert.match(correct(q)[0].feedback.vi, /10, 18, 24, 28/); assert.match(correct(q)[0].feedback.en, /10, 18, 24, 28/);
+  assert.deepEqual(plain(pairs.map((p) => p[0] * p[1])), [10, 18, 24, 28]);
   assert.deepEqual(plain(q.options.map((o) => o.text.en).sort()), ['Directly proportional', 'Inversely proportional', 'Neither']);
 });
 
@@ -492,7 +493,7 @@ test('practice p-classify: each item sits in the bucket the model gives for a ma
     'speed': xs.map((x) => [x, 12 / x]),                    // v · t = distance
     'people': xs.map((x) => [x, 24 / x]),                   // people · days = job
     'age': [[7, 120], [10, 140], [14, 165]],                // grows, but not in proportion
-    'pages': xs.map((x) => [x, 10 - x])                     // pages read + left = 10
+    'pages': xs.map((x) => [x, 11 - x])                     // pages read + left = 11
   };
   const want = { notebooks: 'direct', perimeter: 'direct', speed: 'inverse', people: 'inverse', age: 'neither', pages: 'neither' };
   const key = ['notebooks', 'perimeter', 'speed', 'people', 'age', 'pages'];
@@ -667,29 +668,29 @@ test('inverse table figures: x 1, 2, 3 and y 12, 6, 4; x·y row 12, 12, 12', () 
   const prod = chain('Tỉ lệ nghịch')[2].svg;
   const tp = texts(prod);
   assert.equal(tp.filter((s) => s === '12').length, 4);  // y row 12 plus three product cells
-  assert.ok(tp.includes('x · y') && tp.includes('1 · 12 = 2 · 6 = 3 · 4 = 12') && tp.includes('xy = 12'));
+  assert.ok(tp.includes('x · y') && tp.includes('2 · 6 = 3 · 4 = 1 · 12 = 12') && tp.includes('xy = 12'));
   const def = chain('Tỉ lệ nghịch')[3].svg;
   const td = texts(def);
   assert.ok(td.includes('y = a/x') && td.includes('x = a/y') && td.includes('y = 12/x  ⇔  xy = 12'));
 });
 
-test('check figure: x 1-4, y 9-6, arrows up (green) and down (red); the products are 9, 16, 21, 24', () => {
+test('check figure: x 1-4, y 10-7, arrows up (green) and down (red); the products are 10, 18, 24, 28', () => {
   const svg = C('c-neither').figure.svg;
   const t = texts(svg);
-  ['1', '2', '3', '4', '9', '8', '7', '6', 'tăng', 'goes up', 'giảm', 'goes down'].forEach((s) => assert.ok(t.includes(s), s));
+  ['1', '2', '3', '4', '10', '9', '8', '7', 'tăng', 'goes up', 'giảm', 'goes down'].forEach((s) => assert.ok(t.includes(s), s));
   assert.ok(svg.includes('stroke="#15803d"') && svg.includes('stroke="#dc2626"'));
   assert.ok(C('c-neither').figure.alt.vi && C('c-neither').figure.alt.en);
-  assert.equal(m.classify([[1, 9], [2, 8], [3, 7], [4, 6]]), 'neither');
+  assert.equal(m.classify([[1, 10], [2, 9], [3, 8], [4, 7]]), 'neither');
 });
 
-test('solve figures: 30/5 = y/8 -> 48; 4 · 6 = 8 · y -> 3; 60 in 4 : 6 -> 10 parts of 6 -> 24 and 36', () => {
+test('solve figures: 30/5 = y/8 -> 48; 8 · y = 4 · 6 -> 3; 60 in 4 : 6 -> 10 parts of 6 -> 24 and 36', () => {
   const items = chain('Giải toán');
   const dir = texts(items[0].svg);
   ['5', '8', '30', '?', 'y', '5 · y = 30 · 8', 'y = 240 : 5 = 48'].forEach((s) => assert.ok(dir.includes(s), s));
   assert.equal(m.solveDirect(5, 30, 8), 48); assert.equal(30 * 8, 240); assert.equal(240 / 5, 48);
 
   const inv = texts(items[1].svg);
-  ['4', '8', '6', '?', '4 · 6 = 8 · y', '8 · y = 24', 'y = 24 : 8 = 3'].forEach((s) => assert.ok(inv.includes(s), s));
+  ['4', '8', '6', '?', '8 · y = 4 · 6', '8 · y = 24', 'y = 24 : 8 = 3'].forEach((s) => assert.ok(inv.includes(s), s));
   assert.equal(m.solveInverse(4, 6, 8), 3); assert.equal(4 * 6, 24);
 
   const sh = items[2].svg;
@@ -718,8 +719,8 @@ test('key-point figures: ratio rows, product rows, both-arrow tables, the traps 
   ['thuận: cùng chiều', 'direct: same way', 'nghịch: ngược chiều', 'inverse: opposite way'].forEach((s) => assert.ok(both.includes(s), s));
   assert.ok(m.classify([[1, 3], [2, 6]]) === 'direct' && m.classify([[1, 6], [2, 3]]) === 'inverse');
   const trap = texts(kp[3].svg);
-  ['y = x + 2', '3/1 ≠ 4/2', 'y = 10 − x', '1 · 9 ≠ 2 · 8'].forEach((s) => assert.ok(trap.includes(s), s));
-  assert.equal(m.classify([[1, 3], [2, 4]]), 'neither'); assert.equal(m.classify([[1, 9], [2, 8]]), 'neither');
+  ['y = x + 2', '3/1 ≠ 4/2', 'y = 11 − x', '1 · 10 ≠ 2 · 9'].forEach((s) => assert.ok(trap.includes(s), s));
+  assert.equal(m.classify([[1, 3], [2, 4]]), 'neither'); assert.equal(m.classify([[1, 10], [2, 9]]), 'neither');
   const both2 = texts(kp[4].svg);
   ['x₁y₁ = x₂y₂', 'y₁', 'y₂', 'x₁', 'x₂'].forEach((s) => assert.ok(both2.includes(s), s));
 });
@@ -734,7 +735,7 @@ test('summary figure: three bars 1:2:3 on the left, rectangles 12×1, 6×2, 4×3
   assert.deepEqual(plain(cells.map((c) => [c.w, c.h])), [[12, 1], [6, 2], [4, 3]]);
   cells.forEach((c) => assert.equal(c.cells, 12));
   const t = texts(svg);
-  ['y = ax', 'y/x = a', 'y = a/x', 'xy = a', 'y = x + 2', 'y = 10 − x'].forEach((s) => assert.ok(t.includes(s), s));
+  ['y = ax', 'y/x = a', 'y = a/x', 'xy = a', 'y = x + 2', 'y = 11 − x'].forEach((s) => assert.ok(t.includes(s), s));
   assert.equal(count(svg, /stroke="#dc2626" stroke-width="5"/g), 2);
   assert.ok(svg.includes('TỈ LỆ THUẬN') && svg.includes('TỈ LỆ NGHỊCH') && svg.includes('DIRECT PROPORTION') && svg.includes('INVERSE PROPORTION'));
 });
@@ -817,8 +818,8 @@ test('review cards: the facts on the cards agree with the model', () => {
 });
 
 /* ---- open-source ideas, batch 2 (08/12/2026): two apple price lists, only one keeps y : x constant ---- */
-test('lesson version 5; apply has 5 questions with m7-prop-apply-apple-table after a-lemon, then the own-words a-own', () => {
-  assert.equal(L.version, 5);
+test('lesson version 6; apply has 5 questions with m7-prop-apply-apple-table after a-lemon, then the own-words a-own', () => {
+  assert.equal(L.version, 6);
   const ids = S.apply.questions.map((q) => q.id);
   assert.deepEqual(plain(ids), ['a-beans', 'a-bike', 'a-lemon', 'm7-prop-apply-apple-table', 'a-taxi', 'a-own']);
   assert.equal(S.practice.questions.length, 8);
@@ -838,4 +839,31 @@ test('apply m7-prop-apply-apple-table: stall A is 35k/kg in every column, stall 
   ['2 kg → 70k', '4 kg → 140k', '6 kg → 210k', '4 kg → 130k', '6 kg → 190k'].forEach((t) => assert.ok(texts(svg).includes(t), t));
   assert.ok(/Minh hoạ/.test(svg));
   assert.match(svg, /viewBox="0 0 400 /);
+});
+
+test('luật 91: chữ trong các ô SVG không tràn chiều rộng khung', () => {
+  const numA = (t, k) => { const m2 = new RegExp(k + '="([\\d.]+)"').exec(t); return m2 ? parseFloat(m2[1]) : null; };
+  const svgs = [];
+  (function walk(o, p) {
+    if (typeof o === 'string') { if (o.indexOf('<svg') === 0) svgs.push({ p, svg: o }); }
+    else if (o && typeof o === 'object') for (const k in o) walk(o[k], p + '.' + k);
+  })(L, 'L');
+  svgs.forEach(({ p, svg }) => {
+    const rs = (svg.match(/<rect\b[^>]*>/g) || []).map((t) => ({
+      x: numA(t, 'x') || 0, y: numA(t, 'y') || 0, w: numA(t, 'width') || 0, h: numA(t, 'height') || 0
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 390);
+    const re = /<text\b([^>]*)>([^<]*)<\/text>/g;
+    let m2;
+    while ((m2 = re.exec(svg)) !== null) {
+      const attrs2 = m2[1], content = m2[2].replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+      if (!content) continue;
+      const x = numA(attrs2, 'x'), y = numA(attrs2, 'y'), fs = numA(attrs2, 'font-size') || 18;
+      if (x === null || y === null) continue;
+      const box = rs.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 8)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (!box) continue;
+      const est = content.length * 0.55 * fs * (/class="en"/.test(attrs2) ? 0.8 : 1);
+      assert.ok(est < box.w - 10, `${p}: "${content}" (${est.toFixed(1)}px) >= ${box.w - 10}px`);
+    }
+  });
 });

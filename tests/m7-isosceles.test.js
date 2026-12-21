@@ -22,7 +22,7 @@ test('lesson registers, validates clean and carries the bumped version', () => {
   assert.ok(lesson, 'lesson loaded');
   assert.equal(KL.validate.lesson(lesson).length, 0, 'validator errors: ' + KL.validate.lesson(lesson).join(' | '));
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 5, 'the review fixes (hook key, answer leaks, Pythagoras removed) moved the version up');
+  assert.equal(lesson.version, 6, 'NC-NEON-05: switched teaching example to 30°/75°/75°, balanced options, Rule 91 SVG check');
   assert.equal(lesson.minutes, 30);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms count ' + lesson.terms.length);
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
@@ -297,13 +297,14 @@ test('hook and the check card: 40° apex, 70° base, and 140° is the pair not o
 
 test('myth callouts and feedback quote angles that actually exist', () => {
   const myths = steps.why.blocks.filter((b) => b.type === 'callout');
-  assert.match(myths[0].text.vi, /40°; 70°; 70°/, 'the apex-is-not-a-base-angle myth');
-  assert.ok(model.baseAngles(40).b1 === 70, 'and 40/70/70 sums to 180');
-  assert.equal(40 + 70 + 70, 180);
+  assert.match(myths[0].text.vi, /30°; 75°; 75°/, 'the apex-is-not-a-base-angle myth');
+  assert.match(myths[0].text.en, /30°; 75°; 75°/, 'and the English myth quotes the same triangle');
+  assert.ok(model.baseAngles(30).b1 === 75, 'and 30/75/75 sums to 180');
+  assert.equal(30 + 75 + 75, 180);
   assert.match(myths[1].text.vi, /Chỉ tam giác cân/, 'the second myth is the fold line');
-  // the find-error twin says the apex is only 40° while the base is 70°
+  // the find-error twin says the apex is only 30° while the base is 75°
   const err = steps.practice.questions.find((q) => q.id === 'p-myth');
-  assert.match(err.options[1].feedback.vi, /70° chứ không phải 40°/);
+  assert.match(err.options[1].feedback.vi, /75° chứ không phải 30°/);
   assert.equal(model.baseAngles(40).b1 !== 40, true);
 });
 
@@ -378,8 +379,8 @@ test('every card is a 400-wide SVG with exactly one background rect', () => {
 
 /* Bảng tam giác cân: cạnh bên = cạnh bên, góc dựng từ toạ độ = số ghi trên hình. */
 const CARDS = [
-  { key: 'names', apex: 40, base: 70, names: 'A,B,C', baseLabels: 2 },
-  { key: 'fold', apex: 40, base: 70, names: 'A,B,C', baseLabels: 2 },
+  { key: 'names', apex: 30, base: 75, names: 'A,B,C', baseLabels: 2 },
+  { key: 'fold', apex: 30, base: 75, names: 'A,B,C', baseLabels: 2 },
   { key: 'check', apex: 40, base: 70, names: 'A,B,C', baseLabels: 0 },
   { key: 'converse', apex: 80, base: 50, names: 'P,M,N', baseLabels: 2 },
   { key: 'equi', apex: 60, base: 60, names: 'A,B,C', baseLabels: 3 },
@@ -408,7 +409,7 @@ test('the isosceles cards are really isosceles and the drawn angle equals the pr
 });
 
 test('the angle shading sits on the vertices the labels name', () => {
-  [['names', 40, 70], ['fold', 40, 70], ['check', 40, 70], ['converse', 80, 50], ['equi', 60, 60], ['right', 90, 45]].forEach(([k, apex, base]) => {
+  [['names', 30, 75], ['fold', 30, 75], ['check', 40, 70], ['converse', 80, 50], ['equi', 60, 60], ['right', 90, 45]].forEach(([k, apex, base]) => {
     const w = wedgesOf(fig[k]);
     assert.equal(w.length, 3, k + ' shades three angles');
     const pur = w.filter((x) => x.fill === '#7c3aed'), teal = w.filter((x) => x.fill === '#0d9488');
@@ -532,10 +533,10 @@ test('the compass card: two equal arcs, radius wider than half of AB, meeting on
   assert.match(textsOf(svg).map((t) => t.t).join(' '), /r > AB\/2 thì hai cung cắt nhau/);
 });
 
-test('the summary map draws four honest triangles: 40°, 100°, 60°, 90°', () => {
+test('the summary map draws four honest triangles: 30°, 100°, 60°, 90°', () => {
   const P = polys(fig.map);
   assert.equal(P.length, 4, 'four cells');
-  [40, 100, 60, 90].forEach((apex, i) => {
+  [30, 100, 60, 90].forEach((apex, i) => {
     const T = P[i];
     assert.ok(close(dist(T[0], T[1]), dist(T[0], T[2]), 0.01), 'cell ' + i + ' legs equal');
     assert.ok(close(angleAt(T[0], T[1], T[2]), apex, 0.3), 'cell ' + i + ' apex ' + angleAt(T[0], T[1], T[2]).toFixed(2) + ' for ' + apex);
@@ -704,26 +705,29 @@ test('explore tasks match the widget and nothing completes before the child touc
   });
   const w = mount();
   assert.equal(w.done.length, 0, 'mounting alone finishes no task');
-  assert.equal(w.values().join(' | '), '∠A = 40° · ∠B = 70° · ∠C = 70° | BC = 3,42 · AD = 4,7', 'the opening numbers are the lesson\'s 40° example');
-  assert.ok(close(model.baseOf(5, 40), 3.42, 5e-3) && close(model.heightOf(5, 40), 4.7, 5e-2), 'the readout matches the model, comma and all');
+  assert.equal(w.values().join(' | '), '∠A = 30° · ∠B = 75° · ∠C = 75° | BC = 2,59 · AD = 4,83', 'the opening numbers are the lesson\'s 30° example');
+  assert.ok(close(model.baseOf(5, 30), 2.59, 5e-3) && close(model.heightOf(5, 30), 4.83, 5e-3), 'the readout matches the model, comma and all');
 });
 
 test('widget: nudging the apex keeps the two base angles equal and the sum at 180°', () => {
   const w = mount();
   w.press('plus');
-  assert.match(w.values()[0], /∠A = 50° · ∠B = 65° · ∠C = 65°/, 'one press opens to 50°');
+  assert.match(w.values()[0], /∠A = 40° · ∠B = 70° · ∠C = 70°/, 'one press opens to 40°');
+  assert.match(w.values()[1], /^BC = 3,42 · AD = 4,7$/, 'and the base widens: ' + w.values()[1]);
   w.press('plus');
-  assert.match(w.values()[0], /∠A = 60° · ∠B = 60° · ∠C = 60°/, 'two presses: equilateral, three 60° angles');
-  assert.match(w.values()[1], /BC = 5 · AD = 4,33/, 'and the base grows to exactly the leg');
+  assert.match(w.values()[0], /∠A = 50° · ∠B = 65° · ∠C = 65°/, 'two presses: 50° apex');
   assert.ok(!w.done.includes('fold'), 'two new apex angles are not yet the three the task asks for');
   w.press('minus'); w.press('minus');
-  assert.ok(!w.done.includes('fold'), 'going back over 50° and 40° adds no new value');
+  assert.ok(!w.done.includes('fold'), 'going back over 40° and 30° adds no new value');
   w.press('minus');
-  assert.ok(w.done.includes('fold'), 'the third different apex (30°) ticks the task');
+  assert.ok(w.done.includes('fold'), 'the third different apex (20°) ticks the task');
   w.press('minus');
-  assert.match(w.values()[0], /∠A = 20°/, 'minus walks back down');
+  assert.match(w.values()[0], /∠A = 10°/, 'minus walks back down');
   for (let i = 0; i < 6; i++) w.press('minus');
   assert.match(w.values()[0], /∠A = 10°/, 'the slider stops at MIN_APEX');
+  for (let i = 0; i < 5; i++) w.press('plus');
+  assert.match(w.values()[0], /∠A = 60° · ∠B = 60° · ∠C = 60°/, '60° apex: equilateral');
+  assert.match(w.values()[1], /BC = 5 · AD = 4,33/, 'and the base grows to exactly the leg');
   for (let i = 0; i < 20; i++) w.press('plus');
   assert.match(w.values()[0], /∠A = 170° · ∠B = 5° · ∠C = 5°/, 'and stops at MAX_APEX, still with equal base angles');
   assert.equal(new Set(w.done).size, 1, 'fold fires only once');
@@ -770,13 +774,13 @@ test('widget: the scene it draws obeys the same rules the test measures off the 
   const inner = svg.innerHTML;
   const T = polys(inner)[0];
   assert.ok(close(dist(T[0], T[1]), dist(T[0], T[2]), 0.01), 'the live triangle has equal legs');
-  assert.ok(close(angleAt(T[0], T[1], T[2]), 40, 0.2), 'with a 40° apex as the readout claims');
-  assert.equal(labels(inner, '70°').length, 2, 'both base angles printed');
+  assert.ok(close(angleAt(T[0], T[1], T[2]), 30, 0.2), 'with a 30° apex as the readout claims');
+  assert.equal(labels(inner, '75°').length, 2, 'both base angles printed');
   assert.equal(ticksOf(inner).length, 2, 'both legs ticked');
   assert.equal(findAll(svg, (n) => n.tag === 'text' && +n.attrs['font-size'] < 22).length, 0, 'no tiny Vietnamese type in the scene');
-  assert.match(w.msg(), /Góc đỉnh 40°/, 'the verdict line is Vietnamese HTML, not drawn text');
+  assert.match(w.msg(), /Góc đỉnh 30°/, 'the verdict line is Vietnamese HTML, not drawn text');
   w.press('minus');
-  assert.ok(close(angleAt(polys(w.svg().innerHTML)[0][0], polys(w.svg().innerHTML)[0][1], polys(w.svg().innerHTML)[0][2]), 30, 0.2), 'one degree less: the picture follows the number');
+  assert.ok(close(angleAt(polys(w.svg().innerHTML)[0][0], polys(w.svg().innerHTML)[0][1], polys(w.svg().innerHTML)[0][2]), 20, 0.2), 'one step less: the picture follows the number');
 });
 
 /* ---------------------------------------------------------------- 6. review fixes (no leaks, converse, EN notes) */
@@ -860,4 +864,40 @@ test('nguồn mở đợt 3: compass picture PA = PB, tilted line d at 68° give
   assert.ok(M[1] < 168, 'M above AB');
   assert.ok(Math.abs(d(M, [80, 168]) - 190.8) < 0.1 && Math.abs(d(M, [320, 168]) - 128.9) < 0.1);
   [fig.svg, q.figure.svg].forEach((svg) => [...svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18)));
+});
+
+/* Luật 91: kiểm tra chữ trong khung SVG không tràn (kèm phép thử âm tự kiểm) */
+function checkSvgBoxRule91(svg) {
+  const errs = [];
+  const numA = (s, k) => { const m = new RegExp(k + '="([\\d.]+)"').exec(s); return m ? +m[1] : null; };
+  const rects = [...svg.matchAll(/<rect\b([^>]*?)\/?>/g)].map((m) => ({
+    x: numA(m[1], 'x') || 0, y: numA(m[1], 'y') || 0,
+    w: numA(m[1], 'width') || 0, h: numA(m[1], 'height') || 0
+  })).filter((r) => r.w > 0 && r.w < 380 && r.h > 0 && r.h < 220);
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const x = numA(m[1], 'x'), y = numA(m[1], 'y'), fs = numA(m[1], 'font-size') || 18;
+    const txt = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (x == null || y == null || !txt) continue;
+    const est = txt.length * fs * 0.55;
+    for (const r of rects) {
+      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 4 && est >= r.w - 10) {
+        errs.push(txt + ' (' + est.toFixed(1) + ' >= ' + (r.w - 10) + ')');
+      }
+    }
+  }
+  return errs;
+}
+test('luật 91: không có chữ tràn khung trong SVG của m7-isosceles', () => {
+  const svgs = [];
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push(v.svg);
+    Object.values(v).forEach(walk);
+  })(lesson);
+  svgs.forEach((svg, idx) => {
+    const errs = checkSvgBoxRule91(svg);
+    assert.equal(errs.length, 0, 'SVG #' + idx + ' overflow: ' + errs.join('; '));
+  });
+  const synthetic = '<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="35" font-size="20">OverflowText</text></svg>';
+  assert.ok(checkSvgBoxRule91(synthetic).length > 0, 'negative self-test must catch overflow');
 });

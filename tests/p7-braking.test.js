@@ -71,19 +71,61 @@ const viFontsAtLeast18 = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t
   if (/class="en"/.test(t[1])) return;
   assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
 });
-test('nguồn mở đợt 3: wet-road what-if, dry bars 12 m + 18 m at 6 px/m, wet row not drawn', () => {
+test('nguồn mở đợt 3: wet-road what-if, dry bars 14 m + 14 m at 6 px/m, wet row not drawn', () => {
   const L = KL.lessons['p7-braking'];
-  assert.ok(L.version >= 6);
+  assert.ok(L.version >= 7);
   const q = L.steps.practice.questions.find((x) => x.id === 'p7-brk-whatif-wet-road');
   assert.ok(q && q.kind === 'what-if');
   assert.equal(q.options.filter((o) => o.correct).length, 1);
   assert.match(q.options.find((o) => o.correct).text.vi, /phản ứng/);
-  assert.equal(12 * 1, 12, '12 m/s for 1 s');
+  assert.equal(14 * 1, 14, '14 m/s for 1 s');
+  assert.equal(14 * 14 / (2 * 7), 14, 'dry braking 14² : (2 · 0,7 · 10) = 14 m');
   const w = (cls) => [...q.figure.svg.matchAll(new RegExp('class="' + cls + '" x="[\\d.]+" y="[\\d.]+" width="([\\d.]+)"', 'g'))].map((x) => +x[1]);
-  assert.deepEqual(w('brk-think'), [12 * 6]);
-  assert.deepEqual(w('brk-brake'), [18 * 6]);
-  assert.match(q.figure.svg, />= 30 m</);
+  assert.deepEqual(w('brk-think'), [14 * 6]);
+  assert.deepEqual(w('brk-brake'), [14 * 6]);
+  assert.match(q.figure.svg, />= 28 m</);
+  assert.match(q.prompt.vi, /14 m\/s/); assert.doesNotMatch(q.prompt.vi + q.prompt.en, /10 m/);
   assert.equal((q.figure.svg.match(/\?</g) || []).length >= 2, true, 'wet row only asks');
   viFontsAtLeast18(q.figure.svg);
   assert.ok(L.steps.practice.questions.length <= 8);
+});
+
+test('luật 91: không có chữ tràn khung trong các SVG của p7-braking', () => {
+  const L = KL.lessons['p7-braking'];
+  const svgs = [];
+  const walk = (x) => {
+    if (!x || typeof x !== 'object') return;
+    if (typeof x.svg === 'string') svgs.push(x.svg);
+    Object.values(x).forEach(walk);
+  };
+  walk(L);
+  assert.ok(svgs.length > 0);
+  const num = (s, k) => {
+    const m = s.match(new RegExp(k + '="([\\d.]+)"'));
+    return m ? +m[1] : NaN;
+  };
+  const checkSvg = (svg) => {
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => ({
+      x: num(m[1], 'x') || 0, y: num(m[1], 'y') || 0,
+      w: num(m[1], 'width'), h: num(m[1], 'height'),
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 380 && r.h < 220);
+    for (const m of svg.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)) {
+      const attrs = m[1], txt = m[2].trim();
+      if (!txt) continue;
+      const x = num(attrs, 'x'), y = num(attrs, 'y'), fs = num(attrs, 'font-size') || 16;
+      const estW = txt.length * fs * 0.56;
+      const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
+        .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+      if (box && estW > box.w - 6) {
+        return `Tràn khung: "${txt}" (ước ${estW.toFixed(1)}px > hộp ${box.w}px)`;
+      }
+    }
+    return null;
+  };
+  for (const svg of svgs) {
+    const err = checkSvg(svg);
+    assert.equal(err, null, err || '');
+  }
+  const fake = '<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Chuoi qua dai tran ra ngoai</text></svg>';
+  assert.ok(checkSvg(fake), 'phải bắt được hộp tràn giả');
 });

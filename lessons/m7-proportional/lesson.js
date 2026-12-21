@@ -110,7 +110,7 @@
     return pic(s, 240);
   })();
   function propTable(rows, yArrows, xArrowColor, yArrowColor, h) {
-    var t = table(14, 90, 116, 76, 48, rows), s = t.s;   // rows 48 high: room for the English line under each row name
+    var t = table(14, 90, 132, 72, 48, rows), s = t.s;   // rows 48 high: room for the English line under each row name
     s += arc(t.cx[0], t.cx[1], t.top - 2, -14, xArrowColor, '×2') + arc(t.cx[0], t.cx[2], t.top - 2, -62, xArrowColor, '×3');
     if (yArrows === 'same') s += arc(t.cx[0], t.cx[1], t.bottom + 2, 14, yArrowColor, '×2') + arc(t.cx[0], t.cx[2], t.bottom + 2, 62, yArrowColor, '×3');
     else s += arc(t.cx[1], t.cx[0], t.bottom + 2, 14, yArrowColor, '×2') + arc(t.cx[2], t.cx[0], t.bottom + 2, 62, yArrowColor, '×3');
@@ -121,7 +121,7 @@
     { vi: 'y (nghìn đ)', en: 'y (thousand)', cells: ['6', '12', '18'], color: DBLUE }
   ], 'same', PURPLE, BLUE);
   var picDirRatio = (function () {
-    var t = table(14, 18, 116, 84, 44, [
+    var t = table(14, 18, 132, 80, 44, [
       { vi: 'x (quyển)', en: 'x (books)', cells: ['1', '2', '3'] },
       { vi: 'y (nghìn đ)', en: 'y (thousand)', cells: ['6', '12', '18'], color: DBLUE },
       { vi: 'y/x', cells: ['6', '6', '6'], color: GREEN, fill: '#dcfce7', head: '#bbf7d0' }
@@ -149,12 +149,12 @@
     { vi: 'y (dài)', en: 'y (length)', cells: ['12', '6', '4'], color: DORANGE }
   ], 'opposite', PURPLE, ORANGE);
   var picInvProd = (function () {
-    var t = table(14, 18, 116, 84, 44, [
+    var t = table(14, 18, 132, 80, 44, [
       { vi: 'x (rộng)', en: 'x (width)', cells: ['1', '2', '3'] },
       { vi: 'y (dài)', en: 'y (length)', cells: ['12', '6', '4'], color: DORANGE },
       { vi: 'x · y', cells: ['12', '12', '12'], color: GREEN, fill: '#dcfce7', head: '#bbf7d0' }
     ]);
-    return pic(t.s + L(200, 186, '1 · 12 = 2 · 6 = 3 · 4 = 12', GREEN, 22) + L(200, 214, 'xy = 12', DORANGE, 22), 230);
+    return pic(t.s + L(200, 186, '2 · 6 = 3 · 4 = 1 · 12 = 12', GREEN, 22) + L(200, 214, 'xy = 12', DORANGE, 22), 230);
   })();
   var picInvDef = pic(
     L(150, 64, 'y = a/x', DORANGE, 40) + T(320, 56, 'a ≠ 0', 'a ≠ 0', { size: 20, weight: 800, fill: MUTED }) +
@@ -167,7 +167,7 @@
   var figNeither = (function () {
     var t = table(14, 40, 60, 62, 46, [
       { vi: 'x', cells: ['1', '2', '3', '4'] },
-      { vi: 'y', cells: ['9', '8', '7', '6'], color: PURPLE }
+      { vi: 'y', cells: ['10', '9', '8', '7'], color: PURPLE }
     ]);
     var s = t.s + KL.svg.arrow(330, 63, 382, 63, GREEN, 4) + KL.svg.arrow(330, 109, 382, 109, RED, 4);
     s += T(356, 30, 'tăng', 'goes up', { size: 18, weight: 800, fill: GREEN }) + T(356, 150, 'giảm', 'goes down', { size: 18, weight: 800, fill: RED });
@@ -197,7 +197,7 @@
       { vi: 'ngày', en: 'days', cells: ['6', '?'], color: DORANGE }
     ], { ls: 18 });
     var s = t.s;
-    s += L(290, 58, '4 · 6 = 8 · y', DORANGE, 24);
+    s += L(290, 58, '8 · y = 4 · 6', DORANGE, 24);
     s += T(290, 96, 'tích không đổi', 'the product stays the same', { size: 18, weight: 800, fill: PURPLE });
     s += L(200, 172, '8 · y = 24', INK, 24) + L(200, 210, 'y = 24 : 8 = 3', GREEN, 24);
     return pic(s, 232);
@@ -243,7 +243,7 @@
     s += L(100, 48, 'y = x + 2', INK, 24) + L(100, 98, '3/1 ≠ 4/2', RED, 22);
     s += T(100, 140, 'cùng tăng', 'both go up', { size: 18, weight: 800, fill: INK });
     s += T(100, 186, 'không tỉ lệ thuận', 'not direct', { size: 18, weight: 800, fill: RED });
-    s += L(300, 48, 'y = 10 − x', INK, 24) + L(300, 98, '1 · 9 ≠ 2 · 8', RED, 22);
+    s += L(300, 48, 'y = 11 − x', INK, 24) + L(300, 98, '1 · 10 ≠ 2 · 9', RED, 22);
     s += T(300, 140, 'một tăng, một giảm', 'one up, one down', { size: 18, weight: 800, fill: INK });
     s += T(300, 186, 'không tỉ lệ nghịch', 'not inverse', { size: 18, weight: 800, fill: RED });
     return pic(s, 220);
@@ -272,7 +272,7 @@
     // trap + check
     s += rect(100, 372, 560, 116, '#fef2f2', RED, 16, 3);
     s += T(380, 406, 'Kiểm: y/x hay x · y có không đổi?', 'Check: is y/x or x · y constant?', { size: 22, weight: 800, fill: INK });
-    s += L(250, 470, 'y = x + 2', RED, 24) + cross(324, 452, RED) + L(500, 470, 'y = 10 − x', RED, 24) + cross(584, 452, RED);
+    s += L(250, 470, 'y = x + 2', RED, 24) + cross(324, 452, RED) + L(500, 470, 'y = 11 − x', RED, 24) + cross(584, 452, RED);
     return s + '</svg>';
   })();
 
@@ -306,7 +306,7 @@
 
   KL.registerLesson({
     id: 'm7-proportional',
-    version: 5,
+    version: 6,
     minutes: 34,
     summary: { vi: 'Vì sao 4 thợ sơn xong tường trong 6 ngày mà 8 thợ lại chỉ mất 3 ngày, chứ không phải 12 ngày.', en: 'Why 4 painters finish a wall in 6 days but 8 painters need only 3 days, not 12.' },
 
@@ -392,26 +392,26 @@
               text: { vi: 'Ba hình chữ nhật cùng có 12 ô vuông. Chiều rộng là 1, 2, 3 thì chiều dài là 12, 6, 4.', en: 'Three rectangles all have 12 unit squares. Widths 1, 2, 3 go with lengths 12, 6, 4.' } },
             { svg: picInvTable, alt: { vi: 'Bảng: x = 1, 2, 3; y = 12, 6, 4. Mũi tên ×2, ×3 ở dòng x chỉ sang phải; ở dòng y chỉ sang trái.', en: 'Table: x = 1, 2, 3; y = 12, 6, 4. The ×2, ×3 arrows on the x row point right; on the y row they point left.' },
               text: { vi: 'Chiều rộng gấp 2, gấp 3 thì chiều dài giảm 2 lần, 3 lần. Mũi tên dòng dưới ngược chiều.', en: 'Twice or three times the width means half or a third of the length. The lower arrows point the other way.' } },
-            { svg: picInvProd, alt: { vi: 'Dòng thứ ba là x · y: 12, 12, 12. Dưới bảng: 1 · 12 = 2 · 6 = 3 · 4 = 12, và xy = 12.', en: 'The third row is x · y: 12, 12, 12. Below: 1 · 12 = 2 · 6 = 3 · 4 = 12, and xy = 12.' },
+            { svg: picInvProd, alt: { vi: 'Dòng thứ ba là x · y: 12, 12, 12. Dưới bảng: 2 · 6 = 3 · 4 = 1 · 12 = 12, và xy = 12.', en: 'The third row is x · y: 12, 12, 12. Below: 2 · 6 = 3 · 4 = 1 · 12 = 12, and xy = 12.' },
               text: { vi: 'Nhân x với y ở mỗi cột, lần nào cũng được 12, chính là số ô vuông. Vậy xy = 12.', en: 'Multiply x by y in each column and you always get 12, the number of squares. So xy = 12.' } },
             { svg: picInvDef, alt: { vi: 'y = a/x với a ≠ 0, hay x · y = a. Mũi tên xuống: x = a/y, vẫn hệ số a. Ví dụ y = 12/x thì xy = 12.', en: 'y = a/x with a ≠ 0, or x · y = a. Arrow down: x = a/y, still constant a. Example: y = 12/x means xy = 12.' },
               text: { vi: 'Khi **y = a/x** (a ≠ 0), y **tỉ lệ nghịch** với x theo hệ số a. Đổi vai, hệ số vẫn là a.', en: 'When **y = a/x** (a ≠ 0), y is **inversely proportional** to x with constant a. Swap the roles and the constant is still a.' } }
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Hai đại lượng cùng tăng là tỉ lệ thuận."** Sai. Tuổi và chiều cao cùng tăng, nhưng 14 tuổi không cao gấp đôi lúc 7 tuổi. Con phải kiểm tra xem y/x có luôn bằng nhau không.', en: '**"Two quantities that grow together are directly proportional."** Wrong. Age and height both grow, but at 14 you are not twice as tall as at 7. Check whether y/x always stays the same.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Một đại lượng tăng, đại lượng kia giảm là tỉ lệ nghịch."** Sai. Với cuốn sách 10 trang, đọc x trang thì còn y = 10 − x trang. Nhưng 1 · 9 = 9 còn 2 · 8 = 16, tích không giữ nguyên.', en: '**"One goes up while the other goes down, so it is inverse proportion."** Wrong. A 10-page book: read x pages and y = 10 - x are left. But 1 · 9 = 9 and 2 · 8 = 16: the product does not stay the same.' } },
           { type: 'check', question: { id: 'c-neither', type: 'mcq',
-            figure: { svg: figNeither, alt: { vi: 'Bảng: x = 1, 2, 3, 4; y = 9, 8, 7, 6. Mũi tên xanh: x tăng. Mũi tên đỏ: y giảm.', en: 'Table: x = 1, 2, 3, 4; y = 9, 8, 7, 6. Green arrow: x goes up. Red arrow: y goes down.' } },
-            prompt: { vi: 'Nhìn bảng, x và y là hai đại lượng tỉ lệ thuận, tỉ lệ nghịch, hay không phải cả hai?', en: 'From the table, are x and y directly proportional, inversely proportional, or neither?' },
+            figure: { svg: figNeither, alt: { vi: 'Bảng: x = 1, 2, 3, 4; y = 10, 9, 8, 7. Mũi tên xanh: x tăng. Mũi tên đỏ: y giảm.', en: 'Table: x = 1, 2, 3, 4; y = 10, 9, 8, 7. Green arrow: x goes up. Red arrow: y goes down.' } },
+            prompt: { vi: 'Nhìn bảng, x và y có tỉ lệ với nhau không? Nếu có thì theo kiểu nào?', en: 'From the table, are x and y proportional at all? If so, which kind?' },
             options: [
-              { text: { vi: 'Không phải cả hai', en: 'Neither' }, correct: true, feedback: { vi: 'y/x là 9, 4, … không bằng nhau, nên không thuận. Tích x · y là 9, 16, 21, 24 cũng khác nhau, nên không nghịch. Ở đây x + y = 10.', en: 'y/x is 9, 4, … not equal, so not direct. The products x · y are 9, 16, 21, 24, also different, so not inverse. Here x + y = 10.' } },
-              { text: { vi: 'Tỉ lệ nghịch', en: 'Inversely proportional' }, feedback: { vi: 'Con chỉ nhìn "x tăng, y giảm". Tỉ lệ nghịch đòi hỏi tích x · y không đổi, mà ở đây 1 · 9 = 9 còn 2 · 8 = 16.', en: 'You only saw "x up, y down". Inverse proportion needs x · y to stay the same, but 1 · 9 = 9 while 2 · 8 = 16.' } },
-              { text: { vi: 'Tỉ lệ thuận', en: 'Directly proportional' }, feedback: { vi: 'Tỉ lệ thuận thì x gấp 2 thì y cũng gấp 2. Ở đây x từ 1 lên 2 mà y lại giảm từ 9 xuống 8.', en: 'In direct proportion, doubling x doubles y. Here x goes from 1 to 2 but y drops from 9 to 8.' } }
+              { text: { vi: 'Không phải cả hai', en: 'Neither' }, correct: true, feedback: { vi: 'y/x là 10; 4,5; … không bằng nhau, nên không thuận. Tích x · y là 10, 18, 24, 28 cũng khác nhau, nên không nghịch. Ở đây x + y = 11.', en: 'y/x is 10, 4.5, … not equal, so not direct. The products x · y are 10, 18, 24, 28, also different, so not inverse. Here x + y = 11.' } },
+              { text: { vi: 'Tỉ lệ nghịch', en: 'Inversely proportional' }, feedback: { vi: 'Con chỉ nhìn "x tăng, y giảm". Tỉ lệ nghịch đòi hỏi tích x · y không đổi, mà ở đây 1 · 10 = 10 còn 2 · 9 = 18.', en: 'You only saw "x up, y down". Inverse proportion needs x · y to stay the same, but 1 · 10 = 10 while 2 · 9 = 18.' } },
+              { text: { vi: 'Tỉ lệ thuận', en: 'Directly proportional' }, feedback: { vi: 'Tỉ lệ thuận thì x gấp 2 thì y cũng gấp 2. Ở đây x từ 1 lên 2 mà y lại giảm từ 10 xuống 9.', en: 'In direct proportion, doubling x doubles y. Here x goes from 1 to 2 but y drops from 10 to 9.' } }
             ],
             explain: { vi: 'Muốn biết kiểu nào, con tính từng cột: y/x không đổi là tỉ lệ thuận, x · y không đổi là tỉ lệ nghịch. Cả hai đều đổi thì không phải cả hai.', en: 'To decide, compute each column: constant y/x means direct, constant x · y means inverse. If neither stays the same, it is neither.' } } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Một đại lượng tăng, đại lượng kia giảm là tỉ lệ nghịch."** Sai. Với cuốn sách 11 trang, đọc x trang thì còn y = 11 − x trang. Nhưng 1 · 10 = 10 còn 2 · 9 = 18, tích không giữ nguyên.', en: '**"One goes up while the other goes down, so it is inverse proportion."** Wrong. An 11-page book: read x pages and y = 11 - x are left. But 1 · 10 = 10 and 2 · 9 = 18: the product does not stay the same.' } },
           { type: 'chain', title: { vi: 'Giải toán: biết ba số, tìm số thứ tư', en: 'Solving problems: know three numbers, find the fourth' }, items: [
             { svg: picSolveDir, alt: { vi: 'Bảng x = 5, 8; y = 30, ?. Tỉ lệ thức 30/5 = y/8 với hai đường nhân chéo. Ra 5 · y = 30 · 8, y = 48.', en: 'Table x = 5, 8; y = 30, ?. The proportion 30/5 = y/8 with two cross-multiplying lines. So 5 · y = 30 · 8, y = 48.' },
               text: { vi: 'Thuận: 5 quyển giá 30 nghìn, 8 quyển giá y nghìn. y/x không đổi nên 30/5 = y/8, nhân chéo ra y = 48.', en: 'Direct: 5 books cost 30 thousand, 8 books cost y. Since y/x is constant, 30/5 = y/8; cross-multiply to get y = 48.' } },
-            { svg: picSolveInv, alt: { vi: 'Bảng số người 4, 8; số ngày 6, ?. 4 · 6 = 8 · y nên 8 · y = 24, y = 3.', en: 'Table people 4, 8; days 6, ?. 4 · 6 = 8 · y, so 8 · y = 24 and y = 3.' },
+            { svg: picSolveInv, alt: { vi: 'Bảng số người 4, 8; số ngày 6, ?. 8 · y = 4 · 6 nên 8 · y = 24, y = 3.', en: 'Table people 4, 8; days 6, ?. 8 · y = 4 · 6, so 8 · y = 24 and y = 3.' },
               text: { vi: 'Nghịch: 4 người làm 6 ngày thì 8 người làm y ngày. Tích không đổi nên 8 · y = 24, y = 3.', en: 'Inverse: 4 people take 6 days, so 8 people take y days. The product is constant, so 8 · y = 24 and y = 3.' } },
             { svg: picShare, alt: { vi: 'Thanh 10 phần bằng nhau, mỗi phần 6: 4 phần xanh là x = 24, 6 phần cam là y = 36. Trên cùng: x/4 = y/6 = 60/10 = 6.', en: 'A bar of 10 equal parts of 6 each: 4 blue parts give x = 24, 6 orange parts give y = 36. Top: x/4 = y/6 = 60/10 = 6.' },
               text: { vi: 'Chia 60 quyển tỉ lệ thuận với 4 và 6 thì x/4 = y/6 = 60/10 = 6, nhờ dãy tỉ số bằng nhau.', en: 'Sharing 60 books in direct proportion to 4 and 6 gives x/4 = y/6 = 60/10 = 6, by the chain of equal ratios.' } },
@@ -434,7 +434,7 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: giữa là hai đại lượng x, y. Nhánh trái tỉ lệ thuận: ba cột cao dần đều, y = ax, y/x = a. Nhánh phải tỉ lệ nghịch: ba hình chữ nhật cùng 12 ô, y = a/x, xy = a. Ô đỏ dưới cùng: kiểm y/x hay x · y có không đổi; y = x + 2 và y = 10 − x bị gạch.', en: 'Map: in the middle, two quantities x, y. Left branch, direct proportion: three evenly rising bars, y = ax, y/x = a. Right branch, inverse proportion: three rectangles of 12 squares, y = a/x, xy = a. Red box at the bottom: check whether y/x or x · y is constant; y = x + 2 and y = 10 - x are crossed out.' },
+          alt: { vi: 'Sơ đồ: giữa là hai đại lượng x, y. Nhánh trái tỉ lệ thuận: ba cột cao dần đều, y = ax, y/x = a. Nhánh phải tỉ lệ nghịch: ba hình chữ nhật cùng 12 ô, y = a/x, xy = a. Ô đỏ dưới cùng: kiểm y/x hay x · y có không đổi; y = x + 2 và y = 11 − x bị gạch.', en: 'Map: in the middle, two quantities x, y. Left branch, direct proportion: three evenly rising bars, y = ax, y/x = a. Right branch, inverse proportion: three rectangles of 12 squares, y = a/x, xy = a. Red box at the bottom: check whether y/x or x · y is constant; y = x + 2 and y = 11 - x are crossed out.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: picDirRatio, alt: { vi: 'Bảng có dòng y/x = 6, 6, 6 và y = 6x.', en: 'A table with the row y/x = 6, 6, 6 and y = 6x.' },
@@ -443,7 +443,7 @@
             text: { vi: 'Tỉ lệ nghịch: y = a/x, tích xy luôn bằng a.', en: 'Inverse proportion: y = a/x, and xy always equals a.' } },
           { svg: picBothArrows, alt: { vi: 'Hai bảng nhỏ: thuận có mũi tên ×2 cùng chiều ở hai dòng; nghịch có mũi tên ×2 ngược chiều.', en: 'Two small tables: direct has ×2 arrows pointing the same way on both rows; inverse has them pointing opposite ways.' },
             text: { vi: 'x gấp 2 thì y gấp 2 (thuận) hoặc giảm 2 lần (nghịch).', en: 'Double x: y doubles (direct) or halves (inverse).' } },
-          { svg: picTrap, alt: { vi: 'y = x + 2: cùng tăng nhưng 3/1 ≠ 4/2, không thuận. y = 10 − x: một tăng một giảm nhưng 1 · 9 ≠ 2 · 8, không nghịch.', en: 'y = x + 2: both go up but 3/1 ≠ 4/2, not direct. y = 10 - x: one up, one down, but 1 · 9 ≠ 2 · 8, not inverse.' },
+          { svg: picTrap, alt: { vi: 'y = x + 2: cùng tăng nhưng 3/1 ≠ 4/2, không thuận. y = 11 − x: một tăng một giảm nhưng 1 · 10 ≠ 2 · 9, không nghịch.', en: 'y = x + 2: both go up but 3/1 ≠ 4/2, not direct. y = 11 - x: one up, one down, but 1 · 10 ≠ 2 · 9, not inverse.' },
             text: { vi: 'Cùng tăng chưa chắc thuận; một tăng một giảm chưa chắc nghịch.', en: 'Growing together is not always direct; one up, one down is not always inverse.' } },
           { svg: picSolveBoth, alt: { vi: 'Thuận: y₁/x₁ = y₂/x₂. Nghịch: x₁y₁ = x₂y₂. Biết 3 số, tìm số thứ tư.', en: 'Direct: y₁/x₁ = y₂/x₂. Inverse: x₁y₁ = x₂y₂. Know 3 numbers, find the 4th.' },
             text: { vi: 'Giải toán: lập tỉ lệ thức (thuận) hoặc đẳng thức tích (nghịch).', en: 'To solve: write a proportion (direct) or an equal-products equation (inverse).' } }
@@ -469,7 +469,7 @@
               { text: { vi: 'Vận tốc và thời gian đi hết cùng một quãng đường', en: 'Speed and time to cover the same distance' }, bucket: 'inverse', feedback: { vi: 'v · t = quãng đường, không đổi. Tích không đổi nên tỉ lệ nghịch.', en: 'v · t = distance, which is fixed. A constant product means inverse.' } },
               { text: { vi: 'Số người và số ngày làm xong một việc (năng suất như nhau)', en: 'People and days to finish a job (equal work rates)' }, bucket: 'inverse', feedback: { vi: 'Số người × số ngày = số ngày công cần làm, không đổi.', en: 'People × days = the person-days the job needs, which is fixed.' } },
               { text: { vi: 'Tuổi và chiều cao của một bạn', en: 'A child\'s age and height' }, bucket: 'neither', feedback: { vi: 'Cùng tăng nhưng không theo dạng y = ax, vì gấp đôi tuổi không gấp đôi chiều cao.', en: 'Both grow, but not as y = ax: double the age does not mean double the height.' } },
-              { text: { vi: 'Số trang đã đọc và số trang còn lại của một cuốn sách', en: 'Pages read and pages left in a book' }, bucket: 'neither', feedback: { vi: 'Tổng hai số không đổi (y = 10 − x nếu sách 10 trang), chứ không phải tích không đổi.', en: 'Their sum is fixed (y = 10 - x for a 10-page book), not their product.' } }
+              { text: { vi: 'Số trang đã đọc và số trang còn lại của một cuốn sách', en: 'Pages read and pages left in a book' }, bucket: 'neither', feedback: { vi: 'Tổng hai số không đổi (y = 11 − x nếu sách 11 trang), chứ không phải tích không đổi.', en: 'Their sum is fixed (y = 11 - x for an 11-page book), not their product.' } }
             ],
             explain: { vi: 'Con tìm công thức nối hai đại lượng. Dạng y = ax là thuận, dạng xy = a là nghịch. Tổng không đổi hay "cùng tăng" chưa đủ.', en: 'Find the formula linking the two quantities. y = ax is direct, xy = a is inverse. A fixed sum or "growing together" is not enough.' } },
 

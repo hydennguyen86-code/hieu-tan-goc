@@ -167,9 +167,9 @@
     s += cell(260, 10, blocks(290, 46, 1, 1, '#fca5a5') + blocks(380, 26, 2, 2, RED),
       'Phanh: tốc độ ×2 → ×4', 'Braking: speed ×2 → ×4', RED);
     s += cell(510, 10, cloud(580, 50) + '<rect x="540" y="100" width="40" height="16" rx="3" fill="' + PURPLE + '"/><rect x="580" y="100" width="140" height="16" rx="3" fill="' + RED + '"/>',
-      'Ướt, lốp mòn: phanh dài', 'Wet, worn tyres: longer braking', RED);
+      'Đường ướt: phanh dài', 'Wet road: longer braking', RED);
     s += cell(85, 400, phone(130, 455) + '<rect x="160" y="450" width="130" height="16" rx="3" fill="' + PURPLE + '"/><rect x="290" y="450" width="50" height="16" rx="3" fill="' + RED + '"/>',
-      'Điện thoại, mệt: phản ứng dài', 'Phone, tired: longer thinking', PURPLE, 290);
+      'Điện thoại: phản ứng dài', 'Phone: longer thinking', PURPLE, 290);
     s += cell(385, 400, road(470, 400, 260) + car(480, 434) + car(640, 434) + arr(540, 506, 484, 506, GREEN, 4) + arr(540, 506, 580, 506, GREEN, 4),
       'Chậm lại, giữ khoảng cách', 'Slow down, keep a gap', GREEN, 290);
     s += '<rect x="215" y="245" width="330" height="110" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
@@ -180,37 +180,50 @@
 
   // Distances share one scale: 7 px per metre, in both versions.
   function bridgeRoad(showDistance) {
+    if (showDistance) {
+      return KL.svg.card(
+        KL.svg.t(200, 35, 'Xe chạy 14 m/s', 'Vehicle at 14 m/s', { size: 23, fill: '#152e48' }) +
+        '<rect x="55" y="104" width="98" height="35" rx="5" fill="#ddd6fe" stroke="#5b21b6"/>' +
+        '<rect x="153" y="104" width="98" height="35" rx="5" fill="#fee2e2" stroke="#991b1b"/>' +
+        KL.svg.t(104, 87, '1 s', '1 s', { size: 22, fill: '#152e48' }) +
+        KL.svg.t(202, 128, '14 m', '14 m', { size: 22, fill: '#152e48' }) +
+        KL.svg.t(104, 128, '14 m', '14 m', { size: 22, fill: '#152e48' }) +
+        KL.svg.t(104, 170, 'Phản ứng', 'Reaction', { size: 21, fill: '#152e48' }) +
+        KL.svg.t(202, 170, 'Phanh', 'Braking', { size: 21, fill: '#152e48' }) +
+        '<path d="M55 213V225H251V213" fill="none" stroke="#31557a" stroke-width="3"/>' +
+        KL.svg.t(153, 258, '28 m', '28 m', { size: 23, fill: '#152e48' }), 275);
+    }
     return KL.svg.card(
       KL.svg.t(200, 35, 'Xe chạy 12 m/s', 'Vehicle at 12 m/s', { size: 23, fill: '#152e48' }) +
       '<rect x="55" y="104" width="84" height="35" rx="5" fill="#ddd6fe" stroke="#5b21b6"/>' +
       '<rect x="139" y="104" width="126" height="35" rx="5" fill="#fee2e2" stroke="#991b1b"/>' +
       KL.svg.t(98, 87, '1 s', '1 s', { size: 22, fill: '#152e48' }) +
       KL.svg.t(202, 128, '18 m', '18 m', { size: 22, fill: '#152e48' }) +
-      KL.svg.t(98, 128, showDistance ? '12 m' : '?', showDistance ? '12 m' : '?', { size: 22, fill: '#152e48' }) +
+      KL.svg.t(98, 128, '?', '?', { size: 22, fill: '#152e48' }) +
       KL.svg.t(92, 170, 'Phản ứng', 'Reaction', { size: 21, fill: '#152e48' }) +
       KL.svg.t(228, 170, 'Phanh', 'Braking', { size: 21, fill: '#152e48' }) +
       '<path d="M55 213V225H265V213" fill="none" stroke="#31557a" stroke-width="3"/>' +
-      KL.svg.t(160, 258, showDistance ? '30 m' : '?', showDistance ? '30 m' : '?', { size: 23, fill: '#152e48' }), 275);
+      KL.svg.t(160, 258, '?', '?', { size: 23, fill: '#152e48' }), 275);
   }
 
   /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 8.1 "Contact Forces", CC BY-NC 4.0; words and pictures our own) */
-  /* 12 m/s, 1 s reaction: dry road 12 m + 18 m at 6 px/m from x = 110. Wet road: only question marks, so neither part gives the answer away. */
+  /* 14 m/s, 1 s reaction: dry road 14 m + 14 m (14² : (2 · 7) = 14) at 6 px/m from x = 110. Wet road: only question marks, so neither part gives the answer away. */
   var BRK_PX_M = 6, BRK_X0 = 110;
-  var picWetRoadQ = pic(T(200, 30, '12 m/s · 1 s', '12 m/s · 1 s', { size: 22, weight: 800, fill: INK }) +
+  var picWetRoadQ = pic(T(200, 30, '14 m/s · 1 s', '14 m/s · 1 s', { size: 22, weight: 800, fill: INK }) +
     T(16, 66, 'Đường khô', 'Dry road', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
-    T(BRK_X0 + 6 * BRK_PX_M, 82, '12 m', '12 m', { size: 18, weight: 800, fill: PURPLE }) + T(BRK_X0 + 21 * BRK_PX_M, 82, '18 m', '18 m', { size: 18, weight: 800, fill: RED }) +
-    '<rect class="brk-think" x="' + BRK_X0 + '" y="90" width="' + 12 * BRK_PX_M + '" height="22" rx="3" fill="' + PURPLE + '"/>' +
-    '<rect class="brk-brake" x="' + (BRK_X0 + 12 * BRK_PX_M) + '" y="90" width="' + 18 * BRK_PX_M + '" height="22" rx="3" fill="' + RED + '"/>' +
-    T(BRK_X0 + 30 * BRK_PX_M + 8, 107, '= 30 m', '= 30 m', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
+    T(BRK_X0 + 7 * BRK_PX_M, 82, '14 m', '14 m', { size: 18, weight: 800, fill: PURPLE }) + T(BRK_X0 + 21 * BRK_PX_M, 82, '14 m', '14 m', { size: 18, weight: 800, fill: RED }) +
+    '<rect class="brk-think" x="' + BRK_X0 + '" y="90" width="' + 14 * BRK_PX_M + '" height="22" rx="3" fill="' + PURPLE + '"/>' +
+    '<rect class="brk-brake" x="' + (BRK_X0 + 14 * BRK_PX_M) + '" y="90" width="' + 14 * BRK_PX_M + '" height="22" rx="3" fill="' + RED + '"/>' +
+    T(BRK_X0 + 28 * BRK_PX_M + 8, 107, '= 28 m', '= 28 m', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     ln(14, 132, 386, 132, '#cbd5e1', 2, '6 6') +
     T(16, 162, 'Đường ướt', 'Wet road', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
     [150, 170, 190].map(function (x) { return ln(x, 148, x - 5, 160, BLUE, 3); }).join('') +
-    T(BRK_X0 + 6 * BRK_PX_M, 208, 'phản ứng ?', 'thinking ?', { size: 18, weight: 800, fill: PURPLE }) +
-    T(BRK_X0 + 26 * BRK_PX_M, 208, 'phanh ?', 'braking ?', { size: 18, weight: 800, fill: RED }), 240);
+    T(BRK_X0 + 5 * BRK_PX_M, 208, 'phản ứng ?', 'thinking ?', { size: 18, weight: 800, fill: PURPLE }) +
+    T(BRK_X0 + 22 * BRK_PX_M, 208, 'phanh ?', 'braking ?', { size: 18, weight: 800, fill: RED }), 240);
 
   KL.registerLesson({
     id: 'p7-braking',
-    version: 6,
+    version: 7,
     minutes: 35,
     summary: { vi: 'Vì sao chạy nhanh gấp đôi lại cần khoảng cách dừng xe nhiều hơn gấp đôi, và vì sao liếc điện thoại một giây cũng nguy hiểm.', en: 'Why going twice as fast needs more than twice the distance to stop, and why a one-second glance at a phone is dangerous.' },
 
@@ -244,10 +257,10 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: { vi: 'Bố lái ô tô 40 km/h trên đường khô. Một quả bóng lăn ra đường, bố phanh, và xe dừng lại sau khoảng 20 m kể từ lúc bố thấy quả bóng. Hôm khác, bố đi đúng đoạn đường đó nhưng nhanh gấp đôi, 80 km/h. Coi như lần nào bố cũng phản ứng mất 1 giây, và xe giảm tốc đều như nhau khi phanh.', en: 'Dad drives at 40 km/h on a dry road. A ball rolls into the road; he brakes and the car stops about 20 m from where he first saw the ball. Another day he drives the same road at 80 km/h, twice as fast. Assume he reacts in 1 second each time and the car slows down evenly by the same amount.' },
+        scenario: { vi: 'Bố lái ô tô 40 km/h trên đường khô. Một quả bóng lăn ra đường, bố phanh, và xe dừng lại sau gần 20 m kể từ lúc bố thấy quả bóng. Hôm khác, bố đi đúng đoạn đường đó nhưng nhanh gấp đôi, 80 km/h. Coi như lần nào bố cũng phản ứng mất 1 giây, và xe giảm tốc đều như nhau khi phanh.', en: 'Dad drives at 40 km/h on a dry road. A ball rolls into the road; he brakes and the car stops nearly 20 m from where he first saw the ball. Another day he drives the same road at 80 km/h, twice as fast. Assume he reacts in 1 second each time and the car slows down evenly by the same amount.' },
         prompt: { vi: 'Ở 80 km/h, từ lúc thấy quả bóng đến lúc dừng hẳn, xe cần quãng đường khoảng bao nhiêu?', en: 'At 80 km/h, how much distance does the car need from seeing the ball to stopping?' },
         options: [
-          { text: { vi: 'Vẫn khoảng 20 m, vì phanh vẫn tốt như cũ.', en: 'Still about 20 m, because the brakes are just as good.' } },
+          { text: { vi: 'Vẫn gần 20 m, vì phanh vẫn tốt như cũ.', en: 'Still nearly 20 m, because the brakes are just as good.' } },
           { text: { vi: 'Khoảng 40 m, gấp đôi, vì tốc độ gấp đôi.', en: 'About 40 m, double, because the speed is doubled.' } },
           { text: { vi: 'Nhiều hơn gấp đôi, khoảng gần 60 m.', en: 'More than double, nearly 60 m.' } }
         ],
@@ -288,7 +301,7 @@
           { type: 'check', question: { id: 'c-react', type: 'mcq',
             prompt: { vi: 'Xe chạy 20 m/s. Người lái mất 1,5 s mới đạp phanh. Quãng đường phản ứng là bao nhiêu?', en: 'A car goes at 20 m/s. The driver takes 1.5 s to press the brake. What is the thinking distance?' },
             options: [
-              { text: { vi: '30 m', en: '30 m' }, correct: true, feedback: { vi: 'Xe chưa phanh nên đi đều 20 m mỗi giây: 20 × 1,5 = 30 m.', en: 'No braking yet, so it covers 20 m every second: 20 × 1.5 = 30 m.' } },
+              { text: { vi: '30 m', en: '30 m' }, correct: true, feedback: { vi: 'Xe chưa phanh nên đi đều 20 m mỗi giây: 20 × 1,5 cho kết quả 30 m.', en: 'No braking yet, so it covers 20 m every second: 20 × 1.5 gives 30 m.' } },
               { text: { vi: '0 m, vì người lái chưa làm gì', en: '0 m, because the driver has not done anything yet' }, feedback: { vi: 'Người lái chưa phanh, nhưng xe thì vẫn đang chạy. Trong đoạn này xe vẫn chạy nguyên tốc độ.', en: 'The driver has not braked, but the car is still moving. During this stretch the car still keeps its full speed.' } },
               { text: { vi: 'Khoảng 13 m (20 : 1,5)', en: 'About 13 m (20 / 1.5)' }, feedback: { vi: 'Quãng đường = tốc độ × thời gian, không phải chia. Đi lâu hơn thì phải đi được xa hơn, chứ không ngắn đi.', en: 'Distance = speed × time, not divided. Moving for longer must take you further, not less far.' } }
             ],
@@ -346,7 +359,7 @@
           alt: { vi: 'Sơ đồ: QUÃNG ĐƯỜNG DỪNG XE ở giữa, gồm đoạn tím (phản ứng) và đoạn đỏ (phanh). Năm nhánh: quãng đường phản ứng = v × t (bài Tốc độ); tốc độ gấp 2 thì quãng đường phanh gấp 4; đường ướt, lốp mòn làm phanh dài hơn (bài Ma sát); điện thoại, mệt làm phản ứng dài hơn; vì vậy chậm lại và giữ khoảng cách.', en: 'Diagram: STOPPING DISTANCE in the middle, made of a purple part (thinking) and a red part (braking). Five branches: thinking distance = v × t (Speed lesson); twice the speed gives four times the braking distance; wet roads and worn tyres lengthen braking (Friction lesson); phones and tiredness lengthen thinking; so slow down and keep a gap.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
-          { svg: bridgeRoad(true), alt: {"vi": "Xe đi 12 m trong giây phản ứng, rồi thêm 18 m khi phanh; tổng 30 m.", "en": "The vehicle covers 12 m in the reaction second, then 18 m while braking; total 30 m."}, text: {"vi": "Tính đoạn phản ứng như ở bài Tốc độ, rồi cộng đoạn phanh.", "en": "Find the reaction distance as in Speed, then add braking."} },
+          { svg: bridgeRoad(true), alt: {"vi": "Xe chạy 14 m/s đi 14 m trong giây phản ứng, rồi thêm 14 m khi phanh; tổng 28 m.", "en": "At 14 m/s the vehicle covers 14 m in the reaction second, then 14 m while braking; total 28 m."}, text: {"vi": "Tính đoạn phản ứng như ở bài Tốc độ, rồi cộng đoạn phanh.", "en": "Find the reaction distance as in Speed, then add braking."} },
           { svg: picStop, alt: { vi: 'Tím (phản ứng) + đỏ (phanh) = quãng đường dừng xe.', en: 'Purple (thinking) + red (braking) = stopping distance.' },
             text: { vi: 'Quãng đường dừng xe = quãng đường phản ứng + quãng đường phanh.', en: 'Stopping distance = thinking distance + braking distance.' } },
           { svg: picThink, alt: { vi: 'Chưa phanh, xe đi đều: s = v × t.', en: 'No braking yet, steady speed: s = v × t.' },
@@ -381,7 +394,7 @@
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Lan nói: "Xe bố tớ ở 40 km/h cần 20 m để dừng. Vậy ở 80 km/h chỉ cần 40 m là đủ, vì tốc độ gấp đôi thì quãng đường gấp đôi." Lan sai ở đâu?', en: 'Lan says: "At 40 km/h Dad\'s car needs 20 m to stop. So at 80 km/h, 40 m is enough, because double speed means double distance." Where is Lan wrong?' },
             options: [
-              { text: { vi: 'Phần phản ứng gấp đôi nhưng phần phanh gấp bốn, nên cần hơn 40 m', en: 'The thinking part doubles but the braking part grows four times, so more than 40 m is needed' }, correct: true, feedback: { vi: 'Phần phanh vừa kéo dài gấp đôi thời gian, vừa có tốc độ trung bình gấp đôi. Trong thí nghiệm, đoạn đỏ dài ra gấp 4 khi tốc độ gấp 2.', en: 'The braking part lasts twice as long and has twice the average speed. In the lab the red stretch grew 4 times when the speed doubled.' } },
+              { text: { vi: 'Phần phản ứng gấp đôi nhưng phần phanh gấp bốn, nên cần hơn 40 m', en: 'Thinking doubles while braking grows four times, so over 40 m is needed' }, correct: true, feedback: { vi: 'Phần phanh vừa kéo dài gấp đôi thời gian, vừa có tốc độ trung bình gấp đôi. Trong thí nghiệm, đoạn đỏ dài ra gấp 4 khi tốc độ gấp 2.', en: 'The braking part lasts twice as long and has twice the average speed. In the lab the red stretch grew 4 times when the speed doubled.' } },
               { text: { vi: 'Không sai: tốc độ gấp đôi thì quãng đường dừng cũng gấp đôi', en: 'Nothing wrong: double the speed gives double the stopping distance' }, feedback: { vi: 'Đúng với chuyển động đều trong cùng thời gian. Nhưng khi phanh, xe nhanh hơn còn cần **lâu hơn** mới dừng, nên không còn "cùng thời gian" nữa.', en: 'True for steady motion over the same time. But when braking, a faster car also takes **longer** to stop, so it is no longer "the same time".' } },
               { text: { vi: 'Ở 80 km/h xe cần ít hơn 40 m vì phanh nóng lên nên ăn hơn và bám đường hơn', en: 'At 80 km/h it needs less than 40 m because hot brakes grip the road better' }, feedback: { vi: 'Không có chuyện xe nhanh hơn lại dừng ngắn hơn. Chính ma sát lốp – đường giới hạn việc dừng xe, và nó không tăng lên vì xe chạy nhanh.', en: 'A faster car never stops in a shorter distance. Tyre-road friction limits the stop, and it does not grow because the car is faster.' } }
             ],
@@ -397,14 +410,14 @@
             explain: { vi: 'Thời gian phản ứng chỉ ảnh hưởng tới quãng đường phản ứng (s = v × t).', en: 'Reaction time affects only the thinking distance (s = v × t).' } },
 
           { id: 'p7-brk-whatif-wet-road', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Xe chạy 12 m/s trên đường khô, phản ứng 1 s (12 m) và phanh thêm 18 m (minh hoạ). Sang đường ướt, vẫn 12 m/s và phản ứng 1 s, hai đoạn đổi thế nào?', en: 'At 12 m/s on a dry road, the 1 s reaction covers 12 m and braking adds 18 m (illustrative). On a wet road at 12 m/s, 1 s, how do both parts change?' },
-            figure: { svg: picWetRoadQ, alt: { vi: 'Ở 12 m/s, đường khô gồm đoạn tím 12 m và đoạn đỏ 18 m, tổng 30 m; đường ướt chỉ ghi dấu hỏi cho đoạn phản ứng và đoạn phanh.', en: 'At 12 m/s, the dry road has a 12 m purple part and an 18 m red part, 30 m in all; the wet road shows only question marks for the thinking and braking parts.' } },
+            prompt: { vi: 'Xe chạy 14 m/s trên đường khô, phản ứng 1 s (14 m) và phanh thêm 14 m (minh hoạ). Sang đường ướt, vẫn 14 m/s và phản ứng 1 s, hai đoạn đổi thế nào?', en: 'At 14 m/s on a dry road, the 1 s reaction covers 14 m and braking adds 14 m (illustrative). On a wet road at 14 m/s, 1 s, how do both parts change?' },
+            figure: { svg: picWetRoadQ, alt: { vi: 'Ở 14 m/s, đường khô gồm đoạn tím 14 m và đoạn đỏ 14 m, tổng 28 m; đường ướt chỉ ghi dấu hỏi cho đoạn phản ứng và đoạn phanh.', en: 'At 14 m/s, the dry road has a 14 m purple part and a 14 m red part, 28 m in all; the wet road shows only question marks for the thinking and braking parts.' } },
             options: [
-              { text: { vi: 'Đoạn phản ứng vẫn 12 m, đoạn phanh dài hơn 18 m', en: 'Thinking distance stays 12 m; braking distance exceeds 18 m' }, correct: true, feedback: { vi: 'Đúng. Đường ướt chỉ làm giảm ma sát giữa lốp và mặt đường nên đoạn phanh dài hơn 18 m; đoạn phản ứng s = 12 × 1 = 12 m không đổi.', en: 'Right. A wet road lowers tyre-road friction so braking exceeds 18 m; thinking distance s = 12 × 1 = 12 m stays unchanged.' } },
-              { text: { vi: 'Cả đoạn phản ứng lẫn đoạn phanh đều dài ra', en: 'Both thinking distance and braking distance become longer' }, feedback: { vi: 'Mặt đường ướt không đổi tốc độ 12 m/s hay thời gian phản ứng 1 s, nên đoạn phản ứng vẫn là 12 m; chỉ đoạn phanh dài ra.', en: 'A wet road does not change the 12 m/s speed or 1 s reaction time, so thinking stays 12 m; only braking lengthens.' } },
-              { text: { vi: 'Đoạn phản ứng dài hơn 12 m, còn đoạn phanh vẫn 18 m', en: 'Thinking distance exceeds 12 m, while braking stays 18 m' }, feedback: { vi: 'Ngược rồi. Đường ướt làm giảm ma sát nên kéo dài đoạn phanh (> 18 m), còn mất tập trung mới kéo dài đoạn phản ứng.', en: 'Reversed. Wet roads lower friction and lengthen braking (> 18 m), whereas distraction lengthens thinking distance.' } }
+              { text: { vi: 'Đoạn phản ứng vẫn 14 m, đoạn phanh dài hơn 14 m', en: 'Thinking distance stays 14 m; braking distance exceeds 14 m' }, correct: true, feedback: { vi: 'Đúng. Đường ướt chỉ làm giảm ma sát giữa lốp và mặt đường nên đoạn phanh dài hơn 14 m; đoạn phản ứng s = 14 × 1 = 14 m không đổi.', en: 'Right. A wet road lowers tyre-road friction so braking exceeds 14 m; thinking distance s = 14 × 1 = 14 m stays unchanged.' } },
+              { text: { vi: 'Cả đoạn phản ứng lẫn đoạn phanh đều dài ra', en: 'Both thinking distance and braking distance become longer' }, feedback: { vi: 'Mặt đường ướt không đổi tốc độ 14 m/s hay thời gian phản ứng 1 s, nên đoạn phản ứng vẫn là 14 m; chỉ đoạn phanh dài ra.', en: 'A wet road does not change the 14 m/s speed or 1 s reaction time, so thinking stays 14 m; only braking lengthens.' } },
+              { text: { vi: 'Đoạn phản ứng dài hơn 14 m, còn đoạn phanh vẫn 14 m', en: 'Thinking distance exceeds 14 m, while braking stays 14 m' }, feedback: { vi: 'Ngược rồi. Đường ướt làm giảm ma sát nên kéo dài đoạn phanh (> 14 m), còn mất tập trung mới kéo dài đoạn phản ứng.', en: 'Reversed. Wet roads lower friction and lengthen braking (> 14 m), whereas distraction lengthens thinking distance.' } }
             ],
-            explain: { vi: 'Đường ướt giữ nguyên đoạn phản ứng (12 m), nhưng giảm ma sát lốp – đường làm đoạn phanh dài hơn 18 m. Tổng quãng đường dừng lớn hơn 30 m.', en: 'Switching from dry to wet keeps thinking distance at 12 m but lowers tyre-road friction, pushing braking past 18 m and total stopping past 30 m.' } },
+            explain: { vi: 'Đường ướt giữ nguyên đoạn phản ứng (14 m), nhưng giảm ma sát lốp – đường làm đoạn phanh dài hơn 14 m. Tổng quãng đường dừng lớn hơn 28 m.', en: 'Switching from dry to wet keeps thinking distance at 14 m but lowers tyre-road friction, pushing braking past 14 m and total stopping past 28 m.' } },
 
           { id: 'p-sort', type: 'classify', kind: 'what-if',
             prompt: { vi: 'Mỗi điều sau làm dài phần nào của quãng đường dừng xe? Coi như các yếu tố khác giữ nguyên.', en: 'Which part of the stopping distance does each of these make longer? Assume everything else stays the same.' },
@@ -426,7 +439,7 @@
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Trời mưa, một người lái vẫn giữ tốc độ và khoảng cách với xe trước y như ngày nắng (coi như thời gian phản ứng không đổi). Dựa vào cả bài Tốc độ và bài Ma sát, vì sao làm như vậy lại nguy hiểm?', en: 'In the rain a driver keeps the same speed and the same gap as on a sunny day (assume the reaction time is unchanged). Using both the Speed and the Friction lessons, explain why this is dangerous.' },
             options: [
-              { text: { vi: 'Phần phản ứng vẫn như cũ, nhưng nước làm giảm ma sát nên phần phanh dài ra, có thể vượt khoảng cách đang giữ', en: 'The thinking part is unchanged, but water lowers friction so the braking part grows, and may exceed the gap being kept' }, correct: true, feedback: { vi: 'Đúng cả hai phần: bài Tốc độ cho phần phản ứng, bài Ma sát cho phần phanh. Khoảng cách đủ cho ngày khô thì không đủ cho ngày ướt.', en: 'Both halves are right: the Speed lesson gives the thinking part, the Friction lesson the braking part. A gap that is enough on a dry day is not enough on a wet one.' } },
+              { text: { vi: 'Phần phản ứng vẫn như cũ, nhưng nước làm giảm ma sát nên phần phanh dài ra, có thể vượt khoảng cách đang giữ', en: 'The thinking part stays unchanged, but water lowers friction so the braking part grows and may exceed the gap' }, correct: true, feedback: { vi: 'Đúng cả hai phần: bài Tốc độ cho phần phản ứng, bài Ma sát cho phần phanh. Khoảng cách đủ cho ngày khô thì không đủ cho ngày ướt.', en: 'Both halves are right: the Speed lesson gives the thinking part, the Friction lesson the braking part. A gap that is enough on a dry day is not enough on a wet one.' } },
               { text: { vi: 'Trời mưa người lái nhìn kém nên phản ứng chậm hơn hẳn, còn quãng đường phanh thì không đổi vì lốp vẫn bám như cũ', en: 'In rain the driver sees less and reacts much more slowly, while the braking distance is unchanged because the tyres grip as before' }, feedback: { vi: 'Mưa có thể làm khó nhìn hơn, nhưng thay đổi lớn và chắc chắn nhất là ở mặt đường: ma sát giảm, quãng đường phanh dài ra.', en: 'Rain can make it harder to see, but the biggest and surest change is the road: less friction and a longer braking distance.' } },
               { text: { vi: 'Không nguy hiểm, vì cùng tốc độ và cùng thời gian phản ứng thì quãng đường dừng như nhau, mưa hay nắng', en: 'It is not dangerous: the same speed and reaction time give the same stopping distance, rain or shine' }, feedback: { vi: 'Cùng tốc độ chỉ giữ nguyên phần phản ứng. Phần phanh còn phụ thuộc ma sát, mà đường ướt thì ma sát nhỏ hơn, như trong thí nghiệm khi con đổi sang đường ướt.', en: 'The same speed only keeps the thinking part the same. The braking part also depends on friction, which is smaller on a wet road, as the lab showed when you switched to wet.' } }
             ],
@@ -511,7 +524,7 @@
           { id: 'a-cross', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Con đứng bên đường, thấy một xe máy còn cách khoảng 25 m và đang chạy nhanh. Bạn con bảo: "Còn xa, chạy qua đi, có gì người ta phanh." Vì sao lời khuyên đó nguy hiểm?', en: 'You stand by the road and see a fast motorbike about 25 m away. A friend says: "It\'s far, run across, they can brake." Why is that advice dangerous?' },
             options: [
-              { text: { vi: 'Người lái cần thời gian nhận ra con rồi mới phanh, xe còn trượt thêm một đoạn, nên 25 m có thể không đủ', en: 'The rider needs time to notice you before braking and the bike travels on afterwards, so 25 m may not be enough' }, correct: true, feedback: { vi: 'Ở 50 km/h, theo mô hình đường khô của thí nghiệm, riêng phần phản ứng đã gần 14 m, phần phanh thêm gần 14 m nữa.', en: 'At 50 km/h, with the lab\'s dry-road model, the thinking part alone is nearly 14 m and braking adds nearly 14 m more.' } },
+              { text: { vi: 'Cần thời gian phản ứng rồi xe mới phanh dần, nên 25 m có thể không đủ dừng', en: 'The rider needs time to react, then the bike slows gradually, so 25 m may not be enough' }, correct: true, feedback: { vi: 'Ở 50 km/h, theo mô hình đường khô của thí nghiệm, riêng phần phản ứng đã gần 14 m, phần phanh thêm gần 14 m nữa.', en: 'At 50 km/h, with the lab\'s dry-road model, the thinking part alone is nearly 14 m and braking adds nearly 14 m more.' } },
               { text: { vi: 'Không nguy hiểm, vì người lái đã thấy con từ xa nên xe phanh là dừng ngay', en: 'It is not dangerous, because the rider saw you from far away so the bike stops at once when braking' }, feedback: { vi: 'Không xe nào dừng ngay. Trước khi phanh còn thời gian phản ứng, và lúc phanh xe chỉ chậm dần theo mức ma sát cho phép.', en: 'No vehicle stops at once. Before braking there is the reaction time, and while braking the vehicle only slows as fast as friction allows.' } },
               { text: { vi: 'Chỉ nguy hiểm khi trời mưa, còn đường khô thì 25 m luôn đủ để xe máy dừng lại', en: 'It is only dangerous when it rains; on a dry road 25 m is always enough for a motorbike to stop' }, feedback: { vi: 'Mưa làm tệ hơn, nhưng ngay cả đường khô, một xe đang chạy nhanh vẫn cần vài chục mét mới dừng hẳn.', en: 'Rain makes it worse, but even on a dry road a fast vehicle needs a few tens of metres to stop.' } }
             ],
@@ -520,7 +533,7 @@
           { id: 'a-school', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Vì sao giới hạn tốc độ gần trường học, khu dân cư thường thấp hơn nhiều so với trên đường lớn ngoài thành phố?', en: 'Why are speed limits near schools and homes usually much lower than on big roads out of town?' },
             options: [
-              { text: { vi: 'Trẻ em, người đi bộ có thể bất ngờ ở gần; đi chậm thì dừng ngắn hơn nhiều và va chạm cũng nhẹ hơn', en: 'Children and walkers can appear suddenly close by; slow driving stops much shorter and a crash is milder too' }, correct: true, feedback: { vi: 'Giảm tốc độ một nửa thì quãng đường phanh chỉ còn khoảng một phần tư. Trong thí nghiệm, khi xe không dừng kịp, tốc độ va chạm cũng nhỏ hơn hẳn khi đi chậm.', en: 'Halve the speed and the braking distance drops to about a quarter. In the lab, even when the car could not stop, the impact speed was much lower at low speed.' } },
+              { text: { vi: 'Trẻ em, người đi bộ có thể bất ngờ ở gần; đi chậm thì dừng ngắn hơn nhiều và va chạm cũng nhẹ hơn', en: 'Children may appear suddenly nearby; slow driving stops shorter and impacts are milder' }, correct: true, feedback: { vi: 'Giảm tốc độ một nửa thì quãng đường phanh chỉ còn khoảng một phần tư. Trong thí nghiệm, khi xe không dừng kịp, tốc độ va chạm cũng nhỏ hơn hẳn khi đi chậm.', en: 'Halve the speed and the braking distance drops to about a quarter. In the lab, even when the car could not stop, the impact speed was much lower at low speed.' } },
               { text: { vi: 'Để xe đỡ tốn xăng, đỡ ồn và đỡ bụi cho những nhà dân hai bên đường trong phố', en: 'To save fuel and cut noise and dust for the houses along town streets' }, feedback: { vi: 'Đỡ xăng, đỡ ồn có thể là lợi phụ, nhưng không phải lí do chính của biển báo. Lí do chính là an toàn, vì quãng đường dừng xe phải ngắn hơn khoảng cách mà người khác có thể bất ngờ xuất hiện.', en: 'Saving fuel and noise may be side benefits, but they are not the main reason for the sign. The reason is safety: the stopping distance must be shorter than how close someone may suddenly appear.' } },
               { text: { vi: 'Vì đường trong phố nhiều ổ gà và bụi nên lốp bám kém, xe chạy nhanh dễ bị trượt bánh', en: 'Because town roads have potholes and dust so tyres grip badly and fast cars skid easily' }, feedback: { vi: 'Đường phố thường được lát tốt, và quãng đường dừng đâu chỉ do ma sát mà còn do tốc độ. Lí do thật là người đi bộ ở gần, nên xe cần dừng được trong quãng đường ngắn.', en: 'Town streets are usually well surfaced, and stopping distance depends on speed too, not only on grip. The real reason is that people are close by, so cars must be able to stop in a short distance.' } }
             ],
@@ -529,7 +542,7 @@
           { id: 'a-seconds', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Nhiều nước khuyên người lái nên giữ khoảng cách với xe trước ít nhất khoảng 2 giây (xe sau tới cột mốc muộn hơn xe trước ít nhất 2 giây), và gấp đôi khi đường ướt. Vì sao đo bằng **giây** lại khéo hơn đo bằng một số mét cố định?', en: 'Many countries advise drivers to stay at least about 2 seconds behind the vehicle ahead (reach a post at least 2 s after it), and double that on wet roads. Why is measuring in **seconds** smarter than a fixed number of metres?' },
             options: [
-              { text: { vi: 'Xe càng nhanh thì 2 giây đi càng nhiều mét (s = v × t), nên khoảng cách tự lớn theo tốc độ', en: 'The faster the car, the more metres it covers in 2 seconds (s = v × t), so the gap grows with speed by itself' }, correct: true, feedback: { vi: 'Ở 36 km/h (10 m/s), 2 giây là 20 m; ở 72 km/h (20 m/s), 2 giây là 40 m. Quy tắc giây tự điều chỉnh theo tốc độ, còn đường ướt thì gấp đôi vì quãng đường phanh dài hơn.', en: 'At 36 km/h (10 m/s), 2 seconds is 20 m; at 72 km/h (20 m/s), it is 40 m. The seconds rule adjusts itself, and it is doubled on wet roads because braking takes longer.' } },
+              { text: { vi: 'Xe càng nhanh thì 2 giây đi càng nhiều mét (s = v × t), nên khoảng cách tự lớn theo tốc độ', en: 'The faster the car, the more metres it covers in 2 seconds (s = v × t), so the gap grows automatically' }, correct: true, feedback: { vi: 'Ở 36 km/h (10 m/s), 2 giây là 20 m; ở 72 km/h (20 m/s), 2 giây là 40 m. Quy tắc giây tự điều chỉnh theo tốc độ, còn đường ướt thì gấp đôi vì quãng đường phanh dài hơn.', en: 'At 36 km/h (10 m/s), 2 seconds is 20 m; at 72 km/h (20 m/s), it is 40 m. The seconds rule adjusts itself, and it is doubled on wet roads because braking takes longer.' } },
               { text: { vi: 'Vì đếm giây dễ hơn đếm mét, còn khoảng cách thực tế thì ra kết quả như nhau ở mọi tốc độ', en: 'Because counting seconds is easier than counting metres, and the real gap comes out the same at every speed' }, feedback: { vi: 'Dễ đếm là một lợi ích, nhưng không phải lí do chính. Một số mét cố định có thể đủ ở tốc độ thấp nhưng quá ngắn ở tốc độ cao.', en: 'Easy counting helps, but it is not the main reason. A fixed number of metres may be enough at low speed and far too short at high speed.' } },
               { text: { vi: 'Vì 2 giây là thời gian phanh của mọi xe, nên xe nào cũng dừng đúng sau 2 giây kể từ lúc đạp phanh', en: 'Because 2 seconds is the braking time of every vehicle, so each one stops exactly 2 seconds after the brake' }, feedback: { vi: 'Thời gian phanh phụ thuộc tốc độ và ma sát, không cố định 2 giây, và xe nhanh phanh còn lâu hơn. 2 giây là để người lái có thời gian phản ứng và còn dư chỗ khi xe trước phanh.', en: 'Braking time depends on speed and friction; it is not a fixed 2 seconds, and fast vehicles take longer. The 2 seconds give time to react, with spare room when the car ahead brakes.' } }
             ],

@@ -41,8 +41,9 @@
     if (o.tags) {
       // nhãn yếu tố: cạnh bên ở trái, góc ở đáy chỉ xuống góc B, cạnh đáy nằm dưới C
       // nhãn yếu tố: cạnh bên bên trái; góc ở đáy và cạnh đáy xếp bên phải, tránh hai số đo đáy
-      extra += lab(88, p.A.y + 10, 'cạnh bên', 'leg', 22, BLUE) +
-        lab(320, p.A.y + 50, 'góc ở đáy', 'base angle', 22, TEAL) +
+      // tam giác 30° hẹp: kéo nhãn lại gần cạnh AB và hạ "góc ở đáy" xuống ngang góc C, tách khỏi nhãn 30° ở đỉnh
+      extra += lab(112, p.A.y + 36, 'cạnh bên', 'leg', 22, BLUE) +
+        lab(335, p.C.y - 52, 'góc ở đáy', 'base angle', 22, TEAL) +
         lab(340, p.O.y + 14, 'cạnh đáy', 'base', 22, TEAL);
     }
     return frame(body.svg + extra, o.note, o.noteColor, boxH, o.noteEn);
@@ -64,8 +65,8 @@
   }
   var figRoof = roofCard(true), figRoofAsk = roofCard(false);
 
-  var figNames = isoCard(40, 5, { tags: true, note: 'AB = AC ⇒ cân tại A', noteEn: 'AB = AC ⇒ isosceles at A' });
-  var figFold = isoCard(40, 5, { note: 'AD là nếp gấp chung', noteEn: 'AD is the shared fold' });
+  var figNames = isoCard(30, 5, { tags: true, note: 'AB = AC ⇒ cân tại A', noteEn: 'AB = AC ⇒ isosceles at A' });
+  var figFold = isoCard(30, 5, { note: 'AD là nếp gấp chung', noteEn: 'AD is the shared fold' });
   /* Hình cho câu hỏi: cùng tam giác 40° nhưng hai góc đáy in "?" (không lộ đáp án 70°). */
   var figAsk = isoCard(40, 5, { baseText: '?', boxH: 220, notePad: 46 });
   /* Tam giác MNP chưa đánh dấu gì: câu p-parts để con tự gọi tên, không có vạch hay chữ "PM = PN" mách bài. */
@@ -181,7 +182,7 @@
   /* Sơ đồ tổng kết: bốn ô, mỗi ô một tam giác cân nhỏ dựng từ góc đỉnh thật. */
   var figMap = (function () {
     var cells = [
-      { apex: 40, cx: 100, cy: 152, note: 'AB = AC' },
+      { apex: 30, cx: 100, cy: 152, note: 'AB = AC' },
       { apex: 100, cx: 300, cy: 152, note: '∠B = ∠C' },
       { apex: 60, cx: 100, cy: 280, note: '60° ⇒ đều', en: '60°: equilateral' },
       { apex: 90, cx: 300, cy: 280, note: '90° ⇒ vuông cân', en: '90°: right isosceles' }
@@ -195,7 +196,7 @@
   })();
 
   KL.registerLesson({
-    id: 'm7-isosceles', version: 5, minutes: 30, owner: 'Qoder-dot10',
+    id: 'm7-isosceles', version: 6, minutes: 30, owner: 'Qoder-dot10',
     summary: q('Tam giác cân gấp đôi theo một nếp duy nhất. Vì sao hai góc đáy luôn bằng nhau, và nếp gấp ấy đặc biệt thế nào?',
       'An isosceles triangle folds once, perfectly. Why are the base angles equal, and what is special about that fold line?'),
     terms: [
@@ -242,7 +243,7 @@
         intro: q('Con kéo thanh góc ở đỉnh. Máy dựng tam giác cân đúng theo số đo và ghi sẵn hai góc đáy. Hãy đoán hai góc ấy đổi thế nào trước khi bấm.', 'Drag the apex-angle slider. The app builds the triangle from those exact numbers and prints both base angles. Predict how they change before clicking.'),
         widget: 'm7-isosceles/fold',
         tasks: [
-          { id: 'fold', auto: true, text: q('Đặt góc ở đỉnh ba số đo khác nhau (khác 40°), đọc hai góc đáy mỗi lần.', 'Set the apex angle to three different values (not 40°) and read both base angles each time.') },
+          { id: 'fold', auto: true, text: q('Đặt góc ở đỉnh ba số đo khác nhau (khác 30°), đọc hai góc đáy mỗi lần.', 'Set the apex angle to three different values (not 30°) and read both base angles each time.') },
           { id: 'off', auto: true, text: q('Bật chip Đường trung trực, bấm Đổi chiều cao M để hạ M thấp xuống, đọc MA và MB.', 'Switch to the Perpendicular bisector chip, press Change the height of M to lower M, and read MA and MB.') },
           { id: 'cut', auto: true, text: q('Bật chip Vẽ bằng compa, bấm Đổi bán kính cung tới khi hai cung không cắt nhau; so bán kính với nửa AB.', 'Switch to the Compass chip and press Change the radius until the arcs no longer meet; compare the radius with half of AB.') }
         ]
@@ -255,7 +256,7 @@
             tile(figFold, 'Nét đứt đỏ từ A xuống trung điểm D của BC, hai góc đáy tô xanh bằng nhau.', 'A red dashed line from A to the midpoint D of BC, both base angles shaded alike.', 'Gọi D là trung điểm BC thì △ABD = △ACD (c.c.c), nên góc B ép khít góc C.', 'With D the midpoint of BC, △ABD = △ACD by SSS, so angle B lands exactly on angle C.'),
             tile(figConverse, 'Tam giác MNP xanh lá có góc M và N tô xanh cùng 50°, hai cạnh PM và PN đánh vạch.', 'A green triangle MNP with equal 50° angles at M and N and marked sides PM, PN.', 'Ngược lại: hai góc bằng nhau thì hai cạnh đối diện bằng nhau, suy ra cân.', 'The reverse holds too: equal angles face equal sides, so the triangle is isosceles.')
           ] },
-          { type: 'callout', kind: 'myth', text: q('**Góc ở đỉnh bằng góc ở đáy.** Hai góc đáy luôn bằng nhau, còn góc đỉnh thì không. Ở tam giác 40°; 70°; 70°, góc đáy là 70° nhưng góc đỉnh chỉ 40°.', '**The apex angle equals a base angle.** The two base angles match each other, never the apex. In a 40°; 70°; 70° triangle the base angles are 70° while the apex is only 40°.') },
+          { type: 'callout', kind: 'myth', text: q('**Góc ở đỉnh bằng góc ở đáy.** Hai góc đáy luôn bằng nhau, còn góc đỉnh thì không. Ở tam giác 30°; 75°; 75°, góc đáy là 75° nhưng góc đỉnh chỉ 30°.', '**The apex angle equals a base angle.** The two base angles match each other, never the apex. In a 30°; 75°; 75° triangle the base angles are 75° while the apex is only 30°.') },
           { type: 'chain', title: q('Hai mốc góc đặc biệt', 'Two special apex angles'), items: [
             tile(figEquilateral, 'Tam giác đều cạnh 4, cả ba góc tô tím và ghi 60°.', 'An equilateral triangle of side 4 with all three angles shaded and labelled 60°.', 'Góc đỉnh 60° thì hai góc đáy cũng 60°: tam giác đều.', 'A 60° apex forces both base angles to 60° as well: the triangle is equilateral.'),
             tile(figRightIso, 'Tam giác vuông cân tại A, ô vuông ở đỉnh, hai góc đáy ghi 45°.', 'A right isosceles triangle at A, square mark on top, base angles labelled 45°.', 'Góc đỉnh 90° thì mỗi góc đáy 45°: đó là tam giác vuông cân.', 'A 90° apex leaves 45° for each base angle: a right isosceles triangle.')
@@ -275,7 +276,7 @@
             alt: q('Đoạn AB với hai cung compa cùng bán kính cắt nhau tại M và N tạo đường trung trực vuông góc tại trung điểm I; điểm P trên đường đó có PA = PB.', 'Segment AB with two equal-radius compass arcs intersecting at M and N to form the perpendicular bisector through midpoint I, with point P showing PA = PB.'),
             caption: q('Vẽ hai cung cùng bán kính tâm A, B cắt nhau tại M, N; mọi điểm P trên MN đều có PA = PB.', 'Draw two equal-radius arcs from A and B meeting at M and N; every point P on MN satisfies PA = PB.') },
           { type: 'check', question: ask('m7-iso-chk-midpoint-only', 'explain', 'Đường thẳng d đi qua trung điểm I của đoạn AB nhưng tạo với AB góc 68°. Lấy điểm M trên d, ở phía trên AB, MA và MB có bằng nhau không?', 'Line d passes through the midpoint I of segment AB at a 68° angle. For a point M on d above AB, does MA equal MB?', [
-            option('Không bằng nhau, vì d không vuông góc AB nên chưa phải đường trung trực', 'Not equal, because d is not perpendicular to AB and is not its perpendicular bisector', 'Đúng. Đường trung trực phải vừa đi qua trung điểm vừa vuông góc với AB. Điểm M không nằm trên đường trung trực nên MA ≠ MB.', 'Right. A perpendicular bisector must pass through the midpoint and be perpendicular to AB. Since M is not on it, MA ≠ MB.', true),
+            option('Không bằng nhau, vì d không vuông góc với AB', 'Not equal, because d is not perpendicular to AB', 'Đúng. Đường trung trực phải vừa đi qua trung điểm vừa vuông góc với AB. Điểm M không nằm trên đường trung trực nên MA ≠ MB.', 'Right. A perpendicular bisector must pass through the midpoint and be perpendicular to AB. Since M is not on it, MA ≠ MB.', true),
             option('Bằng nhau, vì d đã chia đôi đoạn AB tại trung điểm I', 'Equal, because d splits AB in half at midpoint I', 'Chỉ đi qua trung điểm I chưa đủ. Khi đường d bị nghiêng, điểm M bị kéo lại gần một đầu mút hơn đầu kia nên MA ≠ MB.', 'Passing through midpoint I alone is not enough. Tilting line d pulls M closer to one endpoint than the other, so MA ≠ MB.'),
             option('Bằng nhau nếu M ở rất xa I', 'Equal if M is very far from I', 'Dù M ở gần hay rất xa I trên đường d, M vẫn không nằm trên đường trung trực của AB nên MA ≠ MB.', 'Whether M is near or very far from I along d, M still does not lie on AB\'s perpendicular bisector, so MA ≠ MB.')
           ], 'Chỉ những điểm nằm trên đường trung trực (vừa qua trung điểm I vừa vuông góc với AB) mới cách đều A và B.', 'Only points on the perpendicular bisector (both through midpoint I and perpendicular to AB) are equidistant from A and B.',
@@ -311,7 +312,7 @@
           pic(figPlainMNP, 'Tam giác MNP, đỉnh P ở trên, M và N ở dưới, chưa có dấu hay số đo nào.', 'Triangle MNP with P on top and M, N at the bottom, no marks or measures.')),
         ask('p-myth', 'find-error', 'Hà viết: "△ABC cân tại A nên ba góc của nó bằng nhau." Bạn ấy sai chỗ nào?', 'Ha wrote: "Triangle ABC is isosceles at A, so all three of its angles are equal." Where is she wrong?', [
           option('Sai ở cụm "cân tại A", phải nói cân tại B.', 'The phrase "isosceles at A" is wrong; it should say at B.', 'Nếu AB = AC thì đỉnh cân đúng là A.', 'If AB = AC then A really is the apex.'),
-          option('Chỉ hai góc ở đáy bằng nhau; góc đỉnh bằng nữa khi tam giác đều.', 'Only the two base angles match; the apex matches too in an equilateral triangle.', 'Với góc đỉnh 40°, hai góc đáy là 70° chứ không phải 40°.', 'With a 40° apex the base angles are 70°, not 40°.', true),
+          option('Chỉ hai góc ở đáy bằng nhau; góc đỉnh bằng nữa khi tam giác đều.', 'Only the two base angles match; the apex matches too in an equilateral triangle.', 'Với góc đỉnh 30°, hai góc đáy là 75° chứ không phải 30°.', 'With a 30° apex the base angles are 75°, not 30°.', true),
           option('Tam giác cân luôn có ba góc bằng nhau, nên bạn Hà viết hoàn toàn đúng.', 'An isosceles triangle always has three equal angles, so Ha wrote that correctly.', 'Điều đó cần thêm giả thiết ba cạnh bằng nhau.', 'That needs the stronger condition of three equal sides.')
         ], 'Hai góc đáy bằng nhau là điều chắc chắn; góc đỉnh phụ thuộc độ mở của hai cạnh bên.', 'Equal base angles come free; the apex depends on how wide the legs open.'),
         ask('p-apex', 'compute', '△DEF cân tại D có góc ở đáy E bằng 70°. Góc ở đỉnh D bằng bao nhiêu?', 'Triangle DEF is isosceles at D with base angle E = 70°. What is the apex angle D?', [
@@ -321,15 +322,15 @@
         ], 'Góc đáy F cũng 70° vì tam giác cân, nên góc đỉnh còn 40°.', 'Angle F is 70° as well, so 40° remains for D.',
           pic(figPractice, 'Tam giác DEF có DE và DF mỗi cạnh một vạch ghi 4, góc E ghi 70°, góc D và F để hỏi.', 'Triangle DEF with DE = DF = 4 marked, angle E labelled 70°, and D and F left open.')),
         ask('p-base', 'what-if', 'Giữ nguyên hai cạnh bên 5 cm, mở góc ở đỉnh to thêm. Hai góc ở đáy thay đổi thế nào?', 'Keeping both legs at 5 cm, you open the apex wider. What happens to the two base angles?', [
-          option('Nhỏ lại nhưng vẫn bằng nhau.', 'They shrink yet stay equal.', 'Tổng ba góc cố định 180°, góc đỉnh lớn lên thì phần cho hai đáy nhỏ đi.', 'The angle sum stays 180°, so a bigger apex leaves less for the base pair.', true),
-          option('Lớn lên vì tam giác rộng ra.', 'They grow since the triangle widens.', 'Đáy dài ra thật, nhưng hai góc đáy lại nhỏ đi khi đỉnh mở rộng.', 'The base does lengthen, but the base angles narrow as the apex opens.'),
-          option('Một góc tăng, một góc giảm.', 'One grows while the other shrinks.', 'Hai cạnh bên vẫn bằng nhau nên nếp gấp còn nguyên, hai góc đáy vẫn khít nhau.', 'Equal legs keep the fold intact, so the base angles stay matched.')
+          option('Cả hai nhỏ lại nhưng vẫn bằng nhau.', 'Both shrink together and stay equal.', 'Tổng ba góc cố định 180°, góc đỉnh lớn lên thì phần cho hai đáy nhỏ đi.', 'The angle sum stays 180°, so a bigger apex leaves less for the base pair.', true),
+          option('Cả hai lớn lên vì tam giác rộng ra.', 'They grow since the triangle widens.', 'Đáy dài ra thật, nhưng hai góc đáy lại nhỏ đi khi đỉnh mở rộng.', 'The base does lengthen, but the base angles narrow as the apex opens.'),
+          option('Một góc tăng thêm, một góc giảm đi.', 'One grows while the other shrinks.', 'Hai cạnh bên vẫn bằng nhau nên nếp gấp còn nguyên, hai góc đáy vẫn khít nhau.', 'Equal legs keep the fold intact, so the base angles stay matched.')
         ], 'Góc đáy = (180° − góc đỉnh) : 2, nên góc đỉnh tăng thì góc đáy giảm đều ở cả hai phía.', 'A base angle is (180° − apex) ÷ 2, so raising the apex lowers both halves together.',
-          pic(figFold, 'Tam giác ABC cân tại A với góc đỉnh 40° và hai góc đáy 70°.', 'Triangle ABC isosceles at A, apex 40°, each base angle 70°.')),
+          pic(figFold, 'Tam giác ABC cân tại A với góc đỉnh 30° và hai góc đáy 75°.', 'Triangle ABC isosceles at A, apex 30°, each base angle 75°.')),
         { id: 'p-eq', type: 'mcq', kind: 'predict',
           prompt: q('△ABC cân tại A và có một góc bằng 60°. Kết luận nào chắc chắn đúng?', 'Triangle ABC is isosceles at A and one angle is 60°. Which conclusion is certain?'),
           options: [
-            option('△ABC là tam giác đều.', 'Triangle ABC is equilateral.', '60° ở đáy thì đáy kia 60°, đỉnh 60°; 60° ở đỉnh thì hai đáy cũng 60°.', 'A 60° base angle gives another 60° base and a 60° apex; a 60° apex also leaves two 60° base angles.', true),
+            option('△ABC là tam giác đều (ba góc cùng 60°).', 'Triangle ABC is equilateral (all three 60°).', '60° ở đáy thì đáy kia 60°, đỉnh 60°; 60° ở đỉnh thì hai đáy cũng 60°.', 'A 60° base angle gives another 60° base and a 60° apex; a 60° apex also leaves two 60° base angles.', true),
             option('△ABC là tam giác vuông cân tại A.', 'ABC is a right isosceles triangle at A.', 'Vuông cân cần góc đỉnh 90°, không phải 60°.', 'A right isosceles triangle needs a 90° apex.'),
             option('Chưa kết luận được vì chưa biết 60° là góc nào.', 'Nothing is decided until we know which angle is 60°.', 'Cả hai trường hợp đều dẫn về ba góc 60°.', 'Either case still lands on three 60° angles.')
           ],
@@ -362,12 +363,12 @@
           ], 'A nằm trên trung trực BC nên đường cao từ A chính là trung trực đó: chân là trung điểm và AB = AC.', 'A lies on the perpendicular bisector of BC, so the height from A is that bisector: its foot is the midpoint and AB = AC.'),
           ask('a-missing', 'what-if', 'Một bạn nói: "Cứ vẽ đường thẳng đi qua trung điểm của BC thì đó là trục đối xứng của tam giác." Nếu đỉnh A\' lệch sang phải thì sao?', 'A classmate says: "Any line through the midpoint of BC is an axis of symmetry." What if apex A\' leans right?', [
             option('Vẫn là trục đối xứng vì trung điểm chia đôi đáy.', 'It is still an axis, since the midpoint splits the base.', 'Qua trung điểm mới là một điều kiện; trục còn phải vuông góc với BC và đi qua đỉnh.', 'Passing through the midpoint is only one condition; the axis must also be perpendicular to BC and pass through the apex.'),
-            option('Không: A\' không nằm trên trung trực của BC.', 'No: A\' is not on the perpendicular bisector of BC.', 'Đường nối A\' với trung điểm không vuông góc BC, còn trung trực BC lại không qua A\'. Gấp theo đường nào hai nửa cũng lệch.', 'The line from A\' to the midpoint is not perpendicular to BC, and the bisector of BC misses A\'. Either fold leaves the halves offset.', true),
+            option('Không, vì A\' không nằm trên đường trung trực BC.', 'No, A\' does not lie on the perpendicular bisector of BC.', 'Đường nối A\' với trung điểm không vuông góc BC, còn trung trực BC lại không qua A\'. Gấp theo đường nào hai nửa cũng lệch.', 'The line from A\' to the midpoint is not perpendicular to BC, and the bisector of BC misses A\'. Either fold leaves the halves offset.', true),
             option('Không phải trục đối xứng vì tam giác phải nhỏ hơn.', 'It is not an axis because the right triangle is smaller.', 'Hai tam giác có đáy và chiều cao như nhau; vấn đề nằm ở vị trí đỉnh A\', không ở kích thước.', 'Both have the same base length and height; the problem is where A\' sits, not the size.')
           ], 'Không: trục phải là trung trực của BC và đi qua đỉnh; A\' không nằm trên trung trực BC.', 'No: the axis must be the perpendicular bisector of BC and pass through the apex; A\' is not on that bisector.'),
           ask('a-cake', 'find-error', 'Mẹ cắt miếng bánh hình tam giác cân bằng hai theo nếp gấp. Lan bảo: "Nếp gấp ấy đi từ góc ở đáy tới cạnh đối diện." Đúng không?', 'Mum cuts an isosceles cake in half along the fold. Lan says: "That fold runs from a base angle to the opposite side." Right?', [
             option('Đúng, vì nếp gấp nào cũng xuất phát từ một góc.', 'Right, since every fold starts at a corner.', 'Nếp gấp của tam giác cân đi từ góc ở đỉnh, không phải góc ở đáy.', 'The fold of an isosceles triangle starts at the apex angle, not a base angle.'),
-            option('Sai: nếp gấp nối đỉnh với trung điểm đáy.', 'Wrong: the fold joins the apex to the midpoint of the base.', 'Đó là đoạn AD trong hình, đồng thời là một phần trung trực của BC.', 'That is the segment AD in the picture, part of the bisector of BC.', true),
+            option('Sai: nếp gấp đi từ đỉnh cân tới trung điểm đáy.', 'Wrong: the fold joins the apex to the base midpoint.', 'Đó là đoạn AD trong hình, đồng thời là một phần trung trực của BC.', 'That is the segment AD in the picture, part of the bisector of BC.', true),
             option('Sai: tam giác cân không cắt đôi bằng nhau được.', 'Wrong: an isosceles triangle cannot be halved evenly.', 'Chính vì cân nên hai nửa ABD và ACD mới bằng nhau.', 'Being isosceles is exactly why ABD and ACD match.')
           ], 'Nếp gấp là đoạn từ đỉnh cân xuống trung điểm đáy, nên hai mảnh bằng nhau từng cạnh một.', 'The fold runs from the apex to the base midpoint, so the pieces match side by side.'),
           ask('a-roof', 'explain', 'Trên bản vẽ 1 : 100, nền AB ngang 4 cm; đỉnh C đặt trên trung trực của AB, cao 5 cm. Hai mái CA và CB có dài bằng nhau không?', 'On the 1 : 100 plan the floor AB is 4 cm wide; the peak C sits on the perpendicular bisector of AB, 5 cm up. Are the rafters CA and CB equal?', [

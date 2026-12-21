@@ -292,7 +292,7 @@
   /* ---------- widget ---------- */
   function fold(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi;
-    var mode = 'apex', apex = 40, leg = LEG, hh = 4, rr = RADIUS;
+    var mode = 'apex', apex = 30, leg = LEG, hh = 4, rr = RADIUS;
     var touchedApex = false, sawFold = false, sawOff = false, sawCut = false, seenApex = {};
     var scene = h('div'), out = h('div.wk-msg', { 'aria-live': 'polite' }), read = h('div.wk-readout');
     var chips = MODES.map(function (k) {
@@ -308,7 +308,7 @@
       else { rr = rr === 4 ? 3.1 : rr === 3.1 ? 2.5 : 4; }   // 2,5 < AB/2 = 3: hai cung hụt nhau
       paint();
     } }, bi({ vi: 'Đổi số liệu', en: 'Change the data' }));
-    var slider = h('input.wk-range', { type: 'range', min: '10', max: '170', step: '10', value: '40', 'aria-label': 'apex angle',
+    var slider = h('input.wk-range', { type: 'range', min: '10', max: '170', step: '10', value: '30', 'aria-label': 'apex angle',
       oninput: function () { apex = model.clampApex(this.value); touchedApex = true; paint(); } });
 
     function nudge(d) { apex = model.clampApex(apex + d); slider.value = String(apex); touchedApex = true; paint(); }
@@ -356,7 +356,7 @@
         var b = model.baseAngles(apex);
         read.appendChild(h('span.wk-value', { text: '∠A = ' + apex + '° · ∠B = ' + fmtDeg(b.b1) + ' · ∠C = ' + fmtDeg(b.b2) }));
         read.appendChild(h('span.wk-value', { text: 'BC = ' + cm(model.baseOf(leg, apex)) + ' · AD = ' + cm(model.heightOf(leg, apex)) }));
-        if (apex !== 40) seenApex[apex] = true;               // đủ ba góc đỉnh khác nhau (khác 40° ban đầu) mới tích
+        if (apex !== 30) seenApex[apex] = true;               // đủ ba góc đỉnh khác nhau (khác 30° ban đầu) mới tích
         if (Object.keys(seenApex).length >= 3 && !sawFold) { sawFold = true; ctx.done('fold'); }
       } else if (mode === 'bisector') {
         var g = model.bisectorPoint(hh), e = model.equidist(g.M, g.A, g.B);
