@@ -74,3 +74,47 @@ test('nguồn mở đợt 3: pull arrows drawn at 30 px/N, question figures hide
   [chk, tile, mat].forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
   [chk.figure.svg, res.svg, tile.figure.svg, mat.figure.svg].forEach(viFontsAtLeast18);
 });
+
+test('p7-friction: version and SVG text fits enclosing rect (Rule 91)', () => {
+  const lesson = KL.lessons['p7-friction'];
+  assert.equal(lesson.version, 7);
+  const checkSvg = (svg, label) => {
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => {
+      const a = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((r) => [r[1], r[2]]));
+      return { x: +(a.x || 0), y: +(a.y || 0), w: +(a.width || 0), h: +(a.height || 0) };
+    }).filter((r) => r.w > 0 && r.h > 0 && !(r.x === 0 && r.y === 0 && r.w >= 390));
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((r) => [r[1], r[2]]));
+      const txt = m[2].replace(/<[^>]+>/g, '').replace(/&(gt|lt|amp);/g, 'x').trim();
+      if (!txt) continue;
+      const x = +(a.x || 0), y = +(a.y || 0), fs = +(a['font-size'] || 18);
+      const isEn = /\ben\b/.test(a.class || '');
+      const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h).sort((u, v) => u.w * u.h - v.w * v.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs;
+      assert.ok(est < box.w - 16, `${label}: "${txt}" (${est.toFixed(1)}) >= boxW-16 (${box.w - 16})`);
+    }
+  };
+  const svgs = [];
+  (function walk(o, p) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push([p, o.svg]);
+    for (const k of Object.keys(o)) walk(o[k], p + '.' + k);
+  })(lesson.steps, 'steps');
+  assert.ok(svgs.length > 0);
+  svgs.forEach(([p, svg]) => checkSvg(svg, p));
+  // why-step and summary figures: at most 400 wide, Vietnamese text at least 18
+  const stepFigs = [];
+  lesson.steps.why.blocks.forEach((b, i) => {
+    if (b.type === 'figure') stepFigs.push(['why' + i, b.svg]);
+    (b.items || []).forEach((it, j) => stepFigs.push(['why' + i + '.' + j, it.svg]));
+  });
+  stepFigs.push(['summary', lesson.steps.summary.figure.svg]);
+  lesson.steps.summary.keyPoints.forEach((k, i) => stepFigs.push(['key' + i, k.svg]));
+  assert.ok(stepFigs.length >= 15, 'step figures ' + stepFigs.length);
+  stepFigs.forEach(([p, svg]) => {
+    assert.ok(+svg.match(/viewBox="0 0 ([\d.]+) /)[1] <= 400, p + ' wider than 400');
+    viFontsAtLeast18(svg);
+  });
+  assert.throws(() => checkSvg('<svg viewBox="0 0 400 220"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Quá dài vượt khung</text></svg>', 'neg'));
+});

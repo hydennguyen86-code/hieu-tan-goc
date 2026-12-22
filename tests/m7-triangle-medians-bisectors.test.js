@@ -41,7 +41,7 @@ const figures = [];
 
 test('lesson registers, validates and keeps its widget', () => {
   assert.ok(lesson);
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.ok(KL.widgets[ID + '/median-bisector-lab']);
 });
@@ -175,14 +175,24 @@ test('widget model: "Make it equilateral" reaches the exact equilateral apex, so
   assert.deepEqual(Object.assign({}, m.snap({ x: 4.5, y: 8.2 })), { x: 4.5, y: 8 }, 'farther away the grid wins');
 });
 
-test('numeric answers: GM = 2 gives GA = 4; GN = 1 gives NB = 3 (SGK Ví dụ 1, Luyện tập 1)', () => {
+test('numeric answers: GM = 2 gives GA = 4; BN = 7,5 gives GN = 2,5 (SGK Ví dụ 1, Luyện tập 1)', () => {
   const qs = Object.fromEntries(S.practice.questions.map((q) => [q.id, q]));
   assert.equal(qs['q-ga'].answer, 2 * 2);
-  assert.equal(qs['q-gn'].answer, 1 * 3);
+  assert.equal(qs['q-gn'].answer, 7.5 / 3);
+  assert.match(qs['q-gn'].prompt.vi, /BN = 7,5 cm/);
+  assert.deepEqual(Array.from(qs['q-gn'].commonErrors, (e) => e.value), [7.5 * 2 / 3, 7.5 / 2]);
   const iq = qs['q-equal-dist'].options.find((o) => /IA/.test(o.text.vi));
-  const T = m.triangle({ x: 1, y: 5 });
-  const IA = dist(T.I, T.A).toFixed(1).replace('.', ','), IC = dist(T.I, T.C).toFixed(1).replace('.', ',');
-  assert.ok(iq.feedback.vi.includes('IA ≈ ' + IA) && iq.feedback.vi.includes('IC ≈ ' + IC), 'IA, IC quoted from the real triangle');
+  const fig = qs['q-equal-dist'].figure.svg;
+  const verts = fig.match(/<polygon points="([^"]+)"/)[1].split(' ').map((p) => p.split(',').map(Number)).map(([x, y]) => ({ x, y }));
+  const named = (n) => { const t = fig.match(new RegExp('<text x="([\\d.]+)" y="([\\d.]+)"[^>]*>' + n + '<'));
+    const p = { x: +t[1], y: +t[2] }; return verts.slice().sort((u, v) => dist(u, p) - dist(v, p))[0]; };
+  const [A, B, C] = ['A', 'B', 'C'].map(named);
+  assert.equal(new Set([A, B, C]).size, 3, 'each label sits by its own corner');
+  const Ic = fig.match(/<circle cx="([\d.]+)" cy="([\d.]+)"/).slice(1).map(Number);
+  const a = dist(B, C), b = dist(A, C), c = dist(A, B), I = { x: (a * A.x + b * B.x + c * C.x) / (a + b + c), y: (a * A.y + b * B.y + c * C.y) / (a + b + c) };
+  assert.ok(dist(I, { x: Ic[0], y: Ic[1] }) < 1, 'the blue dot is the real incentre of the picture');
+  assert.ok(dist(I, A) < 0.75 * dist(I, C), 'IA is clearly shorter than IC in the picture');
+  assert.ok(iq.feedback.vi.includes('IA ngắn hơn IC'), 'feedback quotes the picture');
 });
 
 /* Đợt nguồn mở 3 (IM 9–12 Geometry v3, chỉ lấy ý): câu khoan lỗ trọng tâm, G tính lại từ toạ độ hình. */
@@ -199,4 +209,28 @@ test('nguồn mở đợt 3: board hole at the centroid, AG = 2/3 · 15 = 10 cm 
   const AG = Math.hypot(G[0] - A[0], G[1] - A[1]), AM = Math.hypot(Mx[0] - A[0], Mx[1] - A[1]);
   assert.ok(Math.abs(AG / AM - 2 / 3) < 0.002);
   [...q.figure.svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18));
+});
+
+test('m7-triangle-medians-bisectors: SVG text fits enclosing rect (Rule 91)', () => {
+  const checkSvg = (svg, label) => {
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => {
+      const a = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((r) => [r[1], r[2]]));
+      return { x: +(a.x || 0), y: +(a.y || 0), w: +(a.width || 0), h: +(a.height || 0) };
+    }).filter((r) => r.w > 0 && r.h > 0 && !(r.x === 0 && r.y === 0 && r.w >= 390));
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((r) => [r[1], r[2]]));
+      const txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const x = +(a.x || 0), y = +(a.y || 0), fs = +(a['font-size'] || 18);
+      const isEn = /\ben\b/.test(a.class || '');
+      const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h).sort((u, v) => u.w * u.h - v.w * v.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs;
+      if (!isEn && /viewBox="0 0 400 /.test(svg)) assert.ok(fs >= 18, `${label}: VI font ${fs} < 18 "${txt}"`);
+      assert.ok(est < box.w - 16, `${label}: "${txt}" (${est.toFixed(1)}) >= boxW-16 (${box.w - 16})`);
+    }
+  };
+  assert.ok(figures.length > 0);
+  figures.forEach((f) => checkSvg(f.svg, f.where));
+  assert.throws(() => checkSvg('<svg viewBox="0 0 400 220"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Quá dài vượt khung</text></svg>', 'neg'));
 });

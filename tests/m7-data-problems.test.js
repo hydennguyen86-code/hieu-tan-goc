@@ -79,6 +79,9 @@ test('figures: every bar is (value − axis start) × unit tall and stands on th
   ['96', '98', '100'].forEach((t) => assert.ok(textsOf(steps.hook.figure.svg).includes(t), 'tick ' + t));
   const cut = bars(blocks[2].items[0].svg), zero = bars(blocks[2].items[1].svg);
   near(cut[1].h / cut[0].h, 2, 0.001, '7.6 axis: twice'); near(zero[1].h / zero[0].h, 8 / 7.8, 0.001, '0 axis: nearly equal');
+  const axisQ = bars(qOf('p-axis-zero').figure.svg);
+  assert.deepEqual(axisQ.map((b) => [b.v, b.from]), [[90, 85], [95, 85]]);
+  near(axisQ[1].h / axisQ[0].h, 2, 0.001, 'p-axis-zero: Y looks twice as tall');
   const bat = bars(qOf('a-battery').figure.svg);
   near(bat[1].h / bat[0].h, 4, 0.001, 'battery: 4 times');
 });
@@ -116,10 +119,11 @@ test('figures: line chart points and number format', () => {
 
 test('answers recomputed from the question text', () => {
   assert.equal(steps.hook.answer, 1); assert.match(steps.hook.options[1].text.vi, new RegExp(String(100 - 98) + ' triệu'));
-  assert.match(correct(qOf('c-pie-total')).text.vi, new RegExp((35 + 30 + 25 + 20) + '%'));
+  assert.match(correct(qOf('c-pie-total')).text.vi, new RegExp('^Tổng chỉ ' + (30 + 25 + 20 + 15) + '%'));
   assert.match(correct(qOf('p-pie-105')).text.vi, new RegExp((40 + 30 + 25 + 10) + '%'));
   assert.match(correct(qOf('p-walkers')).text.vi, new RegExp('^' + m.share(40, 100 - 25 - 50) + ' bạn'));
-  assert.match(correct(qOf('p-negative')).text.vi, /^−10/);
+  assert.match(correct(qOf('p-negative')).text.vi, /^2,5/);
+  assert.match(qOf('p-negative').prompt.vi, /Thứ Tư 2,5/);
   assert.match(correct(qOf('a-battery')).text.vi, new RegExp((98 - 95) + '%'));
   assert.match(correct(qOf('a-juice')).text.vi, new RegExp(String(Math.max(120, 95, 150, 40))));
   assert.match(correct(qOf('p-axis-zero')).text.vi, /gần cao bằng nhau/);
@@ -217,4 +221,39 @@ test('bench: every task is reached by real presses', () => {
   assert.ok(w.done.includes('pie-100'));
   assert.match(w.svg(), /data-total="100"/);
   assert.deepEqual([...w.done].sort(), plain(steps.explore.tasks.map((t) => t.id)).sort(), 'the bench ticks exactly the lesson tasks');
+});
+
+test('m7-data-problems: version and SVG text fits enclosing rect (Rule 91)', () => {
+  assert.equal(lesson.version, 2);
+  function checkSvgTextInBox(svg) {
+    const num = (s, k) => +(s.match(new RegExp('\\b' + k + '="([\\d.]+)"')) || [])[1];
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)]
+      .map((m) => ({ x: num(m[0], 'x') || 0, y: num(m[0], 'y') || 0, w: num(m[0], 'width'), h: num(m[0], 'height') }))
+      .filter((r) => r.w && r.h);
+    const errs = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)) {
+      const a = m[1], tx = num(a, 'x'), ty = num(a, 'y'), fs = num(a, 'font-size') || 18, txt = m[2].trim();
+      if (!txt || Number.isNaN(tx) || Number.isNaN(ty)) continue;
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h)
+        .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs;
+      if (est >= box.w - 16) errs.push(`"${txt}" est=${est.toFixed(1)} >= boxW-16=${box.w - 16}`);
+    }
+    return errs;
+  }
+  const bad = '<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="50"/><text x="50" y="40" font-size="20">CHỮ RẤT DÀI TRÀN KHUNG</text></svg>';
+  assert.ok(checkSvgTextInBox(bad).length > 0, 'negative self-test must catch overflowing text');
+  const svgs = [];
+  (function walkSvg(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push(v.svg);
+    for (const x of Object.values(v)) walkSvg(x);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  svgs.forEach((s, i) => assert.deepEqual(checkSvgTextInBox(s), [], 'svg #' + i));
+  const wide400 = svgs.filter((s) => /viewBox="0 0 400 /.test(s));
+  assert.ok(wide400.length >= 10, '400-wide figures ' + wide400.length);
+  wide400.forEach((s, i) => [...s.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)].filter((x) => !/class="en"/.test(x[1]))
+    .forEach((x) => assert.ok(+(/font-size="([\d.]+)"/.exec(x[1]) || [0, 18])[1] >= 18, 'VI font >= 18 in 400-wide svg #' + i + ': ' + x[2])));
 });

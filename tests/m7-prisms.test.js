@@ -63,7 +63,7 @@ test('unit layers and visible wire-frame vertices agree with their captions', ()
 });
 
 test('all exercise answers, bilingual schema and choice uniqueness', () => {
-  assert.equal(answer('c-count'), '4 mặt bên');
+  assert.equal(answer('c-count'), (3 + 2) + ' mặt');
   assert.match(answer('p-cube'), /hình vuông cũng là hình chữ nhật/);
   assert.match(answer('p-double'), /đều gấp đôi/);
   assert.match(answer('p-net'), /một cạnh đáy/);
@@ -76,11 +76,12 @@ test('all exercise answers, bilingual schema and choice uniqueness', () => {
   assert.match(answer('p-lateral-err'), new RegExp('4 × 9 = ' + 4 * 3 ** 2));
   assert.match(answer('p-lateral-shape'), new RegExp(String(2 * (5 + 2) * 5)));
   assert.equal(2 * (5 + 2), 2 * (4 + 3), 'same base perimeter');
-  assert.equal(answer('a-lateral-prism'), (3 + 4 + 5) * 4 + ' cm²');
+  assert.equal(answer('a-lateral-prism'), (3 + 4 + 5) * 7 + ' cm²');
   assert.equal(answer('a-lateral-cube'), 4 * 7 ** 2 + ' cm²');
-  const box = model.measure(model.bases.box.points, 5), tri = model.measure(model.bases.triangle.points, 4);
+  const box = model.measure(model.bases.box.points, 5), tri = model.measure(model.bases.triangle.points, 7);
   assert.equal(box.lateralArea, 70, 'figBox draws the 4 × 3 × 5 box of p-lateral-box');
-  assert.equal(tri.lateralArea, 48, 'figTri draws the 3-4-5 prism of a-lateral-prism');
+  assert.equal(tri.lateralArea, 84, 'figTri7 draws the 3-4-5 prism of a-lateral-prism');
+  assert.match(questions.find((q) => q.id === 'a-lateral-prism').figure.svg, />7 cm</);
   assert.equal(steps.hook.answer, 1);
   assert.deepEqual(plain(KL.validate.lesson(lesson)), []);
   for (const q of questions) {
@@ -108,4 +109,36 @@ test('nguồn mở đợt 3: box net at 24 px/cm and the 3-face strip at 20 px/c
   assert.equal(strip.length, 3);
   assert.equal(strip.reduce((t, r) => t + r[2], 0) / 20, 3 * 3); strip.forEach((r) => assert.equal(r[3] / 20, 5));
   [fig.svg, q.figure.svg].forEach((svg) => [...svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18)));
+});
+
+test('m7-prisms: version and SVG text fits enclosing rect (Rule 91)', () => {
+  assert.equal(lesson.version, 8);
+  const checkSvg = (svg, label) => {
+    const flat = svg.replace(/<g\s+transform="[^"]*">[\s\S]*?<\/g>/g, '');
+    const rects = [...flat.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => {
+      const a = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((r) => [r[1], r[2]]));
+      return { x: +(a.x || 0), y: +(a.y || 0), w: +(a.width || 0), h: +(a.height || 0) };
+    }).filter((r) => r.w > 0 && r.h > 0 && !(r.x === 0 && r.y === 0 && r.w >= 390));
+    for (const m of flat.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map((r) => [r[1], r[2]]));
+      const txt = m[2].replace(/<[^>]+>/g, '').replace(/&(gt|lt|amp);/g, 'x').trim();
+      if (!txt) continue;
+      const x = +(a.x || 0), y = +(a.y || 0), fs = +(a['font-size'] || 18);
+      const isEn = /\ben\b/.test(a.class || '');
+      const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h).sort((u, v) => u.w * u.h - v.w * v.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs;
+      if (!isEn && /viewBox="0 0 400 /.test(svg)) assert.ok(fs >= 18, `${label}: VI font ${fs} < 18 "${txt}"`);
+      assert.ok(est < box.w - 16, `${label}: "${txt}" (${est.toFixed(1)}) >= boxW-16 (${box.w - 16})`);
+    }
+  };
+  const svgs = [];
+  (function walk(o, p) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push([p, o.svg]);
+    for (const k of Object.keys(o)) walk(o[k], p + '.' + k);
+  })(lesson.steps, 'steps');
+  assert.ok(svgs.length > 0);
+  svgs.forEach(([p, svg]) => checkSvg(svg, p));
+  assert.throws(() => checkSvg('<svg viewBox="0 0 400 220"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Quá dài vượt khung</text></svg>', 'neg'));
 });
