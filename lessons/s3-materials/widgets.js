@@ -47,7 +47,7 @@
   var FAST = { metal: true, wood: false, plastic: false, glass: false, paper: false, rubber: false };
   var RES = {
     push: {
-      hard: { res: { vi: 'Cứng, bấm không lún', en: 'Hard: no dent' }, why: { vi: 'Gỗ, nhựa, kim loại, thuỷ tinh đều cứng.', en: 'Wood, plastic, metal and glass are all hard.' } },
+      hard: { res: { vi: 'Cứng, bấm không lún', en: 'Hard: no dent' }, why: { vi: 'Bấm không lún nên mẫu này cứng.', en: 'No dent under a finger, so this sample is hard.' } },
       soft: { res: { vi: 'Mềm, bấm thì lún', en: 'Soft: it dents' }, why: { vi: 'Cao su bóp lún rồi bật lại.', en: 'Rubber dents under a finger and springs back.' } },
       bend: { res: { vi: 'Mềm, uốn cong được', en: 'Soft: it bends' }, why: { vi: 'Giấy mỏng, bấm thì cong, gập được.', en: 'Paper is thin: it bends and folds.' } }
     },

@@ -756,3 +756,40 @@ test('place-lab is registered and its presets and pairs stay in 0..100 000', () 
     assert.ok(pair.every(inRange), 'pair ' + pair);
   }
 });
+
+/* Luật 91: không chữ SVG nào tràn hộp chứa hoặc đè nhau */
+test('rule 91: every SVG text inside a rect stays within box width (with negative self-test)', () => {
+  assert.equal(lesson.version, 6);
+  function checkSvgBoxFit(svg, where) {
+    const numAttr = (tag, k) => { const mm = tag.match(new RegExp(k + '="([\\d.]+)"')); return mm ? Number(mm[1]) : null; };
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map(([t]) => ({
+      x: numAttr(t, 'x') || 0, y: numAttr(t, 'y') || 0, w: numAttr(t, 'width') || 0, h: numAttr(t, 'height') || 0
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 380);
+    const bad = [];
+    for (const mm of svg.matchAll(/(<text\b[^>]*>)([\s\S]*?)<\/text>/g)) {
+      const tag = mm[1];
+      const raw = mm[2].replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (!raw) continue;
+      const x = numAttr(tag, 'x'), y = numAttr(tag, 'y'), fs = numAttr(tag, 'font-size');
+      if (x == null || y == null || fs == null) continue;
+      const isEn = /class="[^"]*\ben\b/.test(tag);
+      const est = raw.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 6);
+      if (!boxes.length) continue;
+      boxes.sort((a, b) => a.w * a.h - b.w * b.h);
+      const box = boxes[0];
+      if (est >= box.w - 16) bad.push(where + ': "' + raw + '" est=' + est.toFixed(1) + ' >= ' + (box.w - 16).toFixed(1));
+    }
+    return bad;
+  }
+  const bad = [];
+  function walk(node, where) {
+    if (!node || typeof node !== 'object') return;
+    if (typeof node.svg === 'string') bad.push(...checkSvgBoxFit(node.svg, where));
+    for (const [k, v] of Object.entries(node)) walk(v, where + '.' + k);
+  }
+  walk(lesson, 'lesson');
+  assert.deepEqual(bad, []);
+  const fakeOverflow = '<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="22">Chữ rất dài tràn khung</text></svg>';
+  assert.ok(checkSvgBoxFit(fakeOverflow, 'self-test').length > 0, 'negative self-test must catch overflowing text');
+});
