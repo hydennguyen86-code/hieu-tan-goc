@@ -286,10 +286,10 @@ test('inverse(): the "thử lại" line in both languages', () => {
 test('the examples offered by the widget are all valid and show what they promise', () => {
   const E = m.EXAMPLES;
   assert.deepEqual(J(Object.keys(E).sort()), ['+', '-', ':', 'x']);
-  assert.deepEqual(JSON.parse(JSON.stringify(E['+'])), [[2456, 1372], [3647, 1285], [4768, 2357], [2345, 52]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(E['+'])), [[2456, 1372], [3647, 1285], [4768, 2357], [3216, 63]]);
   assert.deepEqual(JSON.parse(JSON.stringify(E['-'])), [[7352, 2816], [6243, 2518], [5000, 1234]]);
-  assert.deepEqual(JSON.parse(JSON.stringify(E.x)), [[1427, 3], [1425, 4], [2106, 4]]);
-  assert.deepEqual(JSON.parse(JSON.stringify(E[':'])), [[2416, 4], [1250, 4], [3627, 3], [6369, 3]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(E.x)), [[1427, 3], [1528, 3], [1204, 5]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(E[':'])), [[2416, 4], [1250, 4], [5418, 6], [6369, 3]]);
   for (const op of ['+', '-', 'x']) E[op].forEach(([a, b]) => assert.equal(m.invalid(op, a, b), null));
   E['+'].slice(0, 3).forEach(([a, b]) => assert.ok(m.addSteps(a, b).steps.some((s) => s.carryOut), 'carry'));
   E['-'].forEach(([a, b]) => assert.ok(m.subSteps(a, b).steps.some((s) => s.borrow), 'borrow'));
@@ -621,11 +621,11 @@ test('chain 5 (1 250 : 4 = 312 r 2): 10 candies on 4 plates of 2 with 2 left, wr
   assert.equal(312 * 4 + 2, 1250);
 });
 
-test('chain 6 (round thousands): 3 + 4 = 7 thousand-cubes, 8 cubes in 2 groups of 4', () => {
+test('chain 6 (round thousands): 2 + 3 = 5 thousand-cubes, 8 cubes in 2 groups of 4', () => {
   const [add, div] = chainOf('Tính nhẩm').map((i) => i.svg);
-  assert.equal(count(add, /<g class="cube"/g), 3 + 4);
-  assert.match(add, /3 000 \+ 4 000 = 7 000/);
-  assert.equal(3000 + 4000, 7000);
+  assert.equal(count(add, /<g class="cube"/g), 2 + 3);
+  assert.match(add, /2 000 \+ 3 000 = 5 000/);
+  assert.equal(2000 + 3000, 5000);
   assert.equal(count(div, /<g class="cube"/g), 8);
   assert.match(div, /8 000 : 2 = 4 000/);
   assert.equal(count(div, /stroke-dasharray="8 6"/g), 2, 'two dashed groups');
@@ -635,18 +635,21 @@ test('chain 6 (round thousands): 3 + 4 = 7 thousand-cubes, 8 cubes in 2 groups o
   assert.ok(half > 0);
   assert.equal(count(div.slice(0, half), /<g class="cube"/g), 4); assert.equal(count(div.slice(half), /<g class="cube"/g), 4);
   assert.equal(8000 / 2, 4000);
-  assert.match(add, /3 nghìn \+ 4 nghìn = 7 nghìn/); assert.match(div, /8 nghìn : 2 = 4 nghìn/);
+  assert.match(add, /2 nghìn \+ 3 nghìn = 5 nghìn/); assert.match(div, /8 nghìn : 2 = 4 nghìn/);
 });
 
-test('apply figure: 3 full boxes of 4, "…", and one box of 2 (312 boxes and 2 left)', () => {
+test('apply figure: 3 full boxes of 4, "…", and one box of 2 (2 330 : 4 leaves 2; the number of boxes is not shown)', () => {
   const svg = steps.apply.figure.svg;
   assert.equal(count(svg, /<rect class="cake-box"/g), 3 + 1);
   assert.equal(count(svg, /<circle class="candy"/g), 3 * 4, '3 boxes of 4 cakes');
   assert.equal(count(svg, /<circle class="candy left"/g), 2, '1 box of 2');
   assert.match(svg, />…</);
-  assert.match(svg, /312 hộp đầy/); assert.match(svg, /1 250 : 4 = 312 \(dư 2\)/);
-  assert.equal(Math.floor(1250 / 4), 312); assert.equal(1250 % 4, 2);
-  assert.match(steps.apply.figure.caption.vi, /2 cái bánh lẻ/);
+  assert.match(svg, /\? hộp đầy/); assert.match(svg, /2 330 : 4 = \?/); assert.match(svg, /2 330 ÷ 4 = \?/);
+  assert.equal(Math.floor(2330 / 4), 582); assert.equal(2330 % 4, 2);
+  assert.ok(!/582|583/.test(svg + JSON.stringify(steps.apply.figure.alt) + JSON.stringify(steps.apply.figure.caption)), 'the apply figure does not give a-boxes away');
+  assert.equal(steps.apply.figure.caption.vi, 'Bánh lẻ có cần hộp không?');
+  const boxFig = applyOf('a-boxes').figure.svg;
+  assert.ok(!/582|583|dư/.test(boxFig), 'the a-boxes picture does not work the division out');
 });
 
 test('summary map: four calculations drawn by the model (carry 1, borrow, ×3, ÷4 with remainder 2)', () => {
@@ -747,7 +750,10 @@ test('practice p-sort: every division is put in the bucket the model says', () =
   });
   assert.equal(q.items.filter((i) => i.bucket === 'right').length, 3);
   const t = q.items.map((i) => i.text.vi);
-  assert.ok(t.includes('2 416 : 4 = 604') && t.includes('1 250 : 4 = 312 (dư 2)') && t.includes('4 812 : 4 = 1 203'));
+  assert.deepEqual(J(t), ['2 832 : 4 = 708', '2 832 : 4 = 78', '1 450 : 4 = 362 (dư 2)', '1 450 : 4 = 361 (dư 6)', '4 812 : 4 = 1 203', '4 812 : 4 = 123']);
+  assert.equal(m.divSteps(2832, 4).quotient, 708); assert.equal(78 * 4, 312);
+  assert.equal(m.divSteps(1450, 4).quotient, 362); assert.equal(m.divSteps(1450, 4).remainder, 2); assert.equal(361 * 4 + 6, 1450);
+  ['2 416', '1 250'].forEach((n) => assert.ok(!t.some((x) => x.startsWith(n)), 'p-sort does not repeat the why chain or the myth: ' + n));
   assert.equal(m.divSteps(4812, 4).quotient, 1203);
   assert.equal(123 * 4, 492);
 });
@@ -782,7 +788,7 @@ test('compute questions: answers come from the model and no wrong value equals t
   zero.commonErrors.forEach((e) => assert.notEqual(e.value * 3, 3618));
   assert.equal(1260 * 3, 3780, 'the feedback "1 260 × 3 = 3 780" is right');
   assert.deepEqual(J(mental.commonErrors.map((e) => e.value)), [2, 3000]);
-  assert.equal(6000 - 3000, 3000);
+  assert.equal(6 - 3, 3); assert.match(mental.commonErrors[1].feedback.vi, /6 nghìn − 3 = 3 nghìn/); assert.match(mental.commonErrors[1].feedback.en, /6 thousand ÷ 3/);
   assert.match(zero.explain.vi, /1 206/); assert.match(zero.prompt.vi, /3 618 : 3/);
   assert.match(mental.explain.vi, /2 000/);
 });
@@ -796,13 +802,13 @@ test('apply questions: correct answers recomputed, no distractor equals them', (
   assert.equal(digitsRaw(correctOf(money)[0].text.vi), left);
   wrongOf(money).forEach((o) => assert.notEqual(digitsRaw(o.text.vi), left));
   assert.equal(10000 + 3500, 13500); assert.notEqual(7500, 10000 - 3500);
-  // 1 250 cakes, 4 per box: at least 313 boxes (the 2 left over still need a box)
-  const need = Math.floor(1250 / 4) + (1250 % 4 ? 1 : 0);
-  assert.equal(need, 313);
+  // 2 330 cakes, 4 per box: at least 583 boxes (the 2 left over still need a box)
+  const need = Math.floor(2330 / 4) + (2330 % 4 ? 1 : 0);
+  assert.equal(need, 583);
   assert.equal(digitsRaw(correctOf(boxes)[0].text.vi), need);
-  assert.deepEqual(J(boxes.options.map((o) => digitsRaw(o.text.vi))), [313, 312, 1246]);
+  assert.deepEqual(J(boxes.options.map((o) => digitsRaw(o.text.vi))), [583, 582, 2326]);
   wrongOf(boxes).forEach((o) => assert.notEqual(digitsRaw(o.text.vi), need));
-  assert.equal(1250 - 4, 1246);
+  assert.equal(2330 - 4, 2326); assert.equal(582 * 4, 2328);
   // 2 106 × 4
   const made = m.mulSteps(2106, 4).result;
   assert.equal(made, 8424);
@@ -837,7 +843,7 @@ test('review cards: 8 bilingual cards whose numbers agree with the model', () =>
   const flat = JSON.stringify(cards);
   assert.match(flat, /604/); assert.match(flat, /312 × 4 \+ 2 = 1 250/);
   assert.equal(604 * 4, 2416); assert.equal(312 * 4 + 2, 1250);
-  assert.match(flat, /3 000 \+ 4 000/); assert.match(flat, /7 000/);
+  assert.match(flat, /2 000 \+ 3 000/); assert.match(flat, /5 000/);
   assert.match(flat, /52 thành 5 200/);
   assert.equal(52 * 100, 5200);
   assert.match(flat, /12 − 6 = 6/);
@@ -902,7 +908,7 @@ test('the lesson passes the engine validation without warnings', () => {
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 3, idea only; see docs/spec-lop3/m3-ops-10000.md). */
 test('nguồn mở đợt 3: estimate with nearest whole thousands, what-if +1 000, shop estimate', () => {
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   assert.ok(steps.why.blocks.length <= 14);
   const est = steps.why.blocks.find((b) => b.id === 'm3-ops10k-fig-estimate');
   assert.match(est.svg, /2 915 → 3 000/); assert.match(est.svg, /3 120 → 3 000/);
@@ -918,4 +924,53 @@ test('nguồn mở đợt 3: estimate with nearest whole thousands, what-if +1 0
   const shop = applyOf('m3-ops10k-apply-estimate-shop');
   assert.equal(correctOf(shop)[0].text.vi, fmt(Math.round(4890 / 1000) * 1000 + Math.round(2120 / 1000) * 1000) + ' gói');
   assert.ok(!/7 000|7 010/.test(shop.figure.svg));
+});
+
+test('Rule 91: mọi chữ SVG nằm gọn trong khung và không chữ nào dưới 18px', () => {
+  function checkSvgTextFits(svg) {
+    const issues = [];
+    const rects = [];
+    for (const m of svg.matchAll(/<rect\b([^>]*)>/g)) {
+      const a = m[1];
+      const g = (k) => { const r = a.match(new RegExp(k + '="([^"]+)"')); return r ? Number(r[1]) : NaN; };
+      const x = g('x'), y = g('y'), w = g('width'), h = g('height');
+      if (Number.isFinite(w) && Number.isFinite(h)) {   // full-width cards too: text straight on a 400 card has 384 to fit in
+        rects.push({ x: Number.isFinite(x) ? x : 0, y: Number.isFinite(y) ? y : 0, w, h, ring: /class="ring"/.test(a) });
+      }
+    }
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([^"]+)"')); return r ? r[1] : null; };
+      const x = Number(g('x')), y = Number(g('y')), fs = Number(g('font-size') || 18);
+      if (fs < 18) issues.push(`font-size=${fs} < 18: "${txt}"`);
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 6);
+      if (boxes.length) {
+        boxes.sort((u, v) => u.w * u.h - v.w * v.h);
+        const box = boxes[0];
+        const estW = txt.length * 0.55 * fs;   // EN font-size is already the real size
+        const pad = box.ring ? 0 : 16;   // only a digit ring may be filled edge to edge
+        if (estW >= box.w - pad) issues.push(`"${txt}" (est ${estW.toFixed(1)} >= ${(box.w - pad).toFixed(1)}, fs=${fs}, boxW=${box.w})`);
+      }
+    }
+    return issues;
+  }
+  // Tự kiểm ngược (negative self-test): đảm bảo hàm kiểm tra bắt được chữ tràn khung & chữ < 18px
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="36" font-size="22">Chữ rất dài tràn khung</text></svg>').length > 0);
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><text x="50" y="36" font-size="16">Nhỏ quá</text></svg>').length > 0);
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><rect width="400" height="100"/><text x="200" y="50" font-size="30">Chữ dài nằm thẳng trên thẻ 400</text></svg>').length > 0);
+
+  const svgs = [];
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string' && v.svg.includes('<svg')) svgs.push(v.svg);
+    for (const k of Object.keys(v)) walk(v[k]);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  const allIssues = [];
+  svgs.forEach((svg, i) => {
+    const iss = checkSvgTextFits(svg);
+    if (iss.length) allIssues.push(`svg#${i}: ${iss.join('; ')}`);
+  });
+  assert.deepEqual(allIssues, []);
 });

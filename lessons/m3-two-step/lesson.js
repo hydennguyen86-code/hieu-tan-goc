@@ -5,39 +5,45 @@
   var INK = '#1e293b', BLUE = '#1d4ed8', GREEN = '#15803d', ORANGE = '#c2410c', PURPLE = '#6d28d9', MUTED = '#64748b';
 
   function q(vi, en) { return { vi: vi, en: en }; }
+  function bi(x, y, vi, en, o) {
+    o = o || {};
+    var sz = o.size || 18, enSz = Math.max(18, Math.round(sz * 0.8));
+    var a = 'x="' + x + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.weight ? ' font-weight="' + o.weight + '"' : '') + (o.fill ? ' fill="' + o.fill + '"' : '');
+    return '<g class="bi-svg"><text class="vi" ' + a + ' y="' + y + '" font-size="' + sz + '">' + KL.svg.esc(vi) + '</text><text class="en" ' + a + ' y="' + (y + sz + 5) + '" font-size="' + enSz + '">' + KL.svg.esc(en) + '</text></g>';
+  }
   function search(term) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term); }
 
   /* Helper: vẽ thanh đoạn thẳng đúng tỉ lệ từ giá trị số */
   function bar(x, y, w, h, fill, stroke, label) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
-      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 7) + '" text-anchor="middle" font-size="20" font-weight="800" fill="' + INK + '">' + label + '</text>';
+      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 7) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + INK + '">' + label + '</text>';
   }
 
   function figHook() {
-    /* Can 1 = 12 L (132 px, 11 px/L), Can 2 = 12 L + 5 L (132 + 55 = 187 px) */
-    var x0 = 112, pxPerL = 11;
+    /* Can 1 = 12 L (138 px, 11.5 px/L), Can 2 = 12 L + 5 L (138 + 57.5 = 195.5 px) */
+    var x0 = 104, pxPerL = 11.5;
     var w1 = 12 * pxPerL, wExtra = 5 * pxPerL;
     return card(
       '<rect x="10" y="10" width="380" height="222" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
-      t(58, 52, 'CAN 1', 'CAN 1', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(58, 52, 'CAN 1', 'CAN 1', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
       bar(x0, 40, w1, 36, '#dbeafe', BLUE, '12 L') +
-      t(58, 112, 'CAN 2', 'CAN 2', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
+      bi(58, 112, 'CAN 2', 'CAN 2', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
       bar(x0, 100, w1, 36, '#dbeafe', BLUE, '12 L') +
       bar(x0 + w1, 100, wExtra, 36, '#fed7aa', ORANGE, '+5 L') +
       /* Móc tổng bên phải */
       '<path d="M312,44 H324 V132 H312" fill="none" stroke="' + GREEN + '" stroke-width="3.5"/>' +
       '<text x="352" y="96" text-anchor="middle" font-size="24" font-weight="800" fill="' + GREEN + '">? L</text>' +
-      t(200, 178, 'CẢ HAI CAN = ? L', 'BOTH CANS = ? L', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }),
+      bi(200, 178, 'CẢ HAI CAN = ? L', 'BOTH CANS = ? L', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }),
       242
     );
   }
 
   function figChainStep1() {
-    var x0 = 112, pxPerL = 11;
+    var x0 = 98, pxPerL = 12;
     var w1 = 12 * pxPerL, wExtra = 5 * pxPerL;
     return card(
       '<rect x="10" y="10" width="380" height="202" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>' +
-      t(200, 36, 'BƯỚC 1: TÌM CAN 2', 'STEP 1: FIND CAN 2', { size: 20, weight: 800, fill: ORANGE, anchor: 'middle' }) +
+      bi(200, 36, 'BƯỚC 1: TÌM CAN 2', 'STEP 1: FIND CAN 2', { size: 20, weight: 800, fill: ORANGE, anchor: 'middle' }) +
       bar(x0 - 30, 88, w1, 38, '#dbeafe', BLUE, '12 L') +
       bar(x0 - 30 + w1, 88, wExtra, 38, '#fed7aa', ORANGE, '+5 L') +
       '<text x="200" y="168" text-anchor="middle" font-size="24" font-weight="800" fill="' + ORANGE + '">12 + 5 = 17 (L)</text>',
@@ -50,7 +56,7 @@
     var x0 = 70, sc = 9;
     return card(
       '<rect x="10" y="10" width="380" height="202" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>' +
-      t(200, 36, 'BƯỚC 2: TÌM CẢ HAI CAN', 'STEP 2: FIND TOTAL', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bi(200, 36, 'BƯỚC 2: TÌM CẢ HAI CAN', 'STEP 2: FIND TOTAL', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }) +
       bar(x0, 88, 12 * sc, 38, '#dbeafe', BLUE, '12 L') +
       bar(x0 + 12 * sc, 88, 17 * sc, 38, '#bbf7d0', GREEN, '17 L') +
       '<text x="200" y="168" text-anchor="middle" font-size="24" font-weight="800" fill="' + GREEN + '">12 + 17 = 29 (L)</text>',
@@ -63,9 +69,9 @@
     var x0 = 116, u = 64;
     return card(
       '<rect x="10" y="10" width="380" height="212" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>' +
-      t(58, 52, 'NGĂN 1', 'SHELF 1', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(58, 52, 'NGĂN 1', 'SHELF 1', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
       bar(x0, 38, u, 34, '#dbeafe', BLUE, '8') +
-      t(58, 110, 'NGĂN 2', 'SHELF 2', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
+      bi(58, 110, 'NGĂN 2', 'SHELF 2', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
       bar(x0, 96, u, 34, '#ede9fe', PURPLE, '8') +
       bar(x0 + u, 96, u, 34, '#ede9fe', PURPLE, '8') +
       bar(x0 + 2 * u, 96, u, 34, '#ede9fe', PURPLE, '8') +
@@ -78,13 +84,13 @@
     return card(
       '<rect x="10" y="10" width="380" height="236" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
       '<rect x="26" y="28" width="164" height="82" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      t(108, 62, '1. SƠ ĐỒ', '1. BAR MODEL', { size: 20, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(108, 62, '1. SƠ ĐỒ', '1. BAR MODEL', { size: 20, weight: 800, fill: BLUE, anchor: 'middle' }) +
       '<rect x="210" y="28" width="164" height="82" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-      t(292, 62, '2. BƯỚC 1', '2. STEP 1', { size: 20, weight: 800, fill: ORANGE, anchor: 'middle' }) +
+      bi(292, 62, '2. BƯỚC 1', '2. STEP 1', { size: 20, weight: 800, fill: ORANGE, anchor: 'middle' }) +
       '<rect x="26" y="132" width="164" height="82" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      t(108, 166, '3. BƯỚC 2', '3. STEP 2', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bi(108, 166, '3. BƯỚC 2', '3. STEP 2', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }) +
       '<rect x="210" y="132" width="164" height="82" rx="12" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      t(292, 166, '4. THỬ LẠI', '4. CHECK', { size: 20, weight: 800, fill: PURPLE, anchor: 'middle' }),
+      bi(292, 166, '4. THỬ LẠI', '4. CHECK', { size: 20, weight: 800, fill: PURPLE, anchor: 'middle' }),
       256
     );
   }
@@ -94,30 +100,29 @@
     var x0 = 112, sc = 10;
     return card(
       '<rect x="10" y="10" width="380" height="202" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
-      t(58, 52, 'SÁNG', 'AM', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(58, 52, 'SÁNG', 'AM', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
       bar(x0, 38, 25 * sc, 34, '#dbeafe', BLUE, '25') +
-      t(58, 112, 'CHIỀU', 'PM', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
+      bi(58, 112, 'CHIỀU', 'PM', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
       bar(x0, 98, 18 * sc, 34, '#fed7aa', ORANGE, '?') +
       '<rect x="' + (x0 + 18 * sc) + '" y="98" width="' + (7 * sc) + '" height="34" rx="6" fill="none" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 4"/>' +
       '<text x="' + (x0 + 21.5 * sc) + '" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="' + MUTED + '">−7</text>' +
-      t(200, 166, 'CẢ NGÀY = ?', 'ALL DAY = ?', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }),
+      bi(200, 166, 'CẢ NGÀY = ?', 'ALL DAY = ?', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }),
       222
     );
   }
 
   function figConnectMulDiv() {
-    /* Tổ 1 = 1 phần (9 -> 54 px), Tổ 2 = 4 phần (4 x 54 = 216 px) */
+    /* Tổ 1 = 28 cây, 4 phần bằng nhau (4 x 54 = 216 px), số 28 ghi ngay sau thanh; Tổ 2 = giảm đi 4 lần = 1 phần (54 px), chưa ghi số */
     var x0 = 108, u = 54;
     return card(
       '<rect x="10" y="10" width="380" height="202" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>' +
-      t(56, 52, 'TỔ 1', 'TEAM 1', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
-      bar(x0, 38, u, 34, '#dbeafe', BLUE, '9') +
-      t(56, 112, 'TỔ 2', 'TEAM 2', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
-      bar(x0, 98, u, 34, '#bbf7d0', GREEN, '9') +
-      bar(x0 + u, 98, u, 34, '#bbf7d0', GREEN, '9') +
-      bar(x0 + 2 * u, 98, u, 34, '#bbf7d0', GREEN, '9') +
-      bar(x0 + 3 * u, 98, u, 34, '#bbf7d0', GREEN, '9') +
-      t(200, 166, 'CẢ HAI TỔ = ? CÂY', 'BOTH TEAMS = ? TREES', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }),
+      bi(56, 52, 'TỔ 1', 'TEAM 1', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bar(x0, 38, u, 34, '#dbeafe', BLUE, '') + bar(x0 + u, 38, u, 34, '#dbeafe', BLUE, '') +
+      bar(x0 + 2 * u, 38, u, 34, '#dbeafe', BLUE, '') + bar(x0 + 3 * u, 38, u, 34, '#dbeafe', BLUE, '') +
+      '<text x="' + (x0 + 4 * u + 26) + '" y="62" text-anchor="middle" font-size="18" font-weight="800" fill="' + INK + '">28</text>' +
+      bi(56, 112, 'TỔ 2', 'TEAM 2', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bar(x0, 98, u, 34, '#bbf7d0', GREEN, '?') +
+      bi(200, 166, 'CẢ HAI TỔ = ? CÂY', 'BOTH TEAMS = ? TREES', { size: 20, weight: 800, fill: GREEN, anchor: 'middle' }),
       222
     );
   }
@@ -125,20 +130,20 @@
   function figConnectExpr() {
     return card(
       '<rect x="10" y="10" width="380" height="212" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-      '<rect x="28" y="28" width="156" height="106" rx="12" fill="#ffffff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      '<text x="106" y="72" text-anchor="middle" font-size="20" font-weight="800" fill="' + BLUE + '">1) 18 + 6 = 24</text>' +
-      '<text x="106" y="108" text-anchor="middle" font-size="20" font-weight="800" fill="' + GREEN + '">2) 24 : 4 = 6</text>' +
-      '<path d="M192,80 L214,80 M206,73 L214,80 L206,87" fill="none" stroke="' + MUTED + '" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<rect x="222" y="28" width="150" height="106" rx="12" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      '<text x="297" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="' + PURPLE + '">(18 + 6) : 4</text>' +
-      t(200, 166, 'HAI BƯỚC → BIỂU THỨC', 'TWO STEPS → EXPRESSION', { size: 20, weight: 800, fill: INK, anchor: 'middle' }),
+      '<rect x="24" y="28" width="174" height="106" rx="12" fill="#ffffff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+      '<text x="111" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="' + BLUE + '">1) 15 + 13 = 28</text>' +
+      '<text x="111" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="' + GREEN + '">2) 28 : 4 = ?</text>' +
+      '<path d="M206,80 L232,80 M224,73 L232,80 L224,87" fill="none" stroke="' + MUTED + '" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<rect x="240" y="28" width="136" height="106" rx="12" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+      '<text x="308" y="94" text-anchor="middle" font-size="34" font-weight="800" fill="' + PURPLE + '">?</text>' +
+      bi(200, 166, 'HAI BƯỚC → BIỂU THỨC', 'TWO STEPS → EXPRESSION', { size: 20, weight: 800, fill: INK, anchor: 'middle' }),
       232
     );
   }
 
   KL.registerLesson({
     id: 'm3-two-step',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q(
       'Vì sao có bài toán con không thể tính ra đáp số ngay bằng một phép tính mà phải qua bước trung gian?',
@@ -317,7 +322,7 @@
                 correct: false
               },
               {
-                text: q('Minh quên làm Bước 2: cộng hai thùng 16 + 11 = 27 kg.', 'Minh skipped Step 2: adding both bins 16 + 11 = 27 kg.'),
+                text: q('Minh quên Bước 2: chưa cộng hai thùng.', 'Minh skipped Step 2: adding both bins.'),
                 feedback: q('Chính xác! 11 kg mới là gạo ở thùng 2; cả hai thùng có 16 + 11 = 27 kg.', 'Exactly! 11 kg is only Bin 2; both bins have 16 + 11 = 27 kg.'),
                 correct: true
               },
@@ -376,29 +381,29 @@
             id: 'm3ts-p5',
             type: 'mcq',
             kind: 'connect',
-            prompt: q('Kết nối bài Nhân, chia trong bảng: Tổ 1 trồng được 9 cây xanh. Tổ 2 trồng được số cây gấp 4 lần Tổ 1. Hỏi cả hai tổ trồng được bao nhiêu cây?', 'Connecting to Times Tables: Team 1 plants 9 trees. Team 2 plants 4 times as many. How many trees do both teams plant?'),
+            prompt: q('Kết nối bài Nhân, chia trong bảng: Tổ 1 trồng 28 cây, Tổ 2 trồng số cây giảm đi 4 lần so với Tổ 1. Hỏi cả hai tổ trồng bao nhiêu cây?', 'Connecting to Times Tables: Team 1 plants 28 trees, and Team 2 plants 4 times fewer trees than Team 1. How many trees do both teams plant?'),
             figure: {
               svg: figConnectMulDiv(),
-              alt: q('Sơ đồ đoạn thẳng: Tổ 1 là 1 phần 9 cây, Tổ 2 là 4 phần mỗi phần 9 cây, hỏi tổng cả hai tổ.', 'Bar model: Team 1 has 1 part of 9 trees, Team 2 has 4 parts of 9 trees, asking for total.')
+              alt: q('Sơ đồ đoạn thẳng: Tổ 1 là 4 phần bằng nhau, tất cả 28 cây; Tổ 2 là 1 phần, có dấu hỏi; hỏi tổng cả hai tổ.', 'Bar model: Team 1 is 4 equal parts, 28 trees in all; Team 2 is 1 part with a question mark; asking for the total.')
             },
             options: [
               {
-                text: q('36 cây.', '36 trees.'),
-                feedback: q('36 cây mới là số cây của riêng Tổ 2 (9 × 4 = 36). Con cộng thêm 9 cây của Tổ 1 nhé.', '36 is only Team 2 (9 × 4 = 36). Add Team 1’s 9 trees too.'),
+                text: q('7 cây.', '7 trees.'),
+                feedback: q('7 cây mới là số cây của riêng Tổ 2 (28 : 4 = 7). Con cộng thêm 28 cây của Tổ 1 nhé.', '7 is only Team 2 (28 ÷ 4 = 7). Add Team 1’s 28 trees too.'),
                 correct: false
               },
               {
-                text: q('45 cây.', '45 trees.'),
-                feedback: q('Đúng! Tổ 2 trồng 9 × 4 = 36 cây; cả hai tổ trồng 9 + 36 = 45 cây.', 'Right! Team 2 plants 9 × 4 = 36 trees; both plant 9 + 36 = 45 trees.'),
+                text: q('35 cây.', '35 trees.'),
+                feedback: q('Đúng! Tổ 2 trồng 28 : 4 = 7 cây; cả hai tổ trồng 28 + 7 = 35 cây.', 'Right! Team 2 plants 28 ÷ 4 = 7 trees; both teams plant 28 + 7 = 35 trees.'),
                 correct: true
               },
               {
-                text: q('22 cây.', '22 trees.'),
-                feedback: q('Con lại lấy 9 + 4 = 13 rồi cộng 9. “Gấp 4 lần” phải nhân 4 (9 × 4 = 36).', 'You added 9 + 4 = 13 then 9. “4 times” means multiply: 9 × 4 = 36.'),
+                text: q('52 cây.', '52 trees.'),
+                feedback: q('Con lấy 28 − 4 = 24 rồi cộng 28. “Giảm đi 4 lần” phải chia cho 4: 28 : 4 = 7.', 'You did 28 − 4 = 24, then added 28. “4 times fewer” means divide by 4: 28 ÷ 4 = 7.'),
                 correct: false
               }
             ],
-            explain: q('Bước 1: 9 × 4 = 36 (cây của Tổ 2). Bước 2: 9 + 36 = 45 (cây của cả hai tổ).', 'Step 1: 9 × 4 = 36 (Team 2). Step 2: 9 + 36 = 45 (both teams).')
+            explain: q('Bước 1: 28 : 4 = 7 (cây của Tổ 2). Bước 2: 28 + 7 = 35 (cây của cả hai tổ).', 'Step 1: 28 ÷ 4 = 7 (Team 2). Step 2: 28 + 7 = 35 (both teams).')
           }
         ]
       },
@@ -433,29 +438,29 @@
             id: 'm3ts-a2',
             type: 'mcq',
             kind: 'connect',
-            prompt: q('Kết nối bài Biểu thức số: Mai có 18 quyển vở, mẹ mua thêm 6 quyển nữa rồi chia đều tất cả cho 4 em nhỏ. Biểu thức nào gộp đúng hai bước giải của bài toán này?', 'Connecting to Expressions: Mai has 18 notebooks, Mum buys 6 more, and they share all equally among 4 younger cousins. Which expression matches the two steps?'),
+            prompt: q('Kết nối bài Biểu thức số: Mai có 15 quyển vở, mẹ mua thêm 13 quyển nữa rồi chia đều tất cả cho 4 em nhỏ. Biểu thức nào gộp đúng hai bước giải của bài toán này?', 'Connecting to Expressions: Mai has 15 notebooks, Mum buys 13 more, and they share all of them equally among 4 younger cousins. Which expression matches the two steps?'),
             figure: {
               svg: figConnectExpr(),
-              alt: q('Chuyển lời giải hai bước 18 + 6 = 24 rồi 24 : 4 = 6 thành một biểu thức có dấu ngoặc.', 'Turning the two steps 18 + 6 = 24 and 24 ÷ 4 = 6 into one bracketed expression.')
+              alt: q('Hai bước 15 + 13 = 28 rồi 28 : 4 = ?; mũi tên chỉ sang ô dấu hỏi: biểu thức cần tìm.', 'Two steps 15 + 13 = 28, then 28 ÷ 4 = ?; an arrow points to the question-mark box: the expression to find.')
             },
             options: [
               {
-                text: q('(18 + 6) : 4', '(18 + 6) ÷ 4'),
-                feedback: q('Đúng! Phải có dấu ngoặc để gộp tổng số vở (24 quyển) trước rồi mới chia cho 4.', 'Right! Brackets make sure we add all notebooks (24) first before dividing by 4.'),
+                text: q('(15 + 13) : 4', '(15 + 13) ÷ 4'),
+                feedback: q('Đúng! Phải có dấu ngoặc để gộp tổng số vở (28 quyển) trước rồi mới chia cho 4.', 'Right! Brackets make sure we add all the notebooks (28) first, then divide by 4.'),
                 correct: true
               },
               {
-                text: q('18 + 6 : 4', '18 + 6 ÷ 4'),
-                feedback: q('Không có ngoặc thì phép chia 6 : 4 làm trước, sai với đề bài chia tất cả vở.', 'Without brackets, 6 ÷ 4 happens first, which does not share all the notebooks.'),
+                text: q('15 + 13 : 4', '15 + 13 ÷ 4'),
+                feedback: q('Không có ngoặc thì phép chia 13 : 4 làm trước, sai với đề bài chia tất cả vở.', 'Without brackets, 13 ÷ 4 happens first, which does not share all the notebooks.'),
                 correct: false
               },
               {
-                text: q('(18 − 6) : 4', '(18 − 6) ÷ 4'),
-                feedback: q('Mẹ mua **thêm** 6 quyển nên bước 1 phải cộng (18 + 6), không phải trừ.', 'Mum buys 6 **more**, so Step 1 adds (18 + 6), not subtracts.'),
+                text: q('(15 − 13) : 4', '(15 − 13) ÷ 4'),
+                feedback: q('Mẹ mua **thêm** 13 quyển nên bước 1 phải cộng (15 + 13), không phải trừ.', 'Mum buys 13 **more**, so Step 1 adds (15 + 13), not subtracts.'),
                 correct: false
               }
             ],
-            explain: q('Gộp hai bước 18 + 6 = 24 và 24 : 4 = 6 thành biểu thức (18 + 6) : 4 = 6 (quyển).', 'Combining 18 + 6 = 24 and 24 ÷ 4 = 6 gives (18 + 6) ÷ 4 = 6 notebooks.')
+            explain: q('Gộp hai bước 15 + 13 = 28 và 28 : 4 = 7 thành biểu thức (15 + 13) : 4 = 7 (quyển).', 'Combining 15 + 13 = 28 and 28 ÷ 4 = 7 gives (15 + 13) ÷ 4 = 7 notebooks.')
           },
           {
             id: 'm3ts-a3',
@@ -482,7 +487,7 @@
           { id: 'm3ts-r3', front: q('“Ít hơn a đơn vị” và “Giảm đi a lần” khác nhau phép tính nào?', 'How do “a fewer” and “a times less” differ?'), back: q('“Ít hơn” dùng phép trừ (−); “giảm đi … lần” dùng phép chia (:).', '“Fewer” uses subtraction (−); “times less” uses division (÷).') },
           { id: 'm3ts-r4', front: q('Lỗi hay gặp nhất khi giải bài toán hai bước là gì?', 'What is the most common mistake in two-step problems?'), back: q('Dừng lại ngay sau Bước 1 và ghi kết quả bước 1 làm đáp số.', 'Stopping after Step 1 and writing Step 1 as the final answer.') },
           { id: 'm3ts-r5', front: q('Can 1 có 12 L, can 2 nhiều hơn 5 L. Tổng hai can bằng mấy?', 'Can 1 has 12 L, Can 2 has 5 L more. What is the total?'), back: q('Bước 1: 12 + 5 = 17 L. Bước 2: 12 + 17 = 29 L.', 'Step 1: 12 + 5 = 17 L. Step 2: 12 + 17 = 29 L.') },
-          { id: 'm3ts-r6', front: q('Muốn gộp hai bước “cộng trước rồi chia” thành biểu thức thì cần gì?', 'What do you need to combine “add first, then divide” into one expression?'), back: q('Đặt phép cộng vào trong dấu ngoặc, ví dụ (18 + 6) : 4.', 'Put the addition inside brackets, like (18 + 6) ÷ 4.') }
+          { id: 'm3ts-r6', front: q('Muốn gộp hai bước “cộng trước rồi chia” thành biểu thức thì cần gì?', 'What do you need to combine “add first, then divide” into one expression?'), back: q('Đặt phép cộng vào trong dấu ngoặc, ví dụ (12 + 8) : 5.', 'Put the addition inside brackets, like (12 + 8) ÷ 5.') }
         ]
       }
     }

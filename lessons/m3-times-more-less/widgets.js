@@ -60,7 +60,7 @@
   function widget(container, ctx) {
     var mode = 'machine';
     var x = 12, op = 'mul', n = 3;
-    var big = 24, small = 6;
+    var big = 21, small = 7;   // not 18 and 3: that is practice p1 (dog 18 kg, chicken 3 kg)
     var log = [];
 
     function record(ev) {
@@ -87,7 +87,7 @@
 
       var body = '';
       if (mode === 'machine') {
-        var xChoices = [6, 12, 24, 36].map(function (v) {
+        var xChoices = [6, 12, 24, 30].map(function (v) {
           return '<button data-x="' + v + '" style="padding:6px 10px;border-radius:8px;border:2px solid ' + (x === v ? '#1d4ed8' : '#cbd5e1') + ';background:' + (x === v ? '#dbeafe' : '#fff') + ';font-weight:700;cursor:pointer;">' + v + '</button>';
         }).join(' ');
         var opChoices = [
@@ -120,10 +120,10 @@
           resultHtml;
       } else {
         var pairs = [
-          { b: 24, s: 6 },
-          { b: 35, s: 7 },
-          { b: 40, s: 8 },
-          { b: 18, s: 3 }
+          { b: 21, s: 7 },
+          { b: 28, s: 4 },
+          { b: 16, s: 8 },
+          { b: 14, s: 2 }
         ].map(function (p) {
           var on = big === p.b && small === p.s;
           return '<button data-pair="' + p.b + ',' + p.s + '" style="padding:6px 10px;border-radius:8px;border:2px solid ' + (on ? '#6d28d9' : '#cbd5e1') + ';background:' + (on ? '#f3e8ff' : '#fff') + ';font-weight:700;cursor:pointer;">' + p.b + ' và ' + p.s + '</button>';

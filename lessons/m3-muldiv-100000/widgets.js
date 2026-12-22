@@ -287,7 +287,7 @@
         s += bar(x0 + 132, by, W - 132, 40, 'rest', st.a - 3 * st.b, '#fff', BS, true) + txt(x0 + 132 + (W - 132) / 2, by + 30, '…', 30, MUTED);
       } else for (i = 0; i < n; i++) s += bar(x0 + i * w, by, w, 40, 'part', st.kind === 'times' ? st.a : ans, i === 0 ? '#fde68a' : BF, i === 0 ? '#b45309' : BS);
       if (st.kind === 'times') {
-        s += txt(x0 + w / 2, by + 28, fmt(st.a), 22, '#b45309') + brace(x0, x0 + W, by - 8, true) + txt(x0 + W / 2, by - 38, Q, 30, qFill, 'q-mark');
+        s += txt(x0 + w / 2, by + 26, fmt(st.a), 18, '#b45309') + brace(x0, x0 + W, by - 8, true) + txt(x0 + W / 2, by - 38, Q, 30, qFill, 'q-mark');
         s += txt(x0 + W / 2, by + 70, n + ' × ' + fmt(st.a), 22, MUTED);
       } else if (st.kind === 'share') {
         s += brace(x0, x0 + W, by - 8, true).replace(RED, INK) + txt(x0 + W / 2, by - 38, fmt(st.a), 24, INK) + txt(x0 + w / 2, by + 30, Q, 26, qFill, 'q-mark');
@@ -315,8 +315,8 @@
 
   /* examples offered by the widget */
   var EXAMPLES = {
-    'x': [[21427, 3], [13052, 6], [16238, 4], [20000, 4]],
-    ':': [[36248, 4], [45210, 5], [17435, 4], [25619, 6]]
+    'x': [[21427, 3], [14263, 5], [18326, 4], [20000, 4]],
+    ':': [[36248, 4], [48024, 6], [17435, 4], [25619, 6]]
   };
   function invalid(op, a, d) {
     if (!(a >= 1)) return { vi: 'Số thứ nhất phải lớn hơn 0.', en: 'The first number must be more than 0.' };

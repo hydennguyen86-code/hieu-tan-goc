@@ -108,10 +108,10 @@
   /* chain 6: mental maths with round thousands */
   var picThousandsAdd = card((function () {
     var s = '';
-    for (var i = 0; i < 3; i++) s += cube(14 + i * 48, 30, 3.4, 9);
+    for (var i = 0; i < 2; i++) s += cube(62 + i * 48, 30, 3.4, 9);
     s += num(171, 66, '+', 34, MUTED);
-    for (var j = 0; j < 4; j++) s += cube(194 + j * 48, 30, 3.4, 9);
-    return s + num(200, 126, '3 000 + 4 000 = 7 000', 32, P[3].ink) + T(200, 172, '3 nghìn + 4 nghìn = 7 nghìn', '3 thousands + 4 thousands = 7 thousands', { size: 22, weight: 700, fill: INK });
+    for (var j = 0; j < 3; j++) s += cube(194 + j * 48, 30, 3.4, 9);
+    return s + num(200, 126, '2 000 + 3 000 = 5 000', 32, P[3].ink) + T(200, 172, '2 nghìn + 3 nghìn = 5 nghìn', '2 thousand + 3 thousand = 5 thousand', { size: 22, weight: 700, fill: INK });
   })(), 204);
   var picThousandsDiv = card((function () {
     var s = '';
@@ -124,10 +124,10 @@
 
   /* ---------- summary map: the four written calculations, one row each ---------- */
   var figMap = (function () {
-    var o = { cx: 120, cell: 38, size: 26 }, y = 88, rows = '';
+    var o = { cx: 118, cell: 45, size: 26 }, y = 88, rows = '';
     function row(h, inner, name, rule, color) {
       var out = '<rect x="8" y="' + y + '" width="384" height="' + h + '" rx="16" fill="#fff" stroke="' + color + '" stroke-width="3"/>' + inner(y + 6) +
-        T(322, y + h / 2 - 20, name[0], name[1], { size: 28, weight: 800, fill: color }) + T(322, y + h / 2 + 40, rule[0], rule[1], { size: 22, weight: 800, fill: INK });
+        T(312, y + h / 2 - 20, name[0], name[1], { size: 28, weight: 800, fill: color }) + T(312, y + h / 2 + 40, rule[0], rule[1], { size: 22, weight: 800, fill: INK });
       y += h + 8;
       return out;
     }
@@ -144,7 +144,7 @@
   /* key point: line up, then work right to left */
   var picKpAlign = card(calc('+', 2456, 1372, { cx: 200, y: 8, upto: 0 }) + arrow(300, 206, 100, 206, RED), 220);
 
-  /* apply: 1 250 cakes in boxes of 4 -> 312 full boxes and 2 cakes that still need a box */
+  /* apply: 2 330 cakes in boxes of 4 -> some full boxes and 2 cakes left (the number of boxes is the question a-boxes) */
   var figBoxes = card((function () {
     var s = '';
     for (var i = 0; i < 3; i++) {
@@ -153,8 +153,8 @@
     }
     s += num(272, 70, '…', 34, MUTED);
     s += '<rect class="cake-box" x="306" y="24" width="72" height="72" rx="12" fill="#fff" stroke="' + RED + '" stroke-width="3" stroke-dasharray="8 6"/>' + candy(330, 60, true) + candy(354, 60, true);
-    return s + T(130, 140, '312 hộp đầy', '312 full boxes', { size: 24, weight: 800, fill: '#b45309' }) + T(342, 140, 'còn 2', '2 left', { size: 24, weight: 800, fill: RED }) +
-      T(200, 198, '1 250 : 4 = 312 (dư 2)', '1 250 ÷ 4 = 312 remainder 2', { size: 28, weight: 800, fill: INK });
+    return s + T(130, 140, '? hộp đầy', '? full boxes', { size: 24, weight: 800, fill: '#b45309' }) + T(342, 140, 'còn 2', '2 left', { size: 24, weight: 800, fill: RED }) +
+      T(200, 198, '2 330 : 4 = ?', '2 330 ÷ 4 = ?', { size: 28, weight: 800, fill: INK });
   })(), 238);
 
   function q(vi, en) { return { vi: vi, en: en }; }
@@ -189,7 +189,7 @@
 
   KL.registerLesson({
     id: 'm3-ops-10000',
-    version: 4,
+    version: 5,
     minutes: 25,
     summary: q('Vì sao 2 456 + 1 372 ra 3 828 chứ không phải 3 728? Cùng đặt tính cộng, trừ, nhân, chia đến 10 000.', 'Why is 2 456 + 1 372 equal to 3 828 and not 3 728? Let\'s write sums in columns: add, subtract, multiply and divide up to 10 000.'),
 
@@ -331,8 +331,8 @@
           ] },
           { type: 'callout', kind: 'myth', text: q('**“1 250 : 4 = 311 (dư 6).”** Còn 6 thì chia tiếp được, vì 6 lớn hơn 4. Số dư luôn bé hơn số chia.', '**“1 250 ÷ 4 = 311 remainder 6.”** With 6 left you can divide again, because 6 is more than 4. The remainder is always less than the divisor.') },
           { type: 'chain', title: q('Tính nhẩm số tròn nghìn', 'Mental maths with whole thousands'), items: [
-            { svg: picThousandsAdd, alt: q('3 khối nghìn và 4 khối nghìn là 7 khối nghìn.', '3 thousand cubes and 4 thousand cubes make 7 thousand cubes.'),
-              text: q('3 nghìn + 4 nghìn = 7 nghìn, tức là 7 000.', '3 thousands + 4 thousands = 7 thousands, that is 7 000.') },
+            { svg: picThousandsAdd, alt: q('2 khối nghìn và 3 khối nghìn là 5 khối nghìn.', '2 thousand cubes and 3 thousand cubes make 5 thousand cubes.'),
+              text: q('2 nghìn + 3 nghìn = 5 nghìn, tức là 5 000.', '2 thousands + 3 thousands = 5 thousands, that is 5 000.') },
             { svg: picThousandsDiv, alt: q('8 khối nghìn chia thành 2 nhóm, mỗi nhóm 4 khối.', '8 thousand cubes in 2 groups, 4 cubes in each.'),
               text: q('8 nghìn chia 2 được 4 nghìn, tức là 4 000.', '8 thousands shared by 2 is 4 thousands, that is 4 000.') }
           ] },
@@ -367,7 +367,7 @@
               alt: q('Hà tính 5 231 − 1 457 ra 4 226.', 'Ha works out 5 231 − 1 457 and gets 4 226.') },
             prompt: q('Hà tính 5 231 − 1 457 = 4 226. Hà sai ở đâu?', 'Ha works out 5 231 − 1 457 = 4 226. What went wrong?'),
             options: [
-              { text: q('Hà lấy số dưới trừ số trên', 'Ha took the top digit from the bottom one'), correct: true, feedback: q('Đúng! 1 không trừ được 7 thì phải lấy 11 − 7 = 4, nhớ 1. Hà lại lấy 7 − 1 = 6.', 'Yes! 1 minus 7 does not work, so take 11 − 7 = 4 and carry 1. Ha did 7 − 1 = 6.') },
+              { text: q('Hà lấy số dưới trừ số trên', 'Ha subtracted top from bottom'), correct: true, feedback: q('Đúng! 1 không trừ được 7 thì phải lấy 11 − 7 = 4, nhớ 1. Hà lại lấy 7 − 1 = 6.', 'Yes! 1 minus 7 does not work, so take 11 − 7 = 4 and carry 1. Ha did 7 − 1 = 6.') },
               { text: q('Hà đặt tính lệch hàng', 'Ha did not line up the places'), feedback: q('Các chữ số đã thẳng cột rồi. Con nhìn hàng đơn vị xem, gặp 1 − 7, Hà đã làm gì?', 'The digits are lined up. Look at the ones: 1 − 7, what did Ha do?') },
               { text: q('Hà phải tính từ trái sang phải', 'Ha should work from left to right'), feedback: q('Phép trừ tính từ phải sang trái, vì số nhớ đi sang hàng bên trái.', 'Subtraction goes right to left, because the carry moves to the place on the left.') }
             ],
@@ -386,10 +386,10 @@
             prompt: q('Phép chia nào viết đúng, phép chia nào viết sai?', 'Which divisions are written right, and which are wrong?'),
             buckets: [ { id: 'right', label: q('Đúng', 'Right') }, { id: 'wrong', label: q('Sai', 'Wrong') } ],
             items: [
-              { text: q('2 416 : 4 = 604', '2 416 ÷ 4 = 604'), bucket: 'right', feedback: q('Thử lại: 604 × 4 = 2 416. Đúng.', 'Check: 604 × 4 = 2 416. Right.') },
-              { text: q('2 416 : 4 = 64', '2 416 ÷ 4 = 64'), bucket: 'wrong', feedback: q('Quên chữ số 0 rồi, 64 × 4 chỉ bằng 256.', 'The 0 is missing: 64 × 4 is only 256.') },
-              { text: q('1 250 : 4 = 312 (dư 2)', '1 250 ÷ 4 = 312 r 2'), bucket: 'right', feedback: q('312 × 4 + 2 = 1 250, và 2 bé hơn 4. Đúng.', '312 × 4 + 2 = 1 250, and 2 is less than 4. Right.') },
-              { text: q('1 250 : 4 = 311 (dư 6)', '1 250 ÷ 4 = 311 r 6'), bucket: 'wrong', feedback: q('Số dư 6 lớn hơn số chia 4, còn chia tiếp được.', 'The remainder 6 is more than 4, so you can divide again.') },
+              { text: q('2 832 : 4 = 708', '2 832 ÷ 4 = 708'), bucket: 'right', feedback: q('Thử lại: 708 × 4 = 2 832. Đúng.', 'Check: 708 × 4 = 2 832. Right.') },
+              { text: q('2 832 : 4 = 78', '2 832 ÷ 4 = 78'), bucket: 'wrong', feedback: q('Quên chữ số 0 rồi, 78 × 4 chỉ bằng 312.', 'The 0 is missing: 78 × 4 is only 312.') },
+              { text: q('1 450 : 4 = 362 (dư 2)', '1 450 ÷ 4 = 362 r 2'), bucket: 'right', feedback: q('362 × 4 + 2 = 1 450, và 2 bé hơn 4. Đúng.', '362 × 4 + 2 = 1 450, and 2 is less than 4. Right.') },
+              { text: q('1 450 : 4 = 361 (dư 6)', '1 450 ÷ 4 = 361 r 6'), bucket: 'wrong', feedback: q('Số dư 6 lớn hơn số chia 4, còn chia tiếp được.', 'The remainder 6 is more than 4, so you can divide again.') },
               { text: q('4 812 : 4 = 1 203', '4 812 ÷ 4 = 1 203'), bucket: 'right', feedback: q('Thử lại: 1 203 × 4 = 4 812. Đúng.', 'Check: 1 203 × 4 = 4 812. Right.') },
               { text: q('4 812 : 4 = 123', '4 812 ÷ 4 = 123'), bucket: 'wrong', feedback: q('Quên số 0 khi hạ 1 vì 1 bé hơn 4, còn 123 × 4 chỉ bằng 492.', 'The 0 is missing when 1 is brought down: 123 × 4 = 492.') }
             ],
@@ -430,13 +430,13 @@
             answer: 2000, tolerance: 0,
             commonErrors: [
               { value: 2, feedback: q('6 nghìn : 3 = 2 nghìn. Con quên chữ “nghìn” rồi, phải viết 2 000.', '6 thousands ÷ 3 = 2 thousands. You dropped the “thousands”: write 2 000.') },
-              { value: 3000, feedback: q('3 000 là 6 000 − 3 000. Đây là phép chia, không phải phép trừ.', '3 000 is 6 000 − 3 000. This is dividing, not subtracting.') }
+              { value: 3000, feedback: q('Con lấy 6 nghìn − 3 = 3 nghìn. Đây là phép chia: 6 nghìn : 3.', 'You did 6 thousand − 3 = 3 thousand. This is a division: 6 thousand ÷ 3.') }
             ],
             wrongFeedback: q('Nghĩ 6 000 là 6 nghìn, rồi chia 6 cho 3.', 'Think of 6 000 as 6 thousands, then divide 6 by 3.'),
             explain: q('6 nghìn : 3 = 2 nghìn. Vậy 6 000 : 3 = 2 000.', '6 thousands ÷ 3 = 2 thousands. So 6 000 ÷ 3 = 2 000.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối phân tích số theo hàng với cộng tròn nghìn trong phạm vi 10 000\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phân tích số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Place value</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">5 327 = 5 000 + 300 + 20 + 7</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Chữ số 5 ở hàng nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Digit 5 is in thousands place</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Cộng thêm 1 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Add 1 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">(5 + 1) nghìn → 6 327</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">(5 + 1) thousand → 6 327</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Chỉ hàng nghìn tăng thêm 1</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Only the thousands digit goes up by 1</text></g></svg>", alt: {"vi":"Nhờ biết 5 327 gồm 5 nghìn và 327, cộng thêm 1 000 chỉ làm tăng chữ số hàng nghìn từ 5 lên 6.","en":"Knowing 5 327 has 5 thousands, adding 1 000 only raises the thousands digit from 5 to 6."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối phân tích số theo hàng với cộng tròn nghìn trong phạm vi 10 000\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phân tích số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Place value</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"21\">5 327 = 5 000 + 300 + 20 + 7</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Chữ số 5 ở hàng nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Digit 5 is in thousands place</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Cộng thêm 1 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Add 1 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">(5 + 1) nghìn → 6 327</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">(5 + 1) thousand → 6 327</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Chỉ hàng nghìn tăng thêm 1</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Only the thousands digit goes up</text></g></svg>", alt: {"vi":"Nhờ biết 5 327 gồm 5 nghìn và 327, cộng thêm 1 000 chỉ làm tăng chữ số hàng nghìn từ 5 lên 6.","en":"Knowing 5 327 has 5 thousands, adding 1 000 only raises the thousands digit from 5 to 6."} },
             prompt: q('Bài trước con đã viết 5 327 = 5 000 + 300 + 20 + 7. Vậy 5 327 + 1 000 bằng bao nhiêu?', 'Last lesson you wrote 5 327 = 5 000 + 300 + 20 + 7. So what is 5 327 + 1 000?'),
             options: [
               { text: q('6 327', '6 327'), correct: true, feedback: q('Đúng! Thêm 1 nghìn thì chỉ chữ số hàng nghìn tăng thêm 1, từ 5 thành 6.', 'Yes! One more thousand only changes the thousands digit: 5 becomes 6.') },
@@ -450,8 +450,8 @@
       apply: {
         intro: q('Đi chợ, xếp bánh, đếm hàng trong kho đều cần đặt tính. Làm xong, con nhớ **thử lại** nhé.', 'Shopping, packing cakes and counting goods all need written sums. When you finish, remember to **check**.'),
         figure: { svg: figBoxes,
-          alt: q('Các hộp, mỗi hộp 4 cái bánh. 312 hộp đầy và còn 2 cái bánh lẻ.', 'Boxes with 4 cakes each. 312 full boxes and 2 cakes left over.'),
-          caption: q('2 cái bánh lẻ vẫn cần một hộp nữa.', 'The 2 leftover cakes still need one more box.') },
+          alt: q('2 330 cái bánh xếp vào hộp, mỗi hộp 4 cái: chưa biết mấy hộp đầy, còn 2 cái bánh lẻ.', '2 330 cakes packed 4 to a box: an unknown number of full boxes, and 2 cakes left over.'),
+          caption: q('Bánh lẻ có cần hộp không?', 'Do the leftover cakes need a box?') },
         questions: [
           { id: 'a-money', type: 'mcq', kind: 'real-world',
             prompt: q('Con có 10 000 đồng, mua bút hết 3 500 đồng. Con còn bao nhiêu tiền?', 'You have 10 000 dong and buy a pen for 3 500 dong. How much is left?'),
@@ -472,13 +472,13 @@
             explain: q('Lấy số tròn nghìn gần nhất: 5 000 + 2 000 = 7 000 (tổng đúng là 7 010 gói).', 'Use the nearest whole thousands: 5 000 + 2 000 = 7 000 (the exact total is 7 010 packs).') },
 
           { id: 'a-boxes', type: 'mcq', kind: 'real-world',
-            prompt: q('Có 1 250 cái bánh, xếp vào hộp, mỗi hộp 4 cái. Cần ít nhất mấy hộp để xếp hết?', '1 250 cakes go into boxes of 4. How many boxes are needed to pack them all?'),
+            prompt: q('Có 2 330 cái bánh, xếp vào hộp, mỗi hộp 4 cái. Cần ít nhất mấy hộp để xếp hết?', '2 330 cakes go into boxes of 4. How many boxes are needed to pack them all?'),
             options: [
-              { text: q('313 hộp', '313 boxes'), correct: true, feedback: q('Đúng! 312 hộp đầy, còn 2 cái nên cần thêm 1 hộp.', 'Yes! 312 full boxes, and the 2 left need one more box.') },
-              { text: q('312 hộp', '312 boxes'), feedback: q('312 hộp chỉ chứa 1 248 cái. 2 cái bánh còn lại để đâu?', '312 boxes hold only 1 248 cakes. Where do the other 2 go?') },
-              { text: q('1 246 hộp', '1 246 boxes'), feedback: q('1 246 là 1 250 − 4. Xếp mỗi hộp 4 cái là phép chia.', '1 246 is 1 250 − 4. Putting 4 in each box is a division.') }
+              { text: q('583 hộp', '583 boxes'), correct: true, feedback: q('Đúng! 582 hộp đầy, còn 2 cái nên cần thêm 1 hộp.', 'Yes! 582 full boxes, and the 2 left need one more box.') },
+              { text: q('582 hộp', '582 boxes'), feedback: q('582 hộp chỉ chứa 2 328 cái. 2 cái bánh còn lại để đâu?', '582 boxes hold only 2 328 cakes. Where do the other 2 go?') },
+              { text: q('2 326 hộp', '2 326 boxes'), feedback: q('2 326 là 2 330 − 4. Xếp mỗi hộp 4 cái là phép chia.', '2 326 is 2 330 − 4. Putting 4 in each box is a division.') }
             ],
-            explain: q('1 250 : 4 = 312 (dư 2). Bánh dư vẫn cần hộp, nên thêm 1 hộp.', '1 250 ÷ 4 = 312 remainder 2. The leftover cakes still need a box, so add 1.') },
+            explain: q('2 330 : 4 = 582 (dư 2). Bánh dư vẫn cần hộp, nên thêm 1 hộp.', '2 330 ÷ 4 = 582 remainder 2. The leftover cakes still need a box, so add 1.') },
 
           { id: 'a-factory', type: 'mcq', kind: 'real-world',
             prompt: q('Mỗi ngày tiệm bánh làm 2 106 cái bánh. 4 ngày làm được bao nhiêu cái?', 'A bakery makes 2 106 cakes a day. How many in 4 days?'),
@@ -517,8 +517,8 @@
             back: q('Không. Còn 6 thì chia tiếp được. Số dư luôn bé hơn số chia.', 'No. With 6 left you can divide again. The remainder is always less than the divisor.') },
           { id: 'check-div', front: q('Thử lại phép chia 1 250 : 4 = 312 (dư 2) thế nào?', 'How do you check 1 250 ÷ 4 = 312 remainder 2?'),
             back: q('Lấy thương nhân số chia, cộng số dư: 312 × 4 + 2 = 1 250.', 'Multiply the answer by the divisor and add the remainder: 312 × 4 + 2 = 1 250.') },
-          { id: 'mental', front: q('Nhẩm 3 000 + 4 000 thế nào cho nhanh?', 'How can you work out 3 000 + 4 000 in your head?'),
-            back: q('3 nghìn + 4 nghìn = 7 nghìn, tức là 7 000.', '3 thousands + 4 thousands = 7 thousands, that is 7 000.') },
+          { id: 'mental', front: q('Nhẩm 2 000 + 3 000 thế nào cho nhanh?', 'How can you work out 2 000 + 3 000 in your head?'),
+            back: q('2 nghìn + 3 nghìn = 5 nghìn, tức là 5 000.', '2 thousands + 3 thousands = 5 thousands, that is 5 000.') },
           { id: 'link-place', front: q('Ở bài trước con đã học 10 chục = 1 trăm. Phép cộng dùng điều đó ở đâu?', 'Last lesson: 10 tens = 1 hundred. Where does adding use that?'),
             back: q('Ở chỗ nhớ: 12 chục viết 2, nhớ 1 sang hàng trăm.', 'In carrying: 12 tens, write 2 and carry 1 to the hundreds.') }
         ]
@@ -530,7 +530,7 @@
 (function (root) { root.KL.extendLesson("m3-ops-10000", {
  "figures": {
   "p-carry": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"18\" y=\"16\" width=\"364\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"41\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">5 chục + 7 chục = 12 chục</text><text class=\"en\" x=\"200\" y=\"66\" text-anchor=\"middle\" font-size=\"19\" fill=\"#1e293b\">5 tens + 7 tens = 12 tens</text></g><rect x=\"12\" y=\"96\" width=\"116\" height=\"96\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"70\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Cột trăm</text><text class=\"en\" x=\"70\" y=\"140\" text-anchor=\"middle\" font-size=\"17\" fill=\"#9a3412\">Hundreds</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"70\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ ? trăm</text><text class=\"en\" x=\"70\" y=\"186\" text-anchor=\"middle\" font-size=\"17\" fill=\"#ea580c\">+ ? hundred</text></g><line x1=\"236\" y1=\"150\" x2=\"140\" y2=\"150\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"132,150 144,143 144,157\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"186\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">10 chục</text><text class=\"en\" x=\"186\" y=\"140\" text-anchor=\"middle\" font-size=\"17\" fill=\"#ea580c\">10 tens</text></g><rect x=\"244\" y=\"96\" width=\"144\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cột chục</text><text class=\"en\" x=\"316\" y=\"140\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">Tens</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">còn ? chục</text><text class=\"en\" x=\"316\" y=\"186\" text-anchor=\"middle\" font-size=\"17\" fill=\"#2563eb\">? tens left</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"18\" y=\"16\" width=\"364\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"41\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">5 chục + 7 chục = 12 chục</text><text class=\"en\" x=\"200\" y=\"66\" text-anchor=\"middle\" font-size=\"19\" fill=\"#1e293b\">5 tens + 7 tens = 12 tens</text></g><rect x=\"8\" y=\"96\" width=\"128\" height=\"96\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"72\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Cột trăm</text><text class=\"en\" x=\"72\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">Hundreds</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"72\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ ? trăm</text><text class=\"en\" x=\"72\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">+ ? hundred</text></g><line x1=\"236\" y1=\"150\" x2=\"148\" y2=\"150\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"140,150 152,143 152,157\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"186\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">10 chục</text><text class=\"en\" x=\"186\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">10 tens</text></g><rect x=\"244\" y=\"96\" width=\"144\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Cột chục</text><text class=\"en\" x=\"316\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Tens</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">còn ? chục</text><text class=\"en\" x=\"316\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">? tens left</text></g></svg>",
    "alt": {
     "vi": "5 chục + 7 chục = 12 chục gom 10 chục thành 1 trăm",
     "en": "5 tens + 7 tens = 12 tens regrouping 10 tens into 1 hundred"
@@ -565,10 +565,10 @@
    }
   },
   "a-boxes": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"26\" y=\"36\" width=\"348\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">312 hộp đầy + dư 2</text><text class=\"en\" x=\"200\" y=\"93\" text-anchor=\"middle\" font-size=\"19\" fill=\"#16a34a\">312 full boxes + remainder 2</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Cần ? hộp</text><text class=\"en\" x=\"200\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Need ? boxes</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"26\" y=\"36\" width=\"348\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#16a34a\">2 330 bánh, hộp 4 cái</text><text class=\"en\" x=\"200\" y=\"93\" text-anchor=\"middle\" font-size=\"19\" fill=\"#16a34a\">2 330 cakes, 4 a box</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Cần ? hộp</text><text class=\"en\" x=\"200\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Need ? boxes</text></g></svg>",
    "alt": {
-    "vi": "1 250 bánh chia hộp 4 cái được 312 hộp dư 2 cái",
-    "en": "1 250 cakes in 4-cake boxes: 312 full + 2 left"
+    "vi": "2 330 cái bánh xếp hộp 4 cái, hỏi cần mấy hộp",
+    "en": "2 330 cakes in boxes of 4, how many boxes are needed"
    }
   }
  },
@@ -599,7 +599,7 @@
  },
  "cards": {
   "align": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"46\" y=\"28\" width=\"174\" height=\"160\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"164\" y=\"36\" width=\"34\" height=\"142\" rx=\"6\" fill=\"#ffffff\"/><text x=\"192\" y=\"76\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 456</text><text x=\"192\" y=\"118\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+   52</text><line x1=\"70\" y1=\"132\" x2=\"196\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"192\" y=\"168\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 508</text><circle cx=\"296\" cy=\"72\" r=\"22\" fill=\"#16a34a\"/><polyline points=\"286.1,72 293.8,80.36 306.56,64.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thẳng cột</text><text class=\"en\" x=\"310\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Align ones</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"46\" y=\"28\" width=\"174\" height=\"160\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"192\" y=\"76\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 456</text><text x=\"192\" y=\"118\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+   52</text><line x1=\"70\" y1=\"132\" x2=\"196\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"192\" y=\"168\" text-anchor=\"end\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 508</text><circle cx=\"296\" cy=\"72\" r=\"22\" fill=\"#16a34a\"/><polyline points=\"286.1,72 293.8,80.36 306.56,64.3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Thẳng cột</text><text class=\"en\" x=\"310\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Align ones</text></g></svg>",
    "alt": {
     "vi": "Đặt tính thẳng cột đơn vị 2 456 + 52",
     "en": "Aligned vertical addition 2 456 + 52"
@@ -613,7 +613,7 @@
    }
   },
   "link-place": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"28\" y=\"44\" width=\"120\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"88\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12 chục</text><text class=\"en\" x=\"88\" y=\"111\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">12 tens</text></g><line x1=\"156\" y1=\"87\" x2=\"202\" y2=\"87\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"210,87 202,90.6 202,83.4\" fill=\"#16a34a\"/><rect x=\"218\" y=\"44\" width=\"156\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 trăm 2 chục</text><text class=\"en\" x=\"296\" y=\"111\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1e293b\">1 hundred 2 tens</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 chục = 1 trăm</text><text class=\"en\" x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">10 tens = 100</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"28\" y=\"44\" width=\"120\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"88\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">12 chục</text><text class=\"en\" x=\"88\" y=\"111\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">12 tens</text></g><line x1=\"156\" y1=\"87\" x2=\"192\" y2=\"87\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"200,87 192,90.6 192,83.4\" fill=\"#16a34a\"/><rect x=\"208\" y=\"44\" width=\"176\" height=\"86\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1 trăm 2 chục</text><text class=\"en\" x=\"296\" y=\"111\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">1 hundred 2 tens</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">10 chục = 1 trăm</text><text class=\"en\" x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">10 tens = 100</text></g></svg>",
    "alt": {
     "vi": "12 thanh chục gom thành 1 trăm 2 chục",
     "en": "12 tens regrouped into 1 hundred 2 tens"
@@ -634,7 +634,7 @@
     "en": "Check by adding: 4 450 + 2 450 = 6 900."
    },
    {
-    "vi": "Vì 6 900 ≠ 6 000 nên Khôi tính sai (đúng là 3 550).",
+    "vi": "Vì 6 900 khác 6 000 nên Khôi tính sai (đúng là 3 550).",
     "en": "Since 6 900 does not equal 6 000, Khoi is wrong (correct is 3 550)."
    }
   ],

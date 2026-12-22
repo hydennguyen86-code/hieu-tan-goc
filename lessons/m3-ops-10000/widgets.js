@@ -269,10 +269,10 @@
 
   /* examples offered by the widget (each one shows something: a carry, a borrow, a 0 in the quotient, a remainder) */
   var EXAMPLES = {
-    '+': [[2456, 1372], [3647, 1285], [4768, 2357], [2345, 52]],
+    '+': [[2456, 1372], [3647, 1285], [4768, 2357], [3216, 63]],
     '-': [[7352, 2816], [6243, 2518], [5000, 1234]],
-    'x': [[1427, 3], [1425, 4], [2106, 4]],
-    ':': [[2416, 4], [1250, 4], [3627, 3], [6369, 3]]
+    'x': [[1427, 3], [1528, 3], [1204, 5]],
+    ':': [[2416, 4], [1250, 4], [5418, 6], [6369, 3]]
   };
 
   /** Is the pair allowed in the widget (grade 3: everything stays within 10 000)? null when fine, else the reason { vi, en }. */
