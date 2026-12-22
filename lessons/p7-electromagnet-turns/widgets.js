@@ -36,6 +36,11 @@
     if (task.kind === 'ratio') {
       return Math.abs(Number(answer) - ratio(task.turns, clips(task.turns))) < 0.005;
     }
+    if (task.kind === 'compare') {
+      var ra = ratio(task.a), rb = ratio(task.b);
+      var rel = ra === rb ? 'same' : (rb === ra * 2 ? 'double' : (rb * 2 === ra ? 'half' : 'other'));
+      return answer === rel;
+    }
     if (task.kind === 'clips') {
       return Number(answer) === clips(task.turns);
     }
@@ -64,7 +69,7 @@
     var turnRow = ui.h('div', { class: 'p7et-row' });
     var turnBtns = [];
 
-    [10, 20, 30, 40, 50, 60, 70, 80].forEach(function (t) {
+    [10, 20, 40, 60, 70, 80].forEach(function (t) {
       var b = ui.h('button', {
         class: 'p7et-btn', type: 'button', 'data-turns': String(t),
         onclick: function () {
@@ -81,40 +86,44 @@
     var barWrap = ui.h('div', { class: 'p7et-bar' });
     var readout = ui.h('div', { class: 'p7et-card' });
 
-    /* Check 1: k = y/x in 10-60 range -> 0.2 */
+    /* Check 1: compare y/x at 20 and 40 turns -> equal */
     var q1Row = ui.h('div', { class: 'p7et-row' });
     var q1Msg = ui.h('div');
-    [0.2, 5, 0.5].forEach(function (val) {
+    [
+      { key: 'same', vi: 'Bằng nhau', en: 'Equal' },
+      { key: 'double', vi: 'Gấp đôi', en: 'Doubled' },
+      { key: 'half', vi: 'Giảm một nửa', en: 'Halved' }
+    ].forEach(function (opt) {
       var b = ui.h('button', {
-        class: 'p7et-btn', type: 'button', 'data-k': String(val),
+        class: 'p7et-btn', type: 'button', 'data-k': opt.key,
         onclick: function () {
-          var ok = check({ kind: 'ratio', turns: 40 }, val);
+          var ok = check({ kind: 'compare', a: 20, b: 40 }, opt.key);
           ui.clear(q1Msg);
           if (ok) {
             ctx.done('check-k');
-            q1Msg.appendChild(ui.bi({ vi: 'Đúng! k = 8 / 40 = 0,2 (tỉ số không đổi trong 10–60 vòng).', en: 'Right! k = 8 / 40 = 0.2 (constant in 10–60 turns).' }, 'span', 'p7et-ok'));
+            q1Msg.appendChild(ui.bi({ vi: 'Đúng! 4/20 và 8/40 bằng nhau: số vòng gấp đôi thì số ghim cũng gấp đôi.', en: 'Correct! 4/20 and 8/40 are equal: double the turns, double the clips.' }, 'span', 'p7et-ok'));
           } else {
-            q1Msg.appendChild(ui.bi({ vi: 'Tính k = số ghim ÷ số vòng = 8 ÷ 40.', en: 'Compute k = clips ÷ turns = 8 ÷ 40.' }, 'span', 'p7et-no'));
+            q1Msg.appendChild(ui.bi({ vi: 'Viết hai tỉ số 4/20 và 8/40 rồi rút gọn để so sánh.', en: 'Write the two ratios 4/20 and 8/40, then simplify to compare.' }, 'span', 'p7et-no'));
           }
         }
-      }, [String(val)]);
+      }, [ui.bi({ vi: opt.vi, en: opt.en })]);
       q1Row.appendChild(b);
     });
 
-    /* Check 2: clips at 50 turns -> 10 */
+    /* Check 2: clips at 35 turns -> 7 */
     var q2Row = ui.h('div', { class: 'p7et-row' });
     var q2Msg = ui.h('div');
-    [10, 12, 25].forEach(function (val) {
+    [7, 8, 175].forEach(function (val) {
       var b = ui.h('button', {
-        class: 'p7et-btn', type: 'button', 'data-c50': String(val),
+        class: 'p7et-btn', type: 'button', 'data-c35': String(val),
         onclick: function () {
-          var ok = check({ kind: 'clips', turns: 50 }, val);
+          var ok = check({ kind: 'clips', turns: 35 }, val);
           ui.clear(q2Msg);
           if (ok) {
             ctx.done('check-50');
-            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! y = 0,2 × 50 = 10 ghim giấy.', en: 'Exact! y = 0.2 × 50 = 10 paperclips.' }, 'span', 'p7et-ok'));
+            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! 35 vòng là 7 nhóm 5 vòng, mỗi nhóm 1 ghim: 7 ghim.', en: 'Exact! 35 turns is 7 groups of 5 turns, one clip each: 7 clips.' }, 'span', 'p7et-ok'));
           } else {
-            q2Msg.appendChild(ui.bi({ vi: 'Thử lại: nhân 0,2 với 50 vòng.', en: 'Try again: 0.2 × 50.' }, 'span', 'p7et-no'));
+            q2Msg.appendChild(ui.bi({ vi: 'Thử lại: cứ 5 vòng thêm 1 ghim, vậy 35 vòng được mấy ghim?', en: 'Try again: every 5 turns add 1 clip, so how many for 35 turns?' }, 'span', 'p7et-no'));
           }
         }
       }, [val + '']);
@@ -125,10 +134,10 @@
     rootEl.appendChild(turnRow);
     rootEl.appendChild(barWrap);
     rootEl.appendChild(readout);
-    rootEl.appendChild(ui.bi({ vi: '2. Trong khoảng 10–60 vòng, hệ số tỉ lệ k = y/x bằng bao nhiêu?', en: '2. In 10–60 turns, what is the ratio k = y/x?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '2. Tỉ số y/x ở 20 và 40 vòng thế nào?', en: '2. How do the ratios y/x at 20 and 40 turns compare?' }, 'div'));
     rootEl.appendChild(q1Row);
     rootEl.appendChild(q1Msg);
-    rootEl.appendChild(ui.bi({ vi: '3. Dự đoán số ghim hút được tại 50 vòng dây:', en: '3. Predict lifted paperclips at 50 turns:' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '3. Dự đoán số ghim hút được tại 35 vòng dây:', en: '3. Predict lifted paperclips at 35 turns:' }, 'div'));
     rootEl.appendChild(q2Row);
     rootEl.appendChild(q2Msg);
     host.appendChild(rootEl);
@@ -136,7 +145,6 @@
     function render() {
       turnBtns.forEach(function (it) { it.el.className = 'p7et-btn' + (it.t === turns ? ' on' : ''); });
       var c = clips(turns);
-      var r = ratio(turns, c);
       var sat = turns >= 70;
       ui.clear(barWrap);
       barWrap.appendChild(ui.h('div', {
@@ -144,8 +152,8 @@
       }, [c + '']));
       ui.clear(readout);
       readout.appendChild(ui.bi({
-        vi: turns + ' vòng → ' + c + ' ghim (giả sử) · Tỉ số y/x = ' + String(r).replace('.', ',') + (sat ? ' (Lõi sắt bắt đầu bão hoà!)' : ' (Tỉ lệ thuận k = 0,2)'),
-        en: turns + ' turns → ' + c + ' clips (assumed) · Ratio y/x = ' + r + (sat ? ' (Iron core saturating!)' : ' (Direct proportion k = 0.2)')
+        vi: turns + ' vòng → ' + c + ' ghim (giả sử) · Tỉ số y/x = ' + c + '/' + turns + (sat ? ' (Lõi sắt bắt đầu bão hoà!)' : ''),
+        en: turns + ' turns → ' + c + ' clips (assumed) · Ratio y/x = ' + c + '/' + turns + (sat ? ' (Iron core saturating!)' : '')
       }, 'strong'));
     }
 

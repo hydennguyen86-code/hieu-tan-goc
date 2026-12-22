@@ -151,16 +151,16 @@
     T(200, 250, 'Dấu √ chỉ lấy số không âm', '√ takes only the non-negative one', { size: 22, weight: 800, fill: INK }), 282);
 
   var picEst20 = (function () {
-    var top = axis(46, 356, 100, 10, 28, 1, { label: false });
-    var bot = axis(46, 356, 200, 3, 6, 1);
-    var s = T(200, 30, 'Vây √20 giữa hai số tự nhiên', 'trap √20 between whole numbers', { size: 22, weight: 800, fill: INK });
+    var top = axis(46, 356, 100, 5, 20, 1, { label: false });
+    var bot = axis(46, 356, 200, 2, 5, 1);
+    var s = T(200, 30, 'Vây √10 giữa hai số tự nhiên', 'trap √10 between whole numbers', { size: 22, weight: 800, fill: INK });
     s += top.s + bot.s;
-    s += ln(top.X(16), 100, bot.X(4), 200, MUTED, 2.5, '6 6') + ln(top.X(25), 100, bot.X(5), 200, MUTED, 2.5, '6 6');
-    s += L(top.X(16), 82, '16 = 4²', GREEN, 24) + L(top.X(25), 82, '25 = 5²', GREEN, 24);
-    s += dot(top.X(20), 100, 9, RED) + L(top.X(20), 134, '20', RED, 24);
-    s += '<rect x="' + bot.X(4) + '" y="188" width="' + (bot.X(5) - bot.X(4)) + '" height="24" rx="8" fill="' + ORANGE + '" fill-opacity="0.5"/>';
-    s += dot(bot.X(Math.sqrt(20)), 200, 8, PURPLE) + L(bot.X(Math.sqrt(20)), 180, '√20', PURPLE, 24);
-    s += L(200, 268, '16 < 20 < 25 ⇒ 4 < √20 < 5', INK, 22);
+    s += ln(top.X(9), 100, bot.X(3), 200, MUTED, 2.5, '6 6') + ln(top.X(16), 100, bot.X(4), 200, MUTED, 2.5, '6 6');
+    s += L(top.X(9), 82, '9 = 3²', GREEN, 24) + L(top.X(16), 82, '16 = 4²', GREEN, 24);
+    s += dot(top.X(10), 100, 9, RED) + L(top.X(10), 134, '10', RED, 24);
+    s += '<rect x="' + bot.X(3) + '" y="188" width="' + (bot.X(4) - bot.X(3)) + '" height="24" rx="8" fill="' + ORANGE + '" fill-opacity="0.5"/>';
+    s += dot(bot.X(Math.sqrt(10)), 200, 8, PURPLE) + L(bot.X(Math.sqrt(10)), 180, '√10', PURPLE, 24);
+    s += L(200, 268, '9 < 10 < 16 ⇒ 3 < √10 < 4', INK, 22);
     return pic(s, 284);
   })();
 
@@ -188,7 +188,7 @@
   })();
   /* apply: a 42 m² square rug next to three comparison cards (answer not highlighted) */
   var picCarpet42 = pic(
-    box(46, 48, 112, 112, '#dbeafe', BLUE, 4) + L(102, 110, 'S = 42 m²', INK, 20) + L(102, 188, '√42 m', BLUE, 20) +
+    box(40, 42, 124, 124, '#dbeafe', BLUE, 4) + L(102, 110, 'S = 42 m²', INK, 20) + L(102, 188, '√42 m', BLUE, 20) +
     box(220, 34, 150, 42, '#f0fdf4', GREEN, 10) + L(295, 62, '6² = 36', GREEN, 20) +
     '<rect x="220" y="90" width="150" height="42" rx="10" fill="#ffffff" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 5"/>' + L(295, 118, '6,5² = 42,25', MUTED, 20) +
     box(220, 146, 150, 42, '#fff7ed', ORANGE, 10) + L(295, 174, '7² = 49', ORANGE, 20), 220);
@@ -277,7 +277,7 @@
     s += box(206, 112, 180, 110, '#ffe4e6', RED) + T(296, 142, 'vô tỉ 𝕀', 'irrational I', { size: 22, weight: 800, fill: RED }) + L(296, 204, '√2; π', RED, 24);
     s += box(14, 236, 180, 104, '#f0fdf4', GREEN) + L(104, 276, '√a ≥ 0', GREEN, 24) + L(104, 318, '√9 = 3', GREEN, 24);
     s += box(206, 236, 180, 104, '#fff7ed', ORANGE) + L(296, 276, '|x| ≥ 0', '#9a3412', 24) + L(296, 318, '|−2,5| = 2,5', ORANGE, 22);
-    s += box(14, 354, 372, 110, '#fff7ed', ORANGE) + T(200, 386, 'làm tròn', 'rounding', { size: 22, weight: 800, fill: '#9a3412' }) + L(200, 446, '3,14159 ≈ 3,14', ORANGE, 24);
+    s += box(14, 354, 372, 110, '#fff7ed', ORANGE) + T(200, 386, 'làm tròn', 'rounding', { size: 22, weight: 800, fill: '#9a3412' }) + L(200, 446, '2,71828 ≈ 2,72', ORANGE, 24);
     return s + '</svg>';
   })();
 
@@ -291,11 +291,11 @@
     T(200, 244, 'chỉ lấy số không âm', 'only the non-negative one', { size: 22, weight: 700, fill: MUTED }), 276);
 
   var keyBracket = pic(
-    L(200, 66, '√20 = ?', INK, 32) +
-    box(60, 92, 130, 56, '#f0fdf4', GREEN) + L(125, 126, '4² = 16', GREEN, 26) +
-    box(210, 92, 130, 56, '#f0fdf4', GREEN) + L(275, 126, '5² = 25', GREEN, 26) +
-    L(200, 190, '16 < 20 < 25', BLUE, 28) +
-    L(200, 226, '4 < √20 < 5', PURPLE, 30) +
+    L(200, 66, '√10 = ?', INK, 32) +
+    box(60, 92, 130, 56, '#f0fdf4', GREEN) + L(125, 126, '3² = 9', GREEN, 26) +
+    box(210, 92, 130, 56, '#f0fdf4', GREEN) + L(275, 126, '4² = 16', GREEN, 26) +
+    L(200, 190, '9 < 10 < 16', BLUE, 28) +
+    L(200, 226, '3 < √10 < 4', PURPLE, 30) +
     T(200, 262, 'so bình phương, đừng đoán', 'compare squares, do not guess', { size: 22, weight: 700, fill: MUTED }), 294);
 
   var keyRound = pic(
@@ -308,7 +308,7 @@
   var keyPrec = pic(
     L(200, 60, '0,005', INK, 34) + KL.svg.arrow(200, 78, 200, 102, MUTED, 5) +
     T(200, 136, 'hàng phần trăm', 'hundredths', { size: 26, weight: 800, fill: BLUE }) +
-    L(200, 206, '3,14159 ≈ 3,14', INK, 28) +
+    L(200, 206, '2,71828 ≈ 2,72', INK, 28) +
     T(200, 244, 'nửa đơn vị của hàng', 'half a unit of the place', { size: 22, weight: 700, fill: MUTED }), 276);
 
   /* ---------- 6. APPLY figure: the weightlifting floor ---------- */
@@ -325,12 +325,12 @@
   /* =============================================================== */
   KL.registerLesson({
     id: 'm7-real',
-    version: 5,
+    version: 6,
     owner: 'Qoder-dot10',
     minutes: 38,
     summary: {
-      vi: 'Có những độ dài không viết được thành phân số. Con học số vô tỉ, căn bậc hai số học, cách vây √20 giữa 4 và 5, và cách làm tròn số.',
-      en: 'Some lengths cannot be written as fractions. You meet irrational numbers, the arithmetic square root, how to bracket √20 between 4 and 5, and how to round.'
+      vi: 'Có những độ dài không viết được thành phân số. Con học số vô tỉ, căn bậc hai số học, cách vây √10 giữa 3 và 4, và cách làm tròn số.',
+      en: 'Some lengths cannot be written as fractions. You meet irrational numbers, the arithmetic square root, how to bracket √10 between 3 and 4, and how to round.'
     },
 
     terms: [
@@ -397,7 +397,7 @@
         tasks: [
           { id: 'chia-dung', auto: true, text: { vi: 'Chọn một phép chia có thương dừng lại (dư về 0) và chia hết các chữ số, ví dụ 3 : 4 hoặc 1 : 2.', en: 'Pick a division whose quotient stops (remainder 0) and reveal all its digits, for example 3 ÷ 4 or 1 ÷ 2.' } },
           { id: 'chu-ki', auto: true, text: { vi: 'Chọn một phép chia lặp lại và bấm cho đến khi máy gạch chân chu kì, ví dụ 5 : 18 hoặc 1 : 9.', en: 'Pick a division that loops and keep tapping until the machine underlines the period, e.g. 5 ÷ 18 or 1 ÷ 9.' } },
-          { id: 'chen-giua', auto: true, text: { vi: 'Sang bảng "Kìm căn bậc hai", chọn S = 20 rồi bấm "Siết khoảng" một lần. Đọc hai số tự nhiên vây √20.', en: 'On the root bench choose A = 20 and press "Tighten" once. Read the two natural numbers that bracket √20.' } },
+          { id: 'chen-giua', auto: true, text: { vi: 'Sang bảng "Kìm căn bậc hai", chọn S = 70 rồi bấm "Siết khoảng" một lần. Đọc hai số tự nhiên vây √70.', en: 'On the root bench choose A = 70 and press "Tighten" once. Read the two natural numbers that bracket √70.' } },
           { id: 'nam-len', auto: true, text: { vi: 'Sang bảng "Làm tròn", bấm một lần để chữ số sau hàng làm tròn đúng bằng 5 và xem số nhảy lên.', en: 'On the rounding bench find a case where the digit after the place is exactly 5 and watch the number jump up.' } }
         ]
       },
@@ -436,14 +436,14 @@
               text: { vi: '√a là số KHÔNG ÂM có bình phương bằng a, thiếu một điều kiện là sai.', en: '√a is the NON-NEGATIVE number squaring to a; drop one condition and it is wrong.' } },
             { svg: picNotPM, alt: { vi: 'Hai thẻ: căn bậc hai số học của 16 bằng 4; phương trình x bình phương bằng 16 có hai nghiệm ±4.', en: 'Two cards: the arithmetic root of 16 is 4; the equation x squared equals 16 has two answers, plus or minus 4.' },
               text: { vi: '√16 chỉ bằng 4. Câu "số nào bình phương bằng 16" mới có hai đáp số ±4.', en: '√16 is just 4. Only "which numbers square to 16" has two answers, ±4.' } },
-            { svg: picEst20, alt: { vi: 'Trục trên ghi 16 và 25 với số 20 ở giữa; trục dưới ghi 4 và 5 với đoạn cam vây √20.', en: 'The top axis shows 16 and 25 with 20 between them; the bottom axis shows 4 and 5 with an orange band bracketing √20.' },
-              text: { vi: 'Vì 4² = 16 nhỏ hơn 20 và 20 nhỏ hơn 25 = 5² nên 4 < √20 < 5.', en: 'Since 4² = 16 is below 20 and 20 is below 25 = 5², we get 4 < √20 < 5.' } },
+            { svg: picEst20, alt: { vi: 'Trục trên ghi 9 và 16 với số 10 ở giữa; trục dưới ghi 3 và 4 với đoạn cam vây √10.', en: 'The top axis shows 9 and 16 with 10 between them; the bottom axis shows 3 and 4 with an orange band bracketing √10.' },
+              text: { vi: 'Vì 3² = 9 nhỏ hơn 10 và 10 nhỏ hơn 16 = 4² nên 3 < √10 < 4.', en: 'Since 3² = 9 is below 10 and 10 is below 16 = 4², we get 3 < √10 < 4.' } },
             { svg: picTiltedSq, alt: { vi: 'Lưới vuông 2 × 2 với hình vuông nghiêng nối 4 trung điểm, gồm 4 nửa ô có tổng diện tích 2 ô và cạnh √2.', en: 'A 2 × 2 grid with a tilted square joining the four midpoints, made of 4 half-squares with total area 2 and side √2.' },
               text: { vi: 'Nối trung điểm 4 cạnh hình vuông 2 × 2 được hình vuông nghiêng 4 nửa ô (2 ô), nên cạnh bằng √2.', en: 'Joining the midpoints of a 2 × 2 square makes a tilted square of 4 half-squares = 2 squares, so its side is √2.' } }
           ] },
           { type: 'callout', kind: 'myth', text: {
-            vi: '**"√4 = 2 nên mọi căn bậc hai đều ra số hữu tỉ."** Sai. 4 là số chính phương nên căn mới đẹp. √2 = 1,414213562… và √20 = 4,4721359… là số thập phân vô hạn không tuần hoàn: số vô tỉ.',
-            en: '**"√4 = 2, so every square root is rational."** Wrong. 4 is a perfect square, so its root looks tidy. √2 = 1.414213562… and √20 = 4.4721359… are non-terminating, non-recurring decimals: irrationals.' } },
+            vi: '**"√4 = 2 nên mọi căn bậc hai đều ra số hữu tỉ."** Sai. 4 là số chính phương nên căn mới đẹp. √2 = 1,414213562… và √10 = 3,1622776… là số thập phân vô hạn không tuần hoàn: số vô tỉ.',
+            en: '**"√4 = 2, so every square root is rational."** Wrong. 4 is a perfect square, so its root looks tidy. √2 = 1.414213562… and √10 = 3.1622776… are non-terminating, non-recurring decimals: irrationals.' } },
           { type: 'check', question: { id: 'c-sqrt', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Căn bậc hai số học của 25 là số nào?', en: 'Which number is the arithmetic square root of 25?' },
             options: [
@@ -501,18 +501,18 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ hộp SỐ THỰC ℝ ở giữa, năm nhánh: hữu tỉ ℚ (0,75; 0,(3)), vô tỉ 𝕀 (√2; π), √a ≥ 0 (√9 = 3), |x| ≥ 0 (|−2,5| = 2,5), làm tròn (3,14159 ≈ 3,14).', en: 'A map with REAL NUMBERS R in the middle and five branches: rational Q (0.75; 0.(3)), irrational I (√2; π), √a ≥ 0 (√9 = 3), |x| ≥ 0 (|−2.5| = 2.5), rounding (3.14159 ≈ 3.14).' }
+          alt: { vi: 'Sơ đồ hộp SỐ THỰC ℝ ở giữa, năm nhánh: hữu tỉ ℚ (0,75; 0,(3)), vô tỉ 𝕀 (√2; π), √a ≥ 0 (√9 = 3), |x| ≥ 0 (|−2,5| = 2,5), làm tròn (2,71828 ≈ 2,72).', en: 'A map with REAL NUMBERS R in the middle and five branches: rational Q (0.75; 0.(3)), irrational I (√2; π), √a ≥ 0 (√9 = 3), |x| ≥ 0 (|−2.5| = 2.5), rounding (2.71828 ≈ 2.72).' }
         },
         keyPoints: [
           { svg: keySets, alt: { vi: 'Bốn tập hợp lồng nhau ℕ, ℤ, ℚ, ℝ và tập 𝕀 rời ℚ.', en: 'The four nested sets N, Z, Q, R and the set I apart from Q.' },
             text: { vi: 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, 𝕀 ⊂ ℝ', en: 'N ⊂ Z ⊂ Q ⊂ R, I ⊂ R' } },
           { svg: keySqrt, alt: { vi: '√9 = 3, số −3 bị gạch chéo đỏ.', en: '√9 = 3 with −3 crossed out in red.' },
             text: { vi: '√9 = 3, không phải ±3', en: '√9 = 3, not ±3' } },
-          { svg: keyBracket, alt: { vi: 'Hai thẻ 4² = 16 và 5² = 25 vây số 20, kết luận 4 < √20 < 5.', en: 'Two cards 4² = 16 and 5² = 25 bracket 20, giving 4 < √20 < 5.' },
-            text: { vi: 'Vây căn: 4 < √20 < 5', en: 'Bracket: 4 < √20 < 5' } },
+          { svg: keyBracket, alt: { vi: 'Hai thẻ 3² = 9 và 4² = 16 vây số 10, kết luận 3 < √10 < 4.', en: 'Two cards 3² = 9 and 4² = 16 bracket 10, giving 3 < √10 < 4.' },
+            text: { vi: 'Vây căn: 3 < √10 < 4', en: 'Bracket: 3 < √10 < 4' } },
           { svg: keyRound, alt: { vi: '2,35 làm tròn thành 2,4 vì chữ số sau hàng bằng 5.', en: '2.35 rounds to 2.4 because the digit after the place is 5.' },
             text: { vi: 'Sau ≥ 5 thì tăng 1', en: '5 or more goes up' } },
-          { svg: keyPrec, alt: { vi: 'Độ chính xác 0,005 dẫn đến hàng phần trăm, 3,14159 thành 3,14.', en: 'Accuracy 0.005 leads to hundredths: 3.14159 becomes 3.14.' },
+          { svg: keyPrec, alt: { vi: 'Độ chính xác 0,005 dẫn đến hàng phần trăm, 2,71828 thành 2,72.', en: 'Accuracy 0.005 leads to hundredths: 2.71828 becomes 2.72.' },
             text: { vi: '0,005 ⇒ hàng phần trăm', en: '0.005 ⇒ hundredths' } }
         ],
         links: [
@@ -542,7 +542,7 @@
           { id: 'p-sqrt', type: 'mcq', kind: 'compute',
             prompt: { vi: 'Tính √36.', en: 'Compute √36.' },
             options: [
-              { text: { vi: '6', en: '6' }, correct: true, feedback: { vi: '6 ≥ 0 và 6² = 36 nên √36 = 6.', en: '6 ≥ 0 and 6² = 36, so √36 = 6.' } },
+              { text: { vi: '6', en: '6' }, correct: true, feedback: { vi: 'Vì 6 không âm và 6² = 36 nên căn bậc hai số học của 36 chính là 6.', en: 'Since 6 is non-negative and 6² = 36, the arithmetic square root of 36 is 6.' } },
               { text: { vi: '±6', en: '±6' }, feedback: { vi: 'Câu hỏi chỉ xin căn bậc hai SỐ HỌC, tức số không âm. Hai số có bình phương bằng 36 mới là ±6.', en: 'The question asks for the ARITHMETIC root, the non-negative one. Only "which numbers square to 36" gives ±6.' } },
               { text: { vi: '18', en: '18' }, feedback: { vi: '18 là 36 chia 2. Hãy tìm số mà bình phương ra 36: 18² = 324.', en: '18 is 36 halved. Look for a number whose square is 36: 18² = 324.' } },
               { text: { vi: '216', en: '216' }, feedback: { vi: '216 = 36 × 6, tức là con đã nhân thay vì khai căn. Cần số x với x² = 36.', en: '216 = 36 × 6, so you multiplied instead of taking a root. You need x with x² = 36.' } }
@@ -573,8 +573,8 @@
             prompt: { vi: 'Bạn Lan viết: √(9 + 16) = √9 + √16 = 3 + 4 = 7. Bạn Lan sai chỗ nào?', en: 'Lan writes √(9 + 16) = √9 + √16 = 3 + 4 = 7. Where is the mistake?' },
             options: [
               { text: { vi: 'Sai từ đầu: √(9 + 16) = √25 = 5', en: 'Wrong from the start: √(9 + 16) = √25 = 5' }, correct: true, feedback: { vi: 'Cộng trong căn trước: 9 + 16 = 25, căn của 25 là 5. Dấu √ không chia đều cho từng số hạng.', en: 'Add inside the root first: 9 + 16 = 25, whose root is 5. The sign √ does not split over terms.' } },
-              { text: { vi: 'Chỉ sai ở 3 + 4, vì √16 bằng ±4 nên tổng khác', en: 'Only 3 + 4 is wrong, because √16 is ±4' }, feedback: { vi: '√16 = 4 chứ không phải ±4 (căn bậc hai số học lấy số không âm). Lỗi thật nằm ở bước tách căn, trước cả phép cộng.', en: '√16 is 4, not ±4 (the arithmetic root is non-negative). The real error is splitting the root, before any addition.' } },
-              { text: { vi: 'Không sai: căn của một tổng bằng tổng các căn', en: 'Not wrong: the root of a sum is the sum of the roots' }, feedback: { vi: 'Phản ví dụ ngay: √(1 + 1) = √2 ≈ 1,414, còn √1 + √1 = 2. Hai kết quả khác nhau, nên quy tắc này không có.', en: 'A quick counterexample: √(1 + 1) = √2 ≈ 1.414 while √1 + √1 = 2. They differ, so that rule does not exist.' } }
+              { text: { vi: 'Sai ở 3 + 4 vì √16 bằng ±4', en: 'Wrong at 3 + 4 since √16 is ±4' }, feedback: { vi: '√16 = 4 chứ không phải ±4 (căn bậc hai số học lấy số không âm). Lỗi thật nằm ở bước tách căn, trước cả phép cộng.', en: '√16 is 4, not ±4 (the arithmetic root is non-negative). The real error is splitting the root, before any addition.' } },
+              { text: { vi: 'Không sai: căn tổng bằng tổng căn', en: 'Not wrong: root of sum equals sum of roots' }, feedback: { vi: 'Phản ví dụ ngay: √(1 + 1) = √2 ≈ 1,414, còn √1 + √1 = 2. Hai kết quả khác nhau, nên quy tắc này không có.', en: 'A quick counterexample: √(1 + 1) = √2 ≈ 1.414 while √1 + √1 = 2. They differ, so that rule does not exist.' } }
             ],
             explain: { vi: 'Dấu √ không tách qua phép cộng: phải cộng các số trong căn trước, rồi mới khai căn.', en: 'The sign √ does not split over addition: add the numbers inside the root first, then take the root.' } },
 
@@ -582,8 +582,8 @@
             prompt: { vi: 'Làm tròn 2,35 đến hàng phần mười được 2,4. Nếu số đó là 2,34 thì kết quả thế nào?', en: 'Rounding 2.35 to tenths gives 2.4. What happens with 2.34?' },
             options: [
               { text: { vi: 'Thành 2,3, vì 4 < 5', en: 'It becomes 2.3, because 4 < 5' }, correct: true, feedback: { vi: 'Chữ số sau hàng phần mười là 4, nhỏ hơn 5 nên chữ số 3 giữ nguyên: 2,34 ≈ 2,3.', en: 'The digit after the tenths place is 4, below 5, so the 3 stays: 2.34 ≈ 2.3.' } },
-              { text: { vi: 'Vẫn 2,4, vì 2,34 và 2,35 quá sát nhau nên kết quả giống nhau', en: 'Still 2.4, because 2.34 and 2.35 are so close' }, feedback: { vi: 'Hai số sát nhau vẫn có thể rơi vào hai ô làm tròn khác nhau. Ranh giới ngay tại 2,35: từ đó trở lên thì lên 2,4, dưới đó thì xuống 2,3.', en: 'Neighbouring numbers can still land in different rounding cells. The boundary is exactly 2.35: at or above it goes to 2.4, below it goes to 2.3.' } },
-              { text: { vi: 'Thành 2,34, vì phải giữ thêm một chữ số', en: 'It becomes 2.34, keeping one more digit' }, feedback: { vi: 'Làm tròn đến hàng phần mười thì kết quả chỉ còn MỘT chữ số thập phân. Giữ hai chữ số là làm tròn đến hàng phần trăm.', en: 'Rounding to tenths leaves ONE decimal digit. Keeping two digits would be rounding to hundredths.' } }
+              { text: { vi: 'Vẫn 2,4, vì gần 2,35', en: 'Still 2.4, close to 2.35' }, feedback: { vi: 'Hai số sát nhau vẫn có thể rơi vào hai ô làm tròn khác nhau. Ranh giới ngay tại 2,35: từ đó trở lên thì lên 2,4, dưới đó thì xuống 2,3.', en: 'Neighbouring numbers can still land in different rounding cells. The boundary is exactly 2.35: at or above it goes to 2.4, below it goes to 2.3.' } },
+              { text: { vi: 'Giữ nguyên 2,34', en: 'Keep 2.34 as written' }, feedback: { vi: 'Làm tròn đến hàng phần mười thì kết quả chỉ còn MỘT chữ số thập phân. Giữ hai chữ số là làm tròn đến hàng phần trăm.', en: 'Rounding to tenths leaves ONE decimal digit. Keeping two digits would be rounding to hundredths.' } }
             ],
             explain: { vi: 'Chỉ một chữ số quyết định: chữ số ngay sau hàng làm tròn. Bằng 5 là ngả lên.', en: 'One digit decides: the one right after the place. Exactly 5 goes up.' } },
 
@@ -642,10 +642,10 @@
           { id: 'a-line', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Bạn Nam nói điểm √2 nằm giữa 1 và 2 và gần 1 hơn. Bạn ấy nói vậy đúng chưa?', en: 'Nam says the point √2 lies between 1 and 2 and is nearer to 1. Is that right?' },
             options: [
-              { text: { vi: 'Đúng, √2 ≈ 1,414', en: 'Right, √2 ≈ 1.414' }, correct: true, feedback: { vi: '1² = 1 < 2 < 4 = 2² nên 1 < √2 < 2. Trung điểm là 1,5 mà √2 nhỏ hơn 1,5 nên nó gần 1 hơn.', en: '1² = 1 < 2 < 4 = 2² gives 1 < √2 < 2. The midpoint is 1.5 and √2 is below it, so it is nearer to 1.' } },
-              { text: { vi: 'Sai, vì 2 lớn hơn 1 nên điểm phải gần 2 hơn', en: 'Wrong: 2 is bigger than 1, so the point is nearer 2' }, feedback: { vi: 'Số lớn hơn không tự động gần hơn. Chỉ cần so với trung điểm 1,5: √2 ≈ 1,414 < 1,5 nên gần 1.', en: 'The bigger endpoint is not automatically nearer. Compare with the midpoint 1.5: √2 ≈ 1.414 < 1.5, so it is closer to 1.' } },
-              { text: { vi: 'Sai, vì √2 nằm giữa 2 và 3', en: 'Wrong, because √2 lies between 2 and 3' }, feedback: { vi: 'Nếu √2 > 2 thì bình phương phải lớn hơn 4, mà 2 nhỏ hơn 4. Vậy √2 < 2.', en: 'If √2 > 2 then its square would exceed 4, but 2 < 4. So √2 < 2.' } },
-              { text: { vi: 'Đúng, nhưng √2 gần 2 hơn', en: 'Right, but √2 is nearer to 2' }, feedback: { vi: 'Vế đầu đúng, vế sau sai. 1,414 cách 1 là 0,414 nhưng cách 2 là 0,586, nên gần 1 hơn.', en: 'The first half is right, the second is not. 1.414 is 0.414 from 1 but 0.586 from 2, so 1 is nearer.' } }
+              { text: { vi: 'Nam nói đúng: √2 ≈ 1,414', en: 'Nam is right: √2 ≈ 1.414' }, correct: true, feedback: { vi: '1² = 1 < 2 < 4 = 2² nên 1 < √2 < 2. Trung điểm là 1,5 mà √2 nhỏ hơn 1,5 nên nó gần 1 hơn.', en: '1² = 1 < 2 < 4 = 2² gives 1 < √2 < 2. The midpoint is 1.5 and √2 is below it, so it is nearer to 1.' } },
+              { text: { vi: 'Sai, vì 2 > 1 nên gần 2 hơn', en: 'Wrong, since 2 > 1 it nears 2' }, feedback: { vi: 'Số lớn hơn không tự động gần hơn. Chỉ cần so với trung điểm 1,5: √2 ≈ 1,414 < 1,5 nên gần 1.', en: 'The bigger endpoint is not automatically nearer. Compare with the midpoint 1.5: √2 ≈ 1.414 < 1.5, so it is closer to 1.' } },
+              { text: { vi: 'Sai, vì √2 nằm giữa 2 và 3', en: 'Wrong, √2 lies between 2 and 3' }, feedback: { vi: 'Nếu √2 > 2 thì bình phương phải lớn hơn 4, mà 2 nhỏ hơn 4. Vậy √2 < 2.', en: 'If √2 > 2 then its square would exceed 4, but 2 < 4. So √2 < 2.' } },
+              { text: { vi: 'Sai, √2 = 1,5 ở chính giữa', en: 'Wrong, √2 = 1.5, the midpoint' }, feedback: { vi: '1,5² = 2,25 > 2 nên √2 < 1,5, gần 1 hơn.', en: '1.5² = 2.25 > 2, so √2 < 1.5, nearer to 1.' } }
             ],
             explain: { vi: 'Vây bằng số chính phương rồi so với trung điểm để biết gần đầu nào hơn.', en: 'Bracket with perfect squares, then compare with the midpoint.' } },
 
@@ -773,7 +773,7 @@
        "vi": "Biểu diễn cạnh là √50",
        "en": "Express side as √50"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"52\" y=\"20\" width=\"96\" height=\"80\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">S = 50 m²</text><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">a = √50</text></svg>",
+      "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"260\" height=\"150\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"68\" y=\"20\" width=\"124\" height=\"84\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"130\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">S = 50 m²</text><text x=\"130\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a = √50</text></svg>",
       "alt": {
        "vi": "Hình vuông ghi diện tích S = 50 m² và cạnh a = √50.",
        "en": "Square labeled area S = 50 m² and side a = sqrt(50)."
@@ -784,7 +784,7 @@
        "vi": "Tìm gần đúng √50 ≈ 7,071",
        "en": "Approximate √50 ≈ 7.071"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"160\" height=\"72\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">√50 ≈ 7,071...</text></svg>",
+      "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"260\" height=\"150\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"32\" y=\"36\" width=\"196\" height=\"76\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"130\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">√50 ≈ 7,071...</text></svg>",
       "alt": {
        "vi": "Màn hình máy tính hiển thị √50 xấp xỉ 7,071.",
        "en": "Calculator screen displaying sqrt(50) approximately 7.071."
@@ -795,7 +795,7 @@
        "vi": "Nhân 4 tính chu vi",
        "en": "Multiply by 4 for perimeter"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"42\" width=\"172\" height=\"56\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">4 · 7,071 = 28,284</text></svg>",
+      "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"260\" height=\"150\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"44\" width=\"240\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"130\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">4 · 7,071 = 28,284</text></svg>",
       "alt": {
        "vi": "Phép nhân 4 nhân 7,071 bằng 28,284.",
        "en": "Multiplication 4 times 7.071 equals 28.284."
@@ -806,7 +806,7 @@
        "vi": "Làm tròn thành 28,3 m",
        "en": "Round result to 28.3 m"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"56\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">28,284</text><line x1=\"100\" y1=\"66\" x2=\"100\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"100,92 97.3,86 102.7,86\" fill=\"#64748b\"/><text x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">28,3 m</text></svg>",
+      "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"260\" height=\"150\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"130\" y=\"56\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">28,284</text><line x1=\"130\" y1=\"66\" x2=\"130\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"130,92 127.3,86 132.7,86\" fill=\"#64748b\"/><text x=\"130\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">28,3 m</text></svg>",
       "alt": {
        "vi": "Làm tròn 28,284 thành 28,3 m với chữ số 8 nổi bật.",
        "en": "Rounding 28.284 to 28.3 m highlighting digit 8."

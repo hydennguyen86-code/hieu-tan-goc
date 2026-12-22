@@ -5,7 +5,7 @@
  *     watches the remainder either die at 0 (hữu hạn) or come back (tuần hoàn). A remainder that returns
  *     forces every later digit to return, so the cycle is not a guess.
  *   - Kim can (sqrt): a square of area n. First the two WHOLE sides that squeeze it (4² = 16 < 20 < 25 = 5²
- *     ⇒ 4 < √20 < 5), then "Siết khoảng" halves the interval. Every point on the mini axis is placed by
+ *     ⇒ 8 < √70 < 9), then "Siết khoảng" halves the interval. Every point on the mini axis is placed by
  *     the formula (v - a) / (b - a), never by eye.
  *   - Tron (round): a zoomed axis between the two candidate multiples, the point at its exact position,
  *     and the rule read off the digit just after the rounding place (>= 5 goes up).
@@ -246,9 +246,9 @@
       { id: '5-18', p: 5, q: 18 }, { id: '1-9', p: 1, q: 9 }, { id: '7-22', p: 7, q: 22 },
       { id: '3-4', p: 3, q: 4 }, { id: '3-7', p: 3, q: 7 }, { id: '1-2', p: 1, q: 2 }
     ],
-    AREAS: [2, 3, 10, 20, 25, 99],
+    AREAS: [2, 3, 10, 64, 70, 99],
     VALUES: [
-      { id: 'pi', value: 3.14159, vi: '3,14159…', en: '3.14159…' },
+      { id: 'e', value: 2.71828, vi: '2,71828…', en: '2.71828…' },
       { id: 'big', value: 12591.27, vi: '12 591,27', en: '12 591.27' },
       { id: 'rep', value: 46.333333333333, vi: '46,333…', en: '46.333…' },
       { id: 'neg', value: -1.275345345345, vi: '−1,27(534)', en: '-1.27(534)' },
@@ -264,8 +264,8 @@
 
     var mode = 'divide';
     var dIdx = 0, dSteps = 0;                 /* divide bench: 5 : 18 */
-    var aIdx = 3, bSteps = 0;                 /* sqrt bench: areas[3] = 20 */
-    var vIdx = 0, pIdx = 5;                   /* round bench: 3,14159 -> hundredths */
+    var aIdx = 4, bSteps = 0;                 /* sqrt bench: areas[4] = 70 */
+    var vIdx = 0, pIdx = 5;                   /* round bench: 2,71828 -> hundredths */
     var hit = { term: false, cycle: false, squeeze: false, five: false };
 
     KL.ui.addStyle('m7-real',
