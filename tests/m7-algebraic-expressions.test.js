@@ -80,16 +80,18 @@ test('why checks: c-tickets, c-words, c-perim', () => {
 
 test('practice and apply: every answer recomputed', () => {
   const h = qOf('p-half');
-  assert.ok(always('(a + b) : 2', ['a', 'b'], (a, b) => (a + b) / 2));
-  assert.match(correct(h).text.vi, /\(a \+ b\) : 2/);
-  assert.equal(evalExpr('a + b : 2', { a: 4, b: 6 }), 7);
+  assert.ok(always('(m − n) : 2', ['m', 'n'], (m, n) => (m - n) / 2));
+  assert.match(correct(h).text.vi, /\(m − n\) : 2/);
+  assert.equal(evalExpr('(m − n) : 2', { m: 10, n: 4 }), 3);
+  assert.equal(evalExpr('m − n : 2', { m: 10, n: 4 }), 8);
+  assert.match(correct(h).feedback.vi, /\(10 − 4\) : 2 = 3/); assert.match(correct(h).feedback.vi, /10 − 4 : 2 = 8/);
 
-  const pu = qOf('p-price-up'), cost = (x, y) => 50000 * x + 35000 * y;
+  const pu = qOf('p-price-up'), cost = (x, y) => 55000 * x + 35000 * y;
   assert.ok(always(correct(pu).text.vi, ['x', 'y'], cost));
   pu.options.filter((o) => !o.correct).forEach((o) => assert.ok(!always(o.text.vi, ['x', 'y'], cost), o.text.vi));
 
   const pm = qOf('p-match');
-  const meaning = { 'bình phương của y, cộng thêm x': (x, y) => y * y + x, 'bình phương của tổng x và y': (x, y) => (x + y) ** 2,
+  const meaning = { 'bình phương của y, cộng thêm x': (x, y) => y * y + x, 'cộng x với y trước, rồi bình phương kết quả': (x, y) => (x + y) ** 2,
     'x cộng với tích y · y': (x, y) => x + y * y, 'tổng x + y nhân với chính nó': (x, y) => (x + y) * (x + y) };
   pm.items.forEach((it) => {
     const label = pm.buckets.find((b) => b.id === it.bucket).label.vi;
@@ -113,9 +115,9 @@ test('the hook: 2 adult tickets and 1 child ticket drawn, costs as stated', () =
   const svg = steps.hook.figure.svg;
   assert.equal((svg.match(/class="ticket adult"/g) || []).length, 2);
   assert.equal((svg.match(/class="ticket child"/g) || []).length, 1);
-  assert.equal(50000 * 2 + 30000, 130000);
+  assert.equal(55000 * 2 + 25000, 135000);
   assert.equal(80000 * 3, 240000);
-  assert.match(steps.hook.reveal.vi, /130 000/);
+  assert.match(steps.hook.reveal.vi, /135 000/);
   assert.match(steps.hook.reveal.vi, /240 000/);
 });
 
@@ -233,7 +235,7 @@ test('widget: every task reached by real presses; tickets drawn match the counts
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics 6–8 grade 7 unit 6, CC BY 4.0, idea only; nguồn mở đợt 3). */
 test('nguồn mở đợt 3: four new items in place, old items untouched, version 2', () => {
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   const p = steps.practice.questions.map((q) => q.id), a = steps.apply.questions.map((q) => q.id);
   assert.deepEqual([...p.slice(p.indexOf('p-walk'), p.indexOf('p-walk') + 3)], ['p-walk', 'm7-ae-whatif-walk', 'm7-ae-err-bracket']);
   assert.deepEqual([...a.slice(a.indexOf('a-age'), a.indexOf('a-age') + 3)], ['a-age', 'm7-ae-apply-notebook', 'm7-ae-apply-gate']);
@@ -266,4 +268,39 @@ test('nguồn mở đợt 3: pictures do not give the answer away, labels ≥ 18
   const g = qOf('m7-ae-apply-gate').figure.svg;
   assert.match(g, /width="259" height="111"/); assert.match(g, /x1="163" y1="159" x2="237"/);
   assert.equal((237 - 163) / 259, 2 / 7);
+});
+
+test('SVG (luật 91): mọi chữ trong khung đều gọn hơn khung và không hạ cỡ dưới 18', () => {
+  function checkSvgTextFitsBoxes(svg, label) {
+    const rects = [...svg.matchAll(/<rect([^>]*)>/g)].map((m) => {
+      const a = m[1], g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      return { x: g('x') || 0, y: g('y') || 0, w: g('width') || 0, h: g('height') || 0 };
+    }).filter((r) => r.w > 0 && r.h > 0);
+    for (const m of svg.matchAll(/<text([^>]*)>([^<]*)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x'), y = g('y'), fs = g('font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      if (!isEn) assert.ok(fs >= 18, label + ': font-size < 18: ' + txt);
+      if (x == null || y == null) continue;
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && r.w < 395);
+      if (!boxes.length) continue;
+      const inner = boxes.reduce((a, b) => (a.w * a.h < b.w * b.h ? a : b));
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      assert.ok(est < inner.w - 16, label + ': "' + txt + '" (' + est.toFixed(1) + ') >= box ' + inner.w + '-16');
+    }
+  }
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push([p, v.svg]);
+    for (const [k, val] of Object.entries(v)) walk(val, p + '.' + k);
+  })(lesson, ID);
+  assert.ok(svgs.length > 0);
+  svgs.forEach(([p, s]) => checkSvgTextFitsBoxes(s, p));
+  assert.throws(() => checkSvgTextFitsBoxes(
+    '<svg viewBox="0 0 200 100"><rect x="20" y="20" width="80" height="40"/><text x="60" y="45" font-size="18">Chữ siêu dài chắc chắn tràn khung</text></svg>',
+    'negative-self-test'
+  ));
 });

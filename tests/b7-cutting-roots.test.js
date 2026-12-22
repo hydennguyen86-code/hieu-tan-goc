@@ -73,8 +73,9 @@ test('b7-cutting-roots: pure model rootedPct, bestTray and check', () => {
   assert.equal(m.rootedPct(2, 20), 10);
   assert.equal(m.rootedPct(18, 25), 72);
   assert.equal(m.rootedPct(20, 40), 50);
+  assert.equal(lesson.version, 2);
   assert.equal(m.bestTray(m.TRAYS).id, 'T1');
-  assert.equal(m.bestTray([{ id: 'A', rooted: 14, total: 20 }, { id: 'B', rooted: 25, total: 50 }]).id, 'A');
+  assert.equal(m.bestTray([{ id: 'A', rooted: 14, total: 20 }, { id: 'B', rooted: 24, total: 40 }]).id, 'A');
   assert.equal(m.check({ kind: 'pct', rooted: 11, total: 20 }, 55), true);
   assert.equal(m.check({ kind: 'pct', rooted: 11, total: 20 }, 11), false);
 });
@@ -126,4 +127,37 @@ test('b7-cutting-roots: widget runs in fake DOM, SVG font-size >= 18, ticks all 
   assert.equal(done['inspect-t3'], true);
   assert.equal(done['check-pct'], true);
   assert.equal(done['check-uneven'], true);
+});
+
+test('b7-cutting-roots: SVG chữ nằm gọn trong ô chữ nhật, không hạ cỡ dưới 18 và test tự bắt lỗi tràn ô (Luật 91)', () => {
+  const checkSvg = (svg, label) => {
+    const attr = (s, k) => { const m2 = s.match(new RegExp(k + '="([\\d.]+)"')); return m2 ? Number(m2[1]) : null; };
+    const rects = [...svg.matchAll(/<rect([^>]*)>/g)].map((x) => ({
+      x: attr(x[1], 'x'), y: attr(x[1], 'y'), w: attr(x[1], 'width'), h: attr(x[1], 'height')
+    })).filter((r) => r.x !== null && r.y !== null && r.w > 0 && r.h > 0);
+    const texts = [...svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)].map((x) => ({
+      attrs: x[1], x: attr(x[1], 'x'), y: attr(x[1], 'y'), fs: attr(x[1], 'font-size') || 18,
+      str: x[2].replace(/<[^>]+>/g, '').trim()
+    })).filter((t) => t.x !== null && t.y !== null && t.str && !/class="en"/.test(t.attrs));
+    const bad = [];
+    for (const t of texts) {
+      assert.ok(t.fs >= 18, label + ': font-size < 18: ' + t.str);
+      const box = rects.filter((r) => t.x >= r.x && t.x <= r.x + r.w && t.y >= r.y && t.y <= r.y + r.h)
+        .sort((a, b) => (a.w * a.h) - (b.w * b.h))[0];
+      if (!box) continue;
+      const w = t.str.length * t.fs * 0.55;
+      if (w > box.w - 16) bad.push(label + ': "' + t.str + '" (' + Math.round(w) + ' > ' + (box.w - 16) + ')');
+    }
+    return bad;
+  };
+  const svgs = [];
+  (function walk(x, p) {
+    if (!x) return;
+    if (typeof x === 'string' && x.includes('<svg')) svgs.push([p, x]);
+    else if (typeof x === 'object') Object.entries(x).forEach(([k, v]) => walk(v, p + '.' + k));
+  })(lesson.steps, 'steps');
+  const bad = svgs.flatMap(([p, s]) => checkSvg(s, p));
+  assert.deepEqual(bad, [], 'SVG chữ tràn ô: ' + bad.join('; '));
+  const fake = '<svg viewBox="0 0 200 80"><rect x="10" y="10" width="60" height="36"/><text x="40" y="34" font-size="22">Chữ quá dài</text></svg>';
+  assert.ok(checkSvg(fake, 'fake').length > 0, 'test tự kiểm phải bắt được ô tràn chữ');
 });

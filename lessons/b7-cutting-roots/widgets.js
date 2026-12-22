@@ -107,13 +107,13 @@
       q1Row.appendChild(b);
     });
 
-    /* Task 4: Compare uneven sample sizes: A 14/20 vs B 25/50 */
+    /* Task 4: Compare uneven sample sizes: A 14/20 vs B 24/40 */
     var q2Row = ui.h('div', { class: 'b7cr-row' });
     var q2Msg = ui.h('div');
-    var uneven = [{ id: 'A', rooted: 14, total: 20 }, { id: 'B', rooted: 25, total: 50 }];
+    var uneven = [{ id: 'A', rooted: 14, total: 20 }, { id: 'B', rooted: 24, total: 40 }];
     [
       ['A', { vi: 'Tổ A (14/20)', en: 'Group A (14/20)' }],
-      ['B', { vi: 'Tổ B (25/50)', en: 'Group B (25/50)' }]
+      ['B', { vi: 'Tổ B (24/40)', en: 'Group B (24/40)' }]
     ].forEach(function (it) {
       var b = ui.h('button', {
         class: 'b7cr-btn', type: 'button', 'data-q2': it[0],
@@ -122,9 +122,9 @@
           ui.clear(q2Msg);
           if (ok) {
             ctx.done('check-uneven');
-            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! So tỉ lệ phần trăm: 70% > 50%, dù 14 < 25.', en: 'Exact! Compare percentages: 70% > 50% even though 14 < 25.' }, 'span', 'b7cr-ok'));
+            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! So tỉ lệ phần trăm: 70% > 60%, dù 14 < 24.', en: 'Exact! Compare percentages: 70% > 60% even though 14 < 24.' }, 'span', 'b7cr-ok'));
           } else {
-            q2Msg.appendChild(ui.bi({ vi: 'Không so số cành thô khi tổng số cành khác nhau (20 vs 50).', en: 'Do not compare raw counts when totals differ (20 vs 50).' }, 'span', 'b7cr-no'));
+            q2Msg.appendChild(ui.bi({ vi: 'Không so số cành thô khi tổng số cành khác nhau (20 vs 40).', en: 'Do not compare raw counts when totals differ (20 vs 40).' }, 'span', 'b7cr-no'));
           }
         }
       }, [ui.bi(it[1])]);
@@ -138,7 +138,7 @@
     rootEl.appendChild(ui.bi({ vi: '2. Khay 2 có 11/20 cành ra rễ. Tỉ lệ phần trăm là bao nhiêu?', en: '2. Tray 2 has 11/20 rooted. What is the percentage?' }, 'div'));
     rootEl.appendChild(q1Row);
     rootEl.appendChild(q1Msg);
-    rootEl.appendChild(ui.bi({ vi: '3. Tổ A ra 14/20 cành, Tổ B ra 25/50 cành. Cách nào hiệu quả hơn?', en: '3. Group A rooted 14/20, Group B rooted 25/50. Which method is more effective?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '3. Tổ A ra 14/20 cành, Tổ B ra 24/40 cành. Cách nào hiệu quả hơn?', en: '3. Group A rooted 14/20, Group B rooted 24/40. Which method is more effective?' }, 'div'));
     rootEl.appendChild(q2Row);
     rootEl.appendChild(q2Msg);
     host.appendChild(rootEl);
