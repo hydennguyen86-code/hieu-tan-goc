@@ -32,7 +32,7 @@
   /** The skill the hero is about. */
   function focusOf(p, pl) {
     if (pl.tip && pl.tip.skill && T.skill(pl.tip.skill)) return pl.tip.skill;
-    var lab = pl.lesson && KL.labs && KL.labs.get(pl.lesson);
+    var lab = pl.lesson && KL.labs && KL.labs.get(pl.lab || pl.lesson);
     if (lab) return lab.skill;
     var lesson = pl.lesson || (pl.tip && pl.tip.lesson);
     var s = lesson && T.SKILLS.filter(function (x) { return x.lesson === lesson && !x.fallback; })[0];
@@ -80,6 +80,8 @@
     var id = focusOf(p, pl), sk = id && T.skill(id);
     if (!sk) return null;
     var list = branches(id), lab = labOfSkill(sk), lid = labIdOf(lab);
+    var cross = crossOf(id, lab), crossList = null, crossBtn = null;
+    if (!list.length && !cross.length && !lab) return null;   // most skills outside grades 3 and 7 have no stated link yet: no empty card
     var detail = h('div.htg-detail', { hidden: true, 'aria-live': 'polite' });
     var opened = null, box;
     function show(btn, sid, edge) {
@@ -145,7 +147,6 @@
     var pic = KL.tranh ? KL.tranh.pick({ lesson: sk.lesson, grade: p.grade }) : null;
     var stage = h('div.htg-chain' + (pic && pic.kind === 'img' ? '.htg-chain-pic' : ''), { style: pic ? '--htg-chain:' + pic.bg : null },
       [pic && pic.kind === 'img' ? KL.tranh.el(pic) : null, chain]);
-    var cross = crossOf(id, lab), crossList = null, crossBtn = null;
     if (cross.length) {
       crossList = h('ul.htg-cross-list', { id: 'htg-cross', hidden: true }, cross.map(function (c) {
         var sub = subjectName(c.other);
@@ -161,7 +162,7 @@
       h('div.htg-card-head', null, [bi(B('Kiến thức nối với nhau', 'How ideas connect'), 'h2')]),
       bi(B('Chạm từng ý để xem vì sao chúng nối với nhau.', 'Tap an idea to see why they link.'), 'p', 'htg-muted'),
       stage,
-      list.length ? null : bi(B('Cần kiểm tra thêm: chưa có liên hệ nào có căn cứ cho kỹ năng này.', 'Needs more checking: no link with a stated reason yet.'), 'p', 'htg-muted'),
+      list.length || lab ? null : bi(B('Cần kiểm tra thêm: chưa có liên hệ nào có căn cứ cho kỹ năng này.', 'Needs more checking: no link with a stated reason yet.'), 'p', 'htg-muted'),
       crossBtn, crossList,
       detail,
       h('a.htg-link', { href: '#/map/grade/' + sk.lesson, 'data-act': 'map-open' }, bi(B('Mở bản đồ của con →', 'Open your map →')))

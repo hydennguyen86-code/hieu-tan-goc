@@ -244,7 +244,7 @@
     var home=V.home;
     V.home=function(main){
       home(main);
-      var p=KL.store.active(), hello=main.querySelector('.home-hello');
+      var p=KL.store.active(), hello=main.querySelector('.home-hello') || main.querySelector('.htg-top');   // the HTG 2.0 home has no .home-hello
       if(fam.hosted && p && hello && fam.token(p.id)){
         hello.after(h('div.row',null,ui.button({vi:'Đổi PIN của con',en:'Change my PIN'}, {
           act:'learner-change-pin',onClick:function(){changePin(main,p);}

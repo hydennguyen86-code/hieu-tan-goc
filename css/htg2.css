@@ -1,5 +1,5 @@
-/* Hiểu Tận Gốc 2.0 · "Hôm nay" (js/htg2-home.js). Only applies when html[data-ui="htg2"] (grades 3 and 7).
- * Colours from Mau-HTG-2/GIAO-CLAUDE.md: background #F6F7F2, text #153B39, buttons #105A49 (grade 3) / #174F77 (grade 7).
+/* Hiểu Tận Gốc 2.0 · "Hôm nay" (js/htg2-home.js). Only applies when html[data-ui="htg2"] (every grade).
+ * Colours from Mau-HTG-2/GIAO-CLAUDE.md: background #F6F7F2, text #153B39, buttons #105A49 (grades 1–5) / #174F77 (grades 6–9).
  * Body text ≥ 16px (rem: grade 3 has a 20px root, the larger standard of young grades is kept). Tap targets ≥ 44 × 44.
  * Phone: words, buttons, then the picture. Desktop: two columns. Words never sit on the picture.
  * The hero colour (--htg-hero) comes from the picture the library picks (js/tranh.js), set on the section. */
@@ -7,7 +7,7 @@ html[data-ui="htg2"] {
   --htg-bg: #f6f7f2; --htg-ink: #153b39; --htg-muted: #48635e; --htg-line: #e3e9df;
   --htg-go: #105a49; --htg-go-edge: #083e32; --htg-hero: #fff0ca; --htg-tag: #84520c; --htg-now: #ffda80;
 }
-html[data-ui="htg2"][data-grade="7"] { --htg-go: #174f77; --htg-go-edge: #0c3855; --htg-hero: #d9eef7; --htg-tag: #215b80; }
+html[data-ui="htg2"][data-tone="p7"] { --htg-go: #174f77; --htg-go-edge: #0c3855; --htg-hero: #d9eef7; --htg-tag: #215b80; }
 html[data-ui="htg2"]:is([data-route="home"], [data-route="explore"]) body { background: var(--htg-bg); background-image: none; color: var(--htg-ink); }
 html[data-ui="htg2"][data-route="home"] body .header { background: #f6f7f2e8; }
 

@@ -113,6 +113,12 @@ async function audit(viewport) {
       await page.waitForSelector('html[data-ready="1"]');
       const profile = page.locator('[data-profile="p' + grade + '"]:visible');
       if (await profile.count()) await profile.tap();
+      // The app starts with a grade 3 and a grade 7 profile only: without one of its own grade a lesson does not open.
+      else await page.evaluate((g) => {
+        const have = KL.store.profiles().find((p) => p.name === 'Be Thu Lop ' + g);
+        const p = have || KL.store.createProfile('Be Thu Lop ' + g, g);
+        p.unlockAll = true; KL.store.setActive(p.id); KL.store.save();
+      }, grade);
       // Use real touchscreen taps wherever the common lesson driver clicks a page selector.
       const click = page.click;
       page.click = (selector, options) => page.locator(selector).first().tap(options);

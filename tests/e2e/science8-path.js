@@ -11,8 +11,11 @@ const L = require('./lib');
     await page.click('[data-view="profile-create"] button[type="submit"]');
     await page.waitForSelector('.home');
     const child = await page.evaluate(() => KL.store.active().id);
-    assert.equal(await page.locator('[data-view="science-paths"] [data-course="sinhhoc8"]').count(), 1);
-    await page.click('[data-view="science-paths"] [data-course="sinhhoc8"] a[href="#/subject/sinhhoc8"]');
+    // the home suggests for one subject at a time: "Đổi môn" offers Sinh 8 too
+    await page.click('[data-act="htg-subject"]');
+    await page.click('#htg-courses [data-course="sinhhoc8"]');
+    await page.waitForSelector('.htg-hero[data-course="sinhhoc8"]');
+    await page.click('[data-view="courses"] a[href="#/subject/sinhhoc8"]');
     await page.waitForSelector('.course-page[data-course="sinhhoc8"]');
     assert.equal(await page.locator('[data-role="science-skills"] li').count(), 61);
     await L.assertNoHScroll(page, 'Sinh 8');
