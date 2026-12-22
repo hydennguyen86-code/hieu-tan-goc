@@ -4,7 +4,19 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card;
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var size = Math.max(18, opts.size || 18);
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var a = ' x="' + x + '" text-anchor="' + (opts.anchor || 'middle') + '"' + (opts.fill ? ' fill="' + opts.fill + '"' : '') + (opts.weight ? ' font-weight="' + opts.weight + '"' : '');
+    var two = !!en && en !== vi, enSize = Math.max(18, Math.round(size * 0.8));
+    var lines = function (s, px) { return Array.isArray(s) ? s.map(function (line, i) { return '<tspan x="' + x + '"' + (i ? ' dy="' + Math.round(px * 1.15) + '"' : '') + '>' + esc(line) + '</tspan>'; }).join('') : esc(s); };
+    var below = Array.isArray(vi) ? (vi.length - 1) * Math.round(size * 1.15) : 0;
+    var out = '<g class="bi-svg"><text' + (two ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + lines(vi, size) + '</text>';
+    if (two) out += '<text class="en"' + a + ' y="' + (y + below + Math.round(enSize * 1.18)) + '" font-size="' + enSize + '">' + lines(en, enSize) + '</text>';
+    return out + '</g>';
+  }
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
 
@@ -72,26 +84,26 @@
     B(135, 146, 'Bột đường (c)', 'Carbs (c)', 18, ORANGE) + F(323, 159, '60 g', ORANGE, 20) +
     B(135, 200, 'Chất béo (f)', 'Fat (f)', 18, RED) + F(323, 213, '16 g', RED, 20), 248);
 
-  /* Summary concept map (480 x 620) */
+  /* Summary concept map (400 x 650) */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="30" y="10" width="420" height="76" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      T(240, 42, 'NĂNG LƯỢNG BỮA ĂN', 'MEAL ENERGY FORMULA', { size: 20, weight: 800, fill: '#5b21b6' });
-    s += cell(10, 100, PURPLE) + B(122, 140, 'Biểu thức đại số', 'Algebraic expression', 18, PURPLE) +
-      F(122, 206, 'E = 4p + 4c + 9f', INK, 19) +
-      B(122, 252, 'Đơn vị: kcal', 'Unit: kcal', 18, MUTED);
-    s += cell(245, 100, RED) + B(357, 140, 'Hệ số năng lượng', 'Energy factors', 18, RED) +
-      B(357, 196, 'Đạm, đường: 4/g', 'Prot, carb: 4/g', 18, BLUE) +
-      B(357, 252, 'Chất béo: 9/g', 'Fat: 9 kcal/g', 18, RED);
-    s += cell(10, 322, GREEN) + B(122, 362, 'Tính ngược ẩn số', 'Solve for a variable', 18, GREEN) +
-      B(122, 418, 'Biết E, p, c → tìm f', 'Given E, p, c → f', 18, INK) +
-      F(122, 478, 'f = (E−4p−4c)/9', GREEN, 18);
-    s += cell(245, 322, BLUE) + B(357, 362, 'Ăn đủ & cân đối', 'Balanced nutrition', 18, BLUE) +
-      B(357, 418, 'Tuổi 12–13:', 'Ages 12–13:', 18, INK) +
-      F(357, 478, '2000–2500 kcal', BLUE, 18);
-    s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(40, 569) + B(258, 572, 'Không cộng thẳng p+c+f thành kcal', 'Never add p+c+f directly', 18, RED);
+    var s = '<svg viewBox="0 0 400 650" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="650" fill="#f8fafc"/>';
+    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="188" height="218" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+    s += '<rect x="10" y="10" width="380" height="72" rx="16" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
+      T(200, 38, 'NĂNG LƯỢNG BỮA ĂN', 'MEAL ENERGY FORMULA', { size: 19, weight: 800, fill: '#5b21b6' });
+    s += cell(8, 94, PURPLE) + B(102, 126, 'Biểu thức đại số', 'Algebraic form', 18, PURPLE) +
+      F(102, 198, 'E = 4p + 4c + 9f', INK, 18) +
+      B(102, 248, 'Đơn vị: kcal', 'Unit: kcal', 18, MUTED);
+    s += cell(204, 94, RED) + B(298, 126, 'Hệ số năng lượng', 'Energy factors', 18, RED) +
+      B(298, 186, 'Đạm, đường: 4', 'Prot, carb: 4', 18, BLUE) +
+      B(298, 248, 'Béo: 9 kcal/g', 'Fat: 9 kcal/g', 18, RED);
+    s += cell(8, 324, GREEN) + B(102, 356, 'Tính ngược ẩn số', 'Solve for fat', 18, GREEN) +
+      B(102, 416, 'Biết E, p, c → f', 'Given E,p,c → f', 18, INK) +
+      F(102, 482, 'f=(E−4p−4c)/9', GREEN, 18);
+    s += cell(204, 324, BLUE) + B(298, 356, 'Ăn đủ & cân đối', 'Balanced meal', 18, BLUE) +
+      B(298, 416, 'Tuổi 12–13:', 'Ages 12–13:', 18, INK) +
+      F(298, 482, '2000–2500 kcal', BLUE, 18);
+    s += '<rect x="10" y="556" width="380" height="80" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>' +
+      cross(22, 588) + B(216, 586, 'Không cộng thẳng p+c+f', 'Never add p+c+f directly', 18, RED);
     return s + '</svg>';
   })();
 
@@ -107,7 +119,7 @@
 
   KL.registerLesson({
     id: 'b7-meal-energy',
-    version: 1,
+    version: 2,
     minutes: 22,
     summary: {
       vi: 'Nhìn nhãn dinh dưỡng ghi số gam đạm, bột đường, chất béo, làm sao dùng một biểu thức đại số để tính ngay năng lượng bữa ăn?',
@@ -189,14 +201,14 @@
               text: { vi: 'Muốn tính giá trị của `E = 4p + 4c + 9f`, ta **thay đúng số** vào từng biến rồi nhân trước, cộng sau.', en: 'To evaluate `E = 4p + 4c + 9f`, **substitute each value**, multiply first, then add.' } }
           ] },
           { type: 'check', question: { id: 'b7me-c1', type: 'mcq',
-            prompt: { vi: 'Nếu giữ nguyên p và c, nhưng tăng chất béo f thêm 10 g thì năng lượng E tăng thêm bao nhiêu?', en: 'If p and c stay fixed while fat f increases by 10 g, how much does E increase?' },
+            prompt: { vi: 'Nếu giữ nguyên p và c, nhưng tăng chất béo f thêm 6 g thì năng lượng E tăng thêm bao nhiêu?', en: 'If p and c stay fixed while fat f increases by 6 g, how much does E increase?' },
             options: [
-              { text: { vi: '90 kcal', en: '90 kcal' }, correct: true, feedback: { vi: 'Đúng! Hệ số của f là 9, nên tăng 10 g béo làm E tăng 9 × 10 = 90 kcal.', en: 'Right! Fat has coefficient 9, so +10 g adds 9 × 10 = 90 kcal.' } },
-              { text: { vi: '40 kcal', en: '40 kcal' }, feedback: { vi: '40 kcal là mức tăng của 10 g đạm hoặc bột đường (hệ số 4), không phải chất béo.', en: '40 kcal is for +10 g protein or carbs (factor 4), not fat.' } },
-              { text: { vi: '10 kcal', en: '10 kcal' }, feedback: { vi: '10 là số gam tăng thêm; phải nhân với 9 kcal/g.', en: '10 is in grams; multiply by 9 kcal/g.' } },
-              { text: { vi: '19 kcal', en: '19 kcal' }, feedback: { vi: 'Ta nhân 9 × 10 = 90, không cộng 9 + 10.', en: 'Multiply 9 × 10 = 90, do not add 9 + 10.' } }
+              { text: { vi: '54 kcal', en: '54 kcal' }, correct: true, feedback: { vi: 'Đúng! Hệ số của f là 9, nên tăng 6 g béo làm E tăng 9 × 6 = 54 kcal.', en: 'Right! Fat has coefficient 9, so +6 g adds 9 × 6 = 54 kcal.' } },
+              { text: { vi: '24 kcal', en: '24 kcal' }, feedback: { vi: '24 kcal là mức tăng của 6 g đạm hoặc bột đường (hệ số 4), không phải chất béo.', en: '24 kcal is for +6 g protein or carbs (factor 4), not fat.' } },
+              { text: { vi: '6 kcal', en: '6 kcal' }, feedback: { vi: '6 là số gam tăng thêm; phải nhân với 9 kcal/g.', en: '6 is in grams; multiply by 9 kcal/g.' } },
+              { text: { vi: '15 kcal', en: '15 kcal' }, feedback: { vi: 'Ta nhân 9 × 6 = 54, không cộng 9 + 6.', en: 'Multiply 9 × 6 = 54, do not add 9 + 6.' } }
             ],
-            explain: { vi: 'Vì 1 g chất béo cung cấp 9 kcal nên tăng 10 g béo làm năng lượng tăng 9 × 10 = 90 kcal.', en: 'Since fat provides 9 kcal/g, adding 10 g adds 9 × 10 = 90 kcal.' } } },
+            explain: { vi: 'Vì 1 g chất béo cung cấp 9 kcal nên tăng 6 g béo làm năng lượng tăng 9 × 6 = 54 kcal.', en: 'Since fat provides 9 kcal/g, adding 6 g adds 9 × 6 = 54 kcal.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Ăn đủ và cân đối:** Nhu cầu tham khảo tuổi 12–13 khoảng **2 000–2 500 kcal/ngày** tùy giới tính và vận động (Viện Dinh dưỡng / WHO–FAO). Bữa ăn cần cân đối đạm, bột đường, béo, vitamin và chất xơ.',
             en: '**Balanced nutrition:** Reference daily energy for ages 12–13 is roughly **2,000–2,500 kcal/day** depending on sex and activity (WHO–FAO / National Institute of Nutrition). More kcal is not always better; growing bodies need balanced nutrients, vitamins, and fiber.'
@@ -205,9 +217,9 @@
             prompt: { vi: 'Vì sao không thể nói "bữa ăn càng nhiều kcal càng tốt cho sức khoẻ"?', en: 'Why is "the more kcal in a meal, the healthier" false?' },
             options: [
               { text: { vi: 'Cơ thể cần đủ và cân đối các chất', en: 'Bodies need balanced, right amounts' }, correct: true, feedback: { vi: 'Chính xác! Thừa năng lượng (nhất là từ đường, béo) hoặc thiếu đạm, vitamin đều không tốt.', en: 'Right! Excess energy or missing protein and vitamins is unhealthy.' } },
-              { text: { vi: 'Vì chất béo không sinh ra năng lượng', en: 'Because fat produces zero energy' }, feedback: { vi: 'Ngược lại, 1 g chất béo sinh tới 9 kcal.', en: 'On the contrary, 1 g of fat gives 9 kcal.' } },
-              { text: { vi: 'Vì học sinh không cần năng lượng từ thức ăn', en: 'Because students need no food energy' }, feedback: { vi: 'Học sinh đang lớn rất cần đủ năng lượng và dưỡng chất mỗi ngày.', en: 'Growing students need enough daily energy and nutrients.' } },
-              { text: { vi: 'Vì biểu thức 4p + 4c + 9f chỉ đúng khi E nhỏ', en: 'Because 4p + 4c + 9f only works for small E' }, feedback: { vi: 'Công thức đúng với mọi giá trị p, c, f không âm; vấn đề là cân đối dinh dưỡng.', en: 'The formula works for all meals; the issue is nutritional balance.' } }
+              { text: { vi: 'Chất béo không sinh ra năng lượng', en: 'Fat produces zero energy' }, feedback: { vi: 'Ngược lại, 1 g chất béo sinh tới 9 kcal.', en: 'On the contrary, 1 g of fat gives 9 kcal.' } },
+              { text: { vi: 'Học sinh không cần năng lượng từ thức ăn', en: 'Students need no food energy' }, feedback: { vi: 'Học sinh đang lớn rất cần đủ năng lượng và dưỡng chất mỗi ngày.', en: 'Growing students need enough daily energy and nutrients.' } },
+              { text: { vi: 'Biểu thức 4p + 4c + 9f chỉ đúng khi E nhỏ', en: '4p + 4c + 9f only works for small E' }, feedback: { vi: 'Công thức đúng với mọi giá trị p, c, f không âm; vấn đề là cân đối dinh dưỡng.', en: 'The formula works for all meals; the issue is nutritional balance.' } }
             ],
             explain: { vi: 'Cơ thể đang lớn cần lượng năng lượng phù hợp và cân đối giữa đạm, bột đường, béo, vitamin và chất xơ.', en: 'Growing bodies need appropriate energy balanced across protein, carbs, fat, vitamins, and fiber.' } } }
         ]
@@ -256,7 +268,7 @@
             answer: 548, tolerance: 0, unit: { vi: 'kcal', en: 'kcal' },
             commonErrors: [
               { value: 122, feedback: { vi: '122 là tổng gam p + c + f; phải nhân hệ số: 4(20) + 4(90) + 9(12) = 548.', en: '122 is total grams; multiply by 4, 4, 9 to get 548.' } },
-              { value: 488, feedback: { vi: 'Bạn nhân chất béo với 4 thay vì 9! 9 × 12 = 108, nên 80 + 360 + 108 = 548.', en: 'Fat uses factor 9, not 4: 80 + 360 + 108 = 548.' } }
+              { value: 488, feedback: { vi: 'Hệ số của chất béo là 9 kcal/g (9 × 12 = 108), nên 80 + 360 + 108 = 548.', en: 'Fat uses 9 kcal/g (9 × 12 = 108), so 80 + 360 + 108 = 548.' } }
             ],
             wrongFeedback: { vi: 'Tính từng số hạng: 4×20 = 80, 4×90 = 360, 9×12 = 108, rồi cộng lại.', en: 'Compute 4×20 = 80, 4×90 = 360, 9×12 = 108, then add.' },
             explain: { vi: 'E = 4(20) + 4(90) + 9(12) = 80 + 360 + 108 = 548 kcal.', en: 'E = 80 + 360 + 108 = 548 kcal.' } },
@@ -308,19 +320,20 @@
             answer: 416, tolerance: 0, unit: { vi: 'kcal', en: 'kcal' },
             commonErrors: [
               { value: 84, feedback: { vi: '84 là tổng gam (8 + 60 + 16); hãy dùng E = 4p + 4c + 9f.', en: '84 is total grams; use E = 4p + 4c + 9f.' } },
-              { value: 336, feedback: { vi: 'Bạn nhân 16 g béo với 4 thay vì 9; 9 × 16 = 144, tổng là 416 kcal.', en: 'Multiply 16 g fat by 9 (144), giving 416 kcal.' } }
+              { value: 336, feedback: { vi: 'Bạn nhân 16 g béo với 4 thay vì 9; tính lại 4(8) + 4(60) + 9(16) = 416 kcal.', en: 'Multiply 16 g fat by 9, not 4: 4(8) + 4(60) + 9(16) = 416 kcal.' } }
             ],
-            wrongFeedback: { vi: 'Tính 4(8) + 4(60) + 9(16) = 32 + 240 + 144.', en: 'Compute 4(8) + 4(60) + 9(16).' },
-            explain: { vi: 'E = 4(8) + 4(60) + 9(16) = 32 + 240 + 144 = 416 kcal.', en: 'E = 32 + 240 + 144 = 416 kcal.' } },
+            wrongFeedback: { vi: 'Tính lần lượt 4(8) + 4(60) + 9(16) rồi cộng ba kết quả.', en: 'Compute 4(8) + 4(60) + 9(16) and add the three terms.' },
+            explain: { vi: 'E = 4(8) + 4(60) + 9(16) = 416 kcal.', en: 'E = 4(8) + 4(60) + 9(16) = 416 kcal.' } },
 
           { id: 'b7me-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Riêng 16 g chất béo đóng góp bao nhiêu kcal trong hộp bánh này?', en: 'How many kcal come from the 16 g of fat alone in this snack box?' },
-            answer: 144, tolerance: 0, unit: { vi: 'kcal', en: 'kcal' },
+            prompt: { vi: 'Nhà sản xuất giảm chất béo từ 16 g còn 12 g (giữ nguyên p, c). E mới bằng bao nhiêu kcal?', en: 'The maker cuts fat from 16 g to 12 g (p and c unchanged). What is the new E in kcal?' },
+            answer: 380, tolerance: 0, unit: { vi: 'kcal', en: 'kcal' },
             commonErrors: [
-              { value: 64, feedback: { vi: 'Chất béo có hệ số 9 kcal/g, không phải 4: 9 × 16 = 144 kcal.', en: 'Fat is 9 kcal/g, not 4: 9 × 16 = 144 kcal.' } }
+              { value: 400, feedback: { vi: 'Bạn bớt 4 × 4 = 16 kcal; chất béo là 9 kcal/g nên phải bớt 9 × 4 = 36 kcal: 416 − 36 = 380.', en: 'You took off 4 × 4 = 16 kcal; fat is 9 kcal/g, so subtract 9 × 4 = 36: 416 − 36 = 380.' } },
+              { value: 412, feedback: { vi: 'Bạn chỉ trừ 4; 4 g béo ứng với 9 × 4 = 36 kcal: 416 − 36 = 380.', en: 'You subtracted only 4; 4 g of fat is 9 × 4 = 36 kcal: 416 − 36 = 380.' } }
             ],
-            wrongFeedback: { vi: 'Lấy 9 nhân 16.', en: 'Multiply 9 by 16.' },
-            explain: { vi: '9 × 16 = 144 kcal (hơn một phần ba tổng năng lượng hộp bánh).', en: '9 × 16 = 144 kcal (over one-third of the box\'s energy).' } },
+            wrongFeedback: { vi: 'Bớt 4 g béo thì E giảm 9 × 4 = 36 kcal.', en: 'Removing 4 g of fat lowers E by 9 × 4 = 36 kcal.' },
+            explain: { vi: 'E mới = 416 − 9 × 4 = 416 − 36 = 380 kcal (hoặc 4(8) + 4(60) + 9(12) = 32 + 240 + 108 = 380).', en: 'New E = 416 − 9 × 4 = 416 − 36 = 380 kcal (or 32 + 240 + 108 = 380).' } },
 
           { id: 'b7me-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Một bạn ăn 2 hộp bánh này (832 kcal) thay hẳn bữa trưa chính. Nhận xét nào đúng nhất?', en: 'A student eats 2 boxes of this snack (832 kcal) instead of lunch. Which comment is best?' },

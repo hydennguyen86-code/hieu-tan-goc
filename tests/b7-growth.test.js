@@ -866,7 +866,7 @@ test('lesson text numbers match the facts: 1 m, 3 weeks, 30 degrees, bean days',
 /* ================= nguồn mở đợt 3 (11/12/2026, tự soạn theo picNail, picBamboo, picFish) ================= */
 const big18 = (svg) => [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].every((f) => +f[1] >= 18);
 test('nguồn mở đợt 3: bamboo paint mark -> farther from the lower node; the picture shows only the start', () => {
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   const ids = practice.map((x) => x.id);
   assert.equal(ids[ids.indexOf('p-even-growth') + 1], 'b7-gro-whatif-bamboo-mark');
   const x = q('b7-gro-whatif-bamboo-mark');
@@ -895,7 +895,7 @@ test('nguồn mở đợt 3: tilapia pond at 5 °C is below the 5.6 °C limit of
   assert.equal(x.kind, 'real-world');
   const right = x.options.filter((o) => o.correct);
   assert.equal(right.length, 1);
-  assert.equal(right[0].text.en, 'Harvest the fish, or cover and keep the pond warm before the cold spell');
+  assert.equal(right[0].text.en, 'Harvest the fish, or cover and keep the pond warm beforehand');
   assert.ok(5 < 5.6, 'the forecast is under the lethal point');
   const s = x.figure.svg;
   // thermometer: 0 °C at y = 192, 15 px per °C
@@ -908,4 +908,49 @@ test('nguồn mở đợt 3: tilapia pond at 5 °C is below the 5.6 °C limit of
   assert.match(s, />\?</);
   assert.doesNotMatch(s, /Thu hoạch|Harvest|che chắn|cover/i, 'the picture does not give the answer');
   assert.ok(big18(s));
+});
+
+test('b7-growth: version is 6 and all SVGs satisfy Rule 91 (viewBox<=400, font-size>=18, text fits box)', () => {
+  assert.equal(lesson.version, 6);
+  function checkSvg(svg, label) {
+    const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    assert.ok(vb, label + ' has viewBox');
+    const W = +vb[1];
+    assert.ok(W <= 400, label + ' viewBox width ' + W + ' <= 400');
+    const rects = [...svg.matchAll(/<rect[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"[^>]*>/g)]
+      .map((r) => ({ x: +r[1], y: +r[2], w: +r[3], h: +r[4] }))
+      .filter((r) => r.w >= 40 && r.h >= 24 && r.w < W - 4);
+    for (const m of svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], inner = m[2];
+      const fsMatch = attrs.match(/font-size="([\d.]+)"/);
+      assert.ok(fsMatch && +fsMatch[1] >= 18, label + ' font-size >= 18: ' + m[0]);
+      const fs = +fsMatch[1];
+      const x = +(attrs.match(/x="([\d.]+)"/)?.[1] || 0);
+      const y = +(attrs.match(/y="([\d.]+)"/)?.[1] || 0);
+      const anc = attrs.match(/text-anchor="(\w+)"/)?.[1] || 'start';
+      const lines = inner.includes('<tspan')
+        ? [...inner.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1])
+        : [inner];
+      for (const line of lines) {
+        const txt = line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+        const est = txt.length * 0.55 * fs;
+        const left = anc === 'middle' ? x - est / 2 : anc === 'end' ? x - est : x;
+        const right = anc === 'middle' ? x + est / 2 : anc === 'end' ? x : x + est;
+        assert.ok(left >= 0 && right <= W, label + ' text within viewBox: "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + ']');
+        const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 10).sort((a, b) => a.w - b.w)[0];
+        if (box) {
+          assert.ok(est < box.w - 16, label + ' text fits box(' + box.w + '): "' + txt + '" est=' + est.toFixed(1));
+        }
+      }
+    }
+  }
+  const seen = new Set();
+  (function walk(o, w) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string' && !seen.has(o.svg)) { seen.add(o.svg); checkSvg(o.svg, w); }
+    Object.keys(o).forEach((k) => walk(o[k], w + '.' + k));
+  })(lesson.steps, 'steps');
+  assert.ok(seen.size >= 4, 'checked multiple SVGs');
+  // Negative self-test: overflowing label inside box must throw
+  assert.throws(() => checkSvg('<svg viewBox="0 0 400 100"><rect x="10" y="10" width="100" height="60"/><text x="60" y="45" text-anchor="middle" font-size="18">Text Qua Dai Tran Khung</text></svg>', 'neg-test'));
 });

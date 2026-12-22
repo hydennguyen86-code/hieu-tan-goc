@@ -36,10 +36,10 @@
         { id: 'sun', label: { vi: 'Quang năng (Mặt Trời)', en: 'Light energy (Sun)' } },
         { id: 'leaf', label: { vi: 'Hoá năng (trong cây)', en: 'Chemical energy (in plant)' } },
         { id: 'food', label: { vi: 'Hoá năng (trong cơm)', en: 'Chemical energy (in food)' } },
-        { id: 'run', label: { vi: 'Động năng và nhiệt năng', en: 'Kinetic and heat energy' } }
+        { id: 'run', label: { vi: 'Con chạy, người nóng lên', en: 'You run and warm up' } }
       ],
-      done: { vi: 'Đúng rồi. Quang năng biến thành hoá năng trong thức ăn, rồi thành động năng và nhiệt năng khi con chạy.',
-        en: 'Right. Light energy turns into chemical energy in food, then into kinetic and heat energy when you run.' }
+      done: { vi: 'Đúng rồi. Quang năng biến thành hoá năng trong thức ăn, rồi giúp con chạy và làm người nóng lên.',
+        en: 'Right. Light energy turns into chemical energy in food, which then helps you run and warms you up.' }
     },
     potato: {
       title: { vi: 'Cây khoai tây lớn lên', en: 'A potato plant growing' },

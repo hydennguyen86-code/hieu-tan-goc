@@ -114,7 +114,6 @@ test('model: draw.scene renders SVG content for human and plant', () => {
 
 /* Nguồn mở đợt 3 (11/12/2026): khoai tây trong tủ tối (tự soạn), trời lạnh mau đói (ý từ OpenSciEd MS v2.0 đơn vị 7.3, CC BY-NC 4.0). */
 test('nguồn mở đợt 3: dark-cupboard potato and the cold-day hunger question', () => {
-  assert.ok(lesson.version >= 4);
   const right = (q) => q.options.find((o) => o.correct).text.vi;
   const fonts = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
     if (/class="en"/.test(t[1])) return;
@@ -131,4 +130,49 @@ test('nguồn mở đợt 3: dark-cupboard potato and the cold-day hunger questi
   assert.match(right(cold), /hoá năng thành nhiệt năng/);
   assert.ok(!/Nhiệt|nhiệt/.test(textsVi(cold.figure.svg).join(' ')), 'no heat label in the picture');
   [pot, cold].forEach((q) => { assert.equal(q.options.filter((o) => o.correct).length, 1, q.id); assert.match(q.figure.svg, />\?</); fonts(q.figure.svg); });
+});
+
+test('b7-metabolism: version is 6 and all SVGs satisfy Rule 91 (viewBox<=400, font-size>=18, text fits box)', () => {
+  assert.equal(lesson.version, 6);
+  function checkSvg(svg, label) {
+    const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    assert.ok(vb, label + ' has viewBox');
+    const W = +vb[1];
+    assert.ok(W <= 400, label + ' viewBox width ' + W + ' <= 400');
+    const rects = [...svg.matchAll(/<rect[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"[^>]*>/g)]
+      .map((r) => ({ x: +r[1], y: +r[2], w: +r[3], h: +r[4] }))
+      .filter((r) => r.w >= 40 && r.h >= 24 && r.w < W - 4);
+    for (const m of svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], inner = m[2];
+      const fsMatch = attrs.match(/font-size="([\d.]+)"/);
+      assert.ok(fsMatch && +fsMatch[1] >= 18, label + ' font-size >= 18: ' + m[0]);
+      const fs = +fsMatch[1];
+      const x = +(attrs.match(/x="([\d.]+)"/)?.[1] || 0);
+      const y = +(attrs.match(/y="([\d.]+)"/)?.[1] || 0);
+      const anc = attrs.match(/text-anchor="(\w+)"/)?.[1] || 'start';
+      const lines = inner.includes('<tspan')
+        ? [...inner.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1])
+        : [inner];
+      for (const line of lines) {
+        const txt = line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+        const est = txt.length * 0.55 * fs;
+        const left = anc === 'middle' ? x - est / 2 : anc === 'end' ? x - est : x;
+        const right = anc === 'middle' ? x + est / 2 : anc === 'end' ? x : x + est;
+        assert.ok(left >= 0 && right <= W, label + ' text within viewBox: "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + ']');
+        const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 10).sort((a, b) => a.w - b.w)[0];
+        if (box) {
+          assert.ok(est < box.w - 16, label + ' text fits box(' + box.w + '): "' + txt + '" est=' + est.toFixed(1));
+        }
+      }
+    }
+  }
+  const seen = new Set();
+  (function walk(o, w) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string' && !seen.has(o.svg)) { seen.add(o.svg); checkSvg(o.svg, w); }
+    Object.keys(o).forEach((k) => walk(o[k], w + '.' + k));
+  })(lesson.steps, 'steps');
+  assert.ok(seen.size >= 4, 'checked multiple SVGs');
+  // Negative self-test: overflowing label inside box must throw
+  assert.throws(() => checkSvg('<svg viewBox="0 0 400 100"><rect x="10" y="10" width="100" height="60"/><text x="60" y="45" text-anchor="middle" font-size="18">Text Qua Dai Tran Khung</text></svg>', 'neg-test'));
 });

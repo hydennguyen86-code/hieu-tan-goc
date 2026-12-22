@@ -6,7 +6,19 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var size = Math.max(18, opts.size || 18);
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var a = ' x="' + x + '" text-anchor="' + (opts.anchor || 'middle') + '"' + (opts.fill ? ' fill="' + opts.fill + '"' : '') + (opts.weight ? ' font-weight="' + opts.weight + '"' : '');
+    var two = !!en && en !== vi, enSize = Math.max(18, Math.round(size * 0.8));
+    var lines = function (s, px) { return Array.isArray(s) ? s.map(function (line, i) { return '<tspan x="' + x + '"' + (i ? ' dy="' + Math.round(px * 1.15) + '"' : '') + '>' + esc(line) + '</tspan>'; }).join('') : esc(s); };
+    var below = Array.isArray(vi) ? (vi.length - 1) * Math.round(size * 1.15) : 0;
+    var out = '<g class="bi-svg"><text' + (two ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + lines(vi, size) + '</text>';
+    if (two) out += '<text class="en"' + a + ' y="' + (y + below + Math.round(enSize * 1.18)) + '" font-size="' + enSize + '">' + lines(en, enSize) + '</text>';
+    return out + '</g>';
+  }
   var M = KL.widgets['b7-growth/nursery'].model, D = M.draw;
   var INK = '#1e293b', MUTED = '#64748b', TEAL = '#0f766e', GREEN = '#15803d', RED = '#dc2626', ORANGE = '#c2410c', BLUE = '#2563eb',
     PURPLE = '#7c3aed', AMBER = '#b45309', BROWN = '#92400e';
@@ -54,7 +66,7 @@
       var y = GROUND - M_PX;   // the nail is still 1 m up, now on the right side of the trunk so the bracket fits
       s += '<rect x="287" y="' + (y - 2) + '" width="20" height="4" fill="#64748b"/><rect x="305" y="' + (y - 7) + '" width="4" height="14" rx="1.5" fill="#334155"/>' +
         '<path d="M314,' + y + ' L320,' + y + ' L320,' + GROUND + ' L314,' + GROUND + '" fill="none" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-        lab(326, y + 4, 'vẫn 1 m', 'still 1 m', GREEN, 18, 'start');
+        lab(394, y - 16, 'vẫn 1 m', 'still 1 m', GREEN, 18, 'end');
     } else s += T(338, 176, '?', '?', { size: 44, weight: 800, fill: PURPLE });
     return pic(s, 246);
   }
@@ -85,7 +97,7 @@
       cell(220, 84, 30) + cell(252, 84, 30) + cell(220, 116, 30) + cell(252, 116, 30) + D.arrow(276, 100, 296, 100, MUTED, 3.5) +
       cell(324, 76, 44) + cell(370, 76, 44) + cell(324, 124, 44) + cell(370, 124, 44);
     s += '<path d="M24,160 L274,160" stroke="' + BLUE + '" stroke-width="3"/>' + lab(150, 186, 'tăng số lượng', 'more cells', BLUE, 18) +
-      '<path d="M302,160 L392,160" stroke="' + ORANGE + '" stroke-width="3"/>' + lab(347, 186, 'to ra', 'bigger cells', ORANGE, 18);
+      '<path d="M302,160 L392,160" stroke="' + ORANGE + '" stroke-width="3"/>' + lab(336, 186, 'to ra', 'bigger cells', ORANGE, 18);
     return pic(s, 216);
   })();
 
@@ -103,7 +115,7 @@
     s += D.plant({ x: xs[2], y: SOIL, cm: 18, px: 7, pairs: 4, leafScale: 0.62, flowers: true });
     s += D.plant({ x: xs[3], y: SOIL, cm: 21, px: 7, pairs: 5, leafScale: 0.62, flowers: true, pods: true });
     [[78, 112], [176, 212], [276, 310]].forEach(function (a) { s += D.arrow(a[0], 120, a[1], 120, MUTED, 3.5); });
-    s += lab(xs[0], 220, 'hạt nảy mầm', 'sprouting', INK, 18) + lab(xs[1], 220, 'cây con', 'seedling', INK, 18) +
+    s += lab(58, 220, 'hạt nảy mầm', 'sprouting', INK, 18) + lab(xs[1], 220, 'cây con', 'seedling', INK, 18) +
       lab(xs[2], 220, 'ra hoa', 'flowers', PURPLE, 18) + lab(xs[3], 220, 'tạo quả', 'pods', GREEN, 18);
     return pic(s, 248);
   })();
@@ -155,7 +167,7 @@
     [0, 180, 270].forEach(function (d) { var p = D.up(cx, cy, 92, d), q = D.up(cx, cy, 116, d); s += D.arrow(p.x, p.y, q.x, q.y, GREEN, 4); });
     var ph = D.up(cx, cy, 82, 55), cb = D.up(cx, cy, 69, 90), xy = D.up(cx, cy, 40, 125);
     s += line(ph.x.toFixed(1), ph.y.toFixed(1), 236, 62, INK, 2) + lab(242, 68, 'mạch rây', 'phloem', ORANGE, 18, 'start');
-    s += line(cb.x.toFixed(1), cb.y.toFixed(1), 236, 124, INK, 2) + lab(242, 130, 'mô phân sinh bên', 'lateral meristem', GREEN, 18, 'start');
+    s += line(cb.x.toFixed(1), cb.y.toFixed(1), 230, 124, INK, 2) + lab(236, 130, 'mô phân sinh bên', 'lateral meristem', GREEN, 18, 'start');
     s += line(xy.x.toFixed(1), xy.y.toFixed(1), 236, 186, INK, 2) + lab(242, 192, 'mạch gỗ', 'xylem', AMBER, 18, 'start');
     return pic(s, 250);
   })();
@@ -194,7 +206,7 @@
     // labels for the taller stem (nodes at y = 168, 122, 76): node, internode, intercalary meristem
     s += line(206, 168, 236, 186, INK, 2) + lab(242, 192, 'mắt', 'node', INK, 18, 'start');
     s += '<path d="M208,122 L216,122 L216,76 L208,76" fill="none" stroke="' + BLUE + '" stroke-width="2.5"/>' + lab(224, 104, 'lóng', 'internode', BLUE, 18, 'start');
-    s += line(203, 72, 252, 50, AMBER, 2) + lab(316, 34, 'mô phân sinh lóng', 'intercalary meristem', AMBER, 18);
+    s += line(203, 72, 252, 50, AMBER, 2) + lab(296, 34, 'mô phân sinh lóng', 'intercalary meristem', AMBER, 18);
     return pic(s, 262);
   })();
 
@@ -211,8 +223,8 @@
     out += lab(cx - r - rr - 6, cy + 4, L.vi[3], L.en[3], c[3] || INK, 18, 'end');
     return out;
   }
-  var picButterfly = pic(cycleArt('butterfly', 188, 170, 84, 0.78), 340);
-  var picFrog = pic(cycleArt('frog', 188, 170, 84, 0.78), 340);
+  var picButterfly = pic(cycleArt('butterfly', 204, 170, 72, 0.72), 340);
+  var picFrog = pic(cycleArt('frog', 204, 170, 72, 0.72), 340);
 
   var picHuman = (function () {
     var s = '<path d="M16,196 L384,196" stroke="#a8a29e" stroke-width="3"/>';
@@ -361,7 +373,7 @@
     [[70, 66], [96, 52], [124, 62], [62, 96], [88, 84], [114, 88], [138, 96], [76, 118], [102, 112], [128, 122], [146, 74], [56, 76]].forEach(function (p) {
       s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#fb923c" stroke="#c2410c" stroke-width="1.8"/>';
     });
-    s += lab(100, 226, 'kích thích: nhiều quả', 'stimulant: more fruit', ORANGE, 18);
+    s += lab(108, 222, 'kích thích: nhiều quả', 'stimulant: more fruit', ORANGE, 18);
     // garlic bulbs, no sprouts
     function garlic(x, y) {
       return '<path d="M' + x + ',' + (y - 34) + ' C' + (x + 6) + ',' + (y - 20) + ' ' + (x + 30) + ',' + (y - 12) + ' ' + (x + 26) + ',' + (y + 8) + ' C' + (x + 22) + ',' + (y + 26) + ' ' + (x - 22) + ',' + (y + 26) + ' ' + (x - 26) + ',' + (y + 8) +
@@ -369,8 +381,8 @@
         '<path d="M' + x + ',' + (y - 30) + ' L' + x + ',' + (y + 22) + ' M' + (x - 12) + ',' + (y - 14) + ' Q' + (x - 16) + ',' + (y + 6) + ' ' + (x - 10) + ',' + (y + 20) + ' M' + (x + 12) + ',' + (y - 14) + ' Q' + (x + 16) + ',' + (y + 6) + ' ' + (x + 10) + ',' + (y + 20) + '" fill="none" stroke="#d6d3d1" stroke-width="1.8"/>';
     }
     s += garlic(252, 142) + garlic(300, 128) + garlic(348, 142);
-    s += lab(300, 226, 'ức chế: không nảy mầm', 'inhibitor: no sprouting', BLUE, 18);
-    return pic(s, 254);
+    s += lab(282, 258, 'ức chế: không nảy mầm', 'inhibitor: no sprouting', BLUE, 18);
+    return pic(s, 294);
   })();
 
   var picCoop = (function () {
@@ -388,14 +400,14 @@
   })();
 
   var picMosquito = (function () {
-    var cx = 190, cy = 170, r = 84, out = cycleArt('mosquito', cx, cy, r, 0.78, [INK, RED, INK, INK]);
+    var cx = 204, cy = 170, r = 72, out = cycleArt('mosquito', cx, cy, r, 0.72, [INK, RED, INK, INK]);
     // a red cut mark on the arrow from the wriggler to the tumbler (between 90 and 180 degrees)
     var c = D.up(cx, cy, r, 135);
     out += '<path d="M' + (c.x - 13).toFixed(1) + ',' + (c.y - 13).toFixed(1) + ' L' + (c.x + 13).toFixed(1) + ',' + (c.y + 13).toFixed(1) + ' M' + (c.x + 13).toFixed(1) + ',' + (c.y - 13).toFixed(1) + ' L' + (c.x - 13).toFixed(1) + ',' + (c.y + 13).toFixed(1) + '" stroke="' + RED + '" stroke-width="6" stroke-linecap="round"/>';
     // bottom right: a jar tipped over, emptying its still water
     out += '<g transform="rotate(-75 352 262)"><path d="M334,236 Q330,276 340,290 L364,290 Q374,276 370,236 Z" fill="#a8a29e" stroke="#57534e" stroke-width="3"/><rect x="336" y="228" width="32" height="10" rx="4" fill="#78716c"/></g>' +
       '<path d="M324,252 Q306,262 310,288 Q326,296 342,290" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="2"/>' +
-      lab(334, 318, 'đổ nước đọng', 'empty still water', BLUE, 18);
+      lab(310, 318, 'đổ nước đọng', 'empty still water', BLUE, 18);
     return pic(out, 340);
   })();
 
@@ -438,7 +450,7 @@
 
   KL.registerLesson({
     id: 'b7-growth',
-    version: 5,
+    version: 6,
     minutes: 40,
     summary: q('Đóng một cái đinh vào thân cây, cách đất 1 m. Nhiều năm sau cây cao gấp đôi. Cái đinh có bị đẩy lên 2 m không?',
       'Hammer a nail into a tree trunk 1 m above the ground. Years later the tree is twice as tall. Has the nail been lifted to 2 m?'),
@@ -480,10 +492,10 @@
         figure: { svg: picHook, alt: q('Bên trái: cây xoài non cao 3 m, cái đinh đóng ở độ cao 1 m. Bên phải: vài năm sau cây cao 6 m, thân to hơn, có dấu hỏi.', 'Left: a young mango tree 3 m tall with a nail at 1 m. Right: years later the tree is 6 m tall with a thicker trunk, and a question mark.') },
         prompt: q('Lúc này cái đinh cách mặt đất bao nhiêu?', 'How high above the ground is the nail now?'),
         options: [
-          { text: q('Vẫn khoảng 1 m', 'Still about 1 m') },
-          { text: q('Khoảng 2 m, vì cây cao gấp đôi', 'About 2 m, as the tree doubled') },
+          { text: q('Vẫn khoảng 1 m như cũ', 'Still about 1 m, unchanged') },
+          { text: q('Khoảng 2 m vì cây gấp đôi', 'About 2 m, tree doubled') },
           { text: q('Hơn 1 m một chút', 'A little more than 1 m') },
-          { text: q('Thấp hơn 1 m, vì cây lún xuống', 'Below 1 m, as the tree sinks') }
+          { text: q('Thấp hơn 1 m vì cây lún', 'Below 1 m, tree sank') }
         ],
         answer: 0,
         reveal: q('Cái đinh vẫn ở khoảng 1 m. Thân cây không dài ra đều ở mọi chỗ. Cây chỉ dài thêm ở **đỉnh** ngọn và đỉnh rễ, nhờ **mô phân sinh đỉnh**. Phần thân bên dưới chỉ **to ra** nhờ mô phân sinh bên.',
@@ -522,7 +534,7 @@
           { type: 'check', question: { id: 'c-develop', type: 'mcq', kind: 'explain',
             prompt: q('Việc nào cho thấy cây cam đang **phát triển**, chứ không chỉ sinh trưởng?', 'Which change shows an orange tree is **developing**, not just growing?'),
             options: [
-              { text: q('Cây ra những bông hoa đầu tiên', 'It opens its first flowers'), correct: true,
+              { text: q('Cây ra những bông hoa đầu tiên', 'It opens its very first flowers'), correct: true,
                 feedback: q('Hoa là cơ quan mới do tế bào phân hoá tạo thành. Đó là dấu hiệu phát triển.', 'A flower is a new organ made by cells that have differentiated. That is a sign of development.') },
               { text: q('Thân cây to thêm và nặng hơn trước', 'Its trunk gets wider and heavier'),
                 feedback: q('Thân to thêm chỉ là tăng kích thước, tức là sinh trưởng. Chưa có cơ quan mới nào.', 'A wider trunk is only an increase in size, which is growth. No new organ has appeared.') },
@@ -574,7 +586,7 @@
             { svg: picWater, alt: q('Ba chậu đậu sau 3 tuần: thiếu nước thì cây héo rũ; vừa đủ thì cây cao, ra hoa; ngập úng thì cây thấp, lá vàng.', 'Three bean pots after 3 weeks: too little water, the plant wilts; just right, it is tall and flowering; flooded, it is short with yellow leaves.'),
               text: q('Nước tham gia trao đổi chất. Thiếu nước cây héo, nhưng ngập úng thì rễ thiếu oxygen, cây cũng chậm lớn.', 'Water takes part in metabolism. Too little and the plant wilts, but when flooded the roots lack oxygen and growth slows too.') },
             { svg: picLight, alt: q('Hai chậu đậu sau 3 tuần: chậu thiếu sáng thân dài nhưng mảnh, lá nhỏ và nhạt màu; chậu đủ sáng cây xanh, khoẻ, ra hoa.', 'Two bean pots after 3 weeks. Too dim: a long but thin stem with small pale leaves. Enough light: a green, sturdy plant with flowers.'),
-              text: q('Thiếu sáng, cây vươn dài nhưng yếu. Ở người và động vật, nắng nhẹ giúp tạo vitamin D cho xương chắc.', 'In dim light a plant stretches but stays weak. In people and animals, gentle sunlight helps make vitamin D for strong bones.') },
+              text: q('Thiếu sáng, cây vươn dài nhưng thân mảnh, lá nhạt màu. Đủ sáng, cây xanh khoẻ và ra hoa.', 'In dim light a plant stretches but stays thin and pale. With enough light, it stays sturdy, green and flowers.') },
             { svg: picNutrient, alt: q('Ba chậu đậu: không bón phân thì cây nhỏ, lá vàng; bón vừa đủ thì cây cao, ra hoa; bón quá nhiều thì lá cháy, cây nhỏ.', 'Three bean pots: no fertiliser, a small plant with yellow leaves; just enough, a tall plant with flowers; too much, scorched leaves and a small plant.'),
               text: q('Thiếu chất dinh dưỡng, nhất là nitrogen, cây chậm lớn. Thừa chất dinh dưỡng cũng có hại.', 'Without enough nutrients, especially nitrogen, a plant grows slowly. Too many nutrients also do harm.') }
           ] },
@@ -596,9 +608,9 @@
             options: [
               { text: q('Bọ gậy, vì chúng tập trung ở nước đọng', 'Wrigglers: they gather in still water'), correct: true,
                 feedback: q('Bọ gậy không bay được, chỉ sống trong nước đọng. Đổ nước, thả cá ăn bọ gậy là diệt được cả đàn.', 'Wrigglers cannot fly and live only in still water. Emptying it, or keeping fish that eat them, kills a whole batch.') },
-              { text: q('Muỗi trưởng thành, vì chúng đốt người', 'Adults, because they bite people'),
+              { text: q('Muỗi trưởng thành, vì chúng đốt người', 'Adult mosquitoes, because they bite'),
                 feedback: q('Muỗi trưởng thành bay khắp nơi, rất khó diệt hết. Diệt ở giai đoạn trong nước dễ hơn nhiều.', 'Adult mosquitoes fly everywhere and are hard to wipe out. The water stages are far easier to target.') },
-              { text: q('Giai đoạn nào cũng khó như nhau', 'Every stage is equally hard'),
+              { text: q('Giai đoạn nào cũng khó diệt như nhau', 'Every stage is equally hard to kill'),
                 feedback: q('Không như nhau. Ba giai đoạn đầu chỉ sống trong vũng nước nhỏ nên dễ tiêu diệt nhất.', 'Not equal. The first three stages are trapped in small pools of water, so they are the easiest to reach.') }
             ],
             explain: q('Hiểu vòng đời sinh vật gây hại, ta chọn được giai đoạn dễ xử lí nhất để phòng trừ.', 'Knowing a pest\'s life cycle lets us pick the stage that is easiest to tackle.') } },
@@ -673,11 +685,11 @@
           { id: 'p-even-growth', type: 'mcq', kind: 'find-error',
             prompt: q('Lan nói: “Cây lớn đều ở mọi chỗ, nên vài năm nữa chiếc xích đu buộc ở cành thấp sẽ lên cao hơn.” Lan sai ở đâu?', 'Lan says: “A tree grows evenly everywhere, so in a few years the swing tied to a low branch will be lifted higher.” Where is Lan wrong?'),
             options: [
-              { text: q('Thân chỉ dài ở ngọn, cành thấp vẫn ở chỗ cũ', 'Stems lengthen only at the tip; low branches stay put'), correct: true,
+              { text: q('Thân chỉ dài ở ngọn, cành thấp giữ nguyên', 'Stems grow only at the tip; low branches stay'), correct: true,
                 feedback: q('Mô phân sinh đỉnh ở ngọn làm cây cao thêm. Phần thân bên dưới chỉ to ra nên cành thấp vẫn ở chỗ cũ.', 'The apical meristem at the top makes the tree taller. The trunk below only gets wider, so the low branch stays where it is.') },
               { text: q('Lan đúng, mọi cành đều cao lên đều nhau', 'Lan is right: every branch rises evenly'),
                 feedback: q('Con nhớ lại cái đinh trên thân xoài, cây cao gấp đôi mà đinh vẫn ở 1 m.', 'Remember the nail in the mango tree: the tree doubled in height but the nail stayed at 1 m.') },
-              { text: q('Cây lớn ở gốc nên cành thấp bị đẩy xuống', 'Trees grow at the base, so low branches go down'),
+              { text: q('Cây lớn ở gốc nên đẩy cành thấp xuống dưới', 'Trees grow at the base, pushing low branches down'),
                 feedback: q('Cây không mọc thêm ở gốc rồi đẩy cành xuống. Cành thấp giữ nguyên độ cao.', 'A tree does not add length at the base and push branches down. Low branches keep their height.') },
               { text: q('Cây chỉ to ra, không bao giờ cao thêm', 'Trees only get wider, never taller'),
                 feedback: q('Cây vẫn cao thêm, nhưng chỉ ở phần ngọn, nhờ mô phân sinh đỉnh.', 'Trees do get taller, but only at the top, thanks to the apical meristem.') }
@@ -689,11 +701,11 @@
             prompt: q('Cái đinh trên thân xoài không bị đẩy lên. Nếu vẽ một vạch sơn giữa một lóng tre non, vài tuần sau (minh hoạ) vạch ấy cách mắt dưới thế nào?', 'The nail on a mango trunk stays at the same height. If you paint a mark midway along a young bamboo internode, how far is it from the lower node weeks later (illustrative)?'),
             figure: { svg: picBambooMark, alt: q('Lóng tre non lúc mới sơn vạch đỏ ở giữa bên trái, và khung nét đứt có dấu hỏi về khoảng cách sau vài tuần bên phải (minh hoạ).', 'A young bamboo internode freshly marked with red paint on the left, and a dashed box with a question mark for its distance weeks later on the right (illustrative).') },
             options: [
-              { text: q('Xa hơn, vì mô phân sinh lóng ở trên mắt làm lóng dài ra', 'Farther away, because intercalary meristem above the node lengthens the internode'), correct: true,
+              { text: q('Xa hơn, vì mô phân sinh lóng trên mắt làm lóng dài ra', 'Farther away, because intercalary meristem above the node lengthens the internode'), correct: true,
                 feedback: q('Đúng. Ở cây tre có mô phân sinh lóng nằm ngay trên mỗi mắt; khi lóng non dài ra từ phía trên mắt dưới, vạch sơn bị đẩy xa mắt dưới hơn.', 'Right. Bamboo has intercalary meristem right above each node; as the young internode lengthens above the lower node, the paint mark moves farther from it.') },
-              { text: q('Vẫn y nguyên, giống cái đinh trên thân xoài', 'Still at the same distance, just like the nail on the mango trunk'),
+              { text: q('Vẫn y nguyên khoảng cách cũ, giống cái đinh trên thân xoài', 'Still at the exact same distance, just like the nail driven into the mango trunk'),
                 feedback: q('Thân xoài không có mô phân sinh lóng nên cái đinh đứng yên, còn tre có mô phân sinh lóng ngay trên mỗi mắt giúp lóng non tiếp tục dài ra.', 'Mango trunks lack intercalary meristem so the nail stays put, whereas bamboo has meristem above each node that lengthens young internodes.') },
-              { text: q('Xa hơn, vì cả cây tre dài ra đều ở mọi chỗ', 'Farther away, because the whole bamboo stem stretches evenly everywhere'),
+              { text: q('Xa hơn, vì cả thân tre dài ra đều ở mọi vị trí trên thân', 'Farther away, because the entire bamboo stem stretches evenly along all its parts'),
                 feedback: q('Cây tre không dài ra đều ở mọi chỗ như dây chun; mỗi lóng chỉ dài ra nhờ vùng mô phân sinh lóng nằm ngay phía trên mỗi mắt.', 'Bamboo does not stretch evenly like a rubber band; each internode lengthens specifically at the intercalary meristem just above its node.') }
             ],
             explain: q('Khác với cây xoài, cây tre có mô phân sinh lóng nằm ngay trên mỗi mắt, nên khi lóng còn non đang dài ra, vạch sơn giữa lóng sẽ cách xa mắt dưới hơn.', 'Unlike mango trees, bamboo has intercalary meristem just above each node, so while a young internode grows, a mark on it moves farther above the lower node.') },
@@ -701,13 +713,13 @@
           { id: 'p-cut-tip', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu ngắt bỏ chồi ngọn của một cây đậu thì sao?', 'What happens if you pinch off the top bud of a bean plant?'),
             options: [
-              { text: q('Thân chính thôi cao, chồi nách mọc thành cành', 'The main stem stops rising; side buds form branches'), correct: true,
+              { text: q('Thân chính thôi cao, chồi nách mọc ra cành', 'Main stem stops rising; side buds branch'), correct: true,
                 feedback: q('Mất mô phân sinh ở chồi ngọn thì thân chính không cao thêm. Chồi nách cũng có mô phân sinh đỉnh nên mọc thành cành.', 'Without the meristem in the top bud, the main stem stops getting taller. Axillary buds also have apical meristem, so they grow into branches.') },
               { text: q('Cây chết ngay, vì mất phần quan trọng nhất', 'The plant dies at once, having lost its key part'),
                 feedback: q('Cây không chết. Lá vẫn quang hợp, rễ vẫn hút nước, chồi nách vẫn mọc tiếp.', 'The plant does not die. The leaves still make food, the roots still take up water, and the side buds keep growing.') },
               { text: q('Thân vẫn cao đều như cũ, vì cả thân cùng lớn', 'The stem keeps rising: the whole stem grows'),
                 feedback: q('Thân không dài ra ở mọi chỗ. Mất chồi ngọn là mất chỗ làm thân chính dài ra.', 'A stem does not lengthen everywhere. Losing the top bud means losing the place that lengthens the main stem.') },
-              { text: q('Rễ thôi dài ra, vì ngọn và rễ đi liền nhau', 'The roots stop lengthening as well'),
+              { text: q('Rễ thôi dài ra, vì ngọn và rễ đi liền nhau', 'Roots stop too, since tip and root are linked'),
                 feedback: q('Đỉnh rễ có mô phân sinh riêng, nên rễ vẫn dài ra bình thường.', 'The root tip has its own meristem, so the roots keep lengthening normally.') }
             ],
             explain: q('Ngắt ngọn là cách nhà vườn dùng để cây thấp lại, đâm nhiều cành, như với cây chè, cây đậu.', 'Pinching off the top is how growers keep plants low and bushy, as with tea or beans.') },
@@ -715,9 +727,9 @@
           { id: 'p-flood', type: 'mcq', kind: 'predict',
             prompt: q('Nam nghĩ ngày nào cũng tưới thật đẫm thì cây đậu lớn nhanh nhất. Ở vườn ươm, chọn “Ngập úng” thì cây ra sao?', 'Nam thinks soaking the bean plant every day makes it grow fastest. In the nursery, what happens when you choose “Flooded”?'),
             options: [
-              { text: q('Lớn chậm, lá vàng, vì rễ thiếu oxygen', 'Slow growth and yellow leaves: roots lack oxygen'), correct: true,
+              { text: q('Lớn chậm, lá vàng vì rễ bị thiếu oxygen', 'Slow growth and yellow leaves: roots lack oxygen'), correct: true,
                 feedback: q('Đất ngập nước thì không còn không khí, rễ không hô hấp được, cây chậm lớn và vàng lá.', 'Flooded soil has no air left, so the roots cannot respire and the plant slows down and yellows.') },
-              { text: q('Lớn nhanh nhất, vì cây được uống thoả thích', 'Fastest growth, as it can drink all it wants'),
+              { text: q('Lớn nhanh nhất, vì cây được uống thoả thích', 'Fastest growth, because the plant drinks all it wants'),
                 feedback: q('Nước cần nhưng có giới hạn. Ở vườn ươm, mức sinh trưởng khi ngập úng chỉ còn 30 %.', 'Water is needed, but within limits. In the nursery, flooding cuts the growth rate to 30 %.') },
               { text: q('Như mức vừa đủ, vì nước thừa tự chảy đi', 'Same as just right: extra water drains away'),
                 feedback: q('Khi đã ngập úng, nước không kịp thoát. Rễ ngâm lâu trong nước sẽ thiếu oxygen.', 'When the pot is flooded, the water cannot drain fast enough. Roots soaking for long lack oxygen.') }
@@ -761,11 +773,11 @@
           { id: 'a-still-water', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao ở nhà nên đậy kín chum vại, đổ nước đọng trong lốp xe, chai lọ, chậu cảnh?', 'Why should we cover water jars at home and empty still water from old tyres, bottles and plant saucers?'),
             options: [
-              { text: q('Để muỗi không có chỗ đẻ trứng, nuôi bọ gậy', 'So mosquitoes cannot lay eggs and wrigglers cannot live'), correct: true,
+              { text: q('Để muỗi không có nơi đẻ trứng, nuôi bọ gậy', 'So mosquitoes cannot lay eggs or raise wrigglers'), correct: true,
                 feedback: q('Trứng, bọ gậy, cung quăng đều cần nước đọng. Không có nước đọng là vòng đời muỗi bị cắt đứt.', 'Eggs, wrigglers and tumblers all need still water. No still water, and the mosquito life cycle is broken.') },
-              { text: q('Để muỗi trưởng thành không có nước uống', 'So adult mosquitoes have nothing to drink'),
+              { text: q('Để muỗi trưởng thành không còn nguồn nước uống', 'So adult mosquitoes have no water left to drink'),
                 feedback: q('Muỗi trưởng thành không cần chum vại để sống. Nước đọng là nơi muỗi đẻ trứng và nuôi bọ gậy.', 'Adult mosquitoes do not need jars to survive. Still water is where they lay eggs and where wrigglers live.') },
-              { text: q('Để nước khỏi bốc hơi làm nhà ẩm thấp', 'So the water does not make the house damp'),
+              { text: q('Để nước đọng khỏi bốc hơi làm nhà ẩm thấp', 'So standing water does not make the house damp'),
                 feedback: q('Lí do chính không phải độ ẩm. Nước đọng là chỗ sinh sôi của muỗi.', 'Dampness is not the main reason. Still water is where mosquitoes breed.') }
             ],
             explain: q('Phòng muỗi hiệu quả nhất là cắt đứt giai đoạn sống trong nước của chúng.', 'The best way to fight mosquitoes is to cut off the stages that live in water.') },
@@ -774,20 +786,20 @@
             figure: {
               svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
                 '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-                KL.svg.t(200, 45, 'Mọc dày: vươn cao đón nắng', 'Crowded: they stretch for light', { size: 22, weight: 700, fill: '#d97706' }) +
+                T(200, 45, 'Lúc non: trồng dày', 'Young: planted close', { size: 22, weight: 700, fill: '#d97706' }) +
                 KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
                 '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(200, 143, 'Quang hợp tạo chất gỗ', 'Photosynthesis builds wood', { size: 22, weight: 700, fill: '#15803d' }) +
+                T(200, 143, 'Quang hợp tạo chất gỗ', 'Photosynthesis builds wood', { size: 22, weight: 700, fill: '#15803d' }) +
                 KL.svg.arrow(200, 184, 200, 206, '#0369a1', 4) +
                 '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-                KL.svg.t(200, 241, 'Tỉa thưa: thân to ra', 'Thinned out: trunks grow wider', { size: 22, weight: 700, fill: '#0369a1' }) +
-                KL.svg.t(200, 316, 'Cây lớn nhờ nắng và quang hợp', 'Trees grow on light and photosynthesis', { size: 22, weight: 700, fill: '#1e293b' }) +
+                T(200, 241, 'Khi đủ cao: tỉa thưa', 'Tall enough: thinned', { size: 22, weight: 700, fill: '#0369a1' }) +
+                T(200, 316, 'Cây lớn nhờ nắng và quang hợp', 'Trees grow on light and photosynthesis', { size: 22, weight: 700, fill: '#1e293b' }) +
                 '</svg>',
-              alt: q('Sơ đồ nối bài Quang hợp và Sinh trưởng: trồng dày khiến cây vươn cao đón nắng; khi tỉa thưa, tán nhận nhiều nắng để quang hợp mạnh làm thân to ra.', 'Bridge diagram linking Photosynthesis and Growth: crowding makes trees stretch tall for light; thinning lets canopies photosynthesise more so trunks widen.')
+              alt: q('Sơ đồ nối bài Quang hợp và Sinh trưởng: lúc non cây được trồng dày, cây quang hợp tạo chất gỗ, khi đủ cao thì được tỉa thưa.', 'Bridge diagram linking Photosynthesis and Growth: young trees are planted close, they photosynthesise to build wood, and once tall enough they are thinned.')
             },
             prompt: q('Người trồng rừng để cây non mọc dày, khi cây đủ cao mới tỉa bớt. Vì sao?', 'Foresters plant young trees close together and thin them out once they are tall enough. Why?'),
             options: [
-              { text: q('Mọc dày thì cây vươn cao, tỉa thưa để thân to ra', 'Crowded trees grow tall; thinning lets trunks widen'), correct: true,
+              { text: q('Mọc dày thì cây vươn cao, tỉa thưa để thân to ra', 'Crowded trees grow tall; thinning lets them widen'), correct: true,
                 feedback: q('Mọc dày, cây tranh nhau ánh sáng nên vươn cao, thân thẳng. Tỉa bớt, mỗi cây đủ sáng, đủ chất nên thân to ra.', 'Crowded, the trees compete for light, so they grow tall and straight. Once thinned, each tree gets enough light and nutrients, so the trunk widens.') },
               { text: q('Trồng dày để cây che nhau, đỡ phải tưới', 'Planting close saves watering by shading'),
                 feedback: q('Mục đích chính không phải đỡ tưới, mà là điều khiển cây cao lên trước, to ra sau.', 'The main aim is not saving water but making the trees grow tall first and wide later.') },
@@ -825,7 +837,7 @@
             prompt: q('Ở bài này, cá rô phi chết khi nước dưới 5,6 °C. Dự báo rét đậm, nước ao có thể xuống 5 °C (minh hoạ). Người nuôi nên làm gì trước đợt rét?', 'In this lesson, tilapia die when water drops below 5.6 °C. A severe cold spell may cool pond water to 5 °C (illustrative). What should the farmer do beforehand?'),
             figure: { svg: picPondCold, alt: q('Ao nuôi cá rô phi giữa trời rét có nhiệt kế chỉ 5 độ C dưới ngưỡng 5,6 độ C và dấu hỏi (minh hoạ).', 'A tilapia pond in winter cold with a thermometer reading 5 °C below the 5.6 °C threshold and a question mark (illustrative).') },
             options: [
-              { text: q('Thu hoạch cá, hoặc che chắn, giữ ấm ao trước đợt rét', 'Harvest the fish, or cover and keep the pond warm before the cold spell'), correct: true,
+              { text: q('Thu hoạch cá, hoặc che chắn, giữ ấm ao trước đợt rét', 'Harvest the fish, or cover and keep the pond warm beforehand'), correct: true,
                 feedback: q('Đúng. 5 °C thấp hơn ngưỡng chịu lạnh 5,6 °C nên cá rô phi sẽ chết rét nếu để nguyên; cần thu hoạch sớm hoặc che chắn, giữ ấm nước ao.', 'Right. 5 °C is below the 5.6 °C survival limit so tilapia would die if left exposed; harvesting early or insulating and warming the pond prevents losses.') },
               { text: q('Cho cá ăn thật nhiều để cá tự chống được rét', 'Feed the fish heavily so they can resist the cold on their own'),
                 feedback: q('Khi nước xuống dưới 5,6 °C, cá rô phi vượt quá giới hạn chịu đựng nhiệt độ và sẽ chết; cho ăn nhiều không giúp cá sống qua ngưỡng này.', 'Below 5.6 °C, water crosses tilapia\'s lethal temperature limit; extra feeding cannot keep the fish alive past that threshold.') },
@@ -869,28 +881,28 @@
 (function (root) { root.KL.extendLesson("b7-growth", {
  "figures": {
   "p-even-growth": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"16\" y1=\"186\" x2=\"384\" y2=\"186\" stroke=\"#16a34a\" stroke-width=\"4\"/><rect x=\"84\" y=\"106\" width=\"18\" height=\"80\" fill=\"#92400e\"/><line x1=\"102\" y1=\"136\" x2=\"146\" y2=\"136\" stroke=\"#92400e\" stroke-width=\"6\"/><circle cx=\"93\" cy=\"90\" r=\"34\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"126\" y1=\"136\" x2=\"126\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"142\" y1=\"136\" x2=\"142\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"122\" y=\"164\" width=\"24\" height=\"5\" fill=\"#d97706\"/><text x=\"148\" y=\"178\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 m</text><line x1=\"176\" y1=\"114\" x2=\"206\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"214,114 206,117.6 206,110.4\" fill=\"#2563eb\"/><rect x=\"266\" y=\"76\" width=\"28\" height=\"110\" fill=\"#78350f\"/><line x1=\"294\" y1=\"136\" x2=\"348\" y2=\"136\" stroke=\"#78350f\" stroke-width=\"7\"/><circle cx=\"280\" cy=\"60\" r=\"46\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"2\"/><line x1=\"322\" y1=\"136\" x2=\"322\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"338\" y1=\"136\" x2=\"338\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"318\" y=\"164\" width=\"24\" height=\"5\" fill=\"#d97706\"/><text x=\"354\" y=\"168\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"195\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">+5 năm</text><text class=\"en\" x=\"195\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">+5 years</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"16\" y1=\"186\" x2=\"384\" y2=\"186\" stroke=\"#16a34a\" stroke-width=\"4\"/><rect x=\"84\" y=\"106\" width=\"18\" height=\"80\" fill=\"#92400e\"/><line x1=\"102\" y1=\"136\" x2=\"146\" y2=\"136\" stroke=\"#92400e\" stroke-width=\"6\"/><circle cx=\"93\" cy=\"90\" r=\"34\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"126\" y1=\"136\" x2=\"126\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"142\" y1=\"136\" x2=\"142\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"122\" y=\"164\" width=\"24\" height=\"5\" fill=\"#d97706\"/><text x=\"148\" y=\"178\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 m</text><line x1=\"176\" y1=\"114\" x2=\"206\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"214,114 206,117.6 206,110.4\" fill=\"#2563eb\"/><rect x=\"266\" y=\"76\" width=\"28\" height=\"110\" fill=\"#78350f\"/><line x1=\"294\" y1=\"136\" x2=\"348\" y2=\"136\" stroke=\"#78350f\" stroke-width=\"7\"/><circle cx=\"280\" cy=\"60\" r=\"46\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"2\"/><line x1=\"322\" y1=\"136\" x2=\"322\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"338\" y1=\"136\" x2=\"338\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"318\" y=\"164\" width=\"24\" height=\"5\" fill=\"#d97706\"/><text x=\"354\" y=\"168\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"195\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">+5 năm</text><text class=\"en\" x=\"195\" y=\"105\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">+5 years</text></g></svg>",
    "alt": {
     "vi": "Cây gỗ có xích đu cách đất 1 m, bên cạnh là cây sau 5 năm kèm dấu hỏi.",
     "en": "Tree with a swing 1 m above ground next to the taller tree five years later with a height question mark."
    }
   },
   "p-cut-tip": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,162 118,162 112,194 80,194\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"71\" y=\"156\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"96\" y1=\"156\" x2=\"96\" y2=\"104\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"80\" cy=\"132\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"112\" cy=\"122\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"96\" cy=\"96\" rx=\"10\" ry=\"12\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"68\" y1=\"88\" x2=\"124\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><circle cx=\"138\" cy=\"82\" r=\"7\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"96\" r=\"7\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"132\" y1=\"85\" x2=\"114\" y2=\"94\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"132\" y1=\"93\" x2=\"114\" y2=\"82\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"174\" y1=\"126\" x2=\"216\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"224,126 216,130 216,122\" fill=\"#2563eb\"/><polygon points=\"278,162 322,162 316,194 284,194\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"275\" y=\"156\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"300\" y1=\"156\" x2=\"300\" y2=\"116\" stroke=\"#15803d\" stroke-width=\"4.5\"/><line x1=\"292\" y1=\"116\" x2=\"308\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"300\" cy=\"74\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Cắt chồi ngọn</text><text class=\"en\" x=\"96\" y=\"53\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Cut top bud</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,162 118,162 112,194 80,194\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"71\" y=\"156\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"96\" y1=\"156\" x2=\"96\" y2=\"104\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"80\" cy=\"132\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"112\" cy=\"122\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"96\" cy=\"96\" rx=\"10\" ry=\"12\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"68\" y1=\"88\" x2=\"124\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><circle cx=\"138\" cy=\"82\" r=\"7\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"96\" r=\"7\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"132\" y1=\"85\" x2=\"114\" y2=\"94\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"132\" y1=\"93\" x2=\"114\" y2=\"82\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"174\" y1=\"126\" x2=\"216\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"224,126 216,130 216,122\" fill=\"#2563eb\"/><polygon points=\"278,162 322,162 316,194 284,194\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"275\" y=\"156\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"300\" y1=\"156\" x2=\"300\" y2=\"116\" stroke=\"#15803d\" stroke-width=\"4.5\"/><line x1=\"292\" y1=\"116\" x2=\"308\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"300\" cy=\"74\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Cắt chồi ngọn</text><text class=\"en\" x=\"96\" y=\"53\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Cut top bud</text></g></svg>",
    "alt": {
     "vi": "Cây đậu bị cắt chồi ngọn, mũi tên sang cây bên phải chỉ còn thân cụt kèm dấu hỏi.",
     "en": "Bean plant with top bud cut, arrow to a truncated stem with a question mark."
    }
   },
   "p-flood": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"18\" x2=\"200\" y2=\"202\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><polygon points=\"78,134 122,134 116,166 84,166\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"75\" y=\"128\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"100\" y1=\"128\" x2=\"100\" y2=\"80\" stroke=\"#15803d\" stroke-width=\"3.5\"/><ellipse cx=\"84\" cy=\"100\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"116\" cy=\"92\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"100\" cy=\"74\" rx=\"11\" ry=\"14\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Đất ẩm vừa</text><text class=\"en\" x=\"100\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Moist soil</text></g><polygon points=\"278,134 322,134 316,166 284,166\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"275\" y=\"128\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"300\" y1=\"128\" x2=\"300\" y2=\"80\" stroke=\"#15803d\" stroke-width=\"3.5\"/><ellipse cx=\"284\" cy=\"100\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"316\" cy=\"92\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"300\" cy=\"74\" rx=\"11\" ry=\"14\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"122\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><text x=\"354\" y=\"96\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Ngập đầy nước</text><text class=\"en\" x=\"300\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Flooded pot</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"18\" x2=\"200\" y2=\"202\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><polygon points=\"78,134 122,134 116,166 84,166\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"75\" y=\"128\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"100\" y1=\"128\" x2=\"100\" y2=\"80\" stroke=\"#15803d\" stroke-width=\"3.5\"/><ellipse cx=\"84\" cy=\"100\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"116\" cy=\"92\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"100\" cy=\"74\" rx=\"11\" ry=\"14\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Đất ẩm vừa</text><text class=\"en\" x=\"100\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Moist soil</text></g><polygon points=\"278,134 322,134 316,166 284,166\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"275\" y=\"128\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#b45309\"/><line x1=\"300\" y1=\"128\" x2=\"300\" y2=\"80\" stroke=\"#15803d\" stroke-width=\"3.5\"/><ellipse cx=\"284\" cy=\"100\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"316\" cy=\"92\" rx=\"15\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"300\" cy=\"74\" rx=\"11\" ry=\"14\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"122\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><text x=\"354\" y=\"96\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Ngập đầy nước</text><text class=\"en\" x=\"300\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Flooded pot</text></g></svg>",
    "alt": {
     "vi": "Hai chậu cây đậu: trái đất ẩm vừa, phải ngập đầy nước kèm dấu hỏi.",
     "en": "Two bean pots: moist soil on the left, waterlogged pot on the right with a question mark."
    }
   },
   "a-still-water": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"18\" x2=\"200\" y2=\"202\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><ellipse cx=\"100\" cy=\"126\" rx=\"42\" ry=\"48\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2.5\"/><rect x=\"64\" y=\"72\" width=\"72\" height=\"12\" rx=\"4\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lu đậy kín</text><text class=\"en\" x=\"100\" y=\"213\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Covered jar</text></g><ellipse cx=\"300\" cy=\"134\" rx=\"52\" ry=\"30\" fill=\"#1e293b\" stroke=\"#0f172a\" stroke-width=\"2\"/><ellipse cx=\"300\" cy=\"134\" rx=\"32\" ry=\"16\" fill=\"#38bdf8\"/><path d=\"M286,134 Q292,128 298,134\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M306,138 Q312,132 318,138\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"262\" y1=\"68\" x2=\"338\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"3\"/><line x1=\"292\" y1=\"54\" x2=\"308\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"3\"/><line x1=\"308\" y1=\"54\" x2=\"292\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Nước đọng</text><text class=\"en\" x=\"300\" y=\"213\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Stagnant water</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"18\" x2=\"200\" y2=\"202\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><ellipse cx=\"100\" cy=\"126\" rx=\"42\" ry=\"48\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2.5\"/><rect x=\"64\" y=\"72\" width=\"72\" height=\"12\" rx=\"4\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lu đậy kín</text><text class=\"en\" x=\"100\" y=\"213\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Covered jar</text></g><ellipse cx=\"300\" cy=\"134\" rx=\"52\" ry=\"30\" fill=\"#1e293b\" stroke=\"#0f172a\" stroke-width=\"2\"/><ellipse cx=\"300\" cy=\"134\" rx=\"32\" ry=\"16\" fill=\"#38bdf8\"/><path d=\"M286,134 Q292,128 298,134\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M306,138 Q312,132 318,138\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"262\" y1=\"68\" x2=\"338\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"3\"/><line x1=\"292\" y1=\"54\" x2=\"308\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"3\"/><line x1=\"308\" y1=\"54\" x2=\"292\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"194\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Nước đọng</text><text class=\"en\" x=\"300\" y=\"213\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Stagnant water</text></g></svg>",
    "alt": {
     "vi": "Lu nước đậy nắp kín bên trái và lốp xe đọng nước có bọ gậy bên phải.",
     "en": "Covered water jar on the left and old tyre with standing water and larvae on the right."
@@ -899,21 +911,21 @@
  },
  "cards": {
   "growth": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"24\" y1=\"158\" x2=\"376\" y2=\"158\" stroke=\"#92400e\" stroke-width=\"4\"/><line x1=\"76\" y1=\"158\" x2=\"76\" y2=\"132\" stroke=\"#16a34a\" stroke-width=\"3\"/><ellipse cx=\"68\" cy=\"130\" rx=\"8\" ry=\"4\" fill=\"#22c55e\"/><ellipse cx=\"84\" cy=\"130\" rx=\"8\" ry=\"4\" fill=\"#22c55e\"/><line x1=\"106\" y1=\"130\" x2=\"139\" y2=\"130\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"146,130 139,133.2 139,126.9\" fill=\"#2563eb\"/><line x1=\"196\" y1=\"158\" x2=\"196\" y2=\"104\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"182\" cy=\"126\" rx=\"13\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"210\" cy=\"116\" rx=\"13\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"196\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#22c55e\"/><line x1=\"234\" y1=\"118\" x2=\"267\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"274,118 267,121.2 267,114.9\" fill=\"#2563eb\"/><line x1=\"324\" y1=\"158\" x2=\"324\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"304\" cy=\"122\" rx=\"18\" ry=\"8\" fill=\"#16a34a\"/><ellipse cx=\"344\" cy=\"106\" rx=\"18\" ry=\"8\" fill=\"#16a34a\"/><ellipse cx=\"306\" cy=\"84\" rx=\"16\" ry=\"8\" fill=\"#16a34a\"/><ellipse cx=\"324\" cy=\"56\" rx=\"12\" ry=\"15\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Sinh trưởng: tăng kích thước</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Growth: bigger size &amp; mass</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"24\" y1=\"158\" x2=\"376\" y2=\"158\" stroke=\"#92400e\" stroke-width=\"4\"/><line x1=\"76\" y1=\"158\" x2=\"76\" y2=\"132\" stroke=\"#16a34a\" stroke-width=\"3\"/><ellipse cx=\"68\" cy=\"130\" rx=\"8\" ry=\"4\" fill=\"#22c55e\"/><ellipse cx=\"84\" cy=\"130\" rx=\"8\" ry=\"4\" fill=\"#22c55e\"/><line x1=\"106\" y1=\"130\" x2=\"139\" y2=\"130\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"146,130 139,133.2 139,126.9\" fill=\"#2563eb\"/><line x1=\"196\" y1=\"158\" x2=\"196\" y2=\"104\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"182\" cy=\"126\" rx=\"13\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"210\" cy=\"116\" rx=\"13\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"196\" cy=\"98\" rx=\"9\" ry=\"12\" fill=\"#22c55e\"/><line x1=\"234\" y1=\"118\" x2=\"267\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"274,118 267,121.2 267,114.9\" fill=\"#2563eb\"/><line x1=\"324\" y1=\"158\" x2=\"324\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"304\" cy=\"122\" rx=\"18\" ry=\"8\" fill=\"#16a34a\"/><ellipse cx=\"344\" cy=\"106\" rx=\"18\" ry=\"8\" fill=\"#16a34a\"/><ellipse cx=\"306\" cy=\"84\" rx=\"16\" ry=\"8\" fill=\"#16a34a\"/><ellipse cx=\"324\" cy=\"56\" rx=\"12\" ry=\"15\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Sinh trưởng: tăng kích thước</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Growth: bigger size &amp; mass</text></g></svg>",
    "alt": {
     "vi": "Cây mầm lớn dần qua 3 mốc ngày, tăng chiều cao và khối lượng.",
     "en": "Seedling growing taller and heavier across three time stages."
    }
   },
   "development": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"48\" cy=\"106\" rx=\"16\" ry=\"11\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"72\" y1=\"106\" x2=\"97\" y2=\"106\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"104,106 97,109.2 97,102.9\" fill=\"#475569\"/><line x1=\"138\" y1=\"136\" x2=\"138\" y2=\"94\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><ellipse cx=\"126\" cy=\"96\" rx=\"11\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"150\" cy=\"96\" rx=\"11\" ry=\"6\" fill=\"#22c55e\"/><line x1=\"168\" y1=\"106\" x2=\"193\" y2=\"106\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"200,106 193,109.2 193,102.9\" fill=\"#475569\"/><line x1=\"238\" y1=\"136\" x2=\"238\" y2=\"86\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><circle cx=\"238\" cy=\"78\" r=\"12\" fill=\"#f472b6\" stroke=\"#db2777\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"78\" r=\"5\" fill=\"#fde047\"/><line x1=\"266\" y1=\"106\" x2=\"291\" y2=\"106\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"298,106 291,109.2 291,102.9\" fill=\"#475569\"/><circle cx=\"342\" cy=\"108\" r=\"22\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><path d=\"M342,86 Q348,74 356,78\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Phát triển: thêm cơ quan mới</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Development: new organs form</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"48\" cy=\"106\" rx=\"16\" ry=\"11\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"72\" y1=\"106\" x2=\"97\" y2=\"106\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"104,106 97,109.2 97,102.9\" fill=\"#475569\"/><line x1=\"138\" y1=\"136\" x2=\"138\" y2=\"94\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><ellipse cx=\"126\" cy=\"96\" rx=\"11\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"150\" cy=\"96\" rx=\"11\" ry=\"6\" fill=\"#22c55e\"/><line x1=\"168\" y1=\"106\" x2=\"193\" y2=\"106\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"200,106 193,109.2 193,102.9\" fill=\"#475569\"/><line x1=\"238\" y1=\"136\" x2=\"238\" y2=\"86\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><circle cx=\"238\" cy=\"78\" r=\"12\" fill=\"#f472b6\" stroke=\"#db2777\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"78\" r=\"5\" fill=\"#fde047\"/><line x1=\"266\" y1=\"106\" x2=\"291\" y2=\"106\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"298,106 291,109.2 291,102.9\" fill=\"#475569\"/><circle cx=\"342\" cy=\"108\" r=\"22\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><path d=\"M342,86 Q348,74 356,78\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Phát triển: thêm cơ quan mới</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Development: new organs form</text></g></svg>",
    "alt": {
     "vi": "Chuỗi phát triển từ hạt sang cây mầm, ra hoa đến tạo quả.",
     "en": "Development sequence from seed to seedling, flowering plant, and fruit."
    }
   },
   "factors": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"179.1,129.6 220.89999999999998,129.6 215.2,160 184.79999999999998,160\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"176.25\" y=\"123.89999999999999\" width=\"47.5\" height=\"6.6499999999999995\" rx=\"2\" fill=\"#b45309\"/><line x1=\"200\" y1=\"123.89999999999999\" x2=\"200\" y2=\"78.3\" stroke=\"#15803d\" stroke-width=\"3.3249999999999997\"/><ellipse cx=\"184.8\" cy=\"97.3\" rx=\"14.25\" ry=\"7.6\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"215.2\" cy=\"89.69999999999999\" rx=\"14.25\" ry=\"7.6\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"200\" cy=\"72.6\" rx=\"10.45\" ry=\"13.299999999999999\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"56\" x2=\"161.8\" y2=\"82.8\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"168,86 160.3,85.6 163.2,80\" fill=\"#eab308\"/><line x1=\"290\" y1=\"56\" x2=\"238.2\" y2=\"82.8\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"232,86 236.8,80 239.7,85.6\" fill=\"#0284c7\"/><line x1=\"110\" y1=\"162\" x2=\"161.5\" y2=\"142.5\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"168,140 162.6,145.4 160.3,139.5\" fill=\"#ea580c\"/><line x1=\"290\" y1=\"162\" x2=\"238.5\" y2=\"142.5\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"232,140 239.7,139.5 237.4,145.4\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"66\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">Ánh sáng</text><text class=\"en\" x=\"66\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">Light</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"334\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Nước</text><text class=\"en\" x=\"334\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Water</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Nhiệt độ</text><text class=\"en\" x=\"68\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Temp.</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Dinh dưỡng</text><text class=\"en\" x=\"330\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Nutrients</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"179.1,129.6 220.89999999999998,129.6 215.2,160 184.79999999999998,160\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"176.25\" y=\"123.89999999999999\" width=\"47.5\" height=\"6.6499999999999995\" rx=\"2\" fill=\"#b45309\"/><line x1=\"200\" y1=\"123.89999999999999\" x2=\"200\" y2=\"78.3\" stroke=\"#15803d\" stroke-width=\"3.3249999999999997\"/><ellipse cx=\"184.8\" cy=\"97.3\" rx=\"14.25\" ry=\"7.6\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"215.2\" cy=\"89.69999999999999\" rx=\"14.25\" ry=\"7.6\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><ellipse cx=\"200\" cy=\"72.6\" rx=\"10.45\" ry=\"13.299999999999999\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"56\" x2=\"161.8\" y2=\"82.8\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"168,86 160.3,85.6 163.2,80\" fill=\"#eab308\"/><line x1=\"290\" y1=\"56\" x2=\"238.2\" y2=\"82.8\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"232,86 236.8,80 239.7,85.6\" fill=\"#0284c7\"/><line x1=\"110\" y1=\"162\" x2=\"161.5\" y2=\"142.5\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"168,140 162.6,145.4 160.3,139.5\" fill=\"#ea580c\"/><line x1=\"290\" y1=\"162\" x2=\"238.5\" y2=\"142.5\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"232,140 239.7,139.5 237.4,145.4\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"66\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">Ánh sáng</text><text class=\"en\" x=\"66\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" fill=\"#b45309\">Light</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"334\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Nước</text><text class=\"en\" x=\"334\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Water</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Nhiệt độ</text><text class=\"en\" x=\"68\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Temp.</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Dinh dưỡng</text><text class=\"en\" x=\"330\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Nutrients</text></g></svg>",
    "alt": {
     "vi": "Cây xanh ở giữa nhận 4 mũi tên từ ánh sáng, nước, nhiệt độ và dinh dưỡng.",
     "en": "Green plant in the centre receiving arrows from light, water, temperature, and nutrients."
@@ -947,7 +959,7 @@
    "en": "Knowing where meristems act and what temperature plants need helps farmers guide healthy growth."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"14\" x2=\"200\" y2=\"206\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"94\" y1=\"158\" x2=\"94\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"76\" cy=\"124\" rx=\"16\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"112\" cy=\"108\" rx=\"16\" ry=\"7\" fill=\"#22c55e\"/><line x1=\"74\" y1=\"82\" x2=\"114\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Ngắt ngọn rau</text><text class=\"en\" x=\"100\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Pinch shoot tip</text></g><text x=\"234\" y=\"46\" font-size=\"22\" fill=\"#0284c7\">❄</text><text x=\"352\" y=\"46\" font-size=\"20\" fill=\"#0284c7\">❄</text><text x=\"296\" y=\"38\" font-size=\"18\" fill=\"#0284c7\">❄</text><line x1=\"224\" y1=\"156\" x2=\"376\" y2=\"156\" stroke=\"#92400e\" stroke-width=\"4\"/><path d=\"M234,156 Q300,74 366,156\" fill=\"#e0f2fe\" fill-opacity=\"0.7\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"270\" y1=\"156\" x2=\"270\" y2=\"130\" stroke=\"#16a34a\" stroke-width=\"3\"/><line x1=\"300\" y1=\"156\" x2=\"300\" y2=\"126\" stroke=\"#16a34a\" stroke-width=\"3\"/><line x1=\"330\" y1=\"156\" x2=\"330\" y2=\"130\" stroke=\"#16a34a\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Phủ ni-lông</text><text class=\"en\" x=\"300\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Plastic cover</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"14\" x2=\"200\" y2=\"206\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"94\" y1=\"158\" x2=\"94\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"76\" cy=\"124\" rx=\"16\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"112\" cy=\"108\" rx=\"16\" ry=\"7\" fill=\"#22c55e\"/><line x1=\"74\" y1=\"82\" x2=\"114\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Ngắt ngọn rau</text><text class=\"en\" x=\"100\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Pinch shoot tip</text></g><text x=\"234\" y=\"46\" font-size=\"22\" fill=\"#0284c7\">❄</text><text x=\"352\" y=\"46\" font-size=\"20\" fill=\"#0284c7\">❄</text><text x=\"296\" y=\"38\" font-size=\"18\" fill=\"#0284c7\">❄</text><line x1=\"224\" y1=\"156\" x2=\"376\" y2=\"156\" stroke=\"#92400e\" stroke-width=\"4\"/><path d=\"M234,156 Q300,74 366,156\" fill=\"#e0f2fe\" fill-opacity=\"0.7\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"270\" y1=\"156\" x2=\"270\" y2=\"130\" stroke=\"#16a34a\" stroke-width=\"3\"/><line x1=\"300\" y1=\"156\" x2=\"300\" y2=\"126\" stroke=\"#16a34a\" stroke-width=\"3\"/><line x1=\"330\" y1=\"156\" x2=\"330\" y2=\"130\" stroke=\"#16a34a\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Phủ ni-lông</text><text class=\"en\" x=\"300\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Plastic cover</text></g></svg>",
    "alt": {
     "vi": "Bên trái ngắt ngọn rau muống, bên phải ruộng mạ phủ ni-lông tránh rét.",
     "en": "Left shows pinching water spinach tips; right shows rice seedlings covered with plastic against cold."
