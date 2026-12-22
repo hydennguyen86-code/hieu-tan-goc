@@ -72,8 +72,8 @@ test('s3-breakfast-budget: model computes totals, change, and 3 nutrient groups'
   assert.equal(m.change(30000, ['xoi', 'sua', 'chuoi']), 5000);
   assert.equal(m.groupsCovered(['xoi', 'sua', 'chuoi']).balanced, true);
   assert.equal(m.groupsCovered(['nuoc-ngot', 'bim-bim']).balanced, false);
-  assert.equal(m.total(['xoi', 'banh-mi', 'sua', 'chuoi']), 40000);
-  assert.equal(m.change(30000, ['xoi', 'banh-mi', 'sua', 'chuoi']), -10000);
+  assert.equal(m.total(['xoi', 'banh-mi', 'sua', 'chuoi']), 39000);
+  assert.equal(m.change(30000, ['xoi', 'banh-mi', 'sua', 'chuoi']), -9000);
   assert.equal(m.check('check-total', 25000), true);
   assert.equal(m.check('check-change', 5000), true);
 });
@@ -118,4 +118,43 @@ test('s3-breakfast-budget: widget unlocks all 4 tasks via DOM clicks', () => {
 
   clickAttr('data-q2', '5000');
   assert.equal(done['check-change'], true);
+});
+
+test('s3-breakfast-budget: version >= 2 and Rule 91 SVG text fits boxes', () => {
+  assert.equal(lesson.version, 2);
+  function checkSvg(svg) {
+    const num = (s, k) => {
+      const m = s.match(new RegExp(k + '="([\\d.]+)"'));
+      return m ? +m[1] : null;
+    };
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => ({
+      x: num(m[1], 'x') || 0, y: num(m[1], 'y') || 0,
+      w: num(m[1], 'width') || 0, h: num(m[1], 'height') || 0
+    })).filter((r) => r.w > 0 && r.w < 380 && r.h > 10);
+    const bad = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const x = num(m[1], 'x'), y = num(m[1], 'y');
+      const fs = num(m[1], 'font-size') || 16;
+      const isEn = /class="[^"]*\ben\b/.test(m[1]) || /<tspan[^>]*class="[^"]*\ben\b/.test(m[2]);
+      const raw = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (x == null || y == null || !raw) continue;
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 8)
+        .sort((a, b) => a.w * a.h - b.w * b.h);
+      if (!boxes.length) continue;
+      const est = raw.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= boxes[0].w - 16) bad.push({ raw, fs, w: boxes[0].w, est });
+    }
+    return bad;
+  }
+  const badSynth = checkSvg('<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="36" font-size="20">Nhãn quá dài tràn khung</text></svg>');
+  assert.ok(badSynth.length > 0, 'negative self-test must catch overflowing box');
+  const svgs = [];
+  (function walk(o) {
+    if (!o) return;
+    if (typeof o === 'string') { if (o.includes('<svg')) svgs.push(o); return; }
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (typeof o === 'object') Object.values(o).forEach(walk);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  for (const s of svgs) assert.deepEqual(checkSvg(s), []);
 });

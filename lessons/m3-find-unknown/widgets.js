@@ -72,15 +72,15 @@
       id: 'dividend',
       role: 'dividend',
       title: { vi: 'Số bị chia', en: 'Dividend' },
-      eq: '? : 4 = 8',
-      a: 4, b: 8,
+      eq: '? : 4 = 6',
+      a: 4, b: 6,
       op: '/',
       choices: [
-        { id: '8x4', label: '8 × 4', val: 32 },
-        { id: '8:4', label: '8 : 4', val: 2 },
-        { id: '8+4', label: '8 + 4', val: 12 }
+        { id: '6x4', label: '6 × 4', val: 24 },
+        { id: '6-4', label: '6 − 4', val: 2 },
+        { id: '6+4', label: '6 + 4', val: 10 }
       ],
-      correctChoiceId: '8x4',
+      correctChoiceId: '6x4',
       rule: { vi: 'Số bị chia = Thương × Số chia', en: 'Dividend = Quotient × Divisor' },
       checkText: function (v) { return v + ' : 4 = ' + (v / 4); }
     },
@@ -88,17 +88,17 @@
       id: 'divisor',
       role: 'divisor',
       title: { vi: 'Số chia', en: 'Divisor' },
-      eq: '56 : ? = 7',
-      a: 56, b: 7,
+      eq: '28 : ? = 4',
+      a: 28, b: 4,
       op: '/',
       choices: [
-        { id: '56:7', label: '56 : 7', val: 8 },
-        { id: '56x7', label: '56 × 7', val: 392 },
-        { id: '56-7', label: '56 − 7', val: 49 }
+        { id: '28:4', label: '28 : 4', val: 7 },
+        { id: '28x4', label: '28 × 4', val: 112 },
+        { id: '28-4', label: '28 − 4', val: 24 }
       ],
-      correctChoiceId: '56:7',
+      correctChoiceId: '28:4',
       rule: { vi: 'Số chia = Số bị chia : Thương', en: 'Divisor = Dividend ÷ Quotient' },
-      checkText: function (v) { return '56 : ' + v + ' = ' + (56 / v); }
+      checkText: function (v) { return '28 : ' + v + ' = ' + (28 / v); }
     }
   ];
 
@@ -202,7 +202,7 @@
             '<span style="font-size:13px;font-weight:600;">' + item.rule.vi + ' · ' + item.rule.en + '</span></div>';
         } else {
           fbHtml = '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fee2e2;color:#991b1b;font-weight:700;">' +
-            'Chưa đúng! Khi thay ' + feedback.pickedVal + ' vào: ' + item.checkText(feedback.pickedVal) + ' ≠ ' + item.b + '. Con chọn lại phép tính ngược nhé!</div>';
+            'Chưa đúng! Khi thay ' + feedback.pickedVal + ' vào: ' + item.checkText(feedback.pickedVal) + ', không bằng ' + item.b + '. Con chọn lại phép tính ngược nhé!</div>';
         }
       }
 

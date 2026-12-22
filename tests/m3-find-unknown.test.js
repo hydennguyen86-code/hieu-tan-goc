@@ -18,8 +18,8 @@ test('m3-find-unknown: model items, inverse, solve, check, tasksDone', () => {
     minuend: 82,
     subtrahend: 54,
     factor: 7,
-    dividend: 32,
-    divisor: 8
+    dividend: 24,
+    divisor: 7
   };
 
   list.forEach((it) => {
@@ -82,4 +82,45 @@ test('m3-find-unknown: numeric answers, summary.links, and connect SVG bridges',
   const a2 = L.steps.apply.questions.find((q) => q.id === 'm3fu-a2');
   const a2Right = a2.options.find((o) => o.correct);
   assert.ok(a2Right.text.vi.includes(String((40 - 15) / 5)));
+});
+
+test('m3-find-unknown: version >= 2 and Rule 91 SVG text fits boxes', () => {
+  const { KL } = load({ lessons: [ID] });
+  const L = KL.lessons[ID];
+  assert.equal(L.version, 2);
+  function checkSvg(svg) {
+    const num = (s, k) => {
+      const m = s.match(new RegExp(k + '="([\\d.]+)"'));
+      return m ? +m[1] : null;
+    };
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => ({
+      x: num(m[1], 'x') || 0, y: num(m[1], 'y') || 0,
+      w: num(m[1], 'width') || 0, h: num(m[1], 'height') || 0
+    })).filter((r) => r.w > 0 && r.w < 380 && r.h > 10);
+    const bad = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const x = num(m[1], 'x'), y = num(m[1], 'y');
+      const fs = num(m[1], 'font-size') || 16;
+      const isEn = /class="[^"]*\ben\b/.test(m[1]) || /<tspan[^>]*class="[^"]*\ben\b/.test(m[2]);
+      const raw = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (x == null || y == null || !raw) continue;
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 8)
+        .sort((a, b) => a.w * a.h - b.w * b.h);
+      if (!boxes.length) continue;
+      const est = raw.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= boxes[0].w - 16) bad.push({ raw, fs, w: boxes[0].w, est });
+    }
+    return bad;
+  }
+  const badSynth = checkSvg('<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="36" font-size="20">Nhãn quá dài tràn khung</text></svg>');
+  assert.ok(badSynth.length > 0, 'negative self-test must catch overflowing box');
+  const svgs = [];
+  (function walk(o) {
+    if (!o) return;
+    if (typeof o === 'string') { if (o.includes('<svg')) svgs.push(o); return; }
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (typeof o === 'object') Object.values(o).forEach(walk);
+  })(L);
+  assert.ok(svgs.length > 0);
+  for (const s of svgs) assert.deepEqual(checkSvg(s), []);
 });

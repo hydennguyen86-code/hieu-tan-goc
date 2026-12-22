@@ -50,7 +50,7 @@
     seg(118, 12, 118, 234, '#cbd5e1', 1.8) + seg(254, 12, 254, 234, '#cbd5e1', 1.8) +
     B(65, 36, 'Bạn', 'Pupil', 18, BLUE) + B(186, 36, 'Nghỉ', 'Rest', 18, BLUE) + B(321, 36, 'Sau chạy', 'After jog', 18, RED) +
     F(65, 104, 'An', INK, 20) + F(186, 104, '84', BLUE, 20) + F(321, 104, '120', RED, 20) +
-    F(65, 158, 'Bình', INK, 20) + F(186, 158, '92', BLUE, 20) + F(321, 158, '132', RED, 20) +
+    F(65, 158, 'Bình', INK, 20) + F(186, 158, '100', BLUE, 20) + F(321, 158, '140', RED, 20) +
     F(65, 212, 'Chi', INK, 20) + F(186, 212, '80', BLUE, 20) + F(321, 212, '116', RED, 20), 248);
 
   /* Connect figure (m3-data-tables + s3-circulation): Reading row & column */
@@ -61,7 +61,7 @@
     seg(118, 12, 118, 230, '#cbd5e1', 1.8) + seg(254, 12, 254, 230, '#cbd5e1', 1.8) +
     B(65, 35, 'Bạn', 'Pupil', 18, PURPLE) + B(186, 35, 'Nghỉ', 'Rest', 18, BLUE) + B(321, 35, 'Sau chạy', 'After jog', 18, RED) +
     F(65, 102, 'An', INK, 20) + F(186, 102, '84', BLUE, 20) + F(321, 102, '120', RED, 20) +
-    F(65, 156, 'Bình', INK, 20) + F(186, 156, '92', BLUE, 20) + F(321, 156, '132', RED, 20) +
+    F(65, 156, 'Bình', INK, 20) + F(186, 156, '100', BLUE, 20) + F(321, 156, '140', RED, 20) +
     F(65, 210, 'Chi', INK, 20) + F(186, 210, '80', BLUE, 20) + F(321, 210, '116', RED, 20), 244);
 
   /* Apply figure: Group pulse table in PE class (assumed numbers) */
@@ -110,7 +110,7 @@
 
   KL.registerLesson({
     id: 's3-pulse-count',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Chỉ đếm mạch cổ tay 15 giây rồi ghi vào bảng, làm sao biết tim con đập nhanh hơn bao nhiêu sau khi chạy?',
@@ -160,8 +160,8 @@
         ],
         answer: 0,
         reveal: {
-          vi: 'Hoàn toàn **bình thường**! Khi chạy, cơ bắp cần thêm ô-xi nên tim đập nhanh hơn để bơm máu kịp thời. Ghi bảng số liệu giúp con thấy rõ nhịp tim tăng thêm `120 − 84 = 36` lần/phút.',
-          en: 'Completely **normal**! Active muscles need more oxygen, so the heart pumps faster. A data table shows the exact rise: `120 − 84 = 36` bpm.'
+          vi: 'Hoàn toàn **bình thường**! Khi chạy, cơ bắp cần thêm ô-xi nên tim đập nhanh hơn để bơm máu kịp thời. Ghi bảng số liệu giúp con so sánh rõ nhịp tim lúc nghỉ và sau khi chạy.',
+          en: 'Completely **normal**! Active muscles need more oxygen, so the heart pumps faster. A data table lets you compare resting and after-jog rates clearly.'
         }
       },
 
@@ -188,7 +188,7 @@
           { type: 'chain', title: { vi: 'Nhân 4 để ra 1 phút và ghi bảng', en: 'Multiply by 4 and build a table' }, items: [
             { svg: picCount15, alt: { vi: 'Một phút gồm 4 khoảng 15 giây, nên đếm 15 giây rồi nhân 4 (ví dụ 21 × 4 = 84 lần/phút).', en: 'One minute has four 15-second intervals, so count 15 s and multiply by 4 (21 × 4 = 84 bpm).' },
               text: { vi: '1 phút bằng 4 lần 15 giây: đếm 15 giây rồi **nhân 4**.', en: '1 minute is four 15-second blocks: count 15 s and **multiply by 4**.' } },
-            { svg: picTable, alt: { vi: 'Bảng nhịp tim giả sử: An nghỉ 84, chạy 120; Bình nghỉ 92, chạy 132; Chi nghỉ 80, chạy 116.', en: 'Assumed table: An 84/120, Binh 92/132, Chi 80/116 bpm.' },
+            { svg: picTable, alt: { vi: 'Bảng nhịp tim giả sử: An nghỉ 84, chạy 120; Bình nghỉ 100, chạy 140; Chi nghỉ 80, chạy 116.', en: 'Assumed table: An 84/120, Binh 100/140, Chi 80/116 bpm.' },
               text: { vi: 'Ghi vào **bảng số liệu** để so sánh bạn cao nhất, thấp nhất.', en: 'A **data table** helps compare highest and lowest rates.' } }
           ] },
           { type: 'check', question: { id: 's3pc-c1', type: 'mcq',
@@ -196,7 +196,7 @@
             options: [
               { text: { vi: '80 lần/phút', en: '80 bpm' }, correct: true, feedback: { vi: 'Chuẩn! 20 × 4 = 80 lần/phút (nằm trong khoảng 70–110 của trẻ 8–9 tuổi).', en: 'Right! 20 × 4 = 80 bpm (within the 70–110 resting range for ages 8–9).' } },
               { text: { vi: '20 lần/phút', en: '20 bpm' }, feedback: { vi: '20 mới là số nhịp trong 15 giây; phải nhân 4 để ra 60 giây (1 phút).', en: '20 is only for 15 seconds; multiply by 4 for 1 minute.' } },
-              { text: { vi: '40 lần/phút', en: '40 bpm' }, feedback: { vi: '20 × 2 = 40 mới là 30 giây; 1 phút cần nhân 4.', en: '20 × 2 = 40 is for 30 seconds; multiply by 4 for 1 minute.' } },
+              { text: { vi: '35 lần/phút', en: '35 bpm' }, feedback: { vi: 'Không lấy 20 + 15 = 35; 1 phút gồm 4 lần 15 giây nên nhân 4.', en: 'Do not add 20 + 15 = 35; 1 minute is four 15-second blocks, so multiply by 4.' } },
               { text: { vi: '24 lần/phút', en: '24 bpm' }, feedback: { vi: 'Ta nhân 4 (20 × 4 = 80), không cộng 4.', en: 'Multiply by 4 (20 × 4 = 80), do not add 4.' } }
             ],
             explain: { vi: '1 phút = 4 × 15 giây, nên lấy 20 × 4 = 80 lần/phút.', en: '1 minute = 4 × 15 s, so 20 × 4 = 80 bpm.' } } },
@@ -243,19 +243,19 @@
           { id: 's3pc-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnectTable,
-              alt: { vi: 'Bảng nhịp tim giả sử: An nghỉ 84, chạy 120; Bình nghỉ 92, chạy 132; Chi nghỉ 80, chạy 116.', en: 'Assumed table: An 84/120, Binh 92/132, Chi 80/116.' }
+              alt: { vi: 'Bảng nhịp tim giả sử: An nghỉ 84, chạy 120; Bình nghỉ 100, chạy 140; Chi nghỉ 80, chạy 116.', en: 'Assumed table: An 84/120, Binh 100/140, Chi 80/116.' }
             },
             prompt: { vi: 'Nhìn bảng số liệu trên (lần/phút, số giả sử). Sau khi chạy nhẹ, bạn nào có nhịp tim cao nhất?', en: 'Look at the assumed table (bpm). After jogging, who has the highest heart rate?' },
             options: [
-              { text: { vi: 'Bình (132 lần/phút)', en: 'Binh (132 bpm)' }, correct: true, feedback: { vi: 'Chuẩn! Đọc cột "Sau chạy": 132 > 120 > 116 nên Bình cao nhất.', en: 'Right! In the After-jog column, 132 > 120 > 116, so Binh is highest.' } },
-              { text: { vi: 'An (120 lần/phút)', en: 'An (120 bpm)' }, feedback: { vi: '120 nhỏ hơn 132 của Bình ở cùng cột Sau chạy.', en: '120 is less than Binh\'s 132 in the After-jog column.' } },
+              { text: { vi: 'Bình (140 lần/phút)', en: 'Binh (140 bpm)' }, correct: true, feedback: { vi: 'Chuẩn! Đọc cột "Sau chạy": 140 > 120 > 116 nên Bình cao nhất.', en: 'Right! In the After-jog column, 140 > 120 > 116, so Binh is highest.' } },
+              { text: { vi: 'An (120 lần/phút)', en: 'An (120 bpm)' }, feedback: { vi: '120 nhỏ hơn 140 của Bình ở cùng cột Sau chạy.', en: '120 is less than Binh\'s 140 in the After-jog column.' } },
               { text: { vi: 'Chi (116 lần/phút)', en: 'Chi (116 bpm)' }, feedback: { vi: '116 là số bé nhất trong cột Sau chạy.', en: '116 is the lowest in the After-jog column.' } },
-              { text: { vi: 'Bình (92 lần/phút)', en: 'Binh (92 bpm)' }, feedback: { vi: '92 là ở cột Nghỉ, đề hỏi cột Sau chạy (132).', en: '92 is in the Rest column; the question asks for After jog (132).' } }
+              { text: { vi: 'Bình (100 lần/phút)', en: 'Binh (100 bpm)' }, feedback: { vi: '100 là ở cột Nghỉ, đề hỏi cột Sau chạy (140).', en: '100 is in the Rest column; the question asks for After jog (140).' } }
             ],
-            explain: { vi: 'Đọc cột Sau chạy: 132 (Bình) lớn nhất trong ba số 120, 132, 116.', en: 'In the After-jog column, Binh\'s 132 bpm is the highest.' } },
+            explain: { vi: 'Đọc cột Sau chạy: 140 (Bình) lớn nhất trong ba số 120, 140, 116.', en: 'In the After-jog column, Binh\'s 140 bpm is the highest.' } },
 
           { id: 's3pc-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Lúc ngồi nghỉ, bạn Bình đếm được 23 nhịp mạch trong 15 giây. Nhịp tim của Bình trong 1 phút là bao nhiêu lần/phút?', en: 'At rest, Binh counts 23 wrist beats in 15 seconds. What is Binh\'s heart rate in bpm?' },
+            prompt: { vi: 'Lúc ngồi nghỉ, bạn Dũng đếm được 23 nhịp mạch trong 15 giây. Nhịp tim của Dũng trong 1 phút là bao nhiêu lần/phút?', en: 'At rest, Dung counts 23 wrist beats in 15 seconds. What is Dung\'s heart rate in bpm?' },
             answer: 92, tolerance: 0, unit: { vi: 'lần/phút', en: 'bpm' },
             commonErrors: [
               { value: 23, feedback: { vi: '23 mới là 15 giây; nhân 4 để ra 1 phút: 23 × 4 = 92.', en: '23 is for 15 seconds; multiply by 4: 23 × 4 = 92.' } },
@@ -275,13 +275,13 @@
             explain: { vi: 'Đếm trong 15 giây phải nhân 4 mới ra số nhịp trong 1 phút (22 × 4 = 88).', en: 'A 15-second count must be multiplied by 4 to get bpm (22 × 4 = 88).' } },
 
           { id: 's3pc-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Theo bảng của nhóm An – Bình – Chi (giả sử), nhịp tim của Bình tăng thêm bao nhiêu lần/phút sau khi chạy (từ 92 lên 132)?', en: 'From the table, by how many bpm did Binh\'s heart rate increase after jogging (from 92 to 132)?' },
+            prompt: { vi: 'Theo bảng của nhóm An – Bình – Chi (giả sử), nhịp tim của Bình tăng thêm bao nhiêu lần/phút sau khi chạy (từ 100 lên 140)?', en: 'From the table, by how many bpm did Binh\'s heart rate increase after jogging (from 100 to 140)?' },
             answer: 40, tolerance: 0, unit: { vi: 'lần/phút', en: 'bpm' },
             commonErrors: [
-              { value: 224, feedback: { vi: 'Tìm phần tăng thêm thì lấy 132 − 92 = 40, không cộng lại.', en: 'Subtract 132 − 92 = 40, do not add.' } }
+              { value: 240, feedback: { vi: 'Tìm phần tăng thêm thì lấy 140 − 100 = 40, không cộng lại.', en: 'Subtract 140 − 100 = 40, do not add.' } }
             ],
-            wrongFeedback: { vi: 'Lấy 132 trừ 92.', en: 'Subtract 92 from 132.' },
-            explain: { vi: '132 − 92 = 40 (lần/phút).', en: '132 − 92 = 40 bpm.' } },
+            wrongFeedback: { vi: 'Lấy 140 trừ 100.', en: 'Subtract 100 from 140.' },
+            explain: { vi: '140 − 100 = 40 (lần/phút).', en: '140 − 100 = 40 bpm.' } },
 
           { id: 's3pc-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Sau khi chạy nhẹ xong, cả nhóm ngồi nghỉ yên 5 phút rồi đếm mạch lại. Nhịp tim sẽ thay đổi thế nào?', en: 'After jogging, the group sits quietly for 5 minutes and counts again. How will the heart rate change?' },

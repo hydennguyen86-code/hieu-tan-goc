@@ -72,9 +72,9 @@
   }
 
   function figChainMidpoint() {
-    /* AB = 8 cm, tỉ lệ 38 px/cm, x0 = 48 -> xB = 352, M ở 4 cm -> xM = 200 */
-    var x0 = 48, sc = 38, y = 78;
-    var xA = x0, xM = x0 + 4 * sc, xB = x0 + 8 * sc;
+    /* AB = 10 cm, tỉ lệ 32 px/cm, x0 = 40 -> xB = 360, M ở 5 cm -> xM = 200 */
+    var x0 = 40, sc = 32, y = 78;
+    var xA = x0, xM = x0 + 5 * sc, xB = x0 + 10 * sc;
     return card(
       '<rect x="10" y="10" width="380" height="210" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>' +
       '<line x1="' + xA + '" y1="' + y + '" x2="' + xB + '" y2="' + y + '" stroke="' + BLUE + '" stroke-width="5"/>' +
@@ -86,8 +86,8 @@
       '<text x="' + xA + '" y="56" text-anchor="middle" font-size="20" font-weight="800" fill="' + BLUE + '">A</text>' +
       '<text x="' + xM + '" y="56" text-anchor="middle" font-size="20" font-weight="800" fill="' + GREEN + '">M</text>' +
       '<text x="' + xB + '" y="56" text-anchor="middle" font-size="20" font-weight="800" fill="' + BLUE + '">B</text>' +
-      rulerBar(x0, y, 8, sc, {}) +
-      t(200, 166, 'AM = MB = 4 cm', 'AM = MB = 4 cm', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }),
+      rulerBar(x0, y, 10, sc, {}) +
+      t(200, 166, 'AM = MB = 5 cm', 'AM = MB = 5 cm', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }),
       230
     );
   }
@@ -170,7 +170,7 @@
 
   KL.registerLesson({
     id: 'm3-midpoint',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q(
       'Cứ nằm giữa hai đầu đoạn thẳng thì có phải là trung điểm không? Con hãy đo và gấp giấy thử nhé!',
@@ -218,8 +218,8 @@
         ],
         answer: 1,
         reveal: q(
-          'M là điểm ở giữa A và B, nhưng AM = 4 cm còn MB = 8 cm nên chưa cách đều. Trung điểm phải cách đều hai đầu: 6 cm và 6 cm.',
-          'M is between A and B, but AM = 4 cm while MB = 8 cm. A midpoint must be equally far from both ends: 6 cm and 6 cm.'
+          'M là điểm ở giữa A và B, nhưng AM = 4 cm còn MB = 8 cm nên chưa cách đều. Trung điểm phải cách đều hai đầu (AM = MB).',
+          'M is between A and B, but AM = 4 cm while MB = 8 cm. A midpoint must be equally far from both ends (AM = MB).'
         )
       },
       explore: {
@@ -227,8 +227,8 @@
         widget: 'm3-midpoint/find-midpoint',
         tasks: [
           { id: 't-between', auto: true, text: q('Đặt M nằm giữa A và B nhưng không phải trung điểm', 'Place M between A and B but not at the midpoint') },
-          { id: 't-mid8', auto: true, text: q('Tìm đúng trung điểm của đoạn AB dài 8 cm', 'Find the exact midpoint of 8 cm segment AB') },
-          { id: 't-mid12', auto: true, text: q('Chuyển sang đoạn CD dài 12 cm và tìm trung điểm', 'Switch to 12 cm segment CD and find its midpoint') },
+          { id: 't-mid8', auto: true, text: q('Tìm đúng trung điểm của đoạn AB dài 10 cm', 'Find the exact midpoint of 10 cm segment AB') },
+          { id: 't-mid12', auto: true, text: q('Chuyển sang đoạn CD dài 10 cm, đặt chỗ khác, và tìm trung điểm', 'Switch to 10 cm segment CD, placed elsewhere, and find its midpoint') },
           { id: 't-off', auto: true, text: q('Thử đưa M ra ngoài đoạn hoặc nhấc M lệch khỏi đường thẳng', 'Try moving M outside the segment or off the straight line') }
         ]
       },
@@ -246,8 +246,8 @@
               },
               {
                 svg: figChainMidpoint(),
-                alt: q('Đoạn AB dài 8 cm trên thước, điểm M ở vạch 4 cm chia thành hai đoạn AM = MB = 4 cm.', 'An 8 cm segment AB on a ruler with M at 4 cm splitting it into AM = MB = 4 cm.'),
-                text: q('Đo AB rồi chia đôi: 8 : 2 = 4 cm.', 'Measure AB and halve it: 8 ÷ 2 = 4 cm.')
+                alt: q('Đoạn AB dài 10 cm trên thước, điểm M ở vạch 5 cm chia thành hai đoạn AM = MB = 5 cm.', 'A 10 cm segment AB on a ruler with M at 5 cm splitting it into AM = MB = 5 cm.'),
+                text: q('Đo AB rồi chia đôi: 10 : 2 = 5 cm.', 'Measure AB and halve it: 10 ÷ 2 = 5 cm.')
               },
               {
                 svg: figChainFold(),
@@ -329,7 +329,7 @@
                 correct: true
               },
               {
-                text: q('Vì độ dài 5 cm là số lẻ không chia đôi được.', 'Because 5 cm is an odd number.'),
+                text: q('Vì độ dài 5 cm là số lẻ không chia đôi được.', 'Because 5 cm is odd and cannot be halved.'),
                 feedback: q('5 cm là độ dài NA và NB đã bằng nhau; lý do sai là N không nằm trên đoạn AB.', 'NA and NB are already equal; the issue is that N is not on segment AB.'),
                 correct: false
               },
@@ -421,16 +421,16 @@
               },
               {
                 text: q('Vạch 6 cm.', 'At the 6 cm mark.'),
-                feedback: q('Đúng! Đoạn AB dài 10 − 2 = 8 cm, một nửa là 4 cm, từ vạch 2 cộng 4 đến vạch 6 cm.', 'Right! AB is 10 − 2 = 8 cm long, half is 4 cm, and 2 + 4 = 6 cm.'),
+                feedback: q('Đúng! Đoạn AB dài 10 − 2 = 8 cm, một nửa là 4 cm; đi thêm 4 cm từ vạch 2 cm tới đúng vạch 6 cm.', 'Right! AB is 10 − 2 = 8 cm, half is 4 cm; moving 4 cm past the 2 cm mark lands on 6 cm.'),
                 correct: true
               },
               {
                 text: q('Vạch 4 cm.', 'At the 4 cm mark.'),
-                feedback: q('4 cm là độ dài đoạn AM, còn vị trí trên thước phải tính từ vạch 2 cm: 2 + 4 = 6 cm.', '4 cm is the length of AM, so on the ruler M sits at 2 + 4 = 6 cm.'),
+                feedback: q('4 cm mới là độ dài đoạn AM; trên thước phải tính từ vạch 2 cm tiến thêm 4 cm nữa.', '4 cm is only the length of AM; on the ruler count 4 cm forward from the 2 cm mark.'),
                 correct: false
               }
             ],
-            explain: q('Đoạn AB dài 10 − 2 = 8 cm, nên AM = 4 cm; điểm M nằm ở vạch 2 + 4 = 6 cm.', 'AB is 10 − 2 = 8 cm, so AM = 4 cm and M sits at 2 + 4 = 6 cm.')
+            explain: q('Đoạn AB dài 10 − 2 = 8 cm nên AM dài 4 cm; từ vạch 2 cm tiến thêm 4 cm đến đúng vạch 6 cm.', 'AB is 10 − 2 = 8 cm, so AM is 4 cm; going 4 cm past the 2 cm mark reaches the 6 cm mark.')
           }
         ]
       },
@@ -444,7 +444,7 @@
             prompt: q('Hà có băng giấy màu dài 20 cm và muốn chia thành 2 băng giấy bằng nhau (mỗi băng 10 cm) mà không có thước đo. Hà nên làm cách nào an toàn và chính xác?', 'Ha has a 20 cm paper strip and wants two equal 10 cm strips without a ruler. What is the safest accurate way?'),
             options: [
               {
-                text: q('Gấp đôi cho hai đầu trùng khít rồi nhờ người lớn cắt theo nếp gấp.', 'Fold ends together cleanly and ask a grown-up to cut along the crease.'),
+                text: q('Gấp đôi cho hai đầu trùng khít rồi nhờ người lớn cắt theo nếp.', 'Fold ends together and ask an adult to cut along the crease.'),
                 feedback: q('Đúng! Gấp đôi tìm đúng trung điểm 10 cm, và nhờ người lớn hỗ trợ khi dùng kéo rất an toàn.', 'Right! Folding finds the exact 10 cm midpoint, and asking a grown-up to help with scissors is safe.'),
                 correct: true
               },
