@@ -223,7 +223,7 @@
 
   KL.registerLesson({
     id: 'm3-fractions',
-    version: 8,
+    version: 9,
     minutes: 18,
     summary: q('Hai cái bánh bằng nhau: cắt 2 phần hay 4 phần thì phần nào to hơn? Hiểu “một phần mấy” từ cái bánh.', 'Two equal cakes: is a piece bigger when cut in 2 or in 4? Understand “one of equal parts” from a cake.'),
 
@@ -251,9 +251,9 @@
         scenario: q('Mai và Nam có hai cái bánh to bằng nhau. Mai cắt bánh thành 2 phần bằng nhau.\nNam cắt bánh thành 4 phần bằng nhau. Mỗi bạn lấy một phần.', 'Mai and Nam have two cakes of the same size. Mai cuts her cake into 2 equal pieces.\nNam cuts his into 4 equal pieces. Each takes one piece.'),
         prompt: q('Phần của ai to hơn?', 'Whose piece is bigger?'),
         options: [
-          { text: q('Của Nam, vì 4 lớn hơn 2', 'Nam’s, because 4 is bigger than 2') },
-          { text: q('Của Mai', 'Mai’s') },
-          { text: q('To bằng nhau', 'The same size') }
+          { text: q('Của Nam, vì 4 lớn hơn 2', 'Nam’s, since 4 is bigger') },
+          { text: q('Của Mai, vì ít phần hơn', 'Mai’s, with fewer pieces') },
+          { text: q('Hai phần to bằng nhau', 'Both pieces are the same') }
         ],
         answer: 1,
         reveal: q('Phần của Mai to hơn. Cắt ít phần thì mỗi phần to.\nCắt nhiều phần thì mỗi phần bé. Hôm nay con sẽ tự thấy.', 'Mai’s piece is bigger. Fewer pieces means each piece is big.\nMore pieces means each piece is small. Today you will see it yourself.')
@@ -293,7 +293,7 @@
             prompt: q('Bánh cắt 3 phần: một phần to, hai phần bé. Phần to có là “một phần ba” không?', 'A cake is cut in 3 pieces: one big, two small. Is the big piece “one third”?'),
             figure: { svg: picBigSmall, alt: q('Cái bánh tròn cắt 3 phần: một nửa to tô màu và hai phần bé.', 'A round cake cut in 3 pieces: one big coloured half and two small pieces.') },
             options: [
-              { text: q('Không, vì các phần không bằng nhau', 'No, because the pieces are not equal'), correct: true, feedback: q('Đúng! Phải bằng nhau mới gọi là một phần ba.', 'Yes! The pieces must be equal to say one third.') },
+              { text: q('Không, vì ba miếng to nhỏ khác nhau', 'No, because the three pieces differ'), correct: true, feedback: q('Đúng! Phải bằng nhau mới gọi là một phần ba.', 'Yes! The pieces must be equal to say one third.') },
               { text: q('Có, vì cái bánh được cắt thành 3 phần', 'Yes, because the cake is cut in 3 pieces'), feedback: q('Có 3 phần chưa đủ. Ở máy, cắt “Không bằng nhau” rồi chạm một phần: máy không gọi tên.', 'Having 3 pieces is not enough. In the lab, cut “Not equal” and tap a piece: it has no name.') },
               { text: q('Có, vì nó là phần to nhất', 'Yes, because it is the biggest'), feedback: q('Phần to nhất to hơn một phần ba. Ba phần phải to bằng nhau.', 'The biggest piece is bigger than one third. All three pieces must be the same size.') }
             ],
@@ -331,11 +331,11 @@
             prompt: q('An xếp đều 12 viên bi vào 4 túi rồi tặng bạn 1/4 số bi đó. An tặng mấy viên bi?', 'An puts 12 marbles equally into 4 bags and gives a friend 1/4 of them. How many marbles does An give?'),
             figure: { svg: picBags12, alt: q('12 viên bi chia đều vào 4 túi, mỗi túi 3 viên bi; túi đầu tiên được tô màu cam.', '12 marbles split equally into 4 bags of 3 marbles each; the first bag is shaded orange.') },
             options: [
-              { text: q('3 viên bi', '3 marbles'), correct: true, feedback: q('Chia đều 12 viên thành 4 túi, mỗi túi có 12 : 4 = 3 viên bi.', 'Splitting 12 marbles equally into 4 bags gives 12 ÷ 4 = 3 marbles in each bag.') },
+              { text: q('3 viên bi', '3 marbles'), correct: true, feedback: q('Chia đều 12 viên vào 4 túi thì mỗi túi có đúng 3 viên bi (vì 3 × 4 = 12).', 'Splitting 12 marbles equally into 4 bags puts 3 marbles in each bag.') },
               { text: q('4 viên bi', '4 marbles'), feedback: q('4 là số túi, không phải số bi trong một túi. Con đếm số bi trong một túi màu cam nhé.', '4 is the number of bags, not marbles in one bag. Count the marbles in the orange bag.') },
               { text: q('8 viên bi', '8 marbles'), feedback: q('8 là 12 trừ 4. Muốn tìm 1/4 của 12 viên bi, ta chia cho 4 chứ không trừ đi 4.', '8 is 12 minus 4. To find 1/4 of 12 marbles, divide by 4 instead of subtracting 4.') }
             ],
-            explain: q('1/4 của 12 viên bi là 12 : 4 = 3 viên bi.', '1/4 of 12 marbles is 12 ÷ 4 = 3 marbles.') } },
+            explain: q('Chia đều 12 viên bi cho 4 túi, mỗi túi được 3 viên bi.', 'Splitting 12 marbles equally into 4 bags gives 3 marbles per bag.') } },
           { type: 'callout', kind: 'myth', text: q('**“Phân số chỉ dùng cho hình tròn.”** Không! Bánh tròn, thanh dài, nhóm bi, sợi dây đều chia được thành các phần bằng nhau.', '**“Fractions are only for circles.”** No! A round cake, a bar, a group of marbles or a string can all be cut into equal parts.') },
           { type: 'figure', svg: picAnyShape,
             alt: q('Bánh tròn chia 2 phần, thanh chia 3 phần, 4 viên bi chia 2 nhóm, sợi dây chia 4 đoạn bằng nhau. Mỗi cái có một phần tô màu.', 'A round cake in 2 pieces, a bar in 3, 4 marbles in 2 groups, a string in 4 equal bits. One part of each is coloured.') },
@@ -380,20 +380,20 @@
             explain: q('Cần đủ hai điều. Phải đúng số phần, và các phần phải bằng nhau.', 'You need two things: the right number of pieces, and equal pieces.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Lan cắt bánh 3 phần: một phần to, hai phần bé. Lan lấy phần to và nói: “Tớ lấy một phần ba cái bánh.” Lan sai ở đâu?', 'Lan cuts a cake into 3 pieces: one big, two small. She takes the big one and says: “I take one third of the cake.” What is wrong?'),
+            prompt: q('Lan cắt sợi dây thành 4 đoạn dài ngắn khác nhau. Lan lấy đoạn dài nhất và nói: “Tớ lấy một phần tư sợi dây.” Lan sai ở đâu?', 'Lan cuts a rope into 4 pieces of different lengths. She takes the longest one and says: “I take one quarter of the rope.” What is wrong?'),
             options: [
-              { text: q('Các phần không bằng nhau nên không gọi là một phần ba', 'The pieces are not equal, so it is not one third'), correct: true, feedback: q('Đúng! Phải cắt 3 phần bằng nhau.', 'Yes! The 3 pieces must be equal.') },
-              { text: q('Lan phải lấy phần bé nhất mới là một phần ba', 'Lan must take the smallest piece to get one third'), feedback: q('Phần bé nhất cũng không phải một phần ba, vì ba phần không bằng nhau. Chỗ sai là các phần to nhỏ khác nhau.', 'The smallest piece is not one third either, because the three pieces are not equal. What is wrong is that the pieces differ in size.') },
-              { text: q('Lan không sai: có 3 phần, lấy một phần là một phần ba', 'Lan is right: 3 pieces, take one, that is one third'), feedback: q('Các phần to nhỏ khác nhau. Con thử so phần to nhất với một phần của cách cắt 3 phần bằng nhau xem.', 'The pieces differ in size. Compare the biggest piece with one piece of an equal 3-way cut.') }
+              { text: q('Các đoạn không bằng nhau nên không gọi là một phần tư', 'The pieces are not equal, so it is not one quarter'), correct: true, feedback: q('Đúng! Phải cắt 4 đoạn dài bằng nhau.', 'Yes! The 4 pieces must be equally long.') },
+              { text: q('Lan phải lấy đoạn ngắn nhất mới là một phần tư', 'Lan must take the shortest piece for one quarter'), feedback: q('Đoạn ngắn nhất cũng không phải một phần tư, vì bốn đoạn không bằng nhau. Chỗ sai là các đoạn dài ngắn khác nhau.', 'The shortest piece is not one quarter either, because the four pieces are not equal. What is wrong is that the pieces differ in length.') },
+              { text: q('Lan không sai: có 4 đoạn, lấy một đoạn là một phần tư', 'Lan is right: 4 pieces, take one, that is one quarter'), feedback: q('Các đoạn dài ngắn khác nhau. Con thử so đoạn dài nhất với một đoạn của cách cắt 4 đoạn bằng nhau xem.', 'The pieces differ in length. Compare the longest piece with one piece of an equal 4-way cut.') }
             ],
-            explain: q('Phải chia bằng nhau mới gọi được “một phần ba”.', 'The pieces must be equal to say “one third”.') },
+            explain: q('Phải chia 4 đoạn bằng nhau mới gọi được “một phần tư”.', 'The pieces must be equal to say “one quarter”.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nam cắt bánh thành 4 phần bằng nhau. Nếu cắt thành 8 phần bằng nhau thì mỗi phần thế nào?', 'Nam cuts a cake into 4 equal pieces. If he cuts 8 equal pieces instead, each piece is...'),
             options: [
-              { text: q('Bé hơn', 'Smaller'), correct: true, feedback: q('Đúng! Cùng một cái bánh chia cho nhiều phần hơn nên mỗi phần bé đi.', 'Yes! The same cake shared by more pieces makes each piece smaller.') },
+              { text: q('Bé hơn, vì chia nhiều phần', 'Smaller, as there are more pieces'), correct: true, feedback: q('Đúng! Cùng một cái bánh chia cho nhiều phần hơn nên mỗi phần bé đi.', 'Yes! The same cake shared by more pieces makes each piece smaller.') },
               { text: q('To hơn, vì 8 lớn hơn 4', 'Bigger, because 8 is bigger than 4'), feedback: q('Số 8 lớn hơn, nhưng là số phần, không phải cỡ phần. Con xem lại thanh 1/4 và 1/8.', 'The 8 is bigger, but it counts pieces, not size. Look again at the 1/4 and 1/8 bars.') },
-              { text: q('Vẫn như cũ', 'The same') , feedback: q('Cái bánh không đổi nhưng chia nhiều phần hơn, nên mỗi phần phải khác.', 'The cake is the same but cut into more pieces, so each piece must change.') }
+              { text: q('Vẫn to bằng lúc chia 4 phần', 'Still the same size as before'), feedback: q('Cái bánh không đổi nhưng chia nhiều phần hơn, nên mỗi phần phải khác.', 'The cake is the same but cut into more pieces, so each piece must change.') }
             ],
             explain: q('Nhiều phần hơn thì mỗi phần bé hơn.', 'More pieces make each piece smaller.') },
 
@@ -418,24 +418,24 @@
             explain: q('Bằng nhau thì gọi được tên. Không bằng nhau thì không.', 'Equal pieces can be named. Unequal ones cannot.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối một phần tư với phép chia cho 4\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phép chia</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Division</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">8 : 4 = 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Chia đều 8 viên thành 4 phần</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Split 8 into 4 equal groups</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Một phần tư (1/4)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">One quarter (1/4)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">1/4 của 8 = 2</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">1/4 of 8 = 2</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Lấy 1 phần trong 4 phần đều</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Take 1 of the 4 equal parts</text></g></svg>", alt: {"vi":"Tìm một phần tư của 8 viên kẹo chính là chia đều 8 cho 4 để lấy 1 phần.","en":"Finding one quarter of 8 sweets means dividing 8 equally by 4."} },
-            prompt: q('Muốn tìm 1/4 của 8 viên kẹo, ta làm phép tính nào?', 'To find 1/4 of 8 candies, which calculation do we do?'),
+            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối một phần tư với phép chia cho 4\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Phép chia</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Division</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">16 : 4 = 4</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Chia đều 16 thành 4 phần</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Split 16 into 4 equal groups</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Một phần tư (1/4)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">One quarter (1/4)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">1/4 của 16 = 4</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">1/4 of 16 = 4</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Lấy 1 phần trong 4 phần đều</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Take 1 of the 4 equal parts</text></g></svg>", alt: {"vi":"Ví dụ nối bài: tìm một phần tư của 16 viên là chia đều 16 cho 4 để lấy 1 phần.","en":"Bridge example: finding one quarter of 16 items means dividing 16 equally by 4."} },
+            prompt: q('Muốn tìm 1/4 của 32 viên kẹo, ta làm phép tính nào?', 'To find 1/4 of 32 candies, which calculation do we do?'),
             options: [
-              { text: q('8 : 4', '8 ÷ 4'), correct: true, feedback: q('Đúng! Chia 8 viên thành 4 nhóm bằng nhau: mỗi nhóm 2 viên.', 'Yes! Split 8 candies into 4 equal groups: 2 in each.') },
-              { text: q('4 : 8', '4 ÷ 8'), feedback: q('Trong phép chia, con không đổi chỗ hai số được. Con nghĩ xem, ta chia số kẹo cho số nhóm, hay số nhóm cho số kẹo?', 'We cannot swap in a division. Think: do we divide the candies by the groups, or the groups by the candies?') },
-              { text: q('8 × 4', '8 × 4'), feedback: q('Nhân sẽ làm số to lên 32. Mà 1/4 của 8 phải bé hơn 8.', 'Multiplying gives 32. But 1/4 of 8 must be smaller than 8.') }
+              { text: q('32 : 4', '32 ÷ 4'), correct: true, feedback: q('Đúng! Chia 32 viên thành 4 nhóm bằng nhau: mỗi nhóm 8 viên.', 'Yes! Split 32 candies into 4 equal groups: 8 in each.') },
+              { text: q('4 : 32', '4 ÷ 32'), feedback: q('Trong phép chia, con không đổi chỗ hai số được. Con nghĩ xem, ta chia số kẹo cho số nhóm, hay số nhóm cho số kẹo?', 'We cannot swap in a division. Think: do we divide the candies by the groups, or the groups by the candies?') },
+              { text: q('32 × 4', '32 × 4'), feedback: q('Nhân sẽ làm số to lên 128. Mà 1/4 của 32 phải bé hơn 32.', 'Multiplying gives 128. But 1/4 of 32 must be smaller than 32.') }
             ],
             explain: q('Một phần mấy của một nhóm là phép chia.', 'One part of a group is a division.') },
 
           { id: 'p-number', type: 'numeric', kind: 'compute',
-            prompt: q('1/3 của 15 viên bi là bao nhiêu viên?', 'How many marbles is 1/3 of 15?'),
-            answer: 5, tolerance: 0, unit: q('viên', 'marbles'),
+            prompt: q('1/3 của 27 viên bi là bao nhiêu viên?', 'How many marbles is 1/3 of 27?'),
+            answer: 9, tolerance: 0, unit: q('viên', 'marbles'),
             commonErrors: [
               { value: 3, feedback: q('3 là số nhóm. Ta hỏi mỗi nhóm có mấy viên.', '3 is the number of groups. We want how many in one group.') },
-              { value: 45, feedback: q('45 là 15 × 3. 1/3 của 15 phải bé hơn 15.', '45 is 15 × 3. 1/3 of 15 must be less than 15.') }
+              { value: 81, feedback: q('81 là 27 × 3. 1/3 của 27 phải bé hơn 27.', '81 is 27 × 3. 1/3 of 27 must be less than 27.') }
             ],
-            wrongFeedback: q('Chia 15 viên bi thành 3 nhóm bằng nhau. Mỗi nhóm có mấy viên?', 'Split 15 marbles into 3 equal groups. How many in each?'),
-            explain: q('15 : 3 = 5.', '15 ÷ 3 = 5.') },
+            wrongFeedback: q('Chia 27 viên bi thành 3 nhóm bằng nhau. Mỗi nhóm có mấy viên?', 'Split 27 marbles into 3 equal groups. How many in each?'),
+            explain: q('1/3 của 27 là 27 : 3 = 9.', '1/3 of 27 is 27 ÷ 3 = 9.') },
 
           { id: 'm3-frac-apply-15oranges-fifth', type: 'mcq', kind: 'real-world',
             prompt: q('Mẹ xếp đều 15 quả cam vào 5 đĩa. Cả nhà ăn 1/5 số cam đó. Cả nhà ăn mấy quả?', 'Mum puts 15 oranges equally on 5 plates. The family eats 1/5 of them. How many oranges were eaten?'),
@@ -465,11 +465,11 @@
             explain: q('Chia đều cho mấy bạn thì mỗi bạn được một phần mấy.', 'Share equally among 4 friends: each gets one quarter. Among 3: one third.') },
 
           { id: 'a-compare', type: 'mcq', kind: 'real-world',
-            prompt: q('Hai bạn ăn hai cái bánh giống nhau. Mai ăn 1/2 cái bánh, Nam ăn 1/4 cái bánh. Ai ăn nhiều hơn?', 'Two friends eat two identical cakes. Mai eats 1/2 of a cake, Nam eats 1/4. Who eats more?'),
+            prompt: q('Hai bạn ăn hai cái bánh giống nhau. Mai ăn 1/6 cái bánh, Nam ăn 1/3 cái bánh. Ai ăn nhiều hơn?', 'Two friends eat two identical cakes. Mai eats 1/6 of a cake, Nam eats 1/3. Who eats more?'),
             options: [
-              { text: q('Mai', 'Mai'), correct: true, feedback: q('Đúng! 1/2 to hơn 1/4 vì chia ít phần hơn.', 'Yes! 1/2 is bigger than 1/4 because there are fewer pieces.') },
-              { text: q('Nam, vì 4 lớn hơn 2', 'Nam, because 4 is bigger than 2'), feedback: q('4 là số phần, không phải cỡ phần. Nhiều phần hơn thì phần bé hơn.', '4 counts pieces, not size. More pieces means smaller pieces.') },
-              { text: q('Hai bạn ăn bằng nhau', 'They eat the same'), feedback: q('1/2 và 1/4 khác nhau. Con xem lại chế độ so sánh hai bánh.', '1/2 and 1/4 are different. Look at the compare view again.') }
+              { text: q('Nam, vì 1/3 to hơn 1/6', 'Nam, because 1/3 is bigger'), correct: true, feedback: q('Đúng! 1/3 to hơn 1/6 vì chia ít phần hơn.', 'Yes! 1/3 is bigger than 1/6 because there are fewer pieces.') },
+              { text: q('Mai, vì 6 lớn hơn 3', 'Mai, because 6 is bigger than 3'), feedback: q('6 là số phần, không phải cỡ phần. Nhiều phần hơn thì phần bé hơn.', '6 counts pieces, not size. More pieces means smaller pieces.') },
+              { text: q('Hai bạn ăn nhiều như nhau', 'They eat the same amount'), feedback: q('1/3 và 1/6 khác nhau. Con xem lại chế độ so sánh hai bánh.', '1/3 and 1/6 are different. Look at the compare view again.') }
             ],
             explain: q('Cùng một cái bánh: ít phần hơn thì mỗi phần to hơn.', 'Same cake: fewer pieces, bigger pieces.') },
 
@@ -477,7 +477,7 @@
             prompt: q('Mai có một cái bánh to, Nam có một cái bánh bé. Mỗi bạn ăn một nửa cái bánh của mình. Ai ăn nhiều bánh hơn?', 'Mai has a BIG cake and Nam has a SMALL cake. Each eats half of their own cake. Who eats more cake?'),
             options: [
               { text: q('Mai, vì nửa bánh to thì to hơn', 'Mai, because half of a big cake is bigger'), correct: true, feedback: q('Đúng! Bánh to thì một nửa cũng to. Bánh bé thì một nửa cũng bé.', 'Yes! A big cake has a big half. A small cake has a small half.') },
-              { text: q('Bằng nhau, vì cùng là một nửa', 'The same, because both are half'), feedback: q('Cùng là 1/2 nhưng hai cái bánh to nhỏ khác nhau. Con thử vẽ hai cái bánh đó rồi tô một nửa mỗi cái xem.', 'Both are 1/2 but the cakes differ in size. Try drawing both cakes and colouring half of each.') },
+              { text: q('Bằng nhau, vì hai bạn đều ăn nửa', 'The same, because both are half'), feedback: q('Cùng là 1/2 nhưng hai cái bánh to nhỏ khác nhau. Con thử vẽ hai cái bánh đó rồi tô một nửa mỗi cái xem.', 'Both are 1/2 but the cakes differ in size. Try drawing both cakes and colouring half of each.') },
               { text: q('Nam, vì bánh bé nên dễ ăn hết', 'Nam, because a small cake is easy to finish'), feedback: q('Nam ăn một nửa bánh bé, được ít hơn một nửa bánh to.', 'Nam eats half of a small cake, which is less than half of a big cake.') }
             ],
             explain: q('Bánh to và bánh bé thì nửa bánh cũng khác nhau. Muốn so, hai cái bánh phải to bằng nhau.', 'Half of a big cake is not the same as half of a small cake. To compare, the two cakes must be the same size.') },
@@ -486,9 +486,9 @@
             prompt: q('Bánh to dài gấp 3 lần bánh nhỏ. Con nhìn hình: 1/2 bánh nhỏ hay 1/4 bánh to nhiều hơn?', 'The big cake is 3 times as long as the small cake. Look: is 1/2 of the small cake or 1/4 of the big cake more?'),
             figure: { svg: picWholeSize, alt: q('Hai thanh bánh vẽ đúng tỉ lệ, bánh to dài gấp 3 bánh nhỏ. Phần tô 1/4 bánh to dài hơn hẳn phần tô 1/2 bánh nhỏ.', 'Two cake bars drawn to scale, the big one 3 times as long. The shaded 1/4 of the big cake is clearly longer than 1/2 of the small cake.') },
             options: [
-              { text: q('1/4 bánh to nhiều hơn', '1/4 of the big cake is more'), correct: true, feedback: q('Bánh to gấp 3 nên 1/4 của nó vẫn dài hơn 1/2 bánh nhỏ. Muốn so “một phần mấy” phải xem cái nguyên.', 'The big cake is 3 times as long, so 1/4 of it beats 1/2 of the small one. Always check the whole first.') },
+              { text: q('1/4 bánh to, vì bánh to dài gấp 3', '1/4 of the big cake, which is 3 times longer'), correct: true, feedback: q('Bánh to gấp 3 nên 1/4 của nó vẫn dài hơn 1/2 bánh nhỏ. Muốn so “một phần mấy” phải xem cái nguyên.', 'The big cake is 3 times as long, so 1/4 of it beats 1/2 of the small one. Always check the whole first.') },
               { text: q('1/2 bánh nhỏ, vì 1/2 luôn lớn hơn 1/4', '1/2 of the small cake, as 1/2 beats 1/4'), feedback: q('1/2 chỉ lớn hơn 1/4 khi cắt trên hai cái bánh bằng nhau. Ở đây bánh to gấp 3 lần bánh nhỏ.', '1/2 is bigger than 1/4 only for equal cakes. Here the big cake is 3 times as big.') },
-              { text: q('Hai phần bánh bằng nhau', 'Both cake pieces are equal'), feedback: q('Con so trực tiếp hai phần màu cam trong hình: phần của bánh to dài hơn phần của bánh nhỏ.', 'Compare the two orange pieces in the picture: the piece from the big cake is longer.') }
+              { text: q('Hai phần bánh tô màu dài bằng nhau', 'The two shaded pieces are equally long'), feedback: q('Con so trực tiếp hai phần màu cam trong hình: phần của bánh to dài hơn phần của bánh nhỏ.', 'Compare the two orange pieces in the picture: the piece from the big cake is longer.') }
             ],
             explain: q('Muốn so sánh 1/2 với 1/4 thì hai cái bánh phải bằng nhau. Bánh khác cỡ thì phần 1/4 vẫn có thể to hơn 1/2.', 'To compare 1/2 and 1/4, the two cakes must be the same size. With a much bigger cake, 1/4 can be larger than 1/2.') },
 
@@ -519,7 +519,7 @@
             back: q('4 viên, vì 12 : 3 = 4.', '4 marbles, because 12 ÷ 3 = 4.'),
             figure: { svg: figGroup, alt: q('12 viên bi chia 3 nhóm, mỗi nhóm 4.', '12 marbles in 3 groups of 4.') } },
           { id: 'link-div', front: q('Một phần mấy của một nhóm nối với phép tính nào?', 'Which operation connects to one part of a group?'),
-            back: q('Phép chia. 1/4 của 8 = 8 : 4.', 'Division. 1/4 of 8 = 8 ÷ 4.') },
+            back: q('Phép chia. Muốn tìm 1/4 của một nhóm, ta chia đều số đó cho 4.', 'Division. To find 1/4 of a group, divide the total by 4.') },
           { id: 'whole', front: q('Nửa cái bánh to và nửa cái bánh bé có bằng nhau không?', 'Are half of a big cake and half of a small cake equal?'),
             back: q('Không. Bánh to và bánh bé thì nửa bánh cũng khác nhau. Muốn so, hai bánh phải to bằng nhau.', 'No. Half of a big cake and half of a small cake are different. To compare, the cakes must be the same size.') }
         ]
@@ -538,10 +538,10 @@
  },
  "figures": {
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><circle cx=\"132\" cy=\"110\" r=\"70\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M132,110 L132,40 A70,70 0 1 1 72,145 Z\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"132\" y1=\"110\" x2=\"72\" y2=\"75\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"236\" y=\"64\" width=\"136\" height=\"74\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"304\" y=\"110\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">1/3 ?</text><circle cx=\"356\" cy=\"54\" r=\"18\" fill=\"#ea580c\"/><text x=\"356\" y=\"61\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"132\" y=\"24\" width=\"136\" height=\"64\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"66\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">1/4 ?</text><path d=\"M110,92 L120,128\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect class=\"rope\" x=\"40\" y=\"132\" width=\"140\" height=\"26\" rx=\"6\" fill=\"#ea580c\" stroke=\"#78350f\" stroke-width=\"3\"/><rect class=\"rope\" x=\"180\" y=\"132\" width=\"60\" height=\"26\" rx=\"6\" fill=\"#fde68a\" stroke=\"#78350f\" stroke-width=\"3\"/><rect class=\"rope\" x=\"240\" y=\"132\" width=\"80\" height=\"26\" rx=\"6\" fill=\"#fde68a\" stroke=\"#78350f\" stroke-width=\"3\"/><rect class=\"rope\" x=\"320\" y=\"132\" width=\"40\" height=\"26\" rx=\"6\" fill=\"#fde68a\" stroke=\"#78350f\" stroke-width=\"3\"/></svg>",
    "alt": {
-    "vi": "Bánh tròn cắt 3 miếng không đều kèm lời Lan 1/3?",
-    "en": "Circle cut into 3 unequal pieces with Lan saying 1/3?"
+    "vi": "Sợi dây cắt thành 4 đoạn dài ngắn khác nhau, đoạn dài nhất tô cam, bên trên ghi 1/4 ?",
+    "en": "A rope cut into 4 pieces of different lengths, the longest shaded orange, with 1/4 ? above it"
    }
   },
   "p-whatif": {
@@ -552,10 +552,10 @@
    }
   },
   "p-number": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"64\" y=\"42\" width=\"272\" height=\"32\" rx=\"10\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><circle cx=\"94\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"146\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"198\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"250\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"302\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"94\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"146\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"198\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"250\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"302\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"94\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"146\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"198\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"250\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"302\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1/3 số bi là mấy viên?</text><text class=\"en\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">How many marbles is 1/3?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"38\" y=\"42\" width=\"324\" height=\"32\" rx=\"10\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><circle cx=\"56\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"92\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"128\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"164\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"200\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"236\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"272\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"308\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"344\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"56\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"92\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"128\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"164\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"200\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"236\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"272\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"308\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"344\" cy=\"90\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"56\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"92\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"128\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"164\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"200\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"236\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"272\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"308\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><circle cx=\"344\" cy=\"122\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">1/3 số bi là mấy viên?</text><text class=\"en\" x=\"200\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">How many marbles is 1/3?</text></g></svg>",
    "alt": {
-    "vi": "15 viên bi xanh xếp 3 hàng 5 viên, khoanh 1 hàng",
-    "en": "15 blue marbles in 3 rows of 5, 1 row dashed"
+    "vi": "27 viên bi xanh xếp 3 hàng, mỗi hàng 9 viên, khoanh 1 hàng",
+    "en": "27 blue marbles in 3 rows of 9, 1 row dashed"
    }
   },
   "a-pizza": {
@@ -566,15 +566,15 @@
    }
   },
   "a-compare": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"100\" cy=\"98\" r=\"54\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">1/2</text><text x=\"100\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mai</text><circle cx=\"200\" cy=\"98\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text><circle cx=\"300\" cy=\"98\" r=\"54\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/><text x=\"300\" y=\"106\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">1/4</text><text x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nam</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><circle cx=\"100\" cy=\"98\" r=\"58\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><path d=\"M100,98 L100,40 A58,58 0 0 1 150.2,69.0 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"98\" x2=\"100.0\" y2=\"40.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"98\" x2=\"150.2\" y2=\"69.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"98\" x2=\"150.2\" y2=\"127.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"98\" x2=\"100.0\" y2=\"156.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"98\" x2=\"49.8\" y2=\"127.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"98\" x2=\"49.8\" y2=\"69.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">Mai: 1/6</text><circle cx=\"200\" cy=\"98\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text><circle cx=\"300\" cy=\"98\" r=\"58\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/><path d=\"M300,98 L300,40 A58,58 0 0 1 350.2,127.0 Z\" fill=\"#16a34a\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"300\" y1=\"98\" x2=\"300.0\" y2=\"40.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"300\" y1=\"98\" x2=\"350.2\" y2=\"127.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"300\" y1=\"98\" x2=\"249.8\" y2=\"127.0\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"300\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#16a34a\">Nam: 1/3</text></svg>",
    "alt": {
-    "vi": "Hai bánh ghi Mai 1/2 và Nam 1/4 với dấu hỏi",
-    "en": "Two cakes labeled Mai 1/2 and Nam 1/4 with question mark"
+    "vi": "Hai bánh tròn to bằng nhau: bánh của Mai chia 6 phần bằng nhau, tô 1 phần (1/6); bánh của Nam chia 3 phần bằng nhau, tô 1 phần (1/3). Giữa có dấu hỏi.",
+    "en": "Two round cakes of the same size: Mai's is cut into 6 equal pieces with 1 shaded (1/6); Nam's is cut into 3 equal pieces with 1 shaded (1/3). A question mark between them."
    }
   }
  },
  "prompts": {
-  "p-error": "Lan cắt bánh thành 3 phần không đều rồi nói miếng to là 1/3. Lan sai ở đâu?"
+  "p-error": "Lan cắt sợi dây thành 4 đoạn không đều rồi nói đoạn dài nhất là 1/4. Lan sai ở đâu?"
  },
  "optionPics": {
   "a-pizza": [
@@ -617,10 +617,10 @@
    }
   },
   "link-div": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"28\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"78.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"142.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"166.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"230.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"254.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"292\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"318.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"342.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">1/4 của 8 = 8 : 4 = 2</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"19\" fill=\"#1e293b\">1/4 of 8 = 8 ÷ 4 = 2</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"28\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"78.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"142.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"166.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"230.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"254.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"292\" y=\"38\" width=\"76\" height=\"76\" rx=\"10\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"318.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"342.0\" cy=\"76.0\" r=\"10\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chia đều thành 4 phần bằng nhau</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Split equally into 4 equal groups</text></g></svg>",
    "alt": {
-    "vi": "8 chấm chia đều 4 khung: 1/4 của 8 = 8 : 4 = 2",
-    "en": "8 dots split into 4 boxes: 1/4 of 8 = 8 : 4 = 2"
+    "vi": "Chia đều các chấm vào 4 khung bằng nhau để tìm một phần tư",
+    "en": "Split dots equally into 4 boxes to find one quarter"
    }
   }
  },
@@ -629,32 +629,32 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Mẹ chia đều 12 quả cam vào 3 đĩa. Mỗi đĩa là mấy phần và mấy quả? Con dùng phép tính nào?",
-   "en": "Mom has 12 oranges and puts them equally on 3 plates. What fraction is each plate, and how many oranges? Which operation do you use?"
+   "vi": "Mẹ chia đều 21 quả cam vào 3 đĩa. Mỗi đĩa là mấy phần và mấy quả? Con dùng phép tính nào?",
+   "en": "Mom has 21 oranges and puts them equally on 3 plates. What fraction is each plate, and how many oranges? Which operation do you use?"
   },
   "points": [
    {
-    "vi": "Mỗi đĩa chiếm 1/3 số cam và có 4 quả cam.",
-    "en": "Each plate is 1/3 of the oranges and has 4 oranges."
+    "vi": "Mỗi đĩa chiếm 1/3 số cam và có 7 quả cam.",
+    "en": "Each plate is 1/3 of the oranges and has 7 oranges."
    },
    {
-    "vi": "Dùng phép chia 12 : 3 = 4 để tìm 1/3 của 12.",
-    "en": "Use division 12 : 3 = 4 to find 1/3 of 12."
+    "vi": "Dùng phép chia 21 : 3 = 7 để tìm 1/3 của 21.",
+    "en": "Use division 21 : 3 = 7 to find 1/3 of 21."
    }
   ],
   "model": {
-   "vi": "Mỗi đĩa chiếm 1/3 số cam và có 4 quả cam. Muốn tìm 1/3 của 12, con dùng phép chia 12 : 3 = 4.",
-   "en": "Each plate holds 1/3 of the oranges, which is 4 oranges. To find 1/3 of 12, divide 12 : 3 = 4."
+   "vi": "Mỗi đĩa chiếm 1/3 số cam và có 7 quả cam. Muốn tìm 1/3 của 21, con dùng phép chia 21 : 3 = 7.",
+   "en": "Each plate holds 1/3 of the oranges, which is 7 oranges. To find 1/3 of 21, divide 21 : 3 = 7."
   },
   "explain": {
    "vi": "Tìm một phần mấy của một số chính là chia đều số đó thành các phần bằng nhau.",
    "en": "Finding one equal part of a number means dividing that number into equal groups."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"134.0\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"160.4\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"186.8\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"213.2\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"239.6\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"266.0\" cy=\"46.0\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"134.0\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"160.4\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"186.8\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"213.2\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"239.6\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"266.0\" cy=\"72.4\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><ellipse cx=\"84\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><ellipse cx=\"200\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><ellipse cx=\"316\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"166\" r=\"16\" fill=\"#ea580c\"/><text x=\"84\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><circle cx=\"121.0\" cy=\"32\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"147.4\" cy=\"32\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"173.8\" cy=\"32\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"200.2\" cy=\"32\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"226.6\" cy=\"32\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"253.0\" cy=\"32\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"279.4\" cy=\"32\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"121.0\" cy=\"58\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"147.4\" cy=\"58\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"173.8\" cy=\"58\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"200.2\" cy=\"58\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"226.6\" cy=\"58\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"253.0\" cy=\"58\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"279.4\" cy=\"58\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"121.0\" cy=\"84\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"147.4\" cy=\"84\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"173.8\" cy=\"84\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"200.2\" cy=\"84\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"226.6\" cy=\"84\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"253.0\" cy=\"84\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><circle cx=\"279.4\" cy=\"84\" r=\"11\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><ellipse cx=\"84\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><ellipse cx=\"200\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><ellipse cx=\"316\" cy=\"166\" rx=\"46\" ry=\"18\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"166\" r=\"16\" fill=\"#ea580c\"/><text x=\"84\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
-    "vi": "12 quả cam và 3 đĩa trống kèm dấu hỏi",
-    "en": "12 oranges and 3 empty plates with question mark"
+    "vi": "21 quả cam xếp 3 hàng, mỗi hàng 7 quả, và 3 đĩa trống kèm dấu hỏi",
+    "en": "21 oranges in 3 rows of 7, and 3 empty plates with a question mark"
    }
   }
  }

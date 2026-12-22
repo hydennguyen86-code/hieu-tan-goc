@@ -5,7 +5,7 @@
   const WNAME = ID + '/ruler-drop';
 
   const TRIALS = [
-    { id: 1, cm: 16, mm: 4 },
+    { id: 1, cm: 16, mm: 3 },
     { id: 2, cm: 14, mm: 2 },
     { id: 3, cm: 13, mm: 5 },
     { id: 4, cm: 15, mm: 0 },
@@ -101,7 +101,7 @@
         const tall = cm % 5 === 0 ? 22 : 13;
         svg.appendChild(S.el('line', { x1: x, y1: yTop, x2: x, y2: yTop + tall, stroke: '#92400e', 'stroke-width': cm % 5 === 0 ? 2.2 : 1.3 }));
         if (cm % 5 === 0) {
-          const lb = S.el('text', { x: x, y: yTop + 42, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: '#78350f' });
+          const lb = S.el('text', { x: x, y: yTop + 42, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#78350f' });
           lb.textContent = String(cm);
           svg.appendChild(lb);
         }
@@ -119,7 +119,7 @@
         const titleEn = mode === 'tired'
           ? `Sleepy: ${t.cm} cm ${t.mm} mm`
           : `Trial ${t.id}: ${t.cm} cm ${t.mm} mm`;
-        svg.appendChild(S.biText(280, 32, { vi: titleVi, en: titleEn }, { size: 25, weight: 700, fill: col }));
+        svg.appendChild(S.biText(280, 32, { vi: titleVi, en: titleEn }, { size: 26, weight: 700, fill: col }));
 
         const noteVi = mode === 'tired'
           ? 'Xa 0 cm hơn: thước rơi lâu hơn'
@@ -127,17 +127,17 @@
         const noteEn = mode === 'tired'
           ? 'Farther from 0 cm: a longer fall'
           : 'Arrow: where you caught it';
-        svg.appendChild(S.biText(280, 168, { vi: noteVi, en: noteEn }, { size: 25, weight: 600, fill: '#334155' }));
+        svg.appendChild(S.biText(280, 168, { vi: noteVi, en: noteEn }, { size: 26, weight: 600, fill: '#334155' }));
       } else {
         svg.appendChild(S.el('line', { x1: x0, y1: 42, x2: x0, y2: yTop + 56, stroke: '#475569', 'stroke-width': 3, 'stroke-dasharray': '4,3' }));
         svg.appendChild(S.biText(280, 32, {
           vi: 'Thước sẵn sàng ở 0 cm',
           en: 'Ruler ready at 0 cm'
-        }, { size: 25, weight: 700, fill: '#334155' }));
+        }, { size: 26, weight: 700, fill: '#334155' }));
         svg.appendChild(S.biText(280, 168, {
           vi: 'Bấm nút Bắt! để thả thước',
           en: 'Tap Catch! to drop the ruler'
-        }, { size: 25, weight: 600, fill: '#475569' }));
+        }, { size: 26, weight: 600, fill: '#475569' }));
       }
 
       stage.appendChild(svg);

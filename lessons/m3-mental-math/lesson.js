@@ -31,9 +31,9 @@
 
   /* ---------- "1 000" cards ---------- */
   function oneCard(x, y, color, crossed) {
-    var s = '<g class="th"' + (crossed ? ' data-crossed="true"' : '') + '><rect x="' + x + '" y="' + y + '" width="70" height="40" rx="7" fill="#fff" stroke="' + color + '" stroke-width="3"/>' +
-      num(x + 35, y + 28, '1 000', 20, color) + '</g>';
-    if (crossed) s += '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + 66) + ',' + (y + 36) + '" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>';
+    var s = '<g class="th"' + (crossed ? ' data-crossed="true"' : '') + '><rect x="' + x + '" y="' + y + '" width="74" height="40" rx="7" fill="#fff" stroke="' + color + '" stroke-width="3"/>' +
+      num(x + 37, y + 28, '1 000', 20, color) + '</g>';
+    if (crossed) s += '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + 70) + ',' + (y + 36) + '" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>';
     return s;
   }
   /** n cards in a grid, `cols` wide, from (x0, y0); crossed(j) marks card j */
@@ -60,23 +60,23 @@
   })();
 
   /* why 2: 9 cards: 4 kept (top row, ringed green), 5 taken away (bottom row, crossed red) */
-  var figTake = card('<rect class="ring" x="6" y="6" width="310" height="52" rx="12" fill="none" stroke="' + GREEN + '" stroke-width="4"/>' +
+  var figTake = card('<rect class="ring" x="6" y="6" width="318" height="52" rx="12" fill="none" stroke="' + GREEN + '" stroke-width="4"/>' +
     cards(4, 4, 12, 12, BLUE) + cards(5, 5, 12, 74, BLUE, function () { return true; }) +
     T(200, 160, '9 nghìn − 5 nghìn = 4 nghìn', '9 thousands − 5 thousands = 4 thousands', LBL), 210);
 
-  /* why 4: two frames of 4 cards -> 8 cards */
-  var figDouble = card('<rect class="frame" x="10" y="10" width="164" height="104" rx="10" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-    cards(4, 2, 16, 16, ORANGE) +
-    '<rect class="frame" x="10" y="124" width="164" height="104" rx="10" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-    cards(4, 2, 16, 130, ORANGE) +
-    arrow(184, 119, 222, 119, MUTED) +
-    '<g class="joined">' + cards(8, 2, 234, 28, ORANGE) + '</g>' +
-    T(200, 268, '4 nghìn × 2 = 8 nghìn', '4 thousands × 2 = 8 thousands', LBL), 310);
+  /* why 4: three frames of 2 cards -> 6 cards */
+  var figDouble = card([10, 72, 134].map(function (y) {
+      return '<rect class="frame" x="10" y="' + y + '" width="164" height="54" rx="10" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>' +
+        cards(2, 2, 16, y + 7, ORANGE);
+    }).join('') +
+    arrow(184, 108, 222, 108, MUTED) +
+    '<g class="joined">' + cards(6, 2, 234, 39, ORANGE) + '</g>' +
+    T(200, 236, '2 nghìn × 3 = 6 nghìn', '2 thousands × 3 = 6 thousands', LBL), 280);
 
-  /* why 6: 8 hundreds × 5 = 40 hundreds = 4 000 (the 0 of 40 orange, the two zeros of the hundreds blue) */
-  var figHundreds = card(spans(200, 50, [['8', INK], ['00', BLUE], [' × 5', INK]], 30) +
-    T(200, 102, '8 trăm × 5 = 40 trăm', '8 hundreds × 5 = 40 hundreds', LBL) +
-    spans(200, 180, [['= 4 ', INK], ['0', ORANGE], ['00', BLUE]], 40), 220);
+  /* why 6: 4 hundreds × 5 = 20 hundreds = 2 000 (the 0 of 20 orange, the two zeros of the hundreds blue) */
+  var figHundreds = card(spans(200, 50, [['4', INK], ['00', BLUE], [' × 5', INK]], 30) +
+    T(200, 102, '4 trăm × 5 = 20 trăm', '4 hundreds × 5 = 20 hundreds', LBL) +
+    spans(200, 180, [['= 2 ', INK], ['0', ORANGE], ['00', BLUE]], 40), 220);
 
   /* summary: centre idea + four rows (label, then the sum) */
   var figMap = (function () {
@@ -84,9 +84,9 @@
       T(200, 40, 'Tính nhẩm theo hàng', 'Mental maths by place', { size: 22, weight: 800, fill: '#9a3412' });
     var rows = [
       ['Cộng theo hàng', 'Add by place', '3 000 + 4 000 = 7 000', '3 000 + 4 000 = 7 000'],
-      ['Trừ theo hàng', 'Subtract by place', '9 000 − 5 000 = 4 000', '9 000 − 5 000 = 4 000'],
-      ['Nhân giữ đúng số 0', 'Keep the right zeros', '4 000 × 2 = 8 000', '4 000 × 2 = 8 000'],
-      ['Chia theo hàng', 'Divide by place', '6 000 : 3 = 2 000', '6 000 ÷ 3 = 2 000']
+      ['Trừ theo hàng', 'Subtract by place', '8 000 − 2 000 = 6 000', '8 000 − 2 000 = 6 000'],
+      ['Nhân giữ đúng số 0', 'Keep the right zeros', '3 000 × 3 = 9 000', '3 000 × 3 = 9 000'],
+      ['Chia theo hàng', 'Divide by place', '9 000 : 3 = 3 000', '9 000 ÷ 3 = 3 000']
     ];
     rows.forEach(function (r, i) {
       var y = 90 + i * 112;
@@ -100,14 +100,14 @@
 
   /* key points (small cards) */
   var kpRead = card(num(100, 82, '4 000', 34) + arrow(160, 72, 226, 72, MUTED) + T(300, 82, '4 nghìn', '4 thousands', { size: 30, weight: 800, fill: ORANGE }), 150);
-  var kpZeros = card(spans(200, 88, [['4 ', INK], ['000', BLUE], [' × 2 = 8 ', INK], ['000', BLUE]], 32), 150);
-  var kpForty = card(spans(200, 88, [['800 × 5 = 4 ', INK], ['0', ORANGE], ['00', INK]], 32), 150);
+  var kpZeros = card(spans(200, 88, [['3 ', INK], ['000', BLUE], [' × 3 = 9 ', INK], ['000', BLUE]], 32), 150);
+  var kpForty = card(spans(200, 88, [['400 × 5 = 2 ', INK], ['0', ORANGE], ['00', INK]], 32), 150);
   var kpDiv = card(T(200, 80, '6 000 : 3 = 2 000', '6 000 ÷ 3 = 2 000', { size: 32, weight: 800, fill: INK }), 150);
 
   /* practice: An's board (no mark on the wrong zero: the picture must not give the answer away) */
   var figAn = card(T(200, 36, 'An viết:', 'An writes:', { size: 22, weight: 800, fill: INK }) +
     '<rect x="30" y="74" width="340" height="110" rx="10" fill="#14532d" stroke="#854d0e" stroke-width="8"/>' +
-    num(200, 141, '4 000 × 2 = 80 000', 30, '#fff'), 200);
+    num(200, 141, '300 × 3 = 9 000', 30, '#fff'), 200);
 
   /* p-hundreds (connect): the 5 times table from the earlier lesson -> 800 × 5 here (the answer is not shown) */
   var figBridge = card('<rect x="14" y="14" width="372" height="120" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>' +
@@ -137,26 +137,27 @@
     '<path class="branch" d="M128,50 L88,82 M142,50 L182,82" stroke="' + MUTED + '" stroke-width="3" fill="none"/>' +
     num(85, 104, '1 000', 22, BLUE) + num(185, 104, '400', 22, ORANGE) +
     '<path d="M275,50 Q290,100 262,122 M196,110 Q206,118 212,122" stroke="' + ORANGE + '" stroke-width="3" fill="none"/>' +
-    '<rect class="pair" x="132" y="122" width="196" height="38" rx="10" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3"/>' +
+    '<rect class="pair" x="110" y="122" width="240" height="38" rx="10" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3"/>' +
     num(230, 148, '400 + 600 = 1 000', 22, ORANGE) +
     num(200, 196, '1 000 + 1 000 = 2 000', 22, GREEN), 220);
-  /* apply, after a-share: two shelves, 1 700 storybooks + 300 magazines, total = ? (the total is not drawn) */
+  /* apply, after a-share: two shelves, 2 700 storybooks + 300 magazines, total = ? (the total is not drawn) */
   var figShelves = (function () {
+    /* one book stands for 300 quyển: 9 books for 2 700, 1 book for 300 */
     function shelf(x, fill, n, color) {
       var s = '<rect x="' + x + '" y="20" width="155" height="100" rx="8" fill="' + fill + '" stroke="' + MUTED + '" stroke-width="2"/>' +
         '<line x1="' + x + '" y1="76" x2="' + (x + 155) + '" y2="76" stroke="' + MUTED + '" stroke-width="2"/>';
-      for (var i = 0; i < n; i++) s += '<rect class="book" x="' + (x + 14 + i * 18) + '" y="30" width="12" height="44" rx="2" fill="' + color + '"/>';
+      for (var i = 0; i < n; i++) s += '<rect class="book" x="' + (x + 14 + i * 15) + '" y="30" width="12" height="44" rx="2" fill="' + color + '"/>';
       return s;
     }
-    return card(shelf(30, '#eff6ff', 7, BLUE) + shelf(215, '#fef3c7', 3, ORANGE) +
-      T(107, 152, 'Truyện: 1 700', 'Stories: 1 700', { size: 22, weight: 800, fill: INK }) +
+    return card(shelf(30, '#eff6ff', 9, BLUE) + shelf(215, '#fef3c7', 1, ORANGE) +
+      T(107, 152, 'Truyện: 2 700', 'Stories: 2 700', { size: 22, weight: 800, fill: INK }) +
       T(292, 152, 'Báo: 300', 'Magazines: 300', { size: 22, weight: 800, fill: INK }) +
       num(200, 80, '+', 30) + T(200, 214, 'Tổng = ?', 'Total = ?', { size: 22, weight: 800, fill: ORANGE }), 250);
   })();
 
   KL.registerLesson({
     id: 'm3-mental-math',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: q('3 000 + 4 000 bằng bao nhiêu? Đọc số theo hàng nghìn, hàng trăm để tính nhẩm thật nhanh và đúng số chữ số 0.', 'What is 3 000 + 4 000? Read numbers as thousands or hundreds to work them out in your head, with the right zeros.'),
 
@@ -222,12 +223,12 @@
             opt('14 000', 'Đề hỏi phép trừ. Con lấy 9 nghìn bớt 5 nghìn còn 4 nghìn.', 'The sign is minus. Take 5 thousands away from 9 thousands to get 4 000.')
           ], '9 nghìn trừ 5 nghìn bằng 4 nghìn, viết là 4 000.', '9 thousands minus 5 thousands equals 4 thousands, or 4 000.') },
           { type: 'chain', title: q('Nhân, chia theo hàng', 'Multiplying and dividing by place'), items: [
-            { svg: figDouble, alt: q('Hai khung, mỗi khung 4 thẻ 1 000. Mũi tên gộp sang phải thành 8 thẻ 1 000.', 'Two frames, each with 4 cards of 1 000. An arrow joins them into 8 cards of 1 000 on the right.'),
-              text: q('4 000 × 2 là gấp đôi 4 nghìn thành 8 nghìn.', 'For 4 000 × 2, double 4 thousands to get 8 thousands.') },
-            { svg: figHundreds, alt: q('800 × 5. 8 trăm × 5 = 40 trăm = 4 000. Chữ số 0 của 40 tô cam, hai chữ số 0 của hàng trăm tô xanh.', '800 × 5. 8 hundreds × 5 = 40 hundreds = 4 000. The 0 from 40 is orange; the two zeros of the hundreds are blue.'),
-              text: q('800 × 5 ra 40 trăm, tức 4 000, thêm một số 0.', '800 × 5 makes 40 hundreds, which is 4 000: one extra zero.') }
+            { svg: figDouble, alt: q('Ba khung, mỗi khung 2 thẻ 1 000. Mũi tên gộp sang phải thành 6 thẻ 1 000.', 'Three frames, each with 2 cards of 1 000. An arrow joins them into 6 cards of 1 000 on the right.'),
+              text: q('2 000 × 3 là 3 lần 2 nghìn, bằng 6 nghìn.', 'For 2 000 × 3, take 2 thousands 3 times to get 6 thousands.') },
+            { svg: figHundreds, alt: q('400 × 5. 4 trăm × 5 = 20 trăm = 2 000. Chữ số 0 của 20 tô cam, hai chữ số 0 của hàng trăm tô xanh.', '400 × 5. 4 hundreds × 5 = 20 hundreds = 2 000. The 0 from 20 is orange; the two zeros of the hundreds are blue.'),
+              text: q('400 × 5 ra 20 trăm, tức 2 000, thêm một số 0.', '400 × 5 makes 20 hundreds, which is 2 000: one extra zero.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Nhân 4 000 × 2 phải thêm một số 0 thành 80 000.”** Không phải. Số 2 không có số 0, nên tích giữ 3 số 0 là 8 000.', '**“4 000 × 2 adds an extra zero to make 80 000.”** No. The number 2 has no zero, so the product keeps 3 zeros: 8 000.') },
+          { type: 'callout', kind: 'myth', text: q('**“Nhân 2 000 × 3 phải thêm một số 0 thành 60 000.”** Sai rồi, không phải 60 000. Số 3 không có số 0, nên tích là 6 000.', '**“2 000 × 3 adds an extra zero to make 60 000.”** Wrong, not 60 000. The number 3 has no zero, so the product is 6 000.') },
           { type: 'check', question: mcq('c-double', 'compute', 'Tính nhẩm 4 000 × 2 bằng bao nhiêu?', 'What is 4 000 × 2 in your head?', [
             opt('80 000', 'Con thêm thừa một chữ số 0 rồi. 4 nghìn nhân 2 bằng 8 nghìn, là 8 000.', 'You added an extra zero. 4 thousands times 2 is 8 thousands, or 8 000.'),
             opt('8 000', 'Đúng! 4 nghìn × 2 = 8 nghìn, viết là 8 000.', 'Yes! 4 thousands × 2 = 8 thousands, written 8 000.', true),
@@ -243,7 +244,7 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Ý giữa: Tính nhẩm theo hàng. Bốn ô: cộng 3 000 + 4 000 = 7 000; trừ 9 000 − 5 000 = 4 000; nhân 4 000 × 2 = 8 000; chia 6 000 : 3 = 2 000.', 'Centre: mental maths by place. Four boxes: add 3 000 + 4 000 = 7 000; subtract 9 000 − 5 000 = 4 000; multiply 4 000 × 2 = 8 000; divide 6 000 ÷ 3 = 2 000.'),
+          alt: q('Ý giữa: Tính nhẩm theo hàng. Bốn ô: cộng 3 000 + 4 000 = 7 000; trừ 8 000 − 2 000 = 6 000; nhân 3 000 × 3 = 9 000; chia 9 000 : 3 = 3 000.', 'Centre: mental maths by place. Four boxes: add 3 000 + 4 000 = 7 000; subtract 8 000 − 2 000 = 6 000; multiply 3 000 × 3 = 9 000; divide 9 000 ÷ 3 = 3 000.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         links: [
           { lesson: 'm3-ops-10000', note: q('Ở bài cộng, trừ, nhân, chia trong phạm vi 10 000, con đã đặt tính. Với số tròn nghìn, con nhẩm luôn theo hàng nghìn.', 'In operations within 10 000 you wrote the sums in columns. With round thousands you can work in thousands in your head.') },
@@ -251,8 +252,8 @@
         ],
         keyPoints: [
           { svg: kpRead, alt: q('4 000, mũi tên, 4 nghìn.', '4 000, an arrow, 4 thousands.'), text: q('Đọc số theo trăm, nghìn để nhẩm.', 'Read numbers in hundreds or thousands.') },
-          { svg: kpZeros, alt: q('4 000 × 2 = 8 000, ba chữ số 0 tô xanh ở cả hai số.', '4 000 × 2 = 8 000, the three zeros blue in both numbers.'), text: q('Giữ đúng số chữ số 0.', 'Keep the exact number of zeros.') },
-          { svg: kpForty, alt: q('800 × 5 = 4 000, chữ số 0 đầu tiên của 4 000 tô cam vì nó đến từ 40.', '800 × 5 = 4 000, the first zero of 4 000 orange because it comes from 40.'), text: q('Chú ý tích tạo thêm số 0.', 'Watch products that make a new zero.') },
+          { svg: kpZeros, alt: q('3 000 × 3 = 9 000, ba chữ số 0 tô xanh ở cả hai số.', '3 000 × 3 = 9 000, the three zeros blue in both numbers.'), text: q('Giữ đúng số chữ số 0.', 'Keep the exact number of zeros.') },
+          { svg: kpForty, alt: q('400 × 5 = 2 000, chữ số 0 đầu tiên của 2 000 tô cam vì nó đến từ 20.', '400 × 5 = 2 000, the first zero of 2 000 orange because it comes from 20.'), text: q('Chú ý tích tạo thêm số 0.', 'Watch products that make a new zero.') },
           { svg: kpDiv, alt: q('6 000 : 3 = 2 000.', '6 000 ÷ 3 = 2 000.'), text: q('Chia số tròn nghìn vẫn ra nghìn.', 'Dividing round thousands keeps the place.') }
         ]
       },
@@ -266,13 +267,13 @@
             opt('53 000', 'Không ghép 5 và 3 thành 53. Phải cộng 5 chục nghìn với 3 chục nghìn thành 80 000.', 'Do not join 5 and 3 into 53. Add 5 ten-thousands and 3 ten-thousands to get 80 000.')
           ], '5 chục nghìn cộng 3 chục nghìn bằng 8 chục nghìn, viết là 80 000.', '5 ten-thousands plus 3 ten-thousands equals 8 ten-thousands, written 80 000.'),
 
-          mcq('p-error', 'find-error', 'An nhẩm 4 000 × 2 = 80 000. An đã làm sai ở chỗ nào?', 'An works out 4 000 × 2 = 80 000 in his head. What mistake did An make?', [
-            opt(['An nhân sai 4 × 2', 'An multiplied 4 × 2 wrongly'], '4 × 2 = 8 là đúng rồi. An chỉ viết sai số lượng chữ số 0.', '4 × 2 = 8 is right. An only wrote the wrong number of zeros.'),
-            opt(['An phải cộng 4 000 + 2', 'An should add 4 000 + 2'], 'Đề là phép nhân, không phải phép cộng.', 'The problem asks to multiply, not add.'),
-            opt(['An viết thừa một chữ số 0', 'An wrote one extra zero'], 'Đúng! 4 nghìn × 2 = 8 nghìn, tức là 8 000.', 'Yes! 4 thousands × 2 = 8 thousands, which is 8 000.', true),
-            opt(['An tính đúng hoàn toàn', 'An is completely right'], '4 nghìn nhân 2 bằng 8 nghìn, tức là 8 000 chứ không phải 80 000.', '4 thousands times 2 is 8 thousands, which is 8 000, not 80 000.')
-          ], '4 000 có ba chữ số 0 và 4 × 2 = 8 không sinh thêm số 0, nên tích là 8 000.', '4 000 has three zeros and 4 × 2 = 8 makes no extra zero, so the product is 8 000.',
-            { svg: figAn, alt: q('Bảng đen ghi: An viết: 4 000 × 2 = 80 000.', 'A blackboard: An writes: 4 000 × 2 = 80 000.') }),
+          mcq('p-error', 'find-error', 'An nhẩm 300 × 3 = 9 000. An đã làm sai ở chỗ nào?', 'An works out 300 × 3 = 9 000 in his head. What mistake did An make?', [
+            opt(['An nhân sai phép 3 × 3', 'An multiplied 3 × 3 wrongly'], '3 × 3 = 9 là đúng rồi. An chỉ viết sai số lượng chữ số 0.', '3 × 3 = 9 is right. An only wrote the wrong number of zeros.'),
+            opt(['An phải làm phép cộng 300 + 3', 'An should add 300 + 3'], 'Đề là phép nhân, không phải phép cộng.', 'The problem asks to multiply, not add.'),
+            opt(['An viết thừa một chữ số 0', 'An wrote one extra zero'], 'Đúng! 3 trăm × 3 = 9 trăm, tức là 900.', 'Yes! 3 hundreds × 3 = 9 hundreds, which is 900.', true),
+            opt(['An tính đúng hoàn toàn', 'An is completely right'], '3 trăm nhân 3 bằng 9 trăm, tức là 900 chứ không phải 9 000.', '3 hundreds times 3 is 9 hundreds, which is 900, not 9 000.')
+          ], '300 là 3 trăm, có hai chữ số 0. 3 × 3 = 9 không sinh thêm số 0, nên tích là 9 trăm, viết 900.', '300 is 3 hundreds, with two zeros. 3 × 3 = 9 makes no extra zero, so the product is 9 hundreds, or 900.',
+            { svg: figAn, alt: q('Bảng đen ghi: An viết: 300 × 3 = 9 000.', 'A blackboard: An writes: 300 × 3 = 9 000.') }),
 
           mcq('p-whatif-div', 'what-if', 'Đang có 6 000 : 3 = 2 000. Nếu đổi 6 000 thành 60 000 thì thương mới là bao nhiêu?', 'We know 6 000 ÷ 3 = 2 000. If 6 000 becomes 60 000, what is the new quotient?', [
             opt('2 000', 'Số bị chia tăng thêm một chữ số 0 nên thương cũng tăng thêm một chữ số 0.', 'The dividend gained one zero, so the quotient also gains one zero.'),
@@ -290,9 +291,9 @@
             { svg: figBridge, alt: q('Trên: bài trước, bảng nhân 5, 8 × 5 = 40. Mũi tên xuống. Dưới: bài này, 800 × 5 = ?', 'Top: earlier, the 5 times table, 8 × 5 = 40. An arrow down. Bottom: now, 800 × 5 = ?') }),
 
           mcq('p-why', 'explain', 'Vì sao 7 000 + 5 000 bằng 12 000 chứ không phải 1 200?', 'Why does 7 000 + 5 000 equal 12 000 instead of 1 200?', [
-            opt(['Vì 7 nghìn cộng 5 nghìn bằng 12 nghìn', 'Because 7 thousands plus 5 thousands is 12 thousands'], 'Đúng! 12 nghìn viết là 12 000, còn 1 200 chỉ là 12 trăm.', 'Yes! 12 thousands is 12 000, while 1 200 is only 12 hundreds.', true),
-            opt(['Vì luôn phải viết bốn chữ số 0', 'Because we always write four zeros'], '12 000 chỉ có ba chữ số 0 ở cuối, giống 7 000 và 5 000.', '12 000 only has three zeros at the end, just like 7 000 and 5 000.'),
-            opt(['Vì 7 + 5 bằng 120', 'Because 7 + 5 equals 120'], '7 + 5 = 12. Khi gắn thêm hàng nghìn thì 12 nghìn viết là 12 000.', '7 + 5 = 12. With the thousands place, 12 thousands is 12 000.')
+            opt(['Vì 7 nghìn thêm 5 nghìn là 12 nghìn', 'Because 7 + 5 is 12 in the thousands'], 'Đúng! 12 nghìn viết là 12 000, còn 1 200 chỉ là 12 trăm.', 'Yes! 12 thousands is 12 000, while 1 200 is only 12 hundreds.', true),
+            opt(['Vì tổng số tròn nghìn luôn có bốn số 0', 'Because every thousand sum has four zeros'], '12 000 chỉ có ba chữ số 0 ở cuối, giống 7 000 và 5 000.', '12 000 only has three zeros at the end, just like 7 000 and 5 000.'),
+            opt(['Vì 7 cộng 5 bằng 120 khi tính nhẩm', 'Because 7 plus 5 makes 120 here'], '7 + 5 = 12. Khi gắn thêm hàng nghìn thì 12 nghìn viết là 12 000.', '7 + 5 = 12. With the thousands place, 12 thousands is 12 000.')
           ], '7 nghìn + 5 nghìn = 12 nghìn. 12 nghìn viết là 12 000, còn 1 200 chỉ là 12 trăm.', '7 thousands + 5 thousands = 12 thousands (12 000), while 1 200 is only 12 hundreds.'),
 
           mcq('p-whatif-zero', 'what-if', 'Biết 12 000 : 4 = 3 000. Bớt một số 0 ở 12 000 thành 1 200, thương mới là mấy?', 'Given 12 000 ÷ 4 = 3 000, if 12 000 loses one zero to become 1 200, what is the new quotient?', [
@@ -330,12 +331,12 @@
           ], '12 nghìn đồng : 3 = 4 nghìn đồng, viết là 4 000 đồng.', '12 000 dong ÷ 3 = 4 000 dong.'),
 
           /* Added 11/12/2026 (idea only from Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0; words and pictures our own) */
-          mcq('m3-mm-apply-way', 'real-world', 'Thư viện xếp 1 700 quyển truyện và 300 quyển báo. Cách tính nhẩm tổng nào nhanh và đúng?', 'A library shelves 1 700 storybooks and 300 magazines. Which mental way to find the total is fast and right?', [
-            opt(['Gộp 700 với 300 tròn nghìn, ra 2 000', 'Pair 700 and 300 into 1 000, giving 2 000'], 'Đúng! Tách 1 700 = 1 000 + 700, gộp 700 + 300 = 1 000, nên tổng là 2 000 quyển.', 'Right! Split 1 700 into 1 000 + 700, pair 700 + 300 = 1 000, giving 2 000 books.', true),
-            opt(['Đếm thêm từng quyển một từ 1 700', 'Count on by ones from 1 700'], 'Đếm từng quyển tới 300 lần rất lâu và dễ nhầm. Gộp số tròn trăm nhanh hơn nhiều.', 'Counting 300 times by ones is slow and easy to miss. Pairing hundreds is much faster.'),
-            opt(['Lấy 17 + 3 = 20 rồi viết 200', 'Add 17 + 3 = 20 and write 200'], '20 trăm phải có ba chữ số 0 là 2 000, viết 200 bị thiếu một số 0.', '20 hundreds needs three zeros as 2 000; writing 200 misses a zero.')
-          ], 'Tách 1 700 = 1 000 + 700, gộp 700 + 300 = 1 000, rồi 1 000 + 1 000 = 2 000 quyển.', 'Split 1 700 into 1 000 and 700, pair 700 + 300 = 1 000, then add 1 000 + 1 000 = 2 000 books quickly and accurately.',
-            { svg: figShelves, alt: q('Kệ trái ghi Truyện 1 700 quyển, kệ phải ghi Báo 300 quyển, giữa có dấu cộng và bên dưới ghi Tổng = ?.', 'Left shelf labelled Stories 1 700, right shelf labelled Magazines 300, a plus sign between them, and Total = ? below.') })
+          mcq('m3-mm-apply-way', 'real-world', 'Thư viện xếp 2 700 quyển truyện và 300 quyển báo. Cách tính nhẩm tổng nào nhanh và đúng?', 'A library shelves 2 700 storybooks and 300 magazines. Which mental way to find the total is fast and right?', [
+            opt(['Gộp 700 với 300 thành tròn nghìn, ra 3 000', 'Pair 700 and 300 into a thousand: 3 000'], 'Đúng! Tách 2 700 = 2 000 + 700, gộp 700 + 300 = 1 000, nên tổng là 3 000 quyển.', 'Right! Split 2 700 into 2 000 + 700, pair 700 + 300 = 1 000, giving 3 000 books.', true),
+            opt(['Đếm thêm từng quyển một từ 2 700 tới hết', 'Count on by ones from 2 700 to the end'], 'Đếm từng quyển tới 300 lần rất lâu và dễ nhầm. Gộp số tròn trăm nhanh hơn nhiều.', 'Counting 300 times by ones is slow and easy to miss. Pairing hundreds is much faster.'),
+            opt(['Lấy 27 + 3 = 30 rồi viết thành 300', 'Add 27 + 3 = 30, then write 300'], '30 trăm phải có ba chữ số 0 là 3 000, viết 300 bị thiếu một số 0.', '30 hundreds needs three zeros as 3 000; writing 300 misses a zero.')
+          ], 'Tách 2 700 = 2 000 + 700, gộp 700 + 300 = 1 000, rồi 2 000 + 1 000 = 3 000 quyển.', 'Split 2 700 into 2 000 and 700, pair 700 + 300 = 1 000, then add 2 000 + 1 000 = 3 000 books quickly and accurately.',
+            { svg: figShelves, alt: q('Kệ trái 9 quyển, ghi Truyện 2 700 quyển; kệ phải 1 quyển, ghi Báo 300 quyển (mỗi quyển vẽ là 300 quyển). Giữa có dấu cộng, bên dưới ghi Tổng = ?.', 'Left shelf with 9 books, labelled Stories 2 700; right shelf with 1 book, labelled Magazines 300 (each drawn book stands for 300). A plus sign between them, and Total = ? below.') })
         ],
         mission: q('Khi đi chợ cùng bố mẹ, con chọn hai món có giá tròn nghìn và nhẩm tổng tiền trước khi trả.', 'When you go shopping with your parents, pick two things with round-thousand prices and work out the total in your head before paying.')
       },
@@ -349,9 +350,9 @@
             figure: { svg: figTake, alt: q('9 thẻ 1 000, gạch 5 thẻ, còn 4 thẻ.', '9 cards of 1 000, 5 crossed out, 4 left.') } },
           { id: 'double', front: q('4 000 × 2 bằng 8 000 hay 80 000?', 'Is 4 000 × 2 equal to 8 000 or 80 000?'),
             back: q('Bằng 8 000, vì 4 nghìn × 2 = 8 nghìn.', '8 000, because 4 thousands × 2 = 8 thousands.') },
-          { id: 'forty', front: q('Vì sao 800 × 5 có tới ba chữ số 0?', 'Why does 800 × 5 have three zeros?'),
-            back: q('Vì 8 × 5 = 40 có sẵn một số 0, ghép với hàng trăm thành 4 000.', 'Because 8 × 5 = 40 adds one zero to the two zeros of the hundreds, giving 4 000.'),
-            figure: { svg: kpForty, alt: q('800 × 5 = 4 000.', '800 × 5 = 4 000.') } },
+          { id: 'forty', front: q('Vì sao 400 × 5 có tới ba chữ số 0?', 'Why does 400 × 5 have three zeros?'),
+            back: q('Vì 4 × 5 = 20 có sẵn một số 0, ghép với hàng trăm thành 2 000.', 'Because 4 × 5 = 20 adds one zero to the two zeros of the hundreds, giving 2 000.'),
+            figure: { svg: kpForty, alt: q('400 × 5 = 2 000.', '400 × 5 = 2 000.') } },
           { id: 'divide', front: q('Tính nhẩm 60 000 : 3 như thế nào?', 'How do you work out 60 000 ÷ 3 in your head?'),
             back: q('6 chục nghìn chia 3 bằng 2 chục nghìn, viết 20 000.', '6 ten-thousands ÷ 3 = 2 ten-thousands, written 20 000.') },
           { id: 'zeros', front: q('Lỗi hay gặp nhất khi tính nhẩm số tròn nghìn là gì?', 'What is the most common mistake with round thousands?'),
@@ -486,7 +487,7 @@
        "vi": "5 000 + 3 000",
        "en": "5 000 + 3 000"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"36\" width=\"176\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000 + 3 000</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"36\" width=\"192\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">5 000 + 3 000</text></svg>",
       "alt": {
        "vi": "Thẻ nhẩm 5 000 + 3 000",
        "en": "Card 5 000 + 3 000"
@@ -534,7 +535,7 @@
        "vi": "50 000 + 30 000",
        "en": "50 000 + 30 000"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"36\" width=\"176\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">50 000 + 30 000</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"36\" width=\"192\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">50 000 + 30 000</text></svg>",
       "alt": {
        "vi": "Thẻ nhẩm 50 000 + 30 000",
        "en": "Card 50 000 + 30 000"
@@ -622,7 +623,7 @@
   "kind": "find-error",
   "prompt": {
    "vi": "Lan tính nhẩm 5 000 × 2 = 1 000. Con chỉ ra chỗ sai và tính lại giúp Lan.",
-   "en": "Lan computes 5 000 x 2 = 1 000 by dropping a zero. Show her mistake and help her compute correctly."
+   "en": "Lan computes 5 000 x 2 = 1 000 in her head. Show her mistake and help her fix it."
   },
   "points": [
    {
@@ -643,7 +644,7 @@
    "en": "Even when the basic product ends in 0, still keep all the zeros of the thousand place."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"34\" y=\"52\" width=\"290\" height=\"114\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"179\" y=\"118\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">5 000 × 2 = 1 000 ?</text><circle cx=\"354\" cy=\"62\" r=\"22\" fill=\"#ea580c\"/><text x=\"354\" y=\"70\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"52\" width=\"320\" height=\"114\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"176\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">5 000 × 2 = 1 000 ?</text><circle cx=\"364\" cy=\"62\" r=\"22\" fill=\"#ea580c\"/><text x=\"364\" y=\"70\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Bài tính sai của Lan 5 000 × 2 = 1 000 ?",
     "en": "Lan wrong math 5 000 x 2 = 1 000 ?"

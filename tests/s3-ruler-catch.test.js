@@ -88,6 +88,15 @@ test('s3-ruler-catch: recompute numeric answers, figure numbers and links', () =
 
   const hookSvg = lesson.steps.hook.figure.svg;
   assert.ok(hookSvg.includes('13 cm') && hookSvg.includes('22 cm'));
+  // to scale: ruler 0 cm at y = 208, 4 px per cm, so 13 cm at y = 156 and 22 cm at y = 120
+  assert.match(hookSvg, /y1="156" x2="130" y2="156"/);
+  assert.match(hookSvg, /y1="120" x2="326" y2="120"/);
+  assert.equal(208 - 13 * 4, 156); assert.equal(208 - 22 * 4, 120);
+  // zoomed ruler: 11 cm at x = 80, 12 cm at x = 320, a mm tick every 24 px, the catch mark (11 cm 3 mm) on a tick
+  const p1Svg = pq.find((q) => q.id === 's3rc-p1').figure.svg;
+  for (let k = 1; k <= 9; k++) assert.ok(p1Svg.includes('x1="' + (80 + k * 24) + '" y1="94"'), 'mm tick ' + k);
+  assert.match(p1Svg, /x1="152" y1="82" x2="152"/);
+  assert.equal(80 + 3 * 24, 152);
   const applySvg = lesson.steps.apply.figure.svg;
   assert.ok(applySvg.includes('132 mm') && applySvg.includes('124 mm') && applySvg.includes('178 mm') && applySvg.includes('186 mm'));
 
@@ -127,4 +136,45 @@ test('s3-ruler-catch: widget runs in fake DOM, hides answers at start, SVG font 
   assert.equal(done['try-tired'], true);
   assert.equal(done['check-read'], true);
   assert.equal(done['check-faster'], true);
+});
+
+test('s3-ruler-catch: version 2 and Rule 91 SVG text fits inside boxes (+ negative self-test)', () => {
+  assert.equal(lesson.version, 2);
+  function findOverflows(svg) {
+    const vbM = svg.match(/viewBox="([\d.\s-]+)"/);
+    const vbW = vbM ? +vbM[1].trim().split(/\s+/)[2] : 400;
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => {
+      const a = m[1];
+      const g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      return { x: g('x') || 0, y: g('y') || 0, w: g('width'), h: g('height') };
+    }).filter((r) => r.w && r.h);
+    const bad = [];
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = tm[1];
+      const raw = tm[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (!raw) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x'), y = g('y'), fs = g('font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      if (!isEn && fs * (400 / vbW) < 18) bad.push(`font<18: ${raw} (${fs} in ${vbW})`);
+      if (x == null || y == null) continue;
+      const enc = rects.filter((r) => r.w < vbW - 2 && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 10)
+        .sort((p, q) => (p.w * p.h) - (q.w * q.h))[0];
+      if (!enc) continue;
+      const est = raw.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= enc.w - 16) bad.push(`overflow: "${raw}" (${est.toFixed(1)} >= ${enc.w - 16})`);
+    }
+    return bad;
+  }
+  const fakeOverflow = '<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Quá dài vượt hộp</text></svg>';
+  assert.ok(findOverflows(fakeOverflow).length > 0, 'negative self-test must catch overflowing text');
+
+  const svgs = [];
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push(o.svg);
+    Object.values(o).forEach(walk);
+  })(lesson.steps);
+  assert.ok(svgs.length >= 6);
+  svgs.forEach((svg) => assert.deepEqual(findOverflows(svg), []));
 });

@@ -53,31 +53,31 @@
 
   /* Why figure 2: one closed box (only Sun, Rain, Cloud cards) -> certain, possible, impossible in the same draw */
   function miniCard(x, vi, en, fill, stroke, color) {
-    return '<rect x="' + x + '" y="66" width="96" height="46" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
-      B(x + 48, 86, vi, en, 16, color);
+    return '<rect x="' + x + '" y="62" width="104" height="54" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      B(x + 52, 84, vi, en, 20, color);
   }
   var picThree = card(
-    '<rect x="12" y="12" width="376" height="112" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
+    '<rect x="12" y="12" width="376" height="118" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
     B(200, 36, 'Hộp chỉ có 3 thẻ, rút 1 thẻ', 'A box of only 3 cards, draw 1', 18, PURPLE) +
-    miniCard(40, 'Nắng', 'Sun', FILL.yellow, ORANGE, ORANGE) + miniCard(152, 'Mưa', 'Rain', FILL.blue, BLUE, BLUE) +
+    miniCard(32, 'Nắng', 'Sun', FILL.yellow, ORANGE, ORANGE) + miniCard(148, 'Mưa', 'Rain', FILL.blue, BLUE, BLUE) +
     miniCard(264, 'Mây', 'Cloud', FILL.grey, '#64748b', INK) +
-    '<rect x="12" y="132" width="376" height="74" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(200, 160, 'Chắc chắn: thẻ nắng, mưa hoặc mây', 'Certain: a sun, rain or cloud card', 18, GREEN) +
-    '<rect x="12" y="216" width="376" height="74" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 244, 'Có thể: rút được thẻ mưa', 'Possible: drawing the rain card', 18, BLUE) +
-    '<rect x="12" y="300" width="376" height="74" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
-    B(200, 328, 'Không thể: rút được thẻ tuyết', 'Impossible: drawing a snow card', 18, RED), 388);
+    '<rect x="12" y="138" width="376" height="74" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    B(200, 166, 'Chắc chắn: thẻ nắng, mưa hoặc mây', 'Certain: a sun, rain or cloud card', 18, GREEN) +
+    '<rect x="12" y="222" width="376" height="74" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(200, 250, 'Có thể: rút được thẻ mưa', 'Possible: drawing the rain card', 18, BLUE) +
+    '<rect x="12" y="306" width="376" height="74" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
+    B(200, 334, 'Không thể: rút được thẻ tuyết', 'Impossible: drawing a snow card', 18, RED), 394);
 
-  /* Connect figure: 30 assumed September days (14 rain, 9 cloud, 7 sun) */
+  /* Connect figure: 30 assumed September days (14 rain, 10 cloud, 6 sun) */
   var picConnect = card(
     '<rect x="12" y="12" width="376" height="202" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(200, 38, 'Tháng 9 Cần Thơ (30 ngày giả sử)', 'Sep in Can Tho (30 assumed days)', 18, BLUE) +
     '<rect x="24" y="94" width="110" height="104" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
     B(79, 120, 'Mưa', 'Rain', 18, BLUE) + F(79, 184, '14', BLUE, 24) +
     '<rect x="145" y="94" width="110" height="104" rx="10" fill="' + FILL.grey + '" stroke="#64748b" stroke-width="2"/>' +
-    B(200, 120, 'Mây', 'Cloud', 18, INK) + F(200, 184, '9', INK, 24) +
+    B(200, 120, 'Mây', 'Cloud', 18, INK) + F(200, 184, '10', INK, 24) +
     '<rect x="266" y="94" width="110" height="104" rx="10" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
-    B(321, 120, 'Nắng', 'Sun', 18, ORANGE) + F(321, 184, '7', ORANGE, 24), 226);
+    B(321, 120, 'Nắng', 'Sun', 18, ORANGE) + F(321, 184, '6', ORANGE, 24), 226);
 
   /* Apply figure: 31 assumed August days in Nha Trang (19 sun, 8 cloud, 4 rain) */
   var figApply = card(
@@ -95,21 +95,21 @@
     var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
     function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
     s += '<rect x="26" y="10" width="428" height="76" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(240, 42, 'THỜI TIẾT & KHẢ NĂNG XẢY RA', 'WEATHER & CHANCE', { size: 20, weight: 800, fill: '#1e3a8a' });
-    s += cell(10, 100, BLUE) + B(122, 140, 'Kiểm đếm bó 5', 'Bundles of 5', 18, BLUE) +
-      B(122, 196, 'Đếm nhanh 30 ngày', 'Count 30 days fast', 18, INK) +
-      B(122, 252, 'Trừ so nhiều, ít', 'Subtract to compare', 18, GREEN);
-    s += cell(245, 100, GREEN) + B(357, 140, 'Chắc chắn', 'Certain', 18, GREEN) +
-      B(357, 196, 'Luôn xảy ra', 'Always happens', 18, INK) +
-      B(357, 252, 'Thẻ nắng/mưa/mây', 'Sun/rain/cloud card', 18, GREEN);
-    s += cell(10, 322, ORANGE) + B(122, 362, 'Có thể', 'Possible', 18, ORANGE) +
-      B(122, 418, 'Lúc có, lúc không', 'May or may not', 18, INK) +
-      B(122, 474, 'Ngày mai có mưa', 'Rain tomorrow', 18, BLUE);
-    s += cell(245, 322, RED) + B(357, 362, 'Không thể', 'Impossible', 18, RED) +
-      B(357, 418, 'Không bao giờ có', 'Never happens', 18, INK) +
-      B(357, 474, 'Rút thẻ tuyết', 'Draw a snow card', 18, RED);
+      T(240, 42, 'THỜI TIẾT & KHẢ NĂNG XẢY RA', 'WEATHER & CHANCE', { size: 22, weight: 800, fill: '#1e3a8a' });
+    s += cell(10, 100, BLUE) + B(122, 140, 'Kiểm đếm bó 5', 'Bundles of 5', 22, BLUE) +
+      B(122, 196, 'Đếm cả 30 ngày', 'Count all 30 days', 22, INK) +
+      B(122, 252, 'Trừ so nhiều, ít', 'Subtract to compare', 22, GREEN);
+    s += cell(245, 100, GREEN) + B(357, 140, 'Chắc chắn', 'Certain', 22, GREEN) +
+      B(357, 196, 'Luôn xảy ra', 'Always happens', 22, INK) +
+      B(357, 252, 'Thẻ nắng/mưa/mây', 'Sun/rain/cloud card', 22, GREEN);
+    s += cell(10, 322, ORANGE) + B(122, 362, 'Có thể', 'Possible', 22, ORANGE) +
+      B(122, 418, 'Có lúc xảy ra', 'May or may not', 22, INK) +
+      B(122, 474, 'Ngày mai có mưa', 'Rain tomorrow', 22, BLUE);
+    s += cell(245, 322, RED) + B(357, 362, 'Không thể', 'Impossible', 22, RED) +
+      B(357, 418, 'Không bao giờ có', 'Never happens', 22, INK) +
+      B(357, 474, 'Rút thẻ tuyết', 'Draw a snow card', 22, RED);
     s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(38, 569) + B(258, 572, 'Ít khi KHÔNG phải là không thể!', 'Rare is NOT impossible!', 18, RED);
+      cross(38, 569) + B(258, 572, 'Ít khi KHÔNG phải là không thể!', 'Rare is NOT impossible!', 22, RED);
     return s + '</svg>';
   })();
 
@@ -125,7 +125,7 @@
 
   KL.registerLesson({
     id: 's3-weather-chance',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Tháng 7 đã mưa liền ba ngày: ngày mai có chắc chắn mưa không, và kiểm đếm lịch thời tiết giúp con trả lời thế nào?',
@@ -169,9 +169,9 @@
         },
         prompt: { vi: 'Theo con, nhận xét của bạn Khôi đúng hay chưa đúng?', en: 'Is Khoi’s statement right or not?' },
         options: [
-          { text: { vi: 'Đúng, mưa ba ngày liền thì mai chắc chắn mưa', en: 'Right, three rainy days guarantee rain' } },
-          { text: { vi: 'Chưa đúng, Thứ Năm không thể mưa nữa', en: 'Not right, rain Thursday is impossible' } },
-          { text: { vi: 'Chưa đúng, Thứ Năm chỉ là có thể mưa', en: 'Not right, rain Thursday is only possible' } }
+          { text: { vi: 'Đúng, mưa ba ngày liền thì mai chắc chắn mưa', en: 'Right, three wet days mean rain tomorrow' } },
+          { text: { vi: 'Chưa đúng, Thứ Năm không thể mưa nữa', en: 'Not right, Thursday is sure to stay dry' } },
+          { text: { vi: 'Chưa đúng, Thứ Năm chỉ là có thể mưa', en: 'Not right, rain on Thursday is possible' } }
         ],
         answer: 2,
         reveal: {
@@ -210,24 +210,24 @@
             prompt: { vi: 'Ở một tháng khác (giả sử), hàng "Mưa" có 3 bó 5 gạch và 3 gạch lẻ. Có bao nhiêu ngày mưa?', en: 'In another assumed month, the "Rain" row has 3 bundles of 5 strokes plus 3 extra strokes. How many rainy days?' },
             options: [
               { text: { vi: '18 ngày', en: '18 days' }, correct: true, feedback: { vi: 'Đúng! 5 + 5 + 5 + 3 = 18 ngày.', en: 'Right! 5 + 5 + 5 + 3 = 18 days.' } },
-              { text: { vi: '15 ngày', en: '15 days' }, feedback: { vi: '3 bó là 15 ngày, con nhớ cộng thêm 3 gạch lẻ bên cạnh.', en: '3 bundles make 15 days; add the 3 extra strokes.' } },
-              { text: { vi: '13 ngày', en: '13 days' }, feedback: { vi: 'Mỗi bó có gạch chéo là 5 ngày chứ không phải 4 ngày nhé.', en: 'Each crossed bundle is 5 days, not 4.' } },
+              { text: { vi: '12 ngày', en: '12 days' }, feedback: { vi: 'Mỗi bó có gạch chéo là 5 ngày, 3 bó rồi cộng thêm 3 gạch lẻ.', en: 'Each crossed bundle is 5 days; count 3 bundles then add 3.' } },
+              { text: { vi: '13 ngày', en: '13 days' }, feedback: { vi: 'Đếm 3 bó 5 gạch rồi cộng thêm 3 gạch lẻ, không phải 2 bó.', en: 'Count 3 bundles of 5 plus 3 extra strokes, not 2 bundles.' } },
               { text: { vi: '20 ngày', en: '20 days' }, feedback: { vi: '20 ngày phải là 4 bó 5 gạch; ở đây chỉ có 3 bó và 3 gạch.', en: '20 days needs 4 bundles of 5; here there are 3 bundles plus 3.' } }
             ],
-            explain: { vi: '3 bó 5 gạch là 15 ngày, cộng 3 gạch lẻ được 18 ngày.', en: '3 bundles of 5 make 15, plus 3 equals 18 days.' } } },
+            explain: { vi: 'Đếm 3 bó 5 gạch rồi cộng 3 gạch lẻ được 18 ngày.', en: 'Count 3 bundles of 5, then add 3 extra strokes to get 18 days.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Cẩn thận nhé:** "Rất hiếm khi" vẫn là **có thể**. **Không thể** là không bao giờ xảy ra, như rút thẻ tuyết từ hộp không có thẻ tuyết.',
             en: '**Watch out:** "Very rarely happens" is still **possible**. Use **impossible** only when an event can never happen, like drawing a snow card from a box with no snow card.'
           } },
           { type: 'check', question: { id: 's3wc-c2', type: 'mcq',
-            prompt: { vi: 'Hộp chỉ có 3 thẻ: Nắng, Mưa, Mây. Con rút 1 thẻ. Câu "Rút được thẻ Tuyết" thuộc nhóm nào?', en: 'A box has only 3 cards: Sun, Rain, Cloud. You draw 1 card. Which box fits "I draw a Snow card"?' },
+            prompt: { vi: 'Hộp chỉ có 2 thẻ: Mưa, Mây. Con rút 1 thẻ. Câu "Rút được thẻ Nắng" thuộc nhóm nào?', en: 'A box has only 2 cards: Rain, Cloud. You draw 1 card. Which box fits "I draw the Sun card"?' },
             options: [
-              { text: { vi: 'Không thể', en: 'Impossible' }, correct: true, feedback: { vi: 'Chuẩn! Trong hộp không có thẻ Tuyết nên không bao giờ rút được thẻ Tuyết.', en: 'Spot on! There is no Snow card in the box, so you can never draw one.' } },
-              { text: { vi: 'Có thể', en: 'Possible' }, feedback: { vi: '"Có thể" là có lúc xảy ra. Hộp không có thẻ Tuyết nên rút lần nào cũng không ra Tuyết.', en: '"Possible" means it sometimes happens. With no Snow card in the box, no draw can give Snow.' } },
-              { text: { vi: 'Chắc chắn', en: 'Certain' }, feedback: { vi: 'Chắc chắn là lúc nào cũng xảy ra. Ở hộp này, rút được thẻ Nắng, Mưa hoặc Mây mới là chắc chắn.', en: 'Certain means it always happens. In this box, drawing a Sun, Rain or Cloud card is what is certain.' } },
-              { text: { vi: 'Vừa có thể vừa chắc chắn', en: 'Both possible and certain' }, feedback: { vi: 'Mỗi sự kiện chỉ thuộc đúng một mức; rút được thẻ Tuyết từ hộp này là không thể.', en: 'Each event fits one level; drawing a Snow card from this box is impossible.' } }
+              { text: { vi: 'Không thể', en: 'Impossible' }, correct: true, feedback: { vi: 'Chuẩn! Trong hộp không có thẻ Nắng nên không bao giờ rút được thẻ Nắng.', en: 'Spot on! There is no Sun card in the box, so you can never draw one.' } },
+              { text: { vi: 'Có thể', en: 'Possible' }, feedback: { vi: '"Có thể" là có lúc xảy ra. Hộp không có thẻ Nắng nên rút lần nào cũng không ra Nắng.', en: '"Possible" means it sometimes happens. With no Sun card in the box, no draw can give Sun.' } },
+              { text: { vi: 'Chắc chắn', en: 'Certain' }, feedback: { vi: 'Chắc chắn là lúc nào cũng xảy ra. Ở hộp này, rút được thẻ Mưa hoặc Mây mới là chắc chắn.', en: 'Certain means it always happens. In this box, drawing the Rain or Cloud card is what is certain.' } },
+              { text: { vi: 'Vừa có thể vừa chắc chắn', en: 'Both possible and certain' }, feedback: { vi: 'Mỗi sự kiện chỉ thuộc đúng một mức; rút được thẻ Nắng từ hộp này là không thể.', en: 'Each event fits one level; drawing the Sun card from this box is impossible.' } }
             ],
-            explain: { vi: 'Hộp chỉ có thẻ Nắng, Mưa, Mây: rút được thẻ Tuyết là không thể, còn rút được một trong ba thẻ đó là chắc chắn.', en: 'The box holds only Sun, Rain, Cloud: drawing Snow is impossible, and drawing one of those three is certain.' } } }
+            explain: { vi: 'Hộp chỉ có thẻ Mưa và Mây: rút được thẻ Nắng là không thể, còn rút được thẻ Mưa hoặc Mây là chắc chắn.', en: 'The box holds only Rain and Cloud: drawing Sun is impossible, and drawing Rain or Cloud is certain.' } } }
         ]
       },
 
@@ -258,26 +258,26 @@
           { id: 's3wc-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Bảng 30 ngày tháng 9 giả sử ở Cần Thơ: 14 ngày mưa, 9 ngày mây, 7 ngày nắng.', en: 'Assumed 30-day September log in Can Tho: 14 rainy, 9 cloudy, 7 sunny.' }
+              alt: { vi: 'Bảng 30 ngày tháng 9 giả sử ở Cần Thơ: 14 ngày mưa, 10 ngày mây, 6 ngày nắng.', en: 'Assumed 30-day September log in Can Tho: 14 rainy, 10 cloudy, 6 sunny.' }
             },
-            prompt: { vi: 'Nhìn bảng 30 ngày tháng 9 giả sử ở Cần Thơ (mùa mưa đới nóng). Nói "Ngày mai trời có mưa" thuộc mức nào?', en: 'Look at the assumed 30-day September log in Can Tho (tropical rainy season). What level is "It will rain tomorrow"?' },
+            prompt: { vi: 'Nhìn bảng 30 ngày tháng 9 giả sử ở Cần Thơ (mùa mưa đới nóng). Nói "Ngày mai trời nắng" thuộc mức nào?', en: 'Look at the assumed 30-day September log in Can Tho (tropical rainy season). What level is "It will be sunny tomorrow"?' },
             options: [
-              { text: { vi: 'Có thể, vì tháng có cả mưa và nắng', en: 'Possible, since both rain and sun occur' }, correct: true, feedback: { vi: 'Đúng! Có 14 ngày mưa nhưng vẫn có 16 ngày không mưa nên là "có thể".', en: 'Right! There are 14 rainy days and 16 dry days, so it is "possible".' } },
-              { text: { vi: 'Chắc chắn, vì ngày mưa nhiều nhất bảng', en: 'Certain, since rain has the highest count' }, feedback: { vi: 'Nhiều hơn không phải là chắc chắn; vẫn còn 9 ngày mây và 7 ngày nắng.', en: 'Most frequent is not certain; 9 cloudy and 7 sunny days still occur.' } },
-              { text: { vi: 'Không thể, vì mưa chưa đủ cả 30 ngày', en: 'Impossible, since it did not rain 30 days' }, feedback: { vi: 'Đã có tới 14 ngày mưa thì hoàn toàn có thể xảy ra mưa.', en: 'With 14 rainy days recorded, rain is definitely possible.' } },
-              { text: { vi: 'Không xếp được vì thiếu số phần trăm', en: 'Cannot sort without percentages' }, feedback: { vi: 'Chỉ cần biết có cả ngày mưa lẫn ngày không mưa là xếp được vào "có thể".', en: 'Seeing both rainy and dry days is enough to pick "possible".' } }
+              { text: { vi: 'Có thể, vì tháng có cả nắng và mưa', en: 'Possible, since both sun and rain occur' }, correct: true, feedback: { vi: 'Đúng! Tháng 9 có ngày nắng nhưng cũng có ngày mưa, ngày mây, nên ngày mai nắng là "có thể".', en: 'Right! September has sunny days but also rainy and cloudy days, so sun tomorrow is "possible".' } },
+              { text: { vi: 'Không thể, vì ngày nắng ít nhất bảng', en: 'Impossible, since sun is the rarest' }, feedback: { vi: 'Ít nhất bảng vẫn là có xảy ra; ít khi không phải là "không thể".', en: 'The rarest still happens; rare is not "impossible".' } },
+              { text: { vi: 'Chắc chắn, vì tháng nào cũng có nắng', en: 'Certain, since every month has sun' }, feedback: { vi: 'Tháng có nắng chưa đủ để ngày mai chắc chắn nắng; vẫn còn 14 ngày mưa và 10 ngày mây.', en: 'Some sun in the month does not make tomorrow sure to be sunny; there are still 14 rainy and 10 cloudy days.' } },
+              { text: { vi: 'Không xếp được vì chưa hết cả năm', en: 'Cannot sort without a whole year' }, feedback: { vi: 'Chỉ cần biết tháng có cả ngày nắng lẫn ngày không nắng là xếp được vào "có thể".', en: 'Seeing both sunny and non-sunny days in the month is enough to pick "possible".' } }
             ],
-            explain: { vi: 'Tháng 9 có cả ngày mưa (14) lẫn ngày không mưa (16), nên ngày mai mưa là "có thể".', en: 'September has both rainy (14) and dry (16) days, so rain tomorrow is "possible".' } },
+            explain: { vi: 'Tháng 9 có cả ngày nắng lẫn ngày mưa, ngày mây, nên ngày mai nắng là "có thể".', en: 'September has sunny days as well as rainy and cloudy days, so sun tomorrow is "possible".' } },
 
           { id: 's3wc-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Theo bảng tháng 9 giả sử ở Cần Thơ (14 ngày mưa, 9 ngày mây, 7 ngày nắng), số ngày mưa nhiều hơn số ngày nắng bao nhiêu ngày?', en: 'From the assumed September table in Can Tho (14 rainy, 9 cloudy, 7 sunny), how many more rainy days than sunny days are there?' },
-            answer: 7, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
+            prompt: { vi: 'Theo bảng tháng 9 giả sử ở Cần Thơ (14 ngày mưa, 10 ngày mây, 6 ngày nắng), số ngày mưa nhiều hơn số ngày nắng bao nhiêu ngày?', en: 'From the assumed September table in Can Tho (14 rainy, 10 cloudy, 6 sunny), how many more rainy days than sunny days are there?' },
+            answer: 8, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
             commonErrors: [
-              { value: 21, feedback: { vi: 'So nhiều hơn bao nhiêu thì trừ: 14 − 7 = 7 ngày.', en: 'Subtract 14 − 7 = 7 days, do not add.' } },
-              { value: 5, feedback: { vi: '14 − 9 = 5 là so với ngày mây; đề hỏi so với ngày nắng (7).', en: '14 − 9 = 5 compares with cloudy; compare with sunny (7).' } }
+              { value: 20, feedback: { vi: 'So nhiều hơn bao nhiêu thì trừ, không cộng 14 + 6: 14 − 6 = 8 ngày.', en: 'Subtract, do not add 14 + 6: 14 − 6 = 8 days.' } },
+              { value: 4, feedback: { vi: '14 − 10 = 4 là so với ngày mây; đề hỏi so với ngày nắng (6).', en: '14 − 10 = 4 compares with cloudy; compare with sunny (6).' } }
             ],
-            wrongFeedback: { vi: 'Lấy số ngày mưa (14) trừ số ngày nắng (7).', en: 'Subtract sunny days (7) from rainy days (14).' },
-            explain: { vi: '14 − 7 = 7 (ngày).', en: '14 − 7 = 7 days.' } },
+            wrongFeedback: { vi: 'Lấy số ngày mưa (14) trừ số ngày nắng (6).', en: 'Subtract sunny days (6) from rainy days (14).' },
+            explain: { vi: '14 − 6 = 8 (ngày).', en: '14 − 6 = 8 days.' } },
 
           { id: 's3wc-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bảng tháng 2 mùa khô ở miền Nam (giả sử) chỉ ghi nhận 1 ngày mưa trái mùa. Bạn An nói: "Vậy tháng 2 KHÔNG THỂ có mưa." An sai ở đâu?', en: 'An assumed February dry-season log had only 1 rainy day. An says: "So rain in February is IMPOSSIBLE." What is An’s mistake?' },
@@ -346,8 +346,8 @@
             options: [
               { text: { vi: 'Sáng mai Mặt Trời mọc ở phía đông', en: 'Tomorrow morning the Sun rises in the east' }, correct: true, feedback: { vi: 'Đúng! Nhờ Trái Đất tự quay đều, Mặt Trời luôn mọc ở phía đông mỗi sáng.', en: 'Right! Because Earth rotates steadily, the Sun rises in the east every morning.' } },
               { text: { vi: 'Chiều mai trời sẽ có mưa rào lớn', en: 'Tomorrow afternoon will have heavy rain' }, feedback: { vi: 'Mưa rào chiều mai chỉ là "có thể", không chắc chắn.', en: 'Afternoon rain is only "possible", not certain.' } },
-              { text: { vi: 'Rút được thẻ Tuyết từ hộp chỉ có thẻ nắng, mưa, mây', en: 'Drawing a Snow card from a box of only sun, rain, cloud cards' }, feedback: { vi: 'Hộp không có thẻ Tuyết nên rút được thẻ Tuyết là "không thể".', en: 'The box has no Snow card, so drawing one is "impossible".' } },
-              { text: { vi: 'Cả tháng 8 ở Nha Trang không có giọt mưa nào', en: 'All of August in Nha Trang has zero rain' }, feedback: { vi: 'Bảng tháng 8 vẫn có 4 ngày mưa nên không thể nói chắc chắn không mưa.', en: 'The August log still has 4 rainy days, so zero rain is not certain.' } }
+              { text: { vi: 'Rút thẻ Tuyết từ hộp nắng, mưa, mây', en: 'Drawing Snow from a sun/rain/cloud box' }, feedback: { vi: 'Hộp không có thẻ Tuyết nên rút được thẻ Tuyết là "không thể".', en: 'The box has no Snow card, so drawing one is "impossible".' } },
+              { text: { vi: 'Tháng 8 ở Nha Trang không mưa ngày nào', en: 'August in Nha Trang has no rainy day at all' }, feedback: { vi: 'Bảng tháng 8 vẫn có 4 ngày mưa nên không thể nói chắc chắn không mưa.', en: 'The August log still has 4 rainy days, so zero rain is not certain.' } }
             ],
             explain: { vi: 'Mặt Trời mọc ở phía đông là quy luật tự nhiên chắc chắn xảy ra mỗi sáng.', en: 'The Sun rising in the east is a natural rule that happens with certainty every morning.' } }
         ],
