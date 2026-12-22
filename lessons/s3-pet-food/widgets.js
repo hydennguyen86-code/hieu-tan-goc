@@ -56,12 +56,12 @@
       '.s3pf-card{padding:10px 12px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1}' +
       '.s3pf-ok{color:#15803d;font-weight:700}.s3pf-no{color:#dc2626;font-weight:700}');
 
-    var perDay = 50, days = 1, bagG = 1000;
+    var perDay = 60, days = 1, bagG = 1000;
     var rootEl = ui.h('div', { class: 's3pf-box' });
 
     var gRow = ui.h('div', { class: 's3pf-row' });
     var gBtns = [];
-    [50, 80, 100, 120].forEach(function (g) {
+    [60, 80, 100, 120].forEach(function (g) {
       var b = ui.h('button', {
         class: 's3pf-btn', type: 'button', 'data-g': String(g),
         onclick: function () {
@@ -93,7 +93,7 @@
     /* Task 3: Cat 80 g/day for 7 days = 560 g */
     var q1Row = ui.h('div', { class: 's3pf-row' });
     var q1Msg = ui.h('div');
-    [560, 87, 640].forEach(function (val) {
+    [560, 87, 56].forEach(function (val) {
       var b = ui.h('button', {
         class: 's3pf-btn', type: 'button', 'data-q1': String(val),
         onclick: function () {
