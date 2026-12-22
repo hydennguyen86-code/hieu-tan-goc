@@ -14,8 +14,9 @@ const L = require('./lib');
     await L.pickProfile(page, 'p7');
 
     // Seed fake evidence, open answer, and multi-hop root-cause state for p7 ONLY (p3 stays clean)
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       const KL = window.KL, p7 = KL.store.profile('p7');
+      await KL.loader.ensureLesson('m7-proportional');
       const now = KL.now().toISOString();
       KL.store.lessonRec(p7, 'm7-proportional').parentUnlocked = true;
       KL.today.addEvidence(p7, 'pq-direct', { r: 'miss', q: 'q1', lesson: 'm7-proportional', at: now });

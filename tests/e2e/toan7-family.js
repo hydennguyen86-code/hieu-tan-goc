@@ -133,7 +133,7 @@ async function main() {
 
     /* 2. a new Toán 7 lesson, one question wrong, the card, the drill */
     await phone.evaluate(() => { KL.store.active().unlockAll = true; KL.store.save(); });
-    const lessonData = await phone.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), LESSON);
+    const lessonData = await phone.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, LESSON);
     const wrongQ = lessonData.steps.practice.questions.find((q) => q.type === 'mcq');
     const skill = await phone.evaluate((a) => (KL.today.skillOf(a.l, a.q) || {}).id, { l: LESSON, q: wrongQ.id });
     assert.ok(skill && skill !== LESSON, LESSON + '/' + wrongQ.id + ' has a real skill in the table: ' + skill);

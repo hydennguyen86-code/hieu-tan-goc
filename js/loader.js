@@ -2,7 +2,7 @@
  * - Works from file:// and HTTP using relative <script> paths (no fetch, no ES modules).
  * - Deduplicates concurrent loads, preserves dependency order (widgets.js before lesson.js),
  *   cleans up failed tags so retries work, guards rapid route changes with navigation tokens,
- *   and defaults to eager loading during transition (?load=eager or localStorage 'kl-load').
+ *   and loads each lesson when a page needs it. ?load=eager or localStorage 'kl-load' = 'eager' loads everything at boot (way back).
  */
 (function (root) {
   'use strict';
@@ -14,7 +14,7 @@
   var navToken = 0;     // incremented on each navigation to prevent stale route renders
   var MODE_KEY = 'kl-load';
 
-  /** Default 'eager' in B3 to preserve 100% current startup behavior while introducing KL.loader. */
+  /** 'lazy' (default since 2026-12-22) or 'eager'; the address wins over the saved choice. */
   function mode() {
     try {
       var search = (root.location && root.location.search) || '';
@@ -76,7 +76,8 @@
       if (!okW) return false;
       return loadScript(lSrc);
     }).then(function (okL) {
-      if (okL && (!KL.lessons || KL.lessons[safe] || loaded[lSrc])) return true;
+      if (okL && (!KL.lessons || KL.lessons[safe])) return true;
+      if (okL) { delete loaded[wSrc]; delete loaded[lSrc]; }   // the file came but is not the lesson (e.g. a sign-in page): "Thử lại" must fetch it again
       if (KL.offlinePack && KL.offlinePack.enabled && KL.offlinePack.enabled()) {
         return KL.offlinePack.loadCachedLesson(safe, { skipWidgets: !!loaded[wSrc] });
       }
@@ -218,9 +219,8 @@
   }
 
   /** Boot loader:
-   *  - ?load=eager / kl-load=eager: preloads everything (synthesis, labs, exams, drills, 331 lessons).
-   *  - Default (B7a): preloads 331 lessons eagerly; synthesis/labs/exams/drills stay lazy.
-   *  - ?load=lazy / kl-load=lazy (B7b opt-in prototype): skips preloading the 331 lessons (loads on demand).
+   *  - ?load=eager / kl-load=eager: preloads everything (synthesis, labs, exams, drills, all lessons). The way back if lazy loading misbehaves.
+   *  - Default ('lazy'): no lesson is loaded at boot; js/app.js loads what each page needs. Counts and filters read lessons/meta.js.
    *  - ?offline=1 / kl-offline=1 (D6.3 opt-in prototype): dynamically loads offline-versions.js + offline-pack.js ONLY when enabled (0 default requests).
    */
   function loadAll() {
@@ -282,7 +282,7 @@
   function reset() { loaded = {}; inFlight = {}; navToken = 0; }
 
   var loader = KL.loader = {
-    defaultMode: 'eager',
+    defaultMode: 'lazy',
     mode: mode,
     isLazyLessons: isLazyLessons,
     loadScript: loadScript,

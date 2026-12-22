@@ -223,7 +223,7 @@ async function nextQuestion(page, q) {
  *  Ends on the "done" screen. Returns the lesson data read from the page. */
 async function runLesson(page, id, opts) {
   opts = opts || {};
-  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, id);
   const mode = (q) => ((opts.wrong || []).includes(q.id) ? 'wrong-first' : 'right');
   const hookFn = async (s) => { if (opts.onStep) await opts.onStep(s); };
   await page.goto('file://' + path.join(ROOT, 'index.html') + '#/lesson/' + id + '/hook');

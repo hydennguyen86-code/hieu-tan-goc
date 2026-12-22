@@ -63,7 +63,7 @@ function wrongFirst(lesson) {
 }
 
 async function playLesson(page, id, vp, cov) {
-  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, id);
   const st = await page.evaluate((x) => KL.mastery.state(KL.store.active(), x), id);
   check(st === 'available' || st === 'started', id + ': should be open by its prerequisites, state ' + st);
   const row = cov[id] = cov[id] || { grade: lesson.grade || null, types: [...new Set(allQuestions(lesson).map((q) => q.type))].sort().join(' '), wrongFirst: wrongFirst(lesson).length };
@@ -99,7 +99,7 @@ async function playLesson(page, id, vp, cov) {
       const { browser, context, page, errors } = await L.open({ viewport });
       await newLearner(page, 'Be Thu Lop ' + grade, grade);
       /* lessons in the order the chain opens them: always take the first available one */
-      let ids = await page.evaluate((g) => KL.graph.forGrade(g).filter((x) => KL.lessons[x]), grade);
+      let ids = await page.evaluate((g) => KL.graph.forGrade(g).filter((x) => KL.lessonMeta[x]), grade);
       if (LESSONS) ids = ids.filter((x) => LESSONS.includes(x));
       if (viewport === 'desktop' && !LESSONS) ids = ids.slice(0, 3);   // the phone run covers every lesson; desktop spot-checks
       const done = new Set();
@@ -132,7 +132,7 @@ async function playLesson(page, id, vp, cov) {
         const open = await page.locator('.step-body[data-step="practice"] .question:not([data-done="1"])').count();
         check(open > 0, 'redo: practice questions are open again');
         /* resume: answer the first practice question, reload, come back at Practice with that answer kept */
-        const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), first);
+        const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, first);
         const q0 = lesson.steps.practice.questions[0];
         await L.answer(page, first, 'practice', q0, 'right');
         await page.reload(); await page.waitForSelector('html[data-ready="1"]');

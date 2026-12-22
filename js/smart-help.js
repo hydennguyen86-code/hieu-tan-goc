@@ -141,6 +141,13 @@
     });
   }
 
+  /** The lesson the help is taken from, when it still has to be loaded; otherwise null. */
+  function missingLesson(q, opts) {
+    opts = opts || {};
+    var sk = resolveSkill((opts.track && opts.track.lessonId) || (opts.ctx && opts.ctx.lessonId) || null, q && q.id);
+    return sk && KL.nodes && KL.nodes[sk.lesson] && !(KL.lessons && KL.lessons[sk.lesson]) ? sk.lesson : null;
+  }
+
   /** Pure plan builder (unit-testable without DOM). */
   function plan(q, opts) {
     opts = opts || {};
@@ -248,6 +255,7 @@
     PILOT_COURSES: PILOT_COURSES,
     plan: plan,
     render: render,
+    missingLesson: missingLesson,
     sortVideos: sortVideos
   };
 })(typeof window !== 'undefined' ? window : globalThis);

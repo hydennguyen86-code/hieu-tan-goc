@@ -146,7 +146,7 @@ const hashTo = async (page, h) => { await page.evaluate((x) => { location.hash =
 async function playLesson(s, id, vp, opts) {
   const page = s.page;
   const info = (results.lessons[id] = results.lessons[id] || {});
-  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, id);
   const node = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.nodes[x])), id);
   if (!lesson) { find('Blocker', id, 'all', vp, 'lesson is still a placeholder ("Dang soan")'); return false; }
   const errBefore = s.errors.length;
@@ -417,7 +417,7 @@ async function mainPass(vp) {
   const order = await page.evaluate(() => ({
     all: KL.nodeOrder.length, p7: KL.graph.forGrade(7), p3: KL.graph.forGrade(3)
   }));
-  const soon = await page.evaluate(() => KL.nodeOrder.filter((x) => !KL.lessons[x]));
+  const soon = await page.evaluate(() => KL.nodeOrder.filter((x) => !KL.lessonMeta[x]));
   soon.forEach((x) => find('Blocker', x, 'all', vp, 'lesson not registered (still "Dang soan")'));
   await L.pickProfile(page, 'p7');
   await audit(page, 'home', 'g7-start', vp, 'both', true, 'home-g7-start');
@@ -486,7 +486,7 @@ async function scoreFlowBody(s, vp) {
   const page = s.page;
   await L.pickProfile(page, 'p7');
   const id = 'm7-angles', dep = 'm7-parallel';
-  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, id);
   const scored = lesson.steps.practice.questions.concat(lesson.steps.apply.questions);
   const nWrong = Math.floor(scored.length * 0.3) + 1;          // > 30% missed on the first try
   const wrongIds = scored.slice(0, nWrong).map((q) => q.id);

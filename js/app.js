@@ -109,10 +109,13 @@
         if (sk) add(sk.lesson);
       } else if (rObj.a === 'where') {
         var wc = rObj.b || (prof && KL.today.courseOf ? KL.today.courseOf(prof) : null);
-        (wc && KL.today.placementPlan ? KL.today.placementPlan(wc) : []).forEach(function (sid) {
-          var s = KL.today.skill && KL.today.skill(sid);
-          if (s) add(s.lesson);
+        (wc && KL.today.placementPlan ? KL.today.placementPlan(wc) : []).forEach(function (x) {
+          add(x.lesson);
         });
+      } else if (rObj.a === 'variant') {
+        var vc = rObj.b || (prof && KL.today.courseOf ? KL.today.courseOf(prof) : null);
+        var vf = prof && vc ? KL.today.dueFollowup(prof, null, vc) : null;
+        if (vf) add(vf.lesson);
       } else if (rObj.a === 'mix') {
         var mc = rObj.b || (prof && KL.today.courseOf ? KL.today.courseOf(prof) : null);
         (KL.today.SKILLS || []).forEach(function (s) { if (s.course === mc) add(s.lesson); });
@@ -122,6 +125,10 @@
     function missingLessonIdsFromExam(exam) {
       if (!exam || !exam.groups) return [];
       var ids = [];
+      if (typeof exam.groups === 'function') {   // built from lesson questions on demand: the exam lists its lessons
+        (exam.lessons || []).forEach(function (id) { if (KL.nodes && KL.nodes[id] && !KL.lessons[id] && ids.indexOf(id) < 0) ids.push(id); });
+        return ids;
+      }
       exam.groups.forEach(function (g) {
         (g.items || []).forEach(function (it) {
           if (it && it.lesson && KL.nodes && KL.nodes[it.lesson] && !KL.lessons[it.lesson] && ids.indexOf(it.lesson) < 0) {
@@ -156,6 +163,18 @@
       if (extraId) addTarget(extraId);
       return jobs;
     }
+    function parentJobs() {
+      if (!KL.loader) return [];
+      var ids = [];
+      KL.store.profiles().forEach(function (prof) {
+        (prof.mistakes || []).forEach(function (m) { if (m && m.lesson && !m.fast) ids.push(m.lesson); });
+        Object.keys(prof.lessons || {}).forEach(function (lid) {
+          var ans = (prof.lessons[lid] && prof.lessons[lid].answers) || {};
+          if (Object.keys(ans).some(function (q) { return ans[q] && ans[q].open; })) ids.push(lid);
+        });
+      });
+      return ids.filter(function (id, i) { return KL.nodes && KL.nodes[id] && !KL.lessons[id] && ids.indexOf(id) === i; }).map(KL.loader.ensureLesson);
+    }
     var activeId = p ? p.id : null;
 
     try {
@@ -166,7 +185,7 @@
           awaitRouteLoad(main, 'drill', KL.loader.ensureDrillSet(r.a), activeId);
           return;
         }
-        var srEx = r.a && KL.semesterExams && KL.semesterExams[r.a];
+        var srEx = KL.semesterReview && KL.semesterReview.examFor ? KL.semesterReview.examFor(r.a) : null;
         var srMiss = missingLessonIdsFromExam(srEx);
         if (srMiss.length && KL.loader) {
           awaitRouteLoad(main, 'semester-review', KL.loader.ensureLessons(srMiss).then(function (rs) { return rs.failed.length === 0; }), activeId);
@@ -206,7 +225,16 @@
         KL.views.review(main, { course: r.a });
       }
       else if (r.name === 'subject' && r.a) KL.views.subject(main, { id: r.a });
-      else if (r.name === 'parent') KL.views.parent(main);
+      else if (r.name === 'parent') {
+        // The report quotes the questions each child missed and their own-words answers. Offline it still opens, without those texts.
+        var pJobs = app._parentTried ? [] : parentJobs();
+        app._parentTried = false;
+        if (pJobs.length) {
+          awaitRouteLoad(main, 'parent', Promise.all(pJobs).then(function () { app._parentTried = true; return true; }), activeId);
+          return;
+        }
+        KL.views.parent(main);
+      }
       else if (r.name === 'mistakes') {
         var mJobs = missingMistakeJobs(p);
         if (mJobs.length) {

@@ -37,7 +37,8 @@ const RUNS = [
     const got = await page.evaluate(() => document.documentElement.dataset.grade + '/' + document.documentElement.dataset.tone);
     await check(got === look, 'grade ' + grade + ' look ' + got);
     for (const id of lessons) {
-      const wrong = await page.evaluate((x) => {
+      const wrong = await page.evaluate(async (x) => {
+        await KL.loader.ensureLesson(x);
         const s = KL.lessons[x].steps, firstMcq = (qs) => (qs.find((q) => q.type === 'mcq') || {}).id;
         return [firstMcq(s.why.blocks.filter((b) => b.type === 'check').map((b) => b.question)), firstMcq(s.practice.questions), firstMcq(s.apply.questions)].filter(Boolean);
       }, id);

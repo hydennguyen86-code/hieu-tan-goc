@@ -209,6 +209,19 @@
       src:'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fig.svg.replace(/<svg(?![^>]*xmlns=)/,'<svg xmlns="http://www.w3.org/2000/svg"')) });
   }
 
+  /** Put the lesson's picture under the title. A lesson not loaded yet is fetched only when its card comes near the screen. */
+  function addPicture(el, id) {
+    function put() { var pic = illustration(id); if (pic && !el.querySelector('.route-picture')) el.querySelector('strong').after(pic); }
+    if (KL.lessons[id] || !KL.loader) { put(); return; }
+    function load() { KL.loader.ensureLesson(id).then(function (ok) { if (ok && el.isConnected) put(); }); }
+    if (typeof IntersectionObserver !== 'function') { load(); return; }
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect(); load();
+    }, { rootMargin: '300px' });
+    seen.observe(el);
+  }
+
   // Prompt one observation per discipline. Keep these with the model, never a gate.
   var prompts = {
     's1-sky':['Con thấy gì trên trời đêm?', 'What do you see in the night sky?'],
@@ -342,8 +355,7 @@
       return model;
     }
     [a,b].forEach(function (el,i) {
-      var pic = illustration(i ? edge.b : edge.a);
-      if (pic) el.querySelector('strong').after(pic);
+      addPicture(el, i ? edge.b : edge.a);
     });
     return h('article.route-pair', null, [
       a, h('div.route-why', null, [

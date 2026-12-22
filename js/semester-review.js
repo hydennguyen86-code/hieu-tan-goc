@@ -50,6 +50,7 @@
     entry: { vi: 'Làm đề ôn · 20 câu', en: 'Start practice · 20 questions' },
     intro: [{ vi: '20 câu · khoảng 30 phút. Làm hết rồi nộp để xem lời giải và điểm từng phần.', en: '20 questions · about 30 minutes. Submit for explanations and a score for each part.' },
       { vi: 'Đề này ôn phần Lý và Hoá. Nếu trường đã dạy phần Sinh ở học kỳ 1, con chọn thêm phần Sinh ở dưới. Cuối đề có 4 bài tự luận (3 điểm): con làm ra giấy, nộp xong mới xem lời giải để tự chấm.', en: 'This covers physics and chemistry. If your school taught biology in semester 1, add the biology part below. The test ends with 4 written problems (3 points): solve them on paper and mark yourself after submitting.' }],
+    lessons: groups.reduce(function (all, g) { return all.concat(g.ids.map(function (pair) { return pair[0]; })); }, []),   // borrowed questions: js/app.js loads these lessons first
     groups: function () { return questions().map(function (g, i) { return { title: g.title, optional: !!groups[i].optional, optionalLabel: groups[i].optionalLabel, items: g.items }; }); }
   };
   if (!root.document) return;
@@ -106,6 +107,7 @@
       bi(need.length ? { vi: ' Bài này mở sau khi con học: ' + vi + '.', en: ' This lesson opens after: ' + en + '.' }
         : { vi: ' Bài này chưa mở. Nhờ bố mẹ mở giúp.', en: ' This lesson is not open yet. Ask a parent to open it.' })]));
   }
+  KL.semesterReview.examFor = examFor;
   KL.semesterReview.ui = { questionField: questionField, showFeedback: showFeedback };
 
   function examFor(id) {

@@ -34,7 +34,7 @@ async function waitVoice(page, what) {
 }
 
 async function oneLesson(page, id, out) {
-  const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+  const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, id);
   const hk = lesson.steps.hook;
   const say = (bi) => bi.vi.replace(/\*\*/g, '');
 

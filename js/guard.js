@@ -137,6 +137,17 @@
       return hit;
     },
 
+    /** Does this question (or card) still exist? Same answer whether the lesson is loaded or not: an unloaded lesson is looked up
+     *  in lessons/meta.js. Use this for counts and filters; findQuestion() needs the lesson itself. */
+    hasQuestion: function (lessonId, qid, onlyQuestions) {
+      var hit = guard.findQuestion(lessonId, qid);
+      if (hit) return onlyQuestions ? !!hit.q : true;
+      var meta = !KL.lessons[lessonId] && KL.lessonMeta && KL.lessonMeta[lessonId];
+      if (!meta) return false;
+      if (meta.qSkills && Object.prototype.hasOwnProperty.call(meta.qSkills, qid)) return true;
+      return !onlyQuestions && (meta.cardIds || []).indexOf(qid) >= 0;
+    },
+
     /** The option a key of groups().opts names: '2' = q.options[2], '1:2' = q.variants[0].options[2] (picked on the retry wording). */
     optionOf: function (q, key) {
       if (!q || !q.options) return null;
@@ -150,7 +161,7 @@
       now = now ? new Date(now) : KL.now();
       var map = {};
       profile.mistakes.forEach(function (m) {
-        if (!guard.findQuestion(m.lesson, m.q)) return; // content removed
+        if (!guard.hasQuestion(m.lesson, m.q)) return; // content removed
         var k = m.lesson + ':' + m.q;
         var g = map[k] || (map[k] = { lesson: m.lesson, q: m.q, step: m.step, count: 0, open: 0, fast: 0, last: m.t, opts: {}, weight: 0, red: 0, understoodAt: null });
         if (m.fast) { g.fast++; return; }

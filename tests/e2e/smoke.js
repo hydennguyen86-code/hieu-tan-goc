@@ -160,7 +160,7 @@ async function main() {
     await L.shot(page, 'core-11-mistakes-desktop');
     await page.click('[data-lesson="p7-friction"] [data-act="drill"]');
     await page.waitForSelector('[data-view="drill"] .question[data-qid="p-error"]');
-    const lesson = await page.evaluate(() => JSON.parse(JSON.stringify(KL.lessons['p7-friction'])));
+    const lesson = await page.evaluate(async () => { await KL.loader.ensureLesson('p7-friction'); return JSON.parse(JSON.stringify(KL.lessons['p7-friction'])); });
     await L.shot(page, 'core-12-drill-desktop');
     // drill dodge: miss p-area, leave, come back -> still locked, and the retry is NOT a "first try" (no repair, no contest points)
     const dq = page.locator('.question[data-qid="p-area"]');

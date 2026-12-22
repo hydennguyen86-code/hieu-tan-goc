@@ -121,7 +121,7 @@
       return { grade: profile.grade,
         effort: { blindClickRate: sm.fastRate == null ? null : Math.round(sm.fastRate * 100), understoodAnalysisFirstTime: sm.gateRate == null ? null : Math.round(sm.gateRate * 100), mistakesRepaired: sm.fixedRate == null ? null : Math.round(sm.fixedRate * 100) },
         skillsPercent: skills,
-        mistakes: G.groups(profile).slice(0, 12).map(function (g) {
+        mistakes: G.groups(profile).filter(function (g) { return G.findQuestion(g.lesson, g.q); }).slice(0, 12).map(function (g) {   // skip a lesson that could not be loaded
           var hit = G.findQuestion(g.lesson, g.q), q = hit.q;
           return { lessonId: g.lesson, lesson: KL.sourceNode(g.lesson).title.vi, step: g.step, question: (q ? q.prompt : hit.card.front).vi, timesWrong: g.count, notRepaired: g.open, blindClicks: g.fast,
             wrongChoices: q && q.options ? Object.keys(g.opts).filter(function (i) { return G.optionOf(q, i); }).map(function (i) { return G.optionOf(q, i).text.vi; }) : [] };

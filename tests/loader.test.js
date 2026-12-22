@@ -1,5 +1,5 @@
 /* [AD · B3] Unit tests for KL.loader (js/loader.js): deduplication, dependency order,
- * failure retry, route race guard, file:// relative paths, and eager default mode.
+ * failure retry, route race guard, file:// relative paths, and lazy default mode.
  */
 'use strict';
 const test = require('node:test');
@@ -12,9 +12,15 @@ function setupLoader() {
   return env;
 }
 
-test('KL.loader defaults to eager mode and rejects invalid IDs safely', async () => {
+/** What a real lesson.js does when it runs: registers its lesson. */
+function register(KL, src) {
+  const m = /^lessons\/([^/]+)\/lesson\.js$/.exec(src);
+  if (m) KL.lessons[m[1]] = { id: m[1] };
+}
+
+test('KL.loader defaults to lazy mode and rejects invalid IDs safely', async () => {
   const { KL } = setupLoader();
-  assert.equal(KL.loader.mode(), 'eager');
+  assert.equal(KL.loader.mode(), 'lazy');
   assert.equal(await KL.loader.ensureLesson('../evil'), false);
   assert.equal(await KL.loader.ensureExam('bad/id'), false);
   assert.equal(await KL.loader.ensureLab(''), false);
@@ -32,6 +38,7 @@ test('KL.loader deduplicates concurrent requests and preserves widgets.js -> les
       });
     }
     order.push('done:' + src);
+    register(KL, src);
     return Promise.resolve(true);
   };
 
@@ -72,7 +79,7 @@ test('KL.loader cleans up failed loads so subsequent retries succeed', async () 
 test('KL.loader supports ensureLessons, ensureDrill, ensureLab, ensureSynthesis, and beginNav race guard', async () => {
   const { KL } = setupLoader();
   const seen = [];
-  KL.loader._inject = (src) => { seen.push(src); return Promise.resolve(true); };
+  KL.loader._inject = (src) => { seen.push(src); register(KL, src); return Promise.resolve(true); };
 
   const res = await KL.loader.ensureLessons(['m3-mul-div', 'm3-fractions', 'm3-mul-div']);
   assert.equal(res.ok, true);
@@ -90,4 +97,15 @@ test('KL.loader supports ensureLessons, ensureDrill, ensureLab, ensureSynthesis,
   const t2 = KL.loader.beginNav();
   assert.equal(KL.loader.isCurrent(t1), false, 'stale navigation token rejected');
   assert.equal(KL.loader.isCurrent(t2), true);
+});
+
+test('a file that arrives but is not the lesson counts as a failure, and a retry fetches it again', async () => {
+  const { KL } = setupLoader();
+  const seen = [];
+  let signedIn = false;
+  KL.loader._inject = (src) => { seen.push(src); if (signedIn) register(KL, src); return Promise.resolve(true); };
+  assert.equal(await KL.loader.ensureLesson('m3-mul-div'), false, 'e.g. a sign-in page instead of the lesson');
+  signedIn = true;
+  assert.equal(await KL.loader.ensureLesson('m3-mul-div'), true);
+  assert.equal(seen.filter((x) => x === 'lessons/m3-mul-div/lesson.js').length, 2);
 });

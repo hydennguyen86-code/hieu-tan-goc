@@ -7,7 +7,8 @@ const L=require('./lib'),assert=require('node:assert/strict');
     await L.pickProfile(page,'p7');
     // every lesson now has a checked video; the last case strips them in the page to check the empty state
     for (const [id,want,strip] of [['p7-reflection',true],['m7-geo-real',true],['m3-clock',false,true]]) {
-      await page.evaluate(([id,strip])=>{
+      await page.evaluate(async([id,strip])=>{
+        await KL.loader.ensureLesson(id);
         if (strip) KL.lessons[id].videos=KL.lessons[id].videos.filter(v=>v.kind!=='video');
         const p=KL.store.active(); p.unlockAll=true;
         KL.STEPS.slice(0,5).forEach(step=>KL.mastery.stepDone(p,id,step));
