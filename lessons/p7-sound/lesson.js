@@ -3,7 +3,13 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var sz = Math.max(18, o.size || 18);
+    return KL.svg.t(x, y, vi, en, Object.assign({}, o, { size: sz }))
+      .replace(/font-size="(\d+(?:\.\d+)?)"/g, function (m, n) { return Number(n) < 18 ? 'font-size="18"' : m; });
+  }
   var INK = '#1e293b', BLUE = '#2563eb', RED = '#dc2626', GREEN = '#15803d', MUTED = '#64748b', ORANGE = '#ea580c';
 
   function marker(id, color) {
@@ -32,58 +38,58 @@
     return out;
   }
 
-  /* Hook: two spaceships and an explosion in space */
-  var figSpace = '<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="220" fill="#0f172a"/>' +
-    [[40, 30], [120, 180], [210, 60], [300, 190], [380, 24], [470, 150], [560, 40], [610, 196], [90, 110], [520, 96]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#e2e8f0"/>'; }).join('') +
-    '<path d="M150,110 L170,70 L180,104 L214,82 L196,116 L232,128 L192,138 L204,172 L172,148 L150,180 L146,144 L110,156 L132,128 L98,110 L138,108 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="3"/>' +
-    T(165, 192, 'Vụ nổ', 'Explosion', { size: 15, weight: 700, fill: '#fde68a' }) +
-    '<path d="M430,100 L520,100 L548,116 L520,132 L430,132 L444,116 Z" fill="#cbd5e1" stroke="#f8fafc" stroke-width="3"/>' +
-    '<circle cx="512" cy="116" r="8" fill="#38bdf8"/>' +
-    T(490, 166, 'Tàu cách vài kilômét', 'A ship a few kilometres away', { size: 15, weight: 700, fill: '#e2e8f0' }) +
-    '<line x1="250" y1="116" x2="410" y2="116" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 8"/>' +
-    T(330, 90, 'chân không', 'vacuum', { size: 15, weight: 700, fill: '#94a3b8' }) +
+  /* Hook: two spaceships and an explosion in space (400 x 230) */
+  var figSpace = '<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="400" height="230" rx="16" fill="#0f172a"/>' +
+    [[24, 24], [76, 174], [134, 46], [194, 186], [244, 22], [300, 152], [356, 34], [380, 198], [58, 108], [332, 92]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#e2e8f0"/>'; }).join('') +
+    '<path d="M74,104 L88,74 L95,98 L118,82 L106,108 L130,118 L102,124 L110,148 L88,132 L74,154 L70,128 L46,136 L60,116 L38,104 L64,102 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="2.5"/>' +
+    T(84, 186, 'Vụ nổ', 'Explosion', { size: 18, weight: 700, fill: '#fde68a' }) +
+    '<path d="M276,98 L336,98 L356,112 L336,126 L276,126 L286,112 Z" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2.5"/>' +
+    '<circle cx="332" cy="112" r="7" fill="#38bdf8"/>' +
+    T(316, 166, 'Tàu ở xa', 'Ship far away', { size: 18, weight: 700, fill: '#e2e8f0' }) +
+    '<line x1="138" y1="112" x2="266" y2="112" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 7"/>' +
+    T(202, 74, 'chân không', 'vacuum', { size: 18, weight: 700, fill: '#94a3b8' }) +
     '</svg>';
 
-  /* Why 1: what a sound wave in air really is, and what the graph is */
-  var figWave = '<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('sw-go', GREEN) + marker('sw-sh', RED) + '</defs>' +
-    '<rect width="680" height="400" fill="#f8fafc"/>' +
-    T(340, 26, 'Sóng âm trong không khí, các lớp không khí bị nén, dãn nối tiếp nhau', 'A sound wave in air: layers of air squeezed and stretched one after another', { size: 15, weight: 800, fill: INK }) +
-    '<rect x="14" y="66" width="26" height="92" rx="5" fill="#334155"/>' +
-    [80, 102, 124, 146].map(function (y) { return crowdRow(60, 650, y, 3, 1.6); }).join('') +
-    T(257, 186, 'vùng nén', 'compression', { size: 16, weight: 700, fill: BLUE }) +
-    T(355, 186, 'vùng dãn', 'rarefaction', { size: 16, weight: 700, fill: MUTED }) +
-    arrow(470, 196, 640, 196, GREEN, 'sw-go') + T(556, 222, 'dao động truyền đi', 'the vibration travels', { size: 16, weight: 700, fill: GREEN }) +
-    '<line x1="100" y1="204" x2="70" y2="204" stroke="' + RED + '" stroke-width="4" marker-end="url(#sw-sh)"/><line x1="110" y1="204" x2="140" y2="204" stroke="' + RED + '" stroke-width="4" marker-end="url(#sw-sh)"/>' +
-    T(115, 234, 'mỗi lớp chỉ lắc tại chỗ', 'each layer only shakes in place', { size: 16, weight: 700, fill: RED }) +
-    '<line x1="20" y1="262" x2="660" y2="262" stroke="#cbd5e1" stroke-width="2"/>' +
-    T(340, 288, 'Đồ thị dao động (như trên dao động kí) chỉ là một cách vẽ, không phải hình dạng sóng', 'Vibration graph (as on an oscilloscope): a WAY TO SHOW it, not the shape of the wave', { size: 16, weight: 800, fill: INK }) +
-    '<line x1="60" y1="350" x2="650" y2="350" stroke="#94a3b8" stroke-width="2"/><line x1="60" y1="310" x2="60" y2="390" stroke="#94a3b8" stroke-width="2"/>' +
-    sine(60, 650, 350, 30, 3) +
-    T(640, 392, 'thời gian', 'time', { size: 16, fill: MUTED, anchor: 'end' }) +
+  /* Why 1: what a sound wave in air really is, and what the graph is (400 x 430) */
+  var figWave = '<svg viewBox="0 0 400 430" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('sw-go', GREEN) + marker('sw-sh', RED) + '</defs>' +
+    '<rect width="400" height="430" rx="16" fill="#f8fafc"/>' +
+    T(200, 28, 'Sóng âm: lớp khí nén, dãn nối tiếp', 'Sound wave: squeezed, stretched air', { size: 18, weight: 800, fill: INK }) +
+    '<rect x="12" y="76" width="22" height="78" rx="4" fill="#334155"/>' +
+    [90, 114, 138].map(function (y) { return crowdRow(48, 384, y, 2.5, 1.4); }).join('') +
+    T(124, 178, 'vùng nén', 'compression', { size: 18, weight: 700, fill: BLUE }) +
+    T(286, 178, 'vùng dãn', 'rarefaction', { size: 18, weight: 700, fill: MUTED }) +
+    arrow(212, 224, 372, 224, GREEN, 'sw-go') + T(292, 252, 'sóng truyền đi', 'wave travels', { size: 18, weight: 700, fill: GREEN }) +
+    '<line x1="88" y1="224" x2="58" y2="224" stroke="' + RED + '" stroke-width="4" marker-end="url(#sw-sh)"/><line x1="98" y1="224" x2="128" y2="224" stroke="' + RED + '" stroke-width="4" marker-end="url(#sw-sh)"/>' +
+    T(94, 252, 'lắc tại chỗ', 'shakes in place', { size: 18, weight: 700, fill: RED }) +
+    '<line x1="16" y1="292" x2="384" y2="292" stroke="#cbd5e1" stroke-width="2"/>' +
+    T(200, 318, 'Đồ thị dao động (chỉ là cách vẽ)', 'Vibration graph (just a drawing)', { size: 18, weight: 800, fill: INK }) +
+    '<line x1="32" y1="378" x2="376" y2="378" stroke="#94a3b8" stroke-width="2"/><line x1="32" y1="348" x2="32" y2="410" stroke="#94a3b8" stroke-width="2"/>' +
+    sine(32, 376, 378, 22, 3) +
+    T(376, 404, 'thời gian', 'time', { size: 18, fill: MUTED, anchor: 'end' }) +
     '</svg>';
 
-  /* Why 3: speed of sound in different media */
-  function bar(y, w, label, en, val, valEn, fill) {
-    return T(20, y + 22, label, en, { size: 15, weight: 700, fill: INK, anchor: 'start' }) +
-      '<rect x="190" y="' + y + '" width="' + w + '" height="30" rx="8" fill="' + fill + '"/>' +
-      T(200 + w, y + 22, val, valEn, { size: 16, weight: 800, fill: INK, anchor: 'start' });
+  /* Why 3: speed of sound in different media (400 x 300) */
+  function bar(y, w, label, en, val, valEn, fill, inside) {
+    return T(16, y + 18, label, en, { size: 18, weight: 700, fill: INK, anchor: 'start' }) +
+      (w ? '<rect x="142" y="' + y + '" width="' + w + '" height="34" rx="8" fill="' + fill + '"/>' : '') +
+      T(inside ? 142 + w - 8 : 150 + w, y + 22, val, valEn, { size: 18, weight: 800, fill: inside ? '#fff' : INK, anchor: inside ? 'end' : 'start' });
   }
-  var figMedia = '<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="680" height="300" fill="#f8fafc"/>' +
-    T(340, 26, 'Âm đi nhanh cỡ nào? (số làm tròn, thanh vẽ đúng tỉ lệ)', 'How fast is sound? (rounded, bars drawn to scale)', { size: 15, weight: 800, fill: INK }) +
-    bar(56, 4, 'Chân không', 'Vacuum', 'không truyền được', 'does not travel', '#cbd5e1') +
-    bar(116, 25, 'Không khí', 'Air', 'khoảng 340 m/s', 'about 340 m/s', '#93c5fd') +
-    bar(176, 108, 'Nước', 'Water', 'khoảng 1 500 m/s', 'about 1,500 m/s', '#38bdf8') +
-    bar(236, 360, 'Thép', 'Steel', 'hơn 5 000 m/s', 'over 5,000 m/s', '#64748b') +
+  var figMedia = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="400" height="300" rx="16" fill="#f8fafc"/>' +
+    T(200, 26, 'Tốc độ âm (số tròn, đúng tỉ lệ)', 'Speed of sound (rounded, to scale)', { size: 18, weight: 800, fill: INK }) +
+    bar(68, 0, 'Chân không', 'Vacuum', 'không truyền', 'no sound', '#cbd5e1', false) +
+    bar(124, 16, 'Không khí', 'Air', '≈ 340 m/s', '≈ 340 m/s', '#93c5fd', false) +
+    bar(180, 72, 'Nước', 'Water', '≈ 1 500 m/s', '≈ 1,500 m/s', '#38bdf8', false) +
+    bar(236, 240, 'Thép', 'Steel', '> 5 000 m/s', '> 5,000 m/s', '#475569', true) +
     '</svg>';
 
-  /* Practice figure: two vibration graphs drawn on the same scale */
-  var figTwo = '<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="250" fill="#f8fafc"/>' +
-    T(30, 70, 'A', 'A', { size: 20, weight: 800, fill: INK }) + '<line x1="60" y1="64" x2="620" y2="64" stroke="#cbd5e1" stroke-width="2"/>' + sine(60, 620, 64, 14, 8) +
-    T(30, 180, 'B', 'B', { size: 20, weight: 800, fill: INK }) + '<line x1="60" y1="174" x2="620" y2="174" stroke="#cbd5e1" stroke-width="2"/>' + sine(60, 620, 174, 46, 2) +
-    T(620, 240, 'cùng một khoảng thời gian, cùng thang đo', 'same stretch of time, same scale', { size: 15, fill: MUTED, anchor: 'end' }) +
+  /* Practice figure: two vibration graphs drawn on the same scale (400 x 260) */
+  var figTwo = '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="400" height="260" rx="16" fill="#f8fafc"/>' +
+    T(24, 62, 'A', 'A', { size: 20, weight: 800, fill: INK }) + '<line x1="48" y1="58" x2="384" y2="58" stroke="#cbd5e1" stroke-width="2"/>' + sine(48, 384, 58, 14, 8) +
+    T(24, 156, 'B', 'B', { size: 20, weight: 800, fill: INK }) + '<line x1="48" y1="152" x2="384" y2="152" stroke="#cbd5e1" stroke-width="2"/>' + sine(48, 384, 152, 42, 2) +
+    T(200, 224, 'cùng thời gian, cùng thang đo', 'same time span, same scale', { size: 18, fill: MUTED }) +
     '</svg>';
 
   /* ---------- Picture-first kit (SPEC §21): one idea per picture, short labels ---------- */
@@ -176,7 +182,7 @@
   var picFreq = pic(ln(100, 54, 380, 54, INK, 3) + ln(100, 46, 100, 62, INK, 3) + ln(380, 46, 380, 62, INK, 3) + T(240, 22, '1 giây', '1 second', { size: 18, weight: 800, fill: INK }) +
     T(20, 112, 'ít', 'few', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + wave(100, 380, 106, 26, 2, GREEN) +
     T(20, 196, 'nhiều', 'many', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + wave(100, 380, 190, 26, 6, RED) +
-    T(240, 246, '440 Hz = 440 dao động mỗi giây', '440 Hz = 440 vibrations per second', { size: 18, weight: 800, fill: PURPLE }), 272);
+    T(200, 242, '500 Hz = 500 dao động/giây', '500 Hz = 500 cycles/sec', { size: 18, weight: 800, fill: PURPLE }), 272);
   /* pitch: big drum low, flute high */
   var picPitch = pic('<ellipse cx="100" cy="46" rx="44" ry="11" fill="#fde68a" stroke="#92400e" stroke-width="3"/><path d="M56,46 L56,84 Q100,100 144,84 L144,46" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>' +
     '<rect x="230" y="56" width="140" height="16" rx="8" fill="#a16207"/>' + [262, 288, 314, 340].map(function (x) { return '<circle cx="' + x + '" cy="64" r="4" fill="#422006"/>'; }).join('') +
@@ -203,7 +209,7 @@
     T(60, 50, 'hạ âm', 'infrasound', LI) + T(200, 50, 'tai người', 'human ear', { size: 18, weight: 800, fill: GREEN }) + T(340, 50, 'siêu âm', 'ultrasound', LI) +
     ln(100, 72, 100, 128, INK, 3) + ln(300, 72, 300, 128, INK, 3) +
     T(100, 150, '20 Hz', '20 Hz', { size: 18, weight: 800, fill: INK }) + T(300, 150, '20 000 Hz', '20,000 Hz', { size: 18, weight: 800, fill: INK }) +
-    T(50, 200, 'voi', 'elephants', LI) + T(350, 200, 'dơi', 'bats', LI) + T(200, 200, 'không vẽ theo tỉ lệ', 'not to scale', { size: 18, weight: 700, fill: MUTED }), 226);
+    T(56, 200, 'voi', 'elephants', LI) + T(350, 200, 'dơi', 'bats', LI) + T(200, 200, 'không vẽ theo tỉ lệ', 'not to scale', { size: 18, weight: 700, fill: MUTED }), 226);
   /* media: bars to scale (5000 m/s = 240 px) */
   function mBar(y, label, w, val, fill, inside) {
     return T(20, y + 4, label[0], label[1], { size: 17, weight: 800, fill: INK, anchor: 'start' }) +
@@ -263,8 +269,8 @@
       ' A' + r + ',' + r + ' 0 0 1 ' + (76 + r * Math.cos(145 * Math.PI / 180)).toFixed(1) + ',' + (92 + r * Math.sin(145 * Math.PI / 180)).toFixed(1) + '" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="6 5"/>'; }).join('') +
     [30, 60, 90, 120].map(function (r) { return front(178, 160, r, fitDeg(r, 40, 60), BLUE, 3); }).join('') +
     fish(300, 136, 1, -18) + fish(318, 184, 1, 16) +
-    '<rect x="14" y="170" width="124" height="52" rx="10" fill="#fef3c7" stroke="#78350f" stroke-width="2"/>' +
-    T(76, 192, 'Đất (rắn)', 'Soil (solid)', { size: 18, weight: 800, fill: '#78350f' }) +
+    '<rect x="14" y="170" width="150" height="56" rx="10" fill="#fef3c7" stroke="#78350f" stroke-width="2"/>' +
+    T(89, 192, 'Đất (rắn)', 'Soil (solid)', { size: 18, weight: 800, fill: '#78350f' }) +
     T(286, 68, 'Nước ao (lỏng)', 'Pond water (liquid)', { size: 18, weight: 800, fill: '#0369a1' }) + T(386, 26, 'Minh hoạ', 'Diagram', DIAG), 240);
 
   /* practice: two pebbles tapped together, heard through air and then underwater (same distance) */
@@ -281,29 +287,27 @@
     [[300, 170], [316, 186], [290, 194]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="none" stroke="#fff" stroke-width="2"/>'; }).join('') +
     pebbles(56, 250) + [44, 88, 132, 176, 220].map(function (r) { return front(80, 250, r, fitDeg(r, 30, 40), ORANGE, 4.5); }).join('') + earAt(334, 216, 0.62), 298);
 
-  /* Summary map: sound wave in the middle, five picture branches */
+  /* Summary map: sound wave and five key branches (400 x 690) */
   var figMap2 = (function () {
-    function cell(x, y, inner, vi, en, stroke, w) {
-      w = w || 240;
-      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="190" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + w / 2, y + 152, vi, en, { size: 19, weight: 800, fill: INK });
+    function row(y, icon, vi, en, stroke, cx) {
+      return '<rect x="12" y="' + y + '" width="376" height="96" rx="14" fill="#fff" stroke="' + stroke + '" stroke-width="2.5"/>' +
+        icon + T(cx || 252, y + 40, vi, en, { size: 18, weight: 800, fill: INK });
     }
-    var s = '<svg viewBox="0 0 760 680" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="680" fill="#f8fafc"/>' +
-      '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M380,300 L130,200"/><path d="M380,300 L380,200"/><path d="M380,300 L630,200"/><path d="M380,300 L230,400"/><path d="M380,300 L530,400"/></g>';
-    s += cell(10, 10, '<rect x="60" y="50" width="8" height="60" fill="#92400e"/><rect x="182" y="50" width="8" height="60" fill="#92400e"/>' +
-      '<path d="M68,80 Q125,48 182,80 Q125,112 68,80 Z" fill="#fecaca" stroke="' + RED + '" stroke-width="2"/>' + ln(68, 80, 182, 80, INK, 2),
+    var s = '<svg viewBox="0 0 400 690" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="690" rx="16" fill="#f8fafc"/>';
+    s += '<rect x="12" y="10" width="376" height="68" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+      T(200, 38, 'SÓNG ÂM', 'SOUND WAVE', { size: 22, weight: 800, fill: '#1e3a8a' });
+    s += row(88, '<rect x="24" y="114" width="6" height="44" fill="#92400e"/><rect x="108" y="114" width="6" height="44" fill="#92400e"/><path d="M30,136 Q69,112 108,136 Q69,160 30,136 Z" fill="#fecaca" stroke="' + RED + '" stroke-width="2"/>' + ln(30, 136, 108, 136, INK, 2),
       'Nguồn âm dao động', 'Sources vibrate', '#b45309');
-    s += cell(260, 10, arr(290, 44, 470, 44, GREEN, 5) + range(290, 470, 20).map(function (x) { return '<circle cx="' + x + '" cy="86" r="6" fill="' + (x === 370 ? RED : '#93c5fd') + '"/>'; }).join('') + dbl(370, 114, 20, RED),
-      'Hạt chỉ lắc tại chỗ', 'Particles shake in place', BLUE);
-    s += cell(510, 10, '<rect x="540" y="36" width="150" height="16" rx="4" fill="#475569"/><rect x="540" y="62" width="46" height="16" rx="4" fill="#0ea5e9"/><rect x="540" y="88" width="12" height="16" rx="4" fill="#93c5fd"/>' +
-      '<path d="M546,112 l14,14 M560,112 l-14,14" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' + T(570, 125, 'chân không', 'vacuum', { size: 18, weight: 700, fill: RED, anchor: 'start' }),
-      'Rắn > lỏng > khí', 'Solid > liquid > gas', MUTED);
-    s += cell(85, 400, wave(120, 340, 460, 8, 3) + wave(120, 340, 460, 34, 3, BLUE), 'Biên độ lớn: to (dB)', 'Bigger amplitude: louder (dB)', BLUE, 290);
-    s += cell(385, 400, wave(420, 640, 460, 26, 2, GREEN) + wave(420, 640, 460, 26, 6, RED, 3), 'Tần số lớn: cao (Hz)', 'Higher frequency: higher (Hz)', RED, 290);
-    s += '<rect x="250" y="250" width="260" height="100" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(380, 292, 'SÓNG ÂM', 'SOUND WAVE', { size: 28, weight: 800, fill: '#1e3a8a' });
-    s += '<rect x="150" y="606" width="460" height="62" rx="16" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>' +
-      T(380, 634, 'Âm to KHÔNG đi nhanh hơn', 'Loud is NOT faster', { size: 20, weight: 800, fill: '#991b1b' });
+    s += row(194, arr(26, 224, 114, 224, GREEN, 4) + range(30, 110, 16).map(function (x) { return '<circle cx="' + x + '" cy="252" r="5" fill="' + (x === 62 ? RED : '#93c5fd') + '"/>'; }).join('') + dbl(62, 272, 16, RED),
+      'Hạt chỉ lắc tại chỗ', 'Particles shake', BLUE);
+    s += row(300, '<rect x="26" y="318" width="88" height="12" rx="3" fill="#475569"/><rect x="26" y="338" width="36" height="12" rx="3" fill="#0ea5e9"/><rect x="26" y="358" width="12" height="12" rx="3" fill="#93c5fd"/>',
+      'Rắn > lỏng > khí', 'Solid > liquid > gas', MUTED, 250);
+    s += row(406, wave(24, 114, 454, 7, 2) + wave(24, 114, 454, 24, 2, BLUE),
+      'Biên độ lớn: to (dB)', 'Bigger swing: louder (dB)', BLUE);
+    s += row(512, wave(24, 84, 560, 18, 1.5, GREEN) + wave(24, 84, 560, 18, 4, RED, 3),
+      'Tần số lớn: cao (Hz)', 'Faster vibration: higher (Hz)', RED, 234);
+    s += '<rect x="12" y="618" width="376" height="62" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' +
+      T(200, 644, 'Âm to KHÔNG đi nhanh hơn', 'Loud is NOT faster', { size: 18, weight: 800, fill: '#991b1b' });
     return s + '</svg>';
   })();
 
@@ -348,7 +352,7 @@
       hint: q('So sánh số dao động mỗi giây.', 'Compare the cycles per second.'),
       proof: q('600 Hz có nhiều dao động mỗi giây hơn.', '600 Hz has more cycles per second.')
     },
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: { vi: 'Âm thanh không phải không khí bay từ loa tới tai. Vậy thứ gì đang bay? Và vì sao ngoài vũ trụ lại im phăng phắc?', en: 'Sound is not air flying from the speaker to your ear. So what does travel? And why is outer space completely silent?' },
 
@@ -455,9 +459,9 @@
           { type: 'check', question: { id: 'c-travel', type: 'mcq',
             prompt: { vi: 'Khi con nghe tiếng cô giáo giảng bài, thứ gì đã đi từ miệng cô tới tai con?', en: 'When you hear your teacher speaking, what has travelled from her mouth to your ear?' },
             options: [
-              { text: { vi: 'Dao động, chuyền qua các lớp không khí', en: 'A vibration passed along the air' }, correct: true, feedback: { vi: 'Mỗi lớp không khí chỉ lắc tại chỗ và chuyền dao động cho lớp bên cạnh, cho tới màng nhĩ của con.', en: 'Each layer of air only shakes in place and passes the vibration to the next one, all the way to your eardrum.' } },
-              { text: { vi: 'Chính luồng không khí từ miệng cô thổi thẳng tới tai con', en: 'The very air from her mouth, blown straight to your ear' }, feedback: { vi: 'Hơi thở của cô chỉ đi được vài chục xăngtimét rồi tan ra, vậy mà con ngồi cuối lớp vẫn nghe rõ. Giống hạt đỏ, không khí không bay đi mà chỉ dao động.', en: 'Her breath only goes a few tens of centimetres before it spreads out, yet you hear her clearly from the back of the room. Like the red particle: the air does not fly over, it only vibrates.' } },
-              { text: { vi: 'Không có gì đi cả, vì tai con tự nghe được mà không cần gì truyền tới', en: 'Nothing travels, because the ear just hears without anything reaching it' }, feedback: { vi: 'Nếu không có gì truyền tới thì trong chân không ta cũng nghe được. Nhưng thí nghiệm hút không khí cho thấy không có môi trường thì tai im lặng.', en: 'If nothing had to travel, we could hear in a vacuum too. The pump-out experiment showed: with no medium, the ear is silent.' } }
+              { text: { vi: 'Dao động truyền qua từng lớp không khí tới tai', en: 'A vibration passed layer by layer through the air' }, correct: true, feedback: { vi: 'Mỗi lớp không khí chỉ lắc tại chỗ và chuyền dao động cho lớp bên cạnh, cho tới màng nhĩ của con.', en: 'Each layer of air only shakes in place and passes the vibration to the next one, all the way to your eardrum.' } },
+              { text: { vi: 'Luồng không khí từ miệng cô thổi thẳng tới tai', en: 'The air from her mouth blown straight to your ear' }, feedback: { vi: 'Hơi thở của cô chỉ đi được vài chục xăngtimét rồi tan ra, vậy mà con ngồi cuối lớp vẫn nghe rõ. Giống hạt đỏ, không khí không bay đi mà chỉ dao động.', en: 'Her breath only goes a few tens of centimetres before it spreads out, yet you hear her clearly from the back of the room. Like the red particle: the air does not fly over, it only vibrates.' } },
+              { text: { vi: 'Không có gì đi qua vì tai tự nghe được âm thanh', en: 'Nothing travels because the ear hears on its own' }, feedback: { vi: 'Nếu không có gì truyền tới thì trong chân không ta cũng nghe được. Nhưng thí nghiệm hút không khí cho thấy không có môi trường thì tai im lặng.', en: 'If nothing had to travel, we could hear in a vacuum too. The pump-out experiment showed: with no medium, the ear is silent.' } }
             ],
             explain: { vi: 'Sóng âm truyền dao động và năng lượng, không chở vật chất đi theo.', en: 'A sound wave carries vibration and energy, not the material itself.' } } },
           { type: 'chain', title: { vi: 'To hay nhỏ, trầm hay bổng do đâu?', en: 'What makes a sound loud or quiet, low or high?' }, items: [
@@ -465,8 +469,8 @@
               alt: { vi: 'Hai đồ thị cùng số dao động. Trên: biên độ nhỏ, âm nhỏ. Dưới: biên độ lớn (độ lệch lớn nhất khỏi đường giữa), âm to. Trong thí nghiệm, tăng biên độ thì hạt đỏ lắc rộng hơn.', en: 'Two graphs with the same number of vibrations. Top: small amplitude, quiet sound. Bottom: large amplitude (the biggest shift from the middle line), loud sound. In the lab, a bigger amplitude made the red particle swing wider.' },
               text: { vi: '**Biên độ** là độ lệch lớn nhất khỏi vị trí cân bằng. Màng loa lắc càng xa, biên độ càng lớn, âm càng **to**.', en: '**Amplitude** is the biggest shift away from the rest position. The further the membrane swings, the bigger the amplitude and the **louder** the sound.' } },
             { svg: picFreq,
-              alt: { vi: 'Hai đồ thị trong cùng 1 giây: trên ít dao động, dưới nhiều dao động. Trong thí nghiệm, tăng tần số thì hạt đỏ lắc nhanh hơn, đồ thị dày hơn. 440 Hz là 440 dao động mỗi giây.', en: 'Two graphs over the same 1 second: few vibrations on top, many below. In the lab, a higher frequency made the red particle shake faster and the graph more crowded. 440 Hz means 440 vibrations per second.' },
-              text: { vi: '**Tần số** là số dao động trong 1 giây, đơn vị **hertz (Hz)**. 440 Hz là 440 dao động mỗi giây.', en: '**Frequency** is the number of vibrations in 1 second, in **hertz (Hz)**. 440 Hz means 440 vibrations every second.' } },
+              alt: { vi: 'Hai đồ thị trong cùng 1 giây: trên ít dao động, dưới nhiều dao động. Trong thí nghiệm, tăng tần số thì hạt đỏ lắc nhanh hơn, đồ thị dày hơn. 500 Hz là 500 dao động mỗi giây.', en: 'Two graphs over the same 1 second: few vibrations on top, many below. In the lab, a higher frequency made the red particle shake faster and the graph more crowded. 500 Hz means 500 vibrations per second.' },
+              text: { vi: '**Tần số** là số dao động trong 1 giây, đơn vị **hertz (Hz)**. 500 Hz là 500 dao động mỗi giây.', en: '**Frequency** is the number of vibrations in 1 second, in **hertz (Hz)**. 500 Hz means 500 vibrations every second.' } },
             { svg: picPitch,
               alt: { vi: 'Trống cái: ít dao động mỗi giây, âm trầm. Ống sáo: nhiều dao động mỗi giây, âm bổng.', en: 'Big drum: few vibrations per second, a low sound. Flute: many vibrations per second, a high sound.' },
               text: { vi: 'Tần số càng lớn, âm càng **cao (bổng)**: tiếng sáo, tiếng chim. Tần số càng nhỏ, âm càng **thấp (trầm)**: tiếng trống cái.', en: 'The higher the frequency, the **higher** the pitch: a flute, a bird. The lower the frequency, the **lower** the pitch: a big drum.' } },
@@ -487,9 +491,9 @@
           { type: 'check', question: { id: 'c-loud-speed', type: 'mcq',
             prompt: { vi: 'Bạn Minh hét to còn bạn Lan nói nhỏ, cùng một lúc, và cả hai đứng cách con 34 m. Âm của ai tới tai con trước?', en: 'Minh shouts while Lan speaks softly, at the same moment, both 34 m from you. Whose sound reaches you first?' },
             options: [
-              { text: { vi: 'Tới cùng lúc', en: 'They arrive together' }, correct: true, feedback: { vi: 'Cả hai cùng đi trong không khí nên cùng tốc độ, khoảng 340 m/s, và đều tới sau khoảng 0,1 giây. Tiếng hét chỉ có biên độ lớn hơn.', en: 'Both travel through air, so at the same speed, about 340 m/s: both arrive after about 0.1 s. The shout just has a bigger amplitude.' } },
-              { text: { vi: 'Tiếng hét của Minh, vì nó mạnh hơn', en: 'Minh\'s shout, because it is stronger' }, feedback: { vi: 'Trong thí nghiệm, đổi biên độ không làm âm tới tai sớm hơn. "Mạnh" làm âm to hơn, không làm nó nhanh hơn.', en: 'In the lab, changing the amplitude did not make the sound arrive sooner. "Stronger" makes it louder, not faster.' } },
-              { text: { vi: 'Tiếng của Lan, vì âm nhỏ nhẹ hơn nên bay nhanh hơn', en: 'Lan\'s, because a soft sound is lighter and flies faster' }, feedback: { vi: 'Âm không phải vật bay đi nên không có chuyện "nhẹ hơn". Tốc độ của âm do môi trường quyết định, và ở đây cả hai cùng là không khí.', en: 'Sound is not an object that flies, so "lighter" does not apply. Its speed is set by the medium, and here both are in air.' } }
+              { text: { vi: 'Âm của cả hai bạn tới tai con cùng lúc', en: 'Both sounds reach your ear at the same time' }, correct: true, feedback: { vi: 'Cả hai cùng đi trong không khí nên cùng tốc độ, khoảng 340 m/s, và đều tới sau khoảng 0,1 giây. Tiếng hét chỉ có biên độ lớn hơn.', en: 'Both travel through air, so at the same speed, about 340 m/s: both arrive after about 0.1 s. The shout just has a bigger amplitude.' } },
+              { text: { vi: 'Tiếng hét của Minh tới trước vì mạnh hơn', en: 'Minh\'s shout arrives first since it is louder' }, feedback: { vi: 'Trong thí nghiệm, đổi biên độ không làm âm tới tai sớm hơn. "Mạnh" làm âm to hơn, không làm nó nhanh hơn.', en: 'In the lab, changing the amplitude did not make the sound arrive sooner. "Stronger" makes it louder, not faster.' } },
+              { text: { vi: 'Tiếng của Lan tới trước vì nhỏ và nhẹ hơn', en: 'Lan\'s voice arrives first since it is lighter' }, feedback: { vi: 'Âm không phải vật bay đi nên không có chuyện "nhẹ hơn". Tốc độ của âm do môi trường quyết định, và ở đây cả hai cùng là không khí.', en: 'Sound is not an object that flies, so "lighter" does not apply. Its speed is set by the medium, and here both are in air.' } }
             ],
             explain: { vi: 'Cùng một môi trường thì âm to hay nhỏ, trầm hay bổng đều đi với cùng tốc độ.', en: 'In the same medium, loud or quiet, low or high, sounds all travel at the same speed.' } } },
           { type: 'figure', svg: picHearing,
@@ -550,7 +554,7 @@
           { id: 'p-wind', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Hoa giải thích: "Loa phát nhạc là vì nó đẩy không khí bay thẳng tới tai mình." Cách giải thích này sai ở đâu?', en: 'Hoa explains: "A speaker plays music by pushing air straight over to my ear." What is wrong with this?' },
             options: [
-              { text: { vi: 'Không khí không bay tới tai, mỗi lớp chỉ lắc tại chỗ rồi chuyền dao động đi', en: 'The air does not fly to the ear; each layer only shakes in place and passes the vibration on' }, correct: true, feedback: { vi: 'Giống hạt đỏ, không khí lắc quanh vạch đứt mãi mà không rời đi, trong khi tai vẫn nghe thấy.', en: 'Just like the red particle: it kept shaking around its dashed mark without leaving, while the ear still heard the sound.' } },
+              { text: { vi: 'Không khí không bay tới tai, mỗi lớp chỉ lắc tại chỗ rồi chuyền dao động đi', en: 'The air does not fly to the ear; each layer just shakes in place and passes it on' }, correct: true, feedback: { vi: 'Giống hạt đỏ, không khí lắc quanh vạch đứt mãi mà không rời đi, trong khi tai vẫn nghe thấy.', en: 'Just like the red particle: it kept shaking around its dashed mark without leaving, while the ear still heard the sound.' } },
               { text: { vi: 'Không sai: âm thanh thực chất là một luồng gió nhỏ từ loa thổi tới tai mình', en: 'Nothing is wrong: sound is really a small stream of wind from the speaker to your ear' }, feedback: { vi: 'Gió là không khí chảy theo một hướng. Nếu âm là gió thì mở nhạc lâu sẽ có gió thổi đều từ loa ra, và gió ngược chiều sẽ làm ta không nghe được gì. Thực tế không như vậy.', en: 'Wind is air flowing one way. If sound were wind, long music would mean a steady breeze from the speaker, and a headwind would stop you hearing anything. That is not what happens.' } },
               { text: { vi: 'Sai vì loa không hề tác động gì lên không khí, mà chỉ phát ra tiếng riêng của nó', en: 'Wrong because the speaker does nothing to the air, it just makes a sound of its own' }, feedback: { vi: 'Loa có tác động lên không khí, vì màng loa dao động, ép và giãn lớp không khí sát nó. Chỉ là không khí không bị đẩy bay đi.', en: 'The speaker does act on the air: its membrane vibrates, squeezing and stretching the layer next to it. It just does not blow that air away.' } }
             ],
@@ -569,9 +573,9 @@
             figure: { svg: figTwo, alt: { vi: 'Hai đồ thị dao động cùng thang đo: A biên độ nhỏ, rất nhiều dao động; B biên độ lớn, ít dao động.', en: 'Two vibration graphs on the same scale: A has a small amplitude and many vibrations; B has a large amplitude and few vibrations.' } },
             prompt: { vi: 'Hai đồ thị dao động của hai âm, vẽ cùng thang đo và cùng khoảng thời gian. Nhận xét nào đúng?', en: 'Vibration graphs of two sounds, same scale and same stretch of time. Which statement is right?' },
             options: [
-              { text: { vi: 'A bổng hơn nhưng nhỏ hơn, còn B trầm hơn nhưng to hơn', en: 'A is higher but quieter; B is lower but louder' }, correct: true, feedback: { vi: 'A có nhiều dao động hơn trong cùng thời gian, nên tần số lớn, âm bổng. B lệch xa hơn, nên biên độ lớn, âm to.', en: 'A has more vibrations in the same time: higher frequency, higher pitch. B swings further: bigger amplitude, louder.' } },
-              { text: { vi: 'B bổng hơn, vì đồ thị B vẽ lệch cao hơn đồ thị A trên hình', en: 'B is higher-pitched, because graph B reaches higher up the picture than graph A' }, feedback: { vi: 'Con đang nhầm "cao" của hình vẽ với "cao" của âm. Đồ thị lệch xa hơn nghĩa là biên độ lớn, tức âm to hơn, không phải bổng hơn.', en: 'This mixes up "high" on the drawing with high pitch. A graph that swings further means a bigger amplitude, so a louder sound, not a higher one.' } },
-              { text: { vi: 'A to hơn, vì A có nhiều đỉnh hơn trong cùng khoảng thời gian', en: 'A is louder, because it has more peaks in the same stretch of time' }, feedback: { vi: 'Số đỉnh trong cùng thời gian cho biết tần số (độ cao), không cho biết độ to. Độ to xem ở chỗ đồ thị lệch xa tới đâu.', en: 'The number of peaks in the same time gives the frequency (pitch), not the loudness. For loudness, look at how far the graph swings.' } }
+              { text: { vi: 'A bổng hơn nhưng nhỏ hơn, còn B trầm hơn nhưng to hơn', en: 'A is higher-pitched but quieter; B is lower-pitched but louder' }, correct: true, feedback: { vi: 'A có nhiều dao động hơn trong cùng thời gian, nên tần số lớn, âm bổng. B lệch xa hơn, nên biên độ lớn, âm to.', en: 'A has more vibrations in the same time: higher frequency, higher pitch. B swings further: bigger amplitude, louder.' } },
+              { text: { vi: 'B bổng hơn, vì đồ thị B vẽ lệch cao hơn đồ thị A trên hình', en: 'B is higher-pitched, because graph B swings higher than graph A' }, feedback: { vi: 'Con đang nhầm "cao" của hình vẽ với "cao" của âm. Đồ thị lệch xa hơn nghĩa là biên độ lớn, tức âm to hơn, không phải bổng hơn.', en: 'This mixes up "high" on the drawing with high pitch. A graph that swings further means a bigger amplitude, so a louder sound, not a higher one.' } },
+              { text: { vi: 'A to hơn, vì A có nhiều đỉnh hơn trong cùng khoảng thời gian', en: 'A is louder, because it has more peaks in the same time span' }, feedback: { vi: 'Số đỉnh trong cùng thời gian cho biết tần số (độ cao), không cho biết độ to. Độ to xem ở chỗ đồ thị lệch xa tới đâu.', en: 'The number of peaks in the same time gives the frequency (pitch), not the loudness. For loudness, look at how far the graph swings.' } }
             ],
             explain: { vi: 'Khi đọc đồ thị dao động, lệch xa hay gần cho biết to hay nhỏ, còn dày hay thưa cho biết bổng hay trầm. (Ở đây ta chỉ xét độ to theo biên độ.)', en: 'Reading a vibration graph: how far it swings tells loud or quiet; how crowded it is tells high or low. (Here we judge loudness by amplitude only.)' } },
 
@@ -591,21 +595,21 @@
           { id: 'p-bell', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Một chuông điện đang reo trong bình thuỷ tinh kín. Người ta dùng bơm hút dần không khí ra. Con sẽ nghe và thấy gì?', en: 'An electric bell rings inside a sealed glass jar. The air is slowly pumped out. What will you hear and see?' },
             options: [
-              { text: { vi: 'Tiếng chuông nhỏ dần gần như mất, dù búa vẫn gõ liên tục', en: 'The ringing fades almost away, though the hammer keeps striking' }, correct: true, feedback: { vi: 'Chuông vẫn dao động, nhưng không khí loãng dần nên dao động truyền ra yếu dần. Chút âm còn lại có thể theo dây treo và đế chuông truyền ra. Ánh sáng vẫn đi qua được nên con vẫn thấy búa gõ.', en: 'The bell still vibrates, but the thinning air passes on less and less of it; the little sound left can travel out through the suspension thread and the bell\'s base. Light still gets through, so you still see the hammer.' } },
+              { text: { vi: 'Tiếng chuông nhỏ dần gần như mất, dù búa vẫn gõ liên tục', en: 'The ringing fades almost to silence, though the hammer still strikes' }, correct: true, feedback: { vi: 'Chuông vẫn dao động, nhưng không khí loãng dần nên dao động truyền ra yếu dần. Chút âm còn lại có thể theo dây treo và đế chuông truyền ra. Ánh sáng vẫn đi qua được nên con vẫn thấy búa gõ.', en: 'The bell still vibrates, but the thinning air passes on less and less of it; the little sound left can travel out through the suspension thread and the bell\'s base. Light still gets through, so you still see the hammer.' } },
               { text: { vi: 'Tiếng chuông to như cũ, vì thuỷ tinh truyền âm tốt', en: 'The ringing stays just as loud, because glass carries sound well' }, feedback: { vi: 'Thuỷ tinh truyền âm thật, nhưng dao động phải đi từ chuông qua không khí trong bình rồi mới tới thuỷ tinh. Hút không khí là cắt mất đoạn đường đó.', en: 'Glass does carry sound, but the vibration must first go from the bell through the air in the jar to reach the glass. Pumping out the air cuts that link.' } },
-              { text: { vi: 'Chuông ngừng gõ hẳn, vì không có không khí thì chuông không chạy được nữa', en: 'The bell stops striking altogether, because a bell cannot work without air any more' }, feedback: { vi: 'Chuông điện chạy bằng điện, không cần không khí. Trong thí nghiệm, màng loa vẫn rung khi đã hút hết không khí, còn tai thì không nghe được.', en: 'An electric bell runs on electricity, not air. In the lab the membrane kept vibrating after the air was gone; only the ear heard nothing.' } }
+              { text: { vi: 'Chuông ngừng gõ hẳn, vì không có không khí nên không chạy', en: 'The bell stops striking altogether, because it cannot work without air' }, feedback: { vi: 'Chuông điện chạy bằng điện, không cần không khí. Trong thí nghiệm, màng loa vẫn rung khi đã hút hết không khí, còn tai thì không nghe được.', en: 'An electric bell runs on electricity, not air. In the lab the membrane kept vibrating after the air was gone; only the ear heard nothing.' } }
             ],
             explain: { vi: 'Âm cần môi trường (rắn, lỏng hoặc khí) để truyền. Âm không truyền được qua chân không.', en: 'Sound needs a medium (solid, liquid or gas) to travel. A vacuum cannot carry sound.' } },
 
           { id: 'p-freq', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một dây đàn thực hiện 1 320 dao động trong 3 giây. Tần số của nó là bao nhiêu hertz?', en: 'A guitar string makes 1,320 vibrations in 3 seconds. What is its frequency in hertz?' },
-            answer: 440, tolerance: 0, unit: { vi: 'Hz', en: 'Hz' },
+            prompt: { vi: 'Một dây đàn thực hiện 1 980 dao động trong 3 giây. Tần số của nó là bao nhiêu hertz?', en: 'A guitar string makes 1,980 vibrations in 3 seconds. What is its frequency in hertz?' },
+            answer: 660, tolerance: 0, unit: { vi: 'Hz', en: 'Hz' },
             commonErrors: [
-              { value: 1320, feedback: { vi: '1 320 là số dao động trong 3 giây. Tần số là số dao động trong **một** giây.', en: '1,320 is the count over 3 seconds. Frequency asks for the count in ONE second.' } },
-              { value: 3960, feedback: { vi: 'Con đã nhân với 3. Trong 1 giây, dây chỉ thực hiện một phần ba số dao động đó.', en: 'You multiplied by 3. In 1 second the string makes only a third of those vibrations.' } }
+              { value: 1980, feedback: { vi: '1 980 là số dao động trong 3 giây. Tần số là số dao động trong **một** giây.', en: '1,980 is the count over 3 seconds. Frequency asks for the count in ONE second.' } },
+              { value: 5940, feedback: { vi: 'Con đã nhân với 3. Trong 1 giây, dây chỉ thực hiện một phần ba số dao động đó.', en: 'You multiplied by 3. In 1 second the string makes only a third of those vibrations.' } }
             ],
-            wrongFeedback: { vi: 'Tần số là số dao động trong 1 giây. Trong 3 giây có 1 320 dao động, vậy 1 giây có bao nhiêu?', en: 'Frequency is vibrations per second. 1,320 vibrations in 3 seconds: how many in 1 second?' },
-            explain: { vi: '1 320 : 3 = 440 dao động mỗi giây, tức là 440 Hz. Đây cũng là nốt La dùng để lên dây đàn.', en: '1,320 / 3 = 440 vibrations per second, that is 440 Hz. This is also the note A that musicians tune to.' } },
+            wrongFeedback: { vi: 'Tần số là số dao động trong 1 giây. Trong 3 giây có 1 980 dao động, vậy 1 giây có bao nhiêu?', en: 'Frequency is vibrations per second. 1,980 vibrations in 3 seconds: how many in 1 second?' },
+            explain: { vi: '1 980 : 3 = 660 dao động mỗi giây, tức là 660 Hz.', en: '1,980 / 3 = 660 vibrations per second, that is 660 Hz.' } },
 
           { id: 'p-media', type: 'order', kind: 'explain',
             prompt: { vi: 'Con hãy sắp xếp theo tốc độ truyền âm, từ **chậm nhất** đến **nhanh nhất**.', en: 'Put these in order of the speed of sound, from SLOWEST to FASTEST:' },
@@ -646,9 +650,9 @@
           { id: 'a-desk', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Con áp tai xuống một đầu bàn học, bạn gõ thật nhẹ bằng đầu bút vào đầu bàn bên kia. Con nghe tiếng gõ rõ hơn hẳn so với khi ngẩng đầu lên. Vì sao?', en: 'You press your ear to one end of your desk while a friend taps very gently with a pen at the other end. You hear it far more clearly than with your head raised. Why?' },
             options: [
-              { text: { vi: 'Dao động truyền qua gỗ tốt hơn và ít bị toả ra hơn so với qua không khí', en: 'The vibration travels through wood better and spreads out less than through air' }, correct: true, feedback: { vi: 'Gỗ là môi trường truyền âm tốt. Dao động đi dọc theo mặt bàn tới thẳng tai con thay vì toả ra khắp phòng.', en: 'Wood carries sound well. The vibration runs along the desk straight to your ear instead of spreading round the room.' } },
-              { text: { vi: 'Vì gỗ làm âm to lên nên tai nghe rõ hơn, dù âm vẫn đi qua không khí tới tai', en: 'Because wood makes the sound louder, so the ear hears better, though the sound still reaches it through the air' }, feedback: { vi: 'Gỗ không tự làm âm to lên. Thứ thay đổi là đường đi của dao động: qua gỗ thay vì qua không khí.', en: 'Wood does not make the sound louder by itself. What changes is the path of the vibration: through wood instead of through air.' } },
-              { text: { vi: 'Vì chất rắn không truyền âm, nên bàn gỗ chặn bớt tiếng ồn khác trong phòng', en: 'Because solids do not carry sound, so the wooden desk blocks other noise in the room' }, feedback: { vi: 'Ngược lại, chất rắn truyền âm, thường còn nhanh hơn không khí. Chính vì gỗ truyền âm nên con mới nghe rõ tiếng gõ.', en: 'The opposite: solids do carry sound, usually faster than air. It is because wood carries sound that you hear the tap so clearly.' } }
+              { text: { vi: 'Dao động truyền qua gỗ tốt hơn và ít toả ra hơn qua không khí', en: 'Vibrations travel through wood better and spread out less than in air' }, correct: true, feedback: { vi: 'Gỗ là môi trường truyền âm tốt. Dao động đi dọc theo mặt bàn tới thẳng tai con thay vì toả ra khắp phòng.', en: 'Wood carries sound well. The vibration runs along the desk straight to your ear instead of spreading round the room.' } },
+              { text: { vi: 'Gỗ tự khuếch đại âm to lên, dù âm vẫn đi qua không khí tới tai', en: 'Wood amplifies the sound louder, though it still reaches you by air' }, feedback: { vi: 'Gỗ không tự làm âm to lên. Thứ thay đổi là đường đi của dao động: qua gỗ thay vì qua không khí.', en: 'Wood does not make the sound louder by itself. What changes is the path of the vibration: through wood instead of through air.' } },
+              { text: { vi: 'Chất rắn không truyền âm nên bàn gỗ chặn bớt tiếng ồn xung quanh', en: 'Solids do not carry sound, so the wooden desk blocks room noise out' }, feedback: { vi: 'Ngược lại, chất rắn truyền âm, thường còn nhanh hơn không khí. Chính vì gỗ truyền âm nên con mới nghe rõ tiếng gõ.', en: 'The opposite: solids do carry sound, usually faster than air. It is because wood carries sound that you hear the tap so clearly.' } }
             ],
             explain: { vi: 'Âm truyền được qua chất rắn, lỏng, khí. Ở chất rắn như gỗ, kim loại, âm thường đi nhanh hơn và ít yếu đi hơn.', en: 'Sound travels through solids, liquids and gases. In solids such as wood and metal it is usually faster and weakens less.' } },
 
@@ -665,9 +669,9 @@
           { id: 'a-ears', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Bạn của con thích đeo tai nghe vặn thật to suốt nhiều giờ. Lời khuyên nào đúng nhất về mặt khoa học?', en: 'Your friend likes wearing earphones turned up very loud for hours. Which advice is most scientifically right?' },
             options: [
-              { text: { vi: 'Nên vặn nhỏ lại và nghỉ giữa chừng, vì âm quá to lâu ngày làm hỏng tai trong, không hồi phục', en: 'Turn it down and take breaks: very loud sound, over time, damages the inner ear for good' }, correct: true, feedback: { vi: 'Biên độ lớn đẩy màng nhĩ và các tế bào cảm nhận âm trong tai rất mạnh. Các tế bào này hỏng thì không mọc lại.', en: 'A big amplitude pushes the eardrum and the sound-sensing cells inside the ear very hard. Once those cells are damaged they do not grow back.' } },
-              { text: { vi: 'Không sao, vì tai tự hồi phục hoàn toàn sau mỗi đêm ngủ, dù đã nghe to nhiều giờ', en: 'It is fine, because the ear fully recovers after every night of sleep, however many loud hours' }, feedback: { vi: 'Tai mệt thì có thể phục hồi, nhưng các tế bào cảm nhận âm trong tai khi đã hỏng thì không mọc lại, và nghe quá to nhiều lần sẽ cộng dồn. Âm là dao động mang năng lượng, đủ lớn thì làm vỡ cả kính.', en: 'A tired ear can recover, but sound-sensing cells that are damaged do not grow back, and many loud sessions add up. Sound is a vibration carrying energy; enough of it can even break glass.' } },
-              { text: { vi: 'Chỉ cần chọn bài hát có tiếng trầm hơn thì an toàn, vì âm trầm không làm hại tai dù vặn to', en: 'Just choose songs with lower pitch, because low sounds do not harm the ear even when loud' }, feedback: { vi: 'Đây là nhầm độ cao với độ to. Thứ làm hại tai là âm quá to (biên độ lớn) kéo dài, dù trầm hay bổng.', en: 'This confuses pitch with loudness. What harms hearing is sound that is too loud (big amplitude) for too long, low or high.' } }
+              { text: { vi: 'Nên vặn nhỏ lại và nghỉ giữa chừng vì âm quá to lâu ngày hại tai', en: 'Turn it down and take breaks since loud sound over time harms ears' }, correct: true, feedback: { vi: 'Biên độ lớn đẩy màng nhĩ và các tế bào cảm nhận âm trong tai rất mạnh. Các tế bào này hỏng thì không mọc lại.', en: 'A big amplitude pushes the eardrum and the sound-sensing cells inside the ear very hard. Once those cells are damaged they do not grow back.' } },
+              { text: { vi: 'Không sao vì ngủ một đêm là tai tự hồi phục hoàn toàn', en: 'It is fine since the ear fully recovers after every night of sleep' }, feedback: { vi: 'Tai mệt thì có thể phục hồi, nhưng các tế bào cảm nhận âm trong tai khi đã hỏng thì không mọc lại, và nghe quá to nhiều lần sẽ cộng dồn. Âm là dao động mang năng lượng, đủ lớn thì làm vỡ cả kính.', en: 'A tired ear can recover, but sound-sensing cells that are damaged do not grow back, and many loud sessions add up. Sound is a vibration carrying energy; enough of it can even break glass.' } },
+              { text: { vi: 'Chỉ cần nghe nhạc trầm thì an toàn vì âm trầm không làm hại tai', en: 'Just pick lower-pitched songs since low sounds never harm hearing' }, feedback: { vi: 'Đây là nhầm độ cao với độ to. Thứ làm hại tai là âm quá to (biên độ lớn) kéo dài, dù trầm hay bổng.', en: 'This confuses pitch with loudness. What harms hearing is sound that is too loud (big amplitude) for too long, low or high.' } }
             ],
             explain: { vi: 'Độ to (biên độ) và thời gian nghe quyết định nguy cơ hại tai. Vì vậy con hãy vặn nhỏ và cho tai nghỉ.', en: 'Loudness (amplitude) and listening time decide the risk to hearing. Turn it down and let your ears rest.' } },
 
@@ -714,17 +718,17 @@
 (function (root) { root.KL.extendLesson("p7-sound", {
  "figures": {
   "p-bell": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M96,170 L96,76 A64,52 0 0,1 224,76 L224,170 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><rect x=\"78\" y=\"170\" width=\"164\" height=\"14\" rx=\"4\" fill=\"#475569\"/><circle cx=\"160\" cy=\"116\" r=\"24\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"224\" y1=\"152\" x2=\"286\" y2=\"152\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"294,152 286,155.6 286,148.4\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"326\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hút khí</text><text class=\"en\" x=\"326\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Pump out</text></g><circle cx=\"326\" cy=\"68\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"326\" y=\"76\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M96,170 L96,76 A64,52 0 0,1 224,76 L224,170 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><rect x=\"78\" y=\"170\" width=\"164\" height=\"14\" rx=\"4\" fill=\"#475569\"/><circle cx=\"160\" cy=\"116\" r=\"24\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><line x1=\"224\" y1=\"152\" x2=\"286\" y2=\"152\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"294,152 286,155.6 286,148.4\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"326\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hút khí</text><text class=\"en\" x=\"326\" y=\"171\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Pump out</text></g><circle cx=\"326\" cy=\"68\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"326\" y=\"76\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Chuông điện rung trong chuông thuỷ tinh kín nối máy bơm hút không khí kèm dấu hỏi.",
     "en": "Ringing electric bell inside a sealed glass bell jar connected to a vacuum pump with ?."
    }
   },
   "p-freq": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,66 Q120,38 200,66 T360,66\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><path d=\"M40,66 Q120,94 200,66 T360,66\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">1 320 dao động</text><text class=\"en\" x=\"122\" y=\"145\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">1,320 cycles</text></g><text x=\"286\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">t = 3 s</text><rect x=\"116\" y=\"164\" width=\"168\" height=\"40\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"191\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#c2410c\">f = ? Hz</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,66 Q120,38 200,66 T360,66\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><path d=\"M40,66 Q120,94 200,66 T360,66\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">1 980 dao động</text><text class=\"en\" x=\"122\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">1,980 vibrations</text></g><text x=\"286\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">t = 3 s</text><rect x=\"116\" y=\"164\" width=\"168\" height=\"40\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"191\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#c2410c\">f = ? Hz</text></svg>",
    "alt": {
-    "vi": "Dây đàn rung ghi 1 320 dao động trong 3 s, dưới cùng ghi f = ? Hz.",
-    "en": "Vibrating guitar string labelled 1,320 vibrations in 3 s, asking f = ? Hz."
+    "vi": "Dây đàn rung ghi 1 980 dao động trong 3 s, dưới cùng ghi f = ? Hz.",
+    "en": "Vibrating guitar string labelled 1,980 vibrations in 3 s, asking f = ? Hz."
    }
   },
   "a-thunder": {
@@ -737,21 +741,21 @@
  },
  "cards": {
   "source": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M28,96 Q68,66 108,96\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><ellipse cx=\"200\" cy=\"96\" rx=\"44\" ry=\"24\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"3\"/><path d=\"M312,56 L312,96 A16,16 0 0,0 344,96 L344,56 M328,112 L328,142\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Mọi nguồn âm đều dao động</text><text class=\"en\" x=\"200\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">All sound sources vibrate</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M28,96 Q68,66 108,96\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><ellipse cx=\"200\" cy=\"96\" rx=\"44\" ry=\"24\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"3\"/><path d=\"M312,56 L312,96 A16,16 0 0,0 344,96 L344,56 M328,112 L328,142\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Mọi nguồn âm đều dao động</text><text class=\"en\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">All sound sources vibrate</text></g></svg>",
    "alt": {
     "vi": "Ba vật dao động phát âm: dây đàn, mặt trống và âm thoa.",
     "en": "Three vibrating sound sources: guitar string, drumhead, and tuning fork."
    }
   },
   "loudness": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,62 Q54,48 84,62 T144,62 T204,62 T264,62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Âm nhỏ</text><text class=\"en\" x=\"332\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Soft</text></g><path d=\"M24,154 Q54,112 84,154 T144,154 T204,154 T264,154\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Âm to</text><text class=\"en\" x=\"332\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Loud</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,62 Q54,48 84,62 T144,62 T204,62 T264,62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Âm nhỏ</text><text class=\"en\" x=\"332\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Soft</text></g><path d=\"M24,154 Q54,112 84,154 T144,154 T204,154 T264,154\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Âm to</text><text class=\"en\" x=\"332\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Loud</text></g></svg>",
    "alt": {
     "vi": "Hai sóng âm cùng nhịp: trên biên độ thấp là âm nhỏ, dưới biên độ cao là âm to.",
     "en": "Two waves of equal frequency: small amplitude for soft sound, large amplitude for loud sound."
    }
   },
   "pitch": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,62 Q84,30 144,62 T264,62\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Âm trầm</text><text class=\"en\" x=\"332\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Low pitch</text></g><path d=\"M24,154 Q44,122 64,154 T104,154 T144,154 T184,154 T224,154 T264,154\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#6d28d9\">Âm bổng</text><text class=\"en\" x=\"332\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6d28d9\">High pitch</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,62 Q84,30 144,62 T264,62\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Âm trầm</text><text class=\"en\" x=\"332\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Low pitch</text></g><path d=\"M24,154 Q44,122 64,154 T104,154 T144,154 T184,154 T224,154 T264,154\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#6d28d9\">Âm bổng</text><text class=\"en\" x=\"332\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" fill=\"#6d28d9\">High pitch</text></g></svg>",
    "alt": {
     "vi": "Hai sóng âm cùng biên độ: trên sóng thưa âm trầm, dưới sóng dày âm bổng.",
     "en": "Two waves of equal amplitude: sparse low-frequency wave for low pitch, dense wave for high pitch."
@@ -763,36 +767,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Trong cơn giông, con thấy chớp trước rồi vài giây sau mới nghe tiếng sấm. Nếu đếm được 2 giây, tia sét cách con khoảng bao nhiêu mét và vì sao có độ trễ đó?",
-   "en": "In a storm, you always see lightning before hearing thunder even though both happen together. If you count 2 seconds, about how far away is the lightning and why is there a delay?"
+   "vi": "Trên Mặt Trăng, hai nhà du hành đứng cách nhau 2 m nói chuyện mà không nghe thấy nhau. Khi chạm hai mũ vào nhau thì nghe được tiếng nhỏ. Vì sao?",
+   "en": "On the Moon, two astronauts standing 2 m apart talk but cannot hear each other. When they touch their helmets together, they hear a faint sound. Why?"
   },
   "points": [
    {
-    "vi": "Tốc độ ánh sáng trong không khí rất lớn (gần như tức thời), còn âm chỉ khoảng 340 m/s.",
-    "en": "Light travels almost instantly in air, whereas sound moves at only about 340 m/s."
+    "vi": "Mặt Trăng gần như chân không nên âm không truyền qua khoảng trống 2 m giữa hai người.",
+    "en": "The Moon is nearly a vacuum, so sound cannot cross the 2 m gap between them."
    },
    {
-    "vi": "Vì âm truyền chậm hơn ánh sáng rất nhiều nên tiếng sấm tới tai sau tia chớp.",
-    "en": "Because sound is much slower than light, thunder reaches our ears after the flash."
+    "vi": "Chạm mũ thì dao động truyền qua vỏ mũ rắn và không khí trong mũ tới tai, nên nghe được.",
+    "en": "With helmets touching, the vibration passes through the solid shells and the air inside to the ear, so it is heard."
    },
    {
-    "vi": "Sau 2 giây, khoảng cách khoảng 340 × 2 = 680 m.",
-    "en": "After 2 seconds, the distance is about 340 × 2 = 680 m."
+    "vi": "Bình thường các nhà du hành liên lạc bằng sóng vô tuyến (bộ đàm trong mũ).",
+    "en": "Normally astronauts talk by radio waves (radios in their helmets)."
    }
   ],
   "model": {
-   "vi": "Ánh sáng truyền trong không khí cực nhanh nên ta thấy chớp gần như ngay lập tức, còn âm thanh chỉ truyền khoảng 340 m/s nên tiếng sấm tới tai chậm hơn. Nếu đếm được 2 giây, nơi sét đánh cách con khoảng 340 × 2 = 680 m.",
-   "en": "Light travels almost instantaneously so we see the flash right away, while sound moves at about 340 m/s and arrives later. Counting 2 seconds means the lightning struck about 340 × 2 = 680 m away."
+   "vi": "Mặt Trăng gần như chân không, không có không khí để chuyền dao động, nên đứng cách 2 m thì không nghe thấy nhau. Chạm hai mũ vào nhau thì dao động truyền qua không khí trong mũ và vỏ mũ rắn tới tai, nên nghe được tiếng nhỏ. Vì vậy bình thường họ liên lạc bằng sóng vô tuyến.",
+   "en": "The Moon is nearly a vacuum, with no air to pass the vibration on, so standing 2 m apart they cannot hear each other. When they touch helmets, the vibration passes through the air inside the helmets and the solid helmet shells to the ear, so a faint sound is heard. That is why they normally talk by radio waves."
   },
   "explain": {
-   "vi": "Ánh sáng truyền nhanh hơn âm thanh rất nhiều trong không khí nên luôn tới mắt trước khi tiếng tới tai.",
-   "en": "Light travels far faster than sound in air, so we always see a distant event before hearing it."
+   "vi": "Âm cần môi trường rắn, lỏng hoặc khí để truyền. Chân không không truyền được âm, còn vỏ mũ rắn thì truyền được.",
+   "en": "Sound needs a solid, liquid or gas to travel. A vacuum cannot carry sound, but the solid helmet shells can."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M36,78 Q24,54 52,50 Q66,30 96,46 Q120,48 112,78 Z\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"74,78 60,114 76,114 66,146 98,104 80,104 90,78\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><line x1=\"126\" y1=\"68\" x2=\"274\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"3.5\"/><polygon points=\"282,68 272,73 272,63\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#a16207\">Chớp</text><text class=\"en\" x=\"204\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#a16207\">Flash</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Sấm (t = 2 s)</text><text class=\"en\" x=\"204\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Thunder (t = 2 s)</text></g><line x1=\"126\" y1=\"138\" x2=\"274\" y2=\"138\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-dasharray=\"6 4\"/><polygon points=\"282,138 272,143 272,133\" fill=\"#2563eb\"/><circle cx=\"330\" cy=\"84\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"316\" y=\"104\" width=\"28\" height=\"44\" rx=\"8\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"204\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Khoảng cách: ? m</text><text class=\"en\" x=\"204\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Distance: ? m</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" rx=\"16\" fill=\"#0f172a\"/><circle cx=\"48\" cy=\"40\" r=\"2\" fill=\"#e2e8f0\"/><circle cx=\"96\" cy=\"74\" r=\"1.6\" fill=\"#e2e8f0\"/><circle cx=\"330\" cy=\"30\" r=\"2\" fill=\"#e2e8f0\"/><circle cx=\"364\" cy=\"88\" r=\"1.6\" fill=\"#e2e8f0\"/><circle cx=\"276\" cy=\"62\" r=\"1.4\" fill=\"#e2e8f0\"/><circle cx=\"60\" cy=\"120\" r=\"18\" fill=\"#3b82f6\" stroke=\"#93c5fd\" stroke-width=\"2\"/><path d=\"M0,176 H400 V224 Q400,240 384,240 H16 Q0,240 0,224 Z\" fill=\"#94a3b8\"/><ellipse cx=\"70\" cy=\"200\" rx=\"22\" ry=\"6\" fill=\"#64748b\"/><ellipse cx=\"340\" cy=\"214\" rx=\"28\" ry=\"7\" fill=\"#64748b\"/><rect x=\"134\" y=\"104\" width=\"50\" height=\"58\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"140\" y=\"160\" width=\"14\" height=\"22\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"164\" y=\"160\" width=\"14\" height=\"22\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"82\" r=\"26\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><ellipse cx=\"178\" cy=\"84\" rx=\"13\" ry=\"11\" fill=\"#38bdf8\"/><rect x=\"216\" y=\"104\" width=\"50\" height=\"58\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"222\" y=\"160\" width=\"14\" height=\"22\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"246\" y=\"160\" width=\"14\" height=\"22\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"222\" cy=\"82\" r=\"26\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><ellipse cx=\"214\" cy=\"84\" rx=\"13\" ry=\"11\" fill=\"#38bdf8\"/><circle cx=\"196\" cy=\"30\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"196\" y=\"39\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"96\" y=\"188\" width=\"208\" height=\"46\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chạm mũ vào nhau</text><text class=\"en\" x=\"200\" y=\"227\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Helmets touching</text></g></svg>",
    "alt": {
-    "vi": "Tia chớp trên mây gửi ánh sáng và âm 340 m/s tới bạn nhỏ sau 2 s.",
-    "en": "Lightning cloud sending light and 340 m/s sound to a child with a 2 s delay."
+    "vi": "Hai nhà du hành đứng trên mặt đất Mặt Trăng, chạm hai mũ vào nhau, phía trên có dấu hỏi.",
+    "en": "Two astronauts standing on the Moon's surface with their helmets touching and a question mark above."
    }
   }
  }
