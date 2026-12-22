@@ -327,16 +327,16 @@ test('2, 3, 6 chain: lying flat the sticks leave a gap of exactly 1 unit (the re
   assert.equal(2 + 3, 5); assert.ok(5 < 6);
 });
 
-test('2, 3, 6 chain: 3, 4, 5 meets at A: sides 3, 4, 5 drawn to scale (52 px per unit), right angle at A', () => {
+test('2, 3, 6 chain: 4, 5, 6 meets at A: sides 4, 5, 6 drawn to scale (42 px per unit)', () => {
   const svg = chain1[3].svg, lines = linesOf(svg), labels = labelsOf(svg);
   const t = measureTri(lines, labels);
-  near(t.side.a / 52, 5, 1e-3); near(t.side.b / 52, 4, 1e-3); near(t.side.c / 52, 3, 1e-3);
-  near(t.ang.A, 90, 0.1); near(t.ang.B, m.angles(5, 4, 3).B, 0.1); near(t.ang.C, m.angles(5, 4, 3).C, 0.1);
-  checkSideLabels(t, labels, { a: 5, b: 4, c: 3 }, 52);
+  near(t.side.a / 42, 6, 1e-3); near(t.side.b / 42, 5, 1e-3); near(t.side.c / 42, 4, 1e-3);
+  near(t.ang.A, m.angles(6, 5, 4).A, 0.1); near(t.ang.B, m.angles(6, 5, 4).B, 0.1); near(t.ang.C, m.angles(6, 5, 4).C, 0.1);
+  checkSideLabels(t, labels, { a: 6, b: 5, c: 4 }, 42);
   assert.equal(t.line.a.w, 10); assert.equal(t.line.a.stroke, IDX.ORANGE);   // base BC in orange
   assert.equal(t.V.A.y < t.V.B.y && t.V.A.y < t.V.C.y, true);
-  assert.ok(labels.some((l) => /^3 \+ 4 = 7 (&gt;|>) 5$/.test(l.t)));
-  assert.ok(3 + 4 > 5);
+  assert.ok(labels.some((l) => /^4 \+ 5 = 9 (&gt;|>) 6$/.test(l.t)));
+  assert.ok(4 + 5 > 6);
 });
 
 test('compass figure: left arcs of radius 3 and 4 units meet at A of the 3, 4, 5 triangle; right arcs of radius 2 and 3 leave a gap of 1 on the base 6', () => {
@@ -407,28 +407,28 @@ test('hinge-free chain 2: detour figure is the 4, 5, 6 triangle (BC = 6, CA = 5,
   assert.ok(4 < 5 + 6 && 5 < 4 + 6 && 6 < 4 + 5);
 });
 
-test('difference figure: sticks 4 and 6 (22 px per unit); the green segment on the number line runs from 2 to 10 with open ends', () => {
+test('difference figure: sticks 3 and 5 (22 px per unit); the green segment on the number line runs from 2 to 8 with open ends', () => {
   const svg = S.why.blocks[5].items[2].svg, lines = linesOf(svg);
   const sticks = lines.filter((l) => l.w === 9 && l.stroke !== IDX.GREEN).sort((p, q) => p.p.y - q.p.y);
-  near(sticks[0].len / 22, 4, 0.01); near(sticks[1].len / 22, 6, 0.01);
+  near(sticks[0].len / 22, 3, 0.01); near(sticks[1].len / 22, 5, 0.01);
   const axis = lines.find((l) => l.w === 3), green = lines.find((l) => l.stroke === IDX.GREEN && l.w === 9);
-  const u = axis.len / 12;   // 0 .. 12
-  near((green.p.x - axis.p.x) / u, m.range(4, 6)[0], 0.02); near((green.q.x - axis.p.x) / u, m.range(4, 6)[1], 0.02);
+  const u = axis.len / 10;   // 0 .. 10
+  near((green.p.x - axis.p.x) / u, m.range(3, 5)[0], 0.02); near((green.q.x - axis.p.x) / u, m.range(3, 5)[1], 0.02);
   const open = circlesOf(svg).filter((c) => c.fill === '#fff');
   assert.equal(open.length, 2);
-  deq(open.map((c) => Math.round((c.x - axis.p.x) / u)).sort((p, q) => p - q), [2, 10]);
-  assert.ok(labelsOf(svg).some((l) => l.t === '2 &lt; a &lt; 10' || l.t === '2 < a < 10'));
-  deq([...m.range(4, 6)], [2, 10]);
+  deq(open.map((c) => Math.round((c.x - axis.p.x) / u)).sort((p, q) => p - q), [2, 8]);
+  assert.ok(labelsOf(svg).some((l) => l.t === '2 &lt; a &lt; 8' || l.t === '2 < a < 8'));
+  deq([...m.range(3, 5)], [2, 8]);
 });
 
-test('quick check figure: sticks 4, 5, 8 at 22 px per unit; 8 < 4 + 5 = 9', () => {
+test('quick check figure: sticks 6, 7, 9 at 22 px per unit; 9 < 6 + 7 = 13', () => {
   const svg = S.why.blocks[5].items[3].svg, sticks = linesOf(svg).filter((l) => l.w === 10);
-  deq(sticks.map((l) => Math.round(l.len / 22 * 1000) / 1000), [4, 5, 8]);
+  deq(sticks.map((l) => Math.round(l.len / 22 * 1000) / 1000), [6, 7, 9]);
   assert.ok(sticks.every((l) => l.p.x === sticks[0].p.x && l.p.y === l.q.y));
-  assert.equal(m.canForm(4, 5, 8), true); assert.equal(m.status(4, 5, 8), 'triangle');
-  assert.ok(labelsOf(svg).some((l) => /^8 (&lt;|<) 4 \+ 5 = 9$/.test(l.t)));
+  assert.equal(m.canForm(6, 7, 9), true); assert.equal(m.status(6, 7, 9), 'triangle');
+  assert.ok(labelsOf(svg).some((l) => /^9 (&lt;|<) 6 \+ 7 = 13$/.test(l.t)));
   const nums = labelsOf(svg).filter((l) => /^\d$/.test(l.t)).map((l) => +l.t);
-  deq(nums, [4, 5, 8]);
+  deq(nums, [6, 7, 9]);
 });
 
 const chain3 = S.why.blocks[8].items;
@@ -444,7 +444,7 @@ test('angle-side pairing figure: side a opposite A, b opposite B, c opposite C s
   ['A ↔ BC', 'B ↔ CA', 'C ↔ AB'].forEach((s) => assert.ok(texts.includes(s), s));
 });
 
-test('hinge figure: AB = AC = AC\' = 4 (38 px per unit); BC = 4 gives angle A = 60 degrees, BC\' = 7 gives about 122', () => {
+test('hinge figure: AB = AC = AC\' = 4 (38 px per unit); BC = 4 gives angle A = 60 degrees, BC\' = 6 gives about 97', () => {
   const svg = chain3[1].svg, lines = linesOf(svg), labels = labelsOf(svg), u = 38;
   const A = { x: 178, y: 186 }, B = { x: 178 + 4 * u, y: 186 };
   const rays = lines.filter((l) => l.w === 6), dashed = lines.filter((l) => l.dash);
@@ -454,18 +454,18 @@ test('hinge figure: AB = AC = AC\' = 4 (38 px per unit); BC = 4 gives angle A = 
   const arms = rays.filter((l) => l !== ab);
   arms.forEach((l) => { assert.ok(sameP(l.p, A)); near(l.len / u, 4, 0.01, 'the arm AC has length 4'); });
   const [Cb, Cc] = arms.map((l) => l.q).sort((p, q) => dist(p, B) - dist(q, B));   // C (BC = 4) is the nearer to B
-  near(dist(B, Cb) / u, 4, 1e-2, 'BC = 4'); near(dist(B, Cc) / u, 7, 1e-2, "BC' = 7");
-  near(angleAt(A, B, Cb), 60, 0.1); near(angleAt(A, B, Cc), m.angles(7, 4, 4).A, 0.1); near(angleAt(A, B, Cc), 122.09, 0.1);
+  near(dist(B, Cb) / u, 4, 1e-2, 'BC = 4'); near(dist(B, Cc) / u, 6, 1e-2, "BC' = 6");
+  near(angleAt(A, B, Cb), 60, 0.1); near(angleAt(A, B, Cc), m.angles(6, 4, 4).A, 0.1); near(angleAt(A, B, Cc), 97.18, 0.1);
   dashed.forEach((l) => assert.ok(sameP(l.p, B) && (sameP(l.q, Cb) || sameP(l.q, Cc)), 'dashed lines join B to the free ends'));
   // the wedges drawn at A are the two angles
   const ws = wedgesOf(svg).sort((p, q) => p.angle - q.angle);
-  assert.equal(ws.length, 2); near(ws[0].angle, 60, 1); near(ws[1].angle, 122.09, 1);
+  assert.equal(ws.length, 2); near(ws[0].angle, 60, 1); near(ws[1].angle, 97.18, 1);
   ws.forEach((w) => assert.ok(sameP(w.V, A)));
-  // labels: 4, 7 and the degrees
+  // labels: 4, 6 and the degrees
   const txt = labels.map((l) => l.t);
-  assert.ok(txt.includes('4') && txt.includes('7') && txt.includes('60°') && txt.includes('122°'));
-  const l60 = labels.find((l) => l.t === '60°'), l122 = labels.find((l) => l.t === '122°');
-  assert.ok(l60.x > A.x && l60.y < A.y, 'the 60° label is above the base near A'); assert.ok(l122.y < A.y);
+  assert.ok(txt.includes('4') && txt.includes('6') && txt.includes('60°') && txt.includes('97°'));
+  const l60 = labels.find((l) => l.t === '60°'), l97 = labels.find((l) => l.t === '97°');
+  assert.ok(l60.x > A.x && l60.y < A.y, 'the 60° label is above the base near A'); assert.ok(l97.y < A.y);
   // larger opening angle, longer opposite side (hinge theorem direction)
   assert.ok(dist(B, Cc) > dist(B, Cb));
 });
@@ -661,7 +661,7 @@ test('question ids are unique and present: 4 check questions, 8 practice, 5 appl
   deq(ids, ['c-bamboo', 'c-def', 'c-perp-short', 'c-perp-far', 'p-which-set', 'p-one-side', 'p-whatif-flat', 'p-count', 'p-angle-order', 'p-opposite', 'p-obtuse', 'p-perp', 'a-route', 'a-frame', 'a-garden', 'a-wire', 'a-roof', 'a-own']);
   assert.equal(S.why.blocks[7].type, 'check'); assert.equal(S.why.blocks[11].type, 'check');
   assert.equal(S.why.blocks[12].type, 'check'); assert.equal(S.why.blocks[13].type, 'check'); assert.equal(S.why.blocks.length, 14);
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
 });
 
 test('hook: only the set 3, 4, 5 forms a triangle, and the options say so', () => {
@@ -994,4 +994,44 @@ test('a-roof: AB = AC, AH ⊥ BC at the midpoint H, and AH < AM < AB for the dra
   for (let x = B.x; x <= C.x; x += 5) assert.ok(Math.hypot(x - A.x, B.y - A.y) >= dist(A, H) - 1e-9);
   ['A', 'B', 'C', 'H', 'M'].forEach((n) => assert.ok(P(n), n));
   assert.ok(/^Tại H/.test(mcqCorrect(q)[0].text.vi));
+});
+
+function checkSvgTextFit(svg) {
+  const num = (tag, attr) => {
+    const m = tag.match(new RegExp(attr + '="([\\d.]+)"'));
+    return m ? parseFloat(m[1]) : NaN;
+  };
+  const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((m) => ({
+    x: num(m[0], 'x'), y: num(m[0], 'y'), w: num(m[0], 'width'), h: num(m[0], 'height')
+  })).filter((r) => !Number.isNaN(r.w) && r.w < 380);
+  const overflows = [];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const attrs = m[1];
+    const txt = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) continue;
+    const x = num(attrs, 'x'), y = num(attrs, 'y'), fs = num(attrs, 'font-size') || 16;
+    const isEn = /class="[^"]*\ben\b/.test(attrs);
+    const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (!box) continue;
+    const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+    if (est >= box.w - 16) overflows.push({ txt, est: Math.round(est), avail: box.w - 16 });
+  }
+  return overflows;
+}
+
+test('m7-triangle-sides: Rule 91 SVG text fits inside boxes (+ negative self-test)', () => {
+  const synthetic = '<svg><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">CHU QUA DAI</text></svg>';
+  assert.ok(checkSvgTextFit(synthetic).length > 0, 'negative self-test must detect overflow');
+
+  const svgs = [];
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push(o.svg);
+    for (const v of Object.values(o)) walk(v);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  for (const s of svgs) {
+    assert.deepEqual(checkSvgTextFit(s), []);
+  }
 });

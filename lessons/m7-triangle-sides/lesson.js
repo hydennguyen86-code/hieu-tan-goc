@@ -158,11 +158,11 @@
     return pic(s);
   })();
   var picMeet = (function () {
-    var u = 52, B = { x: 70, y: 186 }, p = triPts(5, 4, 3, { x: B.x, y: B.y, u: u });   // a = BC = 5, b = CA = 4, c = AB = 3
+    var u = 42, B = { x: 74, y: 186 }, p = triPts(6, 5, 4, { x: B.x, y: B.y, u: u });   // a = BC = 6, b = CA = 5, c = AB = 4
     var s = stick(p.B.x, p.B.y, p.C.x, ORANGE, 10) + ln(p.B, p.A, BLUE, 9) + ln(p.C, p.A, TEAL, 9) + dot(p.A, 6, GREEN);
     s += L(p.A.x, p.A.y - 14, 'A', INK, 19) + L(p.B.x - 16, p.B.y + 7, 'B', INK, 19) + L(p.C.x + 16, p.C.y + 7, 'C', INK, 19);
-    s += L((p.A.x + p.B.x) / 2 - 16, (p.A.y + p.B.y) / 2 + 4, '3', DARKB, 19) + L((p.A.x + p.C.x) / 2 + 14, (p.A.y + p.C.y) / 2 - 10, '4', TEAL, 19) + L((p.B.x + p.C.x) / 2, p.B.y + 30, '5', DARKO, 19);
-    s += L(310, 60, '3 + 4 = 7 > 5', GREEN, 20) + tick(372, 88);
+    s += L((p.A.x + p.B.x) / 2 - 16, (p.A.y + p.B.y) / 2 + 4, '4', DARKB, 19) + L((p.A.x + p.C.x) / 2 + 14, (p.A.y + p.C.y) / 2 - 10, '5', TEAL, 19) + L((p.B.x + p.C.x) / 2, p.B.y + 30, '6', DARKO, 19);
+    s += L(310, 60, '4 + 5 = 9 > 6', GREEN, 20) + tick(372, 88);
     return pic(s, 220);
   })();
 
@@ -216,7 +216,7 @@
     s += L(296, 72, 'AB < AC + BC', INK, 19) + L(296, 118, 'AC < AB + BC', INK, 19) + L(296, 164, 'BC < AB + AC', INK, 19);
     return pic(s);
   })();
-  /* number line for the third side when the other two are 4 and 6: 2 < a < 10 */
+  /* number line for the third side when the other two are 3 and 5: 2 < a < 8 */
   function numberLine(x0, x1, y, lo, hi, max, o) {
     o = o || {};
     var u = (x1 - x0) / max, s = ln({ x: x0, y: y }, { x: x1, y: y }, MUTED, 3);
@@ -228,17 +228,17 @@
   }
   var picDiff = (function () {
     var s = '';
-    s += stick(40, 46, 40 + 4 * 22, BLUE, 9) + L(40 + 4 * 22 + 16, 53, '4', DARKB, 19);
-    s += stick(40, 84, 40 + 6 * 22, TEAL, 9) + L(40 + 6 * 22 + 16, 91, '6', TEAL, 19);
-    s += L(300, 60, '6 − 4 < a < 6 + 4', INK, 20) + L(300, 96, '2 < a < 10', GREEN, 22);
-    s += numberLine(30, 370, 150, 2, 10, 12);
+    s += stick(40, 46, 40 + 3 * 22, BLUE, 9) + L(40 + 3 * 22 + 16, 53, '3', DARKB, 19);
+    s += stick(40, 84, 40 + 5 * 22, TEAL, 9) + L(40 + 5 * 22 + 16, 91, '5', TEAL, 19);
+    s += L(300, 60, '5 − 3 < a < 5 + 3', INK, 20) + L(300, 96, '2 < a < 8', GREEN, 22);
+    s += numberLine(30, 370, 150, 2, 8, 10);
     return pic(s);
   })();
   var picQuick = (function () {
     var u = 22, s = '';
-    [[4, BLUE], [5, TEAL], [8, ORANGE]].forEach(function (x, i) { var y = 50 + i * 40; s += stick(30, y, 30 + x[0] * u, x[1], 10) + L(30 + x[0] * u + 18, y + 7, String(x[0]), x[1] === ORANGE ? DARKO : x[1] === BLUE ? DARKB : TEAL, 19); });
-    s += L(120, 192, '8 < 4 + 5 = 9', GREEN, 22) + tick(234, 184);
-    s += L(322, 88, '4 < 5 + 8', MUTED, 18) + L(322, 124, '5 < 4 + 8', MUTED, 18);
+    [[6, BLUE], [7, TEAL], [9, ORANGE]].forEach(function (x, i) { var y = 50 + i * 40; s += stick(30, y, 30 + x[0] * u, x[1], 10) + L(30 + x[0] * u + 18, y + 7, String(x[0]), x[1] === ORANGE ? DARKO : x[1] === BLUE ? DARKB : TEAL, 19); });
+    s += L(120, 192, '9 < 6 + 7 = 13', GREEN, 22) + tick(240, 184);
+    s += L(322, 88, '6 < 7 + 9', MUTED, 18) + L(322, 124, '7 < 6 + 9', MUTED, 18);
     s += T(322, 158, 'tự đúng', 'automatic', { size: 18, weight: 800, fill: MUTED });
     return pic(s);
   })();
@@ -250,10 +250,10 @@
     s += L(318, 70, 'A ↔ BC', DARKB, 21) + L(318, 116, 'B ↔ CA', DARKO, 21) + L(318, 162, 'C ↔ AB', GREEN, 21);
     return pic(s);
   })();
-  /* hinge: AB = AC = 4, BC = 4 gives 60°, BC = 7 gives about 122° */
+  /* hinge: AB = AC = 4, BC = 4 gives 60°, BC = 6 gives about 97° */
   var picHinge2 = (function () {
     var u = 38, A = { x: 178, y: 186 }, B = { x: 178 + 4 * u, y: 186 }, s = '';
-    var a1 = angles(4, 4, 4).A, a2 = angles(7, 4, 4).A;   // 60, 122.09
+    var a1 = angles(4, 4, 4).A, a2 = angles(6, 4, 4).A;   // 60, 97.18
     var C1 = { x: A.x + 4 * u * Math.cos(a1 / DEG), y: A.y - 4 * u * Math.sin(a1 / DEG) }, C2 = { x: A.x + 4 * u * Math.cos(a2 / DEG), y: A.y - 4 * u * Math.sin(a2 / DEG) };
     s += wedge(A, C2, B, 52, ORANGE, 0.2) + wedge(A, C1, B, 34, BLUE, 0.35);
     s += ln(B, C2, ORANGE, 5, '9 6') + ln(B, C1, BLUE, 5, '9 6');
@@ -261,9 +261,9 @@
     s += '<circle cx="' + A.x + '" cy="' + A.y + '" r="8" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>';
     s += L(A.x, A.y + 28, 'A', INK, 19) + L(B.x + 16, B.y + 7, 'B', INK, 19) + L(C1.x + 4, C1.y - 12, 'C', DARKB, 19) + L(C2.x - 6, C2.y - 12, "C'", DARKO, 19);
     var m1 = { x: (B.x + C1.x) / 2, y: (B.y + C1.y) / 2 }, m2 = { x: (B.x + C2.x) / 2, y: (B.y + C2.y) / 2 };
-    var n2 = unit(B, C2), p7 = { x: C2.x + (B.x - C2.x) * 0.3 - n2.y * 16, y: C2.y + (B.y - C2.y) * 0.3 + n2.x * 16 };
-    s += L(m1.x + 18, m1.y + 2, '4', DARKB, 19) + L(p7.x, p7.y + 6, '7', DARKO, 19);
-    var q1 = inside(A, C1, B, 58), q2 = { x: A.x + 70 * Math.cos(100 / DEG), y: A.y - 70 * Math.sin(100 / DEG) };
+    var n2 = unit(B, C2), p6 = { x: C2.x + (B.x - C2.x) * 0.3 - n2.y * 16, y: C2.y + (B.y - C2.y) * 0.3 + n2.x * 16 };
+    s += L(m1.x + 18, m1.y + 2, '4', DARKB, 19) + L(p6.x, p6.y + 6, '6', DARKO, 19);
+    var q1 = inside(A, C1, B, 58), q2 = { x: A.x + 70 * Math.cos(82 / DEG), y: A.y - 70 * Math.sin(82 / DEG) };
     s += L(q1.x + 14, q1.y + 6, r0(a1), DARKB, 18) + L(q2.x, q2.y + 6, r0(a2), DARKO, 18);
     return pic(s);
   })();
@@ -411,7 +411,7 @@
     s += '<circle cx="' + (XR + 50) + '" cy="' + (y0 + 144) + '" r="7" fill="#fff" stroke="' + GREEN + '" stroke-width="3.5"/><circle cx="' + (XR + W - 50) + '" cy="' + (y0 + 144) + '" r="7" fill="#fff" stroke="' + GREEN + '" stroke-width="3.5"/>';
     s += L(XR + 50, y0 + 170, '|b − c|', GREEN, 18) + L(XR + W - 50, y0 + 170, 'b + c', GREEN, 18);
     // row 3 left: longest side, largest angle
-    y0 = rows[2]; cx = XL + W / 2; s += cell(XL, y0, ORANGE) + title(cx, y0, 'Cạnh lớn, góc lớn', 'Long side, big angle', DARKO);
+    y0 = rows[2]; cx = XL + W / 2; s += cell(XL, y0, ORANGE) + title(cx, y0, 'Cạnh & góc lớn', 'Long side, big angle', DARKO);
     var q = triPts(6, 5, 4, { x: cx - 66, y: y0 + 160, u: 22 });
     s += triangle(q, { sideColor: { a: ORANGE }, wedge: { A: ORANGE }, r: 20, w: 6, names: false, angleText: { A: r0(A456.A) }, angleDist: 36, angleSize: 18 });
     // row 3 right: the perpendicular is shortest
@@ -426,7 +426,7 @@
 
   KL.registerLesson({
     id: 'm7-triangle-sides',
-    version: 4,
+    version: 5,
     minutes: 38,
     summary: { vi: 'Vì sao có bộ ba que không ghép được thành tam giác, và vì sao cạnh dài nhất luôn nằm đối diện góc lớn nhất?', en: 'Why do some sets of three sticks refuse to make a triangle, and why is the longest side always opposite the largest angle?' },
 
@@ -470,7 +470,7 @@
         prompt: { vi: 'Bộ nào ghép được thành một tam giác, với đầu các que chạm nhau từng đôi?', en: 'Which set can be joined end to end into a triangle?' },
         options: [
           { text: { vi: 'Cả hai bộ đều ghép được.', en: 'Both sets.' } },
-          { text: { vi: 'Chỉ bộ 3, 4, 5.', en: 'Only the 3, 4, 5 set.' } },
+          { text: { vi: 'Chỉ bộ 3, 4, 5 ghép được.', en: 'Only the 3, 4, 5 set.' } },
           { text: { vi: 'Chỉ bộ 2, 3, 6, vì có que dài.', en: 'Only the 2, 3, 6 set, because it has a long stick.' } },
           { text: { vi: 'Không bộ nào ghép được.', en: 'Neither set.' } }
         ],
@@ -501,8 +501,8 @@
               text: { vi: 'Hạ hai que xuống thấp dần, hai đầu tự do lại gần nhau hơn nhưng vẫn chưa chạm.', en: 'Lower the two sticks: their free ends come closer, but they still do not touch.' } },
             { svg: picGap, alt: { vi: 'Hai que 2 và 3 nằm sát trên que 6, giữa hai đầu que còn một khoảng hở dài 1 tô đỏ. Ghi 2 + 3 = 5 < 6.', en: 'Sticks 2 and 3 lie flat on stick 6 with a red gap of 1 between their ends. It reads 2 + 3 = 5 < 6.' },
               text: { vi: 'Nằm sát đáy là lúc hai que với xa nhất. Nhưng 2 + 3 = 5 < 6, vẫn hở 1.', en: 'Lying flat is as far as they can reach. But 2 + 3 = 5 < 6: still a gap of 1.' } },
-            { svg: picMeet, alt: { vi: 'Bộ 3, 4, 5: đáy BC = 5, que 3 ở B và que 4 ở C dựng lên gặp nhau ở đỉnh A. Ghi 3 + 4 = 7 > 5.', en: 'Set 3, 4, 5: base BC = 5, stick 3 at B and stick 4 at C rise and meet at corner A. It reads 3 + 4 = 7 > 5.' },
-              text: { vi: 'Bộ 3, 4, 5 có 3 + 4 = 7 > 5. Hai que dư sức với tới nhau, gặp ở đỉnh A.', en: 'With 3, 4, 5 we have 3 + 4 = 7 > 5. The two sticks reach each other easily and meet at corner A.' } }
+            { svg: picMeet, alt: { vi: 'Bộ 4, 5, 6: đáy BC = 6, que 4 ở B và que 5 ở C dựng lên gặp nhau ở đỉnh A. Ghi 4 + 5 = 9 > 6.', en: 'Set 4, 5, 6: base BC = 6, stick 4 at B and stick 5 at C rise and meet at corner A. It reads 4 + 5 = 9 > 6.' },
+              text: { vi: 'Bộ 4, 5, 6 có 4 + 5 = 9 > 6. Hai que dư sức với tới nhau, gặp ở đỉnh A.', en: 'With 4, 5, 6 we have 4 + 5 = 9 > 6. The two sticks reach each other easily and meet at corner A.' } }
           ] },
           { type: 'figure', svg: figCompass,
             alt: { vi: 'Bên trái: cung tròn tâm B bán kính 3 và cung tròn tâm C bán kính 4 (vẽ bằng compa) cắt nhau ở A, có tam giác 3, 4, 5. Bên phải: cung tâm B bán kính 2 và cung tâm C bán kính 3 không gặp nhau trên đáy 6.', en: 'Left: the arc centred at B with radius 3 and the arc centred at C with radius 4 (drawn with compasses) cross at A, giving triangle 3, 4, 5. Right: the arcs of radius 2 at B and radius 3 at C never meet over the base 6.' },
@@ -516,9 +516,9 @@
               text: { vi: 'Đi từ B đến C, đường thẳng BC ngắn hơn đường vòng qua A. Vậy BC < BA + AC.', en: 'Going from B to C, the straight path BC is shorter than the detour through A. So BC < BA + AC.' } },
             { svg: picThree, alt: { vi: 'Tam giác ABC và ba bất đẳng thức: AB < AC + BC, AC < AB + BC, BC < AB + AC.', en: 'Triangle ABC and three inequalities: AB < AC + BC, AC < AB + BC, BC < AB + AC.' },
               text: { vi: 'Cạnh nào cũng thế, nên có ba bất đẳng thức tam giác: mỗi cạnh nhỏ hơn tổng hai cạnh còn lại.', en: 'This works for every side, so there are three triangle inequalities: each side is less than the sum of the other two.' } },
-            { svg: picDiff, alt: { vi: 'Hai que 4 và 6. Trục số từ 0 đến 12, đoạn từ 2 đến 10 tô xanh, hai đầu 2 và 10 là chấm rỗng (không lấy). Ghi 6 − 4 < a < 6 + 4.', en: 'Sticks 4 and 6. A number line from 0 to 12 with the part from 2 to 10 in green; the ends 2 and 10 are open dots (not included). It reads 6 − 4 < a < 6 + 4.' },
-              text: { vi: 'Mỗi cạnh còn lớn hơn **hiệu** hai cạnh kia. Hai cạnh 4 và 6 thì cạnh thứ ba nằm giữa 2 và 10.', en: 'Each side is also greater than the **difference** of the other two. With sides 4 and 6, the third side is between 2 and 10.' } },
-            { svg: picQuick, alt: { vi: 'Bộ 4, 5, 8 vẽ đúng tỉ lệ. Ghi 8 < 4 + 5 = 9, có dấu đúng. Hai bất đẳng thức 4 < 5 + 8 và 5 < 4 + 8 ghi mờ, tự đúng.', en: 'The set 4, 5, 8 to scale. It reads 8 < 4 + 5 = 9 with a tick. The inequalities 4 < 5 + 8 and 5 < 4 + 8 are greyed: automatically true.' },
+            { svg: picDiff, alt: { vi: 'Hai que 3 và 5. Trục số từ 0 đến 10, đoạn từ 2 đến 8 tô xanh, hai đầu 2 và 8 là chấm rỗng (không lấy). Ghi 5 − 3 < a < 5 + 3.', en: 'Sticks 3 and 5. A number line from 0 to 10 with the part from 2 to 8 in green; the ends 2 and 8 are open dots (not included). It reads 5 − 3 < a < 5 + 3.' },
+              text: { vi: 'Mỗi cạnh còn lớn hơn **hiệu** hai cạnh kia. Hai cạnh 3 và 5 thì cạnh thứ ba nằm giữa 2 và 8.', en: 'Each side is also greater than the **difference** of the other two. With sides 3 and 5, the third side is between 2 and 8.' } },
+            { svg: picQuick, alt: { vi: 'Bộ 6, 7, 9 vẽ đúng tỉ lệ. Ghi 9 < 6 + 7 = 13, có dấu đúng. Hai bất đẳng thức 6 < 7 + 9 và 7 < 6 + 9 ghi mờ, tự đúng.', en: 'The set 6, 7, 9 to scale. It reads 9 < 6 + 7 = 13 with a tick. The inequalities 6 < 7 + 9 and 7 < 6 + 9 are greyed: automatically true.' },
               text: { vi: 'Cách kiểm nhanh là chỉ cần cạnh lớn nhất nhỏ hơn tổng hai cạnh kia, hai bất đẳng thức còn lại tự đúng.', en: 'Quick check: only the longest side must be less than the sum of the other two. The other two inequalities hold by themselves.' } }
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Chỉ cần kiểm một cạnh bất kì."** Không đủ. Với 1, 2, 4, kiểm cạnh 2 thì 2 < 1 + 4 đúng, nhưng cạnh lớn nhất 4 lại lớn hơn 1 + 2. Phải kiểm **cạnh lớn nhất**.', en: '**"Checking any one side is enough."** Not enough. For 1, 2, 4, checking side 2 gives 2 < 1 + 4, true, but the longest side 4 is greater than 1 + 2. Always check **the longest side**.' } },
@@ -533,8 +533,8 @@
           { type: 'chain', title: { vi: 'Cạnh lớn hơn thì góc đối diện lớn hơn', en: 'A longer side faces a larger angle' }, items: [
             { svg: picOpp, alt: { vi: 'Tam giác ABC; góc A và cạnh BC cùng màu xanh dương, góc B và cạnh CA cùng màu cam, góc C và cạnh AB cùng màu xanh lá.', en: 'Triangle ABC; angle A and side BC share blue, angle B and side CA share orange, angle C and side AB share green.' },
               text: { vi: '∠A đối diện cạnh BC, vì đỉnh A không nằm trên BC. Tương tự, ∠B đối diện CA, ∠C đối diện AB.', en: '∠A is opposite side BC, because corner A is not on BC. In the same way ∠B is opposite CA and ∠C is opposite AB.' } },
-            { svg: picHinge2, alt: { vi: 'Hai cạnh AB và AC dài bằng nhau (4) như hai chân compa quay quanh A. Khi góc A là 60° thì BC = 4; khi góc A mở tới 122° thì BC\' = 7.', en: 'Sides AB and AC, both 4, turn about A like the legs of compasses. When angle A is 60°, BC = 4; when angle A opens to 122°, BC\' = 7.' },
-              text: { vi: 'Giữ AB = AC = 4 như hai chân compa. Mở ∠A từ 60° lên 122° thì BC dài từ 4 lên 7.', en: 'Keep AB = AC = 4 like the legs of compasses. Open ∠A from 60° to 122° and BC grows from 4 to 7.' } },
+            { svg: picHinge2, alt: { vi: 'Hai cạnh AB và AC dài bằng nhau (4) như hai chân compa quay quanh A. Khi góc A là 60° thì BC = 4; khi góc A mở tới 97° thì BC\' = 6.', en: 'Sides AB and AC, both 4, turn about A like the legs of compasses. When angle A is 60°, BC = 4; when angle A opens to 97°, BC\' = 6.' },
+              text: { vi: 'Giữ AB = AC = 4 như hai chân compa. Mở ∠A từ 60° lên 97° thì BC dài từ 4 lên 6.', en: 'Keep AB = AC = 4 like the legs of compasses. Open ∠A from 60° to 97° and BC grows from 4 to 6.' } },
             { svg: picBig, alt: { vi: 'Tam giác có BC = 6, CA = 5, AB = 4. Cạnh BC và góc A (khoảng 83°) tô cam, lớn nhất. Cạnh AB và góc C (khoảng 41°) tô xanh, nhỏ nhất. Góc B khoảng 56°.', en: 'Triangle with BC = 6, CA = 5, AB = 4. Side BC and angle A (about 83°) are orange: the largest. Side AB and angle C (about 41°) are blue: the smallest. Angle B is about 56°.' },
               text: { vi: 'Vì thế trong một tam giác, **góc đối diện với cạnh lớn hơn là góc lớn hơn** (định lí 1).', en: 'So in a triangle, **the angle opposite the longer side is the larger angle** (theorem 1).' } },
             { svg: picConverse, alt: { vi: 'Tam giác có ∠A = 65°, ∠B = 75°, ∠C = 40°. Góc B và cạnh AC tô cam: AC dài nhất. Góc C và cạnh AB tô xanh.', en: 'Triangle with ∠A = 65°, ∠B = 75°, ∠C = 40°. Angle B and side AC are orange: AC is the longest. Angle C and side AB are blue.' },
@@ -583,7 +583,7 @@
         keyPoints: [
           { svg: figCompass, alt: { vi: 'Bộ 3, 4, 5: hai cung compa cắt nhau, có tam giác. Bộ 2, 3, 6: hai cung không gặp nhau.', en: 'Set 3, 4, 5: the compass arcs cross, a triangle. Set 2, 3, 6: the arcs never meet.' },
             text: { vi: 'Ghép được tam giác khi que dài nhất ngắn hơn tổng hai que kia.', en: 'Three sticks make a triangle when the longest is shorter than the other two together.' } },
-          { svg: picDiff, alt: { vi: 'Hai cạnh 4 và 6, cạnh thứ ba nằm giữa 2 và 10, không lấy hai đầu.', en: 'Sides 4 and 6: the third side lies between 2 and 10, ends not included.' },
+          { svg: picDiff, alt: { vi: 'Hai cạnh 3 và 5, cạnh thứ ba nằm giữa 2 và 8, không lấy hai đầu.', en: 'Sides 3 and 5: the third side lies between 2 and 8, ends not included.' },
             text: { vi: 'Mỗi cạnh nhỏ hơn tổng, lớn hơn hiệu hai cạnh kia.', en: 'Each side is less than the sum and more than the difference of the other two.' } },
           { svg: figFlat, alt: { vi: 'Que 2 và 3 nằm thẳng trên que 5, ba điểm thẳng hàng.', en: 'Sticks 2 and 3 lie flat on stick 5: three points on one line.' },
             text: { vi: 'Hai que ngắn cộng lại bằng que dài: thẳng hàng, không thành tam giác.', en: 'Short sticks adding up to the long one: they lie in a line, no triangle.' } },
@@ -615,8 +615,8 @@
           { id: 'p-one-side', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Lan kiểm bộ 2 cm, 3 cm, 7 cm và viết: "3 < 2 + 7, vậy ghép được tam giác." Lan sai ở đâu?', en: 'Lan checks the set 2 cm, 3 cm, 7 cm and writes: "3 < 2 + 7, so it makes a triangle." Where is her mistake?' },
             options: [
-              { text: { vi: 'Lan phải kiểm cạnh lớn nhất: 7 > 2 + 3.', en: 'She should check the longest side: 7 > 2 + 3.' }, correct: true, feedback: { vi: 'Cạnh 7 lớn hơn tổng 2 + 3 = 5 nên hai que ngắn hở nhau 2 cm. Chỉ một bất đẳng thức đúng là chưa đủ.', en: 'Side 7 is more than 2 + 3 = 5, so the short sticks are 2 cm apart. One true inequality is not enough.' } },
-              { text: { vi: 'Lan đúng, chỉ cần một bất đẳng thức đúng là đủ.', en: 'Lan is right: one true inequality is enough.' }, feedback: { vi: 'Cần cả ba bất đẳng thức cùng đúng. Ở đây bất đẳng thức của cạnh 7 lại sai vì 7 < 2 + 3 là sai.', en: 'All three inequalities must hold. The one for side 7 fails: 7 < 2 + 3 is false.' } },
+              { text: { vi: 'Lan phải kiểm cạnh dài nhất, mà 7 > 2 + 3.', en: 'She must check the longest side, and 7 > 2 + 3.' }, correct: true, feedback: { vi: 'Cạnh 7 lớn hơn tổng 2 + 3 = 5 nên hai que ngắn hở nhau 2 cm. Chỉ một bất đẳng thức đúng là chưa đủ.', en: 'Side 7 is more than 2 + 3 = 5, so the short sticks are 2 cm apart. One true inequality is not enough.' } },
+              { text: { vi: 'Lan đúng, chỉ cần một tổng lớn hơn là đủ.', en: 'Lan is right: one true inequality is enough.' }, feedback: { vi: 'Cần cả ba bất đẳng thức cùng đúng. Ở đây bất đẳng thức của cạnh 7 lại sai vì 7 < 2 + 3 là sai.', en: 'All three inequalities must hold. The one for side 7 fails: 7 < 2 + 3 is false.' } },
               { text: { vi: 'Lan sai vì que 2 cm quá ngắn, que ngắn không ghép được.', en: 'She is wrong because 2 cm is too short; short sticks never fit.' }, feedback: { vi: 'Que ngắn vẫn ghép được nếu hai que kia hợp, ví dụ 2, 3, 4 có 4 < 2 + 3. Vấn đề ở đây là que 7.', en: 'Short sticks can fit when the others suit them, e.g. 2, 3, 4 since 4 < 2 + 3. The problem here is the 7.' } }
             ],
             explain: { vi: 'Cạnh lớn nhất mới quyết định. Kiểm cạnh nhỏ thì lúc nào cũng đúng, nên không chứng minh được gì.', en: 'The longest side decides. Checking a short side is always true, so it proves nothing.' } },
@@ -624,9 +624,9 @@
           { id: 'p-whatif-flat', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Giữ hai que 4 cm và 6 cm. Nếu que thứ ba dài đúng 10 cm thì sao?', en: 'Keep sticks of 4 cm and 6 cm. What if the third stick is exactly 10 cm?' },
             options: [
-              { text: { vi: 'Ba que nằm thẳng hàng, không thành tam giác.', en: 'The sticks lie in a line: no triangle.' }, correct: true, feedback: { vi: '4 + 6 = 10, hai que ngắn chỉ chạm nhau khi nằm thẳng trên que 10. Ba điểm thẳng hàng.', en: '4 + 6 = 10: the short sticks only touch when lying flat on the 10. The three points are on one line.' } },
-              { text: { vi: 'Được một tam giác rất dẹt nhưng vẫn là tam giác.', en: 'A very flat triangle, but still a triangle.' }, feedback: { vi: 'Dẹt hẳn thì ba đỉnh nằm trên một đường thẳng. Tam giác cần ba đỉnh không thẳng hàng.', en: 'Completely flat means the three corners are on one line. A triangle needs corners that are not in a line.' } },
-              { text: { vi: 'Được một tam giác vuông, vì 10 là cạnh lớn nhất.', en: 'A right triangle, because 10 is the longest side.' }, feedback: { vi: 'Cạnh lớn nhất không có nghĩa là có góc vuông. Ở đây ba que còn không ghép thành tam giác.', en: 'Being longest does not mean there is a right angle. Here the sticks do not even form a triangle.' } }
+              { text: { vi: 'Hai que ngắn nằm thẳng hàng trên que dài, không thành tam giác.', en: 'The short sticks lie flat on the long one: no triangle.' }, correct: true, feedback: { vi: '4 + 6 = 10, hai que ngắn chỉ chạm nhau khi nằm thẳng trên que 10. Ba điểm thẳng hàng.', en: '4 + 6 = 10: the short sticks only touch when lying flat on the 10. The three points are on one line.' } },
+              { text: { vi: 'Tạo được một tam giác rất dẹt nhưng vẫn khép kín.', en: 'A very flat triangle, but still a triangle.' }, feedback: { vi: 'Dẹt hẳn thì ba đỉnh nằm trên một đường thẳng. Tam giác cần ba đỉnh không thẳng hàng.', en: 'Completely flat means the three corners are on one line. A triangle needs corners that are not in a line.' } },
+              { text: { vi: 'Tạo được một tam giác vuông, vì 10 cm là cạnh dài nhất.', en: 'A right triangle, because 10 is the longest side.' }, feedback: { vi: 'Cạnh lớn nhất không có nghĩa là có góc vuông. Ở đây ba que còn không ghép thành tam giác.', en: 'Being longest does not mean there is a right angle. Here the sticks do not even form a triangle.' } }
             ],
             explain: { vi: 'Khi cạnh lớn nhất **bằng** tổng hai cạnh kia, hình dẹt hẳn thành đoạn thẳng. Phải nhỏ hơn hẳn mới tạo thành tam giác.', en: 'When the longest side **equals** the sum of the other two, the shape collapses into a segment. It must be strictly less.' } },
 
@@ -651,8 +651,8 @@
           { id: 'p-opposite', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bình nói: "Cạnh BC dài nhất, nên hai góc ở hai đầu cạnh BC là ∠B và ∠C phải lớn nhất." Bình sai ở đâu?', en: 'Binh says: "BC is the longest side, so the angles at its ends, ∠B and ∠C, must be the largest." What is wrong?' },
             options: [
-              { text: { vi: 'Góc lớn nhất là ∠A, góc đối diện BC.', en: 'The largest angle is ∠A, the one opposite BC.' }, correct: true, feedback: { vi: 'Cạnh lớn nhất đi với góc ở đỉnh không nằm trên cạnh đó. A không nằm trên BC nên ∠A lớn nhất.', en: 'The longest side goes with the angle at the corner not on it. A is not on BC, so ∠A is the largest.' } },
-              { text: { vi: 'Bình đúng: góc nằm sát cạnh dài thì to hơn góc khác.', en: 'Binh is right: angles next to a long side are bigger.' }, feedback: { vi: 'Nhìn tam giác 4, 5, 6, hai góc ở hai đầu cạnh 6 khoảng 56° và 41°, còn góc đối diện khoảng 83°.', en: 'Look at triangle 4, 5, 6: the angles at the ends of side 6 are about 56° and 41°, the opposite one about 83°.' } },
+              { text: { vi: 'Góc lớn nhất là ∠A vì nó nằm đối diện cạnh dài nhất BC.', en: 'The largest angle is ∠A because it sits opposite side BC.' }, correct: true, feedback: { vi: 'Cạnh lớn nhất đi với góc ở đỉnh không nằm trên cạnh đó. A không nằm trên BC nên ∠A lớn nhất.', en: 'The longest side goes with the angle at the corner not on it. A is not on BC, so ∠A is the largest.' } },
+              { text: { vi: 'Bình đúng, góc nằm sát cạnh dài sẽ to hơn góc khác.', en: 'Binh is right: angles next to a long side are bigger.' }, feedback: { vi: 'Nhìn tam giác 4, 5, 6, hai góc ở hai đầu cạnh 6 khoảng 56° và 41°, còn góc đối diện khoảng 83°.', en: 'Look at triangle 4, 5, 6: the angles at the ends of side 6 are about 56° and 41°, the opposite one about 83°.' } },
               { text: { vi: 'Góc lớn nhất là góc vuông, tam giác nào cũng có một góc vuông.', en: 'The largest angle is the right angle; every triangle has one.' }, feedback: { vi: 'Không phải tam giác nào cũng có góc vuông. Tam giác 4, 5, 6 có ba góc đều nhọn.', en: 'Not every triangle has a right angle. Triangle 4, 5, 6 has three acute angles.' } }
             ],
             explain: { vi: 'Cạnh và góc **đối diện** đi thành cặp: cạnh lớn nhất đối diện góc lớn nhất.', en: 'A side and its **opposite** angle go together: the longest side faces the largest angle.' } },
@@ -672,7 +672,7 @@
             figure: { svg: picPerpQ, alt: { vi: 'Điểm A ngoài đường thẳng d. AH vuông góc với d tại H; AM và AN là hai đường xiên.', en: 'Point A off line d. AH is perpendicular to d at H; AM and AN are two oblique segments.' } },
             prompt: { vi: 'Từ điểm A nằm ngoài đường thẳng d, kẻ đường vuông góc AH và đường xiên AM. Vì sao AH < AM?', en: 'From a point A off line d we draw the perpendicular AH and an oblique segment AM. Why is AH < AM?' },
             options: [
-              { text: { vi: 'Tam giác AHM có ∠H = 90° lớn nhất, nên AM lớn nhất.', en: 'In triangle AHM, ∠H = 90° is the largest angle, so AM is the longest side.' }, correct: true, feedback: { vi: 'Hai góc còn lại của tam giác AHM cộng lại bằng 90°, nên mỗi góc nhỏ hơn 90°. Cạnh đối diện ∠H là AM, dài nhất.', en: 'The other two angles of AHM add to 90°, so each is less than 90°. The side opposite ∠H is AM, the longest.' } },
+              { text: { vi: 'Trong tam giác AHM, ∠H = 90° là góc lớn nhất nên AM lớn nhất.', en: 'In triangle AHM, ∠H = 90° is the largest angle, so AM is the longest side.' }, correct: true, feedback: { vi: 'Hai góc còn lại của tam giác AHM cộng lại bằng 90°, nên mỗi góc nhỏ hơn 90°. Cạnh đối diện ∠H là AM, dài nhất.', en: 'The other two angles of AHM add to 90°, so each is less than 90°. The side opposite ∠H is AM, the longest.' } },
               { text: { vi: 'Vì AH thẳng đứng, mà đoạn thẳng đứng luôn ngắn hơn đoạn nằm nghiêng.', en: 'Because AH is upright, and upright segments are always shorter than slanted ones.' }, feedback: { vi: 'Xoay trang giấy thì AH không còn thẳng đứng mà vẫn ngắn nhất. Lí do là góc vuông tại H, không phải hướng vẽ.', en: 'Turn the page and AH is no longer upright, yet still the shortest. The reason is the right angle at H, not the direction.' } },
               { text: { vi: 'Không chắc, vì nếu M rất gần H thì AM có thể bằng AH.', en: 'Not sure: if M is very close to H, AM could equal AH.' }, feedback: { vi: 'M khác H thì tam giác AHM vẫn có góc vuông ở H, nên AM luôn lớn hơn AH, dù chỉ hơn một chút.', en: 'As long as M is not H, triangle AHM still has a right angle at H, so AM is always longer, even if only slightly.' } }
             ],
@@ -686,7 +686,7 @@
         figure: { svg: figRoute, alt: { vi: 'Nhà An, nhà Bình và trường là ba đỉnh của một tam giác. Nhà An đến nhà Bình 500 m, nhà Bình đến trường 400 m, nhà An đến trường chưa biết.', en: "An's home, Binh's home and the school are the corners of a triangle. An to Binh is 500 m, Binh to school is 400 m, An to school is unknown." } },
         questions: [
           { id: 'a-route', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 476\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nối đường đi thẳng ngắn nhất với bất đẳng thức tam giác\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"240\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Ba điểm không thẳng hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Three non-collinear points</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"22\">Nhà An – nhà Bình: 500 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"18\">An – Binh: 500 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"161\" font-size=\"22\">Nhà Bình – trường: 400 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"184\" font-size=\"18\">Binh – school: 400 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"215\" font-size=\"22\">Tạo thành một tam giác</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"238\" font-size=\"18\">They form a triangle</text></g><path d=\"M200,260 L200,288 M193,279 L200,288 L207,279\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"294\" width=\"372\" height=\"168\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"22\">Bất đẳng thức tam giác</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"351\" font-size=\"18\">Triangle inequality</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"24\">|500 − 400| &lt; d &lt; 500 + 400</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"421\" font-size=\"22\">Đoạn thẳng ngắn hơn đường vòng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"18\">Direct path is shorter than detour</text></g></svg>", alt: {"vi":"Khoảng cách thẳng từ nhà An tới trường nằm giữa hiệu và tổng hai đoạn đường còn lại.","en":"The straight distance from An’s home to school lies between the difference and sum of the other two sides."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 476\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nối đường đi thẳng ngắn nhất với bất đẳng thức tam giác\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"240\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Ba điểm không thẳng hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Three non-collinear points</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"22\">Nhà An – nhà Bình: 500 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"18\">An – Binh: 500 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"161\" font-size=\"22\">Nhà Bình – trường: 400 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"184\" font-size=\"18\">Binh – school: 400 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"215\" font-size=\"22\">Tạo thành một tam giác</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"238\" font-size=\"18\">They form a triangle</text></g><path d=\"M200,260 L200,288 M193,279 L200,288 L207,279\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"294\" width=\"372\" height=\"168\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"22\">Bất đẳng thức tam giác</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"351\" font-size=\"18\">Triangle inequality</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"20\">|500 − 400| &lt; d &lt; 500 + 400</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"421\" font-size=\"20\">Đoạn thẳng ngắn hơn đường vòng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"18\">Direct path is shorter than detour</text></g></svg>", alt: {"vi":"Khoảng cách thẳng từ nhà An tới trường nằm giữa hiệu và tổng hai đoạn đường còn lại.","en":"The straight distance from An’s home to school lies between the difference and sum of the other two sides."} },
             prompt: { vi: 'Nhà An cách nhà Bình 500 m, nhà Bình cách trường 400 m, ba nơi không thẳng hàng. Khoảng cách thẳng từ nhà An đến trường có thể là bao nhiêu?', en: "An's home is 500 m from Binh's, and Binh's home is 400 m from school; the three are not in a line. What could the straight distance from An's home to school be?" },
             options: [
               { text: { vi: '700 m', en: '700 m' }, correct: true, feedback: { vi: '500 − 400 < 700 < 500 + 400, tức 100 < 700 < 900. Ba nơi tạo thành một tam giác thật.', en: '500 − 400 < 700 < 500 + 400, that is 100 < 700 < 900. The three places make a real triangle.' } },
@@ -732,7 +732,7 @@
             figure: { svg: picRoof, alt: { vi: 'Khung mái nhà hình tam giác ABC với AB = AC, xà ngang BC. AH vuông góc với BC tại H; M là một điểm khác trên BC.', en: 'A roof frame, triangle ABC with AB = AC and the beam BC. AH is perpendicular to BC at H; M is another point of BC.' } },
             prompt: { vi: 'Khung mái nhà hình tam giác ABC có AB = AC. Cần một cây chống từ đỉnh A xuống xà ngang BC, càng ngắn càng tốt. Đặt chân cây chống ở đâu?', en: 'A roof frame is a triangle ABC with AB = AC. A prop must go from the top A down to the beam BC, as short as possible. Where should its foot be?' },
             options: [
-              { text: { vi: 'Tại H, với AH ⊥ BC', en: 'At H, with AH ⊥ BC' }, correct: true, feedback: { vi: 'AH là đường vuông góc từ A tới BC, ngắn hơn mọi đường xiên.', en: 'AH is the perpendicular from A to BC, shorter than every oblique segment.' } },
+              { text: { vi: 'Tại H trên xà, với AH ⊥ BC', en: 'At H on BC, with AH ⊥ BC' }, correct: true, feedback: { vi: 'AH là đường vuông góc từ A tới BC, ngắn hơn mọi đường xiên.', en: 'AH is the perpendicular from A to BC, shorter than every oblique segment.' } },
               { text: { vi: 'Tại B, ở đầu xà ngang', en: 'At B, the end of the beam' }, feedback: { vi: 'AB là một đường xiên nên dài hơn AH. Đặt ở đầu xà là cây chống dài nhất.', en: 'AB is oblique, so it is longer than AH. A foot at the end of the beam gives the longest prop.' } },
               { text: { vi: 'Tại M, điểm giữa H và C', en: 'At M, between H and C' }, feedback: { vi: 'M khác H nên AM là đường xiên, dài hơn AH.', en: 'M is not H, so AM is oblique and longer than AH.' } },
               { text: { vi: 'Chỗ nào trên BC cũng dài như nhau', en: 'Anywhere on BC, all the same' }, feedback: { vi: 'Cây chống đổi độ dài khi chân dời đi: ngắn nhất tại H, dài nhất ở hai đầu B, C.', en: 'The prop changes length as its foot moves: shortest at H, longest at the ends B and C.' } }
@@ -764,10 +764,10 @@
 (function (root) { root.KL.extendLesson("m7-triangle-sides", {
  "figures": {
   "p-one-side": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"64\" y=\"48\" width=\"90\" height=\"16\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"109\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 cm</text><rect x=\"204\" y=\"48\" width=\"135\" height=\"16\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"271\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3 cm</text><rect x=\"64\" y=\"138\" width=\"270\" height=\"16\" rx=\"6\" fill=\"#fdba74\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"199\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">6 cm</text><text x=\"360\" y=\"108\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"64\" y=\"48\" width=\"80\" height=\"16\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"104\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 cm</text><rect x=\"214\" y=\"48\" width=\"120\" height=\"16\" rx=\"6\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"274\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">3 cm</text><rect x=\"64\" y=\"138\" width=\"280\" height=\"16\" rx=\"6\" fill=\"#fdba74\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"204\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">7 cm</text><text x=\"360\" y=\"108\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
    "alt": {
-    "vi": "Ba que rời nhau dài 2 cm, 3 cm và 6 cm kèm dấu chấm hỏi.",
-    "en": "Three separate sticks of lengths 2 cm, 3 cm, and 6 cm with a question mark."
+    "vi": "Ba que rời nhau dài 2 cm, 3 cm và 7 cm kèm dấu chấm hỏi.",
+    "en": "Three separate sticks of lengths 2 cm, 3 cm, and 7 cm with a question mark."
    }
   },
   "p-whatif-flat": {
@@ -780,7 +780,7 @@
  },
  "cards": {
   "rule": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"150,48 56,164 256,164\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"68\" y1=\"178\" x2=\"236\" y2=\"178\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"244,178 236,181.6 236,174.4\" fill=\"#16a34a\"/><text x=\"150\" y=\"38\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"40\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"272\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"90\" y=\"102\" text-anchor=\"end\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">b</text><text x=\"214\" y=\"102\" text-anchor=\"start\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"156\" y=\"156\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#16a34a\">c</text><rect x=\"274\" y=\"64\" width=\"110\" height=\"44\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"329\" y=\"93\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">a + b &gt; c</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"150,48 56,164 256,164\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"68\" y1=\"178\" x2=\"236\" y2=\"178\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"244,178 236,181.6 236,174.4\" fill=\"#16a34a\"/><text x=\"150\" y=\"38\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"40\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"272\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"90\" y=\"102\" text-anchor=\"end\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">b</text><text x=\"214\" y=\"102\" text-anchor=\"start\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">a</text><text x=\"156\" y=\"156\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#16a34a\">c</text><rect x=\"266\" y=\"64\" width=\"124\" height=\"44\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"328\" y=\"93\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">a + b &gt; c</text></svg>",
    "alt": {
     "vi": "Tam giác ABC có cạnh a, b, c, công thức a + b > c và mũi tên đi thẳng.",
     "en": "Triangle ABC with sides a, b, c, formula a + b > c, and shortest direct arrow from A to B."

@@ -28,14 +28,14 @@
         },
         {
           id: 'pp2',
-          vi: 'Suy ra góc A1 = 90°',
-          en: 'Hence angle A1 = 90°',
+          vi: 'Suy ra góc A1 là góc vuông',
+          en: 'Hence angle A1 is a right angle',
           reason: 'r-perp'
         },
         {
           id: 'pp3',
-          vi: 'Suy ra góc B1 = góc A1 = 90°',
-          en: 'Hence angle B1 = angle A1 = 90°',
+          vi: 'Suy ra góc B1 = góc A1, nên B1 cũng là góc vuông',
+          en: 'Hence angle B1 = angle A1, so B1 is also a right angle',
           reason: 'r-corr'
         },
         {
@@ -49,11 +49,11 @@
     {
       id: 'linpair-eq',
       title: {
-        vi: 'Định lí 2: Hai góc kề bù bằng nhau thì mỗi góc bằng 90°',
-        en: 'Theorem 2: Equal linear-pair angles each measure 90°'
+        vi: 'Định lí 2: Hai góc kề bù bằng nhau thì mỗi góc là góc vuông',
+        en: 'Theorem 2: Equal linear-pair angles are each a right angle'
       },
       gt: { vi: 'xOy và yOz kề bù; xOy = yOz', en: 'xOy and yOz form a linear pair; xOy = yOz' },
-      kl: { vi: 'xOy = yOz = 90°', en: 'xOy = yOz = 90°' },
+      kl: { vi: 'xOy và yOz đều là góc vuông', en: 'xOy and yOz are both right angles' },
       initialOrder: ['lp2', 'lp4', 'lp1', 'lp3'],
       steps: [
         {
@@ -70,14 +70,14 @@
         },
         {
           id: 'lp3',
-          vi: 'Suy ra 2 · góc xOy = 180° ⇒ góc xOy = 90°',
-          en: 'So 2 · angle xOy = 180° ⇒ angle xOy = 90°',
+          vi: 'Suy ra 2 · góc xOy bằng góc bẹt ⇒ góc xOy bằng nửa góc bẹt',
+          en: 'So 2 · angle xOy equals a straight angle ⇒ angle xOy is half a straight angle',
           reason: 'r-alg'
         },
         {
           id: 'lp4',
-          vi: 'Vậy góc xOy = góc yOz = 90°',
-          en: 'Therefore angle xOy = angle yOz = 90°',
+          vi: 'Vậy góc xOy và góc yOz đều là góc vuông',
+          en: 'Therefore angle xOy and angle yOz are both right angles',
           reason: 'r-concl'
         }
       ]

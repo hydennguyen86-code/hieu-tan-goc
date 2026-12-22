@@ -114,7 +114,7 @@
 
 KL.registerLesson({
   "id": "m7-theorems",
-  "version": 1,
+  "version": 2,
   "minutes": 30,
   "summary": {
     "vi": "Đo 100 hình vẽ đều thấy đúng, vì sao toán học vẫn đòi một bản chứng minh?",
@@ -237,20 +237,20 @@ KL.registerLesson({
       "options": [
         {
           "text": {
-            "vi": "Đo đạc chỉ kiểm tra được vài hình cụ thể và luôn có sai số; chứng minh đảm bảo đúng cho vô hạn hình.",
-            "en": "Measuring checks only finite cases with error; a proof guarantees truth for infinitely many cases."
+            "vi": "Đo chỉ thử được ít hình và có sai số; chứng minh đảm bảo đúng cho mọi hình.",
+            "en": "Measuring tests finite cases with error; a proof holds for every drawing."
           }
         },
         {
           "text": {
-            "vi": "Vì thước đo góc bằng nhựa chỉ đo chính xác cho các góc nhỏ hơn 45 độ.",
-            "en": "Because plastic protractors are only accurate for angles smaller than 45 degrees."
+            "vi": "Đo 50 hình là chưa đủ; cần đo tối thiểu 100 hình khác nhau để khẳng định.",
+            "en": "Measuring 50 drawings is too few; you need at least 100 cases to be sure."
           }
         },
         {
           "text": {
-            "vi": "Vì hình học lớp 7 cấm vẽ hình minh hoạ khi làm bài tập về định lí.",
-            "en": "Because Grade 7 geometry forbids drawing diagrams when working with theorems."
+            "vi": "Đo bằng thước đã đủ chặt chẽ, nhưng viết thêm lời giải để bài trông dài hơn.",
+            "en": "Ruler measurements already prove it; written steps just make work look longer."
           }
         }
       ],
@@ -365,8 +365,8 @@ KL.registerLesson({
             "options": [
               {
                 "text": {
-                  "vi": "Mỗi góc đều là một góc vuông có số đo 90°.",
-                  "en": "Each angle is a right angle measuring 90°."
+                  "vi": "Mỗi góc là một góc vuông bằng 90°.",
+                  "en": "Each angle is a right angle equal to 90°."
                 },
                 "feedback": {
                   "vi": "Đó là phần sau từ \"thì\", tức là kết luận (KL), không phải giả thiết.",
@@ -376,7 +376,7 @@ KL.registerLesson({
               },
               {
                 "text": {
-                  "vi": "Hai góc kề bù và bằng nhau.",
+                  "vi": "Hai góc nằm ở vị trí kề bù và bằng nhau.",
                   "en": "Two angles form a linear pair and are equal."
                 },
                 "feedback": {
@@ -387,8 +387,8 @@ KL.registerLesson({
               },
               {
                 "text": {
-                  "vi": "Tổng số đo của hai góc bất kì luôn bằng 180°.",
-                  "en": "The sum of any two angles is always 180°."
+                  "vi": "Tổng số đo hai góc bất kì luôn bằng 180°.",
+                  "en": "The sum of any two angles always equals 180°."
                 },
                 "feedback": {
                   "vi": "Chỉ hai góc kề bù (hoặc bù nhau) mới có tổng 180°, không phải hai góc bất kì.",
@@ -479,7 +479,7 @@ KL.registerLesson({
             {
               "text": {
                 "vi": "Nếu hai góc đối đỉnh thì chúng bằng nhau (GT: đối đỉnh; KL: bằng nhau).",
-                "en": "If two angles are vertical, then they are equal."
+                "en": "If two angles are vertical, then they are equal (Given: vertical; Prove: equal)."
               },
               "feedback": {
                 "vi": "Tách đúng phần điều kiện cho trước (GT) và phần cần suy ra (KL).",
@@ -490,7 +490,7 @@ KL.registerLesson({
             {
               "text": {
                 "vi": "Nếu hai góc bằng nhau thì hai góc đó đối đỉnh (GT: hai góc bằng nhau; KL: đối đỉnh).",
-                "en": "If two angles are equal, then they are vertical (Given: equal; Prove: vertical)."
+                "en": "If two angles are equal, then they are vertical (Given: two equal; Prove: vertical)."
               },
               "feedback": {
                 "vi": "Đây là mệnh đề đảo và nó sai (hai góc 60° rời nhau bằng nhau nhưng không đối đỉnh).",
@@ -520,25 +520,25 @@ KL.registerLesson({
           "type": "mcq",
           "kind": "find-error",
           "prompt": {
-            "vi": "Để chứng minh định lí \"a // b và c ⊥ a ⇒ c ⊥ b\", Hải viết: \"Vì c ⊥ b nên góc B1 = 90°, vậy c ⊥ b.\" Lập luận của Hải mắc lỗi gì?",
-            "en": "To prove \"a // b and c ⊥ a ⇒ c ⊥ b\", Hai writes: \"Since c ⊥ b, angle B1 = 90°, so c ⊥ b.\" What error did Hai make?"
+            "vi": "Để chứng minh định lí \"a // b và c ⊥ a ⇒ c ⊥ b\", Hải viết: \"Vì c ⊥ b nên góc B1 là góc vuông, vậy c ⊥ b.\" Lập luận của Hải mắc lỗi gì?",
+            "en": "To prove \"a // b and c ⊥ a ⇒ c ⊥ b\", Hai writes: \"Since c ⊥ b, angle B1 is a right angle, so c ⊥ b.\" What error did Hai make?"
           },
           "options": [
             {
               "text": {
-                "vi": "Hải viết sai kí hiệu góc vuông vì phải viết 180° thay cho 90°.",
-                "en": "Hai wrote the wrong angle measure and should use 180° instead of 90°."
+                "vi": "Hải nhầm tên gọi góc vuông, phải viết là góc bẹt.",
+                "en": "Hai confused a right angle with a straight angle."
               },
               "feedback": {
-                "vi": "Góc vuông đúng là 90°, lỗi nằm ở chỗ Hải dùng kết luận để chứng minh chính nó.",
-                "en": "A right angle is 90°; the real flaw is circular reasoning."
+                "vi": "Gọi là góc vuông không sai; lỗi nằm ở chỗ Hải dùng kết luận để chứng minh chính nó.",
+                "en": "Calling it a right angle is fine; the real flaw is circular reasoning."
               },
               "correct": false
             },
             {
               "text": {
-                "vi": "Hải lấy chính kết luận làm giả thiết (vòng tròn).",
-                "en": "Hai assumed the conclusion (circular reasoning)."
+                "vi": "Hải lấy chính kết luận c ⊥ b làm căn cứ (lập luận vòng tròn).",
+                "en": "Hai used the conclusion c ⊥ b as a given (circular reasoning)."
               },
               "feedback": {
                 "vi": "Trong chứng minh chỉ được xuất phát từ GT (a // b và c ⊥ a), không bao giờ dùng KL chưa chứng minh.",
@@ -552,7 +552,7 @@ KL.registerLesson({
                 "en": "Hai forgot to draw a fourth line d intersecting all three lines."
               },
               "feedback": {
-                "vi": "Không cần vẽ thêm đường phụ; chỉ cần dùng GT (c ⊥ a ⇒ góc A1 = 90°) và góc đồng vị do a // b.",
+                "vi": "Không cần vẽ thêm đường phụ; chỉ cần dùng GT (c ⊥ a ⇒ góc A1 là góc vuông) và góc đồng vị do a // b.",
                 "en": "No extra line is needed; use c ⊥ a and corresponding angles from a // b."
               },
               "correct": false
@@ -616,8 +616,8 @@ KL.registerLesson({
           "type": "mcq",
           "kind": "compute",
           "prompt": {
-            "vi": "Trong chứng minh định lí \"Hai tia phân giác của hai góc kề bù xOy và yOz vuông góc với nhau\", nếu góc xOy = 50° và Om, On lần lượt là tia phân giác của xOy và yOz, thì góc mOn bằng bao nhiêu?",
-            "en": "In the theorem \"Bisectors Om, On of a linear pair xOy and yOz are perpendicular\", if xOy = 50°, what is angle mOn?"
+            "vi": "Cho hai góc kề bù xOy và yOz có góc xOy = 50°. Gọi Om, On lần lượt là tia phân giác của xOy và yOz. Số đo góc mOn bằng bao nhiêu?",
+            "en": "Given a linear pair xOy and yOz with xOy = 50°, let Om and On bisect xOy and yOz respectively. What is the measure of angle mOn?"
           },
           "options": [
             {
@@ -670,8 +670,8 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Hai góc đồng vị đều bằng 90°, suy ra a // b.",
-                "en": "Two corresponding angles equal 90°, so a // b."
+                "vi": "Chỉ ra hai góc đồng vị cùng bằng 90° nên a // b theo dấu hiệu song song.",
+                "en": "Show two corresponding angles both equal 90°, so a // b by the parallel test."
               },
               "feedback": {
                 "vi": "Từ a ⊥ c và b ⊥ c suy ra cặp góc đồng vị đều bằng 90°, khớp đúng dấu hiệu nhận biết hai đường thẳng song song.",
@@ -682,7 +682,7 @@ KL.registerLesson({
             {
               "text": {
                 "vi": "Dùng thước kẻ đo khoảng cách giữa a và b ở hai đầu trang giấy thấy đều bằng 4 cm.",
-                "en": "Measure the gap between a and b at both ends of the page with a ruler."
+                "en": "Measure the distance between lines a and b at both ends of the page using a ruler."
               },
               "feedback": {
                 "vi": "Đo bằng thước không phải là lập luận chứng minh định lí.",
@@ -782,7 +782,7 @@ KL.registerLesson({
             {
               "text": {
                 "vi": "Hai góc kề bù xOy = 90° và yOz = 90° nằm trên một đường thẳng.",
-                "en": "A linear pair with xOy = 90° and yOz = 90° on a straight line."
+                "en": "A linear pair with xOy = 90° and yOz = 90° lying on a straight line."
               },
               "feedback": {
                 "vi": "Đây là trường hợp thoả mãn cả kết luận, nên không bác bỏ được câu của Minh.",
@@ -792,8 +792,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Hai góc 40° và 40° (bằng nhau nhưng không kề bù).",
-                "en": "Two 40° angles (equal, but not a 90° linear pair)."
+                "vi": "Hai góc 40° và 40° bằng nhau nhưng không phải hai góc kề bù.",
+                "en": "Two angles of 40° and 40° are equal, but not a 90° linear pair."
               },
               "feedback": {
                 "vi": "Chỉ cần một ví dụ thoả mãn giả thiết (bằng nhau) mà sai kết luận là đủ bác bỏ khẳng định.",
@@ -804,7 +804,7 @@ KL.registerLesson({
             {
               "text": {
                 "vi": "Hai góc 50° và 130° kề bù nhưng không bằng nhau.",
-                "en": "Two angles of 50° and 130° that form a linear pair but are unequal."
+                "en": "Two linear-pair angles of 50° and 130° that are not equal."
               },
               "feedback": {
                 "vi": "Ví dụ này không thoả mãn giả thiết \"hai góc bằng nhau\" của Minh nên không phải phản ví dụ.",
