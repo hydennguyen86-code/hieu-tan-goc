@@ -299,7 +299,7 @@
         st.presses += 1;
         drawPair();
         if (st.pair.hot === st.pair.cold) {
-          msg(prMsg, { vi: 'Hai cốc đã bằng nhau, nhiệt không đi thêm được nữa.', en: 'Both cups are the same now, so no more heat moves.' });
+          msg(prMsg, { vi: 'Hai cốc đã bằng nhau. Số °C còn đổi nữa không?', en: 'Both cups match now. Do the numbers still change?' });
         } else {
           msg(prMsg, { vi: 'Nhiệt đi từ cốc nóng sang cốc lạnh: cốc nóng nguội đi, cốc lạnh ấm lên.', en: 'Heat moves from the hot cup into the cold one: the hot cup cools, the cold cup warms.' });
         }

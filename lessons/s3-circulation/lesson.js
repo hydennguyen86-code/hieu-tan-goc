@@ -101,7 +101,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-circulation', version: 7, minutes: 20,
+    id: 's3-circulation', version: 8, minutes: 20,
     summary: q('Con lần theo đường đi của máu, rồi so sánh mạch lúc ngồi yên và sau khi chạy.', 'Follow the path of blood, then compare the pulse when sitting and after running.'),
     terms: [
       q('tim', 'heart'), q('máu', 'blood'), q('mạch máu', 'blood vessel'), q('động mạch', 'artery'),
@@ -150,7 +150,7 @@
             choice(q('Mạch máu', 'Blood vessels'), q('Mạch là đường máu đi. Tim đẩy máu vào đường đó.', 'Vessels carry the blood. The heart pumps it into them.'))
           ], q('Tim bơm máu qua mạch máu.', 'The heart pumps blood through the blood vessels.')) },
         { type: 'chain', title: q('Máu đi đâu?', 'Where does blood go?'), items: [cycle, travel, compare] },
-        { type: 'callout', kind: 'myth', text: q('“Ngồi yên thì tim ngừng đập.” Khi con nghỉ, máu vẫn đi khắp cơ thể.', '“Sitting still makes the heart stop.” Blood still flows all around the body when you rest.') },
+        { type: 'callout', kind: 'myth', text: q('“Ngồi yên thì tim ngừng đập.” Không đúng! Lúc nghỉ, tim vẫn đều đặn bơm máu nuôi cơ thể.', '“Sitting still makes the heart stop.” Not true! While you rest, your heart keeps pumping blood to feed your body.') },
         { type: 'callout', kind: 'model', text: q('Hình mũi tên lược bớt các buồng tim và mạch nhỏ. Số nhịp là ví dụ, mỗi người có thể khác.', 'The arrows leave out the heart chambers and tiny vessels. Pulse counts are examples and vary from person to person.') },
         { type: 'callout', kind: 'tip', text: q('Vận động vừa sức, ăn đa dạng và ngủ đủ giúp chăm sóc tim.', 'Active play, a variety of foods, and enough sleep help care for the heart.') }
       ] },
@@ -166,7 +166,7 @@
       },
       practice: { questions: [
         question('p-out', 'explain', q('Mạch đưa máu ra khỏi tim gọi là gì?', 'What is a vessel that takes blood away from the heart called?'), [
-          choice(q('Tĩnh mạch', 'Vein'), q('Tĩnh mạch đưa máu về tim.', 'A vein carries blood toward the heart.')),
+          choice(q('Tĩnh mạch', 'Vein'), q('Tĩnh mạch dẫn máu quay trở lại tim.', 'A vein carries blood toward the heart.')),
           choice(q('Mao mạch', 'Capillary'), q('Mao mạch là mạch rất nhỏ, nơi máu đưa ô-xi tới cơ thể.', 'A capillary is a tiny vessel where materials pass to and from the body.')),
           choice(q('Động mạch', 'Artery'), q('Động mạch dẫn máu ra khỏi tim.', 'An artery carries blood away from the heart.'), true)
         ], q('Dựa vào chiều máu đi để phân biệt động mạch với tĩnh mạch.', 'The direction of flow tells an artery from a vein.')),
@@ -187,7 +187,7 @@
         ], q('Máu lấy ô-xi ở phổi, rồi qua tim đến các phần cơ thể.', 'Blood picks up oxygen at the lungs, then goes through the heart to the body.')),
         /* Added 11/12/2026 (Tự soạn theo SGK Tự nhiên và Xã hội 3 (Kết nối tri thức), Bài 20) */
         Object.assign(question('s3-cr-whatif-after-rest', 'what-if', q('Vừa chạy xong, tim con đang đập nhanh. Nếu con ngồi nghỉ yên một lúc, tim con sẽ đập thế nào?', 'Right after running, your heart beats fast. If you sit and rest quietly for a while, how will it beat?'), [
-          choice(q('Chậm dần lại như lúc ngồi yên', 'Slowly return to a calm, steady beat'), q('Đúng! Khi con nghỉ, cơ thể cần ít ô-xi hơn nên tim đập chậm dần lại.', 'Right! When you rest, your body needs less oxygen, so your heart slowly calms down.'), true),
+          choice(q('Chậm dần lại như lúc ngồi yên', 'Slow down to the sitting-still beat'), q('Đúng! Khi con nghỉ, cơ thể cần ít ô-xi hơn nên tim đập chậm dần lại.', 'Right! When you rest, your body needs less oxygen, so your heart slowly calms down.'), true),
           choice(q('Đập nhanh mãi không chậm lại nữa', 'Keep beating fast and never slow down'), q('Tim chỉ đập nhanh lúc con đang vận động mạnh; khi ngồi nghỉ yên, tim sẽ dịu lại từ từ.', 'Your heart beats fast during active play; once you sit and rest, it gradually slows down.')),
           choice(q('Chậm hơn cả lúc chưa chạy', 'Slower than before you ran'), q('Nghỉ thì tim chậm dần về như lúc ngồi yên trước khi chạy, không chậm hơn thế.', 'When you rest, your heart slows back to its sitting-still beat, not slower than that.'))
         ], q('Ngồi nghỉ một lúc, cơ thể cần ít ô-xi hơn nên tim đập chậm dần, về như lúc ngồi yên.', 'After resting a while, your body needs less oxygen, so your heart slows back to its sitting-still beat.')),
@@ -199,13 +199,13 @@
         questions: [
           Object.assign(question('a-compare', 'connect', q('Vì sao cần đếm mạch cùng số giây ở cả hai lần?', 'Why should you count for the same number of seconds each time?'), [
             choice(q('Để so sánh hai lần cho công bằng', 'To compare the counts fairly'), q('Cùng thời gian đếm, lần nào nhiều nhịp hơn thì mạch đập nhanh hơn.', 'Over equal times, the higher count means a faster pulse.'), true),
-            choice(q('Để mạch đập đều hơn', 'To make the pulse beat more evenly'), q('Thời gian đếm không làm mạch đều hơn.', 'The counting time does not change the pulse.')),
-            choice(q('Để hai kết quả bằng nhau', 'To make both counts the same'), q('Lúc nghỉ và sau vận động, nhịp mạch thường khác nhau.', 'The pulse usually differs at rest and after activity.'))
+            choice(q('Để nhịp mạch đập đều đặn hơn', 'To make the pulse beat more evenly'), q('Thời gian đếm không làm mạch đều hơn.', 'The counting time does not change the pulse.')),
+            choice(q('Để hai lần đếm ra cùng một số', 'To make both counts match exactly'), q('Lúc nghỉ và sau vận động, nhịp mạch thường khác nhau.', 'The pulse usually differs at rest and after activity.'))
           ], q('Đếm trong hai khoảng thời gian bằng nhau để so sánh nhịp mạch.', 'Count for equal amounts of time to compare pulse rates.')), { figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Nghỉ ngơi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">At rest</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Cùng số giây</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Same seconds</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Sau vận động</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">After exercise</text></g></svg>", alt: { vi: 'Sơ đồ so sánh nhịp mạch lúc nghỉ và sau vận động trong cùng khoảng thời gian.', en: 'Diagram comparing pulse rate at rest and after activity over equal time.' } } }),
           question('a-habit', 'real-world', q('Thói quen nào giúp con chăm sóc tim mỗi ngày?', 'Which daily habit helps take care of your heart?'), [
-            choice(q('Chạy đến khi kiệt sức', 'Run until you are worn out'), q('Con nên chọn trò vận động vừa sức.', 'Choose active games at a level that feels right.')),
+            choice(q('Chạy đến khi kiệt sức', 'Run hard until you feel worn out'), q('Con nên chọn trò vận động vừa sức.', 'Choose active games at a level that feels right.')),
             choice(q('Chơi vận động vừa sức', 'Play active games at your own pace'), q('Vận động đều đặn, vừa sức là thói quen tốt cho tim.', 'Regular activity at a comfortable pace is good for the heart.'), true),
-            choice(q('Thức khuya để chơi thêm', 'Stay up late to play more'), q('Cơ thể cần ngủ đủ để nghỉ ngơi.', 'Your body needs enough sleep to rest.'))
+            choice(q('Thức khuya để chơi thêm', 'Stay up late to play more games'), q('Cơ thể cần ngủ đủ để nghỉ ngơi.', 'Your body needs enough sleep to rest.'))
           ], q('Vận động vừa sức và ngủ đủ đều giúp con chăm sóc tim.', 'Active play at your own pace and enough sleep help care for your heart.'))
         ],
         mission: q('Cùng người lớn đặt nhẹ ngón trỏ và ngón giữa lên cổ tay. Đếm mạch 10 giây lúc ngồi yên. Chạy nhẹ ở nơi an toàn, rồi đếm thêm 10 giây. So sánh hai lần.', 'With a grown-up, place two fingers lightly on your wrist. Count beats for 10 seconds at rest and again for 10 seconds after an easy run in a safe place. Compare your counts.')
@@ -318,7 +318,7 @@
    }
   },
   "pulse": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"58\" y=\"128\" width=\"46\" height=\"8\" fill=\"#92400e\"/><line x1=\"62\" y1=\"136\" x2=\"62\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"100\" y1=\"136\" x2=\"100\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"70\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"68\" y=\"88\" width=\"24\" height=\"40\" rx=\"6\" fill=\"#3b82f6\"/><rect x=\"104\" y=\"96\" width=\"26\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngồi đọc sách</text><text class=\"en\" x=\"100\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Sitting, reading</text></g><circle cx=\"300\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"300\" y1=\"80\" x2=\"290\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"296\" y1=\"92\" x2=\"328\" y2=\"104\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"320\" y2=\"156\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"262\" y2=\"158\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"56\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"334\" cy=\"70\" r=\"3.5\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Đang chạy bộ</text><text class=\"en\" x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Running fast</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"58\" y=\"128\" width=\"46\" height=\"8\" fill=\"#92400e\"/><line x1=\"62\" y1=\"136\" x2=\"62\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"100\" y1=\"136\" x2=\"100\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"70\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"68\" y=\"88\" width=\"24\" height=\"40\" rx=\"6\" fill=\"#3b82f6\"/><rect x=\"104\" y=\"96\" width=\"26\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngồi đọc sách</text><text class=\"en\" x=\"100\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Sitting, reading</text></g><circle cx=\"300\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"300\" y1=\"80\" x2=\"290\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"296\" y1=\"92\" x2=\"328\" y2=\"104\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"320\" y2=\"156\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"262\" y2=\"158\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"56\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"334\" cy=\"70\" r=\"3.5\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Đang chạy bộ</text><text class=\"en\" x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Running fast</text></g></svg>",
    "alt": {
     "vi": "So sánh bạn ngồi đọc sách tim đập 80 lần mỗi phút.",
     "en": "Comparing sitting child at 80 beats per minute and running child at 110 beats per minute."
@@ -338,8 +338,8 @@
      "en": "Sort each habit into good for your heart or not good for your heart."
     },
     "explain": {
-     "vi": "Vận động vừa sức, ăn uống lành mạnh và ngủ đủ giấc giúp tim luôn khoẻ mạnh.",
-     "en": "Moderate exercise, healthy food, and enough sleep keep your heart strong."
+     "vi": "Ăn rau, quả và ngủ đủ giấc giúp tim khoẻ. Đồ chiên, mặn và ngồi yên cả ngày thì chưa tốt cho tim.",
+     "en": "Fruit, veg and enough sleep keep your heart healthy. Fried, salty food and sitting all day do not."
     },
     "buckets": [
      {
@@ -360,18 +360,18 @@
     "items": [
      {
       "text": {
-       "vi": "Chơi bóng vừa sức",
-       "en": "Play ball gently"
+       "vi": "Ăn rau, quả mỗi ngày",
+       "en": "Eat fruit and veg daily"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"168\" cy=\"24\" r=\"10\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"88\" width=\"172\" height=\"14\" rx=\"5\" fill=\"#bbf7d0\"/><circle cx=\"72\" cy=\"34\" r=\"12\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"68\" cy=\"32\" r=\"1.6\" fill=\"#1e293b\"/><circle cx=\"76\" cy=\"32\" r=\"1.6\" fill=\"#1e293b\"/><path d=\"M68,38 Q72,42 76,38\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"60\" y=\"47\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"60\" y1=\"54\" x2=\"46\" y2=\"62\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"54\" x2=\"98\" y2=\"48\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"67\" y1=\"71\" x2=\"62\" y2=\"92\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"77\" y1=\"71\" x2=\"96\" y2=\"86\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"122\" cy=\"84\" r=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"122,76 128,81 126,89 118,89 116,81\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chơi bóng vừa sức</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Play ball gently</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"86\" rx=\"76\" ry=\"14\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M36,78 Q56,64 76,78 Q100,66 124,78 Q146,64 166,78\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"62\" r=\"15\" fill=\"#ef4444\" stroke=\"#475569\" stroke-width=\"1.8\"/><path d=\"M64,47 Q68,40 75,42\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"58\" r=\"16\" fill=\"#fb923c\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"100\" cy=\"45\" r=\"2.2\" fill=\"#15803d\"/><rect x=\"132\" y=\"58\" width=\"8\" height=\"18\" rx=\"3\" fill=\"#86efac\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"127\" cy=\"54\" r=\"9\" fill=\"#16a34a\"/><circle cx=\"145\" cy=\"54\" r=\"9\" fill=\"#16a34a\"/><circle cx=\"136\" cy=\"45\" r=\"10\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ăn rau, quả</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Fruit and veg</text></g></svg>",
       "alt": {
-       "vi": "Bạn nhỏ đá bóng vui vẻ ngoài sân nắng nhẹ.",
-       "en": "A child happily playing soccer outside in gentle sun."
+       "vi": "Đĩa rau xanh, táo, cam và súp lơ xanh.",
+       "en": "A plate of green leaves, an apple, an orange and broccoli."
       },
       "bucket": "b1",
       "feedback": {
-       "vi": "Vận động vừa sức giúp cơ tim khoẻ hơn và máu lưu thông tốt.",
-       "en": "Moderate exercise strengthens your heart and helps blood flow."
+       "vi": "Rau, quả giúp cơ thể khoẻ mạnh, tim làm việc tốt.",
+       "en": "Fruit and veg keep your body healthy and your heart working well."
       }
      },
      {
@@ -392,34 +392,34 @@
      },
      {
       "text": {
-       "vi": "Chạy tới kiệt sức",
-       "en": "Run until exhausted"
+       "vi": "Ăn nhiều đồ chiên, mặn",
+       "en": "Lots of fried, salty food"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"110\" cy=\"36\" r=\"13\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"104\" y1=\"33\" x2=\"108\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"116\" y1=\"33\" x2=\"112\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"110\" cy=\"43\" rx=\"4\" ry=\"3\" fill=\"#ef4444\"/><path d=\"M126,28 Q131,36 126,40 Q121,36 126,28 Z\" fill=\"#38bdf8\"/><path d=\"M134,42 Q138,48 134,51 Q130,48 134,42 Z\" fill=\"#38bdf8\"/><path d=\"M124,46 L142,42 M125,52 L144,52\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"86,52 112,52 104,78 78,78\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"88\" y1=\"60\" x2=\"66\" y2=\"72\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"60\" x2=\"128\" y2=\"72\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"78\" x2=\"66\" y2=\"96\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"98\" y1=\"78\" x2=\"114\" y2=\"96\" stroke=\"#475569\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chạy quá sức</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Run too hard</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"86\" rx=\"76\" ry=\"14\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><g transform=\"rotate(-20 70 64)\"><ellipse cx=\"66\" cy=\"64\" rx=\"22\" ry=\"14\" fill=\"#b45309\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"86\" y=\"60\" width=\"18\" height=\"7\" rx=\"3.5\" fill=\"#fef3c7\" stroke=\"#475569\" stroke-width=\"1.5\"/></g><rect x=\"111\" y=\"36\" width=\"5\" height=\"28\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1\"/><rect x=\"118\" y=\"32\" width=\"5\" height=\"32\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1\"/><rect x=\"125\" y=\"36\" width=\"5\" height=\"28\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1\"/><path d=\"M106,52 L136,52 L132,80 L110,80 Z\" fill=\"#dc2626\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"150\" y=\"42\" width=\"22\" height=\"36\" rx=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"150\" y=\"36\" width=\"22\" height=\"9\" rx=\"3\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"157\" cy=\"56\" r=\"1.6\" fill=\"#94a3b8\"/><circle cx=\"165\" cy=\"60\" r=\"1.6\" fill=\"#94a3b8\"/><circle cx=\"158\" cy=\"66\" r=\"1.6\" fill=\"#94a3b8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đồ chiên, mặn</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Fried, salty food</text></g></svg>",
       "alt": {
-       "vi": "Bạn nhỏ thở dốc mệt lả vì chạy quá sức.",
-       "en": "A child panting heavily from running too hard."
+       "vi": "Đĩa đùi gà rán, khoai chiên và lọ muối.",
+       "en": "A plate of fried chicken, fries and a salt shaker."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Vận động quá sức làm tim đập quá nhanh và mệt mỏi.",
-       "en": "Pushing past exhaustion makes your heart work too hard."
+       "vi": "Ăn nhiều đồ chiên, mặn không tốt cho tim và mạch máu.",
+       "en": "Lots of fried, salty food is bad for the heart and blood vessels."
       }
      },
      {
       "text": {
-       "vi": "Thức khuya chơi game",
-       "en": "Stay up gaming"
+       "vi": "Ngồi xem ti vi cả ngày",
+       "en": "Watch TV all day"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"118\" y=\"12\" width=\"66\" height=\"28\" rx=\"6\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.8\"/><text x=\"151\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">23:00</text><rect x=\"114\" y=\"48\" width=\"62\" height=\"42\" rx=\"5\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"2.2\"/><rect x=\"136\" y=\"90\" width=\"18\" height=\"8\" fill=\"#475569\"/><circle cx=\"62\" cy=\"44\" r=\"14\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"57\" cy=\"43\" r=\"3\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><circle cx=\"67\" cy=\"43\" r=\"3\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><circle cx=\"57\" cy=\"43\" r=\"1.2\" fill=\"#1e293b\"/><circle cx=\"67\" cy=\"43\" r=\"1.2\" fill=\"#1e293b\"/><line x1=\"58\" y1=\"52\" x2=\"66\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"46\" y=\"60\" width=\"32\" height=\"36\" rx=\"7\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"78\" y=\"74\" width=\"26\" height=\"14\" rx=\"5\" fill=\"#334155\"/><circle cx=\"85\" cy=\"81\" r=\"2.2\" fill=\"#facc15\"/><circle cx=\"97\" cy=\"81\" r=\"2.2\" fill=\"#ef4444\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chơi game 11 giờ</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Gaming at 11 p.m.</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"22\" cy=\"22\" r=\"8\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><path d=\"M46,14 A8,8 0 1,0 54,28 A6,6 0 1,1 46,14 Z\" fill=\"#fde68a\" stroke=\"#ca8a04\" stroke-width=\"1.2\"/><rect x=\"112\" y=\"22\" width=\"72\" height=\"50\" rx=\"5\" fill=\"#1e293b\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"118\" y=\"28\" width=\"60\" height=\"38\" rx=\"3\" fill=\"#93c5fd\"/><line x1=\"140\" y1=\"72\" x2=\"134\" y2=\"84\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"156\" y1=\"72\" x2=\"162\" y2=\"84\" stroke=\"#475569\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"54\" width=\"84\" height=\"20\" rx=\"8\" fill=\"#c4b5fd\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"58\" cy=\"44\" r=\"12\" fill=\"#fde68a\" stroke=\"#475569\" stroke-width=\"1.8\"/><circle cx=\"54\" cy=\"43\" r=\"1.6\" fill=\"#1e293b\"/><circle cx=\"62\" cy=\"43\" r=\"1.6\" fill=\"#1e293b\"/><line x1=\"55\" y1=\"49\" x2=\"61\" y2=\"49\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><rect x=\"46\" y=\"56\" width=\"24\" height=\"18\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"70\" width=\"92\" height=\"22\" rx=\"8\" fill=\"#a78bfa\" stroke=\"#475569\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Xem ti vi cả ngày</text><text class=\"en en-swap\" x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">TV all day</text></g></svg>",
       "alt": {
-       "vi": "Bạn nhỏ thức khuya mắt đỏ bên màn hình lúc 11 giờ đêm.",
-       "en": "A child staying up late with tired eyes at a bright screen at 11 PM."
+       "vi": "Bạn nhỏ ngồi trên ghế xem ti vi từ sáng tới tối.",
+       "en": "A child sitting on a sofa watching TV from morning to night."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Thức khuya khiến cơ thể và trái tim không được nghỉ ngơi.",
-       "en": "Staying up late keeps your body and heart from resting."
+       "vi": "Ngồi yên cả ngày thì tim và cơ thể ít được hoạt động.",
+       "en": "Sitting still all day gives your heart and body too little exercise."
       }
      }
     ]
@@ -520,7 +520,7 @@
    "en": "Heart rate speeds up during exercise so blood delivers enough oxygen to active muscles."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"58\" y=\"128\" width=\"46\" height=\"8\" fill=\"#92400e\"/><line x1=\"62\" y1=\"136\" x2=\"62\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"100\" y1=\"136\" x2=\"100\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"70\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"68\" y=\"88\" width=\"24\" height=\"40\" rx=\"6\" fill=\"#3b82f6\"/><rect x=\"104\" y=\"96\" width=\"26\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngồi đọc sách</text><text class=\"en\" x=\"100\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Sitting, reading</text></g><circle cx=\"300\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"300\" y1=\"80\" x2=\"290\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"296\" y1=\"92\" x2=\"328\" y2=\"104\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"320\" y2=\"156\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"262\" y2=\"158\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"56\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"334\" cy=\"70\" r=\"3.5\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Đang chạy bộ</text><text class=\"en\" x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Running fast</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"58\" y=\"128\" width=\"46\" height=\"8\" fill=\"#92400e\"/><line x1=\"62\" y1=\"136\" x2=\"62\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"100\" y1=\"136\" x2=\"100\" y2=\"164\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"70\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"68\" y=\"88\" width=\"24\" height=\"40\" rx=\"6\" fill=\"#3b82f6\"/><rect x=\"104\" y=\"96\" width=\"26\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ngồi đọc sách</text><text class=\"en\" x=\"100\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Sitting, reading</text></g><circle cx=\"300\" cy=\"64\" r=\"16\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"300\" y1=\"80\" x2=\"290\" y2=\"124\" stroke=\"#ea580c\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"296\" y1=\"92\" x2=\"328\" y2=\"104\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"320\" y2=\"156\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"290\" y1=\"124\" x2=\"262\" y2=\"158\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"326\" cy=\"56\" r=\"4\" fill=\"#38bdf8\"/><circle cx=\"334\" cy=\"70\" r=\"3.5\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Đang chạy bộ</text><text class=\"en\" x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Running fast</text></g></svg>",
    "alt": {
     "vi": "Chia đôi so sánh nhịp tim An ngồi nghỉ 80 lần mỗi phút và vừa chạy 108 lần mỗi phút.",
     "en": "Split panel comparing An resting at 80 beats per minute and after running at 108 beats per minute with a question mark."

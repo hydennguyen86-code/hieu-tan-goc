@@ -114,7 +114,7 @@
     s += box(204, 92, 188, 220, C.NERVELINE) + '<circle cx="298" cy="122" r="20" fill="' + C.SKIN + '" stroke="' + C.SKINLINE + '" stroke-width="2.5"/>' +
       '<rect x="262" y="144" width="72" height="96" rx="20" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>';
     for (var y = 148; y <= 226; y += 13) s += '<rect x="288" y="' + y + '" width="20" height="10" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>';
-    s += '<path d="M298,130 L298,236" stroke="' + C.NERVE + '" stroke-width="7" stroke-linecap="round"/>' + T(298, 262, 'Tuỷ sống nối tin', 'Spinal cord links', 22, C.NERVELINE);
+    s += '<path d="M298,130 L298,236" stroke="' + C.NERVE + '" stroke-width="7" stroke-linecap="round"/>' + T(298, 262, 'Tuỷ sống', 'Spinal cord', 22, C.NERVELINE);
     s += box(8, 322, 188, 228, '#b45309') + g(30, 328, 0.36, D.body({ hl: 'nerves' })) + T(102, 514, 'Dây thần kinh', 'Nerves carry signals', 22, '#b45309');
     s += box(204, 322, 188, 228, GREEN) + '<circle cx="298" cy="400" r="36" fill="' + C.SKIN + '" stroke="' + C.SKINLINE + '" stroke-width="2.5"/>' + D.helmet(298, 396, 36, '#16a34a') +
       '<circle cx="287" cy="406" r="3" fill="' + C.INK + '"/><circle cx="309" cy="406" r="3" fill="' + C.INK + '"/>' + D.moon(258, 466, 12) + D.zzz(278, 474) + T(298, 514, 'Bảo vệ não', 'Protect the brain', 22, GREEN);
@@ -123,7 +123,7 @@
 
   KL.registerLesson({
     id: 's3-nervous',
-    version: 3,
+    version: 4,
     minutes: 20,
     summary: q('Khi con đá bóng, ai bảo mắt nhìn bóng, chân chạy và đá? Cùng tìm hiểu cơ quan thần kinh.', 'When you play football, who tells your eyes to watch and your legs to run and kick? Meet the nervous system.'),
 
@@ -158,8 +158,8 @@
         prompt: q('Khi con đang đá bóng ngoài sân, não của con có đang làm việc không?', 'When you play football outside, is your brain working?'),
         options: [
           { text: q('Có, não điều khiển mắt và chân', 'Yes, it guides eyes and legs') },
-          { text: q('Không, chỉ khi học bài mới dùng não', 'No, only when studying') },
-          { text: q('Không, lúc đá bóng chỉ dùng đôi chân', 'No, only your legs work') }
+          { text: q('Không, chỉ lúc học mới dùng', 'No, only when studying') },
+          { text: q('Không, lúc đá chỉ dùng chân', 'No, only your legs work') }
         ],
         answer: 0,
         reveal: q('Có. Não giúp con nhìn quả bóng, giữ thăng bằng và đá đúng hướng. Não không chỉ dùng lúc học bài. Đôi chân cũng phải nhận lệnh từ não qua dây thần kinh mới chạy, đá nhịp nhàng được.',
@@ -182,8 +182,8 @@
       why: {
         blocks: [
           { type: 'chain', title: q('Tin đi về, lệnh đi ra', 'Messages in, orders out'), items: [
-            { svg: picParts, alt: q('Cơ thể bạn nhỏ nhìn từ phía trước. Số 1 là não trong đầu, số 2 là tuỷ sống chạy dọc giữa lưng, số 3 là các dây thần kinh toả ra tay chân.', 'A child’s body seen from the front. Number 1 is the brain in the head, 2 is the spinal cord down the middle of the back, 3 is the nerves going out to the arms and legs.'),
-              text: q('Cơ quan thần kinh gồm **não**, **tuỷ sống** và các **dây thần kinh**.', 'The nervous system has the **brain**, the **spinal cord** and the **nerves**.') },
+            { svg: picParts, alt: q('Cơ thể bạn nhỏ nhìn từ phía trước. Số 1 là não trong đầu, số 2 là tuỷ sống chạy dọc giữa lưng, số 3 là những sợi thần kinh toả ra tay chân.', 'A child’s body seen from the front. Number 1 is the brain in the head, 2 is the spinal cord down the middle of the back, 3 is the nerves going out to the arms and legs.'),
+              text: q('Cơ quan thần kinh gồm **não**, **tuỷ sống** và **dây thần kinh**.', 'The nervous system has the **brain**, the **spinal cord** and the **nerves**.') },
             { svg: picIn, alt: q('Ngón tay chạm cốc nước nóng. Mũi tên màu cam đi từ bàn tay dọc cánh tay vào tuỷ sống rồi lên não.', 'A finger touches a hot cup. An orange arrow goes from the hand along the arm into the spinal cord and up to the brain.'),
               text: q('Dây thần kinh đưa tin từ mắt, tai, da về não và tuỷ sống.', 'Nerves carry messages from the eyes, ears and skin to the brain and spinal cord.') },
             { svg: picOut, alt: q('Mũi tên màu xanh đi ngược từ não, qua tuỷ sống ra cánh tay. Bàn tay đã rụt lên, xa cốc nóng.', 'A blue arrow goes back from the brain, through the spinal cord, out to the arm. The hand has pulled up, away from the hot cup.'),
@@ -192,7 +192,7 @@
           { type: 'callout', kind: 'myth', text: q('**“Tay tự rụt lại khi chạm nóng, không cần thần kinh.”** Chưa đúng. Dây thần kinh và tuỷ sống truyền tin cực nhanh nên tay rụt lại ngay.',
             '**“Your hand pulls back from heat without the nervous system.”** Not true. Nerves and the spinal cord send super-fast signals, so the hand pulls back at once.') },
           { type: 'check', question: { id: 'c-carry', type: 'mcq', kind: 'explain',
-            prompt: q('Bộ phận nào đưa tin từ mắt, tai, da về não và tuỷ sống?', 'Which part carries messages from the eyes, ears and skin to the brain and spinal cord?'),
+            prompt: q('Da tay thấy nóng. Bộ phận nào báo tin đó về tuỷ sống và não?', 'The skin on your hand feels heat. Which part carries that message to the spinal cord and brain?'),
             figure: { svg: picNums, alt: q('Cơ thể bạn nhỏ đánh số 1, 2, 3, chưa ghi tên.', 'A child’s body with the numbers 1, 2, 3 and no names.') },
             options: [
               { text: q('Các dây thần kinh', 'The nerves'), correct: true, feedback: q('Dây thần kinh giống như đường dây dẫn tin đi khắp cơ thể.', 'Right. Nerves are like cables that carry messages all over the body.') },
@@ -252,11 +252,11 @@
             explain: q('Cơ quan thần kinh gồm não nằm trong hộp sọ, tuỷ sống trong cột sống và các dây thần kinh.', 'The nervous system is the brain, the spinal cord and the nerves.') },
 
           { id: 'p-kick', type: 'mcq', kind: 'find-error',
-            prompt: q('Bạn Nam nói khi đá cầu, tay chân tự cử động, không cần não. Bạn nói đúng hay sai?', 'Nam says that when he plays shuttlecock, his legs move by themselves without the brain. Right or wrong?'),
+            prompt: q('Bạn Nam nói khi đá cầu, tay chân tự cử động, không cần não. Bạn nói đúng hay sai?', 'Nam says that when he plays shuttlecock, his arms and legs move by themselves without the brain. Right or wrong?'),
             figure: { svg: picShuttle, alt: q('Bạn Nam đang tâng cầu bằng chân trên sân trường.', 'Nam kicks a shuttlecock up with his foot in the schoolyard.') },
             options: [
               { text: q('Sai, vì não điều khiển mọi hoạt động', 'Wrong, the brain controls all actions'), correct: true, feedback: q('Nhờ não mà mắt nhìn theo cầu và chân đá trúng.', 'Right. Thanks to the brain, your eyes follow the shuttlecock and your foot hits it.') },
-              { text: q('Đúng, chỉ học toán mới cần tới não', 'Right, only maths needs the brain'), feedback: q('Não điều khiển cả học tập lẫn vận động. Nhờ não mà mắt nhìn cầu và chân đá trúng.', 'Your brain controls both studying and sports, guiding your eyes and feet together.') },
+              { text: q('Sai, vì tim điều khiển cả tay lẫn chân', 'Wrong, the heart moves the arms and legs'), feedback: q('Tim bơm máu, còn não mới ra lệnh cho chân qua dây thần kinh.', 'The heart pumps blood; the brain sends orders to the legs through the nerves.') },
               { text: q('Đúng, đá cầu chỉ cần chân khoẻ', 'Right, you only need strong legs'), feedback: q('Chân khoẻ thôi chưa đủ. Chân phải nhận lệnh từ não qua dây thần kinh mới đá trúng cầu.', 'Strong legs are not enough. Your legs need orders from the brain, through the nerves, to hit the shuttlecock.') }
             ],
             explain: q('Não điều khiển mọi hoạt động từ suy nghĩ, học bài đến chạy nhảy và đá cầu.', 'The brain controls everything from thinking and studying to running and sports.') },
@@ -272,8 +272,8 @@
             explain: q('Nhờ dây thần kinh và tuỷ sống truyền tin cực nhanh, tay con rụt lại ngay khi chạm vật nóng.', 'Fast signals along the nerves and spinal cord make your hand pull back from heat.') },
 
           { id: 'p-skull', type: 'mcq', kind: 'connect',
-            figure: { svg: bridge([['Tim: xương sườn che', 'Heart: ribs guard it'], ['Não: xương sọ che', 'Brain: the skull guards it'], ['Xương cứng giữ an toàn', 'Hard bone keeps them safe']]),
-              alt: q('Sơ đồ nối bài: xương sườn che tim, xương sọ che não.', 'Link diagram: the ribs guard the heart, the skull guards the brain.') },
+            figure: { svg: bridge([['Tim: xương sườn che', 'Heart: ribs guard it'], ['?: xương sọ che', '?: the skull guards it'], ['Xương cứng giữ an toàn', 'Hard bone keeps them safe']]),
+              alt: q('Sơ đồ nối bài: xương sườn che tim, xương sọ che một bộ phận có dấu hỏi.', 'Link diagram: the ribs guard the heart; the skull guards a part shown with a question mark.') },
             prompt: q('Bài Cơ quan tuần hoàn: tim có xương sườn che chở. Bộ phận nào nằm gọn trong hộp sọ và điều khiển mọi suy nghĩ của con?', 'In the circulation lesson, the ribs guard the heart. Which part sits inside your skull and controls your thoughts?'),
             options: [
               { text: q('Bộ não', 'The brain'), correct: true, feedback: q('Não nằm trong hộp sọ, có xương sọ cứng che chở.', 'Right. The brain sits inside the skull, guarded by hard bone.') },
@@ -288,7 +288,7 @@
             options: [
               { text: q('Sai, thức khuya làm thần kinh mệt mỏi', 'Wrong, late nights tire the nerves'), correct: true, feedback: q('Ngủ sớm, đủ giấc giúp não nghỉ ngơi, hôm sau con học tỉnh táo.', 'Right. Going to bed early lets the brain rest, so you stay sharp the next day.') },
               { text: q('Đúng, trẻ em ngủ ít vẫn khoẻ', 'Right, kids stay healthy with little sleep'), feedback: q('Cơ quan thần kinh cần ngủ đủ để phục hồi. Thức khuya làm con mệt mỏi và khó nhớ bài.', 'Your nervous system needs sleep to recover. Staying up late makes you tired and unfocused.') },
-              { text: q('Đúng, chơi điện thoại giúp não nghỉ ngơi', 'Right, phone games rest the brain'), feedback: q('Ánh sáng màn hình và trò chơi làm não phải làm việc căng thẳng thêm vào ban đêm.', 'Bright screens and games keep your brain busy instead of letting it rest at night.') }
+              { text: q('Sai, thức khuya chỉ làm hại đôi mắt thôi', 'Wrong, late nights only hurt the eyes'), feedback: q('Không chỉ mắt: não không được nghỉ nên hôm sau con mệt, khó nhớ bài.', 'Not just the eyes: your brain gets no rest, so the next day you feel tired and forget lessons.') }
             ],
             explain: q('Ngủ sớm và đủ giấc giúp não bộ nghỉ ngơi để ngày hôm sau học tập thật tỉnh táo.', 'Going to bed early lets your brain rest so you stay sharp the next day.') },
 
@@ -314,7 +314,7 @@
             options: [
               { text: q('Đội mũ bảo hiểm và cài quai chắc', 'Put on a helmet and fasten it'), correct: true, feedback: q('Mũ đội vừa, cài quai chắc mới bảo vệ được hộp sọ và não.', 'Right. A helmet that fits and is fastened protects your skull and brain.') },
               { text: q('Đội mũ hờ lên đầu, không cài quai', 'Wear it loosely without fastening'), feedback: q('Không cài quai thì mũ dễ văng ra khi xe phanh gấp, không bảo vệ được não con.', 'An unfastened helmet can fall off in a sudden stop and fail to protect your brain.') },
-              { text: q('Quãng đường gần nên không cần đội mũ', 'Skip the helmet for a short ride'), feedback: q('Va chạm có thể xảy ra ở bất kì đâu. Đội mũ bảo hiểm luôn bảo vệ đầu con an toàn.', 'Accidents can happen anywhere. A helmet always keeps your head safe.') }
+              { text: q('Đội chiếc mũ rộng của bố cho nhanh', 'Wear Dad’s big loose helmet'), feedback: q('Mũ quá rộng dễ xoay, tuột khi ngã. Con cần mũ vừa đầu.', 'A helmet that is too big twists and slips off in a fall. You need one that fits your head.') }
             ],
             explain: q('Đội mũ bảo hiểm đạt chuẩn và cài quai đúng cách giúp bảo vệ hộp sọ và não.', 'Wearing a proper helmet, fastened the right way, protects your skull and brain on every ride.') },
 
@@ -332,8 +332,8 @@
             prompt: q('Buổi tối trước ngày đi học, lịch sinh hoạt nào tốt nhất cho cơ quan thần kinh của con?', 'On the evening before a school day, which routine is best for your nervous system?'),
             options: [
               { text: q('Học xong sớm, đọc truyện rồi đi ngủ', 'Finish early, read, then sleep early'), correct: true, feedback: q('Sinh hoạt điều độ, ngủ sớm giúp não nghỉ ngơi đủ.', 'Right. A steady routine and an early bedtime give your brain enough rest.') },
-              { text: q('Xem ti vi đến tận 11 giờ đêm', 'Watch TV until 11 at night'), feedback: q('Ngủ quá muộn khiến não thiếu thời gian nghỉ ngơi. Trẻ lớp 3 nên đi ngủ sớm.', 'Sleeping too late leaves your brain tired. Third graders should go to bed early.') },
-              { text: q('Vừa ăn tối vừa chơi điện tử', 'Play video games while eating'), feedback: q('Vừa ăn vừa nhìn màn hình làm não căng thẳng và ăn không ngon miệng.', 'Watching screens while eating stresses your brain and spoils your meal.') }
+              { text: q('Ngồi xem ti vi đến tận 11 giờ đêm', 'Stay up watching TV until 11 p.m.'), feedback: q('Ngủ quá muộn khiến não thiếu thời gian nghỉ ngơi. Trẻ lớp 3 nên đi ngủ sớm.', 'Sleeping too late leaves your brain tired. Third graders should go to bed early.') },
+              { text: q('Vừa ăn cơm tối vừa chơi điện tử', 'Play video games during dinner time'), feedback: q('Vừa ăn vừa nhìn màn hình làm não căng thẳng và ăn không ngon miệng.', 'Watching screens while eating stresses your brain and spoils your meal.') }
             ],
             explain: q('Sinh hoạt điều độ và ngủ đủ giấc mỗi đêm giúp cơ quan thần kinh luôn khoẻ mạnh.', 'A steady routine and enough sleep each night keep your nervous system healthy.') }
         ],
@@ -420,14 +420,14 @@
    }
   },
   "hot": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"92\" width=\"66\" height=\"68\" rx=\"8\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"M112,106 Q130,106 130,124 Q130,142 112,142\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M67,86 Q61,74 67,62 Q73,50 67,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M79,86 Q73,74 79,62 Q85,50 79,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M91,86 Q85,74 91,62 Q97,50 91,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"234\" y=\"106\" width=\"38\" height=\"32\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"234\" y1=\"112\" x2=\"212\" y2=\"112\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"122\" x2=\"210\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"132\" x2=\"214\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"122\" x2=\"202\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"208,122 199,127 199,117\" fill=\"#dc2626\"/><line x1=\"280\" y1=\"122\" x2=\"340\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"348,122 338,127 338,117\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Chạm cốc nóng → rụt tay ra xa</text><text class=\"en\" x=\"200\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Touch hot cup → pull hand away</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"92\" width=\"66\" height=\"68\" rx=\"8\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"M112,106 Q130,106 130,124 Q130,142 112,142\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M67,86 Q61,74 67,62 Q73,50 67,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M79,86 Q73,74 79,62 Q85,50 79,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M91,86 Q85,74 91,62 Q97,50 91,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"234\" y=\"106\" width=\"38\" height=\"32\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"234\" y1=\"112\" x2=\"212\" y2=\"112\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"122\" x2=\"210\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"132\" x2=\"214\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"122\" x2=\"202\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"208,122 199,127 199,117\" fill=\"#dc2626\"/><line x1=\"280\" y1=\"122\" x2=\"340\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"348,122 338,127 338,117\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Chạm cốc nóng → rụt tay ra xa</text><text class=\"en\" x=\"200\" y=\"210\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Touch hot cup → pull hand away</text></g></svg>",
    "alt": {
     "vi": "Ngón tay chạm gần cốc nước nóng rụt phắt lại kèm tia tín hiệu nhanh, ghi Phản xạ bảo vệ.",
     "en": "Finger pulling back swiftly from a hot cup with fast nerve signal labeled Protective reflex."
    }
   },
   "helmet": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"94\" r=\"32\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2.2\"/><circle cx=\"189\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><circle cx=\"211\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><path d=\"M192,104 Q200,111 208,104\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M162,84 A38,38 0 0,1 238,84 Z\" fill=\"#2563eb\" stroke=\"#1e3a8a\" stroke-width=\"2.8\"/><path d=\"M160,84 L242,84\" stroke=\"#1e3a8a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M170,86 L184,126 L216,126 L230,86\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><rect x=\"192\" y=\"120\" width=\"16\" height=\"12\" rx=\"3\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"244\" y1=\"126\" x2=\"214\" y2=\"126\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><polygon points=\"210,126 218,122 218,130\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"125\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Cài quai chặt</text><text class=\"en\" x=\"316\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Buckle the strap</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đội mũ bảo hiểm bảo vệ não</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Wear a helmet to protect the brain</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"94\" r=\"32\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2.2\"/><circle cx=\"189\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><circle cx=\"211\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><path d=\"M192,104 Q200,111 208,104\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M162,84 A38,38 0 0,1 238,84 Z\" fill=\"#2563eb\" stroke=\"#1e3a8a\" stroke-width=\"2.8\"/><path d=\"M160,84 L242,84\" stroke=\"#1e3a8a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M170,86 L184,126 L216,126 L230,86\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><rect x=\"192\" y=\"120\" width=\"16\" height=\"12\" rx=\"3\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"244\" y1=\"126\" x2=\"214\" y2=\"126\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><polygon points=\"210,126 218,122 218,130\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"125\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Cài quai chặt</text><text class=\"en\" x=\"316\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Buckle the strap</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đội mũ bảo hiểm bảo vệ não</text><text class=\"en\" x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Wear a helmet to protect the brain</text></g></svg>",
    "alt": {
     "vi": "Bạn nhỏ đội mũ bảo hiểm cài quai chắc chắn ghi Bảo vệ hộp sọ và não.",
     "en": "Child wearing a strapped safety helmet labeled Protects skull and brain."

@@ -111,7 +111,7 @@
   }
 
   KL.registerLesson({
-    id: 's3-heat', version: 8, minutes: 20, owner: 'Qoder-dot9',
+    id: 's3-heat', version: 9, minutes: 20, owner: 'Qoder-dot9',
     summary: q('Con đọc nhiệt kế °C, thấy nhiệt chạy từ cốc nóng sang cốc lạnh, và biết kim loại dẫn nhiệt tốt còn nhựa, gỗ dẫn nhiệt kém.',
       'Read a thermometer in °C, watch heat move from the hot cup to the cold one, and see that metal conducts heat well while plastic and wood do not.'),
     terms: [
@@ -133,13 +133,13 @@
     ],
     steps: {
       hook: {
-        scenario: q('Mẹ đặt hai bát lên bàn: một bát vừa đun xong, một bát nước nguội.', 'Mum puts two bowls on the table: one just boiled, one plain cold water.'),
+        scenario: q('Mẹ đặt hai bát nước lên bàn: một bát mới đun xong, một bát nước nguội.', 'Mum puts two bowls on the table: one just boiled, one plain cold water.'),
         figure: picture(potCard),
         prompt: q('Bát nào làm hơi nước bay lên nhiều hơn?', 'Which bowl sends up more steam?'),
         options: [
           { text: q('Bát vừa đun xong', 'The bowl just boiled') },
-          { text: q('Bát nước nguội', 'The cold bowl') },
-          { text: q('Hai bát như nhau', 'Both the same') }
+          { text: q('Bát nước nguội', 'The bowl of cold water') },
+          { text: q('Hai bát như nhau', 'About the same') }
         ],
         answer: 0,
         reveal: q('Bát vừa đun nóng hơn rất nhiều. Muốn biết nóng bao nhiêu độ, ta dùng nhiệt kế.', 'The freshly boiled bowl is much hotter. To know exactly how hot, we use a thermometer.')
@@ -161,10 +161,10 @@
         { type: 'callout', kind: 'model', text: q('Số °C và số phút trong hình là ví dụ. Hai cốc thật cần nhiều thời gian hơn để bằng nhau.', 'The °C numbers and minutes are examples. Two real cups take longer than this to even out.') },
         { type: 'check', question: question('c-way', 'explain',
           q('Khi hai cốc đã bằng nhau độ nóng, nhiệt đi thế nào?', 'Once both cups are equally hot, what does heat do?'), [
-            choice(q('Nhiệt chạy từ cốc lạnh sang cốc nóng', 'Heat runs from the cold cup to the hot one'), q('Nhiệt không bao giờ đi từ vật lạnh sang vật nóng.', 'Heat never moves from the colder thing to the hotter thing.')),
-            choice(q('Nhiệt không chạy thêm nữa', 'No more heat moves'), q('Hai cốc đã bằng nhau nên nhiệt đứng lại.', 'The cups are level now, so heat has no reason to move.'), true),
-            choice(q('Nhiệt biến mất khỏi hai cốc', 'Heat disappears from both cups'), q('Nhiệt vẫn nằm trong nước, chỉ là hai cốc bằng nhau.', 'Heat is still inside the water; the two cups simply match.'))
-          ], q('Nhiệt đi từ vật nóng sang vật lạnh cho đến khi bằng nhau.', 'Heat travels from the hotter thing to the colder thing until they match.'), pairEnd) },
+            choice(q('Nhiệt chạy từ lạnh sang nóng', 'Heat moves cold to hot'), q('Nhiệt không bao giờ đi từ vật lạnh sang vật nóng.', 'Heat never moves from the colder thing to the hotter thing.')),
+            choice(q('Nhiệt thôi chạy giữa hai cốc', 'No more heat moves between them'), q('Hai cốc đã bằng nhau nên nhiệt đứng lại.', 'The cups are level now, so heat has no reason to move.'), true),
+            choice(q('Nhiệt biến mất hết', 'Heat disappears completely'), q('Nhiệt vẫn nằm trong nước, chỉ là hai cốc bằng nhau.', 'Heat is still inside the water; the two cups simply match.'))
+          ], q('Nhiệt luôn truyền sang vật lạnh hơn cho đến khi hai vật bằng nhau.', 'Heat keeps travelling to the cooler object until both match.'), pairEnd) },
         { type: 'chain', title: q('Vật nào dẫn nhiệt tốt?', 'Which materials conduct heat well?'), items: [spoonCard, woodCard] },
         { type: 'callout', kind: 'warning', text: q('Nước sôi 100 °C gây bỏng rất nhanh. Con không tự sờ, tự đo; hãy nhờ người lớn.', 'Boiling water at 100 °C burns fast. Never touch or measure it yourself – ask a grown-up.') },
         { type: 'callout', kind: 'tip', text: q('Vì thế quai nồi, cán muôi thường làm bằng gỗ hoặc nhựa: tay người nấu không bị bỏng.', 'That is why pot and ladle handles are often wood or plastic: the cook’s hand stays safe.') }
@@ -195,19 +195,19 @@
           choice(q('Hai cốc giữ nguyên số °C', 'Both cups keep their numbers'), q('Hai cốc chạm gần nhau nên nhiệt vẫn chạy.', 'The cups sit close together, so heat keeps moving.'))
         ], q('Nhiệt luôn rời vật nóng để sang vật lạnh.', 'Heat always leaves the hotter thing for the colder one.')),
         question('p-error', 'find-error', q('Nam bảo: “Nhiệt đi từ vật lạnh sang vật nóng.” Con sửa thế nào?', 'Nam says: “Heat moves from the cold thing to the hot thing.” How do you fix it?'), [
-          choice(q('Nhiệt đi từ vật nóng sang vật lạnh', 'Heat moves from the hot thing to the cold thing'), q('Cốc 90 °C nguội dần, cốc 10 °C ấm lên trong hình.', 'The 90 °C cup cooled while the 10 °C cup warmed up.'), true),
-          choice(q('Nhiệt chỉ chạy trong kim loại, còn nước thì không', 'Heat only runs through metal, never through water'), q('Nhiệt đi được trong nước, không khí và vật rắn.', 'Heat travels through water, air, and solids.')),
-          choice(q('Nhiệt nằm yên trong vật nóng, không sang vật lạnh', 'Heat stays put in the hot thing and never moves on'), q('Vật nóng hơn luôn đẩy nhiệt sang vật lạnh hơn.', 'A hotter thing always sends heat to a colder one.'))
+          choice(q('Nhiệt đi từ vật nóng sang vật lạnh', 'Heat moves from hot to cold'), q('Ở bàn “Nóng gặp lạnh”, cốc 90 °C nguội dần, cốc 10 °C ấm lên.', 'At the “Hot meets cold” bench, the 90 °C cup cooled down and the 10 °C cup warmed up.'), true),
+          choice(q('Nhiệt chỉ chạy trong kim loại', 'Heat moves only inside metal'), q('Nhiệt đi được trong nước, không khí và vật rắn.', 'Heat travels through water, air, and solids.')),
+          choice(q('Nhiệt nằm yên trong vật nóng', 'Heat stays put in hot things'), q('Vật nóng hơn luôn đẩy nhiệt sang vật lạnh hơn.', 'A hotter thing always sends heat to a colder one.'))
         ], q('Chiều đi của nhiệt là từ nóng sang lạnh.', 'Heat travels from hotter to colder.')),
         question('p-spoon', 'explain', q('Vì sao cán thìa nhựa trong nước nóng vẫn mát hơn cán thìa kim loại?', 'Why does a plastic handle stay cooler than a metal handle in hot water?'), [
-          choice(q('Nhựa nhẹ hơn kim loại nên cán chẳng nóng', 'Plastic is lighter than metal, so its handle stays cool'), q('Trọng lượng không quyết định việc dẫn nhiệt.', 'Weight does not decide how heat travels.')),
-          choice(q('Nhựa dẫn nhiệt kém hơn kim loại', 'Plastic conducts heat worse than metal'), q('Kim loại đưa nhiệt chạy nhanh dọc theo thìa.', 'Metal sends heat quickly along the spoon.'), true),
-          choice(q('Nhựa chưa chạm vào nước nóng trong cốc', 'The plastic has not touched the hot water in the cup'), q('Cả hai thìa đều nhúng trong cùng cốc nước.', 'Both spoons sit in the same cup of water.'))
+          choice(q('Nhựa nhẹ hơn kim loại nhiều', 'Plastic weighs less than metal'), q('Trọng lượng không quyết định việc dẫn nhiệt.', 'Weight does not decide how heat travels.')),
+          choice(q('Nhựa dẫn nhiệt kém hơn kim loại', 'Plastic conducts heat poorly'), q('Kim loại đưa nhiệt chạy nhanh dọc theo thìa.', 'Metal sends heat quickly along the spoon.'), true),
+          choice(q('Nhựa chưa chạm vào nước nóng', 'Plastic stays out of the water'), q('Cả hai thìa đều nhúng trong cùng cốc nước.', 'Both spoons sit in the same cup of water.'))
         ], q('Kim loại dẫn nhiệt tốt, nhựa và gỗ dẫn nhiệt kém.', 'Metal is a good conductor; plastic and wood are poor ones.')),
         question('p-safe', 'real-world', q('Mẹ đang đun nồi nước sôi. Việc nào an toàn nhất?', 'Mum is boiling a pot of water. What is the safest thing for you to do?'), [
-          choice(q('Sờ tay vào thành nồi xem đã nóng chưa', 'Touch the side of the pot to see if it is hot'), q('Nồi sôi làm bỏng tay con rất nhanh.', 'A boiling pot burns a child’s hand very fast.')),
-          choice(q('Đứng xa, nhờ người lớn kiểm tra', 'Stand back and ask a grown-up to check'), q('Đứng xa thì nước sôi không bắn vào con được.', 'Standing back keeps boiling splashes off you.'), true),
-          choice(q('Tự con rót nước sôi vào cốc của mình', 'Pour the boiling water into your own cup by yourself'), q('Việc gần nước sôi cần người lớn làm.', 'Anything near boiling water needs a grown-up.'))
+          choice(q('Sờ tay vào thành nồi xem nóng chưa', 'Touch the pot wall to check'), q('Nồi sôi làm bỏng tay con rất nhanh.', 'A boiling pot burns a child’s hand very fast.')),
+          choice(q('Đứng xa, nhờ người lớn kiểm tra', 'Stand back and ask a grown-up'), q('Đứng xa thì nước sôi không bắn vào con được.', 'Standing back keeps boiling splashes off you.'), true),
+          choice(q('Tự con rót nước sôi ra cốc', 'Pour boiling water by yourself'), q('Việc gần nước sôi cần người lớn làm.', 'Anything near boiling water needs a grown-up.'))
         ], q('Con chỉ đọc số trên nhiệt kế, không tự đụng nước sôi.', 'Children read the numbers; grown-ups handle the boiling water.'), potCard),
         { id: 'p-jobs', type: 'multi', kind: 'connect',
           figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Đọc thang đo</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Read a scale</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Nhiệt kế (°C)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Thermometer</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Đo nóng lạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Measure heat</text></g></svg>", alt: { vi: 'Sơ đồ nối kĩ năng đọc thang đo Toán với đọc nhiệt kế.', en: 'Diagram linking maths scale reading with reading a thermometer.' } },
@@ -224,20 +224,20 @@
         intro: q('Con dùng hiểu biết về nhiệt để chọn đồ dùng trong bếp.', 'Use what you know about heat to choose kitchen tools.'),
         figure: picture(woodCard),
         questions: [
-          question('a-ladle', 'real-world', q('Vì sao muôi khuấy canh có cán nhựa mà không có cán kim loại?', 'Why does a soup ladle get a plastic handle instead of a metal one?'), [
-            choice(q('Vì làm cán nhựa nhẹ hơn cán kim loại', 'Because a plastic handle is lighter than a metal one'), q('Nhẹ không phải lý do chính khi nồi đang sôi.', 'Weight is not the main reason near a boiling pot.')),
-            choice(q('Vì nhựa dẫn nhiệt kém', 'Because plastic conducts heat poorly'), q('Nhiệt chạy chậm trong nhựa nên cán vẫn mát.', 'Heat crawls through plastic, so the handle stays cool.'), true),
-            choice(q('Vì nhựa làm được nhiều màu đẹp hơn', 'Because plastic comes in more pretty colours'), q('Màu không báo cho con biết nhiệt độ.', 'Colour does not tell you a temperature.'))
-          ], q('Chọn vật dẫn nhiệt kém cho phần tay cầm.', 'Poor conductors belong on the part you hold.')),
+          question('a-ladle', 'real-world', q('Con giúp mẹ bê bát canh nóng ra bàn. Con làm thế nào?', 'You help Mum carry a hot bowl of soup to the table. How do you do it?'), [
+            choice(q('Bê luôn bằng tay không', 'Carry it with bare hands'), q('Bát canh nóng làm tay con bị bỏng.', 'The hot bowl can burn your hands.')),
+            choice(q('Lót khăn vải dày rồi bê', 'Hold it with a thick cloth'), q('Vải dày dẫn nhiệt kém nên tay con không bị nóng.', 'A thick cloth conducts heat poorly, so your hands stay cool.'), true),
+            choice(q('Lót giấy bạc mỏng rồi bê', 'Wrap it in thin metal foil'), q('Giấy bạc là kim loại, dẫn nhiệt tốt nên tay vẫn nóng.', 'Foil is a metal: it conducts heat well, so your hands still get hot.'))
+          ], q('Lót vật dẫn nhiệt kém giữa tay và bát nóng. Bát quá nóng thì nhờ người lớn.', 'Put a poor conductor between your hands and the hot bowl. If the bowl is too hot, ask a grown-up.')),
           question('a-wait', 'predict', q('Hai cốc nước để cạnh nhau đã bằng nhau 50 °C. Thêm 10 phút nữa thì sao?', 'Two cups side by side have levelled at 50 °C. What happens 10 minutes later?'), [
-            choice(q('Hai cốc vẫn bằng nhau rồi cùng nguội', 'Both cups stay equal and cool down together'), q('Nhiệt tiếp tục đi ra không khí, nên hai cốc cùng nguội.', 'Heat keeps leaving into the air, so both cups cool together.'), true),
-            choice(q('Một cốc tự nóng thêm, cốc kia lạnh bớt', 'One cup heats up on its own while the other cools down'), q('Không có vật nào nóng hơn để đẩy nhiệt vào.', 'Nothing nearby is hotter, so no heat is pushed in.')),
-            choice(q('Nhiệt trong hai cốc dùng hết, nước nguội hẳn', 'The heat in both cups is used up and the water turns cold'), q('Nhiệt chỉ rời cốc chứ không mất đi.', 'Heat leaves the cups; it does not disappear.'))
+            choice(q('Hai cốc vẫn bằng nhau rồi cùng nguội', 'Both stay equal and cool together'), q('Nhiệt tiếp tục đi ra không khí, nên hai cốc cùng nguội.', 'Heat keeps leaving into the air, so both cups cool together.'), true),
+            choice(q('Một cốc nóng lên, cốc kia lạnh đi', 'One warms up while the other cools'), q('Không có vật nào nóng hơn để đẩy nhiệt vào.', 'Nothing nearby is hotter, so no heat is pushed in.')),
+            choice(q('Nhiệt dùng hết nên nước nguội ngay', 'Heat runs out, water goes cold'), q('Nhiệt chỉ rời cốc chứ không mất đi.', 'Heat leaves the cups; it does not disappear.'))
           ], q('Khi đã bằng nhau, hai cốc cùng đổi theo phòng.', 'Once equal, both cups follow the room together.'), pairEnd),
           question('a-cup', 'real-world', q('Rót nước nóng như nhau vào cốc kim loại và cốc sứ. Cốc nào làm tay con nóng nhanh hơn khi cầm?', 'Two cups, one metal and one ceramic, hold the same hot water. Which one warms your hand faster?'), [
             choice(q('Cốc kim loại', 'The metal cup'), q('Kim loại dẫn nhiệt tốt, nên nhiệt chạy ra thành cốc rất nhanh.', 'Metal conducts heat well, so heat reaches the outer wall fast.'), true),
             choice(q('Cốc sứ', 'The ceramic cup'), q('Sứ dẫn nhiệt kém nên thành cốc ấm chậm hơn.', 'Ceramic conducts heat poorly, so its wall warms slowly.')),
-            choice(q('Hai cốc nóng tay như nhau', 'Both warm the hand the same'), q('Cùng nước nóng nhưng vỏ cốc khác vật liệu nên khác độ nóng.', 'Same water, but the cup walls are different materials, so they feel different.'))
+            choice(q('Hai cốc nóng tay như nhau', 'Both warm hands equally'), q('Cùng nước nóng nhưng vỏ cốc khác vật liệu nên khác độ nóng.', 'Same water, but the cup walls are different materials, so they feel different.'))
           ], q('Vật liệu làm vỏ quyết định tay con thấy nóng nhanh hay chậm.', 'The material of the wall decides how fast a hand feels the heat.')),
           {
             id: "a-own",
@@ -303,17 +303,17 @@
    }
   },
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"14\" width=\"286\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"163\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Từ lạnh sang nóng?</text><text class=\"en\" x=\"163\" y=\"58\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Cold to hot?</text></g><circle cx=\"350\" cy=\"45\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"54\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><rect x=\"44\" y=\"134\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"160\" x2=\"220\" y2=\"160\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"230,160 218,154 218,166\" fill=\"#2563eb\"/><path d=\"M252,126 L258,196 L314,196 L320,126 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M254,142 L258,195 L314,195 L318,142 Z\" fill=\"#fb923c\" opacity=\"0.85\"/><path d=\"M276,120 Q271,108 278,96 M286,118 Q281,106 288,94 M296,120 Q291,108 298,96\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"14\" width=\"286\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"163\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Từ lạnh sang nóng?</text><text class=\"en\" x=\"163\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Cold to hot?</text></g><circle cx=\"350\" cy=\"45\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"54\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ffffff\">?</text><rect x=\"44\" y=\"134\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"160\" x2=\"220\" y2=\"160\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"230,160 218,154 218,166\" fill=\"#2563eb\"/><path d=\"M252,126 L258,196 L314,196 L320,126 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M254,142 L258,195 L314,195 L318,142 Z\" fill=\"#fb923c\" opacity=\"0.85\"/><path d=\"M276,120 Q271,108 278,96 M286,118 Q281,106 288,94 M296,120 Q291,108 298,96\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
    "alt": {
     "vi": "Viên đá lạnh và cốc nước nóng có mũi tên sai từ lạnh sang nóng.",
     "en": "Ice cube and hot cup with a wrong arrow from cold to hot and Nam asking if heat goes cold to hot."
    }
   },
   "a-ladle": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"62\" y=\"126\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"202\" y=\"126\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#1e293b\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"76\" y=\"118\" width=\"128\" height=\"66\" rx=\"8\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"154\" y1=\"128\" x2=\"218\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"218\" y1=\"74\" x2=\"274\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"320\" y1=\"96\" x2=\"267\" y2=\"65.9\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"260,62 268.7,62.8 265.2,69.1\" fill=\"#ea580c\"/><circle cx=\"342\" cy=\"110\" r=\"24\" fill=\"#ea580c\"/><text x=\"342\" y=\"119\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"40\" y=\"168\" width=\"200\" height=\"12\" rx=\"4\" fill=\"#92400e\"/><path d=\"M84,112 Q84,166 140,166 Q196,166 196,112 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><ellipse cx=\"140\" cy=\"112\" rx=\"56\" ry=\"10\" fill=\"#fb923c\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M120,94 Q112,80 122,68 M140,92 Q132,78 142,64 M160,94 Q152,80 162,68\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"140\" x2=\"288\" y2=\"140\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-dasharray=\"8 6\"/><polygon points=\"300,140 288,146 288,134\" fill=\"#2563eb\"/><rect x=\"292\" y=\"168\" width=\"92\" height=\"10\" rx=\"3\" fill=\"#92400e\"/><line x1=\"302\" y1=\"178\" x2=\"302\" y2=\"206\" stroke=\"#78350f\" stroke-width=\"5\"/><line x1=\"374\" y1=\"178\" x2=\"374\" y2=\"206\" stroke=\"#78350f\" stroke-width=\"5\"/><circle cx=\"338\" cy=\"104\" r=\"24\" fill=\"#ea580c\"/><text x=\"338\" y=\"113\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
-    "vi": "Nồi canh nóng có muôi đầu kim loại nhúng trong canh và cán bọc nhựa xanh.",
-    "en": "Hot soup pot with a metal ladle and blue plastic handle, arrow pointing to the handle with a question mark."
+    "vi": "Bát canh nóng bốc hơi, mũi tên chỉ sang bàn ăn, kèm dấu chấm hỏi.",
+    "en": "A steaming hot bowl of soup, an arrow to the dining table, and a question mark."
    }
   }
  },
