@@ -137,7 +137,7 @@ async function walk(page, lesson, tr) {
     const errAt = errors.length;
     const row = { id, fail: [] };
     try {
-      const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), id);
+      const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, id);
       const all = lesson.steps.practice.questions.concat(lesson.steps.apply.questions || []);
       row.nQ = all.length;
       row.tagged = all.filter((q) => (q.skills || []).length).length + '/' + all.length;

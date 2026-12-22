@@ -39,7 +39,7 @@ async function state(page, qid) {
   await L.pickProfile(page, 'p7');
   await page.evaluate((id) => { const p = KL.store.active(); p.unlockAll = true; ['hook', 'explore', 'why', 'summary'].forEach((s) => KL.mastery.stepDone(p, id, s)); KL.store.save(); }, ID);
   await openPractice(page);
-  const qs = await page.evaluate((id) => JSON.parse(JSON.stringify(KL.lessons[id].steps.practice.questions)), ID);
+  const qs = await page.evaluate(async (id) => { await KL.loader.ensureLesson(id); return JSON.parse(JSON.stringify(KL.lessons[id].steps.practice.questions)); }, ID);
   const shots = [];
 
   /* ---------- classify: 2 of 7 cards in the wrong group ---------- */

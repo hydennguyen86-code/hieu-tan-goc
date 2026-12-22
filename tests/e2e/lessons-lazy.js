@@ -1,6 +1,6 @@
 'use strict';
-// [AD · B7b] Browser E2E test for opt-in lazy lesson loading (?load=lazy / kl-load=lazy):
-// - Default (no flag) stays B7a (331 lessons loaded eagerly).
+// [AD · B7b] Browser E2E test for lazy lesson loading (the default; also ?load=lazy / kl-load=lazy):
+// - Default (no flag) loads 0 lessons at boot.
 // - ?load=lazy on file:// AND local HTTP:
 //   * Cold boot loads 0 lessons; Home, Subject, Map, Parent work with 0 lessons loaded.
 //   * Deep-link #/lesson/m3-mul-div loads ONLY m3-mul-div (widgets + lesson), interactive click works, reload survives.
@@ -33,9 +33,9 @@ function freePort() {
   try {
     page.setDefaultTimeout(10000);
 
-    // 1. Default (no flag) stays B7a (331 lessons loaded)
+    // 1. Default (no flag) loads no lesson at boot
     const defCount = await page.evaluate(() => Object.keys(KL.lessons).length);
-    assert.equal(defCount, 374, 'default B7a must keep all 374 lessons loaded');
+    assert.equal(defCount, 0, 'default boot must load 0 lessons');
 
     // 2. ?load=lazy on file:// -> 0 lessons loaded at boot
     await page.goto('file://' + L.ROOT + '/index.html?load=lazy');
@@ -144,7 +144,7 @@ function freePort() {
     await page.evaluate(() => { localStorage.removeItem('kl-load'); });
 
     assert.deepEqual(errors, []);
-    console.log('lessons-lazy: B7a default, B7b ?load=lazy (file:// + HTTP), offline/retry, race guard, and ?load=eager rollback OK');
+    console.log('lessons-lazy: lazy by default and with ?load=lazy (file:// + HTTP), offline/retry, race guard, and ?load=eager rollback OK');
   } finally {
     await browser.close();
     if (srv) srv.kill('SIGTERM');

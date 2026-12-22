@@ -84,7 +84,7 @@ async function tablet() {
     await page.goto(URL + '#/lesson/' + id + '/hook'); await L.waitStep(page, 'hook');
     await page.evaluate((x) => { const p = KL.store.active(); KL.mastery.start(p, x).hook = { choice: 0 }; ['hook', 'explore', 'why', 'summary'].forEach((s) => KL.mastery.stepDone(p, x, s)); KL.store.save(); }, id);
     await page.goto(URL + '#/lesson/' + id + '/practice'); await L.waitStep(page, 'practice');
-    const qs = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x].steps.practice.questions)), id);
+    const qs = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x].steps.practice.questions)); }, id);
     check(await page.locator('.q-wrap:visible').count() === 1, 'tablet: one question on screen');
     check(!(await page.isVisible('[data-act="step-next"]')), 'tablet: the step Next waits for the last question');
     check((await page.textContent('.q-wrap:visible .q-num')).trim() === '1/' + qs.length, 'tablet: counter 1/n');
@@ -190,7 +190,8 @@ async function drill() {
   const { browser, page, errors } = await L.open(touch({ width: 375, height: 812 }));
   try {
     await L.pickProfile(page, 'p7');
-    const qs = await page.evaluate(() => {
+    const qs = await page.evaluate(async () => {
+      await KL.loader.ensureLesson('p7-friction');
       const p = KL.store.active(), qs = KL.lessons['p7-friction'].steps.practice.questions.filter((q) => q.type === 'mcq').slice(0, 3);
       qs.forEach((q) => KL.guard.logMistake(p, { lesson: 'p7-friction', step: 'practice', q: q.id, opt: q.options.findIndex((o) => !o.correct) }));
       KL.store.save();

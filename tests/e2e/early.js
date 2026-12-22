@@ -359,7 +359,7 @@ async function explore(page, id) {
 
 async function runEarly(page, id, mode, shots) {
   PACE = mode === 'sound' || mode === 'real' ? 150 : 0;
-  const lesson = await page.evaluate((x) => Object.assign(JSON.parse(JSON.stringify(KL.lessons[x])), { grade: KL.nodes[x].grade }), id);
+  const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return Object.assign(JSON.parse(JSON.stringify(KL.lessons[x])), { grade: KL.nodes[x].grade }); }, id);
   const shot = async (name) => { if (shots) await L.shot(page, shots + '-' + name); };
 
   await L.waitStep(page, 'hook');

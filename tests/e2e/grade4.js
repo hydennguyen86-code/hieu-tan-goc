@@ -72,7 +72,7 @@ async function check(cond, msg) { if (!cond) throw new Error(msg); }
       // marked "coming soon" in the form, and home says lessons are on the way (not "you finished everything").
       // Grades that have lessons carry no "coming soon" tag.
     const { browser, page, errors } = await L.open();
-    const empty = await page.evaluate(() => KL.GRADES.filter((g) => !KL.graph.forGrade(g).some((id) => KL.lessons[id])));
+    const empty = await page.evaluate(() => KL.GRADES.filter((g) => !KL.graph.forGrade(g).some((id) => KL.lessonMeta[id])));
     await page.click('[data-act="new-learner"]');
     const labels = await page.$$eval('#learner-grade option', (os) => os.filter((o) => o.value).map((o) => ({ g: +o.value, soon: /\(sắp có\)/.test(o.textContent), text: o.textContent })));
     for (const l of labels) await check(l.soon === empty.includes(l.g), 'grade label "' + l.text + '" (grades without lessons: ' + empty.join(',') + ')');

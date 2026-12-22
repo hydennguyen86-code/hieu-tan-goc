@@ -290,6 +290,10 @@
     }
     function showStuck() {
       clear(extra);
+      var need = KL.smartHelp && KL.smartHelp.missingLesson && KL.smartHelp.missingLesson(q, opts), at = tries;
+      if (need && KL.loader) KL.loader.ensureLesson(need).then(function (ok) {   // a drill question: its help comes from a lesson not loaded yet
+        if (ok && at === tries && root_.isConnected && root_.getAttribute('data-done') !== '1') showStuck();
+      });
       var smart = KL.smartHelp && KL.smartHelp.render ? KL.smartHelp.render(q, opts) : null;
       if (smart) extra.appendChild(smart);
       else if (q.hint && tries >= 1) extra.appendChild(h('div.fb.fb-info', null, [icon('bulb', 20), h('div', null, [bi(t('hint'), 'strong'), bi(q.hint, 'div')])]));

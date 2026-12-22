@@ -57,7 +57,7 @@ async function travel(page, days) {
     check(c.kind === 'resume' && /đang học dở bài .* tới bước Khám phá/.test(c.text), '2. resume card: ' + JSON.stringify(c));
 
     /* 3: finish with two practice questions wrong first */
-    const practice = await page.evaluate((id) => window.KL.lessons[id].steps.practice.questions.filter((q) => q.type === 'mcq').slice(0, 2).map((q) => q.id), lessonId);
+    const practice = await page.evaluate(async (id) => { await window.KL.loader.ensureLesson(id); return window.KL.lessons[id].steps.practice.questions.filter((q) => q.type === 'mcq').slice(0, 2).map((q) => q.id); }, lessonId);
     await L.runLesson(page, lessonId, { wrong: practice });
     await home(page);
     c = await card(page);

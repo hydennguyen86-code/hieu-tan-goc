@@ -164,7 +164,7 @@
     if (!skill || skill.fallback) return null;
     var wrong = {};
     (profile.mistakes || []).forEach(function (m) { if (m.lesson === skill.lesson && !m.fast) wrong[m.q] = true; });
-    var pool = skill.qs.filter(function (q) { return q !== fromQ && KL.guard.findQuestion(skill.lesson, q) && KL.guard.findQuestion(skill.lesson, q).q; });
+    var pool = skill.qs.filter(function (q) { return q !== fromQ && KL.guard.hasQuestion(skill.lesson, q, true); });
     var fresh = pool.filter(function (q) { return !wrong[q]; });
     if (fresh.length) return fresh[0];
     var made = genIds(profile, skill, 1, [fromQ]);   // every lesson question of the skill was missed once: a generated one (js/gen.js)
@@ -241,13 +241,22 @@
     return out;
   }
 
+  /** A question of a lesson that is not loaded yet, from its metadata; own-words questions do not count (as in poolOf). */
+  function isOwnQuestion(lessonId, q) {
+    var meta = !KL.lessons[lessonId] && KL.lessonMeta && KL.lessonMeta[lessonId];
+    return !!meta && KL.guard.hasQuestion(lessonId, q, true) && (meta.openIds || []).indexOf(q) < 0;
+  }
+
   /** Every question that tests a skill: the lesson's own questions, then generated ones (js/gen.js, fresh seeds for `profile`),
    *  then tagged drill-set questions (Toán 7 sets). Mock-exam questions are left out on purpose: they stay fresh for the test.
-   *  [{ lesson, q, question, src: 'lesson' | 'gen' | 'drill' }] */
+   *  [{ lesson, q, question, src: 'lesson' | 'gen' | 'drill' }]
+   *  While the lesson is not loaded its questions are listed from lessons/meta.js with question: null, so counts stay right;
+   *  js/app.js loads the lesson before a page shows them. */
   function poolOf(skill, profile) {
     if (!skill || skill.fallback) return [];
     var out = [];
-    skill.qs.forEach(function (q) { var hit = KL.guard.findQuestion(skill.lesson, q); if (hit && hit.q && hit.q.type !== 'open') out.push({ lesson: skill.lesson, q: q, question: hit.q, src: 'lesson' }); });   // own-words answers are self-checked: not re-asked as evidence
+    skill.qs.forEach(function (q) { var hit = KL.guard.findQuestion(skill.lesson, q); if (hit && hit.q && hit.q.type !== 'open') out.push({ lesson: skill.lesson, q: q, question: hit.q, src: 'lesson' });
+      else if (!hit && isOwnQuestion(skill.lesson, q)) out.push({ lesson: skill.lesson, q: q, question: null, src: 'lesson' }); });   // own-words answers are self-checked: not re-asked as evidence
     var nGen = KL.gen ? Math.max(2, KL.gen.templates(skill.id).length) : 0;
     genIds(profile, skill, nGen).forEach(function (q) { out.push({ lesson: skill.lesson, q: q, question: KL.gen.question(skill.lesson, q), src: 'gen' }); });
     Object.keys(TAGS).forEach(function (set) {
@@ -294,7 +303,7 @@
         if (used >= WHERE_PER_CLUSTER) return;
         var s = BY_ID[sid], pool = poolOf(s).filter(function (x) { return x.src === 'lesson'; });
         if (!s || pool.length < 3) return;
-        var easy = function (x) { return x.question.type === 'mcq' || x.question.type === 'numeric'; };
+        var easy = function (x) { return !!x.question && (x.question.type === 'mcq' || x.question.type === 'numeric'); };
         var pickQ = pool.filter(function (x) { return /^c-/.test(x.q) && easy(x); })[0] || pool.filter(easy)[0] || pool[0];
         plan.push({ cluster: c.id, skill: sid, lesson: s.lesson, q: pickQ.q, question: pickQ.question });
         used++;
@@ -411,7 +420,7 @@
     /** The follow-up waiting to be asked now, or null. */
     dueFollowup: function (profile, at, course) {
       var t = (at ? new Date(at) : now()).toISOString(); course = course || courseOf(profile);
-      return state(profile).followups.filter(function (f) { return !f.result && f.dueAt <= t && (!course || (BY_ID[f.skill] && BY_ID[f.skill].course === course)) && KL.guard.findQuestion(f.lesson, f.q); })[0] || null;
+      return state(profile).followups.filter(function (f) { return !f.result && f.dueAt <= t && (!course || (BY_ID[f.skill] && BY_ID[f.skill].course === course)) && KL.guard.hasQuestion(f.lesson, f.q); })[0] || null;
     },
     /** Store how the follow-up went: { first: answered right on the first try, at }. Also evidence of a later re-check. */
     recordFollowup: function (profile, f, first, at) {
@@ -534,7 +543,7 @@
       var rows = {}, list = [];
       course = course || courseOf(profile);
       (profile.mistakes || []).forEach(function (m) {
-        if (m.fast || !inCourse(m.lesson, course) || !KL.guard.findQuestion(m.lesson, m.q)) return;
+        if (m.fast || !inCourse(m.lesson, course) || !KL.guard.hasQuestion(m.lesson, m.q)) return;
         var s = skillOf(m.lesson, m.q);
         var r = rows[s.id] || (rows[s.id] = { skill: s.id, name: s.name, lesson: s.lesson, wrong: 0, open: 0, last: m.t, fixedAt: null, followup: null });
         if (!list.includes(r)) list.push(r);

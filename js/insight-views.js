@@ -75,6 +75,7 @@
 
   function groupItem(p, g, withActions) {
     var hit = G.findQuestion(g.lesson, g.q);
+    if (!hit) return null;   // its lesson could not be loaded (offline)
     var picked = hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return G.optionOf(hit.q, i); }).map(function (i) {
       return h('div.mist-picked', null, [bi(t('youPicked'), 'span'), doc.createTextNode(' '), bi(G.optionOf(hit.q, i).text, 'span'), doc.createTextNode(' (' + g.opts[i] + '×)')]);
     }) : [];
@@ -178,7 +179,7 @@
   views.mistakeSummaryData = function () {
     return { app: 'kid-learning', kind: 'mistake-summary', at: KL.now().toISOString(), learners: KL.store.profiles().map(function (p) {
       var rd = G.radar(p), sm = G.summary(p);
-      return { grade: p.grade, effort: sm, skills: rd, mistakes: G.groups(p).slice(0, 40).map(function (g) {
+      return { grade: p.grade, effort: sm, skills: rd, mistakes: G.groups(p).filter(function (g) { return G.findQuestion(g.lesson, g.q); }).slice(0, 40).map(function (g) {
         var hit = G.findQuestion(g.lesson, g.q);
         return { lesson: g.lesson, lessonTitle: KL.sourceNode(g.lesson).title.vi, step: g.step, question: g.q, prompt: promptOf(hit).vi, timesWrong: g.count, notFixed: g.open, blindClicks: g.fast, last: g.last,
           wrongChoices: hit.q && hit.q.options ? Object.keys(g.opts).filter(function (i) { return G.optionOf(hit.q, i); }).map(function (i) { return { text: G.optionOf(hit.q, i).text.vi, times: g.opts[i] }; }) : [] };
@@ -186,6 +187,7 @@
     }) };
   };
   function openItem(x) {
+    if (!x.q.prompt) return h('div.open-mine', { 'data-open-answer': x.lesson + ':' + x.q.id }, [bi(KL.sourceNode(x.lesson).title, 'div', 'muted small'), h('div', { text: x.open.text })]);   // lesson not loaded: the child's words only
     return h('details.open-parent', { 'data-open-answer': x.lesson + ':' + x.q.id }, [
       h('summary', null, [bi(KL.sourceNode(x.lesson).title, 'div', 'muted small'), bi(x.q.prompt, 'div')]),
       x.open.said ? bi(t('openWasSaid'), 'div', 'muted small') : h('div.open-mine', { text: x.open.text }),

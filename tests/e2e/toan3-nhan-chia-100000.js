@@ -182,7 +182,7 @@ const LESSONS = [
     await L.assertNoHScroll(page, cfg.id + ' mistakes');
     await page.click('[data-lesson="' + cfg.id + '"] [data-act="drill"]');
     await page.waitForSelector('[data-view="drill"] .question');
-    const lesson = await page.evaluate((x) => JSON.parse(JSON.stringify(KL.lessons[x])), cfg.id);
+    const lesson = await page.evaluate(async (x) => { await KL.loader.ensureLesson(x); return JSON.parse(JSON.stringify(KL.lessons[x])); }, cfg.id);
     const all = lesson.steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question).concat(lesson.steps.practice.questions, lesson.steps.apply.questions);
     for (let guard = 0; guard < 20 && !(await page.locator('[data-drill-done]').count()); guard++) {
       const qid = await page.locator('[data-view="drill"] .question:not([data-done="1"])').first().getAttribute('data-qid');
