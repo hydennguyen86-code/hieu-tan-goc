@@ -8,7 +8,7 @@
  * Tile sizes: the side "x" is RATIO.x units long, the side "y" is RATIO.y units, the side "1" is 1 unit,
  * so x² is a square of side x, xy a rectangle x wide and y tall, the x tile is 1 wide and x tall.
  * RATIO is deliberately not a whole number: x and y are unknowns, not 3 and 2.
- * With opts.vals = { x: 3, y: 2 } a tile is drawn at exactly those sizes with a unit grid inside (x² shows 9 cells).
+ * With opts.vals = { x: 4, y: 3 } a tile is drawn at exactly those sizes with a unit grid inside (x² shows 16 cells).
  */
 (function (root) {
   'use strict';
@@ -185,7 +185,8 @@
   function tileBoard(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
     var U = 22, W = 400, PAD = 12, GAP = 8;
-    var st = { tiles: [], collapsed: false, ghosts: [], sign: 1, xv: 2, yv: 1, full: false, lastCollapse: null };
+    var st = { tiles: [], collapsed: false, ghosts: [], sign: 1, xv: 2, yv: 1, full: false, lastCollapse: null, done: {} };
+    function markDone(id) { if (!st.done[id]) { st.done[id] = true; ctx.done(id); } }
     KL.ui.addStyle('m8-polynomials', '.pl8-board .wk-seg button,.pl8-board .wk-btn{min-height:46px;min-width:52px}' +
       '.pl8-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem;align-items:flex-end}' +
       '.pl8-kinds{display:flex;flex-wrap:wrap;gap:.35rem}.pl8-kinds button{font-size:1.05rem}' +
@@ -254,9 +255,9 @@
       Object.keys(r.pairs).forEach(function (k) { for (var i = 0; i < r.pairs[k]; i++) { st.ghosts.push({ kind: k, sign: 1 }); st.ghosts.push({ kind: k, sign: -1 }); } });
       st.lastCollapse = { before: before, pairs: r.pairs };
       var c = model.counts(st.tiles), d = model.degree(model.termsOf(st.tiles));
-      if (c.x === 2 && c.y === 3) ctx.done('not-like');
-      if (Object.keys(r.pairs).length) ctx.done('zero-pair');
-      if (d === 1 && before.some(function (t) { return EXP[t.kind][0] + EXP[t.kind][1] === 2; })) ctx.done('degree');
+      if (c.x === 3 && c.y === 6) markDone('not-like');   // the numbers written in the task
+      if (Object.keys(r.pairs).length) markDone('zero-pair');
+      if (d === 1 && before.some(function (t) { return EXP[t.kind][0] + EXP[t.kind][1] === 2; })) markDone('degree');
       draw();
     }
 
@@ -279,7 +280,7 @@
         svg.appendChild(g);
       });
       readout();
-      if (st.xv === 3 && model.format(model.normalize(model.termsOf(st.tiles))) === 'x² ' + MINUS + ' 2x + 1') ctx.done('value');
+      if (st.xv === 3 && model.format(model.normalize(model.termsOf(st.tiles))) === 'x² + 2x + 1') markDone('value');
     }
     /* collapsed view: each kind's ghosts right after that kind's kept tiles */
     function sortGhosts(all) {

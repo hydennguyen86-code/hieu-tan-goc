@@ -221,13 +221,13 @@
       ],
       sub: [
         { p: [T(3, 2), T(2, 1), T(-1, 0)], q: [T(1, 2), T(-2, 1), T(1, 0)] },  // = 2x² + 4x − 2
-        { p: [T(5, 1), T(3, 0)], q: [T(2, 1), T(-4, 0)] },               // (5x + 3) − (2x − 4) = 3x + 7
+        { p: [T(4, 1), T(5, 0)], q: [T(1, 1), T(-3, 0)] },               // (4x + 5) − (x − 3) = 3x + 8
         { p: [T(1, 2), T(1, 1)], q: [T(1, 2), T(-1, 1)] }                // (x² + x) − (x² − x) = 2x
       ],
       div: [
-        { p: [T(6, 3), T(-4, 2), T(2, 1)], q: [T(2, 1)] },               // : 2x = 3x² − 2x + 1
-        { p: [T(6, 2), T(4, 1)], q: [T(2, 1)] },                         // : 2x = 3x + 2
-        { p: [T(8, 3), T(-4, 1)], q: [T(4, 1)] },                        // : 4x = 2x² − 1
+        { p: [T(8, 3), T(-6, 2), T(4, 1)], q: [T(2, 1)] },               // : 2x = 4x² − 3x + 2
+        { p: [T(8, 2), T(4, 1)], q: [T(2, 1)] },                         // : 2x = 4x + 2
+        { p: [T(8, 3), T(-6, 1)], q: [T(2, 1)] },                        // : 2x = 4x² − 3
         { p: [T(1, 3), T(2, 2), T(5, 0)], q: [T(1, 2)] }                 // : x²  not exact (5 has no x)
       ]
     }
@@ -238,7 +238,7 @@
     var h = KL.ui.h, bi = KL.ui.bi, S = KL.svg;
     var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', ORANGE = '#f59e0b';
     var W = 360;
-    var st = { mode: 'mul', preset: 0, p: [], q: [], sel: { which: 'p', i: 0 }, filled: 0, collected: false, opened: false, divided: 0, xv: 3 };
+    var st = { mode: 'mul', preset: 0, p: [], q: [], sel: { which: 'p', i: 0 }, filled: 0, collected: false, opened: false, divided: 0, xv: 3, done: {} };
     function same(s) { return { vi: s, en: s }; }
     function copy(r) { return r.map(function (t) { return T(t.coef, t.x, t.y); }); }
     function load(mode, i) {
@@ -480,8 +480,8 @@
           : { vi: 'Không có ô nào cùng màu, nên kết quả giữ đủ ' + tot + ' hạng tử.', en: 'No two cells share a colour, so the result keeps all ' + tot + ' terms.' };
       }
       say(m);
-      if (st.filled === tot && A.length >= 2 && B.length >= 2) ctx.done('cross');
-      if (st.collected && model.groups(A, B).some(function (gr) { return gr.cells.length > 1; })) ctx.done('collect');
+      if (!st.done.cross && st.filled === tot && A.length >= 2 && B.length >= 2) { st.done.cross = true; ctx.done('cross'); }
+      if (!st.done.collect && st.collected && model.groups(A, B).some(function (gr) { return gr.cells.length > 1; })) { st.done.collect = true; ctx.done('collect'); }
     }
 
     function textAddSub() {
@@ -496,7 +496,7 @@
         : { vi: 'Bỏ ngoặc xong, các dấu giữ nguyên. Bấm Thu gọn để gom hạng tử đồng dạng.', en: 'Brackets gone, signs unchanged. Press Collect to gather like terms.' };
       else m = { vi: 'Gom các hạng tử đồng dạng là xong. Thẻ thường và thẻ đỏ cùng loại thì khử nhau.', en: 'Gather the like terms and you are done. A tile and a red tile of the same kind cancel.' };
       say(m);
-      if (sub && st.opened && B.filter(function (t) { return t.coef; }).length >= 2) ctx.done('flip');
+      if (!st.done.flip && sub && st.opened && B.filter(function (t) { return t.coef; }).length >= 2) { st.done.flip = true; ctx.done('flip'); }
     }
 
     function textDiv() {
@@ -518,7 +518,7 @@
         else msgv = { vi: model.formatTerm(r.term) + ' không chia hết cho ' + model.formatTerm(m) + ': số mũ của x là ' + r.term.x + ', nhỏ hơn ' + m.x + '.', en: model.formatTerm(r.term, 'en') + ' is not divisible by ' + model.formatTerm(m, 'en') + ': its exponent of x is ' + r.term.x + ', less than ' + m.x + '.' };
       }
       say(msgv);
-      if (st.divided === rows.length && !d.exact) ctx.done('divide');
+      if (!st.done.divide && st.divided === rows.length && !d.exact) { st.done.divide = true; ctx.done('divide'); }
     }
 
     /* ---------- render everything ---------- */

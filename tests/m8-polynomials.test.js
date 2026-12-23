@@ -128,6 +128,8 @@ test('evaluate: substitute the numbers; collecting first never changes the value
   assert.equal(m.evaluate([T(1, 2), T(2, 1)], 3, 0), 15, 'x² + 2x at x = 3');
   assert.equal(m.evaluate([T(1, 2), T(2, 1)], 4, 0), 24, 'x² + 2x at x = 4');
   assert.equal(m.evaluate([T(1, 2), T(2, 1, 1), T(-1, 0, 2)], 3, 2), 17, 'x² + 2xy − y² at (3, 2)');
+  assert.equal(m.evaluate([T(1, 2), T(1, 1, 1), T(-1, 0, 2)], 4, 3), 19, 'x² + xy − y² at (4, 3)');
+  assert.equal(m.evaluate([T(1, 2), T(2, 1), T(1)], 3, 0), 16, 'x² + 2x + 1 at x = 3 (the lab task)');
   assert.equal(m.evaluate([T(1, 2), T(-2, 1), T(1)], 3, 0), 4, 'x² − 2x + 1 at x = 3');
   assert.equal(m.evaluate([T(2, 1), T(3, 0, 1)], 10, 5), 35, '2x + 3y at (10, 5)');
   assert.equal(m.evaluate([T(5, 1, 1)], 10, 5), 250, '5xy at (10, 5)');
@@ -410,7 +412,7 @@ test('the lesson has pictures of tiles to measure (sanity)', () => {
   assert.ok(figures.filter((f) => parseTiles(f.svg).length).length >= 7);
 });
 
-test('every figure: x² and y² tiles are squares, and the sides keep x : y = 3.2 : 2.2 (or 3 : 2 when x = 3, y = 2 is written)', () => {
+test('every figure: x² and y² tiles are squares, and the sides keep x : y = 3.2 : 2.2 (or 4 : 3 when x = 4, y = 3 is written)', () => {
   const R = m.RATIO, near = (a, b, msg) => assert.ok(Math.abs(a - b) <= 0.02 * b, msg + ': ' + a + ' vs ' + b);
   figures.forEach((f) => {
     const ts = parseTiles(f.svg), gridded = ts.some((t) => t.cells > 0);
@@ -422,7 +424,7 @@ test('every figure: x² and y² tiles are squares, and the sides keep x : y = 3.
       if (t.cells > 0) {
         // a gridded tile: whole unit squares, count = width cells x height cells, and the grid is exactly the chosen x, y
         assert.equal(t.cells, Math.round(t.w / t.cell) * Math.round(t.h / t.cell), where + ' cells fill the tile');
-        assert.equal(t.cells, { x2: 9, xy: 6, y2: 4 }[t.kind], where + ' cells = value at x = 3, y = 2');
+        assert.equal(t.cells, (/summary\.figure/.test(f.path) ? { x2: 9 } : { x2: 16, xy: 12, y2: 9 })[t.kind], where + ' cells = value at x = 4, y = 3 (summary map: x = 3)');
         return;
       }
       if (gridded && (t.kind === 'x2' || t.kind === 'xy' || t.kind === 'y2')) return;   // mixed figure: its own scale
@@ -454,47 +456,49 @@ test('the shared figure of the three kinds: x² square, xy rectangle, y² square
   assert.ok(Math.abs(a.w / parseTiles(sq).find((t) => t.kind === 'one').w - 3.2) < 0.01, 'x² side is 3.2 units');
 });
 
-test('figure "x = 3, y = 2": x² has 9 cells, xy 6, y² 4', () => {
+test('figure "x = 4, y = 3": x² has 16 cells, xy 12, y² 9', () => {
   const svg = only((s) => { const ts = parseTiles(s); return hasOnly(ts, { x2: 1, xy: 1, y2: 1 }) && ts.every((t) => t.sign === 1 && t.cells > 0); }, 'three gridded tiles');
   const ts = parseTiles(svg);
-  assert.equal(count(svg, /<rect class="cell"/g), 19);
+  assert.equal(count(svg, /<rect class="cell"/g), 16 + 12 + 9);
   const by = Object.fromEntries(ts.map((t) => [t.kind, t]));
-  assert.equal(by.x2.cells, 9); assert.equal(by.xy.cells, 6); assert.equal(by.y2.cells, 4);
+  assert.equal(by.x2.cells, 16); assert.equal(by.xy.cells, 12); assert.equal(by.y2.cells, 9);
   assert.equal(by.x2.w, by.x2.h); assert.equal(by.y2.w, by.y2.h);
-  assert.equal(by.x2.w / by.y2.w, 3 / 2, 'sides 3 and 2');
+  assert.equal(by.x2.w / by.y2.w, 4 / 3, 'sides 4 and 3');
   assert.equal(by.xy.w, by.x2.w); assert.equal(by.xy.h, by.y2.h);
-  KINDS.slice(0, 3).forEach((k) => assert.equal(by[k].cells, m.evaluate([m.tileTerm(tile(k, 1))], 3, 2)));
+  KINDS.slice(0, 3).forEach((k) => assert.equal(by[k].cells, m.evaluate([m.tileTerm(tile(k, 1))], 4, 3)));
+  ['x = 4, y = 3', 'x² = 16', 'xy = 12', 'y² = 9'].forEach((s) => assert.ok(svg.includes('>' + s + '<'), s));
 });
 
-test('figure P = x² + 2xy − y²: 25 cells in all, and P(3, 2) = 17', () => {
-  const svg = only((s) => { const ts = parseTiles(s); return ts.some((t) => t.cells > 0) && nOf(ts, 'xy', 1) === 2 && nOf(ts, 'y2', -1) === 1; }, 'P figure');
+test('figure P = x² + xy − y²: 37 cells in all, and P(4, 3) = 19', () => {
+  const svg = only((s) => { const ts = parseTiles(s); return ts.some((t) => t.cells > 0) && nOf(ts, 'xy', 1) === 1 && nOf(ts, 'y2', -1) === 1; }, 'P figure');
   const ts = parseTiles(svg);
-  assert.equal(ts.length, 4);
-  assert.equal(nOf(ts, 'x2', 1), 1); assert.equal(nOf(ts, 'xy', 1), 2); assert.equal(nOf(ts, 'y2', -1), 1);
-  assert.equal(count(svg, /<rect class="cell"/g), 25);
+  assert.equal(ts.length, 3);
+  assert.equal(nOf(ts, 'x2', 1), 1); assert.equal(nOf(ts, 'xy', 1), 1); assert.equal(nOf(ts, 'y2', -1), 1);
+  assert.equal(count(svg, /<rect class="cell"/g), 37);
   const cellsOf = (sign) => ts.filter((t) => t.sign === sign).reduce((a, t) => a + t.cells, 0);
-  assert.equal(cellsOf(1), 9 + 6 + 6); assert.equal(cellsOf(-1), 4);
-  const P = [T(1, 2), T(2, 1, 1), T(-1, 0, 2)];
-  assert.equal(m.evaluate(P, 3, 2), 17);
-  assert.equal(cellsOf(1) - cellsOf(-1), m.evaluate(P, 3, 2), 'counting squares gives the value');
-  // the model's own picture of the same tiles
-  assert.equal(m.evaluate(m.termsOf(ts.map((t) => tile(t.kind, t.sign))), 3, 2), 17);
-  assert.equal(m.format(m.normalize(m.termsOf(ts.map((t) => tile(t.kind, t.sign))))), 'x² + 2xy ' + MINUS + ' y²');
+  assert.equal(cellsOf(1), 16 + 12); assert.equal(cellsOf(-1), 9);
+  const P = [T(1, 2), T(1, 1, 1), T(-1, 0, 2)];
+  assert.equal(m.evaluate(P, 4, 3), 19);
+  assert.equal(cellsOf(1) - cellsOf(-1), m.evaluate(P, 4, 3), 'counting squares gives the value');
+  assert.equal(m.evaluate(m.termsOf(ts.map((t) => tile(t.kind, t.sign))), 4, 3), 19);
+  const shown = m.format(m.normalize(m.termsOf(ts.map((t) => tile(t.kind, t.sign)))));
+  assert.equal(shown, 'x² + xy ' + MINUS + ' y²'); assert.ok(svg.includes('P = ' + shown));
+  assert.equal(count(svg, />\+<\/text>/g), 2, 'a red tile is already negative, so the tiles are added'); assert.equal(count(svg, />−<\/text>/g), 0);
+  assert.ok(svg.includes('P = 16 + 12 − 9 = 19'));
 });
 
-test('figure 2x² + 3x² = 5x²: 10 positive x² tiles (2 + 3, then 5 in a row twice)', () => {
-  const svg = only((s) => { const ts = parseTiles(s); return hasOnly(ts, { x2: 10 }) && ts.every((t) => t.sign === 1); }, '10 x² tiles');
+test('figure 3x² + 4x² = 7x²: 14 positive x² tiles (3 + 4, then 7 in a row twice)', () => {
+  const svg = only((s) => { const ts = parseTiles(s); return hasOnly(ts, { x2: 14 }) && ts.every((t) => t.sign === 1); }, '14 x² tiles');
   const ts = parseTiles(svg);
-  assert.equal(ts.length, 10);
-  assert.equal(nOf(ts, 'x2', 1), 10); assert.equal(nOf(ts, 'x2', -1), 0);
+  assert.equal(ts.length, 14);
+  assert.equal(nOf(ts, 'x2', 1), 14); assert.equal(nOf(ts, 'x2', -1), 0);
   ts.forEach((t) => assert.equal(t.w, t.h, 'square'));
   assert.equal(new Set(ts.map((t) => t.w)).size, 1, 'all the same size');
-  // top: 2 and 3 (5 tiles), bottom: 5 tiles
   const rows = {};
   ts.forEach((t) => { const k = Math.round(t.y); rows[k] = (rows[k] || 0) + 1; });
-  same(Object.values(rows).sort(), [5, 5]);
-  assert.equal(m.degree([T(2, 2), T(3, 2)]), 2);
-  assert.equal(m.format(m.normalize([T(2, 2), T(3, 2)])), '5x²');
+  same(Object.values(rows).sort(), [7, 7]);
+  assert.equal(m.degree([T(3, 2), T(4, 2)]), 2);
+  assert.equal(m.format(m.normalize([T(3, 2), T(4, 2)])), '7x²');
 });
 
 test('figure 5xy − 2xy = 3xy: 5 positive xy tiles and 2 red ones', () => {
@@ -538,31 +542,31 @@ test('figure "collect": x² + 2x + 2x² − x + 1 is 7 tiles, becomes 3 x² + 1 
   assert.equal(a.w, b.w); assert.equal(a.h, b.h);
 });
 
-test('figure with money: 2 notes of x, 3 notes of y (hook); 10 notes of 10 000 for 2 + 3 + 5 (like terms)', () => {
+test('figure with money: 3 notes of x, 6 notes of y (hook); 14 notes of 10 000 for 3 + 4 + 7 (like terms)', () => {
   const hook = steps.hook.figure.svg;
-  assert.equal(notes(hook, 'nx'), 2); assert.equal(notes(hook, 'ny'), 3); assert.equal(notes(hook, 'n10'), 0);
-  assert.equal(count(hook, /<rect class="note /g), 5);
-  const t = m.normalize([T(2, 1), T(3, 0, 1)]);
-  assert.equal(t.length, 2, '2x + 3y cannot be gathered');
-  assert.equal(t.map((x) => x.c).join(), '2,3');
-  assert.equal(m.evaluate([T(2, 1), T(3, 0, 1)], 10, 5), 35); assert.equal(m.evaluate([T(5, 1, 1)], 10, 5), 250);
-  assert.notEqual(m.evaluate([T(2, 1), T(3, 0, 1)], 10, 5), m.evaluate([T(5, 1, 1)], 10, 5), 'so 2x + 3y is not 5xy');
-  // same-value notes gather: 2 + 3 = 5 notes of the same sort; the figure draws 2, 3 and the 5 gathered ones (10 in all)
+  assert.equal(notes(hook, 'nx'), 3); assert.equal(notes(hook, 'ny'), 6); assert.equal(notes(hook, 'n10'), 0);
+  assert.equal(count(hook, /<rect class="note /g), 9);
+  const t = m.normalize([T(3, 1), T(6, 0, 1)]);
+  assert.equal(t.length, 2, '3x + 6y cannot be gathered');
+  assert.equal(t.map((x) => x.c).join(), '3,6');
+  assert.equal(m.evaluate([T(3, 1), T(6, 0, 1)], 20, 10), 120); assert.equal(m.evaluate([T(9, 1, 1)], 20, 10), 1800);
+  assert.notEqual(m.evaluate([T(3, 1), T(6, 0, 1)], 20, 10), m.evaluate([T(9, 1, 1)], 20, 10), 'so 3x + 6y is not 9xy');
+  // same-value notes gather: 3 + 4 = 7 notes of the same sort; the figure draws 3, 4 and the 7 gathered ones (14 in all)
   const bank = only((s) => notes(s, 'n10') > 0, 'figure of 10 000 notes');
-  assert.equal(notes(bank, 'n10'), 10);
+  assert.equal(notes(bank, 'n10'), 14);
   assert.equal(notes(bank, 'nx') + notes(bank, 'ny'), 0);
-  assert.equal(10, 2 + 3 + 5);
+  assert.equal(14, 3 + 4 + 7);
 });
 
-test('figure of degrees x²y + 3xy − 4: three degree circles 3, 2, 0 and the highest is 3', () => {
+test('figure of degrees x⁵y + 3x²y − 7: three degree circles 6, 3, 0 and the highest is 6', () => {
   const svg = only((s) => count(s, /<circle class="deg"/g) > 0, 'degree circles');
   assert.equal(count(svg, /<circle class="deg"/g), 3);
-  const P = [T(1, 2, 1), T(3, 1, 1), T(-4)];
-  same(P.map(m.monoDegree), [3, 2, 0]);
-  assert.equal(m.degree(P), 3);
-  ['3', '2', '0'].forEach((d) => assert.ok(new RegExp('>' + d + '</text>').test(svg), 'the number ' + d + ' is written'));
-  assert.equal(P.map(m.monoDegree).reduce((a, b) => a + b, 0), 5, 'the wrong answer would be the sum 5');
-  assert.notEqual(m.degree(P), 5);
+  const P = [T(1, 5, 1), T(3, 2, 1), T(-7)];
+  same(P.map(m.monoDegree), [6, 3, 0]);
+  assert.equal(m.degree(P), 6);
+  ['6', '3', '0'].forEach((d) => assert.ok(new RegExp('>' + d + '</text>').test(svg), 'the number ' + d + ' is written'));
+  assert.equal(P.map(m.monoDegree).reduce((a, b) => a + b, 0), 9, 'the wrong answer would be the sum 9');
+  assert.notEqual(m.degree(P), 9);
 });
 
 test('figure of the room (a-area): 36 px per metre, x = 4: room 144 x 144, hallway 72 x 144 next to it', () => {
@@ -582,7 +586,7 @@ test('figure of the room (a-area): 36 px per metre, x = 4: room 144 x 144, hallw
   assert.equal((room.w * room.h + hall.w * hall.h) / S, m.evaluate([T(1, 2), T(2, 1)], 4, 0), 'the whole floor = x² + 2x at x = 4');
 });
 
-test('figure Q = 4x² + 3x − 4x² − 2x = x, Q(7) = 7 and the summary values x = 3: 9 + 6 = 15', () => {
+test('figure Q = 4x² + 3x − 4x² − 2x = x, Q(7) = 7 and the summary values x = 3: 9 + 12 = 21', () => {
   const Q = [T(4, 2), T(3, 1), T(-4, 2), T(-2, 1)];
   same(m.normalize(Q), [T(1, 1)]);
   assert.equal(m.format(m.normalize(Q)), 'x');
@@ -591,20 +595,20 @@ test('figure Q = 4x² + 3x − 4x² − 2x = x, Q(7) = 7 and the summary values 
   const svg = only((s) => /Q = 7/.test(s), 'figure of Q');
   assert.match(svg, /Q = x/);
   assert.equal(m.degree(Q), 1);
-  assert.equal(m.evaluate([T(1, 2), T(2, 1)], 3, 0), 9 + 6);
+  assert.equal(m.evaluate([T(1, 2), T(4, 1)], 3, 0), 9 + 12);
+  assert.ok(steps.summary.figure.svg.includes('x²+4x = 9+12') && steps.review.cards.find((c) => c.id === 'value').back.vi.includes('9 + 12 = 21'));
 });
 
 /* ================= 3. answers, from the model ================= */
-test('c-degree: the degree of −5xy³ is 4', () => {
+test('c-degree: the degree of −9x⁴y³ is 7', () => {
   const q = checkOf('c-degree');
   assert.equal(q.type, 'mcq');
-  const want = m.monoDegree(T(-5, 1, 3));
-  assert.equal(want, 4);
+  const want = m.monoDegree(T(-9, 4, 3));
+  assert.equal(want, 7);
   assert.equal(num(correctOption(q).text.vi), want); assert.equal(num(correctOption(q).text.en), want);
-  // the wrong options are the lesson's named mistakes: forgetting x (3) and taking the coefficient (−5)
   const shown = q.options.map((o) => num(o.text.vi)).sort((a, b) => a - b);
-  same(shown, [-5, 3, 4]);
-  assert.equal(3, 3, 'only the exponent of y'); assert.notEqual(want, 3); assert.notEqual(want, -5);
+  same(shown, [-9, 4, 7]);
+  assert.notEqual(want, 4); assert.notEqual(want, -9);
 });
 
 test('c-poly-degree: x²y + 3xy − x²y has degree 2 (collect first); 3 and 8 are the two mistakes', () => {
@@ -691,27 +695,28 @@ test('a-frame: perimeter of a 2x by y rectangle is 4x + 2y', () => {
   assert.equal(m.evaluate(per, 5, 3), 2 * (2 * 5 + 3));
 });
 
-test('hook: 2x + 3y is not 5xy (answer index 1 of 3); the counter-example x = 10, y = 5 gives 35 and 250', () => {
+test('hook: 3x + 6y is not 9xy (answer index 1 of 3); the counter-example x = 20, y = 10 gives 120 and 1 800', () => {
   const h = steps.hook;
   assert.equal(h.options.length, 3);
   assert.equal(h.answer, 1);
-  assert.equal(m.alike(T(2, 1), T(3, 0, 1)), false, '2x and 3y are not like terms');
-  const left = m.evaluate([T(2, 1), T(3, 0, 1)], 10, 5), right = m.evaluate([T(5, 1, 1)], 10, 5);
-  assert.equal(left, 35); assert.equal(right, 250);
+  assert.equal(m.alike(T(3, 1), T(6, 0, 1)), false, '3x and 6y are not like terms');
+  const left = m.evaluate([T(3, 1), T(6, 0, 1)], 20, 10), right = m.evaluate([T(9, 1, 1)], 20, 10);
+  assert.equal(left, 120); assert.equal(right, 1800);
   assert.notEqual(left, right);
   const card = steps.review.cards.find((c) => c.id === 'myth-5xy');
-  assert.ok(card.back.vi.includes(String(left)) && card.back.vi.includes(String(right)), 'Vietnamese card shows 35 and 250');
-  assert.ok(card.back.en.includes(String(left)) && card.back.en.includes(String(right)), 'English card shows 35 and 250');
-  // 2x + 3y = 5xy is true only for a few special pairs, so one counter-example is enough
+  const myth = blocks.find((b) => b.type === 'callout' && b.text.vi.includes('3x + 6y = 9xy')).text;
+  [['card', card.back], ['hook', h.reveal], ['callout', myth]].forEach(([n, s]) => ['vi', 'en'].forEach((l) => {
+    assert.ok(s[l].includes('x = 20, y = 10') && s[l].includes(String(left)) && s[l].includes('1 800'), n + ' (' + l + ') shows 120 and 1 800');
+  }));
   let equalCount = 0;
-  for (let x = -6; x <= 6; x++) for (let y = -6; y <= 6; y++) if (m.evaluate([T(2, 1), T(3, 0, 1)], x, y) === m.evaluate([T(5, 1, 1)], x, y)) equalCount++;
+  for (let x = -6; x <= 6; x++) for (let y = -6; y <= 6; y++) if (m.evaluate([T(3, 1), T(6, 0, 1)], x, y) === m.evaluate([T(9, 1, 1)], x, y)) equalCount++;
   assert.ok(equalCount < 169 / 4, 'equal only for a few pairs, not an identity (' + equalCount + ' of 169)');
 });
 
-test('review: like terms need the same variable part: x²y and xy² are not alike (x = 2, y = 1 gives 4 and 2)', () => {
+test('review: like terms need the same variable part: x²y and xy² are not alike (x = 3, y = 2 gives 18 and 12)', () => {
   assert.equal(m.alike(T(1, 2, 1), T(1, 1, 2)), false);
-  assert.equal(m.evaluate([T(1, 2, 1)], 2, 1), 4); assert.equal(m.evaluate([T(1, 1, 2)], 2, 1), 2);
-  const fig = only((s) => /2·2·1 = 4/.test(s) && /2·1·1 = 2/.test(s), 'x²y and xy² figure');
+  assert.equal(m.evaluate([T(1, 2, 1)], 3, 2), 18); assert.equal(m.evaluate([T(1, 1, 2)], 3, 2), 12);
+  const fig = only((s) => /3·3·2 = 18/.test(s) && /3·2·2 = 12/.test(s), 'x²y and xy² figure');
   assert.ok(fig.length > 0);
   const c = steps.review.cards.find((c) => c.id === 'constant');
   assert.equal(m.degree([T(7)]), 0); assert.equal(m.degree([T(0)]), null);
@@ -740,7 +745,7 @@ test('every multiple-choice question of the lesson has exactly one correct optio
 
 /* ================= nguồn mở đợt 3 (nhóm N) ================= */
 test('nguồn mở đợt 3: m8-poly-whatif-change-coef — (x² + 3x) + 2x² = 3x² + 3x, degree 2; tiles 3 x² and 3 x, answer hidden', () => {
-  assert.ok(lesson.version >= 5);
+  assert.equal(lesson.version, 6);
   const q = qOf('m8-poly-whatif-change-coef');
   assert.ok(q && q.kind === 'what-if' && q.type === 'mcq');
   const pq = steps.practice.questions;
@@ -759,4 +764,338 @@ test('nguồn mở đợt 3: m8-poly-whatif-change-coef — (x² + 3x) + 2x² = 
     if (/class="en"/.test(t[1])) return;
     assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 18, t[0]);
   });
+});
+
+/* ================= Luật 91: đo MỌI hình của bài và các trạng thái chính của thí nghiệm, ở ba chế độ VI, EN, VI + EN =================
+ * Chữ rộng 0,55 x cỡ x số kí tự (hoặc textLength); khung rộng <= 400; chữ VI >= 21, chữ EN và chữ dùng chung >= 18; cách bốn mép 2 px;
+ * <g transform> được cộng độ dời; chữ giống nhau ở hai tiếng không được mang lớp vi / en; hai nhãn không đè nhau; không nét vẽ hay
+ * cạnh khung nào chạy qua chữ (trừ chữ có viền trắng). Ở chế độ EN dòng tiếng Anh nhảy lên chỗ dòng tiếng Việt, đúng như js/svg.js. */
+const mul91 = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+function points91(d) {   // M L H V Q C Z, absolute and relative, a point every 2 px
+  const out = [], tk = d.match(/[a-zA-Z]|-?\d*\.?\d+/g) || [];
+  let i = 0, c = '', x = 0, y = 0, sx = 0, sy = 0, sub = [];
+  const n = () => { const v = +tk[i++]; assert.ok(Number.isFinite(v), 'path number in ' + d); return v; };
+  const go = (f, len) => { const k = Math.max(2, Math.ceil(len / 2)); for (let j = 1; j <= k; j++) sub.push(f(j / k)); };
+  const lineTo = (a, b) => { const p = x, q = y; go((t) => [p + (a - p) * t, q + (b - q) * t], Math.hypot(a - p, b - q)); x = a; y = b; };
+  while (i < tk.length) {
+    if (/[a-zA-Z]/.test(tk[i])) c = tk[i++];
+    const rel = c === c.toLowerCase(), ox = rel ? x : 0, oy = rel ? y : 0, C = c.toUpperCase();
+    if (C === 'M') { if (sub.length > 1) out.push(sub); x = ox + n(); y = oy + n(); sx = x; sy = y; sub = [[x, y]]; c = rel ? 'l' : 'L'; }
+    else if (C === 'L') lineTo(ox + n(), oy + n());
+    else if (C === 'H') lineTo(ox + n(), y);
+    else if (C === 'V') lineTo(x, oy + n());
+    else if (C === 'Z') { lineTo(sx, sy); c = ''; }
+    else if (C === 'Q' || C === 'C') {
+      const p = [[x, y]]; for (let j = 0; j < (C === 'Q' ? 2 : 3); j++) p.push([ox + n(), oy + n()]);
+      const at = (t) => { let r = p; while (r.length > 1) r = r.slice(1).map((b, j) => [r[j][0] + (b[0] - r[j][0]) * t, r[j][1] + (b[1] - r[j][1]) * t]); return r[0]; };
+      go(at, p.slice(1).reduce((s, b, j) => s + Math.hypot(b[0] - p[j][0], b[1] - p[j][1]), 0)); [x, y] = p[p.length - 1];
+    } else assert.fail('path command ' + c + ' is not measured: ' + d);
+  }
+  if (sub.length > 1) out.push(sub);
+  return out;
+}
+const inside91 = (p, poly) => { let on = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) on = !on; } return on; };
+const attr91 = (tag, k) => { const x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; };
+function checkSvgRule91(svg, label) {
+  const errs = [], bad = (s) => { const e = label + ': ' + s; if (!errs.includes(e)) errs.push(e); };
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!vb) return [label + ': missing viewBox'];
+  const W = +vb[1], H = +vb[2];
+  if (W > 400) bad('viewBox width ' + W + ' > 400');
+  const num = (tag, k, d) => { const v = parseFloat(attr91(tag, k)); return Number.isNaN(v) ? d : v; };
+  const shift = (m, tag) => {
+    for (const t of (attr91(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number), a = v[0] * Math.PI / 180;
+      if (t[1] === 'translate') m = mul91(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul91(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') m = mul91(mul91(mul91(m, [1, 0, 0, 1, v[1] || 0, v[2] || 0]), [Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 0, 0]), [1, 0, 0, 1, -(v[1] || 0), -(v[2] || 0)]);
+      else bad('transform ' + t[0] + ' is not measured');
+    }
+    return m;
+  };
+  const texts = [], shapes = [], stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }];
+  let biId = 0, order = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<text\b([^>]*)>([\s\S]*?)<\/text>|<(rect|circle|ellipse|line|path|polygon|polyline)\b([^>]*?)\/?>/g)) {
+    const top = stack[stack.length - 1]; order++;
+    if (tok[0] === '</g>') { stack.pop(); if (!stack.length) return errs.concat(label + ': extra </g>'); }
+    else if (tok[1] !== undefined) stack.push({ m: shift(top.m, tok[1]), bi: /class="bi-svg/.test(tok[1]) ? ++biId : top.bi });
+    else if (tok[4] !== undefined) {
+      const a = tok[5], m = shift(top.m, a), g = (k, d) => num(a, k, d || 0), stroke = attr91(a, 'stroke');
+      let subs;
+      if (tok[4] === 'rect') {
+        const x = g('x'), y = g('y'), w = g('width'), h = g('height');
+        if (w >= W - 1 && h >= H - 1) continue;   // the card itself
+        subs = points91('M' + x + ',' + y + ' L' + (x + w) + ',' + y + ' L' + (x + w) + ',' + (y + h) + ' L' + x + ',' + (y + h) + ' Z');
+      } else if (tok[4] === 'line') subs = points91('M' + g('x1') + ',' + g('y1') + ' L' + g('x2') + ',' + g('y2'));
+      else if (tok[4] === 'path') subs = points91(attr91(a, 'd'));
+      else if (tok[4] === 'polygon' || tok[4] === 'polyline') subs = points91('M' + attr91(a, 'points').trim() + (tok[4] === 'polygon' ? ' Z' : ''));
+      else { const rx = g('rx', g('r')), ry = g('ry', g('r')); subs = [Array.from({ length: 145 }, (_, i) => [g('cx') + rx * Math.cos(i * Math.PI / 72), g('cy') + ry * Math.sin(i * Math.PI / 72)])]; }
+      subs = subs.map((s) => s.map((p) => [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]]));
+      const off = subs.flat().find((p) => p[0] < -1 || p[0] > W + 1 || p[1] < -1 || p[1] > H + 1);
+      if (off) bad('drawing leaves the canvas at ' + off.map(Math.round));
+      const fill = attr91(a, 'fill') || (tok[4] === 'line' ? 'none' : '#000000');
+      const poly = subs.map((s) => [Math.min(...s.map((p) => p[0])), Math.max(...s.map((p) => p[0])), Math.min(...s.map((p) => p[1])), Math.max(...s.map((p) => p[1]))]);
+      shapes.push({ order, subs, poly, drawn: (stroke && stroke !== 'none') || fill !== 'none', solid: fill !== 'none' && num(a, 'opacity', 1) === 1 && num(a, 'fill-opacity', 1) === 1 });
+    } else {
+      const a = tok[2], m = shift(top.m, a), k = m[0], txt = tok[3].replace(/<tspan(?![^>]*(?:\s(?:x|y|dx|dy|font-size)=))[^>]*>|<\/tspan>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (!txt) continue;
+      if (/<tspan/.test(txt)) { bad('tspan that moves is not measured "' + txt + '"'); continue; }
+      if (Math.abs(m[1]) > 1e-9 || Math.abs(m[2]) > 1e-9 || !(k > 0) || Math.abs(k - m[3]) > 1e-9) { bad('text in a turned group "' + txt + '"'); continue; }
+      const cls = (attr91(a, 'class') || '').split(' '), fs = k * num(a, 'font-size', 0), w = k * num(a, 'textLength', txt.length * 0.55 * fs / k);
+      const x = m[4] + k * num(a, 'x', 0), anchor = attr91(a, 'text-anchor') || 'start', l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+      texts.push({ order, txt, fs, l, r: l + w, y: m[5] + k * num(a, 'y', 0), vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi, rim: /paint-order="stroke"/.test(a), struck: num(a, 'opacity', 1) === 0.6 });   // 0.6 = a removed tile, crossed out on purpose
+    }
+  }
+  if (stack.length !== 1) bad('missing </g>');
+  for (let id = 1; id <= biId; id++) {
+    const all = texts.filter((t) => t.bi === id), v = all.filter((t) => t.vi).pop(), e = all.find((t) => t.en);
+    if (!all.length) continue;
+    if (!(v && e) && all.some((t) => t.vi || t.en)) bad('one language is missing for "' + all[0].txt + '"');
+    if (v && e && v.txt === e.txt) bad('same words, needs no class "' + v.txt + '"');
+    if (v && e) { e.enY = v.y; if (e.y - v.y < v.fs * 1.15 - 0.1) bad('VI-EN gap ' + (e.y - v.y) + ' "' + e.txt + '"'); }
+  }
+  texts.forEach((t) => {
+    if (t.fs < (t.vi ? 21 : 18) - 1e-6) bad('font-size ' + t.fs + ' "' + t.txt + '"');
+    if ((t.vi || t.en) && !t.bi) bad('vi/en class outside bi-svg "' + t.txt + '"');
+    if (!t.vi && !t.en && /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]|[a-z]{3}|\d,\d/i.test(t.txt)) bad('words without vi/en class "' + t.txt + '"');
+  });
+  for (const mode of ['vi', 'en', 'both']) {
+    const on = texts.filter((t) => mode === 'both' || (mode === 'vi' ? !t.en : !t.vi)).map((t) => {
+      const y = mode === 'en' && t.enY !== undefined ? t.enY : t.y;
+      return Object.assign({}, t, { y, t: y - 0.78 * t.fs, b: y + 0.2 * t.fs });
+    });
+    on.forEach((t, i) => {
+      const name = ' (' + mode + ') "' + t.txt + '"';
+      if (t.l < 2) bad('left edge' + name); if (t.r > W - 2) bad('right edge' + name);
+      if (t.t < 2) bad('top edge' + name); if (t.b > H - 2) bad('bottom edge' + name);
+      on.slice(i + 1).forEach((u) => { if (Math.min(t.r, u.r) - Math.max(t.l, u.l) > 1 && Math.min(t.b, u.b) - Math.max(t.t, u.t) > 1) bad('labels overlap' + name + ' x "' + u.txt + '"'); });
+      if (!t.rim && !t.struck) shapes.forEach((s) => { if (s.drawn) s.subs.forEach((sub, si) => {
+        const q = s.poly[si]; if (q[0] > t.r || q[1] < t.l || q[2] > t.b || q[3] < t.t) return;
+        const hit = sub.find((p) => p[0] > t.l + 0.5 && p[0] < t.r - 0.5 && p[1] > t.y - 0.72 * t.fs && p[1] < t.y + 0.05 * t.fs &&
+          !shapes.some((c) => c.order > s.order && c.order < t.order && c.solid && c.subs.some((z) => inside91(p, z))));
+        if (hit) bad('a stroke runs through' + name + ' at ' + hit.map(Math.round));
+      }); });
+    });
+  }
+  return errs;
+}
+/** One failing picture per kind of defect, and good pictures that must pass. */
+function rule91Negatives() {
+  const svg = (inner, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>';
+  const text = (x, y, s, extra) => '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="21">' + s + '</text>';
+  const pair = (enSize, enY, vi, en, viSize) => '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="' + (viSize || 21) + '">' + (vi || 'Nước') + '</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">' + (en || 'Water') + '</text></g>';
+  const good = (s) => assert.deepEqual(checkSvgRule91(s, 'pos'), []);
+  good(svg('<rect x="10" y="12" width="190" height="95" fill="#fff" stroke="#000"/><g transform="translate(0 10)">' + pair(18, 65) + '</g>'));
+  good(svg('<line x1="10" y1="50" x2="390" y2="50"/>' + text(200, 56, '18', 'text-anchor="middle" paint-order="stroke"')));
+  good(svg('<g transform="translate(300 0)">' + text(20, 56, '3x²') + '</g><g class="bi-svg">' + text(200, 56, '95%') + '</g>'));
+  const bad = (s, re) => { const e = checkSvgRule91(s, 'neg'); assert.ok(e.some((x) => re.test(x)), re + ' not caught, got ' + JSON.stringify(e)); };
+  bad(svg(text(200, 56, '1234'), 480), /width 480/);
+  bad(svg(text(390, 56, '1234')), /right edge/);
+  bad(svg(text(12, 56, '1234')), /left edge/);
+  bad(svg(text(200, 14, '1234')), /top edge/);
+  bad(svg(text(200, 117, '1234')), /bottom edge/);
+  bad(svg('<g transform="translate(180 0)"><g transform="translate(190 0)">' + text(5, 56, '1234', 'text-anchor="start"') + '</g></g>'), /right edge/);
+  bad(svg('<g transform="translate(0 -40)">' + text(200, 50, '1234') + '</g>'), /top edge/);
+  bad(svg(pair(18, 65, 0, 'A very long English label that cannot fit')), /left edge \(en\)/);
+  bad(svg(pair(18, 65, 0, 0, 20)), /font-size 20/);
+  bad(svg(pair(17, 65)), /font-size 17/);
+  bad(svg('<g transform="scale(0.8)">' + text(200, 56, '1234') + '</g>'), /font-size/);
+  bad(svg(pair(18, 60)), /VI-EN gap/);
+  bad(svg('<g class="bi-svg"><text class="vi" x="200" y="40" text-anchor="middle" font-size="21">95%</text></g>'), /one language is missing/);
+  bad(svg(pair(18, 65, '95%', '95%')), /same words/);
+  bad(svg(text(200, 56, 'Mưa')), /words without vi\/en class/);
+  bad(svg(text(200, 56, '1234') + text(220, 62, '5678')), /labels overlap \(vi\)/);
+  bad(svg(pair(18, 65) + '<g class="bi-svg"><text class="vi" x="110" y="66" text-anchor="middle" font-size="21">Đất</text><text class="en" x="110" y="100" text-anchor="middle" font-size="18">Soil</text></g>'), /labels overlap \(both\)/);
+  bad(svg('<line x1="10" y1="50" x2="390" y2="50" stroke="#000"/>' + text(200, 56, '1234')), /stroke runs through/);
+  bad(svg('<rect x="190" y="20" width="100" height="60" fill="none" stroke="#000"/>' + text(200, 56, '1234')), /stroke runs through/);
+  bad(svg('<circle cx="200" cy="80" r="30" fill="#ffffff" stroke="#000"/>' + text(200, 56, '1234')), /stroke runs through/);
+  bad(svg('<circle cx="390" cy="60" r="30" fill="#fff"/>'), /leaves the canvas/);
+}
+
+/* ================= a small DOM, enough to mount the real widget and press its real buttons ================= */
+function mountWidget(name, lessonId) {
+  function Node(tag) { this.tag = tag; this.childNodes = []; this.attrs = {}; this.on = {}; this.style = {}; this.className = ''; this.hidden = false; this.raw = null; }
+  Node.prototype = {
+    get firstChild() { return this.childNodes[0] || null; },
+    get textContent() { return this.childNodes.map((c) => (typeof c === 'string' ? c : c.textContent)).join(''); },
+    set textContent(v) { this.childNodes = [String(v)]; },
+    get innerHTML() { return this.raw === null ? this.childNodes.map((c) => (typeof c === 'string' ? c.replace(/&/g, '&amp;').replace(/</g, '&lt;') : c.html())).join('') : this.raw; },
+    set innerHTML(v) { this.raw = String(v); },
+    setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'disabled') this.disabled = true; }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }, removeAttribute(k) { delete this.attrs[k]; },
+    appendChild(c) { this.childNodes.push(c); return c; }, removeChild(c) { this.childNodes.splice(this.childNodes.indexOf(c), 1); return c; },
+    addEventListener(e, f) { (this.on[e] = this.on[e] || []).push(f); },
+    html() { return '<' + this.tag + Object.keys(this.attrs).map((k) => ' ' + k + '="' + this.attrs[k].replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"').join('') + '>' + this.innerHTML + '</' + this.tag + '>'; },
+    all(f, out = []) { if (f(this)) out.push(this); this.childNodes.forEach((c) => { if (c.all) c.all(f, out); }); return out; }
+  };
+  const doc = { createElement: (t) => new Node(t), createElementNS: (ns, t) => new Node(t), createTextNode: (s) => String(s) };
+  const e = load({ lessons: [lessonId] });
+  e.ctx.document = doc; e.run('js/svg.js');
+  const add = (n, kids) => { [].concat(kids === undefined || kids === null ? [] : kids).forEach((c) => { if (Array.isArray(c)) add(n, c); else if (c !== null && c !== undefined && c !== false) n.appendChild(c); }); return n; };
+  e.KL.ui = {
+    h: (spec, attrs, kids) => {
+      const parts = spec.split('.'), n = new Node(parts[0] || 'div'); n.className = parts.slice(1).join(' ');
+      Object.entries(attrs || {}).forEach(([k, v]) => {
+        if (v === null || v === undefined || v === false) return;
+        if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v); else if (k === 'text') n.textContent = v; else n.setAttribute(k, v === true ? '' : v);
+      });
+      return add(n, kids);
+    },
+    bi: (b, tag, cls) => {
+      const n = new Node(tag || 'span'); n.className = cls || '';
+      ['vi', 'en'].forEach((l) => { const s = new Node('span'); s.lang = l; s.textContent = typeof b === 'string' ? b : b[l]; n.appendChild(s); });
+      return n;
+    },
+    clear: (n) => { n.childNodes = []; return n; }, addStyle: () => {}
+  };
+  const host = new Node('div'), calls = [];
+  e.KL.widgets[name](host, { done: (id) => calls.push(id) });
+  const role = (r) => host.all((n) => n.attrs['data-role'] === r);
+  const press = (n, what) => { assert.ok(n, 'button ' + what); assert.ok(!n.disabled, what + ' is switched on'); assert.ok(!n.hidden, what + ' is visible'); n.on.click.forEach((f) => f({})); };
+  return {
+    calls, host, role,
+    tap: (r, times) => { for (let i = 0; i < (times || 1); i++) press(role(r)[0], r); },
+    pick: (r, v) => press(role(r)[0].all((n) => n.attrs['data-value'] === String(v))[0], r + ' = ' + v),
+    press: (f, what) => press(host.all((n) => n.on.click && f(n))[0], what),
+    text: (r, lang) => role(r)[0].all((n) => n.lang === lang).map((n) => n.textContent).join(' | '),
+    svgs: () => host.all((n) => n.tag === 'svg' && n.style.display !== 'none').map((n) => n.html())
+  };
+}
+
+test('Luật 91: mọi hình của bài đạt khung, cỡ chữ, bốn mép, không đè chữ, không đè nét', () => {
+  const seen = new Set(), errs = [];
+  figures.forEach((f) => { if (!seen.has(f.svg)) { seen.add(f.svg); errs.push(...checkSvgRule91(f.svg, f.path)); } });
+  assert.ok(seen.size >= 22, 'figures measured: ' + seen.size);
+  assert.deepEqual(errs, []);
+});
+test('Luật 91: bộ đo bắt được từng loại lỗi', rule91Negatives);
+test('Luật 91: thẻ 10 000 đồng: chữ nằm lọt trong khung trong của tờ tiền (nếu có khung trong)', () => {
+  const bank = only((s) => notes(s, 'n10') > 0, 'figure of 10 000 notes');
+  assert.equal(count(bank, /<rect class="note n10"[^>]*>/g), count(bank, />10 000<\/text>/g));
+});
+
+/* ================= the lab: every task can be done by following its own words, and only so ================= */
+const NAME = 'm8-polynomials/tile-board', TASKS = ['not-like', 'zero-pair', 'degree', 'value'];
+const taskText = (id, lang) => steps.explore.tasks.find((t) => t.id === id).text[lang];
+/** "3 thẻ x và 6 thẻ y" / "3 x tiles and 6 y tiles" -> [['x', 3], ['y', 6]] */
+function tilesInTask(lang) {
+  const s = taskText('not-like', lang);
+  return [...s.matchAll(lang === 'vi' ? /(\d+) thẻ ([xy])(?!²)/g : /(\d+) ([xy]) tiles/g)].map((g) => [g[2], +g[1]]);
+}
+/** "x² + 2x + 1" as written in the task -> { x2: 1, x: 2, one: 1 } */
+function polyInTask(lang) {
+  const g = taskText('value', lang).match(/x² \+ (\d+)x \+ (\d+)/), x = taskText('value', lang).match(/x = (\d+)/);
+  assert.ok(g && x, 'polynomial and x in the ' + lang + ' task');
+  return { text: g[0], x2: 1, x: +g[1], one: +g[2], xv: +x[1] };
+}
+const kind = (w, k, n) => { for (let i = 0; i < (n || 1); i++) w.press((b) => b.attrs['data-role'] === 'add' && b.attrs['data-kind'] === k, 'tile ' + k); };
+
+test('lab: the tasks are the four the code knows, and nothing is done on opening', () => {
+  same(steps.explore.tasks.map((t) => t.id), TASKS);
+  const w = mountWidget(NAME, 'm8-polynomials');
+  assert.deepEqual(w.calls, []);
+  w.tap('collapse'); w.pick('xval', 3); w.pick('yval', 2); w.tap('clear');
+  assert.deepEqual(w.calls, [], 'an empty board does nothing');
+});
+for (const lang of ['vi', 'en']) test('lab: following the ' + lang + ' task text reaches each task exactly once', () => {
+  const w = mountWidget(NAME, 'm8-polynomials'), want = tilesInTask(lang);
+  same(want, [['x', 3], ['y', 6]], 'numbers in the task');
+  want.forEach(([k, n]) => kind(w, k, n));
+  assert.deepEqual(w.calls, [], 'not before pressing Collect');
+  w.tap('collapse'); assert.deepEqual(w.calls, ['not-like']);
+  assert.ok(w.text('readout', lang).includes('3x + 6y'), 'the tiles stay apart');
+  w.tap('clear'); kind(w, 'x2'); w.pick('sign', -1); kind(w, 'x2');
+  assert.deepEqual(w.calls, ['not-like']);
+  w.tap('collapse'); assert.deepEqual(w.calls, ['not-like', 'zero-pair']);
+  w.tap('clear'); kind(w, 'x2'); w.pick('sign', 1); kind(w, 'x2'); kind(w, 'x');
+  w.tap('collapse'); assert.deepEqual(w.calls, ['not-like', 'zero-pair', 'degree']);
+  const p = polyInTask(lang);
+  w.tap('clear'); kind(w, 'x2', p.x2); kind(w, 'x', p.x); kind(w, 'one', p.one);
+  assert.equal(w.calls.length, 3, 'the value task still needs x = 3');
+  w.pick('xval', p.xv); assert.deepEqual(w.calls, TASKS);
+  assert.equal(p.xv ** 2 + p.x * p.xv + p.one, 16);
+  assert.ok(w.text('readout', lang).includes('16'), 'the value is shown');
+  w.tap('collapse'); w.pick('xval', 1); w.pick('xval', 3); w.tap('clear'); want.forEach(([k, n]) => kind(w, k, n)); w.tap('collapse');
+  assert.deepEqual(w.calls, TASKS, 'each task is reported once');
+});
+test('lab: a wrong board does not finish a task', () => {
+  const run = (f) => { const w = mountWidget(NAME, 'm8-polynomials'); f(w); return w.calls; };
+  assert.deepEqual(run((w) => { kind(w, 'x', 2); kind(w, 'y', 3); w.tap('collapse'); }), [], '2 x tiles and 3 y tiles');
+  assert.deepEqual(run((w) => { kind(w, 'x', 6); kind(w, 'y', 3); w.tap('collapse'); }), [], '6 x tiles and 3 y tiles');
+  assert.deepEqual(run((w) => { kind(w, 'x2', 2); w.tap('collapse'); }), [], 'two blue tiles do not vanish');
+  assert.deepEqual(run((w) => { kind(w, 'x'); w.tap('collapse'); }), [], 'degree 1 without an x² tile');
+  assert.deepEqual(run((w) => { w.pick('sign', -1); kind(w, 'x', 2); w.pick('sign', 1); kind(w, 'x2'); kind(w, 'one'); w.pick('xval', 3); }), [], 'x² − 2x + 1 is another polynomial');
+  assert.deepEqual(run((w) => { kind(w, 'x2'); kind(w, 'x', 2); kind(w, 'one'); w.pick('xval', 2); }), [], 'x = 2');
+});
+test('lab: Luật 91 on the board: empty, all kinds, collected with crossed-out tiles, full', () => {
+  const w = mountWidget(NAME, 'm8-polynomials'), errs = [], look = (n) => w.svgs().forEach((s) => errs.push(...checkSvgRule91(s, n)));
+  look('empty');
+  KINDS.forEach((k) => kind(w, k)); look('six kinds');
+  w.pick('sign', -1); KINDS.forEach((k) => kind(w, k)); look('six kinds and their red twins');
+  w.tap('collapse'); look('all crossed out');
+  w.tap('clear'); w.pick('sign', 1); for (let i = 0; i < 4; i++) KINDS.forEach((k) => kind(w, k)); look('full board'); kind(w, 'x'); w.tap('collapse'); look('full board collected');
+  assert.deepEqual(errs, []);
+});
+
+/* ================= the new texts: numbers recomputed from the words themselves ================= */
+/** "2x²y − 5xy + 3" -> terms of the model */
+function parsePoly(s) {
+  const up = { '²': 2, '³': 3, '⁴': 4, '⁵': 5 };
+  return [...s.replace(/\s/g, '').matchAll(/([+−]?)(\d*)((?:[xy][²³⁴⁵]?)*)/g)].filter((g) => g[0]).map((g) => {
+    const t = T((g[1] === '−' ? -1 : 1) * (g[2] === '' ? 1 : +g[2]), 0, 0);
+    [...g[3].matchAll(/([xy])([²³⁴⁵]?)/g)].forEach((v) => { t[v[1]] += up[v[2]] || 1; });
+    return t;
+  });
+}
+test('p-error: the split is right, one sum is wrong, and only the marked option names it', () => {
+  const q = qOf('p-error');
+  for (const lang of ['vi', 'en']) {
+    const g = q.prompt[lang].match(/(2x²y[^=]*) = \(([^)]*)\) \+ \(([^)]*)\) = (x²y − 8xy)\./);
+    assert.ok(g, lang);
+    const [, start, one, two, end] = g, N = (s) => m.normalize(parsePoly(s));
+    same(N(start), m.normalize(parsePoly(one).concat(parsePoly(two))), 'gathering keeps the polynomial');
+    same(N(one), [T(1, 2, 1)]); same(N(two), [T(-2, 1, 1)]);
+    const written = N(end); assert.ok(written.some((t) => t.c === N(one)[0].c && t.x === 2 && t.y === 1), 'the first sum is right in the answer');
+    assert.ok(!written.some((t) => t.x === 1 && t.y === 1 && t.c === N(two)[0].c), 'the second sum is wrong in the answer');
+    assert.ok(correctOption(q).text[lang].endsWith(two)); assert.ok(q.options[1].text[lang].endsWith(one));
+    assert.ok(q.explain[lang].includes(m.format(N(start), lang)), 'the explanation ends with the right polynomial');
+    assert.ok(!q.prompt[lang].includes('−2xy') && !q.prompt[lang].includes('− 2xy'), 'the prompt does not give the right sum');
+  }
+});
+test('p-whatif: adding −4x³ and only −4x³ leaves degree 1', () => {
+  const q = qOf('p-whatif'), P = parsePoly('4x³ + 2x − 1');
+  assert.ok(q.prompt.vi.includes('4x³ + 2x − 1') && q.prompt.en.includes('4x³ + 2x − 1')); assert.equal(m.degree(P), 3);
+  q.options.forEach((o) => {
+    assert.equal(o.text.vi, o.text.en); assert.match(o.text.vi, /^−\d*x[²³]$/, 'a bare monomial, no reason');
+    assert.equal(m.degree(P.concat(parsePoly(o.text.vi))) === 1, !!o.correct, o.text.vi);
+  });
+});
+test('feedback on a wrong answer does not print the answer (c-degree, p-degree)', () => {
+  const c = checkOf('c-degree').options.find((o) => o.text.vi === '4');
+  ['vi', 'en'].forEach((l) => {
+    assert.doesNotMatch(c.feedback[l], /7/);
+    qOf('p-degree').commonErrors.forEach((e) => assert.doesNotMatch(e.feedback[l], /5/));
+  });
+});
+test('a-area: the pupil writes the expression: neither the prompt, the pictures nor any caption gives x² + 2x', () => {
+  const q = qOf('a-area'), A = steps.apply;
+  const said = JSON.stringify([q.prompt, q.figure.alt, A.intro, A.figure.alt, A.figure.caption]) + q.figure.svg + A.figure.svg;
+  assert.doesNotMatch(said, /x²|2x/);
+  const r = (q.figure.svg.match(/<rect [^>]*>/g) || []).map((s) => ({ x: +attr(s, 'x'), y: +attr(s, 'y'), w: +attr(s, 'width'), h: +attr(s, 'height') })).filter((s) => s.w < 400);
+  assert.equal(r.length, 2); const [room, hall] = r, px = room.w / 4;
+  assert.equal(room.w, room.h); assert.equal(hall.h, room.h); assert.equal(hall.w, 2 * px, 'to scale for x = 4'); assert.equal(hall.x, room.x + room.w); assert.equal(hall.y, room.y);
+  same([...q.figure.svg.matchAll(/<text[^>]*>([^<]*)</g)].map((g) => g[1]), ['x', 'x', '2 m']);
+  assert.equal((room.w * room.h + hall.w * hall.h) / px ** 2, q.answer);
+  assert.ok(!/x²\s?\+\s?2x/.test(steps.summary.figure.svg + JSON.stringify(steps.summary.figure.alt)), 'the summary map uses another polynomial');
+  assert.ok(!JSON.stringify(steps.review.cards.find((c) => c.id === 'value')).includes('x² + 2x'));
+});
+test('a-sales: the afternoon expression matches the story (3 kg sold, 1 kg refunded)', () => {
+  const q = qOf('a-sales');
+  for (const lang of ['vi', 'en']) { assert.ok(q.prompt[lang].includes('5x + 2y') && q.prompt[lang].includes('3x − y')); assert.match(q.prompt[lang], /3 kg/); assert.match(q.prompt[lang], /1 kg/); }
+  same(m.normalize([T(3, 1), T(-1, 0, 1)]), parsePoly('3x − y'));
+});
+test('examples of values use x and y that tell every monomial apart (x²y, xy², x², xy, y² all different)', () => {
+  const all = JSON.stringify(plain(steps));
+  assert.ok(!/(?<!\w)y = 1(?!\d)/.test(all), 'y = 1 hides the exponent of y');
+  assert.ok(!/(?<!\d)3 000/.test(all), 'no made-up bank note');
+  [[3, 2], [4, 3]].forEach(([x, y]) => { const v = [x * x * y, x * y * y, x * x, x * y, y * y]; assert.equal(new Set(v).size, 5, v.join()); });
 });

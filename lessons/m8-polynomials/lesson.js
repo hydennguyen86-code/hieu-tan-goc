@@ -1,19 +1,39 @@
-/* [Opus] m8-polynomials - Đơn thức và đa thức (Toán 8, Chương I). Original text and figures; SGK only for scope and terms.
+/* [Opus] m8-polynomials - Đơn thức và đa thức (Chương trình GDPT 2018 lớp 8). Original text and figures.
  * Algebra tiles come from the widget model (KL.widgets['m8-polynomials/tile-board'].model.tileSvg), so lesson and lab match:
  * every tile is <rect class="tile k-<kind> pos|neg"> (ghost = a removed zero pair), unit squares inside a tile drawn with
  * given x, y are <rect class="cell">. Bank notes are <rect class="note ...">. tests/m8-polynomials.test.js counts them.
- * Tile sizes: side x = 3.2 units, side y = 2.2 units everywhere, except figures that say "x = 3, y = 2" (drawn at exactly 3 and 2).
+ * Tile sizes: side x = 3.2 units, side y = 2.2 units everywhere, except figures that say "x = 4, y = 3" (drawn at exactly 4 and 3).
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow;
   var M = KL.widgets['m8-polynomials/tile-board'].model;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', PURPLE = '#6d28d9', ORANGE = '#c2410c';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
+  function f1(v) { return +(+v).toFixed(1); }
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var fs = Math.max(21, opts.size || 21);
+    var anchor = opts.anchor || 'middle';
+    var weight = opts.weight || 800;
+    var fill = opts.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + f1(x) + '" y="' + f1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + KL.svg.esc(String(en)) + '</text>' +
+      '</g>';
+  }
   /* a formula: the same in both languages, so one line only */
-  function F(x, y, s, size, fill, anchor) { return T(x, y, s, s, { size: size || 24, weight: 800, fill: fill || INK, anchor: anchor }); }
+  function F(x, y, s, size, fill, anchor) {
+    var fs = Math.max(18, size || 24);
+    return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + fs + '" font-weight="800" fill="' + (fill || INK) + '">' + KL.svg.esc(String(s)) + '</text>';
+  }
   function tile(kind, sign, x, y, u, opts) { return M.tileSvg(kind, sign, x, y, u, opts); }
   /* a tile whose bottom edge sits on the line y = base */
   function tileOn(kind, sign, x, base, u, opts) {
@@ -25,80 +45,80 @@
   function note(x, y, w, h, label, kind, size) {   // a bank note: kind 'nx' (green), 'ny' (blue) or 'n10'
     var c = { nx: ['#bbf7d0', '#15803d'], ny: ['#bfdbfe', '#1d4ed8'], n10: ['#fde68a', '#92400e'] }[kind];
     return '<rect class="note ' + kind + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="2.5"/>' +
-      '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" rx="3" fill="none" stroke="' + c[1] + '" stroke-width="1" opacity="0.6"/>' +
+      (h < 30 ? '' : '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" rx="3" fill="none" stroke="' + c[1] + '" stroke-width="1" opacity="0.6"/>') +   // a low note has no room for an inner frame
       F(x + w / 2, y + h / 2 + size * 0.36, label, size, c[1]);
   }
   function box(x, y, w, h, stroke, fill, dash) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + (fill || 'none') + '" stroke="' + stroke + '" stroke-width="3"' + (dash ? ' stroke-dasharray="7 5"' : '') + '/>';
   }
 
-  /* ---------- hook: 2 notes of x đồng and 3 notes of y đồng ---------- */
-  var picHook = card(note(24, 34, 100, 40, 'x', 'nx', 24) + note(24, 86, 100, 40, 'x', 'nx', 24) +
-    note(146, 22, 100, 40, 'y', 'ny', 24) + note(146, 74, 100, 40, 'y', 'ny', 24) + note(146, 126, 100, 40, 'y', 'ny', 24) +
-    F(328, 78, '2x + 3y', 30) + F(328, 128, '= 5xy ?', 30, RED) +
-    T(200, 204, '2 tờ x đồng và 3 tờ y đồng', '2 notes of x dong, 3 notes of y dong', { size: 18, weight: 700, fill: MUTED }), 236);
+  /* ---------- hook: 3 notes of x đồng and 6 notes of y đồng ---------- */
+  var picHook = card(note(12, 24, 68, 38, 'x', 'nx', 22) + note(12, 74, 68, 38, 'x', 'nx', 22) + note(12, 124, 68, 38, 'x', 'nx', 22) +
+    note(92, 24, 64, 38, 'y', 'ny', 22) + note(92, 74, 64, 38, 'y', 'ny', 22) + note(92, 124, 64, 38, 'y', 'ny', 22) +
+    note(164, 24, 64, 38, 'y', 'ny', 22) + note(164, 74, 64, 38, 'y', 'ny', 22) + note(164, 124, 64, 38, 'y', 'ny', 22) +
+    F(316, 78, '3x + 6y', 28) + F(316, 128, '= 9xy ?', 28, RED) +
+    T(200, 198, '3 tờ x và 6 tờ y', '3 notes x, 6 notes y', { size: 21, weight: 700, fill: MUTED }), 242);
 
   /* ---------- chain A: algebra tiles (u = 30: x = 96, y = 66) ---------- */
-  var SIDE = { size: 20, weight: 800, fill: MUTED };
-  var picTiles1 = card(tile('x2', 1, 40, 30, 30, { font: 26 }) + F(88, 150, 'x', 20, MUTED) + F(24, 86, 'x', 20, MUTED) +
-    tile('x', 1, 190, 30, 30, { font: 22 }) + F(205, 150, '1', 20, MUTED) + F(234, 86, 'x', 20, MUTED) +
-    tileOn('one', 1, 290, 126, 30, { font: 22 }) + F(305, 150, '1', 20, MUTED) + F(334, 118, '1', 20, MUTED) +
-    T(200, 192, 'tên thẻ = diện tích của thẻ', 'tile name = its area', { size: 18, weight: 700, fill: INK }));
-  var picTiles2 = card(tile('xy', 1, 40, 40, 30, { font: 26 }) + F(88, 130, 'x', 20, MUTED) + F(24, 80, 'y', 20, MUTED) +
-    tile('y2', 1, 176, 40, 30, { font: 24 }) + F(209, 130, 'y', 20, MUTED) + F(256, 80, 'y', 20, MUTED) +
-    tile('y', 1, 290, 40, 30, { font: 22 }) + F(305, 130, '1', 20, MUTED) + F(336, 80, 'y', 20, MUTED) +
-    T(200, 182, 'cạnh y ngắn hơn cạnh x', 'side y is shorter than side x', { size: 18, weight: 700, fill: INK }), 220);
-  var picZero = card(tile('x2', 1, 40, 36, 30, { font: 26 }) + F(168, 96, '+', 34) + tile('x2', -1, 196, 36, 30, { font: 26 }) + F(340, 96, '= 0', 34, GREEN) +
-    T(200, 182, 'thẻ đỏ là thẻ âm', 'a red tile is a negative tile', { size: 18, weight: 700, fill: RED }));
+  var picTiles1 = card(tile('x2', 1, 40, 22, 30, { font: 26 }) + F(88, 144, 'x', 21, MUTED) + F(22, 78, 'x', 21, MUTED) +
+    tile('x', 1, 190, 22, 30, { font: 22 }) + F(205, 144, '1', 21, MUTED) + F(236, 78, 'x', 21, MUTED) +
+    tileOn('one', 1, 290, 118, 30, { font: 22 }) + F(305, 144, '1', 21, MUTED) + F(336, 110, '1', 21, MUTED) +
+    T(200, 186, 'tên thẻ = diện tích', 'tile name = its area', { size: 21, weight: 700, fill: INK }), 232);
+  var picTiles2 = card(tile('xy', 1, 40, 34, 30, { font: 26 }) + F(88, 126, 'x', 21, MUTED) + F(22, 74, 'y', 21, MUTED) +
+    tile('y2', 1, 176, 34, 30, { font: 24 }) + F(209, 126, 'y', 21, MUTED) + F(258, 74, 'y', 21, MUTED) +
+    tile('y', 1, 290, 34, 30, { font: 22 }) + F(305, 126, '1', 21, MUTED) + F(338, 74, 'y', 21, MUTED) +
+    T(200, 178, 'cạnh y ngắn hơn x', 'side y is shorter', { size: 21, weight: 700, fill: INK }), 224);
+  var picZero = card(tile('x2', 1, 36, 28, 30, { font: 26 }) + F(162, 88, '+', 32) + tile('x2', -1, 190, 28, 30, { font: 26 }) + F(338, 88, '= 0', 32, GREEN) +
+    T(200, 176, 'thẻ đỏ là thẻ âm', 'red tile is negative', { size: 21, weight: 700, fill: RED }), 222);
 
   /* ---------- chain B: a monomial in its simplest form ---------- */
-  var picShrink = card(F(200, 50, '2x · 3xy', 32) + arrow(200, 62, 200, 90, MUTED) +
-    F(200, 124, '(2 · 3) · (x · x) · y', 24, PURPLE) + arrow(200, 136, 200, 158, MUTED) + F(200, 196, '= 6x²y', 34, GREEN));
-  var picParts = card(F(160, 104, '6', 60, ORANGE) + F(224, 104, 'x²y', 60, BLUE) +
-    arrow(108, 150, 140, 122, ORANGE, 4) + arrow(288, 150, 256, 124, BLUE, 4) +
-    T(96, 172, 'hệ số', 'coefficient', { size: 20, weight: 800, fill: ORANGE }) + T(300, 172, 'phần biến', 'variable part', { size: 20, weight: 800, fill: BLUE }));
-  var picDeg = card(F(70, 110, '6', 56, '#94a3b8') + F(126, 110, 'x', 60, BLUE) + F(154, 70, '2', 30, RED) +
-    F(194, 110, 'y', 60, BLUE) + F(222, 70, '1', 30, '#f87171') +
-    T(330, 72, 'số mũ', 'exponents', { size: 20, weight: 800, fill: RED }) + arrow(290, 66, 240, 62, RED, 3) +
-    T(70, 150, 'không tính', 'not counted', { size: 18, weight: 700, fill: MUTED }) +
-    T(240, 184, 'bậc = 2 + 1 = 3', 'degree = 2 + 1 = 3', { size: 24, weight: 800, fill: GREEN }));
+  var picShrink = card(F(200, 48, '2x · 3xy', 32) + arrow(200, 60, 200, 88, MUTED) +
+    F(200, 122, '(2 · 3) · (x · x) · y', 24, PURPLE) + arrow(200, 134, 200, 156, MUTED) + F(200, 194, '= 6x²y', 34, GREEN), 220);
+  var picParts = card(F(156, 94, '6', 58, ORANGE) + F(224, 94, 'x²y', 58, BLUE) +
+    arrow(108, 140, 138, 114, ORANGE, 4) + arrow(288, 140, 256, 116, BLUE, 4) +
+    T(96, 174, 'hệ số', 'coefficient', { size: 21, weight: 800, fill: ORANGE }) + T(296, 174, 'phần biến', 'variable part', { size: 21, weight: 800, fill: BLUE }), 222);
+  var picDeg = card(F(64, 96, '6', 54, '#94a3b8') + F(120, 96, 'x', 58, BLUE) + F(148, 56, '2', 28, RED) +
+    F(186, 96, 'y', 58, BLUE) + F(214, 56, '1', 28, '#f87171') +
+    T(324, 56, 'số mũ', 'exponents', { size: 21, weight: 800, fill: RED }) + arrow(264, 52, 232, 50, RED, 3) +
+    T(76, 134, 'không tính 6', '6 not counted', { size: 21, weight: 700, fill: MUTED }) +
+    T(246, 190, 'bậc = 2 + 1 = 3', 'degree 2 + 1 = 3', { size: 21, weight: 800, fill: GREEN }), 238);
 
-  /* ---------- chain C: like terms, gathered like notes of the same value ---------- */
+  /* ---------- chain C: like terms, gathered like notes of the same value (3 + 4 = 7 to avoid leaking 5) ---------- */
   var picMoney = (function () {
     var s = '', i;
-    for (i = 0; i < 2; i++) s += note(14, 46 + i * 32, 78, 26, '10 000', 'n10', 18);
-    for (i = 0; i < 3; i++) s += note(126, 30 + i * 32, 78, 26, '10 000', 'n10', 18);
-    for (i = 0; i < 5; i++) s += note(250, 8 + i * 32, 78, 26, '10 000', 'n10', 18);
+    for (i = 0; i < 3; i++) s += note(14, 42 + i * 28, 78, 22, '10 000', 'n10', 18);
+    for (i = 0; i < 4; i++) s += note(126, 26 + i * 28, 78, 22, '10 000', 'n10', 18);
+    for (i = 0; i < 7; i++) s += note(250, 8 + i * 22, 78, 18, '10 000', 'n10', 18);
     return card(s + F(109, 86, '+', 28) + F(227, 86, '=', 28) +
-      T(200, 192, '2 tờ + 3 tờ = 5 tờ', '2 notes + 3 notes = 5 notes', { size: 20, weight: 800, fill: INK }));
+      T(200, 192, '3 tờ + 4 tờ = 7 tờ', '3 notes + 4 notes = 7', { size: 21, weight: 800, fill: INK }), 238);
   })();
   var picLike = (function () {
-    var s = '', u = 14, i;
-    for (i = 0; i < 2; i++) s += tile('x2', 1, 60 + i * 50, 18, u, { font: 18 });
-    s += F(178, 50, '+', 26);
-    for (i = 0; i < 3; i++) s += tile('x2', 1, 196 + i * 50, 18, u, { font: 18 });
-    s += F(52, 130, '=', 26);
-    for (i = 0; i < 5; i++) s += tile('x2', 1, 76 + i * 50, 98, u, { font: 18 });
-    return card(s + F(200, 192, '2x² + 3x² = 5x²', 26, GREEN));
+    var s = '', u = 11, i;
+    for (i = 0; i < 3; i++) s += tile('x2', 1, 18 + i * 40, 20, u, { font: 18 });
+    s += F(154, 46, '+', 24);
+    for (i = 0; i < 4; i++) s += tile('x2', 1, 174 + i * 40, 20, u, { font: 18 });
+    s += F(34, 124, '=', 24);
+    for (i = 0; i < 7; i++) s += tile('x2', 1, 56 + i * 44, 96, u, { font: 18 });
+    return card(s + F(200, 186, '3x² + 4x² = 7x²', 26, GREEN), 216);
   })();
-  var picUnlike = card(F(110, 62, 'x²y', 40, BLUE) + F(200, 62, '≠', 40, RED) + F(290, 62, 'xy²', 40, PURPLE) +
-    F(110, 112, 'x · x · y', 22, BLUE) + F(290, 112, 'x · y · y', 22, PURPLE) +
-    F(200, 150, 'x = 2, y = 1', 18, MUTED) + F(110, 190, '2·2·1 = 4', 22, BLUE) + F(290, 190, '2·1·1 = 2', 22, PURPLE));
+  var picUnlike = card(F(110, 56, 'x²y', 38, BLUE) + F(200, 56, '≠', 38, RED) + F(290, 56, 'xy²', 38, PURPLE) +
+    F(110, 106, 'x · x · y', 22, BLUE) + F(290, 106, 'x · y · y', 22, PURPLE) +
+    F(200, 146, 'x = 3, y = 2', 21, MUTED) + F(110, 188, '3·3·2 = 18', 22, BLUE) + F(290, 188, '3·2·2 = 12', 22, PURPLE), 216);
   var picSub = (function () {
     var s = '', u = 12, i;
     for (i = 0; i < 5; i++) s += tile('xy', 1, 62 + i * 58, 26, u, { font: 18 });
     for (i = 0; i < 2; i++) s += tile('xy', -1, 62 + i * 58, 64, u, { font: 18 });
     for (i = 0; i < 2; i++) s += box(56 + i * 58, 20, 50.4, 76.4, RED, null, true) + F(81 + i * 58, 124, '= 0', 18, RED);
     s += box(170, 20, 166.4, 38.4, GREEN);
-    return card(s + F(253, 90, '3xy', 22, GREEN) + F(200, 188, '5xy − 2xy = 3xy', 26, GREEN));
+    return card(s + F(253, 90, '3xy', 22, GREEN) + F(200, 188, '5xy − 2xy = 3xy', 26, GREEN), 216);
   })();
 
   /* ---------- chain D: polynomial, collecting, degree ---------- */
-  var picTerms = card(F(200, 52, '3x² + 2x − 5', 34) +
-    arrow(140, 66, 96, 104, MUTED, 4) + arrow(200, 66, 200, 104, MUTED, 4) + arrow(262, 66, 304, 104, MUTED, 4) +
-    box(46, 108, 96, 50, BLUE, '#eff6ff') + box(152, 108, 96, 50, BLUE, '#eff6ff') + box(258, 108, 96, 50, BLUE, '#eff6ff') +
-    F(94, 142, '3x²', 26, BLUE) + F(200, 142, '2x', 26, BLUE) + F(306, 142, '−5', 26, BLUE) +
-    T(200, 194, '3 hạng tử', '3 terms', { size: 20, weight: 800, fill: INK }));
+  var picTerms = card(F(200, 48, '3x² + 2x − 5', 32) +
+    arrow(140, 62, 96, 100, MUTED, 4) + arrow(200, 62, 200, 100, MUTED, 4) + arrow(262, 62, 304, 100, MUTED, 4) +
+    box(46, 104, 96, 50, BLUE, '#eff6ff') + box(152, 104, 96, 50, BLUE, '#eff6ff') + box(258, 104, 96, 50, BLUE, '#eff6ff') +
+    F(94, 138, '3x²', 26, BLUE) + F(200, 138, '2x', 26, BLUE) + F(306, 138, '−5', 26, BLUE) +
+    T(200, 188, '3 hạng tử', '3 terms', { size: 21, weight: 800, fill: INK }), 234);
   /* x² + 2x + 2x² − x + 1: tiles x², x, x, x², x², −x, 1 -> 3x² + x + 1 (one x and the −x cancel) */
   var picCollect = (function () {
     var u = 22, s = '', x = 26, base = 118;
@@ -113,81 +133,84 @@
     s += tileOn('x', 1, x, base, u, { font: 18, ghost: true }); x += 28;
     s += tileOn('x', -1, x, base, u, { font: 18, ghost: true });
     s += F(x - 3, 250, '= 0', 18, RED);
-    return card(F(200, 30, 'x² + 2x + 2x² − x + 1', 22) + s + F(170, 276, '= 3x² + x + 1', 24, GREEN), 292);
+    return card(F(200, 30, 'x² + 2x + 2x² − x + 1', 22) + s + F(170, 276, '= 3x² + x + 1', 24, GREEN), 296);
   })();
-  var picFirst = card(F(200, 52, 'x³ + 2x − x³', 34) + F(200, 112, '= 2x', 36, GREEN) +
-    T(100, 176, 'bậc 1', 'degree 1', { size: 26, weight: 800, fill: GREEN }) + tick(150, 150, 0.9) +
-    T(280, 176, 'bậc 3', 'degree 3', { size: 26, weight: 800, fill: RED }) + cross(330, 152, 0.9));
-  var picHighest = card(F(80, 62, 'x²y', 32) + F(140, 62, '+', 30) + F(200, 62, '3xy', 32) + F(260, 62, '−', 30) + F(316, 62, '4', 32) +
-    [[80, '3'], [200, '2'], [316, '0']].map(function (d) {
-      return '<circle class="deg" cx="' + d[0] + '" cy="110" r="19" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' + F(d[0], 118, d[1], 22, '#92400e');
+  var picFirst = card(F(200, 48, 'x³ + 3x − x³', 32) + F(200, 102, '= 3x', 34, GREEN) +
+    T(94, 160, 'bậc 1', 'degree 1', { size: 22, weight: 800, fill: GREEN }) + tick(146, 146, 0.8) +
+    T(274, 160, 'bậc 3', 'degree 3', { size: 22, weight: 800, fill: RED }) + cross(334, 146, 0.8), 218);
+  var picHighest = card(F(76, 56, 'x⁵y', 30) + F(136, 56, '+', 28) + F(198, 56, '3x²y', 30) + F(264, 56, '−', 28) + F(316, 56, '7', 30) +
+    [[76, '6'], [198, '3'], [316, '0']].map(function (d) {
+      return '<circle class="deg" cx="' + d[0] + '" cy="102" r="19" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' + F(d[0], 110, d[1], 22, '#92400e');
     }).join('') +
-    T(92, 178, 'lớn nhất: 3', 'highest: 3', { size: 22, weight: 800, fill: GREEN }) + tick(170, 152, 0.7) +
-    F(290, 178, '3 + 2 + 0 = 5', 22, RED) + cross(368, 158, 0.6));
+    T(88, 164, 'cao nhất: 6', 'highest: 6', { size: 21, weight: 800, fill: GREEN }) + tick(166, 150, 0.65) +
+    F(280, 174, '6 + 3 + 0 = 9', 21, RED) + cross(362, 156, 0.55), 218);
 
-  /* ---------- chain E: value of a polynomial (tiles drawn at x = 3, y = 2 with a unit grid) ---------- */
-  var V = { x: 3, y: 2 };
-  var picGrid = card(F(200, 36, 'x = 3, y = 2', 24) +
-    tileOn('x2', 1, 40, 126, 20, { vals: V, label: false }) + tileOn('xy', 1, 160, 126, 20, { vals: V, label: false }) + tileOn('y2', 1, 280, 126, 20, { vals: V, label: false }) +
-    F(70, 158, 'x² = 9', 20, BLUE) + F(190, 158, 'xy = 6', 20, GREEN) + F(300, 158, 'y² = 4', 20, PURPLE) +
-    T(200, 198, 'đếm ô vuông', 'count the squares', { size: 18, weight: 700, fill: MUTED }));
-  var picValue = card(F(200, 34, 'P = x² + 2xy − y²', 24) +
-    tileOn('x2', 1, 30, 122, 18, { vals: V, label: false }) + F(102, 110, '+', 24) +
-    tileOn('xy', 1, 120, 122, 18, { vals: V, label: false }) + F(186, 110, '+', 24) +
-    tileOn('xy', 1, 200, 122, 18, { vals: V, label: false }) + F(272, 110, '−', 24) +
-    tileOn('y2', -1, 292, 122, 18, { vals: V, label: false }) +
-    F(57, 150, '9', 22, BLUE) + F(147, 150, '6', 22, GREEN) + F(227, 150, '6', 22, GREEN) + F(310, 150, '4', 22, RED) +
-    F(200, 196, 'P = 9 + 6 + 6 − 4 = 17', 24, GREEN));
+  /* ---------- chain E: value of a polynomial (tiles drawn at x = 4, y = 3 with a unit grid; y is not 1, so x²y, x² and y², y all differ) ---------- */
+  var V = { x: 4, y: 3 };
+  var picGrid = card(F(200, 32, 'x = 4, y = 3', 24) +
+    tileOn('x2', 1, 36, 144, 24, { vals: V, label: false }) + tileOn('xy', 1, 160, 144, 24, { vals: V, label: false }) + tileOn('y2', 1, 284, 144, 24, { vals: V, label: false }) +
+    F(84, 172, 'x² = 16', 21, BLUE) + F(208, 172, 'xy = 12', 21, GREEN) + F(320, 172, 'y² = 9', 21, PURPLE) +
+    T(200, 206, 'đếm ô vuông', 'count squares', { size: 21, weight: 700, fill: MUTED }), 242);
+  /* the red tile is −y², so the tiles are ADDED: 16 + 12 + (−9) */
+  var picValue = card(F(200, 32, 'P = x² + xy − y²', 24) +
+    tileOn('x2', 1, 40, 126, 20, { vals: V, label: false }) + F(146, 94, '+', 24) +
+    tileOn('xy', 1, 172, 126, 20, { vals: V, label: false }) + F(278, 94, '+', 24) +
+    tileOn('y2', -1, 304, 126, 20, { vals: V, label: false }) +
+    F(80, 154, '16', 22, BLUE) + F(212, 154, '12', 22, GREEN) + F(334, 154, '−9', 22, RED) +
+    F(200, 198, 'P = 16 + 12 − 9 = 19', 24, GREEN), 222);
   var picFast = card(F(200, 44, 'Q = 4x² + 3x − 4x² − 2x', 22) + arrow(200, 58, 200, 76, MUTED, 4) + F(200, 108, 'Q = x', 34, GREEN) +
-    F(200, 156, 'x = 7', 24, MUTED) + F(200, 200, 'Q = 7', 32, GREEN));
+    F(200, 156, 'x = 7', 24, MUTED) + F(200, 200, 'Q = 7', 32, GREEN), 220);
 
   /* ---------- summary map: "Đa thức" in the middle, four corners ---------- */
   var figMap = (function () {
     function cell(x, y, stroke, title, inner) {
-      return '<rect x="' + x + '" y="' + y + '" width="188" height="280" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
-        T(x + 94, y + 32, title[0], title[1], { size: 20, weight: 800, fill: stroke }) + inner;
+      return '<rect x="' + x + '" y="' + y + '" width="188" height="292" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
+        T(x + 94, y + 32, title[0], title[1], { size: 21, weight: 800, fill: stroke }) + inner;
     }
-    var s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" rx="16" fill="#f8fafc"/>', i;
+    var s = '<svg viewBox="0 0 400 668" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="668" rx="16" fill="#f8fafc"/>', i;
     /* top left: a monomial */
-    s += cell(8, 8, ORANGE, ['Đơn thức', 'Monomial'], F(102, 120, '6x²y', 44) +
-      T(102, 170, 'hệ số 6', 'coefficient 6', { size: 18, weight: 800, fill: ORANGE }) +
-      T(102, 220, 'bậc 2 + 1 = 3', 'degree 2 + 1 = 3', { size: 18, weight: 800, fill: GREEN }));
-    /* top right: like terms, 2 + 3 = 5 small x² tiles */
+    s += cell(8, 8, ORANGE, ['Đơn thức', 'Monomial'], F(102, 128, '6x²y', 40) +
+      T(102, 174, 'hệ số 6', 'coefficient 6', { size: 21, weight: 800, fill: ORANGE }) +
+      T(102, 236, 'bậc: 2+1=3', 'degree: 2+1=3', { size: 21, weight: 800, fill: GREEN }));
+    /* top right: like terms, 3 + 4 = 7 small x² tiles */
     var like = '';
-    for (i = 0; i < 2; i++) like += tile('x2', 1, 222 + i * 27, 78, 7, { label: false });
-    like += F(288, 97, '+', 22);
-    for (i = 0; i < 3; i++) like += tile('x2', 1, 304 + i * 27, 78, 7, { label: false });
-    s += cell(204, 8, GREEN, ['Đồng dạng', 'Like terms'], like + F(298, 146, '2x² + 3x² = 5x²', 18, GREEN) +
-      F(298, 188, '2x + 3y ≠ 5xy', 18, RED) + T(298, 230, 'cùng phần biến', 'same variable part', { size: 18, weight: 700, fill: MUTED }));
+    for (i = 0; i < 3; i++) like += tile('x2', 1, 214 + i * 20, 92, 5.5, { label: false });
+    like += F(280, 108, '+', 20);
+    for (i = 0; i < 4; i++) like += tile('x2', 1, 294 + i * 20, 92, 5.5, { label: false });
+    s += cell(204, 8, GREEN, ['Đồng dạng', 'Like terms'], like + F(298, 152, '3x² + 4x² = 7x²', 20, GREEN) +
+      F(298, 194, '3x + 6y ≠ 9xy', 20, RED) + T(298, 236, 'cùng phần biến', 'same variables', { size: 21, weight: 700, fill: MUTED }));
     /* bottom left: collect, then degree */
-    s += cell(8, 352, BLUE, ['Thu gọn', 'Simplify'],
-      tile('x', 1, 40, 418, 22, { font: 18 }) + tile('x', -1, 72, 418, 22, { font: 18 }) + F(142, 464, '= 0', 28, BLUE) +
-      F(102, 532, 'x³ + 2x − x³ = 2x', 18) + T(102, 576, 'bậc 1', 'degree 1', { size: 20, weight: 800, fill: GREEN }));
+    s += cell(8, 368, BLUE, ['Thu gọn', 'Simplify'],
+      tile('x', 1, 40, 444, 20, { font: 18 }) + tile('x', -1, 70, 444, 20, { font: 18 }) + F(140, 486, '= 0', 26, BLUE) +
+      F(102, 548, 'x³+3x−x³ = 3x', 20) + T(102, 594, 'bậc 1', 'degree 1', { size: 21, weight: 800, fill: GREEN }));
     /* bottom right: value, x² at x = 3 is 9 unit squares */
-    s += cell(204, 352, PURPLE, ['Giá trị', 'Value'], tile('x2', 1, 274, 416, 16, { vals: { x: 3, y: 2 }, label: false }) +
-      F(298, 494, 'x = 3: x² = 9', 18, PURPLE) + F(298, 536, 'x² + 2x = 9 + 6', 18, INK) +
-      T(298, 578, 'thay số rồi tính', 'put numbers in', { size: 18, weight: 700, fill: MUTED }));
-    s += '<circle cx="200" cy="320" r="52" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      T(200, 318, 'Đa thức', 'Polynomial', { size: 19, weight: 800, fill: '#4c1d95' });
+    s += cell(204, 368, PURPLE, ['Giá trị', 'Value'], tile('x2', 1, 274, 440, 16, { vals: { x: 3, y: 2 }, label: false }) +
+      F(298, 514, 'x = 3: x² = 9', 20, PURPLE) + F(298, 552, 'x²+4x = 9+12', 20, INK) +
+      T(298, 594, 'thay số', 'substitute', { size: 21, weight: 700, fill: MUTED }));
+    s += '<circle cx="200" cy="334" r="60" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      T(200, 326, 'Đa thức', 'Polynomial', { size: 21, weight: 800, fill: '#4c1d95' });
     return s + '</svg>';
   })();
 
   /* ---------- apply: a room x by x and a hallway 2 by x, drawn to scale for x = 4 (36 px per metre) ---------- */
-  var figFloor = card(box(60, 30, 144, 144, BLUE, '#dbeafe') + box(204, 30, 72, 144, GREEN, '#dcfce7') +
-    T(132, 108, 'phòng', 'room', { size: 20, weight: 800, fill: BLUE }) + T(340, 60, 'hành lang', 'hallway', { size: 18, weight: 800, fill: GREEN }) + arrow(318, 90, 262, 90, GREEN, 3) +
-    F(132, 200, 'x', 22, MUTED) + F(44, 110, 'x', 22, MUTED) + F(240, 200, '2', 22, MUTED) + F(292, 140, 'x', 22, MUTED), 220);
+  var figFloor = card(box(48, 28, 144, 144, BLUE, '#dbeafe') + box(192, 28, 72, 144, GREEN, '#dcfce7') +
+    T(120, 96, 'phòng', 'room', { size: 21, weight: 800, fill: BLUE }) + T(334, 52, 'hành lang', 'hallway', { size: 21, weight: 800, fill: GREEN }) + arrow(316, 106, 260, 106, GREEN, 3) +
+    F(120, 200, 'x', 22, MUTED) + F(30, 106, 'x', 22, MUTED) + F(228, 200, '2', 22, MUTED) + F(282, 148, 'x', 22, MUTED), 220);
+
+  /* question a-area: the bare floor at 40 px per metre (x = 4), only the three given lengths; the pupil writes the areas */
+  var picFloor = card(box(72, 16, 160, 160, BLUE, '#dbeafe') + box(232, 16, 80, 160, GREEN, '#dcfce7') +
+    F(50, 103, 'x', 24) + F(152, 206, 'x', 24) + F(272, 206, '2 m', 24), 222);
 
   /* ---------- review: x² + 2xy + y² tiles make a square of side x + y (for the next lesson) ---------- */
   var picSquare = (function () {
-    var u = 24, X = M.RATIO.x * u, Y = M.RATIO.y * u, x0 = 40, y0 = 40;
-    return card(tile('x2', 1, x0, y0, u, { font: 24 }) + tile('xy', 1, +(x0 + X).toFixed(1), y0, u, { turn: true, font: 20 }) +
+    var u = 22, X = M.RATIO.x * u, Y = M.RATIO.y * u, x0 = 36, y0 = 36;
+    return card(tile('x2', 1, x0, y0, u, { font: 22 }) + tile('xy', 1, +(x0 + X).toFixed(1), y0, u, { turn: true, font: 20 }) +
       tile('xy', 1, x0, +(y0 + X).toFixed(1), u, { font: 20 }) + tile('y2', 1, +(x0 + X).toFixed(1), +(y0 + X).toFixed(1), u, { font: 20 }) +
-      F(x0 + X / 2, 30, 'x', 20, MUTED) + F(+(x0 + X + Y / 2).toFixed(1), 30, 'y', 20, MUTED) +
-      F(26, +(y0 + X / 2 + 7).toFixed(1), 'x', 20, MUTED) + F(26, +(y0 + X + Y / 2 + 7).toFixed(1), 'y', 20, MUTED) +
-      F(290, 96, 'x² + 2xy + y²', 22) + T(290, 146, 'hình vuông cạnh x + y', 'a square of side x + y', { size: 18, weight: 800, fill: GREEN }));
+      F(x0 + X / 2, 26, 'x', 20, MUTED) + F(+(x0 + X + Y / 2).toFixed(1), 26, 'y', 20, MUTED) +
+      F(20, +(y0 + X / 2 + 7).toFixed(1), 'x', 20, MUTED) + F(20, +(y0 + X + Y / 2 + 7).toFixed(1), 'y', 20, MUTED) +
+      F(282, 82, 'x² + 2xy + y²', 21) + T(282, 134, 'hình vuông x+y', 'square side x+y', { size: 21, weight: 800, fill: GREEN }), 200);
   })();
 
-  /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương I, Bài 1–2, nguồn mở đợt 3 nhóm N; words and pictures our own) */
   /* practice what-if: (x² + 3x) + 2x² as tiles at the shared ratio (u = 20), the result left as "?" */
   var picAddCoef = (function () {
     var u = 20, base = 92, s = tileOn('x2', 1, 30, base, u, { font: 22 }), i;
@@ -195,17 +218,17 @@
     s += F(206, 70, '+', 30);
     for (i = 0; i < 2; i++) s += tileOn('x2', 1, 232 + i * 72, base, u, { font: 22 });
     s += F(200, 128, '(x² + 3x) + 2x²', 22);
-    s += box(70, 142, 260, 66, ORANGE, '#fff7ed', true) +
-      T(200, 170, 'Thu gọn và bậc = ?', 'Simplified, degree = ?', { size: 20, weight: 800, fill: ORANGE });
-    return card(s, 220);
+    s += box(54, 142, 292, 74, ORANGE, '#fff7ed', true) +
+      T(200, 174, 'Thu gọn và bậc = ?', 'Simplified, degree = ?', { size: 21, weight: 800, fill: ORANGE });
+    return card(s, 230);
   })();
 
   KL.registerLesson({
     id: 'm8-polynomials',
-    version: 5,
+    version: 6,
     minutes: 30,
-    summary: q('Vì sao 2x + 3x = 5x mà 2x + 3y lại không bằng 5xy? Con sẽ dùng thẻ đại số để gom các thẻ cùng loại, thu gọn và tìm bậc của đa thức.',
-      'Why is 2x + 3x = 5x, but 2x + 3y is not 5xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),
+    summary: q('Vì sao 3x + 4x = 7x mà 3x + 6y lại không bằng 9xy? Con sẽ dùng thẻ đại số để gom các thẻ cùng loại, thu gọn và tìm bậc của đa thức.',
+      'Why is 3x + 4x = 7x, but 3x + 6y is not 9xy? Use algebra tiles to gather like terms, simplify, and find the degree.'),
 
     terms: [
       { vi: 'đơn thức', en: 'monomial', note: q('một số, một biến, hoặc tích của các số và các biến, như 5, x, −3x²y', 'a number, a variable, or a product of numbers and variables, like 5, x, -3x²y') },
@@ -242,18 +265,18 @@
 
     steps: {
       hook: {
-        scenario: q('Trong ví có 2 tờ tiền mệnh giá x đồng và 3 tờ mệnh giá y đồng (x, y khác nhau). Tổng số tiền là 2x + 3y, nhưng bạn Nam viết gọn thành 2x + 3y = 5xy.',
-          'A wallet holds 2 notes worth x dong each and 3 notes worth y dong each (two different values). The money is 2x + 3y. Nam shortens it: 2x + 3y = 5xy.'),
-        figure: { svg: picHook, alt: q('2 tờ tiền xanh lá ghi x, 3 tờ tiền xanh dương ghi y. Bên cạnh là 2x + 3y = 5xy kèm dấu hỏi.', '2 green notes marked x, 3 blue notes marked y. Next to them: 2x + 3y = 5xy with a question mark.') },
+        scenario: q('Trong ví có 3 tờ tiền mệnh giá x đồng và 6 tờ mệnh giá y đồng (x, y khác nhau). Tổng số tiền là 3x + 6y, nhưng bạn Nam viết gọn thành 3x + 6y = 9xy.',
+          'A wallet holds 3 notes worth x dong each and 6 notes worth y dong each (two different values). The money is 3x + 6y. Nam shortens it: 3x + 6y = 9xy.'),
+        figure: { svg: picHook, alt: q('3 tờ tiền xanh lá ghi x, 6 tờ tiền xanh dương ghi y. Bên cạnh là 3x + 6y = 9xy kèm dấu hỏi.', '3 green notes marked x, 6 blue notes marked y. Next to them: 3x + 6y = 9xy with a question mark.') },
         prompt: q('Nam viết như thế có đúng không?', 'Is Nam right?'),
         options: [
-          { text: q('Đúng, vì 2 + 3 = 5', 'Yes, because 2 + 3 = 5') },
-          { text: q('Sai, 2x và 3y khác loại nên để nguyên', 'No: 2x and 3y are different kinds, so leave them') },
-          { text: q('Sai, phải là 6xy vì 2 · 3 = 6', 'No: it should be 6xy, because 2 · 3 = 6') }
+          { text: q('Đúng, vì cộng 3 với 6 rồi ghép x và y', 'Yes, add 3 and 6 then join x and y') },
+          { text: q('Sai, 3x và 6y khác loại nên để nguyên', 'No, 3x and 6y differ so leave them') },
+          { text: q('Sai, phải viết 18xy vì lấy 3 nhân 6', 'No, write 18xy because 3 times 6 is 18') }
         ],
         answer: 1,
-        reveal: q('Nam viết sai rồi. Tờ x đồng và tờ y đồng là hai loại khác nhau, nên 2x + 3y phải giữ nguyên. Thử với x = 10, y = 5 thì 2x + 3y = 35, còn 5xy = 250.\nChỉ những thứ cùng loại mới gộp được với nhau, như 2x + 3x = 5x.',
-          'Nam is wrong. x notes and y notes are different kinds, so 2x + 3y stays as it is. Try x = 10, y = 5: 2x + 3y = 35, but 5xy = 250.\nOnly things of the same kind can be combined, like 2x + 3x = 5x.')
+        reveal: q('Nam viết sai rồi. Tờ x đồng và tờ y đồng là hai loại khác nhau, nên 3x + 6y phải giữ nguyên. Thử với x = 20, y = 10 thì 3x + 6y = 120, còn 9xy = 1 800.\nChỉ những thứ cùng loại mới gộp được với nhau, như 3x + 4x = 7x.',
+          'Nam is wrong. x notes and y notes are different kinds, so 3x + 6y stays as it is. Try x = 20, y = 10: 3x + 6y = 120, but 9xy = 1 800.\nOnly things of the same kind can be combined, like 3x + 4x = 7x.')
       },
 
       explore: {
@@ -261,17 +284,17 @@
           'Each tile is a shape with area x², xy, y², x, y or 1. Red tiles are negative. Put tiles on the board, press **Collect** and read the polynomial, its degree and its value.'),
         widget: 'm8-polynomials/tile-board',
         tasks: [
-          { id: 'not-like', auto: true, text: q('Đặt 2 thẻ x và 3 thẻ y rồi bấm Thu gọn. Các thẻ đó có gộp thành 5xy không?', 'Put 2 x tiles and 3 y tiles, then press Collect. Do they become 5xy?') },
+          { id: 'not-like', auto: true, text: q('Đặt 3 thẻ x và 6 thẻ y rồi bấm Thu gọn. Các thẻ đó có gộp thành 9xy không?', 'Put 3 x tiles and 6 y tiles, then press Collect. Do they become 9xy?') },
           { id: 'zero-pair', auto: true, text: q('Đặt một thẻ x² và một thẻ đỏ −x² rồi bấm Thu gọn. Hai thẻ đó đi đâu mất?', 'Put one x² tile and one red −x² tile, then press Collect. Where do they go?') },
           { id: 'degree', auto: true, text: q('Con thử tạo một đa thức có thẻ x², nhưng sau khi thu gọn chỉ còn bậc 1.', 'Build a polynomial that has an x² tile but has degree 1 after collecting.') },
-          { id: 'value', auto: true, text: q('Tạo đa thức x² − 2x + 1 rồi chọn x = 3. Giá trị của đa thức bằng mấy?', 'Build x² − 2x + 1 and choose x = 3. What is its value?') }
+          { id: 'value', auto: true, text: q('Tạo đa thức x² + 2x + 1 rồi chọn x = 3. Giá trị của đa thức bằng mấy?', 'Build x² + 2x + 1 and choose x = 3. What is its value?') }
         ]
       },
 
       why: {
         blocks: [
-          { type: 'text', text: q('**Đơn thức** là một số, một biến, hoặc một tích các số và các biến, như 5, x, −3x²y. Nhiều đơn thức vẽ được bằng thẻ hình.',
-            'A **monomial** is a number, a variable, or a product of numbers and variables, like 5, x, -3x²y. Many monomials can be drawn as tiles.') },
+          { type: 'text', text: q('**Đơn thức** là một số, một biến, hoặc một tích các số và các biến, như 7, x, −3x²y. Nhiều đơn thức vẽ được bằng thẻ hình.',
+            'A **monomial** is a number, a variable, or a product of numbers and variables, like 7, x, -3x²y. Many monomials can be drawn as tiles.') },
           { type: 'chain', title: q('Mỗi thẻ là một đơn thức', 'Each tile is a monomial'), items: [
             { svg: picTiles1, alt: q('Thẻ x² là hình vuông cạnh x. Thẻ x dài x, rộng 1. Thẻ 1 là ô vuông cạnh 1.', 'The x² tile is a square of side x. The x tile is x long and 1 wide. The 1 tile is a square of side 1.'),
               text: q('Thẻ x² là hình vuông cạnh x, thẻ x dài x rộng 1, thẻ 1 là ô vuông cạnh 1.', 'The x² tile is a square of side x, the x tile is x by 1, the 1 tile is a 1 by 1 square.') },
@@ -289,35 +312,35 @@
               text: q('Bậc là tổng số mũ của các biến, nên 6x²y có bậc 2 + 1 = 3.', 'The degree is the sum of the exponents: 6x²y has degree 2 + 1 = 3.') }
           ] },
           { type: 'check', question: { id: 'c-degree', type: 'mcq',
-            prompt: q('Đơn thức −5xy³ có bậc là bao nhiêu?', 'What is the degree of the monomial −5xy³?'),
+            prompt: q('Đơn thức −9x⁴y³ có bậc là bao nhiêu?', 'What is the degree of the monomial −9x⁴y³?'),
             options: [
-              { text: q('4', '4'), correct: true, feedback: q('Đúng rồi, x có số mũ 1, y có số mũ 3, nên bậc là 1 + 3 = 4.', 'Right. x has exponent 1 and y has exponent 3, so the degree is 1 + 3 = 4.') },
-              { text: q('3', '3'), feedback: q('Con mới tính số mũ của y thôi. Khi x không ghi số mũ nghĩa là mũ 1, nên cộng lại là 1 + 3 = 4.', 'You only took the exponent of y. x on its own has exponent 1, so add it: 1 + 3 = 4.') },
-              { text: q('−5', '−5'), feedback: q('−5 là hệ số, còn tìm bậc thì chỉ cộng số mũ của các biến thôi.', '−5 is the coefficient. The degree adds only the exponents of the variables.') }
+              { text: q('7', '7'), correct: true, feedback: q('Đúng rồi, x có số mũ 4, y có số mũ 3, nên bậc là 4 + 3 = 7.', 'Right. x has exponent 4 and y has exponent 3, so the degree is 4 + 3 = 7.') },
+              { text: q('4', '4'), feedback: q('Con mới lấy số mũ của một biến thôi. Bậc đơn thức phải tính số mũ của cả x và y.', 'You took only one exponent. The degree of a monomial uses the exponents of both x and y.') },
+              { text: q('−9', '−9'), feedback: q('−9 là hệ số, còn tìm bậc thì chỉ cộng số mũ của các biến thôi.', '−9 is the coefficient. The degree adds only the exponents of the variables.') }
             ],
             explain: q('Bậc của đơn thức là tổng số mũ của tất cả các biến, không tính hệ số.', 'The degree of a monomial is the sum of the exponents of all its variables; the coefficient does not count.') } },
           { type: 'chain', title: q('Gom cùng loại: đơn thức đồng dạng', 'Gather the same kind: like terms'), items: [
-            { svg: picMoney, alt: q('2 tờ 10 000 đồng cộng 3 tờ 10 000 đồng bằng 5 tờ 10 000 đồng.', '2 notes of 10 000 dong plus 3 notes of 10 000 dong make 5 notes of 10 000 dong.'),
-              text: q('Tiền cùng mệnh giá thì đếm gộp lại, 2 tờ cộng 3 tờ thành 5 tờ.', 'Notes of the same value are counted together: 2 notes plus 3 notes is 5 notes.') },
-            { svg: picLike, alt: q('2 thẻ x² cộng 3 thẻ x² bằng 5 thẻ x².', '2 x² tiles plus 3 x² tiles make 5 x² tiles.'),
-              text: q('Thẻ cùng hình cũng gộp như thế, 2x² + 3x² = 5x². Đó là hai đơn thức đồng dạng.', 'Same-shaped tiles combine the same way: 2x² + 3x² = 5x². These are like terms.') },
-            { svg: picUnlike, alt: q('x²y bằng x · x · y, còn xy² bằng x · y · y. Với x = 2, y = 1 thì ra 4 và 2.', 'x²y is x · x · y, but xy² is x · y · y. With x = 2, y = 1 they give 4 and 2.'),
-              text: q('x²y và xy² khác phần biến, thử x = 2, y = 1 ra 4 và 2, nên không đồng dạng.', 'x²y and xy² have different variable parts. With x = 2, y = 1 they give 4 and 2. Not alike.') },
+            { svg: picMoney, alt: q('3 tờ 10 000 đồng cộng 4 tờ 10 000 đồng bằng 7 tờ 10 000 đồng.', '3 notes of 10 000 dong plus 4 notes of 10 000 dong make 7 notes of 10 000 dong.'),
+              text: q('Tiền cùng mệnh giá thì đếm gộp lại, 3 tờ cộng 4 tờ thành 7 tờ.', 'Notes of the same value are counted together: 3 notes plus 4 notes is 7 notes.') },
+            { svg: picLike, alt: q('3 thẻ x² cộng 4 thẻ x² bằng 7 thẻ x².', '3 x² tiles plus 4 x² tiles make 7 x² tiles.'),
+              text: q('Thẻ cùng hình cũng gộp như thế, 3x² + 4x² = 7x². Đó là hai đơn thức đồng dạng.', 'Same-shaped tiles combine the same way: 3x² + 4x² = 7x². These are like terms.') },
+            { svg: picUnlike, alt: q('x²y bằng x · x · y, còn xy² bằng x · y · y. Với x = 3, y = 2 thì ra 18 và 12.', 'x²y is x · x · y, but xy² is x · y · y. With x = 3, y = 2 they give 18 and 12.'),
+              text: q('x²y và xy² khác phần biến, thử x = 3, y = 2 ra 18 và 12, nên không đồng dạng.', 'x²y and xy² have different variable parts. With x = 3, y = 2 they give 18 and 12. Not alike.') },
             { svg: picSub, alt: q('5 thẻ xy, bên dưới 2 thẻ −xy đỏ. Mỗi cặp bằng 0, còn lại 3 thẻ xy.', '5 xy tiles with 2 red −xy tiles below. Each pair is 0, so 3 xy tiles are left.'),
               text: q('Phép trừ cũng vậy, con trừ hệ số và giữ nguyên phần biến, nên 5xy − 2xy = 3xy.', 'Subtraction works the same way: subtract the coefficients, keep the variable part. 5xy − 2xy = 3xy.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“2x + 3y = 5xy.”** Sai rồi. x và y là hai loại khác nhau, như tờ 10 000 đồng và tờ 5 000 đồng. Thử x = 10, y = 5 thì vế trái bằng 35, còn vế phải bằng 250.',
-            '**“2x + 3y = 5xy.”** Wrong. x and y are different kinds, like a 10 000 note and a 5 000 note. Try x = 10, y = 5: the left side is 35, the right side is 250.') },
-          { type: 'callout', kind: 'myth', text: q('**“x²y và xy² đồng dạng vì cùng có x và y.”** Sai. Đồng dạng thì từng biến phải có cùng số mũ. Với x = 2, y = 1 thì x²y = 4 còn xy² = 2.',
-            '**“x²y and xy² are alike because both have x and y.”** Wrong. Like terms need the same exponent on each variable. With x = 2, y = 1: x²y = 4 but xy² = 2.') },
+          { type: 'callout', kind: 'myth', text: q('**“3x + 6y = 9xy.”** Sai rồi. x và y là hai loại khác nhau, như tờ 20 000 đồng và tờ 10 000 đồng. Thử x = 20, y = 10 thì vế trái bằng 120, còn vế phải bằng 1 800.',
+            '**“3x + 6y = 9xy.”** Wrong. x and y are different kinds, like a 20 000 note and a 10 000 note. Try x = 20, y = 10: the left side is 120, the right side is 1 800.') },
+          { type: 'callout', kind: 'myth', text: q('**“x²y và xy² đồng dạng vì cùng có x và y.”** Sai. Đồng dạng thì từng biến phải có cùng số mũ. Với x = 3, y = 2 thì x²y = 18 còn xy² = 12.',
+            '**“x²y and xy² are alike because both have x and y.”** Wrong. Like terms need the same exponent on each variable. With x = 3, y = 2: x²y = 18 but xy² = 12.') },
           { type: 'chain', title: q('Đa thức: thu gọn rồi mới tìm bậc', 'Polynomials: simplify first, then find the degree'), items: [
             { svg: picTerms, alt: q('Đa thức 3x² + 2x − 5 có 3 hạng tử: 3x², 2x và −5.', 'The polynomial 3x² + 2x − 5 has 3 terms: 3x², 2x and −5.'),
               text: q('Đa thức là tổng các đơn thức. Mỗi đơn thức trong tổng là một hạng tử.', 'A polynomial is a sum of monomials. Each monomial in the sum is a term.') },
             { svg: picCollect, alt: q('Các thẻ x², x, x, x², x², −x, 1 gom lại thành 3 thẻ x², 1 thẻ x, 1 thẻ 1. Một thẻ x và thẻ −x bị gạch bỏ.', 'Tiles x², x, x, x², x², −x, 1 are gathered into 3 x² tiles, 1 x tile and 1 unit tile. One x tile and the −x tile are crossed out.'),
               text: q('Thu gọn là gom các hạng tử đồng dạng. Thẻ x và thẻ −x khử nhau, còn 3x² + x + 1.', 'Simplifying gathers like terms. An x and a −x cancel: 3x² + x + 1 is left.') },
-            { svg: picFirst, alt: q('x³ + 2x − x³ thu gọn còn 2x, có bậc 1, không phải bậc 3.', 'x³ + 2x − x³ simplifies to 2x, degree 1, not degree 3.'),
-              text: q('Thu gọn trước rồi mới tìm bậc, nên x³ + 2x − x³ = 2x có bậc 1.', 'Simplify before finding the degree: x³ + 2x − x³ = 2x has degree 1.') },
-            { svg: picHighest, alt: q('Đa thức x²y + 3xy − 4 có các hạng tử bậc 3, 2, 0. Bậc của đa thức là 3, không phải 3 + 2 + 0 = 5.', 'In x²y + 3xy − 4 the terms have degrees 3, 2, 0. The degree is 3, not 3 + 2 + 0 = 5.'),
+            { svg: picFirst, alt: q('x³ + 3x − x³ thu gọn còn 3x, có bậc 1, không phải bậc 3.', 'x³ + 3x − x³ simplifies to 3x, degree 1, not degree 3.'),
+              text: q('Thu gọn trước rồi mới tìm bậc, nên x³ + 3x − x³ = 3x có bậc 1.', 'Simplify before finding the degree: x³ + 3x − x³ = 3x has degree 1.') },
+            { svg: picHighest, alt: q('Đa thức x⁵y + 3x²y − 7 có các hạng tử bậc 6, 3, 0. Bậc của đa thức là 6, không phải 6 + 3 + 0 = 9.', 'In x⁵y + 3x²y − 7 the terms have degrees 6, 3, 0. The degree is 6, not 6 + 3 + 0 = 9.'),
               text: q('Bậc của đa thức là bậc cao nhất của các hạng tử, không phải tổng các bậc.', 'The degree of a polynomial is the highest degree of its terms, not their sum.') }
           ] },
           { type: 'check', question: { id: 'c-poly-degree', type: 'mcq',
@@ -328,13 +351,13 @@
               { text: q('8', '8'), feedback: q('Con đang cộng bậc các hạng tử lại (3 + 2 + 3). Bậc đa thức là bậc cao nhất sau khi thu gọn.', 'You added the degrees: 3 + 2 + 3. The degree is the highest one after simplifying.') }
             ],
             explain: q('Thu gọn trước, rồi lấy bậc cao nhất của các hạng tử còn lại.', 'Simplify first, then take the highest degree of the terms that are left.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Bậc của đa thức là tổng bậc các hạng tử.”** Sai rồi. Bậc của đa thức là bậc cao nhất của các hạng tử ở dạng thu gọn, nên x² + x + 1 có bậc 2, không phải 3.',
-            '**“The degree of a polynomial is the sum of the degrees of its terms.”** Wrong. It is the degree of the highest term in the simplest form. x² + x + 1 has degree 2, not 3.') },
+          { type: 'callout', kind: 'myth', text: q('**“Bậc của đa thức là tổng bậc các hạng tử.”** Sai rồi. Bậc của đa thức là bậc cao nhất của các hạng tử ở dạng thu gọn, nên x³ + x + 1 có bậc 3, không phải 4.',
+            '**“The degree of a polynomial is the sum of the degrees of its terms.”** Wrong. It is the degree of the highest term in the simplest form. x³ + x + 1 has degree 3, not 4.') },
           { type: 'chain', title: q('Tính giá trị của đa thức', 'The value of a polynomial'), items: [
-            { svg: picGrid, alt: q('Với x = 3, y = 2: thẻ x² có 9 ô vuông, thẻ xy có 6 ô, thẻ y² có 4 ô.', 'With x = 3, y = 2: the x² tile holds 9 unit squares, the xy tile 6, the y² tile 4.'),
-              text: q('Cho x = 3, y = 2. Thẻ x² có 9 ô vuông, thẻ xy có 6 ô, thẻ y² có 4 ô.', 'Let x = 3, y = 2. The x² tile holds 9 unit squares, the xy tile 6, the y² tile 4.') },
-            { svg: picValue, alt: q('P = x² + 2xy − y² vẽ bằng 1 thẻ x², 2 thẻ xy và 1 thẻ −y² đỏ. P = 9 + 6 + 6 − 4 = 17.', 'P = x² + 2xy − y² drawn as 1 x² tile, 2 xy tiles and 1 red −y² tile. P = 9 + 6 + 6 − 4 = 17.'),
-              text: q('Con thay số vào từng hạng tử rồi tính, được P = 9 + 12 − 4 = 17.', 'Put the numbers into each term and work it out: P = 9 + 12 − 4 = 17.') },
+            { svg: picGrid, alt: q('Với x = 4, y = 3: thẻ x² có 16 ô vuông, thẻ xy có 12 ô, thẻ y² có 9 ô.', 'With x = 4, y = 3: the x² tile holds 16 unit squares, the xy tile 12, the y² tile 9.'),
+              text: q('Cho x = 4, y = 3. Thẻ x² có 16 ô vuông, thẻ xy có 12 ô, thẻ y² có 9 ô.', 'Let x = 4, y = 3. The x² tile holds 16 unit squares, the xy tile 12, the y² tile 9.') },
+            { svg: picValue, alt: q('P = x² + xy − y² vẽ bằng 1 thẻ x², 1 thẻ xy và 1 thẻ −y² đỏ. P = 16 + 12 − 9 = 19.', 'P = x² + xy − y² drawn as 1 x² tile, 1 xy tile and 1 red −y² tile. P = 16 + 12 − 9 = 19.'),
+              text: q('Con thay số vào từng hạng tử rồi tính, được P = 16 + 12 − 9 = 19.', 'Put the numbers into each term and work it out: P = 16 + 12 − 9 = 19.') },
             { svg: picFast, alt: q('Q = 4x² + 3x − 4x² − 2x thu gọn còn x. Khi x = 7 thì Q = 7.', 'Q = 4x² + 3x − 4x² − 2x simplifies to x. When x = 7, Q = 7.'),
               text: q('Thu gọn trước sẽ tính nhanh hơn nhiều, Q chỉ còn x nên khi x = 7 thì Q = 7.', 'Simplifying first is faster: Q is just x, so when x = 7, Q = 7.') }
           ] },
@@ -345,16 +368,16 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ có “Đa thức” ở giữa và bốn góc. Đơn thức 6x²y có hệ số 6, bậc 2 + 1 = 3. Đồng dạng: 2x² + 3x² = 5x², còn 2x + 3y khác 5xy. Thu gọn: x + (−x) = 0, x³ + 2x − x³ = 2x có bậc 1. Giá trị: x = 3 thì x² = 9, x² + 2x = 9 + 6; thay số rồi tính.',
-            'A map with “Polynomial” in the middle and four corners. The monomial 6x²y has coefficient 6, degree 2 + 1 = 3. Like terms: 2x² + 3x² = 5x², but 2x + 3y is not 5xy. Simplify: x + (−x) = 0, x³ + 2x − x³ = 2x has degree 1. Value: x = 3 gives x² = 9 and x² + 2x = 9 + 6; put the numbers in.'),
+          alt: q('Sơ đồ có “Đa thức” ở giữa và bốn góc. Đơn thức 6x²y có hệ số 6, bậc 2 + 1 = 3. Đồng dạng: 3x² + 4x² = 7x², còn 3x + 6y khác 9xy. Thu gọn: x + (−x) = 0, x³ + 3x − x³ = 3x có bậc 1. Giá trị: x = 3 thì x² = 9, x² + 4x = 9 + 12; thay số rồi tính.',
+            'A map with “Polynomial” in the middle and four corners. The monomial 6x²y has coefficient 6, degree 2 + 1 = 3. Like terms: 3x² + 4x² = 7x², but 3x + 6y is not 9xy. Simplify: x + (−x) = 0, x³ + 3x − x³ = 3x has degree 1. Value: x = 3 gives x² = 9 and x² + 4x = 9 + 12; put the numbers in.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picParts, alt: q('6 là hệ số, x²y là phần biến.', '6 is the coefficient, x²y the variable part.'), text: q('Đơn thức thu gọn gồm hệ số và phần biến.', 'A monomial in simplest form has a coefficient and a variable part.') },
           { svg: picDeg, alt: q('Bậc của 6x²y là 2 + 1 = 3.', 'The degree of 6x²y is 2 + 1 = 3.'), text: q('Bậc của đơn thức là tổng số mũ của các biến.', 'The degree of a monomial is the sum of the exponents.') },
-          { svg: picLike, alt: q('2x² + 3x² = 5x² bằng thẻ.', '2x² + 3x² = 5x² with tiles.'), text: q('Chỉ cộng, trừ được các đơn thức đồng dạng, tức là cùng phần biến.', 'Only like terms, with the same variable part, can be added or subtracted.') },
+          { svg: picLike, alt: q('3x² + 4x² = 7x² bằng thẻ.', '3x² + 4x² = 7x² with tiles.'), text: q('Chỉ cộng, trừ được các đơn thức đồng dạng, tức là cùng phần biến.', 'Only like terms, with the same variable part, can be added or subtracted.') },
           { svg: picCollect, alt: q('Thu gọn x² + 2x + 2x² − x + 1 thành 3x² + x + 1.', 'x² + 2x + 2x² − x + 1 simplifies to 3x² + x + 1.'), text: q('Thu gọn bằng cách gom hạng tử đồng dạng, cặp đối nhau bằng 0.', 'To simplify, gather like terms; opposite pairs make 0.') },
-          { svg: picHighest, alt: q('Bậc của x²y + 3xy − 4 là 3.', 'The degree of x²y + 3xy − 4 is 3.'), text: q('Bậc đa thức là bậc cao nhất của hạng tử sau khi thu gọn.', 'Degree of a polynomial: the highest term degree, after simplifying.') },
-          { svg: picValue, alt: q('P = 9 + 6 + 6 − 4 = 17 khi x = 3, y = 2.', 'P = 9 + 6 + 6 − 4 = 17 when x = 3, y = 2.'), text: q('Muốn tính giá trị, con thay số vào từng hạng tử rồi tính.', 'To find the value, put the numbers into each term.') }
+          { svg: picHighest, alt: q('Bậc của x⁵y + 3x²y − 7 là 6.', 'The degree of x⁵y + 3x²y − 7 is 6.'), text: q('Bậc đa thức là bậc cao nhất của hạng tử sau khi thu gọn.', 'Degree of a polynomial: the highest term degree, after simplifying.') },
+          { svg: picValue, alt: q('P = 16 + 12 − 9 = 19 khi x = 4, y = 3.', 'P = 16 + 12 − 9 = 19 when x = 4, y = 3.'), text: q('Muốn tính giá trị, con thay số vào từng hạng tử rồi tính.', 'To find the value, put the numbers into each term.') }
         ],
         links: [
           { lesson: 'm7-rational', note: q('Ở lớp 7 con đã làm quen với số hữu tỉ. Hệ số của đơn thức và số thay cho x, y có thể là số hữu tỉ bất kì, như −3 hay 0,5.', 'In grade 7 you worked with rational numbers. Coefficients and the values put in for x, y can be any rational number, like -3 or 0.5.') },
@@ -378,22 +401,22 @@
             explain: q('Đồng dạng là có hệ số khác 0 và cùng phần biến, tức là giống nhau cả biến lẫn số mũ ở từng biến.', 'Like terms have non-zero coefficients and the same variable part: same variables, same exponent on each.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Bạn An viết: 2x + 3y = 5xy. An sai ở đâu?', 'An writes: 2x + 3y = 5xy. What is An\'s mistake?'),
+            prompt: q('An thu gọn 2x²y − 5xy − x²y + 3xy = (2x²y − x²y) + (−5xy + 3xy) = x²y − 8xy. An sai ở chỗ nào?', 'An simplifies 2x²y − 5xy − x²y + 3xy = (2x²y − x²y) + (−5xy + 3xy) = x²y − 8xy. Where is the mistake?'),
             options: [
-              { text: q('2x và 3y không đồng dạng', '2x and 3y are not like terms'), correct: true, feedback: q('Chuẩn rồi, khác phần biến thì không gộp được nên 2x + 3y phải giữ nguyên.', 'Right. Different variable parts cannot be combined, so 2x + 3y stays as it is.') },
-              { text: q('An đúng rồi, vì 2 cộng 3 bằng 5', 'An is right, because 2 plus 3 is 5'), feedback: q('Thử với x = 10, y = 5 thì 2x + 3y = 35, còn 5xy = 250. Hai vế khác nhau nên An sai.', 'Try x = 10, y = 5: 2x + 3y = 35 but 5xy = 250. The sides differ, so An is wrong.') },
-              { text: q('An phải viết là 6xy mới đúng', 'An should have written 6xy'), feedback: q('6xy là kết quả của phép nhân 2x · 3y. Ở đây là phép cộng, mà 2x và 3y thì không gộp được.', '6xy is what you get from 2x · 3y. This is an addition, and 2x and 3y cannot be combined.') }
+              { text: q('Phép tính −5xy + 3xy', 'The sum −5xy + 3xy'), correct: true, feedback: q('Đúng rồi! Cộng hệ số thì −5 + 3 = −2, nên kết quả là x²y − 2xy.', 'Right! Adding the coefficients gives −5 + 3 = −2, so the result is x²y − 2xy.') },
+              { text: q('Phép tính 2x²y − x²y', 'The sum 2x²y − x²y'), feedback: q('Hệ số của −x²y là −1, mà 2 − 1 = 1 nên phép tính này đúng. Con xem lại phần còn lại nhé.', 'The coefficient of −x²y is −1, and 2 − 1 = 1, so this part is right. Check the other part.') },
+              { text: q('Bước gom các hạng tử đồng dạng', 'The step of gathering like terms'), feedback: q('An gom đúng: x²y đi với x²y, xy đi với xy. Lỗi nằm ở bước tính sau đó.', 'An gathers correctly: x²y with x²y, xy with xy. The mistake comes later, in the calculation.') }
             ],
-            explain: q('Chỉ cộng được các đơn thức đồng dạng. Khác phần biến thì con giữ nguyên tổng.', 'Only like terms can be added. With different variable parts, leave the sum as it is.') },
+            explain: q('Gom đúng loại rồi vẫn phải cộng hệ số kèm dấu: 2x²y − 5xy − x²y + 3xy = x²y − 2xy.', 'After gathering the right kinds, add the coefficients with their signs: 2x²y − 5xy − x²y + 3xy = x²y − 2xy.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
-            prompt: q('Đa thức x² + 3x có bậc 2. Nếu thêm hạng tử −x² thì bậc thay đổi thế nào?', 'x² + 3x has degree 2. What happens to the degree if you add the term −x²?'),
+            prompt: q('Đa thức 4x³ + 2x − 1 có bậc 3. Cộng thêm đơn thức nào thì đa thức thu gọn chỉ còn bậc 1?', 'The polynomial 4x³ + 2x − 1 has degree 3. Which monomial should you add so that the simplified polynomial has degree 1?'),
             options: [
-              { text: q('Bậc giảm từ 2 xuống 1', 'It drops from 2 to 1'), correct: true, feedback: q('Đúng thế, x² − x² = 0 nên chỉ còn 3x, có bậc 1.', 'Right. x² − x² = 0, only 3x is left, with degree 1.') },
-              { text: q('Vẫn bậc 2, vì vẫn còn viết x²', 'Still 2, because x² is still written'), feedback: q('Con chưa thu gọn rồi. x² và −x² khử nhau nên không còn hạng tử bậc 2 nữa.', 'You did not simplify. x² and −x² cancel, so no degree-2 term is left.') },
-              { text: q('Tăng thành 5, vì 2 + 1 + 2 = 5', 'It rises to 5, since 2 + 1 + 2 = 5'), feedback: q('Bậc đa thức không phải tổng bậc các hạng tử, và con còn phải thu gọn trước nữa.', 'The degree is not the sum of the term degrees, and you must simplify first.') }
+              { text: q('−4x³', '−4x³'), correct: true, feedback: q('Đúng thế! 4x³ − 4x³ = 0 nên chỉ còn 2x − 1, có bậc 1.', 'Right! 4x³ − 4x³ = 0, leaving 2x − 1, which has degree 1.') },
+              { text: q('−x³', '−x³'), feedback: q('4x³ − x³ = 3x³ vẫn còn hạng tử bậc 3, nên bậc không giảm.', '4x³ − x³ = 3x³ still has a degree-3 term, so the degree does not drop.') },
+              { text: q('−4x²', '−4x²'), feedback: q('−4x² không đồng dạng với 4x³ nên hạng tử bậc 3 vẫn còn nguyên.', '−4x² is not like 4x³, so the degree-3 term is still there.') }
             ],
-            explain: q('Thêm một hạng tử có thể khử mất hạng tử cũ, nên con luôn thu gọn trước rồi mới tìm bậc.', 'Adding a term can cancel an old one; always simplify before finding the degree.') },
+            explain: q('Muốn mất hạng tử bậc 3 thì cộng đơn thức đối của nó. Còn lại 2x − 1 có bậc 1.', 'To remove the degree-3 term, add its opposite. What is left, 2x − 1, has degree 1.') },
 
           { id: 'p-coef', type: 'mcq', kind: 'explain',
             prompt: q('Đơn thức −x³y có hệ số là bao nhiêu?', 'What is the coefficient of the monomial −x³y?'),
@@ -409,8 +432,8 @@
             prompt: q('Đa thức 3x²y³ − xy + 7 có bậc là bao nhiêu?', 'What is the degree of 3x²y³ − xy + 7?'),
             answer: 5, tolerance: 0,
             commonErrors: [
-              { value: 3, feedback: q('Con mới lấy số mũ lớn nhất của một biến thôi. Hạng tử 3x²y³ có bậc là 2 + 3 = 5.', 'You took only the largest single exponent. The term 3x²y³ has degree 2 + 3 = 5.') },
-              { value: 7, feedback: q('Con đang cộng bậc các hạng tử lại (5 + 2 + 0). Bậc đa thức là bậc lớn nhất, tức là 5.', 'You added the term degrees: 5 + 2 + 0. The degree is the highest one: 5.') }
+              { value: 3, feedback: q('Con mới lấy số mũ lớn nhất của một biến thôi. Bậc của 3x²y³ phải cộng số mũ của cả hai biến.', 'You took only the largest single exponent. The degree of 3x²y³ adds the exponents of both variables.') },
+              { value: 7, feedback: q('Con đang cộng bậc các hạng tử lại. Bậc đa thức chỉ lấy bậc lớn nhất trong các bậc đó.', 'You added the degrees of the terms. The degree of a polynomial is only the largest of them.') }
             ],
             wrongFeedback: q('Con tìm bậc của từng hạng tử 3x²y³, −xy và 7, rồi lấy bậc lớn nhất.', 'Find the degree of each term (3x²y³, −xy and 7), then take the largest.'),
             explain: q('Các hạng tử có bậc 5, 2 và 0. Đa thức đã thu gọn nên bậc là 5.', 'The terms have degrees 5, 2 and 0. The polynomial is already simplified, so its degree is 5.') },
@@ -437,9 +460,8 @@
             wrongFeedback: q('Nếu tìm bậc trước khi thu gọn, con có thể tính cả hạng tử sẽ bị triệt tiêu.', 'If you find degrees before simplifying, you may count a term that later cancels.'),
             explain: q('Thu gọn xong mới tìm bậc, và bậc đa thức là bậc lớn nhất.', 'Simplify first, then find the degrees; the polynomial\'s degree is the highest.') },
 
-          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương I, Bài 1–2, nguồn mở đợt 3 nhóm N; words and pictures our own) */
           { id: 'm8-poly-whatif-change-coef', type: 'mcq', kind: 'what-if',
-            prompt: q('Đa thức x² + 3x có bậc 2. Nếu thay vì thêm −x², con thêm hạng tử 2x² thì đa thức thu gọn và bậc mới là gì?', 'The polynomial x² + 3x has degree 2. If you add 2x² instead of −x², what are the simplified polynomial and its degree?'),
+            prompt: q('Đa thức x² + 3x có bậc 2. Nếu con cộng thêm hạng tử 2x² thì đa thức thu gọn và bậc mới là gì?', 'The polynomial x² + 3x has degree 2. If you add the term 2x², what are the simplified polynomial and its degree?'),
             figure: { svg: picAddCoef,
               alt: q('Thẻ x² và ba thanh x cộng thêm hai thẻ x², bên dưới là khung dấu hỏi tìm đa thức thu gọn và bậc mới.', 'One x² tile and three x bars plus two x² tiles, with a question box below asking for the simplified polynomial and degree.') },
             options: [
@@ -455,27 +477,27 @@
         intro: q('Ta hay gặp đa thức khi tính tiền hay diện tích mà chưa biết số cụ thể. Con thử làm vài bài nhé.', 'Polynomials appear when you work out money or area before you know the exact numbers. Try these.'),
         figure: { svg: figFloor,
           alt: q('Phòng hình vuông cạnh x mét ghép với hành lang dài x mét, rộng 2 mét. Hình vẽ đúng tỉ lệ khi x = 4.', 'A square room of side x metres joined to a hallway x metres long and 2 metres wide. Drawn to scale for x = 4.'),
-          caption: q('Diện tích nền nhà là x² + 2x (m²).', 'The floor area is x² + 2x (m²).') },
+          caption: q('Nền nhà nhìn từ trên xuống.', 'The floor seen from above.') },
         questions: [
           { id: 'a-area', type: 'numeric', kind: 'connect',
-            prompt: q('Nền nhà gồm phòng vuông cạnh x mét và hành lang dài x mét, rộng 2 mét, nên diện tích là x² + 2x. Khi x = 4, diện tích là bao nhiêu?', 'The floor is a square room of side x metres and a hallway x metres long and 2 metres wide, so the area is x² + 2x. When x = 4, what is the area?'),
+            prompt: q('Nền nhà gồm một phòng vuông cạnh x mét và một hành lang dài x mét, rộng 2 mét. Khi x = 4, diện tích cả nền là bao nhiêu mét vuông?', 'A floor has a square room of side x metres and a hallway x metres long and 2 metres wide. When x = 4, what is the area of the whole floor in square metres?'),
             figure: {
-              svg: '<svg viewBox="0 0 400 408" role="img" aria-label="Sơ đồ nối diện tích hình ghép với đa thức x² + 2x"><rect x="14" y="14" width="372" height="176" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="48" font-size="22">Hình học (Lớp 3–7)</text><text class="en" x="200" text-anchor="middle" fill="#1D4ED8" font-weight="700" y="71" font-size="18">Geometry (Grades 3–7)</text></g><rect x="137" y="94" width="72" height="72" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="173" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#1E3A8A">x²</text><rect x="213" y="94" width="36" height="72" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="231" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#92400E">2x</text><path d="M200,196 L200,224 M193,215 L200,224 L207,215" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="230" width="372" height="164" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="264" font-size="22">Đa thức biểu diễn diện tích</text><text class="en" x="200" text-anchor="middle" fill="#047857" font-weight="700" y="287" font-size="18">Polynomial for the total area</text></g><text x="200" y="321" text-anchor="middle" font-size="24" font-weight="700" fill="#065F46">S = x² + 2x</text><g class="bi-svg"><text class="vi" x="200" text-anchor="middle" fill="#047857" y="353" font-size="22">Thay x = 4 vào từng hạng tử</text><text class="en" x="200" text-anchor="middle" fill="#047857" y="376" font-size="18">Put x = 4 into each term</text></g></svg>',
-              alt: q('Hai mảnh nền nhà ghép lại thành đa thức x² + 2x; thay x = 4 vào từng hạng tử rồi cộng.', 'The two floor pieces form x² + 2x; put x = 4 into each term and add.')
+              svg: picFloor,
+              alt: q('Phòng vuông cạnh x mét và hành lang dài x mét, rộng 2 mét nằm sát nhau.', 'A square room of side x metres next to a hallway x metres long and 2 metres wide.')
             },
             answer: 24, tolerance: 0, unit: q('m²', 'm²'),
             commonErrors: [
-              { value: 16, feedback: q('Đó mới là diện tích phòng thôi. Con nhớ cộng thêm hành lang 2 · 4 = 8 m² nữa.', 'That is just the room. Add the hallway: 2 · 4 = 8 m².') },
+              { value: 16, feedback: q('Đó mới là diện tích phòng thôi. Con nhớ cộng thêm diện tích hành lang rộng 2 m, dài 4 m nữa.', 'That is just the room. Add the hallway of width 2 m and length 4 m.') },
               { value: 36, feedback: q('Con đang tính như hình vuông cạnh x + 2 = 6, nhưng hình ghép này không phải hình vuông.', 'You treated it as a square of side x + 2 = 6. The shape is not a square.') }
             ],
-            wrongFeedback: q('Con thay x = 4 vào từng hạng tử, được x² = 16 và 2x = 8.', 'Put x = 4 into each term: x² = 16 and 2x = 8.'),
-            explain: q('x² + 2x = 16 + 8 = 24 m².', 'x² + 2x = 16 + 8 = 24 m².') },
+            wrongFeedback: q('Con viết diện tích phòng và diện tích hành lang theo x, thay x = 4 rồi cộng lại.', 'Write the area of the room and of the hallway with x, put in x = 4, then add.'),
+            explain: q('Diện tích nền là x² + 2x. Với x = 4 thì 4² + 2 · 4 = 24 m².', 'The floor area is x² + 2x. With x = 4 it is 4² + 2 · 4 = 24 m².') },
 
           { id: 'a-sales', type: 'mcq', kind: 'real-world',
-            prompt: q('Buổi sáng cửa hàng thu 5x + 2y đồng, buổi chiều thu 3x − y đồng (x là giá 1 kg cam, y là giá 1 kg táo). Cả ngày thu bao nhiêu?', 'The shop takes 5x + 2y dong in the morning and 3x − y dong in the afternoon (x is the price of 1 kg of oranges, y of 1 kg of apples). How much in the whole day?'),
+            prompt: q('Giá 1 kg cam là x đồng, 1 kg táo là y đồng. Sáng cửa hàng thu 5x + 2y đồng. Chiều bán 3 kg cam, trả lại tiền 1 kg táo nên thu 3x − y đồng. Cả ngày thu bao nhiêu?', '1 kg of oranges costs x dong, 1 kg of apples y dong. A shop takes 5x + 2y dong in the morning. In the afternoon it sells 3 kg of oranges and refunds 1 kg of apples, so it takes 3x − y. How much in the whole day?'),
             options: [
               { text: q('8x + y', '8x + y'), correct: true, feedback: q('Đúng rồi, 5x + 3x = 8x và 2y − y = y.', 'Right. 5x + 3x = 8x and 2y − y = y.') },
-              { text: q('8x + 3y', '8x + 3y'), feedback: q('Con quên dấu trừ trước y rồi. Buổi chiều là −y nên 2y − y = y.', 'You lost the minus in front of y. The afternoon has −y, so 2y − y = y.') },
+              { text: q('8x + 3y', '8x + 3y'), feedback: q('Con quên dấu trừ trước y rồi. Buổi chiều cửa hàng trả lại tiền táo.', 'You lost the minus in front of y. In the afternoon the shop refunded apples.') },
               { text: q('9xy', '9xy'), feedback: q('Con đang gộp chung cả cam lẫn táo rồi. x và y khác loại nên phải gom riêng.', 'You lumped oranges and apples together. x and y are different kinds; gather them separately.') }
             ],
             explain: q('Con gom riêng từng loại, hạng tử chứa x với nhau, hạng tử chứa y với nhau.', 'Gather each kind separately: x terms together, y terms together.') },
@@ -495,22 +517,22 @@
 
       review: {
         cards: [
-          { id: 'mono-parts', front: q('Trong đơn thức −4x²y³, đâu là hệ số, phần biến và bậc?', 'In the monomial −4x²y³, what are the coefficient, the variable part and the degree?'),
-            back: q('Hệ số −4, phần biến x²y³, bậc 2 + 3 = 5.', 'Coefficient −4, variable part x²y³, degree 2 + 3 = 5.') },
+          { id: 'mono-parts', front: q('Trong đơn thức −4x³y³, đâu là hệ số, phần biến và bậc?', 'In the monomial −4x³y³, what are the coefficient, the variable part and the degree?'),
+            back: q('Hệ số −4, phần biến x³y³, bậc 3 + 3 = 6.', 'Coefficient −4, variable part x³y³, degree 3 + 3 = 6.') },
           { id: 'not-alike', front: q('Vì sao x²y và xy² không đồng dạng?', 'Why are x²y and xy² not like terms?'),
-            back: q('Vì phần biến khác nhau, x²y = x·x·y còn xy² = x·y·y. Thay x = 2, y = 1 thì ra 4 và 2.', 'Their variable parts differ: x²y = x·x·y but xy² = x·y·y. With x = 2, y = 1 they give 4 and 2.'),
-            figure: { svg: picUnlike, alt: q('x²y khác xy²: với x = 2, y = 1 thì ra 4 và 2.', 'x²y is not xy²: with x = 2, y = 1 they give 4 and 2.') } },
-          { id: 'myth-5xy', front: q('Vì sao 2x + 3y không bằng 5xy?', 'Why is 2x + 3y not equal to 5xy?'),
-            back: q('Vì 2x và 3y không đồng dạng nên không gộp được. Thử x = 10, y = 5 thì 35 khác 250.', '2x and 3y are not like terms, so they cannot be combined. Try x = 10, y = 5: 35 is not 250.') },
+            back: q('Vì phần biến khác nhau, x²y = x·x·y còn xy² = x·y·y. Thay x = 3, y = 2 thì ra 18 và 12.', 'Their variable parts differ: x²y = x·x·y but xy² = x·y·y. With x = 3, y = 2 they give 18 and 12.'),
+            figure: { svg: picUnlike, alt: q('x²y khác xy²: với x = 3, y = 2 thì ra 18 và 12.', 'x²y is not xy²: with x = 3, y = 2 they give 18 and 12.') } },
+          { id: 'myth-5xy', front: q('Vì sao 3x + 6y không bằng 9xy?', 'Why is 3x + 6y not equal to 9xy?'),
+            back: q('Vì 3x và 6y không đồng dạng nên không gộp được. Thử x = 20, y = 10 thì 120 khác 1 800.', '3x and 6y are not like terms, so they cannot be combined. Try x = 20, y = 10: 120 is not 1 800.') },
           { id: 'zero-pair', front: q('Vì sao đặt thẻ x cạnh thẻ −x thì bỏ được cả hai?', 'Why can an x tile and a −x tile both be removed?'),
             back: q('Vì x + (−x) = 0. Thêm 0 không làm đổi đa thức.', 'Because x + (−x) = 0, and adding 0 does not change the polynomial.') },
           { id: 'poly-degree', front: q('Tìm bậc của một đa thức thế nào?', 'How do you find the degree of a polynomial?'),
             back: q('Thu gọn trước, rồi lấy bậc cao nhất của các hạng tử còn lại.', 'Simplify first, then take the highest degree of the terms that are left.'),
-            figure: { svg: picFirst, alt: q('x³ + 2x − x³ = 2x có bậc 1.', 'x³ + 2x − x³ = 2x has degree 1.') } },
+            figure: { svg: picFirst, alt: q('x³ + 3x − x³ = 3x có bậc 1.', 'x³ + 3x − x³ = 3x has degree 1.') } },
           { id: 'constant', front: q('Số 7 có phải là đơn thức không? Nếu có thì bậc mấy?', 'Is the number 7 a monomial? If so, what degree?'),
             back: q('Có. Mỗi số khác 0 là đơn thức bậc 0. Riêng số 0 là đơn thức không có bậc.', 'Yes. Every non-zero number is a monomial of degree 0. The number 0 is a monomial with no degree.') },
-          { id: 'value', front: q('Tính giá trị của x² + 2x tại x = 3 thế nào?', 'How do you find the value of x² + 2x at x = 3?'),
-            back: q('Thay x = 3 vào từng hạng tử, ta được 9 + 6 = 15.', 'Put x = 3 into each term: 9 + 6 = 15.') },
+          { id: 'value', front: q('Tính giá trị của x² + 4x tại x = 3 thế nào?', 'How do you find the value of x² + 4x at x = 3?'),
+            back: q('Thay x = 3 vào từng hạng tử, ta được 9 + 12 = 21.', 'Put x = 3 into each term: 9 + 12 = 21.') },
           { id: 'to-identities', front: q('Ghép 1 thẻ x², 2 thẻ xy và 1 thẻ y² thì được hình gì?', 'What shape do 1 x² tile, 2 xy tiles and 1 y² tile make?'),
             back: q('Một hình vuông cạnh x + y. Sang bài sau, con sẽ dùng hình này để thấy (x + y)² = x² + 2xy + y².', 'A square of side x + y. The next lesson uses it to show (x + y)² = x² + 2xy + y².'),
             figure: { svg: picSquare, alt: q('Thẻ x², hai thẻ xy và thẻ y² ghép thành hình vuông cạnh x + y.', 'An x² tile, two xy tiles and a y² tile form a square of side x + y.') } }

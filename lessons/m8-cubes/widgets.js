@@ -2,7 +2,7 @@
  *   plus   : the cube of side a + b cut into 8 blocks (1 a³, 3 a²b, 3 ab², 1 b³); "Tách" lifts the top layer off and spreads the blocks
  *   diff   : a³ with the corner b³ cut out; split into three slabs of thickness a − b (tops a², ab, b²), then laid flat
  *   sum    : a³ and b³ in opposite corners of the cube (a + b)³; the six mixed blocks taken away
- *   mental : 11³, 9³, 21³, 19³, 101³, 99³ split with (a ± b)³
+ *   mental : 11³, 9³, 31³, 19³, 101³, 99³ split with (a ± b)³
  * Every picture (lab AND lesson cards) is drawn by model.scene(): one fixed isometric projection computed in code,
  * X = (x − y)·cos 30°, Y = (x + y)·sin 30° − z, the same scale u on all three axes, so block sizes are proportional to a and b.
  * Pure model: KL.widgets['m8-cubes/cube-lab'].model (no DOM).
@@ -138,7 +138,7 @@
 
   var model = {
     VALUES: [1, 2, 3, 4],
-    MENTAL: [11, 9, 21, 19, 101, 99],
+    MENTAL: [11, 9, 31, 19, 101, 99],
     fmt: fmt,
     proj: proj,
     bounds: bounds,
@@ -278,7 +278,7 @@
   function cubeLab(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, el = KL.svg.el;
     var st = { mode: 'plus', a: 2, b: 1, step: 0, mental: 0 };
-    var seenPlus = {}, seenMental = {};
+    var seenPlus = {}, seenMental = {}, doneTasks = {};
     KL.ui.addStyle('m8-cubes', '.m8c-lab .wk-seg button{min-height:46px;min-width:46px}.m8c-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}' +
       '.m8c-lab .wk-seg button:disabled{opacity:.3;cursor:not-allowed}.m8c-lab [hidden]{display:none}' +
       '.m8c-big{font-size:1.05rem}.m8c-lab .wk-readout{flex-direction:column;align-items:flex-start}.m8c-sw{border-left:8px solid transparent}');
@@ -359,11 +359,15 @@
       return '<text x="' + q[0] + '" y="' + r1(q[1] + (size || 18) * 0.35) + '" text-anchor="middle" font-size="' + (size || 18) + '" font-weight="800" fill="' + color +
         '" stroke="#fff" stroke-width="4" paint-order="stroke">' + s + '</text>';
     }
-    /* labels on the top face of each block, only where the face is big enough to hold them */
+    /* labels on the top face of each block, only where the whole label fits inside the face (the colour key under the picture names every block) */
+    function fitsTop(p, name, u) {
+      var hx = name.length * 0.55 * 18 / 2 / C, hy = 0.36 * 18 * 2;   // half width and half height of the label, turned into the slanted axes
+      return (hx + hy) / 2 <= Math.min(p.w, p.d) * u / 2;
+    }
     function topLabels(sc, list, names) {
       return list.map(function (p) {
-        if (Math.min(p.w, p.d) * sc.u < 24 || !names[p.k]) return '';
-        return label(sc.P, [p.x + p.w / 2, p.y + p.d / 2, p.z + p.h], names[p.k], (PAL[p.k] || PAL.whole).edge, 17);
+        if (!names[p.k] || !fitsTop(p, names[p.k], sc.u)) return '';
+        return label(sc.P, [p.x + p.w / 2, p.y + p.d / 2, p.z + p.h], names[p.k], (PAL[p.k] || PAL.whole).edge, 18);
       }).join('');
     }
     var NAMES = { a3: 'a³', a2b: 'a²b', ab2: 'ab²', b3: 'b³', 'slab-a2': 'a²', 'slab-ab': 'ab', 'slab-b2': 'b²' };
@@ -389,7 +393,7 @@
           en: 'The top layer is ' + a + ' thick, the bottom layer ' + b + ' thick. There are 8 blocks: 1 a³, 3 a²b, 3 ab², 1 b³, ' + F(cp.sum) + ' small cubes in all.' }
         : { vi: 'Khối lập phương cạnh ' + (a + b) + ' có ' + F(cp.total) + ' khối nhỏ. Bấm Tách để xem nó gồm những khối nào.',
           en: 'The cube of side ' + (a + b) + ' has ' + F(cp.total) + ' small cubes. Press Split to see which blocks make it up.' });
-      if (st.step) { seenPlus[a + ',' + b] = true; if (Object.keys(seenPlus).length >= 2) ctx.done('plus-split'); }
+      if (st.step) { seenPlus[a + ',' + b] = true; if (Object.keys(seenPlus).length >= 2 && !doneTasks['plus-split']) { doneTasks['plus-split'] = true; ctx.done('plus-split'); } }
     }
 
     function drawDiff() {
@@ -398,7 +402,8 @@
       var states = [grid(dp.slabs).map(function (p) { p.k = 'whole'; p.thin = true; return p; }).concat([dp.cut]), grid(dp.apart), grid(dp.flat)];
       var ft = fit(states);
       var list = states[st.step], sc = scene(list, ft.rect, { u: ft.u });
-      layer.innerHTML = sc.svg + (st.step ? topLabels(sc, list.filter(function (p) { return st.step === 2 || p.k === 'slab-a2'; }), NAMES) : '');
+      /* step 1 has no labels: the upper slabs hang over the top of the a² slab, so its label would land on another slab */
+      layer.innerHTML = sc.svg + (st.step === 2 ? topLabels(sc, list, NAMES) : '');
       btn([{ vi: 'Tách', en: 'Split' }, { vi: 'Đặt nằm', en: 'Lay them flat' }, { vi: 'Ghép lại', en: 'Put it back' }][st.step]);
       values(st.step === 0 ? [
         same('a³ − b³ = ' + F(a * a * a) + ' − ' + F(b * b * b) + ' = ' + F(dp.left))
@@ -414,7 +419,7 @@
         { vi: 'Phần còn lại tách được thành 3 tấm. Tấm nào cũng có một cạnh dài a − b = ' + (a - b) + '.', en: 'What is left splits into 3 slabs. Each slab has one edge a − b = ' + (a - b) + '.' },
         { vi: 'Đặt 3 tấm nằm xuống, cùng cao a − b = ' + (a - b) + '. Mặt trên là a², ab, b², nên a³ − b³ = (a − b)(a² + ab + b²).', en: 'Lay the 3 slabs flat, all ' + (a - b) + ' high. Their tops are a², ab, b², so a³ − b³ = (a − b)(a² + ab + b²).' }
       ][st.step]);
-      if (st.step === 2) ctx.done('diff-slabs');
+      if (st.step === 2 && !doneTasks['diff-slabs']) { doneTasks['diff-slabs'] = true; ctx.done('diff-slabs'); }
     }
 
     function drawSum() {
@@ -431,7 +436,7 @@
       say(st.step
         ? { vi: 'Bỏ 6 khối a²b và ab² (' + F(sp.removed) + ' khối nhỏ), chỉ còn a³ và b³ ở hai góc đối nhau: ' + F(cs.left) + ' khối nhỏ.', en: 'Take out the 6 blocks a²b and ab² (' + F(sp.removed) + ' small cubes); only a³ and b³ are left, in opposite corners: ' + F(cs.left) + ' small cubes.' }
         : { vi: 'a³ và b³ nằm ở hai góc đối nhau của khối cạnh ' + (a + b) + '. Bấm nút để bỏ 6 khối còn lại.', en: 'a³ and b³ sit in opposite corners of the cube of side ' + (a + b) + '. Press the button to take out the other 6 blocks.' });
-      if (st.step) ctx.done('sum-remove');
+      if (st.step && !doneTasks['sum-remove']) { doneTasks['sum-remove'] = true; ctx.done('sum-remove'); }
     }
 
     function drawMental() {
@@ -447,7 +452,7 @@
         : { vi: n + ' kém ' + r.base + ' là ' + d + ', nên dùng (a − b)³ với a = ' + r.base + ', b = ' + d + '. Dấu đổi lần lượt: cộng, trừ, cộng, trừ.', en: n + ' is ' + d + ' less than ' + r.base + ', so use (a − b)³ with a = ' + r.base + ', b = ' + d + '. The signs go plus, minus, plus, minus.' });
       seenMental[n] = true;
       var keys = Object.keys(seenMental);
-      if (keys.length >= 2 && keys.some(function (k) { return model.mentalCube(+k).d < 0; })) ctx.done('mental');
+      if (keys.length >= 2 && keys.some(function (k) { return model.mentalCube(+k).d < 0; }) && !doneTasks.mental) { doneTasks.mental = true; ctx.done('mental'); }
     }
 
     function redrawAll() {

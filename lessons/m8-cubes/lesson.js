@@ -1,5 +1,5 @@
 /* [Opus] m8-cubes - Hằng đẳng thức: lập phương của một tổng, lập phương của một hiệu, tổng và hiệu hai lập phương
- * (Toán 8 KNTT, Chương II, Bài 7 và Bài 8). Original text and figures; the textbook is used only for scope, order and terminology.
+ * (Chương trình GDPT 2018 lớp 8). Original text and figures; aligned with Grade 8 curriculum scope, order and terminology.
  * Every 3D picture is drawn by the widget model (KL.widgets['m8-cubes/cube-lab'].model.scene): one fixed isometric projection,
  * the same scale on the three axes, blocks sized exactly a and b units. Each block is <g class="box" data-k data-w data-d data-h>;
  * blocks with the unit cubes drawn also carry data-units = w·d·h. Dashed outlines: <g class="ghost">, the cut corner: <g class="cut">.
@@ -7,7 +7,22 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow;
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var fs = Math.max(21, o.size || 21);
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    var anchor = o.anchor || 'middle';
+    var w = o.weight ? ' font-weight="' + o.weight + '"' : '';
+    var fill = ' fill="' + (o.fill || '#1e293b') + '"';
+    var st = ' stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
+    if (vi === en) {
+      return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '"' + w + fill + st + '>' + vi + '</text>';
+    }
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '"' + w + fill + st + '>' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" fill="' + (o.enFill || '#475569') + '"' + st + '>' + en + '</text></g>';
+  }
   var M = KL.widgets['m8-cubes/cube-lab'].model, scene = M.scene;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9', SLATE = '#475569';
   var KCOL = { a3: BLUE, a2b: ORANGE, ab2: PURPLE, b3: GREEN, 'slab-a2': BLUE, 'slab-ab': ORANGE, 'slab-b2': GREEN };
@@ -57,7 +72,7 @@
   /* ---------- hook: 8 small cubes (side 2) inside the dashed outline of a cube of side 3 ---------- */
   var figHook = (function () {
     var sc = scene([{ k: 'a3', x: 0, y: 0, z: 0, w: 2, d: 2, h: 2, grid: true }, { ghost: true, x: 0, y: 0, z: 0, w: 3, d: 3, h: 3 }], { x: 30, y: 22, w: 190, h: 176 });
-    return card(sc.svg + F(sc.P(1, 2, 0)[0] - 52, sc.P(1, 2, 0)[1] + 8, '2', BLUE, 20) + F(sc.P(3, 1.5, 0)[0] + 18, sc.P(3, 1.5, 0)[1] + 18, '3', SLATE, 20) +
+    return card(sc.svg + F(sc.P(1, 2.5, 0)[0], sc.P(1, 2.5, 0)[1] + 7, '2', BLUE, 20) + F(sc.P(3, 1.5, 0)[0] + 18, sc.P(3, 1.5, 0)[1] + 18, '3', SLATE, 20) +
       T(300, 70, 'đang có 8 khối', '8 cubes now', { size: 21, weight: 800, fill: BLUE }) +
       T(300, 124, 'cạnh 2 → cạnh 3', 'side 2 → side 3', { size: 21, weight: 800, fill: INK }) +
       T(300, 180, 'thêm ? khối', '? more cubes', { size: 24, weight: 800, fill: PURPLE }), 220);
@@ -115,9 +130,9 @@
     F(92, 62, '(−b)¹ = ', INK, 26) + F(172, 62, '−b', RED, 28, 'start') +
     F(92, 116, '(−b)² = ', INK, 26) + F(172, 116, '+b²', GREEN, 28, 'start') +
     F(92, 170, '(−b)³ = ', INK, 26) + F(172, 170, '−b³', RED, 28, 'start') +
-    T(310, 61, 'mũ lẻ: dấu −', 'odd power: minus', { size: 19, weight: 800, fill: RED }) +
-    T(310, 115, 'mũ chẵn: dấu +', 'even power: plus', { size: 19, weight: 800, fill: GREEN }) +
-    T(310, 169, 'mũ lẻ: dấu −', 'odd power: minus', { size: 19, weight: 800, fill: RED }), 220);
+    T(310, 61, 'mũ lẻ: dấu −', 'odd power: minus', { size: 21, weight: 800, fill: RED }) +
+    T(310, 115, 'mũ chẵn: dấu +', 'even power: plus', { size: 21, weight: 800, fill: GREEN }) +
+    T(310, 169, 'mũ lẻ: dấu −', 'odd power: minus', { size: 21, weight: 800, fill: RED }), 220);
   var picMinusNum = (function () {
     var sc = scene([{ k: 'a3', x: 0, y: 0, z: 0, w: 2, d: 2, h: 2, grid: true }], { x: 26, y: 40, w: 120, h: 120 });
     return card(sc.svg + F(86, 192, '2³ = 8', BLUE, 22) +
@@ -133,7 +148,7 @@
   var picCorner = (function () {
     var sc = scene(wholeNotched(dParts), { x: 44, y: 22, w: 180, h: 166 });
     return card(sc.svg + cubeBars(sc, DA, [[DA, 'a', BLUE]], [[DB, 'b', RED], [DA - DB, '', MUTED]], [[DA, 'a', BLUE]]) +
-      F(318, 90, 'a³ − b³', INK, 30) + T(318, 140, 'bỏ góc b³', 'corner b³ cut off', { size: 21, weight: 800, fill: RED }), 220);
+      F(312, 90, 'a³ − b³', INK, 30) + T(312, 140, 'bỏ góc b³', 'cut corner b³', { size: 21, weight: 800, fill: RED }), 220);
   })();
   var picSlabs = (function () {
     var sc = scene(dParts.apart, { x: 40, y: 16, w: 190, h: 172 }), c = DA - DB, s = sc.svg;
@@ -141,8 +156,8 @@
     function edge(p, q) { var A = sc.P(p[0], p[1], p[2]), B = sc.P(q[0], q[1], q[2]); return '<line class="edge-c" x1="' + A[0] + '" y1="' + A[1] + '" x2="' + B[0] + '" y2="' + B[1] + '" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>'; }
     var s1 = dParts.apart[0], s2 = dParts.apart[1], s3 = dParts.apart[2];
     s += edge([0, s1.d, 0], [0, s1.d, c]) + edge([s2.x, s2.y + s2.d, s2.z + s2.h], [s2.x + c, s2.y + s2.d, s2.z + s2.h]) + edge([s3.x + s3.w, s3.y, s3.z + s3.h], [s3.x + s3.w, s3.y + c, s3.z + s3.h]);
-    return card(s + T(316, 80, '3 tấm', '3 slabs', { size: 24, weight: 800, fill: INK }) + T(316, 136, 'mỗi tấm dày', 'each one is', { size: 20, weight: 800, fill: INK }) +
-      F(316, 190, 'a − b', RED, 26), 220);
+    return card(s + T(316, 76, '3 tấm', '3 slabs', { size: 24, weight: 800, fill: INK }) + T(316, 134, 'mỗi tấm dày', 'each thickness', { size: 21, weight: 800, fill: INK }) +
+      F(316, 194, 'a − b', RED, 26), 220);
   })();
   var picFlat = (function () {
     var sc = scene(dParts.flat, { x: 40, y: 14, w: 330, h: 130 }), s = sc.svg;
@@ -175,11 +190,11 @@
     F(200, 40, '(a + b)(a² − ab + b²)', INK, 24) +
     F(40, 96, 'a ·', BLUE, 20, 'start') + F(120, 96, 'a³', BLUE, 24) + F(204, 96, '− a²b', ORANGE, 24) + F(290, 96, '+ ab²', PURPLE, 24) +
     F(40, 140, 'b ·', ORANGE, 20, 'start') + F(204, 140, '+ a²b', ORANGE, 24) + F(290, 140, '− ab²', PURPLE, 24) + F(362, 140, '+ b³', GREEN, 24) +
-    '<path d="M172,148 L236,76 M258,148 L322,76" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>' +
+    '<path class="strike" d="M192,104 L232,78 M192,148 L232,122 M277,104 L316,78 M277,148 L316,122" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>' +
     F(200, 196, [['= ', INK], ['a³', BLUE], [' + ', INK], ['b³', GREEN]], INK, 30), 220);
   var picSumNum = card(
     F(200, 46, '2³ + 1³ = 8 + 1 = 9', INK, 24) +
-    F(200, 104, [['(2 + 1)(', INK], ['4 − 2 + 1', GREEN], [') = 3 · 3 = 9', INK]], INK, 24) +
+    F(200, 104, [['(2 + 1)(', INK], ['4 − 2 + 1', GREEN], [') = 3 · 3 = 9', INK]], INK, 22) +
     F(184, 172, '(2 + 1)(2 − 1)² = 3', RED, 22) + cross(330, 156), 220);
 
   /* ---------- chain E: mental maths ---------- */
@@ -196,26 +211,26 @@
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="640" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="225" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M180,92 L122,110"/><path d="M300,92 L358,110"/><path d="M200,92 L122,345"/><path d="M280,92 L358,345"/></g>';
-    s += '<rect x="110" y="10" width="260" height="82" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      T(240, 44, 'LẬP PHƯƠNG', 'CUBES', { size: 24, weight: 800, fill: '#4c1d95' });
+    var s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" fill="#f8fafc"/>';
+    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="188" height="225" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
+    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M150,92 L102,110"/><path d="M250,92 L298,110"/><path d="M170,92 L102,345"/><path d="M230,92 L298,345"/></g>';
+    s += '<rect x="60" y="10" width="280" height="82" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      T(200, 44, 'LẬP PHƯƠNG', 'CUBES', { size: 24, weight: 800, fill: '#4c1d95' });
     /* (a + b)³: the cube of 8 blocks */
-    var sc1 = scene(plusParts.pieces, { x: 50, y: 120, w: 145, h: 126 });
-    s += cell(10, 110, BLUE) + sc1.svg + F(122, 278, '(a + b)³ = a³ + 3a²b', INK, 18) + F(122, 304, '+ 3ab² + b³', INK, 18);
+    var sc1 = scene(plusParts.pieces, { x: 34, y: 118, w: 136, h: 120 });
+    s += cell(8, 110, BLUE) + sc1.svg + F(102, 262, '(a + b)³', INK, 18) + F(102, 288, '= a³ + 3a²b', INK, 18) + F(102, 314, '+ 3ab² + b³', INK, 18);
     /* (a − b)³: signs + − + − */
-    s += cell(245, 110, RED) + F(358, 176, [['+', GREEN], ['  −  ', RED], ['+', GREEN], ['  −', RED]], INK, 44) +
-      F(358, 222, [['a³', BLUE], ['  ', INK], ['a²b', ORANGE], ['  ', INK], ['ab²', PURPLE], ['  ', INK], ['b³', GREEN]], INK, 20) +
-      F(358, 278, '(a − b)³ = a³ − 3a²b', INK, 18) + F(358, 304, '+ 3ab² − b³', INK, 18);
+    s += cell(204, 110, RED) + F(298, 174, [['+', GREEN], [' − ', RED], ['+', GREEN], [' −', RED]], INK, 34) +
+      F(298, 218, [['a³', BLUE], [' ', INK], ['a²b', ORANGE], [' ', INK], ['ab²', PURPLE], [' ', INK], ['b³', GREEN]], INK, 18) +
+      F(298, 262, '(a − b)³', INK, 18) + F(298, 288, '= a³ − 3a²b', INK, 18) + F(298, 314, '+ 3ab² − b³', INK, 18);
     /* a³ − b³: three slabs laid flat */
-    var sc3 = scene(dParts.flat, { x: 24, y: 362, w: 196, h: 92 });
-    s += cell(10, 345, GREEN) + sc3.svg + F(122, 498, 'a³ − b³', INK, 20) + F(122, 526, '= (a − b)', INK, 18) + F(122, 554, '(a² + ab + b²)', INK, 18);
+    var sc3 = scene(dParts.flat, { x: 18, y: 362, w: 168, h: 88 });
+    s += cell(8, 345, GREEN) + sc3.svg + F(102, 494, 'a³ − b³', INK, 20) + F(102, 522, '= (a − b)', INK, 18) + F(102, 550, '(a² + ab + b²)', INK, 18);
     /* a³ + b³: two opposite corners of the cube */
-    var sc4 = scene(sParts.keep.concat([sParts.outline]), { x: 300, y: 358, w: 116, h: 110 });
-    s += cell(245, 345, ORANGE) + sc4.svg + F(358, 498, 'a³ + b³', INK, 20) + F(358, 526, '= (a + b)', INK, 18) + F(358, 554, '(a² − ab + b²)', INK, 18);
-    s += '<rect x="40" y="584" width="400" height="48" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' + cross(60, 598) +
-      F(256, 616, '(a + b)³ ≠ a³ + b³', RED, 22);
+    var sc4 = scene(sParts.keep.concat([sParts.outline]), { x: 244, y: 356, w: 108, h: 104 });
+    s += cell(204, 345, ORANGE) + sc4.svg + F(298, 494, 'a³ + b³', INK, 20) + F(298, 522, '= (a + b)', INK, 18) + F(298, 550, '(a² − ab + b²)', INK, 18);
+    s += '<rect x="20" y="584" width="360" height="48" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' + cross(42, 598) +
+      F(214, 616, '(a + b)³ ≠ a³ + b³', RED, 22);
     return s + '</svg>';
   })();
 
@@ -246,19 +261,30 @@
   var figShell = (function () {
     var sc = scene(M.cubeParts(10, 1).pieces, { x: 40, y: 26, w: 190, h: 170 });
     return card(sc.svg + cubeBars(sc, 11, [[10, '10 cm', BLUE], [1, '', ORANGE]], [[10, '10 cm', BLUE], [1, '', ORANGE]], [[1, '', ORANGE], [10, '', BLUE]], 18, 10) +
-      T(322, 62, 'thêm 1 cm', '1 cm more', { size: 20, weight: 800, fill: ORANGE }) + T(322, 116, 'mỗi cạnh', 'on each edge', { size: 20, weight: 800, fill: ORANGE }) +
-      F(322, 178, '+ ? cm³', INK, 26), 240);
+      T(316, 62, 'thêm 1 cm', '1 cm more', { size: 21, weight: 800, fill: ORANGE }) + T(316, 118, 'mỗi cạnh', 'on each edge', { size: 21, weight: 800, fill: ORANGE }) +
+      F(316, 186, '+ ? cm³', INK, 26), 240);
   })();
   /* a 4 × 4 × 4 block of small cubes with the corner 2 × 2 × 2 taken away (unit cubes drawn) */
   var figRubik = (function () {
     var dp = M.diffParts(4, 2), sc = scene(wholeNotched(dp, true), { x: 40, y: 20, w: 180, h: 176 });
-    return card(sc.svg + F(318, 76, '4 × 4 × 4', SLATE, 26) + T(318, 128, 'bỏ góc', 'corner taken away', { size: 20, weight: 800, fill: RED }) +
-      F(318, 182, '2 × 2 × 2', RED, 26), 220);
+    return card(sc.svg + F(312, 74, '4 × 4 × 4', SLATE, 26) + T(312, 126, 'bỏ góc', 'corner cut off', { size: 21, weight: 800, fill: RED }) +
+      F(312, 188, '2 × 2 × 2', RED, 26), 220);
+  })();
+  /* top layer of thickness a from the cube (a + b)³, drawn in 3D without showing the volume formula */
+  var figLayer = (function () {
+    var top = M.layersApart(SA, SB, 0).filter(function (p) { return p.layer === 'top'; });
+    var sc = scene(top, { x: 34, y: 26, w: 186, h: 150 });
+    var tx = top.reduce(function (m, p) { return Math.min(m, p.x); }, 99);
+    var ty = top.reduce(function (m, p) { return Math.max(m, p.y + p.d); }, -99);
+    return card(sc.svg + bar(sc, [tx, ty, 0], [0, 0, 1], [[SA, 'a', BLUE]], [-8, 0], [-11, 0]) +
+      T(310, 62, 'lớp dày a', 'layer a thick', { size: 21, weight: 800, fill: BLUE }) +
+      T(310, 122, 'đáy a + b', 'base a + b', { size: 21, weight: 800, fill: INK }) +
+      F(310, 188, 'V = ?', PURPLE, 26), 220);
   })();
 
   KL.registerLesson({
     id: 'm8-cubes',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Cắt khối lập phương thành 8 khối để thấy vì sao (a + b)³ không bằng a³ + b³, cùng tổng, hiệu hai lập phương và cách nhẩm 11³.', en: 'Why (a + b)³ is not a³ + b³: cut a cube into 8 blocks. Plus the sum and difference of two cubes, and working out 11³ in your head.' },
 
@@ -350,7 +376,7 @@
             { svg: picPowers, alt: { vi: '(−b)¹ = −b, (−b)² = +b², (−b)³ = −b³: mũ lẻ mang dấu trừ, mũ chẵn mang dấu cộng.', en: '(−b)¹ = −b, (−b)² = +b², (−b)³ = −b³: odd powers are negative, even powers positive.' },
               text: { vi: 'Hạng tử nào có b mũ lẻ thì mang dấu trừ, có b mũ chẵn thì mang dấu cộng.', en: 'A term with an odd power of b gets a minus sign; an even power of b gets a plus sign.' } },
             { svg: picMinusNum, alt: { vi: 'Khối lập phương cạnh 2 gồm 8 khối nhỏ. (3 − 1)³ = 27 − 27 + 9 − 1 = 8; còn 27 − 1 = 26 bị gạch.', en: 'A cube of side 2 made of 8 small cubes. (3 − 1)³ = 27 − 27 + 9 − 1 = 8; the sum 27 − 1 = 26 is crossed out.' },
-              text: { vi: 'Thử a = 3, b = 1 thì được 8, đúng bằng 2³. Viết 27 − 1 = 26 là sai.', en: 'Try a = 3, b = 1: 27 − 27 + 9 − 1 = 8, exactly 2³. Writing 27 − 1 = 26 is wrong.' } }
+              text: { vi: 'Thử a = 3, b = 1 thì được 8, đúng bằng 2³. Viết 27 − 1 = 26 là sai.', en: 'Try a = 3, b = 1: you get 8, exactly 2³. Writing 27 − 1 = 26 is wrong.' } }
           ] },
           { type: 'check', question: { id: 'c-minus', type: 'mcq',
             prompt: { vi: 'Khai triển (x − 2)³ được biểu thức nào?', en: 'What do you get when you expand (x − 2)³?' },
@@ -368,7 +394,7 @@
             { svg: picSlabs, alt: { vi: 'Phần còn lại tách thành 3 tấm xanh dương, cam, xanh lá; cạnh dài a − b của mỗi tấm tô đỏ.', en: 'What is left splits into 3 slabs, blue, orange and green; the edge a − b of each slab is marked in red.' },
               text: { vi: 'Phần còn lại tách được thành 3 tấm. Tấm nào cũng có một cạnh dài a − b.', en: 'What is left splits into 3 slabs. Each slab has one edge of length a − b.' } },
             { svg: picFlat, alt: { vi: 'Ba tấm đặt nằm cạnh nhau, cùng cao a − b; mặt trên là a², ab, b². Dưới: (a − b)(a² + ab + b²).', en: 'The three slabs side by side, all a − b high; their tops are a², ab, b². Below: (a − b)(a² + ab + b²).' },
-              text: { vi: 'Đặt 3 tấm nằm xuống, cùng cao a − b. Mặt trên của chúng là a², ab và b².', en: 'Lay the 3 slabs flat: all a − b high, with tops a², ab, b². So a³ − b³ = (a − b)(a² + ab + b²).' } },
+              text: { vi: 'Đặt nằm 3 tấm cao a − b, mặt trên a², ab, b²: a³ − b³ = (a − b)(a² + ab + b²).', en: 'Lay the 3 slabs flat: all a − b high, with tops a², ab, b². So a³ − b³ = (a − b)(a² + ab + b²).' } },
             { svg: picDiffNum, alt: { vi: 'Với a = 3, b = 1: ba tấm cao 2 có 18, 6 và 2 khối nhỏ; 18 + 6 + 2 = 26 = 27 − 1.', en: 'With a = 3, b = 1: three slabs 2 high with 18, 6 and 2 small cubes; 18 + 6 + 2 = 26 = 27 − 1.' },
               text: { vi: 'Thử a = 3, b = 1, ba tấm có 18 + 6 + 2 = 26 khối nhỏ, đúng bằng 27 − 1.', en: 'Try a = 3, b = 1: the slabs hold 18 + 6 + 2 = 26 small cubes, exactly 27 − 1.' } }
           ] },
@@ -376,11 +402,11 @@
             { svg: picSumKeep, alt: { vi: 'Trong khung nét đứt của khối cạnh a + b chỉ còn khối a³ ở góc trên phía sau và khối b³ ở góc dưới phía trước.', en: 'Inside the dashed outline of the cube of side a + b only the block a³ (top back corner) and the block b³ (bottom front corner) are left.' },
               text: { vi: 'Lấy khối (a + b)³ bỏ đi 3 khối a²b và 3 khối ab² thì chỉ còn a³ và b³.', en: 'Take the cube (a + b)³ and remove the 3 blocks a²b and 3 blocks ab²: only a³ and b³ are left.' } },
             { svg: picSumAlg, alt: { vi: '3a²b + 3ab² = 3ab(a + b). a³ + b³ = (a + b)³ − 3ab(a + b) = (a + b)[(a + b)² − 3ab] = (a + b)(a² − ab + b²).', en: '3a²b + 3ab² = 3ab(a + b). a³ + b³ = (a + b)³ − 3ab(a + b) = (a + b)[(a + b)² − 3ab] = (a + b)(a² − ab + b²).' },
-              text: { vi: 'Sáu khối đó gộp lại là 3ab(a + b). Đặt a + b ra ngoài, trong ngoặc còn a² − ab + b².', en: 'The six blocks make 3ab(a + b). Take a + b outside; inside is a² + 2ab + b² − 3ab = a² − ab + b².' } },
+              text: { vi: 'Sáu khối đó gộp lại là 3ab(a + b). Đặt a + b ra ngoài, trong ngoặc còn a² − ab + b².', en: 'The six blocks make 3ab(a + b). Take a + b outside; a² − ab + b² is left in the bracket.' } },
             { svg: picSumMul, alt: { vi: 'Nhân (a + b)(a² − ab + b²): a³ − a²b + ab² + a²b − ab² + b³; các cặp −a²b, +a²b và +ab², −ab² bị gạch; còn a³ + b³.', en: 'Multiplying (a + b)(a² − ab + b²): a³ − a²b + ab² + a²b − ab² + b³; the pairs −a²b, +a²b and +ab², −ab² are crossed out; a³ + b³ is left.' },
               text: { vi: 'Kiểm tra bằng phép nhân. Các cặp a²b và ab² trái dấu triệt tiêu nhau, còn lại a³ + b³.', en: 'Check by multiplying. The a²b terms and the ab² terms cancel in pairs, leaving a³ + b³.' } },
             { svg: picSumNum, alt: { vi: '2³ + 1³ = 9; (2 + 1)(4 − 2 + 1) = 3 · 3 = 9; còn (2 + 1)(2 − 1)² = 3 bị gạch.', en: '2³ + 1³ = 9; (2 + 1)(4 − 2 + 1) = 3 · 3 = 9; the product (2 + 1)(2 − 1)² = 3 is crossed out.' },
-              text: { vi: 'Thử a = 2, b = 1 thì hai vế cùng bằng 9. Dùng nhầm (a − b)² thì chỉ được 3.', en: 'Try a = 2, b = 1: both sides are 9. Putting (a − b)² in place of a² − ab + b² gives only 3.' } }
+              text: { vi: 'Thử a = 2, b = 1 thì hai vế cùng bằng 9. Dùng nhầm (a − b)² thì chỉ được 3.', en: 'Try a = 2, b = 1: both sides are 9. Using (a − b)² by mistake gives only 3.' } }
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**Ngộ nhận:** a² − ab + b² chính là (a − b)². Thật ra (a − b)² = a² − 2ab + b², có hạng tử 2ab. Thử a = 2, b = 1 sẽ thấy 3 khác 1.', en: '**Myth:** a² − ab + b² is just (a − b)². In fact (a − b)² = a² − 2ab + b², with the term 2ab. Try a = 2, b = 1: 3 is not 1.' } },
           { type: 'check', question: { id: 'c-sum', type: 'mcq',
@@ -389,14 +415,14 @@
               { text: { vi: '(x + 2)(x² − 2x + 4)', en: '(x + 2)(x² − 2x + 4)' }, correct: true, feedback: { vi: 'Chuẩn rồi. Vì 8 = 2³ nên a = x, b = 2 và a² − ab + b² = x² − 2x + 4.', en: 'Right. 8 = 2³, so a = x, b = 2 and a² − ab + b² = x² − 2x + 4.' } },
               { text: { vi: '(x + 2)(x² + 2x + 4)', en: '(x + 2)(x² + 2x + 4)' }, feedback: { vi: 'Ngoặc thứ hai sai dấu. Với tổng hai lập phương thì hạng tử ab mang dấu trừ.', en: 'The second bracket has the wrong sign. For a sum of two cubes the term ab has a minus sign.' } },
               { text: { vi: '(x + 2)(x² − 4x + 4)', en: '(x + 2)(x² − 4x + 4)' }, feedback: { vi: 'x² − 4x + 4 là (x − 2)². Trong ngoặc phải là a² − ab + b², tức là chỉ trừ một lần ab = 2x.', en: 'x² − 4x + 4 is (x − 2)². The bracket must be a² − ab + b²: subtract ab = 2x only once.' } },
-              { text: { vi: '(x + 2)³', en: '(x + 2)³' }, feedback: { vi: '(x + 2)³ còn có thêm 6x² + 12x nữa. Tổng hai lập phương không phải lập phương của một tổng.', en: '(x + 2)³ also has 6x² + 12x. A sum of two cubes is not the cube of a sum.' } }
+              { text: { vi: '(x + 2)³', en: '(x + 2)³' }, feedback: { vi: '(x + 2)³ còn có hai hạng tử giữa nữa. Tổng hai lập phương không phải lập phương của một tổng.', en: '(x + 2)³ also has two middle terms. A sum of two cubes is not the cube of a sum.' } }
             ],
             explain: { vi: 'a³ + b³ = (a + b)(a² − ab + b²). Với x³ + 8 thì a = x, b = 2.', en: 'a³ + b³ = (a + b)(a² − ab + b²). For x³ + 8, a = x and b = 2.' } } },
           { type: 'chain', title: { vi: 'Tính nhẩm lập phương', en: 'Cubes in your head' }, items: [
             { svg: pic11, alt: { vi: '11³ = (10 + 1)³ = 1 000 + 300 + 30 + 1 = 1 331.', en: '11³ = (10 + 1)³ = 1 000 + 300 + 30 + 1 = 1 331.' },
               text: { vi: 'Tách 11 = 10 + 1 rồi dùng (a + b)³ với a = 10, b = 1. Bốn số hạng đều cộng.', en: 'Split 11 = 10 + 1 and use (a + b)³ with a = 10, b = 1. All four terms are added.' } },
             { svg: pic9, alt: { vi: '9³ = (10 − 1)³ = 1 000 − 300 + 30 − 1 = 729.', en: '9³ = (10 − 1)³ = 1 000 − 300 + 30 − 1 = 729.' },
-              text: { vi: 'Tách 9 = 10 − 1 rồi dùng (a − b)³. Dấu đổi lần lượt: cộng, trừ, cộng, trừ.', en: 'Split 9 = 10 − 1 and use (a − b)³. The signs take turns: 1 000 − 300 + 30 − 1 = 729.' } },
+              text: { vi: 'Tách 9 = 10 − 1 rồi dùng (a − b)³. Dấu đổi lần lượt: cộng, trừ, cộng, trừ.', en: 'Split 9 = 10 − 1 and use (a − b)³. The signs take turns: plus, minus, plus, minus.' } },
             { svg: pic99, alt: { vi: '99³ = (100 − 1)³ = 1 000 000 − 30 000 + 300 − 1 = 970 299.', en: '99³ = (100 − 1)³ = 1 000 000 − 30 000 + 300 − 1 = 970 299.' },
               text: { vi: 'Số to cũng nhẩm được: 99³ = 1 000 000 − 30 000 + 300 − 1 = 970 299.', en: 'Big numbers work too: 99³ = 1 000 000 − 30 000 + 300 − 1 = 970 299.' } }
           ] },
@@ -417,7 +443,7 @@
           { svg: kpDiff, alt: { vi: 'Ba tấm cùng cao a − b, mặt trên a², ab, b². a³ − b³ = (a − b)(a² + ab + b²).', en: 'Three slabs all a − b high, tops a², ab, b². a³ − b³ = (a − b)(a² + ab + b²).' },
             text: { vi: 'Hiệu hai lập phương là 3 tấm cùng dày a − b.', en: 'A difference of two cubes is 3 slabs, each a − b thick.' } },
           { svg: kpSum, alt: { vi: 'Khối a³ và khối b³ ở hai góc đối nhau trong khung khối cạnh a + b. a³ + b³ = (a + b)(a² − ab + b²).', en: 'The blocks a³ and b³ in opposite corners of the outline of the cube of side a + b. a³ + b³ = (a + b)(a² − ab + b²).' },
-            text: { vi: 'Tổng hai lập phương: ngoặc sau là a² − ab + b².', en: 'Sum of two cubes: the bracket is a² − ab + b², only one ab subtracted.' } },
+            text: { vi: 'Tổng hai lập phương: ngoặc sau là a² − ab + b².', en: 'Sum of two cubes: the second bracket is a² − ab + b².' } },
           { svg: kpMental, alt: { vi: '11³ = 1 000 + 300 + 30 + 1; 9³ = 1 000 − 300 + 30 − 1; 99³ = 970 299.', en: '11³ = 1 000 + 300 + 30 + 1; 9³ = 1 000 − 300 + 30 − 1; 99³ = 970 299.' },
             text: { vi: 'Số gần số tròn thì tách ra để nhẩm lập phương.', en: 'For a number near a round one, split it to cube it in your head.' } },
           { svg: kpTrap, alt: { vi: 'Hai đẳng thức sai bị gạch: (a + b)³ = a³ + b³ và a² − ab + b² = (a − b)².', en: 'Two wrong equations crossed out: (a + b)³ = a³ + b³ and a² − ab + b² = (a − b)².' },
@@ -433,14 +459,14 @@
       practice: {
         questions: [
           { id: 'p-forget', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Lan viết (x + 2)³ = x³ + 8. Bạn ấy sai ở đâu?', en: 'Lan writes (x + 2)³ = x³ + 8. What did she get wrong?' },
+            prompt: { vi: 'Lan viết (x + 3)³ = x³ + 9x² + 9x + 27. Bạn ấy viết sai hạng tử nào?', en: 'Lan writes (x + 3)³ = x³ + 9x² + 9x + 27. Which term is wrong?' },
             options: [
-              { text: { vi: 'Thiếu 6x² + 12x; đúng là x³ + 6x² + 12x + 8', en: 'She left out 6x² + 12x; it is x³ + 6x² + 12x + 8' }, correct: true, feedback: { vi: 'Chính xác. Lan bỏ sót 3a²b = 6x² và 3ab² = 12x. Thử x = 1 sẽ thấy 27 khác 9.', en: 'Right. Lan left out 3a²b = 6x² and 3ab² = 12x. Try x = 1: 27 is not 9.' } },
-              { text: { vi: 'Không sai, cứ lập phương từng số rồi cộng lại', en: 'Nothing: cube each number, then add' }, feedback: { vi: 'Lập phương từng số thì chỉ lấy hai khối ở hai góc. Thử x = 1 sẽ thấy (1 + 2)³ = 27 nhưng 1 + 8 = 9.', en: 'Cubing each number takes only the two corner blocks. Try x = 1: (1 + 2)³ = 27 but 1 + 8 = 9.' } },
-              { text: { vi: 'Thiếu 4x² + 4x; đúng là x³ + 4x² + 4x + 8', en: 'She left out 4x² + 4x; it is x³ + 4x² + 4x + 8' }, feedback: { vi: 'Con dùng nhầm hệ số 2 của bình phương rồi. Lập phương có 3 khối a²b, tức là 3 · x² · 2 = 6x².', en: 'You used the 2 from the square. The cube has 3 blocks a²b: 3 · x² · 2 = 6x².' } },
-              { text: { vi: 'Sai số cuối; đúng là x³ + 6', en: 'The last number is wrong; it is x³ + 6' }, feedback: { vi: '2³ = 2 · 2 · 2 = 8, không phải 2 · 3. Lỗi của Lan nằm ở chỗ khác.', en: '2³ = 2 · 2 · 2 = 8, not 2 · 3. Lan\'s mistake is somewhere else.' } }
+              { text: { vi: 'Hạng tử 9x', en: 'The term 9x' }, correct: true, feedback: { vi: 'Chính xác. 3ab² = 3 · x · 3² = 27x, Lan quên bình phương số 3.', en: 'Right. 3ab² = 3 · x · 3² = 27x; Lan forgot to square the 3.' } },
+              { text: { vi: 'Không sai hạng tử nào', en: 'No term is wrong' }, feedback: { vi: 'Thử x = 1: (1 + 3)³ = 64, còn 1 + 9 + 9 + 27 = 46. Có một hạng tử sai.', en: 'Try x = 1: (1 + 3)³ = 64, but 1 + 9 + 9 + 27 = 46. One term is wrong.' } },
+              { text: { vi: 'Hạng tử 9x²', en: 'The term 9x²' }, feedback: { vi: '3a²b = 3 · x² · 3 = 9x² là đúng. Con kiểm tra các hạng tử khác nhé.', en: '3a²b = 3 · x² · 3 = 9x² is right. Check the other terms.' } },
+              { text: { vi: 'Hạng tử 27', en: 'The term 27' }, feedback: { vi: 'b³ = 3 · 3 · 3 = 27 là đúng. Con kiểm tra các hạng tử khác nhé.', en: 'b³ = 3 · 3 · 3 = 27 is right. Check the other terms.' } }
             ],
-            explain: { vi: '(a + b)³ có bốn hạng tử a³, 3a²b, 3ab², b³. Bỏ hai hạng tử giữa là lỗi hay gặp nhất.', en: '(a + b)³ has four terms: a³, 3a²b, 3ab², b³. Dropping the middle two is the most common mistake.' } },
+            explain: { vi: 'Trong 3ab², b được bình phương nên phải bình phương cả số 3: (x + 3)³ = x³ + 9x² + 27x + 27.', en: 'In 3ab², b is squared, so the 3 must be squared: (x + 3)³ = x³ + 9x² + 27x + 27.' } },
 
           { id: 'p-minus', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Khai triển (2x − 1)³ được biểu thức nào?', en: 'What do you get when you expand (2x − 1)³?' },
@@ -453,7 +479,7 @@
             explain: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³. Khi a có hệ số thì lập phương cả hệ số: (2x)³ = 8x³.', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³. When a has a coefficient, cube it too: (2x)³ = 8x³.' } },
 
           { id: 'p-sort', type: 'classify', kind: 'explain',
-            prompt: { vi: 'Xếp mỗi biểu thức vào ô có giá trị bằng nó.', en: 'Put each expression in the box it is equal to.' },
+            prompt: { vi: 'Mỗi biểu thức dưới đây viết được về dạng nào?', en: 'Which form can each expression be written in?' },
             buckets: [
               { id: 'plus', label: { vi: '(a + b)³', en: '(a + b)³' } },
               { id: 'minus', label: { vi: '(a − b)³', en: '(a − b)³' } },
@@ -461,35 +487,35 @@
               { id: 'diff', label: { vi: 'a³ − b³', en: 'a³ − b³' } }
             ],
             items: [
-              { text: { vi: 'a³ + 3a²b + 3ab² + b³', en: 'a³ + 3a²b + 3ab² + b³' }, bucket: 'plus', feedback: { vi: 'Đủ bốn loại khối và đều cộng, đây là lập phương của một tổng.', en: 'All four kinds of block, all added: the cube of a sum.' } },
-              { text: { vi: 'a³ − 3a²b + 3ab² − b³', en: 'a³ − 3a²b + 3ab² − b³' }, bucket: 'minus', feedback: { vi: 'Dấu đổi lần lượt cộng, trừ, cộng, trừ, đây là lập phương của một hiệu.', en: 'Signs plus, minus, plus, minus: the cube of a difference.' } },
-              { text: { vi: '(a + b)(a² − ab + b²)', en: '(a + b)(a² − ab + b²)' }, bucket: 'sum', feedback: { vi: 'Tổng a + b nhân với a² − ab + b² cho tổng hai lập phương.', en: 'The sum a + b times a² − ab + b² gives the sum of two cubes.' } },
-              { text: { vi: '(a − b)(a² + ab + b²)', en: '(a − b)(a² + ab + b²)' }, bucket: 'diff', feedback: { vi: 'Hiệu a − b nhân với a² + ab + b² cho hiệu hai lập phương, chính là 3 tấm cùng dày a − b.', en: 'The difference a − b times a² + ab + b² gives the difference of two cubes: the 3 slabs a − b thick.' } },
-              { text: { vi: '(b + a)³', en: '(b + a)³' }, bucket: 'plus', feedback: { vi: 'b + a = a + b, nên (b + a)³ cũng là (a + b)³.', en: 'b + a = a + b, so (b + a)³ is also (a + b)³.' } },
-              { text: { vi: '(a + b)³ − 3ab(a + b)', en: '(a + b)³ − 3ab(a + b)' }, bucket: 'sum', feedback: { vi: 'Bỏ 6 khối ở giữa, tức 3ab(a + b), khỏi khối (a + b)³ thì còn a³ + b³.', en: 'Removing the 6 middle blocks, 3ab(a + b), from (a + b)³ leaves a³ + b³.' } }
+              { text: { vi: 'x³ + 15x² + 75x + 125', en: 'x³ + 15x² + 75x + 125' }, bucket: 'plus', feedback: { vi: 'Bốn hạng tử đều cộng: đây là (x + 5)³.', en: 'Four terms, all added: this is (x + 5)³.' } },
+              { text: { vi: '8 − 12x + 6x² − x³', en: '8 − 12x + 6x² − x³' }, bucket: 'minus', feedback: { vi: 'Dấu đổi lần lượt, với a = 2, b = x: đây là (2 − x)³.', en: 'The signs take turns, with a = 2, b = x: this is (2 − x)³.' } },
+              { text: { vi: '(x + 4)(x² − 4x + 16)', en: '(x + 4)(x² − 4x + 16)' }, bucket: 'sum', feedback: { vi: 'Ngoặc sau là a² − ab + b² với b = 4, nên tích bằng x³ + 64.', en: 'The second bracket is a² − ab + b² with b = 4, so the product is x³ + 64.' } },
+              { text: { vi: '(x − 5)(x² + 5x + 25)', en: '(x − 5)(x² + 5x + 25)' }, bucket: 'diff', feedback: { vi: 'Ngoặc sau là a² + ab + b² với b = 5, nên tích bằng x³ − 125.', en: 'The second bracket is a² + ab + b² with b = 5, so the product is x³ − 125.' } },
+              { text: { vi: '27x³ + 27x² + 9x + 1', en: '27x³ + 27x² + 9x + 1' }, bucket: 'plus', feedback: { vi: '27x³ = (3x)³ và mọi hạng tử đều cộng: đây là (3x + 1)³.', en: '27x³ = (3x)³ and every term is added: this is (3x + 1)³.' } },
+              { text: { vi: '(5 + x)(25 − 5x + x²)', en: '(5 + x)(25 − 5x + x²)' }, bucket: 'sum', feedback: { vi: 'Với a = 5, b = x, ngoặc sau là a² − ab + b², nên tích bằng 125 + x³.', en: 'With a = 5, b = x, the second bracket is a² − ab + b², so the product is 125 + x³.' } }
             ],
             explain: { vi: 'Lập phương của tổng hay hiệu có 4 hạng tử. Tổng hay hiệu hai lập phương viết được thành tích hai thừa số.', en: 'The cube of a sum or difference has 4 terms. A sum or difference of two cubes can be written as a product of two factors.' } },
 
           { id: 'p-swap', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu thay b bằng −b trong (a + b)³ = a³ + 3a²b + 3ab² + b³ thì con được đẳng thức nào?', en: 'If you put −b in place of b in (a + b)³ = a³ + 3a²b + 3ab² + b³, which identity do you get?' },
+            prompt: { vi: 'Ta có a³ − b³ = (a − b)(a² + ab + b²). Nếu đổi chỗ a và b, tính b³ − a³ thì được tích nào?', en: 'We know a³ − b³ = (a − b)(a² + ab + b²). If a and b swap places, which product equals b³ − a³?' },
             options: [
-              { text: { vi: '(a − b)³ = a³ − 3a²b + 3ab² − b³', en: '(a − b)³ = a³ − 3a²b + 3ab² − b³' }, correct: true, feedback: { vi: 'Đúng thế. Hạng tử có b mũ lẻ đổi dấu, hạng tử có b mũ chẵn giữ dấu cộng.', en: 'Right. Terms with an odd power of b change sign; terms with an even power stay plus.' } },
-              { text: { vi: '(a − b)³ = a³ − 3a²b − 3ab² − b³', en: '(a − b)³ = a³ − 3a²b − 3ab² − b³' }, feedback: { vi: 'Vì (−b)² = b² nên 3a(−b)² = +3ab², hạng tử này không đổi dấu.', en: '(−b)² = b², so 3a(−b)² = +3ab²: this term keeps its plus sign.' } },
-              { text: { vi: '(a − b)³ = a³ + 3a²b + 3ab² − b³', en: '(a − b)³ = a³ + 3a²b + 3ab² − b³' }, feedback: { vi: 'Con mới đổi dấu b³ thôi. 3a²(−b) = −3a²b cũng mang dấu trừ.', en: 'You changed only the sign of b³. 3a²(−b) = −3a²b is negative too.' } },
-              { text: { vi: '(a − b)³ = a³ − b³', en: '(a − b)³ = a³ − b³' }, feedback: { vi: 'Thay b bằng −b không làm mất hạng tử nào, chỉ đổi dấu một số hạng tử.', en: 'Putting −b in place of b does not remove any terms; it only changes some signs.' } }
+              { text: { vi: '(b − a)(a² + ab + b²)', en: '(b − a)(a² + ab + b²)' }, correct: true, feedback: { vi: 'Đúng thế. Đổi chỗ a và b chỉ làm ngoặc trước đổi dấu, còn a² + ab + b² không đổi.', en: 'Right. Swapping a and b flips only the first bracket; a² + ab + b² stays the same.' } },
+              { text: { vi: '(a − b)(a² + ab + b²)', en: '(a − b)(a² + ab + b²)' }, feedback: { vi: 'Thử a = 2, b = 1: b³ − a³ = −7, còn tích này bằng 7. Phép trừ không đổi chỗ được.', en: 'Try a = 2, b = 1: b³ − a³ = −7, but this product is 7. A subtraction cannot be swapped.' } },
+              { text: { vi: '(b − a)(a² − ab + b²)', en: '(b − a)(a² − ab + b²)' }, feedback: { vi: 'Thử a = 2, b = 1: tích này bằng −3, còn b³ − a³ = −7. Con xem lại ngoặc sau.', en: 'Try a = 2, b = 1: this product is −3, but b³ − a³ = −7. Check the second bracket.' } },
+              { text: { vi: '(b + a)(a² − ab + b²)', en: '(b + a)(a² − ab + b²)' }, feedback: { vi: 'Tích này là tổng hai lập phương. Đề bài hỏi một hiệu.', en: 'This product is a sum of two cubes. The question asks for a difference.' } }
             ],
-            explain: { vi: 'Coi a − b = a + (−b). Mũ lẻ của −b mang dấu trừ, mũ chẵn mang dấu cộng.', en: 'Think of a − b as a + (−b). Odd powers of −b are negative, even powers positive.' } },
+            explain: { vi: 'Đổi chỗ a và b: a − b thành b − a, còn a² + ab + b² thành b² + ba + a², vẫn như cũ.', en: 'Swap a and b: a − b becomes b − a, while a² + ab + b² becomes b² + ba + a², the same as before.' } },
 
           { id: 'p-layer', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Khối lập phương cạnh a + b cắt ngang thành hai lớp. Lớp dày a có thể tích bằng bao nhiêu?', en: 'The cube of side a + b is cut across into two layers. What is the volume of the layer that is a thick?' },
             figure: {
-              svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối hình vuông (a + b)² với một lớp của khối lập phương (a + b)³\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Mặt đáy (a + b)²</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Base (a + b)²</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">a² + 2ab + b²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Diện tích mặt lớp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Area of the layer face</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Lớp dày a của (a + b)³</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Layer of thickness a</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">V = a · (a + b)²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Nhân bề dày a với mặt đáy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Multiply thickness a by base</text></g></svg>",
-              alt: { vi: 'Mỗi lớp của khối lập phương có mặt đáy là hình vuông (a + b)² từ bài Hằng đẳng thức bậc hai.', en: 'Each cube layer has a base equal to the square (a + b)² from the quadratic identities lesson.' }
+              svg: figLayer,
+              alt: { vi: 'Một lớp 3D dày a cắt ra từ khối lập phương cạnh a + b, mặt đáy là hình vuông cạnh a + b, cần tìm thể tích V.', en: 'A 3D layer of thickness a cut from the cube of side a + b, with a square base of side a + b and unknown volume V.' }
             },
             options: [
               { text: { vi: 'a(a² + 2ab + b²)', en: 'a(a² + 2ab + b²)' }, correct: true, feedback: { vi: 'Đúng rồi đó. Mặt lớp là hình vuông (a + b)² = a² + 2ab + b² của bài trước, nhân với bề dày a.', en: 'Right. The top is the square (a + b)² = a² + 2ab + b² from the last lesson, times the thickness a.' } },
               { text: { vi: 'a(a² + b²)', en: 'a(a² + b²)' }, feedback: { vi: 'Đây là lỗi (a + b)² = a² + b² của bài trước. Mặt lớp còn hai mảnh ab nữa.', en: 'This is the old mistake (a + b)² = a² + b². The top also has two ab pieces.' } },
-              { text: { vi: 'a³', en: 'a³' }, feedback: { vi: 'a³ chỉ là một khối ở góc. Lớp dày a còn 2 khối a²b và 1 khối ab².', en: 'a³ is only the corner block. The layer also has 2 blocks a²b and 1 block ab².' } },
+              { text: { vi: 'a(a² − 2ab + b²)', en: 'a(a² − 2ab + b²)' }, feedback: { vi: 'Ngoặc a² − 2ab + b² là (a − b)², không phải diện tích mặt đáy cạnh a + b.', en: 'a² − 2ab + b² is (a − b)², not the area of the base with side a + b.' } },
               { text: { vi: 'a(a + b)', en: 'a(a + b)' }, feedback: { vi: 'Mặt lớp là hình vuông cạnh a + b nên diện tích là (a + b)², không phải a + b.', en: 'The top of the layer is a square of side a + b, so its area is (a + b)², not a + b.' } }
             ],
             explain: { vi: 'Hai lớp là a(a + b)² và b(a + b)². Cộng lại và gom đơn thức đồng dạng được a³ + 3a²b + 3ab² + b³.', en: 'The two layers are a(a + b)² and b(a + b)². Add them and combine like terms: a³ + 3a²b + 3ab² + b³.' } },
@@ -500,15 +526,15 @@
               { text: { vi: 'Ngoặc sau phải là x² + 2x + 4', en: 'The second bracket must be x² + 2x + 4' }, correct: true, feedback: { vi: 'Rất chuẩn. Ngoặc sau là a² + ab + b² = x² + 2x + 4, còn Hà viết nhầm thành (x + 2)².', en: 'Right. The bracket is a² + ab + b² = x² + 2x + 4. Ha wrote (x + 2)² by mistake.' } },
               { text: { vi: 'Ngoặc sau phải là x² − 2x + 4', en: 'The second bracket must be x² − 2x + 4' }, feedback: { vi: 'x² − 2x + 4 đi với x³ + 8. Với hiệu hai lập phương thì ab mang dấu cộng.', en: 'x² − 2x + 4 goes with x³ + 8. In a difference of two cubes, ab has a plus sign.' } },
               { text: { vi: 'Ngoặc trước phải là (x + 2)', en: 'The first bracket must be (x + 2)' }, feedback: { vi: 'Hiệu hai lập phương có thừa số a − b = x − 2. Ngoặc trước của Hà đúng rồi.', en: 'A difference of two cubes has the factor a − b = x − 2. Ha\'s first bracket is right.' } },
-              { text: { vi: 'Không sai, vì x² + 4x + 4 = (x + 2)²', en: 'Nothing, because x² + 4x + 4 = (x + 2)²' }, feedback: { vi: 'Thử x = 0 thì vế trái bằng −8, khớp với (0 − 2) · 4 = −8. Nhưng thử x = 1 sẽ thấy 1 − 8 = −7, còn (−1) · 9 = −9.', en: 'At x = 0 both sides are −8, but try x = 1: 1 − 8 = −7, while (−1) · 9 = −9.' } }
+              { text: { vi: 'Không sai chỗ nào', en: 'Nothing is wrong' }, feedback: { vi: 'Thử x = 0 thì vế trái bằng −8, khớp với (0 − 2) · 4 = −8. Nhưng thử x = 1 sẽ thấy 1 − 8 = −7, còn (−1) · 9 = −9.', en: 'At x = 0 both sides are −8, but try x = 1: 1 − 8 = −7, while (−1) · 9 = −9.' } }
             ],
             explain: { vi: 'a³ − b³ = (a − b)(a² + ab + b²). Ngoặc sau chỉ có ab, không phải 2ab.', en: 'a³ − b³ = (a − b)(a² + ab + b²). The bracket has ab, not 2ab.' } },
 
           { id: 'p-21', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Tính nhẩm 21³ bằng hằng đẳng thức. Kết quả là bao nhiêu?', en: 'Work out 21³ in your head with an identity. What is it?' },
-            answer: 9261, tolerance: 0,
+            prompt: { vi: 'Một thùng hàng hình lập phương cạnh 21 dm. Dùng lập phương của một tổng, con tính nhẩm thể tích thùng theo đề-xi-mét khối.', en: 'A cube-shaped crate has edges of 21 dm. Use the cube of a sum to work out its volume in cubic decimetres in your head.' },
+            answer: 9261, tolerance: 0, unit: { vi: 'dm³', en: 'dm³' },
             commonErrors: [
-              { value: 8001, feedback: { vi: 'Con nhầm (a + b)³ = a³ + b³ rồi. Còn thiếu 3 · 400 · 1 = 1 200 và 3 · 20 · 1 = 60.', en: 'You used (a + b)³ = a³ + b³. You are missing 3 · 400 · 1 = 1 200 and 3 · 20 · 1 = 60.' } },
+              { value: 8001, feedback: { vi: 'Con nhầm (a + b)³ = a³ + b³ rồi. Còn thiếu hai hạng tử giữa.', en: 'You used (a + b)³ = a³ + b³. The two middle terms are missing.' } },
               { value: 8461, feedback: { vi: 'Con quên nhân 3 ở hạng tử 3a²b. Phải là 3 · 400 · 1 = 1 200, không phải 400.', en: 'You forgot the 3 in 3a²b. It is 3 · 400 · 1 = 1 200, not 400.' } },
               { value: 9201, feedback: { vi: 'Con quên hạng tử 3ab² = 3 · 20 · 1 = 60.', en: 'You forgot the term 3ab² = 3 · 20 · 1 = 60.' } },
               { value: 6859, feedback: { vi: 'Đó là 19³. Vì 21 = 20 + 1 nên mọi số hạng đều cộng.', en: 'That is 19³. Since 21 = 20 + 1, every term is added.' } }
@@ -517,7 +543,7 @@
             explain: { vi: '21³ = 8 000 + 1 200 + 60 + 1 = 9 261.', en: '21³ = 8 000 + 1 200 + 60 + 1 = 9 261.' } },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: { vi: 'Sắp xếp các bước viết x³ − 27 thành tích theo đúng thứ tự.', en: 'Put the steps for writing x³ − 27 as a product in order.' },
+            prompt: { vi: 'Sắp thứ tự các bước đưa x³ − 27 về dạng tích hai thừa số.', en: 'Order the steps to write x³ − 27 as a product of two factors.' },
             items: [
               { text: { vi: 'Viết 27 = 3³', en: 'Write 27 = 3³' } },
               { text: { vi: 'Nhận ra dạng a³ − b³ với a = x, b = 3', en: 'Spot the form a³ − b³ with a = x, b = 3' } },
@@ -541,7 +567,7 @@
               { value: 1, feedback: { vi: '1 cm³ chỉ là khối nhỏ b³ ở góc. Con còn thiếu 3 tấm 10 × 10 × 1 và 3 thanh 10 × 1 × 1.', en: '1 cm³ is only the small corner block b³. There are also 3 slabs 10 × 10 × 1 and 3 bars 10 × 1 × 1.' } },
               { value: 300, feedback: { vi: 'Con mới tính 3 tấm 10 × 10 × 1. Còn 3 thanh 10 cm³ và khối góc 1 cm³ nữa.', en: 'You counted only the 3 slabs 10 × 10 × 1. There are also 3 bars of 10 cm³ and the 1 cm³ corner.' } },
               { value: 330, feedback: { vi: 'Con quên khối góc 1 × 1 × 1 rồi.', en: 'You forgot the 1 × 1 × 1 corner block.' } },
-              { value: 1331, feedback: { vi: '1 331 cm³ là thể tích cả khối mới (11³), còn đề hỏi phần tăng thêm là 1 331 − 1 000.', en: '1 331 cm³ is the whole new cube (11³). The question asks how much it grew: 1 331 − 1 000.' } }
+              { value: 1331, feedback: { vi: '1 331 cm³ là thể tích cả khối mới (11³), còn đề chỉ hỏi phần tăng thêm.', en: '1 331 cm³ is the whole new cube (11³). The question asks only how much it grew.' } }
             ],
             wrongFeedback: { vi: 'Phần tăng thêm là 3a²b + 3ab² + b³ với a = 10, b = 1.', en: 'The extra part is 3a²b + 3ab² + b³ with a = 10, b = 1.' },
             explain: { vi: '11³ − 10³ = 3 · 100 · 1 + 3 · 10 · 1 + 1 = 331 cm³.', en: '11³ − 10³ = 3 · 100 · 1 + 3 · 10 · 1 + 1 = 331 cm³.' } },
@@ -550,10 +576,10 @@
             figure: { svg: figRubik, alt: { vi: 'Khối 4 × 4 × 4 gồm các khối nhỏ, bị lấy mất một góc 2 × 2 × 2 (viền đỏ nét đứt).', en: 'A 4 × 4 × 4 block of small cubes with a 2 × 2 × 2 corner taken away (red dashed outline).' } },
             prompt: { vi: 'Khối xếp hình 4 × 4 × 4 bị lấy mất một góc 2 × 2 × 2 như hình. Phép tính nào cho đúng số khối nhỏ còn lại?', en: 'A 4 × 4 × 4 building block loses a 2 × 2 × 2 corner, as in the picture. Which calculation gives the number of small cubes left?' },
             options: [
-              { text: { vi: '(4 − 2)(16 + 8 + 4) = 56', en: '(4 − 2)(16 + 8 + 4) = 56' }, correct: true, feedback: { vi: 'Chính xác. Ta có 4³ − 2³ = (a − b)(a² + ab + b²) = 2 · 28 = 56, đúng bằng 64 − 8.', en: 'Right. 4³ − 2³ = (a − b)(a² + ab + b²) = 2 · 28 = 56, which is 64 − 8.' } },
-              { text: { vi: '(4 − 2)³ = 8', en: '(4 − 2)³ = 8' }, feedback: { vi: '(4 − 2)³ là một khối cạnh 2, không phải phần còn lại. Con nhầm a³ − b³ với (a − b)³.', en: '(4 − 2)³ is one block of side 2, not what is left. You mixed up a³ − b³ with (a − b)³.' } },
-              { text: { vi: '(4 − 2)(16 − 8 + 4) = 24', en: '(4 − 2)(16 − 8 + 4) = 24' }, feedback: { vi: 'Ngoặc sau sai dấu. Với hiệu hai lập phương thì ab mang dấu cộng.', en: 'The second bracket has the wrong sign. In a difference of two cubes, ab has a plus sign.' } },
-              { text: { vi: '(4 − 2)(4 + 2)² = 72', en: '(4 − 2)(4 + 2)² = 72' }, feedback: { vi: '(4 + 2)² = 36 có tới 2ab. Ngoặc đúng là a² + ab + b² = 28, chỉ có một ab.', en: '(4 + 2)² = 36 has 2ab. The right bracket is a² + ab + b² = 28, with one ab.' } }
+              { text: { vi: '(4 − 2)(16 + 8 + 4)', en: '(4 − 2)(16 + 8 + 4)' }, correct: true, feedback: { vi: 'Chính xác. Ta có 4³ − 2³ = (4 − 2)(16 + 8 + 4) = 56, đúng bằng 64 − 8.', en: 'Right. 4³ − 2³ = (4 − 2)(16 + 8 + 4) = 56, which equals 64 − 8.' } },
+              { text: { vi: '(4 − 2)³', en: '(4 − 2)³' }, feedback: { vi: '(4 − 2)³ chỉ là một khối cạnh 2, không phải phần còn lại. Con nhầm a³ − b³ với (a − b)³.', en: '(4 − 2)³ is only one block of side 2, not what is left. You mixed up a³ − b³ with (a − b)³.' } },
+              { text: { vi: '(4 − 2)(16 − 8 + 4)', en: '(4 − 2)(16 − 8 + 4)' }, feedback: { vi: 'Ngoặc sau sai dấu. Với hiệu hai lập phương thì ab mang dấu cộng.', en: 'The second bracket has the wrong sign. In a difference of two cubes, ab has a plus sign.' } },
+              { text: { vi: '(4 − 2)(4 + 2)²', en: '(4 − 2)(4 + 2)²' }, feedback: { vi: '(4 + 2)² = 36 có tới 2ab. Ngoặc đúng là a² + ab + b², chỉ có một ab.', en: '(4 + 2)² = 36 has 2ab. The right bracket is a² + ab + b², with only one ab.' } }
             ],
             explain: { vi: 'Lấy một khối lập phương nhỏ khỏi góc khối lớn thì phần còn lại là a³ − b³ = (a − b)(a² + ab + b²).', en: 'Taking a cube out of the corner of a cube leaves a³ − b³ = (a − b)(a² + ab + b²).' } },
 
@@ -584,7 +610,7 @@
             back: { vi: 'Cắt khối b³ khỏi góc khối a³. Phần còn lại là 3 tấm cùng dày a − b, mặt trên là a², ab, b².', en: 'Cut the block b³ from the corner of the block a³. What is left is 3 slabs, each a − b thick, with tops a², ab, b².' } },
           { id: 'sum-formula', front: { vi: 'Viết a³ + b³ thành tích như thế nào?', en: 'How do you write a³ + b³ as a product?' },
             back: { vi: 'a³ + b³ = (a + b)(a² − ab + b²). Trong ngoặc chỉ trừ một ab, nên đó không phải (a − b)².', en: 'a³ + b³ = (a + b)(a² − ab + b²). The bracket subtracts only one ab, so it is not (a − b)².' } },
-          { id: 'myth-cube', front: { vi: 'Một bạn viết (a + b)³ = a³ + b³. Con hãy lấy một ví dụ chứng tỏ bạn ấy sai.', en: 'A friend writes (a + b)³ = a³ + b³. Give an example that shows it is wrong.' },
+          { id: 'myth-cube', front: { vi: 'Vì sao viết (a + b)³ = a³ + b³ là sai? Nêu một bộ số chứng minh.', en: 'Why is writing (a + b)³ = a³ + b³ wrong? Give a pair of numbers to prove it.' },
             back: { vi: 'Với a = 2, b = 1, ta có (2 + 1)³ = 27, còn 8 + 1 = 9.', en: 'Take a = 2, b = 1: (2 + 1)³ = 27, but 8 + 1 = 9.' } },
           { id: 'mental-cube', front: { vi: 'Tính nhẩm 11³ và 9³ như thế nào?', en: 'How do you work out 11³ and 9³ in your head?' },
             back: { vi: '11³ = 1 000 + 300 + 30 + 1 = 1 331. 9³ = 1 000 − 300 + 30 − 1 = 729.', en: '11³ = 1 000 + 300 + 30 + 1 = 1 331. 9³ = 1 000 − 300 + 30 − 1 = 729.' } },

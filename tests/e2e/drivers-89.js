@@ -56,14 +56,14 @@ D['m8-polynomials'] = async function (page) {
   const sign = (s) => pick(page, 'sign', s);
   const clear = () => tap(page, '[data-role="clear"]');
   const collect = () => tap(page, '[data-role="collapse"]');
-  // not-like: 2 x tiles + 3 y tiles stay apart after collecting
-  await sign(1); await add('x', 2); await add('y', 3); await collect();
+  // not-like: 3 x tiles + 6 y tiles stay apart after collecting (numbers of the task text)
+  await sign(1); await add('x', 3); await add('y', 6); await collect();
   await waitTask(page, 'not-like');
   // zero-pair + degree: x², red −x², x -> the pair vanishes, degree 1 although an x² tile was used
   await clear(); await sign(1); await add('x2'); await sign(-1); await add('x2'); await sign(1); await add('x'); await collect();
   await waitTask(page, 'zero-pair'); await waitTask(page, 'degree');
-  // value: x² − 2x + 1 at x = 3
-  await clear(); await sign(1); await add('x2'); await add('one'); await sign(-1); await add('x', 2);
+  // value: x² + 2x + 1 at x = 3
+  await clear(); await sign(1); await add('x2'); await add('x', 2); await add('one');
   await pick(page, 'xval', '3');
   await waitAll(page, 'm8-polynomials', ['not-like', 'zero-pair', 'degree', 'value']);
 };

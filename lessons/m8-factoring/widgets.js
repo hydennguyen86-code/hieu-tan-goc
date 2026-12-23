@@ -3,7 +3,7 @@
  * model số học đa thức, nên hình và số không bao giờ cãi nhau: mỗi ô hình mang data-c / data-left
  * khớp đúng hệ số trong model, dải nhân tử chung rộng như nhau trên mọi ô, và mọi đẳng thức đều
  * được model khai triển lại trước khi vẽ. Model thuần, không chạm DOM -> tests đọc thẳng model.
- * Thuật ngữ theo Toán 8 Kết nối tri thức, Chương II Bài 9 (trang in 42–47). */
+ * Thuật ngữ theo Chương trình GDPT 2018 lớp 8. */
 (function (root) {
   'use strict';
   var KL = root.KL;
@@ -312,7 +312,7 @@
       { id: 'x-cube', terms: [T(1, { x: 3 }), T(1, { x: 1 })] },
       { id: 'four-p', terms: [T(4, { p: 1 }), T(-3, { x: 1, p: 1 })] },
       { id: 'two-q', terms: [T(2, { q: 1 }), T(-2, { y: 1, q: 1 })] },
-      { id: 'ten-a', terms: [T(10, { a: 3 }), T(-6, { a: 2 })] }
+      { id: 'ten-a', terms: [T(9, { a: 3 }), T(-12, { a: 2 })] }   /* khác câu c-common (10a³ − 6a²) */
     ],
     group: [
       { id: 'xy-four', name: 'x² ' + MINUS + ' xy ' + MINUS + ' 2y + 2x', ways: [
@@ -334,7 +334,7 @@
       { id: 'p-four-9', kind: 'a2-b2', A: [T(1, { x: 1 }), T(-1, { y: 1 })], B: [T(3, {})] },
       { id: 'm-x3-x', terms: [T(1, { x: 3 }), T(-1, { x: 1 })] },
       { id: 'm-3x3', terms: [T(3, { x: 3 }), T(-12, { x: 1 })] },
-      { id: 'm-2x2', terms: [T(2, { x: 2 }), T(1, { x: 1 })] }
+      { id: 'm-2x2', terms: [T(3, { x: 2 }), T(1, { x: 1 })] }    /* đa thức của phần mở đầu; không dùng 2x + 1 để giữ đáp số p-roots */
     ]
   };
 
@@ -363,7 +363,7 @@
     var TEAL = '#0f766e', ORANGE = '#c2410c', PURPLE = '#6d28d9';
     var FILL = { pos: '#dbeafe', neg: '#fee2e2', band: '#99f6e4' };
     var st = { mode: 'common', ex: 0, pulled: false, pair: 0, step: 0 };
-    var seenPull = {}, seenPair = {}, seenForm = {}, seenCheck = {};
+    var seenPull = {}, seenPair = {}, seenForm = {}, seenCheck = {}, doneTasks = {};
     KL.ui.addStyle('m8-factoring', '.m8f-lab .wk-seg button{min-height:46px}' +
       '.m8f-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}' +
       '.m8f-lab .wk-readout{flex-direction:column;align-items:flex-start}' +
@@ -398,7 +398,7 @@
     }, 'mode');
     var exSeg = h('div.wk-seg', { role: 'group', 'data-role': 'example' });
     var actBtn = h('button.wk-btn', { type: 'button', 'data-role': 'act', onclick: act });
-    var svg = S.create(360, 220, { alt: {
+    var svg = S.create(400, 268, { alt: {
       vi: 'Hàng ô chữ nhật biểu diễn các hạng tử; dải xanh cổ vịt giống nhau trên mọi ô là nhân tử chung được rút ra',
       en: 'A row of rectangles for the terms; the identical teal strip on each tile is the common factor taken out'
     } });
@@ -442,8 +442,16 @@
     }
     function say(m) { KL.ui.clear(msg).appendChild(bi(m)); }
     function text(x, y, s, fill, size, anchor) {
-      svg.appendChild(el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size || 17,
+      svg.appendChild(el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size || 18,
         'font-weight': 800, fill: fill || INK, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', text: s }));
+    }
+    /** một đẳng thức cỡ 18; dài quá bề rộng khung thì xuống dòng trước dấu bằng. Trả về y của dòng cuối. */
+    function eqLine(y, s, fill) {
+      var p = s.split(' = ');
+      if (p.length !== 2 || s.length * 18 * 0.55 <= 388) { text(200, y, s, fill, 18); return y; }
+      text(200, y, p[0], fill, 18);
+      text(200, y + 24, '= ' + p[1], fill, 18);
+      return y + 24;
     }
     /** một hàng ô theo layout của model: dải nhân tử chung + phần còn lại rộng theo hệ số. */
     function drawRow(items) {
@@ -454,29 +462,30 @@
         if (it.band) {
           svg.appendChild(el('rect', { x: it.x, y: it.y, width: it.band, height: it.h, rx: 8,
             fill: FILL.band, stroke: TEAL, 'stroke-width': 2.5, 'data-role': 'band', 'data-band': it.band }));
-          text(it.x + it.band / 2, it.y + it.h / 2 + 6, it.bandLabel, TEAL, 16);
-          text(it.x + it.band + (it.w - it.band) / 2, it.y + it.h / 2 + 6, it.leftLabel, INK, 16);
+          text(it.x + it.band / 2, it.y + it.h / 2 + 6, it.bandLabel, TEAL, 18);
+          text(it.x + it.band + (it.w - it.band) / 2, it.y + it.h / 2 + 6, termText(it.leftover), INK, 18);
         } else {
-          text(it.x + it.w / 2, it.y + it.h / 2 + 6, it.label, INK, 16);
+          text(it.x + it.w / 2, it.y + it.h / 2 + 6, it.label, INK, 18);
         }
       });
     }
 
     function paintCommon() {
       var e = current(), po = model.pullOut(e.terms);
-      var band = 10 * model.factorText(po.factor).length + 12;
-      drawRow(model.tileLayout(e.terms, { x0: 20, y0: 26, u: 22, h: 38, maxW: 320 }).items);
-      if (st.pulled) drawRow(model.tileLayout(e.terms, { x0: 20, y0: 84, u: 20, band: band, factor: po.factor, h: 44, maxW: 320 }).items);
-      text(180, 158, po.text, INK, 18);
+      var band = 10 * model.factorText(po.factor).length + 14;
+      drawRow(model.tileLayout(e.terms, { x0: 20, y0: 22, u: 54, h: 40, maxW: 360 }).items);
+      if (st.pulled) drawRow(model.tileLayout(e.terms, { x0: 20, y0: 82, u: 30, band: band, factor: po.factor, h: 44, maxW: 360 }).items);
+      /* chưa bấm thì chỉ hỏi, không in sẵn kết quả */
+      var y = eqLine(162, st.pulled ? po.text : model.polyText(e.terms) + ' = ?', INK);
       if (st.pulled) {
-        text(180, 192, po.back, GREEN, 16);
+        eqLine(y + 34, po.back, GREEN);
         values([same(po.text), same(po.back)]);
         say(vs('Dải xanh cổ vịt rộng như nhau trên mọi ô: đó là nhân tử chung ' + model.factorText(po.factor) +
             '. Phần còn lại của hai ô là ' + model.polyText(po.parts) + '. Muốn chắc, nhân ngược lại: ' + po.back + '.',
           'The teal strip is the same width on every tile: that is the common factor ' + model.factorText(po.factor) +
             '. What is left over is ' + model.polyText(po.parts) + '. Multiply back to be sure: ' + po.back + '.'));
         seenPull[e.id] = true;
-        if (Object.keys(seenPull).length >= 2) ctx.done('pull-common');
+        if (Object.keys(seenPull).length >= 2 && !doneTasks['pull-common']) { doneTasks['pull-common'] = true; ctx.done('pull-common'); }
       } else {
         values([same(po.text.split(' = ')[0])]);
         say(vs('Đa thức có ' + e.terms.length + ' hạng tử. Hãy tìm chỗ chung giữa các hệ số và các luỹ thừa trước.',
@@ -486,18 +495,18 @@
 
     function paintGroup() {
       var e = current(), gp = model.groupWays(e, st.pair);
-      var lay = model.tileLayout(gp.terms, { x0: 14, y0: 24, u: 20, h: 40, maxW: 332 });
+      var lay = model.tileLayout(gp.terms, { x0: 14, y0: 22, u: 44, h: 40, maxW: 372 });
       drawRow(lay.items);
       [[0, 1], [2, 3]].forEach(function (pr, gi) {
         var a = lay.items[pr[0]], b = lay.items[pr[1]];
         var col = gi ? ORANGE : PURPLE;
         svg.appendChild(el('path', { d: 'M' + a.x + ' ' + (a.y + a.h + 4) + ' v10 h' + (b.x + b.w - a.x) + ' v-10',
           fill: 'none', stroke: col, 'stroke-width': 3, 'data-role': 'brace' }));
-        text((a.x + b.x + b.w) / 2, a.y + a.h + 34, model.factorText(gp.groups[gi].factor), col, 16);
+        text((a.x + b.x + b.w) / 2, a.y + a.h + 34, model.factorText(gp.groups[gi].factor), col, 18);
       });
-      text(180, 122, gp.raw.split(' = ')[1], INK, 17);
-      text(180, 152, gp.step.split(' = ')[1] || gp.raw.split(' = ')[1], gp.ok ? GREEN : RED, 17);
-      text(180, 186, gp.ok ? gp.text.split(' = ')[1] : '?', INK, 18);
+      text(200, 138, gp.raw.split(' = ')[1], INK, 18);
+      if (gp.flipped) text(200, 170, gp.step.split(' = ')[1], ORANGE, 18);
+      text(200, gp.flipped ? 206 : 174, gp.ok ? gp.text.split(' = ')[1] : '?', GREEN, 20);
       values(gp.ok ? [same(gp.text), same(gp.back)] : [same(gp.raw),
         vs('Nhóm này chưa cho nhân tử chung', 'This pairing gives no common bracket')]);
       say(gp.flipped
@@ -510,7 +519,7 @@
         : vs('Cả hai cặp đều để lại ' + model.polyText(gp.shared) + ', nên ngoặc đó trở thành một thừa số.',
           'Both pairs leave ' + model.polyText(gp.shared) + ', so that bracket becomes one factor.'));
       seenPair[e.id + ':' + st.pair] = true;
-      if (e.ways.every(function (_, i) { return seenPair[e.id + ':' + i]; })) ctx.done('pair-group');
+      if (e.ways.every(function (_, i) { return seenPair[e.id + ':' + i]; }) && !doneTasks['pair-group']) { doneTasks['pair-group'] = true; ctx.done('pair-group'); }
     }
 
     function paintPattern() {
@@ -518,14 +527,14 @@
       var isMix = !!e.terms;
       var s1 = isMix ? r.step1 : null;
       var split = st.step > 0 && isMix && !s1.trivial;
-      var band = split ? 10 * model.factorText(s1.factor).length + 12 : 0;
-      drawRow(model.tileLayout(r.poly, { x0: 20, y0: 26, u: 22, h: 42, maxW: 320,
+      var band = split ? 10 * model.factorText(s1.factor).length + 14 : 0;
+      drawRow(model.tileLayout(split ? s1.terms : r.poly, { x0: 12, y0: 22, u: 30, h: 42, maxW: 376,
         factor: split ? s1.factor : null, band: band }).items);
       var kind = e.kind ? r.kind : (r.step2 ? r.step2.kind : null);
-      if (st.step > 0 && kind) text(180, 108, model.FORMS[kind].vi, PURPLE, 17);
-      if (st.step > 0 && !kind) text(180, 108, isMix ? model.factorText(s1.factor) + '(' + model.polyText(s1.parts) + ')' : '', MUTED, 17);
-      if (st.step > 0) text(180, 146, r.text, INK, 18);
-      if (st.step > 1) text(180, 182, r.back, GREEN, 16);
+      if (st.step > 0 && kind) text(200, 104, model.FORMS[kind].vi, PURPLE, 18);
+      var y = kind ? 104 : 70;   // không có mẫu thì không in dòng mẫu
+      if (st.step > 0) y = eqLine(y + 34, r.text, INK);
+      if (st.step > 1) eqLine(y + 34, r.back, GREEN);
       values(st.step > 1 ? [same(r.text), same(r.back),
           vs(r.ok ? 'Khai triển tích ra được lại đa thức ban đầu' : 'Hai vế khác nhau',
             r.ok ? 'Expanding the product gives the original polynomial back' : 'The two sides differ')]
@@ -544,11 +553,11 @@
             'Which of the five identities you learned does this fit?'));
       if (st.step > 0) {
         seenForm[e.id] = true;
-        if (Object.keys(seenForm).length >= 2) ctx.done('find-pattern');
+        if (Object.keys(seenForm).length >= 2 && !doneTasks['find-pattern']) { doneTasks['find-pattern'] = true; ctx.done('find-pattern'); }
       }
       if (st.step > 1) {
         seenCheck[e.id] = true;
-        if (Object.keys(seenCheck).length >= 2) ctx.done('check-product');
+        if (Object.keys(seenCheck).length >= 2 && !doneTasks['check-product']) { doneTasks['check-product'] = true; ctx.done('check-product'); }
       }
     }
 
@@ -556,9 +565,10 @@
       if (segMode.redraw) segMode.redraw();
       syncExamples();
       KL.ui.clear(svg);
-      actBtn.textContent = st.mode === 'common' ? (st.pulled ? '\u0110\u1eb7t l\u1ea1i' : 'R\u00fat nh\u00e2n t\u1eed chung')
-        : st.mode === 'group' ? '\u0110\u1ed5i c\u00e1ch nh\u00f3m'
-          : (st.step === 0 ? 'T\u00ecm m\u1eabu' : (st.step === 1 ? 'Ki\u1ec3m tra t\u00edch' : '\u0110\u1eb7t l\u1ea1i'));
+      var label = st.mode === 'common' ? (st.pulled ? vs('Đặt lại', 'Reset') : vs('Rút nhân tử chung', 'Take out the common factor'))
+        : st.mode === 'group' ? vs('Đổi cách nhóm', 'Change grouping')
+          : (st.step === 0 ? vs('Tìm mẫu', 'Find the pattern') : (st.step === 1 ? vs('Kiểm tra tích', 'Check the product') : vs('Đặt lại', 'Reset')));
+      KL.ui.clear(actBtn).appendChild(bi(label));
       if (st.mode === 'common') paintCommon();
       else if (st.mode === 'group') paintGroup();
       else paintPattern();

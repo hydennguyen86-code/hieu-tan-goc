@@ -2,7 +2,7 @@
  *   plus   : the square of side a + b cut into a², ab, ab, b²
  *   minus  : the square of side a, the purple corner (a − b)², two strips a × b taken away, corner b² given back
  *   diff   : a² with the corner b² cut out (an L), the lower piece turned and moved: a rectangle (a + b) × (a − b)
- *   mental : 101², 99², 49 · 51 … split with the identities
+ *   mental : 101², 97², 39 · 41 … split with the identities
  * Pure model: KL.widgets['m8-identities/square-lab'].model (unit tests in tests/m8-identities.test.js).
  */
 (function (root) {
@@ -22,9 +22,9 @@
     B_VALUES: [1, 2, 3, 4, 5],
     /** mental-maths buttons: squares near a round number and products of two numbers the same distance from a round number */
     MENTAL: [
-      { kind: 'square', n: 101 }, { kind: 'square', n: 99 }, { kind: 'square', n: 102 }, { kind: 'square', n: 98 },
-      { kind: 'square', n: 21 }, { kind: 'square', n: 19 },
-      { kind: 'product', x: 49, y: 51 }, { kind: 'product', x: 99, y: 101 }, { kind: 'product', x: 28, y: 32 }
+      { kind: 'square', n: 101 }, { kind: 'square', n: 97 }, { kind: 'square', n: 103 }, { kind: 'square', n: 96 },
+      { kind: 'square', n: 31 }, { kind: 'square', n: 29 },
+      { kind: 'product', x: 39, y: 41 }, { kind: 'product', x: 99, y: 101 }, { kind: 'product', x: 28, y: 32 }
     ],
     fmt: fmt,
 
@@ -102,7 +102,7 @@
     var FILL = { a2: '#bfdbfe', ab: '#fed7aa', b2: '#bbf7d0', inner: '#ddd6fe', low: '#99f6e4' };
     var STROKE = { a2: '#1d4ed8', ab: '#c2410c', b2: '#15803d', inner: '#6d28d9', low: '#0f766e' };
     var st = { mode: 'plus', a: 5, b: 2, moved: false, mental: 0 };
-    var seenPlus = {}, seenMinus = {}, seenMental = {};
+    var seenPlus = {}, seenMinus = {}, seenMental = {}, doneTasks = {};
     KL.ui.addStyle('m8-identities', '.m8i-lab .wk-seg button{min-height:46px;min-width:46px}.m8i-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}' +
       '.m8i-lab .wk-seg button:disabled{opacity:.3;cursor:not-allowed}.m8i-pane[hidden],.m8i-lab [hidden]{display:none}' +
       '.m8i-big{font-size:1.15rem}.m8i-lab .wk-readout{flex-direction:column;align-items:flex-start}');
@@ -210,7 +210,7 @@
       say({ vi: 'Hình vuông cạnh ' + (a + b) + ' có ' + F(c.left) + ' ô. Bốn mảnh: ' + F(a * a) + ' + ' + F(a * b) + ' + ' + F(a * b) + ' + ' + F(b * b) + '. Nếu chỉ lấy a² + b² thì thiếu hai mảnh cam, tức là ' + F(2 * a * b) + ' ô.',
         en: 'The square of side ' + (a + b) + ' has ' + F(c.left) + ' cells. Four pieces: ' + F(a * a) + ' + ' + F(a * b) + ' + ' + F(a * b) + ' + ' + F(b * b) + '. Taking only a² + b² leaves out the two orange pieces: ' + F(2 * a * b) + ' cells.' });
       seenPlus[a + ',' + b] = true;
-      if (Object.keys(seenPlus).length >= 3) ctx.done('plus-pieces');
+      if (Object.keys(seenPlus).length >= 3 && !doneTasks['plus-pieces']) { doneTasks['plus-pieces'] = true; ctx.done('plus-pieces'); }
     }
 
     function drawMinus() {
@@ -231,7 +231,7 @@
       say({ vi: 'Hình vuông tím cạnh ' + (a - b) + ' có ' + F(c.left) + ' ô. Lấy ' + F(a * a) + ' ô bỏ đi hai dải viền đỏ, mỗi dải ' + F(a * b) + ' ô. Góc xanh lá ' + F(b * b) + ' ô nằm trong cả hai dải nên bị bỏ hai lần, phải cộng lại ' + F(b * b) + '.',
         en: 'The purple square of side ' + (a - b) + ' has ' + F(c.left) + ' cells. Take ' + F(a * a) + ' cells and remove the two red-outlined strips of ' + F(a * b) + ' cells each. The green corner of ' + F(b * b) + ' cells is in both strips, so it was removed twice: add ' + F(b * b) + ' back.' });
       seenMinus[a + ',' + b] = true;
-      if (Object.keys(seenMinus).length >= 2) ctx.done('minus-corner');
+      if (Object.keys(seenMinus).length >= 2 && !doneTasks['minus-corner']) { doneTasks['minus-corner'] = true; ctx.done('minus-corner'); }
     }
 
     function drawDiff() {
@@ -252,7 +252,7 @@
       say(st.moved
         ? { vi: 'Mảnh xanh ngọc đã xoay và ghép sang phải. Hình chữ nhật dài ' + (a + b) + ', rộng ' + (a - b) + ', vẫn đúng ' + F(dp.area) + ' ô như chữ L.', en: 'The teal piece was turned and moved to the right. The rectangle is ' + (a + b) + ' long and ' + (a - b) + ' wide, still exactly ' + F(dp.area) + ' cells, like the L.' }
         : { vi: 'Hình vuông cạnh ' + a + ' bị cắt góc vuông cạnh ' + b + '. Phần còn lại hình chữ L có ' + F(dp.area) + ' ô. Bấm nút để cắt ghép.', en: 'A corner square of side ' + b + ' was cut from the square of side ' + a + '. The L that is left has ' + F(dp.area) + ' cells. Press the button to cut and move.' });
-      if (st.moved) ctx.done('cut-move');
+      if (st.moved && !doneTasks['cut-move']) { doneTasks['cut-move'] = true; ctx.done('cut-move'); }
     }
 
     function drawMental() {
@@ -279,7 +279,7 @@
         seenMental['p' + m.x] = true;
       }
       var keys = Object.keys(seenMental);
-      if (keys.length >= 2 && keys.some(function (k) { return k.charAt(0) === 'p'; })) ctx.done('mental');
+      if (keys.length >= 2 && keys.some(function (k) { return k.charAt(0) === 'p'; }) && !doneTasks['mental']) { doneTasks['mental'] = true; ctx.done('mental'); }
     }
 
     function redrawAll() {
