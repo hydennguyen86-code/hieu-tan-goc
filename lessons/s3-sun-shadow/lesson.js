@@ -3,7 +3,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
 
@@ -12,14 +12,19 @@
     return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) +
       '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + text + '</text>';
   }
-  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
+  /* Two-line label: Vietnamese 22, English 18, lines 25 apart (at least 1.1 x 22). */
+  function B(x, y, vi, en, size, color) {
+    var fs = size || 22, a = ' x="' + x + '" text-anchor="middle" font-weight="800" fill="' + (color || INK) + '"';
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + fs + '">' + vi + '</text>' +
+      '<text class="en"' + a + ' y="' + (y + Math.ceil(fs * 1.12)) + '" font-size="' + Math.max(18, Math.round(fs * 0.8)) + '">' + en + '</text></g>';
+  }
   function seg(x1, y1, x2, y2, color, w, dash) {
     return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '"' +
       (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
   }
   function cross(x, y) { return '<path d="M' + x + ',' + y + ' l16,16 M' + (x + 16) + ',' + y + ' l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
 
-  /* Simple analog clock SVG at (cx, cy), radius R, showing hour:min */
+  /* Simple analog clock SVG at (cx, cy), radius R, showing hour:min. Both hands stop before the numbers, so no number is covered. */
   function clockFace(cx, cy, R, hour, min) {
     var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff" stroke="#334155" stroke-width="3"/>';
     for (var i = 0; i < 12; i++) {
@@ -32,107 +37,106 @@
     }
     var nums = [12, 3, 6, 9];
     for (var k = 0; k < nums.length; k++) {
-      var n = nums[k], an = (n / 12) * 2 * Math.PI, rN = R - 20;
-      s += F(cx + rN * Math.sin(an), cy - rN * Math.cos(an) + 6, String(n), INK, 18);
+      var n = nums[k], an = (n / 12) * 2 * Math.PI, rN = R - 23;
+      s += F(cx + rN * Math.sin(an), cy - rN * Math.cos(an) + 8, String(n), INK, 22);
     }
     var ma = (min / 60) * 2 * Math.PI;
     var ha = (((hour % 12) + min / 60) / 12) * 2 * Math.PI;
     s += '<line class="hand-min" data-min="' + min + '" x1="' + cx + '" y1="' + cy +
-      '" x2="' + r1(cx + (R - 14) * Math.sin(ma)) + '" y2="' + r1(cy - (R - 14) * Math.cos(ma)) +
+      '" x2="' + r1(cx + (R - 36) * Math.sin(ma)) + '" y2="' + r1(cy - (R - 36) * Math.cos(ma)) +
       '" stroke="' + BLUE + '" stroke-width="3.2" stroke-linecap="round"/>';
     s += '<line class="hand-hour" data-hour="' + hour + '" x1="' + cx + '" y1="' + cy +
-      '" x2="' + r1(cx + (R - 24) * Math.sin(ha)) + '" y2="' + r1(cy - (R - 24) * Math.cos(ha)) +
+      '" x2="' + r1(cx + (R - 36) * 0.62 * Math.sin(ha)) + '" y2="' + r1(cy - (R - 36) * 0.62 * Math.cos(ha)) +
       '" stroke="' + RED + '" stroke-width="4.4" stroke-linecap="round"/>';
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + INK + '"/>';
     return s;
   }
 
-  /* Hook figure: stick in schoolyard at 8:00 (Sun in East, long shadow pointing West) */
+  /* Hook figure: stick in schoolyard at 8:00 (Sun in East; shadow hidden so student predicts direction) */
   var figHook = card(
-    '<rect x="12" y="12" width="376" height="198" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    '<rect x="12" y="148" width="376" height="62" rx="10" fill="#fef3c7"/>' +
+    '<rect x="12" y="12" width="376" height="210" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    '<rect x="12" y="152" width="376" height="70" rx="10" fill="#fef3c7"/>' +
     '<circle cx="332" cy="56" r="22" fill="#f59e0b" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    seg(304, 68, 204, 152, '#f59e0b', 2.2, '6,5') +
-    '<line x1="200" y1="88" x2="200" y2="154" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>' +
-    '<line x1="200" y1="154" x2="66" y2="154" stroke="#475569" stroke-width="9" stroke-linecap="round"/>' +
-    B(72, 182, 'Tây (bóng)', 'West (shadow)', 18, INK) +
-    B(320, 182, 'Đông (nắng)', 'East (sun)', 18, ORANGE) +
-    B(118, 46, 'Sáng 8:00', '8:00 AM', 18, BLUE), 226);
+    seg(304, 68, 206, 152, '#f59e0b', 2.2, '6,5') +
+    '<line x1="200" y1="88" x2="200" y2="156" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>' +
+    F(112, 146, '?', MUTED, 28) + F(288, 146, '?', MUTED, 28) +
+    B(96, 184, 'Phía Tây', 'West', 22, INK) +
+    B(304, 184, 'Đông (nắng)', 'East (sun)', 22, ORANGE) +
+    B(108, 48, 'Sáng 8:00', '8:00 AM', 22, BLUE), 236);
 
   /* Why chain 1: Morning vs Noon vs Afternoon shadows (Rule 18 checked: 3 stacked horizontal rows) */
   var picSunMove = card(
-    '<rect x="12" y="12" width="376" height="72" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(106, 40, 'Sáng (7:00)', 'Morning', 18, ORANGE) +
-    B(284, 40, 'Bóng dài về Tây', 'Long, West', 18, INK) +
-    '<rect x="12" y="94" width="376" height="72" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(106, 122, 'Trưa (12:00)', 'Noon', 18, GREEN) +
-    B(284, 122, 'Bóng ngắn nhất', 'Shortest', 18, INK) +
-    '<rect x="12" y="176" width="376" height="72" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(106, 204, 'Chiều (17:00)', 'Afternoon', 18, BLUE) +
-    B(284, 204, 'Bóng dài về Đông', 'Long, East', 18, INK), 262);
+    '<rect x="12" y="12" width="376" height="78" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
+    B(102, 46, 'Sáng (7:00)', 'Morning', 22, ORANGE) +
+    B(283, 46, 'Bóng dài về Tây', 'Long, West', 22, INK) +
+    '<rect x="12" y="100" width="376" height="78" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    B(102, 134, 'Trưa (12:00)', 'Noon', 22, GREEN) +
+    B(283, 134, 'Bóng ngắn nhất', 'Shortest', 22, INK) +
+    '<rect x="12" y="188" width="376" height="78" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(102, 222, 'Chiều (17:00)', 'Afternoon', 22, BLUE) +
+    B(283, 222, 'Bóng dài về Đông', 'Long, East', 22, INK), 280);
 
   /* Why chain 2: Measuring shadow length (assumed cm values) across the day */
   var picBarLen = card(
-    '<rect x="12" y="12" width="376" height="222" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
-    B(200, 38, 'Độ dài bóng que (giả sử)', 'Shadow length (assumed)', 18, PURPLE) +
-    F(64, 96, '7:00', ORANGE, 18) + '<rect x="108" y="78" width="180" height="24" rx="6" fill="#fdba74"/>' + F(332, 96, '150 cm', ORANGE, 18) +
-    F(64, 134, '9:00', BLUE, 18) + '<rect x="108" y="116" width="96" height="24" rx="6" fill="#93c5fd"/>' + F(246, 134, '80 cm', BLUE, 18) +
-    F(64, 172, '12:00', GREEN, 18) + '<rect x="108" y="154" width="24" height="24" rx="6" fill="#86efac"/>' + F(176, 172, '20 cm', GREEN, 18) +
-    F(64, 210, '15:00', PURPLE, 18) + '<rect x="108" y="192" width="102" height="24" rx="6" fill="#c4b5fd"/>' + F(252, 210, '85 cm', PURPLE, 18), 248);
+    '<rect x="12" y="12" width="376" height="230" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
+    B(200, 42, 'Độ dài bóng que (giả sử)', 'Shadow length (assumed)', 22, PURPLE) +
+    F(64, 102, '7:00', ORANGE, 22) + '<rect x="108" y="84" width="180" height="24" rx="6" fill="#fdba74"/>' + F(334, 102, '150 cm', ORANGE, 22) +
+    F(64, 140, '9:00', BLUE, 22) + '<rect x="108" y="122" width="96" height="24" rx="6" fill="#93c5fd"/>' + F(248, 140, '80 cm', BLUE, 22) +
+    F(64, 178, '12:00', GREEN, 22) + '<rect x="108" y="160" width="24" height="24" rx="6" fill="#86efac"/>' + F(178, 178, '20 cm', GREEN, 22) +
+    F(64, 216, '15:00', PURPLE, 22) + '<rect x="108" y="198" width="102" height="24" rx="6" fill="#c4b5fd"/>' + F(254, 216, '85 cm', PURPLE, 22), 256);
 
-  /* Connect figure (m3-clock + s3-directions): Clock showing 3:00 PM (15:00) + shadow east */
+  /* Connect figure (m3-clock + s3-directions): clock at 4:00 PM; the sides of the Sun and the shadow are not shown */
   var picConnectClock = card(
-    clockFace(104, 114, 72, 3, 0) +
-    '<rect x="200" y="28" width="186" height="172" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(293, 62, 'Buổi chiều', 'Afternoon', 18, BLUE) +
-    B(293, 116, 'Nắng phía Tây', 'Sun in West', 18, ORANGE) +
-    B(293, 168, 'Bóng về đâu?', 'Shadow side?', 18, RED), 228);
+    clockFace(98, 118, 80, 4, 0) +
+    '<rect x="190" y="20" width="198" height="196" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(289, 86, 'Buổi chiều', 'Afternoon', 22, BLUE) +
+    B(289, 154, 'Quay về đâu?', 'Face which way?', 22, RED), 236);
 
-  /* Apply figure: Two readings on schoolyard flagpole (9:00 = 80 cm, 12:00 = 20 cm) */
+  /* Apply figure: two readings of a stick shadow (9:00 = 80 cm, 12:00 = 20 cm) */
   var figApply = card(
-    '<rect x="12" y="12" width="182" height="196" rx="14" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    clockFace(103, 76, 48, 9, 0) +
-    B(103, 152, 'Bóng: 80 cm', 'Shadow: 80 cm', 18, ORANGE) +
-    '<rect x="206" y="12" width="182" height="196" rx="14" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    clockFace(297, 76, 48, 12, 0) +
-    B(297, 152, 'Bóng: 20 cm', 'Shadow: 20 cm', 18, GREEN), 224);
+    '<rect x="12" y="12" width="182" height="228" rx="14" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
+    clockFace(103, 98, 74, 9, 0) +
+    B(103, 200, 'Bóng: 80 cm', 'Shadow: 80 cm', 22, ORANGE) +
+    '<rect x="206" y="12" width="182" height="228" rx="14" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    clockFace(297, 98, 74, 12, 0) +
+    B(297, 200, 'Bóng: 20 cm', 'Shadow: 20 cm', 22, GREEN), 252);
 
-  /* Summary concept map (480 x 620) */
+  /* Summary concept map (400 x 616, viewBox <= 400 per Rule 91) */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="34" y="10" width="412" height="76" rx="18" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="4"/>' +
-      T(240, 42, 'BÓNG NẮNG CHỈ PHƯƠNG, GIỜ', 'SHADOWS, DIRECTION & TIME', { size: 20, weight: 800, fill: '#9a3412' });
-    s += cell(10, 100, ORANGE) + B(122, 140, 'Sáng (7–9 giờ)', 'Morning', 19, ORANGE) +
-      B(122, 196, 'Nắng phía Đông', 'Sun in East', 18, INK) +
-      B(122, 252, 'Bóng về Tây', 'Shadow West', 18, BLUE);
-    s += cell(245, 100, GREEN) + B(357, 140, 'Trưa (12 giờ)', 'Noon', 19, GREEN) +
-      B(357, 196, 'Nắng lên cao', 'Sun high up', 18, INK) +
-      B(357, 252, 'Bóng ngắn nhất', 'Shortest', 18, GREEN);
-    s += cell(10, 322, BLUE) + B(122, 362, 'Chiều (15–17 giờ)', 'Afternoon', 19, BLUE) +
-      B(122, 418, 'Nắng phía Tây', 'Sun in West', 18, INK) +
-      B(122, 474, 'Bóng về Đông', 'Shadow East', 18, ORANGE);
-    s += cell(245, 322, PURPLE) + B(357, 362, 'Toán đo bóng', 'Measuring', 19, PURPLE) +
-      B(357, 418, 'Xem giờ đúng', 'Read the clock', 18, INK) +
-      B(357, 474, 'So dài ngắn (cm)', 'Compare cm', 18, MUTED);
-    s += '<rect x="28" y="548" width="424" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(46, 569) + B(258, 572, 'Không nhìn thẳng Mặt Trời', 'Never stare at the Sun', 18, RED);
+    var s = '<svg viewBox="0 0 400 616" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="616" fill="#f8fafc"/>';
+    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="186" height="208" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
+    s += '<rect x="12" y="10" width="376" height="76" rx="16" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="3.5"/>' +
+      B(200, 42, 'BÓNG NẮNG VÀ PHƯƠNG', 'SHADOWS AND DIRECTION', 22, '#9a3412');
+    s += cell(10, 98, ORANGE) + B(103, 136, 'Sáng (7 giờ)', 'Morning', 22, ORANGE) +
+      B(103, 194, 'Nắng phía Đông', 'Sun in East', 22, INK) +
+      B(103, 252, 'Bóng về Tây', 'Shadow West', 22, BLUE);
+    s += cell(204, 98, GREEN) + B(297, 136, 'Trưa (12 giờ)', 'Noon', 22, GREEN) +
+      B(297, 194, 'Nắng lên cao', 'Sun high up', 22, INK) +
+      B(297, 252, 'Bóng ngắn nhất', 'Shortest', 22, GREEN);
+    s += cell(10, 318, BLUE) + B(103, 356, 'Chiều (17 giờ)', 'Afternoon', 22, BLUE) +
+      B(103, 414, 'Nắng phía Tây', 'Sun in West', 22, INK) +
+      B(103, 472, 'Bóng về Đông', 'Shadow East', 22, ORANGE);
+    s += cell(204, 318, PURPLE) + B(297, 356, 'Toán đo bóng', 'Measuring', 22, PURPLE) +
+      B(297, 414, 'Xem giờ đúng', 'Read clock', 22, INK) +
+      B(297, 472, 'So dài ngắn', 'Compare cm', 22, MUTED);
+    s += '<rect x="10" y="540" width="380" height="64" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
+      cross(24, 564) + B(216, 568, 'Không nhìn thẳng Mặt Trời', 'Never look at the Sun', 22, RED);
     return s + '</svg>';
   })();
 
   /* Key point cards (Grade 3: keyPoint text <= 8 words!) */
-  var kpOpp = card(B(200, 62, 'Bóng ngược phía Mặt Trời', 'Shadow opposite the Sun', 20, ORANGE) +
-    B(200, 134, 'Sáng: Tây · Chiều: Đông', 'AM: West · PM: East', 18, BLUE), 210);
-  var kpNoon = card(B(200, 62, 'Giữa trưa bóng ngắn nhất', 'Shortest shadow at noon', 20, GREEN) +
-    B(200, 134, 'Sáng sớm, chiều muộn dài', 'Longest early & late', 18, INK), 210);
-  var kpMath = card(B(200, 62, 'Xem giờ và đo bằng cm', 'Read time & measure cm', 20, PURPLE) +
-    B(200, 134, 'Trừ hai số để biết hơn kém', 'Subtract to compare', 18, INK), 210);
-  var kpSafe = card(B(200, 62, 'Không nhìn thẳng Mặt Trời', 'Never look at the Sun', 20, RED) +
-    B(200, 134, 'Chỉ nhìn bóng trên mặt đất', 'Look at the shadow only', 18, GREEN), 210);
+  var kpOpp = card(B(200, 62, 'Bóng ngược phía Mặt Trời', 'Shadow opposite the Sun', 22, ORANGE) +
+    B(200, 138, 'Sáng: Tây · Chiều: Đông', 'AM: West · PM: East', 22, BLUE), 216);
+  var kpNoon = card(B(200, 62, 'Giữa trưa bóng ngắn nhất', 'Shortest shadow at noon', 22, GREEN) +
+    B(200, 138, 'Sáng sớm, chiều muộn dài', 'Longest early and late', 22, INK), 216);
+  var kpMath = card(B(200, 62, 'Xem giờ và đo bằng cm', 'Read time, measure in cm', 22, PURPLE) +
+    B(200, 138, 'Trừ hai số để biết hơn kém', 'Subtract to compare', 22, INK), 216);
+  var kpSafe = card(B(200, 62, 'Không nhìn thẳng Mặt Trời', 'Never look at the Sun', 22, RED) +
+    B(200, 138, 'Chỉ nhìn bóng trên mặt đất', 'Look at the shadow only', 22, GREEN), 216);
 
   KL.registerLesson({
     id: 's3-sun-shadow',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Chỉ nhìn bóng cái que trên sân và xem đồng hồ, làm sao con đoán được phương Đông Tây và buổi nào?',
@@ -172,7 +176,7 @@
         },
         figure: {
           svg: figHook,
-          alt: { vi: 'Que cắm trên sân lúc 8 giờ sáng: Mặt Trời phía đông, bóng que đổ dài sang phía tây.', en: 'Stick at 8:00 AM: Sun in the east, long shadow pointing west.' }
+          alt: { vi: 'Que cắm trên sân lúc 8 giờ sáng: Mặt Trời phía đông, dấu hỏi hai bên để đoán hướng bóng.', en: 'Stick at 8:00 AM: Sun in the east, question marks on both sides to predict the shadow.' }
         },
         prompt: { vi: 'Bóng của que lúc 8 giờ sáng đổ về phía nào?', en: 'Which way does the stick shadow point at 8:00 AM?' },
         options: [
@@ -182,7 +186,7 @@
         ],
         answer: 0,
         reveal: {
-          vi: 'Mặt Trời mọc phía **đông**, nên bóng luôn nằm về phía **tây** (ngược phía Mặt Trời)! Đo bóng cùng với xem giờ giúp con biết cả phương hướng lẫn buổi trong ngày.',
+          vi: 'Mặt Trời mọc phía **đông**, nên buổi sáng bóng nằm về phía **tây** (ngược phía Mặt Trời)! Đo bóng cùng với xem giờ giúp con biết cả phương hướng lẫn buổi trong ngày.',
           en: 'The Sun rises in the **east**, so the morning shadow points **west** (opposite the Sun)! Measuring shadows with a clock reveals both direction and time.'
         }
       },
@@ -194,9 +198,9 @@
         },
         widget: 's3-sun-shadow/sun-dial',
         tasks: [
-          { id: 'pick-morning', auto: true, text: { vi: 'Bấm 7 giờ hoặc 9 giờ để xem bóng buổi sáng đổ sang phía tây.', en: 'Tap 7:00 or 9:00 to see the morning shadow point west.' } },
-          { id: 'pick-noon', auto: true, text: { vi: 'Bấm 12 giờ để xem bóng giữa trưa ngắn nhất.', en: 'Tap 12:00 to see the shortest shadow at noon.' } },
-          { id: 'pick-afternoon', auto: true, text: { vi: 'Bấm 15 giờ hoặc 17 giờ để xem bóng chiều đổi sang phía đông.', en: 'Tap 15:00 or 17:00 to see the afternoon shadow point east.' } },
+          { id: 'pick-morning', auto: true, text: { vi: 'Bấm 7 giờ hoặc 9 giờ để xem bóng buổi sáng đổ về phía nào.', en: 'Tap 7:00 or 9:00 to see which way the morning shadow points.' } },
+          { id: 'pick-noon', auto: true, text: { vi: 'Bấm 12 giờ để xem bóng giữa trưa dài hay ngắn.', en: 'Tap 12:00 to see if the noon shadow is long or short.' } },
+          { id: 'pick-afternoon', auto: true, text: { vi: 'Bấm 15 giờ hoặc 17 giờ để xem bóng buổi chiều đổ về phía nào.', en: 'Tap 15:00 or 17:00 to see which way the afternoon shadow points.' } },
           { id: 'check-dir', auto: true, text: { vi: 'Trả lời đúng câu chọn hướng bóng trong hộp khám phá.', en: 'Pick the right shadow direction in the explorer box.' } }
         ]
       },
@@ -214,27 +218,27 @@
               text: { vi: 'Đo bóng bằng **cm** giúp con so sánh bóng dài hơn bao nhiêu.', en: 'Measuring in **cm** lets you compare how much longer a shadow is.' } }
           ] },
           { type: 'check', question: { id: 's3ss-c1', type: 'mcq',
-            prompt: { vi: 'Trong bảng số giả sử trên, bóng que ngắn nhất vào lúc mấy giờ?', en: 'In the assumed chart above, at what time is the shadow shortest?' },
+            prompt: { vi: 'Que cao 100 cm. Theo bảng giả sử trên, lúc mấy giờ bóng dài hơn que?', en: 'The stick is 100 cm tall. In the assumed chart above, when is the shadow longer than the stick?' },
             options: [
-              { text: { vi: '12 giờ trưa (20 cm)', en: '12:00 noon (20 cm)' }, correct: true, feedback: { vi: 'Đúng! Giữa trưa Mặt Trời lên cao nên bóng ngắn nhất (20 cm).', en: 'Right! At noon the Sun is high, so the shadow is shortest (20 cm).' } },
-              { text: { vi: '7 giờ sáng (150 cm)', en: '7:00 AM (150 cm)' }, feedback: { vi: '150 cm là bóng rất dài lúc sáng sớm.', en: '150 cm is a very long early-morning shadow.' } },
-              { text: { vi: '9 giờ sáng (80 cm)', en: '9:00 AM (80 cm)' }, feedback: { vi: '80 cm vẫn dài hơn 20 cm lúc 12 giờ.', en: '80 cm is still longer than 20 cm at noon.' } },
-              { text: { vi: '15 giờ chiều (85 cm)', en: '3:00 PM (85 cm)' }, feedback: { vi: 'Buổi chiều Mặt Trời hạ thấp nên bóng dài ra 85 cm.', en: 'In the afternoon the Sun drops lower, so the shadow grows to 85 cm.' } }
+              { text: { vi: 'Lúc 7 giờ sáng', en: 'At 7:00 AM' }, correct: true, feedback: { vi: 'Đúng! 150 cm dài hơn 100 cm. Sáng sớm Mặt Trời còn thấp nên bóng dài.', en: 'Right! 150 cm is longer than 100 cm. Early on the Sun is low, so the shadow is long.' } },
+              { text: { vi: 'Lúc 12 giờ trưa', en: 'At 12:00 noon' }, feedback: { vi: 'Lúc đó bóng dài 20 cm, vẫn ngắn hơn que 100 cm.', en: 'The shadow is 20 cm then, still shorter than the 100 cm stick.' } },
+              { text: { vi: 'Lúc 9 giờ sáng', en: 'At 9:00 AM' }, feedback: { vi: 'Lúc đó bóng dài 80 cm, vẫn ngắn hơn que 100 cm.', en: 'The shadow is 80 cm then, still shorter than the 100 cm stick.' } },
+              { text: { vi: 'Lúc 15 giờ chiều', en: 'At 3:00 PM' }, feedback: { vi: 'Lúc đó bóng dài 85 cm, vẫn ngắn hơn que 100 cm.', en: 'The shadow is 85 cm then, still shorter than the 100 cm stick.' } }
             ],
-            explain: { vi: 'Giữa trưa (12 giờ) Mặt Trời lên cao nhất nên bóng ngắn nhất.', en: 'At noon (12:00) the Sun is highest, so the shadow is shortest.' } } },
+            explain: { vi: 'Trong bảng, chỉ có bóng 150 cm dài hơn que 100 cm.', en: 'In the chart, only the 150 cm shadow is longer than the 100 cm stick.' } } },
           { type: 'callout', kind: 'warning', text: {
             vi: '**An toàn cho mắt:** Con **không bao giờ nhìn thẳng vào Mặt Trời**. Khi đo bóng ngoài sân, chỉ nhìn xuống bóng que trên mặt đất.',
             en: '**Eye safety:** **Never look straight at the Sun**. When measuring outdoors, only look at the shadow on the ground.'
           } },
           { type: 'check', question: { id: 's3ss-c2', type: 'mcq',
-            prompt: { vi: 'Cách quan sát nào an toàn nhất khi đo bóng nắng ngoài sân trường?', en: 'Which way is safest when observing sun shadows in the yard?' },
+            prompt: { vi: 'Lan muốn biết lúc nào bóng que ngắn nhất. Cách nào vừa đúng vừa an toàn cho mắt?', en: 'Lan wants to know when the stick shadow is shortest. Which way is correct and safe for her eyes?' },
             options: [
-              { text: { vi: 'Chỉ nhìn bóng trên đất', en: 'Only look at the shadow' }, correct: true, feedback: { vi: 'Chuẩn! Không nhìn thẳng vào Mặt Trời giúp bảo vệ mắt an toàn.', en: 'Right! Looking only at the shadow keeps your eyes safe.' } },
-              { text: { vi: 'Ngước nhìn thẳng Mặt Trời', en: 'Stare straight at the Sun' }, feedback: { vi: 'Rất hại mắt! Tuyệt đối không nhìn thẳng vào Mặt Trời.', en: 'That hurts your eyes! Never stare at the Sun.' } },
-              { text: { vi: 'Dùng kính lúp soi Mặt Trời', en: 'View the Sun with a lens' }, feedback: { vi: 'Kính lúp hội tụ nắng rất nguy hiểm, không bao giờ làm vậy.', en: 'A lens focuses sunlight dangerously; never do that.' } },
-              { text: { vi: 'Nheo mắt nhìn Mặt Trời', en: 'Squint directly at the Sun' }, feedback: { vi: 'Nheo mắt vẫn bị tia nắng làm tổn thương mắt.', en: 'Squinting still lets bright sunlight harm your eyes.' } }
+              { text: { vi: 'Đo bóng nhiều giờ rồi so số đo', en: 'Measure at several times and compare' }, correct: true, feedback: { vi: 'Đúng! Bóng nằm dưới đất nên mắt an toàn, và có số đo để so.', en: 'Right! The shadow is on the ground, so eyes are safe, and there are numbers to compare.' } },
+              { text: { vi: 'Nhìn Mặt Trời xem lúc nào cao nhất', en: 'Watch the Sun to see when it is highest' }, feedback: { vi: 'Không bao giờ nhìn thẳng Mặt Trời, rất hại mắt.', en: 'Never look straight at the Sun; it harms your eyes.' } },
+              { text: { vi: 'Đo một lần lúc sáng là đủ biết', en: 'Measuring once in the morning is enough' }, feedback: { vi: 'Chỉ có một số đo thì không so được với giờ khác.', en: 'With only one measurement you cannot compare with other times.' } },
+              { text: { vi: 'Nheo mắt nhìn nắng rồi đoán giờ', en: 'Squint at the Sun and guess the time' }, feedback: { vi: 'Nheo mắt nhìn Mặt Trời vẫn hại mắt.', en: 'Squinting at the Sun still harms your eyes.' } }
             ],
-            explain: { vi: 'Tuyệt đối không nhìn thẳng vào Mặt Trời; chỉ quan sát bóng trên mặt đất.', en: 'Never look directly at the Sun; only observe shadows on the ground.' } } }
+            explain: { vi: 'Đo bóng dưới đất ở nhiều giờ, rồi so xem số nào nhỏ nhất.', en: 'Measure the shadow on the ground at several times, then see which number is smallest.' } } }
         ]
       },
 
@@ -265,16 +269,16 @@
           { id: 's3ss-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnectClock,
-              alt: { vi: 'Đồng hồ kim chỉ 3 giờ chiều (15 giờ), nắng chiếu từ phía tây.', en: 'Clock showing 3:00 PM (15:00), Sun in the west.' }
+              alt: { vi: 'Đồng hồ kim chỉ 4 giờ, buổi chiều. Câu hỏi: quay về đâu?', en: 'Clock showing 4:00, afternoon. Question: face which way?' }
             },
-            prompt: { vi: 'Nhìn đồng hồ buổi chiều trên hình (kim ngắn số 3, kim dài số 12). Lúc này là 15 giờ, bóng que đổ về phía nào?', en: 'Look at the afternoon clock (3:00 PM / 15:00). Which way does the shadow point?' },
+            prompt: { vi: 'Đồng hồ chỉ 4 giờ chiều, trời nắng. Mai muốn thấy bóng mình ở ngay trước mặt. Mai phải quay mặt về phía nào?', en: 'The clock shows 4:00 PM and it is sunny. Mai wants to see her own shadow right in front of her. Which way should she face?' },
             options: [
-              { text: { vi: 'Phía đông', en: 'East' }, correct: true, feedback: { vi: 'Chuẩn! 15 giờ là buổi chiều, Mặt Trời ngả về tây nên bóng đổ sang đông.', en: 'Right! At 3:00 PM the Sun is in the west, so the shadow points east.' } },
-              { text: { vi: 'Phía tây', en: 'West' }, feedback: { vi: 'Buổi chiều Mặt Trời ở phía tây, bóng nằm phía ngược lại là phía đông.', en: 'In the afternoon the Sun is west, so the shadow points the opposite way: east.' } },
-              { text: { vi: 'Phía bắc thẳng đứng', en: 'Straight north only' }, feedback: { vi: 'Chiều muộn nắng xiên từ tây sang nên bóng ngả rõ về phía đông.', en: 'Afternoon sunlight comes from the west, casting the shadow toward the east.' } },
-              { text: { vi: 'Không có bóng nào', en: 'No shadow at all' }, feedback: { vi: 'Lúc 15 giờ Mặt Trời đã hạ thấp nên bóng dài ra rõ rệt.', en: 'At 3:00 PM the Sun is lower, making a clear long shadow.' } }
+              { text: { vi: 'Phía đông', en: 'East' }, correct: true, feedback: { vi: 'Đúng! Buổi chiều Mặt Trời ở phía tây, bóng ngả sang đông. Quay về đông là thấy bóng trước mặt.', en: 'Right! In the afternoon the Sun is in the west and shadows fall east. Face east to see yours in front.' } },
+              { text: { vi: 'Phía tây', en: 'West' }, feedback: { vi: 'Quay về tây thì nắng chiếu vào mặt, bóng ở sau lưng.', en: 'Facing west, the Sun is in your face and the shadow is behind you.' } },
+              { text: { vi: 'Phía bắc', en: 'North' }, feedback: { vi: 'Quay về bắc thì bóng ở bên tay phải, không ở trước mặt.', en: 'Facing north, the shadow is on your right, not in front of you.' } },
+              { text: { vi: 'Phía nam', en: 'South' }, feedback: { vi: 'Quay về nam thì bóng ở bên tay trái, không ở trước mặt.', en: 'Facing south, the shadow is on your left, not in front of you.' } }
             ],
-            explain: { vi: 'Đồng hồ chỉ 3 giờ chiều (15 giờ), Mặt Trời ở phía tây nên bóng đổ về phía đông.', en: 'At 3:00 PM (15:00) the Sun is in the west, so the shadow points east.' } },
+            explain: { vi: '4 giờ chiều, Mặt Trời ở phía tây nên bóng ngả về đông. Mai quay mặt về phía đông.', en: 'At 4:00 PM the Sun is in the west, so shadows fall east. Mai should face east.' } },
 
           { id: 's3ss-p2', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Giả sử lúc 7 giờ bóng que dài 150 cm, lúc 9 giờ bóng que dài 80 cm. Bóng lúc 7 giờ dài hơn lúc 9 giờ bao nhiêu cm?', en: 'Suppose a stick shadow is 150 cm at 7:00 AM and 80 cm at 9:00 AM. How many cm longer is it at 7:00 AM?' },
@@ -287,43 +291,43 @@
             explain: { vi: '150 − 80 = 70 (cm).', en: '150 − 80 = 70 cm.' } },
 
           { id: 's3ss-p3', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Nam nói: "Buổi sáng Mặt Trời ở phía đông nên bóng của que cũng chỉ về phía đông." Nam sai ở đâu?', en: 'Nam says: "In the morning the Sun is in the east, so the shadow also points east." What is Nam\'s mistake?' },
+            prompt: { vi: 'Nam nói: "Từ sáng đến chiều, bóng que cứ ngắn dần mãi." Nam sai ở đâu?', en: 'Nam says: "From morning to late afternoon, the stick shadow keeps getting shorter." What is wrong?' },
             options: [
-              { text: { vi: 'Bóng nằm ngược nắng (phía tây)', en: 'Shadow is opposite Sun (west)' }, correct: true, feedback: { vi: 'Chính xác! Ánh nắng từ đông chiếu qua que nên bóng đổ sang phía tây.', en: 'Exact! Sunlight from the east casts the shadow toward the west.' } },
-              { text: { vi: 'Mặt Trời mọc ở phía tây', en: 'The Sun rises in the west' }, feedback: { vi: 'Mặt Trời luôn mọc ở phía đông vào buổi sáng.', en: 'The Sun rises in the east every morning.' } },
-              { text: { vi: 'Buổi sáng không có bóng que', en: 'Sticks have no morning shadow' }, feedback: { vi: 'Buổi sáng nắng chiếu xiên nên bóng que rất dài và rõ.', en: 'Morning sunlight is low, casting a long clear shadow.' } },
-              { text: { vi: 'Chỉ buổi chiều bóng mới ngược', en: 'Only afternoon shadows oppose Sun' }, feedback: { vi: 'Cả sáng lẫn chiều, bóng đều nằm ở phía ngược Mặt Trời.', en: 'Both morning and afternoon shadows lie opposite the Sun.' } }
+              { text: { vi: 'Qua trưa, bóng lại dài dần ra', en: 'After noon, shadows grow longer' }, correct: true, feedback: { vi: 'Đúng! Buổi chiều Mặt Trời xuống thấp dần nên bóng dài ra.', en: 'Right! In the afternoon the Sun gets lower, so shadows grow longer.' } },
+              { text: { vi: 'Buổi sáng, bóng que dài dần ra', en: 'In the morning, shadows grow longer' }, feedback: { vi: 'Buổi sáng Mặt Trời lên cao dần nên bóng ngắn lại.', en: 'In the morning the Sun climbs higher, so shadows get shorter.' } },
+              { text: { vi: 'Cả ngày, bóng que dài như nhau', en: 'All day long, shadows stay the same' }, feedback: { vi: 'Mỗi giờ đo được một số khác nhau, bóng không dài như nhau.', en: 'Each hour gives a different length; shadows do not stay the same.' } },
+              { text: { vi: 'Đến trưa, bóng que dài nhất', en: 'At noon, the shadow is longest' }, feedback: { vi: 'Giữa trưa Mặt Trời cao nhất nên bóng ngắn nhất.', en: 'At noon the Sun is highest, so the shadow is shortest.' } }
             ],
-            explain: { vi: 'Bóng luôn nằm ở phía ngược với Mặt Trời, nên buổi sáng bóng đổ về phía tây.', en: 'Shadows always lie opposite the Sun, so morning shadows point west.' } },
+            explain: { vi: 'Bóng ngắn dần đến giữa trưa, rồi lại dài dần ra vào buổi chiều.', en: 'Shadows get shorter until noon, then grow longer again in the afternoon.' } },
 
           { id: 's3ss-p4', type: 'order', kind: 'explain',
-            prompt: { vi: 'Sắp xếp 4 lần đo bóng que (số giả sử) theo đúng thứ tự từ sáng sớm đến chiều muộn.', en: 'Order these 4 assumed shadow readings from early morning to late afternoon.' },
+            prompt: { vi: 'Minh đo bóng que 4 lần trong một ngày nắng (số giả sử) mà quên ghi giờ. Xếp các lần đo từ sáng sớm đến chiều muộn.', en: 'Minh measured the stick shadow 4 times on a sunny day (assumed numbers) but forgot to note the times. Order the readings from early morning to late afternoon.' },
             items: [
-              { text: { vi: '7 giờ: bóng dài 150 cm về phía tây', en: '7:00 AM: 150 cm shadow pointing west' } },
-              { text: { vi: '9 giờ: bóng dài 80 cm về phía tây', en: '9:00 AM: 80 cm shadow pointing west' } },
-              { text: { vi: '12 giờ: bóng ngắn nhất, 20 cm', en: '12:00 PM: shortest shadow, 20 cm' } },
-              { text: { vi: '17 giờ: bóng dài 160 cm về phía đông', en: '5:00 PM: 160 cm shadow pointing east' } }
+              { text: { vi: 'Bóng dài 140 cm, về phía tây', en: '140 cm shadow pointing west' } },
+              { text: { vi: 'Bóng dài 75 cm, về phía tây', en: '75 cm shadow pointing west' } },
+              { text: { vi: 'Bóng ngắn nhất, 25 cm', en: 'Shortest shadow, 25 cm' } },
+              { text: { vi: 'Bóng dài 120 cm, về phía đông', en: '120 cm shadow pointing east' } }
             ],
-            wrongFeedback: { vi: 'Sáng bóng về tây ngắn dần tới 12 giờ, chiều bóng đổi sang đông và dài dần.', en: 'Morning west shadows shrink until noon, then afternoon east shadows grow.' },
-            explain: { vi: 'Thứ tự thời gian: 7 giờ → 9 giờ → 12 giờ → 17 giờ.', en: 'Time order: 7:00 → 9:00 → 12:00 → 17:00.' } },
+            wrongFeedback: { vi: 'Nhìn hướng bóng trước: phía nào là buổi sáng? Rồi so các số đo.', en: 'Look at the direction first: which side means morning? Then compare the lengths.' },
+            explain: { vi: 'Sáng bóng về tây và ngắn dần, trưa ngắn nhất, chiều bóng sang đông.', en: 'Morning shadows point west and shrink, noon is shortest, afternoon shadows point east.' } },
 
           { id: 's3ss-p5', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Giả sử lúc 12 giờ bóng que dài 20 cm, đến 17 giờ bóng que dài 160 cm. Lúc 17 giờ bóng dài gấp mấy lần lúc 12 giờ?', en: 'Suppose the shadow is 20 cm at 12:00 and 160 cm at 17:00. How many times longer is it at 17:00?' },
+            prompt: { vi: 'Cây bút chì dựng đứng có bóng dài 3 cm lúc 12 giờ và 24 cm lúc 17 giờ (số giả sử). Bóng lúc 17 giờ dài gấp mấy lần bóng lúc 12 giờ?', en: 'An upright pencil has a 3 cm shadow at 12:00 and a 24 cm shadow at 17:00 (assumed numbers). How many times as long as the 12:00 shadow is the 17:00 shadow?' },
             answer: 8, tolerance: 0, unit: { vi: 'lần', en: 'times' },
             commonErrors: [
-              { value: 140, feedback: { vi: '140 cm là dài hơn bao nhiêu cm; hỏi gấp mấy lần thì chia: 160 : 20 = 8 lần.', en: '140 cm is the difference; divide 160 ÷ 20 = 8 times.' } },
-              { value: 6, feedback: { vi: 'Thử nhân lại: 20 × 8 = 160, nên đáp số là 8 lần.', en: 'Check: 20 × 8 = 160, so the answer is 8.' } }
+              { value: 21, feedback: { vi: '21 cm là phần dài hơn (24 − 3). Hỏi gấp mấy lần thì làm phép chia: 24 : 3 = 8 lần.', en: '21 cm is how much longer it is (24 − 3). For how many times, divide: 24 ÷ 3 = 8 times.' } },
+              { value: 27, feedback: { vi: 'Con đã cộng 24 + 3. Hỏi gấp mấy lần thì làm phép chia: 24 : 3 = 8 lần.', en: 'You added 24 + 3. For how many times, divide: 24 ÷ 3 = 8 times.' } }
             ],
-            wrongFeedback: { vi: 'Chia 160 cho 20 (nhẩm 16 : 2).', en: 'Divide 160 by 20.' },
-            explain: { vi: '160 : 20 = 8 (lần).', en: '160 ÷ 20 = 8 times.' } },
+            wrongFeedback: { vi: 'Lấy 24 chia cho 3.', en: 'Divide 24 by 3.' },
+            explain: { vi: '24 : 3 = 8 (lần).', en: '24 ÷ 3 = 8 times.' } },
 
           { id: 's3ss-p6', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nếu hôm đó mây đen che kín Mặt Trời, bóng cái que trên sân sẽ ra sao?', en: 'What happens to the stick shadow if thick clouds cover the Sun?' },
             options: [
               { text: { vi: 'Mờ hoặc không thấy bóng', en: 'Faint or no clear shadow' }, correct: true, feedback: { vi: 'Đúng! Phải có ánh nắng chiếu vào que mới tạo ra bóng rõ để đo.', en: 'Right! Direct sunlight is needed to cast a clear shadow.' } },
               { text: { vi: 'Bóng dài gấp đôi ngày nắng', en: 'Twice as long as sunny days' }, feedback: { vi: 'Không có nắng chiếu thẳng thì bóng bị mờ đi, không dài ra.', en: 'Without direct sunlight the shadow fades instead of growing.' } },
-              { text: { vi: 'Bóng đổi màu sang màu đỏ', en: 'Shadow turns bright red' }, feedback: { vi: 'Bóng là vùng tối chắn sáng, không đổi sang màu đỏ.', en: 'A shadow is just a dark patch, not a red shape.' } },
-              { text: { vi: 'Bóng chỉ thẳng lên trời', en: 'Shadow points up to the sky' }, feedback: { vi: 'Bóng in trên mặt đất, không bay lên trời.', en: 'Shadows fall on the ground, not into the sky.' } }
+              { text: { vi: 'Bóng vẫn rõ như lúc nắng', en: 'Just as clear as in sunshine' }, feedback: { vi: 'Mây che mất nắng chiếu thẳng nên bóng không còn rõ.', en: 'Clouds block the direct sunlight, so the shadow is no longer clear.' } },
+              { text: { vi: 'Bóng đổi sang phía bên kia', en: 'It moves to the other side' }, feedback: { vi: 'Mây không làm Mặt Trời đổi phía. Bóng chỉ mờ đi hoặc mất.', en: 'Clouds do not move the Sun to another side. The shadow just fades or disappears.' } }
             ],
             explain: { vi: 'Cần có ánh nắng Mặt Trời chiếu vào vật mới có bóng rõ để xác định phương.', en: 'Direct sunlight is needed for a clear shadow to show direction.' } }
         ]
@@ -331,8 +335,8 @@
 
       apply: {
         intro: {
-          vi: 'Cột cờ ở sân trường cũng giống một chiếc que lớn. Hãy đọc đồng hồ và số đo bóng (giả sử) trên hình để trả lời.',
-          en: 'The school flagpole acts like a giant stick. Read the clocks and assumed shadow lengths above to answer.'
+          vi: 'Lớp con cắm một que thẳng giữa sân. Hãy đọc đồng hồ và số đo bóng (giả sử) trên hình để trả lời.',
+          en: 'Your class puts a straight stick in the yard. Read the clocks and assumed shadow lengths in the picture to answer.'
         },
         figure: {
           svg: figApply,
@@ -350,7 +354,7 @@
             explain: { vi: '12 − 9 = 3 (giờ).', en: '12 − 9 = 3 hours.' } },
 
           { id: 's3ss-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Trong 3 giờ đó (từ 9 giờ đến 12 giờ), bóng cột cờ trên hình đã ngắn đi bao nhiêu cm?', en: 'During those 3 hours (9:00 to 12:00), how many cm shorter did the shadow become?' },
+            prompt: { vi: 'Từ lần đo thứ nhất đến lần đo thứ hai, bóng trên hình ngắn đi bao nhiêu cm?', en: 'From the first reading to the second, how many cm shorter did the shadow become?' },
             answer: 60, tolerance: 0, unit: { vi: 'cm', en: 'cm' },
             commonErrors: [
               { value: 100, feedback: { vi: '100 là 80 + 20; tìm phần ngắn đi lấy 80 − 20 = 60 cm.', en: 'Subtract 80 − 20 = 60 cm, do not add.' } }
@@ -359,14 +363,14 @@
             explain: { vi: '80 − 20 = 60 (cm).', en: '80 − 20 = 60 cm.' } },
 
           { id: 's3ss-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Giờ ra chơi chiều lúc 15 giờ 30 phút, bạn thấy bóng cột cờ đổ về phía cổng trường. Cổng trường nằm ở phía nào của sân?', en: 'At 3:30 PM recess, the flagpole shadow points toward the school gate. Which side of the yard is the gate on?' },
+            prompt: { vi: '9 giờ sáng, nắng gắt. Sân có bức tường cao chạy từ bắc xuống nam. Con đứng bên nào của tường thì mát?', en: 'It is 9:00 AM and very sunny. A tall wall in the yard runs from north to south. Which side of the wall is shady?' },
             options: [
-              { text: { vi: 'Phía đông', en: 'East' }, correct: true, feedback: { vi: 'Đúng rồi! 15 giờ 30 là buổi chiều, Mặt Trời ở phía tây nên bóng chỉ về phía đông.', en: 'Right! At 3:30 PM the Sun is in the west, so the shadow points east.' } },
-              { text: { vi: 'Phía tây', en: 'West' }, feedback: { vi: 'Buổi chiều Mặt Trời ở phía tây, bóng đổ sang phía ngược lại là đông.', en: 'In the afternoon the Sun is west, so shadows point east.' } },
-              { text: { vi: 'Phía bắc', en: 'North' }, feedback: { vi: 'Nắng chiều xiên từ tây sang đông nên bóng ngả về phía đông.', en: 'Afternoon sun shines from the west, casting shadows east.' } },
-              { text: { vi: 'Không đoán được', en: 'Cannot tell' }, feedback: { vi: 'Biết giờ buổi chiều (15:30) là suy ra ngay bóng đổ về phía đông.', en: 'Knowing it is 3:30 PM tells you the shadow points east.' } }
+              { text: { vi: 'Bên phía tây', en: 'The west side' }, correct: true, feedback: { vi: 'Đúng! Buổi sáng Mặt Trời ở phía đông, bóng tường ngả sang tây.', en: 'Right! In the morning the Sun is in the east, so the wall\'s shadow falls west.' } },
+              { text: { vi: 'Bên phía đông', en: 'The east side' }, feedback: { vi: 'Buổi sáng, bên phía đông đang bị nắng chiếu thẳng vào.', en: 'In the morning, the east side is in full sun.' } },
+              { text: { vi: 'Cả hai bên', en: 'Both sides' }, feedback: { vi: 'Bóng tường chỉ ngả về một phía, ngược phía Mặt Trời.', en: 'The wall\'s shadow falls on one side only, opposite the Sun.' } },
+              { text: { vi: 'Không bên nào', en: 'Neither side' }, feedback: { vi: '9 giờ sáng, bức tường cao vẫn có bóng đủ rộng để đứng.', en: 'At 9:00 AM a tall wall still has a shadow wide enough to stand in.' } }
             ],
-            explain: { vi: 'Lúc 15 giờ 30 (chiều), Mặt Trời ở phía tây nên bóng cột cờ chỉ về phía đông.', en: 'At 3:30 PM the Sun is in the west, so the shadow points east.' } }
+            explain: { vi: '9 giờ sáng, Mặt Trời ở phía đông nên bóng tường ngả sang phía tây.', en: 'At 9:00 AM the Sun is in the east, so the wall\'s shadow falls to the west.' } }
         ],
         mission: {
           vi: 'Cùng bố mẹ đặt một chai nước ở sân nắng vào buổi sáng và buổi chiều (không nhìn thẳng Mặt Trời). Dùng thước đo bóng chai (cm) và xem đồng hồ để so sánh.',
