@@ -112,7 +112,7 @@
           opacity: active ? 1 : 0.35
         }));
         ['vi', 'en'].forEach((lang) => {
-          const t = S.el('text', { x: x + cellW / 2, y: y + 32, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700,
+          const t = S.el('text', { x: x + cellW / 2, y: y + 32, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 700,
             fill: active ? st.tx : '#94a3b8', class: lang === 'vi' ? 'vi' : 'en en-swap' });
           t.textContent = st[lang];
           svg.appendChild(t);

@@ -14,7 +14,7 @@
     PARTS: [2, 3, 4, 5, 6, 8],
     WORDS: WORDS,
     GROUP_TOTALS: [6, 8, 12],
-    GROUP_PARTS: [2, 3, 4, 6],
+    GROUP_PARTS: [2, 3, 6],   /* no 4: the check "12 marbles in 4 bags" and "1/4 of 32" must not be read off the lab */
     /** Sizes of the n pieces as fractions of the whole. 'equal': all 1/n. 'uneven': ratio 1:2:...:(n-1):(n+1), so no single piece is exactly 1/n. */
     sizes: function (n, kind) {
       var out = [], i, sum = n * (n + 1) / 2 + 1;

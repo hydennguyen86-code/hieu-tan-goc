@@ -57,7 +57,9 @@ test('every right answer is the sum, difference, product or quotient in the prom
   for (const [qid, v] of Object.entries(want)) assert.equal(val(right(question(qid)).text.vi), v, qid);
   assert.equal(steps.hook.options[steps.hook.answer].text.vi, '7 000');
   assert.match(right(question('p-error')).text.vi, /thừa một chữ số 0/);
-  assert.equal(4000 * 2, 8000);
+  assert.match(question('p-error').prompt.vi, /300 × 3 = 9 000/);
+  assert.equal(300 * 3 * 10, 9000, 'An\'s board has exactly one zero too many');
+  assert.match(question('p-error').explain.vi, /900/);
 });
 
 test('wrong "zero" options are exactly ten times too small or too big', () => {
@@ -82,8 +84,8 @@ test('pictures draw exactly what their words count', () => {
   assert.match(line, /data-from="6" data-to="7"/);
   assert.equal(count(take, /class="th"/g), 9);
   assert.equal(count(take, /data-crossed="true"/g), 5);
-  assert.equal(count(dbl, /class="frame"/g), 2);
-  assert.equal(count(dbl, /class="th"/g), 4 + 4 + 8);
+  assert.equal(count(dbl, /class="frame"/g), 3);
+  assert.equal(count(dbl, /class="th"/g), 2 + 2 + 2 + 6);
   assert.equal(count(steps.hook.figure.svg, /class="th"/g), 3 + 4);
   assert.equal(count(question('a-notebooks').figure.svg, /class="notebook"/g), 3);
   assert.doesNotMatch(question('p-error').figure.svg, /circle/, 'An\'s board does not mark the wrong zero');
@@ -100,7 +102,7 @@ test('every question has one skill of this lesson; skills carry T3-PT-3', () => 
 
 test('validator, manifest and course', () => {
   deq(KL.validate.lesson(lesson), []);
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   deq(KL.nodes[id].prerequisites, ['m3-ops-10000', 'm3-ops-100000']);
   assert.match(KL.nodes[id].ref.vi, /cần kiểm/, 'SGK lesson numbers are not guessed');
 });
@@ -142,7 +144,7 @@ test('exam questions: tháng 3 t3-mm-add, tháng 4 t3-mm-zeros and t3-mm-milk, r
 
 /* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 3 Unit 3, CC BY 4.0, chỉ lấy ý): hình tách số m3-mm-chain-split (bước 3)
  * và câu m3-mm-apply-way (bước 6). */
-test('nguồn mở đợt 3: split 1 400 to pair round thousands; two ways to add 1 700 + 300', () => {
+test('nguồn mở đợt 3: split 1 400 to pair round thousands; two ways to add 2 700 + 300', () => {
   const blocks = steps.why.blocks;
   assert.ok(blocks.length <= 14);
   const i = blocks.findIndex((b) => b.id === 'm3-mm-chain-split');
@@ -157,16 +159,51 @@ test('nguồn mở đợt 3: split 1 400 to pair round thousands; two ways to ad
   assert.equal(q.kind, 'real-world');
   assert.ok(steps.apply.questions.indexOf(q) === steps.apply.questions.findIndex((x) => x.id === 'a-share') + 1);
   assert.match(right(q).text.vi, /700 với 300/);
-  assert.equal(1700 + 300, 2000);
-  assert.equal(17 + 3, 20, 'the "200" option is 20 hundreds with a zero missing');
-  assert.match(q.figure.svg, /Truyện: 1 700/);
+  assert.equal(2700 + 300, 3000);
+  assert.match(right(q).text.vi, /3 000/);
+  assert.equal(27 + 3, 30, 'the "300" option is 30 hundreds with a zero missing');
+  assert.match(q.figure.svg, /Truyện: 2 700/);
+  assert.equal(count(q.figure.svg, /class="book"/g), 9 + 1, 'one drawn book = 300: 9 for 2 700, 1 for 300');
   assert.match(q.figure.svg, /Báo: 300/);
   assert.match(q.figure.svg, /Tổng = \?/);
-  assert.doesNotMatch(q.figure.svg, /2 000/, 'the picture does not show the total');
+  assert.doesNotMatch(q.figure.svg, /3 000/, 'the picture does not show the total');
   [svg, q.figure.svg].forEach((s) => [...s.matchAll(/<text([^>]*)>/g)].forEach((t) => {
     if (/class="en"/.test(t[1])) return;
     assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
   }));
   const nonOpen = steps.apply.questions.filter((x) => x.type !== 'open');
   assert.ok(nonOpen.length <= 5);
+});
+
+test('SVG chữ nằm gọn trong ô chữ nhật và test tự bắt lỗi tràn ô (Luật 91)', () => {
+  const checkSvg = (svg, label) => {
+    const attr = (s, k) => { const m = s.match(new RegExp(k + '="([\\d.]+)"')); return m ? Number(m[1]) : null; };
+    const rects = [...svg.matchAll(/<rect([^>]*)>/g)].map((m) => ({
+      x: attr(m[1], 'x'), y: attr(m[1], 'y'), w: attr(m[1], 'width'), h: attr(m[1], 'height')
+    })).filter((r) => r.x !== null && r.y !== null && r.w > 0 && r.h > 0);
+    const texts = [...svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)].map((m) => ({
+      attrs: m[1], x: attr(m[1], 'x'), y: attr(m[1], 'y'), fs: attr(m[1], 'font-size') || 18,
+      str: m[2].replace(/<[^>]+>/g, '').trim()
+    })).filter((t) => t.x !== null && t.y !== null && t.str && !/class="en"/.test(t.attrs));
+    const bad = [];
+    for (const t of texts) {
+      const box = rects.filter((r) => t.x >= r.x && t.x <= r.x + r.w && t.y >= r.y && t.y <= r.y + r.h)
+        .sort((a, b) => (a.w * a.h) - (b.w * b.h))[0];
+      if (!box) continue;
+      const w = t.str.length * t.fs * 0.6;
+      if (w > box.w - 8) bad.push(label + ': "' + t.str + '" (' + Math.round(w) + ' > ' + (box.w - 8) + ')');
+    }
+    return bad;
+  };
+  const svgs = [];
+  (function walk(x, p) {
+    if (!x) return;
+    if (typeof x === 'string' && x.includes('<svg')) svgs.push([p, x]);
+    else if (typeof x === 'object') Object.entries(x).forEach(([k, v]) => walk(v, p + '.' + k));
+  })(steps, 'steps');
+  svgs.push(['widget.line', M.lineSvg('+', 3, 4)], ['widget.cards', M.cardsSvg('+', 3, 4)]);
+  const bad = svgs.flatMap(([p, s]) => checkSvg(s, p));
+  assert.deepEqual(bad, [], 'SVG chữ tràn ô: ' + bad.join('; '));
+  const fake = '<svg viewBox="0 0 200 80"><rect x="10" y="10" width="60" height="36"/><text x="40" y="34" font-size="22">Chữ quá dài</text></svg>';
+  assert.ok(checkSvg(fake, 'fake').length > 0, 'test tự kiểm phải bắt được ô tràn chữ');
 });

@@ -9,6 +9,7 @@ const { KL } = load({ lessons: [ID] });
 const lesson = KL.lessons[ID];
 const widget = KL.widgets[W];
 const m = widget.model;
+const deq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)));
 
 class FakeNode {
   constructor(tag, type) { this.nodeType = type || 1; this.tagName = tag; this.children = []; this.attrs = {}; this.listeners = {}; this.parentNode = null; this.style = {}; this.className = ''; }
@@ -88,13 +89,17 @@ test('s3-weather-chance: pure model tally, classify and check', () => {
 test('s3-weather-chance: recompute numeric answers, figure numbers and links', () => {
   const pq = lesson.steps.practice.questions;
   const aq = lesson.steps.apply.questions;
-  assert.equal(pq.find((q) => q.id === 's3wc-p2').answer, 14 - 7);
+  assert.equal(pq.find((q) => q.id === 's3wc-p2').answer, 14 - 6);
+  deq(pq.find((q) => q.id === 's3wc-p2').commonErrors.map((e) => e.value), [14 + 6, 14 - 10]);
+  assert.equal(14 + 10 + 6, 30, 'the September table covers 30 days');
   assert.equal(pq.find((q) => q.id === 's3wc-p4').answer, 4 * 5 + 3);
   assert.equal(aq.find((q) => q.id === 's3wc-a1').answer, 19 + 8);
   assert.equal(aq.find((q) => q.id === 's3wc-a2').answer, 19 - 4);
 
   const connectSvg = pq.find((q) => q.id === 's3wc-p1').figure.svg;
-  assert.ok(connectSvg.includes('14') && connectSvg.includes('9') && connectSvg.includes('7'));
+  ['14', '10', '6'].forEach((v) => assert.ok(connectSvg.includes('>' + v + '<'), v));
+  assert.ok(!connectSvg.includes('>8<'), 'the table does not print the p2 answer');
+  assert.doesNotMatch(JSON.stringify(pq.find((q) => q.id === 's3wc-p1')), /\b23\b|\b8 ngày/, 'p1 does not show the p2 / p4 answers');
   const applySvg = lesson.steps.apply.figure.svg;
   assert.ok(applySvg.includes('19 ngày') && applySvg.includes('8 ngày') && applySvg.includes('4 ngày'));
 
@@ -142,9 +147,9 @@ test('s3-weather-chance: no claim that tropical places can never get snow; impos
 
   const blocks = lesson.steps.why.blocks;
   const c2 = blocks.find((b) => b.type === 'check' && b.question.id === 's3wc-c2').question;
-  assert.match(c2.prompt.vi, /Nắng, Mưa, Mây/);
-  assert.match(c2.prompt.vi, /thẻ Tuyết/);
-  assert.match(c2.prompt.en, /Snow card/);
+  assert.match(c2.prompt.vi, /2 thẻ: Mưa, Mây/);
+  assert.match(c2.prompt.vi, /thẻ Nắng/);
+  assert.match(c2.prompt.en, /Sun card/);
   const right = c2.options.filter((o) => o.correct);
   assert.equal(right.length, 1);
   assert.equal(right[0].text.vi, 'Không thể');
@@ -161,4 +166,49 @@ test('s3-weather-chance: no claim that tropical places can never get snow; impos
 
   const a3 = lesson.steps.apply.questions.find((q) => q.id === 's3wc-a3');
   assert.ok(a3.options.some((o) => /thẻ Tuyết/.test(o.text.vi) && !o.correct));
+});
+
+test('s3-weather-chance: version 2, no percent, and Rule 91 SVG text fits inside boxes (+ negative self-test)', () => {
+  assert.equal(lesson.version, 2);
+  const texts = [];
+  (function walk(o) { if (o && typeof o === 'object') { if (typeof o.vi === 'string') texts.push(o.vi, o.en || ''); Object.values(o).forEach(walk); } })(lesson);
+  assert.ok(texts.length > 50);
+  texts.forEach((s) => assert.doesNotMatch(s, /phần trăm|percent|%/i, 'no percent in grade 3: ' + s));
+  function findOverflows(svg) {
+    const vbM = svg.match(/viewBox="([\d.\s-]+)"/);
+    const vbW = vbM ? +vbM[1].trim().split(/\s+/)[2] : 400;
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => {
+      const a = m[1];
+      const g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      return { x: g('x') || 0, y: g('y') || 0, w: g('width'), h: g('height') };
+    }).filter((r) => r.w && r.h);
+    const bad = [];
+    for (const tm of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = tm[1];
+      const raw = tm[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (!raw) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x'), y = g('y'), fs = g('font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      if (!isEn && fs * (400 / vbW) < 18) bad.push(`font<18: ${raw} (${fs} in ${vbW})`);
+      if (x == null || y == null) continue;
+      const enc = rects.filter((r) => r.w < vbW - 2 && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 10)
+        .sort((p, q) => (p.w * p.h) - (q.w * q.h))[0];
+      if (!enc) continue;
+      const est = raw.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= enc.w - 16) bad.push(`overflow: "${raw}" (${est.toFixed(1)} >= ${enc.w - 16})`);
+    }
+    return bad;
+  }
+  const fakeOverflow = '<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Quá dài vượt hộp</text></svg>';
+  assert.ok(findOverflows(fakeOverflow).length > 0, 'negative self-test must catch overflowing text');
+
+  const svgs = [];
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push(o.svg);
+    Object.values(o).forEach(walk);
+  })(lesson.steps);
+  assert.ok(svgs.length >= 6);
+  svgs.forEach((svg) => assert.deepEqual(findOverflows(svg), []));
 });

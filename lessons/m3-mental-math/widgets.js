@@ -38,8 +38,8 @@
   }
   /** one "1 000" card, top-left (x, y), 70 × 40 */
   function oneCard(x, y, color, extra) {
-    return '<g class="th"' + (extra || '') + '><rect x="' + x + '" y="' + y + '" width="70" height="40" rx="7" fill="#fff" stroke="' + color + '" stroke-width="3"/>' +
-      txt(x + 35, y + 28, '1 000', 20, color) + '</g>';
+    return '<g class="th"' + (extra || '') + '><rect x="' + x + '" y="' + y + '" width="74" height="40" rx="7" fill="#fff" stroke="' + color + '" stroke-width="3"/>' +
+      txt(x + 37, y + 28, '1 000', 20, color) + '</g>';
   }
   function svgOpen(h) { return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>'; }
 
@@ -97,7 +97,7 @@
       s = svgOpen(12 + gRows * (gh + 12));
       for (k = 0; k < b; k++) {
         x = 12 + (k % cols) * 190; y = 12 + Math.floor(k / cols) * (gh + 12);
-        s += '<rect class="group" x="' + x + '" y="' + y + '" width="164" height="' + gh + '" rx="10" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>';
+        s += '<rect class="group" x="' + x + '" y="' + y + '" width="168" height="' + gh + '" rx="10" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>';
         for (var j = 0; j < a; j++) s += oneCard(x + 6 + (j % 2) * 82, y + 6 + Math.floor(j / 2) * 46, ORANGE);
       }
       return s + '</svg>';
@@ -108,7 +108,7 @@
     s = svgOpen(12 + Math.ceil(b / tCols) * (th + 12));
     for (k = 0; k < b; k++) {
       x = 12 + (k % tCols) * 190; y = 12 + Math.floor(k / tCols) * (th + 12);
-      s += '<rect class="tray" x="' + x + '" y="' + y + '" width="164" height="' + th + '" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>';
+      s += '<rect class="tray" x="' + x + '" y="' + y + '" width="168" height="' + th + '" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>';
       for (var i2 = 0; i2 < each; i2++) s += oneCard(x + 6 + (i2 % 2) * 82, y + 6 + Math.floor(i2 / 2) * 46, BLUE);
     }
     return s + '</svg>';

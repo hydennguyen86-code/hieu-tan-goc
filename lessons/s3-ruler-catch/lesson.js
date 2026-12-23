@@ -23,12 +23,12 @@
     '<rect x="12" y="12" width="180" height="236" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(102, 40, 'Nam: 13 cm', 'Nam: 13 cm', 19, BLUE) +
     '<rect x="86" y="88" width="32" height="120" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    seg(74, 152, 130, 152, BLUE, 4) +
+    seg(74, 156, 130, 156, BLUE, 4) +
     F(102, 232, '13 cm', BLUE, 20) +
     '<rect x="208" y="12" width="180" height="236" rx="14" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
     B(298, 40, 'Bình: 22 cm', 'Binh: 22 cm', 19, RED) +
     '<rect x="282" y="88" width="32" height="120" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    seg(270, 118, 326, 118, RED, 4) +
+    seg(270, 120, 326, 120, RED, 4) +
     F(298, 232, '22 cm', RED, 20), 262);
 
   /* Why figure 1: Eye -> Brain -> Hand + 14 cm 5 mm = 145 mm */
@@ -53,15 +53,16 @@
     B(110, 184, 'L3 · Tỉnh táo', 'T3 · Alert', 18, INK) + F(300, 196, '140 mm', INK, 19) +
     B(110, 234, 'Lúc buồn ngủ', 'When sleepy', 18, RED) + F(300, 246, '214 mm', RED, 20), 282);
 
-  /* Connect figure: Zoomed ruler at 11 cm 4 mm + Eye -> Brain -> Hand */
+  /* Connect figure: zoomed ruler 11 cm -> 12 cm (240 px = 10 mm, a mm tick every 24 px), catch mark at 11 cm 3 mm; Eye -> Brain -> Hand */
   var picConnect = card(
     '<rect x="12" y="12" width="376" height="202" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(200, 38, 'Mắt thấy → Não lệnh → Tay bắt', 'Eyes → Brain → Hand catch', 18, BLUE) +
     '<rect x="44" y="94" width="312" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
     seg(80, 94, 80, 134, '#78350f', 2.5) + seg(320, 94, 320, 134, '#78350f', 2.5) +
-    seg(176, 82, 176, 144, RED, 4) +
-    F(80, 164, '11 cm', '#78350f', 19) + F(176, 164, '+4 mm', RED, 19) + F(320, 164, '12 cm', '#78350f', 19) +
-    B(200, 186, 'Vạch bắt: 11 cm 4 mm (giả sử)', 'Catch: 11 cm 4 mm (assumed)', 18, INK), 226);
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (k) { return seg(80 + k * 24, 94, 80 + k * 24, k === 5 ? 120 : 110, '#78350f', 1.8); }).join('') +
+    seg(152, 82, 152, 144, RED, 4) +
+    F(80, 164, '11 cm', '#78350f', 19) + F(152, 164, '+3 mm', RED, 19) + F(320, 164, '12 cm', '#78350f', 19) +
+    B(200, 186, 'Vạch bắt: 11 cm 3 mm (giả sử)', 'Catch: 11 cm 3 mm (assumed)', 18, INK), 226);
 
   /* Apply figure: Minh's 4 trials (morning vs late night, assumed) */
   var figApply = card(
@@ -80,21 +81,21 @@
     var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
     function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
     s += '<rect x="26" y="10" width="428" height="76" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(240, 42, 'BẮT THƯỚC RƠI & ĐO ĐỘ DÀI', 'RULER CATCH & LENGTH', { size: 20, weight: 800, fill: '#1e3a8a' });
-    s += cell(10, 100, BLUE) + B(122, 140, 'Đường thần kinh', 'Nerve pathway', 18, BLUE) +
-      B(122, 196, 'Mắt thấy thước rơi', 'Eyes see drop', 18, INK) +
-      B(122, 252, 'Não lệnh tay bắt', 'Brain tells hand', 18, GREEN);
-    s += cell(245, 100, ORANGE) + B(357, 140, 'Đổi cm sang mm', 'Convert cm to mm', 18, ORANGE) +
-      B(357, 196, '1 cm = 10 mm', '1 cm = 10 mm', 18, INK) +
-      B(357, 252, 'Không bỏ phần mm', 'Keep extra mm', 18, RED);
-    s += cell(10, 322, GREEN) + B(122, 362, 'So nhanh hay chậm', 'Compare speed', 18, GREEN) +
-      B(122, 418, 'Số mm nhỏ là nhanh', 'Smaller mm = fast', 18, GREEN) +
-      B(122, 474, 'Trừ tìm độ chênh', 'Subtract for gap', 18, BLUE);
-    s += cell(245, 322, PURPLE) + B(357, 362, 'Giữ não tỉnh táo', 'Stay alert', 18, PURPLE) +
-      B(357, 418, 'Ngủ đủ phản ứng tốt', 'Sleep boosts speed', 18, GREEN) +
-      B(357, 474, 'Thả bất ngờ ở 0', 'Surprise drop at 0', 18, INK);
+      T(240, 42, 'BẮT THƯỚC RƠI & ĐO ĐỘ DÀI', 'RULER CATCH & LENGTH', { size: 22, weight: 800, fill: '#1e3a8a' });
+    s += cell(10, 100, BLUE) + B(122, 140, 'Đường thần kinh', 'Nerve pathway', 22, BLUE) +
+      B(122, 196, 'Mắt thấy thước', 'Eyes see drop', 22, INK) +
+      B(122, 252, 'Não lệnh tay bắt', 'Brain tells hand', 22, GREEN);
+    s += cell(245, 100, ORANGE) + B(357, 140, 'Đổi cm sang mm', 'Convert cm to mm', 22, ORANGE) +
+      B(357, 196, '1 cm = 10 mm', '1 cm = 10 mm', 22, INK) +
+      B(357, 252, 'Không bỏ phần mm', 'Keep extra mm', 22, RED);
+    s += cell(10, 322, GREEN) + B(122, 362, 'So nhanh – chậm', 'Compare speed', 22, GREEN) +
+      B(122, 418, 'Số mm nhỏ: nhanh', 'Smaller mm = fast', 22, GREEN) +
+      B(122, 474, 'Trừ tìm độ chênh', 'Subtract for gap', 22, BLUE);
+    s += cell(245, 322, PURPLE) + B(357, 362, 'Giữ não tỉnh táo', 'Stay alert', 22, PURPLE) +
+      B(357, 418, 'Ngủ đủ sẽ nhanh', 'Sleep boosts speed', 22, GREEN) +
+      B(357, 474, 'Thả bất ngờ ở 0', 'Surprise drop at 0', 22, INK);
     s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(38, 569) + B(258, 572, 'Số cm lớn KHÔNG phải nhanh hơn!', 'Bigger cm is NOT faster!', 18, RED);
+      cross(38, 569) + B(258, 572, 'Số cm lớn KHÔNG phải nhanh hơn!', 'Bigger cm is NOT faster!', 22, RED);
     return s + '</svg>';
   })();
 
@@ -110,7 +111,7 @@
 
   KL.registerLesson({
     id: 's3-ruler-catch',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Thả chiếc thước 30 cm rồi bắt lại: số cm lớn hơn là nhanh hay chậm, và vì sao buồn ngủ lại bắt chậm hơn?',
@@ -206,9 +207,9 @@
           { type: 'check', question: { id: 's3rc-c2', type: 'mcq',
             prompt: { vi: 'Vì sao khi buồn ngủ hoặc mệt mắt, vạch bắt thước thường trôi xuống số mm lớn hơn?', en: 'Why does the catch mark usually slide to a bigger mm number when you are sleepy?' },
             options: [
-              { text: { vi: 'Não xử lý và ra lệnh chậm hơn', en: 'The brain processes and orders slower' }, correct: true, feedback: { vi: 'Chính xác! Não mệt nên đường truyền mắt → não → tay chậm lại, thước rơi dài hơn.', en: 'Exact! A tired brain slows the eye-to-hand signal, so the ruler falls farther.' } },
-              { text: { vi: 'Chiếc thước tự nặng hơn vào buổi tối', en: 'The ruler grows heavier at night' }, feedback: { vi: 'Khối lượng chiếc thước không đổi; chính phản ứng của cơ thể chậm đi khi buồn ngủ.', en: 'The ruler weight never changes; your body reaction slows when sleepy.' } },
-              { text: { vi: 'Tay tự bắt mà không cần tới bộ não', en: 'The hand catches without the brain' }, feedback: { vi: 'Bắt thước cần mắt nhìn và não ra lệnh, nên buồn ngủ làm kết quả chậm đi rõ.', en: 'Catching needs eyes and brain, so sleepiness clearly slows it down.' } },
+              { text: { vi: 'Bộ não xử lý tin và ra lệnh chậm hơn', en: 'The brain sends hand orders slower' }, correct: true, feedback: { vi: 'Chính xác! Não mệt nên đường truyền mắt → não → tay chậm lại, thước rơi dài hơn.', en: 'Exact! A tired brain slows the eye-to-hand signal, so the ruler falls farther.' } },
+              { text: { vi: 'Chiếc thước tự nặng hơn vào buổi tối', en: 'The ruler gets much heavier at night' }, feedback: { vi: 'Khối lượng chiếc thước không đổi; chính phản ứng của cơ thể chậm đi khi buồn ngủ.', en: 'The ruler weight never changes; your body reaction slows when sleepy.' } },
+              { text: { vi: 'Tay tự bắt mà không cần tới bộ não', en: 'The hand catches without brain help' }, feedback: { vi: 'Bắt thước cần mắt nhìn và não ra lệnh, nên buồn ngủ làm kết quả chậm đi rõ.', en: 'Catching needs eyes and brain, so sleepiness clearly slows it down.' } },
               { text: { vi: 'Vạch chia mm trên thước giãn dài ra', en: 'The mm ticks stretch wider apart' }, feedback: { vi: 'Vạch thước luôn cố định; thước rơi dài hơn là do tay bóp trễ hơn.', en: 'Ruler ticks never stretch; the longer fall comes from a slower pinch.' } }
             ],
             explain: { vi: 'Khi buồn ngủ, bộ não xử lý tín hiệu và gửi lệnh xuống tay chậm hơn nên thước kịp rơi đoạn dài hơn.', en: 'When sleepy, the brain processes signals and orders the hand slower, so the ruler falls farther.' } } }
@@ -242,16 +243,16 @@
           { id: 's3rc-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Thước phóng to chỉ vạch 11 cm 4 mm kèm đường truyền mắt → não → tay.', en: 'Zoomed ruler at 11 cm 4 mm with Eyes → Brain → Hand pathway.' }
+              alt: { vi: 'Thước phóng to chỉ vạch 11 cm 3 mm kèm đường truyền mắt → não → tay.', en: 'Zoomed ruler at 11 cm 3 mm with Eyes → Brain → Hand pathway.' }
             },
             prompt: { vi: 'Nhìn hình nối bài Thần kinh và Đo độ dài (giả sử). Vạch bắt bằng bao nhiêu mm và cơ quan nào ra lệnh cho tay bóp lại?', en: 'Look at the linked diagram (assumed). How many mm is the mark, and which organ orders the hand to pinch?' },
             options: [
-              { text: { vi: '114 mm và bộ não ra lệnh cho tay', en: '114 mm and the brain orders the hand' }, correct: true, feedback: { vi: 'Chuẩn! 11 cm 4 mm = 114 mm, và bộ não xử lý tin từ mắt để ra lệnh cho tay.', en: 'Spot on! 11 cm 4 mm = 114 mm, and the brain orders the hand.' } },
-              { text: { vi: '15 mm và bàn tay tự bóp không cần não', en: '15 mm and hand pinches without brain' }, feedback: { vi: '11 + 4 = 15 là quên đổi cm sang mm, và bộ não luôn cần ra lệnh khi bắt thước.', en: '11 + 4 = 15 skips cm-to-mm conversion, and the brain is needed.' } },
-              { text: { vi: '110 mm và đôi mắt trực tiếp bóp thước', en: '110 mm and the eyes pinch the ruler' }, feedback: { vi: '110 mm thiếu 4 mm lẻ, và mắt chỉ nhìn thấy chứ không bóp tay.', en: '110 mm misses 4 mm, and eyes only see.' } },
-              { text: { vi: '141 mm và tim gửi lệnh xuống ngón tay', en: '141 mm and the heart orders fingers' }, feedback: { vi: '11 cm 4 mm là 114 mm (không phải 141 mm), và bộ não mới điều khiển phản ứng.', en: '11 cm 4 mm is 114 mm, and the brain controls reactions.' } }
+              { text: { vi: '113 mm và bộ não gửi lệnh xuống tay', en: '113 mm and the brain orders the hand' }, correct: true, feedback: { vi: 'Chuẩn! 11 cm 3 mm = 113 mm, và bộ não xử lý tin từ mắt để ra lệnh cho tay.', en: 'Spot on! 11 cm 3 mm = 113 mm, and the brain orders the hand.' } },
+              { text: { vi: '14 mm và tay tự bóp không cần não', en: '14 mm and hand pinches without brain' }, feedback: { vi: '11 + 3 = 14 là quên đổi cm sang mm, và bộ não luôn cần ra lệnh khi bắt thước.', en: '11 + 3 = 14 skips cm-to-mm conversion, and the brain is needed.' } },
+              { text: { vi: '110 mm và đôi mắt trực tiếp bóp thước', en: '110 mm and the eyes pinch the ruler' }, feedback: { vi: '110 mm thiếu 3 mm lẻ, và mắt chỉ nhìn thấy chứ không bóp tay.', en: '110 mm misses 3 mm, and eyes only see.' } },
+              { text: { vi: '131 mm và tim gửi lệnh xuống ngón tay', en: '131 mm and the heart orders fingers' }, feedback: { vi: '11 cm 3 mm là 113 mm (không phải 131 mm), và bộ não mới điều khiển phản ứng.', en: '11 cm 3 mm is 113 mm, and the brain controls reactions.' } }
             ],
-            explain: { vi: '11 cm 4 mm = 114 mm; bộ não nhận tin từ mắt và phát lệnh xuống cơ tay.', en: '11 cm 4 mm = 114 mm; the brain receives eye signals and orders the hand.' } },
+            explain: { vi: '11 cm 3 mm = 113 mm; bộ não nhận tin từ mắt và phát lệnh xuống cơ tay.', en: '11 cm 3 mm = 113 mm; the brain receives eye signals and orders the hand.' } },
 
           { id: 's3rc-p2', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Hà bắt được chiếc thước ở vạch 17 cm 6 mm (giả sử). Đổi số đo đó sang mi-li-mét (mm).', en: 'Ha catches the ruler at 17 cm 6 mm (assumed). Convert this mark to millimetres (mm).' },
@@ -286,7 +287,7 @@
           { id: 's3rc-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nếu người thả thước hô "1, 2, 3 thả!" thay vì thả bất ngờ thì kết quả đo sẽ thế nào?', en: 'If the dropper counts "1, 2, 3, drop!" instead of dropping by surprise, what happens to the test?' },
             options: [
-              { text: { vi: 'Người bắt đoán trước, lệch kết quả', en: 'Catcher guesses early, skewing it' }, correct: true, feedback: { vi: 'Chuẩn! Phải thả bất ngờ để mắt thật sự thấy thước rơi rồi não mới ra lệnh.', en: 'Right! Surprise drops ensure the eyes truly see the fall first.' } },
+              { text: { vi: 'Người bắt đoán trước nên kết quả bị lệch', en: 'Catcher guesses early and skews results' }, correct: true, feedback: { vi: 'Chuẩn! Phải thả bất ngờ để mắt thật sự thấy thước rơi rồi não mới ra lệnh.', en: 'Right! Surprise drops ensure the eyes truly see the fall first.' } },
               { text: { vi: 'Tiếng hô làm chiếc thước rơi chậm lại nhiều', en: 'Counting makes the ruler fall much slower' }, feedback: { vi: 'Tiếng hô không đổi tốc độ rơi của thước; nó chỉ làm bạn bắt đoán trước thời điểm.', en: 'Counting does not slow the ruler; it lets the catcher guess the timing.' } },
               { text: { vi: 'Kết quả chính xác hơn vì chuẩn bị kỹ hơn', en: 'Results get more accurate with warning' }, feedback: { vi: 'Đoán trước tạo ra số đo nhỏ giả tạo, không phản ánh tốc độ phản ứng thật.', en: 'Anticipation gives an artificially small mark, not true reaction speed.' } },
               { text: { vi: 'Thước đứng yên không rơi xuống được nữa', en: 'The ruler stops falling down altogether' }, feedback: { vi: 'Thước vẫn rơi bình thường, chỉ là phép đo không còn công bằng.', en: 'The ruler still falls; the test is just no longer fair.' } }
@@ -327,7 +328,7 @@
           { id: 's3rc-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Khi người lớn lái xe mà đang buồn ngủ, điều gì xảy ra nếu gặp vật cản bất ngờ trên đường?', en: 'When an adult drives while sleepy and meets a sudden obstacle, what happens?' },
             options: [
-              { text: { vi: 'Phản ứng đạp phanh chậm, xe trôi xa hơn', en: 'Braking is slower and the car rolls farther' }, correct: true, feedback: { vi: 'Đúng! Giống như thước rơi dài hơn khi buồn ngủ, xe trôi thêm đoạn dài dễ mất an toàn.', en: 'Right! Just like a longer ruler drop, the vehicle rolls farther and becomes unsafe.' } },
+              { text: { vi: 'Phản ứng đạp phanh chậm, xe trôi xa hơn', en: 'Braking slows and the car rolls farther' }, correct: true, feedback: { vi: 'Đúng! Giống như thước rơi dài hơn khi buồn ngủ, xe trôi thêm đoạn dài dễ mất an toàn.', en: 'Right! Just like a longer ruler drop, the vehicle rolls farther and becomes unsafe.' } },
               { text: { vi: 'Chân tự đạp phanh không cần tới bộ não', en: 'The foot brakes without needing the brain' }, feedback: { vi: 'Mắt phải thấy vật cản và báo lên não ra lệnh; buồn ngủ làm phản ứng chậm đi.', en: 'Eyes must see the hazard and tell the brain; sleepiness slows that response.' } },
               { text: { vi: 'Xe tự giảm tốc nên dừng ngắn hơn hẳn', en: 'The car slows itself and stops shorter' }, feedback: { vi: 'Xe không tự dừng vì người lái buồn ngủ; phản ứng chậm luôn làm xe trôi xa hơn.', en: 'A car does not stop on its own when the driver is sleepy.' } },
               { text: { vi: 'Tốc độ phản ứng vẫn hệt như lúc tỉnh táo', en: 'Reaction speed stays identical to alert' }, feedback: { vi: 'Bảng đo cho thấy lúc buồn ngủ phản ứng chậm hơn rõ rệt.', en: 'The data clearly shows slower reactions when sleepy.' } }
@@ -344,8 +345,8 @@
         cards: [
           { id: 's3rc-r1', front: { vi: 'Khi bắt thước rơi, số mm lớn hơn hay nhỏ hơn là phản ứng nhanh hơn?', en: 'In a ruler-drop test, is a bigger or smaller mm mark faster?' },
             back: { vi: 'Số mm nhỏ hơn là nhanh hơn, vì thước mới rơi đoạn ngắn tay con đã bắt kịp.', en: 'Smaller mm is faster, because your hand caught the ruler after a shorter fall.' } },
-          { id: 's3rc-r2', front: { vi: 'Đọc vạch 15 cm và thêm 4 vạch nhỏ thì đổi sang mm thế nào?', en: 'How do you convert 15 cm plus 4 tiny ticks into mm?' },
-            back: { vi: 'Đổi 15 cm = 150 mm rồi cộng 4 mm, được 154 mm.', en: 'Convert 15 cm = 150 mm, then add 4 mm to get 154 mm.' } },
+          { id: 's3rc-r2', front: { vi: 'Đọc vạch 15 cm và thêm 6 vạch nhỏ thì đổi sang mm thế nào?', en: 'How do you convert 15 cm plus 6 tiny ticks into mm?' },
+            back: { vi: 'Đổi 15 cm = 150 mm rồi cộng 6 mm, được 156 mm.', en: 'Convert 15 cm = 150 mm, then add 6 mm to get 156 mm.' } },
           { id: 's3rc-r3', front: { vi: 'Vì sao khi buồn ngủ vạch bắt thước thường trôi xuống dài hơn?', en: 'Why does the catch mark usually slide farther when sleepy?' },
             back: { vi: 'Vì não xử lý tin từ mắt và gửi lệnh xuống tay chậm lại khi cơ thể mệt mỏi.', en: 'Because the brain processes eye signals and sends hand orders slower when tired.' } },
           { id: 's3rc-r4', front: { vi: 'Muốn biết lần buồn ngủ (192 mm) chậm hơn lần tỉnh táo (138 mm) bao nhiêu mm, ta tính thế nào?', en: 'How do you find how much farther 192 mm is than 138 mm?' },
