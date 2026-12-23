@@ -76,7 +76,11 @@
       if (!okW) return false;
       return loadScript(lSrc);
     }).then(function (okL) {
-      return !!(okL && (!KL.lessons || KL.lessons[safe] || loaded[lSrc]));
+      if (okL && (!KL.lessons || KL.lessons[safe] || loaded[lSrc])) return true;
+      if (KL.offlinePack && KL.offlinePack.enabled && KL.offlinePack.enabled()) {
+        return KL.offlinePack.loadCachedLesson(safe);
+      }
+      return false;
     });
   }
 
