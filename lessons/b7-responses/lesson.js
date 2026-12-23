@@ -321,14 +321,14 @@
   var stWater = { light: 'top', water: 'right', support: 'none' }, stStake = { light: 'top', water: 'even', support: 'right' };
   var picTropisms = pic(
     sceneCrop(stLight, 5, 6, 10, 126, { noTendril: true }) + sceneCrop(stWater, 5, 137, 10, 126, { noLight: true, noTendril: true }) + sceneCrop(stStake, 4, 268, 10, 126, { noLight: true }) +
-    lab(69, 146, 'hướng sáng', 'to light', AMBER, 18) + lab(200, 146, 'hướng nước', 'to water', BLUE, 18) + lab(323, 146, 'hướng tiếp xúc', 'to touch', GREEN, 18), 176);
+    lab(66, 146, 'hướng sáng', 'to light', AMBER, 18) + lab(189, 146, 'hướng nước', 'to water', BLUE, 18) + lab(325, 146, 'hướng tiếp xúc', 'to touch', GREEN, 18), 176);
 
   var mapPic = (function () {
     var s = '<svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="700" rx="16" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4"><path d="M200,214 L200,236 M200,348 L200,366 M200,496 L200,516"/></g>';
     s += box(8, 8, 384, 206, GREEN) + lab(200, 34, 'Thực vật: chậm, giờ đến ngày', 'Plants: slow, hours to days', GREEN, 18) +
       sceneCrop(stLight, 5, 14, 60, 118, { noTendril: true }) + sceneCrop(stWater, 5, 141, 60, 118, { noLight: true, noTendril: true }) + sceneCrop(stStake, 4, 268, 60, 118, { noLight: true }) +
-      lab(73, 186, 'hướng sáng', 'to light', AMBER, 18) + lab(193, 186, 'hướng nước', 'to water', BLUE, 18) + lab(314, 186, 'hướng tiếp xúc', 'to touch', GREEN, 18);
+      lab(67, 186, 'hướng sáng', 'to light', AMBER, 18) + lab(183, 186, 'hướng nước', 'to water', BLUE, 18) + lab(314, 186, 'hướng tiếp xúc', 'to touch', GREEN, 18);
     s += '<rect x="60" y="236" width="280" height="112" rx="18" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
       T(200, 268, 'CẢM ỨNG', 'RESPONSE', { size: 24, weight: 800, fill: '#134e4a' }) +
       lab(200, 318, 'phản ứng với kích thích', 'reacting to a stimulus', TEAL, 18);
