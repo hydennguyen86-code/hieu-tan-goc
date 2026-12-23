@@ -1,3 +1,6 @@
+/* p7-periscope/widgets.js - Interactive periscope mirror-angle simulator (Luat 31 & 91).
+ * Original widget; rays obey angle of incidence = angle of reflection.
+ */
 (function (root) {
   'use strict';
   const KL = root.KL;
@@ -36,6 +39,45 @@
     return Math.abs(Number(m1) - 45) < 1e-6;
   }
 
+  /* Tube seen from the side: M1 at (204, 110), M2 at (204, 244); frame edge on the right at x = 394, where the level ray leaves. */
+  const M1_AT = { x: 204, y: 110 };
+  const M2_AT = { x: 204, y: 244 };
+  const HALF = 18;
+  const FRAME_X = 394;
+  const WALLS = [
+    { x1: 48, y1: 86, x2: 236, y2: 86 }, { x1: 236, y1: 86, x2: 236, y2: 220 }, { x1: 236, y1: 220, x2: 352, y2: 220 },
+    { x1: 48, y1: 134, x2: 172, y2: 134 }, { x1: 172, y1: 134, x2: 172, y2: 268 }, { x1: 172, y1: 268, x2: 352, y2: 268, floor: true }
+  ];
+  function mirrorEnds(at, deg) {
+    const r = (deg * Math.PI) / 180, c = HALF * Math.cos(r), s = HALF * Math.sin(r);
+    return { x1: at.x - c, y1: at.y - s, x2: at.x + c, y2: at.y + s };
+  }
+  // First thing a ray from (x, y) in direction deg meets: a wall, mirror M2 or the frame. A ray never stops in mid-air.
+  function firstHit(x, y, deg, m2) {
+    const dx = Math.cos((deg * Math.PI) / 180), dy = Math.sin((deg * Math.PI) / 180);
+    const things = WALLS.map((w) => Object.assign({ kind: w.floor ? 'floor' : 'wall' }, w));
+    if (m2 != null) things.push(Object.assign({ kind: 'm2' }, mirrorEnds(M2_AT, m2)));
+    things.push({ kind: 'frame', x1: FRAME_X, y1: 6, x2: FRAME_X, y2: 310 });
+    let best = null;
+    things.forEach((w) => {
+      const ex = w.x2 - w.x1, ey = w.y2 - w.y1, det = ex * dy - ey * dx;
+      if (Math.abs(det) < 1e-9) return;
+      const t = (ex * (w.y1 - y) - ey * (w.x1 - x)) / det;
+      const u = (dx * (w.y1 - y) - dy * (w.x1 - x)) / det;
+      if (t > 1e-6 && u >= -1e-9 && u <= 1 + 1e-9 && (!best || t < best.t)) best = { t, kind: w.kind, x: x + t * dx, y: y + t * dy };
+    });
+    return best;
+  }
+  // Path after M1: one leg, or two legs when the ray meets M2
+  function trace(m1, m2) {
+    const d1 = reflect(0, m1), a = firstHit(M1_AT.x, M1_AT.y, d1, m2);
+    const legs = [{ x1: M1_AT.x, y1: M1_AT.y, x2: a.x, y2: a.y, deg: d1 }];
+    if (a.kind !== 'm2') return { legs, end: a.kind };
+    const d2 = reflect(d1, m2), b = firstHit(a.x, a.y, d2, null);
+    legs.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, deg: d2 });
+    return { legs, end: b.kind };
+  }
+
   function check(task, answer) {
     if (!task) return false;
     if (task.kind === 'incidence') {
@@ -62,16 +104,39 @@
     exitDeviation,
     exitsParallel,
     hitsCenterM2,
+    WALLS,
+    M2_AT,
+    mirrorEnds,
+    trace,
     check
   };
 
   KL.models = KL.models || {};
   KL.models[ID] = model;
 
+  function addBiText(S, svg, x, y, vi, en, opts) {
+    const g = S.el('g', { class: 'bi-svg' });
+    const fs = (opts && opts.size) || 21;
+    const enFs = Math.max(18, fs - 3);
+    const gap = Math.max(24, Math.ceil(fs * 1.15));
+    const anchor = (opts && opts.anchor) || 'middle';
+    const weight = (opts && opts.weight) || 800;
+    const fill = (opts && opts.fill) || '#0f172a';
+    g.appendChild(S.el('text', { x, y, 'text-anchor': anchor, 'font-size': fs, 'font-weight': weight, fill, class: 'vi', text: vi }));
+    g.appendChild(S.el('text', { x, y: y + gap, 'text-anchor': anchor, 'font-size': enFs, 'font-weight': weight, fill, class: 'en', text: en }));
+    svg.appendChild(g);
+  }
+
   function widget(host, opts) {
     const ui = KL.ui;
     const S = KL.svg;
-    const done = (opts && opts.done) || function () {};
+    const rawDone = (opts && opts.done) || function () {};
+    const reported = {};
+    function done(id) {
+      if (reported[id]) return;
+      reported[id] = true;
+      rawDone(id);
+    }
 
     ui.addStyle(
       'p7ps-style',
@@ -85,7 +150,7 @@
       '.p7ps-stage svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}'
     );
 
-    // Initial state: M1 = 35°, M2 = 45° (does not leak 45° alignment or 55° incidence)
+    // Initial state: M1 = 35°, M2 = 45° (does not leak the 45° alignment or the answer to task 1)
     let m1 = 35;
     let m2 = 45;
     let incSolved = false;
@@ -114,9 +179,9 @@
       if (next > MAX_DEG) next = MIN_DEG;
       if (next < MIN_DEG) next = MAX_DEG;
       m1 = clampDeg(next);
+      render();
       done('try-m1');
       if (m1 === 45 && m2 === 45) done('try-align');
-      render();
     }
 
     function stepM2(delta) {
@@ -124,24 +189,24 @@
       if (next > MAX_DEG) next = MIN_DEG;
       if (next < MIN_DEG) next = MAX_DEG;
       m2 = clampDeg(next);
-      if (m1 === 45 && m2 === 45) done('try-align');
       render();
+      if (m1 === 45 && m2 === 45) done('try-align');
     }
 
     function drawPeriscope() {
       ui.clear(stage);
       const svg = S.el('svg', {
-        viewBox: '0 0 400 296',
+        viewBox: '0 0 400 316',
         role: 'group',
         'aria-label': 'Mô phỏng đường truyền tia sáng trong kính tiềm vọng / Periscope light-ray simulator'
       });
 
-      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 284, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(200, 30, { vi: 'Thí nghiệm kính tiềm vọng', en: 'Periscope mirror lab' }, { size: 22, weight: 700, fill: '#0f172a' }));
+      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 304, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      addBiText(S, svg, 200, 32, 'Thí nghiệm kính tiềm vọng', 'Periscope mirror lab', { size: 21, weight: 800, fill: '#0f172a' });
 
-      // Periscope L-Z tube outline (walls)
+      // Periscope Z-tube outline (walls)
       svg.appendChild(S.el('path', {
-        d: 'M 56 66 L 236 66 L 236 200 L 344 200 M 56 114 L 172 114 L 172 248 L 344 248',
+        d: 'M 48 86 L 236 86 L 236 220 L 352 220 M 48 134 L 172 134 L 172 268 L 352 268',
         fill: 'none',
         stroke: '#64748b',
         'stroke-width': 3.5,
@@ -149,63 +214,36 @@
         'stroke-linejoin': 'round'
       }));
 
-      // Incoming horizontal ray from left to M1 center (204, 90)
-      const cx1 = 204, cy1 = 90;
-      const cx2 = 204, cy2 = 224;
-      svg.appendChild(S.el('line', {
-        x1: 56, y1: cy1, x2: cx1, y2: cy1,
-        stroke: '#eab308', 'stroke-width': 3.5, 'data-ray': 'in'
+      const r1 = (v) => Math.round(v * 10) / 10;
+      const drawRay = (leg, stroke, name, dashed) => svg.appendChild(S.el('line', {
+        x1: r1(leg.x1), y1: r1(leg.y1), x2: r1(leg.x2), y2: r1(leg.y2),
+        stroke, 'stroke-width': 3.5, 'stroke-dasharray': dashed ? '6 4' : null, 'data-ray': name
       }));
 
-      // Reflected ray from M1
-      const refDeg = reflect(0, m1);
-      const refRad = (refDeg * Math.PI) / 180;
-      const dx1 = Math.cos(refRad);
-      const dy1 = Math.sin(refRad);
-
-      if (hitsCenterM2(m1)) {
-        // Straight down to M2 center (204, 224)
-        svg.appendChild(S.el('line', {
-          x1: cx1, y1: cy1, x2: cx2, y2: cy2,
-          stroke: '#f59e0b', 'stroke-width': 3.5, 'data-ray': 'mid'
-        }));
-        // Outgoing ray from M2 at exitDeviation(m1, m2)
-        const outDeg = exitDeviation(m1, m2);
-        const outRad = (outDeg * Math.PI) / 180;
-        const lenOut = 132;
-        const ox = Math.round((cx2 + lenOut * Math.cos(outRad)) * 10) / 10;
-        const oy = Math.round((cy2 + lenOut * Math.sin(outRad)) * 10) / 10;
-        svg.appendChild(S.el('line', {
-          x1: cx2, y1: cy2, x2: ox, y2: oy,
-          stroke: exitsParallel(m1, m2) ? '#16a34a' : '#ef4444',
-          'stroke-width': 3.5,
-          'data-ray': 'out'
-        }));
+      // Incoming horizontal ray from the frame to M1 center, then the traced path
+      drawRay({ x1: 6, y1: M1_AT.y, x2: M1_AT.x, y2: M1_AT.y }, '#eab308', 'in');
+      const path = trace(m1, m2);
+      const last = path.legs[path.legs.length - 1];
+      if (path.legs.length === 2) {
+        drawRay(path.legs[0], '#f59e0b', 'mid');
+        drawRay(last, path.end === 'frame' ? '#16a34a' : '#ef4444', 'out');
       } else {
-        // Ray hits left or right wall of vertical shaft (x = 236 or x = 172) or y = 248
-        let tMax = 134;
-        if (dx1 > 1e-4) tMax = Math.min(tMax, (236 - cx1) / dx1);
-        if (dx1 < -1e-4) tMax = Math.min(tMax, (172 - cx1) / dx1);
-        if (dy1 > 1e-4) tMax = Math.min(tMax, (248 - cy1) / dy1);
-        const hx = Math.round((cx1 + tMax * dx1) * 10) / 10;
-        const hy = Math.round((cy1 + tMax * dy1) * 10) / 10;
-        svg.appendChild(S.el('line', {
-          x1: cx1, y1: cy1, x2: hx, y2: hy,
-          stroke: '#ef4444', 'stroke-width': 3.5, 'stroke-dasharray': '6 4', 'data-ray': 'mid-miss'
-        }));
-        svg.appendChild(S.el('circle', { cx: hx, cy: hy, r: 5, fill: '#ef4444' }));
+        drawRay(last, '#ef4444', 'mid-miss', true);
       }
+      if (path.end !== 'frame') svg.appendChild(S.el('circle', { cx: r1(last.x2), cy: r1(last.y2), r: 5, fill: '#ef4444' }));
+
+      // A wide see-through line under each mirror makes it easier to tap
+      const tapLine = (e, step) => {
+        const t = S.el('line', { x1: r1(e.x1), y1: r1(e.y1), x2: r1(e.x2), y2: r1(e.y2), stroke: 'rgba(255,255,255,0.01)', 'stroke-width': 30, 'stroke-linecap': 'round', 'aria-hidden': 'true', style: 'cursor:pointer' });
+        t.addEventListener('click', step);
+        svg.appendChild(t);
+      };
 
       // Clickable Mirror M1
-      const m1Rad = (m1 * Math.PI) / 180;
-      const halfL = 28;
-      const m1x1 = Math.round((cx1 - halfL * Math.cos(m1Rad)) * 10) / 10;
-      const m1y1 = Math.round((cy1 - halfL * Math.sin(m1Rad)) * 10) / 10;
-      const m1x2 = Math.round((cx1 + halfL * Math.cos(m1Rad)) * 10) / 10;
-      const m1y2 = Math.round((cy1 + halfL * Math.sin(m1Rad)) * 10) / 10;
-
+      const e1 = mirrorEnds(M1_AT, m1);
+      tapLine(e1, () => stepM1(STEP_DEG));
       const elM1 = S.el('line', {
-        x1: m1x1, y1: m1y1, x2: m1x2, y2: m1y2,
+        x1: r1(e1.x1), y1: r1(e1.y1), x2: r1(e1.x2), y2: r1(e1.y2),
         stroke: '#0284c7', 'stroke-width': 7, 'stroke-linecap': 'round',
         role: 'button', tabindex: '0', 'data-mirror': 'm1',
         'aria-label': `Gương trên M1 đang nghiêng ${m1} độ, bấm để xoay thêm 5 độ / Top mirror M1 at ${m1} degrees, press to rotate by 5 degrees`,
@@ -221,14 +259,10 @@
       svg.appendChild(elM1);
 
       // Clickable Mirror M2
-      const m2Rad = (m2 * Math.PI) / 180;
-      const m2x1 = Math.round((cx2 - halfL * Math.cos(m2Rad)) * 10) / 10;
-      const m2y1 = Math.round((cy2 - halfL * Math.sin(m2Rad)) * 10) / 10;
-      const m2x2 = Math.round((cx2 + halfL * Math.cos(m2Rad)) * 10) / 10;
-      const m2y2 = Math.round((cy2 + halfL * Math.sin(m2Rad)) * 10) / 10;
-
+      const e2 = mirrorEnds(M2_AT, m2);
+      tapLine(e2, () => stepM2(STEP_DEG));
       const elM2 = S.el('line', {
-        x1: m2x1, y1: m2y1, x2: m2x2, y2: m2y2,
+        x1: r1(e2.x1), y1: r1(e2.y1), x2: r1(e2.x2), y2: r1(e2.y2),
         stroke: '#0f766e', 'stroke-width': 7, 'stroke-linecap': 'round',
         role: 'button', tabindex: '0', 'data-mirror': 'm2',
         'aria-label': `Gương dưới M2 đang nghiêng ${m2} độ, bấm để xoay thêm 5 độ / Bottom mirror M2 at ${m2} degrees, press to rotate by 5 degrees`,
@@ -243,9 +277,8 @@
       });
       svg.appendChild(elM2);
 
-      // Labels (size 22 per Rule 44, placed cleanly away from tube)
-      svg.appendChild(S.biText(310, 96, { vi: `M1: ${m1}°`, en: `M1: ${m1}°` }, { size: 22, weight: 800, fill: '#0369a1' }));
-      svg.appendChild(S.biText(92, 228, { vi: `M2: ${m2}°`, en: `M2: ${m2}°` }, { size: 22, weight: 800, fill: '#0f766e' }));
+      svg.appendChild(S.el('text', { x: 314, y: 118, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: '#0369a1', text: `M1: ${m1}°` }));
+      svg.appendChild(S.el('text', { x: 94, y: 252, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: '#0f766e', text: `M2: ${m2}°` }));
 
       stage.appendChild(svg);
     }
@@ -264,42 +297,42 @@
       drawPeriscope();
 
       ui.clear(readout);
-      const statusVi = hitsCenterM2(m1)
-        ? (exitsParallel(m1, m2)
-          ? 'Tia sáng đi thẳng xuống gương M2 rồi ló ra nằm ngang.'
-          : 'Tia sáng tới gương M2 nhưng tia ló bị lệch khỏi phương ngang.')
-        : 'Tia phản xạ từ M1 đập vào thành ống, chưa xuống thẳng gương M2.';
-      const statusEn = hitsCenterM2(m1)
-        ? (exitsParallel(m1, m2)
-          ? 'The ray goes straight down to M2 and exits horizontally.'
-          : 'The ray reaches M2, but the exit ray tilts away from horizontal.')
-        : 'The ray from M1 hits the tube wall instead of going straight down to M2.';
+      const path = trace(m1, m2);
+      const status = path.end === 'frame'
+        ? { vi: 'Tia sáng đi thẳng xuống gương M2 rồi ló ra nằm ngang.', en: 'The ray goes straight down to M2 and exits horizontally.' }
+        : path.legs.length === 2
+          ? { vi: 'Tia tới giữa gương M2, nhưng tia ló bị chếch nên đập vào thành ống.', en: 'The ray reaches the middle of M2, but it leaves at a slant and hits the tube wall.' }
+          : path.end === 'floor'
+            ? { vi: 'Tia từ M1 chạm đáy ống ngay cạnh M2, chưa tới gương M2.', en: 'The ray from M1 hits the bottom of the tube beside M2 and misses the mirror.' }
+            : { vi: 'Tia từ M1 đập vào thành ống, chưa tới gương M2.', en: 'The ray from M1 hits the tube wall and never reaches M2.' };
 
       readout.appendChild(ui.bi({
-        vi: `M1 = ${m1}°, M2 = ${m2}° — ${statusVi} (Bấm vào gương hoặc nút ±5° để xoay.)`,
-        en: `M1 = ${m1}°, M2 = ${m2}° — ${statusEn} (Click mirrors or ±5° buttons to rotate.)`
+        vi: `M1 = ${m1}°, M2 = ${m2}° — ${status.vi} (Bấm vào gương hoặc nút ±5° để xoay.)`,
+        en: `M1 = ${m1}°, M2 = ${m2}° — ${status.en} (Click mirrors or ±5° buttons to rotate.)`
       }));
 
-      // Task 1: M1 = 45°, M2 = 55° (off by 10°) -> exit ray tilts by 2 × 10° = 20°
+      // Task 1: Angle of incidence when a horizontal ray hits M1 at 60° -> 90° - 60° = 30° (M1 = 35° belongs to question a1)
       ui.clear(q1Box);
       q1Box.appendChild(ui.bi({
-        vi: 'Nhiệm vụ 1: Khi M1 = 45° và xoay gương M2 thêm 10° (lên 55°), tia ló lệch khỏi phương ngang bao nhiêu độ?',
-        en: 'Task 1: With M1 = 45° and mirror M2 rotated 10° (to 55°), how many degrees does the exit ray tilt from horizontal?'
+        vi: 'Nhiệm vụ 1: Khi tia tới nằm ngang gặp gương trên M1 nghiêng 60° so với phương ngang, góc tới i (giữa tia tới và pháp tuyến) bằng bao nhiêu?',
+        en: 'Task 1: When a horizontal ray hits top mirror M1 tilted 60° below horizontal, what is the angle of incidence i (to the normal)?'
       }));
       const q1Row = ui.h('div.p7ps-bar');
-      ['10', '20', '30'].forEach((v) => {
-        const cls = incSolved && v === '20' ? '.ok' : '';
+      ['60', '30', '45'].forEach((v) => {
+        const cls = incSolved && v === '30' ? '.ok' : '';
         q1Row.appendChild(ui.h('button.p7ps-btn' + cls, {
           'data-q1': v,
           onclick: () => {
-            if (check({ kind: 'deviation', m1: 45, m2: 55 }, v)) {
+            let finished = false;
+            if (check({ kind: 'incidence', m1: 60 }, v)) {
               incSolved = true;
-              q1Msg = { vi: 'Đúng! Gương M2 lệch 10° nên tia ló lệch gấp đôi: 2 × 10° = 20°.', en: 'Right! Mirror M2 is off by 10°, so the exit ray tilts twice as much: 2 × 10° = 20°.' };
-              done('check-inc');
+              q1Msg = { vi: 'Đúng! Pháp tuyến vuông góc với mặt gương nên góc tới i = 90° − 60° = 30°.', en: 'Right! The normal is perpendicular to the mirror, so incidence angle i = 90° − 60° = 30°.' };
+              finished = true;
             } else {
-              q1Msg = { vi: 'Thử đặt M1 = 45°, M2 = 55°; khi gương lệch x°, tia ló lệch gấp đôi góc lệch gương nhé.', en: 'Try M1 = 45°, M2 = 55°; a mirror tilt of x° shifts the exit ray by 2x°.' };
+              q1Msg = { vi: 'Pháp tuyến vuông góc với mặt gương. Tia tới hợp với pháp tuyến góc nào?', en: 'The normal is perpendicular to the mirror. What angle does the ray make with it?' };
             }
             render();
+            if (finished) done('check-inc');
           }
         }, ui.bi({ vi: v + '°', en: v + '°' })));
       });
@@ -322,14 +355,16 @@
         q2Row.appendChild(ui.h('button.p7ps-btn' + cls, {
           'data-q2': opt.id,
           onclick: () => {
+            let finished = false;
             if (check({ kind: 'parallel' }, opt.id)) {
               parSolved = true;
-              q2Msg = { vi: 'Chuẩn! Gương 45° bẻ tia vuông góc 90°, và hai gương song song giữ tia ló song song tia vào.', en: 'Spot on! A 45° mirror turns the ray 90°, and parallel mirrors keep the exit ray parallel to the incoming ray.' };
-              done('check-par');
+              q2Msg = { vi: 'Chuẩn! Gương 45° bẻ tia vuông góc 90°, và hai gương song song giữ tia ló song song tia vào.', en: 'Right! A 45° mirror turns the ray 90°, and parallel mirrors keep the exit ray parallel to the incoming ray.' };
+              finished = true;
             } else {
               q2Msg = { vi: 'Thử xoay M1 và M2 trên mô phỏng để thấy tia sáng đi thẳng dọc ống và ra ngang nhé.', en: 'Try rotating M1 and M2 in the simulator to send the ray straight down and out horizontally.' };
             }
             render();
+            if (finished) done('check-par');
           }
         }, ui.bi({ vi: opt.vi, en: opt.en })));
       });

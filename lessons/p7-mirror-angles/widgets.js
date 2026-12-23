@@ -1,15 +1,16 @@
 /* p7-mirror-angles/widgets.js — Interactive angled mirrors & kaleidoscope lab.
  * Exact successive geometric reflections around mirror vertex (Rule 70 & Rule 75).
- * Only offers hinge angles where 360/theta is EVEN (90, 60, 45, 30 deg) so n = 360/theta - 1 holds for every object position.
+ * Only offers hinge angles where 360/theta is EVEN (90, 60, 45, 20 deg) so n = 360/theta - 1 holds for every object position
+ * and never leaks p1 (30 deg -> 11) or p2 (36 deg -> 9).
  * Task 1 (predict-images): predict image count at 60 deg (5 images) before revealing reflected images.
- * Task 2 (compare-angles): test at least 3 hinge angles (90, 60, 45, 30 deg) to verify n = 360/theta - 1.
+ * Task 2 (compare-angles): test at least 3 hinge angles (90, 60, 45, 20 deg) to verify n = 360/theta - 1.
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
 
-  /* All angles have even 360/theta: 4, 6, 8, 12 (Rule 75) */
-  var ANGLES = [90, 60, 45, 30];
+  /* All angles have even 360/theta: 4, 6, 8, 18 (Rule 52 & 75: no 30 deg / 36 deg leak) */
+  var ANGLES = [90, 60, 45, 20];
 
   function normDeg(d) {
     var r = d % 360;
@@ -35,7 +36,7 @@
       }
 
       var guard = 0;
-      while (queue.length && guard < 60) {
+      while (queue.length && guard < 80) {
         guard++;
         var cur = queue.shift();
         var candidates = [normDeg(-cur.deg), normDeg(2 * thetaDeg - cur.deg)];
@@ -68,16 +69,16 @@
   };
 
   function addBiText(S, svg, x, y, vi, en, opts) {
-    var base = {
-      x: x,
-      y: y,
-      'text-anchor': (opts && opts.anchor) || 'middle',
-      'font-size': (opts && opts.size) || 18,
-      'font-weight': (opts && opts.weight) || 700,
-      fill: (opts && opts.fill) || '#0f172a'
-    };
-    svg.appendChild(S.el('text', Object.assign({}, base, { class: 'vi', text: vi })));
-    svg.appendChild(S.el('text', Object.assign({}, base, { class: 'en', text: en })));
+    var g = S.el('g', { class: 'bi-svg' });
+    var fs = (opts && opts.size) || 21;
+    var anchor = (opts && opts.anchor) || 'middle';
+    var weight = (opts && opts.weight) || 700;
+    var fill = (opts && opts.fill) || '#0f172a';
+    var enFs = Math.max(18, fs - 3);
+    var gap = Math.max(24, Math.ceil(fs * 1.12));
+    g.appendChild(S.el('text', { x: x, y: y, 'text-anchor': anchor, 'font-size': fs, 'font-weight': weight, fill: fill, class: 'vi', text: vi }));
+    g.appendChild(S.el('text', { x: x, y: y + gap, 'text-anchor': anchor, 'font-size': enFs, 'font-weight': weight, fill: fill, class: 'en', text: en }));
+    svg.appendChild(g);
   }
 
   function kaleidoscopeWidget(host, ctx) {
@@ -85,7 +86,8 @@
     var state = {
       theta: 60,
       unlocked: false,
-      visited: { '60': true }
+      visited: {},
+      reported: {}
     };
 
     var readout = ui.h('div', { class: 'kl-readout', 'aria-live': 'polite' });
@@ -93,37 +95,47 @@
     var controls = ui.h('div', { class: 'kl-controls' });
     var status = ui.h('div', { class: 'kl-status', 'aria-live': 'polite' });
 
+    function markDone(id) {
+      if (state.reported[id]) return;
+      state.reported[id] = true;
+      if (ctx && ctx.done) ctx.done(id);
+    }
+
     function predictImages(n) {
+      var ok = model.check('predict-images', n);
       ui.clear(status);
-      if (model.check('predict-images', n)) {
+      if (ok) {
         state.unlocked = true;
+        state.theta = 60;
+        state.visited['60'] = true;
         status.appendChild(ui.bi({
-          vi: 'Chính xác! Góc 60° (360/60 = 6 chẵn) tạo 5 ảnh cộng 1 vật thật thành bông hoa 6 cánh đều. Hãy thử đổi các góc chẵn khác nhé!',
-          en: 'Correct! A 60° hinge (360/60 = 6 even) forms 5 images plus 1 object for a 6-petal flower. Now try switching other angles!'
+          vi: 'Đúng rồi! Góc 60° chia 360° thành 6 phần chẵn: 1 vật thật và 5 ảnh. Hãy thử các góc chẵn khác!',
+          en: 'Right! A 60° angle splits 360° into 6 even wedges: 1 real object and 5 images. Try other even angles!'
         }, 'span'));
-        if (ctx && ctx.done) ctx.done('predict-images');
       } else {
         status.appendChild(ui.bi({
-          vi: 'Chưa khớp: 360° / 60° = 6 phần quạt, nhưng 1 phần là vật thật nên số ảnh bằng 6 − 1.',
-          en: 'Not quite: 360° / 60° = 6 wedges, and 1 wedge holds the real object so images = 6 − 1.'
+          vi: 'Chưa khớp. Vòng tròn chia được mấy phần? Phần nào là vật thật?',
+          en: 'Not quite. How many parts does the circle make? Which part holds the real object?'
         }, 'span'));
       }
       render();
+      if (ok) markDone('predict-images');
     }
 
     function setAngle(ang) {
       state.theta = Number(ang);
-      state.visited[String(state.theta)] = true;
+      if (state.unlocked) state.visited[String(state.theta)] = true;   // counts only when the images can be seen
       var count = Object.keys(state.visited).length;
-      if (model.check('compare-angles', count) && ctx && ctx.done) {
-        ctx.done('compare-angles');
+      var ok = model.check('compare-angles', count);
+      if (ok) {
         ui.clear(status);
         status.appendChild(ui.bi({
-          vi: 'Rõ ràng rồi! Con đã thử ' + count + ' góc ghép có 360°/θ chẵn: góc càng khép nhỏ thì số ảnh càng tăng theo 360°/θ − 1.',
-          en: 'Clear pattern! You tested ' + count + ' even-divisor angles: closing the hinge increases images via 360°/θ − 1.'
+          vi: 'Đã thử ' + count + ' góc ghép có 360°/θ chẵn: góc nhỏ hơn cho nhiều ảnh hơn.',
+          en: 'Tested ' + count + ' even-divisor angles: smaller hinge angles yield more images.'
         }, 'span'));
       }
       render();
+      if (ok) markDone('compare-angles');
     }
 
     function render() {
@@ -131,25 +143,21 @@
       ui.clear(readout);
       readout.appendChild(ui.bi({
         vi: 'Góc ghép θ = ' + state.theta + '°' +
-          (state.unlocked ? (' · Số ảnh: ' + nImg + ' · Tổng cánh hoa: ' + (nImg + 1)) : ' · Số ảnh: ? (dự đoán ở góc 60° trước)'),
+          (state.unlocked ? (' · Số ảnh: ' + nImg + ' · Tổng phần quạt: ' + (nImg + 1)) : ' · Số ảnh: ? (dự đoán ở góc 60° trước)'),
         en: 'Hinge angle θ = ' + state.theta + '°' +
-          (state.unlocked ? (' · Images: ' + nImg + ' · Total petals: ' + (nImg + 1)) : ' · Images: ? (predict for 60° first)')
+          (state.unlocked ? (' · Images: ' + nImg + ' · Total wedges: ' + (nImg + 1)) : ' · Images: ? (predict at 60° first)')
       }, 'span'));
 
       ui.clear(svgWrap);
       var svg = S.el('svg', {
-        viewBox: '0 0 400 296',
+        viewBox: '0 0 400 370',
         role: 'group',
         'aria-label': 'Mô phỏng hai gương phẳng ghép góc và các vị trí ảnh phản xạ quanh đỉnh gương / Angled mirrors and exact reflected images around the hinge'
       });
-      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 392, height: 288, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 392, height: 362, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
 
-      var cx = 108, cy = 148, mirrorLen = 84, objR = 56;
+      var cx = 104, cy = 178, mirrorLen = 82, objR = 54;
       var thetaRad = (state.theta * Math.PI) / 180;
-
-      svg.appendChild(S.el('circle', {
-        cx: cx, cy: cy, r: objR, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 2, 'stroke-dasharray': '5 4'
-      }));
 
       var sectors = Math.round(360 / state.theta);
       for (var s = 0; s < sectors; s++) {
@@ -176,32 +184,32 @@
         if (!pt.isObject && !state.unlocked) return;
         svg.appendChild(S.el('circle', {
           cx: pt.x, cy: pt.y,
-          r: pt.isObject ? 9.5 : 7.5,
+          r: pt.isObject ? 9 : 7,
           fill: pt.isObject ? '#dc2626' : (pt.flips % 2 === 0 ? '#16a34a' : '#2563eb'),
-          stroke: '#ffffff', 'stroke-width': 2
+          stroke: '#ffffff', 'stroke-width': 1.8
         }));
       });
 
-      svg.appendChild(S.el('rect', { x: 208, y: 16, width: 180, height: 264, rx: 12, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.6 }));
-      addBiText(S, svg, 298, 48, 'θ = ' + state.theta + '°', 'θ = ' + state.theta + '°', { size: 21, weight: 800, fill: '#0f172a' });
+      svg.appendChild(S.el('rect', { x: 204, y: 12, width: 184, height: 346, rx: 12, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.6 }));
+      addBiText(S, svg, 296, 38, 'θ = ' + state.theta + '°', 'Angle ' + state.theta + '°', { size: 21, weight: 800, fill: '#0f172a' });
 
-      svg.appendChild(S.el('rect', { x: 220, y: 66, width: 156, height: 46, rx: 10, fill: '#eff6ff', stroke: '#93c5fd', 'stroke-width': 1.6 }));
+      svg.appendChild(S.el('rect', { x: 214, y: 74, width: 164, height: 64, rx: 10, fill: '#eff6ff', stroke: '#93c5fd', 'stroke-width': 1.6 }));
       if (state.unlocked) {
-        addBiText(S, svg, 298, 96, 'Số ảnh: ' + nImg, 'Images: ' + nImg, { size: 21, weight: 800, fill: '#1d4ed8' });
-        addBiText(S, svg, 298, 144, 'Cánh: ' + (nImg + 1), 'Petals: ' + (nImg + 1), { size: 21, fill: '#334155' });
+        addBiText(S, svg, 296, 102, 'Số ảnh: ' + nImg, 'Images: ' + nImg, { size: 21, weight: 800, fill: '#1d4ed8' });
+        addBiText(S, svg, 296, 166, 'Phần: ' + (nImg + 1), 'Wedges: ' + (nImg + 1), { size: 21, fill: '#334155' });
       } else {
-        addBiText(S, svg, 298, 96, 'Số ảnh: ?', 'Images: ?', { size: 21, weight: 800, fill: '#b45309' });
-        addBiText(S, svg, 298, 144, 'Đoán trước', 'Predict', { size: 21, fill: '#475569' });
+        addBiText(S, svg, 296, 102, 'Số ảnh: ?', 'Images: ?', { size: 21, weight: 800, fill: '#b45309' });
+        addBiText(S, svg, 296, 166, 'Đoán trước', 'Predict', { size: 21, fill: '#475569' });
       }
 
-      svg.appendChild(S.el('circle', { cx: 226, cy: 190, r: 7.5, fill: '#dc2626' }));
-      addBiText(S, svg, 240, 197, 'Vật thật', 'Object', { size: 21, anchor: 'start', fill: '#1e293b' });
+      svg.appendChild(S.el('circle', { cx: 224, cy: 222, r: 7.5, fill: '#dc2626' }));
+      addBiText(S, svg, 238, 224, 'Vật thật', 'Object', { size: 21, anchor: 'start', fill: '#1e293b' });
 
-      svg.appendChild(S.el('circle', { cx: 226, cy: 226, r: 7, fill: '#2563eb' }));
-      addBiText(S, svg, 240, 233, 'Lam: lẻ', 'Blue: odd', { size: 21, anchor: 'start', fill: '#1e293b' });
+      svg.appendChild(S.el('circle', { cx: 224, cy: 270, r: 7, fill: '#2563eb' }));
+      addBiText(S, svg, 238, 272, 'Lam: lẻ', 'Blue: odd', { size: 21, anchor: 'start', fill: '#1e293b' });
 
-      svg.appendChild(S.el('circle', { cx: 226, cy: 262, r: 7, fill: '#16a34a' }));
-      addBiText(S, svg, 240, 269, 'Lục: chẵn', 'Green: even', { size: 21, anchor: 'start', fill: '#1e293b' });
+      svg.appendChild(S.el('circle', { cx: 224, cy: 318, r: 7, fill: '#16a34a' }));
+      addBiText(S, svg, 238, 320, 'Lục: chẵn', 'Green: even', { size: 21, anchor: 'start', fill: '#1e293b' });
 
       svgWrap.appendChild(svg);
     }
