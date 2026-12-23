@@ -20,6 +20,7 @@
   var figBox = m.solid(box, 5, false, true);
   var figCube = m.solid(cube, 3, false, true);
   var figTri = m.solid(triangle, 4, false, true);
+  var figTri7 = m.solid(triangle, 7, false, true);
   var figTrap = m.solid(trapezoid, 4, false, false);
   var figNet = m.net(triangle, 4);
   var figTriBase = m.baseFigure(triangle);
@@ -78,7 +79,7 @@
   })());
 
   KL.registerLesson({
-    id: 'm7-prisms', version: 7, minutes: 36,
+    id: 'm7-prisms', version: 8, minutes: 36,
     summary: q('Bọc giấy quanh hộp và xếp kín lòng hộp cần hai phép tính khác nhau. Con thử trải mặt bên và xếp các lớp để biết vì sao.', 'Wrapping a box and filling it use different calculations. Unfold the sides and stack layers to see why.'),
     terms: [
       q('hình hộp chữ nhật', 'rectangular prism'), q('hình lập phương', 'cube'), q('hình lăng trụ đứng tam giác', 'right triangular prism'),
@@ -136,21 +137,21 @@
           tile(figLayers, 'Lăng trụ đáy tam giác chia bốn lớp. Mỗi lớp cao 1 cm.', 'Triangular prism split into four layers, each 1 cm high.', 'Mỗi lớp 1 cm có thể tích 6 cm³. Bốn lớp chiếm 24 cm³.', 'Each 1 cm layer has volume 6 cm³. Four layers take up 24 cm³.')
         ] },
         { type: 'figure', svg: figNetBox,
-          alt: q('Hình khai triển đúng tỉ lệ của hình hộp chữ nhật 4 × 3 × 2 cm gồm dải 4 mặt bên dài 14 cm, cao 2 cm và 2 mặt đáy 4 × 3 cm gắn trên dưới.', 'Proportional net of a 4 × 3 × 2 cm rectangular prism showing the 14 cm by 2 cm lateral strip and two 4 × 3 cm bases.'),
-          caption: q('Trải phẳng hộp 4 × 3 × 2 cm: 4 mặt bên thành dải dài 14 cm (chu vi đáy), cao 2 cm, cộng 2 mặt đáy.', 'Unfolding a 4 × 3 × 2 cm box turns the 4 side faces into a 14 cm strip (base perimeter) by 2 cm, plus 2 bases.') },
+          alt: q('Hình khai triển đúng tỉ lệ của hình hộp chữ nhật 4 × 3 × 2 cm gồm dải bốn mặt bên dài 14 cm, cao 2 cm và hai mặt đáy 4 × 3 cm gắn trên dưới.', 'Proportional net of a 4 × 3 × 2 cm rectangular prism showing the 14 cm by 2 cm lateral strip and two 4 × 3 cm bases.'),
+          caption: q('Trải phẳng hộp 4 × 3 × 2 cm: bốn mặt bên thành dải dài 14 cm (chu vi đáy), cao 2 cm, cộng hai mặt đáy.', 'Unfolding a 4 × 3 × 2 cm box turns the four side faces into a 14 cm strip (base perimeter) by 2 cm, plus two bases.') },
         { type: 'text', text: q('Gọi C là chu vi một đáy, Sđáy là diện tích một đáy và h là chiều cao. Khi đó Sxq = C × h, còn V = Sđáy × h.', 'Let P be one base perimeter, B one base area and h the prism height. Then lateral area = P × h, and volume = B × h.') },
         { type: 'text', text: q('Hình hộp chữ nhật đáy a × b, cao h có Sxq = 2(a + b)h và V = abh. Hình lập phương cạnh a có Sxq = 4a² và V = a³.', 'For a box with a × b base and height h, its lateral area is 2(a + b) × h and volume is a × b × h. For a cube of edge a, lateral area is 4a² and volume is a³.') },
         { type: 'callout', kind: 'myth', text: q('**Diện tích xung quanh gồm mọi mặt.** Diện tích xung quanh chỉ tính các mặt bên. Muốn bọc kín khối, con cộng thêm diện tích hai đáy.', '**Lateral area includes all faces.** Lateral area counts the side faces. To cover the solid completely, add both base areas.') },
         { type: 'callout', kind: 'myth', text: q('**Thể tích bằng chu vi đáy nhân chiều cao.** Chu vi đo viền đáy, dùng cho dải mặt bên. Thể tích dùng diện tích của một đáy.', '**Volume is base perimeter times height.** The perimeter measures the base outline and gives the side strip. For volume, use the area of one base.') },
-        { type: 'check', question: ask('c-count', 'explain', 'Lăng trụ đứng có đáy là hình thang thì có mấy mặt bên?', 'How many side faces does a right prism with a trapezium base have?', [
-          option('4 mặt bên', '4 side faces', 'Mỗi cạnh của hình thang ứng với một mặt bên.', 'Each trapezium edge corresponds to one side face.', true),
-          option('6 mặt bên', '6 side faces', 'Sáu là số mặt nếu đếm cả hai đáy.', 'Six counts the two base faces as well.'),
-          option('2 mặt bên', '2 side faces', 'Hai là số đáy. Còn có bốn mặt bên nối hai đáy.', 'There are two bases, with four side faces joining them.')
-        ], 'Đếm các cạnh của một đáy để biết số mặt bên.', 'Count the edges of one base to find the number of side faces.') },
+        { type: 'check', question: ask('c-count', 'explain', 'Lăng trụ đứng đáy tam giác có tất cả bao nhiêu mặt?', 'How many faces does a right triangular prism have in total?', [
+          option('5 mặt', '5 faces', 'Đúng: 3 mặt bên (mỗi cạnh đáy một mặt) cộng 2 mặt đáy.', 'Right: 3 side faces (one per base edge) plus 2 bases.', true),
+          option('3 mặt', '3 faces', 'Con mới đếm 3 mặt bên, quên 2 mặt đáy tam giác.', 'You counted only the 3 side faces and forgot the 2 triangle bases.'),
+          option('6 mặt', '6 faces', 'Sáu mặt là của hình hộp chữ nhật (4 mặt bên + 2 đáy). Đáy tam giác chỉ có 3 cạnh.', 'Six faces belong to a rectangular box (4 sides + 2 bases). A triangle base has only 3 edges.')
+        ], 'Số mặt bên bằng số cạnh đáy: 3. Cộng thêm 2 mặt đáy được 3 + 2 = 5 mặt.', 'The number of side faces equals the number of base edges: 3. Adding the 2 bases gives 3 + 2 = 5 faces.') },
         { type: 'check', question: ask('m7-pri-chk-net-prism', 'explain', 'Lăng trụ đứng đáy tam giác đều cạnh 3 cm, cao 5 cm. Khi trải phẳng 3 mặt bên nối tiếp thành một dải chữ nhật, dải đó có kích thước bao nhiêu?', 'A right prism has an equilateral triangle base of side 3 cm and height 5 cm. When its 3 side faces unfold into one flat rectangle, what are the strip\'s dimensions?', [
           option('Dài 9 cm, rộng 5 cm (chu vi đáy × chiều cao)', '9 cm long by 5 cm wide (base perimeter × height)', 'Đúng. Ba mặt bên mỗi mặt rộng 3 cm ghép nối tiếp thành dải dài 3 + 3 + 3 = 9 cm (chu vi đáy) và cao 5 cm.', 'Right. Three side faces of width 3 cm unfold into a strip 3 + 3 + 3 = 9 cm long (base perimeter) and 5 cm high.', true),
-          option('Dài 3 cm, rộng 5 cm', '3 cm long by 5 cm wide', '3 cm × 5 cm mới là kích thước của một mặt bên. Lăng trụ đứng tam giác có 3 mặt bên nên chiều dài dải là 3 · 3 = 9 cm.', '3 cm by 5 cm is just one side face. A triangular prism has 3 side faces, making the strip 3 · 3 = 9 cm long.'),
-          option('Dài 15 cm, rộng 3 cm', '15 cm long by 3 cm wide', 'Con đang nhân 3 · 5 = 15 cm cho chiều dài, nhưng 3 mặt bên nối liền nhau theo cạnh đáy 3 cm (tổng 9 cm), còn chiều cao giữ nguyên 5 cm.', 'You multiplied 3 · 5 = 15 cm; the 3 faces join along their 3 cm base edges (total 9 cm) while the height stays 5 cm.')
+          option('Dài 3 cm, rộng 5 cm (chỉ tính một mặt bên)', '3 cm long by 5 cm wide (counting just one side)', '3 cm × 5 cm mới là kích thước của một mặt bên. Lăng trụ đứng tam giác có 3 mặt bên nên chiều dài dải là 3 · 3 = 9 cm.', '3 cm by 5 cm is just one side face. A triangular prism has 3 side faces, making the strip 3 · 3 = 9 cm long.'),
+          option('Dài 15 cm, rộng 3 cm (lấy cạnh nhân chiều cao)', '15 cm long by 3 cm wide (edge times the height)', 'Con đang nhân 3 · 5 = 15 cm cho chiều dài, nhưng 3 mặt bên nối liền nhau theo cạnh đáy 3 cm (tổng 9 cm), còn chiều cao giữ nguyên 5 cm.', 'You multiplied 3 · 5 = 15 cm; the 3 faces join along their 3 cm base edges (total 9 cm) while the height stays 5 cm.')
         ], 'Dải 3 mặt bên có chiều dài bằng chu vi đáy (3 + 3 + 3 = 9 cm) và chiều rộng bằng chiều cao lăng trụ (5 cm), nên Sxq = 9 · 5 = 45 cm².', 'The 3-face lateral strip has length equal to the base perimeter (3 + 3 + 3 = 9 cm) and width equal to the height (5 cm), giving lateral area 45 cm².',
           pic(figPrismStrip, 'Lăng trụ đứng tam giác đều cạnh đáy 3 cm cao 5 cm có mũi tên trải phẳng thành dải 3 mặt bên liên tiếp với tổng chiều dài đánh dấu hỏi.', 'A right equilateral triangular prism (3 cm base edge, 5 cm height) with an arrow unfolding its 3 side faces into a strip whose total length is marked ?.')) }
       ] },
@@ -188,9 +189,9 @@
           option('60 cm²', '60 cm²', '4 × 3 × 5 là thể tích, đơn vị cm³.', '4 × 3 × 5 is the volume, in cm³.')
         ], 'Sxq = 2(4 + 3) × 5 = 14 × 5 = 70 cm².', 'Lateral area = 2(4 + 3) × 5 = 14 × 5 = 70 cm².', pic(figBox, 'Hộp chữ nhật có cạnh đáy phía trước 4 cm, chiều cao 5 cm.', 'Rectangular box with a 4 cm front base edge and a height of 5 cm.')),
         ask('p-lateral-err', 'find-error', 'Lan tính diện tích xung quanh của hình lập phương cạnh 3 cm được 54 cm². Lan nhầm ở đâu?', 'Lan finds the lateral area of a 3 cm cube as 54 cm². What went wrong?', [
-          option('Lan tính cả sáu mặt. Bốn mặt bên chỉ có 4 × 9 = 36 cm².', 'Lan counted all six faces. The four side faces give only 4 × 9 = 36 cm².', 'Đúng: 6 × 9 = 54 là diện tích toàn phần.', 'Right: 6 × 9 = 54 is the total surface area.', true),
-          option('Lan đúng, lập phương có 6 mặt bằng nhau.', 'Lan is right, a cube has 6 equal faces.', 'Sáu mặt là diện tích toàn phần. Diện tích xung quanh bỏ hai đáy.', 'Six faces is the total surface area. Lateral area leaves out the two bases.'),
-          option('Phải là 27 cm², vì 3 × 3 × 3 = 27.', 'It should be 27 cm², since 3 × 3 × 3 = 27.', '3 × 3 × 3 là thể tích, đơn vị cm³, không phải diện tích.', '3 × 3 × 3 is the volume in cm³, not an area.')
+          option('Lan tính cả sáu mặt. Bốn mặt bên chỉ có 4 × 9 = 36 cm².', 'Lan counted all six faces; four sides give 4 × 9 = 36 cm².', 'Đúng: 6 × 9 = 54 là diện tích toàn phần.', 'Right: 6 × 9 = 54 is the total surface area.', true),
+          option('Lan tính đúng vì hình lập phương có đủ 6 mặt bằng nhau.', 'Lan is right because a cube has all six equal square faces.', 'Sáu mặt là diện tích toàn phần. Diện tích xung quanh bỏ hai đáy.', 'Six faces is the total surface area. Lateral area leaves out the two bases.'),
+          option('Phải ra 12 cm² vì bốn cạnh đáy dài 4 × 3 = 12 cm.', 'It should be 12 cm² since the four base edges total 12 cm.', '4 × 3 = 12 cm là chu vi đáy, còn phải nhân với chiều cao 3 cm.', '4 × 3 = 12 cm is the base perimeter; it still has to be multiplied by the 3 cm height.')
         ], 'Sxq = 4a² = 4 × 3² = 36 cm². Thêm hai đáy mới được 54 cm².', 'Lateral area = 4a² = 4 × 3² = 36 cm². Adding the two bases gives 54 cm².', pic(figCube, 'Hình lập phương cạnh 3 cm.', 'A cube with 3 cm edges.')),
         ask('p-lateral-shape', 'what-if', 'Hộp đáy 4 cm × 3 cm, cao 5 cm. Đổi đáy thành 5 cm × 2 cm, vẫn cao 5 cm. Diện tích xung quanh thay đổi thế nào?', 'A box has a 4 cm × 3 cm base and is 5 cm tall. Change the base to 5 cm × 2 cm, still 5 cm tall. How does the lateral area change?', [
           option('Không đổi, vẫn 70 cm².', 'It stays the same, 70 cm².', 'Đúng: chu vi đáy vẫn là 14 cm, chiều cao vẫn 5 cm.', 'Right: the base perimeter is still 14 cm and the height is still 5 cm.', true),
@@ -204,8 +205,8 @@
         ], 'V = 3 × 3 × 3 = 27 cm³.', 'V = 3 × 3 × 3 = 27 cm³.', pic(figCubeLayers, 'Khối lập phương cạnh 3 cm chia làm ba lớp bằng nhau.', 'A 3 cm cube split into three equal layers.')),
         ask('p-box-parts', 'explain', 'Đường chéo của hình hộp chữ nhật nối hai đỉnh nào, và có mấy đường?', 'Which two vertices does a diagonal of a rectangular prism join, and how many are there?', [
           option('Hai đỉnh đối nhau, không cùng nằm trên mặt nào. Có 4 đường.', 'Two opposite vertices that share no face. There are 4.', 'Mỗi đỉnh có đúng một đỉnh đối nhau qua lòng hộp. 8 đỉnh ghép thành 4 cặp.', 'Each vertex has exactly one opposite vertex through the inside. 8 vertices make 4 pairs.', true),
-          option('Hai đỉnh cùng nằm trên một mặt. Có 12 đường.', 'Two vertices on the same face. There are 12.', 'Đoạn đó là đường chéo của một mặt, nằm trên mặt hộp. Đường chéo của hình hộp đi xuyên qua lòng hộp.', 'That is a diagonal of one face, lying on the surface. A diagonal of the prism goes through the inside.'),
-          option('Hai đỉnh kề nhau. Có 12 đường.', 'Two neighbouring vertices. There are 12.', 'Đoạn nối hai đỉnh kề nhau là một cạnh. Hình hộp có 12 cạnh.', 'A segment joining neighbouring vertices is an edge. The prism has 12 edges.')
+          option('Hai đỉnh đối nhau nằm trên cùng một mặt hộp. Có 12 đường.', 'Two opposite vertices on the same face. There are 12.', 'Đoạn đó là đường chéo của một mặt, nằm trên mặt hộp. Đường chéo của hình hộp đi xuyên qua lòng hộp.', 'That is a diagonal of one face, lying on the surface. A diagonal of the prism goes through the inside.'),
+          option('Hai đỉnh kề nhau nằm trên cùng một cạnh hộp. Có 12 đường.', 'Two neighbouring vertices on one edge. There are 12.', 'Đoạn nối hai đỉnh kề nhau là một cạnh. Hình hộp có 12 cạnh.', 'A segment joining neighbouring vertices is an edge. The prism has 12 edges.')
         ], 'Hình hộp chữ nhật có 8 đỉnh, 12 cạnh và 4 đường chéo. Mỗi đường chéo nối hai đỉnh đối nhau qua lòng hộp.', 'A rectangular prism has 8 vertices, 12 edges and 4 diagonals. Each diagonal joins two opposite vertices through the inside.', pic(figDiagonal, 'Khung hộp chữ nhật, nét đứt cam là một đường chéo.', 'Wireframe box with one diagonal dashed in orange.'))
       ] },
       apply: {
@@ -216,12 +217,12 @@
             option('Diện tích một mặt đáy.', 'The area of one base.', 'Bọc kín thì cả hai đáy đều cần giấy.', 'Covering the whole box requires paper for both bases.'),
             option('Thể tích của chiếc hộp.', 'The volume of the box.', 'Thể tích và diện tích có đơn vị khác nhau nên không cộng được.', 'Volume and area have different units and cannot be added.')
           ], 'Diện tích toàn phần bằng diện tích xung quanh cộng hai lần diện tích một đáy.', 'The total surface area is the lateral area plus twice the area of one base.', pic(figBox, 'Hộp chữ nhật có một đáy tô vàng ở trên.', 'Rectangular box with its top base coloured yellow.')), { kind: 'connect' }),
-          ask('a-lateral-prism', 'real-world', 'Khối gỗ trong hình là lăng trụ đứng, đáy là tam giác vuông cạnh 3 cm, 4 cm, 5 cm, cao 4 cm. Con sơn ba mặt bên. Diện tích cần sơn là bao nhiêu?', 'The wooden block is a right prism with a 3-4-5 cm right-triangle base, 4 cm tall. You paint the three side faces. How much area is painted?', [
-            option('48 cm²', '48 cm²', 'Chu vi đáy 3 + 4 + 5 = 12 cm, nhân chiều cao 4 cm.', 'Base perimeter 3 + 4 + 5 = 12 cm, times the 4 cm height.', true),
-            option('28 cm²', '28 cm²', 'Con quên cạnh 5 cm của đáy. Chu vi đáy là 3 + 4 + 5 = 12 cm.', 'You left out the 5 cm side. The base perimeter is 3 + 4 + 5 = 12 cm.'),
-            option('60 cm²', '60 cm²', 'Con cộng thêm hai đáy (mỗi đáy 6 cm²). Đề chỉ sơn ba mặt bên.', 'You added the two bases (6 cm² each). Only the three side faces are painted.'),
-            option('24 cm²', '24 cm²', 'Diện tích đáy 6 cm² nhân chiều cao 4 cm là thể tích, đơn vị cm³.', 'Base area 6 cm² times the 4 cm height is the volume, in cm³.')
-          ], 'Sxq = (3 + 4 + 5) × 4 = 12 × 4 = 48 cm².', 'Lateral area = (3 + 4 + 5) × 4 = 12 × 4 = 48 cm².', pic(figTri, 'Lăng trụ đứng đáy tam giác, cạnh đáy phía trước 4 cm, chiều cao 4 cm.', 'Right triangular prism with a 4 cm front base edge and a height of 4 cm.')),
+          ask('a-lateral-prism', 'real-world', 'Khối gỗ trong hình là lăng trụ đứng, đáy là tam giác vuông cạnh 3 cm, 4 cm, 5 cm, cao 7 cm. Con sơn ba mặt bên. Diện tích cần sơn là bao nhiêu?', 'The wooden block is a right prism with a 3-4-5 cm right-triangle base, 7 cm tall. You paint the three side faces. How much area is painted?', [
+            option('84 cm²', '84 cm²', 'Chu vi đáy 3 + 4 + 5 = 12 cm, nhân chiều cao 7 cm.', 'Base perimeter 3 + 4 + 5 = 12 cm, times the 7 cm height.', true),
+            option('49 cm²', '49 cm²', 'Con quên cạnh 5 cm của đáy: (3 + 4) × 7 = 49. Chu vi đáy là 3 + 4 + 5 = 12 cm.', 'You left out the 5 cm side: (3 + 4) × 7 = 49. The base perimeter is 3 + 4 + 5 = 12 cm.'),
+            option('96 cm²', '96 cm²', 'Con cộng thêm hai đáy (mỗi đáy 6 cm²). Đề chỉ sơn ba mặt bên.', 'You added the two bases (6 cm² each). Only the three side faces are painted.'),
+            option('42 cm²', '42 cm²', 'Diện tích đáy 6 cm² nhân chiều cao 7 cm là thể tích, đơn vị cm³, không phải diện tích sơn.', 'Base area 6 cm² times the 7 cm height is the volume, in cm³, not the painted area.')
+          ], 'Sxq = (3 + 4 + 5) × 7 = 12 × 7 = 84 cm².', 'Lateral area = (3 + 4 + 5) × 7 = 12 × 7 = 84 cm².', pic(figTri7, 'Lăng trụ đứng đáy tam giác, cạnh đáy phía trước 4 cm, chiều cao 7 cm.', 'Right triangular prism with a 4 cm front base edge and a height of 7 cm.')),
           ask('a-lateral-cube', 'real-world', 'Con dán giấy màu quanh bốn mặt bên của một hộp lập phương cạnh 7 cm, không dán nắp và đáy. Cần bao nhiêu xăng-ti-mét vuông giấy?', 'You stick coloured paper on the four side faces of a 7 cm cube box, not the lid or bottom. How many square centimetres of paper do you need?', [
             option('196 cm²', '196 cm²', 'Bốn mặt bên, mỗi mặt 7 × 7 = 49 cm².', 'Four side faces, each 7 × 7 = 49 cm².', true),
             option('294 cm²', '294 cm²', 'Con dán cả sáu mặt. Đề bỏ nắp và đáy.', 'You covered all six faces. The lid and bottom are left out.'),
@@ -256,7 +257,7 @@
 (function (root) { root.KL.extendLesson("m7-prisms", {
  "cards": {
   "box": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"106,68 266,68 266,144 106,144\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"106,68 152,36 312,36 266,68\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"266,68 312,36 312,112 266,144\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"152\" y1=\"36\" x2=\"152\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"152\" y1=\"112\" x2=\"106\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"152\" y1=\"112\" x2=\"312\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><circle cx=\"106\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"266\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"266\" cy=\"144\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"106\" cy=\"144\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"152\" cy=\"36\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"312\" cy=\"36\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"312\" cy=\"112\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"152\" cy=\"112\" r=\"4.5\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 đỉnh · 12 cạnh · 6 mặt</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">8 vertices · 12 edges · 6 faces</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"106,68 266,68 266,144 106,144\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"106,68 152,36 312,36 266,68\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"266,68 312,36 312,112 266,144\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"152\" y1=\"36\" x2=\"152\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"152\" y1=\"112\" x2=\"106\" y2=\"144\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"152\" y1=\"112\" x2=\"312\" y2=\"112\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><circle cx=\"106\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"266\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"266\" cy=\"144\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"106\" cy=\"144\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"152\" cy=\"36\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"312\" cy=\"36\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"312\" cy=\"112\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"152\" cy=\"112\" r=\"4.5\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">8 đỉnh · 12 cạnh · 6 mặt</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">8 vertices · 12 edges · 6 faces</text></g></svg>",
    "alt": {
     "vi": "Hình hộp chữ nhật xanh nhạt chấm đỏ 8 đỉnh, tô đậm 12 cạnh kèm nhãn 6 mặt.",
     "en": "Light blue rectangular prism highlighting 8 red vertices, 12 edges, and 6 faces."
@@ -277,7 +278,7 @@
    }
   },
   "volume": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"138\" width=\"128\" height=\"24\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"114\" width=\"128\" height=\"24\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"90\" width=\"128\" height=\"24\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"66\" width=\"128\" height=\"24\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"54\" y1=\"72\" x2=\"54\" y2=\"156\" stroke=\"#059669\" stroke-width=\"2\"/><polygon points=\"54,66 51.3,72 56.7,72\" fill=\"#059669\"/><polygon points=\"54,162 51.3,156 56.7,156\" fill=\"#059669\"/><text x=\"36\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">h</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">V = Sđáy × h</text><text class=\"en\" x=\"300\" y=\"117\" text-anchor=\"middle\" font-size=\"16\" fill=\"#2563eb\">V = Base area × h</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"138\" width=\"128\" height=\"24\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"114\" width=\"128\" height=\"24\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"90\" width=\"128\" height=\"24\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"74\" y=\"66\" width=\"128\" height=\"24\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"54\" y1=\"72\" x2=\"54\" y2=\"156\" stroke=\"#059669\" stroke-width=\"2\"/><polygon points=\"54,66 51.3,72 56.7,72\" fill=\"#059669\"/><polygon points=\"54,162 51.3,156 56.7,156\" fill=\"#059669\"/><text x=\"36\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#059669\">h</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">V = Sđáy × h</text><text class=\"en\" x=\"300\" y=\"117\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">V = Base area × h</text></g></svg>",
    "alt": {
     "vi": "Lăng trụ đứng xếp chồng các lớp đáy xanh lên chiều cao h, ghi V = Sđáy × h.",
     "en": "Stacked base layers of a prism reaching height h with formula V = S_base * h."
@@ -289,22 +290,22 @@
   "type": "open",
   "kind": "what-if",
   "prompt": {
-   "vi": "Một bể cá hình hộp chữ nhật đang chứa đầy nước. Nếu giữ nguyên đáy bể nhưng làm thành bể cao gấp đôi, lượng nước chứa tối đa thay đổi thế nào? Vì sao?",
-   "en": "A rectangular fish tank is full of water. If the base stays the same and the height doubles, how does its maximum water capacity change? Why?"
+   "vi": "Bể cá đáy 50 cm × 40 cm, cao 30 cm. Bể mới cùng đáy, cao 60 cm. Bể mới chứa thêm bao nhiêu lít?",
+   "en": "A fish tank has a 50 cm × 40 cm base and is 30 cm tall. A new tank has the same base and is 60 cm tall. How many more litres does the new tank hold?"
   },
   "points": [
    {
-    "vi": "Lượng nước tối đa tăng gấp đôi vì thể tích bằng diện tích đáy nhân chiều cao.",
-    "en": "Maximum water doubles because volume equals base area times height."
+    "vi": "Bể cũ chứa 50 × 40 × 30 = 60 000 cm³ = 60 lít (1 lít = 1 000 cm³).",
+    "en": "The old tank holds 50 × 40 × 30 = 60,000 cm³ = 60 litres (1 litre = 1,000 cm³)."
    },
    {
-    "vi": "Diện tích đáy không đổi, còn chiều cao nhân 2 nên tích Sđáy × h cũng nhân 2.",
-    "en": "Base area stays constant while height doubles, so the product B × h doubles."
+    "vi": "Cùng đáy, cao gấp đôi nên bể mới chứa gấp đôi: 120 lít, tức thêm 60 lít.",
+    "en": "Same base and twice the height, so the new tank holds twice as much: 120 litres, that is 60 litres more."
    }
   ],
   "model": {
-   "vi": "Lượng nước chứa tối đa sẽ tăng gấp đôi. Vì thể tích hình hộp chữ nhật là V = Sđáy × h; khi Sđáy giữ nguyên và chiều cao tăng gấp đôi (thành 2h), thể tích mới bằng Sđáy × 2h = 2V.",
-   "en": "The maximum water capacity doubles. Since box volume is V = B × h, keeping B fixed and doubling h to 2h gives a new volume of B × 2h = 2V."
+   "vi": "Bể cũ: 50 × 40 × 30 = 60 000 cm³ = 60 lít. Bể mới: 50 × 40 × 60 = 120 000 cm³ = 120 lít. Bể mới chứa thêm 120 − 60 = 60 lít. Đáy giữ nguyên, chiều cao gấp đôi thì thể tích gấp đôi.",
+   "en": "Old tank: 50 × 40 × 30 = 60,000 cm³ = 60 litres. New tank: 50 × 40 × 60 = 120,000 cm³ = 120 litres. The new tank holds 120 − 60 = 60 litres more. Same base and double the height means double the volume."
   },
   "explain": {
    "vi": "Thể tích lăng trụ đứng tỉ lệ thuận với chiều cao khi diện tích đáy không đổi.",

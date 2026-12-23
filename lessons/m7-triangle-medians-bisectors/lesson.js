@@ -324,7 +324,7 @@
 
   KL.registerLesson({
     id: 'm7-triangle-medians-bisectors',
-    version: 3,
+    version: 4,
     minutes: 34,
     summary: { vi: 'Vì sao miếng bìa tam giác chỉ cân bằng ở một điểm, và vì sao điểm đó không phải là giao điểm ba đường phân giác?', en: 'Why does a triangular cardboard balance on exactly one point - and why is that point not the crossing of the three angle bisectors?' },
 
@@ -452,7 +452,7 @@
             text: { vi: 'Trọng tâm ≠ giao điểm ba phân giác.', en: 'Centroid is not the bisector crossing.' } }
         ],
         links: [
-          { lesson: 'm7-congruent-triangles', note: { vi: 'Trường hợp c.g.c ở bài này giải thích vì sao trong tam giác cân tại A, I nằm trên trung tuyến AM: △ABM = △ACM nên BM = CM.', en: 'The SAS case from that lesson explains why I lies on the median AM in a triangle isosceles at A: triangles ABM and ACM are congruent, so BM = CM.' } },
+          { lesson: 'm7-congruent-triangles', note: { vi: 'Trường hợp c.g.c ở bài đó sẽ giúp con giải thích một tính chất của tam giác cân trong bài này.', en: 'The SAS case from that lesson helps explain a property of isosceles triangles here.' } },
           { lesson: 'm7-triangle-sides', note: { vi: 'Cùng Chương IX: bài trước xét ba cạnh và góc đối diện; bài này xét các đoạn nối một đỉnh với cạnh đối diện.', en: 'Same Chapter IX: the previous lesson studied the sides and opposite angles; this one studies segments from a corner to the opposite side.' } },
           { lesson: 'm7-angles', note: { vi: 'Đường phân giác của tam giác dựng từ tia phân giác của một góc, đã học ở bài Góc kề bù và góc đối đỉnh.', en: 'A triangle bisector comes from the bisector ray of an angle, which you met in the angles lesson.' } }
         ]
@@ -496,7 +496,7 @@
             answer: 4, tolerance: 0.001, unit: { vi: 'cm', en: 'cm' },
             commonErrors: [
               { value: 2, feedback: { vi: 'Con coi G là trung điểm. Khi đó GA = GM = 2, nhưng đoạn từ đỉnh dài gấp đôi đoạn từ trung điểm.', en: 'You treated G as a midpoint, giving GA = GM = 2, but the median shows the corner part is twice as long.' } },
-              { value: 3, feedback: { vi: '2 + 1 = 3 là cả trung tuyến AM, không phải GA. GA chỉ chiếm 2 phần.', en: '2 + 1 = 3 is the whole median AM. GA is only 2 of those parts.' } },
+              { value: 3, feedback: { vi: 'Con cộng 2 + 1 thay vì nhân đôi; GA chỉ chiếm hai phần nên bằng 4 cm.', en: 'You added 2 + 1 instead of doubling; GA takes two parts, so it is 4 cm.' } },
               { value: 6, feedback: { vi: 'Con lấy 3·GM = 6, đó là độ dài cả AM. GA = 2·GM = 4.', en: '3 times GM = 6 is the whole median AM. GA = 2 GM = 4.' } }
             ],
             wrongFeedback: { vi: 'Nhớ: GA gấp đôi GM, không bằng GM và không bằng cả AM.', en: 'Remember: GA is twice GM - not equal to GM, and not the whole median.' },
@@ -507,7 +507,7 @@
             options: [
               { text: { vi: 'I cách đều ba cạnh của tam giác.', en: 'I is equally far from the three sides.' }, correct: true, feedback: { vi: 'Đúng: I nằm trên tia phân giác của mỗi góc nên cách đều hai cạnh của góc đó.', en: 'Right: I is on each bisector ray, so it is equally far from that angle\'s two arms.' } },
               { text: { vi: 'I cách đều ba đỉnh của tam giác.', en: 'I is equally far from the three corners.' }, feedback: { vi: 'Định lí 2 nói I cách đều ba **cạnh**, không phải ba đỉnh. Điểm cách đều ba đỉnh là chuyện của đường trung trực (Bài 35, bài sau).', en: 'Theorem 2 says I is equally far from the three **sides**, not the corners. The point equally far from the corners belongs to perpendicular bisectors (Lesson 35, next).' } },
-              { text: { vi: 'IA = IB = IC.', en: 'IA = IB = IC.' }, feedback: { vi: 'Đó lại là khoảng cách tới ba đỉnh. Ở tam giác trong bài, IA ≈ 3,4 còn IC ≈ 6,9 (đơn vị ô lưới).', en: 'That is a distance to corners again. In the lesson triangle IA ≈ 3.4 but IC ≈ 6.9 (grid units).' } },
+              { text: { vi: 'IA = IB = IC.', en: 'IA = IB = IC.' }, feedback: { vi: 'Đó lại là khoảng cách tới ba đỉnh. Ở hình này IA ngắn hơn IC rõ rệt.', en: 'That is a distance to corners again. In this picture IA is clearly shorter than IC.' } },
               { text: { vi: 'I là trung điểm của một trung tuyến.', en: 'I is the midpoint of one median.' }, feedback: { vi: 'Nói chung I không nằm trên trung tuyến, càng không phải trung điểm của nó. I được định nghĩa bằng phân giác.', en: 'In general I is not even on a median, let alone its midpoint. I is defined by the bisectors.' } }
             ],
             explain: { vi: 'Ba phân giác → điểm cách đều ba cạnh (Định lí 2). Điểm cách đều ba đỉnh thuộc về đường trung trực, học ở bài sau.', en: 'Bisectors give the point equally far from the sides (Theorem 2). The point equally far from the corners belongs to perpendicular bisectors, next lesson.' } },
@@ -523,14 +523,14 @@
             explain: { vi: 'G và I chỉ trùng nhau khi tam giác đều (Vận dụng 2 trong SGK).', en: 'G and I coincide only in an equilateral triangle (Application 2 in the textbook).' } },
 
           { id: 'q-gn', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'BN là trung tuyến của tam giác ABC và trọng tâm G, biết GN = 1 cm. Tính NB (cm).', en: 'BN is a median of triangle ABC with centroid G, and GN = 1 cm. Find NB (in cm).' },
-            answer: 3, tolerance: 0.001, unit: { vi: 'cm', en: 'cm' },
+            prompt: { vi: 'BN là trung tuyến của tam giác ABC và trọng tâm G, biết BN = 7,5 cm. Tính GN (cm).', en: 'BN is a median of triangle ABC with centroid G, and BN = 7.5 cm. Find GN (in cm).' },
+            answer: 2.5, tolerance: 0.001, unit: { vi: 'cm', en: 'cm' },
             commonErrors: [
-              { value: 2, feedback: { vi: '2 cm là GB, mới chỉ phần từ đỉnh. NB còn phải cộng thêm GN.', en: '2 cm is GB, only the part from the corner. NB also needs GN.' } },
-              { value: 1.5, feedback: { vi: 'Con chia đôi NB, tức coi G là trung điểm.', en: 'You halved NB, which treats G as a midpoint.' } }
+              { value: 5, feedback: { vi: '5 cm là GB, phần từ đỉnh B tới G. Câu hỏi hỏi phần còn lại GN.', en: '5 cm is GB, the part from corner B to G. The question asks for the other part, GN.' } },
+              { value: 3.75, feedback: { vi: 'Con chia đôi BN, tức coi G là trung điểm.', en: 'You halved BN, which treats G as a midpoint.' } }
             ],
-            wrongFeedback: { vi: 'GN chiếm 1 phần, GB chiếm 2 phần, cả NB chiếm 3 phần.', en: 'GN is 1 part, GB is 2 parts, so NB is 3 parts.' },
-            explain: { vi: 'GB = 2·GN = 2 cm, nên NB = GB + GN = 3 cm.', en: 'GB = 2 GN = 2 cm, so NB = GB + GN = 3 cm.' } }
+            wrongFeedback: { vi: 'Chia BN thành 3 phần bằng nhau: GB chiếm 2 phần, GN chiếm 1 phần.', en: 'Split BN into 3 equal parts: GB takes 2 parts and GN takes 1 part.' },
+            explain: { vi: 'GN = BN : 3 = 7,5 : 3 = 2,5 cm, còn GB = 2·GN = 5 cm.', en: 'GN = BN ÷ 3 = 7.5 ÷ 3 = 2.5 cm, and GB = 2 GN = 5 cm.' } }
         ]
       },
 
@@ -553,9 +553,9 @@
             figure: { svg: picIsosc, alt: { vi: 'Tam giác cân ABC tại A với trung tuyến AM tím đi qua I là giao điểm ba phân giác.', en: 'Triangle ABC isosceles at A, whose purple median AM passes through I, the crossing of the three bisectors.' } },
             prompt: { vi: 'Vì sao trong tam giác **cân tại A**, giao điểm I của ba phân giác lại nằm trên trung tuyến AM?', en: 'Why does the crossing I of the bisectors lie on the median AM in a triangle **isosceles at A**?' },
             options: [
-              { text: { vi: 'Vì △ABM = △ACM (c.g.c) nên BM = CM.', en: 'Because triangles ABM and ACM are congruent (SAS), so BM = CM.' }, correct: true, feedback: { vi: 'Đúng: AB = AC, AM chung, góc BAM = góc CAM, nên △ABM = △ACM (c.g.c). Suy ra M là trung điểm BC.', en: 'Right: AB = AC, AM is shared and angle BAM = angle CAM, so the triangles are congruent (SAS). Hence M is the midpoint of BC.' } },
-              { text: { vi: 'Vì I là trung điểm của AM.', en: 'Because I is the midpoint of AM.' }, feedback: { vi: 'I nằm trên AM nhưng không chia đôi AM. Con thử đo lại trong hình.', en: 'I is on AM but does not bisect it. Measure again on the picture.' } },
-              { text: { vi: 'Vì mọi tam giác đều có tính chất đó.', en: 'Because every triangle has that property.' }, feedback: { vi: 'Ở tam giác thường, I không nằm trên trung tuyến AM, như hình G ≠ I đã vẽ. Lí do ở đây là AB = AC.', en: 'In a general triangle I is not on the median AM, as the G ≠ I picture shows. The reason here is AB = AC.' } }
+              { text: { vi: 'Vì △ABM = △ACM (c.g.c) nên BM = CM.', en: 'Because △ABM = △ACM (SAS), so BM = CM.' }, correct: true, feedback: { vi: 'Đúng: AB = AC, AM chung, góc BAM = góc CAM, nên △ABM = △ACM (c.g.c). Suy ra M là trung điểm BC.', en: 'Right: AB = AC, AM is shared and angle BAM = angle CAM, so the triangles are congruent (SAS). Hence M is the midpoint of BC.' } },
+              { text: { vi: 'Vì điểm I là trung điểm đoạn AM.', en: 'Because point I is the midpoint of AM.' }, feedback: { vi: 'I nằm trên AM nhưng không chia đôi AM. Con thử đo lại trong hình.', en: 'I is on AM but does not bisect it. Measure again on the picture.' } },
+              { text: { vi: 'Vì tam giác nào cũng có tính chất đó.', en: 'Because every triangle has this property.' }, feedback: { vi: 'Ở tam giác thường, I không nằm trên trung tuyến AM, như hình G ≠ I đã vẽ. Lí do ở đây là AB = AC.', en: 'In a general triangle I is not on the median AM, as the G ≠ I picture shows. The reason here is AB = AC.' } }
             ],
             explain: { vi: 'Gọi M là giao điểm của AI và BC (Ví dụ 2 SGK). Hai tam giác ABM, ACM bằng nhau theo c.g.c, nên AM là trung tuyến và I nằm trên nó.', en: 'Let M be where AI meets BC (textbook Example 2). Triangles ABM and ACM are congruent by SAS, so AM is a median and I lies on it.' } },
 
@@ -563,14 +563,14 @@
             prompt: { vi: 'Bạn cần vạch trên sàn một điểm **cách đều ba bức tường** tạo thành một tam giác. Bạn nên dựng gì?', en: 'You must mark a floor point **equidistant from three walls** that form a triangle. What should you construct?' },
             options: [
               { text: { vi: 'Hai đường phân giác, lấy giao điểm.', en: 'Two bisectors, then their crossing.' }, correct: true, feedback: { vi: 'Giao điểm phân giác cách đều hai cạnh của mỗi góc, nên cách đều cả ba tường.', en: 'The bisector crossing is equally far from both arms of each angle, so it is equally far from all three walls.' } },
-              { text: { vi: 'Hai đường trung tuyến, lấy giao điểm.', en: 'Two medians, then their crossing.' }, feedback: { vi: 'Trọng tâm không cách đều ba cạnh; nó chỉ chia trung tuyến theo tỉ lệ 2/3.', en: 'The centroid is not equidistant from the sides; it only splits medians in the ratio 2/3.' } },
+              { text: { vi: 'Hai đường trung tuyến, lấy giao điểm.', en: 'Two medians, then their crossing.' }, feedback: { vi: 'Trọng tâm không cách đều ba cạnh; nó chỉ chia trung tuyến theo tỉ lệ 2 : 1.', en: 'The centroid is not equidistant from the sides; it only splits medians in the ratio 2 : 1.' } },
               { text: { vi: 'Ba đoạn kẻ từ đỉnh tới trung điểm tường đối diện.', en: 'Three segments from corners to opposite midpoints.' }, feedback: { vi: 'Đó lại là trung tuyến. Con cần điểm cách đều **cạnh**, tức cần phân giác.', en: 'Those are medians again. A point equidistant from the **sides** comes from bisectors.' } }
             ],
             explain: { vi: 'Cách đều ba cạnh → phân giác. Cách đều ba đỉnh → đường trung trực (Bài 35, bài sau).', en: 'Equidistant from three sides: bisectors. Equidistant from three corners: perpendicular bisectors (Lesson 35, next).' } },
 
           { id: 'm7-tmb-apply-shelf-centroid', type: 'mcq', kind: 'real-world',
             figure: { svg: picBoardHole, alt: { vi: 'Tấm gỗ hình tam giác ABC có trung tuyến AM dài 15 cm và lỗ khoan trọng tâm G với khoảng cách AG đánh dấu hỏi.', en: 'A triangular wooden board ABC with median AM = 15 cm and centroid hole G with distance AG marked by a question mark.' } },
-            prompt: { vi: 'Muốn treo thăng bằng tấm gỗ tam giác ABC tại trọng tâm G (minh hoạ), đo được trung tuyến AM = 15 cm. Phải khoan lỗ G trên AM cách A bao nhiêu cm?', en: 'To hang a triangular wooden board ABC balanced at its centroid G (illustrative), a carpenter measures median AM = 15 cm. How far from vertex A along AM should he drill hole G?' },
+            prompt: { vi: 'Muốn treo thăng bằng tấm gỗ tam giác ABC tại trọng tâm G (minh hoạ), đo được trung tuyến AM = 15 cm. Phải khoan lỗ G trên AM cách A bao nhiêu cm?', en: 'To hang a triangular wooden board ABC balanced at its centroid G (illustrative), you measure median AM = 15 cm. How far from vertex A along AM should you drill hole G?' },
             options: [
               { text: { vi: '10 cm', en: '10 cm' }, correct: true, feedback: { vi: 'Đúng. Trọng tâm G cách đỉnh A một khoảng bằng 2/3 độ dài trung tuyến AM: AG = (2/3) · 15 = 10 cm.', en: 'Right. Centroid G lies 2/3 of the way from vertex A along AM: AG = (2/3) · 15 = 10 cm.' } },
               { text: { vi: '7,5 cm', en: '7.5 cm' }, feedback: { vi: '7,5 cm là trung điểm của AM (chia đôi 15 : 2). Trọng tâm G nằm gần cạnh đáy hơn, cách đỉnh A bằng (2/3) · 15 = 10 cm.', en: '7.5 cm is the midpoint of AM (15 ÷ 2). Centroid G sits closer to the base, at (2/3) · 15 = 10 cm from A.' } },
@@ -808,36 +808,36 @@
   "type": "open",
   "kind": "real-world",
   "prompt": {
-   "vi": "Một công viên hình tam giác có ba con đường dọc theo ba cạnh. Muốn đặt một đài phun nước cách đều cả ba con đường, con chọn trọng tâm G hay giao điểm ba phân giác I? Vì sao?",
-   "en": "A triangular park has roads along all three sides. To place a fountain equidistant from all three roads, should you pick centroid G or incentre I? Why?"
+   "vi": "Biển báo hình tam giác đều: muốn treo cho thăng bằng và gắn đèn cách đều ba cạnh, có cần chọn hai điểm khác nhau không? Vì sao?",
+   "en": "A road sign is an equilateral triangle. To hang it balanced and to fix a lamp equally far from its three sides, do you need to pick two different points? Why?"
   },
   "points": [
    {
-    "vi": "Chọn giao điểm ba đường phân giác I, không chọn trọng tâm G.",
-    "en": "Choose the incentre I (intersection of angle bisectors), not centroid G."
+    "vi": "Không cần: ở tam giác đều, trọng tâm G trùng giao điểm I của ba phân giác.",
+    "en": "No: in an equilateral triangle the centroid G coincides with the bisector crossing I."
    },
    {
-    "vi": "Điểm nằm trên tia phân giác một góc thì cách đều hai cạnh của góc đó.",
-    "en": "Any point on an angle bisector is equidistant from the two sides of that angle."
+    "vi": "Treo thăng bằng cần trọng tâm G, gắn đèn cách đều ba cạnh cần điểm I.",
+    "en": "Hanging it balanced needs the centroid G; a lamp equally far from the three sides needs point I."
    },
    {
-    "vi": "Giao điểm I thuộc cả ba đường phân giác nên cách đều cả ba cạnh (ba con đường).",
-    "en": "Incentre I lies on all three bisectors, so it is equidistant from all three roads."
+    "vi": "Ở tam giác đều, mỗi trung tuyến cũng là phân giác, nên hai điểm là một.",
+    "en": "In an equilateral triangle each median is also a bisector, so the two points are one."
    }
   ],
   "model": {
-   "vi": "Con chọn giao điểm ba đường phân giác I. Vì mỗi điểm trên tia phân giác cách đều hai cạnh của góc đó, nên điểm I nằm trên cả ba đường phân giác sẽ cách đều cả ba cạnh tam giác, tức là cách đều ba con đường.",
-   "en": "I choose the incentre I, where the three angle bisectors meet. Since every point on an angle bisector is equidistant from both sides of the angle, I is equally far from all three sides (roads)."
+   "vi": "Không cần chọn hai điểm khác nhau. Treo cho thăng bằng cần trọng tâm G; gắn đèn cách đều ba cạnh cần giao điểm I của ba phân giác. Ở tam giác đều, mỗi trung tuyến cũng là phân giác, nên G trùng I: một điểm làm được cả hai việc.",
+   "en": "No, one point is enough. Hanging it balanced needs the centroid G; a lamp equally far from the three sides needs the bisector crossing I. In an equilateral triangle each median is also a bisector, so G and I coincide: one point does both jobs."
   },
   "explain": {
-   "vi": "Giao điểm ba đường phân giác cách đều ba cạnh, còn trọng tâm chỉ là điểm cân bằng của tam giác.",
-   "en": "The incentre is equidistant from all three sides, whereas the centroid is the balance point."
+   "vi": "Trọng tâm G và giao điểm I của ba phân giác chỉ trùng nhau khi tam giác đều.",
+   "en": "The centroid G and the bisector crossing I coincide only in an equilateral triangle."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"74,186 200,30 326,186\" fill=\"#bbf7d0\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linejoin=\"round\"/><circle cx=\"200\" cy=\"134\" r=\"20\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"200\" y=\"142\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"250\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"8\" x2=\"200\" y2=\"30\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"200,30 115,177 285,177\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"10\" stroke-linejoin=\"round\"/><line x1=\"150\" y1=\"98\" x2=\"164\" y2=\"106\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"250\" y1=\"98\" x2=\"236\" y2=\"106\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"170\" x2=\"200\" y2=\"186\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"200\" y=\"138\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"218\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">Biển tam giác đều</text><text class=\"en\" x=\"200\" y=\"239\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Equilateral sign</text></g></svg>",
    "alt": {
-    "vi": "Công viên hình tam giác viền ba con đường xám, bên trong có dấu chấm hỏi.",
-    "en": "Triangular park bordered by three gray roads with a question mark inside."
+    "vi": "Biển báo hình tam giác đều viền đỏ, ba cạnh có vạch bằng nhau, giữa biển có dấu chấm hỏi.",
+    "en": "An equilateral triangle sign with a red border, equal tick marks on its three sides and a question mark in the middle."
    }
   }
  }

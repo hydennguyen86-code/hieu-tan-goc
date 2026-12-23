@@ -81,7 +81,7 @@
     return '<circle cx="' + x + '" cy="' + (y - 6) + '" r="16" fill="#fde68a" stroke="' + ORANGE + '" stroke-width="3"/><rect x="' + (x - 8) + '" y="' + (y + 10) + '" width="16" height="12" fill="' + MUTED + '"/>';
   }
   function picMap() {
-    var s = '<rect x="100" y="12" width="200" height="58" rx="14" fill="#e0e7ff" stroke="' + BLUE + '" stroke-width="3"/>' + T(200, 38, 'Dùng dữ liệu đúng', 'Smart data decisions', { size: 20 });
+    var s = '<rect x="80" y="12" width="240" height="58" rx="14" fill="#e0e7ff" stroke="' + BLUE + '" stroke-width="3"/>' + T(200, 38, 'Dùng dữ liệu đúng', 'Smart data decisions', { size: 20 });
     var cells = [
       { t: q('Kiểm tổng 100%', 'Check 100% sum'), ic: iconPie, c: PURPLE },
       { t: q('Soi trục từ 0', 'Check zero axis'), ic: iconAxis, c: BLUE },
@@ -115,7 +115,7 @@
 
   KL.registerLesson({
     id: 'm7-data-problems',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: q('Cột cao gấp đôi có phải số liệu gấp đôi? Con kiểm số liệu vô lí, soi trục đứng của biểu đồ, rồi dùng số liệu để quyết định.',
       'Does a bar twice as tall mean double the data? Spot invalid data, check the vertical axis, then use data to decide.'),
@@ -182,14 +182,14 @@
           {
             type: 'check', question: {
               id: 'c-pie-total', type: 'mcq', kind: 'find-error',
-              prompt: q('Biểu đồ hình quạt tròn ghi sở thích học sinh: Đọc sách 35%, Thể thao 30%, Âm nhạc 25%, Vẽ 20%. Biểu đồ này có điểm nào vô lí?',
-                'A pie chart shows student hobbies: Reading 35%, Sports 30%, Music 25%, Art 20%. What is wrong with it?'),
+              prompt: q('Biểu đồ hình quạt tròn ghi sở thích học sinh: Đọc sách 30%, Thể thao 25%, Âm nhạc 20%, Vẽ 15%. Biểu đồ này có điểm nào vô lí?',
+                'A pie chart shows student hobbies: Reading 30%, Sports 25%, Music 20%, Art 15%. What is wrong with it?'),
               options: [
-                { text: q('Tổng 110%, vượt 100%', 'The total is 110%, over 100%'), correct: true, feedback: q('Đúng: 35 + 30 + 25 + 20 = 110%.', 'Right: 35 + 30 + 25 + 20 = 110%.') },
-                { text: q('Các phần trăm không bằng nhau', 'The percentages are unequal'), feedback: q('Các nhóm sở thích có thể có tỉ lệ khác nhau, miễn tổng đúng 100%.', 'Hobby groups naturally have different shares, as long as they total 100%.') },
-                { text: q('Không có điểm nào vô lí', 'Nothing is wrong with it'), feedback: q('Cộng lại ta có 35 + 30 + 25 + 20 = 110%, vượt quá 100% nên vô lí.', 'Adding gives 35 + 30 + 25 + 20 = 110%, which exceeds 100%.') }
+                { text: q('Tổng chỉ 90%, chưa đủ 100%', 'The total is only 90%, short of 100%'), correct: true, feedback: q('Đúng: 30 + 25 + 20 + 15 = 90%, còn thiếu 10%.', 'Right: 30 + 25 + 20 + 15 = 90%, 10% is missing.') },
+                { text: q('Các phần trăm không bằng nhau', 'The four percentages are not equal'), feedback: q('Các nhóm sở thích có thể có tỉ lệ khác nhau, miễn tổng đúng 100%.', 'Hobby groups can have different shares, as long as they total 100%.') },
+                { text: q('Không có điểm nào vô lí', 'Nothing is wrong with this chart'), feedback: q('Cộng lại ta có 30 + 25 + 20 + 15 = 90%, chưa đủ 100% nên vô lí.', 'Adding gives 30 + 25 + 20 + 15 = 90%, short of 100%, so it is wrong.') }
               ],
-              explain: q('Toàn bộ hình tròn ứng với 100%, nên tổng 110% cho thấy số liệu bị tính hoặc ghi sai.', 'A full circle represents 100%, so a 110% total means the data is invalid.')
+              explain: q('Toàn bộ hình tròn ứng với 100%. Tổng thiếu (90%) hay thừa (110%) đều cho thấy số liệu bị tính hoặc ghi sai.', 'A full circle represents 100%. A total that is short (90%) or over (110%) means the data were worked out or written down wrongly.')
             }
           },
           {
@@ -197,7 +197,7 @@
             items: [
               { svg: picScores(7.6), alt: q('Biểu đồ cột điểm trung bình, trục từ 7,6 đến 8: cột 7A tới 7,8, cột 7B tới 8 và cao gấp đôi cột 7A.', 'Bar chart of average marks, axis from 7.6 to 8: bar 7A reaches 7.8, bar 7B reaches 8 and is twice as tall.'),
                 text: q('Biểu đồ có trục đứng không bắt đầu từ 0 dễ phóng đại chênh lệch nhỏ thành rất lớn.', 'A bar or line chart whose vertical axis skips 0 exaggerates small differences into huge ones.') },
-              { svg: picScores(0), alt: q('Cùng số liệu 7,8 và 8, trục từ 0 đến 8: hai cột gần cao bằng nhau.', 'The same data 7.8 and 8, axis from 0 to 8: the two bars are nearly equal.'),
+              { svg: picScores(0), alt: q('Cùng số liệu 7,8 và 8, trục từ 0 đến 8: hai cột chênh nhau rất ít.', 'The same data 7.8 and 8, axis from 0 to 8: the two bars differ very little.'),
                 text: q('Vẽ lại từ 0: 7,8 và 8,0 gần bằng nhau. Trục cắt vẫn được dùng, miễn đọc số trên trục.', 'Redrawn from 0: 7.8 and 8.0 are nearly equal. A cut axis is allowed if you read its numbers.') }
             ]
           },
@@ -249,24 +249,24 @@
               'A pie chart of 40 students in 7A shows Math 40%, Lit 30%, English 25%, Other 10%. Huy says it is valid. Where is Huy wrong?'),
             figure: { svg: picSubjects(), alt: q('Biểu đồ quạt tròn bốn phần ghi 40%, 30%, 25%, 10% (vẽ minh hoạ).', 'Pie chart with four parts labelled 40%, 30%, 25%, 10% (illustration).') },
             options: [
-              { text: q('Vì 40% của 40 bạn không phải số nguyên', '40% of 40 is not a whole number'), feedback: q('40% của 40 là 16 bạn, vẫn là số nguyên. Lỗi nằm ở tổng bốn phần trăm.', '40% of 40 is 16, a whole number. The error is the total percentage.') },
+              { text: q('Vì 40% của 40 bạn không phải số nguyên', 'Because 40% of 40 is not a whole number'), feedback: q('40% của 40 là 16 bạn, vẫn là số nguyên. Lỗi nằm ở tổng bốn phần trăm.', '40% of 40 is 16, a whole number. The error is the total percentage.') },
               { text: q('Tổng bốn tỉ lệ là 105%, vượt quá 100%', 'The four shares sum to 105%, over 100%'), correct: true, feedback: q('Đúng: 40 + 30 + 25 + 10 = 105%.', 'Right: 40 + 30 + 25 + 10 = 105%.') },
-              { text: q('Vì không được có mục "Khác"', 'An "Other" group is not allowed'), feedback: q('Mục "Khác" dùng rất phổ biến để gom các môn ít người chọn.', 'An "Other" category is standard for smaller choices.') },
-              { text: q('Huy nói đúng, biểu đồ không có lỗi', 'Huy is right; there is no error'), feedback: q('40 + 30 + 25 + 10 = 105%, không bằng 100% nên biểu đồ sai.', '40 + 30 + 25 + 10 = 105%, not 100%, so the chart is invalid.') }
+              { text: q('Vì biểu đồ quạt không được có mục "Khác"', 'An "Other" group is not allowed on pies'), feedback: q('Mục "Khác" dùng rất phổ biến để gom các môn ít người chọn.', 'An "Other" category is standard for smaller choices.') },
+              { text: q('Huy nói đúng, biểu đồ này không có lỗi', 'Huy is right; the chart has no error'), feedback: q('40 + 30 + 25 + 10 = 105%, không bằng 100% nên biểu đồ sai.', '40 + 30 + 25 + 10 = 105%, not 100%, so the chart is invalid.') }
             ],
             explain: q('Tổng tỉ lệ là 40% + 30% + 25% + 10% = 105% ≠ 100%, nên số liệu biểu đồ không hợp lí.', 'The slices sum to 40 + 30 + 25 + 10 = 105% ≠ 100%, making the chart invalid.')
           },
           {
             id: 'p-axis-zero', type: 'mcq', kind: 'what-if',
-            prompt: q('Điểm trung bình 7A là 7,8 và 7B là 8,0; trục đứng từ 7,6 làm cột 7B cao gấp đôi. Nếu sửa trục từ 0, hai cột thế nào?',
-              'A bar chart compares averages 7A (7.8) and 7B (8.0) with its axis starting at 7.6, making 7B look twice as tall. If the axis starts at 0, what happens?'),
+            prompt: q('Giá vé rạp X 90 nghìn, rạp Y 95 nghìn đồng; trục đứng bắt đầu từ 85 làm cột Y cao gấp đôi cột X. Nếu vẽ trục từ 0, hai cột thế nào?',
+              'Cinema X charges 90 thousand dong and cinema Y 95 thousand; the vertical axis starts at 85, making bar Y twice as tall as bar X. If the axis is drawn from 0, what happens to the two bars?'),
             options: [
-              { text: q('Cột 7B vẫn cao gấp đôi cột 7A', 'Bar 7B still looks twice as tall'), feedback: q('Khi gốc là 0, chiều cao tỉ lệ đúng với 7,8 và 8,0 nên hai cột gần bằng nhau.', 'Starting at 0 makes heights proportional to 7.8 and 8.0, so they look nearly equal.') },
-              { text: q('Cột 7A cao hơn cột 7B', 'Bar 7A becomes taller than 7B'), feedback: q('Số liệu không đổi (7,8 < 8,0) nên cột 7B vẫn nhỉnh hơn cột 7A một chút.', 'The data stays 7.8 < 8.0, so 7B remains slightly taller.') },
-              { text: q('Hai cột gần cao bằng nhau', 'Both bars look nearly equal'), correct: true, feedback: q('Đúng: 8,0 chỉ hơn 7,8 có 0,2 điểm.', 'Right: 8.0 is only 0.2 higher than 7.8.') },
-              { text: q('Số điểm trung bình của hai lớp bị giảm xuống', 'Both class averages decrease'), feedback: q('Điểm trung bình vẫn là 7,8 và 8,0, chỉ cách hiển thị trở nên trung thực hơn.', 'The averages stay 7.8 and 8.0; only the visual display becomes honest.') }
+              { text: q('Cột Y vẫn cao gấp đôi cột X', 'Bar Y is still twice as tall as bar X'), feedback: q('Khi gốc là 0, chiều cao tỉ lệ đúng với 90 và 95 nên hai cột gần bằng nhau.', 'From 0, the heights match 90 and 95, so the bars look nearly equal.') },
+              { text: q('Cột X trở nên cao hơn cột Y', 'Bar X becomes taller than bar Y'), feedback: q('Giá vé không đổi (90 < 95) nên cột Y vẫn nhỉnh hơn cột X một chút.', 'The prices stay 90 < 95, so bar Y is still slightly taller.') },
+              { text: q('Hai cột trông gần cao bằng nhau', 'The two bars look nearly the same height'), correct: true, feedback: q('Đúng: 95 chỉ hơn 90 có 5 nghìn đồng.', 'Right: 95 is only 5 thousand dong more than 90.') },
+              { text: q('Giá vé của cả hai rạp bị giảm xuống', 'Ticket prices at both cinemas go down'), feedback: q('Giá vé vẫn là 90 và 95 nghìn đồng, chỉ cách vẽ trở nên trung thực hơn.', 'The prices stay 90 and 95 thousand dong; only the drawing becomes honest.') }
             ],
-            explain: q('Đặt trục đứng từ 0 giúp mắt nhìn đúng tỉ lệ thật: 8,0 chỉ hơn 7,8 có 0,2 điểm.', 'Starting the axis at 0 shows the true scale: 8.0 is only 0.2 higher than 7.8.')
+            explain: q('Vẽ trục đứng từ 0 thì chiều cao cột tỉ lệ đúng với giá vé: 95 chỉ hơn 90 có 5 nghìn đồng.', 'Drawing the axis from 0 makes bar heights match the prices: 95 is only 5 thousand dong more than 90.')
           },
           {
             id: 'p-question', type: 'mcq', kind: 'explain',
@@ -295,15 +295,15 @@
           },
           {
             id: 'p-negative', type: 'mcq', kind: 'find-error',
-            prompt: q('Bảng ghi số lượt mượn sách ở thư viện trường: Thứ Hai 45, Thứ Ba 52, Thứ Tư −10, Thứ Năm 48. Giá trị nào vô lí?',
-              'Library book loans: Monday 45, Tuesday 52, Wednesday −10, Thursday 48. Which value is invalid?'),
+            prompt: q('Số bạn đi học muộn: Thứ Hai 3, Thứ Ba 0, Thứ Tư 2,5, Thứ Năm 4. Số nào vô lí?',
+              'Students late for school: Monday 3, Tuesday 0, Wednesday 2.5, Thursday 4. Which number is impossible?'),
             options: [
-              { text: q('45, vì thấp hơn 52', '45, because it is below 52'), feedback: q('45 lượt mượn trong một ngày là hoàn toàn bình thường.', '45 book loans in a day is completely normal.') },
-              { text: q('52, vì lớn nhất bảng', '52, because it is the highest'), feedback: q('52 lượt mượn hợp lí với một thư viện trường học.', '52 loans is reasonable for a school library.') },
-              { text: q('−10, vì không thể âm', '−10, since it cannot be negative'), correct: true, feedback: q('Đúng: số đếm luôn lớn hơn hoặc bằng 0.', 'Right: a count is always 0 or more.') },
-              { text: q('48, vì gần bằng 45', '48, because it is close to 45'), feedback: q('48 lượt mượn là số tự nhiên hợp lí, còn −10 mới vô lí.', '48 is a valid whole number; −10 is impossible.') }
+              { text: q('3, vì không chia hết cho 2', '3, because it is not divisible by 2'), feedback: q('Số bạn không cần chia hết cho 2: 3 bạn đi muộn là hợp lí.', 'A number of students need not divide by 2: 3 late students is fine.') },
+              { text: q('0, vì ngày nào cũng phải có bạn muộn', '0, because someone must be late every day'), feedback: q('Có ngày không bạn nào đi muộn, nên 0 là hợp lí.', 'Some days nobody is late, so 0 is fine.') },
+              { text: q('2,5, vì không thể có nửa bạn', '2.5, because there cannot be half a student'), correct: true, feedback: q('Đúng: số bạn là số đếm nên phải là số tự nhiên.', 'Right: a number of students is a count, so it must be a whole number.') },
+              { text: q('4, vì lớn hơn các ngày khác', '4, because it is bigger than the other days'), feedback: q('Ngày có nhiều bạn muộn hơn vẫn có thể xảy ra, 4 bạn là hợp lí.', 'One day can have more late students; 4 is fine.') }
             ],
-            explain: q('Số lượt mượn sách là số đếm (lớn hơn hoặc bằng 0), nên giá trị −10 là vô lí.', 'Counts of borrowed books must be 0 or greater, so −10 is invalid.')
+            explain: q('Số bạn đi muộn là số đếm nên phải là số tự nhiên: 0, 3, 4 đều được, còn 2,5 bạn là vô lí.', 'The number of late students is a count, so it must be a whole number: 0, 3 and 4 are fine, but 2.5 students is impossible.')
           },
           {
             id: 'p-connect', type: 'mcq', kind: 'connect',
@@ -321,14 +321,14 @@
           },
           {
             id: 'p-electric', type: 'mcq', kind: 'what-if',
-            prompt: q('Lượng điện nhà em từ Tháng 3 đến Tháng 6 là 180, 210, 260, 310 kWh. Nếu Tháng 7 vẫn nóng, gia đình nên dự đoán điều gì?',
+            prompt: q('Lượng điện nhà em từ Tháng 3 đến Tháng 6 là 180, 210, 260, 310 kWh. Nếu Tháng 7 vẫn nóng, gia đình nên rút ra điều gì?',
               'Home electricity use (kWh): March 180, April 210, May 260, June 310. If July stays hot, what should the family conclude?'),
             figure: { svg: picPower(), alt: q('Biểu đồ đoạn thẳng, trục đứng từ 0 đến 350: T3 180, T4 210, T5 260, T6 310, đường đi lên.', 'Line chart, vertical axis 0 to 350: March 180, April 210, May 260, June 310, rising.') },
             options: [
-              { text: q('Tiền điện tháng 7 chắc chắn giảm mạnh', 'July\'s bill will surely drop sharply'), feedback: q('Biểu đồ đang tăng đều từ 180 lên 310 kWh, nên tháng 7 nắng nóng khó mà giảm mạnh.', 'Usage rose steadily from 180 to 310 kWh, so hot July will not drop sharply.') },
-              { text: q('Điện tăng đều, cần dùng thiết bị làm mát tiết kiệm', 'Usage rises steadily, so save energy on cooling'), correct: true, feedback: q('Đúng: 180 → 210 → 260 → 310 kWh, tăng liên tục.', 'Right: 180 → 210 → 260 → 310 kWh, rising every month.') },
-              { text: q('Tháng 3 dùng nhiều điện nhất năm', 'March used the most power'), feedback: q('Tháng 3 dùng ít nhất trong bốn tháng (180 kWh), Tháng 6 cao nhất (310 kWh).', 'March was lowest (180 kWh), while June was highest (310 kWh).') },
-              { text: q('Không đọc được xu hướng nào từ biểu đồ', 'No trend can be seen'), feedback: q('Đường nối bốn tháng đi lên liên tục, cho thấy xu hướng tăng rất rõ.', 'The line climbs steadily across all four months, showing a clear upward trend.') }
+              { text: q('Tiền điện tháng 7 chắc chắn sẽ giảm rất mạnh', 'July electricity bill will surely drop sharply'), feedback: q('Biểu đồ đang tăng đều từ 180 lên 310 kWh, nên tháng 7 nắng nóng khó mà giảm mạnh.', 'Usage rose steadily from 180 to 310 kWh, so hot July will not drop sharply.') },
+              { text: q('Điện tăng đều, cần dùng máy làm mát tiết kiệm', 'Usage keeps rising, so use efficient cooling'), correct: true, feedback: q('Đúng: 180 → 210 → 260 → 310 kWh, tăng liên tục.', 'Right: 180 → 210 → 260 → 310 kWh, rising every month.') },
+              { text: q('Tháng 3 là tháng dùng nhiều điện nhất trong năm', 'March used the highest electricity of the year'), feedback: q('Tháng 3 dùng ít nhất trong bốn tháng (180 kWh), Tháng 6 cao nhất (310 kWh).', 'March was lowest (180 kWh), while June was highest (310 kWh).') },
+              { text: q('Không thể đọc được xu hướng nào từ biểu đồ này', 'No clear trend can be read from this chart'), feedback: q('Đường nối bốn tháng đi lên liên tục, cho thấy xu hướng tăng rất rõ.', 'The line climbs steadily across all four months, showing a clear upward trend.') }
             ],
             explain: q('Lượng điện tăng liên tục qua bốn tháng (180 → 210 → 260 → 310 kWh), nên gia đình cần dùng điện tiết kiệm hơn vào tháng 7.', 'Usage climbed steadily from 180 to 310 kWh, signaling the need to save energy in July.')
           }
@@ -346,9 +346,9 @@
               'An ad compares battery health: Phone A 95%, Phone B 98%, with the axis starting at 94% so B looks 4 times taller. Which is right?'),
             figure: { svg: picBattery(), alt: q('Biểu đồ cột trục đứng từ 94% đến 99%: cột A chạm 95%, cột B chạm 98%.', 'Bar chart, vertical axis 94% to 99%: bar A reaches 95%, bar B reaches 98%.') },
             options: [
-              { text: q('Pin máy B bền gấp 4 lần máy A', 'Phone B battery is 4 times better'), feedback: q('98% chỉ hơn 95% đúng 3%, hoàn toàn không phải gấp 4 lần.', '98% is only 3% higher than 95%, nowhere near 4 times better.') },
-              { text: q('Biểu đồ gây hiểu lầm, hai máy chỉ chênh nhau 3%', 'The chart misleads; the real gap is only 3%'), correct: true, feedback: q('Đúng: 98 − 95 = 3%.', 'Right: 98 − 95 = 3%.') },
-              { text: q('Máy A có pin bền hơn máy B', 'Phone A has better battery than B'), feedback: q('Máy B (98%) vẫn nhỉnh hơn Máy A (95%) là 3%.', 'Phone B (98%) is still 3% higher than Phone A (95%).') }
+              { text: q('Pin máy B bền gấp 4 lần so với pin máy A', 'Phone B battery lasts four times longer'), feedback: q('98% chỉ hơn 95% đúng 3%, hoàn toàn không phải gấp 4 lần.', '98% is only 3% higher than 95%, nowhere near 4 times better.') },
+              { text: q('Biểu đồ gây hiểu lầm, chỉ chênh nhau 3%', 'The chart misleads; the real gap is 3%'), correct: true, feedback: q('Đúng: 98 − 95 = 3%.', 'Right: 98 − 95 = 3%.') },
+              { text: q('Pin máy A có độ bền cao hơn pin máy B', "Phone A's battery is healthier than phone B's"), feedback: q('Máy B (98%) vẫn nhỉnh hơn Máy A (95%) là 3%.', 'Phone B (98%) is still 3% higher than Phone A (95%).') }
             ],
             explain: q('Cắt trục đứng từ 94% làm chênh lệch 3% trông như gấp 4 lần. Cần luôn đọc số liệu thật.', 'Starting the axis at 94% exaggerates a 3% gap into a 4-to-1 bar height.')
           },
@@ -357,10 +357,10 @@
             prompt: q('Quán nước ép bán trong tuần: Cam 120 ly, Ổi 95 ly, Dưa hấu 150 ly, Táo 40 ly. Tuần tới chủ quán nên nhập loại quả nào nhiều nhất?',
               'Weekly juice sales: Orange 120, Guava 95, Watermelon 150, Apple 40. Which fruit should the shop stock most next week?'),
             options: [
-              { text: q('Táo, vì còn ít nhất', 'Apples, since it sold least'), feedback: q('Táo chỉ bán 40 ly, ít khách mua nhất nên nhập nhiều dễ bị ế.', 'Apple sold only 40 cups, the lowest, so stocking most risks waste.') },
-              { text: q('Cam, vì đứng đầu danh sách', 'Oranges, since it is listed first'), feedback: q('Cam bán 120 ly, vẫn ít hơn Dưa hấu (150 ly).', 'Orange sold 120 cups, fewer than Watermelon\'s 150.') },
-              { text: q('Dưa hấu, vì bán chạy nhất với 150 ly', 'Watermelon, since it sold best at 150 cups'), correct: true, feedback: q('Đúng: 150 là số lớn nhất trong bảng.', 'Right: 150 is the biggest number in the table.') },
-              { text: q('Nhập cả bốn loại bằng nhau', 'Stock all four equally'), feedback: q('Sức mua khác nhau rõ rệt (150 so với 40), nên nhập theo số bán sẽ hợp lí hơn.', 'Demand varies sharply (150 vs 40), so stocking by sales data is smarter.') }
+              { text: q('Táo, vì tuần vừa qua bán được ít nhất', 'Apples, since it sold the fewest cups'), feedback: q('Táo chỉ bán 40 ly, ít khách mua nhất nên nhập nhiều dễ bị ế.', 'Apple sold only 40 cups, the lowest, so stocking most risks waste.') },
+              { text: q('Cam, vì loại quả này đứng đầu bảng', 'Oranges, since it is listed first here'), feedback: q('Cam bán 120 ly, vẫn ít hơn Dưa hấu (150 ly).', 'Orange sold 120 cups, fewer than Watermelon\'s 150.') },
+              { text: q('Dưa hấu, vì bán chạy nhất với 150 ly', 'Watermelon, since it sold best at 150'), correct: true, feedback: q('Đúng: 150 là số lớn nhất trong bảng.', 'Right: 150 is the biggest number in the table.') },
+              { text: q('Nhập số lượng cả bốn loại bằng nhau', 'Stock all four fruits in equal amounts'), feedback: q('Sức mua khác nhau rõ rệt (150 so với 40), nên nhập theo số bán sẽ hợp lí hơn.', 'Demand varies sharply (150 vs 40), so stocking by sales data is smarter.') }
             ],
             explain: q('Dưa hấu bán nhiều nhất (150 ly), nên dựa vào dữ liệu tuần qua chủ quán nên ưu tiên nhập dưa hấu nhiều nhất.', 'Watermelon had the highest sales (150 cups), supporting stocking it most.')
           },
@@ -369,9 +369,9 @@
             prompt: q('Hỏi ý kiến toàn trường về giờ mở thư viện nhưng chỉ hỏi 20 bạn câu lạc bộ Đọc sách. Vì sao mẫu chưa đại diện?',
               'To survey the whole school on library hours, a team only asks 20 Reading Club members. Why is this not representative?'),
             options: [
-              { text: q('Chỉ hỏi nhóm vốn thích đọc sách nên ý kiến bị lệch', 'Asking only avid readers biases the results'), correct: true, feedback: q('Đúng: một câu lạc bộ có sở thích riêng không nói thay cả trường.', 'Right: one club with its own taste cannot speak for the whole school.') },
-              { text: q('Vì 20 bạn đều không biết đọc sách', 'Those 20 students cannot read'), feedback: q('Các bạn câu lạc bộ Đọc sách rất thích đọc, nên ý kiến của họ không phản ánh đủ mọi học sinh khác.', 'Reading Club members love reading, so their views do not reflect everyone else.') },
-              { text: q('Vì chỉ được hỏi thầy cô, không hỏi học sinh', 'Only teachers should be asked'), feedback: q('Mục tiêu là hỏi ý kiến học sinh, chỉ cần chọn ngẫu nhiên nhiều bạn ở các lớp khác nhau.', 'Students are the right target; they just need to be sampled across all classes.') }
+              { text: q('Vì chỉ hỏi nhóm thích đọc sách nên kết quả bị lệch', 'Only keen readers were asked, so it is skewed'), correct: true, feedback: q('Đúng: một câu lạc bộ có sở thích riêng không nói thay cả trường.', 'Right: one club with its own taste cannot speak for the whole school.') },
+              { text: q('Vì 20 bạn trong câu lạc bộ không biết đọc sách', 'Those twenty club students cannot read'), feedback: q('Các bạn câu lạc bộ Đọc sách rất thích đọc, nên ý kiến của họ không phản ánh đủ mọi học sinh khác.', 'Reading Club members love reading, so their views do not reflect everyone else.') },
+              { text: q('Vì chỉ được hỏi thầy cô, không được hỏi học sinh', 'Only school teachers should be surveyed'), feedback: q('Mục tiêu là hỏi ý kiến học sinh, chỉ cần chọn ngẫu nhiên nhiều bạn ở các lớp khác nhau.', 'Students are the right target; they just need to be sampled across all classes.') }
             ],
             explain: q('Mẫu khảo sát phải đại diện cho nhiều nhóm học sinh khác nhau, không chỉ lấy một câu lạc bộ có sở thích riêng.', 'A representative sample must include students from diverse groups, not just one club.')
           }
@@ -395,14 +395,14 @@
 (function (root) { root.KL.extendLesson("m7-data-problems", {
  "figures": {
   "p-axis-zero": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><line x1=\"68\" y1=\"172\" x2=\"68\" y2=\"31\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"68,24 71.2,31 64.9,31\" fill=\"#1e293b\"/><line x1=\"68\" y1=\"172\" x2=\"269\" y2=\"172\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"276,172 269,175.2 269,168.9\" fill=\"#1e293b\"/><rect x=\"106\" y=\"112\" width=\"52\" height=\"60\" rx=\"4\" fill=\"#3b82f6\"/><rect x=\"190\" y=\"52\" width=\"52\" height=\"120\" rx=\"4\" fill=\"#ea580c\"/><text x=\"132\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">7,8</text><text x=\"216\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">8,0</text><text x=\"132\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7A</text><text x=\"216\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">7B</text><circle cx=\"68\" cy=\"172\" r=\"6\" fill=\"#dc2626\"/><text x=\"36\" y=\"179\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">7,6</text><line x1=\"278\" y1=\"146\" x2=\"88.9\" y2=\"169.1\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><polygon points=\"82,170 88.5,166 89.4,172.2\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"122\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Gốc 7,6?</text><text class=\"en\" x=\"330\" y=\"144\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Base 7.6?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 290\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"290\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#1e293b\">Giá vé (nghìn đồng)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" y=\"51\" font-size=\"16\" font-weight=\"800\" fill=\"#1e293b\">Ticket price (thousand dong)</text></g><text class=\"tick\" data-v=\"85\" x=\"74\" text-anchor=\"end\" y=\"221\" font-size=\"20\" font-weight=\"700\" fill=\"#64748b\">85</text><path d=\"M84,159 H372\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><text class=\"tick\" data-v=\"90\" x=\"74\" text-anchor=\"end\" y=\"166\" font-size=\"20\" font-weight=\"700\" fill=\"#64748b\">90</text><path d=\"M84,104 H372\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><text class=\"tick\" data-v=\"95\" x=\"74\" text-anchor=\"end\" y=\"111\" font-size=\"20\" font-weight=\"700\" fill=\"#64748b\">95</text><path d=\"M84,90 V214 H372\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect class=\"bar\" data-v=\"90\" data-from=\"85\" x=\"121\" y=\"159\" width=\"70\" height=\"55\" rx=\"5\" fill=\"#2563eb\"/><text x=\"156\" text-anchor=\"middle\" y=\"149\" font-size=\"20\" font-weight=\"800\" fill=\"#1e293b\">90</text><g class=\"bi-svg\"><text class=\"vi\" x=\"156\" text-anchor=\"middle\" y=\"242\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Rạp X</text><text class=\"en\" x=\"156\" text-anchor=\"middle\" y=\"261\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cinema X</text></g><rect class=\"bar\" data-v=\"95\" data-from=\"85\" x=\"265\" y=\"104\" width=\"70\" height=\"110\" rx=\"5\" fill=\"#16a34a\"/><text x=\"300\" text-anchor=\"middle\" y=\"94\" font-size=\"20\" font-weight=\"800\" fill=\"#1e293b\">95</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" text-anchor=\"middle\" y=\"242\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Rạp Y</text><text class=\"en\" x=\"300\" text-anchor=\"middle\" y=\"261\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cinema Y</text></g></svg>",
    "alt": {
-    "vi": "Biểu đồ cột trục đứng bắt đầu từ 7,6 làm cột 7B cao gấp đôi cột 7A.",
-    "en": "Bar chart starting vertical axis at 7.6 making class 7B look twice as tall as 7A."
+    "vi": "Biểu đồ cột giá vé, trục đứng từ 85 đến 95: cột Rạp X tới 90, cột Rạp Y tới 95 và trông cao gấp đôi cột X.",
+    "en": "Ticket price bar chart, vertical axis from 85 to 95: bar Cinema X reaches 90, bar Cinema Y reaches 95 and looks twice as tall as X."
    }
   },
   "a-juice": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"44\" y1=\"160\" x2=\"44\" y2=\"27\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"44,20 47.2,27 40.9,27\" fill=\"#475569\"/><line x1=\"44\" y1=\"160\" x2=\"375\" y2=\"160\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"382,160 375,163.2 375,156.9\" fill=\"#475569\"/><rect x=\"68\" y=\"68\" width=\"46\" height=\"92\" rx=\"4\" fill=\"#fb923c\"/><rect x=\"148\" y=\"88\" width=\"46\" height=\"72\" rx=\"4\" fill=\"#34d399\"/><rect x=\"228\" y=\"44\" width=\"46\" height=\"116\" rx=\"4\" fill=\"#f87171\"/><rect x=\"308\" y=\"128\" width=\"46\" height=\"32\" rx=\"4\" fill=\"#a3e635\"/><text x=\"91\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">120</text><text x=\"171\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">95</text><text x=\"251\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">150</text><text x=\"331\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#4d7c0f\">40</text><g class=\"bi-svg\"><text class=\"vi\" x=\"91\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Cam</text><text class=\"en\" x=\"91\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Orange</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"171\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Ổi</text><text class=\"en\" x=\"171\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Guava</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"251\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Dưa</text><text class=\"en\" x=\"251\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Melon</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Táo</text><text class=\"en\" x=\"331\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Apple</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"44\" y1=\"160\" x2=\"44\" y2=\"27\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"44,20 47.2,27 40.9,27\" fill=\"#475569\"/><line x1=\"44\" y1=\"160\" x2=\"375\" y2=\"160\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"382,160 375,163.2 375,156.9\" fill=\"#475569\"/><rect x=\"68\" y=\"68\" width=\"46\" height=\"92\" rx=\"4\" fill=\"#fb923c\"/><rect x=\"148\" y=\"88\" width=\"46\" height=\"72\" rx=\"4\" fill=\"#34d399\"/><rect x=\"228\" y=\"44\" width=\"46\" height=\"116\" rx=\"4\" fill=\"#f87171\"/><rect x=\"308\" y=\"128\" width=\"46\" height=\"32\" rx=\"4\" fill=\"#a3e635\"/><text x=\"91\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">120</text><text x=\"171\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">95</text><text x=\"251\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">150</text><text x=\"331\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#4d7c0f\">40</text><g class=\"bi-svg\"><text class=\"vi\" x=\"91\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Cam</text><text class=\"en\" x=\"91\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Orange</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"171\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Ổi</text><text class=\"en\" x=\"171\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Guava</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"251\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Dưa</text><text class=\"en\" x=\"251\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Melon</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1e293b\">Táo</text><text class=\"en\" x=\"331\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Apple</text></g></svg>",
    "alt": {
     "vi": "Biểu đồ cột số ly nước ép: Cam 120, Ổi 95, Dưa hấu 150, Táo 40.",
     "en": "Bar chart of juice cups sold: Orange 120, Guava 95, Watermelon 150, Apple 40."
@@ -411,28 +411,28 @@
  },
  "cards": {
   "r-pie": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><path d=\"M104,110 L104,38 A72,72 0 0 1 146.3,168.2 Z\" fill=\"#3b82f6\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M104,110 L146.3,168.2 A72,72 0 0 1 32,110 Z\" fill=\"#059669\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M104,110 L32,110 A72,72 0 0 1 104,38 Z\" fill=\"#fb923c\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"136\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">40%</text><text x=\"82\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">35%</text><text x=\"78\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">30%</text><rect x=\"196\" y=\"34\" width=\"188\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">40+35+30 = 105%</text><text x=\"290\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">≠ 100%</text><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng phải 100%</text><text class=\"en\" x=\"290\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Must sum 100%</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><path d=\"M104,110 L104,38 A72,72 0 0 1 146.3,168.2 Z\" fill=\"#3b82f6\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M104,110 L146.3,168.2 A72,72 0 0 1 32,110 Z\" fill=\"#059669\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M104,110 L32,110 A72,72 0 0 1 104,38 Z\" fill=\"#fb923c\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"136\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">40%</text><text x=\"82\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">35%</text><text x=\"78\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">30%</text><rect x=\"196\" y=\"34\" width=\"188\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">40+35+30 = 105%</text><text x=\"290\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#dc2626\">≠ 100%</text><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng phải 100%</text><text class=\"en\" x=\"290\" y=\"163\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Must sum 100%</text></g></svg>",
    "alt": {
     "vi": "Biểu đồ quạt tròn ba phần 40%, 35%, 30% kèm khung cảnh báo tổng 105% khác 100%.",
     "en": "Pie chart with 40%, 35%, 30% slices beside a red warning that total is 105%."
    }
   },
   "r-axis": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"36\" y1=\"148\" x2=\"176\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"36\" y1=\"148\" x2=\"36\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"58\" y=\"102\" width=\"38\" height=\"46\" fill=\"#3b82f6\"/><rect x=\"114\" y=\"56\" width=\"38\" height=\"92\" fill=\"#ea580c\"/><text x=\"20\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">7,6</text><text x=\"166\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">✕</text><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Gốc cắt bớt</text><text class=\"en\" x=\"104\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Cut baseline</text></g><line x1=\"236\" y1=\"148\" x2=\"376\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"236\" y1=\"148\" x2=\"236\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"258\" y=\"64\" width=\"38\" height=\"84\" fill=\"#3b82f6\"/><rect x=\"314\" y=\"60\" width=\"38\" height=\"88\" fill=\"#ea580c\"/><text x=\"222\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">0</text><text x=\"366\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">✓</text><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Gốc từ 0</text><text class=\"en\" x=\"304\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Zero baseline</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><line x1=\"36\" y1=\"148\" x2=\"176\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"36\" y1=\"148\" x2=\"36\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"58\" y=\"102\" width=\"38\" height=\"46\" fill=\"#3b82f6\"/><rect x=\"114\" y=\"56\" width=\"38\" height=\"92\" fill=\"#ea580c\"/><text x=\"20\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">7,6</text><text x=\"166\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">✕</text><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Gốc cắt bớt</text><text class=\"en\" x=\"104\" y=\"195\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Cut baseline</text></g><line x1=\"236\" y1=\"148\" x2=\"376\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"236\" y1=\"148\" x2=\"236\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"258\" y=\"64\" width=\"38\" height=\"84\" fill=\"#3b82f6\"/><rect x=\"314\" y=\"60\" width=\"38\" height=\"88\" fill=\"#ea580c\"/><text x=\"222\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">0</text><text x=\"366\" y=\"56\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#059669\">✓</text><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Gốc từ 0</text><text class=\"en\" x=\"304\" y=\"195\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Zero baseline</text></g></svg>",
    "alt": {
     "vi": "So sánh biểu đồ cột cắt gốc 7,6 gây hiểu lầm với biểu đồ gốc từ 0 trung thực.",
     "en": "Comparison of a misleading chart starting at 7.6 versus an honest chart starting at 0."
    }
   },
   "r-count": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"26\" y=\"28\" width=\"348\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"113\" y1=\"28\" x2=\"113\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"200\" y1=\"28\" x2=\"200\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"287\" y1=\"28\" x2=\"287\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"70\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">45</text><text x=\"156\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">52</text><circle cx=\"244\" cy=\"76\" r=\"28\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"244\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">−10</text><text x=\"330\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">38</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Số lượt không thể âm</text><text class=\"en\" x=\"200\" y=\"183\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Counts cannot be negative</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"26\" y=\"28\" width=\"348\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"113\" y1=\"28\" x2=\"113\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"200\" y1=\"28\" x2=\"200\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"287\" y1=\"28\" x2=\"287\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"70\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">45</text><text x=\"156\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">52</text><circle cx=\"244\" cy=\"76\" r=\"28\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"244\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">−10</text><text x=\"330\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">48</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Số lượt không thể âm</text><text class=\"en\" x=\"200\" y=\"183\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Counts cannot be negative</text></g></svg>",
    "alt": {
-    "vi": "Bảng số lượt mượn sách gồm 45, 52, âm 10 khoanh đỏ và 38.",
-    "en": "Book borrowing table showing 45, 52, minus 10 circled in red, and 38."
+    "vi": "Bảng số lượt mượn sách gồm 45, 52, âm 10 khoanh đỏ và 48.",
+    "en": "Book borrowing table showing 45, 52, minus 10 circled in red, and 48."
    }
   },
   "r-sample": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><circle cx=\"116\" cy=\"96\" r=\"66\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2.5\"/><circle cx=\"92\" cy=\"74\" r=\"10\" fill=\"#2563eb\"/><circle cx=\"136\" cy=\"72\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"114\" cy=\"100\" r=\"10\" fill=\"#059669\"/><circle cx=\"88\" cy=\"118\" r=\"10\" fill=\"#7c3aed\"/><circle cx=\"142\" cy=\"118\" r=\"10\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"116\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Cần đại diện</text><text class=\"en\" x=\"116\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Representative</text></g><circle cx=\"296\" cy=\"96\" r=\"50\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"280\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"312\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"296\" cy=\"112\" r=\"10\" fill=\"#ea580c\"/><line x1=\"258\" y1=\"58\" x2=\"334\" y2=\"134\" stroke=\"#dc2626\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Mẫu lệch</text><text class=\"en\" x=\"296\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Biased sample</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><circle cx=\"116\" cy=\"96\" r=\"66\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2.5\"/><circle cx=\"92\" cy=\"74\" r=\"10\" fill=\"#2563eb\"/><circle cx=\"136\" cy=\"72\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"114\" cy=\"100\" r=\"10\" fill=\"#059669\"/><circle cx=\"88\" cy=\"118\" r=\"10\" fill=\"#7c3aed\"/><circle cx=\"142\" cy=\"118\" r=\"10\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"116\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Cần đại diện</text><text class=\"en\" x=\"116\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Representative</text></g><circle cx=\"296\" cy=\"96\" r=\"50\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"280\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"312\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"296\" cy=\"112\" r=\"10\" fill=\"#ea580c\"/><line x1=\"258\" y1=\"58\" x2=\"334\" y2=\"134\" stroke=\"#dc2626\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Mẫu lệch</text><text class=\"en\" x=\"296\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Biased sample</text></g></svg>",
    "alt": {
     "vi": "Vòng tròn toàn trường nhiều màu so với vòng tròn mẫu lệch chỉ một màu bị gạch chéo.",
     "en": "Multicolored school population circle beside a biased single-color sample crossed out."
@@ -587,7 +587,7 @@
      {
       "text": {
        "vi": "Vẽ biểu đồ đúng gốc 0",
-       "en": "Make a table or zero-based chart"
+       "en": "Draw a chart with a zero baseline"
       },
       "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"40\" y1=\"112\" x2=\"176\" y2=\"112\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"40\" y1=\"112\" x2=\"40\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"58\" y=\"64\" width=\"26\" height=\"48\" fill=\"#3b82f6\"/><rect x=\"96\" y=\"36\" width=\"26\" height=\"76\" fill=\"#475569\"/><rect x=\"134\" y=\"80\" width=\"26\" height=\"32\" fill=\"#fb923c\"/><text x=\"24\" y=\"116\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">0</text></svg>",
       "alt": {
@@ -619,36 +619,36 @@
   "type": "open",
   "kind": "find-error",
   "prompt": {
-   "vi": "Một quảng cáo vẽ cột pin điện thoại A (10 giờ) cao gấp 3 lần cột pin B (8 giờ) vì trục đứng bắt đầu từ 7 giờ. Biểu đồ này gây hiểu lầm ở đâu? Sửa lại thế nào?",
-   "en": "An ad draws phone A battery (10 h) 3 times taller than phone B (8 h) by starting the y-axis at 7 h. How is it misleading, and how should it be fixed?"
+   "vi": "Bài báo vẽ biểu đồ quạt 'Học sinh thích môn gì': Toán 40%, Văn 30%, Anh 20%, Khác 5%, chỉ hỏi 12 bạn trong đội bóng. Chỉ ra hai lỗi và cách sửa.",
+   "en": "A news article draws a pie chart 'Favourite subject': Maths 40%, Literature 30%, English 20%, Other 5%, after asking only 12 players on the football team. Name two errors and how to fix them."
   },
   "points": [
    {
-    "vi": "Thực tế 10 giờ chỉ hơn 8 giờ có 2 giờ (25%), không hề gấp 3 lần",
-    "en": "In reality 10 h is only 2 h more than 8 h, not 3 times"
+    "vi": "Lỗi 1: 40 + 30 + 20 + 5 = 95%, chưa đủ 100%, nên số liệu bị thiếu hoặc ghi sai",
+    "en": "Error 1: 40 + 30 + 20 + 5 = 95%, short of 100%, so data is missing or wrong"
    },
    {
-    "vi": "Cắt trục đứng từ 7 giờ phóng đại phần chênh lệch nên người xem bị lừa mắt",
-    "en": "Starting the axis at 7 h exaggerates the gap and misleads viewers"
+    "vi": "Lỗi 2: chỉ hỏi 12 bạn đội bóng nên mẫu lệch, không đại diện cho cả trường",
+    "en": "Error 2: asking only 12 football players is a biased sample, not the whole school"
    },
    {
-    "vi": "Cần vẽ lại trục đứng bắt đầu từ 0 giờ để độ cao cột tỉ lệ đúng với số giờ",
-    "en": "Redraw the vertical axis starting at 0 h so bar heights match true values"
+    "vi": "Sửa: kiểm lại số liệu cho tổng đúng 100% và hỏi nhiều bạn ở nhiều lớp khác nhau",
+    "en": "Fix: recheck the numbers so they total 100%, and ask many students from many classes"
    }
   ],
   "model": {
-   "vi": "Biểu đồ gây hiểu lầm vì cắt trục đứng từ 7 giờ làm cột 10 giờ trông gấp 3 lần cột 8 giờ, trong khi thực tế chỉ hơn 2 giờ. Cần sửa lại trục đứng bắt đầu từ 0 giờ.",
-   "en": "The chart misleads because starting at 7 h makes 10 h look 3 times taller than 8 h, though it is only 2 h more. Fix it by starting the vertical axis at 0 h."
+   "vi": "Lỗi 1: 40 + 30 + 20 + 5 = 95%, chưa đủ 100%. Lỗi 2: chỉ hỏi 12 bạn đội bóng nên mẫu lệch, không nói thay cả trường. Cách sửa: kiểm lại số liệu cho tổng đúng 100%, rồi chọn ngẫu nhiên nhiều bạn ở nhiều lớp để hỏi.",
+   "en": "Error 1: 40 + 30 + 20 + 5 = 95%, short of 100%. Error 2: asking only 12 football players gives a biased sample that cannot speak for the whole school. Fix: recheck the data so it totals 100%, then randomly ask many students from many classes."
   },
   "explain": {
-   "vi": "Biểu đồ cột phải có trục số bắt đầu từ 0 để mắt người so sánh đúng tỉ lệ giữa các số liệu.",
-   "en": "Bar charts must start their numerical axis at 0 so viewers compare ratios fairly."
+   "vi": "Biểu đồ quạt tròn phải có tổng đúng 100%, và số liệu phải lấy từ một mẫu đại diện.",
+   "en": "A pie chart must total exactly 100%, and its data must come from a representative sample."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><line x1=\"72\" y1=\"166\" x2=\"72\" y2=\"29\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"72,22 75.2,29 68.9,29\" fill=\"#1e293b\"/><line x1=\"72\" y1=\"166\" x2=\"269\" y2=\"166\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"276,166 269,169.2 269,162.9\" fill=\"#1e293b\"/><rect x=\"110\" y=\"48\" width=\"52\" height=\"118\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"194\" y=\"126\" width=\"52\" height=\"40\" rx=\"4\" fill=\"#ea580c\"/><text x=\"136\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">10 h</text><text x=\"220\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">8 h</text><text x=\"136\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"220\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><circle cx=\"72\" cy=\"166\" r=\"6\" fill=\"#dc2626\"/><text x=\"38\" y=\"173\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">7 h</text><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Gốc 7 giờ</text><text class=\"en\" x=\"332\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Starts 7 h</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"250\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" y=\"30\" font-size=\"20\" font-weight=\"800\" fill=\"#1e293b\">Học sinh thích môn gì</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" y=\"51\" font-size=\"16\" font-weight=\"800\" fill=\"#1e293b\">Favourite subject</text></g><circle cx=\"104\" cy=\"146\" r=\"82\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><path class=\"slice\" data-pct=\"40\" data-deg=\"151.58\" data-from=\"0\" d=\"M104,146 L104,64 A82,82 0 0 1 143.03,218.12 Z\" fill=\"#2563eb\" stroke=\"#f8fafc\" stroke-width=\"3\"/><path class=\"slice\" data-pct=\"30\" data-deg=\"113.68\" data-from=\"151.58\" d=\"M104,146 L143.03,218.12 A82,82 0 0 1 22.28,152.78 Z\" fill=\"#16a34a\" stroke=\"#f8fafc\" stroke-width=\"3\"/><path class=\"slice\" data-pct=\"20\" data-deg=\"75.79\" data-from=\"265.26\" d=\"M104,146 L22.28,152.78 A82,82 0 0 1 77.37,68.44 Z\" fill=\"#ea580c\" stroke=\"#f8fafc\" stroke-width=\"3\"/><path class=\"slice\" data-pct=\"5\" data-deg=\"18.95\" data-from=\"341.05\" d=\"M104,146 L77.37,68.44 A82,82 0 0 1 104,64 Z\" fill=\"#7c3aed\" stroke=\"#f8fafc\" stroke-width=\"3\"/><text x=\"153.28\" text-anchor=\"middle\" y=\"140.52\" font-size=\"18\" font-weight=\"800\" fill=\"#ffffff\">40%</text><text x=\"79.8\" text-anchor=\"middle\" y=\"197.71\" font-size=\"18\" font-weight=\"800\" fill=\"#ffffff\">30%</text><text x=\"61.44\" text-anchor=\"middle\" y=\"125.2\" font-size=\"18\" font-weight=\"800\" fill=\"#ffffff\">20%</text><rect x=\"206\" y=\"60\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" text-anchor=\"start\" y=\"76\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Toán 40%</text><text class=\"en\" x=\"232\" text-anchor=\"start\" y=\"95\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Maths 40%</text></g><rect x=\"206\" y=\"100\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" text-anchor=\"start\" y=\"116\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Văn 30%</text><text class=\"en\" x=\"232\" text-anchor=\"start\" y=\"135\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Literature 30%</text></g><rect x=\"206\" y=\"140\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" text-anchor=\"start\" y=\"156\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Anh 20%</text><text class=\"en\" x=\"232\" text-anchor=\"start\" y=\"175\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">English 20%</text></g><rect x=\"206\" y=\"180\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#7c3aed\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" text-anchor=\"start\" y=\"196\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Khác 5%</text><text class=\"en\" x=\"232\" text-anchor=\"start\" y=\"215\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Other 5%</text></g></svg>",
    "alt": {
-    "vi": "Hai cột pin A 10 giờ và B 8 giờ trên trục đứng bắt đầu từ 7 giờ.",
-    "en": "Battery bars A at 10 h and B at 8 h on a vertical axis starting at 7 h."
+    "vi": "Biểu đồ quạt tròn \"Học sinh thích môn gì\": Toán 40%, Văn 30%, Anh 20%, Khác 5% (vẽ minh hoạ).",
+    "en": "Pie chart \"Favourite subject\": Maths 40%, Literature 30%, English 20%, Other 5% (illustration)."
    }
   }
  }
