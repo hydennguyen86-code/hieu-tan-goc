@@ -27,11 +27,11 @@
     return S.t(x, y, vi, en || vi, { size: size || 22, fill: color || INK, weight: 800, anchor: anchor || 'middle' });
   }
   /** Nhãn đỉnh A B C (hoặc A' B' C' khi prime) cho một tam giác đã đặt trong khung. */
-  function vnames(p, turn, prime) {
+  function vnames(p, turn, prime, names) {
     var off = turn ? { A: [-16, 24], B: [-16, -12], C: [18, 26] } : { A: [-16, 24], B: [16, 26], C: [-16, -12] };
     var s = '';
     ['A', 'B', 'C'].forEach(function (k) {
-      s += lab(p[k].x + off[k][0], p[k].y + off[k][1], k + (prime ? "'" : ''), k + (prime ? "'" : ''), 22, prime ? ORANGE : INK);
+      s += lab(p[k].x + off[k][0], p[k].y + off[k][1], names ? names[k] : k + (prime ? "'" : ''), '', 22, prime ? ORANGE : INK);
     });
     return s;
   }
@@ -42,7 +42,16 @@
     return m.shape(tri, p, keys || [], false) + vnames(p, !!o.turn);
   }
 
+  /** Cặp tam giác vuông như m.pairSvg nhưng mang đúng tên đỉnh của đề. names = { A: đỉnh góc vuông, B: ..., C: ... } */
+  function namedPair(keys, left, right) {
+    var u = m.scale(L0, L0), pl = m.place(L0, m.LEFT_X, m.BASE_Y, u, false), pr = m.place(L0, m.RIGHT_X, m.BASE_Y, u, false);
+    return S.card(m.shape(L0, pl, keys, false) + vnames(pl, false, false, left) + m.shape(L0, pr, keys, true) + vnames(pr, false, true, right), 220);
+  }
+
   /* ---------- các thẻ hình ---------- */
+  var ABC = { A: 'A', B: 'B', C: 'C' }, DEF = { A: 'D', B: 'E', C: 'F' };
+  var figNameMNP = namedPair(['BC', 'AB'], { A: 'M', B: 'N', C: 'P' }, { A: 'X', B: 'Y', C: 'Z' });   // NP = YZ, MN = XY
+  var figCheckHg = namedPair(['BC', 'B'], ABC, DEF);                                                 // BC = EF, góc B = góc E
   var figGgv = m.pairSvg(L0, m.sample(['AB', 'AC']).right, ['AB', 'AC'], false);
   var figGvKe = m.pairSvg(L0, m.sample(['AB', 'B']).right, ['AB', 'B'], false);
   var figHuyenGon = m.pairSvg(L0, m.sample(['BC', 'B']).right, ['BC', 'B'], false);
@@ -52,16 +61,25 @@
   /* two text lines, each with room for its English line under it (no overlap in vi+en mode) */
   var figOne = S.card(single(L0, [], { x: 52, y: 172, u: 28 }) +
     lab(282, 84, 'Góc vuông ở A', 'Right angle at A', 22) +
-    lab(280, 146, 'có sẵn, không cần đo', 'given, no measuring', 22, TEAL), 220);
+    lab(272, 146, 'có sẵn, không cần đo', 'given, no measuring', 22, TEAL), 220);
 
   /* Hai chiếc cột + bóng (tình huống mở đầu, SGK in 75): cột = cạnh góc vuông đứng, bóng = cạnh góc vuông nằm. */
+  /* Tia nắng nằm đúng trên đường thẳng BC: từ ngoài đỉnh cột C, qua C, tới mút bóng B. */
+  function sunRay(C, B) {
+    var d = Math.hypot(C.x - B.x, C.y - B.y), k = 58 / d;
+    return m.ln({ x: C.x + (C.x - B.x) * k, y: C.y + (C.y - B.y) * k }, B, '#f59e0b', 3, '8 6');
+  }
+  /* nhãn C đặt bên phải đỉnh cột để không đè tia nắng */
+  function poleNames(p, prime) {
+    var c = prime ? ORANGE : INK, e = prime ? "'" : '';
+    return lab(p.A.x - 16, p.A.y + 24, 'A' + e, '', 22, c) + lab(p.B.x + 16, p.B.y + 26, 'B' + e, '', 22, c) + lab(p.C.x + 20, p.C.y + 2, 'C' + e, '', 22, c);
+  }
   function poleFig() {
     var u = 30, y0 = 166, s = '';
     [56, 236].forEach(function (x, i) {
       var t = m.fromLegAngle('AC', 3, 'C', 30), p = m.place(t, x, y0, u, false);
       s += '<line x1="' + (x - 14) + '" y1="' + y0 + '" x2="' + (x + 116) + '" y2="' + y0 + '" stroke="#94a3b8" stroke-width="4"/>' +
-        m.ln({ x: p.C.x - 40, y: p.C.y - 26 }, { x: p.B.x + 4, y: p.B.y - 4 }, '#f59e0b', 3, '8 6') +
-        m.shape(t, p, ['AC', 'C'], i === 1) + vnames(p, false, i === 1);
+        sunRay(p.C, p.B) + m.shape(t, p, ['AC', 'C'], i === 1) + poleNames(p, i === 1);
     });
     return S.card(s, 220);
   }
@@ -105,10 +123,10 @@
     function num(p, k, dx, dy, text, color) {
       return lab((p[k[0]].x + p[k[1]].x) / 2 + dx, (p[k[0]].y + p[k[1]].y) / 2 + dy, text, text, 22, color);
     }
-    return S.card(single(t1, [], { x: 44, y: 172, u: u }) + m.shape(t2, p2, [], true) + vnames(p2, false, true) +
+    return S.card(single(t1, [], { x: 44, y: 172, u: u }) + m.shape(t2, p2, [], true) + vnames(p2, false, true, DEF) +
       num(p1, ['A', 'B'], 0, 26, '3', INK) + num(p1, ['A', 'C'], -26, 6, '4', INK) + num(p1, ['B', 'C'], 24, -10, '5', TEAL) +
-      num(p2, ['A', 'B'], 0, 26, '3', INK) + num(p2, ['A', 'C'], -26, 6, '5', INK) + num(p2, ['B', 'C'], 30, -10, '> 5', RED) +
-      lab(200, 236, 'Đổi vai trò là đổi tam giác', 'Swap the roles, change the triangle', 22), 266);
+      num(p2, ['A', 'B'], 0, 26, '3', INK) + num(p2, ['A', 'C'], -26, 6, '5', INK) + num(p2, ['B', 'C'], 26, -10, '?', RED) +
+      lab(200, 236, '5 cm nằm ở đâu?', 'Where is the 5 cm side?', 22), 266);
   }
   var figRole = roleFig();
 
@@ -138,9 +156,9 @@
   function mapFig() {
     var cells = [
       { keys: ['AB', 'AC'], vi: 'hai cạnh vuông', en: 'the two legs', cx: 100, cy: 118 },
-      { keys: ['AB', 'B'], vi: 'cạnh + góc kề', en: 'leg + adjacent angle', cx: 300, cy: 118 },
-      { keys: ['BC', 'B'], vi: 'huyền + góc nhọn', en: 'hypotenuse + angle', cx: 100, cy: 250 },
-      { keys: ['BC', 'AB'], vi: 'huyền + cạnh', en: 'hypotenuse + leg', cx: 300, cy: 250 }
+      { keys: ['AB', 'B'], vi: 'cạnh–góc kề', en: 'leg–next angle', cx: 300, cy: 118 },
+      { keys: ['BC', 'B'], vi: 'huyền–góc nhọn', en: 'hypotenuse–angle', cx: 100, cy: 250 },
+      { keys: ['BC', 'AB'], vi: 'huyền–cạnh', en: 'hypotenuse–leg', cx: 300, cy: 250 }
     ], s = lab(200, 34, 'Tam giác vuông: hai dữ kiện', 'Right triangles: two facts', 22);
     cells.forEach(function (c) {
       var p = m.place(L0, c.cx - 42, c.cy + 22, 15, false);
@@ -169,7 +187,7 @@
   })(), 220);
 
   KL.registerLesson({
-    id: 'm7-right-triangle-congruence', version: 5, minutes: 30,
+    id: 'm7-right-triangle-congruence', version: 6, minutes: 30,
     summary: q('Tam giác vuông đã có sẵn một góc 90°, nên chỉ cần hai dữ kiện nữa là kết luận bằng nhau. Bộ nào đủ?',
       'A right triangle already gives a 90° angle, so two more facts can be enough. Which pairs work?'),
     terms: [
@@ -200,7 +218,7 @@
       /* 1 ---------------------------------------------------------------- */
       hook: {
         scenario: q('Buổi chiều, hai chiếc cột sắt cao bằng nhau dựng thẳng cạnh nhau. Bóng chúng đổ dài trên sân.', 'In the late afternoon two iron poles of equal height stand upright side by side, their shadows stretching across the yard.'),
-        figure: pic(figHook, 'Hai tam giác vuông tạo bởi cột và bóng; cạnh cột có hai vạch bằng nhau, góc ở đỉnh cột tô đỏ, tia nắng nét đứt.', 'Two right triangles made by poles and their shadows; the poles carry matching marks, the top angles are shaded, dashed sun rays fall on them.'),
+        figure: pic(figHook, 'Hai tam giác vuông tạo bởi cột và bóng; cạnh cột có hai vạch bằng nhau, góc ở đỉnh cột tô đỏ, tia nắng nét đứt đi qua đỉnh cột tới mút bóng.', 'Two right triangles made by poles and their shadows; the poles carry matching marks, the top angles are shaded, dashed sun rays pass the pole tops to the shadow tips.'),
         prompt: q('Hai cột cao bằng nhau thì bóng của chúng có dài bằng nhau không?', 'If the poles are the same height, are their shadows the same length too?'),
         options: [
           { text: q('Bằng nhau.', 'The same length.') },
@@ -225,7 +243,7 @@
           { type: 'chain', title: q('Góc vuông có sẵn', 'The free right angle'), items: [
             tile(figOne, 'Tam giác ABC vuông tại A, ô vuông nhỏ báo hiệu góc 90° ở đỉnh A.', 'Triangle ABC right-angled at A, with a small square marking the 90° corner.', 'Tam giác vuông đã có sẵn góc 90° ở đỉnh A.', 'A right triangle already gives a 90° angle at A.'),
             tile(figGgv, 'Hai tam giác vuông: AB bằng A\'B\' (một vạch), AC bằng A\'C\' (hai vạch).', 'Two right triangles: AB equals A\'B\' (one mark) and AC equals A\'C\' (two marks).', 'Thêm hai cạnh góc vuông thành bộ c.g.c, góc vuông nằm xen giữa.', 'Two legs plus the angle between them make a SAS set.'),
-            tile(figGvKe, 'Hai tam giác vuông có cạnh AB bằng nhau và góc B tô tím bằng nhau.', 'Two right triangles with equal AB and equal shaded angles at B.', 'Cạnh góc vuông và góc nhọn kề: góc vuông là góc thứ hai của g.c.g.', 'A leg and its adjacent angle: the right angle supplies the second angle.')
+            tile(figGvKe, 'Hai tam giác vuông có cạnh AB bằng nhau và góc B tô tím bằng nhau.', 'Two right triangles with equal AB and equal shaded angles at B.', 'Cạnh góc vuông và góc nhọn kề: vẫn đủ bộ g.c.g.', 'A leg and its adjacent angle still complete an ASA set.')
           ] },
           { type: 'callout', kind: 'myth', text: q('**Lúc nào cũng phải kiểm tra ba thứ.** Tam giác vuông đã biết một góc, nên chỉ cần **hai** dữ kiện nữa. Với tam giác thường thì ba dữ kiện là bắt buộc.', '**You always have to check three things.** A right triangle already gives one angle, so only **two** more facts are needed. A general triangle really needs three.') },
           { type: 'chain', title: q('Hai trường hợp có cạnh huyền', 'Two cases with the hypotenuse'), items: [
@@ -237,15 +255,15 @@
             caption: q('Cùng cạnh huyền mà hai cạnh góc vuông khác hẳn nhau.', 'Same hypotenuse, completely different legs.') },
           { type: 'callout', kind: 'myth', text: q('**Chỉ cần cạnh huyền bằng nhau.** Hai tam giác ở hình trên cùng có cạnh huyền 5 cm nhưng cặp cạnh góc vuông là 4 cm; 3 cm và 4,5 cm; 2,1 cm. Chúng không chồng khít.', '**Matching hypotenuses are enough.** The two triangles above share a 5 cm hypotenuse, yet their legs are 4 cm; 3 cm versus 4.5 cm; 2.1 cm. They cannot fit.') },
           { type: 'check', question: ask('c-hg', 'explain', '△ABC vuông tại A và △DEF vuông tại D có BC = EF, góc B = góc E. Vì sao hai tam giác bằng nhau?', 'Triangles ABC and DEF are right-angled at A and D, with BC = EF and angle B = E. Why are they congruent?', [
-            option('Cạnh huyền và góc nhọn bằng nhau.', 'Equal hypotenuse and equal acute angle.', 'Đúng trường hợp cạnh huyền – góc nhọn.', 'This is exactly the hypotenuse–acute angle case.', true),
-            option('Vì cả hai tam giác đều có góc vuông.', 'Because both triangles have a right angle.', 'Góc vuông tam giác nào cũng có, tự nó không làm hai tam giác bằng nhau.', 'Every right triangle has one; on its own it proves nothing.'),
-            option('Vì BC và EF là cạnh dài nhất.', 'Because BC and EF are the longest sides.', 'Biết cạnh nào dài nhất chỉ là thứ tự, chưa phải cặp bằng nhau.', 'Knowing the longest side is only an ordering, not an equality.')
+            option('Cạnh huyền BC = EF và góc B = góc E.', 'Hypotenuse BC = EF and angle B = E.', 'Đúng trường hợp cạnh huyền – góc nhọn.', 'This is exactly the hypotenuse–acute angle case.', true),
+            option('Cả hai tam giác đều có góc vuông.', 'Both triangles have a right angle.', 'Góc vuông tam giác nào cũng có, tự nó không làm hai tam giác bằng nhau.', 'Every right triangle has one; on its own it proves nothing.'),
+            option('BC và EF đều là cạnh dài nhất.', 'BC and EF are the longest sides.', 'Biết cạnh nào dài nhất chỉ là thứ tự, chưa phải cặp bằng nhau.', 'Knowing the longest side is only an ordering, not an equality.')
           ], 'Đọc xem dữ kiện đã cho chạm tới những yếu tố nào của hai tam giác.', 'Check which elements of the two triangles the givens actually touch.',
-            pic(figHuyenGon, 'Hai tam giác vuông có cạnh huyền đánh ba vạch và góc nhọn B, B\' tô tím.', 'Two right triangles with marked hypotenuses and shaded angles at B and B\'.')) },
+            pic(figCheckHg, 'Tam giác ABC vuông tại A và DEF vuông tại D: BC và EF ba vạch, góc B và góc E tô tím.', 'Triangle ABC right-angled at A and DEF at D: three marks on BC and EF, shaded angles at B and E.')) },
           { type: 'check', question: ask('m7-rtc-chk-whatif-opposite-angle', 'what-if', 'ΔMNP vuông tại M và ΔXYZ vuông tại X có MN = XY. Thay NP = YZ bằng góc nhọn đối diện ∠P = ∠Z, hai tam giác còn bằng nhau không?', 'Right triangles MNP (at M) and XYZ (at X) have equal legs MN = XY. If NP = YZ is replaced by opposite acute angles ∠P = ∠Z, are they still congruent?', [
-            option('Vẫn bằng nhau, vì ∠N = ∠Y (cạnh góc vuông – góc nhọn kề)', 'Still congruent, since ∠N = ∠Y (leg and adjacent acute angle)', 'Đúng. Vì ∠N = 90° − ∠P = 90° − ∠Z = ∠Y, hai tam giác có cạnh góc vuông MN = XY và góc nhọn kề ∠N = ∠Y bằng nhau.', 'Right. In right triangles, ∠N = 90° − ∠P = 90° − ∠Z = ∠Y, giving equal legs MN = XY and equal adjacent acute angles ∠N = ∠Y.', true),
-            option('Không, vì góc P không kề với cạnh MN', 'No, because angle P is not adjacent to side MN', 'Tuy ∠P đối diện MN, nhưng biết ∠P = ∠Z ta suy ngay được góc kề ∠N = 90° − ∠P = ∠Y, đủ điều kiện cạnh góc vuông – góc nhọn kề.', 'Although ∠P is opposite MN, ∠P = ∠Z immediately gives adjacent angle ∠N = 90° − ∠P = ∠Y, proving congruence.'),
-            option('Chỉ bằng nhau khi góc P bằng 45°', 'Only congruent if angle P is 45°', 'Hệ thức ∠N = 90° − ∠P đúng với mọi góc nhọn P bất kì, không riêng gì 45°.', 'The relation ∠N = 90° − ∠P holds for every acute angle P, not only 45°.')
+            option('Vẫn bằng nhau vì suy ra được ∠N = ∠Y.', 'Still congruent, since ∠N equals ∠Y.', 'Đúng. Vì ∠N = 90° − ∠P = 90° − ∠Z = ∠Y, hai tam giác có cạnh góc vuông MN = XY và góc nhọn kề ∠N = ∠Y bằng nhau.', 'Right. In right triangles, ∠N = 90° − ∠P = 90° − ∠Z = ∠Y, giving equal legs MN = XY and equal adjacent acute angles ∠N = ∠Y.', true),
+            option('Không, vì góc P không kề với cạnh MN.', 'No, since angle P is not next to MN.', 'Tuy ∠P đối diện MN, nhưng biết ∠P = ∠Z ta suy ngay được góc kề ∠N = 90° − ∠P = ∠Y, đủ điều kiện cạnh góc vuông – góc nhọn kề.', 'Although ∠P is opposite MN, ∠P = ∠Z immediately gives adjacent angle ∠N = 90° − ∠P = ∠Y, proving congruence.'),
+            option('Chỉ bằng nhau khi góc P đúng bằng 30°.', 'Only congruent if angle P equals 30°.', 'Hệ thức ∠N = 90° − ∠P đúng với mọi góc nhọn P bất kì, không riêng gì 30°.', 'The relation ∠N = 90° − ∠P holds for every acute angle P, not only 30°.')
           ], 'Vì ∠P = ∠Z nên góc nhọn còn lại ∠N = 90° − ∠P = 90° − ∠Z = ∠Y. Cùng với MN = XY, hai tam giác vuông bằng nhau theo cạnh góc vuông – góc nhọn kề.', 'Since ∠P = ∠Z, we get ∠N = 90° − ∠P = 90° − ∠Z = ∠Y. With MN = XY, the right triangles are congruent by leg and adjacent acute angle.',
             pic(figOppAngle, 'Hai tam giác vuông MNP (tại M) và XYZ (tại X) đánh dấu cạnh góc vuông MN bằng XY và góc nhọn đối diện P bằng Z.', 'Right triangles MNP (at M) and XYZ (at X) marked with equal legs MN and XY and equal opposite acute angles P and Z.')) }
         ]
@@ -269,32 +287,32 @@
       /* 5 ---------------------------------------------------------------- */
       practice: { questions: [
         ask('p-name', 'explain', '△MNP vuông tại M và △XYZ vuông tại X có NP = YZ, MN = XY. Dùng trường hợp nào?', 'Right triangles MNP (right angle at M) and XYZ (right angle at X) have NP = YZ and MN = XY. Which case applies?', [
-          option('Cạnh huyền – cạnh góc vuông.', 'Hypotenuse–leg.', 'NP và YZ đối diện góc vuông nên là cạnh huyền; MN và XY là cạnh góc vuông.', 'NP and YZ face the right angles, so they are hypotenuses; MN and XY are legs.', true),
-          option('Cạnh huyền – góc nhọn.', 'Hypotenuse–acute angle.', 'Đề bài chưa cho cặp góc nhọn nào bằng nhau.', 'No pair of acute angles is given.'),
-          option('Hai cạnh góc vuông NP, MN và YZ, XY.', 'The two legs NP, MN and YZ, XY.', 'NP đối diện góc vuông M nên là cạnh huyền, không phải cạnh góc vuông.', 'NP faces the right angle at M, so it is the hypotenuse, not a leg.')
+          option('Cạnh huyền NP = YZ và cạnh góc vuông MN = XY.', 'Hypotenuse NP = YZ and leg MN = XY.', 'NP và YZ đối diện góc vuông nên là cạnh huyền; MN và XY là cạnh góc vuông.', 'NP and YZ face the right angles, so they are hypotenuses; MN and XY are legs.', true),
+          option('Cạnh huyền NP = YZ và cặp góc nhọn ∠N = ∠Y.', 'Hypotenuse NP = YZ and angles N, Y.', 'Đề bài chưa cho cặp góc nhọn nào bằng nhau.', 'No pair of acute angles is given.'),
+          option('Hai cặp cạnh góc vuông NP = YZ và MN = XY.', 'The two leg pairs NP = YZ, MN = XY.', 'NP đối diện góc vuông M nên là cạnh huyền, không phải cạnh góc vuông.', 'NP faces the right angle at M, so it is the hypotenuse, not a leg.')
         ], 'Cạnh đối diện góc vuông là cạnh huyền; hai cạnh còn lại là cạnh góc vuông.', 'The side facing the right angle is the hypotenuse; the other two are legs.',
-          pic(figHuyenGV, 'Hai tam giác vuông với cạnh huyền ba vạch và một cạnh góc vuông một vạch.', 'Two right triangles with a marked hypotenuse and one marked leg.')),
+          pic(figNameMNP, 'Tam giác MNP vuông tại M và XYZ vuông tại X: NP và YZ ba vạch, MN và XY một vạch.', 'Triangle MNP right-angled at M and XYZ at X: three marks on NP and YZ, one mark on MN and XY.')),
         ask('p-hyp', 'find-error', 'Nam nói: "Hai tam giác vuông có cạnh huyền bằng nhau thì bằng nhau vì cạnh huyền là cạnh dài nhất." Bạn ấy sai chỗ nào?', 'Nam says: "Right triangles with equal hypotenuses are congruent because the hypotenuse is the longest side." Where is he wrong?', [
           option('Một cặp cạnh bằng nhau là chưa đủ.', 'One pair of equal sides is not enough.', 'Cạnh huyền 5 cm đi được với 4 cm; 3 cm lẫn 4,5 cm; 2,1 cm.', 'A 5 cm hypotenuse can pair with 4;3 or with 4.5;2.1.', true),
           option('Cạnh huyền không phải cạnh dài nhất.', 'The hypotenuse is not the longest side.', 'Ngược lại, cạnh huyền đối diện góc vuông nên luôn dài nhất.', 'The opposite: facing the right angle, it is always longest.'),
           option('Phải nói rõ góc vuông ở đỉnh nào.', 'He must name the right-angle vertex.', 'Đã là tam giác vuông thì cạnh huyền luôn đối diện góc vuông.', 'In any right triangle the hypotenuse faces the right angle.')
         ], 'Một dữ kiện độ dài chỉ cắt được vài khả năng, vẫn còn vô số cặp cạnh góc vuông cùng cạnh huyền.', 'One length still leaves many leg pairs sharing that hypotenuse.',
           pic(figFailHyp, 'Hai tam giác vuông cùng cạnh huyền nhưng cạnh góc vuông khác nhau.', 'Two right triangles with the same hypotenuse and different legs.')),
-        ask('p-role', 'what-if', '△ABC vuông tại A có AB = 3 cm, BC = 5 cm. △DEF vuông tại D có DE = 3 cm, DF = 5 cm. Hai tam giác có bằng nhau không?', 'Triangle ABC is right-angled at A with AB = 3, BC = 5. Triangle DEF is right-angled at D with DE = 3, DF = 5. Are they congruent?', [
-          option('Không, số 5 cm là cạnh huyền ở △ABC nhưng là cạnh góc vuông ở △DEF.', 'No. The 5 cm side is a hypotenuse in ABC but a leg in DEF.', 'Cạnh huyền △DEF phải lớn hơn 5 cm, còn cạnh huyền △ABC đúng bằng 5 cm.', 'DEF\'s hypotenuse must beat 5 cm while ABC\'s is exactly 5.', true),
-          option('Có, vì cả hai đều có cạnh 3 cm và 5 cm.', 'Yes, both have sides of 3 cm and 5 cm.', 'Hai số đó giữ vai trò khác nhau nên tam giác khác nhau.', 'The same numbers in different roles give different triangles.'),
-          option('Có, vì hai tam giác đều vuông.', 'Yes, because both triangles are right-angled.', 'Góc vuông giống nhau nhưng độ dài chưa cùng vai trò.', 'The right angles match, yet the lengths do not play the same part.')
+        ask('p-role', 'what-if', '△ABC vuông tại A có AB = 3 cm, BC = 5 cm. △DEF vuông tại D có DE = 3 cm, DF = 5 cm. Hai tam giác có bằng nhau không?', 'Triangle ABC is right-angled at A with AB = 3 cm, BC = 5 cm. Triangle DEF is right-angled at D with DE = 3 cm, DF = 5 cm. Are they congruent?', [
+          option('Không, △DEF có cạnh 5 cm là cạnh góc vuông.', 'No, 5 cm is hypotenuse in ABC, leg in DEF.', 'Cạnh huyền △DEF phải lớn hơn 5 cm, còn cạnh huyền △ABC đúng bằng 5 cm.', 'DEF\'s hypotenuse must beat 5 cm while ABC\'s is exactly 5 cm.', true),
+          option('Có, vì cả hai hình đều có cạnh 3 cm và 5 cm.', 'Yes, both triangles have sides 3 cm and 5 cm.', 'Hai số đó giữ vai trò khác nhau nên tam giác khác nhau.', 'The same numbers in different roles give different triangles.'),
+          option('Có, vì cả hai tam giác này đều có góc vuông.', 'Yes, because both triangles are right-angled.', 'Góc vuông giống nhau nhưng độ dài chưa cùng vai trò.', 'The right angles match, yet the lengths do not play the same part.')
         ], 'Trong tam giác vuông, cạnh huyền dài hơn mỗi cạnh góc vuông. Đổi vai trò của cạnh 5 cm là đổi tam giác.', 'In a right triangle the hypotenuse beats every leg. Moving 5 cm from hypotenuse to leg changes the triangle.',
-          pic(figRole, 'Hình trái có cạnh 5 cm là cạnh huyền; hình phải có cạnh 5 cm là cạnh góc vuông.', 'Left: the 5 cm side is the hypotenuse. Right: it is a leg.')),
+          pic(figRole, 'Tam giác ABC vuông tại A ghi 3, 4, 5; tam giác DEF vuông tại D có DE ghi 3, DF ghi 5, EF ghi dấu hỏi.', 'Triangle ABC right-angled at A is marked 3, 4, 5; triangle DEF right-angled at D has DE = 3, DF = 5 and a question mark on EF.')),
         Object.assign(ask('p-connect', 'connect', 'Bài trước cần hai góc và cạnh xen giữa (g.c.g). Vì sao ở tam giác vuông, một cạnh góc vuông và góc nhọn kề đã đủ?', 'The previous lesson needed two angles and the side between them. Why is one leg plus its adjacent angle already enough here?', [
-          option('Vì góc vuông ở đầu kia của cạnh ấy chính là góc thứ hai.', 'The right angle at the other end of that side is the second angle.', 'Cạnh AB có hai đầu: A là góc vuông, B là góc nhọn đã cho.', 'Side AB runs from A, the right angle, to B, the given angle.', true),
-          option('Vì mọi tam giác vuông đều bằng nhau.', 'Because all right triangles are congruent.', 'Tam giác vuông to nhỏ rất khác nhau.', 'Right triangles come in many sizes.'),
-          option('Vì góc nhọn kề luôn bằng 45°.', 'Because that acute angle is always 45°.', 'Chỉ tam giác vuông cân mới có góc nhọn 45°.', 'Only an isosceles right triangle has a 45° acute angle.')
-        ], 'Góc vuông cho sẵn nên cạnh góc vuông tự động nằm giữa hai góc đã biết.', 'The right angle is free, so the leg already lies between two known angles.'), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 474\" role=\"img\" aria-label=\"Sơ đồ nối trường hợp g.c.g của tam giác thường với tam giác vuông\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Trường hợp g.c.g</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: ASA congruence</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Cần 2 góc + cạnh xen giữa</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Needs 2 angles + the side between</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Tam giác thường chưa biết góc</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">nào</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">General triangles need 2 angles</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Tam giác vuông</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Right triangles</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"24\">Đã sẵn góc 90°</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"19\">A 90° angle is given</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"419\" font-size=\"22\">Chỉ cần thêm 1 góc nhọn + cạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"18\">Only 1 acute angle + side left</text></g></svg>", alt: {"vi":"Tam giác vuông đã có sẵn một góc 90° bằng nhau, nên trường hợp g.c.g chỉ cần thêm một cạnh góc vuông và góc nhọn kề.","en":"Right triangles already share a 90° angle, so ASA only needs one leg and its adjacent acute angle."} } }),
+          option('Vì góc vuông ở đầu kia là góc thứ hai.', 'The right angle at its other end is the second angle.', 'Cạnh AB có hai đầu: A là góc vuông, B là góc nhọn đã cho.', 'Side AB runs from A, the right angle, to B, the given angle.', true),
+          option('Vì mọi tam giác vuông đều bằng nhau.', 'All right triangles are congruent to each other.', 'Tam giác vuông to nhỏ rất khác nhau.', 'Right triangles come in many sizes.'),
+          option('Vì góc nhọn kề luôn bằng một số cố định.', 'The acute angle next to a leg always has a fixed size.', 'Góc nhọn kề có thể nhận nhiều số đo khác nhau từ lớn hơn 0° đến nhỏ hơn 90°.', 'That acute angle can take any measure between 0° and 90°.')
+        ], 'Góc vuông cho sẵn nên cạnh góc vuông tự động nằm giữa hai góc đã biết.', 'The right angle is free, so the leg already lies between two known angles.'), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 424\" role=\"img\" aria-label=\"Sơ đồ nối trường hợp g.c.g của tam giác thường với tam giác vuông\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Trường hợp g.c.g</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: ASA congruence</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Cần 2 góc + cạnh xen giữa</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Needs 2 angles + the side between</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Tam giác thường chưa biết góc</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">nào</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">General triangles need 2 angles</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"139\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Tam giác vuông</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Right triangles</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"24\">Góc thứ hai ở đâu?</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"390\" font-size=\"19\">Where is the second angle?</text></g></svg>", alt: {"vi":"Khung trên: trường hợp g.c.g cần hai góc và cạnh xen giữa. Khung dưới: ở tam giác vuông, góc thứ hai ở đâu?","en":"Top box: ASA needs two angles and the side between. Bottom box: in a right triangle, where is the second angle?"} } }),
         ask('p-angle', 'compute', '△ABC vuông tại A có góc B = 55°. Góc C bằng bao nhiêu?', 'Triangle ABC is right-angled at A with angle B = 55°. What is angle C?', [
           option('35°', '35°', 'Hai góc nhọn của tam giác vuông cộng lại 90°.', 'The two acute angles of a right triangle total 90°.', true),
           option('125°', '125°', 'Lấy 180° − 55° là quên trừ góc vuông.', 'Subtracting only from 180° forgets the right angle.'),
-          option('45°', '45°', '45° chỉ xảy ra khi tam giác vuông cân.', '45° appears only in an isosceles right triangle.')
+          option('55°', '55°', '55° là số đo góc B. Đề hỏi góc C, góc nhọn còn lại.', '55° is angle B. The question asks for angle C, the other acute angle.')
         ], 'Tổng ba góc bằng 180°; trừ góc vuông 90° thì hai góc nhọn còn lại 90°.', 'The three angles total 180°; remove the 90° corner and 90° is left for the two acute angles.'),
         ask('p-turn', 'predict', '△ABC vuông tại A bằng △A\'B\'C\' vuông tại A\' theo cạnh huyền – góc nhọn. Xoay △A\'B\'C\' đi rồi mới so sánh thì sao?', 'Right triangles ABC and A\'B\'C\' are congruent by hypotenuse–acute angle. What if you turn the second triangle before comparing?', [
           option('Vẫn bằng nhau: xoay không đổi số đo.', 'Still congruent: turning keeps every measure.', 'Xoay chỉ đổi hướng đặt hình, các yếu tố bằng nhau còn nguyên.', 'Rotation only changes direction; the matching parts stay equal.', true),
@@ -309,7 +327,7 @@
           pic(figLan, 'Tam giác ABC vuông tại A, góc B ghi 30°, góc C ghi dấu hỏi.', 'Right triangle ABC at A, with angle B marked 30° and a question mark at C.')),
         ask('p-half', 'what-if', 'Nếu hai góc nhọn của một tam giác vuông bằng nhau thì mỗi góc bằng bao nhiêu?', 'What if the two acute angles of a right triangle are equal? How big is each one?', [
           option('45°', '45°', 'Hai góc bằng nhau chia đều 90°.', 'Two equal angles share 90° equally.', true),
-          option('60°', '60°', '60° là góc của tam giác đều. Ở đây 60° + 60° = 120°, quá 90°.', '60° belongs to an equilateral triangle. Here 60° + 60° = 120°, more than 90°.'),
+          option('135°', '135°', 'Lấy (180° + 90°) : 2 là cộng góc vuông thay vì trừ đi. Góc nhọn phải nhỏ hơn 90°.', '(180° + 90°) : 2 adds the right angle instead of taking it away. An acute angle must be under 90°.'),
           option('90°', '90°', 'Thêm hai góc 90° nữa thì tổng ba góc là 270°.', 'Two more 90° angles would make the total 270°.'),
           option('30°', '30°', '30° + 30° = 60°, còn thiếu 30° mới đủ 90°.', '30° + 30° = 60°, still 30° short of 90°.')
         ], 'Hai góc nhọn cộng lại 90°. Bằng nhau thì mỗi góc là 90° : 2 = 45°.', 'The acute angles total 90°. If equal, each is 90° : 2 = 45°.',
@@ -326,9 +344,9 @@
             option('Không bằng nhau vì hai thang đặt ở hai chỗ khác nhau.', 'Unequal since the ladders stand in different places.', 'Vị trí và hướng đặt không làm đổi số đo góc.', 'Position and direction never change an angle measure.')
           ], 'Hai tam giác vuông có cạnh huyền và một cạnh góc vuông bằng nhau nên bằng nhau, suy ra hai góc tương ứng ở chân thang bằng nhau.', 'Equal hypotenuse and leg make the triangles congruent, so the matching foot angles are equal.'),
           ask('a-shelf', 'what-if', 'Giá sách có thanh nẹp chéo dài 25 cm tựa vào tường. Nếu vẫn dùng thanh 25 cm nhưng dời chân nẹp ra xa tường hơn thì góc nẹp tạo với tường thay đổi không?', 'A shelf has a 25 cm diagonal brace against the wall. Keeping a 25 cm brace but sliding its foot farther out, does the angle with the wall change?', [
-            option('Thay đổi, vì cạnh góc vuông đứng ngắn lại.', 'It changes, because the vertical leg becomes shorter.', 'Cạnh huyền giữ nguyên mà một cạnh góc vuông đổi thì tam giác đổi.', 'The hypotenuse stays but a leg changes, so the triangle changes.', true),
+            option('Thay đổi, vì cạnh góc vuông đứng ngắn lại.', 'It changes, as the vertical leg shortens.', 'Cạnh huyền giữ nguyên mà một cạnh góc vuông đổi thì tam giác đổi.', 'The hypotenuse stays but a leg changes, so the triangle changes.', true),
             option('Không thay đổi vì thanh nẹp vẫn dài 25 cm.', 'It stays, since the brace is still 25 cm.', 'Một cạnh huyền bằng nhau không giữ được hình dạng.', 'An equal hypotenuse alone cannot hold the shape.'),
-            option('Không thay đổi vì tường luôn thẳng đứng.', 'It stays, since the wall is vertical.', 'Tường thẳng đứng chỉ cho góc vuông, góc ở nẹp vẫn đổi theo chân nẹp.', 'A vertical wall only supplies the right angle; the brace angle still moves.')
+            option('Không thay đổi vì tường luôn thẳng đứng.', 'It stays, since the wall stays vertical.', 'Tường thẳng đứng chỉ cho góc vuông, góc ở nẹp vẫn đổi theo chân nẹp.', 'A vertical wall only supplies the right angle; the brace angle still moves.')
           ], 'Cần thêm một dữ kiện nữa, một cạnh góc vuông hoặc một góc nhọn, thì hình mới cố định.', 'One more fact, a leg or an acute angle, is needed to fix the shape.',
             pic(figFailHyp, 'Hai tam giác vuông cùng cạnh huyền, độ cao và độ rộng khác nhau.', 'Two right triangles with the same hypotenuse but different heights and widths.')),
           ask('a-lean', 'real-world', 'Một cái thang dựa vào bức tường thẳng đứng, tạo với mặt đất góc 65°. Thang tạo với tường góc bao nhiêu độ?', 'A ladder leans on an upright wall and makes a 65° angle with the ground. What angle does it make with the wall?', [
@@ -422,7 +440,7 @@
        "vi": "Hai thang bằng, cao bằng nhau",
        "en": "Equal ladders at same height"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"28\" y1=\"24\" x2=\"28\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"28\" y1=\"36\" x2=\"84\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"118\" y1=\"24\" x2=\"118\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"118\" y1=\"36\" x2=\"174\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><text x=\"16\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">h</text><text x=\"106\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">h</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"28\" y1=\"24\" x2=\"28\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"28\" y1=\"36\" x2=\"84\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><polyline points=\"30,104 40,104 40,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"50.3\" y1=\"79.1\" x2=\"61.7\" y2=\"70.9\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"20\" y1=\"114\" x2=\"92\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"118\" y1=\"24\" x2=\"118\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"118\" y1=\"36\" x2=\"174\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"4\"/><polyline points=\"120,104 130,104 130,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"140.3\" y1=\"79.1\" x2=\"151.7\" y2=\"70.9\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"110\" y1=\"114\" x2=\"182\" y2=\"114\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"14\" y=\"82\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">h</text><text x=\"104\" y=\"82\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">h</text></svg>",
       "alt": {
        "vi": "Hai chiếc thang dài bằng nhau tựa vào tường ở cùng độ cao h.",
        "en": "Two equal-length ladders leaning against walls at the same height h."
@@ -454,10 +472,10 @@
        "vi": "Huyền 5 cm, một góc 35°",
        "en": "Hypotenuse 5 cm, angle 35°"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,114 28,24.4 156,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.2\"/><polyline points=\"28,100 42,100 42,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"116\" y=\"58\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"104\" y=\"106\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1e293b\">35°</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"28,114 28,24.4 156,114\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M28,100 L42,100 L42,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M128,114 A28,28 0 0 1 133.1,97.9\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"130\" y=\"50\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">5 cm</text><text x=\"82\" y=\"107\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">35°</text></svg>",
       "alt": {
-       "vi": "Hai tam giác vuông có cạnh huyền 5 cm và góc nhọn 35 độ.",
-       "en": "Two right triangles with hypotenuse 5 cm and acute angle 35 degrees."
+       "vi": "Tam giác vuông ghi cạnh huyền 5 cm và góc nhọn 35 độ.",
+       "en": "Right triangle labeled hypotenuse 5 cm and acute angle 35 degrees."
       },
       "bucket": "b1",
       "feedback": {
@@ -467,10 +485,10 @@
      },
      {
       "text": {
-       "vi": "Huyền 10 cm, góc vuông 6",
+       "vi": "Huyền 10 cm, cạnh vuông 6 cm",
        "en": "Hypotenuse 10 cm, leg 6 cm"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"36,112 36,30 162,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M46,112 L46,102 L36,102\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"116\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">10 cm</text><text x=\"18\" y=\"76\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">6</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"36,112 36,30 145.3,112\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M46,112 L46,102 L36,102\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"140\" y=\"56\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">10 cm</text><text x=\"18\" y=\"81\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">6</text></svg>",
       "alt": {
        "vi": "Tam giác vuông ghi cạnh huyền 10 cm và một cạnh góc vuông 6 cm.",
        "en": "Right triangle labeled hypotenuse 10 cm and one leg 6 cm."
@@ -486,7 +504,7 @@
        "vi": "Cạnh góc vuông 3 và 4",
        "en": "Legs 3 cm and 4 cm"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,108 44,30 156,108\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M54,108 L54,98 L44,98\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"26\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">4 cm</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"44,100 44,22 148,100\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M54,100 L54,90 L44,90\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"25\" y=\"71\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"96\" y=\"131\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">4 cm</text></svg>",
       "alt": {
        "vi": "Tam giác vuông ghi hai cạnh góc vuông dài 3 cm và 4 cm.",
        "en": "Right triangle labeled with two legs 3 cm and 4 cm."
@@ -532,10 +550,10 @@
    "en": "Congruent triangles always require at least one pair of corresponding sides to be equal."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,160 34,34 176,160\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"34,144 50,144 50,160\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"20\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"20\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"186\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"62\" y=\"106\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"114\" y=\"147\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">40°</text><polygon points=\"230,160 230,34 372,160\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"230,144 246,144 246,160\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"216\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">D</text><text x=\"216\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">E</text><text x=\"384\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">F</text><text x=\"258\" y=\"106\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"302\" y=\"147\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">40°</text><text x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">△ABC = △DEF ?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,160 34,40.8 176,160\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"34,144 50,144 50,160\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"20\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A</text><text x=\"187\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"20\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"60\" y=\"103\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"113\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">40°</text><polygon points=\"230,160 230,40.8 372,160\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polyline points=\"230,144 246,144 246,160\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"216\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">D</text><text x=\"383\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">E</text><text x=\"216\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">F</text><text x=\"256\" y=\"103\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">50°</text><text x=\"309\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">40°</text><text x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">△ABC = △DEF ?</text></svg>",
    "alt": {
-    "vi": "Hai tam giác vuông ABC và DEF cùng cỡ có góc 40 độ và 50 độ.",
-    "en": "Two same-sized right triangles ABC and DEF with 40° and 50° angles."
+    "vi": "Hai tam giác vuông ABC (vuông tại A) và DEF (vuông tại D): góc B, E ghi 40 độ, góc C, F ghi 50 độ.",
+    "en": "Right triangles ABC (right at A) and DEF (right at D): angles B, E marked 40°, angles C, F marked 50°."
    }
   }
  }

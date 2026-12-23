@@ -23,7 +23,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow, heap = KL.svg.heap;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow, heap = KL.svg.heap;
 
   var INK = '#1e293b', MUTED = '#64748b', TEAL = '#0d9488', CO2 = '#475569', BLUE = '#2563eb', ORANGE = '#ea580c',
     CRIMSON = '#be123c', VIOLET = '#4f46e5', BROWN = '#92400e', GREEN = '#15803d';
@@ -31,16 +31,30 @@
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(t) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(t); }
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var vs = Math.max(22, o.size || 22);
+    var es = Math.max(18, Math.round(vs * 0.82));
+    var gap = Math.round(vs * 1.14);
+    var anc = o.anchor || 'middle';
+    var w = o.weight ? ' font-weight="' + o.weight + '"' : '';
+    var fill = o.fill || INK;
+    /* same label in both languages (CO₂, O₂, ?): draw it once, without a language class */
+    if (vi === en) return '<text x="' + (+x).toFixed(1) + '" y="' + (+y).toFixed(1) + '" text-anchor="' + anc + '" font-size="' + vs + '"' + w + ' fill="' + fill + '">' + vi + '</text>';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + (+x).toFixed(1) + '" y="' + (+y).toFixed(1) + '" text-anchor="' + anc + '" font-size="' + vs + '"' + w + ' fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + (+x).toFixed(1) + '" y="' + (+(y + gap)).toFixed(1) + '" text-anchor="' + anc + '" font-size="' + es + '" fill="' + fill + '">' + en + '</text></g>';
+  }
 
   /* ---------- picture kit ---------- */
-  /** width a label needs: 12.2 px per Vietnamese letter at size 22, 9.9 px per English letter at 17.6 */
+  /** width a label needs: 12.2 px per Vietnamese letter at size 22, 9.9 px per English letter at 18 */
   function wOf(vi, en) { return Math.min(380, Math.max(vi.length * 12.2, (en || vi).length * 9.9) + 16); }
   /** an organ chip: rounded box + bilingual name at size 22, centred on (cx, cy) */
   function bX(cx, cy, vi, en, color, w, h) {
-    var bw = Math.max(w || wOf(vi, en), wOf(vi, en)), bh = h || 52;
+    var bw = Math.max(w || wOf(vi, en), wOf(vi, en)), bh = h || 56;
     return '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (cy - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="14" fill="' +
       (color || BOX) + '" stroke="' + (color ? color : BOX_LINE) + '" stroke-width="2.5"/>' +
-      T(cx, cy + (bh >= 52 ? -3 : -2), vi, en, { size: 22, weight: 800, fill: color ? '#ffffff' : INK });
+      T(cx, cy - 4, vi, en, { size: 22, weight: 800, fill: color ? '#ffffff' : INK });
   }
   /** a one-way arrow; short word on it when there is room for one */
   function aL(x1, y1, x2, y2, color, vi, en, tx, ty, anchor) {
@@ -62,18 +76,18 @@
     bX(331, 128, 'Tế bào cơ', 'Muscle cells', BLUE) +
     aL(146, 70, 176, 104, TEAL, '', '', 0, 0) + aL(146, 186, 176, 152, ORANGE, '', '', 0, 0) +
     aL(234, 128, 258, 128, BLUE, '', '', 0, 0) +
-    T(200, 270, 'Tim đập nhanh, thở gấp', 'Heart races, breathing hard', { size: 22, weight: 800, fill: MUTED }), 300);
+    T(200, 270, 'Tim đập nhanh, thở gấp', 'Heart races, breathing hard', { size: 22, weight: 800, fill: MUTED }), 306);
 
   /* 2. the general map of gas exchange (Bài 28, Hình 28.3): down the left = O2 in, up the right = CO2 out */
   var picGasMap = card(
-    T(200, 30, 'Trao đổi khí ở động vật', 'Gas exchange in an animal', { size: 22, weight: 800, fill: MUTED }) +
-    bX(200, 78, 'Môi trường', 'Surroundings', null, 140) +
-    bX(200, 178, 'Cơ quan trao đổi khí', 'Gas-exchange organ', VIOLET, 250) +
-    bX(200, 278, 'Tế bào cơ thể', 'Body cells', BLUE, 150) +
-    aL(140, 106, 140, 150, TEAL, 'O₂', 'O₂', 112, 132, 'end') +
-    aL(260, 150, 260, 106, CO2, 'CO₂', 'CO₂', 288, 132, 'start') +
-    aL(140, 206, 140, 250, TEAL, 'O₂', 'O₂', 112, 232, 'end') +
-    aL(260, 250, 260, 206, CO2, 'CO₂', 'CO₂', 288, 232, 'start'), 322);
+    T(200, 28, 'Trao đổi khí ở động vật', 'Gas exchange in an animal', { size: 22, weight: 800, fill: MUTED }) +
+    bX(200, 94, 'Môi trường', 'Surroundings', null, 140) +
+    bX(200, 202, 'Cơ quan trao đổi khí', 'Gas-exchange organ', VIOLET, 250) +
+    bX(200, 310, 'Tế bào cơ thể', 'Body cells', BLUE, 160) +
+    aL(140, 124, 140, 172, TEAL, 'O₂', 'O₂', 120, 155, 'end') +
+    aL(260, 172, 260, 124, CO2, 'CO₂', 'CO₂', 280, 155, 'start') +
+    aL(140, 232, 140, 280, TEAL, 'O₂', 'O₂', 120, 263, 'end') +
+    aL(260, 280, 260, 232, CO2, 'CO₂', 'CO₂', 280, 263, 'start'), 350);
 
   /* 3. which animal, which organ (Bài 28, Hình 28.2) */
   function glyph(kind, cx, cy) {
@@ -90,9 +104,9 @@
     ['fish', 'Cá: qua mang', 'Fish: gills'], ['cat', 'Mèo, người: phổi', 'Cat, human: lungs']];
   var picOrgans = card(T(200, 28, 'Bốn cơ quan trao đổi khí', 'Four gas-exchange organs', { size: 22, weight: 800, fill: MUTED }) +
     ROWS.map(function (r, i) {
-      var y = 82 + i * 66;
-      return glyph(r[0], 42, y) + bX(234, y, r[1], r[2], VIOLET, 250, 48);
-    }).join(''), 312);
+      var y = 96 + i * 66;
+      return glyph(r[0], 42, y) + bX(234, y, r[1], r[2], VIOLET, 250);
+    }).join(''), 334);
 
   /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; the last picture: idea from OpenSciEd MS v2.0, CC BY-NC 4.0; words and pictures our own) */
   /* a carp on the bank beside the pond, on the net: only the situation and a "?" (no gills drawn, no gas arrows) */
@@ -107,28 +121,31 @@
     T(358, 118, '?', '?', { size: 40, weight: 800, fill: ORANGE }), 226);
   /* the heart sends blood straight to the muscle cells; the lungs box is only a dashed outline: "skipped" */
   var picSkipLungs = card(
-    '<rect x="110" y="24" width="180" height="52" rx="14" fill="#f8fafc" stroke="' + BOX_LINE + '" stroke-width="2.5" stroke-dasharray="7 6"/>' +
-    T(200, 47, 'Phổi (bỏ qua)', 'Lungs (skipped)', { size: 22, weight: 800, fill: MUTED }) +
-    bX(200, 150, 'Tim', 'Heart', CRIMSON, 120) +
-    aL(200, 178, 200, 222, CRIMSON, '', '', 0, 0) +
+    '<rect x="110" y="18" width="180" height="60" rx="14" fill="#f8fafc" stroke="' + BOX_LINE + '" stroke-width="2.5" stroke-dasharray="7 6"/>' +
+    T(200, 44, 'Phổi (bỏ qua)', 'Lungs (skipped)', { size: 22, weight: 800, fill: MUTED }) +
+    bX(200, 146, 'Tim', 'Heart', CRIMSON, 120) +
+    aL(200, 178, 200, 220, CRIMSON, '', '', 0, 0) +
     bX(200, 252, 'Tế bào cơ: ?', 'Muscle cells: ?', BLUE, 200), 300);
-  /* an earthworm in loose damp soil: no lungs, no gills, no gas arrows drawn */
-  var picWormSoil = card(
-    T(200, 36, 'Giun đất trong đất ẩm', 'An earthworm in damp soil', { size: 22, weight: 800, fill: INK }) +
-    '<rect x="8" y="112" width="384" height="126" rx="10" fill="#a16207" opacity="0.85"/>' +
-    [[40, 136], [92, 222], [150, 128], [330, 132], [356, 216], [300, 226], [60, 186]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#78350f"/>'; }).join('') +
-    [[120, 206], [250, 220], [372, 166]].map(function (p) { return '<path d="M' + p[0] + ',' + (p[1] - 8) + ' q5,7 0,11 q-5,-4 0,-11 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="1.5"/>'; }).join('') +
-    '<g transform="translate(200 176) scale(2.4)">' + glyph('worm', 0, 0).replace('stroke="#b45309"', 'stroke="#f9a8d4"') + '</g>' +
-    T(200, 102, '?', '?', { size: 40, weight: 800, fill: ORANGE }), 252);
+
+  /* an earthworm on a dry concrete yard at noon: no lungs, no gills, no gas arrows drawn */
+  var picWormYard = card(
+    T(170, 36, 'Trưa nắng', 'Sunny noon', { size: 22, weight: 800, fill: INK }) +
+    '<circle cx="346" cy="46" r="20" fill="#facc15" stroke="#f59e0b" stroke-width="2"/>' +
+    [0, 45, 90, 135, 180, 225, 270, 315].map(function (d) { return '<path d="M346,18 L346,8" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" transform="rotate(' + d + ' 346 46)"/>'; }).join('') +
+    '<rect x="8" y="122" width="384" height="116" rx="10" fill="#d1d5db" stroke="#9ca3af" stroke-width="2"/>' +
+    '<path d="M136,122 L112,238 M264,122 L288,238 M8,180 L392,180" stroke="#9ca3af" stroke-width="2.5" fill="none"/>' +
+    '<path d="M330,196 l10,12 l-4,12 l12,10 M40,136 l12,8 l-2,12" stroke="#6b7280" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<g transform="translate(200 182) scale(2.4)">' + glyph('worm', 0, 0).replace('stroke="#b45309"', 'stroke="#db7793"') + '</g>' +
+    T(200, 112, '?', '?', { size: 40, weight: 800, fill: ORANGE }), 252);
 
   /* 4. the airway in a human (Bài 28, Hình 28.4): the inhale runs down, the exhale comes back up */
   var AIR = [['Mũi', 'Nose'], ['Hầu', 'Pharynx'], ['Thanh quản', 'Larynx'], ['Khí quản', 'Trachea'], ['Phế quản', 'Bronchi'], ['Phổi', 'Lungs']];
   var picAirway = card(
     T(200, 26, 'Đường khí ở người', 'The airway in a human', { size: 22, weight: 800, fill: MUTED }) +
-    AIR.map(function (a, i) { return bX(106, 68 + i * 62, a[0], a[1], i === 5 ? TEAL : null, 132, 48); }).join('') +
-    [0, 1, 2, 3, 4].map(function (i) { return arrow(106, 94 + i * 62, 106, 106 + i * 62, TEAL, 5); }).join('') +
-    arrow(252, 74, 252, 360, TEAL, 5) + T(252, 392, 'hít vào', 'inhale', { size: 22, weight: 800, fill: TEAL }) +
-    arrow(346, 360, 346, 74, ORANGE, 5) + T(346, 392, 'thở ra', 'exhale', { size: 22, weight: 800, fill: ORANGE }), 424);
+    AIR.map(function (a, i) { return bX(106, 90 + i * 78, a[0], a[1], i === 5 ? TEAL : null, 150); }).join('') +
+    [0, 1, 2, 3, 4].map(function (i) { return arrow(106, 119 + i * 78, 106, 139 + i * 78, TEAL, 5); }).join('') +
+    arrow(252, 74, 252, 440, TEAL, 5) + T(252, 470, 'hít vào', 'inhale', { size: 22, weight: 800, fill: TEAL }) +
+    arrow(346, 440, 346, 74, ORANGE, 5) + T(346, 470, 'thở ra', 'exhale', { size: 22, weight: 800, fill: ORANGE }), 516);
 
   /* 5. alveolus -> blood -> cell (Bài 28, trang in 120): gas does not park in the lungs */
   var picAlveolus = card(
@@ -138,29 +155,29 @@
     aL(242, 84, 280, 84, TEAL, '', '', 0, 0) + aL(280, 116, 242, 116, CO2, '', '', 0, 0) +
     T(149, 58, 'O₂', 'O₂', { size: 22, weight: 800, fill: TEAL }) + T(261, 58, 'O₂', 'O₂', { size: 22, weight: 800, fill: TEAL }) +
     T(149, 146, 'CO₂', 'CO₂', { size: 22, weight: 800, fill: CO2 }) + T(261, 146, 'CO₂', 'CO₂', { size: 22, weight: 800, fill: CO2 }) +
-    T(200, 176, 'O₂ vào máu, rồi tới tế bào', 'O₂ into the blood, then the cells', { size: 22, weight: 800, fill: INK }) +
-    T(200, 222, 'khí không dừng ở phổi', 'gas does not park in the lungs', { size: 22, weight: 700, fill: MUTED }), 254);
+    T(200, 190, 'O₂ vào máu, rồi tới tế bào', 'O₂ into the blood, then the cells', { size: 22, weight: 800, fill: INK }) +
+    T(200, 244, 'khí không dừng ở phổi', 'gas does not park in the lungs', { size: 22, weight: 700, fill: MUTED }), 282);
 
   /* 6. a meal on its way (Bài 31, Hình 31.1): nutrients turn right into the blood, residue goes down and out */
   var picGut = card(
-    bX(86, 50, 'Miệng', 'Mouth', null, 108) + bX(86, 136, 'Ruột non', 'Small intestine', ORANGE) +
-    bX(86, 222, 'Ruột già', 'Large intestine', null) + bX(86, 308, 'Hậu môn', 'Anus', BROWN, 118) +
-    bX(300, 136, 'Máu', 'Blood', CRIMSON, 80) + bX(300, 240, 'Tế bào', 'Body cell', BLUE, 108) +
-    arrow(86, 78, 86, 110, BROWN, 5) + arrow(86, 164, 86, 196, BROWN, 5) + arrow(86, 250, 86, 282, BROWN, 5) +
-    aL(172, 136, 258, 136, ORANGE, '', '', 0, 0) + arrow(300, 164, 300, 214, ORANGE, 5) +
-    arrow(86, 336, 86, 356, BROWN, 5) + T(128, 356, 'phân', 'faeces', { size: 22, weight: 800, fill: BROWN, anchor: 'start' }), 396);
+    bX(92, 40, 'Miệng', 'Mouth', null, 108) + bX(92, 132, 'Ruột non', 'Small intestine', ORANGE) +
+    bX(92, 224, 'Ruột già', 'Large intestine', null) + bX(92, 316, 'Hậu môn', 'Anus', BROWN, 118) +
+    bX(306, 132, 'Máu', 'Blood', CRIMSON, 80) + bX(306, 224, 'Tế bào', 'Body cell', BLUE, 116) +
+    arrow(92, 71, 92, 101, BROWN, 5) + arrow(92, 163, 92, 193, BROWN, 5) + arrow(92, 255, 92, 285, BROWN, 5) +
+    aL(180, 132, 260, 132, ORANGE, '', '', 0, 0) + arrow(306, 163, 306, 193, ORANGE, 5) +
+    arrow(92, 347, 92, 376, BROWN, 5) + T(120, 372, 'phân', 'faeces', { size: 22, weight: 800, fill: BROWN, anchor: 'start' }), 410);
 
   /* 7. digestion is not the same as exchange in the cells (myth 5) */
   var picCompare = card(
-    '<line x1="200" y1="44" x2="200" y2="216" stroke="#cbd5e1" stroke-width="2"/>' +
+    '<line x1="200" y1="20" x2="200" y2="268" stroke="#cbd5e1" stroke-width="2"/>' +
     T(100, 32, 'Tiêu hoá', 'Digestion', { size: 22, weight: 800, fill: ORANGE }) +
-    T(300, 32, 'Trao đổi chất', 'Cell exchange', { size: 22, weight: 800, fill: TEAL }) +
-    bX(100, 90, 'Ruột non', 'Small intestine', ORANGE, 130) + bX(100, 176, 'Máu', 'Blood', CRIMSON, 80) +
-    arrow(100, 116, 100, 148, ORANGE, 5) +
-    T(100, 222, 'vào máu', 'into blood', { size: 22, weight: 700, fill: INK }) +
-    bX(300, 90, 'Tế bào', 'Body cell', BLUE, 108) + bX(300, 176, 'Phổi, thận, da', 'Lungs, kidney, skin', CO2, 170) +
-    arrow(300, 116, 300, 148, CO2, 5) +
-    T(300, 222, 'thải ra ngoài', 'thrown out', { size: 22, weight: 700, fill: INK }), 254);
+    T(302, 32, 'Trao đổi chất', 'Cell exchange', { size: 22, weight: 800, fill: TEAL }) +
+    bX(100, 100, 'Ruột non', 'Small intestine', ORANGE, 130) + bX(100, 192, 'Máu', 'Blood', CRIMSON, 80) +
+    arrow(100, 131, 100, 161, ORANGE, 5) +
+    T(100, 246, 'vào máu', 'into blood', { size: 22, weight: 700, fill: INK }) +
+    bX(302, 100, 'Tế bào', 'Body cell', BLUE, 116) + bX(302, 192, 'Phổi, thận, da', 'Lung, kidney, skin', CO2, 170) +
+    arrow(302, 131, 302, 161, CO2, 5) +
+    T(302, 246, 'thải ra ngoài', 'thrown out', { size: 22, weight: 700, fill: INK }), 284);
 
   /* 8. water coming in (Bài 31, trang in 132): absorbed along the gut (the large intestine takes the most), into the
    *   vessels, on to the cells */
@@ -172,36 +189,36 @@
 
   /* 9. water going out: the kidney filters the blood, the skin lets sweat out (Bài 31, Hình 31.3, 31.4) */
   var picUrinary = card(
-    bX(150, 56, 'Máu', 'Blood', CRIMSON, 80) + bX(150, 148, 'Thận', 'Kidney', BLUE, 92) +
-    bX(150, 240, 'Bàng quang', 'Bladder', null, 150) + bX(150, 332, 'Ống đái', 'Urethra', BLUE, 116) +
-    aL(150, 84, 150, 120, BLUE, 'lọc máu', 'filters', 140, 104, 'end') +
-    aL(150, 176, 150, 212, BLUE, 'ống dẫn', 'ureter', 140, 196, 'end') +
-    aL(150, 268, 150, 304, BLUE, 'nước tiểu', 'urine', 140, 288, 'end') +
-    bX(322, 148, 'Da', 'Skin', TEAL, 80) + bX(322, 268, 'Mồ hôi', 'Sweat', TEAL, 116) +
-    arrow(190, 70, 288, 124, TEAL, 5) + arrow(322, 176, 322, 238, TEAL, 5), 372);
+    bX(150, 38, 'Máu', 'Blood', CRIMSON, 80) + bX(150, 154, 'Thận', 'Kidney', BLUE, 92) +
+    bX(150, 270, 'Bàng quang', 'Bladder', null, 150) + bX(150, 386, 'Ống đái', 'Urethra', BLUE, 116) +
+    aL(150, 69, 150, 123, BLUE, 'lọc máu', 'filters', 138, 92, 'end') +
+    aL(150, 185, 150, 239, BLUE, 'ống dẫn', 'ureter', 138, 208, 'end') +
+    aL(150, 301, 150, 355, BLUE, 'nước tiểu', 'urine', 138, 324, 'end') +
+    bX(322, 154, 'Da', 'Skin', TEAL, 80) + bX(322, 270, 'Mồ hôi', 'Sweat', TEAL, 116) +
+    arrow(194, 50, 296, 122, TEAL, 5) + arrow(322, 185, 322, 239, TEAL, 5), 426);
 
   /* 10. the two loops (Bài 31, Hình 31.5): up to the lungs and back, down to the body and back */
   var picCirc = card(
-    bX(200, 48, 'Phổi', 'Lungs', TEAL, 92) + bX(200, 168, 'Tim', 'Heart', CRIMSON, 88) +
+    bX(200, 42, 'Phổi', 'Lungs', TEAL, 92) + bX(200, 166, 'Tim', 'Heart', CRIMSON, 88) +
     bX(200, 290, 'Tế bào cả cơ thể', 'Cells of the whole body', BLUE, 216) +
-    arrow(150, 134, 150, 78, VIOLET, 5) + arrow(250, 78, 250, 134, CRIMSON, 5) +
-    arrow(150, 202, 150, 258, CRIMSON, 5) + arrow(250, 258, 250, 202, VIOLET, 5) +
-    T(68, 106, 'vòng nhỏ', 'lung loop', { size: 22, weight: 800, fill: VIOLET }) +
-    T(68, 232, 'vòng lớn', 'body loop', { size: 22, weight: 800, fill: CRIMSON }) +
-    T(200, 352, 'tím: máu đỏ thẫm, nghèo O₂', 'violet: dark red blood, low in O₂', { size: 22, weight: 700, fill: VIOLET }) +
-    T(200, 410, 'đỏ: máu đỏ tươi, giàu O₂', 'red: bright red blood, rich in O₂', { size: 22, weight: 700, fill: CRIMSON }), 446);
+    arrow(150, 136, 150, 73, VIOLET, 5) + arrow(250, 73, 250, 136, CRIMSON, 5) +
+    arrow(150, 197, 150, 259, CRIMSON, 5) + arrow(250, 259, 250, 197, VIOLET, 5) +
+    T(70, 100, 'vòng nhỏ', 'lung loop', { size: 22, weight: 800, fill: VIOLET }) +
+    T(70, 220, 'vòng lớn', 'body loop', { size: 22, weight: 800, fill: CRIMSON }) +
+    T(200, 350, 'tím: máu đỏ thẫm, nghèo O₂', 'violet: dark red blood, low in O₂', { size: 22, weight: 700, fill: VIOLET }) +
+    T(200, 408, 'đỏ: máu đỏ tươi, giàu O₂', 'red: bright red blood, rich in O₂', { size: 22, weight: 700, fill: CRIMSON }), 446);
 
   /* 11. who carries the O2 inside the blood (the grade 8 detail, flagged as such) */
   var picBlood = card(
-    '<rect x="20" y="52" width="360" height="112" rx="22" fill="#fee2e2" stroke="' + CRIMSON + '" stroke-width="2.5"/>' +
+    '<rect x="20" y="66" width="360" height="112" rx="22" fill="#fee2e2" stroke="' + CRIMSON + '" stroke-width="2.5"/>' +
     [110, 200, 290].map(function (cx) {
-      return '<circle cx="' + cx + '" cy="108" r="26" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>' +
-        heap(cx, 108, 3, function (x, y) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" fill="' + TEAL + '"/>'; }, 15);
+      return '<circle cx="' + cx + '" cy="122" r="26" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>' +
+        heap(cx, 122, 3, function (x, y) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" fill="' + TEAL + '"/>'; }, 15);
     }).join('') +
-    T(200, 38, 'Máu chảy trong mạch', 'Blood flowing in a vessel', { size: 22, weight: 800, fill: MUTED }) +
-    lead(110, 136, 110, 190) + T(110, 212, 'hồng cầu', 'red cell', { size: 22, weight: 800, fill: INK }) +
-    lead(290, 140, 290, 190) + T(290, 212, 'huyết tương', 'plasma', { size: 22, weight: 800, fill: INK }) +
-    T(200, 258, 'O₂ bám vào hồng cầu để đi', 'the O₂ dots ride on red cells', { size: 22, weight: 800, fill: INK }), 290);
+    T(200, 28, 'Máu chảy trong mạch', 'Blood flowing in a vessel', { size: 22, weight: 800, fill: MUTED }) +
+    lead(110, 150, 110, 200) + T(110, 222, 'hồng cầu', 'red cell', { size: 22, weight: 800, fill: INK }) +
+    lead(332, 140, 300, 200) + T(290, 222, 'huyết tương', 'plasma', { size: 22, weight: 800, fill: INK }) +
+    T(200, 282, 'O₂ bám vào hồng cầu để đi', 'the O₂ dots ride on red cells', { size: 22, weight: 800, fill: INK }), 322);
 
   /* 12. the whole lesson in one picture: six one-way lanes, three stops each */
   var LANES = [
@@ -215,7 +232,7 @@
   var COLS = [66, 200, 334];
   function lane(L, y) {
     var ws = L.slice(0, 3).map(function (n) { return wOf(n[0], n[1]); }), s = '', i;
-    for (i = 0; i < 3; i++) s += bX(COLS[i], y, L[i][0], L[i][1], i === 2 ? L[3] : null, ws[i], 48);
+    for (i = 0; i < 3; i++) s += bX(COLS[i], y, L[i][0], L[i][1], i === 2 ? L[3] : null, ws[i]);
     for (i = 0; i + 1 < 3; i++) {
       var from = COLS[i] + ws[i] / 2 + 4, to = COLS[i + 1] - ws[i + 1] / 2 - 4;
       assertRoom(from, to, L[i][0]);
@@ -226,11 +243,11 @@
   function assertRoom(from, to, name) { if (to - from < 16) throw new Error('no room for the arrow after ' + name); }
   var figMap = card(
     T(200, 26, 'Sáu đường đi trong cơ thể', 'Six one-way roads in the body', { size: 22, weight: 800, fill: INK }) +
-    LANES.map(function (L, i) { return lane(L, 78 + i * 74); }).join(''), 492);
+    LANES.map(function (L, i) { return lane(L, 92 + i * 77); }).join(''), 514);
 
   KL.registerLesson({
     id: 'b7-animal-exchange',
-    version: 5,
+    version: 6,
     minutes: 40,
     summary: q('Con ăn và thở mỗi ngày. Thức ăn vào miệng rồi đi đâu? Khí vào phổi có dừng ở phổi không? Bài này vẽ từng mũi tên.',
       'You eat and breathe every day. Where does food go after the mouth? Does air stop in the lungs? This lesson draws every arrow.'),
@@ -276,9 +293,9 @@
             'An Air box at the upper left, a Breakfast box at the lower left and a Muscle cells box on the right. In the middle sits a dashed circle with a question mark: a teal arrow from Air and an orange arrow from Breakfast both point into it, and a blue arrow runs from it to the Muscle cells.') },
         prompt: q('Vì sao lúc chạy con phải thở gấp và tim đập nhanh hơn?', 'Why do you breathe faster and your heart beat harder when you run?'),
         options: [
-          { text: q('Không khí ở phổi chỉ làm ngực phập phồng cho vui', 'Air in the lungs only puffs the chest up and down') },
-          { text: q('Máu phải chở oxygen từ phổi tới tế bào chân, nên tim đập nhanh hơn', 'Blood has to carry oxygen from the lungs to the leg cells, so the heart speeds up') },
-          { text: q('Khí đi thẳng từ phổi xuống chân theo ống khí, không cần máu', 'Air travels straight from the lungs down the leg through air tubes, with no blood') }
+          { text: q('Phổi chỉ chứa khí tạm cho đỡ mệt, còn cơ chân tự dùng năng lượng có sẵn', 'Lungs only hold air briefly while leg muscles run on stored energy alone') },
+          { text: q('Máu phải chở nhiều oxygen từ phổi tới tế bào chân nên tim đập nhanh hơn', 'Blood must carry oxygen from the lungs to leg cells, so the heart beats faster') },
+          { text: q('Khí đi thẳng từ phổi xuống cơ chân theo đường ống khí, không cần máu chở', 'Air travels straight from the lungs down to the leg via air tubes, without blood') }
         ],
         answer: 1,
         reveal: q('Cả oxygen lẫn chất dinh dưỡng đều phải **gặp nhau ở máu**. Máu chở oxygen từ phổi và chất dinh dưỡng từ ruột non tới tế bào cơ chân; tế bào dùng xong thì trả CO₂ và chất thừa cho máu mang đi bỏ. Chạy nhiều thì cần tiếp phẩm nhanh nên tim đập nhanh và con thở gấp.',
@@ -322,17 +339,17 @@
 
           /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
           { type: 'check', question: { id: 'b7-ae-chk-gill-air', type: 'mcq', kind: 'explain',
-            prompt: q('Kéo lưới, cá chép bị đưa lên bờ. Không khí có nhiều oxygen hơn nước, vậy mà chỉ ít phút sau cá đã ngạt. Vì sao?', 'Pulled up in a net, a carp is placed on land. Air holds more oxygen than water, yet the fish suffocates within minutes. Why?'),
+            prompt: q('Trong nước, các lá mang của cá chép xoè rời nhau. Lên bờ, chúng dính bết lại. Vì sao cá vẫn ngạt dù không khí có nhiều O₂ hơn nước?', 'In water, a carp’s gill sheets spread apart. On land they stick together. Why does the fish still suffocate although air holds more O₂ than water?'),
             figure: { svg: picCarpBank, alt: q('Một con cá chép vừa kéo lưới nằm trên bờ đất cạnh mép ao kèm dấu hỏi phía trên.', 'A freshly netted carp lying on the bank beside a pond with a question mark above it.') },
             options: [
-              { text: q('Mang chỉ lấy được oxygen hoà tan trong nước chảy qua mang', 'Gills can only absorb oxygen dissolved in water flowing over them'), correct: true,
-                feedback: q('Đúng. Mang cá thích nghi để lấy khí oxygen hoà tan khi dòng nước liên tục chảy qua mang; lên bờ không có nước chảy qua nên cá bị ngạt.', 'Right. Fish gills are built to absorb dissolved oxygen as water flows past them; out on land with no water flow, the fish suffocates.') },
-              { text: q('Trên cạn không có nước để cá uống vào lấy oxygen', 'On land there is no water for the fish to drink for oxygen'),
-                feedback: q('Cá không uống nước xuống bụng để lấy oxygen. Cá há miệng để dòng nước chảy qua mang rồi thoát ra ngoài, giúp oxygen hoà tan đi vào máu.', 'Fish do not drink water into the stomach for oxygen. Water enters the mouth, flows over the gills, and exits so dissolved oxygen enters the blood.') },
-              { text: q('Cá lấy CO₂ hoà tan trong nước để thở, trên cạn thiếu CO₂', 'Fish breathe dissolved CO₂ in water, and land lacks CO₂'),
-                feedback: q('Cũng như các động vật khác, cá cần lấy khí oxygen để hô hấp tế bào và thải khí CO₂ ra ngoài, chứ không thở bằng CO₂.', 'Like other animals, fish need oxygen for cellular respiration and release carbon dioxide rather than breathing CO₂.') }
+              { text: q('Chỉ còn ít bề mặt để O₂ đi từ không khí vào máu', 'Little surface is left for O₂ to pass into the blood'), correct: true,
+                feedback: q('Đúng. Mang còn khô dần, nên O₂ càng khó khuếch tán vào máu.', 'Right. The gills also dry out, so it is even harder for O₂ to diffuse into the blood.') },
+              { text: q('Trên bờ cá không có nước để uống nên thiếu O₂', 'On land the fish has no water to drink to get its O₂'),
+                feedback: q('Cá không lấy O₂ bằng cách uống. O₂ vào máu ở mang.', 'Fish do not get O₂ by drinking. O₂ enters the blood at the gills.') },
+              { text: q('Không khí có quá ít CO₂ nên cá không thở được', 'Air has too little CO₂, so the fish is unable to breathe'),
+                feedback: q('Cá cần O₂ và thải CO₂, giống các động vật khác.', 'Fish need O₂ and give out CO₂, like other animals.') }
             ],
-            explain: q('Mang cá chỉ trao đổi được oxygen hoà tan trong dòng nước chảy qua mang, nên lên cạn cá nhanh bị ngạt dù không khí giàu oxygen hơn nước.', 'Fish gills only take in dissolved oxygen from flowing water, so fish quickly suffocate on land even though air contains more oxygen.') } },
+            explain: q('Có nhiều O₂ xung quanh chưa đủ, còn cần bề mặt rộng và ẩm để O₂ đi vào máu.', 'Plenty of O₂ nearby is not enough; a wide, moist surface is needed for it to enter the blood.') } },
 
           { type: 'chain', title: q('Ở người, khí đi qua những cơ quan nào?', 'Which organs does air pass through in a human?'), items: [
             { svg: picAirway,
@@ -349,16 +366,16 @@
           { type: 'callout', kind: 'myth', text: q('**“Khí vào phổi rồi nằm ở phổi.”** Sai. Phổi chỉ là **nơi giao hàng**: O₂ phải qua phế nang vào máu, máu chở tới tế bào. O₂ mà dừng ở phổi thì tế bào chết đói khí.',
             '**"Air goes into the lungs and stays there."** Wrong. The lungs are only the **delivery point**: O₂ must cross from the alveolus into the blood, and the blood carries it to the cells. If O₂ parked in the lungs the cells would starve.') },
           { type: 'check', question: { id: 'c-o2', type: 'mcq',
-            prompt: q('Chọn đường đi đúng của khí oxygen, tính từ lúc con hít vào.', 'Choose the correct road for oxygen, starting with the inhale.'),
+            prompt: q('Không khí hít vào có khoảng 21% O₂ và 0,04% CO₂. Khí thở ra có khoảng 16% O₂ và 4% CO₂. Kết luận nào đúng?', 'Air breathed in has about 21% O₂ and 0.04% CO₂. Air breathed out has about 16% O₂ and 4% CO₂. Which conclusion is right?'),
             options: [
-              { text: q('Không khí → phổi → tế bào → máu', 'Air → lungs → cells → blood'),
-                feedback: q('Máu phải nhận O₂ ở phế nang trước khi đem tới tế bào. Tế bào không nhận khí trực tiếp từ phổi.', 'The blood picks O₂ up in the alveolus before the cells get it. Cells do not take air straight from the lungs.') },
-              { text: q('Không khí → phổi → máu → tế bào', 'Air → lungs → blood → cells'), correct: true,
-                feedback: q('Đúng. O₂ khuếch tán từ phế nang vào máu, máu chở tới tế bào.', 'Right. O₂ diffuses from the alveolus into the blood, and the blood carries it to the cells.') },
-              { text: q('Không khí → máu → phổi → tế bào', 'Air → blood → lungs → cells'),
-                feedback: q('Không khí chưa vào máu ngay ở mũi. Nó phải xuống tới phế nang của phổi trước đã.', 'Air does not enter the blood at the nose. It has to reach the alveoli of the lungs first.') }
+              { text: q('Cơ thể lấy hết O₂ có trong khí hít vào', 'The body takes all the O₂ from each breath'),
+                feedback: q('Khí thở ra vẫn còn khoảng 16% O₂, nên không phải lấy hết.', 'Breathed-out air still has about 16% O₂, so not all of it is taken.') },
+              { text: q('Cơ thể lấy một phần O₂ và thải ra CO₂', 'The body takes some O₂ and gives out CO₂'), correct: true,
+                feedback: q('Đúng. O₂ giảm từ khoảng 21% còn 16%, CO₂ tăng từ 0,04% lên 4%.', 'Right. O₂ falls from about 21% to 16%, and CO₂ rises from 0.04% to 4%.') },
+              { text: q('Cơ thể lấy CO₂ vào và thải bớt O₂ ra', 'The body takes in CO₂ and gives out some O₂'),
+                feedback: q('Con so lại: khí nào nhiều lên khi thở ra?', 'Compare again: which gas goes up in breathed-out air?') }
             ],
-            explain: q('Chiều của O₂ là: môi trường → cơ quan trao đổi khí → máu → tế bào.', 'The direction of O₂ is: surroundings → gas-exchange organ → blood → cell.') } },
+            explain: q('Phần O₂ hụt đi đã vào máu tới tế bào. Phần CO₂ tăng thêm là do tế bào thải ra.', 'The missing O₂ went into the blood and on to the cells. The extra CO₂ came from the cells.') } },
 
           { type: 'chain', title: q('Từ bữa ăn tới tế bào, rồi chất cặn bã ra ngoài', 'From a meal to a cell, and the leftovers out'), items: [
             { svg: picGut,
@@ -375,16 +392,16 @@
           { type: 'callout', kind: 'myth', text: q('**“Động vật chỉ ăn nên chỉ lấy vào.”** Sai. Lấy vào là phải thải ra: CO₂ qua phổi, nước tiểu qua thận, mồ hôi qua da, phân qua hậu môn. Không thải thì cơ thể ngập chất thừa.',
             '**"Animals eat, so they only take things in."** Wrong. Taking in means giving out: CO₂ by the lungs, urine by the kidney, sweat by the skin, faeces by the anus. No exit and the body drowns in waste.') },
           { type: 'check', question: { id: 'c-faeces', type: 'mcq',
-            prompt: q('Chất nào do **tế bào** tạo ra rồi được máu chở đi thải?', 'Which substance is **made by the cells** and then carried off by the blood?'),
+            prompt: q('Sau bữa ngô luộc, có khi vỏ hạt ngô còn nguyên trong phân. Mảnh vỏ ấy đã đi qua đâu trong cơ thể?', 'After a meal of boiled corn, whole corn skins may appear in the faeces. Where in the body did those skins go?'),
             options: [
-              { text: q('CO₂, vì tế bào tạo ra khi trao đổi chất', 'CO₂, because cells make it during exchange'), correct: true,
-                feedback: q('Đúng. CO₂ là sản phẩm thải của tế bào, máu chở tới phổi rồi ra ngoài khi thở ra.', 'Right. CO₂ is cell waste; the blood takes it to the lungs and it leaves on the exhale.') },
-              { text: q('Phân, vì phân sinh ra trong tế bào', 'Faeces, because faeces is made inside cells'),
-                feedback: q('Phân là chất cặn bã **chưa từng vào tế bào**: nó nằm trong ống tiêu hoá rồi đi ra qua hậu môn.', 'Faeces is leftover residue that **never entered a cell**: it stays inside the gut tube and leaves through the anus.') },
-              { text: q('Nước uống, vì tế bào thải ra nước uống qua ống đái', 'Drinking water, because cells throw out drinking water through the urethra'),
-                feedback: q('Nước uống đi vào cơ thể qua miệng. Nước thải đi ra dưới dạng nước tiểu và mồ hôi.', 'Drinking water comes in through the mouth. Waste water leaves as urine and sweat.') }
+              { text: q('Đi suốt trong ống tiêu hoá, không vào máu', 'All the way along the gut, never into the blood'), correct: true,
+                feedback: q('Đúng. Vỏ ngô không được tiêu hoá thành chất nhỏ nên không hấp thụ được.', 'Right. The skin was not broken into small substances, so it could not be absorbed.') },
+              { text: q('Vào máu, rồi từ máu quay về ruột già', 'Into the blood, then back to the large intestine'),
+                feedback: q('Chỉ chất đơn giản mới vào được máu. Mảnh vỏ còn nguyên thì quá lớn.', 'Only simple substances enter the blood. A whole piece of skin is far too big.') },
+              { text: q('Theo máu tới tế bào rồi bị tế bào thải ra', 'With the blood to cells, which then threw them out'),
+                feedback: q('Tế bào thải CO₂ và chất tan, không thải mảnh vỏ ngô.', 'Cells give out CO₂ and dissolved waste, not pieces of corn skin.') }
             ],
-            explain: q('Đừng lẫn hai chuyện: tiêu hoá đẩy chất cặn bã ra khỏi ống tiêu hoá; bài tiết đẩy chất thải do tế bào tạo ra ra khỏi cơ thể.', 'Do not mix the two: digestion pushes residue out of the gut, excretion pushes cell waste out of the body.') } },
+            explain: q('Phân chủ yếu là phần chưa được hấp thụ. Chất tế bào thải ra thì đi theo máu.', 'Faeces is mostly what was never absorbed. Cell waste travels in the blood.') } },
 
           { type: 'chain', title: q('Nước vào và nước ra', 'Water coming in and going out'), items: [
             { svg: picWaterIn,
@@ -451,27 +468,26 @@
       practice: {
         questions: [
           { id: 'p-o2-order', type: 'order', kind: 'explain',
-            prompt: q('Xếp các chặng theo đúng thứ tự mà khí oxygen đi qua, từ lúc hít vào.', 'Put the stages in the order oxygen actually passes them, from the inhale.'),
+            prompt: q('Một hồng cầu vừa nhận O₂ ở phổi. Xếp 4 chặng tiếp theo của nó khi Lan đang chạy tiếp sức.', 'A red blood cell has just picked up O₂ in the lungs. Order its next 4 stages while Lan runs a relay.'),
             items: [
-              { text: q('Mũi, hầu, thanh quản, khí quản, phế quản', 'Nose, pharynx, larynx, trachea, bronchi') },
-              { text: q('Phế nang ở phổi', 'Alveoli in the lungs') },
-              { text: q('Máu', 'Blood') },
-              { text: q('Tế bào cơ thể', 'A body cell') }
+              { text: q('Về tim cùng máu đỏ tươi', 'Returns to the heart in bright red blood') },
+              { text: q('Theo vòng lớn tới bắp chân', 'Takes the body loop to the calf') },
+              { text: q('Nhường O₂, nhận CO₂', 'Gives up O₂, picks up CO₂') },
+              { text: q('Qua tim rồi trở lại phổi', 'Passes the heart, back to the lungs') }
             ],
-            wrongFeedback: q('Không khí đi theo đường dẫn khí xuống phổi trước, rồi mới qua phế nang vào máu. Máu là chặng cuối trước khi tới tế bào.',
-              'Air follows the airway down into the lungs first, then crosses from the alveolus into the blood. Blood is the last stop before the cell.'),
-            explain: q('Chiều của O₂: đường dẫn khí → phế nang → máu → tế bào.', 'The way of O₂: airway → alveolus → blood → cell.') },
+            wrongFeedback: q('Máu ghé tim hai lần trong một lượt đi. Con tìm xem lần nào máu còn giàu O₂.', 'Blood visits the heart twice on one trip. Find the visit when it is still rich in O₂.'),
+            explain: q('Vòng lớn đưa O₂ tới cơ, vòng nhỏ đưa máu lên phổi thải CO₂ và nhận O₂ mới.', 'The body loop takes O₂ to the muscles; the lung loop takes blood to drop off CO₂ and load new O₂.') },
 
           { id: 'p-flow', type: 'classify', kind: 'explain',
-            prompt: q('Mỗi thứ sau đây đi vào cơ thể hay đi ra khỏi cơ thể?', 'Does each of these go into the body or out of it?'),
+            prompt: q('Phân loại từng chất sau: đi vào hay đi ra khỏi cơ thể người?', 'Sort each substance: does it go into or out of the human body?'),
             buckets: [
               { id: 'in', label: q('Đi vào', 'Goes in') },
               { id: 'out', label: q('Đi ra', 'Goes out') }
             ],
             items: [
-              { text: q('O₂ qua phổi khi hít vào', 'O₂ entering the lungs on the inhale'), bucket: 'in', feedback: q('Hít vào đưa O₂ từ môi trường vào cơ thể.', 'Breathing in brings O₂ from the surroundings into the body.') },
-              { text: q('CO₂ qua phổi khi thở ra', 'CO₂ leaving the lungs on the exhale'), bucket: 'out', feedback: q('CO₂ do tế bào thải ra, máu chở về phổi rồi ra ngoài khi thở ra.', 'Cells make the CO₂, blood carries it back to the lungs and it leaves on the exhale.') },
-              { text: q('Chất dinh dưỡng từ ruột non vào máu', 'Nutrients from the small intestine into the blood'), bucket: 'in', feedback: q('Đó là hấp thụ: chất đi từ ống tiêu hoá vào máu.', 'That is absorption: the substance moves from the gut into the blood.') },
+              { text: q('O₂ trong không khí', 'O₂ in the air'), bucket: 'in', feedback: q('Hít vào đưa O₂ từ môi trường vào cơ thể.', 'Breathing in brings O₂ from the surroundings into the body.') },
+              { text: q('CO₂ do tế bào tạo ra', 'CO₂ made by the cells'), bucket: 'out', feedback: q('CO₂ do tế bào thải ra, máu chở về phổi rồi ra ngoài khi thở ra.', 'Cells make the CO₂, blood carries it back to the lungs and it leaves on the exhale.') },
+              { text: q('Chất dinh dưỡng của bữa cơm', 'Nutrients in a rice meal'), bucket: 'in', feedback: q('Ruột non hấp thụ chất dinh dưỡng vào máu để nuôi tế bào.', 'The small intestine absorbs nutrients into the blood to feed the cells.') },
               { text: q('Phân qua hậu môn', 'Faeces through the anus'), bucket: 'out', feedback: q('Phân là chất cặn bã chưa từng được hấp thụ, thải ra qua hậu môn.', 'Faeces is residue that was never absorbed; it leaves through the anus.') },
               { text: q('Nước tiểu qua ống đái', 'Urine through the urethra'), bucket: 'out', feedback: q('Thận lọc máu tạo nước tiểu, rồi thải ra ngoài qua ống đái.', 'The kidney filters it out of the blood and it leaves through the urethra.') },
               { text: q('Nước uống qua miệng', 'Drinking water through the mouth'), bucket: 'in', feedback: q('Nước vào cơ thể chủ yếu qua thức ăn và nước uống.', 'Water comes in mainly with food and drink.') }
@@ -479,17 +495,16 @@
             explain: q('Ba đường vào: khí, chất dinh dưỡng, nước. Bốn đường ra: CO₂, phân, nước tiểu, mồ hôi.', 'Three ways in: air, nutrients, water. Four ways out: CO₂, faeces, urine, sweat.') },
 
           { id: 'p-fish', type: 'mcq', kind: 'find-error',
-            prompt: q('Bạn Nam viết: “Cá sống dưới nước nên há miệng uống nước để lấy oxygen cho cơ thể.” Nam sai ở đâu?',
-              'Nam wrote: "A fish lives in water, so it opens its mouth to drink water and get oxygen for its body." Where is Nam wrong?'),
+            prompt: q('Nước ấm chứa ít O₂ hơn. Bể cá rô phi từ 24 °C lên 32 °C, nắp mang đóng mở nhanh hơn. Nam nói: “Cá khát nên uống nhiều hơn.” Nam sai ở đâu?', 'Warm water holds less O₂. A tilapia tank goes from 24 °C to 32 °C and the gill covers beat faster. Nam says: “The fish is thirsty, so it drinks more.” Where is Nam wrong?'),
             options: [
-              { text: q('Sai ở chữ uống: nước chảy qua mang, O₂ hoà tan khuếch tán vào máu ở mang', 'Wrong about drinking: water flows past the gills and its dissolved O₂ diffuses into the blood there'), correct: true,
-                feedback: q('Đúng. Cá trao đổi khí qua mang: nước vào miệng, chảy qua mang rồi thoát ra, O₂ sang máu.', 'Right. A fish exchanges gas at the gills: water enters the mouth, flows over the gills and leaves, and its O₂ passes into the blood.') },
-              { text: q('Sai ở chữ oxygen: cá lấy CO₂ hoà tan trong nước để thở, rồi thải O₂ ra ngoài', 'Wrong about the gas: a fish takes CO₂ dissolved in the water to breathe and gives O₂ out'),
-                feedback: q('Câu này cũng sai nhưng theo chiều ngược: động vật lấy O₂ vào và thải CO₂ ra, cá cũng vậy.', 'This is wrong too, but backwards: an animal takes O₂ in and gives CO₂ out, and so does a fish.') },
-              { text: q('Không sai: cá uống nước rồi phổi lấy khí từ nước', 'Not wrong: a fish drinks and then its lungs take gas from the water'),
-                feedback: q('Cá hô hấp bằng mang chứ không có phổi, và uống nước không phải đường lấy oxygen.', 'A fish breathes with gills, not lungs, and drinking is not its oxygen route.') }
+              { text: q('Cá đẩy nhiều nước qua mang hơn để lấy đủ O₂', 'It moves more water over its gills to get enough O₂'), correct: true,
+                feedback: q('Đúng. Mỗi phần nước có ít O₂ hơn nên cần nhiều nước chảy qua mang hơn.', 'Right. Each bit of water has less O₂, so more water must pass the gills.') },
+              { text: q('Cá mở nắp mang liên tục để thải bớt O₂ thừa', 'It keeps opening its gills to give out the extra O₂'),
+                feedback: q('Nước ấm có ít O₂ hơn, nên cá thiếu chứ không thừa.', 'Warm water has less O₂, so the fish is short of it and has none to spare.') },
+              { text: q('Cá cho nước vào ruột nhanh hơn để lấy thêm O₂', 'It sends water to its gut faster to take in more O₂'),
+                feedback: q('O₂ vào máu ở mang. Nước chảy qua mang rồi ra ngoài.', 'O₂ enters the blood at the gills. The water passes over them and out.') }
             ],
-            explain: q('Cơ quan trao đổi khí của cá là mang; miệng chỉ là cửa cho nước chảy vào.', 'The gas-exchange organ of a fish is the gill; the mouth is just the inlet for the water flow.') },
+            explain: q('Thấy cá thở gấp ngày nóng, con báo người lớn để sục khí cho bể.', 'If fish breathe fast on a hot day, tell an adult so the tank can be aerated.') },
 
           /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
           { id: 'b7-ae-whatif-skip-lung-loop', type: 'mcq', kind: 'what-if',
@@ -498,36 +513,36 @@
             options: [
               { text: q('Thiếu O₂, vì máu không được nhận O₂ ở phổi', 'Short of O₂, because blood never picks up O₂ in the lungs'), correct: true,
                 feedback: q('Đúng. Vòng tuần hoàn nhỏ đưa máu lên phổi để nhận O₂ và thải CO₂; nếu bỏ vòng nhỏ, máu đi tới cơ quan sẽ không có thêm O₂ để cấp cho tế bào cơ.', 'Right. The lung loop sends blood to the lungs to pick up O₂ and release CO₂; without it, blood reaches organs lacking fresh O₂ for muscle cells.') },
-              { text: q('Vẫn đủ O₂, vì máu tự có sẵn O₂', 'Still enough O₂, because blood makes its own O₂'),
+              { text: q('Vẫn đủ O₂, vì máu tự tạo ra sẵn lượng O₂', 'Still enough O₂, because blood makes its own O₂ supply'),
                 feedback: q('Máu chỉ là phương tiện vận chuyển, không tự tạo ra O₂. Máu phải đi qua phổi theo vòng nhỏ mới lấy thêm được O₂ từ không khí.', 'Blood only transports oxygen and cannot produce it. Blood must pass through the lungs in the lung loop to load fresh O₂ from air.') },
-              { text: q('Đủ O₂ hơn, vì máu tới tế bào nhanh hơn', 'Even more O₂, because blood reaches cells faster'),
+              { text: q('Đủ O₂ hơn, vì máu đi tắt tới tế bào cơ nhanh hơn', 'Even more O₂, because blood takes a shortcut to cells faster'),
                 feedback: q('Đi đường ngắn hơn mà không ghé phổi thì máu vẫn nghèo O₂ và nhiều CO₂, nên tế bào cơ không nhận được đủ O₂.', 'Taking a shorter path without visiting the lungs leaves blood poor in O₂ and high in CO₂, so muscle cells run short of O₂.') }
             ],
             explain: q('Vòng nhỏ giúp máu lên phổi nhận O₂ và thải CO₂; nếu bỏ vòng nhỏ, máu không được nạp O₂ nên tế bào cơ sẽ thiếu O₂.', 'The lung loop loads O₂ and unloads CO₂ in the lungs; skipping it leaves blood without fresh O₂, starving muscle cells of oxygen.') },
 
           /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3 "Metabolic Reactions", CC BY-NC 4.0, https://www.openscied.org/; words and pictures our own) */
           { id: 'b7-ae-err-earthworm-lungs', type: 'mcq', kind: 'find-error',
-            prompt: q('Bạn Khoa nói: “Giun đất sống trên cạn nên chắc chắn phải có hai lá phổi nhỏ giống người để hít thở.” Khoa sai ở đâu?', 'Khoa says: "Earthworms live on land, so they must have two tiny lungs like humans to breathe." Where is Khoa wrong?'),
-            figure: { svg: picWormSoil, alt: q('Minh hoạ con giun đất nằm trong lớp đất tơi xốp ẩm kèm dấu hỏi phía trên.', 'Illustration of an earthworm in loose moist soil with a question mark above it.') },
+            prompt: q('Da giun đất có lớp nhầy ẩm để O₂ tan vào. Trưa nắng, giun lịm dần trên sân xi măng. Khoa nói: “Sân thoáng, nhiều không khí, giun không thể ngạt.” Khoa sai ở đâu?', 'An earthworm’s skin has a moist film where O₂ dissolves. At sunny noon one weakens on a concrete yard. Khoa says: “The yard is open and airy, so it cannot suffocate.” Where is Khoa wrong?'),
+            figure: { svg: picWormYard, alt: q('Con giun đất trên sân xi măng khô dưới nắng, kèm dấu hỏi.', 'An earthworm on dry concrete in the sun with a question mark.') },
             options: [
-              { text: q('Giun đất không có phổi mà trao đổi khí trực tiếp qua lớp da ẩm', 'Earthworms have no lungs and exchange gases directly through moist skin'), correct: true,
-                feedback: q('Đúng. Giun đất trao đổi khí O₂ và CO₂ trực tiếp qua lớp da mỏng luôn giữ ẩm, không có phổi như thú, chim hay bò sát.', 'Right. Earthworms exchange oxygen and carbon dioxide directly across their thin moist skin rather than using lungs.') },
-              { text: q('Giun đất thở bằng mang giống cá vì đất vườn luôn có nước mưa', 'Earthworms breathe with gills like fish because garden soil holds rainwater'),
-                feedback: q('Giun đất không có mang. Chúng lấy khí oxygen hoà tan trong lớp dịch mỏng trên bề mặt da ẩm của cơ thể.', 'Earthworms do not have gills. They absorb oxygen through the thin film of moisture covering their skin.') },
-              { text: q('Giun đất sống dưới đất nên không cần lấy khí oxygen để hô hấp', 'Earthworms live underground so they need no oxygen to respire'),
-                feedback: q('Mọi động vật đều cần oxygen cho hô hấp tế bào; giun đất lấy oxygen có trong các khe hở của đất ẩm qua da.', 'All animals need oxygen for cellular respiration; earthworms take oxygen from tiny air spaces in moist soil through their skin.') }
+              { text: q('Nắng làm da giun khô nên O₂ khó vào cơ thể', 'Sun dries its skin, so O₂ can hardly get into the body'), correct: true,
+                feedback: q('Đúng. Không khí nhiều mà da khô thì O₂ vẫn khó đi qua.', 'Right. Even with plenty of air, O₂ can hardly cross dry skin.') },
+              { text: q('Sân nắng có ít O₂ hơn hẳn trong lòng đất ẩm', 'A sunny yard has far less O₂ than the damp soil below'),
+                feedback: q('Trên sân không thiếu O₂. Con xem da giun thay đổi ra sao.', 'The yard is not short of O₂. Look at what happens to the skin.') },
+              { text: q('Giun cần ngập trong nước để thở được bằng mang', 'The worm must be under water to breathe with its gills'),
+                feedback: q('Giun đất không có mang, giun trao đổi khí qua da.', 'Earthworms have no gills; they exchange gases through the skin.') }
             ],
-            explain: q('Không phải động vật trên cạn nào cũng thở bằng phổi: giun đất trao đổi khí qua da ẩm, còn côn trùng trao đổi khí qua hệ thống ống khí.', 'Not all land animals use lungs: earthworms exchange gases through moist skin, and insects use air tubes.') },
+            explain: q('Trao đổi khí qua da cần da ẩm. Gặp giun trên sân nắng, con nhờ người lớn đưa giun về đất ẩm rồi rửa tay.', 'Gas exchange through skin needs moist skin. If you find a worm on a hot yard, ask an adult to move it to damp soil, then wash your hands.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu ruột non ngừng hấp thụ chất dinh dưỡng vào máu thì điều gì xảy ra trước tiên?',
               'If the small intestine stopped absorbing nutrients into the blood, what would happen first?'),
             options: [
-              { text: q('Tế bào thiếu nguyên liệu dù con vẫn ăn đủ', 'The cells run short of material even though the animal still eats'), correct: true,
+              { text: q('Tế bào thiếu chất dinh dưỡng dù cơ thể vẫn ăn đủ', 'Body cells run short of nutrients even though food is eaten'), correct: true,
                 feedback: q('Đúng. Ăn và tiêu hoá vẫn xong, nhưng chất không qua được máu thì không tới tế bào.', 'Right. Eating and digestion still work, but if nothing crosses into the blood it never reaches the cells.') },
-              { text: q('Phổi ngừng thải CO₂ vì CO₂ đi theo thức ăn', 'The lungs stop giving out CO₂ because CO₂ travels with the food'),
+              { text: q('Phổi ngừng thải CO₂ vì khí CO₂ đi theo thức ăn', 'The lungs stop releasing CO₂ because CO₂ moves with food'),
                 feedback: q('CO₂ do tế bào tạo ra và đi theo máu tới phổi, không đi theo thức ăn.', 'Cells make the CO₂ and the blood takes it to the lungs; it does not travel with food.') },
-              { text: q('Thận tăng lọc máu để bù chất dinh dưỡng', 'The kidney filters more blood to make up the nutrients'),
+              { text: q('Thận tăng lọc máu để tự tạo thêm chất dinh dưỡng bù', 'The kidneys filter blood faster to make extra nutrients back'),
                 feedback: q('Thận lọc để thải chất thừa, không tạo ra chất dinh dưỡng. Không hấp thụ thì cơ thể cứ thiếu.', 'The kidney filters to remove waste; it cannot build nutrients. Without absorption the body stays short.') }
             ],
             explain: q('Tiêu hoá tạo chất đơn giản; hấp thụ mới là cầu nối đưa chất vào máu để tới tế bào.', 'Digestion makes simple substances; absorption is the bridge that hands them to the blood and the cells.') },
@@ -549,17 +564,16 @@
             explain: q('Máu vừa là đường giao hàng vừa là đường chở rác; thận lọc máu, nước ra theo nước tiểu và mồ hôi.', 'Blood is both the delivery road and the rubbish road; the kidney filters blood, and water leaves as urine and sweat.') },
 
           { id: 'p-water', type: 'numeric', kind: 'compute',
-            prompt: q('Viện Dinh dưỡng Quốc gia khuyên trẻ vị thành niên cần **40 mL nước cho mỗi 1 kg** thể trọng mỗi ngày. Bạn nặng 40 kg cần bao nhiêu mL nước mỗi ngày?',
-              'The National Institute of Nutrition advises **40 mL of water per 1 kg** of body weight a day for a teenager. How many mL does a 40 kg teenager need a day?'),
+            prompt: q('Mức tham khảo: khoảng **40 mL nước/kg** mỗi ngày (Viện Dinh dưỡng Quốc gia, 2012). Một học sinh giả sử nặng 40 kg cần bao nhiêu mL nước một ngày, kể cả trong thức ăn?', 'Reference: about **40 mL of water per kg** a day (National Institute of Nutrition, 2012). How many mL of water does an assumed 40 kg student need a day, counting water in food?'),
             unit: q('mL', 'mL'),
             answer: 1600,
-            wrongFeedback: q('Lấy 40 mL nhân với số ki-lô-gam: 40 × 40. Đổi ra lít thì được 1,6 L.', 'Multiply 40 mL by the kilograms: 40 × 40. In litres that is 1.6 L.'),
+            wrongFeedback: q('Lấy số mL cho 1 kg nhân với số kg.', 'Multiply the mL for 1 kg by the number of kg.'),
             commonErrors: [
               { value: 80, feedback: q('Con cộng 40 + 40. Đây là 40 mL **cho mỗi** kg nên phải nhân.', 'You added 40 + 40. It is 40 mL **for each** kg, so multiply.') },
-              { value: 400, feedback: q('400 mL thì thiếu một chữ số 0: 40 × 40 = 1 600, không phải 40 × 10.', '400 is a missing zero: 40 × 40 = 1 600, not 40 × 10.') },
-              { value: 16, feedback: q('Con chia rồi. Hãy nhân 40 mL với 40 kg.', 'You divided instead. Multiply 40 mL by the 40 kg.') }
+              { value: 400, feedback: q('Con xem lại số chữ số 0 khi nhân hai số tròn chục.', 'Check the zeros when multiplying two tens.') },
+              { value: 16, feedback: q('Con thiếu hai chữ số 0. Nhân 4 × 4 rồi thêm số 0 của cả hai thừa số.', 'Two zeros are missing. Multiply 4 × 4, then add the zeros of both numbers.') }
             ],
-            explain: q('40 × 40 = 1 600 mL, tức 1,6 L nước mỗi ngày, chưa kể nước có trong thức ăn.', '40 × 40 = 1 600 mL, that is 1.6 L of water a day, before the water inside food.') }
+            explain: q('40 × 40 = 1 600 mL, tức 1,6 L. Canh và trái cây cũng góp một phần. Trời nóng hay vận động nhiều thì cần thêm.', '40 × 40 = 1 600 mL, that is 1.6 L. Soup and fruit supply part of it. Hot days and exercise call for more.') }
         ]
       },
 
@@ -571,27 +585,26 @@
           alt: q('Nước uống xuống ống tiêu hoá, sang máu, tới tế bào.', 'Drinking water down to the gut, across to the blood and on to the cells.') },
         questions: [
           { id: 'a-coal', type: 'mcq', kind: 'real-world',
-            prompt: q('Mùa lạnh, một gia đình đốt chậu than củi trong phòng ngủ đóng kín cửa. Vì sao nguy hiểm?',
-              'In cold weather a family leaves a bowl of burning coal in a closed bedroom. Why is that dangerous?'),
+            prompt: q('Than cháy trong phòng kín sinh ra khí CO không màu, không mùi. CO bám vào hồng cầu, chiếm chỗ của O₂. Vì sao người trong phòng có thể ngất dù vẫn đang thở?', 'Charcoal burning in a closed room makes CO, a gas with no colour or smell. CO sticks to red blood cells and takes the place of O₂. Why can people faint while still breathing?'),
             options: [
-              { text: q('Khí than chứa nhiều CO₂ và CO, làm giảm O₂ mà máu chở tới tế bào', 'Coal smoke is rich in CO₂ and CO, so less O₂ reaches the cells by blood'), correct: true,
-                feedback: q('Đúng. Phòng kín thì O₂ cạn dần, khí độc tăng; tế bào cần O₂ liên tục nên con người có thể ngạt.', 'Right. In a closed room O₂ runs down and the poisonous gas builds up; cells need O₂ non-stop, so people can suffocate.') },
-              { text: q('Chỉ nguy hiểm vì phòng tối, không nhìn thấy gì', 'It is dangerous only because the room is dark'),
-                feedback: q('Cái đáng sợ là khí đốt than, không phải bóng tối. Mở cửa cho sáng thì bếp than vẫn phải tắt.', 'The danger is the smoke, not the dark. An open, bright room is still unsafe with a coal brazier in it.') },
-              { text: q('Không nguy hiểm, vì người chỉ cần O₂ lúc hoạt động, còn lúc ngủ thì không cần', 'It is safe, since people only need O₂ while active and never while asleep'),
-                feedback: q('Tế bào cần O₂ cả lúc ngủ. Trao đổi khí không bao giờ nghỉ.', 'Cells need O₂ even in sleep. Gas exchange never takes a break.') }
+              { text: q('Máu chở được ít O₂ nên tế bào bị thiếu O₂', 'Blood carries little O₂, so the cells run short'), correct: true,
+                feedback: q('Đúng. Phổi vẫn hít vào nhưng hồng cầu không còn đủ chỗ cho O₂.', 'Right. The lungs still draw in air, but the red cells have little room left for O₂.') },
+              { text: q('Phòng chỉ còn toàn CO nên phổi hết O₂ để lấy', 'Only CO is left in the room, so lungs find no O₂'),
+                feedback: q('Trong phòng vẫn còn O₂ và người đó vẫn hít vào. Trục trặc nằm ở máu.', 'There is still O₂ in the room and people still breathe it in. The trouble is in the blood.') },
+              { text: q('Phòng quá ấm nên tế bào ngừng dùng O₂ lại', 'The room is too warm, so cells stop using O₂'),
+                feedback: q('Tế bào lúc nào cũng cần O₂, kể cả khi ngủ trong phòng ấm.', 'Cells always need O₂, even asleep in a warm room.') }
             ],
-            explain: q('Giữ phòng thông thoáng, không đốt than, củi trong phòng kín để đường lấy O₂ không bị nghẽn.', 'Keep rooms ventilated and never burn coal or wood indoors so the oxygen road stays open.') },
+            explain: q('Không bao giờ đốt than, củi trong phòng kín. Thấy chóng mặt, con ra ngay chỗ thoáng, gọi người lớn và 115; không một mình quay vào phòng để cứu.', 'Never burn charcoal or wood in a closed room. If you feel dizzy, get out into fresh air at once, call an adult and 115, and never go back in alone to rescue anyone.') },
 
           { id: 'a-sweat', type: 'mcq', kind: 'real-world',
             prompt: q('Sau buổi đá bóng, áo con ướt đẫm mồ hôi và con khát nước. Việc nào hợp lý nhất?',
               'After football your shirt is soaked with sweat and you are thirsty. What is the best thing to do?'),
             options: [
-              { text: q('Uống nước từng ngụm, vì nước mất theo mồ hôi phải được bù vào máu', 'Drink water in sips, because the water lost in sweat has to go back into the blood'), correct: true,
+              { text: q('Uống nước từng ngụm, vì nước mất theo mồ hôi phải được bù vào máu', 'Drink water in sips, so water lost in sweat is replaced in the blood'), correct: true,
                 feedback: q('Đúng. Nước vào miệng, được hấp thụ vào mạch máu rồi mới tới tế bào. Mồ hôi ra bao nhiêu thì bù bấy nhiêu.', 'Right. Water enters at the mouth, is absorbed into the vessels and only then reaches the cells. Sweat out means water back in.') },
-              { text: q('Nhịn uống tới bữa sau, vì uống nhiều một lúc sẽ làm thận phải lọc mệt', 'Drink nothing until the next meal, because drinking a lot at once will tire the kidney'),
+              { text: q('Nhịn uống tới bữa sau, vì uống nhiều một lúc sẽ làm thận phải lọc mệt', 'Wait until the next meal, because drinking right away will tire the kidneys'),
                 feedback: q('Thận cần nước để lọc máu. Nhịn uống thì nước tiểu đặc hơn và cơ thể thiếu nước.', 'The kidney needs water to filter blood. Without a drink the urine gets thicker and the body runs short.') },
-              { text: q('Lau hết mồ hôi bằng khăn khô là cơ thể không còn mất nước', 'Wipe all the sweat off with a dry towel and the body stops losing water'),
+              { text: q('Lau hết mồ hôi bằng khăn khô là cơ thể không còn mất nước', 'Wipe all the sweat off with a dry towel to stop water loss'),
                 feedback: q('Lau mồ hôi chỉ làm mát bên ngoài. Nước đã ra khỏi cơ thể rồi, phải uống vào mới bù được.', 'Wiping sweat only cools the skin. That water is gone; only drinking puts it back.') }
             ],
             explain: q('Nước luôn có đường ra (nước tiểu, mồ hôi) nên phải có đường vào mỗi ngày.', 'Water always has a way out (urine, sweat), so it needs a way in every day.') },
@@ -600,56 +613,43 @@
             prompt: q('Ở bếp ăn của trường, cô dặn: “Ăn chín, uống sôi, rửa tay trước khi ăn.” Thói quen này chủ yếu giúp tránh điều gì?',
               'In the school kitchen the cook says: "Eat cooked food, drink boiled water, wash your hands before eating." What do these habits mainly protect you from?'),
             options: [
-              { text: q('Vi khuẩn, giun sán theo thức ăn và nước vào ống tiêu hoá', 'Bacteria and worms getting into the gut with food and water'), correct: true,
+              { text: q('Vi khuẩn, giun sán theo thức ăn và nước vào ống tiêu hoá', 'Bacteria and worms entering the gut with food and water'), correct: true,
                 feedback: q('Đúng. Nấu chín, đun sôi diệt vi khuẩn và trứng giun sán; rửa tay bỏ mầm bệnh trước khi chúng theo thức ăn vào miệng.', 'Right. Cooking and boiling kill bacteria and worm eggs; washing hands removes germs before they ride the food into the mouth.') },
-              { text: q('Giúp ruột non hấp thụ gấp đôi chất dinh dưỡng từ thức ăn chín', 'They make the small intestine absorb twice the nutrients from cooked food'),
+              { text: q('Giúp ruột non hấp thụ gấp đôi lượng chất dinh dưỡng bữa ăn', 'Helping the small intestine absorb twice the meal nutrients'),
                 feedback: q('Nấu chín không làm ruột hấp thụ gấp đôi. Lợi ích chính là diệt mầm bệnh có trong thức ăn, nước uống.', 'Cooking does not double what the gut absorbs. The main gain is killing the germs in food and water.') },
-              { text: q('Chỉ để tay sạch đẹp, vì mầm bệnh không đi qua miệng vào ruột được', 'Only to keep hands looking clean, since germs cannot pass the mouth into the gut'),
+              { text: q('Chỉ để tay sạch, vì mầm bệnh không qua miệng vào ruột', 'Only keeping hands tidy, as germs stay out of the gut'),
                 feedback: q('Miệng chính là cửa vào của ống tiêu hoá: vi khuẩn, trứng giun trên tay hay trong nước lã theo thức ăn vào ruột.', 'The mouth is the very door of the gut: bacteria and worm eggs on hands or in unboiled water ride the food into the intestine.') }
             ],
             explain: q('Vi khuẩn trong thức ăn ôi thiu, giun sán kí sinh trong ruột gây hại cho ống tiêu hoá và lấy bớt chất dinh dưỡng; giữ vệ sinh là chặn chúng ngay từ cửa vào.',
               'Bacteria in spoiled food and worms living in the gut harm the digestive tract and steal some nutrients; hygiene stops them right at the door.') },
 
           { id: 'a-plasma', type: 'mcq', kind: 'find-error',
-            prompt: q('Bạn Hà viết: “Oxygen trong máu hoà tan hết trong huyết tương nên huyết tương chở đi.” Hà sai ở đâu?',
-              'Ha wrote: "Oxygen dissolves completely in the plasma, so the plasma carries it around." Where is Ha wrong?'),
+            prompt: q('Bạn An có ít hồng cầu hơn bình thường, phổi vẫn khoẻ, chạy một chút là mệt. Hà nói: “An chỉ cần thở sâu hơn là tế bào đủ O₂.” Hà sai ở đâu?', 'An has fewer red blood cells than normal but healthy lungs, and tires after a short run. Ha says: “An only needs to breathe deeper for cells to get enough O₂.” Where is Ha wrong?'),
             options: [
-              { text: q('Sai: oxygen chủ yếu bám vào **hồng cầu** để được chở đi', 'Wrong: oxygen rides mainly on the **red cells**'), correct: true,
-                feedback: q('Đúng. Hồng cầu là đội chở O₂; huyết tương chở nhiều thứ khác như chất dinh dưỡng. Chi tiết này lớp 8 học kĩ.', 'Right. Red cells are the O₂ couriers; plasma carries other things, such as nutrients. Grade 8 studies this in detail.') },
-              { text: q('Đúng: huyết tương là chất lỏng nên chở mọi thứ trong máu', 'Right: plasma is a liquid, so it carries everything in the blood'),
-                feedback: q('Huyết tương chở nhiều chất thật, nhưng O₂ thì chủ yếu do hồng cầu đảm nhiệm.', 'Plasma does carry a lot of things, but O₂ is mostly the job of the red cells.') },
-              { text: q('Sai: O₂ không đi trong máu mà đi trong khí quản tới tận tế bào', 'Wrong: O₂ does not travel in blood but inside the trachea all the way to the cells'),
-                feedback: q('Khí quản chỉ dẫn khí tới phổi. Từ phế nang trở đi, O₂ phải đi trong máu.', 'The trachea only leads air to the lungs. From the alveolus onward, O₂ has to travel in the blood.') }
+              { text: q('Thở sâu thêm khí cho phổi, không thêm hồng cầu để chở', 'Deep breaths bring more air, not more red cells to carry O₂'), correct: true,
+                feedback: q('Đúng. Khí vào phổi nhiều hơn, nhưng vẫn thiếu hồng cầu để chở O₂ đi.', 'Right. More air reaches the lungs, but there are still too few red cells to carry the O₂.') },
+              { text: q('Ít hồng cầu thì phổi cũng không hút thêm được khí', 'With few red cells, the lungs cannot draw in more air'),
+                feedback: q('Phổi của An vẫn khoẻ và hít vào bình thường.', 'An’s lungs are healthy and draw in air normally.') },
+              { text: q('Thở sâu thì O₂ xuống dạ dày nhiều hơn là vào phổi', 'Deep breaths send more O₂ to the stomach than the lungs'),
+                feedback: q('Khí hít vào theo khí quản xuống phổi, không xuống dạ dày.', 'Air goes down the trachea to the lungs, not to the stomach.') }
             ],
-            explain: q('Máu là đội vận chuyển; trong máu, hồng cầu lo O₂. Lớp 7 chỉ cần nói “máu chở”.', 'Blood is the delivery team, and inside it the red cells handle O₂. Grade 7 only needs the words "the blood carries".') },
+            explain: q('Hồng cầu chở phần lớn O₂ trong máu. Người hay mệt như An cần đi khám, không tự uống thuốc.', 'Red cells carry most of the O₂ in blood. Someone who tires like An should see a doctor, not take medicine on their own.') },
 
           { id: 'a-connect', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-                KL.svg.t(200, 45, 'Phổi lấy O₂, ruột lấy thức ăn', 'Lungs take O₂, the gut takes food', { size: 22, weight: 700, fill: '#0369a1' }) +
-                KL.svg.arrow(200, 86, 200, 108, '#dc2626', 4) +
-                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
-                KL.svg.t(200, 143, 'Máu chở chất đến tế bào', 'Blood carries them to cells', { size: 22, weight: 700, fill: '#dc2626' }) +
-                KL.svg.arrow(200, 184, 200, 206, '#c2410c', 4) +
-                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
-                KL.svg.t(200, 241, 'Tế bào hô hấp, thải CO₂', 'Cells respire and give off CO₂', { size: 22, weight: 700, fill: '#c2410c' }) +
-                KL.svg.t(200, 316, 'Lấy chất vào, thải chất thừa ra', 'Supplies in, waste out', { size: 22, weight: 700, fill: '#1e293b' }) +
-                '</svg>',
-              alt: q('Sơ đồ nối bài Hô hấp tế bào: phổi và ruột lấy O2, chất dinh dưỡng; máu chở tới tế bào hô hấp rồi đưa chất thải ra ngoài.', 'Bridge diagram to Cellular respiration: lungs and gut take in O2 and food; blood delivers them to cells for respiration and removes waste.')
+              svg: '<svg viewBox="0 0 400 268" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="268" rx="16" fill="#f8fafc"/><path d="M62,18 L70,86 L110,86 L118,18 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M65,40 L70,86 L110,86 L115,40 Z" fill="#7dd3fc"/><g class="bi-svg"><text class="vi" x="90" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#0369a1">Nước glucose</text><text class="en" x="90" y="137" text-anchor="middle" font-size="18" fill="#0369a1">Glucose drink</text></g><path d="M44,178 Q48,212 78,212 L102,212 Q132,212 136,178 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44,178 Q66,150 90,154 Q116,150 136,178 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="bi-svg"><text class="vi" x="90" y="234" text-anchor="middle" font-size="22" font-weight="700" fill="#c2410c">Cơm</text><text class="en" x="90" y="259" text-anchor="middle" font-size="18" fill="#c2410c">Rice</text></g><line x1="132" y1="58" x2="252.6" y2="102.5" stroke="#475569" stroke-width="4" stroke-linecap="round"/><polygon points="262,106 250.5,108.2 254.7,96.9" fill="#475569"/><line x1="148" y1="192" x2="252.3" y2="164.5" stroke="#475569" stroke-width="4" stroke-linecap="round"/><polygon points="262,162 253.9,170.3 250.8,158.7" fill="#475569"/><ellipse cx="324" cy="134" rx="68" ry="44" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><g class="bi-svg"><text class="vi" x="324" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#991b1b">Tế bào cơ</text><text class="en" x="324" y="155" text-anchor="middle" font-size="18" fill="#991b1b">Muscle cell</text></g><circle cx="324" cy="50" r="20" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="324" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#ea580c">?</text></svg>',
+              alt: q('Cốc nước glucose và bát cơm cùng chỉ tới tế bào cơ, kèm dấu hỏi.', 'A glucose drink and a bowl of rice both pointing to a muscle cell, with a question mark.')
             },
-            prompt: q('Bài Hô hấp tế bào nói tế bào dùng O₂ phân giải chất hữu cơ để lấy năng lượng, rồi thải CO₂ và nước. Bài này thêm điều gì?',
-              'The Cell Respiration lesson says a cell uses O₂ to break down food for energy, then gives off CO₂ and water. What does this lesson add?'),
+            prompt: q('Ở bài Hô hấp tế bào, tế bào cần glucose và O₂. Giữa chặng đua, vận động viên uống nước có glucose thay vì ăn cơm. Vì sao glucose tới tế bào cơ nhanh hơn?', 'In the Cellular Respiration lesson, cells need glucose and O₂. Mid-race, an athlete drinks a glucose drink instead of eating rice. Why does the glucose reach muscle cells sooner?'),
             options: [
-              { text: q('Cơ quan nào lấy chất vào, cơ quan nào thải ra, và máu chở giữa chúng',
-                'Which organs take things in, which ones give them out, and the blood carrying between them'), correct: true,
-                feedback: q('Đúng. Tế bào là nơi trao đổi chất; bài này cho thấy phổi, ruột non đưa O₂ và chất dinh dưỡng vào máu, còn phổi, thận, da đem chất thải đi.', 'Right. The cell is where exchange happens; this lesson shows lungs and small intestine handing O₂ and nutrients to the blood, and lungs, kidney and skin taking waste away.') },
-              { text: q('Công thức tính lượng năng lượng mà mỗi tế bào giải phóng ra trong một ngày', 'A formula for the amount of energy each cell releases in one day'),
-                feedback: q('Bài này không tính năng lượng. Nó vẽ đường đi của khí, nước và chất dinh dưỡng giữa môi trường và tế bào.', 'This lesson does no energy sums. It draws the roads of gas, water and nutrients between the surroundings and the cells.') },
-              { text: q('Vì sao cây cũng cần lấy khí carbon dioxide và thải khí oxygen', 'Why a plant also has to take in carbon dioxide and give out oxygen'),
-                feedback: q('Chuyện đó ở bài Trao đổi khí, nước và chất dinh dưỡng ở thực vật. Ở đây ta chỉ đi trong cơ thể động vật.', 'That belongs to the plant exchange lesson. Here we travel inside an animal body only.') }
+              { text: q('Glucose là chất đơn giản, vào máu ở ruột non được ngay', 'It is already simple and enters blood in the small intestine'), correct: true,
+                feedback: q('Đúng. Cơm có tinh bột, phải tiêu hoá thành glucose rồi mới hấp thụ được.', 'Right. Rice has starch, which must be digested into glucose before it is absorbed.') },
+              { text: q('Glucose đi thẳng từ dạ dày vào cơ, không qua máu', 'It goes straight from stomach to muscle, not via the blood'),
+                feedback: q('Chất nào tới tế bào cơ cũng phải nhờ máu chở.', 'Anything that reaches muscle cells must be carried by the blood.') },
+              { text: q('Glucose theo khí hít vào phổi nên tới cơ nhanh hơn', 'It travels with air into the lungs, so it arrives sooner'),
+                feedback: q('Đồ uống xuống ống tiêu hoá, không vào phổi.', 'Drinks go down the gut, not into the lungs.') }
             ],
-            explain: q('Để tế bào hô hấp, bốn hệ cơ quan phối hợp: hệ hô hấp lấy O₂, hệ tiêu hoá đưa chất dinh dưỡng, hệ tuần hoàn chở, hệ bài tiết thải ra.', 'For a cell to respire, four organ systems work together: breathing takes in O₂, digestion supplies nutrients, circulation carries, excretion throws out.') }
+            explain: q('Tiêu hoá biến thức ăn thành chất đơn giản. Chất đã đơn giản sẵn thì bỏ qua được bước này.', 'Digestion turns food into simple substances. One that is already simple skips that step.') }
         ],
         mission: q('Con làm cùng bố mẹ nhé. Trong bữa cơm, đố mọi người: “Một phân tử oxygen đi từ không khí tới tế bào ngón chân qua những trạm nào?” Rồi tự trả lời: mũi, hầu, thanh quản, khí quản, phế quản, phế nang, máu, tế bào. Sau đó uống một cốc nước và đoán trạm cuối của nó trước khi ra khỏi cơ thể.',
           'Do this with a parent at dinner. Ask everyone: "Which stations does one oxygen molecule pass on its way from the air to a toe cell?" Then answer in order: nose, pharynx, larynx, trachea, bronchi, alveolus, blood, cell. After that drink a glass of water and guess its last station before it leaves the body.')
@@ -699,54 +699,54 @@
 (function (root) { root.KL.extendLesson("b7-animal-exchange", {
  "figures": {
   "p-o2-order": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"170\" cy=\"40\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"142\" y=\"62\" width=\"56\" height=\"82\" rx=\"18\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"142\" y1=\"74\" x2=\"114\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"198\" y1=\"74\" x2=\"226\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"156\" y1=\"144\" x2=\"152\" y2=\"200\" stroke=\"#64748b\" stroke-width=\"11\" stroke-linecap=\"round\"/><line x1=\"184\" y1=\"144\" x2=\"188\" y2=\"200\" stroke=\"#64748b\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"170\" cy=\"44\" r=\"5\" fill=\"#2563eb\"/><ellipse cx=\"158\" cy=\"88\" rx=\"9\" ry=\"13\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><ellipse cx=\"182\" cy=\"88\" rx=\"9\" ry=\"13\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"108\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"118\" cy=\"116\" r=\"6\" fill=\"#ea580c\"/><line x1=\"176\" y1=\"44\" x2=\"254\" y2=\"44\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><line x1=\"192\" y1=\"88\" x2=\"254\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><line x1=\"178\" y1=\"112\" x2=\"254\" y2=\"136\" stroke=\"#b91c1c\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><line x1=\"112\" y1=\"116\" x2=\"86\" y2=\"146\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Mũi</text><text class=\"en\" x=\"310\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Nose</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" fill=\"#b91c1c\">Phổi</text><text class=\"en\" x=\"310\" y=\"111\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b91c1c\">Lungs</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Tim &amp; máu</text><text class=\"en\" x=\"316\" y=\"165\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Heart &amp; blood</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"64\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Tế bào cơ</text><text class=\"en\" x=\"64\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Muscle cell</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 262\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"262\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"106\" cy=\"34\" r=\"15\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M102,54 L88,104\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100,62 L124,82 L140,64 M98,62 L74,78 L62,98\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M88,106 L116,126 L106,162 M86,106 L68,136 L34,140\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"290\" cy=\"74\" r=\"50\" fill=\"#ef4444\" stroke=\"#7f1d1d\" stroke-width=\"3\"/><circle cx=\"290\" cy=\"74\" r=\"28\" fill=\"#f87171\"/><text x=\"290\" y=\"88\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"90\" y=\"216\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Đang chạy</text><text class=\"en\" x=\"90\" y=\"241\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Running</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"156\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Hồng cầu</text><text class=\"en\" x=\"290\" y=\"181\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Red blood cell</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"216\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0f766e\">vừa rời phổi</text><text class=\"en\" x=\"290\" y=\"241\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0f766e\">just left the lungs</text></g></svg>",
    "alt": {
-    "vi": "Hình bóng cơ thể người đánh dấu 4 vị trí: mũi, phổi, tim mạch và tế bào cơ.",
-    "en": "Human body silhouette marking four sites: nose, lungs, heart-blood, and muscle cell."
+    "vi": "Bóng một bạn đang chạy, một hồng cầu phóng to kèm dấu hỏi về đường đi tiếp.",
+    "en": "A running child in outline with one enlarged red cell and a question mark about its route."
    }
   },
   "p-flow": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"116\" rx=\"58\" ry=\"44\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"70\" r=\"18\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"24\" y1=\"116\" x2=\"123\" y2=\"116\" stroke=\"#16a34a\" stroke-width=\"5\"/><polygon points=\"134,116 123,121 123,111.1\" fill=\"#16a34a\"/><line x1=\"266\" y1=\"116\" x2=\"365\" y2=\"116\" stroke=\"#ea580c\" stroke-width=\"5\"/><polygon points=\"376,116 365,121 365,111.1\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Đi vào</text><text class=\"en\" x=\"76\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Input</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"324\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Đi ra</text><text class=\"en\" x=\"324\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Output</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e3a8a\">Động vật</text><text class=\"en\" x=\"200\" y=\"137\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e3a8a\">Animal</text></g><text x=\"76\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#15803d\">?</text><text x=\"324\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"116\" rx=\"62\" ry=\"46\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"68\" r=\"18\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"20\" y1=\"116\" x2=\"120\" y2=\"116\" stroke=\"#16a34a\" stroke-width=\"5\"/><polygon points=\"132,116 120,121 120,111.1\" fill=\"#16a34a\"/><line x1=\"268\" y1=\"116\" x2=\"368\" y2=\"116\" stroke=\"#ea580c\" stroke-width=\"5\"/><polygon points=\"380,116 368,121 368,111.1\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#15803d\">Đi vào</text><text class=\"en\" x=\"76\" y=\"93\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Input</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"324\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Đi ra</text><text class=\"en\" x=\"324\" y=\"93\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Output</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e3a8a\">Cơ thể</text><text class=\"en\" x=\"200\" y=\"139\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e3a8a\">Human body</text></g><text x=\"76\" y=\"164\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#15803d\">?</text><text x=\"324\" y=\"164\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
    "alt": {
-    "vi": "Cơ thể động vật ở giữa có mũi tên xanh đi vào và mũi tên cam đi ra.",
-    "en": "Animal body in the centre with a blue input arrow on the left and an orange output arrow on the right."
+    "vi": "Cơ thể người ở giữa có mũi tên xanh đi vào và mũi tên cam đi ra.",
+    "en": "A human body in the centre with a green input arrow on the left and an orange output arrow on the right."
    }
   },
   "p-fish": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"18\" width=\"286\" height=\"50\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"167\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Uống nước lấy O₂?</text><text class=\"en\" x=\"167\" y=\"61\" text-anchor=\"middle\" font-size=\"16\" fill=\"#c2410c\">Drink water for O₂?</text></g><circle cx=\"348\" cy=\"43\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"348\" y=\"51\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><ellipse cx=\"206\" cy=\"112\" rx=\"58\" ry=\"26\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2.2\"/><polygon points=\"260,112 298,88 298,136\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/><circle cx=\"168\" cy=\"105\" r=\"4.5\" fill=\"#1e293b\"/><path d=\"M186,98 Q195,112 186,126\" fill=\"none\" stroke=\"#9a3412\" stroke-width=\"3\"/><path d=\"M194,100 Q202,112 194,124\" fill=\"none\" stroke=\"#9a3412\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"114\" x2=\"136\" y2=\"114\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"144,114 136,118 136,110\" fill=\"#0284c7\"/><rect x=\"16\" y=\"152\" width=\"108\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"70\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Miệng</text><text class=\"en\" x=\"70\" y=\"195\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Mouth</text></g><rect x=\"132\" y=\"152\" width=\"102\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"183\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Mang</text><text class=\"en\" x=\"183\" y=\"195\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Gills</text></g><rect x=\"242\" y=\"152\" width=\"142\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"313\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#b91c1c\">Mạch máu</text><text class=\"en\" x=\"313\" y=\"195\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b91c1c\">Blood vessels</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"16\" width=\"178\" height=\"136\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"208\" y=\"16\" width=\"178\" height=\"136\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"103\" y=\"48\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#0369a1\">24 °C</text><text x=\"297\" y=\"48\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#c2410c\">32 °C</text><ellipse cx=\"96\" cy=\"104\" rx=\"40\" ry=\"19\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M133,104 L156,89 L156,119 Z\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"72\" cy=\"99\" r=\"3.5\" fill=\"#1e293b\"/><path d=\"M86,93 Q93,104 86,115\" fill=\"none\" stroke=\"#9a3412\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"290\" cy=\"104\" rx=\"40\" ry=\"19\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M327,104 L350,89 L350,119 Z\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"266\" cy=\"99\" r=\"3.5\" fill=\"#1e293b\"/><path d=\"M280,93 Q287,104 280,115\" fill=\"none\" stroke=\"#9a3412\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Nước mát</text><text class=\"en\" x=\"103\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Cooler water</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Nước ấm</text><text class=\"en\" x=\"297\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Warmer water</text></g><text x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Con cá dưới nước có mũi tên qua miệng ra mang vào mạch máu, kèm câu hỏi uống nước lấy O2 của Nam.",
-    "en": "Fish underwater with arrow through mouth, gills, and blood vessels, plus Nam asking about drinking water for O2."
+    "vi": "Hai bể cá rô phi, một bể 24 °C và một bể 32 °C, kèm dấu hỏi.",
+    "en": "Two tilapia tanks, one at 24 °C and one at 32 °C, with a question mark."
    }
   },
   "p-whatif": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"68\" width=\"102\" height=\"68\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"150\" y=\"68\" width=\"100\" height=\"68\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"280\" y=\"68\" width=\"102\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"120\" y1=\"102\" x2=\"141\" y2=\"102\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"148,102 141,105.2 141,98.9\" fill=\"#64748b\"/><line x1=\"250\" y1=\"102\" x2=\"271\" y2=\"102\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"278,102 271,105.2 271,98.9\" fill=\"#64748b\"/><line x1=\"124\" y1=\"88\" x2=\"144\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"144\" y1=\"88\" x2=\"124\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"69\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Ruột non</text><text class=\"en\" x=\"69\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Intestine</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Mạch máu</text><text class=\"en\" x=\"200\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Blood</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Tế bào</text><text class=\"en\" x=\"331\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Cell</text></g><circle cx=\"331\" cy=\"172\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"331\" y=\"180\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"56\" width=\"110\" height=\"76\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"138\" y=\"56\" width=\"124\" height=\"76\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"282\" y=\"56\" width=\"110\" height=\"76\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"118\" y1=\"94\" x2=\"130\" y2=\"94\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"137,94 130,98 130,90\" fill=\"#64748b\"/><line x1=\"262\" y1=\"94\" x2=\"274\" y2=\"94\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"281,94 274,98 274,90\" fill=\"#64748b\"/><line x1=\"120\" y1=\"78\" x2=\"136\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"136\" y1=\"78\" x2=\"120\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"63\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Ruột non</text><text class=\"en\" x=\"63\" y=\"113\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Intestine</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Mạch máu</text><text class=\"en\" x=\"200\" y=\"113\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Blood</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"337\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tế bào</text><text class=\"en\" x=\"337\" y=\"113\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Cell</text></g><circle cx=\"337\" cy=\"184\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"337\" y=\"192\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Sơ đồ ruột non sang máu tới tế bào, gạch chéo đỏ chỗ hấp thu, dấu hỏi.",
+    "vi": "Sơ đồ ruột non sang máu tới tế bào, gạch chéo đỏ chỗ hấp thụ, dấu hỏi.",
     "en": "Diagram from small intestine to blood to cell with a red X at absorption and a question mark at the cell."
    }
   },
   "p-water": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"42\" width=\"46\" height=\"92\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"40\" y=\"28\" width=\"22\" height=\"14\" rx=\"3\" fill=\"#0284c7\"/><line x1=\"38\" y1=\"68\" x2=\"54\" y2=\"68\" stroke=\"#0369a1\" stroke-width=\"2\"/><line x1=\"38\" y1=\"92\" x2=\"60\" y2=\"92\" stroke=\"#0369a1\" stroke-width=\"2\"/><line x1=\"38\" y1=\"116\" x2=\"54\" y2=\"116\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"92\" y=\"22\" width=\"174\" height=\"52\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"179\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">40 mL / 1 kg</text><text class=\"en\" x=\"179\" y=\"66\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">40 mL / 1 kg day</text></g><rect x=\"122\" y=\"84\" width=\"114\" height=\"44\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"179\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">? mL</text><circle cx=\"326\" cy=\"44\" r=\"15\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"311\" y=\"63\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#3b82f6\"/><line x1=\"319\" y1=\"103\" x2=\"319\" y2=\"128\" stroke=\"#1e3a8a\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"333\" y1=\"103\" x2=\"333\" y2=\"128\" stroke=\"#1e3a8a\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"292\" y=\"128\" width=\"68\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"16\" y=\"156\" width=\"114\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"73\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Miệng</text><text class=\"en\" x=\"73\" y=\"199\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Mouth</text></g><rect x=\"142\" y=\"156\" width=\"116\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Ruột</text><text class=\"en\" x=\"200\" y=\"199\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Intestine</text></g><rect x=\"270\" y=\"156\" width=\"114\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"327\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Thận</text><text class=\"en\" x=\"327\" y=\"199\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Kidneys</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 232\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"232\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"46\" height=\"92\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"36\" y=\"28\" width=\"22\" height=\"14\" rx=\"3\" fill=\"#0284c7\"/><line x1=\"34\" y1=\"68\" x2=\"50\" y2=\"68\" stroke=\"#0369a1\" stroke-width=\"2\"/><line x1=\"34\" y1=\"92\" x2=\"56\" y2=\"92\" stroke=\"#0369a1\" stroke-width=\"2\"/><line x1=\"34\" y1=\"116\" x2=\"50\" y2=\"116\" stroke=\"#0369a1\" stroke-width=\"2\"/><rect x=\"84\" y=\"16\" width=\"190\" height=\"60\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"179\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">40 mL / 1 kg</text><rect x=\"122\" y=\"84\" width=\"114\" height=\"44\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"179\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">? mL</text><circle cx=\"330\" cy=\"44\" r=\"15\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"315\" y=\"63\" width=\"30\" height=\"40\" rx=\"8\" fill=\"#3b82f6\"/><line x1=\"323\" y1=\"103\" x2=\"323\" y2=\"128\" stroke=\"#1e3a8a\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"337\" y1=\"103\" x2=\"337\" y2=\"128\" stroke=\"#1e3a8a\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"296\" y=\"128\" width=\"68\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"14\" y=\"158\" width=\"116\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"72\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Miệng</text><text class=\"en\" x=\"72\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Mouth</text></g><rect x=\"142\" y=\"158\" width=\"116\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Ruột</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Intestine</text></g><rect x=\"270\" y=\"158\" width=\"116\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Thận</text><text class=\"en\" x=\"328\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Kidneys</text></g></svg>",
    "alt": {
     "vi": "Chai nước 40 mL trên 1 kg, học sinh trên cân kèm ? mL và ba cơ quan miệng, ruột, thận.",
     "en": "Water bottle at 40 mL per 1 kg, student on scale with ? mL, and mouth, intestine, kidneys chips."
    }
   },
   "a-coal": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"18\" width=\"224\" height=\"184\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"30\" y=\"34\" width=\"52\" height=\"44\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"56\" y1=\"34\" x2=\"56\" y2=\"78\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"30\" y1=\"56\" x2=\"82\" y2=\"56\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"104,154 176,154 166,190 114,190\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"148\" r=\"8\" fill=\"#ef4444\"/><circle cx=\"140\" cy=\"144\" r=\"9\" fill=\"#f97316\"/><circle cx=\"158\" cy=\"148\" r=\"8\" fill=\"#ef4444\"/><path d=\"M128,132 Q120,110 134,92\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M148,128 Q158,108 144,88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"198,32 224,78 172,78\" fill=\"#fef08a\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"198\" y=\"71\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">!</text><g class=\"bi-svg\"><text class=\"vi\" x=\"62\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#334155\">Cửa kín</text><text class=\"en\" x=\"62\" y=\"135\" text-anchor=\"middle\" font-size=\"16\" fill=\"#334155\">Closed</text></g><rect x=\"254\" y=\"18\" width=\"130\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Mũi</text><text class=\"en\" x=\"319\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Nose</text></g><rect x=\"254\" y=\"83\" width=\"130\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"109\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Phổi</text><text class=\"en\" x=\"319\" y=\"129\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Lungs</text></g><rect x=\"254\" y=\"148\" width=\"130\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Máu</text><text class=\"en\" x=\"319\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Blood</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"224\" height=\"204\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"30\" y=\"34\" width=\"52\" height=\"44\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"56\" y1=\"34\" x2=\"56\" y2=\"78\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"30\" y1=\"56\" x2=\"82\" y2=\"56\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"104,166 176,166 166,202 114,202\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"160\" r=\"8\" fill=\"#ef4444\"/><circle cx=\"140\" cy=\"156\" r=\"9\" fill=\"#f97316\"/><circle cx=\"158\" cy=\"160\" r=\"8\" fill=\"#ef4444\"/><path d=\"M128,144 Q120,122 134,104\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M148,140 Q158,120 144,100\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"198,32 224,78 172,78\" fill=\"#fef08a\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"198\" y=\"71\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">!</text><g class=\"bi-svg\"><text class=\"vi\" x=\"67\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#334155\">Cửa kín</text><text class=\"en\" x=\"67\" y=\"143\" text-anchor=\"middle\" font-size=\"18\" fill=\"#334155\">Closed</text></g><circle cx=\"318\" cy=\"60\" r=\"26\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"318\" y=\"68\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"318\" y=\"132\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Vẫn thở</text><text class=\"en\" x=\"318\" y=\"157\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Still breathing</text></g></svg>",
    "alt": {
-    "vi": "Phòng đóng kín có chậu than cháy toả khói kèm cảnh báo và ba thẻ cơ quan mũi, phổi, máu.",
-    "en": "Closed room with burning charcoal brazier, warning sign, and nose, lungs, blood organ chips."
+    "vi": "Phòng đóng kín có chậu than đang cháy kèm biển cảnh báo và dấu hỏi.",
+    "en": "A closed room with a burning charcoal brazier, a warning sign and a question mark."
    }
   }
  },
  "cards": {
   "three-stages": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"54\" width=\"114\" height=\"112\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"138\" y=\"54\" width=\"124\" height=\"112\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"276\" y=\"54\" width=\"114\" height=\"112\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"124\" y1=\"110\" x2=\"132\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"138,110 131,114 131,106\" fill=\"#334155\"/><line x1=\"262\" y1=\"110\" x2=\"270\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"276,110 269,114 269,106\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"67\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1. Lấy vào</text><text class=\"en\" x=\"67\" y=\"120\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">1. Intake</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">2. Vận</text><text class=\"en\" x=\"200\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">2. Blood</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">chuyển</text><text class=\"en\" x=\"200\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">transport</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"333\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">3. Thải ra</text><text class=\"en\" x=\"333\" y=\"120\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">3. Excrete</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"50\" width=\"114\" height=\"120\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"138\" y=\"50\" width=\"124\" height=\"120\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"276\" y=\"50\" width=\"114\" height=\"120\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"124\" y1=\"110\" x2=\"132\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"138,110 131,114 131,106\" fill=\"#334155\"/><line x1=\"262\" y1=\"110\" x2=\"270\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"276,110 269,114 269,106\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"67\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Ăn vào</text><text class=\"en\" x=\"67\" y=\"127\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Eat</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Hấp thụ</text><text class=\"en\" x=\"200\" y=\"127\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Absorb</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"333\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Thải ra</text><text class=\"en\" x=\"333\" y=\"127\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">Remove</text></g></svg>",
    "alt": {
-    "vi": "Sơ đồ 3 bước trao đổi chất ở động vật: lấy vào, vận chuyển và thải ra.",
-    "en": "Three-step animal exchange diagram: intake, transport by blood, and excretion."
+    "vi": "Sơ đồ 3 giai đoạn con đường thức ăn ở động vật: ăn vào, hấp thụ vào máu và thải cặn bã ra ngoài.",
+    "en": "Three-stage food road diagram in animals: eat, absorb into blood, and excrete residue."
    }
   }
  },
@@ -755,32 +755,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Sau khi chạy 100 m, nhịp thở và nhịp tim của con đều tăng nhanh. Hai hệ cơ quan hô hấp và tuần hoàn phối hợp với nhau thế nào để tế bào cơ có đủ oxygen?",
-   "en": "After sprinting 100 m, both your breathing and heartbeat speed up. How do the respiratory and circulatory systems work together to supply muscle cells with oxygen?"
+   "vi": "Ông của Bình có phổi khoẻ nhưng tim đập yếu, leo cầu thang là mệt. Bình hỏi: “Phổi vẫn tốt, sao ông vẫn mệt?” Con giải thích cho Bình.",
+   "en": "Binh’s grandfather has healthy lungs but a weak heart, and climbing stairs tires him. Binh asks: “His lungs are fine, so why is he tired?” Explain it to Binh."
   },
   "points": [
    {
-    "vi": "Phổi thở nhanh và sâu hơn để lấy thêm nhiều khí oxygen từ không khí vào máu.",
-    "en": "The lungs breathe faster and deeper to bring more oxygen into the blood."
+    "vi": "Ở phổi, O₂ khuếch tán từ phế nang vào máu.",
+    "en": "In the lungs, O₂ diffuses from the alveoli into the blood."
    },
    {
-    "vi": "Tim đập nhanh hơn để bơm máu giàu oxygen đến tế bào cơ kịp thời và chở CO₂ về phổi.",
-    "en": "The heart beats faster to pump oxygen-rich blood to muscles and carry CO₂ back to lungs."
+    "vi": "Tim yếu bơm máu chậm nên O₂ tới tế bào cơ ít hơn mức cần.",
+    "en": "A weak heart pumps blood slowly, so less O₂ reaches the muscle cells than they need."
+   },
+   {
+    "vi": "Máu về phổi chậm nên CO₂ từ tế bào cũng được thải ra chậm.",
+    "en": "Blood returns to the lungs slowly, so CO₂ from the cells also leaves slowly."
    }
   ],
   "model": {
-   "vi": "Khi chạy, tế bào cơ cần nhiều oxygen để tạo năng lượng. Phổi thở nhanh hơn giúp nạp thêm oxygen vào máu, còn tim đập nhanh hơn để đẩy máu chở oxygen tới cơ và đưa khí carbon dioxide thải ra ngoài qua phổi.",
-   "en": "While running, muscle cells need extra oxygen for energy. Faster breathing brings more oxygen into the blood, and a faster heartbeat pumps oxygen to muscles while carrying carbon dioxide back to the lungs."
+   "vi": "Phổi của ông vẫn đưa O₂ vào máu, nhưng tim yếu nên máu chở O₂ tới cơ chân chậm. Khi leo cầu thang, cơ cần nhiều O₂ hơn mà không đủ. CO₂ cũng theo máu về phổi chậm hơn. Vì vậy ông mệt. Ông nên nghỉ và đi khám theo lời bác sĩ.",
+   "en": "His lungs still pass O₂ into the blood, but the weak heart moves it slowly to the leg muscles. On the stairs the muscles need more O₂ than they get. CO₂ also returns to the lungs more slowly. So he gets tired. He should rest and follow the doctor’s advice."
   },
   "explain": {
-   "vi": "Hô hấp lấy oxygen vào máu, còn tuần hoàn vận chuyển oxygen đến từng tế bào cơ thể.",
-   "en": "Respiration brings oxygen into the blood, and circulation delivers it to every body cell."
+   "vi": "Trao đổi khí cần cả phổi lẫn tim: phổi đưa O₂ vào máu, tim bơm máu tới tế bào. Một khâu yếu là tế bào thiếu O₂.",
+   "en": "Gas exchange needs both lungs and heart: lungs pass O₂ into blood, the heart pumps it to the cells. One weak link leaves cells short of O₂."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"44\" cy=\"42\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"44\" y=\"50\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><circle cx=\"122\" cy=\"52\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"122\" y1=\"70\" x2=\"112\" y2=\"128\" stroke=\"#2563eb\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"118\" y1=\"84\" x2=\"152\" y2=\"100\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"118\" y1=\"84\" x2=\"86\" y2=\"106\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"128\" x2=\"144\" y2=\"166\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"128\" x2=\"78\" y2=\"170\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"24\" y1=\"184\" x2=\"188\" y2=\"184\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"216\" y1=\"45\" x2=\"142\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><line x1=\"216\" y1=\"110\" x2=\"132\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><line x1=\"216\" y1=\"175\" x2=\"138\" y2=\"154\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><rect x=\"218\" y=\"18\" width=\"166\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Phổi</text><text class=\"en\" x=\"301\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Lungs</text></g><rect x=\"218\" y=\"83\" width=\"166\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"109\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Tim</text><text class=\"en\" x=\"301\" y=\"129\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Heart</text></g><rect x=\"218\" y=\"148\" width=\"166\" height=\"54\" rx=\"10\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"301\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#065f46\">Cơ bắp</text><text class=\"en\" x=\"301\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" fill=\"#065f46\">Muscles</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M100,216 V194 H128 V170 H156 V146 H184 V122 H214 V216 Z\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"56\" cy=\"92\" r=\"15\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M42,88 Q46,74 58,76 Q70,78 70,88\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56,116 L55,158\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M58,118 L82,144\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52,166 L46,212 M58,166 L64,212\" fill=\"none\" stroke=\"#334155\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"83\" y1=\"142\" x2=\"86\" y2=\"214\" stroke=\"#92400e\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"150\" cy=\"56\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"150\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"236\" y=\"16\" width=\"150\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0d9488\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0f766e\">Phổi</text><text class=\"en\" x=\"311\" y=\"67\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0f766e\">Lungs</text></g><rect x=\"236\" y=\"88\" width=\"150\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Tim</text><text class=\"en\" x=\"311\" y=\"139\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Heart</text></g><rect x=\"236\" y=\"160\" width=\"150\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tế bào cơ</text><text class=\"en\" x=\"311\" y=\"211\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Muscle cells</text></g></svg>",
    "alt": {
-    "vi": "Bạn nhỏ đang chạy bộ với nét chỉ vào ba cơ quan phổi, tim, cơ bắp kèm dấu hỏi.",
-    "en": "Running child with pointers to lungs, heart, and muscles organ chips plus a question mark."
+    "vi": "Một ông cụ đứng ở chân cầu thang, ba thẻ phổi, tim, tế bào cơ và dấu hỏi.",
+    "en": "An old man at the foot of some stairs with three cards, lungs, heart and muscle cells, and a question mark."
    }
   }
  }
@@ -793,8 +797,8 @@
   "img": "tilapia-breathing-underwater",
   "h": 225,
   "alt": {
-   "vi": "Một con cá rô phi bơi dưới làn nước trong xanh, miệng hơi hé mở và nắp mang mở nhẹ.",
-   "en": "A single tilapia fish swimming underwater with its mouth slightly open and gill cover parted."
+   "vi": "Một con cá bơi dưới nước, nhìn từ bên cạnh.",
+   "en": "A fish swimming underwater, seen from the side."
   }
  },
  {

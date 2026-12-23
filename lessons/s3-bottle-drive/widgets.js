@@ -114,19 +114,19 @@
       }, ui.bi({ vi: 'Đặt lại', en: 'Reset' }, 'span')));
 
       ui.clear(stage);
-      var svg = S.el('svg', { viewBox: '0 0 380 264', width: '100%' });
-      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 372, height: 256, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(190, 24, { vi: 'Lớp ' + state.cls + ' · 1 hình = 10 vỏ chai', en: 'Class ' + state.cls + ' · 1 icon = 10 bottles' }, { size: 22, weight: 800, fill: '#1d4ed8' }));
+      var svg = S.el('svg', { viewBox: '0 0 380 326', width: '100%' });
+      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 372, height: 318, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(S.biText(190, 30, { vi: 'Lớp ' + state.cls + ' · 1 hình = 10 chai', en: 'Class ' + state.cls + ' · 1 icon = 10' }, { size: 22, gap: 25, weight: 800, fill: '#1d4ed8' }));
 
       for (var r = 0; r < 4; r++) {
-        var ry = 56 + r * 49;
-        svg.appendChild(S.el('rect', { x: 14, y: ry, width: 352, height: 42, rx: 8, fill: '#fff', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
-        svg.appendChild(S.biText(64, ry + 16, { vi: 'T' + (r + 1) + ' (' + target[r] + ')', en: 'W' + (r + 1) + ' (' + target[r] + ')' }, { size: 22, weight: 800, fill: '#1e293b' }));
+        var ry = 68 + r * 62;
+        svg.appendChild(S.el('rect', { x: 14, y: ry, width: 352, height: 56, rx: 8, fill: '#fff', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+        svg.appendChild(S.biText(70, ry + 23, { vi: 'T' + (r + 1) + ' (' + target[r] + ')', en: 'W' + (r + 1) + ' (' + target[r] + ')' }, { size: 22, gap: 25, weight: 800, fill: '#1e293b' }));
         for (var k = 0; k < placed[r]; k++) {
-          drawBottle(svg, 126 + k * 34, ry + 8, color);
+          drawBottle(svg, 136 + k * 36, ry + 15, color);
         }
         if (placed[r] === 0) {
-          svg.appendChild(S.el('text', { x: 134, y: ry + 27, 'text-anchor': 'start', 'font-size': 18, 'font-weight': 700, fill: '#94a3b8', text: '...' }));
+          svg.appendChild(S.el('text', { x: 140, y: ry + 34, 'text-anchor': 'start', 'font-size': 22, 'font-weight': 700, fill: '#94a3b8', text: '...' }));
         }
       }
       stage.appendChild(svg);

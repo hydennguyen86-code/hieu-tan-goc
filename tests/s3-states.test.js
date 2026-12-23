@@ -34,9 +34,9 @@ const model = KL.widgets[WIDGET].model;
 const TASK_IDS = plain(steps.explore.tasks.map((t) => t.id));
 
 /* ---------- (a) schema, ids, owner ---------- */
-test('lesson registers, is version 3, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
+test('lesson registers, is version 8, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 7);   // 10/12: anh AI; 12/12: nguồn mở đợt 3
+  assert.equal(lesson.version, 8);   // 10/12: anh AI; 12/12: nguồn mở đợt 3; NC-NEON-25: v8
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(KL.nodes[ID].grade, 3);
   assert.equal(KL.nodes[ID].subject, 'science');
@@ -263,12 +263,14 @@ test('widget: the lid task needs boiling water under a lid', () => {
   assert.ok(w.done.indexOf('boil') >= 0, 'boiling task ticked from liquid water');
   const openBoil = (w.svg().match(/class="pt"/g) || []).length;
   assert.equal(openBoil, 24, 'an open boiling pot still holds all 24 dots');
+  assert.equal((w.svg().match(/class="vapour"/g) || []).length, 6, 'vapour is drawn as dashed rings, not as visible steam');
+  assert.ok(!/q12,-12 0,-22/.test(w.svg()), 'no steam curls');
   w.press('lid');
   assert.equal(w.role('lid').getAttribute('aria-pressed'), 'true', 'the lid is on now');
   assert.deepEqual([...new Set(w.done)].sort(), ['boil', 'lid']);
   assert.match(w.svg(), /class="drop"/, 'drops appear on the inside of the lid');
   assert.equal((w.svg().match(/class="pt"/g) || []).length, openBoil, 'covering the pot moves no dot out of the count');
-  assert.ok(!/q12,-12 0,-22/.test(w.svg()), 'the steam curls stop once the lid is on');
+  assert.ok(!/class="vapour"/.test(w.svg()), 'no vapour above the pot once the lid is on');
 });
 
 test('widget: pouring into two other things completes the shape task', () => {
@@ -522,4 +524,145 @@ test('nguồn mở đợt 3: sun vs shade and the ice tray; the pictures only as
   assert.equal((t.match(/class="water"/g) || []).length, 6);
   assert.match(t, />Qua đêm</);
   assert.doesNotMatch(t, /Đá|đá|ice|Ice|class="ice/, 'no ice drawn or named');
+});
+
+/* ---------- NC-NEON-25: hình đề chỉ hỏi, không trả lời ---------- */
+const qOf = (id) => [...steps.why.blocks.filter((b) => b.type === 'check').map((b) => b.question), ...steps.practice.questions, ...steps.apply.questions].find((x) => x.id === id);
+const labels = (svg) => [...svg.matchAll(/<text[^>]*>([^<]*)</g)].map((m) => m[1]);
+test('question pictures ask and never print the answer', () => {
+  assert.deepEqual(labels(steps.hook.figure.svg), ['Sau 1 tiếng', 'After 1 hour', '?']);
+  assert.doesNotMatch(JSON.stringify(steps.hook.figure.alt), /tan|melt/i);
+  assert.deepEqual(labels(qOf('p-route').figure.svg), ['?', '?', '?']);
+  assert.deepEqual(labels(qOf('p-sort').figure.svg), ['Rắn', 'Solid', 'Lỏng', 'Liquid', 'Khí', 'Gas']);
+  assert.deepEqual(labels(qOf('a-leaf').figure.svg).slice(-1), ['?']);
+  assert.doesNotMatch(JSON.stringify(qOf('a-leaf').figure), /bay hơi|evaporat/i);
+  assert.deepEqual(labels(qOf('c-lid').figure.svg), ['?', 'Nắp lạnh', 'Cold lid', 'Nắp nóng', 'Hot lid']);
+  assert.doesNotMatch(qOf('c-lid').figure.svg, /class="drop"/);
+  assert.deepEqual(labels(qOf('a-own').figure.svg), ['?']);
+  assert.equal((qOf('p-count').figure.svg.match(/L\d+,70 L\d+,70/g) || []).length, 3, 'one jug shows its 3 cups, the other only "?"');
+});
+
+test('p-cup shows its own drawing: left cup covered, right cup open; the replaced questions keep their right answers', () => {
+  const cup = qOf('p-cup');
+  assert.ok(!isPhoto(cup.figure.svg), 'the photo had no covered cup');
+  assert.equal((cup.figure.svg.match(/<rect x="68" y="64" width="80"/g) || []).length, 1, 'one lid');
+  assert.ok(isPhoto(qOf('p-steam').figure.svg));
+  for (const [id, vi] of [['c-lid', 'Nắp lạnh, vì hơi gặp lạnh thì hoá giọt'], ['p-steam', 'Giọt nhỏ bay hơi, mắt không thấy nữa'], ['a-puddle', 'Đậy kín nắp, để trong bóng râm']]) {
+    assert.deepEqual(plain(qOf(id).options.filter((o) => o.correct).map((o) => o.text.vi)), [vi]);
+  }
+  assert.match(qOf('p-steam').prompt.vi, /Nước biến mất rồi/, 'the game block does not bring the old prompt back');
+  assert.match(qOf('a-own').prompt.vi, /sô-cô-la/);
+});
+
+test('steam is never drawn as visible curls: vapour is dashed rings', () => {
+  everyFigureSvg().forEach(([where, svg]) => assert.doesNotMatch(svg, /q12,-14 0,-26|M331,52 Q326,40/, where));
+  assert.ok((steps.summary.keyPoints[4].svg.match(/class="vapour"/g) || []).length >= 3);
+});
+
+/* ---------- Luật 91 ---------- */
+function checkSvgTextBounds(svg, where) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': viewBox');
+  const W = +vb[1];
+  assert.doesNotMatch(svg, /&amp;amp;/, where + ': &amp;amp; hiện thành chữ &amp;');
+  assert.ok(W <= 400, where + ': viewBox width ' + W + ' > 400');
+  const attr = (tag, k) => { const m = tag.match(new RegExp('\\s' + k + '="([^"]*)"')); return m ? m[1] : null; };
+  const numOf = (tag, k, d) => { const v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; };
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  const matrixOf = (tag) => {   // translate / scale / rotate, theo thứ tự viết
+    let m = [1, 0, 0, 1, 0, 0];
+    for (const t of (attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') {
+        const a = v[0] * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), cx = v[1] || 0, cy = v[2] || 0;
+        m = mul(mul(mul(m, [1, 0, 0, 1, cx, cy]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -cx, -cy]);
+      } else assert.fail(where + ': transform ' + t[1] + ' chưa được đo');
+    }
+    return m;
+  };
+  const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+  const rects = [], texts = [];
+  const stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }];
+  let biId = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': thừa </g>'); }
+    else if (tok[1] !== undefined) stack.push({ m: mul(top.m, matrixOf(tok[1])), bi: /class="bi-svg/.test(tok[1]) ? ++biId : top.bi });
+    else if (tok[2] !== undefined) {
+      const a = tok[2], m = mul(top.m, matrixOf(a));
+      if (Math.abs(m[1]) > 1e-6 || Math.abs(m[2]) > 1e-6) continue;   // khung xoay không phải khung chữ
+      const p = at(m, numOf(a, 'x', 0), numOf(a, 'y', 0)), r = at(m, numOf(a, 'x', 0) + numOf(a, 'width', 0), numOf(a, 'y', 0) + numOf(a, 'height', 0));
+      rects.push({ x: Math.min(p[0], r[0]), y: Math.min(p[1], r[1]), w: Math.abs(r[0] - p[0]), h: Math.abs(r[1] - p[1]) });
+    } else {
+      const a = tok[3], m = mul(top.m, matrixOf(a));
+      const k = Math.hypot(m[0], m[1]), fs = numOf(a, 'font-size', 18), isEn = /\bclass="[^"]*\ben\b/.test(a);
+      const spans = [...tok[4].matchAll(/<tspan\b([^>]*)>([^<]*)<\/tspan>/g)].map((s) => ({ a: s[1], t: s[2] }));
+      let y = numOf(a, 'y', 0);
+      (spans.length ? spans : [{ a: '', t: tok[4] }]).forEach((s) => {
+        y += numOf(s.a, 'dy', 0);
+        const txt = plain(s.t);
+        if (!txt) return;
+        const p = at(m, numOf(s.a, 'x', numOf(a, 'x', 0)), y);
+        texts.push({ txt, x: p[0], y: p[1], fs: fs * k, isEn, bi: top.bi, anchor: attr(a, 'text-anchor') || 'start' });
+      });
+    }
+  }
+  assert.equal(stack.length, 1, where + ': thiếu </g>');
+  const boxes = rects.filter((r) => r.w > 24 && r.h >= 24 && r.w < W - 1);   // chỉ bỏ nền phủ hết khung
+  for (let id = 1; id <= biId; id++) {
+    const vis = texts.filter((t) => t.bi === id && !t.isEn), ens = texts.filter((t) => t.bi === id && t.isEn);
+    if (!vis.length || !ens.length) continue;
+    const v = vis[vis.length - 1], e = ens[0];
+    if (Math.abs(v.x - e.x) < 40) assert.ok(e.y - v.y >= 1.1 * v.fs - 1e-6, where + ' VI/EN gap ' + (e.y - v.y) + ' < 1.1 x ' + v.fs + ' "' + e.txt + '"');
+  }
+  texts.forEach(({ txt, x, y, fs, anchor, isEn }) => {
+    const min = isEn ? 18 : W < 400 ? 28 : 22;   // EN >= 18; VI >= 22 ở khung 400, >= 28 trong ô 200
+    assert.ok(fs >= min - 1e-6, where + ' font-size ' + fs + ' < ' + min + ' for "' + txt + '"');
+    const estW = txt.length * 0.55 * fs;
+    let left = x, right = x + estW;
+    if (anchor === 'middle') { left = x - estW / 2; right = x + estW / 2; }
+    else if (anchor === 'end') { left = x - estW; right = x; }
+    assert.ok(left >= 2 && right <= W - 2, where + ' canvas overflow "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + '] W=' + W);
+    assert.ok(y - 0.8 * fs >= 2 && y + 0.25 * fs <= +vb[2] - 2, where + ' canvas overflow (vertical) "' + txt + '" y=' + y.toFixed(1) + ' H=' + vb[2]);
+    const box = boxes.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 4)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (box) {
+      assert.ok(left >= box.x + 8 && right <= box.x + box.w - 8,
+        where + ' box overflow "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + '] in [' + box.x + ',' + (box.x + box.w) + ']');
+      assert.ok(y + 0.25 * fs <= box.y + box.h - 2, where + ' box bottom "' + txt + '" y=' + y.toFixed(1) + ' in box to ' + (box.y + box.h));
+    }
+  });
+}
+
+test('luật 91: chữ SVG đủ cỡ, vừa khung theo text-anchor, giãn dòng VI/EN, cả hình trong phương án (+ các ca phủ định)', () => {
+  const figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string' && !isPhoto(v.svg)) figs.push([trail, v.svg]);
+    for (const [k, c] of Object.entries(v)) walk(c, trail + '.' + k);
+  })(lesson, 'lesson');
+  assert.ok(figs.length >= 30, 'figures found: ' + figs.length);
+  assert.ok(figs.some(([w]) => /options/.test(w)), 'option pictures are measured too');
+  figs.forEach(([trail, svg]) => checkSvgTextBounds(svg, trail));
+  const svg = (w, inner) => '<svg viewBox="0 0 ' + w + ' 120">' + inner + '</svg>';
+  const pair = (enSize, enY) => '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="22">Rừng</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">Forest</text></g>';
+  // nhãn hợp lệ phải qua, để biết các ca dưới trượt đúng vì lỗi đã cài
+  checkSvgTextBounds(svg(400, '<rect x="100" y="20" width="200" height="80"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>'), 'pos');
+  const bad = (w, inner, re) => assert.throws(() => checkSvgTextBounds(svg(w, inner), 'neg'), re);
+  bad(400, '<rect x="100" y="20" width="120" height="60" rx="8"/><text x="160" y="56" text-anchor="middle" font-size="22">Chuỗi chữ rất dài</text>', /box overflow/);
+  bad(400, '<rect x="20" y="20" width="220" height="60" rx="8"/><text x="190" y="56" text-anchor="middle" font-size="22">Lệch phải</text>', /box overflow/);
+  bad(400, '<text x="30" y="56" text-anchor="middle" font-size="22">Tràn mép</text>', /canvas overflow/);
+  bad(400, '<text x="370" y="56" text-anchor="middle" font-size="22">Lệch phải</text>', /canvas overflow/);
+  bad(400, '<g transform="translate(150 0)"><g transform="translate(200 0)"><text x="0" y="56" font-size="22">Rừng xanh</text></g></g>', /canvas overflow/);
+  bad(400, '<rect x="20" y="20" width="220" height="60" rx="8"/><text x="130" y="78" text-anchor="middle" font-size="22">Chạm đáy</text>', /box bottom/);
+  bad(400, '<text x="200" y="117" text-anchor="middle" font-size="22">Chạm đáy</text>', /vertical/);
+  bad(400, pair(17, 65), /font-size 17 < 18/);
+  bad(400, pair(18, 63), /VI\/EN gap/);
+  bad(400, '<g transform="scale(0.5)"><text x="200" y="56" font-size="22">Rừng</text></g>', /font-size 11 < 22/);
+  bad(200, '<text x="100" y="56" text-anchor="middle" font-size="22">Rừng</text>', /font-size 22 < 28/);
+  bad(480, '<text x="200" y="56" text-anchor="middle" font-size="22">Rừng</text>', /width 480/);
+  bad(400, '<text x="200" y="56" text-anchor="middle" font-size="22">Cơm &amp;amp; rau</text>', /amp/);
 });

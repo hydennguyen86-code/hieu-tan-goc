@@ -58,8 +58,9 @@
   function builder(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
     var atom = { p: 1, n: 0, e: 1 };
-    var W = 640, H = 400, CX = 320, CY = 200;
+    var W = 640, H = 448, CX = 320, CY = 222;
     var RADII = [74, 112, 148, 180];
+    var COUNT_AT = [[42, -65], [94, -89], [150, -69], [188, -44]];   // where each shell's count sits, from the centre: clear of electrons and other counts
     var P_COL = '#dc2626', N_COL = '#94a3b8', E_COL = '#2563eb';
     KL.ui.addStyle('c7-atom', '.at-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin-top:.6rem}' +
       '.at-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem;background:var(--soft);border-radius:12px;padding:.4rem .5rem;min-width:0}' +
@@ -152,7 +153,7 @@
       for (var i = 0; i < nShellsShown; i++) {
         shellG.appendChild(el('circle', { cx: CX, cy: CY, r: RADII[i], fill: 'none', stroke: '#94a3b8', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }));
         var full = shells[i] === SHELL_CAP[i];
-        shellG.appendChild(el('text', { x: CX + RADII[i] * 0.72 + 6, y: CY - RADII[i] * 0.72 - 6, 'font-size': 27, 'font-weight': 800, fill: full ? '#15803d' : '#475569',
+        labelG.appendChild(el('text', { x: CX + COUNT_AT[i][0], y: CY + COUNT_AT[i][1], stroke: '#f8fafc', 'stroke-width': 6, 'paint-order': 'stroke', 'font-size': 30, 'font-weight': 800, fill: full ? '#15803d' : '#475569',
           text: (shells[i] || 0) + '/' + SHELL_CAP[i] }));
       }
       nucleusLayout(atom.p, atom.n).forEach(function (pt) {
@@ -167,10 +168,10 @@
           elecG.appendChild(el('text', { x: x, y: y + 9, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 900, fill: '#fff', text: '−' }));
         }
       });
-      labelG.appendChild(S.biText(16, 30, info ? { vi: info.vi + ' (' + info.symbol + ')', en: info.en + ' (' + info.symbol + ')' } : { vi: 'Chưa là nguyên tố nào', en: 'Not an element yet' },
-        { size: 27, anchor: 'start', weight: 800, fill: '#0f766e' }));
-      labelG.appendChild(S.biText(W - 16, 30, { vi: 'Điện tích: ' + fmtCharge(q), en: 'Charge: ' + fmtCharge(q) }, { size: 27, anchor: 'end', weight: 800, fill: q === 0 ? '#15803d' : '#b45309' }));
-      labelG.appendChild(S.biText(16, H - 18, { vi: 'Không theo tỉ lệ', en: 'Not to scale' }, { size: 27, anchor: 'start', fill: '#64748b' }));
+      labelG.appendChild(S.biText(16, 32, info ? { vi: info.vi + ' (' + info.symbol + ')', en: info.en + ' (' + info.symbol + ')' } : { vi: 'Chưa là nguyên tố nào', en: 'Not an element yet' },
+        { size: 30, anchor: 'start', weight: 800, fill: '#0f766e' }));
+      labelG.appendChild(S.biText(W - 16, 32, { vi: 'Điện tích: ' + fmtCharge(q), en: 'Charge: ' + fmtCharge(q) }, { size: 30, anchor: 'end', weight: 800, fill: q === 0 ? '#15803d' : '#b45309' }));
+      labelG.appendChild(S.biText(16, H - 40, { vi: 'Không theo tỉ lệ', en: 'Not to scale' }, { size: 30, anchor: 'start', fill: '#64748b' }));
 
       counts.p.textContent = atom.p; counts.n.textContent = atom.n; counts.e.textContent = atom.e;
       KL.ui.clear(readout);
