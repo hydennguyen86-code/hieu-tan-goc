@@ -1,22 +1,5 @@
 /* [Opus] s4-water widgets (Khoa học 4): "s4-water/water-lab".
- *
- * Two views, all buttons (no dragging):
- *   1. "temp":  a beaker of water and a thermometer. "Làm lạnh" / "Đun nóng" change the water temperature by 10 °C
- *               between -20 °C and 100 °C. Below 0 °C the water is ice, at 0 °C ice and liquid water are both there,
- *               above 0 °C it is liquid, at 100 °C it boils. Heating again at 100 °C keeps it at 100 °C and the water boils away.
- *               Mark 1 = water vapour just above the water (drawn as dashed rings: it cannot be seen),
- *               mark 2 = the white mist higher up (tiny drops of water that have condensed).
- *   2. "mix":   drop salt, sugar, sand or cooking oil into a cup of water and stir.
- *
  * Pure model (no DOM, unit-tested): KL.widgets['s4-water/water-lab'].model
- *   stateAt(t) -> 'solid' | 'mixed' | 'liquid' | 'boiling'
- *   change(from, to) -> 'melting' | 'freezing' | 'boiling' | null
- *   evaporation(t) -> 'none' | 'slow' | 'fast'
- *   start(), heat(s), cool(s)   (s = { temp, level }, level 0..5)
- *   dissolves(sub) -> boolean, result(sub) -> 'dissolved' | 'settles' | 'floats'
- *   beakerSvg(s), cupSvg(sub, step) -> SVG markup strings (also used by lesson.js for matching pictures)
- * Simplifications (said in the lesson's "model" callout): pure water at normal air pressure; ice that turns straight
- * into vapour is ignored; ice is drawn about 9% taller than the same water, as it really is.
  */
 (function (root) {
   'use strict';
@@ -36,12 +19,9 @@
     boiling: { vi: 'lỏng, đang sôi', en: 'liquid, boiling' }
   };
 
-  /* ---------------------------------------------------------------- drawing (strings, no DOM) */
   var WATER = '#7dd3fc', GLASS = '#475569', ICE = '#e0f2fe', ICE_LINE = '#38bdf8', VAP = '#64748b';
   function n1(v) { return +v.toFixed(1); }
-  /** dashed ring = water vapour (invisible); one class="vap" per ring */
   function vap(x, y, r) { return '<circle class="vap" cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + (r || 6) + '" fill="none" stroke="' + VAP + '" stroke-width="2.5" stroke-dasharray="4 3"/>'; }
-  /** white puffy cloud = mist (tiny drops of liquid water) */
   function mist(cx, cy, w) {
     var s = '<g class="mist">', k = w / 100;
     [[-34, 6, 18], [-14, -6, 22], [10, -8, 22], [32, 4, 18], [0, 10, 20], [-24, 14, 14], [24, 14, 14]].forEach(function (p) {
@@ -70,11 +50,10 @@
   function badge(x, y, k) {
     return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#1e293b"/><text x="' + x + '" y="' + (y + 8) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">' + k + '</text>';
   }
-  /** a glass vessel with straight sloping sides: top width wt, bottom width wb, height h, bottom at y = b. half(y) = half width at height y */
   function vessel(cx, b, wt, wb, h) {
     return {
       half: function (y) { return wb / 2 + (wt - wb) / 2 * (y / h); },
-      body: function (y0, y1, fill, opacity, cls) {   // band between heights y0 < y1 above the bottom, inside the glass
+      body: function (y0, y1, fill, opacity, cls) {
         var a = this.half(y0) - 3, c = this.half(y1) - 3;
         return '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="M' + n1(cx - a) + ',' + n1(b - y0) + ' L' + n1(cx + a) + ',' + n1(b - y0) + ' L' + n1(cx + c) + ',' + n1(b - y1) +
           ' L' + n1(cx - c) + ',' + n1(b - y1) + ' Z" fill="' + fill + '"' + (opacity != null ? ' fill-opacity="' + opacity + '"' : '') + '/>';
@@ -86,14 +65,12 @@
     };
   }
 
-  /* Beaker scene, viewBox 0 0 400 260. Thermometer on the left, beaker on the right. */
   var BK = { cx: 255, b: 214, wt: 156, wb: 136, h: 130 };
-  function thermoY(t) { return 204 - (t - TMIN) * 1.5; }   // -20 °C -> 204, 0 °C -> 174, 100 °C -> 24
+  function thermoY(t) { return 204 - (t - TMIN) * 1.5; }
   function beakerSvg(st) {
     var t = st.temp, L = st.level, state = model.stateAt(t), s = '', i;
     var bg = t <= 0 ? '#eff6ff' : (t > ROOM ? '#fff7ed' : '#f8fafc');
     s += '<rect width="400" height="260" rx="16" fill="' + bg + '"/>';
-    /* thermometer */
     var ty = n1(thermoY(t));
     s += '<rect x="36" y="14" width="20" height="214" rx="10" fill="#ffffff" stroke="' + GLASS + '" stroke-width="3"/>';
     s += '<rect class="mercury" x="41" y="' + ty + '" width="10" height="' + n1(226 - ty) + '" fill="#ef4444"/>';
@@ -104,14 +81,12 @@
     }
     s += '<text x="74" y="' + (thermoY(100) + 8) + '" font-size="22" font-weight="800" fill="#b91c1c">100 °C</text>';
     s += '<text x="74" y="' + (thermoY(0) + 8) + '" font-size="22" font-weight="800" fill="#1d4ed8">0 °C</text>';
-    /* heat or cold around the beaker */
     if (t > ROOM && L > 0) s += '<rect x="178" y="218" width="154" height="6" rx="3" fill="#334155"/>' + flame(225, 252) + flame(255, 254, 1.1) + flame(285, 252);
     if (t <= 0) s += snowflake(162, 116, 12) + snowflake(356, 150, 12) + snowflake(356, 206, 10);
-    /* contents */
     var V = vessel(BK.cx, BK.b, BK.wt, BK.wb, BK.h), px = L * LEVEL_PX, top = BK.b - px;
     if (L > 0) {
       if (state === 'solid') {
-        var ih = n1(px * 1.09);   // ice takes a little more room than the same water
+        var ih = n1(px * 1.09);
         s += V.body(3, ih, ICE, null, 'ice-block');
         s += '<path d="M' + (BK.cx - 40) + ',' + n1(BK.b - ih + 18) + ' l22,26 l-8,22 M' + (BK.cx + 30) + ',' + n1(BK.b - ih + 30) + ' l-16,24" fill="none" stroke="' + ICE_LINE + '" stroke-width="2.5" stroke-linecap="round"/>';
         s += '<path d="M' + (BK.cx - 52) + ',' + n1(BK.b - ih + 10) + ' l0,26 M' + (BK.cx + 48) + ',' + n1(BK.b - ih + 12) + ' l0,18" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>';
@@ -128,13 +103,12 @@
         } else {
           s += '<line x1="' + n1(BK.cx - V.half(px) + 3) + '" y1="' + top + '" x2="' + n1(BK.cx + V.half(px) - 3) + '" y2="' + top + '" stroke="#0369a1" stroke-width="3"/>';
         }
-        if (state === 'mixed') {   // floating chunks of ice: most of each chunk is under the surface
+        if (state === 'mixed') {
           [[-46, 30], [-6, 34], [34, 28]].forEach(function (c) {
             s += '<rect class="ice" x="' + (BK.cx + c[0] - c[1] / 2) + '" y="' + (top - 5) + '" width="' + c[1] + '" height="26" rx="5" fill="' + ICE + '" stroke="' + ICE_LINE + '" stroke-width="2.5"/>';
           });
         }
       }
-      /* evaporation: dashed rings above the surface; boiling: many rings, then the white mist higher up */
       var ev = model.evaporation(t);
       if (ev === 'slow') {
         var few = t >= 50 ? [[-30, 14], [14, 26], [40, 12], [-6, 34]] : [[-22, 16], [24, 28]];
@@ -151,7 +125,6 @@
     return '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
   }
 
-  /* Cup scene for the dissolving view, viewBox 0 0 400 240. step 0 = plain water, 1 = just added, 2 = stirred and left to stand */
   var CUP = { cx: 200, b: 214, wt: 180, wb: 150, h: 160, water: 120 };
   function grainsAt(list, sub) {
     return list.map(function (p) {
@@ -161,7 +134,7 @@
         ' fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>';
     }).join('');
   }
-  function pile(cx, b, n, w) {   // n grains in a low heap on the bottom, w wide
+  function pile(cx, b, n, w) {
     var out = [], row = 0, k = 0;
     while (k < n) {
       var inRow = Math.max(2, Math.round(w / 7) - row);
@@ -181,7 +154,7 @@
       } else {
         var n = sub === 'sand' ? 30 : 18;
         s += grainsAt(pile(CUP.cx, CUP.b - 2, n, 70), sub);
-        s += grainsAt([[188, top + 30], [212, top + 50], [196, top + 74], [206, top + 14]], sub);   // still falling
+        s += grainsAt([[188, top + 30], [212, top + 50], [196, top + 74], [206, top + 14]], sub);
       }
     }
     if (sub && step === 2) {
@@ -191,7 +164,6 @@
       } else if (sub === 'oil') {
         s += V.body(CUP.water - 12, CUP.water, '#facc15', 0.95, 'oil');
       }
-      /* the spoon resting in the cup */
       s += '<path d="M268,34 L222,196" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><ellipse cx="220" cy="202" rx="9" ry="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>';
     }
     s += '<line x1="' + n1(CUP.cx - V.half(CUP.water) + 3) + '" y1="' + top + '" x2="' + n1(CUP.cx + V.half(CUP.water) - 3) + '" y2="' + top + '" stroke="#0369a1" stroke-width="3"/>';
@@ -199,16 +171,13 @@
     return '<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
   }
 
-  /* ---------------------------------------------------------------- model */
   var model = {
     TMIN: TMIN, TMAX: TMAX, STEP: STEP, LEVELS: LEVELS, ROOM: ROOM, SUBSTANCES: SUBSTANCES,
     SUB_NAME: SUB_NAME, STATE_NAME: STATE_NAME,
-    /** State of pure water at normal air pressure: below 0 °C ice; exactly 0 °C ice and liquid together; above 0 °C liquid; 100 °C boils. */
     stateAt: function (t) {
       if (typeof t !== 'number' || !isFinite(t)) throw new Error('temperature must be a number');
       return t < 0 ? 'solid' : t === 0 ? 'mixed' : t < 100 ? 'liquid' : 'boiling';
     },
-    /** Name of the change of state when the temperature goes from a to b (null when the state does not change). */
     change: function (a, b) {
       var sa = model.stateAt(a), sb = model.stateAt(b);
       if (b > a) {
@@ -219,13 +188,11 @@
       }
       return null;
     },
-    /** Liquid water evaporates at any temperature (slowly); boiling water turns to vapour fast. Ice: not shown in this model. */
     evaporation: function (t) {
       var s = model.stateAt(t);
       return s === 'solid' ? 'none' : s === 'boiling' ? 'fast' : 'slow';
     },
     start: function () { return { temp: ROOM, level: LEVELS }; },
-    /** Heat by one step; at 100 °C the temperature stays at 100 °C and one level of water boils away instead. */
     heat: function (s) {
       if (s.level <= 0) return { temp: s.temp, level: 0 };
       if (s.temp < TMAX) return { temp: Math.min(TMAX, s.temp + STEP), level: s.level };
@@ -245,16 +212,14 @@
     },
     beakerSvg: beakerSvg,
     cupSvg: cupSvg,
-    /* small drawing helpers shared with lesson.js so the pictures match the lab */
     draw: { vap: vap, mist: mist, flame: flame, snowflake: snowflake, vessel: vessel, grains: grainsAt, pile: pile }
   };
 
   function deg(t) { return (t < 0 ? '−' + (-t) : String(t)) + ' °C'; }
 
-  /* ---------------------------------------------------------------- widget */
   function waterLab(host, ctx) {
-    var h = KL.ui.h, bi = KL.ui.bi, S = KL.svg;
-    var st = { view: 'temp', w: model.start(), prev: null, sub: null, step: 0 };
+    var h = KL.ui.h, bi = KL.ui.bi;
+    var st = { view: 'temp', w: model.start(), prev: null, sub: null, step: 0, done: {} };
     KL.ui.addStyle('s4-water', '.sw4-lab .wk-btn,.sw4-lab .wk-seg button{min-height:48px;font-size:1rem;padding:.35rem .9rem}' +
       '.sw4-pane[hidden]{display:none}.sw4-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}.sw4-lab .wk-btn:disabled{opacity:.35;cursor:not-allowed}' +
       '.sw4-lab .sw4-fig{max-width:520px;margin:0 auto}');
@@ -286,7 +251,6 @@
       { value: 'mix', label: { vi: '2. Thả vào nước', en: '2. Drop into water' } }
     ], function () { return st.view; }, function (v) { st.view = v; show(); }, 'view')]));
 
-    /* ---------- view 1: temperature ---------- */
     var tempPane = h('div.sw4-pane'), tempFig = h('div'), tempOut = h('div.wk-readout', { 'data-role': 'temp-out' });
     var tempMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     var coolBtn = h('button.wk-btn', { type: 'button', 'data-role': 'cool', onclick: function () { go(model.cool(st.w)); } });
@@ -327,12 +291,11 @@
         ? { vi: 'Nước nóng bay hơi nhanh hơn. Các vòng nét đứt chỉ hơi nước, chứ thật ra mắt không nhìn thấy.', en: 'Hot water evaporates faster. The dashed rings are water vapour; really, you cannot see it.' }
         : { vi: 'Nước đang ở thể lỏng. Dù không sôi, mặt nước vẫn bay hơi chậm. Các vòng nét đứt là hơi nước.', en: 'Liquid water. It still evaporates slowly from the top, even without boiling. The dashed rings are vapour.' };
       KL.ui.clear(tempMsg).appendChild(bi(msg));
-      if (w.level > 0 && state === 'solid') ctx.done('freeze');
-      if (ch === 'melting') ctx.done('melt');
-      if (w.level > 0 && state === 'boiling') ctx.done('boil');
+      if (w.level > 0 && state === 'solid' && !st.done['freeze']) { st.done['freeze'] = true; ctx.done('freeze'); }
+      if (ch === 'melting' && !st.done['melt']) { st.done['melt'] = true; ctx.done('melt'); }
+      if (w.level > 0 && state === 'boiling' && !st.done['boil']) { st.done['boil'] = true; ctx.done('boil'); }
     }
 
-    /* ---------- view 2: drop things into water ---------- */
     var mixPane = h('div.sw4-pane'), mixFig = h('div'), mixMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'mix-msg' });
     var stirBtn = h('button.wk-btn', { type: 'button', 'data-role': 'stir', onclick: function () { if (st.sub && st.step === 1) { st.step = 2; drawMix(); } } },
       bi({ vi: 'Khuấy đều', en: 'Stir well' }));
@@ -357,12 +320,15 @@
       else if (step === 1) msg = sub === 'oil'
         ? { vi: 'Dầu ăn nổi lên mặt nước. Giờ con bấm “Khuấy đều” xem sao.', en: 'The oil floats on top of the water. Now press “Stir well”.' }
         : { vi: name.vi + ' rơi xuống đáy cốc. Giờ bấm “Khuấy đều” xem sao.', en: name.en + ' sinks to the bottom. Now press “Stir well”.' };
-      else if (sub === 'salt') msg = { vi: 'Muối tan hết, không còn thấy hạt nào. Nhưng nước có vị mặn, vì muối vẫn ở trong nước.', en: 'The salt dissolved. You cannot see any grains. But the water tastes salty, because the salt is still in it.' };
-      else if (sub === 'sugar') msg = { vi: 'Đường tan hết, không còn thấy hạt nào. Nhưng nước có vị ngọt, vì đường vẫn ở trong nước.', en: 'The sugar dissolved. You cannot see any grains. But the water tastes sweet, because the sugar is still in it.' };
+      else if (sub === 'salt') msg = { vi: 'Muối tan hết, không còn thấy hạt nào. Nước muối pha sạch trong bếp vẫn có vị mặn vì muối vẫn ở trong nước.', en: 'The salt dissolved and vanished from sight. Clean kitchen salt water still tastes salty because the salt is inside.' };
+      else if (sub === 'sugar') msg = { vi: 'Đường tan hết, không còn thấy hạt nào. Nước đường pha sạch trong bếp vẫn có vị ngọt vì đường vẫn ở trong nước.', en: 'The sugar dissolved and vanished from sight. Clean kitchen sugar water still tastes sweet because the sugar is inside.' };
       else if (sub === 'sand') msg = { vi: 'Khuấy xong để yên một lúc, cát lắng xuống đáy. Nước không hoà tan cát.', en: 'Stir, then wait a moment: the sand settles at the bottom. Water does not dissolve sand.' };
       else msg = { vi: 'Khuấy xong để yên một lúc, dầu ăn lại nổi lên thành một lớp. Nước không hoà tan dầu ăn.', en: 'Stir, then wait a moment: the oil floats up again as a layer. Water does not dissolve oil.' };
       KL.ui.clear(mixMsg).appendChild(bi(msg));
-      if (sub && step === 2) ctx.done(model.dissolves(sub) ? 'dissolve' : 'not-dissolve');
+      if (sub && step === 2) {
+        if (model.dissolves(sub) && !st.done['dissolve']) { st.done['dissolve'] = true; ctx.done('dissolve'); }
+        if (!model.dissolves(sub) && !st.done['not-dissolve']) { st.done['not-dissolve'] = true; ctx.done('not-dissolve'); }
+      }
     }
 
     wrap.appendChild(tempPane); wrap.appendChild(mixPane);

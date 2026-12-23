@@ -6,16 +6,35 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow, onCircle = KL.svg.onCircle;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow, onCircle = KL.svg.onCircle;
   var M = KL.widgets['s4-air/air-lab'].model;
   var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', RED = '#dc2626', BLUE = '#1d4ed8', ORANGE = '#c2410c';
   var N2 = '#60a5fa', O2 = '#fb923c';
+
+  /* Local bilingual SVG helper (Rule 91: Grade 4 VI >= 21, EN >= 18, gap >= 1.1 * vi.fs) */
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var fs = Math.max(21, o.size || 21);
+    var efs = Math.max(18, o.enSize || Math.round(fs * 0.86));
+    var gap = o.gap || Math.ceil(fs * 1.15);
+    var anc = o.anchor || 'middle';
+    var w = o.weight || 800;
+    var fill = o.fill || INK;
+    var efill = o.enFill || MUTED;
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="' + w + '" fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anc + '" font-size="' + efs + '" font-weight="600" fill="' + efill + '">' + en + '</text>' +
+      '</g>';
+  }
+  function lbl(x, y, text, size, fill, anchor) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (fill || INK) + '">' + text + '</text>';
+  }
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
   /* draw `inner` (made for another frame) moved by (x, y) and scaled by k */
   function at(x, y, k, inner) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + inner + '</g>'; }
-  var L22 = function (fill) { return { size: 22, weight: 800, fill: fill || INK }; };
+  var L21 = function (fill) { return { size: 21, weight: 800, fill: fill || INK }; };
 
   /* ---------- small drawings ---------- */
   function particle(x, y, r) { return '<circle class="gas" cx="' + x + '" cy="' + y + '" r="' + (r || 7) + '" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>'; }
@@ -48,9 +67,6 @@
       (mood === 'smile' ? '<path d="M' + (cx - 11) + ',' + (cy + 20) + ' Q' + cx + ',' + (cy + 29) + ' ' + (cx + 11) + ',' + (cy + 20) + '" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>'
         : '<path d="M' + (cx - 9) + ',' + (cy + 23) + ' L' + (cx + 9) + ',' + (cy + 23) + '" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>');
   }
-  function wavy(x, y, len, color) {   // a smell line going up
-    return '<path d="M' + x + ',' + y + ' c-8,-' + len / 4 + ' 8,-' + len / 4 + ' 0,-' + len / 2 + ' c-8,-' + len / 4 + ' 8,-' + len / 4 + ' 0,-' + len / 2 + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round"/>';
-  }
   function tick(x, y) { return '<path d="M' + x + ',' + y + ' l10,12 l20,-26" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'; }
   /** a tulip on a stem, stem foot at (x, y) */
   function flower(x, y) {
@@ -66,21 +82,21 @@
 
   /* ---------- the cup in water ---------- */
   var picHook = card(at(70, 6, 0.8, M.cupScene('up', false, true)) +
-    T(70, 46, 'giấy khô', 'dry paper', L22('#b45309')) + arrow(116, 58, 196, 40, MUTED, 4), 230);
+    T(72, 46, 'giấy khô', 'dry paper', L21('#b45309')) + arrow(120, 58, 196, 40, MUTED, 4), 232);
   var picDown = card(at(-14, -64, 0.8, M.cupScene('down', false)) +
-    T(338, 56, 'giấy khô', 'dry paper', L22(GREEN)) + arrow(286, 54, 184, 70, MUTED, 4) + tick(324, 124) +
-    T(338, 176, 'không khí', 'air', L22(BLUE)) + arrow(284, 166, 174, 108, MUTED, 4), 220);
+    T(330, 52, 'giấy khô', 'dry paper', L21(GREEN)) + arrow(280, 54, 184, 70, MUTED, 4) + tick(318, 120) +
+    T(330, 174, 'không khí', 'air', L21(BLUE)) + arrow(274, 166, 174, 108, MUTED, 4), 224);
   var picTilt = card(at(-14, -64, 0.8, M.cupScene('tilt', true)) +
-    T(338, 66, 'bọt khí', 'bubbles', L22(BLUE)) + arrow(290, 62, 222, 62, MUTED, 4) +
-    T(80, 186, 'giấy ướt', 'wet paper', L22(RED)) + arrow(88, 166, 120, 96, MUTED, 4), 220);
+    T(330, 62, 'bọt khí', 'bubbles', L21(BLUE)) + arrow(284, 62, 222, 62, MUTED, 4) +
+    T(80, 182, 'giấy ướt', 'wet paper', L21(RED)) + arrow(88, 160, 120, 96, MUTED, 4), 228);
   /* the same "empty" cup twice: as we see it, and with its air drawn as particles */
   var picFull = (function () {
-    var s = M.cupSvg(100, 140, {}) + T(100, 186, 'trông rỗng', 'looks empty', L22(MUTED));
+    var s = M.cupSvg(100, 140, {}) + T(100, 182, 'trông rỗng', 'looks empty', L21(MUTED));
     s += arrow(165, 92, 225, 92, MUTED, 5);
     s += M.cupSvg(300, 140, {});
     [[278, 62], [304, 58], [326, 66], [274, 88], [298, 84], [322, 92], [270, 116], [294, 112], [318, 120], [338, 108]].forEach(function (p) { s += particle(p[0], p[1]); });
-    s += T(300, 186, 'đầy không khí', 'full of air', L22(BLUE));
-    return card(s, 220);
+    s += T(300, 182, 'đầy không khí', 'full of air', L21(BLUE));
+    return card(s, 228);
   })();
   /* a dry brick at the bottom of a tank: bubbles come out of its tiny holes */
   function brickScene(label) {
@@ -88,8 +104,8 @@
     s += '<rect x="100" y="160" width="110" height="42" rx="4" fill="#c2410c" stroke="#7c2d12" stroke-width="3"/>';
     [[116, 172], [140, 186], [166, 170], [190, 188], [124, 192], [180, 178]].forEach(function (h) { s += '<circle cx="' + h[0] + '" cy="' + h[1] + '" r="3" fill="#7c2d12"/>'; });
     [[130, 140, 7], [160, 118, 9], [182, 144, 6], [140, 92, 8], [172, 76, 7]].forEach(function (b) { s += M.bubbleSvg(b[0], b[1], b[2]); });
-    if (label) s += T(336, 96, 'bọt khí', 'bubbles', L22(BLUE)) + arrow(296, 92, 192, 82, MUTED, 4) + T(336, 170, 'gạch', 'brick', L22(ORANGE)) + arrow(300, 166, 216, 178, MUTED, 4);
-    return card(s, 220);
+    if (label) s += T(334, 92, 'bọt khí', 'bubbles', L21(BLUE)) + arrow(290, 92, 192, 82, MUTED, 4) + T(334, 168, 'gạch', 'brick', L21(ORANGE)) + arrow(296, 166, 216, 178, MUTED, 4);
+    return card(s, 224);
   }
   var picBrick = brickScene(true);
   /* check: a lump of dry soil dropped into a glass of water */
@@ -104,22 +120,16 @@
 
   /* ---------- what air is like ---------- */
   var picClear = (function () {
-    var s = flower(290, 190) + glass(200, 190, 120);
-    s += '<circle cx="62" cy="110" r="22" fill="#fff" stroke="#1e293b" stroke-width="3"/><circle cx="68" cy="110" r="10" fill="#1e293b"/>';   // an eye
-    s += '<path d="M92,110 L268,110" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 7"/>';
-    s += table(140, 360, 192);
-    s += T(200, 36, 'nhìn xuyên qua', 'see right through', L22(BLUE));
-    return card(s, 220);
+    var s = flower(290, 194) + glass(200, 194, 114);
+    s += '<circle cx="62" cy="118" r="22" fill="#fff" stroke="#1e293b" stroke-width="3"/><circle cx="68" cy="118" r="10" fill="#1e293b"/>';   // an eye
+    s += '<path d="M92,118 L268,118" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 7"/>';
+    s += table(140, 360, 196);
+    s += T(200, 30, 'nhìn xuyên qua', 'see right through', L21(BLUE));
+    return card(s, 224);
   })();
-  var picSmell = (function () {
-    var s = face(70, 104, 'plain') + T(70, 186, 'không mùi', 'no smell', L22(MUTED));
-    // a loaf of bread with smell lines, and a smiling face
-    s += '<path d="M190,150 Q190,112 232,112 Q274,112 274,150 Z" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>' +
-      '<path d="M214,124 L222,140 M234,120 L242,136 M254,124 L260,138" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>';
-    s += '<g transform="rotate(35 232 104)">' + wavy(218, 104, 52, '#f59e0b') + wavy(248, 104, 52, '#f59e0b') + '</g>';
-    s += face(336, 104, 'smile') + T(270, 186, 'mùi bánh', 'smell of bread', L22(ORANGE));
-    return card(s, 220);
-  })();
+  var picSmell = card(face(292, 92, 'plain') + arrow(178, 90, 246, 90, BLUE, 5) + arrow(178, 116, 246, 116, BLUE, 5) +
+    T(84, 98, 'không khí sạch', 'clean air', L21(BLUE)) +
+    T(200, 176, 'không mùi, không vị', 'no smell, no taste', L21(INK)), 222);
   var picShape = (function () {
     var s = '<circle cx="110" cy="78" r="58" fill="#fecaca" fill-opacity="0.8" stroke="#dc2626" stroke-width="4"/>' +
       '<path d="M104,136 L116,136 L110,146 Z" fill="#dc2626"/><path d="M110,146 q-8,8 2,16" fill="none" stroke="' + MUTED + '" stroke-width="2.5"/>';
@@ -127,16 +137,18 @@
     s += '<rect x="196" y="62" width="186" height="58" rx="29" fill="#bbf7d0" fill-opacity="0.8" stroke="#15803d" stroke-width="4"/>' +
       '<path d="M196,91 L186,85 L186,97 Z" fill="#15803d"/>';
     [[220, 80], [246, 100], [272, 78], [298, 100], [324, 80], [350, 100], [362, 84]].forEach(function (p) { s += particle(p[0], p[1], 6); });
-    s += T(110, 192, 'tròn', 'round', L22(RED)) + T(290, 160, 'dài', 'long', L22(GREEN));
-    return card(s, 230);
+    s += T(110, 190, 'tròn', 'round', L21(RED)) + T(290, 160, 'dài', 'long', L21(GREEN));
+    return card(s, 234);
   })();
 
   /* ---------- squeeze and spread: the sealed syringe (always 12 particles) ---------- */
   function syr(v, extra) { return at(2, 78, 1, M.syringeSvg(v)) + (extra || ''); }
-  var picSyr10 = card(syr(10, T(108, 178, '10 ml', '10 ml', { size: 28, weight: 800, fill: BLUE }) + T(296, 178, '12 hạt', '12 particles', L22(INK))), 220);
-  var picSyr5 = card(syr(5, arrow(330, 160, 260, 160, RED, 6) + T(76, 178, '5 ml', '5 ml', { size: 28, weight: 800, fill: RED }) + T(176, 178, 'vẫn 12 hạt', 'still 12', L22(INK))), 220);
-  var picSyr5Plain = card(syr(5, arrow(330, 160, 260, 160, RED, 6) + T(76, 178, '5 ml', '5 ml', { size: 28, weight: 800, fill: RED })), 220);
-  var picSyrBack = card(syr(10, arrow(230, 160, 330, 160, GREEN, 6) + T(108, 178, '10 ml', '10 ml', { size: 28, weight: 800, fill: GREEN }) + T(310, 196, 'thả tay', 'let go', L22(GREEN))), 230);
+  var picSyr10 = card(syr(10, lbl(104, 184, '10 ml', 26, BLUE) + T(296, 180, '12 hạt', '12 particles', L21(INK))), 228);
+  var picSyr5 = card(syr(5, arrow(330, 158, 260, 158, RED, 6) + lbl(72, 184, '5 ml', 26, RED) + T(190, 184, 'vẫn 12 hạt', 'still 12', L21(INK))), 230);
+  /* check: two sealed syringes, pushed in by different amounts (12 particles each) */
+  var picSyrTwo = card(at(2, 66, 1, M.syringeSvg(8)) + lbl(358, 75, '8 ml', 26, BLUE) +
+    at(2, 206, 1, M.syringeSvg(5)) + lbl(358, 215, '5 ml', 26, RED), 276);
+  var picSyrBack = card(syr(10, arrow(230, 158, 330, 158, GREEN, 6) + lbl(104, 186, '10 ml', 26, GREEN) + T(310, 190, 'thả tay', 'let go', L21(GREEN))), 236);
   /* a bicycle pump pushing air into a tyre */
   var picPump = (function () {
     var s = '', cx = 110, cy = 112;
@@ -151,6 +163,15 @@
     s += arrow(366, 26, 366, 84, RED, 6);
     return card(s, 220);
   })();
+  /* a-tyre diagram: soft tyre + pump -> firm tyre (?) without leaking answer */
+  var picTyreAsk = card(
+    '<ellipse cx="86" cy="116" rx="52" ry="38" fill="#f1f5f9" stroke="#334155" stroke-width="10"/>' +
+    T(86, 200, 'lốp mềm', 'soft tyre', L21(MUTED)) +
+    arrow(156, 114, 230, 114, BLUE, 6) +
+    T(193, 62, 'bơm thêm', 'pump air', L21(BLUE)) +
+    '<circle cx="310" cy="114" r="52" fill="#e0f2fe" stroke="#1e293b" stroke-width="12"/>' +
+    lbl(310, 126, '?', 38, ORANGE) +
+    T(310, 200, 'lốp căng', 'firm tyre', L21(GREEN)), 248);
 
   /* ---------- what air is made of: a pie in 5 equal parts, 4 nitrogen + 1 oxygen ---------- */
   function airPie(cx, cy, r) {
@@ -162,40 +183,42 @@
     }
     return s;
   }
-  var picPie = card(airPie(110, 112, 90) +
-    '<rect x="222" y="44" width="26" height="26" rx="5" fill="' + N2 + '"/>' + T(312, 66, 'nitrogen', 'nitrogen', L22(BLUE)) + T(312, 100, 'khoảng 4/5', 'about 4/5', L22(BLUE)) +
-    '<rect x="222" y="134" width="26" height="26" rx="5" fill="' + O2 + '"/>' + T(312, 156, 'oxygen', 'oxygen', L22(ORANGE)) + T(312, 190, 'khoảng 1/5', 'about 1/5', L22(ORANGE)), 230);
+  var picPie = card(airPie(110, 116, 90) +
+    '<rect x="222" y="34" width="26" height="26" rx="5" fill="' + N2 + '"/>' + lbl(314, 56, 'nitrogen', 22, BLUE) + T(314, 88, 'khoảng 4/5', 'about 4/5', L21(BLUE)) +
+    '<rect x="222" y="138" width="26" height="26" rx="5" fill="' + O2 + '"/>' + lbl(314, 160, 'oxygen', 22, ORANGE) + T(314, 192, 'khoảng 1/5', 'about 1/5', L21(ORANGE)), 238);
   var picOthers = (function () {
     // a cold glass with drops of water on the outside: water vapour from the air
     var s = glass(96, 156, 110, '#e0f2fe');
     [[60, 76], [128, 70], [64, 110], [132, 104], [70, 138], [124, 136]].forEach(function (d) { s += '<path d="M' + d[0] + ',' + (d[1] - 7) + ' q5,8 0,12 q-5,-4 0,-12 Z" fill="#3b82f6"/>'; });
     s += '<rect x="80" y="86" width="20" height="20" rx="3" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="96" y="114" width="18" height="18" rx="3" fill="#fff" stroke="#93c5fd" stroke-width="2"/>';
-    s += T(96, 188, 'hơi nước', 'water vapour', L22(BLUE));
+    s += T(96, 186, 'hơi nước', 'water vapour', L21(BLUE));
     // a sunbeam through a window, with specks of dust floating in it
     s += '<rect x="232" y="14" width="56" height="44" fill="#fef9c3" stroke="#92400e" stroke-width="4"/><path d="M260,14 L260,58 M232,36 L288,36" stroke="#92400e" stroke-width="3"/>';
     s += '<path d="M236,58 L286,58 L366,158 L290,158 Z" fill="#fde68a" fill-opacity="0.6"/>';
     [[266, 78], [286, 94], [296, 118], [314, 106], [322, 140], [338, 130], [302, 146], [282, 122]].forEach(function (d) { s += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="3" fill="#78716c"/>'; });
-    s += T(310, 188, 'bụi', 'dust', L22('#57534e'));
-    return card(s, 220);
+    s += T(310, 186, 'bụi', 'dust', L21('#57534e'));
+    return card(s, 232);
   })();
 
   /* ---------- oxygen: burning and breathing ---------- */
   var picCandle = card(table(60, 340, 190) + candle(200, 190, true, 1.3) +
     arrow(96, 112, 160, 120, BLUE, 5) + arrow(304, 112, 240, 120, BLUE, 5) +
-    T(80, 76, 'không khí', 'air', L22(BLUE)) + T(320, 76, 'không khí', 'air', L22(BLUE)), 220);
+    T(80, 62, 'không khí', 'air', L21(BLUE)) + T(320, 62, 'không khí', 'air', L21(BLUE)), 220);
   var picCandleOut = card(table(30, 370, 176) + coveredCandle(100, 176, true, 1) + arrow(170, 120, 230, 120, MUTED, 5) + coveredCandle(300, 176, false, 1) +
-    T(100, 206, 'lúc đầu', 'at first', L22(INK)) + T(300, 206, 'một lúc sau', 'a little later', L22(INK)), 240);
-  var picCupsStart = card(table(20, 380, 176) + coveredCandle(100, 176, true, 0.8) + coveredCandle(290, 176, true, 1.35) +
-    T(100, 206, 'cốc nhỏ', 'small cup', L22(INK)) + T(290, 206, 'cốc to', 'big cup', L22(INK)), 240);
+    T(100, 206, 'lúc đầu', 'at first', L21(INK)) + T(300, 206, 'một lúc sau', 'a little later', L21(INK)), 250);
+  /* p-whatif: when each candle went out; the cups are left out on purpose, their size is the question */
+  var picOutTimes = card(table(40, 360, 146) + candle(110, 146, false, 1) + candle(290, 146, false, 1) +
+    lbl(62, 118, 'A', 28, INK) + lbl(242, 118, 'B', 28, INK) +
+    T(110, 180, '10 giây', '10 seconds', L21(INK)) + T(290, 180, '25 giây', '25 seconds', L21(INK)), 224);
   var picCupsLater = card(table(20, 380, 176) + coveredCandle(100, 176, false, 0.8) + coveredCandle(290, 176, true, 1.35) +
-    T(100, 206, 'tắt trước', 'out first', L22(RED)) + T(290, 206, 'còn cháy', 'still burning', L22(GREEN)), 240);
+    T(100, 206, 'tắt trước', 'out first', L21(RED)) + T(290, 206, 'còn cháy', 'still burning', L21(GREEN)), 250);
   var picBreathe = (function () {
     var s = face(112, 106, 'smile') + '<path d="M80,140 Q112,176 144,140 L156,200 L68,200 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>';
     s += arrow(290, 112, 154, 118, BLUE, 5);
     [[200, 90], [240, 92], [200, 146], [262, 150]].forEach(function (p) { s += particle(p[0], p[1], 6); });
     s += '<circle class="o2" cx="231" cy="146" r="7" fill="' + O2 + '" stroke="#c2410c" stroke-width="2"/>' + arrow(276, 174, 240, 154, ORANGE, 3);
-    s += T(290, 64, 'hít vào', 'breathe in', L22(BLUE)) + T(300, 190, 'oxygen', 'oxygen', L22(ORANGE));
-    return card(s, 220);
+    s += T(290, 56, 'hít vào', 'breathe in', L21(BLUE)) + lbl(300, 194, 'oxygen', 22, ORANGE);
+    return card(s, 224);
   })();
   /* a plastic bag swung through the air and tied: it puffs up */
   var picBag = card('<path d="M176,66 C96,70 70,130 92,178 C104,204 140,206 200,206 C260,206 296,204 308,178 C330,130 304,70 224,66 Z" fill="#f1f5f9" fill-opacity="0.95" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>' +
@@ -206,30 +229,30 @@
 
   /* ---------- summary: the whole lesson on one spine ---------- */
   var figMap = (function () {
-    var W = 400, rowH = 100, top = 84, s = '<svg viewBox="0 0 400 590" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="590" rx="16" fill="#f8fafc"/>';
-    s += '<rect x="110" y="6" width="180" height="70" rx="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>' + T(200, 40, 'Không khí', 'Air', { size: 28, weight: 800, fill: '#0369a1' });
-    s += '<path d="M24,66 L24,' + (top + 4 * rowH + 44) + '" stroke="#0369a1" stroke-width="4"/><path d="M110,40 L24,40 L24,66" fill="none" stroke="#0369a1" stroke-width="4"/>';
+    var rowH = 102, top = 88, s = '<svg viewBox="0 0 400 606" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="606" rx="16" fill="#f8fafc"/>';
+    s += '<rect x="100" y="6" width="200" height="72" rx="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>' + T(200, 36, 'Không khí', 'Air', { size: 24, weight: 800, fill: '#0369a1' });
+    s += '<path d="M24,66 L24,' + (top + 4 * rowH + 44) + '" stroke="#0369a1" stroke-width="4"/><path d="M100,40 L24,40 L24,66" fill="none" stroke="#0369a1" stroke-width="4"/>';
     var rows = [
       { pic: M.tankSvg(52, 10, 88, 70, 22) + at(96 - 100, 74 - 125, 0.5, M.cupSvg(200, 250, { paper: 'dry', water: 0.12 })), vi: 'Có ở khắp nơi', en: 'It is everywhere', fill: BLUE },
       { pic: at(4, -6, 0.46, flower(200, 186) + glass(200, 190, 120)), vi: 'Trong suốt', en: 'See-through', fill: INK },
-      { pic: at(48, 44, 0.25, M.syringeSvg(5)), vi: 'Nén lại, giãn ra', en: 'Squeezes and spreads', fill: RED },
-      { pic: airPie(96, 44, 40), vi: '4/5 nitrogen', en: '4/5 nitrogen', vi2: '1/5 oxygen', fill: BLUE },
-      { pic: candle(96, 86, true, 1.1), vi: 'Cần cho cháy và thở', en: 'Needed to burn, breathe', fill: ORANGE }
+      { pic: at(48, 44, 0.25, M.syringeSvg(5)), vi: 'Nén lại, giãn ra', en: 'Squeezes, spreads', fill: RED },
+      { pic: airPie(96, 44, 40), plain1: '4/5 nitrogen', plain2: '1/5 oxygen', fill: BLUE },
+      { pic: candle(96, 86, true, 1.1), vi: 'Giúp cháy và thở', en: 'To burn, breathe', fill: ORANGE }
     ];
     rows.forEach(function (r, i) {
       var y = top + i * rowH;
       s += '<path d="M24,' + (y + 44) + ' L44,' + (y + 44) + '" stroke="#0369a1" stroke-width="4"/>';
       s += '<rect x="44" y="' + y + '" width="104" height="88" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>';
-      s += '<g transform="translate(' + 0 + ' ' + y + ')">' + r.pic + '</g>';
-      if (r.vi2) s += T(160, y + 40, r.vi, r.en, { size: 24, weight: 800, fill: BLUE, anchor: 'start' }) + T(160, y + 72, r.vi2, r.vi2, { size: 24, weight: 800, fill: ORANGE, anchor: 'start' });
-      else s += T(160, y + 44, r.vi, r.en, { size: 22, weight: 800, fill: r.fill, anchor: 'start' });
+      s += '<g transform="translate(0 ' + y + ')">' + r.pic + '</g>';
+      if (r.plain1) s += lbl(160, y + 36, r.plain1, 22, BLUE, 'start') + lbl(160, y + 70, r.plain2, 22, ORANGE, 'start');
+      else s += T(160, y + 38, r.vi, r.en, { size: 21, weight: 800, fill: r.fill, anchor: 'start' });
     });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's4-air',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Cái cốc trông rỗng, úp xuống nước mà giấy trong cốc vẫn khô. Trong cốc có gì nhỉ?', 'An empty-looking cup goes into water, yet the paper inside stays dry. What is in the cup?'),
 
@@ -314,8 +337,8 @@
           { type: 'chain', title: q('Không khí như thế nào?', 'What is air like?'), items: [
             { svg: picClear, alt: q('Một con mắt nhìn qua cái cốc không và thấy rõ bông hoa phía sau.', 'An eye looks through an empty glass and sees the flower behind it clearly.'),
               text: q('Không khí trong suốt, không màu nên con nhìn xuyên qua được.', 'Air is clear and has no colour, so you can see through it.') },
-            { svg: picSmell, alt: q('Bạn bên trái không ngửi thấy mùi gì. Bạn bên phải ngửi thấy mùi bánh mì bay tới.', 'The child on the left smells nothing. The child on the right smells bread.'),
-              text: q('Mùi thơm là của bánh. Không khí sạch không mùi, không vị.', 'The nice smell comes from the bread. Clean air has no smell and no taste.') },
+            { svg: picSmell, alt: q('Một bạn nhỏ hít không khí sạch vào mũi, không thấy mùi, không thấy vị.', 'A child breathes in clean air: no smell, no taste.'),
+              text: q('Hít thở không khí sạch, con không thấy mùi hay vị gì.', 'When you breathe clean air, there is no smell and no taste.') },
             { svg: picShape, alt: q('Quả bóng bay tròn và quả bóng bay dài, bên trong đều có không khí.', 'A round balloon and a long balloon, both with air inside.'),
               text: q('Không khí trong bóng tròn thì tròn, trong bóng dài thì dài.', 'Air in a round balloon is round. In a long balloon it is long.') }
           ] },
@@ -326,62 +349,61 @@
               text: q('Ấn vào, không khí bị nén lại. Các hạt khí sát nhau hơn.', 'Push in: the air is squeezed. The particles are closer together.') },
             { svg: picSyrBack, alt: q('Thả tay, pít-tông lùi về 10 ml, 12 hạt khí giãn ra như cũ.', 'Let go: the piston moves back to 10 ml and the 12 particles spread out again.'),
               text: q('Thả tay, không khí giãn ra và đẩy pít-tông lùi lại.', 'Let go: the air spreads out and pushes the piston back.') },
-            { svg: picPump, alt: q('Cái bơm xe đạp nối với bánh xe. Ấn bơm đẩy không khí vào lốp.', 'A bicycle pump joined to a wheel. Pushing the pump sends air into the tyre.'),
-              text: q('Bơm xe đạp nén thêm không khí vào lốp nên lốp căng.', 'A bicycle pump squeezes more air into the tyre, so it gets firm.') }
+            { svg: picPump, alt: q('Cái bơm xe đạp nối với bánh xe. Ấn bơm đẩy khí vào bánh.', 'A bicycle pump joined to a wheel. Pushing the pump sends air into the tyre.'),
+              text: q('Bơm xe đạp đẩy thêm khí vào ruột xe cho bánh căng.', 'A bicycle pump pushes more air into the tube so the wheel gets firm.') }
           ] },
           { type: 'check', question: { id: 'c-syringe', type: 'mcq',
-            prompt: q('Nén xi lanh bịt kín từ 10 ml xuống 5 ml thì số hạt khí bên trong thế nào?', 'A sealed syringe is pushed from 10 ml to 5 ml. What happens to the number of air particles?'),
-            figure: { svg: picSyr5Plain, alt: q('Xi lanh bịt kín bị ấn xuống còn 5 ml.', 'A sealed syringe pushed in to 5 ml.') },
+            prompt: q('Hai xi lanh bịt kín lúc đầu giống hệt nhau. Con ấn như hình. Bên nào nhiều hạt khí hơn?', 'Two sealed syringes start out the same. You push them in as shown. Which has more air particles?'),
+            figure: { svg: picSyrTwo, alt: q('Hai xi lanh bịt kín đầu. Xi lanh trên bị ấn còn 8 ml, xi lanh dưới bị ấn còn 5 ml.', 'Two sealed syringes. The top one is pushed in to 8 ml, the bottom one to 5 ml.') },
             options: [
-              { text: q('Vẫn như cũ, chỉ sát nhau hơn', 'The same, just closer together'), correct: true, feedback: q('Chính xác. Đầu xi lanh bịt kín nên không hạt nào thoát ra được, các hạt chỉ dồn lại gần nhau.', 'Yes. The tip is sealed, so no particle can get out. They are just pushed closer.') },
-              { text: q('Ít đi, chỉ còn một nửa số hạt', 'Fewer: only half are left'), feedback: q('Đầu xi lanh bịt kín, hạt khí không có đường ra. Con đếm lại trong thí nghiệm xem, vẫn đủ 12 hạt.', 'The tip is sealed, so there is no way out. Count them in the experiment: still 12.') },
-              { text: q('Nhiều lên gấp đôi số hạt', 'There are twice as many'), feedback: q('Không có hạt nào chui thêm vào được, vẫn từng ấy hạt bị dồn vào chỗ nhỏ hơn thôi.', 'No new particles can get in. The same particles are pushed into a smaller space.') }
+              { text: q('Bằng nhau, vì khí không thoát ra', 'The same: no air can get out'), correct: true, feedback: q('Chính xác. Đầu xi lanh bịt kín nên hạt khí không ra, không vào. Ấn nhiều hay ít thì số hạt vẫn thế.', 'Yes. The tip is sealed, so no particle gets in or out. A big push or a small push keeps the same number.') },
+              { text: q('Bên 8 ml, vì còn rộng chỗ hơn', 'The 8 ml one: it has more room'), feedback: q('Rộng hơn thì các hạt xa nhau hơn, chứ không có thêm hạt nào. Con thử đếm hạt trong hình nhé.', 'More room means the particles are further apart, not that there are more. Try counting them.') },
+              { text: q('Bên 5 ml, vì hạt chen sát hơn', 'The 5 ml one: it is crowded'), feedback: q('Trông đông hơn vì các hạt bị dồn sát lại, chứ không có thêm hạt nào. Con thử đếm hạt trong hình nhé.', 'It looks crowded because the particles are pushed together, not because there are more. Try counting them.') }
             ],
             explain: q('Nén không khí không làm mất hay thêm hạt khí. Các hạt chỉ sát lại gần nhau.', 'Squeezing air does not remove or add particles. They just move closer together.') } },
           { type: 'callout', kind: 'model', text: q('Hạt khí trong hình vẽ to lên cho con dễ thấy. Thật ra hạt khí nhỏ lắm, mắt thường không nhìn thấy được.', 'The air particles are drawn big so you can see them. Real ones are far too small to see.') },
           { type: 'chain', title: q('Không khí gồm những gì?', 'What is air made of?'), items: [
-            { svg: picPie, alt: q('Hình tròn chia 5 phần bằng nhau: 4 phần màu xanh là khí nitrogen, 1 phần màu cam là khí oxygen.', 'A circle in 5 equal parts: 4 blue parts are nitrogen, 1 orange part is oxygen.'),
+            { svg: picPie, alt: q('Hình tròn chia thành năm phần bằng nhau: bốn phần xanh là khí nitrogen, một phần cam là khí oxygen.', 'A circle in five equal slices: four blue slices are nitrogen, one orange slice is oxygen.'),
               text: q('Khoảng 4/5 không khí là khí nitrogen, khoảng 1/5 là khí oxygen.', 'About 4/5 of the air is nitrogen and about 1/5 is oxygen.') },
             { svg: picOthers, alt: q('Cốc nước đá có giọt nước đọng bên ngoài. Tia nắng qua cửa sổ có bụi bay lơ lửng.', 'A glass of ice water with drops on the outside. A sunbeam through a window with dust floating in it.'),
               text: q('Còn có một ít khí carbon dioxide, hơi nước và bụi.', 'There is also a little carbon dioxide, water vapour and dust.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Trong không khí, oxygen nhiều nhất.”** Chưa đúng. Ta cần oxygen để thở, nhưng nhiều nhất là khí nitrogen, khoảng 4/5.', '**“Air is mostly oxygen.”** Not quite. We need oxygen to breathe, but most of the air is nitrogen, about 4/5.') },
+          { type: 'callout', kind: 'myth', text: q('**“Trong không khí, oxygen nhiều nhất.”** Chưa đúng. Ta cần oxygen để thở, nhưng khí nitrogen mới chiếm tới khoảng 4/5 không khí.', '**“Air is mostly oxygen.”** Not quite. We need oxygen to breathe, yet nitrogen actually makes up about 4/5 of the air.') },
           { type: 'chain', title: q('Khí oxygen để làm gì?', 'What is oxygen for?'), items: [
             { svg: picCandle, alt: q('Cây nến đang cháy, không khí xung quanh đi vào ngọn lửa.', 'A burning candle, with air moving in to the flame.'),
               text: q('Nến cháy được là nhờ khí oxygen trong không khí.', 'A candle burns thanks to the oxygen in the air.') },
             { svg: picCandleOut, alt: q('Cây nến bị úp cốc. Lúc đầu nến còn cháy, một lúc sau nến tắt và bốc khói.', 'A candle under a glass. At first it burns; a little later it goes out and smokes.'),
-              text: q('Úp cốc lên nến, oxygen trong cốc ít dần rồi nến tắt.', 'Put a glass over a candle. The oxygen inside runs low and the flame goes out.') },
-            { svg: picCupsLater, alt: q('Hai cây nến giống nhau. Nến trong cốc nhỏ đã tắt, nến trong cốc to vẫn còn cháy.', 'Two identical candles. The one under the small glass is out; the one under the big glass still burns.'),
-              text: q('Cốc to có nhiều không khí hơn, nên nến cháy lâu hơn.', 'A big glass holds more air, so the candle burns longer.') },
+              text: q('Đậy kín cốc, khí mới không vào được nên ngọn lửa tắt dần.', 'Cover it tight: no fresh air gets in, so the flame fades out.') },
+            { svg: picCupsLater, alt: q('Hai cây nến giống nhau. Cây bên trái đã tắt, cây bên phải vẫn còn cháy.', 'Two identical candles. The left one is out; the right one still burns.'),
+              text: q('Khoang chứa nhiều không khí hơn giúp lửa duy trì lâu hơn.', 'A bigger air space lets the flame keep burning longer.') },
             { svg: picBreathe, alt: q('Một bạn nhỏ hít không khí vào, trong đó có khí oxygen.', 'A child breathes in air, which has oxygen in it.'),
               text: q('Người và động vật cũng cần khí oxygen để thở.', 'People and animals need oxygen to breathe too.') }
           ] },
           { type: 'check', question: { id: 'c-candle', type: 'mcq',
-            prompt: q('Úp cốc lên cây nến đang cháy, một lúc sau nến tắt. Vì sao?', 'A glass is put over a burning candle. A little later the flame goes out. Why?'),
+            prompt: q('Nến đang cháy yếu dần trong cốc úp. Người lớn nên làm gì để giữ lửa cháy tiếp?', 'A candle under a cup is fading. What should an adult do to keep it burning?'),
             figure: { svg: picCandleOut, alt: q('Nến bị úp cốc, lúc đầu cháy, một lúc sau tắt.', 'A candle under a glass: burning at first, out a little later.') },
             options: [
-              { text: q('Oxygen trong cốc ít dần', 'The oxygen in the glass runs low'), correct: true, feedback: q('Đúng lắm. Nến cháy cần oxygen, mà cốc úp kín nên không khí mới không vào được, oxygen cạn dần.', 'Yes. Burning needs oxygen. The glass keeps new air out, so the oxygen runs low.') },
-              { text: q('Cái cốc làm nến lạnh đi', 'The glass makes the candle cold'), feedback: q('Trong cốc còn nóng hơn bên ngoài. Nến tắt vì thiếu oxygen chứ không phải vì lạnh.', 'It is even warmer inside the glass. The candle goes out because it lacks oxygen, not because it is cold.') },
-              { text: q('Trong cốc không có gì cả', 'There is nothing in the glass'), feedback: q('Lúc đầu trong cốc đầy không khí, nên nến vẫn cháy được một lúc. Nến chỉ tắt khi oxygen ít dần.', 'At first the glass is full of air, so the candle burns for a while. It goes out as the oxygen runs low.') }
+              { text: q('Nhấc cốc lên để không khí mới vào', 'Lift the cup to let fresh air in'), correct: true, feedback: q('Đúng lắm. Nhấc cốc lên cho không khí mang thêm oxygen vào thì ngọn lửa mới cháy tiếp được.', 'Yes. Lifting the cup lets fresh air with oxygen in so the flame can keep burning.') },
+              { text: q('Đổi sang cốc nhỏ hơn cho ấm nến', 'Use a smaller cup to keep it warm'), feedback: q('Lửa cần khí mới chứ không cần ấm hơn. Úp cốc nhỏ, không khí càng ít nên nến vẫn tắt.', 'The flame needs fresh air, not warmth. A smaller cup holds even less air, so it still goes out.') },
+              { text: q('Dán mép cốc thật kín xuống mặt bàn', 'Seal the cup rim tightly to the table'), feedback: q('Dán kín thì khí mới không vào được, lửa vẫn tắt.', 'Sealed tight, no fresh air gets in, so the flame still goes out.') }
             ],
-            explain: q('Sự cháy cần khí oxygen. Thiếu oxygen thì lửa tắt.', 'Burning needs oxygen. When oxygen runs low, the flame goes out.') } },
-          { type: 'callout', kind: 'warning', text: q('Thí nghiệm với nến chỉ làm khi có bố mẹ ở bên cạnh. Con không tự đốt lửa.', 'Only do the candle experiment with a parent. Never light a flame on your own.') }
+            explain: q('Sự cháy cần khí oxygen liên tục từ không khí mới. Không còn đủ oxygen thì lửa tắt.', 'Burning needs a steady supply of oxygen from fresh air. Without enough of it, the flame goes out.') } },
+          { type: 'callout', kind: 'warning', text: q('Thí nghiệm với nến chỉ làm khi có bố mẹ hoặc người lớn ở bên cạnh. Con tuyệt đối không tự đốt lửa.', 'Only do the candle experiment with a parent or adult beside you. Never light a flame on your own.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ không khí có 5 nhánh. Có ở khắp nơi: cốc úp dưới nước, giấy khô. Trong suốt, không màu: nhìn thấy bông hoa qua cốc. Nén lại, giãn ra: xi lanh bịt kín. Khoảng 4/5 là nitrogen, 1/5 là oxygen: hình tròn 5 phần. Cần cho sự cháy và sự thở: cây nến đang cháy.', 'A map of air with 5 branches. It is everywhere: a cup under water with dry paper. Clear, no colour: a flower seen through a glass. It squeezes and spreads: a sealed syringe. About 4/5 nitrogen, 1/5 oxygen: a circle in 5 parts. Needed to burn and breathe: a burning candle.'),
+          alt: q('Sơ đồ không khí có 5 nhánh. Có ở khắp nơi: cốc úp dưới nước, giấy khô. Trong suốt, không màu: nhìn thấy bông hoa qua cốc. Nén lại, giãn ra: xi lanh bịt kín. Khoảng 4/5 là nitrogen, 1/5 là oxygen: hình tròn chia thành năm phần bằng nhau. Cần cho sự cháy và sự thở: cây nến đang cháy.', 'A map of air with 5 branches. It is everywhere: a cup under water with dry paper. Clear, no colour: a flower seen through a glass. It squeezes and spreads: a sealed syringe. About 4/5 nitrogen, 1/5 oxygen: a five-slice circle. Needed to burn and breathe: a burning candle.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picDown, alt: q('Cốc úp thẳng dưới nước, giấy vẫn khô.', 'A cup pushed straight under water, the paper still dry.'), text: q('Cốc “rỗng” vẫn đầy không khí.', 'An “empty” cup is full of air.') },
           { svg: picClear, alt: q('Nhìn qua cái cốc rỗng thấy rõ bông hoa.', 'Seeing a flower clearly through an empty glass.'), text: q('Không khí trong suốt, không màu, không mùi.', 'Air is clear, with no colour or smell.') },
           { svg: picSyr5, alt: q('Xi lanh bịt kín bị nén còn 5 ml, vẫn 12 hạt khí.', 'A sealed syringe squeezed to 5 ml, still 12 particles.'), text: q('Không khí nén lại được, giãn ra được.', 'Air can be squeezed and can spread out.') },
-          { svg: picPie, alt: q('Hình tròn 5 phần: 4 phần nitrogen, 1 phần oxygen.', 'A circle in 5 parts: 4 nitrogen, 1 oxygen.'), text: q('Nhiều nhất là nitrogen, rồi đến oxygen.', 'Mostly nitrogen, then oxygen.') },
+          { svg: picPie, alt: q('Hình tròn chia năm phần bằng nhau: bốn phần nitrogen, một phần oxygen.', 'A circle in five slices: four nitrogen, one oxygen.'), text: q('Khoảng 4/5 là nitrogen, 1/5 là oxygen.', 'About 4/5 nitrogen and 1/5 oxygen.') },
           { svg: picCandleOut, alt: q('Nến bị úp cốc tắt dần.', 'A candle under a glass goes out.'), text: q('Oxygen cần cho sự cháy và sự thở.', 'Oxygen is needed to burn and to breathe.') }
-        ]
-      ,
-        links: [{"lesson":"s4-wind","note":{"vi":"Sự chênh lệch nhiệt độ làm không khí chuyển động tạo nên gió ở bài tiếp theo.","en":"Temperature differences move air and create wind in the next lesson."}},{"lesson":"c6-oxygen-air","note":{"vi":"Lên lớp 6 con sẽ đo chính xác tỉ lệ khoảng 21% khí oxygen trong không khí.","en":"In grade 6 you will measure the exact ~21% share of oxygen in air."}}]
+        ],
+        links: [{"lesson":"s4-wind","note":{"vi":"Sự chênh lệch nhiệt độ làm không khí chuyển động tạo nên gió ở bài tiếp theo.","en":"Temperature differences move air and create wind in the next lesson."}},{"lesson":"c6-oxygen-air","note":{"vi":"Lên lớp 6, con sẽ tìm ra tỉ lệ khí oxygen chính xác hơn 1/5.","en":"In grade 6 you will find a more exact share of oxygen than 1/5."}}]
       },
 
       practice: {
@@ -392,7 +414,7 @@
             items: [
               { text: q('Trong suốt, nhìn xuyên qua được', 'Clear, you can see through it'), bucket: 'yes', feedback: q('Đúng, con nhìn qua không khí thấy rõ mọi vật.', 'Yes, you see things clearly through air.') },
               { text: q('Không màu', 'Has no colour'), bucket: 'yes', feedback: q('Đúng, không khí không có màu.', 'Yes, air has no colour.') },
-              { text: q('Có mùi thơm', 'Smells nice'), bucket: 'no', feedback: q('Không khí sạch không có mùi. Mùi thơm là của hoa, của bánh bay vào không khí.', 'Clean air has no smell. Nice smells come from flowers or bread.') },
+              { text: q('Có mùi thơm', 'Smells nice'), bucket: 'no', feedback: q('Không khí sạch không có mùi.', 'Clean air has no smell.') },
               { text: q('Có hình dạng riêng như hòn đá', 'Has its own shape, like a stone'), bucket: 'no', feedback: q('Không khí có hình của vật chứa, vào bóng tròn thì tròn, vào bóng dài thì dài.', 'Air takes the shape of what holds it: round in a round balloon, long in a long one.') },
               { text: q('Nén lại được', 'Can be squeezed'), bucket: 'yes', feedback: q('Đúng, như khi ấn xi lanh bịt kín.', 'Yes, like pushing in a sealed syringe.') },
               { text: q('Giãn ra được', 'Can spread out'), bucket: 'yes', feedback: q('Đúng, thả tay thì không khí bị nén giãn ra, đẩy pít-tông lùi lại.', 'Yes, let go and squeezed air spreads out and pushes the piston back.') }
@@ -400,36 +422,36 @@
             explain: q('Không khí trong suốt, không màu, không mùi, không vị, không có hình dạng riêng, nén lại và giãn ra được.', 'Air is clear, with no colour, smell or taste and no shape of its own. It can be squeezed and can spread out.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Bin nói: “Ta thở bằng oxygen, nên oxygen là khí nhiều nhất trong không khí.” Bin sai ở đâu?', 'Bin says: “We breathe oxygen, so oxygen is the main gas in air.” What is wrong?'),
+            prompt: q('Nam cắm phễu vào chai rỗng, bịt kín khe ở cổ chai. Rót nước, nước đọng trên phễu. Nam bảo: “Phễu tắc rồi!” Thật ra vì sao?', 'Nam puts a funnel in an empty bottle and seals the gap around it. He pours water, but it stays in the funnel. He says: “The funnel is blocked!” What is the real reason?'),
             options: [
-              { text: q('Nhiều nhất là khí nitrogen', 'Nitrogen is the main gas'), correct: true, feedback: q('Chuẩn rồi. Ta cần oxygen, nhưng oxygen chỉ khoảng 1/5. Khí nitrogen chiếm khoảng 4/5.', 'Right. We need oxygen, but it is only about 1/5. Nitrogen is about 4/5.') },
-              { text: q('Bin đúng, oxygen nhiều nhất', 'Bin is right: oxygen is the most'), feedback: q('Cần nhiều không có nghĩa là có nhiều. Trong hình tròn 5 phần, oxygen chỉ chiếm 1 phần.', 'Needing it does not mean there is most of it. In the 5-part circle, oxygen is only 1 part.') },
-              { text: q('Nhiều nhất là hơi nước và bụi', 'Water vapour and dust are the most'), feedback: q('Hơi nước và bụi chỉ có một ít. Phần lớn không khí là khí nitrogen.', 'There is only a little water vapour and dust. Most of the air is nitrogen.') }
+              { text: q('Khí trong chai không có lối ra', 'The air inside has no way out'), correct: true, feedback: q('Đúng rồi. Chai trông rỗng nhưng đầy không khí. Khí không ra được nên vẫn chiếm chỗ, nước không xuống được.', 'Yes. The bottle looks empty but is full of air. The air cannot leave, so it takes up the space and the water stays up.') },
+              { text: q('Chai rỗng nên không hút được nước', 'An empty bottle cannot pull water'), feedback: q('Chai không cần hút, nước tự chảy xuống được. Con nghĩ xem trong chai “rỗng” có gì nhé.', 'A bottle does not need to pull; water runs down by itself. Think: what is inside the “empty” bottle?') },
+              { text: q('Nước trong phễu đã bị nén chặt', 'The water got squeezed tight'), feedback: q('Nước trong phễu không bị nén. Có thứ khác đang ở trong chai và chặn nước lại.', 'The water in the funnel is not squeezed. Something else is in the bottle and holds the water back.') }
             ],
-            explain: q('Không khí có khoảng 4/5 là khí nitrogen, khoảng 1/5 là khí oxygen.', 'Air is about 4/5 nitrogen and about 1/5 oxygen.') },
+            explain: q('Không khí không có lối ra nên nước không vào được. Hé khe ở cổ chai, nước sẽ chảy xuống.', 'The air has no way out, so water cannot get in. Open the gap and the water runs down.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
-            prompt: q('Úp cốc nhỏ và cốc to lên hai cây nến giống nhau. Nến nào tắt trước?', 'A small glass and a big glass are put over two identical candles. Which goes out first?'),
-            figure: { svg: picCupsStart, alt: q('Hai cây nến giống nhau đang cháy, một cây úp cốc nhỏ, một cây úp cốc to.', 'Two identical burning candles, one under a small glass, one under a big glass.') },
+            prompt: q('Bố úp cốc A và cốc B cùng lúc lên hai cây nến giống nhau. Hình ghi thời gian đến khi nến tắt (số giả sử). Cốc nào to hơn?', 'Dad covers two identical candles at the same time with cups A and B. The picture shows how long each one burned (made-up numbers). Which cup is bigger?'),
+            figure: { svg: picOutTimes, alt: q('Nến A tắt sau 10 giây, nến B tắt sau 25 giây.', 'Candle A went out after 10 seconds, candle B after 25 seconds.') },
             options: [
-              { text: q('Nến trong cốc nhỏ', 'The one in the small glass'), correct: true, feedback: q('Chính xác. Cốc nhỏ chứa ít không khí nên ít oxygen, nến dùng hết sớm hơn.', 'Yes. The small glass holds less air, so less oxygen, and it runs low sooner.') },
-              { text: q('Nến trong cốc to', 'The one in the big glass'), feedback: q('Cốc to chứa nhiều không khí hơn, có nhiều oxygen hơn, nên nến cháy được lâu hơn.', 'The big glass holds more air and more oxygen, so that candle burns longer.') },
-              { text: q('Hai cây tắt cùng lúc', 'Both go out at the same time'), feedback: q('Hai cây nến giống nhau, nhưng lượng không khí trong hai cốc khác nhau. Cốc nhỏ hết oxygen trước.', 'The candles are the same, but the amount of air is not. The small glass runs out first.') }
+              { text: q('Cốc B, vì có nhiều không khí hơn', 'Cup B: it has more air inside'), correct: true, feedback: q('Chính xác. Nến B cháy lâu hơn nên cốc B có nhiều không khí hơn, tức là cốc to hơn.', 'Yes. Candle B burned longer, so cup B had more air in it. That makes it the bigger cup.') },
+              { text: q('Cốc A, vì nến A cháy mạnh hơn', 'Cup A: its flame was stronger'), feedback: q('Hai cây nến giống nhau nên cháy như nhau. Nến A tắt sớm vì trong cốc A không còn đủ oxygen trước.', 'The candles are identical, so they burn alike. Candle A went out early because cup A no longer had enough oxygen.') },
+              { text: q('Bằng nhau, vì hai nến giống nhau', 'Equal: the candles are the same'), feedback: q('Nến giống nhau, nhưng thời gian cháy khác nhau. Vậy lượng không khí trong hai cốc khác nhau.', 'The candles are the same, but the times are not. So the two cups held different amounts of air.') }
             ],
-            explain: q('Càng nhiều không khí thì càng nhiều oxygen, nến cháy càng lâu.', 'More air means more oxygen, so the candle burns longer.') },
+            explain: q('Cốc to chứa nhiều không khí hơn, có nhiều oxygen hơn, nên nến cháy lâu hơn.', 'A bigger cup holds more air, so more oxygen, and the candle burns longer.') },
 
           { id: 'p-fifths', type: 'numeric', kind: 'compute',
-            prompt: q('Chia không khí thành 5 phần bằng nhau. Khí nitrogen chiếm khoảng mấy phần?', 'Split the air into 5 equal parts. About how many parts are nitrogen?'),
-            answer: 4, tolerance: 0, unit: q('phần', 'parts'),
+            prompt: q('Một cái thùng chứa 20 lít không khí. Trong đó có khoảng mấy lít khí oxygen?', 'A box holds 20 litres of air. About how many litres of it are oxygen?'),
+            answer: 4, tolerance: 0, unit: q('lít', 'litres'),
             commonErrors: [
-              { value: 1, feedback: q('1 phần là khí oxygen. Khí nitrogen nhiều hơn hẳn.', '1 part is oxygen. There is much more nitrogen.') },
-              { value: 5, feedback: q('5 phần là cả không khí. Trong đó còn có oxygen nữa.', '5 parts is all the air, and some of it is oxygen.') }
+              { value: 16, feedback: q('Đó là phần khí nitrogen.', 'That is the nitrogen.') },
+              { value: 5, feedback: q('5 là số phần bằng nhau. Con tìm xem một phần có mấy lít.', '5 is the number of equal parts. Find how many litres are in one part.') }
             ],
-            wrongFeedback: q('Con nhìn lại hình tròn 5 phần xem có mấy phần màu xanh?', 'Look again at the 5-part circle: how many blue parts?'),
-            explain: q('Khoảng 4/5 là khí nitrogen, tức là 4 trong 5 phần bằng nhau.', 'About 4/5 is nitrogen: 4 of the 5 equal parts.') },
+            wrongFeedback: q('Con nhớ lại hình tròn không khí. Oxygen chiếm khoảng một phần mấy của 20 lít?', 'Think of the air circle. About what fraction of the 20 litres is oxygen?'),
+            explain: q('Oxygen chiếm khoảng 1/5: 20 : 5 = 4 (lít).', 'Oxygen is about 1/5: 20 ÷ 5 = 4 litres.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Con xếp các bước của thí nghiệm úp cốc cho đúng thứ tự.', 'Put the steps of the cup experiment in order.'),
+            prompt: q('Con xếp các bước thử úp cốc có giấy khô xuống nước theo đúng thứ tự.', 'Put the steps of the dry-paper cup test in order.'),
             items: [
               { text: q('Nhét giấy khô vào đáy cốc', 'Push dry paper into the bottom of the cup') },
               { text: q('Úp ngược cốc, ấn thẳng xuống nước', 'Turn the cup over and push it straight down into water') },
@@ -440,13 +462,13 @@
             explain: q('Úp thẳng thì không khí không thoát ra được, giữ nước ở ngoài nên giấy khô.', 'Pushed straight down, the air cannot escape, so it keeps the water out and the paper dry.') },
 
           { id: 'p-pull', type: 'mcq', kind: 'predict',
-            prompt: q('Kéo pít-tông của xi lanh bịt kín ra ngoài, không khí bên trong thế nào?', 'You pull out the piston of a sealed syringe. What happens to the air inside?'),
+            prompt: q('Con mở nút ở đầu xi lanh rồi mới ấn pít-tông vào. Không khí bên trong thế nào?', 'You take the cap off the syringe tip, then push the piston in. What happens to the air inside?'),
             options: [
-              { text: q('Giãn ra, các hạt xa nhau hơn', 'It spreads out: particles move apart'), correct: true, feedback: q('Đúng vậy. Vẫn từng ấy hạt khí, nhưng có nhiều chỗ hơn nên các hạt xa nhau hơn.', 'Yes. The same particles now have more room, so they move apart.') },
-              { text: q('Có thêm hạt khí chui vào', 'More air particles get in'), feedback: q('Đầu xi lanh bịt kín nên không hạt nào vào được, chỉ có các hạt cũ giãn ra thôi.', 'The tip is sealed, so nothing gets in. The same particles spread out.') },
-              { text: q('Bị nén lại, các hạt sát nhau', 'It is squeezed: particles get closer'), feedback: q('Kéo ra thì chỗ rộng hơn, ngược với nén. Các hạt xa nhau hơn chứ không sát lại.', 'Pulling out makes more room, the opposite of squeezing. The particles move apart.') }
+              { text: q('Thoát ra ngoài qua đầu xi lanh', 'It goes out through the tip'), correct: true, feedback: q('Đúng vậy. Đầu xi lanh mở nên không khí có lối ra. Con để ngón tay gần đó sẽ thấy hơi gió phả ra.', 'Yes. The tip is open, so the air has a way out. Hold a finger near it and you feel a puff.') },
+              { text: q('Bị nén lại, vẫn đủ số hạt', 'It is squeezed, but none is lost'), feedback: q('Điều đó đúng khi đầu xi lanh bịt kín. Lần này con đã mở nút rồi.', 'That is true when the tip is sealed. This time you took the cap off.') },
+              { text: q('Đẩy pít-tông bật lùi lại', 'It pushes the piston back out'), feedback: q('Không khí chỉ đẩy lùi pít-tông khi bị nén trong xi lanh kín. Lần này đầu xi lanh đang mở.', 'Air pushes the piston back only when it is squeezed in a sealed syringe. This time the tip is open.') }
             ],
-            explain: q('Nén thì không khí chiếm ít chỗ hơn, kéo ra thì không khí giãn ra. Số hạt khí giữ nguyên.', 'Squeezed, air takes less space; pulled, it spreads out. The number of particles stays the same.') },
+            explain: q('Bịt kín thì không khí bị nén lại. Mở nút thì không khí theo đầu xi lanh ra ngoài.', 'Sealed, the air is squeezed. With the cap off, the air leaves through the tip.') },
 
           { id: 'p-bag', type: 'mcq', kind: 'explain',
             prompt: q('Con mở miệng túi ni-lông, vung lên rồi buộc chặt. Túi phồng lên. Trong túi có gì?', 'You open a plastic bag, swing it through the air and tie it tight. It puffs up. What is inside?'),
@@ -454,7 +476,7 @@
             options: [
               { text: q('Không khí', 'Air'), correct: true, feedback: q('Đúng đấy. Không khí chui vào túi, buộc chặt lại thì không ra được nên túi căng phồng.', 'Yes. Air went into the bag, and once it is tied the air cannot get out, so the bag puffs up.') },
               { text: q('Không có gì cả', 'Nothing at all'), feedback: q('Nếu không có gì thì túi đã xẹp. Con không thấy không khí, nhưng không khí làm túi phồng lên.', 'If there were nothing, the bag would be flat. You cannot see the air, but it puffs the bag up.') },
-              { text: q('Chỉ có bụi', 'Only dust'), feedback: q('Bụi rất nhẹ và rất ít, không làm túi căng được. Chính không khí làm túi phồng lên.', 'Dust is tiny and there is very little of it. What puffs the bag up is air.') }
+              { text: q('Chỉ có khí oxygen', 'Only oxygen'), feedback: q('Oxygen chỉ là một phần nhỏ. Túi hứng cả khí nitrogen và những khí khác quanh con.', 'Oxygen is only a small part. The bag also catches nitrogen and the other gases around you.') }
             ],
             explain: q('Tuy con không nhìn thấy không khí, nhưng không khí vẫn chiếm chỗ, làm túi và bóng phồng lên.', 'You cannot see air, but it takes up space and puffs up bags and balloons.') }
         ]
@@ -464,26 +486,26 @@
         intro: q('Không khí ở quanh con cả ngày, trong lốp xe, trong bếp, trong căn phòng. Con thử trả lời nhé.', 'Air is around you all day: in tyres, in the kitchen, in your room. Try these.'),
         figure: { svg: picPump,
           alt: q('Cái bơm xe đạp đang bơm không khí vào lốp xe.', 'A bicycle pump pushing air into a tyre.'),
-          caption: q('Ấn bơm, không khí bị nén vào lốp.', 'Push the pump and air is squeezed into the tyre.') },
+          caption: q('Ấn bơm, khí dồn thêm vào lốp.', 'Push the pump to pack more air into the tyre.') },
         questions: [
           { id: 'a-tyre', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 498\" role=\"img\" aria-label=\"Sơ đồ nối tính chịu nén của không khí với bơm nhiều khí vào lốp xe\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Tính chất của không khí</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Property of air</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Có thể bị nén lại</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Can be squeezed</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Như khi ấn pít-tông ống tiêm</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Just like pushing a sealed syringe</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"241\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lốp xe căng hơi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Inflated bicycle tyre</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Nén nhiều khí vào thể tích</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"24\">nhỏ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"389\" font-size=\"19\">Lots of air in a small space</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"421\" font-size=\"22\">Tạo độ đàn hồi êm khi chạy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"18\">Packs air tightly for a cushioned</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"466\" font-size=\"18\">ride</text></g></svg>", alt: {"vi":"Không khí có thể bị nén lại nên ta bơm được nhiều không khí vào không gian nhỏ bên trong lốp xe.","en":"Air can be compressed, allowing a large amount of air to be pumped into a small tyre."} },
+            figure: { svg: picTyreAsk, alt: q('Lốp mềm được bơm thêm không khí trở thành lốp căng có dấu hỏi.', 'A soft tyre pumped with more air becomes a firm tyre marked with a question mark.') },
             prompt: q('Vì sao bơm được rất nhiều không khí vào một cái lốp xe đạp?', 'Why can you pump so much air into one bicycle tyre?'),
             options: [
-              { text: q('Không khí bị nén lại trong lốp', 'The air is squeezed in the tyre'), correct: true, feedback: q('Rất đúng. Không khí nén lại được nên lốp chứa được nhiều và căng lên.', 'Yes. Air can be squeezed, so the tyre holds a lot and gets firm.') },
-              { text: q('Lốp xe cứ to mãi ra', 'The tyre keeps growing bigger'), feedback: q('Lốp chỉ phồng tới cỡ của nó thôi. Bơm thêm thì không khí bị nén chặt hơn.', 'The tyre only fills to its size. Pumping more squeezes the air tighter.') },
-              { text: q('Không khí trong lốp biến mất bớt', 'Some of the air in the tyre vanishes'), feedback: q('Không khí không tự biến mất. Lốp chỉ xẹp khi bị thủng hoặc hở van.', 'Air does not vanish. A tyre only goes flat if it has a hole or a leaky valve.') }
+              { text: q('Khí nén lại được nên vào thêm được', 'Air can be squeezed, so more fits in'), correct: true, feedback: q('Rất đúng. Không khí nén lại được nên lốp chứa được nhiều và căng lên.', 'Yes. Air can be squeezed, so the tyre holds a lot and gets firm.') },
+              { text: q('Càng bơm, vỏ lốp càng phình to mãi', 'The tyre just keeps on getting bigger'), feedback: q('Lốp chỉ phồng tới cỡ của nó thôi. Bơm thêm thì không khí bị nén chặt hơn.', 'The tyre only fills to its size. Pumping more squeezes the air tighter.') },
+              { text: q('Khí bơm lúc trước đã biến mất rồi', 'The air from before has vanished'), feedback: q('Không khí không tự biến mất. Lốp chỉ xẹp khi bị thủng hoặc hở van.', 'Air does not vanish. A tyre only goes flat if it has a hole or a leaky valve.') }
             ],
             explain: q('Lốp xe, bóng đá, phao bơi đều chứa không khí bị nén lại.', 'Bike tyres, footballs and swim rings all hold squeezed air.') },
 
           { id: 'a-pan', type: 'mcq', kind: 'real-world',
-            prompt: q('Chảo dầu bén lửa, mẹ đậy kín vung lại thì lửa tắt. Vì sao?', 'A pan of oil catches fire. Mum covers it with a lid and the fire goes out. Why?'),
+            prompt: q('Chảo dầu trên bếp bén lửa. Con lùi xa và gọi mẹ. Mẹ tắt bếp, đậy kín vung thì lửa tắt. Vì sao?', 'Oil in a pan catches fire. You step back and call Mum. Mum turns off the stove, puts the lid on tight and the fire goes out. Why?'),
             options: [
-              { text: q('Vung chặn không khí, lửa thiếu oxygen', 'The lid blocks the air: no oxygen'), correct: true, feedback: q('Đúng rồi. Không khí mới không vào được, lửa thiếu oxygen nên tắt.', 'Yes. Fresh air cannot get in, so the fire runs out of oxygen and goes out.') },
-              { text: q('Vung đè bẹp ngọn lửa xuống', 'The lid squashes the flame flat'), feedback: q('Ngọn lửa không bị đè bẹp. Lửa tắt vì vung ngăn không khí, khiến lửa thiếu oxygen.', 'The flame is not squashed. It goes out because the lid keeps out the air and its oxygen.') },
-              { text: q('Vung làm dầu lạnh ngay lập tức', 'The lid cools the oil at once'), feedback: q('Dầu vẫn còn rất nóng. Lửa tắt vì không còn oxygen để cháy.', 'The oil is still very hot. The fire goes out because it has no oxygen left to burn.') }
+              { text: q('Lửa không còn đủ khí oxygen', 'The fire runs short of oxygen'), correct: true, feedback: q('Đúng rồi. Vung kín chặn không khí mới nên lửa tắt. Việc này để người lớn làm, con luôn tránh xa.', 'Yes. The tight lid keeps fresh air out, so the fire dies. This is a job for an adult; you always stay far back.') },
+              { text: q('Vung lạnh làm lửa nguội ngay', 'The cold lid cools the flames'), feedback: q('Lửa rất nóng, cái vung mỏng không làm nguội ngay được. Con nghĩ xem vung kín chặn thứ gì.', 'The fire is very hot; a thin lid cannot cool it at once. What does a tight lid keep out?') },
+              { text: q('Vung nặng đè cho lửa bẹp đi', 'The heavy lid presses fire flat'), feedback: q('Lửa không bị đè bẹp được đâu. Vung nhẹ mà đậy kín thì lửa vẫn tắt.', 'Fire cannot be pressed flat. Even a light lid works if it fits tightly.') }
             ],
-            explain: q('Chặn không khí là cách làm lửa tắt. Gặp lửa, con không tự dập mà gọi người lớn ngay.', 'Cutting off the air puts a fire out. If you see a fire, do not fight it yourself: call an adult at once.') },
+            explain: q('Vung kín chặn không khí nên lửa thiếu oxygen. Dập lửa là việc của người lớn, con tránh xa. Tuyệt đối không dội nước vào dầu cháy.', 'A tight lid keeps air out, so the fire lacks oxygen. Putting out a fire is for an adult; stay far back. Never pour water on burning oil.') },
 
           { id: 'a-smell', type: 'mcq', kind: 'real-world',
             prompt: q('Mẹ nướng bánh trong bếp, con ở phòng khách vẫn ngửi thấy mùi thơm. Mùi thơm đó là của gì?', 'Mum bakes a cake in the kitchen and you smell it in the living room. What makes the smell?'),
@@ -504,18 +526,18 @@
             figure: { svg: picDown, alt: q('Cốc úp thẳng dưới nước, giấy vẫn khô.', 'A cup pushed straight under water, the paper still dry.') } },
           { id: 'brick', front: q('Thả viên gạch khô vào nước, vì sao có bọt khí nổi lên?', 'Why do bubbles come up when you drop a dry brick into water?'),
             back: q('Gạch có nhiều lỗ nhỏ chứa không khí. Nước vào chiếm chỗ, không khí thoát ra thành bọt.', 'A brick has tiny holes full of air. Water takes their place and the air comes out as bubbles.') },
-          { id: 'props', front: q('Con kể các tính chất của không khí xem.', 'Name what air is like.'),
-            back: q('Trong suốt, không màu, không mùi, không vị, không có hình dạng riêng. Nén lại và giãn ra được.', 'Clear, no colour, no smell, no taste, no shape of its own. It can be squeezed and can spread out.') },
+          { id: 'props', front: q('Nhìn, ngửi và bóp bóng bay cho con biết những đặc điểm nào của không khí?', 'What do looking, smelling and squeezing a balloon tell you about air?'),
+            back: q('Không khí trong suốt, không màu, không mùi, không vị, không có hình dạng riêng, nén lại và giãn ra được.', 'Air is clear, has no colour, smell, taste or shape of its own, and can be squeezed and spread out.') },
           { id: 'squeeze', front: q('Nén xi lanh bịt kín thì số hạt khí có ít đi không?', 'When you squeeze a sealed syringe, are there fewer air particles?'),
             back: q('Không. Số hạt giữ nguyên, các hạt chỉ sát lại gần nhau hơn.', 'No. The number stays the same; they just get closer together.'),
             figure: { svg: picSyr5, alt: q('Xi lanh nén còn 5 ml, vẫn 12 hạt khí.', 'A syringe squeezed to 5 ml, still 12 particles.') } },
           { id: 'most-gas', front: q('Bạn nói “không khí nhiều nhất là oxygen”. Đúng không? Vì sao?', 'A friend says “air is mostly oxygen”. Is that right? Why?'),
-            back: q('Chưa đúng. Nhiều nhất là khí nitrogen, khoảng 4/5. Oxygen chỉ khoảng 1/5.', 'No. Most of it is nitrogen, about 4/5. Oxygen is only about 1/5.') },
+            back: q('Chưa đúng. Khí nitrogen chiếm tới khoảng 4/5, còn oxygen chỉ khoảng 1/5.', 'No. Nitrogen makes up about 4/5, while oxygen is only about 1/5.') },
           { id: 'candle', front: q('Vì sao úp cốc lên cây nến đang cháy thì nến tắt?', 'Why does a candle go out when you cover it with a glass?'),
-            back: q('Nến cháy cần oxygen. Oxygen trong cốc ít dần nên nến tắt.', 'Burning needs oxygen. The oxygen in the glass runs low, so the flame goes out.') },
+            back: q('Vì cốc chặn không khí mới, ngọn lửa thiếu oxygen nên tắt dần.', 'Because the glass blocks fresh air, so the flame lacks oxygen and goes out.') },
           { id: 'fifths', front: q('“Khoảng 4/5 không khí là nitrogen” nghĩa là gì? Con nhớ lại bài phân số xem.', 'What does “about 4/5 of the air is nitrogen” mean? Think of fractions.'),
-            back: q('Chia không khí thành 5 phần bằng nhau thì khoảng 4 phần là khí nitrogen.', 'Split the air into 5 equal parts: about 4 of them are nitrogen.'),
-            figure: { svg: picPie, alt: q('Hình tròn 5 phần: 4 phần nitrogen, 1 phần oxygen.', 'A circle in 5 parts: 4 nitrogen, 1 oxygen.') } },
+            back: q('Chia không khí thành năm phần bằng nhau thì khoảng bốn phần là khí nitrogen.', 'Split the air into five equal slices: about four of them are nitrogen.'),
+            figure: { svg: picPie, alt: q('Hình tròn chia năm phần bằng nhau: bốn phần nitrogen, một phần oxygen.', 'A circle in five slices: four nitrogen, one oxygen.') } },
           { id: 'vapour', front: q('Cốc nước đá để ngoài bàn có giọt nước đọng bên ngoài. Nước ở đâu ra?', 'A glass of ice water on the table gets drops on the outside. Where does that water come from?'),
             back: q('Từ hơi nước trong không khí. Hơi nước gặp cốc lạnh thì đọng thành giọt nước.', 'From the water vapour in the air. It meets the cold glass and turns into drops.') }
         ]

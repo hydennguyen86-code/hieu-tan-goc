@@ -72,7 +72,7 @@
     }
     function label(r, a, value, color, ring) {
       var c = pt(cx, cy, r, a), y = c.y + num * 0.36;
-      if (a === 0 || a === 180) y = cy - num * 0.2;   // keep 0 and 180 above the flat edge
+      if (a === 0 || a === 180) y = cy - num * 0.17;   // keep 0 and 180 above the flat edge, clear of 30 and 150
       var mark = o.mark && o.mark[ring] === value;
       var mc = (o.mark && o.mark[ring + 'Color']) || (o.mark && o.mark.color) || color;
       return (mark ? '<circle class="mark-' + ring + '" cx="' + c.x + '" cy="' + f1(y - num * 0.36) + '" r="' + f1(num * 1.05) + '" fill="#ffffff" stroke="' + mc + '" stroke-width="3.5"/>' : '') +
@@ -111,7 +111,7 @@
 
   function angleLab(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { deg: 40, long: true, ruler: true };
+    var st = { deg: 40, long: true, ruler: true, done: {} };
     var W = 400, H = 250, O = { x: 200, y: 212 }, R = 160;
     KL.ui.addStyle('m4-angles', '.ang4-lab .wk-btn,.ang4-lab .wk-seg button{min-height:48px;font-size:1rem}.ang4-turn .wk-btn{padding:.35rem .15rem}' +
       '.ang4-turn{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin:.5rem 0}.ang4-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}' +
@@ -168,7 +168,8 @@
         s += line({ x: 14, y: O.y }, { x: 386, y: O.y }, '#e2e8f0', 2) + angle;
       }
       var bp = pt(O.x, O.y, len + (st.long ? 20 : 14), d), bx = Math.max(14, Math.min(386, bp.x)), by = Math.max(22, bp.y + 8);
-      if (d > 160) by = O.y + 30;
+      if (!st.long) { bp = pt(O.x, O.y, 46, d + 26); bx = bp.x; by = bp.y + 8; }   // a short side: B stands beside it, clear of the ring numbers
+      else if (d > 160) by = O.y + 30;
       else if (d < 25) by -= 16;
       s += '<text x="' + f1(bx) + '" y="' + f1(by) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">B</text>';
       s += '<text x="' + (O.x + len - 8) + '" y="' + (O.y + 30) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">A</text>';
@@ -185,7 +186,7 @@
 
       var m;
       if (k === 'acute') m = { vi: 'Góc ' + d + '° bé hơn góc vuông (90°), nên là góc nhọn.', en: 'A ' + d + '° angle is smaller than a right angle (90°), so it is acute.' };
-      else if (k === 'right') m = { vi: 'Đúng 90°, đây là góc vuông, giống góc của trang vở.', en: 'Exactly 90°: a right angle, like the corner of a page.' };
+      else if (k === 'right') m = { vi: 'Đúng 90°, đây là góc vuông, giống góc vuông của thước ê ke.', en: 'Exactly 90°: a right angle, like the square corner of a set square.' };
       else if (k === 'obtuse') m = { vi: 'Góc ' + d + '° lớn hơn góc vuông nhưng bé hơn góc bẹt, nên là góc tù.', en: 'A ' + d + '° angle is bigger than a right angle but smaller than a straight angle, so it is obtuse.' };
       else m = { vi: 'Hai cạnh nằm trên một đường thẳng. Đây vẫn là một góc, gọi là góc bẹt, bằng 180°.', en: 'The two sides lie on one straight line. It is still an angle: a straight angle, 180°.' };
       var extra = null;
@@ -195,10 +196,10 @@
       if (!st.long) extra = { vi: 'Hai cạnh ngắn lại mà góc vẫn là ' + d + '°. Số đo góc chỉ tuỳ vào độ mở.', en: 'The sides are shorter, but the angle is still ' + d + '°. Only the opening counts.' };
       KL.ui.clear(msg).appendChild(bi(extra ? { vi: m.vi + ' ' + extra.vi, en: m.en + ' ' + extra.en } : m));
 
-      if (k === 'right') ctx.done('right');
-      if (k === 'obtuse') ctx.done('obtuse');
-      if (k === 'straight') ctx.done('straight');
-      if (sidesChanged) ctx.done('sides');
+      if (k === 'right' && !st.done['right']) { st.done['right'] = true; ctx.done('right'); }
+      if (k === 'obtuse' && !st.done['obtuse']) { st.done['obtuse'] = true; ctx.done('obtuse'); }
+      if (k === 'straight' && !st.done['straight']) { st.done['straight'] = true; ctx.done('straight'); }
+      if (sidesChanged && !st.done['sides']) { st.done['sides'] = true; ctx.done('sides'); }
     }
     draw();
     return { destroy: function () {} };

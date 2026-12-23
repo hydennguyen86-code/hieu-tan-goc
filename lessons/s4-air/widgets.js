@@ -158,7 +158,7 @@
   /* ---------- the lab ---------- */
   function airLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { view: 'syringe', v: V_REST, cup: model.cupStart(), wasSqueezed: false, sawDry: false };
+    var st = { view: 'syringe', v: V_REST, cup: model.cupStart(), wasSqueezed: false, sawDry: false, done: {} };
     KL.ui.addStyle('s4-air', '.air4-lab .wk-seg button{min-height:46px}.air4-pane[hidden]{display:none}.air4-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}' +
       '.air4-row .wk-btn{min-height:48px;font-size:1rem}.air4-row .wk-btn:disabled{opacity:.35;cursor:not-allowed}');
     var wrap = h('div.air4-lab');
@@ -214,11 +214,11 @@
       else if (action === 'release' && before > V_REST) msg = { vi: 'Con vừa thả tay. Không khí bên ngoài đẩy pít-tông về lại 10 ml.', en: 'You let go. The air outside pushes the piston back to 10 ml.' };
       else if (st.v <= V_MIN) msg = { vi: 'Ấn hết sức rồi mà vẫn còn đủ 12 hạt. Các hạt chỉ sát lại gần nhau thôi.', en: 'Pushed as far as it goes, and there are still 12 particles. They are just closer together.' };
       else if (state === 'squeezed') msg = { vi: 'Không khí bị nén lại. Con đếm thử xem có mất hạt nào không?', en: 'The air is squeezed. Count the particles: did any go missing?' };
-      else if (state === 'stretched') msg = { vi: 'Không khí giãn ra, các hạt xa nhau hơn nhưng vẫn đủ 12 hạt.', en: 'The air spreads out and the particles move apart. Still 12 particles.' };
+      else if (state === 'stretched') msg = { vi: 'Khoang xi lanh rộng hơn, các hạt khí thưa dần nhưng đếm vẫn đủ 12 hạt.', en: 'The chamber gets wider and the particles thin out, yet all 12 are still there.' };
       else msg = { vi: 'Đầu xi lanh đã bịt kín, không khí không ra vào được. Con bấm “Nén vào” xem sao.', en: 'The tip is sealed, so no air can get in or out. Press “Push in” and watch.' };
       KL.ui.clear(synMsg).appendChild(bi(msg));
-      if (st.v <= V_MIN) ctx.done('squeeze');
-      if (action === 'release' && before < V_REST) ctx.done('spring-back');
+      if (st.v <= V_MIN && !st.done['squeeze']) { st.done['squeeze'] = true; ctx.done('squeeze'); }
+      if (action === 'release' && before < V_REST && !st.done['spring-back']) { st.done['spring-back'] = true; ctx.done('spring-back'); }
     }
 
     /* ---------- CUP ---------- */
@@ -255,8 +255,8 @@
       else if (c.pos === 'down') msg = { vi: 'Nước chỉ vào được một chút ở miệng cốc. Phần còn lại đầy không khí, chiếm hết chỗ nên nước không vào thêm được.', en: 'Water only gets a little way into the cup. The rest is air: it takes up the space, so the water cannot get in.' };
       else msg = { vi: 'Nghiêng cốc thì bọt khí thoát ra và nổi lên. Nước tràn vào chỗ không khí vừa đi ra.', en: 'Tilt the cup and bubbles of air escape and rise. Water flows into the space the air left.' };
       KL.ui.clear(cupMsg).appendChild(bi(msg));
-      if (action === 'lift' && was === 'down' && !c.wet) ctx.done('dry-paper');
-      if (action === 'tilt' && c.pos === 'tilt') ctx.done('bubbles');
+      if (action === 'lift' && was === 'down' && !c.wet && !st.done['dry-paper']) { st.done['dry-paper'] = true; ctx.done('dry-paper'); }
+      if (action === 'tilt' && c.pos === 'tilt' && !st.done['bubbles']) { st.done['bubbles'] = true; ctx.done('bubbles'); }
     }
 
     wrap.appendChild(synPane); wrap.appendChild(cupPane);
