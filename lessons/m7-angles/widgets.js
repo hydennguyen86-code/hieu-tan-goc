@@ -22,8 +22,8 @@
     ADJACENT: [['AOB', 'BOC'], ['BOC', 'COD'], ['COD', 'DOA'], ['DOA', 'AOB']],
     /** Vertical pairs. */
     VERTICAL: [['AOB', 'COD'], ['BOC', 'DOA']],
-    /** Targets used by the "predict first" challenge (given angle AOB). */
-    TARGETS: [30, 65, 140, 110, 55, 150],
+    /** Targets used by the "predict first" challenge (given angle AOB — distinct from lesson questions). */
+    TARGETS: [25, 62, 134, 115, 58, 142],
     clamp: function (t) { return Math.max(model.MIN, Math.min(model.MAX, Math.round(t))); },
     angles: function (theta) { return { AOB: theta, BOC: 180 - theta, COD: theta, DOA: 180 - theta }; },
     /** Directions (degrees, maths convention) of the four rays OA, OB, OC, OD. */
@@ -53,7 +53,7 @@
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
     var W = 560, H = 408, OX = 280, OY = 148, R = 74;   // text in the SVG is 24 (about 14px on a 390px phone)
     var BLUE = C.blue, ORANGE = C.orange;
-    var theta = 40, adj = 0, phi = 0, phiTarget = 0;
+    var theta = 48, adj = 0, phi = 0, phiTarget = 0;
     var guess = null;            // { target, index } while the challenge is active
     var seenAngles = [];
     KL.ui.addStyle('m7-angles', '.ma-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-end;margin-top:.6rem}' +
