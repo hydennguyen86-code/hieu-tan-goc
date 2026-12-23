@@ -87,7 +87,7 @@ test('p-solve numbers: 500 million split at 8% and 5% pays 35.5 million when x =
 test('interest table of the widget: 300 million at 7% and 4%, target 18 million, reached at x = 200 on a slider stop', () => {
   assert.deepEqual([m.TOTAL, m.RA, m.RB, m.WANT], [300, 0.07, 0.04, 18]);
   assert.ok(Math.abs(m.interest(200, 0.07, 0.04, 300) - 18) < 1e-9);
-  assert.ok(Math.abs(m.solveInterest(18, 0.07, 0.04, 300) - 200) < 1e-9);
+  assert.equal(m.solveInterest(18, 0.07, 0.04, 300), 200, "đúng 200, không phải 199,99… (thanh trượt nhảy theo số nguyên)");
   assert.equal(200 % 25, 0);
   assert.ok(m.IMAX >= 0.07 * 300, 'the bar never runs past its axis');
   assert.deepEqual(plain(m.moneyRows()), [

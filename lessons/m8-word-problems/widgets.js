@@ -67,7 +67,7 @@
   /** Tiền lãi một năm của hai sổ: sổ lãi cao gửi x, sổ kia gửi nốt phần còn lại. */
   function interest(x, rA, rB, total) { return rA * x + rB * (total - x); }
   /** Ngược lại: phải gửi bao nhiêu vào sổ lãi cao để có đúng số lãi muốn. */
-  function solveInterest(want, rA, rB, total) { return rA === rB ? null : (want - rB * total) / (rA - rB); }
+  function solveInterest(want, rA, rB, total) { return rA === rB ? null : Math.round((want - rB * total) / (rA - rB) * 1e6) / 1e6; }
   /** Bài hai xe ngược chiều: số giờ kể từ lúc xe máy chạy, xe kia đi trước headStart giờ. */
   function meetHours(vBike, vCar, dist, headStart) { return (dist + vCar * headStart) / (vBike + vCar); }
   /** Số gọn dạng Việt: tối đa hai chữ số thập phân, dùng dấu phẩy. */

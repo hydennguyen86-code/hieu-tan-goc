@@ -269,7 +269,7 @@ async function slideTo(page, range, target) {
 }
 
 /* Word problems: car delay slider 1 -> 2; drag the two right distance chips (ids from the widget's pure tray model)
- * into their q cells; Interest tab, money slider to the amount the model's solveInterest gives (350). */
+ * into their q cells; Interest tab, money slider to the amount the model's solveInterest gives (200). */
 D['m8-word-problems'] = async function (page) {
   const ranges = page.locator(EX + 'input.wk-range');
   await slideTo(page, ranges.nth(0), 2);
