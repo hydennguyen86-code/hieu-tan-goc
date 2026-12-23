@@ -43,11 +43,11 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 
 ### "Con đang ở đâu?" (7 câu)
 
-- Nguyên tử và nguyên tố · `c7-atom-parts` · c7-atom/c-count: Một nguyên tử trung hoà có 11 proton và 12 neutron. Nó có bao nhiêu e…
+- Nguyên tử và nguyên tố · `c7-atom-parts` · c7-atom/c-count: Hạt nhân của một nguyên tử trung hoà chứa 11 proton và 12 neutron. Vỏ…
 - Nguyên tử và nguyên tố · `c7-element-id` · c7-elements/c-symbol: Kí hiệu hoá học của potassium là gì?
-- Bảng tuần hoàn · `c7-table-layout` · c7-periodic-table/check-row: Na và Mg cùng hàng. Hai nguyên tố có gì chung?
-- Liên kết · `c7-bond-ion` · c7-bonds/check-ion: Cl nhận một electron từ Na. Cl trở thành hạt nào?
-- Liên kết · `c7-bond-share` · c7-bonds/p-molecule: H₂O có 2 H và 1 O. O tạo cặp electron chung với những nguyên tử nào?
+- Bảng tuần hoàn · `c7-table-layout` · c7-periodic-table/check-row: Mg có 2 electron lớp ngoài cùng. Ca nằm ngay dưới Mg. Ca có mấy elect…
+- Liên kết · `c7-bond-ion` · c7-bonds/check-ion: Nguyên tử S nhận 2 electron. S trở thành hạt nào?
+- Liên kết · `c7-bond-share` · c7-bonds/p-molecule: Mỗi nguyên tử F có 7 electron lớp ngoài cùng. Trong phân tử F₂, hai n…
 - Công thức hóa học · `c7-valence-from-formula` · c7-valence-read/c-mgo: Trong MgO, O có hoá trị II. Mg có hoá trị mấy?
 - Công thức hóa học · `c7-formula-write-ratio` · c7-formula-write/c-calcium: Ca hoá trị II, Cl hoá trị I. Công thức nào phù hợp?
 
