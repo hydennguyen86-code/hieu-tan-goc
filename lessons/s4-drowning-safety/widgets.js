@@ -1,14 +1,33 @@
 /* s4-drowning-safety/water-safety: 2-screen interactive widget.
  * Screen 1 ("Chọn chỗ bơi"): inspect 4 water spots (unfenced village pond, restricted river,
- * lifeguarded pool, beach with red-over-yellow flag) and decide "Bơi được / Không bơi / Cần thêm gì".
- * Screen 2 ("Thấy bạn chới với"): tap 4 shore-rescue actions in the safe order (4 clicks).
+ * lifeguarded pool, beach with red-over-yellow flag) and decide "Bơi được / Không bơi / Cần thêm điều kiện".
+ * Screen 2 ("Thấy bạn chới với"): tap 4 shore-rescue actions in a safe order (4 clicks).
+ * Shout first, wait last; tossing a float and calling may come in either order (equal `order` rank).
  * Pure model exposed on KL.widgets['s4-drowning-safety/water-safety'].model.
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
 
-  var INK = '#1e293b', BLUE = '#0284c7', RED = '#dc2626', GREEN = '#15803d', AMBER = '#b45309';
+  var INK = '#1e293b', RED = '#dc2626';
+
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var S = KL.svg;
+    var fs = o.size || 21;
+    var anchor = o.anchor || 'middle';
+    var weight = o.weight || 800;
+    var fill = o.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + S.esc(String(en)) + '</text>' +
+      '</g>';
+  }
 
   var PLACES = [
     {
@@ -54,10 +73,10 @@
   ];
 
   var RESCUE_STEPS = [
-    { id: 'shout', order: 1, text: { vi: 'Đứng trên bờ hô to gọi người lớn', en: 'Stay on shore and shout for adults' } },
-    { id: 'throw', order: 2, text: { vi: 'Ném phao hoặc can nhựa rỗng nổi', en: 'Toss a float or sealed empty jug' } },
-    { id: 'call', order: 3, text: { vi: 'Báo số 112, 114 hoặc 115', en: 'Dial 112, 114, or 115 for help' } },
-    { id: 'wait', order: 4, text: { vi: 'Giữ khoảng cách, chờ lực lượng tới', en: 'Keep back and wait for rescuers' } }
+    { id: 'shout', order: 1, text: { vi: 'Đứng xa mép nước, hô to gọi người lớn', en: 'Stand back from the edge, shout for an adult' } },
+    { id: 'throw', order: 2, text: { vi: 'Ném phao hoặc can nhựa rỗng đậy kín', en: 'Toss a float or a sealed empty jug' } },
+    { id: 'call', order: 2, text: { vi: 'Gọi số 112, 114 hoặc 115', en: 'Dial 112, 114, or 115 for help' } },
+    { id: 'wait', order: 3, text: { vi: 'Giữ khoảng cách, chờ lực lượng tới', en: 'Keep back and wait for rescuers' } }
   ];
 
   var DISPLAY_ORDER = ['throw', 'wait', 'shout', 'call'];
@@ -89,43 +108,42 @@
       return RESCUE_STEPS.slice().sort(function (a, b) { return a.order - b.order; }).map(function (s) { return s.id; });
     },
     isOrderCorrect: function (picked) {
-      var exp = model.expectedOrder();
-      if (!Array.isArray(picked) || picked.length !== exp.length) return false;
-      for (var i = 0; i < exp.length; i++) if (picked[i] !== exp[i]) return false;
+      if (!Array.isArray(picked) || picked.length !== RESCUE_STEPS.length) return false;
+      if (!RESCUE_STEPS.every(function (s) { return picked.indexOf(s.id) >= 0; })) return false;
+      for (var i = 1; i < picked.length; i++) if (stepById(picked[i]).order < stepById(picked[i - 1]).order) return false;
       return true;
     },
     placeSvg: function (id) {
-      var S = KL.svg;
       if (id === 'pond') {
-        return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#ecfdf5" stroke="#86efac" stroke-width="2.5"/>' +
+        return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#ecfdf5" stroke="#94a3b8" stroke-width="2.5"/>' +
           '<path d="M14,108 Q110,92 200,108 Q290,124 386,104 L386,186 L14,186 Z" fill="#38bdf8" opacity=".75"/>' +
           '<path d="M14,98 Q84,90 120,124 L14,124 Z" fill="#86efac"/>' +
           '<circle class="spot-warn" cx="342" cy="54" r="22" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>' +
           '<text x="342" y="62" text-anchor="middle" font-size="26" font-weight="900" fill="' + RED + '">!</text>' +
-          S.t(170, 56, 'Ao sâu, không rào', 'Deep unfenced pond', { size: 22, weight: 800, fill: INK });
+          T(170, 52, 'Ao sâu, không rào', 'Deep unfenced pond', { size: 21, fill: INK });
       }
       if (id === 'river') {
-        return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2.5"/>' +
+        return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#eff6ff" stroke="#94a3b8" stroke-width="2.5"/>' +
           '<rect x="14" y="96" width="372" height="90" rx="8" fill="#0284c7" opacity=".78"/>' +
           '<path d="M44,130 Q90,116 136,130 T228,130 T320,130" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>' +
           '<path d="M74,158 Q120,144 166,158 T258,158 T350,158" fill="none" stroke="#bae6fd" stroke-width="4" stroke-linecap="round"/>' +
           '<circle class="spot-sign" cx="332" cy="56" r="24" fill="#fff" stroke="' + RED + '" stroke-width="4"/>' +
           '<line x1="316" y1="40" x2="348" y2="72" stroke="' + RED + '" stroke-width="4"/>' +
-          S.t(162, 56, 'Sông chảy xiết', 'Fast river current', { size: 22, weight: 800, fill: RED });
+          T(162, 52, 'Sông chảy xiết', 'Fast river current', { size: 21, fill: INK });
       }
       if (id === 'pool') {
-        return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2.5"/>' +
+        return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#f0f9ff" stroke="#94a3b8" stroke-width="2.5"/>' +
           '<rect x="28" y="96" width="344" height="76" rx="10" fill="#7dd3fc" stroke="#0284c7" stroke-width="2.5"/>' +
           '<line x1="28" y1="134" x2="372" y2="134" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>' +
           '<circle class="spot-buoy" cx="336" cy="56" r="20" fill="#fff" stroke="' + RED + '" stroke-width="6"/>' +
-          S.t(166, 56, 'Bể bơi có cứu hộ', 'Lifeguarded pool', { size: 22, weight: 800, fill: GREEN });
+          T(166, 52, 'Bể bơi có cứu hộ', 'Lifeguarded pool', { size: 21, fill: INK });
       }
-      return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#fffbeb" stroke="#fbbf24" stroke-width="2.5"/>' +
+      return '<rect x="14" y="14" width="372" height="172" rx="14" fill="#fffbeb" stroke="#94a3b8" stroke-width="2.5"/>' +
         '<rect x="14" y="106" width="372" height="80" rx="8" fill="#38bdf8" opacity=".75"/>' +
         '<line x1="312" y1="28" x2="312" y2="106" stroke="#475569" stroke-width="5"/>' +
         '<rect class="spot-flag" x="315" y="30" width="46" height="18" fill="' + RED + '"/>' +
         '<rect x="315" y="48" width="46" height="18" fill="#facc15"/>' +
-        S.t(156, 56, 'Biển cờ đỏ–vàng', 'Red-yellow flag beach', { size: 22, weight: 800, fill: AMBER });
+        T(156, 52, 'Biển cờ đỏ–vàng', 'Red-yellow beach', { size: 21, fill: INK });
     }
   };
 
@@ -136,7 +154,13 @@
 
   function waterSafety(host, ctx) {
     var S = KL.svg, h = KL.ui.h;
-    var st = { tab: 'places', placeId: 'pond', solved: {}, picked: [], msg: { vi: 'Chọn một nơi rồi bấm quyết định của con.', en: 'Pick a spot, then choose your decision.' } };
+    var st = { tab: 'places', placeId: 'pond', solved: {}, done: {}, picked: [], msg: { vi: 'Chọn một nơi rồi bấm quyết định của con.', en: 'Pick a spot, then choose your decision.' } };
+
+    function markDone(id) {
+      if (st.done[id]) return;
+      st.done[id] = true;
+      ctx.done(id);
+    }
 
     KL.ui.addStyle('s4-drowning-safety',
       '.s4dr-lab .wk-seg{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}' +
@@ -208,8 +232,8 @@
             var ok = model.checkPlace(cur.id, c.id);
             if (ok) {
               st.solved[cur.id] = true;
-              ctx.done('check-one');
-              if (model.allPlacesSolved(st.solved)) ctx.done('check-places');
+              markDone('check-one');
+              if (model.allPlacesSolved(st.solved)) markDone('check-places');
             }
             st.msg = ok ? cur.feedback.ok : cur.feedback.wrong;
             draw();
@@ -237,10 +261,12 @@
             st.picked.push(sid);
             if (st.picked.length === RESCUE_STEPS.length) {
               if (model.isOrderCorrect(st.picked)) {
-                ctx.done('order-rescue');
-                st.msg = { vi: 'Đúng thứ tự! Đứng trên bờ gọi người lớn, ném vật nổi, gọi số khẩn cấp và chờ hỗ trợ.', en: 'Right order! Shout from shore, toss a float, call emergency help and wait safely.' };
+                markDone('order-rescue');
+                st.msg = { vi: 'Đúng thứ tự! Hô to trước tiên, chờ sau cùng; ném phao trước hay gọi trước đều được. Có người lớn thì nhờ người lớn ném và gọi.', en: 'Right order! Shout first and wait last; tossing or calling may come first. If an adult is there, let them throw and call.' };
               } else {
-                st.msg = { vi: 'Thứ tự chưa chuẩn. Con bấm Làm lại: hô to gọi người lớn trước tiên nhé.', en: 'Not quite in order. Tap Reset and shout for an adult first.' };
+                st.msg = st.picked[0] !== 'shout'
+                  ? { vi: 'Chưa đúng thứ tự. Con bấm Làm lại: việc nào giúp người lớn biết ngay?', en: 'Not in order yet. Tap Reset: which action lets an adult know at once?' }
+                  : { vi: 'Chưa đúng thứ tự. Con bấm Làm lại: chờ khi đã làm hết các việc giúp bạn.', en: 'Not in order yet. Tap Reset: wait only after doing everything that helps your friend.' };
               }
             } else {
               st.msg = { vi: 'Đã chọn ' + st.picked.length + '/4 bước. Chọn bước tiếp theo.', en: 'Picked ' + st.picked.length + '/4 steps. Pick the next one.' };

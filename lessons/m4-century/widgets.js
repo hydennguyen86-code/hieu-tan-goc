@@ -1,5 +1,6 @@
 /* m4-century widgets: "century-ruler" = interactive century timeline (centuries XVIII to XXI, years 1701..2100).
  * Pure model: KL.widgets['m4-century/century-ruler'].model (no DOM).
+ * Starts at year 1798 so tasks stop at 1800 (t-round), 1801 (t-cross), and 1901 (t-jump) — disjoint from all questions.
  * Ruler layout in viewBox 400x220: four equal century bands of width 88 px from x = 24 to x = 376 (0.88 px per year). */
 (function (root) {
   'use strict';
@@ -18,7 +19,6 @@
     [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
   ];
 
-  /** Convert positive integer (1..39) to Roman numerals: 14 -> 'XIV', 21 -> 'XXI'. */
   function toRoman(n) {
     if (typeof n !== 'number' || !isFinite(n) || n < 1 || n > 39 || Math.floor(n) !== n) {
       throw new Error('m4-century: out of range for toRoman: ' + n);
@@ -33,7 +33,6 @@
     return out;
   }
 
-  /** Century number for any positive year >= 1: 1..100 -> 1, 1900 -> 19, 1901 -> 20, 2001 -> 21. */
   function centuryOf(year) {
     if (typeof year !== 'number' || !isFinite(year) || year < 1 || Math.floor(year) !== year) {
       throw new Error('m4-century: invalid year: ' + year);
@@ -61,7 +60,6 @@
     return clampView(year + delta);
   }
 
-  /** X coordinate of year (1701..2100) along the ruler [24..376], strictly proportional to year. */
   function markerX(year) {
     return +(X0 + ((clampView(year) - 1700) / 400) * (BAND_W * 4)).toFixed(1);
   }
@@ -85,7 +83,14 @@
 
   function centuryRuler(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { year: 1898 };
+    var st = { year: 1798, done: {} };
+
+    function markDone(id) {
+      if (!st.done[id]) {
+        st.done[id] = true;
+        ctx.done(id);
+      }
+    }
 
     KL.ui.addStyle('m4-century',
       '.ct4-lab .wk-btn{min-height:48px;font-size:1rem;font-weight:700}' +
@@ -174,9 +179,9 @@
         });
       }
 
-      if (y === 1900) ctx.done('t-round');
-      if (y === 1901) ctx.done('t-cross');
-      if (y === 2001) ctx.done('t-jump');
+      if (y === 1800) markDone('t-round');
+      if (y === 1801) markDone('t-cross');
+      if (y === 1901) markDone('t-jump');
     }
 
     draw();

@@ -1,4 +1,4 @@
-/* m4-mass-units/load-truck: 1-screen interactive "Chất hàng lên xe" widget.
+/* m4-mass-units/load-truck: 1-screen interactive "Chất hàng lên xe" widget (Chương trình GDPT 2018 lớp 4).
  * Select 2 trucks (1 tan 2 ta = 1200 kg; 3 ta 4 yen = 340 kg), add loads in +1 tan / +1 ta / +2 yen / +1 yen,
  * watch multi-unit readout (tan, ta, yen, kg) and capacity bar (under / exact / over).
  * Pure model exposed on KL.widgets['m4-mass-units/load-truck'].model.
@@ -7,7 +7,7 @@
   'use strict';
   var KL = root.KL;
 
-  var INK = '#1e293b', BLUE = '#0284c7', GREEN = '#15803d', RED = '#dc2626', AMBER = '#b45309', SLATE = '#475569';
+  var BLUE = '#0284c7', GREEN = '#15803d', RED = '#dc2626', SLATE = '#475569';
 
   var TRUCKS = [
     { id: 't1', label: { vi: 'Xe 1 (1 tấn 2 tạ)', en: 'Truck 1 (1t 2q)' }, limitKg: 1200 },
@@ -50,19 +50,16 @@
     var shown = Math.min(8, Math.max(0, boxCount || 0));
 
     var out = '<rect x="12" y="12" width="376" height="198" rx="14" fill="' + bg + '" stroke="' + stroke + '" stroke-width="2.5"/>';
-    // Truck bed and cab
     out += '<rect x="44" y="88" width="210" height="58" rx="6" fill="#e2e8f0" stroke="' + SLATE + '" stroke-width="2.5"/>';
     out += '<path d="M254,102 L322,102 L340,122 L340,146 L254,146 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="2.5"/>';
     out += '<circle cx="96" cy="152" r="15" fill="#334155"/><circle cx="292" cy="152" r="15" fill="#334155"/>';
 
-    // Cargo boxes on truck bed
     for (var i = 0; i < shown; i++) {
       var col = i % 4, row = Math.floor(i / 4);
       var bx = 54 + col * 48, by = 118 - row * 26;
       out += '<rect class="cargo-box" x="' + bx + '" y="' + by + '" width="40" height="22" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>';
     }
 
-    // Load gauge bar
     out += '<rect x="42" y="42" width="316" height="22" rx="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>';
     if (barW > 0) {
       out += '<rect class="cap-fill" x="42" y="42" width="' + barW + '" height="22" rx="11" fill="' + fill + '"/>';
@@ -93,8 +90,16 @@
       kg: 0,
       boxes: 0,
       solved: {},
+      done: {},
       msg: { vi: 'Bấm các nút hàng để chất vừa đúng tải trọng của xe.', en: 'Tap load buttons to match the truck capacity.' }
     };
+
+    function markDone(id) {
+      if (!st.done[id]) {
+        st.done[id] = true;
+        ctx.done(id);
+      }
+    }
 
     KL.ui.addStyle('m4-mass-units',
       '.m4ms-lab .wk-seg{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}' +
@@ -143,7 +148,6 @@
       stage.appendChild(svg);
 
       var d = model.decompose(st.kg);
-      var stat = model.status(st.kg, truck.limitKg);
       setBi(read, {
         vi: 'Đang chất: ' + d.tan + ' tấn · ' + d.ta + ' tạ · ' + d.yen + ' yến (= ' + d.totalKg + ' kg)',
         en: 'Loaded: ' + d.tan + ' t · ' + d.ta + ' q · ' + d.yen + ' y (= ' + d.totalKg + ' kg)'
@@ -159,11 +163,11 @@
             var curStat = model.status(st.kg, truck.limitKg);
             if (curStat === 'exact') {
               st.solved[truck.id] = true;
-              if (truck.id === 't1') ctx.done('fit-truck-1');
-              if (truck.id === 't2') ctx.done('fit-truck-2');
+              if (truck.id === 't1') markDone('fit-truck-1');
+              if (truck.id === 't2') markDone('fit-truck-2');
               st.msg = { vi: 'Vừa khít tải trọng! Xe đủ tải an toàn để chạy.', en: 'Exact match! The truck is safely loaded.' };
             } else if (curStat === 'over') {
-              ctx.done('test-over');
+              markDone('test-over');
               st.msg = { vi: 'Quá tải rồi! Hàng vượt mức cho phép của xe, con bấm "Dỡ hết" để xếp lại.', en: 'Overloaded! Cargo exceeds the limit; tap Unload to retry.' };
             } else {
               var rem = truck.limitKg - st.kg;
@@ -181,7 +185,7 @@
         onclick: function () {
           st.kg = 0;
           st.boxes = 0;
-          st.msg = { vi: 'Đã dỡ hết hàng xuống xe.', en: 'Unloaded all cargo from the truck.' };
+          st.msg = { vi: 'Đã dỡ hết hàng khỏi xe.', en: 'Unloaded all cargo from the truck.' };
           draw();
         }
       });

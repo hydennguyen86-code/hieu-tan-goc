@@ -1,7 +1,7 @@
-/* s4-drowning-safety · Đi bơi, đi tắm sông: giữ an toàn thế nào? (Khoa học 4, CT GDPT 2018).
- * Original Vietnamese-English lesson, inline SVGs via KL.svg, 2-screen widget s4-drowning-safety/water-safety.
- * Grounded in CT GDPT 2018 (TT 32/2018/TT-BGDĐT), WHO Global status report on drowning prevention 2024 (2021 data),
- * MoH–WHO Vietnam release (25/7/2025), Decree 200/2025/NĐ-CP (112), Pia (1974) & USCG On Scene (2006), ILS LPS 14 flags.
+/* s4-drowning-safety · Đi bơi, đi tắm sông: giữ an toàn thế nào? (Chương trình GDPT 2018 lớp 4).
+ * Original Vietnamese-English lesson, inline SVGs (viewBox width 400, Rule 91 verified), 2-screen widget s4-drowning-safety/water-safety.
+ * Beach flags: ILS LPS 14. Emergency numbers 112, 114, 115: Chinhphu.vn (03/09/2025, hotline 112).
+ * No drowning figures (deaths, percentages, seconds) on screen: no source could be opened for them.
  */
 (function (root) {
   'use strict';
@@ -9,9 +9,22 @@
   var INK = '#1e293b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#0284c7', AMBER = '#b45309', SLATE = '#475569';
 
   function b(vi, en) { return { vi: vi, en: en }; }
+  function f1(v) { return +(+v).toFixed(1); }
   function lbl(x, y, vi, en, o) {
     o = o || {};
-    return S.t(x, y, vi, en, { size: o.size || 21, weight: o.weight || 800, fill: o.fill || INK, anchor: o.anchor || 'middle' });
+    var fs = o.size || 21;
+    var anchor = o.anchor || 'middle';
+    var weight = o.weight || 800;
+    var fill = o.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + f1(x) + '" y="' + f1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + S.esc(String(en)) + '</text>' +
+      '</g>';
   }
   function search(lang, title, q) {
     return { kind: 'search', source: 'YouTube', lang: lang, title: title,
@@ -27,130 +40,180 @@
     return r;
   }
 
-  /* ---------- SVG figures (viewBox 400 wide, font >= 21, Rule 91 box-fit verified) ---------- */
+  /* ---------- SVG figures (viewBox 400 wide, VI >= 21 / EN >= 18; one frame colour for every side by side pair) ---------- */
+  var SKIN = '#fde68a', EDGE = '#92400e', FRAME = '#94a3b8', PAPER = '#f8fafc', WATER = '#7dd3fc', GRASS = '#bbf7d0', SKY = '#f0f9ff';
+
+  /* A standing person: feet at (x, y), about 74 tall at scale 1. arms: '' (down) or an SVG path drawn around the shoulder at (0, -44) */
+  function person(x, y, color, o) {
+    o = o || {};
+    return '<g class="' + (o.cls || 'obj-person') + '" transform="translate(' + x + ' ' + y + ') scale(' + (o.k || 1) + ')">' +
+      '<line x1="-5" y1="-18" x2="-5" y2="-2" stroke="#334155" stroke-width="6" stroke-linecap="round"/><line x1="5" y1="-18" x2="5" y2="-2" stroke="#334155" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="' + (o.arms || 'M-9,-42 L-15,-24 M9,-42 L15,-24') + '" fill="none" stroke="' + SKIN + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect x="-11" y="-48" width="22" height="32" rx="7" fill="' + color + '"/>' +
+      '<circle cx="0" cy="-61" r="12" fill="' + SKIN + '" stroke="' + EDGE + '" stroke-width="2"/>' +
+      '<path d="M-12,-62 Q-10,-75 0,-75 Q10,-75 12,-62 Q0,-69 -12,-62 Z" fill="#422006"/>' +
+      '<circle cx="-4" cy="-60" r="1.6" fill="#422006"/><circle cx="4" cy="-60" r="1.6" fill="#422006"/></g>';
+  }
+  /* Head just above the water line at (x, y) */
+  function swimmer(x, y, o) {
+    o = o || {};
+    return '<g class="' + (o.cls || 'obj-swimmer') + '" transform="translate(' + x + ' ' + y + ') scale(' + (o.k || 1) + ')">' +
+      '<circle cx="0" cy="-8" r="13" fill="' + SKIN + '" stroke="' + EDGE + '" stroke-width="2"/>' +
+      '<path d="M-13,-9 Q-11,-23 0,-23 Q11,-23 13,-9 Q0,-17 -13,-9 Z" fill="#422006"/>' +
+      '<circle cx="-4" cy="-8" r="1.6" fill="#422006"/><circle cx="4" cy="-8" r="1.6" fill="#422006"/>' +
+      '<path d="M-20,4 Q-10,-2 0,3 Q10,8 20,2 L20,10 L-20,10 Z" fill="' + WATER + '"/>' +
+      '<path d="M-20,4 Q-10,-2 0,3 Q10,8 20,2" fill="none" stroke="#0284c7" stroke-width="2"/></g>';
+  }
+  function ring(x, y, r) {
+    return '<circle class="obj-buoy" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + RED + '" stroke-width="' + (r * 0.5) + '"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#fff" stroke-width="' + (r * 0.5) + '" stroke-dasharray="' + f1(r * 0.52) + ' ' + f1(r * 1.05) + '"/>';
+  }
+  /* A life vest: two padded halves, V collar, arm holes, two straps. open = straps hang loose. Centre (x, y), 80 x 88 at scale 1 */
+  function vest(x, y, k, open) {
+    var gap = open ? 9 : 1.5;
+    function half(side) {
+      return '<path d="M' + side * gap + ',-12 L' + side * (gap + 13) + ',-44 L' + side * (gap + 27) + ',-44 Q' + side * (gap + 23) + ',-24 ' + side * (gap + 36) + ',-14 L' + side * (gap + 36) + ',40 Q' + side * (gap + 36) + ',44 ' + side * (gap + 32) + ',44 L' + side * gap + ',44 Z" fill="#f97316" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/>';
+    }
+    function strap(y0) {
+      if (!open) {
+        return '<line x1="-37" y1="' + y0 + '" x2="37" y2="' + y0 + '" stroke="' + INK + '" stroke-width="7"/>' +
+          '<rect class="obj-buckle" x="-10" y="' + (y0 - 7) + '" width="20" height="14" rx="3" fill="#facc15" stroke="' + INK + '" stroke-width="2"/>';
+      }
+      return [-1, 1].map(function (s) {
+        return '<path d="M' + s * 44 + ',' + y0 + ' L' + s * 12 + ',' + y0 + ' L' + s * 7 + ',' + (y0 + 11) + '" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+          '<rect class="obj-loose" x="' + (s * 6 - 5) + '" y="' + (y0 + 9) + '" width="10" height="10" rx="2" fill="#facc15" stroke="' + INK + '" stroke-width="2"/>';
+      }).join('');
+    }
+    return '<g class="obj-vest" transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + half(-1) + half(1) + strap(0) + strap(24) + '</g>';
+  }
+  function flag(x, y, kind) {
+    return '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 86) + '" stroke="' + SLATE + '" stroke-width="5"/>' +
+      (kind === 'ry'
+        ? '<rect class="obj-flag-ry" x="' + (x + 3) + '" y="' + (y + 2) + '" width="70" height="22" fill="' + RED + '"/><rect class="obj-flag-ry" x="' + (x + 3) + '" y="' + (y + 24) + '" width="70" height="22" fill="#facc15"/>'
+        : '<rect class="obj-flag-red" x="' + (x + 3) + '" y="' + (y + 2) + '" width="70" height="44" fill="' + RED + '"/>');
+  }
+  /* Sky, a wide grass bank on the left and water on the right; the water edge is at x = edge */
+  function shore(h, top, edge) {
+    return '<rect x="14" y="14" width="372" height="' + (h - 28) + '" rx="14" fill="' + SKY + '"/>' +
+      '<path d="M' + edge + ',' + (top + 12) + ' Q' + (edge + 60) + ',' + (top + 4) + ' ' + (edge + 90) + ',' + (top + 11) + ' Q' + (edge + 120) + ',' + (top + 16) + ' 386,' + (top + 10) + ' L386,' + (h - 14) + ' L' + (edge - 30) + ',' + (h - 14) + ' Z" fill="' + WATER + '"/>' +
+      '<path class="obj-bank" d="M14,' + top + ' L' + (edge - 16) + ',' + top + ' Q' + (edge + 10) + ',' + (top + 14) + ' ' + (edge - 6) + ',' + (h - 14) + ' L14,' + (h - 14) + ' Z" fill="' + GRASS + '" stroke="#4ade80" stroke-width="2.5"/>' +
+      '<path d="M' + (edge + 40) + ',' + (h - 34) + ' q14,-8 28,0 t28,0 M' + Math.min(edge + 90, 328) + ',' + (h - 54) + ' q12,-7 24,0 t24,0" fill="none" stroke="#0284c7" stroke-width="2.5"/>';
+  }
+
   var figHook = {
     svg: S.card(
-      '<rect x="16" y="16" width="368" height="196" rx="14" fill="#ecfdf5" stroke="#86efac" stroke-width="2.5"/>' +
-      '<path d="M16,118 Q120,104 200,118 Q280,132 384,114 L384,212 L16,212 Z" fill="#38bdf8" opacity=".78"/>' +
-      '<rect class="obj-sign" x="284" y="42" width="76" height="44" rx="8" fill="#fff" stroke="' + RED + '" stroke-width="3"/>' +
-      lbl(322, 70, 'Sâu', 'Deep', { size: 22, fill: RED }) +
-      '<line x1="322" y1="86" x2="322" y2="116" stroke="' + SLATE + '" stroke-width="4"/>' +
-      '<circle class="obj-kid" cx="92" cy="76" r="14" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>' +
-      '<rect x="80" y="92" width="24" height="28" rx="6" fill="#2563eb"/>' +
-      '<circle class="obj-kid" cx="148" cy="76" r="14" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>' +
-      '<rect x="136" y="92" width="24" height="28" rx="6" fill="#16a34a"/>' +
-      lbl(200, 174, 'Bờ ao vắng người lớn', 'Pond with no adults', { size: 21, fill: INK }), 228),
-    alt: b('Hai bạn nhỏ đứng trên bờ ao nước sâu có biển báo, xung quanh không có người lớn.', 'Two children standing by a deep pond with a warning sign and no adults around.')
+      shore(250, 116, 232) +
+      lbl(200, 44, 'Bờ ao vắng người lớn', 'Pond with no adults', { size: 21, fill: INK }) +
+      person(54, 200, '#2563eb', { cls: 'obj-kid' }) + person(100, 200, '#16a34a', { cls: 'obj-kid', k: 0.88 }) +
+      '<line x1="178" y1="150" x2="178" y2="212" stroke="' + SLATE + '" stroke-width="6"/>' +
+      '<rect class="obj-sign" x="134" y="92" width="88" height="62" rx="8" fill="#ffffff" stroke="' + RED + '" stroke-width="3"/>' +
+      lbl(178, 116, 'Sâu', 'Deep', { size: 21, fill: RED }), 250),
+    alt: b('Hai bạn nhỏ đứng trên bờ cỏ, lùi xa ao có biển báo sâu, xung quanh không có người lớn.', 'Two children stand on the grass, back from a pond with a deep-water sign, and no adults around.')
   };
 
   var figSafePool = {
     svg: S.card(
-      '<rect x="16" y="16" width="368" height="184" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2.5"/>' +
-      '<rect x="28" y="98" width="344" height="86" rx="10" fill="#7dd3fc" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      '<circle class="obj-buoy" cx="332" cy="56" r="20" fill="#fff" stroke="' + RED + '" stroke-width="6"/>' +
-      '<circle class="obj-adult" cx="76" cy="56" r="15" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>' +
-      '<rect x="62" y="72" width="28" height="26" rx="6" fill="' + GREEN + '"/>' +
-      lbl(200, 148, 'Có người lớn và cứu hộ', 'Adults and lifeguard', { size: 21, fill: INK }), 216),
-    alt: b('Bể bơi có phao cứu hộ và người lớn đứng trông bên thành bể.', 'A swimming pool with a rescue ring and an adult watching by the edge.')
+      '<rect x="14" y="14" width="372" height="216" rx="14" fill="' + SKY + '" stroke="' + FRAME + '" stroke-width="2.5"/>' +
+      '<rect x="110" y="104" width="264" height="114" rx="10" fill="' + WATER + '" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+      '<line x1="112" y1="130" x2="372" y2="130" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/>' +
+      person(66, 186, GREEN, { cls: 'obj-adult', k: 1.5 }) + swimmer(210, 126, { k: 1.1 }) + ring(330, 58, 20) +
+      lbl(242, 172, 'Có người lớn trông', 'An adult is watching', { size: 21, fill: INK }), 244),
+    alt: b('Bể bơi có phao cứu hộ, một người lớn đứng cạnh bể nhìn bạn nhỏ đang bơi.', 'A swimming pool with a rescue ring; an adult stands by the pool watching a child swim.')
   };
 
   var figFlags = {
     svg: S.card(
-      '<rect x="14" y="14" width="178" height="206" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' +
-      '<line x1="60" y1="36" x2="60" y2="128" stroke="' + SLATE + '" stroke-width="5"/>' +
-      '<rect class="obj-flag-ry" x="64" y="38" width="76" height="24" fill="' + RED + '"/>' +
-      '<rect class="obj-flag-ry" x="64" y="62" width="76" height="24" fill="#facc15"/>' +
-      lbl(103, 162, 'Vùng cứu hộ', 'Lifeguard zone', { size: 21, fill: GREEN }) +
-      '<rect x="208" y="14" width="178" height="206" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>' +
-      '<line x1="254" y1="36" x2="254" y2="128" stroke="' + SLATE + '" stroke-width="5"/>' +
-      '<rect class="obj-flag-red" x="258" y="38" width="76" height="44" fill="' + RED + '"/>' +
-      lbl(297, 162, 'Sóng mạnh', 'High hazard', { size: 21, fill: RED }), 236),
-    alt: b('So sánh cờ bãi biển ILS: bên trái cờ nửa đỏ nửa vàng báo vùng có cứu hộ; bên phải cờ đỏ báo sóng dòng nguy hiểm.', 'ILS beach flags: left red-over-yellow marks lifeguard-patrolled zone; right red flag signals high hazard.')
+      '<rect x="12" y="14" width="180" height="196" rx="12" fill="' + PAPER + '" stroke="' + FRAME + '" stroke-width="2.5"/>' + flag(68, 32, 'ry') +
+      lbl(102, 158, 'Vùng cứu hộ', 'Patrol zone', { size: 21, fill: INK }) +
+      '<rect x="208" y="14" width="180" height="196" rx="12" fill="' + PAPER + '" stroke="' + FRAME + '" stroke-width="2.5"/>' + flag(264, 32, 'red') +
+      lbl(298, 158, 'Sóng mạnh', 'Strong waves', { size: 21, fill: INK }), 224),
+    alt: b('Hai lá cờ ở bãi biển: cờ nửa đỏ nửa vàng báo vùng có cứu hộ; cờ đỏ báo sóng mạnh, nguy hiểm.', 'Two beach flags: the red-over-yellow flag marks the lifeguard zone; the red flag warns of strong, dangerous waves.')
   };
 
   var figVest = {
     svg: S.card(
-      '<rect x="14" y="14" width="178" height="206" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' +
-      '<path class="obj-vest" d="M68,42 L138,42 L148,118 L58,118 Z" fill="#f97316" stroke="#9a3412" stroke-width="3"/>' +
-      '<rect x="66" y="72" width="74" height="10" fill="#1e293b"/><rect x="64" y="94" width="78" height="10" fill="#1e293b"/>' +
-      lbl(103, 162, 'Áo phao vừa', 'Fitted vest', { size: 21, fill: GREEN }) +
-      '<rect x="208" y="14" width="178" height="206" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>' +
-      '<circle class="obj-toy" cx="297" cy="80" r="34" fill="none" stroke="#f472b6" stroke-width="16"/>' +
-      lbl(297, 162, 'Phao đồ chơi', 'Toy inflatable', { size: 21, fill: RED }), 236),
-    alt: b('So sánh áo phao có hai dây cài chắc chắn bên trái với phao bơm hơi đồ chơi bên phải.', 'Life vest with sturdy buckle straps on the left versus an inflatable toy ring on the right.')
+      '<rect x="12" y="14" width="180" height="196" rx="12" fill="' + PAPER + '" stroke="' + FRAME + '" stroke-width="2.5"/>' + vest(102, 78, 1.05, false) +
+      lbl(102, 158, 'Áo phao', 'Life vest', { size: 21, fill: INK }) +
+      '<rect x="208" y="14" width="180" height="196" rx="12" fill="' + PAPER + '" stroke="' + FRAME + '" stroke-width="2.5"/>' +
+      '<circle class="obj-toy" cx="298" cy="78" r="34" fill="none" stroke="#f472b6" stroke-width="18"/><circle cx="298" cy="78" r="34" fill="none" stroke="#fdf2f8" stroke-width="6" stroke-dasharray="6 20"/>' +
+      lbl(298, 158, 'Phao đồ chơi', 'Toy ring', { size: 21, fill: INK }), 224),
+    alt: b('Bên trái là áo phao có cổ và hai khoá đã cài; bên phải là phao tròn đồ chơi.', 'On the left a life vest with a collar and two closed buckles; on the right a round toy ring.')
+  };
+
+  /* Question p1: the vest is worn open, both buckles hang loose */
+  var figVestOpen = {
+    svg: S.card(
+      '<rect x="60" y="14" width="280" height="206" rx="12" fill="' + PAPER + '" stroke="' + FRAME + '" stroke-width="2.5"/>' + vest(200, 84, 1.25, true) +
+      lbl(200, 172, 'Áo của Nam', 'Nam’s vest', { size: 21, fill: INK }), 234),
+    alt: b('Áo phao của Nam mở phanh ở giữa, hai khoá còn buông thõng.', 'Nam’s life vest hangs open in front with both buckles dangling.')
   };
 
   var figSilent = {
     svg: S.card(
-      '<rect x="16" y="16" width="368" height="194" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2.5"/>' +
-      '<path d="M16,112 Q100,98 200,112 Q300,126 384,110 L384,210 L16,210 Z" fill="#38bdf8" opacity=".75"/>' +
-      '<circle cx="200" cy="96" r="18" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>' +
-      '<line x1="156" y1="112" x2="180" y2="112" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>' +
-      '<line x1="220" y1="112" x2="244" y2="112" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>' +
-      lbl(200, 56, 'Im lặng, không vẫy tay', 'Quiet, no waving', { size: 21, fill: RED }) +
-      lbl(200, 168, 'Chỉ 20–60 giây trên mặt nước', 'Only 20–60 s at surface', { size: 21, fill: INK }), 226),
-    alt: b('Minh hoạ đuối nước lặng lẽ: đầu thấp sát mặt nước, hai tay ấn ngang mặt nước, không kêu hay vẫy tay.', 'Illustration of silent drowning: mouth near water surface, arms pressing sideways, unable to shout or wave.')
+      '<rect x="14" y="14" width="372" height="222" rx="14" fill="' + SKY + '"/>' +
+      '<path d="M14,150 Q100,140 200,150 Q300,160 386,148 L386,236 L14,236 Z" fill="' + WATER + '"/>' +
+      '<path class="obj-arm" d="M166,152 L126,148 M234,152 L274,148" fill="none" stroke="' + EDGE + '" stroke-width="9" stroke-linecap="round"/>' +
+      '<path class="obj-arm" d="M166,152 L126,148 M234,152 L274,148" fill="none" stroke="' + SKIN + '" stroke-width="5" stroke-linecap="round"/>' +
+      swimmer(200, 146, { k: 1.7, cls: 'obj-silent' }) +
+      lbl(200, 46, 'Im lặng, không vẫy tay', 'Quiet, no waving', { size: 21, fill: INK }) +
+      lbl(200, 196, 'Diễn ra rất nhanh', 'Happens very fast', { size: 21, fill: INK }), 250),
+    alt: b('Một bạn nhỏ dưới nước: đầu thấp sát mặt nước, hai tay dang ngang ấn xuống, không kêu, không vẫy.', 'A child in the water: head low at the surface, arms pressing down to the sides, not shouting, not waving.')
   };
 
+  /* Shore rescue: the child stays far back on the bank, the ring flies to the friend */
   var figRescue = {
     svg: S.card(
-      '<rect x="14" y="14" width="372" height="226" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' +
-      '<rect x="26" y="28" width="348" height="44" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      lbl(200, 57, '1. Hô to gọi người lớn', '1. Shout for adults', { size: 21, fill: GREEN }) +
-      '<rect x="26" y="82" width="348" height="44" rx="10" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      lbl(200, 111, '2. Ném phao, vật nổi', '2. Toss a float', { size: 21, fill: BLUE }) +
-      '<rect x="26" y="136" width="348" height="44" rx="10" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' +
-      lbl(200, 165, '3. Gọi 112, 114, 115', '3. Call 112, 114, 115', { size: 21, fill: RED }) +
-      lbl(200, 218, 'Trên bờ, không nhảy xuống', 'Stay ashore, never jump', { size: 21, fill: RED }), 256),
-    alt: b('Ba bước ứng cứu từ trên bờ: 1. Hô to gọi người lớn; 2. Ném phao hoặc vật nổi; 3. Gọi 112, 114, 115; không nhảy xuống nước.', 'Three shore-rescue steps: 1. Shout for adults; 2. Toss a float; 3. Call 112, 114, 115; never jump in.')
+      shore(258, 128, 214) +
+      lbl(200, 44, 'Hô to · Ném phao · Gọi cứu hộ', 'Shout · Toss float · Call help', { size: 21, fill: INK }) +
+      person(74, 212, GREEN, { cls: 'obj-rescuer', k: 1.15, arms: 'M-9,-42 L-16,-24 M9,-42 L24,-54' }) +
+      '<path d="M112,142 Q190,76 268,158" fill="none" stroke="' + AMBER + '" stroke-width="3.5" stroke-dasharray="7 5"/>' +
+      ring(284, 176, 15) + swimmer(338, 170, { k: 1 }), 258),
+    alt: b('Bạn nhỏ đứng trên bờ cỏ, cách xa mép nước, hô to và ném phao cho bạn đang ở dưới nước.', 'A child stands on the grass far from the water’s edge, shouts and tosses a ring to a friend in the water.')
   };
 
+  function vestCard(x, k, vi, en, kg) {
+    return '<rect x="' + x + '" y="14" width="118" height="206" rx="12" fill="' + PAPER + '" stroke="' + FRAME + '" stroke-width="2.5"/>' + vest(x + 59, 66, k, false) +
+      lbl(x + 59, 144, vi, en, { size: 21, fill: INK }) + lbl(x + 59, 204, kg, kg, { size: 21, fill: INK });
+  }
+  /* Three life vests, small to large, each with its weight range */
   var figVestLabels = {
     svg: S.card(
-      '<rect x="14" y="14" width="114" height="196" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>' +
-      lbl(71, 56, 'Cỡ S', 'Size S', { size: 21, fill: AMBER }) +
-      lbl(71, 118, '15–20 kg', '15–20 kg', { size: 21, fill: INK }) +
-      '<rect x="143" y="14" width="114" height="196" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.5"/>' +
-      lbl(200, 56, 'Cỡ M', 'Size M', { size: 21, fill: GREEN }) +
-      lbl(200, 118, '20–30 kg', '20–30 kg', { size: 21, fill: INK }) +
-      '<rect x="272" y="14" width="114" height="196" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>' +
-      lbl(329, 56, 'Cỡ L', 'Size L', { size: 21, fill: BLUE }) +
-      lbl(329, 118, '30–40 kg', '30–40 kg', { size: 21, fill: INK }), 226),
-    alt: b('Ba nhãn cỡ áo phao minh hoạ: cỡ S cho 15 đến 20 kg, cỡ M cho 20 đến 30 kg, cỡ L cho 30 đến 40 kg.', 'Three illustrative life-vest tags: Size S for 15-20 kg, Size M for 20-30 kg, Size L for 30-40 kg.')
+      vestCard(12, 0.62, 'Cỡ S', 'Size S', '15–20 kg') + vestCard(141, 0.78, 'Cỡ M', 'Size M', '20–30 kg') + vestCard(270, 0.94, 'Cỡ L', 'Size L', '30–40 kg'), 234),
+    alt: b('Ba áo phao: cỡ S từ 15 đến 20 kg, cỡ M từ 20 đến 30 kg, cỡ L từ 30 đến 40 kg.', 'Three life vests: size S for 15 to 20 kg, size M for 20 to 30 kg, size L for 30 to 40 kg.')
   };
 
+  /* Question a2: a child on the bank, back from the edge, with a phone at the ear */
   var figConnect = {
     svg: S.card(
-      '<rect x="14" y="14" width="176" height="198" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' +
-      lbl(102, 54, 'Gặp cháy', 'Fire', { size: 21, fill: RED }) +
-      lbl(102, 114, 'Gọi 114', 'Call 114', { size: 22, fill: INK }) +
-      lbl(102, 166, 'Báo người lớn', 'Tell adults', { size: 21, fill: SLATE }) +
-      '<rect x="210" y="14" width="176" height="198" rx="14" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      lbl(298, 54, 'Sự cố nước', 'Water hazard', { size: 21, fill: BLUE }) +
-      lbl(298, 114, '112, 114, 115', '112, 114, 115', { size: 21, fill: INK }) +
-      lbl(298, 166, 'Báo người lớn', 'Tell adults', { size: 21, fill: SLATE }), 228),
-    alt: b('So sánh ứng phó khẩn cấp: gặp cháy gọi 114, sự cố sông nước gọi 112, 114 hoặc 115, cả hai đều báo ngay người lớn.', 'Emergency comparison: fire calls 114; water emergency calls 112, 114 or 115; both alert adults first.')
+      shore(250, 116, 262) +
+      lbl(200, 44, 'Con đang gọi 114', 'You are calling 114', { size: 21, fill: INK }) +
+      person(96, 212, '#2563eb', { cls: 'obj-caller', k: 1.45, arms: 'M-9,-42 L-15,-24 M9,-42 L22,-46 L15,-58' }) +
+      '<rect class="obj-phone" x="112" y="112" width="12" height="25" rx="3" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>' +
+      '<path d="M134,112 q8,12 0,24 M144,106 q12,18 0,36" fill="none" stroke="' + SLATE + '" stroke-width="3" stroke-linecap="round"/>', 250),
+    alt: b('Bạn nhỏ đứng trên bờ cỏ, cách xa mép nước, áp điện thoại vào tai để gọi 114.', 'A child stands on the grass, away from the water’s edge, holding a phone to the ear to call 114.')
   };
 
-  /* Unique summary map layout for s4-drowning-safety: 2-column vertical split */
+  function cell(x, y, inner, vi, en) {
+    return '<rect x="' + x + '" y="' + y + '" width="180" height="156" rx="12" fill="' + PAPER + '" stroke="' + FRAME + '" stroke-width="2.5"/>' + inner + lbl(x + 90, y + 118, vi, en, { size: 21, fill: INK });
+  }
+  /* Summary: four small pictures, 2 x 2 */
   var figSummary = {
     svg: S.card(
-      '<rect x="14" y="14" width="178" height="258" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>' +
-      lbl(103, 50, 'PHÒNG TRÁNH', 'PREVENT', { size: 21, fill: GREEN }) +
-      lbl(103, 108, 'Có người lớn', 'Adult watches', { size: 21, fill: INK }) +
-      lbl(103, 168, 'Tránh ao sông', 'Skip rivers', { size: 21, fill: INK }) +
-      lbl(103, 228, 'Áo phao vừa', 'Fitted vest', { size: 21, fill: INK }) +
-      '<rect x="208" y="14" width="178" height="258" rx="14" fill="#eff6ff" stroke="#0284c7" stroke-width="3"/>' +
-      lbl(297, 50, 'NHẬN BIẾT', 'SPOT SIGNS', { size: 21, fill: BLUE }) +
-      lbl(297, 108, 'Đuối lặng lẽ', 'Silent risk', { size: 21, fill: INK }) +
-      lbl(297, 168, 'Không la hét', 'No shouting', { size: 21, fill: INK }) +
-      lbl(297, 228, 'Báo người lớn', 'Alert adults', { size: 21, fill: RED }), 288),
-    alt: b('Sơ đồ 2 cột an toàn nước: cột trái Phòng tránh gồm có người lớn, tránh ao sông, áo phao vừa; cột phải Nhận biết gồm đuối lặng lẽ, không la hét, báo người lớn.', 'Two-column water safety map: left Prevent (adult watching, skip rivers, fitted vest); right Spot signs (silent risk, no shouting, alert adults).')
+      cell(12, 14,
+        '<rect x="84" y="66" width="96" height="40" rx="6" fill="' + WATER + '" stroke="' + BLUE + '" stroke-width="2"/>' + person(54, 108, GREEN, { cls: 'obj-adult', k: 1.05 }) + swimmer(132, 76, { k: 0.95 }),
+        'Có người lớn', 'Adult nearby') +
+      cell(208, 14, flag(264, 24, 'ry'), 'Xem cờ báo', 'Check the flag') +
+      cell(12, 182, vest(102, 230, 0.84, false), 'Cài áo phao', 'Buckle the vest') +
+      cell(208, 182,
+        '<path d="M214,254 L318,254 Q328,264 322,276 L214,276 Z" fill="' + GRASS + '"/><path d="M326,262 Q350,256 382,262 L382,276 L324,276 Z" fill="' + WATER + '"/>' +
+        person(240, 270, '#2563eb', { cls: 'obj-rescuer', k: 1.05 }) + '<path d="M262,200 l16,-6 M264,212 l18,0 M262,224 l16,6" stroke="' + AMBER + '" stroke-width="4" stroke-linecap="round" fill="none"/>',
+        'Hô to trên bờ', 'Shout ashore'), 352),
+    alt: b('Bốn hình nhỏ: người lớn đứng trông bạn bơi, cờ đỏ–vàng, áo phao đã cài khoá, bạn nhỏ đứng trên bờ hô to.', 'Four small pictures: an adult watching a swimmer, a red-yellow flag, a buckled life vest, a child on the bank shouting.')
   };
 
   KL.registerLesson({
     id: 's4-drowning-safety',
-    version: 1,
+    version: 2,
     minutes: 22,
     summary: b(
       'Biết bơi rồi có chắc an toàn ở sông, ao không? Con chọn chỗ bơi và giúp bạn thế nào?',
@@ -160,7 +223,7 @@
       { vi: 'đuối nước', en: 'drowning', note: b('Tình trạng chìm trong nước gây khó thở, rất nguy hiểm.', 'Being submerged in water and unable to breathe.') },
       { vi: 'cứu hộ', en: 'lifeguard', note: b('Người được huấn luyện trông coi và cứu người gặp nạn dưới nước.', 'A trained person who watches swimmers and performs rescues.') },
       { vi: 'áo phao', en: 'life vest', note: b('Đồ bảo hộ nổi đúng cỡ theo cân nặng, có dây cài chắc.', 'A fitted flotation vest with secure straps matched to body weight.') },
-      { vi: 'cờ bãi biển', en: 'beach flag', note: b('Cờ báo vùng bơi an toàn hay sóng mạnh theo hệ cờ quốc tế ILS.', 'Flags showing patrolled swim zones or hazards under ILS rules.') },
+      { vi: 'cờ bãi biển', en: 'beach flag', note: b('Cờ báo vùng bơi có cứu hộ hay vùng sóng mạnh.', 'Flags showing the lifeguard zone or strong waves.') },
       { vi: 'tổng đài 112', en: 'hotline 112', note: b('Số khẩn cấp quốc gia tiếp nhận sự cố, tìm kiếm cứu nạn tại Việt Nam.', 'Vietnam national emergency number for rescue and urgent incidents.') }
     ],
     videos: [
@@ -217,8 +280,8 @@
             type: 'callout',
             kind: 'myth',
             text: b(
-              '“Biết bơi rồi thì không đuối nước.” Sai. Đáy sông ao dễ sụt hố sâu, dòng chảy xiết hoặc chuột rút vẫn làm người biết bơi gặp nạn.',
-              '“Knowing how to swim prevents drowning.” Wrong. Sudden drop-offs, strong currents or cramps can endanger swimmers too.'
+              '“Biết bơi rồi thì không đuối nước.” Sai. Người biết bơi vẫn gặp nạn khi mệt, bị chuột rút hoặc ở chỗ nước lạ.',
+              '“Swimmers cannot drown.” Wrong. Swimmers still get into trouble when tired, cramped or in unfamiliar water.'
             )
           },
           {
@@ -227,13 +290,13 @@
               id: 's4dr-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: b('Gia đình con ra sông chơi, nước trông êm và nông gần bờ. Điều gì làm chỗ đó vẫn nguy hiểm?', 'At a river that looks calm and shallow near shore, what still makes it risky?'),
+              prompt: b('Nước sông gần bờ êm và chỉ ngang gối. Các bạn rủ con lội ra chơi. Con trả lời sao?', 'River water near the bank is calm and knee-deep. Friends ask you to wade in. What do you say?'),
               options: [
-                opt('Đáy sông có thể sụt sâu bất ngờ và có dòng ngầm', 'The riverbed can drop suddenly with hidden currents', 'Đúng. Mặt nước êm không cho thấy độ sâu hay dòng chảy mạnh bên dưới.', 'Right. A calm surface hides sudden drop-offs and currents underneath.', true),
-                opt('Nước sông lạnh hơn nước ở bể bơi trong nhà', 'River water feels cooler than an indoor pool', 'Nhiệt độ chỉ là một yếu tố nhỏ; nguy cơ lớn nhất là hố sâu và dòng chảy ngầm.', 'Temperature is minor; sudden depth changes and currents are the main risk.'),
-                opt('Sông có nhiều cá nhỏ bơi sát mép cỏ ven bờ', 'Small fish swim near the grassy river edge', 'Cá nhỏ không gây đuối nước; đáy sụt hố sâu và dòng xiết mới nguy hiểm.', 'Small fish do not cause drowning; deep drop-offs and currents do.')
+                opt('Không, đáy có thể sụt sâu bất ngờ', 'No, the bed may drop suddenly', 'Đúng rồi. Mặt nước êm không cho biết đáy sâu bao nhiêu.', 'Right. A calm surface does not show how deep it is.', true),
+                opt('Được, vì nước chỉ ngang gối thôi', 'Yes, since it is only knee-deep', 'Đó chỉ là chỗ sát bờ. Bước tiếp theo có thể sâu quá đầu.', 'That is only right by the bank. The next step may be over your head.'),
+                opt('Được, nếu cả nhóm nắm tay nhau', 'Yes, if we all hold hands', 'Nắm tay không làm nước nông hơn. Cả nhóm vẫn có thể hụt chân.', 'Holding hands does not make the water shallower. The whole group can still lose its footing.')
               ],
-              explain: b('Sông, ao tự nhiên có đáy không đều, dễ sụt hố và có dòng chảy ngầm khó thấy từ trên bờ.', 'Natural rivers and ponds have uneven beds, sudden drop-offs and unseen currents.')
+              explain: b('Đáy sông không bằng phẳng, đứng trên bờ không nhìn thấy chỗ sâu. Con chỉ xuống nước ở nơi được phép, có người lớn trông.', 'A river bed is uneven and deep spots cannot be seen from the bank. Only enter water where it is allowed, with an adult watching.')
             }
           },
           {
@@ -241,15 +304,15 @@
             title: b('Nhận ra đuối nước và ứng cứu từ trên bờ', 'Spot drowning and help from shore'),
             items: [
               { svg: figSilent.svg, alt: figSilent.alt, text: b('Người đuối nước thường im lặng, không la hét hay vẫy tay được.', 'A drowning person is usually silent and cannot shout or wave.') },
-              { svg: figRescue.svg, alt: figRescue.alt, text: b('Đứng trên bờ: hô to, ném vật nổi, gọi 112, 114 hoặc 115.', 'Stay ashore: shout, toss a float, call 112, 114 or 115.') }
+              { svg: figRescue.svg, alt: figRescue.alt, text: b('Đứng xa mép nước: hô to, ném vật nổi, gọi 112, 114 hoặc 115.', 'Stay back from the edge: shout, toss a float, call 112, 114 or 115.') }
             ]
           },
           {
             type: 'callout',
             kind: 'warning',
             text: b(
-              'Năm 2021, thế giới có khoảng 300 000 người tử vong do đuối nước (WHO). Việt Nam: 4 019 người, 40% là trẻ dưới 14 tuổi (Bộ Y tế–WHO, 25/7/2025).',
-              'In 2021 about 300,000 people died from drowning worldwide (WHO). Vietnam: 4,019 deaths, 40% children under 14 (MoH–WHO, 25 July 2025).'
+              'Thấy bạn gặp nạn dưới nước, con không xuống cứu, kể cả khi biết bơi. Con đứng xa mép nước, hô to gọi người lớn.',
+              'If a friend is in trouble in water, never go in, even if you can swim. Stand back from the edge and shout for an adult.'
             )
           },
           {
@@ -258,13 +321,13 @@
               id: 's4dr-c2',
               type: 'mcq',
               kind: 'explain',
-              prompt: b('Vì sao người đang chới với đuối nước hiếm khi la hét hay giơ tay vẫy cầu cứu?', 'Why can a drowning person rarely shout or wave their arms for help?'),
+              prompt: b('An la hét té nước. Bình im lặng, miệng lúc chìm lúc nổi. Chi bơi đều. Báo cứu hộ xem ai ngay?', 'An shouts and splashes. Binh is silent, mouth dipping under. Chi swims steadily. Whom should the lifeguard check now?'),
               options: [
-                opt('Vì họ ngại làm phiền những người đang đứng trên bờ', 'Because they feel shy about bothering people ashore', 'Không phải do ngại; cơ thể phản xạ dồn hết sức để thở nên không nói được.', 'Not shyness; the body instinctively focuses all effort on breathing.'),
-                opt('Vì miệng chìm nổi gấp để thở và tay ấn mặt nước', 'Because breathing comes first; arms press down', 'Đúng. Phản xạ bản năng buộc tay ấn nước để nâng đầu thở, không kịp nói hay vẫy.', 'Right. Instinctive arms press down to keep the mouth up to breathe, leaving no breath to shout.', true),
-                opt('Vì tiếng gió ngoài trời luôn to hơn tiếng kêu cứu', 'Because outdoor wind is louder than any human voice', 'Kể cả trong bể kín gió, người đuối nước vẫn khó phát ra tiếng do miệng ngập nước.', 'Even in calm pools, a drowning person cannot shout while gasping for air.')
+                opt('Bạn An', 'An', 'An còn thở được để la hét. Con vẫn nhắc cứu hộ để ý An.', 'An still has breath to shout. Do tell the lifeguard to keep an eye on An too.'),
+                opt('Bạn Bình', 'Binh', 'Đúng rồi. Im lặng, miệng chìm nổi là dấu hiệu đuối nước.', 'Right. Silence with the mouth dipping under is a sign of drowning.', true),
+                opt('Bạn Chi', 'Chi', 'Chi bơi đều, đang thở bình thường.', 'Chi swims steadily and breathes normally.')
               ],
-              explain: b('Cơ thể ưu tiên thở trước nói; hai tay theo bản năng ấn ngang mặt nước nên không thể vẫy hay kêu to.', 'Breathing comes before speech; arms instinctively press sideways on water, preventing waving or shouting.')
+              explain: b('Người đuối nước phải dồn sức để thở nên thường không kêu được.', 'A drowning person needs all their effort to breathe, so usually cannot call out.')
             }
           }
         ]
@@ -288,26 +351,26 @@
             id: 's4dr-p1',
             type: 'mcq',
             kind: 'find-error',
-            prompt: b('Minh đeo phao tay bơm hơi rồi bảo: "Có phao này rồi nên ra chỗ sâu cũng yên tâm." Minh nhầm ở đâu?', 'Minh wears inflatable arm bands and says: "Now deep water is totally safe." What is his mistake?'),
-            figure: figVest,
+            prompt: b('Khi lên đò qua sông, Nam khoác áo phao nhưng không cài khoá vì thấy nóng, bảo: "Có chuyện mới cài." Nam nhầm ở đâu?', 'Boarding a river boat, Nam feels hot and leaves the life vest unbuckled, saying: "I will buckle it if needed." What is the mistake?'),
+            figure: figVestOpen,
             options: [
-              opt('Phao tay có thể xì hơi hoặc tuột, không thay áo phao', 'Arm bands can deflate or slip off, unlike a vest', 'Đúng. Phao bơm hơi là đồ chơi, dễ xì hơi hay tuột khỏi tay nên không dùng thay đồ cứu sinh.', 'Right. Inflatable toys can leak or slip off and are not lifesaving gear.', true),
-              opt('Phao tay quá nặng nên kéo người chìm xuống đáy bể', 'Arm bands are too heavy and pull swimmers down', 'Phao tay chứa khí nên nhẹ, nhưng nó dễ xì hơi, tuột tay và không giữ đầu nổi ổn định.', 'Arm bands are light, but they can deflate, slip off or fail to keep your head up.'),
-              opt('Phao tay chỉ dùng được khi trời có nắng ấm áp', 'Arm bands only work when the weather is sunny', 'Thời tiết không phải nguyên nhân; phao bơm hơi vốn không phải thiết bị cứu sinh đạt chuẩn.', 'Weather is not the issue; inflatable toys are never certified lifesaving gear.')
+              opt('Rơi xuống nước, áo không cài dễ tuột khỏi người', 'In water, an unbuckled vest slips right off you', 'Đúng. Khi ngã xuống nước bất ngờ không kịp cài khoá, áo hở sẽ tuột qua đầu và mất tác dụng giữ nổi.', 'Right. In a sudden fall there is no time to buckle, and a loose vest can slip off.', true),
+              opt('Áo phao không cài khoá sẽ thấm nước và nặng hơn', 'An unbuckled life vest soaks water and gets heavy', 'Vật liệu áo phao vẫn nổi, nhưng không cài khoá thì áo không ôm sát người để nâng đầu lên.', 'The foam still floats, yet without buckles the vest cannot stay snug around your chest.'),
+              opt('Chỉ cần ôm chặt áo phao trên tay là đã đủ nổi', 'Simply holding the vest tightly keeps you afloat', 'Khi sóng mạnh hoặc hoảng loạn rất dễ tuột tay; phải mặc đúng cỡ và cài đủ khoá trước khi đò chạy.', 'Waves or panic can pull a held vest away; wear it snugly buckled before departure.')
             ],
-            explain: b('Phao tay hay phao tròn bơm hơi chỉ là đồ chơi, dễ xì hơi hoặc tuột; cần áo phao đúng cỡ và người lớn trông.', 'Inflatable arm bands and rings are toys that can leak or slip; use a fitted life vest and adult supervision.')
+            explain: b('Áo phao chỉ phát huy tác dụng khi chọn đúng cỡ và cài chặt tất cả khoá ngay trước khi lên thuyền, đò.', 'A life vest only protects you when sized right and fully buckled before the boat moves.')
           },
           {
             id: 's4dr-p2',
             type: 'mcq',
             kind: 'explain',
-            prompt: b('Gia đình con ra bãi biển thấy cắm cờ đỏ đơn theo hệ cờ quốc tế ILS. Gia đình nên quyết định thế nào?', 'At a beach flying a single red ILS flag, what should your family decide?'),
+            prompt: b('Bãi biển có khu giữa hai cờ đỏ–vàng rất đông, khu không cờ thì vắng và êm. Cả nhà nên bơi ở đâu?', 'A beach is crowded between the red-yellow flags, but quiet and calm where there are none. Where should your family swim?'),
             options: [
-              opt('Xuống bơi bình thường vì biển có cắm cờ trang trí', 'Swim normally since the flag is just decoration', 'Cờ đỏ là biển báo nguy hiểm cao, không phải cờ trang trí.', 'A red flag is a high-hazard warning, not decoration.'),
-              opt('Không xuống bơi vì sóng lớn và dòng chảy rất mạnh', 'Stay out: rough surf and strong currents', 'Đúng. Theo hệ cờ ILS, cờ đỏ báo nguy hiểm cao (sóng lớn, dòng mạnh), không nên xuống nước.', 'Right. Under ILS rules, a red flag signals high hazard and discourages entering the water.', true),
-              opt('Chỉ trẻ em mặc áo phao mới được ra xa bờ chơi', 'Only children in vests may swim far from shore', 'Khi cờ đỏ cảnh báo nguy hiểm cao, mọi người đều nên ở trên bờ an toàn.', 'When a red flag warns of high hazard, everyone should stay safely ashore.')
+              opt('Khu vắng, nước đang êm hơn', 'The quiet, calmer area', 'Nước êm lúc này không có nghĩa là an toàn. Ở đó không có cứu hộ trông.', 'Calm now does not mean safe. No lifeguard watches there.'),
+              opt('Khu đông giữa hai lá cờ', 'The busy area between flags', 'Đúng rồi. Giữa hai cờ đỏ–vàng có cứu hộ trông.', 'Right. Lifeguards watch between the red-yellow flags.', true),
+              opt('Khu nào cũng được, có bố mẹ rồi', 'Either one, as parents are there', 'Bố mẹ vẫn cần trông con, và cả nhà vẫn nên bơi nơi có cứu hộ.', 'Parents must still watch you, and the family should still swim near lifeguards.')
             ],
-            explain: b('Theo hệ cờ ILS: cờ nửa đỏ nửa vàng báo vùng bơi có cứu hộ; cờ đỏ báo sóng mạnh nguy hiểm, nên ở trên bờ.', 'Under ILS flags: red-over-yellow marks lifeguard zones; red warns of high hazard, so stay ashore.')
+            explain: b('Cờ đỏ–vàng báo vùng có cứu hộ. Đông hơn nhưng có người trông và ứng cứu.', 'Red-yellow flags mark the lifeguard zone. It is busier, but trained people are watching.')
           },
           {
             id: 's4dr-p3',
@@ -321,35 +384,34 @@
             items: [
               { text: b('Đăng ký lớp học bơi có thầy cô hướng dẫn', 'Join swimming lessons with a trained coach'), bucket: 'do', feedback: b('Học bơi bài bản cùng người lớn giúp tăng kỹ năng an toàn dưới nước.', 'Proper swimming lessons with adults build vital water safety skills.') },
               { text: b('Rủ bạn tự ra hố nước công trình tắm mát', 'Sneak with friends to swim in a construction pit'), bucket: 'dont', feedback: b('Hố công trình có bờ dốc, đáy sâu và không có cứu hộ, cực kỳ nguy hiểm.', 'Construction pits have steep banks, deep water and no rescue support.') },
-              { text: b('Cài đủ khoá áo phao khi ngồi đò qua sông', 'Buckle all life-vest straps on a river boat'), bucket: 'do', feedback: b('Đi đò, thuyền phải mặc áo phao đúng cỡ và cài đủ khoá an toàn.', 'Always wear a properly buckled life vest on boats and ferries.') },
-              { text: b('Đùa nghịch đẩy bạn xuống bể bơi cho vui', 'Push a friend into the pool as a joke'), bucket: 'dont', feedback: b('Đẩy bạn bất ngờ dễ làm sặc nước hoặc va đầu vào thành bể.', 'Pushing can cause sudden water inhalation or a head injury on the pool edge.') }
+              { text: b('Đậy nắp chum, bể nước sau khi dùng', 'Cover water jars and tanks after use'), bucket: 'do', feedback: b('Em bé có thể ngã vào chum, bể không đậy.', 'A small child can fall into an open jar or tank.') },
+              { text: b('Với tay vớt quả bóng rơi xuống ao', 'Reach out for a ball that fell in a pond'), bucket: 'dont', feedback: b('Với tay dễ trượt ngã. Con gọi người lớn, bóng mất cũng không sao.', 'You could slip in. Call an adult; losing a ball is fine.') }
             ],
-            explain: b('Luôn tuân thủ quy định an toàn, mặc áo phao khi đi thuyền và không chơi gần hố sâu hay xô đẩy quanh bể.', 'Follow water safety rules, wear life vests on boats, and never play near deep pits or push near pools.')
+            explain: b('Việc nên làm có người lớn hướng dẫn hoặc che chỗ nước lại. Việc không nên làm đưa con tới gần chỗ dễ ngã xuống nước.', 'Safe actions have an adult guiding or keep water covered. Unsafe actions bring you close to places where you could fall in.')
           },
           {
             id: 's4dr-p4',
             type: 'mcq',
             kind: 'what-if',
-            prompt: b('Ở bể bơi, con thấy một bạn nhỏ đầu chìm rồi nổi liên tục, mắt mở to nhưng không hề kêu la. Con nên làm gì?', 'At the pool, a child bobs up and down with wide eyes and makes no sound. What should you do?'),
-            figure: figSilent,
+            prompt: b('Gia đình con đang bơi ở bể ngoài trời thì trời bỗng nổi gió lớn, có sấm chớp và mưa rào. Con nên làm gì?', 'Your family is at an outdoor pool when strong wind, thunder and rain suddenly start. What should you do?'),
             options: [
-              opt('Bỏ qua vì nếu gặp nạn bạn ấy đã hét to lên rồi', 'Ignore it because someone in trouble would shout', 'Sai lầm rất hay gặp: người đang đuối nước thường không thể kêu cứu.', 'Common mistake: a drowning person usually cannot shout for help.'),
-              opt('Đứng xem thêm hai phút xem bạn có tự bơi vào không', 'Watch for two minutes to see if they swim back', 'Người đuối nước chỉ chới với khoảng 20–60 giây trước khi chìm; không được chờ.', 'A drowning person may struggle for only 20–60 seconds; never wait.'),
-              opt('Báo ngay nhân viên cứu hộ và người lớn gần nhất', 'Alert the lifeguard and nearest adult now', 'Đúng. Đó là dấu hiệu đuối nước lặng lẽ, cần gọi cứu hộ và người lớn ngay lập tức.', 'Right. Those are signs of silent drowning; alert the lifeguard and adults at once.', true)
+              opt('Bơi thêm ít phút vì nước bể không sâu lắm', 'Keep swimming briefly since the pool is shallow', 'Khi có sấm chớp, ở dưới nước ngoài trời rất nguy hiểm dù bể nông hay sâu.', 'During thunder and lightning, staying in outdoor water is dangerous at any depth.'),
+              opt('Đứng sát mép nước cầm ô che mưa chờ tạnh', 'Stand right by the water holding an umbrella', 'Mép bể trơn và không che chắn được sét; cần rời hẳn khu bể vào trong nhà.', 'Pool decks get slippery and offer no lightning shelter; move indoors away from water.'),
+              opt('Lên bờ ngay cùng người lớn vào nơi trú kín', 'Leave the water with adults for indoor shelter', 'Đúng. Khi có giông sét, mọi người cần rời nước ngay cùng người lớn vào nơi trú an toàn.', 'Right. During storms, leave the water immediately with adults for safe indoor shelter.', true)
             ],
-            explain: b('Đuối nước thường diễn ra lặng lẽ trong 20–60 giây, nên thấy dấu hiệu chới với phải báo cứu hộ ngay.', 'Drowning is often silent and lasts 20–60 seconds, so alert lifeguards immediately.')
+            explain: b('Khi trời nổi giông, sấm chớp, phải lên bờ ngay cùng người lớn và vào nơi trú kín an toàn.', 'When thunder or storms arrive, exit the water right away with adults and move indoors.')
           },
           {
             id: 's4dr-p5',
             type: 'mcq',
             kind: 'find-error',
-            prompt: b('Thấy bạn trượt chân xuống mương sâu, Hùng định nhảy ùm xuống kéo bạn lên. Hùng làm vậy sai ở đâu?', 'A friend slips into a deep canal and Hung plans to jump in to pull them out. Why is that wrong?'),
+            prompt: b('Thấy bạn trượt chân xuống mương sâu, Hùng định nhảy ùm xuống kéo bạn lên. Hùng làm vậy sai ở đâu?', 'A friend slips into a deep canal and Hung plans to jump in to pull the friend out. What is wrong with this?'),
             options: [
-              opt('Người hoảng loạn dễ bám ghì làm cả hai cùng chìm', 'A panicking swimmer can pull the rescuer down too', 'Đúng. Khi chưa được huấn luyện cứu đuối, nhảy xuống rất dễ bị người hoảng loạn ghì chìm theo.', 'Right. Without rescue training, jumping in risks both people being pulled under.', true),
-              opt('Hùng chưa kịp cởi giày thể thao trước khi nhảy xuống', 'Hung has not taken off his sneakers before jumping', 'Dù cởi giày, trẻ em chưa qua huấn luyện vẫn tuyệt đối không nhảy xuống cứu người.', 'Even barefoot, untrained children must never jump in to rescue someone.'),
-              opt('Nước mương đục nên làm bẩn hết quần áo đi học', 'Canal water is muddy and will stain school clothes', 'Vấn đề không phải bẩn quần áo mà là nguy hiểm tính mạng cho cả hai người.', 'Muddy clothes do not matter; the real danger is both people drowning.')
+              opt('Bạn hoảng loạn có thể kéo Hùng chìm theo', 'A panicking friend can pull Hung under', 'Đúng rồi. Hùng phải ở trên bờ, hô to gọi người lớn và ném vật nổi.', 'Right. Hung must stay ashore, shout for adults and toss something that floats.', true),
+              opt('Hùng phải ném can nhựa rồi mới nhảy xuống', 'Hung should toss a jug before jumping in', 'Ném vật nổi là đúng, nhưng sau đó vẫn không được nhảy xuống.', 'Tossing a float is right, but jumping in afterwards is still wrong.'),
+              opt('Hùng nên mặc áo phao rồi hãy nhảy xuống', 'Hung should put on a life vest, then jump', 'Có áo phao, trẻ em vẫn không xuống nước cứu người.', 'Even in a life vest, a child never enters the water to rescue.')
             ],
-            explain: b('Không tự nhảy xuống nước cứu người; hãy đứng chắc trên bờ hô to, ném vật nổi và gọi 112, 114 hoặc 115.', 'Never jump in to rescue; stay safely ashore, shout, throw a float, and call 112, 114 or 115.')
+            explain: b('Trẻ em không xuống nước cứu người. Con đứng xa mép nước, hô to gọi người lớn, ném vật nổi và gọi 112, 114 hoặc 115.', 'Children never enter the water to rescue. Stand back from the edge, shout for an adult, toss a float and call 112, 114 or 115.')
           }
         ]
       },
@@ -360,43 +422,43 @@
             id: 's4dr-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: b('Giả sử nhãn áo phao ghi cỡ S (15–20 kg), M (20–30 kg), L (30–40 kg). Con nặng 34 kg, em nặng 24 kg. Chọn cặp áo nào?', 'Suppose vest tags read S (15–20 kg), M (20–30 kg), L (30–40 kg). You weigh 34 kg and your sibling weighs 24 kg. Which pair fits?'),
+            prompt: b('Giả sử áo phao có ba cỡ như hình. Con nặng 34 kg, em nặng 24 kg. Chọn cặp áo nào?', 'Suppose life vests come in the three sizes shown. You weigh 34 kg and your sibling weighs 24 kg. Which pair fits?'),
             figure: figVestLabels,
             options: [
-              opt('Con mặc cỡ M, em mặc cỡ S cho gọn nhẹ', 'You wear M and your sibling wears S to stay light', 'Cả hai áo đều chật so với cân nặng, sẽ không đủ sức nâng nổi an toàn.', 'Both vests are too small for your weights and will not float you safely.'),
-              opt('Cả hai cùng mặc cỡ L để dùng chung được lâu', 'Both wear size L so the vests last longer', 'Áo cỡ L quá rộng với em 24 kg, xuống nước dễ tuột qua đầu rất nguy hiểm.', 'Size L is too loose for a 24 kg child and can slip over their head in water.'),
-              opt('Con mặc cỡ L, em mặc cỡ M rồi cài chặt khoá', 'You wear L and your sibling wears M, buckled snug', 'Đúng. 34 kg thuộc 30–40 kg (cỡ L) và 24 kg thuộc 20–30 kg (cỡ M), cài chặt khoá.', 'Right. 34 kg fits 30–40 kg (L) and 24 kg fits 20–30 kg (M), buckled snugly.', true)
+              opt('Con cỡ M, em cỡ S', 'You M, sibling S', 'Cả hai áo đều nhỏ so với cân nặng.', 'Both vests are too small for your weights.'),
+              opt('Con cỡ L, em cỡ L', 'You L, sibling L', 'Cỡ L quá rộng với em 24 kg, dễ tuột.', 'Size L is too loose for 24 kg and can slip off.'),
+              opt('Con cỡ L, em cỡ M', 'You L, sibling M', 'Đúng rồi. 34 kg thuộc cỡ L, 24 kg thuộc cỡ M. Nhớ cài đủ khoá.', 'Right. 34 kg is size L and 24 kg is size M. Buckle every strap.', true)
             ],
-            explain: b('Chọn đúng cỡ áo phao theo cân nặng thực tế (34 kg → L, 24 kg → M) giúp áo ôm vừa, không tuột khi xuống nước.', 'Matching each vest to actual weight (34 kg → L, 24 kg → M) keeps it snug and safe.')
+            explain: b('Áo chọn theo cân nặng: 34 kg nằm giữa 30 và 40, 24 kg nằm giữa 20 và 30.', 'Choose a vest by weight: 34 kg is between 30 and 40, and 24 kg is between 20 and 30.')
           },
           {
             id: 's4dr-a2',
             type: 'mcq',
             kind: 'connect',
             figure: figConnect,
-            prompt: b('Ở bài Phòng tránh hoả hoạn, con nhớ số 114 khi có cháy. Khi gặp sự cố đuối nước trên sông, con báo người lớn và gọi số nào?', 'In Fire Safety you learned 114 for fires. For a river drowning emergency, after alerting adults, which numbers reach rescue help?'),
+            prompt: b('Như ở bài Phòng tránh hoả hoạn, con gọi 114, lần này báo có bạn bị đuối nước. Con nói điều gì trước tiên?', 'As in Fire Safety, you call 114, this time because a friend is drowning. What do you say first?'),
             options: [
-              opt('112 (số chung), 114 (cứu nạn) hoặc 115 (cấp cứu)', '112 (general), 114 (rescue), or 115 (medical)', 'Đúng. Tổng đài 112 (Nghị định 200/2025/NĐ-CP) liên thông với 114 và 115, hoạt động miễn phí 24/7.', 'Right. Hotline 112 connects with 114 and 115 and operates free 24/7.', true),
-              opt('Chỉ gọi số 113 vì mọi việc đều gọi một số đó', 'Only call 113 because one number handles everything', '113 là công an trật tự; với sự cố cứu nạn sông nước và cấp cứu, gọi 112, 114 hoặc 115.', '113 is general police; for water rescue and medical aid, call 112, 114 or 115.'),
-              opt('Không cần gọi số nào, chỉ chờ người đi qua giúp', 'Do not call any number; just wait for passers-by', 'Mỗi giây đều quý; phải vừa hô to gọi người lớn quanh đó vừa gọi số khẩn cấp ngay.', 'Every second counts; shout for nearby adults and dial emergency numbers right away.')
+              opt('Nơi xảy ra và có mấy người gặp nạn', 'The place and how many are in danger', 'Đúng rồi. Đội cứu nạn biết phải tới đâu và giúp mấy người.', 'Right. Rescuers then know where to go and how many people to help.', true),
+              opt('Tên con, tuổi con và lớp con đang học', 'Your name, your age and your class', 'Người trực có thể hỏi tên con sau. Họ cần biết phải tới đâu trước.', 'They may ask your name later. First they need to know where to go.'),
+              opt('Vì sao bạn lại ra chỗ nước sâu đó chơi', 'Why your friend went to the deep water', 'Chuyện đó kể sau. Lúc này cần người tới cứu thật nhanh.', 'That can wait. Right now help must come fast.')
             ],
-            explain: b('Giống ứng phó cháy nổ, gặp sự cố nước con bình tĩnh báo người lớn và gọi 112, 114 hoặc 115.', 'Just like fire emergencies, alert adults and dial 112, 114 or 115 for water incidents.')
+            explain: b('Con hô gọi người lớn trước. Nếu con là người gọi điện, nói rõ nơi xảy ra, số người gặp nạn và nghe hướng dẫn.', 'Shout for an adult first. If you make the call, say where it is and how many need help, then follow instructions.')
           },
           {
             id: 's4dr-a3',
             type: 'open',
             kind: 'real-world',
-            prompt: b('Ở bể bơi, một người lớn ngồi trên ghế nhưng cúi xem điện thoại suốt lúc trẻ đang bơi. Vì sao trông như vậy chưa an toàn, và cần thay đổi điều gì?', 'At a pool, an adult sits nearby but keeps looking at a phone while children swim. Why is that unsafe, and what should change?'),
+            prompt: b('Trẻ đang bơi, người lớn trông trẻ lại cúi xem điện thoại. Vì sao như vậy chưa an toàn? Cần thay đổi điều gì?', 'Children are swimming, but the adult in charge keeps looking at a phone. Why is that unsafe? What should change?'),
             points: [
-              b('Đuối nước thường diễn ra lặng lẽ trong 20–60 giây, cúi xem điện thoại dễ không kịp thấy.', 'Drowning is often silent and takes 20–60 seconds, so a distracted adult can miss it.'),
-              b('Theo WHO, giám sát an toàn phải gần trẻ, liên tục và tập trung nhìn mặt nước.', 'Under WHO guidance, safe supervision is close, continuous and focused on the water.'),
-              b('Người lớn cần cất điện thoại hoặc nhờ người lớn khác biết bơi thay phiên trông trực tiếp.', 'The adult should put the phone away or hand direct watching to another swimming adult.')
+              b('Đuối nước thường lặng lẽ và rất nhanh, cúi xem điện thoại dễ không kịp thấy.', 'Drowning is often silent and very fast, so a distracted adult can miss it.'),
+              b('Người trông phải ở gần, nhìn trẻ liên tục.', 'The adult must stay close and keep watching.'),
+              b('Người lớn cất điện thoại, hoặc nhờ người lớn khác biết bơi trông thay.', 'The adult puts the phone away, or asks another adult who can swim to take over.')
             ],
             model: b(
-              'Trông trẻ mà cúi xem điện thoại chưa an toàn vì đuối nước diễn ra rất lặng lẽ chỉ trong 20–60 giây. Người lớn cần cất điện thoại, đứng gần và nhìn liên tục vào trẻ đang bơi, hoặc bàn giao rõ cho người lớn khác trông thay.',
-              'Watching while looking at a phone is unsafe because drowning can happen silently in 20–60 seconds. The adult must put the phone away, stay close and keep constant eyes on swimmers, or hand supervision clearly to another adult.'
+              'Trông trẻ mà cúi xem điện thoại thì chưa an toàn, vì đuối nước diễn ra lặng lẽ và rất nhanh. Người lớn cần cất điện thoại, đứng gần và nhìn trẻ liên tục, hoặc nhờ người lớn khác trông thay.',
+              'Watching while looking at a phone is unsafe because drowning is silent and very fast. The adult must put the phone away, stay close and keep watching, or ask another adult to take over.'
             ),
-            explain: b('Chỉ ngồi gần là chưa đủ: giám sát chủ động đòi hỏi gần trẻ, liên tục và không bị điện thoại hay việc khác làm phân tâm.', 'Simply sitting nearby is not enough: active supervision requires staying close, watching continuously, and avoiding phone distractions.')
+            explain: b('Ngồi gần thôi chưa đủ, mắt phải nhìn trẻ suốt lúc trẻ ở dưới nước.', 'Sitting nearby is not enough; eyes must stay on the children the whole time they are in the water.')
           }
         ],
         mission: b(
@@ -407,10 +469,10 @@
       review: {
         cards: [
           { id: 's4dr-r1', front: b('Khi nào con mới được xuống bơi?', 'When is it safe for you to swim?'), back: b('Ở nơi được phép bơi, có cứu hộ hoặc người lớn biết bơi trông.', 'Where swimming is allowed, with lifeguards or a swimming adult watching.') },
-          { id: 's4dr-r2', front: b('Cờ nửa đỏ nửa vàng và cờ đỏ trên bãi biển (hệ ILS) báo gì?', 'What do red-over-yellow and red ILS beach flags mean?'), back: b('Cờ đỏ–vàng: vùng bơi có cứu hộ; cờ đỏ: sóng dòng mạnh, nguy hiểm.', 'Red-yellow: lifeguard swim zone; red: high hazard, stay out.') },
-          { id: 's4dr-r3', front: b('Vì sao phao tay bơm hơi không thay được áo phao?', 'Why can inflatable arm bands not replace a life vest?'), back: b('Phao bơm hơi là đồ chơi, dễ xì hơi hoặc tuột; áo phao đúng cân nặng mới an toàn.', 'Inflatables are toys that can leak or slip; a weight-fitted life vest is safer.') },
+          { id: 's4dr-r2', front: b('Cờ nửa đỏ nửa vàng và cờ đỏ trên bãi biển báo gì?', 'What do red-over-yellow and red beach flags mean?'), back: b('Cờ đỏ–vàng: vùng bơi có cứu hộ; cờ đỏ: sóng mạnh, không xuống nước.', 'Red-yellow: lifeguard swim zone; red: strong waves, stay out of the water.') },
+          { id: 's4dr-r3', front: b('Vì sao áo phao cần cài đủ khoá và phao đồ chơi không thay được áo phao?', 'Why must a life vest be buckled and why are toy floats no substitute?'), back: b('Áo phao không cài dễ tuột; phao đồ chơi dễ xì hơi, không phải đồ cứu sinh.', 'An unbuckled vest slips off; toy floats can leak and are not lifesaving gear.') },
           { id: 's4dr-r4', front: b('Người đang đuối nước trông như thế nào?', 'What does a drowning person usually look like?'), back: b('Thường im lặng, miệng chìm nổi gấp, tay ấn mặt nước, không kêu hay vẫy.', 'Usually quiet, mouth bobbing, arms pressing water, unable to shout or wave.') },
-          { id: 's4dr-r5', front: b('Thấy bạn chới với dưới nước, con làm gì và không làm gì?', 'What do you do—and never do—if a friend struggles in water?'), back: b('Hô to gọi người lớn, ném vật nổi, gọi 112, 114 hoặc 115; không tự nhảy xuống.', 'Shout for adults, toss a float, call 112, 114 or 115; never jump in.') }
+          { id: 's4dr-r5', front: b('Thấy bạn chới với dưới nước, con làm gì và không làm gì?', 'What do you do—and never do—if a friend struggles in water?'), back: b('Đứng xa mép nước, hô to gọi người lớn, ném vật nổi, gọi 112, 114 hoặc 115; không xuống nước.', 'Stand back from the edge, shout for adults, toss a float, call 112, 114 or 115; never go into the water.') }
         ]
       }
     }
