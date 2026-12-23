@@ -1,96 +1,127 @@
 /* [Gemini] Lô LO-1 — Toán 8 tập hai, Chương VIII Bài 30–32 (KNTT). Tự soạn 100%. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t, card = root.KL.svg.card;
+  var card = root.KL.svg.card;
+  function BI(x, y, vi, en, opts) {
+    opts = opts || {};
+    var fs = opts.size || 21;
+    var enFs = Math.max(18, opts.enSize || 18);
+    var gap = Math.ceil(fs * 1.2);
+    var anchor = opts.anchor || 'middle';
+    var fill = opts.fill || '#1e293b';
+    var w = opts.weight ? ' font-weight="' + opts.weight + '"' : '';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '"' + w + ' fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '"' + w + ' fill="' + fill + '">' + en + '</text>' +
+      '</g>';
+  }
+  function N(x, y, txt, opts) {
+    opts = opts || {};
+    var fs = opts.size || 21;
+    var anchor = opts.anchor || 'middle';
+    var fill = opts.fill || '#1e293b';
+    var w = opts.weight ? ' font-weight="' + opts.weight + '"' : '';
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '"' + w + ' fill="' + fill + '">' + txt + '</text>';
+  }
 
-  /* 1. Hook figure: 10 numbered cards 1–10 with multiples of 3 highlighted */
+  /* 1. Hook figure: 10 cards numbered 1–10, all alike (the picture must not show the answer) */
   var picHook = (function () {
-    var body = '';
+    var body = '<rect x="24" y="14" width="352" height="148" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>';
     for (var i = 1; i <= 10; i++) {
       var col = (i - 1) % 5, row = Math.floor((i - 1) / 5);
-      var x = 42 + col * 66, y = 26 + row * 68;
-      var ok = i % 3 === 0;
-      body += '<rect x="' + x + '" y="' + y + '" width="52" height="52" rx="10" fill="' + (ok ? '#dcfce7' : '#ffffff') + '" stroke="' + (ok ? '#15803d' : '#94a3b8') + '" stroke-width="' + (ok ? 3 : 2) + '"/>';
-      body += T(x + 26, y + 33, String(i), String(i), { size: 20, weight: 700, fill: ok ? '#14532d' : '#334155' });
+      var x = 42 + col * 66, y = 24 + row * 66;
+      body += '<rect class="hook-card" x="' + x + '" y="' + y + '" width="52" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>';
+      body += N(x + 26, y + 34, String(i), { weight: 700, fill: '#334155' });
     }
-    body += T(200, 184, 'Rút 1 thẻ từ 1 đến 10', 'Draw 1 card from 1 to 10', { size: 18, weight: 700, fill: '#1e293b' });
+    body += BI(200, 192, 'Rút 1 thẻ từ 1 đến 10', 'Draw 1 card from 1 to 10', { size: 21, weight: 700, fill: '#1e293b' });
+    return card(body, 232);
+  })();
+
+  /* 2. Why chain 1: Possible vs favourable outcomes (5 cards 1–5, event: < 3 => 1, 2) */
+  var picOutcomes = (function () {
+    var body = '';
+    for (var i = 1; i <= 5; i++) {
+      var x = 35 + (i - 1) * 68;
+      var ok = i < 3;
+      body += '<rect x="' + x + '" y="26" width="56" height="60" rx="10" fill="' + (ok ? '#dbeafe' : '#ffffff') + '" stroke="' + (ok ? '#1d4ed8' : '#cbd5e1') + '" stroke-width="' + (ok ? 3 : 2) + '"/>';
+      body += '<circle cx="' + (x + 12) + '" cy="38" r="3" fill="' + (ok ? '#1d4ed8' : '#cbd5e1') + '"/>';
+      body += N(x + 28, 66, String(i), { size: 22, weight: 700, fill: ok ? '#1e3a8a' : '#475569' });
+    }
+    body += BI(200, 122, '5 kết quả có thể (1–5)', '5 possible outcomes (1–5)', { size: 21, weight: 700, fill: '#334155' });
+    body += BI(200, 182, '2 thuận lợi (< 3): 1, 2', '2 favourable (< 3): 1, 2', { size: 21, weight: 700, fill: '#1d4ed8' });
     return card(body, 224);
   })();
 
-  /* 2. Why chain 1: Possible vs favourable outcomes (die 1–6, event: even) */
-  var picOutcomes = (function () {
-    var body = '';
-    for (var i = 1; i <= 6; i++) {
-      var x = 28 + (i - 1) * 58;
-      var ok = i % 2 === 0;
-      body += '<rect x="' + x + '" y="36" width="46" height="46" rx="9" fill="' + (ok ? '#dbeafe' : '#ffffff') + '" stroke="' + (ok ? '#1d4ed8' : '#cbd5e1') + '" stroke-width="' + (ok ? 3 : 2) + '"/>';
-      body += T(x + 23, 66, String(i), String(i), { size: 20, weight: 700, fill: ok ? '#1e3a8a' : '#475569' });
-    }
-    body += T(200, 124, '6 kết quả có thể', '6 possible outcomes', { size: 19, weight: 700, fill: '#334155' });
-    body += T(200, 178, '3 kết quả thuận lợi: 2, 4, 6', '3 favourable: 2, 4, 6', { size: 19, weight: 700, fill: '#1d4ed8' });
-    return card(body, 220);
-  })();
-
-  /* 3. Why chain 2: Ratio probability P(E) = fav / total */
+  /* 3. Why chain 2: Ratio probability P(E) = fav / total (2 : 5 = 2/5 = 0,4) */
   var picRatio = card(
-    '<rect x="28" y="20" width="344" height="86" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 56, 'P(E) = Thuận lợi : Tổng số', 'P(E) = Favourable : Total', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    '<rect x="54" y="122" width="292" height="78" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
-    T(200, 156, '3 : 6 = 1/2 = 0,5', '3 : 6 = 1/2 = 0.5', { size: 21, weight: 800, fill: '#14532d' }),
-    218
+    '<rect x="20" y="16" width="360" height="86" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
+    BI(200, 50, 'P(E) = Thuận lợi : Tổng số', 'P(E) = Favourable : Total', { size: 21, weight: 700, fill: '#1e3a8a' }) +
+    '<rect x="40" y="118" width="320" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
+    BI(200, 152, '2 : 5 = 2/5 = 0,4', '2 : 5 = 2/5 = 0.4', { size: 22, weight: 800, fill: '#14532d' }),
+    220
   );
 
-  /* 4. Why chain 3: Experimental probability k / n converges to P(E) */
+  /* 4. Why chain 3: k / n swings, then settles near P(E) = 0,4. Height scale: 125 px = 1, so y = 154 − 125 · (k/n) */
   var picExp = card(
     '<line x1="56" y1="154" x2="366" y2="154" stroke="#64748b" stroke-width="2"/>' +
-    '<line x1="56" y1="32" x2="56" y2="154" stroke="#64748b" stroke-width="2"/>' +
-    '<line x1="56" y1="92" x2="366" y2="92" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="7 5"/>' +
-    '<polyline points="72,56 130,126 196,76 266,98 348,91" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="72" cy="56" r="5" fill="#c2410c"/><circle cx="196" cy="76" r="5" fill="#c2410c"/><circle cx="348" cy="91" r="5" fill="#c2410c"/>' +
-    T(324, 56, 'P(E) = 0,5', 'P(E) = 0.5', { size: 18, weight: 700, fill: '#1d4ed8' }) +
-    T(210, 186, 'Số lần thử n tăng ⇒ k/n gần P(E)', 'As n grows ⇒ k/n nears P(E)', { size: 18, weight: 700, fill: '#9a3412' }),
-    224
+    '<line x1="56" y1="26" x2="56" y2="154" stroke="#64748b" stroke-width="2"/>' +
+    '<line class="theory-line" x1="56" y1="104" x2="366" y2="104" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+    '<polyline class="exp-curve" points="72,64 130,132 196,86 266,112 348,103" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="72" cy="64" r="5" fill="#c2410c"/><circle cx="196" cy="86" r="5" fill="#c2410c"/><circle cx="348" cy="103" r="5" fill="#c2410c"/>' +
+    BI(304, 48, 'P(E) = 0,4', 'P(E) = 0.4', { size: 21, weight: 700, fill: '#1d4ed8' }) +
+    N(28, 42, 'k/n', { weight: 700, fill: '#9a3412' }) +
+    N(382, 160, 'n', { weight: 700, fill: '#475569' }) +
+    BI(208, 186, 'n lớn: k/n thường gần P(E)', 'Large n: k/n is usually near P(E)', { size: 21, weight: 700, fill: '#9a3412' }),
+    228
   );
 
   /* 5. Summary map */
   var picSummary = card(
-    '<rect x="74" y="14" width="252" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 44, 'Xác suất của biến cố', 'Probability of an event', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    '<path d="M200 68 V88 M104 88 H296 M104 88 V106 M296 88 V106" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
-    '<rect x="14" y="106" width="180" height="106" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
-    T(104, 140, 'Đồng khả năng', 'Equally likely', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    T(104, 188, 'P(E) = m / n', 'P(E) = m / n', { size: 19, weight: 700, fill: '#1d4ed8' }) +
-    '<rect x="206" y="106" width="180" height="106" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>' +
-    T(296, 140, 'Thực nghiệm', 'Experimental', { size: 18, weight: 700, fill: '#9a3412' }) +
-    T(296, 188, 'k / n ≈ P(E)', 'k / n ≈ P(E)', { size: 19, weight: 700, fill: '#c2410c' }),
-    228
+    '<rect x="44" y="12" width="312" height="66" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
+    BI(200, 38, 'Xác suất của biến cố', 'Probability of an event', { size: 21, weight: 700, fill: '#1e3a8a' }) +
+    '<path d="M200 78 V96 M102 96 H298 M102 96 V112 M298 96 V112" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
+    '<rect x="10" y="112" width="184" height="114" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
+    BI(102, 144, 'Đồng khả năng', 'Equally likely', { size: 21, weight: 700, fill: '#1e3a8a' }) +
+    N(102, 208, 'P(E) = m / n', { size: 21, weight: 700, fill: '#1d4ed8' }) +
+    '<rect x="206" y="112" width="184" height="114" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>' +
+    BI(298, 144, 'Thực nghiệm', 'Experimental', { size: 21, weight: 700, fill: '#9a3412' }) +
+    N(298, 208, 'k / n ≈ P(E)', { size: 21, weight: 700, fill: '#c2410c' }),
+    240
   );
 
-  /* 6. Connect figure linking Grade 7 (1/k) to Grade 8 (m/n) */
-  var picConnect = card(
-    '<rect x="16" y="16" width="368" height="114" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 48, 'Lớp 7: 1 kết quả trong n', 'Grade 7: 1 of n outcomes', { size: 19, weight: 700, fill: '#1d4ed8' }) +
-    T(200, 102, 'P = 1 / n (vd: 1 / 6)', 'P = 1 / n (e.g. 1 / 6)', { size: 19, weight: 700, fill: '#334155' }) +
-    '<path d="M200 132 V160 M193 151 L200 160 L207 151" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
-    '<rect x="16" y="164" width="368" height="118" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    T(200, 198, 'Lớp 8: m kết quả thuận lợi', 'Grade 8: m favourable', { size: 19, weight: 700, fill: '#047857' }) +
-    T(200, 252, 'P(E) = m / n (vd: 3 / 6)', 'P(E) = m / n (e.g. 3 / 6)', { size: 19, weight: 700, fill: '#065f46' }),
-    298
-  );
+  /* 6. Connect figure (m8pr-p1): the six faces of a die from grade 7, none highlighted */
+  var picDieFaces = (function () {
+    var spots = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    var body = '';
+    for (var i = 1; i <= 6; i++) {
+      var x = 19 + (i - 1) * 62, y = 24;
+      body += '<rect class="die-face" x="' + x + '" y="' + y + '" width="52" height="52" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>';
+      spots[i].forEach(function (k) {
+        body += '<circle class="die-pip" cx="' + (x + 12 + (k % 3) * 14) + '" cy="' + (y + 12 + Math.floor(k / 3) * 14) + '" r="5" fill="#1e293b"/>';
+      });
+    }
+    body += BI(200, 108, 'Sáu mặt của xúc xắc cân đối', 'The six faces of a fair die', { size: 21, weight: 700, fill: '#1e293b' });
+    return card(body, 148);
+  })();
 
-  /* 7. Practice uneven bag figure (find-error) */
+  /* 7. Practice box figure (find-error): 5 green tokens and 2 yellow tokens */
   var picBag = card(
-    '<rect x="30" y="24" width="340" height="96" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>' +
-    '<circle cx="90" cy="72" r="22" fill="#dc2626"/><circle cx="150" cy="72" r="22" fill="#dc2626"/>' +
-    '<circle cx="210" cy="72" r="22" fill="#dc2626"/><circle cx="270" cy="72" r="22" fill="#dc2626"/>' +
-    '<circle cx="330" cy="72" r="22" fill="#2563eb"/>' +
-    T(200, 158, '4 bi đỏ và 1 bi xanh', '4 red and 1 blue', { size: 19, weight: 700, fill: '#1e293b' }),
-    200
+    '<rect x="20" y="22" width="360" height="104" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>' +
+    '<path d="M20,44 H380" stroke="#cbd5e1" stroke-width="2"/>' +
+    '<circle class="tok-g" cx="56" cy="84" r="20" fill="#16a34a" stroke="#14532d" stroke-width="2"/>' +
+    '<circle class="tok-g" cx="104" cy="84" r="20" fill="#16a34a" stroke="#14532d" stroke-width="2"/>' +
+    '<circle class="tok-g" cx="152" cy="84" r="20" fill="#16a34a" stroke="#14532d" stroke-width="2"/>' +
+    '<circle class="tok-g" cx="200" cy="84" r="20" fill="#16a34a" stroke="#14532d" stroke-width="2"/>' +
+    '<circle class="tok-g" cx="248" cy="84" r="20" fill="#16a34a" stroke="#14532d" stroke-width="2"/>' +
+    '<circle class="tok-y" cx="296" cy="84" r="20" fill="#facc15" stroke="#a16207" stroke-width="2"/>' +
+    '<circle class="tok-y" cx="344" cy="84" r="20" fill="#facc15" stroke="#a16207" stroke-width="2"/>' +
+    BI(200, 162, '5 thẻ xanh lá và 2 thẻ vàng', '5 green and 2 yellow tokens', { size: 21, weight: 700, fill: '#1e293b' }),
+    204
   );
 
   root.KL.registerLesson({
     id: 'm8-probability',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
       vi: 'Vì sao cùng rút một thẻ số hay kiểm tra sản phẩm, ta vẫn tính và ước lượng được khả năng xảy ra?',
@@ -130,8 +161,8 @@
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Mười thẻ số từ 1 đến 10, trong đó ba thẻ 3, 6, 9 được tô màu xanh lá.',
-            en: 'Ten cards numbered 1 to 10 with 3, 6, and 9 highlighted in green.'
+            vi: 'Mười thẻ số từ 1 đến 10 giống nhau.',
+            en: 'Ten identical cards numbered 1 to 10.'
           }
         },
         options: [
@@ -153,9 +184,9 @@
         widget: 'm8-probability/trial-lab',
         tasks: [
           { id: 't-list', text: { vi: 'Đổi biến cố để xem các số thuận lợi đổi theo.', en: 'Switch the event to see favourable outcomes change.' }, auto: true },
-          { id: 't-ratio', text: { vi: 'Đổi sang vòng quay 8 phần hoặc 10 thẻ số.', en: 'Switch to the 8-sector spinner or 10 cards.' }, auto: true },
+          { id: 't-ratio', text: { vi: 'Đổi sang xúc xắc 6 mặt hoặc vòng quay 8 phần.', en: 'Switch to the 6-sided die or 8-sector spinner.' }, auto: true },
           { id: 't-run20', text: { vi: 'Chạy thử 20 lần và so sánh k/n với P(E).', en: 'Run 20 trials and compare k/n with P(E).' }, auto: true },
-          { id: 't-run200', text: { vi: 'Chạy thử 200 lần để xem k/n tiến gần P(E).', en: 'Run 200 trials to see k/n move closer to P(E).' }, auto: true }
+          { id: 't-run200', text: { vi: 'Chạy thử 200 lần rồi so k/n với lúc chạy 20 lần.', en: 'Run 200 trials, then compare k/n with the 20-trial run.' }, auto: true }
         ]
       },
       why: {
@@ -165,17 +196,17 @@
             items: [
               {
                 text: { vi: 'Liệt kê mọi kết quả có thể, rồi đếm các kết quả thuận lợi cho biến cố E.', en: 'List all possible outcomes, then count those favourable to event E.' },
-                alt: { vi: 'Sáu mặt xúc xắc từ 1 đến 6, tô đậm ba số chẵn 2, 4, 6.', en: 'Six die faces 1 to 6 with even numbers 2, 4, 6 highlighted.' },
+                alt: { vi: 'Năm thẻ số từ 1 đến 5, tô đậm hai thẻ nhỏ hơn 3 là 1 và 2.', en: 'Five cards numbered 1 to 5 with cards under 3 (1 and 2) highlighted.' },
                 svg: picOutcomes
               },
               {
                 text: { vi: 'Khi các kết quả đồng khả năng, P(E) bằng số kết quả thuận lợi chia tổng số kết quả có thể.', en: 'When outcomes are equally likely, P(E) is favourable outcomes divided by total possible outcomes.' },
-                alt: { vi: 'Công thức P(E) bằng số kết quả thuận lợi chia tổng số kết quả, ví dụ 3 chia 6 bằng 1/2.', en: 'Formula P(E) equals favourable over total, example 3 divided by 6 equals 1/2.' },
+                alt: { vi: 'Công thức P(E) bằng số kết quả thuận lợi chia tổng số kết quả, ví dụ 2 chia 5 bằng 0,4.', en: 'Formula P(E) equals favourable over total, example 2 divided by 5 equals 0.4.' },
                 svg: picRatio
               },
               {
-                text: { vi: 'Sau n lần thử có k lần xảy ra E, xác suất thực nghiệm k/n tiến gần P(E) khi n lớn.', en: 'After n trials with k hits of E, experimental probability k/n nears P(E) as n grows.' },
-                alt: { vi: 'Đồ thị tỉ số k/n dao động và tiến dần về đường P(E) bằng 0,5 khi n tăng.', en: 'Graph of k/n fluctuating and converging toward P(E) = 0.5 as n increases.' },
+                text: { vi: 'Thử n lần, E xảy ra k lần: xác suất thực nghiệm là k/n. Khi n lớn, k/n thường gần P(E).', en: 'E happens k times in n trials: the experimental probability is k/n. For large n, k/n is usually near P(E).' },
+                alt: { vi: 'Đồ thị minh hoạ: k/n lên xuống nhiều khi n nhỏ, khi n lớn thì ở gần đường P(E) = 0,4.', en: 'Sketch graph: k/n swings widely for small n and stays near the line P(E) = 0.4 for large n.' },
                 svg: picExp
               }
             ]
@@ -184,8 +215,8 @@
             type: 'callout',
             kind: 'myth',
             text: {
-              vi: '**Có 2 màu bi nên xác suất rút mỗi màu luôn là 1/2.** Sai. Công thức tỉ số chỉ đúng khi mọi kết quả có thể đều đồng khả năng.',
-              en: '**Two ball colours mean each has probability 1/2.** Wrong. The ratio rule requires every single outcome to be equally likely.'
+              vi: '**Có 4 màu bi nên xác suất rút mỗi màu luôn là 1/4.** Sai. Công thức tỉ số chỉ đúng khi mọi kết quả có thể đều đồng khả năng.',
+              en: '**Four ball colours mean each has probability 1/4.** Wrong. The ratio rule requires every single outcome to be equally likely.'
             }
           },
           {
@@ -202,27 +233,21 @@
               id: 'm8pr-chk1',
               type: 'mcq',
               kind: 'explain',
-              prompt: {
-                vi: 'Điều kiện bắt buộc để tính P(E) bằng tỉ số số kết quả thuận lợi trên tổng số kết quả có thể là gì?',
-                en: 'What condition is required to compute P(E) as favourable outcomes divided by total outcomes?'
-              },
-              explain: {
-                vi: 'Mọi kết quả có thể của phép thử phải có cùng khả năng xảy ra (đồng khả năng).',
-                en: 'Every possible outcome of the experiment must be equally likely.'
-              },
+              prompt: { vi: 'Vòng quay có nửa vòng đỏ, một phần tư xanh, một phần tư vàng. Muốn tính xác suất bằng cách đếm phần, con cần làm gì trước?', en: 'A spinner is half red, one quarter blue and one quarter yellow. To find probabilities by counting sectors, what must you do first?' },
+              explain: { vi: 'Công thức đếm chỉ dùng khi các phần đồng khả năng. Kẻ đôi nửa đỏ thì có 4 phần bằng nhau: đỏ 2 phần, xanh 1 phần, vàng 1 phần. Khi đó mới lấy số phần chia cho 4.', en: 'Counting works only when the sectors are equally likely. Split the red half in two: 4 equal sectors, 2 red, 1 blue, 1 yellow. Only then divide by 4.' },
               options: [
                 {
-                  text: { vi: 'Các kết quả có thể đều đồng khả năng', en: 'All possible outcomes are equally likely' },
-                  feedback: { vi: 'Chính xác. Nếu các kết quả không đồng khả năng thì không thể chia đều bằng tỉ số đơn giản.', en: 'Spot on. Without equal likelihood, simple counting ratios fail.' },
+                  text: { vi: 'Kẻ lại thành 4 phần bằng nhau', en: 'Redraw it as 4 equal sectors' },
+                  feedback: { vi: 'Đúng. Bốn phần bằng nhau thì đồng khả năng: đỏ 2 phần, xanh 1 phần, vàng 1 phần.', en: 'Right. Four equal sectors are equally likely: 2 red, 1 blue, 1 yellow.' },
                   correct: true
                 },
                 {
-                  text: { vi: 'Số lần thử nghiệm phải lớn hơn 100', en: 'The number of trials must exceed 100' },
-                  feedback: { vi: 'Số lần thử lớn là điều kiện của xác suất thực nghiệm, không phải xác suất lí thuyết.', en: 'Many trials apply to experimental estimates, not theoretical ratio probability.' }
+                  text: { vi: 'Đếm 3 màu là 3 kết quả', en: 'Count 3 colours as 3 outcomes' },
+                  feedback: { vi: 'Phần đỏ rộng gấp đôi mỗi phần kia, nên ba màu không đồng khả năng.', en: 'The red part is twice as wide as each of the others, so the three colours are not equally likely.' }
                 },
                 {
-                  text: { vi: 'Tổng số kết quả phải là một số chẵn', en: 'The total number of outcomes must be even' },
-                  feedback: { vi: 'Tổng số kết quả có thể là bất kì số tự nhiên dương nào, chẵn hay lẻ đều được.', en: 'Total outcomes can be any positive integer, odd or even.' }
+                  text: { vi: 'Quay thật nhiều lần rồi đếm', en: 'Spin many times, then count' },
+                  feedback: { vi: 'Cách đó cho xác suất thực nghiệm. Đề hỏi cách tính bằng đếm phần.', en: 'That gives an experimental probability. The question asks about counting sectors.' }
                 }
               ]
             }
@@ -238,9 +263,9 @@
           }
         },
         keyPoints: [
-          { text: { vi: 'Liệt kê đủ kết quả có thể rồi đếm kết quả thuận lợi.', en: 'List all possible outcomes, then count favourable ones.' }, svg: picOutcomes, alt: { vi: 'Sáu mặt xúc xắc tô đậm ba kết quả thuận lợi 2, 4, 6.', en: 'Six die faces highlighting favourable outcomes 2, 4, 6.' } },
+          { text: { vi: 'Liệt kê đủ kết quả có thể rồi đếm kết quả thuận lợi.', en: 'List all possible outcomes, then count favourable ones.' }, svg: picOutcomes, alt: { vi: 'Năm thẻ số tô đậm hai kết quả thuận lợi 1 và 2.', en: 'Five cards highlighting favourable outcomes 1 and 2.' } },
           { text: { vi: 'Đồng khả năng: P(E) = số thuận lợi : tổng số kết quả.', en: 'Equally likely: P(E) = favourable : total outcomes.' }, svg: picRatio, alt: { vi: 'Công thức P(E) bằng số thuận lợi chia tổng số kết quả.', en: 'Formula P(E) equals favourable divided by total.' } },
-          { text: { vi: 'Sau n lần thử có k lần xảy ra: xác suất thực nghiệm k/n.', en: 'In n trials with k hits: experimental probability is k/n.' }, svg: picExp, alt: { vi: 'Đồ thị tỉ số thực nghiệm k/n tiến dần về P(E) khi n tăng.', en: 'Graph of k/n approaching P(E) as n increases.' } }
+          { text: { vi: 'Sau n lần thử có k lần xảy ra: xác suất thực nghiệm k/n.', en: 'In n trials with k hits: experimental probability is k/n.' }, svg: picExp, alt: { vi: 'Đồ thị minh hoạ: khi n lớn, k/n ở gần đường P(E).', en: 'Sketch graph: for large n, k/n stays near the line P(E).' } }
         ],
         links: [
           {
@@ -258,34 +283,25 @@
             id: 'm8pr-p1',
             type: 'mcq',
             kind: 'connect',
-            prompt: {
-              vi: 'Từ bài lớp 7, mỗi mặt xúc xắc cân đối có xác suất 1/6. Vậy xác suất gieo được số chấm lớn hơn 4 là bao nhiêu?',
-              en: 'From grade 7, each face of a fair die has probability 1/6. What is the probability of rolling a number greater than 4?'
-            },
+            prompt: { vi: 'Từ bài lớp 7, mỗi mặt xúc xắc cân đối có xác suất 1/6. Vậy xác suất gieo được số chấm lớn hơn 4 là bao nhiêu?', en: 'From grade 7, each face of a fair die has probability 1/6. What is the probability of rolling a number greater than 4?' },
             figure: {
-              svg: picConnect,
-              alt: {
-                vi: 'Sơ đồ nối công thức lớp 7 P = 1/n sang công thức lớp 8 P(E) = m/n.',
-                en: 'Diagram connecting grade 7 formula P = 1/n to grade 8 formula P(E) = m/n.'
-              }
+              svg: picDieFaces,
+              alt: { vi: 'Sáu mặt xúc xắc từ 1 đến 6 chấm.', en: 'The six faces of a die, 1 to 6 dots.' }
             },
-            explain: {
-              vi: 'Có 2 kết quả thuận lợi (5 và 6) trong 6 kết quả đồng khả năng, nên P(E) = 2 : 6 = 1/3.',
-              en: 'There are 2 favourable outcomes (5 and 6) out of 6 equally likely ones, so P(E) = 2 : 6 = 1/3.'
-            },
+            explain: { vi: 'Có 2 kết quả thuận lợi (5 và 6) trong 6 kết quả đồng khả năng, nên P(E) = 2 : 6 = 1/3.', en: 'There are 2 favourable outcomes (5 and 6) out of 6 equally likely ones, so P(E) = 2 : 6 = 1/3.' },
             options: [
               {
                 text: { vi: '1/3', en: '1/3' },
-                feedback: { vi: 'Chuẩn rồi: 2 mặt thuận lợi (5, 6) trên 6 mặt nên 2/6 rút gọn thành 1/3.', en: 'Exactly: 2 favourable faces (5, 6) out of 6 simplifies to 1/3.' },
+                feedback: { vi: 'Đúng. Có 2 mặt thuận lợi (5 và 6) trong 6 mặt, 2/6 rút gọn thành 1/3.', en: 'Right. 2 favourable faces (5 and 6) out of 6, and 2/6 simplifies to 1/3.' },
                 correct: true
               },
               {
-                text: { vi: '1/2', en: '1/2' },
-                feedback: { vi: '1/2 là 3/6, tức là bạn đã tính nhầm cả mặt 4 vào nhóm lớn hơn 4.', en: '1/2 is 3/6, which mistakenly includes 4 as greater than 4.' }
+                text: { vi: '2/3', en: '2/3' },
+                feedback: { vi: '2/3 là xác suất của số chấm không lớn hơn 4 (1, 2, 3, 4).', en: '2/3 is the probability of a number not greater than 4 (1, 2, 3, 4).' }
               },
               {
                 text: { vi: '1/6', en: '1/6' },
-                feedback: { vi: '1/6 chỉ là xác suất của một mặt duy nhất, còn lớn hơn 4 có tới hai mặt.', en: '1/6 is for one face only, while greater than 4 has two faces.' }
+                feedback: { vi: '1/6 chỉ là xác suất của một mặt, còn lớn hơn 4 có hai mặt.', en: '1/6 is for one face only, while two faces are greater than 4.' }
               }
             ]
           },
@@ -293,34 +309,25 @@
             id: 'm8pr-p2',
             type: 'mcq',
             kind: 'find-error',
-            prompt: {
-              vi: 'Trong túi có 4 bi đỏ và 1 bi xanh cùng kích thước. An nói: "Chỉ có hai màu nên xác suất rút được bi xanh là 1/2". An sai ở đâu?',
-              en: 'A bag holds 4 identical red balls and 1 blue ball. An says: "Two colours mean probability 1/2 for blue." What is An’s mistake?'
-            },
+            prompt: { vi: 'Hộp có 5 thẻ xanh lá và 2 thẻ vàng cùng kích thước. Bình tính xác suất rút ngẫu nhiên được thẻ vàng là 2/5. Bình sai ở đâu?', en: 'A box holds 5 green tokens and 2 yellow tokens of the same size. Binh says the probability of drawing yellow at random is 2/5. What is the mistake?' },
             figure: {
               svg: picBag,
-              alt: {
-                vi: 'Năm viên bi kích thước như nhau gồm 4 viên đỏ và 1 viên xanh.',
-                en: 'Five identical balls: 4 red and 1 blue.'
-              }
+              alt: { vi: 'Hộp có bảy thẻ tròn cùng kích thước: 5 thẻ xanh lá và 2 thẻ vàng.', en: 'A box with seven round tokens of the same size: 5 green and 2 yellow.' }
             },
-            explain: {
-              vi: '5 viên bi mới đồng khả năng, không phải 2 màu. Bi xanh chỉ chiếm 1 trong 5 viên nên xác suất là 1/5.',
-              en: 'The 5 individual balls are equally likely, not the 2 colours. Blue is 1 of 5, so P = 1/5.'
-            },
+            explain: { vi: 'Có 5 + 2 = 7 thẻ đồng khả năng, trong đó 2 thẻ vàng, nên xác suất là 2/7. Số 2/5 chỉ so thẻ vàng với thẻ xanh.', en: 'There are 5 + 2 = 7 equally likely tokens and 2 are yellow, so the probability is 2/7. The number 2/5 only compares yellow with green.' },
             options: [
               {
-                text: { vi: 'Hai màu không đồng khả năng; đúng là 1/5', en: 'The two colours are not equally likely; P = 1/5' },
-                feedback: { vi: 'Rất tinh mắt: phải đếm theo 5 viên bi đồng khả năng, ra 1/5.', en: 'Sharp catch: count the 5 equally likely balls, giving 1/5.' },
+                text: { vi: 'Chia cho số thẻ xanh thay vì tổng số thẻ', en: 'Divided by the green tokens, not by all tokens' },
+                feedback: { vi: 'Đúng. Trong hộp có 5 + 2 = 7 thẻ, nên xác suất là 2/7.', en: 'Right. The box has 5 + 2 = 7 tokens, so the probability is 2/7.' },
                 correct: true
               },
               {
-                text: { vi: 'An chia nhầm thứ tự; đúng phải là 1/4', en: 'An divided in the wrong order; it should be 1/4' },
-                feedback: { vi: 'Mẫu số phải là tổng số bi trong túi (4 + 1 = 5), không phải số bi đỏ.', en: 'The denominator must be total balls (4 + 1 = 5), not red balls.' }
+                text: { vi: 'Chưa rút thử nhiều lần để có tỉ số đúng', en: 'Did not run enough trials to get the true ratio' },
+                feedback: { vi: 'Biết rõ số thẻ mỗi màu thì tính được ngay, không cần rút thử.', en: 'You know how many tokens of each colour there are, so you can calculate it without any trials.' }
               },
               {
-                text: { vi: 'An chưa rút thử đủ nhiều lần để tính P(E)', en: 'An did not run enough trials to compute P(E)' },
-                feedback: { vi: 'Biết rõ 4 bi đỏ và 1 bi xanh giống nhau nên tính trực tiếp được xác suất lí thuyết 1/5.', en: 'Knowing the exact identical balls lets us find theoretical probability 1/5 directly.' }
+                text: { vi: 'Phải chia đều khả năng cho hai màu trong hộp', en: 'Should split the chance evenly between the two colours' },
+                feedback: { vi: 'Hai màu có số thẻ khác nhau nên không đồng khả năng. Từng thẻ mới đồng khả năng.', en: 'The colours have different numbers of tokens, so they are not equally likely. The single tokens are.' }
               }
             ]
           },
@@ -328,27 +335,21 @@
             id: 'm8pr-p3',
             type: 'mcq',
             kind: 'compute',
-            prompt: {
-              vi: 'Chọn ngẫu nhiên 1 thẻ từ 8 thẻ đánh số 1 đến 8. Xác suất chọn được thẻ ghi số nguyên tố là bao nhiêu?',
-              en: 'Draw 1 card at random from 8 cards numbered 1 to 8. What is the probability of drawing a prime number?'
-            },
-            explain: {
-              vi: 'Các số nguyên tố từ 1 đến 8 là 2, 3, 5, 7 (4 số). Vậy P(E) = 4 : 8 = 1/2.',
-              en: 'The primes from 1 to 8 are 2, 3, 5, 7 (4 numbers). Thus P(E) = 4 : 8 = 1/2.'
-            },
+            prompt: { vi: 'Chọn ngẫu nhiên 1 thẻ từ 12 thẻ đánh số 1 đến 12. Xác suất chọn được thẻ ghi ước của 12 là bao nhiêu?', en: 'Draw 1 card at random from 12 cards numbered 1 to 12. What is the probability of drawing a divisor of 12?' },
+            explain: { vi: 'Các ước của 12 là 1, 2, 3, 4, 6, 12 (6 số). Vậy xác suất là 6 : 12 = 1/2.', en: 'The divisors of 12 are 1, 2, 3, 4, 6, 12 (6 numbers). So the probability is 6 : 12 = 1/2.' },
             options: [
               {
                 text: { vi: '1/2', en: '1/2' },
-                feedback: { vi: 'Chính xác: bốn số nguyên tố 2, 3, 5, 7 trên 8 thẻ cho 4/8 = 1/2.', en: 'Correct: four primes (2, 3, 5, 7) out of 8 give 4/8 = 1/2.' },
+                feedback: { vi: 'Đúng. Các ước của 12 là 1, 2, 3, 4, 6, 12: có 6 thẻ trong 12 thẻ.', en: 'Right. The divisors of 12 are 1, 2, 3, 4, 6 and 12: 6 cards out of 12.' },
                 correct: true
               },
               {
-                text: { vi: '5/8', en: '5/8' },
-                feedback: { vi: 'Số 1 không phải số nguyên tố nên chỉ có 4 số thuận lợi, không phải 5.', en: '1 is not prime, so there are 4 favourable cards, not 5.' }
+                text: { vi: '1/3', en: '1/3' },
+                feedback: { vi: 'Con chỉ đếm 2, 3, 4, 6. Số 1 và chính số 12 cũng là ước của 12.', en: 'You counted only 2, 3, 4 and 6. The numbers 1 and 12 are divisors of 12 too.' }
               },
               {
-                text: { vi: '3/8', en: '3/8' },
-                feedback: { vi: 'Đừng quên số 2 cũng là số nguyên tố chẵn duy nhất.', en: 'Do not forget that 2 is also a prime number.' }
+                text: { vi: '5/12', en: '5/12' },
+                feedback: { vi: 'Con còn thiếu một thẻ. Hãy thử chia 12 cho từng số từ 1 đến 12.', en: 'You are missing one card. Try dividing 12 by each number from 1 to 12.' }
               }
             ]
           },
@@ -356,27 +357,21 @@
             id: 'm8pr-p4',
             type: 'mcq',
             kind: 'what-if',
-            prompt: {
-              vi: 'Một lớp gieo đồng xu cân đối 20 lần thấy 13 lần sấp. Nếu tiếp tục gieo lên 2 000 lần, xác suất thực nghiệm của mặt sấp nhiều khả năng sẽ đổi thế nào?',
-              en: 'A class tosses a fair coin 20 times and gets 13 tails. If they continue to 2,000 tosses, how will the experimental probability of tails likely behave?'
-            },
-            explain: {
-              vi: 'Khi số lần thử tăng rất lớn, xác suất thực nghiệm k/n tiến dần gần xác suất lí thuyết 0,5.',
-              en: 'As the number of trials grows very large, experimental probability k/n tends to get closer to 0.5.'
-            },
+            prompt: { vi: 'Gieo một đồng xu cân đối 20 lần được 13 lần sấp. Gieo tiếp 20 lần nữa, dự đoán nào hợp lí nhất về số lần sấp trong 20 lần sau?', en: 'A fair coin is tossed 20 times and gives 13 tails. It is tossed 20 more times. What is the best prediction for tails in the next 20?' },
+            explain: { vi: 'Mỗi lần gieo, khả năng ra sấp vẫn là 1/2, nên 20 lần sau có khoảng 10 lần sấp. Tính cả 40 lần thì khoảng 23/40 = 0,575, đã gần 0,5 hơn 13/20 = 0,65 dù không hề bù.', en: 'Each toss still has a 1/2 chance of tails, so expect about 10 in the next 20. Over all 40 that is about 23/40 = 0.575, already closer to 0.5 than 13/20 = 0.65 with no evening out.' },
             options: [
               {
-                text: { vi: 'Tiến gần về 0,5 hơn so với 0,65', en: 'Move closer to 0.5 than 0.65' },
-                feedback: { vi: 'Đúng hướng: số lần thử càng lớn, tỉ số thực nghiệm càng ổn định quanh 0,5.', en: 'Right on track: more trials stabilize the ratio near 0.5.' },
+                text: { vi: 'Khoảng 10 lần', en: 'About 10 times' },
+                feedback: { vi: 'Đúng. Đồng xu vẫn cân đối, nên dự đoán 20 · 1/2 = 10 lần.', en: 'Right. The coin is still fair, so predict 20 · 1/2 = 10.' },
                 correct: true
               },
               {
-                text: { vi: 'Giữ nguyên đúng bằng 0,65 mãi mãi', en: 'Stay fixed at exactly 0.65 forever' },
-                feedback: { vi: '20 lần còn quá ít nên 13/20 = 0,65 chịu nhiều dao động ngẫu nhiên.', en: '20 trials is small, so 13/20 = 0.65 has high random fluctuation.' }
+                text: { vi: 'Khoảng 13 lần', en: 'About 13 times' },
+                feedback: { vi: '13/20 chỉ là kết quả của 20 lần đầu. Đồng xu cân đối không ưu tiên mặt sấp.', en: '13/20 is just what the first 20 tosses gave. A fair coin does not favour tails.' }
               },
               {
-                text: { vi: 'Chắc chắn bằng đúng 1 000 / 2 000 = 0,5', en: 'Equal exactly 1,000 / 2,000 = 0.5 for sure' },
-                feedback: { vi: 'Tỉ số tiến gần 0,5 nhưng không bắt buộc ra đúng chẵn 1 000 lần sấp.', en: 'The ratio approaches 0.5, yet it does not guarantee exactly 1,000 tails.' }
+                text: { vi: 'Khoảng 7 lần', en: 'About 7 times' },
+                feedback: { vi: 'Con muốn bù để đủ 20 lần sấp trong 40 lần. Đồng xu không nhớ kết quả cũ nên không bù.', en: 'You want to make up for it and reach 20 tails in 40. The coin does not remember, so it does not even things out.' }
               }
             ]
           },
@@ -384,27 +379,21 @@
             id: 'm8pr-p5',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Trong 50 lần rút thăm có hoàn lại, màu vàng xuất hiện 12 lần. Xác suất thực nghiệm của biến cố rút được màu vàng là bao nhiêu?',
-              en: 'In 50 draws with replacement, yellow appears 12 times. What is the experimental probability of drawing yellow?'
-            },
-            explain: {
-              vi: 'Xác suất thực nghiệm bằng số lần xảy ra chia tổng số lần thử: 12 : 50 = 6/25 = 0,24.',
-              en: 'Experimental probability is hits divided by total trials: 12 : 50 = 6/25 = 0.24.'
-            },
+            prompt: { vi: 'Túi có 1 bi vàng và 3 bi đỏ cùng cỡ. Rút có hoàn lại 50 lần, bi vàng ra 12 lần. Xác suất thực nghiệm rút được bi vàng là bao nhiêu?', en: 'A bag has 1 yellow and 3 red balls of the same size. In 50 draws with replacement, yellow comes up 12 times. What is the experimental probability of yellow?' },
+            explain: { vi: 'Xác suất thực nghiệm = 12 : 50 = 0,24. Số này gần với 1 : 4 = 0,25 nhưng không bắt buộc bằng.', en: 'Experimental probability = 12 : 50 = 0.24. It is close to 1 : 4 = 0.25 but does not have to equal it.' },
             options: [
               {
-                text: { vi: '0,24 (tức 6/25)', en: '0.24 (or 6/25)' },
-                feedback: { vi: 'Tốt lắm: 12 : 50 rút gọn còn 6/25, viết thập phân là 0,24.', en: 'Nicely done: 12 : 50 simplifies to 6/25, or 0.24.' },
+                text: { vi: '0,24', en: '0.24' },
+                feedback: { vi: 'Đúng. Lấy số lần ra bi vàng chia cho số lần rút: 12 : 50 = 0,24.', en: 'Right. Divide the yellow results by the number of draws: 12 : 50 = 0.24.' },
                 correct: true
               },
               {
-                text: { vi: '0,12 (tức 3/25)', en: '0.12 (or 3/25)' },
-                feedback: { vi: '0,12 là chia cho 100, trong khi ở đây chỉ thực hiện 50 lần rút.', en: '0.12 divides by 100, whereas only 50 draws were made.' }
+                text: { vi: '0,12', en: '0.12' },
+                feedback: { vi: 'Con lấy 12 : 100. Ở đây chỉ rút 50 lần.', en: 'You did 12 : 100. There were only 50 draws.' }
               },
               {
-                text: { vi: '0,38 (tức 19/50)', en: '0.38 (or 19/50)' },
-                feedback: { vi: '38/50 là phần không phải màu vàng (50 − 12 = 38), không phải màu vàng.', en: '38/50 is the non-yellow share (50 − 12 = 38), not yellow.' }
+                text: { vi: '0,25', en: '0.25' },
+                feedback: { vi: '0,25 = 1 : 4 là xác suất tính từ số bi trong túi. Đề hỏi xác suất thực nghiệm, tính từ kết quả rút.', en: '0.25 = 1 : 4 comes from the balls in the bag. The question asks for the experimental probability, from the actual draws.' }
               }
             ]
           }
@@ -421,8 +410,8 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Một xưởng kiểm tra ngẫu nhiên 200 bóng đèn LED và thấy 6 bóng lỗi. Dựa vào xác suất thực nghiệm, ước lượng trong lô 5 000 bóng có khoảng bao nhiêu bóng lỗi?',
-              en: 'A workshop inspects 200 random LED bulbs and finds 6 defective. Using experimental probability, estimate how many defective bulbs are in a batch of 5,000.'
+              vi: 'Giả sử một xưởng kiểm tra ngẫu nhiên 200 bóng đèn LED và thấy 6 bóng lỗi. Ước lượng trong lô 5 000 bóng có khoảng bao nhiêu bóng lỗi?',
+              en: 'Suppose a workshop inspects 200 random LED bulbs and finds 6 defective. Estimate how many defective bulbs are in a batch of 5,000.'
             },
             explain: {
               vi: 'Xác suất thực nghiệm bóng lỗi là 6 : 200 = 0,03. Trong 5 000 bóng có khoảng 5 000 · 0,03 = 150 bóng lỗi.',
@@ -449,8 +438,8 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Theo bảng theo dõi 1 000 trẻ sơ sinh tại một bệnh viện sản, có 512 bé trai. Xác suất thực nghiệm để một ca sinh là bé gái xấp xỉ bao nhiêu?',
-              en: 'Among 1,000 newborns recorded at a maternity hospital, 512 are boys. What is the experimental probability that a birth is a girl?'
+              vi: 'Giả sử theo bảng theo dõi 1 000 trẻ sơ sinh tại một bệnh viện sản, có 512 bé trai. Xác suất thực nghiệm để một ca sinh là bé gái là bao nhiêu?',
+              en: 'Suppose a maternity hospital records 1,000 newborns, of whom 512 are boys. What is the experimental probability that a birth is a girl?'
             },
             explain: {
               vi: 'Số bé gái là 1 000 − 512 = 488. Xác suất thực nghiệm là 488 : 1 000 = 0,488.',
@@ -467,7 +456,7 @@
                 feedback: { vi: '0,512 là xác suất thực nghiệm của bé trai, đề hỏi bé gái.', en: '0.512 is the experimental probability for boys, not girls.' }
               },
               {
-                text: { vi: '0,5', en: '0.5' },
+                text: { vi: '0,500', en: '0.500' },
                 feedback: { vi: 'Đề yêu cầu tính theo số liệu thực nghiệm 1 000 ca, không lấy ước lượng 1/2.', en: 'Use the recorded data out of 1,000 births rather than assuming 1/2.' }
               }
             ]
@@ -481,16 +470,16 @@
               en: 'Why should a factory test a sample of 500 items instead of just 10 to estimate the batch defect rate?'
             },
             explain: {
-              vi: 'Mẫu càng lớn thì xác suất thực nghiệm k/n càng ổn định và gần xác suất thật hơn.',
-              en: 'A larger sample makes experimental probability k/n more stable and closer to the true rate.'
+              vi: 'Mẫu lớn thì xác suất thực nghiệm k/n thường ổn định hơn và gần xác suất thật hơn.',
+              en: 'With a larger sample, k/n is usually more stable and closer to the true rate.'
             },
             model: {
-              vi: 'Vì khi số lần thử n càng lớn, xác suất thực nghiệm k/n càng ổn định và tiến gần xác suất thật của lô hàng; mẫu 10 sản phẩm quá nhỏ nên dễ sai lệch mạnh do ngẫu nhiên.',
-              en: 'As the sample size n grows, experimental probability k/n stabilizes closer to the true batch rate; a sample of 10 is too small and swings heavily by chance.'
+              vi: 'Khi số lần thử n lớn, xác suất thực nghiệm k/n thường ổn định và gần xác suất thật của lô hàng hơn. Mẫu 10 sản phẩm quá nhỏ: chỉ thêm 1 sản phẩm lỗi là tỉ lệ đã tăng 10%.',
+              en: 'When n is large, k/n is usually more stable and closer to the true rate of the batch. A sample of 10 is too small: just 1 more defective item raises the rate by 10%.'
             },
             points: [
-              { vi: 'Số lần thử lớn giúp k/n gần xác suất thật hơn', en: 'Larger n brings k/n closer to true probability' },
-              { vi: 'Mẫu nhỏ 10 sản phẩm dễ bị sai lệch ngẫu nhiên', en: 'A sample of 10 fluctuates strongly by chance' }
+              { vi: 'Mẫu lớn thì k/n thường gần xác suất thật hơn', en: 'With a large sample, k/n is usually closer to the true probability' },
+              { vi: 'Mẫu nhỏ 10 sản phẩm dễ bị sai lệch ngẫu nhiên', en: 'A sample of 10 is easily thrown off by chance' }
             ]
           }
         ]
@@ -515,7 +504,7 @@
           {
             id: 'm8pr-r4',
             front: { vi: 'Mối liên hệ giữa k/n và P(E) khi n lớn?', en: 'How do k/n and P(E) relate when n is large?' },
-            back: { vi: 'Khi n càng lớn, xác suất thực nghiệm k/n càng tiến gần xác suất P(E).', en: 'As n grows larger, experimental probability k/n gets closer to P(E).' }
+            back: { vi: 'Khi n lớn, k/n thường gần P(E), nhưng không bắt buộc bằng P(E).', en: 'For large n, k/n is usually near P(E), but it does not have to equal P(E).' }
           },
           {
             id: 'm8pr-r5',

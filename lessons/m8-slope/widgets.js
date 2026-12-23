@@ -122,6 +122,39 @@
     return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 18) +
       '" font-weight="800" fill="' + (color || INK) + '" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + KL.svg.esc(txt) + '</text>';
   }
+  /** Bộ đặt nhãn cho hình đổi liên tục: ghi các nét đã vẽ (seg, arc, box) rồi chọn cho mỗi nhãn chỗ đầu tiên không đè nét
+   *  và không đè nhãn khác; hết chỗ trống thì lấy chỗ ít đè nhất. cands: [[x, y, anchor], ...] */
+  function labeller(W, H) {
+    var pts = [], boxes = [];
+    function seg(x1, y1, x2, y2) {
+      var n = Math.max(1, Math.ceil(Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)) / 2));
+      for (var i = 0; i <= n; i++) pts.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]);
+    }
+    return {
+      seg: seg,
+      arc: function (cx, cy, r, deg) { for (var d = 0; d <= deg; d += 3) { var p = KL.svg.polar(cx, cy, r, d); pts.push([p.x, p.y]); } },
+      box: function (l, t, r, b) { boxes.push([l, t, r, b]); },
+      put: function (txt, size, cands) {
+        var w = String(txt).length * size * 0.56, best = null, low = Infinity, bb = null;
+        cands.some(function (c) {
+          var l = c[2] === 'end' ? c[0] - w : c[2] === 'start' ? c[0] : c[0] - w / 2;
+          var b = [l, c[1] - size * 0.87, l + w, c[1] + size * 0.26], bad = 0;
+          if (b[0] < 3 || b[1] < 3 || b[2] > W - 3 || b[3] > H - 3) bad += 1000;
+          pts.forEach(function (p) { if (p[0] > b[0] - 2 && p[0] < b[2] + 2 && p[1] > b[1] && p[1] < b[3] + 1) bad += 1; });
+          boxes.forEach(function (o) { if (b[0] - 3 < o[2] && b[2] + 3 > o[0] && b[1] < o[3] && b[3] > o[1]) bad += 60; });
+          if (bad < low) { low = bad; best = c; bb = b; }
+          return bad === 0;
+        });
+        boxes.push(bb);
+        return best;
+      }
+    };
+  }
+  /** tám chỗ quanh một điểm, cách tâm d px theo chiều ngang */
+  function around(x, y, size, d) {
+    var up = -d + 4, down = d + size * 0.6;
+    return [[x - d, y + up], [x + d, y + down], [x - d, y + down], [x + d, y + up], [x - d - 6, y + up + 4], [x + d + 6, y + up + 4], [x - d - 6, y + down - 4], [x + d + 6, y + down - 4], [x, y + up - 6], [x, y + down + 6], [x - d - 8, y + 6], [x + d + 8, y + 6]];
+  }
   /** hai đầu nhìn thấy được của đoạn y = ax + b nằm trong box */
   function linePts(a, b, box) {
     var av = value(a), bv = value(b), pts = [], eps = 1e-9;
@@ -155,19 +188,19 @@
     s += '<line x1="' + Y + '" y1="' + y1 + '" x2="' + Y + '" y2="' + (y0 - 12) + '" stroke="' + ink + '" stroke-width="2"/>';
     s += '<path d="M' + Y + ',' + (y0 - 12) + ' l-5,9 h10 z" fill="' + ink + '"/>';
     if (o.axisNames !== false) {
-      s += F(x1 + 8, X - 8, 'x', ink, size + 2) + F(Y + 9, y0 + size, 'y', ink, size + 2, 'start');
+      s += F(x1 + 8, X - 8, 'x', ink, size + 2) + (o.yName === false ? '' : F(Y + (o.yLeft ? -9 : 9), y0 + size, 'y', ink, size + 2, o.yLeft ? 'end' : 'start'));
       if (!o.originLast) s += svgOrigin(v, size);
     }
     (o.xLabels || []).forEach(function (t) { s += F(v.px(t), y1 + size + 3, num(t), ink, size); });
     /* số đáy trục tung dời lên một chút để không chạm số đầu trục hoành ở góc dưới trái */
     var corner = (o.xLabels || []).indexOf(b.xmin) >= 0;
-    (o.yLabels || []).forEach(function (t) { s += F(x0 - 7, v.py(t) + Math.round(size * 0.35) - (corner && t === b.ymin ? 7 : 0), num(t), ink, size, 'end'); });
+    (o.yLabels || []).forEach(function (t) { s += F(x0 - (o.yGap || 7), v.py(t) + Math.round(size * 0.35) - (corner && t === b.ymin ? 7 : 0), num(t), ink, size, 'end'); });
     return s;
   }
   /** chữ O ở gốc: viền trắng của F che phần đường thẳng đi qua gốc, nên vẽ SAU các đường (o.originLast) */
-  function svgOrigin(v, size) {
+  function svgOrigin(v, size, right) {   // right: đường thẳng đi lên qua gốc thì chữ O nằm bên phải để không đè đường
     size = size || 18;
-    return F(v.px(0) - 7, v.py(0) + size + 2, 'O', '#475569', size, 'end');
+    return F(v.px(0) + (right ? 7 : -7), v.py(0) + size + 2, 'O', '#475569', size, right ? 'start' : 'end');
   }
   /** đường y = ax + b cắt theo khung */
   function svgLine(v, a, b, color, o) {
@@ -201,11 +234,15 @@
     var Xl = v.px(left.x), Yl = v.py(left.y), Xr = v.px(right.x), Yr = v.py(right.y);
     if (run > 0) {
       s += '<path class="run" d="M' + Xl + ',' + Yl + ' H' + Xr + '" stroke="' + col + '" stroke-width="3" stroke-dasharray="7 5" fill="none"/>';
-      s += F((Xl + Xr) / 2 + (o.runDx || 0), Yl + (rise >= 0 ? o.below || 22 : -(o.below || 22)), num(run), col, o.size || 18);
+      var side = rise >= 0 ? 1 : -1, rx = (Xl + Xr) / 2, at = [rx + (o.runDx || 0), Yl + side * (o.below || 22)];
+      if (o.put) at = o.put(num(run), o.size || 18, [0, 18, -18, 32, -32, 46, -46].reduce(function (c, d) { return c.concat([[rx + d, Yl + (side > 0 ? 22 : -9)], [rx + d, Yl + (side > 0 ? -9 : 22)], [rx + d, Yl + (side > 0 ? 30 : -18)]]); }, []));
+      s += F(at[0], at[1], num(run), col, o.size || 18);
     }
     if (rise !== 0) {
       s += '<path class="rise" d="M' + Xr + ',' + Yl + ' V' + Yr + '" stroke="' + col + '" stroke-width="3" stroke-dasharray="7 5" fill="none"/>';
-      s += F(Xr + (o.riseLeft ? -14 : 16), (Yl + Yr) / 2 + 6, num(Math.abs(rise)), col, o.size || 18);
+      var ry = (Yl + Yr) / 2 + 6 + (o.riseDy || 0), up = [Xr + (o.riseLeft ? -14 : 16), ry];
+      if (o.put) up = o.put(num(Math.abs(rise)), o.size || 18, [0, 14, -14, 26, -26, 38, -38].reduce(function (c, d) { return c.concat([[Xr + 14, ry + d], [Xr - 14, ry + d], [Xr + 24, ry + d], [Xr - 24, ry + d]]); }, []));
+      s += F(up[0], up[1], num(Math.abs(rise)), col, o.size || 18);
     }
     return s;
   }
@@ -219,6 +256,13 @@
     var alpha = angleOf(a), cx = v.px(apexX), cy = v.py(0), r = o.r || 32;
     var s = '<path class="ang" d="' + KL.svg.arcPath(cx, cy, r, 0, alpha) + '" fill="none" stroke="' + (o.color || RED) + '" stroke-width="3"/>';
     if (o.text === '') return s;
+    if (o.put) {
+      var spots = [];
+      [15, 22, 30, 40, 52].forEach(function (k) { [0.5, 0.35, 0.65, 0.2, 0.8].forEach(function (f) { var p = KL.svg.polar(cx, cy, r + k, alpha * f); spots.push([Math.round(p.x), Math.round(p.y) + 5]); }); });
+      [20, 34, 48, 62].forEach(function (k) { spots.push([cx + k, cy + 19], [cx - k, cy + 19]); });
+      var g = o.put(o.text || 'α', o.size || 18, spots);
+      return s + F(g[0], g[1], o.text || 'α', o.color || RED, o.size || 18);
+    }
     var mid = KL.svg.polar(cx, cy, r + 15, alpha / 2);
     var lx = o.lx == null ? Math.round(mid.x) : o.lx;
     var ly = o.ly == null ? Math.round(mid.y) + 5 : o.ly;
@@ -236,11 +280,11 @@
     var Y0 = Math.round(padT + Math.max(0, (h - padT - padB - H) / 2));
     var v = view(box, X0, Y0, u);
     var extra = typeof o.inner === 'function' ? o.inner(v) : (o.inner || '');
-    var inner = svgGrid(v, { xLabels: o.xLabels || [], yLabels: o.yLabels || [], size: size, axisNames: o.axisNames, originLast: true }) + extra +
-      (o.axisNames !== false ? svgOrigin(v, size) : '');
+    var inner = svgGrid(v, { xLabels: o.xLabels || [], yLabels: o.yLabels || [], size: size, axisNames: o.axisNames, yLeft: o.yLeft, originLast: true }) + extra +
+      (o.axisNames !== false ? svgOrigin(v, size, o.oRight) : '');
     return { v: v, svg: KL.svg.card(inner, h), h: h };
   }
-  /** bảng giá trị: hàng đầu nền xám, mỗi ô một hình chữ nhật, chữ kẻ giữa ô */
+  /** bảng giá trị: hàng đầu nền xám, mỗi ô một hình chữ nhật, chữ kẻ giữa ô; ô { vi, en } viết hai dòng (Việt 21, Anh 18) */
   function svgTable(x, y, colW, rowH, rows, o) {
     o = o || {};
     var size = o.size || 18, s = '';
@@ -251,7 +295,11 @@
         var w = c === 0 ? w0 : colW;
         s += '<rect class="cell" x="' + cx(c) + '" y="' + (y + r * rowH) + '" width="' + w + '" height="' + rowH +
           '" fill="' + (r === 0 ? '#e2e8f0' : '#ffffff') + '" stroke="#94a3b8" stroke-width="1.5"/>';
-        s += F(cx(c) + w / 2, y + r * rowH + rowH / 2 + Math.round(size * 0.35), String(cell), r === 0 ? MUTED : (o.color || INK), size);
+        var mx = cx(c) + w / 2, my = y + r * rowH + rowH / 2, col = r === 0 ? MUTED : (o.color || INK);
+        if (cell && cell.vi) {
+          s += '<g class="bi-svg"><text class="vi" x="' + mx + '" y="' + (my - 5) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + col + '">' + KL.svg.esc(cell.vi) + '</text>' +
+            '<text class="en" x="' + mx + '" y="' + (my + 20) + '" text-anchor="middle" font-size="18" font-weight="700" fill="' + col + '">' + KL.svg.esc(cell.en) + '</text></g>';
+        } else s += F(mx, my + Math.round(size * 0.35), String(cell), col, size);
       });
     });
     return s;
@@ -264,8 +312,36 @@
     angleOf: angleOf, angleRound: angleRound, angleStr: angleStr, angleKind: angleKind,
     positionOf: positionOf, intersection: intersection, eqStr: eqStr,
     view: view, F: F, linePts: linePts, svgGrid: svgGrid, svgOrigin: svgOrigin, svgLine: svgLine, svgSeg: svgSeg,
-    svgDot: svgDot, svgSlope: svgSlope, svgAngle: svgAngle, panel: panel, svgTable: svgTable
+    svgDot: svgDot, svgSlope: svgSlope, svgAngle: svgAngle, labeller: labeller, around: around, panel: panel, svgTable: svgTable
   };
+
+  /** Bộ đặt nhãn đã ghi sẵn hai trục và các đường thẳng của cảnh (line = { a, b } hoặc { p, q } khi thẳng đứng) */
+  function sceneLabels(v, W, H, lines) {
+    var lab = labeller(W, H), b = v.box;
+    lab.seg(v.px(b.xmin), v.py(0), v.px(b.xmax) + 12, v.py(0)); lab.seg(v.px(0), v.py(b.ymin), v.px(0), v.py(b.ymax) - 12);
+    /* số trên hai trục và chữ x cũng là chỗ đã có người ngồi */
+    [-4, -2, 2, 4].forEach(function (t) {
+      if (t >= b.xmin && t <= b.xmax) lab.box(v.px(t) - 11, v.py(b.ymin) + 6, v.px(t) + 11, v.py(b.ymin) + 26);
+      if (t >= b.ymin && t <= b.ymax) lab.box(v.px(b.xmin) - 38, v.py(t) - 14, v.px(b.xmin) - 15, v.py(t) + 11);
+    });
+    lab.box(v.px(b.xmax) + 1, v.py(0) - 26, v.px(b.xmax) + 15, v.py(0) - 3);
+    lines.forEach(function (l) {
+      var e = l.p ? [l.p, l.q] : linePts(l.a, l.b, b);
+      if (e) lab.seg(v.px(e[0].x), v.py(e[0].y), v.px(e[1].x), v.py(e[1].y));
+    });
+    return lab;
+  }
+  function markArc(lab, v, l, r) {
+    var a = value(l.a), x = -value(l.b) / a;
+    if (a !== 0 && x >= v.box.xmin && x <= v.box.xmax) lab.arc(v.px(x), v.py(0), r, angleOf(l.a));
+  }
+  /** chữ O và tên trục y, đặt sau cùng ở bên còn trống */
+  function axisLetters(v, lab) {
+    var x = v.px(0), y = v.py(0), top = v.py(v.box.ymax);
+    var o = lab.put('O', 18, [[x - 14, y + 20], [x + 14, y + 20], [x - 14, y - 8], [x + 14, y - 8], [x - 24, y + 20], [x + 24, y + 20], [x - 32, y + 20], [x + 32, y + 20]]);
+    var n = lab.put('y', 20, [[x + 15, top + 18], [x - 15, top + 18], [x + 26, top + 18], [x - 26, top + 18], [x + 38, top + 18], [x - 38, top + 18], [x + 15, top + 40], [x - 15, top + 40], [x + 15, top + 62], [x - 15, top + 62]]);
+    return F(o[0], o[1], 'O', '#475569', 18) + F(n[0], n[1], 'y', '#475569', 20);
+  }
 
   /* ================= widget 1: kéo hai điểm ================= */
   function slopeLab(host, ctx) {
@@ -294,18 +370,24 @@
       return true;
     }
     function fromPointer(pt) { return { x: box.xmin + (pt.x - X0) / u, y: box.ymax - (pt.y - Y0) / u }; }
-    /** Nhiệm vụ khám phá tick khi trẻ thật sự thao tác (js/lesson-view.js:93). */
-    function tickTask(id) { if (ctx && ctx.done) ctx.done(id); }
+    /** Nhiệm vụ khám phá tick một lần khi trẻ thật sự thao tác (js/lesson-view.js:93). */
+    var doneMap = {};
+    function tickTask(id) { if (!doneMap[id] && ctx && ctx.done) { doneMap[id] = true; ctx.done(id); } }
 
     function draw() {
       var ln = model.lineOf(state.p, state.q);
-      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2, 4], size: 18, originLast: true });
+      var lab = sceneLabels(v, 400, Y0 + H + 34, [ln || { p: state.p, q: state.q }]);
+      var L0 = state.p.x <= state.q.x ? state.p : state.q, R0 = L0 === state.p ? state.q : state.p;
+      lab.seg(v.px(L0.x), v.py(L0.y), v.px(R0.x), v.py(L0.y)); lab.seg(v.px(R0.x), v.py(L0.y), v.px(R0.x), v.py(R0.y));
+      [state.p, state.q].forEach(function (t) { lab.box(v.px(t.x) - 13, v.py(t.y) - 13, v.px(t.x) + 13, v.py(t.y) + 13); });
+      if (ln) markArc(lab, v, ln, 28);
+      var tA = lab.put('A', 18, around(v.px(state.p.x), v.py(state.p.y), 18, 20)), tB = lab.put('B', 18, around(v.px(state.q.x), v.py(state.q.y), 18, 20));
+      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2, 4], size: 18, originLast: true, yName: false, yGap: 17 });
       s += ln ? model.svgLine(v, ln.a, ln.b, BLUE, { width: 4 }) : model.svgSeg(v, state.p, state.q, BLUE, { width: 4 });
-      s += model.svgSlope(v, state.p, state.q, { size: 18 });
-      s += ln ? model.svgAngle(v, ln.a, ln.b, { r: 28, size: 18 }) : '';
-      s += model.svgDot(v, state.p, BLUE, { r: 0, label: 'A', dx: -16, dy: 14, size: 18, labelColor: BLUE });
-      s += model.svgDot(v, state.q, ORANGE, { r: 0, label: 'B', dx: 16, dy: 16, size: 18, labelColor: ORANGE });
-      scene.innerHTML = s + svgOrigin(v, 18);
+      s += model.svgSlope(v, state.p, state.q, { size: 18, put: lab.put });
+      s += ln ? model.svgAngle(v, ln.a, ln.b, { r: 28, size: 18, put: lab.put }) : '';
+      s += F(tA[0], tA[1], 'A', BLUE, 18) + F(tB[0], tB[1], 'B', ORANGE, 18);
+      scene.innerHTML = s + axisLetters(v, lab);
       handleP.setAttribute('cx', v.px(state.p.x)); handleP.setAttribute('cy', v.py(state.p.y));
       handleQ.setAttribute('cx', v.px(state.q.x)); handleQ.setAttribute('cy', v.py(state.q.y));
       var sp = model.slopeOf(state.p, state.q);
@@ -328,23 +410,33 @@
           : a < 0
             ? { vi: 'Đường đi xuống từ trái sang phải: a âm, góc α lớn hơn 90°.', en: 'The line falls from left to right: a is negative and α is above 90°.' }
             : { vi: 'Hai điểm cao bằng nhau: đường nằm ngang, a = 0. Góc α chỉ có khi a ≠ 0, nên ở đây không có α.', en: 'Both points sit at the same height: a flat line, a = 0. The angle α exists only when a ≠ 0, so there is none here.' }));
-      if (a !== null) {
-        if (a < 0) tickTask('down');
-        if (a === 0) tickTask('flat');
-        if (Math.abs(a) >= 2) tickTask('steep');
-      }
     }
 
-    function touch() { tickTask('drag'); }
+    /** Xét nhiệm vụ khi thả tay (hoặc sau mỗi lần bấm phím): vị trí lướt qua lúc đang kéo không tính, chạm mà không kéo cũng không tính. */
+    var from = null;   // vị trí hai điểm lúc bắt đầu kéo
+    function hold() { from = { p: state.p, q: state.q }; }
+    function settle() {
+      if (!from) return;
+      var movedP = from.p.x !== state.p.x || from.p.y !== state.p.y, movedQ = from.q.x !== state.q.x || from.q.y !== state.q.y;
+      from = null;
+      if (movedQ) tickTask('drag');
+      if (!movedP && !movedQ) return;
+      var sl = model.slopeOf(state.p, state.q);
+      if (!sl.a) return;
+      var a = value(sl.a);
+      if (a < 0) tickTask('down');
+      if (a === 0) tickTask('flat');
+      if (Math.abs(a) >= 2) tickTask('steep');
+    }
     var dragP = S.drag(svg, handleP, {
-      start: touch,
+      start: hold, end: settle,
       move: function (pt) { if (moveTo('p', fromPointer(pt))) draw(); },
-      key: function (dx, dy) { if (moveTo('p', { x: state.p.x + dx, y: state.p.y - dy })) { touch(); draw(); } }
+      key: function (dx, dy) { hold(); if (moveTo('p', { x: state.p.x + dx, y: state.p.y - dy })) draw(); settle(); }
     });
     var dragQ = S.drag(svg, handleQ, {
-      start: touch,
+      start: hold, end: settle,
       move: function (pt) { if (moveTo('q', fromPointer(pt))) draw(); },
-      key: function (dx, dy) { if (moveTo('q', { x: state.q.x + dx, y: state.q.y - dy })) { touch(); draw(); } }
+      key: function (dx, dy) { hold(); if (moveTo('q', { x: state.q.x + dx, y: state.q.y - dy })) draw(); settle(); }
     });
 
     host.appendChild(svg);
@@ -359,31 +451,34 @@
   slopeLab.model = model;
 
   /* ================= widget 2: hai đường thẳng chồng nhau ================= */
-  function lineCompare(host, ctx) {
+  function lineCompare(host) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
     var u = 30, box = CMP;
     var W = u * (box.xmax - box.xmin), H = u * (box.ymax - box.ymin);
     var v = view(box, Math.round((400 - W) / 2), 16, u);
     var svg = S.create(400, v.Y0 + H + 34, { alt: { vi: 'Hai đường thẳng chồng nhau trên lưới ô vuông', en: 'Two lines drawn on the same grid' } });
-    var state = { a1: 2, b1: 1, a2: -2, b2: 1 };
+    var state = { a1: 1, b1: 2, a2: -1, b2: 2 };
     var out = h('div.wk-readout', { 'aria-live': 'polite', 'data-role': 'out' });
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
 
     function draw() {
-      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2], size: 18, originLast: true });
+      var s = svgGrid(v, { xLabels: [-4, -2, 2, 4], yLabels: [-2, 2], size: 18, originLast: true, yName: false, yGap: 17 });
       var l1 = { a: toFrac(state.a1), b: toFrac(state.b1) }, l2 = { a: toFrac(state.a2), b: toFrac(state.b2) };
       var kind = model.positionOf(l1, l2);
       s += model.svgLine(v, l1.a, l1.b, BLUE, { width: 4 });
       s += model.svgLine(v, l2.a, l2.b, ORANGE, { width: 4, dash: kind === 'same' ? '10 8' : null });
-      s += model.svgAngle(v, l1.a, l1.b, { r: 26, size: 18, text: 'α' });
-      s += model.svgAngle(v, l2.a, l2.b, { r: 44, size: 18, text: 'β', color: ORANGE });
+      var lab = sceneLabels(v, 400, v.Y0 + H + 34, [l1, l2]);
+      markArc(lab, v, l1, 26); markArc(lab, v, l2, 44);
       if (kind === 'cut') {
         var r = model.intersection(l1, l2);
         if (r && value(r.x) >= box.xmin && value(r.x) <= box.xmax && value(r.y) >= box.ymin && value(r.y) <= box.ymax && r.x.d === 1 && r.y.d === 1) {
           s += model.svgDot(v, { x: value(r.x), y: value(r.y) }, RED, { r: 8 });
+          lab.box(v.px(value(r.x)) - 9, v.py(value(r.y)) - 9, v.px(value(r.x)) + 9, v.py(value(r.y)) + 9);
         }
       }
-      svg.innerHTML = s + svgOrigin(v, 18);
+      s += model.svgAngle(v, l1.a, l1.b, { r: 26, size: 18, text: 'α', put: lab.put });
+      s += model.svgAngle(v, l2.a, l2.b, { r: 44, size: 18, text: 'β', color: ORANGE, put: lab.put });
+      svg.innerHTML = s + axisLetters(v, lab);
       KL.ui.clear(out);
       [eqStr(l1), eqStr(l2)].forEach(function (e, i) { out.appendChild(bi({ vi: e, en: e }, 'span', 'wk-value')); });
       out.appendChild(bi(angleStr('α', l1.a), 'span', 'wk-value'));
@@ -400,7 +495,6 @@
               (r2 ? ' tại (' + fracStr(r2.x) + '; ' + fracStr(r2.y) + ').' : ' tại một điểm ngoài khung hình.'),
               en: 'The slopes differ (' + fracStr(l1.a) + ' and ' + fracStr(l2.a) + '), so the lines cross' +
               (r2 ? ' at (' + fracStr(r2.x) + ', ' + fracStr(r2.y) + ').' : ' at a point outside the picture.') }));
-      if (ctx && ctx.done) ctx.done('compare');
     }
 
     function slider(key, label, min, max, step) {

@@ -7,6 +7,8 @@
  * (kéo thanh trượt thì hai điểm nhảy theo, kéo điểm thì thanh trượt nhảy theo).
  * Ba nút "điểm này có thuộc đồ thị không": bấm vào điểm tròn rỗng (hoặc vào nút) thì app thay x
  * vào công thức, tính y rồi so sánh ngay — thuộc hay không thuộc, vì sao.
+ * Nhiệm vụ xét khi THẢ tay (hoặc sau mỗi lần bấm phím): "drag-line" chỉ xong khi kéo làm a đổi (đường nghiêng khác đi),
+ * "flat-line" chỉ xong khi dừng ở a = 0; lướt qua thì chưa tính.
  * Mô hình thuần (không đụng DOM) nằm ở KL.widgets['m8-linear-function/line-lab'].model, kiểm bằng
  * tests/m8-linear-function.test.js.
  */
@@ -17,7 +19,7 @@
   var MINUS = '−';
 
   function num(v, comma) {
-    var s = String(Math.abs(v));
+    var s = String(Math.round(Math.abs(v) * 100) / 100);
     return comma ? s.replace('.', ',') : s;
   }
 
@@ -126,8 +128,8 @@
       },
       maxWidth: 420
     });
-    var gGrid = el('g'), gLine = el('g'), gTest = el('g'), gHandles = el('g');
-    [gGrid, gLine, gTest, gHandles].forEach(function (n) { svg.appendChild(n); });
+    var gGrid = el('g'), gLine = el('g'), gTest = el('g'), gHandles = el('g'), gLabels = el('g', { style: 'pointer-events:none' });
+    [gGrid, gLine, gTest, gHandles, gLabels].forEach(function (n) { svg.appendChild(n); });
 
     function grid() {
       S.clear(gGrid);
@@ -137,18 +139,13 @@
       for (var y = Math.ceil(YV0); y <= Math.floor(YV1); y++) {
         gGrid.appendChild(el('line', { x1: 0, y1: py(y), x2: W, y2: py(y), stroke: y === 0 ? C.ink : '#e2e8f0', 'stroke-width': y === 0 ? 2 : 1 }));
       }
-      gGrid.appendChild(S.biText(W - 14, OY - 10, { vi: 'x', en: 'x' }, { size: 18, weight: 800, fill: C.muted }));
-      gGrid.appendChild(S.biText(OX + 14, 18, { vi: 'y', en: 'y' }, { size: 18, weight: 800, fill: C.muted }));
     }
 
     var handleP = el('circle', { r: 16, fill: C.blue, stroke: '#fff', 'stroke-width': 3, 'data-role': 'handle-b',
       'aria-label': KL.i18n.plain({ vi: 'Kéo điểm này lên hoặc xuống để đổi b', en: 'Drag this point up or down to change b' }) });
     var handleQ = el('circle', { r: 16, fill: C.orange, stroke: '#fff', 'stroke-width': 3, 'data-role': 'handle-a',
       'aria-label': KL.i18n.plain({ vi: 'Kéo điểm này để nghiêng đường thẳng, đổi a', en: 'Drag this point to tilt the line and change a' }) });
-    var labelP = S.biText(0, 0, '', { size: 17, weight: 800, fill: C.blue });
-    var labelQ = S.biText(0, 0, '', { size: 17, weight: 800, fill: C.orange });
     gHandles.appendChild(handleP); gHandles.appendChild(handleQ);
-    gHandles.appendChild(labelP); gHandles.appendChild(labelQ);
 
     var readout = h('div.wk-readout', { 'data-role': 'readout', 'aria-live': 'polite' });
     var msg = h('div.wk-msg', { 'data-role': 'msg', 'aria-live': 'polite' });
@@ -156,27 +153,34 @@
       'aria-label': KL.i18n.plain({ vi: 'Hệ số a', en: 'Coefficient a' }) });
     var rangeB = h('input.wk-range', { type: 'range', min: model.BMIN, max: model.BMAX, step: 1, value: b, 'data-role': 'b',
       'aria-label': KL.i18n.plain({ vi: 'Hệ số b', en: 'Coefficient b' }) });
-    rangeA.addEventListener('input', function () { setLine(model.snapA(Number(rangeA.value)), b, 'slider'); });
-    rangeB.addEventListener('input', function () { setLine(a, model.snapB(Number(rangeB.value)), 'slider'); });
+    rangeA.addEventListener('input', function () { setLine(model.snapA(Number(rangeA.value)), b); });
+    rangeB.addEventListener('input', function () { setLine(a, model.snapB(Number(rangeB.value))); });
+    rangeA.addEventListener('change', function () { settle(false); });   // thả thanh trượt: xét a = 0
 
     var testBox = h('div.wk-seg', { role: 'group', 'data-role': 'tests' });
     TESTS.forEach(function (p) {
       testBox.appendChild(h('button.wk-btn', { type: 'button', 'data-test': p.id, onclick: function () { checkPoint(p); } },
         p.id + '(' + fmt(p.x) + '; ' + fmt(p.y) + ')'));
     });
-    var resetBtn = h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () { setLine(1, 1, 'reset'); } },
+    var resetBtn = h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () { setLine(1, 1);; } },
       bi({ vi: 'Về y = x + 1', en: 'Back to y = x + 1' }));
 
     function fmt(v) { return model.isExact(v) ? num(v, true).replace(/^/, v < 0 ? MINUS : '') : (v < 0 ? MINUS : '') + String(Math.round(Math.abs(v) * 100) / 100).replace('.', ','); }
 
-    function setLine(na, nb, from) {
+    function setLine(na, nb) {
       na = model.clamp(model.snapA(na), model.AMIN, model.AMAX);
       nb = model.clamp(model.snapB(nb), model.BMIN, model.BMAX);
       var changed = (na !== a || nb !== b);
       a = na; b = nb;
-      if (changed && from === 'drag' && !done.drag) { done.drag = true; ctx.done('drag-line'); }
-      if (a === 0 && !done.flat) { done.flat = true; ctx.done('flat-line'); }
+      if (changed) { S.clear(msg); msg.removeAttribute('data-hit'); }   // câu trả lời cũ nói về đường cũ
       draw();
+    }
+    /** Xét nhiệm vụ khi thả tay. dragged: người học vừa kéo điểm (hoặc bấm phím ở điểm đó). */
+    var aFrom = a;
+    function hold() { aFrom = a; }
+    function settle(dragged) {
+      if (dragged && a !== aFrom && !done.drag) { done.drag = true; ctx.done('drag-line'); }
+      if (a === 0 && !done.flat) { done.flat = true; ctx.done('flat-line'); }
     }
 
     function checkPoint(p) {
@@ -203,17 +207,10 @@
       if (!model.inSafe(px(qx), py(qy))) { var ed = model.safePoint(a, b, qSign); qx = ed.x; qy = ed.y; }
       handleP.setAttribute('cx', px(0)); handleP.setAttribute('cy', py(b));
       handleQ.setAttribute('cx', px(qx)); handleQ.setAttribute('cy', py(qy));
-      S.clear(labelP); labelP.appendChild(S.biText(px(0) - 34, py(b) + 6, { vi: 'P(0; ' + fmt(b) + ')', en: 'P(0; ' + fmtEn(b) + ')' }, { size: 17, weight: 800, anchor: 'end', fill: C.blue }));
-      var qTxt = 'Q(' + fmt(qx) + '; ' + fmt(qy) + ')';
-      var qWide = qTxt.length * 17 * 0.55;
-      var qRight = qx < 0 ? 'end' : 'start';
-      var qDx = qRight === 'start' ? 24 : -24;
-      if (qRight === 'start' && px(qx) + qDx + qWide > W) { qRight = 'end'; qDx = -24; }
-      if (qRight === 'end' && px(qx) + qDx - qWide < 0) { qRight = 'start'; qDx = 24; }
-      S.clear(labelQ); labelQ.appendChild(S.biText(px(qx) + qDx, py(qy) - 14, { vi: qTxt, en: 'Q(' + fmtEn(qx) + '; ' + fmtEn(qy) + ')' }, { size: 17, weight: 800, anchor: qRight, fill: C.orange }));
+      drawLabels(e, qx, qy);
       rangeA.value = a; rangeB.value = b;
       S.clear(readout);
-      readout.appendChild(h('span.wk-value', { 'data-role': 'formula' }, model.formula(a, b, true) + ' / ' + model.formula(a, b, false)));
+      readout.appendChild(h('span.wk-value', { 'data-role': 'formula' }, bi({ vi: model.formula(a, b, true), en: model.formula(a, b, false) })));
       readout.appendChild(h('span.wk-value', { 'data-role': 'coef-a' }, bi({ vi: 'a = ' + fmt(a), en: 'a = ' + fmtEn(a) })));
       readout.appendChild(h('span.wk-value', { 'data-role': 'coef-b' }, bi({ vi: 'b = ' + fmt(b), en: 'b = ' + fmtEn(b) })));
       if (a === 0) {
@@ -232,25 +229,74 @@
           'stroke-width': 3, 'data-role': 'test-' + p.id, style: 'cursor:pointer' });
         c.addEventListener('click', function () { checkPoint(p); });
         gTest.appendChild(c);
-        gTest.appendChild(S.biText(px(p.x) + 20, py(p.y) + 22, { vi: p.id, en: p.id }, { size: 17, weight: 800, fill: on ? C.green : C.muted }));
       });
+    }
+
+    /** Nhãn P, Q, A, B, C cỡ 21: tìm chỗ quanh điểm không đè đường thẳng, trục, tay kéo, điểm khác hay nhãn khác. */
+    function drawLabels(e, qx, qy) {
+      var SIZE = 21, segs = [[px(e[0].x), py(e[0].y), px(e[1].x), py(e[1].y)], [0, OY, W, OY], [OX, 0, OX, H]], boxes = [];
+      [[0, b, 17]].concat([[qx, qy, 17]], TESTS.map(function (p) { return [p.x, p.y, 15]; })).forEach(function (c) {
+        boxes.push([px(c[0]) - c[2], py(c[1]) - c[2], px(c[0]) + c[2], py(c[1]) + c[2]]);
+      });
+      function cost(l, t, r, bt) {
+        var bad = 0;
+        if (l < 4 || t < 4 || r > W - 4 || bt > H - 4) bad += 1000;
+        segs.forEach(function (g) {
+          for (var i = 0; i <= 200; i++) {
+            var x = g[0] + (g[2] - g[0]) * i / 200, y = g[1] + (g[3] - g[1]) * i / 200;
+            if (x > l - 3 && x < r + 3 && y > t - 1 && y < bt + 1) bad += 1;
+          }
+        });
+        boxes.forEach(function (o) { if (l < o[2] && r > o[0] && t < o[3] && bt > o[1]) bad += 60; });
+        return bad;
+      }
+      function put(x, y, vi, en, fill, side) {
+        var w = vi.length * SIZE * 0.56, best = null, low = Infinity;
+        /* thử các chỗ quanh điểm, gần trước xa sau */
+        for (var d = 20; d <= 64 && low >= 1; d += 6) {
+          for (var i = 0; i < 24 && low >= 1; i++) {
+            var t = (i % 2 ? -1 : 1) * Math.ceil(i / 2) * Math.PI / 12, cx = px(x) + side * Math.cos(t) * (d + w / 2), mid = py(y) - Math.sin(t) * (d + 10);
+            var base = mid + SIZE * 0.3, k = cost(cx - w / 2, base - SIZE * 0.86, cx + w / 2, base + SIZE * 0.26) + d / 100;
+            if (k < low) { low = k; best = [cx - w / 2, base, w]; }
+          }
+        }
+        boxes.push([best[0] - 3, best[1] - SIZE * 0.86, best[0] + best[2] + 3, best[1] + SIZE * 0.26]);
+        function text(cls, str) {
+          return el('text', { x: Math.round(best[0]), y: Math.round(best[1]), 'text-anchor': 'start', 'font-size': SIZE, 'font-weight': 800, fill: fill, stroke: '#ffffff', 'stroke-width': 4, 'paint-order': 'stroke', 'class': cls, text: str });
+        }
+        var g = el('g', { 'class': vi === en ? 'bi-svg bi-same' : 'bi-svg' });
+        g.appendChild(text(vi === en ? null : 'vi', vi));
+        if (vi !== en) g.appendChild(text('en en-swap', en));   // chỉ khác dấu phẩy thập phân: chế độ chỉ tiếng Anh mới hiện dòng này
+        gLabels.appendChild(g);
+      }
+      function placeAxis(name, spots) {
+        var pick = spots.map(function (c) { return [cost(c[0] - 6, c[1] - 14, c[0] + 6, c[1] + 5), c]; }).sort(function (u, v) { return u[0] - v[0]; })[0][1];
+        gLabels.appendChild(S.biText(pick[0], pick[1], { vi: name, en: name }, { size: 18, weight: 800, fill: C.muted }));
+      }
+      S.clear(gLabels);
+      put(qx, qy, 'Q(' + fmt(qx) + '; ' + fmt(qy) + ')', 'Q(' + fmtEn(qx) + '; ' + fmtEn(qy) + ')', C.orange, qx < 0 ? -1 : 1);
+      put(0, b, 'P(0; ' + fmt(b) + ')', 'P(0; ' + fmtEn(b) + ')', C.blue, -1);
+      TESTS.forEach(function (p) { put(p.x, p.y, p.id, p.id, Math.abs(model.valueAt(a, b, p.x) - p.y) < 1e-9 ? C.green : C.muted, 1); });
+      placeAxis('x', [[W - 14, OY - 10], [W - 14, OY + 22], [14, OY - 10], [14, OY + 22]]);
+      placeAxis('y', [[OX + 14, 20], [OX - 14, 20], [OX + 14, H - 12], [OX - 14, H - 12]]);
     }
 
     /* kéo hai điểm bằng chuột, cảm ứng và bút (KL.svg.drag), kèm phím mũi tên */
     var dragP = S.drag(svg, handleP, {
-      move: function (pt) { setLine(a, (OY - pt.y) / U, 'drag'); },
-      end: function () { },
-      key: function (dx, dy) { setLine(a, b - dy, 'drag'); }
+      start: hold, end: function () { settle(true); },
+      move: function (pt) { setLine(a, (OY - pt.y) / U); },
+      key: function (dx, dy) { hold(); setLine(a, b - dy); settle(true); }
     });
     var dragQ = S.drag(svg, handleQ, {
+      start: hold, end: function () { settle(true); },
       move: function (pt) {
         var gx = model.colAt(pt.x);
         if (Math.abs(gx) < 2) gx = gx < 0 ? -2 : 2;
         if (gx !== 0) qSign = gx < 0 ? -1 : 1;
         var gy = model.rowAt(pt.y);
-        setLine((gy - b) / gx, b, 'drag');
+        setLine((gy - b) / gx, b);
       },
-      key: function (dx, dy) { setLine(a + dy * 0.5, b, 'drag'); }
+      key: function (dx, dy) { hold(); setLine(a - dy * 0.5 * qSign, b); settle(true); }   // phím Lên nâng Q lên
     });
 
     grid();

@@ -30,8 +30,8 @@
     if (data.seriesCount >= 2) {
       return {
         best: 'double-bar',
-        reasonVi: 'Cần so sánh song song hai nhóm trên từng hạng mục rời rạc nên biểu đồ cột kép dễ đối chiếu nhất.',
-        reasonEn: 'Comparing two groups side by side across discrete categories works best with a double bar chart.'
+        reasonVi: 'Cần so hai nhóm ở từng hạng mục nên hai cột ghép cạnh nhau dễ đối chiếu nhất.',
+        reasonEn: 'To compare two groups in each category, side-by-side bars are the easiest to read.'
       };
     }
     return {
@@ -44,6 +44,10 @@
   var DATASETS = {
     share: {
       id: 'share',
+      unitVi: 'Tỉ lệ %',
+      unitEn: 'Share in %',
+      hintVi: 'Loại này chưa cho thấy mỗi phần chiếm bao nhiêu trong 100%. Em thử loại khác.',
+      hintEn: 'This one does not show each part’s share of 100%. Try another.',
       vi: 'Tỉ lệ % chọn CLB lớp 8A (tổng 100%)',
       en: '8A club choices (% of 100%)',
       isTimeSeries: false,
@@ -55,8 +59,12 @@
     },
     trend: {
       id: 'trend',
-      vi: 'Nhiệt độ trung bình 4 tháng (°C)',
-      en: 'Average temp over 4 months (°C)',
+      unitVi: 'Nhiệt độ °C',
+      unitEn: 'Temperature in °C',
+      hintVi: 'Loại này chưa cho thấy rõ sự tăng giảm theo thời gian. Em thử loại khác.',
+      hintEn: 'This one does not show the change over time clearly. Try another.',
+      vi: 'Nhiệt độ trung bình 4 tháng (°C, giả sử)',
+      en: 'Average temp over 4 months (°C, assumed)',
       isTimeSeries: true,
       showsShare: false,
       seriesCount: 1,
@@ -66,15 +74,19 @@
     },
     compare: {
       id: 'compare',
-      vi: 'Số sách mượn lớp 8A và 8B (3 tuần)',
-      en: 'Books borrowed: 8A vs 8B (3 weeks)',
+      unitVi: 'Số cây',
+      unitEn: 'Number of trees',
+      hintVi: 'Loại này chưa đặt được số cây của hai lớp cạnh nhau ở từng đợt. Em thử loại khác.',
+      hintEn: 'This one does not put the two classes side by side for each round. Try another.',
+      vi: 'Số cây trồng lớp 8A và 8B (3 đợt)',
+      en: 'Trees planted: 8A vs 8B (3 rounds)',
       isTimeSeries: false,
       showsShare: false,
       seriesCount: 2,
-      labels: ['Tuần 1', 'Tuần 2', 'Tuần 3'],
-      labelsEn: ['Wk 1', 'Wk 2', 'Wk 3'],
-      values: [20, 26, 30],
-      values2: [16, 28, 22]
+      labels: ['Đợt 1', 'Đợt 2', 'Đợt 3'],
+      labelsEn: ['Rd 1', 'Rd 2', 'Rd 3'],
+      values: [14, 18, 22],
+      values2: [12, 20, 16]
     }
   };
 
@@ -87,10 +99,10 @@
       best: rec.best,
       feedbackVi: ok
         ? 'Hợp lí! ' + rec.reasonVi
-        : 'Chưa tối ưu. ' + rec.reasonVi,
+        : ds.hintVi,
       feedbackEn: ok
         ? 'Good fit! ' + rec.reasonEn
-        : 'Not the best fit. ' + rec.reasonEn
+        : ds.hintEn
     };
   }
 
@@ -108,7 +120,8 @@
     bestChart: bestChart,
     evaluateChoice: evaluateChoice,
     DATASETS: DATASETS,
-    tasksDone: tasksDone
+    tasksDone: tasksDone,
+    drawChartSvg: drawChartSvg
   };
 
   function polar(cx, cy, r, deg) {
@@ -116,147 +129,199 @@
     return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
   }
 
+  var FS = 21, H = 258, BASE_Y = 166, TOP_Y = 58;
+
+  /* A label: once when both languages read the same, otherwise the English sits in the same place and shows in EN mode. */
+  function label(x, y, vi, en, opts) {
+    opts = opts || {};
+    var at = ' y="' + y.toFixed(1) + '" x="' + x.toFixed(1) + '" text-anchor="' + (opts.anchor || 'middle') + '" font-size="' + FS + '"' +
+      (opts.weight ? ' font-weight="' + opts.weight + '"' : '') + ' fill="' + (opts.fill || '#0f172a') + '">';
+    if (vi === en) return '<text' + at + vi + '</text>';
+    return '<g class="bi-svg"><text class="vi"' + at + vi + '</text><text class="en en-swap"' + at + en + '</text></g>';
+  }
+  /* A category name under the axis: a two-word name that is wider than its place goes on two lines. */
+  function category(x, vi, en, step) {
+    var words = vi.split(' ');
+    if (words.length === 2 && vi.length * 0.55 * FS > step) {
+var at = ' x="' + x.toFixed(1) + '" text-anchor="middle" font-size="' + FS + '" fill="#0f172a">';
+      return '<g class="bi-svg"><text class="vi" y="191"' + at + words[0] + '</text><text class="vi" y="213"' + at + words[1] + '</text>' +
+        '<text class="en en-swap" y="191"' + at + en + '</text></g>';
+    }
+    return label(x, 191, vi, en);
+  }
+  /* The line under the picture: what the numbers are, or what this chart type leaves out. */
+  function captionOf(ds, chartType) {
+    if (chartType && chartType !== 'double-bar' && ds.values2) return { vi: 'Chỉ vẽ được lớp 8A', en: 'Only class 8A is shown' };
+    if (chartType === 'double-bar' && !ds.values2) return { vi: 'Chỉ có một nhóm số liệu để vẽ', en: 'There is only one group to draw' };
+    return { vi: ds.unitVi + ' (số liệu giả sử)', en: ds.unitEn + ' (assumed data)' };
+  }
+  function frame(parts, ds, chartType) {
+    var cap = captionOf(ds, chartType);
+    parts.push(label(200, 245, cap.vi, cap.en, { weight: 700, fill: '#334155' }));
+    return '<svg viewBox="0 0 400 ' + H + '" role="img" aria-label="' + cap.vi + '" style="width:100%;max-width:440px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' + parts.join('') + '</svg>';
+  }
+
+  /* Before a chart is picked the learner sees the plain table of the data set. */
+  function drawTable(ds) {
+    var two = !!ds.values2, out = [], y0 = two ? 74 : 40, step = two ? 48 : 44;
+    if (two) out.push(label(230, 34, '8A', '8A', { weight: 700, fill: '#1d4ed8' }), label(320, 34, '8B', '8B', { weight: 700, fill: '#0f766e' }));
+    ds.values.forEach(function (v, i) {
+      var y = y0 + i * step;
+      out.push('<line x1="40" y1="' + (y + 13) + '" x2="360" y2="' + (y + 13) + '" stroke="#cbd5e1" stroke-width="1.5"/>');
+      out.push(label(56, y, ds.labels[i], ds.labelsEn[i], { anchor: 'start' }));
+      out.push(label(two ? 230 : 300, y, String(v), String(v), { weight: 700 }));
+      if (two) out.push(label(320, y, String(ds.values2[i]), String(ds.values2[i]), { weight: 700 }));
+    });
+    return frame(out, ds, null);
+  }
+
   function drawChartSvg(ds, chartType) {
     var colors = ['#2563eb', '#0f766e', '#d97706', '#dc2626'];
+    if (!chartType) return drawTable(ds);
     if (chartType === 'pie') {
       var p = pieAngles(ds.values);
-      var cx = 136, cy = 104, r = 74;
+      var cx = 86, cy = 108, r = 72;
       var start = 0, parts = [];
       for (var i = 0; i < p.angles.length; i++) {
         var end = start + p.angles[i];
         var p1 = polar(cx, cy, r, start);
         var p2 = polar(cx, cy, r, end);
         var large = p.angles[i] > 180 ? 1 : 0;
-        parts.push('<path d="M' + cx + ',' + cy + ' L' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1) +
-          ' A' + r + ',' + r + ' 0 ' + large + ',1 ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1) +
+        parts.push('<path class="slice" d="M' + cx + ',' + cy + ' L' + p1.x.toFixed(2) + ',' + p1.y.toFixed(2) +
+          ' A' + r + ',' + r + ' 0 ' + large + ',1 ' + p2.x.toFixed(2) + ',' + p2.y.toFixed(2) +
           ' Z" fill="' + colors[i % colors.length] + '" stroke="#ffffff" stroke-width="2"/>');
-        var ly = 54 + i * 32;
-        parts.push('<rect x="232" y="' + (ly - 14) + '" width="14" height="14" rx="3" fill="' + colors[i % colors.length] + '"/>');
-        parts.push('<text x="254" y="' + ly + '" font-size="18" font-weight="700" fill="#0f172a">' + ds.labels[i] + ' (' + Math.round(p.percents[i]) + '%)</text>');
+        var ly = 62 + i * 36, share = ' (' + Math.round(p.percents[i]) + '%)';
+        parts.push('<rect x="174" y="' + (ly - 15) + '" width="16" height="16" rx="3" fill="' + colors[i % colors.length] + '"/>');
+        parts.push(label(198, ly, ds.labels[i] + share, ds.labelsEn[i] + share, { anchor: 'start', weight: 700 }));
         start = end;
       }
-      return '<svg viewBox="0 0 400 208" style="width:100%;max-width:440px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' + parts.join('') + '</svg>';
+      return frame(parts, ds, chartType);
     }
 
     var vals = ds.values;
-    var vals2 = ds.values2 || null;
-    var maxV = Math.max.apply(null, vals.concat(vals2 || [0]));
-    var baseY = 166, topY = 30, scale = (baseY - topY) / (maxV * 1.12);
+    var vals2 = chartType === 'double-bar' ? ds.values2 || null : null;
+    var maxV = Math.max.apply(null, vals.concat(ds.values2 || [0]));
+    var scale = (BASE_Y - TOP_Y) / maxV;
     var out = [
-      '<line x1="48" y1="' + baseY + '" x2="376" y2="' + baseY + '" stroke="#334155" stroke-width="2"/>',
-      '<line x1="48" y1="22" x2="48" y2="' + baseY + '" stroke="#334155" stroke-width="2"/>',
-      '<text x="38" y="172" text-anchor="end" font-size="18" fill="#334155">0</text>'
+      '<line x1="48" y1="' + BASE_Y + '" x2="384" y2="' + BASE_Y + '" stroke="#334155" stroke-width="2"/>',
+      '<line x1="48" y1="38" x2="48" y2="' + BASE_Y + '" stroke="#334155" stroke-width="2"/>',
+      label(38, BASE_Y + 7, '0', '0', { anchor: 'end', fill: '#334155' })
     ];
+    var step = 328 / vals.length;
+    function column(x, w, v, fill, ink) {
+      var h = v * scale;
+      out.push('<rect class="bar" x="' + x.toFixed(1) + '" y="' + (BASE_Y - h).toFixed(2) + '" width="' + w + '" height="' + h.toFixed(2) + '" fill="' + fill + '"/>');
+      out.push(label(x + w / 2, BASE_Y - h - 8, String(v), String(v), { weight: 700, fill: ink }));
+    }
 
     if (chartType === 'line') {
-      var pts = [];
-      for (var k = 0; k < vals.length; k++) {
-        var lx = 86 + k * (264 / Math.max(1, vals.length - 1));
-        var ly2 = baseY - vals[k] * scale;
-        pts.push(lx.toFixed(1) + ',' + ly2.toFixed(1));
-        out.push('<circle cx="' + lx.toFixed(1) + '" cy="' + ly2.toFixed(1) + '" r="5" fill="#1d4ed8"/>');
-        out.push('<text x="' + lx.toFixed(1) + '" y="' + (ly2 - 10).toFixed(1) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">' + vals[k] + '</text>');
-        out.push('<text x="' + lx.toFixed(1) + '" y="192" text-anchor="middle" font-size="18" fill="#0f172a">' + ds.labels[k] + '</text>');
-      }
-      out.unshift('<polyline points="' + pts.join(' ') + '" fill="none" stroke="#1d4ed8" stroke-width="3"/>');
-    } else if (chartType === 'double-bar' && vals2) {
-      for (var j = 0; j < vals.length; j++) {
-        var gx = 84 + j * 102;
-        var h1 = vals[j] * scale;
-        var h2 = vals2[j] * scale;
-        out.push('<rect x="' + gx + '" y="' + (baseY - h1).toFixed(1) + '" width="30" height="' + h1.toFixed(1) + '" rx="3" fill="#2563eb"/>');
-        out.push('<rect x="' + (gx + 34) + '" y="' + (baseY - h2).toFixed(1) + '" width="30" height="' + h2.toFixed(1) + '" rx="3" fill="#0f766e"/>');
-        out.push('<text x="' + (gx + 15) + '" y="' + (baseY - h1 - 6).toFixed(1) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">' + vals[j] + '</text>');
-        out.push('<text x="' + (gx + 49) + '" y="' + (baseY - h2 - 6).toFixed(1) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">' + vals2[j] + '</text>');
-        out.push('<text x="' + (gx + 32) + '" y="192" text-anchor="middle" font-size="18" fill="#0f172a">' + ds.labels[j] + '</text>');
-      }
+      var pts = vals.map(function (v, k) { return [52 + step * (k + 0.5), BASE_Y - v * scale]; });
+      out.push('<polyline class="trend" points="' + pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(2); }).join(' ') + '" fill="none" stroke="#1d4ed8" stroke-width="3"/>');
+      pts.forEach(function (q, k) {
+        out.push('<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(2) + '" r="5" fill="#1d4ed8"/>');
+        out.push(label(q[0], q[1] - 14, String(vals[k]), String(vals[k]), { weight: 700, fill: '#1d4ed8' }));
+      });
+    } else if (vals2) {
+      out.push('<rect x="64" y="8" width="16" height="16" rx="3" fill="#2563eb"/>', label(86, 23, '8A', '8A', { anchor: 'start', weight: 700, fill: '#1d4ed8' }));
+      out.push('<rect x="132" y="8" width="16" height="16" rx="3" fill="#0f766e"/>', label(154, 23, '8B', '8B', { anchor: 'start', weight: 700, fill: '#0f766e' }));
+      vals.forEach(function (v, j) {
+        var mid = 52 + step * (j + 0.5);
+        column(mid - 32, 30, v, '#2563eb', '#1d4ed8');
+        column(mid + 2, 30, vals2[j], '#0f766e', '#0f766e');
+      });
     } else {
-      var step = 300 / vals.length;
-      for (var b = 0; b < vals.length; b++) {
-        var bx = 68 + b * step;
-        var bh = vals[b] * scale;
-        out.push('<rect x="' + bx.toFixed(1) + '" y="' + (baseY - bh).toFixed(1) + '" width="42" height="' + bh.toFixed(1) + '" rx="4" fill="' + colors[b % colors.length] + '"/>');
-        out.push('<text x="' + (bx + 21).toFixed(1) + '" y="' + (baseY - bh - 6).toFixed(1) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">' + vals[b] + '</text>');
-        out.push('<text x="' + (bx + 21).toFixed(1) + '" y="192" text-anchor="middle" font-size="18" fill="#0f172a">' + ds.labels[b] + '</text>');
-      }
+      vals.forEach(function (v, b) { column(52 + step * (b + 0.5) - 21, 42, v, colors[b % colors.length], '#0f172a'); });
     }
-    return '<svg viewBox="0 0 400 208" style="width:100%;max-width:440px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' + out.join('') + '</svg>';
+    vals.forEach(function (v, c) { out.push(category(52 + step * (c + 0.5), ds.labels[c], ds.labelsEn[c], step)); });
+    return frame(out, ds, chartType);
   }
+
+  var CHART_TYPES = [
+    { id: 'bar', vi: 'Biểu đồ cột', en: 'Bar chart' },
+    { id: 'double-bar', vi: 'Cột ghép 2 nhóm', en: 'Paired bars' },
+    { id: 'pie', vi: 'Hình quạt tròn', en: 'Pie chart' },
+    { id: 'line', vi: 'Đoạn thẳng', en: 'Line chart' }
+  ];
 
   function widget(container, ctx) {
     var h = root.KL.ui.h;
     var bi = root.KL.ui.bi;
     var clear = root.KL.ui.clear;
 
+    /* Picking a chart type only draws it; the verdict comes when the learner locks the choice in. */
     var state = {
       datasetId: 'share',
-      chartType: 'bar',
+      chartType: null,
+      locked: false,
       solvedShare: false,
       solvedTrend: false,
       solvedCompare: false
     };
 
+    var doneSent = {};
     function sync() {
-      var done = tasksDone(state);
-      for (var i = 0; i < done.length; i++) ctx.done(done[i]);
+      tasksDone(state).forEach(function (id) {
+        if (!doneSent[id]) { doneSent[id] = true; ctx.done(id); }
+      });
     }
+
+    function message() {
+      if (!state.chartType) return { vi: 'Em chọn một loại biểu đồ rồi xem nó cho thấy điều gì.', en: 'Pick a chart type and see what it shows.' };
+      if (!state.locked) return { vi: 'Em xem hình đã cho thấy rõ điều cần biết chưa. Nếu rồi, bấm “Chốt”.', en: 'Does the picture clearly show what you need? If so, press “Lock it in”.' };
+      var ev = evaluateChoice(state.datasetId, state.chartType);
+      return { vi: ev.feedbackVi, en: ev.feedbackEn };
+    }
+
+    function choice(item, onPick) {
+      return h('button', { type: 'button', 'data-value': item.id, 'aria-pressed': 'false', onclick: onPick }, [bi({ vi: item.vi, en: item.en })]);
+    }
+    var dsBtns = ['share', 'trend', 'compare'].map(function (id) {
+      return choice(DATASETS[id], function () {
+        if (state.datasetId === id) return;
+        state.datasetId = id;
+        state.chartType = null;
+        state.locked = false;
+        render();
+      });
+    });
+    var chBtns = CHART_TYPES.map(function (ct) {
+      return choice(ct, function () {
+        state.chartType = ct.id;
+        state.locked = false;
+        render();
+      });
+    });
+    var lockBtn = h('button.wk-btn', {
+      type: 'button',
+      'data-value': 'lock',
+      onclick: function () {
+        if (!state.chartType) return;
+        state.locked = true;
+        if (evaluateChoice(state.datasetId, state.chartType).ok) {
+          if (state.datasetId === 'share') state.solvedShare = true;
+          if (state.datasetId === 'trend') state.solvedTrend = true;
+          if (state.datasetId === 'compare') state.solvedCompare = true;
+        }
+        render();
+        sync();
+      }
+    }, [bi({ vi: 'Chốt', en: 'Lock it in' })]);
+
+    var figBox = h('div');
+    var msg = h('div.wk-msg', { 'aria-live': 'polite' });
 
     function render() {
-      clear(container);
-      var ds = DATASETS[state.datasetId];
-      var ev = evaluateChoice(state.datasetId, state.chartType);
-
-      var dsRow = h('div', { class: 'wk-row' });
-      ['share', 'trend', 'compare'].forEach(function (id) {
-        dsRow.appendChild(h('button', {
-          type: 'button',
-          class: 'wk-btn' + (state.datasetId === id ? ' is-active' : ''),
-          onClick: function () {
-            state.datasetId = id;
-            state.chartType = 'bar';
-            render();
-          }
-        }, [bi({ vi: DATASETS[id].vi, en: DATASETS[id].en })]));
-      });
-
-      var chartTypes = [
-        { id: 'bar', vi: 'Biểu đồ cột', en: 'Bar chart' },
-        { id: 'double-bar', vi: 'Biểu đồ cột kép', en: 'Double bar' },
-        { id: 'pie', vi: 'Hình quạt tròn', en: 'Pie chart' },
-        { id: 'line', vi: 'Đoạn thẳng', en: 'Line chart' }
-      ];
-      var chRow = h('div', { class: 'wk-row' });
-      chartTypes.forEach(function (ct) {
-        chRow.appendChild(h('button', {
-          type: 'button',
-          class: 'wk-btn' + (state.chartType === ct.id ? ' is-active' : ''),
-          onClick: function () {
-            state.chartType = ct.id;
-            var check = evaluateChoice(state.datasetId, ct.id);
-            if (check.ok) {
-              if (state.datasetId === 'share') state.solvedShare = true;
-              if (state.datasetId === 'trend') state.solvedTrend = true;
-              if (state.datasetId === 'compare') state.solvedCompare = true;
-            }
-            sync();
-            render();
-          }
-        }, [bi({ vi: ct.vi, en: ct.en })]));
-      });
-
-      var figBox = h('div');
-      figBox.innerHTML = drawChartSvg(ds, state.chartType);
-
-      var msg = h('div', { class: 'wk-msg' }, [
-        bi({ vi: ev.feedbackVi, en: ev.feedbackEn })
-      ]);
-
-      container.appendChild(dsRow);
-      container.appendChild(chRow);
-      container.appendChild(figBox);
-      container.appendChild(msg);
+      figBox.innerHTML = drawChartSvg(DATASETS[state.datasetId], state.chartType);
+      clear(msg);
+      msg.appendChild(bi(message()));
+      dsBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === state.datasetId)); });
+      chBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === state.chartType)); });
     }
 
+    container.appendChild(h('div.wk-controls', null, [h('div.wk-seg', null, dsBtns)]));
+    container.appendChild(figBox);
+    container.appendChild(h('div.wk-controls', null, [h('div.wk-seg', null, chBtns), lockBtn]));
+    container.appendChild(msg);
     render();
   }
 

@@ -11,7 +11,7 @@
 
   var EVENTS = [
     { id: 'even', vi: 'Số chẵn', en: 'Even number' },
-    { id: 'gt4', vi: 'Lớn hơn 4', en: 'Greater than 4' },
+    { id: 'mult4', vi: 'Chia hết cho 4', en: 'Multiple of 4' },
     { id: 'prime', vi: 'Số nguyên tố', en: 'Prime number' }
   ];
 
@@ -43,7 +43,7 @@
     var all = outcomes(setupId);
     return all.filter(function (x) {
       if (eventId === 'even') return x % 2 === 0;
-      if (eventId === 'gt4') return x > 4;
+      if (eventId === 'mult4') return x % 4 === 0;
       if (eventId === 'prime') return isPrime(x);
       return false;
     });
@@ -91,36 +91,61 @@
     return out;
   }
 
+  /** At most 3 decimals, no trailing zeros: 0.4 -> '0,4' (vi) or '0.4' (en). k/20 and k/200 are always exact this way. */
+  function decimal(x, lang) {
+    var s = String(Math.round(x * 1000) / 1000);
+    return lang === 'vi' ? s.replace('.', ',') : s;
+  }
+  /** True when the value has at most 3 decimals, so '=' may be written instead of '≈'. */
+  function isExact(x) { return Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-9; }
+
   function trialLab(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, svg = KL.svg, el = svg.el;
     var state = {
-      setupId: 'die',
-      eventId: 'even',
+      setupId: 'cards',
+      eventId: 'prime',
       seed: 17,
-      lastSim: null,
+      runs: {},             /* { 20: result, 200: result } for the setup and event on screen */
       changedEvent: false,
       changedSetup: false,
       ran20: false,
-      ran200: false
+      ran200: false         /* the task compares two runs, so it needs both of them */
     };
 
-    var board = svg.create(400, 230, {
+    var board = svg.create(400, 226, {
       alt: {
-        vi: 'Các kết quả có thể, kết quả thuận lợi được tô đậm và thanh so sánh xác suất lí thuyết với thực nghiệm',
-        en: 'Possible outcomes with favourable ones highlighted and bars comparing theoretical and experimental probability'
+        vi: 'Các kết quả có thể, kết quả thuận lợi được tô đậm; ba thanh so P(E) với k/n của lần chạy 20 và 200 lần thử',
+        en: 'Possible outcomes with favourable ones highlighted; three bars compare P(E) with k/n from the 20-trial and 200-trial runs'
       }
     });
     var readout = h('p.wk-readout', { 'aria-live': 'polite' });
     var note = h('p.wk-msg', { 'aria-live': 'polite' });
 
+    var doneSent = {};
     function checkTasks() {
       var done = tasksDone(state);
-      Object.keys(done).forEach(function (id) { if (done[id]) ctx.done(id); });
+      Object.keys(done).forEach(function (id) { if (done[id] && !doneSent[id]) { doneSent[id] = true; ctx.done(id); } });
     }
 
-    function fmtDec(x, lang) {
-      var s = x.toFixed(2);
-      return lang === 'vi' ? s.replace('.', ',') : s;
+    function label(x, y, text, fill, anchor) {
+      board.appendChild(el('text', { x: x, y: y, 'font-size': 21, 'font-weight': 700, 'text-anchor': anchor || 'middle', fill: fill, text: text }));
+    }
+    /* A number whose decimal mark differs between the languages: same place, one language at a time. */
+    function decimalLabel(x, y, value, fill) {
+      var vi = decimal(value, 'vi'), en = decimal(value, 'en');
+      if (vi === en) { label(x, y, vi, fill, 'start'); return; }
+      var at = { x: x, y: y, 'font-size': 21, 'font-weight': 700, 'text-anchor': 'start', fill: fill };
+      board.appendChild(el('g', { class: 'bi-svg' }, [
+        el('text', Object.assign({ class: 'vi', text: vi }, at)),
+        el('text', Object.assign({ class: 'en en-swap', text: en }, at))
+      ]));
+    }
+
+    var BAR_X = 90, BAR_W = 210;
+    function bar(y, name, ratio, color, ink) {
+      label(82, y + 20, name, ink, 'end');
+      board.appendChild(el('rect', { x: BAR_X, y: y, width: BAR_W, height: 26, rx: 6, fill: '#e2e8f0' }));
+      if (ratio != null) board.appendChild(el('rect', { class: 'lab-bar', x: BAR_X, y: y, width: BAR_W * ratio, height: 26, fill: color }));
     }
 
     function draw() {
@@ -131,7 +156,7 @@
       fav.forEach(function (v) { favSet[v] = true; });
       var p = probability(fav.length, all.length);
 
-      board.appendChild(el('rect', { width: 400, height: 230, rx: 14, fill: '#f8fafc' }));
+      board.appendChild(el('rect', { width: 400, height: 226, rx: 14, fill: '#f8fafc' }));
 
       /* Row of outcome chips */
       var n = all.length;
@@ -139,108 +164,89 @@
       var chipW = Math.min(46, Math.floor((368 - gap * (n - 1)) / n));
       var totalW = chipW * n + gap * (n - 1);
       var startX = Math.round((400 - totalW) / 2);
-
       all.forEach(function (val, idx) {
         var x = startX + idx * (chipW + gap);
         var ok = !!favSet[val];
         board.appendChild(el('rect', {
-          x: x, y: 20, width: chipW, height: 42, rx: 8,
+          x: x, y: 18, width: chipW, height: 44, rx: 8,
           fill: ok ? '#dcfce7' : '#ffffff',
           stroke: ok ? '#15803d' : '#cbd5e1',
           'stroke-width': ok ? 2.5 : 1.5
         }));
-        board.appendChild(svg.biText(x + chipW / 2, 47, String(val), {
-          size: 18, weight: 700, fill: ok ? '#14532d' : '#475569'
-        }));
+        label(x + chipW / 2, 47, String(val), ok ? '#14532d' : '#475569');
       });
 
-      /* Theoretical bar */
-      var barX = 128, barW = 220;
-      board.appendChild(svg.biText(118, 114, { vi: 'P(E)', en: 'P(E)' }, {
-        size: 18, weight: 700, fill: '#1d4ed8', anchor: 'end'
-      }));
-      board.appendChild(el('rect', { x: barX, y: 94, width: barW, height: 26, rx: 6, fill: '#e2e8f0' }));
-      board.appendChild(el('rect', {
-        x: barX, y: 94, width: Math.round(barW * p.ratio), height: 26, rx: 6, fill: '#2563eb'
-      }));
-      board.appendChild(svg.biText(barX + barW + 8, 114, p.num + '/' + p.den, {
-        size: 18, weight: 700, fill: '#1e3a8a', anchor: 'start'
-      }));
+      bar(84, 'P(E)', p.ratio, '#2563eb', '#1d4ed8');
+      label(BAR_X + BAR_W + 8, 104, p.num + '/' + p.den, '#1e3a8a', 'start');
+      [20, 200].forEach(function (count, i) {
+        var y = 130 + i * 46, run = state.runs[count];
+        bar(y, 'k/' + count, run ? run.pExp : null, '#ea580c', '#c2410c');
+        if (run) decimalLabel(BAR_X + BAR_W + 8, y + 20, run.pExp, '#9a3412');
+      });
 
-      /* Experimental bar */
-      board.appendChild(svg.biText(118, 164, { vi: 'k / n', en: 'k / n' }, {
-        size: 18, weight: 700, fill: '#c2410c', anchor: 'end'
-      }));
-      board.appendChild(el('rect', { x: barX, y: 144, width: barW, height: 26, rx: 6, fill: '#e2e8f0' }));
-      if (state.lastSim) {
-        board.appendChild(el('rect', {
-          x: barX, y: 144, width: Math.round(barW * state.lastSim.pExp), height: 26, rx: 6, fill: '#ea580c'
-        }));
-        board.appendChild(svg.biText(barX + barW + 8, 164, fmtDec(state.lastSim.pExp, 'en'), {
-          size: 18, weight: 700, fill: '#9a3412', anchor: 'start'
-        }));
-      } else {
-        board.appendChild(svg.biText(barX + barW / 2, 163, '—', {
-          size: 18, weight: 700, fill: '#64748b'
-        }));
-      }
-
-      /* Readout */
       KL.ui.clear(readout);
+      var sign = isExact(p.ratio) ? ' = ' : ' ≈ ';
       readout.appendChild(bi({
-        vi: 'Thuận lợi: ' + fav.length + ' / ' + all.length + ' ⇒ P(E) = ' + p.num + '/' + p.den + ' ≈ ' + fmtDec(p.ratio, 'vi'),
-        en: 'Favourable: ' + fav.length + ' / ' + all.length + ' ⇒ P(E) = ' + p.num + '/' + p.den + ' ≈ ' + fmtDec(p.ratio, 'en')
+        vi: 'Thuận lợi: ' + fav.length + ' trong ' + all.length + ' ⇒ P(E) = ' + p.num + '/' + p.den + sign + decimal(p.ratio, 'vi'),
+        en: 'Favourable: ' + fav.length + ' of ' + all.length + ' ⇒ P(E) = ' + p.num + '/' + p.den + sign + decimal(p.ratio, 'en')
       }));
 
       KL.ui.clear(note);
-      if (state.lastSim) {
-        var est = estimateCount(state.lastSim.pExp, 1000);
-        note.appendChild(bi({
-          vi: 'Thử ' + state.lastSim.n + ' lần: xảy ra ' + state.lastSim.hits + ' lần (k/n ≈ ' + fmtDec(state.lastSim.pExp, 'vi') + '). Dự báo trên 1 000 lần: khoảng ' + est + ' lần.',
-          en: 'Ran ' + state.lastSim.n + ' trials: ' + state.lastSim.hits + ' hits (k/n ≈ ' + fmtDec(state.lastSim.pExp, 'en') + '). Forecast in 1,000 trials: about ' + est + '.'
-        }));
-      } else {
-        note.appendChild(bi({
-          vi: 'Bấm chạy thử 20 lần rồi 200 lần để so sánh k/n với P(E).',
-          en: 'Run 20 trials then 200 trials to compare k/n with P(E).'
-        }));
-      }
+      note.appendChild(bi(message()));
+      [setupBtns, eventBtns].forEach(function (group, i) {
+        var on = i ? state.eventId : state.setupId;
+        group.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === on)); });
+      });
     }
 
+    function message() {
+      var a = state.runs[20], b = state.runs[200];
+      function line(r, lang) {
+        return lang === 'vi'
+          ? 'Thử ' + r.n + ' lần, E xảy ra ' + r.hits + ' lần: k/n = ' + decimal(r.pExp, 'vi') + '.'
+          : r.n + ' trials, E happened ' + r.hits + ' times: k/n = ' + decimal(r.pExp, 'en') + '.';
+      }
+      if (a && b) return {
+        vi: line(a, 'vi') + ' ' + line(b, 'vi') + ' Khi thử rất nhiều lần, k/n thường gần P(E) hơn, có lúc vẫn lệch.',
+        en: line(a, 'en') + ' ' + line(b, 'en') + ' With very many trials k/n is usually closer to P(E), but it can still be off.'
+      };
+      if (a) return { vi: line(a, 'vi') + ' Con so với P(E), rồi thử 200 lần.', en: line(a, 'en') + ' Compare with P(E), then run 200 trials.' };
+      if (b) return { vi: line(b, 'vi') + ' Con thử thêm 20 lần để so hai kết quả.', en: line(b, 'en') + ' Now run 20 trials to compare the two results.' };
+      return { vi: 'E là biến cố con chọn. Thử 20 lần, rồi 200 lần, để so k/n với P(E).', en: 'E is the event you pick. Run 20 trials, then 200, to compare k/n with P(E).' };
+    }
+
+    function choice(item, onPick) {
+      return h('button', { type: 'button', 'data-value': item.id, 'aria-pressed': 'false', onclick: onPick }, [bi({ vi: item.vi, en: item.en })]);
+    }
     var setupBtns = SETUPS.map(function (s) {
-      return h('button.wk-btn', {
-        type: 'button',
-        onclick: function () {
-          state.setupId = s.id;
-          state.lastSim = null;
-          state.changedSetup = true;
-          draw();
-          checkTasks();
-        }
-      }, [bi({ vi: s.vi, en: s.en })]);
+      return choice(s, function () {
+        if (s.id === state.setupId) return;
+        state.changedSetup = state.changedSetup || s.id !== 'cards';
+        state.setupId = s.id;
+        state.runs = {};
+        draw();
+        checkTasks();
+      });
     });
-
     var eventBtns = EVENTS.map(function (ev) {
-      return h('button.wk-btn', {
-        type: 'button',
-        onclick: function () {
-          state.eventId = ev.id;
-          state.lastSim = null;
-          state.changedEvent = true;
-          draw();
-          checkTasks();
-        }
-      }, [bi({ vi: ev.vi, en: ev.en })]);
+      return choice(ev, function () {
+        if (ev.id === state.eventId) return;
+        state.changedEvent = true;
+        state.eventId = ev.id;
+        state.runs = {};
+        draw();
+        checkTasks();
+      });
     });
-
     var simBtns = [20, 200].map(function (count) {
       return h('button.wk-btn', {
         type: 'button',
+        'data-value': 'run' + count,
         onclick: function () {
           state.seed += 13;
-          state.lastSim = simulate(state.setupId, state.eventId, count, state.seed);
+          state.runs[count] = simulate(state.setupId, state.eventId, count, state.seed);
           if (count === 20) state.ran20 = true;
-          if (count === 200) state.ran200 = true;
+          if (state.runs[20] && state.runs[200]) state.ran200 = true;
           draw();
           checkTasks();
         }
@@ -248,8 +254,8 @@
     });
 
     host.appendChild(board);
-    host.appendChild(h('div.wk-controls', null, setupBtns));
-    host.appendChild(h('div.wk-controls', null, eventBtns));
+    host.appendChild(h('div.wk-controls', null, [h('div.wk-seg', null, setupBtns)]));
+    host.appendChild(h('div.wk-controls', null, [h('div.wk-seg', null, eventBtns)]));
     host.appendChild(h('div.wk-controls', null, simBtns));
     host.appendChild(readout);
     host.appendChild(note);
@@ -265,6 +271,8 @@
     rng: rng,
     simulate: simulate,
     estimateCount: estimateCount,
+    decimal: decimal,
+    isExact: isExact,
     tasksDone: tasksDone
   };
 
