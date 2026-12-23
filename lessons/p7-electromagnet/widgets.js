@@ -144,9 +144,9 @@
       return { iron: { vi: 'sắt non', en: 'soft iron' }, wood: { vi: 'gỗ', en: 'wood' }, air: { vi: 'không khí', en: 'air' } }[st.core];
     }
 
-    function arrow(x, y, dx, dy) {
+    function arrow(x, y, dx, dy, role) {
       var len = 20, x2 = x + dx * len, y2 = y + dy * len;
-      g.appendChild(el('line', { x1: x, y1: y, x2: x2, y2: y2, stroke: C.blue, 'stroke-width': 4 }));
+      g.appendChild(el('line', { x1: x, y1: y, x2: x2, y2: y2, stroke: C.blue, 'stroke-width': 4, 'data-role': role }));
       var px = -dy, py = dx;
       g.appendChild(el('path', { d: 'M' + (x2 + px * 7) + ',' + (y2 + py * 7) + ' L' + (x2 + dx * 11) + ',' + (y2 + dy * 11) + ' L' + (x2 - px * 7) + ',' + (y2 - py * 7) + ' z', fill: C.blue }));
     }
@@ -162,14 +162,19 @@
       var copper = '#b45309', ink = C.ink;
 
       // battery (cells in series: long line = positive) and switch, wired to the two ends of the conductor
-      var bx = 60, by = 268;
+      // reversing the battery turns the drawn cells round too: the current must always leave the + end
+      var bx = 60, by = 268, tall = st.reversed ? 10 : 0, low = 10 - tall;
       for (var c = 0; c < st.cells; c++) {
         var x = bx + c * 26;
-        g.appendChild(el('line', { x1: x, y1: by - 16, x2: x, y2: by + 16, stroke: ink, 'stroke-width': 4 }));
-        g.appendChild(el('line', { x1: x + 10, y1: by - 8, x2: x + 10, y2: by + 8, stroke: ink, 'stroke-width': 4 }));
+        g.appendChild(el('line', { x1: x + tall, y1: by - 16, x2: x + tall, y2: by + 16, stroke: ink, 'stroke-width': 4, 'data-role': 'plate-plus' }));
+        g.appendChild(el('line', { x1: x + low, y1: by - 8, x2: x + low, y2: by + 8, stroke: ink, 'stroke-width': 4, 'data-role': 'plate-minus' }));
       }
-      g.appendChild(S.biText(bx - 14, by - 26, '+', { size: 32, weight: 800, fill: ink }));
-      g.appendChild(S.biText(bx + st.cells * 26 - 4, by - 26, '−', { size: 32, weight: 800, fill: ink }));
+      var leftX = bx - 14, rightX = bx + st.cells * 26 - 4;
+      var plus = S.biText(st.reversed ? rightX : leftX, by - 26, '+', { size: 32, weight: 800, fill: ink });
+      var minus = S.biText(st.reversed ? leftX : rightX, by - 26, '−', { size: 32, weight: 800, fill: ink });
+      plus.setAttribute('data-role', 'sign-plus'); minus.setAttribute('data-role', 'sign-minus');
+      g.appendChild(plus);
+      g.appendChild(minus);
       var sx = 190;
       g.appendChild(el('circle', { cx: sx, cy: by, r: 4, fill: ink }));
       g.appendChild(el('circle', { cx: sx + 34, cy: by, r: 4, fill: ink }));
@@ -180,11 +185,11 @@
       g.appendChild(el('path', { d: 'M' + (bx + st.cells * 26) + ',' + by + ' L' + sx + ',' + by, fill: 'none', stroke: lead, 'stroke-width': 4 }));
       g.appendChild(el('path', { d: 'M' + (sx + 34) + ',' + by + ' L' + RX + ',' + by + ' L' + RX + ',90 L' + X1 + ',90 L' + X1 + ',' + CY, fill: 'none', stroke: lead, 'stroke-width': 4 }));
 
-      // current arrows (conventional current leaves the + end): left lead goes UP, right lead goes DOWN; both flip when the battery is reversed
+      // current arrows (conventional current leaves the + end): + on the left sends it UP the left lead and DOWN the right one; reversing the battery flips both
       if (st.on) {
         var dir = st.reversed ? -1 : 1;
-        arrow(bx - 30, 179 + 10 * dir, 0, -dir);
-        arrow(RX, 118 - 10 * dir, 0, dir);
+        arrow(bx - 30, 179 + 10 * dir, 0, -dir, 'current-left');
+        arrow(RX, 118 - 10 * dir, 0, dir, 'current-right');
       }
 
       var kx, ky;
@@ -267,21 +272,21 @@
       KL.ui.clear(status);
       status.appendChild(bi(!st.on
         ? (coil
-            ? { vi: 'Công tắc ngắt nên dòng điện bằng 0, lõi sắt non mất gần hết từ tính, kẹp giấy rơi xuống và kim la bàn về hướng Bắc.',
-                en: 'Switch open: the current is zero, the soft iron loses almost all its magnetism so the clips fall and the compass returns to north.' }
-            : { vi: 'Công tắc ngắt nên không có dòng điện, kim la bàn chỉ hướng Bắc. Hãy đóng công tắc rồi nhìn kim.',
-                en: 'Switch open: no current, the compass points north. Close the switch and watch the needle.' })
+            ? { vi: 'Công tắc đang ngắt: dòng điện bằng 0, số kẹp hút được là 0, kim la bàn chỉ hướng Bắc.',
+                en: 'Switch open: current is zero, clips held is 0, and the compass needle points north.' }
+            : { vi: 'Công tắc ngắt: không có dòng điện, kim la bàn chỉ hướng Bắc. Hãy đóng công tắc để quan sát.',
+                en: 'Switch open: no current, compass points north. Close the switch to observe.' })
         : (coil
-            ? { vi: 'Đầu phải ống dây là cực ' + poles.right + ', đầu trái là cực ' + poles.left + '. Đổi chiều pin thì hai cực đổi chỗ và kim lệch về phía ngược lại.',
-                en: 'The right end of the coil is pole ' + poles.right + ', the left end is pole ' + poles.left + '. Reverse the battery and the poles swap and the needle turns the other way.' }
-            : { vi: 'Có dòng điện trong dây thẳng nên kim la bàn lệch khỏi hướng Bắc. Đổi chiều pin thì kim lệch về phía ngược lại.',
-                en: 'A current in a straight wire: the compass needle turns away from north. Reverse the battery and it turns the other way.' })));
+            ? { vi: 'Đầu phải ống dây: cực ' + poles.right + ', đầu trái: cực ' + poles.left + '. Thử đổi chiều pin hoặc ngắt công tắc để xem thay đổi.',
+                en: 'Right end of coil: pole ' + poles.right + ', left end: pole ' + poles.left + '. Try reversing the battery or opening the switch.' }
+            : { vi: 'Có dòng điện trong dây thẳng, kim la bàn đang lệch khỏi hướng Bắc. Thử đổi chiều pin để quan sát.',
+                en: 'Current flows in the straight wire and the compass turns off north. Try reversing the battery to observe.' })));
       KL.ui.clear(msg);
       msg.style.display = 'none';
       if (coil && st.core !== 'iron' && st.on) {
         msg.style.display = '';
-        msg.appendChild(bi({ vi: 'Lõi gỗ hoặc không khí không làm từ trường mạnh lên rõ rệt: cùng số vòng và số pin mà hút rất ít kẹp, kim lệch ít.',
-          en: 'A wood core or no core does not strengthen the field noticeably: with the same turns and cells it holds very few clips and the needle turns little.' }));
+        msg.appendChild(bi({ vi: 'Đang dùng lõi ' + coreName().vi + ': giữ nguyên số vòng và số pin rồi so số kẹp và góc lệch kim với lõi sắt non.',
+          en: 'Using ' + coreName().en + ' core: keep turns and cells the same and compare clips and needle turn with soft iron.' }));
       }
 
       // tasks

@@ -5,8 +5,20 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, AR = KL.svg.arrow;
+  var KL = root.KL, AR = KL.svg.arrow;
   var INK = '#1e293b', MUTED = '#64748b', PURPLE = '#7c3aed', DPURPLE = '#6d28d9', GREEN = '#15803d', ORANGE = '#c2410c', RED = '#dc2626', BLUE = '#1d4ed8';
+  function escXml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var vs = Math.max(22, opts.size || 22);
+    var es = Math.max(18, Math.round(vs * 0.82));
+    var gap = Math.max(Math.ceil(vs * 1.15), opts.gap || 0);
+    var anchor = opts.anchor || 'middle';
+    var fill = opts.fill || INK;
+    var weight = opts.weight || 700;
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + vs + '" font-weight="' + weight + '" fill="' + fill + '">' + escXml(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + es + '" font-weight="' + weight + '" fill="' + fill + '"' + (opts.enFill ? ' style="fill:' + opts.enFill + '"' : '') + '>' + escXml(en) + '</text></g>';
+  }
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function pic(inner, h) { h = h || 220; return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
@@ -96,7 +108,7 @@
     (opts.wrong || []).forEach(function (a) { s += lines(V, ox, oy, k, [a], 'no', RED); });
     var n = good.length;
     s += num(320, 118, String(n), n ? DPURPLE : RED, 66);
-    s += T(320, 158, 'đường', 'lines', { size: 24, weight: 800, fill: MUTED });
+    s += T(320, 158, 'đường', n === 1 ? 'line' : 'lines', { size: 24, weight: 800, fill: MUTED });
     return pic(s);
   }
   /** góc (độ) của đường đi từ tâm hình tới đỉnh thứ i: dùng để vẽ đúng đường chéo / đường qua đỉnh đáy */
@@ -112,20 +124,19 @@
   /* vuông to và vuông nhỏ: cùng 4 đường (chống ngộ nhận "hình to nhiều đường hơn") */
   var picSizes = (function () {
     var big = verts('square'), small = verts('square');
-    var s = '<polygon points="' + P(map(big, 30, 20, 1.7)) + '" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="5" stroke-linejoin="round"/>' +
-      lines(big, 30, 20, 1.7, axisAngles(big), 'ax', GREEN) + num(120, 205, '4', GREEN, 34) +
-      '<polygon points="' + P(map(small, 250, 62, 0.85)) + '" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="5" stroke-linejoin="round"/>' +
-      lines(small, 250, 62, 0.85, axisAngles(small), 'ax', GREEN) + num(292, 205, '4', GREEN, 34);
+    var s = '<polygon points="' + P(map(big, 34, 6, 1.5)) + '" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="5" stroke-linejoin="round"/>' +
+      lines(big, 34, 6, 1.5, axisAngles(big), 'ax', GREEN) + num(109, 206, '4', GREEN, 34) +
+      '<polygon points="' + P(map(small, 250, 38, 0.85)) + '" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="5" stroke-linejoin="round"/>' +
+      lines(small, 250, 38, 0.85, axisAngles(small), 'ax', GREEN) + num(292.5, 206, '4', GREEN, 34);
     return pic(s);
   })();
 
-  /* ba hình cỡ khác nhau, mỗi hình vẽ kèm đường đối xứng thật của nó */
+  /* ba hình cỡ khác nhau, KHÔNG kẻ đường nào: trẻ phải nhớ hoặc gấp thử trong đầu */
   var picThree = (function () {
     var s = '';
     [['rectangle', 18, 76, 1.2], ['tri-equ', 172, 58, 1.0], ['square', 296, 82, 0.8]].forEach(function (row) {
       var V = verts(row[0]);
-      s += '<polygon points="' + P(map(V, row[1], row[2], row[3])) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5" stroke-linejoin="round"/>' +
-        lines(V, row[1], row[2], row[3], axisAngles(V), 'ax', GREEN);
+      s += '<polygon points="' + P(map(V, row[1], row[2], row[3])) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5" stroke-linejoin="round"/>';
     });
     return pic(s);
   })();
@@ -173,7 +184,7 @@
         var g = seg([[cx - 46 * k, oy - 46 * k], [cx + 46 * k, oy - 46 * k], [cx + 46 * k, oy + 46 * k], [cx - 46 * k, oy + 46 * k]], a, 0);
         s += '<line class="ax" x1="' + g.x1.toFixed(1) + '" y1="' + g.y1.toFixed(1) + '" x2="' + g.x2.toFixed(1) + '" y2="' + g.y2.toFixed(1) + '" stroke="' + GREEN + '" stroke-width="3.5" stroke-dasharray="10 8"/>';
       });
-      s += num(cx, oy + 66 * k, String(letterAxes(ch).length), DPURPLE, 28);
+      s += num(cx, oy + 74 * k, String(letterAxes(ch).length), DPURPLE, 28);
     });
     return s;
   }
@@ -200,12 +211,13 @@
   var HALF = [2, 8, 13, 20];
   var HALF_ANS = HALF.map(function (i) { return mir(i, 'v'); });
   var picMirrorHalf = pic(gridPic(HALF, HALF_ANS, 'v', 40, 44) +
-    AR(268, 70, 300, 70, MUTED) + num(334, 96, String(HALF.length), DPURPLE, 40) + T(334, 140, 'ô đã tô', 'filled cells', { size: 24, weight: 800, fill: MUTED }));
+    AR(258, 70, 286, 70, MUTED) + num(326, 96, String(HALF.length), DPURPLE, 40) + T(326, 140, 'ô đã tô', 'filled cells', { size: 22, weight: 800, fill: MUTED }));
   var picMirrorFull = pic(gridPic(HALF, HALF_ANS, 'v', 40, 44, true) +
-    [[1, '2'], [2, '1'], [3, '1'], [4, '2']].map(function (row) {
-      return num(40 + row[0] * CELL + CELL / 2, 32, row[1], row[1] === '1' ? GREEN : ORANGE, 28);
-    }).join('') +
-    T(318, 100, 'cách đều', 'same gap', { size: 26, weight: 800, fill: INK }));
+    '<path d="M92,30 Q142,2 186,26" fill="none" stroke="' + ORANGE + '" stroke-width="4"/><path d="M174,14 L188,28 L170,32" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>' +
+    T(318, 104, 'gấp thử', 'try the fold', { size: 24, weight: 800, fill: INK }));
+  var AREA_HALF = [1, 2, 8, 14, 20];
+  var picGridArea = pic(gridPic(AREA_HALF, [], 'v', 98, 42) +
+    num(98 + 4.5 * CELL, 42 + 2.4 * CELL, '?', ORANGE, 42));
 
   /* ---------- khối vẽ nghiêng: mặt bên là hình bình hành thật ---------- */
   function solid(kind, cx, cy, s) {
@@ -224,7 +236,7 @@
         '<ellipse cx="' + cx + '" cy="' + top.toFixed(1) + '" rx="' + r.toFixed(1) + '" ry="' + (r * 0.33).toFixed(1) + '" fill="#ffedd5" stroke="' + INK + '" stroke-width="4"/>' +
         '<path d="M' + Pt(cx - r, bot) + ' A' + r.toFixed(1) + ',' + (r * 0.33).toFixed(1) + ' 0 0 1 ' + Pt(cx + r, bot) + '" fill="none" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 7"/>';
     }
-    if (kind === 'cuboid') { w = s * 1.2; h = s * 0.8; x = cx - w / 2; y = cy - h / 2; }
+    if (kind === 'cuboid') { w = s * 0.72; h = s * 1.04; x = cx - w / 2; y = cy - h / 2; }   // hộp sữa dựng đứng
     var x2 = x + w, y2 = y + h;
     out += S([Pt(x, y), Pt(x2, y), Pt(x2 + ox, y - oy), Pt(x + ox, y - oy)], '#ddd6fe', 'face');
     out += S([Pt(x2, y), Pt(x2 + ox, y - oy), Pt(x2 + ox, y2 - oy), Pt(x2, y2)], '#c7d2fe', 'face');
@@ -234,15 +246,24 @@
     return out;
   }
   function solidCard(kind, label, sub) {
-    return pic(solid(kind, 118, 100, 108) + T(118, 184, label[0], label[1], { size: 24, weight: 800, fill: INK }) +
-      T(300, 92, sub[0], sub[1], { size: 26, weight: 800, fill: sub[2] }));
+    return pic(solid(kind, 118, 96, 104) + T(118, 184, label[0], label[1], { size: 22, weight: 800, fill: INK }) +
+      T(300, 92, sub[0], sub[1], { size: 22, weight: 800, fill: sub[2] }));
   }
-  var picCube = solidCard('cube', ['xúc xắc', 'dice'], ['6 mặt vuông', '6 square faces', DPURPLE]);
+  var picCube = solidCard('cube', ['xúc xắc', 'die'], ['6 mặt vuông', '6 square faces', DPURPLE]);
   var picCuboid = solidCard('cuboid', ['hộp sữa', 'milk carton'], ['6 mặt', '6 faces', DPURPLE]);
   var picCylinder = solidCard('cylinder', ['lon nước', 'drink can'], ['lăn được', 'can roll', GREEN]);
   var picSphere = solidCard('sphere', ['quả bóng', 'ball'], ['lăn khắp', 'rolls anywhere', GREEN]);
 
   /* ---------- hình mở đầu: gấp hình chữ nhật theo đường chéo ---------- */
+  var figFoldHook = (function () {
+    var R = [[0, 0], [100, 0], [100, 60], [0, 60]], k = 1.5, ox = 26, oy = 46;
+    var s = '<polygon points="' + P(map(R, ox, oy, k)) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5" stroke-linejoin="round"/>';
+    s += '<line class="no" x1="' + (ox + 0 * k) + '" y1="' + (oy + 0 * k) + '" x2="' + (ox + 100 * k) + '" y2="' + (oy + 60 * k) + '" stroke="' + ORANGE + '" stroke-width="4" stroke-dasharray="11 8"/>';
+    s += AR(192, 104, 220, 104, MUTED);
+    s += T(304, 76, 'gấp theo chéo', 'fold diagonal', { size: 22, weight: 800, fill: INK });
+    s += T(304, 142, 'có khít không?', 'does it fit?', { size: 22, weight: 800, fill: ORANGE });
+    return pic(s);
+  })();
   var figFoldFail = (function () {
     var R = [[0, 0], [100, 0], [100, 60], [0, 60]], k = 1.5, ox = 26, oy = 46;
     var diag = Math.atan2(60, 100) * 180 / Math.PI;
@@ -250,17 +271,45 @@
     var s = '<polygon points="' + P(map(R, ox, oy, k)) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5" stroke-linejoin="round"/>';
     s += '<line class="no" x1="' + (ox + 0 * k) + '" y1="' + (oy + 0 * k) + '" x2="' + (ox + 100 * k) + '" y2="' + (oy + 60 * k) + '" stroke="' + RED + '" stroke-width="4" stroke-dasharray="11 8"/>';
     s += '<polygon points="' + P(map([[0, 0], [b[0], b[1]], [100, 60]], ox, oy, k)) + '" fill="#fecaca" stroke="' + RED + '" stroke-width="4" stroke-linejoin="round"/>';
-    s += AR(192, 104, 222, 104, MUTED);
-    s += T(312, 78, 'gấp theo chéo', 'fold the diagonal', { size: 24, weight: 800, fill: INK });
-    s += T(312, 140, 'hai nửa lệch', 'they stick out', { size: 24, weight: 800, fill: RED });
+    s += AR(192, 104, 220, 104, MUTED);
+    s += T(304, 76, 'gấp theo chéo', 'fold diagonal', { size: 22, weight: 800, fill: INK });
+    s += T(304, 142, 'hai nửa lệch', 'they stick out', { size: 22, weight: 800, fill: RED });
     return pic(s);
   })();
 
-  /* ---------- sơ đồ tổng kết: một hình chứa cả bài ---------- */
+  /* p-diag: hình vuông và hình chữ nhật CÙNG gấp theo đường chéo (nửa gấp lên tính bằng phép gương), cùng màu, không chữ */
+  function foldedOnDiagonal(w, h, ox, oy) {
+    var b = reflect([w, 0], [0, 0], Math.atan2(h, w) * 180 / Math.PI);
+    function M(V) { return P(map(V, ox, oy, 1)); }
+    return '<polygon class="ghost" points="' + M([[0, 0], [w, 0], [w, h]]) + '" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>' +
+      '<polygon class="under" points="' + M([[0, 0], [w, h], [0, h]]) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<polygon class="flap" points="' + M([[0, 0], [w, h], b]) + '" fill="#fde68a" fill-opacity="0.75" stroke="' + ORANGE + '" stroke-width="4" stroke-linejoin="round"/>';
+  }
+  var figDiagPair = pic(foldedOnDiagonal(112, 112, 44, 46) + foldedOnDiagonal(150, 90, 216, 40));
+  /* p-size: kéo dài hình vuông thành hình chữ nhật cùng chiều cao; không kẻ đường đối xứng nào */
+  var figStretch = pic('<rect class="shape" x="34" y="66" width="88" height="88" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5"/>' +
+    AR(140, 110, 182, 110, MUTED, 5) +
+    '<rect class="shape" x="202" y="66" width="164" height="88" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5"/>' + num(284, 125, '?', ORANGE, 42));
+  /* a-cut: tờ giấy gấp đôi (hai lớp), nếp gấp nét đứt ở mép trái, nửa ngôi sao có cạnh giữa nằm đúng trên nếp gấp */
+  var HALF_STAR = (function () {
+    var out = [], i, a, R;
+    for (i = 0; i <= 5; i++) { a = (90 - 36 * i) * Math.PI / 180; R = i % 2 ? 27 : 70; out.push([R * Math.cos(a), -R * Math.sin(a)]); }
+    return out;
+  })();
+  var figHalfStar = pic('<rect x="80" y="30" width="146" height="164" fill="#c7d2fe" stroke="' + DPURPLE + '" stroke-width="3"/>' +
+    '<rect x="74" y="24" width="146" height="164" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="3"/>' +
+    '<polygon class="half-star" points="' + P(map(HALF_STAR, 74, 106, 1)) + '" fill="#fde68a" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<line class="fold" x1="74" y1="14" x2="74" y2="200" stroke="' + GREEN + '" stroke-width="5" stroke-dasharray="9 6"/>' +
+    '<path d="M306,112 L250,90 M306,100 L250,122" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>' +
+    '<path d="M306,112 L330,122 M306,100 L330,90" stroke="' + ORANGE + '" stroke-width="8" stroke-linecap="round"/>' +
+    '<circle cx="346" cy="80" r="17" fill="none" stroke="' + ORANGE + '" stroke-width="8"/><circle cx="346" cy="132" r="17" fill="none" stroke="' + ORANGE + '" stroke-width="8"/>' +
+    '<circle cx="306" cy="106" r="5" fill="' + INK + '"/>');
+
+  /* ---------- sơ đồ tổng kết: một hình chứa cả bài (khung rộng 400) ---------- */
   function cell(x, y, inner, title, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="306" height="204" rx="18" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' +
-      '<g transform="translate(' + (x + 28) + ' ' + y + ')">' + inner + '</g>' +
-      T(x + 153, y + 160, title[0], title[1], { size: 30, weight: 800, fill: stroke });
+    return '<rect x="' + x + '" y="' + y + '" width="186" height="204" rx="16" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' +
+      '<g transform="translate(' + x + ' ' + y + ')">' + inner + '</g>' +
+      T(x + 93, y + 160, title[0], title[1], { size: 22, weight: 800, fill: stroke });
   }
   function miniShape(shape, ox, oy, k) {
     var V = verts(shape);
@@ -268,14 +317,14 @@
       lines(V, ox, oy, k, axisAngles(V), 'ax', GREEN);
   }
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 660 552" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="552" fill="#f8fafc"/>';
-    s += cell(16, 16, miniShape('square', 46, 16, 1.15) + num(200, 78, '4', DPURPLE, 46), ['vuông: 4 đường', 'square: 4 lines'], DPURPLE);
-    s += cell(338, 16, miniShape('rectangle', 52, 28, 1.2) + num(222, 84, '2', DPURPLE, 46), ['chữ nhật: 2 đường', 'rectangle: 2 lines'], BLUE);
-    s += cell(16, 332, miniShape('tri-equ', 60, 20, 1.05) + num(216, 60, '3', DPURPLE, 46) + num(214, 112, '0', RED, 34) +
-      '<polygon points="' + P(map(verts('parallelogram'), 146, 64, 0.45)) + '" fill="#fee2e2" stroke="' + RED + '" stroke-width="3.5"/>', ['3 đường và 0 đường', '3 lines and 0 lines'], GREEN);
-    s += cell(338, 332, solid('cylinder', 70, 102, 68) + solid('sphere', 176, 102, 68) + T(125, 34, 'lăn được', 'rolls', { size: 30, weight: 800, fill: GREEN }), ['trụ và cầu: lăn', 'cylinder and sphere roll'], ORANGE);
-    s += '<rect x="150" y="234" width="360" height="84" rx="42" fill="' + PURPLE + '"/>' +
-      T(330, 266, 'Đường đối xứng', 'Line of symmetry', { size: 30, weight: 800, fill: '#ffffff' });
+    var s = '<svg viewBox="0 0 400 536" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="536" fill="#f8fafc"/>';
+    s += cell(10, 12, miniShape('square', 18, 22, 0.92) + num(148, 76, '4', DPURPLE, 38), ['vuông: 4', 'square: 4'], DPURPLE);
+    s += cell(204, 12, miniShape('rectangle', 20, 26, 0.86) + num(148, 76, '2', DPURPLE, 38), ['chữ nhật: 2', 'rectangle: 2'], BLUE);
+    s += cell(10, 318, miniShape('tri-equ', 12, 18, 0.85) + num(146, 56, '3', DPURPLE, 38) + num(162, 124, '0', RED, 36) +
+      '<polygon points="' + P(map(verts('parallelogram'), 100, 88, 0.42)) + '" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>', ['3 và 0 đường', '3 and 0 lines'], GREEN);
+    s += cell(204, 318, solid('cylinder', 48, 86, 56) + solid('sphere', 132, 86, 56), ['trụ, cầu: lăn', 'can, ball roll'], ORANGE);
+    s += '<rect x="36" y="228" width="328" height="76" rx="38" fill="' + PURPLE + '"/>' +
+      T(200, 258, 'Đường đối xứng', 'Line of symmetry', { size: 22, weight: 800, fill: '#ffffff', enFill: '#fff' });
     return s + '</svg>';
   })();
 
@@ -305,17 +354,17 @@
     AR(184, 104, 216, 104, MUTED, 4) +
     '<path d="' + halfHeart(262, 96, 1.1) + '" fill="#c7d2fe" stroke="' + DPURPLE + '" stroke-width="3"/>' +
     '<line x1="262" y1="54" x2="262" y2="160" stroke="' + GREEN + '" stroke-width="3"/>' +
-    T(300, 190, 'Gấp khít', 'Folds shut', { size: 22, weight: 800, fill: GREEN }), 220);
+    T(300, 186, 'Gấp khít', 'Folds shut', { size: 22, weight: 800, fill: GREEN }), 220);
   /* why check after "Find the missing half": a dot 2 cells left of the line, its twin moved from 2 to 3 cells right */
   var picDotMoved = (function () {
     var s = '', r, c, X = function (col) { return 98 + col * 34 + 17; }, Y = function (row) { return 42 + row * 34 + 17; };
     for (r = 0; r < 4; r++) for (c = 0; c < 6; c++) s += '<rect x="' + (98 + c * 34) + '" y="' + (42 + r * 34) + '" width="34" height="34" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>';
-    s += '<line x1="200" y1="30" x2="200" y2="190" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="8 6"/>';
+    s += '<line x1="200" y1="30" x2="200" y2="184" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="8 6"/>';
     s += '<circle class="dot" data-from-line="-2" cx="' + X(1) + '" cy="' + Y(1) + '" r="11" fill="' + PURPLE + '"/>';
     s += '<circle cx="' + X(4) + '" cy="' + Y(1) + '" r="11" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>';
     s += '<circle class="dot" data-from-line="3" cx="' + X(5) + '" cy="' + Y(1) + '" r="11" fill="' + PURPLE + '"/>';
     s += AR(X(4) + 6, Y(1) + 26, X(5) - 4, Y(1) + 26, ORANGE, 3);
-    return pic(s + T(200, 212, 'dời 1 ô', 'move 1', { size: 22, weight: 800, fill: ORANGE }), 240);
+    return pic(s + T(200, 208, 'dời 1 ô', 'move 1', { size: 22, weight: 800, fill: ORANGE }), 244);
   })();
   /* apply: a butterfly, big front wings and small back wings; two same-colour dashed lines, no answer shown */
   var picButterfly = pic(
@@ -331,7 +380,7 @@
 
   KL.registerLesson({
     id: 'm3-symmetry',
-    version: 6,
+    version: 7,
     owner: 'Qoder-dot9',
     minutes: 20,
     summary: q('Gấp giấy mà hai nửa đè khít thì đường kẻ đó là đường đối xứng. Hình vuông có 4 đường, hình bình hành không có đường nào.', 'If folded paper lands shut, that crease is a line of symmetry. A square has 4, a plain parallelogram has none.'),
@@ -362,13 +411,13 @@
 
     steps: {
       hook: {
-        scenario: q('Giờ toán, Mai gấp tờ giấy hình chữ nhật theo đường chéo. Mai bảo hai tam giác bằng nhau nên gấp thế nào cũng khít.', 'In class Mai folds a rectangular sheet along its diagonal. She says the two triangles are equal, so the fold must be shut.'),
-        figure: { svg: figFoldFail, alt: q('Tờ giấy hình chữ nhật kẻ đường chéo đỏ. Gấp theo đó, một góc tam giác thò ra ngoài mép giấy.', 'A rectangular sheet with a red diagonal. Folded on it, one triangle corner pokes past the edge.'), caption: q('Hai nửa bằng nhau, mà lại không khít.', 'Two equal halves that do not land shut.') },
+        scenario: q('Giờ toán, Mai gấp tờ giấy hình chữ nhật theo đường chéo. Mai bảo hai tam giác bằng nhau nên gấp thế nào cũng khít.', 'In class Mai folds a rectangular sheet along its diagonal. Mai says the two triangles are equal, so any fold must shut.'),
+        figure: { svg: figFoldHook, alt: q('Tờ giấy hình chữ nhật kẻ đường chéo nét đứt màu cam, hỏi gấp theo đường đó có khít không.', 'A rectangular sheet with an orange dashed diagonal, asking whether folding along it fits shut.'), caption: q('Gấp theo đường chéo có khít không?', 'Does folding the diagonal fit shut?') },
         prompt: q('Hai nửa giấy của Mai có đè khít nhau không?', 'Do Mai’s two halves land exactly on each other?'),
         options: [
-          { text: q('Không, có phần thò ra ngoài', 'No, part of it sticks out') },
-          { text: q('Có, vì hai tam giác bằng nhau', 'Yes, the triangles are equal') },
-          { text: q('Có, vì giấy mềm nên luôn khít', 'Yes, paper is soft so it always fits') }
+          { text: q('Không, có phần góc thò ra ngoài', 'No, one corner sticks past the edge') },
+          { text: q('Có, vì hai tam giác bằng nhau', 'Yes, the two triangles are equal') },
+          { text: q('Có, vì giấy mỏng dễ ép cho khít', 'Yes, thin paper presses down flat') }
         ],
         answer: 0,
         reveal: q('Không khít. Hai tam giác **bằng nhau** thật, nhưng khi gấp thì một góc **thò ra ngoài**. Đường đối xứng phải là đường gấp **khít**.', 'Not shut. The triangles are **equal**, but when folded a corner **sticks out**. A line of symmetry must fold **shut**.')
@@ -398,7 +447,7 @@
             { svg: picTriEqu, alt: q('Tam giác đều có 3 đường xanh qua tâm.', 'An equilateral triangle with 3 green lines through the middle.'), text: q('Tam giác đều có 3 đường.', 'An equilateral triangle has 3.') }
           ] },
           { type: 'check', question: question('c-most', 'mcq', 'explain', q('Ba hình dưới đây, hình nào có nhiều đường đối xứng nhất?', 'Of the three shapes below, which has the most lines of symmetry?'), {
-            figure: { svg: picThree, alt: q('Chữ nhật to vẽ 2 đường, tam giác vừa vẽ 3 đường, vuông nhỏ vẽ 4 đường.', 'A big rectangle with 2 lines, a medium triangle with 3, a small square with 4.') },
+            figure: { svg: picThree, alt: q('Một chữ nhật to, một tam giác đều vừa, một hình vuông nhỏ.', 'A big rectangle, a medium equilateral triangle, a small square.') },
             options: [
               choice(q('Hình vuông', 'The square'), q('Đúng: vuông 4, tam giác đều 3, chữ nhật 2.', 'Right: square 4, equilateral triangle 3, rectangle 2.'), true),
               choice(q('Tam giác đều', 'The equilateral triangle'), q('Nó có 3 đường, vẫn kém hình vuông.', 'It has 3 lines, still fewer than the square.')),
@@ -411,11 +460,11 @@
             { svg: picLetters, alt: q('Chữ A, chữ V, chữ M, mỗi chữ có một đường kẻ dọc.', 'Letters A, V and M, each with one vertical line.'), text: q('Chữ A, V, M: mỗi chữ 1 đường.', 'Letters A, V, M: 1 line each.') },
             { svg: picEight, alt: q('Số 8 vẽ bằng hai vòng tròn bằng nhau, có 2 đường kẻ.', 'The digit 8 drawn as two equal loops, with 2 lines.'), text: q('Số 8 viết khối có 2 đường.', 'A block-digit 8 has 2 lines.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Hình to thì nhiều đường đối xứng.”** Sai. Phóng to hình vuông vẫn chỉ 4 đường; số đường tuỳ dạng hình.', '“**Bigger shapes have more lines**.” No. Enlarge a square and it still has 4. The count follows the shape.') },
-          { type: 'callout', kind: 'myth', text: q('**“Chia đôi bằng nhau là đối xứng.”** Không. Đường chéo chia hình chữ nhật thành hai tam giác bằng nhau nhưng gấp vẫn lệch.', '“**Equal halves mean symmetry**.” No. A diagonal splits a rectangle into two equal triangles, yet the fold is off.') },
+          { type: 'callout', kind: 'myth', text: q('**“Hình to thì nhiều đường đối xứng.”** Sai. Phóng to một hình thì số đường vẫn giữ nguyên.', '“**Bigger shapes have more lines**.” No. Enlarge a shape and its count stays the same.') },
+          { type: 'callout', kind: 'myth', text: q('**“Chia đôi bằng nhau là đối xứng.”** Chưa chắc. Con phải gấp thử xem hai nửa có khít không.', '“**Equal halves mean symmetry**.” Not always. Fold it and see whether the halves match.') },
           { type: 'chain', title: q('Tìm nửa còn lại', 'Find the missing half'), items: [
             { svg: picMirrorHalf, alt: q('Lưới 6 cột 4 hàng, nửa trái có 4 ô tô tím, nửa phải 4 ô viền vàng nét đứt.', 'A 6 by 4 grid, four purple cells on the left, four dashed yellow cells on the right.'), text: q('Đếm ô, rồi tô đúng số ô bên kia.', 'Count the cells, then fill the same number across.') },
-            { svg: picMirrorFull, alt: q('Cùng lưới ấy nhưng cả hai nửa đều đã tô, cân nhau qua đường kẻ.', 'The same grid with both halves filled, balanced across the line.'), text: q('Cách đều đường kẻ thì hai nửa khít.', 'Same distance from the line, so halves match.') }
+            { svg: picMirrorFull, alt: q('Cùng lưới ấy nhưng cả hai nửa đều đã tô, mũi tên cong chỉ chiều gấp thử.', 'The same grid with both halves filled; a curved arrow shows the test fold.'), text: q('Tô xong, gấp thử theo đường kẻ.', 'When done, test it by folding on the line.') }
           ] },
           { type: 'check', question: question('m3-sym-check-whatif-dot', 'mcq', 'what-if', q('Hình đang đối xứng. Nếu dời một chấm bên phải xa đường kẻ thêm 1 ô, hình còn đối xứng không?', 'The shape is symmetrical. If one dot on the right moves 1 cell farther from the line, is it still symmetrical?'), {
             figure: { svg: picDotMoved, alt: q('Lưới ô vuông có đường nét đứt dọc ở giữa, chấm bên trái cách đường kẻ 2 ô, chấm bên phải bị dời sang ô cách đường kẻ 3 ô.', 'A square grid with a vertical dashed line, a dot 2 cells left of the line, and a dot on the right moved to 3 cells away.') },
@@ -427,8 +476,8 @@
             explain: q('Dời một chấm ở một nửa làm mất đối xứng. Muốn đối xứng lại, phải dời chấm bên kia giống vậy.', 'Moving a dot on one side breaks symmetry. To restore it, move its twin the same way.') }) },
           { type: 'callout', kind: 'tip', text: q('Đếm ô: ô đã tô cách đường kẻ bao nhiêu ô thì bên kia tô cách đúng bấy nhiêu ô.', 'Count cells: a filled cell so many cells from the line means the same number on the far side.') },
           { type: 'chain', title: q('Bốn khối quanh nhà', 'Four shapes at home'), items: [
-            { svg: picCube, alt: q('Khối lập phương vẽ nghiêng, bên cạnh ghi 6 mặt vuông.', 'A cube drawn tilted, with the note 6 square faces.'), text: q('Xúc xắc: 6 mặt đều hình vuông.', 'A dice has 6 square faces.') },
-            { svg: picCuboid, alt: q('Khối hộp chữ nhật vẽ nghiêng, mặt trên dài.', 'A cuboid drawn tilted with a long top face.'), text: q('Hộp sữa: khối hộp chữ nhật, 6 mặt.', 'A milk carton: cuboid, 6 faces.') },
+            { svg: picCube, alt: q('Khối lập phương vẽ nghiêng, bên cạnh ghi 6 mặt vuông.', 'A cube drawn tilted, with the note 6 square faces.'), text: q('Xúc xắc: 6 mặt đều hình vuông.', 'A die has 6 square faces.') },
+            { svg: picCuboid, alt: q('Khối hộp chữ nhật vẽ nghiêng, dựng đứng.', 'A cuboid drawn tilted, standing upright.'), text: q('Hộp sữa: khối hộp chữ nhật, 6 mặt.', 'A milk carton: cuboid, 6 faces.') },
             { svg: picCylinder, alt: q('Khối trụ đứng, hai đáy tròn.', 'An upright cylinder with two round ends.'), text: q('Lon nước: khối trụ, lăn được.', 'A can is a cylinder, it rolls.') },
             { svg: picSphere, alt: q('Khối cầu vẽ thành hình tròn có đường ngang cong.', 'A sphere drawn as a circle with a curved line across.'), text: q('Quả bóng: khối cầu, lăn mọi hướng.', 'A ball is a sphere, it rolls anywhere.') }
           ] },
@@ -440,7 +489,7 @@
             ],
             explain: q('Mặt cong thì lăn, mặt phẳng thì chồng được. Có khối có cả hai.', 'Curved faces roll, flat faces stack. One block can have both.') }) },
           { type: 'callout', kind: 'model', text: q('Hình vẽ là bản đơn giản hoá: khối vẽ nghiêng nên mắt chỉ thấy 3 mặt, khối thật có 6 mặt.', 'The pictures are simplified: a tilted block shows 3 faces, a real one has 6.') },
-          { type: 'callout', kind: 'real', text: q('Cánh bướm, chiếc lá, con diều đều có đường đối xứng. Gấp tờ nháp lại là thấy ngay.', 'Butterflies, leaves and kites all have lines of symmetry. Fold a scrap of paper and look.') }
+          { type: 'callout', kind: 'real', text: q('Cánh bướm, chiếc lá, con diều đều có đường đối xứng. Khi cắt giấy, con dùng kéo đầu tròn và có người lớn ở bên.', 'Butterflies, leaves and kites all have lines of symmetry. When you cut paper, use round-tipped scissors with an adult nearby.') }
         ]
       },
 
@@ -452,7 +501,7 @@
           { svg: picSquare, alt: q('Hình vuông với 4 đường kẻ.', 'A square with 4 lines.'), text: q('Vuông có bốn đường.', 'The square has four.') },
           { svg: picRect, alt: q('Hình chữ nhật với 2 đường kẻ.', 'A rectangle with 2 lines.'), text: q('Chữ nhật chỉ hai.', 'Rectangle has two.') },
           { svg: picPara, alt: q('Hình bình hành, mọi đường đều đỏ.', 'A parallelogram, all lines red.'), text: q('Bình hành: không đường.', 'Parallelogram: none.') },
-          { svg: picMirrorHalf, alt: q('Lưới ô với nửa phải còn trống.', 'A grid whose right half is empty.'), text: q('Đếm ô rồi tô.', 'Count cells, then fill.') },
+          { svg: picMirrorHalf, alt: q('Lưới ô, nửa trái đã tô tím, nửa phải viền nét đứt chờ tô.', 'A grid: purple cells on the left, dashed cells to fill on the right.'), text: q('Đếm ô rồi tô.', 'Count cells, then fill.') },
           { svg: picSphere, alt: q('Khối cầu vẽ nghiêng.', 'A sphere drawn tilted.'), text: q('Cầu lăn, hộp xếp.', 'Balls roll, boxes stack.') },
           { svg: picSizes, alt: q('Hai hình vuông khác cỡ, cùng 4 đường.', 'Two squares of different size, both with 4 lines.'), text: q('To nhỏ không đổi số.', 'Size changes nothing.') }
         ],
@@ -464,49 +513,49 @@
 
       practice: {
         questions: [
-          question('p-diag', 'mcq', 'explain', q('Vì sao đường chéo hình chữ nhật không phải đường đối xứng?', 'Why is a rectangle’s diagonal not a line of symmetry?'), {
-            figure: { svg: figFoldFail, alt: q('Hình chữ nhật gấp theo đường chéo, một góc thò ra ngoài.', 'A rectangle folded on its diagonal, one corner sticking out.') },
+          question('p-diag', 'mcq', 'explain', q('Hình vuông gấp theo đường chéo thì khít. Hình chữ nhật dài gấp theo đường chéo lại không khít. Vì sao?', 'A square folds shut along its diagonal. A long rectangle does not. Why?'), {
+            figure: { svg: figDiagPair, alt: q('Hình vuông và hình chữ nhật cùng gấp theo đường chéo.', 'A square and a rectangle, each folded along a diagonal.') },
             options: [
-              choice(q('Gấp lên thì hai nửa lệch nhau', 'Folded, the two halves miss each other'), q('Đúng! Mảng hồng thò ra ngoài mép giấy.', 'Yes! The pink part pokes past the paper.'), true),
-              choice(q('Vì hai tam giác không bằng nhau', 'Because the two triangles are not equal'), q('Hai tam giác đó bằng nhau, nhưng bằng nhau chưa phải là đối xứng.', 'They are equal, but equal is not yet symmetry.')),
-              choice(q('Vì hình chữ nhật không gấp được', 'Because a rectangle cannot be folded'), q('Gấp được, chỉ là đường chéo thì không khít.', 'You can fold it; only the diagonal does not shut.'))
+              choice(q('Vì chiều dài khác chiều rộng', 'Because its length and width differ'), q('Đúng. Khi gấp, cạnh dài nằm lên cạnh ngắn nên một góc thò ra.', 'Yes. The long side lands on the short side, so a corner sticks out.'), true),
+              choice(q('Vì hai tam giác không bằng nhau', 'Because the two triangles differ'), q('Hai tam giác đó bằng nhau, nhưng gấp lại vẫn chưa khít.', 'The two triangles are equal, yet the fold still misses.')),
+              choice(q('Vì nó to hơn hình vuông nhiều', 'Because it is bigger than the square'), q('To hay nhỏ không làm đổi việc gấp có khít không.', 'Big or small does not change whether the fold shuts.'))
             ],
-            explain: q('Đối xứng là phải đè khít khi gấp, không chỉ là chia đôi bằng nhau.', 'Symmetry means the fold shuts, not merely two equal halves.') }),
+            explain: q('Gấp theo đường chéo thì hai cạnh kề nhau phải nằm chồng lên nhau. Hình vuông có hai cạnh ấy bằng nhau, hình chữ nhật dài thì không.', 'A diagonal fold puts two neighbouring sides on each other. In a square they are equal; in a long rectangle they are not.') }),
 
-          question('p-error', 'mcq', 'find-error', q('Bạn Sơn nói hình bình hành có 2 đường đối xứng vì hai cạnh đối bằng nhau. Sơn sai chỗ nào?', 'Son says a parallelogram has 2 lines of symmetry because opposite sides are equal. Where is he wrong?'), {
+          question('p-error', 'mcq', 'find-error', q('Gấp đôi tờ giấy, Sơn vẽ nửa chiếc lá như trong hình rồi cắt. Mở ra, Sơn được hai mảnh rời nhau. Sơn sai ở đâu?', 'Son folds a sheet in half, draws half a leaf as in the picture and cuts it out. It opens into two loose pieces. What went wrong?'), {
             options: [
-              choice(q('Chưa gấp thử: không đường nào khít', 'He never folded it: none shut'), q('Đúng! Gấp theo đường nào cũng có phần thò ra.', 'Right! On every fold some part sticks out.'), true),
-              choice(q('Thực ra hình bình hành có 4 đường', 'Actually it has 4 lines'), q('Hình vuông mới có 4. Hình bình hành thường không có đường nào.', 'Only a square has 4. A plain parallelogram has none.')),
-              choice(q('Cạnh bằng nhau thì luôn đối xứng', 'Equal sides always mean symmetry'), q('Cạnh bằng nhau chưa đủ; cái chính là hai nửa có đè khít không.', 'Equal sides are not enough; the halves must land shut.'))
+              choice(q('Vẽ nửa lá không chạm vào nếp gấp', 'The half leaf never touches the fold'), q('Đúng. Chỗ nếp gấp giữ cho hai nửa dính liền nhau.', 'Yes. The fold is what keeps the two halves joined.'), true),
+              choice(q('Vẽ nửa lá quá nhỏ so với tờ giấy', 'The half leaf is small for the sheet'), q('Lá nhỏ mà vẽ đúng chỗ thì mở ra vẫn liền một chiếc.', 'A small leaf drawn in the right place still opens as one.')),
+              choice(q('Cắt qua cả hai lớp giấy cùng lúc', 'Both layers were cut at the same time'), q('Phải cắt cả hai lớp thì hai nửa mới giống nhau.', 'You must cut both layers so the halves match.'))
             ],
-            explain: q('Cách chắc nhất là gấp giấy, không phải nhìn cạnh bằng nhau.', 'Folding the paper decides, not equal sides.') }),
+            explain: q('Hai nửa chiếc lá chỉ nối với nhau ở nếp gấp. Cạnh giữa của lá phải nằm đúng trên nếp gấp.', 'The two halves of the leaf are joined only at the fold. The middle edge of the leaf must lie on the fold.') }),
 
-          question('p-size', 'mcq', 'what-if', q('Vẽ lại hình vuông to gấp đôi. Số đường đối xứng thay đổi thế nào?', 'You redraw the square twice as big. How does the number of lines change?'), {
-            figure: { svg: picSizes, alt: q('Hai hình vuông khác cỡ, mỗi hình 4 đường kẻ.', 'Two squares of different size, each with 4 lines.') },
+          question('p-size', 'mcq', 'what-if', q('Kéo dài hình vuông ra thành hình chữ nhật. Số đường đối xứng thay đổi thế nào?', 'Stretch a square into a rectangle. How does the number of lines of symmetry change?'), {
+            figure: { svg: figStretch, alt: q('Hình vuông được kéo dài thành hình chữ nhật.', 'A square stretched into a rectangle.') },
             options: [
-              choice(q('Vẫn 4 đường', 'Still 4 lines'), q('Đúng! Cỡ thay đổi, dạng hình không đổi.', 'Yes! The size changes, the shape does not.'), true),
-              choice(q('Thành 8 đường', 'It becomes 8 lines'), q('To thêm không đẻ thêm đường gấp khít.', 'Bigger does not create new folds.')),
-              choice(q('Thành 2 đường', 'It becomes 2 lines'), q('Đó là số đường của hình chữ nhật, không phải vuông.', 'That is the rectangle’s count, not the square’s.'))
+              choice(q('Còn 2 đường', 'Only 2 are left'), q('Đúng. Hai đường chéo không còn gấp khít nữa.', 'Yes. The two diagonals no longer fold shut.'), true),
+              choice(q('Vẫn 4 đường', 'It stays at 4'), q('Con thử gấp hình chữ nhật theo đường chéo xem có khít không.', 'Try folding the rectangle along a diagonal. Does it shut?')),
+              choice(q('Lên 6 đường', 'It goes up to 6'), q('Hình dài ra không làm có thêm đường gấp khít.', 'A longer shape does not gain new folds.'))
             ],
-            explain: q('Số đường đối xứng phụ thuộc dạng hình, không phụ thuộc cỡ.', 'The count follows the shape, not the size.') }),
+            explain: q('Dạng hình đổi thì số đường đối xứng đổi: hình vuông có 4, hình chữ nhật có 2.', 'When the shape changes, the count changes: a square has 4, a rectangle has 2.') }),
 
-          question('p-many', 'multi', 'real-world', q('Những hình nào có **nhiều hơn 1** đường đối xứng?', 'Which shapes have **more than 1** line of symmetry?'), {
+          question('p-many', 'multi', 'real-world', q('Minh có những tờ giấy hình chữ nhật dài. Chọn mọi cách làm để khi mở ra, tờ giấy hoặc hình cắt được có đường đối xứng.', 'Minh has long rectangular sheets. Choose every way that gives a sheet or cutout with a line of symmetry once it is opened.'), {
             options: [
-              choice(q('Hình vuông', 'A square'), q('Đúng: 4 đường.', 'Right: 4 lines.'), true),
-              choice(q('Tam giác đều', 'An equilateral triangle'), q('Đúng: 3 đường.', 'Right: 3 lines.'), true),
-              choice(q('Hình chữ nhật', 'A rectangle'), q('Đúng: 2 đường qua giữa các cạnh.', 'Right: 2 lines through the middle of the sides.'), true),
-              choice(q('Tam giác cân', 'An isosceles triangle'), q('Cân nhưng không đều thì chỉ 1 đường.', 'Isosceles but not equilateral gives just 1 line.')),
-              choice(q('Chữ cái S', 'The letter S'), q('S xoay nửa vòng thì khớp, nhưng gấp thì lệch: 0 đường.', 'S matches after a half turn, but a fold misses it: 0 lines.'))
+              choice(q('Gấp đôi giấy, cắt nửa cái cây ở nếp gấp', 'Fold in half, cut half a tree on the fold'), q('Đúng. Hai nửa cái cây giống hệt nhau.', 'Yes. The two halves of the tree are exactly alike.'), true),
+              choice(q('Gấp đôi giấy, bấm một lỗ xuyên hai lớp', 'Fold in half, punch through both layers'), q('Đúng. Mở ra có hai lỗ cách đều nếp gấp.', 'Yes. It opens with two holes the same distance from the fold.'), true),
+              choice(q('Gấp đôi giấy, cắt một góc xuyên hai lớp', 'Fold in half, cut a corner off both layers'), q('Đúng. Hai bên nếp gấp mất đi hai phần giống nhau.', 'Yes. Both sides of the fold lose matching parts.'), true),
+              choice(q('Gấp đôi giấy, mở ra rồi mới cắt một góc', 'Fold in half, open it, then cut one corner'), q('Giấy đã mở nên chỉ một góc bị cắt, hai bên khác nhau.', 'The sheet is open, so only one corner is cut and the sides differ.')),
+              choice(q('Gấp đôi giấy, mở ra rồi bấm lỗ ở một góc', 'Fold in half, open it, punch near a corner'), q('Chỉ một góc có lỗ, gấp lại thì không khớp.', 'Only one corner has a hole, so the two sides do not match.'))
             ],
-            explain: q('Phải thử từng đường, không đoán bằng cảm giác cân cân.', 'Try each line instead of guessing by eye.') }),
+            explain: q('Cắt hay bấm lúc giấy còn gấp thì cả hai lớp giống nhau. Mở ra, nếp gấp là đường đối xứng.', 'Cut or punch while the sheet is folded and both layers match. Opened, the fold is a line of symmetry.') }),
 
-          question('p-total', 'numeric', 'compute', q('Hình vuông 4, hình chữ nhật 2, tam giác đều 3. Cả ba có bao nhiêu đường?', 'Square 4, rectangle 2, equilateral triangle 3. How many lines in all?'), {
+          question('p-total', 'numeric', 'compute', q('Lan kẻ hết các đường đối xứng của một hình vuông, một hình chữ nhật dài và một tam giác đều. Lan kẻ tất cả bao nhiêu đường?', 'Lan draws every line of symmetry of a square, a long rectangle and an equilateral triangle. How many lines does Lan draw in all?'), {
             answer: 9, tolerance: 0,
             commonErrors: [
-              { value: 8, feedback: q('8 là tính tam giác đều 2 đường. Nó có 3: 4 + 2 + 3 = 9.', '8 counts the triangle as 2. It has 3: 4 + 2 + 3 = 9.') },
-              { value: 11, feedback: q('11 là đếm thêm 2 đường chéo chữ nhật: 4 + 4 + 3. Đường chéo không gấp khít.', '11 adds the rectangle’s 2 diagonals: 4 + 4 + 3. Diagonals never fold shut.') }
+              { value: 8, feedback: q('Con đếm lại các đường của tam giác đều.', 'Count the equilateral triangle’s lines again.') },
+              { value: 11, feedback: q('Đường chéo của hình chữ nhật dài gấp không khít, con bỏ ra nhé.', 'The diagonals of a long rectangle do not fold shut, so leave them out.') }
             ],
-            wrongFeedback: q('Đếm từng hình trước: vuông 4, chữ nhật 2, tam giác đều 3.', 'Count each shape first: square 4, rectangle 2, triangle 3.'),
+            wrongFeedback: q('Đếm riêng từng hình, rồi cộng ba số lại.', 'Count each shape on its own, then add the three numbers.'),
             explain: q('4 + 2 + 3 = 9 đường.', '4 + 2 + 3 = 9 lines.') }),
 
           question('p-solid', 'classify', 'real-world', q('Ghép mỗi đồ vật vào đúng khối.', 'Put each object in the right block.'), {
@@ -517,7 +566,7 @@
               { id: 'sphere', label: q('khối cầu', 'sphere') }
             ],
             items: [
-              { text: q('Xúc xắc', 'A dice'), bucket: 'cube', feedback: q('Xúc xắc có 6 mặt đều là hình vuông.', 'A dice has 6 square faces.') },
+              { text: q('Xúc xắc', 'A die'), bucket: 'cube', feedback: q('Xúc xắc có 6 mặt đều là hình vuông.', 'A die has 6 square faces.') },
               { text: q('Hộp sữa', 'A milk carton'), bucket: 'cuboid', feedback: q('Hộp sữa cao hơn ngang: khối hộp chữ nhật.', 'It is taller than wide: a cuboid.') },
               { text: q('Lon nước', 'A drink can'), bucket: 'cylinder', feedback: q('Lon có hai đáy tròn và một mặt cong.', 'A can has two round ends and a curved side.') },
               { text: q('Quả bóng', 'A ball'), bucket: 'sphere', feedback: q('Bóng tròn xoe, chỉ có mặt cong.', 'A ball is round with one curved surface.') },
@@ -526,7 +575,7 @@
             ],
             explain: q('Nhìn hình dạng đồ vật, đừng nhìn nó làm bằng gì.', 'Look at the shape of the thing, not what it is made of.') }),
 
-          question('p-corners', 'numeric', 'compute', q('Con xúc xắc là khối lập phương. Nó có mấy đỉnh?', 'A dice is a cube. How many corners (vertices) does it have?'), {
+          question('p-corners', 'numeric', 'compute', q('Con xúc xắc là khối lập phương. Nó có mấy đỉnh?', 'A die is a cube. How many corners (vertices) does it have?'), {
             figure: { svg: picCube, alt: q('Khối lập phương vẽ nghiêng, thấy cả các cạnh khuất nét đứt.', 'A tilted cube with its hidden edges dashed.') },
             answer: 8, tolerance: 0,
             commonErrors: [
@@ -536,13 +585,14 @@
             wrongFeedback: q('Đếm 4 đỉnh của mặt trên rồi 4 đỉnh của mặt dưới.', 'Count the 4 corners of the top face, then the 4 of the bottom.'),
             explain: q('4 + 4 = 8 đỉnh. Khối lập phương có 8 đỉnh, 12 cạnh, 6 mặt.', '4 + 4 = 8 corners. A cube has 8 corners, 12 edges and 6 faces.') }),
 
-          Object.assign(question('p-grid', 'mcq', 'connect', q('Bài chu vi dùng lưới ô vuông. Một ô cách đường kẻ 2 ô thì ô đối xứng cách đường kẻ mấy ô?', 'The perimeter lesson used a cell grid. A cell 2 cells from the line: how far is its twin?'), {
+          question('p-grid', 'mcq', 'connect', q('Nối bài diện tích: nửa bên trái đường kẻ đã tô như trong hình. Tô nốt nửa bên phải cho đối xứng thì cả hình rộng mấy ô vuông?', 'Linking area: the left half is coloured as shown. Colour the right half to match. How many squares is the whole shape?'), {
+            figure: { svg: picGridArea, alt: q('Lưới 6 cột 4 hàng, đường kẻ dọc ở giữa, nửa trái có một số ô tô tím, nửa phải để trống.', 'A 6 by 4 grid with a line down the middle, some purple squares on the left, the right half empty.') },
             options: [
-              choice(q('2 ô', '2 cells'), q('Đúng! Hai nửa phải cách đều đường kẻ.', 'Yes! Both halves stay the same distance from the line.'), true),
-              choice(q('4 ô', '4 cells'), q('4 là khoảng cách giữa hai ô, không phải tới đường kẻ.', '4 is the gap between the cells, not to the line.')),
-              choice(q('1 ô', '1 cell'), q('Nếu gần hơn thì hai nửa lệch nhau.', 'Closer and the halves would not match.'))
+              choice(q('10 ô vuông, vì hai nửa có số ô bằng nhau', '10 squares, as both halves are equal'), q('Đúng! Nửa trái 5 ô nên nửa phải cũng 5 ô, cả hình là 5 + 5 = 10 ô vuông.', 'Right! 5 squares on the left means 5 on the right, so 5 + 5 = 10 squares in all.'), true),
+              choice(q('5 ô vuông, vì chỉ tính phần đã tô lúc đầu', '5 squares, counting only the first half'), q('Đó mới là nửa bên trái. Nửa bên phải cũng phải tô.', 'That is only the left half. The right half gets coloured too.')),
+              choice(q('15 ô vuông, vì tính thêm một cột ở giữa', '15 squares, with an extra middle column'), q('Đường kẻ nằm trên mép ô, không thêm cột ô nào ở giữa hai nửa.', 'The fold line runs along the cell edge and adds no extra column in the middle.'))
             ],
-            explain: q('Đối xứng trên lưới là giữ nguyên khoảng cách tới đường kẻ.', 'Symmetry on a grid means keeping the distance to the line.') }), { kind: 'connect', figure: { svg: "<svg viewBox=\"0 0 400 469\" role=\"img\" aria-label=\"Sơ đồ nối lưới ô vuông bài chu vi với khoảng cách đối xứng qua trục\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"212\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Lưới ô vuông</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Square grid</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Ô gốc cách trục 2 ô</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">The square is 2 squares from the</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"153\" font-size=\"19\">line</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"22\">Đếm số ô vuông đến đường kẻ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"208\" font-size=\"18\">Count squares to the fold line</text></g><path d=\"M200,232 L200,260 M193,251 L200,260 L207,251\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"266\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"22\">Hình đối xứng qua trục</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"323\" font-size=\"18\">Line symmetry</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"357\" font-size=\"24\">Ô đối xứng cũng cách 2 ô</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"382\" font-size=\"19\">Its mirror is also 2 squares away</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"22\">Gấp theo trục hai ô trùng khít</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"437\" font-size=\"18\">Both squares match when folded</text></g></svg>", alt: {"vi":"Trên lưới ô vuông, ô đối xứng nằm phía bên kia trục và cách trục đúng bằng khoảng cách 2 ô.","en":"On a grid, the symmetric square sits on the other side at the exact same distance of 2 squares."} } })
+            explain: q('Hai nửa đối xứng có số ô bằng nhau nên diện tích cả hình gấp đôi một nửa.', 'Symmetrical halves hold equal squares, so the whole area doubles one half.') })
         ]
       },
 
@@ -550,11 +600,11 @@
         intro: q('Đối xứng ở khắp nơi: chữ cái, cánh bướm, hộp sữa trong bếp.', 'Symmetry is everywhere: letters, butterfly wings, the milk carton in your kitchen.'),
         figure: { svg: picLetters, alt: q('Ba chữ A, V, M mỗi chữ có một đường kẻ dọc.', 'Letters A, V and M, each with one vertical line.') },
         questions: [
-          question('a-letter', 'mcq', 'real-world', q('Trong chữ in block, chữ nào không có đường đối xứng?', 'In block letters, which one has no line of symmetry?'), {
+          question('a-letter', 'mcq', 'real-world', q('Trong các chữ in vẽ bằng nét thẳng dưới đây, chữ nào không có đường đối xứng?', 'Of these letters drawn with straight strokes, which has no line of symmetry?'), {
             options: [
               choice(q('Chữ S', 'The letter S'), q('Đúng! Gấp ngang hay dọc đều lệch, dù xoay nửa vòng thì khớp.', 'Right! It misses on every fold, even though a half turn matches.'), true),
-              choice(q('Chữ A', 'The letter A'), q('Chữ A gấp theo đường dọc là khít.', 'A folds shut along the vertical line.')),
-              choice(q('Chữ M', 'The letter M'), q('Chữ M cũng có một đường dọc.', 'M also has one vertical line.'))
+              choice(q('Chữ Y', 'The letter Y'), q('Chữ Y gấp theo đường dọc ở giữa là khít.', 'Y folds shut along its middle vertical line.')),
+              choice(q('Chữ W', 'The letter W'), q('Chữ W gấp theo đường dọc ở giữa là khít.', 'W folds shut along its middle vertical line.'))
             ],
             explain: q('Nhìn giống nhau hai nửa chưa đủ, phải gấp mới biết.', 'Looking alike is not enough; fold it to be sure.') }),
 
@@ -567,20 +617,20 @@
             ],
             explain: q('Đường chạy dọc thân bướm chia con bướm thành hai nửa trái phải đè khít khi gấp.', 'The line down the body splits the butterfly into left and right halves that fold shut.') }),
 
-          question('a-stack', 'mcq', 'real-world', q('Mẹ xếp hộp lên chồng. Khối nào dễ lăn khỏi chồng nhất?', 'Mum stacks boxes. Which block is most likely to roll off?'), {
+          question('a-stack', 'mcq', 'real-world', q('Hộp quà hình khối lập phương đặt trên bàn. Nam dán giấy màu kín các mặt, chỉ chừa mặt đáy (giả sử). Nam cần mấy miếng giấy vuông?', 'A cube gift box sits on a table. Nam covers every face with coloured paper except the bottom (assumed). How many square sheets are needed?'), {
             options: [
-              choice(q('Quả bóng', 'A ball'), q('Đúng! Khối cầu không có mặt phẳng nào để đứng yên.', 'Yes! A sphere has no flat face to rest on.'), true),
-              choice(q('Hộp sữa', 'A milk carton'), q('Hộp chữ nhật có 6 mặt phẳng nên chồng được.', 'A cuboid has 6 flat faces, so it stacks.')),
-              choice(q('Xúc xắc', 'A dice'), q('Xúc xắc là khối lập phương, chồng rất vững.', 'A dice is a cube, it stacks firmly.'))
+              choice(q('5 miếng', '5 sheets'), q('Đúng. 1 mặt trên và 4 mặt xung quanh.', 'Yes. 1 on top and 4 around the sides.'), true),
+              choice(q('4 miếng', '4 sheets'), q('4 miếng mới kín xung quanh. Mặt trên còn trống.', '4 sheets cover the sides. The top is still bare.')),
+              choice(q('6 miếng', '6 sheets'), q('6 miếng là dán cả mặt đáy. Nam chừa mặt đáy mà.', '6 sheets would cover the bottom too, but Nam leaves it out.'))
             ],
-            explain: q('Mặt phẳng càng nhiều thì chồng càng vững.', 'More flat faces, steadier the stack.') }),
+            explain: q('Khối lập phương có 6 mặt vuông. Chừa mặt đáy thì còn 5 mặt cần dán.', 'A cube has 6 square faces. Leave out the bottom and 5 faces are left to cover.') }),
 
-          question('a-cut', 'mcq', 'what-if', q('Gấp đôi tờ giấy, cắt nửa hình ngôi sao rồi mở ra. Con được gì?', 'Fold a sheet in half, cut half a star, then open it. What do you get?'), {
-            figure: { svg: picMirrorHalf, alt: q('Lưới ô có nửa hình đã tô và nửa kia để trống.', 'A grid with one half filled and the other half empty.') },
+          question('a-cut', 'mcq', 'what-if', q('Gấp đôi tờ giấy, vẽ nửa ngôi sao có cạnh giữa nằm trên nếp gấp. Cắt theo nét vẽ rồi mở ra, con được gì?', 'Fold a sheet in half and draw half a star with its middle edge on the fold. Cut along the line and open it. What do you get?'), {
+            figure: { svg: figHalfStar, alt: q('Tờ giấy gấp đôi, nửa ngôi sao vẽ dính nếp gấp.', 'A sheet folded in half with half a star drawn on the fold.') },
             options: [
-              choice(q('Một ngôi sao có đường gấp ở giữa', 'One star with the crease in the middle'), q('Đúng! Hai nửa là ảnh gương của nhau.', 'Yes! The halves mirror each other.'), true),
-              choice(q('Hai nửa ngôi sao rời nhau', 'Two separate half stars'), q('Giấy đang gấp nên một nét cắt ra cả hai nửa.', 'The paper is folded, so one cut makes both halves.')),
-              choice(q('Một ngôi sao lệch, hai nửa khác nhau', 'A lopsided star with different halves'), q('Hai nửa cắt từ giấy gấp thì luôn giống nhau.', 'Two halves from folded paper are always the same.'))
+              choice(q('Một ngôi sao có nếp gấp ở giữa', 'One star with the fold in the middle'), q('Đúng! Hai nửa là ảnh gương của nhau.', 'Yes! The halves mirror each other.'), true),
+              choice(q('Hai nửa ngôi sao rời hẳn nhau', 'Two half stars that come apart'), q('Nửa ngôi sao dính vào nếp gấp nên mở ra vẫn liền.', 'The half star sits on the fold, so it opens in one piece.')),
+              choice(q('Một ngôi sao có hai nửa khác nhau', 'One star whose halves do not match'), q('Hai nửa cắt từ giấy gấp thì luôn giống nhau.', 'Two halves from folded paper are always the same.'))
             ],
             explain: q('Đường gấp chính là đường đối xứng của hình vừa mở.', 'The crease is the line of symmetry of the opened shape.') })
         ],
@@ -594,7 +644,7 @@
           { id: 'r-rect', front: q('Vì sao hình chữ nhật chỉ có 2 đường?', 'Why does a rectangle have only 2?'), back: q('Gấp theo đường chéo thì hai góc thò ra, chỉ còn 2 đường qua giữa.', 'Its diagonals make corners stick out, so only the two middle lines work.'), figure: { svg: picRect, alt: q('Chữ nhật 2 đường xanh, chéo đỏ.', 'Rectangle with 2 green lines and red diagonals.') } },
           { id: 'r-para', front: q('Hình bình hành thường có mấy đường đối xứng?', 'How many lines has a plain parallelogram?'), back: q('Không đường nào. Gấp đường nào cũng lệch.', 'None. Every fold lands off.'), figure: { svg: picPara, alt: q('Hình bình hành với toàn đường đỏ.', 'A parallelogram with only red lines.') } },
           { id: 'r-tri', front: q('Tam giác đều và tam giác cân khác nhau thế nào?', 'How do the two triangles differ?'), back: q('Đều có 3 đường vì 3 cạnh bằng nhau; cân có 1.', 'Equilateral has 3 because all sides match; isosceles has 1.') },
-          { id: 'r-grid', front: q('Trên lưới ô, tìm nửa còn lại bằng cách nào?', 'How do you find the missing half on a grid?'), back: q('Đếm ô cách đường kẻ rồi tô số ô bằng nhau ở bên kia.', 'Count cells from the line, then fill the same number on the far side.'), figure: { svg: picMirrorHalf, alt: q('Lưới ô thiếu nửa phải.', 'A grid missing its right half.') } },
+          { id: 'r-grid', front: q('Trên lưới ô, tìm nửa còn lại bằng cách nào?', 'How do you find the missing half on a grid?'), back: q('Đếm ô cách đường kẻ rồi tô số ô bằng nhau ở bên kia.', 'Count cells from the line, then fill the same number on the far side.'), figure: { svg: picMirrorHalf, alt: q('Lưới ô, nửa phải viền nét đứt chờ tô.', 'A grid with dashed cells to fill on the right.') } },
           { id: 'r-cube', front: q('Khối lập phương có mấy mặt, mấy cạnh, mấy đỉnh?', 'How many faces, edges and corners has a cube?'), back: q('6 mặt, 12 cạnh, 8 đỉnh. Khối hộp chữ nhật cũng thế.', '6 faces, 12 edges, 8 corners. A cuboid has the same.'), figure: { svg: picCube, alt: q('Khối lập phương vẽ nghiêng.', 'A tilted cube.') } },
           { id: 'r-roll', front: q('Những khối nào lăn được?', 'Which blocks roll?'), back: q('Khối cầu và khối trụ, vì chúng có mặt cong.', 'The sphere and the cylinder, because they have a curved surface.') },
           { id: 'r-stack', front: q('Vì sao khối trụ xếp được mà khối cầu không?', 'Why can cylinders stack but spheres not?'), back: q('Trụ có 2 mặt phẳng để đứng; cầu chỉ có mặt cong.', 'A cylinder has 2 flat ends to rest on; a sphere is all curve.') }
@@ -609,58 +659,58 @@
 (function (root) { root.KL.extendLesson("m3-symmetry", {
  "figures": {
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><polygon points=\"64,160 112,56 248,56 200,160\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"156\" y1=\"40\" x2=\"156\" y2=\"178\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"6,4\"/><rect x=\"264\" y=\"62\" width=\"114\" height=\"86\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"321\" y=\"114\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">2 ?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"44\" y=\"34\" width=\"186\" height=\"152\" rx=\"6\" fill=\"#e0e7ff\" stroke=\"#6d28d9\" stroke-width=\"3\"/><line x1=\"44\" y1=\"24\" x2=\"44\" y2=\"196\" stroke=\"#15803d\" stroke-width=\"5\" stroke-dasharray=\"9 6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"56\" y=\"104\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#15803d\">nếp gấp</text><text class=\"en\" x=\"56\" y=\"130\" text-anchor=\"start\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">fold</text></g><path d=\"M180,58 C142,84 142,136 180,162 L180,58 Z\" fill=\"#bbf7d0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-dasharray=\"7 5\"/><circle cx=\"318\" cy=\"110\" r=\"30\" fill=\"#ea580c\"/><text x=\"318\" y=\"122\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"800\" fill=\"#fff\">?</text></svg>",
    "alt": {
-    "vi": "Hình bình hành có đường nét đứt gấp lệch kèm lời Sơn 2 đường?",
-    "en": "Parallelogram with dashed fold line and Son claiming 2 lines?"
+    "vi": "Tờ giấy gấp đôi, nếp gấp ở mép trái, nửa chiếc lá vẽ gần mép phải.",
+    "en": "A sheet folded in half with the fold on the left; half a leaf is drawn near the right edge."
    }
   },
   "p-total": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"26\" y=\"40\" width=\"82\" height=\"82\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"67\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">4</text><text x=\"126\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+</text><rect x=\"144\" y=\"52\" width=\"100\" height=\"58\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"194\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">2</text><text x=\"262\" y=\"90\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">+</text><polygon points=\"326,40 280,122 372,122\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"326\" y=\"108\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#d97706\">3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">Tổng = ?</text><text class=\"en\" x=\"200\" y=\"201\" text-anchor=\"middle\" font-size=\"21\" fill=\"#ea580c\">Sum = ?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"26\" y=\"32\" width=\"88\" height=\"88\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><rect x=\"142\" y=\"46\" width=\"112\" height=\"60\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"328,36 280,119.1 376,119.1\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"200\" cy=\"172\" r=\"28\" fill=\"#ea580c\"/><text x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"800\" fill=\"#fff\">?</text></svg>",
    "alt": {
-    "vi": "Hình vuông 4, chữ nhật 2, tam giác đều 3 hỏi tổng",
-    "en": "Square 4, rectangle 2, equilateral triangle 3 asking sum"
+    "vi": "Một hình vuông, một hình chữ nhật và một tam giác đều.",
+    "en": "A square, a rectangle and an equilateral triangle."
    }
   },
   "a-letter": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"56\" y=\"38\" width=\"200\" height=\"144\" rx=\"14\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"156\" y=\"122\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#1e293b\">A · M · S</text><circle cx=\"324\" cy=\"110\" r=\"28\" fill=\"#ea580c\"/><text x=\"324\" y=\"121\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"16\" y=\"34\" width=\"296\" height=\"152\" rx=\"14\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><line x1=\"35.6\" y1=\"70.4\" x2=\"66\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"96.4\" y1=\"70.4\" x2=\"66\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"110\" x2=\"66\" y2=\"149.6\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"125.6\" y1=\"70.4\" x2=\"144.8\" y2=\"149.6\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"144.8\" y1=\"149.6\" x2=\"164\" y2=\"101.4\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"101.4\" x2=\"183.2\" y2=\"149.6\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"183.2\" y1=\"149.6\" x2=\"202.4\" y2=\"70.4\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"233.2\" y1=\"70.4\" x2=\"290.8\" y2=\"70.4\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"233.2\" y1=\"70.4\" x2=\"233.2\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"233.2\" y1=\"110\" x2=\"290.8\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"290.8\" y1=\"110\" x2=\"290.8\" y2=\"149.6\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"233.2\" y1=\"149.6\" x2=\"290.8\" y2=\"149.6\" stroke=\"#1e293b\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"354\" cy=\"110\" r=\"28\" fill=\"#ea580c\"/><text x=\"354\" y=\"122\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"800\" fill=\"#fff\">?</text></svg>",
    "alt": {
-    "vi": "Tờ giấy cắt chữ in hoa kèm dấu hỏi chữ nào không đối xứng",
-    "en": "Paper cutout asking which block letter has no symmetry"
+    "vi": "Ba chữ in nét thẳng Y, W, S.",
+    "en": "Three straight-stroke letters Y, W and S."
    }
   }
  },
  "prompts": {
-  "p-error": "Nhìn hình bình hành khi gấp thử. Sơn nói có 2 đường đối xứng. Sơn sai ở đâu?"
+  "p-error": "Gấp đôi tờ giấy, Sơn vẽ nửa chiếc lá như trong hình rồi cắt. Mở ra, Sơn được hai mảnh rời nhau. Sơn sai ở đâu?"
  },
  "optionPics": {
   "a-letter": [
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"68\" font-weight=\"700\" fill=\"#1e293b\">S</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"64\" y1=\"24\" x2=\"136\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"24\" x2=\"64\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"70\" x2=\"136\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"136\" y1=\"70\" x2=\"136\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"116\" x2=\"136\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
     "alt": {
-     "vi": "Chữ in đậm S",
-     "en": "Bold letter S"
+     "vi": "Chữ S vẽ bằng nét thẳng",
+     "en": "Straight-stroke letter S"
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"68\" font-weight=\"700\" fill=\"#1e293b\">A</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"62\" y1=\"24\" x2=\"100\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"138\" y1=\"24\" x2=\"100\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"70\" x2=\"100\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
     "alt": {
-     "vi": "Chữ in đậm A",
-     "en": "Bold letter A"
+     "vi": "Chữ Y vẽ bằng nét thẳng",
+     "en": "Straight-stroke letter Y"
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"68\" font-weight=\"700\" fill=\"#1e293b\">M</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"52\" y1=\"24\" x2=\"76\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"116\" x2=\"100\" y2=\"60\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"60\" x2=\"124\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"124\" y1=\"116\" x2=\"148\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
     "alt": {
-     "vi": "Chữ in đậm M",
-     "en": "Bold letter M"
+     "vi": "Chữ W vẽ bằng nét thẳng",
+     "en": "Straight-stroke letter W"
     }
    }
   ]
  },
  "cards": {
   "r-stack": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"56\" y=\"52\" width=\"74\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"56\" y=\"102\" width=\"74\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"152\" cy=\"56\" r=\"16\" fill=\"#16a34a\"/><polyline points=\"144.8,56 150.4,62.08 159.68,50.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"272\" cy=\"126\" r=\"28\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"308\" cy=\"80\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"352\" cy=\"56\" r=\"16\" fill=\"#dc2626\"/><line x1=\"346\" y1=\"50\" x2=\"358\" y2=\"62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"358\" y1=\"50\" x2=\"346\" y2=\"62\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Xếp được</text><text class=\"en\" x=\"104\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Stacks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lăn mất</text><text class=\"en\" x=\"296\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Rolls</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"56\" y=\"46\" width=\"74\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"56\" y=\"96\" width=\"74\" height=\"48\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"152\" cy=\"52\" r=\"16\" fill=\"#16a34a\"/><polyline points=\"144.8,52 150.4,58.08 159.68,46.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"272\" cy=\"120\" r=\"28\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"308\" cy=\"74\" r=\"24\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"352\" cy=\"52\" r=\"16\" fill=\"#dc2626\"/><line x1=\"346\" y1=\"46\" x2=\"358\" y2=\"58\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"358\" y1=\"46\" x2=\"346\" y2=\"58\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Xếp được</text><text class=\"en\" x=\"104\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Stacks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lăn mất</text><text class=\"en\" x=\"296\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Rolls</text></g></svg>",
    "alt": {
     "vi": "Khối trụ xếp chồng được (tích xanh), khối cầu lăn (X đỏ)",
     "en": "Cylinders stack (green tick), spheres roll (red X)"
@@ -676,12 +726,12 @@
     "type": "classify",
     "kind": "connect",
     "prompt": {
-     "vi": "Xếp mỗi hình hoặc chữ cái vào đúng nhóm: có đường đối xứng hay không có đường đối xứng.",
-     "en": "Sort each shape or letter into whether it has a line of symmetry or not."
+     "vi": "Xếp mỗi chữ cái vẽ bằng nét thẳng vào đúng nhóm: có đường đối xứng hay không có đường đối xứng.",
+     "en": "Sort each straight-stroke letter into whether it has a line of symmetry or not."
     },
     "explain": {
-     "vi": "Một hình có đường đối xứng khi gấp theo đường đó làm hai nửa trùng khít lên nhau hoàn toàn.",
-     "en": "A shape has symmetry when folding along a line makes both halves match completely."
+     "vi": "Chữ H và chữ T gấp đôi theo đường thẳng đứng thì hai nửa trùng khít; chữ F và chữ N gấp đường nào cũng lệch.",
+     "en": "Letters H and T fold shut along a vertical line; letters F and N miss on every fold."
     },
     "buckets": [
      {
@@ -702,66 +752,66 @@
     "items": [
      {
       "text": {
-       "vi": "Chữ in A",
-       "en": "Letter A"
+       "vi": "Chữ in H",
+       "en": "Letter H"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"700\" fill=\"#1e293b\">A</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"64\" y1=\"24\" x2=\"64\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"136\" y1=\"24\" x2=\"136\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"70\" x2=\"136\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
       "alt": {
-       "vi": "Chữ in A cân đối",
-       "en": "Symmetric letter A"
+       "vi": "Chữ H vẽ bằng nét thẳng",
+       "en": "Straight-stroke letter H"
       },
       "bucket": "b1",
       "feedback": {
-       "vi": "Gấp đôi chữ A theo đường thẳng đứng ở giữa thì hai nửa trùng khít nhau.",
-       "en": "Folding letter A along the middle vertical line matches both halves."
+       "vi": "Gấp chữ H theo đường dọc giữa hoặc đường ngang giữa thì hai nửa đều khít nhau.",
+       "en": "Folding letter H vertically or horizontally matches both halves."
       }
      },
      {
       "text": {
-       "vi": "Chữ in S",
-       "en": "Letter S"
+       "vi": "Chữ in F",
+       "en": "Letter F"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"700\" fill=\"#1e293b\">S</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"68\" y1=\"24\" x2=\"68\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"68\" y1=\"24\" x2=\"136\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"68\" y1=\"68\" x2=\"124\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
       "alt": {
-       "vi": "Chữ in S",
-       "en": "Letter S"
+       "vi": "Chữ F vẽ bằng nét thẳng",
+       "en": "Straight-stroke letter F"
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Gấp chữ S theo đường dọc hay đường ngang thì hai nửa đều lệch nhau.",
-       "en": "Folding letter S vertically or horizontally never matches both halves."
+       "vi": "Chữ F có hai gạch ngang chỉ chĩa sang phải nên gấp đường nào cũng lệch.",
+       "en": "Letter F has bars pointing only right, so every fold misses."
       }
      },
      {
       "text": {
-       "vi": "Hình chữ nhật",
-       "en": "Rectangle"
+       "vi": "Chữ in T",
+       "en": "Letter T"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"36\" y=\"36\" width=\"128\" height=\"68\" rx=\"4\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"60\" y1=\"24\" x2=\"140\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"24\" x2=\"100\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
       "alt": {
-       "vi": "Hình chữ nhật nằm ngang",
-       "en": "Horizontal rectangle"
+       "vi": "Chữ T vẽ bằng nét thẳng",
+       "en": "Straight-stroke letter T"
       },
       "bucket": "b1",
       "feedback": {
-       "vi": "Hình chữ nhật có 2 đường đối xứng đi qua trung điểm các cạnh đối.",
-       "en": "A rectangle has 2 lines of symmetry through opposite side midpoints."
+       "vi": "Gấp chữ T theo nét thẳng đứng ở giữa thì hai nửa trái phải đè khít nhau.",
+       "en": "Folding letter T down the middle vertical line matches both halves."
       }
      },
      {
       "text": {
-       "vi": "Hình bình hành",
-       "en": "Parallelogram"
+       "vi": "Chữ in N",
+       "en": "Letter N"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"34,104 62,36 166,36 138,104\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"64\" y1=\"116\" x2=\"64\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"64\" y1=\"24\" x2=\"136\" y2=\"116\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"136\" y1=\"116\" x2=\"136\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>",
       "alt": {
-       "vi": "Hình bình hành nghiêng",
-       "en": "Tilted parallelogram"
+       "vi": "Chữ N vẽ bằng nét thẳng",
+       "en": "Straight-stroke letter N"
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Gấp hình bình hành theo đường nào hai góc nhọn và tù cũng bị lệch nhau.",
-       "en": "Folding a parallelogram along any line leaves its corners mismatched."
+       "vi": "Nét chéo của chữ N chạy từ góc trên trái xuống góc dưới phải nên gấp theo đường nào cũng lệch.",
+       "en": "The diagonal of letter N runs top-left to bottom-right, so every fold misses."
       }
      }
     ]
@@ -773,32 +823,32 @@
   "type": "open",
   "kind": "real-world",
   "prompt": {
-   "vi": "Mai có hộp sữa, lon nước và quả bóng. Vì sao lon nước (khối trụ) vừa lăn được vừa xếp chồng được?",
-   "en": "Mai has a milk carton (cuboid), a soda can (cylinder), and a ball (sphere). Why can a can both roll and stack?"
+   "vi": "Con xếp hộp sữa, lon nước và quả bóng thành một chồng cao. Con đặt thứ tự thế nào từ dưới lên? Vì sao?",
+   "en": "You stack a milk carton, a drink can and a ball into one tall tower. What order do you use from the bottom up? Why?"
   },
   "points": [
    {
-    "vi": "Lon nước là khối trụ nên có mặt cong xung quanh để lăn.",
-    "en": "A can is a cylinder, so its curved side lets it roll."
+    "vi": "Quả bóng ở trên cùng, vì nó không có mặt phẳng để đỡ vật khác.",
+    "en": "The ball goes on top, because it has no flat face to hold anything."
    },
    {
-    "vi": "Lon nước có hai mặt đáy phẳng nên xếp chồng đứng vững.",
-    "en": "A can also has two flat circular ends, so it stacks safely."
+    "vi": "Hộp sữa và lon nước ở dưới, vì chúng có mặt phẳng; lon phải dựng đứng.",
+    "en": "The carton and the can go below, because they have flat faces; the can must stand upright."
    }
   ],
   "model": {
-   "vi": "Lon nước là khối trụ. Nó có mặt xung quanh cong nên lăn được. Nó có hai mặt đáy phẳng nên đặt đứng và xếp chồng được.",
-   "en": "A can is a cylinder. Its curved side lets it roll. Its two flat circular ends let it stand and stack neatly."
+   "vi": "Con đặt hộp sữa dưới cùng vì mặt đáy phẳng và rộng. Lon nước dựng đứng ở giữa, hai đáy phẳng. Quả bóng ở trên cùng, phải giữ nhẹ vì nó dễ lăn.",
+   "en": "I put the carton at the bottom because its base is flat and wide. The can stands upright in the middle on its flat ends. The ball goes on top, held gently because it rolls easily."
   },
   "explain": {
-   "vi": "Khối trụ kết hợp cả mặt cong (lăn được) và hai mặt đáy phẳng (xếp chồng được).",
-   "en": "A cylinder combines a curved surface for rolling with two flat ends for stacking."
+   "vi": "Mặt phẳng thì đỡ được vật khác, mặt cong thì dễ lăn.",
+   "en": "Flat faces can hold things up; curved faces roll."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"34\" y=\"62\" width=\"68\" height=\"96\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"164\" y=\"66\" width=\"72\" height=\"90\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/><ellipse cx=\"200\" cy=\"66\" rx=\"36\" ry=\"11\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><circle cx=\"326\" cy=\"112\" r=\"42\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"112\" r=\"20\" fill=\"#ea580c\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"20\" y=\"172\" width=\"360\" height=\"14\" rx=\"5\" fill=\"#d6a56b\" stroke=\"#92400e\" stroke-width=\"2.5\"/><polygon points=\"48,70 110,70 132,48 70,48\" fill=\"#ddd6fe\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"110,70 132,48 132,150 110,172\" fill=\"#c7d2fe\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"48,70 110,70 110,172 48,172\" fill=\"#ede9fe\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M172,86 L172,162 A30,10 0 0 0 232,162 L232,86 Z\" fill=\"#fed7aa\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><ellipse cx=\"202\" cy=\"86\" rx=\"30\" ry=\"10\" fill=\"#ffedd5\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"322\" cy=\"131\" r=\"40\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M283,131 A39,13 0 0 0 361,131\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3\"/></svg>",
    "alt": {
-    "vi": "Hộp sữa, lon nước khối trụ và quả bóng với dấu hỏi ở lon",
-    "en": "Milk carton, soda can cylinder, and ball with question on can"
+    "vi": "Hộp sữa, lon nước và quả bóng đặt rời nhau trên bàn.",
+    "en": "A milk carton, a drink can and a ball set apart on a table."
    }
   }
  }

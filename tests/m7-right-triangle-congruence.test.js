@@ -69,7 +69,7 @@ const figOf = (where) => (figures.find((f) => f.where === where) || {}).svg;
 
 test('lesson registers, validates against the schema, and owns its widget', () => {
   assert.ok(lesson, 'lesson must register once its manifest row exists');
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.ok(Object.keys(KL.widgets).some((k) => k === ID + '/bench'));
 });
@@ -356,11 +356,60 @@ test('the bisector picture: MA = MB and OM really bisects a 40 degree angle', ()
   assert.equal(marks.length, 2, 'MA and MB carry the same single mark');
 });
 
+/** the names written at the corners of each triangle, in polygon order (right angle first): nearest single-letter label */
+function vertexNames(svg) {
+  const names = textsOf(svg).filter((t) => /^[A-Z]'?$/.test(t.t));
+  return polys(svg).map((p) => p.map((v) => names.slice().sort((a, b) => dist({ x: a.x, y: a.y - 8 }, v) - dist({ x: b.x, y: b.y - 8 }, v))[0].t));
+}
+
+test('p-name and c-hg pictures carry the vertex names of their own prompts, with marks on the given sides', () => {
+  const tickCount = (svg, a, b) => linesOf(svg).filter((l) => l.w === 3 && dist(l.p, l.q) < 20 &&
+    dist({ x: (l.p.x + l.q.x) / 2, y: (l.p.y + l.q.y) / 2 }, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }) <= 9).length;
+  [['question p-name', [['M', 'N', 'P'], ['X', 'Y', 'Z']], [1, 0, 3], 0], ['why[5] check', [['A', 'B', 'C'], ['D', 'E', 'F']], [0, 0, 3], 2]].forEach(([where, names, marks, wedges]) => {
+    const svg = figOf(where);
+    assert.deepEqual(vertexNames(svg), names, where);
+    polys(svg).forEach((p) => assert.deepEqual([tickCount(svg, p[0], p[1]), tickCount(svg, p[0], p[2]), tickCount(svg, p[1], p[2])], marks, where));
+    assert.equal(wedgesOf(svg).length, wedges, where);
+  });
+});
+
+test('hook: each sun ray lies on the line through the pole top C and the shadow tip B', () => {
+  const svg = figOf('hook.figure'), rays = linesOf(svg).filter((l) => l.stroke === '#f59e0b');
+  assert.equal(rays.length, 2);
+  polys(svg).forEach(([, B, C], i) => {
+    near(dist(rays[i].q, B), 0, 0.2, 'the ray ends at the shadow tip');
+    near(angleAt(C, rays[i].p, B), 180, 0.3, 'the ray passes the pole top');
+    assert.ok(rays[i].p.y < C.y, 'the ray comes from above');
+  });
+});
+
+test('a-own picture: right angles at A and D, 40° at B and E, 50° at C and F, as in the prompt', () => {
+  const svg = figOf('question a-own'), ps = polys(svg);
+  assert.deepEqual(vertexNames(svg), [['A', 'C', 'B'], ['D', 'F', 'E']]);
+  ps.forEach(([A, C, B], i) => {
+    near(angleAt(A, B, C), 90, 0.1); near(angleAt(B, A, C), 40, 0.1); near(angleAt(C, A, B), 50, 0.1);
+    const at = (label) => textsOf(svg).filter((t) => t.t === label).map((t) => Math.min(dist(t, B), dist(t, C)) === dist(t, B) ? 'B' : 'C');
+    assert.deepEqual([at('40°')[i], at('50°')[i]], ['B', 'C'], 'labels sit at their own corners');
+  });
+});
+
+test('a-rt-case-sort tiles: sides drawn to the ratio of their numbers, Vietnamese type >= 28', () => {
+  const items = Qid('a-rt-case-sort').items;
+  const legs = (i) => { const [p] = polys(items[i].svg); near(angleAt(p[0], p[1], p[2]), 90, 0.1); return { v: Math.min(...[1, 2].map((k) => dist(p[0], p[k]))), h: Math.max(...[1, 2].map((k) => dist(p[0], p[k]))), hyp: dist(p[1], p[2]) }; };
+  near(Math.atan2(legs(3).v, legs(3).h) * DEG, 35, 0.1, 'tile 4 angle');
+  near(legs(4).v / legs(4).hyp, 6 / 10, 0.001, 'tile 5: leg 6, hypotenuse 10');
+  near(legs(5).v / legs(5).h, 3 / 4, 0.001, 'tile 6: legs 3 and 4');
+  const n = items.map((it) => textsOf(it.svg).filter((t) => t.cls !== 'en').map((t) => { assert.ok(t.size >= 28, it.text.vi + ': ' + t.size); return t; }).length);
+  assert.deepEqual(Array.from(n), [0, 2, 0, 2, 2, 2]);
+});
+
 test('the role-swap picture labels 5 cm as hypotenuse on the left and as a leg on the right', () => {
   const svg = figOf('question p-role'), ps = polys(svg);
   assert.equal(ps.length, 2);
-  const t = textsOf(svg).filter((x) => ['3', '4', '5', '> 5'].includes(x.t)).map((x) => x.t);
-  assert.deepEqual(t.slice().sort(), ['3', '3', '4', '5', '5', '> 5'].sort(), 'side labels: ' + t.join(','));
+  const t = textsOf(svg).filter((x) => ['3', '4', '5', '> 5', '?'].includes(x.t)).map((x) => x.t);
+  assert.deepEqual(t.slice().sort(), ['3', '3', '4', '5', '5', '?'].sort(), 'side labels: ' + t.join(','));
+  assert.deepEqual(vertexNames(svg), [['A', 'B', 'C'], ['D', 'E', 'F']], 'vertex names match the prompt');
+  assert.ok(textsOf(svg).some((x) => x.t === '5 cm nằm ở đâu?') && !/Đổi vai trò/.test(svg), 'the caption asks, it does not answer');
   const left = ps[0], right = ps[1];
   const uL = dist(left[0], left[1]) / 3;
   near(dist(left[0], left[2]) / uL, 4, 0.02, 'left leg 4 cm');
@@ -391,7 +440,7 @@ test('the summary map holds all four cases at one scale, plus the answer check p
     near(angleAt(p[0], p[1], p[2]), 90, 0.2, 'map cell ' + i + ' right angle');
   });
   const labels = textsOf(svg).map((t) => t.t);
-  ['hai cạnh vuông', 'cạnh + góc kề', 'huyền + góc nhọn', 'huyền + cạnh'].forEach((l) => assert.ok(labels.includes(l), 'map label ' + l));
+  ['hai cạnh vuông', 'cạnh–góc kề', 'huyền–góc nhọn', 'huyền–cạnh'].forEach((l) => assert.ok(labels.includes(l), 'map label ' + l));
 });
 
 /* ---------- no answer-length bias, no forbidden code ---------- */
@@ -456,7 +505,8 @@ test('p-lan: ∠C = 90 − 30 = 60°, Lan’s 150° breaks the sum (90 + 30 + 15
 
 test('p-half: equal acute angles are 90 : 2 = 45°, drawn as an isosceles right triangle', () => {
   assert.equal(right('p-half'), 90 / 2 + '°');
-  assert.deepEqual(Array.from(Qid('p-half').options.map((o) => o.text.vi).slice(1)), ['60°', '90°', '30°']);
+  assert.deepEqual(Array.from(Qid('p-half').options.map((o) => o.text.vi).slice(1)), ['135°', '90°', '30°']);
+  assert.equal((180 + 90) / 2, 135, 'the added-instead-of-subtracted slip');
   const f = acuteOf('question p-half');
   near(f.ang.B, 45, 0.2); near(f.ang.C, 45, 0.2);
   near(dist(f.p[0], f.p[1]), dist(f.p[0], f.p[2]), 0.2, 'equal legs');
@@ -495,4 +545,93 @@ test('nguồn mở đợt 3: opposite acute angle check, picture has right angle
   });
   assert.deepEqual(tris[0].map((p) => [p[0] + 192, p[1]]), tris[1]);
   [...q.figure.svg.matchAll(/font-size="(\d+)"/g)].forEach((m) => assert.ok(+m[1] >= 18));
+});
+
+/* Luật 91 (NC-NEON-20): cỡ chữ >= 18px, W <= 400, biên chữ theo text-anchor trong khung và negative self-test.
+ * Duyệt thẻ theo thứ tự, giữ ngăn xếp ma trận của <g transform> (kể cả <g> lồng nhau) nên chữ và khung trong nhóm
+ * dịch / phóng / xoay cũng được đo ở toạ độ thật của viewBox. */
+function matrixOf(tf) {
+  const mul = (p, q) => [p[0] * q[0] + p[2] * q[1], p[1] * q[0] + p[3] * q[1], p[0] * q[2] + p[2] * q[3], p[1] * q[2] + p[3] * q[3], p[0] * q[4] + p[2] * q[5] + p[4], p[1] * q[4] + p[3] * q[5] + p[5]];
+  let out = [1, 0, 0, 1, 0, 0];
+  for (const c of (tf || '').matchAll(/(\w+)\s*\(([^)]*)\)/g)) {
+    const v = c[2].trim().split(/[\s,]+/).map(Number);
+    if (c[1] === 'translate') out = mul(out, [1, 0, 0, 1, v[0], v[1] || 0]);
+    else if (c[1] === 'scale') out = mul(out, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+    else if (c[1] === 'matrix') out = mul(out, v);
+    else if (c[1] === 'rotate') {
+      const a = v[0] * Math.PI / 180, R = [Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 0, 0], cx = v[1] || 0, cy = v[2] || 0;
+      out = mul(mul(mul(out, [1, 0, 0, 1, cx, cy]), R), [1, 0, 0, 1, -cx, -cy]);
+    } else throw new Error('transform chưa hỗ trợ: ' + c[1]);
+  }
+  return { mul, m: out };
+}
+function checkSvgTextBounds(svg) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const W = vb ? +vb[1] : 400, H = vb ? +vb[2] : 220;
+  const errs = [], rects = [], texts = [], stack = [[1, 0, 0, 1, 0, 0]];
+  if (W > 400) errs.push(`frame too wide: ${W} > 400`);
+  const box = (M, x0, y0, x1, y1) => {
+    const pts = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]]);
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+  };
+  for (const t of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect\b([^>]*?)\/?>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    if (t[0] === '</g>') { stack.pop(); continue; }
+    const a = attrsOf(t[1] || t[2] || t[3] || ''), own = matrixOf(a.transform), M = own.mul(stack[stack.length - 1], own.m);
+    if (t[1] !== undefined) { if (!/\/>$/.test(t[0])) stack.push(M); continue; }
+    if (t[2] !== undefined) {
+      const r = box(M, +(a.x || 0), +(a.y || 0), +(a.x || 0) + +(a.width || 0), +(a.y || 0) + +(a.height || 0));
+      if (r.w > 0 && r.h > 0 && !(r.x <= 0 && r.y <= 0 && r.w >= W - 2 && r.h >= H - 2)) rects.push(r);
+      continue;
+    }
+    const txt = unesc(t[4]);
+    if (!txt) continue;
+    const fs = +(a['font-size'] || 0), real = fs * Math.hypot(M[0], M[1]), isEn = a.class === 'en';
+    if (!isEn && real < 18) errs.push(`font-size ${real} < 18: "${txt}"`);
+    if (isEn && real < 14) errs.push(`en font-size ${real} < 14: "${txt}"`);
+    const x = +(a.x || 0), y = +(a.y || 0), anchor = a['text-anchor'] || 'start', estW = txt.length * fs * 0.55;
+    const left = anchor === 'middle' ? x - estW / 2 : anchor === 'end' ? x - estW : x;
+    const b = box(M, left, y, left + estW, y), at = box(M, x, y, x, y);
+    texts.push({ txt, left: b.x, right: b.x + b.w, x: at.x, y: at.y });
+  }
+  texts.forEach(({ txt, left, right, x, y }) => {
+    if (left < 2 || right > W - 2) errs.push(`canvas overflow [${left.toFixed(1)}, ${right.toFixed(1)}] vs [2, ${W - 2}]: "${txt}"`);
+    const enclosing = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
+      .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+    if (enclosing && enclosing.w >= 40 && (left < enclosing.x + 8 || right > enclosing.x + enclosing.w - 8)) {
+      errs.push(`box overflow [${left.toFixed(1)}, ${right.toFixed(1)}] vs [${enclosing.x + 8}, ${enclosing.x + enclosing.w - 8}]: "${txt}"`);
+    }
+  });
+  return errs;
+}
+
+test('Luật 91: mọi chữ SVG >= 18px, nằm gọn trong khung theo text-anchor và negative self-test bắt lỗi tràn/lệch', () => {
+  const L = lesson;
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (Array.isArray(v)) return v.forEach((x, i) => walk(x, p + '[' + i + ']'));
+    if (typeof v.svg === 'string') svgs.push({ where: p, svg: v.svg });
+    Object.keys(v).forEach((k) => { if (k !== 'svg') walk(v[k], p + '.' + k); });
+  })(L.steps, 'steps');
+  assert.ok(svgs.length > 0);
+  const allErrs = [];
+  for (const item of svgs) {
+    for (const e of checkSvgTextBounds(item.svg)) allErrs.push(item.where + ': ' + e);
+  }
+  assert.deepEqual(allErrs, [], allErrs.join('\n'));
+  // Negative self-test 1: overflowing box
+  const badOverflow = '<svg viewBox="0 0 400 220"><rect x="100" y="40" width="80" height="50"/><text x="140" y="70" text-anchor="middle" font-size="18">Chuoi rat dai tran hop</text></svg>';
+  assert.ok(checkSvgTextBounds(badOverflow).some((e) => e.includes('box overflow')), 'must catch box overflow');
+  // Negative self-test 2: off-center text-anchor="middle" near box edge
+  const badOffCenter = '<svg viewBox="0 0 400 220"><rect x="100" y="40" width="160" height="50"/><text x="112" y="70" text-anchor="middle" font-size="18">Lech trai</text></svg>';
+  assert.ok(checkSvgTextBounds(badOffCenter).some((e) => e.includes('box overflow')), 'must catch off-center middle anchor');
+  // Negative self-test 3: a frame wider than 400
+  assert.ok(checkSvgTextBounds('<svg viewBox="0 0 620 300"></svg>').some((e) => e.includes('frame too wide')), 'must catch W > 400');
+  // Negative self-test 4: text touching the canvas edge
+  assert.ok(checkSvgTextBounds('<svg viewBox="0 0 400 220"><text x="1" y="70" font-size="18">Sat mep</text></svg>').some((e) => e.includes('canvas overflow')), 'must catch text at the canvas edge');
+  // Negative self-test 5: overflow inside <g transform>, after a nested <g> has closed; the same text without the shift is fine
+  const inGroup = (tf) => '<svg viewBox="0 0 400 220"><g transform="' + tf + '"><g><text x="60" y="30" font-size="18">A</text></g><text x="60" y="70" font-size="18">Chu trong nhom</text></g></svg>';
+  assert.ok(checkSvgTextBounds(inGroup('translate(250 0)')).some((e) => e.includes('canvas overflow')), 'must measure text inside <g transform>');
+  assert.deepEqual(checkSvgTextBounds(inGroup('translate(0 0)')), []);
 });

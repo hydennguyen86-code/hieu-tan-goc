@@ -8,6 +8,7 @@
   const TAP_ML = 12000;
   const CUP_ML = 250;
   const BRUSHES_PER_DAY = 2;
+  const BUCKET_L = 100;
 
   function perBrush(way) {
     return way === 'tap' ? TAP_ML : CUP_ML;
@@ -30,6 +31,14 @@
     const unit = lang === 'en' ? ' L' : ' lít';
     return r === 0 ? (l + unit) : (l + unit + ' ' + r + ' ml');
   }
+  // 24000 -> 24 000, as in the lesson
+  function fmtMl(n) {
+    return String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
+  }
+  // Water height in the drawn bucket: one scale for both ways, a full bucket is BUCKET_L litres
+  function fillHeight(ml, full) {
+    return Math.round(Math.min(1, ml / (BUCKET_L * 1000)) * full * 10) / 10;
+  }
   function check(task, answer) {
     if (!task) return false;
     const num = Number(String(answer).replace(',', '.'));
@@ -42,7 +51,7 @@
     return false;
   }
 
-  const model = { tapMl: TAP_ML, cupMl: CUP_ML, brushesPerDay: BRUSHES_PER_DAY, perBrush, family, saved, fmtVol, check };
+  const model = { tapMl: TAP_ML, cupMl: CUP_ML, brushesPerDay: BRUSHES_PER_DAY, perBrush, family, saved, fmtVol, fmtMl, fillHeight, bucketL: BUCKET_L, check };
   KL.models = KL.models || {};
   KL.models[ID] = model;
 
@@ -96,38 +105,43 @@
       const res = family(way, people, days);
       const hideTotals = (people === 4 && days === 1 && ((!daySolved && way === 'cup') || !savedSolved));
 
-      // Rule 44: viewBox 400 -> min font = 14*400/340 = 16.5; size: 22 gives VI=22, EN=18
-      const svg = S.el('svg', { viewBox: '0 0 400 284', role: 'img', 'aria-label': 'Xô nước đánh răng / Brushing water bucket' });
-      svg.appendChild(S.el('rect', { x: 8, y: 8, width: 384, height: 268, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      // Rule 44 & 91: viewBox 400 -> VI=22, EN=18, gap=25 (>= 1.1 * 22 = 24.2)
+      const svg = S.el('svg', { viewBox: '0 0 400 296', role: 'img', 'aria-label': 'Xô nước đánh răng / Brushing water bucket' });
+      svg.appendChild(S.el('rect', { x: 8, y: 8, width: 384, height: 280, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
       svg.appendChild(S.biText(200, 34, {
         vi: 'Xô nước (giả sử vòi 6 l/phút)',
         en: 'Water bucket (6 L/min tap)'
-      }, { size: 22, weight: 700, fill: '#0f172a' }));
+      }, { size: 22, gap: 25, weight: 700, fill: '#0f172a' }));
 
       // Bucket outline on left
-      const bx = 26, by = 88, bw = 132, bh = 166;
-      const maxL = Math.max(100, res.litres);
-      const fillH = Math.max(12, Math.min(bh - 8, Math.round((res.litres / maxL) * (bh - 12))));
+      const bx = 18, by = 92, bw = 162, bh = 172;
+      const fillH = fillHeight(res.ml, bh - 12);
+      const over = res.litres > BUCKET_L;
       svg.appendChild(S.el('rect', { x: bx, y: by, width: bw, height: bh, rx: 12, fill: '#fff', stroke: '#64748b', 'stroke-width': 3 }));
       svg.appendChild(S.el('rect', {
-        x: bx + 4, y: by + bh - fillH - 4, width: bw - 8, height: fillH, rx: 8,
-        fill: way === 'tap' ? '#fecaca' : '#bae6fd'
+        x: bx + 4, y: by + bh - fillH - 4, width: bw - 8, height: fillH, rx: Math.min(8, fillH / 2),
+        fill: '#7dd3fc'
       }));
       svg.appendChild(S.biText(bx + bw / 2, by + 76, {
         vi: hideTotals ? '? lít' : fmtVol(res.ml, 'vi'),
         en: hideTotals ? '? L' : fmtVol(res.ml, 'en')
-      }, { size: 22, weight: 800, fill: way === 'tap' ? '#b91c1c' : '#0369a1' }));
+      }, { size: 22, gap: 25, weight: 800, fill: '#0c4a6e' }));
 
       // Summary info on right
-      svg.appendChild(S.biText(278, 120, {
+      svg.appendChild(S.biText(286, 108, {
         vi: people + ' người · ' + days + ' ngày',
-        en: people + ' people · ' + days + ' day(s)'
-      }, { size: 22, weight: 700, fill: '#1e293b' }));
+        en: people + (people === 1 ? ' person · ' : ' people · ') + days + (days === 1 ? ' day' : ' days')
+      }, { size: 22, gap: 25, weight: 700, fill: '#1e293b' }));
 
-      svg.appendChild(S.biText(278, 184, {
-        vi: way === 'tap' ? 'Mở vòi 2 ph (12 l)' : 'Dùng cốc (250 ml)',
-        en: way === 'tap' ? 'Open tap (12 L)' : 'Use cup (250 ml)'
-      }, { size: 22, weight: 700, fill: way === 'tap' ? '#dc2626' : '#0284c7' }));
+      svg.appendChild(S.biText(286, 172, {
+        vi: way === 'tap' ? 'Mở vòi 2 phút' : 'Cốc 250 ml',
+        en: way === 'tap' ? 'Tap on 2 min' : '250 ml cup'
+      }, { size: 22, gap: 25, weight: 700, fill: '#0369a1' }));
+
+      svg.appendChild(S.biText(286, 236, {
+        vi: over ? 'Tràn xô 100 lít' : 'Xô đầy: 100 lít',
+        en: over ? 'Over a 100 L bucket' : 'Full bucket: 100 L'
+      }, { size: 22, gap: 25, weight: 700, fill: '#475569' }));
 
       stage.appendChild(svg);
     }
@@ -189,11 +203,11 @@
         const sv = saved(people, days);
         const saveVi = savedSolved ? ' · Tiết kiệm so với mở vòi: ' + fmtVol(sv.ml, 'vi') + '.' : '';
         const saveEn = savedSolved ? ' · Saved vs open tap: ' + fmtVol(sv.ml, 'en') + '.' : '';
-        const volVi = res.ml < 1000 ? res.ml + ' ml' : (res.ml + ' ml = ' + fmtVol(res.ml, 'vi'));
-        const volEn = res.ml < 1000 ? res.ml + ' ml' : (res.ml + ' ml = ' + fmtVol(res.ml, 'en'));
+        const volVi = res.ml < 1000 ? res.ml + ' ml' : (fmtMl(res.ml) + ' ml = ' + fmtVol(res.ml, 'vi'));
+        const volEn = res.ml < 1000 ? res.ml + ' ml' : (fmtMl(res.ml) + ' ml = ' + fmtVol(res.ml, 'en'));
         readout.appendChild(ui.bi({
           vi: 'Lượng nước dùng (' + people + ' người × ' + days + ' ngày): ' + volVi + saveVi,
-          en: 'Water used (' + people + ' people × ' + days + ' days): ' + volEn + saveEn
+          en: 'Water used (' + people + (people === 1 ? ' person × ' : ' people × ') + days + (days === 1 ? ' day): ' : ' days): ') + volEn + saveEn
         }));
       }
 
@@ -211,7 +225,7 @@
           onclick: () => {
             if (check({ kind: 'day-cup', people: 4, days: 1 }, v)) {
               daySolved = true;
-              q1Msg = { vi: 'Đúng! 4 × 2 = 8 cốc; 8 × 250 ml = 2 000 ml = 2 lít.', en: 'Right! 4 × 2 = 8 cups; 8 × 250 ml = 2000 ml = 2 L.' };
+              q1Msg = { vi: 'Đúng! 4 × 2 = 8 cốc; 8 × 250 ml = 2 000 ml = 2 lít.', en: 'Right! 4 × 2 = 8 cups; 8 × 250 ml = 2 000 ml = 2 L.' };
               done('check-day');
             } else {
               q1Msg = { vi: 'Chưa đúng. Tính tổng số cốc: 4 người × 2 lần = 8 cốc, rồi nhân 250 ml và đổi ra lít nhé.', en: 'Not yet. Count cups: 4 × 2 = 8 cups, multiply by 250 ml, then convert to litres.' };

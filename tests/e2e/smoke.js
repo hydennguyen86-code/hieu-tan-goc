@@ -8,6 +8,18 @@ const assert = require('assert');
 const L = require('./lib');
 const GOLD = 'p7-friction';
 
+/** A real tap on a locked (disabled) option. click({ force: true }) does not check what lies on top: after a reload the option
+ *  can sit right under the sticky header, and the tap then opened "Thử lại" (#/mistakes). So centre it and check it is on top. */
+async function tapLocked(page, box, idx) {
+  const at = await box.locator('.q-body .opt[data-opt="' + idx + '"]').evaluate((el) => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    return { x, y, onTop: el.contains(document.elementFromPoint(x, y)) };
+  });
+  assert.equal(at.onTop, true, 'the locked option is what the tap lands on');
+  await page.mouse.click(at.x, at.y);
+}
+
 async function driveFrictionLab(page) {
   const setPull = (v) => page.evaluate((val) => { const s = document.querySelector('[data-role="pull"]'); s.value = val; s.dispatchEvent(new Event('input', { bubbles: true })); }, v);
   const pick = (role, value) => page.click('[data-role="' + role + '"] [data-value="' + value + '"]');
@@ -92,7 +104,7 @@ async function main() {
     assert.equal(await q.getAttribute('data-locked'), '1');
     assert.equal(await q.locator('.q-body .opt:not([disabled])').count(), 0, 'no option can be clicked right after a wrong answer');
     assert.equal(await q.getAttribute('data-smoke-saw-analysis'), '1');
-    await q.locator('.q-body .opt[data-opt="0"]').click({ force: true });          // forcing a click on the right answer does nothing
+    await tapLocked(page, q, 0);                                                   // tapping the right answer does nothing while locked
     assert.equal(await q.getAttribute('data-done'), '0');
     await L.passGate(page, q, { wrong: true });                                    // wrong gate answer: back to the analysis, still locked
     await q.locator('[data-gate-fail]').waitFor();
@@ -114,7 +126,7 @@ async function main() {
     assert.equal(await q.getAttribute('data-locked'), '1', 'still locked after a reload');
     assert.equal(await q.getAttribute('data-resumed'), '1');
     assert.equal(await q.locator('.q-body .opt:not([disabled])').count(), 0);
-    await q.locator('.q-body .opt[data-opt="' + right + '"]').click({ force: true });
+    await tapLocked(page, q, right);
     assert.equal(await q.getAttribute('data-done'), '0');
     await page.click('[data-nav="home"]'); await page.waitForSelector('.home');       // dodge 2: Home, then the browser Back button
     await page.goBack(); await L.waitStep(page, 'practice');

@@ -64,11 +64,11 @@
     return false;
   }
 
-  // Exact scale mapping for SVG (0.5 px per metre inside viewBox 0 0 420 310)
+  // Exact scale mapping for SVG (0.5 px per metre inside viewBox 0 0 400 424)
   const SCALE = 0.5;
   function toSvg(nodeKey) {
     const n = NODES[nodeKey];
-    return { x: 70 + n.x * SCALE, y: 244 - n.y * SCALE };
+    return { x: 62 + n.x * SCALE, y: 286 - n.y * SCALE };
   }
 
   const model = { nodes: NODES, routes: ROUTES, scale: SCALE, toSvg, dirOf, routeLength, isSafe, check };
@@ -123,7 +123,7 @@
     function addInteractiveSeg(svg, p1, p2, routeId, ariaLabel) {
       const hit = S.el('line', {
         x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-        stroke: 'transparent', 'stroke-width': 20,
+        stroke: 'transparent', 'stroke-width': 30,
         role: 'button', tabindex: '0',
         'aria-label': ariaLabel,
         'data-seg-route': routeId,
@@ -139,16 +139,55 @@
       svg.appendChild(hit);
     }
 
+    // Nhãn hai ngôn ngữ: VI 22, EN 18, hai dòng cách 26 (lớp vi / en do S.biText đặt)
+    function label(svg, x, y, vi, en, fill, anchor) {
+      svg.appendChild(S.biText(x, y, { vi, en }, { size: 22, weight: 800, fill: fill || '#0f172a', anchor: anchor || 'middle', gap: 26 }));
+    }
+    function shape(svg, tag, attrs) { svg.appendChild(S.el(tag, attrs)); }
+    function rect(svg, x, y, width, height, fill, stroke, rx) {
+      shape(svg, 'rect', { x, y, width, height, rx: rx || 0, fill, stroke: stroke || null, 'stroke-width': stroke ? 1.5 : null });
+    }
+    // Hình nhỏ của các nơi trên bản đồ: (x, y) là điểm giữa chân hình
+    function drawHouse(svg, x, y) {
+      rect(svg, x - 18, y - 24, 36, 24, '#fde68a', '#92400e');
+      shape(svg, 'path', { d: `M${x - 24},${y - 23} L${x},${y - 43} L${x + 24},${y - 23} Z`, fill: '#ef4444', stroke: '#7f1d1d', 'stroke-width': 1.5 });
+      rect(svg, x - 5, y - 14, 10, 14, '#92400e');
+    }
+    function drawMarket(svg, x, y) {
+      rect(svg, x - 20, y - 14, 40, 14, '#fdba74', '#9a3412');
+      [-13, -4, 5, 14].forEach((k, i) => shape(svg, 'circle', { cx: x + k, cy: y - 17, r: 4.5, fill: i % 2 ? '#22c55e' : '#ef4444' }));
+      shape(svg, 'path', { d: `M${x - 19},${y - 14} V${y - 36} M${x + 19},${y - 14} V${y - 36}`, stroke: '#9a3412', 'stroke-width': 2.5, fill: 'none' });
+      [0, 1, 2, 3].forEach((i) => rect(svg, x - 24 + i * 12, y - 44, 12, 11, i % 2 ? '#ffffff' : '#0ea5e9', '#0369a1'));
+    }
+    function drawSchool(svg, x, y) {
+      rect(svg, x - 23, y - 24, 46, 24, '#fef3c7', '#b45309');
+      shape(svg, 'path', { d: `M${x - 27},${y - 24} L${x},${y - 38} L${x + 27},${y - 24} Z`, fill: '#fb923c', stroke: '#92400e', 'stroke-width': 1.5 });
+      rect(svg, x - 5, y - 14, 10, 14, '#92400e');
+      [-18, 10].forEach((k) => rect(svg, x + k, y - 18, 8, 8, '#bae6fd', '#0369a1'));
+      shape(svg, 'path', { d: `M${x},${y - 38} V${y - 52} h13 v8 h-13`, fill: '#dc2626', stroke: '#475569', 'stroke-width': 1.5 });
+    }
+    function drawTree(svg, x, y) {
+      rect(svg, x - 3, y - 16, 6, 16, '#92400e');
+      [[-9, -21, 10], [9, -21, 10], [0, -32, 12]].forEach((c) => shape(svg, 'circle', { cx: x + c[0], cy: y + c[1], r: c[2], fill: '#22c55e' }));
+    }
+    function drawSignal(svg, x, y) {
+      rect(svg, x - 2, y - 14, 4, 14, '#475569');
+      rect(svg, x - 8, y - 42, 16, 29, '#1e293b', null, 4);
+      shape(svg, 'circle', { cx: x, cy: y - 34, r: 4.5, fill: '#ef4444' });
+      shape(svg, 'circle', { cx: x, cy: y - 21, r: 4.5, fill: '#22c55e' });
+    }
+
     function drawMap() {
       ui.clear(stage);
       const svg = S.el('svg', {
-        viewBox: '0 0 420 310',
+        viewBox: '0 0 400 424',
         role: 'group',
         'aria-label': 'Sơ đồ khu phố đến trường tương tác / Interactive neighbourhood school route map'
       });
-      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 408, height: 298, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(176, 30, { vi: 'Sơ đồ khu phố (giả sử)', en: 'Street map (assumed)' }, { size: 22, weight: 700, fill: '#0f172a' }));
-      svg.appendChild(S.biText(366, 30, { vi: '↑ Bắc', en: '↑ North' }, { size: 22, weight: 800, fill: '#1d4ed8' }));
+      rect(svg, 4, 4, 392, 416, '#f8fafc', '#cbd5e1', 14);
+      label(svg, 146, 32, 'Khu phố (giả sử)', 'Street map (assumed)');
+      shape(svg, 'path', { d: 'M312,60 V20 M304,30 L312,18 L320,30', fill: 'none', stroke: '#1d4ed8', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      label(svg, 328, 34, 'Bắc', 'North', '#1d4ed8', 'start');
 
       const pts = {
         home: toSvg('home'),
@@ -157,56 +196,50 @@
         park: toSvg('park'),
         corner: toSvg('corner')
       };
-
       const mOn = active === 'market';
       const pOn = active === 'park';
+      const line = (a, b, stroke, w, dash) => shape(svg, 'line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke, 'stroke-width': w, 'stroke-dasharray': dash || null, 'stroke-linecap': 'round' });
+      const legsM = [[pts.home, pts.market], [pts.market, pts.school]];
+      const legsP = [[pts.home, pts.park], [pts.park, pts.corner], [pts.corner, pts.school]];
 
-      // Sidewalk visual cue along Park route (subtle green border) + traffic light icon at corner
-      svg.appendChild(S.el('line', { x1: pts.home.x, y1: pts.home.y + 7, x2: pts.park.x + 7, y2: pts.park.y + 7, stroke: '#86efac', 'stroke-width': 3, 'stroke-dasharray': '6,4' }));
-      svg.appendChild(S.el('line', { x1: pts.park.x + 7, y1: pts.park.y + 7, x2: pts.corner.x + 7, y2: pts.corner.y - 7, stroke: '#86efac', 'stroke-width': 3, 'stroke-dasharray': '6,4' }));
-      svg.appendChild(S.el('line', { x1: pts.corner.x + 7, y1: pts.corner.y - 7, x2: pts.school.x, y2: pts.school.y - 7, stroke: '#86efac', 'stroke-width': 3, 'stroke-dasharray': '6,4' }));
-      // Small traffic light icon near corner
-      svg.appendChild(S.el('rect', { x: 356, y: 74, width: 12, height: 24, rx: 3, fill: '#1e293b' }));
-      svg.appendChild(S.el('circle', { cx: 362, cy: 80, r: 3, fill: '#ef4444' }));
-      svg.appendChild(S.el('circle', { cx: 362, cy: 86, r: 3, fill: '#facc15' }));
-      svg.appendChild(S.el('circle', { cx: 362, cy: 92, r: 3, fill: '#22c55e' }));
+      // Mặt đường, rồi vỉa hè lát gạch chạy dọc cả đường qua Công viên
+      legsM.concat(legsP).forEach((l) => line(l[0], l[1], '#94a3b8', 14));
+      const walk = `M${pts.home.x},${pts.home.y + 11} H${pts.park.x + 11} V${pts.corner.y - 11} H${pts.school.x}`;
+      shape(svg, 'path', { d: walk, fill: 'none', stroke: '#b45309', 'stroke-width': 10 });
+      shape(svg, 'path', { d: walk, fill: 'none', stroke: '#fde9c8', 'stroke-width': 8, 'stroke-dasharray': '10 2' });
+      // Tuyến đang chọn: hai màu trung tính, không gợi ý tuyến nào an toàn
+      if (mOn) legsM.forEach((l) => line(l[0], l[1], '#7c3aed', 7));
+      if (pOn) legsP.forEach((l) => line(l[0], l[1], '#1d4ed8', 7));
+      drawSignal(svg, 373, 176);
 
-      // Market route segments
-      svg.appendChild(S.el('line', { x1: pts.home.x, y1: pts.home.y, x2: pts.market.x, y2: pts.market.y, stroke: mOn ? '#dc2626' : '#94a3b8', 'stroke-width': mOn ? 6 : 3 }));
-      svg.appendChild(S.el('line', { x1: pts.market.x, y1: pts.market.y, x2: pts.school.x, y2: pts.school.y, stroke: mOn ? '#dc2626' : '#94a3b8', 'stroke-width': mOn ? 6 : 3 }));
+      drawMarket(svg, pts.market.x, 122);
+      label(svg, 94, 98, 'Chợ', 'Market', null, 'start');
+      drawSchool(svg, pts.school.x - 10, 119);
+      label(svg, 308, 90, 'Trường', 'School', null, 'start');
+      drawHouse(svg, pts.home.x, 346);
+      label(svg, 94, 322, 'Nhà', 'Home', null, 'start');
+      drawTree(svg, 326, 346);
+      drawTree(svg, 356, 346);
+      label(svg, 304, 322, 'Công viên', 'Park', null, 'end');
 
-      // Park route segments (3 legs: 550 m E, 300 m N, 100 m W)
-      svg.appendChild(S.el('line', { x1: pts.home.x, y1: pts.home.y, x2: pts.park.x, y2: pts.park.y, stroke: pOn ? '#16a34a' : '#94a3b8', 'stroke-width': pOn ? 6 : 3 }));
-      svg.appendChild(S.el('line', { x1: pts.park.x, y1: pts.park.y, x2: pts.corner.x, y2: pts.corner.y, stroke: pOn ? '#16a34a' : '#94a3b8', 'stroke-width': pOn ? 6 : 3 }));
-      svg.appendChild(S.el('line', { x1: pts.corner.x, y1: pts.corner.y, x2: pts.school.x, y2: pts.school.y, stroke: pOn ? '#16a34a' : '#94a3b8', 'stroke-width': pOn ? 6 : 3 }));
+      [[172, 168, '450 m', mOn], [110, 216, '300 m', mOn], [294, 168, '100 m', pOn], [286, 224, '300 m', pOn], [200, 270, '550 m', pOn]].forEach((d) => {
+        label(svg, d[0], d[1], d[2], d[2], d[3] ? (mOn ? '#6d28d9' : '#1d4ed8') : '#475569');
+      });
+      ['home', 'market', 'park', 'corner', 'school'].forEach((k) => shape(svg, 'circle', { cx: pts[k].x, cy: pts[k].y, r: k === 'corner' ? 5 : 8, fill: '#ffffff', stroke: '#1e293b', 'stroke-width': 3 }));
 
-      // Interactive segment hit areas (keyboard + click accessible)
+      // Vùng bấm nằm trên cùng (bấm chuột, chạm và bàn phím)
       addInteractiveSeg(svg, pts.home, pts.market, 'market', 'Chọn tuyến qua Chợ (300 m) / Select Market route (300 m)');
       addInteractiveSeg(svg, pts.market, pts.school, 'market', 'Chọn tuyến qua Chợ (450 m) / Select Market route (450 m)');
       addInteractiveSeg(svg, pts.home, pts.park, 'park', 'Chọn tuyến qua Công viên (550 m) / Select Park route (550 m)');
       addInteractiveSeg(svg, pts.park, pts.corner, 'park', 'Chọn tuyến qua Công viên (300 m) / Select Park route (300 m)');
       addInteractiveSeg(svg, pts.corner, pts.school, 'park', 'Chọn tuyến qua Công viên (100 m) / Select Park route (100 m)');
 
-      // Clean segment distance labels (no spoiler hints, Rule 44 >= 18)
-      svg.appendChild(S.biText(38, 168, { vi: '300 m', en: '300 m' }, { size: 22, weight: 700, fill: mOn ? '#dc2626' : '#475569' }));
-      svg.appendChild(S.biText(182, 76, { vi: '450 m', en: '450 m' }, { size: 22, weight: 700, fill: mOn ? '#dc2626' : '#475569' }));
-      svg.appendChild(S.biText(208, 272, { vi: '550 m', en: '550 m' }, { size: 22, weight: 700, fill: pOn ? '#15803d' : '#475569' }));
-      svg.appendChild(S.biText(384, 168, { vi: '300 m', en: '300 m' }, { size: 22, weight: 700, fill: pOn ? '#15803d' : '#475569' }));
-      svg.appendChild(S.biText(324, 118, { vi: '100 m', en: '100 m' }, { size: 22, weight: 700, fill: pOn ? '#15803d' : '#475569' }));
-
-      // Node markers & short names
-      [
-        { key: 'home', fill: '#dbeafe', stroke: '#1d4ed8', color: '#1e3a8a', lx: 70, ly: 274 },
-        { key: 'market', fill: '#fee2e2', stroke: '#dc2626', color: '#991b1b', lx: 70, ly: 66 },
-        { key: 'school', fill: '#fef3c7', stroke: '#d97706', color: '#92400e', lx: 292, ly: 66 },
-        { key: 'park', fill: '#dcfce7', stroke: '#16a34a', color: '#166534', lx: 344, ly: 274 }
-      ].forEach((n) => {
-        const pt = pts[n.key];
-        svg.appendChild(S.el('circle', { cx: pt.x, cy: pt.y, r: 8, fill: n.fill, stroke: n.stroke, 'stroke-width': 3 }));
-        svg.appendChild(S.biText(n.lx, n.ly, { vi: NODES[n.key].vi, en: NODES[n.key].en }, { size: 22, weight: 800, fill: n.color }));
-      });
-      svg.appendChild(S.el('circle', { cx: pts.corner.x, cy: pts.corner.y, r: 5, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 2 }));
-
+      // Chú giải: hai kí hiệu trên bản đồ
+      shape(svg, 'path', { d: 'M20,386 H66', fill: 'none', stroke: '#b45309', 'stroke-width': 12 });
+      shape(svg, 'path', { d: 'M20,386 H66', fill: 'none', stroke: '#fde9c8', 'stroke-width': 10, 'stroke-dasharray': '10 2' });
+      label(svg, 78, 382, 'Vỉa hè', 'Sidewalk', null, 'start');
+      drawSignal(svg, 206, 408);
+      label(svg, 226, 382, 'Đèn tín hiệu', 'Signals', null, 'start');
       stage.appendChild(svg);
     }
 
@@ -242,7 +275,7 @@
         const safeVi = safeSolved ? ' (có vỉa hè và đèn tín hiệu)' : '';
         const safeEn = safeSolved ? ' (sidewalk and traffic lights)' : '';
         const totVi = lenSolved ? ' → Tổng = 950 m.' : ' (cộng 3 chặng ở Nhiệm vụ 1).';
-        const totEn = lenSolved ? ' -> Total = 950 m.' : ' (add 3 legs in Task 1).';
+        const totEn = lenSolved ? ' → Total = 950 m.' : ' (add 3 legs in Task 1).';
         readout.appendChild(ui.bi({
           vi: 'Đường qua Công viên: đi hướng Đông 550 m, rẽ Bắc 300 m, rồi rẽ Tây 100 m' + safeVi + totVi,
           en: 'Via Park: go East 550 m, turn North 300 m, then West 100 m' + safeEn + totEn
@@ -279,7 +312,7 @@
       ui.clear(q2Box);
       q2Box.appendChild(ui.bi({
         vi: 'Nhiệm vụ 2: Quan sát bản đồ, con nên chọn đường nào để đi bộ đến trường an toàn hơn?',
-        en: 'Task 2: Looking at the map, which route should you pick to walk to school safely?'
+        en: 'Task 2: Looking at the map, which route is safer for walking to school?'
       }));
       const q2Row = ui.h('div.s3sr-bar');
       [
@@ -292,7 +325,7 @@
           onclick: () => {
             if (check({ kind: 'safe' }, opt.id)) {
               safeSolved = true;
-              q2Msg = { vi: 'Chuẩn! Dù dài hơn 200 m nhưng đường qua Công viên có vỉa hè và đèn tín hiệu an toàn hơn hẳn.', en: 'Spot on! Although 200 m longer, the Park route has sidewalks and traffic lights.' };
+              q2Msg = { vi: 'Chuẩn! Dù dài hơn, đường qua Công viên có vỉa hè và đèn tín hiệu nên an toàn hơn.', en: 'Spot on! It is longer, but the Park route has sidewalks and traffic lights, so it is safer.' };
               done('check-safe');
             } else {
               q2Msg = { vi: 'Đường qua Chợ ngắn hơn nhưng không có vỉa hè; đi bộ cần ưu tiên đường an toàn trước.', en: 'Via Market is shorter but lacks a sidewalk; safety comes first when walking.' };
