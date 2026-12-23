@@ -5,7 +5,21 @@
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var T = KL.svg.t;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var vs = Math.max(21, o.size || 21);
+    var es = Math.max(18, o.enSize || 18);
+    var gap = Math.max(Math.ceil(vs * 1.15), o.gap || 25);
+    var a = o.anchor || 'middle';
+    var w = o.weight || 700;
+    var f = o.fill || '#1e293b';
+    var ef = o.enFill || f;
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="' + vs + '" font-weight="' + w + '" fill="' + f + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + a + '" font-size="' + es + '" font-weight="' + w + '" fill="' + ef + '">' + esc(en) + '</text>' +
+      '</g>';
+  }
 
   function setBi(el, bi) {
     el.innerHTML = '';
@@ -33,7 +47,7 @@
       posture: 'stiff',
       earAngle: -24,
       tailAngle: 10,
-      zone: { cx: 296, cy: 156, r: 64, label: { vi: 'Ổ chó con', en: 'Puppy zone' } },
+      zone: { cx: 296, cy: 156, r: 60, label: { vi: 'Ổ chó con', en: 'Puppy zone' } },
       prop: 'puppies',
       best: 'detour',
       signal: {
@@ -174,6 +188,8 @@
 
     s += '<g data-role="dog" data-posture="' + sc.posture + '">' +
       '<line data-role="tail" x1="' + (dogX - 40) + '" y1="' + (dogY - 10) + '" x2="' + tx + '" y2="' + ty + '" stroke="' + bodyStroke + '" stroke-width="7" stroke-linecap="round"/>' +
+      '<rect x="' + (dogX - 16) + '" y="' + (dogY + 6) + '" width="10" height="23" rx="5" fill="#6b2f0a"/>' +
+      '<rect x="' + (dogX + 3) + '" y="' + (dogY + 6) + '" width="10" height="23" rx="5" fill="#6b2f0a"/>' +
       '<rect x="' + (dogX - 32) + '" y="' + (dogY + 8) + '" width="12" height="24" rx="5" fill="#92400e"/>' +
       '<rect x="' + (dogX + 18) + '" y="' + (dogY + 8) + '" width="12" height="24" rx="5" fill="#92400e"/>' +
       '<rect x="' + (dogX - 44) + '" y="' + (dogY - 22) + '" width="88" height="38" rx="18" fill="' + bodyFill + '" stroke="' + bodyStroke + '" stroke-width="2.5"/>' +
@@ -188,12 +204,12 @@
     var badgeFill = sc.posture === 'relaxed' ? '#dcfce7' : '#fef3c7';
     var badgeStroke = sc.posture === 'relaxed' ? '#15803d' : '#b45309';
     var badgeTxt = sc.posture === 'relaxed' ? { vi: 'Thả lỏng', en: 'Relaxed' } : { vi: 'Cảnh giác', en: 'Alert' };
-    s += '<rect x="14" y="14" width="150" height="48" rx="10" fill="' + badgeFill + '" stroke="' + badgeStroke + '" stroke-width="2"/>' +
-      T(89, 36, badgeTxt.vi, badgeTxt.en, { size: 21, weight: 700, fill: badgeStroke });
+    s += '<rect x="14" y="12" width="150" height="56" rx="10" fill="' + badgeFill + '" stroke="' + badgeStroke + '" stroke-width="2"/>' +
+      T(89, 35, badgeTxt.vi, badgeTxt.en, { size: 21, weight: 700, fill: badgeStroke });
 
     if (sc.zone) {
-      s += '<rect x="176" y="14" width="210" height="48" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
-        T(281, 36, sc.zone.label.vi, sc.zone.label.en, { size: 21, weight: 700, fill: '#b91c1c' });
+      s += '<rect x="176" y="12" width="210" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
+        T(281, 35, sc.zone.label.vi, sc.zone.label.en, { size: 21, weight: 700, fill: '#b91c1c' });
     }
 
     s += '</svg>';

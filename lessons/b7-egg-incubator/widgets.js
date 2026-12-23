@@ -104,7 +104,17 @@
   KL.registerWidget('b7-egg-incubator/candling-lab', function (host, api) {
     var doc = host.ownerDocument || document;
     var st = createModel();
-    var T = KL.svg.t;
+    function T(x, y, vi, en, opt) {
+      opt = opt || {};
+      var vs = Math.max(21, opt.size || 21);
+      var es = Math.max(18, Math.round(vs * 0.86));
+      var gap = Math.max(Math.ceil(vs * 1.15), 25);
+      var fill = opt.fill || '#0f172a';
+      var anchor = opt.anchor || 'middle';
+      var weight = opt.weight || 700;
+      return '<g class="bi-svg"><text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + vs + '" font-weight="' + weight + '" fill="' + fill + '" class="vi">' + vi + '</text>' +
+        '<text x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + es + '" font-weight="600" fill="' + fill + '" class="en">' + en + '</text></g>';
+    }
 
     function el(tag, cls, text) {
       var n = doc.createElement(tag);
@@ -209,8 +219,8 @@
       var isSel = st.selected === egg.id;
       var out = [];
       if (isOut) {
-        out.push('<ellipse cx="' + x + '" cy="' + y + '" rx="30" ry="38" fill="#1e293b" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" data-removed="1"/>');
-        out.push(T(x, y + 6, 'Đã bỏ', 'Removed', { size: 21, weight: 800, fill: '#94a3b8' }));
+        out.push('<rect x="' + (x - 52) + '" y="' + (y - 32) + '" width="104" height="64" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" data-removed="1"/>');
+        out.push(T(x, y - 5, 'Đã bỏ', 'Removed', { size: 21, weight: 800, fill: '#475569' }));
         return out.join('');
       }
       var fill = !isLit ? '#cbd5e1' : egg.type === 'clear' ? '#fef08a' : egg.type === 'ring' ? '#fecaca' : (st.day === 14 ? '#7c2d12' : '#fed7aa');
@@ -219,16 +229,16 @@
       out.push('<ellipse cx="' + x + '" cy="' + y + '" rx="30" ry="38" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '" data-egg-state="' + (isLit ? egg.type : 'dark') + '"/>');
       if (isLit && egg.type === 'healthy') {
         if (st.day === 7) {
-          out.push('<circle cx="' + x + '" cy="' + (y - 4) + '" r="7" fill="#991b1b"/>');
-          out.push('<path d="M ' + (x - 16) + ' ' + (y - 12) + ' Q ' + x + ' ' + (y - 4) + ' ' + (x + 18) + ' ' + (y + 10) + '" fill="none" stroke="#dc2626" stroke-width="2"/>');
-          out.push('<path d="M ' + (x - 14) + ' ' + (y + 12) + ' Q ' + x + ' ' + (y - 2) + ' ' + (x + 15) + ' ' + (y - 14) + '" fill="none" stroke="#dc2626" stroke-width="2"/>');
+          out.push('<circle cx="' + x + '" cy="' + (y - 12) + '" r="7" fill="#991b1b"/>');
+          out.push('<path d="M ' + (x - 16) + ' ' + (y - 20) + ' Q ' + x + ' ' + (y - 12) + ' ' + (x + 18) + ' ' + (y + 2) + '" fill="none" stroke="#dc2626" stroke-width="2"/>');
+          out.push('<path d="M ' + (x - 14) + ' ' + (y + 4) + ' Q ' + x + ' ' + (y - 10) + ' ' + (x + 15) + ' ' + (y - 22) + '" fill="none" stroke="#dc2626" stroke-width="2"/>');
         } else {
           out.push('<ellipse cx="' + x + '" cy="' + (y - 24) + '" rx="18" ry="8" fill="#fef3c7"/>');
         }
       } else if (isLit && egg.type === 'ring') {
-        out.push('<circle cx="' + x + '" cy="' + y + '" r="17" fill="none" stroke="#b91c1c" stroke-width="3.5"/>');
+        out.push('<circle cx="' + x + '" cy="' + (y - 11) + '" r="16" fill="none" stroke="#b91c1c" stroke-width="3.5"/>');
       }
-      out.push('<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + (isLit && st.day === 14 && egg.type === 'healthy' ? '#ffffff' : '#0f172a') + '">#' + egg.id + '</text>');
+      out.push('<text x="' + x + '" y="' + (y + 28) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + (isLit && st.day === 14 && egg.type === 'healthy' ? '#ffffff' : '#0f172a') + '">#' + egg.id + '</text>');
       return out.join('');
     }
 
@@ -244,8 +254,8 @@
       removeBtn.disabled = !hasLitSelected;
 
       var parts = [
-        '<rect width="400" height="288" rx="14" fill="#0f172a"/>',
-        T(200, 30, 'Soi khay 6 trứng — Sau ' + st.day + ' ngày', 'Candling 6 eggs — After ' + st.day + ' days', { size: 21, weight: 800, fill: '#f8fafc' })
+        '<rect width="400" height="288" rx="14" fill="#f8fafc"/>',
+        T(200, 30, 'Soi khay 6 trứng — Sau ' + st.day + ' ngày', 'Candling 6 eggs — After ' + st.day + ' days', { size: 21, weight: 800, fill: '#0f172a' })
       ];
       EGGS.forEach(function (egg) { parts.push(drawEgg(egg)); });
       svg.innerHTML = parts.join('');

@@ -1,14 +1,29 @@
 /* b7-dog-bite - Growling or wagging: reading a dog to avoid a bite (Science 7, Lessons 33-34).
  * Original Vietnamese & English text, scenarios, and SVG diagrams.
- * Medical & legal facts grounded in WHO Rabies Fact Sheet (17/09/2026), Vietnam MOH, AVMA,
- * Circular 07/2016/TT-BNNPTNT (Section 3, Appendix 15), and Decree 200/2025/ND-CP.
+ * Medical facts grounded in the WHO Rabies Fact Sheet (17/09/2026), Vietnam MOH and AVMA.
+ * Yearly rabies shots for dogs and cats: veterinary rules cited by the first version (Circular 07/2016/TT-BNNPTNT,
+ * Section 3, Appendix 15). Whether it is still in force has NOT been checked, so no document number is shown to the child.
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var T = KL.svg.t;
   var INK = '#1e293b', GREEN = '#15803d', RED = '#b91c1c', AMBER = '#b45309', BLUE = '#1d4ed8';
 
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var vs = Math.max(21, o.size || 21);
+    var es = Math.max(18, o.enSize || 18);
+    var gap = Math.max(Math.ceil(vs * 1.15), o.gap || 25);
+    var a = o.anchor || 'middle';
+    var w = o.weight || 700;
+    var f = o.fill || INK;
+    var ef = o.enFill || f;
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="' + vs + '" font-weight="' + w + '" fill="' + f + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + a + '" font-size="' + es + '" font-weight="' + w + '" fill="' + ef + '">' + esc(en) + '</text>' +
+      '</g>';
+  }
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(s) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s); }
   function pic(inner, h) {
@@ -26,7 +41,9 @@
     var tr = tailA * Math.PI / 180;
     var tx = (x - 28 - 22 * Math.cos(tr)).toFixed(1);
     var ty = (y - 6 - 22 * Math.sin(tr)).toFixed(1);
-    return '<line x1="' + (x - 26) + '" y1="' + (y - 6) + '" x2="' + tx + '" y2="' + ty + '" stroke="' + stroke + '" stroke-width="5.5" stroke-linecap="round"/>' +
+    return '<rect x="' + (x - 12) + '" y="' + (y + 4) + '" width="7" height="18" rx="3.5" fill="#6b2f0a"/>' +
+      '<rect x="' + (x + 2) + '" y="' + (y + 4) + '" width="7" height="18" rx="3.5" fill="#6b2f0a"/>' +
+      '<line x1="' + (x - 26) + '" y1="' + (y - 6) + '" x2="' + tx + '" y2="' + ty + '" stroke="' + stroke + '" stroke-width="5.5" stroke-linecap="round"/>' +
       '<rect x="' + (x - 22) + '" y="' + (y + 6) + '" width="8" height="18" rx="4" fill="#92400e"/>' +
       '<rect x="' + (x + 12) + '" y="' + (y + 6) + '" width="8" height="18" rx="4" fill="#92400e"/>' +
       '<rect x="' + (x - 30) + '" y="' + (y - 16) + '" width="60" height="26" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
@@ -38,17 +55,37 @@
       '<ellipse cx="' + (x + 25) + '" cy="' + (y - 34) + '" rx="5" ry="10" fill="#92400e" stroke="' + stroke + '" stroke-width="1.5"/></g>';
   }
 
+  /* Child standing: (x, y) is the point between the feet; about 92 tall. arm: end point of the raised or forward arm. */
+  function kid(x, y, shirt, arm) {
+    return '<line x1="' + (x - 6) + '" y1="' + (y - 32) + '" x2="' + (x - 6) + '" y2="' + (y - 3) + '" stroke="#334155" stroke-width="8" stroke-linecap="round"/>' +
+      '<line x1="' + (x + 6) + '" y1="' + (y - 32) + '" x2="' + (x + 6) + '" y2="' + (y - 3) + '" stroke="#334155" stroke-width="8" stroke-linecap="round"/>' +
+      '<line x1="' + (x + 13) + '" y1="' + (y - 58) + '" x2="' + (x + 15) + '" y2="' + (y - 34) + '" stroke="#fcd9a8" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="' + (x - 13) + '" y1="' + (y - 58) + '" x2="' + (arm ? arm[0] : x - 15) + '" y2="' + (arm ? arm[1] : y - 34) + '" stroke="#fcd9a8" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect x="' + (x - 13) + '" y="' + (y - 64) + '" width="26" height="36" rx="8" fill="' + shirt + '"/>' +
+      '<circle cx="' + x + '" cy="' + (y - 78) + '" r="13" fill="#fcd9a8" stroke="#b45309" stroke-width="1.5"/>' +
+      '<path d="M' + (x - 13) + ' ' + (y - 80) + ' A13 13 0 0 1 ' + (x + 13) + ' ' + (y - 80) + ' Q' + x + ' ' + (y - 88) + ' ' + (x - 13) + ' ' + (y - 80) + ' Z" fill="#1e293b"/>';
+  }
+
+  /* Tap with running water over a hand; (x, y) is the top left corner, about 78 wide and 92 tall */
+  function tapHand(x, y) {
+    return '<path d="M' + x + ' ' + (y + 14) + ' H' + (x + 40) + ' Q' + (x + 52) + ' ' + (y + 14) + ' ' + (x + 52) + ' ' + (y + 28) + '" fill="none" stroke="#64748b" stroke-width="12"/>' +
+      '<rect x="' + (x + 14) + '" y="' + (y + 2) + '" width="22" height="6" rx="3" fill="#64748b"/><rect x="' + (x + 22) + '" y="' + (y + 4) + '" width="6" height="8" fill="#64748b"/>' +
+      '<path d="M' + (x + 47) + ' ' + (y + 30) + ' V' + (y + 58) + ' M' + (x + 52) + ' ' + (y + 30) + ' V' + (y + 58) + ' M' + (x + 57) + ' ' + (y + 30) + ' V' + (y + 58) + '" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M' + x + ' ' + (y + 60) + ' H' + (x + 50) + ' L' + (x + 74) + ' ' + (y + 58) + ' Q' + (x + 80) + ' ' + (y + 62) + ' ' + (x + 74) + ' ' + (y + 66) + ' L' + (x + 60) + ' ' + (y + 68) + ' L' + (x + 76) + ' ' + (y + 71) + ' Q' + (x + 80) + ' ' + (y + 76) + ' ' + (x + 73) + ' ' + (y + 78) + ' L' + (x + 50) + ' ' + (y + 79) + ' H' + x + ' Z" fill="#fcd9a8" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<path d="M' + (x + 44) + ' ' + (y + 84) + ' v7 M' + (x + 54) + ' ' + (y + 83) + ' v9 M' + (x + 64) + ' ' + (y + 82) + ' v7" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>';
+  }
+
   /* ---- Hook SVG: stiff high tail wag by gate ---- */
   var picHook = pic(
-    '<rect x="14" y="14" width="372" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    T(200, 36, 'Thân cứng, đuôi giơ cao', 'Stiff body, high wag', { size: 21, weight: 700, fill: AMBER }) +
-    '<rect x="278" y="80" width="96" height="96" fill="none" stroke="#475569" stroke-width="3"/>' +
-    '<line x1="302" y1="80" x2="302" y2="176" stroke="#64748b" stroke-width="3"/>' +
-    '<line x1="326" y1="80" x2="326" y2="176" stroke="#64748b" stroke-width="3"/>' +
-    '<line x1="350" y1="80" x2="350" y2="176" stroke="#64748b" stroke-width="3"/>' +
-    miniDog(170, 146, { earAngle: 20, tailAngle: 82, relaxed: false }) +
-    '<circle cx="90" cy="128" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-    '<text x="90" y="136" text-anchor="middle" font-size="24" font-weight="800" fill="#0369a1">?</text>', 200);
+    '<rect x="14" y="12" width="372" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
+    T(200, 35, 'Thân cứng, đuôi giơ cao', 'Stiff body, high wag', { size: 21, weight: 700, fill: AMBER }) +
+    '<rect x="278" y="84" width="96" height="96" fill="none" stroke="#475569" stroke-width="3"/>' +
+    '<line x1="302" y1="84" x2="302" y2="180" stroke="#64748b" stroke-width="3"/>' +
+    '<line x1="326" y1="84" x2="326" y2="180" stroke="#64748b" stroke-width="3"/>' +
+    '<line x1="350" y1="84" x2="350" y2="180" stroke="#64748b" stroke-width="3"/>' +
+    miniDog(170, 150, { earAngle: 20, tailAngle: 82, relaxed: false }) +
+    '<circle cx="90" cy="132" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+    '<text x="90" y="140" text-anchor="middle" font-size="24" font-weight="800" fill="#0369a1">?</text>', 204);
 
   /* ---- Why Chain 1: Guarding instincts & body signals ---- */
   var picGuard = pic(
@@ -72,81 +109,83 @@
     miniDog(286, 132, { earAngle: 0, tailAngle: -18, relaxed: true }), 214);
 
   var picStandStill = pic(
-    '<rect x="12" y="14" width="376" height="54" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' +
-    T(200, 38, 'Đứng yên, không chạy', 'Stand still, do not run', { size: 21, weight: 700, fill: BLUE }) +
-    '<circle cx="104" cy="108" r="14" fill="#fde68a" stroke="#b45309" stroke-width="2"/>' +
-    '<rect x="92" y="124" width="24" height="44" rx="8" fill="#2563eb"/>' +
-    '<rect x="148" y="102" width="232" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
-    T(264, 124, 'Lùi chậm ra xa', 'Back away slowly', { size: 21, weight: 700, fill: GREEN }), 190);
+    '<rect x="12" y="12" width="376" height="58" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' +
+    T(200, 35, 'Đứng yên, không chạy', 'Stand still, do not run', { size: 21, weight: 700, fill: BLUE }) +
+    miniDog(66, 158, { earAngle: 18, tailAngle: 60 }) +
+    kid(206, 182, '#2563eb') +
+    '<path d="M236 104 H362" stroke="#15803d" stroke-width="4" stroke-dasharray="9 6"/><polygon points="376,104 360,96 360,112" fill="#15803d"/>' +
+    T(306, 142, 'Lùi chậm ra xa', 'Back away slowly', { size: 21, weight: 700, fill: GREEN }), 196);
 
   /* ---- Why Chain 2: Rabies, wound washing, clinic care, annual vaccination (Rule 52 neutral labels) ---- */
   var picWash15 = pic(
-    '<rect x="12" y="14" width="376" height="54" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-    T(200, 38, 'Nước sạch và xà phòng', 'Soap and running water', { size: 21, weight: 700, fill: BLUE }) +
-    '<rect x="24" y="88" width="352" height="24" rx="10" fill="#e2e8f0"/>' +
-    '<rect x="24" y="88" width="352" height="24" rx="10" fill="#0284c7"/>' +
-    '<rect x="12" y="128" width="376" height="54" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    T(200, 152, 'Rửa kỹ liên tục (WHO)', 'Wash continuously (WHO)', { size: 21, weight: 700, fill: AMBER }), 196);
+    '<rect x="12" y="12" width="376" height="58" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+    T(200, 35, 'Nước sạch và xà phòng', 'Soap and running water', { size: 21, weight: 700, fill: BLUE }) +
+    '<g transform="translate(90 82) scale(1.2)">' + tapHand(0, 0) + '</g>' +
+    '<rect x="238" y="146" width="80" height="34" rx="14" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>' +
+    '<circle cx="256" cy="134" r="8" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/><circle cx="276" cy="126" r="11" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/><circle cx="298" cy="134" r="7" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/>', 204);
 
   var picClinic = pic(
-    '<rect x="12" y="14" width="182" height="172" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
-    T(103, 42, 'Cơ sở y tế', 'Health clinic', { size: 21, weight: 700, fill: GREEN }) +
-    '<rect x="86" y="76" width="34" height="10" rx="2" fill="#15803d"/>' +
-    '<rect x="98" y="64" width="10" height="34" rx="2" fill="#15803d"/>' +
-    '<rect x="24" y="118" width="158" height="52" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>' +
-    T(103, 140, 'Bác sĩ khám', 'Doctor care', { size: 21, weight: 700, fill: INK }) +
-    '<rect x="206" y="14" width="182" height="172" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
-    T(297, 42, 'Không đắp lá', 'No folk paste', { size: 21, weight: 700, fill: RED }) +
-    '<line x1="276" y1="68" x2="318" y2="104" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
-    '<line x1="318" y1="68" x2="276" y2="104" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
-    '<rect x="218" y="118" width="158" height="52" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>' +
-    T(297, 140, 'Tránh mẹo', 'No folk tips', { size: 21, weight: 700, fill: RED }), 200);
+    '<rect x="12" y="12" width="182" height="186" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
+    T(103, 38, 'Cơ sở y tế', 'Health clinic', { size: 21, weight: 700, fill: GREEN }) +
+    '<rect x="86" y="84" width="34" height="10" rx="2" fill="#15803d"/>' +
+    '<rect x="98" y="72" width="10" height="34" rx="2" fill="#15803d"/>' +
+    '<rect x="24" y="124" width="158" height="58" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>' +
+    T(103, 147, 'Bác sĩ khám', 'Doctor care', { size: 21, weight: 700, fill: INK }) +
+    '<rect x="206" y="12" width="182" height="186" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
+    T(297, 38, 'Không đắp lá', 'No folk paste', { size: 21, weight: 700, fill: RED }) +
+    '<line x1="276" y1="74" x2="318" y2="108" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
+    '<line x1="318" y1="74" x2="276" y2="108" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="218" y="124" width="158" height="58" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>' +
+    T(297, 147, 'Tránh mẹo', 'No folk tips', { size: 21, weight: 700, fill: RED }), 212);
 
   var picVaccine = pic(
-    '<rect x="12" y="14" width="376" height="54" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
-    T(200, 38, 'Tiêm phòng dại định kỳ', 'Routine rabies vaccine', { size: 21, weight: 700, fill: GREEN }) +
-    miniDog(106, 134, { earAngle: 0, tailAngle: -15, relaxed: true }) +
-    '<rect x="196" y="92" width="188" height="72" rx="12" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="2"/>' +
-    T(290, 118, 'Lịch thú y', 'Vet schedule', { size: 21, weight: 700, fill: BLUE }), 188);
+    '<rect x="12" y="12" width="376" height="58" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
+    T(200, 35, 'Tiêm phòng dại định kỳ', 'Routine rabies vaccine', { size: 21, weight: 700, fill: GREEN }) +
+    miniDog(106, 138, { earAngle: 0, tailAngle: -15, relaxed: true }) +
+    '<rect x="196" y="96" width="188" height="72" rx="12" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="2"/>' +
+    T(290, 122, 'Lịch thú y', 'Vet schedule', { size: 21, weight: 700, fill: BLUE }), 192);
 
   /* ---- Summary figure: 3-column horizontal flow (distinct from b7-responses & b7-sting-insects) ---- */
   var picSummary = pic(
-    '<rect x="10" y="16" width="120" height="184" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    T(70, 46, '1. Đọc', '1. Read', { size: 21, weight: 700, fill: AMBER }) +
-    T(70, 108, 'Tai, đuôi', 'Ears, tail', { size: 21, weight: 700, fill: INK }) +
-    T(70, 158, 'Thân chó', 'Posture', { size: 21, weight: 700, fill: INK }) +
-    '<rect x="140" y="16" width="120" height="184" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-    T(200, 46, '2. Tránh', '2. Avoid', { size: 21, weight: 700, fill: BLUE }) +
-    T(200, 108, 'Đứng yên', 'Stay still', { size: 21, weight: 700, fill: INK }) +
-    T(200, 158, 'Lùi chậm', 'Back off', { size: 21, weight: 700, fill: INK }) +
-    '<rect x="270" y="16" width="120" height="184" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-    T(330, 46, '3. Xử lí', '3. Act', { size: 21, weight: 700, fill: GREEN }) +
-    T(330, 108, 'Rửa kỹ', 'Wash well', { size: 21, weight: 700, fill: INK }) +
-    T(330, 158, 'Đi khám', 'See a doc', { size: 21, weight: 700, fill: INK }), 216);
+    '<rect x="8" y="14" width="124" height="194" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
+    T(70, 42, '1. Đọc', '1. Read', { size: 21, weight: 700, fill: AMBER }) +
+    '<g transform="translate(14 32)">' + miniDog(52, 86, { earAngle: 0, tailAngle: -18 }) + '</g>' +
+    T(70, 172, 'Cả cơ thể', 'Whole body', { size: 21, weight: 700, fill: INK }) +
+    '<rect x="138" y="14" width="124" height="194" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
+    T(200, 42, '2. Tránh', '2. Avoid', { size: 21, weight: 700, fill: BLUE }) +
+    '<g transform="translate(200 145) scale(0.72)">' + kid(0, 0, '#2563eb') + '</g>' +
+    T(200, 172, 'Lùi chậm', 'Back off', { size: 21, weight: 700, fill: INK }) +
+    '<rect x="268" y="14" width="124" height="194" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
+    T(330, 42, '3. Xử lí', '3. Act', { size: 21, weight: 700, fill: GREEN }) +
+    '<g transform="translate(300 78) scale(0.72)">' + tapHand(0, 0) + '</g>' +
+    T(330, 172, 'Đi khám', 'See doctor', { size: 21, weight: 700, fill: INK }), 220);
 
-  /* ---- Connect figure for b7db-a2 (Rule 92: no raw lesson ID) ---- */
+  /* ---- Connect figure for b7db-a2: before (raised stick) and today (long umbrella) ---- */
   var picConnect = pic(
-    '<rect x="12" y="14" width="376" height="58" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>' +
-    T(200, 38, 'Bài trước: Cảm ứng ở sinh vật', 'Earlier: Responses in living things', { size: 21, weight: 700, fill: '#6d28d9' }) +
-    '<line x1="200" y1="72" x2="200" y2="100" stroke="#64748b" stroke-width="3.5"/>' +
-    '<polygon points="200,106 194,96 206,96" fill="#64748b"/>' +
-    '<rect x="12" y="108" width="180" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    T(102, 138, 'Trêu bằng gậy', 'Teased by stick', { size: 21, weight: 700, fill: AMBER }) +
-    '<rect x="208" y="108" width="180" height="86" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
-    T(298, 138, 'Sủa gắt ngay', 'Barks on sight', { size: 21, weight: 700, fill: RED }), 210);
+    '<rect x="8" y="12" width="188" height="196" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>' +
+    T(102, 38, 'Trước kia', 'Before', { size: 21, weight: 700, fill: AMBER }) +
+    '<g transform="translate(16 86) scale(0.8)">' + miniDog(54, 108, { earAngle: -34, tailAngle: -40 }) + '</g>' +
+    kid(162, 192, '#64748b', [138, 104]) +
+    '<line x1="142" y1="112" x2="112" y2="78" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+    '<rect x="204" y="12" width="188" height="196" rx="12" fill="#eff6ff" stroke="#0369a1" stroke-width="2"/>' +
+    T(298, 38, 'Hôm nay', 'Today', { size: 21, weight: 700, fill: BLUE }) +
+    '<g transform="translate(212 86) scale(0.8)">' + miniDog(54, 108, { earAngle: 14, tailAngle: 50 }) + '</g>' +
+    '<path d="M212 126 H308 V192 H212 Z M236 126 V192 M260 126 V192 M284 126 V192" fill="none" stroke="#475569" stroke-width="3"/>' +
+    '<text x="228" y="112" text-anchor="middle" font-size="24" font-weight="800" fill="#b91c1c">?</text>' +
+    kid(358, 192, '#15803d', [334, 140]) +
+    '<line x1="336" y1="132" x2="326" y2="190" stroke="#334155" stroke-width="3" stroke-linecap="round"/><path d="M340 142 L332 144 L326 184 Z" fill="#7c3aed" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>', 220);
 
-  /* ---- Bar figure for b7db-a1 (3 min vs 15 min WHO threshold, proportional widths: 44 / 220 = 3 / 15) ---- */
+  /* ---- Bar figure for b7db-a1: washed part 88 (solid), missing part 132 (dashed); the total is not printed ---- */
   var picWashCompare = pic(
-    '<rect x="12" y="12" width="376" height="44" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>' +
-    T(200, 32, 'Thời gian rửa xà phòng', 'Soap washing time', { size: 21, weight: 700, fill: INK }) +
-    T(80, 86, '3 phút', '3 min', { size: 21, weight: 700, fill: RED }) +
-    '<rect x="148" y="68" width="44" height="24" rx="6" fill="#ef4444"/>' +
-    T(80, 144, '15 phút', '15 min', { size: 21, weight: 700, fill: BLUE }) +
-    '<rect x="148" y="126" width="220" height="24" rx="6" fill="#0284c7"/>', 180);
+    '<g transform="translate(16 46)">' + tapHand(0, 0) + '</g>' +
+    T(180, 40, 'Đã rửa: 6 phút', 'Washed: 6 min', { size: 21, weight: 700, fill: BLUE }) +
+    '<rect x="140" y="82" width="88" height="24" fill="#0284c7" stroke="#0284c7" stroke-width="2"/>' +
+    '<rect x="228" y="82" width="132" height="24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 5"/>' +
+    T(294, 136, 'Còn thiếu: ?', 'Still needed: ?', { size: 21, weight: 700, fill: RED }), 180);
 
   KL.registerLesson({
     id: 'b7-dog-bite',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q(
       'Chó vẫy đuôi có phải lúc nào cũng đang vui, và vì sao một vết chó cào nhỏ vẫn cần đi khám ngay?',
@@ -184,10 +223,10 @@
         },
         prompt: q('Con nên hiểu tín hiệu này và làm gì?', 'How should you read this signal and act?'),
         options: [
-          { text: q('Chó đang rất vui vì vẫy đuôi, nên con lại gần vuốt nhẹ', 'It is clearly happy while wagging, so go pet it gently') },
-          { text: q('Chó chỉ đùa nghịch nhẹ, con cứ chạy thật nhanh qua cổng', 'It is only playing around, so sprint quickly past the gate') },
-          { text: q('Chó đang căng thẳng, canh giữ cổng, con nên đi vòng xa', 'It is tense and guarding the gate, so walk well around it') },
-          { text: q('Chó chưa sủa to nên chắc chắn sẽ không bao giờ cắn ai', 'It is not barking loudly, so it will never bite anyone') }
+          { text: q('Chó đang vẫy đuôi chào nên con đứng sát cổng đưa tay ngửi', 'It is wagging to greet you, so hold your hand at the gate') },
+          { text: q('Chó chỉ đang đùa vui, con cứ chạy thật nhanh qua cổng', 'It is only feeling playful, so sprint quickly past the gate') },
+          { text: q('Chó đang căng thẳng canh giữ cổng, con nên đi vòng xa', 'It is tense and guarding the gate, so walk well around it') },
+          { text: q('Chó chưa sủa to nên cứ đứng sát hàng rào nhìn kỹ thêm', 'It is not barking loudly, so stand close by the fence') }
         ],
         answer: 2,
         reveal: q(
@@ -234,17 +273,17 @@
               {
                 svg: picGuard,
                 alt: q('Hai khung hình: chó giữ bát ăn và chó giữ cổng sân có vòng nét đứt chỉ vùng bảo vệ.', 'Two panels showing a dog guarding its food bowl and a dog guarding its yard gate with dashed guard zones.'),
-                text: q('Chó có tập tính bẩm sinh bảo vệ lãnh thổ, thức ăn, đàn con và dễ giật mình tự vệ khi đang ngủ say.', 'Dogs have innate instincts to guard territory, food and puppies, and may snap defensively if startled awake.')
+                text: q('Chó có tập tính bẩm sinh bảo vệ lãnh thổ, thức ăn và đàn con khi thấy bị xâm phạm.', 'Dogs have innate guarding instincts for territory, food and puppies when crowded.')
               },
               {
                 svg: picSignals,
                 alt: q('So sánh hai khung: chó căng thẳng tai dựng đuôi cao và chó thả lỏng tai mềm đuôi hạ.', 'Two panels comparing a tense alert dog with upright ears and high tail against a relaxed dog.'),
-                text: q('Thân cứng, tai dựng căng hoặc cụp sát, nhìn chằm chằm, gầm gừ báo chó muốn con tránh xa.', 'A stiff body, tense or flattened ears, a hard stare and growling warn you to stay away.')
+                text: q('Đọc cả cơ thể: thân cứng, tai căng hoặc cụp, mắt nhìn chằm chằm báo cần tránh xa.', 'Read the whole body: stiff stance, tense or flat ears and a fixed stare warn you away.')
               },
               {
                 svg: picStandStill,
-                alt: q('Bạn nhỏ đứng yên, tay sát người, không chạy và lùi chậm khi an toàn.', 'A child standing still with arms down, not running, then backing away slowly when safe.'),
-                text: q('Chạy kích thích tập tính săn đuổi; theo AVMA, hãy đứng yên, tránh nhìn mắt rồi lùi chậm.', 'Running triggers chasing; per AVMA, stand still, avoid eye contact, then back away slowly.')
+                alt: q('Bạn nhỏ đứng yên trước con chó, tay buông sát người; mũi tên chỉ hướng lùi ra xa chó.', 'A child stands still before a dog, arms down; an arrow points away from the dog.'),
+                text: q('Chó lạ tới gần: đứng yên, không nhìn thẳng vào mắt nó, rồi lùi chậm.', 'If a strange dog comes near: stand still, look away, then back off slowly.')
               }
             ]
           },
@@ -254,23 +293,13 @@
               id: 'b7db-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: q('Chú chó nhà vốn rất hiền nhưng lại gầm gừ khi có người tới sát bát cơm lúc nó đang ăn. Vì sao?', 'A gentle family dog growls when someone steps close to its bowl while it eats. Why?'),
+              prompt: q('Ba bạn cùng nhìn một chú chó rồi ghi vào sổ. Bạn nào chỉ ghi điều mắt nhìn thấy, không đoán?', 'Three friends watch the same dog and take notes. Whose note records only what was seen, with no guessing?'),
               options: [
-                {
-                  text: q('Đó là tập tính bảo vệ thức ăn, có ở cả những chó hiền', 'It is an innate food-guarding instinct in any dog'),
-                  correct: true,
-                  feedback: q('Đúng. Bảo vệ thức ăn là tập tính bẩm sinh nên ta không lại gần chó đang ăn.', 'Right. Guarding food is innate, so leave dogs alone while they eat.')
-                },
-                {
-                  text: q('Chó nhà bỗng nhiên biến thành chó dữ không thể nuôi nữa', 'The family dog suddenly turned mean and unsafe now'),
-                  feedback: q('Gầm gừ là tín hiệu cảnh báo tự nhiên khi bị xâm phạm bát ăn, không phải chó tự dưng hoá dữ.', 'Growling is a natural warning when its food is crowded, not sudden viciousness.')
-                },
-                {
-                  text: q('Chó đang gọi con lại gần để cùng chia sẻ bữa cơm tối', 'The dog is inviting you closer to share its meal'),
-                  feedback: q('Gầm gừ luôn là tín hiệu yêu cầu giữ khoảng cách, không phải lời mời lại gần.', 'Growling always asks for space, never an invitation to come closer.')
-                }
-              ],
-              explain: q('Theo AVMA, chó thường cắn khi bị làm phiền lúc ăn, ngủ hoặc chăm con; gầm gừ là lời cảnh báo để ta lùi ra.', 'Per AVMA, dogs often bite when disturbed while eating, sleeping or caring for puppies; growling warns us to step back.')
+              { text: q('Chó nằm úp, đuôi ép sát bụng, mắt liếc sang bên', 'It lies flat, tail tucked in, eyes glancing sideways'), correct: true, feedback: q('Đúng. Dáng nằm, đuôi và hướng mắt là thứ ai nhìn cũng thấy và kiểm lại được.', 'Right. Posture, tail and gaze are things anyone can see and check.') },
+              { text: q('Chó buồn vì sáng nay chủ quên cho nó ăn sáng', 'It is sad because its owner forgot breakfast today'), feedback: q('"Buồn" và "chủ quên" là lời đoán. Bạn này chưa ghi dáng thân, tai hay đuôi.', '"Sad" and "forgot" are guesses. This note says nothing about posture, ears or tail.') },
+              { text: q('Chó ghét người lạ nên mới nằm yên một chỗ thế', 'It hates strangers, so it just lies still in one spot'), feedback: q('"Nằm yên" là quan sát, nhưng "ghét người lạ" là lời đoán thêm vào.', '"Lies still" is an observation, but "hates strangers" is an added guess.') }
+            ],
+              explain: q('Ghi dáng thân, tai, đuôi, mắt trước rồi mới đoán tâm trạng. Lời đoán có thể sai; điều quan sát được thì kiểm lại được.', 'Note posture, ears, tail and eyes first, then guess the mood. A guess can be wrong; an observation can be checked.')
             }
           },
           {
@@ -279,23 +308,13 @@
               id: 'b7db-c2',
               type: 'mcq',
               kind: 'predict',
-              prompt: q('Một con chó đang ngủ say trên hiên nhà, con muốn rủ nó chơi cùng. Theo khuyến cáo của AVMA, cách nào an toàn nhất?', 'A dog is fast asleep on the porch and you want to play with it. Per AVMA guidance, what is safest?'),
+              prompt: q('Sau tiếng sấm lớn, chú chó nhà run rẩy chui vào gầm bàn và cụp tai sát đầu. Việc đầu tiên con nên làm là gì?', 'After loud thunder, the family dog trembles under a table with ears pressed flat. What should you do first?'),
               options: [
-                {
-                  text: q('Lại sát vỗ mạnh lên lưng để đánh thức nó dậy chơi ngay', 'Walk right up and pat its back firmly to wake it up to play'),
-                  feedback: q('Chạm bất ngờ khi chó đang ngủ dễ làm chó giật mình và phản xạ cắn tự vệ.', 'Touching a sleeping dog suddenly can startle it into a defensive bite.')
-                },
-                {
-                  text: q('Để chó ngủ yên, không làm phiền hay gây giật mình', 'Leave the dog asleep and do not startle or disturb it'),
-                  correct: true,
-                  feedback: q('Đúng theo AVMA: không làm phiền chó đang ngủ để tránh phản xạ giật mình tự vệ.', 'Right per AVMA: leave sleeping dogs undisturbed to avoid a startled defensive snap.')
-                },
-                {
-                  text: q('Kéo nhẹ tai hoặc đuôi chó để nó mở mắt nhìn thấy con', 'Gently pull its ear or tail so it opens its eyes to see you'),
-                  feedback: q('Kéo tai hay đuôi lúc chó đang ngủ làm chó đau và giật mình, rất dễ cắn.', 'Pulling ears or a tail while asleep hurts and startles the dog, risking a bite.')
-                }
-              ],
-              explain: q('Theo AVMA, chó đang ngủ, đang ăn hoặc đang chăm con non đều dễ phản ứng tự vệ khi bị chạm bất ngờ; luôn để chó yên.', 'Per AVMA, dogs that are sleeping, eating or caring for puppies easily react defensively if surprised; always leave them alone.')
+              { text: q('Ngồi sát bên, vuốt lưng để nó biết có con ở cạnh', 'Sit close and stroke its back so it knows you are there'), feedback: q('Con có ý tốt, nhưng chó đang hoảng dễ thấy bị dồn vào góc và đớp để tự vệ.', 'You mean well, but a frightened dog can feel cornered and snap to protect itself.') },
+              { text: q('Ngồi xa một chút, nói khẽ, để nó tự ra khi muốn', 'Sit well back, speak softly, let it come out by itself'), correct: true, feedback: q('Đúng. Chó cần chỗ trốn và thời gian. Con báo người lớn biết chó đang sợ sấm nữa nhé.', 'Right. The dog needs its hiding place and time. Also tell an adult that thunder scares it.') },
+              { text: q('Đưa đồ ăn tận miệng để nó quên tiếng sấm vừa rồi', 'Hold food to its mouth so it forgets the loud thunder'), feedback: q('Thò tay vào chỗ chó đang trốn dễ làm nó giật mình, kể cả khi tay cầm đồ ăn.', 'Reaching into its hiding place can startle it, even with food in your hand.') }
+            ],
+              explain: q('Chó đang sợ, đau hoặc ngủ dễ phản ứng tự vệ. Cho nó khoảng trống và báo người lớn.', 'A dog that is scared, hurt or asleep may defend itself. Give it space and tell an adult.')
             }
           },
           {
@@ -304,18 +323,18 @@
             items: [
               {
                 svg: picWash15,
-                alt: q('Thanh thời gian rửa vết thương liên tục bằng nước sạch và xà phòng theo WHO.', 'Bar showing continuous wound washing with soap and running water per WHO.'),
-                text: q('Virus dại lây qua nước bọt; WHO khuyến cáo người lớn rửa vết cắn, cào bằng xà phòng ít nhất 15 phút.', 'Rabies spreads via saliva; WHO advises adults to wash bites or scratches with soap for at least 15 minutes.')
+                alt: q('Vòi nước chảy lên bàn tay, bên cạnh là bánh xà phòng có bọt.', 'A tap running over a hand, with a foamy bar of soap beside it.'),
+                text: q('Virus dại lây qua nước bọt; WHO khuyên báo người lớn rửa kỹ với xà phòng ít nhất 15 phút.', 'Rabies spreads via saliva; WHO advises telling an adult to wash with soap for at least 15 minutes.')
               },
               {
                 svg: picClinic,
                 alt: q('Trái: đến cơ sở y tế để bác sĩ khám. Phải: dấu gạch chéo không đắp lá, tránh mẹo vặt.', 'Left: visit a clinic for a doctor\'s care. Right: crossed out folk paste and tips.'),
-                text: q('WHO nêu bệnh dại gây tử vong gần như 100% khi đã phát triệu chứng; cần đi khám sớm, không đắp lá.', 'WHO notes rabies is nearly 100% fatal once symptoms start; seek medical care promptly and never use folk pastes.')
+                text: q('Đi khám ngay để bác sĩ quyết định việc tiêm phòng; không đắp lá, không theo mẹo.', 'See a doctor at once to decide on shots; no leaf pastes, no folk tips.')
               },
               {
                 svg: picVaccine,
                 alt: q('Chó thả lỏng kèm bảng nhắc tiêm phòng dại định kỳ theo lịch thú y.', 'Relaxed dog beside a reminder for routine rabies vaccination on a vet schedule.'),
-                text: q('Theo Mục 3 Phụ lục 15 Thông tư 07/2016/TT-BNNPTNT, chó mèo phải tiêm phòng dại bắt buộc hằng năm.', 'Under Section 3, Appendix 15 of Circular 07/2016/TT-BNNPTNT, dogs and cats need mandatory annual rabies shots.')
+                text: q('Quy định thú y yêu cầu tiêm phòng dại cho chó, mèo hằng năm.', 'Veterinary rules require yearly rabies shots for dogs and cats.')
               }
             ]
           },
@@ -342,7 +361,7 @@
       summary: {
         figure: {
           svg: picSummary,
-          alt: q('Ba bước ngang: 1. Đọc tai, đuôi, thân chó; 2. Tránh, đứng yên, lùi chậm; 3. Rửa kỹ và đi khám ngay.', 'Three horizontal columns: 1. Read ears, tail, posture; 2. Avoid, stay still, back off; 3. Wash well and see a doctor.'),
+          alt: q('Ba cột: 1. Đọc cả cơ thể con chó; 2. Tránh: bạn nhỏ đứng yên rồi lùi chậm; 3. Xử lí: rửa tay dưới vòi nước và đi khám.', 'Three columns: 1. Read the dog\'s whole body; 2. Avoid: a child stands still, then backs off; 3. Act: wash under a tap and see a doctor.'),
           caption: q('Ba bước an toàn khi gặp chó.', 'Three steps to stay safe around dogs.')
         },
         keyPoints: [
@@ -381,14 +400,14 @@
               { id: 'ask', label: q('Hỏi chủ trước khi lại gần', 'Ask owner before greeting') }
             ],
             items: [
-              { text: q('Đuôi giơ cao vẫy cứng, thân đứng im, mắt nhìn chằm chằm', 'High stiff tail wag, frozen body, fixed stare'), bucket: 'space', feedback: q('Đuôi vẫy cứng kèm thân căng là dấu hiệu cảnh giác, cần giữ khoảng cách.', 'A stiff high wag with a tense body warns you to keep space.') },
-              { text: q('Tai cụp sát đầu, gầm nhẹ khi đang ăn cơm', 'Ears flattened back, low growl while eating'), bucket: 'space', feedback: q('Chó đang bảo vệ thức ăn và phát tín hiệu cảnh báo.', 'The dog is guarding food and giving a clear warning.') },
-              { text: q('Đang nằm cho đàn chó con bú trong góc sân', 'Lying with nursing puppies in a yard corner'), bucket: 'space', feedback: q('Chó mẹ đang bảo vệ con rất nhạy cảm, không được lại gần.', 'A mother with puppies is protective; give her space.') },
-              { text: q('Thân thả lỏng, tai mềm, nằm yên cạnh chủ đang dắt dây', 'Loose body, soft ears, calm beside its owner on a leash'), bucket: 'ask', feedback: q('Dù chó thả lỏng, vẫn phải hỏi chủ trước rồi để chó tự ngửi tay.', 'Even when relaxed, always ask the owner first and let it sniff.') },
-              { text: q('Vẫy cả hông mềm mại, đi cạnh chủ và không có đồ ăn trước mặt', 'Loose whole-body wiggle beside its owner, no food around'), bucket: 'ask', feedback: q('Tín hiệu thân thiện, nhưng nguyên tắc vẫn là hỏi phép chủ trước.', 'Friendly cues, yet the rule is still to ask the owner first.') },
-              { text: q('Sủa dồn dập và lao sát ra hàng rào khi có người đi qua', 'Barking hard and rushing the fence as people pass'), bucket: 'space', feedback: q('Chó đang bảo vệ lãnh thổ sân nhà, hãy đi vòng xa hàng rào.', 'The dog is guarding its yard; walk well clear of the fence.') }
+              { text: q('Đang ngủ say trên thảm trong góc yên tĩnh', 'Fast asleep on a mat in a quiet corner'), bucket: 'space', feedback: q('Không đánh thức chó đang ngủ vì chó dễ giật mình và phản xạ tự vệ.', 'Do not wake a sleeping dog; it may startle into a defensive snap.') },
+              { text: q('Nằm co mình dưới gầm ghế, tai cụp, liếm môi liên tục', 'Tucked under a chair, ears flat, licking its lips'), bucket: 'space', feedback: q('Đó là dấu hiệu căng thẳng và lo sợ, cần giữ khoảng cách.', 'These are stress and fear cues; give the dog space.') },
+              { text: q('Nằm cạnh chủ, ngậm chặt đồ chơi, gầm nhẹ khi có người lại gần', 'Lying by its owner, toy held tight, low growl as people near'), bucket: 'space', feedback: q('Chó đang giữ đồ chơi và phát tín hiệu cảnh báo, hãy lùi ra.', 'The dog is guarding its toy and warning you to step back.') },
+              { text: q('Đứng thả lỏng, tai mềm, chủ đang giữ dây và mời làm quen', 'Loose stance, soft ears, owner on leash invites greeting'), bucket: 'ask', feedback: q('Dù chó thả lỏng, vẫn phải hỏi chủ trước rồi để chó tự ngửi tay.', 'Even when relaxed, always ask the owner first and let it sniff.') },
+              { text: q('Đi chậm cạnh chủ ngoài công viên, thân mềm, không gồng cứng', 'Walking calmly by its owner in the park, soft loose body'), bucket: 'ask', feedback: q('Tín hiệu thân thiện, nhưng nguyên tắc vẫn là hỏi phép chủ trước.', 'Friendly cues, yet the rule is still to ask the owner first.') },
+              { text: q('Chó lạ chạy rông một mình không có người lớn dắt bên cạnh', 'Unfamiliar dog roaming alone with no adult nearby'), bucket: 'space', feedback: q('Không lại gần chó lạ không có chủ dắt; hãy giữ khoảng cách an toàn.', 'Never approach an unfamiliar dog without its owner; keep a safe distance.') }
             ],
-            explain: q('Chỉ cân nhắc làm quen (sau khi hỏi chủ) khi cả cơ thể chó thả lỏng và chó không đang ăn, ngủ hay giữ con.', 'Only consider greeting (after asking the owner) when the whole body is relaxed and the dog is not eating, sleeping or guarding puppies.')
+            explain: q('Chỉ cân nhắc làm quen (sau khi hỏi chủ) khi cả cơ thể chó thả lỏng và chó không đang ăn, ngủ, sợ hãi hay giữ đồ.', 'Only consider greeting (after asking the owner) when the whole body is relaxed and the dog is not eating, sleeping, scared or guarding items.')
           },
           {
             id: 'b7db-p2',
@@ -397,78 +416,68 @@
             prompt: q('Minh nói: "Gặp chó lạ đuổi theo xe đạp thì đạp thật nhanh hoặc bỏ xe chạy nước rút là thoát ngay." Minh sai ở đâu?', 'Minh says: "If a stray dog chases your bike, pedal as fast as you can or sprint away to escape." Where is Minh wrong?'),
             options: [
               {
-                text: q('Chạy nhanh lại càng kích thích tập tính săn đuổi của chó', 'Fast motion only triggers a dog\'s chasing instinct more'),
+                text: q('Chạy nhanh càng kích thích tập tính săn đuổi của chó mạnh hơn', 'Fast motion triggers a dog\'s chasing instinct even more'),
                 correct: true,
-                feedback: q('Đúng. Chó có bản năng đuổi vật chuyển động nhanh; dừng lại bình tĩnh, giữ xe làm vật chắn an toàn hơn.', 'Right. Dogs instinctively chase fast-moving targets; stopping calmly and keeping the bike between you is safer.')
+                feedback: q('Đúng. Chó có bản năng đuổi vật chuyển động nhanh; dừng sát lề đường, tránh xe chạy, giữ xe đạp làm vật chắn sẽ an toàn hơn.', 'Right. Dogs instinctively chase fast-moving targets; stopping at the roadside, clear of traffic, with the bike between you is safer.')
               },
               {
-                text: q('Chó lạ ngoài đường không bao giờ đuổi theo xe đạp', 'Stray dogs on the street never chase a bicycle'),
+                text: q('Chó lạ ngoài đường chỉ chạy theo người đi bộ chứ không đuổi xe', 'Stray dogs on the road only follow walkers, never bicycles'),
                 feedback: q('Thực tế nhiều con chó rất dễ bị kích thích bởi bánh xe quay nhanh.', 'In reality, spinning wheels and fast movement often trigger chasing.')
               },
               {
-                text: q('Minh đúng, nhưng chỉ cần vừa chạy nhanh vừa hét to', 'Minh is right, just sprint fast and shout loudly'),
-                feedback: q('Vừa chạy vừa la hét càng làm chó kích động và đuổi sát hơn.', 'Running and shouting excites the dog even more.')
+                text: q('Minh đúng, chỉ cần vừa đạp thật nhanh vừa bấm chuông liên tục', 'Minh is right, just pedal faster and ring the bell nonstop'),
+                feedback: q('Đạp nhanh kèm tiếng động lớn càng làm chó kích động và đuổi sát hơn.', 'Speeding up with loud noises excites the dog and keeps it chasing.')
               }
             ],
-            explain: q('Hiểu tập tính đuổi vật chạy giúp con bình tĩnh dừng lại thay vì chạy hoảng loạn.', 'Knowing the chase instinct helps you stop calmly instead of panicking and running.')
+            explain: q('Hiểu tập tính đuổi vật chạy giúp con bình tĩnh dừng sát lề đường, giữ xe đạp làm vật chắn thay vì chạy hoảng loạn.', 'Knowing the chase instinct helps you stop calmly at the roadside with your bike between you instead of panicking.')
           },
           {
             id: 'b7db-p3',
             type: 'mcq',
             kind: 'what-if',
-            prompt: q('Nếu một bạn thò tay qua khe hàng rào để vuốt con chó hàng xóm đang nằm trong sân, điều gì dễ xảy ra?', 'What is likely to happen if someone reaches through a fence to pet a neighbour\'s dog inside its yard?'),
+            prompt: q('Chủ chó đã đồng ý cho con làm quen chú chó thả lỏng. Nếu con cúi sát mặt và vỗ thẳng lên đỉnh đầu chó, điều gì dễ xảy ra?', 'The owner lets you greet their relaxed dog. What may happen if you lean over its face and pat straight down on top of its head?'),
             options: [
-              {
-                text: q('Chó có thể cắn vì coi đó là sự xâm phạm lãnh thổ', 'The dog may bite over a territory intrusion'),
-                correct: true,
-                feedback: q('Đúng theo AVMA: không bao giờ thò tay qua hàng rào vì chó bảo vệ sân rất mạnh.', 'Right per AVMA: never reach through a fence because dogs strongly guard their yard.')
-              },
-              {
-                text: q('Chó sẽ luôn nằm yên vì đã có hàng rào chắn sẵn', 'The dog will always stay calm behind a fence'),
-                feedback: q('Hàng rào chính là ranh giới lãnh thổ khiến chó cảnh giác cao hơn khi có tay thò vào.', 'The fence marks the dog\'s territory boundary, making an intruding hand feel like a threat.')
-              },
-              {
-                text: q('Chó quen mặt hàng xóm nên chắc chắn không phản ứng', 'Because it knows neighbours, it will not react'),
-                feedback: q('Ngay cả chó quen vẫn có thể phản xạ tự vệ khi bị bất ngờ xâm phạm sân nhà.', 'Even familiar dogs can react defensively when their yard is unexpectedly entered.')
-              }
+              { text: q('Chó dễ thấy bị đe doạ bất ngờ và phản xạ tự vệ dù vốn hiền', 'It may feel threatened suddenly and snap even if gentle'), correct: true, feedback: q('Đúng. Từ dưới nhìn lên, một khuôn mặt cúi sát và bàn tay hạ từ trên cao dễ làm chó thấy bị đe doạ.', 'Right. From below, a face leaning in and a hand coming down can feel like a threat.') },
+              { text: q('Chó chắc chắn thích ngay vì vỗ đỉnh đầu là cách chào quen nhất', 'It will surely love that since head pats are most familiar'), feedback: q('Cúi sát mặt và đưa tay từ trên cao xuống dễ khiến chó cảm thấy bị lấn áp.', 'Leaning over its face and reaching from above can feel threatening to a dog.') },
+              { text: q('Chó đang đi cùng chủ nên sẽ không khó chịu khi bị vỗ đầu', 'With its owner beside it, a pat on the head will not bother it'), feedback: q('Có chủ bên cạnh, chó vẫn có thể giật mình khi bị chạm bất ngờ từ trên xuống.', 'Even beside its owner, a dog can be startled by a sudden touch from above.') }
             ],
-            explain: q('Không thò tay qua cổng hay hàng rào là cách tôn trọng vùng lãnh thổ của chó.', 'Keeping hands away from fences respects the dog\'s territory and prevents bites.')
-          },
+            explain: q('Chó hiền vẫn có thể đớp khi giật mình. Cách chạm và hướng bàn tay quan trọng không kém tính nết của chó.', 'A gentle dog may still snap when startled. How you reach matters as much as its nature.')
+            },
           {
             id: 'b7db-p4',
             type: 'order',
             kind: 'real-world',
-            prompt: q('Xếp đúng thứ tự 4 bước để làm quen an toàn với một chú chó thả lỏng đang đi cạnh chủ.', 'Put these 4 steps in the right order to safely greet a relaxed dog walking beside its owner.'),
+            prompt: q('Con muốn làm quen một chú chó đi cạnh chủ. Xếp 4 việc theo thứ tự an toàn.', 'You want to meet a dog walking beside its owner. Put these 4 actions in a safe order.'),
             items: [
-              { text: q('Hỏi phép chủ chó xem chó có thân thiện và cho phép lại gần không', 'Ask the owner if the dog is friendly and may be greeted') },
-              { text: q('Đứng hơi nghiêng, đưa mu bàn tay thấp để chó tự lại ngửi làm quen', 'Stand slightly sideways and hold your hand low for it to sniff') },
-              { text: q('Vuốt nhẹ vùng vai hoặc lưng nếu chó vẫn thả lỏng và tiến lại gần', 'Pet gently on the shoulder or back if the dog stays relaxed') },
-              { text: q('Rút tay và lùi ra ngay nếu chó quay đi, cụp tai hoặc gồng cứng người', 'Pull back and step away at once if it turns away or stiffens') }
+              { text: q('Đứng từ xa, nhìn cả thân, tai và đuôi chó', 'From a distance, look at its body, ears and tail') },
+              { text: q('Thấy chó thả lỏng, xin phép người lớn và chủ chó', 'If it looks relaxed, ask your adult and the owner') },
+              { text: q('Đứng hơi nghiêng, chờ chó tự bước tới ngửi', 'Stand slightly sideways and wait for it to come and sniff') },
+              { text: q('Vuốt nhẹ vai, rồi dừng tay xem chó có muốn nữa không', 'Stroke its shoulder, then pause to see if it wants more') }
             ],
-            wrongFeedback: q('Luôn hỏi phép chủ trước, rồi cho chó tự ngửi mu bàn tay, tiếp theo mới vuốt nhẹ vai lưng và dừng lại ngay nếu chó có dấu hiệu khó chịu.', 'Always ask the owner first, let the dog sniff your hand, then pet gently on the shoulder and stop immediately if it looks uncomfortable.'),
-            explain: q('Theo AVMA, hỏi phép chủ và để chó tự chủ động ngửi tay trước giúp chó không bị bất ngờ hay cảm thấy bị dồn ép.', 'Per AVMA, asking the owner and letting the dog sniff first prevents startling it or making it feel cornered.')
-          },
+            wrongFeedback: q('Việc nào làm được khi còn đứng xa? Việc nào chỉ làm khi chó đã tự bước tới?', 'Which action can be done from far away? Which one only after the dog has come to you?'),
+            explain: q('Nhìn trước, xin phép sau, để chó chọn có lại gần hay không, cuối cùng mới chạm. Ở bước nào chó cứng người hay quay đi thì dừng lại.', 'Look first, then ask, let the dog choose to come, and touch last. If it stiffens or turns away at any step, stop.')
+            },
           {
             id: 'b7db-p5',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q('Con bị chó nhà hàng xóm quen cào xước nhẹ ở cổ chân, không chảy máu, nhưng chưa rõ chó đã tiêm phòng dại gần đây chưa. Con chọn cách nào?', 'A familiar neighbour\'s dog lightly scratches your ankle with no bleeding, and you do not know its rabies vaccine status. What should you do?'),
+            prompt: q('Đầu gối con có vết trầy rớm máu từ sáng. Chiều về, một con chó hàng xóm chưa rõ lịch tiêm lại liếm đúng chỗ trầy đó. Con nên làm gì đầu tiên?', 'Your knee has a scraped cut from morning. Later, a neighbour\'s dog with unknown vaccine status licks that scrape. What should you do first?'),
             options: [
               {
-                text: q('Báo người lớn rửa xà phòng kỹ và đi khám sớm', 'Tell an adult to wash well and visit a clinic'),
+                text: q('Báo người lớn rửa kỹ xà phòng và đi khám ngay, không chờ', 'Tell an adult, wash well with soap, see a doctor at once'),
                 correct: true,
-                feedback: q('Đúng. Khi chưa đủ thông tin và có vết xước da, luôn chọn phía an toàn: rửa kỹ và để bác sĩ quyết định.', 'Right. With missing vaccine info and broken skin, choose safety: wash well and let a doctor decide.')
+                feedback: q('Đúng. Nước bọt chạm vào vết trầy hở vẫn có nguy cơ lây bệnh dại; không chờ xem chó có ốm không.', 'Right. Saliva on broken skin can still transmit rabies; do not wait to see if the dog gets sick.')
               },
               {
-                text: q('Chỉ lau khô rồi chờ 10 ngày xem chó khoẻ không', 'Just wipe it dry and wait 10 days to watch it'),
-                feedback: q('Bộ Y tế khuyến cáo không chờ theo dõi chó rồi mới đi khám, vì bệnh dại không chờ được.', 'Health guidance warns never to delay medical care while waiting to observe the animal.')
+                text: q('Rửa qua nước ấm rồi chờ 10 ngày xem chó có biểu hiện ốm', 'Rinse with warm water and wait 10 days to watch the dog'),
+                feedback: q('Bộ Y tế khuyến cáo không chờ theo dõi chó rồi mới đi khám, vì bệnh dại cần xử lí y tế kịp thời.', 'Health guidance warns never to delay medical care while waiting to observe the animal.')
               },
               {
-                text: q('Bỏ qua vì chó nhà quen, vết xước không chảy máu', 'Ignore it since the dog is known with no blood'),
-                feedback: q('WHO xếp vết cào xước nhẹ không chảy máu vào diện phơi nhiễm vẫn cần rửa kỹ và khám y tế.', 'WHO classifies minor non-bleeding scratches as exposures that still need washing and medical assessment.')
+                text: q('Dán băng cá nhân kín vết trầy vì chó chỉ liếm chứ không cắn', 'Put a bandage on the scrape since it only licked, not bit'),
+                feedback: q('WHO xếp trường hợp nước bọt chạm vào da trầy xước vào diện phơi nhiễm cần rửa kỹ và khám bác sĩ.', 'WHO classifies saliva on broken skin as an exposure that still requires thorough washing and clinic care.')
               }
             ],
-            explain: q('Khi thiếu thông tin về tình trạng tiêm phòng của con vật, luôn chọn phương án an toàn nhất là rửa kỹ và đi khám.', 'Whenever the animal\'s vaccination status is uncertain, always take the safe path: wash thoroughly and see a doctor.')
+            explain: q('Virus dại có trong nước bọt; mọi vết cắn, cào hoặc vết trầy hở bị liếm đều cần báo người lớn rửa kỹ và đi khám ngay.', 'Rabies virus travels in saliva; any bite, scratch or lick on broken skin requires telling an adult to wash well and visit a clinic immediately.')
           }
         ]
       },
@@ -483,71 +492,41 @@
             kind: 'real-world',
             figure: {
               svg: picWashCompare,
-              alt: q('Hai thanh ngang so sánh thời gian rửa xà phòng: 3 phút ngắn bằng một phần năm thanh 15 phút.', 'Two horizontal bars comparing soap-washing time: 3 minutes is one-fifth the length of 15 minutes.')
+              alt: q('Thanh thời gian rửa vết xước: phần đã rửa 6 phút tô đậm, phần còn thiếu viền nét đứt có dấu hỏi.', 'Washing-time bar: 6 minutes done is solid, the part still needed is dashed with a question mark.')
             },
-            prompt: q('Giả sử sau khi con bị chó cào xước tay, người lớn mới rửa bằng nước sạch và xà phòng được 3 phút rồi định dừng vì vết nhỏ. Con nên nhắc điều gì theo WHO?', 'Suppose after a dog scratch an adult washes it with soap and water for 3 minutes and plans to stop because it looks small. What should you remind them per WHO?'),
+            prompt: q('Con bị chó cào xước tay. Người lớn rửa bằng xà phòng dưới vòi nước từ 17:52, đến 17:58 định dừng. Theo mốc của WHO, còn phải rửa thêm ít nhất bao lâu?', 'A dog scratched your hand. An adult began washing it with soap under running water at 17:52 and wants to stop at 17:58. By the WHO minimum, how much longer is needed?'),
             options: [
-              {
-                text: q('Rửa tiếp cho đủ ít nhất 15 phút rồi đưa đi khám bác sĩ', 'Keep washing to at least 15 minutes, then see a doctor'),
-                correct: true,
-                feedback: q('Đúng. 3 phút còn quá ngắn so với mốc ít nhất 15 phút của WHO để rửa trôi nước bọt chứa virus.', 'Right. 3 minutes is far below WHO\'s 15-minute minimum needed to flush away saliva and virus.')
-              },
-              {
-                text: q('3 phút là đủ cho vết nhỏ, chỉ cần đắp thêm lá cho mát', '3 minutes is enough here; add leaves to cool it'),
-                feedback: q('WHO và Bộ Y tế khuyến cáo rửa ít nhất 15 phút và tuyệt đối không đắp lá lên vết thương.', 'WHO and the Ministry of Health advise at least 15 minutes of washing and never applying leaves.')
-              },
-              {
-                text: q('Rửa 3 phút là sạch rồi, không cần đến cơ sở y tế nữa', 'Washing for 3 minutes is clean, no clinic needed'),
-                feedback: q('Rửa vết thương chỉ là bước đầu; vết cào xước vẫn cần rửa đủ 15 phút và đi khám bác sĩ.', 'Washing is only the first step; a scratch still needs 15 minutes of washing and a clinic check.')
-              }
+              { text: q('Thêm 9 phút nữa, rồi đi khám ngay', '9 more minutes, then see a doctor now'), correct: true, feedback: q('Đúng. Mới rửa 6 phút, mốc tối thiểu là 15 phút: 15 − 6 = 9. Rửa xong đi khám ngay, dù vết nhỏ.', 'Right. Only 6 minutes so far and the minimum is 15: 15 − 6 = 9. Then see a doctor at once, even for a small scratch.') },
+              { text: q('Thêm 6 phút nữa, rồi đi khám ngay', '6 more minutes, then see a doctor now'), feedback: q('6 phút là thời gian đã rửa. Con lấy mốc tối thiểu trừ đi số phút đã rửa.', '6 minutes is the time already spent. Subtract it from the minimum time.') },
+              { text: q('Không cần thêm, chỉ cần đi khám ngay', 'No more washing, just see a doctor now'), feedback: q('Đi khám ngay là đúng, nhưng rửa chưa đủ thì nước bọt có virus có thể còn trong vết xước.', 'Seeing a doctor is right, but with too little washing, saliva with virus may remain in the scratch.') }
             ],
-            explain: q('Rửa vết thương liên tục bằng xà phòng và nước sạch ít nhất 15 phút là bước đầu quan trọng nhất theo WHO trước khi đến cơ sở y tế.', 'Continuous washing with soap and water for at least 15 minutes is WHO\'s key first step before medical care.')
-          },
+            explain: q('Từ 17:52 đến 17:58 là 6 phút; 15 − 6 = 9 phút. Rửa đủ rồi vẫn phải đi khám ngay, không đợi xem chó có ốm không.', 'From 17:52 to 17:58 is 6 minutes; 15 − 6 = 9 minutes. After washing, still see a doctor at once; do not wait to see if the dog gets sick.')
+            },
           {
             id: 'b7db-a2',
             type: 'mcq',
             kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: q('Sơ đồ nối bài trước Cảm ứng ở sinh vật: chó từng bị trêu bằng gậy nên sủa gắt mỗi khi thấy người cầm gậy.', 'Bridge diagram to Earlier: Responses in living things: a dog teased with a stick barks fiercely on sight.')
+              alt: q('Trước kia: một người giơ gậy trêu chó. Hôm nay: con cầm ô dài đi ngang cổng, có dấu hỏi cạnh chú chó.', 'Before: a person teases a dog with a raised stick. Today: you pass the gate with a long umbrella, a question mark beside the dog.')
             },
-            prompt: q('Nối với bài trước (Cảm ứng ở sinh vật): mỗi khi thấy người cầm gậy đi ngang cổng, con chó hàng xóm lại sủa dữ hơn vì từng bị trêu bằng gậy. Hiểu tập tính học được, con nên làm gì khi đi qua?', 'Connecting to Responses in living things: a neighbour\'s dog barks fiercely at anyone holding a stick because it was teased with one before. Using learned behaviour, what should you do when passing?'),
+            prompt: q('Một chú chó từng bị trêu bằng gậy, nay cứ thấy người cầm gậy là sủa dữ. Hôm nay con cầm chiếc ô dài đi ngang. Điều gì dễ xảy ra?', 'A dog was once teased with a stick and now barks fiercely at anyone holding one. Today you walk past with a long umbrella. What is likely?'),
             options: [
-              {
-                text: q('Đi vòng bên kia đường, không vung gậy hay trêu chó', 'Walk across the road, avoid waving sticks or teasing'),
-                correct: true,
-                feedback: q('Đúng. Tránh kích thích gây phản xạ tự vệ đã học giúp chó bình tĩnh và con đi qua an toàn.', 'Right. Avoiding the learned threat trigger keeps the dog calmer and keeps you safe.')
-              },
-              {
-                text: q('Cầm thêm cành cây vung mạnh để chó quen rồi hết sủa', 'Wave a branch harder so the dog gets used to sticks'),
-                feedback: q('Vung gậy lặp lại đúng kích thích xấu chỉ làm chó thêm sợ và phản ứng dữ dội hơn.', 'Waving sticks repeats the negative trigger, making the dog even more defensive.')
-              },
-              {
-                text: q('Đứng sát cổng huýt sáo, gõ hàng rào xem chó có quen', 'Stand by the gate tapping the fence to test if it knows you'),
-                feedback: q('Đứng sát cổng gõ hàng rào vừa xâm phạm lãnh thổ vừa kích động chó thêm.', 'Tapping at the gate crowds its territory and agitates the dog further.')
-              }
+              { text: q('Chó có thể sủa dữ vì chiếc ô dài giống cây gậy', 'It may bark fiercely, as the umbrella looks like a stick'), correct: true, feedback: q('Đúng. Điều học được có thể lan sang vật trông giống. Con hạ ô xuống và đi vòng xa.', 'Right. A learned reaction can spread to look-alike things. Lower the umbrella and walk well around.') },
+              { text: q('Chó sẽ nằm yên vì nó chỉ nhớ đúng cây gậy cũ', 'It will lie still, as it recalls only that one old stick'), feedback: q('Chó phản ứng với hình dáng dài và cách cầm, không cần đúng cây gậy cũ.', 'The dog reacts to the long shape and how it is held, not only to that one stick.') },
+              { text: q('Chó vẫn sủa như với mọi người, vì đó là bẩm sinh', 'It barks as at everyone, since this reaction is inborn'), feedback: q('Đề nói chó sủa dữ từ khi bị trêu. Phản ứng này do trải nghiệm mà có, không phải bẩm sinh.', 'The dog began this after being teased. The reaction came from experience, not birth.') }
             ],
-            explain: q('Tập tính học được hình thành qua trải nghiệm lặp lại: chó từng bị trêu bằng gậy sẽ cảnh giác mạnh với vật vung vẩy, nên ta cần tránh tạo lại kích thích đó.', 'Learned behaviour forms through repeated experience: a dog teased with sticks reacts strongly to waved objects, so avoiding that trigger prevents bites.')
-          },
+            explain: q('Đây là tập tính học được: trải nghiệm xấu với cây gậy làm chó cảnh giác với cả vật giống gậy. Đi vòng xa, không giơ hay vung vật dài.', 'This is learned behaviour: a bad experience with a stick makes the dog wary of stick-like things. Walk well around and do not raise or wave long objects.')
+            },
           {
             id: 'b7db-a3',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q('Giả sử sổ tiêm của chú chó nhà con ghi mũi tiêm phòng dại gần nhất cách đây 15 tháng. Theo Mục 3 Phụ lục 15 Thông tư 07/2016/TT-BNNPTNT (tiêm định kỳ hằng năm), con nên nhắc bố mẹ làm gì?', 'Suppose your family dog\'s vaccine card shows its last rabies shot was 15 months ago. Under Section 3, Appendix 15 of Circular 07/2016/TT-BNNPTNT (annual vaccination), what should you remind your parents?'),
+            prompt: q('Sổ tiêm ghi chú chó nhà con tiêm phòng dại lần gần nhất cách đây 15 tháng. Con nên nhắc bố mẹ điều gì?', 'Your dog\'s vaccine card shows its last rabies shot was 15 months ago. What should you remind your parents?'),
             options: [
-              {
-                text: q('Đưa chó đi tiêm nhắc sớm vì đã quá mốc 12 tháng rồi', 'Get a rabies booster soon, as it is past 12 months'),
-                correct: true,
-                feedback: q('Đúng. 15 tháng đã vượt mốc 12 tháng; tiêm phòng dại hằng năm bảo vệ cả chó lẫn cả gia đình.', 'Right. 15 months is past the 12-month mark; yearly vaccination protects both the dog and your family.')
-              },
-              {
-                text: q('Không cần tiêm thêm vì một mũi lúc nhỏ là đủ rồi', 'No booster needed since one puppy shot lasts'),
-                feedback: q('Miễn dịch vắc-xin dại cần được tiêm nhắc hằng năm theo Mục 3 Phụ lục 15 Thông tư 07/2016/TT-BNNPTNT.', 'Rabies immunity requires annual boosters under Section 3, Appendix 15 of Circular 07/2016/TT-BNNPTNT.')
-              },
-              {
-                text: q('Chỉ đưa đi tiêm khi chó bị ốm hoặc sủa người lạ', 'Only vaccinate if the dog looks sick or barks'),
-                feedback: q('Vắc-xin dùng để phòng bệnh trước cho chó khoẻ mạnh, không đợi đến khi chó ốm mới tiêm.', 'Vaccines prevent disease in healthy dogs before exposure, never after illness starts.')
-              }
+              { text: q('Đưa chó đi tiêm nhắc vì đã quá mốc 12 tháng rồi', 'Get a rabies booster soon as it is past 12 months'), correct: true, feedback: q('Đúng. 15 tháng đã vượt mốc 12 tháng; tiêm phòng dại hằng năm bảo vệ cả chó lẫn gia đình.', 'Right. 15 months is past the 12-month mark; yearly vaccination protects both the dog and your family.') },
+              { text: q('Không cần tiêm nữa vì một mũi lúc nhỏ đủ cả đời', 'No booster: one puppy shot protects it for life'), feedback: q('Vắc-xin dại cho chó cần tiêm nhắc hằng năm; bảo vệ giảm dần theo thời gian.', 'Dogs need a rabies booster every year; protection fades over time.') },
+              { text: q('Chỉ đưa đi tiêm lại khi chó có dấu hiệu ốm mệt', 'Only vaccinate again if the dog seems sick or weak'), feedback: q('Vắc-xin dùng để phòng bệnh trước cho chó khoẻ mạnh, không đợi đến khi chó ốm mới tiêm.', 'Vaccines prevent disease in healthy dogs before exposure, never after illness starts.') }
             ],
             explain: q('WHO ước tính chó là nguồn lây tới 99% ca bệnh dại ở người; tiêm phòng dại hằng năm cho chó là cách phòng ngừa tận gốc.', 'WHO estimates dogs account for up to 99% of human rabies cases; annual dog vaccination prevents the disease at its source.')
           }
@@ -584,7 +563,7 @@
           {
             id: 'r-vaccine',
             front: q('Vì sao người nuôi chó phải tiêm phòng dại định kỳ hằng năm cho chó?', 'Why must dog owners vaccinate their dogs against rabies every year?'),
-            back: q('Bắt buộc theo Mục 3 Phụ lục 15 Thông tư 07/2016/TT-BNNPTNT và giúp chặn nguồn lây bệnh dại từ gốc.', 'It is mandatory under Section 3, Appendix 15 of Circular 07/2016/TT-BNNPTNT and stops rabies at the source.')
+            back: q('Quy định thú y yêu cầu tiêm phòng dại cho chó, mèo hằng năm; việc này giúp chặn nguồn lây bệnh dại từ gốc.', 'Veterinary rules require yearly rabies shots for dogs and cats; this stops rabies at the source.')
           }
         ]
       }

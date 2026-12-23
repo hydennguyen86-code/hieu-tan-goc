@@ -142,8 +142,8 @@
       var f = maxFish(v);
       ui.clear(readout);
       readout.appendChild(ui.bi({
-        vi: 'Thể tích V = ' + st.l + '×' + st.w + '×' + st.h + ' = ' + v + ' lít · Mặt thoáng S = ' + s + ' dm² · Tối đa (giả sử 5 lít/con): ' + f + ' con.',
-        en: 'Volume V = ' + st.l + '×' + st.w + '×' + st.h + ' = ' + v + ' L · Surface S = ' + s + ' dm² · Max (assumed 5 L/fish): ' + f + ' fish.'
+        vi: 'Thể tích V = ' + st.l + '×' + st.w + '×' + st.h + ' = ' + v + ' lít · Mặt thoáng S = ' + s + ' dm² · Giả sử 5 lít/con (tuỳ loài): ' + f + ' con.',
+        en: 'Volume V = ' + st.l + '×' + st.w + '×' + st.h + ' = ' + v + ' L · Surface S = ' + s + ' dm² · Assumed 5 L/fish (varies by species): ' + f + ' fish.'
       }, 'strong'));
     }
 

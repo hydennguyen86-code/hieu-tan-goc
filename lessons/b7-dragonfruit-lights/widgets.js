@@ -1,5 +1,5 @@
 /* b7-dragonfruit-lights/widgets.js — Phòng thử: Vòng 24 giờ chỉnh giờ thắp đèn thanh long (mô hình đơn giản)
- * Luật 77: viewBox 400×344, mọi nhãn tiếng Việt size >= 21 (17,85 px >= 17,5 px).
+ * Luật 77: viewBox 400×392, mọi nhãn tiếng Việt size >= 21 (17,85 px >= 17,5 px).
  * Luật 78: dùng setBi cục bộ qua KL.i18n.node (KL.i18n không có hàm set).
  * Luật 80: ngưỡng mô hình đơn giản yêu cầu chiếu >= 8 giờ và đoạn tối dài nhất <= 2 giờ (khớp 8–11 giờ/đêm thực tế).
  * Luật 81: chỉ gọi ctx.done(id), không dùng nhánh onTask.
@@ -87,10 +87,25 @@
     getTaskStates: getTaskStates
   };
 
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var vs = Math.max(21, o.size || 21);
+    var es = Math.max(18, o.enSize || 18);
+    var gap = Math.max(Math.ceil(vs * 1.15), o.gap || 25);
+    var a = o.anchor || 'middle';
+    var w = o.weight || 700;
+    var f = o.fill || '#0f172a';
+    var ef = o.enFill || f;
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="' + vs + '" font-weight="' + w + '" fill="' + f + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + a + '" font-size="' + es + '" font-weight="' + w + '" fill="' + ef + '">' + esc(en) + '</text>' +
+      '</g>';
+  }
+
   KL.registerWidget('b7-dragonfruit-lights/night-dial', function (host, api) {
     var doc = host.ownerDocument || document;
     var st = createModel();
-    var T = KL.svg.t;
 
     function el(tag, cls) {
       var n = doc.createElement(tag);
@@ -107,7 +122,7 @@
     wrap.appendChild(intro);
 
     var svg = doc.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 344');
+    svg.setAttribute('viewBox', '0 0 400 392');
     svg.setAttribute('role', 'group');
     svg.setAttribute('aria-label', 'Vòng 24 giờ điều chỉnh lịch thắp đèn thanh long (mô hình đơn giản)');
     wrap.appendChild(svg);
@@ -168,8 +183,8 @@
       var res = evaluateSchedule(st.startHour, st.duration);
       var cx = 200, cy = 176, r = 60;
       var parts = [
-        '<rect width="400" height="344" rx="14" fill="#f8fafc"/>',
-        T(200, 24, 'Vòng 24 giờ (mô hình đơn giản)', '24-h dial (simplified model)', { size: 21, weight: 800, fill: '#0f172a' }),
+        '<rect width="400" height="392" rx="14" fill="#f8fafc"/>',
+        T(200, 24, 'Vòng 24 giờ (mô hình giản lược)', '24-h dial (simplified model)', { size: 21, weight: 800, fill: '#0f172a' }),
         '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#ffffff" stroke="#fde68a" stroke-width="14"/>',
         '<path d="' + arcPath(cx, cy, r, SUNSET, SUNRISE) + '" fill="none" stroke="#1e293b" stroke-width="14"/>'
       ];
@@ -185,22 +200,23 @@
         parts.push('<path d="' + arcPath(cx, cy, r, longStart, longEnd) + '" fill="none" stroke="' + hiCol + '" stroke-width="7"/>');
       }
 
-      parts.push(T(cx, 76, '00h', '00h', { size: 21, weight: 700, fill: '#0f172a' }));
-      parts.push(T(316, 172, '06h', '06h', { size: 21, weight: 700, fill: '#0f172a' }));
-      parts.push(T(cx, 266, '12h', '12h', { size: 21, weight: 700, fill: '#64748b' }));
-      parts.push(T(84, 172, '18h', '18h', { size: 21, weight: 700, fill: '#0f172a' }));
+      /* hour marks read the same in both languages: one plain line each */
+      [[cx, 100, '00h', '#0f172a'], [312, 183, '06h', '#0f172a'], [cx, 268, '12h', '#64748b'], [88, 183, '18h', '#0f172a']].forEach(function (m) {
+        parts.push('<text x="' + m[0] + '" y="' + m[1] + '" text-anchor="middle" font-size="21" font-weight="700" fill="' + m[3] + '">' + m[2] + '</text>');
+      });
 
       var badgeCol = res.blooms ? '#047857' : '#b91c1c';
-      parts.push(T(cx, 152, 'Tối: ' + res.longestDark + ' g', 'Dark: ' + res.longestDark + ' h', { size: 21, weight: 800, fill: badgeCol }));
-      parts.push(T(cx, 196, res.blooms ? 'Ra nụ hoa' : 'Chưa ra nụ', res.blooms ? 'Buds form' : 'No buds', { size: 21, weight: 800, fill: badgeCol }));
+      parts.push(T(cx, 172, 'Tối: ' + res.longestDark + ' g', 'Dark: ' + res.longestDark + ' h', { size: 21, weight: 800, fill: badgeCol }));
 
       parts.push(T(
         200,
-        312,
+        300,
         'Đèn: ' + fmtHour(res.startHour) + '–' + fmtHour(res.endHour) + ' (' + res.duration + ' g)',
         'Lamp: ' + fmtHour(res.startHour) + '–' + fmtHour(res.endHour) + ' (' + res.duration + ' h)',
         { size: 21, weight: 700, fill: '#0f172a' }
       ));
+      /* verdict on its own line under the dial, clear of the ring */
+      parts.push(T(200, 354, res.blooms ? 'Ra nụ hoa' : 'Chưa ra nụ', res.blooms ? 'Buds form' : 'No buds', { size: 21, weight: 800, fill: badgeCol }));
 
       svg.innerHTML = parts.join('');
       setBi(hourVal, { vi: fmtHour(st.startHour), en: fmtHour(st.startHour) });
