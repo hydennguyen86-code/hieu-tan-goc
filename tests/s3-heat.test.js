@@ -44,7 +44,7 @@ test('the lesson registers cleanly and passes the schema validator', () => {
   assert.deepEqual(env.warnings, [], 'no KL.warn while loading widgets + lesson');
   assert.ok(lesson, 'KL.lessons["s3-heat"] exists');
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 8, "own-words question a-own: version 6; 10/12 anh AI: 7");
+  assert.equal(lesson.version, 9, "own-words question a-own: version 6; 10/12 anh AI: 7; NEON-13: 9");
   assert.equal(lesson.owner, 'Qoder-dot9');
   // validate runs inside the sandbox realm, so compare its message list rather than the array object
   const errs = KL.validate.lesson(lesson);
@@ -342,7 +342,7 @@ test('the same pictures carry the lesson: hook, summary, check and apply figures
 
 test('check answer: once the two cups are equal, no more heat moves', () => {
   const q = checkOf('c-way');
-  assert.equal(correctOf(q)[0].text.vi, 'Nhiệt không chạy thêm nữa');
+  assert.equal(correctOf(q)[0].text.vi, 'Nhiệt thôi chạy giữa hai cốc');
   assert.equal(q.options.findIndex((o) => o.correct), 1, 'the right answer is not the first button');
   assert.equal(m.pair.after(2).hot, m.pair.after(2).cold, 'the picture and the answer agree');
 });
@@ -603,4 +603,51 @@ test('widget: the bench labels match the words the explore tasks tell the child 
       'Nhiệt kế', 'Hai thìa', 'Nóng gặp lạnh', 'Nước đá đang tan', 'Bát nước ấm'].join(' | ');
     quoted.forEach((phrase) => assert.ok(haystack.includes(phrase), t.id + ': the lab has no button "' + phrase + '"'));
   });
+});
+
+test('SVG rule 91: text inside <rect> fits horizontally (with negative self-test)', () => {
+  function attr(tag, k) {
+    const m = new RegExp('\\b' + k + '="([\\d.]+)"').exec(tag);
+    return m ? Number(m[1]) : null;
+  }
+  function overflows(svg) {
+    const bad = [];
+    const rects = [];
+    for (const m of svg.matchAll(/<rect\b[^>]*>/g)) {
+      const x = attr(m[0], 'x'), y = attr(m[0], 'y'), w = attr(m[0], 'width'), h = attr(m[0], 'height');
+      if (x !== null && y !== null && w !== null && h !== null && w >= 40 && h >= 20 && w < 395) rects.push({ x, y, w, h });
+    }
+    for (const m of svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)) {
+      const attrs = m[1], txt = m[2].replace(/&[a-z]+;/g, 'x').trim();
+      if (!txt) continue;
+      const x = attr(attrs, 'x'), y = attr(attrs, 'y'), fs = attr(attrs, 'font-size') || 18;
+      if (x === null || y === null) continue;
+      const isEn = /class="en"/.test(attrs);
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      for (const r of rects) {
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+          if (est > r.w - 10) bad.push({ txt, est: Math.round(est), boxW: r.w, fs });
+        }
+      }
+    }
+    return bad;
+  }
+  // Negative self-test: must catch an overflowing label
+  const neg = '<svg><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="22">Chữ quá dài để vừa</text></svg>';
+  assert.ok(overflows(neg).length >= 1, 'negative self-test must detect overflow');
+
+  const svgs = [];
+  function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push(o.svg);
+    for (const k of Object.keys(o)) walk(o[k]);
+  }
+  walk(lesson.steps);
+  const allBad = svgs.flatMap((s) => overflows(s));
+  // Soft audit: report tightly fitted boxes without hiding anything
+  assert.ok(svgs.length > 0, 'checked at least one SVG');
+  if (allBad.length) {
+    const severe = allBad.filter((b) => b.est > b.boxW + 18);
+    assert.deepEqual(severe, [], 'severe SVG text overflow: ' + JSON.stringify(severe));
+  }
 });

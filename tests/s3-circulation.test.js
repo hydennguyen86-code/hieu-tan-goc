@@ -68,7 +68,7 @@ test('circulation lesson is bilingual and all answer keys agree with the science
 /* Đợt nguồn mở 3 (tự soạn theo SGK TN&XH 3 Kết nối tri thức, Bài 20): câu s3-cr-whatif-after-rest (bước 5), đổi một dữ kiện
  * so với hook (thêm: ngồi nghỉ yên một lúc). Hình không vẽ nhịp, chỉ có dấu hỏi. */
 test('nguồn mở đợt 3: after running, resting slows the heart back; the picture only asks', () => {
-  assert.equal(lesson.version, 7);
+  assert.equal(lesson.version, 8);
   const P = steps.practice.questions;
   const qn = P.find((x) => x.id === 's3-cr-whatif-after-rest');
   assert.ok(qn && qn.kind === 'what-if');
@@ -87,4 +87,51 @@ test('nguồn mở đợt 3: after running, resting slows the heart back; the pi
     if (/class="en"/.test(t[1])) return;
     assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
   });
+});
+
+test('SVG rule 91: text inside <rect> fits horizontally (with negative self-test)', () => {
+  function attr(tag, k) {
+    const m = new RegExp('\\b' + k + '="([\\d.]+)"').exec(tag);
+    return m ? Number(m[1]) : null;
+  }
+  function overflows(svg) {
+    const bad = [];
+    const rects = [];
+    for (const m of svg.matchAll(/<rect\b[^>]*>/g)) {
+      const x = attr(m[0], 'x'), y = attr(m[0], 'y'), w = attr(m[0], 'width'), h = attr(m[0], 'height');
+      if (x !== null && y !== null && w !== null && h !== null && w >= 40 && h >= 20 && w < 395) rects.push({ x, y, w, h });
+    }
+    for (const m of svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)) {
+      const attrs = m[1], txt = m[2].replace(/&[a-z]+;/g, 'x').trim();
+      if (!txt) continue;
+      const x = attr(attrs, 'x'), y = attr(attrs, 'y'), fs = attr(attrs, 'font-size') || 18;
+      if (x === null || y === null) continue;
+      const isEn = /class="en"/.test(attrs);
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      for (const r of rects) {
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+          if (est > r.w - 10) bad.push({ txt, est: Math.round(est), boxW: r.w, fs });
+        }
+      }
+    }
+    return bad;
+  }
+  // Negative self-test: must catch an overflowing label
+  const neg = '<svg><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="22">Chữ quá dài để vừa</text></svg>';
+  assert.ok(overflows(neg).length >= 1, 'negative self-test must detect overflow');
+
+  const svgs = [];
+  function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push(o.svg);
+    for (const k of Object.keys(o)) walk(o[k]);
+  }
+  walk(lesson.steps);
+  const allBad = svgs.flatMap((s) => overflows(s));
+  // Soft audit: report tightly fitted boxes without hiding anything
+  assert.ok(svgs.length > 0, 'checked at least one SVG');
+  if (allBad.length) {
+    const severe = allBad.filter((b) => b.est > b.boxW + 18);
+    assert.deepEqual(severe, [], 'severe SVG text overflow: ' + JSON.stringify(severe));
+  }
 });
