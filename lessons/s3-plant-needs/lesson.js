@@ -4,7 +4,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card;
   var INK = '#1e293b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
 
@@ -12,7 +12,13 @@
   function F(x, y, text, color, size, anchor) {
     return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) + '">' + text + '</text>';
   }
-  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
+  function esc(t) { return t.replace(/&/g, '&amp;'); }
+  /* VI size (22) with EN 18 below, line gap 1.1 x size or more (KL.svg.t gives only 1.05) */
+  function B(x, y, vi, en, size, color) {
+    var fs = size || 22, a = ' x="' + r1(x) + '" text-anchor="middle" font-weight="800" fill="' + (color || INK) + '"';
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + r1(y) + '" font-size="' + fs + '">' + esc(vi) + '</text>' +
+      '<text class="en"' + a + ' y="' + r1(y + Math.ceil(fs * 1.1)) + '" font-size="' + Math.max(18, Math.round(fs * 0.8)) + '">' + esc(en) + '</text></g>';
+  }
   function seg(x1, y1, x2, y2, color, w) {
     return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"/>';
   }
@@ -24,94 +30,102 @@
     '<polygon points="72,140 132,140 124,166 80,166" fill="#c2410c" stroke="#7c2d12" stroke-width="2"/>' +
     '<line x1="102" y1="140" x2="102" y2="66" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>' +
     '<ellipse cx="86" cy="74" rx="14" ry="7" fill="#16a34a"/><ellipse cx="118" cy="74" rx="14" ry="7" fill="#16a34a"/>' +
-    F(102, 46, '19 cm', GREEN, 20) +
-    B(102, 192, 'Chậu A: Đủ nắng', 'Pot A: Sunlight', 18, GREEN) +
+    F(102, 46, '19 cm', GREEN, 22) +
+    B(102, 192, 'Chậu A: Nắng', 'Pot A: Sun', 22, GREEN) +
     '<rect x="208" y="12" width="180" height="226" rx="14" fill="' + FILL.grey + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
     '<polygon points="268,140 328,140 320,166 276,166" fill="#c2410c" stroke="#7c2d12" stroke-width="2"/>' +
     '<line x1="298" y1="140" x2="298" y2="52" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round"/>' +
     '<ellipse cx="284" cy="58" rx="12" ry="6" fill="#eab308"/><ellipse cx="312" cy="58" rx="12" ry="6" fill="#eab308"/>' +
-    F(298, 38, '22 cm', ORANGE, 20) +
-    B(298, 192, 'Chậu C: Tủ tối', 'Pot C: Dark box', 18, ORANGE), 252);
+    F(298, 38, '22 cm', ORANGE, 22) +
+    B(298, 192, 'Chậu C: Tủ tối', 'Pot C: Dark', 22, ORANGE), 252);
 
   /* Why figure 1 (different from hook): Fair test = change only 1 condition */
   var picFair = card(
-    '<rect x="12" y="12" width="376" height="104" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(200, 42, 'So A và C: chỉ đổi nắng/tối', 'Compare A & C: only light', 18, GREEN) +
-    B(200, 90, 'Giữ nguyên nước và đất', 'Keep water & soil same', 18, INK) +
-    '<rect x="12" y="128" width="376" height="104" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
-    B(200, 158, 'Đổi 2 điều kiện cùng lúc', 'Change 2 things at once', 18, RED) +
-    B(200, 206, 'Không biết do yếu tố nào', 'Cannot tell which caused it', 18, INK), 246);
+    '<rect x="12" y="12" width="376" height="124" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    B(200, 40, 'Chỉ đổi 1 điều kiện', 'Change only 1 thing', 22, GREEN) +
+    B(200, 99, 'Giữ nguyên thứ còn lại', 'Keep the rest the same', 22, INK) +
+    '<rect x="12" y="148" width="376" height="124" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
+    B(200, 176, 'Đổi 2 điều kiện cùng lúc', 'Change 2 things at once', 22, RED) +
+    B(200, 235, 'Không biết do yếu tố nào', 'Cannot tell which caused it', 22, INK), 284);
+
+  /* Height table: title row, header (days 3, 6, 9), one row per pot. rows: [vi, en, colour, [h3, h6, h9]] */
+  function heightTable(rows, color, fill) {
+    var X = [10, 124, 213, 301, 390], bottom = 128 + rows.length * 60;
+    var out = '<rect x="10" y="10" width="380" height="' + (bottom - 10) + '" rx="12" fill="#fff" stroke="' + color + '" stroke-width="2.2"/>' +
+      '<rect x="10" y="10" width="380" height="58" rx="10" fill="' + fill + '"/>' +
+      B(200, 35, 'Chiều cao (cm, giả sử)', 'Height (cm, assumed)', 22, color) + seg(10, 68, 390, 68, color, 2);
+    [124, 213, 301].forEach(function (x) { out += seg(x, 68, x, bottom, '#cbd5e1', 1.8); });
+    out += B(67, 94, 'Chậu', 'Pot', 22, color);
+    [3, 6, 9].forEach(function (d, i) { out += B((X[i + 1] + X[i + 2]) / 2, 94, 'Ngày ' + d, 'Day ' + d, 22, color); });
+    rows.forEach(function (r, k) {
+      var y = 128 + k * 60;
+      out += seg(10, y, 390, y, '#cbd5e1', 1.5) + B(67, y + 26, r[0], r[1], 22, r[2]);
+      r[3].forEach(function (h, i) { out += F((X[i + 1] + X[i + 2]) / 2, y + 38, String(h), i === 2 ? r[2] : INK, 22); });
+    });
+    return card(out, bottom + 12);
+  }
 
   /* Why figure 2: Reading the 4-pot height table (assumed cm) */
-  var picTable = card(
-    '<rect x="10" y="10" width="380" height="256" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    '<rect x="10" y="10" width="380" height="54" rx="10" fill="' + FILL.blue + '"/>' +
-    seg(10, 64, 390, 64, BLUE, 2) + seg(10, 114, 390, 114, '#cbd5e1', 1.5) +
-    seg(10, 164, 390, 164, '#cbd5e1', 1.5) + seg(10, 214, 390, 214, '#cbd5e1', 1.5) +
-    seg(154, 10, 154, 266, '#cbd5e1', 1.8) + seg(232, 10, 232, 266, '#cbd5e1', 1.8) + seg(310, 10, 310, 266, '#cbd5e1', 1.8) +
-    B(82, 32, 'Chậu (cm)', 'Pot (cm)', 18, BLUE) + F(193, 44, 'N3', BLUE, 18) + F(271, 44, 'N6', BLUE, 18) + F(350, 44, 'N9', BLUE, 18) +
-    B(82, 84, 'A (Đủ)', 'A (Full)', 18, GREEN) + F(193, 96, '4', INK, 19) + F(271, 96, '11', INK, 19) + F(350, 96, '19', GREEN, 19) +
-    B(82, 134, 'B (Khô)', 'B (Dry)', 18, RED) + F(193, 146, '2', INK, 19) + F(271, 146, '4', INK, 19) + F(350, 146, '5', RED, 19) +
-    B(82, 184, 'C (Tối)', 'C (Dark)', 18, ORANGE) + F(193, 196, '5', INK, 19) + F(271, 196, '14', INK, 19) + F(350, 196, '22', ORANGE, 19) +
-    B(82, 234, 'D (Giấy)', 'D (Paper)', 18, PURPLE) + F(193, 246, '4', INK, 19) + F(271, 246, '9', INK, 19) + F(350, 246, '12', PURPLE, 19), 278);
+  var picTable = heightTable([
+    ['A (Đủ)', 'A (Full)', GREEN, [4, 11, 19]],
+    ['B (Khô)', 'B (Dry)', RED, [2, 4, 5]],
+    ['C (Tối)', 'C (Dark)', ORANGE, [5, 14, 22]],
+    ['D (Giấy)', 'D (Paper)', PURPLE, [4, 9, 12]]
+  ], BLUE, FILL.blue);
 
   /* Connect figure: Pot A (soil) vs Pot D (wet paper) height table */
-  var picConnectAD = card(
-    '<rect x="12" y="12" width="376" height="196" rx="12" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    '<rect x="12" y="12" width="376" height="56" rx="10" fill="' + FILL.green + '"/>' +
-    seg(12, 68, 388, 68, GREEN, 2) + seg(12, 138, 388, 138, '#cbd5e1', 1.5) +
-    seg(168, 12, 168, 208, '#cbd5e1', 1.8) + seg(240, 12, 240, 208, '#cbd5e1', 1.8) + seg(314, 12, 314, 208, '#cbd5e1', 1.8) +
-    B(90, 34, 'Chậu (cm)', 'Pot (cm)', 18, GREEN) + F(204, 46, 'N3', INK, 18) + F(277, 46, 'N6', INK, 18) + F(351, 46, 'N9', INK, 18) +
-    B(90, 96, 'A: Có đất', 'A: In soil', 18, GREEN) + F(204, 110, '4', INK, 20) + F(277, 110, '11', INK, 20) + F(351, 110, '19', GREEN, 20) +
-    B(90, 166, 'D: Giấy ướt', 'D: Paper', 18, PURPLE) + F(204, 180, '4', INK, 20) + F(277, 180, '9', INK, 20) + F(351, 180, '12', PURPLE, 20), 222);
+  var picConnectAD = heightTable([
+    ['A (Đất)', 'A (Soil)', GREEN, [4, 11, 19]],
+    ['D (Giấy)', 'D (Paper)', PURPLE, [4, 9, 12]]
+  ], GREEN, FILL.green);
 
   /* Apply figure: 3 mustard green pots (assumed cm after 14 days) */
   var figApply = card(
-    '<rect x="12" y="12" width="376" height="222" rx="12" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    '<rect x="12" y="12" width="376" height="58" rx="10" fill="' + FILL.green + '"/>' +
-    B(200, 36, 'Bảng đo 3 chậu rau cải (giả sử)', '3 mustard pots (assumed)', 18, GREEN) +
-    seg(12, 70, 388, 70, GREEN, 2) + seg(12, 124, 388, 124, '#cbd5e1', 1.5) + seg(12, 178, 388, 178, '#cbd5e1', 1.5) +
-    seg(268, 70, 268, 234, '#cbd5e1', 1.8) +
-    B(140, 92, 'Chậu 1: Nắng + đủ ẩm', 'Pot 1: Sun + moist', 18, GREEN) + F(328, 105, '18 cm', GREEN, 20) +
-    B(140, 146, 'Chậu 2: Nắng + ít nước', 'Pot 2: Sun + dry', 18, RED) + F(328, 159, '7 cm', RED, 20) +
-    B(140, 200, 'Chậu 3: Râm + đủ ẩm', 'Pot 3: Shade + moist', 18, BLUE) + F(328, 213, '13 cm', BLUE, 20), 248);
+    '<rect x="12" y="12" width="376" height="234" rx="12" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    '<rect x="12" y="12" width="376" height="60" rx="10" fill="' + FILL.green + '"/>' +
+    B(200, 36, '3 chậu rau cải (số đo giả sử)', '3 mustard pots (assumed)', 22, GREEN) +
+    seg(12, 72, 388, 72, GREEN, 2) + seg(12, 130, 388, 130, '#cbd5e1', 1.5) + seg(12, 188, 388, 188, '#cbd5e1', 1.5) +
+    seg(268, 72, 268, 246, '#cbd5e1', 1.8) +
+    B(140, 95, 'Chậu 1: Nắng + ẩm', 'Pot 1: Sun + moist', 22, GREEN) + F(328, 108, '18 cm', GREEN, 22) +
+    B(140, 153, 'Chậu 2: Nắng + khô', 'Pot 2: Sun + dry', 22, RED) + F(328, 166, '7 cm', RED, 22) +
+    B(140, 211, 'Chậu 3: Râm + ẩm', 'Pot 3: Shade + moist', 22, BLUE) + F(328, 224, '13 cm', BLUE, 22), 260);
 
-  /* Summary concept map (480 x 620) */
-  var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="26" y="10" width="428" height="76" rx="18" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="4"/>' +
-      T(240, 42, 'CÂY CẦN GÌ & BẢNG SỐ LIỆU', 'PLANT NEEDS & DATA TABLE', { size: 20, weight: 800, fill: '#166534' });
-    s += cell(10, 100, GREEN) + B(122, 140, '4 thứ cây cần', '4 plant needs', 18, GREEN) +
-      B(122, 196, 'Nước và ánh sáng', 'Water and light', 18, BLUE) +
-      B(122, 252, 'Không khí, khoáng', 'Air and minerals', 18, PURPLE);
-    s += cell(245, 100, BLUE) + B(357, 140, 'Thử công bằng', 'Fair test', 18, BLUE) +
-      B(357, 196, 'Chỉ đổi 1 điều kiện', 'Change 1 factor', 18, INK) +
-      B(357, 252, 'Giữ nguyên phần kia', 'Keep others same', 18, GREEN);
-    s += cell(10, 322, ORANGE) + B(122, 362, 'Đọc bảng số liệu', 'Read the table', 18, ORANGE) +
-      B(122, 418, 'So giữa các chậu', 'Compare pots', 18, INK) +
-      B(122, 474, 'Trừ để tìm tăng', 'Subtract growth', 18, BLUE);
-    s += cell(245, 322, PURPLE) + B(357, 362, 'Nhìn cả màu lá', 'Check leaf colour', 18, PURPLE) +
-      B(357, 418, 'Cao vống chưa khoẻ', 'Tall is not healthy', 18, RED) +
-      B(357, 474, 'Xanh, mập mới tốt', 'Green & sturdy', 18, GREEN);
-    s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(40, 569) + B(258, 572, 'Không đổi 2 điều kiện cùng lúc!', 'Never change 2 factors at once!', 18, RED);
-    return s + '</svg>';
-  })();
+  /* Summary concept map (400 x 616) */
+  var figMap = card(
+    '<rect x="10" y="10" width="380" height="74" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' +
+    B(200, 38, 'CÂY CẦN GÌ & BẢNG SỐ LIỆU', 'PLANT NEEDS & DATA TABLE', 22, '#166534') +
+    '<rect x="10" y="96" width="184" height="204" rx="14" fill="#fff" stroke="' + GREEN + '" stroke-width="2.5"/>' +
+    B(102, 132, '4 thứ cây cần', '4 plant needs', 22, GREEN) +
+    B(102, 192, 'Nước và nắng', 'Water & light', 22, BLUE) +
+    B(102, 252, 'Khí và khoáng', 'Air & minerals', 22, PURPLE) +
+    '<rect x="206" y="96" width="184" height="204" rx="14" fill="#fff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+    B(298, 132, 'Thử công bằng', 'Fair test', 22, BLUE) +
+    B(298, 192, 'Chỉ đổi 1 thứ', 'Change 1 thing', 22, INK) +
+    B(298, 252, 'Còn lại như cũ', 'Rest unchanged', 22, GREEN) +
+    '<rect x="10" y="312" width="184" height="204" rx="14" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
+    B(102, 348, 'Đọc bảng số', 'Read the table', 22, ORANGE) +
+    B(102, 408, 'So các chậu', 'Compare pots', 22, INK) +
+    B(102, 468, 'Tính phần tăng', 'Find the growth', 22, BLUE) +
+    '<rect x="206" y="312" width="184" height="204" rx="14" fill="#fff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+    B(298, 348, 'Nhìn màu lá', 'Check leaves', 22, PURPLE) +
+    B(298, 408, 'Cây vống: yếu', 'Spindly: weak', 22, RED) +
+    B(298, 468, 'Xanh mập: tốt', 'Green and sturdy', 22, GREEN) +
+    '<rect x="10" y="528" width="380" height="74" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>' +
+    cross(22, 557) + B(216, 556, 'Không đổi 2 thứ cùng lúc!', 'Never change 2 at once!', 22, RED), 616);
 
   /* Key point cards (Grade 3: keyPoint <= 8 words) */
-  var kpNeeds = card(B(200, 64, 'Cây cần nước, nắng, khí, khoáng', 'Plants need water, light, air, minerals', 18, GREEN) +
-    B(200, 134, 'Thiếu một thứ cây kém lớn', 'Missing one slows growth', 18, INK), 210);
-  var kpFair = card(B(200, 64, 'Mỗi lần chỉ đổi một điều kiện', 'Change only one condition', 18, BLUE) +
-    B(200, 134, 'Giữ nguyên các thứ còn lại', 'Keep everything else the same', 18, INK), 210);
-  var kpTable = card(B(200, 64, 'Trừ hai mốc để tìm tăng', 'Subtract days to find growth', 18, ORANGE) +
-    B(200, 134, 'Ngày sau trừ ngày trước', 'Later day minus earlier day', 18, INK), 210);
-  var kpLeaf = card(B(200, 64, 'Cây vống trong tối không khoẻ', 'Tall dark plants are weak', 18, RED) +
-    B(200, 134, 'Xem cả số đo và màu lá', 'Check both height and leaves', 18, INK), 210);
+  var kpNeeds = card(B(200, 64, 'Nước, nắng, khí, chất khoáng', 'Water, light, air, minerals', 22, GREEN) +
+    B(200, 134, 'Thiếu một thứ cây kém lớn', 'Missing one slows growth', 22, INK), 210);
+  var kpFair = card(B(200, 64, 'Mỗi lần chỉ đổi một điều kiện', 'Change only one condition', 22, BLUE) +
+    B(200, 134, 'Giữ nguyên các thứ còn lại', 'Keep everything else the same', 22, INK), 210);
+  var kpTable = card(B(200, 64, 'Trừ hai số đo để tìm phần tăng', 'Subtract heights to find growth', 22, ORANGE) +
+    B(200, 134, 'Số sau trừ số trước', 'Later height minus earlier one', 22, INK), 210);
+  var kpLeaf = card(B(200, 64, 'Cây vống trong tối không khoẻ', 'Tall dark plants are weak', 22, RED) +
+    B(200, 134, 'Xem cả số đo và màu lá', 'Check both height and leaves', 22, INK), 210);
 
   KL.registerLesson({
     id: 's3-plant-needs',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Cây đậu trong tủ tối lại cao hơn cây ngoài nắng: đọc bảng số liệu thế nào để biết cây thật sự cần gì?',
@@ -187,7 +201,7 @@
             en: 'Reading the data table with a fair test shows what plants truly need to grow strong.'
           } },
           { type: 'chain', title: { vi: 'Thử công bằng và đọc bảng số liệu', en: 'Fair test and reading the table' }, items: [
-            { svg: picFair, alt: { vi: 'So Chậu A và C chỉ đổi nắng/tối, giữ nguyên nước và đất. Đổi 2 thứ cùng lúc thì không biết nguyên nhân.', en: 'Compare A and C changing only light. Changing 2 factors hides the cause.' },
+            { svg: picFair, alt: { vi: 'Chỉ đổi một điều kiện, giữ nguyên thứ còn lại. Đổi 2 điều kiện cùng lúc thì không biết nguyên nhân.', en: 'Change only one thing and keep the rest the same. Changing 2 things at once hides the cause.' },
               text: { vi: 'Mỗi lần thử chỉ đổi **một** điều kiện, giữ nguyên phần còn lại.', en: 'Change only **one** condition each test; keep the rest the same.' } },
             { svg: picTable, alt: { vi: 'Bảng 4 chậu đậu giả sử (cm) ngày 3, 6, 9: A 4-11-19; B 2-4-5; C 5-14-22; D 4-9-12.', en: 'Assumed 4-pot table (cm) days 3, 6, 9: A 4-11-19; B 2-4-5; C 5-14-22; D 4-9-12.' },
               text: { vi: 'Đọc **bảng số liệu** rồi trừ hai ngày để biết cây cao thêm.', en: 'Read the **table** and subtract two days to find the growth.' } }
@@ -196,9 +210,9 @@
             prompt: { vi: 'Muốn kiểm tra ánh sáng có cần cho cây đậu không, con chọn so cặp chậu nào?', en: 'To test whether bean plants need sunlight, which two pots should you compare?' },
             options: [
               { text: { vi: 'Chậu A và Chậu C', en: 'Pot A and Pot C' }, correct: true, feedback: { vi: 'Đúng! Chậu A và C cùng đủ nước, cùng có đất, chỉ khác mỗi ánh sáng.', en: 'Right! Pots A and C share water and soil, changing only sunlight.' } },
-              { text: { vi: 'Chậu B và Chậu C đều thiếu thứ gì đó', en: 'Pot B and Pot C both miss a need' }, feedback: { vi: 'Chậu B thiếu nước còn Chậu C thiếu nắng — đổi hai điều kiện nên không so được.', en: 'Pot B lacks water while Pot C lacks light — two changes at once.' } },
-              { text: { vi: 'Chậu A và Chậu B để thử ánh sáng', en: 'Pot A and Pot B to test light' }, feedback: { vi: 'Chậu A và B cùng có nắng, chỉ khác nhau về nước.', en: 'Pots A and B both have sunlight; they test water instead.' } },
-              { text: { vi: 'Chậu C và Chậu D không giống nhau', en: 'Pot C and Pot D are both different' }, feedback: { vi: 'Chậu C và D khác cả ánh sáng lẫn đất trồng nên không công bằng.', en: 'Pots C and D differ in both light and soil.' } }
+              { text: { vi: 'Chậu B và Chậu C', en: 'Pot B and Pot C' }, feedback: { vi: 'Chậu B được tưới quá ít còn Chậu C nằm trong tủ tối — đổi hai điều kiện nên không so được.', en: 'Pot B gets too little water while Pot C sits in the dark — two changes at once, so they cannot be compared.' } },
+              { text: { vi: 'Chậu A và Chậu B', en: 'Pot A and Pot B' }, feedback: { vi: 'Chậu A và B cùng có nắng, chỉ khác nhau về nước.', en: 'Pots A and B both have sunlight; they test water instead.' } },
+              { text: { vi: 'Chậu C và Chậu D', en: 'Pot C and Pot D' }, feedback: { vi: 'Chậu C và D khác cả ánh sáng lẫn đất trồng nên không công bằng.', en: 'Pots C and D differ in both light and soil.' } }
             ],
             explain: { vi: 'Chậu A (nắng) và Chậu C (tối) chỉ khác đúng một điều kiện là ánh sáng.', en: 'Pot A (sun) and Pot C (dark) differ in only one condition: sunlight.' } } },
           { type: 'callout', kind: 'tip', text: {
@@ -208,10 +222,10 @@
           { type: 'check', question: { id: 's3pn-c2', type: 'mcq',
             prompt: { vi: 'Nhìn bảng 4 chậu, chậu nào cao thêm ít nhất từ ngày 3 đến ngày 9?', en: 'From the 4-pot table, which pot grew the least from Day 3 to Day 9?' },
             options: [
-              { text: { vi: 'Chậu B (thiếu nước)', en: 'Pot B (lacks water)' }, correct: true, feedback: { vi: 'Đúng! Chậu B chỉ tăng 5 − 2 = 3 cm trong 6 ngày vì thiếu nước.', en: 'Right! Pot B grew only 5 − 2 = 3 cm because it lacked water.' } },
-              { text: { vi: 'Chậu D vì đặt trên giấy ướt', en: 'Pot D grown on wet paper' }, feedback: { vi: 'Chậu D tăng 12 − 4 = 8 cm, vẫn nhiều hơn Chậu B (3 cm).', en: 'Pot D grew 12 − 4 = 8 cm, more than Pot B (3 cm).' } },
-              { text: { vi: 'Chậu A vì không cao bằng C', en: 'Pot A since shorter than C' }, feedback: { vi: 'Chậu A tăng 19 − 4 = 15 cm, lớn khoẻ và xanh đậm.', en: 'Pot A grew 19 − 4 = 15 cm and stayed healthy.' } },
-              { text: { vi: 'Chậu C vì đặt trong tủ tối', en: 'Pot C kept inside dark box' }, feedback: { vi: 'Chậu C tăng vống 22 − 5 = 17 cm nhưng yếu và vàng lá.', en: 'Pot C stretched 22 − 5 = 17 cm, though weak and yellow.' } }
+              { text: { vi: 'Chậu B (thiếu nước)', en: 'Pot B (short of water)' }, correct: true, feedback: { vi: 'Đúng! Chậu B chỉ tăng 5 − 2 = 3 cm trong 6 ngày vì thiếu nước.', en: 'Right! Pot B grew only 5 − 2 = 3 cm because it lacked water.' } },
+              { text: { vi: 'Chậu D (trên giấy ướt)', en: 'Pot D (on wet paper)' }, feedback: { vi: 'Chậu D tăng 12 − 4 = 8 cm, vẫn nhiều hơn Chậu B (3 cm).', en: 'Pot D grew 12 − 4 = 8 cm, more than Pot B (3 cm).' } },
+              { text: { vi: 'Chậu A (đủ mọi thứ)', en: 'Pot A (has everything)' }, feedback: { vi: 'Chậu A tăng 19 − 4 = 15 cm, lớn khoẻ và xanh đậm.', en: 'Pot A grew 19 − 4 = 15 cm and stayed healthy.' } },
+              { text: { vi: 'Chậu C (ở trong tối)', en: 'Pot C (kept in the dark)' }, feedback: { vi: 'Chậu C tăng vống 22 − 5 = 17 cm nhưng yếu và vàng lá.', en: 'Pot C stretched 22 − 5 = 17 cm, though weak and yellow.' } }
             ],
             explain: { vi: 'Chậu B tăng 5 − 2 = 3 cm, thấp nhất trong 4 chậu vì thiếu nước.', en: 'Pot B grew only 5 − 2 = 3 cm, the least of all four pots.' } } }
         ]
@@ -228,8 +242,8 @@
             text: { vi: 'Cây cần nước, nắng, khí, khoáng.', en: 'Plants need water, light, air, minerals.' } },
           { svg: kpFair, alt: { vi: 'Mỗi lần chỉ đổi một điều kiện.', en: 'Change only one condition.' },
             text: { vi: 'Mỗi lần chỉ đổi một điều kiện.', en: 'Change only one condition.' } },
-          { svg: kpTable, alt: { vi: 'Trừ hai mốc để tìm phần tăng.', en: 'Subtract days to find growth.' },
-            text: { vi: 'Trừ hai mốc để tìm phần tăng.', en: 'Subtract days to find growth.' } },
+          { svg: kpTable, alt: { vi: 'Trừ hai số đo để tìm phần tăng.', en: 'Subtract heights to find growth.' },
+            text: { vi: 'Trừ hai số đo để tìm phần tăng.', en: 'Subtract heights to find growth.' } },
           { svg: kpLeaf, alt: { vi: 'Cây vống trong tối không khoẻ.', en: 'Tall dark plants are weak.' },
             text: { vi: 'Cây vống trong tối không khoẻ.', en: 'Tall dark plants are weak.' } }
         ],
@@ -246,14 +260,14 @@
               svg: picConnectAD,
               alt: { vi: 'Bảng so Chậu A (có đất: 4, 11, 19 cm) và Chậu D (giấy ướt: 4, 9, 12 cm) ở ngày 3, 6, 9.', en: 'Table comparing Pot A (soil: 4, 11, 19 cm) and Pot D (wet paper: 4, 9, 12 cm) on days 3, 6, 9.' }
             },
-            prompt: { vi: 'Nhìn bảng Chậu A (N3: 4 cm, N6: 11 cm, N9: 19 cm). Trong hai khoảng 3 ngày, khoảng nào Chậu A cao thêm nhiều hơn?', en: 'Look at Pot A (D3: 4 cm, D6: 11 cm, D9: 19 cm). In which 3-day span did Pot A grow more?' },
+            prompt: { vi: 'Nhìn bảng Chậu A. Trong hai khoảng 3 ngày, khoảng nào Chậu A cao thêm nhiều hơn?', en: 'Look at Pot A in the table. In which 3-day span did it grow more?' },
             options: [
-              { text: { vi: 'Từ ngày 6 đến ngày 9 (tăng 8 cm)', en: 'Day 6 to Day 9 (grew 8 cm)' }, correct: true, feedback: { vi: 'Chuẩn! N3→N6 tăng 11 − 4 = 7 cm; N6→N9 tăng 19 − 11 = 8 cm nên khoảng sau nhanh hơn.', en: 'Right! D3→D6 grew 7 cm; D6→D9 grew 8 cm, so the later span was faster.' } },
-              { text: { vi: 'Từ ngày 3 đến ngày 6 (tăng 11 cm)', en: 'Day 3 to Day 6 (grew 11 cm)' }, feedback: { vi: '11 cm là chiều cao ở ngày 6, không phải phần tăng; tăng là 11 − 4 = 7 cm.', en: '11 cm is total height on Day 6; growth is 11 − 4 = 7 cm.' } },
-              { text: { vi: 'Hai khoảng cao thêm bằng nhau hết', en: 'Both spans had the exact same growth' }, feedback: { vi: 'N3→N6 tăng 7 cm còn N6→N9 tăng 8 cm, không bằng nhau.', en: 'D3→D6 grew 7 cm while D6→D9 grew 8 cm.' } },
-              { text: { vi: 'Không tính được vì thiếu ngày 1', en: 'Cannot tell without Day 1 height' }, feedback: { vi: 'Đã có đủ mốc N3, N6, N9 nên trừ hai mốc liên tiếp là tính được ngay.', en: 'D3, D6, and D9 are enough to subtract each 3-day span.' } }
+              { text: { vi: 'Từ ngày 6 đến ngày 9', en: 'From Day 6 to Day 9' }, correct: true, feedback: { vi: 'Chuẩn! Từ ngày 3 đến ngày 6 tăng 11 − 4 = 7 cm; từ ngày 6 đến ngày 9 tăng 19 − 11 = 8 cm.', en: 'Right! Day 3 to Day 6 is 11 − 4 = 7 cm; Day 6 to Day 9 is 19 − 11 = 8 cm.' } },
+              { text: { vi: 'Từ ngày 3 đến ngày 6', en: 'From Day 3 to Day 6' }, feedback: { vi: 'Từ 4 lên 11 là tăng 7 cm. Từ 11 lên 19 tăng nhiều hơn.', en: 'From 4 to 11 is 7 cm. From 11 to 19 is more.' } },
+              { text: { vi: 'Hai khoảng bằng nhau', en: 'Both spans are equal' }, feedback: { vi: 'Khoảng đầu tăng 7 cm còn khoảng sau tăng 8 cm, không bằng nhau.', en: 'The first span is 7 cm and the second is 8 cm, not equal.' } },
+              { text: { vi: 'Không đủ số để tính', en: 'Not enough numbers' }, feedback: { vi: 'Bảng có đủ số đo ngày 3, 6 và 9. Lấy số đo sau trừ số đo trước là tính được.', en: 'The table has Days 3, 6 and 9. Subtract the earlier height from the later one.' } }
             ],
-            explain: { vi: 'Đọc bảng rồi trừ từng khoảng: N3→N6 tăng 11 − 4 = 7 cm, N6→N9 tăng 19 − 11 = 8 cm.', en: 'Subtract each interval on the table: D3→D6 is 7 cm, D6→D9 is 8 cm.' } },
+            explain: { vi: 'Đọc bảng rồi trừ từng khoảng: 11 − 4 = 7 cm, sau đó 19 − 11 = 8 cm. Khoảng sau tăng nhiều hơn.', en: 'Read the table and subtract for each span: 11 − 4 = 7 cm, then 19 − 11 = 8 cm. The later span grew more.' } },
 
           { id: 's3pn-p2', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Một cây đậu khác trồng ngoài nắng: ngày 3 cao 3 cm, ngày 9 cao 16 cm (giả sử). Trong 6 ngày đó, cây cao thêm bao nhiêu xăng-ti-mét?', en: 'Another bean plant in the sun is 3 cm tall on Day 3 and 16 cm on Day 9 (assumed). How many centimetres did it grow in those 6 days?' },
@@ -268,10 +282,10 @@
           { id: 's3pn-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Lan muốn thử xem cây có cần ánh sáng không. Lan để Chậu 1 ngoài nắng và tưới nước, còn Chậu 2 vừa cất tủ tối vừa không tưới nước. Lan làm sai ở đâu?', en: 'Lan wants to test if plants need light. Pot 1 gets sun and water; Pot 2 is in the dark with no water. What is Lan\'s mistake?' },
             options: [
-              { text: { vi: 'Đổi cả nắng lẫn nước cùng lúc', en: 'Changed both light and water' }, correct: true, feedback: { vi: 'Chính xác! Đổi hai điều kiện một lúc sẽ không biết Chậu 2 kém lớn là do thiếu nắng hay thiếu nước.', en: 'Exact! Changing two factors hides whether light or water caused the difference.' } },
-              { text: { vi: 'Quên bỏ thêm nhiều sỏi vào Chậu 1', en: 'Forgot to add extra pebbles to Pot 1' }, feedback: { vi: 'Vấn đề không phải sỏi mà là Lan đã đổi cùng lúc hai điều kiện.', en: 'The issue is changing two conditions at once, not pebbles.' } },
-              { text: { vi: 'Không được tưới nước cho Chậu 1', en: 'Should not water Pot 1 at all' }, feedback: { vi: 'Cả hai chậu đều cần được tưới nước giống nhau khi đang thử ánh sáng.', en: 'Both pots should receive the same water when testing light.' } },
-              { text: { vi: 'Lan làm đúng, đổi nhiều càng rõ', en: 'Lan is right, more changes help' }, feedback: { vi: 'Thí nghiệm công bằng chỉ được đổi đúng một điều kiện.', en: 'A fair test changes only one condition.' } }
+              { text: { vi: 'Đổi cả ánh sáng lẫn nước cùng lúc', en: 'Changed both light and water at once' }, correct: true, feedback: { vi: 'Chính xác! Đổi hai điều kiện một lúc sẽ không biết Chậu 2 kém lớn là do thiếu nắng hay thiếu nước.', en: 'Exact! Changing two factors hides whether light or water caused the difference.' } },
+              { text: { vi: 'Tưới Chậu 1 nhưng lại để ngoài nắng', en: 'Watered Pot 1 but left it in the sun' }, feedback: { vi: 'Chậu 1 đủ nắng, đủ nước là đúng, để làm chậu so sánh.', en: 'Pot 1 with sun and water is right: it is the pot to compare with.' } },
+              { text: { vi: 'Chỉ dùng có hai chậu nên quá ít', en: 'Used only two pots, which is too few' }, feedback: { vi: 'Hai chậu là so được, miễn chỉ khác nhau một điều kiện.', en: 'Two pots are enough if only one condition differs.' } },
+              { text: { vi: 'Lan làm đúng, đổi càng nhiều càng rõ', en: 'Lan is right: more changes, clearer test' }, feedback: { vi: 'Thí nghiệm công bằng chỉ được đổi đúng một điều kiện.', en: 'A fair test changes only one condition.' } }
             ],
             explain: { vi: 'Muốn kiểm tra ánh sáng, hai chậu phải được tưới nước như nhau, chỉ khác nhau ở nắng và tối.', en: 'To test sunlight, both pots need equal water so only light differs.' } },
 
@@ -287,7 +301,7 @@
           { id: 's3pn-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nếu chỉ nhìn hai dòng Chậu B (thiếu nước, có đất) và Chậu D (đủ nước, giấy ướt) trong bảng, con có kết luận được nước hay đất quan trọng hơn không?', en: 'Comparing only Pot B (dry, soil) and Pot D (wet, paper) in the table, can you conclude whether water or soil matters more?' },
             options: [
-              { text: { vi: 'Không, vì khác cả nước lẫn đất', en: 'No, both water and soil differ' }, correct: true, feedback: { vi: 'Đúng! Hai chậu này khác cùng lúc hai điều kiện nên không phải cặp thử công bằng.', en: 'Right! Two conditions differ at once, so they cannot form a fair pair.' } },
+              { text: { vi: 'Không, vì hai chậu khác cả nước lẫn đất', en: 'No, because both water and soil differ' }, correct: true, feedback: { vi: 'Đúng! Hai chậu này khác cùng lúc hai điều kiện nên không phải cặp thử công bằng.', en: 'Right! Two conditions differ at once, so they cannot form a fair pair.' } },
               { text: { vi: 'Có, cứ chậu nào cao hơn là yếu tố đó thắng', en: 'Yes, the taller pot proves its factor wins' }, feedback: { vi: 'Đổi cùng lúc nước và đất thì không tách riêng được tác dụng của từng thứ.', en: 'Changing water and soil together mixes both effects.' } },
               { text: { vi: 'Có, vì cả hai chậu đều đo ở ngày 9', en: 'Yes, because both were measured on Day 9' }, feedback: { vi: 'Đo cùng ngày là đúng, nhưng hai chậu vẫn khác tới hai điều kiện chăm sóc.', en: 'Same measurement day helps, but two growing conditions still differ.' } },
               { text: { vi: 'Không, vì bảng chỉ đọc được mỗi một hàng', en: 'No, tables only let you read one row' }, feedback: { vi: 'Ta so được hai hàng trên bảng miễn là hai chậu chỉ khác đúng một điều kiện.', en: 'You can compare two rows whenever only one condition differs.' } }
@@ -303,7 +317,7 @@
         },
         figure: {
           svg: figApply,
-          alt: { vi: 'Bảng 3 chậu rau cải giả sử: Chậu 1 nắng + đủ ẩm 18 cm; Chậu 2 nắng + ít nước 7 cm; Chậu 3 râm + đủ ẩm 13 cm.', en: 'Assumed 3 mustard pots: Pot 1 sun + moist 18 cm; Pot 2 sun + dry 7 cm; Pot 3 shade + moist 13 cm.' }
+          alt: { vi: 'Bảng 3 chậu rau cải giả sử: Chậu 1 nắng + ẩm 18 cm; Chậu 2 nắng + khô 7 cm; Chậu 3 râm + ẩm 13 cm.', en: 'Assumed 3 mustard pots: Pot 1 sun + moist 18 cm; Pot 2 sun + dry 7 cm; Pot 3 shade + moist 13 cm.' }
         },
         questions: [
           { id: 's3pn-a1', type: 'numeric', kind: 'real-world',
@@ -316,22 +330,22 @@
             explain: { vi: '18 − 7 = 11 (cm).', en: '18 − 7 = 11 cm.' } },
 
           { id: 's3pn-a2', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Muốn biết rau cải cần nắng hay bóng râm, con so hai chậu nào trong bảng trên?', en: 'To test whether mustard greens prefer sun or shade, which two pots do you compare?' },
+            prompt: { vi: 'Muốn biết rau cải cần nắng hay bóng râm, con so hai chậu nào trong bảng trên?', en: 'To find out whether mustard greens need sun or shade, which two pots do you compare?' },
             options: [
               { text: { vi: 'Chậu 1 và Chậu 3', en: 'Pot 1 and Pot 3' }, correct: true, feedback: { vi: 'Đúng! Chậu 1 và Chậu 3 cùng đủ ẩm, chỉ khác nhau ở nắng và râm.', en: 'Right! Pots 1 and 3 are both moist, differing only in sun vs shade.' } },
-              { text: { vi: 'Chậu 1 và Chậu 2 cùng có nắng', en: 'Pot 1 and Pot 2 both have sun' }, feedback: { vi: 'Chậu 1 và 2 cùng có nắng, chỉ khác lượng nước.', en: 'Pots 1 and 2 both have sun; they test water.' } },
-              { text: { vi: 'Chậu 2 và Chậu 3 khác hai thứ', en: 'Pot 2 and Pot 3 differ twice' }, feedback: { vi: 'Chậu 2 và 3 khác cả nắng/râm lẫn lượng nước nên không công bằng.', en: 'Pots 2 and 3 differ in both light and water.' } },
-              { text: { vi: 'Chỉ cần nhìn mỗi Chậu 3 là đủ', en: 'Looking at Pot 3 alone suffices' }, feedback: { vi: 'Muốn so sánh cần ít nhất hai chậu chỉ khác đúng một điều kiện.', en: 'Comparison needs two pots differing in one condition.' } }
+              { text: { vi: 'Chậu 1 và Chậu 2', en: 'Pot 1 and Pot 2' }, feedback: { vi: 'Chậu 1 và 2 cùng có nắng, chỉ khác lượng nước.', en: 'Pots 1 and 2 both have sun; they test water.' } },
+              { text: { vi: 'Chậu 2 và Chậu 3', en: 'Pot 2 and Pot 3' }, feedback: { vi: 'Chậu 2 và 3 khác cả nắng/râm lẫn lượng nước nên không công bằng.', en: 'Pots 2 and 3 differ in both light and water.' } },
+              { text: { vi: 'Chỉ xem Chậu 3', en: 'Pot 3 on its own' }, feedback: { vi: 'Muốn so sánh cần ít nhất hai chậu chỉ khác đúng một điều kiện.', en: 'Comparison needs two pots differing in one condition.' } }
             ],
             explain: { vi: 'Chậu 1 (nắng, đủ ẩm) và Chậu 3 (râm, đủ ẩm) chỉ khác nhau về ánh sáng.', en: 'Pot 1 and Pot 3 share moisture and differ only in sunlight.' } },
 
           { id: 's3pn-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Khi ghi bảng theo dõi cây, vì sao nên ghi thêm màu lá và độ cứng của thân bên cạnh chiều cao?', en: 'When recording plant growth in a table, why note leaf colour and stem strength alongside height?' },
             options: [
-              { text: { vi: 'Tránh nhầm cây vống là cây khoẻ', en: 'Avoid mistaking spindly for healthy' }, correct: true, feedback: { vi: 'Chuẩn! Cây thiếu nắng có thể cao vọt nhưng thân mảnh, lá vàng nên không khoẻ.', en: 'Right! Shade-starved plants can stretch tall yet stay weak and yellow.' } },
-              { text: { vi: 'Vì bảng càng nhiều chữ càng đẹp', en: 'Because tables look nicer with words' }, feedback: { vi: 'Ghi thêm màu lá để đánh giá đúng sức khoẻ cây, không phải để trang trí.', en: 'Leaf colour helps judge plant health, not just decoration.' } },
-              { text: { vi: 'Vì thước kẻ không đo được xăng-ti-mét', en: 'Because rulers cannot measure cm' }, feedback: { vi: 'Thước kẻ đo được chiều cao, nhưng không cho biết lá xanh hay vàng.', en: 'Rulers measure height well, just not leaf colour.' } },
-              { text: { vi: 'Để không cần làm phép trừ nữa', en: 'So you never need to subtract again' }, feedback: { vi: 'Con vẫn cần phép trừ để biết cây cao thêm bao nhiêu cm.', en: 'You still subtract heights to find growth.' } }
+              { text: { vi: 'Để tránh nhầm cây vống là cây khoẻ', en: 'To avoid mistaking spindly for healthy' }, correct: true, feedback: { vi: 'Chuẩn! Cây thiếu nắng có thể cao vọt nhưng thân mảnh, lá vàng nên không khoẻ.', en: 'Right! Shade-starved plants can stretch tall yet stay weak and yellow.' } },
+              { text: { vi: 'Vì lá càng vàng thì cây càng cao', en: 'Because yellow leaves mean a taller plant' }, feedback: { vi: 'Lá vàng cho biết cây yếu, không cho biết cây cao bao nhiêu.', en: 'Yellow leaves show a weak plant, not how tall it is.' } },
+              { text: { vi: 'Vì cây cao nhất luôn có lá xanh nhất', en: 'Because the tallest is always greenest' }, feedback: { vi: 'Chậu C cao nhất mà lá lại vàng nhạt.', en: 'Pot C is the tallest, yet its leaves are pale yellow.' } },
+              { text: { vi: 'Để biết hôm đó đã tưới nước chưa', en: 'To know if it was watered that day' }, feedback: { vi: 'Màu lá và thân cho biết cây khoẻ hay yếu, không cho biết hôm đó đã tưới chưa.', en: 'Leaf colour and stem show if a plant is strong or weak, not if it was watered that day.' } }
             ],
             explain: { vi: 'Số đo chiều cao kết hợp với quan sát màu lá, độ mập của thân mới đánh giá đúng cây khoẻ hay yếu.', en: 'Combining height numbers with leaf colour and stem strength tells if a plant is truly healthy.' } }
         ],
@@ -350,7 +364,7 @@
           { id: 's3pn-r3', front: { vi: 'Muốn biết cây cao thêm bao nhiêu cm từ ngày 3 đến ngày 9, ta làm phép tính gì?', en: 'How do you find how many cm a plant grew from Day 3 to Day 9?' },
             back: { vi: 'Lấy chiều cao ngày 9 trừ đi chiều cao ngày 3.', en: 'Subtract the Day 3 height from the Day 9 height.' } },
           { id: 's3pn-r4', front: { vi: 'Làm thế nào để tìm khoảng 3 ngày cây lớn nhanh nhất trên bảng số liệu?', en: 'How do you find which 3-day span a plant grew fastest from a table?' },
-            back: { vi: 'Tính hiệu chiều cao của từng khoảng (N6 − N3 và N9 − N6) rồi so sánh hai kết quả.', en: 'Subtract heights for each span (D6 − D3 and D9 − D6) and compare the gains.' } },
+            back: { vi: 'Tính hiệu chiều cao của từng khoảng (ngày 6 trừ ngày 3, ngày 9 trừ ngày 6) rồi so sánh hai kết quả.', en: 'Subtract heights for each span (Day 6 minus Day 3, Day 9 minus Day 6) and compare the gains.' } },
           { id: 's3pn-r5', front: { vi: 'Ngoài cột số đo chiều cao (cm), vì sao bảng theo dõi cây nên ghi thêm màu lá và độ mập thân?', en: 'Besides height (cm), why should a plant table also note leaf colour and stem thickness?' },
             back: { vi: 'Để biết cây cao khoẻ thật hay chỉ mảnh yếu, không kết luận sai chỉ từ một con số.', en: 'To tell healthy growth from a weak stem instead of judging by one number alone.' } }
         ]

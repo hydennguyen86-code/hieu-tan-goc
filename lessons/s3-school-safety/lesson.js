@@ -11,23 +11,69 @@
   function term(vi, en, noteVi, noteEn) { return { vi: vi, en: en, note: b(noteVi, noteEn) }; }
   var GREEN = '#15803d', RED = '#dc2626', BLUE = '#1d4ed8', AMBER = '#b45309';
 
+  /** S.t for these cards: Vietnamese 22, English 18, line gap 25 (at least 1.1 x 22). */
+  function T(x, y, vi, en, opts) {
+    return S.t(x, y, vi, en, opts).replace(/(<text class="en"[^>]*?) y="[^"]*" font-size="[^"]*"/, '$1 y="' + (y + 25) + '" font-size="18"');
+  }
+  /** A small child: feet at (x, y); swing = how wide the legs are. */
+  function kid(x, y, shirt, hair, swing) {
+    return '<path d="M' + x + ',' + (y - 22) + ' L' + (x - swing) + ',' + y + ' M' + x + ',' + (y - 22) + ' L' + (x + swing) + ',' + y + '" stroke="#334155" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M' + (x - 5) + ',' + (y - 38) + ' L' + (x - 14) + ',' + (y - 27) + ' M' + (x + 5) + ',' + (y - 38) + ' L' + (x + 14) + ',' + (y - 29) + '" stroke="#fdba74" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="' + (x - 8) + '" y="' + (y - 43) + '" width="16" height="23" rx="5" fill="' + shirt + '"/>' +
+      '<circle cx="' + x + '" cy="' + (y - 53) + '" r="10" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>' +
+      '<path d="M' + (x - 10) + ',' + (y - 54) + ' A10,10 0 0 1 ' + (x + 10) + ',' + (y - 54) + ' Z" fill="' + hair + '"/>';
+  }
+  function askMark(x, y) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="30" fill="#fff" stroke="' + BLUE + '" stroke-width="4"/>' +
+      T(x, y + 14, '?', null, { size: 40, weight: 800, fill: BLUE, anchor: 'middle' });
+  }
+
   /* --- SVG figures (400-wide card, font-size >= 22 for vi) --- */
   function figSchoolMap() {
     var inner =
       '<rect x="12" y="12" width="376" height="278" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>' +
       '<rect x="24" y="24" width="168" height="118" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>' +
       D.spotPin(50, 50, '#d97706') +
-      S.t(108, 96, 'Cầu thang', 'Stairs', { size: 22, weight: 800, fill: AMBER, anchor: 'middle' }) +
+      T(108, 96, 'Cầu thang', 'Stairs', { size: 22, weight: 800, fill: AMBER, anchor: 'middle' }) +
       '<rect x="208" y="24" width="168" height="118" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>' +
       D.spotPin(234, 50, '#2563eb') +
-      S.t(292, 96, 'Lớp học', 'Classroom', { size: 22, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      T(292, 96, 'Lớp học', 'Classroom', { size: 22, weight: 800, fill: BLUE, anchor: 'middle' }) +
       '<rect x="24" y="158" width="168" height="118" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>' +
       D.spotPin(50, 184, '#15803d') +
-      S.t(108, 230, 'Sân chơi', 'Playground', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      T(108, 230, 'Sân chơi', 'Playground', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }) +
       '<rect x="208" y="158" width="168" height="118" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>' +
       D.spotPin(234, 184, '#0284c7') +
-      S.t(292, 230, 'Nhà vệ sinh', 'Restroom', { size: 22, weight: 800, fill: '#0369a1', anchor: 'middle' });
+      T(292, 230, 'Nhà vệ sinh', 'Restroom', { size: 22, weight: 800, fill: '#0369a1', anchor: 'middle' });
     return S.card(inner, 302);
+  }
+
+  /* Hook: crowded stairs, no tick, no cross, no label (must not answer the hook). */
+  function figCrowdedStairs() {
+    var i, d = 'M12,96', kids = '', shirts = ['#2563eb', '#f59e0b', '#16a34a', '#db2777', '#7c3aed', '#0891b2'];
+    for (i = 0; i < 6; i++) d += ' H' + (66 + i * 54) + ' V' + (118 + i * 22);
+    d += ' H388 V244 H12 Z';
+    for (i = 0; i < 12; i++) kids += kid(27 + i * 27, 96 + Math.floor(i / 2) * 22, shirts[(i * 5) % 6], i % 3 ? '#1f2937' : '#78350f', i % 2 ? 9 : 6);   // two on each step: crowded
+    return S.card(
+      '<path d="' + d + '" fill="#cbd5e1" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>' +
+      kids + askMark(330, 60), 256);
+  }
+
+  /* Fire alarm on floor 3: no stairs, no lift in the picture (must not answer the question). */
+  function figFireAlarm() {
+    var inner = '<polygon points="24,48 160,14 296,48" fill="#f87171" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>';
+    for (var f = 3; f >= 1; f--) {
+      var y = 48 + (3 - f) * 66;
+      inner += '<rect x="36" y="' + y + '" width="248" height="66" fill="' + (f === 3 ? '#fef3c7' : '#f1f5f9') + '" stroke="#64748b" stroke-width="3"/>' +
+        T(92, y + 28, 'Tầng ' + f, 'Floor ' + f, { size: 22, weight: 800, fill: '#334155', anchor: 'middle' });
+      for (var k = 0; k < 3; k++) inner += '<rect x="' + (154 + k * 42) + '" y="' + (y + 15) + '" width="32" height="36" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>' +
+        (f === 3 ? '<circle cx="' + (170 + k * 42) + '" cy="' + (y + 32) + '" r="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>' +
+          '<path d="M' + (160 + k * 42) + ',' + (y + 50) + ' A10,9 0 0 1 ' + (180 + k * 42) + ',' + (y + 50) + ' Z" fill="#2563eb"/>' : '');
+    }
+    inner += '<path d="M318,84 Q322,78 322,66 A18,18 0 0 1 358,66 Q358,78 362,84 Z" fill="' + RED + '" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<circle cx="340" cy="90" r="6" fill="#7f1d1d"/>' +
+      '<path d="M310,52 Q304,64 310,76 M370,52 Q376,64 370,76" fill="none" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>' +
+      askMark(340, 170);
+    return S.card(inner, 258);
   }
 
   function figStairsCompare() {
@@ -38,14 +84,14 @@
       '<line x1="42" y1="112" x2="162" y2="54" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>' +
       '<circle cx="102" cy="70" r="10" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>' +
       '<path d="M102,80 L102,100 M102,86 L116,78" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>' +
-      S.t(102, 188, 'Bám tay vịn', 'Hold the rail', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      T(102, 188, 'Bám tay vịn', 'Hold the rail', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }) +
       '<rect x="208" y="14" width="180" height="226" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>' +
       D.noMark(238, 42, 15) +
       '<path d="M230,146 L264,146 L264,124 L298,124 L298,102 L332,102 L332,80 L366,80" fill="none" stroke="#64748b" stroke-width="4"/>' +
       '<line x1="238" y1="112" x2="358" y2="54" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>' +
       '<circle cx="312" cy="60" r="10" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>' +
       '<path d="M304,68 L280,82" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>' +
-      S.t(298, 188, 'Trượt lan can', 'Slide on rail', { size: 22, weight: 800, fill: RED, anchor: 'middle' });
+      T(298, 188, 'Trượt lan can', 'Slide on rail', { size: 22, weight: 800, fill: RED, anchor: 'middle' });
     return S.card(inner, 252);
   }
 
@@ -58,14 +104,14 @@
       '<circle cx="132" cy="84" r="11" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>' +
       '<path d="M132,95 L132,122 M132,104 L116,110" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>' +
       '<circle cx="105" cy="112" r="11" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>' +
-      S.t(102, 180, 'Chơi hoà đồng', 'Play safely', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      T(102, 180, 'Chơi hoà đồng', 'Play safely', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }) +
       '<rect x="208" y="14" width="180" height="220" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>' +
       D.noMark(238, 42, 15) +
       '<circle cx="272" cy="86" r="11" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>' +
       '<path d="M272,97 L278,122 M274,104 L302,100" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
       '<circle cx="328" cy="96" r="11" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>' +
       '<path d="M324,106 L312,128" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>' +
-      S.t(298, 180, 'Không xô đẩy', 'Do not push', { size: 22, weight: 800, fill: RED, anchor: 'middle' });
+      T(298, 180, 'Không xô đẩy', 'Do not push', { size: 22, weight: 800, fill: RED, anchor: 'middle' });
     return S.card(inner, 246);
   }
 
@@ -78,7 +124,7 @@
       '<polygon points="218,76 206,68 206,84" fill="#2563eb"/>' +
       '<circle cx="294" cy="56" r="18" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>' +
       '<path d="M264,116 Q294,82 324,116 Z" fill="#2563eb"/>' +
-      S.t(200, 164, 'Thấy hỏng → Báo thầy cô', 'Broken? Tell a teacher', { size: 22, weight: 800, fill: BLUE, anchor: 'middle' });
+      T(200, 164, 'Thấy hỏng → Báo thầy cô', 'Broken? Tell a teacher', { size: 22, weight: 800, fill: BLUE, anchor: 'middle' });
     return S.card(inner, 238);
   }
 
@@ -91,11 +137,13 @@
       '<path d="M200,58 Q186,82 200,100 Q214,82 200,58 Z" fill="#38bdf8"/>' +
       '<line x1="308" y1="36" x2="308" y2="90" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>' +
       '<path d="M286,90 L330,90 L338,118 L278,118 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>' +
-      S.t(200, 164, 'Bỏ rác · Rửa tay · Giữ sạch', 'Bin trash · Wash · Stay clean', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' });
+      T(200, 164, 'Bỏ rác · Rửa tay · Giữ sạch', 'Bin trash · Wash · Stay clean', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' });
     return S.card(inner, 238);
   }
 
   var ALT_MAP = b('Sơ đồ 4 khu vực cần giữ an toàn và vệ sinh ở trường: cầu thang, lớp học, sân chơi và nhà vệ sinh.', 'School floor plan marking 4 safety and hygiene areas: stairs, classroom, playground, and restroom.');
+  var ALT_CROWD = b('Cầu thang trường đông học sinh giờ ra chơi, có dấu hỏi.', 'Crowded school stairs at recess, with a question mark.');
+  var ALT_ALARM = b('Trường học 3 tầng, các bạn đang ở tầng 3, chuông báo cháy màu đỏ đang reo, có dấu hỏi.', 'A 3-floor school with children on floor 3, a red fire alarm ringing, and a question mark.');
   var ALT_STAIRS = b('So sánh đúng sai trên cầu thang: đi chậm vịn tay có dấu tích xanh, trượt lan can có dấu gạch đỏ.', 'Side-by-side stair comparison: walking slowly with handrail checked green, sliding on railing crossed red.');
   var ALT_YARD = b('So sánh đúng sai trên sân chơi: chơi hoà đồng được đánh dấu xanh, xô đẩy bị gạch đỏ.', 'Playground comparison: playing safely marked green, pushing classmates marked red.');
   var ALT_CLEAN = b('Ba biểu tượng giữ vệ sinh trường lớp: thùng rác, giọt nước rửa tay và chổi quét.', 'Three school hygiene icons: trash bin, handwashing water droplet, and broom.');
@@ -103,7 +151,7 @@
 
   KL.registerLesson({
     id: 's3-school-safety',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: b(
       'Ở cầu thang, sân chơi hay lớp học đều có chỗ dễ ngã. Con biết cách giữ an toàn và sạch sẽ ở trường chưa?',
@@ -142,7 +190,7 @@
           'Khi xuống cầu thang đông người, con nên đi thế nào cho an toàn?',
           'How should you go down crowded stairs safely?'
         ),
-        figure: { svg: figStairsCompare(), alt: ALT_STAIRS },
+        figure: { svg: figCrowdedStairs(), alt: ALT_CROWD },
         options: [
           { text: b('Trượt dọc tay vịn lan can cho nhanh', 'Slide down the railing to go fast') },
           { text: b('Đi chậm từng bậc, bám tay vịn', 'Walk slowly and hold the railing') },
@@ -151,7 +199,7 @@
         answer: 1,
         reveal: b(
           'Cầu thang đông người rất dễ vấp ngã. Đi chậm bên phải, từng bậc một và bám tay vịn giúp con và các bạn đều an toàn.',
-          'Crowded stairs make tripping easy. Walking slowly one step at a time while holding the rail keeps everyone safe.'
+          'Crowded stairs make tripping easy. Walking slowly on the right, one step at a time, while holding the rail keeps everyone safe.'
         )
       },
       explore: {
@@ -181,14 +229,14 @@
               id: 's3ss-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: b('Vì sao không được đùa nghịch hay chồm người ra cửa sổ tầng cao?', 'Why should you never lean out of upper-floor windows?'),
+              prompt: b('Vì sao không được đùa nghịch hay chồm người ra cửa sổ tầng cao?', 'Why should you never play around at upper-floor windows or lean out of them?'),
               options: [
                 { text: b('Dễ mất thăng bằng và rơi ngã', 'Easy to lose balance and fall'), correct: true,
                   feedback: b('Ngã từ tầng cao gây thương tích rất nặng nên luôn đứng cách xa mép cửa sổ.', 'Falling from upper floors causes severe injury, so always stay back.') },
-                { text: b('Sợ làm bẩn khung cửa sổ mới sơn', 'It might smudge freshly painted frames'), correct: false,
-                  feedback: b('Lí do quan trọng nhất là nguy cơ rơi ngã nguy hiểm đến tính mạng.', 'The real reason is the serious danger of falling.') },
-                { text: b('Làm lớp học bị tối đi một chút', 'It makes the classroom a bit darker'), correct: false,
-                  feedback: b('Nguy cơ thật sự là mất thăng bằng và ngã xuống sân trường.', 'The real danger is losing balance and falling down.') }
+                { text: b('Thầy cô nhìn thấy sẽ phạt con', 'The teacher may punish you'), correct: false,
+                  feedback: b('Dù không ai thấy, chồm ra ngoài vẫn có thể ngã.', 'Even if nobody sees, you can still fall.') },
+                { text: b('Gió mạnh dễ làm con bị cảm', 'Strong wind may give you a cold'), correct: false,
+                  feedback: b('Chuyện nguy hiểm nhất không phải bị cảm mà là ngã từ trên cao.', 'The worst danger is not a cold but a fall from high up.') }
               ],
               explain: b('Đứng cách xa mép cửa sổ và lan can tầng cao để tránh mất thăng bằng bị rơi ngã.', 'Stay back from upper-floor windows and balconies so you cannot lose balance and fall.')
             }
@@ -217,7 +265,7 @@
               kind: 'explain',
               prompt: b('Con thấy chiếc ghế gỗ trong lớp bị lung lay, sắp gãy chân. Con làm gì?', 'You notice a wooden classroom chair is wobbly and about to break. What do you do?'),
               options: [
-                { text: b('Cứ ngồi tạm vì sắp hết tiết học rồi', 'Sit on it anyway since class is almost over'), correct: false,
+                { text: b('Cứ ngồi tạm vì sắp hết tiết học rồi', 'Sit on it until class ends'), correct: false,
                   feedback: b('Ghế gãy bất ngờ có thể làm con ngã đập lưng hoặc kẹt tay.', 'A breaking chair can make you fall hard or pinch your fingers.') },
                 { text: b('Đặt gọn sang bên và báo thầy cô', 'Set it aside and tell the teacher'), correct: true,
                   feedback: b('Để riêng chiếc ghế hỏng và báo thầy cô giúp không ai ngồi nhầm bị ngã.', 'Setting it aside and telling the teacher keeps everyone from falling.') },
@@ -231,7 +279,7 @@
       },
       summary: {
         links: [
-          { lesson: 's3-fire-safety', note: { vi: 'Bài Phòng tránh hoả hoạn: thoát bằng cầu thang bộ. Ở trường con cũng làm như vậy, theo thầy cô.', en: 'Fire safety lesson: escape by the stairs. At school you do the same, with your teacher.' } },
+          { lesson: 's3-fire-safety', note: { vi: 'Bài Phòng tránh hoả hoạn: con đã học cách thoát ra khi có cháy. Con nhớ lại để dùng ở trường nhé.', en: 'Fire safety lesson: you learned how to get out in a fire. Remember it for school too.' } },
           { lesson: 's3-home-hygiene', note: { vi: 'Bài Vệ sinh quanh nhà: bỏ rác đúng chỗ, rửa tay. Ở trường con giữ thói quen đó.', en: 'Home hygiene lesson: bin rubbish, wash hands. Keep the same habits at school.' } }
         ],
         figure: { svg: figSchoolMap(), alt: ALT_MAP },
@@ -248,31 +296,31 @@
             id: 's3ss-p1',
             type: 'mcq',
             kind: 'find-error',
-            prompt: b('Minh bảo: "Trượt lan can cầu thang vừa vui vừa xuống sân nhanh hơn." Theo con, bạn nói đúng hay sai?', 'Minh says: "Sliding on the stair rail is fun and faster." Is Minh right or wrong?'),
+            prompt: b('Minh bảo: "Mình bám tay vịn rồi nên chạy xuống cầu thang cũng không sao." Minh quên điều gì?', 'Minh says: "I hold the rail, so running down the stairs is fine." What did Minh forget?'),
             options: [
-              { text: b('Đúng nếu chỉ trượt một tầng thấp thôi', 'Right if it is only one floor high'), correct: false,
-                feedback: b('Dù chỉ một tầng, ngã từ lan can xuống bậc đá vẫn rất nguy hiểm.', 'Even a one-floor fall onto stone steps is very dangerous.') },
-              { text: b('Sai vì rất dễ mất thăng bằng ngã nặng', 'Wrong, you can easily lose balance'), correct: true,
-                feedback: b('Lan can trơn và hẹp, trượt lên đó rất dễ lộn ngược ngã xuống cầu thang.', 'Railings are narrow and slick, making severe falls very likely.') },
-              { text: b('Đúng khi cầu thang không có bạn nào đi', 'Right when no other students are around'), correct: false,
-                feedback: b('Dù cầu thang vắng, người trượt vẫn có thể tự trượt tay và ngã nặng.', 'Even on empty stairs, you can still slip and get badly hurt.') }
+              { text: b('Phải chạy sát tường thì mới không ngã', 'You must run close to the wall to be safe'), correct: false,
+                feedback: b('Chạy sát tường vẫn có thể hụt bậc. Con đi chậm từng bậc nhé.', 'Even by the wall you can miss a step. Walk one step at a time.') },
+              { text: b('Chạy nhanh dễ hụt bậc, vịn không kịp', 'If you run, you can miss a step and lose grip'), correct: true,
+                feedback: b('Tay vịn chỉ giúp khi con đi chậm. Chạy nhanh thì tay dễ tuột.', 'The rail helps only when you walk slowly. If you run, your hand slips off.') },
+              { text: b('Chỉ nên chạy khi cầu thang vắng người', 'You should only run when the stairs are empty'), correct: false,
+                feedback: b('Cầu thang vắng, người chạy vẫn tự ngã được.', 'Even on empty stairs, a runner can fall.') }
             ],
-            explain: b('Không bao giờ trượt trên lan can cầu thang; hãy đi chậm từng bậc và vịn tay.', 'Never slide on stair railings; walk slowly step by step holding the rail.')
+            explain: b('Trên cầu thang, con vừa bám tay vịn vừa đi chậm từng bậc.', 'On stairs, hold the rail and also walk slowly, one step at a time.')
           },
           {
             id: 's3ss-p2',
             type: 'mcq',
             kind: 'find-error',
-            prompt: b('Hùng vừa đẩy vai bạn ngã xuống sân vừa cười bảo: "Mình chỉ đùa thôi." Việc làm này sai ở đâu?', 'Hung shoves a friend down and laughs: "Just joking." Why is this wrong?'),
+            prompt: b('Nam vừa ngồi xuống thì Hùng kéo ghế ra sau, cười bảo: "Đùa thôi mà." Lí do chính khiến việc này sai là gì?', 'As Nam sits down, Hung pulls the chair away and laughs: "Just joking." What is the main reason this is wrong?'),
             options: [
-              { text: b('Xô đẩy dễ gây trầy xước hoặc chấn thương', 'Shoving can cause scrapes or injuries'), correct: true,
-                feedback: b('Trò đùa xô đẩy làm bạn mất đà, dễ đập đầu hoặc chống tay gãy xương.', 'Shoving makes friends fall hard and risk head or wrist injuries.') },
-              { text: b('Làm áo đồng phục của bạn bị dính chút bụi', 'It gets a little dust on the uniform'), correct: false,
-                feedback: b('Điều đáng lo nhất không phải bẩn áo mà là bạn có thể bị thương nặng.', 'The biggest worry is injury, not just dusty clothes.') },
-              { text: b('Chỉ sai khi đẩy bạn ngay gần bồn hoa', 'Only wrong near the flower beds'), correct: false,
-                feedback: b('Xô đẩy ở bất kỳ đâu trên sân trường đều nguy hiểm và không nên làm.', 'Pushing anywhere on the school grounds is unsafe.') }
+              { text: b('Bạn ngã bất ngờ, dễ đau lưng, đau đầu', 'A sudden fall can hurt his back or head'), correct: true,
+                feedback: b('Bạn không kịp chống tay nên ngã rất đau.', 'He has no time to catch himself, so the fall hurts.') },
+              { text: b('Nam sẽ giận và không chơi với Hùng nữa', 'Nam may get angry and stop playing with him'), correct: false,
+                feedback: b('Bạn giận thì còn làm lành được. Bạn ngã bị thương mới đáng lo nhất.', 'Friends can make up again. A friend getting hurt is the biggest worry.') },
+              { text: b('Kéo ghế mạnh sẽ làm xước sàn lớp học', 'Dragging the chair scratches the floor'), correct: false,
+                feedback: b('Sàn xước không đáng lo bằng bạn bị thương.', 'A scratched floor matters less than a hurt friend.') }
             ],
-            explain: b('Không chơi trò xô đẩy hay kéo ngã bạn vì rất dễ gây thương tích.', 'Never push or trip classmates, even as a joke, because it causes real injuries.')
+            explain: b('Không đùa kiểu làm bạn ngã, dù chỉ là kéo ghế.', 'Never play jokes that make a friend fall, even just moving a chair.')
           },
           {
             id: 's3ss-p3',
@@ -295,12 +343,12 @@
             kind: 'explain',
             prompt: b('Trong giờ trực nhật lớp, việc nào giúp lớp học vừa sạch vừa an toàn?', 'During classroom duty, which habit keeps the room clean and safe?'),
             options: [
-              { text: b('Quét rác vào gầm bàn cuối lớp cho khuất', 'Sweep trash under the back desks out of sight'), correct: false,
+              { text: b('Quét rác vào gầm bàn cuối lớp cho khuất', 'Sweep trash under the back desks'), correct: false,
                 feedback: b('Quét giấu rác làm lớp vẫn bẩn và thu hút kiến, gián.', 'Hiding trash leaves the room dirty and attracts ants and roaches.') },
               { text: b('Quét gọn, bỏ rác đúng thùng, xếp bàn ngay ngắn', 'Sweep, bin trash, and tidy desks'), correct: true,
                 feedback: b('Lớp gọn gàng giúp lối đi thông thoáng, không vấp ngã và sạch đẹp.', 'A tidy room keeps walkways clear and prevents tripping.') },
-              { text: b('Trèo lên bàn cao để lau quạt trần đang quay', 'Climb on desks to wipe a spinning ceiling fan'), correct: false,
-                feedback: b('Tuyệt đối không trèo cao hay chạm vào quạt điện, việc đó do người lớn làm.', 'Never climb high or touch fans; leave that to adults.') }
+              { text: b('Trèo lên bàn để lau cửa kính trên cao', 'Climb on a desk to wipe high windows'), correct: false,
+                feedback: b('Trèo cao dễ ngã. Việc đó để người lớn làm.', 'Climbing high can make you fall. Leave that to adults.') }
             ],
             explain: b('Trực nhật an toàn là làm việc vừa sức như quét lớp, bỏ rác đúng thùng, xếp bàn ghế gọn.', 'Safe classroom chores match your age: sweeping, binning trash, and tidying desks.')
           },
@@ -308,16 +356,16 @@
             id: 's3ss-p5',
             type: 'mcq',
             kind: 'explain',
-            prompt: b('Sau khi đi nhà vệ sinh ở trường, thứ tự việc nên làm là gì?', 'After using the school restroom, what is the right order of actions?'),
+            prompt: b('Đi vệ sinh xong, vì sao nên xả nước trước rồi mới rửa tay?', 'After using the toilet, why should you flush first and then wash your hands?'),
             options: [
-              { text: b('Xả nước → Rửa tay xà phòng → Lau khô', 'Flush -> Wash with soap -> Dry hands'), correct: true,
-                feedback: b('Làm đủ ba bước giúp nhà vệ sinh sạch và tay con không còn vi khuẩn.', 'Doing all three steps keeps the restroom clean and hands germ-free.') },
-              { text: b('Chạy thẳng về lớp cho kịp giờ vào học', 'Run straight back to class right away'), correct: false,
-                feedback: b('Quên xả nước và rửa tay vừa mất vệ sinh vừa dễ gây đau bụng.', 'Skipping flushing and handwashing spreads germs and stomach bugs.') },
-              { text: b('Chỉ rửa qua đầu ngón tay bằng nước lạnh', 'Only rinse fingertips with plain water'), correct: false,
-                feedback: b('Rửa tay cần có xà phòng và chà kỹ mới sạch vi khuẩn.', 'Hands need soap and thorough rubbing to remove germs.') }
+              { text: b('Nút xả có vi khuẩn, chạm xong mới rửa', 'The flush button has germs, so wash after'), correct: true,
+                feedback: b('Rửa tay sau cùng thì tay mới sạch khi ra ngoài.', 'Washing last means your hands are clean when you leave.') },
+              { text: b('Rửa tay trước thì bồn không còn nước xả', 'Washing first leaves no water to flush'), correct: false,
+                feedback: b('Con rửa tay không làm bồn hết nước xả.', 'Washing your hands does not use up the flush water.') },
+              { text: b('Thứ tự nào cũng sạch, miễn là làm đủ', 'Any order is clean if you do both'), correct: false,
+                feedback: b('Rửa tay rồi mới bấm nút xả thì tay lại dính bẩn.', 'If you wash and then press the button, your hands get dirty again.') }
             ],
-            explain: b('Luôn xả nước, rửa tay bằng xà phòng và lau khô sau khi đi vệ sinh ở trường.', 'Always flush, wash hands with soap, and dry them after using the school restroom.')
+            explain: b('Xả nước, rồi rửa tay bằng xà phòng, rồi lau khô.', 'Flush, then wash with soap, then dry.')
           },
           {
             id: 's3ss-p6',
@@ -325,12 +373,12 @@
             kind: 'what-if',
             prompt: b('Sân trường vừa mưa xong còn đọng nhiều vũng nước trơn. Nếu các bạn vẫn chạy đuổi nhau thì sao?', 'After rain, the schoolyard has slippery puddles. What happens if kids still play tag?'),
             options: [
-              { text: b('Chạy nhanh hơn vì mặt sân bớt ma sát', 'They run faster with less friction'), correct: false,
-                feedback: b('Ít ma sát làm giày mất bám nên càng dễ trượt ngã mạnh hơn.', 'Less grip makes shoes slip and causes hard falls.') },
-              { text: b('Dễ trượt chân ngã và làm ướt bẩn quần áo', 'Easy to slip, fall, and get hurt'), correct: true,
+              { text: b('Chạy nhanh hơn vì mặt sân trơn láng hơn', 'They run faster because the yard is smooth'), correct: false,
+                feedback: b('Sân trơn thì giày không bám được, càng dễ trượt ngã.', 'On a slick yard shoes cannot grip, so falls are more likely.') },
+              { text: b('Dễ trượt chân ngã và làm ướt bẩn quần áo', 'They may slip, fall and get wet and dirty'), correct: true,
                 feedback: b('Khi sân ướt, con nên đi bộ cẩn thận ở chỗ khô và chơi trò nhẹ nhàng.', 'When the yard is wet, walk carefully on dry areas and play calm games.') },
-              { text: b('Nước văng lên giúp sân nhanh khô hơn nhiều', 'Splashing water helps the yard dry much faster'), correct: false,
-                feedback: b('Chạy trên sân trơn rất dễ trượt ngã trầy gối hoặc đập đầu.', 'Running on wet ground easily causes scraped knees or head bumps.') }
+              { text: b('Không sao, vì giày thể thao bám sân rất chắc', 'Nothing, because sports shoes grip very well'), correct: false,
+                feedback: b('Giày nào cũng có thể trượt trên sân ướt. Con đừng chạy đuổi ở đó.', 'Any shoes can slip on a wet yard. Do not play tag there.') }
             ],
             explain: b('Tránh chạy nhảy trên sân ướt trơn để phòng trượt ngã chấn thương.', 'Avoid running on wet, slippery schoolyards to prevent falls and injuries.')
           }
@@ -346,16 +394,16 @@
             id: 's3ss-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: b('Con thấy hành lang trước cửa lớp bị đổ đầy nước từ bình uống nước. Con nên làm gì ngay?', 'Water spilled from the dispenser all over the hallway outside class. What should you do first?'),
+            prompt: b('Hành lang đổ đầy nước. Một nhóm em lớp 1 đang chạy tới. Con làm gì trước tiên?', 'Water is all over the hallway. A group of first graders is running towards it. What do you do first?'),
             options: [
-              { text: b('Bước qua luôn vì mình đi giày không sợ trơn', 'Step right over since your shoes have grip'), correct: false,
-                feedback: b('Các bạn đi sau không để ý vẫn có thể trượt ngã rất đau.', 'Classmates coming behind may not see it and slip hard.') },
-              { text: b('Nhắc bạn tránh và báo thầy cô hoặc cô lao công', 'Warn friends and tell a teacher or cleaner'), correct: true,
-                feedback: b('Báo ngay giúp sàn được lau khô kịp thời, không ai bị trượt chân.', 'Reporting right away gets the floor dried so nobody slips.') },
-              { text: b('Lấy vở nháp trải lên mặt nước cho hết trơn', 'Spread notebook pages over the puddle'), correct: false,
-                feedback: b('Giấy ướt dính xuống sàn còn làm mặt sàn trơn trượt hơn nữa.', 'Wet paper makes the floor even more slippery.') }
+              { text: b('Chạy sang phòng bên để tìm thầy cô trước', 'Run to the room next door to find a teacher'), correct: false,
+                feedback: b('Báo thầy cô là cần, nhưng các em sắp tới nơi. Con gọi các em dừng trước.', 'Telling a teacher matters, but they are almost there. Call them to stop first.') },
+              { text: b('Đứng chỗ khô, gọi các em dừng lại ngay', 'Stand on a dry spot and call them to stop'), correct: true,
+                feedback: b('Các em dừng lại rồi, con báo thầy cô để lau khô sàn.', 'Once they stop, tell a teacher so the floor gets dried.') },
+              { text: b('Tự lấy giẻ lau hết nước trên sàn ngay', 'Grab a cloth and mop it all up yourself'), correct: false,
+                feedback: b('Bước vào vũng nước, con cũng dễ trượt ngã.', 'Stepping into the water, you could slip too.') }
             ],
-            explain: b('Khi thấy sàn ướt trơn ở trường, hãy nhắc bạn tránh và báo thầy cô hoặc cô lao công lau khô.', 'When a school floor is wet, warn classmates and tell a teacher or cleaner right away.')
+            explain: b('Ngăn người sắp gặp nguy trước, rồi báo người lớn.', 'First stop anyone about to get hurt, then tell an adult.')
           },
           {
             id: 's3ss-a2',
@@ -365,7 +413,7 @@
             options: [
               { text: b('Tránh xa, nhắc bạn không chạm và báo thầy cô', 'Stay away, warn friends, tell teacher'), correct: true,
                 feedback: b('Điện rất nguy hiểm; tuyệt đối không tự chạm mà phải báo người lớn ngay.', 'Electricity is dangerous; never touch it and report to an adult right away.') },
-              { text: b('Lấy băng dính giấy dán tạm lên chỗ nứt đó', 'Put paper tape over the crack temporarily'), correct: false,
+              { text: b('Lấy băng dính giấy dán tạm lên chỗ nứt đó', 'Tape over the cracked cover'), correct: false,
                 feedback: b('Chạm gần ổ điện hở có thể bị điện giật rất nguy hiểm.', 'Going near an exposed outlet risks a dangerous electric shock.') },
               { text: b('Đợi đến cuối buổi chiều mới nói với bạn lớp trưởng', 'Wait until afternoon dismissal to tell a monitor'), correct: false,
                 feedback: b('Đợi lâu dễ có bạn vô tình chạm vào ổ điện hỏng ngay trong giờ học.', 'Waiting gives someone a chance to accidentally touch the broken outlet.') }
@@ -388,12 +436,12 @@
             explain: b('Luôn bỏ rác vào thùng còn chỗ trống để giữ sân trường sạch sẽ, văn minh.', 'Always place litter inside a bin with space to keep the schoolyard clean.')
           },
           { id: 's3ss-a-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: figSchoolMap(), alt: ALT_MAP },
+            figure: { svg: figFireAlarm(), alt: ALT_ALARM },
             prompt: { vi: 'Ở bài Phòng tránh hoả hoạn, con đã học lối thoát khi có cháy. Lớp con ở tầng 3, chuông báo cháy reo. Con xuống bằng lối nào?', en: 'In the fire safety lesson, you learned how to escape a fire. Your class is on floor 3 and the fire alarm rings. How do you go down?' },
             options: [
               { text: { vi: 'Cầu thang bộ, đi theo hàng và theo cô', en: 'The stairs, in line, following your teacher' }, feedback: { vi: 'Đúng. Khi cháy, thang máy có thể mất điện. Đi cầu thang bộ theo hàng là an toàn nhất.', en: 'Right. In a fire the lift can lose power. Walking down the stairs in line is safest.' }, correct: true },
-              { text: { vi: 'Thang máy cho nhanh hơn', en: 'The lift, because it is faster' }, feedback: { vi: 'Khi cháy, thang máy có thể dừng giữa chừng và đầy khói. Không đi thang máy.', en: 'In a fire a lift can stop halfway and fill with smoke. Never take the lift.' } },
-              { text: { vi: 'Ở lại lớp, trốn dưới gầm bàn', en: 'Stay in class under a desk' }, feedback: { vi: 'Trốn trong lớp thì khói tràn vào rất khó thoát. Phải theo cô ra ngoài.', en: 'Hiding in class traps you as smoke comes in. Follow your teacher outside.' } }
+              { text: { vi: 'Thang máy, vì xuống sân nhanh hơn', en: 'The lift, because it goes down faster' }, feedback: { vi: 'Khi cháy, thang máy có thể dừng giữa chừng và đầy khói. Không đi thang máy.', en: 'In a fire a lift can stop halfway and fill with smoke. Never take the lift.' } },
+              { text: { vi: 'Ở lại trong lớp, trốn dưới gầm bàn học', en: 'Stay in the classroom and hide under a desk' }, feedback: { vi: 'Trốn trong lớp thì khói tràn vào rất khó thoát. Phải theo cô ra ngoài.', en: 'Hiding in class traps you as smoke comes in. Follow your teacher outside.' } }
             ],
             explain: { vi: 'Khi có cháy: theo thầy cô, đi cầu thang bộ ra nơi an toàn, không dùng thang máy.', en: 'In a fire: follow your teacher down the stairs to a safe place, never the lift.' } },
           {
@@ -424,7 +472,7 @@
             back: b('Không tự sửa, đứng tránh xa, nhắc bạn và báo ngay thầy cô.', 'Do not fix it yourself; stay back, warn friends, and tell a teacher.') },
           { id: 's3ss-r4', front: b('Gặp sàn hành lang bị ướt nước con làm gì?', 'What should you do when a hallway floor is wet?'),
             back: b('Đi tránh chỗ ướt, nhắc bạn cẩn thận và báo thầy cô hoặc cô lao công lau khô.', 'Avoid the puddle, warn friends, and tell a teacher or cleaner.') },
-          { id: 's3ss-r5', front: b('Làm sao giữ nhà vệ sinh ở trường luôn sạch sẽ?', 'How do we keep school restrooms clean?'),
+          { id: 's3ss-r5', front: b('Đi vệ sinh ở trường xong, con làm gì trước khi ra ngoài?', 'What do you do before leaving the school restroom?'),
             back: b('Xả nước sau khi dùng, không té nước ra sàn, bỏ giấy đúng thùng và rửa tay xà phòng.', 'Flush after use, keep the floor dry, bin paper properly, and wash with soap.') },
           { id: 's3ss-r6', front: b('Ở lớp học tầng cao cần nhớ quy tắc an toàn nào?', 'What safety rule matters in upper-floor classrooms?'),
             back: b('Không leo lên bàn ghế sát cửa sổ và không chồm người ra ngoài lan can.', 'Never climb furniture near windows or lean over balconies.') }
