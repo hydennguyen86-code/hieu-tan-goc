@@ -53,16 +53,20 @@
   };
 
   function addBiText(S, svg, x, y, vi, en, opts) {
-    var base = {
-      x: x,
-      y: y,
-      'text-anchor': (opts && opts.anchor) || 'middle',
-      'font-size': (opts && opts.size) || 18,
-      'font-weight': (opts && opts.weight) || 700,
-      fill: (opts && opts.fill) || '#0f172a'
-    };
-    svg.appendChild(S.el('text', Object.assign({}, base, { class: 'vi', text: vi })));
-    svg.appendChild(S.el('text', Object.assign({}, base, { class: 'en', text: en })));
+    var fs = (opts && opts.size) || 21;
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    var anchor = (opts && opts.anchor) || 'middle';
+    var weight = (opts && opts.weight) || 700;
+    var fill = (opts && opts.fill) || '#0f172a';
+    var g = S.el('g', { class: 'bi-svg' });
+    g.appendChild(S.el('text', {
+      x: x, y: y, 'text-anchor': anchor, 'font-size': fs, 'font-weight': weight, fill: fill, class: 'vi', text: vi
+    }));
+    g.appendChild(S.el('text', {
+      x: x, y: y + gap, 'text-anchor': anchor, 'font-size': enFs, 'font-weight': 600, fill: fill, opacity: '0.86', class: 'en', text: en
+    }));
+    svg.appendChild(g);
   }
 
   function treeRingWidget(host, ctx) {
@@ -85,6 +89,7 @@
         state.unlocked = true;
         state.selectedYear = yr;
         state.visited[String(yr)] = true;
+        slider.value = String(yr);   // the slider follows the year shown in the picture
         status.appendChild(ui.bi({
           vi: 'Chính xác! Đếm ngược 6 vòng từ năm 2026 (2026, 2025, 2024, 2023, 2022, 2021) ra năm đầu là 2021. Đã mở khóa bề rộng từng vòng!',
           en: 'Correct! Counting 6 rings back from 2026 (2026 down to 2021) gives 2021 as the first ring. Ring widths are now unlocked!'
@@ -126,16 +131,16 @@
 
       ui.clear(svgWrap);
       var svg = S.el('svg', {
-        viewBox: '0 0 400 296',
+        viewBox: '0 0 400 326',
         role: 'group',
         'aria-label': 'Mặt cắt thân cây 6 vòng gỗ (2021–2026) và biểu đồ lượng mưa giả định / 6-ring tree cross-section and assumed rainfall chart'
       });
-      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 392, height: 288, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 392, height: 318, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
 
       /* Left: Cross-section scaled cleanly into x=12..174 */
-      var cx = 92, cy = 122, visScale = 0.7;
+      var cx = 92, cy = 124, visScale = 0.7;
       var outerMost = Math.round(radii[radii.length - 1].outerR * visScale * 10) / 10;
-      svg.appendChild(S.el('circle', { cx: cx, cy: cy, r: outerMost + 7, fill: '#5c3a21', stroke: '#3f2412', 'stroke-width': 2.5 }));
+      svg.appendChild(S.el('circle', { cx: cx, cy: cy, r: outerMost + 7, fill: '#5c3a21', stroke: '#3f2412', 'stroke-width': 2.5, 'data-part': 'bark' }));
       for (var i = radii.length - 1; i >= 0; i--) {
         var rg = radii[i];
         var isSel = rg.year === state.selectedYear;
@@ -145,23 +150,24 @@
           cx: cx, cy: cy, r: Math.round(rg.outerR * visScale * 10) / 10,
           fill: fill,
           stroke: isSel ? '#b45309' : '#78350f',
-          'stroke-width': isSel ? 3 : 1.6
+          'stroke-width': isSel ? 3 : 1.6,
+          'data-ring-year': String(rg.year)
         }));
       }
-      svg.appendChild(S.el('circle', { cx: cx, cy: cy, r: Math.round(PITH_R * visScale * 10) / 10, fill: '#92400e' }));
+      svg.appendChild(S.el('circle', { cx: cx, cy: cy, r: Math.round(PITH_R * visScale * 10) / 10, fill: '#92400e', 'data-part': 'pith' }));
 
-      svg.appendChild(S.el('rect', { x: 12, y: 236, width: 162, height: 44, rx: 8, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.5 }));
+      svg.appendChild(S.el('rect', { x: 12, y: 236, width: 162, height: 74, rx: 8, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 1.5 }));
       if (state.unlocked) {
-        addBiText(S, svg, 93, 265, active.year + ': ' + active.widthMm + ' mm', active.year + ': ' + active.widthMm + ' mm', { size: 21, fill: '#0f172a' });
+        addBiText(S, svg, 93, 266, active.year + ': ' + active.widthMm + ' mm', active.year + ': ' + active.widthMm + ' mm', { size: 21, fill: '#0f172a' });
       } else {
-        addBiText(S, svg, 93, 265, active.year + ': ? mm', active.year + ': ? mm', { size: 21, fill: '#b45309' });
+        addBiText(S, svg, 93, 266, active.year + ': ? mm', active.year + ': ? mm', { size: 21, fill: '#b45309' });
       }
 
       /* Right: Rainfall bar chart */
-      svg.appendChild(S.el('rect', { x: 184, y: 14, width: 204, height: 268, rx: 12, fill: '#ffffff', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
-      addBiText(S, svg, 286, 42, 'Mưa (giả định)', 'Rain (assumed)', { size: 21, fill: '#0f172a' });
+      svg.appendChild(S.el('rect', { x: 184, y: 14, width: 204, height: 298, rx: 12, fill: '#ffffff', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+      addBiText(S, svg, 286, 38, 'Mưa (giả định)', 'Rain (assumed)', { size: 21, fill: '#0f172a' });
 
-      var baseY = 218, maxH = 128;
+      var baseY = 222, maxH = 114;
       svg.appendChild(S.el('line', { x1: 192, y1: baseY, x2: 380, y2: baseY, stroke: '#94a3b8', 'stroke-width': 2 }));
       RINGS.forEach(function (r, idx) {
         var bx = 194 + idx * 31;
@@ -170,16 +176,16 @@
         var isSel = r.year === state.selectedYear;
         var barFill = isSel ? '#d97706' : (state.unlocked && r.year === DROUGHT_YEAR ? '#dc2626' : '#0284c7');
         svg.appendChild(S.el('rect', { x: bx, y: by, width: 22, height: bh, rx: 4, fill: barFill }));
-        svg.appendChild(S.el('text', { x: bx + 11, y: baseY + 24, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700, fill: '#334155', text: String(r.year).slice(2) }));
+        svg.appendChild(S.el('text', { x: bx + 11, y: baseY + 22, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700, fill: '#334155', text: String(r.year).slice(2) }));
         if (state.unlocked) {
           svg.appendChild(S.el('text', { x: bx + 11, y: by - 6, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700, fill: '#0f172a', text: String(r.widthMm) }));
         }
       });
 
       if (state.unlocked) {
-        addBiText(S, svg, 286, 270, 'Số trên: mm', 'Top: ring mm', { size: 21, fill: '#475569' });
+        addBiText(S, svg, 286, 276, 'Số trên: mm', 'Top: ring mm', { size: 21, fill: '#475569' });
       } else {
-        addBiText(S, svg, 286, 270, 'Đoán năm đầu', 'Predict year', { size: 21, fill: '#475569' });
+        addBiText(S, svg, 286, 276, 'Đoán năm đầu', 'Predict year', { size: 21, fill: '#475569' });
       }
 
       svgWrap.appendChild(svg);

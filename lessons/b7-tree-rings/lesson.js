@@ -6,10 +6,27 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
   var INK = '#1e293b', PAPER = '#f8fafc', SLATE = '#475569';
   var GREEN = '#15803d', BLUE = '#2563eb', AMBER = '#b45309', RED = '#dc2626';
 
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function T(x, y, vi, en, opt) {
+    opt = opt || {};
+    var fs = opt.size || 21;
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    var w = opt.weight || 700;
+    var fill = opt.fill || INK;
+    var enFill = opt.enFill || fill;
+    var anchor = opt.anchor || 'middle';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + enFill + '" opacity="0.86">' + esc(en) + '</text>' +
+      '</g>';
+  }
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
   function svgWrap(w, h, body, bg) {
@@ -17,122 +34,166 @@
       '<rect width="' + w + '" height="' + h + '" rx="14" fill="' + (bg || PAPER) + '"/>' + body + '</svg>';
   }
 
-  /* Hook (Luật 61, 73, 76): Sổ ghi chú bên trái + mặt cắt gốc cây bên phải */
+  /* ---- Drawing parts (no text inside, so they may be scaled) ---- */
+  function at(x, y, s, inner, role) {
+    return '<g' + (role ? ' data-role="' + role + '"' : '') + ' transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' + inner + '</g>';
+  }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  /* Cross-section of a trunk, centre (x, y), radius 40 at s = 1: bark, rings of a light and a dark band each, pith. */
+  function disc(x, y, s, rings) {
+    var g = '<circle r="40" fill="#5c3a21"/>', n = rings || 3, step = 32 / n;
+    for (var i = n; i > 0; i--) g += '<circle data-ring="1" r="' + r1(4 + step * i) + '" fill="#b7793f"/><circle r="' + r1(4 + step * i - step * 0.3) + '" fill="#f3d5a5"/>';
+    return at(x, y, s, g + '<circle r="4" fill="#92400e"/>', 'disc');
+  }
+  /* Living tree, (x, y) = foot of the trunk, about 100 units tall; tape = measuring tape round the trunk. */
+  function tree(x, y, s, tape) {
+    return at(x, y, s, '<path d="M-11 0 Q-8 -28 -8 -52 H8 Q8 -28 11 0 Z" fill="#8b5a2b" stroke="#5c3a21" stroke-width="1.6"/>' +
+      '<circle cx="-20" cy="-62" r="18" fill="#16a34a"/><circle cx="20" cy="-62" r="18" fill="#16a34a"/><circle cx="0" cy="-78" r="22" fill="#22c55e"/>' +
+      (tape ? '<path d="M-11.5 -22 Q0 -15 11.5 -22 V-30 Q0 -23 -11.5 -30 Z" fill="#fde047" stroke="#a16207" stroke-width="1.4"/><path d="M-6 -26.5 V-23 M0 -25 V-21 M6 -26.5 V-23" stroke="#1e293b" stroke-width="1.2"/>' : ''), 'tree');
+  }
+
+  /* Hook (viewBox 400×314, Luật 91): mặt cắt gốc cây 6 vòng đúng tỉ lệ bề rộng [5,6,2,5,6,5] */
   function figHook() {
+    var widths = [5, 6, 2, 5, 6, 5];
+    var scale = 2.5, pith = 10, r = pith, radii = [];
+    for (var i = 0; i < widths.length; i++) {
+      r = Math.round((r + widths[i] * scale) * 10) / 10;
+      radii.push(r);
+    }
+    var cx = 200, cy = 154;
     var s = [
-      '<rect x="18" y="24" width="262" height="218" rx="12" fill="#ffffff" stroke="' + AMBER + '" stroke-width="2.2"/>',
-      '<rect x="18" y="24" width="262" height="48" rx="10" fill="#fef3c7"/>',
-      T(149, 48, 'Gốc cây sau bão', 'Storm-felled stump', { size: 18, weight: 800, fill: AMBER }),
-      T(149, 108, 'Nhiều vòng đồng tâm', 'Concentric rings', { size: 18, weight: 700, fill: INK }),
-      T(149, 158, 'Có 1 vòng rất hẹp', 'One narrow ring', { size: 18, weight: 800, fill: RED }),
-      T(149, 208, 'Ghi lại điều gì?', 'What is recorded?', { size: 18, weight: 700, fill: SLATE }),
-      '<circle cx="424" cy="133" r="94" fill="#5c3a21"/>',
-      '<circle cx="424" cy="133" r="82" fill="#f3d5a5" stroke="#78350f" stroke-width="2"/>',
-      '<circle cx="424" cy="133" r="65" fill="#e6bd82" stroke="#78350f" stroke-width="2"/>',
-      '<circle cx="424" cy="133" r="50" fill="#f3d5a5" stroke="#78350f" stroke-width="2"/>',
-      '<circle cx="424" cy="133" r="41" fill="#fecaca" stroke="' + RED + '" stroke-width="2.6"/>',
-      '<circle cx="424" cy="133" r="27" fill="#e6bd82" stroke="#78350f" stroke-width="2"/>',
-      '<circle cx="424" cy="133" r="12" fill="#92400e"/>'
+      T(200, 26, 'Gốc cây sau bão', 'Storm-felled stump', { size: 21, weight: 800, fill: AMBER }),
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (radii[radii.length - 1] + 8) + '" fill="#5c3a21" data-part="bark"/>'
     ];
-    return svgWrap(560, 266, s.join(''));
+    for (var j = radii.length - 1; j >= 0; j--) {
+      var isNarrow = j === 2;
+      var fill = isNarrow ? '#fecaca' : (j % 2 === 0 ? '#f3d5a5' : '#e6bd82');
+      var stroke = isNarrow ? RED : '#78350f';
+      var sw = isNarrow ? '2.6' : '1.8';
+      s.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + radii[j] + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '" data-ring-idx="' + j + '"/>');
+    }
+    s.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + pith + '" fill="#92400e" data-part="pith"/>');
+    s.push(T(200, 272, '1 vòng hẹp ghi lại điều gì?', 'What does a narrow ring show?', { size: 21, weight: 700, fill: RED }));
+    return svgWrap(400, 314, s.join(''));
   }
 
-  /* Why 1 (Luật 52, 61, 73, 77): viewBox 400, chữ >= 21, ngắn gọn không tràn ô */
+  /* Why 1 (viewBox 400×300): a slice of the trunk from the pith to the bark. Each ring = light band + dark band;
+   * the thin green layer under the bark is the lateral meristem. */
+  var SLICE = { cx: 26, cy: 118, half: 9, pith: 22, rings: 3, light: 64, dark: 28, meristem: 9, bark: 26 };
   function figWhyMeristem() {
-    var s = [
-      T(200, 26, 'Mô phân sinh bên tạo gỗ mới', 'Lateral meristem adds wood', { size: 21, weight: 800, fill: INK }),
-      '<rect x="12" y="68" width="72" height="84" rx="8" fill="#92400e"/>',
-      '<rect x="88" y="68" width="88" height="84" rx="6" fill="#e6bd82" stroke="#78350f" stroke-width="1.8"/>',
-      '<rect x="180" y="68" width="88" height="84" rx="6" fill="#f3d5a5" stroke="#78350f" stroke-width="1.8"/>',
-      '<rect x="272" y="68" width="84" height="84" rx="6" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2"/>',
-      '<rect x="360" y="68" width="28" height="84" rx="6" fill="#5c3a21"/>',
-      T(48, 110, 'Tâm', 'Pith', { size: 21, weight: 800, fill: '#ffffff' }),
-      T(132, 110, 'Trong', 'Inner', { size: 21, weight: 700, fill: INK }),
-      T(224, 110, 'Giữa', 'Mid', { size: 21, weight: 700, fill: INK }),
-      T(314, 110, 'Mới', 'New', { size: 21, weight: 800, fill: GREEN }),
-      T(200, 198, 'Mô phân sinh nằm dưới vỏ', 'Meristem lies under bark', { size: 21, weight: 700, fill: SLATE })
-    ];
-    return svgWrap(400, 236, s.join(''));
+    var c = Math.cos(SLICE.half * Math.PI / 180), k = Math.sin(SLICE.half * Math.PI / 180);
+    function band(r0, r1_, fill, role) {
+      var p = function (r, sg) { return r1(SLICE.cx + r * c) + ' ' + r1(SLICE.cy + sg * r * k); };
+      return '<path data-role="' + role + '" data-r="' + r0 + ' ' + r1_ + '" d="M' + p(r0, -1) + ' L' + p(r1_, -1) + ' A' + r1_ + ' ' + r1_ + ' 0 0 1 ' + p(r1_, 1) + ' L' + p(r0, 1) + ' Z" fill="' + fill + '" stroke="#78350f" stroke-width="1"/>';
+    }
+    var r = SLICE.pith, parts = [];
+    for (var i = 0; i < SLICE.rings; i++) {
+      parts.unshift(band(r, r + SLICE.light, i === SLICE.rings - 1 ? '#fbe7c3' : '#f3d5a5', 'light'), band(r + SLICE.light, r + SLICE.light + SLICE.dark, '#b7793f', 'dark'));
+      r += SLICE.light + SLICE.dark;
+    }
+    parts.unshift(band(r + SLICE.meristem, r + SLICE.meristem + SLICE.bark, '#5c3a21', 'bark'), band(r, r + SLICE.meristem, '#22c55e', 'meristem'));
+    parts.push(band(0, SLICE.pith, '#92400e', 'pith'));
+    return svgWrap(400, 300, [
+      T(200, 26, 'Mô phân sinh bên tạo gỗ', 'Lateral meristem adds wood', { size: 21, weight: 800, fill: INK }),
+      parts.join(''),
+      '<path d="M40 132 V178 M140 146 V178 M250 164 V178 M350 176 V182" stroke="#64748b" stroke-width="2"/>',
+      T(40, 200, 'Tâm', 'Pith', { size: 21, weight: 800, fill: '#7c2d12' }),
+      T(140, 200, 'Gỗ cũ', 'Old wood', { size: 21, weight: 700, fill: INK }),
+      T(250, 200, 'Gỗ mới', 'New wood', { size: 21, weight: 700, fill: INK }),
+      T(350, 200, 'Vỏ', 'Bark', { size: 21, weight: 700, fill: INK }),
+      '<rect x="30" y="250" width="20" height="24" rx="4" fill="#22c55e" stroke="#15803d" stroke-width="2"/>',
+      T(214, 260, 'Mô phân sinh nằm dưới vỏ', 'Meristem lies under bark', { size: 21, weight: 700, fill: GREEN })
+    ].join(''));
   }
 
-  /* Why 2 (Luật 61, 73, 77): viewBox 400, chữ >= 21, 3 ô nối ngang quy đổi chu vi → bán kính → tuổi ước lượng */
+  /* Why 2 (viewBox 400×322): tape round the trunk → radius of the disc → rings along the radius */
   function figWhyEstimate() {
-    var s = [
+    var rings = '';
+    for (var i = 0; i < 6; i++) rings += '<rect x="' + (284 + i * 15) + '" y="92" width="10.5" height="34" fill="#f3d5a5"/><rect x="' + (294.5 + i * 15) + '" y="92" width="4.5" height="34" fill="#b7793f"/>';
+    return svgWrap(400, 322, [
       T(200, 26, 'Ước tuổi cây sống từ chu vi', 'Estimate age from girth', { size: 21, weight: 800, fill: INK }),
-      '<rect x="12" y="60" width="118" height="114" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
-      T(71, 98, 'Chu vi C', 'Girth C', { size: 21, weight: 800, fill: BLUE }),
-      T(71, 146, 'd=C/3,14', 'd=C/3.14', { size: 21, weight: 700, fill: INK }),
-      '<line x1="131" y1="117" x2="140" y2="117" stroke="#64748b" stroke-width="2.6"/>',
-      '<rect x="141" y="60" width="118" height="114" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>',
-      T(200, 98, 'Bán kính', 'Radius r', { size: 21, weight: 800, fill: GREEN }),
-      T(200, 146, 'r = d/2', 'r = d/2', { size: 21, weight: 700, fill: INK }),
-      '<line x1="260" y1="117" x2="269" y2="117" stroke="#64748b" stroke-width="2.6"/>',
-      '<rect x="270" y="60" width="118" height="114" rx="10" fill="#fffbeb" stroke="' + AMBER + '" stroke-width="2"/>',
-      T(329, 98, 'Tuổi ước', 'Est. age', { size: 21, weight: 800, fill: AMBER }),
-      T(329, 146, 'Gần đúng', 'Approx.', { size: 21, weight: 700, fill: SLATE }),
-      T(200, 214, 'Có thể lệch nhẹ đếm thật', 'May differ from real count', { size: 21, weight: 700, fill: SLATE })
-    ];
-    return svgWrap(400, 248, s.join(''));
+      '<rect x="12" y="62" width="118" height="190" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
+      tree(71, 144, 0.75, true),
+      T(71, 168, 'Chu vi C', 'Girth C', { size: 21, weight: 800, fill: BLUE }),
+      T(71, 220, 'd=C/3,14', 'd=C/3.14', { size: 21, weight: 700, fill: INK }),
+      '<rect x="141" y="62" width="118" height="190" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>',
+      disc(200, 107, 0.92, 3), '<path d="M200 107 H237" stroke="' + RED + '" stroke-width="3.4"/><circle cx="200" cy="107" r="3.6" fill="' + RED + '"/>',
+      T(200, 168, 'Bán kính', 'Radius r', { size: 21, weight: 800, fill: GREEN }),
+      T(200, 220, 'r = d/2', 'r = d/2', { size: 21, weight: 700, fill: INK }),
+      '<rect x="270" y="62" width="118" height="190" rx="10" fill="#fffbeb" stroke="' + AMBER + '" stroke-width="2"/>',
+      rings + '<path d="M284 82 H374 M284 77 V87 M374 77 V87" stroke="' + RED + '" stroke-width="2.6"/>',
+      T(329, 168, 'Tuổi ước', 'Est. age', { size: 21, weight: 800, fill: AMBER }),
+      T(329, 220, 'Gần đúng', 'Approx.', { size: 21, weight: 700, fill: SLATE }),
+      '<path d="M131 107 H140 M260 107 H269" stroke="#64748b" stroke-width="2.6"/>',
+      T(200, 280, 'Có thể lệch nhẹ đếm thật', 'May differ from real count', { size: 21, weight: 700, fill: SLATE })
+    ].join(''));
   }
 
-  /* Connect figure (Luật 69, 73, 74, 76): Số liệu giả định riêng giai đoạn 2015–2019 (khác widget 2021–2026) */
+  /* Connect figure (viewBox 400×356, Luật 91): số liệu giả định 2015–2019 (khác widget 2021–2026).
+   * Năm nào cũng cùng màu: hình không chỉ sẵn năm nào đáng chú ý. */
   function figConnect() {
-    var s = [
-      T(290, 28, 'Vòng gỗ & mưa 2015–2019 (giả định)', 'Rings & rain 2015–2019 (assumed)', { size: 19, weight: 800, fill: INK }),
-      '<rect x="16" y="54" width="264" height="218" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>',
-      T(148, 82, 'Vòng gỗ (mm)', 'Ring width (mm)', { size: 18, weight: 800, fill: AMBER }),
-      '<rect x="30" y="106" width="64" height="20" rx="4" fill="#d97706"/>',
-      '<text x="104" y="122" font-size="18" font-weight="700" fill="' + INK + '">2015: 4</text>',
-      '<rect x="30" y="138" width="80" height="20" rx="4" fill="#d97706"/>',
-      '<text x="120" y="154" font-size="18" font-weight="700" fill="' + INK + '">2016: 5</text>',
-      '<rect x="30" y="170" width="32" height="20" rx="4" fill="' + RED + '"/>',
-      '<text x="72" y="186" font-size="18" font-weight="800" fill="' + RED + '">2017: 2</text>',
-      '<rect x="30" y="202" width="80" height="20" rx="4" fill="#d97706"/>',
-      '<text x="120" y="218" font-size="18" font-weight="700" fill="' + INK + '">2018: 5</text>',
-      '<rect x="30" y="234" width="96" height="20" rx="4" fill="#d97706"/>',
-      '<text x="136" y="250" font-size="18" font-weight="700" fill="' + INK + '">2019: 6</text>',
-
-      '<rect x="300" y="54" width="264" height="218" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>',
-      T(432, 82, 'Mưa giả định (mm)', 'Assumed rain (mm)', { size: 18, weight: 800, fill: BLUE }),
-      '<rect x="314" y="106" width="84" height="20" rx="4" fill="#0284c7"/>',
-      '<text x="408" y="122" font-size="18" font-weight="700" fill="' + INK + '">1600</text>',
-      '<rect x="314" y="138" width="96" height="20" rx="4" fill="#0284c7"/>',
-      '<text x="420" y="154" font-size="18" font-weight="700" fill="' + INK + '">1850</text>',
-      '<rect x="314" y="170" width="46" height="20" rx="4" fill="' + RED + '"/>',
-      '<text x="370" y="186" font-size="18" font-weight="800" fill="' + RED + '">850</text>',
-      '<rect x="314" y="202" width="94" height="20" rx="4" fill="#0284c7"/>',
-      '<text x="418" y="218" font-size="18" font-weight="700" fill="' + INK + '">1800</text>',
-      '<rect x="314" y="234" width="110" height="20" rx="4" fill="#0284c7"/>',
-      '<text x="434" y="250" font-size="18" font-weight="700" fill="' + INK + '">2100</text>'
+    var rows = [
+      { yr: '15', ring: 4, rain: 1600 },
+      { yr: '16', ring: 5, rain: 1850 },
+      { yr: '17', ring: 2, rain: 850 },
+      { yr: '18', ring: 5, rain: 1800 },
+      { yr: '19', ring: 6, rain: 2100 }
     ];
-    return svgWrap(580, 290, s.join(''));
+    var s = [
+      T(200, 26, 'Vòng gỗ và mưa (giả định)', 'Rings and rain (assumed)', { size: 21, weight: 800, fill: INK }),
+      '<rect x="12" y="66" width="376" height="278" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>',
+      T(118, 94, 'Vòng (mm)', 'Ring (mm)', { size: 21, weight: 800, fill: AMBER }),
+      T(292, 94, 'Mưa (mm)', 'Rain (mm)', { size: 21, weight: 800, fill: BLUE })
+    ];
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var ry = 138 + i * 40;
+      var ringW = row.ring * 14;
+      var rainW = Math.round((row.rain / 2100) * 96);
+      s.push('<text x="46" y="' + (ry + 18) + '" text-anchor="middle" font-size="21" font-weight="700" fill="' + INK + '">20' + row.yr + '</text>');
+      s.push('<rect x="78" y="' + ry + '" width="' + ringW + '" height="22" rx="4" fill="#d97706" data-ring-bar="' + row.yr + '"/>');
+      s.push('<text x="170" y="' + (ry + 18) + '" text-anchor="start" font-size="21" font-weight="700" fill="' + INK + '">' + row.ring + '</text>');
+      s.push('<rect x="206" y="' + ry + '" width="' + rainW + '" height="22" rx="4" fill="#0284c7" data-rain-bar="' + row.yr + '"/>');
+      s.push('<text x="312" y="' + (ry + 18) + '" text-anchor="start" font-size="21" font-weight="700" fill="' + INK + '">' + row.rain + '</text>');
+    }
+    return svgWrap(400, 356, s.join(''));
   }
 
-  /* Rule 61, 73, 76: 3 stacked horizontal bands map for b7-tree-rings */
+  /* Small pictures shared by the summary map and the key-point cards; (x, y) = centre, about 80 × 60. */
+  function iconMeristem(x, y) { return disc(x, y, 0.78, 3) + '<circle cx="' + x + '" cy="' + y + '" r="26.6" fill="none" stroke="#22c55e" stroke-width="3.2"/>'; }
+  function iconWidths(x, y) {   // bands of unequal width, light + dark for each ring
+    var w = [20, 9, 16, 26], s = '', p = x - 40;
+    w.forEach(function (v) { s += '<rect data-role="year" x="' + p + '" y="' + (y - 24) + '" width="' + r1(v * 0.7) + '" height="48" fill="#f3d5a5"/><rect x="' + r1(p + v * 0.7) + '" y="' + (y - 24) + '" width="' + r1(v * 0.3) + '" height="48" fill="#b7793f"/>'; p += v; });
+    return s + '<rect x="' + p + '" y="' + (y - 24) + '" width="9" height="48" fill="#5c3a21"/>';
+  }
+  function iconClimate(x, y) {
+    return '<circle cx="' + (x - 24) + '" cy="' + (y - 10) + '" r="11" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>' +
+      at(x + 14, y, 1, '<path d="M-22 4 Q-24 -8 -11 -8 Q-6 -20 6 -14 Q20 -18 20 -4 Q28 0 24 6 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6"/><path d="M-12 11 l-4 10 M2 11 l-4 10 M16 11 l-4 10" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>');
+  }
+
+  /* Summary map (viewBox 400×314, Luật 91): 3 tầng kiến thức */
   function figSummaryMap() {
-    var s = [
-      T(290, 28, 'Bản đồ: Vòng gỗ × Dữ liệu khí hậu', 'Map: Tree rings × Climate data', { size: 19, weight: 800, fill: INK }),
-      '<rect x="18" y="58" width="544" height="66" rx="10" fill="#ecfdf5" stroke="' + GREEN + '" stroke-width="2.2"/>',
-      T(290, 88, '1. Sinh học: Mô phân sinh bên', '1. Biology: Lateral meristem', { size: 18, weight: 800, fill: GREEN }),
-      '<rect x="18" y="136" width="544" height="66" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.2"/>',
-      T(290, 166, '2. Toán học: Chu vi & biểu đồ mưa', '2. Maths: Circumference & rain chart', { size: 18, weight: 800, fill: BLUE }),
-      '<rect x="18" y="214" width="544" height="66" rx="10" fill="#fffbeb" stroke="' + AMBER + '" stroke-width="2.2"/>',
-      T(290, 244, '3. Giới hạn: Khí hậu & nhóm cây', '3. Limits: Climate & plant groups', { size: 18, weight: 800, fill: AMBER })
-    ];
-    return svgWrap(580, 298, s.join(''));
+    return svgWrap(400, 314, [
+      T(200, 26, 'Vòng gỗ và dữ liệu khí hậu', 'Tree rings and climate data', { size: 21, weight: 800, fill: INK }),
+      '<rect x="14" y="66" width="372" height="74" rx="10" fill="#ecfdf5" stroke="' + GREEN + '" stroke-width="2.2"/>', iconMeristem(62, 103),
+      T(242, 98, 'Sinh học: mô phân sinh', 'Biology: lateral meristem', { size: 21, weight: 800, fill: GREEN }),
+      '<rect x="14" y="148" width="372" height="74" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.2"/>', tree(62, 217, 0.64, true),
+      T(242, 180, 'Toán: chu vi, biểu đồ', 'Maths: girth and chart', { size: 21, weight: 800, fill: BLUE }),
+      '<rect x="14" y="230" width="372" height="74" rx="10" fill="#fffbeb" stroke="' + AMBER + '" stroke-width="2.2"/>', iconClimate(62, 265),
+      T(242, 262, 'Giới hạn: khí hậu, loài', 'Limits: climate, species', { size: 21, weight: 800, fill: AMBER })
+    ].join(''));
   }
 
-  /* Rule 61, 73, 76: left-stripe horizontal card for keyPoints */
-  function figKpCard(accent, bg, vi, en) {
-    return '<svg viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="12" width="456" height="96" rx="10" fill="' + bg + '" stroke="#cbd5e1" stroke-width="1.8"/>' +
-      '<rect x="12" y="12" width="16" height="96" rx="4" fill="' + accent + '"/>' +
-      T(248, 56, vi, en, { size: 21, weight: 700, fill: INK }) + '</svg>';
+  /* KeyPoint card (viewBox 400×116, Luật 91) */
+  function figKpCard(accent, bg, vi, en, icon) {
+    return '<svg viewBox="0 0 400 116" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="6" y="8" width="388" height="100" rx="10" fill="' + bg + '" stroke="' + accent + '" stroke-width="1.8"/>' + icon +
+      T(242, 52, vi, en, { size: 21, weight: 700, fill: INK }) + '</svg>';
   }
 
   KL.registerLesson({
     id: 'b7-tree-rings',
-    version: 3,
+    version: 4,
     minutes: 30,
     summary: q(
       'Mặt cắt một gốc cây gỗ hé lộ điều gì về tuổi cây và các năm hạn hán? Làm sao ước lượng tuổi cây sống mà không cần chặt cây?',
@@ -151,18 +212,18 @@
     steps: {
       hook: {
         scenario: q(
-          'Quan sát mặt cắt một gốc cây gỗ vừa bị gió bão quật đổ, con thấy nhiều vòng đồng tâm xen kẽ sáng – sẫm, trong đó có một vòng mảnh bất thường. Theo con, các vòng gỗ này ghi lại điều gì đáng tin cậy nhất?',
-          'Looking at a storm-felled wooden stump, you spot concentric light-and-dark rings including one unusually narrow ring. What do these rings most reliably record?'
+          'Trên mặt cắt gốc cây gỗ vừa đổ sau bão, có nhiều vòng đồng tâm xen kẽ sáng–sẫm và một vòng mảnh bất thường.',
+          'On a storm-felled wooden stump, you see concentric light-and-dark rings including one unusually narrow ring.'
         ),
         figure: {
           svg: figHook(),
-          alt: q('Mặt cắt gốc cây gỗ bên phải có nhiều vòng đồng tâm không đều và một vòng hẹp màu đỏ, kèm sổ ghi chú bên trái.', 'Tree stump cross-section on the right showing uneven concentric rings with one narrow red ring, paired with a note card on the left.')
+          alt: q('Mặt cắt gốc cây gỗ gồm 6 vòng đồng tâm theo tỉ lệ bề rộng, nổi bật 1 vòng rất hẹp màu đỏ.', 'Tree stump cross-section with 6 proportional concentric rings and one highlighted narrow red ring.')
         },
         prompt: q('Các vòng gỗ đồng tâm trên mặt cắt thân cây gỗ cho biết điều gì?', 'What do concentric wood rings on a trunk cross-section tell us?'),
         options: [
-          { text: q('Số cành chính đã mọc ra xung quanh thân cây trong suốt đời sống.', 'The count of main branches grown around the trunk over its lifetime.') },
-          { text: q('Số lần người trồng cắt tỉa ngọn hoặc bón thêm phân cho gốc mỗi vụ.', 'How many times growers pruned the crown or fertilized the base.') },
-          { text: q('Các chu kì sinh trưởng theo mùa và điều kiện nước mưa từng năm.', 'Seasonal growth cycles and yearly rainfall conditions of the tree.') }
+          { text: q('Số cành chính đã mọc quanh thân cây trong suốt đời sống.', 'The count of main branches grown around the trunk over time.') },
+          { text: q('Số lần người trồng cắt tỉa cành hay bón phân cho gốc cây.', 'How many times growers pruned branches or fertilized the base.') },
+          { text: q('Các chu kì sinh trưởng theo mùa và lượng nước mưa từng năm.', 'Seasonal growth cycles and yearly rainfall conditions of the tree.') }
         ],
         answer: 2,
         reveal: q(
@@ -172,8 +233,8 @@
       },
       explore: {
         intro: q(
-          'Quan sát mặt cắt thân cây đổ năm 2026 gồm 6 vòng gỗ (từ trong ra ngoài): dự đoán năm đầu tiên cây bắt đầu tạo vòng để mở khóa số đo bề rộng, rồi kéo thanh năm so sánh từng vòng với biểu đồ mưa.',
-          'Inspect a 6-ring stump felled in 2026: predict the first year the tree began forming rings to unlock exact widths, then slide across years to compare rings with rainfall.'
+          'Quan sát mặt cắt thân cây đổ năm 2026 gồm 6 vòng gỗ (từ trong ra ngoài): dự đoán năm tạo vòng đầu tiên để mở khóa bề rộng, rồi kéo thanh năm so với biểu đồ mưa.',
+          'Inspect a 6-ring stump felled in 2026: predict the first-ring year to unlock exact widths, then slide across years to compare rings with rainfall.'
         ),
         widget: 'b7-tree-rings/tree-ring-lab',
         tasks: [
@@ -189,12 +250,12 @@
             items: [
               {
                 svg: figWhyMeristem(),
-                alt: q('Thanh cắt ngang bán kính từ tâm ra lớp gỗ mới nằm ngay dưới lớp vỏ do mô phân sinh bên tạo thành.', 'Radial slice from pith to new wood formed right beneath the bark by lateral meristem.'),
+                alt: q('Lát cắt thân cây từ tâm ra vỏ: gỗ cũ ở trong, gỗ mới ở ngoài, lớp mô phân sinh bên màu xanh nằm ngay dưới vỏ.', 'A slice of the trunk from pith to bark: old wood inside, new wood outside, and the green lateral meristem right under the bark.'),
                 text: q('Mô phân sinh bên đắp lớp gỗ mới bọc ngoài lớp cũ, giúp thân tăng chiều ngang theo chu kì mùa.', 'Lateral meristem adds new wood layers outside older ones, thickening the trunk seasonally.')
               },
               {
                 svg: figWhyEstimate(),
-                alt: q('Quy trình 3 bước đo chu vi C, tính bán kính r và ước lượng tuổi cây sống kèm sai số gần đúng.', 'Three-step strip measuring circumference C, finding radius r, and estimating living-tree age with tolerance.'),
+                alt: q('Ba hình: thước dây quấn quanh thân cây đo chu vi C; mặt cắt tròn có bán kính r; các vòng gỗ xếp dọc bán kính cho tuổi gần đúng.', 'Three pictures: a tape round the trunk measures girth C; a round cross-section shows radius r; rings along the radius give an approximate age.'),
                 text: q('Đo chu vi C tính bán kính r để ước tuổi cây sống; kết quả thường lệch nhẹ đếm thật.', 'Measuring girth C gives radius r to estimate living-tree age, slightly differing from real counts.')
               }
             ]
@@ -212,14 +273,14 @@
             question: {
               id: 'b7tr-w1',
               type: 'mcq',
-              prompt: q('Trên mặt cắt ngang gốc một cây gỗ hai lá mầm nhiều năm tuổi, vòng gỗ nào được hình thành sớm nhất?', 'On the cross-section of a mature woody dicot stump, which wood ring formed earliest?'),
+              prompt: q('Mỗi vòng gỗ năm thường gồm một dải sáng và một dải sẫm ghép lại. Vì sao trong cùng một năm lại có hai dải màu khác nhau như vậy?', 'Each annual wood ring pairs a light band with a dark band. Why do two different-colored bands form within the same year?'),
               options: [
-                { text: q('Vòng nằm sát lớp vỏ ngoài vì vỏ tiếp xúc trực tiếp với nắng mưa.', 'The ring right under the bark because bark faces rain and sunlight.'), feedback: q('Vòng sát vỏ là lớp gỗ mới tạo gần nhất nên trẻ nhất, không phải già nhất.', 'The ring beneath the bark is the most recently added, making it the youngest.') },
-                { text: q('Vòng nằm ở chính giữa bán kính vì gỗ mọc đều cả hai phía.', 'The ring halfway along the radius because wood grows both ways.'), feedback: q('Mô phân sinh bên nằm sát vỏ chỉ đắp thêm lớp gỗ mới ở phía ngoài lõi cũ.', 'Lateral meristem sits just under the bark and adds new wood outside older wood.') },
-                { text: q('Vòng nằm trong cùng sát tâm vì các lớp gỗ mới đắp bọc ngoài.', 'The innermost ring near the pith because new wood wraps outside.'), correct: true, feedback: q('Chính xác! Mỗi năm lớp gỗ mới đắp ra phía ngoài, giữ vòng năm đầu đời nằm sâu nhất ở tâm.', 'Correct! Each new year’s wood wraps outside older wood, keeping the first year at the center.') },
-                { text: q('Vòng có màu sẫm và dày nhất bất kể nằm gần tâm hay gần vỏ cây.', 'Whichever ring is darkest and thickest regardless of its location.'), feedback: q('Độ dày và màu sắc phản ánh thời tiết năm đó chứ không quyết định vòng nào già hơn.', 'Width and shade reflect weather conditions rather than which ring formed earliest.') }
+                { text: q('Dải sáng tạo vào ban ngày có nắng, còn dải sẫm tạo vào ban đêm tối.', 'Light wood grows in daytime sun, while dark wood grows at night.'), feedback: q('Sự đổi màu diễn ra theo chu kì mùa kéo dài nhiều tháng, không phải theo chu kì ngày và đêm.', 'The color shift follows multi-month seasons, not daily light and dark cycles.') },
+                { text: q('Dải sẫm là đất bùn rễ hút lên thân, còn dải sáng là phần gỗ sạch.', 'Dark bands are soil mud drawn up by roots, while light wood is clean.'), feedback: q('Rễ chỉ hút nước và muối khoáng hòa tan, không hút đất bùn tạo vệt màu trong thân gỗ.', 'Roots absorb water and dissolved minerals, not mud streaks inside the trunk.') },
+                { text: q('Mùa thuận lợi tế bào gỗ to và sáng; mùa khô lạnh tế bào nhỏ, sẫm.', 'In favorable seasons cells grow large and light; in dry cold, small, dark.'), correct: true, feedback: q('Chính xác! Mùa mưa ấm cây sinh trưởng nhanh tạo dải gỗ sớm sáng màu; mùa khô lạnh sinh trưởng chậm tạo dải gỗ muộn đặc và sẫm màu.', 'Correct! Fast growth in wet warm seasons builds wide, light cells; slow growth in dry or cold seasons builds dense, dark cells.') },
+                { text: q('Mỗi dải sáng và mỗi dải sẫm là hai năm sinh trưởng tách rời nhau.', 'Each light band and each dark band count as two separate years.'), feedback: q('Một cặp dải sáng + dải sẫm hợp lại mới tính là một vòng gỗ của một năm sinh trưởng.', 'One light band paired with one dark band together form a single annual growth ring.') }
               ],
-              explain: q('Mô phân sinh bên tạo các lớp gỗ mới bọc phía ngoài lớp gỗ cũ, nên vòng trong cùng sát tâm là vòng già nhất.', 'Lateral meristem builds new wood outside older layers, so the innermost ring near the center is oldest.')
+              explain: q('Trong một năm, mùa thuận lợi tạo dải gỗ sáng (tế bào to, vách mỏng), còn mùa bất lợi tạo dải gỗ sẫm (tế bào nhỏ, vách dày).', 'Within a year, favorable seasons build a light band of large cells, while stressful seasons build a dark band of small cells.')
             }
           }
         ]
@@ -227,21 +288,21 @@
       summary: {
         figure: {
           svg: figSummaryMap(),
-          alt: q('Ba tầng kiến thức: mô phân sinh bên, đo chu vi cùng biểu đồ lượng mưa, và giới hạn theo khí hậu cùng nhóm thực vật.', 'Three layers: lateral meristem, circumference plus rainfall charts, and limits by climate and plant group.')
+          alt: q('Ba hàng có hình: mặt cắt thân với lớp mô phân sinh, cây được đo chu vi, và mặt trời cùng mây mưa cho giới hạn khí hậu.', 'Three picture rows: a trunk section with its meristem layer, a tree being measured round the trunk, and sun with a rain cloud for climate limits.')
         },
         keyPoints: [
           {
-            svg: figKpCard(GREEN, '#f0fdf4', 'Mô phân sinh bên tạo gỗ', 'Lateral meristem builds wood'),
+            svg: figKpCard(GREEN, '#f0fdf4', 'Mô phân sinh bên tạo gỗ', 'Lateral meristem builds wood', iconMeristem(54, 58)),
             alt: q('Mô phân sinh bên tạo các lớp gỗ mới giúp thân tăng chiều ngang.', 'Lateral meristem adds new wood layers that thicken the trunk.'),
             text: q('Mô phân sinh bên tạo các lớp gỗ mới.', 'Lateral meristem adds new wood layers.')
           },
           {
-            svg: figKpCard(BLUE, '#eff6ff', 'Bề rộng thay đổi theo năm', 'Width varies year by year'),
+            svg: figKpCard(BLUE, '#eff6ff', 'Bề rộng đổi theo từng năm', 'Width varies year by year', iconWidths(54, 58)),
             alt: q('Bề rộng vòng gỗ thay đổi theo điều kiện sinh trưởng từng năm.', 'Wood ring widths vary with yearly growing conditions.'),
             text: q('Bề rộng vòng gỗ thay đổi theo từng năm.', 'Wood ring widths vary from year to year.')
           },
           {
-            svg: figKpCard(AMBER, '#fffbeb', 'Ước lượng chu vi & giới hạn', 'Girth estimate & limits'),
+            svg: figKpCard(AMBER, '#fffbeb', 'Ước tuổi cây từ chu vi', 'Age estimate from girth', tree(54, 102, 0.86, true)),
             alt: q('Đo chu vi giúp ước lượng tuổi cây sống kèm sai số giả định.', 'Measuring girth helps estimate a living tree’s age with tolerances.'),
             text: q('Đo chu vi giúp ước lượng tuổi cây sống.', 'Girth helps estimate a living tree’s age.')
           }
@@ -263,44 +324,45 @@
             id: 'b7tr-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q(
-              'Nhìn mặt cắt gốc cây xà cừ, Minh bảo: "Vòng gỗ sát vỏ ngoài là vòng già nhất vì chu vi nó to và dài nhất!" Nhận định của Minh sai ở điểm nào?',
-              'Looking at a mahogany stump, Minh claims: "The ring right next to the bark is the oldest because its perimeter is the biggest!" What is wrong with Minh’s claim?'
-            ),
+            prompt: q('Trên gốc cây đổ, Minh đếm từ tâm ra được 12 vòng thì gặp chỗ gỗ mục gần vỏ nên dừng và nói: “Cây 12 tuổi.” Minh sai ở đâu?', 'On a fallen tree’s stump, Minh counts 12 rings out from the centre, stops at rotten wood near the bark and says: “It is 12 years old.” Where is Minh wrong?'),
             options: [
-              { text: q('Vòng ngoài chỉ to hơn vì bọc ngoài gỗ cũ, còn nó mọc sau cùng nên trẻ nhất.', 'The outer ring is larger because it wraps older wood, so it grew last.'), correct: true, feedback: q('Chính xác! Chu vi lớn hơn do nằm ngoài cùng, còn tuổi của nó lại trẻ nhất trong thân cây.', 'Correct! Its perimeter is larger because it wraps everything inside, making it the youngest wood.') },
-              { text: q('Vòng ngoài cùng chỉ là lớp vỏ chết khô nên không chứa tế bào gỗ nào cả.', 'The outermost ring is only dead dry bark containing no wood cells at all.'), feedback: q('Lớp gỗ sát dưới vỏ vẫn là mạch gỗ mới hình thành, không phải vỏ chết.', 'The wood ring right under the bark is newly formed living xylem, not dead bark.') },
-              { text: q('Tất cả các vòng gỗ trong thân cây đều xuất hiện cùng lúc khi hạt nảy mầm.', 'All wood rings in the trunk appear simultaneously when the seed sprouts.'), feedback: q('Vòng gỗ tích lũy dần qua từng năm nhờ hoạt động của mô phân sinh bên.', 'Wood rings accumulate gradually year by year via lateral meristem.') },
-              { text: q('Mọi vòng gỗ đều rộng bằng nhau nên không thể phân biệt vòng già hay trẻ.', 'Every wood ring has equal width, so old and young rings look identical.'), feedback: q('Tuổi vòng gỗ phân biệt bằng vị trí từ tâm ra vỏ (tâm già nhất, sát vỏ trẻ nhất), không cần dựa vào độ rộng bằng nhau.', 'Ring age is determined by position from center to bark (center oldest, bark youngest).') }
+              { text: q('Các vòng từ chỗ mục ra tới vỏ chưa được đếm.', 'The rings from the rot out to the bark are uncounted.'), correct: true,
+                feedback: q('Đúng! Đó là những năm gần đây nhất của cây. 12 mới chỉ là số tuổi tối thiểu.', 'Right! Those are the tree’s most recent years. 12 is only a minimum age.') },
+              { text: q('Phải đếm từ vỏ vào tâm thì số vòng mới đúng được.', 'Only counting from the bark inward gives a true number.'),
+                feedback: q('Đếm chiều nào cũng ra cùng số vòng, miễn là đếm đủ từ tâm tới vỏ.', 'Either direction gives the same number, as long as you count all the way.') },
+              { text: q('Gỗ mục cho biết cây đã ngừng lớn ngay từ năm đó.', 'Rotten wood shows that the tree stopped growing then.'),
+                feedback: q('Gỗ có thể mục sau này. Phía ngoài chỗ mục vẫn còn vòng gỗ, nên cây vẫn lớn tiếp.', 'Wood can rot later. There are rings outside the rot, so the tree kept growing.') },
+              { text: q('Mỗi vòng ứng với hai năm nên phải nhân đôi số đếm.', 'Each ring stands for two years, so double the count.'),
+                feedback: q('Ở nơi có mùa rõ, mỗi năm cây thường tạo một vòng.', 'Where seasons are clear, a tree usually makes one ring a year.') }
             ],
-            explain: q('Vòng sát vỏ có chu vi lớn nhất vì bọc ngoài toàn bộ gỗ cũ, nhưng chính nó là vòng trẻ nhất.', 'The outermost ring has the largest circumference because it wraps older wood, making it the youngest ring.')
+            explain: q('Tuổi cây là số vòng đếm đủ từ tâm tới sát vỏ. Thiếu đoạn nào thì phải nói “ít nhất”.', 'A tree’s age is the full ring count from centre to bark. If a part is missing, say “at least”.')
           },
           {
             id: 'b7tr-p1',
             type: 'numeric',
             kind: 'compute',
             prompt: q(
-              'Một cây thông sống ở vùng có bốn mùa rõ rệt bị đổ vào năm 2026. Khi đếm trên mặt cắt gốc, người ta ghi nhận 18 vòng gỗ rõ nét. Ước tính cây được trồng vào khoảng năm nào?',
-              'A pine tree in a four-season region fell in 2026. Counting its stump reveals 18 clear annual rings. Around what year was the tree planted?'
+              'Một cây thông vùng bốn mùa bị đổ năm 2026, trên mặt cắt đếm được 18 vòng gỗ rõ (vòng đầu tạo ở năm sau khi trồng). Ước tính cây được trồng khoảng năm nào?',
+              'A pine tree in a four-season climate fell in 2026 with 18 clear annual rings (first ring formed the year after planting). Around what year was it planted?'
             ),
             answer: 2008,
             unit: q('năm', 'year'),
-            wrongFeedback: q('Lấy năm cây đổ trừ số vòng gỗ: 2026 − 18 = 2008.', 'Subtract counted rings from the felling year: 2026 − 18 = 2008.'),
-            explain: q('Mỗi vòng ứng với xấp xỉ 1 năm sinh trưởng nên năm trồng ước tính là 2026 − 18 = 2008. Vòng đầu tiên là năm 2009; năm trồng là năm trước đó: 2008.', 'Each ring represents roughly 1 year of growth, so 2026 − 18 = 2008. First ring is 2009; planting year is the year before: 2008.')
+            wrongFeedback: q('Vòng ngoài cùng là năm cây đổ. Đếm lùi đủ số vòng để tới vòng đầu, rồi lùi thêm một năm tới lúc trồng.', 'The outermost ring is the year the tree fell. Count back through all the rings to the first one, then one more year to planting.'),
+            explain: q('Mỗi vòng ứng với xấp xỉ 1 năm sinh trưởng nên năm trồng ước tính là 2026 − 18 = 2008 (vòng gỗ đầu tiên ứng với năm 2009, năm trồng là năm trước đó: 2008).', 'Each ring represents roughly 1 year of growth, so 2026 − 18 = 2008 (first ring is 2009; planting year is the year before: 2008).')
           },
           {
             id: 'b7tr-p5',
             type: 'mcq',
             kind: 'what-if',
             prompt: q(
-              'So sánh một cây gỗ cùng loài trồng ở vùng ôn đới có mùa đông lạnh rõ với cây trồng ở vùng nhiệt đới mưa đều quanh năm, đặc điểm vòng gỗ sẽ khác nhau thế nào?',
-              'Comparing the same woody species grown in a cold-winter temperate climate versus a steady-rain tropical climate, how do their wood rings differ?'
+              'Cùng một loài cây gỗ, cây ở vùng ôn đới có mùa đông lạnh khác cây ở vùng nhiệt đới mưa đều quanh năm ở điểm nào về vòng gỗ?',
+              'For the same woody species, how do growth rings differ between a cold-winter temperate climate and a steady-rain tropical climate?'
             ),
             options: [
-              { text: q('Cây ở vùng nhiệt đới không tăng đường kính thân vì thiếu mùa đông lạnh.', 'The tropical tree never thickens its trunk because it lacks cold winters.'), feedback: q('Cây nhiệt đới vẫn tăng đường kính mạnh nhờ mô phân sinh bên; chỉ là ranh giới vòng thường kém rõ hơn.', 'Tropical trees still thicken vigorously via lateral meristem; their ring boundaries are simply fainter.') },
-              { text: q('Cây ở vùng nhiệt đới thường có ranh giới vòng gỗ mờ và khó tách năm hơn.', 'The tropical tree often has fainter, harder-to-separate annual ring lines.'), correct: true, feedback: q('Đúng rồi! Mưa ấm đều quanh năm làm cây sinh trưởng liên tục hơn nên ít tạo đường ranh giới đậm giữa hai năm.', 'Right! Steady warmth and rain allow continuous growth, leaving fainter boundaries between years.') },
-              { text: q('Cây ở vùng nhiệt đới luôn tạo đúng gấp đôi số vòng gỗ mỗi năm bất kể mưa.', 'The tropical tree always builds exactly twice as many rings every year.'), feedback: q('Không có quy luật luôn gấp đôi; nhiều cây nhiệt đới thậm chí khó nhận ra ranh giới vòng rõ rệt.', 'There is no doubling rule; many tropical trees show faint or indistinct rings.') },
-              { text: q('Cả hai cây đều có vòng gỗ sắc nét như nhau vì chỉ phụ thuộc vào kiểu gen.', 'Both trees show equally sharp rings because clarity depends on genetics.'), feedback: q('Độ rõ và bề rộng vòng gỗ phụ thuộc rất mạnh vào sự tương phản mùa của khí hậu nơi cây sống.', 'Ring clarity and width strongly depend on seasonal climate contrasts where the tree grows.') }
+              { text: q('Cây vùng nhiệt đới không tăng đường kính thân vì thiếu mùa đông lạnh.', 'Tropical trees never thicken their trunks since cold winters are absent.'), feedback: q('Cây nhiệt đới vẫn tăng đường kính mạnh nhờ mô phân sinh bên; chỉ là ranh giới vòng thường kém rõ hơn.', 'Tropical trees still thicken vigorously via lateral meristem; their ring boundaries are simply fainter.') },
+              { text: q('Cây vùng nhiệt đới thường có ranh giới vòng gỗ mờ và khó tách năm hơn.', 'Tropical trees often show fainter, harder-to-separate annual ring lines.'), correct: true, feedback: q('Đúng rồi! Mưa ấm đều quanh năm làm cây sinh trưởng liên tục hơn nên ít tạo đường ranh giới đậm giữa hai năm.', 'Right! Steady warmth and rain allow continuous growth, leaving fainter boundaries between years.') },
+              { text: q('Cây vùng nhiệt đới luôn tạo đúng gấp đôi số vòng mỗi năm bất kể mưa.', 'Tropical trees always build exactly double the rings each year overall.'), feedback: q('Không có quy luật luôn gấp đôi; nhiều cây nhiệt đới thậm chí khó nhận ra ranh giới vòng rõ rệt.', 'There is no doubling rule; many tropical trees show faint or indistinct rings.') },
+              { text: q('Cả hai cây đều có vòng gỗ sắc nét như nhau vì chỉ do kiểu gen quy định.', 'Both trees show equally sharp rings because only genetics controls them.'), feedback: q('Độ rõ và bề rộng vòng gỗ phụ thuộc rất mạnh vào sự tương phản mùa của khí hậu nơi cây sống.', 'Ring clarity and width strongly depend on seasonal climate contrasts where the tree grows.') }
             ],
             explain: q('Ở vùng nhiệt đới mưa đều quanh năm, tốc độ sinh trưởng ít bị ngắt quãng nên ranh giới vòng gỗ thường kém rõ hơn vùng ôn đới.', 'Steady tropical rainfall allows continuous growth, so ring boundaries are often less distinct than in temperate regions.')
           },
@@ -310,33 +372,34 @@
             kind: 'connect',
             figure: {
               svg: figConnect(),
-              alt: q('Hai biểu đồ thanh ngang số liệu giả định giai đoạn 2015 đến 2019 đối chiếu bề rộng vòng gỗ tính bằng mm và lượng mưa năm.', 'Two horizontal bar charts of assumed data from 2015 to 2019 comparing ring width in mm and annual rainfall.')
+              alt: q('Biểu đồ thanh ngang số liệu giả định, bề rộng vòng và lượng mưa: 2015: 4 mm và 1600 mm; 2016: 5 mm và 1850 mm; 2017: 2 mm và 850 mm; 2018: 5 mm và 1800 mm; 2019: 6 mm và 2100 mm.', 'Horizontal bar chart of assumed data, ring width and rainfall: 2015: 4 mm and 1600 mm; 2016: 5 mm and 1850 mm; 2017: 2 mm and 850 mm; 2018: 5 mm and 1800 mm; 2019: 6 mm and 2100 mm.')
             },
-            prompt: q(
-              'Ghép Sinh học và Toán học từ hai biểu đồ số liệu giả định (2015–2019): nhận xét nào dưới đây khớp chính xác với biểu đồ?',
-              'Linking Biology and Maths from both assumed-data charts (2015–2019): which statement matches the charts accurately?'
-            ),
+            prompt: q('Đọc biểu đồ giả định 2015–2019 về bề rộng vòng gỗ và lượng mưa. Nhận xét nào khớp với số liệu?', 'Read the assumed 2015–2019 chart of ring width and rainfall. Which statement fits the data?'),
             options: [
-              { text: q('Năm 2017 mưa ít nhất (850 mm) ứng đúng với vòng gỗ hẹp nhất (2 mm).', 'Driest 2017 (850 mm) matches the narrowest wood ring (2 mm) clearly.'), correct: true, feedback: q('Chính xác! Cột đỏ năm 2017 tụt xuống 850 mm ứng với vòng 2 mm, còn năm 2019 đạt 2100 mm ứng với vòng 6 mm.', 'Correct! The red 2017 bar drops to 850 mm with a 2 mm ring, while wet 2019 (2100 mm) yields a 6 mm ring.') },
-              { text: q('Năm 2015 và 2019 có lượng mưa bằng nhau nên bề rộng vòng bằng nhau.', '2015 and 2019 had equal rainfall, producing identical wood ring widths.'), feedback: q('Năm 2015 mưa 1600 mm (vòng 4 mm), còn năm 2019 mưa 2100 mm (vòng 6 mm).', '2015 had 1600 mm rain (4 mm ring) while 2019 had 2100 mm (6 mm ring).') },
-              { text: q('Lượng mưa càng cao thì vòng gỗ càng hẹp lại do rễ cây bị ngập úng dài.', 'Higher rainfall produced narrower rings because roots stayed waterlogged.'), feedback: q('Dữ liệu cho thấy năm mưa cao (2100 mm) lại tạo vòng gỗ rộng nhất (6 mm).', 'The chart shows the wettest year (2100 mm) produced the widest ring (6 mm).') },
-              { text: q('Bề rộng vòng gỗ của mọi năm đều rộng bằng nhau bất kể lượng mưa đổi.', 'Ring width stayed equal every year regardless of rainfall changes.'), feedback: q('Năm 2017 bề rộng giảm mạnh từ 5 mm xuống 2 mm đúng lúc lượng mưa sụt giảm xuống 850 mm.', 'In 2017 ring width dropped sharply from 5 mm to 2 mm right when rainfall fell to 850 mm.') }
+              { text: q('Năm 2016 mưa nhiều hơn 2018 nhưng hai vòng rộng bằng nhau.', '2016 had more rain than 2018, yet the two rings are equally wide.'), correct: true,
+                feedback: q('Đúng! 1850 mm và 1800 mm khác nhau, hai vòng vẫn cùng 5 mm. Lượng mưa không quyết định tất cả.', 'Right! 1850 mm and 1800 mm differ, yet both rings are 5 mm. Rain does not decide everything.') },
+              { text: q('Năm 2015 mưa ít hơn 2017 nên vòng gỗ năm 2015 hẹp hơn.', '2015 had less rain than 2017, so the 2015 ring is narrower.'),
+                feedback: q('Năm 2015 mưa 1600 mm, nhiều hơn năm 2017 (850 mm), và vòng cũng rộng hơn.', '2015 had 1600 mm, more than 2017 (850 mm), and its ring is wider too.') },
+              { text: q('Năm nào mưa trên 1700 mm thì vòng gỗ cũng rộng đúng 6 mm.', 'Every year above 1700 mm of rain has a ring exactly 6 mm wide.'),
+                feedback: q('Năm 2016 và 2018 đều mưa trên 1700 mm nhưng vòng chỉ rộng 5 mm.', '2016 and 2018 both had over 1700 mm, but their rings are only 5 mm wide.') },
+              { text: q('Bề rộng vòng tăng đều mỗi năm dù lượng mưa lên hay xuống.', 'Ring width grows steadily each year whether rain rises or falls.'),
+                feedback: q('Từ 2016 sang 2017, bề rộng giảm từ 5 mm còn 2 mm.', 'From 2016 to 2017 the width falls from 5 mm to 2 mm.') }
             ],
-            explain: q('Theo số liệu giả định 2015–2019, năm 2017 mưa ít nhất (850 mm) khớp vòng hẹp nhất (2 mm) và năm 2019 mưa nhiều nhất (2100 mm) khớp vòng rộng nhất (6 mm).', 'In the assumed 2015–2019 data, driest 2017 (850 mm) matches the narrowest ring (2 mm) and wettest 2019 (2100 mm) matches the widest (6 mm).')
+            explain: q('Mưa nhiều thường đi với vòng rộng, nhưng không khớp từng mm. Nhiệt độ, ánh sáng và sâu bệnh cũng ảnh hưởng.', 'More rain usually goes with wider rings, but not to the millimetre. Temperature, light and pests matter too.')
           },
           {
             id: 'b7tr-p6',
             type: 'mcq',
             kind: 'explain',
             prompt: q(
-              'Vì sao khi cưa ngang thân một cây dừa già, ta không thấy các vòng gỗ năm đồng tâm rõ rệt như ở cây thông hay cây sồi?',
-              'Why does a cross-section of an old coconut palm trunk lack clear concentric annual wood rings like a pine or oak tree?'
+              'Vì sao khi cưa ngang thân cây dừa già, ta không thấy các vòng gỗ năm đồng tâm rõ như ở cây thông hay cây sồi?',
+              'Why does a cut old coconut palm trunk lack clear concentric annual wood rings like a pine or oak tree?'
             ),
             options: [
-              { text: q('Vì dừa là thực vật một lá mầm, không có mô phân sinh bên tạo vòng gỗ.', 'Because coconut is a monocot lacking lateral meristem to build rings.'), correct: true, feedback: q('Chuẩn xác! Theo KHTN 7, thực vật một lá mầm (dừa, cau, tre) không có mô phân sinh bên như cây gỗ hai lá mầm hay cây thông.', 'Spot on! Monocots like coconut and bamboo lack the lateral meristem that builds concentric rings in pine or oak.') },
-              { text: q('Vì cây dừa cũng có vòng gỗ năm nhưng lớp vỏ dày bên ngoài che kín hết.', 'Because coconut palms form annual rings, except thick bark hides them.'), feedback: q('Kể cả khi cưa ngang thân bóc vỏ, thân dừa và tre chỉ có các bó mạch rải rác chứ không tạo vòng gỗ năm.', 'Even on a clean cut trunk, coconut and bamboo have scattered vascular bundles rather than annual wood rings.') },
-              { text: q('Vì cây dừa chỉ sống vài năm ngắn ngủi nên chưa kịp tạo đủ các vòng gỗ.', 'Because coconut palms live only a few years before growing wood rings.'), feedback: q('Cây dừa có thể sống hàng chục năm, nhưng cấu tạo giải phẫu thân không có mô phân sinh bên.', 'Coconut palms can live for decades, yet their stems lack lateral meristem.') },
-              { text: q('Vì mọi vòng gỗ của dừa đều rộng bằng nhau nên dính liền thành một khối.', 'Because all coconut wood rings match in width and merge into one block.'), feedback: q('Dừa không hề tạo ra các vòng gỗ đồng tâm theo chu kì năm do không có mô phân sinh bên.', 'Coconut palms do not form concentric annual wood rings at all because they lack lateral meristem.') }
+              { text: q('Vì dừa là thực vật một lá mầm, không có mô phân sinh bên tạo vòng.', 'Because coconut is a monocot lacking lateral meristem to build rings.'), correct: true, feedback: q('Chuẩn xác! Theo KHTN 7, thực vật một lá mầm (dừa, cau, tre) không có mô phân sinh bên như cây gỗ hai lá mầm hay cây thông.', 'Spot on! Monocots like coconut and bamboo lack the lateral meristem that builds concentric rings in pine or oak.') },
+              { text: q('Vì cây dừa cũng có vòng gỗ năm nhưng lớp vỏ dày bên ngoài che kín.', 'Because coconut palms form annual rings, yet thick bark hides them.'), feedback: q('Kể cả khi cưa ngang thân bóc vỏ, thân dừa và tre chỉ có các bó mạch rải rác chứ không tạo vòng gỗ năm.', 'Even on a clean cut trunk, coconut and bamboo have scattered vascular bundles rather than annual wood rings.') },
+              { text: q('Vì cây dừa chỉ sống vài năm ngắn ngủi nên chưa kịp tạo đủ vòng gỗ.', 'Because coconut palms live too briefly to build full annual rings.'), feedback: q('Cây dừa có thể sống hàng chục năm, nhưng cấu tạo giải phẫu thân không có mô phân sinh bên.', 'Coconut palms can live for decades, yet their stems lack lateral meristem.') },
+              { text: q('Vì mọi vòng gỗ dừa đều rộng bằng nhau nên dính liền thành một khối.', 'Because all coconut rings share one width and fuse into one block.'), feedback: q('Dừa không hề tạo ra các vòng gỗ đồng tâm theo chu kì năm do không có mô phân sinh bên.', 'Coconut palms do not form concentric annual wood rings at all because they lack lateral meristem.') }
             ],
             explain: q('Cây dừa thuộc nhóm một lá mầm, không có mô phân sinh bên tạo lớp mạch gỗ đồng tâm theo từng năm.', 'Coconut palms are monocots without lateral meristem to form concentric annual wood rings.')
           },
@@ -345,12 +408,12 @@
             type: 'numeric',
             kind: 'compute',
             prompt: q(
-              'Để không phải chặt một cây gỗ sống trong công viên, nhóm học sinh đo chu vi thân cây được C = 157 cm (lấy π ≈ 3,14). Giả định bề rộng vòng gỗ trung bình là 5 mm/năm và bỏ qua độ dày vỏ, ước tính cây khoảng bao nhiêu tuổi?',
-              'Without cutting a living park tree, students measure trunk circumference C = 157 cm (use π ≈ 3.14). Assuming 5 mm/year average ring width and ignoring bark, estimate the tree’s age in years.'
+              'Đo chu vi một cây gỗ sống được C = 157 cm (π ≈ 3,14). Giả sử bề rộng vòng trung bình 5 mm/năm và bỏ qua vỏ, ước tính cây khoảng bao nhiêu tuổi?',
+              'A living tree has circumference C = 157 cm (π ≈ 3.14). Assuming 5 mm/year ring width and ignoring bark, estimate its age in years.'
             ),
             answer: 50,
             unit: q('tuổi', 'years'),
-            wrongFeedback: q('Tính d = 157 / 3,14 = 50 cm → r = 25 cm = 250 mm → 250 / 5 = 50 tuổi.', 'Compute d = 157 / 3.14 = 50 cm → r = 25 cm = 250 mm → 250 / 5 = 50 years.'),
+            wrongFeedback: q('Từ chu vi tìm đường kính, rồi bán kính. Kiểm tra xem bán kính và bề rộng vòng đã cùng đơn vị chưa.', 'Go from the girth to the diameter, then to the radius. Check that the radius and the ring width use the same unit.'),
             explain: q('Đường kính d = 157 / 3,14 = 50 cm, bán kính r = 25 cm = 250 mm; chia cho 5 mm/năm được ước lượng khoảng 50 tuổi.', 'Diameter d = 157 / 3.14 = 50 cm, radius r = 25 cm = 250 mm; dividing by 5 mm/year gives ~50 years.')
           }
         ]
@@ -362,31 +425,29 @@
             id: 'b7tr-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Trong khu rừng ôn đới có gốc cây thông, gốc cây sồi và gốc cây tre già vừa đốn. Cách đếm vòng gỗ đồng tâm phù hợp với những gốc cây nào?',
-              'A temperate site has freshly cut stumps of pine, oak, and mature bamboo. Which stumps suit counting concentric wood rings?'
-            ),
+            prompt: q('Lan đếm lần lượt mọi dải sáng và dải sẫm từ tâm ra vỏ trên một khúc thông, được 26 dải. Cây thông này khoảng bao nhiêu tuổi?', 'Lan counts every light band and every dark band from centre to bark on a pine log and gets 26 bands. About how old was the pine?'),
             options: [
-              { text: q('Chỉ phù hợp với gốc thông và sồi (có mô phân sinh bên), không dùng cho tre.', 'Only pine and oak stumps (with lateral meristem), not monocot bamboo.'), correct: true, feedback: q('Đúng rồi! Thông và sồi có mô phân sinh bên tạo vòng gỗ rõ, còn tre là cây một lá mầm thân rỗng không có vòng gỗ năm.', 'Right! Pine and oak form clear rings via lateral meristem, whereas hollow monocot bamboo has no annual wood rings.') },
-              { text: q('Chỉ phù hợp với gốc tre vì mỗi đốt tre tương ứng đúng một vòng gỗ năm.', 'Only bamboo stumps because each bamboo node equals one annual ring.'), feedback: q('Đốt tre do mô phân sinh lóng tạo chiều cao, không phải vòng gỗ tăng chiều ngang theo năm.', 'Bamboo nodes grow taller via intercalary meristem, not annual radial wood rings.') },
-              { text: q('Phù hợp như nhau cho cả ba gốc vì thông, sồi và tre đều tạo vòng gỗ năm.', 'Equally suitable for all three since pine, oak, and bamboo form rings.'), feedback: q('Tre là thực vật một lá mầm không có mô phân sinh bên nên không tạo vòng gỗ năm đồng tâm.', 'Bamboo is a monocot lacking lateral meristem and forms no annual wood rings.') },
-              { text: q('Chỉ phù hợp với gốc cây già trên 50 năm, còn thông trẻ chưa có vòng gỗ.', 'Only for trees over 50 years old, because young pines have no rings yet.'), feedback: q('Cây thông và cây sồi bắt đầu tạo vòng gỗ ngay từ những năm sinh trưởng đầu tiên.', 'Pine and oak trees start forming growth rings from their very first years.') }
+              { text: q('Khoảng 13 năm tuổi', 'About 13 years old'), correct: true,
+                feedback: q('Đúng! Mỗi năm có một dải sáng và một dải sẫm, nên 26 dải là 13 vòng.', 'Right! Each year has one light and one dark band, so 26 bands make 13 rings.') },
+              { text: q('Khoảng 26 năm tuổi', 'About 26 years old'),
+                feedback: q('Đếm như vậy là coi mỗi dải là một năm. Một năm có mấy dải?', 'That treats each band as a year. How many bands does one year have?') },
+              { text: q('Khoảng 27 năm tuổi', 'About 27 years old'),
+                feedback: q('Cộng thêm năm trồng chưa đúng chỗ. Trước hết hãy xem một năm ứng với mấy dải.', 'Adding the planting year is not the issue here. First check how many bands go with one year.') },
+              { text: q('Khoảng 52 năm tuổi', 'About 52 years old'),
+                feedback: q('Con đã nhân đôi. Thử nghĩ xem một năm ứng với mấy dải.', 'That doubles the count. Think how many bands go with one year.') }
             ],
-            explain: q('Thông và sồi có mô phân sinh bên tạo vòng gỗ đồng tâm; tre là cây một lá mầm không có vòng gỗ năm.', 'Pine and oak build concentric wood rings via lateral meristem; bamboo is a monocot without annual rings.')
+            explain: q('Một vòng gỗ năm = một dải sáng + một dải sẫm. 26 : 2 = 13 vòng, khoảng 13 năm.', 'One annual ring = one light band + one dark band. 26 ÷ 2 = 13 rings, about 13 years.')
           },
           {
             id: 'b7tr-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Một cây gỗ công viên từng được ước lượng khoảng 50 tuổi bằng cách đo chu vi (giả định 5 mm/năm). Khi bão làm đổ cây, người ta đếm được đúng 46 vòng gỗ thật. Vì sao kết quả ước lượng lại lệch 4 năm?',
-              'A park tree was estimated at 50 years from its girth (assuming 5 mm/year). After a storm felled it, workers counted 46 real rings. Why did the estimate differ by 4 years?'
-            ),
+            prompt: q('Từ chu vi, người ta ước một cây công viên 50 tuổi (giả định 5 mm/năm). Bão làm đổ cây, đếm được 46 vòng. Vì sao lệch 4 năm?', 'From its girth, a park tree was estimated at 50 years (assuming 5 mm/year). A storm felled it and 46 rings were counted. Why the 4-year gap?'),
             options: [
-              { text: q('Vì số π ≈ 3,14 chỉ dùng cho hình tròn trên giấy chứ không dùng cho cây.', 'Because π ≈ 3.14 works only for drawn circles and never for trunks.'), feedback: q('Công thức chu vi vẫn xấp xỉ tốt tiết diện thân; sai lệch chủ yếu đến từ giả định bề rộng vòng cố định và độ dày vỏ.', 'Circumference still approximates a trunk well; the gap comes from varying ring widths and bark thickness.') },
-              { text: q('Vì vòng ngoài cùng già nhất nên đo bên ngoài vỏ luôn thừa thêm 4 năm.', 'Because the outer ring is oldest, measuring around bark adds 4 years.'), feedback: q('Vòng ngoài cùng là vòng trẻ nhất, còn sai số là do bề rộng vòng thay đổi theo năm và bề dày lớp vỏ.', 'The outermost ring is the youngest; the gap comes from varying annual widths and bark thickness.') },
-              { text: q('Vì bề rộng vòng thực tế đổi theo mưa nắng và vỏ, không cố định 5 mm/năm.', 'Because ring width shifts with rain and bark, not a fixed 5 mm/year.'), correct: true, feedback: q('Chuẩn xác! Những năm mưa thuận vòng rộng hơn 5 mm cộng thêm bề dày lớp vỏ khiến ước lượng chu vi lệch nhẹ so với đếm vòng thật.', 'Spot on! Wider rings in wet years plus bark thickness make girth estimates differ slightly from real ring counts.') },
-              { text: q('Vì mọi vòng gỗ đều rộng hệt 5 mm nên sai số chỉ do đặt thước dây nghiêng.', 'Because every ring is strictly 5 mm wide, so only tape tilt causes error.'), feedback: q('Vòng gỗ thực tế thay đổi theo thời tiết từng năm chứ không bao giờ rộng bằng nhau cố định 5 mm/năm.', 'Real rings vary with yearly weather and are never fixed at an identical 5 mm/year.') }
+              { text: q('Vì số π ≈ 3,14 chỉ dùng cho hình tròn trên giấy, không dùng cho cây.', 'Because π ≈ 3.14 works only on paper circles and never for trunks.'), feedback: q('Công thức chu vi vẫn xấp xỉ tốt tiết diện thân; sai lệch chủ yếu đến từ giả định bề rộng vòng cố định và độ dày vỏ.', 'Circumference still approximates a trunk well; the gap comes from varying ring widths and bark thickness.') },
+              { text: q('Vì vòng ngoài cùng già nhất nên đo bên ngoài vỏ luôn thừa 4 năm.', 'Because the outer ring is oldest, measuring around bark adds 4 years.'), feedback: q('Vòng ngoài cùng là vòng trẻ nhất, còn sai số là do bề rộng vòng thay đổi theo năm và bề dày lớp vỏ.', 'The outermost ring is the youngest; the gap comes from varying annual widths and bark thickness.') },
+              { text: q('Vì bề rộng vòng đổi theo mưa nắng và vỏ, không cố định 5 mm/năm.', 'Because ring width shifts with rain and bark, not fixed 5 mm/year.'), correct: true, feedback: q('Chuẩn xác! Những năm mưa thuận vòng rộng hơn 5 mm cộng thêm bề dày lớp vỏ khiến ước lượng chu vi lệch nhẹ so với đếm vòng thật.', 'Spot on! Wider rings in wet years plus bark thickness make girth estimates differ slightly from real ring counts.') },
+              { text: q('Vì mọi vòng gỗ đều rộng hệt 5 mm nên chỉ do đặt thước dây nghiêng.', 'Because every ring is strictly 5 mm wide, so only tape tilt errs.'), feedback: q('Vòng gỗ thực tế thay đổi theo thời tiết từng năm chứ không bao giờ rộng bằng nhau cố định 5 mm/năm.', 'Real rings vary with yearly weather and are never fixed at an identical 5 mm/year.') }
             ],
             explain: q('Ước lượng từ chu vi dùng giả định bề rộng vòng trung bình cố định và bỏ qua lớp vỏ, nên luôn có sai số nhẹ so với đếm vòng thật.', 'Circumference estimates assume constant ring width and ignore bark, so they naturally differ slightly from counted rings.')
           },
@@ -395,14 +456,14 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: q(
-              'Các nhà khoa học khí hậu xem hai gốc thông ở cùng một cánh rừng: cả hai đều có 3 vòng gỗ liên tiếp rất hẹp nằm cách vỏ ngoài 10 vòng. Dữ liệu trùng khớp này gợi ý điều gì hợp lí nhất?',
-              'Climate scientists inspect two pine stumps from the same forest: both show 3 consecutive narrow rings located 10 rings inward from the bark. What does this matching pattern suggest?'
+              'Hai gốc thông cùng rừng đều có 3 vòng gỗ liên tiếp rất hẹp nằm cách vỏ ngoài 10 vòng. Dữ liệu trùng khớp này gợi ý điều gì hợp lí nhất?',
+              'Two pine stumps from the same forest both show 3 consecutive narrow rings located 10 rings inward from the bark. What does this match suggest?'
             ),
             options: [
-              { text: q('Cả hai cây bị cùng một loài sâu ăn lá cắn đúng một bên cành trong 10 năm.', 'Both trees were chewed on one side by the same insect for 10 years.'), feedback: q('Ba vòng hẹp đồng bộ quanh cả thân ở nhiều cây là dấu hiệu thời tiết chung của cả khu rừng.', 'Three synchronized narrow rings across multiple trees point to shared forest-wide weather.') },
-              { text: q('Khu rừng từng gặp đợt hạn hán kéo dài ~3 năm vào khoảng 10 năm trước đó.', 'The forest likely faced a ~3-year drought about 10 years before felling.'), correct: true, feedback: q('Tuyệt vời! Chuỗi vòng hẹp khớp vị trí từ vỏ ở nhiều cây cùng rừng là bằng chứng mạnh của một đợt khí hậu khắc nghiệt chung.', 'Great! Synchronized narrow rings at the same count from the bark across trees point to a shared climate stress.') },
-              { text: q('Hai cây thông chắc chắn nảy mầm cùng ngày và có tổng số tuổi bằng hệt nhau.', 'Both pines definitely sprouted on the same day with identical ages.'), feedback: q('Hai cây khác tuổi vẫn cùng ghi lại một đợt hạn hán ở cùng khoảng cách tính từ vỏ ngoài.', 'Trees of different total ages still record the same drought at the same ring count from the bark.') },
-              { text: q('Vòng hẹp chỉ do hai cây đứng gần nhau nên không liên quan tới thời tiết.', 'Narrow rings came solely from crowding and have no link to weather.'), feedback: q('Cạnh tranh ánh sáng diễn ra kéo dài chứ không tạo đúng 3 vòng hẹp đồng loạt rồi rộng lại như nhau.', 'Crowding persists over many years rather than causing an identical 3-year dip and recovery.') }
+              { text: q('Cả hai cây bị cùng loài sâu ăn lá cắn đúng một bên cành 10 năm.', 'Both trees were chewed on one side by the same pest for 10 years.'), feedback: q('Ba vòng hẹp đồng bộ quanh cả thân ở nhiều cây là dấu hiệu thời tiết chung của cả khu rừng.', 'Three synchronized narrow rings across multiple trees point to shared forest-wide weather.') },
+              { text: q('Khu rừng từng gặp đợt hạn hán ~3 năm vào khoảng 10 năm trước đó.', 'The forest likely faced a ~3-year drought about 10 years earlier.'), correct: true, feedback: q('Tuyệt vời! Chuỗi vòng hẹp khớp vị trí từ vỏ ở nhiều cây cùng rừng là bằng chứng mạnh của một đợt khí hậu khắc nghiệt chung.', 'Great! Synchronized narrow rings at the same count from the bark across trees point to a shared climate stress.') },
+              { text: q('Hai cây thông chắc chắn nảy mầm cùng ngày và có số tuổi bằng nhau.', 'Both pines definitely sprouted on the same day with equal ages.'), feedback: q('Hai cây khác tuổi vẫn cùng ghi lại một đợt hạn hán ở cùng khoảng cách tính từ vỏ ngoài.', 'Trees of different total ages still record the same drought at the same ring count from the bark.') },
+              { text: q('Vòng hẹp chỉ do hai cây đứng gần nhau nên không liên quan thời tiết.', 'Narrow rings came solely from crowding and have no climate link.'), feedback: q('Cạnh tranh ánh sáng diễn ra kéo dài chứ không tạo đúng 3 vòng hẹp đồng loạt rồi rộng lại như nhau.', 'Crowding persists over many years rather than causing an identical 3-year dip and recovery.') }
             ],
             explain: q('Chuỗi 3 vòng hẹp khớp vị trí từ vỏ trên nhiều cây cùng rừng phản ánh một đợt hạn hán hoặc khí hậu bất lợi chung kéo dài khoảng 3 năm.', 'Matching 3-ring dips counted inward from the bark across trees in one forest point to a shared ~3-year dry spell.')
           },
@@ -410,20 +471,14 @@
             id: 'b7tr-a4',
             type: 'open',
             kind: 'real-world',
-            prompt: q(
-              'Các nhà lâm nghiệp muốn xác định tuổi một cây thông cổ thụ đang sống khỏe trong rừng quốc gia mà không chặt hạ cây. Em hãy nêu cách thực hiện an toàn cho cây và giải thích ngắn gọn vì sao cách đó hiệu quả?',
-              'Foresters want to find the age of a healthy ancient pine in a national park without cutting it down. What safe method can they use, and why does it work?'
-            ),
+            prompt: q('Hai bạn cùng đếm vòng trên một gốc cây đổ: một bạn được 31, một bạn được 33. Nêu hai lí do có thể làm số đếm lệch và cách đếm lại cho chắc.', 'Two friends count rings on the same fallen stump: one gets 31, the other 33. Give two possible reasons for the difference and a way to recount carefully.'),
             points: [
-              q('Dùng ống khoan tăng trưởng lấy lõi gỗ mảnh tới tâm để đếm vòng mà không hại cây.', 'Use an increment borer to take a thin wood core to the pith without harming the tree.'),
-              q('Hoặc đo chu vi thân cây, tính bán kính r rồi chia cho bề rộng vòng trung bình.', 'Or measure trunk girth, find radius r, and divide by average ring width.'),
-              q('Ước lượng theo chu vi chỉ gần đúng vì bề rộng vòng đổi theo thời tiết và vỏ cây.', 'Girth estimates are approximate because ring width varies with weather and bark.')
+              q('Có vòng rất hẹp hoặc ranh giới mờ nên bị bỏ sót hay đếm gộp.', 'Some rings are very narrow or faint, so they are missed or counted as one.'),
+              q('Có bạn đếm một dải sáng và một dải sẫm thành hai vòng, hoặc không bắt đầu từ sát tâm.', 'Someone counted a light band and a dark band as two rings, or did not start right at the centre.'),
+              q('Đếm lại từ tâm ra vỏ theo hai hướng khác nhau, đánh dấu mỗi 10 vòng rồi so kết quả.', 'Recount from centre to bark along two different directions, mark every 10 rings, then compare.')
             ],
-            model: q(
-              'Nhà lâm nghiệp dùng ống khoan tăng trưởng lấy lõi gỗ mảnh như bút chì xuyên tới tâm để đếm vòng mà không làm chết cây. Ngoài ra có thể đo chu vi tính bán kính để ước lượng tuổi, nhưng cách này có sai số nhẹ do vỏ cây và thời tiết từng năm.',
-              'Foresters use an increment borer to take a pencil-thin core to the pith and count rings without killing the tree. Alternatively, measuring trunk girth gives an approximate age from radius, though bark thickness and yearly weather cause slight error.'
-            ),
-            explain: q('Có hai cách không chặt cây: lấy lõi gỗ mảnh (chính xác) hoặc đo chu vi ước lượng theo bán kính (gần đúng, có sai số).', 'Two non-destructive methods: taking a thin increment core (accurate) or estimating from trunk girth (approximate).')
+            model: q('Có thể một bạn bỏ sót vòng quá hẹp hoặc mờ. Cũng có thể một bạn đếm dải sáng và dải sẫm của cùng một năm thành hai vòng. Hai bạn nên đếm lại từ tâm ra vỏ theo hai hướng, đánh dấu mỗi 10 vòng rồi so kết quả.', 'One friend may have missed a ring that was very narrow or faint. The other may have counted the light and dark bands of one year as two rings. They should recount from centre to bark along two directions, mark every 10 rings and compare.'),
+            explain: q('Số vòng chỉ đáng tin khi đếm đủ từ tâm tới vỏ và đếm lại ra cùng kết quả.', 'A ring count is reliable only when it runs from centre to bark and a recount agrees.')
           }
         ],
         mission: q(
@@ -437,7 +492,7 @@
           { id: 'b7tr-r2', front: q('Trên mặt cắt thân cây gỗ, vòng nào già nhất và vòng nào trẻ nhất?', 'On a trunk cross-section, which ring is oldest and which is youngest?'), back: q('Vòng trong cùng sát tâm gỗ là già nhất; vòng ngoài cùng sát vỏ cây là trẻ nhất.', 'The innermost ring near the pith is oldest; the outermost ring near the bark is youngest.') },
           { id: 'b7tr-r3', front: q('Vòng gỗ hẹp bất thường trên mặt cắt thường phản ánh điều gì?', 'What does an unusually narrow wood ring usually indicate?'), back: q('Năm đó cây gặp điều kiện bất lợi như hạn hán, ít nước mưa nên tốc độ sinh trưởng chậm lại.', 'That year brought stressful conditions such as drought or low rainfall, slowing growth.') },
           { id: 'b7tr-r4', front: q('Vì sao cây dừa và cây tre không có vòng gỗ năm đồng tâm?', 'Why do coconut palms and bamboo lack concentric annual wood rings?'), back: q('Vì chúng là thực vật một lá mầm, không có mô phân sinh bên như cây gỗ hai lá mầm hay cây thông.', 'Because they are monocots without lateral meristem like woody dicots or pine.') },
-          { id: 'b7tr-r5', front: q('Làm sao xác định tuổi cây gỗ sống mà không cần chặt hạ cây?', 'How can you find a living tree’s age without cutting it down?'), back: q('Khoan lấy một lõi gỗ mảnh bằng ống khoan tăng trưởng để đếm vòng, hoặc đo chu vi thân để ước lượng gần đúng.', 'Extract a thin wood core with an increment borer to count rings, or estimate approximately from trunk circumference.') }
+          { id: 'b7tr-r5', front: q('Làm sao xác định tuổi cây gỗ sống mà không cần chặt hạ cây?', 'How can you find a living tree’s age without cutting it down?'), back: q('Đo chu vi thân, tính bán kính rồi chia cho bề rộng vòng trung bình. Kết quả chỉ gần đúng.', 'Measure the girth, work out the radius and divide by the average ring width. The result is only approximate.') }
         ]
       }
     }

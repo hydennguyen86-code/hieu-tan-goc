@@ -107,7 +107,22 @@
   KL.registerWidget('b7-sweat-refill/hydration-pace', function (host, api) {
     var doc = host.ownerDocument || document;
     var st = createModel();
-    var T = KL.svg.t;
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function T(x, y, vi, en, opt) {
+      opt = opt || {};
+      var fs = opt.size || 21;
+      var enFs = Math.max(18, Math.round(fs * 0.86));
+      var gap = Math.ceil(fs * 1.15);
+      var w = opt.weight || 700;
+      var fill = opt.fill || '#0f172a';
+      var anchor = opt.anchor || 'middle';
+      return '<g class="bi-svg">' +
+        '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>' +
+        '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.86">' + esc(en) + '</text>' +
+        '</g>';
+    }
 
     function el(tag, cls) {
       var n = doc.createElement(tag);
@@ -118,13 +133,13 @@
     var wrap = el('div', 'wk-box');
     var intro = el('p', 'wk-msg');
     setBi(intro, {
-      vi: 'Chọn trận, xem cân trước–sau (giả sử), bấm + / − để đặt lượng nước cần bù (mức tham khảo 1,5 lần mức cân giảm) rồi bấm Kiểm tra.',
-      en: 'Pick a match, read sample before/after weights, tap + / − to set the refill (1.5× weight drop), then tap Check.'
+      vi: 'Chọn trận (số tham khảo cho người lớn, giả sử), bấm + / − đặt mức bù 1,5 lần lượng cân giảm rồi bấm Kiểm tra.',
+      en: 'Pick a match (sample adult reference data), tap + / − to set the 1.5× refill, then tap Check.'
     });
     wrap.appendChild(intro);
 
     var svg = doc.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 280');
+    svg.setAttribute('viewBox', '0 0 400 310');
     svg.setAttribute('role', 'group');
     svg.setAttribute('aria-label', 'Mô phỏng chọn lượng nước bù sau trận từ hai lần cân');
     wrap.appendChild(svg);
@@ -193,8 +208,8 @@
       var barW = 320;
       var fillW = Math.round((st.selectedMl / MAX_ML) * barW);
       var barCol = '#0284c7';
-      var statusVi = 'Chỉnh bằng nút + / − rồi bấm Kiểm tra';
-      var statusEn = 'Adjust with + / − then tap Check';
+      var statusVi = 'Bấm + / − rồi bấm Kiểm tra';
+      var statusEn = 'Tap + / − then tap Check';
       var statusCol = '#334155';
 
       if (st.checked) {
@@ -219,16 +234,16 @@
       var bStr = c.beforeKg.toFixed(1).replace('.', ',');
       var aStr = c.afterKg.toFixed(1).replace('.', ',');
       var parts = [
-        '<rect width="400" height="280" rx="14" fill="#f8fafc"/>',
+        '<rect width="400" height="310" rx="14" fill="#f8fafc"/>',
         T(200, 26, c.labelVi + ' (số giả sử)', c.labelEn + ' (sample)', { size: 21, weight: 800, fill: '#0f172a' }),
-        '<rect x="20" y="64" width="172" height="74" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-        T(106, 92, 'Trước: ' + bStr + ' kg', 'Before: ' + c.beforeKg.toFixed(1) + ' kg', { size: 21, weight: 700, fill: '#0369a1' }),
-        '<rect x="208" y="64" width="172" height="74" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-        T(294, 92, 'Sau: ' + aStr + ' kg', 'After: ' + c.afterKg.toFixed(1) + ' kg', { size: 21, weight: 700, fill: '#92400e' }),
-        '<rect x="40" y="158" width="' + barW + '" height="34" rx="8" fill="#e2e8f0"/>',
-        '<rect x="40" y="158" width="' + fillW + '" height="34" rx="8" fill="' + barCol + '"/>',
-        T(200, 212, 'Đang chọn: ' + st.selectedMl + ' mL', 'Selected: ' + st.selectedMl + ' mL', { size: 21, weight: 800, fill: '#0f172a' }),
-        T(200, 250, statusVi, statusEn, { size: 21, weight: 700, fill: statusCol })
+        '<rect x="14" y="66" width="180" height="82" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
+        T(104, 96, 'Trước: ' + bStr + ' kg', 'Before: ' + c.beforeKg.toFixed(1) + ' kg', { size: 21, weight: 700, fill: '#0369a1' }),
+        '<rect x="206" y="66" width="180" height="82" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
+        T(296, 96, 'Sau: ' + aStr + ' kg', 'After: ' + c.afterKg.toFixed(1) + ' kg', { size: 21, weight: 700, fill: '#92400e' }),
+        '<rect x="40" y="164" width="' + barW + '" height="30" rx="8" fill="#e2e8f0"/>',
+        '<rect x="40" y="164" width="' + fillW + '" height="30" rx="8" fill="' + barCol + '"/>',
+        T(200, 220, 'Đang chọn: ' + st.selectedMl + ' mL', 'Selected: ' + st.selectedMl + ' mL', { size: 21, weight: 800, fill: '#0f172a' }),
+        T(200, 276, statusVi, statusEn, { size: 21, weight: 700, fill: statusCol })
       ];
       svg.innerHTML = parts.join('');
 

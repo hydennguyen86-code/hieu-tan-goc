@@ -6,7 +6,17 @@
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var T = KL.svg.t;
+  function T(x, y, vi, en, opts) {
+    var o = opts || {};
+    var fs = o.size || 21;
+    var enFs = o.enSize || Math.max(18, fs - 3);
+    var gap = Math.max(25, Math.ceil(fs * 1.15));
+    var anc = o.anchor || 'middle';
+    var w = o.weight || 700;
+    var fill = o.fill || '#1e293b';
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="' + w + '" fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anc + '" font-size="' + enFs + '" font-weight="700" fill="' + fill + '" opacity="0.88">' + en + '</text></g>';
+  }
 
   function setBi(el, bi) {
     el.innerHTML = '';
@@ -58,11 +68,13 @@
     };
   }
 
-  function drawBeetle(x, y) {
+  /* dark = lamp off: a light outline keeps the black body visible on the dark wall */
+  function drawBeetle(x, y, dark) {
+    var st = dark ? ' stroke="#fde68a" stroke-width="1"' : '';
     return '<g data-role="beetle" transform="translate(' + x + ' ' + y + ')">' +
-      '<ellipse cx="-7" cy="0" rx="5" ry="3.2" fill="#1e293b"/>' +
-      '<rect x="-2" y="-3.2" width="6" height="6.4" rx="2" fill="#ea580c"/>' +
-      '<ellipse cx="8" cy="0" rx="5.5" ry="3.2" fill="#1e293b"/>' +
+      '<ellipse cx="-7" cy="0" rx="5" ry="3.2" fill="#1e293b"' + st + '/>' +
+      '<rect x="-2" y="-3.2" width="6" height="6.4" rx="2" fill="#ea580c"' + st + '/>' +
+      '<ellipse cx="8" cy="0" rx="5.5" ry="3.2" fill="#1e293b"' + st + '/>' +
       '</g>';
   }
 
@@ -111,13 +123,13 @@
       '<circle cx="324" cy="98" r="' + (r.lamp ? 24 : 14) + '" fill="' + (r.lamp ? '#fde047' : '#64748b') + '" stroke="#a16207" stroke-width="2"/>';
 
     for (var i = 0; i < n; i++) {
-      s += drawBeetle(BEETLE_POS[i][0], BEETLE_POS[i][1]);
+      s += drawBeetle(BEETLE_POS[i][0], BEETLE_POS[i][1], !r.lamp);
     }
 
     var badgeFill = n === 0 ? '#dcfce7' : '#fee2e2';
     var badgeStroke = n === 0 ? '#15803d' : '#dc2626';
-    s += '<rect x="14" y="12" width="372" height="46" rx="10" fill="' + badgeFill + '" stroke="' + badgeStroke + '" stroke-width="2"/>' +
-      T(200, 33, 'Giả sử: ' + n + ' kiến bay vào', 'Model: ' + n + ' beetles inside', { size: 21, weight: 700, fill: badgeStroke });
+    s += '<rect x="14" y="8" width="372" height="56" rx="10" fill="' + badgeFill + '" stroke="' + badgeStroke + '" stroke-width="2"/>' +
+      T(200, 31, 'Giả sử: ' + n + ' kiến bay vào', 'Model: ' + n + ' beetles inside', { size: 21, weight: 700, fill: badgeStroke });
 
     s += '</svg>';
     return s;
@@ -148,8 +160,8 @@
     var badgeStroke = res.safe ? '#15803d' : '#dc2626';
     var viTxt = res.safe ? 'Gần tổ, đứng yên: 1 ong' : 'Đập gần tổ: ' + res.wasps + ' ong tới';
     var enTxt = res.safe ? 'Near nest, still: 1 wasp' : 'Swat near nest: ' + res.wasps + ' wasps';
-    s += '<rect x="14" y="12" width="372" height="46" rx="10" fill="' + badgeFill + '" stroke="' + badgeStroke + '" stroke-width="2"/>' +
-      T(200, 33, viTxt, enTxt, { size: 21, weight: 700, fill: badgeStroke });
+    s += '<rect x="14" y="8" width="372" height="56" rx="10" fill="' + badgeFill + '" stroke="' + badgeStroke + '" stroke-width="2"/>' +
+      T(200, 31, viTxt, enTxt, { size: 21, weight: 700, fill: badgeStroke });
 
     s += '</svg>';
     return s;
