@@ -54,6 +54,7 @@
 
   /* ---------- hình ---------- */
   var BOOKS = [[b('Lan', 'Lan'), 6], [b('Minh', 'Minh'), 9], [b('Hoa', 'Hoa'), 4]];
+  var BOOKS_EX = [[b('An', 'An'), 5], [b('Bình', 'Binh'), 8], [b('Chi', 'Chi'), 4]];
   var BOOK_HEAD = [b('Bạn', 'Child'), b('Số sách', 'Books')];
   var figHook = tblFig([b('Tổ', 'Group'), b('Số cây', 'Trees')], [[TO(1), 12], [TO(2), 18], [TO(3), 15]],
     'Bảng số cây: Tổ 1 trồng 12 cây, Tổ 2 trồng 18 cây, Tổ 3 trồng 15 cây.', 'Trees planted: Group 1 has 12, Group 2 has 18, Group 3 has 15.');
@@ -72,10 +73,10 @@
     s += T(200, 186, '9 − 4 = 5', '9 − 4 = 5', { size: 32, weight: 800, fill: ORANGE });
     return pic(s);
   })();
-  /* chain 3: bảng ba bạn, ngoặc gom lại, tổng 6 + 9 + 4 = 19 */
-  var picTotal = pic(tbl(BOOK_HEAD, BOOKS, { x: 20, w: 220 }) +
+  /* chain 3: bảng ví dụ khác (An 5, Bình 8, Chi 4), ngoặc gom lại, tổng 5 + 8 + 4 = 17 */
+  var picTotal = pic(tbl(BOOK_HEAD, BOOKS_EX, { x: 20, w: 220 }) +
     '<path d="M252,64 q12,0 12,14 V124 q0,12 10,12 q-10,0 -10,12 V196 q0,14 -12,14" fill="none" stroke="' + BLUE + '" stroke-width="4" stroke-linecap="round"/>' +
-    T(334, 128, '6 + 9 + 4', '6 + 9 + 4', { size: 22, weight: 800, fill: INK }) + T(334, 166, '= 19', '= 19', { size: 30, weight: 800, fill: BLUE }));
+    T(334, 128, '5 + 8 + 4', '5 + 8 + 4', { size: 22, weight: 800, fill: INK }) + T(334, 166, '= 17', '= 17', { size: 30, weight: 800, fill: BLUE }));
   /* chỉ nói điều bảng cho biết: bảng có dấu tích, bong bóng lời đoán bị gạch */
   function bubbleNo(x, y) {
     return '<path d="M' + (x - 50) + ',' + (y - 34) + ' h100 q14,0 14,14 v40 q0,14 -14,14 h-62 l-18,18 l4,-18 h-24 q-14,0 -14,-14 v-40 q0,-14 14,-14 Z" fill="#fff" stroke="' + MUTED + '" stroke-width="3"/>' +
@@ -107,9 +108,9 @@
     for (i = 0; i < 4; i++) bars += '<rect x="' + (80 + i * 20) + '" y="' + (cy + 4) + '" width="17" height="24" rx="3" fill="#93c5fd"/>';
     s += cell(y, b('Hơn kém thì trừ', 'Subtract to compare'), bars + T(310, cy + 16, '−', '−', { size: 56, weight: 800, fill: ORANGE }), ORANGE);
     y += 204; cy = y + 130;
-    s += cell(y, b('Tất cả thì cộng', 'Add for the total'), box(66, cy, 6) + box(150, cy, 9) + box(234, cy, 4) +
+    s += cell(y, b('Tất cả thì cộng', 'Add for the total'), box(66, cy, 5) + box(150, cy, 8) + box(234, cy, 4) +
       T(108, cy + 10, '+', '+', { size: 28, weight: 800, fill: BLUE }) + T(192, cy + 10, '+', '+', { size: 28, weight: 800, fill: BLUE }) +
-      arrow(268, cy, 304, cy, BLUE) + T(338, cy + 10, '19', '19', { size: 30, weight: 800, fill: BLUE }), BLUE);
+      arrow(268, cy, 304, cy, BLUE) + T(338, cy + 10, '17', '17', { size: 30, weight: 800, fill: BLUE }), BLUE);
     y += 204; cy = y + 124;
     var mini = '<rect x="70" y="' + (cy - 46) + '" width="90" height="92" rx="8" fill="#fff" stroke="' + MUTED + '" stroke-width="2"/>' +
       '<path d="M115 ' + (cy - 46) + 'V' + (cy + 46) + ' M70 ' + (cy - 15) + 'H160 M70 ' + (cy + 16) + 'H160" stroke="' + MUTED + '" stroke-width="1.5"/>';
@@ -131,14 +132,14 @@
     T(91, 204, '4 + 2 + 3 = 9', '4 + 2 + 3 = 9', { size: 22, weight: 800, fill: BLUE }) +
     arrow(178, 96, 222, 96, MUTED) +
     '<rect x="234" y="14" width="150" height="150" rx="10" fill="#fff" stroke="' + MUTED + '" stroke-width="2"/>' +
-    T(309, 52, '6', '6', { size: 26, weight: 800, fill: INK }) + T(309, 98, '9', '9', { size: 26, weight: 800, fill: INK }) + T(309, 144, '4', '4', { size: 26, weight: 800, fill: INK }) +
+    T(309, 52, '12', '12', { size: 26, weight: 800, fill: INK }) + T(309, 98, '18', '18', { size: 26, weight: 800, fill: INK }) + T(309, 144, '15', '15', { size: 26, weight: 800, fill: INK }) +
     T(309, 204, '?', '?', { size: 30, weight: 800, fill: ORANGE }), 220);
 
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm3-data-compare',
-    version: 2,
+    version: 3,
     minutes: 20,
     summary: b('Đọc bảng rồi nói một nhận xét đúng: ai nhiều nhất, ít nhất, hơn kém bao nhiêu, tất cả bao nhiêu.',
       'Read a table and say a true conclusion: who has the most, the least, how many more, how many in all.'),
@@ -193,7 +194,7 @@
               text: b('Tìm nhiều nhất, ít nhất thì so hết mọi số trong cột.', 'To find the most or least, compare every number in the column.') },
             { svg: picDiff, alt: b('Hai thanh: Minh 9 ô, Hoa 4 ô. Phần thừa 5 ô tô cam, ghi 9 − 4 = 5.', 'Two bars: Minh 9 squares, Hoa 4 squares. The extra 5 squares are orange: 9 − 4 = 5.'),
               text: b('Hỏi hơn kém bao nhiêu thì lấy số lớn trừ số bé.', 'To find how many more, subtract the smaller number from the larger.') },
-            { svg: picTotal, alt: b('Bảng Lan 6, Minh 9, Hoa 4, ngoặc bên phải ghi 6 + 9 + 4 = 19.', 'Table Lan 6, Minh 9, Hoa 4 with a bracket: 6 + 9 + 4 = 19.'),
+            { svg: picTotal, alt: b('Bảng An 5, Bình 8, Chi 4, ngoặc bên phải ghi 5 + 8 + 4 = 17.', 'Table An 5, Binh 8, Chi 4 with a bracket: 5 + 8 + 4 = 17.'),
               text: b('Muốn tìm tất cả, con cộng các số trong bảng lại.', 'To find the total, add all the numbers in the table together.') }
           ] },
           { type: 'check', question: q('c-books-total', 'compute', 'Bảng sách đọc: Lan 6 quyển, Minh 9 quyển, Hoa 4 quyển. Cả ba bạn đọc bao nhiêu quyển?',
@@ -205,7 +206,7 @@
           { type: 'callout', kind: 'myth', text: b('**“Minh đọc 9 quyển nên chắc chắn Minh thích truyện tranh nhất.”** Bảng không ghi tên sách, nên không suy ra được Minh đọc truyện gì.',
             '**“Minh read 9 books, so Minh must love comic books most.”** The table does not list book types, so we cannot know what Minh read.') },
           { type: 'check', question: q('c-books-kind', 'explain', 'Bảng ghi Lan 6, Minh 9, Hoa 4 quyển. Có suy ra "Minh đọc truyện tranh" không?',
-            'From the book table (Lan 6, Minh 9, Hoa 4), can we conclude "Minh only reads comics"?', [
+            'From the book table (Lan 6, Minh 9, Hoa 4), can we conclude "Minh reads comics"?', [
               o('Có, vì Minh đọc nhiều nhất', 'Yes, because Minh read the most', 'Đọc nhiều sách không cho biết đó là truyện tranh hay sách khoa học.', 'Reading many books does not tell us whether they are comics or science books.'),
               o('Không, bảng không ghi loại sách', 'No, the table omits book types', 'Đúng rồi. Bảng chỉ ghi số quyển.', 'Right. The table only shows how many.', true),
               o('Có, vì ai cũng thích truyện tranh', 'Yes, because everyone likes comics', 'Nhận xét thống kê chỉ dựa vào thông tin có mặt trong bảng.', 'Conclusions must come from the table, not personal guesses.')
@@ -214,13 +215,13 @@
       },
       summary: {
         figure: { svg: figMap,
-          alt: b('Sơ đồ "Nhận xét từ bảng", 4 ô: tìm nhiều nhất, ít nhất (khoanh 9 và 4); hơn kém thì trừ (thanh 9 và 4); tất cả thì cộng (6 + 9 + 4 = 19); không đoán ngoài bảng (lời đoán bị gạch).',
-            'Map "Table conclusions", 4 boxes: find the most and least (9 and 4 circled); subtract to compare (bars of 9 and 4); add for the total (6 + 9 + 4 = 19); stick to the table (a guess crossed out).'),
+          alt: b('Sơ đồ "Nhận xét từ bảng", 4 ô: tìm nhiều nhất, ít nhất (khoanh 9 và 4); hơn kém thì trừ (thanh 9 và 4); tất cả thì cộng (5 + 8 + 4 = 17); không đoán ngoài bảng (lời đoán bị gạch).',
+            'Map "Table conclusions", 4 boxes: find the most and least (9 and 4 circled); subtract to compare (bars of 9 and 4); add for the total (5 + 8 + 4 = 17); stick to the table (a guess crossed out).'),
           caption: b('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picMostLeast, alt: b('Khoanh số lớn nhất 9 và số bé nhất 4.', 'The greatest 9 and the smallest 4 are circled.'), text: b('So hết mọi số trong bảng.', 'Compare every number in the table.') },
           { svg: picDiff, alt: b('Phép trừ 9 − 4 = 5.', 'Subtraction 9 − 4 = 5.'), text: b('Hơn kém lấy lớn trừ bé.', 'Subtract to find how many more.') },
-          { svg: picTotal, alt: b('Phép cộng 6 + 9 + 4 = 19.', 'Addition 6 + 9 + 4 = 19.'), text: b('Tổng cộng thì cộng hết lại.', 'Add all rows for the total.') },
+          { svg: picTotal, alt: b('Phép cộng 5 + 8 + 4 = 17.', 'Addition 5 + 8 + 4 = 17.'), text: b('Tổng cộng thì cộng hết lại.', 'Add all rows for the total.') },
           { svg: picOnlyTable, alt: b('Bảng số liệu có dấu tích xanh, lời đoán ngoài bảng bị gạch đỏ.', 'A data table with a green tick; a guess outside the table is crossed out.'), text: b('Chỉ nói điều bảng cho biết.', 'Only state what the table shows.') }
         ],
         links: [
@@ -263,14 +264,14 @@
               o('Không, bảng chỉ ghi số que kem', 'No, it only lists cones sold', 'Đúng rồi. Bảng không có thời tiết.', 'Right. The table has no weather.', true),
               o('Có, cả hai ngày đều nắng', 'Yes, both days were sunny', 'Số liệu bán hàng không khẳng định được thời tiết hôm đó.', 'Sales numbers alone cannot tell us the weather.')
             ], 'Bảng chỉ ghi số que kem bán ra, không ghi thời tiết nên không suy ra được.', 'The table only shows cones sold, so we cannot know the weather.'),
-          q('p-connect', 'connect', 'Bài trước con cộng cả cột để ra tổng. Hỏi cả ba tổ đọc bao nhiêu sách, con làm gì?',
-            'Last lesson you added a whole column for a total. To find how many books all three groups read, what do you do?', [
+          q('p-connect', 'connect', 'Bài trước con cộng cả cột để ra tổng. Hỏi cả ba tổ trồng bao nhiêu cây, con làm gì?',
+            'Last lesson you added a whole column for a total. To find how many trees all three groups planted, what do you do?', [
               o('Lấy số lớn nhất trong bảng', 'Take the greatest number', 'Số lớn nhất chỉ là một tổ. Hỏi cả ba tổ thì phải gộp hết.', 'The greatest number is just one group. For all three, put them all together.'),
               o('Cộng tất cả các số trong cột', 'Add all the numbers in the column', 'Đúng rồi. Giống bài trước: hỏi tất cả thì cộng cả cột.', 'Right. Like last lesson: for "in all", add the whole column.', true),
               o('Lấy số lớn trừ số bé', 'Subtract the smallest from the greatest', 'Phép trừ cho biết hơn kém, không cho biết tất cả.', 'Subtraction tells how many more, not how many in all.')
             ], 'Hỏi "tất cả" thì cộng mọi số trong cột, như 4 + 2 + 3 = 9 ở sạp quả của bài trước.', 'For "in all", add every number in the column, like 4 + 2 + 3 = 9 at the fruit stall last lesson.',
-            { svg: picBridge, alt: b('Bên trái: cột Sáng của sạp quả 4, 2, 3, cộng được 9. Mũi tên sang bên phải: cột số sách 6, 9, 4 và dấu hỏi.', 'Left: the Morning column of the fruit stall 4, 2, 3 adds to 9. Arrow to the right: a column of books 6, 9, 4 and a question mark.') }),
-          q('p-oranges', 'compute', 'Sáng hái 25 quả cam, chiều hái 18 quả cam. Cả ngày vườn hái bao nhiêu quả?',
+            { svg: picBridge, alt: b('Bên trái: cột Sáng của sạp quả 4, 2, 3, cộng được 9. Mũi tên sang bên phải: cột số cây của ba tổ 12, 18, 15 và dấu hỏi.', 'Left: the Morning column of the fruit stall 4, 2, 3 adds to 9. Arrow to the right: the tree column of the three groups 12, 18, 15 and a question mark.') }),
+          q('p-oranges', 'compute', 'Sáng bà hái 25 quả cam, chiều hái 18 quả. Cả ngày bà hái bao nhiêu quả?',
             'Grandma picks 25 oranges in the morning and 18 in the afternoon. How many in all?', [
               o('7 quả', '7 oranges', '25 − 18 = 7 là buổi sáng hơn buổi chiều. Hỏi cả ngày thì cộng lại.', "25 − 18 = 7 is the difference. Add to find the whole day's total."),
               o('33 quả', '33 oranges', '5 + 8 = 13, viết 3 nhớ 1 sang hàng chục: 2 + 1 + 1 = 4, ra 43.', 'Remember to carry 1 from 5 + 8 = 13 to get 43.'),
@@ -323,7 +324,7 @@
 (function (root) { root.KL.extendLesson("m3-data-compare", {
  "figures": {
   "p-flowers": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"22\" y=\"34\" width=\"210\" height=\"152\" rx=\"12\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><line x1=\"22\" y1=\"84\" x2=\"232\" y2=\"84\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"22\" y1=\"136\" x2=\"232\" y2=\"136\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tổ 1</text><text class=\"en en-swap\" x=\"76\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Team 1</text></g><text x=\"182\" y=\"66\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">14</text><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tổ 2</text><text class=\"en en-swap\" x=\"76\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Team 2</text></g><text x=\"182\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">10</text><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tổ 3</text><text class=\"en en-swap\" x=\"76\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Team 3</text></g><text x=\"182\" y=\"168\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">16</text><rect x=\"252\" y=\"56\" width=\"128\" height=\"86\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Tổ 1 nhất?</text><text class=\"en\" x=\"316\" y=\"113\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Team 1 top?</text></g><circle cx=\"362\" cy=\"46\" r=\"18\" fill=\"#ea580c\"/><text x=\"362\" y=\"53\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"16\" y=\"34\" width=\"194\" height=\"152\" rx=\"12\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><line x1=\"16\" y1=\"84\" x2=\"210\" y2=\"84\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"16\" y1=\"136\" x2=\"210\" y2=\"136\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tổ 1</text><text class=\"en en-swap\" x=\"68\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Team 1</text></g><text x=\"164\" y=\"66\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">14</text><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tổ 2</text><text class=\"en en-swap\" x=\"68\" y=\"118\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Team 2</text></g><text x=\"164\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">10</text><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tổ 3</text><text class=\"en en-swap\" x=\"68\" y=\"168\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Team 3</text></g><text x=\"164\" y=\"168\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">16</text><rect x=\"224\" y=\"56\" width=\"160\" height=\"86\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Tổ 1 nhất?</text><text class=\"en\" x=\"304\" y=\"113\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Team 1 top?</text></g><circle cx=\"372\" cy=\"46\" r=\"18\" fill=\"#ea580c\"/><text x=\"372\" y=\"53\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Bảng số hoa 3 tổ: 14, 10, 16 và câu hỏi của Nam",
     "en": "Table of flowers for 3 teams: 14, 10, 16 with Nam question"
@@ -350,28 +351,28 @@
  "optionPics": {
   "p-trees-more": [
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"44\" r=\"20\" fill=\"#16a34a\"/><rect x=\"95\" y=\"60\" width=\"10\" height=\"16\" fill=\"#92400e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 2 (18)</text><text class=\"en\" x=\"100\" y=\"119\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Team 2 (18)</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"44\" r=\"20\" fill=\"#16a34a\"/><rect x=\"95\" y=\"60\" width=\"10\" height=\"16\" fill=\"#92400e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 2 (18)</text><text class=\"en\" x=\"100\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Team 2 (18)</text></g></svg>",
     "alt": {
      "vi": "Thẻ Tổ 2 có 18 cây",
      "en": "Card for Team 2 with 18 trees"
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"44\" r=\"20\" fill=\"#16a34a\"/><rect x=\"95\" y=\"60\" width=\"10\" height=\"16\" fill=\"#92400e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 1 (12)</text><text class=\"en\" x=\"100\" y=\"119\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Team 1 (12)</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"44\" r=\"20\" fill=\"#16a34a\"/><rect x=\"95\" y=\"60\" width=\"10\" height=\"16\" fill=\"#92400e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 1 (12)</text><text class=\"en\" x=\"100\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Team 1 (12)</text></g></svg>",
     "alt": {
      "vi": "Thẻ Tổ 1 có 12 cây",
      "en": "Card for Team 1 with 12 trees"
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"44\" r=\"20\" fill=\"#16a34a\"/><rect x=\"95\" y=\"60\" width=\"10\" height=\"16\" fill=\"#92400e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 3 (20)</text><text class=\"en\" x=\"100\" y=\"119\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Team 3 (20)</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"100\" cy=\"44\" r=\"20\" fill=\"#16a34a\"/><rect x=\"95\" y=\"60\" width=\"10\" height=\"16\" fill=\"#92400e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 3 (20)</text><text class=\"en\" x=\"100\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Team 3 (20)</text></g></svg>",
     "alt": {
      "vi": "Thẻ Tổ 3 có 20 cây",
      "en": "Card for Team 3 with 20 trees"
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"42\" width=\"64\" height=\"56\" rx=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"50\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 2</text><text class=\"en en-swap\" x=\"50\" y=\"77\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Team 2</text></g><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"118\" y=\"42\" width=\"64\" height=\"56\" rx=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"150\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 3</text><text class=\"en en-swap\" x=\"150\" y=\"77\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Team 3</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"42\" width=\"72\" height=\"56\" rx=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"50\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 2</text><text class=\"en en-swap\" x=\"50\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Team 2</text></g><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><rect x=\"114\" y=\"42\" width=\"72\" height=\"56\" rx=\"10\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"150\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổ 3</text><text class=\"en en-swap\" x=\"150\" y=\"77\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Team 3</text></g></svg>",
     "alt": {
      "vi": "Thẻ Tổ 2 bằng Tổ 3",
      "en": "Card showing Team 2 equals Team 3"
@@ -402,10 +403,10 @@
    }
   },
   "r-top": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"352\" height=\"136\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">Dòng đầu ≠ Nhiều nhất</text><text class=\"en\" x=\"200\" y=\"130\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">First row ≠ Most</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"42\" width=\"376\" height=\"136\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Dòng đầu chưa chắc nhiều nhất</text><text class=\"en\" x=\"200\" y=\"130\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">First row may not be most</text></g></svg>",
    "alt": {
-    "vi": "Bảng có dòng đầu 14 và dòng cuối 16: dòng đầu không luôn lớn nhất",
-    "en": "Table with first row 14 and last row 16"
+    "vi": "Khung trắng ghi: Dòng đầu chưa chắc nhiều nhất",
+    "en": "White box reading: First row may not be most"
    }
   },
   "r-guess": {

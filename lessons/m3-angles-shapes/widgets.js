@@ -304,10 +304,10 @@
       var vName = sh.labels[curVertex];
       infoEl.innerHTML =
         '<span class="vi">Đỉnh <strong>' + vName + '</strong>: ' +
-        (right ? '<strong style="color:#15803d;">Góc vuông (khớp khít ê ke)</strong>' : '<strong style="color:#b45309;">Góc không vuông (' + Math.round(deg) + '°)</strong>') +
+        (right ? '<strong style="color:#15803d;">Góc vuông (khớp khít ê ke)</strong>' : '<strong style="color:#b45309;">Góc không vuông (lệch ê ke)</strong>') +
         ' · Hình này có <strong>' + totalRight + '</strong> góc vuông.</span>' +
         '<span class="en">Vertex <strong>' + vName + '</strong>: ' +
-        (right ? '<strong style="color:#15803d;">Right angle (fits set square)</strong>' : '<strong style="color:#b45309;">Non-right angle (' + Math.round(deg) + '°)</strong>') +
+        (right ? '<strong style="color:#15803d;">Right angle (fits set square)</strong>' : '<strong style="color:#b45309;">Non-right angle (misses set square)</strong>') +
         ' · Total right angles: <strong>' + totalRight + '</strong>.</span>';
 
       if (ctx && typeof ctx.done === 'function') {

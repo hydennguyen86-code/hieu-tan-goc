@@ -66,6 +66,10 @@ function findAll(n, pred, out = []) {
   return out;
 }
 
+test('s3-pet-food: lesson version', () => {
+  assert.equal(lesson.version, 2);
+});
+
 test('s3-pet-food: pure model weekGrams, daysFromBag, eats and check', () => {
   assert.equal(m.weekGrams(80), 560);
   assert.equal(m.weekGrams(120), 840);
@@ -83,7 +87,12 @@ test('s3-pet-food: pure model weekGrams, daysFromBag, eats and check', () => {
 test('s3-pet-food: recompute numeric answers, figure numbers and links', () => {
   const pq = lesson.steps.practice.questions;
   const aq = lesson.steps.apply.questions;
-  assert.equal(pq.find((q) => q.id === 's3pf-p2').answer, m.weekGrams(110));
+  const p2 = pq.find((q) => q.id === 's3pf-p2');
+  assert.equal(p2.answer, m.weekGrams(80) - m.weekGrams(30));
+  assert.deepEqual([...p2.commonErrors.map((e) => e.value)], [80 - 30, m.weekGrams(80) + m.weekGrams(30)]);
+  const p1 = pq.find((q) => q.id === 's3pf-p1');
+  assert.equal(p1.options.find((o) => o.correct).text.vi, (1000 - 120 * 3) + ' g');
+  assert.ok(p1.figure.svg.includes('120 × 3 = 360 g'));
   assert.equal(pq.find((q) => q.id === 's3pf-p4').answer, 1000 / 5);
   assert.equal(aq.find((q) => q.id === 's3pf-a1').answer, (80 + 120) * 6);
   assert.equal(aq.find((q) => q.id === 's3pf-a2').answer, 250 / 50);
@@ -125,3 +134,44 @@ test('s3-pet-food: widget runs in fake DOM, SVG font-size >= 18, ticks all 4 exp
   assert.equal(done['check-week'], true);
   assert.equal(done['check-safe'], true);
 });
+
+test('s3-pet-food: SVG text fits enclosing rect (Rule 91)', () => {
+  function checkSvgTextInBox(svg) {
+    const num = (s, k) => +(s.match(new RegExp('\\b' + k + '="([\\d.]+)"')) || [])[1];
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)]
+      .map((m) => ({ x: num(m[0], 'x') || 0, y: num(m[0], 'y') || 0, w: num(m[0], 'width'), h: num(m[0], 'height') }))
+      .filter((r) => r.w && r.h);
+    const errs = [];
+    let viFs = 0;   // size of the last VI (non-en) line; KL.svg.t draws its EN line right after it at 0.8x
+    for (const m of svg.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)) {
+      const a = m[1], tx = num(a, 'x'), ty = num(a, 'y'), fs = num(a, 'font-size') || 18, txt = m[2].trim();
+      const isEn = /\bclass="[^"]*\ben\b/.test(a);
+      // A class="en" line already drawn smaller than its VI line has its real size in font-size: no extra factor.
+      // Only a full-size en-swap label (EN as big as its VI line) gets 0.8 for the narrower English letters.
+      const factor = isEn && fs >= viFs - 0.5 ? 0.8 : 1;
+      if (!isEn) viFs = fs;
+      if (!txt || Number.isNaN(tx) || Number.isNaN(ty)) continue;
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h)
+        .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs * factor;
+      if (est >= box.w - 16) errs.push(`"${txt}" est=${est.toFixed(1)} >= boxW-16=${box.w - 16}`);
+    }
+    return errs;
+  }
+  const bad = '<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="50"/><text x="50" y="40" font-size="20">CHỮ RẤT DÀI TRÀN KHUNG</text></svg>';
+  assert.ok(checkSvgTextInBox(bad).length > 0, 'negative self-test must catch overflowing text');
+  const svgs = [];
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push(v.svg);
+    Object.values(v).forEach(walk);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  svgs.forEach((s, i) => [...s.matchAll(/<text\b([^>]*)>/g)].filter((m) => !/\bclass="[^"]*\ben\b/.test(m[1])).forEach((m) => {
+    const f = +(m[1].match(/\bfont-size="([\d.]+)"/) || [])[1];
+    assert.ok(f >= 18, 'svg #' + i + ': VI figure text must be >= 18: ' + m[0]);
+  }));
+  svgs.forEach((s, i) => assert.deepEqual(checkSvgTextInBox(s), [], 'svg #' + i));
+});
+

@@ -42,6 +42,10 @@ function assertBilingual(text, label) {
   }
 }
 
+test('m3-chance: lesson version', () => {
+  assert.equal(lesson.version, 5);
+});
+
 test('kind and diagnose agree with the definition for every box of up to ten marbles', () => {
   for (const box of boxes()) {
     for (const color of colors) {
@@ -350,7 +354,7 @@ const events = {
   'p-make': [
     { source: 'marbles', vi: /bi vàng là có thể/, en: /getting yellow to be possible/, matches: is('yellow'), want: 'possible',
       edits: [['Thêm 1 bi vàng vào hộp', 'Put 1 yellow in', add('yellow', 1)],
-        ['Bỏ hết bi xanh ra', 'Take out every blue', remove('blue')], ['Lắc thật kĩ hộp', 'Shake the box well', (box) => box]] },
+        ['Bỏ bớt 1 bi đỏ ra', 'Take out 1 red', remove('red', 1)], ['Lắc thật kĩ chiếc hộp', 'Shake the box well', (box) => box]] },
     { source: 'marbles', vi: /bi xanh là không thể/, en: /getting blue to be impossible/, matches: is('blue'), want: 'impossible',
       edits: [removeAllBlue, removeOneBlue, ['Thêm thật nhiều bi đỏ', 'Add lots of reds', add('red', 5)]] }
   ],
@@ -526,4 +530,39 @@ test('the spinner pointer sits in the middle of a part, never on a border', () =
     assert.ok(Math.abs(deg(p0) + 180 / n) < 0.5, n + ' parts: first edge at ' + deg(p0));
     assert.ok(Math.abs(deg(p1) - 180 / n) < 0.5, n + ' parts: second edge at ' + deg(p1));
   }
+});
+
+test('m3-chance: SVG text fits enclosing rect (Rule 91)', () => {
+  function checkSvgTextInBox(svg) {
+    const num = (s, k) => +(s.match(new RegExp('\\b' + k + '="([\\d.]+)"')) || [])[1];
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)]
+      .map((m) => ({ x: num(m[0], 'x') || 0, y: num(m[0], 'y') || 0, w: num(m[0], 'width'), h: num(m[0], 'height') }))
+      .filter((r) => r.w && r.h);
+    const errs = [];
+    let viFs = 0;   // size of the last VI (non-en) line; KL.svg.t draws its EN line right after it at 0.8x
+    for (const m of svg.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)) {
+      const a = m[1], tx = num(a, 'x'), ty = num(a, 'y'), fs = num(a, 'font-size') || 18, txt = m[2].trim();
+      const isEn = /\bclass="[^"]*\ben\b/.test(a);
+      // A class="en" line already drawn smaller than its VI line has its real size in font-size: no extra factor.
+      // Only a full-size en-swap label (EN as big as its VI line) gets 0.8 for the narrower English letters.
+      const factor = isEn && fs >= viFs - 0.5 ? 0.8 : 1;
+      if (!isEn) viFs = fs;
+      if (!txt || Number.isNaN(tx) || Number.isNaN(ty)) continue;
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h)
+        .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs * factor;
+      if (est >= box.w - 16) errs.push(`"${txt}" est=${est.toFixed(1)} >= boxW-16=${box.w - 16}`);
+    }
+    return errs;
+  }
+  const bad = '<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="50"/><text x="50" y="40" font-size="20">CHỮ RẤT DÀI TRÀN KHUNG</text></svg>';
+  assert.ok(checkSvgTextInBox(bad).length > 0, 'negative self-test must catch overflowing text');
+  const svgs = [...figures(lesson)].map((f) => f.svg);
+  assert.ok(svgs.length > 0);
+  svgs.forEach((s, i) => [...s.matchAll(/<text\b([^>]*)>/g)].filter((m) => !/\bclass="[^"]*\ben\b/.test(m[1])).forEach((m) => {
+    const f = +(m[1].match(/\bfont-size="([\d.]+)"/) || [])[1];
+    assert.ok(f >= 18, 'svg #' + i + ': VI figure text must be >= 18: ' + m[0]);
+  }));
+  svgs.forEach((s, i) => assert.deepEqual(checkSvgTextInBox(s), [], 'svg #' + i));
 });

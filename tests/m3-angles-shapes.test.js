@@ -19,7 +19,13 @@ const sandbox = {
     registerLesson: (def) => { lessons[def.id] = def; },
     svg: {
       card: (inner, h) => `<svg viewBox="0 0 400 ${h}">${inner}</svg>`,
-      t: (x, y, vi, en) => `<text class="vi">${vi}</text><text class="en">${en}</text>`
+      // same markup as KL.svg.t in js/svg.js, so the size and fit checks below see real attributes
+      t: (x, y, vi, en, o = {}) => {
+        const size = o.size || 16, at = ` x="${x}" text-anchor="${o.anchor || 'middle'}"`;
+        if (!en || en === vi) return `<g class="bi-svg"><text${at} y="${y}" font-size="${size}">${vi}</text></g>`;
+        return `<g class="bi-svg"><text class="vi"${at} y="${y}" font-size="${size}">${vi}</text>` +
+          `<text class="en"${at} y="${y + Math.round(size * 1.05)}" font-size="${Math.round(size * 0.8)}">${en}</text></g>`;
+      }
     }
   }
 };
@@ -29,6 +35,10 @@ loadModule(path.join(dir, 'lesson.js'), sandbox);
 
 const model = widgets['m3-angles-shapes/set-square'].model;
 const lesson = lessons['m3-angles-shapes'];
+
+test('m3-angles-shapes: lesson version', () => {
+  assert.equal(lesson.version, 2);
+});
 
 test('m3-angles-shapes: angleAt, isRight, countRight, classify on all 4 widget polygons', () => {
   const shapes = model.shapes();
@@ -100,3 +110,44 @@ test('m3-angles-shapes: lesson has summary.links and connect questions with SVG'
   const connects = allQs.filter((q) => q.kind === 'connect' && q.figure && q.figure.svg);
   assert.ok(connects.length >= 2);
 });
+
+test('m3-angles-shapes: SVG text fits enclosing rect (Rule 91)', () => {
+  function checkSvgTextInBox(svg) {
+    const num = (s, k) => +(s.match(new RegExp('\\b' + k + '="([\\d.]+)"')) || [])[1];
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)]
+      .map((m) => ({ x: num(m[0], 'x') || 0, y: num(m[0], 'y') || 0, w: num(m[0], 'width'), h: num(m[0], 'height') }))
+      .filter((r) => r.w && r.h);
+    const errs = [];
+    let viFs = 0;   // size of the last VI (non-en) line; KL.svg.t draws its EN line right after it at 0.8x
+    for (const m of svg.matchAll(/<text\b([^>]*)>([^<]+)<\/text>/g)) {
+      const a = m[1], tx = num(a, 'x'), ty = num(a, 'y'), fs = num(a, 'font-size') || 18, txt = m[2].trim();
+      const isEn = /\bclass="[^"]*\ben\b/.test(a);
+      // A class="en" line already drawn smaller than its VI line has its real size in font-size: no extra factor.
+      // Only a full-size en-swap label (EN as big as its VI line) gets 0.8 for the narrower English letters.
+      const factor = isEn && fs >= viFs - 0.5 ? 0.8 : 1;
+      if (!isEn) viFs = fs;
+      if (!txt || Number.isNaN(tx) || Number.isNaN(ty)) continue;
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h)
+        .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs * factor;
+      if (est >= box.w - 16) errs.push(`"${txt}" est=${est.toFixed(1)} >= boxW-16=${box.w - 16}`);
+    }
+    return errs;
+  }
+  const bad = '<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="50"/><text x="50" y="40" font-size="20">CHỮ RẤT DÀI TRÀN KHUNG</text></svg>';
+  assert.ok(checkSvgTextInBox(bad).length > 0, 'negative self-test must catch overflowing text');
+  const svgs = [];
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push(v.svg);
+    Object.values(v).forEach(walk);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  svgs.forEach((s, i) => [...s.matchAll(/<text\b([^>]*)>/g)].filter((m) => !/\bclass="[^"]*\ben\b/.test(m[1])).forEach((m) => {
+    const f = +(m[1].match(/\bfont-size="([\d.]+)"/) || [])[1];
+    assert.ok(f >= 18, 'svg #' + i + ': VI figure text must be >= 18: ' + m[0]);
+  }));
+  svgs.forEach((s, i) => assert.deepEqual(checkSvgTextInBox(s), [], 'svg #' + i));
+});
+

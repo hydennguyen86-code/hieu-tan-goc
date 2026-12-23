@@ -47,16 +47,16 @@
     B(200, 148, 'Nhân số gam/ngày với 7 ngày:', 'Multiply daily grams by 7:', 18, PURPLE) +
     F(200, 200, '80 × 7 = 560 g', PURPLE, 22), 228);
 
-  /* Connect figure: Rabbit 1 kg hay bag, 120 g/day for 5 days */
+  /* Connect figure: Rabbit 1 kg hay bag, 120 g/day for 3 days (assumed, matches the apply table) */
   var picConnectBag = card(
     '<rect x="12" y="12" width="376" height="196" rx="14" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
     '<rect x="12" y="12" width="376" height="54" rx="10" fill="' + FILL.green + '"/>' +
     B(200, 34, 'Túi cỏ khô 1 kg (1 000 g)', '1 kg (1000 g) hay bag', 18, GREEN) +
     '<rect x="34" y="88" width="200" height="44" rx="8" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
-    F(134, 117, '120 × 5 = 600 g', BLUE, 19) +
+    F(134, 117, '120 × 3 = 360 g', BLUE, 19) +
     '<rect x="242" y="88" width="124" height="44" rx="8" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
     F(304, 117, '? g', ORANGE, 20) +
-    B(200, 162, 'Đã ăn 5 ngày → Còn bao nhiêu?', '5 days eaten → How much left?', 18, INK), 222);
+    B(200, 162, 'Đã ăn 3 ngày → Còn bao nhiêu?', '3 days eaten → How much left?', 18, INK), 222);
 
   /* Apply figure: Assumed daily rations table for 3 pets */
   var figApply = card(
@@ -104,7 +104,7 @@
 
   KL.registerLesson({
     id: 's3-pet-food',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Một túi hạt nặng 1 kg có đủ cho mèo ăn một tuần không, và vì sao mèo với thỏ ăn khác nhau hẳn?',
@@ -154,8 +154,8 @@
         ],
         answer: 1,
         reveal: {
-          vi: '**Chính xác!** Phải đổi cùng đơn vị trước: `1 kg = 1 000 g`. Với 1 000 g, mỗi ngày 80 g thì mèo ăn được cả tuần (560 g) mà vẫn còn dư nhiều!',
-          en: '**Right!** Convert to the same unit first: `1 kg = 1000 g`. Eating 80 g/day, a cat eats 560 g in a week with plenty left!'
+          vi: '**Chính xác!** Phải đổi cùng đơn vị trước: `1 kg = 1 000 g`. Với 1 000 g, mỗi ngày 80 g thì mèo ăn được cả tuần mà vẫn còn dư nhiều!',
+          en: '**Right!** Convert to the same unit first: `1 kg = 1000 g`. Eating 80 g/day, a cat can eat for a whole week with plenty left!'
         }
       },
 
@@ -188,10 +188,10 @@
           { type: 'check', question: { id: 's3pf-c1', type: 'mcq',
             prompt: { vi: 'Vì sao bộ răng của mèo và bộ răng của thỏ có hình dạng khác nhau?', en: 'Why are a cat\'s teeth shaped differently from a rabbit\'s teeth?' },
             options: [
-              { text: { vi: 'Để hợp với thức ăn từng loài', en: 'To match each animal\'s food' }, correct: true, feedback: { vi: 'Đúng! Mèo có răng nanh nhọn để giữ, xé thịt; thỏ có răng cửa gặm và răng hàm nghiền cỏ.', en: 'Right! Cats have sharp teeth for meat; rabbits have teeth for gnawing and grinding plants.' } },
-              { text: { vi: 'Vì thỏ sống lâu hơn mèo nhiều năm', en: 'Because rabbits live much longer' }, feedback: { vi: 'Hình dạng răng phụ thuộc vào loại thức ăn (thịt hay cỏ), không phải tuổi thọ.', en: 'Tooth shape depends on diet, not lifespan.' } },
-              { text: { vi: 'Vì mèo ăn nhiều gam hơn thỏ mỗi ngày', en: 'Because cats eat more grams daily' }, feedback: { vi: 'Thỏ ăn cỏ nặng hơn (120 g) nhưng khác răng là do kiểu thức ăn.', en: 'Tooth shape matches food type, not daily weight.' } },
-              { text: { vi: 'Vì thỏ không dùng răng khi ăn cỏ', en: 'Because rabbits never use teeth' }, feedback: { vi: 'Thỏ dùng răng liên tục để gặm và nghiền cỏ khô.', en: 'Rabbits use teeth constantly to gnaw and grind hay.' } }
+              { text: { vi: 'Vì mỗi loài ăn món khác nhau', en: 'Because they eat different food' }, correct: true, feedback: { vi: 'Đúng! Mèo có răng nanh nhọn để giữ, xé thịt; thỏ có răng cửa gặm và răng hàm nghiền cỏ.', en: 'Right! Cats have sharp teeth for meat; rabbits have teeth for gnawing and grinding plants.' } },
+              { text: { vi: 'Vì thỏ sống lâu hơn mèo', en: 'Because rabbits live longer' }, feedback: { vi: 'Hình dạng răng phụ thuộc vào loại thức ăn (thịt hay cỏ), không phải tuổi thọ.', en: 'Tooth shape depends on diet, not lifespan.' } },
+              { text: { vi: 'Vì mèo ăn nhiều hơn thỏ', en: 'Because cats eat more daily' }, feedback: { vi: 'Thỏ ăn cỏ nặng hơn (120 g) nhưng khác răng là do kiểu thức ăn.', en: 'Tooth shape matches food type, not daily weight.' } },
+              { text: { vi: 'Vì thỏ không dùng răng ăn cỏ', en: 'Because rabbits never chew' }, feedback: { vi: 'Thỏ dùng răng liên tục để gặm và nghiền cỏ khô.', en: 'Rabbits use teeth constantly to gnaw and grind hay.' } }
             ],
             explain: { vi: 'Cấu tạo răng và miệng của động vật thích nghi với loại thức ăn chúng ăn.', en: 'An animal\'s teeth and mouth are adapted to the food it eats.' } } },
           { type: 'callout', kind: 'warning', text: {
@@ -202,9 +202,9 @@
             prompt: { vi: 'Giả sử mỗi ngày chó con ăn 90 g hạt. Trong 1 tuần (7 ngày), chó con ăn hết bao nhiêu gam?', en: 'Assume a puppy eats 90 g of food each day. How many grams does it eat in 1 week (7 days)?' },
             options: [
               { text: { vi: '630 g', en: '630 g' }, correct: true, feedback: { vi: 'Chuẩn! 90 × 7 = 630 g.', en: 'Right! 90 × 7 = 630 g.' } },
-              { text: { vi: '97 g vì lấy 90 cộng 7', en: '97 g from adding 90 + 7' }, feedback: { vi: '7 ngày ăn 7 lần nên phải nhân 90 × 7, không cộng.', en: '7 days means multiplying 90 × 7, not adding.' } },
-              { text: { vi: '540 g vì chỉ tính 6 ngày', en: '540 g for only 6 days' }, feedback: { vi: '1 tuần có 7 ngày nên phải nhân với 7.', en: 'A week has 7 days, so multiply by 7.' } },
-              { text: { vi: '63 g vì quên chữ số 0', en: '63 g missing the zero' }, feedback: { vi: '9 chục × 7 = 63 chục, nhớ viết thêm chữ số 0.', en: '9 tens × 7 = 63 tens; remember the zero.' } }
+              { text: { vi: '97 g', en: '97 g' }, feedback: { vi: '7 ngày ăn 7 lần nên phải nhân 90 × 7, không cộng 90 + 7.', en: '7 days means multiplying 90 × 7, not adding 90 + 7.' } },
+              { text: { vi: '540 g', en: '540 g' }, feedback: { vi: '1 tuần có 7 ngày nên phải nhân với 7, không phải 6 ngày.', en: 'A week has 7 days, so multiply by 7, not 6.' } },
+              { text: { vi: '63 g', en: '63 g' }, feedback: { vi: '9 chục × 7 = 63 chục, nhớ viết thêm chữ số 0.', en: '9 tens × 7 = 63 tens; remember the zero.' } }
             ],
             explain: { vi: 'Một tuần có 7 ngày: 90 × 7 = 630 (g).', en: 'One week has 7 days: 90 × 7 = 630 g.' } } }
         ]
@@ -237,34 +237,34 @@
           { id: 's3pf-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnectBag,
-              alt: { vi: 'Túi cỏ khô 1 kg (1 000 g), thỏ đã ăn 5 ngày (120 × 5 = 600 g), hỏi phần còn lại.', en: '1 kg (1000 g) hay bag, rabbit ate 5 days (120 × 5 = 600 g), find remainder.' }
+              alt: { vi: 'Túi cỏ khô 1 kg (1 000 g), thỏ đã ăn 3 ngày (120 × 3 = 360 g), hỏi phần còn lại.', en: '1 kg (1000 g) hay bag, rabbit ate 3 days (120 × 3 = 360 g), find remainder.' }
             },
-            prompt: { vi: 'Nhìn hình trên: túi cỏ khô nặng 1 kg, thỏ ăn 120 g mỗi ngày trong 5 ngày. Trong túi còn bao nhiêu gam cỏ?', en: 'From the figure: a 1 kg hay bag feeds a rabbit 120 g/day for 5 days. How many grams of hay remain?' },
+            prompt: { vi: 'Nhìn hình trên. Giả sử thỏ ăn 120 g cỏ mỗi ngày; túi cỏ khô nặng 1 kg, thỏ đã ăn 3 ngày. Trong túi còn bao nhiêu gam cỏ?', en: 'From the figure. Assume a rabbit eats 120 g of hay a day; the hay bag weighs 1 kg and it has eaten for 3 days. How many grams of hay remain?' },
             options: [
-              { text: { vi: '400 g', en: '400 g' }, correct: true, feedback: { vi: 'Chuẩn! 1 kg = 1 000 g; 5 ngày ăn 120 × 5 = 600 g; còn 1 000 − 600 = 400 g.', en: 'Right! 1000 − (120 × 5) = 1000 − 600 = 400 g.' } },
-              { text: { vi: '600 g là lượng cỏ còn thừa', en: '600 g left inside the bag' }, feedback: { vi: '600 g là lượng thỏ đã ăn, chưa trừ khỏi 1 000 g.', en: '600 g is what was eaten, not what remains.' } },
-              { text: { vi: '880 g vì chỉ trừ 1 ngày ăn', en: '880 g from 1 day only' }, feedback: { vi: 'Thỏ ăn 5 ngày (600 g), không phải 1 ngày (120 g).', en: 'Subtract 5 days (600 g), not 1 day (120 g).' } },
-              { text: { vi: '500 g vì chia đôi túi cỏ', en: '500 g from halving the bag' }, feedback: { vi: '1 000 − 600 = 400 g, không phải 500 g.', en: '1000 − 600 = 400 g, not 500 g.' } }
+              { text: { vi: '640 g', en: '640 g' }, correct: true, feedback: { vi: 'Chuẩn! 1 kg = 1 000 g; 3 ngày ăn 120 × 3 = 360 g; còn 1 000 − 360 = 640 g.', en: 'Right! 1000 − (120 × 3) = 1000 − 360 = 640 g.' } },
+              { text: { vi: '360 g', en: '360 g' }, feedback: { vi: '360 g là lượng thỏ đã ăn trong 3 ngày, chưa trừ khỏi 1 000 g.', en: '360 g is what was eaten in 3 days, not what remains.' } },
+              { text: { vi: '880 g', en: '880 g' }, feedback: { vi: 'Thỏ ăn 3 ngày (360 g), không phải 1 ngày (120 g).', en: 'Subtract 3 days (360 g), not 1 day (120 g).' } },
+              { text: { vi: '740 g', en: '740 g' }, feedback: { vi: 'Khi trừ 1 000 − 360 phải mượn 1 trăm, nên chỉ còn 6 trăm: được 640 g.', en: 'In 1000 − 360 you borrow 1 hundred, leaving 6 hundreds: 640 g.' } }
             ],
-            explain: { vi: 'Đổi 1 kg = 1 000 g; 5 ngày ăn 120 × 5 = 600 g; còn lại 1 000 − 600 = 400 g.', en: '1 kg = 1000 g; 5 days = 600 g; remaining = 1000 − 600 = 400 g.' } },
+            explain: { vi: 'Đổi 1 kg = 1 000 g; 3 ngày ăn 120 × 3 = 360 g; còn lại 1 000 − 360 = 640 g.', en: '1 kg = 1000 g; 3 days = 360 g; remaining = 1000 − 360 = 640 g.' } },
 
           { id: 's3pf-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Giả sử mỗi ngày thỏ ăn 110 g cỏ khô. Trong 1 tuần (7 ngày), thỏ ăn hết bao nhiêu gam cỏ khô?', en: 'Assume a rabbit eats 110 g of hay daily. How many grams of hay does it eat in 1 week (7 days)?' },
-            answer: 770, tolerance: 0, unit: { vi: 'g', en: 'g' },
+            prompt: { vi: 'Giả sử mèo ăn 80 g, rùa ăn 30 g mỗi ngày. Một tuần mèo ăn nhiều hơn rùa bao nhiêu gam?', en: 'Assume a cat eats 80 g and a turtle eats 30 g each day. In one week, how many more grams does the cat eat than the turtle?' },
+            answer: 350, tolerance: 0, unit: { vi: 'g', en: 'g' },
             commonErrors: [
-              { value: 117, feedback: { vi: '7 ngày ăn 7 lần nên phải nhân 110 × 7, không cộng 110 + 7.', en: 'Multiply 110 × 7; do not add 110 + 7.' } },
-              { value: 77, feedback: { vi: '11 chục × 7 = 77 chục, nhớ viết thêm chữ số 0.', en: '11 tens × 7 = 77 tens; remember the zero.' } }
+              { value: 50, feedback: { vi: '50 g mới là hơn kém trong 1 ngày; một tuần có 7 ngày: 50 × 7 = 350 g.', en: '50 g is the gap for 1 day; a week has 7 days: 50 × 7 = 350 g.' } },
+              { value: 770, feedback: { vi: '770 g là cả hai con ăn cộng lại; đề hỏi mèo ăn nhiều hơn nên phải trừ.', en: '770 g is both pets together; "how many more" means subtract.' } }
             ],
-            wrongFeedback: { vi: 'Tính 110 × 7.', en: 'Compute 110 × 7.' },
-            explain: { vi: '110 × 7 = 770 (g).', en: '110 × 7 = 770 g.' } },
+            wrongFeedback: { vi: 'Tính 80 × 7 và 30 × 7 rồi lấy số lớn trừ số bé.', en: 'Compute 80 × 7 and 30 × 7, then subtract the smaller from the larger.' },
+            explain: { vi: '80 × 7 = 560 g; 30 × 7 = 210 g; 560 − 210 = 350 (g).', en: '80 × 7 = 560 g; 30 × 7 = 210 g; 560 − 210 = 350 g.' } },
 
           { id: 's3pf-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Hùng thấy nhà còn miếng sô-cô-la và cá kho mặn liền cho mèo ăn để tiết kiệm hạt. Hùng làm sai ở đâu?', en: 'Hung feeds his cat leftover chocolate and salty braised fish to save kibble. What is Hung\'s mistake?' },
             options: [
               { text: { vi: 'Sô-cô-la và đồ mặn hại mèo', en: 'Chocolate and salt harm cats' }, correct: true, feedback: { vi: 'Đúng! Sô-cô-la gây độc và đồ kho mặn hại thận của mèo; chỉ nên cho ăn đồ dành riêng cho mèo.', en: 'Right! Chocolate is toxic and salty food harms cats; feed pet-safe meals.' } },
-              { text: { vi: 'Vì mèo không ăn cá bao giờ cả', en: 'Because cats never eat any fish' }, feedback: { vi: 'Mèo ăn được cá nấu nhạt, bỏ xương; điều sai là cá kho mặn và sô-cô-la.', en: 'Plain boneless fish is fine; salty sauce and chocolate are harmful.' } },
-              { text: { vi: 'Vì Hùng chưa cân xem nặng mấy kg', en: 'Because Hung did not weigh in kg' }, feedback: { vi: 'Dù cân đúng gam thì sô-cô-la và đồ mặn vẫn có hại cho mèo.', en: 'Even small amounts of chocolate or salty food are unsafe.' } },
-              { text: { vi: 'Hùng làm đúng vì mèo ăn gì cũng được', en: 'Hung is right since cats eat all' }, feedback: { vi: 'Không phải đồ ăn nào của người cũng an toàn cho thú cưng.', en: 'Many human foods are unsafe for pets.' } }
+              { text: { vi: 'Vì mèo không ăn cá bao giờ', en: 'Because cats never eat fish' }, feedback: { vi: 'Mèo ăn được cá nấu nhạt, bỏ xương; điều sai là cá kho mặn và sô-cô-la.', en: 'Plain boneless fish is fine; salty sauce and chocolate are harmful.' } },
+              { text: { vi: 'Vì Hùng chưa cân đồ ăn', en: 'Because Hung did not weigh it' }, feedback: { vi: 'Dù cân đúng gam thì sô-cô-la và đồ mặn vẫn có hại cho mèo.', en: 'Even small amounts of chocolate or salty food are unsafe.' } },
+              { text: { vi: 'Hùng không sai chỗ nào', en: 'Hung made no mistake' }, feedback: { vi: 'Không phải đồ ăn nào của người cũng an toàn cho thú cưng.', en: 'Many human foods are unsafe for pets.' } }
             ],
             explain: { vi: 'Mèo không ăn được sô-cô-la và đồ mặn của người vì dễ gây hại sức khoẻ.', en: 'Chocolate and salty human foods are harmful to cats.' } },
 
@@ -324,9 +324,9 @@
             prompt: { vi: 'Ở quê nhà bà nuôi gà. Gà ăn được cả thóc, rau xanh lẫn giun, sâu bọ. Gà thuộc nhóm động vật nào?', en: 'At grandma\'s farm, chickens eat rice grain, greens, and worms. Which diet group do chickens belong to?' },
             options: [
               { text: { vi: 'Ăn cả thực vật và động vật', en: 'Eats both plants and animals' }, correct: true, feedback: { vi: 'Đúng! Thóc, rau là thực vật còn giun, sâu là động vật nên gà ăn cả hai.', en: 'Right! Grain and greens are plants; worms are animals, so chickens eat both.' } },
-              { text: { vi: 'Chỉ ăn thực vật giống con thỏ', en: 'Eats only plants like a rabbit' }, feedback: { vi: 'Gà còn ăn thêm giun và sâu bọ (động vật nhỏ).', en: 'Chickens also eat worms and insects.' } },
-              { text: { vi: 'Chỉ ăn động vật giống con mèo', en: 'Eats only animals like a cat' }, feedback: { vi: 'Gà ăn rất nhiều thóc, ngô, rau xanh (thực vật).', en: 'Chickens also eat grain and greens.' } },
-              { text: { vi: 'Không cần ăn mà chỉ uống nước', en: 'Needs no food, only drinks water' }, feedback: { vi: 'Mọi con vật đều cần thức ăn và nước để sống.', en: 'All animals need both food and water to live.' } }
+              { text: { vi: 'Chỉ ăn thực vật như thỏ', en: 'Eats only plants like a rabbit' }, feedback: { vi: 'Gà còn ăn thêm giun và sâu bọ (động vật nhỏ).', en: 'Chickens also eat worms and insects.' } },
+              { text: { vi: 'Chỉ ăn động vật như mèo', en: 'Eats only animals like a cat' }, feedback: { vi: 'Gà ăn rất nhiều thóc, ngô, rau xanh (thực vật).', en: 'Chickens also eat grain and greens.' } },
+              { text: { vi: 'Không ăn, chỉ uống nước', en: 'Eats nothing, drinks only water' }, feedback: { vi: 'Mọi con vật đều cần thức ăn và nước để sống.', en: 'All animals need both food and water to live.' } }
             ],
             explain: { vi: 'Gà ăn cả thóc rau (thực vật) lẫn giun sâu (động vật) nên thuộc nhóm ăn cả hai.', en: 'Chickens eat plants and small animals, so they belong to the omnivore group.' } }
         ],

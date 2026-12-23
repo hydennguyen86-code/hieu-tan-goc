@@ -68,7 +68,7 @@
       '<polyline points="42,84 56,84 56,98" fill="none" stroke="#16a34a" stroke-width="2.5"/>' +
       '<polygon points="154,98 198,36 242,98" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
       '<rect x="288" y="38" width="62" height="62" fill="#fde68a" stroke="#b45309" stroke-width="3"/>' +
-      t(72, 136, 'Ê KE 90°', 'RIGHT 90°', { size: 22, weight: 800, fill: '#15803d', anchor: 'middle' }) +
+      t(72, 136, 'Ê KE', 'SET SQUARE', { size: 22, weight: 800, fill: '#15803d', anchor: 'middle' }) +
       t(198, 136, '3 CẠNH', '3 SIDES', { size: 22, weight: 800, fill: '#1d4ed8', anchor: 'middle' }) +
       t(319, 136, '4 CẠNH', '4 SIDES', { size: 22, weight: 800, fill: '#b45309', anchor: 'middle' }) +
       t(200, 204, 'ĐỈNH · CẠNH · GÓC VUÔNG', 'VERTEX · SIDE · RIGHT ANGLE', { size: 20, weight: 800, fill: '#0f172a', anchor: 'middle' }),
@@ -82,7 +82,7 @@
       '<rect x="50" y="42" width="156" height="92" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
       '<polygon points="50,134 112,134 50,82" fill="rgba(250,204,21,0.65)" stroke="#ca8a04" stroke-width="2.5"/>' +
       '<polyline points="50,120 64,120 64,134" fill="none" stroke="#b45309" stroke-width="2.5"/>' +
-      t(298, 92, 'KHỚP 2 CẠNH', 'FITS BOTH', { size: 22, weight: 800, fill: '#166534', anchor: 'middle' }),
+      t(298, 92, 'GÓC VUÔNG?', 'RIGHT ANGLE?', { size: 22, weight: 800, fill: '#166534', anchor: 'middle' }),
       190
     );
   }
@@ -98,14 +98,14 @@
       '<rect x="14" y="14" width="372" height="162" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
       '<polygon points="' + pts + '" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>' +
       t(278, 72, 'CẠNH = 5 cm', 'SIDE = 5 cm', { size: 22, weight: 800, fill: '#166534', anchor: 'middle' }) +
-      '<text x="278" y="138" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8">4 × 5 = 20 cm</text>',
+      t(278, 134, 'CHU VI = ? cm', 'PERIMETER = ? cm', { size: 22, weight: 800, fill: '#1d4ed8', anchor: 'middle' }),
       190
     );
   }
 
 KL.registerLesson({
   "id": "m3-angles-shapes",
-  "version": 1,
+  "version": 2,
   "minutes": 25,
   "summary": {
     "vi": "Xoay nghiêng một hình vuông đi một chút, nó có còn là hình vuông nữa không?",
@@ -209,8 +209,8 @@ KL.registerLesson({
       "figure": {
         "svg": figHook(),
         "alt": {
-          "vi": "Hình 1 là hình vuông đặt thẳng, Hình 2 là hình vuông giống hệt nhưng xoay nghiêng 30 độ",
-          "en": "Shape 1 is an upright square and Shape 2 is the same square tilted by 30 degrees"
+          "vi": "Hình 1 là hình vuông đặt thẳng, Hình 2 là hình vuông giống hệt nhưng đặt xoay nghiêng",
+          "en": "Shape 1 is an upright square and Shape 2 is the same square set tilted"
         }
       },
       "prompt": {
@@ -295,8 +295,8 @@ KL.registerLesson({
             {
               "svg": figChainAngles(),
               "alt": {
-                "vi": "So sánh góc vuông 90 độ, góc nhỏ hơn và góc lớn hơn góc vuông",
-                "en": "Comparing a 90 degree right angle with smaller and larger non-right angles"
+                "vi": "So sánh góc vuông với góc nhỏ hơn và góc lớn hơn góc vuông",
+                "en": "Comparing a right angle with smaller and larger non-right angles"
               },
               "text": {
                 "vi": "Cạnh còn lại trùng ê ke là góc vuông; lệch là không vuông.",
@@ -348,8 +348,8 @@ KL.registerLesson({
             "options": [
               {
                 "text": {
-                  "vi": "Hình tam giác vuông.",
-                  "en": "A right triangle."
+                  "vi": "Tam giác.",
+                  "en": "Triangle."
                 },
                 "feedback": {
                   "vi": "Hình tam giác chỉ có 3 đỉnh và 3 cạnh, không có 4 cạnh.",
@@ -370,8 +370,8 @@ KL.registerLesson({
               },
               {
                 "text": {
-                  "vi": "Hình tứ giác không có góc vuông nào.",
-                  "en": "A quadrilateral with no right angles."
+                  "vi": "Hình tứ giác không vuông.",
+                  "en": "A quad, no right angle."
                 },
                 "feedback": {
                   "vi": "Đề bài đã cho rõ hình có đủ 4 góc vuông.",
@@ -392,8 +392,8 @@ KL.registerLesson({
       "figure": {
         "svg": figSummary(),
         "alt": {
-          "vi": "Tóm tắt góc vuông 90 độ, hình tam giác 3 cạnh và hình tứ giác 4 cạnh",
-          "en": "Summary of 90 degree right angle, 3-sided triangle, and 4-sided quadrilateral"
+          "vi": "Tóm tắt: ê ke kiểm tra góc vuông, hình tam giác 3 cạnh và hình tứ giác 4 cạnh",
+          "en": "Summary: a set square checks right angles, a 3-sided triangle and a 4-sided quadrilateral"
         }
       },
       "links": [
@@ -461,8 +461,8 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Để so sánh đúng cạnh còn lại với góc 90°.",
-                "en": "To compare the second side accurately to 90°."
+                "vi": "Vì phải so cạnh còn lại với cạnh ê ke.",
+                "en": "Because the other side must match its edge."
               },
               "feedback": {
                 "vi": "Đặt lệch đỉnh sẽ làm cạnh ê ke không so sánh đúng độ mở của góc.",
@@ -472,8 +472,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Vì nếu đặt lệch thì chiếc ê ke sẽ tự bị cong cạnh thước nhựa đi.",
-                "en": "Because placing it off-center will bend the plastic set square."
+                "vi": "Vì đặt lệch sẽ làm cong cạnh ê ke nhựa.",
+                "en": "Because placing it off bends the tool."
               },
               "feedback": {
                 "vi": "Ê ke không bị cong, nhưng kết quả kiểm tra góc sẽ sai lệch.",
@@ -483,8 +483,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Vì thước ê ke chỉ đo được các góc có cạnh dài hơn 10 cm trên giấy.",
-                "en": "Because a set square only works on angles with sides longer than 10 cm."
+                "vi": "Vì ê ke chỉ đo được cạnh dài hơn 10 cm.",
+                "en": "Because it only measures sides over 10 cm."
               },
               "feedback": {
                 "vi": "Độ lớn của góc không phụ thuộc độ dài cạnh; cạnh ngắn vẫn kiểm tra được bình thường.",
@@ -495,7 +495,7 @@ KL.registerLesson({
           ],
           "explain": {
             "vi": "Trùng đỉnh và trùng một cạnh góc vuông của ê ke giúp so sánh chính xác cạnh còn lại với góc vuông.",
-            "en": "Aligning the vertex and one leg lets you compare the second side cleanly to 90°."
+            "en": "Matching the vertex and one side lets you compare the other side with the other edge of the set square."
           }
         },
         {
@@ -509,8 +509,8 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Bình quên đo tổng độ dài của cả hai cạnh rồi mới đem so sánh.",
-                "en": "Binh forgot to add both side lengths together before comparing."
+                "vi": "Bình quên cộng độ dài hai cạnh của góc trước khi so.",
+                "en": "Binh forgot to add both side lengths before comparing."
               },
               "feedback": {
                 "vi": "Độ lớn góc đo bằng độ mở giữa hai cạnh, không phải cộng độ dài cạnh.",
@@ -520,8 +520,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Hai góc vuông luôn bằng nhau, không phụ thuộc độ dài cạnh.",
-                "en": "All right angles are equal regardless of side length."
+                "vi": "Mọi góc vuông đều bằng nhau, dù cạnh dài hay ngắn.",
+                "en": "All right angles are equal, whatever the side length."
               },
               "feedback": {
                 "vi": "Kéo dài hai cạnh của một góc không hề làm thay đổi độ mở của góc đó.",
@@ -531,12 +531,12 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Bình vẽ nhầm vì một góc vuông chỉ được phép có cạnh dài tối đa 5 cm.",
-                "en": "Binh drew it wrong because a right angle can have sides at most 5 cm long."
+                "vi": "Góc vuông chỉ được có cạnh dài tối đa 5 cm trên vở.",
+                "en": "Right angle sides may be at most 5 cm long on paper."
               },
               "feedback": {
                 "vi": "Cạnh của góc có thể dài tuỳ ý (2 cm, 8 cm hay dài hơn nữa).",
-                "en": "An angle sides can be any length at all."
+                "en": "The sides of an angle can be any length at all."
               },
               "correct": false
             }
@@ -557,8 +557,8 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Hai hình vuông nhỏ hơn có bốn góc vuông bằng nhau.",
-                "en": "Two smaller squares with four equal right angles."
+                "vi": "Hai hình vuông nhỏ có bốn góc vuông.",
+                "en": "Two smaller squares with right angles."
               },
               "feedback": {
                 "vi": "Đường cắt chéo nối hai đỉnh đối diện chia hình chữ nhật thành hai hình có 3 cạnh.",
@@ -579,8 +579,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Hai hình tứ giác mới không có cạnh nào bằng nhau cả.",
-                "en": "Two new quadrilaterals with no equal sides at all."
+                "vi": "Hai hình tứ giác mới không có cạnh nào bằng nhau.",
+                "en": "Two quadrilaterals with no equal sides at all."
               },
               "feedback": {
                 "vi": "Đếm số cạnh sau khi cắt chéo: mỗi mảnh chỉ có 3 cạnh nên là hình tam giác.",
@@ -664,8 +664,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Chỉ cần một cạnh của khung tranh chạm nhẹ vào cạnh dài nhất của chiếc ê ke.",
-                "en": "Only one edge of the frame needs to touch the longest edge of the set square."
+                "vi": "Chỉ cần một cạnh chạm vào cạnh dài nhất của chiếc ê ke.",
+                "en": "Only one edge needs to touch the longest set square side."
               },
               "feedback": {
                 "vi": "Cạnh dài nhất của ê ke không tạo góc vuông; phải dùng đúng hai cạnh góc vuông.",
@@ -675,8 +675,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Khung tranh được treo thật ngay ngắn song song với mặt đất là đủ.",
-                "en": "Hanging the frame level with the floor is enough proof."
+                "vi": "Khung tranh treo ngay ngắn song song với mặt đất.",
+                "en": "Hanging the frame level with the floor is enough."
               },
               "feedback": {
                 "vi": "Một khung bị méo vẫn có thể đặt cạnh đáy song song mặt đất; phải kiểm tra bằng ê ke.",
@@ -727,8 +727,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Sơn khung cửa màu nâu đậm hơn để nhìn giống hình chữ nhật hơn.",
-                "en": "Paint the door frame darker brown so it looks more rectangular."
+                "vi": "Sơn khung cửa màu nâu đậm cho giống hơn.",
+                "en": "Paint the frame darker brown to match."
               },
               "feedback": {
                 "vi": "Màu sơn không làm thay đổi góc hay hình dạng của khung gỗ.",
@@ -738,8 +738,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Cắt bớt 2 cạnh dài xuống còn 1 m rồi mới dùng thước đo lại.",
-                "en": "Cut the 2 m sides down to 1 m before measuring again."
+                "vi": "Cắt bớt 2 cạnh dài xuống 1 m rồi đo lại.",
+                "en": "Cut both 2 m sides to 1 m and recheck."
               },
               "feedback": {
                 "vi": "Cắt xuống 1 m sẽ biến khung cửa thành hình vuông nhỏ, không đúng kích thước cửa.",
@@ -750,7 +750,7 @@ KL.registerLesson({
           ],
           "explain": {
             "vi": "Một khung có 2 cặp cạnh bằng nhau vẫn có thể bị nghiêng méo; cần kiểm tra góc vuông bằng ê ke.",
-            "en": "Equal opposite sides can still slant; checking right angles ensures a square frame."
+            "en": "Equal opposite sides can still slant; checking right angles ensures a true rectangle."
           }
         },
         {
@@ -803,8 +803,8 @@ KL.registerLesson({
           "figure": {
             "svg": figConnectPerim(),
             "alt": {
-              "vi": "Hình vuông xoay nghiêng có cạnh 5 cm và chu vi 4 nhân 5 bằng 20 cm",
-              "en": "Tilted square with side 5 cm and perimeter 4 times 5 equals 20 cm"
+              "vi": "Hình vuông xoay nghiêng có cạnh 5 cm, hỏi chu vi",
+              "en": "Tilted square with side 5 cm, asking its perimeter"
             }
           }
         },
