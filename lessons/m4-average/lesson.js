@@ -1,6 +1,6 @@
-/* m4-average · Trung bình mỗi lần là bao nhiêu? (Toán 4, CT GDPT 2018).
+/* m4-average · Trung bình mỗi lần là bao nhiêu? (Chương trình GDPT 2018 lớp 4).
  * Original Vietnamese-English lesson, inline SVGs via KL.svg, widget m4-average/level-bars.
- * Grounded in CT GDPT 2018 môn Toán lớp 4 (Thông tư 32/2018/TT-BGDĐT): finding the arithmetic mean
+ * Grounded in Chương trình GDPT 2018 môn Toán lớp 4 (Thông tư 32/2018/TT-BGDĐT): finding the arithmetic mean
  * of whole numbers and solving real-world comparison problems without decimals or percentages.
  */
 (function (root) {
@@ -9,9 +9,22 @@
   var INK = '#1e293b', VIOLET = '#7c3aed', GREEN = '#15803d', BLUE = '#0284c7', AMBER = '#b45309', RED = '#dc2626';
 
   function b(vi, en) { return { vi: vi, en: en }; }
+  function f1(v) { return +(+v).toFixed(1); }
   function lbl(x, y, vi, en, o) {
     o = o || {};
-    return S.t(x, y, vi, en, { size: o.size || 21, weight: o.weight || 800, fill: o.fill || INK, anchor: o.anchor || 'middle' });
+    var fs = o.size || 21;
+    var anchor = o.anchor || 'middle';
+    var weight = o.weight || 800;
+    var fill = o.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + f1(x) + '" y="' + f1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + S.esc(String(en)) + '</text>' +
+      '</g>';
   }
   function search(lang, title, q) {
     return { kind: 'search', source: 'YouTube', lang: lang, title: title,
@@ -28,124 +41,167 @@
   }
 
   /* ---------- SVG figures (viewBox 400 wide, font >= 21, Rule 91 box-fit verified) ---------- */
-  var figHook = {
-    svg: S.card(
-      '<rect x="14" y="14" width="178" height="202" rx="14" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2.5"/>' +
-      lbl(103, 52, 'Tổ A (3 bạn)', 'Team A (3)', { size: 21, fill: VIOLET }) +
-      '<circle class="obj-kid-a" cx="55" cy="96" r="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<circle class="obj-kid-a" cx="103" cy="96" r="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<circle class="obj-kid-a" cx="151" cy="96" r="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      lbl(103, 166, 'Tổng 15 thiệp', '15 cards total', { size: 21, fill: INK }) +
-      '<rect x="208" y="14" width="178" height="202" rx="14" fill="#ecfdf5" stroke="#86efac" stroke-width="2.5"/>' +
-      lbl(297, 52, 'Tổ B (5 bạn)', 'Team B (5)', { size: 21, fill: GREEN }) +
-      '<circle class="obj-kid-b" cx="233" cy="96" r="11" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<circle class="obj-kid-b" cx="265" cy="96" r="11" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<circle class="obj-kid-b" cx="297" cy="96" r="11" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<circle class="obj-kid-b" cx="329" cy="96" r="11" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<circle class="obj-kid-b" cx="361" cy="96" r="11" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      lbl(297, 166, 'Tổng 20 thiệp', '20 cards total', { size: 21, fill: INK }), 232),
-    alt: b('So sánh hai tổ làm thiệp: Tổ A có 3 bạn làm tổng 15 thiệp; Tổ B có 5 bạn làm tổng 20 thiệp.', 'Comparing two teams: Team A has 3 students making 15 cards; Team B has 5 students making 20 cards.')
-  };
+  /** One child: head (class cls) and shoulders, head centre (x, y). */
+  function kid(x, y, cls, shirt) {
+    return '<path d="M' + (x - 14) + ',' + (y + 30) + ' V' + (y + 25) + ' Q' + (x - 14) + ',' + (y + 14) + ' ' + x + ',' + (y + 14) + ' Q' + (x + 14) + ',' + (y + 14) + ' ' + (x + 14) + ',' + (y + 25) + ' V' + (y + 30) + ' Z" fill="' + shirt + '" stroke="' + INK + '" stroke-width="1.5"/>' +
+      '<circle class="' + cls + '" cx="' + x + '" cy="' + y + '" r="11" fill="#fcd9b6" stroke="' + INK + '" stroke-width="1.8"/>' +
+      '<path d="M' + (x - 11) + ',' + (y - 2) + ' A11,11 0 0 1 ' + (x + 11) + ',' + (y - 2) + ' Z" fill="#3f2a1d"/>' +
+      '<circle cx="' + (x - 4) + '" cy="' + (y + 3) + '" r="1.5" fill="' + INK + '"/><circle cx="' + (x + 4) + '" cy="' + (y + 3) + '" r="1.5" fill="' + INK + '"/>';
+  }
+  /** One greeting card with a heart, top left corner (x, y). */
+  function wish(x, y, cls) {
+    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="16" height="21" rx="2" fill="#fff" stroke="#be185d" stroke-width="1.6"/>' +
+      '<path d="M' + (x + 8) + ',' + (y + 15) + ' L' + (x + 4) + ',' + (y + 10) + ' Q' + (x + 5) + ',' + (y + 6) + ' ' + (x + 8) + ',' + (y + 9) + ' Q' + (x + 11) + ',' + (y + 6) + ' ' + (x + 12) + ',' + (y + 10) + ' Z" fill="#f472b6"/>';
+  }
+  /** A stack of n blocks standing on baseY. */
+  function stack(cx, baseY, n, w, h, cls, fill, stroke) {
+    var s = '';
+    for (var k = 0; k < n; k++) s += '<rect class="' + cls + '" x="' + (cx - w / 2) + '" y="' + (baseY - (k + 1) * h) + '" width="' + w + '" height="' + (h - 2) + '" rx="2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.4"/>';
+    return s;
+  }
+  function floor(x1, x2, y) { return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#94a3b8" stroke-width="2.5"/>'; }
 
+  /* hook: the cards lie in rows of 8, never one row or pile per child */
+  var figHook = (function () {
+    function team(x0, kids, cards, k, title, total, fill, line, ink, shirt) {
+      var cx = x0 + 89, s = '<rect x="' + x0 + '" y="14" width="178" height="262" rx="14" fill="' + fill + '" stroke="' + line + '" stroke-width="2.5"/>', i;
+      s += lbl(cx, 42, title[0], title[1], { size: 21, fill: ink });
+      for (i = 0; i < kids; i++) s += kid(cx + (i - (kids - 1) / 2) * 33, 97, 'obj-kid-' + k, shirt);
+      for (i = 0; i < cards; i++) s += wish(x0 + 10 + (i % 8) * 20, 140 + Math.floor(i / 8) * 26, 'obj-card-' + k);
+      return s + lbl(cx, 241, total[0], total[1], { size: 21, fill: INK });
+    }
+    return {
+      svg: S.card(team(14, 3, 15, 'a', ['Tổ A (3 bạn)', 'Team A (3)'], ['15 thiệp', '15 cards'], '#f5f3ff', '#a78bfa', VIOLET, '#c4b5fd') +
+        team(208, 5, 20, 'b', ['Tổ B (5 bạn)', 'Team B (5)'], ['20 thiệp', '20 cards'], '#ecfdf5', '#86efac', GREEN, '#86efac'), 290),
+      alt: b('Tổ A có 3 bạn, phía dưới là 15 tấm thiệp. Tổ B có 5 bạn, phía dưới là 20 tấm thiệp.', 'Team A has 3 students with 15 cards below them. Team B has 5 students with 20 cards below them.')
+    };
+  })();
+
+  /* leveling: 2, 3, 4 blocks -> 3, 3, 3 (9 blocks on both sides) */
   var figLevelIdea = {
     svg: S.card(
-      '<rect x="14" y="14" width="176" height="196" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2.5"/>' +
-      '<rect x="36" y="130" width="32" height="44" rx="4" fill="#8b5cf6"/>' +
-      '<rect x="86" y="108" width="32" height="66" rx="4" fill="#8b5cf6"/>' +
-      '<rect x="136" y="86" width="32" height="88" rx="4" fill="#8b5cf6"/>' +
-      lbl(102, 54, 'Chưa đều', 'Uneven', { size: 21, fill: VIOLET }) +
-      S.arrow(194, 112, 206, 112, GREEN, 4) +
-      '<rect x="210" y="14" width="176" height="196" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' +
-      '<rect x="232" y="108" width="32" height="66" rx="4" fill="#22c55e"/>' +
-      '<rect x="282" y="108" width="32" height="66" rx="4" fill="#22c55e"/>' +
-      '<rect x="332" y="108" width="32" height="66" rx="4" fill="#22c55e"/>' +
-      lbl(298, 54, 'San cho đều', 'Leveled out', { size: 21, fill: GREEN }), 226),
-    alt: b('Chuyển phần thừa từ cột cao sang cột thấp để ba cột cao bằng nhau trong khi tổng giữ nguyên.', 'Moving extra height from the tallest bar to the shortest makes all three bars equal with the same total.')
+      '<rect x="14" y="14" width="168" height="196" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2.5"/>' + floor(26, 170, 192) +
+      stack(48, 191, 2, 32, 26, 'lv-before', '#8b5cf6', '#5b21b6') + stack(98, 191, 3, 32, 26, 'lv-before', '#8b5cf6', '#5b21b6') + stack(148, 191, 4, 32, 26, 'lv-before', '#8b5cf6', '#5b21b6') +
+      lbl(98, 42, 'Chưa đều', 'Uneven', { size: 21, fill: VIOLET }) +
+      S.arrow(188, 112, 211, 112, GREEN, 4) +
+      '<rect x="218" y="14" width="168" height="196" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' + floor(230, 374, 192) +
+      stack(252, 191, 3, 32, 26, 'lv-after', '#22c55e', '#15803d') + stack(302, 191, 3, 32, 26, 'lv-after', '#22c55e', '#15803d') + stack(352, 191, 3, 32, 26, 'lv-after', '#22c55e', '#15803d') +
+      lbl(302, 42, 'San cho đều', 'Leveled out', { size: 21, fill: GREEN }), 226),
+    alt: b('Ba cột 2, 3 và 4 khối. Chuyển 1 khối từ cột cao nhất sang cột thấp nhất thì ba cột đều có 3 khối, tổng vẫn là 9 khối.', 'Stacks of 2, 3 and 4 blocks. Moving 1 block from the tallest to the shortest gives three stacks of 3; the total is still 9.')
   };
 
-  var figFormula = {
-    svg: S.card(
-      '<rect x="14" y="14" width="372" height="188" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2.5"/>' +
-      '<rect x="26" y="38" width="154" height="58" rx="10" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      lbl(103, 74, 'Cộng tổng', 'Add total', { size: 21, fill: BLUE }) +
-      S.arrow(184, 67, 214, 67, BLUE, 4) +
-      '<rect x="220" y="38" width="154" height="58" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      lbl(297, 74, 'Chia số lần', 'Divide count', { size: 21, fill: GREEN }) +
-      lbl(200, 154, 'Tổng các số : Số các số hạng', 'Sum ÷ Number of items', { size: 21, fill: INK }), 218),
-    alt: b('Hai bước tính số trung bình cộng: cộng tổng các số rồi chia cho số các số hạng.', 'Two steps to find the average: add all values, then divide by how many values there are.')
-  };
+  /* the method: 3, 5, 7 blocks -> one stack of 15 -> 5, 5, 5 (other numbers than check c1) */
+  var figFormula = (function () {
+    var y = 226, s = lbl(80, 32, 'Cộng tổng', 'Add total', { size: 21, fill: BLUE }) + lbl(286, 32, 'Chia cho số cột', 'Divide by the stacks', { size: 21, fill: GREEN });
+    s += floor(16, 118, y) + floor(172, 228, y) + floor(282, 384, y);
+    [3, 5, 7].forEach(function (n, i) { s += stack(34 + i * 33, y - 1, n, 26, 10, 'fm-parts', '#8b5cf6', '#5b21b6') + lbl(34 + i * 33, y + 25, n, n, { size: 22 }); });
+    s += S.arrow(128, 160, 162, 160, BLUE, 4) + stack(200, y - 1, 15, 30, 10, 'fm-total', '#38bdf8', '#0369a1') + lbl(200, y + 25, 15, 15, { size: 22, fill: BLUE }) + S.arrow(238, 160, 272, 160, GREEN, 4);
+    [0, 1, 2].forEach(function (i) { s += stack(300 + i * 33, y - 1, 5, 26, 10, 'fm-equal', '#22c55e', '#15803d') + lbl(300 + i * 33, y + 25, 5, 5, { size: 22, fill: GREEN }); });
+    return {
+      svg: S.card(s + lbl(200, 284, 'Tổng các số : Số các số hạng', 'Sum ÷ Number of items', { size: 21, fill: INK }), 326),
+      alt: b('Ba cột 3, 5 và 7 khối dồn thành một chồng 15 khối, rồi chia thành ba cột, mỗi cột 5 khối.', 'Stacks of 3, 5 and 7 blocks go into one stack of 15, then are shared into three stacks of 5.')
+    };
+  })();
 
-  var figZeroCounts = {
-    svg: S.card(
-      '<rect x="14" y="14" width="372" height="196" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2.5"/>' +
-      '<rect class="obj-slot" x="30" y="72" width="76" height="62" rx="10" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.5"/>' +
-      lbl(68, 111, 'T1', 'W1', { size: 21, fill: INK }) +
-      '<rect class="obj-slot" x="118" y="72" width="76" height="62" rx="10" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' +
-      lbl(156, 111, '0', '0', { size: 24, fill: RED }) +
-      '<rect class="obj-slot" x="206" y="72" width="76" height="62" rx="10" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.5"/>' +
-      lbl(244, 111, 'T3', 'W3', { size: 21, fill: INK }) +
-      '<rect class="obj-slot" x="294" y="72" width="76" height="62" rx="10" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.5"/>' +
-      lbl(332, 111, 'T4', 'W4', { size: 21, fill: INK }) +
-      lbl(200, 50, 'Lần bằng 0 vẫn tính là 1 lần', 'A zero still counts as 1 item', { size: 21, fill: RED }) +
-      lbl(200, 174, 'Đếm đủ 4 ô → chia cho 4', 'Count all 4 slots → divide by 4', { size: 21, fill: INK }), 226),
-    alt: b('Bốn ô đại diện 4 tuần, trong đó ô thứ hai là 0 nhưng vẫn phải đếm đủ 4 lần khi chia.', 'Four boxes for four weeks; the second box is 0 yet still counts, so divide by 4.')
-  };
+  /* a zero still counts: coins saved on five school days, nothing on Wednesday */
+  var figZeroCounts = (function () {
+    var coins = [3, 2, 0, 4, 1], days = [['T2', 'Mon'], ['T3', 'Tue'], ['T4', 'Wed'], ['T5', 'Thu'], ['T6', 'Fri']];
+    var s = '<rect x="14" y="14" width="372" height="262" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2.5"/>' + lbl(200, 42, 'Lần bằng 0 vẫn tính 1 lần', 'A zero still counts as 1', { size: 21, fill: RED });
+    coins.forEach(function (n, i) {
+      var x = 28 + i * 70, zero = n === 0;
+      s += '<rect class="obj-slot" x="' + x + '" y="84" width="64" height="66" rx="10" fill="' + (zero ? '#fee2e2' : '#fef3c7') + '" stroke="' + (zero ? RED : AMBER) + '" stroke-width="2.5"/>';
+      if (zero) s += lbl(x + 32, 126, 0, 0, { size: 26, fill: RED });
+      for (var k = 0; k < n; k++) s += '<circle class="obj-coin" cx="' + (x + 20 + (k % 2) * 24) + '" cy="' + (133 - Math.floor(k / 2) * 24) + '" r="10" fill="#facc15" stroke="#a16207" stroke-width="2"/>';
+      s += lbl(x + 32, 176, days[i][0], days[i][1], { size: 21, fill: zero ? RED : INK });
+    });
+    return {
+      svg: S.card(s + lbl(200, 234, 'Đếm đủ 5 ngày → chia cho 5', 'Count all 5 days → ÷ 5', { size: 21, fill: INK }), 290),
+      alt: b('Năm ngày bỏ xu vào hộp: 3 xu, 2 xu, 0 xu, 4 xu và 1 xu. Ngày thứ tư không có xu nào nhưng vẫn tính, nên chia cho 5.', 'Coins put in a box on five days: 3, 2, 0, 4 and 1. Wednesday has none but still counts, so divide by 5.')
+    };
+  })();
 
-  var figCompare = {
-    svg: S.card(
-      '<rect x="14" y="14" width="372" height="190" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' +
-      lbl(200, 54, 'Khác số người → So từng người', 'Different sizes → Compare per kid', { size: 21, fill: GREEN }) +
-      '<rect x="24" y="84" width="166" height="86" rx="12" fill="#ede9fe" stroke="' + VIOLET + '" stroke-width="2.5"/>' +
-      lbl(107, 120, 'Nhóm ít bạn', 'Smaller team', { size: 21, fill: VIOLET }) +
-      lbl(107, 152, 'Tổng : người', 'Total ÷ kids', { size: 21, fill: INK }) +
-      '<rect x="210" y="84" width="166" height="86" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      lbl(293, 120, 'Nhóm đông', 'Larger team', { size: 21, fill: BLUE }) +
-      lbl(293, 152, 'Tổng : người', 'Total ÷ kids', { size: 21, fill: INK }), 220),
-    alt: b('Khi hai nhóm có số người khác nhau, chia tổng cho số bạn của từng nhóm để so sánh công bằng.', 'When two groups have different sizes, divide each total by its member count to compare fairly.')
-  };
+  /* two teams of different sizes: 6 cards for 2 children, 8 cards for 4 children */
+  var figCompare = (function () {
+    function team(x0, kids, each, title, calc, fill, ink, shirt) {
+      var cx = x0 + 83, s = '<rect x="' + x0 + '" y="82" width="166" height="244" rx="12" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + lbl(cx, 108, title[0], title[1], { size: 21, fill: ink });
+      for (var i = 0; i < kids; i++) {
+        var x = cx + (i - (kids - 1) / 2) * 36;
+        for (var k = 0; k < each; k++) s += wish(x - 8, 196 - k * 25, 'cmp-card');
+        s += kid(x, 234, 'cmp-kid', shirt);
+      }
+      return s + lbl(cx, 291, calc[0], calc[1], { size: 21, fill: INK });
+    }
+    return {
+      svg: S.card(lbl(200, 34, 'Khác số người → So từng bạn', 'Different sizes → Per kid', { size: 21, fill: GREEN }) +
+        team(24, 2, 3, ['Nhóm ít bạn', 'Smaller team'], ['6 : 2 = 3', '6 ÷ 2 = 3'], '#ede9fe', VIOLET, '#c4b5fd') +
+        team(210, 4, 2, ['Nhóm đông', 'Larger team'], ['8 : 4 = 2', '8 ÷ 4 = 2'], '#dbeafe', '#1d4ed8', '#93c5fd'), 340),
+      alt: b('Nhóm ít bạn có 2 bạn làm 6 thiệp, mỗi bạn 3 thiệp. Nhóm đông có 4 bạn làm 8 thiệp, mỗi bạn 2 thiệp.', 'The smaller team has 2 students and 6 cards, 3 each. The larger team has 4 students and 8 cards, 2 each.')
+    };
+  })();
+
+  /* 3-bar block chart for c2: 6, 7, 11 blocks (total 24, mean 8 — matches NO bar!) */
+  var figC2Blocks = (function () {
+    var vals = [6, 7, 11];
+    var baseY = 180, unitH = 12, boxW = 46;
+    var xs = [86, 200, 314];
+    var s = '<rect x="14" y="14" width="372" height="202" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2.5"/>';
+    s += '<line x1="32" y1="' + baseY + '" x2="368" y2="' + baseY + '" stroke="#94a3b8" stroke-width="2.5"/>';
+    for (var i = 0; i < vals.length; i++) {
+      var x = xs[i] - boxW / 2;
+      for (var k = 0; k < vals[i]; k++) {
+        var y = baseY - (k + 1) * unitH + 2;
+        s += '<rect class="c2-block" x="' + x + '" y="' + y + '" width="' + boxW + '" height="' + (unitH - 2) + '" rx="3" fill="#8b5cf6" stroke="#5b21b6" stroke-width="1.4"/>';
+      }
+      s += '<text x="' + xs[i] + '" y="206" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">' + vals[i] + '</text>';
+    }
+    return {
+      svg: S.card(s, 230),
+      alt: b('Biểu đồ 3 cột khối gồm 6 khối, 7 khối và 11 khối (tổng 24 khối).', 'Bar chart of 3 stacks with 6, 7, and 11 blocks (24 blocks total).')
+    };
+  })();
 
   var figConnectTable = {
     svg: S.card(
-      '<rect x="14" y="14" width="372" height="206" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>' +
-      lbl(200, 42, 'Bánh chưng bán 3 ngày', 'Cakes sold in 3 days', { size: 21, fill: VIOLET }) +
-      '<rect x="28" y="80" width="110" height="52" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>' +
-      '<rect x="145" y="80" width="110" height="52" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>' +
-      '<rect x="262" y="80" width="110" height="52" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>' +
-      lbl(83, 108, 'Ngày 1', 'Day 1', { size: 21, fill: INK }) +
-      lbl(200, 108, 'Ngày 2', 'Day 2', { size: 21, fill: INK }) +
-      lbl(317, 108, 'Ngày 3', 'Day 3', { size: 21, fill: INK }) +
-      '<rect x="28" y="132" width="110" height="58" fill="#fff" stroke="#a78bfa" stroke-width="2"/>' +
-      '<rect x="145" y="132" width="110" height="58" fill="#fff" stroke="#a78bfa" stroke-width="2"/>' +
-      '<rect x="262" y="132" width="110" height="58" fill="#fff" stroke="#a78bfa" stroke-width="2"/>' +
-      lbl(83, 170, '13', '13', { size: 24, fill: BLUE }) +
-      lbl(200, 170, '21', '21', { size: 24, fill: BLUE }) +
-      lbl(317, 170, 'a', 'a', { size: 24, fill: VIOLET }), 236),
+      '<rect x="14" y="14" width="372" height="196" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>' +
+      lbl(200, 40, 'Bánh chưng bán 3 ngày', 'Cakes sold in 3 days', { size: 21, fill: VIOLET }) +
+      '<rect x="28" y="80" width="110" height="58" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>' +
+      '<rect x="145" y="80" width="110" height="58" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>' +
+      '<rect x="262" y="80" width="110" height="58" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>' +
+      lbl(83, 104, 'Ngày 1', 'Day 1', { size: 21, fill: INK }) +
+      lbl(200, 104, 'Ngày 2', 'Day 2', { size: 21, fill: INK }) +
+      lbl(317, 104, 'Ngày 3', 'Day 3', { size: 21, fill: INK }) +
+      '<rect x="28" y="138" width="110" height="54" fill="#fff" stroke="#a78bfa" stroke-width="2"/>' +
+      '<rect x="145" y="138" width="110" height="54" fill="#fff" stroke="#a78bfa" stroke-width="2"/>' +
+      '<rect x="262" y="138" width="110" height="54" fill="#fff" stroke="#a78bfa" stroke-width="2"/>' +
+      lbl(83, 174, '13', '13', { size: 24, fill: BLUE }) +
+      lbl(200, 174, '21', '21', { size: 24, fill: BLUE }) +
+      lbl(317, 174, 'a', 'a', { size: 24, fill: VIOLET }), 224),
     alt: b('Bảng số liệu 3 ngày bán bánh chưng: Ngày 1 bán 13 chiếc, Ngày 2 bán 21 chiếc, Ngày 3 bán a chiếc.', 'Table of cakes sold over 3 days: Day 1 sold 13, Day 2 sold 21, Day 3 sold a.')
   };
 
-  /* Unique summary map layout for m4-average: 3-box horizontal flow */
-  var figSummary = {
-    svg: S.card(
-      '<rect x="14" y="16" width="114" height="176" rx="14" fill="#f5f3ff" stroke="' + VIOLET + '" stroke-width="3"/>' +
-      lbl(71, 58, '1. DỒN', '1. ADD', { size: 21, fill: VIOLET }) +
-      lbl(71, 114, 'Cộng hết', 'Add all', { size: 21, fill: INK }) +
-      lbl(71, 158, 'cả số 0', 'keep 0s', { size: 21, fill: RED }) +
-      S.arrow(130, 104, 141, 104, VIOLET, 4) +
-      '<rect x="143" y="16" width="114" height="176" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>' +
-      lbl(200, 58, '2. CHIA', '2. DIV', { size: 21, fill: BLUE }) +
-      lbl(200, 114, 'Chia đủ', 'By full', { size: 21, fill: INK }) +
-      lbl(200, 158, 'số lần', 'count', { size: 21, fill: INK }) +
-      S.arrow(259, 104, 270, 104, BLUE, 4) +
-      '<rect x="272" y="16" width="114" height="176" rx="14" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="3"/>' +
-      lbl(329, 58, '3. SO', '3. FAIR', { size: 21, fill: GREEN }) +
-      lbl(329, 114, 'Mức đều', 'Equal', { size: 21, fill: INK }) +
-      lbl(329, 158, 'mỗi phần', 'share', { size: 21, fill: INK }), 208),
-    alt: b('Chuỗi 3 bước trung bình cộng: 1. Dồn cộng hết cả số 0; 2. Chia đủ số lần; 3. So mức đều mỗi phần.', 'Three-step average flow: 1. Add all including zeros; 2. Divide by full count; 3. Compare equal shares.')
-  };
+  /* Summary map: 2, 0 and 4 blocks -> one stack of 6 -> 2, 2, 2 */
+  var figSummary = (function () {
+    function box(i, title, a, c, ink, fill) {
+      var x = 14 + i * 129, cx = x + 57;
+      return '<rect x="' + x + '" y="14" width="114" height="258" rx="14" fill="' + fill + '" stroke="' + ink + '" stroke-width="3"/>' +
+        lbl(cx, 42, title[0], title[1], { size: 21, fill: ink }) + floor(x + 14, x + 100, 158) +
+        lbl(cx, 184, a[0], a[1], { size: 21, fill: INK }) + lbl(cx, 238, c[0], c[1], { size: 21, fill: i ? INK : RED });
+    }
+    var s = box(0, ['1. DỒN', '1. ADD'], ['Cộng hết', 'Add all'], ['cả số 0', 'keep 0s'], VIOLET, '#f5f3ff') +
+      box(1, ['2. CHIA', '2. DIVIDE'], ['Chia đủ', 'by how'], ['số lần', 'many'], BLUE, '#eff6ff') +
+      box(2, ['3. SO', '3. SHARE'], ['Mức đều', 'Same'], ['mỗi phần', 'for all'], GREEN, '#f0fdf4');
+    s += stack(43, 157, 2, 22, 11, 'sum-parts', '#8b5cf6', '#5b21b6') + lbl(71, 154, 0, 0, { size: 22, fill: RED }) + stack(99, 157, 4, 22, 11, 'sum-parts', '#8b5cf6', '#5b21b6');
+    s += stack(200, 157, 6, 26, 11, 'sum-total', '#38bdf8', '#0369a1');
+    [301, 329, 357].forEach(function (x) { s += stack(x, 157, 2, 22, 11, 'sum-equal', '#22c55e', '#15803d'); });
+    return {
+      svg: S.card(s, 286),
+      alt: b('Ba bước tìm trung bình cộng: 1. Dồn hết lại, cả số 0: 2, 0 và 4 khối. 2. Có 6 khối, chia đủ cho 3 lần. 3. So mức đều: mỗi phần 2 khối.', 'Three steps for the average: 1. Add all, zeros too: 2, 0 and 4 blocks. 2. There are 6 blocks; divide by all 3 entries. 3. Share: 2 blocks for each.')
+    };
+  })();
 
   KL.registerLesson({
     id: 'm4-average',
-    version: 1,
+    version: 2,
     minutes: 22,
     summary: b(
       'Tổ A 3 bạn làm 15 thiệp, tổ B 5 bạn làm 20 thiệp. Tổ nào làm nhanh hơn tính theo mỗi bạn?',
@@ -172,9 +228,9 @@
         figure: figHook,
         prompt: b('Tính trung bình theo từng bạn, tổ nào làm nhanh hơn?', 'Per student on average, which team made cards faster?'),
         options: [
-          { text: b('Tổ B nhanh hơn vì có tổng 20 thiệp', 'Team B is faster with 20 cards total') },
-          { text: b('Hai tổ ngang nhau vì đều làm nhiều', 'Both teams are equal since both made many') },
-          { text: b('Tổ A nhanh hơn vì mỗi bạn làm 5 thiệp', 'Team A is faster at 5 cards each') }
+          { text: b('Tổ B', 'Team B') },
+          { text: b('Hai tổ như nhau', 'Both the same') },
+          { text: b('Tổ A', 'Team A') }
         ],
         answer: 2,
         reveal: b(
@@ -210,11 +266,11 @@
               id: 'm4av-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: b('Có 3 rổ na đựng 4 quả, 6 quả và 8 quả. Khi san đều cho 3 rổ, điều gì đúng?', 'Three baskets hold 4, 6 and 8 custard apples. When leveled evenly across all 3, what is true?'),
+              prompt: b('Có 3 rổ na đựng 4 quả, 6 quả và 8 quả. Khi san đều cho 3 rổ, điều gì đúng?', 'Three baskets hold 4, 6 and 8 custard apples. When leveled across all 3, what is true?'),
               options: [
-                opt('Tổng giảm xuống còn 12 quả, mỗi rổ 4 quả', 'Total drops to 12, with 4 in each basket', 'San từ rổ này sang rổ kia không làm mất quả nào; tổng vẫn giữ 4 + 6 + 8 = 18 quả.', 'Moving fruit between baskets keeps the total at 4 + 6 + 8 = 18.'),
-                opt('Tổng vẫn là 18 quả, mỗi rổ có 6 quả', 'Total stays 18, with 6 in each basket', 'Đúng. Chuyển 2 quả từ rổ 8 sang rổ 4: tổng giữ 18 quả, mỗi rổ có 18 : 3 = 6 quả.', 'Right. Move 2 from 8 to 4: total stays 18, and 18 ÷ 3 = 6 per basket.', true),
-                opt('Tổng tăng lên thành 24 quả, mỗi rổ 8 quả', 'Total grows to 24, with 8 in each basket', 'San đều không tạo thêm quả mới; tổng phải giữ nguyên là 18 quả.', 'Leveling does not create new fruit; the total must stay 18.')
+                opt('Tổng còn 12, mỗi rổ 4 quả', 'Total is 12, 4 per basket', 'San từ rổ này sang rổ kia không làm mất quả nào; tổng vẫn giữ 4 + 6 + 8 = 18 quả.', 'Moving fruit between baskets keeps the total at 4 + 6 + 8 = 18.'),
+                opt('Tổng vẫn 18, mỗi rổ 6 quả', 'Total stays 18, 6 a basket', 'Đúng. Chuyển 2 quả từ rổ 8 sang rổ 4: tổng giữ 18 quả, mỗi rổ có 18 : 3 = 6 quả.', 'Right. Move 2 from 8 to 4: total stays 18, and 18 ÷ 3 = 6 per basket.', true),
+                opt('Tổng lên 24, mỗi rổ 8 quả', 'Total hits 24, 8 per basket', 'San đều không tạo thêm quả mới; tổng phải giữ nguyên là 18 quả.', 'Leveling does not create new fruit; the total must stay 18.')
               ],
               explain: b('San đều giữ nguyên tổng (4 + 6 + 8 = 18 quả) rồi chia đều cho 3 rổ nên mỗi rổ có 6 quả.', 'Leveling keeps the total (4 + 6 + 8 = 18) and shares it across 3 baskets, giving 6 each.')
             }
@@ -241,11 +297,12 @@
               id: 'm4av-c2',
               type: 'numeric',
               kind: 'compute',
-              prompt: b('Bốn tuần nhà An dùng 6, 8, 7 và 11 kg gạo. Trung bình mỗi tuần dùng mấy kg?', 'Over 4 weeks An’s family used 6, 8, 7 and 11 kg of rice. What is the weekly mean in kg?'),
+              figure: figC2Blocks,
+              prompt: b('Nhìn 3 cột khối (6, 7 và 11 khối): đoán rồi tính xem san đều mỗi cột cao mấy khối?', 'Look at the 3 stacks (6, 7 and 11 blocks): estimate and find the equal height of each stack.'),
               answer: 8,
-              unit: b('kg', 'kg'),
-              wrongFeedback: b('Con cộng tổng 4 tuần rồi chia cho 4 tuần nhé.', 'Add all 4 weeks first, then divide by 4 weeks.'),
-              explain: b('Tổng 4 tuần: 6 + 8 + 7 + 11 = 32 kg. Trung bình mỗi tuần: 32 : 4 = 8 kg.', 'Total for 4 weeks: 6 + 8 + 7 + 11 = 32 kg. Weekly average: 32 ÷ 4 = 8 kg.')
+              unit: b('khối', 'blocks'),
+              wrongFeedback: b('Con dời khối từ cột cao nhất sang hai cột thấp cho đến khi ba cột bằng nhau.', 'Move blocks from the tallest stack to the two short ones until all three match.'),
+              explain: b('Tổng 3 cột là 6 + 7 + 11 = 24 khối; san đều mỗi cột có 24 : 3 = 8 khối (không trùng số nào trong 6, 7, 11).', 'Total is 6 + 7 + 11 = 24 blocks; leveled height is 24 ÷ 3 = 8 blocks (matching none of 6, 7, 11).')
             }
           }
         ]
@@ -255,7 +312,7 @@
         keyPoints: [
           { svg: figLevelIdea.svg, alt: figLevelIdea.alt, text: b('San đều không làm đổi tổng.', 'Leveling keeps the total unchanged.') },
           { svg: figFormula.svg, alt: figFormula.alt, text: b('Lấy tổng chia số các số hạng.', 'Divide the sum by item count.') },
-          { svg: figCompare.svg, alt: figCompare.alt, text: b('Trung bình không cần trùng số nào.', 'Mean need not match any value.') }
+          { svg: figCompare.svg, alt: figCompare.alt, text: b('So trung bình mỗi người, không so tổng.', 'Compare per person, not totals.') }
         ],
         links: [
           { lesson: 'm3-mul-div', note: b('Bài Nhân và chia: tìm trung bình cộng chính là chia đều tổng thành các phần bằng nhau.', 'Multiply and divide: finding an average shares the total into equal parts.') },
@@ -269,103 +326,100 @@
             id: 'm4av-p1',
             type: 'mcq',
             kind: 'explain',
-            prompt: b('Trung bình cộng của 4 số là 9. Biết ba số đầu là 8, 10 và 7. Số thứ tư là bao nhiêu?', 'The average of 4 numbers is 9. The first three are 8, 10 and 7. What is the fourth number?'),
+            prompt: b('Bốn số có trung bình cộng là 9. Ba số trong đó là 8, 10 và 7. Số còn lại là bao nhiêu?', 'Four numbers have an average of 9. Three of them are 8, 10 and 7. What is the other number?'),
             options: [
-              opt('11, vì tổng 4 số là 36 trừ đi 25', '11, since total 36 minus 25 is 11', 'Đúng. Tổng 4 số là 9 × 4 = 36; tổng ba số đầu là 8 + 10 + 7 = 25; số thứ tư là 36 − 25 = 11.', 'Right. Total of 4 numbers is 9 × 4 = 36; first three sum to 25; fourth is 36 − 25 = 11.', true),
-              opt('9, vì số thứ tư phải bằng trung bình', '9, since the fourth must equal the mean', 'Nếu số thứ tư là 9 thì tổng chỉ là 8 + 10 + 7 + 9 = 34, chưa đủ 36.', 'If the fourth were 9, the sum would be 34 instead of 36.'),
-              opt('25, vì cộng ba số đầu lại ra 25', '25, since the first three add to 25', '25 mới là tổng của ba số đầu; cần lấy tổng 4 số (36) trừ đi 25.', '25 is the sum of the first three; subtract 25 from the 4-number total of 36.')
+              opt('11', '11', 'Đúng rồi. Bốn số cộng lại là 9 × 4 = 36, ba số đã biết cộng lại là 25, nên số còn lại là 36 − 25 = 11.', 'Yes. The four numbers add to 9 × 4 = 36 and the three known ones to 25, so the other is 36 − 25 = 11.', true),
+              opt('10', '10', 'Con thử lại: 8 + 10 + 7 + 10 = 35. Bốn số phải cộng lại được 9 × 4.', 'Test it: 8 + 10 + 7 + 10 = 35. The four numbers must add to 9 × 4.'),
+              opt('25', '25', '25 là tổng của ba số đã biết. Con tìm tiếp tổng của cả bốn số.', '25 is the sum of the three known numbers. Now find the sum of all four.')
             ],
-            explain: b('Biết trung bình của 4 số là 9 nên tổng 4 số là 9 × 4 = 36. Số thứ tư là 36 − (8 + 10 + 7) = 11.', 'With a mean of 9 for 4 numbers, the total is 9 × 4 = 36. The fourth number is 36 − 25 = 11.')
+            explain: b('Tổng bốn số là 9 × 4 = 36. Số còn lại là 36 − (8 + 10 + 7) = 11.', 'The four numbers add to 9 × 4 = 36. The other number is 36 − (8 + 10 + 7) = 11.')
           },
           {
             id: 'm4av-p2',
             type: 'numeric',
             kind: 'compute',
-            prompt: b('Lớp 4A gom giấy vụn 4 ngày được 10 kg, 14 kg, 12 kg và 16 kg. Trung bình mỗi ngày gom bao nhiêu kg?', 'Class 4A collected 10 kg, 14 kg, 12 kg and 16 kg of scrap paper over 4 days. What is the daily average?'),
+            prompt: b('Ba ngày đầu, lớp 4A gom trung bình 12 kg giấy mỗi ngày. Ngày thứ tư gom 16 kg. Trung bình bốn ngày là mấy kg?', 'For three days Class 4A collects 12 kg of paper a day on average. On day four, 16 kg. What is the four-day average?'),
             answer: 13,
             unit: b('kg', 'kg'),
-            wrongFeedback: b('Con tính tổng cả 4 ngày rồi chia đều cho 4 ngày nhé.', 'Find the 4-day total first, then divide by 4 days.'),
-            explain: b('Tổng 4 ngày: 10 + 14 + 12 + 16 = 52 kg. Trung bình mỗi ngày: 52 : 4 = 13 kg.', 'Four-day total: 10 + 14 + 12 + 16 = 52 kg. Daily average: 52 ÷ 4 = 13 kg.')
+            wrongFeedback: b('Ba ngày đầu có tất cả bao nhiêu kg? Con không lấy trung bình của 12 và 16 được đâu.', 'How many kg in the first three days? You cannot just average 12 and 16.'),
+            explain: b('Ba ngày đầu có 12 × 3 = 36 kg. Bốn ngày có 36 + 16 = 52 kg, trung bình 52 : 4 = 13 kg.', 'The first three days total 12 × 3 = 36 kg. Four days total 36 + 16 = 52 kg, so the average is 52 ÷ 4 = 13 kg.')
           },
           {
             id: 'm4av-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: b('Trong 4 tuần, Mai tiết kiệm 20, 0, 16 và 24 nghìn đồng. Mai tính (20 + 16 + 24) : 3 = 20 nghìn/tuần. Mai nhầm ở đâu?', 'Over 4 weeks Mai saved 20, 0, 16 and 24 thousand VND and wrote (20 + 16 + 24) ÷ 3 = 20. What is her error?'),
+            prompt: b('Bốn tuần Mai để dành 20, 0, 16 và 24 nghìn đồng. Mai tính trung bình: 60 : 3 = 20. Mai sai ở đâu?', 'In four weeks Mai saves 20, 0, 16 and 24 thousand dong. For the weekly average she writes 60 ÷ 3 = 20. What is wrong?'),
             options: [
-              opt('Mai cộng sai tổng tiền của ba tuần kia', 'Mai added the other three weeks incorrectly', 'Tổng 20 + 0 + 16 + 24 = 60 nghìn đồng là đúng; chỗ sai nằm ở số chia.', 'The sum 20 + 0 + 16 + 24 = 60 is right; the mistake is the divisor.'),
-              opt('Mai bỏ tuần 0 nghìn nên chia 3 thay vì 4', 'Mai skipped the 0 week and divided by 3', 'Đúng. Tuần tiết kiệm 0 nghìn vẫn là 1 trong 4 tuần, nên phải lấy 60 : 4 = 15 nghìn/tuần.', 'Right. The zero week is still one of the 4 weeks, so the mean is 60 ÷ 4 = 15.', true),
-              opt('Mai phải chia cho 2 vì chỉ so đầu và cuối', 'Mai should divide by 2 for first and last', 'Tính trung bình 4 tuần thì phải chia cho 4, không phải chia cho 2.', 'A 4-week average must divide by 4, not 2.')
+              opt('Tính sai tổng', 'The total is wrong', 'Con cộng lại: 20 + 0 + 16 + 24 đúng bằng 60.', 'Add again: 20 + 0 + 16 + 24 is 60.'),
+              opt('Chọn sai số chia', 'The divisor is wrong', 'Đúng rồi. Có 4 tuần nên phải lấy 60 : 4 = 15 nghìn đồng.', 'Yes. There are 4 weeks, so it is 60 ÷ 4 = 15 thousand dong.', true),
+              opt('Chia nhầm, 60 : 3 không bằng 20', '60 ÷ 3 is not 20', '60 : 3 = 20 là đúng. Con xem số 3 ở đâu ra.', '60 ÷ 3 = 20 is correct. Where did the 3 come from?')
             ],
-            explain: b('Cả 4 tuần đều tham gia (kể cả tuần 0 nghìn), nên trung bình là (20 + 0 + 16 + 24) : 4 = 15 nghìn đồng/tuần.', 'All 4 weeks count (including the 0 week), so the mean is (20 + 0 + 16 + 24) ÷ 4 = 15 thousand VND.')
+            explain: b('Tuần để dành 0 đồng vẫn là một tuần. Trung bình là 60 : 4 = 15 nghìn đồng.', 'A week with 0 saved is still a week. The average is 60 ÷ 4 = 15 thousand dong.')
           },
           {
             id: 'm4av-p4',
             type: 'mcq',
             kind: 'what-if',
-            prompt: b('Ba ngày đầu, Nam đọc 5, 7 và 9 trang sách (trung bình 7 trang/ngày). Nếu ngày thứ ba đọc thêm 6 trang, trung bình mới ra sao?', 'Nam read 5, 7 and 9 pages over 3 days (mean 7). If he reads 6 more pages on Day 3, what happens to the daily average?'),
+            prompt: b('Ba ngày Nam đọc trung bình 7 trang mỗi ngày. Nếu ngày thứ ba đọc thêm 6 trang thì trung bình là bao nhiêu?', 'Over 3 days Nam reads 7 pages a day on average. If he reads 6 more on Day 3, what is the average?'),
             options: [
-              opt('Tăng thêm 6 trang, lên thành 13 trang/ngày', 'Rises by 6 pages, up to 13 pages per day', 'Thêm 6 trang vào tổng được chia đều cho cả 3 ngày, nên trung bình chỉ tăng 6 : 3 = 2 trang.', 'Adding 6 to the total spreads across all 3 days, so the mean rises by 6 ÷ 3 = 2.'),
-              opt('Giữ nguyên 7 trang vì hai ngày đầu không đổi', 'Stays 7 pages since two days did not change', 'Tổng số trang đã tăng từ 21 lên 27 nên trung bình cũng tăng theo.', 'The total rose from 21 to 27, so the average increases too.'),
-              opt('Tăng thêm 2 trang, lên thành 9 trang/ngày', 'Rises by 2 pages, up to 9 pages per day', 'Đúng. Tổng mới là 5 + 7 + 15 = 27 trang; 27 : 3 = 9 trang/ngày (tăng đúng 6 : 3 = 2 trang).', 'Right. New total is 5 + 7 + 15 = 27; 27 ÷ 3 = 9 pages/day (up by 6 ÷ 3 = 2).', true)
+              opt('13 trang', '13 pages', '6 trang đọc thêm phải san đều cho cả 3 ngày, không phải ngày nào cũng thêm 6.', 'The 6 extra pages are shared over all 3 days; not every day gets 6 more.'),
+              opt('7 trang', '7 pages', 'Con tính lại tổng số trang: đọc thêm thì tổng có đổi không?', 'Work out the total again: does it change when he reads more?'),
+              opt('9 trang', '9 pages', 'Đúng rồi. Tổng cũ là 7 × 3 = 21, tổng mới là 27, và 27 : 3 = 9.', 'Yes. The old total is 7 × 3 = 21, the new one is 27, and 27 ÷ 3 = 9.', true)
             ],
-            explain: b('Tổng tăng thêm 6 trang chia đều cho 3 ngày nên trung bình tăng 6 : 3 = 2 trang, thành 9 trang/ngày.', 'Six extra pages spread over 3 days raise the mean by 6 ÷ 3 = 2, to 9 pages/day.')
+            explain: b('Thêm 6 trang san đều cho 3 ngày thì mỗi ngày thêm 6 : 3 = 2 trang, trung bình là 7 + 2 = 9 trang.', 'Six more pages shared over 3 days add 6 ÷ 3 = 2 to each day, so the average is 7 + 2 = 9 pages.')
           }
         ]
       },
       apply: {
-        intro: b('Dùng số trung bình cộng để lên kế hoạch và chọn nhóm làm hiệu quả hơn.', 'Use averages to plan ahead and pick the more effective team.'),
+        intro: b('Dùng số trung bình cộng để lên kế hoạch và tìm mức cần đạt cho chặng tiếp theo.', 'Use averages to plan ahead and find the target for the next step.'),
         questions: [
           {
             id: 'm4av-a1',
             type: 'numeric',
             kind: 'real-world',
-            prompt: b('Trong 4 tuần, Bình tiết kiệm 12, 0, 18 và 10 nghìn đồng. Giữ đúng mức trung bình mỗi tuần đó, Bình cần mấy tuần để đủ 70 nghìn mua bộ cờ?', 'Over 4 weeks Binh saved 12, 0, 18 and 10 thousand VND. At that weekly average, how many weeks does he need to save 70 thousand VND?'),
+            prompt: b('Trong 3 ngày, Bình đọc 12, 9 và 9 trang sách. Giữ đúng mức trung bình mỗi ngày đó, Bình cần mấy ngày để đọc xong truyện 70 trang?', 'Over 3 days Binh read 12, 9 and 9 pages. At that daily average, how many days does he need to finish a 70-page book?'),
             answer: 7,
-            unit: b('tuần', 'weeks'),
-            wrongFeedback: b('Nhớ tính cả tuần 0 nghìn (chia cho 4 tuần) để ra mức mỗi tuần, rồi lấy 70 chia mức đó.', 'Include the 0 week (divide by 4) to get the weekly mean, then divide 70 by it.'),
-            explain: b('Trung bình mỗi tuần: (12 + 0 + 18 + 10) : 4 = 40 : 4 = 10 nghìn đồng. Để đủ 70 nghìn cần 70 : 10 = 7 tuần.', 'Weekly mean: (12 + 0 + 18 + 10) ÷ 4 = 10 thousand VND. Reaching 70 takes 70 ÷ 10 = 7 weeks.')
+            unit: b('ngày', 'days'),
+            wrongFeedback: b('Mỗi ngày Bình đọc trung bình mấy trang? Đọc như thế thì 70 trang cần mấy ngày?', 'How many pages a day is that on average? At that pace, how many days for 70 pages?'),
+            explain: b('Trung bình mỗi ngày Bình đọc (12 + 9 + 9) : 3 = 10 trang (không trùng số nào trong 3 ngày). Để đọc 70 trang cần 70 : 10 = 7 ngày.', 'Daily mean is (12 + 9 + 9) ÷ 3 = 10 pages (matching none of the 3 days). Reading 70 pages takes 70 ÷ 10 = 7 days.')
           },
           {
             id: 'm4av-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: b('Đội bóng rổ lớp 4 đặt mục tiêu trung bình 16 điểm/trận. Sau 4 trận, đội ghi 14, 18, 12 và 16 điểm. Đội đã đạt mục tiêu chưa?', 'A Grade 4 basketball team aims for 16 points/game. Over 4 games they scored 14, 18, 12 and 16. Did they reach the goal?'),
+            prompt: b('Đội bóng rổ muốn đạt trung bình 18 điểm mỗi trận. Bốn trận ghi 14, 19, 11, 16 điểm. Cả bốn trận thiếu mấy điểm?', 'A team wants 18 points a game on average. Four games: 14, 19, 11, 16. How many points short is it in all?'),
             options: [
-              opt('Đã đạt vì có trận ghi tới 18 điểm', 'Yes, because one game reached 18 points', 'Một trận cao không đủ kéo trung bình lên 16; cần tính tổng 4 trận rồi chia 4.', 'One high game is not enough; find the 4-game total and divide by 4.'),
-              opt('Chưa đạt vì trung bình chỉ là 15 điểm/trận', 'Not yet, since the mean is 15 points/game', 'Đúng. Tổng 4 trận là 14 + 18 + 12 + 16 = 60 điểm; trung bình 60 : 4 = 15 < 16 nên chưa đạt.', 'Right. Total is 14 + 18 + 12 + 16 = 60; mean is 60 ÷ 4 = 15 < 16, below the goal.', true),
-              opt('Vừa đúng mục tiêu 16 điểm ở trận cuối', 'Right on target at 16 in the last game', 'Trận cuối đạt 16 nhưng trận thứ ba chỉ 12 nên trung bình cả 4 trận mới là 15.', 'The last game was 16, but the third was 12, making the 4-game mean 15.')
+              opt('3 điểm', '3 points', '3 điểm là phần thiếu tính theo mỗi trận. Đề hỏi cả bốn trận.', '3 points is the shortfall per game. The question asks about all four games.'),
+              opt('12 điểm', '12 points', 'Đúng rồi. Cần 18 × 4 = 72 điểm, đội mới có 60 điểm.', 'Yes. The team needs 18 × 4 = 72 points and has 60.', true),
+              opt('Không thiếu', 'None', 'Con cộng điểm bốn trận rồi so với 18 × 4.', 'Add the four scores and compare with 18 × 4.')
             ],
-            explain: b('Trung bình 4 trận là (14 + 18 + 12 + 16) : 4 = 60 : 4 = 15 điểm/trận, còn thiếu 1 điểm/trận so với mục tiêu 16.', 'The 4-game average is (14 + 18 + 12 + 16) ÷ 4 = 15 points/game, 1 short of the 16-point goal.')
+            explain: b('Muốn trung bình 18 thì bốn trận phải có 18 × 4 = 72 điểm. Đội ghi 60 điểm, còn thiếu 12 điểm.', 'To average 18, four games need 18 × 4 = 72 points. The team has 60, so it is 12 short.')
           },
           {
             id: 'm4av-a3',
             type: 'mcq',
             kind: 'connect',
             figure: figConnectTable,
-            prompt: b('Bảng ghi số bánh bán 3 ngày là 13, 21 và a chiếc. Biểu thức nào tìm trung bình mỗi ngày, và với a = 23 thì kết quả là mấy?', 'The 3-day table shows 13, 21 and a cakes sold. Which expression gives the daily mean, and what is it when a = 23?'),
+            prompt: b('Bảng ghi số bánh bán 3 ngày là 13, 21 và a chiếc. Khi a = 23, trung bình mỗi ngày bán mấy chiếc?', 'The 3-day table shows 13, 21 and a cakes sold. When a = 23, what is the daily mean?'),
             options: [
-              opt('(13 + 21 + a) : 3; với a = 23 được 19', '(13 + 21 + a) ÷ 3; for a = 23 it is 19', 'Đúng. Thay a = 23 vào biểu thức có chứa chữ: (13 + 21 + 23) : 3 = 57 : 3 = 19 chiếc/ngày.', 'Right. Substitute a = 23: (13 + 21 + 23) ÷ 3 = 57 ÷ 3 = 19 cakes/day.', true),
-              opt('13 + 21 + a; với a = 23 được 57', '13 + 21 + a; for a = 23 it is 57', '57 mới là tổng 3 ngày; còn phải chia cho 3 ngày nữa.', '57 is the 3-day total; you still divide by 3.'),
-              opt('(13 + 21) : 2; bỏ a nên luôn được 17', '(13 + 21) ÷ 2; skip a, so always 17', 'Ngày 3 bán a chiếc vẫn là 1 ngày; phải cộng cả a và chia cho 3.', 'Day 3 (a cakes) still counts; add a too and divide by 3.')
+              opt('19 chiếc/ngày', '19 cakes/day', 'Đúng. Thay a = 23 vào (13 + 21 + a) : 3 được (13 + 21 + 23) : 3 = 57 : 3 = 19 chiếc/ngày.', 'Right. Substituting a = 23 into (13 + 21 + a) ÷ 3 gives 57 ÷ 3 = 19 cakes/day.', true),
+              opt('57 chiếc/ngày', '57 cakes/day', '57 mới là tổng 3 ngày; còn phải chia đều cho 3 ngày nữa.', '57 is the 3-day total; you still divide by 3 days.'),
+              opt('17 chiếc/ngày', '17 cakes/day', '17 là kết quả khi bỏ quên ngày thứ ba (chỉ tính (13 + 21) : 2). Phải cộng cả a rồi chia 3.', '17 comes from skipping Day 3 ((13 + 21) ÷ 2). Include a and divide by 3.')
             ],
-            explain: b('Biểu thức chứa chữ là (13 + 21 + a) : 3. Khi a = 23, trung bình là (13 + 21 + 23) : 3 = 57 : 3 = 19 chiếc.', 'The letter expression is (13 + 21 + a) ÷ 3. When a = 23, the mean is 57 ÷ 3 = 19 cakes.')
+            explain: b('Thay a = 23 vào biểu thức chứa chữ (13 + 21 + a) : 3 được (13 + 21 + 23) : 3 = 57 : 3 = 19 chiếc/ngày.', 'Substitute a = 23 into (13 + 21 + a) ÷ 3 to get 57 ÷ 3 = 19 cakes/day.')
           },
           {
             id: 'm4av-a4',
             type: 'open',
             kind: 'real-world',
-            prompt: b('Nhóm A có 3 bạn làm 27 chiếc đèn lồng; nhóm B có 4 bạn làm 32 chiếc. Con chọn cách làm của nhóm nào? Nêu phép tính và lý do.', 'Group A (3 kids) made 27 lanterns; Group B (4 kids) made 32. Which group’s method should you pick? Show the math and reason.'),
+            prompt: b('Bốn ngày Hà đọc trung bình 12 trang mỗi ngày, nhưng không ngày nào đọc đúng 12 trang. Bốn ngày đó Hà có thể đọc bao nhiêu trang? Giải thích.', 'Over four days Ha reads 12 pages a day on average, but never exactly 12. What could the four numbers be? Explain.'),
             points: [
-              b('Tính nhóm A: 27 : 3 = 9 chiếc mỗi bạn.', 'Group A average: 27 ÷ 3 = 9 lanterns per student.'),
-              b('Tính nhóm B: 32 : 4 = 8 chiếc mỗi bạn.', 'Group B average: 32 ÷ 4 = 8 lanterns per student.'),
-              b('Chọn nhóm A vì trung bình mỗi bạn làm nhiều hơn (9 > 8).', 'Pick Group A because each student averages more (9 > 8).')
+              b('Tổng bốn ngày phải là 12 × 4 = 48 trang.', 'The four days must total 12 × 4 = 48 pages.'),
+              b('Bốn số cộng lại đúng 48, không số nào là 12.', 'The four numbers add to 48 and none is 12.'),
+              b('Giải thích: ngày thừa bù cho ngày thiếu.', 'Explains that extra pages on some days make up for fewer on others.')
             ],
-            model: b(
-              'Nhóm A có trung bình 27 : 3 = 9 chiếc/bạn. Nhóm B có trung bình 32 : 4 = 8 chiếc/bạn. Tuy nhóm B làm tổng nhiều hơn, con chọn cách làm của nhóm A vì mỗi bạn làm nhanh hơn (9 > 8).',
-              'Group A averages 27 ÷ 3 = 9 lanterns per student; Group B averages 32 ÷ 4 = 8. Even though Group B made more overall, I pick Group A because each student works faster (9 > 8).'
-            ),
-            explain: b('Khi hai nhóm khác số bạn, luôn tính trung bình từng bạn (9 vs 8) thay vì chỉ nhìn tổng.', 'When group sizes differ, compare per-person averages (9 vs 8) instead of totals.')
+            model: b('Tổng phải là 48 trang. Ví dụ 10, 14, 11 và 13 trang: 10 + 14 + 11 + 13 = 48. Ngày 14 trang bù cho ngày 10 trang, ngày 13 bù cho ngày 11.', 'The total must be 48 pages. For example 10, 14, 11 and 13: 10 + 14 + 11 + 13 = 48. The 14 makes up for the 10, and the 13 for the 11.'),
+            explain: b('Có nhiều đáp án đúng. Chỉ cần tổng bằng 48 và không ngày nào là 12 trang.', 'Many answers are right, as long as the total is 48 and no day is 12.')
           }
         ],
         mission: b(

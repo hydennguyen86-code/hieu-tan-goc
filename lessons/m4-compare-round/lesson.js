@@ -5,12 +5,20 @@
  * (natural numbers on the ray), <rect class="nb-box" data-value> (a number and its neighbours). */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow;
   var M = KL.widgets['m4-compare-round/round-line'].model;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', HI = '#fde047';
   var HP = 'hundred-thousands';
   var F = M.format;
 
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var fs = o.size || 22, ef = Math.max(18, Math.round(fs * 0.85)), gap = Math.ceil(fs * 1.15);
+    var a = o.anchor || 'middle', w = o.weight ? ' font-weight="' + o.weight + '"' : '', f = ' fill="' + (o.fill || INK) + '"';
+    if (vi === en) return '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="' + fs + '"' + w + f + '>' + vi + '</text>';
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="' + fs + '"' + w + f + '>' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + a + '" font-size="' + ef + '"' + w + f + '>' + en + '</text></g>';
+  }
   function tick(x, y, k) { k = k || 1; return '<path d="M' + x + ',' + y + ' l' + 12 * k + ',' + 14 * k + ' l' + 24 * k + ',-' + 30 * k + '" fill="none" stroke="' + GREEN + '" stroke-width="' + 7 * k + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function cross(x, y, k) { k = k || 1; var d = 30 * k; return '<path d="M' + x + ',' + y + ' l' + d + ',' + d + ' M' + (x + d) + ',' + y + ' l-' + d + ',' + d + '" stroke="' + RED + '" stroke-width="' + 7 * k + '" stroke-linecap="round"/>'; }
   function num(x, y, s, size, fill, anchor) {   // a number: same in both languages, one line
@@ -40,7 +48,7 @@
     '<rect x="20" y="24" width="160" height="80" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="4"/>' + num(100, 80, '9 999', 40, BLUE) +
     '<rect x="220" y="24" width="160" height="80" rx="12" fill="#fff" stroke="' + ORANGE + '" stroke-width="4"/>' + num(300, 80, '10 000', 40, ORANGE) +
     num(200, 80, '?', 44, RED) + kid(100, 150, '#3f2a1d') + kid(300, 150, '#7c2d12') +
-    T(100, 202, 'Nam', 'Nam', { size: 22, weight: 800, fill: INK }) + T(300, 202, 'Lan', 'Lan', { size: 22, weight: 800, fill: INK }), 220);
+    num(100, 202, 'Nam', 22, INK) + num(300, 202, 'Lan', 22, INK), 220);
 
   /* ---------- chain 1: comparing ---------- */
   /* one box per digit, right-aligned at x = 380 (ones under ones) */
@@ -53,30 +61,20 @@
     return out;
   }
   var picDigitsCount = card(
-    boxRow(9999, 18, 'a', BLUE) + T(20, 52, '4 chữ số', '4 digits', { size: 22, weight: 800, fill: BLUE, anchor: 'start' }) +
-    boxRow(10000, 92, 'b', ORANGE) + T(20, 126, '5 chữ số', '5 digits', { size: 22, weight: 800, fill: ORANGE, anchor: 'start' }) +
-    num(200, 200, '9 999 &lt; 10 000', 34, INK), 220);
+    boxRow(9999, 18, 'a', BLUE) + T(20, 44, '4 chữ số', '4 digits', { size: 22, weight: 800, fill: BLUE, anchor: 'start' }) +
+    boxRow(10000, 96, 'b', ORANGE) + T(20, 122, '5 chữ số', '5 digits', { size: 22, weight: 800, fill: ORANGE, anchor: 'start' }) +
+    num(200, 202, '9 999 &lt; 10 000', 34, INK), 220);
 
   var c6 = 6;
   var picColumns = card(
     arrow(M.columnX(5, c6) - 30, 22, M.columnX(4, c6) + 8, 22, RED, 4) +
     M.columnsSvg(352000, 325000, { y: 36, cols: c6 }) +
     num(M.columnX(5, c6), 198, '=', 30, MUTED) + num(M.columnX(4, c6), 198, '&gt;', 32, RED) +
-    T(270, 198, 'so từ trái', 'from the left', { size: 22, weight: 800, fill: RED }), 230);
+    T(275, 198, 'so từ trái', 'from the left', { size: 22, weight: 800, fill: RED }), 244);
 
   var picOnLine = card(M.lineSvg(352000, HP, { y: 4, low: 300000, zones: false, midLabel: false,
     pins: [{ n: 325000, color: BLUE, level: 1 }, { n: 352000, color: RED }] }) +
     '<text x="200" y="196" text-anchor="middle" font-size="32" font-weight="800"><tspan fill="' + BLUE + '">325 000</tspan><tspan fill="' + INK + '"> &lt; </tspan><tspan fill="' + RED + '">352 000</tspan></text>', 214);
-
-  var pic9999 = card((function () {
-    var vals = [9998, 9999, 10000, 10001], s = '<line x1="20" y1="80" x2="380" y2="80" stroke="' + INK + '" stroke-width="3"/>';
-    vals.forEach(function (v, i) {
-      var x = 60 + i * 93, on = v === 9999 || v === 10000;
-      s += '<line x1="' + x + '" y1="70" x2="' + x + '" y2="90" stroke="' + INK + '" stroke-width="3"/>' + num(x, 120, F(v), 22, on ? INK : MUTED);
-    });
-    s += '<path d="M153,64 Q200,18 247,64" fill="none" stroke="' + GREEN + '" stroke-width="4"/><path d="M233,58 L247,64 L240,50" fill="none" stroke="' + GREEN + '" stroke-width="4" stroke-linecap="round"/>' + num(200, 30, '+1', 24, GREEN);
-    return s + num(170, 186, '9 999 &lt; 10 000', 30, INK) + tick(300, 160);
-  })(), 210);
 
   /* ---------- chain 2: rounding to the hundred thousands ---------- */
   var picRoundDown = card(M.lineSvg(3420000, HP, { y: 8, arrow: true, result: true }), 160);
@@ -84,19 +82,19 @@
   var picDigitRule = card((function () {
     var r = digitsRow(3452000, 200, 62, 46, function (i) { return i === 2 ? RED : INK; });
     var x4 = r.x[1], x5 = r.x[2];
-    return '<rect x="' + (x4 - 20) + '" y="20" width="40" height="56" rx="6" fill="' + HI + '" stroke="#ca8a04" stroke-width="3"/>' + r.svg +
-      arrow(x5, 84, x5, 108, RED, 4) + T(x5 + 6, 134, 'chữ số 5: làm tròn lên', 'digit 5: round up', { size: 22, weight: 800, fill: RED }) +
-      num(200, 206, '3 500 000', 40, GREEN);
-  })(), 226);
-  var picZones = card(M.lineSvg(3400000, HP, { y: 34, pins: [], digits: true }) +
-    T(135, 36, 'xuống', 'down', { size: 24, weight: 800, fill: BLUE }) + T(265, 36, 'lên', 'up', { size: 24, weight: 800, fill: ORANGE }), 180);
+    return '<rect class="digit-frame" x="' + (x4 - 16).toFixed(1) + '" y="20" width="32" height="56" rx="6" fill="' + HI + '" stroke="#ca8a04" stroke-width="3"/>' + r.svg +
+      arrow(x5, 84, x5, 108, RED, 4) + T(200, 134, 'chữ số 5: làm tròn lên', 'digit 5: round up', { size: 22, weight: 800, fill: RED }) +
+      num(200, 212, '3 500 000', 38, GREEN);
+  })(), 232);
+  var picZones = card(M.lineSvg(3400000, HP, { y: 48, pins: [], digits: true }) +
+    T(135, 28, 'xuống', 'down', { size: 22, weight: 800, fill: BLUE }) + T(265, 28, 'lên', 'up', { size: 22, weight: 800, fill: ORANGE }), 200);
 
   var picLastDigit = card(M.lineSvg(2130009, HP, { y: 4, arrow: true, result: true }) +
     num(92, 198, '2 200 000', 28, RED) + cross(164, 176, 0.7) + num(268, 198, '2 100 000', 28, GREEN) + tick(340, 182, 0.7), 218);
   var picCarry = card(M.lineSvg(2960000, HP, { y: 4, arrow: true, result: true }) +
-    T(200, 176, '9 trăm nghìn + 1 trăm nghìn = 1 triệu', '9 + 1 hundred thousands = 1 million', { size: 22, weight: 800, fill: INK }) +
-    num(200, 232, '2 960 000 → 3 000 000', 28, GREEN), 248);
-  var picCheckRound = card(M.lineSvg(7250000, HP, { y: 8 }), 160);
+    T(200, 176, '10 trăm nghìn = 1 triệu', '10 hundred thousands = 1 million', { size: 21, weight: 800, fill: INK }) +
+    num(200, 240, '2 960 000 → 3 000 000', 28, GREEN), 258);
+  var picCheckRound = card(M.lineSvg(6350000, HP, { y: 8 }), 160);
 
   /* ---------- chain 3: the natural numbers ---------- */
   function ray(y, from, count, x0, step, extra) {
@@ -111,29 +109,49 @@
   function nbBox(x, y, w, n, colour) {
     return '<rect class="nb-box" data-value="' + n + '" x="' + x + '" y="' + y + '" width="' + w + '" height="52" rx="10" fill="#fff" stroke="' + colour + '" stroke-width="4"/>' + num(x + w / 2, y + 37, F(n), 28, colour);
   }
-  var picNeighbors = card(nbBox(120, 14, 160, 1000000, INK) +
-    arrow(150, 72, 100, 120, BLUE, 4) + num(98, 98, '−1', 24, BLUE) + arrow(250, 72, 300, 120, ORANGE, 4) + num(304, 98, '+1', 24, ORANGE) +
-    nbBox(20, 126, 160, 999999, BLUE) + nbBox(220, 126, 160, 1000001, ORANGE) +
-    T(100, 208, 'số liền trước', 'number before', { size: 22, weight: 800, fill: BLUE }) + T(300, 208, 'số liền sau', 'next number', { size: 22, weight: 800, fill: ORANGE }), 244);
+  function neighborsPic(n) {   // n in the middle, the number before (−1) and the next number (+1) below it
+    return card(nbBox(120, 14, 160, n, INK) +
+      arrow(150, 74, 100, 120, BLUE, 4) + num(98, 98, '−1', 24, BLUE) + arrow(250, 74, 300, 120, ORANGE, 4) + num(304, 98, '+1', 24, ORANGE) +
+      nbBox(20, 126, 160, n - 1, BLUE) + nbBox(220, 126, 160, n + 1, ORANGE) +
+      T(100, 208, 'số liền trước', 'number before', { size: 22, weight: 800, fill: BLUE }) + T(300, 208, 'số liền sau', 'next number', { size: 22, weight: 800, fill: ORANGE }), 252);
+  }
+  var picNeighbors = neighborsPic(700000);          // chain: other numbers than question p-next
+  var picNeighborsMillion = neighborsPic(1000000);  // review card, after the questions
   var picNoEnd = card(nbBox(100, 12, 200, 9999999, INK) + arrow(200, 70, 200, 100, GREEN, 4) + num(232, 92, '+1', 24, GREEN) +
     nbBox(100, 106, 200, 10000000, INK) + arrow(200, 164, 200, 194, GREEN, 4) + num(232, 186, '+1', 24, GREEN) + num(200, 226, '…', 36, MUTED), 240);
-  var picZero = card(ray(96, 0, 6, 120, 48) +
-    '<circle cx="52" cy="96" r="20" fill="#fff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="5 4"/>' + num(52, 105, '?', 24, MUTED) + cross(37, 81, 1) +
-    T(200, 36, 'trước số 0 không có số nào', 'nothing comes before 0', { size: 22, weight: 800, fill: RED }), 160);
+  var picZero = card(ray(104, 0, 6, 120, 48) +
+    '<circle cx="52" cy="104" r="20" fill="#fff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="5 4"/>' + cross(37, 89, 1) +
+    T(200, 30, 'trước số 0 không có số nào', 'nothing comes before 0', { size: 21, weight: 800, fill: RED }), 164);
+
+  /* ---------- apply: connect place-value board (no answer shown; both boards look the same) ---------- */
+  function boardBox(x, y, w, s, fill, ink) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="38" rx="7" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + num(x + w / 2, y + 28, s, 26, ink);
+  }
+  function boardRow(y, a, b, c) {
+    return boardBox(30, y, 96, a, '#ede9fe', '#6d28d9') + boardBox(148, y, 104, b, '#dbeafe', BLUE) + boardBox(274, y, 96, c, '#ffedd5', ORANGE);
+  }
+  var picConnectBoard = card(
+    '<rect class="board" x="16" y="14" width="368" height="110" rx="12" fill="#fff" stroke="' + MUTED + '" stroke-width="3"/>' +
+    T(200, 42, 'Bảng hàng: số viết bằng chữ', 'Place board: word number', { size: 21, weight: 800, fill: INK }) + boardRow(76, '?', '? ? ?', '? ? ?') +
+    num(200, 157, '?', 32, RED) +
+    '<rect class="board" x="16" y="170" width="368" height="110" rx="12" fill="#fff" stroke="' + MUTED + '" stroke-width="3"/>' + boardRow(182, '4', '050', '000') +
+    T(78, 246, 'triệu', 'millions', { size: 21, weight: 800, fill: '#6d28d9' }) +
+    T(200, 246, 'nghìn', 'thousands', { size: 21, weight: 800, fill: BLUE }) +
+    T(322, 246, 'đơn vị', 'ones', { size: 21, weight: 800, fill: ORANGE }), 296);
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 400 670" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="670" fill="#f8fafc"/>';
-    s += '<rect x="70" y="10" width="260" height="56" rx="28" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>' + T(200, 36, 'So sánh và làm tròn', 'Compare and round', { size: 22, weight: 800, fill: '#6d28d9' });
+    var s = '<svg viewBox="0 0 400 676" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="676" fill="#f8fafc"/>';
+    s += '<rect x="50" y="10" width="300" height="64" rx="28" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>' + T(200, 35, 'So sánh và làm tròn', 'Compare and round', { size: 22, weight: 800, fill: '#6d28d9' });
     function panel(y, title, inner, stroke) {
-      return '<rect x="10" y="' + y + '" width="380" height="134" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + T(200, y + 30, title[0], title[1], { size: 22, weight: 800, fill: INK }) + inner;
+      return '<rect x="10" y="' + y + '" width="380" height="134" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + T(200, y + 28, title[0], title[1], { size: 21, weight: 800, fill: INK }) + inner;
     }
-    s += panel(78, ['Nhiều chữ số hơn thì lớn hơn', 'More digits: bigger'], num(200, 182, '9 999 &lt; 10 000', 36, INK), BLUE);
-    s += panel(226, ['So từ trái sang phải', 'Compare from the left'],
-      '<text x="200" y="330" text-anchor="middle" font-size="34" font-weight="800" fill="' + INK + '">3<tspan fill="' + RED + '">5</tspan>2 000 &gt; 3<tspan fill="' + RED + '">2</tspan>5 000</text>', RED);
-    s += panel(374, ['Làm tròn: nhìn hàng liền sau', 'Round: look at the next place'],
-      '<text x="200" y="478" text-anchor="middle" font-size="30" font-weight="800" fill="' + INK + '">3 4<tspan fill="' + RED + '">5</tspan>2 000 → <tspan fill="' + GREEN + '">3 500 000</tspan></text>', GREEN);
-    s += panel(522, ['Dãy số tự nhiên kéo dài mãi', 'Natural numbers never end'], num(200, 626, '0; 1; 2; 3; …', 36, INK), ORANGE);
+    s += panel(84, ['Nhiều chữ số hơn thì lớn hơn', 'More digits: bigger'], num(200, 190, '9 999 &lt; 10 000', 36, INK), BLUE);
+    s += panel(232, ['So từ trái sang phải', 'Compare from the left'],
+      '<text x="200" y="338" text-anchor="middle" font-size="34" font-weight="800" fill="' + INK + '">3<tspan fill="' + RED + '">5</tspan>2 000 &gt; 3<tspan fill="' + RED + '">2</tspan>5 000</text>', RED);
+    s += panel(380, ['Làm tròn: nhìn hàng liền sau', 'Round: look at the next place'],
+      '<text x="200" y="486" text-anchor="middle" font-size="30" font-weight="800" fill="' + INK + '">3 4<tspan fill="' + RED + '">5</tspan>2 000 → <tspan fill="' + GREEN + '">3 500 000</tspan></text>', GREEN);
+    s += panel(528, ['Dãy số tự nhiên kéo dài mãi', 'Natural numbers never end'], num(200, 634, '0; 1; 2; 3; …', 36, INK), ORANGE);
     return s + '</svg>';
   })();
 
@@ -142,7 +160,7 @@
 
   KL.registerLesson({
     id: 'm4-compare-round',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('9 999 hay 10 000, số nào lớn hơn? Con sẽ học cách so sánh, làm tròn số lớn và làm quen với dãy số tự nhiên.', '9 999 or 10 000: which is bigger? Learn to compare and round big numbers, and meet the natural numbers.'),
 
@@ -178,7 +196,7 @@
 
     steps: {
       hook: {
-        scenario: q('Nam nói: “9 999 lớn hơn 10 000, vì 9 lớn hơn 1.” Lan lắc đầu, bảo Nam nói sai rồi.', 'Nam says: “9 999 is bigger than 10 000, because 9 is bigger than 1.” Lan shakes her head and says Nam is wrong.'),
+        scenario: q('Nam nói: “9 999 lớn hơn 10 000, vì 9 lớn hơn 1.” Lan lại bảo 10 000 lớn hơn.', 'Nam says: “9 999 is bigger than 10 000, because 9 is bigger than 1.” Lan says 10 000 is bigger.'),
         figure: { svg: picHook, alt: q('Hai tấm thẻ ghi 9 999 và 10 000, giữa là dấu hỏi. Bên dưới là hai bạn Nam và Lan.', 'Two cards show 9 999 and 10 000 with a question mark between them. Nam and Lan stand below.') },
         prompt: q('Con nghĩ số nào lớn hơn?', 'Which number do you think is bigger?'),
         options: [
@@ -213,17 +231,15 @@
               text: q('Trên tia số, số lớn hơn nằm bên phải.', 'On a number line, the bigger number is further right.') }
           ] },
           { type: 'check', question: { id: 'c-compare', type: 'mcq',
-            prompt: q('Con điền dấu nào vào chỗ trống: 4 560 000 … 4 506 000?', 'Which sign goes in the gap: 4 560 000 … 4 506 000?'),
-            figure: { svg: card(M.columnsSvg(4560000, 4506000, { y: 12, hi: false }), 152), alt: q('4 560 000 viết trên 4 506 000 theo cột.', '4 560 000 above 4 506 000 in columns.') },
+            prompt: q('Con điền dấu nào vào chỗ trống: 6 208 000 … 6 190 000?', 'Which sign goes in the gap: 6 208 000 … 6 190 000?'),
+            figure: { svg: card(M.columnsSvg(6208000, 6190000, { y: 12, hi: false }), 152), alt: q('6 208 000 viết trên 6 190 000 theo cột.', '6 208 000 above 6 190 000 in columns.') },
             options: [
-              { text: q('>', '>'), correct: true, feedback: q('Con so đúng rồi. Hai số đều có 7 chữ số, hàng triệu và hàng trăm nghìn giống nhau. Đến hàng chục nghìn thì 6 > 0.', 'Right. Both have 7 digits. Millions and hundred thousands match; at the ten thousands, 6 > 0.') },
-              { text: q('<', '<'), feedback: q('Chắc con nhìn chữ số 6 ở hàng nghìn của số sau rồi. Hàng chục nghìn đứng trước đã khác nhau, 6 > 0.', 'You looked at the 6 in the thousands place of the second number. The ten thousands come first and already differ: 6 > 0.') },
-              { text: q('=', '='), feedback: q('Hai số có cùng các chữ số 4, 5, 6 nhưng xếp ở hàng khác nhau, nên không bằng nhau.', 'Both use the digits 4, 5, 6, but in different places, so they are not equal.') }
+              { text: q('>', '>'), correct: true, feedback: q('Đúng rồi. Hàng triệu bằng nhau, đến hàng trăm nghìn thì 2 > 1.', 'Yes. The millions match, and in the hundred thousands 2 > 1.') },
+              { text: q('<', '<'), feedback: q('Con dừng ở cặp chữ số khác nhau đầu tiên nhé. Chữ số 9 đứng sau nên chưa cần xét.', 'Stop at the first pair of digits that differ. The 9 comes later, so it does not matter yet.') },
+              { text: q('=', '='), feedback: q('Con so lại từng hàng từ trái sang: hai số khác nhau ở hàng trăm nghìn.', 'Compare place by place from the left: they differ in the hundred thousands.') }
             ],
-            explain: q('Viết thẳng cột rồi so từ trái sang phải. Hàng đầu tiên khác nhau cho biết số nào lớn hơn.', 'Line them up and compare from the left. The first place that differs decides.') } },
+            explain: q('Hàng triệu cùng là 6. Hàng trăm nghìn: 2 > 1, nên 6 208 000 > 6 190 000.', 'Both have 6 millions. Hundred thousands: 2 > 1, so 6 208 000 > 6 190 000.') } },
           { type: 'callout', kind: 'myth', text: q('**“9 999 > 10 000 vì 9 lớn hơn 1.”** Sai rồi. 9 999 có 4 chữ số, 10 000 có 5 chữ số. 9 999 thêm 1 mới được 10 000.', '**“9 999 > 10 000 because 9 is bigger than 1.”** Wrong. 9 999 has 4 digits and 10 000 has 5. You add 1 to 9 999 to get 10 000.') },
-          { type: 'figure', svg: pic9999,
-            alt: q('Tia số có 9 998, 9 999, 10 000, 10 001. Một bước nhảy +1 đi từ 9 999 sang 10 000. Dưới là 9 999 < 10 000 có dấu đúng.', 'A number line with 9 998, 9 999, 10 000, 10 001. A +1 jump goes from 9 999 to 10 000. Below: 9 999 < 10 000 with a tick.') },
           { type: 'chain', title: q('Làm tròn đến hàng trăm nghìn', 'Rounding to the hundred thousands'), items: [
             { svg: picRoundDown, alt: q('Tia số từ 3 400 000 đến 3 500 000. Chấm đỏ 3 420 000 ở nửa bên trái, mũi tên xanh chỉ về 3 400 000.', 'A number line from 3 400 000 to 3 500 000. The red dot 3 420 000 is in the left half; a green arrow points to 3 400 000.'),
               text: q('3 420 000 gần mốc 3 400 000 hơn, nên làm tròn xuống.', '3 420 000 is closer to 3 400 000, so round down.') },
@@ -235,12 +251,12 @@
               text: q('Chữ số 0 đến 4 thì xuống, 5 đến 9 thì lên.', 'Digits 0 to 4 go down, 5 to 9 go up.') }
           ] },
           { type: 'check', question: { id: 'c-round', type: 'mcq',
-            prompt: q('Làm tròn số 7 250 000 đến hàng trăm nghìn thì được số nào?', 'Round 7 250 000 to the hundred thousands.'),
-            figure: { svg: picCheckRound, alt: q('Tia số từ 7 200 000 đến 7 300 000, chấm đỏ 7 250 000 đứng đúng điểm giữa.', 'A number line from 7 200 000 to 7 300 000; the red dot 7 250 000 is exactly on the middle.') },
+            prompt: q('Làm tròn số 6 350 000 đến hàng trăm nghìn thì được số nào?', 'Round 6 350 000 to the hundred thousands.'),
+            figure: { svg: picCheckRound, alt: q('Tia số từ 6 300 000 đến 6 400 000, chấm đỏ 6 350 000 đứng đúng điểm giữa.', 'A number line from 6 300 000 to 6 400 000; the red dot 6 350 000 is exactly on the middle.') },
             options: [
-              { text: q('7 300 000', '7 300 000'), correct: true, feedback: q('Chính xác. Chữ số hàng chục nghìn là 5, từ 5 trở lên thì làm tròn lên.', 'Yes! The ten thousands digit is 5; 5 or more rounds up.') },
-              { text: q('7 200 000', '7 200 000'), feedback: q('Số này đứng đúng điểm giữa, chữ số hàng chục nghìn là 5. Gặp 5 thì làm tròn lên chứ không xuống.', 'It is exactly in the middle; the ten thousands digit is 5. A 5 rounds up, not down.') },
-              { text: q('7 000 000', '7 000 000'), feedback: q('Con làm tròn đến hàng triệu mất rồi. Đề hỏi làm tròn đến hàng trăm nghìn.', 'That rounds to the millions. The question asks for the hundred thousands.') }
+              { text: q('6 400 000', '6 400 000'), correct: true, feedback: q('Chính xác. Chữ số hàng chục nghìn là 5, từ 5 trở lên thì làm tròn lên.', 'Yes! The ten thousands digit is 5; 5 or more rounds up.') },
+              { text: q('6 300 000', '6 300 000'), feedback: q('Số này đứng đúng điểm giữa, chữ số hàng chục nghìn là 5. Gặp 5 thì làm tròn lên chứ không xuống.', 'It is exactly in the middle; the ten thousands digit is 5. A 5 rounds up, not down.') },
+              { text: q('6 000 000', '6 000 000'), feedback: q('Con làm tròn đến hàng triệu mất rồi. Đề hỏi làm tròn đến hàng trăm nghìn.', 'That rounds to the millions. The question asks for the hundred thousands.') }
             ],
             explain: q('Chữ số hàng liền sau là 5 thì làm tròn lên.', 'If the next digit is 5, round up.') } },
           { type: 'callout', kind: 'myth', text: q('**“Làm tròn là nhìn chữ số cuối cùng.”** Sai. Làm tròn 2 130 009 đến hàng trăm nghìn thì nhìn chữ số hàng chục nghìn là 3, nên được 2 100 000.', '**“To round, look at the last digit.”** No. To round 2 130 009 to the hundred thousands, look at the ten thousands digit, 3, so you get 2 100 000.') },
@@ -248,25 +264,25 @@
             alt: q('Chấm đỏ 2 130 009 ở nửa trái của đoạn 2 100 000 đến 2 200 000. 2 200 000 bị gạch, 2 100 000 có dấu đúng.', 'The red dot 2 130 009 is in the left half between 2 100 000 and 2 200 000. 2 200 000 is crossed out; 2 100 000 has a tick.') },
           { type: 'callout', kind: 'myth', text: q('**“2 960 000 làm tròn đến hàng trăm nghìn là 2 000 000.”** Sai. Phải làm tròn lên. 9 trăm nghìn thêm 1 là 1 triệu, nên được 3 000 000.', '**“2 960 000 to the hundred thousands is 2 000 000.”** Wrong. It rounds up: 9 hundred thousands plus 1 make 1 million, so the answer is 3 000 000.') },
           { type: 'figure', svg: picCarry,
-            alt: q('Chấm đỏ 2 960 000 ở nửa phải của đoạn 2 900 000 đến 3 000 000, mũi tên chỉ về 3 000 000. 9 trăm nghìn thêm 1 trăm nghìn là 1 triệu.', 'The red dot 2 960 000 is in the right half between 2 900 000 and 3 000 000; the arrow points to 3 000 000. 9 hundred thousands plus 1 make 1 million.') },
+            alt: q('Chấm đỏ 2 960 000 ở nửa phải của đoạn 2 900 000 đến 3 000 000, mũi tên chỉ về 3 000 000. 10 trăm nghìn bằng 1 triệu.', 'The red dot 2 960 000 is in the right half between 2 900 000 and 3 000 000; the arrow points to 3 000 000. 10 hundred thousands make 1 million.') },
           { type: 'chain', title: q('Dãy số tự nhiên', 'The natural numbers'), items: [
             { svg: picRay, alt: q('Tia số có các chấm 0, 1, 2, …, 10 cách đều nhau, mũi tên đi tiếp sang phải.', 'A number line with evenly spaced dots 0, 1, 2, ..., 10 and an arrow going on to the right.'),
               text: q('Các số tự nhiên xếp từ bé đến lớn là dãy số tự nhiên.', 'The natural numbers in order from smallest make the sequence of natural numbers.') },
-            { svg: picNeighbors, alt: q('Ở giữa là 1 000 000. Bớt 1 được 999 999, là số liền trước. Thêm 1 được 1 000 001, là số liền sau.', '1 000 000 in the middle. Take 1 away: 999 999, the number before. Add 1: 1 000 001, the next number.'),
+            { svg: picNeighbors, alt: q('Ở giữa là 700 000. Bớt 1 được 699 999, là số liền trước. Thêm 1 được 700 001, là số liền sau.', '700 000 is in the middle. Take 1 away: 699 999, the number before. Add 1: 700 001, the next number.'),
               text: q('Thêm 1 được số liền sau, bớt 1 được số liền trước.', 'Add 1 to get the next number; take 1 away to get the one before.') },
             { svg: picNoEnd, alt: q('9 999 999 thêm 1 được 10 000 000, thêm 1 nữa, cứ thế mãi.', '9 999 999 plus 1 is 10 000 000, plus 1 again, and so on forever.'),
               text: q('Số nào thêm 1 cũng lớn hơn, nên không có số lớn nhất.', 'Any number plus 1 is bigger, so there is no biggest number.') },
-            { svg: picZero, alt: q('Tia số bắt đầu từ 0. Bên trái số 0 là một ô dấu hỏi bị gạch.', 'A number line starting at 0. Left of 0 is a crossed-out question mark.'),
+            { svg: picZero, alt: q('Tia số bắt đầu từ 0. Bên trái số 0 là một vòng tròn trống bị gạch.', 'A number line starting at 0. Left of 0 is an empty circle, crossed out.'),
               text: q('Trước 0 không có số tự nhiên nào, nên 0 là số bé nhất.', 'No natural number comes before 0, so 0 is the smallest.') }
           ] },
           { type: 'check', question: { id: 'c-next', type: 'mcq',
-            prompt: q('Số liền sau của 99 999 là số nào?', 'What is the next number after 99 999?'),
+            prompt: q('Số liền trước của 100 000 là số nào?', 'What is the number right before 100 000?'),
             options: [
-              { text: q('100 000', '100 000'), correct: true, feedback: q('Giỏi lắm. 99 999 thêm 1 được 100 000, số mới có 6 chữ số.', 'Well done! 99 999 plus 1 is 100 000, a number with 6 digits.') },
-              { text: q('99 998', '99 998'), feedback: q('99 998 là số liền trước, vì con bớt đi 1 rồi. Số liền sau phải thêm 1.', '99 998 is the number before: you took 1 away. The next number is 1 more.') },
-              { text: q('10 000', '10 000'), feedback: q('10 000 còn bé hơn 99 999. Số liền sau phải lớn hơn 1 đơn vị, nên phải có 6 chữ số.', '10 000 is smaller than 99 999. The next number is 1 more, so it has 6 digits.') }
+              { text: q('99 999', '99 999'), correct: true, feedback: q('Giỏi lắm. 100 000 bớt 1 được 99 999, số mới có 5 chữ số.', 'Well done! 100 000 minus 1 is 99 999, a 5-digit number.') },
+              { text: q('100 001', '100 001'), feedback: q('100 001 là số liền sau, vì con đã thêm 1. Số liền trước phải bớt 1.', '100 001 is the next number: you added 1. The number before is 1 less.') },
+              { text: q('99 990', '99 990'), feedback: q('Con bớt tới 10 đơn vị rồi. Số liền trước chỉ kém đúng 1 đơn vị thôi.', 'You subtracted 10. The number right before is only 1 less.') }
             ],
-            explain: q('Số liền sau = số đó thêm 1.', 'Next number = the number plus 1.') } },
+            explain: q('Số liền trước = số đó bớt 1.', 'Number before = the number minus 1.') } },
           { type: 'callout', kind: 'myth', text: q('**“Có một số tự nhiên lớn nhất.”** Không có đâu. Con nghĩ ra số nào thật lớn thì thêm 1 vẫn được số lớn hơn. Dãy số tự nhiên kéo dài mãi.', '**“There is a biggest natural number.”** There is not. Think of any huge number: add 1 and you get a bigger one. The natural numbers go on forever.') }
         ]
       },
@@ -291,13 +307,13 @@
       practice: {
         questions: [
           { id: 'p-more-digits', type: 'mcq', kind: 'explain',
-            prompt: q('98 765 hay 102 345, số nào lớn hơn?', 'Which is bigger: 98 765 or 102 345?'),
+            prompt: q('Mực che mất hai chữ số: ■8 765 và 1■2 345. Số nào lớn hơn?', 'Ink hides two digits: ■8 765 and 1■2 345. Which number is bigger?'),
             options: [
-              { text: q('102 345', '102 345'), correct: true, feedback: q('Chuẩn rồi. 102 345 có 6 chữ số, 98 765 chỉ có 5 chữ số, nên 102 345 lớn hơn.', 'Yes! 102 345 has 6 digits and 98 765 has only 5, so 102 345 is bigger.') },
-              { text: q('98 765', '98 765'), feedback: q('Con thấy 9 lớn hơn 1 nên chọn số này, nhưng phải đếm số chữ số trước đã. 98 765 chỉ có 5 chữ số thôi.', 'You saw that 9 is bigger than 1. But count the digits first: 98 765 has only 5.') },
-              { text: q('Không so được', 'You cannot compare them'), feedback: q('Hai số khác số chữ số vẫn so được. Số nào nhiều chữ số hơn thì lớn hơn.', 'Numbers with different lengths can still be compared: the one with more digits is bigger.') }
+              { text: q('1■2 345', '1■2 345'), correct: true, feedback: q('Đúng rồi. Số này có 6 chữ số, số kia có 5. Chữ số bị che là mấy cũng vậy.', 'Yes. It has 6 digits and the other has 5, whatever the hidden digits are.') },
+              { text: q('■8 765', '■8 765'), feedback: q('Con đếm số chữ số của mỗi số, đếm cả ô bị che.', 'Count the digits in each number, including the hidden one.') },
+              { text: q('Chưa so được vì bị che', 'Cannot tell, digits are hidden'), feedback: q('Con thử thay ô che bằng 9 rồi bằng 1 xem kết quả có đổi không.', 'Try 9, then 1, in the hidden spot. Does the answer change?') }
             ],
-            explain: q('Con đếm số chữ số trước, số có 6 chữ số lớn hơn số có 5 chữ số.', 'Count the digits first: 6 digits beat 5 digits.') },
+            explain: q('■8 765 có 5 chữ số, 1■2 345 có 6 chữ số. Số có nhiều chữ số hơn thì lớn hơn, không cần biết chữ số bị che.', '■8 765 has 5 digits and 1■2 345 has 6. More digits means bigger, so the hidden digits do not matter.') },
 
           { id: 'p-first-diff', type: 'mcq', kind: 'explain',
             prompt: q('So sánh 5 307 200 và 5 370 200. Hai số khác nhau đầu tiên ở hàng nào?', 'Compare 5 307 200 and 5 370 200. In which place do they first differ?'),
@@ -311,33 +327,33 @@
             explain: q('So từng cặp chữ số từ trái sang phải. Cặp đầu tiên khác nhau cho biết số nào lớn hơn.', 'Compare digit pairs from the left. The first pair that differs decides.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Xếp các số theo thứ tự từ bé đến lớn.', 'Put the numbers in order from smallest to biggest.'),
+            prompt: q('Xếp bốn số từ bé đến lớn.', 'Put the four numbers in order, smallest first.'),
             items: [
               { text: q('9 980', '9 980') },
               { text: q('76 050', '76 050') },
               { text: q('76 500', '76 500') },
               { text: q('765 000', '765 000') }
             ],
-            wrongFeedback: q('Con đếm số chữ số trước. Số có 4 chữ số bé nhất, số có 6 chữ số lớn nhất. Hai số có 5 chữ số thì so từ trái sang phải.', 'Count digits first: the 4-digit number is smallest, the 6-digit one biggest. For the two 5-digit numbers, compare from the left.'),
+            wrongFeedback: q('Con đếm số chữ số trước. Hai số có cùng số chữ số thì so từ trái sang phải.', 'Count the digits first. If two numbers have the same count, compare from the left.'),
             explain: q('9 980 < 76 050 < 76 500 < 765 000.', '9 980 < 76 050 < 76 500 < 765 000.') },
 
           { id: 'p-carry-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Hà làm tròn 2 960 000 đến hàng trăm nghìn và được 2 000 000. Hà sai ở đâu?', 'Ha rounds 2 960 000 to the hundred thousands and gets 2 000 000. What went wrong?'),
+            prompt: q('Làm tròn 8 970 000 đến hàng trăm nghìn, Tú viết 8 900 000 vì “9 không tăng được nữa”. Phải sửa thành số nào?', 'Rounding 8 970 000 to the hundred thousands, Tu writes 8 900 000 because “9 cannot go up”. What should it be?'),
             options: [
-              { text: q('Quên nhớ 1 sang hàng triệu', 'Forgot to carry 1 to the millions'), correct: true, feedback: q('Con tìm đúng lỗi rồi. Chữ số hàng chục nghìn là 6 nên phải làm tròn lên. 9 trăm nghìn thêm 1 là 10 trăm nghìn, tức 1 triệu, nên kết quả là 3 000 000.', 'Spot on. The 6 says round up; 9 hundred thousands plus 1 is 10, that is 1 million, so the answer is 3 000 000.') },
-              { text: q('Hà làm đúng, không sai gì', 'Ha is right, nothing is wrong'), feedback: q('2 000 000 cách 2 960 000 rất xa. Mốc gần nhất là 3 000 000.', '2 000 000 is far from 2 960 000. The nearest mark is 3 000 000.') },
-              { text: q('Phải làm tròn xuống 2 900 000', 'It should round down to 2 900 000'), feedback: q('Chữ số hàng chục nghìn là 6, từ 5 trở lên nên phải làm tròn lên chứ không xuống.', 'The ten thousands digit is 6, which is 5 or more, so it rounds up, not down.') }
+              { text: q('9 000 000', '9 000 000'), correct: true, feedback: q('Đúng rồi. 9 trăm nghìn thêm 1 trăm nghìn là 10 trăm nghìn, tức là thêm 1 triệu.', 'Yes. 9 hundred thousands plus 1 more is 10 hundred thousands, which makes 1 million more.') },
+              { text: q('8 000 000', '8 000 000'), feedback: q('Số này bé hơn cả số của Tú. Chữ số hàng chục nghìn là 7 thì phải làm tròn lên.', 'This is even smaller than Tu’s number. The ten thousands digit is 7, so round up.') },
+              { text: q('9 900 000', '9 900 000'), feedback: q('Con đã tăng hàng triệu nhưng quên đổi 9 trăm nghìn thành 0 trăm nghìn.', 'You raised the millions but forgot to change the 9 hundred thousands to 0.') }
             ],
-            explain: q('2 960 000 nằm giữa 2 900 000 và 3 000 000, gần 3 000 000 hơn.', '2 960 000 lies between 2 900 000 and 3 000 000, closer to 3 000 000.') },
+            explain: q('8 970 000 nằm giữa 8 900 000 và 9 000 000, gần 9 000 000 hơn.', '8 970 000 lies between 8 900 000 and 9 000 000, and is closer to 9 000 000.') },
 
           { id: 'p-middle', type: 'mcq', kind: 'what-if',
-            prompt: q('3 449 999 làm tròn đến hàng trăm nghìn được 3 400 000. Nếu thêm 1 thành 3 450 000 thì làm tròn được số nào?', '3 449 999 rounds to 3 400 000. If you add 1 to get 3 450 000, what does it round to?'),
+            prompt: q('Làm tròn một số tự nhiên đến hàng trăm nghìn thì được 1 800 000. Số đó bé nhất có thể là số nào?', 'A whole number rounds to 1 800 000 (hundred thousands). What is the smallest it could be?'),
             options: [
-              { text: q('3 500 000', '3 500 000'), correct: true, feedback: q('Đúng vậy. 3 450 000 đứng đúng điểm giữa, chữ số hàng chục nghìn là 5 nên làm tròn lên.', 'Yes! 3 450 000 is exactly in the middle; its ten thousands digit is 5, so it rounds up.') },
-              { text: q('3 400 000', '3 400 000'), feedback: q('Chỉ thêm 1 thôi nhưng chữ số hàng chục nghìn đã đổi từ 4 thành 5. Gặp 5 thì làm tròn lên.', 'Only 1 more, but the ten thousands digit changed from 4 to 5. A 5 rounds up.') },
-              { text: q('3 450 000', '3 450 000'), feedback: q('Số 3 450 000 chưa tròn trăm nghìn. Làm tròn xong thì hàng chục nghìn phải là 0.', '3 450 000 is not a round hundred thousand yet. After rounding, the ten thousands digit must be 0.') }
+              { text: q('1 750 000', '1 750 000'), correct: true, feedback: q('Đúng rồi. Chữ số hàng chục nghìn là 5 nên làm tròn lên 1 800 000.', 'Yes. The ten thousands digit is 5, so it rounds up to 1 800 000.') },
+              { text: q('1 749 999', '1 749 999'), feedback: q('Chữ số hàng chục nghìn là 4 nên số này làm tròn xuống 1 700 000.', 'The ten thousands digit is 4, so this rounds down to 1 700 000.') },
+              { text: q('1 800 000', '1 800 000'), feedback: q('Số này làm tròn đúng, nhưng còn số bé hơn cũng làm tròn thành 1 800 000.', 'This does round correctly, but smaller numbers also round to 1 800 000.') }
             ],
-            explain: q('Số đứng đúng điểm giữa hai mốc thì làm tròn lên.', 'The middle point between two marks rounds up.') },
+            explain: q('1 750 000 là số bé nhất được làm tròn lên 1 800 000. Bớt đi 1 là 1 749 999, đã làm tròn xuống 1 700 000.', '1 750 000 is the smallest number that rounds up to 1 800 000. One less, 1 749 999, rounds down to 1 700 000.') },
 
           { id: 'p-classify', type: 'classify', kind: 'explain',
             prompt: q('Làm tròn mỗi số đến hàng trăm nghìn. Con xếp số đó vào đúng ô kết quả.', 'Round each number to the hundred thousands and put it in the right box.'),
@@ -353,10 +369,10 @@
             explain: q('Chỉ cần nhìn chữ số hàng chục nghìn, 0 đến 4 thì xuống, 5 đến 9 thì lên.', 'Look only at the ten thousands digit: 0 to 4 down, 5 to 9 up.') },
 
           { id: 'p-next', type: 'numeric', kind: 'compute',
-            prompt: q('Số liền sau của 999 999 là số nào?', 'What is the next number after 999 999?'),
+            prompt: q('Một video đang có 999 999 lượt xem. Thêm 1 lượt nữa thì được bao nhiêu lượt?', 'A video has 999 999 views. After 1 more view, how many are there?'),
             answer: 1000000, tolerance: 0,
             commonErrors: [
-              { value: 999998, feedback: q('Đó là số liền trước. Số liền sau là thêm 1, không phải bớt 1.', 'That is the number before. The next number is 1 more, not 1 less.') },
+              { value: 999998, feedback: q('Con bớt 1 mất rồi. Thêm 1 lượt xem thì số phải lớn hơn.', 'You took 1 away. One more view makes the number bigger.') },
               { value: 100000, feedback: q('Con viết thiếu một chữ số 0. 999 999 thêm 1 được 1 triệu, có 7 chữ số.', 'One zero is missing. 999 999 plus 1 is 1 million, with 7 digits.') },
               { value: 10000000, feedback: q('Con viết thừa một chữ số 0. 999 999 thêm 1 được 1 triệu, có 7 chữ số.', 'One zero too many. 999 999 plus 1 is 1 million, with 7 digits.') }
             ],
@@ -364,13 +380,13 @@
             explain: q('999 999 + 1 = 1 000 000.', '999 999 + 1 = 1 000 000.') },
 
           { id: 'p-biggest', type: 'mcq', kind: 'explain',
-            prompt: q('Tú nói: “999 999 999 là số tự nhiên lớn nhất.” Tú nói đúng không?', 'Tu says: “999 999 999 is the biggest natural number.” Is Tu right?'),
+            prompt: q('Lan nói một số tự nhiên trước, Minh nói sau. Ai nói số lớn hơn thì thắng. Minh có cách luôn thắng không?', 'Lan says a natural number first, then Minh. The bigger number wins. Can Minh always win?'),
             options: [
-              { text: q('Sai, thêm 1 vẫn được số lớn hơn', 'No, adding 1 gives a bigger one'), correct: true, feedback: q('Con nghĩ đúng rồi. Số nào cũng có số liền sau, nên không có số tự nhiên lớn nhất.', 'Right. Every number has a next number, so there is no biggest natural number.') },
-              { text: q('Đúng, vì số đó toàn chữ số 9', 'Yes, because it is all 9s'), feedback: q('Toàn chữ số 9 chỉ là số lớn nhất có 9 chữ số. Thêm 1 sẽ được số có 10 chữ số.', 'All 9s is only the biggest 9-digit number. Add 1 and you get a 10-digit number.') },
-              { text: q('Đúng, vì không có hàng nào cao hơn', 'Yes, there is no higher place'), feedback: q('Hàng thì vẫn còn cao hơn nữa. Bảng hàng của con chỉ dừng ở hàng trăm triệu thôi, còn số thì không dừng.', 'There are higher places. Your place board just stops at hundred millions; numbers do not stop.') }
+              { text: q('Có, nói số liền sau số của Lan', 'Yes, say the next number after Lan’s'), correct: true, feedback: q('Đúng rồi. Số nào cũng có số liền sau, nên không có số tự nhiên lớn nhất.', 'Yes. Every number has a next one, so there is no biggest natural number.') },
+              { text: q('Có, lần nào cũng nói 999 999 999', 'Yes, say 999 999 999 every time'), feedback: q('Nếu Lan nói 1 000 000 000 thì Minh thua.', 'If Lan says 1 000 000 000, Minh loses.') },
+              { text: q('Không, nếu Lan nói 1 000 000 000', 'No, not if Lan says 1 000 000 000'), feedback: q('Con thử thêm 1 vào 1 000 000 000 xem được số nào.', 'Try adding 1 to 1 000 000 000. What do you get?') }
             ],
-            explain: q('Thêm 1 vào số nào cũng được số liền sau, nên dãy số tự nhiên kéo dài mãi.', 'Adding 1 to any number gives the next one, so the natural numbers go on forever.') }
+            explain: q('Lan nói số nào thì Minh cũng thêm 1 được. Vì thế không có số tự nhiên lớn nhất.', 'Whatever Lan says, Minh can add 1. So there is no biggest natural number.') }
         ]
       },
 
@@ -378,32 +394,32 @@
         intro: q('Giá tiền, số dân hay quãng đường thường là những số lớn nên người ta hay so sánh và làm tròn. Con thử làm nhé.', 'Prices, populations and distances are often big numbers. People compare and round them all the time. Try these.'),
         questions: [
           { id: 'a-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối đọc viết số có nhiều chữ số với so sánh hai số lớp triệu\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Viết đúng hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Place-value writing</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">3 002 000  |  3 200 000</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Đổi chữ sang số theo từng lớp</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Write words into digits by period</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">So sánh từ trái sang phải</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Compare left to right</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Hàng trăm nghìn: 0 &lt; 2</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"19\">Hundred-thousands: 0 &lt; 2</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">3 002 000 bé hơn 3 200 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">3 002 000 is less than 3 200 000</text></g></svg>", alt: {"vi":"Viết đúng từng lớp chữ số rồi so sánh từ hàng cao nhất sang phải giúp so sánh nhanh hai số lớn.","en":"Write each period cleanly in digits, then compare from the highest place to the right."} },
-            prompt: q('Số “ba triệu không trăm linh hai nghìn” và số 3 200 000, số nào lớn hơn?', 'Which is bigger: “three million two thousand” or 3 200 000?'),
+            figure: { svg: picConnectBoard, alt: q('Hai bảng hàng có ba lớp triệu, nghìn, đơn vị. Bảng trên để dấu hỏi cho số viết bằng chữ; bảng dưới ghi 4 ở lớp triệu, 050 ở lớp nghìn, 000 ở lớp đơn vị.', 'Two place-value boards with millions, thousands and ones periods. The top board has question marks for the word number; the bottom board shows 4, 050, 000.') },
+            prompt: q('Viết số “bốn triệu không trăm linh năm nghìn” rồi so với 4 050 000. Số nào lớn hơn?', 'Write “four million five thousand” in digits and compare with 4 050 000. Which is bigger?'),
             options: [
-              { text: q('3 200 000', '3 200 000'), correct: true, feedback: q('Con làm đúng rồi. “Ba triệu không trăm linh hai nghìn” viết là 3 002 000. Ở hàng trăm nghìn, 0 < 2 nên 3 200 000 lớn hơn.', 'Right. “Three million two thousand” is 3 002 000. At the hundred thousands, 0 < 2, so 3 200 000 is bigger.') },
-              { text: q('Ba triệu không trăm linh hai nghìn', 'Three million two thousand'), feedback: q('Con viết số đó ra trước là 3 002 000, lớp nghìn là 002. Ở hàng trăm nghìn, 0 bé hơn 2.', 'Write it first: 3 002 000, the thousands period is 002. At the hundred thousands, 0 is less than 2.') },
-              { text: q('Hai số bằng nhau', 'They are equal'), feedback: q('Hai số cùng có chữ số 3 và 2, nhưng chữ số 2 đứng ở hai hàng khác nhau: 3 002 000 và 3 200 000.', 'Both have a 3 and a 2, but the 2 stands in different places: 3 002 000 and 3 200 000.') }
+              { text: q('4 050 000', '4 050 000'), correct: true, feedback: q('Đúng rồi. Số viết bằng chữ là 4 005 000. Ở hàng chục nghìn, 5 > 0.', 'Yes. The number in words is 4 005 000. In the ten thousands, 5 > 0.') },
+              { text: q('Số viết bằng chữ', 'The number in words'), feedback: q('Con viết lại: lớp nghìn là “không trăm linh năm”, tức là 005.', 'Write it again: the thousands group is five, so it is 005.') },
+              { text: q('Hai số bằng nhau', 'They are equal'), feedback: q('Con xem chữ số 5 đứng ở hàng nào trong mỗi số.', 'Check which place the 5 is in for each number.') }
             ],
-            explain: q('Viết số theo từng lớp như bài trước, rồi so từ trái sang phải.', 'Write the number period by period, as in the last lesson, then compare from the left.') },
+            explain: q('Bốn triệu không trăm linh năm nghìn là 4 005 000. Vì 5 chục nghìn > 0 chục nghìn nên 4 050 000 lớn hơn.', 'Four million five thousand is 4 005 000. 5 ten thousands > 0 ten thousands, so 4 050 000 is bigger.') },
 
           { id: 'a-news', type: 'mcq', kind: 'real-world',
             prompt: q('Một thành phố có 1 236 000 người. Báo viết “khoảng 1 200 000 người”. Báo đã làm tròn đến hàng nào?', 'A city has 1 236 000 people. The paper says “about 1 200 000 people”. Which place did it round to?'),
             options: [
-              { text: q('hàng trăm nghìn', 'hundred thousands'), correct: true, feedback: q('Chính xác. Chữ số hàng chục nghìn là 3, bé hơn 5, nên làm tròn xuống 1 200 000.', 'Exactly. The ten thousands digit is 3, less than 5, so it rounds down to 1 200 000.') },
-              { text: q('hàng chục nghìn', 'ten thousands'), feedback: q('Làm tròn đến hàng chục nghìn thì được 1 240 000, vì chữ số hàng nghìn là 6.', 'To the ten thousands it would be 1 240 000, because the thousands digit is 6.') },
-              { text: q('hàng triệu', 'millions'), feedback: q('Làm tròn đến hàng triệu thì được 1 000 000. Báo vẫn còn giữ chữ số 2 ở hàng trăm nghìn.', 'To the millions it would be 1 000 000. The paper still keeps the 2 in the hundred thousands.') }
+              { text: q('Hàng trăm nghìn', 'Hundred thousands'), correct: true, feedback: q('Chính xác. Chữ số hàng chục nghìn là 3, bé hơn 5, nên làm tròn xuống 1 200 000.', 'Exactly. The ten thousands digit is 3, less than 5, so it rounds down to 1 200 000.') },
+              { text: q('Hàng chục nghìn', 'Ten thousands'), feedback: q('Làm tròn đến hàng chục nghìn thì được 1 240 000, vì chữ số hàng nghìn là 6.', 'To the ten thousands it would be 1 240 000, because the thousands digit is 6.') },
+              { text: q('Hàng triệu', 'Millions'), feedback: q('Làm tròn đến hàng triệu thì được 1 000 000. Báo vẫn còn giữ chữ số 2 ở hàng trăm nghìn.', 'To the millions it would be 1 000 000. The paper still keeps the 2 in the hundred thousands.') }
             ],
             explain: q('1 200 000 là số tròn trăm nghìn gần 1 236 000 nhất.', '1 200 000 is the round hundred thousand nearest to 1 236 000.') },
 
           { id: 'a-bikes', type: 'mcq', kind: 'real-world',
-            prompt: q('Xe đạp xanh giá 2 450 000 đồng, xe đạp đỏ giá 2 405 000 đồng. Xe nào rẻ hơn?', 'The blue bike costs 2 450 000 dong, the red bike 2 405 000 dong. Which is cheaper?'),
+            prompt: q('Xe đạp giá 2 430 000 đồng. Mẹ làm tròn đến hàng trăm nghìn rồi mang đúng số tiền đó. Khi trả thì sao?', 'A bike costs 2 430 000 dong. Mum rounds the price to the hundred thousands and brings exactly that. What happens when she pays?'),
             options: [
-              { text: q('Xe đỏ', 'The red bike'), correct: true, feedback: q('Giỏi quá. Hai giá cùng 7 chữ số. Đến hàng chục nghìn thì 0 < 5, nên 2 405 000 bé hơn.', 'Great! Both prices have 7 digits; at the ten thousands 0 < 5, so 2 405 000 is less.') },
-              { text: q('Xe xanh', 'The blue bike'), feedback: q('Chắc con nhìn nhầm chữ số 5 ở giá xe đỏ rồi. Hàng chục nghìn đứng trước, xe xanh là 5 còn xe đỏ là 0.', 'Did you look at the 5 near the end of the red price? The ten thousands come first: blue has 5, red has 0.') },
-              { text: q('Giá bằng nhau', 'Same price'), feedback: q('Hai giá có cùng các chữ số nhưng chữ số 5 và 0 đổi chỗ cho nhau, nên không bằng nhau.', 'The prices use the same digits, but the 5 and the 0 swap places, so they are not equal.') }
+              { text: q('Thiếu 30 000 đồng', 'She is 30 000 dong short'), correct: true, feedback: q('Đúng rồi. Mẹ mang 2 400 000 đồng vì đã làm tròn xuống.', 'Yes. She brings 2 400 000 dong because the price was rounded down.') },
+              { text: q('Vừa đủ tiền trả', 'She has exactly enough'), feedback: q('Số làm tròn chỉ gần đúng. Con so nó với giá thật.', 'A rounded number is only close. Compare it with the real price.') },
+              { text: q('Thừa 70 000 đồng', 'She has 70 000 dong left over'), feedback: q('Con đã làm tròn lên 2 500 000. Chữ số hàng chục nghìn là 3 thì làm tròn lên hay xuống?', 'You rounded up to 2 500 000. The ten thousands digit is 3: up or down?') }
             ],
-            explain: q('2 405 000 < 2 450 000 vì ở hàng chục nghìn 0 < 5.', '2 405 000 < 2 450 000 because at the ten thousands 0 < 5.') },
+            explain: q('2 430 000 làm tròn thành 2 400 000, thiếu 30 000 đồng. Khi mang tiền đi mua, nên làm tròn lên cho đủ.', '2 430 000 rounds to 2 400 000, which is 30 000 dong short. When carrying money to shop, round up to be safe.') },
 
           { id: 'a-tv', type: 'numeric', kind: 'compute',
             prompt: q('Một chiếc ti vi giá 7 680 000 đồng. Làm tròn đến hàng trăm nghìn thì ti vi giá khoảng bao nhiêu đồng?', 'A TV costs 7 680 000 dong. Rounded to the hundred thousands, about how much is it?'),
@@ -438,7 +454,7 @@
             back: q('Số 0, vì không có số tự nhiên nào liền trước số 0.', '0, because no natural number comes before it.') },
           { id: 'neighbors', front: q('Số liền trước và số liền sau của 1 000 000 là số nào?', 'What are the numbers before and after 1 000 000?'),
             back: q('Liền trước là 999 999, liền sau là 1 000 001.', 'Before: 999 999. After: 1 000 001.'),
-            figure: { svg: picNeighbors, alt: q('999 999, 1 000 000 và 1 000 001.', '999 999, 1 000 000 and 1 000 001.') } }
+            figure: { svg: picNeighborsMillion, alt: q('999 999, 1 000 000 và 1 000 001.', '999 999, 1 000 000 and 1 000 001.') } }
         ]
       }
     }
