@@ -4,105 +4,124 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card, esc = KL.svg.esc;
   var INK = '#1e293b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
 
   function r1(v) { return Math.round(v * 10) / 10; }
+  /* F: number or unit that reads the same in both languages. B: Vietnamese line + English line (hidden by the language switch). */
   function F(x, y, text, color, size, anchor) {
-    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) + '">' + text + '</text>';
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (color || INK) + '">' + esc(text) + '</text>';
   }
-  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
-  function seg(x1, y1, x2, y2, color, w) {
-    return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"/>';
+  function B(x, y, vi, en, size, color, anchor) {
+    var vs = size || 22;
+    var es = Math.max(18, Math.round(vs * 0.82));
+    var gap = Math.ceil(vs * 1.15);
+    var a = ' x="' + r1(x) + '" text-anchor="' + (anchor || 'middle') + '" font-weight="800" fill="' + (color || INK) + '"';
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + r1(y) + '" font-size="' + vs + '">' + esc(vi) + '</text>' +
+      '<text class="en"' + a + ' y="' + r1(y + gap) + '" font-size="' + es + '">' + esc(en) + '</text></g>';
   }
-  function cross(x, y) { return '<path d="M' + x + ',' + y + ' l16,16 M' + (x + 16) + ',' + y + ' l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
+  function box(x, y, w, h, color, fill) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (fill || '#fff') + '" stroke="' + color + '" stroke-width="2.2"/>';
+  }
+  function path(d, fill, stroke, w) {
+    return '<path d="' + d + '" fill="' + (fill || 'none') + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 2.4) + '" stroke-linecap="round" stroke-linejoin="round"' : '') + '/>';
+  }
+  function at(x, y, s, inner) { return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s + ')">' + inner + '</g>'; }
 
-  /* Hook figure: Open tap 2 min (6 L/min = 12 L) vs 1 cup 250 ml (assumed, bilingual B()) */
+  /* Drawings. Each one is drawn around (0, 0) and placed with at(x, y, scale, ...). */
+  var WATER = '#38bdf8', STEEL = '#94a3b8';
+  function drop(x, y, s) { return at(x, y, s || 1, path('M0,-9 C-7,2 -7,9 0,9 C7,9 7,2 0,-9 Z', '#0284c7')); }
+  /* tap: spout opening at (0, 0). flow = length of the water stream, 0 when the tap is closed (handle turned across) */
+  function tap(x, y, s, flow) {
+    return at(x, y, s, (flow ? path('M-5,0 h10 v' + flow + ' h-10 Z', WATER) : '') +
+      path('M-62,-34 H-6 Q9,-34 9,-18 V0 H-9 V-14 Q-9,-17 -13,-17 H-62 Z', STEEL, '#334155') + path('M-36,-34 V-44', '', '#334155', 6) +
+      (flow ? path('M-36,-60 V-44', '', '#334155', 8) : path('M-52,-46 H-20', '', '#334155', 8)) + path('M-68,-40 V-11', '', '#334155', 6));
+  }
+  function cup(x, y, s) {   // full cup, about 44 x 50
+    return at(x, y, s, path('M-19,-14 H19 L16,24 H-16 Z', WATER) + path('M-22,-25 L-17,25 H17 L22,-25', '', '#334155', 3) + path('M21,-14 Q36,-12 32,2 Q28,12 18,12', '', '#334155', 3));
+  }
+  function bottle(x, y, s) {   // full bottle, about 40 x 92
+    return at(x, y, s, path('M-18,44 V-14 Q-18,-24 -9,-30 H9 Q18,-24 18,-14 V44 Z', WATER) + path('M-20,46 V-14 Q-20,-26 -8,-32 V-40 H8 V-32 Q20,-26 20,-14 V46 Z', '', '#334155', 3) + path('M-10,-48 h20 v8 h-20 Z', '#1d4ed8'));
+  }
+  function jug(x, y, s) {   // measuring jug filled to its top tick
+    return at(x, y, s, path('M-24,-22 H24 V44 H-24 Z', WATER) + path('M-32,-40 L-26,-34 V46 H26 V-36', '', '#334155', 3) + path('M26,-22 Q46,-20 44,6 Q42,26 26,28', '', '#334155', 4) + path('M8,-22 H24 M14,-5 H24 M8,11 H24 M14,28 H24', '', INK, 2.4));
+  }
+  function bucket(x, y, s, level, open) {   // level: 0..1 of the inside height; open: no handle, so drops can fall in
+    var t = 34 - 62 * level, k = 29 + (34 - t) * 0.157;
+    return at(x, y, s, path('M' + r1(-k) + ',' + r1(t) + ' H' + r1(k) + ' L29,34 H-29 Z', WATER) + path('M-42,-34 L-31,36 H31 L42,-34 Z', '', '#334155', 3.2) + (open ? '' : path('M-42,-34 Q0,-70 42,-34', '', '#334155', 2.6)));
+  }
+  function brush(x, y, s) { return at(x, y, s, path('M-40,0 H16', '', '#7c3aed', 7) + path('M16,0 H40', '', '#a78bfa', 7) + path('M20,-5 v-11 M26,-5 v-11 M32,-5 v-11 M38,-5 v-11', '', '#38bdf8', 4)); }
+  function person(x, y, s, color) {
+    return at(x, y, s, '<circle cx="0" cy="-30" r="11" fill="#fcd9b6" stroke="' + INK + '" stroke-width="2"/>' + path('M-11,-32 Q-10,-44 0,-44 Q10,-44 11,-32 Q0,-38 -11,-32 Z', INK) +
+      path('M-13,-14 Q0,-22 13,-14 L10,14 H-10 Z', color, INK, 2) + path('M-13,-12 L-19,8 M13,-12 L19,8', '', INK, 3.2) + path('M-5,14 V40 M5,14 V40', '', INK, 4.6));
+  }
+  function family(x, y, s) { return [[-48, 0, 1.05, '#93c5fd'], [-14, 0, 1, '#fcd34d'], [18, 9, 0.78, '#c4b5fd'], [44, 14, 0.64, '#86efac']].map(function (p) { return person(x + p[0] * s, y + p[1] * s, p[2] * s, p[3]); }).join(''); }
+  function plant(x, y, s) { return at(x, y, s, path('M0,8 V-22 M0,-6 Q-16,-8 -16,-20 Q-2,-20 0,-6 M0,-12 Q16,-14 16,-28 Q2,-26 0,-12', '#4ade80', '#15803d', 2.6) + path('M-16,8 H16 L11,32 H-11 Z', '#d97706', '#78350f')); }
+  function can(x, y, s) {   // watering can with water falling from the rose
+    return at(x, y, s, path('M20,16 L52,-14', '', '#2563eb', 7) + path('M-24,-16 H22 V30 H-24 Z', '#60a5fa', '#1e3a8a') + path('M-24,-10 Q-46,-6 -44,10 Q-42,24 -24,22 M-18,-16 Q0,-36 16,-16', '', '#1e3a8a', 4) + path('M46,-24 L62,-10', '', '#1e3a8a', 5) + path('M58,-6 v10 M66,-10 v10 M64,8 v9', '', WATER, 3.4));
+  }
+  function hose(x, y, s) {   // coiled hose with a spray
+    return at(x, y, s, '<circle cx="-24" cy="12" r="19" fill="none" stroke="#15803d" stroke-width="6"/><circle cx="-24" cy="12" r="10" fill="none" stroke="#15803d" stroke-width="5"/>' +
+      path('M-6,18 Q12,26 14,2 Q14,-14 26,-16', '', '#15803d', 6) + path('M24,-23 L42,-21 V-9 L24,-11 Z', '#475569') + path('M48,-20 L70,-30 M48,-16 H74 M48,-11 L70,-2 M48,-8 L64,10', '', WATER, 4));
+  }
+  function filter(x, y, s) {   // filter tank: gravel, sand, clean drop below
+    return at(x, y, s, path('M-28,-40 H28 V22 H-28 Z', '#e0f2fe') + path('M-28,-14 H28 V4 H-28 Z', '#fcd34d') + path('M-28,4 H28 V22 H-28 Z', '#94a3b8') +
+      path('M-28,-44 V22 H-5 V32 M5,32 V22 H28 V-44', '', '#334155', 3) + '<circle cx="-16" cy="12" r="4" fill="#475569"/><circle cx="0" cy="15" r="4" fill="#475569"/><circle cx="15" cy="11" r="4" fill="#475569"/>') + drop(x, y - 27 * s, s) + drop(x, y + 46 * s, s);
+  }
+
+  /* Hook: a tap left running for 2 min, and one cup with the tap closed. The litres stay open. */
   var figHook = card(
-    '<rect x="12" y="12" width="180" height="226" rx="14" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
-    B(102, 42, 'Mở vòi 2 phút', 'Open tap 2 min', 18, RED) +
-    B(102, 108, '6 l/phút', '6 L/min', 19, RED) +
-    B(102, 174, '(giả sử)', '(assumed)', 18, INK) +
-    '<rect x="208" y="12" width="180" height="226" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(298, 42, 'Hứng 1 cốc', 'Use 1 cup', 18, BLUE) +
-    F(298, 124, '250 ml', BLUE, 22) +
-    B(298, 174, 'khoá vòi lại', 'turn tap off', 18, INK), 252);
+    box(10, 10, 185, 286, BLUE) + box(205, 10, 185, 286, BLUE) +
+    tap(110, 84, 0.95, 74) + path('M56,150 H166 Q160,172 140,172 H82 Q62,172 56,150 Z', '#e2e8f0', '#334155') + path('M104,172 v10 h14 v-10', '', '#334155', 3) +
+    B(102, 208, '2 phút', '2 min') + B(102, 262, '6 l/phút', '6 L/min') +
+    tap(312, 84, 0.95, 0) + cup(296, 144, 1.15) + B(298, 208, '1 cốc', '1 cup') + F(298, 262, '250 ml'), 306);
 
-  /* Why figure 1: General L <-> ml conversion (no 4 cups = 1 L overlap with m3-measure) */
-  var picConvert = card(
-    '<rect x="12" y="12" width="376" height="106" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 40, 'Đổi cùng đơn vị trước khi so', 'Match units before comparing', 18, BLUE) +
-    B(200, 88, '1 lít = 1 000 ml', '1 L = 1 000 ml', 19, INK) +
-    '<rect x="12" y="130" width="376" height="114" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(200, 158, '2 lít = 2 000 ml', '2 L = 2 000 ml', 18, GREEN) +
-    B(200, 208, '3 lít = 3 000 ml', '3 L = 3 000 ml', 18, INK), 258);
+  /* Why figure 1: litres and millilitres side by side */
+  var picConvert = card([1, 2, 3].map(function (n) {
+    var y = 10 + (n - 1) * 92, s = box(10, y, 380, 84, BLUE);
+    for (var i = 0; i < n; i++) s += bottle(42 + i * 38, y + 44, 0.7);
+    return s + B(262, y + 38, n + ' lít = ' + n + ' 000 ml', n + ' L = ' + n + ' 000 ml');
+  }).join(''), 288);
 
-  /* Why figure 2: 1 person 1 day (2 brushes, unified 6 L/min -> 24 L vs 500 ml) */
+  /* Why figure 2: 1 person, 2 brushes a day (assumed 6 L/min for 2 min): 24 L in 12-litre buckets, or 2 cups */
   var picCompare = card(
-    '<rect x="12" y="12" width="376" height="236" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    '<rect x="12" y="12" width="376" height="58" rx="10" fill="' + FILL.blue + '"/>' +
-    B(200, 36, '1 người · 2 lần/ngày (giả sử)', '1 person · 2×/day (assumed)', 18, BLUE) +
-    seg(12, 70, 388, 70, BLUE, 2) + seg(12, 160, 388, 160, '#cbd5e1', 1.5) +
-    B(200, 96, 'Mở vòi: 2 lần × 2 ph × 6 l = 24 l', 'Open tap: 2×2 min × 6 L = 24 L', 18, RED) +
-    B(200, 186, 'Dùng cốc 250 ml: chỉ 500 ml', 'Use 250 ml cup: only 500 ml', 18, GREEN), 262);
+    box(10, 10, 380, 62, BLUE, FILL.blue) + B(200, 36, '1 người, 1 ngày (giả sử)', '1 person, 1 day (assumed)', 22, BLUE) +
+    box(10, 80, 185, 178, BLUE) + box(205, 80, 185, 178, BLUE) + tap(66, 126, 0.66, 22) + bucket(66, 170, 0.8, 0.9, true) + bucket(142, 170, 0.8, 0.9) + cup(262, 168, 1) + cup(322, 168, 1) +
+    B(102, 224, '24 lít', '24 L') + F(298, 224, '500 ml'), 268);
 
-  /* Connect figure: 1 min open tap (unified 6 L/min = 6 L) vs cup 250 ml (assumed, bilingual B()) */
+  /* Connect figure: a yard tap drips into a bucket; the ml stay a question mark */
   var picConnect = card(
-    '<rect x="10" y="12" width="184" height="196" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
-    B(102, 44, 'Mở vòi 1 phút', 'Tap open 1 min', 18, RED) +
-    B(102, 108, '6 lít', '6 L', 20, RED) +
-    B(102, 166, '(giả sử)', '(assumed)', 18, INK) +
-    '<rect x="206" y="12" width="184" height="196" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(298, 44, 'Hứng cốc súc', 'Use a rinse cup', 18, GREEN) +
-    F(298, 128, '250 ml', GREEN, 22) +
-    B(298, 166, 'khoá vòi ngay', 'turn tap off', 18, INK), 222);
+    box(10, 10, 380, 206, BLUE) + tap(128, 72, 1, 0) + drop(128, 88, 1) + drop(128, 108, 1) + bucket(128, 162, 1.1, 0.8, true) +
+    B(282, 100, '6 lít', '6 L', 26) + F(282, 172, '= ? ml', INK, 26), 226);
 
-  /* Apply figure: Hoa's family morning brush (4 people, 1 morning × 2 min at unified 6 L/min -> 48 L vs 1 L) */
+  /* Apply figure: Hoa's garden table (assumed), same colours in both rows */
   var figApply = card(
-    '<rect x="12" y="12" width="376" height="226" rx="12" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    '<rect x="12" y="12" width="376" height="58" rx="10" fill="' + FILL.green + '"/>' +
-    B(200, 36, 'Nhà Hoa · 1 buổi sáng (giả sử)', 'Hoa family · 1 morning (assumed)', 18, GREEN) +
-    seg(12, 70, 388, 70, GREEN, 2) + seg(12, 154, 388, 154, '#cbd5e1', 1.5) +
-    B(200, 96, 'Mở vòi (4 người): 48 lít / sáng', 'Open tap (4 people): 48 L / am', 18, RED) +
-    B(200, 180, 'Hứng cốc (4 người): 1 lít / sáng', 'Use cup (4 people): 1 L / am', 18, BLUE), 252);
+    box(10, 10, 380, 62, BLUE, FILL.blue) + B(200, 36, 'Tưới vườn nhà Hoa (giả sử)', 'Hoa’s garden (assumed)', 22, BLUE) +
+    box(10, 80, 380, 126, BLUE) + hose(64, 142, 1.05) + plant(168, 150, 1.1) + B(292, 112, 'Vòi phun', 'Hose') + B(292, 170, '55 lít/buổi', '55 L each time') +
+    box(10, 214, 380, 126, BLUE) + can(60, 276, 1.05) + plant(168, 284, 1.1) + B(292, 246, 'Bình tưới', 'Watering can') + B(292, 304, '8 lít/buổi', '8 L each time'), 350);
 
-  /* Summary concept map (480 x 620) */
+  /* Summary map: four pictures, one short label each */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="26" y="10" width="428" height="76" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(240, 42, 'TIẾT KIỆM NƯỚC & ĐO LÍT, ML', 'SAVING WATER & LITRES, ML', { size: 19, weight: 800, fill: '#1e3a8a' });
-    s += cell(10, 100, BLUE) + B(122, 140, 'Đổi lít và ml', 'Convert L and ml', 18, BLUE) +
-      B(122, 196, '1 lít = 1 000 ml', '1 L = 1 000 ml', 18, INK) +
-      B(122, 252, 'Cùng đơn vị mới so', 'Match units first', 18, GREEN);
-    s += cell(245, 100, GREEN) + B(357, 140, 'Tính cho cả nhà', 'Family total', 18, GREEN) +
-      B(357, 196, 'Nhân số người, lần', 'Multiply people', 18, INK) +
-      B(357, 252, 'Trừ tìm nước dư', 'Subtract to save', 18, BLUE);
-    s += cell(10, 322, ORANGE) + B(122, 362, 'Nước sạch rất quý', 'Clean water matters', 18, ORANGE) +
-      B(122, 418, 'Phải lọc xử lí kỹ', 'Needs treatment', 18, INK) +
-      B(122, 474, 'Nguồn nước có hạn', 'Supply is limited', 18, RED);
-    s += cell(245, 322, PURPLE) + B(357, 362, 'Thói quen tốt', 'Smart habits', 18, PURPLE) +
-      B(357, 418, 'Khoá vòi lúc chải', 'Turn off tap', 18, GREEN) +
-      B(357, 474, 'Dùng cốc súc miệng', 'Use a rinse cup', 18, INK);
-    s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(38, 569) + B(258, 572, 'Đừng để vòi chảy suốt lúc chải răng!', 'Never leave the tap on while brushing!', 18, RED);
+    var s = '<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="520" rx="16" fill="#f8fafc"/>';
+    function band(y, color, pic, vi, en) { return box(12, y, 376, 98, color) + pic + B(264, y + 44, vi, en, 22, color); }
+    s += box(12, 10, 376, 66, BLUE, FILL.blue) + B(200, 38, 'TIẾT KIỆM NƯỚC', 'SAVE WATER', 22, BLUE);
+    s += band(86, BLUE, bottle(48, 138, 0.85) + path('M74,130 h14 M74,140 h14', '', INK, 3.6) + jug(122, 135, 0.85), '1 lít = 1 000 ml', '1 L = 1 000 ml');
+    s += band(194, GREEN, tap(84, 242, 0.85, 0) + brush(84, 268, 0.9), 'Khoá vòi khi chải', 'Tap off to brush');
+    s += band(302, ORANGE, family(86, 351, 0.9), 'Nhân số người', 'Times the people');
+    s += band(410, PURPLE, filter(80, 455, 0.78), 'Nước sạch có hạn', 'Water is limited');
     return s + '</svg>';
   })();
 
-  /* Key point cards (Grade 3: <= 8 words) */
-  var kpUnit = card(B(200, 64, 'Đổi 1 lít bằng 1 000 ml', 'Convert 1 litre to 1000 ml', 18, BLUE) +
-    B(200, 134, 'Cùng đơn vị mới so sánh được', 'Match units before comparing', 18, INK), 210);
-  var kpTap = card(B(200, 64, 'Khoá vòi khi đang chải răng', 'Turn off the tap while brushing', 18, GREEN) +
-    B(200, 134, 'Dùng cốc vẫn súc miệng sạch', 'A rinse cup still cleans well', 18, INK), 210);
-  var kpSave = card(B(200, 64, 'Nhân số người ra lượng tiết kiệm', 'Multiply people to find savings', 18, ORANGE) +
-    B(200, 134, 'Mỗi nhà tiết kiệm hàng chục lít', 'Families save dozens of litres', 18, INK), 210);
-  var kpValue = card(B(200, 64, 'Nước sạch có hạn, phải xử lí', 'Clean water is limited and treated', 18, PURPLE) +
-    B(200, 134, 'Dùng hợp lí bảo vệ nguồn nước', 'Wise use protects our water', 18, INK), 210);
+  /* Key point cards: the picture carries the idea, the sentence stands under the card */
+  var kpUnit = card(bottle(110, 84, 1.3) + path('M160,76 h28 M160,92 h28', '', INK, 5) + jug(246, 80, 1.3), 160);
+  var kpTap = card(tap(160, 82, 1.25, 0) + brush(270, 92, 1.4), 160);
+  var kpSave = card([[50, 1.15, 90, '#93c5fd'], [146, 1.1, 92, '#fcd34d'], [240, 0.86, 101, '#c4b5fd'], [322, 0.72, 107, '#86efac']].map(function (p) { return person(p[0], p[2], p[1], p[3]) + cup(p[0] + 42, 112, 0.7); }).join(''), 160);
+  var kpValue = card(filter(200, 72, 1.25), 160);
 
   KL.registerLesson({
     id: 's3-tap-water',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Mở vòi suốt 2 phút đánh răng tốn bao nhiêu lít nước, và dùng cốc 250 ml giúp cả nhà tiết kiệm mấy chục lít mỗi ngày?',
@@ -141,13 +160,13 @@
         },
         figure: {
           svg: figHook,
-          alt: { vi: 'Mở vòi 2 phút với lưu lượng giả sử 6 lít/phút so với hứng 1 cốc 250 ml.', en: 'Open tap 2 min at assumed 6 L/min vs one 250 ml cup.' }
+          alt: { vi: 'Bên trái vòi chảy 2 phút, giả sử 6 lít mỗi phút; bên phải vòi đã khoá, có 1 cốc 250 ml.', en: 'Left: a tap runs for 2 min, assumed 6 L per minute. Right: the tap is closed, with one 250 ml cup.' }
         },
         prompt: { vi: 'Theo con, mở vòi 2 phút như Minh thật ra tốn khoảng bao nhiêu nước?', en: 'How much water did Minh actually use in 2 minutes?' },
         options: [
-          { text: { vi: 'Đúng 1 lít vì 2 phút rất ngắn', en: 'Just 1 litre since 2 min is short' } },
-          { text: { vi: '8 lít vì lấy 6 cộng thêm 2', en: '8 litres from adding 6 plus 2' } },
-          { text: { vi: '12 lít (gấp 48 lần cốc 250 ml)', en: '12 litres (48 times a 250 ml cup)' } }
+          { text: { vi: 'Đúng 1 lít vì 2 phút rất ngắn', en: 'Just 1 litre, as 2 min is short' } },
+          { text: { vi: '8 lít vì lấy 6 cộng thêm 2', en: '8 litres, from adding 6 and 2' } },
+          { text: { vi: '12 lít vì lấy 6 nhân với 2', en: '12 litres, multiplying 6 by 2' } }
         ],
         answer: 2,
         reveal: {
@@ -177,31 +196,31 @@
             en: 'Converting litres to ml shows the huge gap between two habits.'
           } },
           { type: 'chain', title: { vi: 'Đổi đơn vị và so sánh hai cách', en: 'Converting units and comparing methods' }, items: [
-            { svg: picConvert, alt: { vi: 'Đổi cùng đơn vị trước khi so: 1 lít = 1 000 ml, 2 lít = 2 000 ml, 3 lít = 3 000 ml.', en: 'Match units before comparing: 1 L = 1 000 ml, 2 L = 2 000 ml, 3 L = 3 000 ml.' },
+            { svg: picConvert, alt: { vi: 'Một chai, hai chai, ba chai 1 lít: 1 lít = 1 000 ml, 2 lít = 2 000 ml, 3 lít = 3 000 ml.', en: 'One, two and three 1-litre bottles: 1 L = 1 000 ml, 2 L = 2 000 ml, 3 L = 3 000 ml.' },
               text: { vi: 'Đổi **1 lít = 1 000 ml** để so sánh công bằng.', en: 'Convert **1 L = 1 000 ml** to compare fairly.' } },
-            { svg: picCompare, alt: { vi: '1 người 2 lần/ngày (giả sử vòi 6 l/phút): mở vòi 24 lít, dùng cốc 500 ml.', en: '1 person 2×/day (assumed 6 L/min): open tap 24 L vs cup 500 ml.' },
+            { svg: picCompare, alt: { vi: '1 người, 1 ngày đánh răng 2 lần (giả sử): mở vòi hết 24 lít, đầy hai xô; dùng cốc hết 500 ml, là hai cốc.', en: '1 person, 2 brushes a day (assumed): the open tap uses 24 L, two buckets; cups use 500 ml, two cups.' },
               text: { vi: 'Khoá vòi lúc chải răng giúp **tiết kiệm nước** mà răng vẫn sạch.', en: 'Turning off the tap while brushing **saves water** and keeps teeth clean.' } }
           ] },
           { type: 'check', question: { id: 's3tw-c1', type: 'mcq',
-            prompt: { vi: 'Con rót đầy 3 bình nước nhỏ, mỗi bình 400 ml. Tổng lượng nước bằng bao nhiêu ml?', en: 'You fill 3 small jugs of 400 ml each. What is the total volume in ml?' },
+            prompt: { vi: 'Tưới cây bằng 3 ca nước mưa, mỗi ca 400 ml (giả sử). Tổng lượng nước tưới bằng bao nhiêu?', en: 'Watering plants with 3 jugs of 400 ml rainwater (assumed): what is the total volume?' },
             options: [
               { text: { vi: '1 200 ml', en: '1 200 ml' }, correct: true, feedback: { vi: 'Đúng! 3 × 400 ml = 1 200 ml (tức 1 lít 200 ml).', en: 'Right! 3 × 400 ml = 1 200 ml (1 L 200 ml).' } },
-              { text: { vi: '700 ml', en: '700 ml' }, feedback: { vi: 'Phải nhân 3 × 400 ml chứ không cộng 300 + 400.', en: 'Multiply 3 × 400 ml instead of adding.' } },
-              { text: { vi: '1 000 ml', en: '1 000 ml' }, feedback: { vi: '3 × 400 = 1 200 ml, nhiều hơn 1 000 ml (1 lít).', en: '3 × 400 = 1 200 ml, more than 1 000 ml (1 L).' } },
-              { text: { vi: '1 600 ml', en: '1 600 ml' }, feedback: { vi: '1 600 ml là 4 bình; ở đây chỉ có 3 bình 400 ml.', en: '1 600 ml is 4 jugs; here there are 3 jugs of 400 ml.' } }
+              { text: { vi: '800 ml', en: '800 ml' }, feedback: { vi: '800 ml mới là 2 ca. Con còn thiếu một ca.', en: '800 ml is only 2 jugs. One jug is missing.' } },
+              { text: { vi: '1 000 ml', en: '1 000 ml' }, feedback: { vi: '1 000 ml là 1 lít. Con nhân lại 3 với 400 nhé.', en: '1 000 ml is 1 litre. Multiply 3 by 400 again.' } },
+              { text: { vi: '1 600 ml', en: '1 600 ml' }, feedback: { vi: '1 600 ml là 4 ca. Ở đây chỉ có 3 ca.', en: '1 600 ml is 4 jugs. There are only 3 here.' } }
             ],
-            explain: { vi: '3 × 400 ml = 1 200 ml.', en: '3 × 400 ml = 1 200 ml.' } } },
+            explain: { vi: '3 × 400 ml = 1 200 ml (1 lít 200 ml).', en: '3 × 400 ml = 1 200 ml (1 L 200 ml).' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Thói quen nhỏ, lợi ích lớn:** Hứng sẵn 1 cốc nước, **khoá vòi** suốt lúc chải răng, rồi súc miệng thật sạch.',
             en: '**Small habit, big savings:** Fill one cup, **turn off the tap** while brushing, then rinse thoroughly.'
           } },
           { type: 'check', question: { id: 's3tw-c2', type: 'mcq',
-            prompt: { vi: 'Vì sao chúng ta vẫn phải tiết kiệm nước máy dù mở vòi lúc nào cũng thấy nước chảy?', en: 'Why must we save tap water even when water flows whenever we open the faucet?' },
+            prompt: { vi: 'Vì sao vẫn cần tiết kiệm nước máy dù mở vòi lúc nào cũng thấy nước chảy?', en: 'Why must we save tap water even when water flows whenever we open the faucet?' },
             options: [
-              { text: { vi: 'Nước sạch phải xử lí, nguồn có hạn', en: 'Clean water needs treatment and is limited' }, correct: true, feedback: { vi: 'Chính xác! Lọc nước sạch tốn công sức, năng lượng và nguồn nước ngọt không vô tận.', en: 'Exact! Treating water takes energy and freshwater supplies are finite.' } },
-              { text: { vi: 'Mở vòi nhiều làm nước biến thành muối', en: 'Running the tap turns water into salt' }, feedback: { vi: 'Nước máy không biến thành nước mặn; vấn đề là lãng phí nước sạch đã xử lí.', en: 'Tap water does not turn salty; the issue is wasting treated freshwater.' } },
-              { text: { vi: 'Để giữ chiếc vòi nước không bị rỉ sét', en: 'Only to stop the faucet from rusting' }, feedback: { vi: 'Lý do chính là bảo vệ nguồn nước ngọt và tiết kiệm chi phí xử lí nước sạch.', en: 'The main reason is protecting limited freshwater and treatment energy.' } },
-              { text: { vi: 'Vì nước chảy từ vòi chưa được làm sạch', en: 'Because tap water has never been cleaned' }, feedback: { vi: 'Ngược lại, nước máy đã qua nhà máy lọc xử lí nên càng quý và không nên xả phí.', en: 'Actually tap water is already treated, making it even more precious.' } }
+              { text: { vi: 'Vì nước sạch phải lọc kĩ và nguồn có hạn', en: 'Clean water needs treatment and is limited' }, correct: true, feedback: { vi: 'Chính xác! Lọc nước sạch tốn công sức, năng lượng và nguồn nước ngọt không vô tận.', en: 'Exact! Treating water takes energy and freshwater supplies are finite.' } },
+              { text: { vi: 'Vì trong ống chỉ có đủ nước cho một ngày', en: 'The pipes hold just one day of water' }, feedback: { vi: 'Nước được bơm về liên tục. Điều cần nhớ là làm sạch nước rất tốn công.', en: 'Water is pumped in all the time. The point is that cleaning it takes a lot.' } },
+              { text: { vi: 'Vì nước chảy từ vòi ra chưa được lọc sạch', en: 'Tap water has never been filtered at all' }, feedback: { vi: 'Ngược lại, nước máy đã qua nhà máy lọc xử lí nên càng quý và không nên xả phí.', en: 'Actually tap water is already treated, making it even more precious.' } },
+              { text: { vi: 'Vì nước dùng xong thì mất hẳn, không còn nữa', en: 'Used water is gone from Earth for good' }, feedback: { vi: 'Nước vẫn quay vòng trong tự nhiên, nhưng phải lọc lại mới dùng được.', en: 'Water keeps cycling in nature, but it must be cleaned again before use.' } }
             ],
             explain: { vi: 'Nước sạch có hạn và phải qua xử lí tốn kém nên cần dùng tiết kiệm.', en: 'Clean water is finite and costly to treat, so it must be used wisely.' } } }
         ]
@@ -210,17 +229,17 @@
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: đổi 1 lít = 1 000 ml, tính lượng nước cả nhà, nước sạch có hạn, khoá vòi dùng cốc.', en: 'Four-box map: 1 L = 1 000 ml, family total, limited clean water, turn off tap and use a cup.' },
-          caption: { vi: 'Tóm tắt cách tính lượng nước đánh răng và tiết kiệm nước sạch.', en: 'Summary of calculating brushing water and saving clean water.' }
+          alt: { vi: 'Bốn hình: chai 1 lít và ca đong, vòi đã khoá và bàn chải, bốn người, bể lọc nước.', en: 'Four pictures: a 1-litre bottle and a measuring jug, a closed tap and a toothbrush, four people, a water filter tank.' },
+          caption: { vi: 'Tóm tắt cách đổi lít sang ml và tiết kiệm nước sạch hằng ngày.', en: 'Summary of converting L to ml and saving clean water daily.' }
         },
         keyPoints: [
-          { svg: kpUnit, alt: { vi: 'Đổi 1 lít bằng 1 000 ml.', en: 'Convert 1 litre to 1000 ml.' },
-            text: { vi: 'Đổi 1 lít bằng 1 000 ml.', en: 'Convert 1 litre to 1000 ml.' } },
-          { svg: kpTap, alt: { vi: 'Khoá vòi khi đang chải răng.', en: 'Turn off the tap while brushing.' },
+          { svg: kpUnit, alt: { vi: 'Chai 1 lít bằng ca đong 1 000 ml.', en: 'A 1-litre bottle equals a 1 000 ml measuring jug.' },
+            text: { vi: 'Đổi 1 lít bằng 1 000 ml.', en: 'Convert 1 litre to 1 000 ml.' } },
+          { svg: kpTap, alt: { vi: 'Vòi nước đã khoá, bên cạnh có bàn chải răng.', en: 'A closed tap next to a toothbrush.' },
             text: { vi: 'Khoá vòi khi đang chải răng.', en: 'Turn off the tap while brushing.' } },
-          { svg: kpSave, alt: { vi: 'Nhân số người ra lượng tiết kiệm.', en: 'Multiply people to find savings.' },
-            text: { vi: 'Nhân số người ra lượng tiết kiệm.', en: 'Multiply people to find savings.' } },
-          { svg: kpValue, alt: { vi: 'Nước sạch có hạn, phải xử lí.', en: 'Clean water is limited and treated.' },
+          { svg: kpSave, alt: { vi: 'Bốn người trong nhà, mỗi người một cốc nước.', en: 'Four family members, one cup of water each.' },
+            text: { vi: 'Nhân số người để tính cả nhà.', en: 'Multiply by people for the family.' } },
+          { svg: kpValue, alt: { vi: 'Nước nhỏ qua bể lọc có cát và sỏi.', en: 'Water drips through a filter tank with sand and gravel.' },
             text: { vi: 'Nước sạch có hạn, phải xử lí.', en: 'Clean water is limited and treated.' } }
         ],
         links: [
@@ -234,95 +253,97 @@
           { id: 's3tw-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'So sánh mở vòi 1 phút tốn 6 lít giả sử với hứng 1 cốc 250 ml.', en: 'Compare 1 min open tap (assumed 6 L) vs one 250 ml cup.' }
+              alt: { vi: 'Vòi sân nhỏ giọt vào xô 6 lít, bên cạnh có dấu hỏi số ml.', en: 'A yard tap drips into a 6-litre bucket, with a question mark for the ml.' }
             },
-            prompt: { vi: 'Nhìn hình nối bài Đo lường và Giữ vệ sinh (giả sử). 6 lít nước bằng bao nhiêu ml, và cách nào hợp lí hơn?', en: 'Look at the linked diagram (assumed). How many ml is 6 L, and which method is wiser?' },
+            prompt: { vi: 'Nối bài Đo lường: vòi sân bị rỉ, mỗi đêm mất 6 lít nước (giả sử). 6 lít bằng bao nhiêu mi-li-lít?', en: 'Linking Measurement: a leaking yard tap loses 6 litres each night (assumed). How many millilitres is 6 litres?' },
             options: [
-              { text: { vi: '6 000 ml và dùng cốc 250 ml', en: '6 000 ml and use a 250 ml cup' }, correct: true, feedback: { vi: 'Chuẩn! 6 lít = 6 000 ml (gấp 24 lần cốc 250 ml), nên khoá vòi dùng cốc rất tiết kiệm.', en: 'Spot on! 6 L = 6 000 ml (24 times a 250 ml cup), so using a cup saves tons of water.' } },
-              { text: { vi: '600 ml và mở vòi chảy liên tục', en: '600 ml and keep the tap running' }, feedback: { vi: '6 lít = 6 000 ml (không phải 600 ml), và mở vòi gây lãng phí lớn.', en: '6 L = 6 000 ml (not 600 ml), and leaving the tap on wastes water.' } },
-              { text: { vi: '60 ml và mở vòi chảy thật mạnh', en: '60 ml and open the tap wide' }, feedback: { vi: '1 lít đã là 1 000 ml nên 6 lít là 6 000 ml; cần khoá vòi lúc chải răng.', en: '1 L is 1 000 ml so 6 L is 6 000 ml; turn off the tap while brushing.' } },
-              { text: { vi: '6 000 ml và mở vòi cho răng sạch', en: '6 000 ml and keep tap running' }, feedback: { vi: 'Đổi 6 000 ml đúng rồi, nhưng mở vòi chảy thẳng xuống cống không làm răng sạch hơn.', en: '6 000 ml is right, but water running down the drain does not clean teeth better.' } }
+              { text: { vi: '6 000 ml, vì mỗi lít là 1 000 ml', en: '6 000 ml, as 1 litre is 1 000 ml' }, correct: true, feedback: { vi: 'Đúng. 6 × 1 000 = 6 000 ml. Thấy vòi rỉ, con báo người lớn sửa nhé.', en: 'Yes. 6 × 1 000 = 6 000 ml. If you see a leak, tell an adult.' } },
+              { text: { vi: '600 ml, vì mỗi lít chỉ là 100 ml', en: '600 ml, as each litre is 100 ml' }, feedback: { vi: '100 ml chưa được nửa cốc 250 ml. Một lít nhiều hơn thế.', en: '100 ml is less than half a 250 ml cup. A litre is much more.' } },
+              { text: { vi: '60 ml, vì mỗi lít chỉ là 10 ml', en: '60 ml, as each litre is 10 ml' }, feedback: { vi: '10 ml chỉ bằng hai thìa nhỏ. Một lít nhiều hơn thế.', en: '10 ml is about two small spoons. A litre is much more.' } },
+              { text: { vi: '1 006 ml, vì lấy 1 000 cộng 6', en: '1 006 ml, from adding 1 000 and 6' }, feedback: { vi: 'Có tới 6 lít, lít nào cũng đổi ra ml nên phải nhân.', en: 'There are 6 litres and each one converts, so multiply.' } }
             ],
-            explain: { vi: '6 lít = 6 000 ml; dùng cốc 250 ml vừa sạch răng vừa tiết kiệm nước.', en: '6 L = 6 000 ml; a 250 ml cup cleans teeth while saving water.' } },
+            explain: { vi: '1 lít = 1 000 ml nên 6 lít = 6 000 ml.', en: '1 L = 1 000 ml, so 6 L = 6 000 ml.' } },
 
           { id: 's3tw-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Nhà có 5 người, mỗi người đánh răng 2 lần một ngày bằng cốc 250 ml (giả sử). Một ngày cả nhà dùng hết bao nhiêu mi-li-lít (ml) nước?', en: 'A family of 5 brushes twice a day using a 250 ml cup (assumed). How many millilitres (ml) do they use in 1 day?' },
+            prompt: { vi: 'Xô có 4 lít nước mưa. Lớp 3A tưới 3 chậu hoa, mỗi chậu 500 ml (giả sử). Trong xô còn lại bao nhiêu mi-li-lít (ml) nước?', en: 'A bucket holds 4 litres of rainwater. Class 3A waters 3 flower pots with 500 ml each (assumed). How many millilitres (ml) are left in the bucket?' },
             answer: 2500, tolerance: 0, unit: { vi: 'ml', en: 'ml' },
             commonErrors: [
-              { value: 1250, feedback: { vi: '1 250 ml mới là 1 lần/ngày (5 × 250); mỗi người đánh răng 2 lần/ngày nhé.', en: '1 250 ml is once a day (5 × 250); remember twice a day.' } },
-              { value: 500, feedback: { vi: '500 ml là lượng nước của 1 người; nhớ nhân cho 5 người.', en: '500 ml is for 1 person; multiply by 5 people.' } }
+              { value: 1500, feedback: { vi: 'Đó là nước đã tưới. Đề hỏi nước còn trong xô.', en: 'That is the water used. The question asks what is left.' } },
+              { value: 3500, feedback: { vi: 'Con mới bớt nước của 1 chậu. Có mấy chậu?', en: 'You took away only 1 pot. How many pots are there?' } }
             ],
-            wrongFeedback: { vi: 'Tính 5 × 2 = 10 cốc, rồi lấy 10 × 250 ml.', en: 'Compute 5 × 2 = 10 cups, then 10 × 250 ml.' },
-            explain: { vi: '5 × 2 × 250 = 2 500 (ml).', en: '5 × 2 × 250 = 2 500 ml.' } },
+            wrongFeedback: { vi: 'Đổi 4 lít ra ml, rồi bớt đi phần nước đã tưới.', en: 'Change 4 litres to ml, then take away the water used.' },
+            explain: { vi: '4 lít = 4 000 ml; 3 × 500 = 1 500 (ml); 4 000 − 1 500 = 2 500 (ml).', en: '4 L = 4 000 ml; 3 × 500 = 1 500 ml; 4 000 − 1 500 = 2 500 ml.' } },
 
           { id: 's3tw-p3', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Nam thấy số 250 lớn hơn số 1 nên nói: "1 cốc 250 ml chứa nhiều nước hơn 1 lít." Nam sai ở đâu?', en: 'Nam sees 250 > 1 and says: "A 250 ml cup holds more water than 1 litre." What is Nam’s mistake?' },
+            prompt: { vi: 'Nam nói: "1 cốc 250 ml nhiều nước hơn 1 lít, vì 250 lớn hơn 1." Vì sao Nam nói sai?', en: 'Nam says, "A 250 ml cup holds more than 1 litre, because 250 is more than 1." Why is that wrong?' },
             options: [
-              { text: { vi: 'Quên đổi 1 lít = 1 000 ml trước khi so', en: 'Forgot to convert 1 L = 1 000 ml first' }, correct: true, feedback: { vi: 'Đúng! Khi đổi cùng đơn vị ml thì 250 ml nhỏ hơn 1 000 ml rất nhiều.', en: 'Right! In matching ml units, 250 ml is much less than 1 000 ml.' } },
-              { text: { vi: 'Vì 1 lít chỉ bằng 100 ml nên 250 lớn hơn', en: 'Because 1 litre only equals 100 ml' }, feedback: { vi: '1 lít bằng 1 000 ml (không phải 100 ml), lớn hơn hẳn 250 ml.', en: '1 L equals 1 000 ml (not 100 ml), far larger than 250 ml.' } },
-              { text: { vi: 'Nam đúng vì số 250 luôn lớn hơn số 1', en: 'Nam is right because 250 beats 1' }, feedback: { vi: 'Chỉ so hai số trực tiếp khi chúng có cùng đơn vị đo.', en: 'You can only compare numbers directly when they share the same unit.' } },
-              { text: { vi: 'Vì cốc nước không thể đo bằng mi-li-lít', en: 'Because cups cannot be measured in ml' }, feedback: { vi: 'Cốc nhỏ đo bằng ml rất chuẩn; lỗi của Nam là chưa đổi lít sang ml.', en: 'Cups are measured in ml; Nam simply forgot to convert L to ml.' } }
+              { text: { vi: 'Vì 1 lít gồm tới 4 cốc 250 ml như thế', en: 'Because 1 litre is 4 cups of that' }, correct: true, feedback: { vi: 'Đúng. 4 × 250 = 1 000 ml, đúng bằng 1 lít.', en: 'Yes. 4 × 250 = 1 000 ml, exactly 1 litre.' } },
+              { text: { vi: 'Vì 1 lít cũng chỉ bằng đúng 250 ml thôi', en: 'Because 1 litre is just 250 ml too' }, feedback: { vi: '1 lít là 1 000 ml, nhiều hơn 250 ml.', en: '1 litre is 1 000 ml, more than 250 ml.' } },
+              { text: { vi: 'Vì cốc nhỏ thì không đo được bằng ml', en: 'Because small cups cannot use ml' }, feedback: { vi: 'Cốc nhỏ đo bằng ml rất hợp. Con xem 1 lít là mấy cốc.', en: 'Millilitres suit small cups. See how many cups make 1 litre.' } },
+              { text: { vi: 'Vì cốc và lít thì không so với nhau được', en: 'Because cups and litres cannot compare' }, feedback: { vi: 'So được: con đổi cả hai ra ml rồi so.', en: 'They can: change both to ml, then compare.' } }
             ],
-            explain: { vi: 'Phải đổi cùng đơn vị: 1 lít = 1 000 ml > 250 ml.', en: 'Convert to the same unit first: 1 L = 1 000 ml > 250 ml.' } },
+            explain: { vi: 'Nam so 250 với 1 mà quên nhìn đơn vị. 1 lít = 1 000 ml, bằng 4 cốc 250 ml.', en: 'Nam compared 250 with 1 and ignored the units. 1 litre = 1 000 ml, which is 4 cups of 250 ml.' } },
 
           { id: 's3tw-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Vẫn với vòi chảy 6 lít/phút (giả sử), rửa rau dưới vòi mở suốt 3 phút tốn 18 lít, còn rửa bằng chậu chỉ hết 5 lít. Rửa bằng chậu tiết kiệm được bao nhiêu lít?', en: 'With the same 6 L/min tap (assumed), washing greens for 3 min under an open tap uses 18 L, while a basin uses 5 L. How many litres does the basin save?' },
+            prompt: { vi: 'Mẹ rửa rau bằng chậu: 2 lần rửa, mỗi lần 4 lít, rồi 1 lần tráng 5 lít (giả sử). Rửa rau hết tất cả bao nhiêu lít nước?', en: 'Mum washes greens in a basin: 2 washes of 4 litres each, then 1 rinse of 5 litres (assumed). How many litres does she use in all?' },
             answer: 13, tolerance: 0, unit: { vi: 'lít', en: 'L' },
             commonErrors: [
-              { value: 23, feedback: { vi: 'Tìm lượng tiết kiệm thì lấy 18 − 5 = 13 lít, không cộng.', en: 'Subtract 18 − 5 = 13 L to find savings, do not add.' } }
+              { value: 9, feedback: { vi: 'Con mới tính một lần rửa. Mẹ rửa mấy lần?', en: 'You counted only one wash. How many washes were there?' } },
+              { value: 18, feedback: { vi: 'Lần tráng chỉ có một, không nhân đôi.', en: 'There is only one rinse, so do not double it.' } }
             ],
-            wrongFeedback: { vi: 'Lấy lượng nước mở vòi (18 lít) trừ lượng nước dùng chậu (5 lít).', en: 'Subtract basin water (5 L) from open-tap water (18 L).' },
-            explain: { vi: '18 − 5 = 13 (lít).', en: '18 − 5 = 13 L.' } },
+            wrongFeedback: { vi: 'Tính nước của các lần rửa trước, rồi thêm lần tráng.', en: 'Work out the washes first, then add the rinse.' },
+            explain: { vi: '2 × 4 = 8 (lít); 8 + 5 = 13 (lít).', en: '2 × 4 = 8 litres; 8 + 5 = 13 litres.' } },
 
           { id: 's3tw-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu bạn nhỏ để vòi chảy suốt 2 phút trong khi tay đang bận chải răng, phần nước chảy lúc đó đi đâu?', en: 'If a child leaves the tap running for 2 minutes while brushing, where does that water go?' },
+            prompt: { vi: 'Nếu con rót đầy cốc 250 ml, súc miệng hết nửa cốc rồi đổ phần còn lại đi thì sao?', en: 'What if you fill a 250 ml cup, rinse with half of it and pour the rest away?' },
             options: [
-              { text: { vi: 'Chảy thẳng xuống cống, không giúp sạch răng', en: 'Flows down the drain without cleaning' }, correct: true, feedback: { vi: 'Đúng! Lúc chải răng ta chưa dùng nước, nên nước chảy xuống cống rất phí.', en: 'Right! Water is unused while brushing, so it goes straight down the drain.' } },
-              { text: { vi: 'Tự chảy quay ngược trở lại vào bể nước sạch', en: 'Flows right back into the clean water tank' }, feedback: { vi: 'Nước xuống cống đã lẫn nước thải, không tự quay lại thành nước sạch ngay được.', en: 'Drain water becomes wastewater and cannot flow straight back as clean water.' } },
-              { text: { vi: 'Giúp bàn chải tạo nhiều bọt và sạch răng hơn', en: 'Helps the toothbrush make more foam' }, feedback: { vi: 'Chỉ cần nhúng ướt bàn chải trước rồi khoá vòi là đủ tạo bọt sạch răng.', en: 'Wetting the brush once and turning off the tap is plenty for foam.' } },
-              { text: { vi: 'Đọng lại trong đường ống để dùng vào ngày mai', en: 'Stays stored inside the pipe for tomorrow' }, feedback: { vi: 'Nước đã chảy ra khỏi vòi sẽ trôi đi hết xuống ống thoát nước.', en: 'Water leaving the faucet drains completely away.' } }
+              { text: { vi: 'Có phí, vì nửa cốc nước sạch bị đổ đi', en: 'Wasted, as half a cup is poured away' }, correct: true, feedback: { vi: 'Đúng. Vòi đã khoá, nhưng rót thừa thì vẫn phí nước. Con rót vừa đủ dùng nhé.', en: 'Yes. The tap was off, but pouring too much still wastes water. Pour only what you need.' } },
+              { text: { vi: 'Không phí, vì vòi nước đã khoá lại rồi', en: 'No waste, as the tap was turned off' }, feedback: { vi: 'Khoá vòi là tốt. Nhưng nước rót thừa vẫn chảy xuống cống.', en: 'Turning it off is good. But the extra water still goes down the drain.' } },
+              { text: { vi: 'Không phí, vì nửa cốc nước là quá ít', en: 'No waste, as half a cup is so little' }, feedback: { vi: 'Một lần thì ít. Cả nhà ngày nào cũng thế thì thành nhiều lít.', en: 'Once is little. A whole family every day makes many litres.' } },
+              { text: { vi: 'Phí cả cốc, vì chỉ súc hết có nửa cốc', en: 'All wasted, as only half was used up' }, feedback: { vi: 'Nửa cốc đã dùng để súc miệng thì không phí.', en: 'The half used for rinsing is not wasted.' } }
             ],
-            explain: { vi: 'Nước chảy khi đang chải răng trôi thẳng xuống cống, gây lãng phí nước sạch.', en: 'Water running during brushing goes straight down the drain wasted.' } }
+            explain: { vi: 'Khoá vòi và rót vừa đủ, cả hai việc đều giúp tiết kiệm nước.', en: 'Turning off the tap and pouring only what you need both save water.' } }
         ]
       },
 
       apply: {
         intro: {
-          vi: 'Quan sát bảng lượng nước đánh răng buổi sáng giả sử của nhà Hoa (4 người, vòi 6 lít/phút) trên hình rồi trả lời 3 câu hỏi.',
-          en: 'Read Hoa’s assumed morning brushing water table (4 people, 6 L/min tap) above and answer 3 questions.'
+          vi: 'Quan sát bảng nước tưới vườn nhà Hoa (giả sử) trên hình rồi trả lời câu 1 và câu 2.',
+          en: 'Read Hoa’s garden watering table (assumed) above, then answer questions 1 and 2.'
         },
         figure: {
           svg: figApply,
-          alt: { vi: 'Nhà Hoa 4 người trong 1 buổi sáng (giả sử): mở vòi hết 48 lít, hứng cốc 250 ml hết 1 lít.', en: 'Hoa family of 4 in 1 morning (assumed): open tap 48 L, 250 ml cup 1 L.' }
+          alt: { vi: 'Bảng tưới vườn nhà Hoa (giả sử): vòi phun hết 55 lít một buổi, bình tưới hết 8 lít một buổi.', en: 'Hoa’s garden table (assumed): the hose uses 55 litres each time, the watering can 8 litres.' }
         },
         questions: [
           { id: 's3tw-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Theo bảng buổi sáng của nhà Hoa trên, mỗi buổi sáng cả nhà tiết kiệm được bao nhiêu lít nước khi chuyển sang dùng cốc?', en: 'From Hoa’s morning table above, how many litres does the family save each morning by using cups?' },
+            prompt: { vi: 'Theo bảng tưới vườn nhà Hoa ở trên, mỗi buổi dùng bình tưới thay cho vòi phun thì bớt được bao nhiêu lít nước?', en: 'From Hoa’s garden table above, how many litres are saved each time a watering can replaces the hose?' },
             answer: 47, tolerance: 0, unit: { vi: 'lít', en: 'L' },
             commonErrors: [
-              { value: 49, feedback: { vi: 'Tìm lượng tiết kiệm phải trừ 48 − 1 = 47 lít, không cộng.', en: 'Subtract 48 − 1 = 47 L, do not add.' } }
+              { value: 63, feedback: { vi: '63 là hai cách cộng lại. Đề hỏi bớt được bao nhiêu.', en: '63 is both ways added. The question asks how much is saved.' } }
             ],
-            wrongFeedback: { vi: 'Lấy 48 trừ 1.', en: 'Subtract 1 from 48.' },
-            explain: { vi: '48 − 1 = 47 (lít).', en: '48 − 1 = 47 L.' } },
+            wrongFeedback: { vi: 'So lượng nước của hai cách tưới trong bảng.', en: 'Compare the water used by the two ways in the table.' },
+            explain: { vi: '55 − 8 = 47 (lít).', en: '55 − 8 = 47 litres.' } },
 
           { id: 's3tw-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Với mức tiết kiệm mỗi sáng ở bảng nhà Hoa (48 lít giảm còn 1 lít), trong 5 sáng đi học cả nhà tiết kiệm được bao nhiêu lít nước?', en: 'At Hoa’s morning savings rate (dropping from 48 L to 1 L), how many litres does the family save over 5 school mornings?' },
+            prompt: { vi: 'Mỗi tuần nhà Hoa tưới vườn 5 buổi. Nếu buổi nào cũng dùng bình tưới thay cho vòi phun thì cả tuần bớt được bao nhiêu lít nước?', en: 'Hoa’s family waters the garden 5 times a week. If the can replaces the hose every time, how many litres are saved in a week?' },
             answer: 235, tolerance: 0, unit: { vi: 'lít', en: 'L' },
             commonErrors: [
-              { value: 240, feedback: { vi: '240 lít là 48 × 5 (chưa trừ 1 lít/sáng dùng cốc).', en: '240 L is 48 × 5 (forgetting the 1 L/morning used by cups).' } }
+              { value: 275, feedback: { vi: '275 là nước vòi phun trong 5 buổi. Bình tưới cũng dùng nước mà.', en: '275 is the hose for 5 times. The can uses water too.' } },
+              { value: 40, feedback: { vi: '40 là nước bình tưới dùng, chưa phải phần bớt được.', en: '40 is what the can uses, not what is saved.' } }
             ],
-            wrongFeedback: { vi: 'Tính lượng tiết kiệm 1 sáng (48 − 1) rồi nhân với 5 sáng.', en: 'Find morning savings (48 − 1) then multiply by 5 mornings.' },
-            explain: { vi: '(48 − 1) × 5 = 47 × 5 = 235 (lít).', en: '(48 − 1) × 5 = 47 × 5 = 235 L.' } },
+            wrongFeedback: { vi: 'Tìm phần bớt được trong một buổi trước, rồi tính cho cả tuần.', en: 'First find what is saved in one go, then the whole week.' },
+            explain: { vi: '(55 − 8) × 5 = 47 × 5 = 235 (lít).', en: '(55 − 8) × 5 = 47 × 5 = 235 litres.' } },
 
           { id: 's3tw-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Khi phụ bố mẹ rửa bát đĩa ở nhà, cách làm nào vừa sạch vừa tiết kiệm nước hợp lí nhất?', en: 'When helping parents wash dishes at home, which habit cleans well and saves the most water?' },
+            prompt: { vi: 'Rửa bát sau bữa tối, cách nào vừa sạch vừa ít tốn nước nhất?', en: 'When washing up after dinner, which way cleans well and uses the least water?' },
             options: [
-              { text: { vi: 'Rửa trong chậu rồi tráng nước sạch', en: 'Wash in a basin then rinse clean' }, correct: true, feedback: { vi: 'Chính xác! Rửa trong chậu và khoá vòi lúc xoa xà phòng giảm lượng nước xả đi rất nhiều.', en: 'Exact! Washing in a basin and shutting the tap while scrubbing saves lots of water.' } },
-              { text: { vi: 'Mở vòi xả mạnh liên tục suốt buổi rửa', en: 'Keep the tap blasting the whole time' }, feedback: { vi: 'Mở vòi liên tục làm hàng chục lít nước sạch trôi thẳng xuống cống.', en: 'Running the tap continuously sends dozens of clean litres down the drain.' } },
-              { text: { vi: 'Không dùng nước rửa mà chỉ lau khăn khô', en: 'Skip water and only wipe with dry cloth' }, feedback: { vi: 'Không rửa bằng nước sẽ không sạch dầu mỡ và mất vệ sinh an toàn thực phẩm.', en: 'Dry wiping leaves grease and germs; dishes still need proper washing.' } },
-              { text: { vi: 'Tráng mỗi chiếc bát bằng một xô nước đầy', en: 'Rinse every single bowl with a full bucket' }, feedback: { vi: 'Mỗi bát một xô nước gây lãng phí còn nhiều hơn cả mở vòi.', en: 'A full bucket per bowl wastes huge amounts of water.' } }
+              { text: { vi: 'Tắt vòi lúc xoa xà phòng, rồi mở tráng', en: 'Tap off to soap, then on to rinse' }, correct: true, feedback: { vi: 'Đúng. Lúc xoa xà phòng không cần nước chảy.', en: 'Yes. No running water is needed while you soap.' } },
+              { text: { vi: 'Mở vòi chảy nhỏ suốt từ đầu đến cuối', en: 'Keep a thin stream on all the time' }, feedback: { vi: 'Chảy nhỏ mà chảy suốt thì cộng lại vẫn hết nhiều nước.', en: 'A thin stream that never stops still adds up to a lot.' } },
+              { text: { vi: 'Tráng qua thật nhanh, bỏ bước xà phòng', en: 'Rinse fast and skip the soap step' }, feedback: { vi: 'Ít nước thật, nhưng dầu mỡ vẫn bám trên bát.', en: 'It uses little water, but grease stays on the bowls.' } },
+              { text: { vi: 'Thay một chậu nước mới cho từng cái bát', en: 'Use fresh basin water for each bowl' }, feedback: { vi: 'Thay nước cho từng cái bát thì hết rất nhiều chậu.', en: 'New water for each bowl takes a great many basins.' } }
             ],
-            explain: { vi: 'Rửa trong chậu và tráng hợp lí giúp bát đĩa sạch mà vẫn tiết kiệm tối đa nước sạch.', en: 'Using a basin and rinsing carefully keeps dishes clean while saving water.' } }
+            explain: { vi: 'Tắt vòi lúc xoa xà phòng, chỉ mở khi tráng.', en: 'Turn the tap off while soaping and open it only to rinse.' } }
         ],
         mission: {
           vi: 'Tối nay và sáng mai, con hãy dùng 1 cốc nước khoảng 250 ml để đánh răng, khoá vòi lúc chải rồi nhắc cả nhà cùng làm nhé.',
