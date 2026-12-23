@@ -70,7 +70,8 @@
   function spinEarth(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
     var W = 640, H = 470, CX = 400, CY = 160, R = 95;
-    var theta = 0, total = 0, spinning = false, seen = {}, lastKey = null;
+    // opens at 09:00 for "me" (21:00 for the friend), so the noon/midnight pair is left for the child to find
+    var theta = model.thetaForHour(9), total = 0, spinning = false, seen = {}, lastKey = null;
     var done = { sunrise: false, midnight: false };
     var reduce = S.reducedMotion();
     var ME = '#dc2626', FR = '#2563eb';
@@ -179,7 +180,7 @@
     }
 
     // controls
-    var slider = h('input.wk-range', { type: 'range', min: 0, max: 359, step: 1, value: 0, 'data-role': 'angle', 'aria-label': KL.i18n.plain({ vi: 'Góc quay của Trái Đất', en: 'How far the Earth has turned' }) });
+    var slider = h('input.wk-range', { type: 'range', min: 0, max: 359, step: 1, value: theta, 'data-role': 'angle', 'aria-label': KL.i18n.plain({ vi: 'Góc quay của Trái Đất', en: 'How far the Earth has turned' }) });
     slider.addEventListener('input', function () { update(parseFloat(slider.value)); });
     var spinBtn = h('button.wk-btn.dn-btn', { type: 'button', 'data-role': 'spin', 'aria-pressed': 'false', onclick: function () { spinning = !spinning; drawSpin(); } });
     function drawSpin() { spinBtn.setAttribute('aria-pressed', spinning ? 'true' : 'false'); KL.ui.clear(spinBtn).appendChild(bi(spinning ? { vi: 'Dừng', en: 'Stop' } : { vi: 'Quay', en: 'Spin' })); }

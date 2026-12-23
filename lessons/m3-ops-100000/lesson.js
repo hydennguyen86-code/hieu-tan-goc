@@ -29,10 +29,10 @@
   var figHook = card(T(52, 44, 'Minh', 'Minh', { size: 24, weight: 800, fill: '#be185d' }) + calc('-', 40000, 12350, { cx: 220, y: 8, wrong: 32350 }), 214);
 
   /* ---------- chain 1: adding with carries, 47 386 + 25 748 ---------- */
-  var picAlign = card(calc('+', 47386, 25748, { cx: 124, y: 14, upto: 0 }) + [4, 3, 2, 1, 0].map(function (p, i) {
+  var picAlign = card(calc('+', 47386, 25748, { cx: 118, y: 14, upto: 0 }) + [4, 3, 2, 1, 0].map(function (p, i) {
     var y = 8 + i * 45;   // room for the English line under each size-22 place name
-    return '<rect x="246" y="' + y + '" width="22" height="22" rx="5" fill="' + P[p].fill + '" stroke="' + P[p].ink + '" stroke-width="2.5"/>' +
-      T(274, y + 19, P[p].vi.replace('hàng ', ''), p === 4 ? '10 thousands' : P[p].en, { size: 22, weight: 800, fill: P[p].ink, anchor: 'start' });
+    return '<rect x="234" y="' + y + '" width="22" height="22" rx="5" fill="' + P[p].fill + '" stroke="' + P[p].ink + '" stroke-width="2.5"/>' +
+      T(262, y + 19, P[p].vi.replace('hàng ', ''), p === 4 ? '10 thousands' : P[p].en, { size: 22, weight: 800, fill: P[p].ink, anchor: 'start' });
   }).join(''), 240);
   var picAddOnes = card(calc('+', 47386, 25748, { y: 14, upto: 1, hi: 0 }) + ann('6 + 8', '= 14', P[0].ink) + T(325, 176, 'nhớ 1', 'carry 1', { size: 24, weight: 800, fill: RED }), 214);
   var picAddTens = card(calc('+', 47386, 25748, { y: 14, upto: 2, hi: 1 }) + ann('8 + 4 + 1', '= 13', P[1].ink, 322, 92, 28) + T(325, 176, 'nhớ 1', 'carry 1', { size: 24, weight: 800, fill: RED }), 214);
@@ -44,41 +44,43 @@
 
   /* ---------- chain 2: subtracting across zeros, 50 000 − 18 735 ---------- */
   var picSubOnes = card(calc('-', 50000, 18735, { y: 6, upto: 1, hi: 0 }) + ann('10 − 5', '= 5', P[0].ink, 325, 104), 230);
-  var picSubTens = card(calc('-', 50000, 18735, { y: 6, upto: 2, hi: 1 }) + ann('3 + 1 = 4', '10 − 4 = 6', P[1].ink, 322, 104, 26), 230);
+  var picSubTens = card(calc('-', 50000, 18735, { y: 6, upto: 2, hi: 1 }) + ann('3 + 1 = 4', '10 − 4 = 6', P[1].ink, 322, 104, 24), 230);
   var picSubDone = card(calc('-', 50000, 18735, { y: 6 }) + ann('= 31 265', null, PURPLE, 320, 120), 230);
   var picSubCheck = card(calc('+', 31265, 18735, { y: 14 }) + ann('50 000', null, GREEN, 320, 92) + tick(302, 124), 214);
 
   /* ---------- chain 3: mental maths with round thousands (plain number cards, counted: <g class="ncard">) ---------- */
   function ncard(x, y, label, value, fill, ink, gone, w) {
-    w = w || 64;
+    w = w || 66;
     return '<g class="ncard' + (gone ? ' gone' : '') + '" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + (gone ? '#fff' : fill) + '" stroke="' + ink + '" stroke-width="2.5"' + (gone ? ' stroke-dasharray="6 5"' : '') + '/>' +
-      num(x + w / 2, y + 24, label, 22,
+      num(x + w / 2, y + 23, label, 18,
         gone ? MUTED : INK) + (gone ? '<path d="M' + (x + 4) + ',' + (y + 4) + ' L' + (x + w - 4) + ',' + (y + 28) + '" stroke="' + RED + '" stroke-width="3"/>' : '') + '</g>';
   }
   var picMentalAdd = card((function () {
     var s = '', i;
-    for (i = 0; i < 3; i++) s += ncard(14 + i * 70, 12, '10 000', 10000, '#fda4af', '#be123c', false, 66);
-    for (i = 0; i < 6; i++) s += ncard(14 + (i % 3) * 70, 52 + Math.floor(i / 3) * 40, '1 000', 1000, '#c4b5fd', '#6d28d9');
-    s += num(236, 82, '+', 32, MUTED);
-    for (i = 0; i < 8; i++) s += ncard(258 + (i % 2) * 70, 12 + Math.floor(i / 2) * 40, '1 000', 1000, '#fde68a', '#b45309');
+    for (i = 0; i < 3; i++) s += ncard(6 + i * 78, 12, '10 000', 10000, '#fda4af', '#be123c', false, 76);
+    for (i = 0; i < 6; i++) s += ncard(6 + (i % 3) * 78, 52 + Math.floor(i / 3) * 40, '1 000', 1000, '#c4b5fd', '#6d28d9', false, 68);
+    s += num(249, 82, '+', 30, MUTED);
+    for (i = 0; i < 8; i++) s += ncard(260 + (i % 2) * 68, 12 + Math.floor(i / 2) * 40, '1 000', 1000, '#fde68a', '#b45309', false, 66);
     return s + num(200, 196, '36 000 + 8 000 = 44 000', 28, INK);
   })(), 214);
   var picMentalSub = card((function () {
     var s = '';
-    for (var i = 0; i < 9; i++) s += ncard(14 + (i % 5) * 76, 14 + Math.floor(i / 5) * 44, '10 000', 10000, '#fda4af', '#be123c', i >= 6, 70);
+    for (var i = 0; i < 9; i++) s += ncard(6 + (i % 5) * 78, 14 + Math.floor(i / 5) * 44, '10 000', 10000, '#fda4af', '#be123c', i >= 6, 76);
     return s + num(200, 140, '90 000 − 30 000 = 60 000', 28, INK) +
       T(200, 178, '9 chục nghìn − 3 chục nghìn', '9 ten thousands − 3 ten thousands', { size: 22, weight: 800, fill: '#be123c' });
   })(), 214);
 
   /* ---------- chain 4: choosing the operation from a bar diagram ---------- */
   function barCard(id, o) { return card(M.barSvg(M.story(id), o), 220); }
-  var picBarJoin = barCard('join'), picBarTake = barCard('take'), picBarMore = barCard('more'), picBarPart = barCard('part'), picBarMissing = barCard('missing'), picBarTricky = barCard('tricky');
+  var picBarJoin = barCard('join'), picBarTake = barCard('take'), picBarMore = barCard('more'), picBarPart = barCard('part'), picBarMissing = barCard('missing');
+  /* the question c-story has its own numbers, which the widget never shows */
+  var picBarTricky = card(M.barSvg({ id: 'c-story', kind: 'less', a: 30000, b: 8000, rows: [q('Tổ A', 'Team A'), q('Tổ B', 'Team B')] }), 220);
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
     function cell(x, y, inner, title, sum, stroke, ink) {
       return '<rect x="' + x + '" y="' + y + '" width="368" height="240" rx="20" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + inner +
-        T(x + 184, y + 186, title[0], title[1], { size: 24, weight: 800, fill: INK }) + (sum ? T(x + 184, y + 228, sum[0], sum[1], { size: 22, weight: 800, fill: ink }) : '');
+        T(x + 184, y + 196, title[0], title[1], { size: 24, weight: 800, fill: INK }) + (sum ? T(x + 184, y + 228, sum[0], sum[1], { size: 22, weight: 800, fill: ink }) : '');
     }
     var mini = { cell: 32, size: 24 };
     var s = '<svg viewBox="0 0 400 1152" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1152" fill="#f8fafc"/>';
@@ -92,7 +94,7 @@
         num(x0 + W / 2, by - 44, '48 000', 26, INK) +
         '<rect class="bar" data-role="part1" data-value="15000" x="' + x0 + '" y="' + by + '" width="' + w1.toFixed(1) + '" height="44" rx="4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>' +
         '<rect class="bar" data-role="part2" data-value="33000" x="' + (x0 + w1).toFixed(1) + '" y="' + by + '" width="' + (W - w1).toFixed(1) + '" height="44" rx="4" fill="#fff" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 6"/>' +
-        num(x0 + w1 / 2, by + 30, '15 000', 22, '#1d4ed8') + num(x0 + w1 + (W - w1) / 2, by + 34, '?', 34, RED);
+        num(x0 + w1 / 2, by + 29, '15 000', 18, '#1d4ed8') + num(x0 + w1 + (W - w1) / 2, by + 34, '?', 34, RED);
     })(), ['Một phần thì trừ', 'A part: subtract'], null, '#b45309', INK);
     return s + '</svg>';
   })();
@@ -115,7 +117,7 @@
 
   KL.registerLesson({
     id: 'm3-ops-100000',
-    version: 5,
+    version: 6,
     minutes: 25,
     summary: q('40 000 − 12 350 = ? Minh ra 32 350. Cùng đặt tính cộng, trừ số có năm chữ số và chọn đúng phép tính.', '40 000 − 12 350 = ? Minh gets 32 350. Let\'s add and subtract five-digit numbers in columns and pick the right operation.'),
 
@@ -202,9 +204,9 @@
             figure: { svg: figMisalign, alt: q('Nam viết 52 345 + 4 120 với 4 120 lệch sang trái một cột, ra 93 545.', 'Nam writes 52 345 + 4 120 with 4 120 one column too far left and gets 93 545.') },
             prompt: q('Nam đặt tính 52 345 + 4 120 như hình. Nam làm đúng không?', 'Nam writes 52 345 + 4 120 like this. Is it right?'),
             options: [
-              { text: q('Sai, 4 120 phải thẳng cột bên phải', 'Wrong: 4 120 must line up on the right'), correct: true, feedback: q('Đúng! Chữ số 0 của 4 120 là đơn vị, phải nằm dưới số 5. Tổng đúng là 56 465.', 'Yes! The 0 of 4 120 is the ones, so it goes under the 5. The right sum is 56 465.') },
-              { text: q('Đúng, Nam cộng ra 93 545', 'Right: Nam gets 93 545'), feedback: q('Thêm 4 120 mà tổng tăng hơn 40 000 sao? Nam viết lệch nên 4 120 thành 41 200.', 'Adding 4 120 makes it grow by over 40 000? The shift turned 4 120 into 41 200.') },
-              { text: q('Sai, phải viết số bé ở trên', 'Wrong: the smaller number goes on top'), feedback: q('Số nào ở trên cũng được. Nam sai vì viết 4 120 lệch sang trái.', 'Either number can go on top. The mistake is that 4 120 moved left.') }
+              { text: q('Sai, phải lùi 4 120 sang phải', 'Wrong, 4 120 must move right'), correct: true, feedback: q('Đúng! Chữ số 0 của 4 120 là đơn vị, phải nằm dưới số 5. Tổng đúng là 56 465.', 'Yes! The 0 of 4 120 is the ones, so it goes under the 5. The right sum is 56 465.') },
+              { text: q('Đúng, tổng của Nam là 93 545', 'Right, Nam gets the sum 93 545'), feedback: q('Thêm 4 120 mà tổng tăng hơn 40 000 sao? Nam viết lệch nên 4 120 thành 41 200.', 'Adding 4 120 makes it grow by over 40 000? The shift turned 4 120 into 41 200.') },
+              { text: q('Sai, phải viết số bé lên trên', 'Wrong, the smaller goes on top'), feedback: q('Số nào ở trên cũng được. Nam sai vì viết 4 120 lệch sang trái.', 'Either number can go on top. The mistake is that 4 120 moved left.') }
             ],
             explain: q('Số có bốn chữ số đặt dưới số có năm chữ số thì thẳng hàng đơn vị, nên bắt đầu lùi sang phải một cột.', 'A four-digit number under a five-digit one lines up at the ones, so it starts one column to the right.') } },
           { type: 'chain', title: q('Trừ qua chữ số 0: 50 000 − 18 735', 'Subtracting across zeros: 50 000 − 18 735'), items: [
@@ -236,11 +238,11 @@
             alt: q('Phép trừ 50 000 trừ 18 735 làm tròn 18 735 thành 20 000 để ước lượng 50 000 trừ 20 000 bằng 30 000, hiệu gần 30 000.', '50 000 minus 18 735 rounded to 50 000 minus 20 000 equals 30 000, estimating a result near 30 000.'),
             caption: q('Ước lượng bằng số tròn chục nghìn để kiểm nhanh kết quả.', 'Estimate with round ten thousands to check if an answer makes sense.') },
           { type: 'check', question: { id: 'c-sign', type: 'mcq',
-            prompt: q('Dấu nào điền vào chỗ chấm: 36 000 + 8 000 … 45 000?', 'Which sign goes in the gap: 36 000 + 8 000 … 45 000?'),
+            prompt: q('Dấu nào điền vào chỗ chấm: 67 000 + 5 000 … 73 000?', 'Which sign goes in the gap: 67 000 + 5 000 … 73 000?'),
             options: [
-              opt('<', 'Đúng! Vế trái là 36 nghìn + 8 nghìn = 44 nghìn, bé hơn 45 nghìn.', 'Yes! The left side is 36 thousand + 8 thousand = 44 thousand, less than 45 thousand.', true),
-              opt('>', 'Bên trái có hai số nhưng chưa chắc lớn hơn. Tính tổng trước: 44 000 < 45 000.', 'Two numbers on the left do not make it bigger. Work out the sum first: 44 000 < 45 000.'),
-              opt('=', 'Con cộng nhầm 36 + 8 thành 45. Đếm lại: 36 nghìn thêm 8 nghìn là 44 nghìn.', 'You made 36 + 8 into 45. Count again: 36 thousand plus 8 thousand is 44 thousand.')
+              opt('<', 'Đúng! Vế trái là 67 nghìn + 5 nghìn = 72 nghìn, bé hơn 73 nghìn.', 'Yes! The left side is 67 thousand + 5 thousand = 72 thousand, less than 73 thousand.', true),
+              opt('>', 'Bên trái có hai số nhưng chưa chắc lớn hơn. Tính tổng trước: 72 000 < 73 000.', 'Two numbers on the left do not make it bigger. Work out the sum first: 72 000 < 73 000.'),
+              opt('=', 'Con cộng nhầm 67 + 5 thành 73. Đếm lại: 67 nghìn thêm 5 nghìn là 72 nghìn.', 'You made 67 + 5 into 73. Count again: 67 thousand and 5 thousand is 72 thousand.')
             ],
             explain: q('Có phép tính ở một vế thì tính ra số trước, rồi mới so sánh.', 'When one side has a sum, work it out first, then compare.') } },
           { type: 'chain', title: q('Chọn phép tính', 'Picking the operation'), items: [
@@ -252,10 +254,10 @@
               text: q('Bớt đi, tìm phần còn lại thì làm phép trừ.', 'Taking away, finding what is left: subtract.') },
             { svg: picBarPart, alt: q('Cả đoạn 60 000 gồm ngày đầu 35 000 và ngày sau có dấu hỏi.', 'The whole bar 60 000 is day 1, 35 000, and day 2 with a question mark.'),
               text: q('Biết cả đoạn và một phần, tìm phần kia: phép trừ.', 'Know the whole and one part, find the other: subtract.') },
-            { svg: picBarMissing, alt: q('Cả đoạn 30 000 gồm phần nhập thêm 12 400 và phần lúc đầu có dấu hỏi.', 'The whole bar 30 000 is the 12 400 that arrived and the part at first, with a question mark.'),
-              text: q('? + 12 400 = 30 000 nên lấy 30 000 − 12 400.', '? + 12 400 = 30 000: work out 30 000 − 12 400.') }
+            { svg: picBarMissing, alt: q('Cả đoạn 35 000 gồm phần nhập thêm 14 200 và phần lúc đầu có dấu hỏi.', 'The whole bar 35 000 is the 14 200 that arrived and the part at first, with a question mark.'),
+              text: q('? + 14 200 = 35 000 nên lấy 35 000 − 14 200.', '? + 14 200 = 35 000: work out 35 000 − 14 200.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Thấy chữ ‘nhiều hơn’ là làm phép cộng.”** Sai. Tổ A trồng 30 000 cây, nhiều hơn tổ B 8 000 cây. Vậy tổ B ít hơn: 30 000 − 8 000.', '**“‘More than’ always means add.”** No. Team A plants 30 000 trees, 8 000 more than team B. So team B has fewer: 30 000 − 8 000.') },
+          { type: 'callout', kind: 'myth', text: q('**“Thấy chữ ‘nhiều hơn’ là làm phép cộng.”** Sai. Đội A gấp 26 000 ngôi sao, nhiều hơn đội B 7 000. Vậy đội B ít hơn: 26 000 − 7 000.', '**“‘More than’ always means add.”** No. Team A folds 26 000 stars, 7 000 more than team B. So team B has fewer: 26 000 − 7 000.') },
           { type: 'check', question: { id: 'c-story', type: 'mcq',
             figure: { svg: picBarTricky, alt: q('Tổ A 30 000. Tổ B ngắn hơn, thiếu đoạn 8 000 nét đứt. Dấu hỏi dưới đoạn tổ B.', 'Team A 30 000. Team B is shorter, missing a dashed 8 000. The question mark is under team B.') },
             prompt: q('Tổ A trồng 30 000 cây, nhiều hơn tổ B 8 000 cây. Tổ B trồng bao nhiêu cây?', 'Team A plants 30 000 trees, 8 000 more than team B. How many does team B plant?'),
@@ -292,8 +294,8 @@
             prompt: q('Đặt tính rồi tính: 29 458 + 36 784 = ?', 'Write it in columns: 29 458 + 36 784 = ?'),
             answer: 66242, tolerance: 0,
             commonErrors: [
-              { value: 55132, feedback: q('Con không nhớ lần nào. 8 + 4 = 12 thì viết 2, nhớ 1 sang hàng chục.', 'You never carried. 8 + 4 = 12: write 2, carry 1 to the tens.') },
-              { value: 56242, feedback: q('Con quên nhớ 1 vào hàng chục nghìn. 9 + 6 + 1 = 16, nhớ 1, nên hàng chục nghìn là 2 + 3 + 1 = 6.', 'You forgot the last carry. 9 + 6 + 1 = 16, carry 1, so the ten thousands are 2 + 3 + 1 = 6.') }
+              { value: 55132, feedback: q('Con không nhớ lần nào. 8 + 4 = 12 nên phải nhớ 1 sang hàng chục.', 'You never carried. 8 + 4 = 12, so carry 1 to the tens.') },
+              { value: 56242, feedback: q('Con quên lần nhớ cuối cùng. 9 + 6 + 1 = 16, nhớ 1, nên hàng chục nghìn là 2 + 3 + 1 = 6.', 'You forgot the last carry. 9 + 6 + 1 = 16, carry 1, so the ten thousands are 2 + 3 + 1 = 6.') }
             ],
             wrongFeedback: q('Cộng từ hàng đơn vị. Hàng nào được 10 trở lên thì nhớ 1 sang hàng bên trái.', 'Start at the ones. Any place with 10 or more carries 1 to the left.'),
             explain: q('29 458 + 36 784 = 66 242, có bốn lần nhớ. Thử lại: 66 242 − 36 784 = 29 458.', '29 458 + 36 784 = 66 242, with four carries. Check: 66 242 − 36 784 = 29 458.') },
@@ -303,8 +305,8 @@
               alt: q('Lan tính 56 789 + 27 456 ra 73 135.', 'Lan works out 56 789 + 27 456 and gets 73 135.') },
             prompt: q('Lan tính 56 789 + 27 456 = 73 135. Lan sai ở đâu?', 'Lan works out 56 789 + 27 456 = 73 135. What went wrong?'),
             options: [
-              { text: q('Lan quên nhớ 1 sang hàng bên trái', 'Lan forgot to carry 1 to the left'), correct: true, feedback: q('Đúng! 9 + 6 = 15 thì viết 5, nhớ 1. Lan bỏ mất mọi số nhớ. Tổng đúng là 84 245.', 'Yes! 9 + 6 = 15: write 5, carry 1. Lan dropped every carry. The right sum is 84 245.') },
-              { text: q('Lan đặt tính lệch hàng', 'Lan did not line up the places'), feedback: q('Các chữ số đã thẳng cột rồi. Con xem hàng đơn vị: 9 + 6 = 15, số 1 đi đâu?', 'The digits are lined up. Look at the ones: 9 + 6 = 15. Where did the 1 go?') },
+              { text: q('Lan quên cộng thêm số nhớ', 'Lan forgot to add the carries'), correct: true, feedback: q('Đúng! 9 + 6 = 15 thì viết 5, nhớ 1. Lan bỏ mất mọi số nhớ. Tổng đúng là 84 245.', 'Yes! 9 + 6 = 15: write 5, carry 1. Lan dropped every carry. The right sum is 84 245.') },
+              { text: q('Lan đặt các số lệch cột', 'Lan did not line up the places'), feedback: q('Các chữ số đã thẳng cột rồi. Con xem hàng đơn vị: 9 + 6 = 15, số 1 đi đâu?', 'The digits are lined up. Look at the ones: 9 + 6 = 15. Where did the 1 go?') },
               { text: q('Lan cộng từ trái sang phải', 'Lan added from left to right'), feedback: q('Hướng cộng không làm sai chữ số. Lỗi là cứ được 10 trở lên mà không nhớ 1.', 'The direction is not the problem. The mistake is reaching 10 or more without carrying 1.') }
             ],
             explain: q('Tổng mỗi hàng được 10 trở lên thì phải nhớ 1, nếu không kết quả bị thiếu.', 'A place that reaches 10 or more must carry 1, or the answer comes out too small.') },
@@ -408,7 +410,7 @@
           caption: q('Bảng vé một trận đấu (số minh hoạ).', 'Ticket board for one match (made-up numbers).') },
         questions: [
           { id: 'a-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 499\" role=\"img\" aria-label=\"Sơ đồ nối quy tắc đổi 10 thẻ 1 000 thành 1 thẻ 10 000 với phép cộng có nhớ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Đổi thẻ hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Trading cards</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">10 thẻ 1 000 = 1 thẻ 10 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">10 cards of 1 000 = 1 card of 10 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Đủ 10 thì gom lên hàng trên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">10 of one place trade up 1</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"242\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Cộng có nhớ đến 100 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Carrying within 100 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">12 nghìn = 1 chục nghìn + 2</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"24\">nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"389\" font-size=\"19\">12 thousand = 1 ten-thousand + 2</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"412\" font-size=\"19\">thousand</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"22\">Viết 2 ở hàng nghìn, nhớ 1</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"467\" font-size=\"18\">Write 2 in thousands, carry 1</text></g></svg>", alt: {"vi":"Khi hàng nghìn cộng được 12, đổi 10 nghìn thành 1 chục nghìn sang hàng kế bên, còn lại 2 nghìn.","en":"When thousands sum to 12, trade 10 thousands for 1 ten-thousand and write 2 in the thousands place."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 499\" role=\"img\" aria-label=\"Sơ đồ nối quy tắc đổi 10 thẻ 1 000 thành 1 thẻ 10 000 với phép cộng có nhớ\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Đổi thẻ hàng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Trading cards</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"22\">10 thẻ 1 000 = 1 thẻ 10 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Ten 1 000s = one 10 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Đủ 10 thì gom lên hàng trên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">10 of one place trade up 1</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"242\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Cộng có nhớ đến 100 000</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Carrying within 100 000</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"22\">12 nghìn = ? chục nghìn</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"22\">+ ? nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"389\" font-size=\"19\">12 thousand = ? ten-thousand</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"412\" font-size=\"19\">+ ? thousand</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"444\" font-size=\"22\">Viết mấy, nhớ mấy?</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"467\" font-size=\"18\">Write what, carry what?</text></g></svg>", alt: {"vi":"Bài trước: 10 thẻ 1 000 đổi được 1 thẻ 10 000. Bài này: 12 nghìn gồm mấy chục nghìn và mấy nghìn? Viết mấy, nhớ mấy?","en":"Last lesson: ten 1 000 cards make one 10 000 card. This lesson: 12 thousand is how many ten-thousands and how many thousands? Write what, carry what?"} },
             prompt: q('Bài trước, 10 thẻ 1 000 đổi được 1 thẻ 10 000. Khi cộng, hàng nghìn được 12 thì sao?', 'Last lesson, ten 1 000 cards made one 10 000 card. When adding, what if the thousands make 12?'),
             options: [
               { text: q('Viết 2, nhớ 1 sang hàng chục nghìn', 'Write 2, carry 1 to the ten thousands'), correct: true, feedback: q('Đúng! 12 nghìn là 1 chục nghìn và 2 nghìn. Nhớ 1 chính là đổi 10 thẻ 1 000 lấy 1 thẻ 10 000.', 'Yes! 12 thousand is 1 ten thousand and 2 thousand. Carrying 1 is trading ten 1 000 cards for one 10 000 card.') },
@@ -479,9 +481,9 @@
             back: q('Thẳng hàng đơn vị: số 0 của 4 120 nằm dưới số 5. Tổng là 56 465.', 'Line up the ones: the 0 of 4 120 goes under the 5. The sum is 56 465.') },
           { id: 'check-sub', front: q('Thử lại phép trừ 50 000 − 18 735 = 31 265 thế nào?', 'How do you check 50 000 − 18 735 = 31 265?'),
             back: q('Cộng hiệu với số trừ, ta có 31 265 + 18 735 = 50 000, bằng số bị trừ là đúng.', 'Add the difference and the number taken away: 31 265 + 18 735 = 50 000. Right!') },
-          { id: 'missing-addend', front: q('? + 12 400 = 30 000. Tìm dấu ? thế nào?', '? + 12 400 = 30 000. How do you find the question mark?'),
-            back: q('Lấy tổng trừ số hạng đã biết: 30 000 − 12 400 = 17 600.', 'Take the known addend from the total: 30 000 − 12 400 = 17 600.'),
-            figure: { svg: picBarMissing, alt: q('Cả đoạn 30 000, phần đã biết 12 400, phần còn lại có dấu hỏi.', 'The whole bar 30 000, the known part 12 400, the other part a question mark.') } },
+          { id: 'missing-addend', front: q('? + 14 200 = 35 000. Tìm dấu ? thế nào?', '? + 14 200 = 35 000. How do you find the question mark?'),
+            back: q('Lấy tổng trừ số hạng đã biết: 35 000 − 14 200 = 20 800.', 'Take the known addend from the total: 35 000 − 14 200 = 20 800.'),
+            figure: { svg: picBarMissing, alt: q('Cả đoạn 35 000, phần đã biết 14 200, phần còn lại có dấu hỏi.', 'The whole bar 35 000, the known part 14 200, the other part a question mark.') } },
           { id: 'pick-op', front: q('“Tổ A nhiều hơn tổ B 8 000 cây.” Tìm tổ B thì cộng hay trừ?', '“Team A has 8 000 more trees than team B.” To find team B, add or subtract?'),
             back: q('Trừ. Tổ A nhiều hơn nên tổ B ít hơn. Vẽ sơ đồ sẽ thấy đoạn tổ B ngắn hơn.', 'Subtract. Team A has more, so team B has fewer. A bar diagram shows team B is shorter.'),
             figure: { svg: picBarTricky, alt: q('Đoạn tổ B ngắn hơn đoạn tổ A 8 000.', 'Team B\'s bar is 8 000 shorter than team A\'s.') } }
@@ -529,7 +531,7 @@
    }
   },
   "a-tickets": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sân vận động: 50 000 chỗ</text><text class=\"en\" x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Stadium: 50 000 seats</text></g><rect x=\"22\" y=\"62\" width=\"194\" height=\"78\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"119\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Đã bán</text><text class=\"en\" x=\"119\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Sold</text></g><text x=\"119\" y=\"135\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">23 640</text><rect x=\"222\" y=\"62\" width=\"156\" height=\"78\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"94\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn lại</text><text class=\"en\" x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Left</text></g><text x=\"300\" y=\"134\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đã bán 23 640 vé · Còn ? vé</text><text class=\"en\" x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Sold 23 640 tickets · Left: ?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 232\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"232\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"30\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sân vận động: 50 000 chỗ</text><text class=\"en\" x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Stadium: 50 000 seats</text></g><rect x=\"22\" y=\"64\" width=\"194\" height=\"84\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"119\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Đã bán</text><text class=\"en\" x=\"119\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Sold</text></g><text x=\"119\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">23 640</text><rect x=\"222\" y=\"64\" width=\"156\" height=\"84\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"92\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn lại</text><text class=\"en\" x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Left</text></g><text x=\"300\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đã bán 23 640 vé · Còn ? vé</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Sold 23 640 tickets · Left: ?</text></g></svg>",
    "alt": {
     "vi": "Sơ đồ thanh 50 000 chỗ: đã bán 23 640 và còn ?",
     "en": "Bar model 50 000 seats: sold 23 640 and ? left"
@@ -578,32 +580,32 @@
   "type": "open",
   "kind": "find-error",
   "prompt": {
-   "vi": "Kho có 40 000 kg gạo, xuất đi 12 350 kg. Minh trừ ra 32 350 kg. Vì sao con biết Minh trừ sai?",
-   "en": "A store has 40 000 kg of rice and ships 12 350 kg. Minh gets 32 350 kg left. How do you know Minh is wrong?"
+   "vi": "Xưởng có 70 000 m vải, đã may hết 24 650 m. Bình trừ ra còn 54 650 m. Vì sao con biết Bình tính sai?",
+   "en": "A mill has 70 000 m of cloth and uses 24 650 m. Binh gets 54 650 m left. How do you know Binh is wrong?"
   },
   "points": [
    {
-    "vi": "Thử lại bằng phép cộng: 32 350 + 12 350 = 44 700 > 40 000.",
-    "en": "Check by adding: 32 350 + 12 350 = 44 700, which exceeds 40 000."
+    "vi": "Thử lại bằng phép cộng: 54 650 + 24 650 = 79 300 > 70 000.",
+    "en": "Check by adding: 54 650 + 24 650 = 79 300, which exceeds 70 000."
    },
    {
-    "vi": "Minh lấy chữ số dưới trừ trên thay vì mượn từ hàng trên.",
-    "en": "Minh subtracted upside down instead of borrowing across zeros."
+    "vi": "Bình lấy chữ số dưới trừ số 0 ở trên thay vì lấy 10 trừ rồi nhớ 1 (đúng là 45 350 m).",
+    "en": "Binh subtracted upside down across zeros instead of taking 10 and carrying 1 (the true answer is 45 350 m)."
    }
   ],
   "model": {
-   "vi": "Con thử cộng 32 350 + 12 350 = 44 700, lớn hơn 40 000. Minh đã trừ ngược khi gặp số 0 nên kết quả bị sai.",
-   "en": "Adding back gives 32 350 + 12 350 = 44 700, more than 40 000. Minh subtracted upside down across zeros, so his answer is wrong."
+   "vi": "Con thử cộng 54 650 + 24 650 = 79 300, lớn hơn 70 000 m lúc đầu. Bình đã trừ ngược khi gặp số 0 nên sai; đúng là 45 350 m.",
+   "en": "Adding back gives 54 650 + 24 650 = 79 300, more than 70 000 m. Binh subtracted upside down across zeros; the right answer is 45 350 m."
   },
   "explain": {
    "vi": "Khi trừ từ số tròn chục nghìn, không bao giờ đổi chỗ chữ số dưới trừ trên; hãy luôn thử lại bằng phép cộng.",
    "en": "When subtracting from round ten-thousands, never swap digits; always check your answer with addition."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"34\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"99\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">40 000 kg</text><line x1=\"182\" y1=\"66\" x2=\"216\" y2=\"66\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"224,66 216,69.6 216,62.4\" fill=\"#ea580c\"/><rect x=\"232\" y=\"34\" width=\"144\" height=\"64\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"304\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 12 350</text><rect x=\"48\" y=\"126\" width=\"250\" height=\"60\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"173\" y=\"165\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#dc2626\">Minh: 32 350 ?</text><circle cx=\"342\" cy=\"156\" r=\"22\" fill=\"#ea580c\"/><text x=\"342\" y=\"164\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"34\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"99\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">70 000 m</text><line x1=\"182\" y1=\"66\" x2=\"216\" y2=\"66\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"224,66 216,69.6 216,62.4\" fill=\"#ea580c\"/><rect x=\"232\" y=\"34\" width=\"144\" height=\"64\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"304\" y=\"74\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 24 650</text><rect x=\"48\" y=\"120\" width=\"250\" height=\"74\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"173\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Bình: 54 650 ?</text><text class=\"en\" x=\"173\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Binh: 54 650 ?</text></g><circle cx=\"342\" cy=\"156\" r=\"22\" fill=\"#ea580c\"/><text x=\"342\" y=\"164\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
-    "vi": "Kho 40 000 kg xuất 12 350 kg và bảng Minh ghi còn 32 350 kg?",
-    "en": "Store 40 000 kg minus 12 350 kg with Minh claiming 32 350 kg?"
+    "vi": "Xưởng 70 000 m vải may hết 24 650 m và bảng Bình ghi còn 54 650 m?",
+    "en": "Mill 70 000 m cloth minus 24 650 m with Binh claiming 54 650 m?"
    }
   }
  }

@@ -134,10 +134,10 @@
         if (check('check-june', val)) {
           solvedJune = true;
           ctx.done('check-june');
-          msg.appendChild(ui.bi({ vi: 'Đúng! 5:15 → 18:15 là 13 giờ, thêm 25 phút thành 13 giờ 25 phút.', en: 'Right! 5:15 → 18:15 is 13 h, plus 25 min makes 13 h 25 min.' }, 'span'));
+          msg.appendChild(ui.bi({ vi: 'Đúng! 5:15 → 17:15 là 12 giờ, thêm 1 giờ 25 phút thành 13 giờ 25 phút.', en: 'Right! 5:15 → 17:15 is 12 h, plus 1 h 25 min makes 13 h 25 min.' }, 'span'));
           draw();
         } else {
-          msg.appendChild(ui.bi({ vi: 'Thử nhảy mốc: từ 5:15 tới 18:15 là 13 giờ, rồi thêm tới 18:40.', en: 'Try jumping: 5:15 to 18:15 is 13 h, then count up to 18:40.' }, 'span'));
+          msg.appendChild(ui.bi({ vi: 'Thử nhảy mốc: từ 5:15 tới 17:15 là 12 giờ, rồi đếm tiếp tới 18:40.', en: 'Try jumping: 5:15 to 17:15 is 12 h, then count up to 18:40.' }, 'span'));
         }
       }
 

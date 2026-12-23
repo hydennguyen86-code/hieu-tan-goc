@@ -207,12 +207,12 @@
     { id: 'part', kind: 'part', a: 60000, b: 35000, unit: { vi: 'kg', en: 'kg' },
       text: { vi: 'Hai ngày xe chở được 60 000 kg hàng. Ngày đầu chở 35 000 kg. Ngày sau chở bao nhiêu ki-lô-gam?', en: 'In two days a lorry carries 60 000 kg. On day 1 it carries 35 000 kg. How much on day 2?' },
       parts: [{ vi: 'ngày đầu', en: 'day 1' }, { vi: 'ngày sau', en: 'day 2' }] },
-    { id: 'missing', kind: 'part', a: 30000, b: 12400, unit: { vi: 'bao', en: 'sacks' },
-      text: { vi: 'Kho có một số bao gạo. Nhập thêm 12 400 bao thì kho có 30 000 bao. Lúc đầu kho có bao nhiêu bao gạo?', en: 'A store has some sacks of rice. After 12 400 more arrive it has 30 000. How many sacks were there at first?' },
+    { id: 'missing', kind: 'part', a: 35000, b: 14200, unit: { vi: 'quyển', en: 'books' },
+      text: { vi: 'Thư viện có một số quyển sách. Nhập thêm 14 200 quyển thì có 35 000 quyển. Lúc đầu thư viện có bao nhiêu quyển?', en: 'A library has some books. After 14 200 more arrive it has 35 000. How many books were there at first?' },
       parts: [{ vi: 'nhập thêm', en: 'arrived' }, { vi: 'lúc đầu', en: 'at first' }] },
-    { id: 'tricky', kind: 'less', a: 30000, b: 8000, unit: { vi: 'cây', en: 'trees' },
-      text: { vi: 'Tổ A trồng 30 000 cây, nhiều hơn tổ B 8 000 cây. Tổ B trồng bao nhiêu cây?', en: 'Team A plants 30 000 trees, 8 000 more than team B. How many trees does team B plant?' },
-      rows: [{ vi: 'Tổ A', en: 'Team A' }, { vi: 'Tổ B', en: 'Team B' }] }
+    { id: 'tricky', kind: 'less', a: 26000, b: 7000, unit: { vi: 'ngôi sao', en: 'stars' },
+      text: { vi: 'Đội A gấp 26 000 ngôi sao, nhiều hơn đội B 7 000 ngôi sao. Đội B gấp bao nhiêu ngôi sao?', en: 'Team A folds 26 000 stars, 7 000 more than team B. How many stars does team B fold?' },
+      rows: [{ vi: 'Đội A', en: 'Team A' }, { vi: 'Đội B', en: 'Team B' }] }
   ];
   /** '+' when the unknown is the whole (gộp, nhiều hơn), '−' when it is a part (bớt, ít hơn, phần còn lại). */
   function storyOp(st) { return st.kind === 'join' || st.kind === 'more' ? '+' : '-'; }
@@ -279,8 +279,8 @@
 
   /* examples offered by the widget (each one shows something: carries in a row, a 0 on top, 100 000) */
   var EXAMPLES = {
-    '+': [[47386, 25748], [38527, 24365], [52345, 4120], [64999, 35001]],
-    '-': [[50000, 18735], [80000, 34672], [63482, 21765], [40205, 17638]]
+    '+': [[47386, 25748], [35629, 46153], [63154, 5280], [64999, 35001]],
+    '-': [[50000, 18735], [90000, 41268], [63482, 21765], [40205, 17638]]
   };
 
   /** Is the pair allowed in the widget (everything stays within 100 000)? null when fine, else the reason { vi, en }. */
@@ -521,7 +521,7 @@
       } else {
         m = wholeUnknown ? { vi: 'Chưa đúng. Dấu hỏi nằm trên cả đoạn dài. Tìm cả đoạn thì gộp hai phần lại.', en: 'Not yet. The question mark covers the whole bar. To find a whole, put the parts together.' }
           : { vi: 'Chưa đúng. Dấu hỏi chỉ là một phần. Lấy cả đoạn bớt đi phần đã biết.', en: 'Not yet. The question mark is only a part. Take the known part away from the whole.' };
-        if (x.id === 'tricky') m = { vi: m.vi + ' Đọc kĩ: tổ A nhiều hơn, vậy tổ B ít hơn.', en: m.en + ' Read carefully: team A has more, so team B has fewer.' };
+        if (x.id === 'tricky') m = { vi: m.vi + ' Đọc kĩ: đội A nhiều hơn, vậy đội B ít hơn.', en: m.en + ' Read carefully: team A has more, so team B has fewer.' };
       }
       KL.ui.clear(sMsg).appendChild(bi(m));
     }
