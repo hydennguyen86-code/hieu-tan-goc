@@ -283,7 +283,7 @@ test('widget: organs and tiles stay in sync with the model', () => {
 /* ======================= 5. structure, questions, sources ======================= */
 test('lesson skeleton matches SPEC section 3', () => {
   assert.equal(lesson.id, 'b7-whole-body');
-  assert.equal(lesson.version, 5, "dot10 rewrote this lesson; 06/12 so do noi kien thuc (3); 10/12 anh AI (4); 11/12 nguon mo dot 3 (5)");
+  assert.equal(lesson.version, 6, "dot10 rewrote this lesson; 06/12 so do noi kien thuc (3); 10/12 anh AI (4); 11/12 nguon mo dot 3 (5)");
   assert.equal(lesson.owner, 'Qoder-dot10');
   assert.ok(lesson.summary.vi.length <= 160, 'hook summary fits one line');
   bi(lesson.summary, 'summary');
@@ -327,11 +327,24 @@ test('practice and apply: right question mix, every option has feedback', () => 
   });
 });
 
-test('the order question is written in the true order and matches the widget chain', () => {
+test('the order question is the reverse case (you stop running): true order, five links, no card copied from the widget', () => {
   const ord = practice.find((q) => q.type === 'order');
   assert.ok(ord, 'step 5 has an order question');
-  assert.equal(ord.items.length, M.STEPS.length, 'five links, the same chain as the game');
-  same(ord.items.map((it) => it.text.vi), M.STEPS.map((s) => s.text.vi), 'order items are written in the correct order');
+  assert.equal(ord.items.length, M.STEPS.length, 'five links, as many as in the game');
+  same(ord.items.map((it) => it.text.en), [
+    'You stop running and the leg muscles rest.',
+    'With the muscles resting, their cells need less oxygen and give off less carbon dioxide.',
+    'The blood picks up less carbon dioxide from the muscles, so its carbon dioxide gradually falls.',
+    'The stimulus from the blood weakens, so breathing and heartbeat gradually slow.',
+    'Breathing and heartbeat are back to their level before the run.'
+  ], 'order items are written in the correct order');
+  ord.items.forEach((it, i) => M.STEPS.forEach((st) => ['vi', 'en'].forEach((l) => {
+    assert.notEqual(it.text[l], st.text[l], 'order item ' + i + ' repeats the widget card ' + st.id);
+    assert.notEqual(it.text[l], st.short[l], 'order item ' + i + ' repeats the widget button ' + st.id);
+  })));
+  const pic = svgOf(ord.figure);
+  assert.equal(arrowsOf(pic).length, 0, 'the picture has no arrow, so it does not give the order');
+  ['Cơ', 'Máu', 'Phổi', 'Tim', '?'].forEach((w) => assert.ok(pic.includes('>' + w + '<'), 'the picture names ' + w));
   ord.items.forEach((it, i) => assert.ok(!VN.test(it.text.en), 'order item ' + i + ' english'));
   assert.ok(ord.wrongFeedback, 'order has wrongFeedback');
 });
@@ -425,6 +438,8 @@ test('question pictures do not print the answer, and the summary map colours mat
   ['thiếu', 'chết', 'lack', 'dies'].forEach((w) => assert.ok(!fishQ.includes(w), 'p-fish picture must not say ' + w));
   ['nhiệt', 'heat', 'giữ nước', 'save water'].forEach((w) => assert.ok(!sweatQ.includes(w), 'p-sweat picture must not say ' + w));
   const fishCard = svgOf(steps.review.cards.find((c) => c.id === 'r-fish').figure);
+  assert.ok(fishQ.includes('>Weak heart<') && !fishQ.includes('#78350f'), 'p-fish: clean gills, weak heart (not the muddy gills taught in step 3)');
+  assert.notEqual(fishQ, fishCard, 'p-fish no longer repeats the muddy-gill picture');
   assert.ok(!fishCard.includes('thiếu') && !fishCard.includes('chết'), 'the review card front does not show its own answer');
   /* picB4: green arrow body -> cell (steers), blue arrow cell -> body (base). In the map the body is above the cell. */
   const map = svgOf(steps.summary.figure);
@@ -451,4 +466,92 @@ test('nguồn mở đợt 3: a liver cell in a warm solution with nutrients and 
   assert.match(s, />\?</);
   assert.doesNotMatch(s, /song|sống|alive|chết|dies/i, 'no outcome written in the picture');
   viTexts(s).concat(plainTexts(s)).forEach((t) => assert.ok(t.size >= 22, t.t + ' size ' + t.size));
+});
+
+/* ================= Luật 91: cỡ chữ >= 18, W <= 400, vừa khung theo text-anchor, giãn dòng VI/EN; tính cả <g transform> lồng ================= */
+function checkSvgTextBounds(svg, where) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': viewBox');
+  const W = +vb[1], H = +vb[2];
+  assert.ok(W <= 400, where + ': viewBox width ' + W + ' > 400');
+  const attr = (a, k) => { const m = a.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return m ? m[1] : null; };
+  const num = (a, k, d) => { const v = attr(a, k); return v === null ? d : parseFloat(v); };
+  /* walk the tags with a stack of transforms: x' = k*x + dx, y' = k*y + dy */
+  const compose = (p, tr) => {
+    let c = p;
+    for (const m of (tr || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = m[2].trim().split(/[\s,]+/).map(Number);
+      if (m[1] === 'translate') c = { k: c.k, dx: c.dx + c.k * v[0], dy: c.dy + c.k * (v[1] || 0) };
+      else if (m[1] === 'scale') { assert.ok(v.length < 2 || v[1] === v[0], where + ': uneven scale'); c = { k: c.k * v[0], dx: c.dx, dy: c.dy }; }
+      else assert.fail(where + ': transform ' + m[1] + ' on a group or a text is not measured');
+    }
+    return c;
+  };
+  const stack = [{ k: 1, dx: 0, dy: 0, id: 0 }], rects = [], texts = [];
+  let gid = 0;
+  for (const m of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect\b([^>]*?)\/?>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (m[0] === '</g>') { assert.ok(stack.length > 1, where + ': unbalanced </g>'); stack.pop(); }
+    else if (m[1] !== undefined) stack.push(Object.assign(compose(top, attr(m[1], 'transform')), { id: ++gid }));
+    else if (m[2] !== undefined) {
+      const x = num(m[2], 'x', 0), y = num(m[2], 'y', 0);
+      rects.push({ x: top.k * x + top.dx, y: top.k * y + top.dy, w: top.k * num(m[2], 'width', 0), h: top.k * num(m[2], 'height', 0) });
+    } else {
+      const c = compose(top, attr(m[3], 'transform'));
+      const spans = [...m[4].matchAll(/<tspan\b[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1]);
+      const lines = (spans.length ? spans : [m[4].replace(/<[^>]+>/g, '')])
+        .map((t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim());
+      const txt = lines.reduce((a, b) => (b.length > a.length ? b : a), '');
+      if (!txt) continue;
+      const fs = c.k * num(m[3], 'font-size', 16), x = c.k * num(m[3], 'x', 0) + c.dx, y = c.k * num(m[3], 'y', 0) + c.dy;
+      const wide = txt.length * 0.55 * fs, anchor = attr(m[3], 'text-anchor') || 'start';
+      const left = anchor === 'middle' ? x - wide / 2 : anchor === 'end' ? x - wide : x;
+      texts.push({ txt, fs, x, y, left, right: left + wide, g: top.id, cls: attr(m[3], 'class') || '' });
+    }
+  }
+  assert.equal(stack.length, 1, where + ': unbalanced <g>');
+  const boxes = rects.filter((r) => r.w > 24 && r.w < W * 0.96 && r.h >= 24);
+  texts.forEach((t) => {
+    const at = where + ' "' + t.txt + '" [' + t.left.toFixed(1) + ',' + t.right.toFixed(1) + ']';
+    assert.ok(t.fs >= 18 - 1e-6, at + ' font-size ' + t.fs);
+    assert.ok(t.left >= 2 && t.right <= W - 2, at + ' canvas overflow W=' + W);
+    assert.ok(t.y - 0.8 * t.fs >= 0 && t.y + 0.25 * t.fs <= H, at + ' canvas overflow y=' + t.y + ' H=' + H);
+    const box = boxes.filter((r) => t.x >= r.x && t.x <= r.x + r.w && t.y >= r.y && t.y <= r.y + r.h + 4)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (box) assert.ok(t.left >= box.x + 8 && t.right <= box.x + box.w - 8, at + ' box overflow in [' + box.x + ',' + (box.x + box.w) + ']');
+    if (/\ben\b/.test(t.cls)) {
+      const vi = texts.filter((v) => v.g === t.g && /\bvi\b/.test(v.cls)).pop();
+      if (vi && Math.abs(vi.x - t.x) < 40) assert.ok(t.y - vi.y >= 1.1 * vi.fs - 1e-6, at + ' VI/EN gap ' + (t.y - vi.y) + ' < 1.1 x ' + vi.fs);
+    }
+  });
+  /* no two labels on top of each other (0.72 of the size above the baseline, 0.1 below) */
+  texts.forEach((a, i) => texts.slice(i + 1).forEach((b) => {
+    const overX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const overY = Math.min(a.y + 0.1 * a.fs, b.y + 0.1 * b.fs) - Math.max(a.y - 0.72 * a.fs, b.y - 0.72 * b.fs);
+    assert.ok(overX <= 0 || overY <= 0, where + ' "' + a.txt + '" overlaps "' + b.txt + '"');
+  }));
+}
+
+test('luật 91: chữ SVG >= 18, W <= 400, vừa khung theo text-anchor và giãn dòng VI/EN (+ các ca phủ định)', () => {
+  const allFigs = [];
+  (function walk(o, where) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') allFigs.push({ where, svg: o.svg });
+    Object.keys(o).forEach((k) => walk(o[k], where + '.' + k));
+  })(lesson, 'lesson');
+  assert.ok(allFigs.length > 20);
+  allFigs.forEach((f) => checkSvgTextBounds(f.svg, f.where));
+  const wrap = (inner, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>';
+  const ok = '<rect x="100" y="20" width="200" height="70" rx="8"/><g class="bi-svg"><text class="vi" x="200" y="48" text-anchor="middle" font-size="22">Tế bào</text><text class="en" x="200" y="73" text-anchor="middle" font-size="18">Cell</text></g>';
+  checkSvgTextBounds(wrap(ok), 'pos-ok');
+  checkSvgTextBounds(wrap('<g transform="translate(20 10)"><g transform="scale(1)">' + ok + '</g></g>'), 'pos-nested');
+  const bad = (svg, where, re) => assert.throws(() => checkSvgTextBounds(svg, where), re, where);
+  bad(wrap('<rect x="100" y="20" width="120" height="60" rx="8"/><text x="160" y="56" text-anchor="middle" font-size="18">Chuỗi chữ rất dài vượt khung</text>'), 'neg-box-overflow', /box overflow/);
+  bad(wrap('<rect x="20" y="20" width="180" height="60" rx="8"/><text x="190" y="56" text-anchor="middle" font-size="18">Chữ lệch mép</text>'), 'neg-middle-offcenter', /box overflow/);
+  bad(wrap('<text x="396" y="56" text-anchor="middle" font-size="18">Tràn</text>'), 'neg-canvas', /canvas overflow/);
+  bad(wrap(ok.replace('font-size="18"', 'font-size="14"')), 'neg-en-14', /font-size 14/);
+  bad(wrap(ok, 640), 'neg-w-640', /width 640/);
+  bad(wrap('<g transform="translate(150 0)"><g transform="translate(140 10) scale(1.2)"><text x="60" y="40" font-size="18">Tế bào</text></g></g>'), 'neg-nested-transform', /canvas overflow/);
+  bad(wrap(ok.replace('y="73"', 'y="71"')), 'neg-gap', /VI\/EN gap/);
+  bad(wrap(ok + '<text x="210" y="50" font-size="18">Mô</text>'), 'neg-overlap', /overlaps/);
 });

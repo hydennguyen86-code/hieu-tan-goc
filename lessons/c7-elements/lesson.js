@@ -3,8 +3,23 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
-  var INK = '#1e293b', TEAL = '#0f766e', RED = '#dc2626', BLUE = '#2563eb', MUTED = '#64748b', AMBER = '#b45309', PURPLE = '#7c3aed';
+  var KL = root.KL;
+  /* Two-language label for this lesson. Same markup as KL.svg.t, but the English line is never smaller than 18 (read on a phone)
+   * and starts at least 1.1 x the font size under the last Vietnamese line. vi / en may be arrays of lines. */
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var size = o.size || 18, enSize = Math.max(18, Math.round(size * 0.8)), step = Math.ceil(size * 1.1), enStep = Math.ceil(enSize * 1.1);
+    var two = !!en && String(en) !== String(vi);
+    var a = ' x="' + x + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.fill ? ' fill="' + o.fill + '"' : '');
+    var w = o.weight ? ' font-weight="' + o.weight + '"' : '';
+    function lines(t, dy) {
+      return Array.isArray(t) ? t.map(function (l, i) { return '<tspan x="' + x + '"' + (i ? ' dy="' + dy + '"' : '') + '>' + l + '</tspan>'; }).join('') : t;
+    }
+    var below = Array.isArray(vi) ? (vi.length - 1) * step : 0;
+    return '<g class="bi-svg"><text' + (two ? ' class="vi"' : '') + a + w + ' y="' + y + '" font-size="' + size + '">' + lines(vi, step) + '</text>' +
+      (two ? '<text class="en"' + a + ' y="' + (y + below + step) + '" font-size="' + enSize + '">' + lines(en, enStep) + '</text>' : '') + '</g>';
+  }
+  var INK = '#1e293b', TEAL = '#0f766e', RED = '#dc2626', BLUE = '#2563eb', MUTED = '#64748b', AMBER = '#b45309', PURPLE = '#7c3aed', GREY = '#94a3b8';
   var KIND_FILL = { metal: '#fed7aa', nonmetal: '#bbf7d0', noble: '#e9d5ff' };
   // first 20: symbol + kind (same data as the widget; checked by tests/c7-elements.test.js)
   var FIRST = ['H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca'];
@@ -17,101 +32,61 @@
   function shellsOf(z) { var out = [], cap = [2, 8, 8, 2], left = z; for (var i = 0; left > 0; i++) { var k = Math.min(left, cap[i]); out.push(k); left -= k; } return out; }
 
   /* Hook: sodium, potassium, magnesium dropped in water (as seen in a teacher's demo) */
-  function beaker(x, label, labelEn, bubbles, flame) {
-    var out = '<path d="M' + x + ',60 L' + x + ',200 Q' + x + ',214 ' + (x + 14) + ',214 L' + (x + 146) + ',214 Q' + (x + 160) + ',214 ' + (x + 160) + ',200 L' + (x + 160) + ',60" fill="none" stroke="' + MUTED + '" stroke-width="3"/>' +
-      '<rect x="' + (x + 3) + '" y="110" width="154" height="101" fill="#dbeafe"/>' +
-      '<rect x="' + (x + 70) + '" y="' + (bubbles > 3 ? 100 : 196) + '" width="20" height="12" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>';
+  function beaker(x, name, vi, en, bubbles, flame) {
+    var out = '<rect x="' + (x + 3) + '" y="84" width="104" height="93" fill="#dbeafe"/>' +
+      '<path d="M' + x + ',44 L' + x + ',166 Q' + x + ',180 ' + (x + 14) + ',180 L' + (x + 96) + ',180 Q' + (x + 110) + ',180 ' + (x + 110) + ',166 L' + (x + 110) + ',44" fill="none" stroke="' + MUTED + '" stroke-width="3"/>' +
+      '<rect x="' + (x + 45) + '" y="' + (bubbles > 3 ? 76 : 164) + '" width="20" height="12" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>';
     for (var i = 0; i < bubbles; i++) {
-      var bx = x + 40 + (i * 37) % 90, by = 120 + (i * 23) % 80;
+      var bx = x + 16 + (i * 37) % 80, by = 98 + (i * 23) % 60;
       out += '<circle cx="' + bx + '" cy="' + by + '" r="' + (3 + i % 3) + '" fill="#ffffff" stroke="' + BLUE + '" stroke-width="1.5"/>';
     }
-    if (flame) out += '<path d="M' + (x + 80) + ',98 Q' + (x + 66) + ',80 ' + (x + 80) + ',58 Q' + (x + 94) + ',80 ' + (x + 80) + ',98 Z" fill="#c4b5fd" stroke="' + PURPLE + '" stroke-width="2"/>';
-    return out + T(x + 80, 244, label[0], labelEn[0], { size: 16, weight: 800, fill: INK }) + T(x + 80, 282, label[1], labelEn[1], { size: 15, weight: 700, fill: TEAL });
+    if (flame) out += '<path d="M' + (x + 55) + ',74 Q' + (x + 40) + ',54 ' + (x + 55) + ',28 Q' + (x + 70) + ',54 ' + (x + 55) + ',74 Z" fill="#c4b5fd" stroke="' + PURPLE + '" stroke-width="2"/>';
+    return out + T(x + 55, 208, name, name, { size: 18, weight: 800, fill: INK }) + T(x + 55, 236, vi, en, { size: 18, weight: 700, fill: TEAL });
   }
-  var figHook = '<svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="310" fill="#f8fafc"/>' +
-    beaker(20, ['Sodium (Na)', 'sủi mạnh'], ['Sodium (Na)', 'fizzes hard'], 9, false) +
-    beaker(240, ['Potassium (K)', 'còn mạnh hơn'], ['Potassium (K)', 'even harder'], 12, true) +
-    beaker(460, ['Magnesium (Mg)', 'gần như yên'], ['Magnesium (Mg)', 'almost calm'], 2, false) +
-    T(320, 22, 'Thả một mẩu nhỏ vào nước lạnh (thí nghiệm của thầy cô)', 'A small piece dropped into cold water (a teacher\'s demo)', { size: 15, weight: 700, fill: INK }) +
+  var figHook = '<svg viewBox="0 0 400 272" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="400" height="272" rx="16" fill="#f8fafc"/>' +
+    beaker(12, 'Sodium', 'sủi mạnh', 'fizzes hard', 9, false) +
+    beaker(145, 'Potassium', 'còn mạnh hơn', 'even harder', 12, true) +
+    beaker(278, 'Magnesium', 'gần như yên', 'almost calm', 2, false) +
     '</svg>';
 
   /* Outer electrons against proton number: the repeating pattern */
   var figPattern = (function () {
-    var s = '<svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="330" fill="#f8fafc"/>';
-    var X0 = 70, Y0 = 250, BW = 29, U = 24;
-    for (var k = 0; k <= 8; k += 2) s += '<line x1="' + X0 + '" y1="' + (Y0 - k * U) + '" x2="' + (X0 + 20 * BW) + '" y2="' + (Y0 - k * U) + '" stroke="#e2e8f0" stroke-width="1.5"/>' +
-      '<text x="' + (X0 - 10) + '" y="' + (Y0 - k * U + 5) + '" text-anchor="end" font-size="16" fill="' + MUTED + '">' + k + '</text>';
+    var X0 = 16, BW = 37, U = 13, BASE = [224, 392];   // two rows of ten columns, read like two lines of text
+    var s = '<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="520" rx="16" fill="#f8fafc"/>' +
+      T(200, 26, ['Số electron lớp ngoài cùng', 'khi số proton tăng dần →'], ['Outer electrons', 'as the proton number goes up →'], { size: 18, weight: 800, fill: INK });
+    BASE.forEach(function (y) { s += '<line x1="' + (X0 - 4) + '" y1="' + y + '" x2="' + (X0 + 10 * BW) + '" y2="' + y + '" stroke="' + GREY + '" stroke-width="2"/>'; });
     for (var z = 1; z <= 20; z++) {
       var sh = shellsOf(z), out = sh[sh.length - 1], noble = z === 2 || z === 10 || z === 18;
-      var x = X0 + (z - 1) * BW + 4;
-      s += '<rect x="' + x + '" y="' + (Y0 - out * U) + '" width="' + (BW - 8) + '" height="' + (out * U) + '" fill="' + (noble ? PURPLE : TEAL) + '"/>' +
-        '<text x="' + (x + (BW - 8) / 2) + '" y="' + (Y0 + 20) + '" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">' + FIRST[z - 1] + '</text>';
+      var y0 = BASE[z > 10 ? 1 : 0], x = X0 + ((z - 1) % 10) * BW, mid = x + 15, col = noble ? PURPLE : TEAL;
+      s += '<rect x="' + (x + 4) + '" y="' + (y0 - out * U) + '" width="22" height="' + (out * U) + '" fill="' + col + '"/>' +
+        T(mid, y0 - out * U - 6, String(out), String(out), { size: 18, weight: 700, fill: col }) +
+        T(mid, y0 + 22, FIRST[z - 1], FIRST[z - 1], { size: 18, weight: 800, fill: INK });
+      if (noble) s += '<line x1="' + (x + BW - 3.5) + '" y1="' + (y0 - 118) + '" x2="' + (x + BW - 3.5) + '" y2="' + (y0 + 26) + '" stroke="' + AMBER + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
     }
-    [[2, 'He'], [10, 'Ne'], [18, 'Ar']].forEach(function (n) { /* period breaks after noble gases */
-      var x = X0 + n[0] * BW;
-      s += '<line x1="' + x + '" y1="50" x2="' + x + '" y2="' + (Y0 + 4) + '" stroke="' + AMBER + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
-    });
-    s += T(350, 30, 'Số electron lớp ngoài cùng khi số proton tăng dần', 'Outer electrons as the proton number goes up', { size: 18, weight: 800, fill: INK }) +
-      T(350, 296, 'Sau khí hiếm (nét đứt), electron mới mở lớp mới và bắt đầu hàng mới', 'Dashed: after a noble gas the next electron opens a new shell and a new row', { size: 17, fill: AMBER, weight: 700 }) +
-      '</svg>';
-    return s;
-  })();
-
-  /* The whole table, first 20 highlighted */
-  var figFull = (function () {
-    var C = 35, X0 = 25, Y0 = 46, s = '<svg viewBox="0 0 680 450" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="450" fill="#f8fafc"/>';
-    var z = 0;
-    function cell(col, row, label) {
-      z++;
-      var hi = z <= 20, x = X0 + (col - 1) * C, y = Y0 + (row - 1) * C;
-      s += '<rect x="' + x + '" y="' + y + '" width="' + (C - 3) + '" height="' + (C - 3) + '" rx="4" fill="' + (hi ? KIND_FILL[KIND[z - 1]] : '#e2e8f0') + '" stroke="' + (hi ? INK : '#cbd5e1') + '" stroke-width="' + (hi ? 2 : 1) + '"/>';
-      if (hi) s += '<text x="' + (x + (C - 3) / 2) + '" y="' + (y + 23) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">' + FIRST[z - 1] + '</text>';
-      void label;
-    }
-    function cols(row, list) { list.forEach(function (c) { cell(c, row); }); }
-    function range(a, b) { var r = []; for (var i = a; i <= b; i++) r.push(i); return r; }
-    cols(1, [1]); cell(18, 1);
-    cols(2, [1, 2].concat(range(13, 18))); cols(3, [1, 2].concat(range(13, 18)));
-    cols(4, range(1, 18)); cols(5, range(1, 18));
-    [6, 7].forEach(function (row) {
-      cols(row, [1, 2]);
-      for (var i = 0; i < 15; i++) { var x = X0 + (3 - 1 + i) * C, y = Y0 + (row + 1.4) * C; s += '<rect x="' + x + '" y="' + y + '" width="' + (C - 3) + '" height="' + (C - 3) + '" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>'; }
-      s += '<rect x="' + (X0 + 2 * C) + '" y="' + (Y0 + (row - 1) * C) + '" width="' + (C - 3) + '" height="' + (C - 3) + '" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 3"/>';
-      cols(row, range(4, 18));
-    });
-    s += T(340, 26, 'Bảng tuần hoàn đầy đủ: 118 nguyên tố, 7 chu kì', 'The full periodic table: 118 elements, 7 periods', { size: 18, weight: 800, fill: INK }) +
-      '<rect x="40" y="408" width="18" height="18" fill="' + KIND_FILL.metal + '" stroke="' + INK + '"/>' + T(110, 422, 'kim loại', 'metal', { size: 16, fill: INK }) +
-      '<rect x="190" y="408" width="18" height="18" fill="' + KIND_FILL.nonmetal + '" stroke="' + INK + '"/>' + T(255, 422, 'phi kim', 'non-metal', { size: 16, fill: INK }) +
-      '<rect x="330" y="408" width="18" height="18" fill="' + KIND_FILL.noble + '" stroke="' + INK + '"/>' + T(400, 422, 'khí hiếm', 'noble gas', { size: 16, fill: INK }) +
-      '<rect x="480" y="408" width="18" height="18" fill="#e2e8f0" stroke="#cbd5e1"/>' + T(570, 422, 'chưa học ở bài này', 'not in this lesson', { size: 16, fill: MUTED }) +
-      '</svg>';
-    return s;
+    s += '<rect x="20" y="436" width="18" height="18" rx="3" fill="' + PURPLE + '"/>' + T(52, 451, 'khí hiếm', 'noble gas', { size: 18, weight: 700, fill: PURPLE, anchor: 'start' }) +
+      '<line x1="29" y1="480" x2="29" y2="512" stroke="' + AMBER + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+      T(52, 491, 'mở lớp mới, sang hàng mới', 'a new shell, a new row', { size: 18, weight: 700, fill: AMBER, anchor: 'start' });
+    return s + '</svg>';
   })();
 
   /* One cell of the table, labelled */
-  var figCell = '<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">' +
-    '<defs><marker id="ec-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + INK + '"/></marker></defs>' +
-    '<rect width="640" height="260" fill="#f8fafc"/>' +
-    '<rect x="230" y="30" width="180" height="200" rx="14" fill="#fed7aa" stroke="' + INK + '" stroke-width="3"/>' +
-    '<text x="248" y="64" font-size="24" font-weight="800" fill="' + INK + '">12</text>' +
-    '<text x="320" y="138" text-anchor="middle" font-size="62" font-weight="900" fill="' + INK + '">Mg</text>' +
-    '<text x="320" y="178" text-anchor="middle" font-size="18" font-weight="700" fill="' + INK + '">magnesium</text>' +
-    '<text x="320" y="210" text-anchor="middle" font-size="18" fill="' + INK + '">24</text>' +
-    '<line x1="182" y1="52" x2="243" y2="58" stroke="' + INK + '" stroke-width="2.5" marker-end="url(#ec-a)"/>' +
-    T(110, 52, 'Số hiệu nguyên tử', 'Atomic number', { size: 15, weight: 800, fill: TEAL }) +
-    T(110, 88, '= số proton', '= number of protons', { size: 14, fill: INK }) +
-    '<line x1="430" y1="120" x2="380" y2="120" stroke="' + INK + '" stroke-width="2.5" marker-end="url(#ec-a)"/>' +
-    T(530, 116, 'Kí hiệu hoá học', 'Chemical symbol', { size: 15, weight: 800, fill: TEAL }) +
-    '<line x1="430" y1="172" x2="402" y2="172" stroke="' + INK + '" stroke-width="2.5" marker-end="url(#ec-a)"/>' +
-    T(530, 168, 'Tên nguyên tố', 'Element name', { size: 15, weight: 800, fill: TEAL }) +
-    '<line x1="200" y1="205" x2="300" y2="205" stroke="' + INK + '" stroke-width="2.5" marker-end="url(#ec-a)"/>' +
-    T(110, 200, 'Khối lượng nguyên tử', 'Atomic mass', { size: 15, weight: 800, fill: TEAL }) +
-    T(110, 236, '(amu, làm tròn)', '(amu, rounded)', { size: 14, fill: INK }) +
-    '</svg>';
+  var figCell = (function () {
+    function to(d) { return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    return '<svg viewBox="0 0 400 362" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="362" rx="16" fill="#f8fafc"/>' +
+      '<rect x="24" y="88" width="180" height="200" rx="14" fill="#fed7aa" stroke="' + INK + '" stroke-width="3"/>' +
+      '<text x="40" y="122" font-size="24" font-weight="800" fill="' + INK + '">12</text>' +
+      '<text x="114" y="194" text-anchor="middle" font-size="62" font-weight="900" fill="' + INK + '">Mg</text>' +
+      '<text x="114" y="234" text-anchor="middle" font-size="18" font-weight="700" fill="' + INK + '">magnesium</text>' +
+      '<text x="114" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="' + INK + '">24</text>' +
+      T(24, 30, 'Số hiệu nguyên tử', 'Atomic number', { size: 18, weight: 800, fill: TEAL, anchor: 'start' }) + to('M54,60 V96 M48,89 L54,96 L60,89') +
+      T(240, 168, 'Kí hiệu hoá học', 'Chemical symbol', { size: 18, weight: 800, fill: TEAL, anchor: 'start' }) + to('M232,172 H172 M179,166 L172,172 L179,178') +
+      T(240, 226, 'Tên nguyên tố', 'Element name', { size: 18, weight: 800, fill: TEAL, anchor: 'start' }) + to('M232,228 H172 M179,222 L172,228 L179,234') +
+      T(200, 324, 'Khối lượng nguyên tử (amu, làm tròn)', 'Atomic mass (amu, rounded)', { size: 18, weight: 800, fill: TEAL }) + to('M114,306 V280 M108,287 L114,280 L120,287') +
+      '</svg>';
+  })();
 
   /* ---------- Picture-first kit (SPEC §21). KL.svg.t draws the English line under the Vietnamese one: leave room. ---------- */
-  var GREY = '#94a3b8';
   function pic(inner, h) {
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
@@ -157,8 +132,20 @@
     return s;
   }
 
+  /* The first 20 elements by kind, with group and period numbers */
+  var figFirst20 = (function () {
+    var C = 43, X0 = 42, Y0 = 46, s = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" rx="16" fill="#f8fafc"/>';
+    ['IA', 'IIA', 'IIIA', 'IVA', 'VA', 'VIA', 'VIIA', 'VIIIA'].forEach(function (g, i) { s += T(X0 + i * C + 20, 34, g, g, { size: 18, weight: 700, fill: MUTED }); });
+    [1, 2, 3, 4].forEach(function (p, i) { s += T(24, Y0 + i * C + 26, String(p), String(p), { size: 18, weight: 700, fill: MUTED }); });
+    s += grid20(X0, Y0, C, function (z) { return KIND_FILL[KIND[z - 1]]; });
+    [['metal', 'kim loại', 'metal', 24], ['nonmetal', 'phi kim', 'non-metal', 144], ['noble', 'khí hiếm', 'noble gas', 268]].forEach(function (k) {
+      s += '<rect x="' + k[3] + '" y="248" width="20" height="20" rx="3" fill="' + KIND_FILL[k[0]] + '" stroke="' + INK + '" stroke-width="2"/>' + T(k[3] + 28, 264, k[1], k[2], { size: 18, weight: 700, fill: INK, anchor: 'start' });
+    });
+    return s + '</svg>';
+  })();
+
   /* element chain */
-  var picOxy = pic(lab(200, 32, 'đều là oxygen', 'all of them are oxygen', TEAL, 20) +
+  var picOxy = pic(lab(200, 28, 'đều là oxygen', 'all of them are oxygen', TEAL, 20) +
     [[80, '8 n'], [200, '9 n'], [320, '10 n']].map(function (a) {
       return '<circle cx="' + a[0] + '" cy="104" r="44" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>' +
         T(a[0], 100, '8 p', '8 p', { size: 24, weight: 800, fill: RED }) + T(a[0], 128, a[1], a[1], { size: 19, weight: 700, fill: MUTED });
@@ -166,9 +153,9 @@
     lab(86, 184, 'trong không khí', 'in air', INK, 18) + lab(316, 184, 'trong nước', 'in water', INK, 18), 220);
   var picSet = pic('<ellipse cx="118" cy="112" rx="98" ry="84" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="3" stroke-dasharray="8 6"/>' +
     [[80, 70], [150, 66], [60, 130], [126, 120], [170, 160], [100, 172]].map(function (a) {
-      return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="19" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' + T(a[0], a[1] + 6, '8', '8', { size: 17, weight: 800, fill: RED });
+      return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="19" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' + T(a[0], a[1] + 6, '8', '8', { size: 18, weight: 800, fill: RED });
     }).join('') +
-    lab(310, 82, 'nguyên tố oxygen', 'the element oxygen', TEAL, 18) + T(310, 160, 'Z = 8', 'Z = 8', { size: 34, weight: 800, fill: INK }), 220);
+    lab(306, 82, 'nguyên tố oxygen', 'element: oxygen', TEAL, 18) + T(310, 160, 'Z = 8', 'Z = 8', { size: 34, weight: 800, fill: INK }), 220);
   var picTable118 = (function () {
     var C = 19, X0 = 29, Y0 = 34, s = '';
     function c(col, row, fill) { s += '<rect x="' + (X0 + (col - 1) * C) + '" y="' + (Y0 + (row - 1) * C) + '" width="' + (C - 3) + '" height="' + (C - 3) + '" rx="3" fill="' + (fill || '#e2e8f0') + '" stroke="#94a3b8" stroke-width="1"/>'; }
@@ -189,17 +176,17 @@
     }).join('') +
     lab(108, 146, '1 chữ', '1 letter', INK, 18) + lab(292, 146, '2 chữ', '2 letters', INK, 18) +
     lab(200, 200, 'chữ đầu luôn viết hoa', 'the first letter is always a capital', TEAL, 18), 230);
-  var picCo = pic(lab(78, 30, '1 nguyên tố', '1 element', INK, 17) + lab(284, 30, '2 nguyên tố', '2 elements', INK, 17) +
+  var picCo = pic(lab(78, 30, '1 nguyên tố', '1 element', INK, 18) + lab(284, 30, '2 nguyên tố', '2 elements', INK, 18) +
     '<rect x="30" y="64" width="96" height="76" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + two(78, 118, 'C', 'o', 42) +
     T(166, 118, '≠', '≠', { size: 40, weight: 800, fill: RED }) +
     tile(204, 64, 70, 76, 'C', '#fff', 0, 42) + tile(294, 64, 70, 76, 'O', '#fff', 0, 42) +
     T(78, 178, 'cobalt', 'cobalt', { size: 19, weight: 700, fill: INK }) + T(284, 178, 'carbon + oxygen', 'carbon + oxygen', { size: 19, weight: 700, fill: INK }), 210);
-  var picLatin = pic([[20, 'sodium', 'Na', 'natrium', 'sodium'], [145, 'potassium', 'K', 'kalium', 'potassium'], [270, 'sắt', 'Fe', 'ferrum', 'iron']].map(function (t) {
+  var picLatin = pic([[20, 'sodium', 'Na', 'natrium', 'sodium'], [145, 'potassium', 'K', 'kalium', 'potassium'], [270, 'bạc', 'Ag', 'argentum', 'silver']].map(function (t) {
       return '<rect x="' + t[0] + '" y="20" width="110" height="140" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
-        T(t[0] + 55, 40, t[1], t[4], { size: 18, weight: 700, fill: MUTED }) + T(t[0] + 55, 102, t[2], t[2], { size: 44, weight: 900, fill: INK }) +
+        T(t[0] + 55, 40, t[1], t[4], { size: 18, weight: 700, fill: MUTED }) + T(t[0] + 55, 107, t[2], t[2], { size: 44, weight: 900, fill: INK }) +
         '<text x="' + (t[0] + 55) + '" y="142" text-anchor="middle" font-size="18" font-style="italic" font-weight="700" fill="' + TEAL + '">' + t[3] + '</text>';
-    }).join('') + lab(200, 196, 'kí hiệu lấy từ tên Latin', 'the symbol comes from the Latin name', TEAL, 17), 226);
-  var picOldName = pic(lab(70, 30, 'tên Latin', 'Latin name', TEAL, 17) + lab(200, 30, 'kí hiệu', 'symbol', INK, 17) + lab(326, 30, 'tên cũ', 'old name', MUTED, 17) +
+    }).join('') + lab(200, 196, 'kí hiệu lấy từ tên Latin', 'the symbol comes from the Latin name', TEAL, 18), 226);
+  var picOldName = pic(lab(70, 30, 'tên Latin', 'Latin name', TEAL, 18) + lab(200, 30, 'kí hiệu', 'symbol', INK, 18) + lab(326, 30, 'tên cũ', 'old name', MUTED, 18) +
     [[96, 'natrium', 'Na', 'natri'], [166, 'kalium', 'K', 'kali']].map(function (t) {
       return '<text x="70" y="' + (t[0] + 7) + '" text-anchor="middle" font-size="20" font-style="italic" font-weight="700" fill="' + TEAL + '">' + t[1] + '</text>' +
         arrow(118, t[0], 164, t[0], MUTED, 3) + tile(172, t[0] - 26, 56, 52, t[2], '#fff', 0, 28) + arrow(236, t[0], 280, t[0], MUTED, 3) +
@@ -207,63 +194,71 @@
     }).join(''), 206);
 
   /* table chain */
-  var picRowZ = pic(lab(200, 32, 'số proton tăng dần →', 'proton number goes up →', TEAL, 18) +
+  var picRowZ = pic(lab(200, 28, 'số proton tăng dần →', 'proton number goes up →', TEAL, 18) +
     ['H', 'He', 'Li', 'Be', 'B'].map(function (sym, i) { return tile(24 + i * 74, 60, 56, 66, sym, '#fff', i + 1, 26) + (i < 4 ? arrow(82 + i * 74, 93, 96 + i * 74, 93, MUTED, 3) : ''); }).join('') +
-    lab(200, 168, 'mỗi ô sau: +1 proton, +1 electron', 'each next cell: +1 proton, +1 electron', INK, 17), 206);
+    lab(200, 168, 'mỗi ô sau: +1 proton, +1 electron', 'each next cell: +1 proton, +1 electron', INK, 18), 206);
   var picNewShell = pic(atom(100, 104, 10, 26, 22) + arrow(170, 104, 196, 104, MUTED, 4) + lab(183, 86, '+1', '+1', MUTED, 18) + atom(286, 104, 11, 26, 22, AMBER) +
-    T(100, 204, 'neon: 2, 8', 'neon: 2, 8', { size: 17, weight: 700, fill: INK }) + T(286, 204, 'sodium: 2, 8, 1', 'sodium: 2, 8, 1', { size: 17, weight: 700, fill: INK }) +
+    T(100, 204, 'neon: 2, 8', 'neon: 2, 8', { size: 18, weight: 700, fill: INK }) + T(286, 204, 'sodium: 2, 8, 1', 'sodium: 2, 8, 1', { size: 18, weight: 700, fill: INK }) +
     lab(200, 234, 'lớp mới → hàng mới', 'new shell → new row', AMBER, 19), 262);
   var picPeriod3 = pic([11, 12, 13].map(function (z, i) { return atom(75 + i * 125, 96, z, 22, 15) + T(75 + i * 125, 176, FIRST[z - 1], FIRST[z - 1], { size: 22, weight: 800, fill: INK }); }).join('') +
-    lab(200, 212, 'chu kì 3 = 3 lớp electron', 'period 3 = 3 shells', AMBER, 19), 240);
+    lab(200, 212, 'chu kì 3 = 3 lớp electron', 'period 3 = 3 shells', AMBER, 19), 244);
   var picGroup1 = pic([[3, 58], [11, 168], [19, 310]].map(function (a) { return atom(a[1], 96, a[0], 18, 14, AMBER, '') + T(a[1], 184, FIRST[a[0] - 1], FIRST[a[0] - 1], { size: 22, weight: 800, fill: INK }); }).join('') +
     lab(200, 218, 'nhóm IA: 1 electron ngoài cùng', 'group IA: 1 outer electron', PURPLE, 18), 246);
 
   /* behaviour chain */
   var picTouch = pic(lab(200, 30, 'lớp ngoài cùng chạm nhau', 'the outer shells meet', AMBER, 18) +
     atom(144, 122, 11, 22, 18, AMBER, '+') + atom(254, 122, 17, 22, 18, AMBER, '+') +
-    lab(200, 222, 'lớp trong, hạt nhân: nằm sâu', 'inner shells, nucleus: tucked away', MUTED, 17), 250);
+    lab(200, 222, 'lớp trong, hạt nhân: nằm sâu', 'inner shells, nucleus: tucked away', MUTED, 18), 250);
   function fizz(cx, y, n) { var s = ''; for (var i = 0; i < n; i++) s += '<circle cx="' + (cx - 30 + (i * 17) % 60) + '" cy="' + (y - (i * 11) % 26) + '" r="' + (3 + i % 3) + '" fill="#fff" stroke="' + BLUE + '" stroke-width="1.5"/>'; return s; }
   var picNaK = pic(atom(100, 92, 11, 22, 17, AMBER) + atom(290, 92, 19, 20, 16, AMBER) +
     lab(100, 186, 'sodium: 1', 'sodium: 1', INK, 18) + lab(290, 186, 'potassium: 1', 'potassium: 1', INK, 18) +
-    lab(200, 222, 'cả hai phản ứng mạnh với nước', 'both react strongly with water', TEAL, 17), 248);
-  var picNaMg = pic(atom(100, 96, 11, 22, 18, AMBER) + atom(300, 96, 12, 22, 18, AMBER) +
-    lab(100, 186, 'sodium: 1 → mạnh', 'sodium: 1 → strong', INK, 18) + lab(300, 186, 'magnesium: 2 → chậm', 'magnesium: 2 → slow', INK, 18) +
-    lab(200, 32, 'với nước lạnh', 'in cold water', TEAL, 17), 222);
+    lab(200, 222, 'cả hai phản ứng mạnh với nước', 'both react strongly with water', TEAL, 18), 252);
+  var picNaMg = pic(lab(200, 24, 'với nước lạnh', 'in cold water', TEAL, 18) + atom(100, 118, 11, 22, 18, AMBER) + atom(300, 118, 12, 22, 18, AMBER) +
+    lab(100, 202, 'sodium', 'sodium', INK, 18) + lab(300, 202, 'magnesium', 'magnesium', INK, 18) +
+    lab(100, 226, '1 → mạnh', '1 → strong', AMBER, 18) + lab(300, 226, '2 → rất chậm', '2 → very slow', AMBER, 18), 256);
   var picNoble = pic(atom(100, 100, 10, 26, 22, PURPLE) + atom(290, 100, 18, 22, 18, PURPLE) +
     T(100, 192, 'neon: 2, 8', 'neon: 2, 8', { size: 18, weight: 700, fill: INK }) + T(290, 192, 'argon: 2, 8, 8', 'argon: 2, 8, 8', { size: 18, weight: 700, fill: INK }) +
-    lab(200, 226, 'đầy 8: rất bền, gần như không phản ứng', 'full 8: very stable, hardly reacts', PURPLE, 17), 252);
+    lab(200, 226, 'đầy 8: rất bền, gần như không phản ứng', 'full 8: very stable, hardly reacts', PURPLE, 18), 256);
 
   /* key-point pictures */
-  var picArK = pic(tile(60, 40, 100, 100, 'Ar', KIND_FILL.noble, 18, 36) + T(110, 128, '40', '40', { size: 17, weight: 700, fill: INK }) +
-    tile(240, 40, 100, 100, 'K', KIND_FILL.metal, 19, 36) + T(290, 128, '39', '39', { size: 17, weight: 700, fill: INK }) +
+  var picArK = pic(tile(60, 40, 100, 100, 'Ar', KIND_FILL.noble, 18, 36) + T(110, 128, '40', '40', { size: 18, weight: 700, fill: INK }) +
+    tile(240, 40, 100, 100, 'K', KIND_FILL.metal, 19, 36) + T(290, 128, '39', '39', { size: 18, weight: 700, fill: INK }) +
     arrow(170, 90, 230, 90, MUTED, 4) +
-    lab(200, 178, 'Z: 18 → 19 ✓ (thứ tự đúng)', 'Z: 18 → 19 ✓ (the real order)', '#15803d', 17) + lab(200, 224, 'khối lượng: 40 > 39', 'mass: 40 > 39', RED, 17), 250);
+    lab(200, 178, 'Z: 18 → 19 ✓ (thứ tự đúng)', 'Z: 18 → 19 ✓ (the real order)', '#15803d', 18) + lab(200, 224, 'khối lượng: 40 > 39', 'mass: 40 > 39', RED, 18), 250);
   var picRowCol = pic(grid20(24, 20, 38, function (z) { var p = posOf(z); return p[1] === 2 ? '#fde68a' : p[0] === 0 ? '#e9d5ff' : '#fff'; }) +
     '<rect x="20" y="92" width="306" height="40" rx="8" fill="none" stroke="' + AMBER + '" stroke-width="3.5"/>' +
     '<rect x="20" y="16" width="42" height="154" rx="8" fill="none" stroke="' + PURPLE + '" stroke-width="3.5"/>' +
     lab(364, 110, 'chu kì', 'period', AMBER, 18) + lab(356, 156, '= số lớp', '= shells', AMBER, 18) +
-    lab(42, 196, 'nhóm', 'group', PURPLE, 18) + lab(200, 196, '= số electron ngoài cùng', '= outer electrons', PURPLE, 17), 230);
+    lab(42, 196, 'nhóm', 'group', PURPLE, 18) + lab(200, 196, '= số electron ngoài cùng', '= outer electrons', PURPLE, 18), 230);
   var picKinds = pic(grid20(14, 24, 32, function (z) { return KIND_FILL[KIND[z - 1]]; }) +
     [['metal', 'kim loại', 'metal', 46], ['nonmetal', 'phi kim', 'non-metal', 104], ['noble', 'khí hiếm', 'noble gas', 162]].map(function (k) {
-      return '<rect x="284" y="' + (k[3] - 15) + '" width="20" height="20" rx="3" fill="' + KIND_FILL[k[0]] + '" stroke="' + INK + '" stroke-width="2"/>' + T(312, k[3], k[1], k[2], { size: 17, weight: 700, fill: INK, anchor: 'start' });
+      return '<rect x="274" y="' + (k[3] - 15) + '" width="20" height="20" rx="3" fill="' + KIND_FILL[k[0]] + '" stroke="' + INK + '" stroke-width="2"/>' + T(301, k[3], k[1], k[2], { size: 18, weight: 700, fill: INK, anchor: 'start' });
     }).join(''), 200);
 
   /* summary map */
   var mapPic = (function () {
-    function boxAt(x, y, inner, vi, en) {
-      return '<rect x="' + x + '" y="' + y + '" width="300" height="170" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' + inner + lab(x + 150, y + 140, vi, en, INK, 20);
+    var s = '<svg viewBox="0 0 400 632" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="632" rx="16" fill="#f8fafc"/>' +
+      '<path d="M16,44 V562 M16,160 H28 M16,294 H28 M16,428 H28 M16,562 H28" fill="none" stroke="' + GREY + '" stroke-width="4"/>' +
+      '<rect x="12" y="12" width="376" height="68" rx="16" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
+      T(200, 40, 'BẢNG TUẦN HOÀN: Z tăng dần', 'PERIODIC TABLE: Z goes up', { size: 20, weight: 800, fill: '#134e4a' });
+    function frame(i, inner, vi, en) {
+      var y = 98 + i * 134;
+      s += '<rect x="28" y="' + y + '" width="360" height="124" rx="16" fill="#fff" stroke="' + GREY + '" stroke-width="3"/>' + inner(y + 62) + T(298, y + 36, vi, en, { size: 18, weight: 700, fill: INK });
     }
-    var s = '<svg viewBox="0 0 760 482" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="482" rx="12" fill="#f8fafc"/>' +
-      '<g stroke="#94a3b8" stroke-width="4"><path d="M164,184 V196 M596,184 V196 M164,284 V298 M596,284 V298"/></g>';
-    s += boxAt(14, 14, '<ellipse cx="120" cy="70" rx="80" ry="48" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
-      [[84, 56], [126, 50], [164, 70], [104, 92], [146, 96]].map(function (a) { return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="16" fill="#fee2e2" stroke="' + RED + '" stroke-width="2"/>' + T(a[0], a[1] + 6, '8', '8', { size: 18, weight: 800, fill: RED }); }).join('') +
-      tile(220, 36, 64, 64, 'O', '#fff', 0, 34), 'Nguyên tố: cùng số proton', 'Element: same proton number');
-    s += boxAt(446, 14, tile(546, 22, 100, 100, 'Mg', KIND_FILL.metal, 12, 34) + T(596, 114, '24', '24', { size: 18, weight: 700, fill: INK }),
-      'Ô: Z, kí hiệu, khối lượng', 'Cell: Z, symbol, mass');
-    s += boxAt(14, 298, [11, 12, 13].map(function (z, i) { return atom(74 + i * 90, 350, z, 14, 13, null, ''); }).join(''), 'Chu kì = số lớp electron', 'Period = number of shells');
-    s += boxAt(446, 298, atom(546, 350, 11, 14, 13, AMBER, '') + atom(666, 350, 19, 12, 11, AMBER, ''), 'Nhóm = electron ngoài cùng', 'Group = outer electrons');
-    s += '<rect x="150" y="196" width="460" height="88" rx="18" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
-      T(380, 236, 'BẢNG TUẦN HOÀN: Z tăng dần', 'PERIODIC TABLE: Z goes up', { size: 22, weight: 800, fill: '#134e4a' });
+    frame(0, function (c) {
+      return '<ellipse cx="90" cy="' + c + '" rx="54" ry="48" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+        [[72, -18], [108, -18], [72, 18], [108, 18]].map(function (a) { return '<circle cx="' + a[0] + '" cy="' + (c + a[1]) + '" r="15" fill="#fee2e2" stroke="' + RED + '" stroke-width="2"/>' + T(a[0], c + a[1] + 6, '8', '8', { size: 18, weight: 800, fill: RED }); }).join('') +
+        tile(154, c - 26, 52, 52, 'O', '#fff', 0, 32);
+    }, ['Nguyên tố:', 'cùng số proton'], ['Element: same', 'proton number']);
+    frame(1, function (c) {
+      return tile(76, c - 52, 88, 104, 'Mg', KIND_FILL.metal, 12, 32) + T(120, c + 42, '24', '24', { size: 18, weight: 700, fill: INK });
+    }, ['Ô: Z, kí hiệu,', 'khối lượng'], ['Cell: Z, symbol,', 'mass']);
+    frame(2, function (c) {
+      return [11, 12, 13].map(function (z, i) { return atom(66 + i * 60, c - 10, z, 11, 7.5, null, '').replace(/r="5"/g, 'r="3.5"') + T(66 + i * 60, c + 44, FIRST[z - 1], FIRST[z - 1], { size: 18, weight: 800, fill: INK }); }).join('');
+    }, ['Chu kì =', 'số lớp electron'], ['Period =', 'number of shells']);
+    frame(3, function (c) {
+      return [[11, 76], [19, 160]].map(function (a) { return atom(a[1], c - 12, a[0], 13, a[0] === 11 ? 9 : 8, AMBER, '').replace(/r="5"/g, 'r="4"') + T(a[1], c + 48, FIRST[a[0] - 1], FIRST[a[0] - 1], { size: 18, weight: 800, fill: INK }); }).join('');
+    }, ['Nhóm A =', 'số e ngoài cùng'], ['A-group =', 'outer electrons']);
     return s + '</svg>';
   })();
 
@@ -287,7 +282,7 @@
 
   KL.registerLesson({
     id: 'c7-elements',
-    version: 6,
+    version: 7,
     minutes: 40,
     summary: { vi: 'Vì sao sodium và potassium "tính nết" giống nhau, còn sodium với magnesium đứng sát nhau lại khác hẳn? Bí mật nằm ở lớp electron ngoài cùng.', en: 'Why do sodium and potassium behave alike, while neighbours sodium and magnesium do not? The secret is the outer electron shell.' },
 
@@ -372,8 +367,8 @@
               text: { vi: 'Mỗi nguyên tố có một **kí hiệu**: 1 hoặc 2 chữ cái, chữ đầu **viết hoa**, chữ sau viết thường. H, O, Ca, Cl.', en: 'Each element has a **symbol**: 1 or 2 letters, the first a **capital**, the second lower case. H, O, Ca, Cl.' } },
             { svg: picCo, alt: { vi: 'Co (một ô) là cobalt. CO (hai ô C và O) là carbon và oxygen đi cùng nhau.', en: 'Co (one tile) is cobalt. CO (two tiles, C and O) is carbon and oxygen together.' },
               text: { vi: 'Viết đúng hoa thường rất quan trọng: Co là nguyên tố cobalt, còn CO là hai nguyên tố carbon và oxygen đi cùng nhau.', en: 'Capitals matter: Co is the element cobalt, but CO is two elements, carbon and oxygen, together.' } },
-            { svg: picLatin, alt: { vi: 'Ba ô: sodium là Na (natrium), potassium là K (kalium), iron là Fe (ferrum).', en: 'Three tiles: sodium is Na (natrium), potassium is K (kalium), iron is Fe (ferrum).' },
-              text: { vi: 'Nhiều kí hiệu lấy từ **tên Latin** cổ: Na (natrium), K (kalium), Fe (ferrum), Cu (cuprum), Ag (argentum).', en: 'Many symbols come from old **Latin names**: Na (natrium), K (kalium), Fe (ferrum), Cu (cuprum), Ag (argentum).' } },
+            { svg: picLatin, alt: { vi: 'Ba ô: sodium là Na (natrium), potassium là K (kalium), bạc là Ag (argentum).', en: 'Three tiles: sodium is Na (natrium), potassium is K (kalium), silver is Ag (argentum).' },
+              text: { vi: 'Nhiều kí hiệu lấy từ **tên Latin** cổ: Na (natrium), K (kalium), Cu (cuprum), Ag (argentum).', en: 'Many symbols come from old **Latin names**: Na (natrium), K (kalium), Cu (cuprum), Ag (argentum).' } },
             { svg: picOldName, alt: { vi: 'Tên Latin natrium cho kí hiệu Na và tên cũ natri; kalium cho kí hiệu K và tên cũ kali.', en: 'The Latin name natrium gives the symbol Na and the old Vietnamese name natri; kalium gives K and kali.' },
               text: { vi: 'Kí hiệu không phải viết tắt tên Việt hay Anh. Tên cũ "natri", "kali" trong sách cũ cũng từ tên Latin ấy.', en: 'A symbol is not short for the Vietnamese or English name. The old names "natri" and "kali" in older books come from those Latin names too.' } }
           ] },
@@ -384,7 +379,7 @@
               { text: { vi: 'P', en: 'P' }, feedback: { vi: 'P là phosphorus. Nếu lấy chữ đầu tên tiếng Anh thì potassium và phosphorus trùng nhau, nên kí hiệu không thể chỉ là chữ đầu.', en: 'P is phosphorus. Taking the first English letter would make potassium and phosphorus clash, so symbols cannot just be first letters.' } },
               { text: { vi: 'Po', en: 'Po' }, feedback: { vi: 'Po là kí hiệu của một nguyên tố khác (polonium). Kí hiệu potassium lấy từ tên Latin kalium.', en: 'Po belongs to another element (polonium). Potassium\'s symbol comes from the Latin name kalium.' } }
             ],
-            explain: { vi: 'Nhiều kí hiệu lấy từ tên Latin: Na (natrium), K (kalium), Fe (ferrum), Cu (cuprum).', en: 'Many symbols come from Latin names: Na (natrium), K (kalium), Fe (ferrum), Cu (cuprum).' } } },
+            explain: { vi: 'Nhiều kí hiệu lấy từ tên Latin: Na (natrium), K (kalium), Cu (cuprum).', en: 'Many symbols come from Latin names: Na (natrium), K (kalium), Cu (cuprum).' } } },
           { type: 'chain', title: { vi: 'Bảng tuần hoàn xếp theo quy luật nào?', en: 'What rule lays out the periodic table?' }, items: [
             { svg: picRowZ, alt: { vi: 'Các ô H 1, He 2, Li 3, Be 4, B 5 nối nhau bằng mũi tên: mỗi ô sau thêm 1 proton và 1 electron.', en: 'Cells H 1, He 2, Li 3, Be 4, B 5 joined by arrows: each next cell has one more proton and one more electron.' },
               text: { vi: 'Xếp theo **số proton tăng dần**: H (1), He (2)... Mỗi nguyên tố sau thêm 1 proton và 1 electron (nguyên tử trung hoà).', en: 'Line the elements up by **increasing proton number**: H (1), He (2)... Each next one has one more proton and one more electron (neutral atom).' } },
@@ -396,7 +391,7 @@
               text: { vi: 'Mỗi cột là các nguyên tố **cùng số electron lớp ngoài cùng**. Cột là **nhóm**: số nhóm A = số electron ngoài cùng.', en: 'Each column holds elements with **the same number of outer electrons**. A column is a **group**: A-group number = outer electrons.' } }
           ] },
           { type: 'figure', svg: figPattern,
-            alt: { vi: 'Biểu đồ cột: số electron lớp ngoài cùng của 20 nguyên tố đầu. Tăng từ 1 đến 2 (H, He), rồi từ 1 đến 8 (Li đến Ne), rồi 1 đến 8 (Na đến Ar), rồi 1, 2 (K, Ca). Khí hiếm tô tím.', en: 'Bar chart: outer electrons of the first 20 elements. They rise 1 to 2 (H, He), then 1 to 8 (Li to Ne), then 1 to 8 (Na to Ar), then 1, 2 (K, Ca). Noble gases in purple.' },
+            alt: { vi: 'Biểu đồ cột hai hàng: số electron lớp ngoài cùng của 20 nguyên tố đầu. Tăng từ 1 đến 2 (H, He), rồi từ 1 đến 8 (Li đến Ne), rồi 1 đến 8 (Na đến Ar), rồi 1, 2 (K, Ca). Khí hiếm tô tím.', en: 'Bar chart in two rows: outer electrons of the first 20 elements. They rise 1 to 2 (H, He), then 1 to 8 (Li to Ne), then 1 to 8 (Na to Ar), then 1, 2 (K, Ca). Noble gases in purple.' },
             caption: { vi: 'Quy luật lặp lại theo chu kì, nên mới có tên "bảng tuần hoàn".', en: 'The pattern repeats period after period: that is where the name "periodic table" comes from.' } },
           { type: 'chain', title: { vi: 'Vì sao cùng nhóm thì "tính nết" giống nhau?', en: 'Why do elements in one group behave alike?' }, items: [
             { svg: picTouch, alt: { vi: 'Hai nguyên tử đứng sát nhau: chỉ hai lớp ngoài cùng (tô cam) chạm vào nhau; lớp trong và hạt nhân nằm sâu bên trong.', en: 'Two atoms side by side: only their outer shells (orange) meet; the inner shells and nuclei stay deep inside.' },
@@ -412,9 +407,9 @@
           { type: 'callout', kind: 'myth', text: { vi: '**"Bảng tuần hoàn xếp theo khối lượng."** Không. Argon (Z = 18, khoảng 40 amu) nặng hơn potassium (Z = 19, khoảng 39 amu) mà vẫn đứng trước. Xếp theo khối lượng thì argon rơi vào cột kim loại, potassium vào cột khí hiếm.', en: '**"The table is ordered by mass."** No. Argon (Z = 18, about 40 amu) is heavier than potassium (Z = 19, about 39 amu) yet comes first. Ordered by mass, argon would land in a metal column and potassium among the noble gases.' } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Cùng chu kì (cùng hàng) thì tính chất giống nhau."** Ngược lại: dọc một hàng, tính chất đổi nhiều nhất. Chu kì 3: sodium là kim loại mềm phản ứng mạnh với nước, chlorine là khí độc vàng lục, argon gần như không phản ứng.', en: '**"Elements in the same period (row) behave alike."** The opposite: along a row the properties change the most. Period 3: sodium is a soft metal that reacts with water, chlorine is a poisonous yellow-green gas, argon hardly reacts.' } },
           { type: 'callout', kind: 'tip', text: { vi: 'Hai trường hợp đặc biệt. **Helium** có 2 electron nhưng lớp duy nhất đã đầy, rất bền như khí hiếm, nên ở nhóm **VIIIA**, không phải IIA. **Hydrogen** (1 electron) ở nhóm IA nhưng là chất khí, **phi kim**, không phải kim loại.', en: 'Two special cases. **Helium** has 2 electrons, but its only shell is full and very stable like the noble gases, so it is in group **VIIIA**, not IIA. **Hydrogen** (1 electron) is in group IA but it is a gas, a **non-metal**, not a metal.' } },
-          { type: 'figure', svg: figFull,
-            alt: { vi: 'Bảng tuần hoàn đầy đủ 118 nguyên tố. 20 nguyên tố đầu được tô màu: kim loại ở bên trái, phi kim ở phía trên bên phải, khí hiếm ở cột cuối cùng.', en: 'The full periodic table of 118 elements. The first 20 are coloured: metals on the left, non-metals at the upper right, noble gases in the last column.' },
-            caption: { vi: 'Kim loại chiếm phần lớn bảng, ở bên trái và giữa. Phi kim ở góc trên bên phải, còn khí hiếm ở cột cuối. Boron và silicon có vài tính chất nửa kim loại nửa phi kim, nhưng ở bảng rút gọn này, chúng được tô màu như phi kim.', en: 'Metals fill most of the table, on the left and in the middle; non-metals sit at the upper right; noble gases in the last column. Boron and silicon have some properties between metals and non-metals; in this simplified table they are coloured as non-metals.' } },
+          { type: 'figure', svg: figFirst20,
+            alt: { vi: 'Bảng 20 nguyên tố đầu, có số nhóm và số chu kì, tô theo loại: kim loại ở bên trái, phi kim ở phía trên bên phải và ô hydrogen, khí hiếm ở cột cuối cùng.', en: 'The first 20 elements with group and period numbers, coloured by kind: metals on the left, non-metals at the upper right plus hydrogen, noble gases in the last column.' },
+            caption: { vi: '20 nguyên tố đầu: hàng trên ghi nhóm, bên trái ghi chu kì. Trong bảng đầy đủ 118 nguyên tố, kim loại chiếm phần lớn, ở bên trái và giữa. Phi kim ở góc trên bên phải, còn khí hiếm ở cột cuối. Boron và silicon có vài tính chất nửa kim loại nửa phi kim, nhưng ở bảng rút gọn này, chúng được tô màu như phi kim.', en: 'The first 20 elements: groups along the top, periods down the left. In the full table of 118, metals fill most of the space, on the left and in the middle; non-metals sit at the upper right; noble gases in the last column. Boron and silicon have some properties between metals and non-metals; in this simplified table they are coloured as non-metals.' } },
           { type: 'check', question: { id: 'c-place', type: 'mcq',
             prompt: { vi: 'Nguyên tử của một nguyên tố có các lớp electron 2, 8, 6. Nó nằm ở đâu trong bảng tuần hoàn?', en: 'An element\'s atom has shells 2, 8, 6. Where is it in the periodic table?' },
             options: [
@@ -429,12 +424,12 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: mapPic,
-          alt: { vi: 'Sơ đồ: bảng tuần hoàn ở giữa, xếp theo Z (số proton) tăng dần. Bốn nhánh: nguyên tố là các nguyên tử cùng số proton (ví dụ oxygen, kí hiệu O); ô nguyên tố ghi số hiệu, kí hiệu, khối lượng (ví dụ Mg: 12, 24); chu kì bằng số lớp electron (Na, Mg, Al có 3 lớp); nhóm bằng số electron lớp ngoài cùng (Na và K có 1).', en: 'Map: the periodic table in the middle, ordered by increasing Z (proton number). Four branches: an element is all atoms with the same proton number (for example oxygen, symbol O); a cell gives atomic number, symbol and mass (for example Mg: 12, 24); the period equals the number of shells (Na, Mg, Al have 3); the group equals the outer electrons (Na and K have 1).' },
+          alt: { vi: 'Sơ đồ: bảng tuần hoàn ở trên cùng, xếp theo Z (số proton) tăng dần. Bốn nhánh: nguyên tố là các nguyên tử cùng số proton (ví dụ oxygen, kí hiệu O); ô nguyên tố ghi số hiệu, kí hiệu, khối lượng (ví dụ Mg: 12, 24); chu kì bằng số lớp electron (Na, Mg, Al có 3 lớp); nhóm bằng số electron lớp ngoài cùng (Na và K có 1).', en: 'Map: the periodic table at the top, ordered by increasing Z (proton number). Four branches: an element is all atoms with the same proton number (for example oxygen, symbol O); a cell gives atomic number, symbol and mass (for example Mg: 12, 24); the period equals the number of shells (Na, Mg, Al have 3); the group equals the outer electrons (Na and K have 1).' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: picSet, alt: { vi: 'Các nguyên tử cùng 8 proton: nguyên tố oxygen, Z = 8.', en: 'Atoms that all have 8 protons: the element oxygen, Z = 8.' },
             text: { vi: 'Nguyên tố: các nguyên tử cùng số proton (số hiệu Z).', en: 'An element: all atoms with the same proton number (atomic number Z).' } },
-          { svg: picLatin, alt: { vi: 'Na từ natrium, K từ kalium, Fe từ ferrum.', en: 'Na from natrium, K from kalium, Fe from ferrum.' },
+          { svg: picLatin, alt: { vi: 'Na từ natrium, K từ kalium, Ag từ argentum.', en: 'Na from natrium, K from kalium, Ag from argentum.' },
             text: { vi: 'Kí hiệu 1–2 chữ, chữ đầu viết hoa; nhiều kí hiệu từ tên Latin.', en: 'A symbol has 1-2 letters, the first a capital; many come from Latin names.' } },
           { svg: picArK, alt: { vi: 'Argon (Z = 18, 40 amu) đứng trước potassium (Z = 19, 39 amu): xếp theo Z, không theo khối lượng.', en: 'Argon (Z = 18, 40 amu) comes before potassium (Z = 19, 39 amu): ordered by Z, not by mass.' },
             text: { vi: 'Bảng xếp theo số proton tăng dần, không theo khối lượng.', en: 'The table is ordered by increasing proton number, not by mass.' } },
@@ -455,10 +450,10 @@
       practice: {
         questions: [
           { id: 'p-mass-order', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Bình nói: "Bảng tuần hoàn xếp nguyên tố theo khối lượng, nên nguyên tố sau bao giờ cũng nặng hơn nguyên tố trước." Bằng chứng nào cho thấy Bình sai?', en: 'Binh says: "The periodic table orders elements by mass: each element is always heavier than the one before." What evidence shows Binh is wrong?' },
+            prompt: { vi: 'Bình nói: "Bảng tuần hoàn xếp nguyên tố theo khối lượng, nên nguyên tố sau bao giờ cũng nặng hơn nguyên tố trước." Bằng chứng nào cho thấy Bình sai? (Khối lượng đã cho sẵn, con không cần nhớ.)', en: 'Binh says: "The periodic table orders elements by mass: each element is always heavier than the one before." What evidence shows Binh is wrong? (The masses are given; you do not need to memorise them.)' },
             options: [
-              { text: { vi: 'Argon (khoảng 40 amu) đứng trước potassium (khoảng 39 amu)', en: 'Argon (about 40 amu) comes before potassium (about 39 amu)' }, correct: true, feedback: { vi: 'Argon nặng hơn mà vẫn đứng trước, vì argon có 18 proton còn potassium có 19. Bảng xếp theo số proton.', en: 'Argon is heavier yet comes first, because argon has 18 protons and potassium 19. The table follows the proton number.' } },
-              { text: { vi: 'Hydrogen là nguyên tố nhẹ nhất và đứng đầu bảng', en: 'Hydrogen is the lightest element and comes first' }, feedback: { vi: 'Điều này đúng nhưng lại hợp với ý của Bình, nên không chứng minh Bình sai. Cần một cặp mà nặng hơn vẫn đứng trước.', en: 'True, but it fits Binh\'s idea, so it does not prove him wrong. You need a pair where the heavier one comes first.' } },
+              { text: { vi: 'Tellurium (128 amu) đứng trước iodine (127 amu)', en: 'Tellurium (128 amu) sits before iodine (127 amu)' }, correct: true, feedback: { vi: 'Đúng. Tellurium nặng hơn mà vẫn đứng trước, vì có 52 proton còn iodine có 53.', en: 'Right. Tellurium is heavier yet comes first, because it has 52 protons and iodine 53.' } },
+              { text: { vi: 'Hydrogen là nguyên tố nhẹ nhất, đứng đầu bảng', en: 'Hydrogen is the lightest element and sits first' }, feedback: { vi: 'Điều này đúng nhưng lại hợp với ý của Bình, nên không chứng minh Bình sai. Cần một cặp mà nặng hơn vẫn đứng trước.', en: 'True, but it fits Binh\'s idea, so it does not prove him wrong. You need a pair where the heavier one comes first.' } },
               { text: { vi: 'Magnesium (24 amu) đứng sau sodium (23 amu)', en: 'Magnesium (24 amu) comes after sodium (23 amu)' }, feedback: { vi: 'Ở cặp này khối lượng tăng theo đúng thứ tự, nên nó không bác bỏ được Bình. Một ví dụ chứng minh Bình sai thì phải đi ngược với ý của Bình.', en: 'Here the mass does go up in order, so it cannot disprove Binh. A counter-example must go against his claim.' } }
             ],
             explain: { vi: 'Thường thì số proton tăng thì khối lượng cũng tăng, nhưng không phải lúc nào cũng vậy. Quy tắc thật là xếp theo số proton.', en: 'Usually more protons also means more mass, but not always. The real rule is ordering by proton number.' } },
@@ -491,15 +486,15 @@
             explain: { vi: 'Kí hiệu hoá học là ngôn ngữ chung của thế giới, và nhiều kí hiệu lấy từ tên Latin.', en: 'Chemical symbols are a worldwide language; many come from Latin names.' } },
 
           { id: 'p-count', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một nguyên tố ở chu kì 3, nhóm VA. Nguyên tử trung hoà của nó có bao nhiêu electron?', en: 'An element is in period 3, group VA. How many electrons does its neutral atom have?' },
-            answer: 15, tolerance: 0,
+            prompt: { vi: 'Một nguyên tố nằm ở chu kì 4, nhóm IIA. Hỏi vỏ nguyên tử trung hoà của nó có tổng cộng mấy electron?', en: 'An element sits in period 4, group IIA. How many electrons in total are in its neutral atom?' },
+            answer: 20, tolerance: 0,
             commonErrors: [
-              { value: 8, feedback: { vi: 'Con đã cộng số chu kì với số nhóm (3 + 5). Hãy vẽ các lớp ra: có 3 lớp, lớp ngoài cùng có 5, các lớp trong đã đầy.', en: 'You added the period and group numbers (3 + 5). Draw the shells instead: 3 shells, 5 in the outer one, inner shells full.' } },
-              { value: 5, feedback: { vi: '5 chỉ là số electron lớp ngoài cùng. Hai lớp bên trong còn có 2 và 8 electron nữa.', en: '5 is only the outer electrons. The two inner shells hold another 2 and 8.' } },
-              { value: 13, feedback: { vi: 'Lớp ngoài cùng có 5 electron (nhóm VA) chứ không phải 3. Chu kì 3 cho biết có 3 lớp.', en: 'The outer shell has 5 electrons (group VA), not 3. Period 3 tells you there are 3 shells.' } }
+              { value: 6, feedback: { vi: 'Con đã cộng số chu kì với số nhóm (4 + 2). Hãy xếp các lớp ra: có 4 lớp, lớp ngoài cùng có 2, ba lớp trong lần lượt là 2, 8, 8.', en: 'You added the period and group numbers (4 + 2). List the shells instead: 4 shells, 2 in the outer one, and 2, 8, 8 inside.' } },
+              { value: 2, feedback: { vi: '2 chỉ là số electron lớp ngoài cùng. Ba lớp bên trong còn chứa 2, 8 và 8 electron nữa.', en: '2 is only the outer shell. The three inner shells hold 2, 8 and 8 more electrons.' } },
+              { value: 12, feedback: { vi: 'Con mới tính 3 lớp (2 + 8 + 2 = 12). Chu kì 4 có tới 4 lớp electron: 2, 8, 8, 2.', en: 'That only counts 3 shells (2 + 8 + 2 = 12). Period 4 has 4 shells: 2, 8, 8, 2.' } }
             ],
-            wrongFeedback: { vi: 'Chu kì 3: có 3 lớp. Nhóm VA: lớp ngoài cùng có 5. Hai lớp trong đã đầy chứa bao nhiêu?', en: 'Period 3: three shells. Group VA: 5 in the outer shell. How many do the two full inner shells hold?' },
-            explain: { vi: '2 + 8 + 5 = 15 electron, tức là 15 proton, và đó là phosphorus.', en: '2 + 8 + 5 = 15 electrons, so 15 protons: it is phosphorus.' } },
+            wrongFeedback: { vi: 'Chu kì 4: có 4 lớp (2, 8, 8 và lớp ngoài cùng). Nhóm IIA: lớp ngoài cùng có 2 electron. Cộng cả 4 lớp lại nhé.', en: 'Period 4: four shells (2, 8, 8 and the outer shell). Group IIA: 2 outer electrons. Add all four shells.' },
+            explain: { vi: '2 + 8 + 8 + 2 = 20 electron, tức 20 proton: đó là calcium (Ca).', en: '2 + 8 + 8 + 2 = 20 electrons, so 20 protons: it is calcium (Ca).' } },
 
           { id: 'p-same-element', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Nguyên tử A có 17 proton, 18 neutron. Nguyên tử B có 17 proton, 20 neutron. A và B có thuộc cùng một nguyên tố không?', en: 'Atom A has 17 protons and 18 neutrons. Atom B has 17 protons and 20 neutrons. Do A and B belong to the same element?' },
@@ -522,19 +517,19 @@
             explain: { vi: 'Số proton đặc trưng cho nguyên tố hoá học. Thêm 1 proton (và 1 electron) vào Mg (12 proton) cho nguyên tử trung hoà 13 proton, tức aluminium (Al).', en: 'Proton count identifies a chemical element. Adding 1 proton (and 1 electron) to Mg (12 protons) produces a neutral atom with 13 protons, aluminium (Al).' } },
 
           { id: 'p-kinds', type: 'classify', kind: 'connect',
-            prompt: { vi: 'Xếp mỗi nguyên tố vào đúng loại.', en: 'Put each element in the right category.' },
+            prompt: { vi: 'Chỉ biết vị trí trong bảng, con xếp mỗi nguyên tố vào đúng loại.', en: 'Knowing only its position in the table, sort each element into the right kind.' },
             buckets: [ { id: 'metal', label: { vi: 'Kim loại', en: 'Metal' } }, { id: 'nonmetal', label: { vi: 'Phi kim', en: 'Non-metal' } }, { id: 'noble', label: { vi: 'Khí hiếm', en: 'Noble gas' } } ],
             items: [
-              { text: { vi: 'Sodium (Na)', en: 'Sodium (Na)' }, bucket: 'metal', feedback: { vi: 'Nhóm IA, bên trái bảng. Đây là kim loại mềm, phản ứng mạnh.', en: 'Group IA, left of the table: a soft, reactive metal.' } },
-              { text: { vi: 'Aluminium (Al)', en: 'Aluminium (Al)' }, bucket: 'metal', feedback: { vi: 'Nhôm dùng làm nồi, lon nước vì là kim loại dẫn nhiệt tốt.', en: 'Pots and drink cans: a metal that conducts heat well.' } },
-              { text: { vi: 'Calcium (Ca)', en: 'Calcium (Ca)' }, bucket: 'metal', feedback: { vi: 'Nhóm IIA, bên trái bảng nên là kim loại. Calcium trong xương không ở dạng kim loại mà nằm trong hợp chất.', en: 'Group IIA, on the left: a metal. The calcium in bones is not metal; it is inside compounds.' } },
-              { text: { vi: 'Hydrogen (H)', en: 'Hydrogen (H)' }, bucket: 'nonmetal', feedback: { vi: 'Ở nhóm IA cùng các kim loại, nhưng hydrogen là chất khí, một phi kim.', en: 'It shares group IA with metals, but hydrogen is a gas, a non-metal.' } },
-              { text: { vi: 'Sulfur (S)', en: 'Sulfur (S)' }, bucket: 'nonmetal', feedback: { vi: 'Ở phía trên bên phải bảng. Sulfur là phi kim màu vàng, giòn, không dẫn điện.', en: 'Upper right of the table: a yellow, brittle non-metal that does not conduct electricity.' } },
-              { text: { vi: 'Chlorine (Cl)', en: 'Chlorine (Cl)' }, bucket: 'nonmetal', feedback: { vi: 'Nhóm VIIA. Chlorine là phi kim, ở dạng khí màu vàng lục.', en: 'Group VIIA: a non-metal, a yellow-green gas.' } },
-              { text: { vi: 'Helium (He)', en: 'Helium (He)' }, bucket: 'noble', feedback: { vi: 'Lớp duy nhất đầy 2 electron nên ở nhóm VIIIA cùng các khí hiếm.', en: 'Its only shell is full with 2 electrons, so it is in group VIIIA with the noble gases.' } },
-              { text: { vi: 'Argon (Ar)', en: 'Argon (Ar)' }, bucket: 'noble', feedback: { vi: 'Lớp ngoài cùng đầy 8 electron nên argon là khí hiếm, gần như không phản ứng.', en: 'Full outer shell of 8: a noble gas that hardly reacts.' } }
+              { text: { vi: 'Chu kì 2, nhóm IA', en: 'Period 2, group IA' }, bucket: 'metal', feedback: { vi: 'Cột đầu bên trái, trừ hydrogen, là kim loại.', en: 'The far-left column, except hydrogen, is metal.' } },
+              { text: { vi: 'Chu kì 3, nhóm IA', en: 'Period 3, group IA' }, bucket: 'metal', feedback: { vi: 'Bên trái bảng, dưới hydrogen: kim loại.', en: 'On the left, below hydrogen: a metal.' } },
+              { text: { vi: 'Chu kì 2, nhóm IIA', en: 'Period 2, group IIA' }, bucket: 'metal', feedback: { vi: 'Cột thứ hai từ trái là kim loại.', en: 'The second column from the left is metal.' } },
+              { text: { vi: 'Chu kì 1, nhóm IA', en: 'Period 1, group IA' }, bucket: 'nonmetal', feedback: { vi: 'Đây là hydrogen: ở nhóm IA nhưng là phi kim.', en: 'This is hydrogen: in group IA but a non-metal.' } },
+              { text: { vi: 'Chu kì 2, nhóm VA', en: 'Period 2, group VA' }, bucket: 'nonmetal', feedback: { vi: 'Góc trên bên phải là phi kim.', en: 'The upper right is non-metals.' } },
+              { text: { vi: 'Chu kì 2, nhóm VIA', en: 'Period 2, group VIA' }, bucket: 'nonmetal', feedback: { vi: 'Góc trên bên phải, trước cột khí hiếm: phi kim.', en: 'Upper right, before the noble-gas column: a non-metal.' } },
+              { text: { vi: 'Chu kì 1, nhóm VIIIA', en: 'Period 1, group VIIIA' }, bucket: 'noble', feedback: { vi: 'Cột cuối cùng là khí hiếm.', en: 'The last column is the noble gases.' } },
+              { text: { vi: 'Chu kì 3, nhóm VIIIA', en: 'Period 3, group VIIIA' }, bucket: 'noble', feedback: { vi: 'Vẫn là cột cuối cùng: khí hiếm.', en: 'Still the last column: a noble gas.' } }
             ],
-            explain: { vi: 'Vị trí trong bảng cho biết loại: bên trái là kim loại, phía trên bên phải là phi kim (cộng thêm hydrogen), cột cuối là khí hiếm.', en: 'Position tells the type: left is metal, upper right is non-metal (plus hydrogen), last column is noble gas.' } }
+            explain: { vi: 'Bên trái là kim loại, góc trên bên phải là phi kim, cột cuối là khí hiếm. Hydrogen là ngoại lệ.', en: 'Left: metals. Upper right: non-metals. Last column: noble gases. Hydrogen is the exception.' } }
         ]
       },
 
@@ -542,7 +537,7 @@
       apply: {
         intro: { vi: 'Tên nguyên tố xuất hiện quanh con nhiều hơn con nghĩ: trên vỏ hộp sữa, gói muối, bóng đèn, bóng bay. Hiểu bảng tuần hoàn giúp con đọc đúng những thông tin đó.', en: 'Element names appear around you more than you think: on milk cartons, salt packs, light bulbs, balloons. Understanding the periodic table helps you read them correctly.' },
         figure: { svg: figCell,
-          alt: { vi: 'Ô nguyên tố magnesium có chú thích: số hiệu nguyên tử 12 (bằng số proton), kí hiệu Mg, tên magnesium, khối lượng nguyên tử 24 amu.', en: 'The magnesium cell, labelled: atomic number 12 (equals the protons), symbol Mg, name magnesium, atomic mass 24 amu.' },
+          alt: { vi: 'Ô nguyên tố magnesium có chú thích: số hiệu nguyên tử 12, kí hiệu Mg, tên magnesium, khối lượng nguyên tử 24 amu.', en: 'The magnesium cell, labelled: atomic number 12, symbol Mg, name magnesium, atomic mass 24 amu.' },
           caption: { vi: 'Đọc một ô nguyên tố.', en: 'Reading one element cell.' } },
         questions: [
           { id: 'a-cell', type: 'multi', kind: 'connect',
@@ -595,7 +590,7 @@
           { id: 'symbol', front: { vi: 'Kí hiệu hoá học viết thế nào? Vì sao sodium là Na?', en: 'How is a chemical symbol written? Why is sodium Na?' },
             back: { vi: '1 hoặc 2 chữ cái, chữ đầu viết hoa. Na lấy từ tên Latin natrium.', en: '1-2 letters, the first a capital. Na comes from the Latin name natrium.' } },
           { id: 'order', front: { vi: 'Bảng tuần hoàn xếp theo gì? Hãy nêu một bằng chứng cho thấy không phải xếp theo khối lượng.', en: 'What orders the periodic table? Give evidence it is not mass.' },
-            back: { vi: 'Theo số proton tăng dần. Argon (khoảng 40 amu) đứng trước potassium (khoảng 39 amu).', en: 'Increasing proton number. Argon (about 40 amu) comes before potassium (about 39 amu).' } },
+            back: { vi: 'Theo số proton tăng dần, nên có cặp nguyên tử khối lượng lớn hơn vẫn đứng trước (như Z = 18 đứng trước Z = 19).', en: 'Increasing proton number, so a heavier atom can still precede a lighter one (such as Z = 18 before Z = 19).' } },
           { id: 'period', front: { vi: 'Vì sao nguyên tố bắt đầu một hàng mới sau mỗi khí hiếm?', en: 'Why does a new row start after every noble gas?' },
             back: { vi: 'Khí hiếm có lớp ngoài cùng xếp rất bền (8 electron, helium là 2), nên electron của nguyên tố tiếp theo phải mở lớp mới. Chu kì = số lớp electron.', en: 'A noble gas has a very stable outer arrangement (8 electrons, 2 for helium), so the next element\'s extra electron opens a new shell. Period = number of shells.' } },
           { id: 'group', front: { vi: 'Vì sao các nguyên tố cùng nhóm có tính chất giống nhau?', en: 'Why do elements in the same group behave alike?' },
@@ -615,42 +610,42 @@
 (function (root) { root.KL.extendLesson("c7-elements", {
  "figures": {
   "p-mass-order": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"34\" width=\"106\" height=\"106\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"81\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Z = 18</text><text x=\"81\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e3a8a\">Ar</text><text x=\"81\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">≈ 40</text><rect x=\"148\" y=\"34\" width=\"106\" height=\"106\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"201\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Z = 19</text><text x=\"201\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#78350f\">K</text><text x=\"201\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">≈ 39</text><circle cx=\"328\" cy=\"88\" r=\"24\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"328\" y=\"97\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Xếp theo khối lượng?</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Ordered by mass?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"28\" y=\"36\" width=\"92\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"74\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"154\" y=\"36\" width=\"92\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"280\" y=\"36\" width=\"92\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"326\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><line x1=\"124\" y1=\"82\" x2=\"143\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"150,82 141,76 141,88\" fill=\"#64748b\"/><line x1=\"250\" y1=\"82\" x2=\"269\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"276,82 267,76 267,88\" fill=\"#64748b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Xếp theo khối lượng?</text><text class=\"en\" x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Ordered by mass?</text></g></svg>",
    "alt": {
-    "vi": "Hai ô bảng tuần hoàn Ar (Z=18, 40) đứng trước K (Z=19, 39) kèm câu hỏi của Bình.",
-    "en": "Periodic table tiles Ar (Z=18, mass 40) before K (Z=19, mass 39) with Binh asking about mass order."
+    "vi": "Ba ô nguyên tố liền nhau, kèm câu hỏi của Bình về khối lượng.",
+    "en": "Three neighbouring element cells with Binh's question about mass."
    }
   },
   "p-family": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"124\" cy=\"110\" r=\"40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"150\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"62\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"48\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.2\" cy=\"66.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.2\" cy=\"153.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"172\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"167.8\" cy=\"153.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"186\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"167.8\" cy=\"66.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"84\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"26\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"58.3\" cy=\"57.6\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"42.1\" cy=\"128.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"87.6\" cy=\"185.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"160.4\" cy=\"185.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"205.9\" cy=\"128.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"189.7\" cy=\"57.6\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"18\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"124\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">+17</text><rect x=\"234\" y=\"48\" width=\"146\" height=\"58\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">7 e ngoài cùng</text><text class=\"en\" x=\"307\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">7 outer e</text></g><rect x=\"234\" y=\"124\" width=\"146\" height=\"58\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Cùng nhóm: ?</text><text class=\"en\" x=\"307\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Same group: ?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"124\" cy=\"110\" r=\"40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"70\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"150\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"62\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"48\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.2\" cy=\"66.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"62\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"80.2\" cy=\"153.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"172\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"167.8\" cy=\"153.8\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"186\" cy=\"110\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"167.8\" cy=\"66.2\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"84\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"124\" cy=\"26\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"58.3\" cy=\"57.6\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"42.1\" cy=\"128.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"87.6\" cy=\"185.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"160.4\" cy=\"185.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"205.9\" cy=\"128.7\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"189.7\" cy=\"57.6\" r=\"4\" fill=\"#2563eb\" stroke=\"#ffffff\" stroke-width=\"1\"/><circle cx=\"124\" cy=\"110\" r=\"18\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"124\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">+17</text><rect x=\"234\" y=\"48\" width=\"146\" height=\"58\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"73\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">7 e ngoài</text><text class=\"en\" x=\"307\" y=\"93\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">7 outer e</text></g><rect x=\"234\" y=\"124\" width=\"146\" height=\"58\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"149\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Cùng nhóm: ?</text><text class=\"en\" x=\"307\" y=\"169\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Same group: ?</text></g></svg>",
    "alt": {
     "vi": "Vỏ electron của Chlorine (2, 8, 7) nổi bật 7 e ngoài kèm dấu hỏi cùng nhóm.",
     "en": "Chlorine electron shells (2, 8, 7) highlighting 7 outer electrons with ? for same-group element."
    }
   },
   "p-plus-one": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"48\" width=\"128\" height=\"114\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"82\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ar (18 p)</text><text x=\"82\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">(2, 8, 8)</text><line x1=\"152\" y1=\"105\" x2=\"234\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"242,105 234,108.6 234,101.4\" fill=\"#ea580c\"/><text x=\"197\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+1 p, +1 e</text><rect x=\"248\" y=\"48\" width=\"134\" height=\"114\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"315\" y=\"116\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"48\" width=\"128\" height=\"114\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"82\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ar (18 p)</text><text x=\"82\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">(2, 8, 8)</text><line x1=\"152\" y1=\"105\" x2=\"234\" y2=\"105\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"242,105 234,108.6 234,101.4\" fill=\"#ea580c\"/><text x=\"197\" y=\"90\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+1 p</text><text x=\"197\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+1 e</text><rect x=\"248\" y=\"48\" width=\"134\" height=\"114\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"315\" y=\"116\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
    "alt": {
     "vi": "Nguyên tử Argon (18 p) thêm 1 p và 1 e thành ô nguyên tố mới gắn dấu hỏi.",
     "en": "Argon atom (18 p) adding +1 p and +1 e pointing to a new element tile with ?."
    }
   },
   "p-count": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"34\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"210\" y=\"34\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"66\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chu kì 3 (3 lớp)</text><text class=\"en\" x=\"106\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Period 3 (3 shells)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"66\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Nhóm VA (5 e)</text><text class=\"en\" x=\"294\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Group VA (5 e)</text></g><rect x=\"90\" y=\"132\" width=\"220\" height=\"60\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tổng = ? electron</text><text class=\"en\" x=\"200\" y=\"177\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Total = ? electrons</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"34\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"210\" y=\"34\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"106\" y=\"64\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chu kì 4</text><text class=\"en\" x=\"106\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Period 4</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"294\" y=\"64\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Nhóm IIA</text><text class=\"en\" x=\"294\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Group IIA</text></g><rect x=\"90\" y=\"132\" width=\"220\" height=\"62\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tổng = ? electron</text><text class=\"en\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Total = ? electrons</text></g></svg>",
    "alt": {
-    "vi": "Giao điểm của Chu kì 3 (3 lớp) và Nhóm VA (5 e ngoài cùng) kèm dấu hỏi tổng electron.",
-    "en": "Intersection of Period 3 (3 shells) and Group VA (5 outer e) asking total ? electrons."
+    "vi": "Hai thẻ ghi chu kì 4 và nhóm IIA, bên dưới là dấu hỏi tổng số electron.",
+    "en": "Two cards, period 4 and group IIA, with a question mark for the total electrons."
    }
   },
   "a-balloon": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"94\" rx=\"44\" ry=\"54\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#991b1b\">H₂</text><line x1=\"100\" y1=\"148\" x2=\"100\" y2=\"196\" stroke=\"#64748b\" stroke-width=\"2\"/><ellipse cx=\"290\" cy=\"94\" rx=\"44\" ry=\"54\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"290\" y=\"102\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#0369a1\">He</text><line x1=\"290\" y1=\"148\" x2=\"290\" y2=\"196\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"94\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"195\" y=\"102\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Hai bóng bay lơ lửng: trái ghi H2 cạnh tia lửa, phải ghi He khí hiếm kèm dấu hỏi.",
-    "en": "Two floating balloons: left H2 near a spark, right noble gas He with a question mark."
+    "vi": "Hai quả bóng bay ghi H₂ và He, ở giữa có dấu hỏi.",
+    "en": "Two balloons labelled H₂ and He with a question mark between them."
    }
   },
   "a-salt": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"52\" y=\"72\" width=\"96\" height=\"82\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"92\" r=\"14\" fill=\"#f97316\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Kim loại Na</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Na metal</text></g><rect x=\"252\" y=\"64\" width=\"96\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">NaCl</text><text x=\"364\" y=\"54\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Muối ăn</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Table salt</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"52\" y=\"72\" width=\"96\" height=\"82\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"92\" r=\"14\" fill=\"#f97316\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Kim loại Na</text><text class=\"en\" x=\"100\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Na metal</text></g><rect x=\"252\" y=\"64\" width=\"96\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">NaCl</text><text x=\"364\" y=\"54\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Muối ăn</text><text class=\"en\" x=\"300\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Table salt</text></g></svg>",
    "alt": {
     "vi": "Trái: kim loại Na phản ứng mạnh với nước; phải: gói muối ăn NaCl dùng hằng ngày kèm dấu hỏi.",
     "en": "Left: Na metal reacting strongly in water; right: everyday NaCl salt packet with ?."
@@ -659,28 +654,28 @@
  },
  "cards": {
   "element": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"24\" width=\"352\" height=\"172\" rx=\"16\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><circle cx=\"116\" cy=\"86\" r=\"40\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"116\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">6 p, 6 n</text><circle cx=\"284\" cy=\"86\" r=\"40\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"284\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">6 p, 8 n</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cùng 6 p → Carbon</text><text class=\"en\" x=\"200\" y=\"177\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Same 6 p → Carbon</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"24\" width=\"352\" height=\"172\" rx=\"16\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><circle cx=\"116\" cy=\"86\" r=\"40\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"116\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">6 p, 6 n</text><circle cx=\"284\" cy=\"86\" r=\"40\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"284\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">6 p, 8 n</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cùng 6 p → Carbon</text><text class=\"en\" x=\"200\" y=\"175\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Same 6 p → Carbon</text></g></svg>",
    "alt": {
     "vi": "Hai nguyên tử khác số neutron nhưng cùng 6 proton đều thuộc cùng nguyên tố Carbon.",
     "en": "Two atoms with different neutrons but both 6 protons belong to the same element Carbon."
    }
   },
   "symbol": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"71\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#166534\">H</text><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 chữ hoa</text><text class=\"en\" x=\"71\" y=\"147\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">1 capital</text></g><rect x=\"143\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e40af\">Na</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Chữ hoa</text><text class=\"vi\" x=\"200\" y=\"147\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">+ thường</text><text class=\"en\" x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Cap + lower</text></g><rect x=\"272\" y=\"28\" width=\"114\" height=\"164\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"329\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#9a3412\">Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Từ Latinh</text><text class=\"en\" x=\"329\" y=\"145\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">From Latin</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"28\" width=\"118\" height=\"164\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"69\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#166534\">H</text><g class=\"bi-svg\"><text class=\"vi\" x=\"69\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 chữ hoa</text><text class=\"en\" x=\"69\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">1 capital</text></g><rect x=\"141\" y=\"28\" width=\"118\" height=\"164\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#1e40af\">Na</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\"><tspan x=\"200\">Chữ hoa</tspan><tspan x=\"200\" dy=\"20\">+ thường</tspan></text><text class=\"en\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\"><tspan x=\"200\">Capital</tspan><tspan x=\"200\" dy=\"20\">+ lower</tspan></text></g><rect x=\"272\" y=\"28\" width=\"118\" height=\"164\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"331\" y=\"84\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#9a3412\">Fe</text><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Từ Latin</text><text class=\"en\" x=\"331\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">From Latin</text></g></svg>",
    "alt": {
-    "vi": "Ba thẻ kí hiệu hoá học: H một chữ hoa, Na hoa và thường, Fe từ tiếng Latinh.",
-    "en": "Three chemical symbol cards: H (one capital), Na (capital + lowercase), Fe (Latin Ferrum)."
+    "vi": "Ba thẻ kí hiệu hoá học: H một chữ hoa, Na hoa và thường, Fe từ tên Latin.",
+    "en": "Three chemical symbol cards: H (one capital), Na (capital + lowercase), Fe (from its Latin name)."
    }
   },
   "period": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chu kì 2: 8 nguyên tố (đều có 2 lớp e)</text><text class=\"en\" x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Period 2: 8 elements (all have 2 shells)</text></g><rect x=\"16\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"37\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">3</text><text x=\"37\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Li</text><rect x=\"62\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"83\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">4</text><text x=\"83\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Be</text><rect x=\"108\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"129\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">5</text><text x=\"129\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">B</text><rect x=\"154\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"175\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">6</text><text x=\"175\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">C</text><rect x=\"200\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"221\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">7</text><text x=\"221\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">N</text><rect x=\"246\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"267\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">8</text><text x=\"267\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">O</text><rect x=\"292\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"313\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">9</text><text x=\"313\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">F</text><rect x=\"338\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"359\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">10</text><text x=\"359\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ne</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">Cùng hàng ngang = cùng số lớp electron</text><text class=\"en\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">Same row = same number of electron shells</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Chu kì 2: 8 nguyên tố, đều 2 lớp e</text><text class=\"en\" x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Period 2: 8 elements, all 2 shells</text></g><rect x=\"16\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"37\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">3</text><text x=\"37\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Li</text><rect x=\"62\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"83\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">4</text><text x=\"83\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Be</text><rect x=\"108\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"129\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">5</text><text x=\"129\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">B</text><rect x=\"154\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"175\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">6</text><text x=\"175\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">C</text><rect x=\"200\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"221\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">7</text><text x=\"221\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">N</text><rect x=\"246\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"267\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">8</text><text x=\"267\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">O</text><rect x=\"292\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"313\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">9</text><text x=\"313\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">F</text><rect x=\"338\" y=\"74\" width=\"42\" height=\"66\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"359\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">10</text><text x=\"359\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ne</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#475569\">Cùng hàng ngang = cùng số lớp electron</text><text class=\"en\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Same row = same number of shells</text></g></svg>",
    "alt": {
     "vi": "Hàng ngang chu kì 2 của bảng tuần hoàn gồm các nguyên tố có cùng 2 lớp electron.",
     "en": "Horizontal row of Period 2 showing elements sharing 2 electron shells."
    }
   },
   "group": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"24\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Li (1 e)</text><rect x=\"44\" y=\"84\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Na (1 e)</text><rect x=\"44\" y=\"144\" width=\"84\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">K (1 e)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"268\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cùng nhóm A = cùng e</text><text class=\"en\" x=\"268\" y=\"117\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Same group = same outer e</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"24\" width=\"104\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Li (1 e)</text><rect x=\"34\" y=\"84\" width=\"104\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"117\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Na (1 e)</text><rect x=\"34\" y=\"144\" width=\"104\" height=\"52\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"86\" y=\"177\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">K (1 e)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"268\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\"><tspan x=\"268\">Cùng nhóm A:</tspan><tspan x=\"268\" dy=\"20\">cùng số e ngoài</tspan></text><text class=\"en\" x=\"268\" y=\"126\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\"><tspan x=\"268\">Same A-group:</tspan><tspan x=\"268\" dy=\"20\">same outer e</tspan></text></g></svg>",
    "alt": {
     "vi": "Cột dọc nhóm IA gồm Li, Na, K có cùng 1 electron ở lớp ngoài cùng.",
     "en": "Vertical Group IA column of Li, Na, K all having 1 outer electron."
@@ -696,12 +691,12 @@
     "type": "classify",
     "kind": "real-world",
     "prompt": {
-     "vi": "Xếp mỗi nguyên tố quen thuộc vào nhóm \"Kí hiệu giống tên tiếng Anh\" hoặc \"Kí hiệu lấy từ tên Latinh\".",
-     "en": "Sort each familiar element into \"Matches English name\" or \"From Latin name\"."
+     "vi": "Xếp mỗi nguyên tố quen thuộc vào nhóm \"Kí hiệu theo tên tiếng Anh\" hoặc \"Kí hiệu theo tên Latin\".",
+     "en": "Sort each familiar element into \"From English name\" or \"From Latin name\"."
     },
     "explain": {
-     "vi": "Kí hiệu hoá học dùng 1 hoặc 2 chữ cái (chữ đầu in hoa, chữ sau in thường), nhiều nguyên tố quen thuộc giữ kí hiệu từ tên Latinh như Fe, Na, Cu, K.",
-     "en": "Chemical symbols use 1 or 2 letters (first uppercase, second lowercase); several familiar elements keep Latin-based symbols like Fe, Na, Cu, and K."
+     "vi": "Kí hiệu hoá học dùng 1 hoặc 2 chữ cái, chữ đầu in hoa, chữ sau in thường. Nhiều kí hiệu lấy từ tên Latin nên không giống tên tiếng Anh.",
+     "en": "A chemical symbol uses 1 or 2 letters, the first a capital, the second lower case. Many symbols come from Latin names, so they do not match the English name."
     },
     "buckets": [
      {
@@ -714,7 +709,7 @@
      {
       "id": "b2",
       "label": {
-       "vi": "Kí hiệu theo tên Latinh",
+       "vi": "Kí hiệu theo tên Latin",
        "en": "From Latin name"
       }
      }
@@ -725,7 +720,7 @@
        "vi": "Carbon (C)",
        "en": "Carbon (C)"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Carbon</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">C</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Carbon</text></svg>",
       "alt": {
        "vi": "Ô nguyên tố ghi lớn C — Carbon.",
        "en": "Element tile showing C — Carbon."
@@ -738,34 +733,34 @@
      },
      {
       "text": {
-       "vi": "Iron — Sắt (Fe)",
-       "en": "Iron (Fe)"
+       "vi": "Lead — Chì (Pb)",
+       "en": "Lead (Pb)"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Fe</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Iron</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Pb</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Lead</text></svg>",
       "alt": {
-       "vi": "Ô nguyên tố ghi lớn Fe — Iron.",
-       "en": "Element tile showing Fe — Iron."
+       "vi": "Ô nguyên tố ghi lớn Pb — Lead.",
+       "en": "Element tile showing Pb — Lead."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Kí hiệu Fe lấy từ tên Latinh Ferrum, không lấy từ Iron (để tránh trùng I của Iodine).",
-       "en": "Fe comes from the Latin name Ferrum rather than English Iron."
+       "vi": "Pb lấy từ tên Latin plumbum.",
+       "en": "Pb comes from the Latin name plumbum."
       }
      },
      {
       "text": {
-       "vi": "Sodium — Natri (Na)",
-       "en": "Sodium (Na)"
+       "vi": "Tin — Thiếc (Sn)",
+       "en": "Tin (Sn)"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Na</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sodium</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Sn</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Tin</text></svg>",
       "alt": {
-       "vi": "Ô nguyên tố ghi lớn Na — Sodium.",
-       "en": "Element tile showing Na — Sodium."
+       "vi": "Ô nguyên tố ghi lớn Sn — Tin.",
+       "en": "Element tile showing Sn — Tin."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Kí hiệu Na xuất phát từ tên Latinh Natrium.",
-       "en": "Na comes from the Latin name Natrium."
+       "vi": "Sn lấy từ tên Latin stannum.",
+       "en": "Sn comes from the Latin name stannum."
       }
      },
      {
@@ -773,7 +768,7 @@
        "vi": "Oxygen (O)",
        "en": "Oxygen (O)"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Oxygen</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Oxygen</text></svg>",
       "alt": {
        "vi": "Ô nguyên tố ghi lớn O — Oxygen.",
        "en": "Element tile showing O — Oxygen."
@@ -789,15 +784,15 @@
        "vi": "Copper — Đồng (Cu)",
        "en": "Copper (Cu)"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Cu</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Copper</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Cu</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Copper</text></svg>",
       "alt": {
        "vi": "Ô nguyên tố ghi lớn Cu — Copper.",
        "en": "Element tile showing Cu — Copper."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Kí hiệu Cu lấy từ tên Latinh Cuprum.",
-       "en": "Cu comes from the Latin name Cuprum."
+       "vi": "Kí hiệu Cu lấy từ tên Latin cuprum.",
+       "en": "Cu comes from the Latin name cuprum."
       }
      },
      {
@@ -805,7 +800,7 @@
        "vi": "Calcium (Ca)",
        "en": "Calcium (Ca)"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Ca</text><text x=\"100\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Calcium</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"20\" width=\"152\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Ca</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Calcium</text></svg>",
       "alt": {
        "vi": "Ô nguyên tố ghi lớn Ca — Calcium.",
        "en": "Element tile showing Ca — Calcium."

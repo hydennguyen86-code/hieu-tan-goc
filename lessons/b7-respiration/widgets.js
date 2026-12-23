@@ -68,11 +68,11 @@
   };
   function n1(v) { return +(+v).toFixed(1); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  /** bilingual label, same markup as KL.svg.t (copied so the model needs no DOM helpers) */
+  /** bilingual label, like KL.svg.t but the English is at least 18 (own copy so the model needs no DOM helpers) */
   function T(x, y, vi, en, size, fill, anchor, weight) {
     var a = ' x="' + x + '" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || INK) + '" font-weight="' + (weight || 800) + '"';
     var out = '<g class="bi-svg"><text' + (en && en !== vi ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + esc(vi) + '</text>';
-    if (en && en !== vi) out += '<text class="en"' + a + ' y="' + (y + Math.round(size * 1.05)) + '" font-size="' + Math.round(size * 0.8) + '">' + esc(en) + '</text>';
+    if (en && en !== vi) out += '<text class="en"' + a + ' y="' + (y + Math.ceil(size * 1.1)) + '" font-size="' + Math.max(18, Math.round(size * 0.8)) + '">' + esc(en) + '</text>';
     return out + '</g>';
   }
   /** straight arrow with a filled head ending at (x2, y2) */
@@ -206,7 +206,7 @@
   /* ---------- the bell jar, viewBox 0 0 400 320 ----------
    * Lamp top left (40, 44). Glass bell x 70..330, top y 56, on a plate y 250..262.
    * Dish with wet cotton centred (150, 240); cup of limewater x 238..304, liquid y 196..246.
-   * CO2 molecules drift from the dish to the cup (2 per hour). Labels under the plate at y 286 (vi) / 303 (en). */
+   * CO2 molecules drift from the dish to the cup (2 per hour). Labels under the plate at y 288 (vi) / 308 (en). */
   var CO2_PATH = [[138, 206], [168, 186], [150, 160], [186, 146], [214, 166], [200, 120]];
   var LIME = ['#bfdbfe', '#dbe4ee', '#e5e7eb', '#f1f5f9'];
   function jarInner(o) {
@@ -251,7 +251,7 @@
 
   /* ---------- the store, viewBox 0 0 400 270 ----------
    * Left: a fridge (fresh produce) or a grain bin (rice) x 24..236, y 22..212, the produce centred (130, 128).
-   * Right: thermometer x 300 (fresh) or a water drop with the grain water content (rice). Labels under, y 238 / 255. */
+   * Right: thermometer x 300 (fresh) or a water drop with the grain water content (rice). Labels under, y 244 / 264. */
   function storeInner(o) {
     o = o || {};
     var pid = o.product || 'cabbage', p = PRODUCTS[pid], st = { temp: o.temp, water: o.water, co2: o.air === 'co2' ? 'high' : 'normal' };
@@ -396,7 +396,7 @@
   function storeMsg(pid, st) {
     var prob = model.problem(pid, st), score = model.keepScore(pid, st), p = PRODUCTS[pid];
     if (prob === 'frozen') return { vi: 'Cẩn thận! Dưới 0 °C, nước trong tế bào rau củ đóng băng thành tinh thể đá làm rách tế bào. Rã đông ra, rau củ nhũn và hỏng.', en: 'Careful! Below 0 °C the water in the cells freezes into ice crystals that tear the cells. When it thaws, the produce goes mushy and spoils.' };
-    if (prob === 'wet-seed') return { vi: 'Hạt ẩm (30–35% nước) hô hấp mạnh gấp hàng nghìn lần hạt khô. Hạt nóng lên, hao chất dự trữ, dễ nảy mầm và mốc.', en: 'Wet grains (30–35% water) respire thousands of times faster than dry ones. They heat up, use up their stores, sprout and go mouldy.' };
+    if (prob === 'wet-seed') return { vi: 'Hạt đang ở mức 30–35% nước. Con chuyển sang mức 11–12% nước rồi so thanh tốc độ hô hấp: hai lần khác nhau thế nào?', en: 'The grains hold 30–35% water. Switch to 11–12% water and compare the respiration bar: how do the two differ?' };
     if (prob === 'chill') return { vi: 'Lạnh hơn mức hợp với ' + p.name.vi + '. Mỗi loại có nhiệt độ bảo quản riêng: khoai tây hợp 4 °C, bắp cải hợp 1 °C.', en: 'Colder than ' + p.name.en + ' like. Each kind has its own storage temperature: potatoes 4 °C, cabbage 1 °C.' };
     if (score >= 0.95) return { vi: 'Tốt nhất rồi! Hô hấp chậm mà tế bào vẫn sống, nên chất dinh dưỡng ít bị tiêu hao.', en: 'The best setting! Respiration is slow but the cells stay alive, so few nutrients are used up.' };
     if (p.kind === 'seed' && st.water === 'damp') return { vi: 'Hạt 14–15% nước hô hấp mạnh gấp 4 đến 5 lần hạt 11–12% nước. Phơi khô thêm thì giữ lâu hơn.', en: 'Grains with 14–15% water respire 4 to 5 times faster than at 11–12%. Dry them more and they keep longer.' };

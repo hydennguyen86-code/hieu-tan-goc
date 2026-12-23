@@ -520,7 +520,7 @@ test('picEquation: 5 chips, glucose and O2 left of the arrow, CO2, H2O and ATP r
   const cs = chipsOf(picEquation);
   assert.equal(cs.length, 5);
   same(cs.map((c) => c.key), ['glucose', 'o2', 'co2', 'water', 'atp']);
-  const tip = +picEquation.match(/<path d="M([\d.]+),88 L/)[1];
+  const tip = +picEquation.match(/<path d="M([\d.]+),104 L/)[1];
   cs.forEach((c, i) => { if (i < 2) assert.ok(c.x < tip, c.key); else assert.ok(c.x > tip, c.key); });
   assert.equal(count(picEquation, 'mito'), 0);
   // the English words repeat the equation of the model
@@ -601,7 +601,7 @@ test('picBurn: 4 steps of a staircase, one ATP coin on each, going down to the r
   assert.ok(steps4.every((s) => s.x > 200));
   assert.ok(/fill="#f97316"/.test(picBurn));
   const en = enTexts(picBurn);
-  assert.ok(en.includes('efficiency &lt; 25%') && en.includes('efficiency about 40%'));
+  assert.ok(en.includes('efficiency &lt; 25%') && en.includes('about 40%'));
 });
 
 test('picWater: bars of 20 px (x1) and 90 px (x4.5) to scale, 1 : 4.5; the third bar is drawn broken and is the longest', () => {
@@ -737,9 +737,9 @@ test('correct answers (by the English copy): the right idea is the right option'
     'p-where': 'In the mitochondria of every living cell',
     'p-error': 'Plants respire all day, so they need oxygen by day',
     'p-wet': 'The grains respire very fast, heat up and lose food',
-    'p-photo': 'They are the raw materials respiration uses',
-    'a-bedroom': 'At night plants respire and use up oxygen in the room',
-    'a-soil': 'So the roots get enough oxygen to respire',
+    'p-photo': 'Garden A: cool nights slow down respiration',
+    'a-bedroom': 'At night plants only respire, using up oxygen in the room',
+    'a-soil': 'No air gaps left, so roots lack oxygen to respire',
     'a-run': 'Muscles need more ATP, so they need more oxygen'
   };
   Object.keys(right).forEach((id) => assert.equal(enOf(correctOf(qOf(id))), right[id], id));
@@ -807,7 +807,7 @@ test('kind connect: p-photo is a connect question; summary.links has b7-photosyn
   const p = m.photosynthesis(), r = m.equation();
   p.products.forEach((x) => assert.ok(r.reactants.includes(x), x));
   const q = qOf('p-photo');
-  assert.ok(/raw materials/.test(enOf(correctOf(q))));
+  assert.ok(/cool nights slow down respiration/.test(enOf(correctOf(q))));
 });
 
 test('question kinds are valid and spread: explain, find-error, what-if, compute, connect, real-world', () => {
@@ -820,15 +820,16 @@ test('a-store: grains are stored dry, fresh produce cold; the classification agr
   const q = qOf('a-store');
   same(q.buckets.map((b) => b.id), ['dry', 'cold']);
   const bucketOf = (en) => { const i = q.items.find((x) => x.text.en === en); assert.ok(i, en); return i.bucket; };
-  ['Rice grains', 'Peanuts', 'Black beans'].forEach((n) => assert.equal(bucketOf(n), 'dry', n));
-  ['Potatoes', 'Cabbage', 'Oranges', 'Water spinach'].forEach((n) => assert.equal(bucketOf(n), 'cold', n));
+  ['Ripe maize kernels', 'Sesame seeds', 'Black beans'].forEach((n) => assert.equal(bucketOf(n), 'dry', n));
+  ['Carrots', 'Broccoli', 'Oranges', 'Water spinach'].forEach((n) => assert.equal(bucketOf(n), 'cold', n));
   assert.equal(q.items.length, 7);
   assert.equal(m.PRODUCTS.rice.kind, 'seed'); assert.equal(m.PRODUCTS.potato.kind, 'fresh'); assert.equal(m.PRODUCTS.cabbage.kind, 'fresh');
   q.items.forEach((i) => { bi(i.text, 'item'); bi(i.feedback, 'feedback ' + i.text.en); });
   // no item is told to go in the freezer: the cold bucket is above 0 °C
   assert.ok(/above 0 °C/.test(q.explain.en), q.explain.en);
-  assert.ok(/4 °C/.test(q.items.find((i) => i.text.en === 'Potatoes').feedback.en));
-  assert.ok(/1 °C/.test(q.items.find((i) => i.text.en === 'Cabbage').feedback.en));
+  ['Carrots', 'Broccoli'].forEach((n) => assert.ok(/fridge/.test(q.items.find((i) => i.text.en === n).feedback.en), n));
+  // the cards are new produce: none of them is a product of the lab or of the check question
+  m.PRODUCT_IDS.map((p) => m.PRODUCTS[p].name.en).concat('peanuts').forEach((n) => assert.ok(!q.items.some((i) => i.text.en.toLowerCase() === n), n));
 });
 
 test('check blocks sit in the right order: products, depend, peanuts; each follows its chain', () => {
@@ -924,7 +925,7 @@ const nm3Fonts = (svg, floor) => [...svg.matchAll(/<text([^>]*)>/g)].forEach((t)
   assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= floor, t[0]);
 });
 test('nguồn mở đợt 3: sealed jar (what-if) and warm bag of greens (real-world)', () => {
-  assert.ok(lesson.version >= 5);
+  assert.equal(lesson.version, 6);
   const P = steps.practice.questions, A = steps.apply.questions;
   const jar = P.find((q) => q.id === 'b7-rsp-whatif-sealed-jar');
   assert.equal(jar.kind, 'what-if');
@@ -942,4 +943,126 @@ test('nguồn mở đợt 3: sealed jar (what-if) and warm bag of greens (real-w
   assert.match(correctOf(bag).feedback.vi, /toả rất ít nhiệt/, 'agrees with a-bedroom: one plant gives off very little heat');
   assert.match(bag.figure.svg, /\(minh hoạ\)/); assert.match(bag.figure.svg, />\?</);
   [jar.figure.svg, bag.figure.svg].forEach((s) => nm3Fonts(s, 18));
+});
+
+/* ================= 8. Luật 91: cỡ chữ >= 18 (cả EN), chữ nằm trong khung và trong hình theo text-anchor ================= */
+/* Walks the SVG once, adding up translate / scale of every nested <g> (and of the element itself). */
+function readSvg(svg) {
+  const at = (s, k) => { const r = s.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return r ? r[1] : null; };
+  const num = (s, k, d) => { const v = at(s, k); return v == null ? d : parseFloat(v); };
+  const apply = (mt, tr) => {
+    const o = Object.assign({}, mt);
+    for (const f of (tr || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = f[2].trim().split(/[\s,]+/).map(Number);
+      if (f[1] === 'translate') { o.tx += o.sx * v[0]; o.ty += o.sy * (v[1] || 0); } else if (f[1] === 'scale') { o.sx *= v[0]; o.sy *= v.length > 1 ? v[1] : v[0]; } else o.other = true;   // rotate, skew, matrix
+    }
+    return o;
+  };
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const out = { W: vb ? +vb[1] : NaN, H: vb ? +vb[2] : NaN, rects: [], texts: [] };
+  const stack = [{ sx: 1, sy: 1, tx: 0, ty: 0, other: false, bi: null }];
+  let cur = null, groupsSeen = 0;
+  const clean = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  for (const k of svg.matchAll(/<(\/?)(\w+)([^>]*?)(\/?)>|([^<]+)/g)) {
+    const [, close_, name, a, self, chars] = k;
+    if (chars != null) { if (cur && chars.trim()) cur.lines[cur.lines.length - 1].txt += clean(chars); continue; }
+    const top = stack[stack.length - 1];
+    if (name === 'g') {
+      if (close_) stack.pop();
+      else if (!self) { const mt = apply(top, at(a, 'transform')); if (/\bbi-svg\b/.test(at(a, 'class') || '')) mt.bi = ++groupsSeen; stack.push(mt); }
+    } else if (name === 'rect' && !close_) {
+      const mt = apply(top, at(a, 'transform'));
+      out.rects.push({ x: mt.tx + mt.sx * num(a, 'x', 0), y: mt.ty + mt.sy * num(a, 'y', 0), w: mt.sx * num(a, 'width', 0), h: mt.sy * num(a, 'height', 0) });
+    } else if (name === 'text') {
+      if (close_) { out.texts.push(cur); cur = null; continue; }
+      const mt = apply(top, at(a, 'transform'));
+      const cls = at(a, 'class') || '';
+      cur = { mt, bi: mt.bi, en: /\ben\b/.test(cls), vi: /\bvi\b/.test(cls), fs: num(a, 'font-size', 16) * Math.min(mt.sx, mt.sy), anchor: at(a, 'text-anchor') || 'start', lines: [{ x: num(a, 'x', 0), y: num(a, 'y', 0), txt: '' }] };
+    } else if (name === 'tspan' && cur && !close_) {
+      const last = cur.lines[cur.lines.length - 1], ln = { x: num(a, 'x', last.x), y: num(a, 'y', last.y) + num(a, 'dy', 0), txt: '' };
+      if (!last.txt) cur.lines[cur.lines.length - 1] = ln; else if (ln.y !== last.y || at(a, 'x') != null) cur.lines.push(ln);
+    }
+  }
+  out.texts.forEach((x) => x.lines.forEach((l) => {
+    l.x = x.mt.tx + x.mt.sx * l.x; l.y = x.mt.ty + x.mt.sy * l.y;
+    const w = l.txt.trim().length * 0.55 * x.fs;
+    l.left = x.anchor === 'middle' ? l.x - w / 2 : x.anchor === 'end' ? l.x - w : l.x; l.right = l.left + w;
+  }));
+  return out;
+}
+function checkSvgTextBounds(svg, where) {
+  const { W, H, rects, texts } = readSvg(svg);
+  assert.ok(W > 0 && W <= 400, where + ': viewBox width ' + W + ' (at most 400)');
+  const boxes = rects.filter((r) => r.w > 24 && r.w < W * 0.96 && r.h >= 24);
+  const byGroup = {};
+  texts.forEach((x) => { if (x.bi) (byGroup[x.bi] = byGroup[x.bi] || []).push(x); });
+  Object.values(byGroup).forEach((g) => {
+    const vi = g.filter((x) => x.vi).pop(), en = g.find((x) => x.en);
+    if (!vi || !en) return;
+    const last = vi.lines[vi.lines.length - 1], first = en.lines[0];
+    if (Math.abs(last.x - first.x) < 40) assert.ok(first.y - last.y >= 1.1 * vi.fs - 0.01, where + ' VI/EN gap ' + (first.y - last.y) + ' for "' + first.txt + '"');
+  });
+  texts.forEach((x) => x.lines.forEach((l) => {
+    const txt = l.txt.trim();
+    if (!txt) return;
+    assert.ok(!x.mt.other, where + ' text in a rotated or skewed group cannot be measured: "' + txt + '"');
+    assert.ok(x.fs >= 18, where + ' font-size ' + x.fs + ' for "' + txt + '"');
+    const span = ' "' + txt + '" [' + l.left.toFixed(1) + ',' + l.right.toFixed(1) + ']';
+    assert.ok(l.left >= 2 && l.right <= W - 2 && l.y <= H - 2, where + ' canvas overflow' + span + ' y=' + l.y + ' in ' + W + 'x' + H);
+    const box = boxes.filter((r) => l.x >= r.x && l.x <= r.x + r.w && l.y >= r.y && l.y <= r.y + r.h + 4).sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (box) assert.ok(l.left >= box.x + 2 && l.right <= box.x + box.w - 2, where + ' box overflow' + span + ' in [' + box.x + ',' + (box.x + box.w) + ']');
+  }));
+}
+
+test('luật 91: mọi chữ SVG >= 18, W <= 400, nằm trong hình và trong khung theo text-anchor', () => {
+  figures.forEach((f) => checkSvgTextBounds(f.svg, f.where));
+  m.CONTENTS.forEach((c) => checkSvgTextBounds(m.jarSvg({ contents: c, hours: 3 }), 'jar ' + c));
+  m.PRODUCT_IDS.forEach((p) => m.TEMPS.forEach((t) => m.WATER_IDS.forEach((w) => checkSvgTextBounds(m.storeSvg({ product: p, temp: t, water: w, air: 'co2' }), 'store ' + p))));
+});
+
+test('luật 91: máy kiểm bắt được từng kiểu lỗi (ca phủ định)', () => {
+  const svg = (inner, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>';
+  const bad = (inner, re, w) => assert.throws(() => checkSvgTextBounds(svg(inner, w), 'neg'), re, inner);
+  const txt = (x, y, s, more) => '<text x="' + x + '" y="' + y + '" font-size="18"' + (more || ' text-anchor="middle"') + '>' + s + '</text>';
+  assert.doesNotThrow(() => checkSvgTextBounds(svg('<rect x="20" y="20" width="180" height="60"/>' + txt(110, 56, 'Vừa khung')), 'ok'));
+  bad('<rect x="100" y="20" width="120" height="60" rx="8"/>' + txt(160, 56, 'Chuỗi chữ rất dài vượt khung'), /box overflow/);
+  bad('<rect x="20" y="20" width="180" height="60" rx="8"/>' + txt(190, 56, 'Chữ lệch mép'), /box overflow/);
+  bad(txt(30, 56, 'Tràn mép trái'), /canvas overflow/);
+  bad(txt(330, 56, 'Tràn mép phải', ' '), /canvas overflow/);
+  bad('<g class="bi-svg"><text class="vi" x="200" y="40" text-anchor="middle" font-size="18">Nước</text><text class="en" x="200" y="60" text-anchor="middle" font-size="14">Water</text></g>', /font-size 14/);
+  bad('<g class="bi-svg"><text class="vi" x="200" y="40" text-anchor="middle" font-size="18">Nước</text><text class="en" x="200" y="58" text-anchor="middle" font-size="18">Water</text></g>', /gap 18/);
+  bad(txt(320, 56, 'Rộng quá'), /viewBox width 640/, 640);
+  // the same label fits at x = 100, but not when two nested groups move it, or when a group shrinks it
+  const inside = txt(100, 56, 'Chữ trong nhóm');
+  assert.doesNotThrow(() => checkSvgTextBounds(svg('<g transform="translate(20 0)"><g>' + inside + '</g></g>'), 'ok'));
+  bad('<g transform="translate(150 0)"><g transform="translate(100,0)">' + inside + '</g></g>', /canvas overflow/);
+  bad('<g transform="scale(0.8)">' + inside + '</g>', /font-size 14/);
+  bad('<text x="200" y="40" text-anchor="middle" font-size="18"><tspan x="200">Ngắn</tspan><tspan x="380" dy="20">Dòng hai tràn</tspan></text>', /canvas overflow/);
+});
+
+/* ================= 9. Rà soát NC-NEON-21: câu vận dụng mới, không lộ đáp án ================= */
+test('p-photo: two gardens, the same day, only the night temperature differs; the model agrees that the cool night uses less glucose', () => {
+  const q = qOf('p-photo');
+  assert.ok(q.options[1].correct);
+  assert.match(q.prompt.en, /cool 18 °C .* warm 28 °C/); assert.match(q.explain.en, /^In the Photosynthesis lesson/);
+  assert.ok(m.rate({ temp: 18 }) < m.rate({ temp: 28 }));
+  [18, 28].forEach((t) => assert.ok(!m.TEMPS.includes(t), 'not a temperature of the lab: ' + t));
+  assert.equal(count(q.figure.svg, 'moon'), 2); assert.equal(count(q.figure.svg, 'sun'), 0); assert.ok(/>\?</.test(q.figure.svg));
+  same(enTexts(q.figure.svg), ['?', 'Garden A: 18 °C', 'Garden B: 28 °C']);
+});
+
+test('nothing before p-wet gives its answer: the wet-grain message of the lab only asks to compare', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'lessons', 'b7-respiration', 'widgets.js'), 'utf8');
+  const msg = src.match(/prob === 'wet-seed'\) return \{ vi: '([^']*)', en: '([^']*)' \}/);
+  assert.ok(msg && /\?$/.test(msg[1]) && /\?$/.test(msg[2]));
+  assert.doesNotMatch(msg[2], /heat up|mouldy|sprout|thousand/i);
+  assert.doesNotMatch(qOf('c-peanuts').options[2].feedback.en, /heat up|mouldy|faster/i);
+});
+
+test('a-own: dry beans, soaked beans, lost mass; three points; the picture shows no explanation', () => {
+  const q = qOf('a-own');
+  assert.equal(q.type, 'open'); assert.equal(q.points.length, 3);
+  assert.match(q.prompt.en, /weigh less/); assert.match(q.points[0].en, /very slowly/); assert.match(q.points[1].en, /ATP/); assert.match(q.points[2].en, /carbon dioxide and water/);
+  assert.ok(q.model.vi.length <= 280); q.points.forEach((p) => assert.ok(p.vi.length <= 90));
+  same(enTexts(q.figure.svg), ['?', 'Stored dry', 'Sprouted']);
 });
