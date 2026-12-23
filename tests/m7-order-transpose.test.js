@@ -99,7 +99,7 @@ const VI = /[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếề
 /* ---------------------------------------------------------------- 1. schema */
 test('schema: seven steps, unique ids, and the validator is silent', () => {
   assert.deepEqual(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
-  assert.equal(lesson.version, 5, 'version; 10/12: nguồn mở đợt 3 (version 5)');
+  assert.equal(lesson.version, 6, 'version; 10/12: nguồn mở đợt 3 (version 5)');
   assert.equal(lesson.minutes, 30, 'minutes');
   assert.ok(lesson.summary.vi.length <= 160, 'summary vi is ' + lesson.summary.vi.length);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms ' + lesson.terms.length);
@@ -205,9 +205,9 @@ test('the four level cards state values this file recomputes itself', () => {
   near(ev('5+2*(8-3^2)'), 3, '5 + 2·(8 − 3²)');
   const nested = chains[0].items[1].svg;
   assert.ok(hasText(nested, '( ) → [ ] → { }'), 'the SGK bracket order is drawn');
-  assert.ok(hasText(nested, '2 + [3 · (4 ' + MINUS + ' 1)]'), 'a nested-bracket expression');
-  assert.ok(hasText(nested, '( ): 4 ' + MINUS + ' 1 = 3') && hasText(nested, '[ ]: 3 · 3 = 9') && hasText(nested, '2 + 9 = 11'), 'round, then square, then out');
-  near(ev('4-1'), 3, 'round bracket'); near(ev('3*(4-1)'), 9, 'square bracket'); near(ev('2+[3*(4-1)]'), 11, 'whole nested expression');
+  assert.ok(hasText(nested, '4 + [3 · (5 ' + MINUS + ' 2)]'), 'a nested-bracket expression');
+  assert.ok(hasText(nested, '( ): 5 ' + MINUS + ' 2 = 3') && hasText(nested, '[ ]: 3 · 3 = 9') && hasText(nested, '4 + 9 = 13'), 'round, then square, then out');
+  near(ev('5-2'), 3, 'round bracket'); near(ev('3*(5-2)'), 9, 'square bracket'); near(ev('4+[3*(5-2)]'), 13, 'whole nested expression');
   assert.match(chains[0].items[1].text.vi, /\( \).*\[ \].*\{ \}/, 'the card text states ( ) then [ ] then { }');
   const power = chains[0].items[2].svg;
   assert.ok(hasText(power, '= 1,2 ' + MINUS + ' 9 + 2,5'), 'power and division run before + and −');
@@ -230,21 +230,21 @@ test('the four level cards state values this file recomputes itself', () => {
 
 test('c-value: every option is a value some real order of work produces', () => {
   const q = checkOf('c-value');
-  const want = { '2': '20-2*3^2', '162': '(20-2)*3^2', '-16': '20-(2*3)^2' };
+  const want = { '58': '70-3*2^2', '268': '(70-3)*2^2', '34': '70-(3*2)^2' };
   q.options.forEach((o) => {
     const t = o.text.vi.replace(MINUS, '-');
     assert.ok(t in want, t + ' is a listed reading');
     near(ev(want[t]), Number(t), 'option ' + t);
-    if (o.correct) near(ev(want[t]), ev('20-2*3^2'), 'the ticked card is the correct order');
+    if (o.correct) near(ev(want[t]), ev('70-3*2^2'), 'the ticked card is the correct order');
   });
   assert.equal(q.options.filter((o) => o.correct).length, 1, 'one ticked card');
-  /* the check figure must not hand out its own answer, and no earlier card of step 3 may solve 20 − 2·3² */
+  /* the check figure must not hand out its own answer, and no earlier card of step 3 may solve 70 − 3·2² */
   assert.ok(hasText(q.figure.svg, '?'), 'the figure asks, it does not answer');
-  ['162', MINUS + '16', '= 2', '18'].forEach((v) => assert.ok(!texts(q.figure.svg).some((t) => t.indexOf(v) >= 0), 'figure leaks ' + v));
+  ['268', '34', '58', '12'].forEach((v) => assert.ok(!texts(q.figure.svg).some((t) => t.indexOf(v) >= 0), 'figure leaks ' + v));
   assert.ok(!/<path d="M[\d.]+,[\d.]+ l10,12/.test(q.figure.svg), 'no tick mark in the check figure');
   const before = blocks.slice(0, blocks.findIndex((b) => b.type === 'check' && b.question.id === 'c-value'));
-  assert.ok(!/20 − 2 ?· ?3²/.test(JSON.stringify(before)), 'no block before c-value works 20 − 2·3² out');
-  assert.ok(!opsModel.EXPRS.some((e) => /^20 − 2 · 3²$/.test(e.show)), 'the step-3 stepper does not solve it either');
+  assert.ok(!/70 − 3 ?· ?2²/.test(JSON.stringify(before)), 'no block before c-value works 70 − 3·2² out');
+  assert.ok(!opsModel.EXPRS.some((e) => /^70 − 3 · 2²$/.test(e.show)), 'the step-3 stepper does not solve it either');
 });
 
 test('c-move: the ticked value satisfies the equality, the others do not', () => {
@@ -355,7 +355,7 @@ test('practice and apply answers are recomputed from the printed expressions', (
     const m = /(\S+) ?= ?([\d,.−-]+) thoả mãn (.+) = ?([−-]?\d+(?:[,.]\d+)?)/.exec(o.text.vi);
     assert.ok(m, 'option parses: ' + o.text.vi);
     const val = Number(m[2].replace(MINUS, '-').replace(',', '.'));
-    const lhs = m[3].replace(/x|a|b/g, '(' + val + ')').replace(new RegExp(MINUS, 'g'), '-');
+    const lhs = m[3].replace(/[xabyt]/g, '(' + val + ')').replace(new RegExp(MINUS, 'g'), '-');
     const rhs = Number(m[4].replace(MINUS, '-').replace(',', '.'));
     assert.equal(!!o.correct, ev(lhs) === rhs, 'only real solutions are ticked: ' + o.text.vi);
   });
@@ -381,6 +381,7 @@ test('the numbers printed in the step-2 readout match the widget model', () => {
   const shown = steps.explore.intro.vi + steps.explore.tasks.map((t) => t.text.vi).join(' ');
   assert.ok(/5,1/.test(shown), 'step 2 talks about the 5,1 term the widget really starts with');
   assert.equal(eqModel.EQS[0].left[0].s, 1, 'and it is a plus term on load');
+  assert.ok(!eqModel.EQS.some((e) => e.want === '8,5'), 'the balance widget does not solve p-solve (x + 7,25 = 15,75)');
   eqModel.EQS.forEach((e, i) => assert.ok(eqModel.eqText(e).indexOf(e.name) >= 0, 'eq ' + i + ' prints its own unknown ' + e.name + ': ' + eqModel.eqText(e)));
 });
 
@@ -535,7 +536,7 @@ test('widget: the ops stepper walks the expression in the order the lesson teach
   assert.ok(/64/.test(w.texts().join(' ')), 'the first expression collapses to 64 = ' + ev('10+36/2*3'));
   w.tap(w.role('new'));
   for (let i = 0; i < 12; i++) w.tap(w.role('step'));
-  assert.ok(/(^| )3($| )/.test(w.texts().join(' ')), 'the bracketed one lands on 3 = ' + ev('5+2*(8-3^2)'));
+  assert.ok(/(^| )3($| )/.test(w.texts().join(' ')), 'the bracketed one lands on 3 = ' + ev('5+2*(7-2^3)'));
 });
 
 /* ---------------------------------------------------------------- 8. misconceptions present */
@@ -556,4 +557,45 @@ test('all five named misconceptions get a wrong option with matching feedback', 
   feedbacks.forEach((f) => assert.ok(f.length > 20, 'each feedback explains something: ' + f.slice(0, 40)));
   assert.ok(/đổi dấu/.test(hay) && /số đối|đổi dấu/.test(hay), 'the sign-flip rule is stated in words');
   assert.ok(/thay .*trở lại|Thử lại|thử lại/.test(hay), 'checking by substitution is taught');
+});
+
+
+function checkSvgTextFit(svg) {
+  const num = (tag, attr) => {
+    const m = tag.match(new RegExp(attr + '="([\\d.]+)"'));
+    return m ? parseFloat(m[1]) : NaN;
+  };
+  const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((m) => ({
+    x: num(m[0], 'x'), y: num(m[0], 'y'), w: num(m[0], 'width'), h: num(m[0], 'height')
+  })).filter((r) => !Number.isNaN(r.w) && r.w < 380);
+  const overflows = [];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const attrs = m[1];
+    const txt = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) continue;
+    const x = num(attrs, 'x'), y = num(attrs, 'y'), fs = num(attrs, 'font-size') || 16;
+    const isEn = /class="[^"]*\ben\b/.test(attrs);
+    const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (!box) continue;
+    const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+    if (est >= box.w - 16) overflows.push({ txt, est: Math.round(est), avail: box.w - 16 });
+  }
+  return overflows;
+}
+
+test('m7-order-transpose: Rule 91 SVG text fits inside boxes (+ negative self-test)', () => {
+  const synthetic = '<svg><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">CHU QUA DAI</text></svg>';
+  assert.ok(checkSvgTextFit(synthetic).length > 0, 'negative self-test must detect overflow');
+
+  const svgs = [];
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push(o.svg);
+    for (const v of Object.values(o)) walk(v);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  for (const s of svgs) {
+    assert.deepEqual(checkSvgTextFit(s), []);
+  }
 });

@@ -53,7 +53,7 @@
       { name: 'x', left: [{ k: 'n', v: frac(51, 10), s: 1 }, { k: 'x', v: frac(1), s: 1 }], right: [{ k: 'n', v: frac(7), s: 1 }], want: '1,9' },
       { name: 'a', left: [{ k: 'x', v: frac(1), s: 1 }, { k: 'n', v: frac(6), s: 1 }], right: [{ k: 'n', v: frac(9), s: -1 }], want: '\u221215' },
       { name: 'b', left: [{ k: 'x', v: frac(1), s: 1 }, { k: 'n', v: frac(8), s: -1 }], right: [{ k: 'n', v: frac(3), s: -1 }], want: '5' },
-      { name: 'x', left: [{ k: 'x', v: frac(1), s: 1 }, { k: 'n', v: frac(725, 100), s: 1 }], right: [{ k: 'n', v: frac(1575, 100), s: 1 }], want: '8,5' },
+      { name: 'x', left: [{ k: 'x', v: frac(1), s: 1 }, { k: 'n', v: frac(325, 100), s: 1 }], right: [{ k: 'n', v: frac(95, 10), s: 1 }], want: '6,25' },
       { name: 'x', left: [{ k: 'n', v: frac(12), s: 1 }, { k: 'x', v: frac(1), s: -1 }], right: [{ k: 'n', v: frac(5), s: 1 }], want: '7' }
     ],
     gcd: gcd, frac: frac, add: add, sub: sub, mul: mul, div: div, neg: neg, fmt: fmt,
@@ -138,9 +138,9 @@
     LEVELS_EN: LVL_EN,
     EXPRS: [
       { show: '10 + 36 : 2 \u00b7 3', answer: '64', toks: [num(10), op('+'), num(36), op(':'), num(2), op('\u00b7'), num(3)] },
-      { show: '5 + 2 \u00b7 (8 \u2212 3\u00b2)', answer: '3', toks: [num(5), op('+'), num(2), op('\u00b7'), br('('), num(8), op(MINUS), pw(3, 2), br(')')] },
+      { show: '5 + 2 \u00b7 (7 \u2212 2\u00b3)', answer: '3', toks: [num(5), op('+'), num(2), op('\u00b7'), br('('), num(7), op(MINUS), pw(2, 3), br(')')] },
       { show: '1,2 \u2212 3\u00b2 + 7,5 : 3', answer: '\u22125,3', toks: [num(12, 10), op(MINUS), pw(3, 2), op('+'), num(75, 10), op(':'), num(3)] },
-      { show: '2 \u00b7 (1,5 + 4,5) : 2\u00b2', answer: '3', toks: [num(2), op('\u00b7'), br('('), num(15, 10), op('+'), num(45, 10), br(')'), op(':'), pw(2, 2)] },
+      { show: '6 \u00b7 (1,5 + 2,5) : 2\u00b3', answer: '3', toks: [num(6), op('\u00b7'), br('('), num(15, 10), op('+'), num(25, 10), br(')'), op(':'), pw(2, 3)] },
       { show: '12 : 4 : 3', answer: '1', toks: [num(12), op(':'), num(4), op(':'), num(3)] },
       { show: '12 \u00b7 0,04 \u2212 (\u22123)', answer: '3,48', toks: [num(12), op('\u00b7'), num(4, 100), op(MINUS), br('('), num(-3), br(')')] }
     ],

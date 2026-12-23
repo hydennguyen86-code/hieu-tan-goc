@@ -188,7 +188,7 @@
       draw();
       return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
     }
-    var caseSeg = seg({ vi: 'Chọn cặp nguyên tử', en: 'Choose the atoms' }, CASES.map(function (c) {
+    var caseSeg = seg({ vi: 'Chọn cặp nguyên tử', en: 'Choose the atoms' }, CASES.filter(function (c) { return c.id !== 'nh3'; }).map(function (c) {
       var label = c.id === 'ne' ? 'Ne + Ne' : c.formula;
       return { value: c.id, label: { vi: label, en: label } };
     }), function () { return caseId; }, function (v) { caseId = v; st = model.create(v); say(intro()); render(); }, 'case');

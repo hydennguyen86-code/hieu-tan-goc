@@ -109,7 +109,7 @@ const S = lesson.steps;
 const VI_MARKS = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 
 test('open-source ideas (08/12/2026): placed right, within limits, old ids kept', () => {
-  assert.equal(lesson.version, 5);   // 10/12: ảnh AI
+  assert.equal(lesson.version, 6);   // 10/12: ảnh AI
   assert.equal(S.why.blocks.length, 14);
   assert.deepEqual(Array.from(S.practice.questions.map((q) => q.id)), ['p-sort-substances', 'p-ion-error', 'p-na2o', 'c7-mol-whatif-o2-o3', 'p-fluorine', 'p-bond-type', 'p-mass', 'p-conduct']);
   assert.deepEqual(Array.from(S.apply.questions.map((q) => q.id)), ['a-salt-field', 'a-wet-hands', 'a-bulb', 'a-gas-label', 'c7-mol-apply-ch4-co2', 'a-own']);
@@ -129,4 +129,45 @@ test('new questions: one right answer, bilingual, pictures count the atoms, no H
   assert.equal(count(o.figure.svg, 'O'), 5, 'O2 + O3 = 5 oxygen balls');
   assert.equal(count(c.figure.svg, 'H'), 4); assert.equal(count(c.figure.svg, 'C'), 2); assert.equal(count(c.figure.svg, 'O'), 2);
   assert.equal(1 * 12 + 4 * 1, 16); assert.equal(12 + 2 * 16, 44); assert.equal(2 * 16, 32); assert.equal(3 * 16, 48);
+});
+
+
+function checkSvgTextFit(svg) {
+  const num = (tag, attr) => {
+    const m = tag.match(new RegExp(attr + '="([\\d.]+)"'));
+    return m ? parseFloat(m[1]) : NaN;
+  };
+  const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map((m) => ({
+    x: num(m[0], 'x'), y: num(m[0], 'y'), w: num(m[0], 'width'), h: num(m[0], 'height')
+  })).filter((r) => !Number.isNaN(r.w) && r.w < 380);
+  const overflows = [];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const attrs = m[1];
+    const txt = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) continue;
+    const x = num(attrs, 'x'), y = num(attrs, 'y'), fs = num(attrs, 'font-size') || 16;
+    const isEn = /class="[^"]*\ben\b/.test(attrs);
+    const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (!box) continue;
+    const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+    if (est >= box.w - 16) overflows.push({ txt, est: Math.round(est), avail: box.w - 16 });
+  }
+  return overflows;
+}
+
+test('c7-molecules: Rule 91 SVG text fits inside boxes (+ negative self-test)', () => {
+  const synthetic = '<svg><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">CHU QUA DAI</text></svg>';
+  assert.ok(checkSvgTextFit(synthetic).length > 0, 'negative self-test must detect overflow');
+
+  const svgs = [];
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') svgs.push(o.svg);
+    for (const v of Object.values(o)) walk(v);
+  })(KL.lessons['c7-molecules']);
+  assert.ok(svgs.length > 0);
+  for (const s of svgs) {
+    assert.deepEqual(checkSvgTextFit(s), []);
+  }
 });

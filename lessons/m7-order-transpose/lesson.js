@@ -31,10 +31,10 @@
   function geom(list) {
     var x = 0, out = [];
     list.forEach(function (c) {
-      var w = c[1] === 'o' ? 26 : (c[1] === 'b' ? 20 : (String(c[0]).length > 3 ? 62 : (String(c[0]).length === 3 ? 54 : 42)));
-      out.push({ s: c[0], k: c[1], w: w, x: x }); x += w + 6;
+      var w = c[1] === 'o' ? 28 : (c[1] === 'b' ? 20 : Math.max(34, Math.ceil(String(c[0]).length * 12.5) + 18));
+      out.push({ s: c[0], k: c[1], w: w, x: x }); x += w + 4;
     });
-    return { it: out, total: x - 6 };
+    return { it: out, total: x - 4 };
   }
   /** Draws the chip row centred in the 400 frame; opts.hl = chip indexes to light up, opts.range = a frame around a run. */
   function expr(list, y, opts) {
@@ -47,8 +47,8 @@
     g.it.forEach(function (c, k) {
       var on = (opts.hl || []).indexOf(k) >= 0;
       var col = c.k === 'o' ? ORANGE : (c.k === 'b' ? MUTED : BLUE);
-      if (c.k === 'n') s += box(c.x + x0 + 6, y + 5, c.w - 12, 44, on ? '#fef9c3' : '#ffffff', on ? PURPLE : col);
-      else if (on) s += box(c.x + x0 + 1, y + 9, c.w - 2, 36, '#fef9c3', PURPLE);
+      if (c.k === 'n') s += box(c.x + x0, y + 5, c.w, 44, on ? '#fef9c3' : '#ffffff', on ? PURPLE : col);
+      else if (on) s += box(c.x + x0 - 2, y + 9, c.w + 4, 36, '#fef9c3', PURPLE);
       s += L(c.x + x0 + c.w / 2, y + 35, c.s, on ? PURPLE : (c.k === 'n' ? INK : col), 22);
     });
     var mid = function (k) { return Math.round(x0 + g.it[k].x + g.it[k].w / 2); };
@@ -60,8 +60,8 @@
     var s = ln(110, 96, 310, 96, INK, 5) +
       '<path d="M210,100 L188,150 L232,150 Z" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2.5"/>' +
       ln(176, 150, 244, 150, MUTED, 4) + ln(110, 96, 110, 132, MUTED, 3) + ln(310, 96, 310, 132, MUTED, 3) +
-      box(40, 132, 140, 58, '#eff6ff', BLUE) + box(50, 144, 76, 34, '#ffffff', BLUE) + L(88, 167, '5,1 kg', INK, 22) +
-      dot(152, 161, 21, '#fbbf24') + L(152, 169, '?', INK, 22) +
+      box(40, 132, 140, 58, '#eff6ff', BLUE) + box(44, 144, 92, 34, '#ffffff', BLUE) + L(90, 167, '5,1 kg', INK, 22) +
+      dot(158, 161, 18, '#fbbf24') + L(158, 169, '?', INK, 22) +
       box(240, 132, 140, 58, '#fff7ed', ORANGE) + box(262, 144, 96, 34, '#ffffff', ORANGE) + L(310, 167, '7 kg', INK, 22);
     s += T(200, 38, 'cân đang thăng bằng', 'the scale balances', { size: 22, weight: 800, fill: PURPLE });
     s += T(200, 216, 'Quả bưởi nặng bao nhiêu?', 'How heavy is the pomelo?', { size: 22, weight: 800, fill: INK });
@@ -91,10 +91,10 @@
   /* nested brackets: round, then square, then curly */
   var figNested = (function () {
     var s = L(200, 42, '( )  →  [ ]  →  { }', PURPLE, 26);
-    s += box(70, 62, 260, 52, '#ffffff', MUTED) + L(200, 98, '2 + [3 · (4 ' + M + ' 1)]', INK, 26);
-    s += L(200, 150, '( ):  4 ' + M + ' 1 = 3', INK, 22);
+    s += box(70, 62, 260, 52, '#ffffff', MUTED) + L(200, 98, '4 + [3 · (5 ' + M + ' 2)]', INK, 26);
+    s += L(200, 150, '( ):  5 ' + M + ' 2 = 3', INK, 22);
     s += L(200, 186, '[ ]:  3 · 3 = 9', INK, 22);
-    s += L(200, 224, '2 + 9 = 11', GREEN, 24);
+    s += L(200, 224, '4 + 9 = 13', GREEN, 24);
     s += T(200, 264, 'tròn, rồi vuông, rồi nhọn', 'round, then square, then curly', { size: 22, weight: 800, fill: INK });
     return pic(s, 300);
   })();
@@ -117,8 +117,8 @@
     return pic(s, 246);
   })();
 
-  /* ---------- check 1: three ways to read 20 − 2·3² ---------- */
-  var eVal = expr([['20', 'n'], [M, 'o'], ['2', 'n'], ['·', 'o'], ['3²', 'n'], ['=', 'o'], ['?', 'n']], 18, {});
+  /* ---------- check 1: three ways to read 70 − 3·2² ---------- */
+  var eVal = expr([['70', 'n'], [M, 'o'], ['3', 'n'], ['·', 'o'], ['2²', 'n'], ['=', 'o'], ['?', 'n']], 18, {});
   var figValue = (function () {
     var s = eVal.svg;
     var lv = [['( )', MUTED], ['aⁿ', PURPLE], ['· :', ORANGE], ['+ ' + M, BLUE]];
@@ -208,19 +208,19 @@
       L(200, 108, '( )  →  [ ]  →  { }', INK, 24) +
       T(200, 142, 'mũ → × : → + −', 'power → × : → + −', { size: 22, weight: 800, fill: INK });
     function cell(tx, ty, stroke, lines, vi, en, ink) {
-      var g = '<g transform="translate(' + tx + ',' + ty + ')"><rect x="0" y="0" width="176" height="168" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>';
-      lines.forEach(function (l, k) { g += L(88, 34 + k * 33, l[0], l[1] || INK, 22); });
-      return g + T(88, 136, vi, en, { size: 22, weight: 800, fill: ink }) + '</g>';
+      var g = '<g transform="translate(' + tx + ',' + ty + ')"><rect x="0" y="0" width="186" height="168" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>';
+      lines.forEach(function (l, k) { g += L(93, 34 + k * 33, l[0], l[1] || INK, 22); });
+      return g + T(93, 136, vi, en, { size: 22, weight: 800, fill: ink }) + '</g>';
     }
-    s += cell(16, 196, BLUE, [['5 + 2·(8 − 3²)'], ['= 5 + 2·(−1)'], ['= 3', GREEN]], 'Ngoặc trước', 'Brackets first', '#1d4ed8');
-    s += cell(208, 196, PURPLE, [['20 − 2·3²'], ['= 20 − 18'], ['= 2', GREEN]], 'Mũ trước', 'Powers first', '#4c1d95');
-    s += cell(16, 376, ORANGE, [['10 + 36 : 2·3'], ['= 10 + 18·3'], ['= 64', GREEN]], 'Trái trước', 'Left first', '#c2410c');
-    s += cell(208, 376, MUTED, [['7,5 − 2,5 + 4,5'], ['= 5 + 4,5'], ['= 9,5', GREEN]], 'Cộng trừ cuối', '+ and − last', '#475569');
+    s += cell(8, 196, BLUE, [['5 + 2·(4−3²)'], ['= 5 + 2·(−5)'], ['= −5', GREEN]], 'Ngoặc trước', 'Brackets first', '#1d4ed8');
+    s += cell(206, 196, PURPLE, [['15 − 2·2³'], ['= 15 − 16'], ['= −1', GREEN]], 'Mũ trước', 'Powers first', '#4c1d95');
+    s += cell(8, 376, ORANGE, [['10 + 36 : 2·3'], ['= 10 + 18·3'], ['= 64', GREEN]], 'Trái trước', 'Left first', '#c2410c');
+    s += cell(206, 376, MUTED, [['7,5 − 2 + 4,5'], ['= 5,5 + 4,5'], ['= 10', GREEN]], 'Cộng trừ cuối', '+ and − last', '#475569');
     s += '<rect x="20" y="560" width="360" height="240" rx="20" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
       T(200, 596, 'CHUYỂN VẾ', 'MOVE A TERM', { size: 26, weight: 800, fill: RED }) +
       L(200, 660, 'a + b = c ⟹ a = c − b', INK, 22) + L(200, 694, 'a − b = c ⟹ a = c + b', INK, 22) +
-      L(200, 740, 'x − 5 = 12 ⟹ x = 17 ✓', GREEN, 22) +
-      L(200, 776, 'x = 12 − 5 = 7 ✗', RED, 22);
+      L(200, 740, 'x − 7 = 15 ⟹ x = 22 ✓', GREEN, 22) +
+      L(200, 776, 'x = 15 − 7 = 8 ✗', RED, 22);
     return s + '</svg>';
   })();
 
@@ -254,19 +254,19 @@
   /* why: remove 5.1 from both pans of x + 5.1 = 7, the scale stays level */
   var figBalanceBoth = (function () {
     var s = T(200, 30, 'Bỏ 5,1 ở hai đĩa', 'Remove 5.1 on both', { size: 18, weight: 800, fill: RED });
-    s += scale(96, 66, 58, 150) + chip(6, 118, 30, 32, 'x', '#dbeafe', BLUE, 20) + chip(38, 118, 42, 32, '5,1', '#ffedd5', RED, 18, true) +
+    s += scale(96, 66, 58, 150) + chip(6, 118, 30, 32, 'x', '#dbeafe', BLUE, 20) + chip(38, 118, 48, 32, '5,1', '#ffedd5', RED, 18, true) +
       arrowR(59, 114, 59, 92, RED) + L(59, 84, M + '5,1', RED, 18) +
       chip(138, 118, 32, 32, '7', '#bfdbfe', '#1d4ed8', 20) + arrowR(154, 114, 154, 92, RED) + L(154, 84, M + '5,1', RED, 18);
     s += L(96, 196, 'x + 5,1 = 7', INK, 18);
     s += arrowR(188, 104, 212, 104, PURPLE);
-    s += scale(290, 66, 54, 150) + chip(221, 118, 30, 32, 'x', '#dbeafe', BLUE, 20) + chip(306, 118, 76, 32, '7 ' + M + ' 5,1', '#bfdbfe', '#1d4ed8', 18);
+    s += scale(290, 66, 54, 150) + chip(221, 118, 30, 32, 'x', '#dbeafe', BLUE, 20) + chip(298, 118, 88, 32, '7 ' + M + ' 5,1', '#bfdbfe', '#1d4ed8', 18);
     s += L(290, 196, 'x = 1,9', GREEN, 18);
     return pic(s, 220);
   })();
   /* check: x + 4 = 11 on a level scale (no arrows, so the answer is not shown) */
   var figBalance4 = (function () {
     var s = scale(200, 70, 120, 128) +
-      chip(46, 86, 56, 42, 'x', '#dbeafe', BLUE, 22) + chip(104, 86, 60, 42, '4 kg', '#ffedd5', ORANGE, 22) +
+      chip(46, 86, 56, 42, 'x', '#dbeafe', BLUE, 22) + chip(104, 86, 68, 42, '4 kg', '#ffedd5', ORANGE, 22) +
       chip(276, 86, 84, 42, '11 kg', '#cbd5e1', '#334155', 22);
     s += L(200, 196, 'x + 4 = 11', INK, 22);
     return pic(s, 220);
@@ -297,7 +297,7 @@
 
   KL.registerLesson({
     id: 'm7-order-transpose',
-    version: 5,
+    version: 6,
     minutes: 30,
     summary: { vi: 'Vì sao 2 + 3·4 bằng 14 chứ không phải 20, và vì sao đẩy một số hạng qua dấu = thì phải đổi dấu nó.', en: 'Why 2 + 3·4 is 14 and not 20, and why a term pushed across the = sign has to change its sign.' },
 
@@ -337,9 +337,9 @@
         figure: { svg: figScale, alt: { vi: 'Cân thăng bằng: đĩa trái có khối ghi 5,1 kg và một quả bưởi tròn mang dấu hỏi; đĩa phải có khối ghi 7 kg.', en: 'A level balance: the left pan holds a 5.1 kg block and a round pomelo marked with a question mark; the right pan holds a 7 kg block.' } },
         prompt: { vi: 'Quả bưởi nặng bao nhiêu ki-lô-gam?', en: 'How many kilograms does the pomelo weigh?' },
         options: [
-          { text: { vi: '12,1 kg, vì cộng nặng hai đĩa', en: '12.1 kg, by adding both pans together' } },
-          { text: { vi: '1,9 kg, vì đĩa trái cũng phải đủ 7 kg', en: '1.9 kg, because the left pan must reach 7 kg too' } },
-          { text: { vi: '5,1 kg, vì hai đĩa cân bằng nhau', en: '5.1 kg, because the two pans match' } }
+          { text: { vi: '12,1 kg, vì cộng cả hai đĩa cân lại', en: '12.1 kg, by adding both pans together' } },
+          { text: { vi: '1,9 kg, vì đĩa trái cũng đủ 7 kg', en: '1.9 kg, so the left pan totals 7 kg' } },
+          { text: { vi: '5,1 kg, vì hai đĩa cân bằng', en: '5.1 kg, because the two pans match' } }
         ],
         answer: 1,
         reveal: { vi: 'Quả bưởi nặng **1,9 kg**. Cân thăng bằng nghĩa là **hai vế bằng nhau**: 5,1 + bưởi = 7. Muốn biết bưởi, con bớt 5,1 kg ở đĩa trái thì cũng phải bớt 5,1 kg ở đĩa phải, còn lại bưởi = 7 − 5,1 = 1,9 kg. Cách viết gọn của việc bớt cùng một số ở hai vế gọi là **quy tắc chuyển vế**. Hôm nay con học hai việc đi cùng nhau: làm phép tính nào trước, và chuyển một số hạng qua dấu = thì phải làm gì với dấu của nó.', en: 'The pomelo weighs **1.9 kg**. A level scale means **two equal sides**: 5.1 + pomelo = 7. To see the pomelo, take 5.1 kg off the left pan and the same 5.1 kg off the right, leaving pomelo = 7 − 5.1 = 1.9 kg. The short way of writing "take the same number off both sides" is called the **transposing rule**. Today you learn the two rules that travel together: which operation to do first, and what happens to a sign when a term crosses the = sign.' }
@@ -369,7 +369,7 @@
           { type: 'chain', title: { vi: 'Bốn tầng ưu tiên', en: 'The four levels' }, items: [
             { svg: figBrackets, alt: { vi: 'Hàng ô 5 + 2 · (8 − 3²), khung vàng ôm trọn cụm trong ngoặc.', en: 'A chip row 5 + 2 · (8 − 3²) with a yellow frame around the whole bracketed group.' },
               text: { vi: 'Ngoặc như một phòng riêng: tính hết trong ngoặc rồi mới ra ngoài. Ở 5 + 2·(8 − 3²), ngoặc đi trước.', en: 'A bracket is a closed room: finish inside it before going out. In 5 + 2·(8 − 3²) the bracket goes first.' } },
-            { svg: figNested, alt: { vi: 'Dòng ( ) → [ ] → { }; biểu thức 2 + [3 · (4 − 1)]; bên dưới 4 − 1 = 3, rồi 3 · 3 = 9, rồi 2 + 9 = 11.', en: 'The line ( ) → [ ] → { }; the expression 2 + [3 · (4 − 1)]; below, 4 − 1 = 3, then 3 · 3 = 9, then 2 + 9 = 11.' },
+            { svg: figNested, alt: { vi: 'Dòng ( ) → [ ] → { }; biểu thức 4 + [3 · (5 − 2)]; bên dưới 5 − 2 = 3, rồi 3 · 3 = 9, rồi 4 + 9 = 13.', en: 'The line ( ) → [ ] → { }; the expression 4 + [3 · (5 − 2)]; below, 5 − 2 = 3, then 3 · 3 = 9, then 4 + 9 = 13.' },
               text: { vi: 'Ngoặc lồng nhau: ngoặc tròn ( ) trước, rồi ngoặc vuông [ ], sau cùng ngoặc nhọn { }.', en: 'Nested brackets: round ( ) first, then square [ ], and curly { } last.' } },
             { svg: figPower, alt: { vi: 'Hàng ô 1,2 − 3² + 7,5 : 3 với ô 3² được tô vàng; bên dưới = 1,2 − 9 + 2,5 = −7,8 + 2,5 = −5,3.', en: 'Chip row 1.2 − 3² + 7.5 : 3 with the 3² chip lit; below, = 1.2 − 9 + 2.5 = −7.8 + 2.5 = −5.3.' },
               text: { vi: 'Luỹ thừa, rồi nhân chia: 1,2 − 3² + 7,5 : 3 = 1,2 − 9 + 2,5 = **−5,3**.', en: 'Powers, then × and ÷: 1.2 − 3² + 7.5 : 3 = 1.2 − 9 + 2.5 = **−5.3**.' } },
@@ -380,12 +380,12 @@
           ] },
           { type: 'widget', widget: 'm7-order-transpose/ops' },
           { type: 'check', question: { id: 'c-value', type: 'mcq',
-            figure: { svg: figValue, alt: { vi: 'Hàng ô 20 − 2 · 3² = ?, bên dưới bốn tầng nối mũi tên: ngoặc, luỹ thừa, nhân chia, cộng trừ.', en: 'Chip row 20 − 2 · 3² = ?, and below it four levels joined by arrows: brackets, powers, × and ÷, + and −.' } },
-            prompt: { vi: 'Giá trị của 20 − 2·3² là bao nhiêu?', en: 'What is the value of 20 − 2·3²?' },
+            figure: { svg: figValue, alt: { vi: 'Hàng ô 70 − 3 · 2² = ?, bên dưới bốn tầng nối mũi tên: ngoặc, luỹ thừa, nhân chia, cộng trừ.', en: 'Chip row 70 − 3 · 2² = ?, and below it four levels joined by arrows: brackets, powers, × and ÷, + and −.' } },
+            prompt: { vi: 'Giá trị của 70 − 3·2² là bao nhiêu?', en: 'What is the value of 70 − 3·2²?' },
             options: [
-              { text: { vi: '2', en: '2' }, correct: true, feedback: { vi: 'Đúng. 3² = 9, rồi 2·9 = 18, cuối cùng 20 − 18 = 2.', en: 'Right. 3² = 9, then 2·9 = 18, and last 20 − 18 = 2.' } },
-              { text: { vi: '162', en: '162' }, feedback: { vi: 'Đó là (20 − 2)·3². Con làm trừ trước dù không có ngoặc, rồi nâng mũ số 18.', en: 'That is (20 − 2)·3². You subtracted first with no bracket to justify it, then squared the 18.' } },
-              { text: { vi: '−16', en: '−16' }, feedback: { vi: 'Đó là 20 − (2·3)². Con ghép 2 vào cơ số, nhưng dấu mũ chỉ đứng trên số 3.', en: 'That is 20 − (2·3)². You pulled the 2 into the base, but the exponent sits only on the 3.' } }
+              { text: { vi: '58', en: '58' }, correct: true, feedback: { vi: 'Đúng. 2² = 4, rồi 3·4 = 12, cuối cùng 70 − 12 = 58.', en: 'Right. 2² = 4, then 3·4 = 12, and last 70 − 12 = 58.' } },
+              { text: { vi: '268', en: '268' }, feedback: { vi: 'Đó là (70 − 3)·2². Con làm trừ trước dù không có ngoặc, rồi mới nhân 67 với 2².', en: 'That is (70 − 3)·2². You subtracted first with no bracket to justify it, then multiplied 67 by 2².' } },
+              { text: { vi: '34', en: '34' }, feedback: { vi: 'Đó là 70 − (3·2)². Con ghép 3 vào cơ số, nhưng dấu mũ chỉ đứng trên số 2.', en: 'That is 70 − (3·2)². You pulled the 3 into the base, but the exponent sits only on the 2.' } }
             ],
             explain: { vi: 'Không có ngoặc thì theo thứ tự: luỹ thừa, rồi nhân chia, rồi cộng trừ.', en: 'With no brackets the order is: powers, then × and ÷, then + and −.' } } },
           { type: 'callout', kind: 'myth', text: { vi: '**"2 + 3 · 4 = 20" vì đọc từ trái sang phải.** Sai. Nhân đứng trên cộng, nên 3·4 = 12 trước, được **14**. Muốn làm cộng trước thì phải viết hẳn **2 + 3** trong ngoặc.', en: '**"2 + 3 · 4 = 20" because you read left to right.** Wrong. Multiplication outranks addition, so 3·4 = 12 comes first and the answer is **14**. To add first you would have to write **(2 + 3)** inside brackets.' } },
@@ -415,12 +415,12 @@
             figure: { svg: figBalance4, alt: { vi: 'Cân đĩa thăng bằng: đĩa trái có túi x và quả cân 4 kg, đĩa phải có quả cân 11 kg; bên dưới ghi x + 4 = 11.', en: 'A level balance scale with bag x and a 4 kg weight on the left, an 11 kg weight on the right, and x + 4 = 11 below.' } },
             prompt: { vi: 'Cân thăng bằng: đĩa trái có gói x (kg) và quả cân 4 kg, đĩa phải có quả cân 11 kg. Muốn bên trái chỉ còn x mà cân vẫn thăng bằng, con làm gì?', en: 'A level scale has a bag x (kg) and a 4 kg weight on the left, and an 11 kg weight on the right. To leave x alone and keep it level, what do you do?' },
             options: [
-              { text: { vi: 'Bỏ 4 kg ở cả hai đĩa, được x = 11 − 4 = 7', en: 'Remove 4 kg from both pans, giving x = 11 − 4 = 7' }, correct: true, feedback: { vi: 'Đúng. Bỏ cùng 4 kg ở hai đĩa thì cân không nghiêng, và vế phải thành 11 − 4 = 7.', en: 'Right. Removing 4 kg from both pans keeps it level, leaving 11 − 4 = 7 on the right.' } },
+              { text: { vi: 'Bỏ cùng 4 kg ở cả hai đĩa, được x = 11 − 4 = 7', en: 'Remove 4 kg from both pans, giving x = 11 − 4 = 7' }, correct: true, feedback: { vi: 'Đúng. Bỏ cùng 4 kg ở hai đĩa thì cân không nghiêng, và vế phải thành 11 − 4 = 7.', en: 'Right. Removing 4 kg from both pans keeps it level, leaving 11 − 4 = 7 on the right.' } },
               { text: { vi: 'Bỏ 4 kg ở đĩa trái, giữ nguyên đĩa phải để được x = 11', en: 'Remove 4 kg on the left only, giving x = 11' }, feedback: { vi: 'Chỉ bỏ một bên thì cân nghiêng ngay. Muốn giữ dấu bằng, phải trừ 4 ở cả hai vế.', en: 'Taking off one side tips the scale. To keep equality, subtract 4 from both sides.' } },
-              { text: { vi: 'Thêm 4 kg vào đĩa phải để được x = 11 + 4 = 15', en: 'Add 4 kg to the right pan, giving x = 11 + 4 = 15' }, feedback: { vi: 'Bỏ bên trái mà lại thêm bên phải làm hai bên càng lệch. Chuyển +4 sang phải phải đổi thành −4.', en: 'Removing on the left while adding on the right tips it further. Moving +4 across turns it into −4.' } }
+              { text: { vi: 'Thêm 4 kg ở đĩa phải để ra x = 11 + 4 = 15', en: 'Add 4 kg to the right pan only, giving x = 11 + 4 = 15' }, feedback: { vi: 'Bỏ bên trái mà lại thêm bên phải làm hai bên càng lệch. Chuyển +4 sang phải phải đổi thành −4.', en: 'Removing on the left while adding on the right tips it further. Moving +4 across turns it into −4.' } }
             ],
             explain: { vi: 'Quy tắc chuyển vế đổi dấu chính là làm cùng một phép trừ (hoặc cộng) ở cả hai đĩa cân để giữ thăng bằng.', en: 'Moving a term and flipping its sign is simply subtracting (or adding) the same amount on both pans to stay level.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"x − 5 = 12 ⟹ x = 12 − 5 = 7".** Số hạng đi qua dấu = mà giữ nguyên dấu là sai. Phải thành x = 12 + 5 = **17**, vì 17 − 5 = 12.', en: '**"x − 5 = 12 implies x = 12 − 5 = 7."** Keeping a term\'s sign while moving it across = is wrong. It must be x = 12 + 5 = **17**, since 17 − 5 = 12.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"x − 7 = 15 ⟹ x = 15 − 7 = 8".** Số hạng đi qua dấu = mà giữ nguyên dấu là sai. Phải thành x = 15 + 7 = **22**, vì 22 − 7 = 15.', en: '**"x − 7 = 15 implies x = 15 − 7 = 8."** Keeping a term\'s sign while moving it across = is wrong. It must be x = 15 + 7 = **22**, since 22 − 7 = 15.' } },
           { type: 'callout', kind: 'tip', text: { vi: 'Làm xong thì **thay số trở lại** vào hai vế. Hai vế ra cùng một số thì đáp án đúng; khác nhau nghĩa là con đổi dấu thiếu một chỗ.', en: 'When you finish, **put the number back** into both sides. Same value on both sides means the answer works; different values mean a sign was missed.' } }
         ]
       },
@@ -428,7 +428,7 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: trên cùng là THỨ TỰ với ( ) → [ ] → { } và mũ → nhân chia → cộng trừ, nối xuống bốn ô ví dụ (5+2·(8−3²)=3; 20−2·3²=2; 10+36:2·3=64; 7,5−2,5+4,5=9,5). Dưới cùng là CHUYỂN VẾ với a+b=c ⟹ a=c−b, a−b=c ⟹ a=c+b, x−5=12 ⟹ x=17 được tích và x=12−5=7 bị gạch.', en: 'Map: at the top ORDER, with ( ) → [ ] → { } and power → × and ÷ → + and −, feeding four example cells (5+2·(8−3²)=3; 20−2·3²=2; 10+36:2·3=64; 7.5−2.5+4.5=9.5). At the bottom MOVE A TERM: a+b=c implies a=c−b, a−b=c implies a=c+b, with x−5=12 implies x=17 ticked and x=12−5=7 crossed out.' },
+          alt: { vi: 'Sơ đồ: trên cùng là THỨ TỰ với ( ) → [ ] → { } và mũ → nhân chia → cộng trừ, nối xuống bốn ô ví dụ (5+2·(4−3²)=−5; 15−2·2³=−1; 10+36:2·3=64; 7,5−2+4,5=10). Dưới cùng là CHUYỂN VẾ với a+b=c ⟹ a=c−b, a−b=c ⟹ a=c+b, x−7=15 ⟹ x=22 được tích và x=15−7=8 bị gạch.', en: 'Map: at the top ORDER, with ( ) → [ ] → { } and power → × and ÷ → + and −, feeding four example cells (5+2·(4−3²)=−5; 15−2·2³=−1; 10+36:2·3=64; 7.5−2+4.5=10). At the bottom MOVE A TERM: a+b=c implies a=c−b, a−b=c implies a=c+b, with x−7=15 implies x=22 ticked and x=15−7=8 crossed out.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: figBrackets, alt: { vi: 'Cụm trong ngoặc được khung vàng ôm lấy.', en: 'The bracketed group held in a yellow frame.' },
@@ -478,9 +478,9 @@
           { id: 'p-steps', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bạn Hương tính 9,8 + 1,5·6 + (6,8 − 2) : 3 và viết bước đầu là (9,8 + 1,5)·6 = 67,8. Hương sai chỗ nào?', en: 'Huong evaluates 9.8 + 1.5·6 + (6.8 − 2) : 3 and starts with (9.8 + 1.5)·6 = 67.8. Where is Huong wrong?' },
             options: [
-              { text: { vi: 'Hương gộp 9,8 + 1,5 trước phép nhân; phải tính ngoặc (6,8 − 2) và nhân, chia trước, cộng sau', en: 'Huong joined 9.8 + 1.5 before the multiplication; the bracket (6.8 − 2) and the × and ÷ come first, the adding last' }, correct: true, feedback: { vi: 'Đúng. Dấu cộng giữa 9,8 và 1,5 không cho phép gộp hai số đó: ngoặc, nhân và chia đều ưu tiên hơn cộng.', en: 'Right. The plus between 9.8 and 1.5 does not license grouping them: brackets, × and ÷ all outrank adding.' } },
-              { text: { vi: 'Hương đúng, biểu thức nào cũng đọc từ trái sang phải', en: 'Huong is right, every expression is read left to right' }, feedback: { vi: 'Trái sang phải chỉ dùng khi hai phép **cùng mức**. Ở đây 1,5·6 cao mức hơn 9,8 + 1,5.', en: 'Left to right only breaks ties within **one level**. Here 1.5·6 sits on a higher level than 9.8 + 1.5.' } },
-              { text: { vi: 'Sai ở ngoặc: 6,8 − 2 phải bằng 3,8', en: 'The bracket is wrong: 6.8 − 2 should be 3.8' }, feedback: { vi: '6,8 − 2 = 4,8: phần nguyên 6 − 2 = 4, phần thập phân 0,8 giữ nguyên. Giá trị đúng của cả biểu thức là 20,4.', en: '6.8 − 2 = 4.8: the whole part gives 6 − 2 = 4 and the 0.8 stays. The whole expression is worth 20.4.' } }
+              { text: { vi: 'Hương cộng 9,8 + 1,5 trước; phải làm ngoặc, nhân chia', en: 'Huong added 9.8 + 1.5 first instead of brackets and ×, ÷' }, correct: true, feedback: { vi: 'Đúng. Dấu cộng giữa 9,8 và 1,5 không cho phép gộp hai số đó: ngoặc, nhân và chia đều ưu tiên hơn cộng.', en: 'Right. The plus between 9.8 and 1.5 does not license grouping them: brackets, × and ÷ all outrank adding.' } },
+              { text: { vi: 'Hương đúng, biểu thức nào cũng tính lần lượt từ trái sang phải', en: 'Huong is right, every expression is computed left to right' }, feedback: { vi: 'Trái sang phải chỉ dùng khi hai phép **cùng mức**. Ở đây 1,5·6 cao mức hơn 9,8 + 1,5.', en: 'Left to right only breaks ties within **one level**. Here 1.5·6 sits on a higher level than 9.8 + 1.5.' } },
+              { text: { vi: 'Hương trừ sai trong ngoặc: 6,8 − 2 phải bằng 3,8', en: 'The bracket is wrong: 6.8 − 2 should be 3.8' }, feedback: { vi: '6,8 − 2 = 4,8: phần nguyên 6 − 2 = 4, phần thập phân 0,8 giữ nguyên. Giá trị đúng của cả biểu thức là 20,4.', en: '6.8 − 2 = 4.8: the whole part gives 6 − 2 = 4 and the 0.8 stays. The whole expression is worth 20.4.' } }
             ],
             explain: { vi: 'Thứ tự đúng: ngoặc 6,8 − 2 = 4,8; nhân 1,5·6 = 9; chia 4,8 : 3 = 1,6; cuối cùng cộng 9,8 + 9 + 1,6 = 20,4.', en: 'Correct order: bracket 6.8 − 2 = 4.8; multiply 1.5·6 = 9; divide 4.8 : 3 = 1.6; last, add 9.8 + 9 + 1.6 = 20.4.' } },
 
@@ -493,28 +493,28 @@
               { id: 'ct', label: { vi: 'Cộng và trừ', en: 'Add, subtract' } }
             ],
             items: [
-              { text: { vi: '5 + 2·(8 − 3²)', en: '5 + 2·(8 − 3²)' }, bucket: 'ngoac', feedback: { vi: 'Ngoặc sâu nhất được ưu tiên, và bên trong nó 3² = 9 làm trước 8 − 9.', en: 'The innermost bracket wins, and inside it 3² = 9 comes before 8 − 9.' } },
+              { text: { vi: '9 + 4·(6 − 2²)', en: '9 + 4·(6 − 2²)' }, bucket: 'ngoac', feedback: { vi: 'Ngoặc sâu nhất được ưu tiên, và bên trong nó 2² = 4 làm trước 6 − 4.', en: 'The innermost bracket wins, and inside it 2² = 4 comes before 6 − 4.' } },
               { text: { vi: '2·(1,5 + 4,5) : 2²', en: '2·(1.5 + 4.5) : 2²' }, bucket: 'ngoac', feedback: { vi: 'Có ngoặc thì ngoặc trước: 1,5 + 4,5 = 6. Chỉ sau đó mới tới 2².', en: 'Brackets first: 1.5 + 4.5 = 6. The power 2² waits until after that.' } },
-              { text: { vi: '20 − 2·3²', en: '20 − 2·3²' }, bucket: 'luy', feedback: { vi: 'Không ngoặc, nên luỹ thừa là tầng cao nhất còn lại: 3² = 9.', en: 'No brackets, so the power is the highest level left: 3² = 9.' } },
+              { text: { vi: '30 − 4·2³', en: '30 − 4·2³' }, bucket: 'luy', feedback: { vi: 'Không ngoặc, nên luỹ thừa là tầng cao nhất còn lại: 2³ = 8.', en: 'No brackets, so the power is the highest level left: 2³ = 8.' } },
               { text: { vi: '12 · 3² + 5', en: '12·3² + 5' }, bucket: 'luy', feedback: { vi: '3² = 9 trước, rồi nhân 12·9 = 108, rồi mới cộng 5.', en: 'First 3² = 9, then 12·9 = 108, only then the +5.' } },
-              { text: { vi: '10 + 36 : 2 · 3', en: '10 + 36 : 2 · 3' }, bucket: 'nc', feedback: { vi: 'Không ngoặc, không mũ, nên xuống tầng nhân chia và làm trái trước: 36 : 2 = 18.', en: 'No brackets, no powers, so drop to × and ÷ and start left: 36 : 2 = 18.' } },
-              { text: { vi: '7,5 − 2,5 + 4,5', en: '7.5 − 2.5 + 4.5' }, bucket: 'ct', feedback: { vi: 'Chỉ có cộng trừ nên đây là tầng đầu tiên và cũng là tầng cuối: làm trái sang phải.', en: 'Only add and subtract, so this level is first and last: work left to right.' } }
+              { text: { vi: '18 − 12 : 3 · 2', en: '18 − 12 : 3 · 2' }, bucket: 'nc', feedback: { vi: 'Không ngoặc, không mũ, nên xuống tầng nhân chia và làm trái trước: 12 : 3 = 4.', en: 'No brackets, no powers, so drop to × and ÷ and start left: 12 : 3 = 4.' } },
+              { text: { vi: '6,5 − 1,5 + 3', en: '6.5 − 1.5 + 3' }, bucket: 'ct', feedback: { vi: 'Chỉ có cộng trừ nên đây là tầng đầu tiên và cũng là tầng cuối: làm trái sang phải.', en: 'Only add and subtract, so this level is first and last: work left to right.' } }
             ],
             explain: { vi: 'Hỏi ba câu theo thứ tự: có ngoặc không? có luỹ thừa không? còn phép nào cùng mức để phải chọn trái trước?', en: 'Ask three questions in order: any brackets? any powers? which same-level operations are left, so the leftmost goes first?' } },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Con biết 20 − 2·3² = 2. Nếu thêm ngoặc thành (20 − 2)·3² thì kết quả đổi thế nào?', en: 'You know 20 − 2·3² = 2. If brackets are added to make (20 − 2)·3², how does the value change?' },
+            prompt: { vi: 'Ta có 20 − 2·3² = 2. Nếu thêm ngoặc thành (20 − 2)·3² thì kết quả đổi thế nào?', en: 'We have 20 − 2·3² = 2. If brackets are added to make (20 − 2)·3², how does the value change?' },
             options: [
-              { text: { vi: 'Thành 162, vì ngoặc buộc trừ trước rồi mới nâng mũ', en: 'It becomes 162, since the bracket forces the subtraction, then the squaring' }, correct: true, feedback: { vi: 'Đúng. 20 − 2 = 18, 3² = 9, rồi 18·9 = 162. Ngoặc đổi hẳn thứ tự nên đổi luôn đáp số.', en: 'Right. 20 − 2 = 18 and 3² = 9, so 18·9 = 162. A bracket rewrites the order and so rewrites the answer.' } },
+              { text: { vi: 'Thành 162, vì ngoặc buộc trừ trước rồi mới nâng luỹ thừa', en: 'It becomes 162, since brackets force subtracting before squaring' }, correct: true, feedback: { vi: 'Đúng. 20 − 2 = 18, 3² = 9, rồi 18·9 = 162. Ngoặc đổi hẳn thứ tự nên đổi luôn đáp số.', en: 'Right. 20 − 2 = 18 and 3² = 9, so 18·9 = 162. A bracket rewrites the order and so rewrites the answer.' } },
               { text: { vi: 'Vẫn 2, vì ngoặc chỉ thêm vào cho biểu thức dễ đọc hơn thôi', en: 'Still 2, since brackets are only added to make the line easier to read' }, feedback: { vi: 'Ngoặc là lệnh ưu tiên, không phải trang trí. Chính nó kéo phép trừ lên làm trước.', en: 'A bracket is an instruction, not decoration. It pushes the subtraction to the front of the queue.' } },
-              { text: { vi: 'Thành −16, vì ngoặc gộp 2·3 lại rồi mới nâng lên luỹ thừa', en: 'It becomes −16, since the bracket joins 2·3 before the squaring' }, feedback: { vi: 'Đó là giá trị của 20 − (2·3)², một cách thêm ngoặc khác. Với (20 − 2)·3² thì nhân nằm ngoài luỹ thừa.', en: 'That is the value of 20 − (2·3)², a different bracket placement. In (20 − 2)·3² the multiplication stands outside the power.' } }
+              { text: { vi: 'Thành −16, vì ngoặc gộp 2·3 rồi mới nâng luỹ thừa', en: 'It becomes −16, since the bracket joins 2·3 before the squaring' }, feedback: { vi: 'Đó là giá trị của 20 − (2·3)², một cách thêm ngoặc khác. Với (20 − 2)·3² thì nhân nằm ngoài luỹ thừa.', en: 'That is the value of 20 − (2·3)², a different bracket placement. In (20 − 2)·3² the multiplication stands outside the power.' } }
             ],
             explain: { vi: 'Cùng các số, khác ngoặc, khác kết quả: 2 và 162. Vì vậy đọc biểu thức phải nhìn ngoặc trước khi nhìn dấu.', en: 'Same numbers, different brackets, different result: 2 versus 162. So scan for brackets before you scan for signs.' } },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Bạn Toàn giải x − 5 = 12 và viết "chuyển 5 sang vế phải: x = 12 − 5 = 7". Toàn sai ở đâu?', en: 'Toan solves x − 5 = 12 and writes "move the 5 across: x = 12 − 5 = 7". Where is Toan wrong?' },
             options: [
-              { text: { vi: 'Toàn quên đổi dấu: đúng ra x = 12 + 5 = 17', en: 'Toan forgot the sign flip: it should be x = 12 + 5 = 17' }, correct: true, feedback: { vi: 'Đúng. Thử lại: 17 − 5 = 12, khớp vế phải. Chuyển vế mà không đổi dấu thì không bao giờ khớp.', en: 'Right. Check: 17 − 5 = 12, matching the right side. Move a term without flipping its sign and it never matches.' } },
+              { text: { vi: 'Toàn quên đổi dấu: đúng ra x = 12 + 5 = 17', en: 'Toan forgot the sign flip: x = 12 + 5 = 17' }, correct: true, feedback: { vi: 'Đúng. Thử lại: 17 − 5 = 12, khớp vế phải. Chuyển vế mà không đổi dấu thì không bao giờ khớp.', en: 'Right. Check: 17 − 5 = 12, matching the right side. Move a term without flipping its sign and it never matches.' } },
               { text: { vi: 'Phải chia hai vế cho 5 trước khi chuyển', en: 'Divide both sides by 5 first, then move' }, feedback: { vi: 'Ở đây 5 là một số hạng cộng thêm, không phải thừa số. Chia hai vế dùng cho 5·x = 12, không dùng cho x − 5 = 12.', en: 'Here 5 is an added term, not a factor. Dividing both sides belongs to 5·x = 12, not to x − 5 = 12.' } },
               { text: { vi: 'Toàn đúng, vì vế phải luôn lấy hiệu hai số', en: 'Toan is right, the right side is always a difference' }, feedback: { vi: 'Vế phải 12 − 5 = 7 không thỏa: thay 7 vào thì 7 − 5 = 2, khác 12. Quy tắc là đổi dấu, không phải cứ trừ.', en: 'The 12 − 5 = 7 fails the test: 7 − 5 = 2, not 12. The rule is flip the sign, not always subtract.' } },
               { text: { vi: 'Phải chuyển 12 sang vế trái thì mới được đổi dấu', en: 'The 12 must be moved to the left side for a sign flip' }, feedback: { vi: 'Chuyển vế nào cũng phải đổi dấu số hạng bị chuyển. Ở đây con chỉ cần chuyển số 5 và đổi −5 thành +5.', en: 'Whichever side you move to, the travelling term flips. Here just move the 5 and turn −5 into +5.' } }
@@ -532,10 +532,10 @@
             explain: { vi: 'x = 8,5. Thử lại: 8,5 + 7,25 = 15,75, hai vế khớp nhau.', en: 'x = 8.5. Check: 8.5 + 7.25 = 15.75, so both sides match.' } },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 479\" role=\"img\" aria-label=\"Sơ đồ nối khái niệm luỹ thừa với thứ tự thực hiện phép tính\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Luỹ thừa</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Powers</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">2³ = 2 × 2 × 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Luỹ thừa là phép nhân viết gọn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">A power is compact multiplication</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"247\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Thứ tự phép tính</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Order of operations</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Luỹ thừa → Nhân chia →</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"339\" font-size=\"24\">Cộng trừ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"19\">Powers → × ÷ → + −</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"396\" font-size=\"22\">Mở luỹ thừa trước khi nhân,</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"424\" font-size=\"22\">cộng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"447\" font-size=\"18\">Evaluate powers before × and +</text></g></svg>", alt: {"vi":"Vì luỹ thừa là phép nhân nhiều thừa số giống nhau viết gọn nên phải tính luỹ thừa trước nhân chia và cộng trừ.","en":"Because a power is repeated multiplication, evaluate powers before multiplying, dividing, adding or subtracting."} },
+            figure: { svg: "<svg viewBox=\"0 0 400 479\" role=\"img\" aria-label=\"Sơ đồ nối khái niệm luỹ thừa với thứ tự thực hiện phép tính\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Luỹ thừa</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Powers</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">2³ = 2 × 2 × 2</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Luỹ thừa là phép nhân lặp gọn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">A power is compact multiplication</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"247\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Thứ tự phép tính</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Order of operations</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">Luỹ thừa → Nhân chia →</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"339\" font-size=\"24\">Cộng trừ</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"364\" font-size=\"19\">Powers → × ÷ → + −</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"396\" font-size=\"22\">Mở luỹ thừa trước khi nhân,</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"424\" font-size=\"22\">cộng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"447\" font-size=\"18\">Evaluate powers before × and +</text></g></svg>", alt: {"vi":"Vì luỹ thừa là phép nhân nhiều thừa số giống nhau viết gọn nên phải tính luỹ thừa trước nhân chia và cộng trừ.","en":"Because a power is repeated multiplication, evaluate powers before multiplying, dividing, adding or subtracting."} },
             prompt: { vi: 'Bài Luỹ thừa dạy aⁿ là một tích viết gọn. Điều đó giải thích gì về việc tính 3² trước trong 20 − 2·3²?', en: 'The powers lesson says aⁿ is a product written short. What does that explain about doing 3² first in 20 − 2·3²?' },
             options: [
-              { text: { vi: '3² đã là một số duy nhất bằng 9, phải rút gọn trước khi nhân', en: '3² is already a single number equal to 9, so collapse it before multiplying' }, correct: true, feedback: { vi: 'Đúng. 3² = 3·3 = 9. Khi số mũ còn chưa được rút thành 9 thì 2·3² vẫn chưa tính được.', en: 'Right. 3² = 3·3 = 9. Until the exponent is collapsed into 9, the product 2·3² cannot be finished.' } },
+              { text: { vi: '3² đã là một số duy nhất bằng 9, phải rút gọn trước khi nhân', en: '3² is already one number equal to 9, so evaluate it before ×' }, correct: true, feedback: { vi: 'Đúng. 3² = 3·3 = 9. Khi số mũ còn chưa được rút thành 9 thì 2·3² vẫn chưa tính được.', en: 'Right. 3² = 3·3 = 9. Until the exponent is collapsed into 9, the product 2·3² cannot be finished.' } },
               { text: { vi: 'Luỹ thừa viết ở phía sau nên đương nhiên được tính sau, trái trước', en: 'A power is written later, so of course it is computed later, left first' }, feedback: { vi: 'Vị trí viết không quyết định thứ tự; chính **thứ tự lồng nhau** quyết định: luỹ thừa nằm trong nhân nên phải rút trước.', en: 'Where it is written decides nothing; the nesting does: a power hides inside the product, so it collapses first.' } },
               { text: { vi: 'Phép nhân ngắn hơn nên được làm trước', en: 'The shorter operation goes first' }, feedback: { vi: 'Độ dài không liên quan. Bảng ưu tiên là: ngoặc, luỹ thừa, nhân chia, cộng trừ.', en: 'Length is irrelevant. The priority table is brackets, powers, × and ÷, then + and −.' } }
             ],
@@ -564,10 +564,10 @@
             options: [
               { text: { vi: 'x = 1,9 thoả mãn 5,1 + x = 7', en: 'x = 1.9 fits 5.1 + x = 7' }, correct: true, feedback: { vi: 'Đúng. 5,1 + 1,9 = 7, hai vế bằng nhau.', en: 'Right. 5.1 + 1.9 = 7, so the two sides agree.' } },
               { text: { vi: 'x = 8,5 thoả mãn x + 7,25 = 15,75', en: 'x = 8.5 fits x + 7.25 = 15.75' }, correct: true, feedback: { vi: 'Đúng. 8,5 + 7,25 = 15,75. Đây là kết quả của x = 15,75 − 7,25.', en: 'Right. 8.5 + 7.25 = 15.75, coming from x = 15.75 − 7.25.' } },
-              { text: { vi: 'a = −3 thoả mãn a + 6 = −9', en: 'a = −3 fits a + 6 = −9' }, feedback: { vi: 'Sai. −3 + 6 = 3, khác −9. Con chuyển +6 mà quên đổi dấu, thành −9 + 6.', en: 'No. −3 + 6 = 3, not −9. You moved the +6 without flipping it, writing −9 + 6.' } },
-              { text: { vi: 'b = −11 thoả mãn b − 8 = −3', en: 'b = −11 fits b − 8 = −3' }, feedback: { vi: 'Sai. −11 − 8 = −19. Đúng là b = −3 + 8 = 5 vì số −8 sang vế kia thành +8.', en: 'No. −11 − 8 = −19. It should be b = −3 + 8 = 5, since the −8 arrives as +8.' } }
+              { text: { vi: 'y = −2 thoả mãn y + 9 = −7', en: 'y = −2 fits y + 9 = −7' }, feedback: { vi: 'Sai. −2 + 9 = 7, khác −7. Chuyển +9 sang vế phải thành −9: y = −7 − 9 = −16.', en: 'No. −2 + 9 = 7, not −7. Move the +9 across as −9: y = −7 − 9 = −16.' } },
+              { text: { vi: 't = 4 thoả mãn t − 7 = −11', en: 't = 4 fits t − 7 = −11' }, feedback: { vi: 'Sai. 4 − 7 = −3, khác −11. Đúng là t = −11 + 7 = −4 vì số −7 sang vế kia thành +7.', en: 'No. 4 − 7 = −3, not −11. It should be t = −11 + 7 = −4, since the −7 arrives as +7.' } }
             ],
-            explain: { vi: 'Hai câu đúng là x = 1,9 và x = 8,5. Còn a + 6 = −9 cho a = −15, b − 8 = −3 cho b = 5.', en: 'The two true statements are x = 1.9 and x = 8.5. As for the others, a + 6 = −9 gives a = −15 and b − 8 = −3 gives b = 5.' } },
+            explain: { vi: 'Hai câu đúng là x = 1,9 và x = 8,5. Còn y + 9 = −7 cho y = −16, t − 7 = −11 cho t = −4.', en: 'The two true statements are x = 1.9 and x = 8.5. As for the others, y + 9 = −7 gives y = −16 and t − 7 = −11 gives t = −4.' } },
 
           { id: 'a-flowers', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Lớp 7A đặt 4 bó hoa, mỗi bó 45 nghìn đồng, và trả thêm 12 nghìn đồng tiền gói. Lớp đó trả bao nhiêu tiền?', en: 'Class 7A orders 4 bouquets at 45 thousand dong each plus 12 thousand for wrapping. How much do they pay?' },
@@ -636,7 +636,7 @@
    }
   },
   "p-whatif": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Không ngoặc</text><text class=\"en\" x=\"102\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">No brackets</text></g><text x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">20 − 2 · 3² = 2</text><line x1=\"102\" y1=\"168\" x2=\"116.6\" y2=\"142.1\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"120,136 119.3,143.6 113.8,140.6\" fill=\"#2563eb\"/><text x=\"102\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">3² = 9</text><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Thêm ngoặc</text><text class=\"en\" x=\"298\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Add brackets</text></g><rect x=\"220\" y=\"96\" width=\"84\" height=\"40\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"298\" y=\"124\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">(20 − 2) · 3² = ?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Không ngoặc</text><text class=\"en\" x=\"102\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">No brackets</text></g><text x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">20 − 2 · 3² = 2</text><line x1=\"102\" y1=\"168\" x2=\"116.6\" y2=\"142.1\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"120,136 119.3,143.6 113.8,140.6\" fill=\"#2563eb\"/><text x=\"102\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">3² = 9</text><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Thêm ngoặc</text><text class=\"en\" x=\"298\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Add brackets</text></g><rect x=\"208\" y=\"96\" width=\"184\" height=\"40\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"300\" y=\"124\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#ea580c\">(20−2)·3² = ?</text></svg>",
    "alt": {
     "vi": "So sánh 20 − 2·3² không ngoặc và (20 − 2)·3² có ngoặc.",
     "en": "Comparison of 20 - 2*3^2 = 2 without brackets versus (20 - 2)*3^2 = ? with brackets."
@@ -680,7 +680,7 @@
    }
   },
   "power-times": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"22\" width=\"176\" height=\"176\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"104\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">2 · 3²</text><text x=\"104\" y=\"122\" text-anchor=\"middle\" font-size=\"20\" fill=\"#1e293b\">= 2 · 9</text><text x=\"104\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">= 18</text><rect x=\"208\" y=\"22\" width=\"176\" height=\"176\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"242\" y=\"48\" width=\"108\" height=\"44\" rx=\"22\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"296\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">(2 · 3)²</text><text x=\"296\" y=\"122\" text-anchor=\"middle\" font-size=\"20\" fill=\"#1e293b\">= 6²</text><text x=\"296\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">= 36</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"22\" width=\"176\" height=\"176\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"104\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">2 · 3²</text><text x=\"104\" y=\"122\" text-anchor=\"middle\" font-size=\"20\" fill=\"#1e293b\">= 2 · 9</text><text x=\"104\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">= 18</text><rect x=\"208\" y=\"22\" width=\"176\" height=\"176\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"232\" y=\"48\" width=\"128\" height=\"44\" rx=\"22\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"296\" y=\"78\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">(2 · 3)²</text><text x=\"296\" y=\"122\" text-anchor=\"middle\" font-size=\"20\" fill=\"#1e293b\">= 6²</text><text x=\"296\" y=\"166\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">= 36</text></svg>",
    "alt": {
     "vi": "Bảng chia đôi so sánh 2·3² = 18 bên trái và (2·3)² = 36 bên phải.",
     "en": "Split board comparing 2*3^2 = 18 on the left versus (2*3)^2 = 36 on the right."
