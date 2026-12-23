@@ -1,15 +1,14 @@
-/* [Qoder-dot11] m8-functions-graphs widgets: "point-lab" = a coordinate plane the child taps and drags.
+/* [Qoder-dot11] m8-functions-graphs widgets: "point-lab" = mặt phẳng toạ độ Oxy tương tác (Chương trình GDPT 2018 lớp 8).
  *   Mode "Đặt điểm": kéo điểm M trên mặt phẳng Oxy. Bảng báo cặp toạ độ (hoành độ trước, tung độ sau),
- *     điểm ở góc phần tư nào, và có thuộc đồ thị đang chọn hay không (y = x² − 1, y = 12/x, hay một bảng giá trị).
+ *     điểm ở góc phần tư nào, và có thuộc đồ thị đang chọn hay không (y = x² − 1, y = 8/x).
  *   Mode "Bảng": bảng giá trị của hàm số đang chọn, rồi câu "x = ? thì y = ?" với bốn số để bấm.
- * Mọi hình của bài (mặt phẳng, biểu đồ đoạn thẳng, bảng) đều vẽ từ model này, nên số và điểm không thể lệch nhau.
+ * Mọi hình của bài (mặt phẳng, biểu đồ đoạn thẳng, bảng) đều vẽ từ model này, nên số và điểm không lệch nhau.
  * Model thuần (không DOM): KL.widgets['m8-functions-graphs/point-lab'].model
- * Số liệu tự đặt, lấy theo tình huống của SGK Bài 27 (ô tô bán theo tháng, nhiệt độ trong ngày, xe chạy đều).
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var T = KL.svg.t, esc = KL.svg.esc;
+  var esc = KL.svg.esc;
 
   var INK = '#1e293b', BLUE = '#2563eb', DBLUE = '#1d4ed8', ORANGE = '#ea580c', DORANGE = '#c2410c',
     GREEN = '#15803d', DGREEN = '#166534', MUTED = '#64748b', RED = '#dc2626', PURPLE = '#7c3aed', TEAL = '#0d9488';
@@ -26,13 +25,35 @@
     int = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     return (n < 0 ? '−' : '') + int + (dec ? (lang === 'en' ? '.' : ',') + dec : '');
   }
-  /** a pair of coordinates the way the book writes it: (−2; 3) */
+  /** a pair of coordinates: (−2; 3) */
   function pair(x, y, lang) { return '(' + fmt(x, lang) + '; ' + fmt(y, lang) + ')'; }
 
-  /* ---------- tiny drawing kit (strings only, so the vm can use it too) ---------- */
+  /* ---------- Rule 91 text & drawing kit (vi >= 21, en >= 18, dy >= 25, neutral >= 18) ---------- */
+  var FS = 21, EN_FS = 18, BI_DY = 25, NUM_FS = 18;
+  var FOOT_W = 350;
+
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var anc = o.anchor || 'middle', fill = o.fill || INK, w = o.weight || 800;
+    var rim = o.rim ? ' stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round"' : '';
+    var vStr = String(vi == null ? '' : vi);
+    var eStr = en == null ? '' : String(en);
+    if (!eStr || eStr === vStr) {
+      var ns = Math.max(NUM_FS, o.size || NUM_FS);
+      return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" font-size="' + ns +
+        '" font-weight="' + w + '" fill="' + fill + '"' + rim + '>' + esc(vStr) + '</text>';
+    }
+    var vs = Math.max(FS, o.size || FS), es = Math.max(EN_FS, o.enSize || EN_FS);
+    var dy = Math.ceil(vs * 1.15) + 1;
+    return '<g class="bi-svg"><text class="vi" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc +
+      '" font-size="' + vs + '" font-weight="' + w + '" fill="' + fill + '"' + rim + '>' + esc(vStr) + '</text>' +
+      '<text class="en" x="' + r1(x) + '" y="' + r1(y + dy) + '" text-anchor="' + anc +
+      '" font-size="' + es + '" font-weight="700" fill="' + fill + '"' + rim + '>' + esc(eStr) + '</text></g>';
+  }
   function L(x, y, s, color, size, anchor) {
-    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || FS) +
-      '" font-weight="800" fill="' + (color || INK) + '" stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + s + '</text>';
+    var sz = Math.max(NUM_FS, size || NUM_FS);
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + sz +
+      '" font-weight="800" fill="' + (color || INK) + '" stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + esc(String(s)) + '</text>';
   }
   function ln(x1, y1, x2, y2, color, w, dash) {
     return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) +
@@ -40,11 +61,6 @@
   }
   function plate(w, h) { return '<rect width="' + w + '" height="' + h + '" rx="16" fill="#f8fafc"/>'; }
 
-  /* ---------- text that cannot run off a 400-wide picture ---------- */
-  /* Cỡ chữ trong hình: lớp 8 cần ≥ 18 trong khung 400 (AGENTS.md mục 4). LH = khoảng cách hai dòng chữ song ngữ
-   * (dòng Việt 18 + dòng Anh 14 bên dưới), đủ để dòng Anh không chạm dòng Việt kế tiếp. */
-  var FS = 18, LH = 38;
-  var FOOT_W = 366;                                     // widest line that still fits (18 px bold Vietnamese is ~10 px per letter)
   function greedyWrap(words, size, max) {
     var lines = [], cur = '';
     words.forEach(function (wd) {
@@ -54,7 +70,6 @@
     if (cur) lines.push(cur);
     return lines;
   }
-  /** wrap to as few lines as fit, then even them out so no line is left with a lone word */
   function wrapWords(text, size, max) {
     var words = String(text || '').split(' '), lines = greedyWrap(words, size, max);
     if (lines.length > 1) {
@@ -65,74 +80,57 @@
     }
     return lines.length ? lines : [''];
   }
-  /** One wrapped line of a caption or column label. KL.svg.t only tags a line `.vi` when the English
-   *  line differs, so a line that exists in ONE language only has to be marked by hand — otherwise the
-   *  Vietnamese tail of a split label would show up in the English mode of the app. */
-  function oneLine(x, y, vi, en, o) {
-    if (en) return T(x, y, vi, en, o);
-    if (!vi) return '';
-    return '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (o.anchor || 'middle') +
-      '" font-size="' + (o.size || FS) + '" font-weight="' + (o.weight || 800) + '" fill="' + (o.fill || INK) + '">' + esc(vi) + '</text>';
+  /** Height from the first baseline of a caption to its last one. */
+  var VI_LH = 26, EN_LH = 23;
+  function capLines(bi) { return { vi: wrapWords(bi.vi, FS, FOOT_W), en: bi.en === bi.vi ? [] : wrapWords(bi.en, EN_FS, FOOT_W) }; }
+  function capHeight(bi) {
+    var c = capLines(bi);
+    return (c.vi.length - 1) * VI_LH + (c.en.length ? BI_DY + (c.en.length - 1) * EN_LH : 0);
   }
-  /** caption block, centred on x=200, first baseline at `top`; wraps to a second line when needed */
-  function caption(bi, top, o) {
-    o = { size: FS, weight: 800, fill: (o && o.fill) || INK, anchor: 'middle' };
-    var vi = wrapWords(bi.vi, FS, FOOT_W), en = wrapWords(bi.en, 13, FOOT_W);   // dòng Anh cỡ 14 nghiêng hẹp hơn, ước như cỡ 13
-    var n = Math.max(vi.length, en.length), s = '';
-    for (var k = 0; k < n; k++) s += oneLine(200, top + k * LH, vi[k] || '', k < en.length ? en[k] : '', o);
-    return { s: s, n: n };
+  /** The whole Vietnamese text first, then the whole English text: the two are never woven into each other. */
+  function caption(bi, top) {
+    var c = capLines(bi), same = !c.en.length, enTop = top + (c.vi.length - 1) * VI_LH + BI_DY;
+    function one(cls, txt, y, size, w) {
+      return '<text' + (cls ? ' class="' + cls + '"' : '') + ' x="200" y="' + r1(y) + '" text-anchor="middle" font-size="' + size + '" font-weight="' + w + '" fill="' + INK + '">' + esc(txt) + '</text>';
+    }
+    var s = c.vi.map(function (t, k) { return one(same ? '' : 'vi', t, top + k * VI_LH, FS, 800); }).join('') +
+      c.en.map(function (t, k) { return one('en', t, enTop + k * EN_LH, EN_FS, 700); }).join('');
+    return { s: same ? s : '<g class="bi-svg">' + s + '</g>', h: capHeight(bi) };
   }
-  function capCount(bi) { return bi ? caption(bi, 0).n : 1; }
-  /** do the column labels need a second line to keep their gap? */
   function twoLineLabels(labels, sx) {
     return labels.some(function (l) {
-      return !l || String(l.vi || '').length * 10 > sx - 6 || String(l.en || '').length * 8 > sx - 6;
+      return !l || String(l.vi || '').length * 12 > sx - 4 || String(l.en || '').length * 10 > sx - 4;
     });
   }
-  /** one column label under the axis: one line, or head over tail when the columns are tight.
-   *  A label with no space to break on stays on one line even when its neighbours are split. */
-  function xLabel(cx, y, lab, two, o) {
-    o = o || {};
-    var vi = String(lab.vi || ''), en = lab.en == null ? '' : String(lab.en);
-    var opt = { size: FS, weight: 800, fill: o.color || INK, anchor: 'middle' };
-    var cut = vi.lastIndexOf(' '), ecut = en.lastIndexOf(' ');
-    if (!two || cut < 1) return T(cx, y, vi, en, opt);
-    return T(cx, y, vi.slice(0, cut), ecut > 0 ? en.slice(0, ecut) : en, opt) +
-      oneLine(cx, y + LH, vi.slice(cut + 1), ecut > 0 ? en.slice(ecut + 1) : '', opt);
-  }
-  /** vertical bands of a value chart: column labels just under the axis line, caption under those.
-   *  A text block of `k` lines ends 21 px under its first baseline, so every line stays inside the frame.
-   *  With `h` given the caption is anchored to the bottom of the frame instead. */
-  function chartLayout(c, two, foot, h) {
-    var n = foot ? capCount(foot) : 0, lblY = c.y0 + 20;
-    var lblBottom = lblY + (two ? LH : 0) + 21;
-    var footY = lblBottom + 15;
-    if (h == null) h = (n ? footY + (n - 1) * LH + 21 : lblBottom) + 6;
-    else if (n) footY = h - 27 - (n - 1) * LH;
+  function chartLayout(c, foot, h) {
+    var n = !!foot, ch = n ? capHeight(foot) : 0;
+    var lblY = c.y0 + 24;
+    var footY = lblY + 34;
+    if (h == null) h = (n ? footY + ch + 14 : lblY + 14);
+    else if (n) footY = h - 14 - ch;
     return { lblY: lblY, footY: footY, h: h };
   }
 
   /* ============================ DATA ============================ */
-  var SPEED = 45;                                             // km/h, xe chạy đều (tình huống S = 60t của SGK, số tự đặt)
+  var SPEED = 45;
   var DRIVE = { xs: [1, 2, 3, 4] };
   DRIVE.ys = DRIVE.xs.map(function (x) { return SPEED * x; });
 
-  var TEMP = { xs: [2, 6, 10, 14, 18, 22], ys: [16, 18, 22, 25, 20, 17] };   // °C ở Đà Lạt, một ngày
+  var TEMP = { xs: [2, 6, 10, 14, 18, 22], ys: [16, 18, 22, 25, 20, 17] };
 
-  var SALES = {                                                // biểu đồ đoạn thẳng, số tự đặt
+  var SALES = {
     values: [14500, 18000, 21500, 11000, 20000],
     labels: [{ vi: 'Tháng 1', en: 'Month 1' }, { vi: 'Tháng 2', en: 'Month 2' }, { vi: 'Tháng 3', en: 'Month 3' },
       { vi: 'Tháng 4', en: 'Month 4' }, { vi: 'Tháng 5', en: 'Month 5' }],
+    ticks: ['1', '2', '3', '4', '5'],
     axisMax: 25000, step: 5000
   };
 
-  /** tables for the "is y a function of x?" questions: one x with two different y breaks the rule */
-  var NOTAFUNC = { xs: [-2, -1, 0, 1, -2], ys: [3, 1, 0, 2, 5] };       // x = −2 gives 3 and 5
-  var ISFUNC = { xs: [-3, -1, 0, 2, 4], ys: [4, 4, 1, 1, 7] };          // every x gives one y (same y twice is fine)
+  var NOTAFUNC = { xs: [-2, -1, 0, 1, -2], ys: [3, 1, 0, 2, 5] };
+  var ISFUNC = { xs: [-3, -1, 0, 2, 4], ys: [4, 4, 1, 1, 7] };
 
-  /* frames shared by the widget and every picture of the lesson */
   var PLANE_RECT = { x: 18, y: 26, w: 364, h: 200 };
-  var CHART_RECT = { x: 76, y: 56, w: 312, h: 144 };   // lề trái đủ cho số '25 000' cỡ 18
+  var CHART_RECT = { x: 76, y: 66, w: 312, h: 144 };
 
   var GRAPHS = {
     sq: { id: 'sq', xs: [-2, -1, 0, 1, 2], rule: { vi: 'y = x² − 1', en: 'y = x² − 1' }, kind: 'formula',
@@ -144,9 +142,7 @@
     sales: { id: 'sales', xs: [1, 2, 3, 4, 5], ys: SALES.values, rule: { vi: 'biểu đồ bán ô tô', en: 'the car-sales chart' }, kind: 'table',
       y: function (x) { var i = [1, 2, 3, 4, 5].indexOf(x); return i < 0 ? null : SALES.values[i]; } }
   };
-  /** the x asked in table mode: outside the shown table for a formula (the rule must be used),
-   *  one of the shown columns for a table-given function (the child must read row by row). */
-  var ASK_X = { sq: 3, inv: 16, temp: 10, sales: 3 };
+  var ASK_X = { sq: 6, inv: 16, temp: 10, sales: 3 };
 
   /* ============================ PURE MODEL ============================ */
   var model = {
@@ -157,8 +153,6 @@
     COLORS: { ink: INK, blue: BLUE, dblue: DBLUE, orange: ORANGE, dorange: DORANGE, green: GREEN, dgreen: DGREEN, muted: MUTED, red: RED, purple: PURPLE, teal: TEAL },
     fmt: fmt, pair: pair, line: ln, label: L, plate: plate, t: T, twoLineLabels: twoLineLabels,
 
-    /* ---------- functions ---------- */
-    /** the value f(x); null when x has no value (outside the table, or x = 0 for y = 8/x) */
     f: function (gid, x) {
       var g = GRAPHS[gid];
       if (!g || x == null) return null;
@@ -166,17 +160,14 @@
       var i = g.xs.indexOf(x);
       return i < 0 ? null : g.ys[i];
     },
-    /** every column of the table of values of gid: [{ x, y }] in the order the table lists them */
     rowsOf: function (gid) {
       var g = GRAPHS[gid];
       return (g ? g.xs : []).map(function (x) { return { x: x, y: model.f(gid, x) }; });
     },
-    /** does the point (x; y) belong to the graph of gid? true only when y is THE value of f at x */
     onGraph: function (gid, x, y) {
       var fy = model.f(gid, x);
       return fy != null && y != null && near(fy, y);
     },
-    /** 'I' | 'II' | 'III' | 'IV' | 'axis-x' (tung độ 0) | 'axis-y' (hoành độ 0) | 'origin' */
     quadrant: function (x, y) {
       if (x === 0 && y === 0) return 'origin';
       if (y === 0) return 'axis-x';
@@ -189,21 +180,19 @@
     QUADRANT_LABEL: {
       I: { vi: 'góc phần tư thứ I', en: 'quadrant I' }, II: { vi: 'góc phần tư thứ II', en: 'quadrant II' },
       III: { vi: 'góc phần tư thứ III', en: 'quadrant III' }, IV: { vi: 'góc phần tư thứ IV', en: 'quadrant IV' },
-      'axis-x': { vi: 'nằm trên trục hoành Ox', en: 'on the horizontal axis Ox' },
-      'axis-y': { vi: 'nằm trên trục tung Oy', en: 'on the vertical axis Oy' },
-      origin: { vi: 'trùng với gốc toạ độ O', en: 'is the origin O' }
+      'axis-x': { vi: 'trên trục hoành Ox', en: 'on horizontal axis Ox' },
+      'axis-y': { vi: 'trên trục tung Oy', en: 'on vertical axis Oy' },
+      origin: { vi: 'tại gốc toạ độ O', en: 'at the origin O' }
     },
-    /** table mode: { x, y, kind: 'predict'|'read', options } — options[0] is the value of f at x,
-     *  the rest are the numbers a child actually writes by mistake. The widget rotates them for display. */
     predict: function (gid, x) {
       var g = GRAPHS[gid];
       x = x == null ? ASK_X[gid] : x;
       var y = model.f(gid, x), out = [];
       function add(v) { if (v != null && isFinite(v) && out.every(function (o) { return !near(o, v); })) out.push(v); }
-      add(y);                                       // the right one
-      add(x);                                       // writing the x value into the y row
-      add(model.f(gid, g.xs[0]));                   // copying the first column
-      add(g.kind === 'table' ? model.f(gid, g.xs[g.xs.length - 1]) : null);   // copying the last column
+      add(y);
+      add(x);
+      add(model.f(gid, g.xs[0]));
+      add(g.kind === 'table' ? model.f(gid, g.xs[g.xs.length - 1]) : null);
       add(y == null ? null : y + 1);
       add(y == null ? null : y - 1);
       add(y == null ? null : y + 2);
@@ -211,8 +200,6 @@
       return { x: x, y: y, kind: g.kind === 'table' ? 'read' : 'predict', options: out.slice(0, 4), right: 0 };
     },
 
-    /* ---------- geometry (all computed, never eyeballed) ---------- */
-    /** equal unit u on both axes, the frame centred in rect: { u, ox, oy, X(x), Y(y) } */
     frame: function (xmin, xmax, ymin, ymax, rect) {
       var u = Math.min(rect.w / (xmax - xmin), rect.h / (ymax - ymin));
       var ox = rect.x + (rect.w - (xmax - xmin) * u) / 2 - xmin * u;
@@ -225,7 +212,6 @@
       var p = model.PLANE;
       return model.frame(p.xmin, p.xmax, p.ymin, p.ymax, opts.rect || PLANE_RECT);
     },
-    /** value chart: one vertical scale sy (px per unit) from vmin to vmax, n equal columns */
     chartFrame: function (vmin, vmax, n, rect) {
       rect = rect || CHART_RECT;
       var sy = rect.h / (vmax - vmin), sx = rect.w / n, y0 = rect.y + rect.h;
@@ -233,7 +219,6 @@
         cx: function (i) { return r1(rect.x + sx * (i + 0.5)); },
         cy: function (v) { return r1(y0 - (v - vmin) * sy); } };
     },
-    /** snap a pointer position (viewBox units) to the nearest lattice point inside the plane */
     snap: function (px, py, opts) {
       opts = opts || {};
       var f = opts.frame || model.planeFrame(opts), p = model.PLANE, step = opts.step || 1;
@@ -242,8 +227,6 @@
       return { x: Math.max(p.xmin, Math.min(p.xmax, x)), y: Math.max(p.ymin, Math.min(p.ymax, y)) };
     },
 
-    /* ---------- pictures ---------- */
-    /** the plane Oxy with grid, axes and tick numbers; opts.graph = gid whose points are shown, opts.pts = extra points */
     plane: function (opts) {
       opts = opts || {};
       var p = model.PLANE, f = opts.frame || model.planeFrame(opts), s = '', i;
@@ -255,20 +238,20 @@
       s += ln(f.ox, f.Y(p.ymin) + 10, f.ox, f.Y(p.ymax), INK, 2.5);
       s += '<path d="M' + r1(f.X(p.xmax) + 10) + ',' + f.oy + ' l-11,-5 l0,10 z" fill="' + INK + '"/>';
       s += '<path d="M' + r1(f.ox) + ',' + r1(f.Y(p.ymax)) + ' l-5,11 l10,0 z" fill="' + INK + '"/>';
-      s += L(f.X(p.xmax) + 6, f.oy - 9, 'x', INK, 18) + L(f.ox - 15, f.Y(p.ymax) - 6, 'y', INK, 18);
+      s += L(f.X(p.xmax) + 6, f.oy - 9, 'x', INK, 18) + L(f.ox - 15, f.Y(p.ymax) - 4, 'y', INK, 18);
       for (i = p.xmin; i <= p.xmax; i++) {
         if (i === 0 || (opts.skipX || []).indexOf(i) >= 0 || i % (opts.tickEvery || 1)) continue;
-        s += L(f.X(i), f.oy + 20, fmt(i), MUTED, FS);
+        s += L(f.X(i), f.oy + 20, fmt(i), MUTED, NUM_FS);
       }
       for (i = p.ymin; i <= p.ymax; i++) {
         if (i === 0 || (opts.skipY || []).indexOf(i) >= 0 || i % (opts.tickEvery || 1)) continue;
-        s += L(f.ox - 8, f.Y(i) + 6, fmt(i), MUTED, FS, 'end');
+        s += L(f.ox - 8, f.Y(i) + 6, fmt(i), MUTED, NUM_FS, 'end');
       }
       (opts.guides || []).forEach(function (g) {
         s += ln(f.X(g.x), f.Y(g.y), f.ox, f.Y(g.y), g.color || RED, 2, '6 5') + ln(f.X(g.x), f.Y(g.y), f.X(g.x), f.oy, g.color || RED, 2, '6 5');
       });
       (opts.texts || []).forEach(function (q) {
-        s += L(f.X(q.x) + (q.dx || 0), f.Y(q.y) + (q.dy || 0), q.text, q.color || INK, q.size || FS);
+        s += L(f.X(q.x) + (q.dx || 0), f.Y(q.y) + (q.dy || 0), q.text, q.color || INK, q.size || NUM_FS);
       });
       var dots = [];
       if (opts.graph) {
@@ -284,30 +267,30 @@
         var c = d.color || (d.role === 'graph' ? TEAL : BLUE);
         s += '<circle class="pt" data-x="' + d.x + '" data-y="' + d.y + '" cx="' + d.cx + '" cy="' + d.cy + '" r="' + (d.role === 'graph' ? 5 : 6.5) +
           '" fill="' + c + '" stroke="#f8fafc" stroke-width="2"/>';
-        /* the name goes on the roomier side so it never lands on the tick numbers of the other axis */
-        if (d.label) s += d.cx >= f.ox ? L(d.cx + 11, d.cy - 8, d.label, c, FS, 'start') : L(d.cx - 11, d.cy - 8, d.label, c, FS, 'end');
+        if (d.label) {
+          var dy = d.y === 0 ? -12 : -8;
+          s += d.cx >= f.ox ? L(d.cx + 12, d.cy + dy, d.label, c, NUM_FS, 'start') : L(d.cx - 12, d.cy + dy, d.label, c, NUM_FS, 'end');
+        }
       });
-      s += L(f.ox - 9, f.oy + 20, 'O', INK, FS, 'end');   // vẽ sau điểm và đường: viền nền giữ chữ O không bị cắt
-      if (opts.foot) s += caption(opts.foot, (opts.h || 272) - 30 - (capCount(opts.foot) - 1) * LH, { fill: INK }).s;
+      s += L(f.ox - 9, f.oy + 20, 'O', INK, NUM_FS, 'end');
+      if (opts.foot) s += caption(opts.foot, PLANE_RECT.y + PLANE_RECT.h + 34).s;
       return { f: f, dots: dots, svg: s };
     },
     planeSvg: function (opts) {
       opts = opts || {};
-      var h = opts.h || (PLANE_RECT.y + PLANE_RECT.h + (opts.foot ? 58 + (capCount(opts.foot) - 1) * LH : 16));   // 58: chữ chú thích cỡ 18 không chạm đầu trục tung
+      var h = opts.h || (opts.foot ? PLANE_RECT.y + PLANE_RECT.h + 34 + capHeight(opts.foot) + 14 : PLANE_RECT.y + PLANE_RECT.h + 18);
       opts.h = h;
       var pl = model.plane(opts);
       return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg">' + plate(400, h) + pl.svg + '</svg>';
     },
-    /** line chart (biểu đồ đoạn thẳng) from a list of values; every dot sits at value × sy */
     chart: function (opts) {
       var data = opts.data, vmin = opts.vmin == null ? 0 : opts.vmin;
       var c = model.chartFrame(vmin, opts.vmax, data.values.length, opts.rect || CHART_RECT);
-      var two = twoLineLabels(data.labels, c.sx);
-      var lay = chartLayout(c, two, opts.foot, opts.h);
-      var s = '', i, v;
+      var lay = chartLayout(c, opts.foot, opts.h);
+      var s = '', v;
       for (v = vmin; v <= opts.vmax + 1e-9; v += opts.step) {
         s += ln(c.rect.x - 6, c.cy(v), c.rect.x + c.rect.w, c.cy(v), near(v, vmin) ? INK : '#cbd5e1', near(v, vmin) ? 2.5 : 1.5);
-        s += L(c.rect.x - 10, c.cy(v) + 6, fmt(v), MUTED, FS, 'end');
+        s += L(c.rect.x - 10, c.cy(v) + 6, fmt(v), MUTED, NUM_FS, 'end');
       }
       s += ln(c.rect.x, c.y0, c.rect.x, c.rect.y - 10, INK, 2.5);
       var pts = data.values.map(function (val, k) { return { v: val, i: k, cx: c.cx(k), cy: c.cy(val) }; });
@@ -315,43 +298,45 @@
         pts.map(function (p) { return p.cx + ',' + p.cy; }).join(' ') + '"/>';
       pts.forEach(function (p) {
         s += '<circle class="dot" data-i="' + p.i + '" data-v="' + p.v + '" cx="' + p.cx + '" cy="' + p.cy + '" r="5.5" fill="' + (opts.color || ORANGE) + '" stroke="#fff" stroke-width="2"/>';
-        /* điểm thấp hơn cả hai điểm kề: hai đoạn đều đi lên từ nó, nên số đặt dưới chấm mới không chạm đường */
         var dip = p.i > 0 && p.i < pts.length - 1 && p.v < pts[p.i - 1].v && p.v < pts[p.i + 1].v;
-        if (opts.showValues !== false) s += L(p.cx, dip ? p.cy + 24 : p.cy - 10, fmt(p.v), opts.colorText || DORANGE, FS);
-        if (data.labels[p.i]) s += xLabel(p.cx, lay.lblY, data.labels[p.i], two);
+        if (opts.showValues !== false) {
+          var half = fmt(p.v).length * NUM_FS * 0.275, valX = r1(Math.max(c.rect.x + 6 + half, Math.min(396 - half, p.cx)));
+          s += L(valX, dip ? p.cy + 26 : p.cy - 16, fmt(p.v), opts.colorText || DORANGE, NUM_FS);
+        }
+        var tk = (data.ticks && data.ticks[p.i]) || String(p.i + 1);
+        s += L(p.cx, lay.lblY, tk, INK, NUM_FS);
       });
-      if (opts.corner) s += T(c.rect.x - 44, c.rect.y - 34, opts.corner.vi, opts.corner.en, { size: FS, weight: 800, fill: MUTED, anchor: 'start' });
+      if (opts.corner) s += T(14, 24, opts.corner.vi, opts.corner.en, { size: FS, weight: 800, fill: MUTED, anchor: 'start' });
       if (opts.mark != null) {
         var m = pts[opts.mark];
         s += '<circle class="mark" data-i="' + opts.mark + '" cx="' + m.cx + '" cy="' + m.cy + '" r="10" fill="none" stroke="' + RED + '" stroke-width="3"/>';
       }
-      if (opts.foot) s += caption(opts.foot, lay.footY, { fill: INK }).s;
+      if (opts.foot) s += caption(opts.foot, lay.footY).s;
       return { c: c, pts: pts, svg: s };
     },
     chartSvg: function (opts) {
       opts = opts || {};
       var c = model.chartFrame(opts.vmin == null ? 0 : opts.vmin, opts.vmax, opts.data.values.length, opts.rect || CHART_RECT);
-      var lay = chartLayout(c, twoLineLabels(opts.data.labels, c.sx), opts.foot, opts.h);
+      var lay = chartLayout(c, opts.foot, opts.h);
       opts.h = lay.h;
       var ch = model.chart(opts);
       return '<svg viewBox="0 0 400 ' + lay.h + '" xmlns="http://www.w3.org/2000/svg">' + plate(400, lay.h) + ch.svg + '</svg>';
     },
-    /** value table. rows: [{ head: Bi|string, cells: [...], color, fill }]; each cell carries data-r/data-c */
     table: function (opts) {
-      var x0 = opts.x0 == null ? 14 : opts.x0, y0 = opts.y0 == null ? 20 : opts.y0;
-      var lw = opts.lw == null ? 92 : opts.lw, rh = opts.rh == null ? 48 : opts.rh;   // 48: ô đầu hàng hai dòng (Việt 18 + Anh 14) không sát mép
-      var n = opts.rows[0].cells.length, cw = opts.cw == null ? Math.floor((386 - x0 - lw) / n) : opts.cw;
+      var x0 = opts.x0 == null ? 10 : opts.x0, y0 = opts.y0 == null ? 16 : opts.y0;
+      var lw = opts.lw == null ? 106 : opts.lw, rh = opts.rh == null ? 58 : opts.rh;
+      var n = opts.rows[0].cells.length, cw = opts.cw == null ? Math.floor((390 - x0 - lw) / n) : opts.cw;
       var W = lw + n * cw, s = '', cx = [], r, i;
       for (i = 0; i < n; i++) cx.push(x0 + lw + cw * i + cw / 2);
       opts.rows.forEach(function (row, ri) {
         var y = y0 + ri * rh, head = row.head;
         s += '<rect x="' + x0 + '" y="' + y + '" width="' + W + '" height="' + rh + '" fill="' + (row.fill || '#ffffff') + '"/>';
         s += '<rect x="' + x0 + '" y="' + y + '" width="' + lw + '" height="' + rh + '" fill="' + (row.headFill || '#f1f5f9') + '"/>';
-        if (head && typeof head === 'object' && head.en && head.en !== head.vi) s += T(x0 + lw / 2, y + rh / 2 - 3, head.vi, head.en, { size: FS, weight: 800, fill: row.headColor || INK });
-        else s += L(x0 + lw / 2, y + rh / 2 + 6, ((head && head.vi) || head || ''), row.headColor || INK, FS);
+        if (head && typeof head === 'object' && head.en && head.en !== head.vi) s += T(x0 + lw / 2, y + 23, head.vi, head.en, { size: FS, weight: 800, fill: row.headColor || INK });
+        else s += L(x0 + lw / 2, y + rh / 2 + 6, ((head && head.vi) || head || ''), row.headColor || INK, NUM_FS);
         row.cells.forEach(function (val, ci) {
           s += '<text class="cell" data-r="' + ri + '" data-c="' + ci + '" x="' + r1(cx[ci]) + '" y="' + r1(y + rh / 2 + 6) +
-            '" text-anchor="middle" font-size="18" font-weight="800" fill="' + (row.color || INK) + '">' + val + '</text>';
+            '" text-anchor="middle" font-size="18" font-weight="800" fill="' + (row.color || INK) + '">' + esc(String(val)) + '</text>';
         });
       });
       for (r = 1; r < opts.rows.length; r++) s += ln(x0, y0 + r * rh, x0 + W, y0 + r * rh, MUTED, 1.8);
@@ -360,11 +345,12 @@
       return { s: s, cx: cx, top: y0, bottom: y0 + opts.rows.length * rh, cw: cw, lw: lw, x0: x0, W: W };
     },
     tableSvg: function (opts) {
-      var t = model.table(opts), n = opts.foot ? capCount(opts.foot) : 1;
-      var h = opts.h || (t.bottom + (opts.foot ? 46 : 16) + (n - 1) * LH);
+      var t = model.table(opts);
+      var footTop = t.bottom + 34;
+      var h = opts.h || (opts.foot ? footTop + capHeight(opts.foot) + 14 : t.bottom + 16);
       var s = t.s;
       if (opts.extra) s += opts.extra;
-      if (opts.foot) s += caption(opts.foot, h - 26 - (n - 1) * LH, { fill: INK }).s;
+      if (opts.foot) s += caption(opts.foot, footTop).s;
       return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg">' + plate(400, h) + s + '</svg>';
     }
   };
@@ -372,7 +358,7 @@
   /* ============================ WIDGET ============================ */
   function pointLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { mode: 'plane', gid: 'sq', x: 2, y: 3, answered: null, order: [0, 1, 2, 3], placed: {}, on: {}, off: {}, hits: 0 };
+    var st = { mode: 'plane', gid: 'sq', x: 4, y: 1, answered: null, order: [0, 1, 2, 3], placed: {}, on: {}, off: {}, hits: 0, done: {} };
     var W = 400, H = 252;
     KL.ui.addStyle('m8-functions-graphs', '.m8f-wrap .wk-btn{min-height:44px;min-width:52px}' +
       '.m8f-row{display:flex;flex-wrap:wrap;gap:.5rem .8rem;margin-top:.5rem;align-items:center;justify-content:center}' +
@@ -388,9 +374,12 @@
     host.appendChild(wrap);
     function lang() { return ctx.lang ? ctx.lang() : 'vi'; }
     function f(v) { return model.fmt(v, lang()); }
-    function ruleText() { var r = GRAPHS[st.gid].rule; return lang() === 'en' ? r.en : r.vi; }
+    function fv(v) { return model.fmt(v, 'vi'); }
+    function fe(v) { return model.fmt(v, 'en'); }
+    function rule(l) { return GRAPHS[st.gid].rule[l]; }
     function say(m) { KL.ui.clear(msg).appendChild(bi(m)); }
     function readout(items) { KL.ui.clear(out); items.forEach(function (v) { out.appendChild(bi(v, 'span', 'wk-value')); }); }
+    function markDone(id) { if (!st.done[id]) { st.done[id] = true; ctx.done(id); } }
 
     function seg(label, optsOf, get, set, role) {
       var box = h('div.wk-seg', { role: 'group', 'data-role': role });
@@ -420,10 +409,9 @@
     ]; }, function () { return st.mode; }, function (v) { st.mode = v; pickGraph(v); }, 'mode');
     var gSeg = seg({ vi: 'Hàm số', en: 'Function' }, function () {
       return (st.mode === 'plane' ? model.PLANE_GIDS : model.GRAPH_IDS).map(function (id) { return { value: id, label: GRAPHS[id].rule }; });
-    }, function () { return st.gid; }, function (v) { st.gid = v; st.answered = null; rotate(); }, 'graph');
-    /** the plane only draws graphs whose points fit on it, so switching mode may change the function */
+    }, function () { return st.gid; }, function (v) { st.gid = v; st.on = {}; st.answered = null; rotate(); }, 'graph');
     function pickGraph(mode) {
-      if (mode === 'plane' && model.PLANE_GIDS.indexOf(st.gid) < 0) st.gid = model.PLANE_GIDS[0];
+      if (mode === 'plane' && model.PLANE_GIDS.indexOf(st.gid) < 0) { st.gid = model.PLANE_GIDS[0]; st.on = {}; }
       st.answered = null;
       rotate();
     }
@@ -453,18 +441,17 @@
       place(p.x, p.y);
     });
 
-    /** move M to a lattice point (pixels) or by whole units (arrow keys) */
     function setPoint(q) {
       if (q.x === st.x && q.y === st.y) return;
       st.x = q.x; st.y = q.y;
       st.placed[q.x + ',' + q.y] = true;
-      if (Object.keys(st.placed).length >= 3) ctx.done('place');
+      if (Object.keys(st.placed).length >= 3) markDone('place');
       if (model.onGraph(st.gid, q.x, q.y)) {
         st.on[q.x + ',' + q.y] = true;
-        if (Object.keys(st.on).length >= 2) ctx.done('on');
-      } else if (model.f(st.gid, q.x) != null) {
+        if (Object.keys(st.on).length >= 2) markDone('on');
+      } else if (GRAPHS[st.gid].xs.indexOf(q.x) >= 0) {   // only a column where the picture has a graph point
         st.off[q.x + ',' + q.y] = true;
-        ctx.done('same-x');
+        markDone('same-x');
       }
       render();
     }
@@ -476,7 +463,7 @@
 
     function drawPlane() {
       var fr = model.planeFrame();
-      layer.innerHTML = model.plane({ graph: st.gid, frame: fr, tickEvery: 2 }).svg;
+      layer.innerHTML = model.plane({ graph: st.gid, frame: fr, tickEvery: 2, skipX: st.gid === 'inv' ? [-8] : [] }).svg;
       layer.appendChild(handle);
       handle.setAttribute('cx', fr.X(st.x));
       handle.setAttribute('cy', fr.Y(st.y));
@@ -487,14 +474,18 @@
         { vi: 'M' + pv, en: 'M' + pv },
         { vi: q.vi, en: q.en }
       ]);
+      var drawn = GRAPHS[st.gid].xs.indexOf(st.x) >= 0;
       say(fy == null
-        ? { vi: 'Với hoành độ ' + f(st.x) + ', ' + ruleText() + ' không có giá trị tương ứng, nên không điểm nào của đồ thị nằm ở cột này.',
-          en: 'At the x-coordinate ' + f(st.x) + ', ' + ruleText() + ' has no matching value, so no point of the graph stands in this column.' }
+        ? { vi: 'Với hoành độ ' + fv(st.x) + ', ' + rule('vi') + ' không có giá trị tương ứng, nên không điểm nào của đồ thị nằm ở cột này.',
+          en: 'At the x-coordinate ' + fe(st.x) + ', ' + rule('en') + ' has no matching value, so no point of the graph stands in this column.' }
+        : !drawn
+          ? { vi: 'Điểm M' + pv + ' không thuộc đồ thị ' + rule('vi') + '. Ở hoành độ ' + fv(st.x) + ', hình không vẽ điểm nào của đồ thị; muốn biết tung độ, con thay x vào quy tắc.',
+            en: 'The point M' + pv + ' is not on the graph of ' + rule('en') + '. No graph point is drawn at the x-coordinate ' + fe(st.x) + '; to find its y, put x into the rule.' }
         : on
-          ? { vi: 'Điểm M' + pv + ' thuộc đồ thị ' + ruleText() + ', vì tung độ đúng bằng giá trị ' + f(fy) + '.',
-            en: 'The point M' + pv + ' lies on the graph of ' + ruleText() + ': its y-coordinate is exactly the value ' + f(fy) + '.' }
-          : { vi: 'Điểm M' + pv + ' không thuộc đồ thị ' + ruleText() + '. Cùng hoành độ ' + f(st.x) + ', đồ thị cho tung độ ' + f(fy) + '.',
-            en: 'The point M' + pv + ' is not on the graph of ' + ruleText() + '. At the same x-coordinate ' + f(st.x) + ', the graph gives ' + f(fy) + '.' });
+          ? { vi: 'Điểm M' + pv + ' thuộc đồ thị ' + rule('vi') + ', vì tung độ đúng bằng giá trị ' + fv(fy) + '.',
+            en: 'The point M' + pv + ' lies on the graph of ' + rule('en') + ': its y-coordinate is exactly the value ' + fe(fy) + '.' }
+          : { vi: 'Điểm M' + pv + ' không thuộc đồ thị ' + rule('vi') + '. Cùng hoành độ ' + fv(st.x) + ', đồ thị cho tung độ ' + fv(fy) + '.',
+            en: 'The point M' + pv + ' is not on the graph of ' + rule('en') + '. At the same x-coordinate ' + fe(st.x) + ', the graph gives ' + fe(fy) + '.' });
     }
 
     var TEMP_HEADS = [{ vi: 't (giờ)', en: 't (hours)' }, { vi: 'T (°C)', en: 'T (°C)' }];
@@ -516,7 +507,7 @@
       addRow(heads[0], rows.map(function (r) { return f(r.x); }), null, col);
       addRow(heads[1], rows.map(function (r) { return f(r.y); }), null, col);
       if (!ask) {
-        addRow({ vi: 'x = ' + f(p.x), en: 'x = ' + f(p.x) }, ['?'], 'm8f-q');
+        addRow({ vi: 'x = ' + fv(p.x), en: 'x = ' + fe(p.x) }, ['?'], 'm8f-q');
       }
       tableBox.appendChild(t);
 
@@ -528,7 +519,7 @@
         optRow.appendChild(h('button' + cls, { type: 'button', 'data-value': String(v), disabled: st.answered != null ? true : null,
           onclick: function () {
             st.answered = v;
-            if (near(v, p.y)) { st.hits++; if (st.hits >= 2) ctx.done('predict'); }
+            if (near(v, p.y)) { st.hits++; if (st.hits >= 2) markDone('predict'); }
             render();
           } }, f(v)));
       });
@@ -536,18 +527,20 @@
       readout([{ vi: 'Đúng: ' + st.hits + '/2', en: 'Right: ' + st.hits + '/2' }]);
       say(st.answered == null
         ? ask
-          ? { vi: 'Đây là ' + ruleText() + '. Đọc theo hàng: cột tô đỏ có x = ' + f(p.x) + ', vậy y bằng bao nhiêu?',
-            en: 'This is ' + ruleText() + '. Read row by row: the red column has x = ' + f(p.x) + ', so what is y?' }
-          : { vi: 'Đây là ' + ruleText() + '. x = ' + f(p.x) + ' không có trong bảng, hãy dùng quy tắc để tính y.',
-            en: 'This is ' + ruleText() + '. x = ' + f(p.x) + ' is not in the table, so use the rule to compute y.' }
+          ? { vi: 'Đây là ' + rule('vi') + '. Đọc theo cột: cột tô màu có x = ' + fv(p.x) + ', vậy y bằng bao nhiêu?',
+            en: 'This is ' + rule('en') + '. Read down the column: the shaded column has x = ' + fe(p.x) + ', so what is y?' }
+          : { vi: 'Đây là ' + rule('vi') + '. x = ' + fv(p.x) + ' không có trong bảng, hãy dùng quy tắc để tính y.',
+            en: 'This is ' + rule('en') + '. x = ' + fe(p.x) + ' is not in the table, so use the rule to compute y.' }
         : near(st.answered, p.y)
-          ? { vi: 'Đúng. Với x = ' + f(p.x) + ', ' + ruleText() + ' chỉ cho đúng một giá trị y = ' + f(p.y) + '.',
-            en: 'Right. At x = ' + f(p.x) + ', ' + ruleText() + ' gives exactly one value: y = ' + f(p.y) + '.' }
-          : { vi: 'Chưa đúng: con lấy số ở cột khác hoặc chép nhầm dòng x. Với x = ' + f(p.x) + ', ' + ruleText() + ' cho y = ' + f(p.y) + '.',
-            en: 'Not right: that number came from another column or from the x row. At x = ' + f(p.x) + ', ' + ruleText() + ' gives y = ' + f(p.y) + '.' });
+          ? { vi: 'Đúng. Với x = ' + fv(p.x) + ', ' + rule('vi') + ' chỉ cho đúng một giá trị y = ' + fv(p.y) + '.',
+            en: 'Right. At x = ' + fe(p.x) + ', ' + rule('en') + ' gives exactly one value: y = ' + fe(p.y) + '.' }
+          : !ask
+          ? { vi: 'Chưa đúng. Con thay x = ' + fv(p.x) + ' vào ' + rule('vi') + ' rồi tính lại: y = ' + fv(p.y) + '.',
+            en: 'Not right. Put x = ' + fe(p.x) + ' into ' + rule('en') + ' and work it out again: y = ' + fe(p.y) + '.' }
+          : { vi: 'Chưa đúng: con lấy số ở cột khác hoặc chép nhầm dòng x. Với x = ' + fv(p.x) + ', ' + rule('vi') + ' cho y = ' + fv(p.y) + '.',
+            en: 'Not right: that number came from another column or from the x row. At x = ' + fe(p.x) + ', ' + rule('en') + ' gives y = ' + fe(p.y) + '.' });
     }
 
-    /** the answer buttons move so the right one is not always first */
     function rotate() {
       var k = (model.GRAPH_IDS.indexOf(st.gid) + st.hits + 1) % 4;
       st.order = [0, 1, 2, 3].map(function (i) { return (i + k) % 4; });
@@ -557,7 +550,7 @@
       svg.style.display = st.mode === 'plane' ? '' : 'none';
       tableBox.hidden = st.mode !== 'table';
       optRow.hidden = st.mode !== 'table';
-      if (st.mode === 'plane') drawPlane();
+      if (st.mode === 'plane') { nextBtn.hidden = true; drawPlane(); }
       else { if (st.answered == null) rotate(); drawTable(); }
     }
     if (ctx.onLang) ctx.onLang(render);

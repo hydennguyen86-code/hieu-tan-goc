@@ -1,14 +1,14 @@
-/* [Qoder-dot11] m8-linear-eq - Phương trình bậc nhất một ẩn (Toán 8 KNTT, Chương VII Bài 25).
- * Text and figures are original; the scan (in 27-32 + Luyện tập chung VD1 in 37) sets scope, rule wording and order only.
+/* [Qoder-dot11] m8-linear-eq - Phương trình bậc nhất một ẩn (Chương trình GDPT 2018 lớp 8).
+ * Text and figures are original; scope, rule wording and order align with Chương trình GDPT 2018 lớp 8.
  * Picture language comes from the balance widget model: KL.widgets['m8-linear-eq/balance'].model
  *   chip    : one term of one side (M.chip) - blue = contains x, yellow = number, red outline = negative coefficient
  *   balance : beam tilted by (value of left side - value of right side) at the chosen x; level exactly at a solution
  *   bars    : <rect class="bar" data-val=".."> / <line data-x|data-c> drawn to scale, so a test can re-measure them
- * Boundary: "Giải bài toán bằng cách lập phương trình" is Bài 26 (m8-word-problems) - no three-step method here.
+ * Boundary: "Giải bài toán bằng cách lập phương trình" belongs to m8-word-problems - no three-step method here.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow;
   var M = KL.widgets['m8-linear-eq/balance'].model, MINUS = M.MINUS;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9', AMBER = '#b45309';
 
@@ -18,72 +18,75 @@
   /** One formula line, identical in both languages (parts = [[text, color], ...]). */
   function F(x, y, parts, size, color, anchor) {
     var inner = typeof parts === 'string' ? parts : parts.map(function (p) { return '<tspan fill="' + (p[1] || INK) + '">' + p[0] + '</tspan>'; }).join('');
-    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (color || INK) +
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) +
       '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + inner + '</text>';
   }
-  /** Bilingual label: Vietnamese on the line y, English smaller underneath (font >= 16 for Vietnamese). */
-  function L(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: fill || INK }); }
+  /** Bilingual label complying with Rule 91: .vi >= 21, .en >= 18, gap >= 1.15 * viSize. */
+  function L(x, y, vi, en, size, fill, anchor) {
+    var vs = Math.max(21, size || 21), es = 18, dy = Math.ceil(vs * 1.15) + 1;
+    var anc = anchor || 'middle', col = fill || INK;
+    return '<g class="bi-svg"><text class="vi" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" font-size="' + vs + '" font-weight="800" fill="' + col + '">' + vi + '</text>' +
+      '<text class="en" x="' + r1(x) + '" y="' + r1(y + dy) + '" text-anchor="' + anc + '" font-size="' + es + '" font-weight="700" fill="' + col + '">' + en + '</text></g>';
+  }
   function tick(x, y, k) { k = k || 1; return '<path class="tk" d="M' + x + ',' + y + ' l' + 8 * k + ',' + 10 * k + ' l' + 16 * k + ',-' + 22 * k + '" fill="none" stroke="' + GREEN + '" stroke-width="' + 5 * k + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function cross(x, y, k) { k = k || 1; var d = 9 * k; return '<path class="cr" d="M' + x + ',' + y + ' l' + 2 * d + ',' + 2 * d + ' M' + (x + 2 * d) + ',' + y + ' l-' + 2 * d + ',' + 2 * d + '" stroke="' + RED + '" stroke-width="' + 5 * k + '" stroke-linecap="round"/>'; }
-  function chipW(t, size) { return Math.round(M.formatTerm(t).length * size * 0.55) + 14; }
+  function chipW(t, size) { return Math.round(M.formatTerm(t).length * size * 0.56) + 16; }
   /** A fraction over a drawn bar, centred on cx; the bar sits at barY. */
   function frac(cx, barY, top, bot, size, color) {
-    var w = Math.max(top.length, bot.length) * size * 0.55 + 12;
+    var w = Math.max(top.length, bot.length) * size * 0.56 + 10;
     return '<line x1="' + r1(cx - w / 2) + '" y1="' + barY + '" x2="' + r1(cx + w / 2) + '" y2="' + barY + '" stroke="' + (color || INK) + '" stroke-width="3"/>' +
-      F(cx, r1(barY - size * 0.45), top, size, color) + F(cx, r1(barY + size * 1.05), bot, size, color);
+      F(cx, r1(barY - size * 0.45), top, size, color) + F(cx, r1(barY + size * 1.15), bot, size, color);
   }
-  /** The chips of one side, stacked one per row downward from topY. bottom = lowest pixel used. */
-  function pile(list, cx, topY, size, movedLast) {
-    var s = '', y = topY, rowH = size + 20;
-    list.forEach(function (t, i) {
-      var w = chipW(t, size);
-      s += M.chip(t, r1(cx - w / 2), r1(y), { size: size, w: w, moved: movedLast && i === list.length - 1 });
-      y += rowH;
-    });
-    if (!list.length) return { svg: s + F(cx, topY + size * 2, '0', size, MUTED), bottom: topY + size * 2 + Math.round(size * 0.28) };
-    return { svg: s, bottom: topY + list.length * rowH };
+  /** The chips of one side in one row, standing on a pan whose top edge is at panY. */
+  function row(list, cx, panY, size) {
+    if (!list.length) return { svg: F(cx, r1(panY - 9), '0', size, MUTED), half: 42, xs: [] };
+    var ws = list.map(function (t) { return chipW(t, size); }), w = ws.reduce(function (a, v) { return a + v + 6; }, -6), x = cx - w / 2, xs = [];
+    var s = list.map(function (t, i) { var c = M.chip(t, r1(x), r1(panY - 35), { size: size, w: ws[i] }); xs.push(r1(x + ws[i] / 2)); x += ws[i] + 6; return c; }).join('');
+    return { svg: s, half: Math.max(42, w / 2 + 8), xs: xs };
   }
-  /** A balance: pivot (px,py), arm a, tilted by the difference of the two sides at x. */
+  /** A balance: pivot (px,py), arm a, tilted by the difference of the two sides at x; each pan hangs DROP below its beam end. */
   function balancePic(eq, x, px, py, a, size) {
-    var v = M.both(eq, x), g = M.geom(v.diff, px, py, a), s = '';
-    var pl = pile(eq.left, g.left.x, g.left.y + 22, size), pr = pile(eq.right, g.right.x, g.right.y + 22, size);
-    var panY = Math.max(g.left.y, g.right.y) + 18, baseY = panY + 34;
+    var DROP = 56, v = M.both(eq, x), g = M.geom(v.diff, px, py, a), baseY = r1(Math.max(g.left.y, g.right.y) + DROP + 10), s = '';
     s += '<line x1="' + g.left.x + '" y1="' + g.left.y + '" x2="' + g.right.x + '" y2="' + g.right.y + '" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
     s += '<line x1="' + px + '" y1="' + py + '" x2="' + px + '" y2="' + baseY + '" stroke="' + INK + '" stroke-width="4"/>';
     s += '<circle cx="' + px + '" cy="' + py + '" r="5" fill="' + INK + '"/>';
-    s += '<line x1="' + r1(g.left.x - 42) + '" y1="' + r1(panY) + '" x2="' + r1(g.left.x + 42) + '" y2="' + r1(panY) + '" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>';
-    s += '<line x1="' + r1(g.right.x - 42) + '" y1="' + r1(panY) + '" x2="' + r1(g.right.x + 42) + '" y2="' + r1(panY) + '" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>';
-    s += '<rect x="' + r1(px - 26) + '" y="' + r1(baseY) + '" width="52" height="8" rx="4" fill="' + INK + '"/>';
-    return { svg: s + pl.svg + pr.svg, left: g.left, right: g.right, deg: g.deg, panY: panY, baseY: baseY, diff: v.diff, values: v, bottom: Math.max(pl.bottom, pr.bottom, baseY + 8) };
+    s += '<rect x="' + (px - 26) + '" y="' + baseY + '" width="52" height="8" rx="4" fill="' + INK + '"/>';
+    var pans = [['left', eq.left], ['right', eq.right]].map(function (p) {
+      var e = g[p[0]], y = r1(e.y + DROP), r = row(p[1], e.x, y, size);
+      s += '<path d="M' + r1(e.x - r.half) + ' ' + y + ' L' + e.x + ' ' + e.y + ' L' + r1(e.x + r.half) + ' ' + y + '" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' +
+        '<line class="pan" data-side="' + p[0] + '" x1="' + r1(e.x - r.half) + '" y1="' + y + '" x2="' + r1(e.x + r.half) + '" y2="' + y + '" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>' + r.svg;
+      return { y: y, xs: r.xs };
+    });
+    return { svg: s, left: g.left, right: g.right, deg: g.deg, pans: pans, values: v, diff: v.diff, bottom: baseY + 8 };
   }
 
-  /* ---------- hook: send 200 million, get 214 million back ---------- */
-  var CAP = 200, INT = 14, TOT = 214, HX = 56, HW = 260;
-  var W_CAP = r1(CAP / TOT * HW), W_INT = r1(INT / TOT * HW);
+  /* ---------- hook: send 300 million, get 318 million back (giả sử) ---------- */
+  var CAP = 300, INT = 18, TOT = 318, HX = 56, HW = 288;
+  var W_CAP = r1(CAP / TOT * HW), W_INT = r1(HW - W_CAP);
   var figHook = card(
-    F(200, 30, '214 triệu đồng, cả vốn lẫn lãi', 18, INK) +
-    '<line x1="' + HX + '" y1="46" x2="' + r1(HX + HW) + '" y2="46" stroke="' + MUTED + '" stroke-width="2"/>' +
-    '<line x1="200" y1="46" x2="200" y2="62" stroke="' + MUTED + '" stroke-width="2"/>' +
-    '<rect class="bar" data-val="200" x="' + HX + '" y="62" width="' + W_CAP + '" height="40" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<rect class="bar" data-val="14" x="' + r1(HX + W_CAP) + '" y="62" width="' + W_INT + '" height="40" rx="4" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    F(r1(HX + W_CAP / 2), 89, '200', 20, BLUE) + F(r1(HX + W_CAP + W_INT / 2), 122, '14', 18, ORANGE) +
-    L(r1(HX + W_CAP / 2), 130, 'Tiền vốn gửi', 'Money deposited', 18, BLUE) +
-    L(r1(HX + W_CAP + W_INT / 2 + 18), 154, 'Tiền lãi', 'Interest', 18, ORANGE) +
-    F(200, 186, '200 + 14 = 214', 22) +
-    L(200, 212, 'Lãi suất là bao nhiêu phần trăm?', 'What is the rate, in per cent?', 18, PURPLE), 240);
+    L(200, 28, '318 triệu, cả vốn lẫn lãi', '318M total, capital + interest', 21, INK) +
+    '<line x1="' + HX + '" y1="70" x2="' + r1(HX + HW) + '" y2="70" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<line x1="200" y1="70" x2="200" y2="84" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<rect class="bar" data-val="300" x="' + HX + '" y="84" width="' + W_CAP + '" height="40" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+    '<rect class="bar" data-val="18" x="' + r1(HX + W_CAP) + '" y="84" width="' + W_INT + '" height="40" rx="4" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
+    F(r1(HX + W_CAP / 2), 111, '300', 20, BLUE) + F(r1(HX + W_CAP + W_INT / 2), 146, '18', 18, ORANGE) +
+    L(135, 166, 'Tiền vốn gửi', 'Deposit', 21, BLUE) +
+    L(320, 178, 'Tiền lãi', 'Interest', 21, ORANGE) +
+    F(200, 232, '300 + 18 = 318', 22) +
+    L(200, 266, 'Lãi suất bao nhiêu phần trăm?', 'What is the interest rate?', 21, PURPLE), 308);
 
   /* ---------- chain A: the shape ax + b = 0 ---------- */
   var figParts = card(
-    L(200, 30, 'Phương trình bậc nhất một ẩn', 'A linear equation in one unknown', 18, PURPLE) +
-    F(200, 96, [['a', PURPLE], ['x', BLUE], [' + ', INK], ['b', AMBER], [' = 0', INK]], 34) +
-    '<line x1="140" y1="106" x2="126" y2="124" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-    '<line x1="176" y1="106" x2="190" y2="124" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<line x1="236" y1="106" x2="286" y2="124" stroke="' + AMBER + '" stroke-width="2.5"/>' +
-    L(112, 142, 'a: hệ số', 'coefficient', 18, PURPLE) +
-    L(198, 142, 'x: ẩn', 'unknown', 18, BLUE) +
-    L(306, 142, 'b: tự do', 'free term', 18, AMBER) +
-    F(200, 190, 'a ≠ 0', 26, RED) +
-    L(200, 216, 'a bằng 0 thì không còn là bậc nhất', 'If a = 0 it is no longer linear', 18, MUTED), 240);
+    L(200, 28, 'Phương trình bậc nhất một ẩn', 'Linear equation in one unknown', 21, PURPLE) +
+    F(200, 102, [['a', PURPLE], ['x', BLUE], [' + ', INK], ['b', AMBER], [' = 0', INK]], 34) +
+    '<line x1="140" y1="112" x2="100" y2="132" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+    '<line x1="176" y1="112" x2="200" y2="132" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+    '<line x1="236" y1="112" x2="310" y2="132" stroke="' + AMBER + '" stroke-width="2.5"/>' +
+    L(82, 158, 'a: hệ số', 'coefficient', 21, PURPLE) +
+    L(200, 158, 'x: ẩn', 'unknown', 21, BLUE) +
+    L(322, 158, 'b: tự do', 'constant', 21, AMBER) +
+    F(200, 224, 'a ≠ 0', 26, RED) +
+    L(200, 258, 'Nếu a = 0 thì mất ẩn x', 'If a = 0, x disappears', 21, MUTED), 298);
 
   /* three of the five rows pass: 2x − 5 = 0, −x + 1 = 0, 5y + 2 = 0 */
   var LIN = [
@@ -91,51 +94,52 @@
     { eq: '0 · x + 7 = 0', ok: false }, { eq: '5y + 2 = 0', ok: true }
   ];
   var figWhich = (function () {
-    var s = L(200, 26, 'Dòng nào là bậc nhất một ẩn?', 'Which rows are linear?', 18, PURPLE), y = 78;
+    var s = L(200, 28, 'Dòng nào bậc nhất một ẩn?', 'Which rows are linear?', 21, PURPLE), y = 98;
     LIN.forEach(function (r) {
-      s += '<rect class="row" data-ok="' + (r.ok ? 1 : 0) + '" x="92" y="' + (y - 26) + '" width="196" height="36" rx="9" fill="#ffffff" stroke="' + (r.ok ? GREEN : RED) + '" stroke-width="2.5"/>' +
-        F(190, y, r.eq, 21, r.ok ? INK : RED);
-      s += r.ok ? tick(302, y - 18, 0.9) : cross(302, y - 18, 0.9);
+      s += '<rect class="row" data-ok="' + (r.ok ? 1 : 0) + '" x="84" y="' + (y - 26) + '" width="204" height="36" rx="9" fill="#ffffff" stroke="' + (r.ok ? GREEN : RED) + '" stroke-width="2.5"/>' +
+        F(186, y, r.eq, 21, r.ok ? INK : RED);
+      s += r.ok ? tick(304, y - 16, 0.9) : cross(304, y - 16, 0.9);
       y += 44;
     });
-    return card(s, y - 8);
+    return card(s, y - 4);
   })();
   /* the general recipe, shown on the balance: 4x + 10 = 0 has x = -5/2 */
   var figGen = (function () {
-    var s = F(200, 26, 'ax + b = 0  →  x = −b : a', 22) + F(200, 54, '4x + 10 = 0  →  x = −5/2', 22, PURPLE);
-    var b = balancePic({ left: [M.term(1, 1)], right: [M.term(-5 / 2, 0)] }, -5 / 2, 200, 92, 96, 18);
-    return card(s + b.svg + F(200, b.bottom + 28, '4 · (−5/2) + 10 = 0', 19, GREEN), b.bottom + 38);
+    var s = F(200, 30, 'ax + b = 0  →  x = −b : a', 22) + F(200, 62, '4x + 10 = 0  →  x = −5/2', 22, PURPLE);
+    var b = balancePic({ left: [M.term(1, 1)], right: [M.term(-5 / 2, 0)] }, -5 / 2, 200, 102, 96, 18);
+    return card(s + b.svg + F(200, b.bottom + 30, '4 · (−5/2) + 10 = 0', 19, GREEN), b.bottom + 46);
   })();
 
   /* ---------- chain B: a solution is what makes the two sides equal ---------- */
   var ROOT_EQ = { left: [M.term(4, 1), M.term(3, 0)], right: [M.term(1, 1), M.term(-3, 0)] };
-  var ZERO_Y = 120, UNIT = 8;   // pixels; a column length is |value| * UNIT on both sides
+  var ZERO_Y = 148, UNIT = 5;   // pixels; a column length is |value| * UNIT on both sides
   /** Two columns, one per side, standing on the zero line at x. */
   function valueBars(x) {
-    var v = M.both(ROOT_EQ, x), s = '<line x1="40" y1="' + ZERO_Y + '" x2="360" y2="' + ZERO_Y + '" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-      F(30, ZERO_Y + 6, '0', 18, MUTED, 'end');
+    var v = M.both(ROOT_EQ, x), s = '<line x1="44" y1="' + ZERO_Y + '" x2="364" y2="' + ZERO_Y + '" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="6 5"/>' +
+      F(32, ZERO_Y + 6, '0', 18, MUTED, 'end');
     [['Vế trái', 'Left side', 110, v.left, BLUE, '#dbeafe'], ['Vế phải', 'Right side', 290, v.right, AMBER, '#fef3c8']].forEach(function (c) {
       var h = Math.abs(c[3]) * UNIT, top = c[3] >= 0 ? r1(ZERO_Y - h) : ZERO_Y;
       s += '<rect class="bar" data-val="' + c[3] + '" x="' + (c[2] - 34) + '" y="' + top + '" width="68" height="' + r1(h) + '" rx="6" fill="' + c[5] + '" stroke="' + c[4] + '" stroke-width="2.5"/>' +
-        F(c[2], c[3] >= 0 ? r1(top - 10) : r1(ZERO_Y + h + 20), String(c[3]).replace('-', MINUS), 21, c[4]) +
-        L(c[2], 206, c[0], c[1], 18, c[4]);
+        F(c[2], c[3] >= 0 ? r1(top - 10) : r1(ZERO_Y + h + 22), String(c[3]).replace('-', MINUS), 20, c[4]) +
+        L(c[2], 228, c[0], c[1], 21, c[4]);
     });
-    return { svg: s + F(200, 84, 'x = ' + String(x).replace('-', MINUS), 22), values: v, diff: v.diff };
+    return { svg: s + F(200, 92, 'x = ' + String(x).replace('-', MINUS), 22), values: v, diff: v.diff };
   }
   var figRootYes = (function () {
     var b = valueBars(-2);
-    return card(F(200, 28, '4x + 3 = x − 3', 24) + F(200, 56, '−5 = −5', 22, GREEN) + tick(248, 50, 0.9) + b.svg +
-      L(200, 254, 'Hai cột bằng nhau nên −2 là nghiệm', 'Equal columns, so −2 is a solution', 18, GREEN), 284);
+    return card(F(200, 30, '4x + 3 = x − 3', 24) + F(200, 62, '−5 = −5', 22, GREEN) + tick(254, 54, 0.9) + b.svg +
+      L(200, 290, 'Bằng nhau nên −2 là nghiệm', 'Equal, so −2 is a solution', 21, GREEN), 332);
   })();
+  /* đổi sang x = 2 (11 ≠ −1) để không lộ x = 1 của m8-le-whatif-change-term */
   var figRootNo = (function () {
-    var b = valueBars(1);
-    return card(F(200, 28, '4x + 3 = x − 3', 24) + F(200, 56, '7 ≠ −2', 22, RED) + cross(248, 40, 0.9) + b.svg +
-      L(200, 254, 'Hai cột khác nhau nên 1 không là nghiệm', 'Different columns, so 1 is not a solution', 18, RED), 284);
+    var b = valueBars(2);
+    return card(F(200, 30, '4x + 3 = x − 3', 24) + F(200, 62, '11 ≠ −1', 22, RED) + cross(254, 46, 0.9) + b.svg +
+      L(200, 290, 'Khác nhau nên 2 không là nghiệm', 'Unequal, so 2 is not a root', 21, RED), 332);
   })();
   /* the solution set of 4x + 3 = x − 3 is {-2}: one point on the line */
   var figLine = (function () {
-    var X0 = 52, U = 33, y = 108;
-    var s = F(200, 28, '4x + 3 = x − 3', 22) + F(200, 56, '3x = −6  →  x = −2', 22, PURPLE);
+    var X0 = 52, U = 33, y = 114;
+    var s = F(200, 30, '4x + 3 = x − 3', 22) + F(200, 60, '3x = −6  →  x = −2', 22, PURPLE);
     s += '<line x1="' + (X0 - 16) + '" y1="' + y + '" x2="' + r1(X0 + 7 * U + 8) + '" y2="' + y + '" stroke="' + INK + '" stroke-width="3"/>' +
       arrow(X0 + 7 * U + 4, y, X0 + 7 * U + 20, y, INK, 3);
     for (var k = -2; k <= 5; k++) {
@@ -144,106 +148,105 @@
         F(px, y + 28, String(k).replace('-', MINUS), 18, hot ? PURPLE : MUTED);
     }
     s += '<circle class="root" data-x="-2" cx="' + X0 + '" cy="' + y + '" r="11" fill="' + PURPLE + '" stroke="#ffffff" stroke-width="3"/>';
-    return card(s + F(X0, y - 22, '(−2)', 20, PURPLE) + L(200, 172, 'Tập nghiệm S = {−2}', 'Solution set S = {−2}', 18, PURPLE) +
-      L(200, 212, 'Bậc nhất một ẩn có đúng một nghiệm', 'A linear equation has exactly one solution', 18, MUTED), 240);
+    return card(s + F(X0, y - 22, '(−2)', 20, PURPLE) + L(200, 182, 'Tập nghiệm S = {−2}', 'Solution set S = {−2}', 21, PURPLE) +
+      L(200, 240, 'Bậc nhất có đúng một nghiệm', 'Linear has exactly one root', 21, MUTED), 282);
   })();
 
   /* ---------- chain C: the two transformation rules ---------- */
   var BASE_EQ = M.PRESETS[0].eq;                     // 3x − 9 = 0, solution x = 3
   var figMove = (function () {
-    var b = balancePic(BASE_EQ, 3, 200, 58, 96, 18);  // level at x = 3
-    var after = M.transpose(BASE_EQ, 'left', 1);      // 3x = 9
-    var extra = pile(after.eq.right, b.right.x, b.panY + 84, 18, true);
-    return card(F(200, 26, '3x − 9 = 0', 24) + b.svg +
-      arrow(126, 130, 280, b.panY + 100, PURPLE, 3.5) + extra.svg +
-      F(200, 216, '3x = 9', 24, GREEN) +
-      L(200, 242, 'Chuyển vế thì đổi dấu', 'Across the beam, the sign flips', 18, PURPLE), 268);
+    var b = balancePic(BASE_EQ, 3, 200, 52, 96, 18);  // level at x = 3
+    var now = M.transpose(BASE_EQ, 'left', 1).moved.now, w = chipW(now, 18), y = b.bottom + 10;
+    return card(F(200, 28, '3x − 9 = 0', 24) + b.svg +
+      arrow(b.pans[0].xs[1], b.pans[0].y + 8, b.right.x - w / 2 - 12, y + 16, PURPLE, 3.5) + M.chip(now, r1(b.right.x - w / 2), y, { size: 18, w: w, moved: true }) +
+      F(200, y + 70, '3x = 9', 24, GREEN) +
+      L(200, y + 104, 'Chuyển vế thì đổi dấu', 'Crossing flips the sign', 21, PURPLE), y + 144);
   })();
-  var DOUBLE = M.scale({ left: [M.term(1, 1)], right: [M.term(3, 0)] }, 2).eq;   // 2x = 6
-  var figScaleBoth = card(
-    F(200, 26, 'x = 3  →  2x = 6', 20, BLUE) + balancePic(DOUBLE, 3, 200, 60, 96, 18).svg +
-    F(200, 148, '2 · 3 = 6', 20, GREEN) +
-    L(200, 174, 'Cả hai đĩa cùng nhân đôi', 'Both pans double together', 18, BLUE), 200);
+    var DOUBLE = M.scale({ left: [M.term(1, 1)], right: [M.term(3, 0)] }, 2).eq;   // 2x = 6
+  var figScaleBoth = (function () {
+    var b = balancePic(DOUBLE, 3, 200, 56, 96, 18);
+    return card(F(200, 28, 'x = 3  →  2x = 6', 20, BLUE) + b.svg + F(200, b.bottom + 26, '2 · 3 = 6', 20, GREEN) +
+      L(200, b.bottom + 60, 'Cả hai đĩa cùng nhân đôi', 'Both pans double together', 21, BLUE), b.bottom + 100);
+  })();
   var HALF = { left: [M.term(2, 1)], right: [M.term(3, 0)] };   // only the left pan was doubled
-  var figOneSide = card(
-    F(200, 26, 'x = 3  →  2x = 3 ?', 20, RED) + balancePic(HALF, 3, 200, 60, 96, 18).svg +
-    F(200, 156, '6 ≠ 3', 20, RED) +
-    L(200, 182, 'Nhân một vế thì cân nghiêng', 'Doubling one side tips the scale', 18, RED), 208);
+  var figOneSide = (function () {
+    var b = balancePic(HALF, 3, 200, 56, 96, 18);
+    return card(F(200, 28, 'x = 3  →  2x = 3 ?', 20, RED) + b.svg + F(200, b.bottom + 26, '6 ≠ 3', 20, RED) +
+      L(200, b.bottom + 60, 'Nhân một vế thì cân nghiêng', 'Doubling one side tips it', 21, RED), b.bottom + 100);
+  })();
 
-  /* ---------- chain D: four steps that clear the denominators ---------- */
-  var FRAC_EQ = M.PRESETS[3].eq;                     // (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10
-  var CLEARED = M.scale(FRAC_EQ, 10).eq;             // 5x + 5 − 4x + 6 = 3x − 1
+  /* ---------- chain D: four steps with fresh example (x + 2)/3 − (x − 1)/4 = (2x + 1)/6 (LCD = 12, x = 3) ---------- */
   var figStep1 = card(
-    F(200, 26, '(x + 1)/2 − (2x − 3)/5 = (3x − 1)/10', 18) +
-    L(200, 52, 'Mẫu chung nhỏ nhất là 10', 'Least common denominator is 10', 18, PURPLE) +
-    frac(84, 108, '5(x + 1)', '10', 18) + F(144, 108, MINUS, 20) + frac(206, 108, '2(2x − 3)', '10', 18) +
-    F(276, 108, '=', 20) + frac(332, 108, '3x − 1', '10', 18) +
-    L(200, 158, 'Bước 1: quy đồng mẫu hai vế', 'Step 1: both sides over 10', 18, BLUE), 190);
+    F(200, 28, '(x + 2)/3 − (x − 1)/4 = (2x + 1)/6', 18) +
+    L(200, 62, 'Mẫu chung nhỏ nhất là 12', 'Least common denominator is 12', 21, PURPLE) +
+    frac(82, 138, '4(x + 2)', '12', 18) + F(144, 138, MINUS, 20) + frac(204, 138, '3(x − 1)', '12', 18) +
+    F(266, 138, '=', 20) + frac(328, 138, '2(2x + 1)', '12', 18) +
+    L(200, 196, 'Bước 1: đưa về cùng mẫu 12', 'Step 1: both sides over 12', 21, BLUE), 236);
   var figStep2 = card(
-    F(200, 26, '(x + 1)/2 − (2x − 3)/5 = (3x − 1)/10', 18) + arrow(200, 36, 200, 58, PURPLE, 3.5) +
-    F(200, 84, '5(x + 1) − 2(2x − 3) = 3x − 1', 22, GREEN) +
-    L(200, 112, 'Bước 2: nhân hai vế với 10 để khử mẫu', 'Step 2: multiply both sides by 10', 18, PURPLE) +
-    F(96, 152, '10 : 2 = 5', 18, BLUE) + F(200, 152, '10 : 5 = 2', 18, BLUE) + F(304, 152, '10 : 10 = 1', 18, BLUE), 168);
+    F(200, 28, '(x + 2)/3 − (x − 1)/4 = (2x + 1)/6', 18) + arrow(200, 40, 200, 64, PURPLE, 3.5) +
+    F(200, 92, '4(x + 2) − 3(x − 1) = 2(2x + 1)', 19, GREEN) +
+    L(200, 128, 'Bước 2: nhân hai vế với 12', 'Step 2: multiply both by 12', 21, PURPLE) +
+    F(86, 188, '12 : 3 = 4', 18, BLUE) + F(200, 188, '12 : 4 = 3', 18, BLUE) + F(314, 188, '12 : 6 = 2', 18, BLUE), 206);
   var figStep3 = card(
-    F(200, 26, '5(x + 1) − 2(2x − 3) = 3x − 1', 22) + arrow(200, 36, 200, 58, PURPLE, 3.5) +
-    F(200, 84, '5x + 5 − 4x + 6 = 3x − 1', 22, GREEN) +
-    F(112, 120, '(−2) · (−3) = +6', 18, RED) +
-    L(300, 120, 'Nhân cả hai hạng tử', 'Multiply both terms', 18, RED), 144);
-  var SPLIT = { left: [M.term(5, 1), M.term(-4, 1), M.term(-3, 1)], right: [M.term(-1, 0), M.term(-5, 0), M.term(-6, 0)] };
+    F(200, 28, '4(x + 2) − 3(x − 1) = 2(2x + 1)', 19) + arrow(200, 40, 200, 64, PURPLE, 3.5) +
+    F(200, 92, '4x + 8 − 3x + 3 = 4x + 2', 21, GREEN) +
+    F(96, 140, '(−3) · (−1) = +3', 18, RED) +
+    L(296, 136, 'Nhân từng hạng tử', 'Multiply each term', 21, RED), 178);
+  var SPLIT_D = { left: [M.term(4, 1), M.term(-3, 1), M.term(-4, 1)], right: [M.term(2, 0), M.term(-8, 0), M.term(-3, 0)] };
   var figStep4 = (function () {
-    var b = balancePic(SPLIT, 6, 200, 62, 96, 18);   // level: both sides are −12 at x = 6
-    return card(F(200, 26, M.format(CLEARED), 20) + arrow(200, 34, 200, 52, PURPLE, 3) + b.svg +
-      F(200, 216, MINUS + '2x = −12  →  x = 6', 22, GREEN) +
-      L(200, 242, 'Hạng tử chứa x sang trái, số sang phải', 'x-terms left, numbers right', 18, BLUE), 268);
+    var b = balancePic(SPLIT_D, 3, 200, 66, 96, 18);   // level: both sides are −9 at x = 3
+    return card(F(200, 28, '4x + 8 − 3x + 3 = 4x + 2', 20) + arrow(200, 38, 200, 56, PURPLE, 3) + b.svg +
+      F(200, b.bottom + 30, MINUS + '3x = −9  →  x = 3', 22, GREEN) +
+      L(200, b.bottom + 66, 'Đưa ẩn sang trái, số sang phải', 'x-terms left, numbers right', 21, BLUE), b.bottom + 106);
   })();
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
     var boxes = [
-      { x: 95, y: 50, vi: 'Nghiệm', en: 'Solution', f: 'S = {−2}', c: GREEN },
-      { x: 305, y: 50, vi: 'Chuyển vế', en: 'Transpose', f: MINUS + '9 → +9', c: PURPLE },
-      { x: 95, y: 210, vi: 'Nhân hai vế', en: 'Both sides', f: '×2 cả hai bên', c: BLUE },
-      { x: 305, y: 210, vi: 'Khử mẫu', en: 'Clearing', f: '×10 hết mẫu', c: ORANGE }
+      { x: 100, y: 54, vi: 'Nghiệm', en: 'Solution', f: 'S = {−2}', c: GREEN },
+      { x: 300, y: 54, vi: 'Chuyển vế', en: 'Transpose', f: MINUS + '9 → +9', c: PURPLE },
+      { x: 100, y: 246, vi: 'Nhân hai vế', en: 'Both sides', f: '×2 hai bên', fe: '×2 both sides', c: BLUE },
+      { x: 300, y: 246, vi: 'Khử mẫu', en: 'Clearing', f: '×12 hết mẫu', fe: '×12 clears them', c: ORANGE }
     ];
     var s = '';
     boxes.forEach(function (n) {
-      // ô cao 90 để dòng tiếng Anh dưới nhãn không chạm công thức
-      s += '<line x1="200" y1="' + (n.y < 130 ? 100 : 158) + '" x2="' + n.x + '" y2="' + (n.y < 130 ? n.y + 45 : n.y - 45) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
-        '<rect x="' + (n.x - 75) + '" y="' + (n.y - 45) + '" width="150" height="90" rx="12" fill="#ffffff" stroke="' + n.c + '" stroke-width="2.5"/>' +
-        L(n.x, n.y - 14, n.vi, n.en, 18, n.c) + F(n.x, n.y + 33, n.f, 18, INK);
+      s += '<line x1="200" y1="' + (n.y < 150 ? 120 : 182) + '" x2="' + n.x + '" y2="' + (n.y < 150 ? n.y + 48 : n.y - 48) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
+        '<rect x="' + (n.x - 86) + '" y="' + (n.y - 48) + '" width="172" height="' + (n.fe ? 124 : 96) + '" rx="12" fill="#ffffff" stroke="' + n.c + '" stroke-width="2.5"/>' +
+        L(n.x, n.y - 18, n.vi, n.en, 21, n.c) + (n.fe ? L(n.x, n.y + 38, n.f, n.fe, 21, INK) : F(n.x, n.y + 38, n.f, 18, INK));
     });
-    return card(s + '<rect x="112" y="100" width="176" height="58" rx="14" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
-      F(200, 125, 'ax + b = 0', 22, PURPLE) + F(200, 149, '(a ≠ 0)', 18, MUTED), 260);
+    return card(s + '<rect x="112" y="120" width="176" height="62" rx="14" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
+      F(200, 146, 'ax + b = 0', 22, PURPLE) + F(200, 172, '(a ≠ 0)', 18, MUTED), 332);
   })();
 
-  /* ---------- apply pictures ---------- */
+  /* ---------- apply pictures (không lộ đáp án 214, 0,07, 25, 113) ---------- */
   var figMoney = card(
-    L(200, 28, 'Lãi suất 7% một kỳ', 'A rate of 7% per term', 18, PURPLE) +
-    '<rect class="bar" data-val="100" x="50" y="62" width="300" height="36" rx="6" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2"/>' +
-    '<rect class="bar" data-val="7" x="50" y="62" width="21" height="36" rx="6" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    F(200, 86, '100% là 200 triệu đồng', 18, INK) + F(60, 118, '7%', 18, ORANGE) +
-    F(200, 148, '200 · 0,07 = 14', 22, GREEN) +
-    L(200, 174, '7% là 7/100 = 0,07, không phải 7', '7% is 7/100 = 0.07, not 7', 18, RED), 200);
-  var TAXI_EQ = { left: [M.term(10, 1), M.term(40, 0)], right: [M.term(290, 0)] };
+    L(200, 28, 'Tiền gửi 200 triệu, lãi 7%', 'Deposit 200M, rate 7%', 21, PURPLE) +
+    '<rect class="bar" data-val="100" x="50" y="76" width="300" height="64" rx="6" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2"/>' +
+    '<rect class="bar" data-val="7" x="50" y="76" width="21" height="64" rx="6" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
+    L(210, 101, '100% = 200 triệu', '100% = 200 million', 21, INK) + F(60, 162, '7%', 19, ORANGE) +
+    L(200, 194, 'Vốn + tiền lãi = ? triệu', 'Capital + interest = ? M', 21, GREEN), 234);
+
   var figTaxi = (function () {
-    var X0 = 40, U = 1.1, y = 82, wOpen = r1(40 * U), s = F(200, 26, M.format(TAXI_EQ), 22, BLUE) +
-      L(200, 52, 'Mở cửa 40 nghìn, mỗi km 10 nghìn', 'Flag down 40k, each km 10k', 18, MUTED);
-    s += '<rect class="bar" data-val="40" x="' + X0 + '" y="' + y + '" width="' + wOpen + '" height="34" rx="5" fill="#e0e7ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      F(r1(X0 + wOpen / 2), y + 24, '40', 18, PURPLE);
-    for (var i = 0; i < 25; i++) {
-      s += '<rect class="km" data-i="' + i + '" x="' + r1(X0 + wOpen + 4 + i * 10 * U) + '" y="' + y + '" width="' + r1(10 * U - 2) + '" height="34" rx="3" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="1.5"/>';
-    }
-    var endX = r1(X0 + wOpen + 4 + 25 * 10 * U - 2);
-    return card(s + '<line x1="' + X0 + '" y1="' + (y + 44) + '" x2="' + endX + '" y2="' + (y + 44) + '" stroke="' + INK + '" stroke-width="2"/>' +
-      F(200, y + 66, '290', 20) +
-      F(200, y + 96, '25 đoạn bằng nhau, mỗi đoạn 10 nghìn', 18, BLUE) +
-      L(200, y + 122, 'x = 25 thì 10 · 25 + 40 = 290', 'At x = 25 the meter reads 290', 18, GREEN), y + 150);
+    var X0 = 36, W = 328, y = 110, PER = W / 290;   // pixels per 1000 đồng: both parts share the scale
+    var car = '<rect x="166" y="14" width="68" height="22" rx="6" fill="#facc15" stroke="' + AMBER + '" stroke-width="2"/>' +
+      '<path d="M178,14 L186,4 L214,4 L222,14 Z" fill="#fef08a" stroke="' + AMBER + '" stroke-width="2"/>' +
+      '<circle cx="182" cy="36" r="6" fill="' + INK + '"/><circle cx="218" cy="36" r="6" fill="' + INK + '"/>';
+    var w0 = r1(40 * PER), w1 = r1(250 * PER);
+    var s = car + L(200, 66, 'Mở cửa 40 nghìn, mỗi km 10 nghìn', 'Start 40k, each km 10k', 21, MUTED) +
+      '<rect class="bar" data-val="40" x="' + X0 + '" y="' + y + '" width="' + w0 + '" height="36" rx="5" fill="#e0e7ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+      F(X0 + w0 / 2, y + 25, '40', 18, PURPLE) +
+      '<rect class="bar" data-val="250" x="' + r1(X0 + w0) + '" y="' + y + '" width="' + w1 + '" height="36" rx="5" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+      F(X0 + w0 + w1 / 2, y + 25, '? km', 20, BLUE) +
+      '<line x1="' + X0 + '" y1="' + (y + 48) + '" x2="' + (X0 + W) + '" y2="' + (y + 48) + '" stroke="' + INK + '" stroke-width="2"/>' +
+      L(200, y + 76, 'Tổng đồng hồ: 290 nghìn', 'Total meter: 290 thousand', 21, GREEN);
+    return card(s, y + 116);
   })();
-  /* C = (5/9)(F − 32): the two rulers share every position, so 45 °C and 113 °F stand on one line */
+
+  /* C = (5/9)(F − 32): the two rulers share every position; mark 45 °C with "?" on F so 113 is not leaked */
   var figTemp = (function () {
-    var X0 = 56, U = 5.6, yC = 88, yF = 152;
-    var s = F(200, 26, 'C = (5/9)(F − 32)', 22, BLUE) +
-      L(96, 60, 'Nhiệt kế C', 'Celsius', 18, BLUE) +
+    var X0 = 56, U = 5.6, yC = 104, yF = 176;
+    var s = F(200, 28, 'C = (5/9)(F − 32)', 22, BLUE) +
+      L(110, 62, 'Thước độ C', 'Celsius', 21, BLUE) +
       '<line x1="' + X0 + '" y1="' + yC + '" x2="' + r1(X0 + 50 * U) + '" y2="' + yC + '" stroke="' + INK + '" stroke-width="3"/>' +
       '<line x1="' + X0 + '" y1="' + yF + '" x2="' + r1(X0 + 50 * U) + '" y2="' + yF + '" stroke="' + INK + '" stroke-width="3"/>';
     [0, 10, 20, 30, 40, 50].forEach(function (c) {
@@ -254,23 +257,30 @@
         F(px, yF + 26, String(f), 18, MUTED);
     });
     var mx = r1(X0 + 45 * U);
-    s += '<line class="mark" data-c="45" data-f="113" x1="' + mx + '" y1="' + (yC - 26) + '" x2="' + mx + '" y2="' + (yF + 26) + '" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 4"/>' +
-      F(mx, yC - 34, '45', 20, PURPLE) + F(mx, yF + 51, '113', 20, PURPLE);
-    return card(s + L(96, 206, 'Nhiệt kế F', 'Fahrenheit', 18, AMBER) +
-      L(200, 256, 'Một điểm, hai số chỉ', 'One position, two readings', 18, MUTED), 284);
+    s += '<line class="mark" data-c="45" data-f="113" x1="' + mx + '" y1="' + (yC - 26) + '" x2="' + mx + '" y2="' + (yF + 38) + '" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 4"/>' +
+      F(mx, yC - 34, '45', 20, PURPLE) + F(mx, yF + 60, '?', 22, PURPLE);
+    return card(s + L(110, 232, 'Thước độ F', 'Fahrenheit', 21, AMBER) +
+      L(200, 290, 'Một vạch, hai số đo', 'One mark, two readings', 21, MUTED), 332);
   })();
 
+  /* p-connect: thẻ −3 đứng trước ngoặc chứa 2 và −x; không ghi quy tắc, không vẽ cung nối */
+  var picConnect = card(
+    '<rect x="52" y="36" width="66" height="44" rx="10" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' + F(85, 65, '−3', 22, RED) +
+    '<rect x="136" y="28" width="212" height="60" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+    '<rect x="150" y="38" width="84" height="40" rx="8" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2"/>' + F(192, 65, '2', 21, ORANGE) +
+    '<rect x="250" y="38" width="84" height="40" rx="8" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2"/>' + F(292, 65, MINUS + 'x', 21, BLUE) +
+    F(200, 130, MINUS + '3(2 − x) = ?', 24, GREEN), 152);
+
   /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 4 "Linear Equations and Linear Systems", CC BY 4.0; words and pictures our own) */
-  /* practice what-if: 5x − 3 = 12 (x = 3) becomes 5x + 7 = 12; the new x is left as "?" */
-  var picChangeTerm = card('<rect x="50" y="22" width="300" height="56" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
-    F(200, 58, '5x − 3 = 12  →  x = 3', 22, BLUE) +
-    arrow(110, 88, 110, 132, ORANGE, 4) + L(236, 106, 'Đổi −3 thành +7', 'Change −3 to +7', 20, ORANGE) +
-    '<rect x="50" y="142" width="300" height="56" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>' +
-    F(200, 178, '5x + 7 = 12  →  x = ?', 22, ORANGE), 220);
+  var picChangeTerm = card('<rect x="44" y="18" width="312" height="52" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+    F(200, 52, '5x − 3 = 12  →  x = 3', 22, BLUE) +
+    arrow(86, 80, 86, 134, ORANGE, 4) + L(236, 102, 'Đổi −3 thành +7', 'Change −3 to +7', 21, ORANGE) +
+    '<rect x="44" y="148" width="312" height="52" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>' +
+    F(200, 182, '5x + 7 = 12  →  x = ?', 22, ORANGE), 216);
 
   KL.registerLesson({
     id: 'm8-linear-eq',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: q('Vì sao 3x − 9 = 0 cho x = 3? Con hiểu phương trình bậc nhất một ẩn, nghiệm là gì, hai quy tắc biến đổi và cách khử mẫu.',
       'Why does 3x − 9 = 0 give x = 3? Understand linear equations in one unknown, what a solution is, the two transformation rules and clearing denominators.'),
@@ -287,7 +297,7 @@
       { vi: 'quy tắc nhân', en: 'multiplication rule', note: q('từ A = B và c ≠ 0 suy ra A · c = B · c, nhân hoặc chia cả hai vế cho cùng một số', 'from A = B and c ≠ 0 we get A · c = B · c: multiply or divide both sides by the same number') },
       { vi: 'phương trình có mẫu số', en: 'an equation with fractions', note: q('phương trình có hệ số là phân số, cần khử mẫu trước khi giải', 'an equation whose coefficients are fractions; clear the denominators first') },
       { vi: 'khử mẫu', en: 'clearing denominators', note: q('nhân cả hai vế với mẫu chung nhỏ nhất để không còn phân số', 'multiply both sides by the least common denominator so no fraction is left') },
-      { vi: 'lãi suất', en: 'interest rate', note: q('lãi suất 7% nghĩa là 7/100 = 0,07; tiền lãi = tiền gửi × 0,07', 'a rate of 7% means 7/100 = 0.07; interest = deposit × 0.07') }
+      { vi: 'lãi suất', en: 'interest rate', note: q('giả sử lãi suất 6% nghĩa là 6/100 = 0,06; tiền lãi = tiền gửi × 0,06', 'suppose a rate of 6%, meaning 6/100 = 0.06; interest = deposit × 0.06') }
     ],
 
     videos: [
@@ -306,29 +316,29 @@
 
     steps: {
       hook: {
-        scenario: q('Cô gửi tiết kiệm 200 triệu đồng, kỳ hạn một năm. Hết kỳ cô nhận về cả vốn lẫn lãi đúng 214 triệu đồng. Ngân hàng luôn nói lãi suất theo phần trăm của số tiền gửi.',
-          'Grandma deposits 200 million dong for a one-year term. At the end she receives exactly 214 million, capital and interest together. The bank always quotes the rate as a per cent of the deposit.'),
+        scenario: q('Giả sử cô gửi tiết kiệm 300 triệu đồng, kỳ hạn một năm. Hết kỳ cô nhận về cả vốn lẫn lãi đúng 318 triệu đồng. Ngân hàng luôn nói lãi suất theo phần trăm của số tiền gửi.',
+          'Suppose your aunt deposits 300 million dong for a one-year term. At the end she receives exactly 318 million, capital and interest together. The bank quotes the rate as a per cent of the deposit.'),
         figure: { svg: figHook,
-          alt: q('Thanh nằm ngang dài 260 ô chia hai phần: phần xanh rộng 243 ô ghi 200 (tiền vốn), phần cam rộng 17 ô ghi 14 (tiền lãi). Phía trên có ngoặc ôm cả thanh ghi 214 triệu đồng. Bên dưới ghi 200 + 14 = 214 rồi đến câu hỏi lãi suất.',
-            'A horizontal bar 260 units wide split in two: the blue part 243 units reads 200 (the capital), the orange part 17 units reads 14 (the interest). A bracket above the whole bar reads 214 million dong. Below: 200 + 14 = 214 and then the question about the rate.') },
-        prompt: q('Lãi suất một kỳ của cô là bao nhiêu phần trăm?', 'What is Grandma\'s rate for the term, in per cent?'),
+          alt: q('Thanh nằm ngang dài 288 ô chia hai phần: phần xanh rộng 272 ô ghi 300 (tiền vốn), phần cam rộng 16 ô ghi 18 (tiền lãi). Bên dưới ghi 300 + 18 = 318 rồi đến câu hỏi lãi suất.',
+            'A horizontal bar 288 units wide split in two: the blue part 272 units reads 300 (the capital), the orange part 16 units reads 18 (the interest). Below: 300 + 18 = 318 and then the rate question.') },
+        prompt: q('Lãi suất một kỳ của cô là bao nhiêu phần trăm?', 'What is your aunt\'s rate for the term, in per cent?'),
         options: [
-          { text: q('6%, vì 214 − 200 = 14 rồi làm tròn', '6%, since 214 − 200 = 14, then round it') },
-          { text: q('7%, vì 14 : 200 = 0,07', '7%, since 14 : 200 = 0.07') },
-          { text: q('14%, vì tiền lãi là 14 triệu', '14%, because the interest is 14 million') }
+          { text: q('5%', '5%') },
+          { text: q('6%', '6%') },
+          { text: q('18%', '18%') }
         ],
         answer: 1,
-        reveal: q('Đáp án là 7%. Tiền lãi là 214 − 200 = 14 triệu, nên lãi suất là 14 : 200 = 0,07 = 7%. Nhiều người buột miệng: lãi 14 triệu thì phải là 14%!\nHôm nay con giải các phương trình như 3x − 9 = 0 và 14 = 200 · r, hiểu rõ nghiệm là gì và vì sao hạng tử được phép chuyển vế.',
-          'The answer is 7%. The interest is 214 − 200 = 14 million, so the rate is 14 : 200 = 0.07 = 7%. Many people blurt out: 14 million interest must mean 14%!\nToday you will solve equations such as 3x − 9 = 0 and 14 = 200 · r, knowing what a solution is and why a term may cross to the other side.')
+        reveal: q('Đáp án là 6%. Tiền lãi là 318 − 300 = 18 triệu, nên lãi suất là 18 : 300 = 0,06 = 6%. Nhiều người buột miệng: lãi 18 triệu thì phải là 18%!\nHôm nay con giải các phương trình như 3x − 9 = 0 và 18 = 300 · r, hiểu rõ nghiệm là gì và vì sao hạng tử được phép chuyển vế.',
+          'The answer is 6%. The interest is 318 − 300 = 18 million, so the rate is 18 : 300 = 0.06 = 6%. Many people blurt out: 18 million interest must mean 18%!\nToday you will solve equations such as 3x − 9 = 0 and 18 = 300 · r, knowing what a solution is and why a term may cross to the other side.')
       },
 
       explore: {
-        intro: q('Cân hai đĩa: mỗi đĩa là một vế, mỗi thẻ là một hạng tử. Chọn phương trình ở hàng "Phương trình", đổi số ở hàng "Giá trị của x" để xem đĩa nào nặng hơn. Muốn đưa một thẻ sang đĩa kia thì bấm vào thẻ rồi bấm nút chuyển vế.',
-          'A two-pan balance: each pan is one side, each chip is one term. Pick an equation from the first button row, then change the number in the "Value of x" row to see which pan is heavier. To send a chip to the other pan, tap the chip and press the transpose button.'),
+        intro: q('Cân hai đĩa: mỗi đĩa là một vế, mỗi thẻ là một hạng tử. Chọn phương trình ở hàng "Phương trình", đổi số ở hàng "Giá trị của x" để xem đĩa nào nặng hơn. Muốn đưa một thẻ sang đĩa kia thì bấm vào thẻ rồi bấm "Chuyển sang đĩa kia".',
+          'A two-pan balance: each pan is one side, each chip is one term. Pick an equation from the first button row, then change the number in the "Value of x" row to see which pan is heavier. To send a chip to the other pan, tap the chip, then press "Move to the other pan".'),
         widget: 'm8-linear-eq/balance',
         tasks: [
           { id: 'move-term', auto: true, text: q('Đưa hết thẻ chứa x về một đĩa, các thẻ số sang đĩa kia. Thẻ vừa chuyển thay đổi gì?', 'Move every x-chip to one pan and every number-chip to the other. What changed about a chip that just crossed?') },
-          { id: 'scale-both', auto: true, text: q('Bấm x2 rồi :2, hoặc nút khử mẫu. Thanh cân thế nào sau mỗi lần bấm?', 'Press x2 then :2, or the clear-denominators button. How does the beam look after each press?') },
+          { id: 'scale-both', auto: true, text: q('Bấm ×2 rồi :2, hoặc nút Khử mẫu. Thanh cân thế nào sau mỗi lần bấm?', 'Press ×2 then :2, or the Clear denominators button. How does the beam look after each press?') },
           { id: 'level-check', auto: true, text: q('Đổi giá trị của x cho đến khi thanh cân nằm ngang. Số nào làm cân bằng?', 'Change the value of x until the beam lies level. Which number balances it?') },
           { id: 'solve-x', auto: true, text: q('Làm sao đĩa trái chỉ còn thẻ x? Lúc đó phương trình viết thành gì?', 'How do you leave only the chip x on the left pan? What does the equation read then?') }
         ]
@@ -350,15 +360,16 @@
               text: q('Vì thế mỗi phương trình bậc nhất một ẩn có đúng một nghiệm, là x = −b : a.',
                 'So every linear equation in one unknown has exactly one solution, namely x = −b : a.') }
           ] },
+          /* c-form đổi sang tìm điều kiện của tham số m để khác p-form và không chép why.blocks[0] */
           { type: 'check', question: { id: 'c-form', type: 'mcq', skills: ['concept'],
-            prompt: q('Phương trình nào là phương trình bậc nhất một ẩn?', 'Which equation is linear in one unknown?'),
+            prompt: q('Để phương trình (m − 3)x + 5 = 0 là phương trình bậc nhất một ẩn x, số m phải thoả mãn gì?', 'For (m − 3)x + 5 = 0 to be a linear equation in x, what must hold for m?'),
             options: [
-              { text: q('2x − 5 = 0', '2x − 5 = 0'), correct: true, feedback: q('Đúng: ẩn là x, hệ số 2 khác 0, hạng tử tự do −5.', 'Right: the unknown is x, the coefficient 2 is not 0, the free term is −5.') },
-              { text: q('0 · x + 3 = 0', '0 · x + 3 = 0'), feedback: q('Hệ số của x bằng 0 nên ẩn biến mất, đây không phải bậc nhất một ẩn.', 'The coefficient of x is 0, so the unknown disappears; not linear in one unknown.') },
-              { text: q('x² + 1 = 0', 'x² + 1 = 0'), feedback: q('Ẩn mang số mũ 2, tức là bậc hai chứ không phải bậc nhất.', 'The unknown carries exponent 2, so it is second degree.') },
-              { text: q('x + y = 4', 'x + y = 4'), feedback: q('Xuất hiện hai ẩn x và y, bài này chỉ xét một ẩn.', 'Two unknowns appear, x and y; this lesson keeps to one.') }
+              { text: q('m ≠ 3', 'm ≠ 3'), correct: true, feedback: q('Đúng: hệ số của x là m − 3 phải khác 0, tức m ≠ 3.', 'Right: the coefficient m − 3 of x must be nonzero, so m ≠ 3.') },
+              { text: q('m = 3', 'm = 3'), feedback: q('Khi m = 3 thì hệ số của x bằng 0, ẩn x biến mất khỏi phương trình.', 'At m = 3 the coefficient of x is 0, so x disappears.') },
+              { text: q('m ≠ 0', 'm ≠ 0'), feedback: q('Khi m = 0 thì phương trình là −3x + 5 = 0, vẫn là bậc nhất một ẩn.', 'At m = 0 the equation is −3x + 5 = 0, which is still linear.') },
+              { text: q('m ≠ −5', 'm ≠ −5'), feedback: q('Số 5 là hạng tử tự do b; điều kiện nằm ở hệ số m − 3 của x.', '5 is the free term b; the condition applies to the x-coefficient m − 3.') }
             ],
-            explain: q('Phải đủ ba điều: một ẩn, số mũ cao nhất của ẩn là 1, hệ số của ẩn khác 0.', 'Three things must hold: one unknown, its highest exponent is 1, its coefficient is not 0.'),
+            explain: q('Phương trình bậc nhất một ẩn cần hệ số a của x khác 0: m − 3 ≠ 0, suy ra m ≠ 3.', 'A linear equation needs the x-coefficient nonzero: m − 3 ≠ 0, so m ≠ 3.'),
             variants: [
               { prompt: q('Phương trình nào KHÔNG phải bậc nhất một ẩn?', 'Which equation is NOT linear in one unknown?'), explain: q('x² − 4 = 0 có số mũ cao nhất là 2 nên rớt khỏi bậc nhất.', 'x² − 4 = 0 has highest exponent 2, so it leaves the linear family.'),
                 options: [
@@ -380,10 +391,10 @@
               'Title 4x + 3 = x − 3, with x = −2 under it. A blue and a yellow column of equal length hang below the zero line and both read −5. A green tick sits beside −5 = −5.'),
               text: q('Thế x = −2: vế trái ra −5, vế phải cũng −5, hai vế bằng nhau nên −2 là nghiệm.',
                 'Put x = −2: the left side gives −5, the right side also −5, so the sides match and −2 is a solution.') },
-            { svg: figRootNo, alt: q('Cùng phương trình nhưng x = 1: cột xanh đứng trên đường 0 ghi 7, cột vàng ngắn hơn treo dưới đường 0 ghi −2, kèm dấu chéo đỏ và dòng 7 ≠ −2.',
-              'Same equation at x = 1: the blue column stands above the zero line reading 7, the shorter yellow column hangs below it reading −2, with a red cross and the line 7 ≠ −2.'),
-              text: q('Còn x = 1 thì vế trái là 7, vế phải là −2: hai số khác nhau nên 1 không phải nghiệm.',
-                'At x = 1 the left side is 7 and the right side −2: different numbers, so 1 is not a solution.') },
+            { svg: figRootNo, alt: q('Cùng phương trình nhưng x = 2: cột xanh đứng trên đường 0 ghi 11, cột vàng ngắn hơn treo dưới đường 0 ghi −1, kèm dấu chéo đỏ và dòng 11 ≠ −1.',
+              'Same equation at x = 2: the blue column stands above the zero line reading 11, the shorter yellow column hangs below it reading −1, with a red cross and the line 11 ≠ −1.'),
+              text: q('Còn x = 2 thì vế trái là 11, vế phải là −1: hai số khác nhau nên 2 không phải nghiệm.',
+                'At x = 2 the left side is 11 and the right side −1: different numbers, so 2 is not a solution.') },
             { svg: figLine, alt: q('Đường số từ −2 đến 5, vạch ở −2 dày màu tím với một điểm tròn tím ghi (−2) phía trên. Bên dưới ghi tập nghiệm S = {−2}.',
               'A number line from −2 to 5; the tick at −2 is thick and purple with a filled purple dot labelled (−2) above it. Below: the solution set S = {−2}.'),
               text: q('Tập nghiệm là S = {−2}. Giải phương trình nghĩa là tìm hết mọi nghiệm như vậy.',
@@ -400,7 +411,7 @@
             ],
             explain: q('Cách thử: thế giá trị vào từng vế, tính riêng rồi so sánh, không đoán theo cảm giác.', 'How to test: put the value into each side, compute them apart, then compare; never guess by feeling.') } },
           { type: 'chain', title: q('Hai quy tắc biến đổi hai vế', 'The two rules for transforming both sides'), items: [
-            { svg: figMove, alt: q('Cân nằm ngang vì x = 3: đĩa trái có thẻ 3x và thẻ −9 màu đỏ, đĩa phải có số 0. Mũi tên tím bay từ thẻ −9 xuống dưới đĩa phải, nơi xuất hiện thẻ 9 viền tím đứt. Phía dưới ghi 3x = 9.',
+            { svg: figMove, alt: q('Cân nằm ngang vì x = 3: đĩa trái có thẻ 3x và thẻ −9 màu đỏ, đĩa phải có số 0. Mũi tên tím đi từ thẻ −9 sang phía đĩa phải, nơi hiện ra thẻ 9 có viền đứt. Phía dưới ghi 3x = 9.',
               'A level balance (x = 3): the left pan holds chips 3x and a red −9, the right pan holds 0. A purple arrow flies from −9 down to the right pan, where a 9 chip with a dashed outline appears. Below: 3x = 9.'),
               text: q('Chuyển −9 sang vế phải thì nó thành +9, được 3x = 9. Đó là quy tắc chuyển vế.',
                 'Sending −9 across to the right makes it +9, and we get 3x = 9. That is the transpose rule.') },
@@ -413,8 +424,8 @@
               text: q('Nếu chỉ nhân một vế thì cân nghiêng ngay: 2 · 3 = 6 khác 3. Hai vế phải đổi cùng nhau.',
                 'Doubling only one side tips the beam at once: 2 · 3 = 6 differs from 3. Both sides must change together.') }
           ] },
-          { type: 'callout', kind: 'model', text: q('Trên cân, mỗi đĩa là một vế, mỗi thẻ là một hạng tử. Chuyển thẻ sang đĩa kia thì **đổi dấu**; bấm x2 thì **cả hai đĩa** cùng nhân đôi. Nút khử mẫu nhân hai vế với mẫu chung nhỏ nhất.',
-            'On the balance each pan is one side and each chip one term. Moving a chip to the other pan **changes its sign**; pressing x2 **doubles both pans**. The clear-denominators button multiplies both sides by the least common denominator.') },
+          { type: 'callout', kind: 'model', text: q('Trên cân, mỗi đĩa là một vế, mỗi thẻ là một hạng tử. Chuyển thẻ sang đĩa kia thì **đổi dấu**; bấm ×2 thì **cả hai đĩa** cùng nhân đôi. Nút khử mẫu nhân hai vế với mẫu chung nhỏ nhất.',
+            'On the balance each pan is one side and each chip one term. Moving a chip to the other pan **changes its sign**; pressing ×2 **doubles both pans**. The clear-denominators button multiplies both sides by the least common denominator.') },
           { type: 'check', question: { id: 'c-transpose', type: 'mcq', skills: ['reason'],
             prompt: q('Chuyển hạng tử −3 của 5x − 3 = 12 sang vế phải thì được gì?', 'Moving the term −3 of 5x − 3 = 12 to the right side gives what?'),
             options: [
@@ -429,42 +440,44 @@
               { text: q('5x = 12 : 3', '5x = 12 : 3'), feedback: q('Dấu − trước 3 hoá thành +3, chứ không biến thành phép chia.', 'The minus in front of 3 turns into plus, not into a division.') }
             ],
             explain: q('Từ A + C = B suy ra A = B − C: hạng tử qua vế khác luôn đổi dấu.', 'From A + C = B we get A = B − C: a term that crosses always changes sign.') } },
+          /* chain D dùng ví dụ riêng mẫu 3, 4, 6 (mẫu chung 12, x = 3) để không lộ p-clear / p-whatif / p-connect */
           { type: 'chain', title: q('Bốn bước đưa về dạng ax + b = 0', 'Four steps back to ax + b = 0'), items: [
-            { svg: figStep1, alt: q('Trên là (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10. Dưới là ba phân số cùng mẫu 10, mỗi phân số có gạch ngang: 5(x + 1)/10, trừ 2(2x − 3)/10, bằng (3x − 1)/10.',
-              'Top line (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10. Under it three fractions sharing denominator 10, each over its own bar: 5(x + 1)/10, minus 2(2x − 3)/10, equals (3x − 1)/10.'),
-              text: q('Bước 1 quy đồng mẫu hai vế lấy mẫu chung 10, vì 10 chia hết cho 2, cho 5 và cho 10.',
-                'Step 1 writes both sides over the common denominator 10, since 10 is divisible by 2, by 5 and by 10.') },
-            { svg: figStep2, alt: q('Dòng trên vẫn là ba phân số mẫu 10; mũi tên tím chỉ xuống dòng xanh 5(x + 1) − 2(2x − 3) = 3x − 1. Cuối hình ba nhóm: 10 : 2 = 5, 10 : 5 = 2, 10 : 10 = 1.',
-              'The top line keeps the three fractions over 10; a purple arrow drops to the green line 5(x + 1) − 2(2x − 3) = 3x − 1. At the bottom three facts: 10 : 2 = 5, 10 : 5 = 2, 10 : 10 = 1.'),
-              text: q('Bước 2 nhân cả hai vế với 10 để khử mẫu. Nhân một vế thôi là phá phương trình.',
-                'Step 2 multiplies both sides by 10 to clear the denominators. Multiplying one side alone breaks the equation.') },
-            { svg: figStep3, alt: q('Trên là 5(x + 1) − 2(2x − 3) = 3x − 1, mũi tên xuống dòng xanh 5x + 5 − 4x + 6 = 3x − 1, bên cạnh là ghi chú đỏ (−2) · (−3) = +6.',
-              'Upper line 5(x + 1) − 2(2x − 3) = 3x − 1, an arrow down to the green 5x + 5 − 4x + 6 = 3x − 1, beside it the red note (−2) · (−3) = +6.'),
-              text: q('Bước 3 bỏ dấu ngoặc: −2 nhân cả 2x lẫn −3, ra −4x + 6 chứ không phải −4x − 6.',
-                'Step 3 removes the brackets: −2 times both 2x and −3, giving −4x + 6, not −4x − 6.') },
-            { svg: figStep4, alt: q('Cân nằm ngang: đĩa trái ba thẻ 5x, −4x, −3x; đĩa phải ba thẻ −1, −5, −6. Phía trên ghi 5x + 5 − 4x + 6 = 3x − 1, phía dưới ghi −2x = −12 rồi x = 6.',
-              'A level balance: left pan chips 5x, −4x, −3x; right pan chips −1, −5, −6. Above it 5x + 5 − 4x + 6 = 3x − 1; below −2x = −12 then x = 6.'),
-              text: q('Bước 4 chuyển rồi gom: −2x = −12, chia hai vế cho −2 được x = 6.',
-                'Step 4 transposes and gathers: −2x = −12, divide both sides by −2 to get x = 6.') }
+            { svg: figStep1, alt: q('Trên là (x + 2)/3 − (x − 1)/4 = (2x + 1)/6. Dưới là ba phân số cùng mẫu 12: 4(x + 2)/12, trừ 3(x − 1)/12, bằng 2(2x + 1)/12.',
+              'Top line (x + 2)/3 − (x − 1)/4 = (2x + 1)/6. Under it three fractions sharing denominator 12: 4(x + 2)/12, minus 3(x − 1)/12, equals 2(2x + 1)/12.'),
+              text: q('Bước 1 chọn mẫu chung 12, vì 12 chia hết cho 3, cho 4 và cho 6.',
+                'Step 1 puts both sides over 12, since 12 is divisible by 3, by 4 and by 6.') },
+            { svg: figStep2, alt: q('Dòng trên là (x + 2)/3 − (x − 1)/4 = (2x + 1)/6; mũi tên tím chỉ xuống dòng xanh 4(x + 2) − 3(x − 1) = 2(2x + 1). Cuối hình: 12 : 3 = 4, 12 : 4 = 3, 12 : 6 = 2.',
+              'Top line (x + 2)/3 − (x − 1)/4 = (2x + 1)/6; purple arrow drops to 4(x + 2) − 3(x − 1) = 2(2x + 1). Bottom facts: 12 : 3 = 4, 12 : 4 = 3, 12 : 6 = 2.'),
+              text: q('Bước 2 nhân cả hai vế với 12 để khử mẫu. Nhân một vế thôi là phá phương trình.',
+                'Step 2 multiplies both sides by 12 to clear the denominators. Multiplying one side alone breaks the equation.') },
+            { svg: figStep3, alt: q('Trên là 4(x + 2) − 3(x − 1) = 2(2x + 1), mũi tên xuống dòng xanh 4x + 8 − 3x + 3 = 4x + 2, bên cạnh là ghi chú đỏ (−3) · (−1) = +3.',
+              'Upper line 4(x + 2) − 3(x − 1) = 2(2x + 1), arrow down to 4x + 8 − 3x + 3 = 4x + 2, beside it the red note (−3) · (−1) = +3.'),
+              text: q('Bước 3 bỏ dấu ngoặc: −3 nhân cả x lẫn −1, ra −3x + 3 chứ không phải −3x − 3.',
+                'Step 3 removes brackets: −3 times both x and −1, giving −3x + 3, not −3x − 3.') },
+            { svg: figStep4, alt: q('Cân nằm ngang: đĩa trái ba thẻ 4x, −3x, −4x; đĩa phải ba thẻ 2, −8, −3. Phía dưới ghi −3x = −9 rồi x = 3.',
+              'A level balance: left pan chips 4x, −3x, −4x; right pan chips 2, −8, −3. Below: −3x = −9 then x = 3.'),
+              text: q('Bước 4 chuyển rồi gom: −3x = −9, chia hai vế cho −3 được x = 3.',
+                'Step 4 transposes and gathers: −3x = −9, divide both sides by −3 to get x = 3.') }
           ] },
+          /* c-clear tách hẳn khỏi p-order: kiểm tra bẫy quên nhân hạng tử nguyên khi khử mẫu */
           { type: 'check', question: { id: 'c-clear', type: 'mcq', skills: ['reason'],
-            prompt: q('Việc đầu tiên khi giải phương trình có mẫu số là gì?', 'What is the first job when an equation carries fractions?'),
+            prompt: q('Khi nhân cả hai vế của x/3 + 2 = 5 với 3 để khử mẫu, hạng tử số 2 biến thành gì?', 'When multiplying both sides of x/3 + 2 = 5 by 3 to clear denominators, what happens to the term 2?'),
             options: [
-              { text: q('Quy đồng mẫu hai vế', 'Write both sides over one denominator'), correct: true, feedback: q('Đúng, có mẫu chung rồi mới nhân hai vế để khử hết mẫu.', 'Right: get a common denominator, then multiply both sides to clear it.') },
-              { text: q('Chuyển vế các hạng tử', 'Transpose the terms'), feedback: q('Chuyển sớm càng vướng phân số. Khử mẫu đã rồi hãy chuyển.', 'Transposing early tangles the fractions. Clear them first.') },
-              { text: q('Thử một giá trị của x', 'Try a value of x'), feedback: q('Thử chỉ dùng để kiểm tra nghiệm, không tạo ra nghiệm.', 'Trying values checks a solution, it does not produce one.') },
-              { text: q('Bỏ hết mẫu số', 'Drop every denominator'), feedback: q('Mỗi tử số phải được nhân cùng; bỏ mẫu bừa thì mất tích.', 'Every numerator must be multiplied too; dropping denominators carelessly loses products.') }
+              { text: q('Biến thành số 6', 'Becomes the number 6'), correct: true, feedback: q('Đúng: mọi hạng tử ở cả hai vế đều nhân với 3, nên được x + 6 = 15 và x = 9.', 'Right: every term on both sides multiplies by 3, giving x + 6 = 15 and x = 9.') },
+              { text: q('Giữ nguyên số 2', 'Stays unchanged at 2'), feedback: q('Quên nhân hạng tử nguyên sẽ cho x + 2 = 15, x = 13, thử lại 13/3 + 2 ≠ 5.', 'Skipping the integer term gives x + 2 = 15, x = 13, and 13/3 + 2 ≠ 5.') },
+              { text: q('Chia nhỏ thành 2/3', 'Shrinks down to 2/3'), feedback: q('Ta đang nhân cả hai vế với 3, không phải chia cho 3.', 'We are multiplying both sides by 3, not dividing by 3.') },
+              { text: q('Đổi dấu thành −6', 'Flips sign to −6'), feedback: q('Nhân với số dương 3 không đổi dấu các hạng tử.', 'Multiplying by positive 3 does not flip signs.') }
             ],
-            explain: q('Trật tự là: quy đồng mẫu hai vế, nhân hai vế với mẫu chung, bỏ ngoặc, chuyển vế rồi gom.', 'The order is: common denominator, multiply both sides by it, remove brackets, transpose and gather.') } },
-          { type: 'callout', kind: 'myth', text: q('**"Lãi suất 7% thì 7% = 7."** Sai. 7% = 7/100 = 0,07, nên gửi 200 triệu một kỳ lãi 200 · 0,07 = 14 triệu. Lấy 200 · 7 ra 1400 triệu, vô lí.',
-            '**"A rate of 7% means 7% = 7."** Wrong. 7% = 7/100 = 0.07, so 200 million earns 200 · 0.07 = 14 million in a term. Using 200 · 7 gives 1400 million, which is absurd.') }
+            explain: q('Nhân hai vế với 3 phải nhân từng hạng tử: x + 6 = 15, suy ra x = 9 (thử lại 9/3 + 2 = 5).', 'Multiply every term by 3: x + 6 = 15, so x = 9 (check: 9/3 + 2 = 5).') } },
+          { type: 'callout', kind: 'myth', text: q('**"Giả sử lãi suất 6% thì 6% = 6."** Sai. 6% = 6/100 = 0,06, nên gửi 300 triệu một kỳ lãi 300 · 0,06 = 18 triệu. Lấy 300 · 6 ra 1800 triệu, vô lí.',
+            '**"Suppose a 6% rate means 6% = 6."** Wrong. 6% = 6/100 = 0.06, so 300 million earns 300 · 0.06 = 18 million in a term. Using 300 · 6 gives 1800 million, which is absurd.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Ở giữa là ô tím ax + b = 0 kèm (a ≠ 0). Bốn ô quanh: nghiệm S = {−2}; chuyển vế −9 → +9; nhân hai vế ×2 cả hai bên; khử mẫu ×10 hết mẫu. Các đoạn nối từ ô giữa ra bốn ô.',
-            'Centre: a purple box ax + b = 0 with (a ≠ 0). Four boxes around it: the solution S = {−2}; transposing −9 → +9; doubling both sides ×2; clearing denominators ×10. Short links join the centre to the four boxes.') },
+          alt: q('Ở giữa là ô tím ax + b = 0 kèm (a ≠ 0). Bốn ô quanh: nghiệm S = {−2}; chuyển vế −9 → +9; nhân hai vế ×2 hai bên; khử mẫu ×12 hết mẫu. Các đoạn nối từ ô giữa ra bốn ô.',
+            'Centre: a purple box ax + b = 0 with (a ≠ 0). Four boxes around it: solution S = {−2}; transposing −9 → +9; doubling both sides ×2; clearing denominators ×12. Short links join the centre to the four boxes.') },
         keyPoints: [
           { svg: figParts, alt: q('Ô ax + b = 0 với a hệ số, x ẩn, b tự do và điều kiện a ≠ 0.', 'The box ax + b = 0 with a the coefficient, x the unknown, b free, and the condition a ≠ 0.'),
             text: q('Là ax + b = 0, với a ≠ 0.', 'It is ax + b = 0 with a ≠ 0.') },
@@ -474,14 +487,14 @@
             text: q('Chuyển vế thì đổi dấu hạng tử.', 'A transposed term changes sign.') },
           { svg: figScaleBoth, alt: q('Cả hai đĩa cùng nhân đôi thì cân vẫn ngang.', 'Both pans double and the beam stays level.'),
             text: q('Nhân hay chia phải làm hai vế.', 'Multiply or divide both sides, never one.') },
-          { svg: figStep2, alt: q('Nhân hai vế với 10 làm biến mất các mẫu số.', 'Multiplying both sides by 10 makes every denominator vanish.'),
+          { svg: figStep2, alt: q('Nhân hai vế với 12 làm biến mất các mẫu số.', 'Multiplying both sides by 12 makes every denominator vanish.'),
             text: q('Khử mẫu trước, chuyển vế sau.', 'Clear denominators, then transpose.') }
         ],
         links: [
-          { lesson: 'm8-poly-ops', note: q('Bước 3 bỏ dấu ngoặc chính là nhân đơn thức với đa thức: −2(2x − 3) = −4x + 6. Quy tắc đổi dấu khi trừ đa thức con dùng ở đây cũng lấy từ bài đó.',
-            'Step 3 removes brackets by multiplying a monomial with a polynomial: −2(2x − 3) = −4x + 6. The sign-change rule for subtracting polynomials comes from that lesson too.') },
-          { lesson: 'm7-rational', note: q('Khử mẫu cần mẫu chung nhỏ nhất: các mẫu 2, 5, 10 có mẫu chung 10. Số 0,07 dùng trong bài toán lãi suất cũng là một số hữu tỉ.',
-            'Clearing denominators needs the least common denominator: 2, 5 and 10 share 10. The number 0.07 in the interest question is a rational number as well.') },
+          { lesson: 'm8-poly-ops', note: q('Bước 3 bỏ dấu ngoặc chính là nhân đơn thức với đa thức: −3(x − 1) = −3x + 3. Quy tắc đổi dấu khi trừ đa thức con dùng ở đây cũng lấy từ bài đó.',
+            'Step 3 removes brackets by multiplying a monomial with a polynomial: −3(x − 1) = −3x + 3. The sign-change rule for subtracting polynomials comes from that lesson too.') },
+          { lesson: 'm7-rational', note: q('Khử mẫu cần mẫu chung nhỏ nhất: các mẫu 3, 4, 6 có mẫu chung 12. Số 0,06 dùng trong bài toán lãi suất cũng là một số hữu tỉ.',
+            'Clearing denominators needs the least common denominator: 3, 4 and 6 share 12. The number 0.06 in the interest example is a rational number as well.') },
           { lesson: 'm8-fractions-alg-ops', note: q('Khi mẫu chứa ẩn, ví dụ (x + 1)/(x − 2), con phải cộng trừ phân thức đại số trước rồi mới khử mẫu.',
             'When a denominator holds the unknown, such as (x + 1)/(x − 2), combine the algebraic fractions first, then clear denominators.') }
         ]
@@ -489,56 +502,74 @@
 
       practice: {
         questions: [
+          /* p-form: đưa về dạng ax + b = 0 để nhận diện phương trình bậc nhất một ẩn (khác c-form và why.blocks[0]) */
           { id: 'p-form', type: 'mcq', kind: 'explain', skills: ['concept'],
-            prompt: q('Phương trình nào là phương trình bậc nhất một ẩn?', 'Which equation is linear in one unknown?'),
+            prompt: q('Thu gọn về dạng ax + b = 0, phương trình nào là phương trình bậc nhất một ẩn?', 'After simplifying to ax + b = 0, which equation is linear in one unknown?'),
             options: [
-              { text: q('3x + 1 = 0', '3x + 1 = 0'), correct: true, feedback: q('Đúng: một ẩn x, số mũ 1, hệ số 3 khác 0.', 'Right: one unknown x, exponent 1, coefficient 3, not 0.') },
-              { text: q('0 · x + 4 = 0', '0 · x + 4 = 0'), feedback: q('Hệ số của x bằng 0 nên ẩn biến mất, không phải bậc nhất một ẩn.', 'The coefficient of x is 0, so the unknown vanishes; not linear.') },
-              { text: q('x² − 9 = 0', 'x² − 9 = 0'), feedback: q('Số mũ cao nhất của ẩn là 2, đây là phương trình bậc hai.', 'The highest exponent of the unknown is 2, so this is quadratic.') },
-              { text: q('2x + 3y = 1', '2x + 3y = 1'), feedback: q('Có hai ẩn x và y, nhiều hơn một ẩn.', 'It carries two unknowns, x and y, which is more than one.') }
+              { text: q('4x − 7 = 2x + 1', '4x − 7 = 2x + 1'), correct: true, feedback: q('Đúng: chuyển vế được 2x − 8 = 0, một ẩn x, hệ số a = 2 ≠ 0.', 'Right: transposing gives 2x − 8 = 0, one unknown x with a = 2 ≠ 0.') },
+              { text: q('3x + 2 = 3x − 5', '3x + 2 = 3x − 5'), feedback: q('Chuyển vế hai hạng tử 3x triệt tiêu, còn 0 · x + 7 = 0 nên không phải bậc nhất.', 'Transposing cancels 3x, leaving 0 · x + 7 = 0, which is not linear.') },
+              { text: q('x(x − 1) = 4', 'x(x − 1) = 4'), feedback: q('Khai triển thành x² − x − 4 = 0, có số mũ 2 nên là bậc hai.', 'Expanding gives x² − x − 4 = 0, exponent 2, so it is quadratic.') },
+              { text: q('2x − 3y = 6', '2x − 3y = 6'), feedback: q('Có hai ẩn x và y, nhiều hơn một ẩn.', 'It carries two unknowns, x and y, more than one.') }
             ],
-            explain: q('Đếm số ẩn, nhìn số mũ lớn nhất, xem hệ số của ẩn có khác 0 không.', 'Count the unknowns, read the largest exponent, and check the coefficient is not 0.') },
+            explain: q('Thu gọn trước rồi đếm số ẩn, xem số mũ lớn nhất có bằng 1 và hệ số a có khác 0 không.', 'Simplify first, then count unknowns, check exponent 1 and ensure a ≠ 0.') },
 
           { id: 'p-sol', type: 'mcq', kind: 'explain', skills: ['reason'],
-            prompt: q('x = −1 có phải nghiệm của 5x + 2 = 3x − 4 không?', 'Is x = −1 a solution of 5x + 2 = 3x − 4?'),
-            hint: q('Thay −1 vào từng vế rồi tính riêng rẽ, sau đó so hai kết quả.', 'Put −1 into each side, compute them separately, then compare the two results.'),
+            prompt: q('x = −1 là nghiệm của 5x + m = 3x − 4. Số m bằng bao nhiêu?', 'x = −1 is the solution of 5x + m = 3x − 4. What is m?'),
+            hint: q('Thay x = −1 vào cả hai vế, rồi tìm m.', 'Put x = −1 into both sides, then find m.'),
             options: [
-              { text: q('Không, vế trái −3 còn vế phải −7', 'No, the left side is −3, the right −7'), correct: true, feedback: q('Chuẩn: 5 · (−1) + 2 = −3 mà 3 · (−1) − 4 = −7.', 'Exactly: 5 · (−1) + 2 = −3 while 3 · (−1) − 4 = −7.') },
-              { text: q('Có, vì cả hai vế đều bằng −3', 'Yes, because both sides equal −3'), feedback: q('Vế phải là −3 − 4 = −7; con mới tính dở chừng 3 · (−1).', 'The right side is −3 − 4 = −7; you stopped at 3 · (−1).') },
-              { text: q('Không, vế trái −7 còn vế phải −3', 'No, the left side is −7, the right −3'), feedback: q('Số thì đủ nhưng hai vế bị đảo: 5x + 2 cho −3.', 'The numbers are right but the sides are swapped: 5x + 2 gives −3.') },
-              { text: q('Có, vì 5x − 3x = 2x', 'Yes, since 5x − 3x = 2x'), feedback: q('Rút gọn đúng, nhưng 2x = −6 cho x = −3 chứ không phải −1.', 'Gathering is fine, yet 2x = −6 gives x = −3, not −1.') }
-            ],
-            explain: q('Thế giá trị vào từng vế, tính riêng rồi so sánh hai kết quả.', 'Put the value into each side, work them out apart, then compare the two results.') },
+            { text: q('m = −2', 'm = −2'), correct: true,
+              feedback: q('Đúng. Thay x = −1 được −5 + m = −7, nên m = −2.', 'Right. Put x = −1: −5 + m = −7, so m = −2.') },
+            { text: q('m = −12', 'm = −12'),
+              feedback: q('Con lấy −7 − 5. Chuyển −5 sang vế phải phải đổi thành +5.', 'You did −7 − 5. When −5 crosses to the right it becomes +5.') },
+            { text: q('m = 2', 'm = 2'),
+              feedback: q('Con tính −7 + 5 ra 2. Kết quả phải mang dấu âm.', 'You worked out −7 + 5 as 2. The result must be negative.') },
+            { text: q('m = 4', 'm = 4'),
+              feedback: q('Con tính 3 · (−1) − 4 thành 3 − 4 = −1. Phải là −3 − 4 = −7.', 'You worked out 3 · (−1) − 4 as 3 − 4 = −1. It is −3 − 4 = −7.') }
+          ],
+            explain: q('x là nghiệm nên hai vế bằng nhau: 5 · (−1) + m = 3 · (−1) − 4. Thử lại: −5 − 2 = −7.', 'x is a solution, so the sides are equal: 5 · (−1) + m = 3 · (−1) − 4. Check: −5 − 2 = −7.')},
 
           { id: 'p-error', type: 'mcq', kind: 'find-error', skills: ['reason'],
-            prompt: q('Tuấn giải 4x + 8 = 20 bằng cách viết 4x : 4 + 8 = 20 : 4 rồi kết luận x = −3. Tuấn sai ở đâu?', 'Tuan solves 4x + 8 = 20 by writing 4x : 4 + 8 = 20 : 4 and concludes x = −3. Where is the mistake?'),
+            prompt: q('Tuấn viết 5x + 10 = 45; 5x = 45 − 10; 5x = 35; x = 35 − 5 = 30. Tuấn sai ở bước nào?', 'Tuan writes 5x + 10 = 45; 5x = 45 − 10; 5x = 35; x = 35 − 5 = 30. Which step is wrong?'),
             options: [
-              { text: q('Chia mà bỏ sót hạng tử 8', 'Divided but skipped the term 8'), correct: true, feedback: q('Đúng rồi. Nhân ngược lại: 4 · 3 + 8 = 20, còn nghiệm −3 cho 4 · (−3) + 8 = −4. Phải chia cả 8 cho 4.', 'Right. Multiply back: 4 · 3 + 8 = 20, while x = −3 gives 4 · (−3) + 8 = −4. The 8 must be divided by 4 too.') },
-              { text: q('Tính −3 đúng ra phải là 3', '−3 should have come out as 3'), feedback: q('5 − 8 = −3 là tính đúng. Sai nằm ở bước chia, không ở bước trừ.', '5 − 8 = −3 is a correct subtraction. The slip is in the division, not the subtraction.'),
-                gate: { prompt: q('Chia đúng cả hai vế cho 4 thì 4x + 8 = 20 thành gì?', 'Dividing both sides by 4 correctly, what does 4x + 8 = 20 become?'), options: [
-                  { text: q('x + 2 = 5', 'x + 2 = 5'), correct: true },
-                  { text: q('x + 8 = 5', 'x + 8 = 5') },
-                  { text: q('x + 8 = 20', 'x + 8 = 20') }
-                ] } },
-              { text: q('Phải nhân hai vế với 4', 'Should multiply both sides by 4'), feedback: q('Nhân với 4 thì 8 thành 32, càng xa x hơn. Chia mới hạ được hệ số 4.', 'Times 4 turns 8 into 32 and moves further from x. Dividing removes the coefficient 4.') },
-              { text: q('Kết luận đúng, không sai chỗ nào', 'The answer is fine, nothing wrong'), feedback: q('Thử lại x = −3: 4 · (−3) + 8 = −4 ≠ 20, nên nghiệm sai.', 'Check x = −3: 4 · (−3) + 8 = −4, not 20, so the value fails.') }
-            ],
-            explain: q('Muốn chia hai vế cho 4 thì mọi hạng tử của cả hai vế đều phải chia cho 4.', 'If you divide both sides by 4, every term on both sides must be divided by 4.'),
+            { text: q('Bước tìm x từ 5x = 35', 'Finding x from 5x = 35'), correct: true,
+              feedback: q('Đúng. 5 là hệ số nhân với x, nên phải chia hai vế cho 5, không phải trừ 5.', 'Right. 5 multiplies x, so divide both sides by 5 instead of subtracting 5.') },
+            { text: q('Bước chuyển số 10 sang vế phải', 'Moving 10 to the right side'),
+              feedback: q('+10 sang vế phải thành −10. Bước này đúng.', '+10 becomes −10 on the right. This step is right.'),
+              gate: { prompt: q('Chuyển +10 của 5x + 10 = 45 sang vế phải thì được gì?', 'Move +10 of 5x + 10 = 45 to the right side. What do you get?'), options: [
+                { text: q('5x = 45 − 10', '5x = 45 − 10'), correct: true },
+                { text: q('5x = 45 + 10', '5x = 45 + 10') },
+                { text: q('5x = 10 − 45', '5x = 10 − 45') }
+              ] } },
+            { text: q('Bước tính 45 − 10', 'Working out 45 − 10'),
+              feedback: q('45 − 10 = 35 là đúng. Con xem bước sau đó.', '45 − 10 = 35 is right. Look at the step after it.') },
+            { text: q('Không sai bước nào', 'No step is wrong'),
+              feedback: q('Thay x = 30 thì 5 · 30 + 10 = 160, khác 45.', 'Put x = 30: 5 · 30 + 10 = 160, not 45.') }
+          ],
+            explain: q('Hạng tử thì chuyển vế đổi dấu. Hệ số thì chia hai vế cho nó.', 'A term crosses with a sign change. A coefficient is removed by dividing both sides by it.'),
             variants: [
-              { prompt: q('Cách nào sau đây sửa được bước của Tuấn?', 'Which fix repairs Tuan\'s step?'), explain: q('Chuyển +8 sang vế phải thành −8 trước, rồi mới chia hai vế cho 4.', 'Move +8 across as −8 first, then divide both sides by 4.'),
-                options: [
-                  { text: q('4x = 20 − 8 rồi 4x = 12', '4x = 20 − 8, then 4x = 12'), correct: true, feedback: q('Đúng, tiếp theo x = 12 : 4 = 3.', 'Right, and then x = 12 : 4 = 3.') },
-                  { text: q('4x + 8 = 20 : 8', '4x + 8 = 20 : 8'), feedback: q('Chia vế phải cho 8 trong khi 8 nằm ở vế trái, lệch hai vế.', 'Dividing the right side by 8 while 8 sits on the left unbalances the two sides.') },
-                  { text: q('x + 8 = 20 : 4', 'x + 8 = 20 : 4'), feedback: q('4x : 4 = x đúng rồi nhưng 8 chưa chia, nên vẫn sai như ban đầu.', '4x : 4 = x is fine, but 8 was not divided, so it stays wrong.') }
-                ] },
-              { prompt: q('Nghiệm thật của 4x + 8 = 20 là số nào?', 'Which number really solves 4x + 8 = 20?'), explain: q('4x = 12 nên x = 3; thử lại 4 · 3 + 8 = 20.', '4x = 12 gives x = 3; check 4 · 3 + 8 = 20.'),
-                options: [
-                  { text: q('x = 3', 'x = 3'), correct: true, feedback: q('Đúng, thay vào thấy 12 + 8 = 20.', 'Right: substituting gives 12 + 8 = 20.') },
-                  { text: q('x = −3', 'x = −3'), feedback: q('Đây là kết quả của bước chia sót hạng tử 8.', 'This is what the skipped 8 produced.') },
-                  { text: q('x = 12', 'x = 12'), feedback: q('12 là giá trị của 4x, chưa chia cho 4.', '12 is the value of 4x, not yet divided by 4.') },
-                  { text: q('x = 5', 'x = 5'), feedback: q('5 đến từ 20 : 4, con quên trừ 8 trước.', '5 comes from 20 : 4; the −8 was skipped.') }
-                ] }
-            ] },
+            { prompt: q('Từ 5x = 35, phép tính nào cho đúng x?', 'From 5x = 35, which calculation gives x?'),
+              options: [
+                { text: q('35 : 5', '35 : 5'), correct: true,
+                  feedback: q('5 nhân với x nên làm ngược lại là chia cho 5.', '5 multiplies x, so the reverse is dividing by 5.') },
+                { text: q('35 − 5', '35 − 5'),
+                  feedback: q('5 nhân với x nên làm ngược lại là chia cho 5.', '5 multiplies x, so the reverse is dividing by 5.') },
+                { text: q('35 · 5', '35 · 5'),
+                  feedback: q('5 nhân với x nên làm ngược lại là chia cho 5.', '5 multiplies x, so the reverse is dividing by 5.') }
+              ],
+              explain: q('5 nhân với x nên làm ngược lại là chia cho 5.', '5 multiplies x, so the reverse is dividing by 5.') },
+            { prompt: q('Nghiệm đúng của 5x + 10 = 45 là số nào?', 'Which number really solves 5x + 10 = 45?'),
+              options: [
+                { text: q('x = 7', 'x = 7'), correct: true,
+                  feedback: q('Thử lại: 5 · 7 + 10 = 45. Số 11 là do lấy (45 + 10) : 5; số 35 mới là 5x.', 'Check: 5 · 7 + 10 = 45. 11 comes from (45 + 10) : 5; 35 is only 5x.') },
+                { text: q('x = 30', 'x = 30'),
+                  feedback: q('Thử lại: 5 · 7 + 10 = 45. Số 11 là do lấy (45 + 10) : 5; số 35 mới là 5x.', 'Check: 5 · 7 + 10 = 45. 11 comes from (45 + 10) : 5; 35 is only 5x.') },
+                { text: q('x = 11', 'x = 11'),
+                  feedback: q('Thử lại: 5 · 7 + 10 = 45. Số 11 là do lấy (45 + 10) : 5; số 35 mới là 5x.', 'Check: 5 · 7 + 10 = 45. 11 comes from (45 + 10) : 5; 35 is only 5x.') },
+                { text: q('x = 35', 'x = 35'),
+                  feedback: q('Thử lại: 5 · 7 + 10 = 45. Số 11 là do lấy (45 + 10) : 5; số 35 mới là 5x.', 'Check: 5 · 7 + 10 = 45. 11 comes from (45 + 10) : 5; 35 is only 5x.') }
+              ],
+              explain: q('Thử lại: 5 · 7 + 10 = 45. Số 11 là do lấy (45 + 10) : 5; số 35 mới là 5x.', 'Check: 5 · 7 + 10 = 45. 11 comes from (45 + 10) : 5; 35 is only 5x.') }
+          ]},
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if', skills: ['apply', 'visual'],
             prompt: q('Trong 5x + 5 − 4x + 6 = 3x − 1, chuyển hạng tử 3x sang vế trái và các hạng tử số sang vế phải thì được phương trình nào?', 'In 5x + 5 − 4x + 6 = 3x − 1, moving 3x to the left and the number terms to the right gives which equation?'),
@@ -574,28 +605,32 @@
             ] },
 
           { id: 'p-order', type: 'order', kind: 'explain', skills: ['apply'],
-            prompt: q('Xếp bốn bước để giải phương trình có mẫu số.', 'Put the four steps for solving an equation with fractions in order.'),
+            prompt: q('Bạn Chi giải (x − 2)/2 + x/3 = 4 nhưng các dòng bị xáo trộn. Con xếp lại cho đúng thứ tự.', 'Chi solves (x − 2)/2 + x/3 = 4, but the lines are mixed up. Put them in the right order.'),
             items: [
-              { text: q('Quy đồng mẫu hai vế', 'Write both sides over one denominator') },
-              { text: q('Nhân hai vế với mẫu chung', 'Multiply both sides by the common denominator') },
-              { text: q('Bỏ dấu ngoặc rồi gom hạng tử', 'Remove brackets, then gather terms') },
-              { text: q('Chuyển vế để tìm x', 'Transpose to isolate x') }
+              { text: q('3(x − 2) + 2x = 24', '3(x − 2) + 2x = 24') },
+              { text: q('3x − 6 + 2x = 24', '3x − 6 + 2x = 24') },
+              { text: q('5x = 30', '5x = 30') },
+              { text: q('x = 6', 'x = 6') }
             ],
-            wrongFeedback: q('Hãy thử với (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10: quy đồng trước, rồi nhân 10, bỏ ngoặc, chuyển vế.', 'Try it on (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10: common denominator first, then times 10, brackets, transpose.'),
-            explain: q('Bốn bước sách giáo khoa: quy đồng mẫu, khử mẫu, bỏ ngoặc, chuyển vế rồi thu gọn.', 'The four textbook steps: common denominator, clear it, remove brackets, transpose and simplify.') },
+            wrongFeedback: q('Dòng nào còn dấu ngoặc? Dòng ấy có trước khi bỏ ngoặc.', 'Which line still has a bracket? It comes before the bracket is removed.'),
+            explain: q('Nhân hai vế với 6 để khử mẫu, bỏ ngoặc, chuyển vế và thu gọn, rồi chia cho 5.', 'Multiply both sides by 6 to clear denominators, remove the bracket, transpose and simplify, then divide by 5.')},
 
+          /* p-connect: viết lại 3 phương án dứt khoát chỉ 1 đáp án đúng, hình dùng thẻ nhân tử không lộ đáp án */
           { id: 'p-connect', type: 'mcq', kind: 'connect', skills: ['reason'],
-            prompt: q('Vì sao bỏ ngoặc trong 5(x + 1) − 2(2x − 3) = 3x − 1 lại ra −4x + 6?', 'Why does removing the bracket in 5(x + 1) − 2(2x − 3) = 3x − 1 give −4x + 6?'),
+            prompt: q('Bỏ ngoặc −3(2 − x) trong 4x − 3(2 − x) = 8 thì được gì?', 'Remove the bracket −3(2 − x) in 4x − 3(2 − x) = 8. What do you get?'),
             figure: {
-              svg: "<svg viewBox=\"0 0 400 373\" role=\"img\" aria-label=\"Sơ đồ nối bỏ ngoặc phương trình bậc nhất với nhân đơn thức với đa thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân đơn thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Monomial × Poly</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">−2 · (2x − 3)</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Nhân −2 với từng hạng tử</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Multiply −2 by each term</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"141\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Bước bỏ ngoặc phương trình</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Expand bracket in equation</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">−4x + 6</text><text x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">(−2)·(−3) = +6</text></svg>",
-              alt: q('Bỏ ngoặc trong phương trình dùng đúng quy tắc nhân đơn thức với đa thức đã học ở bài trước.', 'Expanding brackets in an equation uses the monomial-times-polynomial rule from earlier.')
+              svg: picConnect,
+              alt: q('Thẻ −3 đặt trước dấu ngoặc chứa hai thẻ 2 và −x, kết quả là dấu hỏi.', 'Tile −3 in front of a bracket holding tiles 2 and −x, with a question mark for the result.')
             },
             options: [
-              { text: q('Nhân −2 với từng hạng tử trong ngoặc', 'Multiply −2 by each term inside'), correct: true, feedback: q('Đúng: (−2) · 2x = −4x và (−2) · (−3) = +6, chính là nhân đơn thức với đa thức.', 'Right: (−2) · 2x = −4x and (−2) · (−3) = +6, exactly monomial times polynomial.') },
-              { text: q('Bỏ ngoặc rồi đảo dấu cả hai hạng tử', 'Drop the bracket, then flip both signs'), feedback: q('Đảo dấu cho ra kết quả trùng, nhưng lí do thật là nhân −2 cho từng hạng tử.', 'Flipping signs happens to match here, but the real reason is multiplying each term by −2.') },
-              { text: q('Vì −2 chỉ nhân hạng tử đầu', 'Because −2 multiplies only the first term'), feedback: q('Như vậy +6 biến mất, vế trái còn 5x + 5 − 4x, sai từ bước bỏ ngoặc.', 'Then the +6 disappears and the left side is 5x + 5 − 4x, wrong from the bracket step.') }
-            ],
-            explain: q('Bỏ dấu ngoặc là nhân đơn thức đứng trước với mọi hạng tử bên trong, như bài đa thức đã học.', 'Removing a bracket means multiplying the monomial in front by every term inside, as in the polynomial lesson.') },
+            { text: q('−6 + 3x', '−6 + 3x'), correct: true,
+              feedback: q('Đúng. (−3) · 2 = −6 và (−3) · (−x) = +3x.', 'Right. (−3) · 2 = −6 and (−3) · (−x) = +3x.') },
+            { text: q('−6 − 3x', '−6 − 3x'),
+              feedback: q('Âm nhân âm ra dương: (−3) · (−x) = +3x.', 'Negative times negative is positive: (−3) · (−x) = +3x.') },
+            { text: q('−6 − x', '−6 − x'),
+              feedback: q('Con chỉ nhân −3 với 2. Phải nhân với cả −x.', 'You multiplied −3 by 2 only. It must multiply −x as well.') }
+          ],
+            explain: q('Nhân đơn thức với từng hạng tử trong ngoặc, như bài nhân đa thức. Phương trình thành 7x = 14.', 'Multiply the monomial by each term inside, as with polynomials. The equation becomes 7x = 14.')},
 
           { id: 'p-clear', type: 'numeric', kind: 'compute', skills: ['compute'],
             prompt: q('Số dương nhỏ nhất nào nhân vào cả hai vế của (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10 làm hết mọi mẫu số?', 'What is the smallest positive number that, multiplied through (x + 1)/2 − (2x − 3)/5 = (3x − 1)/10, removes every denominator?'),
@@ -605,14 +640,14 @@
               { value: 2, feedback: q('Nhân 2 thì hết mẫu 2, còn mẫu 5 và 10 vẫn nguyên.', 'Times 2 clears the 2 but leaves 5 and 10 below.') },
               { value: 5, feedback: q('Nhân 5 thì còn mẫu 2 và mẫu 10, chưa khử xong.', 'Times 5 leaves denominators 2 and 10, so fractions remain.') },
               { value: 7, feedback: q('7 là tổng 2 + 5 chứ không phải mẫu chung; mẫu chung phải chia hết cho từng mẫu.', '7 is 2 + 5, not a common denominator; it must be divisible by each one.') },
-              { value: 100, feedback: q('100 cũng khử được mẫu nhưng lớn hơn mức cần. Bội chung nhỏ nhất của 2, 5, 10 là 10.', '100 clears them too but is bigger than needed. The least common multiple of 2, 5, 10 is 10.') }
+              { value: 100, feedback: q('100 cũng khử được mẫu, nhưng còn số nhỏ hơn chia hết cho cả 2, 5 và 10.', '100 clears them too, but a smaller number is also divisible by 2, 5 and 10.') }
             ],
             wrongFeedback: q('Tìm số nhỏ nhất chia hết cho cả 2, 5 và 10.', 'Look for the smallest number divisible by 2, 5 and 10.'),
             explain: q('Với mẫu chung 10 được 5(x + 1) − 2(2x − 3) = 3x − 1, không còn phân số nào.', 'With denominator 10 the line becomes 5(x + 1) − 2(2x − 3) = 3x − 1, no fractions left.') },
 
           /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 4 "Linear Equations and Linear Systems", CC BY 4.0; words and pictures our own) */
           { id: 'm8-le-whatif-change-term', type: 'mcq', kind: 'what-if', skills: ['reason'],
-            prompt: q('Phương trình 5x − 3 = 12 có nghiệm x = 3. Nếu đổi số hạng −3 thành +7 để thành 5x + 7 = 12, nghiệm x mới là bao nhiêu?', 'The equation 5x − 3 = 12 has solution x = 3. If −3 changes to +7 to make 5x + 7 = 12, what is the new value of x?'),
+            prompt: q('Phương trình 5x − 3 = 12 có nghiệm x = 3. Nếu đổi hạng tử −3 thành +7 để thành 5x + 7 = 12, nghiệm x mới là bao nhiêu?', 'The equation 5x − 3 = 12 has solution x = 3. If −3 changes to +7 to make 5x + 7 = 12, what is the new value of x?'),
             figure: { svg: picChangeTerm, alt: q('Hàng trên ghi 5x − 3 = 12 cho nghiệm x = 3, mũi tên đổi −3 thành +7 xuống hàng dưới ghi 5x + 7 = 12 với x = ?.', 'Top shows 5x − 3 = 12 giving x = 3; arrow changes −3 to +7 for 5x + 7 = 12 with x = ?.') },
             options: [
               { text: q('x = 1', 'x = 1'), correct: true, feedback: q('Đúng! Chuyển +7 sang vế phải thành −7 ta có 5x = 12 − 7 = 5, suy ra x = 1.', 'Right! Moving +7 to the right as −7 gives 5x = 12 − 7 = 5, so x = 1.') },
@@ -627,16 +662,16 @@
         intro: q('Tiền lãi ngân hàng, đồng hồ taxi, nhiệt kế: mỗi cái là một phương trình bậc nhất. Con giải rồi trả lời kèm đơn vị.',
           'Bank interest, a taxi meter, a thermometer: each one is a linear equation. Solve it and answer with units.'),
         figure: { svg: figTemp,
-          alt: q('Hai thước song song: thước trên là độ C từ 0 đến 50, thước dưới là độ F từ 32 đến 122, các vạch thẳng hàng. Một đường đứt ngang vị trí 45 °C nối xuống số 113 °F.',
-            'Two parallel rulers: the top one is degrees C from 0 to 50, the bottom one degrees F from 32 to 122, with the ticks aligned. A dashed line at 45 °C drops down to the number 113 °F.') },
+          alt: q('Hai thước song song: thước trên là độ C từ 0 đến 50, thước dưới là độ F từ 32 đến 122, các vạch thẳng hàng. Một đường đứt ngang vị trí 45 °C nối xuống dấu hỏi ở thước độ F.',
+            'Two parallel rulers: top degrees C from 0 to 50, bottom degrees F from 32 to 122, ticks aligned. A dashed line at 45 °C drops down to a question mark on Fahrenheit.') },
         questions: [
           { id: 'a-rate', type: 'mcq', kind: 'real-world', skills: ['apply', 'visual'],
-            prompt: q('Gửi 200 triệu với lãi suất 7% một kỳ. Hết kỳ nhận về bao nhiêu cả vốn lẫn lãi?', 'Deposit 200 million at a rate of 7% for one term. How much comes back, capital plus interest?'),
+            prompt: q('Giả sử gửi 200 triệu với lãi suất 7% một kỳ. Hết kỳ nhận về bao nhiêu cả vốn lẫn lãi?', 'Suppose you deposit 200 million at a 7% rate for one term. How much comes back, capital plus interest?'),
             figure: { svg: figMoney,
-              alt: q('Thanh dài 300 ô biểu diễn 100% tức 200 triệu; phần cam rộng 21 ô ghi 7%. Bên dưới ghi 200 · 0,07 = 14 và dòng đỏ nhắc 7% là 0,07 chứ không phải 7.',
-                'A bar 300 units wide standing for 100%, that is 200 million; an orange part 21 units wide marked 7%. Below: 200 · 0.07 = 14 and the red reminder that 7% is 0.07, not 7.') },
+              alt: q('Thanh dài 300 ô biểu diễn 100% tức 200 triệu; phần cam rộng 21 ô ghi 7%. Bên dưới hỏi tổng vốn và tiền lãi.',
+                'A bar 300 units wide for 100%, that is 200 million; an orange part 21 units wide marked 7%. Below asks for capital plus interest.') },
             options: [
-              { text: q('214 triệu đồng', '214 million dong'), correct: true, feedback: q('Đúng: lãi 200 · 0,07 = 14 nên về tay 200 + 14 = 214.', 'Right: interest 200 · 0.07 = 14, so 200 + 14 = 214 comes back.') },
+              { text: q('214 triệu đồng', '214 million dong'), correct: true, feedback: q('Đúng: 7% của 200 là 14, nên nhận về 200 + 14 = 214.', 'Right: 7% of 200 is 14, so 200 + 14 = 214 comes back.') },
               { text: q('207 triệu đồng', '207 million dong'), feedback: q('Con cộng 7 chứ không cộng 7% của 200.', 'You added 7 instead of 7% of 200.'),
                 gate: { prompt: q('7% của 200 triệu bằng bao nhiêu triệu?', 'What is 7% of 200 million?'), options: [
                   { text: q('14 triệu', '14 million'), correct: true },
@@ -649,23 +684,23 @@
             explain: q('Tiền lãi = tiền gửi × lãi suất; cả vốn lẫn lãi = tiền gửi + tiền lãi.', 'Interest = deposit × rate; the payout = deposit + interest.') },
 
           { id: 'a-rate-num', type: 'numeric', kind: 'compute', skills: ['compute', 'apply'],
-            prompt: q('Viết lãi suất 7% dưới dạng số thập phân.', 'Write the 7% rate as a decimal.'),
+            prompt: q('Giả sử gửi 150 triệu đồng, hết kỳ được 10,5 triệu đồng tiền lãi. Lãi suất r là nghiệm của 150r = 10,5. Nhập r dạng số thập phân.', 'Suppose you deposit 150 million dong and earn 10.5 million interest for the term. The rate r solves 150r = 10.5. Enter r as a decimal.'),
             answer: 0.07, tolerance: 0.0001, unit: q('lần tiền gửi', 'times the deposit'),
-            hint: q('Phần trăm nghĩa là chia cho 100, nên 7% = 7 : 100.', 'Per cent means divided by 100, so 7% = 7 : 100.'),
+            hint: q('150 là hệ số của r. Làm sao để vế trái chỉ còn r?', '150 is the coefficient of r. How do you leave r alone?'),
             commonErrors: [
-              { value: 7, feedback: q('7% là 7 phần trăm, tức 7/100, không phải 7.', '7% means 7 per hundred, that is 7/100, not 7.') },
-              { value: 0.7, feedback: q('0,7 bằng 70%, dấu phẩy chạy quá một chữ số.', '0.7 is 70%, one place too far.') },
-              { value: 70, feedback: q('70 gấp 100 lần 7%, quá lớn.', '70 is a hundred times 7%.') },
-              { value: 0.007, feedback: q('0,007 bằng 0,7%, nhỏ hơn đúng 10 lần.', '0.007 is 0.7%, ten times too small.') }
+              { value: 7, feedback: q('7 là số phần trăm. Đề hỏi r dạng số thập phân.', '7 is the number of per cent. The question asks for r as a decimal.') },
+              { value: 0.7, feedback: q('Dấu phẩy lệch một chữ số. Thử lại: 150 · 0,7 = 105.', 'The decimal point is one place off. Check: 150 · 0.7 = 105.') },
+              { value: 139.5, feedback: q('Con lấy 150 − 10,5. 150 nhân với r nên phải chia.', 'You did 150 − 10.5. 150 multiplies r, so divide.') },
+              { value: 0.007, feedback: q('Dấu phẩy lệch một chữ số. Thử lại: 150 · 0,007 = 1,05.', 'The decimal point is one place off. Check: 150 · 0.007 = 1.05.') }
             ],
-            wrongFeedback: q('Lấy 7 chia cho 100.', 'Divide 7 by 100.'),
-            explain: q('r = 7% = 7/100 = 0,07, nên tiền lãi là 200 · 0,07 = 14 triệu.', 'r = 7% = 7/100 = 0.07, so the interest is 200 · 0.07 = 14 million.') },
+            wrongFeedback: q('Chia cả hai vế cho 150.', 'Divide both sides by 150.'),
+            explain: q('r = 10,5 : 150 = 0,07, tức lãi suất 7% một kỳ.', 'r = 10.5 : 150 = 0.07, a rate of 7% for the term.')},
 
           { id: 'a-taxi', type: 'mcq', kind: 'real-world', skills: ['apply', 'visual'],
-            prompt: q('Mở cửa 40 nghìn đồng, mỗi ki-lô-mét 10 nghìn đồng. Đồng hồ hiện 290 nghìn và 10x + 40 = 290. Xe đi bao nhiêu ki-lô-mét?', 'A taxi costs 40 thousand to start and 10 thousand per kilometre. The meter shows 290 thousand and 10x + 40 = 290. How far did the ride go?'),
+            prompt: q('Giả sử taxi tính 40 nghìn đồng mở cửa, thêm 10 nghìn đồng mỗi ki-lô-mét. Đồng hồ hiện 290 nghìn đồng. Xe đi bao nhiêu ki-lô-mét?', 'Suppose a taxi charges 40 thousand dong to start plus 10 thousand per kilometre. The meter shows 290 thousand. How far did the ride go?'),
             figure: { svg: figTaxi,
-              alt: q('Hàng gồm một ô tím rộng 44 ô ghi 40 (tiền mở cửa) rồi 25 ô xanh liền nhau, mỗi ô rộng 9 ô (mỗi ki-lô-mét 10 nghìn). Đường chân bên dưới ghi 290, dưới nữa ghi x = 25.',
-                'A row with one purple block 44 units wide labelled 40 (the flag-down fee) and then 25 blue cells 9 units each (each kilometre costs 10 thousand). The base line reads 290 and below it x = 25.') },
+              alt: q('Một thanh dài 290 nghìn đồng gồm phần mở cửa 40 nghìn và phần tính theo số ki-lô-mét chưa biết.',
+                'A bar of 290 thousand dong made of a 40 thousand starting fee and a part for an unknown number of kilometres.') },
             options: [
               { text: q('25 km', '25 km'), correct: true, feedback: q('Đúng: 10x = 290 − 40 = 250 nên x = 250 : 10 = 25.', 'Right: 10x = 290 − 40 = 250, so x = 250 : 10 = 25.') },
               { text: q('29 km', '29 km'), feedback: q('Con lấy 290 : 10 mà chưa trừ 40 nghìn tiền mở cửa.', 'You used 290 : 10 without removing the 40 thousand flag-down fee.') },
@@ -681,14 +716,14 @@
             commonErrors: [
               { value: 57, feedback: q('Đó là 45 · (5/9) + 32, đi ngược chiều: từ C sang F phải nhân 9/5.', 'That is 45 · (5/9) + 32, the wrong direction: from C to F multiply by 9/5.') },
               { value: 81, feedback: q('81 mới là F − 32, còn thiếu cộng 32.', '81 is only F − 32; the + 32 is still missing.') },
-              { value: 113.5, feedback: q('Rất gần, nhưng 45 · 9 = 405 rồi 405 : 5 = 81 chẵn, không số dư.', 'Very close, yet 45 · 9 = 405 and 405 : 5 = 81 exactly, no remainder.') },
+              { value: 49, feedback: q('Con lấy 81 − 32. F − 32 = 81 nên phải cộng 32.', 'You did 81 − 32. Since F − 32 = 81, add 32.') },
               { value: 25, feedback: q('25 đến từ 45 · 5/9, tức là con đang đổi từ F sang C.', '25 comes from 45 · 5/9, converting the wrong way, F to C.') }
             ],
             wrongFeedback: q('Nhân hai vế với 9/5 trước, rồi cộng 32 cho cả hai vế.', 'Multiply both sides by 9/5 first, then add 32 to both sides.'),
             explain: q('F − 32 = 45 · 9/5 = 81, vậy F = 81 + 32 = 113.', 'F − 32 = 45 · 9/5 = 81, so F = 81 + 32 = 113.') }
         ],
-        mission: q('Nhà em gửi tiết kiệm với lãi suất 7% một kỳ, hết kỳ nhận 214 triệu cả vốn lẫn lãi. Tìm số tiền đã gửi.',
-          'Your family deposits money at 7% for one term and receives 214 million in total afterwards. Find the deposit.')
+        mission: q('Giả sử nhà con gửi tiết kiệm với lãi suất 7% một kỳ, hết kỳ nhận 535 triệu đồng cả vốn lẫn lãi. Tìm số tiền đã gửi.',
+          'Suppose your family deposits money at 7% for one term and receives 535 million dong in total afterwards. Find the deposit.')
       },
 
       review: {
@@ -707,13 +742,12 @@
             back: q('Đúng một nghiệm, x = −b : a. Ví dụ 4x + 10 = 0 cho x = −10 : 4 = −5/2, tập nghiệm S = {−5/2}.', 'Exactly one, x = −b : a. For example 4x + 10 = 0 gives x = −10 : 4 = −5/2, so S = {−5/2}.'),
             figure: { svg: figLine, alt: q('Đường số đánh dấu một nghiệm duy nhất.', 'A number line marking the single solution.') } },
           { id: 'bon-buoc', front: q('Bốn bước giải phương trình có mẫu số là những bước nào?', 'What are the four steps for an equation with fractions?'),
-            back: q('Quy đồng mẫu hai vế, nhân hai vế với mẫu chung để khử mẫu, bỏ dấu ngoặc, chuyển hạng tử chứa x sang trái rồi gom.', 'Common denominator, multiply both sides by it to clear denominators, remove brackets, move x-terms left and gather.'),
-            figure: { svg: figStep2, alt: q('Nhân hai vế với 10 làm hết các mẫu số.', 'Multiplying both sides by 10 clears every denominator.') } },
-          { id: 'lai-suat', front: q('Lãi suất 7% viết dạng số thập phân thế nào? Tiền lãi tính ra sao?', 'How is a 7% rate written as a decimal, and how do you compute the interest?'),
-            back: q('7% = 7/100 = 0,07. Tiền lãi = tiền gửi · 0,07, nên 200 triệu một kỳ lãi 14 triệu.', '7% = 7/100 = 0.07. Interest = deposit · 0.07, so 200 million earns 14 million in one term.'),
-            figure: { svg: figMoney, alt: q('Thanh 100% dài 300 ô, phần 7% rộng 21 ô, ghi 200 · 0,07 = 14.', 'A 300-unit bar for 100%, a 21-unit part for 7%, with 200 · 0.07 = 14.') } },
-          { id: 'taxi', front: q('Từ 10x + 40 = 290, vì sao bước đầu là trừ 40 ở cả hai vế?', 'From 10x + 40 = 290, why is the first step subtracting 40 on both sides?'),
-            back: q('Để vế trái chỉ còn 10x = 250, rồi chia 10 được x = 25 km. Trừ một vế thôi thì cân nghiêng ngay.', 'So the left side becomes 10x = 250, then divide by 10 to get x = 25 km. Subtracting on one side only tips the balance.') }
+            back: q('Đưa hai vế về cùng mẫu, nhân hai vế với mẫu chung để khử mẫu, bỏ dấu ngoặc, chuyển hạng tử chứa x sang trái rồi gom.', 'Put both sides over a common bottom, multiply both sides by it, remove brackets, move x-terms left and gather.'),
+            figure: { svg: figStep2, alt: q('Nhân hai vế với 12 làm hết các mẫu số.', 'Multiplying both sides by 12 clears every denominator.') } },
+          { id: 'lai-suat', front: q('Giả sử lãi suất 6% viết dạng số thập phân thế nào? Tiền lãi tính ra sao?', 'Suppose a 6% rate: how is it written as a decimal, and how do you compute the interest?'),
+            back: q('6% = 6/100 = 0,06. Tiền lãi = tiền gửi · 0,06, nên 300 triệu một kỳ lãi 18 triệu.', '6% = 6/100 = 0.06. Interest = deposit · 0.06, so 300 million earns 18 million in one term.') },
+          { id: 'taxi', front: q('Từ 12x + 30 = 210, vì sao bước đầu là trừ 30 ở cả hai vế?', 'From 12x + 30 = 210, why is the first step subtracting 30 on both sides?'),
+            back: q('Để vế trái chỉ còn 12x = 180, rồi chia 12 được x = 15 km. Trừ một vế thôi thì cân nghiêng ngay.', 'So the left side becomes 12x = 180, then divide by 12 to get x = 15 km. Subtracting on one side only tips the balance.') }
         ]
       }
     }
