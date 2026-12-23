@@ -20,41 +20,12 @@
     return { id: id, front: bi(askVi, askEn), back: bi(answerVi, answerEn) };
   }
 
-  function svg(content, height) {
-    return '<svg viewBox="0 0 640 ' + height + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="640" height="' + height + '" rx="12" fill="#f8fafc"/>' + content + '</svg>';
+  /* Two-line bilingual label with both lines at 18 or more, 21 apart (for the figures redrawn at 400 wide). */
+  function duo(x, y, vi, en, color, anchor) {
+    var a = ' x="' + x + '" text-anchor="' + (anchor || 'middle') + '" font-size="18" fill="' + (color || '#172554') + '"';
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-weight="700">' + vi + '</text>' +
+      '<text class="en"' + a + ' y="' + (y + 21) + '">' + en + '</text></g>';
   }
-
-  function label(x, y, vi, en, color, size) {
-    return T(x, y, vi, en, { size: size || 17, fill: color || '#172554', weight: 700 });
-  }
-
-  function bar(x, y, width, reverse) {
-    var left = reverse ? 'N' : 'S';
-    var right = reverse ? 'S' : 'N';
-    var colors = { N: '#b91c1c', S: '#1d4ed8' };
-    return '<rect x="' + x + '" y="' + y + '" width="' + width / 2 + '" height="38" fill="' + colors[left] + '"/>' +
-      '<rect x="' + (x + width / 2) + '" y="' + y + '" width="' + width / 2 + '" height="38" fill="' + colors[right] + '"/>' +
-      label(x + width / 4, y + 25, left, left, '#fff', 19) + label(x + 3 * width / 4, y + 25, right, right, '#fff', 19);
-  }
-
-  var hookFig = svg(
-    '<rect x="337" y="32" width="23" height="138" rx="8" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>' +
-    bar(117, 66, 164, false) + bar(416, 66, 112, true) +
-    label(199, 150, 'Nam châm cầm tay', 'Handheld magnet') +
-    label(472, 150, 'Nam châm trên xe', 'Magnet on cart') +
-    '<path d="M408 107h128v10H408z" fill="#475569"/><circle cx="432" cy="118" r="7" fill="#172554"/><circle cx="512" cy="118" r="7" fill="#172554"/>' +
-    label(310, 30, 'Bìa', 'Card', '#78350f', 16), 180);
-
-  // A bar broken in two: each piece still has an N and an S pole.
-  var breakFig = svg(
-    bar(220, 24, 200, false) +
-    '<path d="M320 14v58" stroke="#0f172a" stroke-width="3" stroke-dasharray="6 5"/>' +
-    label(320, 104, 'Bẻ đôi thanh nam châm', 'Break the magnet in two', '#172554', 16) +
-    '<path d="M320 124v22m-8-8l8 8 8-8" fill="none" stroke="#475569" stroke-width="3"/>' +
-    bar(110, 166, 190, false) + bar(340, 166, 190, false) +
-    label(205, 232, 'Mảnh trái: có đủ S và N', 'Left piece: both S and N', '#1e3a8a', 16) +
-    label(435, 232, 'Mảnh phải: có đủ S và N', 'Right piece: both S and N', '#1e3a8a', 16), 270);
 
   /* ---- Picture cards (v3, picture-first). Field shapes come from the lab model, so they match the widgets. ---- */
   var LAB = KL.widgets['p7-magnet/lab'].model;
@@ -65,8 +36,7 @@
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lb(color, size) { return { size: size || 17, weight: 800, fill: color || INK }; }
-  function grp(x, y, s, inner) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + inner + '</g>'; }
+  function lb(color, size) { return { size: Math.max(18, size || 18), weight: 800, fill: color || INK }; }
   function seg(x1, y1, x2, y2, color, w, extra) {
     return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"' + (extra || '') + '/>';
   }
@@ -170,6 +140,21 @@
     return out;
   }
 
+  /* Hook: two N poles face each other across a card; the right bar rides on a cart. */
+  var hookFig = pic(
+    '<rect x="191" y="56" width="18" height="96" rx="6" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>' + duo(200, 24, 'Bìa', 'Card', '#78350f') +
+    magnet(28, 80, 140, 36, true) + magnet(232, 80, 140, 36, false) +
+    '<rect x="226" y="118" width="152" height="10" fill="#475569"/><circle cx="254" cy="134" r="8" fill="#172554"/><circle cx="350" cy="134" r="8" fill="#172554"/>' +
+    duo(98, 172, 'Nam châm cầm tay', 'Handheld magnet') + duo(302, 172, 'Nam châm trên xe', 'Magnet on cart'), 208);
+
+  /* A bar broken in two: each piece still has an N and an S pole. */
+  var breakFig = pic(
+    magnet(100, 20, 200, 36, true) + seg(200, 10, 200, 66, '#0f172a', 3, ' stroke-dasharray="6 6"') +
+    arrow(200, 76, 200, 118, MUTED, 3, 13) + duo(222, 92, 'Bẻ đôi', 'Break in two', INK, 'start') +
+    magnet(50, 128, 100, 36, true) + magnet(250, 128, 100, 36, true) +
+    duo(100, 188, 'Mảnh trái: đủ S, N', 'Left: both S and N', '#1e3a8a') +
+    duo(300, 188, 'Mảnh phải: đủ S, N', 'Right: both S and N', '#1e3a8a'), 224);
+
   /* Chain 1: two poles */
   var picHang = pic(seg(40, 204, 40, 28, '#78716c', 6) + seg(20, 204, 90, 204, '#78716c', 6) + seg(40, 30, 210, 30, '#78716c', 6) +
     seg(200, 30, 200, 92, MUTED, 2) + magnet(120, 92, 160, 34, true) +
@@ -240,8 +225,7 @@
     T(300, 128, 'đầu N chỉ', 'the N end shows', lb(RED, 18)) + T(300, 176, 'hướng từ trường', 'the field direction', lb(GREEN, 18)));
   var picTrace = (function () {
     var s = 0.85, ox = -72, oy = 8, pts = LINES[5], out = '<path d="' + pathOf(pts, s, ox, oy) + '" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-dasharray="7 5"/>';
-    out += seg(ox + s * 400, oy + s * 160, ox + s * 530, oy + s * 160, TEAL, 2.5, ' stroke-dasharray="7 5"') + compass(ox + s * 482, oy + s * 160, 17, LAB.needleAngle(482, 160, false, false));
-    [0.1, 0.3, 0.5, 0.7, 0.9].forEach(function (fr) {
+    [0.17, 0.34, 0.66, 0.83].forEach(function (fr) {
       var p = pts[Math.floor(pts.length * fr)];
       out += compass(ox + s * p.x, oy + s * p.y, 17, LAB.needleAngle(p.x, p.y, false, false));
     });
@@ -253,7 +237,7 @@
     var box = [122, 78, 518, 242];
     function panel(dx, aligned) {
       return '<rect x="' + (dx + 8) + '" y="16" width="176" height="124" rx="8" fill="#fef3c7" stroke="#d6a756" stroke-width="2"/>' +
-        barAt(0.4, dx - 28, 14, 16, true) + filings(0.4, dx - 28, 14, aligned, box, 20, 3.4);
+        barAt(0.4, dx - 28, 14, 18, true) + filings(0.4, dx - 28, 14, aligned, box, 20, 3.4);
     }
     return pic(panel(0, false) + panel(200, true) + arrow(186, 78, 210, 78, MUTED, 3, 11) +
       T(96, 170, 'trước khi gõ', 'before tapping', lb(MUTED, 17)) + T(298, 170, 'sau khi gõ', 'after tapping', lb(INK, 17)));
@@ -318,30 +302,49 @@
     return pic(out + T(140, 30, 'Bắc', 'North', lb(GREEN, 17)) + seg(250, 76, 204, 76, MUTED, 2, ' stroke-dasharray="4 4"') +
       T(320, 62, 'gần cực:', 'near a pole:', lb(INK, 17)) + T(320, 108, 'kim nghiêng', 'the needle tilts', lb(INK, 17)), 214);
   })();
-  var picNear = pic('<rect x="20" y="10" width="170" height="200" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>' + seg(36, 60, 36, 150, '#94a3b8', 5) +
+  var picNear = pic('<rect x="14" y="10" width="182" height="200" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>' + seg(36, 60, 36, 150, '#94a3b8', 5) +
     magnet(120, 92, 66, 30, false, 18) + compass(262, 107, 40, 180) +
     '<path d="M262 61V25" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>' + head(262, 20, -Math.PI / 2, '#94a3b8', 11) + T(298, 30, 'Bắc', 'North', lb(MUTED, 18)) +
     T(104, 186, 'nam châm tủ lạnh', 'fridge magnet', lb(INK, 18)) + T(300, 186, 'kim lệch', 'the needle swings', lb(RED, 18)), 220);
 
-  /* Summary map */
+  /* Summary map: four rows, a small picture on the left and two short labels on the right */
   var figMap = (function () {
-    function panel(x, y, art, l) {
-      return '<rect x="' + x + '" y="' + y + '" width="320" height="236" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + art +
-        T(x + 160, y + 200, l[0], l[1], lb(l[2] || INK, 20));
+    function row(y, h, art, a, b, color) {
+      return '<rect x="10" y="' + y + '" width="380" height="' + h + '" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>' + art +
+        duo(284, y + h / 2 - 27, a[0], a[1], color) + duo(284, y + h / 2 + 27, b[0], b[1], color);
     }
-    return '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
-      panel(10, 12, grp(26, 18, 0.72, artPoles()), ['Cùng tên đẩy, khác tên hút', 'Like repel, unlike attract']) +
-      panel(430, 12, grp(446, 22, 0.72, artWhich()), ['Hút sắt, thép, niken, cobalt', 'Attracts iron, steel, nickel, cobalt']) +
-      panel(10, 352, grp(26, 356, 0.72, artLoop()), ['Đường sức: ra N, vào S', 'Field lines: out of N, into S', TEAL]) +
-      panel(430, 352, grp(456, 356, 0.68, artEarth()), ['Trái Đất: nam châm khổng lồ', 'The Earth: a giant magnet', GREEN]) +
-      '<circle cx="380" cy="300" r="96" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(380, 298, 'Nam châm', 'Magnets', lb('#1e3a8a', 24)) +
-      '</svg>';
+    var y1 = 62, y2 = 194, y3 = 326, y4 = 490, BROWN = '#7c2d12';
+    var poles = magnet(22, y1 + 12, 66, 28, true) + magnet(108, y1 + 12, 66, 28, false) +
+      arrow(76, y1 + 51, 34, y1 + 51, BROWN, 3.5, 13) + arrow(120, y1 + 51, 162, y1 + 51, BROWN, 3.5, 13) +
+      magnet(22, y1 + 68, 66, 28, true) + magnet(108, y1 + 68, 66, 28, true) +
+      arrow(34, y1 + 107, 76, y1 + 107, BROWN, 3.5, 13) + arrow(162, y1 + 107, 120, y1 + 107, BROWN, 3.5, 13);
+    var which = magnet(22, y2 + 16, 84, 28, true) +
+      '<rect x="31" y="' + (y2 + 44) + '" width="22" height="6" fill="#64748b"/><rect x="38" y="' + (y2 + 50) + '" width="8" height="44" fill="#64748b"/><path d="M38 ' + (y2 + 94) + 'l4 10 4-10z" fill="#64748b"/>' +
+      clip(84, y2 + 42, 44) + seg(114, y2 + 86, 180, y2 + 86, '#94a3b8', 3) +
+      '<rect x="118" y="' + (y2 + 44) + '" width="26" height="41" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/><ellipse cx="131" cy="' + (y2 + 44) + '" rx="13" ry="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
+      [66, 73, 80].map(function (d) { return '<ellipse cx="165" cy="' + (y2 + d) + '" rx="11" ry="4.5" fill="none" stroke="#c2410c" stroke-width="3"/>'; }).join('') +
+      T(131, y2 + 108, 'Al', 'Al', lb(MUTED, 18)) + T(165, y2 + 108, 'Cu', 'Cu', lb(MUTED, 18));
+    /* Only the lines that run all the way from N to S. */
+    var s = 0.46, ox = 98 - s * LAB.MIDDLE.x, oy = y3 + 76 - s * LAB.MIDDLE.y, loop = '';
+    LINES.forEach(function (pts) {
+      var e = pts[pts.length - 1], k = Math.floor(pts.length * 0.5), m = pts[k], m2 = pts[k + 3];
+      if (Math.hypot(e.x - (LAB.MIDDLE.x - LAB.HALF_LENGTH), e.y - LAB.MIDDLE.y) > 8) return;
+      loop += '<path d="' + pathOf(pts, s, ox, oy) + '" fill="none" stroke="' + TEAL + '" stroke-width="2.3"/>' +
+        head(ox + s * m2.x, oy + s * m2.y, Math.atan2(m2.y - m.y, m2.x - m.x), TEAL, 11);
+    });
+    loop += barAt(s, ox, oy, 18);
+    var globe = '<circle cx="74" cy="' + (y4 + 60) + '" r="50" fill="#bfdbfe" stroke="#1e40af" stroke-width="3"/>' + magV(60, y4 + 26, 28, 68, false) +
+      compass(154, y4 + 60, 22, -90) + arrow(154, y4 + 34, 154, y4 + 10, GREEN, 3, 12);
+    return pic(duo(200, 26, 'Nam châm', 'Magnets', '#1e3a8a') +
+      row(y1, 120, poles, ['Cùng tên: đẩy', 'Like: repel'], ['Khác tên: hút', 'Unlike: attract']) +
+      row(y2, 120, which, ['Hút sắt, thép,', 'Pulls iron, steel,'], ['niken, cobalt', 'nickel, cobalt']) +
+      row(y3, 152, loop, ['Đường sức từ', 'Field lines'], ['ra N, vào S', 'out of N, into S'], TEAL) +
+      row(y4, 120, globe, ['Trái Đất là một', 'The Earth is'], ['nam châm khổng lồ', 'a giant magnet'], GREEN), 620);
   })();
 
   KL.registerLesson({
     id: 'p7-magnet',
-    version: 4,
+    version: 5,
     minutes: 40,
     summary: bi('Hai nam châm đẩy nhau qua tấm bìa. Con sẽ lần ra vì sao, qua cực từ, từ trường vô hình, mạt sắt vẽ ra đường sức và la bàn chỉ Bắc.', 'Two magnets push each other through card. Find out why: poles, an invisible field, iron filings that draw field lines, and a compass that points north.'),
     terms: [
@@ -424,12 +427,12 @@
             { svg: picNeedle, alt: bi('Kim la bàn lớn; mũi tên xanh nối dài từ đầu N màu đỏ là hướng từ trường.', 'A large compass needle; a green arrow continuing from the red N end shows the field direction.'),
               text: bi('Kim la bàn quay tự do rồi đứng yên. Hướng đầu N của kim là **hướng của từ trường** tại chỗ đó (quy ước).', 'A freely turning needle settles. Where its N end points is **the field direction** at that spot (a convention).') },
             { svg: picTrace, alt: bi('Bốn la bàn nhỏ đặt dọc một đường cong nét đứt từ cực N vòng sang cực S; kim nào cũng chỉ dọc theo đường đó.', 'Four small compasses sit along a dashed curve from the N pole round to the S pole; each needle points along the curve.'),
-              text: bi('Dời kim: ngoài cực N, kim chỉ ra xa; trên giữa thanh, kim chỉ về S. Nối các hướng lại: **đường sức từ**.', 'Move the needle: beyond N it points away; above the middle it points to S. Join the directions: a **field line**.') }
+              text: bi('Dời kim tới nhiều chỗ, ghi lại hướng của kim. Nối các hướng lại: **đường sức từ**.', 'Move the needle around and record its direction. Join the directions: a **field line**.') }
           ] },
           { type: 'check', question: q('c-gap', 'explain', 'Con đưa kim la bàn lại gần một thanh nam châm, không chạm. Kim xoay đi. Vì sao?', 'You bring a compass close to a bar magnet without touching it. The needle turns. Why?', [
             option('Từ trường của thanh tác dụng lực lên kim', 'The bar\'s magnetic field exerts a force on the needle', 'Kim là một nam châm nhỏ, xoay được trên trục. Lực từ của từ trường làm kim quay.', 'The needle is a small magnet free to pivot; the force from the field turns it.', true),
-            option('Không khí giữa hai vật bị nén và đẩy kim xoay đi', 'Air between them is squeezed and pushes the needle round', 'Nếu là không khí thì kim phải xoay như nhau dù đổi cực. Nhưng đổi cực thanh thì kim đổi hướng, và kim vẫn xoay khi có tấm bìa ở giữa.', 'If air did it, the needle would turn the same way whichever pole faced it. But reversing the bar flips the needle, and it still turns with card in between.'),
-            option('Kim bị hút bằng tĩnh điện như lược chải tóc hút giấy', 'The needle is pulled by static electricity, like a comb picking up paper', 'Tĩnh điện cần cọ xát và hút cả giấy vụn lẫn vật không từ tính. Ở đây không cọ xát, và nam châm không nhặt giấy.', 'Static needs rubbing and picks up scraps of paper and other non-magnetic things. There is no rubbing here, and a magnet does not pick up paper.')
+            option('Không khí bị nén giữa hai vật đẩy kim xoay', 'Squeezed air between them pushes the needle round', 'Nếu là không khí thì kim phải xoay như nhau dù đổi cực. Nhưng đổi cực thanh thì kim đổi hướng, và kim vẫn xoay khi có tấm bìa ở giữa.', 'If air did it, the needle would turn the same way whichever pole faced it. But reversing the bar flips the needle, and it still turns with card in between.'),
+            option('Kim bị hút do tĩnh điện, như lược hút giấy vụn', 'Static electricity pulls the needle, as a comb pulls paper', 'Tĩnh điện cần cọ xát và hút cả giấy vụn lẫn vật không từ tính. Ở đây không cọ xát, và nam châm không nhặt giấy.', 'Static needs rubbing and picks up scraps of paper and other non-magnetic things. There is no rubbing here, and a magnet does not pick up paper.')
           ], 'Kim quay tự do vẫn bị từ trường làm xoay, dù không chạm vào vật tạo ra từ trường.', 'A freely pivoting needle responds to a magnetic field without touching its source.') },
           { type: 'figure', widget: 'p7-magnet/fieldmap', alt: bi('Đường sức từ quanh thanh nam châm: đi ra từ N, đi vào S, mau ở gần cực.', 'Field lines around a bar magnet: leaving N, entering S, close together near the poles.'), caption: bi('Đường sức từ của thanh nam châm (hình dạng, không phải số đo).', 'Field lines of a bar magnet (shape only, not measurements).') },
           { type: 'chain', title: bi('Từ phổ và đường sức từ', 'The filings pattern and field lines'), items: [
@@ -451,7 +454,7 @@
             { svg: picDip, alt: bi('Trái Đất với các đường sức từ. La bàn ở gần cực có kim chúc xuống đất; la bàn ở giữa có kim song song mặt đất.', 'The Earth with its field lines. A compass near a pole has its needle dipping into the ground; one in the middle has its needle level with the ground.'),
               text: bi('Kim chỉ gần Bắc địa lí, lệch tuỳ nơi (độ từ thiên), ở nước ta nhỏ. Gần cực, đường sức cắm xuống: kim nghiêng.', 'The needle points close to geographic north, off by an amount that depends on place (declination); small in Vietnam. Near the poles the lines dive down: the needle tilts.') },
             { svg: picNear, alt: bi('La bàn đặt cạnh nam châm trên cửa tủ lạnh; kim quay về phía nam châm thay vì chỉ Bắc.', 'A compass beside a magnet on a fridge door; the needle turns towards the magnet instead of north.'),
-              text: bi('Từ trường Trái Đất khá yếu: nam châm nhỏ ở gần (loa, khoá túi) át được. Dò hướng: tránh xa nam châm, đồ sắt.', 'Earth\'s field is fairly weak: a small nearby magnet (speaker, bag clasp) overpowers it. To find direction, keep away from magnets and iron.') }
+              text: bi('Từ trường Trái Đất khá yếu: một nam châm nhỏ ở gần kim cũng át được.', 'Earth\'s field is fairly weak: even a small magnet near the needle overpowers it.') }
           ] },
           { type: 'widget', widget: 'p7-magnet/earth' },
           { type: 'check', question: q('c-earth', 'explain', 'Đầu N của kim la bàn chỉ về phía Bắc địa lí. Từ đó suy ra gì về từ cực của Trái Đất ở gần phía Bắc địa lí?', 'The N end of a compass points to geographic north. What follows about the Earth\'s magnetic pole near geographic north?', [
@@ -462,7 +465,7 @@
         ]
       },
       summary: {
-        figure: { svg: figMap, alt: bi('Sơ đồ: ở giữa là Nam châm, bốn nhánh. Một: hai cực cùng tên đẩy nhau, khác tên hút nhau. Hai: nam châm hút đinh sắt và kẹp thép, không hút lon nhôm, dây đồng, thước nhựa, que gỗ. Ba: đường sức đi ra từ N, vào S. Bốn: Trái Đất là nam châm khổng lồ, kéo đầu N của kim la bàn về phía Bắc.', 'Diagram: Magnets in the centre, four branches. One: like poles repel, unlike poles attract. Two: a magnet picks up an iron nail and a steel clip, not an aluminium can, copper wire, plastic ruler or wooden stick. Three: field lines leave N and enter S. Four: the Earth is a giant magnet that draws a compass needle\'s N end to the north.'),
+        figure: { svg: figMap, alt: bi('Sơ đồ: trên cùng là Nam châm, bên dưới có bốn hàng. Một: hai cực cùng tên đẩy nhau, khác tên hút nhau. Hai: nam châm hút đinh sắt và kẹp thép, không hút lon nhôm, dây đồng. Ba: đường sức đi ra từ N, vào S. Bốn: Trái Đất là nam châm khổng lồ, cực S ở phía Bắc địa lí; đầu N của kim la bàn chỉ về phía Bắc.', 'Diagram: Magnets at the top, four rows. One: like poles repel, unlike poles attract. Two: a magnet picks up an iron nail and a steel clip, not an aluminium can or copper wire. Three: field lines leave N and enter S. Four: the Earth is a giant magnet with its S pole near geographic north; a compass needle\'s N end points north.'),
           caption: bi('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picPoles, alt: bi('Cùng tên đẩy, khác tên hút.', 'Like poles repel, unlike poles attract.'),
@@ -489,30 +492,30 @@
           ], 'Hãy so tên hai đầu đang đối diện. Quy tắc giống nhau với cặp N–N và cặp S–S.', 'Compare the names of the two facing ends. The rule is the same for N–N and S–S.'),
           q('p-two-arrows', 'find-error', 'Bình nói: "Tay mình giữ thanh này đứng yên, nên nó không chịu lực từ nào cả." Con kiểm tra lời Bình bằng cách nào?', 'Binh says: "My hand holds this magnet still, so it feels no magnetic force." How would you check his claim?', [
             option('Giữ chặt hơn, nếu thanh vẫn đứng yên thì chắc chắn không có lực', 'Hold it tighter; if it stays still there is surely no force', 'Giữ chặt hơn chỉ cho thấy tay cân bằng được lực, không cho biết lực có hay không.', 'Holding tighter only shows the hand balances the force; it cannot tell whether a force exists.'),
-            option('Đặt thanh lên xe nhẹ, đưa thanh kia lại gần xem xe có lăn không', 'Put it on a light cart, bring the other bar near and see if the cart rolls', 'Bỏ tay ra và để thanh tự do thì lực không còn bị tay cân bằng, nên xe lăn chứng tỏ có lực.', 'With no hand balancing it, a rolling cart shows a force was there all along.', true),
-            option('Chỉ nhìn thanh thứ hai, nếu nó chạy thì chỉ riêng nó chịu lực', 'Only watch the second bar: if it moves, only it feels a force', 'Lực từ luôn có ở cả hai thanh, bằng nhau và ngược chiều. Thanh thứ nhất bị tay giữ nên không chạy.', 'The force acts on both bars, equal and opposite. The first one just does not move because a hand holds it.')
+            option('Đặt thanh lên xe nhẹ, đưa thanh kia lại gần xem xe có lăn không', 'Put it on a light cart and see if the other bar makes it roll', 'Bỏ tay ra và để thanh tự do thì lực không còn bị tay cân bằng, nên xe lăn chứng tỏ có lực.', 'With no hand balancing it, a rolling cart shows a force was there all along.', true),
+            option('Chỉ nhìn thanh thứ hai, nếu nó chạy thì chỉ riêng nó chịu lực', 'Watch only the second bar; if it rolls, only it feels a force', 'Lực từ luôn có ở cả hai thanh, bằng nhau và ngược chiều. Thanh thứ nhất bị tay giữ nên không chạy.', 'The force acts on both bars, equal and opposite. The first one just does not move because a hand holds it.')
           ], 'Một vật đứng yên vẫn có thể chịu lực. Lực từ lên hai thanh bằng nhau và ngược chiều, còn tay chỉ cân bằng lực lên thanh được giữ.', 'An object can feel a force while resting. The forces on the two magnets are equal and opposite; the hand just balances the force on the held bar.'),
           q('p-distance', 'explain', 'Muốn biết khoảng cách ảnh hưởng thế nào đến lực từ trong bàn thử, con chọn hai lượt nào?', 'Which two runs let you test the effect of distance on the magnetic force in the lab?', [
-            option('Một lượt N–S ở gần và một lượt N–N ở xa', 'One N–S run close and one N–N run far', 'Đổi cả cực lẫn khoảng cách thì con không biết lực khác nhau là do cái nào.', 'Changing both the poles and the gap leaves you unable to tell which caused the difference.'),
-            option('Hai lượt N–N ở đúng cùng một khoảng cách', 'Two N–N runs at exactly the same gap', 'Lặp lại giúp kiểm tra lại kết quả, nhưng khoảng cách chưa hề thay đổi.', 'Repeating checks consistency, but the gap has not changed.'),
-            option('Hai lượt cùng cặp cực, một gần một xa', 'Two runs with the same poles, one close, one far', 'Giữ nguyên hai đầu và hai thanh, chỉ đổi khoảng cách, nên mọi khác biệt đến từ khoảng cách.', 'Same poles and bars, only the gap changes, so any difference comes from the gap.', true)
+            option('Một lượt N–S ở gần và một lượt N–N ở xa', 'One N–S run at a small gap and one N–N run at a large gap', 'Đổi cả cực lẫn khoảng cách thì con không biết lực khác nhau là do cái nào.', 'Changing both the poles and the gap leaves you unable to tell which caused the difference.'),
+            option('Hai lượt N–N ở đúng cùng một khoảng cách', 'Two N–N runs, both kept at exactly the same gap', 'Lặp lại giúp kiểm tra lại kết quả, nhưng khoảng cách chưa hề thay đổi.', 'Repeating checks consistency, but the gap has not changed.'),
+            option('Hai lượt cùng cặp cực, một gần một xa', 'Two runs with the same facing poles, one close, one far', 'Giữ nguyên hai đầu và hai thanh, chỉ đổi khoảng cách, nên mọi khác biệt đến từ khoảng cách.', 'Same poles and bars, only the gap changes, so any difference comes from the gap.', true)
           ], 'Muốn thử một yếu tố, đổi đúng yếu tố đó và giữ các điều kiện còn lại như cũ.', 'To test one factor, change that factor and keep every other condition the same.'),
           q('p-compass-end', 'explain', 'Thanh nằm ngang, S bên trái, N bên phải. La bàn đặt trên trục của thanh, ngoài đầu N. Bỏ qua các từ trường khác. Đầu N của kim chỉ về đâu?', 'A horizontal bar has S on the left and N on the right. A compass is on the axis beyond N. Ignore other fields. Where does its N end point?', [
-            option('Sang trái, vì đầu N của kim bị hút về cực S của thanh', 'Left, because the needle\'s N end is drawn to the bar\'s S pole', 'Cực S ở xa, còn cực N của thanh ở sát kim và đẩy đầu N mạnh hơn. Ở chế độ La bàn, kim ở đây chỉ ra xa thanh.', 'The S pole is far while the bar\'s N pole is right beside the needle and pushes its N end harder. In Compass mode the needle here points away from the bar.'),
-            option('Sang phải, vì đầu N của kim bị cực N của thanh đẩy ra', 'Right, because the needle\'s N end is pushed away by the bar\'s N pole', 'Ngoài cực N trên trục, từ trường hướng ra khỏi thanh, nên đầu N của kim chỉ ra xa.', 'On the axis beyond N the field points out of the bar, so the needle\'s N end points away.', true),
-            option('Lên trên trang giấy, vì kim luôn chỉ hướng Bắc', 'Up the page, because a compass always points north', 'Đề đã bỏ qua từ trường Trái Đất. Ngay sát thanh, từ trường thanh mạnh hơn nhiều nên kim chỉ theo thanh.', 'Earth\'s field is ignored here. Right next to the bar its field is far stronger, so the needle follows it.')
+            option('Sang trái, vì đầu N của kim bị hút về cực S của thanh', 'Left, as its N end is drawn to the bar\'s S pole', 'Cực S ở xa, còn cực N của thanh ở sát kim và đẩy đầu N mạnh hơn. Ở chế độ La bàn, kim ở đây chỉ ra xa thanh.', 'The S pole is far while the bar\'s N pole is right beside the needle and pushes its N end harder. In Compass mode the needle here points away from the bar.'),
+            option('Sang phải, vì đầu N của kim bị cực N của thanh đẩy ra', 'Right, as its N end is pushed by the bar\'s N pole', 'Ngoài cực N trên trục, từ trường hướng ra khỏi thanh, nên đầu N của kim chỉ ra xa.', 'On the axis beyond N the field points out of the bar, so the needle\'s N end points away.', true),
+            option('Lên trên trang giấy, vì kim luôn chỉ hướng Bắc', 'Up the page, as a compass always points north', 'Đề đã bỏ qua từ trường Trái Đất. Ngay sát thanh, từ trường thanh mạnh hơn nhiều nên kim chỉ theo thanh.', 'Earth\'s field is ignored here. Right next to the bar its field is far stronger, so the needle follows it.')
           ], 'Đầu N của kim chỉ hướng từ trường tại điểm đặt kim. Ngoài cực N trên trục, hướng đó đi ra xa thanh.', 'The N end follows the local field. On the axis beyond N, that direction is away from the magnet.'),
           q('p-move', 'what-if', 'Thanh vẫn có S bên trái, N bên phải. Con dời la bàn từ bên phải của thanh, trên trục, sang điểm ngay trên giữa thanh. Bỏ qua các từ trường khác. Đầu N của kim đổi thế nào?', 'Keep S on the left and N on the right. Move a compass from the right of the axis to directly above the middle. Ignore other fields. What happens to its N end?', [
-            option('Ban đầu chỉ phải, sau đó chỉ trái', 'It points right first, then left', 'Ngoài đầu N, từ trường hướng ra xa thanh. Ngay trên giữa thanh, từ trường hướng từ phía N về phía S.', 'Beyond N the field points away from the bar. Directly above the middle it runs from the N side towards S.', true),
-            option('Vẫn chỉ phải, vì thanh không bị lật', 'It still points right, because the bar was not flipped', 'Thanh giữ nguyên nhưng la bàn đã sang chỗ khác, và hướng từ trường đổi theo chỗ.', 'The bar is unchanged but the compass is somewhere else, and field direction depends on place.'),
-            option('Chỉ thẳng xuống tâm thanh, vì thanh hút kim', 'It points straight down at the bar\'s centre, because the bar pulls it in', 'Kim không chỉ vào tâm thanh. Hai cực ở hai đầu cùng tác dụng, nên kim nằm song song với thanh.', 'The needle does not aim at the centre. Both end poles act, so it lies parallel to the bar.')
+            option('Ban đầu chỉ phải, sau đó chỉ trái', 'It points right at first, then points left', 'Ngoài đầu N, từ trường hướng ra xa thanh. Ngay trên giữa thanh, từ trường hướng từ phía N về phía S.', 'Beyond N the field points away from the bar. Directly above the middle it runs from the N side towards S.', true),
+            option('Vẫn chỉ phải, vì thanh không bị lật', 'It still points right, as the bar was not flipped', 'Thanh giữ nguyên nhưng la bàn đã sang chỗ khác, và hướng từ trường đổi theo chỗ.', 'The bar is unchanged but the compass is somewhere else, and field direction depends on place.'),
+            option('Chỉ thẳng xuống tâm thanh, vì thanh hút kim', 'Straight down to the centre, as the bar pulls it', 'Kim không chỉ vào tâm thanh. Hai cực ở hai đầu cùng tác dụng, nên kim nằm song song với thanh.', 'The needle does not aim at the centre. Both end poles act, so it lies parallel to the bar.')
           ], 'Hướng từ trường khác nhau ở những chỗ khác nhau quanh cùng một thanh.', 'Field direction differs from place to place around the same magnet.'),
           { id: 'p-lines', type: 'mcq', kind: 'find-error',
             prompt: bi('Mai nói: "Giữa hai nét đường sức không có từ trường." Con dùng la bàn kiểm tra lời Mai ra sao?', 'Mai says: "There is no magnetic field between two drawn field lines." How could you check with a compass?'),
             options: [
-              option('Đặt la bàn đúng lên một nét đã vẽ, kim chỉ dọc nét là đủ', 'Put the compass exactly on one drawn line; a needle along it is enough', 'Một điểm nằm trên nét không kiểm tra được chỗ ở giữa hai nét.', 'A point on a line cannot test the space between two lines.'),
-              option('Đặt la bàn giữa hai nét, xem kim còn quay theo một hướng không', 'Put the compass between two lines and see if the needle still settles in one direction', 'Con đang thử đúng chỗ Mai nói không có từ trường.', 'You are testing exactly where Mai says there is no field.', true),
-              option('Nhìn mạt sắt, chỗ nào không có mạt sắt thì không có từ trường', 'Look at iron filings: where there are none, there is no field', 'Mạt sắt chỉ là cách để ta nhìn thấy từ trường. Chỗ ít mạt vẫn có từ trường, chỉ là yếu hơn.', 'Filings are only a way of seeing the field; where there are few, the field is just weaker.')
+              option('Đặt la bàn đúng lên một nét đã vẽ, kim chỉ dọc nét là đủ', 'Place it right on a drawn line; a needle along it is enough', 'Một điểm nằm trên nét không kiểm tra được chỗ ở giữa hai nét.', 'A point on a line cannot test the space between two lines.'),
+              option('Đặt la bàn giữa hai nét, xem kim còn quay theo một hướng không', 'Place it between two lines; see if the needle still settles one way', 'Con đang thử đúng chỗ Mai nói không có từ trường.', 'You are testing exactly where Mai says there is no field.', true),
+              option('Nhìn mạt sắt, chỗ nào không có mạt sắt thì không có từ trường', 'Look at iron filings; bare spots mean there is no field there', 'Mạt sắt chỉ là cách để ta nhìn thấy từ trường. Chỗ ít mạt vẫn có từ trường, chỉ là yếu hơn.', 'Filings are only a way of seeing the field; where there are few, the field is just weaker.')
             ],
             explain: bi('Đường sức chỉ vẽ một số hướng đại diện của từ trường. Từ trường vẫn có ở giữa các nét đã vẽ.', 'Field lines show only some sample directions. The field also exists between the drawn lines.') },
           { id: 'p-break', type: 'numeric', kind: 'predict',
@@ -550,9 +553,9 @@
             option('Mọi vật bằng kim loại đều hút nam châm qua giấy', 'Every metal object attracts a magnet through paper', 'Chỉ cánh tủ bằng thép được thử. Nhôm hay đồng sẽ không giữ nam châm như vậy.', 'Only a steel door was tested. Aluminium or copper would not hold a magnet like this.')
           ], 'Nam châm có thể hút thép qua khoảng cách nhỏ. Một phép thử với một vật liệu chưa cho biết điều gì về mọi vật liệu.', 'A magnet can attract steel across a small gap. A test with one material says nothing about all materials.'),
           q('a-hike', 'real-world', 'Con đặt la bàn sát khoá túi có nam châm, kim lệch đi. Con nên làm gì trước khi dò đường?', 'Your compass shifts when it sits beside a magnetic bag clasp. What should you do before finding your way?', [
-            option('Đọc ngay, vì Bắc địa lí đâu có đổi', 'Read it now, since geographic north does not change', 'Bắc địa lí không đổi, nhưng nam châm ở khoá đang kéo kim lệch khỏi hướng Bắc.', 'North does not change, but the clasp magnet is pulling the needle away from it.'),
-            option('Đem la bàn ra xa khoá rồi đọc khi kim đứng yên', 'Move the compass away from the clasp and read it once the needle settles', 'Ra xa thì từ trường của khoá yếu đi, kim lại chủ yếu theo từ trường Trái Đất.', 'Farther away the clasp\'s field weakens and the needle mostly follows Earth\'s field again.', true),
-            option('Xoay mặt số cho chữ N nằm trên cùng rồi đọc', 'Turn the dial so N is on top, then read it', 'Xoay mặt số chỉ đổi chỗ chữ, kim vẫn bị nam châm kéo lệch.', 'Turning the dial only moves the letters; the needle is still dragged off by the magnet.')
+            option('Đọc ngay, vì Bắc địa lí đâu có đổi', 'Read it right away, since geographic north stays fixed', 'Bắc địa lí không đổi, nhưng nam châm ở khoá đang kéo kim lệch khỏi hướng Bắc.', 'North does not change, but the clasp magnet is pulling the needle away from it.'),
+            option('Đem la bàn ra xa khoá rồi đọc khi kim đứng yên', 'Move it away from the clasp, then read once it settles', 'Ra xa thì từ trường của khoá yếu đi, kim lại chủ yếu theo từ trường Trái Đất.', 'Farther away the clasp\'s field weakens and the needle mostly follows Earth\'s field again.', true),
+            option('Xoay mặt số cho chữ N nằm trên cùng rồi đọc', 'Turn the dial so N is on top, then read the direction', 'Xoay mặt số chỉ đổi chỗ chữ, kim vẫn bị nam châm kéo lệch.', 'Turning the dial only moves the letters; the needle is still dragged off by the magnet.')
           ], 'Khi dò hướng, để la bàn xa nam châm và đồ sắt để kim theo từ trường Trái Đất.', 'To find a direction, keep a compass clear of magnets and iron so it follows Earth\'s field.'),
           { id: 'a-order', type: 'order', kind: 'real-world',
             prompt: bi('Con muốn nhìn từ phổ của một thanh nam châm. Sắp xếp các việc theo đúng thứ tự.', 'You want to see the filings pattern of a bar magnet. Put the steps in the right order.'),
@@ -565,9 +568,9 @@
             wrongFeedback: bi('Phải có bìa nằm trên nam châm rồi mới rắc mạt sắt, và phải gõ nhẹ để mạt sắt xoay theo từ trường rồi mới quan sát.', 'The card must be on the magnet before the filings go on, and you must tap so the filings can turn with the field before you look.'),
             explain: bi('Tờ bìa đỡ mạt sắt, gõ nhẹ giúp mạt sắt thắng ma sát để xoay theo từ trường, và hình hiện ra là từ phổ.', 'The card carries the filings, tapping lets them overcome friction and turn with the field, and the pattern that appears is the field pattern.') },
           q('a-earth', 'real-world', 'Lan nói: "La bàn chỉ Bắc vì Trái Đất là một nam châm lớn." Hùng nói: "Vì cực Bắc hút mọi kim loại, kim cũng là kim loại." Ai gần đúng hơn?', 'Lan says: "A compass points north because the Earth is a big magnet." Hung says: "The north pole attracts every metal, and the needle is metal." Who is closer?', [
-            option('Hùng, vì kim bằng kim loại nên bị cực Bắc hút', 'Hung, because the needle is metal and is drawn to the north pole', 'Nếu cực Bắc hút mọi kim loại thì nó phải hút cả lon nhôm và dây đồng, mà ta đã thấy chúng không bị hút.', 'If the north pole pulled every metal it would pull aluminium cans and copper wire, which we saw are not attracted.'),
+            option('Hùng, vì kim bằng kim loại nên bị cực Bắc hút', 'Hung, because the needle is metal, so the north pole pulls it', 'Nếu cực Bắc hút mọi kim loại thì nó phải hút cả lon nhôm và dây đồng, mà ta đã thấy chúng không bị hút.', 'If the north pole pulled every metal it would pull aluminium cans and copper wire, which we saw are not attracted.'),
             option('Lan, vì kim là nam châm nhỏ trong từ trường lớn', 'Lan, because the needle is a small magnet in a big field', 'Kim la bàn là một nam châm nhỏ quay tự do; từ trường Trái Đất làm nó xoay về hướng Bắc–Nam.', 'A compass needle is a small free magnet; Earth\'s field turns it north–south.', true),
-            option('Cả hai sai, vì kim tự quay theo hướng Mặt Trời mọc', 'Both are wrong, because the needle turns by itself towards the sunrise', 'Kim vẫn chỉ Bắc ở trong nhà và ban đêm, không liên quan đến Mặt Trời.', 'The needle still points north indoors and at night, so the Sun is not the cause.')
+            option('Cả hai sai, vì kim tự quay theo hướng Mặt Trời mọc', 'Neither, because the needle turns by itself towards the sunrise', 'Kim vẫn chỉ Bắc ở trong nhà và ban đêm, không liên quan đến Mặt Trời.', 'The needle still points north indoors and at night, so the Sun is not the cause.')
           ], 'Kim la bàn là một nam châm nhỏ; từ trường Trái Đất làm nó xoay chỉ hướng Bắc–Nam.', 'The needle is a small magnet; Earth\'s field turns it to point north–south.'),
           q('a-safe', 'real-world', 'Nam châm tròn nhỏ rất mạnh bán làm đồ chơi hoặc đồ dùng. Cách dùng nào an toàn?', 'Small, very strong round magnets are sold as toys and gadgets. Which use is safe?', [
             option('Cho em bé chơi vì nam châm không có điện nên không nguy hiểm', 'Let a baby play with them, since a magnet carries no electricity and is harmless', 'Nuốt nhiều viên nam châm có thể làm chúng hút nhau qua thành ruột và gây tổn thương nặng.', 'Swallowing several can make them pull together through the gut wall and cause serious harm.'),
@@ -598,7 +601,7 @@
 (function (root) { root.KL.extendLesson("p7-magnet", {
  "figures": {
   "p-two-arrows": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"36\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"94\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"65\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"123\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"216\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"274\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"245\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"303\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"74\" y=\"24\" width=\"252\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Thanh trái không chịu lực?</text><text class=\"en\" x=\"200\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">No force on left bar?</text></g><circle cx=\"356\" cy=\"148\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"356\" y=\"156\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"36\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"94\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"65\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"123\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"216\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"274\" y=\"132\" width=\"58\" height=\"32\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"245\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"303\" y=\"154\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"74\" y=\"24\" width=\"252\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Thanh trái không chịu lực?</text><text class=\"en\" x=\"200\" y=\"69\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">No force on left bar?</text></g><circle cx=\"356\" cy=\"148\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"356\" y=\"156\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Hai thanh nam châm gần nhau, tay Bình giữ chặt thanh trái kèm câu hỏi không chịu lực từ.",
     "en": "Two bar magnets close together, left one held still by Binh asking if it feels no magnetic force."
@@ -612,7 +615,7 @@
    }
   },
   "p-lines": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"134\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"104\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"164\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M84,102 C84,60 184,60 184,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,70 130,65 130,75\" fill=\"#475569\"/><path d=\"M76,102 C38,26 230,26 192,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,44 130,39 130,49\" fill=\"#475569\"/><path d=\"M84,134 C84,176 184,176 184,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,166 130,161 130,171\" fill=\"#475569\"/><path d=\"M76,134 C38,210 230,210 192,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,192 130,187 130,197\" fill=\"#475569\"/><circle cx=\"134\" cy=\"58\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"150\" y=\"63\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">X</text><rect x=\"230\" y=\"18\" width=\"162\" height=\"100\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Mai: \"Ở X không</text><text class=\"en\" x=\"311\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">Mai: \"No field</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">có từ trường?\"</text><text class=\"en\" x=\"311\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">at X?\"</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"134\" y=\"102\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"104\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"164\" y=\"125\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M84,102 C84,60 184,60 184,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,70 130,65 130,75\" fill=\"#475569\"/><path d=\"M76,102 C38,26 230,26 192,102\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,44 130,39 130,49\" fill=\"#475569\"/><path d=\"M84,134 C84,176 184,176 184,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,166 130,161 130,171\" fill=\"#475569\"/><path d=\"M76,134 C38,210 230,210 192,134\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"140,192 130,187 130,197\" fill=\"#475569\"/><circle cx=\"134\" cy=\"58\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"150\" y=\"63\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">X</text><rect x=\"224\" y=\"14\" width=\"168\" height=\"114\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"308\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Mai: \"Ở X không</text><text class=\"en\" x=\"308\" y=\"63\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">Mai: \"No field</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"308\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">có từ trường?\"</text><text class=\"en\" x=\"308\" y=\"115\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">at X?\"</text></g></svg>",
    "alt": {
     "vi": "Thanh nam châm có vài đường sức từ cong, chấm điểm X giữa hai đường kèm câu hỏi của Mai.",
     "en": "Bar magnet with curved field lines and point X between lines, with Mai asking if there is no field."
@@ -635,28 +638,28 @@
  },
  "cards": {
   "r-poles": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"48\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"96\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"206\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"254\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"230\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"278\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><line x1=\"130\" y1=\"49\" x2=\"151\" y2=\"49\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"158,49 151,52.2 151,45.9\" fill=\"#16a34a\"/><line x1=\"196\" y1=\"49\" x2=\"175\" y2=\"49\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"168,49 175,45.9 175,52.2\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"348\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Hút</text><text class=\"en\" x=\"348\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Attract</text></g><rect x=\"24\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"48\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"96\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"206\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"254\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"230\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"278\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><line x1=\"158\" y1=\"145\" x2=\"135\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"128,145 135,141.9 135,148.2\" fill=\"#dc2626\"/><line x1=\"168\" y1=\"145\" x2=\"191\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"198,145 191,148.2 191,141.9\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"348\" y=\"142\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Đẩy</text><text class=\"en\" x=\"348\" y=\"161\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Repel</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"48\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"96\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"206\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"254\" y=\"34\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"230\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"278\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><line x1=\"130\" y1=\"49\" x2=\"151\" y2=\"49\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"158,49 151,52.2 151,45.9\" fill=\"#16a34a\"/><line x1=\"196\" y1=\"49\" x2=\"175\" y2=\"49\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"168,49 175,45.9 175,52.2\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"348\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Hút</text><text class=\"en\" x=\"348\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Attract</text></g><rect x=\"24\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"72\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"48\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"96\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"206\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"254\" y=\"130\" width=\"48\" height=\"30\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"230\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"278\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><line x1=\"158\" y1=\"145\" x2=\"135\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"128,145 135,141.9 135,148.2\" fill=\"#dc2626\"/><line x1=\"168\" y1=\"145\" x2=\"191\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"198,145 191,148.2 191,141.9\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"348\" y=\"140\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Đẩy</text><text class=\"en\" x=\"348\" y=\"161\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Repel</text></g></svg>",
    "alt": {
     "vi": "Hai cặp nam châm: khác cực hút nhau ở trên, cùng cực đẩy nhau ở dưới.",
     "en": "Two magnet pairs: unlike poles attract on top, like poles repel below."
    }
   },
   "r-break": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"34\" width=\"84\" height=\"34\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"34\" width=\"84\" height=\"34\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"158\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"242\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><line x1=\"200\" y1=\"74\" x2=\"200\" y2=\"107\" stroke=\"#475569\" stroke-width=\"3\"/><polygon points=\"200,114 196.9,107 203.2,107\" fill=\"#475569\"/><rect x=\"56\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"85\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"143\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"228\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"286\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"257\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"315\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Mỗi mảnh đều có 2 cực</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Each piece has 2 poles</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"34\" width=\"84\" height=\"34\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"34\" width=\"84\" height=\"34\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"158\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"242\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><line x1=\"200\" y1=\"74\" x2=\"200\" y2=\"107\" stroke=\"#475569\" stroke-width=\"3\"/><polygon points=\"200,114 196.9,107 203.2,107\" fill=\"#475569\"/><rect x=\"56\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"114\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"85\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"143\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"228\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><rect x=\"286\" y=\"128\" width=\"58\" height=\"34\" rx=\"4\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"257\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"315\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Mỗi mảnh đều có 2 cực</text><text class=\"en\" x=\"200\" y=\"209\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Each piece has 2 poles</text></g></svg>",
    "alt": {
     "vi": "Một thanh nam châm S–N bẻ đôi thành hai mảnh nhỏ, mỗi mảnh đều có đủ hai cực S–N.",
     "en": "Bar magnet broken into two pieces, each becoming a complete S–N magnet."
    }
   },
   "r-lines": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"140\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"200\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"170\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"230\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M150,92 C150,50 250,50 250,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,60 196,55 196,65\" fill=\"#475569\"/><path d=\"M142,92 C104,16 296,16 258,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,34 196,29 196,39\" fill=\"#475569\"/><path d=\"M150,124 C150,166 250,166 250,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,156 196,151 196,161\" fill=\"#475569\"/><path d=\"M142,124 C104,200 296,200 258,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,182 196,177 196,187\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ra từ cực N, vào cực S</text><text class=\"en\" x=\"200\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Out of N, into S</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"140\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><rect x=\"200\" y=\"92\" width=\"60\" height=\"32\" rx=\"3\" fill=\"#3b82f6\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"170\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N</text><text x=\"230\" y=\"115\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">S</text><path d=\"M150,92 C150,50 250,50 250,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,60 196,55 196,65\" fill=\"#475569\"/><path d=\"M142,92 C104,16 296,16 258,92\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,34 196,29 196,39\" fill=\"#475569\"/><path d=\"M150,124 C150,166 250,166 250,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,156 196,151 196,161\" fill=\"#475569\"/><path d=\"M142,124 C104,200 296,200 258,124\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"206,182 196,177 196,187\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ra từ cực N, vào cực S</text><text class=\"en\" x=\"200\" y=\"229\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Out of N, into S</text></g></svg>",
    "alt": {
     "vi": "Thanh nam châm S–N có đường sức từ cong đi ra từ cực N và vào cực S.",
     "en": "Bar magnet with curved field lines exiting the red N pole and entering the blue S pole."
    }
   },
   "r-earth": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"152\" cy=\"110\" r=\"76\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"54\" width=\"32\" height=\"56\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"136\" y=\"110\" width=\"32\" height=\"56\" rx=\"4\" fill=\"#dc2626\"/><text x=\"152\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"152\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Cực Bắc địa lí</text><text class=\"en\" x=\"310\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Geo. North</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"152\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Cực Nam địa lí</text><text class=\"en\" x=\"310\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Geo. South</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"152\" cy=\"110\" r=\"76\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"54\" width=\"32\" height=\"56\" rx=\"4\" fill=\"#2563eb\"/><rect x=\"136\" y=\"110\" width=\"32\" height=\"56\" rx=\"4\" fill=\"#dc2626\"/><text x=\"152\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><text x=\"152\" y=\"144\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Cực Bắc địa lí</text><text class=\"en\" x=\"310\" y=\"81\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Geo. North</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Cực Nam địa lí</text><text class=\"en\" x=\"310\" y=\"171\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Geo. South</text></g></svg>",
    "alt": {
     "vi": "Trái Đất có thanh nam châm tưởng tượng bên trong với cực Nam từ ở gần cực Bắc địa lí.",
     "en": "Earth with an imaginary inner magnet having magnetic S near geographic North."
@@ -668,36 +671,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Khi đi dã ngoại dùng la bàn tìm đường, vì sao con phải để la bàn tránh xa điện thoại, khoá túi có nam châm và các cột sắt lớn?",
-   "en": "When using a compass on a hike, why must you keep it away from mobile phones, magnetic bag clasps, and large iron poles?"
+   "vi": "Hai thanh trông giống hệt nhau: một là nam châm, một là sắt thường. Chỉ dùng hai thanh này, con tìm ra thanh nam châm thế nào?",
+   "en": "Two bars look identical: one is a magnet, the other plain iron. Using only these two bars, how do you find the magnet?"
   },
   "points": [
    {
-    "vi": "La bàn chỉ đúng hướng Bắc – Nam địa lí nhờ chịu tác dụng của từ trường Trái Đất.",
-    "en": "A compass aligns North–South because it responds to Earth's magnetic field."
+    "vi": "Đưa một đầu của thanh này chạm vào giữa thanh kia, rồi đổi vai hai thanh.",
+    "en": "Touch one bar's end to the middle of the other, then swap roles."
    },
    {
-    "vi": "Nam châm, điện thoại (có loa nam châm) và vật sắt ở gần tạo từ trường mạnh hơn tại chỗ.",
-    "en": "Nearby magnets, phone speakers, and iron objects create stronger local magnetic fields."
+    "vi": "Từ trường mạnh ở hai đầu nam châm, rất yếu ở giữa.",
+    "en": "A magnet is strong at its ends and very weak in the middle."
    },
    {
-    "vi": "Kim la bàn bị lệch theo từ trường gần đó nên chỉ sai phương hướng thực tế.",
-    "en": "The compass needle deflects toward those nearby objects and points the wrong way."
+    "vi": "Hút mạnh thì thanh đưa đầu vào là nam châm; hầu như không hút thì đó là thanh sắt.",
+    "en": "A strong pull means the bar whose end touches is the magnet; almost no pull means it is the iron."
    }
   ],
   "model": {
-   "vi": "Kim la bàn tự quay về hướng Bắc – Nam là nhờ từ trường Trái Đất. Nếu đặt sát nam châm, điện thoại hay cột sắt, từ trường hoặc vật nhiễm từ ở ngay gần đó mạnh hơn từ trường Trái Đất tại chỗ đặt la bàn, làm kim bị hút lệch và chỉ sai hướng.",
-   "en": "A compass needle points North–South due to Earth's magnetic field. Placing it near magnets, phones, or iron poles introduces stronger local magnetic effects that pull the needle off course and give false directions."
+   "vi": "Con chạm một đầu của thanh thứ nhất vào giữa thanh thứ hai, rồi đổi vai. Nam châm mạnh ở hai đầu, rất yếu ở giữa. Lần nào hút mạnh thì thanh đưa đầu vào là nam châm. Lần nào hầu như không hút thì thanh đưa đầu vào là sắt.",
+   "en": "Touch one end of the first bar to the middle of the second, then swap roles. A magnet is strong at its ends and very weak in the middle. When the pull is strong, the bar whose end touches is the magnet. When there is almost no pull, that bar is the iron."
   },
   "explain": {
-   "vi": "Kim la bàn luôn định hướng theo từ trường mạnh nhất tại vị trí đặt nó, nên vật từ ở gần sẽ làm sai lệch kết quả.",
-   "en": "A compass needle aligns with the strongest magnetic field around it, so nearby magnetic objects disturb readings."
+   "vi": "Chạm đầu với đầu thì lần nào cũng hút nên không phân biệt được. Phải thử đầu thanh này với giữa thanh kia, vì hai chỗ đó của nam châm mạnh yếu khác nhau.",
+   "en": "End to end they always attract, so that tells you nothing. Test one bar's end on the other's middle, because a magnet's pull differs between those two places."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"112\" r=\"56\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"200\" cy=\"112\" r=\"28\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"200,88 206,112 194,112\" fill=\"#ef4444\"/><polygon points=\"200,136 206,112 194,112\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">La bàn</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Compass</text></g><rect x=\"44\" y=\"24\" width=\"32\" height=\"50\" rx=\"6\" fill=\"#334155\"/><rect x=\"48\" y=\"30\" width=\"24\" height=\"36\" rx=\"2\" fill=\"#93c5fd\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"60\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Điện thoại</text><text class=\"en\" x=\"60\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Phone</text></g><rect x=\"292\" y=\"32\" width=\"36\" height=\"26\" rx=\"2\" fill=\"#ef4444\"/><text x=\"310\" y=\"51\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">N</text><rect x=\"328\" y=\"32\" width=\"36\" height=\"26\" rx=\"2\" fill=\"#3b82f6\"/><text x=\"346\" y=\"51\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">S</text><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Nam châm</text><text class=\"en\" x=\"328\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Magnet</text></g><rect x=\"316\" y=\"126\" width=\"24\" height=\"42\" rx=\"3\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Cột sắt</text><text class=\"en\" x=\"328\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Iron post</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"60\" y=\"32\" width=\"210\" height=\"36\" rx=\"4\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"165\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0f172a\">Thanh 1</text><text class=\"en\" x=\"165\" y=\"90\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0f172a\">Bar 1</text></g><rect x=\"60\" y=\"126\" width=\"210\" height=\"36\" rx=\"4\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"165\" y=\"151\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0f172a\">Thanh 2</text><text class=\"en\" x=\"165\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0f172a\">Bar 2</text></g><circle cx=\"330\" cy=\"98\" r=\"26\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"330\" y=\"108\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "La bàn ở giữa, xung quanh là điện thoại, khoá nam châm và cột sắt có vòng ngăn khoảng cách.",
-    "en": "Compass in the centre surrounded by a phone, magnetic clasp, and iron post outside a dashed circle."
+    "vi": "Hai thanh kim loại xám giống hệt nhau, thanh 1 và thanh 2, không ghi cực, kèm dấu hỏi.",
+    "en": "Two identical grey metal bars, bar 1 and bar 2, with no poles marked, and a question mark."
    }
   }
  }
