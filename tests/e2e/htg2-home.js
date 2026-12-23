@@ -5,7 +5,9 @@
  *  3. Keyboard: Tab reaches the main button, "Đổi môn" opens the subject list, picking one keeps the grade and re-suggests.
  *  4. A half-done skill practice is offered first ("Làm tiếp"); after a reload too; another learner does not see it.
  *     The hero picture comes from js/tranh.js for the suggested lesson (decorative, alt="", 3 WebP widths, width/height set).
- *  5. A grade-5 learner keeps the old home; ?giao-dien=cu brings the old home back, ?giao-dien=moi the new one.
+ *  5. Every other grade has the new home too, new learner and half-way learner: main button above the tab bar, no horizontal scroll
+ *     at 100% and 200% text, no empty "Kiến thức nối với nhau" card, main button opens a page.
+ *     ?giao-dien=cu brings the old home back, ?giao-dien=moi the new one.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core node tests/e2e/htg2-home.js
  */
 'use strict';
@@ -114,8 +116,36 @@ const hero = (page) => page.evaluate(() => {
   check(c.hero === 'explore', '4. another learner does not see it: ' + JSON.stringify(c));
 
   /* 5 */
-  await newLearner(page, 'Be Thu Lop 5', 5);
-  check(!(await hero(page)) && await page.isVisible('.card-today'), '5. grade 5 keeps the old home');
+  const KIND = { 1: 'where', 2: 'next', 4: 'where', 5: 'where', 6: 'where', 8: 'where', 9: 'explore' };
+  for (const grade of [1, 2, 4, 5, 6, 8, 9]) {
+    await newLearner(page, 'Be Thu Lop ' + grade, grade);
+    for (const half of [false, true]) {
+      if (half) {
+        await page.evaluate((g) => {
+          const p = KL.store.active(), id = KL.graph.forGrade(g).find((x) => KL.nodes[x].subject === 'math' && KL.mastery.state(p, x) === 'available');
+          KL.mastery.start(p, id).stepsDone = KL.STEPS.slice(0, 2); KL.store.save(); KL.app.route();
+        }, grade);
+      }
+      const at = 'grade ' + grade + (half ? ' half-way' : ' new');
+      c = await hero(page);
+      check(c && c.hero === (half ? 'resume' : KIND[grade]) && !c.oldCard, '5. ' + at + ': ' + JSON.stringify(c));
+      check(c.titleTop >= 0 && c.goBottom <= c.barTop && c.goH >= 44 && c.steps >= 1 && c.now === 1, '5. ' + at + ' first screen: ' + JSON.stringify(c));
+      check(!/chưa có liên hệ/.test(await page.innerText('.home')), '5. ' + at + ': no empty connections card');
+      await L.assertNoHScroll(page, at);
+      const big = await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+      check((await hero(page)).wide === 0, '5. ' + at + ': text 200%');
+      await big.evaluate((el) => el.remove());
+    }
+    await page.click('.htg-go');
+    await page.waitForSelector('[data-view="lesson"], .step-body');
+    if (grade === 2) {   // no skill list yet: "Đổi môn" still works, with the next lesson of the other subject
+      await page.goto(URL + '#/home'); await page.waitForSelector('.htg-hero[data-course="toan2"]');
+      await page.click('[data-act="htg-subject"]'); await page.click('#htg-courses [data-course="tnxh2"]');
+      await page.waitForSelector('.htg-hero[data-course="tnxh2"]');
+      const lesson = await page.getAttribute('.htg-hero', 'data-lesson');
+      check(await page.evaluate((x) => KL.nodes[x].grade === 2 && KL.nodes[x].subject === 'science', lesson), '5. grade 2 science lesson: ' + lesson);
+    }
+  }
   await newLearner(page, 'Be Thu Cu', 3);
   await page.goto(URL + '?giao-dien=cu#/home'); await page.waitForSelector('.home');
   check(!(await hero(page)) && await page.isVisible('.card-today'), '5. ?giao-dien=cu: old home');
@@ -125,5 +155,5 @@ const hero = (page) => page.evaluate(() => {
 
   check(!errors.length, 'errors: ' + errors.join(' | '));
   await browser.close();
-  console.log('htg2-home: first screen, sizes, languages, text 200%, keyboard, change subject, half-done first, old home: OK');
+  console.log('htg2-home: first screen, sizes, languages, text 200%, keyboard, change subject, half-done first, every grade, old home: OK');
 })().catch((e) => { console.error(e); process.exit(1); });

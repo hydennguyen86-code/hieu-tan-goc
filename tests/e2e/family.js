@@ -159,6 +159,7 @@ async function main() {
     await enterPin(friend, '5555');
     await friend.waitForSelector('.home');
     assert.equal(await friend.evaluate(() => KL.store.active().grade), 3);
+    assert.equal(await friend.locator('[data-act="learner-change-pin"]:visible').count(), 1, 'the home page offers "Đổi PIN của con"');
     await friend.click('[data-subject-tab="toan3"]'); await friend.waitForSelector('[data-view="subject"]');
     assert.ok(await friend.$('[data-lesson="m3-fractions"]'), 'grade-3 lessons are listed');
     assert.equal(await friend.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);

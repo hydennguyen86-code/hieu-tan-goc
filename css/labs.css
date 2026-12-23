@@ -4,7 +4,7 @@
 .lab-base { background: #fbf8ec; }
 .lab-h { margin: .1rem 0 .5rem; font-size: 1.1rem; line-height: 1.3; }
 .lab-step { margin: 0; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #84520c; }
-html[data-grade="7"] .lab-step { color: #215b80; }
+html[data-tone="p7"] .lab-step { color: #215b80; }
 .lab-card p { margin: .35rem 0; }
 .lab-keep { font-weight: 650; color: #105a49; }
 .lab-note, .lab-muted { color: #48635e; }
@@ -37,7 +37,7 @@ html[data-grade="7"] .lab-step { color: #215b80; }
 .lab-ok:focus, .lab-hint:focus { outline: 3px solid #db7519; outline-offset: 2px; }
 .lab-done { background: #e7f4ec; }
 .lab-go { display: inline-flex; align-items: center; min-height: 48px; padding: .6rem 1.2rem; border-radius: 16px; background: #105a49; color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 4px #083e32; }
-html[data-grade="7"] .lab-go { background: #174f77; box-shadow: 0 4px #0c3855; }
+html[data-tone="p7"] .lab-go { background: #174f77; box-shadow: 0 4px #0c3855; }
 .lab-go .bi > .en { color: #fff !important; }
 .lab :is(button, a, input):focus-visible { outline: 3px solid #db7519; outline-offset: 3px; }
 @media (max-width: 760px) { .lab-card { padding: .9rem; border-radius: 20px; } }

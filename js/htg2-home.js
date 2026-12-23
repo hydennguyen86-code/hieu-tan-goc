@@ -5,7 +5,8 @@
  *   2. otherwise pick(); for a brand-new learner pick() says "where" (start check): the hero then opens an exploration
  *      that needs no unlock, and the start check stays one optional link;
  *   3. "Đổi môn" changes the course of the hero (remembered per learner), it never changes the grade.
- * Only grades 3 and 7 have this design (V2_GRADES); other grades keep the old home.
+ * Every grade has this design (V2_GRADES; grades 3 and 7 were the pilot). Grade 2 has no skill list in js/today.js yet:
+ *    its hero offers the next lesson of the subject instead (lessonTip).
  * Way back to the old home: open index.html?giao-dien=cu once (remembered on this device), or KL.htg2.set(false);
  * ?giao-dien=moi turns it on again.
  * Route #/explore/<lessonId>: an optional exploration on its own page. Never touches lesson gates or scores.
@@ -16,9 +17,10 @@
   if (!KL || !KL.views || !KL.ui || !KL.today) return;
   var V = KL.views, ui = KL.ui, h = ui.h, bi = ui.bi, T = KL.today, doc = root.document;
   function B(vi, en) { return { vi: vi, en: en }; }
-  var V2_GRADES = { 3: 1, 7: 1 };
-  /** Explorations offered to a new learner, best first. The first one that exists in the grade wins. */
-  var FEATURED = { 3: ['m3-perimeter-area'], 7: ['m7-proportional', 'm7-proportion'] };
+  var V2_GRADES = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1 };
+  /** Explorations offered to a new learner, best first. The first one that exists in the grade wins. A grade without one starts
+   *  with the app's own suggestion (the start check). An id is a lesson or a lab (js/labs/<id>.js). */
+  var FEATURED = { 3: ['m3-perimeter-area'], 7: ['m7-proportional', 'm7-proportion'], 9: ['m9-cone-half'] };
   var KEY = 'kl-giao-dien';
 
   /* ---------- on / off ---------- */
@@ -30,21 +32,45 @@
     } catch (e) { return 'moi'; }
   }
   var flag = readFlag();
-  function on(p) { return flag !== 'cu' && !!p && !!V2_GRADES[p.grade] && T.applies(p); }
+  function on(p) { return flag !== 'cu' && !!p && !!V2_GRADES[p.grade] && coursesOf(p).length > 0; }
 
   function st(p) { if (!p.today || typeof p.today !== 'object') p.today = {}; return p.today; }
   function nodeTitle(id) { return (KL.nodes[id] && KL.nodes[id].title) || B(id, id); }
+  /** The subjects of the hero: the ones js/today.js can suggest for, else the grade's own subjects (maths first). */
+  function coursesOf(p) {
+    var list = T.coursesOf(p);
+    if (list.length || !KL.courses) return list;
+    return KL.courses.forGrade(p.grade).filter(function (c) { return !c.examOnly; })
+      .sort(function (a, b) { return (b.subjects[0] === 'math') - (a.subjects[0] === 'math'); }).map(function (c) { return c.id; });
+  }
+  function labelOf(course) {
+    var c = !T.label(course) && KL.courses ? KL.courses.get(course) : null;
+    return T.label(course) || (c && (c.full || c.title)) || B(course, course);
+  }
+  /** The suggestion for a subject without a skill list: the lesson in progress, else the next one. Same shape as KL.today.pick(). */
+  function lessonTip(p, course) {
+    var ids = KL.graph.forGrade(p.grade).filter(function (id) { var c = KL.courses.ofLesson(id); return c && c.id === course; });
+    var first = function (state) { return ids.filter(function (id) { return KL.mastery.state(p, id) === state; })[0]; };
+    var open = first('started') || first('needs-work'), id = open || first('available'), label = labelOf(course);
+    if (!id) return { kind: 'done', href: '#/subject/' + course, count: 0, minutes: 0,
+      reason: B('Con đã học hết các bài ' + label.vi + ' hiện có.', 'You have finished every ' + label.en + ' lesson so far.') };
+    var M = KL.lessonMeta && KL.lessonMeta[id], n = (M && M.minutes) || 20;
+    return { kind: open ? 'resume' : 'next', href: '#/lesson/' + id, lesson: id, count: 1, minutes: n,
+      reason: open ? B('Con đang học dở bài này. Học tiếp nhé.', 'You are partway through this lesson. Carry on.')
+        : B('Bài tiếp theo của con, khoảng ' + n + ' phút.', 'Your next lesson, about ' + n + ' minutes.') };
+  }
   function minutesText(m) { return B(m + ' phút', m + (m === 1 ? ' min' : ' min')); }
 
   /** The exploration a learner can open right now in this course, or null. */
   function featured(p, course) {
     var list = (FEATURED[p.grade] || []).filter(function (id) {
-      var M = KL.lessonMeta && KL.lessonMeta[id], L = KL.lessons[id];
-      return (M || L) && (lab(id) || (M && M.hasExploration) || (L && L.exploration)) && KL.nodes[id] && T.inCourse(id, course);
+      var lid = lessonOfLab(id), M = KL.lessonMeta && KL.lessonMeta[lid], L = KL.lessons[lid];
+      return (M || L) && (lab(id) || (M && M.hasExploration) || (L && L.exploration)) && KL.nodes[lid] && T.inCourse(lid, course);
     });
     return list[0] || null;
   }
   function lab(id) { return KL.labs ? KL.labs.get(id) : null; }
+  function lessonOfLab(id) { var x = lab(id); return x ? x.lesson : id; }
   function exploreInfo(id) {
     var x = lab(id), L = KL.lessons[x ? x.lesson : id];
     x = x || (L && L.exploration);
@@ -74,9 +100,9 @@
 
   /** Everything the hero shows, from the app's own suggestion. */
   function plan(p, course) {
-    var label = T.label(course) || B(course, course), tip = T.pick(p, null, course), d = draftOf(p, course);
+    var known = !!T.label(course), label = labelOf(course), tip = known ? T.pick(p, null, course) : lessonTip(p, course), d = known ? draftOf(p, course) : null;
     var out = { course: course, label: label, tip: tip, href: tip.href, act: 'today-go', kind: tip.kind, reason: tip.reason, journey: [], check: null };
-    var plan0 = T.placementPlan(course), w = T.placement(p, course);
+    var plan0 = known ? T.placementPlan(course) : [], w = known ? T.placement(p, course) : null;
     if (plan0.length && !w && tip.kind !== 'where') out.check = { href: T.pathHref('where', course), n: plan0.length };
     if (d) {
       out.kind = 'draft'; out.href = d.href; out.act = 'htg-resume';
@@ -89,7 +115,7 @@
     var ex = tip.kind === 'where' ? featured(p, course) : null;
     if (ex) {
       var info = exploreInfo(ex), at = exploreStep(p, ex);
-      out.kind = 'explore'; out.lesson = ex; out.href = '#/explore/' + ex; out.act = 'htg-explore';
+      out.kind = 'explore'; out.lesson = lessonOfLab(ex); out.lab = ex; out.href = '#/explore/' + ex; out.act = 'htg-explore';
       out.tag = info.tag; out.title = info.question; out.reason = info.lead;
       out.go = at > 0 && at < 3 ? B('Làm tiếp', 'Carry on') : B('Thử ngay', 'Try it now');
       out.journey = [B('Dự đoán', 'Predict'), B('Thử trên mô hình', 'Try the model'), B('Tự giải câu mới', 'Solve a new one')].map(function (l, i) {
@@ -124,6 +150,8 @@
         drill: B('Làm lại ' + n + ' câu từng sai', 'Redo ' + n + ' missed questions'), skill: B('Làm ' + n + ' câu', 'Answer ' + n + ' questions'),
         review: B('Lật ' + n + ' thẻ', 'Flip ' + n + ' cards'), mix: B(n + ' câu, mỗi kỹ năng 1 câu', n + ' questions, one per skill')
       }[tip.kind];
+      // the title already asks the question: the reason must not repeat it
+      if (tip.kind === 'where') out.reason = B(tip.reason.vi.replace(/^Con đang ở đâu\? /, ''), tip.reason.en.replace(/^Where are you now\? /, ''));
       if (one) out.journey = [{ label: one, min: tip.minutes, now: true }];
     }
     return out;
@@ -143,14 +171,14 @@
 
   /* ---------- the hero ---------- */
   function hero(p) {
-    var s = st(p), courses = T.coursesOf(p);
-    var course = courses.indexOf(s.heroCourse) >= 0 ? s.heroCourse : T.courseOf(p);
+    var s = st(p), courses = coursesOf(p);
+    var course = courses.indexOf(s.heroCourse) >= 0 ? s.heroCourse : T.courseOf(p) || courses[0];
     var pl = plan(p, course);
     var picker = h('div.htg-courses', { id: 'htg-courses', hidden: true, role: 'group', 'aria-label': 'Đổi môn / Change subject' }, courses.map(function (c) {
       return h('button.htg-chip', { type: 'button', 'aria-pressed': String(c === course), 'data-course': c, onclick: function () {
         st(p).heroCourse = c; KL.store.save(); KL.app.route();
         var again = doc.querySelector('.htg-go'); if (again) again.focus();
-      } }, bi(T.label(c) || B(c, c)));
+      } }, bi(labelOf(c)));
     }));
     var swap = courses.length > 1 ? h('button.htg-ghost', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'htg-courses', 'data-act': 'htg-subject', onclick: function () {
       picker.hidden = !picker.hidden; swap.setAttribute('aria-expanded', String(!picker.hidden));
