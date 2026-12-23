@@ -731,9 +731,9 @@
         o("Sát bánh trước bên phải cho tài xế dễ thấy", "Right by the front right wheel so the driver notices", "Sát đầu và hông phải là vùng mù, bánh sau còn ép vào khi rẽ.", "Close to the front and right side is blind, and rear wheels cut in on the turn.", false),
         o("Ngay trước đầu xe", "Right in front of the cab", "Cabin cao che phần sát đầu xe.", "The tall cab hides the area right in front.", false),
         o("Sát hông phải, giữa thùng xe", "Beside the right side, mid-trailer", "Đây là chỗ bánh sau ép vào khi xe rẽ phải.", "This is where the rear wheels cut in on a right turn.", false),
-        o("Lùi lại phía sau, cách xa, chỗ thấy được mặt tài xế trong gương", "Hang back, away from it, where you see the driver's face in the mirror", "Đúng: ra khỏi vùng mù và khỏi đường bánh sau.", "Right: out of the blind zone and the rear wheels' path.", true)],
-      "Vùng mù nằm sát đầu xe và hông xe; chờ phía sau, cách xa và thấy được mặt tài xế trong gương là an toàn nhất.",
-      "Blind zones hug the cab front and sides; waiting behind, at a distance, where you see the driver's face is safest."),
+        o("Dắt xe lên vỉa hè, lùi xa ngoài tầm xe rẽ", "Walk the bike onto the sidewalk, back outside the turn sweep", "Đúng: ra khỏi vùng mù và khỏi đường bánh sau. Chờ xe rẽ xong hẳn rồi mới đi.", "Right: out of the blind zone and the rear wheels' path. Go only once the truck has fully turned.", true)],
+      "Vùng mù nằm sát đầu, sát hông và ngay sau đuôi xe; đứng sau đuôi còn nguy hiểm nếu xe lùi. Chờ trên vỉa hè, ngoài tầm xe rẽ là an toàn nhất.",
+      "Blind zones hug the front, the sides and the area right behind; behind is also unsafe if the truck reverses. Waiting on the sidewalk, outside the turn sweep, is safest."),
     q("p7-ma-count-de1", "compute", "p7-ma-count", "p7-mirror-angles", "Hai gương phẳng ghép thành góc 45° (360° : 45° = 8, số chẵn). Đặt một hạt cườm giữa hai gương thì nhìn thấy bao nhiêu ảnh?", "Two plane mirrors meet at 45° (360° ÷ 45° = 8, an even number). With one bead between them, how many images do you see?",
       [
         o("7 ảnh", "7 images", "Đúng: số ảnh bằng 360° : 45° − 1 = 7.", "Right: the number of images is 360° ÷ 45° − 1 = 7.", true),
