@@ -1,7 +1,7 @@
 /* [Qoder-dot9] s3-static widgets: "static-lab" = ba bàn thí nghiệm về cọ xát nhiễm điện (lớp 3).
  *  1) paper: thước nhựa chưa cọ -> giấy nằm im; cọ vào áo len -> mẩu giấy nhảy lên dính thước
  *  2) hair: lược nhựa chải tóc khô -> từng sợi tóc dựng lên và xoè ra tránh nhau
- *  3) storm: gió và hạt nước cọ xát trong mây -> tích điện đầy -> tia chớp nhảy xuống đất, sấm nổ
+ *  3) storm: hạt băng, hạt nước trong mây cọ vào nhau -> tích điện đầy -> tia chớp nhảy xuống đất, sấm nổ
  * Pure model: KL.widgets['s3-static/static-lab'].model (no DOM). The draw.* helpers return SVG markup, so lesson.js
  * draws its pictures with exactly the same ruler, hair and cloud as the lab. Counts and steps are illustrative.
  * Counting classes for tests: <rect class="paper up|flat">, <path class="hair up|flat">, <path class="charge-dot">,
@@ -242,7 +242,7 @@
       pane.appendChild(h('div.st-row', null, [bRub, bShow]));
       pane.appendChild(pOut);
       pane.appendChild(pMsg);
-      pane.appendChild(h('p.st-note', null, bi({ vi: 'Áo len và thước nhựa đều khô. Ngoài trời ẩm, thí nghiệm này khó thành công hơn.', en: 'The jumper and the ruler are dry. On a damp day this test works less well.' })));
+      pane.appendChild(h('p.st-note', null, bi({ vi: 'Số lần cọ ở đây là ví dụ. Khi con làm thật, kết quả có thể khác.', en: 'The rub counts here are examples. When you really try it, the result may differ.' })));
     })();
 
     function drawPaper() {
@@ -280,7 +280,7 @@
       pane.appendChild(h('div.st-row', null, [bComb]));
       pane.appendChild(hOut);
       pane.appendChild(hMsg);
-      pane.appendChild(h('p.st-note', null, bi({ vi: 'Tóc phải khô thì mới dựng lên. Tóc ướt thì nặng, nhiễm điện chạy đi mất.', en: 'The hair must be dry. Wet hair is heavy and the charge leaks away.' })));
+      pane.appendChild(h('p.st-note', null, bi({ vi: 'Hình chỉ vẽ 6 sợi tóc cho dễ đếm. Tóc thật có rất nhiều sợi.', en: 'The picture shows only 6 strands so you can count them. Real hair has very many.' })));
     })();
 
     function drawHair() {
@@ -305,7 +305,7 @@
       sSvg = paneSvg(640, 360, { vi: 'Đám mây trên cao, mặt đất bên dưới và tia chớp giữa hai nơi', en: 'A cloud high up, the ground below and a lightning bolt between them' });
       sOut = h('div.wk-readout', { 'data-role': 'storm-out' });
       sMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'storm-msg' });
-      bStorm = btn('storm-rub', { vi: 'Gió cọ xát trong mây thêm 1 lần', en: 'Wind rubs inside the cloud once more' }, function () {
+      bStorm = btn('storm-rub', { vi: 'Cho hạt băng trong mây cọ nhau thêm 1 lần', en: 'Rub the ice bits in the cloud once more' }, function () {
         st.storm = T.nextRub(st.storm);
         drawStorm();
         msg(sMsg, T.strikes(st.storm)
@@ -337,7 +337,7 @@
         { vi: 'Số dấu tích điện trong mây: ' + c + ' / ' + T.DOTS, en: 'Charge marks in the cloud: ' + c + ' / ' + T.DOTS },
         { vi: hit ? 'Đã có tia chớp và tiếng sấm' : 'Chưa đủ tích điện để chớp', en: hit ? 'Lightning has flashed' : 'Not enough charge to flash yet' }
       ]);
-      if (!st.storm) msg(sMsg, { vi: 'Bấm “Gió cọ xát trong mây thêm 1 lần” cho tới khi mây đầy tích điện.', en: 'Press “Wind rubs inside the cloud once more” until the cloud is full of charge.' });
+      if (!st.storm) msg(sMsg, { vi: 'Bấm “Cho hạt băng trong mây cọ nhau thêm 1 lần” cho tới khi mây đầy tích điện.', en: 'Press “Rub the ice bits in the cloud once more” until the cloud is full of charge.' });
     }
 
     function show() {

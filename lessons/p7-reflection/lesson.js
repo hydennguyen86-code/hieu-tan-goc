@@ -3,23 +3,20 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, P = KL.svg.polar, ARC = KL.svg.arcPath;
+  var KL = root.KL, T0 = KL.svg.t, P = KL.svg.polar, ARC = KL.svg.arcPath;
   var INK = '#1e293b', BLUE = '#2563eb', RED = '#dc2626', GREEN = '#15803d', MUTED = '#64748b', ORANGE = '#ea580c', YELLOW = '#d97706';
 
-  function box(x, y, w, h, fill, stroke) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+  /* KL.svg.t draws the English line at 0.8 of the Vietnamese size (14 for 18): too small on a phone. Here both lines are at least 18. */
+  function T(x, y, vi, en, o) {
+    if (!en || en === vi) return T0(x, y, vi, en, o);
+    var size = Math.max(18, o.size || 18), a = ' x="' + x + '" text-anchor="' + (o.anchor || 'middle') + '" fill="' + (o.fill || INK) + '" font-weight="' + (o.weight || 700) + '"';
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + size + '">' + KL.svg.esc(vi) + '</text>' +
+      '<text class="en"' + a + ' y="' + (y + Math.ceil(size * 1.15)) + '" font-size="18">' + KL.svg.esc(en) + '</text></g>';
   }
-  function marker(id, color) {
-    return '<marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + color + '"/></marker>';
-  }
+
   function f1(n) { return (Math.round(n * 10) / 10).toString(); }
   function ln(x1, y1, x2, y2, color, w, extra) {
     return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"' + (extra || '') + '/>';
-  }
-  /** A light ray: straight line with an arrowhead in the middle showing the direction of travel. */
-  function ray(x1, y1, x2, y2, color, id, w) {
-    var mx = x1 + (x2 - x1) * 0.56, my = y1 + (y2 - y1) * 0.56;
-    return ln(x1, y1, x2, y2, color, w) + ln(x1 + (x2 - x1) * 0.44, y1 + (y2 - y1) * 0.44, mx, my, color, w, ' marker-end="url(#' + id + ')"');
   }
   function dashed(x1, y1, x2, y2, color, w) { return ln(x1, y1, x2, y2, color, w || 2.5, ' stroke-dasharray="7 6"'); }
   function mirrorH(x0, x1, y) {
@@ -46,86 +43,6 @@
       [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { var p = P(x, y, 30, a), q = P(x, y, 42, a); return ln(p.x, p.y, q.x, q.y, YELLOW, 3); }).join('');
   }
 
-  /* Hook: a mirror and a sheet of white paper under the same lamp */
-  var figHook = '<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="640" height="260" fill="#f8fafc"/>' + lamp(320, 46) +
-    '<rect x="70" y="80" width="190" height="150" rx="10" fill="#e0f2fe" stroke="#0f172a" stroke-width="4"/>' +
-    '<circle cx="165" cy="140" r="34" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><circle cx="153" cy="134" r="4" fill="#0f172a"/><circle cx="177" cy="134" r="4" fill="#0f172a"/><path d="M151,152 Q165,162 179,152" fill="none" stroke="#9a3412" stroke-width="3"/>' +
-    T(165, 252, 'Gương cho thấy mặt mình', 'Mirror: you see your face', { size: 15, weight: 700, fill: INK }) +
-    '<rect x="380" y="80" width="190" height="150" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' +
-    T(475, 160, '?', '?', { size: 40, weight: 800, fill: '#cbd5e1' }) +
-    T(475, 252, 'Giấy trắng không cho thấy mặt', 'White paper: no face', { size: 15, weight: 700, fill: INK }) +
-    '</svg>';
-
-  /* Why: how we see a non-glowing object */
-  var figSee = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('rf-y', YELLOW) + marker('rf-o', ORANGE) + marker('rf-g', '#cbd5e1') + '</defs>' +
-    '<rect width="640" height="300" fill="#f8fafc"/>' + lamp(80, 70) + T(80, 140, 'Nguồn sáng', 'Light source', { size: 16, weight: 700, fill: YELLOW }) +
-    '<rect x="290" y="200" width="90" height="60" rx="6" fill="#86efac" stroke="#166534" stroke-width="3"/>' + T(335, 278, 'Quyển sách (không tự phát sáng)', 'A book (gives off no light of its own)', { size: 16, weight: 700, fill: '#166534' }) +
-    ray(118, 92, 300, 202, YELLOW, 'rf-y') +
-    ray(352, 200, 540, 120, ORANGE, 'rf-o') +
-    ray(330, 200, 300, 120, '#fdba74', 'rf-o', 3) + ray(370, 200, 420, 130, '#fdba74', 'rf-o', 3) + ray(316, 204, 220, 170, '#fdba74', 'rf-o', 3) +
-    eye(570, 106, true) + T(570, 150, 'Mắt', 'Eye', { size: 16, weight: 700, fill: INK }) +
-    ln(530, 70, 410, 70, '#cbd5e1', 3, ' stroke-dasharray="6 6" marker-end="url(#rf-g)"') +
-    ln(455, 56, 485, 84, RED, 4) + ln(485, 56, 455, 84, RED, 4) +
-    T(470, 38, 'Mắt không phát tia ra', 'The eye does NOT send rays out', { size: 16, weight: 700, fill: RED }) +
-    '</svg>';
-
-  /* Why: the law of reflection, angles from the normal */
-  var I = { x: 320, y: 290 }, Lp = P(320, 290, 220, 130), Rp = P(320, 290, 220, 50);
-  var figLaw = '<svg viewBox="0 0 640 350" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('rf-r', RED) + marker('rf-o2', ORANGE) + '</defs>' +
-    '<rect width="640" height="350" fill="#f8fafc"/>' + mirrorH(70, 570, 290) +
-    dashed(320, 290, 320, 56, '#475569', 3) + T(320, 38, 'pháp tuyến', 'normal', { size: 16, weight: 800, fill: '#475569' }) +
-    ray(Lp.x, Lp.y, I.x, I.y, RED, 'rf-r') + ray(I.x, I.y, Rp.x, Rp.y, ORANGE, 'rf-o2') +
-    T(Lp.x - 6, Lp.y - 14, 'tia tới', 'incident ray', { size: 16, weight: 800, fill: RED }) +
-    T(Rp.x + 6, Rp.y - 14, 'tia phản xạ', 'reflected ray', { size: 16, weight: 800, fill: ORANGE }) +
-    '<path d="' + ARC(320, 290, 74, 90, 130) + '" fill="none" stroke="' + RED + '" stroke-width="3.5"/>' +
-    '<path d="' + ARC(320, 290, 74, 50, 90) + '" fill="none" stroke="' + ORANGE + '" stroke-width="3.5"/>' +
-    T(282, 196, 'i', 'i', { size: 20, weight: 800, fill: RED }) + T(360, 196, "i'", "i'", { size: 20, weight: 800, fill: ORANGE }) +
-    '<path d="' + ARC(320, 290, 44, 130, 180) + '" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 4"/>' +
-    T(140, 256, 'góc với mặt gương', 'angle with the mirror', { size: 16, fill: MUTED }) +
-    T(140, 218, 'không phải góc tới', 'NOT the angle of incidence', { size: 16, weight: 800, fill: MUTED }) +
-    '<circle cx="320" cy="290" r="5" fill="' + INK + '"/>' + T(340, 326, 'điểm tới', 'point of incidence', { size: 16, fill: MUTED, anchor: 'start' }) +
-    T(560, 334, "i' = i", "i' = i", { size: 18, weight: 800, fill: INK, anchor: 'end' }) +
-    '</svg>';
-
-  /* Why: specular vs diffuse reflection */
-  /* Computed with the same geometry as the lab (law of reflection at each local facet), not hand-drawn. */
-  function panel(x0, bumpy) {
-    var M = KL.widgets['p7-reflection/mirror-lab'].model, y0 = 250, inc = 30, rad = inc * Math.PI / 180;
-    var pts = bumpy ? M.bumpy(x0 + 20, x0 + 310, 22, 6, y0, 5) : M.flat(x0 + 20, x0 + 310, y0);
-    var d = 'M' + pts.map(function (p) { return f1(p.x) + ',' + f1(p.y); }).join(' L');
-    var s = '<path d="' + d + ' L' + (x0 + 310) + ',' + (y0 + 30) + ' L' + (x0 + 20) + ',' + (y0 + 30) + ' Z" fill="' + (bumpy ? '#e7e5e4' : '#cbd5e1') + '"/>' +
-      '<path d="' + d + '" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>';
-    M.beam(pts, inc, [70, 110, 150, 190, 230].map(function (a) { return x0 + a; }), y0).forEach(function (r) {
-      s += ray(r.p.x - Math.sin(rad) * 160, r.p.y - Math.cos(rad) * 160, r.p.x, r.p.y, '#f87171', 'rf-r3', 3);
-      s += ray(r.p.x, r.p.y, r.p.x + r.out.x * 120, r.p.y + r.out.y * 120, '#fb923c', 'rf-o3', 3);
-      if (bumpy) s += dashed(r.p.x, r.p.y, r.p.x + r.n.x * 40, r.p.y + r.n.y * 40, '#475569', 2.5);
-    });
-    return s;
-  }
-  var figDiffuse = '<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('rf-r3', '#f87171') + marker('rf-o3', '#fb923c') + '</defs>' +
-    '<rect width="680" height="330" fill="#f8fafc"/>' +
-    T(170, 28, 'Mặt nhẵn (phản xạ gương)', 'Smooth: specular reflection', { size: 16, weight: 800, fill: INK }) +
-    T(510, 28, 'Mặt gồ ghề (phản xạ khuếch tán)', 'Bumpy: diffuse reflection', { size: 16, weight: 800, fill: INK }) +
-    panel(10, false) + panel(350, true) +
-    T(170, 304, 'tia tới song song, tia phản xạ song song', 'parallel in, parallel out', { size: 16, fill: MUTED }) +
-    T(510, 304, 'mỗi chỗ một pháp tuyến nên tia toả mọi hướng', 'each spot its own normal: rays scatter', { size: 16, fill: MUTED }) +
-    '</svg>';
-
-  /* Why: how a plane mirror forms an image (two rays, dashed extensions meet behind the mirror) */
-  var figImage = '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('rf-r4', RED) + marker('rf-o4', ORANGE) + '</defs>' +
-    '<rect width="640" height="360" fill="#f8fafc"/>' + mirrorV(380, 46, 300) + T(380, 20, 'gương phẳng', 'plane mirror', { size: 16, weight: 700, fill: INK }) +
-    ln(20, 290, 620, 290, '#cbd5e1', 2.5) +
-    upArrow(220, 290, 100, BLUE) + T(220, 160, 'Vật', 'Object', { size: 16, weight: 800, fill: BLUE }) +
-    upArrow(540, 290, 100, '#64748b', true) + T(540, 160, 'Ảnh ảo', 'Virtual image', { size: 16, weight: 800, fill: '#475569' }) +
-    ray(220, 190, 380, 153.3, RED, 'rf-r4', 3.5) + ray(380, 153.3, 104, 90, ORANGE, 'rf-o4', 3.5) +
-    ray(220, 190, 380, 230, RED, 'rf-r4', 3.5) + ray(380, 230, 250, 262.5, ORANGE, 'rf-o4', 3.5) +
-    dashed(380, 153.3, 540, 190, '#94a3b8') + dashed(380, 230, 540, 190, '#94a3b8') +
-    eye(80, 90, false) + T(80, 134, 'Mắt', 'Eye', { size: 16, weight: 700, fill: INK }) +
-    ln(222, 318, 376, 318, BLUE, 3) + ln(384, 318, 538, 318, '#64748b', 3, ' stroke-dasharray="6 4"') +
-    T(300, 344, 'd', 'd', { size: 17, weight: 800, fill: BLUE }) + T(460, 344, 'd', 'd', { size: 17, weight: 800, fill: '#475569' }) +
-    '</svg>';
-
   /* ---------- Picture-first kit (v3): one idea per 400-wide card, big shapes, short labels.
    * KL.svg.t puts the English line UNDER the Vietnamese one (VI+EN mode), so every label keeps ~1 font-size free below it.
    * Rays here carry their own arrowheads (no <marker>), so a card can be reused anywhere. Angles are computed, not drawn by eye. */
@@ -148,24 +65,39 @@
   }
   function xMark(x, y, c) { return '<path d="M' + (x - 10) + ',' + (y - 10) + ' l20,20 m0,-20 l-20,20" stroke="' + (c || RED) + '" stroke-width="5" stroke-linecap="round"/>'; }
 
+  /* Hook: a mirror and a sheet of white paper under the same lamp */
+  var figHook = pic(lamp(200, 50) +
+    '<rect x="16" y="96" width="172" height="124" rx="10" fill="#e0f2fe" stroke="#0f172a" stroke-width="4"/>' +
+    '<circle cx="102" cy="156" r="36" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><circle cx="89" cy="150" r="4" fill="#0f172a"/><circle cx="115" cy="150" r="4" fill="#0f172a"/><path d="M87,168 Q102,179 117,168" fill="none" stroke="#9a3412" stroke-width="3"/>' +
+    '<rect x="212" y="96" width="172" height="124" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + T(298, 172, '?', '?', { size: 40, weight: 800, fill: '#94a3b8' }) +
+    T(102, 248, 'Gương: thấy mặt', 'Mirror: a face', lb(INK, 18)) + T(298, 248, 'Giấy: không thấy', 'Paper: no face', lb(INK, 18)), 282);
+
+  /* Why: how we see a non-glowing object */
+  var figSee = pic(lamp(56, 58) + T(64, 126, 'Nguồn sáng', 'Light source', lb('#b45309', 18)) +
+    rl(86, 80, 178, 180, YELLOW, 4) + rl(192, 180, 156, 126, '#fdba74', 3) + rl(206, 180, 218, 124, '#fdba74', 3) + rl(224, 184, 324, 138, ORANGE, 4) + book(152, 182) +
+    eye(352, 128, true) + T(350, 174, 'Mắt', 'Eye', lb(INK, 18)) +
+    ln(322, 110, 226, 88, '#94a3b8', 3, ' stroke-dasharray="6 6"') + xMark(272, 99) +
+    T(270, 34, 'Mắt không phát tia', 'Eyes send out no rays', lb(RED, 18)) +
+    T(200, 252, 'Sách không tự phát sáng', 'The book gives off no light', lb('#166534', 18)), 286);
+
   /* --- how we see --- */
   var picLampBook = pic(lamp(66, 64) + rl(96, 86, 214, 150, YELLOW, 4.5) + book(210, 150) +
     T(280, 56, 'sách không tự phát sáng', 'the book gives no light', lb('#166534', 18)));
   var picScatter = pic(lamp(50, 52) + rl(76, 72, 178, 150, YELLOW, 4) + book(160, 150) +
     rl(196, 150, 140, 96, '#fdba74', 3) + rl(206, 150, 196, 84, '#fdba74', 3) + rl(222, 150, 262, 98, '#fdba74', 3) +
     rl(214, 150, 330, 74, ORANGE, 4.5) + eye(358, 66, true) +
-    T(328, 206, 'một phần vào mắt', 'some enters the eye', lb(ORANGE, 18)), 234);
+    T(300, 214, 'một phần vào mắt', 'some enters the eye', lb(ORANGE, 18)), 246);
   function artSee(ox, oy, sc) {
     return grp(ox, oy, sc || 1, lamp(40, 50) + rl(66, 70, 128, 132, YELLOW, 4) + book(110, 132) + rl(200, 140, 300, 92, ORANGE, 4.5) + eye(326, 88, true));
   }
   var picToEye = pic(book(40, 120) + rl(130, 128, 290, 104, ORANGE, 5) + eye(322, 100, true) +
     '<ellipse cx="300" cy="40" rx="56" ry="28" fill="#fff" stroke="' + MUTED + '" stroke-width="2.5"/><circle cx="300" cy="78" r="5" fill="#fff" stroke="' + MUTED + '" stroke-width="2"/>' +
     '<rect x="278" y="28" width="44" height="22" rx="3" fill="#86efac" stroke="#166534" stroke-width="2.5"/>' +
-    T(200, 196, 'ánh sáng: vật → mắt', 'light: object → eye', lb(ORANGE, 20)));
+    T(200, 196, 'ánh sáng: vật → mắt', 'light: object → eye', lb(ORANGE, 20)), 230);
   var picDark = pic('<rect x="8" y="8" width="384" height="204" rx="12" fill="#0f172a"/>' +
     '<circle cx="70" cy="50" r="20" fill="#334155" stroke="#475569" stroke-width="3"/>' + book(60, 116, true) + eye(320, 100, true) +
     ln(292, 100, 170, 128, '#94a3b8', 3.5, ' stroke-dasharray="8 6"') + xMark(232, 114) +
-    T(200, 186, 'tối om: không thấy gì', 'pitch dark: you see nothing', lb('#f8fafc', 18)));
+    T(200, 180, 'tối om: không thấy gì', 'pitch dark: you see nothing', lb('#f8fafc', 18)));
 
   /* --- the law of reflection: mirror along y = 160, point of incidence I = (200, 160), normal straight up --- */
   var IX = 200, IY = 160;
@@ -190,12 +122,24 @@
       '<rect x="72" y="26" width="256" height="' + (y - 26) + '" fill="#bfdbfe" opacity="0.45" stroke="' + BLUE + '" stroke-width="2.5"/>' + ln(72, y, 328, y, BLUE, 2.5);
     var a = P(IX, y, 140, 130), b = P(IX, y, 140, 50);
     return pic(s + dashed(IX, y, IX, 34, '#475569', 3) + rl(a.x, a.y, IX, y, RED, 4) + rl(IX, y, b.x, b.y, ORANGE, 4, 0.5) +
-      T(IX, 226, 'cùng nằm trên một mặt phẳng', 'all in one flat plane', lb(BLUE, 18)), 252);
+      T(IX, 226, 'cùng nằm trên một mặt phẳng', 'all in one flat plane', lb(BLUE, 18)), 256);
   })();
   function artLaw(ox, oy, s) {
     return grp(ox, oy, s, lawBase(40) + pair(40, 150, RED, 4, ORANGE) + arc(IX, IY, 62, 90, 130, RED) + arc(IX, IY, 62, 50, 90, ORANGE));
   }
   var picLaw = pic(artLaw(0, 0, 1) + T(345, 120, "i' = i", "i' = i", lb(INK, 28)) + T(IX, 204, 'góc phản xạ = góc tới', 'reflection angle = incidence angle', lb(INK, 18)), 236);
+
+  /* the whole law on one card: names of the rays, both angles from the normal, and the grey angle that is NOT i */
+  var figLaw = (function () {
+    var X = 200, Y = 212, a = P(X, Y, 160, 130), b = P(X, Y, 160, 50), c1 = P(X, Y, 92, 110), c2 = P(X, Y, 92, 70);
+    return pic(mirrorH(36, 364, Y) + dashed(X, Y, X, 54, '#475569', 3) + rl(a.x, a.y, X, Y, RED) + rl(X, Y, b.x, b.y, ORANGE, 4, 0.5) +
+      arc(X, Y, 70, 90, 130, RED) + arc(X, Y, 70, 50, 90, ORANGE) + arc(X, Y, 44, 130, 180, '#94a3b8', true) + ln(120, 186, 152, 195, '#94a3b8', 2) +
+      '<circle cx="' + X + '" cy="' + Y + '" r="5" fill="' + INK + '"/>' +
+      T(X, 24, 'pháp tuyến', 'normal', lb('#475569', 18)) + T(78, 52, 'tia tới', 'incident ray', lb(RED, 18)) + T(318, 52, 'tia phản xạ', 'reflected ray', lb(ORANGE, 18)) +
+      T(c1.x, c1.y + 6, 'i', 'i', lb(RED, 22)) + T(c2.x, c2.y + 6, "i'", "i'", lb(ORANGE, 22)) +
+      T(68, 160, 'không phải i', 'this is not i', lb(MUTED, 18)) + T(330, 184, "i' = i", "i' = i", lb(INK, 24)) +
+      T(X, 256, 'điểm tới', 'point of incidence', lb(INK, 18)), 290);
+  })();
 
   /* apply (added 08/12/2026, idea only from OpenSciEd 6.1 Light & Matter, CC BY-NC 4.0; words and picture our own):
    * L-shaped hallway seen from above, plane mirror at exactly 45° in the corner: i = i' = 45°, so the ray turns 90°. */
@@ -211,9 +155,11 @@
       grp(C.x, 190, 1, '<g transform="rotate(-90)">' + eye(0, 0, false) + '</g>') +
       '<circle cx="' + C.x + '" cy="' + C.y + '" r="5" fill="' + INK + '"/>';
     var a1 = P(C.x, C.y, 56, 202.5), a2 = P(C.x, C.y, 56, 247.5);
-    return pic(s + T(a1.x - 6, a1.y + 6, '45°', '45°', lb(RED, 18)) + T(a2.x - 4, a2.y + 10, '45°', '45°', lb(ORANGE, 18)) +
-      T(112, 140, 'Gương nghiêng 45°', '45° flat mirror', lb(INK, 18)) + T(112, 184, 'Rẽ đúng 90°', 'Turns 90°', lb(ORANGE, 18)) +
-      T(397, 128, 'Minh hoạ', 'Diagram', { size: 18, weight: 800, fill: MUTED, anchor: 'end' }));
+    return pic(s +
+      '<text x="' + f1(a1.x - 6) + '" y="' + f1(a1.y + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + RED + '">?</text>' +
+      '<text x="' + f1(a2.x - 4) + '" y="' + f1(a2.y + 10) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + ORANGE + '">?</text>' +
+      '<g class="bi-svg"><text class="vi" x="108" y="134" text-anchor="middle" font-size="18" font-weight="800" fill="' + INK + '">Gương 45°</text><text class="en" x="108" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="' + INK + '">45° mirror</text></g>' +
+      '<g class="bi-svg"><text class="vi" x="108" y="182" text-anchor="middle" font-size="18" font-weight="800" fill="' + MUTED + '">Minh hoạ</text><text class="en" x="108" y="204" text-anchor="middle" font-size="18" font-weight="700" fill="' + MUTED + '">Diagram</text></g>', 226);
   })();
 
   /* --- smooth vs bumpy, from the lab model (the law applied at each tiny facet) --- */
@@ -224,13 +170,31 @@
     var s = '<path d="' + d + ' L' + (x0 + w) + ',' + (y0 + 26) + ' L' + x0 + ',' + (y0 + 26) + ' Z" fill="' + (bumpy ? '#e7e5e4' : '#cbd5e1') + '"/>' +
       '<path d="' + d + '" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>';
     M.beam(pts, inc, [0.25, 0.4, 0.55, 0.7].map(function (k) { return x0 + w * k; }), y0).forEach(function (r) {
-      s += rl(r.p.x - Math.sin(rad) * 120, r.p.y - Math.cos(rad) * 120, r.p.x, r.p.y, '#f87171', 3);
+      s += rl(r.p.x - Math.sin(rad) * 98, r.p.y - Math.cos(rad) * 98, r.p.x, r.p.y, '#f87171', 3);
       s += rl(r.p.x, r.p.y, r.p.x + r.out.x * 64, r.p.y + r.out.y * 64, '#fb923c', 3, 0.5);
     });
     return s;
   }
   var picSurfaces = pic(artSurface(14, false) + artSurface(206, true) +
     T(104, 206, 'nhẵn: gương', 'smooth: specular', lb(INK, 18)) + T(296, 206, 'gồ ghề: khuếch tán', 'bumpy: diffuse', lb(INK, 18)), 236);
+
+  /* specular vs diffuse: two stacked cards, rays computed with the lab model (the law at each local facet), not hand-drawn */
+  var figDiffuse = (function () {
+    var M = KL.widgets['p7-reflection/mirror-lab'].model, inc = 30, rad = inc * Math.PI / 180;
+    function panel(top, bumpy, title, foot) {
+      var y0 = top + 156, x0 = 40, x1 = 360, pts = bumpy ? M.bumpy(x0, x1, 22, 6, y0, 5) : M.flat(x0, x1, y0);
+      var d = 'M' + pts.map(function (p) { return f1(p.x) + ',' + f1(p.y); }).join(' L');
+      var s = '<path d="' + d + ' L' + f1(pts[pts.length - 1].x) + ',' + (y0 + 20) + ' L' + x0 + ',' + (y0 + 20) + ' Z" fill="' + (bumpy ? '#e7e5e4' : '#cbd5e1') + '"/><path d="' + d + '" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>';
+      M.beam(pts, inc, [80, 125, 170, 215, 260], y0).forEach(function (r) {
+        s += rl(r.p.x - Math.sin(rad) * 106, r.p.y - Math.cos(rad) * 106, r.p.x, r.p.y, '#f87171', 3) + rl(r.p.x, r.p.y, r.p.x + r.out.x * 82, r.p.y + r.out.y * 82, '#fb923c', 3, 0.6);
+        if (bumpy) s += dashed(r.p.x, r.p.y, r.p.x + r.n.x * 40, r.p.y + r.n.y * 40, '#475569', 2.5);
+      });
+      return s + T(200, top + 24, title[0], title[1], lb(INK, 18)) + T(200, top + 200, foot[0], foot[1], lb(MUTED, 18));
+    }
+    return pic(panel(0, false, ['Mặt nhẵn: phản xạ gương', 'Smooth: specular reflection'], ['tia phản xạ vẫn song song', 'reflected rays stay parallel']) +
+      ln(20, 236, 380, 236, '#cbd5e1', 2, ' stroke-dasharray="5 5"') +
+      panel(238, true, ['Mặt gồ ghề: khuếch tán', 'Bumpy: diffuse reflection'], ['mỗi chỗ một pháp tuyến', 'each spot has its own normal']), 474);
+  })();
 
   /* --- image in a plane mirror: mirror at x = 220, object tip S = (110, 100), image S' = (330, 100) --- */
   var MX = 220, S = { x: 110, y: 100 }, SI = { x: 2 * MX - 110, y: 100 }, BASE = 190, EYE = { x: 36, y: 60 };
@@ -244,17 +208,17 @@
   var picFan = pic(mirror() + objArrow() + rl(S.x, S.y, MX, M1, RED, 3.5) + rl(MX, M1, EYE.x + 22, outTo(M1, EYE.x + 22).y, ORANGE, 3.5, 0.5) +
     rl(S.x, S.y, MX, M2, RED, 3.5) + rl(MX, M2, 140, outTo(M2, 140).y, ORANGE, 3.5, 0.5) +
     rl(S.x, S.y, 70, 30, '#fca5a5', 3) + rl(S.x, S.y, 40, 130, '#fca5a5', 3) + rl(S.x, S.y, 170, 30, '#fca5a5', 3) + eye(EYE.x, EYE.y, false) +
-    T(312, 110, 'mỗi tia theo', 'each ray obeys', lb(INK, 18)) + T(312, 150, 'định luật', 'the law', lb(INK, 18)), 220);
+    T(318, 100, 'mỗi tia theo', 'each ray obeys', lb(INK, 18)) + T(318, 146, 'định luật', 'the law', lb(INK, 18)), 220);
   var picTraceBack = pic(mirror() + objArrow() + rl(S.x, S.y, MX, M1, RED, 3.5) + rl(MX, M1, EYE.x + 22, outTo(M1, EYE.x + 22).y, ORANGE, 3.5, 0.5) + eye(EYE.x, EYE.y, false) +
     dashed(MX, M1, SI.x, SI.y, '#7c3aed', 3) + '<circle cx="' + SI.x + '" cy="' + SI.y + '" r="6" fill="#7c3aed"/>' +
-    T(320, 56, 'mắt lần ngược', 'the eye traces back', lb('#7c3aed', 18)) + T(320, 160, 'theo đường thẳng', 'in a straight line', lb('#7c3aed', 18)));
+    T(320, 50, 'mắt lần ngược', 'eye traces back', lb('#7c3aed', 18)) + T(320, 148, 'theo tia thẳng', 'a straight line', lb('#7c3aed', 18)));
   var picMeet = pic(mirror() + objArrow() + imgArrow() + rl(S.x, S.y, MX, M1, RED, 3.5) + rl(MX, M1, EYE.x + 22, outTo(M1, EYE.x + 22).y, ORANGE, 3.5, 0.5) +
     rl(S.x, S.y, MX, M2, RED, 3.5) + rl(MX, M2, 140, outTo(M2, 140).y, ORANGE, 3.5, 0.5) + eye(EYE.x, EYE.y, false) +
     dashed(MX, M1, SI.x, SI.y, '#94a3b8', 3) + dashed(MX, M2, SI.x, SI.y, '#94a3b8', 3) + '<circle cx="' + SI.x + '" cy="' + SI.y + '" r="6" fill="#475569"/>' +
-    T(SI.x, 74, 'ảnh', 'image', lb('#475569', 18)));
+    T(SI.x, 54, 'ảnh', 'image', lb('#475569', 18)));
   var picNoScreen = pic(mirrorV(MX, 24, 194) + '<rect x="' + (MX + 8) + '" y="24" width="10" height="166" fill="#475569"/>' + ln(10, BASE, 390, BASE, '#cbd5e1', 2.5) + objArrow() + imgArrow() +
     '<rect x="' + (SI.x + 12) + '" y="70" width="12" height="120" rx="3" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + xMark(SI.x + 18, 50) +
-    T(292, 220, 'màn không hứng được', 'a screen catches nothing', lb(RED, 18)), 240);
+    T(270, 220, 'màn không hứng được', 'a screen catches nothing', lb(RED, 18)), 252);
   function artImage(ox, oy, s) {
     return grp(ox, oy, s, mirror() + objArrow() + imgArrow() +
       ln(S.x + 2, 206, MX - 4, 206, BLUE, 3) + ln(MX + 4, 206, SI.x - 2, 206, '#64748b', 3, ' stroke-dasharray="6 4"'));
@@ -262,36 +226,38 @@
   var picSymmetry = pic(artImage(0, 0, 1) + T(165, 228, 'd', 'd', lb(BLUE, 20)) + T(275, 228, 'd', 'd', lb('#475569', 20)) +
     T(S.x - 18, 150, 'h', 'h', { size: 20, weight: 800, fill: BLUE, anchor: 'end' }) + T(SI.x + 20, 150, 'h', 'h', { size: 20, weight: 800, fill: '#475569', anchor: 'start' }), 240);
 
-  /* Summary: the whole lesson as a picture map */
+  /* the image, complete: two rays, their dashed extensions meet at the image tip; equal distances d */
+  var figImage = pic(grp(0, 42, 1, mirror() + objArrow() + imgArrow() + rl(S.x, S.y, MX, M1, RED, 3.5) + rl(MX, M1, EYE.x + 22, outTo(M1, EYE.x + 22).y, ORANGE, 3.5, 0.5) +
+      rl(S.x, S.y, MX, M2, RED, 3.5) + rl(MX, M2, 140, outTo(M2, 140).y, ORANGE, 3.5, 0.5) + eye(EYE.x, EYE.y, false) +
+      dashed(MX, M1, SI.x, SI.y, '#94a3b8', 3) + dashed(MX, M2, SI.x, SI.y, '#94a3b8', 3) +
+      ln(S.x + 2, 210, MX - 4, 210, BLUE, 3) + ln(MX + 4, 210, SI.x - 2, 210, '#64748b', 3, ' stroke-dasharray="6 4"')) +
+    T(MX, 24, 'gương phẳng', 'plane mirror', lb(INK, 18)) + T(36, 146, 'Mắt', 'Eye', lb(INK, 18)) +
+    T(165, 274, 'd', 'd', lb(BLUE, 20)) + T(275, 274, 'd', 'd', lb('#475569', 20)) +
+    T(S.x, 300, 'Vật', 'Object', lb(BLUE, 18)) + T(SI.x - 8, 300, 'Ảnh ảo', 'Virtual image', lb('#475569', 18)), 334);
+
+  /* Summary: the whole lesson as a picture map (400 wide, four cards) */
   var figMap = (function () {
-    function panel(x, y, art, l) {
-      return '<rect x="' + x + '" y="' + y + '" width="320" height="236" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + art +
-        T(x + 160, y + 196, l[0], l[1], lb(l[2] || INK, 20));
+    function card(x, y, art, l) {
+      return '<rect x="' + x + '" y="' + y + '" width="186" height="156" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/><g transform="translate(' + x + ' ' + y + ')">' + art + T(93, 122, l[0], l[1], lb(l[2] || INK, 18)) + '</g>';
     }
-    return '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
-      panel(10, 12, artSee(24, 14, 0.82), ['Ánh sáng từ vật vào mắt', 'Light goes from object to eye', ORANGE]) +
-      panel(430, 12, artLaw(450, 30, 0.7), ["i' = i, đo từ pháp tuyến", "i' = i, from the normal"]) +
-      panel(10, 352, grp(30, 330, 0.72, artSurface(14, false) + artSurface(206, true)), ['Phản xạ gương / khuếch tán', 'Specular / diffuse reflection']) +
-      panel(430, 352, artImage(466, 352, 0.66), ['Ảnh ảo, bằng vật, đối xứng', 'Virtual image, same size, mirrored', GREEN]) +
-      '<circle cx="380" cy="300" r="100" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(380, 292, 'Phản xạ ánh sáng', 'Reflection of light', lb('#1e3a8a', 21)) +
-      '</svg>';
+    return pic('<path d="M200,60 V330 M190,150 H210 M190,322 H210" stroke="#64748b" stroke-width="4"/>' +
+      '<rect x="92" y="8" width="216" height="56" rx="26" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' + T(200, 32, 'Phản xạ ánh sáng', 'Reflection of light', lb('#1e3a8a', 18)) +
+      card(8, 76, artSee(6, 4, 0.49), ['ánh sáng vào mắt', 'light enters eye', ORANGE]) +
+      card(206, 76, artLaw(-3, -6, 0.48), ["luật: i' = i", "law: i' = i"]) +
+      card(8, 248, grp(2, 14, 0.45, artSurface(14, false) + artSurface(206, true)), ['nhẵn, gồ ghề', 'smooth, bumpy']) +
+      card(206, 248, artImage(-7, -4, 0.48), ['ảnh ảo, đối xứng', 'virtual, mirrored', GREEN]), 412);
   })();
 
-  /* Apply: how tall must a mirror be to see yourself head to toe? */
-  var figFull = '<svg viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('rf-r5', RED) + marker('rf-o5', ORANGE) + '</defs>' +
-    '<rect width="640" height="320" fill="#f8fafc"/>' + ln(20, 300, 620, 300, '#cbd5e1', 2.5) +
-    '<circle cx="180" cy="56" r="18" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/>' + ln(180, 74, 180, 200, '#334155', 8) + ln(180, 200, 166, 298, '#334155', 7) + ln(180, 200, 194, 298, '#334155', 7) +
-    mirrorV(380, 45, 175) +
-    ray(180, 38, 380, 45, RED, 'rf-r5', 2.5) + ray(380, 45, 190, 52, ORANGE, 'rf-o5', 2.5) +
-    ray(180, 298, 380, 175, RED, 'rf-r5', 2.5) + ray(380, 175, 190, 52, ORANGE, 'rf-o5', 2.5) +
-    dashed(400, 45, 470, 45, '#475569') + dashed(400, 175, 470, 175, '#475569') + ln(460, 51, 460, 169, '#475569', 3) +
-    T(474, 122, 'cao bao nhiêu?', 'how tall?', { size: 16, weight: 800, fill: INK, anchor: 'start' }) +
-    '</svg>';
+  /* Apply: how tall must a mirror be? Head top y = 30, eye y = 44, feet y = 280: rays land halfway, at y = 37 and y = 162 */
+  var figFull = pic(ln(10, 282, 390, 282, '#cbd5e1', 2.5) +
+    '<circle cx="90" cy="45" r="15" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/>' + ln(90, 62, 90, 184, '#334155', 8) + ln(90, 184, 78, 278, '#334155', 7) + ln(90, 184, 102, 278, '#334155', 7) +
+    mirrorV(240, 37, 162) + rl(90, 30, 240, 37, RED, 2.5) + rl(240, 37, 98, 44, ORANGE, 2.5) + rl(90, 280, 240, 162, RED, 2.5) + rl(240, 162, 98, 44, ORANGE, 2.5) +
+    dashed(262, 37, 290, 37, '#475569') + dashed(262, 162, 290, 162, '#475569') + ln(280, 44, 280, 155, '#475569', 3) +
+    T(340, 96, 'bao nhiêu?', 'how tall?', lb(INK, 18)), 292);
 
   KL.registerLesson({
     id: 'p7-reflection',
-    version: 6,
+    version: 7,
     minutes: 35,
     summary: { vi: 'Tờ giấy trắng cũng hắt lại ánh sáng, vậy sao chỉ gương mới cho con thấy mặt mình?', en: 'White paper bounces light back too, so why does only the mirror show you your face?' },
 
@@ -341,7 +307,7 @@
         intro: { vi: 'Phòng thí nghiệm gương có ba phần. Mỗi tia sáng là một đường thẳng có **mũi tên chỉ hướng ánh sáng đi**. Nét đứt dọc là **pháp tuyến**, tức đường vuông góc với mặt gương tại chỗ tia chạm vào.', en: 'The mirror lab has three parts. Each light ray is a straight line with an **arrow showing which way the light goes**. The dashed upright line is the **normal**: the line at right angles to the mirror where the ray lands.' },
         widget: 'p7-reflection/mirror-lab',
         tasks: [
-          { id: 'equal', auto: true, text: { vi: 'Ở phần 1, con kéo đèn laze tới ít nhất ba chỗ khác nhau. So sánh góc tới và góc phản xạ mỗi lần.', en: 'Part 1: drag the laser to at least three different places. Compare the angle of incidence and the angle of reflection each time.' } },
+          { id: 'equal', auto: true, text: { vi: 'Ở phần 1, con kéo đèn laze tới ít nhất ba chỗ khác nhau. So sánh góc tới và góc phản xạ mỗi lần. Ngoài đời, không bao giờ chiếu laze vào mắt ai, kể cả qua gương.', en: 'Part 1: drag the laser to at least three different places. Compare the angle of incidence and the angle of reflection each time. In real life, never shine a laser into anyone\'s eyes, not even off a mirror.' } },
           { id: 'graze', auto: true, text: { vi: 'Chiếu tia gần như lướt sát mặt gương. Góc tới lúc đó lớn hay nhỏ? Góc với mặt gương thì sao?', en: 'Make the ray almost skim the mirror. Is the angle of incidence large or small then? And the angle with the mirror surface?' } },
           { id: 'rough', auto: true, text: { vi: 'Ở phần 2, con đổi sang mặt gồ ghề. Các tia phản xạ còn song song không? Tia đậm có còn góc tới bằng góc phản xạ không?', en: 'Part 2: switch to the bumpy surface. Are the reflected rays still parallel? Does the bold ray still have equal angles?' } },
           { id: 'image', auto: true, text: { vi: 'Ở phần 3, con kéo vật lại gần rồi ra xa gương. Ảnh di chuyển thế nào? So sánh hai khoảng cách.', en: 'Part 3: drag the object closer to and further from the mirror. How does the image move? Compare the two distances.' } },
@@ -374,7 +340,7 @@
           { type: 'callout', kind: 'myth', text: { vi: '**"Mắt phát ra tia nhìn tới vật."** Người xưa từng nghĩ vậy. Nếu đúng thế, trong phòng tối ta vẫn thấy mọi thứ. Mũi tên luôn chỉ từ nguồn tới vật, rồi từ vật vào mắt.', en: '**"The eye sends out rays to things."** People long ago believed this. If it were true, we would see everything in a dark room. The arrow always points from the source to the object, then from the object into the eye.' } },
           { type: 'callout', kind: 'model', text: { vi: '**Tia sáng** là mô hình: ánh sáng thật đi thành chùm có bề rộng. Tia chỉ vẽ *hướng đi*. Laze cho chùm rất hẹp nên trông gần như một tia. Bài này coi không khí quanh gương là đồng đều.', en: 'A **light ray** is a model: real light travels as a beam with some width. A ray only shows the *direction*. A laser beam is very narrow, so it looks almost like a ray. Here the air around the mirror is taken as uniform.' } },
           { type: 'figure', svg: figLaw,
-            alt: { vi: 'Tia tới màu đỏ chạm gương ở điểm tới, pháp tuyến nét đứt vuông góc với gương, tia phản xạ màu cam. Góc i và góc i phẩy đo từ pháp tuyến và bằng nhau. Góc với mặt gương vẽ bằng nét xám, kèm ghi chú "không phải góc tới".', en: 'A red incident ray meets the mirror at the point of incidence, a dashed normal stands at right angles to the mirror, an orange reflected ray leaves. Angles i and i prime are measured from the normal and are equal. The angle with the mirror surface is grey and labelled as not the angle of incidence.' } },
+            alt: { vi: 'Tia tới màu đỏ chạm gương ở điểm tới, pháp tuyến nét đứt vuông góc với gương, tia phản xạ màu cam. Góc i và góc i phẩy đo từ pháp tuyến và bằng nhau. Góc với mặt gương vẽ bằng nét xám, kèm ghi chú "không phải i".', en: 'A red incident ray meets the mirror at the point of incidence, a dashed normal stands at right angles to the mirror, an orange reflected ray leaves. Angles i and i prime are measured from the normal and are equal. The angle with the mirror surface is grey and labelled "this is not i".' } },
           { type: 'chain', title: { vi: 'Định luật phản xạ ánh sáng', en: 'The law of reflection' }, items: [
             { svg: picNormal, alt: { vi: 'Tia tới chạm gương ở điểm tới. Pháp tuyến nét đứt dựng vuông góc với gương tại điểm đó.', en: 'An incident ray meets the mirror at the point of incidence. A dashed normal stands at right angles to the mirror there.' },
               text: { vi: 'Chỗ tia chạm gương là **điểm tới**. Tại đó dựng **pháp tuyến**: đường vuông góc với mặt gương, dùng làm "thước" đo góc.', en: 'Where the ray meets the mirror is the **point of incidence**. There we draw the **normal**: the line at right angles to the mirror, our "ruler" for angles.' } },
@@ -389,13 +355,13 @@
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Góc tới là góc giữa tia sáng và mặt gương."** Sai, lỗi hay gặp nhất. Tia lướt sát gương: góc với mặt gương rất nhỏ, còn góc tới gần 90°. Hai góc này luôn cộng lại bằng 90°.', en: '**"The angle of incidence is between the ray and the mirror."** Wrong, the most common slip. When a ray skims the mirror, the angle with the mirror is tiny but the angle of incidence is close to 90°. The two always add up to 90°.' } },
           { type: 'check', question: { id: 'c-angle', type: 'mcq',
-            prompt: { vi: 'Một tia sáng chiếu tới gương phẳng, hợp với mặt gương một góc 30°. Góc phản xạ bằng bao nhiêu?', en: 'A ray hits a plane mirror making 30° with the MIRROR SURFACE. What is the angle of reflection?' },
+            prompt: { vi: 'Một tia sáng chiếu tới gương phẳng sao cho góc tạo bởi tia tới và tia phản xạ là 70°. Góc tới bằng bao nhiêu?', en: 'A light ray hits a plane mirror so the angle between the incident and reflected rays is 70°. What is the angle of incidence?' },
             options: [
-              { text: { vi: '60°', en: '60°' }, correct: true, feedback: { vi: 'Góc tới đo từ pháp tuyến: 90° − 30° = 60°. Góc phản xạ bằng góc tới nên cũng là 60°.', en: 'The angle of incidence is measured from the normal: 90° − 30° = 60°. The angle of reflection equals it, so 60° too.' } },
-              { text: { vi: '30°', en: '30°' }, feedback: { vi: '30° là góc với mặt gương, không phải góc tới. Phải đo từ pháp tuyến (nét đứt vuông góc với gương).', en: '30° is the angle with the mirror, not the angle of incidence. Measure from the normal (the dashed line at right angles to the mirror).' } },
-              { text: { vi: '120°', en: '120°' }, feedback: { vi: 'Góc tới và góc phản xạ đều nhỏ hơn 90°, vì cả hai nằm giữa pháp tuyến và mặt gương. 120° là góc giữa hai tia (60° + 60°).', en: 'The angles of incidence and reflection are both under 90°, since each lies between the normal and the mirror. 120° is the angle between the two rays: 60° + 60° = 120°.' } }
+              { text: { vi: '35°', en: '35°' }, correct: true, feedback: { vi: 'Góc giữa tia tới và tia phản xạ bằng tổng góc tới và góc phản xạ (hai góc bằng nhau), nên mỗi góc là 70° : 2 = 35°.', en: 'The angle between the two rays equals incidence plus reflection (which are equal), so each angle is 70° / 2 = 35°.' } },
+              { text: { vi: '70°', en: '70°' }, feedback: { vi: '70° là tổng cả góc tới lẫn góc phản xạ. Vì hai góc bằng nhau, góc tới chỉ bằng một nửa là 35°.', en: '70° is the sum of incidence and reflection together. Since both are equal, incidence is half of 70°, or 35°.' } },
+              { text: { vi: '55°', en: '55°' }, feedback: { vi: '55° là góc giữa tia tới và mặt gương (90° − 35°), không phải góc tới đo từ pháp tuyến.', en: '55° is the angle with the mirror surface (90° − 35°), not the angle of incidence from the normal.' } }
             ],
-            explain: { vi: 'Luôn tìm pháp tuyến trước, rồi mới đo góc. Góc với mặt gương và góc tới cộng lại bằng 90°.', en: 'Always find the normal first, then measure. The angle with the mirror and the angle of incidence add up to 90°.' } } },
+            explain: { vi: 'Góc tới bằng góc phản xạ nên góc giữa hai tia gấp đôi góc tới; suy ra góc tới là 70° : 2 = 35°.', en: 'Incidence equals reflection, so the angle between the two rays is twice incidence: 70° / 2 = 35°.' } } },
           { type: 'figure', svg: figDiffuse,
             alt: { vi: 'Bên trái là mặt nhẵn, các tia tới song song hắt ra vẫn song song. Bên phải là mặt gồ ghề, mỗi chỗ có pháp tuyến riêng nên các tia hắt ra toả nhiều hướng.', en: 'Left: a smooth surface, parallel rays come off still parallel. Right: a bumpy surface, each spot has its own normal and the rays scatter.' },
             caption: { vi: 'Giấy, vải, tường, da người phóng to lên đều gồ ghề, nên chúng phản xạ khuếch tán.', en: 'Paper, cloth, walls and skin are all bumpy when magnified: they reflect diffusely.' } },
@@ -416,20 +382,20 @@
             alt: { vi: 'Vật là mũi tên xanh trước gương phẳng dựng đứng. Hai tia từ đầu mũi tên tới gương và hắt ra, một tia vào mắt. Đường kéo dài nét đứt của hai tia phản xạ gặp nhau ở đầu ảnh sau gương. Ảnh nét đứt cao bằng vật; hai khoảng cách d bằng nhau.', en: 'The object is a blue arrow in front of an upright plane mirror. Two rays from its tip reflect off the mirror, one into the eye. The dashed backward extensions of the two reflected rays meet at the tip of the image behind the mirror. The dashed image is as tall as the object; the two distances d are equal.' },
             caption: { vi: 'Nét liền: đường ánh sáng đi thật. Nét đứt: đường kéo dài và ảnh ảo.', en: 'Solid lines: where light really goes. Dashed: extensions and the virtual image.' } },
           { type: 'check', question: { id: 'c-screen', type: 'mcq',
-            prompt: { vi: 'Con đứng cách gương 1 m. Bạn con vòng ra sau gương, cầm một tấm bìa trắng đặt cách gương 1 m, đúng chỗ ảnh của con. Trên tấm bìa có gì?', en: 'You stand 1 m from a mirror. A friend goes behind the mirror and holds a white card 1 m behind it, exactly where your image is. What appears on the card?' },
+            prompt: { vi: 'Con đứng cách gương phẳng 1 m. Bạn con đứng lệch sang một bên cũng nhìn thấy ảnh của con trong gương. Với bạn ấy, ảnh của con ở đâu?', en: 'You stand 1 m from a plane mirror. A friend standing off to one side can also see your image in it. For that friend, where is your image?' },
             options: [
-              { text: { vi: 'Không có gì, vì ánh sáng từ con không đi tới chỗ đó', en: 'Nothing: light from you does not reach that spot' }, correct: true, feedback: { vi: 'Ánh sáng bị gương hắt lại về phía con, không đi ra sau gương. Ảnh chỉ là chỗ các đường kéo dài gặp nhau, nên là ảnh ảo.', en: 'The mirror bounces the light back towards you; none goes behind it. The image is only where the extended lines meet, so it is virtual.' } },
-              { text: { vi: 'Hình của con hiện lên mờ mờ trên tấm bìa, vì có chút ánh sáng lọt qua', en: 'A faint picture of you appears on the card, because a little light leaks through' }, feedback: { vi: 'Muốn hiện hình trên bìa thì phải có ánh sáng thật từ vật chiếu tới bìa. Thí nghiệm màn chắn cho thấy màn đặt ở chỗ ảnh không hiện ảnh của vật.', en: 'For a picture to appear on the card, real light from the object must reach the card. The screen in the lab showed it: a screen at the image shows no image of the object.' } },
-              { text: { vi: 'Hình của con hiện lên rõ nét, vì ảnh nằm đúng chỗ đó, cách gương 1 m', en: 'A sharp picture of you, because the image is right there, 1 m behind the mirror' }, feedback: { vi: 'Ảnh "nằm" đó chỉ trong mắt người nhìn vào gương. Không có tia sáng nào thật sự đi qua chỗ đó.', en: 'The image is "there" only for someone looking into the mirror. No ray of light actually passes through that spot.' } }
+              { text: { vi: 'Vẫn sau gương 1 m, vì gương và con không đổi chỗ', en: 'Still 1 m behind it: you and the mirror did not move' }, correct: true, feedback: { vi: 'Vị trí ảnh do vật và gương quyết định, không do người nhìn.', en: 'The object and the mirror set the image\'s position, not the viewer.' } },
+              { text: { vi: 'Lệch về phía bạn, vì bạn nhìn gương từ hướng khác', en: 'Shifted towards the friend, who looks from another side' }, feedback: { vi: 'Bạn nhìn theo hướng khác nhưng các đường kéo dài vẫn gặp nhau ở cùng một chỗ.', en: 'The friend looks along other lines, but the extended lines still meet at the same spot.' } },
+              { text: { vi: 'Ngay trên mặt gương, vì ánh sáng bị hắt lại ở đó', en: 'Right on the mirror surface, where light bounces back' }, feedback: { vi: 'Mặt gương là chỗ tia đổi hướng. Ảnh nằm ở sau gương, nơi các đường kéo dài gặp nhau.', en: 'The surface is where rays turn. The image lies behind it, where the extended lines meet.' } }
             ],
-            explain: { vi: 'Ảnh ảo không hứng được trên màn chắn, vì ánh sáng không thật sự đi tới đó.', en: 'A virtual image cannot be caught on a screen, because light does not really get there.' } } }
+            explain: { vi: 'Ai nhìn thấy ảnh cũng thấy nó ở cùng một chỗ sau gương, cách gương bằng vật.', en: 'Everyone who can see the image sees it at the same place, as far behind the mirror as the object is in front.' } } }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: ở giữa là Phản xạ ánh sáng, bốn nhánh. Một: đèn chiếu sách, ánh sáng từ sách vào mắt. Hai: gương, pháp tuyến, góc phản xạ bằng góc tới. Ba: mặt nhẵn cho tia song song, mặt gồ ghề làm tia toả ra. Bốn: vật và ảnh ảo đối xứng qua gương phẳng.', en: 'Diagram: Reflection of light in the centre, four branches. One: a lamp lights a book and light goes from the book into the eye. Two: a mirror, the normal, angle of reflection equals angle of incidence. Three: a smooth surface keeps rays parallel, a bumpy one scatters them. Four: an object and its virtual image, symmetrical about a plane mirror.' },
+          alt: { vi: 'Sơ đồ: trên cùng là Phản xạ ánh sáng, bốn nhánh. Một: đèn chiếu sách, ánh sáng từ sách vào mắt. Hai: gương, pháp tuyến, góc phản xạ bằng góc tới. Ba: mặt nhẵn cho tia song song, mặt gồ ghề làm tia toả ra. Bốn: vật và ảnh ảo đối xứng qua gương phẳng.', en: 'Diagram: Reflection of light at the top, four branches. One: a lamp lights a book and light goes from the book into the eye. Two: a mirror, the normal, angle of reflection equals angle of incidence. Three: a smooth surface keeps rays parallel, a bumpy one scatters them. Four: an object and its virtual image, symmetrical about a plane mirror.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: picToEye, alt: { vi: 'Ánh sáng từ sách vào mắt.', en: 'Light from the book enters the eye.' },
@@ -456,9 +422,9 @@
           { id: 'p-eye-arrow', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Để giải thích vì sao nhìn thấy cái cốc trên bàn, Tuấn vẽ một mũi tên từ mắt mình tới cái cốc. Hình vẽ sai ở đâu?', en: 'To explain how he sees a cup on the table, Tuan draws an arrow from his eye to the cup. What is wrong with the drawing?' },
             options: [
-              { text: { vi: 'Mũi tên phải đi từ cốc vào mắt, vì ánh sáng hắt từ cốc đi vào mắt', en: 'The arrow should go from the cup into the eye: light bounced off the cup enters the eye' }, correct: true, feedback: { vi: 'Mũi tên chỉ hướng ánh sáng đi. Ánh sáng đi từ nguồn tới cốc, rồi từ cốc vào mắt Tuấn.', en: 'The arrow shows which way light travels. Light goes from the source to the cup, then from the cup into Tuan\'s eye.' } },
-              { text: { vi: 'Không sai, vì mắt phải phát ra tia sáng tới cốc thì mới nhìn thấy được cốc', en: 'Nothing is wrong: the eye must send out a ray to the cup to see the cup' }, feedback: { vi: 'Nếu mắt tự chiếu tia thì trong phòng tối ta vẫn nhìn thấy cốc. Thực tế tắt đèn là không thấy gì, dù mắt vẫn mở.', en: 'If eyes shone their own rays, we would see the cup in a dark room. In reality, lights off means you see nothing, eyes open or not.' } },
-              { text: { vi: 'Chỉ cần vẽ thêm mũi tên ở cả hai đầu, vì ánh sáng đi qua lại giữa mắt và cốc', en: 'It just needs arrowheads at both ends, because light goes back and forth between eye and cup' }, feedback: { vi: 'Ánh sáng không đi qua lại giữa mắt và cốc. Chỉ có một chiều đúng: từ vật vào mắt.', en: 'Light does not travel back and forth between the eye and the cup. There is only one right direction: from the object into the eye.' } }
+              { text: { vi: 'Mũi tên phải đi từ cốc vào mắt, vì ánh sáng hắt từ cốc tới mắt', en: 'The arrow must point from cup to eye, as light reflects to eye' }, correct: true, feedback: { vi: 'Mũi tên chỉ hướng ánh sáng đi. Ánh sáng đi từ nguồn tới cốc, rồi từ cốc vào mắt Tuấn.', en: 'The arrow shows which way light travels. Light goes from the source to the cup, then from the cup into Tuan\'s eye.' } },
+              { text: { vi: 'Không sai, vì mắt phải tự phát tia sáng tới cốc thì mới thấy cốc', en: 'Nothing is wrong: the eye sends out rays to the cup to see it well' }, feedback: { vi: 'Nếu mắt tự chiếu tia thì trong phòng tối ta vẫn nhìn thấy cốc. Thực tế tắt đèn là không thấy gì, dù mắt vẫn mở.', en: 'If eyes shone their own rays, we would see the cup in a dark room. In reality, lights off means you see nothing, eyes open or not.' } },
+              { text: { vi: 'Cần vẽ mũi tên hai đầu vì ánh sáng đi qua lại giữa mắt và cốc', en: 'It needs two arrowheads since light goes back and forth there' }, feedback: { vi: 'Ánh sáng không đi qua lại giữa mắt và cốc. Chỉ có một chiều đúng: từ vật vào mắt.', en: 'Light does not travel back and forth between the eye and the cup. There is only one right direction: from the object into the eye.' } }
             ],
             explain: { vi: 'Ta nhìn thấy vật khi có ánh sáng từ vật vào mắt. Mũi tên trên tia sáng luôn chỉ hướng ánh sáng truyền.', en: 'Seeing = light from the object entering the eye. The arrow on a ray always shows the direction light travels.' } },
 
@@ -476,32 +442,32 @@
           { id: 'p-turn', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Lúc đầu góc tới là 30°. Nếu con xoay đèn để góc tới tăng thêm 10° thì góc giữa tia tới và tia phản xạ thay đổi thế nào?', en: 'At first the angle of incidence is 30°. If you turn the lamp so the angle of incidence grows by 10°, how does the angle between the incident and reflected rays change?' },
             options: [
-              { text: { vi: 'Tăng thêm 20°, từ 60° lên 80°', en: 'It grows by 20°, from 60° to 80°' }, correct: true, feedback: { vi: 'Góc giữa hai tia = góc tới + góc phản xạ = 2 lần góc tới. Góc tới tăng 10° thì góc phản xạ cũng tăng 10°, tổng tăng 20°.', en: 'The angle between the rays = incidence + reflection = twice the incidence. Incidence up 10° means reflection up 10° too, so 20° in total.' } },
-              { text: { vi: 'Tăng thêm 10°', en: 'It grows by 10°' }, feedback: { vi: 'Con mới tính phần của tia tới. Tia phản xạ cũng xoay theo để góc phản xạ bằng góc tới, nên nó cũng thêm 10°.', en: 'You counted only the incident ray. The reflected ray also turns to keep the angles equal, adding another 10°.' } },
-              { text: { vi: 'Không đổi, vì gương không đổi', en: 'It stays the same, because the mirror has not changed' }, feedback: { vi: 'Gương đứng yên nhưng tia tới đổi hướng. Trong thí nghiệm, kéo đèn là tia phản xạ xoay theo ngay.', en: 'The mirror stays put but the incident ray changes direction. In the lab, moving the laser turned the reflected ray straight away.' } }
+              { text: { vi: 'Tăng thêm 20°, từ 60° lên thành 80°', en: 'Grows by 20°, from 60° up to 80°' }, correct: true, feedback: { vi: 'Góc giữa hai tia = góc tới + góc phản xạ = 2 lần góc tới. Góc tới tăng 10° thì góc phản xạ cũng tăng 10°, tổng tăng 20°.', en: 'The angle between the rays = incidence + reflection = twice the incidence. Incidence up 10° means reflection up 10° too, so 20° in total.' } },
+              { text: { vi: 'Tăng thêm đúng 10°, từ 60° lên 70°', en: 'Grows by 10°, from 60° to 70°' }, feedback: { vi: 'Con mới tính phần của tia tới. Tia phản xạ cũng xoay theo để góc phản xạ bằng góc tới, nên nó cũng thêm 10°.', en: 'You counted only the incident ray. The reflected ray also turns to keep the angles equal, adding another 10°.' } },
+              { text: { vi: 'Giữ nguyên 60° do gương đứng yên', en: 'Stays 60° since mirror is still' }, feedback: { vi: 'Gương đứng yên nhưng tia tới đổi hướng. Trong thí nghiệm, kéo đèn là tia phản xạ xoay theo ngay.', en: 'The mirror stays put but the incident ray changes direction. In the lab, moving the laser turned the reflected ray straight away.' } }
             ],
             explain: { vi: 'Vì góc phản xạ luôn bằng góc tới, góc giữa hai tia bằng hai lần góc tới.', en: 'Since reflection always equals incidence, the angle between the two rays is twice the angle of incidence.' } },
 
           { id: 'p-straight', type: 'mcq', kind: 'predict',
-            prompt: { vi: 'Chiếu đèn laze thẳng góc vào gương (dọc theo pháp tuyến). Tia phản xạ đi đâu?', en: 'Shine a laser straight at a mirror (along the normal). Where does the reflected ray go?' },
+            prompt: { vi: 'Phòng tối, An đứng bên trái, chiếu tia đèn pin hẹp xiên vào giữa gương treo tường. Bình cầm tờ giấy để hứng tia phản xạ. Bình nên đứng ở đâu?', en: 'In a dark room, An stands on the left and shines a narrow flashlight beam slantwise at the middle of a wall mirror. Binh holds a sheet of paper to catch the reflected ray. Where should Binh stand?' },
             options: [
-              { text: { vi: 'Hắt ngược lại đúng đường cũ, về phía đèn', en: 'Straight back along the same path, towards the laser' }, correct: true, feedback: { vi: 'Góc tới bằng 0° nên góc phản xạ cũng bằng 0°, và tia phản xạ nằm ngay trên pháp tuyến, đi ngược lại.', en: 'The angle of incidence is 0°, so the angle of reflection is 0° too: the reflected ray lies on the normal, going back.' } },
-              { text: { vi: 'Đi lướt dọc theo mặt gương, vì tia chiếu thẳng không có hướng nào để lệch', en: 'Along the mirror surface, because a straight-on ray has no direction to tilt to' }, feedback: { vi: 'Lướt dọc mặt gương nghĩa là góc phản xạ 90°, trong khi góc tới là 0°. Hai góc phải bằng nhau.', en: 'Skimming along the mirror would mean a 90° angle of reflection, while the incidence is 0°. The angles must be equal.' } },
-              { text: { vi: 'Xuyên qua gương sang phía sau, vì tia chiếu thẳng góc thì không bị chặn', en: 'Straight through to the back of the mirror, because a straight-on ray is not blocked' }, feedback: { vi: 'Lớp tráng kim loại ở mặt sau gương chắn sáng nên ánh sáng bị hắt lại chứ không đi xuyên qua.', en: 'The coating on the back blocks light; the light bounces back rather than passing through.' } }
+              { text: { vi: 'Bên phải, đối xứng với An qua đường vuông góc giữa gương', en: 'On the right, mirroring An across the line square to the glass' }, correct: true, feedback: { vi: 'Đường vuông góc ấy là pháp tuyến. Tia phản xạ nằm ở bên kia pháp tuyến, lệch đúng bằng tia tới.', en: 'That line is the normal. The reflected ray is on its other side, at the same angle as the incident ray.' } },
+              { text: { vi: 'Ngay cạnh An, vì gương hắt tia sáng quay về phía cây đèn', en: 'Right beside An, because mirrors send rays back to the lamp' }, feedback: { vi: 'Tia chỉ quay về phía đèn khi chiếu vuông góc với gương. Ở đây An chiếu xiên.', en: 'The ray returns to the lamp only when it hits the mirror at right angles. Here An shines it slantwise.' } },
+              { text: { vi: 'Phía sau gương, vì ảnh của cây đèn pin hiện ra ở đó', en: 'Behind the mirror, because the image of the lamp appears there' }, feedback: { vi: 'Ảnh ở sau gương là ảnh ảo, không có tia sáng nào đi tới đó.', en: 'The image behind the mirror is virtual; no light goes there.' } }
             ],
-            explain: { vi: 'Định luật vẫn đúng cả khi góc tới bằng 0°. Khi đó tia phản xạ trùng với tia tới nhưng đi ngược chiều.', en: 'The law still holds at 0°: the reflected ray lies along the incident ray but travels the other way.' } },
+            explain: { vi: 'Tia chiếu xiên từ bên trái thì phản xạ sang bên phải với góc bằng nhau. Nhớ không chiếu đèn vào mắt nhau.', en: 'A ray slanting in from the left reflects to the right at an equal angle. Never shine a light into anyone\'s eyes.' } },
 
           { id: 'p-diffuse-law', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Lan nói: "Tờ giấy hắt ánh sáng đi lung tung vì ở đó ánh sáng không tuân theo định luật phản xạ." Câu này sai ở đâu?', en: 'Lan says: "Paper scatters light every which way because there light does not obey the law of reflection." What is wrong?' },
+            prompt: { vi: 'Hai tia song song chiếu xuống giấy nhám. Giấy gồ ghề nên góc tới ở A là 20°, ở B là 45°. Lan ghi cả hai góc phản xạ là 20°. Lan sai ở đâu?', en: 'Two parallel rays hit rough paper. The surface is bumpy, so the angle of incidence is 20° at A and 45° at B. Lan writes 20° for both angles of reflection. What is wrong?' },
             options: [
-              { text: { vi: 'Mỗi tia vẫn theo định luật, chỉ là pháp tuyến mỗi chỗ gồ ghề một hướng', en: 'Each ray still obeys the law; the normal points a different way at each bump' }, correct: true, feedback: { vi: 'Ở phần 2 của thí nghiệm, tia đậm trên mặt gồ ghề vẫn có góc tới bằng góc phản xạ, đo từ pháp tuyến tại chỗ nó chạm.', en: 'In part 2 of the lab, the bold ray on the bumpy surface still had equal angles, measured from the normal where it landed.' } },
-              { text: { vi: 'Không sai, vì định luật chỉ áp dụng cho mặt gương nhẵn, mặt giấy thì không theo', en: 'Nothing is wrong: the law only applies to smooth mirrors, paper does not follow it' }, feedback: { vi: 'Định luật đúng với mọi chỗ ánh sáng bị hắt lại. Nếu giấy "phá luật" thì phóng to lên ta sẽ thấy tia hắt ra bất kì, nhưng thực tế mỗi mặt nhỏ vẫn hắt đúng luật.', en: 'The law holds wherever light bounces. If paper "broke the rule" we would see random rays even up close, but each tiny face still reflects by the law.' } },
-              { text: { vi: 'Sai vì giấy không hề hắt ánh sáng, mà chỉ hút ánh sáng vào trong giấy', en: 'Wrong because paper does not bounce light at all, it only soaks light into itself' }, feedback: { vi: 'Giấy trắng hắt rất nhiều ánh sáng, nên mới trông sáng trắng và đọc được chữ trên đó từ mọi phía.', en: 'White paper bounces back lots of light; that is why it looks bright and you can read it from any side.' } }
+              { text: { vi: 'Ở B góc phản xạ phải là 45°, theo góc tới ngay tại B', en: 'At B the reflection must be 45°, from the incidence at B' }, correct: true, feedback: { vi: 'Mỗi chỗ có pháp tuyến riêng, và ở chỗ nào hai góc cũng bằng nhau.', en: 'Each spot has its own normal, and the two angles are equal at every spot.' } },
+              { text: { vi: 'Ở A góc phản xạ cũng là 45°, vì phải lấy góc tới lớn hơn', en: 'At A the reflection is 45° too, as the larger angle is used' }, feedback: { vi: 'Không lấy góc của chỗ này cho chỗ kia. Ở A góc tới là 20° nên góc phản xạ là 20°.', en: 'One spot\'s angle is not used for another. At A the incidence is 20°, so the reflection is 20°.' } },
+              { text: { vi: 'Cả A và B đều sai, vì giấy nhám không theo định luật', en: 'Both A and B are wrong: rough paper does not obey the law' }, feedback: { vi: 'Từng tia trên giấy nhám vẫn đúng định luật. Lan ghi đúng ở A.', en: 'Every ray on rough paper still obeys the law. Lan is right at A.' } }
             ],
-            explain: { vi: 'Phản xạ gương và phản xạ khuếch tán theo cùng một định luật. Chỉ khác nhau ở bề mặt, nhẵn hay gồ ghề.', en: 'Specular and diffuse reflection obey the same law. The only difference is the surface: smooth or bumpy.' } },
+            explain: { vi: 'Tia tới song song nhưng góc phản xạ mỗi chỗ một khác, nên ánh sáng toả ra nhiều hướng.', en: 'The incoming rays are parallel but the reflection angles differ from spot to spot, so the light spreads out.' } },
 
           { id: 'p-mirror-point', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Có một cách dựng ảnh nhanh. Ảnh S\' là điểm đối xứng của S qua gương, nên đường nối SS\' vuông góc với gương và gương cắt đoạn SS\' ở chính giữa. Một bóng đèn nhỏ S đặt trước gương phẳng, cách gương 4 ô vuông (1 ô = 10 cm). Khoảng cách từ S tới ảnh S\' là bao nhiêu ô?', en: 'A quick way to find an image: the image S\' is the mirror-symmetric point of S, so the line SS\' is at right angles to the mirror and the mirror cuts SS\' exactly in the middle. A small lamp S stands in front of a plane mirror, 4 grid squares away (1 square = 10 cm). How many squares is it from S to its image S\'?' },
+            prompt: { vi: 'Một bóng đèn nhỏ S đặt trước gương phẳng, cách gương 4 ô vuông (1 ô = 10 cm). Khoảng cách từ S tới ảnh S\' của nó là bao nhiêu ô?', en: 'A small lamp S stands in front of a plane mirror, 4 grid squares away (1 square = 10 cm). How many squares is it from S to its image S\'?' },
             answer: 8, tolerance: 0, unit: { vi: 'ô', en: 'squares' },
             commonErrors: [
               { value: 4, feedback: { vi: '4 ô chỉ là khoảng cách từ S tới gương. Ảnh nằm sau gương, cũng cách gương 4 ô, nên phải cộng cả hai đoạn.', en: '4 squares is only the distance from S to the mirror. The image is behind the mirror, also 4 squares from it, so add both stretches.' } },
@@ -525,15 +491,15 @@
             explain: { vi: 'Ảnh qua gương phẳng là ảnh ảo, lớn bằng vật và đối xứng với vật qua mặt gương.', en: 'Image in a plane mirror: virtual, same size, and the mirror image of the object across the mirror surface.' } },
 
           { id: 'p-step', type: 'numeric', kind: 'what-if',
-            prompt: { vi: 'Con đứng cách gương phẳng 2 m, rồi bước lại gần gương thêm 0,5 m. Bây giờ con cách ảnh của mình bao nhiêu mét?', en: 'You stand 2 m from a plane mirror, then step 0.5 m closer. How many metres are you from your image now?' },
-            answer: 3, tolerance: 0, unit: { vi: 'm', en: 'm' },
+            prompt: { vi: 'Con đứng cách gương phẳng 2,5 m, rồi bước lại gần gương thêm 0,6 m. Bây giờ con cách ảnh của mình bao nhiêu mét?', en: 'You stand 2.5 m from a plane mirror, then step 0.6 m closer. How many metres are you from your image now?' },
+            answer: 3.8, tolerance: 0.01, unit: { vi: 'm', en: 'm' },
             commonErrors: [
-              { value: 1.5, feedback: { vi: '1,5 m là khoảng cách từ con tới gương (và từ ảnh tới gương). Khoảng cách tới ảnh gồm cả hai đoạn.', en: '1.5 m is from you to the mirror (and from the image to the mirror). The distance to the image is both stretches together.' } },
-              { value: 4, feedback: { vi: '4 m là lúc chưa bước. Con lại gần 0,5 m thì ảnh cũng lại gần gương 0,5 m.', en: '4 m was before the step. You moved 0.5 m closer, and so did your image.' } },
-              { value: 3.5, feedback: { vi: 'Khi con bước tới, ảnh cũng tiến về gương đúng bằng đoạn đó. Khoảng cách giảm hai lần 0,5 m.', en: 'As you step forward, the image also moves towards the mirror by the same amount. The gap shrinks by twice 0.5 m.' } }
+              { value: 1.9, feedback: { vi: '1,9 m là khoảng cách từ con tới gương. Còn phải cộng đoạn từ gương tới ảnh.', en: '1.9 m is from you to the mirror. Add the stretch from the mirror to the image.' } },
+              { value: 5, feedback: { vi: '5 m là lúc chưa bước. Con lại gần thì ảnh cũng lại gần gương.', en: '5 m was before the step. As you move closer, so does your image.' } },
+              { value: 4.4, feedback: { vi: 'Con mới trừ 0,6 m một lần. Ảnh cũng tiến lại 0,6 m nên phải trừ hai lần.', en: 'You subtracted 0.6 m only once. The image moved 0.6 m too, so subtract it twice.' } }
             ],
             wrongFeedback: { vi: 'Hãy tính khoảng cách từ con tới gương sau khi bước, rồi nhớ ảnh ở sau gương cũng xa đúng bằng thế.', en: 'Work out you-to-mirror after the step, then remember the image is just as far behind.' },
-            explain: { vi: 'Con cách gương 1,5 m nên ảnh cũng cách gương 1,5 m, tổng cộng là 3 m.', en: 'You are 1.5 m from the mirror, so the image is 1.5 m behind it: 3 m in total.' } }
+            explain: { vi: 'Con còn cách gương 2,5 − 0,6 = 1,9 m, ảnh cũng cách gương 1,9 m, nên cách nhau 3,8 m.', en: 'You are 2.5 − 0.6 = 1.9 m from the mirror and so is the image, so you are 3.8 m apart.' } }
         ]
       },
 
@@ -545,38 +511,38 @@
             figure: { svg: figFull, alt: { vi: 'Một người đứng trước gương dựng đứng. Một tia từ đỉnh đầu và một tia từ bàn chân phản xạ trên gương vào mắt.', en: 'A person stands in front of an upright mirror. A ray from the top of the head and one from the feet reflect off the mirror into the eye.' } },
             prompt: { vi: 'Bố cao 1,7 m muốn treo gương để soi được từ đầu tới chân. Gương phải cao ít nhất bao nhiêu?', en: 'Dad is 1.7 m tall and wants a mirror to see himself from head to toe. How tall must it be at least?' },
             options: [
-              { text: { vi: 'Khoảng 0,85 m (nửa chiều cao), xa hay gần đều được', en: 'About 0.85 m (half his height), near or far' }, correct: true, feedback: { vi: 'Tia từ chân tới mắt phản xạ ở điểm giữa chân và mắt; tia từ đỉnh đầu phản xạ ở điểm giữa đầu và mắt. Hai điểm đó cách nhau nửa chiều cao người, dù đứng ở đâu.', en: 'The ray from the feet to the eye reflects halfway between feet and eye; the ray from the head reflects halfway between head and eye. Those points are half his height apart, wherever he stands.' } },
-              { text: { vi: 'Ít nhất 1,7 m, vì ảnh lớn bằng vật nên gương cũng phải lớn bằng người', en: 'At least 1.7 m, because the image is as big as the object so the mirror must be as big as the person' }, feedback: { vi: 'Ảnh cao 1,7 m thật, nhưng ảnh ở xa mắt gấp đôi khoảng cách từ mắt tới gương. Các tia vào mắt chỉ cần một mảnh gương bằng nửa chiều cao.', en: 'The image is 1.7 m tall, but it is twice as far from the eye as the mirror is. The rays reaching the eye only need a strip of mirror half that height.' } },
-              { text: { vi: 'Tuỳ, đứng càng xa thì gương càng nhỏ cũng đủ, vì ảnh bé đi khi lùi ra', en: 'It depends: the further away, the smaller the mirror can be, since the image shrinks as you step back' }, feedback: { vi: 'Lùi ra xa thì ảnh lùi theo, hai hiệu ứng bù nhau đúng hết. Con có thể thử bằng nhiệm vụ ở nhà, vì dấu băng dính trên gương không phải dời đi.', en: 'Step back and the image steps back too; the two effects cancel exactly. Try it with the mission at home: the tape marks on the mirror do not need moving.' } }
+              { text: { vi: 'Khoảng 0,85 m (nửa chiều cao), dù đứng gần hay đứng xa gương', en: 'About 0.85 m (half his height), whether standing near or far' }, correct: true, feedback: { vi: 'Tia từ chân tới mắt phản xạ ở điểm giữa chân và mắt; tia từ đỉnh đầu phản xạ ở điểm giữa đầu và mắt. Hai điểm đó cách nhau nửa chiều cao người, dù đứng ở đâu.', en: 'The ray from the feet to the eye reflects halfway between feet and eye; the ray from the head reflects halfway between head and eye. Those points are half his height apart, wherever he stands.' } },
+              { text: { vi: 'Ít nhất 1,7 m, vì ảnh qua gương cao bằng vật nên gương phải bằng người', en: 'At least 1.7 m, since the image equals the person so must the glass' }, feedback: { vi: 'Ảnh cao 1,7 m thật, nhưng ảnh ở xa mắt gấp đôi khoảng cách từ mắt tới gương. Các tia vào mắt chỉ cần một mảnh gương bằng nửa chiều cao.', en: 'The image is 1.7 m tall, but it is twice as far from the eye as the mirror is. The rays reaching the eye only need a strip of mirror half that height.' } },
+              { text: { vi: 'Tuỳ vị trí, càng lùi xa gương thì chỉ cần mảnh gương càng nhỏ cũng đủ', en: 'It depends: stepping further back lets a much smaller mirror show all' }, feedback: { vi: 'Lùi ra xa thì ảnh lùi theo, hai hiệu ứng bù nhau đúng hết. Con có thể thử bằng nhiệm vụ ở nhà, vì dấu băng dính trên gương không phải dời đi.', en: 'Step back and the image steps back too; the two effects cancel exactly. Try it with the mission at home: the tape marks on the mirror do not need moving.' } }
             ],
             explain: { vi: 'Nhờ góc tới bằng góc phản xạ, mỗi tia vào mắt chạm gương ở điểm "chính giữa". Kết quả là chỉ cần gương cao bằng nửa người.', en: 'Because the angles are equal, each ray to the eye lands on the mirror at the "halfway" point. Result: the mirror only needs to be half your height.' } },
 
           { id: 'a-ambulance', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Ở nhiều nước, chữ AMBULANCE (xe cứu thương) ở đầu xe được viết ngược như trong gương. Vì sao?', en: 'In many countries the word AMBULANCE on the front of the vehicle is written reversed, as in a mirror. Why?' },
             options: [
-              { text: { vi: 'Để người lái xe phía trước thấy chữ xuôi qua gương chiếu hậu và nhường đường', en: 'So drivers ahead see it the right way round in their rear-view mirror and make way' }, correct: true, feedback: { vi: 'Giống như áp tờ giấy còn ướt mực lên kính: chữ in sang bị ngược. Gương cũng đảo chiều trước – sau, nên chữ viết ngược trông thành xuôi trong gương.', en: 'It is like pressing a sheet of wet ink onto glass: the print comes out reversed. A mirror also reverses front and back, so reversed writing looks normal in the mirror.' } },
-              { text: { vi: 'Để chữ trông lạ mắt, dễ gây chú ý hơn trên đường, chứ không liên quan tới gương', en: 'Just to make the word look odd and catch attention on the road, nothing to do with mirrors' }, feedback: { vi: 'Nếu chỉ cần lạ mắt thì có nhiều cách khác. Chữ được viết ngược đúng kiểu ảnh trong gương vì người phía trước thường nhìn thấy xe phía sau qua gương chiếu hậu.', en: 'There are many other ways to stand out. It is reversed exactly like a mirror image because people ahead usually see vehicles behind them in a mirror.' } },
-              { text: { vi: 'Vì gương lộn ngược ảnh trên – dưới, nên phải viết lộn ngược để chữ thành đứng', en: 'Because a mirror turns images upside down, so the word is written flipped to come out upright' }, feedback: { vi: 'Gương phẳng không lộn ngược trên – dưới, vì đầu con vẫn ở trên trong ảnh. Thứ bị đảo là chiều trước – sau, theo hướng vuông góc với mặt gương.', en: 'A plane mirror does not flip top and bottom: your head is still on top in the image. What is reversed is front and back, along the direction at right angles to the mirror.' } }
+              { text: { vi: 'Để tài xế xe trước nhìn qua gương chiếu hậu thấy chữ xuôi và nhường đường', en: 'So drivers ahead read it normally in their rear-view mirror and give way' }, correct: true, feedback: { vi: 'Giống như áp tờ giấy còn ướt mực lên kính: chữ in sang bị ngược. Gương cũng đảo chiều trước – sau, nên chữ viết ngược trông thành xuôi trong gương.', en: 'It is like pressing a sheet of wet ink onto glass: the print comes out reversed. A mirror also reverses front and back, so reversed writing looks normal in the mirror.' } },
+              { text: { vi: 'Chỉ để dòng chữ trông khác lạ, dễ gây chú ý hơn trên đường phố chứ không vì gương', en: 'Just to make the lettering look unusual on the road, with nothing to do with mirrors' }, feedback: { vi: 'Nếu chỉ cần lạ mắt thì có nhiều cách khác. Chữ được viết ngược đúng kiểu ảnh trong gương vì người phía trước thường nhìn thấy xe phía sau qua gương chiếu hậu.', en: 'There are many other ways to stand out. It is reversed exactly like a mirror image because people ahead usually see vehicles behind them in a mirror.' } },
+              { text: { vi: 'Vì gương chiếu hậu lộn ngược trên dưới nên phải viết ngược để chữ đứng', en: 'Because mirrors flip top and bottom, so letters are flipped to stand' }, feedback: { vi: 'Gương phẳng không lộn ngược trên – dưới, vì đầu con vẫn ở trên trong ảnh. Thứ bị đảo là chiều trước – sau, theo hướng vuông góc với mặt gương.', en: 'A plane mirror does not flip top and bottom: your head is still on top in the image. What is reversed is front and back, along the direction at right angles to the mirror.' } }
             ],
             explain: { vi: 'Ta hay nói gương "đổi trái – phải", nhưng chính xác hơn là gương đảo trước – sau. Khi ta quay người lại để so sánh với ảnh, trái và phải mới có vẻ bị đổi.', en: 'People say a mirror "swaps left and right", but more exactly it reverses front and back. Left and right only seem swapped when we turn around in our heads to compare ourselves with the image.' } },
 
           { id: 'p7-ref-apply-corner-mirror', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Ở góc hành lang chữ L (vuông 90°), người ta đặt gương phẳng nghiêng đúng 45° để người đi tới thấy phía nhánh kia. Vì sao đặt nghiêng 45°?', en: 'At a 90° L-shaped hallway corner, a flat mirror is set at exactly 45° to both corridors so walkers can see around the bend. Why 45°?' },
+            prompt: { vi: 'Ở góc hành lang chữ L, người ta đặt một gương phẳng nghiêng 45° để thấy người đi tới từ nhánh bên kia. Vì sao chọn góc nghiêng 45°?', en: 'At the corner of an L-shaped hallway, a flat mirror is tilted at 45° so you can see people coming from the other corridor. Why choose 45°?' },
             figure: { svg: picCorner,
-              alt: { vi: 'Sơ đồ nhìn từ trên xuống góc hành lang chữ L: gương phẳng đặt nghiêng đúng 45° bẻ tia sáng đi ngang thành tia đi thẳng xuống, tạo góc 90°.', en: 'Top-down diagram of an L-shaped hallway corner: a flat mirror tilted at 45° reflects a horizontal ray straight down by 90°.' } },
+              alt: { vi: 'Sơ đồ hành lang chữ L nhìn từ trên xuống, ở góc có gương phẳng đặt nghiêng, một tia sáng đi tới gương rồi sang nhánh kia.', en: 'An L-shaped corridor from above with a tilted flat mirror at the corner; a light ray reaches the mirror and goes down the other corridor.' } },
             options: [
-              { text: { vi: 'Tia tới có góc tới 45° nên phản xạ 45°, bẻ góc đúng 90°', en: 'Rays hit at 45° incidence and reflect at 45°, turning exactly 90°' }, correct: true, feedback: { vi: "Tia sáng đi dọc nhánh này gặp gương nghiêng 45° có góc tới i = 45°, góc phản xạ i' = 45°, nên tia đổi hướng đúng 45° + 45° = 90° sang nhánh kia.", en: "A ray along one corridor hits the 45° mirror at i = 45° and reflects at i' = 45°, turning a total of 90° down the other corridor." } },
-              { text: { vi: 'Vì gương phẳng chỉ phản xạ ánh sáng khi đặt nghiêng đúng 45°', en: 'Because a flat mirror only reflects light when tilted at 45°' }, feedback: { vi: "Gương phẳng phản xạ ánh sáng ở mọi góc tới. Đặt 45° riêng cho góc vuông chữ L để tổng i + i' đúng bằng 90°.", en: "Flat mirrors reflect at any angle. Tilting at 45° is chosen specifically so i + i' = 90° matches the right-angle corner." } },
-              { text: { vi: 'Vì đặt nghiêng 45° giúp ánh sáng đi chậm lại ở khúc cua hẹp', en: 'Because a 45° tilt slows light down around the tight corner' }, feedback: { vi: 'Gương phẳng chỉ đổi hướng truyền tia sáng chứ không làm ánh sáng chậm lại; góc 45° giúp bẻ tia rẽ đúng góc vuông 90°.', en: 'A flat mirror redirects light without slowing it; 45° turns the beam by exactly 90°.' } }
+              { text: { vi: 'Góc tới và góc phản xạ đều 45° nên tia đổi hướng đúng 90°', en: 'Incidence and reflection are both 45°, so the ray turns 90°' }, correct: true, feedback: { vi: 'Tia sáng đi dọc một nhánh có góc tới i = 45°, góc phản xạ i\' = 45°, nên đổi hướng 45° + 45° = 90° sang nhánh kia.', en: 'A ray along one corridor hits the mirror at i = 45° and reflects at i\' = 45°, turning 45° + 45° = 90° into the other corridor.' } },
+              { text: { vi: 'Chỉ khi đặt nghiêng 45° thì gương phẳng mới phản xạ ánh sáng', en: 'A flat mirror reflects light only when it is tilted at 45°' }, feedback: { vi: 'Gương phẳng phản xạ ánh sáng ở mọi góc tới. Góc 45° được chọn cho hợp với góc vuông của hành lang.', en: 'A flat mirror reflects at any angle of incidence. 45° is chosen to suit the right-angled corner.' } },
+              { text: { vi: 'Khi đặt nghiêng 45° thì ảnh trong gương to hơn nên dễ nhìn', en: 'At a 45° tilt the image in the mirror is larger and clearer' }, feedback: { vi: 'Ảnh qua gương phẳng luôn lớn bằng vật, dù gương nghiêng góc nào.', en: 'The image in a flat mirror is always the same size as the object, whatever the tilt.' } }
             ],
-            explain: { vi: "Gương phẳng nghiêng 45° tạo góc tới i = 45° và góc phản xạ i' = 45°, bẻ hướng tia sáng đúng 90° (cùng nguyên lí kính tiềm vọng).", en: "A flat mirror tilted at 45° gives i = 45° and i' = 45°, turning the light beam by exactly 90° (just like a periscope)." } },
+            explain: { vi: 'Gương phẳng nghiêng 45° tạo góc tới i = 45° và góc phản xạ i\' = 45°, đổi hướng tia sáng đúng 90° (cùng nguyên lí kính tiềm vọng).', en: 'A flat mirror tilted at 45° gives i = 45° and i\' = 45°, turning the light ray by exactly 90° (just like a periscope).' } },
 
           { id: 'a-wet-road', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Ban đêm trời mưa, mặt đường phủ một lớp nước phẳng. Người lái xe thấy mặt đường trước mặt tối hẳn, vạch kẻ đường khó nhìn, còn đèn xe ngược chiều thì loá mắt hơn. Vì sao?', en: 'On a rainy night the road is covered by a flat film of water. Drivers find the road ahead looks dark, the lane markings are hard to see, and oncoming headlights dazzle more. Why?' },
+            prompt: { vi: 'Đêm mưa, mặt đường phủ một lớp nước phẳng. Người lái xe thấy đường phía trước tối hẳn, vạch kẻ khó nhìn, còn đèn xe ngược chiều thì loá mắt hơn. Vì sao?', en: 'On a rainy night a flat film of water covers the road. The road ahead looks dark, the lane markings are hard to see, and oncoming headlights dazzle more. Why?' },
             options: [
-              { text: { vi: 'Mặt đường ướt nhẵn như gương nên ánh đèn hắt về phía trước thay vì về mắt, còn đèn xe đối diện hắt thẳng vào mắt', en: 'The wet road is smooth like a mirror: headlight light bounces forward instead of back to the driver, while oncoming light bounces straight into the eye' }, correct: true, feedback: { vi: 'Đường khô gồ ghề nên khuếch tán, một phần ánh đèn quay về mắt người lái. Đường ướt phẳng thì phản xạ gương: tia đèn chiếu xiên xuống sẽ hắt xiên lên phía trước, không quay lại.', en: 'A dry road is bumpy, so it scatters light and some returns to the driver. A wet, flat road reflects like a mirror: a headlight ray slanting down bounces up and forward, not back.' } },
-              { text: { vi: 'Nước hút hết ánh sáng chiếu xuống nên đường tối; đèn xe ngược chiều loá vì mắt nhạy hơn khi trời mưa', en: 'Water swallows the light shining down so the road is dark; oncoming lights dazzle because eyes are more sensitive in rain' }, feedback: { vi: 'Nếu nước hút hết ánh sáng thì đèn xe đối diện đã không loá hơn. Ánh sáng không mất đi, nó bị hắt đi theo một hướng khác.', en: 'If water swallowed the light, oncoming headlights would not dazzle more. The light is not lost; it is bounced off in another direction.' } },
-              { text: { vi: 'Mưa làm đèn xe yếu đi nên đường tối hơn, còn đèn xe ngược chiều loá vì giọt mưa phóng to ánh sáng', en: 'Rain makes headlights weaker so the road is darker, while oncoming lights dazzle because raindrops magnify the glow' }, feedback: { vi: 'Đèn vẫn sáng như cũ. Thứ thay đổi là mặt đường: từ gồ ghề (khuếch tán) thành nhẵn (phản xạ gương).', en: 'The lamps are as bright as before. What changes is the road: from bumpy (diffuse) to smooth (specular).' } }
+              { text: { vi: 'Mặt đường ướt nhẵn phản xạ gương: đèn mình hắt đi trước, đèn đối diện hắt vào mắt', en: 'Wet asphalt acts like a mirror: your beams bounce ahead, oncoming ones hit your eyes' }, correct: true, feedback: { vi: 'Đường khô gồ ghề nên khuếch tán, một phần ánh đèn quay về mắt người lái. Đường ướt phẳng thì phản xạ gương: tia đèn chiếu xiên xuống sẽ hắt xiên lên phía trước, không quay lại.', en: 'A dry road is bumpy, so it scatters light and some returns to the driver. A wet, flat road reflects like a mirror: a headlight ray slanting down bounces up and forward, not back.' } },
+              { text: { vi: 'Lớp nước trên đường hút hết ánh sáng đèn xe, còn mắt người lái thì nhạy hơn khi trời mưa', en: 'Water on the road absorbs all headlight beams while drivers\' eyes grow far more sensitive' }, feedback: { vi: 'Nếu nước hút hết ánh sáng thì đèn xe đối diện đã không loá hơn. Ánh sáng không mất đi, nó bị hắt đi theo một hướng khác.', en: 'If water swallowed the light, oncoming headlights would not dazzle more. The light is not lost; it is bounced off in another direction.' } },
+              { text: { vi: 'Hạt mưa làm đèn xe mình yếu đi và phóng to ánh sáng đèn xe đi ngược chiều', en: 'Rain weakens your headlights while raindrops magnify oncoming headlight glare' }, feedback: { vi: 'Đèn vẫn sáng như cũ. Thứ thay đổi là mặt đường: từ gồ ghề (khuếch tán) thành nhẵn (phản xạ gương).', en: 'The lamps are as bright as before. What changes is the road: from bumpy (diffuse) to smooth (specular).' } }
             ],
             explain: { vi: 'Cùng một định luật phản xạ, nhưng bề mặt nhẵn hay gồ ghề quyết định ánh sáng đi về đâu. Vì thế đêm mưa phải đi chậm và cẩn thận hơn.', en: 'The same law of reflection, but whether the surface is smooth or bumpy decides where the light goes. That is why you must drive slower and more carefully on rainy nights.' } }
         ],
@@ -618,7 +584,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"104\" cy=\"40\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><rect x=\"80\" y=\"114\" width=\"48\" height=\"58\" rx=\"6\" fill=\"#60a5fa\" stroke=\"#1e40af\" stroke-width=\"2\"/><line x1=\"40\" y1=\"172\" x2=\"176\" y2=\"172\" stroke=\"#92400e\" stroke-width=\"4\"/><ellipse cx=\"316\" cy=\"126\" rx=\"28\" ry=\"16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"308\" cy=\"126\" r=\"8\" fill=\"#1e293b\"/><line x1=\"282\" y1=\"126\" x2=\"146\" y2=\"133.6\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"138,134 145.8,130 146.2,137.2\" fill=\"#ea580c\"/><circle cx=\"212\" cy=\"88\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"212\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Cốc dưới đèn sáng, mắt Tuấn có mũi tên ngược từ mắt tới cốc kèm dấu hỏi.",
-    "en": "Cup under a lit bulb with an arrow drawn backward from Tuan eye to the cup and ?."
+    "en": "A cup under a lit bulb, with an arrow drawn from Tuan's eye to the cup and a question mark."
    }
   },
   "p-surface": {
@@ -629,17 +595,24 @@
    }
   },
   "p-turn": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"60\" y1=\"176\" x2=\"340\" y2=\"176\" stroke=\"#334155\" stroke-width=\"4\"/><line x1=\"200\" y1=\"176\" x2=\"200\" y2=\"34\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"140\" y1=\"72\" x2=\"200\" y2=\"176\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"123\" y1=\"84\" x2=\"200\" y2=\"176\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><path d=\"M150,86 A95,95 0 0,0 136,96\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"108\" y=\"80\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+10°</text><text x=\"180\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">30°</text><line x1=\"200\" y1=\"176\" x2=\"262\" y2=\"96\" stroke=\"#16a34a\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Góc mới: ?</text><text class=\"en\" x=\"330\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" fill=\"#166534\">New angle: ?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"60\" y1=\"176\" x2=\"340\" y2=\"176\" stroke=\"#334155\" stroke-width=\"4\"/><line x1=\"200\" y1=\"176\" x2=\"200\" y2=\"34\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"140\" y1=\"72\" x2=\"200\" y2=\"176\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"123\" y1=\"84\" x2=\"200\" y2=\"176\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><path d=\"M150,86 A95,95 0 0,0 136,96\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"108\" y=\"80\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+10°</text><text x=\"180\" y=\"106\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">30°</text><line x1=\"200\" y1=\"176\" x2=\"264.3\" y2=\"99.4\" stroke=\"#16a34a\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Góc mới: ?</text><text class=\"en\" x=\"328\" y=\"120\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">New angle: ?</text></g></svg>",
    "alt": {
     "vi": "Tia tới góc 30 độ xoay tăng thêm 10 độ kèm dấu hỏi góc giữa hai tia.",
     "en": "Incident ray at 30° incidence rotated by +10° with ? for the angle between incident and reflected rays."
    }
   },
-  "p-step": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"24\" x2=\"200\" y2=\"184\" stroke=\"#0284c7\" stroke-width=\"5\"/><line x1=\"24\" y1=\"184\" x2=\"376\" y2=\"184\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"106\" r=\"14\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"80\" y1=\"120\" x2=\"80\" y2=\"160\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"160\" x2=\"68\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"4\"/><line x1=\"80\" y1=\"160\" x2=\"92\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"4\"/><line x1=\"80\" y1=\"68\" x2=\"124\" y2=\"68\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"130,68 122,72 122,64\" fill=\"#ea580c\"/><text x=\"104\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+0,5 m</text><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ban đầu: 2 m</text><text class=\"en en-swap\" x=\"96\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">At first: 2 m</text></g><circle cx=\"320\" cy=\"106\" r=\"14\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/><line x1=\"320\" y1=\"120\" x2=\"320\" y2=\"160\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Khoảng cách ảnh: ? m</text><text class=\"en en-swap\" x=\"296\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Image distance: ? m</text></g></svg>",
+  "p-straight": {
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"84\" y=\"26\" width=\"232\" height=\"8\" fill=\"#cbd5e1\"/><line x1=\"92\" y1=\"28\" x2=\"100\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"106\" y1=\"28\" x2=\"114\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"120\" y1=\"28\" x2=\"128\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"134\" y1=\"28\" x2=\"142\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"148\" y1=\"28\" x2=\"156\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"162\" y1=\"28\" x2=\"170\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"176\" y1=\"28\" x2=\"184\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"190\" y1=\"28\" x2=\"198\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"204\" y1=\"28\" x2=\"212\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"218\" y1=\"28\" x2=\"226\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"232\" y1=\"28\" x2=\"240\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"246\" y1=\"28\" x2=\"254\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"260\" y1=\"28\" x2=\"268\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"274\" y1=\"28\" x2=\"282\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"288\" y1=\"28\" x2=\"296\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"302\" y1=\"28\" x2=\"310\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"84\" y1=\"34\" x2=\"316\" y2=\"34\" stroke=\"#0f172a\" stroke-width=\"4\"/><line x1=\"86\" y1=\"148\" x2=\"193.6\" y2=\"40.4\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"200,34 196.8,44.9 189.1,37.2\" fill=\"#dc2626\"/><rect x=\"68\" y=\"146\" width=\"26\" height=\"12\" rx=\"3\" fill=\"#1e293b\" transform=\"rotate(-45 81 152)\"/><ellipse cx=\"66\" cy=\"176\" rx=\"24\" ry=\"12\" fill=\"#60a5fa\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"66\" cy=\"176\" r=\"10\" fill=\"#fcd9b6\" stroke=\"#9a3412\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"130\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"138\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text x=\"66\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">An</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"354\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Gương</text><text class=\"en\" x=\"354\" y=\"81\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Mirror</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"290\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Bình đứng ở đâu?</text><text class=\"en\" x=\"290\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Where is Binh?</text></g></svg>",
    "alt": {
-    "vi": "Học sinh đứng cách gương phẳng 2 m bước lại gần 0,5 m, bên phải là bóng ảnh đối xứng.",
-    "en": "Student standing 2 m from a flat mirror steps 0.5 m closer, with symmetric image and ? m."
+    "vi": "Hình nhìn từ trên xuống: gương treo tường, An ở bên trái chiếu tia đèn pin xiên vào giữa gương, dấu hỏi về chỗ Bình đứng.",
+    "en": "Seen from above: a wall mirror, An on the left shining a flashlight ray slantwise at its middle, and a question mark for where Binh stands."
+   }
+  },
+  "p-step": {
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"24\" x2=\"200\" y2=\"178\" stroke=\"#0284c7\" stroke-width=\"5\"/><line x1=\"24\" y1=\"178\" x2=\"376\" y2=\"178\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"100\" r=\"14\" fill=\"#fde68a\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"80\" y1=\"114\" x2=\"80\" y2=\"154\" stroke=\"#2563eb\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M68,176 L80,154 L92,176\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\"/><circle cx=\"320\" cy=\"100\" r=\"14\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/><line x1=\"320\" y1=\"114\" x2=\"320\" y2=\"154\" stroke=\"#94a3b8\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M308,176 L320,154 L332,176\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"4\"/><line x1=\"100\" y1=\"80\" x2=\"136\" y2=\"80\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"144,80 134,85 134,75\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"104\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">bước 0,6 m</text><text class=\"en\" x=\"104\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">step 0.6 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Ban đầu: 2,5 m</text><text class=\"en\" x=\"96\" y=\"223\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">At first: 2.5 m</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">Tới ảnh: ? m</text><text class=\"en\" x=\"300\" y=\"223\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">To image: ? m</text></g></svg>",
+   "alt": {
+    "vi": "Một bạn đứng cách gương phẳng 2,5 m, bước lại gần 0,6 m; sau gương là ảnh vẽ nét nhạt, khoảng cách tới ảnh ghi dấu hỏi.",
+    "en": "A student 2.5 m from a flat mirror steps 0.6 m closer; a pale image stands behind the mirror, its distance marked with a question mark."
    }
   }
  },
@@ -652,7 +625,7 @@
    }
   },
   "diffuse": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"26\" y1=\"138\" x2=\"174\" y2=\"138\" stroke=\"#0284c7\" stroke-width=\"4\"/><line x1=\"36\" y1=\"74\" x2=\"68.9\" y2=\"128.9\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"72,134 66.6,130.2 71.2,127.5\" fill=\"#eab308\"/><line x1=\"72\" y1=\"134\" x2=\"104.9\" y2=\"79.1\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"108,74 107.2,80.5 102.6,77.8\" fill=\"#ea580c\"/><line x1=\"86\" y1=\"74\" x2=\"118.9\" y2=\"128.9\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"122,134 116.6,130.2 121.2,127.5\" fill=\"#eab308\"/><line x1=\"122\" y1=\"134\" x2=\"154.9\" y2=\"79.1\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"158,74 157.2,80.5 152.6,77.8\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Phản xạ gương</text><text class=\"en\" x=\"100\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Specular</text></g><polyline points=\"226,138 244,128 264,142 288,126 312,140 338,128 368,138\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"4\"/><line x1=\"242\" y1=\"72\" x2=\"263.8\" y2=\"128.4\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"266,134 261.3,129.4 266.4,127.4\" fill=\"#eab308\"/><line x1=\"266\" y1=\"134\" x2=\"242.7\" y2=\"87.4\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"240,82 245.1,86.2 240.3,88.6\" fill=\"#ea580c\"/><line x1=\"292\" y1=\"72\" x2=\"312\" y2=\"128.3\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"314,134 309.4,129.2 314.5,127.4\" fill=\"#eab308\"/><line x1=\"314\" y1=\"134\" x2=\"361.2\" y2=\"97.7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"366,94 362.9,99.8 359.6,95.5\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Khuếch tán</text><text class=\"en\" x=\"300\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Diffuse</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 226\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"226\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"210\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"26\" y1=\"138\" x2=\"174\" y2=\"138\" stroke=\"#0284c7\" stroke-width=\"4\"/><line x1=\"36\" y1=\"74\" x2=\"68.9\" y2=\"128.9\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"72,134 66.6,130.2 71.2,127.5\" fill=\"#eab308\"/><line x1=\"72\" y1=\"134\" x2=\"104.9\" y2=\"79.1\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"108,74 107.2,80.5 102.6,77.8\" fill=\"#ea580c\"/><line x1=\"86\" y1=\"74\" x2=\"118.9\" y2=\"128.9\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"122,134 116.6,130.2 121.2,127.5\" fill=\"#eab308\"/><line x1=\"122\" y1=\"134\" x2=\"154.9\" y2=\"79.1\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"158,74 157.2,80.5 152.6,77.8\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Phản xạ gương</text><text class=\"en\" x=\"100\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Specular</text></g><polyline points=\"226,138 244,128 264,142 288,126 312,140 338,128 368,138\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"4\"/><line x1=\"242\" y1=\"72\" x2=\"263.8\" y2=\"128.4\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"266,134 261.3,129.4 266.4,127.4\" fill=\"#eab308\"/><line x1=\"266\" y1=\"134\" x2=\"242.7\" y2=\"87.4\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"240,82 245.1,86.2 240.3,88.6\" fill=\"#ea580c\"/><line x1=\"292\" y1=\"72\" x2=\"312\" y2=\"128.3\" stroke=\"#eab308\" stroke-width=\"2.5\"/><polygon points=\"314,134 309.4,129.2 314.5,127.4\" fill=\"#eab308\"/><line x1=\"314\" y1=\"134\" x2=\"361.2\" y2=\"97.7\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"366,94 362.9,99.8 359.6,95.5\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Khuếch tán</text><text class=\"en\" x=\"300\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Diffuse</text></g></svg>",
    "alt": {
     "vi": "Trái: phản xạ gương hắt tia song song; phải: phản xạ khuếch tán hắt nhiều hướng.",
     "en": "Left: specular reflection keeps rays parallel; right: diffuse reflection scatters rays in many directions."
@@ -736,7 +709,7 @@
       },
       "bucket": "b1",
       "feedback": {
-       "vi": "Gương chiếu hậu rất phẳng và nhẵn bóng, cho phản xạ gương tạo ảnh rõ nét.",
+       "vi": "Mặt gương chiếu hậu nhẵn bóng nên phản xạ gương, cho ảnh rõ nét.",
        "en": "A smooth side mirror gives specular reflection and a clear rear image."
       }
      },
@@ -765,36 +738,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Trên đầu nhiều xe cứu thương, chữ AMBULANCE được viết ngược trái – phải. Nhờ tính chất nào của ảnh qua gương phẳng mà tài xế xe đi trước lại đọc được chữ xuôi bình thường?",
-   "en": "On the front of many ambulances, AMBULANCE is printed backwards left-to-right. Which property of a plane-mirror image lets drivers ahead read it normally?"
+   "vi": "Mèo con thấy một “bạn mèo” trong gương, chạy vòng ra sau gương thì không thấy gì. Vì sao nó thấy như có bạn ở sau gương, mà ở đó lại không có?",
+   "en": "A kitten sees “another kitten” in a mirror, runs round behind it and finds nothing. Why does there seem to be a kitten behind the mirror, and why is nothing there?"
   },
   "points": [
    {
-    "vi": "Ảnh qua gương phẳng luôn đối xứng với vật qua mặt gương (đảo ngược trái – phải).",
-    "en": "A plane mirror forms an image symmetrical across the mirror, flipping left and right."
+    "vi": "Ánh sáng từ mèo con tới gương rồi phản xạ vào mắt nó.",
+    "en": "Light from the kitten goes to the mirror and reflects into its eyes."
    },
    {
-    "vi": "Chữ viết ngược sẵn trên đầu xe khi soi qua gương chiếu hậu sẽ đảo ngược thêm lần nữa.",
-    "en": "Printing the letters backwards means the rear-view mirror flips them a second time."
+    "vi": "Tia phản xạ như đi ra từ sau gương, nên ảnh ở đó, bằng mèo và cách gương bằng mèo.",
+    "en": "The rays seem to come from behind the mirror, so the image is there: same size and distance."
    },
    {
-    "vi": "Hai lần đảo trái – phải làm chữ hiện đúng chiều xuôi để tài xế đọc ngay.",
-    "en": "Flipping left-to-right twice restores normal text so drivers recognise it fast and give way."
+    "vi": "Đó là ảnh ảo, không có ánh sáng thật nào đi ra sau gương.",
+    "en": "It is a virtual image; no real light goes behind the mirror."
    }
   ],
   "model": {
-   "vi": "Ảnh qua gương phẳng luôn đối xứng với vật qua mặt gương nên bị đảo ngược chiều trái – phải. Khi chữ AMBULANCE viết ngược sẵn ở đầu xe, hình ảnh trong gương chiếu hậu sẽ đảo ngược thêm một lần nữa thành chữ xuôi, giúp tài xế xe trước đọc ngay và nhường đường kịp thời.",
-   "en": "A plane mirror reverses left and right because the image is symmetrical to the object. Printing AMBULANCE backwards lets the rear-view mirror flip it back to normal, so drivers ahead recognise it instantly and give way."
+   "vi": "Ánh sáng từ mèo con tới gương và phản xạ lại vào mắt nó. Các tia ấy như đi thẳng từ phía sau gương tới, nên mèo con thấy một con mèo bằng mình, ở sau gương và cách gương đúng bằng mình. Nhưng đó là ảnh ảo: ánh sáng không đi ra sau gương, nên ở đó không có gì.",
+   "en": "Light from the kitten reaches the mirror and reflects into its eyes. The rays seem to come straight from behind the mirror, so it sees a kitten of its own size, as far behind the mirror as it is in front. But that image is virtual: no light goes behind the mirror, so nothing is there."
   },
   "explain": {
-   "vi": "Ảnh qua gương phẳng đối xứng với vật qua mặt gương nên chiều trái – phải của ảnh ngược với vật.",
-   "en": "A plane-mirror image is symmetrical to the object, reversing left and right."
+   "vi": "Ảnh qua gương phẳng là ảnh ảo, bằng vật, cách gương bằng vật.",
+   "en": "A plane mirror's image is virtual, the same size as the object and equally far from the mirror."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"54\" width=\"158\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"34\" width=\"46\" height=\"18\" rx=\"6\" fill=\"#ef4444\"/><rect x=\"34\" y=\"68\" width=\"134\" height=\"44\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><text transform=\"translate(202,0) scale(-1,1)\" x=\"101\" y=\"142\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">AMBULANCE</text><g class=\"bi-svg\"><text class=\"vi\" x=\"101\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đầu xe cứu thương</text><text class=\"en\" x=\"101\" y=\"201\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Ambulance front</text></g><line x1=\"186\" y1=\"108\" x2=\"216\" y2=\"108\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"222,108 214,112 214,104\" fill=\"#2563eb\"/><rect x=\"228\" y=\"68\" width=\"154\" height=\"76\" rx=\"14\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"3\"/><text x=\"305\" y=\"113\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#dc2626\">AMBULANCE</text><g class=\"bi-svg\"><text class=\"vi\" x=\"305\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Trong gương xe</text><text class=\"en\" x=\"305\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">In rear-view mirror</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"16\" y1=\"180\" x2=\"384\" y2=\"180\" stroke=\"#94a3b8\" stroke-width=\"3\"/><path d=\"M58,150 Q28,140 34,108\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"9\" stroke-linecap=\"round\"/><ellipse cx=\"88\" cy=\"138\" rx=\"36\" ry=\"38\" fill=\"#fdba74\" stroke=\"#9a3412\" stroke-width=\"2.5\"/><path d=\"M92,72 L88,42 L108,58 M126,56 L142,40 L144,70\" fill=\"#fdba74\" stroke=\"#9a3412\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"118\" cy=\"84\" r=\"30\" fill=\"#fdba74\" stroke=\"#9a3412\" stroke-width=\"2.5\"/><circle cx=\"116\" cy=\"80\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"136\" cy=\"80\" r=\"4\" fill=\"#0f172a\"/><path d=\"M127,90 l4,5 l4,-5 Z\" fill=\"#9a3412\"/><path d=\"M106,92 L90,88 M106,97 L90,100 M144,94 L160,90 M144,99 L160,102\" stroke=\"#9a3412\" stroke-width=\"2\"/><ellipse cx=\"74\" cy=\"172\" rx=\"16\" ry=\"7\" fill=\"#fed7aa\" stroke=\"#9a3412\" stroke-width=\"2\"/><ellipse cx=\"108\" cy=\"172\" rx=\"16\" ry=\"7\" fill=\"#fed7aa\" stroke=\"#9a3412\" stroke-width=\"2\"/><rect x=\"232\" y=\"30\" width=\"8\" height=\"150\" fill=\"#cbd5e1\"/><line x1=\"240\" y1=\"40\" x2=\"250\" y2=\"32\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"54\" x2=\"250\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"68\" x2=\"250\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"82\" x2=\"250\" y2=\"74\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"96\" x2=\"250\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"110\" x2=\"250\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"124\" x2=\"250\" y2=\"116\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"138\" x2=\"250\" y2=\"130\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"152\" x2=\"250\" y2=\"144\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"166\" x2=\"250\" y2=\"158\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"232\" y1=\"30\" x2=\"232\" y2=\"180\" stroke=\"#0f172a\" stroke-width=\"4\"/><circle cx=\"318\" cy=\"104\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"318\" y=\"112\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"204\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Mèo con</text><text class=\"en\" x=\"96\" y=\"225\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Kitten</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"232\" y=\"204\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Gương</text><text class=\"en\" x=\"232\" y=\"225\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Mirror</text></g></svg>",
    "alt": {
-    "vi": "Xe cứu thương có chữ viết ngược chiếu vào gương chiếu hậu hiện thành AMBULANCE xuôi.",
-    "en": "Ambulance with reversed lettering reflected in a rear-view mirror as normal AMBULANCE."
+    "vi": "Mèo con ngồi trước một chiếc gương đứng, phía sau gương có dấu hỏi.",
+    "en": "A kitten sitting in front of an upright mirror, with a question mark behind it."
    }
   }
  }
@@ -825,8 +798,8 @@
   "img": "student-standing-tall-mirror",
   "h": 225,
   "alt": {
-   "vi": "Một bạn nữ học sinh đứng thẳng cách chiếc gương phẳng chữ nhật cao một khoảng trong căn phòng sáng.",
-   "en": "A Vietnamese middle school girl in a uniform standing upright in front of a tall rectangular flat mirror in a bright room."
+   "vi": "Một bạn nữ đứng quay mặt vào chiếc gương cao.",
+   "en": "A girl standing facing a tall mirror."
   }
  },
  {
@@ -834,8 +807,8 @@
   "img": "rainy-night-wet-road",
   "h": 225,
   "alt": {
-   "vi": "Mặt đường nhựa ướt phẳng vào ban đêm trời mưa, ánh đèn pha xe đi ngược chiều hắt bóng loáng dài trên mặt đường.",
-   "en": "A dark asphalt street covered with a smooth wet water film at night with oncoming car headlights reflecting brightly across the road."
+   "vi": "Ban đêm, một chiếc ô tô bật đèn pha đi trên con đường tối, ánh đèn hắt xuống mặt đường.",
+   "en": "At night, a car with its headlights on drives along a dark road, the light falling on the road surface."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

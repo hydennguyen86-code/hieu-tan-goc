@@ -44,6 +44,11 @@
     return hm.h + ':' + (hm.m < 10 ? '0' : '') + hm.m;
   }
 
+  // Vietnamese money with a space every three digits, as in the lesson: 60 000
+  function fmtMoney(n) {
+    return String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
+  }
+
   function check(task, answer) {
     if (task === 'check-arrive') return answer === '8:15';
     if (task === 'check-lunch') return answer === 'closed';
@@ -95,7 +100,7 @@
         svg.appendChild(S.el('line', { x1: cx, y1: cy, x2: cx + (r - 10) * Math.cos(mAng), y2: cy + (r - 10) * Math.sin(mAng), stroke: color, 'stroke-width': 2.8, 'stroke-linecap': 'round' }));
         svg.appendChild(S.el('circle', { cx: cx, cy: cy, r: 3.2, fill: '#1e293b' }));
       }
-      svg.appendChild(S.biText(cx, cy + r + 20, { vi: labelVi, en: labelEn }, { size: 22, weight: 800, fill: color }));
+      svg.appendChild(S.biText(cx, cy + r + 27, { vi: labelVi, en: labelEn }, { size: 22, gap: 25, weight: 800, fill: color }));
     }
 
     function render() {
@@ -136,23 +141,22 @@
       });
 
       ui.clear(stage);
-      // Moved price box down to y=180 (viewBox height 238) so EN clock label at y~164 never overlaps it
-      var svg = S.el('svg', { viewBox: '0 0 380 238', width: '100%' });
-      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 372, height: 230, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      drawClock(svg, 95, 74, 46, slot.h, slot.m, 'Đi ' + slot.key, 'Leave ' + slot.key, '#1d4ed8', false);
-      svg.appendChild(S.biText(190, 66, { vi: '+45 phút', en: '+45 min' }, { size: 22, weight: 800, fill: '#c2410c' }));
-      svg.appendChild(S.el('line', { x1: 152, y1: 100, x2: 224, y2: 100, stroke: '#c2410c', 'stroke-width': 3 }));
-      svg.appendChild(S.el('polygon', { points: '222,94 234,100 222,106', fill: '#c2410c' }));
-      drawClock(svg, 285, 74, 46, arr.h, arr.m, canShowArrive ? 'Đến ' + fmtHM(arr) : 'Đến ?', canShowArrive ? 'Arrive ' + fmtHM(arr) : 'Arrive ?', '#15803d', !canShowArrive);
+      var svg = S.el('svg', { viewBox: '0 0 380 250', width: '100%', role: 'img', 'aria-label': 'Đồng hồ giờ đi và giờ đến / Clocks for leaving and arriving' });
+      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 372, height: 242, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      drawClock(svg, 76, 66, 46, slot.h, slot.m, 'Đi ' + slot.key, 'Leave ' + slot.key, '#1d4ed8', false);
+      svg.appendChild(S.biText(190, 52, { vi: '+45 phút', en: '+45 min' }, { size: 22, gap: 25, weight: 800, fill: '#c2410c' }));
+      svg.appendChild(S.el('line', { x1: 140, y1: 94, x2: 230, y2: 94, stroke: '#c2410c', 'stroke-width': 3 }));
+      svg.appendChild(S.el('polygon', { points: '228,87 242,94 228,101', fill: '#c2410c' }));
+      drawClock(svg, 304, 66, 46, arr.h, arr.m, canShowArrive ? 'Đến ' + fmtHM(arr) : 'Đến ?', canShowArrive ? 'Arrive ' + fmtHM(arr) : 'Arrive ?', '#15803d', !canShowArrive);
 
-      svg.appendChild(S.el('rect', { x: 12, y: 180, width: 356, height: 48, rx: 8, fill: '#fef3c7', stroke: '#d97706', 'stroke-width': 1.8 }));
-      svg.appendChild(S.biText(190, 198, { vi: 'Lớn: 30 000 đ · Em: 15 000 đ', en: 'Adult: 30,000 · Child: 15,000' }, { size: 22, weight: 800, fill: '#92400e' }));
+      svg.appendChild(S.el('rect', { x: 12, y: 184, width: 356, height: 54, rx: 8, fill: '#fef3c7', stroke: '#d97706', 'stroke-width': 1.8 }));
+      svg.appendChild(S.biText(190, 206, { vi: 'Lớn: 30 000 đ · Em: 15 000 đ', en: 'Adult: 30,000 · Child: 15,000' }, { size: 22, gap: 25, weight: 800, fill: '#92400e' }));
       stage.appendChild(svg);
 
       ui.clear(readout);
       var arrVi = canShowArrive ? (fmtHM(arr) + (open ? ' (đang mở cửa)' : ' (đang nghỉ trưa)')) : '? giờ ? phút';
       var arrEn = canShowArrive ? (fmtHM(arr) + (open ? ' (open)' : ' (lunch break)')) : '? h ? min';
-      var costVi = canShowCost ? (cost.toLocaleString('vi-VN') + ' đồng') : '? đồng';
+      var costVi = canShowCost ? (fmtMoney(cost) + ' đồng') : '? đồng';
       var costEn = canShowCost ? (cost.toLocaleString('en-US') + ' VND') : '? VND';
       readout.appendChild(ui.bi({
         vi: 'Giờ đến: ' + arrVi + ' · Tổng tiền vé (' + grp.vi + '): ' + costVi,
@@ -255,6 +259,7 @@
     arrive: arrive,
     isOpen: isOpen,
     ticketTotal: ticketTotal,
+    fmtMoney: fmtMoney,
     check: check
   };
 

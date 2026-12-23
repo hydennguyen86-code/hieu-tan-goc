@@ -1,11 +1,11 @@
 /* s3-baby-teeth — Răng sữa và răng vĩnh viễn
  * Liên môn: TNXH 3 (Cơ quan tiêu hoá) × Toán 3 (Nhân chia bảng 4, một phần tư 1/4, đối xứng).
  * Luật 43 Lớp 3: Không dùng %, số thập phân, phân số ngoài 1/2..1/9, không dùng >=, <=.
- * Luật 21 & 76: Mọi KL.svg.t trong hình dùng size >= 18.
+ * Luật 91 Lớp 3: viewBox width <= 400, chữ Việt >= 22, chữ Anh >= 18 (riêng hình Why chữ Anh 21 để đạt Luật 77).
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
   var INK = '#1e293b', PAPER = '#f8fafc', TEAL = '#0f766e', BLUE = '#2563eb', AMBER = '#b45309', SLATE = '#475569';
 
   function q(vi, en) { return { vi: vi, en: en }; }
@@ -14,107 +14,150 @@
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
       '<rect width="' + w + '" height="' + h + '" rx="14" fill="' + (bg || PAPER) + '"/>' + body + '</svg>';
   }
+  /* Explicit bilingual SVG text: VI >= 22, EN >= 18 (or enSize override >= 21 for Rule 77 Why figures) */
+  function BI(x, y, vi, en, opts) {
+    var o = opts || {};
+    var vs = Math.max(22, o.size || 22);
+    var es = Math.max(18, o.enSize || (vs - 4));
+    var a = o.anchor || 'middle';
+    var w = o.weight || 800;
+    var c = o.fill || INK;
+    var dy = o.dy || Math.round(vs * 1.14);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="' + vs + '" font-weight="' + w + '" fill="' + c + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + dy) + '" text-anchor="' + a + '" font-size="' + es + '" font-weight="700" fill="' + c + '">' + en + '</text>' +
+      '</g>';
+  }
 
-  /* Hook: 1 góc hàm 5 răng sữa + răng hàm mới mọc phía sau lúc khoảng 6 tuổi */
+  /* ---- Drawing kit: teeth. One corner from the front to the back: 2 front teeth, 1 canine, then back teeth. ---- */
+  var BABY = { fill: '#fffdf2', line: TEAL }, GROWN = { fill: '#dbeafe', line: BLUE };
+  function n1(v) { return Math.round(v * 10) / 10; }
+  function num(x, y, text, fill, size) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 24) + '" font-weight="800" fill="' + (fill || INK) + '">' + text + '</text>';
+  }
+  /* A tooth seen from the side, standing on the gum line y (up = into the mouth) */
+  function sideTooth(x, y, w, h, i, look) {
+    var top = i < 2 ? 'Q' + n1(x + 1) + ' ' + n1(y - h) + ' ' + n1(x + w / 2) + ' ' + n1(y - h) + ' Q' + n1(x + w - 1) + ' ' + n1(y - h) + ' ' + n1(x + w - 1) + ' ' + n1(y - h * 0.8)
+      : i === 2 ? 'Q' + n1(x + w * 0.2) + ' ' + n1(y - h * 0.9) + ' ' + n1(x + w / 2) + ' ' + n1(y - h * 1.08) + ' Q' + n1(x + w * 0.8) + ' ' + n1(y - h * 0.9) + ' ' + n1(x + w - 1) + ' ' + n1(y - h * 0.7)
+        : 'Q' + n1(x + w * 0.22) + ' ' + n1(y - h * 1.12) + ' ' + n1(x + w / 2) + ' ' + n1(y - h * 0.84) + ' Q' + n1(x + w * 0.78) + ' ' + n1(y - h * 1.12) + ' ' + n1(x + w - 1) + ' ' + n1(y - h * 0.75);
+    return '<path data-tooth="' + i + '" d="M' + n1(x + w * 0.14) + ' ' + n1(y + 6) + ' Q' + n1(x - 1) + ' ' + n1(y - h * 0.5) + ' ' + n1(x + 1) + ' ' + n1(y - h * (i === 2 ? 0.7 : i > 2 ? 0.75 : 0.8)) + ' ' + top +
+      ' Q' + n1(x + w + 1) + ' ' + n1(y - h * 0.5) + ' ' + n1(x + w * 0.86) + ' ' + n1(y + 6) + ' Z" fill="' + look.fill + '" stroke="' + look.line + '" stroke-width="2.2" stroke-linejoin="round"/>';
+  }
+  function gum(x, y, w, h) {
+    return '<path d="M' + x + ' ' + (y + 4) + ' Q' + (x + w / 2) + ' ' + (y - 6) + ' ' + (x + w) + ' ' + (y + 4) + ' L' + (x + w) + ' ' + (y + h - 10) + ' Q' + (x + w / 2) + ' ' + (y + h + 4) + ' ' + x + ' ' + (y + h - 10) + ' Z" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>';
+  }
+  /* k teeth of one corner in a row, on their gum; u = size unit */
+  function row(x, y, u, k, look) {
+    var W = [0.8, 0.8, 0.85, 1.1, 1.2, 1.25, 1.25, 1.2], s = '', cx = x;
+    for (var i = 0; i < k; i++) { s += sideTooth(cx, y, W[i] * u - 2, u * (i < 3 ? 1.25 : 1.1), i, look); cx += W[i] * u; }
+    return { svg: s, end: cx };
+  }
+  /* An open mouth seen from the front. perCorner teeth in each of the 4 corners; corner 0 upper left, 1 upper right, 2 lower left, 3 lower right.
+   * o.looks[corner] = colours; o.gone[corner] = [tooth numbers drawn as a dashed gap]. */
+  function mouth(cx, cy, rx, ry, perCorner, o) {
+    o = o || {};
+    var P = [], len = 0, i, s, t, d = 0.1 * ry;
+    for (i = 0; i <= 200; i++) {   // quarter arc from the front (top) to the side
+      t = i / 200 * Math.PI * 0.47;
+      P.push([Math.sin(t) * rx, Math.cos(t) * ry]);
+      if (i) len += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    }
+    var step = len / perCorner, spot = [], run = 0, next = step / 2;
+    for (i = 1; i <= 200 && spot.length < perCorner; i++) {
+      run += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+      if (run >= next) { spot.push([P[i][0], P[i][1], Math.atan2(P[i][0] / rx * ry, P[i][1] / ry * rx)]); next += step; }
+    }
+    var h = o.h || Math.min(step * 1.25, rx * 0.3), pad = h * 0.5 + 10;
+    s = '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + n1(rx + pad + 5) + '" ry="' + n1(ry + d + pad + 5) + '" fill="#f87171"/>' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + n1(rx + pad - 3) + '" ry="' + n1(ry + d + pad - 3) + '" fill="#fecdd3"/>' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + n1(rx - h * 0.3) + '" ry="' + n1(ry + d - h * 0.3) + '" fill="' + (o.inside || '#881337') + '"/>' +
+      (o.tongue === false ? '' : '<ellipse cx="' + cx + '" cy="' + n1(cy + ry * 0.36) + '" rx="' + n1(rx * 0.42) + '" ry="' + n1(ry * 0.34) + '" fill="#fb7185"/>');
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c, q) {
+      var look = (o.looks && o.looks[q]) || BABY;
+      spot.forEach(function (p, i) {
+        var w = step - 2.4, gone = o.gone && o.gone[q] && o.gone[q].indexOf(i) >= 0;
+        var deg = p[2] * 180 / Math.PI * c[0] * -c[1];
+        s += '<path data-corner="' + q + '" data-gone="' + (gone ? 1 : 0) + '" transform="translate(' + n1(cx + c[0] * p[0]) + ' ' + n1(cy + c[1] * (p[1] + d)) + ') rotate(' + n1(deg) + ')" d="M' + n1(-w / 2) + ' ' + n1(-h * 0.2) +
+          ' Q' + n1(-w / 2) + ' ' + n1(-h / 2) + ' 0 ' + n1(-h / 2) + ' Q' + n1(w / 2) + ' ' + n1(-h / 2) + ' ' + n1(w / 2) + ' ' + n1(-h * 0.2) + ' L' + n1(w / 2) + ' ' + n1(h * 0.2) + ' Q' + n1(w / 2) + ' ' + n1(h / 2) + ' 0 ' + n1(h / 2) +
+          ' Q' + n1(-w / 2) + ' ' + n1(h / 2) + ' ' + n1(-w / 2) + ' ' + n1(h * 0.2) + ' Z" fill="' + (gone ? '#fecdd3' : look.fill) + '" stroke="' + (gone ? '#7f1d1d' : look.line) + '" stroke-width="2"' + (gone ? ' stroke-dasharray="4 3"' : '') + '/>';
+      });
+    });
+    return s;
+  }
+  /* Toothbrush, head at the left */
+  function brush(x, y, w) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="12" rx="6" fill="' + BLUE + '"/>';
+    for (var i = 0; i < 6; i++) s += '<rect x="' + (x + 6 + i * 8) + '" y="' + (y + 11) + '" width="6" height="18" rx="2" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="1.2"/>';
+    return s;
+  }
+
+  /* Hook: one lower corner, 5 baby teeth and a new tooth coming up behind them */
   function figHook() {
-    var s = [
-      T(270, 30, 'Một góc hàm lúc khoảng 6 tuổi', 'One mouth corner around age 6', { size: 19, weight: 800, fill: INK }),
-      '<rect x="18" y="58" width="504" height="162" rx="12" fill="#ffffff" stroke="#9ec7b6" stroke-width="2"/>',
-      '<rect x="38" y="88" width="50" height="58" rx="8" fill="#7fd1ae" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="100" y="88" width="50" height="58" rx="8" fill="#7fd1ae" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="162" y="88" width="50" height="58" rx="8" fill="#7fd1ae" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="224" y="88" width="50" height="58" rx="8" fill="#7fd1ae" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="286" y="88" width="50" height="58" rx="8" fill="#7fd1ae" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="386" y="78" width="84" height="72" rx="10" fill="' + BLUE + '" stroke="#1e40af" stroke-width="2.5"/>',
-      T(428, 122, '?', '?', { size: 24, weight: 800, fill: '#ffffff' }),
-      T(188, 186, '5 răng sữa chưa rụng', '5 baby teeth still in', { size: 18, weight: 700, fill: TEAL }),
-      T(428, 186, 'Răng mới', 'New molar', { size: 18, weight: 700, fill: BLUE })
-    ];
-    return svgWrap(540, 236, s.join(''));
+    var r = row(38, 128, 44, 5, BABY);
+    return svgWrap(400, 226, r.svg + sideTooth(r.end + 10, 132, 62, 34, 5, GROWN) + gum(20, 128, 360, 40) +
+      num(Math.round(r.end + 41), 78, '?', BLUE, 34) +
+      BI(138, 192, '5 răng sữa', '5 baby teeth', { fill: TEAL }) + BI(316, 192, 'Răng mới', 'New tooth', { fill: BLUE }));
   }
 
-  /* Why 1: 4 góc hàm bằng nhau (mỗi góc 1/4) (Luật 77: viewBox 400, size >= 21) */
+  /* Why 1: the mouth in 4 equal corners, one of them coloured (VI 22, EN 21: Rule 77) */
   function figQuarters() {
-    var s = [
-      T(200, 30, 'Hàm chia 4 góc bằng nhau', 'Mouth splits into 4 corners', { size: 21, weight: 800, fill: INK }),
-      '<rect x="12" y="54" width="182" height="72" rx="10" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.2"/>',
-      '<rect x="206" y="54" width="182" height="72" rx="10" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="12" y="142" width="182" height="72" rx="10" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="206" y="142" width="182" height="72" rx="10" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      T(103, 92, '1 góc = 1/4', '1 corner = 1/4', { size: 21, weight: 800, fill: AMBER }),
-      T(297, 92, 'Trên phải', 'Upper right', { size: 21, weight: 700, fill: TEAL }),
-      T(103, 180, 'Dưới trái', 'Lower left', { size: 21, weight: 700, fill: TEAL }),
-      T(297, 180, 'Dưới phải', 'Lower right', { size: 21, weight: 700, fill: TEAL })
-    ];
-    return svgWrap(400, 232, s.join(''));
+    var pick = { fill: '#fcd34d', line: AMBER };
+    return svgWrap(400, 356, mouth(200, 178, 92, 78, 5, { looks: [pick, BABY, BABY, BABY], tongue: false }) +
+      '<path d="M200 56 V300 M78 178 H322" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>' +
+      num(162, 168, '1/4', '#fcd34d', 26) +
+      BI(74, 34, 'Trên trái', 'Upper left', { enSize: 21, fill: AMBER }) + BI(326, 34, 'Trên phải', 'Upper right', { enSize: 21, fill: TEAL }) +
+      BI(74, 318, 'Dưới trái', 'Lower left', { enSize: 21, fill: TEAL }) + BI(326, 318, 'Dưới phải', 'Lower right', { enSize: 21, fill: TEAL }));
   }
 
-  /* Why 2: So sánh 20 răng sữa và 32 răng vĩnh viễn (Luật 77: viewBox 400, size >= 21) */
+  /* Why 2: the two full sets, every tooth drawn (VI 22, EN 21: Rule 77) */
   function figCompareSets() {
-    var s = [
-      T(200, 30, 'Nhân 4 để biết tổng số răng', 'Multiply by 4 for all teeth', { size: 21, weight: 800, fill: INK }),
-      '<rect x="12" y="54" width="376" height="74" rx="10" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      T(200, 92, 'Răng sữa: 4 × 5 = 20', 'Baby: 4 × 5 = 20', { size: 21, weight: 800, fill: TEAL }),
-      '<rect x="12" y="142" width="376" height="74" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
-      T(200, 180, 'Vĩnh viễn: 4 × 8 = 32', 'Grown-up: 4 × 8 = 32', { size: 21, weight: 800, fill: BLUE })
-    ];
-    return svgWrap(400, 232, s.join(''));
+    var g = [GROWN, GROWN, GROWN, GROWN];
+    return svgWrap(400, 312, mouth(100, 106, 58, 60, 5, {}) + mouth(298, 106, 70, 68, 8, { looks: g }) +
+      BI(100, 236, 'Răng sữa', 'Baby teeth', { enSize: 21, fill: TEAL }) + num(100, 295, '4 × 5 = 20', TEAL, 24) +
+      BI(298, 236, 'Răng vĩnh viễn', 'Grown-up teeth', { enSize: 21, fill: BLUE }) + num(298, 295, '4 × 8 = 32', BLUE, 24));
   }
 
-  /* Connect: 3 góc đủ 5 răng, 1 góc rụng 2 răng còn 3 răng */
+  /* p4: Hoa's mouth, tooth by tooth; two dashed gaps in the lower left corner, no numbers */
   function figConnect() {
-    var s = [
-      T(270, 30, 'Hàm răng sữa của bé Hoa hôm nay', 'Hoa’s baby teeth today', { size: 19, weight: 800, fill: INK }),
-      '<rect x="20" y="58" width="240" height="76" rx="10" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="280" y="58" width="240" height="76" rx="10" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="20" y="150" width="240" height="76" rx="10" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.2"/>',
-      '<rect x="280" y="150" width="240" height="76" rx="10" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      T(140, 96, 'Trên trái: 5 răng', 'Upper left: 5', { size: 18, weight: 700, fill: TEAL }),
-      T(400, 96, 'Trên phải: 5 răng', 'Upper right: 5', { size: 18, weight: 700, fill: TEAL }),
-      T(140, 188, 'Dưới trái: còn 3', 'Lower left: 3 left', { size: 18, weight: 800, fill: AMBER }),
-      T(400, 188, 'Dưới phải: 5 răng', 'Lower right: 5', { size: 18, weight: 700, fill: TEAL })
-    ];
-    return svgWrap(540, 244, s.join(''));
+    return svgWrap(400, 312, mouth(200, 156, 122, 96, 5, { gone: { 2: [0, 1] } }) +
+      '<path d="M200 18 V294 M46 156 H354" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>');
   }
 
-  /* Summary map: 3 cột ngang trung tính (Luật 52, 61, 73, 76) */
+  /* Summary map: three pictures */
   function figSummaryMap() {
-    var s = [
-      T(290, 30, 'Bản đồ: Răng sữa, Răng vĩnh viễn & Bảng nhân 4', 'Map: Baby Teeth, Grown-up Teeth & ×4', { size: 19, weight: 800, fill: INK }),
-      '<rect x="16" y="62" width="174" height="162" rx="12" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      '<rect x="203" y="62" width="174" height="162" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
-      '<rect x="390" y="62" width="174" height="162" rx="12" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2"/>',
-      T(103, 98, 'Răng sữa', 'Baby teeth', { size: 18, weight: 800, fill: TEAL }),
-      T(103, 148, '4 × 5 = 20', '4 × 5 = 20', { size: 18, weight: 800, fill: INK }),
-      T(103, 194, 'Hàm trẻ nhỏ', 'Young child', { size: 18, weight: 700, fill: SLATE }),
-      T(290, 98, 'Vĩnh viễn', 'Grown-up', { size: 18, weight: 800, fill: BLUE }),
-      T(290, 148, '4 × 8 = 32', '4 × 8 = 32', { size: 18, weight: 800, fill: INK }),
-      T(290, 194, 'Hàm người lớn', 'Adult jaw', { size: 18, weight: 700, fill: SLATE }),
-      T(477, 98, 'Răng 6 tuổi', 'Age-6 molar', { size: 18, weight: 800, fill: AMBER }),
-      T(477, 148, 'Ở phía sau', 'At the back', { size: 18, weight: 800, fill: INK }),
-      T(477, 194, 'Xem vị trí', 'Check position', { size: 18, weight: 700, fill: SLATE })
-    ];
-    return svgWrap(580, 240, s.join(''));
+    function band(y, fill, line) { return '<rect x="10" y="' + y + '" width="380" height="104" rx="14" fill="' + fill + '" stroke="' + line + '" stroke-width="2"/>'; }
+    var a = row(28, 64, 30, 5, BABY), b = row(24, 180, 24, 8, GROWN), c = row(28, 296, 26, 5, BABY);
+    return svgWrap(400, 362,
+      band(10, '#f0fdfa', TEAL) + a.svg + gum(20, 64, 200, 26) + BI(304, 46, 'Răng sữa', 'Baby teeth', { fill: TEAL }) + num(304, 102, '4 × 5 = 20', TEAL, 22) +
+      band(126, '#eff6ff', BLUE) + b.svg + gum(18, 180, 216, 26) + BI(310, 162, 'Vĩnh viễn', 'Grown-up', { fill: BLUE }) + num(310, 218, '4 × 8 = 32', BLUE, 22) +
+      band(242, '#fef3c7', AMBER) + c.svg + sideTooth(c.end + 4, 298, 36, 24, 5, GROWN) + gum(20, 296, 200, 26) + BI(304, 290, 'Răng 6 tuổi', 'Age-6 molar', { fill: AMBER }));
   }
 
-  /* KeyPoint card: thẻ bo tròn có chấm màu ở đỉnh (Luật 52, 76) */
-  function figKpCard(bg, st, vi, en) {
-    return '<svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="16" width="436" height="92" rx="18" fill="' + bg + '" stroke="' + st + '" stroke-width="2.4"/>' +
-      '<circle cx="230" cy="16" r="10" fill="' + st + '"/>' +
-      T(230, 58, vi, en, { size: 19, weight: 700, fill: INK }) + '</svg>';
+  /* Key point cards: pictures */
+  function kpCorners() {
+    var c = [['#fcd34d', AMBER], ['#a7f3d0', TEAL], ['#bfdbfe', BLUE], ['#ddd6fe', '#6d28d9']].map(function (k) { return { fill: k[0], line: k[1] }; });
+    return svgWrap(400, 200, mouth(200, 100, 88, 60, 5, { looks: c, tongue: false }) + '<path d="M200 8 V192 M84 100 H316" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 5"/>');
+  }
+  function kpSets() {
+    return svgWrap(400, 204, mouth(100, 102, 56, 56, 5, { tongue: false }) + num(100, 112, '20', '#ffffff', 30) +
+      mouth(296, 102, 70, 64, 8, { looks: [GROWN, GROWN, GROWN, GROWN], tongue: false }) + num(296, 112, '32', '#ffffff', 30));
+  }
+  function kpBrush() {
+    var a = row(64, 118, 40, 5, BABY);
+    return svgWrap(400, 170, a.svg + sideTooth(a.end + 6, 118, 50, 44, 5, GROWN) + gum(44, 118, 310, 38) + brush(192, 44, 184) +
+      '<path d="M60 40 v18 M51 49 h18 M112 26 v14 M105 33 h14" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>');
   }
 
   KL.registerLesson({
     id: 's3-baby-teeth',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q(
       'Bé 6 tuổi mọc thêm chiếc răng hàm phía sau mà chưa rụng răng sữa nào — đó là răng gì và cả miệng có bao nhiêu răng?',
       'A 6-year-old grows a new back molar without losing any baby tooth — what tooth is it, and how many teeth fill a mouth?'
     ),
     terms: [
-      { vi: 'răng sữa', en: 'baby teeth (milk teeth)', note: q('bộ răng đầu tiên ở trẻ nhỏ, thường đủ 20 chiếc khi khoảng 3 tuổi rồi thay dần', 'first set of teeth in young children, usually 20 teeth by about age 3') },
+      { vi: 'răng sữa', en: 'baby teeth (milk teeth)', note: q('bộ răng đầu tiên ở trẻ nhỏ, thường đủ 20 chiếc khi khoảng 3 tuổi rồi thay dần từ khoảng 6 tuổi', 'first set of teeth in young children, usually 20 by about age 3; they are replaced bit by bit from about age 6') },
       { vi: 'răng vĩnh viễn', en: 'grown-up teeth (permanent teeth)', note: q('bộ răng theo ta suốt đời, thường tối đa 32 chiếc kể cả răng khôn và mất đi sẽ không mọc lại', 'teeth that stay for life, usually up to 32 including wisdom teeth; lost ones do not grow back') },
       { vi: 'răng hàm 6 tuổi', en: 'six-year molar', note: q('răng hàm vĩnh viễn đầu tiên mọc thêm ở phía sau dãy răng sữa lúc khoảng 6 tuổi, không thay răng sữa nào', 'first grown-up molar growing behind the baby teeth around age 6 without replacing a baby tooth') },
       { vi: 'một phần tư (1/4) cung hàm', en: 'one quarter (1/4) of the mouth', note: q('cung hàm đối xứng trái–phải chia thành 4 góc bằng nhau: trên trái, trên phải, dưới trái, dưới phải', 'the symmetric mouth split into 4 equal corners: upper left, upper right, lower left, lower right') }
@@ -133,13 +176,13 @@
         ),
         figure: {
           svg: figHook(),
-          alt: q('Một góc hàm có đủ 5 răng sữa màu xanh lá và một chiếc răng hàm mới màu xanh dương mọc thêm ở phía sau.', 'One mouth corner with 5 green baby teeth and a new blue molar growing at the back.')
+          alt: q('Một góc hàm dưới có 5 răng sữa đứng thành hàng; phía sau cùng nhú lên một chiếc răng mới có dấu hỏi.', 'A lower mouth corner with 5 baby teeth in a row; at the very back a new tooth with a question mark is coming up.')
         },
-        prompt: q('Chiếc răng hàm mới mọc thêm ở phía sau đó là răng gì?', 'What kind of tooth is that new back molar?'),
+        prompt: q('Chiếc răng mới đó là răng gì?', 'What kind of tooth is that new one?'),
         options: [
-          { text: q('Là răng sữa mọc muộn, vài năm nữa sẽ rụng để thay răng khác.', 'A late baby tooth that will fall out in a few years.') },
-          { text: q('Là răng hàm vĩnh viễn mọc thêm phía sau, không thay răng sữa nào.', 'A grown-up molar growing extra behind the baby teeth.') },
-          { text: q('Là chiếc răng sữa bị đẩy lùi ra phía sau để nhường chỗ cho răng cửa.', 'A baby tooth pushed to the back to make room for front teeth.') }
+          { text: q('Răng sữa mọc muộn, vài năm nữa sẽ rụng.', 'A late baby tooth; it will fall out later.') },
+          { text: q('Răng vĩnh viễn, sẽ theo Nam suốt đời.', 'A grown-up tooth that Nam keeps for life.') },
+          { text: q('Răng sữa bị đẩy lùi ra phía sau cùng.', 'A baby tooth pushed all the way back.') }
         ],
         answer: 1,
         reveal: q(
@@ -166,12 +209,12 @@
             items: [
               {
                 svg: figQuarters(),
-                alt: q('Cung hàm chia đều thành 4 góc bằng nhau, mỗi góc là 1 phần 4 cung hàm.', 'The mouth splits evenly into 4 equal corners, each being one quarter.'),
+                alt: q('Miệng há to, hàm răng chia thành 4 góc bằng nhau; góc trên trái tô vàng, ghi 1/4.', 'An open mouth split into 4 equal corners; the upper left one is yellow and marked 1/4.'),
                 text: q('Cung hàm đối xứng trái–phải, chia đều thành 4 góc (1/4).', 'The mouth mirrors left–right into 4 equal quarters (1/4).')
               },
               {
                 svg: figCompareSets(),
-                alt: q('Bộ răng sữa có 4 nhân 5 bằng 20 chiếc; bộ răng vĩnh viễn có 4 nhân 8 bằng 32 chiếc.', 'Baby set has 4 times 5 equals 20 teeth; grown-up set has 4 times 8 equals 32 teeth.'),
+                alt: q('Hai hàm răng cạnh nhau: răng sữa 4 × 5 = 20 chiếc; răng vĩnh viễn 4 × 8 = 32 chiếc.', 'Two sets side by side: 4 × 5 = 20 baby teeth; 4 × 8 = 32 grown-up teeth.'),
                 text: q('Răng sữa có 20 chiếc; răng vĩnh viễn tối đa 32 chiếc.', '20 baby teeth; up to 32 grown-up teeth.')
               }
             ]
@@ -189,14 +232,14 @@
             question: {
               id: 's3bt-w1',
               type: 'mcq',
-              prompt: q('Bé Mai có 20 răng sữa chia đều 4 góc. Một góc (1/4) có mấy răng?', 'Mai has 20 baby teeth in 4 equal corners. How many sit in 1/4?'),
+              prompt: q('Chị Thảo có 28 răng vĩnh viễn chia đều 4 góc. Một góc (1/4) có mấy răng?', 'Thao has 28 grown-up teeth in 4 equal corners. How many sit in 1/4?'),
               options: [
-                { text: q('5 chiếc răng vì lấy 20 chia đều cho 4 góc được 5.', '5 teeth because 20 divided evenly among 4 corners equals 5.'), correct: true, feedback: q('Chuẩn! 1/4 của 20 chiếc là 20 : 4 = 5 chiếc răng ở mỗi góc hàm.', 'Spot on! 1/4 of 20 teeth is 20 ÷ 4 = 5 teeth in each corner.') },
-                { text: q('4 chiếc răng vì cả miệng được chia làm 4 góc bằng nhau.', '4 teeth because the whole mouth is split into 4 equal corners.'), feedback: q('4 là số góc hàm, không phải số răng trong một góc; ta phải lấy 20 : 4 = 5.', '4 is the number of corners, not teeth per corner; divide 20 ÷ 4 = 5.') },
-                { text: q('10 chiếc răng vì một phần tư là toàn bộ hàm trên.', '10 teeth because one quarter means the entire upper jaw.'), feedback: q('Toàn bộ hàm trên là một nửa (1/2) cung hàm, gồm 2 góc (10 răng); còn 1/4 là 1 góc (5 răng).', 'The whole upper jaw is one half (1/2, 10 teeth); one quarter (1/4) is 1 corner (5 teeth).') },
-                { text: q('8 chiếc răng vì đó là số răng sữa ở mỗi góc hàm.', '8 teeth because that is how many baby teeth sit in each corner.'), feedback: q('8 là số răng vĩnh viễn tối đa ở mỗi góc của người lớn; bộ răng sữa chỉ có 5 chiếc mỗi góc.', '8 is the adult maximum per corner; baby teeth have 5 per corner.') }
+                { text: q('7 chiếc răng', '7 teeth'), correct: true, feedback: q('Chuẩn! 1/4 của 28 chiếc là 28 : 4 = 7 chiếc răng ở mỗi góc hàm.', 'Spot on! 1/4 of 28 teeth is 28 ÷ 4 = 7 teeth in each corner.') },
+                { text: q('4 chiếc răng', '4 teeth'), feedback: q('4 là số góc hàm, không phải số răng trong một góc; lấy 28 : 4 = 7.', '4 is the number of corners, not teeth per corner; divide 28 ÷ 4 = 7.') },
+                { text: q('14 chiếc răng', '14 teeth'), feedback: q('14 là một nửa (1/2) cung hàm gồm 2 góc; còn 1/4 là 1 góc (7 răng).', '14 is one half (1/2, two corners); one quarter (1/4) is 1 corner (7 teeth).') },
+                { text: q('8 chiếc răng', '8 teeth'), feedback: q('4 × 8 = 32 (khi đã mọc đủ cả 4 răng khôn); với 28 răng thì 28 : 4 = 7.', '4 × 8 = 32 (with all 4 wisdom teeth); for 28 teeth, 28 ÷ 4 = 7.') }
               ],
-              explain: q('Chia đều 20 chiếc răng sữa vào 4 góc bằng nhau thì mỗi góc (1/4 cung hàm) có 20 : 4 = 5 chiếc.', 'Splitting 20 baby teeth evenly into 4 corners gives 20 ÷ 4 = 5 teeth per quarter.')
+              explain: q('Chia đều 28 chiếc răng vào 4 góc bằng nhau thì mỗi góc (1/4 cung hàm) có 28 : 4 = 7 chiếc.', 'Splitting 28 teeth evenly into 4 corners gives 28 ÷ 4 = 7 teeth per quarter.')
             }
           }
         ]
@@ -204,22 +247,22 @@
       summary: {
         figure: {
           svg: figSummaryMap(),
-          alt: q('Sơ đồ 3 cột: răng sữa 20 chiếc, răng vĩnh viễn 32 chiếc và răng 6 tuổi ở phía sau.', 'Three-column map: 20 baby teeth, 32 grown-up teeth, and the age-6 back molar.')
+          alt: q('Ba hình một góc hàm: 5 răng sữa, 4 × 5 = 20; 8 răng vĩnh viễn, 4 × 8 = 32; răng 6 tuổi nhú lên sau 5 răng sữa.', 'Three pictures of one corner: 5 baby teeth, 4 × 5 = 20; 8 grown-up teeth, 4 × 8 = 32; the age-6 molar coming up behind 5 baby teeth.')
         },
         keyPoints: [
           {
-            svg: figKpCard('#f0fdfa', TEAL, '4 góc bằng nhau (1/4)', '4 equal quarters (1/4)'),
-            alt: q('Cung hàm đối xứng chia thành 4 góc bằng nhau.', 'Symmetric mouth split into 4 equal corners.'),
+            svg: kpCorners(),
+            alt: q('Hàm răng chia thành 4 góc bằng nhau, mỗi góc một màu.', 'The teeth split into 4 equal corners, each in its own colour.'),
             text: q('Cung hàm chia đều 4 góc.', 'Mouth splits into 4 equal corners.')
           },
           {
-            svg: figKpCard('#eff6ff', BLUE, '20 sữa → 32 vĩnh viễn', '20 baby → 32 grown-up'),
-            alt: q('Bộ răng tăng từ 20 răng sữa lên tối đa 32 răng vĩnh viễn.', 'Teeth grow from 20 baby teeth up to 32 grown-up teeth.'),
-            text: q('20 răng sữa; 32 răng vĩnh viễn.', '20 baby; 32 grown-up.')
+            svg: kpSets(),
+            alt: q('Hàm răng sữa ghi 20, hàm răng vĩnh viễn ghi 32.', 'A baby set marked 20 and a grown-up set marked 32.'),
+            text: q('20 răng sữa; 32 răng vĩnh viễn.', '20 baby teeth; 32 grown-up teeth.')
           },
           {
-            svg: figKpCard('#fef3c7', AMBER, 'Chải đều đủ 4 góc hàm', 'Brush all 4 corners evenly'),
-            alt: q('Chải răng đều khắp cả 4 góc hàm mỗi ngày.', 'Brush evenly across all 4 corners every day.'),
+            svg: kpBrush(),
+            alt: q('Bàn chải đang chải một hàng răng, tới tận răng hàm trong cùng.', 'A toothbrush cleaning a row of teeth, all the way to the back molar.'),
             text: q('Chải sạch đều cả 4 góc mỗi ngày.', 'Brush all 4 corners cleanly daily.')
           }
         ],
@@ -245,10 +288,10 @@
               'Compared with a full set of 20 baby teeth, how does each mouth corner change in a full set of 32 grown-up teeth (including wisdom teeth)?'
             ),
             options: [
-              { text: q('Mỗi góc hàm tăng thêm 3 răng mới, nên cả 4 góc có thêm 12 chiếc.', 'Each corner gains 3 extra teeth, so all 4 corners add 12 teeth.'), correct: true, feedback: q('Đúng rồi! Mỗi góc tăng từ 5 lên 8 răng (thêm 3 chiếc), cả 4 góc thêm 4 × 3 = 12 chiếc.', 'Right! Each corner grows from 5 to 8 teeth (3 extra), adding 4 × 3 = 12 teeth total.') },
-              { text: q('Số răng mỗi góc vẫn giữ đúng 5 chiếc, chỉ là từng chiếc răng to hơn.', 'Each corner still keeps exactly 5 teeth, only each tooth grows larger.'), feedback: q('Ngoài việc thay 20 răng sữa, hàm còn mọc thêm 12 răng hàm ở phía sau (3 chiếc mỗi góc).', 'Besides replacing 20 baby teeth, the jaw grows 12 extra back molars (3 per corner).') },
-              { text: q('Chỉ hàm dưới mọc thêm 6 răng mới, còn hàm trên giữ nguyên 10 chiếc.', 'Only the lower jaw adds 6 new teeth while the upper jaw keeps 10.'), feedback: q('Cả hàm trên và hàm dưới đều mọc thêm như nhau: mỗi hàm thêm 6 chiếc (3 trái, 3 phải).', 'Both upper and lower jaws grow extra teeth equally: 6 more in each jaw.') },
-              { text: q('Mỗi góc hàm giảm bớt 2 chiếc để các răng mới có đủ chỗ mọc rộng.', 'Each corner loses 2 teeth so the bigger new teeth have room to fit.'), feedback: q('Khi bé lớn lên xương hàm cũng lớn theo nên chứa được nhiều răng hơn (từ 5 lên 8 mỗi góc).', 'As children grow, the jaw grows larger too, fitting more teeth (from 5 up to 8 per corner).') }
+              { text: q('Mỗi góc thêm 3 răng, cả hàm thêm 12.', 'Each corner gains 3 teeth, 12 in all.'), correct: true, feedback: q('Đúng rồi! Mỗi góc tăng từ 5 lên 8 răng (thêm 3 chiếc), cả 4 góc thêm 4 × 3 = 12 chiếc.', 'Right! Each corner grows from 5 to 8 teeth (3 extra), adding 4 × 3 = 12 teeth total.') },
+              { text: q('Mỗi góc vẫn 5 răng, nhưng răng to hơn.', 'Each corner keeps 5 teeth, only bigger.'), feedback: q('Ngoài việc thay 20 răng sữa, hàm còn mọc thêm 12 răng hàm ở phía sau (3 chiếc mỗi góc).', 'Besides replacing 20 baby teeth, the jaw grows 12 extra back molars (3 per corner).') },
+              { text: q('Chỉ hàm dưới thêm 6 răng, hàm trên không.', 'Only the lower jaw gains 6; the upper none.'), feedback: q('Cả hàm trên và hàm dưới đều mọc thêm như nhau: mỗi hàm thêm 6 chiếc (3 trái, 3 phải).', 'Both upper and lower jaws grow extra teeth equally: 6 more in each jaw.') },
+              { text: q('Mỗi góc bớt 2 răng cho răng mới đủ chỗ.', 'Each corner loses 2 teeth to make room.'), feedback: q('Khi bé lớn lên xương hàm cũng lớn theo nên chứa được nhiều răng hơn (từ 5 lên 8 mỗi góc).', 'As children grow, the jaw grows larger too, fitting more teeth (from 5 up to 8 per corner).') }
             ],
             explain: q('Mỗi góc hàm tăng từ 5 lên 8 chiếc (thêm 3 chiếc), cả 4 góc thêm 4 × 3 = 12 chiếc.', 'Each corner grows from 5 to 8 teeth (3 more), adding 4 × 3 = 12 teeth overall.')
           },
@@ -256,30 +299,24 @@
             id: 's3bt-p2',
             type: 'numeric',
             kind: 'compute',
-            prompt: q(
-              'Một bạn 7 tuổi vẫn còn đủ 20 chiếc răng sữa và vừa mọc thêm đủ 4 chiếc răng hàm 6 tuổi (mỗi góc hàm 1 chiếc). Lúc này trong miệng bạn có tất cả bao nhiêu chiếc răng?',
-              'A 7-year-old still has all 20 baby teeth and just grew all 4 six-year molars (1 in each corner). How many teeth are in the mouth right now?'
-            ),
+            prompt: q('Bé Bo 7 tuổi còn đủ 20 răng sữa. Mỗi góc hàm của Bo vừa mọc 1 răng hàm 6 tuổi. Miệng Bo đang có mấy chiếc răng?', 'Bo is 7 and still has all 20 baby teeth. One six-year molar has just come up in each corner of his mouth. How many teeth does Bo have now?'),
             answer: 24,
             unit: q('răng', 'teeth'),
-            wrongFeedback: q('Răng hàm 6 tuổi mọc thêm ở phía sau không làm rụng răng sữa, nên cộng: 20 + 4 = 24 chiếc.', 'The 6-year molars grow in extra without pushing out baby teeth, so add: 20 + 4 = 24 teeth.'),
+            wrongFeedback: q('Răng hàm 6 tuổi mọc thêm, không làm rụng răng sữa nào. Miệng có mấy góc thì mọc thêm mấy chiếc, con cộng lại nhé.', 'Six-year molars are extra; no baby tooth falls out. Count one for each corner, then add.'),
             explain: q('4 răng hàm 6 tuổi mọc thêm ở phía sau 20 răng sữa đang có: 20 + 4 = 24 chiếc răng.', 'The 4 six-year molars grow behind the 20 baby teeth: 20 + 4 = 24 teeth.')
           },
           {
             id: 's3bt-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q(
-              'An nói: "Chiếc răng hàm mới mọc phía sau lúc 6 tuổi cũng là răng sữa, sau này nó sẽ rụng thay răng khác nên lỡ sâu một chút cũng không sao." An sai ở điểm nào?',
-              'An says: "The new back molar at age 6 is just a baby tooth that will fall out later, so a little decay is fine." Where is An mistaken?'
-            ),
+            prompt: q('Mai 8 tuổi có hai răng cửa to hơn mấy răng bên cạnh. Mai lo: "Hai răng này mọc hỏng rồi!" Mai nhầm ở đâu?', 'Mai, 8, has two front teeth bigger than the teeth beside them. She worries, "These two grew wrong!" What is her mistake?'),
             options: [
-              { text: q('Răng hàm 6 tuổi là răng vĩnh viễn không thay nữa, mà răng sữa cũng cần giữ sạch.', 'The 6-year molar is a grown-up tooth for life, and baby teeth need care too.'), correct: true, feedback: q('Chính xác! Răng hàm mọc khoảng 6 tuổi là răng vĩnh viễn theo ta suốt đời, mất không mọc lại; còn răng sữa sâu cũng gây đau.', 'Spot on! The 6-year molar is a permanent tooth for life, and decayed baby teeth can hurt too.') },
-              { text: q('Răng hàm 6 tuổi đúng là răng sữa, nhưng nó chỉ rụng khi ta lên 20 tuổi.', 'The 6-year molar really is a baby tooth, except it falls out at age 20.'), feedback: q('Răng hàm 6 tuổi không phải răng sữa mà là răng vĩnh viễn đầu tiên mọc thêm ở phía sau.', 'The 6-year molar is not a baby tooth; it is the first permanent molar growing at the back.') },
-              { text: q('Răng hàm 6 tuổi mọc thay cho chiếc răng hàm sữa vừa rụng ở phía trước.', 'The 6-year molar grows to replace a baby molar that just fell out in front.'), feedback: q('Răng hàm 6 tuổi mọc thêm vào khoảng trống phía sau dãy răng sữa, không thay chiếc răng sữa nào.', 'The 6-year molar grows into empty space behind the baby teeth without replacing any baby tooth.') },
-              { text: q('Răng hàm 6 tuổi nếu bị sâu nhổ bỏ thì vài tháng sau sẽ tự mọc chiếc mới.', 'If a 6-year molar is pulled out, a brand-new tooth grows back in months.'), feedback: q('Vì là răng vĩnh viễn nên khi mất đi nó sẽ không tự mọc lại chiếc mới.', 'Because it is a grown-up tooth, once lost it will not grow back.') }
+              { text: q('Đó là răng vĩnh viễn, cạnh răng sữa nhỏ hơn.', 'They are grown-up teeth beside baby teeth.'), correct: true, feedback: q('Đúng rồi! Răng vĩnh viễn thường to hơn răng sữa.', 'Right! Grown-up teeth are usually bigger than baby teeth.') },
+              { text: q('Đó là răng sữa mọc muộn nên to hơn hẳn.', 'They are late baby teeth, so they are bigger.'), feedback: q('Khoảng 8 tuổi, răng cửa thường đã thay rồi.', 'By about age 8, the front teeth have usually changed.') },
+              { text: q('Đó là răng hàm 6 tuổi mọc ra phía trước.', 'They are six-year molars growing in front.'), feedback: q('Răng hàm 6 tuổi mọc ở phía sau cùng.', 'Six-year molars grow at the very back.') },
+              { text: q('Đó là răng sữa cứ lớn dần lên theo tuổi.', 'They are baby teeth that grow with age.'), feedback: q('Răng đã mọc xong thì không to thêm.', 'A tooth does not get bigger once it is in.') }
             ],
-            explain: q('Răng hàm mọc lúc khoảng 6 tuổi là răng vĩnh viễn mọc thêm phía sau, không thay nữa; cả răng sữa lẫn răng vĩnh viễn đều cần chải sạch.', 'The 6-year molar is an extra grown-up tooth that is never replaced; both baby and grown-up teeth need brushing.')
+            explain: q('Đang tuổi thay răng, răng to và răng nhỏ đứng cạnh nhau là chuyện thường gặp.', 'While teeth are changing, big and small teeth side by side are common.')
           },
           {
             id: 's3bt-p4',
@@ -287,17 +324,14 @@
             kind: 'connect',
             figure: {
               svg: figConnect(),
-              alt: q('Bốn góc hàm của bé Hoa: ba góc đủ 5 răng sữa, góc dưới trái vừa rụng 2 răng nên còn 3 chiếc.', 'Hoa’s four mouth corners: three corners have 5 baby teeth each, and the lower left lost 2 so 3 remain.')
+              alt: q('Bốn góc hàm vẽ từng chiếc răng; góc dưới trái có hai ô nét đứt.', 'Four mouth corners drawn tooth by tooth; the lower left has two dashed gaps.')
             },
-            prompt: q(
-              'Ghép TNXH 3 và Toán 3: nhìn sơ đồ 4 góc hàm của bé Hoa (3 góc vẫn đủ 5 răng sữa, góc dưới trái vừa rụng 2 răng và chưa mọc răng mới). Hiện tại bé Hoa còn bao nhiêu chiếc răng?',
-              'Linking Science 3 and Maths 3: look at Hoa’s 4 mouth corners (3 corners still have 5 baby teeth each; the lower left lost 2 and has 3 left). How many teeth are in her mouth now?'
-            ),
+            prompt: q('Nhìn 4 góc hàm của bé Hoa. Ô nét đứt là răng vừa rụng, chưa mọc răng mới. Bé Hoa còn mấy chiếc răng?', 'Look at Hoa’s 4 mouth corners. A dashed outline is a tooth that just fell out, with no new one yet. How many teeth does Hoa have now?'),
             options: [
-              { text: q('18 chiếc răng (gồm 3 góc đủ 5 chiếc cộng thêm 3 chiếc còn lại).', '18 teeth (3 full corners of 5 plus the 3 remaining teeth).'), correct: true, feedback: q('Đúng rồi! 3 × 5 = 15 chiếc ở 3 góc đủ, cộng thêm 3 chiếc ở góc dưới trái được 18 chiếc (hoặc 20 − 2 = 18).', 'Correct! 3 × 5 = 15 teeth in three corners plus 3 in the lower left makes 18 teeth (or 20 − 2 = 18).') },
-              { text: q('15 chiếc răng (chỉ đếm 3 góc còn đủ 5 răng sữa ở trong miệng).', '15 teeth (counting only the 3 corners that still have 5 baby teeth).'), feedback: q('Con đừng quên cộng thêm 3 chiếc răng vẫn đang còn ở góc dưới trái nhé: 15 + 3 = 18.', 'Do not forget to add the 3 teeth still sitting in the lower-left corner: 15 + 3 = 18.') },
-              { text: q('20 chiếc răng (vì trẻ nhỏ lúc nào cũng luôn có đúng 20 chiếc).', '20 teeth (because young children always have exactly 20 teeth).'), feedback: q('Khi đang thay răng, hai chiếc răng sữa vừa rụng chưa mọc răng mới nên số răng giảm đi 2 chiếc còn 18.', 'While losing baby teeth, 2 teeth fell out before new ones arrived, leaving 20 − 2 = 18.') },
-              { text: q('16 chiếc răng (vì hai góc hàm dưới lúc nào cũng rụng răng cùng lúc).', '16 teeth (because both lower corners always lose teeth at once).'), feedback: q('Trên sơ đồ góc dưới phải vẫn còn đủ 5 răng, chỉ góc dưới trái rụng 2 răng nên còn 20 − 2 = 18.', 'The chart shows the lower-right corner still has all 5 teeth; only 2 fell out on the left, leaving 18.') }
+              { text: q('18 chiếc răng', '18 teeth'), correct: true, feedback: q('Đúng rồi! 3 × 5 = 15 chiếc ở 3 góc đủ, cộng thêm 3 chiếc ở góc dưới trái được 18 chiếc (hoặc 20 − 2 = 18).', 'Correct! 3 × 5 = 15 teeth in three corners plus 3 in the lower left makes 18 teeth (or 20 − 2 = 18).') },
+              { text: q('15 chiếc răng', '15 teeth'), feedback: q('Con đừng quên cộng thêm 3 chiếc răng vẫn đang còn ở góc dưới trái nhé: 15 + 3 = 18.', 'Do not forget to add the 3 teeth still sitting in the lower-left corner: 15 + 3 = 18.') },
+              { text: q('20 chiếc răng', '20 teeth'), feedback: q('Khi đang thay răng, hai chiếc răng sữa vừa rụng chưa mọc răng mới nên số răng giảm đi 2 chiếc còn 18.', 'While losing baby teeth, 2 teeth fell out before new ones arrived, leaving 20 − 2 = 18.') },
+              { text: q('16 chiếc răng', '16 teeth'), feedback: q('Trên sơ đồ góc dưới phải vẫn còn đủ 5 răng, chỉ góc dưới trái rụng 2 răng nên còn 20 − 2 = 18.', 'The chart shows the lower-right corner still has all 5 teeth; only 2 fell out on the left, leaving 18.') }
             ],
             explain: q('Tính theo 4 góc: 3 × 5 + 3 = 18 chiếc răng (hoặc lấy 20 − 2 = 18 chiếc).', 'Counting by corners: 3 × 5 + 3 = 18 teeth (or 20 − 2 = 18 teeth).')
           },
@@ -310,10 +344,10 @@
               'Even though baby teeth will fall out for grown-up teeth, why should we still brush baby teeth well every day?'
             ),
             options: [
-              { text: q('Để nhai thức ăn tốt, không đau răng và bảo vệ mầm răng vĩnh viễn bên dưới.', 'To chew food well, avoid toothache, and protect the grown-up teeth underneath.'), correct: true, feedback: q('Chuẩn xác! Răng sữa khoẻ giúp bé ăn ngon, nói rõ và giữ chỗ sạch sẽ cho răng vĩnh viễn mọc đều.', 'Spot on! Healthy baby teeth help children eat, speak clearly, and keep clean space for grown-up teeth.') },
-              { text: q('Chỉ để hơi thở thơm, còn răng sữa sâu thì chẳng hại gì vì rồi cũng rụng.', 'Only for fresh breath; decayed baby teeth do no harm since they fall out.'), feedback: q('Răng sữa sâu gây đau, khó nhai và có thể hại mầm răng vĩnh viễn bên dưới.', 'Decayed baby teeth hurt, make chewing hard, and can harm the grown-up tooth below.') },
-              { text: q('Vì nếu không chải răng sữa thì răng hàm 6 tuổi sẽ không mọc ra phía sau.', 'Because without brushing baby teeth, 6-year molars cannot grow behind them.'), feedback: q('Răng hàm 6 tuổi vẫn mọc phía sau, nhưng vi khuẩn sâu răng sữa có thể lan sang làm sâu cả răng mới mọc.', 'Six-year molars still come in, yet bacteria from decayed baby teeth can spread to them and harm growing teeth.') },
-              { text: q('Để răng sữa được chải sạch thì sẽ không bao giờ rụng nữa.', 'So that clean baby teeth never fall out.'), feedback: q('Răng sữa sạch vẫn rụng đúng lúc để răng vĩnh viễn mọc lên.', 'Clean baby teeth still fall out on time for grown-up teeth.') }
+              { text: q('Để nhai tốt, không đau, răng mới mọc khoẻ.', 'To chew well, avoid pain and help new teeth.'), correct: true, feedback: q('Chuẩn xác! Răng sữa khoẻ giúp bé ăn ngon, nói rõ và giữ chỗ sạch sẽ cho răng vĩnh viễn mọc đều.', 'Spot on! Healthy baby teeth help children eat, speak clearly, and keep clean space for grown-up teeth.') },
+              { text: q('Chỉ để thơm miệng, răng sữa sâu không hại gì.', 'Only for fresh breath; decay does no harm.'), feedback: q('Răng sữa sâu gây đau, khó nhai và có thể hại mầm răng vĩnh viễn bên dưới.', 'Decayed baby teeth hurt, make chewing hard, and can harm the grown-up tooth below.') },
+              { text: q('Vì không chải thì răng 6 tuổi không mọc.', 'Without brushing, age-6 molars will not grow.'), feedback: q('Răng hàm 6 tuổi vẫn mọc phía sau, nhưng vi khuẩn sâu răng sữa có thể lan sang làm sâu cả răng mới mọc.', 'Six-year molars still come in, yet bacteria from decayed baby teeth can spread to them and harm growing teeth.') },
+              { text: q('Để răng sữa ở lại mãi, không bao giờ rụng.', 'So the baby teeth stay and never fall out.'), feedback: q('Răng sữa sạch vẫn rụng đúng lúc để răng vĩnh viễn mọc lên.', 'Clean baby teeth still fall out on time for grown-up teeth.') }
             ],
             explain: q('Răng sữa bị sâu gây đau nhức, khó nhai và có thể ảnh hưởng mầm răng vĩnh viễn nằm ngay bên dưới.', 'Decayed baby teeth cause pain, trouble chewing, and can harm the permanent teeth developing underneath.')
           },
@@ -326,10 +360,10 @@
               'Lan’s baby front tooth is only a little loose, but the grown-up tooth has already come up behind it, making two rows. What should Lan do?'
             ),
             options: [
-              { text: q('Kệ nó, răng sữa đằng nào cũng tự rụng thôi.', 'Leave it, the baby tooth will fall out anyway.'), feedback: q('Răng sữa chưa rụng có thể làm răng mới mọc lệch mãi; nên đi khám.', 'A baby tooth that stays can keep the new tooth crooked; get it checked.') },
-              { text: q('Báo bố mẹ để đưa đi khám nha sĩ sớm.', 'Tell parents so a dentist can check soon.'), correct: true, feedback: q('Đúng rồi! Nha sĩ xem có cần nhổ răng sữa để răng mới mọc thẳng.', 'Right! The dentist checks whether the baby tooth should come out so the new one grows straight.') },
-              { text: q('Tự buộc chỉ giật mạnh răng sữa ra ngay.', 'Tie a thread and yank the baby tooth out now.'), feedback: q('Giật mạnh khi răng chưa lỏng dễ đau, chảy máu, hại lợi.', 'Yanking a tooth that is not loose hurts and can harm the gum.') },
-              { text: q('Thôi chải chỗ đó cho đỡ đau và đỡ chảy máu.', 'Stop brushing there so it hurts less.'), feedback: q('Không chải thì chỗ đó dễ sâu và viêm lợi hơn.', 'Not brushing there makes decay and sore gums more likely.') }
+              { text: q('Kệ nó, răng sữa đằng nào cũng tự rụng.', 'Leave it; the baby tooth will fall out.'), feedback: q('Răng sữa chưa rụng có thể làm răng mới mọc lệch mãi; nên đi khám.', 'A baby tooth that stays can keep the new tooth crooked; get it checked.') },
+              { text: q('Báo bố mẹ để đưa đi khám nha sĩ sớm.', 'Tell parents and see a dentist soon.'), correct: true, feedback: q('Đúng rồi! Nha sĩ xem có cần nhổ răng sữa để răng mới mọc thẳng.', 'Right! The dentist checks whether the baby tooth should come out so the new one grows straight.') },
+              { text: q('Uống nhiều sữa cho răng mới tự thẳng ra.', 'Drink more milk to straighten the new tooth.'), feedback: q('Sữa tốt cho răng, nhưng không làm răng đang lệch thẳng lại.', 'Milk is good for teeth, but it cannot straighten a crooked one.') },
+              { text: q('Thôi chải chỗ đó cho đỡ đau, đỡ chảy máu.', 'Stop brushing there to avoid pain and blood.'), feedback: q('Không chải thì chỗ đó dễ sâu và viêm lợi hơn.', 'Not brushing there makes decay and sore gums more likely.') }
             ],
             explain: q('Răng vĩnh viễn mọc lên đẩy răng sữa rụng. Nếu răng sữa chưa rụng mà răng mới đã mọc lệch, cần nha sĩ xem.', 'A growing grown-up tooth pushes the baby tooth out. If the new one comes in crooked before that, a dentist should check.')
           }
@@ -342,17 +376,14 @@
             id: 's3bt-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Khi nhắc em gái 6 tuổi chải răng buổi tối, chị Lan nên dặn em đưa bàn chải vào kĩ thêm vùng nào mà trước đây em hay bỏ sót?',
-              'When reminding her 6-year-old sister to brush at night, which spot should Lan tell her to reach carefully now?'
-            ),
+            prompt: q('Giờ ra chơi, Khoa ngã, mẻ một góc răng cửa vĩnh viễn. Khoa nên làm gì?', 'At break, Khoa falls and chips a grown-up front tooth. What should Khoa do?'),
             options: [
-              { text: q('Phía sau cùng của cả 4 góc hàm, nơi răng hàm vĩnh viễn mới đang nhú lên.', 'The very back of all 4 corners, where the new grown-up molars are coming in.'), correct: true, feedback: q('Tuyệt vời! Răng hàm 6 tuổi nằm sâu phía sau nên rất dễ đọng thức ăn nếu bàn chải chưa tới tận trong.', 'Great! The 6-year molars sit far back, so food easily collects unless the brush reaches all the way back.') },
-              { text: q('Chỉ cần chải thật kĩ các răng cửa phía trước cho trắng sáng khi cười.', 'Only brush the front teeth really well so they look bright when smiling.'), feedback: q('Răng hàm phía sau dùng để nghiền thức ăn rất dễ sâu nên càng cần chải sạch đều mỗi ngày.', 'Back molars crush food and trap crumbs easily, so they need careful brushing every day.') },
-              { text: q('Tránh đưa bàn chải chạm vào chiếc răng hàm mới mọc vì sợ lông bàn chải làm mòn.', 'Keep the toothbrush away from the new molar so bristles do not wear it down.'), feedback: q('Chải nhẹ nhàng bằng bàn chải lông mềm giúp làm sạch mảng bám, bảo vệ răng mới mọc chứ không làm hại răng.', 'Gentle brushing with soft bristles removes plaque and protects the new molar.') },
-              { text: q('Chỉ cần chải mặt ngoài của răng vì mặt nhai sẽ tự sạch khi ăn cơm và uống nước.', 'Only brush the outer sides because chewing food and drinking water clean the tops.'), feedback: q('Mặt nhai của răng hàm có nhiều rãnh nhỏ rất dễ mắc thức ăn nên phải chải sạch cả mặt ngoài, mặt trong và mặt nhai.', 'Molar chewing tops have tiny grooves that trap food, so brush outer, inner, and chewing sides.') }
+              { text: q('Báo cô giáo ngay để được đi khám răng.', 'Tell a teacher at once and see a dentist.'), correct: true, feedback: q('Đúng rồi! Nha sĩ xem sớm thì dễ giữ răng hơn.', 'Right! Seen early, the tooth is easier to save.') },
+              { text: q('Lau miệng rồi ngồi chờ cho hết ê răng.', 'Wipe it and wait until the ache stops.'), feedback: q('Hết ê không có nghĩa là răng đã ổn.', 'No ache does not mean the tooth is fine.') },
+              { text: q('Chơi tiếp, vì chỗ mẻ không đau lắm.', 'Keep playing, since it hardly hurts.'), feedback: q('Không đau vẫn cần nha sĩ kiểm tra.', 'Even without pain, a dentist must check it.') },
+              { text: q('Đợi tối về nhà mới kể cho bố mẹ nghe.', 'Wait and tell parents at home tonight.'), feedback: q('Kể với bố mẹ là đúng, nhưng đừng đợi. Báo cô ngay để được khám sớm.', 'Telling your parents is right, but do not wait. Tell the teacher now so it is seen early.') }
             ],
-            explain: q('Từ khoảng 6 tuổi, răng hàm vĩnh viễn mọc thêm ở sâu phía sau cả 4 góc hàm nên cần chải kĩ tận trong cùng.', 'From around age 6, permanent molars grow at the very back of all 4 corners and need careful brushing.')
+            explain: q('Răng bị mẻ hay va đập mạnh thì báo người lớn ngay và đi nha sĩ sớm.', 'For a chipped or knocked tooth, tell an adult at once and see a dentist soon.')
           },
           {
             id: 's3bt-a2',
@@ -363,10 +394,10 @@
               'Seven-year-old Minh notices a lower front tooth feeling slightly loose with no bump or fall. Is this normal, and why?'
             ),
             options: [
-              { text: q('Bình thường, vì răng cửa sữa đang lung lay để nhường chỗ cho răng vĩnh viễn mọc lên.', 'Normal, because a baby front tooth loosens to make room for the grown-up tooth.'), correct: true, feedback: q('Đúng rồi! Khoảng 6–7 tuổi các răng cửa sữa thường lung lay tự nhiên để thay bằng răng vĩnh viễn.', 'Right! Around ages 6–7 baby front teeth naturally loosen to be replaced by grown-up teeth.') },
-              { text: q('Bất thường, vì răng sữa chỉ bắt đầu thay khi trẻ đã học hết bậc tiểu học.', 'Abnormal, because baby teeth only start falling out after primary school.'), feedback: q('Trẻ em thường bắt đầu thay răng cửa sữa từ khoảng 6 tuổi, hoàn toàn bình thường.', 'Children commonly start losing baby front teeth around age 6, which is completely normal.') },
-              { text: q('Bất thường, vì chiếc răng cửa đó là răng vĩnh viễn không bao giờ được phép lung lay.', 'Abnormal, because that front tooth is already a permanent tooth that never loosens.'), feedback: q('Ở tuổi 7, răng cửa lung lay tự nhiên chính là răng sữa đang đến lúc thay răng vĩnh viễn.', 'At age 7, a naturally loosening front tooth is a baby tooth making way for a grown-up tooth.') },
-              { text: q('Bình thường, nhưng sau khi rụng đi thì chỗ đó sẽ trống mãi không mọc lại răng mới.', 'Normal, except once it falls out that front gap stays empty forever.'), feedback: q('Bên dưới chiếc răng sữa đã có sẵn mầm răng vĩnh viễn chờ mọc lên thay vào đúng chỗ đó.', 'A permanent tooth sits right underneath, ready to grow into that exact spot.') }
+              { text: q('Bình thường, răng sữa sắp được thay mới.', 'Normal: a grown-up tooth will replace it.'), correct: true, feedback: q('Đúng rồi! Khoảng 6–7 tuổi các răng cửa sữa thường lung lay tự nhiên để thay bằng răng vĩnh viễn.', 'Right! Around ages 6–7 baby front teeth naturally loosen to be replaced by grown-up teeth.') },
+              { text: q('Bất thường, hết tiểu học mới thay răng.', 'Not normal: teeth change after primary school.'), feedback: q('Trẻ em thường bắt đầu thay răng cửa sữa từ khoảng 6 tuổi, hoàn toàn bình thường.', 'Children commonly start losing baby front teeth around age 6, which is completely normal.') },
+              { text: q('Bất thường, răng đó là răng vĩnh viễn rồi.', 'Not normal: that is already a grown-up tooth.'), feedback: q('Ở tuổi 7, răng cửa lung lay tự nhiên chính là răng sữa đang đến lúc thay răng vĩnh viễn.', 'At age 7, a naturally loosening front tooth is a baby tooth making way for a grown-up tooth.') },
+              { text: q('Bình thường, nhưng chỗ đó sẽ trống mãi.', 'Normal, but the gap stays empty forever.'), feedback: q('Bên dưới chiếc răng sữa đã có sẵn mầm răng vĩnh viễn chờ mọc lên thay vào đúng chỗ đó.', 'A permanent tooth sits right underneath, ready to grow into that exact spot.') }
             ],
             explain: q('Răng cửa sữa lung lay tự nhiên khoảng 6–7 tuổi là bình thường để răng vĩnh viễn mọc lên thay thế.', 'A baby front tooth naturally loosening around ages 6–7 is normal as the permanent tooth pushes in.')
           },
@@ -374,36 +405,27 @@
             id: 's3bt-a3',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Hai bạn cùng 8 tuổi: bạn Nam đã thay 4 chiếc răng sữa, còn bạn Hùng mới thay 2 chiếc. Nhận xét nào sau đây đúng nhất?',
-              'Two 8-year-old classmates compare smiles: Nam has lost 4 baby teeth while Hung has lost 2. Which statement is most accurate?'
-            ),
+            prompt: q('Buổi tối, Hùng ăn kẹo dẻo và uống sữa xong thì buồn ngủ, định đi ngủ luôn. Cách nào tốt nhất cho răng của Hùng?', 'At night, after chewy candy and milk, Hung feels sleepy and wants to go straight to bed. What is best for his teeth?'),
             options: [
-              { text: q('Cả hai đều bình thường vì mỗi bạn thay răng sớm muộn hơi khác nhau một chút.', 'Both are normal because children lose baby teeth at slightly different paces.'), correct: true, feedback: q('Chính xác! Tốc độ thay răng ở mỗi bạn hơi khác nhau, không bắt buộc phải giống hệt nhau từng chiếc.', 'Spot on! Every child’s tooth-shedding timeline varies a bit; they do not have to match tooth for tooth.') },
-              { text: q('Bạn Hùng bị thiếu răng vì mọi trẻ 8 tuổi bắt buộc phải thay đúng 4 chiếc răng sữa.', 'Hung is missing teeth because every 8-year-old must lose exactly 4 baby teeth.'), feedback: q('Không có con số cứng cho từng tháng tuổi; thay sớm hay muộn hơn vài chiếc vẫn rất bình thường.', 'There is no rigid count for every age; being a couple of teeth ahead or behind is normal.') },
-              { text: q('Bạn Nam thay nhanh hơn nên lớn lên sẽ có nhiều hơn 32 chiếc răng vĩnh viễn.', 'Nam sheds faster so he will grow more than 32 permanent teeth as an adult.'), feedback: q('Thay răng sớm hơn không làm tăng tổng số răng vĩnh viễn; người lớn vẫn tối đa 32 chiếc.', 'Shedding earlier does not increase the final count; adults still have up to 32 grown-up teeth.') },
-              { text: q('Bạn Hùng nên tự nhổ sớm 2 răng sữa còn chắc để đuổi kịp số răng đã thay của Nam.', 'Hung should pull out 2 firm baby teeth early to catch up with Nam’s count.'), feedback: q('Không nên tự nhổ răng sữa còn chắc; hãy để răng tự lung lay tự nhiên hoặc hỏi nha sĩ khi cần.', 'Never pull firm baby teeth early; let them loosen naturally or ask a dentist if unsure.') }
+              { text: q('Chải kĩ ngay tối nay rồi mới đi ngủ.', 'Brush well tonight, then go to sleep.'), correct: true, feedback: q('Chuẩn! Đường kẹo và sữa đọng qua đêm rất dễ gây sâu răng; chải sạch ngay buổi tối mới bảo vệ răng tốt.', 'Spot on! Candy and milk left overnight quickly cause decay; brushing tonight keeps teeth safe.') },
+              { text: q('Sáng mai chải lâu gấp đôi để bù lại.', 'Brush twice as long tomorrow morning.'), feedback: q('Chải bù sáng mai không ngăn được vi khuẩn làm hại răng suốt cả đêm nay.', 'Brushing longer tomorrow cannot stop bacteria from harming teeth all night long.') },
+              { text: q('Súc miệng bằng nước lọc là đủ sạch.', 'Rinsing with plain water is enough.'), feedback: q('Nước lọc không lấy hết kẹo dẻo bám trong kẽ răng và rãnh răng hàm; cần chải bằng bàn chải.', 'Plain water cannot remove sticky candy from tooth grooves; use a toothbrush.') },
+              { text: q('Chải nhanh mấy răng cửa rồi đi ngủ.', 'Brush the front teeth fast, then sleep.'), feedback: q('Kẹo dẻo bám nhiều nhất ở mặt nhai răng hàm phía sau nên phải chải đều đủ cả 4 góc hàm.', 'Chewy candy sticks most to back molars, so brush all 4 corners evenly.') }
             ],
-            explain: q('Mỗi bạn thay răng sớm muộn hơi khác nhau một chút là bình thường, không cần so đo hay tự nhổ răng còn chắc.', 'Children shed baby teeth at slightly different ages, which is normal; never pull firm teeth early.')
+            explain: q('Cần chải sạch đều cả 4 góc hàm trước khi đi ngủ, nhất là sau khi ăn đồ ngọt hoặc uống sữa.', 'Always brush all 4 mouth corners cleanly before bed, especially after sweets or milk.')
           },
           {
             id: 's3bt-a4',
             type: 'open',
             kind: 'explain',
-            prompt: q(
-              'Một bạn bảo: "Răng sữa rồi cũng rụng nên sâu một chút không sao, còn răng vĩnh viễn lỡ gãy thì vài năm sau sẽ mọc lại chiếc mới." Con sẽ giải thích ngắn gọn thế nào để bạn hiểu đúng cả hai ý?',
-              'A classmate says: "Baby teeth fall out anyway so decay is fine, and if a grown-up tooth breaks it will grow back later." How would you briefly explain why both ideas are mistaken?'
-            ),
+            prompt: q('Anh Tuấn 12 tuổi bị sâu một răng hàm vĩnh viễn. Anh nói: "Nhổ đi là xong, răng khác sẽ mọc lên." Con khuyên anh thế nào?', 'Tuan, 12, has decay in a grown-up molar. He says, "Just pull it out, another will grow." What do you tell him?'),
             points: [
-              q('Răng sữa bị sâu gây đau nhức, khó nhai và có thể ảnh hưởng mầm răng vĩnh viễn bên dưới.', 'Decayed baby teeth cause pain, hurt chewing, and can harm the permanent teeth below.'),
-              q('Răng vĩnh viễn chỉ mọc một lần, mất đi sẽ không tự mọc lại chiếc mới.', 'Grown-up teeth only grow once; once lost they do not grow back.'),
-              q('Cần chải sạch đều cả 4 góc hàm 2 lần mỗi ngày (sáng và tối).', 'Brush all 4 mouth corners cleanly twice a day (morning and night).')
+              q('Răng vĩnh viễn mất thì không mọc lại.', 'A lost grown-up tooth does not grow back.'),
+              q('Đi nha sĩ chữa sớm để giữ răng.', 'See a dentist early to save the tooth.'),
+              q('Chải răng kĩ sáng và tối.', 'Brush well morning and night.')
             ],
-            model: q(
-              'Răng sữa bị sâu vẫn gây đau nhức, khó ăn và có thể làm hại mầm răng vĩnh viễn nằm bên dưới. Còn răng vĩnh viễn theo ta suốt đời, mất đi sẽ không tự mọc lại nữa. Vì vậy cần chải sạch đều cả 4 góc hàm mỗi ngày sáng và tối!',
-              'Decayed baby teeth still hurt, make chewing hard, and can harm the permanent teeth underneath. And grown-up teeth stay for life—once lost they will not grow back. So brush all 4 corners cleanly every morning and night!'
-            ),
-            explain: q('Nêu đủ 3 ý: răng sữa sâu gây đau và hại mầm răng dưới, răng vĩnh viễn mất không mọc lại, và chải sạch cả 4 góc 2 lần/ngày.', 'Cover 3 points: baby-tooth decay hurts and harms buds below, lost permanent teeth never regrow, and brush all 4 corners twice daily.')
+            model: q('Anh ơi, răng vĩnh viễn nhổ rồi không mọc lại đâu. Anh nhờ bố mẹ đưa đi nha sĩ chữa sớm và chải răng kĩ sáng, tối nhé.', 'A grown-up tooth will not grow back once it is pulled. Ask our parents to take you to a dentist soon, and brush well morning and night.'),
+            explain: q('Răng vĩnh viễn chỉ mọc một lần nên cần chữa sớm và giữ sạch.', 'Grown-up teeth grow only once, so treat them early and keep them clean.')
           }
         ],
         mission: q(

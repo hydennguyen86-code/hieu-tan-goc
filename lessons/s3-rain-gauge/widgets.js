@@ -96,12 +96,12 @@
       ui.clear(stage);
       const cur = DAYS.find((x) => x.id === activeId) || DAYS[0];
       const svg = S.el('svg', {
-        viewBox: '0 0 400 296',
+        viewBox: '0 0 400 318',
         role: 'group',
         'aria-label': 'Ống đo mưa bằng chai nhựa 7 ngày / 7-day plastic bottle rain gauge'
       });
-      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 284, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(200, 30, { vi: 'Ống đo mưa Tuần 1 (giả sử)', en: 'Week 1 rain gauge (assumed)' }, { size: 22, weight: 700, fill: '#0f172a' }));
+      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 306, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(S.biText(200, 30, { vi: 'Ống đo mưa Tuần 1 (giả sử)', en: 'Week 1 rain gauge (assumed)' }, { size: 22, gap: 25, weight: 700, fill: '#0f172a' }));
 
       // Left side: Straight-walled plastic bottle gauge (0..30 mm, 5 px per mm)
       const botY = 248;
@@ -121,10 +121,10 @@
         svg.appendChild(S.el('line', { x1: 118, y1: y, x2: 128, y2: y, stroke: '#334155', 'stroke-width': 2 }));
         svg.appendChild(S.biText(146, y + 6, { vi: String(mm), en: String(mm) }, { size: 22, weight: 700, fill: '#334155' }));
       });
-      svg.appendChild(S.biText(80, 276, { vi: cur.shortVi + ': ' + cur.mm + ' mm', en: cur.en + ': ' + cur.mm + ' mm' }, { size: 22, weight: 800, fill: '#0369a1' }));
+      svg.appendChild(S.biText(80, 274, { vi: cur.shortVi + ': ' + cur.mm + ' mm', en: cur.en + ': ' + cur.mm + ' mm' }, { size: 22, gap: 25, weight: 800, fill: '#0369a1' }));
 
       // Right side: 7 clickable day bars (Rule 46 keyboard accessible)
-      svg.appendChild(S.biText(286, 84, { vi: 'Bấm ngày để xem', en: 'Tap a day' }, { size: 22, weight: 700, fill: '#475569' }));
+      svg.appendChild(S.biText(286, 86, { vi: 'Bấm ngày để xem', en: 'Tap a day' }, { size: 22, gap: 25, weight: 700, fill: '#475569' }));
       DAYS.forEach((d, idx) => {
         const bx = 188 + idx * 28;
         const on = d.id === activeId;
@@ -162,7 +162,7 @@
         svg.appendChild(hitEl);
       });
       svg.appendChild(S.el('line', { x1: 184, y1: 244, x2: 384, y2: 244, stroke: '#64748b', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(284, 276, { vi: 'T2 → CN (mm)', en: 'Mon → Sun (mm)' }, { size: 22, weight: 700, fill: '#475569' }));
+      svg.appendChild(S.biText(284, 274, { vi: 'T2 → CN (mm)', en: 'Mon → Sun (mm)' }, { size: 22, gap: 25, weight: 700, fill: '#475569' }));
 
       stage.appendChild(svg);
     }
