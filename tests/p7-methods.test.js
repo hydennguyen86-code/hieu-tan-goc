@@ -27,10 +27,15 @@ test('the lesson and its widget register cleanly', () => {
   deepEq(KL.validate.lesson(L), [], KL.validate.lesson(L).join(' | '));
   assert.ok(m, 'the widget exposes a pure model');
   assert.equal(L.steps.explore.widget, WIDGET);
-  assert.ok(L.version >= 2, 'content changed after review, so the version moved on');
+  assert.equal(L.version, 5, 'content upgraded in NC-NEON-26');
 });
 
 /* ================================================================ 2. the model against SGK */
+/** An ordering question acts out the parts of the model: item i names part i, and no other item does. */
+function sameOrder(items, parts, phrase, textOf) {
+  deepEq(items.map((it) => parts.filter((p) => phrase[p.id].test(it.text.vi)).map((p) => p.id)), parts.map((p) => [p.id]), 'items follow the model order');
+  parts.forEach((p) => assert.match(textOf(p), phrase[p.id], 'the phrase really names model part ' + p.id));
+}
 test('the five steps have the SGK names, in the SGK order (tr.6), with the loop back to step 2', () => {
   deepEq(m.STEPS.map((s) => s.vi), [
     'Đề xuất vấn đề cần tìm hiểu',
@@ -42,8 +47,9 @@ test('the five steps have the SGK names, in the SGK order (tr.6), with the loop 
   deepEq(m.STEPS.map((s) => s.n), [1, 2, 3, 4, 5]);
   assert.match(m.STEPS[3].detail.vi, /quay lại từ bước 2/, 'step 4 carries the return to step 2');
   const order = L.steps.practice.questions.find((q) => q.id === 'p-order');
-  deepEq(order.items.slice(0, 4).map((i) => i.text.vi), m.STEPS.slice(0, 4).map((s) => s.vi), 'the ordering question uses the same names');
-  assert.match(order.items[4].text.vi, /^Viết báo cáo/);
+  /* the items are the five model steps acted out: the phrase naming step i is in model step i and in item i only */
+  const phrase = { propose: /đặt câu hỏi/, predict: /dự đoán khoa học|^Dự đoán/, plan: /^Lập kế hoạch/, do: /ghi lại kết quả|ghi bảng số liệu/, report: /viết báo cáo/i };
+  sameOrder(order.items, m.STEPS, phrase, (x) => x.vi + ' ' + x.detail.vi);
 });
 
 test('the process skills are the five of SGK tr.6 and tr.8, in that order', () => {
@@ -61,7 +67,8 @@ test('measuring steps, report sections and talk parts match SGK tr.9, tr.12 and 
   deepEq(m.REPORT_SECTIONS.map((s) => s.vi.split(':')[0]), ['Mục đích thí nghiệm', 'Chuẩn bị', 'Các bước tiến hành', 'Kết quả', 'Trả lời các câu hỏi']);
   deepEq(m.TALK_PARTS.map((s) => s.vi), ['Mục đích báo cáo, thuyết trình', 'Chuẩn bị và các bước tiến hành', 'Kết quả và thảo luận', 'Kết luận']);
   const talk = L.steps.apply.questions.find((q) => q.id === 'a-talk');
-  deepEq(talk.items.map((i) => i.text.vi), m.TALK_PARTS.map((s) => s.vi), 'the ordering question uses the same four parts');
+  const phrase = { 1: /mục đích/i, 2: /các bước/, 3: /kết quả và thảo luận|bảng nhịp tim trung bình và thảo luận/i, 4: /^Kết luận/ };
+  sameOrder(talk.items, m.TALK_PARTS.map((t) => ({ id: t.n, vi: t.vi })), phrase, (x) => x.vi);
 });
 
 test('the digital timer has exactly the two SGK scales (tr.11): 9,999 s – 0,001 s and 99,99 s – 0,01 s', () => {
@@ -110,10 +117,19 @@ test('average and the sample timings: recomputed by hand', () => {
 });
 
 /* ================================================================ 3. questions recomputed */
+const sum0 = (a) => a.reduce((x, y) => x + y, 0);
 test('p-avg: the answer is the mean of the three timings in the prompt; each common error is a named slip', () => {
   const q = Q('p-avg');
   const nums = q.prompt.vi.match(/\d+,\d+/g).map((s) => +s.replace(',', '.'));
-  deepEq(nums, [4.8, 5, 5.2]);
+  deepEq(nums, [4.3, 5.3, 4.5]);
+  assert.ok(q.answer <= 5 && Math.max(...nums) > 5, 'picked although one trial was over 5 s');
+  assert.equal(q.answer, 4.7);
+  assert.ok(q.explain.vi.includes('14,1 : 3 = 4,7 s') && Math.abs(sum0(nums) - 14.1) < 1e-9);
+  const fig = q.figure.svg;
+  nums.forEach((v, i) => assert.ok(fig.includes('>Lần ' + (i + 1) + ': ' + String(v).replace('.', ',') + ' s<') && fig.includes('>Trial ' + (i + 1) + ': ' + v + ' s<')));
+  assert.ok(!/4[.,]7/.test(fig + q.figure.alt.vi + q.figure.alt.en), 'the figure does not print the average');
+  const before = JSON.stringify([L.steps.hook, L.steps.explore, L.steps.why, L.steps.summary]);
+  assert.ok(!/4[.,]70? ?s/.test(before) && m.average(m.trialTimes(7)) !== q.answer && !m.trialTimes(7).includes(q.answer), 'the average is new to the child');
   const sum = nums.reduce((a, b) => a + b, 0);
   assert.equal(q.answer, Math.round(sum / 3 * 100) / 100);
   const errs = q.commonErrors.map((e) => e.value);
@@ -122,22 +138,36 @@ test('p-avg: the answer is the mean of the three timings in the prompt; each com
   errs.forEach((v) => assert.ok(Math.abs(v - q.answer) > q.tolerance, v + ' is outside the tolerance'));
 });
 
-test('c-range and p-whatif agree with the meter model', () => {
+test('c-range and p-whatif agree with measurement tool selection and meter model', () => {
   const c = Q('c-range');
-  assert.match(c.prompt.vi, /12 giây/);
-  assert.match(correctText(c), /99,99 s/);
+  assert.match(c.prompt.vi, /450 g/);
   assert.equal(m.pickRange(12), 'wide');
-  const w = Q('p-whatif');
-  assert.match(w.prompt.vi, /2,8 s/);
+  /* each balance is read back from its own text: only the keyed one holds 450 g and is fine enough */
+  const gram = (n, u) => +n.replace(',', '.') * (u === 'kg' ? 1000 : 1);
+  const spec = c.options.map((o) => { const x = o.text.vi.match(/GHĐ ([\d,]+) (k?g) và ĐCNN ([\d,]+) (k?g)/); return { max: gram(x[1], x[2]), div: gram(x[3], x[4]), correct: o.correct }; });
+  deepEq(spec, [{ max: 500, div: 1, correct: true }, { max: 200, div: 0.1, correct: false }, { max: 100000, div: 100, correct: false }]);
+  spec.forEach((x) => assert.equal(x.max >= 450 && x.div <= 1, x.correct));
   assert.ok(m.fits('fine', 2.8) && m.fits('wide', 2.8), '2,8 s is inside both ranges');
-  assert.match(correctText(w), /0,01 s/, 'the right answer: still read, to 0,01 s');
+  const w = Q('p-whatif');
+  assert.match(w.prompt.vi, /24 cm.*milimét.*30 cm có ĐCNN 1 cm/);
+  assert.match(correctText(w), /cùng ghi 24 cm, không biết lệch bao nhiêu/);
+  assert.match(w.options[0].feedback.vi, /ĐCNN 1 mm/, 'the plan is repaired with a finer ruler');
+  [23.6, 24.3].forEach((len) => assert.equal(Math.round(len), 24, 'two chopsticks a few millimetres apart both read 24 cm'));
+  const wf = w.figure.svg, ticks = [...wf.matchAll(/<line x1="([\d.]+)" y1="112" x2="\1"/g)].map((x) => +x[1]);
+  assert.equal(ticks.length, 31, 'a 30 cm ruler with one mark per centimetre');
+  const sticks = [...wf.matchAll(/<polygon points="([\d.]+),[\d.]+ ([\d.]+),/g)].map((x) => Math.round((x[2] - x[1]) / 12 * 10) / 10);
+  deepEq(sticks, [24.3, 24], 'chopsticks drawn at 12 px per cm');
   assert.ok(!/OVER/.test(JSON.stringify(L)), 'no invented OVER display: SGK does not describe one');
 });
 
-test('fair-test questions: the keyed plan changes exactly one factor', () => {
-  assert.match(correctText(Q('p-error')), /hai yếu tố/);
-  assert.match(correctText(Q('a-plan')), /cùng sáng, một tưới nhiều/);
-  assert.match(correctText(Q('c-back')), /bước 2/);
+test('fair-test and reliable-measurement questions have keyed answers', () => {
+  assert.match(correctText(Q('p-error')), /một cây/);
+  assert.match(Q('p-error').prompt.vi, /tưới như nhau/, 'one factor only: the flaw is the single plant');
+  assert.match(correctText(Q('a-plan')), /3 ngọn.*cùng thước mm.*trung bình/);
+  assert.match(correctText(Q('c-back')), /Đất thịt giữ nước nhiều hơn vì hạt nhỏ và sít/);
+  assert.match(correctText(Q('c-avg')), /Bớt ảnh hưởng của sai lệch/);
+  assert.match(correctText(Q('p-myth')), /^Giữ lại, vì người đọc/);
+  assert.match(correctText(Q('a-gate')), /chính xác tới đâu/);
 });
 
 test('p-sort: every item sits in the bucket of the skill SGK names', () => {
@@ -145,7 +175,7 @@ test('p-sort: every item sits in the bucket of the skill SGK names', () => {
   deepEq(q.buckets.map((b) => b.id), ['observe', 'measure', 'forecast']);
   const by = {};
   q.items.forEach((i) => { by[i.text.vi] = i.bucket; });
-  assert.equal(by['Ước lượng 12 s rồi chọn thang đo 99,99 s'], 'measure', 'estimating to choose a tool is step 1 of measuring');
+  assert.equal(by['Ước lượng bàn dài khoảng 1 m rồi chọn thước 1,5 m'], 'measure', 'estimating to choose a tool is step 1 of measuring');
   assert.equal(by['Dùng kính hiển vi để xem tế bào biểu bì'], 'observe', 'a microscope extends observation (SGK tr.8)');
   q.items.forEach((i) => assert.ok(i.feedback.vi && i.feedback.en, 'every item answers back'));
 });
@@ -176,11 +206,11 @@ test('hook: the block of SGK Hình 1.1 (12 × 6 × 3 cm) touches the table over 
 
 test('the loop figure: five boxes, the dashed return leaves box 4 and comes back down into box 2, above the labels', () => {
   const svg = L.steps.why.blocks.find((b) => b.type === 'figure' && /quay lại/.test(b.svg)).svg;
-  const boxes = [...svg.matchAll(/<rect x="(\d+)" y="120" width="104" height="74"/g)].map((x) => +x[1] + 52);
-  deepEq(boxes, [70, 194, 318, 442, 566], 'box centres');
-  assert.match(svg, new RegExp('x1="' + boxes[3] + '" y1="120" x2="' + boxes[3] + '" y2="94"'), 'the return starts on top of box 4');
-  assert.match(svg, new RegExp('<line x1="' + boxes[1] + '" y1="94"'), 'and comes down into box 2');
-  assert.match(svg, /<path d="M194,116 /, 'the arrow head points into box 2');
+  const boxes = [...svg.matchAll(/<rect x="(\d+)" y="92" width="60" height="54"/g)].map((x) => +x[1] + 30);
+  deepEq(boxes, [48, 124, 200, 276, 352], 'box centres');
+  assert.match(svg, new RegExp('x1="' + boxes[3] + '" y1="92" x2="' + boxes[3] + '" y2="68"'), 'the return starts on top of box 4');
+  assert.match(svg, new RegExp('<line x1="' + boxes[1] + '" y1="68"'), 'and comes down into box 2');
+  assert.match(svg, /<path d="M124,88 /, 'the arrow head points into box 2');
 });
 
 test('the stopwatch figure: bars and the average line follow the numbers written on them', () => {
@@ -203,7 +233,7 @@ test('the skills figure lists the five skills in SGK order', () => {
   deepEq(pos.slice().sort((a, b) => a - b), pos, 'drawn in order');
 });
 
-test('widget pictures: every SVG height fits its content, Vietnamese text ≥ 28 in the 640 frame', () => {
+test('widget pictures: every SVG height fits its content, text ≥ 29 in the 640 frame', () => {
   const pics = [
     m.planSvg(m.DEFAULT_GROUP, { light: 1, water: 1, soil: 0, plant: 1 }),
     m.watchSvg([4.8, 5, 5.2]),
@@ -214,7 +244,7 @@ test('widget pictures: every SVG height fits its content, Vietnamese text ≥ 28
     const H = +svg.match(/viewBox="0 0 640 (\d+)"/)[1];
     [...svg.matchAll(/<text([^>]*)>/g)].forEach((t) => {
       const y = +t[1].match(/ y="([\d.]+)"/)[1], size = +t[1].match(/font-size="(\d+)"/)[1];
-      if (!/class="en"/.test(t[1])) assert.ok(size >= 28, 'drawn label size ' + size);
+      assert.ok(size >= 29, 'drawn label size ' + size + ' (29 of 640 is 18 on a 400-wide screen), English too');
       assert.ok(y + size * 0.3 <= H, 'text at y=' + y + ' fits the ' + H + ' frame');
     });
   });
@@ -394,4 +424,111 @@ test('nguồn mở đợt 3: blocks 12 × 6 and 12 × 3 at 12 px/cm, cups 52 °C
   [two, err, cups, ice].forEach((q) => viFontsAtLeast18(q.figure.svg));
   assert.equal(L.steps.practice.questions.length, 8);
   assert.equal(L.steps.apply.questions.filter((q) => q.type !== 'open').length, 5);
+});
+
+/* ================= Luật 91: cỡ chữ VI/EN, mép khung theo text-anchor (cộng dồn <g transform>), giãn dòng, không đè nhau ================= */
+function svgTextErrors(svg) {
+  const errs = [], attr = (tag, k) => { const m = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return m ? m[1] : null; };
+  const num = (tag, k, d) => { const v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; };
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!vb) return ['viewBox'];
+  const W = +vb[1], H = +vb[2], minSize = W <= 200 ? 28 : 18 * Math.max(1, W / 400);
+  if (/&amp;amp;/.test(svg)) errs.push('amp');
+  if (W > 400) errs.push('width ' + W);
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  const matrix = (tag) => {
+    let m = [1, 0, 0, 1, 0, 0];
+    for (const t of (attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') {
+        const a = v[0] * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), cx = v[1] || 0, cy = v[2] || 0;
+        m = mul(mul(mul(m, [1, 0, 0, 1, cx, cy]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -cx, -cy]);
+      } else errs.push('transform ' + t[1]);
+    }
+    return m;
+  };
+  const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+  const stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }], rects = [], texts = [];
+  let biId = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>') { stack.pop(); if (!stack.length) return errs.concat('</g>'); }
+    else if (tok[1] !== undefined) stack.push({ m: mul(top.m, matrix(tok[1])), bi: /bi-svg/.test(tok[1]) ? ++biId : top.bi });
+    else if (tok[2] !== undefined) {
+      const a = tok[2], m = mul(top.m, matrix(a));
+      if (Math.abs(m[1]) > 1e-6) continue;
+      const p = at(m, num(a, 'x', 0), num(a, 'y', 0)), w = num(a, 'width', 0) * m[0], h = num(a, 'height', 0) * m[3];
+      if (w > 40 && h >= 24 && w < W - 1) rects.push({ x: p[0], y: p[1], w, h });
+    } else {
+      const a = tok[3], m = mul(top.m, matrix(a)), k = Math.hypot(m[0], m[1]), fs = num(a, 'font-size', 16) * k;
+      let y = num(a, 'y', 0);
+      const spans = [...tok[4].matchAll(/<tspan\b([^>]*)>([^<]*)<\/tspan>/g)].map((s) => [s[1], s[2]]);
+      (spans.length ? spans : [['', tok[4]]]).forEach((s) => {
+        y += num(s[0], 'dy', 0);
+        const txt = plain(s[1]); if (!txt) return;
+        const p = at(m, num(s[0], 'x', num(a, 'x', 0)), y), w = txt.length * 0.55 * fs, an = attr(a, 'text-anchor') || 'start';
+        const l = an === 'middle' ? p[0] - w / 2 : an === 'end' ? p[0] - w : p[0];
+        texts.push({ txt, x: p[0], y: p[1], fs, l, r: l + w, en: /class="[^"]*\ben\b/.test(a), vi: /class="[^"]*\bvi\b/.test(a), bi: top.bi });
+      });
+    }
+  }
+  if (stack.length !== 1) errs.push('<g>');
+  texts.forEach((t) => {
+    if (t.fs < minSize - 1e-6) errs.push('font-size ' + t.fs.toFixed(1) + ' "' + t.txt + '"');
+    if (t.l < 2 || t.r > W - 2 || t.y - 0.72 * t.fs < 0 || t.y + 0.22 * t.fs > H) errs.push('canvas "' + t.txt + '" ' + t.l.toFixed(0) + '..' + t.r.toFixed(0) + ' y' + t.y);
+    const box = rects.filter((r) => t.x >= r.x && t.x <= r.x + r.w && t.y >= r.y && t.y - 0.4 * t.fs <= r.y + r.h).sort((p, q) => p.w * p.h - q.w * q.h)[0];
+    if (box && (t.l < box.x + 6 || t.r > box.x + box.w - 6 || t.y + 0.22 * t.fs > box.y + box.h)) errs.push('box "' + t.txt + '" ' + t.l.toFixed(0) + '..' + t.r.toFixed(0) + ' y' + t.y + ' in ' + box.x + '..' + (box.x + box.w) + ' y..' + (box.y + box.h));
+  });
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+    const p = texts[i], q = texts[j];
+    if (p.bi && p.bi === q.bi && p.vi && q.en && Math.abs(p.x - q.x) < 40 && q.y - p.y < 1.1 * p.fs - 1e-6 ) errs.push('gap "' + p.txt + '" ' + (q.y - p.y));
+    if (p.r > q.l + 1 && q.r > p.l + 1 && p.y + 0.18 * p.fs > q.y - 0.72 * q.fs && q.y + 0.18 * q.fs > p.y - 0.72 * p.fs) errs.push('overlap "' + p.txt + '" / "' + q.txt + '"');
+  }
+  return errs;
+}
+/** Mọi hình của bài: cả hình trong khối <hinh-tro-choi> đang bị ảnh che. */
+function allFigures() {
+  const figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string' && !/<image\b/.test(v.svg)) figs.push([trail, v.svg]);
+    Object.keys(v).forEach((k) => walk(v[k], trail + '.' + k));
+  })(L.steps, ID);
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'lessons', ID, 'lesson.js'), 'utf8');
+  assert.ok(!/&amp;amp;/.test(src), '&amp;amp; hiện thành chữ');
+  const block = JSON.parse(src.match(/KL\.extendLesson\("[^"]+", (\{[\s\S]*?\n\})\); \}\)/)[1]);
+  Object.keys(block.figures).forEach((k) => { if (!figs.some((f) => f[1] === block.figures[k].svg)) figs.push(['block.' + k, block.figures[k].svg]); });
+  return figs;
+}
+test('luật 91: chữ của mọi hình đủ cỡ, nằm trong khung, không đè nhau (+ các ca phủ định)', () => {
+  const figs = allFigures();
+  assert.equal(figs.length, 38, 'every drawn figure of the lesson');
+  /* ba bảng của mô hình (kế hoạch, đồng hồ bấm, cổng quang) dùng chung với widget, rộng 640: chữ phải >= 28,8 */
+  const wide = figs.filter(([, svg]) => /viewBox="0 0 640 /.test(svg));
+  assert.equal(wide.length, 3, 'only the three lab boards are wider than 400');
+  figs.forEach(([where, svg]) => deepEq(svgTextErrors(svg).filter((e) => e !== 'width 640'), [], where));
+  figs.forEach(([where, svg]) => [...svg.matchAll(/<text([^>]*)>([^<]*)</g)].forEach((t) => {
+    if (t[2] === '2.840') return;   // màn hình máy thật dùng dấu chấm ở cả hai ngôn ngữ (SGK tr.11)
+    if (!/class="en"/.test(t[1])) assert.ok(!/\d\.\d/.test(t[2]), where + ' VI decimal comma: ' + t[2]);
+    if (!/class="vi"/.test(t[1])) assert.ok(!/\d,\d/.test(t[2]), where + ' EN decimal point: ' + t[2]);
+  }));
+  const frame = (w, inner) => '<svg viewBox="0 0 ' + w + ' 120">' + inner + '</svg>';
+  const pair = (en, y) => '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="20">Rừng</text><text class="en" x="100" y="' + y + '" text-anchor="middle" font-size="' + en + '">Forest</text></g>';
+  deepEq(svgTextErrors(frame(400, '<rect x="100" y="20" width="200" height="80"/><g transform="translate(100 10)">' + pair(18, 63) + '</g>')), [], 'a good label passes');
+  const bad = (w, inner, re) => assert.match(svgTextErrors(frame(w, inner)).join(' | '), re);
+  bad(400, '<text x="370" y="56" text-anchor="middle" font-size="20">Lệch phải</text>', /canvas/);
+  bad(400, '<text x="390" y="56" text-anchor="start" font-size="20">Mép</text>', /canvas/);
+  bad(400, '<g transform="translate(150 0)"><g transform="translate(200 0)"><text x="0" y="56" font-size="20">Rừng xanh</text></g></g>', /canvas/);
+  bad(400, '<text x="200" y="118" text-anchor="middle" font-size="20">Sát đáy</text>', /canvas/);
+  bad(400, '<rect x="20" y="20" width="220" height="60"/><text x="200" y="56" text-anchor="middle" font-size="20">Lệch phải</text>', /box/);
+  bad(400, pair(17, 63), /font-size 17/);
+  bad(400, pair(18, 60), /gap/);
+  bad(400, '<g transform="scale(0.5)"><text x="200" y="56" font-size="20">Rừng</text></g>', /font-size 10/);
+  bad(400, '<text x="200" y="56" font-size="20">Rừng</text><text x="210" y="60" font-size="20">Cây</text>', /overlap/);
+  bad(400, '<text x="100" y="40" font-size="20"><tspan x="380" dy="20">Rừng</tspan></text>', /canvas/);
+  bad(640, '<text x="200" y="56" font-size="28">Rừng</text>', /width 640.*font-size 28/);
+  bad(400, '<text x="200" y="56" font-size="20">Cơm &amp;amp; rau</text>', /amp/);
 });
