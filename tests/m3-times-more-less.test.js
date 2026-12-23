@@ -83,4 +83,75 @@ test('m3-times-more-less: numeric answers, summary.links, and connect SVG bridge
   const a2 = L.steps.apply.questions.find((q) => q.id === 'm3tm-a2');
   const a2Right = a2.options.find((o) => o.correct);
   assert.ok(a2Right.text.vi.includes(String(8 + 8 * 4)));
+  assert.equal(L.version, 2);
+});
+
+test('Rule 91: mọi chữ SVG nằm gọn trong khung và không chữ nào dưới 18px', () => {
+  function checkSvgTextFits(svg) {
+    const issues = [];
+    const rects = [];
+    for (const m of svg.matchAll(/<rect\b([^>]*)>/g)) {
+      const a = m[1];
+      const g = (k) => { const r = a.match(new RegExp(k + '="([^"]+)"')); return r ? Number(r[1]) : NaN; };
+      const x = g('x'), y = g('y'), w = g('width'), h = g('height');
+      if (Number.isFinite(w) && Number.isFinite(h)) {   // full-width cards too: text straight on a 400 card has 384 to fit in
+        rects.push({ x: Number.isFinite(x) ? x : 0, y: Number.isFinite(y) ? y : 0, w, h, ring: /class="ring"/.test(a) });
+      }
+    }
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([^"]+)"')); return r ? r[1] : null; };
+      const x = Number(g('x')), y = Number(g('y')), fs = Number(g('font-size') || 18);
+      if (fs < 18) issues.push(`font-size=${fs} < 18: "${txt}"`);
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 6);
+      if (boxes.length) {
+        boxes.sort((u, v) => u.w * u.h - v.w * v.h);
+        const box = boxes[0];
+        const estW = txt.length * 0.55 * fs;   // EN font-size is already the real size
+        if (estW >= box.w - 16) issues.push(`"${txt}" (est ${estW.toFixed(1)} >= ${(box.w - 16).toFixed(1)}, fs=${fs}, boxW=${box.w})`);
+      }
+    }
+    return issues;
+  }
+  // Tự kiểm ngược (negative self-test): đảm bảo hàm kiểm tra bắt được chữ tràn khung & chữ < 18px
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="36" font-size="22">Chữ rất dài tràn khung</text></svg>').length > 0);
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><text x="50" y="36" font-size="16">Nhỏ quá</text></svg>').length > 0);
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><rect width="400" height="100"/><text x="200" y="50" font-size="30">Chữ dài nằm thẳng trên thẻ 400</text></svg>').length > 0);
+
+  const { KL } = load({ lessons: ['m3-times-more-less'] });
+  const L = KL.lessons['m3-times-more-less'];
+  const svgs = [];
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string' && v.svg.includes('<svg')) svgs.push(v.svg);
+    for (const k of Object.keys(v)) walk(v[k]);
+  })(L);
+  assert.ok(svgs.length > 0);
+  const allIssues = [];
+  svgs.forEach((svg, i) => {
+    const iss = checkSvgTextFits(svg);
+    if (iss.length) allIssues.push(`svg#${i}: ${iss.join('; ')}`);
+  });
+  assert.deepEqual(allIssues, []);
+});
+
+test('m3-times-more-less: pictures before a question do not work it out; widget defaults are not a practice question', () => {
+  const { KL, ROOT } = load({ lessons: [ID] });
+  const L = KL.lessons[ID];
+  const p2 = L.steps.practice.questions.find((q) => q.id === 'm3tm-p2');
+  assert.ok(!/45 : 9|>9<|5 lần|five 9/.test(p2.figure.svg + JSON.stringify(p2.figure.alt)), 'p2: rope B is one bar, no 5 parts of 9, no 45 : 9');
+  assert.match(p2.figure.svg, /B GẤP A \? LẦN/); assert.match(p2.figure.svg, /B IS \? TIMES A/);
+  assert.equal((p2.figure.svg.match(/>45 m</g) || []).length, 1);
+  const p5 = L.steps.practice.questions.find((q) => q.id === 'm3tm-p5');
+  assert.ok(!/7 × 8/.test(p5.figure.svg)); assert.match(p5.figure.svg, /KỆ = \? BÚT/); assert.match(p5.figure.svg, /SHELF = \? PENCILS/);
+  const sum = L.steps.summary.figure.svg;
+  assert.match(sum, /class="vi"[^>]*>LỚN : BÉ</); assert.match(sum, /class="en"[^>]*>BIG : SMALL</);
+  const src = require('fs').readFileSync(require('path').join(ROOT, 'lessons', ID, 'widgets.js'), 'utf8');
+  assert.match(src, /var big = 21, small = 7;/);
+  assert.match(src, /var xChoices = \[6, 12, 24, 30\]/);
+  const pairs = [...src.matchAll(/\{ b: (\d+), s: (\d+) \}/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(pairs, [[21, 7], [28, 4], [16, 8], [14, 2]]);
+  assert.ok(!pairs.some(([b, s]) => b === 18 && s === 3), 'not p1 (18 and 3)');
+  assert.notEqual(30 % 4, 0, '30 cannot be reduced 4 times, so the widget does not show c1 (36 : 4)');
 });

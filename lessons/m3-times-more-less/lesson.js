@@ -5,24 +5,30 @@
   var INK = '#1e293b', BLUE = '#1d4ed8', GREEN = '#15803d', ORANGE = '#c2410c', PURPLE = '#6d28d9', MUTED = '#64748b';
 
   function q(vi, en) { return { vi: vi, en: en }; }
+  function bi(x, y, vi, en, o) {
+    o = o || {};
+    var sz = o.size || 18, enSz = Math.max(18, Math.round(sz * 0.8));
+    var a = 'x="' + x + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.weight ? ' font-weight="' + o.weight + '"' : '') + (o.fill ? ' fill="' + o.fill + '"' : '');
+    return '<g class="bi-svg"><text class="vi" ' + a + ' y="' + y + '" font-size="' + sz + '">' + KL.svg.esc(vi) + '</text><text class="en" ' + a + ' y="' + (y + sz + 5) + '" font-size="' + enSz + '">' + KL.svg.esc(en) + '</text></g>';
+  }
   function search(term) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term); }
 
   function bar(x, y, w, h, fill, stroke, label, textColor) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
-      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 7) + '" text-anchor="middle" font-size="19" font-weight="800" fill="' + (textColor || INK) + '">' + label + '</text>';
+      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 7) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + (textColor || INK) + '">' + label + '</text>';
   }
 
   function figHook() {
     /* 6 cm (54 px) vs 6 x 3 = 18 cm (3 x 54 = 162 px) vs 6 + 3 = 9 cm (81 px) */
-    var x0 = 132, sc = 9;
+    var x0 = 138, sc = 13;
     return card(
       '<rect x="10" y="10" width="380" height="232" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
-      t(68, 44, 'BAN ĐẦU', 'START', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(68, 44, 'BAN ĐẦU', 'START', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
       bar(x0, 34, 6 * sc, 34, '#dbeafe', BLUE, '6 cm', BLUE) +
-      t(68, 108, 'THÊM 3', 'ADD 3', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
+      bi(68, 108, 'THÊM 3', 'ADD 3', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
       bar(x0, 98, 6 * sc, 34, '#dbeafe', BLUE, '6', BLUE) +
       bar(x0 + 6 * sc, 98, 3 * sc, 34, '#fed7aa', ORANGE, '+3', ORANGE) +
-      t(68, 172, 'GẤP 3 LẦN', '3 TIMES', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bi(68, 172, 'GẤP 3 LẦN', '3 TIMES', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
       bar(x0, 162, 6 * sc, 34, '#bbf7d0', GREEN, '6', GREEN) +
       bar(x0 + 6 * sc, 162, 6 * sc, 34, '#bbf7d0', GREEN, '6', GREEN) +
       bar(x0 + 12 * sc, 162, 6 * sc, 34, '#bbf7d0', GREEN, '6', GREEN),
@@ -35,7 +41,7 @@
     var x0 = 72, u = 64;
     return card(
       '<rect x="10" y="10" width="380" height="218" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>' +
-      t(200, 34, 'GẤP 5 LÊN 4 LẦN', 'SCALE 5 UP 4 TIMES', { size: 19, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bi(200, 34, 'GẤP 5 LÊN 4 LẦN', 'SCALE 5 UP 4 TIMES', { size: 19, weight: 800, fill: GREEN, anchor: 'middle' }) +
       bar(x0, 88, u, 38, '#bbf7d0', GREEN, '5', GREEN) +
       bar(x0 + u, 88, u, 38, '#bbf7d0', GREEN, '5', GREEN) +
       bar(x0 + 2 * u, 88, u, 38, '#bbf7d0', GREEN, '5', GREEN) +
@@ -50,7 +56,7 @@
     var x0 = 72, u = 64;
     return card(
       '<rect x="10" y="10" width="380" height="218" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>' +
-      t(200, 34, 'GIẢM 24 ĐI 4 LẦN', 'REDUCE 24 BY 4 TIMES', { size: 19, weight: 800, fill: ORANGE, anchor: 'middle' }) +
+      bi(200, 34, 'GIẢM 24 ĐI 4 LẦN', 'REDUCE 24 BY 4 TIMES', { size: 19, weight: 800, fill: ORANGE, anchor: 'middle' }) +
       bar(x0, 88, u, 38, '#fed7aa', ORANGE, '6', ORANGE) +
       bar(x0 + u, 88, u, 38, '#f1f5f9', MUTED, '6', MUTED) +
       bar(x0 + 2 * u, 88, u, 38, '#f1f5f9', MUTED, '6', MUTED) +
@@ -65,9 +71,9 @@
     var x0 = 110, u = 64;
     return card(
       '<rect x="10" y="10" width="380" height="222" rx="14" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>' +
-      t(56, 48, 'SỐ BÉ', 'SMALL', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(56, 48, 'SỐ BÉ', 'SMALL', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
       bar(x0, 38, u, 34, '#dbeafe', BLUE, '8', BLUE) +
-      t(56, 110, 'SỐ LỚN', 'BIG', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
+      bi(56, 110, 'SỐ LỚN', 'BIG', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
       bar(x0, 100, u, 34, '#f3e8ff', PURPLE, '8', PURPLE) +
       bar(x0 + u, 100, u, 34, '#f3e8ff', PURPLE, '8', PURPLE) +
       bar(x0 + 2 * u, 100, u, 34, '#f3e8ff', PURPLE, '8', PURPLE) +
@@ -79,36 +85,33 @@
 
   function figSummary() {
     return card(
-      '<rect x="10" y="10" width="380" height="250" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
+      '<rect x="10" y="10" width="380" height="272" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
       '<rect x="24" y="24" width="168" height="96" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      t(108, 48, 'GẤP n LẦN', 'TIMES n', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bi(108, 48, 'GẤP n LẦN', 'TIMES n', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
       '<text x="108" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">x × n</text>' +
       '<rect x="208" y="24" width="168" height="96" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-      t(292, 48, 'GIẢM n LẦN', 'DIVIDE BY n', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
+      bi(292, 48, 'GIẢM n LẦN', 'DIVIDE BY n', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }) +
       '<text x="292" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + ORANGE + '">x : n</text>' +
-      '<rect x="24" y="138" width="168" height="96" rx="12" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      t(108, 162, 'GẤP MẤY LẦN', 'HOW MANY ×', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
-      '<text x="108" y="220" text-anchor="middle" font-size="20" font-weight="800" fill="' + PURPLE + '">BIG : SMALL</text>' +
-      '<rect x="208" y="138" width="168" height="96" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      t(292, 162, 'THÊM / BỚT', 'ADD / SUB', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
-      '<text x="292" y="220" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">+ n  |  − n</text>',
-      270
+      '<rect x="24" y="138" width="168" height="118" rx="12" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+      bi(108, 160, 'GẤP MẤY LẦN', 'HOW MANY ×', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
+      bi(108, 220, 'LỚN : BÉ', 'BIG : SMALL', { size: 20, weight: 800, fill: PURPLE, anchor: 'middle' }) +
+      '<rect x="208" y="138" width="168" height="118" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+      bi(292, 160, 'THÊM / BỚT', 'ADD / SUB', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      '<text x="292" y="226" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">+ n  |  − n</text>',
+      292
     );
   }
 
   function figPracticeRatio() {
-    /* 45 vs 9 -> 5 bars of 48 px = 240 px */
-    var x0 = 112, u = 48, bars = '';
-    for (var i = 0; i < 5; i++) {
-      bars += bar(x0 + i * u, 98, u, 34, '#f3e8ff', PURPLE, '9', PURPLE);
-    }
+    /* 45 vs 9 -> rope B is one solid bar 5 x 48 = 240 px long, no dividers: the child finds how many A fit */
+    var x0 = 112, u = 48, bars = bar(x0, 98, 5 * u, 34, '#f3e8ff', PURPLE, '45 m', PURPLE);
     return card(
       '<rect x="10" y="10" width="380" height="218" rx="14" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>' +
-      t(56, 48, 'DÂY A', 'ROPE A', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(56, 48, 'DÂY A', 'ROPE A', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
       bar(x0, 38, u, 34, '#dbeafe', BLUE, '9 m', BLUE) +
-      t(56, 108, 'DÂY B', 'ROPE B', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
+      bi(56, 108, 'DÂY B', 'ROPE B', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
       bars +
-      '<text x="200" y="176" text-anchor="middle" font-size="22" font-weight="800" fill="' + PURPLE + '">45 : 9 = ?</text>',
+      bi(200, 168, 'B GẤP A ? LẦN', 'B IS ? TIMES A', { size: 22, weight: 800, fill: PURPLE, anchor: 'middle' }),
       238
     );
   }
@@ -121,9 +124,9 @@
     }
     return card(
       '<rect x="10" y="10" width="380" height="218" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>' +
-      t(200, 34, 'GẤP 7 LÊN 8 LẦN', '7 SCALED UP 8 TIMES', { size: 19, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bi(200, 34, 'GẤP 7 LÊN 8 LẦN', '7 SCALED UP 8 TIMES', { size: 19, weight: 800, fill: GREEN, anchor: 'middle' }) +
       bars +
-      '<text x="200" y="172" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">7 × 8 = ?</text>',
+      bi(200, 166, 'KỆ = ? BÚT', 'SHELF = ? PENCILS', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' }),
       238
     );
   }
@@ -133,21 +136,21 @@
     var x0 = 124, u = 54;
     return card(
       '<rect x="10" y="10" width="380" height="222" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-      t(66, 48, 'THÙNG A', 'BIN A', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
+      bi(66, 48, 'THÙNG A', 'BIN A', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
       bar(x0, 38, u, 34, '#dbeafe', BLUE, '8', BLUE) +
-      t(66, 108, 'THÙNG B', 'BIN B', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bi(66, 108, 'THÙNG B', 'BIN B', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
       bar(x0, 98, u, 34, '#bbf7d0', GREEN, '8', GREEN) +
       bar(x0 + u, 98, u, 34, '#bbf7d0', GREEN, '8', GREEN) +
       bar(x0 + 2 * u, 98, u, 34, '#bbf7d0', GREEN, '8', GREEN) +
       bar(x0 + 3 * u, 98, u, 34, '#bbf7d0', GREEN, '8', GREEN) +
-      t(200, 162, 'TỔNG CẢ HAI THÙNG = ?', 'TOTAL IN BOTH BINS = ?', { size: 19, weight: 800, fill: INK, anchor: 'middle' }),
+      bi(200, 162, 'TỔNG CẢ HAI THÙNG = ?', 'TOTAL IN BOTH BINS = ?', { size: 19, weight: 800, fill: INK, anchor: 'middle' }),
       242
     );
   }
 
   KL.registerLesson({
     id: 'm3-times-more-less',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q(
       'Vì sao “gấp 3 lần” lại khác hẳn “thêm 3”, còn “giảm 4 lần” lại khác hẳn “bớt 4”?',
@@ -294,25 +297,25 @@
             id: 'm3tm-p1',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q('Đề bài: “Con gà nặng 3 kg, con chó nặng 15 kg. Hỏi con chó nặng gấp mấy lần con gà?” Hùng viết: 15 − 3 = 12 (lần). Hùng sai ở đâu?', 'Problem: “A chicken weighs 3 kg and a dog weighs 15 kg. How many times heavier is the dog?” Hung writes 15 − 3 = 12 times. What is his mistake?'),
+            prompt: q('Đề bài: “Con gà nặng 3 kg, con chó nặng 18 kg. Hỏi con chó nặng gấp mấy lần con gà?” Hùng viết: 18 − 3 = 15 (lần). Hùng sai ở đâu?', 'Problem: “A chicken weighs 3 kg and a dog weighs 18 kg. How many times heavier is the dog?” Hung writes 18 − 3 = 15 times. What is his mistake?'),
             options: [
               {
-                text: q('Hùng dùng phép trừ thay vì chia; đúng phải là 15 : 3 = 5 (lần).', 'Hung subtracted instead of dividing; it should be 15 ÷ 3 = 5 times.'),
-                feedback: q('Chính xác! 15 − 3 = 12 kg là “nặng hơn mấy kg”, còn “nặng gấp mấy lần” phải lấy 15 : 3 = 5 lần.', 'Right! 15 − 3 = 12 kg is “how many kg heavier”; “how many times” is 15 ÷ 3 = 5 times.'),
+                text: q('Hùng dùng phép trừ thay vì chia; đúng là 18 : 3 = 6.', 'Hung subtracted, not divided; it is 18 ÷ 3 = 6.'),
+                feedback: q('Chính xác! 18 − 3 = 15 kg là “nặng hơn mấy kg”, còn “nặng gấp mấy lần” phải lấy 18 : 3 = 6 lần.', 'Right! 18 − 3 = 15 kg is “how many kg heavier”; “how many times” is 18 ÷ 3 = 6 times.'),
                 correct: true
               },
               {
-                text: q('Hùng trừ sai 15 − 3; đúng phải là 13 lần.', 'Hung subtracted wrong; 15 − 3 should be 13 times.'),
-                feedback: q('15 − 3 = 12 không sai phép trừ, mà sai vì hỏi “gấp mấy lần” phải chia 15 : 3.', 'The subtraction is not the issue; “how many times” requires division 15 ÷ 3.'),
+                text: q('Hùng tính sai phép trừ 18 − 3; đúng là 16 (lần).', 'Hung subtracted wrong; 18 − 3 should be 16 times.'),
+                feedback: q('18 − 3 = 15 không sai phép trừ, mà sai vì hỏi “gấp mấy lần” phải chia 18 : 3.', 'The subtraction is not the issue; “how many times” requires division 18 ÷ 3.'),
                 correct: false
               },
               {
-                text: q('Hùng phải lấy 3 : 15 mới tìm được số lần.', 'Hung should compute 3 ÷ 15 to find the times.'),
-                feedback: q('Muốn biết số lớn gấp mấy lần số bé, ta luôn lấy **số lớn chia cho số bé**: 15 : 3 = 5.', 'Always divide the **larger** number by the **smaller** number: 15 ÷ 3 = 5.'),
+                text: q('Hùng phải lấy 3 : 18 mới tìm được đúng số lần.', 'Hung should compute 3 ÷ 18 to find the times.'),
+                feedback: q('Muốn biết số lớn gấp mấy lần số bé, ta luôn lấy **số lớn chia cho số bé**: 18 : 3 = 6.', 'Always divide the **larger** number by the **smaller** number: 18 ÷ 3 = 6.'),
                 correct: false
               }
             ],
-            explain: q('Số lớn gấp mấy lần số bé = Số lớn : Số bé = 15 : 3 = 5 (lần).', 'How many times as heavy = Larger ÷ Smaller = 15 ÷ 3 = 5 times.')
+            explain: q('Số lớn gấp mấy lần số bé = Số lớn : Số bé = 18 : 3 = 6 (lần).', 'How many times as heavy = Larger ÷ Smaller = 18 ÷ 3 = 6 times.')
           },
           {
             id: 'm3tm-p2',
@@ -321,7 +324,7 @@
             prompt: q('Nhìn sơ đồ: đoạn dây A dài 9 m, đoạn dây B dài 45 m. Hỏi đoạn dây B dài gấp mấy lần đoạn dây A?', 'Look at the diagram: Rope A is 9 m long and Rope B is 45 m long. How many times longer is Rope B than Rope A?'),
             figure: {
               svg: figPracticeRatio(),
-              alt: q('Sơ đồ đoạn dây A dài 9 m và đoạn dây B gồm 5 đoạn 9 m bằng 45 m.', 'Bar model showing Rope A as 9 m and Rope B as five 9 m sections totaling 45 m.')
+              alt: q('Sơ đồ: dây A là một thanh ngắn 9 m, dây B là một thanh dài 45 m; hỏi B gấp A mấy lần.', 'Bar model: Rope A is a short 9 m bar, Rope B is one long 45 m bar. How many times as long as A is B?')
             },
             answer: 5,
             tolerance: 0,
@@ -481,8 +484,8 @@
           { id: 'm3tm-r2', front: q('Muốn giảm một số đi n lần ta làm phép tính gì?', 'Which operation scales a number down by n times?'), back: q('Lấy số đó chia cho n (: n).', 'Divide the number by n (÷ n).') },
           { id: 'm3tm-r3', front: q('Muốn biết số lớn gấp mấy lần số bé ta làm thế nào?', 'How do you find how many times bigger one number is than another?'), back: q('Lấy số lớn chia cho số bé (số lớn : số bé).', 'Divide the larger number by the smaller number (big ÷ small).') },
           { id: 'm3tm-r4', front: q('“Gấp 4 lần” và “Thêm 4 đơn vị” khác nhau thế nào?', 'How do “4 times as many” and “4 more” differ?'), back: q('“Gấp 4 lần” là × 4; “thêm 4 đơn vị” là + 4.', '“4 times” is × 4; “4 more” is + 4.') },
-          { id: 'm3tm-r5', front: q('“Giảm 5 lần” và “Bớt 5 đơn vị” khác nhau thế nào?', 'How do “5 times less” and “5 fewer” differ?'), back: q('“Giảm 5 lần” là : 5; “bớt 5 đơn vị” là − 5.', '“5 times less” is ÷ 5; “5 fewer” is − 5.') },
-          { id: 'm3tm-r6', front: q('Số 35 gấp số 7 mấy lần, và lớn hơn số 7 bao nhiêu đơn vị?', '35 is how many times 7, and how much more than 7?'), back: q('Gấp 5 lần (35 : 7 = 5); lớn hơn 28 đơn vị (35 − 7 = 28).', '5 times as big (35 ÷ 7 = 5); 28 more (35 − 7 = 28).') }
+          { id: 'm3tm-r5', front: q('“Giảm 6 lần” và “Bớt 6 đơn vị” khác nhau thế nào?', 'How do “6 times less” and “6 fewer” differ?'), back: q('“Giảm 6 lần” là : 6; “bớt 6 đơn vị” là − 6.', '“6 times less” is ÷ 6; “6 fewer” is − 6.') },
+          { id: 'm3tm-r6', front: q('Số 42 gấp số 7 mấy lần, và lớn hơn số 7 bao nhiêu đơn vị?', '42 is how many times 7, and how much more than 7?'), back: q('Gấp 6 lần (42 : 7 = 6); lớn hơn 35 đơn vị (42 − 7 = 35).', '6 times as big (42 ÷ 7 = 6); 35 more (42 − 7 = 35).') }
         ]
       }
     }

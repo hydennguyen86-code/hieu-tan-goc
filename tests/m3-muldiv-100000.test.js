@@ -441,7 +441,7 @@ test('written-calculation chains show the product, the zero in the quotient and 
   assert.equal(4358 * 4 + 3, 17435);
 });
 
-test('mental pictures show four pairs of 10 000 cards and six equal parts of 6 000', () => {
+test('mental pictures show four pairs of 10 000 cards and six equal parts of 5 000', () => {
   const [mul, div] = chainOf('Tính nhẩm');
   const cards = Array.from(mul.svg.matchAll(/(<g\b[^>]*class="ncard"[^>]*>)(<rect\b[^>]*>)([\s\S]*?)<\/g>/g));
   assert.equal(cards.length, 8);
@@ -462,11 +462,13 @@ test('mental pictures show four pairs of 10 000 cards and six equal parts of 6 0
   const parts = barsOf(div.svg);
   assert.equal(parts.length, 6);
   assert.ok(parts[0].width > 0);
-  for (const part of parts) assert.deepEqual(part, { role: 'part', value: 6000, width: parts[0].width });
-  assert.equal(parts.reduce((sum, part) => sum + part.value, 0), 36000);
+  for (const part of parts) assert.deepEqual(part, { role: 'part', value: 5000, width: parts[0].width });
+  assert.equal(parts.reduce((sum, part) => sum + part.value, 0), 30000);
   const labels = textMarks(div.svg).map((mark) => mark.text);
-  assert.ok(labels.includes('36 000'));
-  assert.equal(labels.filter((label) => label === '6 000').length, 6);
+  assert.ok(labels.includes('30 000'));
+  assert.equal(labels.filter((label) => label === '5 000').length, 6);
+  // not the first step of p-div-error (42 : 6 = 7) or of a-check-order (48 : 6 = 8), and not the answer of c-story (9 000)
+  assert.ok(!labels.some((label) => /42|48|9 000/.test(label)), 'the mental division repeats no step or answer of the lesson');
 });
 
 /* ---------- question facts ---------- */
@@ -524,19 +526,27 @@ test('c-zero gives 9 042, with dropped and misplaced zero distractors', () => {
   mcqAnswers(q, quotient, [noZero, noZero * 10]);
 });
 
-test('c-mental gives 20 000 and c-story gives 6 000', () => {
+test('c-mental gives 20 000 and c-story gives 9 000', () => {
   const mental = question('c-mental'), story = question('c-story');
   const mentalAnswer = m.divSteps(60000, 3).quotient;
-  const storyAnswer = m.divSteps(24000, 4).quotient;
-  assert.deepEqual([mentalAnswer, storyAnswer], [20000, 6000]);
+  const storyAnswer = m.divSteps(27000, 3).quotient;
+  assert.deepEqual([mentalAnswer, storyAnswer], [20000, 9000]);
   mentions(mental.prompt, 60000, 3);
-  mentions(story.prompt, 24000, 4);
-  mcqAnswers(mental, mentalAnswer, [mentalAnswer / 10, 60000 / 2]);
-  // "giảm đi 4 lần" mixed up with "gấp lên 4 lần" (× 4, still within 100 000) and with "bớt đi 4"
-  mcqAnswers(story, storyAnswer, [24000 * 4, 24000 - 4]);
-  assert.ok(24000 * 4 <= limit);
-  // the picture is the widget's own "reduce" story with the same numbers
+  mentions(story.prompt, 27000, 3);
+  // "thiếu một chữ số 0" and "bớt đi 3" instead of "chia 3"; 30 000 is avoided because it is p-mental's answer
+  mcqAnswers(mental, mentalAnswer, [mentalAnswer / 10, 60000 - 3]);
+  // "giảm đi 3 lần" mixed up with "gấp lên 3 lần" (× 3, still within 100 000) and with "bớt đi 3"
+  mcqAnswers(story, storyAnswer, [27000 * 3, 27000 - 3]);
+  assert.ok(27000 * 3 <= limit);
+  // the picture is the lesson's own "reduce" story: 3 equal bars of 9 000 make 27 000, and the small tank is one bar
+  const bars = barsOf(story.figure.svg);
+  assert.deepEqual(bars.filter((b) => b.role === 'row1').map((b) => b.value), [9000, 9000, 9000]);
+  assert.deepEqual(bars.filter((b) => b.role === 'row2').map((b) => b.value), [9000]);
+  const shown = textMarks(story.figure.svg).map((mark) => mark.text);
+  assert.ok(shown.includes('27 000') && shown.includes('?') && !shown.includes('9 000'), 'the picture shows 27 000 and ?, not the answer');
+  // and it is not the widget's "reduce" problem, which the child already did in explore
   assert.deepEqual([m.story('reduce').a, m.story('reduce').b], [24000, 4]);
+  assert.notDeepEqual([m.story('reduce').a, m.story('reduce').b], [27000, 3]);
 });
 
 test('p-mul gives 73 521 and p-mul-error shows the no-carry result and explains 64 952', () => {
@@ -596,13 +606,14 @@ test('p-rem and its variant reject a remainder at least as big as the divisor', 
   }
 });
 
-test('p-mental gives 20 000 and 60 000 and p-whatif gives one more 21 427', () => {
+test('p-mental gives 30 000 and 60 000 and p-whatif gives one more 21 427', () => {
   const mental = question('p-mental'), whatif = question('p-whatif');
-  const divided = m.divSteps(80000, 4).quotient, multiplied = m.mulSteps(15000, 4).result;
-  assert.deepEqual([divided, multiplied], [20000, 60000]);
-  mentions(mental.prompt, 80000, 4);
+  const divided = m.divSteps(90000, 3).quotient, multiplied = m.mulSteps(15000, 4).result;
+  assert.deepEqual([divided, multiplied], [30000, 60000]);
+  mentions(mental.prompt, 90000, 3);
+  assert.notEqual(divided, question('c-mental').options.find((o) => o.correct).text.vi.replace(/\D/g, '') * 1, 'not the same answer as c-mental');
   mentions(mental.variants[0].prompt, 15000, 4);
-  mcqAnswers(mental, divided, [divided / 10, 80000 / 2]);
+  mcqAnswers(mental, divided, [divided / 10, 90000 / 2]);
   mcqAnswers(mental.variants[0], multiplied, [15000 + 4000, m.mulNoCarry(15000, 4)]);
 
   const a = 21427, before = m.mulSteps(a, 3).result, after = m.mulSteps(a, 4).result;
@@ -620,8 +631,8 @@ test('p-choose-sort uses multiplication for a whole of equal parts or a times-as
     [12500, 4, 'mul'], // Whole of four equal boxes.
     [12500, 4, 'div'], // One of four equal shares.
     [12500, 5, 'div'], // Number of bags of five.
-    [12000, 3, 'mul'], // Three times as many trees.
-    [12000, 3, 'div'], // Three times fewer trees.
+    [15000, 2, 'mul'], // Two times as many trees.
+    [15000, 5, 'div'], // Five times fewer trees.
     [8500, 6, 'mul']   // Whole of six equal days.
   ];
   assert.equal(q.items.length, expected.length);
@@ -647,16 +658,18 @@ test('a-eggs counts full trays and a-two-step subtracts the rice unloaded once',
   numericAnswers(rice, initial - unloaded, [initial, 12500 - unloaded, m.mulSteps(12500 - unloaded, 3).result]);
 });
 
-test('a-check multiplies the quotient by the divisor and adds the remainder to recover 23 459', () => {
+test('a-check multiplies the quotient by the divisor and adds the remainder to recover 29 843', () => {
   const check = question('a-check');
-  const a = 23459, d = 4, { q, r } = m.divSteps(a, d).result;
+  const a = 29843, d = 7, { q, r } = m.divSteps(a, d).result;
+  assert.deepEqual([q, r], [4263, 2]);
+  assert.ok(!numberTokens(question('p-rem').prompt.vi).includes(grouped(a)), 'not the p-rem division');
   mentions(check.prompt, a, d, q, r);
   for (const lang of languages) {
     const text = correctOf(check).text[lang];
     assert.equal(text, `${grouped(q)} × ${d} + ${r}`);
     const [quotient, divisor, remainder] = numbersIn(text);
     assert.equal(m.mulSteps(quotient, divisor).result + remainder, a);
-    assert.equal(m.inverse(':', a, d, { q, r })[lang], `${text} = 23 459`);
+    assert.equal(m.inverse(':', a, d, { q, r })[lang], `${text} = 29 843`);
     assert.deepEqual(Array.from(wrongOf(check), (option) => option.text[lang]).sort(),
       [`${grouped(q)} + ${d} + ${r}`, `${grouped(q)} × ${d}`].sort());
   }
@@ -751,7 +764,10 @@ test('muldiv-lab registers and offers valid examples with a quotient zero and a 
   assert.equal(typeof KL.widgets[widget], 'function');
   assert.equal(steps.explore.widget, widget);
   assert.equal(m.MAX, limit);
-  assert.ok(m.EXAMPLES.x.length > 0);
+  assert.deepEqual(JSON.parse(JSON.stringify(m.EXAMPLES)), { x: [[21427, 3], [14263, 5], [18326, 4], [20000, 4]], ':': [[36248, 4], [48024, 6], [17435, 4], [25619, 6]] });
+  assert.deepEqual([14263 * 5, 18326 * 4, 48024 / 6], [71315, 73304, 8004]);
+  // the examples are not the lesson's own exercises (c-mul 13 052 × 6, c-zero 45 210 : 5, p-mul-error 16 238 × 4)
+  for (const [a, d] of [...m.EXAMPLES.x, ...m.EXAMPLES[':']]) assert.ok(![[13052, 6], [45210, 5], [16238, 4]].some(([x, y]) => x === a && y === d), a + ' ' + d);
   for (const [a, d] of m.EXAMPLES.x) {
     assert.ok(Number.isInteger(a) && a >= 1 && Number.isInteger(d) && d >= 2 && d <= 9);
     assert.ok(a * d <= limit);
@@ -769,7 +785,7 @@ test('muldiv-lab registers and offers valid examples with a quotient zero and a 
 
 /* Ideas added 10/12/2026 (Illustrative Mathematics K–5 Grade 4 Unit 6, idea only; see docs/spec-lop3/m3-muldiv-100000.md). */
 test('nguồn mở đợt 3: split by five places adds to 64 281; what-if digit rings the thousands and does not show the answer', () => {
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   assert.ok(steps.why.blocks.length <= 14);
   const ids = steps.why.blocks.map((b) => b.id || (b.question && b.question.id) || b.type);
   assert.equal(ids[ids.indexOf('m3-md100k-fig-split-places') - 1], 'chain');
@@ -785,3 +801,69 @@ test('nguồn mở đợt 3: split by five places adds to 64 281; what-if digit 
   assert.ok(!/67 281|3 000/.test(w.figure.svg), 'the picture does not show the answer');
 });
 function fmtVi(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+test('Rule 91: mọi chữ SVG nằm gọn trong khung và không chữ nào dưới 18px', () => {
+  function checkSvgTextFits(svg) {
+    const issues = [];
+    const rects = [];
+    for (const m of svg.matchAll(/<rect\b([^>]*)>/g)) {
+      const a = m[1];
+      const g = (k) => { const r = a.match(new RegExp(k + '="([^"]+)"')); return r ? Number(r[1]) : NaN; };
+      const x = g('x'), y = g('y'), w = g('width'), h = g('height');
+      if (Number.isFinite(w) && Number.isFinite(h)) {   // full-width cards too: text straight on a 400 card has 384 to fit in
+        rects.push({ x: Number.isFinite(x) ? x : 0, y: Number.isFinite(y) ? y : 0, w, h, ring: /class="ring"/.test(a) });
+      }
+    }
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([^"]+)"')); return r ? r[1] : null; };
+      const x = Number(g('x')), y = Number(g('y')), fs = Number(g('font-size') || 18);
+      if (fs < 18) issues.push(`font-size=${fs} < 18: "${txt}"`);
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 6);
+      if (boxes.length) {
+        boxes.sort((u, v) => u.w * u.h - v.w * v.h);
+        const box = boxes[0];
+        const estW = txt.length * 0.55 * fs;   // EN font-size is already the real size
+        const pad = box.ring ? 0 : 16;   // only a digit ring may be filled edge to edge
+        if (estW >= box.w - pad) issues.push(`"${txt}" (est ${estW.toFixed(1)} >= ${(box.w - pad).toFixed(1)}, fs=${fs}, boxW=${box.w})`);
+      }
+    }
+    return issues;
+  }
+  // Tự kiểm ngược (negative self-test): đảm bảo hàm kiểm tra bắt được chữ tràn khung & chữ < 18px
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="36" font-size="22">Chữ rất dài tràn khung</text></svg>').length > 0);
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><text x="50" y="36" font-size="16">Nhỏ quá</text></svg>').length > 0);
+  assert.ok(checkSvgTextFits('<svg viewBox="0 0 400 100"><rect width="400" height="100"/><text x="200" y="50" font-size="30">Chữ dài nằm thẳng trên thẻ 400</text></svg>').length > 0);
+
+  const svgs = [];
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string' && v.svg.includes('<svg')) svgs.push(v.svg);
+    for (const k of Object.keys(v)) walk(v[k]);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  const allIssues = [];
+  svgs.forEach((svg, i) => {
+    const iss = checkSvgTextFits(svg);
+    if (iss.length) allIssues.push(`svg#${i}: ${iss.join('; ')}`);
+  });
+  assert.deepEqual(allIssues, []);
+});
+
+test('a-connect starts 21 316 × 4 at the ones and a-check-order is the long division 48 312 : 6', () => {
+  const c = question('a-connect');
+  const first = m.mulSteps(21316, 4).steps[0];
+  assert.deepEqual([first.product, first.write, first.carryOut], [24, 4, 2]);
+  assert.equal(correctOf(c).text.vi, '4 (nhớ 2)'); assert.equal(correctOf(c).text.en, '4 (carry 2)');
+  assert.deepEqual(Array.from(wrongOf(c), (o) => o.text.vi), ['8', '2 (nhớ 4)']);
+  assert.match(c.figure.svg, /21 316 × 4/); assert.ok(!/21 427/.test(c.figure.svg + JSON.stringify(c.prompt)));
+  const order = steps.apply.questions.find((q) => q.id === 'a-check-order');
+  const calc = m.divSteps(48312, 6);
+  assert.deepEqual([calc.quotient, calc.remainder], [8052, 0]);
+  assert.equal(order.items.length, 4);
+  assert.deepEqual(Array.from(order.items, (it) => it.text.vi), ['48 : 6 = 8, viết 8', 'Hạ 3; 3 : 6 = 0, viết 0', 'Hạ 1; 31 : 6 = 5 dư 1', 'Hạ 2; 12 : 6 = 2. Thử 8 052 × 6']);
+  order.items.forEach((it) => { assert.ok(!/:/.test(it.text.en) && it.text.en.includes('÷'), it.text.en); });
+  assert.deepEqual([48 % 6, 31 - 30, 12 % 6, 8052 * 6], [0, 1, 0, 48312]);
+  assert.ok(!/42 168/.test(JSON.stringify(order)), 'not the p-div-error division');
+});

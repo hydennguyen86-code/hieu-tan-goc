@@ -52,7 +52,7 @@
   /* ---------- chain 4: mental maths with round thousands (plain number cards, counted: <g class="ncard">) ---------- */
   function ncard(x, y, label, value, fill, ink, w) {
     w = w || 70;
-    return '<g class="ncard" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + num(x + w / 2, y + 24, label, 22, INK) + '</g>';
+    return '<g class="ncard" data-value="' + value + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="32" rx="6" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>' + num(x + w / 2, y + 23, label, 18, INK) + '</g>';
   }
   var picMentalMul = card((function () {
     var s = '';
@@ -64,15 +64,18 @@
     return s + num(200, 148, '20 000 × 4 = 80 000', 30, INK) + T(200, 186, '2 chục nghìn × 4 = 8 chục nghìn', '2 ten thousands × 4 = 8 ten thousands', { size: 22, weight: 800, fill: '#be123c' });
   })(), 214);
   var picMentalDiv = card((function () {
-    var s = '<path d="M10,52 q0,-12 12,-12 H190 l10,-12 l10,12 H378 q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' + num(200, 22, '36 000', 22, INK);
-    for (var i = 0; i < 6; i++) s += '<rect class="bar" data-role="part" data-value="6000" x="' + (10 + i * 63.3).toFixed(1) + '" y="60" width="63.3" height="40" rx="4" fill="' + (i === 0 ? '#fde68a' : '#bfdbfe') + '" stroke="' + (i === 0 ? '#b45309' : '#1d4ed8') + '" stroke-width="3"/>' +
-      num((10 + i * 63.3 + 31.6).toFixed(1), 88, '6 000', 22, INK);
-    return s + num(200, 148, '36 000 : 6 = 6 000', 30, INK) + T(200, 186, '36 nghìn : 6 = 6 nghìn', '36 thousand ÷ 6 = 6 thousand', { size: 22, weight: 800, fill: '#6d28d9' });
+    var s = '<path d="M2,52 q0,-12 12,-12 H190 l10,-12 l10,12 H386 q12,0 12,12" fill="none" stroke="' + INK + '" stroke-width="3"/>' + num(200, 22, '30 000', 22, INK);
+    for (var i = 0; i < 6; i++) s += '<rect class="bar" data-role="part" data-value="5000" x="' + (2 + i * 66) + '" y="60" width="66" height="40" rx="4" fill="' + (i === 0 ? '#fde68a' : '#bfdbfe') + '" stroke="' + (i === 0 ? '#b45309' : '#1d4ed8') + '" stroke-width="3"/>' +
+      num(2 + i * 66 + 33, 86, '5 000', 18, INK);
+    return s + num(200, 148, '30 000 : 6 = 5 000', 30, INK) + T(200, 186, '30 nghìn : 6 = 5 nghìn', '30 thousand ÷ 6 = 5 thousand', { size: 22, weight: 800, fill: '#6d28d9' });
   })(), 214);
 
   /* ---------- chain 5: choosing × or : from a bar diagram ---------- */
   function barCard(id, o) { return card(M.barSvg(M.story(id), o), 220); }
-  var picBarTimes = barCard('times'), picBarShare = barCard('share'), picBarGroups = barCard('groups'), picBarGap = barCard('gap'), picBarReduce = barCard('reduce');
+  var picBarTimes = barCard('times'), picBarShare = barCard('share'), picBarGroups = barCard('groups'), picBarGap = barCard('gap');
+  /* c-story: its own numbers, so it does not repeat the widget's "reduce" problem (24 000 : 4) */
+  var STORY_REDUCE = { id: 'reduce', kind: 'reduce', a: 27000, b: 3, unit: { vi: 'l', en: 'l' }, rows: [{ vi: 'Bể to', en: 'Big' }, { vi: 'Bể nhỏ', en: 'Small' }] };
+  var picBarReduce = card(M.barSvg(STORY_REDUCE), 220);
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
@@ -82,7 +85,7 @@
     }
     var s = '<svg viewBox="0 0 400 1168" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1168" fill="#f8fafc"/>';
     s += '<circle cx="200" cy="64" r="52" fill="#fde68a" stroke="#b45309" stroke-width="4"/>' + num(200, 73, '100 000', 24, '#b45309');
-    s += cell(16, 132, 244, M.columnSvg(21427, 3, { cx: 200, y: 142, cell: 34, size: 26 }), ['Nhân từ phải, nhớ', 'Multiply from the right'], P[4].ink);
+    s += cell(16, 132, 244, M.columnSvg(21427, 3, { cx: 200, y: 142, cell: 36, size: 26 }), ['Nhân từ phải, nhớ', 'Multiply from the right'], P[4].ink);
     s += cell(16, 392, 248, M.divSvg(36248, 4, { x: 84, y: 400, cell: 26, size: 22 }), ['Chia từ trái, giữ số 0', 'Divide from the left, keep 0s'], P[3].ink);
     s += cell(16, 656, 240, num(200, 728, '17 435 : 4', 34, INK) + T(200, 774, '= 4 358 (dư 3)', '= 4 358 r 3', { size: 30, weight: 800, fill: PURPLE }), ['Số dư bé hơn số chia', 'Remainder < divisor'], RED);
     s += cell(16, 912, 240, num(200, 984, '4 358 × 4 + 3', 32, INK) + num(200, 1034, '= 17 435', 32, GREEN) + tick(294, 1008), ['Thử lại bằng phép nhân', 'Check with ×'], GREEN);
@@ -100,7 +103,7 @@
   var SPLIT = [[20000, 14, 44], [1000, 141, 44], [400, 268, 44], [20, 77, 116], [7, 205, 116]];
   var picSplitPlaces = card(num(200, 32, '21 427 × 3', 24, INK) + SPLIT.map(function (p) {
     return '<g class="part" data-value="' + p[0] * 3 + '"><rect x="' + p[1] + '" y="' + p[2] + '" width="118" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>' +
-      num(p[1] + 59, p[2] + 26, fmt(p[0]) + ' × 3', 22, INK) + num(p[1] + 59, p[2] + 53, '= ' + fmt(p[0] * 3), 22, PURPLE) + '</g>';
+      num(p[1] + 59, p[2] + 25, fmt(p[0]) + ' × 3', 18, INK) + num(p[1] + 59, p[2] + 51, '= ' + fmt(p[0] * 3), 18, PURPLE) + '</g>';
   }).join('') + num(200, 208, '= ' + fmt(21427 * 3), 26, GREEN), 222);
   /* why check after c-mul: one line of digits at a fixed pitch so the changed thousands digit can be ringed */
   function digitLine(y, s, ring, fill) {
@@ -122,7 +125,7 @@
 
   KL.registerLesson({
     id: 'm3-muldiv-100000',
-    version: 6,
+    version: 7,
     minutes: 25,
     summary: q('12 408 : 4 = ? Lan ra 312. Cùng đặt tính nhân, chia số có năm chữ số và không bỏ quên số 0.', '12 408 ÷ 4 = ? Lan gets 312. Let\'s multiply and divide five-digit numbers in columns and keep every 0.'),
 
@@ -243,15 +246,15 @@
           { type: 'chain', title: q('Tính nhẩm số tròn nghìn', 'Mental maths with round thousands'), items: [
             { svg: picMentalMul, alt: q('4 nhóm, mỗi nhóm 2 thẻ 10 000. 20 000 × 4 = 80 000.', '4 groups of two 10 000 cards. 20 000 × 4 = 80 000.'),
               text: q('2 chục nghìn × 4 = 8 chục nghìn, viết 80 000.', '2 ten thousands × 4 = 8 ten thousands: 80 000.') },
-            { svg: picMentalDiv, alt: q('Đoạn 36 000 chia thành 6 phần bằng nhau, mỗi phần 6 000.', 'A 36 000 bar in 6 equal parts of 6 000 each.'),
-              text: q('36 nghìn : 6 = 6 nghìn, viết 6 000.', '36 thousand ÷ 6 = 6 thousand: 6 000.') }
+            { svg: picMentalDiv, alt: q('Đoạn 30 000 chia thành 6 phần bằng nhau, mỗi phần 5 000.', 'A 30 000 bar in 6 equal parts of 5 000 each.'),
+              text: q('30 nghìn : 6 = 5 nghìn, viết 5 000.', '30 thousand ÷ 6 = 5 thousand: 5 000.') }
           ] },
           { type: 'check', question: { id: 'c-mental', type: 'mcq',
             prompt: q('Tính nhẩm: 60 000 : 3 = ?', 'Mental maths: 60 000 ÷ 3 = ?'),
             options: [
               opt('20 000', 'Đúng! 6 chục nghìn : 3 = 2 chục nghìn.', 'Yes! 6 ten thousands ÷ 3 = 2 ten thousands.', true),
               opt('2 000', 'Con viết thiếu một chữ số 0. 6 chục nghìn chia 3 vẫn là chục nghìn: 20 000.', 'One 0 is missing. 6 ten thousands ÷ 3 is still ten thousands: 20 000.'),
-              opt('30 000', 'Con chia cho 2. Đề bài chia cho 3: 6 : 3 = 2.', 'You divided by 2. It says ÷ 3: 6 ÷ 3 = 2.')
+              opt('59 997', 'Con trừ đi 3. Đề bài chia cho 3: 6 chục nghìn : 3 = 2 chục nghìn.', 'You took away 3. It says ÷ 3: 6 ten thousands ÷ 3 = 2 ten thousands.')
             ],
             explain: q('Đếm theo chục nghìn: 6 chục nghìn chia 3 được 2 chục nghìn.', 'Count in ten thousands: 6 ten thousands ÷ 3 = 2 ten thousands.') } },
           { type: 'chain', title: q('Chọn phép tính', 'Picking the operation'), items: [
@@ -266,12 +269,12 @@
           ] },
           { type: 'callout', kind: 'myth', text: q('**“Thấy chữ ‘mỗi’ là làm phép nhân.”** Sai. “24 800 quyển sách chia đều cho 4 thư viện, mỗi thư viện bao nhiêu?” phải làm phép chia.', '**“‘Each’ always means multiply.”** No. “24 800 books shared among 4 libraries: how many each?” needs a division.') },
           { type: 'check', question: { id: 'c-story', type: 'mcq',
-            figure: { svg: picBarReduce, alt: q('Bể to là 4 đoạn bằng nhau, tổng 24 000. Bể nhỏ là một đoạn, có dấu hỏi.', 'The big tank is 4 equal bars, 24 000 in all. The small tank is one bar, with a question mark.') },
-            prompt: q('Bể to chứa 24 000 l. Số lít bể nhỏ bằng bể to giảm đi 4 lần. Bể nhỏ chứa bao nhiêu?', 'The big tank holds 24 000 l. The small tank holds that amount made 4 times smaller. How much does it hold?'),
+            figure: { svg: picBarReduce, alt: q('Bể to là 3 đoạn bằng nhau, tổng 27 000. Bể nhỏ là một đoạn, có dấu hỏi.', 'The big tank is 3 equal bars, 27 000 in all. The small tank is one bar, with a question mark.') },
+            prompt: q('Bể to chứa 27 000 l. Số lít bể nhỏ bằng bể to giảm đi 3 lần. Bể nhỏ chứa bao nhiêu?', 'The big tank holds 27 000 l. The small tank holds that amount made 3 times smaller. How much does it hold?'),
             options: [
-              opt('6 000 l', 'Đúng! Giảm đi 4 lần là chia cho 4: 24 000 : 4 = 6 000.', 'Yes! 4 times smaller means ÷ 4: 24 000 ÷ 4 = 6 000.', true),
-              opt('96 000 l', 'Con nhân 4, tức là gấp lên 4 lần. “Giảm đi 4 lần” thì chia cho 4.', 'You multiplied by 4, which is 4 times as many. “4 times smaller” means ÷ 4.'),
-              opt('23 996 l', 'Con bớt đi 4. “Giảm đi 4 lần” là chia cho 4, không phải trừ đi 4.', 'You took 4 away. “4 times smaller” means ÷ 4, not minus 4.')
+              opt('9 000 l', 'Đúng! Giảm đi 3 lần là chia cho 3: 27 000 : 3 = 9 000.', 'Yes! 3 times smaller means ÷ 3: 27 000 ÷ 3 = 9 000.', true),
+              opt('81 000 l', 'Con nhân 3, tức là gấp lên 3 lần. “Giảm đi 3 lần” thì chia cho 3.', 'You multiplied by 3, which is 3 times as many. “3 times smaller” means ÷ 3.'),
+              opt('26 997 l', 'Con bớt đi 3. “Giảm đi 3 lần” là chia cho 3, không phải trừ đi 3.', 'You took 3 away. “3 times smaller” means ÷ 3, not minus 3.')
             ],
             explain: q('Gấp lên một số lần thì nhân, giảm đi một số lần thì chia.', '“Times as many” means multiply; “times smaller” means divide.') } }
         ]
@@ -312,9 +315,9 @@
             figure: { svg: figMulError, alt: q('Lan tính 16 238 × 4 ra 44 822.', 'Lan works out 16 238 × 4 and gets 44 822.') },
             prompt: q('Lan tính 16 238 × 4 = 44 822. Lan sai ở đâu?', 'Lan works out 16 238 × 4 = 44 822. What went wrong?'),
             options: [
-              { text: q('Lan không nhớ sang hàng bên trái', 'Lan never carried to the left'), correct: true, feedback: q('Đúng! 8 × 4 = 32 thì viết 2, nhớ 3. Lan bỏ mất mọi số nhớ. Tích đúng là 64 952.', 'Yes! 8 × 4 = 32: write 2, carry 3. Lan dropped every carry. The right product is 64 952.') },
+              { text: q('Lan quên nhớ sang hàng trái', 'Lan never carried to the left'), correct: true, feedback: q('Đúng! 8 × 4 = 32 thì viết 2, nhớ 3. Lan bỏ mất mọi số nhớ. Tích đúng là 64 952.', 'Yes! 8 × 4 = 32: write 2, carry 3. Lan dropped every carry. The right product is 64 952.') },
               { text: q('Lan nhân từ trái sang phải', 'Lan multiplied from left to right'), feedback: q('Hướng nhân không làm sai chữ số. Lỗi là tích mỗi hàng được 10 trở lên mà không nhớ.', 'The direction is not the problem. Each place reached 10 or more and nothing was carried.') },
-              { text: q('Lan nhân nhầm 4 thành 3', 'Lan multiplied by 3, not 4'), feedback: q('Hàng đơn vị 8 × 4 = 32, Lan viết 2 là đúng chữ số. Lỗi là không nhớ 3 sang hàng chục.', 'In the ones 8 × 4 = 32 and Lan wrote 2, right. The 3 was never carried.') }
+              { text: q('Lan nhân nhầm số 4 thành 3', 'Lan multiplied by 3, not 4'), feedback: q('Hàng đơn vị 8 × 4 = 32, Lan viết 2 là đúng chữ số. Lỗi là không nhớ 3 sang hàng chục.', 'In the ones 8 × 4 = 32 and Lan wrote 2, right. The 3 was never carried.') }
             ],
             explain: q('Tích mỗi hàng được 10 trở lên thì viết chữ số hàng đơn vị và nhớ số chục sang trái.', 'When a place makes 10 or more, write the ones digit and carry the tens to the left.') },
 
@@ -365,15 +368,15 @@
                 ],
                 explain: q('Thương nhân số chia cộng số dư phải bằng số bị chia, và số dư bé hơn số chia.', 'Answer × divisor + remainder gives the number back, and the remainder is less than the divisor.') }
             ],
-            explain: q('Thử lại: 5 864 × 4 + 3 = 23 459. Số dư luôn bé hơn số chia.', 'Check: 5 864 × 4 + 3 = 23 459. The remainder is always less than the divisor.') },
+            explain: q('Thương nhân số chia cộng số dư phải bằng số bị chia, và số dư luôn bé hơn số chia.', 'Quotient × divisor + remainder must equal the dividend, and the remainder is always less than the divisor.') },
 
           /* skill 4 · tính nhẩm */
           { id: 'p-mental', type: 'mcq', kind: 'explain',
-            prompt: q('Tính nhẩm: 80 000 : 4 = ?', 'Mental maths: 80 000 ÷ 4 = ?'),
+            prompt: q('Tính nhẩm: 90 000 : 3 = ?', 'Mental maths: 90 000 ÷ 3 = ?'),
             options: [
-              opt('20 000', 'Đúng! 8 chục nghìn : 4 = 2 chục nghìn.', 'Yes! 8 ten thousands ÷ 4 = 2 ten thousands.', true),
-              opt('2 000', 'Con viết thiếu một chữ số 0. 8 chục nghìn chia 4 vẫn là chục nghìn.', 'One 0 is missing. 8 ten thousands ÷ 4 is still ten thousands.'),
-              opt('40 000', 'Con chia cho 2. Đề bài chia cho 4: 8 : 4 = 2.', 'You divided by 2. It says ÷ 4: 8 ÷ 4 = 2.')
+              opt('30 000', 'Đúng! 9 chục nghìn : 3 = 3 chục nghìn.', 'Yes! 9 ten thousands ÷ 3 = 3 ten thousands.', true),
+              opt('3 000', 'Con viết thiếu một chữ số 0. 9 chục nghìn chia 3 vẫn là chục nghìn.', 'One 0 is missing. 9 ten thousands ÷ 3 is still ten thousands.'),
+              opt('45 000', 'Con chia cho 2. Đề bài chia cho 3: 9 : 3 = 3.', 'You divided by 2. It says ÷ 3: 9 ÷ 3 = 3.')
             ],
             variants: [
               { prompt: q('Tính nhẩm: 15 000 × 4 = ?', 'Mental maths: 15 000 × 4 = ?'),
@@ -384,7 +387,7 @@
                 ],
                 explain: q('Tính với số nghìn, rồi viết lại ba chữ số 0.', 'Work with the thousands, then write the three zeros back.') }
             ],
-            explain: q('Đếm theo chục nghìn: 8 chục nghìn chia 4 được 2 chục nghìn.', 'Count in ten thousands: 8 ten thousands ÷ 4 = 2 ten thousands.') },
+            explain: q('Đếm theo chục nghìn: 9 chục nghìn chia 3 được 3 chục nghìn.', 'Count in ten thousands: 9 ten thousands ÷ 3 = 3 ten thousands.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('21 427 × 3 = 64 281. Nếu nhân với 4 thì 21 427 × 4 bằng bao nhiêu?', '21 427 × 3 = 64 281. What if you multiply by 4: 21 427 × 4?'),
@@ -403,8 +406,8 @@
               { text: q('Mỗi hộp có 12 500 đồng xu. Có 4 hộp. Có tất cả bao nhiêu đồng xu?', 'Each box holds 12 500 coins. There are 4 boxes. How many coins in all?'), bucket: 'mul', feedback: q('4 phần bằng nhau, tìm cả: phép nhân.', '4 equal parts, find the whole: multiply.') },
               { text: q('Có 12 500 đồng xu chia đều vào 4 hộp. Mỗi hộp có bao nhiêu đồng xu?', '12 500 coins go equally into 4 boxes. How many in each box?'), bucket: 'div', feedback: q('Chia đều, tìm một phần: phép chia.', 'Share equally, find one part: divide.') },
               { text: q('Có 12 500 đồng xu, mỗi túi 5 đồng xu. Có bao nhiêu túi?', '12 500 coins, 5 in each bag. How many bags?'), bucket: 'div', feedback: q('Biết mỗi phần, hỏi số phần: phép chia.', 'Know each part, how many parts: divide.') },
-              { text: q('Tổ A trồng 12 000 cây. Tổ B trồng gấp 3 lần tổ A. Tổ B trồng bao nhiêu cây?', 'Team A plants 12 000 trees. Team B plants 3 times as many. How many does team B plant?'), bucket: 'mul', feedback: q('Gấp lên 3 lần: phép nhân.', '3 times as many: multiply.') },
-              { text: q('Tổ A trồng 12 000 cây. Tổ B trồng bằng tổ A giảm đi 3 lần. Tổ B trồng bao nhiêu cây?', 'Team A plants 12 000 trees. Team B plants A\'s number made 3 times smaller. How many does B plant?'), bucket: 'div', feedback: q('Giảm đi 3 lần: phép chia.', '3 times smaller: divide.') },
+              { text: q('Tổ A trồng 15 000 cây. Tổ B trồng gấp 2 lần tổ A. Tổ B trồng bao nhiêu cây?', 'Team A plants 15 000 trees. Team B plants 2 times as many. How many does team B plant?'), bucket: 'mul', feedback: q('Gấp lên 2 lần: phép nhân.', '2 times as many: multiply.') },
+              { text: q('Tổ A trồng 15 000 cây. Tổ B trồng bằng tổ A giảm đi 5 lần. Tổ B trồng bao nhiêu cây?', 'Team A plants 15 000 trees. Team B plants A\'s number made 5 times smaller. How many does B plant?'), bucket: 'div', feedback: q('Giảm đi 5 lần: phép chia.', '5 times smaller: divide.') },
               { text: q('Mỗi ngày làm 8 500 cái bánh. Hỏi 6 ngày làm bao nhiêu cái bánh?', '8 500 cakes a day. How many cakes in 6 days?'), bucket: 'mul', feedback: q('6 ngày như nhau, tìm cả: phép nhân.', '6 equal days, find the whole: multiply.') }
             ],
             explain: q('Tìm cả của nhiều phần bằng nhau, hay gấp lên: nhân. Tìm một phần, số phần, hay giảm đi: chia.', 'Whole of equal parts or “times as many”: multiply. One part, how many parts or “times smaller”: divide.') }
@@ -418,12 +421,12 @@
           caption: q('Bảng xếp trứng (số minh hoạ).', 'An egg packing board (made-up numbers).') },
         questions: [
           { id: 'a-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 512\" role=\"img\" aria-label=\"Sơ đồ nối cách nhân số có 4 chữ số với nhân số có 5 chữ số cho số có 1 chữ số\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân 4 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: 4-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"24\">1 427 × 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"141\" font-size=\"22\">Tính từ phải sang trái</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"164\" font-size=\"18\">Work from right to left</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"195\" font-size=\"22\">Bắt đầu từ hàng đơn vị</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"218\" font-size=\"18\">Start at the ones place</text></g><path d=\"M200,242 L200,270 M193,261 L200,270 L207,261\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"276\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"310\" font-size=\"22\">Nhân 5 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"333\" font-size=\"18\">5-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"369\" font-size=\"24\">21 427 × 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"403\" font-size=\"22\">Giữ đúng thứ tự ấy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"426\" font-size=\"18\">Keep the same order</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"457\" font-size=\"22\">Thêm 1 lượt ở hàng chục nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"480\" font-size=\"18\">One extra step at ten-thousands</text></g></svg>", alt: {"vi":"Nhân số có năm chữ số dùng cùng thứ tự từ phải sang trái như bài bốn chữ số, chỉ thêm hàng chục nghìn.","en":"Multiplying a 5-digit number follows the same right-to-left order, adding one step for ten-thousands."} },
-            prompt: q('Đặt tính 21 427 × 3. Lượt nhân đầu tiên, con viết chữ số nào vào tích?', 'Set out 21 427 × 3. In the first step, which digit do you write in the answer?'),
+            figure: { svg: "<svg viewBox=\"0 0 400 512\" role=\"img\" aria-label=\"Sơ đồ nối cách nhân số có 4 chữ số với nhân số có 5 chữ số cho số có 1 chữ số\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Nhân 4 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: 4-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"107\" font-size=\"24\">1 427 × 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"141\" font-size=\"22\">Tính từ phải sang trái</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"164\" font-size=\"18\">Work from right to left</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"195\" font-size=\"22\">Bắt đầu từ hàng đơn vị</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"218\" font-size=\"18\">Start at the ones place</text></g><path d=\"M200,242 L200,270 M193,261 L200,270 L207,261\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"276\" width=\"372\" height=\"222\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"310\" font-size=\"22\">Nhân 5 chữ số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"333\" font-size=\"18\">5-digit × 1-digit</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"369\" font-size=\"24\">21 316 × 4</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"403\" font-size=\"22\">Giữ đúng thứ tự ấy</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"426\" font-size=\"18\">Keep the same order</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"457\" font-size=\"22\">Thêm 1 lượt ở hàng chục nghìn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"480\" font-size=\"18\">One extra step at ten-thousands</text></g></svg>", alt: {"vi":"Nhân số có năm chữ số dùng cùng thứ tự từ phải sang trái như bài bốn chữ số, chỉ thêm hàng chục nghìn.","en":"Multiplying a 5-digit number follows the same right-to-left order, adding one step for ten-thousands."} },
+            prompt: q('Đặt tính 21 316 × 4. Lượt nhân đầu tiên, con viết chữ số nào vào tích?', 'Set out 21 316 × 4. In the first step, which digit do you write in the answer?'),
             options: [
-              opt(['1 (nhớ 2)', '1 (carry 2)'], 'Đúng! Bắt đầu ở hàng đơn vị: 7 × 3 = 21, viết 1 nhớ 2.', 'Yes! Start at the ones: 7 × 3 = 21, write 1, carry 2.', true),
-              opt(['6', '6'], '2 × 3 = 6 là hàng chục nghìn. Nhân phải bắt đầu từ hàng đơn vị, bên phải.', '2 × 3 = 6 is the ten thousands. Multiplying starts at the ones, on the right.'),
-              opt(['2 (nhớ 1)', '2 (carry 1)'], '21 gồm 2 chục và 1 đơn vị: viết 1 ở hàng đơn vị, nhớ 2 sang hàng chục.', '21 is 2 tens and 1 one: write 1 in the ones, carry 2 to the tens.')
+              opt(['4 (nhớ 2)', '4 (carry 2)'], 'Đúng! Bắt đầu ở hàng đơn vị: 6 × 4 = 24, viết 4 nhớ 2.', 'Yes! Start at the ones: 6 × 4 = 24, write 4, carry 2.', true),
+              opt(['8', '8'], '8 là 2 × 4 ở hàng chục nghìn. Nhân phải bắt đầu từ hàng đơn vị, bên phải.', '8 is 2 × 4 in the ten thousands. Multiplying starts at the ones, on the right.'),
+              opt(['2 (nhớ 4)', '2 (carry 4)'], '24 gồm 2 chục 4 đơn vị, viết 4 nhớ 2 chứ không viết 2 nhớ 4.', '24 is 2 tens and 4 ones: write 4 and carry 2, not write 2 and carry 4.')
             ],
             explain: q('Nhân từ phải sang trái, chia từ trái sang phải, như bài đến 10 000.', 'Multiply from right to left, divide from left to right, just as up to 10 000.') },
 
@@ -452,11 +455,11 @@
             explain: q('Cả ba xe: 12 500 × 3 = 37 500 (kg). Còn lại: 37 500 − 8 000 = 29 500 (kg).', 'All three: 12 500 × 3 = 37 500 kg. Left: 37 500 − 8 000 = 29 500 kg.') },
 
           { id: 'a-check', type: 'mcq', kind: 'real-world',
-            prompt: q('Mẹ tính 23 459 : 4 = 5 864 (dư 3). Con thử lại thế nào?', 'Mum works out 23 459 ÷ 4 = 5 864 r 3. How do you check it?'),
+            prompt: q('Mẹ tính 29 843 : 7 = 4 263 (dư 2). Con thử lại thế nào?', 'Mum works out 29 843 ÷ 7 = 4 263 r 2. How do you check it?'),
             options: [
-              opt(['5 864 × 4 + 3', '5 864 × 4 + 3'], 'Đúng! Thương nhân số chia rồi cộng số dư: 5 864 × 4 + 3 = 23 459.', 'Yes! Answer × divisor + remainder: 5 864 × 4 + 3 = 23 459.', true),
-              opt(['5 864 × 4', '5 864 × 4'], 'Còn thiếu số dư. 5 864 × 4 = 23 456, phải cộng thêm 3.', 'The remainder is missing. 5 864 × 4 = 23 456; add the 3.'),
-              opt(['5 864 + 4 + 3', '5 864 + 4 + 3'], 'Phép chia thử lại bằng phép nhân, không phải phép cộng.', 'Check a division with a multiplication, not an addition.')
+              opt(['4 263 × 7 + 2', '4 263 × 7 + 2'], 'Đúng! Thương nhân số chia rồi cộng số dư: 4 263 × 7 + 2 = 29 843.', 'Yes! Answer × divisor + remainder: 4 263 × 7 + 2 = 29 843.', true),
+              opt(['4 263 × 7', '4 263 × 7'], 'Còn thiếu số dư. 4 263 × 7 = 29 841, phải cộng thêm 2.', 'The remainder is missing. 4 263 × 7 = 29 841; add the 2.'),
+              opt(['4 263 + 7 + 2', '4 263 + 7 + 2'], 'Phép chia thử lại bằng phép nhân, không phải phép cộng.', 'Check a division with a multiplication, not an addition.')
             ],
             explain: q('Thử lại phép chia có dư: thương × số chia + số dư = số bị chia.', 'To check a division with a remainder: answer × divisor + remainder = the number.') }
         ],
@@ -493,39 +496,39 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><rect x=\"90\" y=\"26\" width=\"220\" height=\"168\" rx=\"14\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"246\" y=\"74\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">24 507</text><text x=\"146\" y=\"114\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">×</text><text x=\"246\" y=\"114\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">3</text><line x1=\"120\" y1=\"130\" x2=\"262\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Phép đặt tính dọc 24 507 × 3",
-    "en": "Vertical multiplication 24 507 x 3"
+    "en": "Vertical multiplication 24 507 × 3"
    }
   },
   "p-div-zero": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"56\" y=\"30\" width=\"288\" height=\"158\" rx=\"14\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"150\" y=\"82\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">35 140</text><line x1=\"216\" y1=\"46\" x2=\"216\" y2=\"162\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"216\" y1=\"98\" x2=\"320\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"268\" y=\"82\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">7</text><text x=\"268\" y=\"142\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Đặt tính chia 35 140 : 7 hỏi lượt hạ 1",
-    "en": "Long division 35 140 : 7 highlighting bring-down 1"
+    "en": "Long division 35 140 ÷ 7 highlighting bring-down 1"
    }
   },
   "p-div-error": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"34\" y=\"38\" width=\"286\" height=\"144\" rx=\"14\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"177\" y=\"94\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">42 168 : 6</text><text x=\"177\" y=\"146\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\">= 728 ?</text><circle cx=\"350\" cy=\"74\" r=\"22\" fill=\"#ea580c\"/><text x=\"350\" y=\"82\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Bài chia sai của Hà 42 168 : 6 = 728",
-    "en": "Ha wrong division 42 168 : 6 = 728"
+    "en": "Ha's wrong division 42 168 ÷ 6 = 728"
    }
   },
   "p-mental": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#16a34a\">80 000 : 4 = ?</text><rect x=\"24\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"63\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"116\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"155\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"208\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"247\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"300\" y=\"92\" width=\"78\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"339\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><text x=\"200\" y=\"52\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#16a34a\">90 000 : 3 = ?</text><rect x=\"28\" y=\"92\" width=\"102\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"79\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"149\" y=\"92\" width=\"102\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"200\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"270\" y=\"92\" width=\"102\" height=\"82\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><text x=\"321\" y=\"142\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "8 thẻ 10 000 chia đều 4 khung trống",
-    "en": "8 ten-thousand cards divided into 4 boxes"
+    "vi": "90 000 : 3 = ? chia đều vào 3 khung trống",
+    "en": "90 000 ÷ 3 = ? shared into 3 empty boxes"
    }
   },
   "p-whatif": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tổng 3 phần: 64 281</text><text class=\"en\" x=\"140\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">3 parts total: 64 281</text></g><path d=\"M20,62 L20,52 L260,52 L260,62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"58\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"102\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"140\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"184\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"222\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"274\" y=\"70\" width=\"106\" height=\"52\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"327\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+ 21 427</text><path d=\"M20,130 L20,144 L380,144 L380,130\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tổng 4 phần = ?</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">4 parts total = ?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"140\" y=\"26\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Tổng 3 phần: 64 281</text><text class=\"en\" x=\"140\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">3 parts total: 64 281</text></g><path d=\"M20,62 L20,52 L260,52 L260,62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"58\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"102\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"140\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"184\" y=\"70\" width=\"76\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"222\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">21 427</text><rect x=\"274\" y=\"70\" width=\"106\" height=\"52\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><text x=\"327\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">+ 21 427</text><path d=\"M20,130 L20,144 L380,144 L380,130\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Tổng 4 phần = ?</text><text class=\"en\" x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">4 parts total = ?</text></g></svg>",
    "alt": {
     "vi": "3 đoạn 21 427 bằng 64 281, thêm 1 đoạn 21 427",
     "en": "3 bars of 21 427 equal 64 281 plus 1 more bar"
    }
   },
   "a-two-step": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"72\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"140\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"268\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"328\" y=\"55\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><line x1=\"200\" y1=\"82\" x2=\"200\" y2=\"112\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"200,120 194,110 206,110\" fill=\"#ea580c\"/><text x=\"292\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 8 000 kg</text><rect x=\"76\" y=\"128\" width=\"248\" height=\"74\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn lại: ? kg</text><text class=\"en\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ea580c\">Remaining: ? kg</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"72\" y=\"53\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"140\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"53\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><rect x=\"268\" y=\"18\" width=\"120\" height=\"58\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"328\" y=\"53\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">12 500 kg</text><line x1=\"200\" y1=\"82\" x2=\"200\" y2=\"112\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"200,120 194,110 206,110\" fill=\"#ea580c\"/><text x=\"292\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">− 8 000 kg</text><rect x=\"76\" y=\"128\" width=\"248\" height=\"74\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Còn lại: ? kg</text><text class=\"en\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Remaining: ? kg</text></g></svg>",
    "alt": {
     "vi": "3 xe chở 12 500 kg gạo, dỡ xuống 8 000 kg",
     "en": "3 trucks with 12 500 kg rice minus 8 000 kg unloaded"
@@ -538,24 +541,24 @@
  "optionPics": {
   "p-mental": [
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">20 000</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">30 000</text></svg>",
     "alt": {
-     "vi": "Thẻ số 20 000",
-     "en": "Card 20 000"
+     "vi": "Thẻ số 30 000",
+     "en": "Card 30 000"
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">2 000</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">3 000</text></svg>",
     "alt": {
-     "vi": "Thẻ số 2 000",
-     "en": "Card 2 000"
+     "vi": "Thẻ số 3 000",
+     "en": "Card 3 000"
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">40 000</text></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"34\" width=\"152\" height=\"72\" rx=\"12\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">45 000</text></svg>",
     "alt": {
-     "vi": "Thẻ số 40 000",
-     "en": "Card 40 000"
+     "vi": "Thẻ số 45 000",
+     "en": "Card 45 000"
     }
    }
   ]
@@ -565,7 +568,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ffffff\"/><rect x=\"26\" y=\"44\" width=\"146\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"99\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">3 × 2 = 6</text><line x1=\"178\" y1=\"76\" x2=\"216\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"3\"/><polygon points=\"224,76 216,79.6 216,72.4\" fill=\"#ea580c\"/><rect x=\"230\" y=\"44\" width=\"146\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"303\" y=\"84\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">6 + 2 = 8</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"158\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhân rồi mới cộng nhớ</text><text class=\"en\" x=\"200\" y=\"179\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Multiply then add carry</text></g></svg>",
    "alt": {
     "vi": "Nhân trước 3×2=6 rồi cộng nhớ 2 thành 8",
-    "en": "Multiply first 3x2=6 then add carry 2 = 8"
+    "en": "Multiply first 3 × 2 = 6, then add the carried 2: 8"
    }
   }
  },
@@ -578,8 +581,8 @@
     "type": "order",
     "kind": "connect",
     "prompt": {
-     "vi": "Xếp bốn bước đặt tính và thử lại phép chia 42 168 : 6 theo đúng thứ tự.",
-     "en": "Order the four steps to divide 42 168 : 6 and check the answer."
+     "vi": "Xếp bốn bước đặt tính và thử lại phép chia 48 312 : 6 theo đúng thứ tự.",
+     "en": "Order the four steps to divide 48 312 ÷ 6 and check the answer."
     },
     "explain": {
      "vi": "Chia từ trái sang phải, gặp lượt hạ bé hơn số chia phải viết 0 vào thương, rồi nhân lại để kiểm tra.",
@@ -588,52 +591,52 @@
     "items": [
      {
       "text": {
-       "vi": "42 : 6 = 7",
-       "en": "42 : 6 = 7"
+       "vi": "48 : 6 = 8, viết 8",
+       "en": "48 ÷ 6 = 8, write 8"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">42 : 6 = 7</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">48 : 6 = 8</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">48 − 48 = 0</text></svg>",
       "alt": {
-       "vi": "Bước 1: 42 : 6 = 7",
-       "en": "Step 1: 42 : 6 = 7"
+       "vi": "48 : 6 = 8, 48 − 48 = 0",
+       "en": "48 ÷ 6 = 8, 48 − 48 = 0"
       }
      },
      {
       "text": {
-       "vi": "Hạ 1, viết 0",
-       "en": "Bring 1, 1 : 6 = 0"
+       "vi": "Hạ 3; 3 : 6 = 0, viết 0",
+       "en": "Bring down 3; 3 ÷ 6 = 0, write 0"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">1 : 6 = 0</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">3 : 6 = 0</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">3 − 0 = 3</text></svg>",
       "alt": {
-       "vi": "Bước 2: Hạ 1, viết 0",
-       "en": "Step 2: Bring 1, write 0"
+       "vi": "3 : 6 = 0, 3 − 0 = 3",
+       "en": "3 ÷ 6 = 0, 3 − 0 = 3"
       }
      },
      {
       "text": {
-       "vi": "Hạ 6, hạ 8",
-       "en": "Bring 6 then 8"
+       "vi": "Hạ 1; 31 : 6 = 5 dư 1",
+       "en": "Bring down 1; 31 ÷ 6 = 5 r 1"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">7 028</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">31 : 6 = 5</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">31 − 30 = 1</text></svg>",
       "alt": {
-       "vi": "Bước 3: Hạ 6, 8 ra 7 028",
-       "en": "Step 3: Finish 7 028"
+       "vi": "31 : 6 = 5, 31 − 30 = 1",
+       "en": "31 ÷ 6 = 5, 31 − 30 = 1"
       }
      },
      {
       "text": {
-       "vi": "Thử 7 028 × 6",
-       "en": "Check 7 028 x 6"
+       "vi": "Hạ 2; 12 : 6 = 2. Thử 8 052 × 6",
+       "en": "Bring down 2; 12 ÷ 6 = 2. Check 8 052 × 6"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"36\" width=\"172\" height=\"68\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#1e293b\">7 028 × 6</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">12 : 6 = 2</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">8 052 × 6</text></svg>",
       "alt": {
-       "vi": "Bước 4: Thử 7 028 × 6",
-       "en": "Step 4: Check 7 028 x 6"
+       "vi": "12 : 6 = 2, rồi thử 8 052 × 6",
+       "en": "12 ÷ 6 = 2, then check 8 052 × 6"
       }
      }
     ],
     "wrongFeedback": {
-     "vi": "Bắt đầu chia từ trái sang phải: lấy 42 chia 6 được 7 trước tiên.",
-     "en": "Always start dividing from the left: 42 divided by 6 is 7."
+     "vi": "Bắt đầu chia từ trái sang phải: lấy 48 chia 6 được 8 trước tiên.",
+     "en": "Always start dividing from the left: 48 ÷ 6 = 8 comes first."
     }
    }
   }
@@ -644,12 +647,12 @@
   "kind": "find-error",
   "prompt": {
    "vi": "Bình chia 30 150 : 5 ra 630. Không cần đặt tính lại, con ước lượng thế nào để biết Bình sai?",
-   "en": "Binh divides 30 150 : 5 and gets 630. Without redoing long division, how can you estimate to spot his mistake?"
+   "en": "Binh divides 30 150 ÷ 5 and gets 630. Without redoing long division, how can you estimate to spot his mistake?"
   },
   "points": [
    {
     "vi": "Ước lượng nhẩm 30 000 : 5 = 6 000.",
-    "en": "Estimate mentally: 30 000 : 5 = 6 000."
+    "en": "Estimate mentally: 30 000 ÷ 5 = 6 000."
    },
    {
     "vi": "Kết quả thật phải hơn 6 000, nên 630 là quá bé (sai).",
@@ -658,7 +661,7 @@
   ],
   "model": {
    "vi": "Con nhẩm 30 000 : 5 = 6 000. Vậy thương phải lớn hơn 6 000. Bình ra 630 là quá bé nên chắc chắn sai.",
-   "en": "Mentally, 30 000 : 5 = 6 000. So the quotient must be over 6 000. Binh got 630, which is far too small and wrong."
+   "en": "Mentally, 30 000 ÷ 5 = 6 000. So the quotient must be over 6 000. Binh got 630, which is far too small and wrong."
   },
   "explain": {
    "vi": "Ước lượng bằng số tròn chục nghìn giúp con phát hiện ngay lỗi quên viết chữ số 0 ở thương.",
@@ -668,7 +671,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"24\" y=\"34\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"76\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">30 150 : 5 = 630 ?</text><rect x=\"24\" y=\"122\" width=\"352\" height=\"64\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"164\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">30 000 : 5 = ?</text></svg>",
    "alt": {
     "vi": "Bài chia của Bình 30 150 : 5 = 630 cạnh ước lượng 30 000 : 5",
-    "en": "Binh 30 150 : 5 = 630 beside estimate 30 000 : 5"
+    "en": "Binh's 30 150 ÷ 5 = 630 beside the estimate 30 000 ÷ 5"
    }
   }
  }
