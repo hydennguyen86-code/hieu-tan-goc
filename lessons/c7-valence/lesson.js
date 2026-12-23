@@ -6,7 +6,7 @@
   'use strict';
   var KL = root.KL, T = KL.svg.t;
   var INK = '#1e293b', MUTED = '#64748b', GREEN = '#16a34a', RED = '#dc2626';
-  var ROMAN = ['', 'I', 'II', 'III', 'IV'];
+  var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 
   function box(x, y, w, h, fill, stroke) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
@@ -43,19 +43,19 @@
   var figAl = '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="720" height="300" fill="#f8fafc"/>' +
     handsSvg('Al', 3, 2, 'O', 2, 3, 40, 420, 74, 214) +
-    T(590, 70, '2 Al × III = 6 tay', '2 Al × III = 6 hands', { size: 17, weight: 800, fill: '#0f766e' }) +
+    T(590, 70, '2 Al × III (6 tay)', '2 Al × III (6 hands)', { size: 18, weight: 800, fill: '#0f766e' }) +
     T(590, 150, '=', '=', { size: 26, weight: 800, fill: INK }) +
-    T(590, 210, '3 O × II = 6 tay', '3 O × II = 6 hands', { size: 17, weight: 800, fill: '#b91c1c' }) +
-    T(590, 268, 'Al₂O₃: không tay nào thừa', 'Al2O3: no free hand', { size: 16, weight: 800, fill: GREEN }) +
+    T(590, 210, '3 O × II (6 tay)', '3 O × II (6 hands)', { size: 18, weight: 800, fill: '#b91c1c' }) +
+    T(590, 268, 'Al₂O₃: đủ tay nối', 'Al2O3: no free hand', { size: 18, weight: 800, fill: GREEN }) +
     '</svg>';
 
-  /* Figure 2 (practice): 2 C + 4 O is just two CO2 units */
+  /* Figure 2 (practice): 2 S + 6 O is just two SO3 units */
   var figTwo = '<svg viewBox="0 0 720 296" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="720" height="296" fill="#f8fafc"/>' +
     '<rect x="30" y="18" width="320" height="230" rx="16" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 6"/>' +
     '<rect x="370" y="18" width="320" height="230" rx="16" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 6"/>' +
-    handsSvg('C', 4, 1, 'O', 2, 2, 60, 260, 78, 196) + handsSvg('C', 4, 1, 'O', 2, 2, 400, 260, 78, 196) +
-    T(360, 272, 'Hai nhóm giống hệt nhau, mỗi nhóm 1 C và 2 O', 'Two identical units, each 1 C and 2 O', { size: 18, weight: 700, fill: '#5b21b6' }) +
+    handsSvg('S', 6, 1, 'O', 2, 3, 60, 260, 78, 196) + handsSvg('S', 6, 1, 'O', 2, 3, 400, 260, 78, 196) +
+    T(360, 272, 'Hai nhóm giống hệt nhau, mỗi nhóm 1 S và 3 O', 'Two identical units, each 1 S and 3 O', { size: 18, weight: 700, fill: '#5b21b6' }) +
     '</svg>';
 
   /* ---- Picture kit: small cards for the why chains, key points and the summary map ---- */
@@ -161,7 +161,7 @@
       var x = p[0], py = top + 60 * sc, w = 48 * sc;
       s += seg(x, top, x - w, py, '#64748b', 2.5) + seg(x, top, x + w, py, '#64748b', 2.5) +
         '<path d="M' + (x - w - 6) + ',' + py + ' Q' + x + ',' + (py + 34 * sc) + ' ' + (x + w + 6) + ',' + py + ' z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
-        L(x, py - 8 * sc, p[1], p[2], Math.round(22 * sc));
+        L(x, py - 8 * sc, p[1], p[2], Math.max(18, Math.round(22 * sc)));
     });
     return s;
   }
@@ -217,13 +217,13 @@
     var s = '<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#f8fafc"/>';
     function cell(x, y, w, h, stroke, vi, en) {
       return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
-        T(x + w / 2, y + h - 30, vi, en, { size: 17, weight: 800, fill: stroke });
+        T(x + w / 2, y + h - 30, vi, en, { size: 18, weight: 800, fill: stroke });
     }
     s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M380,106 L380,120"/><path d="M270,200 L250,150"/><path d="M490,200 L510,150"/>' +
       '<path d="M300,320 L250,370"/><path d="M460,320 L510,370"/><path d="M380,320 L380,370"/></g>';
     /* top: from the last lesson */
     s += '<rect x="270" y="8" width="220" height="98" rx="16" fill="#fff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
-      T(380, 34, '1 cặp electron chung', '1 shared electron pair', { size: 17, weight: 800, fill: INK }) + T(380, 76, '= 1 cái tay', '= 1 hand', { size: 18, weight: 800, fill: GREEN });
+      T(380, 34, '1 cặp electron chung', '1 shared electron pair', { size: 18, weight: 800, fill: INK }) + T(380, 76, '= 1 cái tay', '= 1 hand', { size: 18, weight: 800, fill: GREEN });
     /* centre */
     s += '<rect x="270" y="120" width="220" height="200" rx="20" fill="#ccfbf1" stroke="#0d9488" stroke-width="4"/>' +
       T(380, 156, 'HOÁ TRỊ', 'VALENCE', { size: 26, weight: 800, fill: '#134e4a' }) + T(380, 210, '= số tay', '= number of hands', { size: 19, weight: 800, fill: INK }) +
@@ -237,11 +237,11 @@
       balance(630, 44, 70, 'a × x', 'b × y', 0.75) + L(630, 132, '=', INK, 30);
     /* bottom left: valences to formula */
     s += cell(10, 350, 240, 200, '#0f766e', 'Hoá trị → công thức', 'Valences → formula') +
-      L(130, 384, 'Al(III) + O(II)', INK, 18) + L(130, 414, '3 × 2 = 2 × 3 = 6', TEAL, 17) + L(130, 448, '→ Al₂O₃', GREEN, 24) +
+      L(130, 384, 'Al(III) + O(II)', INK, 18) + L(130, 414, '2 Al(III) ↔ 3 O(II)', TEAL, 18) + L(130, 448, '→ Al₂O₃', GREEN, 24) +
       T(130, 476, 'CO₂, không C₂O₄', 'CO₂, not C₂O₄', { size: 18, weight: 800, fill: RED });
     /* bottom right: formula to valence */
     s += cell(510, 350, 240, 200, '#7c3aed', 'Công thức → hoá trị', 'Formula → valence') +
-      L(630, 392, 'Fe₂O₃', INK, 24) + T(630, 428, 'O: 3 × II = 6 tay', 'O: 3 × II = 6 hands', { size: 17, weight: 800, fill: BRED }) +
+      L(630, 392, 'Fe₂O₃', INK, 24) + T(630, 428, 'O: 3 × II (6 tay)', 'O: 3 × II (6 hands)', { size: 18, weight: 800, fill: BRED }) +
       L(630, 482, 'Fe: 6 ÷ 2 = III', TEAL, 19);
     /* bottom middle: percentage by mass */
     var wc = r1(180 * 12 / 44);
@@ -268,7 +268,7 @@
 
   KL.registerLesson({
     id: 'c7-valence',
-    version: 6,
+    version: 7,
     minutes: 35,
     summary: { vi: 'Vì sao nước là H₂O mà không phải HO hay H₃O? Mỗi nguyên tử có một số "tay" nhất định, và trong hợp chất không tay nào được để thừa.', en: 'Why is water H₂O and not HO or H₃O? Each atom has a set number of "hands", and in a compound no hand is left free.' },
 
@@ -303,8 +303,8 @@
         scenario: { vi: 'Nước là H₂O, gồm hai nguyên tử hydrogen và một nguyên tử oxygen. Carbon dioxide trong hơi thở là CO₂, còn khí methane trong biogas là CH₄. Những con số nhỏ 2, 4 ấy từ đâu ra? Có thể có một chất tên "HO" hay "H₃O" không?', en: 'Water is H₂O: two hydrogen atoms, one oxygen atom. The carbon dioxide you breathe out is CO₂, while methane in biogas is CH₄. Where do those little numbers 2 and 4 come from? Could there be a substance called "HO" or "H₃O"?' },
         prompt: { vi: 'Con nghĩ vì sao nước là H₂O?', en: 'Why do you think water is H₂O?' },
         options: [
-          { text: { vi: 'Các nhà khoa học quy ước đặt như vậy cho dễ nhớ.', en: 'Scientists simply agreed on it to make it easy to remember.' } },
-          { text: { vi: 'Nguyên tử O cần đúng 2 liên kết, còn mỗi H chỉ cần 1, nên một O nối vừa đủ với hai H.', en: 'An O atom needs exactly 2 bonds and each H has only 1, so one O fits exactly two H.' } },
+          { text: { vi: 'Các nhà khoa học quy ước đặt tên công thức như vậy cho dễ nhớ.', en: 'Scientists simply agreed on this formula to make it easy to remember.' } },
+          { text: { vi: 'O cần đúng 2 liên kết, mỗi H cần 1, nên một O nối vừa hai H.', en: 'Each O needs 2 bonds and each H needs 1, so one O fits two H.' } },
           { text: { vi: 'O nặng hơn H nhiều nên cần hai H để cân bằng khối lượng.', en: 'O is much heavier than H, so it needs two H to balance the mass.' } }
         ],
         answer: 1,
@@ -357,7 +357,7 @@
             { svg: picBalance, alt: { vi: 'Một cái cân thăng bằng: đĩa trái a × x (tay của A), đĩa phải b × y (tay của B).', en: 'A balanced scale: left pan a × x (hands of A), right pan b × y (hands of B).' },
               text: { vi: 'Không tay nào thừa thì hai tổng bằng nhau: **a × x = b × y**. Đó là **quy tắc hoá trị**.', en: 'No free hand means the two totals are equal: **a × x = b × y**. That is the **valence rule**.' } },
             { svg: picMeet6, alt: { vi: 'Hai trục số. Al nhảy bước 3: 3, 6. O nhảy bước 2: 2, 4, 6. Gặp nhau ở 6 sau 2 bước Al và 3 bước O: Al₂O₃.', en: 'Two number lines. Al jumps by 3: 3, 6. O jumps by 2: 2, 4, 6. They meet at 6 after 2 Al jumps and 3 O jumps: Al₂O₃.' },
-              text: { vi: 'Al(III) với O(II): số tay chung nhỏ nhất là 6, vì 3 × 2 = 2 × 3 = 6. Vậy **Al₂O₃**.', en: 'Al(III) with O(II): the smallest common number of hands is 6, because 3 × 2 = 2 × 3 = 6. So **Al₂O₃**.' } },
+              text: { vi: 'Al(III) với O(II): số tay chung nhỏ nhất là 6, vì 3 × 2 và 2 × 3 đều bằng 6. Vậy **Al₂O₃**.', en: 'Al(III) with O(II): the smallest common number of hands is 6, because 3 × 2 and 2 × 3 both give 6. So **Al₂O₃**.' } },
             { svg: picCO2, alt: { vi: 'C₂O₄ bị gạch. 2 C và 4 O tách thành hai nhóm O=C=O giống hệt nhau, mỗi nhóm là CO₂.', en: 'C₂O₄ is crossed out. 2 C and 4 O split into two identical O=C=O units, each one CO₂.' },
               text: { vi: 'Luôn lấy tỉ lệ tối giản: C(IV) với O(II) viết **CO₂**. Ghép 2 C với 4 O chỉ là hai nhóm CO₂.', en: 'Always use the simplest ratio: C(IV) with O(II) is written **CO₂**. Joining 2 C with 4 O just makes two CO₂ units.' } }
           ] },
@@ -392,7 +392,7 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: trên cùng, 1 cặp electron chung là 1 cái tay. Giữa: hoá trị là số tay. Năm nhánh: H là I, O là II; quy tắc a × x = b × y, không tay nào thừa; biết hoá trị thì lập công thức (Al(III) + O(II) → Al₂O₃; CO₂ chứ không C₂O₄); biết công thức thì tìm hoá trị (Fe₂O₃: O có 3 × II = 6 tay, Fe là III); phần trăm khối lượng của CO₂: C 27,3%, O 72,7%.', en: 'Map: at the top, 1 shared electron pair is 1 hand. In the middle: valence is the number of hands. Five branches: H is I, O is II; the rule a × x = b × y, no free hand; from valences write a formula (Al(III) + O(II) → Al₂O₃; CO₂, not C₂O₄); from a formula find a valence (Fe₂O₃: O has 3 × II = 6 hands, Fe is III); percentage by mass in CO₂: C 27.3%, O 72.7%.' },
+          alt: { vi: 'Sơ đồ: trên cùng, 1 cặp electron chung là 1 cái tay. Giữa: hoá trị là số tay. Năm nhánh: H là I, O là II; quy tắc a × x = b × y, không tay nào thừa; biết hoá trị thì lập công thức (Al(III) + O(II) → Al₂O₃; CO₂ chứ không C₂O₄); biết công thức thì tìm hoá trị (Fe₂O₃: ba O có 6 tay, Fe là III); phần trăm khối lượng của CO₂: C 27,3%, O 72,7%.', en: 'Map: at the top, 1 shared electron pair is 1 hand. In the middle: valence is the number of hands. Five branches: H is I, O is II; the rule a × x = b × y, no free hand; from valences write a formula (Al(III) + O(II) → Al₂O₃; CO₂, not C₂O₄); from a formula find a valence (Fe₂O₃: three O have 6 hands, Fe is III); percentage by mass in CO₂: C 27.3%, O 72.7%.' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: picFormula, alt: { vi: 'H₂O: chỉ số 2 cho biết có 2 nguyên tử H; O có chỉ số 1 nên không viết.', en: 'H₂O: the subscript 2 means 2 H atoms; O has a subscript of 1, so none is written.' },
@@ -418,13 +418,13 @@
       practice: {
         questions: [
           { id: 'p-cross-error', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Minh lập công thức hợp chất của carbon (IV) với oxygen (II) bằng cách bắt chéo và viết ra C₂O₄. Bạn ấy sai ở đâu?', en: 'Minh writes the formula of carbon (IV) with oxygen (II) by crossing the valences over: C₂O₄. What did he get wrong?' },
-            figure: { svg: figTwo, alt: { vi: 'Hai C và bốn O ghép tay không thừa tay nào, nhưng tách được thành hai nhóm giống hệt nhau, mỗi nhóm một C và hai O.', en: 'Two C and four O joined with no free hands, but they split into two identical units, each one C and two O.' } },
+            prompt: { vi: 'Minh lập công thức hợp chất của lưu huỳnh (VI) với oxygen (II) bằng cách bắt chéo và viết ra S₂O₆. Bạn ấy sai ở đâu?', en: 'Minh writes the formula of sulfur (VI) with oxygen (II) by crossing the valences over: S₂O₆. What did he get wrong?' },
+            figure: { svg: figTwo, alt: { vi: 'Hai S và sáu O ghép tay không thừa tay nào, nhưng tách được thành hai nhóm giống hệt nhau, mỗi nhóm một S và ba O.', en: 'Two S and six O joined with no free hands, but they split into two identical units, each one S and three O.' } },
             options: [
-              { text: { vi: 'Chưa rút gọn, tỉ lệ 2 : 4 phải viết tối giản là 1 : 2, tức CO₂', en: 'He did not reduce: the ratio 2 : 4 must be written in simplest form, 1 : 2, so CO₂' }, correct: true, feedback: { vi: 'Hình cho thấy 2 C và 4 O chỉ là hai nhóm CO₂ đặt cạnh nhau. Công thức ghi tỉ lệ tối giản.', en: 'The picture shows 2 C and 4 O are just two CO₂ units side by side. A formula records the simplest ratio.' } },
-              { text: { vi: 'Phải viết C₄O₂, vì C có hoá trị IV và O có hoá trị II', en: 'It should be C₄O₂, because C has valence IV and O valence II' }, feedback: { vi: 'Đây là nhầm "chỉ số là hoá trị của chính nó". Thử đếm xem: 4 C có 16 tay, 2 O chỉ có 4 tay, nên thừa 12 tay.', en: 'This is the "a subscript is its own valence" mix-up. Count: 4 C have 16 hands, 2 O only 4, so 12 hands are free.' } },
-              { text: { vi: 'Minh đúng, C₂O₄ và CO₂ chỉ là hai cách viết của cùng một công thức', en: 'Minh is right; C₂O₄ and CO₂ are just two ways to write the same formula' }, feedback: { vi: 'Theo quy ước, công thức của carbon dioxide ghi tỉ lệ tối giản là CO₂. Viết C₂O₄ là nói một hạt có 2 C và 4 O, không đúng với carbon dioxide.', en: 'The convention is that carbon dioxide\'s formula records the simplest ratio: CO₂. Writing C₂O₄ claims one particle has 2 C and 4 O, which is not true for carbon dioxide.' } },
-              { text: { vi: 'Sai vì carbon chỉ có một hoá trị là II, nên phải là CO', en: 'Wrong because carbon only ever has valence II, so it must be CO' }, feedback: { vi: 'Carbon có hai hoá trị thường gặp: II (trong CO) và IV (trong CO₂). Đề bài nói rõ carbon (IV).', en: 'Carbon has two common valences: II (in CO) and IV (in CO₂). The question says carbon (IV).' } }
+              { text: { vi: 'Chưa rút gọn, tỉ lệ 2 : 6 phải viết tối giản là 1 : 3, tức SO₃', en: 'Did not reduce: ratio 2 : 6 must be simplified to 1 : 3, so SO₃' }, correct: true, feedback: { vi: 'Hình cho thấy 2 S và 6 O chỉ là hai nhóm SO₃ đặt cạnh nhau. Công thức ghi tỉ lệ tối giản.', en: 'The picture shows 2 S and 6 O are just two SO₃ units side by side. A formula records the simplest ratio.' } },
+              { text: { vi: 'Phải viết S₆O₂, vì S có hoá trị VI và O có hoá trị II', en: 'It should be S₆O₂, because S has valence VI and O valence II' }, feedback: { vi: 'Đây là nhầm "chỉ số là hoá trị của chính nó". Thử đếm xem: 6 S có 36 tay, 2 O chỉ có 4 tay, nên thừa 32 tay.', en: 'This is the "a subscript is its own valence" mix-up. Count: 6 S have 36 hands, 2 O only 4, so 32 hands are free.' } },
+              { text: { vi: 'Minh đúng, S₂O₆ và SO₃ chỉ là hai cách viết của cùng một công thức', en: 'Minh is right; S₂O₆ and SO₃ are just two ways to write the same formula' }, feedback: { vi: 'Theo quy ước, công thức ghi tỉ lệ tối giản, nên chất này viết là SO₃. Viết S₂O₆ là nói một hạt có 2 S và 6 O, không đúng với chất này.', en: 'By convention a formula records the simplest ratio, so this compound is written SO₃. Writing S₂O₆ claims one particle has 2 S and 6 O, which is not true for it.' } },
+              { text: { vi: 'Sai vì lưu huỳnh chỉ có một hoá trị là IV, nên phải là SO₂', en: 'Wrong because sulfur only ever has valence IV, so it must be SO₂' }, feedback: { vi: 'Lưu huỳnh có nhiều hoá trị: II, IV và VI. Đề bài nói rõ lưu huỳnh (VI), nên phải dùng VI.', en: 'Sulfur has several valences: II, IV and VI. The question says sulfur (VI), so use VI.' } }
             ],
             explain: { vi: 'Bắt chéo chỉ là mẹo nhanh. Bước cuối luôn là rút gọn về tỉ lệ số nguyên tử đơn giản nhất rồi kiểm lại bằng a × x = b × y.', en: 'Crossing over is only a shortcut; the last step is always to reduce to the simplest whole-number ratio and check with a × x = b × y.' } },
 
@@ -438,12 +438,12 @@
             explain: { vi: 'Muốn tìm hoá trị từ công thức, lấy tổng tay của nguyên tố đã biết chia cho số nguyên tử của nguyên tố cần tìm.', en: 'To find a valence from a formula: total hands of the known element, divided by the number of atoms of the unknown one.' } },
 
           { id: 'p-iron-ii', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Sắt có hoá trị II, oxygen có hoá trị II. Công thức oxide của sắt(II), viết ở dạng tối giản, là gì?', en: 'Iron has valence II and oxygen has valence II. What is the formula of iron(II) oxide, written in its simplest form?' },
+            prompt: { vi: 'Sắt có hoá trị II, lưu huỳnh có hoá trị II. Công thức sắt(II) sulfide, viết ở dạng tối giản, là gì?', en: 'Iron has valence II and sulfur has valence II. What is the formula of iron(II) sulfide, written in its simplest form?' },
             options: [
-              { text: { vi: 'FeO', en: 'FeO' }, correct: true, feedback: { vi: 'Kiểm tra: II × 1 = II × 1. Một Fe có hai tay nắm vừa một O có hai tay.', en: 'II × 1 = II × 1: one Fe with two hands fits one O with two hands.' } },
-              { text: { vi: 'Fe₂O₃, vì công thức của sắt oxide lúc nào cũng thế', en: 'Fe₂O₃, because iron oxide is always written that way' }, feedback: { vi: 'Fe₂O₃ ứng với Fe hoá trị III. Đổi hoá trị thì số tay đổi, nên tỉ lệ nguyên tử cũng đổi.', en: 'Fe₂O₃ goes with Fe as III. Change the valence and the hands change, so the atom ratio changes too.' } },
-              { text: { vi: 'FeO₂', en: 'FeO₂' }, feedback: { vi: 'Một Fe có 2 tay, hai O có 4 tay, nên còn thừa 2 tay của O.', en: 'One Fe has 2 hands, two O have 4: two O hands are left free.' } },
-              { text: { vi: 'Fe₂O₂', en: 'Fe₂O₂' }, feedback: { vi: 'Hai chỉ số 2 và 2 có ước chung nào không? Con chia cả hai cho ước chung đó thử xem.', en: 'What common factor do the two subscripts 2 and 2 share? Try dividing both by it.' } }
+              { text: { vi: 'FeS (một Fe, một S)', en: 'FeS (one Fe, one S)' }, correct: true, feedback: { vi: 'Kiểm tra: II × 1 = II × 1. Một Fe có hai tay nắm vừa một S có hai tay.', en: 'II × 1 = II × 1: one Fe with two hands fits one S with two hands.' } },
+              { text: { vi: 'Fe₂S₃ (như công thức sắt(III))', en: 'Fe₂S₃ (as for iron(III))' }, feedback: { vi: 'Fe₂S₃ ứng với Fe hoá trị III. Đổi hoá trị thì số tay đổi, nên tỉ lệ nguyên tử cũng đổi.', en: 'Fe₂S₃ goes with Fe as III. Change the valence and the hands change, so the atom ratio changes too.' } },
+              { text: { vi: 'Fe₂S (hai Fe, một S)', en: 'Fe₂S (two Fe, one S)' }, feedback: { vi: 'Hai Fe có 4 tay, một S chỉ có 2 tay, nên còn thừa 2 tay của Fe.', en: 'Two Fe have 4 hands, one S has only 2: two Fe hands are left free.' } },
+              { text: { vi: 'Fe₂S₂ (giữ nguyên tỉ lệ 2 : 2)', en: 'Fe₂S₂ (keeping ratio 2 : 2)' }, feedback: { vi: 'Hai chỉ số 2 và 2 có ước chung nào không? Con chia cả hai cho ước chung đó thử xem.', en: 'What common factor do the two subscripts 2 and 2 share? Try dividing both by it.' } }
             ],
             explain: { vi: 'Cùng hai nguyên tố nhưng khác hoá trị sẽ cho hai hợp chất khác nhau với công thức khác nhau.', en: 'The same two elements with different valences give two different compounds with different formulas.' } },
 
@@ -461,9 +461,9 @@
           { id: 'p-silane', type: 'mcq', kind: 'connect',
             prompt: { vi: 'Silicon (Si) ở nhóm IVA, chu kì 3, có 4 electron lớp ngoài cùng. Nó liên kết với hydrogen để tạo silane SiH₄. Si dùng chung mấy cặp electron, và hoá trị của nó là bao nhiêu?', en: 'Silicon (Si) is in group IVA, period 3, with 4 outer electrons. It bonds with hydrogen to make silane, SiH₄. How many electron pairs does Si share, and what is its valence?' },
             options: [
-              { text: { vi: '4 cặp, hoá trị IV', en: '4 pairs, valence IV' }, correct: true, feedback: { vi: 'Si thiếu 4 để đủ 8, nên dùng chung 4 cặp, mỗi cặp với một H. Số cặp dùng chung chính là hoá trị, tức là IV, giống carbon cùng nhóm.', en: 'Si lacks 4 to reach 8, so it shares 4 pairs, one with each H. The number of shared pairs is the valence: IV, like carbon in the same group.' } },
-              { text: { vi: '1 cặp, hoá trị I, vì mỗi liên kết Si–H chỉ là một cặp', en: '1 pair, valence I, because each Si-H bond is only one pair' }, feedback: { vi: 'Mỗi liên kết đúng là một cặp, nhưng Si có **bốn** liên kết như thế. Hoá trị đếm tổng số cặp của nguyên tử, không phải của một liên kết.', en: 'Each bond is indeed one pair, but Si has FOUR such bonds. Valence counts all the atom\'s pairs, not one bond\'s.' } },
-              { text: { vi: '3 cặp, hoá trị III, vì Si ở chu kì 3', en: '3 pairs, valence III, because Si is in period 3' }, feedback: { vi: 'Chu kì cho biết số **lớp** electron. Số electron lớp ngoài (và từ đó số cặp cần dùng chung) đọc từ số **nhóm**.', en: 'The period gives the number of electron SHELLS. Outer electrons (and so the pairs to share) come from the GROUP number.' } }
+              { text: { vi: '4 cặp dùng chung, hoá trị IV của Si', en: '4 shared pairs, giving valence IV' }, correct: true, feedback: { vi: 'Si thiếu 4 để đủ 8, nên dùng chung 4 cặp, mỗi cặp với một H. Số cặp dùng chung chính là hoá trị, tức là IV, giống carbon cùng nhóm.', en: 'Si lacks 4 to reach 8, so it shares 4 pairs, one with each H. The number of shared pairs is the valence: IV, like carbon in the same group.' } },
+              { text: { vi: '1 cặp, hoá trị I (vì mỗi liên kết là 1)', en: '1 pair, valence I (one per Si-H bond)' }, feedback: { vi: 'Mỗi liên kết đúng là một cặp, nhưng Si có **bốn** liên kết như thế. Hoá trị đếm tổng số cặp của nguyên tử, không phải của một liên kết.', en: 'Each bond is indeed one pair, but Si has FOUR such bonds. Valence counts all the atom\'s pairs, not one bond\'s.' } },
+              { text: { vi: '3 cặp, hoá trị III (do ở chu kì 3)', en: '3 pairs, valence III (in period 3)' }, feedback: { vi: 'Chu kì cho biết số **lớp** electron. Số electron lớp ngoài (và từ đó số cặp cần dùng chung) đọc từ số **nhóm**.', en: 'The period gives the number of electron SHELLS. Outer electrons (and so the pairs to share) come from the GROUP number.' } }
             ],
             explain: { vi: 'Với phi kim liên kết với H, hoá trị = số cặp dùng chung = 8 trừ số electron lớp ngoài (đọc từ nhóm A).', en: 'For a non-metal bonded to H: valence = shared pairs = 8 minus the outer electrons (read from group A).' } },
 
@@ -514,10 +514,10 @@
           { id: 'a-urea', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Phân urê có công thức CO(NH₂)₂, khối lượng phân tử 60 amu, trong đó có 2 nguyên tử N (2 × 14 = 28 amu). Một bao urê 50 kg (coi như urê tinh khiết) chứa khoảng bao nhiêu kg nitrogen?', en: 'Urea fertiliser has the formula CO(NH₂)₂, molecular mass 60 amu, with 2 N atoms (2 × 14 = 28 amu). About how many kg of nitrogen are in a 50 kg bag (treat it as pure urea)?' },
             options: [
-              { text: { vi: 'Khoảng 23 kg', en: 'About 23 kg' }, correct: true, feedback: { vi: '%N = 28 ÷ 60 × 100% ≈ 46,7%. 46,7% của 50 kg ≈ 23 kg. Đó là lí do bao urê thường ghi "N 46%".', en: '%N = 28 ÷ 60 × 100% ≈ 46.7%. 46.7% of 50 kg ≈ 23 kg. That is why urea bags usually say "N 46%".' } },
+              { text: { vi: 'Khoảng 23 kg (chiếm gần 46,7% khối lượng)', en: 'About 23 kg (nearly 46.7% of the mass)' }, correct: true, feedback: { vi: '%N = 28 ÷ 60 × 100% ≈ 46,7%. 46,7% của 50 kg ≈ 23 kg. Đó là lí do bao urê thường ghi "N 46%".', en: '%N = 28 ÷ 60 × 100% ≈ 46.7%. 46.7% of 50 kg ≈ 23 kg. That is why urea bags usually say "N 46%".' } },
               { text: { vi: 'Khoảng 12,5 kg, vì N là 2 trong 8 nguyên tử', en: 'About 12.5 kg, because N is 2 of the 8 atoms' }, feedback: { vi: 'Đó là tính theo số nguyên tử (2 ÷ 8 = 25%). Nguyên tử N nặng hơn H nhiều, nên phần khối lượng của N lớn hơn 25%.', en: 'That counts atoms (2 ÷ 8 = 25%). N atoms are much heavier than H atoms, so nitrogen\'s mass share is bigger than 25%.' } },
-              { text: { vi: '28 kg, vì 2 × 14 = 28', en: '28 kg, because 2 × 14 = 28' }, feedback: { vi: '28 là khối lượng của N trong MỘT phân tử, tính bằng amu, không phải kg trong bao. Phải chia cho 60 để ra tỉ lệ.', en: '28 is the mass of N in ONE molecule, in amu, not kg in the bag. Divide by 60 to get the share.' } },
-              { text: { vi: '50 kg, vì đó là phân đạm', en: '50 kg, because it is a nitrogen fertiliser' }, feedback: { vi: 'Phân đạm vẫn chứa C, O, H nữa. Chỉ một phần khối lượng là nitrogen.', en: 'Nitrogen fertiliser still contains C, O and H. Only part of the mass is nitrogen.' } }
+              { text: { vi: 'Khoảng 28 kg, vì hai nguyên tử N nặng 28', en: 'About 28 kg, because 2 × 14 equals 28' }, feedback: { vi: '28 là khối lượng của N trong MỘT phân tử, tính bằng amu, không phải kg trong bao. Phải chia cho 60 để ra tỉ lệ.', en: '28 is the mass of N in ONE molecule, in amu, not kg in the bag. Divide by 60 to get the share.' } },
+              { text: { vi: 'Cả 50 kg, vì cả bao đều là phân đạm urê', en: 'All 50 kg, because it is nitrogen fertiliser' }, feedback: { vi: 'Phân đạm vẫn chứa C, O, H nữa. Chỉ một phần khối lượng là nitrogen.', en: 'Nitrogen fertiliser still contains C, O and H. Only part of the mass is nitrogen.' } }
             ],
             explain: { vi: 'Con số "N 46%" trên bao phân chính là phần trăm khối lượng tính từ công thức. Nhà nông dựa vào nó để biết bón bao nhiêu.', en: 'The "N 46%" on a fertiliser bag is exactly the percentage by mass from the formula. Farmers use it to decide how much to spread.' } },
 
@@ -533,18 +533,18 @@
           { id: 'a-co', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Đốt than trong phòng kín sẽ sinh ra khí carbon monoxide CO, một khí rất độc, không màu, không mùi. Còn hơi thở của con thì có CO₂. Hoá trị của carbon trong CO là bao nhiêu?', en: 'Burning charcoal in a closed room makes carbon monoxide, CO: very poisonous, colourless and odourless. Your breath contains CO₂. What is carbon\'s valence in CO?' },
             options: [
-              { text: { vi: 'II', en: 'II' }, correct: true, feedback: { vi: 'Một O có 2 tay và một C nắm cả hai, nên C hoá trị II. Trong CO₂ carbon là IV. Cùng hai nguyên tố nhưng chỉ số khác thì chất khác hẳn: một chất cực độc, một chất ta thở ra hằng ngày.', en: 'One O has 2 hands and one C holds both: II. In CO₂ carbon is IV. Same two elements, different subscript, completely different substance: one deadly, one we breathe out every day.' } },
-              { text: { vi: 'IV, vì carbon lúc nào cũng có hoá trị IV', en: 'IV, because carbon always has valence IV' }, feedback: { vi: 'Nếu C là IV với một O thì còn thừa 2 tay. Carbon có hai hoá trị thường gặp: II và IV.', en: 'If C were IV with one O, two hands would be free. Carbon has two common valences: II and IV.' } },
-              { text: { vi: 'I, vì chỉ có một nguyên tử O', en: 'I, because there is only one O atom' }, feedback: { vi: 'Phải đếm số **tay** của O chứ không phải số nguyên tử O. Một O có 2 tay.', en: 'Count O\'s HANDS, not its atoms. One O has 2 hands.' } }
+              { text: { vi: 'Hoá trị II, vì một O có 2 tay nối với C', en: 'Valence II, since one O has 2 hands' }, correct: true, feedback: { vi: 'Một O có 2 tay và một C nắm cả hai, nên C hoá trị II. Trong CO₂ carbon là IV. Cùng hai nguyên tố nhưng chỉ số khác thì chất khác hẳn: một chất cực độc, một chất ta thở ra hằng ngày.', en: 'One O has 2 hands and one C holds both: II. In CO₂ carbon is IV. Same two elements, different subscript, completely different substance: one deadly, one we breathe out every day.' } },
+              { text: { vi: 'Hoá trị IV, vì carbon luôn có hoá trị IV', en: 'Valence IV, as carbon is always IV' }, feedback: { vi: 'Nếu C là IV với một O thì còn thừa 2 tay. Carbon có hai hoá trị thường gặp: II và IV.', en: 'If C were IV with one O, two hands would be free. Carbon has two common valences: II and IV.' } },
+              { text: { vi: 'Hoá trị I, vì chỉ có một nguyên tử O', en: 'Valence I, for one single O atom' }, feedback: { vi: 'Phải đếm số **tay** của O chứ không phải số nguyên tử O. Một O có 2 tay.', en: 'Count O\'s HANDS, not its atoms. One O has 2 hands.' } }
             ],
             explain: { vi: 'Không bao giờ được đốt than, bếp lò hay chạy máy phát điện trong phòng kín, vì khí CO không màu, không mùi nên không ai nhận ra.', en: 'Never burn charcoal, run a stove or a generator in a closed room: CO has no colour or smell, so nobody notices it.' } },
 
           { id: 'a-peroxide', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Trong tủ thuốc có chai "oxy già" ghi H₂O₂ để sát trùng vết thương. Bạn Nam nói: "H₂O₂ chỉ là hai phân tử nước, uống được." Điều gì sai?', en: 'The medicine cabinet has a bottle of hydrogen peroxide, H₂O₂, for cleaning wounds. Nam says: "H₂O₂ is just two water molecules, so it is safe to drink." What is wrong?' },
             options: [
-              { text: { vi: 'H₂O₂ là **một** phân tử của chất khác hẳn nước, hai phân tử nước phải viết 2H₂O', en: 'H₂O₂ is ONE molecule of a substance quite unlike water; two water molecules would be written 2H₂O' }, correct: true, feedback: { vi: 'Chỉ số 2 ở O nằm trong công thức, nên đây là chất mới. Oxy già dùng ngoài da, không được uống.', en: 'The 2 on the O is a subscript inside the formula, so this is a new substance. Hydrogen peroxide is for the skin only, never to drink.' } },
-              { text: { vi: 'Không sai, H₂O₂ và 2H₂O là một', en: 'Nothing is wrong: H₂O₂ and 2H₂O are the same' }, feedback: { vi: 'Đếm thử xem: 2H₂O có 4 H và 2 O, còn H₂O₂ có 2 H và 2 O. Số nguyên tử khác nhau nên là chất khác.', en: 'Count: 2H₂O has 4 H and 2 O; H₂O₂ has 2 H and 2 O. Different atoms, different substance.' } },
-              { text: { vi: 'Sai vì H₂O₂ phải viết là HO theo tỉ lệ tối giản', en: 'Wrong because H₂O₂ should be written HO in simplest ratio' }, feedback: { vi: 'Mỗi phân tử oxy già thật sự có 2 H và 2 O, nên giữ nguyên H₂O₂. Quy tắc rút gọn dùng cho những chất như CO₂ ở bài này, còn H₂O₂ có thêm liên kết O–O.', en: 'Each hydrogen peroxide molecule really has 2 H and 2 O, so it stays H₂O₂. The reducing rule is for substances like CO₂ in this lesson; H₂O₂ also has an O-O bond.' } }
+              { text: { vi: 'H₂O₂ là chất khác nước; hai phân tử nước viết là 2H₂O', en: 'H₂O₂ is another substance; two water molecules are 2H₂O' }, correct: true, feedback: { vi: 'Chỉ số 2 ở O nằm trong công thức, nên đây là chất mới. Oxy già dùng ngoài da, không được uống.', en: 'The 2 on the O is a subscript inside the formula, so this is a new substance. Hydrogen peroxide is for the skin only, never to drink.' } },
+              { text: { vi: 'Không sai, H₂O₂ và 2H₂O đều chỉ hai phân tử nước', en: 'Nothing is wrong: H₂O₂ and 2H₂O both mean two waters' }, feedback: { vi: 'Đếm thử xem: 2H₂O có 4 H và 2 O, còn H₂O₂ có 2 H và 2 O. Số nguyên tử khác nhau nên là chất khác.', en: 'Count: 2H₂O has 4 H and 2 O; H₂O₂ has 2 H and 2 O. Different atoms, different substance.' } },
+              { text: { vi: 'Sai vì H₂O₂ phải rút gọn thành HO theo tỉ lệ tối giản', en: 'Wrong because H₂O₂ must be reduced to HO in simplest ratio' }, feedback: { vi: 'Mỗi phân tử oxy già thật sự có 2 H và 2 O, nên giữ nguyên H₂O₂. Quy tắc rút gọn dùng cho những chất như CO₂ ở bài này, còn H₂O₂ có thêm liên kết O–O.', en: 'Each hydrogen peroxide molecule really has 2 H and 2 O, so it stays H₂O₂. The reducing rule is for substances like CO₂ in this lesson; H₂O₂ also has an O-O bond.' } }
             ],
             explain: { vi: 'Chỉ số thuộc về chất, còn hệ số chỉ số lượng. Đọc sai một con số nhỏ cũng có thể nguy hiểm.', en: 'Subscripts belong to the substance; coefficients only count. Misreading one small number can be dangerous.' } }
         ],
@@ -558,13 +558,13 @@
             back: { vi: 'Là số "tay" liên kết của nguyên tử. Với chất cộng hoá trị, đó là số cặp electron nó dùng chung. Trong H₂O, H là I và O là II.', en: 'An atom\'s number of bonding "hands"; in covalent substances, the number of electron pairs it shares. In H₂O: H is I, O is II.' } },
           { id: 'rule', front: { vi: 'Phát biểu quy tắc hoá trị cho hợp chất AₓBᵧ. Vì sao nó đúng?', en: 'State the valence rule for a compound AxBy. Why is it true?' },
             back: { vi: 'a × x = b × y, với hợp chất gồm hai nguyên tố A và B. Quy tắc này đúng vì mỗi tay của A phải nắm một tay của B, không tay nào được thừa.', en: 'a × x = b × y, for a compound of two elements A and B. Because every hand of A must hold a hand of B, with none left over.' },
-            figure: { svg: figAl, alt: { vi: 'Hai Al ba tay nối với ba O hai tay: 6 = 6.', en: 'Two Al with three hands joined to three O with two hands: 6 = 6.' } } },
+            figure: { svg: figAl, alt: { vi: 'Hai Al ba tay nối với ba O hai tay vừa khít.', en: 'Two Al with three hands joined evenly to three O with two hands.' } } },
           { id: 'build', front: { vi: 'Lập công thức của Al (III) với O (II). Nói từng bước.', en: 'Write the formula for Al (III) with O (II). Say each step.' },
             back: { vi: 'Số tay chung nhỏ nhất là 6. Al cần 6 ÷ 3 = 2 nguyên tử, O cần 6 ÷ 2 = 3 nguyên tử, nên công thức là Al₂O₃.', en: 'The smallest common number of hands is 6; Al needs 6 ÷ 3 = 2, O needs 6 ÷ 2 = 3: Al₂O₃.' } },
           { id: 'reduce', front: { vi: 'Vì sao công thức của carbon dioxide là CO₂ chứ không phải C₂O₄?', en: 'Why is carbon dioxide CO₂ and not C₂O₄?' },
             back: { vi: 'Công thức ghi tỉ lệ tối giản. 2 C với 4 O chỉ là hai nhóm CO₂.', en: 'A formula records the simplest ratio. 2 C with 4 O is just two CO₂ units.' } },
           { id: 'find', front: { vi: 'Tìm hoá trị của Fe trong Fe₂O₃ như thế nào?', en: 'How do you find the valence of Fe in Fe₂O₃?' },
-            back: { vi: 'Ba O có 3 × II = 6 tay. Chia cho 2 Fe thì mỗi Fe có 3 tay, hoá trị III.', en: 'Three O have 3 × II = 6 hands; shared by 2 Fe: 3 hands each, valence III.' } },
+            back: { vi: 'Ba O có 3 × II là 6 tay. Chia cho 2 Fe thì mỗi Fe có 3 tay, hoá trị III.', en: 'Three O have 3 × II, or 6 hands; shared by 2 Fe: 3 hands each, valence III.' } },
           { id: 'many', front: { vi: 'Câu sau đúng hay sai: "Mỗi nguyên tố chỉ có một hoá trị." Hãy cho ví dụ.', en: 'True or false: "Each element has only one valence." Give an example.' },
             back: { vi: 'Sai. Fe là II trong FeO và III trong Fe₂O₃; C là II trong CO và IV trong CO₂.', en: 'False. Fe is II in FeO and III in Fe₂O₃; C is II in CO and IV in CO₂.' } },
           { id: 'coef', front: { vi: 'Phân biệt 2H₂O và H₂O₂.', en: 'Tell 2H₂O and H₂O₂ apart.' },
@@ -591,10 +591,10 @@
  },
  "figures": {
   "p-iron-ii": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"64\" width=\"146\" height=\"88\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"91\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Fe(II) + O(II)</text><text x=\"91\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">→ FeₓOᵧ</text><line x1=\"170\" y1=\"108\" x2=\"242\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"250,108 242,111.6 242,104.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"210\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tối giản</text><text class=\"en\" x=\"210\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Simplify</text></g><rect x=\"256\" y=\"64\" width=\"126\" height=\"88\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"319\" y=\"118\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"10\" y=\"64\" width=\"160\" height=\"88\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"90\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Fe(II) + S(II)</text><text x=\"90\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">→ FeₓSᵧ</text><line x1=\"176\" y1=\"108\" x2=\"242\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"250,108 242,111.6 242,104.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"210\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Tối giản</text><text class=\"en\" x=\"210\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Simplify</text></g><rect x=\"256\" y=\"64\" width=\"126\" height=\"88\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"319\" y=\"118\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
    "alt": {
-    "vi": "Khung ghép Fe(II) + O(II) thành FexOy sang dấu hỏi có nhắc tối giản chỉ số.",
-    "en": "Formula frame Fe(II) + O(II) → FexOy → ? prompting simplification."
+    "vi": "Khung ghép Fe(II) + S(II) thành FexSy sang dấu hỏi có nhắc tối giản chỉ số.",
+    "en": "Formula frame Fe(II) + S(II) → FexSy → ? prompting simplification."
    }
   },
   "p-coef": {
@@ -605,7 +605,7 @@
    }
   },
   "p-percent": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"260\" height=\"58\" rx=\"8\" fill=\"#3b82f6\"/><rect x=\"284\" y=\"64\" width=\"96\" height=\"58\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"150\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N: 14 amu (? %)</text><text x=\"332\" y=\"99\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">3H: 3 amu</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng KLPT = 17 amu</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Total mass = 17 amu</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"64\" width=\"244\" height=\"58\" rx=\"8\" fill=\"#3b82f6\"/><rect x=\"268\" y=\"64\" width=\"112\" height=\"58\" rx=\"8\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"142\" y=\"100\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">N: 14 amu (? %)</text><text x=\"324\" y=\"99\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">3H: 3 amu</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tổng KLPT = 17 amu</text><text class=\"en\" x=\"200\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Total mass = 17 amu</text></g></svg>",
    "alt": {
     "vi": "Thanh khối lượng NH3 gồm N (14 amu) và 3H (3 amu), tổng 17 amu, hỏi % N.",
     "en": "Mass bar of NH3 with N (14 amu) and 3H (3 amu), total 17 amu, asking % N."
@@ -651,8 +651,8 @@
     "type": "order",
     "kind": "connect",
     "prompt": {
-     "vi": "Sắp các bước tính phần trăm khối lượng của nguyên tố Oxygen trong nước H₂O (biết H = 1, O = 16).",
-     "en": "Order the steps to calculate the mass percentage of Oxygen in water H₂O (given H = 1, O = 16)."
+     "vi": "Sắp các bước tính phần trăm khối lượng của magnesium trong magnesium oxide MgO (biết Mg = 24, O = 16).",
+     "en": "Order the steps to calculate the mass percentage of magnesium in magnesium oxide MgO (given Mg = 24, O = 16)."
     },
     "explain": {
      "vi": "Muốn tính % khối lượng một nguyên tố, ta đếm số nguyên tử, tính khối lượng phân tử, rồi lấy khối lượng nguyên tố đó chia cho khối lượng phân tử nhân 100%.",
@@ -661,52 +661,52 @@
     "items": [
      {
       "text": {
-       "vi": "Đếm 2 H và 1 O",
-       "en": "Count 2 H and 1 O"
+       "vi": "Đếm 1 Mg và 1 O",
+       "en": "Count 1 Mg and 1 O"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">H₂O</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">2 × H, 1 × O</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">MgO</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">1 × Mg, 1 × O</text></svg>",
       "alt": {
-       "vi": "Phân tử H2O tách thành 2 × H và 1 × O.",
-       "en": "H2O split into 2 × H and 1 × O."
+       "vi": "Công thức MgO tách thành 1 × Mg và 1 × O.",
+       "en": "MgO split into 1 × Mg and 1 × O."
       }
      },
      {
       "text": {
-       "vi": "Tính KLPT nước bằng 18",
-       "en": "Find molar mass of 18"
+       "vi": "Tính KLPT MgO bằng 40",
+       "en": "Find molecular mass of 40"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">H₂O</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">18 amu</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">MgO</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">40 amu</text></svg>",
       "alt": {
-       "vi": "Phép tính khối lượng phân tử H2O bằng 18 amu.",
-       "en": "Molecular mass of H2O equals 18 amu."
+       "vi": "Khối lượng phân tử MgO bằng 40 amu.",
+       "en": "Molecular mass of MgO equals 40 amu."
       }
      },
      {
       "text": {
-       "vi": "Chia khối lượng O cho 18",
-       "en": "Divide O mass by 18"
+       "vi": "Chia khối lượng Mg cho 40",
+       "en": "Divide Mg mass by 40"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">(16 : 18)</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">× 100%</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"64\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">(24 : 40)</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">× 100%</text></svg>",
       "alt": {
-       "vi": "Phân số phần trăm (16 : 18) × 100%.",
-       "en": "Percentage ratio (16 : 18) × 100%."
+       "vi": "Phân số phần trăm (24 : 40) × 100%.",
+       "en": "Percentage ratio (24 : 40) × 100%."
       }
      },
      {
       "text": {
-       "vi": "Kết luận O chiếm 88,9%",
-       "en": "Conclude O makes up 88.9%"
+       "vi": "Kết luận Mg chiếm 60%",
+       "en": "Conclude Mg makes up 60%"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M100,58 L100,28 A30,30 0 1 1 80.7,35.0 Z\" fill=\"#ef4444\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M100,58 L80.7,35.0 A30,30 0 0 1 100,28 Z\" fill=\"#38bdf8\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">O: 88,9%</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"20\" width=\"164\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><path d=\"M100,58 L100,28 A30,30 0 1 1 82.4,82.3 Z\" fill=\"#14b8a6\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M100,58 L82.4,82.3 A30,30 0 0 1 100,28 Z\" fill=\"#ef4444\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Mg: 60%</text></svg>",
       "alt": {
-       "vi": "Biểu đồ tròn tô lớn phần O ghi 88,9%.",
-       "en": "Pie chart showing large oxygen slice at 88.9%."
+       "vi": "Biểu đồ tròn, phần Mg chiếm hơn nửa, ghi 60%.",
+       "en": "Pie chart with the Mg slice over half, marked 60%."
       }
      }
     ],
     "wrongFeedback": {
-     "vi": "Bước đầu là đọc công thức H₂O để biết có 2 nguyên tử H và 1 nguyên tử O.",
-     "en": "First read H₂O to see there are 2 H atoms and 1 O atom."
+     "vi": "Bước đầu là đọc công thức MgO để biết có 1 nguyên tử Mg và 1 nguyên tử O.",
+     "en": "First read MgO to see there is 1 Mg atom and 1 O atom."
     }
    }
   }
@@ -716,8 +716,8 @@
   "type": "open",
   "kind": "explain",
   "prompt": {
-   "vi": "Trong phân tử nước (H₂O), số nguyên tử H nhiều gấp đôi số nguyên tử O, nhưng phần trăm khối lượng của O (88,9%) lại lớn hơn hẳn H (11,1%). Vì sao lại như vậy?",
-   "en": "In water (H₂O), there are twice as many H atoms as O atoms, yet Oxygen makes up 88.9% of the mass while Hydrogen is only 11.1%. Why is that?"
+   "vi": "Trong phân tử methane (CH₄), số nguyên tử H nhiều gấp 4 lần số nguyên tử C, nhưng carbon lại chiếm tới 75% khối lượng. Vì sao lại như vậy? (C = 12, H = 1)",
+   "en": "In methane (CH₄), there are 4 times as many H atoms as C atoms, yet carbon makes up 75% of the mass. Why is that? (C = 12, H = 1)"
   },
   "points": [
    {
@@ -725,27 +725,27 @@
     "en": "Mass percentage depends on total mass of each element, not just atom count."
    },
    {
-    "vi": "Một nguyên tử O nặng 16 amu, nặng gấp 16 lần một nguyên tử H (chỉ nặng 1 amu).",
-    "en": "One O atom weighs 16 amu, which is 16 times heavier than one H atom (1 amu)."
+    "vi": "Một nguyên tử C nặng 12 amu, nặng gấp 12 lần một nguyên tử H (chỉ nặng 1 amu).",
+    "en": "One C atom weighs 12 amu, 12 times as much as one H atom (1 amu)."
    },
    {
-    "vi": "Dù có 2 nguyên tử H (tổng 2 amu), chúng vẫn nhẹ hơn nhiều 1 nguyên tử O (16 amu).",
-    "en": "So even 2 H atoms (total 2 amu) weigh far less than 1 O atom (16 amu)."
+    "vi": "Dù có 4 nguyên tử H, tổng chỉ 4 amu, vẫn nhẹ hơn nhiều 1 nguyên tử C (12 amu).",
+    "en": "So even 4 H atoms, only 4 amu in total, weigh far less than 1 C atom (12 amu)."
    }
   ],
   "model": {
-   "vi": "Phần trăm khối lượng tính theo khối lượng chứ không chỉ theo số lượng nguyên tử. Một nguyên tử O nặng 16 amu, gấp 16 lần một nguyên tử H (1 amu). Vì vậy tổng khối lượng 2 nguyên tử H chỉ là 2 amu, rất nhỏ so với 16 amu của 1 nguyên tử O nên O chiếm tới 88,9% khối lượng nước.",
-   "en": "Mass percentage depends on mass, not atom count alone. One O atom weighs 16 amu, 16 times heavier than one H atom (1 amu). Thus 2 H atoms weigh only 2 amu compared to 16 amu for 1 O atom, so O makes up 88.9% of water's mass."
+   "vi": "Phần trăm khối lượng tính theo khối lượng, không chỉ theo số nguyên tử. Một nguyên tử C nặng 12 amu, gấp 12 lần một nguyên tử H (1 amu). 4 nguyên tử H chỉ nặng 4 amu, nhỏ hơn nhiều so với 12 amu của C. Phân tử nặng 16 amu nên C chiếm 12 : 16 = 75%.",
+   "en": "Mass percentage depends on mass, not atom count alone. One C atom weighs 12 amu, 12 times as much as one H atom (1 amu). 4 H atoms weigh only 4 amu, far less than the 12 amu of C. The molecule weighs 16 amu, so C makes up 12 : 16 = 75%."
   },
   "explain": {
    "vi": "Phần trăm khối lượng phụ thuộc vào cả số nguyên tử lẫn khối lượng nguyên tử của từng nguyên tố.",
    "en": "Mass percentage depends on both the number of atoms and the atomic mass of each element."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"64\" y1=\"142\" x2=\"336\" y2=\"104\" stroke=\"#334155\" stroke-width=\"5\"/><polygon points=\"200,123 178,166 222,166\" fill=\"#64748b\"/><circle cx=\"100\" cy=\"100\" r=\"34\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><text x=\"100\" y=\"107\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">O: 16</text><circle cx=\"282\" cy=\"92\" r=\"14\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"92\" r=\"14\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"300\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">2 × H (1)</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"64\" y1=\"142\" x2=\"336\" y2=\"104\" stroke=\"#334155\" stroke-width=\"5\"/><polygon points=\"200,123 178,166 222,166\" fill=\"#64748b\"/><circle cx=\"100\" cy=\"100\" r=\"34\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"100\" y=\"107\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ffffff\">C: 12</text><circle cx=\"258\" cy=\"94\" r=\"13\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"286\" cy=\"92\" r=\"13\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"314\" cy=\"90\" r=\"13\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"342\" cy=\"86\" r=\"13\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"300\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">4 × H (1)</text><text x=\"200\" y=\"198\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Cân so sánh đĩa trái 1 quả cầu O (16 amu) và đĩa phải 2 quả cầu H (1 amu).",
-    "en": "Scale comparing 1 heavy O sphere (16 amu) against 2 tiny H spheres (1 amu each) with ?."
+    "vi": "Cân so sánh đĩa trái 1 quả cầu C (12 amu) và đĩa phải 4 quả cầu H (1 amu).",
+    "en": "Scale comparing 1 heavy C sphere (12 amu) against 4 tiny H spheres (1 amu each) with ?."
    }
   }
  }

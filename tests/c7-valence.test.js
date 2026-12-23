@@ -87,6 +87,10 @@ test('molecular mass and percentage by mass (numbers used in the lesson)', () =>
   close(m.percent([{ sym: 'C', n: 1 }, { sym: 'O', n: 2 }], 'C'), 27.3);
   close(m.percent([{ sym: 'C', n: 1 }, { sym: 'O', n: 2 }], 'O'), 72.7);
   assert.equal(m.percent([{ sym: 'Fe', n: 2 }, { sym: 'O', n: 3 }], 'Fe'), 70);   // hematite -> 700 kg per tonne
+  assert.equal(m.percent([{ sym: 'Mg', n: 1 }, { sym: 'O', n: 1 }], 'Mg'), 60);   // a-percent-steps-order: 24 / 40
+  assert.equal(m.percent([{ sym: 'C', n: 1 }, { sym: 'H', n: 4 }], 'C'), 75);     // a-own: methane 12 / 16
+  { const r = m.indices(6, 2); assert.equal(r.x, 1); assert.equal(r.y, 3); }                       // p-cross-error: S(VI) + O(II) -> SO3, not S2O6
+  { const r = m.indices(2, 2); assert.equal(r.x, 1); assert.equal(r.y, 1); }                       // p-iron-ii: Fe(II) + S(II) -> FeS
   close(14 / 15 * 100, 93.3);   // distractor in p-percent: molecular mass taken as 15
   // the distractor 350 kg in the lesson = one Fe over the real molar mass
   close(56 / m.mass([{ sym: 'Fe', n: 2 }, { sym: 'O', n: 3 }]) * 1000, 350);
@@ -95,7 +99,7 @@ test('molecular mass and percentage by mass (numbers used in the lesson)', () =>
 /* Nguồn mở đợt 3 nhóm F (11/12/2026): tự soạn theo ý "móc nối hoá trị". */
 test('nguồn mở đợt 3: CaCl2 -> NaCl when Ca (II) is swapped for Na (I); picture shows 2 joins and 2 free hands', () => {
   const lesson = KL.lessons['c7-valence'], s = lesson.steps;
-  assert.equal(lesson.version, 6);
+  assert.equal(lesson.version, 7);
   assert.deepEqual([...KL.validate.lesson(lesson)], []);
   const P = s.practice.questions.map((q) => q.id);
   assert.equal(P[P.indexOf('p-iron-ii') + 1], 'c7-val-whatif-ca-to-na');
@@ -116,4 +120,40 @@ test('nguồn mở đợt 3: CaCl2 -> NaCl when Ca (II) is swapped for Na (I); p
   assert.equal((svg.match(/stroke="#16a34a"/g) || []).length, 2, 'Ca joins 2 Cl');
   assert.equal((svg.match(/<circle [^>]*r="5"/g) || []).length, 2, 'Na and Cl each show 1 free hand');
   [...svg.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((f) => assert.ok(+f[1] >= 18));
+});
+
+test('SVG (luật 91): mọi chữ trong khung đều gọn hơn khung và không hạ cỡ dưới 18', () => {
+  function checkSvgTextFitsBoxes(svg, label) {
+    const rects = [...svg.matchAll(/<rect([^>]*)>/g)].map((m) => {
+      const a = m[1], g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      return { x: g('x') || 0, y: g('y') || 0, w: g('width') || 0, h: g('height') || 0 };
+    }).filter((r) => r.w > 0 && r.h > 0);
+    for (const m of svg.matchAll(/<text([^>]*)>([^<]*)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x'), y = g('y'), fs = g('font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      if (!isEn) assert.ok(fs >= 18, label + ': font-size < 18: ' + txt);
+            if (x == null || y == null) continue;
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && r.w < 395);
+      if (!boxes.length) continue;
+      const inner = boxes.reduce((a, b) => (a.w * a.h < b.w * b.h ? a : b));
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      assert.ok(est < inner.w - 16, label + ': "' + txt + '" (' + est.toFixed(1) + ') >= box ' + inner.w + '-16');
+    }
+  }
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push([p, v.svg]);
+    for (const [k, val] of Object.entries(v)) walk(val, p + '.' + k);
+  })(KL.lessons["c7-valence"], "c7-valence");
+  assert.ok(svgs.length > 0);
+  svgs.forEach(([p, s]) => checkSvgTextFitsBoxes(s, p));
+  svgs.forEach(([p, s]) => assert.doesNotMatch(s, />undefined</, p + ': undefined label'));
+  assert.throws(() => checkSvgTextFitsBoxes(
+    '<svg viewBox="0 0 200 100"><rect x="20" y="20" width="80" height="40"/><text x="60" y="45" font-size="18">Chữ siêu dài chắc chắn tràn khung</text></svg>',
+    'negative-self-test'
+  ));
 });

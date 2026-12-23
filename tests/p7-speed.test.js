@@ -80,3 +80,42 @@ test('mystery pairs always have different speeds and fit on the graph', () => {
   }
   assert.ok(m.axisMax({ v: 2, delay: 5, rest: 3 }, { v: 2, delay: 5, rest: 3 }) >= 68);
 });
+
+test('version bumped to 6', () => {
+  assert.equal(KL.lessons["p7-speed"].version, 6);
+});
+
+test('SVG (luật 91): mọi chữ trong khung đều gọn hơn khung và không hạ cỡ dưới 18', () => {
+  function checkSvgTextFitsBoxes(svg, label) {
+    const rects = [...svg.matchAll(/<rect([^>]*)>/g)].map((m) => {
+      const a = m[1], g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      return { x: g('x') || 0, y: g('y') || 0, w: g('width') || 0, h: g('height') || 0 };
+    }).filter((r) => r.w > 0 && r.h > 0);
+    for (const m of svg.matchAll(/<text([^>]*)>([^<]*)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = a.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x'), y = g('y'), fs = g('font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      if (!isEn) assert.ok(fs >= 18, label + ': font-size < 18: ' + txt);
+            if (x == null || y == null) continue;
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && r.w < 395);
+      if (!boxes.length) continue;
+      const inner = boxes.reduce((a, b) => (a.w * a.h < b.w * b.h ? a : b));
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      assert.ok(est < inner.w - 16, label + ': "' + txt + '" (' + est.toFixed(1) + ') >= box ' + inner.w + '-16');
+    }
+  }
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push([p, v.svg]);
+    for (const [k, val] of Object.entries(v)) walk(val, p + '.' + k);
+  })(KL.lessons["p7-speed"], "p7-speed");
+  assert.ok(svgs.length > 0);
+  svgs.forEach(([p, s]) => checkSvgTextFitsBoxes(s, p));
+  assert.throws(() => checkSvgTextFitsBoxes(
+    '<svg viewBox="0 0 200 100"><rect x="20" y="20" width="80" height="40"/><text x="60" y="45" font-size="18">Chữ siêu dài chắc chắn tràn khung</text></svg>',
+    'negative-self-test'
+  ));
+});

@@ -18,7 +18,7 @@
     return (v < 0 ? MINUS : '') + s;
   }
 
-  var PRICE = { adult: 50000, child: 30000 };
+  var PRICE = { adult: 55000, child: 25000 };
 
   var SCENES = [
     { id: 'rect', task: 'perim',
@@ -35,9 +35,9 @@
       vars: [{ id: 'x', min: 0, max: 5, start: 2 }, { id: 'y', min: 0, max: 5, start: 1 }],
       truth: function (v) { var s = 0, i; for (i = 0; i < v.x; i++) s += PRICE.adult; for (i = 0; i < v.y; i++) s += PRICE.child; return s; },
       cands: [
-        { text: '50 000x + 30 000y', f: function (v) { return PRICE.adult * v.x + PRICE.child * v.y; }, sub: function (v, l) { return money(PRICE.adult, l) + ' · ' + v.x + ' + ' + money(PRICE.child, l) + ' · ' + v.y; }, ok: true },
+        { text: '55 000x + 25 000y', f: function (v) { return PRICE.adult * v.x + PRICE.child * v.y; }, sub: function (v, l) { return money(PRICE.adult, l) + ' · ' + v.x + ' + ' + money(PRICE.child, l) + ' · ' + v.y; }, ok: true },
         { text: '80 000(x + y)', f: function (v) { return (PRICE.adult + PRICE.child) * (v.x + v.y); }, sub: function (v, l) { return money(PRICE.adult + PRICE.child, l) + ' · (' + v.x + ' + ' + v.y + ')'; } },
-        { text: '50 000y + 30 000x', f: function (v) { return PRICE.adult * v.y + PRICE.child * v.x; }, sub: function (v, l) { return money(PRICE.adult, l) + ' · ' + v.y + ' + ' + money(PRICE.child, l) + ' · ' + v.x; } }
+        { text: '55 000y + 25 000x', f: function (v) { return PRICE.adult * v.y + PRICE.child * v.x; }, sub: function (v, l) { return money(PRICE.adult, l) + ' · ' + v.y + ' + ' + money(PRICE.child, l) + ' · ' + v.x; } }
       ] },
     { id: 'words', task: 'words',
       /* "bình phương của tổng x và y": first the sum, then square it */
@@ -96,7 +96,7 @@
     };
     var PROMPT = {
       rect: { vi: 'Vườn hình chữ nhật dài a, rộng b (m). Biểu thức nào cho độ dài hàng rào quanh vườn?', en: 'A rectangular garden is a by b (m). Which expression gives the length of fence around it?' },
-      tickets: { vi: 'Vé người lớn 50 000 đồng, vé trẻ em 30 000 đồng. Biểu thức nào cho số tiền mua x vé người lớn và y vé trẻ em?', en: 'Adult tickets cost 50,000 dong, child tickets 30,000 dong. Which expression gives the cost of x adult and y child tickets?' },
+      tickets: { vi: 'Vé người lớn 55 000 đồng, vé trẻ em 25 000 đồng. Biểu thức nào cho số tiền mua x vé người lớn và y vé trẻ em?', en: 'Adult tickets cost 55,000 dong, child tickets 25,000 dong. Which expression gives the cost of x adult and y child tickets?' },
       words: { vi: 'Biểu thức nào là “bình phương của tổng x và y”?', en: 'Which expression is “the square of the sum of x and y”?' }
     };
     var VAR_LABEL = {
@@ -130,7 +130,7 @@
         H = y0 + 4 * u + 30;
       } else if (st.scene === 'tickets') {
         var tw = 84, th = 54, k;
-        s += F(24, 72, '50 000', 30, '#92400e', 'start') + F(24, 172, '30 000', 30, '#166534', 'start');
+        s += F(24, 72, '55 000', 30, '#92400e', 'start') + F(24, 172, '25 000', 30, '#166534', 'start');
         for (k = 0; k < v.x; k++) s += '<rect class="ticket adult" x="' + (150 + k * (tw + 8)) + '" y="' + 36 + '" width="' + tw + '" height="' + th + '" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="3"/>';
         for (k = 0; k < v.y; k++) s += '<rect class="ticket child" x="' + (150 + k * (tw + 8)) + '" y="' + 136 + '" width="' + tw + '" height="' + th + '" rx="10" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>';
         if (!v.x) s += F(330, 74, '0', 30, MUTED);
