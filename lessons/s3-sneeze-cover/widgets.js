@@ -1,8 +1,9 @@
-/* s3-sneeze-cover/widgets.js — Phòng thử: Sơ đồ lớp học khi hắt hơi (Vòng 3)
+/* s3-sneeze-cover/widgets.js — Phòng thử: Sơ đồ lớp học khi hắt hơi (Vòng 4 — NC-NEON-29)
  * Luật 43 (Lớp 3): chỉ dùng số nguyên, không % và không số thập phân.
- * Luật 52 (Vòng 3): không ghi "1–2 m" trên nút/chú thích (tránh lộ p4); ghi chú trung tính về đồ vật (tránh lộ w1).
+ * Luật 52: không ghi "1–2 m" trên nút/chú thích; ghi chú trung tính về đồ vật (tránh lộ w1).
  * Luật 60 & 74: bước 1 dự đoán tầm bay của giọt bắn khi KHÔNG che (khác câu hook); sai chỉ gợi ý.
- * Luật 77: viewBox 400×280, mọi nhãn tiếng Việt size >= 21 (17,85 px >= 17,5 px).
+ * Luật 91: viewBox 400×318, mọi nhãn tiếng Việt size >= 22, tiếng Anh size >= 18, khoảng cách dòng >= 1.1x.
+ * Đổi ngôn ngữ: mỗi nhãn là một cặp trong <g class="bi-svg">, dòng Việt có lớp vi, dòng Anh có lớp en.
  * Luật 78: dùng setBi cục bộ qua KL.i18n.node (KL.i18n không có hàm set).
  */
 (function (root) {
@@ -14,6 +15,64 @@
     el.textContent = '';
     el.appendChild(KL.i18n.node(bi));
   }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* Cặp nhãn VI (22) / EN (18), hai dòng cách 26 */
+  function T(x, y, vi, en, fill) {
+    var at = ' x="' + x + '" text-anchor="middle" fill="' + (fill || '#1e293b') + '"';
+    return '<g class="bi-svg"><text class="vi"' + at + ' y="' + y + '" font-size="22" font-weight="800">' + esc(vi) + '</text>' +
+      '<text class="en"' + at + ' y="' + (y + 26) + '" font-size="18">' + esc(en) + '</text></g>';
+  }
+
+  /* Bạn nhỏ nhìn nghiêng, mặt quay sang phải; gốc toạ độ ở giữa đầu.
+   * pose: open (không che) · away (quay mặt đi, không che) · hands (hai bàn tay) · elbow (khuỷu tay) · tissue (khăn giấy) · calm (bình thường) */
+  function kid(x, y, s, pose, shirt, flip) {
+    shirt = shirt || '#38bdf8';
+    var SKIN = '#fcd9b6', LINE = '#9a5b2e', HAIR = '#3f2a1d';
+    function P(d, stroke, w, fill) { return '<path d="' + d + '" fill="' + (fill || 'none') + '" stroke="' + stroke + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    function arm(d) { return P(d, '#0f172a', 19) + P(d, shirt, 16); }
+    function hand(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>'; }
+    var calm = pose === 'calm';
+    var head = '<path d="M26,-8 Q39,3 28,9 Z" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>' +
+      '<circle cx="0" cy="0" r="30" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>' +
+      '<path d="M-31,6 A31,31 0 0 1 24,-20 Q8,-22 -4,-10 Q-12,-2 -16,16 Q-26,18 -31,6 Z" fill="' + HAIR + '"/>' + hand(-9, 5, 5) +
+      (calm ? '<circle cx="15" cy="-4" r="3" fill="' + HAIR + '"/>' + P('M12,14 Q19,20 25,13', LINE, 2.5)
+        : P('M9,-3 Q15,-9 21,-3 M8,-13 L20,-11', HAIR, 2.5) + '<ellipse cx="21" cy="16" rx="5.5" ry="4.5" fill="#7f1d1d"/>');
+    var out = '<path d="M-34,92 Q-36,40 -4,36 Q28,40 28,92 Z" fill="' + shirt + '" stroke="#0f172a" stroke-width="1.5"/><rect x="-10" y="24" width="18" height="17" rx="6" fill="' + SKIN + '"/>' +
+      (pose === 'away' ? '<g transform="scale(-1 1)">' + head + '</g>' : head);
+    if (pose === 'hands') out += arm('M0,58 L36,64 L35,34') + '<ellipse cx="26" cy="13" rx="14" ry="16" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>' + P('M18,6 h17 M16,12 h20 M17,18 h18', LINE, 1.3);
+    else if (pose === 'elbow') out += hand(-6, 3, 8) + arm('M-2,62 L42,16 L4,8');
+    else if (pose === 'tissue') out += arm('M0,58 L36,64 L36,36') + '<path d="M16,-2 L40,-8 L44,14 L40,30 L22,30 L14,16 Z" fill="#fff" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>' + hand(36, 24, 8);
+    else out += arm('M-2,60 L-4,82');
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (flip ? -s : s) + ' ' + s + ')">' + out + '</g>';
+  }
+  function drop(x, y, r, fill) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (fill || '#ef4444') + '"/>'; }
+  function doorHandle(x, y) {
+    return '<rect x="' + (x - 26) + '" y="' + (y - 24) + '" width="52" height="48" fill="#d6a56b" stroke="#7c4a1e" stroke-width="2"/><rect x="' + (x + 6) + '" y="' + (y - 14) + '" width="10" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>' +
+      '<path d="M' + (x + 11) + ',' + (y - 4) + ' h-24" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round"/>';
+  }
+  function penBox(x, y) {
+    return ['#2563eb', '#f59e0b', '#7c3aed', '#0f766e'].map(function (c, i) {
+      var px = x - 17 + i * 10;
+      return '<path d="M' + px + ',' + (y + 2) + ' v-18 l4,-8 l4,8 v18 z" fill="' + c + '" stroke="#1e293b" stroke-width="1"/>';
+    }).join('') + '<rect x="' + (x - 24) + '" y="' + y + '" width="48" height="24" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="2"/>';
+  }
+  /* Vùng giọt bay: hình quạt từ miệng ra phía trước, bán kính r, kèm vài giọt nằm trong vùng */
+  function spray(x, y, r) {
+    var a = 30 * Math.PI / 180, dx = (r * Math.cos(a)).toFixed(1), dy = (r * Math.sin(a)).toFixed(1);
+    var dots = [[0.42, -12], [0.5, 9], [0.62, -20], [0.68, 2], [0.76, 20], [0.86, -10], [0.92, 12]].map(function (d) {
+      var t = d[1] * Math.PI / 180;
+      return drop((x + d[0] * r * Math.cos(t)).toFixed(1), (y + d[0] * r * Math.sin(t)).toFixed(1), r > 60 ? 4 : 2, '#dc2626');
+    }).join('');
+    return '<path d="M' + x + ',' + y + ' l' + dx + ',-' + dy + ' A' + r + ',' + r + ' 0 0 1 ' + (x + +dx).toFixed(1) + ',' + (y + +dy).toFixed(1) + ' Z" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" data-spray-r="' + r + '"/>' + dots;
+  }
+  function desk(x, fill) {
+    return '<path d="M' + (x - 38) + ',222 v24 M' + (x + 38) + ',222 v24" stroke="#7c4a1e" stroke-width="5"/><rect x="' + (x - 48) + '" y="212" width="96" height="12" rx="3" fill="' + fill + '" stroke="#7c4a1e" stroke-width="2"/>';
+  }
+  var POSE = { none: 'open', palm: 'hands', elbow: 'elbow', tissue: 'tissue' };
 
   var METHODS = {
     none: {
@@ -40,8 +99,8 @@
       en: 'Inner elbow',
       sprayR: 22,
       dirtyHand: false,
-      noteVi: 'Vùng giọt bay thu gọn và cả bàn bạn lẫn hai ô đồ vật đều xanh.',
-      noteEn: 'Air spray stays small and desk plus both objects stay green.'
+      noteVi: 'Vùng giọt bay thu gọn, không tới bàn bạn; hai ô đồ vật vẫn xanh.',
+      noteEn: 'The spray stays small and misses the friend; both object boxes stay green.'
     },
     tissue: {
       id: 'tissue',
@@ -62,7 +121,7 @@
     };
   }
 
-  /* Bước 1 (Luật 74): dự đoán giọt bắn lớn khi KHÔNG che bay tới đâu (khác câu hook, không lộ số mét của p4) */
+  /* Bước 1 (Luật 74): dự đoán giọt bắn lớn khi KHÔNG che bay tới đâu (khác câu hook, không lộ số mét) */
   function submitPrediction(st, choice) {
     if (choice === 'nearby') {
       st.predicted = true;
@@ -79,8 +138,8 @@
     return {
       correct: false,
       msg: {
-        vi: 'Chưa đúng: cơn hắt hơi đẩy giọt bắn lớn bay ra phía trước tới bàn gần nhất, không rơi thẳng tại chỗ cũng không bay tận cuối sân.',
-        en: 'Not quite: a sneeze pushes big drops forward to nearby desks, not straight down and not across the whole yard.'
+        vi: 'Chưa đúng. Cơn hắt hơi thổi mạnh ra phía trước, nhưng giọt lớn thì nặng nên rơi xuống dần. Con thử đoán lại nhé.',
+        en: 'Not quite. A sneeze blows hard forward, but big drops are heavy and soon fall. Try another guess.'
       }
     };
   }
@@ -111,7 +170,6 @@
   KL.registerWidget('s3-sneeze-cover/sneeze-lab', function (host, api) {
     var doc = host.ownerDocument || document;
     var st = createModel();
-    var T = KL.svg.t;
 
     function el(tag, cls, text) {
       var n = doc.createElement(tag);
@@ -154,9 +212,9 @@
     wrap.appendChild(feedbackEl);
 
     var svg = doc.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 280');
+    svg.setAttribute('viewBox', '0 0 400 318');
     svg.setAttribute('role', 'group');
-    svg.setAttribute('aria-label', 'Sơ đồ lớp học khi hắt hơi');
+    svg.setAttribute('aria-label', 'Sơ đồ lớp học khi hắt hơi / Classroom map of a sneeze');
     wrap.appendChild(svg);
 
     var modeRow = el('div', 'wk-row');
@@ -195,30 +253,26 @@
       });
       predBtns.forEach(function (b) { b.disabled = st.predicted; });
 
+      var on = st.predicted, friendHit = on && m.id === 'none', itemDirty = on && m.dirtyHand;
       var parts = [
-        '<rect width="400" height="280" rx="14" fill="#f8fafc"/>',
-        '<rect x="14" y="54" width="372" height="212" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>',
-        T(200, 30, st.predicted ? ('Cách thử: ' + m.vi) : 'Dự đoán để mở sơ đồ', st.predicted ? ('Testing: ' + m.en) : 'Predict to unlock map', { size: 21, weight: 800, fill: '#1e293b' })
+        '<rect width="400" height="318" rx="14" fill="#f8fafc"/>',
+        '<rect x="10" y="62" width="380" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>',
+        on ? T(200, 26, 'Cách thử: ' + m.vi, 'Testing: ' + m.en) : T(200, 26, 'Dự đoán để mở sơ đồ', 'Predict to unlock map'),
+        kid(204, 148, 0.72, 'calm', '#c4b5fd', true),
+        kid(64, 148, 0.72, on ? POSE[m.id] : 'open', '#38bdf8'),
+        desk(66, '#e7c08a'), desk(204, friendHit ? '#fecaca' : '#e7c08a')
       ];
+      if (on) parts.push(spray(80, 160, m.sprayR));
+      if (itemDirty) parts.push(drop(84, 152, 2.5) + drop(88, 160, 2.5) + drop(83, 166, 2.5));
+      parts.push(T(66, 268, 'Bé', 'Child', '#1e40af'));
+      parts.push(T(204, 268, 'Bàn bạn', 'Friend', friendHit ? '#b91c1c' : '#334155'));
 
-      if (st.predicted) {
-        var zoneFill = m.id === 'none' ? 'rgba(220,38,38,0.22)' : 'rgba(21,128,61,0.16)';
-        var zoneStroke = m.id === 'none' ? '#dc2626' : '#15803d';
-        parts.push('<circle cx="74" cy="156" r="' + m.sprayR + '" fill="' + zoneFill + '" stroke="' + zoneStroke + '" stroke-width="2.5" stroke-dasharray="6 4" data-spray-r="' + m.sprayR + '"/>');
-      }
-      parts.push('<circle cx="74" cy="156" r="18" fill="#2563eb" stroke="#1e40af" stroke-width="2.5"/>');
-      parts.push(T(74, 200, 'Bé', 'Child', { size: 21, weight: 800, fill: '#1e40af' }));
-
-      var friendHit = st.predicted && m.id === 'none';
-      parts.push('<rect x="138" y="88" width="112" height="54" rx="8" fill="' + (friendHit ? '#fee2e2' : '#eff6ff') + '" stroke="' + (friendHit ? '#dc2626' : '#64748b') + '" stroke-width="2"/>');
-      parts.push(T(194, 112, 'Bàn bạn', 'Friend', { size: 21, weight: 800, fill: friendHit ? '#b91c1c' : '#334155' }));
-
-      var itemDirty = st.predicted && m.dirtyHand;
-      parts.push('<rect x="260" y="76" width="116" height="58" rx="8" fill="' + (itemDirty ? '#fee2e2' : '#f0fdf4') + '" stroke="' + (itemDirty ? '#dc2626' : '#15803d') + '" stroke-width="2.5" data-shared-dirty="' + (itemDirty ? '1' : '0') + '"/>');
-      parts.push(T(318, 102, 'Tay cửa', 'Door', { size: 21, weight: 800, fill: itemDirty ? '#b91c1c' : '#15803d' }));
-
-      parts.push('<rect x="260" y="168" width="116" height="58" rx="8" fill="' + (itemDirty ? '#fee2e2' : '#f0fdf4') + '" stroke="' + (itemDirty ? '#dc2626' : '#15803d') + '" stroke-width="2.5"/>');
-      parts.push(T(318, 194, 'Hộp bút', 'Pens', { size: 21, weight: 800, fill: itemDirty ? '#b91c1c' : '#15803d' }));
+      [{ y: 68, pic: doorHandle, vi: 'Tay cửa', en: 'Door' }, { y: 190, pic: penBox, vi: 'Hộp bút', en: 'Pens' }].forEach(function (it) {
+        parts.push('<rect x="276" y="' + it.y + '" width="108" height="114" rx="8" fill="' + (!on ? '#f1f5f9' : itemDirty ? '#fee2e2' : '#f0fdf4') + '" stroke="' + (!on ? '#64748b' : itemDirty ? '#dc2626' : '#15803d') + '" stroke-width="2.5" data-shared-dirty="' + (itemDirty ? '1' : '0') + '"/>');
+        parts.push(it.pic(330, it.y + 33));
+        if (itemDirty) parts.push(drop(318, it.y + 26, 3) + drop(332, it.y + 34, 3) + drop(345, it.y + 27, 3) + drop(324, it.y + 46, 3));
+        parts.push(T(330, it.y + 80, it.vi, it.en, !on ? '#334155' : itemDirty ? '#b91c1c' : '#15803d'));
+      });
 
       svg.innerHTML = parts.join('');
 
