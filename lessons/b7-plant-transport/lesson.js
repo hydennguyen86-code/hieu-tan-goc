@@ -17,6 +17,20 @@
 (function (root) {
   'use strict';
   var KL = root.KL, T = KL.svg.t;
+  function lab(x, y, vi, en, o) {
+    o = o || {};
+    var vs = Math.max(21, o.size || 21);
+    var es = Math.max(18, Math.round(vs * 0.86));
+    var gap = Math.round(vs * 1.15);
+    var anc = o.anchor || 'middle';
+    var w = o.weight ? ' font-weight="' + o.weight + '"' : '';
+    var fill = o.fill || INK;
+    /* same label in both languages (CO₂, O₂, ?): draw it once, without a language class */
+    if (vi === en) return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anc + '" font-size="' + vs + '"' + w + ' fill="' + fill + '">' + vi + '</text>';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anc + '" font-size="' + vs + '"' + w + ' fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + f1(x) + '" y="' + f1(y + gap) + '" text-anchor="' + anc + '" font-size="' + es + '" fill="' + fill + '">' + en + '</text></g>';
+  }
   var INK = '#1e293b', MUTED = '#64748b', BLUE = '#2563eb', NAVY = '#1e3a8a', ORANGE = '#ea580c', BROWN = '#9a3412';
   var LEAF = '#22c55e', LEAF_D = '#15803d', STEM = '#16a34a', SOIL = '#d6b27c', SOIL_D = '#92400e';
   var CO2 = '#475569', O2 = '#0d9488', VAP = '#7dd3fc', VAP_D = '#0284c7', RED = '#dc2626', SUN = '#facc15', SUN_D = '#f59e0b';
@@ -98,38 +112,38 @@
 
   /* Hook: a leafy branch of a potted plant sealed in a clear bag, in the sun. What will the inside of the bag look like? */
   var figHook = pic(
-    T(200, 30, 'Trùm túi kín một cành lá, để ngoài nắng', 'A leafy branch sealed in a clear bag, in the sun', { size: 18, weight: 800, fill: INK }) +
-    sun(340, 92, 20) +
-    pot(150, 196, 96, 44) +
-    line(150, 190, 150, 70, STEM, 7) +
-    leaf(150, 160, 98, 140, 11) + leaf(150, 150, 204, 128, 11) + leaf(150, 124, 100, 100, 11) + leaf(150, 114, 202, 92, 11) + leaf(150, 86, 128, 66, 8) + leaf(150, 86, 172, 66, 8) +
-    '<ellipse cx="150" cy="114" rx="72" ry="56" fill="#e0f2fe" fill-opacity="0.35" stroke="#64748b" stroke-width="2"/>' +
-    path('M138,168 L150,176 L162,168', null, '#334155', 3) + line(144, 174, 156, 174, '#334155', 4) +
-    T(300, 176, '30 phút sau', '30 minutes later', { size: 18, weight: 800, fill: INK }) +
-    T(300, 228, '?', '?', { size: 34, weight: 800, fill: RED }), 248);
+    lab(200, 30, 'Trùm túi kín cành lá ngoài nắng', 'Leafy branch in a sealed bag, sun', { size: 21, weight: 800, fill: INK }) +
+    sun(340, 102, 20) +
+    pot(150, 206, 96, 44) +
+    line(150, 200, 150, 80, STEM, 7) +
+    leaf(150, 170, 98, 150, 11) + leaf(150, 160, 204, 138, 11) + leaf(150, 134, 100, 110, 11) + leaf(150, 124, 202, 102, 11) + leaf(150, 96, 128, 76, 8) + leaf(150, 96, 172, 76, 8) +
+    '<ellipse cx="150" cy="124" rx="72" ry="56" fill="#e0f2fe" fill-opacity="0.35" stroke="#64748b" stroke-width="2"/>' +
+    path('M138,178 L150,186 L162,178', null, '#334155', 3) + line(144, 184, 156, 184, '#334155', 4) +
+    lab(300, 180, '30 phút sau', '30 minutes later', { size: 21, weight: 800, fill: INK }) +
+    lab(300, 236, '?', '?', { size: 32, weight: 800, fill: RED }), 280);
 
   /* Chain A1: what water does for a plant: 4 rows, each a small picture + a short line */
   var picWaterRole = (function () {
-    var s = T(200, 30, 'Nước giúp cây sống', 'Water keeps a plant alive', { size: 18, weight: 800, fill: INK });
-    var rows = [62, 124, 186, 248];
+    var s = lab(200, 30, 'Nước giúp cây sống', 'Water keeps a plant alive', { size: 21, weight: 800, fill: INK });
+    var rows = [74, 140, 206, 272];
     /* 1 a cell full of water */
-    s += rect(22, rows[0] - 4, 62, 42, '#dbeafe', LEAF_D, 10) + circ(40, rows[0] + 17, 8, '#a78bfa', '#6d28d9', 1.5) + circ(62, rows[0] + 9, 3, BLUE) + circ(70, rows[0] + 24, 3, BLUE) + circ(56, rows[0] + 28, 3, BLUE);
-    s += T(100, rows[0] + 16, 'tạo nên phần lớn tế bào', 'makes up most of every cell', { size: 18, weight: 800, fill: INK, anchor: 'start' });
+    s += rect(14, rows[0] - 4, 58, 42, '#dbeafe', LEAF_D, 10) + circ(32, rows[0] + 17, 8, '#a78bfa', '#6d28d9', 1.5) + circ(52, rows[0] + 9, 3, BLUE) + circ(60, rows[0] + 24, 3, BLUE) + circ(46, rows[0] + 28, 3, BLUE);
+    s += lab(84, rows[0] + 14, 'tạo nên phần lớn tế bào', 'makes up most of a cell', { size: 21, weight: 800, fill: INK, anchor: 'start' });
     /* 2 leaf + sun: raw material of photosynthesis */
-    s += leaf(22, rows[1] + 34, 66, rows[1] + 12, 9) + sun(76, rows[1] + 4, 5) + drop(30, rows[1] + 10, 0.6);
-    s += T(100, rows[1] + 16, 'nguyên liệu của quang hợp', 'a raw material of photosynthesis', { size: 18, weight: 800, fill: INK, anchor: 'start' });
+    s += leaf(16, rows[1] + 34, 58, rows[1] + 12, 9) + sun(58, rows[1] + 2, 5) + drop(24, rows[1] + 10, 0.6);
+    s += lab(84, rows[1] + 14, 'nguyên liệu quang hợp', 'raw material for sugar', { size: 21, weight: 800, fill: INK, anchor: 'start' });
     /* 3 a drop with dissolved specks, carried along */
-    s += drop(46, rows[2] + 18, 1.3) + circ(42, rows[2] + 22, 2.5, BROWN) + circ(52, rows[2] + 18, 2.5, ORANGE) + circ(46, rows[2] + 28, 2.5, BROWN) + arr(64, rows[2] + 18, 86, rows[2] + 18, BLUE, 3);
-    s += T(100, rows[2] + 16, 'hoà tan, vận chuyển các chất', 'dissolves and carries substances', { size: 18, weight: 800, fill: INK, anchor: 'start' });
+    s += drop(38, rows[2] + 18, 1.3) + circ(34, rows[2] + 22, 2.5, BROWN) + circ(44, rows[2] + 18, 2.5, ORANGE) + circ(38, rows[2] + 28, 2.5, BROWN) + arr(54, rows[2] + 18, 76, rows[2] + 18, BLUE, 3);
+    s += lab(84, rows[2] + 14, 'hoà tan, chở các chất', 'dissolves, moves matter', { size: 21, weight: 800, fill: INK, anchor: 'start' });
     /* 4 a leaf giving off vapour that carries heat away */
-    s += leaf(24, rows[3] + 30, 70, rows[3] + 14, 8) + puff(66, rows[3] + 2, 5) + puff(78, rows[3] - 6, 4) + heat(84, rows[3] + 24);
-    s += T(100, rows[3] + 16, 'giúp điều hoà nhiệt độ', 'helps keep the temperature right', { size: 18, weight: 800, fill: INK, anchor: 'start' });
-    return pic(s, 300);
+    s += leaf(16, rows[3] + 30, 62, rows[3] + 14, 8) + puff(58, rows[3] + 2, 5) + puff(68, rows[3] - 6, 4) + heat(74, rows[3] + 24);
+    s += lab(84, rows[3] + 14, 'giúp điều hoà nhiệt độ', 'keeps leaf temperature', { size: 21, weight: 800, fill: INK, anchor: 'start' });
+    return pic(s, 332);
   })();
 
   /* Chain A2: two plants: all minerals (tall, green) and lacking nitrogen (small, yellow leaves) */
   function plantInPot(cx, height, fill, stroke, n) {
-    var top = 182, s = pot(cx, top, 84, 40) + line(cx, top - 4, cx, top - height, STEM, 6), i;
+    var top = 192, s = pot(cx, top, 84, 40) + line(cx, top - 4, cx, top - height, STEM, 6), i;
     for (i = 0; i < n; i++) {
       var y = top - 24 - i * (height - 30) / n, w = 9 - i;
       s += leaf(cx, y, cx - 44 + i * 4, y - 16, w, fill, stroke) + leaf(cx, y - 8, cx + 44 - i * 4, y - 24, w, fill, stroke);
@@ -137,72 +151,72 @@
     return s;
   }
   var picMinerals = pic(
-    T(200, 30, 'Cây cần chất khoáng', 'Plants need minerals', { size: 18, weight: 800, fill: INK }) +
-    plantInPot(110, 122, LEAF, LEAF_D, 4) + plantInPot(290, 72, YEL, YEL_D, 2) +
-    T(110, 248, 'đủ chất khoáng', 'all the minerals', { size: 18, weight: 800, fill: LEAF_D }) +
-    T(290, 248, 'thiếu nitrogen (N)', 'lacking nitrogen (N)', { size: 18, weight: 800, fill: YEL_D }) +
-    T(200, 290, 'Phân bón: đạm (N), lân (P), kali (K)', 'Fertilisers: N, P, K', { size: 18, weight: 700, fill: MUTED }), 316);
+    lab(200, 30, 'Cây cần chất khoáng', 'Plants need minerals', { size: 21, weight: 800, fill: INK }) +
+    plantInPot(106, 122, LEAF, LEAF_D, 4) + plantInPot(294, 72, YEL, YEL_D, 2) +
+    lab(106, 258, 'đủ chất khoáng', 'all minerals', { size: 21, weight: 800, fill: LEAF_D }) +
+    lab(294, 258, 'thiếu đạm (N)', 'lacking N', { size: 21, weight: 800, fill: YEL_D }) +
+    lab(200, 314, 'Phân bón: đạm, lân, kali', 'Fertilisers: N, P, K', { size: 21, weight: 700, fill: MUTED }), 350);
 
   /* Chain B1: the structure of one stoma, labelled */
   var picStoma = pic(
-    T(200, 28, 'Một khí khổng nhìn qua kính hiển vi', 'One stoma under a microscope', { size: 18, weight: 800, fill: INK }) +
-    stoma(150, 142, 1.5, true) +
-    line(186, 104, 238, 86, MUTED, 2) + T(244, 92, 'tế bào khí khổng', 'guard cell', { size: 18, weight: 800, fill: LEAF_D, anchor: 'start' }) +
-    line(170, 142, 238, 146, MUTED, 2) + T(244, 152, 'thành trong dày', 'thick inner wall', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
-    line(192, 178, 238, 204, MUTED, 2) + T(244, 210, 'thành ngoài mỏng', 'thin outer wall', { size: 18, weight: 800, fill: INK, anchor: 'start' }) +
-    line(146, 150, 84, 196, MUTED, 2) + T(64, 216, 'lỗ khí', 'pore', { size: 18, weight: 800, fill: INK }), 244);
+    lab(200, 28, 'Khí khổng dưới kính hiển vi', 'One stoma under a microscope', { size: 21, weight: 800, fill: INK }) +
+    stoma(122, 154, 1.35, true) +
+    line(156, 118, 198, 96, MUTED, 2) + lab(204, 100, 'tế bào khí khổng', 'guard cell', { size: 21, weight: 800, fill: LEAF_D, anchor: 'start' }) +
+    line(142, 154, 198, 158, MUTED, 2) + lab(204, 162, 'thành trong dày', 'thick inner wall', { size: 21, weight: 800, fill: INK, anchor: 'start' }) +
+    line(160, 188, 198, 218, MUTED, 2) + lab(204, 222, 'thành ngoài mỏng', 'thin outer wall', { size: 21, weight: 800, fill: INK, anchor: 'start' }) +
+    line(118, 162, 68, 206, MUTED, 2) + lab(52, 226, 'lỗ khí', 'pore', { size: 21, weight: 800, fill: INK }), 268);
 
   /* Chain B2: gases through the stoma: photosynthesis (CO2 in, O2 out) and respiration (O2 in, CO2 out) */
   function gasPanel(cx, inGas, inColor, outGas, outColor) {
-    return stoma(cx, 140, 0.8, true) +
-      arr(cx - 66, 196, cx - 10, 150, inColor, 5) + T(cx - 70, 222, inGas, inGas, { size: 18, weight: 800, fill: inColor }) +
-      arr(cx + 10, 128, cx + 54, 90, outColor, 5) + T(cx + 60, 80, outGas, outGas, { size: 18, weight: 800, fill: outColor });
+    return stoma(cx, 150, 0.8, true) +
+      arr(cx - 56, 200, cx - 10, 160, inColor, 5) + lab(cx - 64, 224, inGas, inGas, { size: 21, weight: 800, fill: inColor }) +
+      arr(cx + 10, 138, cx + 52, 102, outColor, 5) + lab(cx + 58, 94, outGas, outGas, { size: 21, weight: 800, fill: outColor });
   }
   var picGas = pic(
-    line(200, 14, 200, 250, '#cbd5e1', 2) +
-    T(100, 34, 'Khi quang hợp', 'In photosynthesis', { size: 18, weight: 800, fill: LEAF_D }) +
-    T(300, 34, 'Khi hô hấp', 'In respiration', { size: 18, weight: 800, fill: ORANGE }) +
+    line(200, 14, 200, 290, '#cbd5e1', 2) +
+    lab(100, 32, 'Khi quang hợp', 'Photosynthesis', { size: 21, weight: 800, fill: LEAF_D }) +
+    lab(300, 32, 'Khi hô hấp', 'Respiration', { size: 21, weight: 800, fill: ORANGE }) +
     gasPanel(100, 'CO₂', CO2, 'O₂', O2) + gasPanel(300, 'O₂', O2, 'CO₂', CO2) +
-    T(100, 246, 'cần ánh sáng', 'needs light', { size: 18, weight: 700, fill: MUTED }) +
-    T(300, 246, 'cả ngày lẫn đêm', 'day and night', { size: 18, weight: 700, fill: MUTED }), 272);
+    lab(100, 272, 'cần ánh sáng', 'needs light', { size: 21, weight: 700, fill: MUTED }) +
+    lab(300, 272, 'cả ngày lẫn đêm', 'day and night', { size: 21, weight: 700, fill: MUTED }), 308);
 
   /* Chain B3: open (swollen with water, in light) and closed (limp, short of water) */
   var picOpenClose = pic(
-    T(200, 28, 'Khí khổng mở và đóng', 'Stomata open and close', { size: 18, weight: 800, fill: INK }) +
-    line(200, 62, 200, 262, '#cbd5e1', 2) +
-    stoma(100, 124, 1, true) + drop(36, 92, 0.8) + drop(166, 92, 0.8) + drop(36, 158, 0.8) + drop(166, 158, 0.8) +
-    stoma(300, 124, 1, false) +
-    T(100, 202, 'Đủ nước', 'Enough water', { size: 18, weight: 800, fill: LEAF_D }) +
-    T(100, 242, 'trương lên, mở', 'swollen, open', { size: 18, weight: 800, fill: INK }) +
-    T(300, 202, 'Thiếu nước', 'Too little water', { size: 18, weight: 800, fill: RED }) +
-    T(300, 242, 'xẹp xuống, đóng', 'limp, shut', { size: 18, weight: 800, fill: INK }), 270);
+    lab(200, 28, 'Khí khổng mở và đóng', 'Stomata open and close', { size: 21, weight: 800, fill: INK }) +
+    line(200, 68, 200, 304, '#cbd5e1', 2) +
+    stoma(100, 132, 1, true) + drop(36, 100, 0.8) + drop(166, 100, 0.8) + drop(36, 166, 0.8) + drop(166, 166, 0.8) +
+    stoma(300, 132, 1, false) +
+    lab(100, 212, 'Đủ nước', 'Enough water', { size: 21, weight: 800, fill: LEAF_D }) +
+    lab(100, 268, 'trương lên, mở', 'swollen, open', { size: 21, weight: 800, fill: INK }) +
+    lab(300, 212, 'Thiếu nước', 'Short of water', { size: 21, weight: 800, fill: RED }) +
+    lab(300, 268, 'xẹp xuống, đóng', 'limp, shut', { size: 21, weight: 800, fill: INK }), 310);
 
   /* Chain C1: from the soil into a root hair, across the root cortex, into the xylem; then up */
   var picRootHair = (function () {
-    var s = rect(8, 56, 252, 168, SOIL, null, 10), i;
+    var s = rect(8, 68, 252, 168, SOIL, null, 10), i;
     /* soil grains with a film of water */
-    [[30, 86, 13], [70, 72, 10], [40, 132, 11], [92, 112, 12], [30, 190, 12], [74, 176, 13], [118, 200, 10], [140, 82, 11], [124, 172, 9], [176, 74, 10], [176, 120, 9], [168, 206, 11], [214, 98, 9], [214, 178, 9]].forEach(function (g) {
+    [[30, 98, 13], [70, 84, 10], [40, 144, 11], [92, 124, 12], [30, 202, 12], [74, 188, 13], [118, 212, 10], [140, 94, 11], [124, 184, 9], [176, 86, 10], [176, 132, 9], [168, 218, 11], [214, 110, 9], [214, 190, 9]].forEach(function (g) {
       s += circ(g[0], g[1], g[2] + 3, '#bfdbfe') + circ(g[0], g[1], g[2], '#b45309', '#78350f', 1.5);
     });
     /* the root: epidermis on the left edge, cortex cells, xylem in the middle */
-    s += rect(260, 56, 132, 168, '#fef3c7', ROOT_D, 0);
-    for (i = 0; i < 4; i++) [276, 300].forEach(function (x) { s += '<ellipse cx="' + x + '" cy="' + (78 + i * 40) + '" rx="10" ry="17" fill="#fde68a" stroke="' + ROOT_D + '" stroke-width="1.5"/>'; });
-    s += rect(320, 56, 26, 168, XYL, BLUE, 0);
+    s += rect(260, 68, 132, 168, '#fef3c7', ROOT_D, 0);
+    for (i = 0; i < 4; i++) [276, 300].forEach(function (x) { s += '<ellipse cx="' + x + '" cy="' + (90 + i * 40) + '" rx="10" ry="17" fill="#fde68a" stroke="' + ROOT_D + '" stroke-width="1.5"/>'; });
+    s += rect(320, 68, 26, 168, XYL, BLUE, 0);
     /* root hairs reaching into the soil */
-    [[90, 196], [150, 150], [204, 190]].forEach(function (h) { s += line(262, h[0], h[1], h[0], ROOT_D, 9) + line(262, h[0], h[1] + 1, h[0], '#fef3c7', 5); });
+    [[102, 196], [162, 150], [216, 190]].forEach(function (h) { s += line(262, h[0], h[1], h[0], ROOT_D, 9) + line(262, h[0], h[1] + 1, h[0], '#fef3c7', 5); });
     /* the way in, then up the xylem */
-    s += arr(26, 150, 144, 150, BLUE, 5) + arr(270, 150, 330, 150, BLUE, 5);
-    s += arr(333, 136, 333, 66, BLUE, 5);
-    s += T(76, 36, 'nước, chất khoáng', 'water, minerals', { size: 18, weight: 800, fill: BLUE });
-    s += T(220, 248, 'lông hút', 'root hair', { size: 18, weight: 800, fill: ROOT_D }) + line(220, 232, 220, 210, MUTED, 2);
-    s += T(288, 34, 'vỏ rễ', 'cortex', { size: 18, weight: 800, fill: ROOT_D });
-    s += T(362, 248, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(334, 232, 334, 226, MUTED, 2);
-    return pic(s, 272);
+    s += arr(26, 162, 144, 162, BLUE, 5) + arr(270, 162, 330, 162, BLUE, 5);
+    s += arr(333, 148, 333, 78, BLUE, 5);
+    s += lab(110, 30, 'nước, chất khoáng', 'water, minerals', { size: 21, weight: 800, fill: BLUE });
+    s += lab(196, 264, 'lông hút', 'root hair', { size: 21, weight: 800, fill: ROOT_D }) + line(196, 244, 196, 222, MUTED, 2);
+    s += lab(316, 30, 'vỏ rễ', 'cortex', { size: 21, weight: 800, fill: ROOT_D });
+    s += lab(346, 264, 'mạch gỗ', 'xylem', { size: 21, weight: 800, fill: BLUE }) + line(334, 244, 334, 238, MUTED, 2);
+    return pic(s, 304);
   })();
 
   /* a whole plant: stem (x 190..210), ground at y = G, xylem drawn inside (blue, arrows up); optional phloem (orange, arrows down) and tuber */
   function plant(opts) {
-    var G = opts.ground, top = opts.top, cx = 200, s = '', i;
+    var G = opts.ground, top = opts.top, s = '', i;
     s += rect(0, G, 400, opts.h - G, '#e7c58f', null, 0) + line(0, G, 400, G, SOIL_D, 2.5);
     /* roots with hairs */
     s += path('M200,' + G + ' L200,' + (G + 58), null, ROOT, 9) + path('M200,' + (G + 16) + ' L160,' + (G + 50), null, ROOT, 6) + path('M200,' + (G + 22) + ' L242,' + (G + 54), null, ROOT, 6);
@@ -228,49 +242,49 @@
 
   /* Chain C2: the xylem runs from the root up the stem into the leaves: the upward stream */
   var picXylemUp = pic(
-    plant({ ground: 196, top: 60, h: 262 }) +
-    T(310, 120, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(266, 114, 206, 120, MUTED, 2) +
-    T(310, 162, 'dòng đi lên', 'upward stream', { size: 18, weight: 800, fill: BLUE }) +
-    T(80, 232, 'rễ hút nước', 'roots take in water', { size: 18, weight: 800, fill: INK }), 262);
+    plant({ ground: 204, top: 64, h: 286 }) +
+    lab(314, 120, 'mạch gỗ', 'xylem', { size: 21, weight: 800, fill: BLUE }) + line(262, 116, 206, 122, MUTED, 2) +
+    lab(314, 170, 'dòng đi lên', 'upward flow', { size: 21, weight: 800, fill: BLUE }) +
+    lab(88, 244, 'rễ hút nước', 'roots absorb', { size: 21, weight: 800, fill: INK }), 286);
 
   /* Chain C3: water vapour leaving the leaf pulls the whole column of water up the xylem (like sucking a straw) */
   var picPull = (function () {
     var s = '', i;
-    s += rect(0, 216, 400, 44, '#e7c58f', null, 0) + line(0, 216, 400, 216, SOIL_D, 2.5);
-    s += leaf(206, 84, 316, 60, 20);
-    s += rect(190, 60, 26, 194, '#dcfce7', LEAF_D, 6);
-    for (i = 0; i < 9; i++) s += circ(203, 236 - i * 20, 8, '#60a5fa', VAP_D, 1.5) + (i < 8 ? line(203, 228 - i * 20, 203, 224 - i * 20, BLUE, 3) : '');
-    s += circ(232, 80, 7, '#60a5fa', VAP_D, 1.5) + circ(258, 74, 7, '#60a5fa', VAP_D, 1.5);
-    s += puff(306, 90, 8) + puff(326, 108, 9) + puff(350, 124, 10);
-    s += T(320, 166, 'hơi nước ra', 'vapour leaves', { size: 18, weight: 800, fill: VAP_D });
-    s += arr(150, 210, 150, 84, RED, 6);
-    s += T(126, 140, 'kéo lên', 'pulled up', { size: 18, weight: 800, fill: RED, anchor: 'end' });
-    s += T(112, 34, 'cột nước trong mạch gỗ', 'the water column in the xylem', { size: 18, weight: 800, fill: BLUE });
-    return pic(s, 260);
+    s += rect(0, 224, 400, 56, '#e7c58f', null, 0) + line(0, 224, 400, 224, SOIL_D, 2.5);
+    s += leaf(206, 94, 316, 70, 20);
+    s += rect(190, 70, 26, 194, '#dcfce7', LEAF_D, 6);
+    for (i = 0; i < 9; i++) s += circ(203, 244 - i * 20, 8, '#60a5fa', VAP_D, 1.5) + (i < 8 ? line(203, 236 - i * 20, 203, 232 - i * 20, BLUE, 3) : '');
+    s += circ(232, 90, 7, '#60a5fa', VAP_D, 1.5) + circ(258, 84, 7, '#60a5fa', VAP_D, 1.5);
+    s += puff(306, 100, 8) + puff(326, 118, 9) + puff(350, 134, 10);
+    s += lab(318, 178, 'hơi nước ra', 'vapour out', { size: 21, weight: 800, fill: VAP_D });
+    s += arr(150, 218, 150, 92, RED, 6);
+    s += lab(132, 150, 'kéo lên', 'pulled up', { size: 21, weight: 800, fill: RED, anchor: 'end' });
+    s += lab(200, 30, 'cột nước trong mạch gỗ', 'water column in the xylem', { size: 21, weight: 800, fill: BLUE });
+    return pic(s, 280);
   })();
 
   /* Chain D1: two streams in the stem: xylem (blue, up) and phloem (orange, down to the tuber) */
   var picTwoFlows = pic(
-    plant({ ground: 222, top: 72, h: 312, phloem: true, tuber: true }) +
-    T(78, 146, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(118, 150, 190, 150, MUTED, 2) +
-    T(78, 184, 'nước đi lên', 'water goes up', { size: 18, weight: 800, fill: BLUE }) +
-    T(322, 146, 'mạch rây', 'phloem', { size: 18, weight: 800, fill: ORANGE }) + line(282, 150, 210, 150, MUTED, 2) +
-    T(322, 184, 'chất hữu cơ', 'organic matter', { size: 18, weight: 800, fill: ORANGE }) +
-    T(330, 284, 'củ', 'tuber', { size: 18, weight: 800, fill: '#7c2d12' }), 312);
+    plant({ ground: 250, top: 76, h: 352, phloem: true, tuber: true }) +
+    lab(82, 166, 'mạch gỗ', 'xylem', { size: 21, weight: 800, fill: BLUE }) + line(130, 168, 190, 168, MUTED, 2) +
+    lab(82, 216, 'nước đi lên', 'water up', { size: 21, weight: 800, fill: BLUE }) +
+    lab(318, 166, 'mạch rây', 'phloem', { size: 21, weight: 800, fill: ORANGE }) + line(268, 168, 210, 168, MUTED, 2) +
+    lab(318, 216, 'chất hữu cơ', 'organic food', { size: 21, weight: 800, fill: ORANGE }) +
+    lab(336, 312, 'củ', 'tuber', { size: 21, weight: 800, fill: '#7c2d12' }), 352);
 
   /* Chain D2: celery in coloured water; the cut stalk shows coloured dots (xylem) */
   var picCelery = (function () {
-    var s = T(200, 28, 'Cần tây cắm vào nước pha màu', 'Celery in coloured water', { size: 18, weight: 800, fill: INK });
-    s += poly([[48, 128], [132, 128], [124, 236], [56, 236]], '#f1f5f9', '#94a3b8', 2.5) + poly([[52, 168], [128, 168], [124, 234], [56, 234]], '#fca5a5');
-    s += rect(84, 88, 12, 142, '#bbf7d0', LEAF_D, 4) + line(88, 92, 88, 226, RED, 2) + line(92, 92, 92, 226, RED, 2);
-    s += leaf(90, 92, 52, 68, 12, '#86efac', LEAF_D, RED) + leaf(90, 92, 128, 68, 12, '#86efac', LEAF_D, RED) + leaf(90, 88, 90, 62, 8, '#86efac', LEAF_D, RED);
-    s += arr(150, 150, 214, 150, MUTED, 4) + T(182, 116, '30–60 phút', '30–60 min', { size: 18, weight: 800, fill: MUTED });
+    var s = lab(200, 28, 'Cần tây cắm nước pha màu', 'Celery in coloured water', { size: 21, weight: 800, fill: INK });
+    s += poly([[48, 142], [132, 142], [124, 248], [56, 248]], '#f1f5f9', '#94a3b8', 2.5) + poly([[52, 182], [128, 182], [124, 246], [56, 246]], '#fca5a5');
+    s += rect(84, 102, 12, 140, '#bbf7d0', LEAF_D, 4) + line(88, 106, 88, 238, RED, 2) + line(92, 106, 92, 238, RED, 2);
+    s += leaf(90, 106, 52, 82, 12, '#86efac', LEAF_D, RED) + leaf(90, 106, 128, 82, 12, '#86efac', LEAF_D, RED) + leaf(90, 102, 90, 76, 8, '#86efac', LEAF_D, RED);
+    s += arr(144, 178, 220, 178, MUTED, 4) + lab(182, 132, '30–60 phút', '30–60 min', { size: 21, weight: 800, fill: MUTED });
     /* the cut stalk: a U-shaped section with coloured dots near the outer edge */
-    s += path('M250,100 Q240,150 268,184 Q300,206 332,184 Q360,150 350,100 Q330,118 300,118 Q270,118 250,100 Z', '#dcfce7', LEAF_D, 2.5);
-    [[262, 128], [270, 158], [290, 178], [310, 178], [330, 158], [338, 128]].forEach(function (p) { s += circ(p[0], p[1], 6, RED, '#991b1b', 1.5); });
-    s += T(300, 228, 'mặt cắt: chấm màu', 'cut end: coloured dots', { size: 18, weight: 800, fill: RED });
-    s += T(300, 76, 'mạch gỗ', 'xylem', { size: 18, weight: 800, fill: BLUE }) + line(278, 100, 266, 122, MUTED, 2);
-    return pic(s, 252);
+    s += path('M250,126 Q240,174 268,206 Q300,226 332,206 Q360,174 350,126 Q330,144 300,144 Q270,144 250,126 Z', '#dcfce7', LEAF_D, 2.5);
+    [[262, 152], [270, 180], [290, 198], [310, 198], [330, 180], [338, 152]].forEach(function (p) { s += circ(p[0], p[1], 6, RED, '#991b1b', 1.5); });
+    s += lab(296, 250, 'mặt cắt: chấm đỏ', 'cut end: red dots', { size: 21, weight: 800, fill: RED });
+    s += lab(308, 86, 'mạch gỗ', 'xylem', { size: 21, weight: 800, fill: BLUE }) + line(282, 118, 266, 144, MUTED, 2);
+    return pic(s, 290);
   })();
 
   /* Chain E1: two pots in clear bags in the light: A has no leaves (bag nearly dry), B has leaves (drops inside) */
@@ -284,70 +298,70 @@
   var picBag = pic(
     sun(200, 40, 16) +
     bagPot(98, false) + bagPot(302, true) +
-    T(98, 268, 'A: ngắt hết lá', 'A: leaves removed', { size: 18, weight: 800, fill: INK }) +
-    T(302, 268, 'B: còn lá', 'B: leaves kept', { size: 18, weight: 800, fill: INK }) +
-    T(98, 306, 'túi gần như khô', 'bag nearly dry', { size: 18, weight: 800, fill: MUTED }) +
-    T(302, 306, 'túi đọng nước', 'drops in the bag', { size: 18, weight: 800, fill: BLUE }), 330);
+    lab(98, 268, 'A: ngắt hết lá', 'A: no leaves', { size: 21, weight: 800, fill: INK }) +
+    lab(302, 268, 'B: còn lá', 'B: with leaves', { size: 21, weight: 800, fill: INK }) +
+    lab(98, 322, 'túi gần như khô', 'bag nearly dry', { size: 21, weight: 800, fill: MUTED }) +
+    lab(302, 322, 'túi đọng nước', 'drops in bag', { size: 21, weight: 800, fill: BLUE }), 360);
 
   /* Chain E2: an open stoma on a sunny leaf: vapour leaves carrying heat, CO2 comes in */
   var picCooling = pic(
     sun(40, 42, 16) +
-    leaf(60, 204, 340, 120, 40) +
-    circ(216, 160, 40, '#f0fdf4', '#475569', 2.5) + stoma(216, 160, 0.7, true) +
-    puff(246, 116, 8) + puff(266, 98, 9) + puff(290, 82, 10) + heat(318, 108) + heat(336, 92) +
-    arr(108, 140, 190, 156, CO2, 5) + T(92, 112, 'CO₂ vào', 'CO₂ in', { size: 18, weight: 800, fill: CO2 }) +
-    T(250, 36, 'hơi nước mang nhiệt đi', 'vapour carries heat away', { size: 18, weight: 800, fill: VAP_D }) +
-    T(200, 240, 'lá không bị quá nóng', 'the leaf does not overheat', { size: 18, weight: 800, fill: LEAF_D }), 264);
+    leaf(60, 214, 340, 130, 40) +
+    circ(216, 170, 40, '#f0fdf4', '#475569', 2.5) + stoma(216, 170, 0.7, true) +
+    puff(246, 126, 8) + puff(266, 108, 9) + puff(290, 92, 10) + heat(318, 118) + heat(336, 102) +
+    arr(108, 150, 190, 166, CO2, 5) + lab(84, 112, 'CO₂ vào', 'CO₂ in', { size: 21, weight: 800, fill: CO2 }) +
+    lab(246, 36, 'hơi nước mang nhiệt đi', 'vapour carries heat', { size: 21, weight: 800, fill: VAP_D }) +
+    lab(200, 256, 'lá không bị quá nóng', 'leaf stays cool', { size: 21, weight: 800, fill: LEAF_D }), 296);
 
   /* Chain E3: what makes transpiration stronger: sun, dry air, wind; dark or dry soil closes the stomata */
   var picFactors = (function () {
-    var s = T(200, 30, 'Lá thoát hơi nước mạnh hơn khi', 'Leaves give off more vapour when it is', { size: 18, weight: 800, fill: INK });
-    s += rect(10, 60, 120, 130, '#fff', '#cbd5e1', 14) + rect(140, 60, 120, 130, '#fff', '#cbd5e1', 14) + rect(270, 60, 120, 130, '#fff', '#cbd5e1', 14);
-    s += sun(70, 104, 18) + T(70, 160, 'nắng', 'sunny', { size: 18, weight: 800, fill: INK });
+    var s = lab(200, 30, 'Lá thoát hơi nước mạnh khi', 'Stronger vapour loss when', { size: 21, weight: 800, fill: INK });
+    s += rect(10, 72, 120, 138, '#fff', '#cbd5e1', 14) + rect(140, 72, 120, 138, '#fff', '#cbd5e1', 14) + rect(270, 72, 120, 138, '#fff', '#cbd5e1', 14);
+    s += sun(70, 114, 18) + lab(70, 172, 'nắng', 'sunny', { size: 21, weight: 800, fill: INK });
     /* dry air: cracked ground and a hot haze */
-    s += line(166, 120, 234, 120, SOIL_D, 3) + path('M180,120 l6,8 l-3,7 M214,120 l-5,9 l4,6', null, SOIL_D, 2) + heat(186, 108) + heat(200, 104) + heat(214, 108);
-    s += T(200, 160, 'không khí khô', 'dry air', { size: 18, weight: 800, fill: INK });
-    s += path('M290,96 q25,-12 50,0 q20,10 34,-2', null, MUTED, 4) + path('M286,114 q30,-12 60,0 q16,8 26,-2', null, MUTED, 4) + path('M296,132 q22,-10 44,0', null, MUTED, 4);
-    s += T(330, 160, 'có gió', 'windy', { size: 18, weight: 800, fill: INK });
-    s += rect(10, 204, 380, 108, '#fee2e2', RED, 14);
-    s += T(200, 232, 'Đa số cây: ban đêm hoặc đất khô', 'Most plants: at night or in dry soil', { size: 18, weight: 800, fill: RED });
-    s += T(200, 276, 'khí khổng thường đóng', 'the stomata usually close', { size: 18, weight: 800, fill: RED });
-    return pic(s, 324);
+    s += line(166, 130, 234, 130, SOIL_D, 3) + path('M180,130 l6,8 l-3,7 M214,130 l-5,9 l4,6', null, SOIL_D, 2) + heat(186, 118) + heat(200, 114) + heat(214, 118);
+    s += lab(200, 172, 'trời khô', 'dry air', { size: 21, weight: 800, fill: INK });
+    s += path('M290,106 q25,-12 50,0 q20,10 34,-2', null, MUTED, 4) + path('M286,124 q30,-12 60,0 q16,8 26,-2', null, MUTED, 4) + path('M296,142 q22,-10 44,0', null, MUTED, 4);
+    s += lab(330, 172, 'có gió', 'windy', { size: 21, weight: 800, fill: INK });
+    s += rect(10, 224, 380, 124, '#fee2e2', RED, 14);
+    s += lab(200, 254, 'Đa số cây: đêm hoặc đất khô', 'Most plants: night or dry soil', { size: 21, weight: 800, fill: RED });
+    s += lab(200, 310, 'khí khổng thường đóng', 'stomata usually close', { size: 21, weight: 800, fill: RED });
+    return pic(s, 360);
   })();
 
   /* Summary map: the whole lesson in one picture (400 wide so labels stay readable on a phone) */
   var figMap = (function () {
     function cell(x, y, w, h, inner, name, desc, color) {
       return rect(x, y, w, h, '#fff', color, 16) + inner +
-        T(x + w / 2, y + h - 62, name.vi, name.en, { size: 18, weight: 800, fill: color }) +
-        T(x + w / 2, y + h - 22, desc.vi, desc.en, { size: 18, weight: 700, fill: INK });
+        lab(x + w / 2, y + h - 92, name.vi, name.en, { size: 21, weight: 800, fill: color }) +
+        lab(x + w / 2, y + h - 40, desc.vi, desc.en, { size: 21, weight: 700, fill: INK });
     }
-    var s = '<svg viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="720" fill="#f8fafc"/>' +
-      '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,124 L100,142"/><path d="M200,124 L300,142"/><path d="M200,124 L200,560"/></g>';
+    var s = '<svg viewBox="0 0 400 820" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="820" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,124 L100,142"/><path d="M200,124 L300,142"/><path d="M200,124 L200,626"/></g>';
     /* 1 stomata: CO2 in, O2 out */
-    s += cell(8, 142, 184, 196, stoma(104, 192, 0.8, true) + arr(44, 232, 92, 202, CO2, 4) + arr(118, 186, 150, 166, O2, 4) +
-      T(30, 252, 'CO₂', 'CO₂', { size: 18, weight: 800, fill: CO2 }) + T(156, 172, 'O₂', 'O₂', { size: 18, weight: 800, fill: O2, anchor: 'start' }),
+    s += cell(8, 142, 184, 226, stoma(104, 196, 0.75, true) + arr(44, 232, 92, 204, CO2, 4) + arr(118, 188, 150, 168, O2, 4) +
+      lab(32, 246, 'CO₂', 'CO₂', { size: 21, weight: 800, fill: CO2 }) + lab(152, 174, 'O₂', 'O₂', { size: 21, weight: 800, fill: O2, anchor: 'start' }),
       q('Khí khổng', 'Stomata'), q('CO₂ vào, O₂ ra', 'CO₂ in, O₂ out'), LEAF_D);
     /* 2 root hairs: water and minerals in */
-    var rh = rect(216, 152, 96, 106, SOIL, null, 8) + rect(312, 152, 62, 106, '#fef3c7', ROOT_D, 0) + rect(344, 152, 14, 106, XYL, BLUE, 0);
-    [172, 206, 240].forEach(function (y) { rh += line(314, y, 262, y, ROOT_D, 8) + line(314, y, 263, y, '#fef3c7', 4); });
-    rh += arr(226, 206, 342, 206, BLUE, 4) + arr(351, 250, 351, 160, BLUE, 4);
-    s += cell(208, 142, 184, 196, rh, q('Lông hút', 'Root hairs'), q('hút nước, khoáng', 'take in water, minerals'), ROOT_D);
+    var rh = rect(216, 152, 96, 100, SOIL, null, 8) + rect(312, 152, 62, 100, '#fef3c7', ROOT_D, 0) + rect(344, 152, 14, 100, XYL, BLUE, 0);
+    [170, 202, 234].forEach(function (y) { rh += line(314, y, 262, y, ROOT_D, 8) + line(314, y, 263, y, '#fef3c7', 4); });
+    rh += arr(226, 202, 342, 202, BLUE, 4) + arr(351, 246, 351, 160, BLUE, 4);
+    s += cell(208, 142, 184, 226, rh, q('Lông hút', 'Root hairs'), q('nước, khoáng', 'water, minerals'), ROOT_D);
     /* 3 xylem: water up */
-    s += cell(8, 354, 184, 196, leaf(100, 378, 148, 368, 8) + leaf(100, 378, 52, 368, 8) + rect(88, 374, 24, 74, XYL, BLUE, 6) + arr(100, 440, 100, 382, BLUE, 6) +
-      path('M100,448 L82,462 M100,448 L118,462 M100,448 L100,464', null, ROOT_D, 3),
+    s += cell(8, 382, 184, 226, leaf(100, 408, 148, 398, 8) + leaf(100, 408, 52, 398, 8) + rect(88, 404, 24, 66, XYL, BLUE, 6) + arr(100, 464, 100, 412, BLUE, 6) +
+      path('M100,470 L82,484 M100,470 L118,484 M100,470 L100,486', null, ROOT_D, 3),
       q('Mạch gỗ', 'Xylem'), q('nước đi lên', 'water goes up'), BLUE);
     /* 4 phloem: organic matter from the leaf to where it is used */
-    s += cell(208, 354, 184, 196, leaf(300, 372, 246, 360, 10) + rect(288, 370, 24, 92, PHL, ORANGE, 6) + arr(300, 380, 300, 456, ORANGE, 6) +
-      line(312, 452, 326, 452, ORANGE, 5) + '<ellipse cx="348" cy="452" rx="22" ry="12" fill="#c2410c" stroke="#7c2d12" stroke-width="2"/>',
-      q('Mạch rây', 'Phloem'), q('chở chất hữu cơ', 'carries organic matter'), ORANGE);
+    s += cell(208, 382, 184, 226, leaf(300, 406, 246, 398, 9) + rect(288, 400, 24, 84, PHL, ORANGE, 6) + arr(300, 408, 300, 478, ORANGE, 6) +
+      line(312, 474, 326, 474, ORANGE, 5) + '<ellipse cx="348" cy="474" rx="22" ry="12" fill="#c2410c" stroke="#7c2d12" stroke-width="2"/>',
+      q('Mạch rây', 'Phloem'), q('chất hữu cơ', 'organic matter'), ORANGE);
     /* 5 transpiration: pull and cooling */
-    s += cell(8, 566, 384, 146, leaf(60, 640, 190, 604, 18) + puff(204, 598, 8) + puff(224, 584, 9) + puff(246, 572, 10) + heat(266, 600) +
-      arr(320, 650, 320, 586, RED, 5),
-      q('Thoát hơi nước', 'Transpiration'), q('kéo nước lên, làm mát lá', 'pulls water up, cools the leaf'), VAP_D);
-    s += rect(60, 12, 280, 112, '#dcfce7', LEAF_D, 18) +
-      T(200, 48, 'CÂY TRAO ĐỔI CHẤT', 'EXCHANGE IN PLANTS', { size: 20, weight: 800, fill: LEAF_D }) +
-      T(200, 94, 'khí, nước, chất dinh dưỡng', 'gases, water, nutrients', { size: 18, weight: 800, fill: INK });
+    s += cell(8, 622, 384, 186, leaf(60, 686, 190, 654, 14) + puff(206, 658, 7) + puff(226, 648, 8) + puff(248, 640, 9) + heat(272, 666) +
+      arr(330, 700, 330, 636, RED, 5),
+      q('Thoát hơi nước', 'Transpiration'), q('kéo nước lên, làm mát lá', 'pulls water up, cools leaf'), VAP_D);
+    s += rect(46, 12, 308, 114, '#dcfce7', LEAF_D, 18) +
+      lab(200, 44, 'CÂY TRAO ĐỔI CHẤT', 'EXCHANGE IN PLANTS', { size: 22, weight: 800, fill: LEAF_D }) +
+      lab(200, 94, 'khí, nước, chất khoáng', 'gases, water, minerals', { size: 21, weight: 800, fill: INK });
     return s + '</svg>';
   })();
 
@@ -365,31 +379,42 @@
       s += i < TWIG_LEAVES.length - keep ? line(cx, l[0], cx + l[1] * 9, l[0] - 5, LEAF_D, 4) + '<circle class="cut" cx="' + (cx + l[1] * 9) + '" cy="' + (l[0] - 5) + '" r="2.5" fill="#fef3c7" stroke="' + LEAF_D + '" stroke-width="1.5"/>'
         : leaf(cx, l[0], cx + l[1] * 44, l[0] - 16, 9);
     });
-    return s + T(cx + 42, TUBE.water + 10, '?', '?', { size: 26, weight: 800, fill: RED });
+    return s + lab(cx + 42, TUBE.water + 8, '?', '?', { size: 26, weight: 800, fill: RED });
   }
   var picCutLeaves = pic(
     twigTube(105, 6) + twigTube(295, 2) +
-    T(105, 236, 'Cành A: đủ lá', 'Twig A: all leaves', { size: 18, weight: 800, fill: INK }) +
-    T(295, 236, 'Cành B: ít lá', 'Twig B: few leaves', { size: 18, weight: 800, fill: INK }), 270);
+    lab(105, 240, 'Cành A: đủ lá', 'Twig A: all leaves', { size: 21, weight: 800, fill: INK }) +
+    lab(295, 240, 'Cành B: ít lá', 'Twig B: few leaves', { size: 21, weight: 800, fill: INK }), 280);
 
   /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
   /* apply: a sweet potato bed with most tips and leaves picked (stubs), a basket of picked tips, and a dashed tuber with "?" underground. */
   var picSweetPotato = pic(
-    rect(0, 128, 400, 152, '#e7c58f', null, 0) + line(0, 128, 400, 128, SOIL_D, 2.5) +
+    rect(0, 128, 400, 168, '#e7c58f', null, 0) + line(0, 128, 400, 128, SOIL_D, 2.5) +
     path('M30,126 Q70,116 110,124 Q150,132 190,122 Q230,114 270,124', null, '#65a30d', 5) +
     [60, 100, 150, 230, 255].map(function (x) { return line(x, 124, x + 4, 104, '#65a30d', 4) + circ(x + 4, 104, 3, '#fef3c7', LEAF_D, 1.5); }).join('') +
     leaf(126, 128, 118, 88, 13) + leaf(200, 122, 214, 86, 13) +
     path('M300,92 L380,92 L368,128 L312,128 Z', '#d97706', '#92400e', 2.5) + line(306, 104, 374, 104, '#92400e', 2) + line(309, 116, 371, 116, '#92400e', 2) +
     leaf(318, 92, 300, 60, 9) + leaf(336, 92, 338, 54, 9) + leaf(354, 92, 372, 62, 9) +
-    T(150, 40, 'Hái nhiều ngọn, lá', 'Many tips and leaves picked', { size: 18, weight: 800, fill: INK }) +
+    lab(150, 32, 'Hái nhiều ngọn, lá', 'Many tips, leaves picked', { size: 21, weight: 800, fill: INK }) +
     path('M190,128 Q188,150 196,166', null, ROOT_D, 3) +
     '<ellipse class="tuber-unknown" cx="206" cy="190" rx="48" ry="22" transform="rotate(12 206 190)" fill="#fed7aa" fill-opacity="0.4" stroke="#7c2d12" stroke-width="2.5" stroke-dasharray="7 5"/>' +
-    T(206, 200, '?', '?', { size: 28, weight: 800, fill: RED }) +
-    T(200, 244, 'Củ dưới đất: ?', 'Tuber underground: ?', { size: 18, weight: 800, fill: '#7c2d12' }), 280);
+    lab(206, 192, '?', '?', { size: 26, weight: 800, fill: RED }) +
+    lab(200, 254, 'Củ dưới đất: ?', 'Underground tuber: ?', { size: 21, weight: 800, fill: '#7c2d12' }), 296);
+
+  /* practice p-photo: a tomato greenhouse at midnight, lamp off, CO2 pumped in; no stomata and no result drawn */
+  var picNightHouse = pic(
+    rect(12, 12, 376, 196, '#1e293b', null, 12) + circ(350, 46, 16, '#fde047') + circ(358, 41, 14, '#1e293b') +
+    path('M112,190 L112,98 L196,48 L280,98 L280,190 Z', '#334155', '#94a3b8', 3) + line(112, 98, 280, 98, '#94a3b8', 2) +
+    line(196, 50, 196, 68, '#94a3b8', 2) + path('M182,82 A14,14 0 0 1 210,82 Z', '#64748b', '#94a3b8', 2) +
+    [170, 236].map(function (x) { return line(x, 184, x, 118, STEM, 4) + leaf(x, 156, x - 24, 144, 6) + leaf(x, 146, x + 24, 134, 6) + leaf(x, 126, x - 20, 112, 5) + circ(x + 9, 166, 6, '#ef4444', '#991b1b', 1.5) + circ(x - 9, 172, 6, '#ef4444', '#991b1b', 1.5); }).join('') +
+    line(112, 188, 280, 188, SOIL_D, 5) +
+    line(24, 152, 88, 152, '#94a3b8', 9) + arr(96, 152, 140, 152, '#cbd5e1', 4) + lab(56, 134, 'CO₂', 'CO₂', { size: 22, weight: 800, fill: '#e2e8f0' }) +
+    circ(336, 132, 24, '#ffedd5', '#ea580c', 2) + lab(336, 141, '?', '?', { size: 26, weight: 800, fill: ORANGE }) +
+    lab(200, 236, 'Nửa đêm, đèn tắt', 'Midnight, lamps off', { size: 22, weight: 800, fill: INK }), 274);
 
   KL.registerLesson({
     id: 'b7-plant-transport',
-    version: 7,
+    version: 8,
     minutes: 40,
     summary: q('Cây không có tim, vậy sao nước từ đất leo được lên tận ngọn? Lá “thở” qua đâu, và đường do lá làm ra đi xuống củ bằng cách nào?',
       'A plant has no heart, so how does water from the soil climb to the very top? How does a leaf "breathe", and how does the sugar it makes get down to a tuber?'),
@@ -434,9 +459,9 @@
             'A potted plant with a leafy branch sealed inside a clear plastic bag, tied at the bottom. The sun is shining. Beside it: 30 minutes later, a question mark.') },
         prompt: q('Khoảng 30 phút sau, mặt trong của túi sẽ thế nào?', 'About 30 minutes later, what will the inside of the bag look like?'),
         options: [
-          { text: q('Vẫn khô, vì nước chỉ có ở rễ và thân', 'Still dry, because water stays in the root and stem') },
-          { text: q('Mờ đi và đọng nhiều giọt nước nhỏ', 'Misty, with lots of tiny drops of water') },
-          { text: q('Phồng to lên vì lá thải ra rất nhiều khí', 'Puffed up, because the leaves give off lots of gas') }
+          { text: q('Vẫn khô ráo, vì nước chỉ nằm ở rễ và thân', 'Still dry, because water stays in roots and stem') },
+          { text: q('Mờ hơi nước và đọng nhiều giọt nước nhỏ', 'Misty inside, with many tiny water drops') },
+          { text: q('Phồng căng lên vì lá thải rất nhiều khí', 'Puffed up tight as leaves give off lots of gas') }
         ],
         answer: 1,
         reveal: q('Mặt trong túi mờ đi và đọng nước. Nước ấy đi từ đất vào rễ, theo thân lên lá, rồi ra khỏi lá ở dạng hơi qua những lỗ rất nhỏ gọi là **khí khổng**. Hơi nước gặp túi thì ngưng tụ thành giọt.',
@@ -491,20 +516,19 @@
               text: q('Đủ nước và có ánh sáng, tế bào khí khổng trương lên, khí khổng mở. Thiếu nước, tế bào xẹp, khí khổng khép lại.',
                 'With enough water and light, the guard cells swell and the stoma opens. Short of water, the cells go limp and the stoma closes.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Khí khổng lúc nào cũng mở.”** Sai. Ở hầu hết các cây, khí khổng mở khi có ánh sáng và đủ nước. Thiếu nước thì khí khổng khép lại. Ở đa số cây, khí khổng thường đóng vào ban đêm.',
-            '**"Stomata are always open."** Wrong. In most plants the stomata open in light when there is enough water. Short of water, they close. In most plants the stomata usually close at night.') },
+          { type: 'callout', kind: 'myth', text: q('**“Khí khổng lúc nào cũng mở.”** Sai. Ở đa số cây, khí khổng mở khi có ánh sáng và đủ nước, còn thiếu nước hoặc ban đêm thường đóng (riêng vài cây sa mạc như xương rồng mở vào ban đêm).',
+            '**"Stomata are always open."** Wrong. In most plants stomata open in light with enough water and usually close when dry or at night (a few desert plants like cactus open at night).') },
           { type: 'check', question: { id: 'c-noon', type: 'mcq',
-            prompt: q('Chậu cây để ngoài nắng nhưng ba ngày chưa tưới, đất khô nứt. Khí khổng ở lá cây lúc này thế nào?',
-              'A potted plant stands in the sun but has not been watered for three days, and the soil is cracked. What are its stomata like?'),
+            prompt: q('Dưới kính hiển vi, khí khổng trên mảnh lá đang mở. Nhỏ nước muối đặc lên, nước trong tế bào khí khổng bị rút bớt ra ngoài. Khí khổng sẽ thế nào?', 'Under a microscope, the stomata on a piece of leaf are open. Strong salt water is added and draws water out of the guard cells. What will the stomata do?'),
             options: [
-              { text: q('Mở rộng để lấy hơi nước từ không khí', 'Wide open, to take water vapour from the air'),
-                feedback: q('Cây không lấy nước qua khí khổng. Nước vào cây qua rễ, còn khí khổng là nơi hơi nước đi ra.', 'Plants do not take in water through the stomata. Water comes in through the roots; the stomata are where vapour goes out.') },
-              { text: q('Khép lại vì tế bào khí khổng xẹp', 'Closed, because the guard cells go limp'), correct: true,
-                feedback: q('Đúng. Thiếu nước, tế bào khí khổng xẹp xuống nên khí khổng khép lại, giữ nước cho cây.', 'Right. Short of water, the guard cells go limp, so the stomata close and the plant keeps its water.') },
-              { text: q('Mở rộng vì trời đang có nắng', 'Wide open, because it is sunny'),
-                feedback: q('Ánh sáng giúp khí khổng mở, nhưng còn phải đủ nước. Đất khô thì tế bào khí khổng xẹp, khí khổng khép lại.', 'Light helps stomata open, but the plant also needs enough water. In dry soil the guard cells go limp and the stomata close.') }
+              { text: q('Mở rộng hơn, vì nước muối làm lỗ khí giãn ra', 'Open wider, as salt water stretches the pore'),
+                feedback: q('Lỗ khí rộng hay hẹp là do hai tế bào bên cạnh trương hay xẹp.', 'The pore’s width depends on whether the two cells beside it swell or go limp.') },
+              { text: q('Khép lại, vì hai tế bào hạt đậu bị xẹp xuống', 'Become closed, as the two guard cells go limp'), correct: true,
+                feedback: q('Đúng. Giống khi cây thiếu nước, dù lá đang có đủ sáng.', 'Right. It is like a plant short of water, even in good light.') },
+              { text: q('Giữ nguyên, vì vẫn còn ánh sáng chiếu vào lá', 'Stay the same, as light still shines on the leaf'),
+                feedback: q('Có sáng vẫn chưa đủ, tế bào khí khổng còn phải giữ được nước.', 'Light is not enough; the guard cells must also keep their water.') }
             ],
-            explain: q('Khí khổng mở khi có ánh sáng **và** đủ nước. Thiếu một trong hai thì khí khổng khép lại.', 'Stomata open when there is light **and** enough water. Without either one, they close.') } },
+            explain: q('Khí khổng mở nhờ hai tế bào căng nước. Mất nước vì đất khô hay vì nước muối thì kết quả như nhau.', 'Stomata open when the two cells are full of water. Losing it to dry soil or to salt water gives the same result.') } },
           { type: 'chain', title: q('Nước đi từ đất lên lá', 'Water travels from the soil to the leaves'), items: [
             { svg: picRootHair,
               alt: q('Đất có hạt đất bọc nước. Lông hút của rễ chìa vào đất. Mũi tên xanh đi từ đất vào lông hút, qua vỏ rễ, tới mạch gỗ rồi đi lên.',
@@ -540,11 +564,11 @@
             prompt: q('Củ khoai lang chứa nhiều tinh bột. Chất hữu cơ để làm nên tinh bột ấy từ đâu tới củ, theo mạch nào?',
               'A sweet potato is full of starch. Where does the organic matter for that starch come from, and which vessel brings it?'),
             options: [
-              { text: q('Từ đất, theo mạch gỗ đi vào củ', 'From the soil, through the xylem'),
+              { text: q('Từ đất, theo mạch gỗ đi vào củ', 'From the soil, along the xylem'),
                 feedback: q('Đất chỉ cho nước và chất khoáng. Chất hữu cơ do lá tạo ra khi quang hợp.', 'The soil only gives water and minerals. Organic matter is made by the leaves in photosynthesis.') },
-              { text: q('Từ lá, theo mạch rây xuống củ', 'From the leaves, through the phloem'), correct: true,
+              { text: q('Từ lá, theo mạch rây xuống củ', 'From the leaves, down the phloem'), correct: true,
                 feedback: q('Chính xác. Lá quang hợp tạo chất hữu cơ, mạch rây chở xuống củ để dự trữ.', 'Exactly. The leaves make organic matter in photosynthesis, and the phloem carries it down to the tuber to be stored.') },
-              { text: q('Từ lá, theo mạch gỗ đi xuống củ', 'From the leaves, down through the xylem'),
+              { text: q('Từ lá, theo mạch gỗ xuống củ', 'From the leaves, down the xylem'),
                 feedback: q('Đúng là từ lá, nhưng mạch gỗ chỉ chở nước và chất khoáng đi lên. Đi xuống là mạch rây.', 'It does come from the leaves, but the xylem only carries water and minerals up. Going down is the phloem.') }
             ],
             explain: q('Mạch gỗ chở nước và chất khoáng đi lên. Mạch rây chở chất hữu cơ từ lá tới nơi dùng hoặc dự trữ.', 'Xylem: water and minerals going up. Phloem: organic matter from the leaves to where it is used or stored.') } },
@@ -606,18 +630,17 @@
       practice: {
         questions: [
           { id: 'p-path', type: 'order', kind: 'explain',
-            prompt: q('Xếp các chặng đường đi của nước trong cây theo đúng thứ tự, từ đất ra không khí.', 'Put the stages of water\'s journey through a plant in order, from the soil out into the air.'),
+            prompt: q('Phân đạm rải xuống ruộng lúa có chứa nitrogen. Ở lá, nitrogen góp phần tạo chất hữu cơ. Xếp 6 chặng nitrogen đi từ ruộng tới hạt lúa.', 'Nitrogen fertiliser is spread on a rice field. In the leaves, nitrogen helps make organic matter. Order the 6 stages nitrogen takes from the field to a rice grain.'),
             items: [
-              { text: q('Đất', 'Soil') },
-              { text: q('Lông hút của rễ', 'Root hairs') },
-              { text: q('Mạch gỗ của rễ', 'Xylem in the root') },
-              { text: q('Mạch gỗ của thân', 'Xylem in the stem') },
-              { text: q('Lá', 'Leaf') },
-              { text: q('Khí khổng (ra ngoài thành hơi nước)', 'Stomata (out as water vapour)') }
+              { text: q('Nằm trong nước của đất ruộng', 'Sits in the water of the field soil') },
+              { text: q('Vào lông hút của rễ', 'Enters a root hair') },
+              { text: q('Theo mạch gỗ lên thân', 'Rises in the stem xylem') },
+              { text: q('Tới lá, góp vào chất hữu cơ', 'Reaches a leaf, joins organic matter') },
+              { text: q('Theo mạch rây rời khỏi lá', 'Leaves the leaf in the phloem') },
+              { text: q('Nằm lại trong hạt lúa', 'Stays stored in a rice grain') }
             ],
-            wrongFeedback: q('Nước vào rễ qua lông hút trước rồi mới tới mạch gỗ. Mạch gỗ nối từ rễ lên thân tới lá. Ra khỏi lá qua khí khổng là chặng cuối.',
-              'Water enters the root through the root hairs before it reaches the xylem. The xylem runs from the root up the stem to the leaves. Leaving through the stomata comes last.'),
-            explain: q('Đất → lông hút → mạch gỗ của rễ → mạch gỗ của thân → lá → khí khổng. Đó là dòng đi lên.', 'Soil → root hairs → xylem in the root → xylem in the stem → leaf → stomata. That is the upward stream.') },
+            wrongFeedback: q('Con xét hai điều: chất trong đất vào cây qua bộ phận nào, và mạch nào đi lên, mạch nào rời lá?', 'Check two things: which part lets soil substances into the plant, and which vessel goes up, which one leaves the leaf?'),
+            explain: q('Đi lên cùng nước theo mạch gỗ. Khi đã thành chất hữu cơ thì rời lá theo mạch rây.', 'It goes up with water in the xylem. Once in organic matter, it leaves the leaf in the phloem.') },
 
           { id: 'p-vessels', type: 'classify', kind: 'explain',
             prompt: q('Mỗi thứ sau đây đi theo mạch gỗ hay mạch rây?', 'Does each of these travel in the xylem or in the phloem?'),
@@ -628,102 +651,90 @@
             items: [
               { text: q('Nước từ rễ lên lá', 'Water from the root to the leaves'), bucket: 'xylem', feedback: q('Nước đi lên theo mạch gỗ, đó là dòng đi lên.', 'Water goes up in the xylem: the upward stream.') },
               { text: q('Chất khoáng hoà tan trong nước', 'Minerals dissolved in water'), bucket: 'xylem', feedback: q('Chất khoáng hoà tan đi cùng nước, lên theo mạch gỗ.', 'Dissolved minerals travel with the water, up the xylem.') },
-              { text: q('Chất hữu cơ từ lá về củ khoai', 'Organic matter from the leaves to a potato'), bucket: 'phloem', feedback: q('Chất hữu cơ do lá làm ra đi theo mạch rây tới củ để dự trữ.', 'Organic matter made by the leaves goes in the phloem to the tuber to be stored.') },
+              { text: q('Chất hữu cơ từ lá xuống củ cà rốt', 'Organic matter from the leaves to a carrot root'), bucket: 'phloem', feedback: q('Chất hữu cơ do lá làm ra đi theo mạch rây xuống củ cà rốt để dự trữ.', 'Organic matter made by the leaves goes in the phloem to the carrot root to be stored.') },
               { text: q('Chất hữu cơ nuôi quả đang lớn', 'Organic matter feeding a growing fruit'), bucket: 'phloem', feedback: q('Quả cần chất hữu cơ để lớn, mạch rây chở tới từ lá.', 'A fruit needs organic matter to grow, and the phloem brings it from the leaves.') },
-              { text: q('Dòng đi lên từ rễ', 'The upward stream from the root'), bucket: 'xylem', feedback: q('Dòng đi lên là nước và chất khoáng trong mạch gỗ.', 'The upward stream is water and minerals in the xylem.') },
+              { text: q('Nước màu ngấm lên cành cần tây', 'Coloured water rising in celery'), bucket: 'xylem', feedback: q('Nước màu đi lên cùng đường với nước, để lại các chấm màu ở mạch gỗ.', 'Coloured water takes the same way up as water and leaves coloured dots in the xylem.') },
               { text: q('Chất hữu cơ chuyển tới hạt để dự trữ', 'Organic matter sent to seeds to be stored'), bucket: 'phloem', feedback: q('Hạt là nơi dự trữ, chất hữu cơ tới đó theo mạch rây.', 'Seeds are a store, and organic matter reaches them through the phloem.') }
             ],
             explain: q('Mạch gỗ chở nước và chất khoáng đi lên. Mạch rây chở chất hữu cơ từ lá tới nơi cần dùng hoặc dự trữ.', 'The xylem carries water and minerals up. The phloem carries organic matter from the leaves to where it is used or stored.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Bạn Nam viết: “Nước và chất khoáng đi lên thân theo mạch rây, còn chất hữu cơ từ lá đi theo mạch gỗ.” Nam sai ở đâu?',
-              'Nam wrote: "Water and minerals go up the stem in the phloem, and organic matter from the leaves travels in the xylem." Where is Nam wrong?'),
+            prompt: q('Bóc một vòng vỏ quanh cành ổi: mạch rây ở vỏ đứt, mạch gỗ bên trong còn nguyên. Sau đó mép trên phình to. Nam nói: “Nước từ rễ ứ lại.” Nam sai ở đâu?', 'Cutting a ring of bark off a guava branch breaks the bark’s phloem but not the inner xylem. The upper edge then swells. Nam says: “Root water is piling up.” Where is Nam wrong?'),
             options: [
-              { text: q('Nam đổi chỗ hai loại mạch cho nhau', 'Nam swapped the two kinds of vessel'), correct: true,
-                feedback: q('Đúng vậy. Nước và chất khoáng đi trong mạch gỗ, chất hữu cơ đi trong mạch rây. Nam viết ngược.', 'Yes. Water and minerals travel in the xylem, organic matter in the phloem. Nam has them the wrong way round.') },
-              { text: q('Nước phải đi xuống, chất hữu cơ đi lên', 'Water should go down, organic matter up'),
-                feedback: q('Nam viết đúng chiều đi là nước từ rễ đi lên, nhưng nhầm tên hai loại mạch dẫn.', 'Nam has the directions right: water goes up from the root. The mistake is the names of the vessels.') },
-              { text: q('Chất khoáng không đi qua thân cây', 'Minerals do not go through the stem'),
-                feedback: q('Chất khoáng hoà tan trong nước nên đi cùng nước lên thân, lên lá.', 'Minerals are dissolved in the water, so they go up the stem to the leaves with it.') }
+              { text: q('Chỗ phình là chất hữu cơ từ lá đi xuống bị chặn', 'The swelling is organic matter from the leaves, blocked'), correct: true,
+                feedback: q('Đúng. Mạch rây đứt nên chất hữu cơ không xuống tiếp được.', 'Right. With the phloem cut, organic matter cannot go further down.') },
+              { text: q('Chỗ phình là chất khoáng từ rễ đi lên bị chặn lại', 'The swelling is minerals rising from the roots, blocked'),
+                feedback: q('Chất khoáng đi lên theo mạch gỗ, mà mạch gỗ còn nguyên.', 'Minerals rise in the xylem, and the xylem is intact.') },
+              { text: q('Chỗ phình là nước từ lá chảy ngược xuống bị chặn', 'The swelling is water flowing back from leaves, blocked'),
+                feedback: q('Nước theo mạch gỗ đi lên lá, không chảy ngược xuống.', 'Water goes up the xylem to the leaves; it does not flow back.') }
             ],
-            explain: q('Con nhớ cặp này nhé, mạch **gỗ** chở nước đi lên, còn mạch **rây** chở chất hữu cơ từ lá đi.', 'Remember the pairs: the **xylem** carries water up, the **phloem** carries organic matter from the leaves.') },
+            explain: q('Mạch gỗ còn nguyên nên nước vẫn lên lá và lá vẫn xanh. Chỉ dòng chất hữu cơ đi xuống bị chặn.', 'The intact xylem still sends water up, so the leaves stay green. Only the downward stream is blocked.') },
 
           { id: 'p-night', type: 'mcq', kind: 'what-if',
-            prompt: q('Nếu trời tối hẳn, ở hầu hết các cây, khí khổng và dòng nước đi lên trong thân sẽ thế nào?', 'If it gets fully dark, what happens to the stomata and the upward stream of water in most plants?'),
+            prompt: q('Sa mạc ban ngày nóng và khô, ban đêm mát hơn. Xương rồng mở khí khổng vào ban đêm. Nếu cây lại mở khí khổng suốt ban ngày thì điều gì dễ xảy ra?', 'Deserts are hot and dry by day and cooler at night. A cactus opens its stomata at night. If it opened them all day instead, what would probably happen?'),
             options: [
-              { text: q('Khí khổng mở to hơn để lấy CO₂', 'The stomata open wider to take in CO₂'),
-                feedback: q('Không có ánh sáng thì lá không quang hợp, không cần lấy CO₂. Ở đa số cây, khí khổng thường đóng vào ban đêm.', 'Without light the leaf does not photosynthesise, so it does not need CO₂. In most plants the stomata usually close at night.') },
-              { text: q('Khí khổng đóng, dòng nước chậm hẳn lại', 'The stomata close; the stream slows right down'), correct: true,
-                feedback: q('Đúng. Khí khổng đóng thì hơi nước gần như không thoát ra, mất lực kéo ở lá nên dòng nước đi lên chậm hẳn.', 'Right. With the stomata shut, almost no vapour leaves, so the pull at the leaves is lost and the upward stream slows right down.') },
-              { text: q('Không đổi, vì rễ vẫn đang hút nước', 'No change, because the roots still take in water'),
-                feedback: q('Lực kéo chính của dòng nước là thoát hơi nước ở lá. Khí khổng đóng thì lực kéo ấy gần như mất.', 'The main pull on the stream is transpiration at the leaves. When the stomata close, that pull almost disappears.') }
+              { text: q('Cây hút thêm được hơi nước từ không khí nóng', 'It would take in extra vapour from the hot air'),
+                feedback: q('Hơi nước đi từ trong cây ra không khí khô, không đi ngược vào.', 'Vapour goes out of the plant into dry air, not the other way.') },
+              { text: q('Cây thoát nhiều hơi nước hơn nên dễ bị héo', 'It would lose much more vapour and might wilt'), correct: true,
+                feedback: q('Đúng. Nắng nóng và không khí khô làm hơi nước thoát ra rất nhanh.', 'Right. Heat and dry air make vapour escape very fast.') },
+              { text: q('Cây lấy được CO₂ mà không mất thêm nước', 'It would gain CO₂ without losing extra water'),
+                feedback: q('CO₂ và hơi nước đi chung một cửa, nên mở cửa là mất nước.', 'CO₂ and vapour share one door, so opening it costs water.') }
             ],
-            explain: q('Ánh sáng làm khí khổng mở. Thoát hơi nước qua khí khổng là lực kéo dòng nước đi lên.', 'Light opens the stomata. Transpiration through the stomata is the pull on the upward stream.') },
+            explain: q('Mở khí khổng ban đêm giúp xương rồng lấy CO₂ mà mất ít nước hơn. Đa số cây khác thì mở ban ngày.', 'Opening at night lets a cactus take in CO₂ with less water loss. Most other plants open by day.') },
 
           { id: 'p-waste', type: 'mcq', kind: 'explain',
-            prompt: q('Bạn Lan nói: “Cây thoát hơi nước chỉ làm phí nước, cây không cần việc đó.” Con thấy thế nào?', 'Lan says: "Transpiration just wastes water; the plant does not need it." What do you think?'),
+            prompt: q('Hai lá xoài giống nhau: lá A bôi dầu kín mặt dưới, lá B bôi dầu kín mặt trên. Treo chỗ sáng vài giờ, lá B nhẹ đi nhiều hơn. Vì sao?', 'Two matching mango leaves: leaf A has oil sealing its underside, leaf B has oil sealing its top. After a few hours hanging in the light, B has lost more mass. Why?'),
             options: [
-              { text: q('Đúng, cây nên giữ hết nước lại trong lá', 'Right, the plant should keep all its water in the leaves'),
-                feedback: q('Nếu giữ hết nước, lá mất lực kéo, nước và chất khoáng khó lên lá, lá lại dễ bị nóng.', 'If it kept all its water, the leaves would lose their pull, water and minerals would struggle to get up, and the leaves would overheat.') },
-              { text: q('Sai, thoát hơi nước kéo nước lên và làm mát lá', 'Wrong: it pulls water up and cools the leaves'), correct: true,
-                feedback: q('Chính xác. Thoát hơi nước kéo nước, chất khoáng lên lá và làm mát lá. Khí khổng mở còn cho CO₂ vào.', 'Exactly. Transpiration pulls water and minerals up to the leaves and cools them. Open stomata also let CO₂ in.') },
-              { text: q('Đúng, hơi nước chỉ thoát ra khi cây bị bệnh', 'Right, vapour only leaves when a plant is ill'),
-                feedback: q('Cây khoẻ nào cũng thoát hơi nước mỗi ngày, như thí nghiệm túi nylon đã cho thấy.', 'Every healthy plant gives off vapour every day, as the plastic bag experiment showed.') }
+              { text: q('Lớp dầu ở mặt trên đã hút hết nước trong lá B', 'The oil on top soaked up all the water in leaf B'),
+                feedback: q('Dầu không hút nước. Dầu chỉ bịt kín mặt lá được bôi.', 'Oil does not soak up water. It only seals the side it covers.') },
+              { text: q('Mặt dưới lá B còn hở, nơi có nhiều khí khổng', 'The underside of B is free and has more stomata'), correct: true,
+                feedback: q('Đúng. Hơi nước thoát ra chủ yếu qua khí khổng ở mặt dưới.', 'Right. Vapour leaves mostly through the stomata underneath.') },
+              { text: q('Mặt trên lá A lấy thêm được nước từ không khí', 'The top of leaf A took in more water from the air'),
+                feedback: q('Lá không lấy thêm nước từ không khí. Lá A chỉ mất nước chậm hơn.', 'Leaves do not gain water from the air. Leaf A just loses it more slowly.') }
             ],
-            explain: q('Thoát hơi nước là lực kéo ở đầu trên của dòng đi lên và giúp điều hoà nhiệt độ của lá.', 'Transpiration is the pull at the top of the upward stream, and it helps keep the leaves at the right temperature.') },
+            explain: q('Đa số cây có nhiều khí khổng ở mặt dưới lá, như con đã học ở bài Quang hợp.', 'Most plants have more stomata on the underside, as you learned in Photosynthesis.') },
 
           { id: 'p-weather', type: 'mcq', kind: 'predict',
-            prompt: q('Cùng một chậu cây, đất luôn đủ nước. Lúc nào lá thoát hơi nước mạnh nhất?', 'The same potted plant, always well watered. When do its leaves give off the most vapour?'),
+            prompt: q('Giả sử ba chậu húng quế như nhau, đủ nắng, nước. Chậu 1 mất 30 g nước/giờ, chậu 2 có quạt mất 45 g. Chậu 3 trong lồng kính rất ẩm, lặng gió thì sao?', 'Three matching basil pots get ample sun and water. Pot 1 loses 30 g of water hourly; pot 2, with a fan, 45 g (assumed). What about pot 3 in a still, very humid glass case?'),
             options: [
-              { text: q('Trưa nắng, hanh khô, có gió', 'A sunny, dry, windy noon'), correct: true,
-                feedback: q('Đúng. Nắng làm khí khổng mở, không khí khô và gió đưa hơi nước đi nhanh, nên lá thoát hơi nước mạnh nhất.', 'Right. Sun opens the stomata, and dry air and wind carry the vapour away fast, so the leaves give off the most.') },
-              { text: q('Sáng sớm nồm ẩm, lặng gió', 'A damp, still early morning'),
-                feedback: q('Không khí ẩm đã nhiều hơi nước nên hơi nước từ lá thoát ra chậm. Lặng gió cũng làm chậm hơn.', 'Humid air already holds lots of vapour, so vapour leaves the leaf slowly. Still air slows it too.') },
-              { text: q('Nửa đêm mát trời, lặng gió', 'A cool, still midnight'),
-                feedback: q('Ở đa số cây, khí khổng thường đóng vào ban đêm nên hơi nước gần như không thoát ra.', 'In most plants the stomata usually close at night, so almost no vapour leaves.') }
+              { text: q('Ít hơn 30 g, vì không khí quanh lá đã nhiều hơi nước', 'Under 30 g, as the air around it already holds much vapour'), correct: true,
+                feedback: q('Đúng. Không khí quanh lá càng ẩm thì hơi nước thoát ra càng chậm.', 'Right. The more humid the air around the leaf, the slower vapour escapes.') },
+              { text: q('Khoảng 45 g, vì lồng kính cũng cho nắng chiếu tới lá', 'About 45 g, as the glass case also lets sunlight reach it'),
+                feedback: q('Chậu 1 cũng đủ nắng mà chỉ mất 30 g. Chậu 2 mất nhiều hơn là do gió.', 'Pot 1 also has sun but loses only 30 g. Pot 2 loses more because of the wind.') },
+              { text: q('Đúng 30 g, vì đất trong chậu vẫn được tưới đủ nước', 'Exactly 30 g, as the soil in the pot is still well watered'),
+                feedback: q('Ba chậu đều đủ nước. Con xem không khí quanh lá khác nhau thế nào.', 'All three have enough water. Look at how the air around the leaves differs.') }
             ],
-            explain: q('Ánh sáng mở khí khổng. Không khí càng khô, gió càng mạnh thì thoát hơi nước càng mạnh.', 'Light opens the stomata. The drier the air and the stronger the wind, the more vapour leaves.') },
+            explain: q('Gió thổi hơi nước đi nên lá mất nước nhanh hơn. Không khí ẩm và lặng thì ngược lại.', 'Wind sweeps vapour away, so leaves lose water faster. Still, humid air does the opposite.') },
 
           /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.4 "Matter Cycling and Photosynthesis", CC BY-NC 4.0; words and pictures our own) */
           { id: 'b7-pt-whatif-cut-leaves', type: 'mcq', kind: 'what-if',
             figure: { svg: picCutLeaves, alt: q('Hai ống nước đặt cạnh nhau: ống A cắm cành dâu tằm đủ lá, ống B cắm cành đã cắt bớt phần lớn lá có dấu hỏi ở mực nước.', 'Two water tubes side by side: tube A holds a leafy mulberry twig, tube B holds a trimmed twig with a question mark at the water line.') },
             prompt: q('Hai cành dâu tằm giống nhau cắm vào hai ống nước bằng nhau (minh hoạ). Cắt bớt hai phần ba lá ở cành B thì sau một buổi ống nào hạ nước nhiều hơn?', 'Two matching mulberry twigs stand in identical water tubes side by side (illustrative). If two-thirds of the leaves are cut off twig B, which tube drops more after one afternoon?'),
             options: [
-              { text: q('Ống A hạ nhiều hơn vì nhiều lá nên thoát hơi nước mạnh hơn', 'Tube A drops more because more leaves transpire more water'), correct: true,
+              { text: q('Ống A hạ nhiều hơn vì nhiều lá thoát hơi nước mạnh hơn', 'Tube A drops more because more leaves transpire faster'), correct: true,
                 feedback: q('Đúng. Thoát hơi nước qua khí khổng ở lá tạo lực hút kéo nước lên; cành A còn nguyên lá nên thoát hơi nước nhiều và hút nước nhanh hơn.', 'Right. Transpiration through leaf stomata pulls water upward; intact twig A has more leaves, so it transpires and draws up water faster.') },
-              { text: q('Ống B hạ nhiều hơn vì cắt lá làm cành chảy nước nhanh hơn', 'Tube B drops more because cutting leaves makes water leak faster'),
+              { text: q('Ống B hạ nhiều hơn vì cắt lá làm cành rút nước nhanh hơn', 'Tube B drops more because cutting leaves leaks water faster'),
                 feedback: q('Giảm số lá làm giảm tổng diện tích khí khổng thoát hơi nước, nên lực hút nước từ ống lên thân của cành B yếu hơn cành A.', 'Removing leaves cuts the total stomatal area for transpiration, making twig B pull less water up the stem than twig A.') },
-              { text: q('Mực nước hai ống hạ bằng nhau vì hai cành đều cắm cùng độ sâu', 'Both water levels drop equally because both twigs sit at the same depth'),
+              { text: q('Hai ống hạ bằng nhau vì hai cành đều cắm cùng độ sâu', 'Both tubes drop equally because both sit at the same depth'),
                 feedback: q('Tốc độ hút nước phụ thuộc mạnh vào tốc độ thoát hơi nước qua lá, không chỉ phụ thuộc độ sâu cắm cành trong ống.', 'Water uptake speed depends strongly on transpiration rate through leaves, not merely on how deep the stem sits in water.') }
             ],
             explain: q('Càng nhiều lá thì tổng lượng hơi nước thoát qua khí khổng càng lớn, kéo dòng nước hút lên thân càng nhanh; cắt bớt lá làm nước hút lên chậm hơn.', 'More leaves mean greater total transpiration through stomata and faster upward water pull; cutting leaves slows water uptake.') },
 
           { id: 'p-photo', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
-                KL.svg.t(200, 45, 'Đất khô: thiếu nước', 'Dry soil: little water', { size: 22, weight: 700, fill: '#b45309' }) +
-                KL.svg.arrow(200, 86, 200, 108, '#dc2626', 4) +
-                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
-                KL.svg.t(200, 143, 'Khí khổng đóng lại', 'Stomata close', { size: 22, weight: 700, fill: '#dc2626' }) +
-                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
-                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(200, 241, 'Thiếu CO₂: quang hợp giảm', 'Less CO₂: photosynthesis slows', { size: 22, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(200, 316, 'Giữ được nước, nhưng thiếu CO₂', 'Water is saved, but CO₂ is cut off', { size: 22, weight: 700, fill: '#1e293b' }) +
-                '</svg>',
-              alt: q('Sơ đồ nối bài Quang hợp: đất khô làm khí khổng đóng chặt để giữ nước, nhưng chặn CO2 vào lá nên quang hợp giảm mạnh.', 'Bridge diagram to Photosynthesis: dry soil closes stomata to save water, blocking CO2 entry so photosynthesis drops.')
+              svg: picNightHouse,
+              alt: q('Nhà kính cà chua lúc nửa đêm, đèn tắt, vòi bơm CO₂ vào và dấu hỏi.', 'A tomato greenhouse at midnight with the lamps off, CO₂ being pumped in, and a question mark.')
             },
-            prompt: q('Ở bài Quang hợp, lá cần nước và CO₂ để tạo glucose. Nếu đất khô làm khí khổng đóng cả ngày, quang hợp sẽ thế nào?',
-              'In the Photosynthesis lesson, a leaf needs water and CO₂ to make glucose. If dry soil keeps the stomata shut all day, what happens to photosynthesis?'),
+            prompt: q('Ở bài Quang hợp, thêm CO₂ có thể giúp lá tạo nhiều glucose hơn. Một nhà kính cà chua bơm thêm CO₂ lúc nửa đêm, không bật đèn. Cách này có ích không?', 'In the Photosynthesis lesson, extra CO₂ can help leaves make more glucose. A tomato greenhouse pumps in CO₂ at midnight with the lamps off. Does this help?'),
             options: [
-              { text: q('Giảm, vì CO₂ không vào được lá', 'It drops: CO₂ cannot get into the leaf'), correct: true,
-                feedback: q('Chính xác. Khí khổng đóng thì CO₂ không vào được lá, lại thêm thiếu nước, nên quang hợp giảm mạnh.', 'Exactly. With the stomata shut, CO₂ cannot get in, and water is short too, so photosynthesis drops sharply.') },
-              { text: q('Vẫn như cũ, vì lá vẫn nhận đủ ánh sáng', 'No change, because the leaf still gets light'),
-                feedback: q('Ánh sáng chỉ là một điều kiện. Quang hợp còn cần CO₂ và nước, mà CO₂ phải vào qua khí khổng.', 'Light is only one condition. Photosynthesis also needs CO₂ and water, and CO₂ must come in through the stomata.') },
-              { text: q('Tăng lên, vì lá giữ lại được nhiều nước', 'It rises, because the leaf keeps more water'),
-                feedback: q('Lá bớt mất nước thật, nhưng CO₂ lại không vào được nên lá không tạo ra nhiều glucose.', 'The leaf loses less vapour, but CO₂ cannot get in, so it cannot make much glucose.') }
+              { text: q('Không, vì trời tối và khí khổng thường khép lại', 'No, as it is dark and stomata are usually shut'), correct: true,
+                feedback: q('Đúng. Không có sáng thì lá không quang hợp, mà CO₂ cũng khó vào.', 'Right. Without light there is no photosynthesis, and CO₂ can hardly get in.') },
+              { text: q('Có, vì lá hút CO₂ vào rồi để dành cho sáng hôm sau', 'Yes, as leaves take in CO₂ and save it for morning'),
+                feedback: q('Lá cà chua không để dành CO₂ qua đêm, và khí khổng của nó thường khép.', 'Tomato leaves do not store CO₂ overnight, and their stomata are usually shut.') },
+              { text: q('Không, vì cà chua đã lấy đủ CO₂ từ đất qua rễ', 'No, as tomatoes get enough CO₂ from the soil'),
+                feedback: q('Rễ hút nước và chất khoáng. CO₂ để quang hợp vào lá từ không khí.', 'Roots take in water and minerals. CO₂ for photosynthesis enters the leaves from the air.') }
             ],
-            explain: q('Nước (qua mạch gỗ) và CO₂ (qua khí khổng) đều là nguyên liệu quang hợp. Thiếu một thứ, quang hợp giảm.', 'Water (through the xylem) and CO₂ (through the stomata) are both raw materials of photosynthesis. Short of either, photosynthesis drops.') }
+            explain: q('Nên thêm CO₂ vào ban ngày, khi có sáng và khí khổng đang mở.', 'Extra CO₂ is best given by day, when there is light and the stomata are open.') }
         ]
       },
 
@@ -735,11 +746,11 @@
           { id: 'a-transplant', type: 'mcq', kind: 'real-world',
             prompt: q('Khi đem cây con đi trồng chỗ khác, người ta thường tỉa bớt lá và chọn ngày râm mát. Vì sao?', 'When a young plant is moved to a new place, people often trim some leaves and choose a cool, cloudy day. Why?'),
             options: [
-              { text: q('Để giảm thoát hơi nước khi rễ còn yếu', 'To cut water loss while the roots are weak'), correct: true,
+              { text: q('Giảm thoát hơi nước lúc rễ hút còn yếu', 'To cut water loss while new roots are weak'), correct: true,
                 feedback: q('Đúng. Rễ mới trồng hút nước còn kém. Ít lá, trời râm thì lá thoát ít hơi nước nên cây không bị héo.', 'Right. Freshly moved roots take in little water. Fewer leaves and a cloudy day mean less vapour lost, so the plant does not wilt.') },
-              { text: q('Để cây nhẹ hơn, mang đi trồng cho dễ', 'To make the plant lighter and easier to carry'),
+              { text: q('Giúp cây nhẹ hơn, dễ mang đi trồng hơn', 'To make the sapling lighter and easy to carry'),
                 feedback: q('Cây nhẹ hơn một chút thật, nhưng mục đích chính là giảm thoát hơi nước khi rễ chưa hút đủ nước.', 'It is a little lighter, but the main aim is to cut water loss while the roots cannot yet take in enough.') },
-              { text: q('Để lá ngừng quang hợp trong vài ngày đầu', 'So the leaves stop photosynthesising at first'),
+              { text: q('Giúp lá tạm ngừng quang hợp vài ngày đầu', 'To pause leaf photosynthesis for a few days'),
                 feedback: q('Cây vẫn cần quang hợp. Tỉa lá và chọn ngày râm là để lá bớt mất nước, không phải để ngừng quang hợp.', 'The plant still needs to photosynthesise. Trimming and a cloudy day are about losing less water, not stopping photosynthesis.') }
             ],
             explain: q('Rễ hút vào bao nhiêu nước thì lá chỉ nên thoát ra chừng ấy. Rễ yếu thì phải giảm thoát hơi nước.', 'The leaves should not lose more water than the roots can take in. Weak roots mean transpiration must be cut down.') },
@@ -747,35 +758,35 @@
           { id: 'a-fertiliser', type: 'mcq', kind: 'real-world',
             prompt: q('Bác nông dân rải phân lên ruộng lúc đất khô nẻ và không tưới. Lúa hút được rất ít phân. Vì sao?', 'A farmer spreads fertiliser on a field while the soil is dry and cracked, and does not water it. The rice takes up very little of it. Why?'),
             options: [
-              { text: q('Rễ chỉ hút chất khoáng đã hoà tan trong nước', 'Roots only take up minerals dissolved in water'), correct: true,
+              { text: q('Rễ chỉ hút được chất khoáng hoà tan trong nước', 'Roots only absorb minerals dissolved in water'), correct: true,
                 feedback: q('Đúng. Chất khoáng phải hoà tan trong nước thì lông hút mới hút được. Đất khô thì phân nằm yên đó.', 'Right. Minerals must be dissolved in water before root hairs can take them in. In dry soil the fertiliser just sits there.') },
-              { text: q('Phân phải rắc lên lá thì cây mới hút được', 'Fertiliser must go on the leaves for the plant to use it'),
+              { text: q('Phân phải rắc trực tiếp lên lá mới hút được', 'Fertiliser must sit on leaves to be absorbed'),
                 feedback: q('Cây hút chất khoáng chủ yếu qua rễ, từ đất. Vấn đề ở đây là đất không có nước để hoà tan phân.', 'Plants take in minerals mainly through the roots, from the soil. The problem here is there is no water to dissolve the fertiliser.') },
-              { text: q('Đất khô làm phân bay hết lên trời', 'Dry soil makes the fertiliser fly away into the air'),
-                feedback: q('Phân không tự bay đi. Phân vẫn nằm trong đất nhưng chưa hoà tan nên rễ không hút được.', 'The fertiliser does not fly away. It is still in the soil, but it is not dissolved, so the roots cannot take it up.') }
+              { text: q('Đất khô nẻ làm hạt phân bốc hơi bay hết lên trời', 'Dry cracked soil makes granules vanish into air'),
+                feedback: q('Một ít đạm có thể bay mất, nhưng phần lớn phân còn nằm trên đất và chưa tan, nên rễ không hút được.', 'A little nitrogen can escape, but most of the fertiliser still lies undissolved, so roots cannot take it up.') }
             ],
             explain: q('Cây chỉ hút được chất khoáng đã hoà tan trong nước, nên bón phân phải kèm giữ đất đủ ẩm.', 'Plants can only take up minerals dissolved in water, so fertilising must go with keeping the soil damp.') },
 
           { id: 'a-shade', type: 'mcq', kind: 'real-world',
-            prompt: q('Trưa hè, đứng dưới bóng cây thấy mát hơn đứng dưới mái tôn. Ngoài việc che nắng, cây còn làm mát nhờ đâu?', 'On a summer noon, standing under a tree feels cooler than under a metal roof. Apart from the shade, how else does the tree cool things?'),
+            prompt: q('Trưa hè, đo được mái tôn 55 °C, tán lá cây bàng 33 °C (giả sử). Nếu đất khô hạn nhiều ngày thì nhiệt độ tán lá buổi trưa sẽ thế nào?', 'On a summer noon a metal roof measures 55 °C and a shade tree’s leaves 33 °C (assumed). If the soil stays dry for many days, what happens to the leaf temperature at noon?'),
             options: [
-              { text: q('Lá hút hết hơi nóng vào trong thân cây', 'The leaves suck all the heat down into the trunk'),
-                feedback: q('Cây không tích hơi nóng vào thân, mà hơi nước bay ra sẽ mang bớt nhiệt khỏi lá.', 'A tree does not store heat in its trunk. Heat is carried away from the leaves by water vapour.') },
-              { text: q('Lá thoát hơi nước, mang bớt nhiệt đi', 'The leaves give off vapour that carries heat away'), correct: true,
-                feedback: q('Đúng. Hơi nước thoát ra ở lá mang theo nhiệt, làm lá và không khí quanh cây mát hơn.', 'Right. Vapour leaving the leaves carries heat with it, cooling the leaves and the air around the tree.') },
-              { text: q('Lá thải nhiều CO₂ làm không khí mát đi', 'The leaves give off lots of CO₂ that cools the air'),
-                feedback: q('Ban ngày lá lấy CO₂ vào để quang hợp, và CO₂ không làm mát không khí. Mát là nhờ thoát hơi nước.', 'In the day leaves take CO₂ in for photosynthesis, and CO₂ does not cool the air. The cooling comes from transpiration.') }
+              { text: q('Giảm đi, vì lá khô nhẹ hơn nên giữ ít nhiệt', 'It falls, as dry leaves are light and hold less heat'),
+                feedback: q('Lá mát chủ yếu nhờ hơi nước mang nhiệt đi, không phải nhờ nhẹ.', 'Leaves stay cool mainly because vapour carries heat away, not because they are light.') },
+              { text: q('Tăng lên, vì lá thoát được ít hơi nước hơn', 'It rises, as the leaves can now give off less vapour'), correct: true,
+                feedback: q('Đúng. Đất khô thì khí khổng khép, nhiệt khó theo hơi nước ra ngoài.', 'Right. In dry soil the stomata close, so less heat leaves with vapour.') },
+              { text: q('Vẫn 33 °C, vì tán cây vẫn rộng như trước', 'It stays 33 °C, as the crown is as wide as before'),
+                feedback: q('Bóng cây vẫn che nắng, nhưng lá mất bớt cách tự làm mát.', 'The crown still gives shade, but the leaves lose part of their own cooling.') }
             ],
-            explain: q('Thoát hơi nước giúp điều hoà nhiệt độ của lá và làm mát môi trường quanh cây.', 'Transpiration helps keep the leaves at the right temperature and cools the area around the plant.') },
+            explain: q('Cây được tưới đủ vừa che nắng vừa tự làm mát. Khô hạn thì phần tự làm mát giảm.', 'A well-watered tree gives shade and cools itself. In drought, the self-cooling drops.') },
 
           { id: 'a-greens', type: 'mcq', kind: 'real-world',
             prompt: q('Mẹ trồng rau cải, rau muống để ăn lá và thân. Nên bón nhiều loại phân nào nhất?', 'Mum grows mustard greens and water spinach to eat their leaves and stems. Which fertiliser should she use most?'),
             options: [
-              { text: q('Phân kali, vì có potassium (K)', 'Potash, because it has potassium (K)'),
+              { text: q('Phân kali, vì chứa nhiều potassium (K)', 'Potash fertiliser, rich in potassium (K)'),
                 feedback: q('Cây cũng cần potassium, nhưng rau ăn lá cần nhiều nhất là nitrogen để tạo protein và diệp lục.', 'Plants need potassium too, but leafy vegetables need nitrogen most, to make proteins and chlorophyll.') },
-              { text: q('Phân lân, vì có phosphorus (P)', 'Phosphate, because it has phosphorus (P)'),
+              { text: q('Phân lân, vì chứa nhiều phosphorus (P)', 'Phosphate fertiliser, rich in phosphorus (P)'),
                 feedback: q('Cây cũng cần phosphorus, nhưng muốn lá xanh tốt thì cần nhiều nitrogen nhất.', 'Plants need phosphorus too, but for lush green leaves they need nitrogen most.') },
-              { text: q('Phân đạm, vì có nitrogen (N)', 'Nitrogen fertiliser, because it has N'), correct: true,
+              { text: q('Phân đạm, vì chứa nhiều nitrogen (N)', 'Nitrogen fertiliser, rich in nitrogen (N)'), correct: true,
                 feedback: q('Đúng. Nitrogen giúp cây tạo protein và diệp lục nên lá xanh, mau lớn. Thiếu nitrogen thì lá vàng.', 'Right. Nitrogen helps a plant make proteins and chlorophyll, so the leaves are green and grow fast. Without it, leaves turn yellow.') }
             ],
             explain: q('Rau ăn lá, ăn thân cần nhiều nitrogen (N). Bón phân phải hợp với loại cây và giai đoạn lớn.', 'Vegetables grown for their leaves and stems need a lot of nitrogen (N). Fertiliser should suit the plant and its stage of growth.') },
@@ -785,11 +796,11 @@
             figure: { svg: picSweetPotato, alt: q('Luống khoai lang bị hái bớt nhiều ngọn và lá trên mặt đất, phía dưới mặt đất có hình củ khoai kèm dấu hỏi.', 'A sweet potato bed with many shoots and leaves picked above ground, and an underground tuber marked with a question mark.') },
             prompt: q('Nhà bà trồng khoai lang, ngày nào cũng hái thật nhiều ngọn và lá để luộc. Củ khoai lang dưới đất sẽ thế nào?', 'Grandma grows sweet potatoes and picks lots of young shoots and leaves to boil every day. What happens to the tubers underground?'),
             options: [
-              { text: q('Củ nhỏ hơn, vì ít lá tạo chất hữu cơ chuyển xuống củ', 'Tubers stay smaller, because fewer leaves make organic matter to send down'), correct: true,
+              { text: q('Củ nhỏ hơn, vì ít lá tạo chất hữu cơ đưa xuống', 'Tubers stay smaller as fewer leaves send food down'), correct: true,
                 feedback: q('Đúng. Lá quang hợp tạo chất hữu cơ rồi mạch rây chở xuống củ dự trữ; hái quá nhiều lá làm giảm lượng chất hữu cơ đưa xuống nên củ nhỏ hơn.', 'Right. Leaves make organic nutrients that phloem carries down to store in tubers; picking too many leaves reduces that supply, leaving smaller tubers.') },
-              { text: q('Củ to hơn, vì lá không còn lấy mất nước của củ', 'Tubers grow bigger, because leaves no longer take water from tubers'),
+              { text: q('Củ to hơn, vì lá không còn hút mất nước của củ', 'Tubers grow bigger as leaves take less water away'),
                 feedback: q('Củ lớn lên chủ yếu nhờ chất hữu cơ do lá tạo ra chuyển xuống theo mạch rây, không phải nhờ giữ nước bằng cách hái hết lá.', 'Tubers grow mainly from organic nutrients made in leaves and carried down via phloem, not by stripping leaves to save water.') },
-              { text: q('Không đổi, vì củ lấy chất hữu cơ từ đất', 'Unchanged, because tubers absorb organic matter straight from the soil'),
+              { text: q('Củ vẫn thế, vì củ tự hút chất hữu cơ từ đất vườn', 'Tubers stay unchanged by taking food from the soil'),
                 feedback: q('Rễ hút nước và chất khoáng từ đất, còn chất hữu cơ tích trữ trong củ khoai lang do lá xanh quang hợp tạo ra rồi chuyển xuống.', 'Roots absorb water and minerals from soil, whereas the organic matter stored in sweet potato tubers comes from photosynthesis in green leaves.') }
             ],
             explain: q('Củ khoai lang dự trữ chất hữu cơ do lá tạo ra và mạch rây vận chuyển xuống; hái quá nhiều lá làm củ nhận ít chất hữu cơ nên nhỏ hơn.', 'Sweet potato tubers store organic matter made by leaves and carried via phloem; picking too many leaves reduces that supply so tubers stay smaller.') }
@@ -833,42 +844,42 @@
 (function (root) { root.KL.extendLesson("b7-plant-transport", {
  "figures": {
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"34\" y=\"42\" width=\"110\" height=\"148\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><rect x=\"54\" y=\"54\" width=\"24\" height=\"124\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"98\" y=\"54\" width=\"24\" height=\"124\" rx=\"6\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"166\" y=\"46\" width=\"218\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"275\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Nước đi mạch rây?</text><text class=\"en\" x=\"275\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Water in phloem?</text></g><circle cx=\"275\" cy=\"152\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"275\" y=\"160\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"74\" y=\"30\" width=\"40\" height=\"74\" rx=\"10\" fill=\"#a16207\" stroke=\"#78350f\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"104\" rx=\"28\" ry=\"13\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><rect x=\"82\" y=\"114\" width=\"24\" height=\"30\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"74\" y=\"144\" width=\"40\" height=\"70\" rx=\"8\" fill=\"#a16207\" stroke=\"#78350f\" stroke-width=\"2\"/><ellipse cx=\"52\" cy=\"52\" rx=\"22\" ry=\"10\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><ellipse cx=\"136\" cy=\"46\" rx=\"22\" ry=\"10\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"126\" y1=\"104\" x2=\"172\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"282\" y=\"78\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#b45309\">Mép trên phình to</text><text class=\"en\" x=\"282\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" fill=\"#b45309\">Upper edge swells</text></g><line x1=\"110\" y1=\"129\" x2=\"172\" y2=\"142\" stroke=\"#64748b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"282\" y=\"144\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#78350f\">Vòng vỏ bị bóc</text><text class=\"en\" x=\"282\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" fill=\"#78350f\">Ring of bark cut</text></g><circle cx=\"282\" cy=\"206\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"282\" y=\"214\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Lát cắt thân cây có hai ống mạch gỗ và mạch rây kèm bong bóng hỏi của Nam.",
-    "en": "Stem cross-section with xylem and phloem vessels and Nam asking if water flows in phloem."
+    "vi": "Cành ổi có một vòng vỏ bị bóc, mép vỏ phía trên phình to trong khi lá vẫn xanh, kèm dấu hỏi.",
+    "en": "A guava branch with a ring of bark removed, the upper edge swollen while the leaves stay green, with a question mark."
    }
   },
   "p-night": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"12\" width=\"376\" height=\"196\" rx=\"12\" fill=\"#1e293b\"/><circle cx=\"348\" cy=\"44\" r=\"16\" fill=\"#fde047\"/><circle cx=\"356\" cy=\"40\" r=\"14\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"88\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fde047\">Ban đêm</text><text class=\"en\" x=\"88\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fde047\">Night</text></g><line x1=\"92\" y1=\"154\" x2=\"92\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"5\"/><ellipse cx=\"68\" cy=\"108\" rx=\"20\" ry=\"9\" fill=\"#4ade80\"/><ellipse cx=\"116\" cy=\"100\" rx=\"20\" ry=\"9\" fill=\"#4ade80\"/><line x1=\"138\" y1=\"150\" x2=\"138\" y2=\"108\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"138,100 142,108 134,108\" fill=\"#38bdf8\"/><text x=\"156\" y=\"134\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#fde047\">?</text><circle cx=\"276\" cy=\"96\" r=\"38\" fill=\"#dcfce7\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><ellipse cx=\"276\" cy=\"96\" rx=\"20\" ry=\"9\" fill=\"#15803d\"/><text x=\"276\" y=\"104\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#fde047\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#7dd3fc\">Dòng nước?</text><text class=\"en\" x=\"108\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#7dd3fc\">Water flow?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#86efac\">Khí khổng?</text><text class=\"en\" x=\"284\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#86efac\">Stomata?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 252\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"252\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M20,8 L200,8 L200,174 L8,174 L8,20 Q8,8 20,8 Z\" fill=\"#fef3c7\"/><path d=\"M200,8 L380,8 Q392,8 392,20 L392,174 L200,174 Z\" fill=\"#1e293b\"/><circle cx=\"40\" cy=\"40\" r=\"16\" fill=\"#facc15\" stroke=\"#f59e0b\" stroke-width=\"2\"/><line x1=\"61\" y1=\"40\" x2=\"67\" y2=\"40\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"54.8\" y1=\"54.8\" x2=\"59.1\" y2=\"59.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"61\" x2=\"40\" y2=\"67\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"25.2\" y1=\"54.8\" x2=\"20.9\" y2=\"59.1\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"19\" y1=\"40\" x2=\"13\" y2=\"40\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"25.2\" y1=\"25.2\" x2=\"20.9\" y2=\"20.9\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"19\" x2=\"40\" y2=\"13\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"54.8\" y1=\"25.2\" x2=\"59.1\" y2=\"20.9\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"358\" cy=\"40\" r=\"16\" fill=\"#fde047\"/><circle cx=\"366\" cy=\"35\" r=\"14\" fill=\"#1e293b\"/><rect x=\"8\" y=\"166\" width=\"192\" height=\"22\" rx=\"4\" fill=\"#e7c58f\"/><rect x=\"200\" y=\"166\" width=\"192\" height=\"22\" rx=\"4\" fill=\"#a16207\"/><path d=\"M50,108 L50,128 Q50,140 62,140 L84,140\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M118,96 L118,116 Q118,128 106,128 L84,128\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50,108 L50,128 Q50,140 62,140 L84,140\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M118,96 L118,116 Q118,128 106,128 L84,128\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"70\" y=\"70\" width=\"28\" height=\"102\" rx=\"14\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"80\" y1=\"86\" x2=\"80\" y2=\"160\" stroke=\"#15803d\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"89\" y1=\"86\" x2=\"89\" y2=\"160\" stroke=\"#15803d\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M282,108 L282,128 Q282,140 294,140 L316,140\" fill=\"none\" stroke=\"#052e16\" stroke-width=\"17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M350,96 L350,116 Q350,128 338,128 L316,128\" fill=\"none\" stroke=\"#052e16\" stroke-width=\"17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M282,108 L282,128 Q282,140 294,140 L316,140\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M350,96 L350,116 Q350,128 338,128 L316,128\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"302\" y=\"70\" width=\"28\" height=\"102\" rx=\"14\" fill=\"#15803d\" stroke=\"#052e16\" stroke-width=\"2\"/><line x1=\"312\" y1=\"86\" x2=\"312\" y2=\"160\" stroke=\"#052e16\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"321\" y1=\"86\" x2=\"321\" y2=\"160\" stroke=\"#052e16\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"94\" r=\"42\" fill=\"#f0fdf4\" stroke=\"#475569\" stroke-width=\"3\"/><path d=\"M200,62 A20,32 0 0 0 200,126\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M200,62 A20,32 0 0 1 200,126\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"200\" cy=\"94\" r=\"14\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"214\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#b45309\">Ban ngày</text><text class=\"en\" x=\"100\" y=\"239\" text-anchor=\"middle\" font-size=\"18\" fill=\"#b45309\">Day</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"214\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Ban đêm</text><text class=\"en\" x=\"300\" y=\"239\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Night</text></g></svg>",
    "alt": {
-    "vi": "Cây xanh dưới trời đêm có mặt trăng, phóng to khí khổng và mũi tên dọc thân gắn dấu hỏi.",
-    "en": "Plant at night under a crescent moon with magnified stoma and stem arrow marked with question marks."
+    "vi": "Xương rồng ở sa mạc, bên trái ban ngày, bên phải ban đêm, khí khổng phóng to có dấu hỏi.",
+    "en": "A desert cactus by day on the left and by night on the right, with an enlarged stoma marked ?."
    }
   },
   "p-waste": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"104\" cy=\"146\" rx=\"58\" ry=\"26\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2.5\"/><line x1=\"48\" y1=\"146\" x2=\"158\" y2=\"146\" stroke=\"#15803d\" stroke-width=\"2\"/><path d=\"M78,114 Q70,92 82,70\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/><path d=\"M104,112 Q112,90 100,66\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/><path d=\"M130,114 Q122,92 134,70\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"180\" y=\"48\" width=\"204\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"282\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Thoát nước là phí?</text><text class=\"en\" x=\"282\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Is water loss waste?</text></g><circle cx=\"282\" cy=\"154\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"282\" y=\"162\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 214\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"214\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"16\" y1=\"28\" x2=\"384\" y2=\"28\" stroke=\"#92400e\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100\" y1=\"30\" x2=\"100\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"30\" r=\"4\" fill=\"#64748b\"/><path d=\"M28,116 Q100,74 172,116\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28,116 Q100,74 172,116\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28,129 Q100,87 172,129\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28,129 Q100,87 172,129\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"300\" y1=\"30\" x2=\"300\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"300\" cy=\"30\" r=\"4\" fill=\"#64748b\"/><path d=\"M228,116 Q300,74 372,116\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M228,116 Q300,74 372,116\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M228,103 Q300,61 372,103\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M228,103 Q300,61 372,103\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">A: dầu mặt dưới</text><text class=\"en\" x=\"100\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">A: oil below</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">B: dầu mặt trên</text><text class=\"en\" x=\"300\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">B: oil on top</text></g></svg>",
    "alt": {
-    "vi": "Lá cây toả hơi nước lên trên kèm câu hỏi của Lan xem thoát hơi nước có phí không.",
-    "en": "Leaf releasing water vapour upward with Lan asking if transpiration is wasteful."
+    "vi": "Hai lá xoài treo cạnh nhau, lớp dầu màu vàng: lá A bôi mặt dưới, lá B bôi mặt trên.",
+    "en": "Two mango leaves hanging side by side with a yellow layer of oil: leaf A underneath, leaf B on top."
    }
   },
   "p-weather": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"20\" width=\"118\" height=\"180\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"141\" y=\"20\" width=\"118\" height=\"180\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"270\" y=\"20\" width=\"118\" height=\"180\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"71\" cy=\"48\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><ellipse cx=\"200\" cy=\"48\" rx=\"22\" ry=\"12\" fill=\"#94a3b8\"/><circle cx=\"329\" cy=\"48\" r=\"12\" fill=\"#fde047\"/><circle cx=\"335\" cy=\"45\" r=\"10\" fill=\"#e2e8f0\"/><rect x=\"57\" y=\"114\" width=\"28\" height=\"22\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"71\" cy=\"96\" r=\"16\" fill=\"#22c55e\"/><rect x=\"186\" y=\"114\" width=\"28\" height=\"22\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"200\" cy=\"96\" r=\"16\" fill=\"#22c55e\"/><rect x=\"315\" y=\"114\" width=\"28\" height=\"22\" rx=\"4\" fill=\"#d97706\"/><circle cx=\"329\" cy=\"96\" r=\"16\" fill=\"#22c55e\"/><text x=\"114\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"244\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"372\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"71\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Nắng gió</text><text class=\"en\" x=\"71\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Sunny</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Râm ẩm</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Humid</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"329\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Đêm lạnh</text><text class=\"en\" x=\"329\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">Cold night</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"12\" width=\"120\" height=\"184\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"140\" y=\"12\" width=\"120\" height=\"184\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"272\" y=\"12\" width=\"120\" height=\"184\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#ca8a04\" stroke-width=\"2\"/><line x1=\"60\" y1=\"146\" x2=\"60\" y2=\"92\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"46\" cy=\"128\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(-20 46 128)\"/><ellipse cx=\"74\" cy=\"120\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(20 74 120)\"/><ellipse cx=\"47\" cy=\"108\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(-20 47 108)\"/><ellipse cx=\"73\" cy=\"100\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(20 73 100)\"/><ellipse cx=\"60\" cy=\"86\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(90 60 86)\"/><path d=\"M38,146 L82,146 L76,176 L44,176 Z\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"92\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#b91c1c\">30 g</text><line x1=\"180\" y1=\"146\" x2=\"180\" y2=\"92\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"166\" cy=\"128\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(-20 166 128)\"/><ellipse cx=\"194\" cy=\"120\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(20 194 120)\"/><ellipse cx=\"167\" cy=\"108\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(-20 167 108)\"/><ellipse cx=\"193\" cy=\"100\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(20 193 100)\"/><ellipse cx=\"180\" cy=\"86\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(90 180 86)\"/><path d=\"M158,146 L202,146 L196,176 L164,176 Z\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"226\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#b91c1c\">45 g</text><circle cx=\"236\" cy=\"116\" r=\"18\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2\"/><ellipse cx=\"236\" cy=\"107\" rx=\"5\" ry=\"9\" fill=\"#94a3b8\"/><ellipse cx=\"228\" cy=\"121\" rx=\"9\" ry=\"5\" fill=\"#94a3b8\" transform=\"rotate(-30 228 121)\"/><ellipse cx=\"244\" cy=\"121\" rx=\"9\" ry=\"5\" fill=\"#94a3b8\" transform=\"rotate(30 244 121)\"/><line x1=\"236\" y1=\"134\" x2=\"236\" y2=\"174\" stroke=\"#475569\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"224\" y1=\"176\" x2=\"248\" y2=\"176\" stroke=\"#475569\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M214,92 q-6,-5 -11,0\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M214,106 q-6,-5 -11,0\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M214,120 q-6,-5 -11,0\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"332\" y1=\"146\" x2=\"332\" y2=\"92\" stroke=\"#16a34a\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"318\" cy=\"128\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(-20 318 128)\"/><ellipse cx=\"346\" cy=\"120\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(20 346 120)\"/><ellipse cx=\"319\" cy=\"108\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(-20 319 108)\"/><ellipse cx=\"345\" cy=\"100\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(20 345 100)\"/><ellipse cx=\"332\" cy=\"86\" rx=\"14\" ry=\"8\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" transform=\"rotate(90 332 86)\"/><path d=\"M310,146 L354,146 L348,176 L316,176 Z\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M290,182 L290,98 A42,40 0 0 1 374,98 L374,182 Z\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"300\" cy=\"120\" r=\"3\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"1\"/><circle cx=\"364\" cy=\"132\" r=\"3\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"1\"/><circle cx=\"302\" cy=\"150\" r=\"3\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"1\"/><circle cx=\"362\" cy=\"96\" r=\"3\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"1\"/><circle cx=\"310\" cy=\"88\" r=\"3\" fill=\"#7dd3fc\" stroke=\"#0284c7\" stroke-width=\"1\"/><text x=\"332\" y=\"46\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"222\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chậu 1</text><text class=\"en\" x=\"68\" y=\"247\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Pot 1</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"222\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chậu 2</text><text class=\"en\" x=\"200\" y=\"247\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Pot 2</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"222\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chậu 3</text><text class=\"en\" x=\"332\" y=\"247\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Pot 3</text></g></svg>",
    "alt": {
-    "vi": "Ba khung thời tiết: nắng gió nhẹ, trời râm ẩm và ban đêm lạnh, mỗi khung có dấu hỏi.",
-    "en": "Three weather panels for the same plant: sunny breeze, humid shade, and cold night, each with ?."
+    "vi": "Ba chậu húng quế: chậu 1 ghi 30 g, chậu 2 cạnh quạt ghi 45 g, chậu 3 trong lồng kính có dấu hỏi.",
+    "en": "Three basil pots: pot 1 marked 30 g, pot 2 by a fan marked 45 g, pot 3 in a glass case marked ?."
    }
   },
   "a-transplant": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"140\" cy=\"172\" rx=\"44\" ry=\"20\" fill=\"#92400e\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"140\" y1=\"156\" x2=\"140\" y2=\"66\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"114\" cy=\"108\" rx=\"20\" ry=\"9\" fill=\"#22c55e\"/><ellipse cx=\"166\" cy=\"96\" rx=\"20\" ry=\"9\" fill=\"#22c55e\"/><ellipse cx=\"118\" cy=\"78\" rx=\"16\" ry=\"8\" fill=\"#86efac\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/><line x1=\"100\" y1=\"68\" x2=\"136\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Tỉa bớt lá</text><text class=\"en\" x=\"296\" y=\"103\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Prune leaves</text></g><circle cx=\"296\" cy=\"154\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"296\" y=\"162\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"140\" cy=\"172\" rx=\"44\" ry=\"20\" fill=\"#92400e\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"140\" y1=\"156\" x2=\"140\" y2=\"66\" stroke=\"#15803d\" stroke-width=\"5\"/><ellipse cx=\"114\" cy=\"108\" rx=\"20\" ry=\"9\" fill=\"#22c55e\"/><ellipse cx=\"166\" cy=\"96\" rx=\"20\" ry=\"9\" fill=\"#22c55e\"/><ellipse cx=\"118\" cy=\"78\" rx=\"16\" ry=\"8\" fill=\"#86efac\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/><line x1=\"100\" y1=\"68\" x2=\"136\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"84\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#dc2626\">Tỉa bớt lá</text><text class=\"en\" x=\"296\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Prune leaves</text></g><circle cx=\"296\" cy=\"158\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"296\" y=\"166\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Cây con mới bứng bầu đất được tỉa bớt lá dưới tán râm mát kèm dấu hỏi.",
     "en": "Transplanted sapling having some leaves pruned in the shade with a question mark."
    }
   },
   "a-fertiliser": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"128\" width=\"368\" height=\"76\" rx=\"8\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/><path d=\"M54,128 L66,154 L58,176 M310,128 L296,158 L314,180\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"176\" y1=\"128\" x2=\"176\" y2=\"48\" stroke=\"#16a34a\" stroke-width=\"5\"/><ellipse cx=\"154\" cy=\"84\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><ellipse cx=\"198\" cy=\"74\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><circle cx=\"122\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"138\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"222\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"134\" x2=\"157.6\" y2=\"159.9\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><polygon points=\"162,164 155.8,161.9 159.5,157.9\" fill=\"#94a3b8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"80\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">Đất khô</text><text class=\"en\" x=\"80\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">Dry soil</text></g><circle cx=\"316\" cy=\"78\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"316\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"128\" width=\"368\" height=\"76\" rx=\"8\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/><path d=\"M54,128 L66,154 L58,176 M310,128 L296,158 L314,180\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"176\" y1=\"128\" x2=\"176\" y2=\"48\" stroke=\"#16a34a\" stroke-width=\"5\"/><ellipse cx=\"154\" cy=\"84\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><ellipse cx=\"198\" cy=\"74\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><circle cx=\"122\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"138\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"222\" cy=\"122\" r=\"5\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"134\" x2=\"157.6\" y2=\"159.9\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><polygon points=\"162,164 155.8,161.9 159.5,157.9\" fill=\"#94a3b8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"80\" y=\"60\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#b45309\">Đất khô</text><text class=\"en\" x=\"80\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" fill=\"#b45309\">Dry soil</text></g><circle cx=\"316\" cy=\"78\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"316\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Gốc lúa trên đất khô có hạt phân bón nằm trên mặt, mũi tên vào rễ mờ.",
     "en": "Rice plant on dry cracked soil with fertiliser granules on top and a faint arrow into roots."
@@ -877,7 +888,7 @@
  },
  "cards": {
   "path": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"110\" height=\"68\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"145\" y=\"24\" width=\"110\" height=\"68\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"276\" y=\"24\" width=\"110\" height=\"68\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"76\" y=\"128\" width=\"114\" height=\"68\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"214\" y=\"128\" width=\"114\" height=\"68\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><line x1=\"124\" y1=\"58\" x2=\"137\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"144,58 137,62 137,54\" fill=\"#334155\"/><line x1=\"255\" y1=\"58\" x2=\"268\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"275,58 268,62 268,54\" fill=\"#334155\"/><path d=\"M331,92 L331,110 L133,110 L133,122\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"133,128 129,121 137,121\" fill=\"#334155\"/><line x1=\"190\" y1=\"162\" x2=\"206\" y2=\"162\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"213,162 206,166 206,158\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"69\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">1. Đất</text><text class=\"en\" x=\"69\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">1. Soil</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">2. Lông hút</text><text class=\"en\" x=\"200\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">2. Root hair</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"331\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">3. Mạch gỗ</text><text class=\"en\" x=\"331\" y=\"71\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">3. Xylem</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"133\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">4. Gân lá</text><text class=\"en\" x=\"133\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">4. Leaf vein</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"271\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">5. Khí khổng</text><text class=\"en\" x=\"271\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">5. Stomata</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 296\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"296\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"16\" width=\"170\" height=\"70\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"97\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">1. Đất</text><text class=\"en\" x=\"97\" y=\"71\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">1. Soil</text></g><rect x=\"218\" y=\"16\" width=\"170\" height=\"70\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"303\" y=\"46\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">2. Lông hút</text><text class=\"en\" x=\"303\" y=\"71\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">2. Root hair</text></g><rect x=\"218\" y=\"112\" width=\"170\" height=\"70\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"303\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">3. Mạch gỗ</text><text class=\"en\" x=\"303\" y=\"167\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">3. Xylem</text></g><rect x=\"12\" y=\"112\" width=\"170\" height=\"70\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"97\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">4. Gân lá</text><text class=\"en\" x=\"97\" y=\"167\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">4. Leaf vein</text></g><rect x=\"12\" y=\"208\" width=\"170\" height=\"70\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"97\" y=\"238\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">5. Khí khổng</text><text class=\"en\" x=\"97\" y=\"263\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">5. Stomata</text></g><line x1=\"184\" y1=\"51\" x2=\"206\" y2=\"51\" stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"216,51 206,57 206,45\" fill=\"#334155\"/><line x1=\"303\" y1=\"88\" x2=\"303\" y2=\"100\" stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"303,110 297,100 309,100\" fill=\"#334155\"/><line x1=\"216\" y1=\"147\" x2=\"194\" y2=\"147\" stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"184,147 194,141 194,153\" fill=\"#334155\"/><line x1=\"97\" y1=\"184\" x2=\"97\" y2=\"196\" stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"97,206 91,196 103,196\" fill=\"#334155\"/></svg>",
    "alt": {
     "vi": "Sơ đồ dòng nước đi lên: đất, lông hút rễ, mạch gỗ thân, gân lá rồi ra khí khổng.",
     "en": "Upward water path: soil, root hairs, stem xylem, leaf veins, to stomata vapour."
@@ -889,36 +900,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Trưa hè nắng gắt, đứng dưới tán cây mát hơn đứng dưới mái tôn dù cả hai đều che nắng. Hiện tượng nào của lá tạo ra điều này và giúp gì cho cây?",
-   "en": "On a hot summer noon, standing under a leafy tree feels much cooler than under a tin roof, even though both block sunlight. Which leaf process causes this, and how else does it help the plant?"
+   "vi": "Chậu cà chua ngoài nắng bị héo rũ vì quên tưới. Sau khi tưới đủ nước, lá tươi trở lại và quang hợp tăng lên. Con giải thích từng bước, từ rễ lên lá.",
+   "en": "A sunny potted tomato wilts when left unwatered. After watering, its leaves perk up and photosynthesis rises again. Explain it step by step, from roots to leaves."
   },
   "points": [
    {
-    "vi": "Lá cây thoát hơi nước qua khí khổng, hơi nước bay hơi mang theo nhiệt làm mát không khí.",
-    "en": "Leaves transpire water vapour through stomata, carrying heat away and cooling the air."
+    "vi": "Lông hút rễ hút nước từ đất, đưa theo mạch gỗ lên thân và lá.",
+    "en": "Root hairs absorb water from soil and send it up the stem xylem to leaves."
    },
    {
-    "vi": "Thoát hơi nước còn tạo lực hút kéo nước và chất khoáng từ rễ lên lá theo mạch gỗ.",
-    "en": "Transpiration also creates a pulling force that draws water and minerals up through xylem."
+    "vi": "Tế bào lá và tế bào khí khổng trương nước trở lại, giúp lá tươi và khí khổng mở.",
+    "en": "Leaf cells and guard cells swell with water again, firming leaves and opening stomata."
    },
    {
-    "vi": "Nhờ thoát hơi nước, khí khổng mở ra giúp lá lấy CO₂ cho quang hợp và hạ nhiệt bề mặt lá.",
-    "en": "Opening stomata for transpiration also lets CO₂ enter for photosynthesis and cools leaves."
+    "vi": "Khí khổng mở đón CO₂ vào lá cùng với nước sẵn có, nên quang hợp tăng trở lại.",
+    "en": "Open stomata let CO₂ enter alongside fresh water, so photosynthesis rises again."
    }
   ],
   "model": {
-   "vi": "Ngoài việc che nắng, lá cây liên tục thoát hơi nước qua khí khổng nên làm mát bề mặt lá và không khí xung quanh. Quá trình này còn tạo lực hút kéo nước cùng muối khoáng từ rễ lên theo mạch gỗ và giúp khí khổng mở đón CO₂ cho quang hợp.",
-   "en": "Besides shading, leaves transpire water vapour through stomata, cooling the leaf surface and nearby air. Transpiration also creates suction to pull water and minerals up through xylem and lets CO₂ enter for photosynthesis."
+   "vi": "Lông hút rễ hút nước mới tưới rồi đưa theo mạch gỗ lên lá. Các tế bào lá và tế bào khí khổng trương nước trở lại làm lá tươi và khí khổng mở. Nhờ vừa có nước vừa đón được CO₂ qua khí khổng, lá quang hợp mạnh trở lại.",
+   "en": "Root hairs absorb the fresh water and send it up the xylem to the leaves. Leaf cells and guard cells swell with water again, perking up the leaves and opening stomata. With both water and CO₂ entering through stomata, photosynthesis rises again."
   },
   "explain": {
-   "vi": "Thoát hơi nước vừa hạ nhiệt cho lá, vừa tạo lực hút kéo nước lên và hỗ trợ trao đổi khí quang hợp.",
-   "en": "Transpiration cools leaves, pulls water upward, and supports gas exchange for photosynthesis."
+   "vi": "Tưới nước nối liền ba khâu: lông hút đưa nước theo mạch gỗ lên lá, tế bào khí khổng trương nước mở ra, CO₂ vào lá giúp quang hợp hồi phục.",
+   "en": "Watering links three steps: root hairs send water up the xylem, guard cells swell to open stomata, and CO₂ enters so photosynthesis recovers."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"48\" y=\"96\" width=\"16\" height=\"68\" fill=\"#92400e\"/><circle cx=\"76\" cy=\"70\" r=\"38\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"116\" r=\"11\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\"/><rect x=\"108\" y=\"128\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#3b82f6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Dưới tán cây</text><text class=\"en\" x=\"100\" y=\"207\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Under tree</text></g><circle cx=\"354\" cy=\"34\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"370\" y1=\"34\" x2=\"377\" y2=\"34\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"45\" x2=\"370\" y2=\"50\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"354\" y1=\"50\" x2=\"354\" y2=\"57\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"343\" y1=\"45\" x2=\"338\" y2=\"50\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"338\" y1=\"34\" x2=\"331\" y2=\"34\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"343\" y1=\"23\" x2=\"338\" y2=\"18\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"354\" y1=\"18\" x2=\"354\" y2=\"11\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"365\" y1=\"23\" x2=\"370\" y2=\"18\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"228,84 372,84 358,66 242,66\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"242\" y1=\"84\" x2=\"242\" y2=\"164\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"358\" y1=\"84\" x2=\"358\" y2=\"164\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"300\" cy=\"116\" r=\"11\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\"/><rect x=\"290\" y=\"128\" width=\"20\" height=\"34\" rx=\"6\" fill=\"#ef4444\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Dưới mái tôn</text><text class=\"en\" x=\"300\" y=\"207\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Under tin roof</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"224\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"72\" y=\"136\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#c2410c\" stroke=\"#7c2d12\" stroke-width=\"2\"/><line x1=\"100\" y1=\"136\" x2=\"100\" y2=\"84\" stroke=\"#9aa33a\" stroke-width=\"5\"/><ellipse cx=\"76\" cy=\"114\" rx=\"18\" ry=\"8\" fill=\"#bcc24a\" transform=\"rotate(-35 76 114)\"/><ellipse cx=\"124\" cy=\"114\" rx=\"18\" ry=\"8\" fill=\"#bcc24a\" transform=\"rotate(35 124 114)\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"196\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#b45309\">Héo, đất khô</text><text class=\"en\" x=\"100\" y=\"220\" text-anchor=\"middle\" font-size=\"18\" fill=\"#b45309\">Wilted, dry</text></g><rect x=\"272\" y=\"136\" width=\"56\" height=\"30\" rx=\"6\" fill=\"#c2410c\" stroke=\"#7c2d12\" stroke-width=\"2\"/><line x1=\"300\" y1=\"136\" x2=\"300\" y2=\"72\" stroke=\"#16a34a\" stroke-width=\"5\"/><ellipse cx=\"276\" cy=\"94\" rx=\"20\" ry=\"9\" fill=\"#22c55e\" transform=\"rotate(18 276 94)\"/><ellipse cx=\"324\" cy=\"94\" rx=\"20\" ry=\"9\" fill=\"#22c55e\" transform=\"rotate(-18 324 94)\"/><circle cx=\"256\" cy=\"56\" r=\"6\" fill=\"#60a5fa\"/><circle cx=\"272\" cy=\"46\" r=\"5\" fill=\"#60a5fa\"/><circle cx=\"356\" cy=\"52\" r=\"18\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"356\" y=\"60\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"196\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#15803d\">Sau khi tưới</text><text class=\"en\" x=\"300\" y=\"220\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">After watering</text></g></svg>",
    "alt": {
-    "vi": "Trái: người đứng dưới tán cây toả hơi mát; phải: người đứng dưới mái tôn nóng.",
-    "en": "Left: person under a shady tree releasing cool vapour; right: person under a hot metal roof."
+    "vi": "Trái: chậu cà chua héo rũ trên đất khô; phải: sau khi tưới nước lá tươi dựng lên kèm dấu hỏi về cơ chế.",
+    "en": "Left: wilted potted tomato in dry soil; right: after watering leaves perk up with a question mark about the mechanism."
    }
   }
  }
@@ -940,8 +951,8 @@
   "img": "transplanting-trimmed-sapling",
   "h": 225,
   "alt": {
-   "vi": "Đôi tay người làm vườn trồng một cây con đã tỉa thưa lá xuống hố đất trong ngày râm mát.",
-   "en": "A gardener hands planting a young sapling with trimmed sparse leaves into a garden hole on an overcast day."
+   "vi": "Một bàn tay đặt cây con ít lá, còn nguyên bầu đất, lên ụ đất nhỏ.",
+   "en": "A hand setting a sapling with few leaves and its ball of soil on a small mound of earth."
   }
  },
  {
@@ -958,8 +969,8 @@
   "img": "shade-under-schoolyard-tree",
   "h": 225,
   "alt": {
-   "vi": "Hai bạn học sinh nghỉ mát dưới tán cây xanh rộng trong sân trường vào trưa nắng, gần đó có mái tôn.",
-   "en": "Two Vietnamese middle school students resting in the shade of a leafy schoolyard tree at sunny midday near a metal roof."
+   "vi": "Hai bạn học sinh ngồi nghỉ dưới tán cây lớn.",
+   "en": "Two students resting under a large tree."
   }
  },
  {
@@ -967,8 +978,8 @@
   "img": "lush-leafy-vegetable-bed",
   "h": 225,
   "alt": {
-   "vi": "Các luống rau cải và rau muống xanh mướt mọc dày trong vườn nhà Việt Nam đầy nắng.",
-   "en": "Lush rows of green mustard greens and water spinach growing in dark soil beds in a sunny Vietnamese garden."
+   "vi": "Một luống rau ăn lá xanh mướt mọc dày trên đất nâu.",
+   "en": "A bed of lush green leafy vegetables growing close together in brown soil."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

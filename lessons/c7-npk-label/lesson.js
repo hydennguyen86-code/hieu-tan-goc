@@ -9,103 +9,108 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card;
   var INK = '#1e293b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
 
   function r1(v) { return Math.round(v * 10) / 10; }
   function F(x, y, text, color, size, anchor) {
-    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) + '">' + text + '</text>';
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (color || INK) + '">' + text + '</text>';
   }
-  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
+  /* label pair: VI line, EN line at least 18 and 1.15 x the VI size below it (KL.svg.t draws them closer and smaller) */
+  function B(x, y, vi, en, size, color) {
+    var vs = size || 22, two = en !== vi;
+    return '<g class="bi-svg">' + F(x, y, vi, color, vs).replace('<text ', two ? '<text class="vi" ' : '<text ') +
+      (two ? F(x, y + Math.round(vs * 1.15), en, color, Math.max(18, Math.round(vs * 0.8))).replace('<text ', '<text class="en" ') : '') + '</g>';
+  }
   function seg(x1, y1, x2, y2, color, w) {
     return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"/>';
   }
-  function cross(x, y) { return '<path d="M' + x + ',' + y + ' l16,16 M' + (x + 16) + ',' + y + ' l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
+  function cross(x, y) { return '<path d="M' + x + ',' + y + ' l14,14 M' + (x + 14) + ',' + y + ' l-14,14" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
 
   /* Hook figure: Assumed 50 kg bag of NPK 16-16-8 */
   var figHook = card(
-    '<rect x="12" y="12" width="376" height="226" rx="14" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(200, 38, 'Bao phân bón vườn nhà (giả sử)', 'Garden fertiliser bag (assumed)', 18, ORANGE) +
-    '<rect x="76" y="72" width="248" height="146" rx="16" fill="' + FILL.yellow + '" stroke="#d97706" stroke-width="2.5"/>' +
-    F(200, 114, 'NPK 16 - 16 - 8', '#92400e', 24) +
-    B(200, 150, 'Khối lượng bao: 50 kg', 'Bag weight: 50 kg', 18, INK) +
-    B(200, 192, 'N = 16 kg hay 16% bao?', 'Is N 16 kg or 16% of bag?', 18, BLUE), 252);
+    '<rect x="10" y="10" width="380" height="238" rx="14" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
+    B(200, 38, 'Bao phân bón (giả sử)', 'Fertiliser bag (assumed)', 22, ORANGE) +
+    '<rect x="34" y="74" width="332" height="158" rx="16" fill="' + FILL.yellow + '" stroke="#d97706" stroke-width="2.5"/>' +
+    F(200, 114, 'NPK 16 - 16 - 8', '#92400e', 26) +
+    B(200, 146, 'Khối lượng bao: 50 kg', 'Bag weight: 50 kg', 22, INK) +
+    B(200, 200, 'N = 16 kg hay 16% bao?', 'Is N 16 kg or 16%?', 22, BLUE), 258);
 
   /* Why figure 1: Three macronutrient elements N, P, K and their roles */
   var picNPK = card(
-    '<rect x="12" y="12" width="376" height="76" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(200, 38, 'N (Nitrogen): giúp phát triển thân, lá', 'N (Nitrogen): grows stems & leaves', 18, GREEN) +
-    '<rect x="12" y="96" width="376" height="76" rx="12" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(200, 122, 'P (Phosphorus, P₂O₅): giúp rễ, ra hoa', 'P (Phosphorus, P₂O₅): roots & blooms', 18, ORANGE) +
-    '<rect x="12" y="180" width="376" height="76" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 206, 'K (Potassium, K₂O): nuôi quả, củ', 'K (Potassium, K₂O): fruit & tubers', 18, BLUE), 268);
+    '<rect x="10" y="10" width="380" height="78" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    B(200, 40, 'N (Nitrogen): thân, lá', 'N (Nitrogen): stems, leaves', 22, GREEN) +
+    '<rect x="10" y="96" width="380" height="78" rx="12" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
+    B(200, 126, 'P (P₂O₅): rễ và hoa', 'P (P₂O₅): roots, blooms', 22, ORANGE) +
+    '<rect x="10" y="182" width="380" height="78" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(200, 212, 'K (K₂O): quả và củ', 'K (K₂O): fruit, tubers', 22, BLUE), 270);
 
   /* Why figure 2: Mass percentage formula with illustrative example */
   var picPct = card(
-    '<rect x="12" y="12" width="376" height="110" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 40, '3 số NPK là % khối lượng bao', '3 NPK numbers are bag mass %', 18, BLUE) +
-    B(200, 90, 'Số kg chất = (% / 100) × bao', 'Mass (kg) = (% / 100) × bag', 18, INK) +
-    '<rect x="12" y="134" width="376" height="110" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
-    B(200, 162, 'Ví dụ giả sử: bao 20 kg có 15% N', 'Assumed example: 20 kg with 15% N', 18, PURPLE) +
-    B(200, 212, 'Khối lượng N = 15% × 20 = 3 kg', 'Nitrogen = 15% × 20 = 3 kg', 18, INK), 258);
+    '<rect x="10" y="10" width="380" height="124" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(200, 42, '3 số NPK là % cả bao', '3 NPK numbers = bag %', 22, BLUE) +
+    B(200, 98, 'Số kg = (% / 100) × bao', 'Mass = (% / 100) × bag', 22, INK) +
+    '<rect x="10" y="144" width="380" height="124" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
+    B(200, 176, 'Ví dụ: bao 20 kg, 15% N', 'Example: 20 kg, 15% N', 22, PURPLE) +
+    B(200, 232, 'Lượng N = 15% × 20 = 3 kg', 'N mass = 15% × 20 = 3 kg', 22, INK), 278);
 
   /* Connect figure: Element symbols N, P2O5, K2O + NPK 15-5-20 ratio */
   var picConnect = card(
-    '<rect x="12" y="12" width="376" height="206" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 38, 'Nhãn NPK 15-5-20 (giả sử)', 'NPK 15-5-20 label (assumed)', 18, BLUE) +
-    '<rect x="34" y="74" width="96" height="116" rx="10" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2"/>' +
-    F(82, 118, 'N', GREEN, 26) + F(82, 164, '15%', INK, 20) +
-    '<rect x="152" y="74" width="96" height="116" rx="10" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
-    F(200, 118, 'P₂O₅', ORANGE, 24) + F(200, 164, '5%', INK, 20) +
-    '<rect x="270" y="74" width="96" height="116" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
-    F(318, 118, 'K₂O', BLUE, 24) + F(318, 164, '20%', INK, 20), 230);
+    '<rect x="10" y="10" width="380" height="214" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+    B(200, 40, 'Nhãn NPK 15-5-20 (giả sử)', 'NPK 15-5-20 (assumed)', 22, BLUE) +
+    '<rect x="26" y="78" width="104" height="122" rx="10" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2"/>' +
+    F(78, 126, 'N', GREEN, 28) + F(78, 174, '15%', INK, 22) +
+    '<rect x="148" y="78" width="104" height="122" rx="10" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2"/>' +
+    F(200, 126, 'P₂O₅', ORANGE, 26) + F(200, 174, '5%', INK, 22) +
+    '<rect x="270" y="78" width="104" height="122" rx="10" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
+    F(322, 126, 'K₂O', BLUE, 26) + F(322, 174, '20%', INK, 22), 234);
 
   /* Apply figure: Comparing two assumed 50 kg bags: Type A (16-16-8) vs Type B (15-5-20) */
   var figApply = card(
-    '<rect x="12" y="12" width="376" height="226" rx="12" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    '<rect x="12" y="12" width="376" height="58" rx="10" fill="' + FILL.green + '"/>' +
-    B(200, 36, 'So sánh 2 bao phân 50 kg (giả sử)', 'Compare two 50 kg bags (assumed)', 18, GREEN) +
-    seg(12, 70, 388, 70, GREEN, 2) + seg(12, 154, 388, 154, '#cbd5e1', 1.5) +
-    B(200, 96, 'Loại A: NPK 16-16-8 (bao 50 kg)', 'Type A: NPK 16-16-8 (50 kg bag)', 18, ORANGE) +
-    B(200, 180, 'Loại B: NPK 15-5-20 (bao 50 kg)', 'Type B: NPK 15-5-20 (50 kg bag)', 18, BLUE), 252);
+    '<rect x="10" y="10" width="380" height="236" rx="12" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    '<rect x="10" y="10" width="380" height="64" rx="10" fill="' + FILL.green + '"/>' +
+    B(200, 38, 'So 2 bao 50 kg (giả sử)', 'Compare two 50 kg bags', 22, GREEN) +
+    seg(10, 74, 390, 74, GREEN, 2) + seg(10, 160, 390, 160, '#cbd5e1', 1.5) +
+    B(200, 108, 'Loại A: NPK 16-16-8', 'Type A: NPK 16-16-8', 22, ORANGE) +
+    B(200, 194, 'Loại B: NPK 15-5-20', 'Type B: NPK 15-5-20', 22, BLUE), 256);
 
-  /* Summary concept map (480 x 620) */
+  /* Summary concept map (400 x 560) */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="26" y="10" width="428" height="76" rx="18" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="4"/>' +
-      T(240, 42, 'ĐỌC NHÃN PHÂN BÓN NPK & PHẦN TRĂM', 'READING NPK LABELS & PERCENTAGES', { size: 19, weight: 800, fill: '#14532d' });
-    s += cell(10, 100, GREEN) + B(122, 140, '3 nguyên tố chính', '3 key elements', 18, GREEN) +
-      B(122, 196, 'N: thân lá · P: rễ hoa', 'N: leaf · P: root', 18, INK) +
-      B(122, 252, 'K: quả, củ chắc khoẻ', 'K: fruit & tubers', 18, GREEN);
-    s += cell(245, 100, ORANGE) + B(357, 140, 'Quy ước ghi nhãn', 'Label standard', 18, ORANGE) +
-      B(357, 196, '% khối lượng bao', 'Mass % of bag', 18, INK) +
-      B(357, 252, 'Ghi N – P₂O₅ – K₂O', 'Listed N–P₂O₅–K₂O', 18, ORANGE);
-    s += cell(10, 322, BLUE) + B(122, 362, 'Tính khối lượng kg', 'Mass in kg', 18, BLUE) +
-      B(122, 418, 'Lấy % × khối lượng', 'Multiply % × mass', 18, INK) +
-      B(122, 474, 'Đổi tỉ lệ hai chất', 'Compare ratios', 18, BLUE);
-    s += cell(245, 322, PURPLE) + B(357, 362, 'Bón đúng liều lượng', 'Safe dosing', 18, PURPLE) +
-      B(357, 418, 'Chọn theo giai đoạn', 'Match growth stage', 18, GREEN) +
-      B(357, 474, 'Bón thừa hại đất, nước', 'Overuse harms soil', 18, RED);
-    s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(38, 569) + B(258, 572, '16-16-8 là %, KHÔNG phải 16 kg N!', '16-16-8 is %, NOT 16 kg of N!', 18, RED);
+    var s = '<svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="560" rx="16" fill="#f8fafc"/>';
+    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="184" height="186" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
+    s += '<rect x="12" y="10" width="376" height="68" rx="16" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3.5"/>' +
+      B(200, 40, 'ĐỌC NHÃN PHÂN BÓN NPK', 'READING NPK LABELS', 22, '#14532d');
+    s += cell(10, 90, GREEN) + B(102, 126, '3 nguyên tố', '3 elements', 22, GREEN) +
+      B(102, 180, 'N: lá · P: rễ', 'N: leaf, P: root', 22, INK) +
+      B(102, 234, 'K: quả và củ', 'K: fruit, tubers', 22, GREEN);
+    s += cell(206, 90, ORANGE) + B(298, 126, 'Quy ước nhãn', 'Label rule', 22, ORANGE) +
+      B(298, 180, '% cả bao phân', 'Bag mass %', 22, INK) +
+      B(298, 234, 'N–P₂O₅–K₂O', 'N–P₂O₅–K₂O', 22, ORANGE);
+    s += cell(10, 288, BLUE) + B(102, 324, 'Tính số kg', 'Find mass', 22, BLUE) +
+      B(102, 378, '% × nặng bao', '% × bag kg', 22, INK) +
+      B(102, 432, 'Đổi kg rồi so', 'Compare in kg', 22, BLUE);
+    s += cell(206, 288, PURPLE) + B(298, 324, 'Bón an toàn', 'Safe dosing', 22, PURPLE) +
+      B(298, 378, 'Đúng giai đoạn', 'Match stage', 22, GREEN) +
+      B(298, 432, 'Bón thừa hại', 'Excess harms', 22, RED);
+    s += '<rect x="10" y="486" width="380" height="64" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
+      cross(22, 511) + B(216, 514, '16-16-8 là %, không là kg!', '16-16-8 is %, not kg!', 22, RED);
     return s + '</svg>';
   })();
 
   /* Key point cards */
-  var kpElem = card(B(200, 64, 'N (đạm), P (lân), K (kali)', 'N (nitrogen), P (phosphorus), K', 18, GREEN) +
-    B(200, 134, 'Lá – rễ hoa – quả củ cần cả ba', 'Leaves, roots, and fruit need all 3', 18, INK), 210);
-  var kpLabel = card(B(200, 64, '3 số NPK là % khối lượng bao', '3 NPK numbers are bag mass %', 18, ORANGE) +
-    B(200, 134, 'N, P₂O₅ và K₂O (P, K ghi quy đổi)', 'N, P₂O₅, K₂O (P, K as equivalents)', 18, INK), 210);
-  var kpCalc = card(B(200, 64, 'Khối lượng chất = % × khối lượng bao', 'Nutrient kg = % × bag mass', 18, BLUE) +
-    B(200, 134, 'Đổi ra kg rồi mới so hai bao', 'Convert to kg before comparing bags', 18, INK), 210);
-  var kpSafe = card(B(200, 64, 'Bón thừa dễ cháy rễ, ô nhiễm nước', 'Excess burns roots, pollutes water', 18, RED) +
-    B(200, 134, 'Chọn đúng tỉ lệ cho từng giai đoạn', 'Match NPK ratio to crop stage', 18, INK), 210);
+  var kpElem = card(B(200, 66, 'N (đạm), P (lân), K (kali)', 'N, P, and K nutrients', 22, GREEN) +
+    B(200, 140, 'Cây cần đủ cả ba', 'Plants need all three', 22, INK), 214);
+  var kpLabel = card(B(200, 66, '3 số NPK là % cả bao phân', '3 NPK numbers = bag %', 22, ORANGE) +
+    B(200, 140, 'Ghi theo N, P₂O₅, K₂O', 'Listed as N, P₂O₅, K₂O', 22, INK), 214);
+  var kpCalc = card(B(200, 66, 'Số kg = % × nặng bao', 'Nutrient kg = % × bag', 22, BLUE) +
+    B(200, 140, 'Đổi ra kg rồi mới so bao', 'Convert to kg to compare', 22, INK), 214);
+  var kpSafe = card(B(200, 66, 'Bón thừa hại rễ và nước', 'Excess harms roots, water', 22, RED) +
+    B(200, 140, 'Đeo găng, đọc nhãn kĩ', 'Wear gloves, read label', 22, INK), 214);
 
   KL.registerLesson({
     id: 'c7-npk-label',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
       vi: 'Bao phân bón ghi NPK 16-16-8 nặng 50 kg: chữ N, P, K là nguyên tố gì và chứa bao nhiêu kg mỗi chất?',
@@ -148,14 +153,14 @@
         },
         prompt: { vi: 'Theo con, nhận xét của Minh đúng hay sai?', en: 'Is Minh’s statement right or wrong?' },
         options: [
-          { text: { vi: 'Sai, 16 là 16% khối lượng bao, nên chỉ có 8 kg N', en: 'Wrong, 16 means 16% of bag mass, so only 8 kg N' } },
-          { text: { vi: 'Đúng, số 16 đầu tiên chính là 16 kg đạm N', en: 'Right, the first 16 directly means 16 kg N' } },
-          { text: { vi: 'Sai, 16 là số kg cả ba chất N, P, K cộng lại', en: 'Wrong, 16 is the combined kg of N, P, and K' } }
+          { text: { vi: 'Sai, 16 nghĩa là 16% khối lượng của bao', en: 'Wrong, 16 means 16% of the whole bag mass' } },
+          { text: { vi: 'Đúng, con số 16 đầu tiên chính là 16 kg N', en: 'Right, the first 16 directly means 16 kg N' } },
+          { text: { vi: 'Sai, 16 là tổng số kg cả ba chất N, P, K', en: 'Wrong, 16 is the combined kg of N, P and K' } }
         ],
         answer: 0,
         reveal: {
-          vi: '**Sai!** Ba số `16-16-8` là **phần trăm khối lượng**, không phải số kg. Trong bao 50 kg, lượng đạm N là `16% × 50 = 8 kg` (chỉ khi là 100 kg phân mới có 16 kg N).',
-          en: '**Wrong!** The numbers `16-16-8` are **mass percentages**, not kilograms. In a 50 kg bag, nitrogen is `16% × 50 = 8 kg` (only 100 kg would hold 16 kg N).'
+          vi: '**Sai!** Ba số `16-16-8` là **phần trăm khối lượng**, không phải số kg. Chỉ khi có 100 kg phân mới có 16 kg N. Bao 50 kg có bao nhiêu kg N, con sẽ tự tính ở bước Khám phá.',
+          en: '**Wrong!** The numbers `16-16-8` are **mass percentages**, not kilograms. Only 100 kg of fertiliser would hold 16 kg of N. You will work out the kg of N in the 50 kg bag in the Explore step.'
         }
       },
 
@@ -186,45 +191,45 @@
               text: { vi: 'Lấy **% × khối lượng bao** để tính ra số kg từng chất.', en: 'Multiply **% × bag mass** to find kg of each nutrient.' } }
           ] },
           { type: 'check', question: { id: 'c7npk-c1', type: 'mcq',
-            prompt: { vi: 'Trên bao phân bón ở Việt Nam ghi "NPK 16-16-8". Con số 16 thứ hai biểu thị phần trăm khối lượng của chất nào?', en: 'A Vietnamese fertiliser bag reads "NPK 16-16-8". What does the second 16 represent as a mass percentage?' },
+            prompt: { vi: 'Một bao phân bón ghi nhãn "46-0-0". Cách đọc nào đúng?', en: 'A fertiliser bag is labelled "46-0-0". Which reading is correct?' },
             options: [
-              { text: { vi: 'Lân hữu hiệu quy đổi theo P₂O₅', en: 'Available phosphorus expressed as P₂O₅' }, correct: true, feedback: { vi: 'Chính xác! Theo quy chuẩn ghi nhãn, chỉ số thứ hai là % P₂O₅ quy đổi (không phải % nguyên tố P nguyên chất).', en: 'Exact! By labelling standard, the second number is the % of P₂O₅ equivalent (not elemental P).' } },
-              { text: { vi: 'Nguyên tố phosphorus (P) nguyên chất', en: 'Pure elemental phosphorus (P) atoms' }, feedback: { vi: 'Nhãn không ghi theo P nguyên chất mà quy đổi theo P₂O₅ (chỉ số thứ hai).', en: 'Labels report phosphorus as P₂O₅ rather than pure elemental P.' } },
-              { text: { vi: 'Đạm tổng số (N) có trong bao phân', en: 'Total nitrogen (N) inside the bag' }, feedback: { vi: 'Đạm tổng số (N) là con số đầu tiên, không phải con số thứ hai.', en: 'Nitrogen (N) is the first number, not the second.' } },
-              { text: { vi: 'Kali hữu hiệu quy đổi theo K₂O', en: 'Available potassium expressed as K₂O' }, feedback: { vi: 'Kali hữu hiệu (K₂O) là con số thứ ba (8%), không phải số thứ hai.', en: 'Potassium (K₂O) is the third number (8%), not the second.' } }
+              { text: { vi: '46% là đạm, không có lân và kali', en: '46% is nitrogen, with no P or K' }, correct: true, feedback: { vi: 'Đúng. Số đầu là % N, hai số 0 nghĩa là không có P₂O₅ và K₂O.', en: 'Right. The first number is % N; the two zeros mean no P₂O₅ and no K₂O.' } },
+              { text: { vi: '46 kg là đạm, không có lân và kali', en: '46 kg is nitrogen, with no P or K' }, feedback: { vi: 'Số trên nhãn là phần trăm. Số kg còn tuỳ bao nặng bao nhiêu.', en: 'Label numbers are percentages. The kg depend on the bag’s mass.' } },
+              { text: { vi: '46% là lân, không có đạm và kali', en: '46% is phosphorus, with no N or K' }, feedback: { vi: 'Lân (P₂O₅) là số thứ hai, ở đây bằng 0.', en: 'Phosphorus (P₂O₅) is the second number, which is 0 here.' } },
+              { text: { vi: '46% là kali, không có đạm và lân', en: '46% is potassium, with no N or P' }, feedback: { vi: 'Kali (K₂O) là số thứ ba, ở đây bằng 0.', en: 'Potassium (K₂O) is the third number, which is 0 here.' } }
             ],
-            explain: { vi: 'Thứ tự trên nhãn NPK là N – P₂O₅ – K₂O, nên số thứ hai biểu thị % khối lượng P₂O₅.', en: 'The NPK order is N – P₂O₅ – K₂O, so the second number is mass % of P₂O₅.' } } },
+            explain: { vi: 'Đây là phân urê, chỉ bổ sung đạm. Cây cần thêm lân hay kali thì phải dùng loại khác.', en: 'This is urea, which only adds nitrogen. A crop that also needs P or K needs another fertiliser.' } } },
           { type: 'callout', kind: 'tip', text: {
-            vi: '**Lưu ý bảo vệ môi trường:** Đọc kĩ liều bón ghi trên bao; phân rơi vãi bị nước mưa rửa trôi xuống ao hồ.',
-            en: '**Environmental note:** Read the dose printed on the bag; spilt fertiliser is washed by rain into ponds and lakes.'
+            vi: '**An toàn:** Đeo găng tay khi chạm bao phân, rửa tay bằng xà phòng sau đó, để xa thức ăn và nước uống; học sinh không tự pha hay rải phân một mình.',
+            en: '**Safety:** Wear gloves when touching fertiliser bags, wash hands with soap afterwards, keep away from food and water, and do not mix or spread alone.'
           } },
           { type: 'check', question: { id: 'c7npk-c2', type: 'mcq',
-            prompt: { vi: 'Bao NPK 16-16-8 có tổng ba chỉ số bằng 40%. Chỉ dựa vào ba số này, nhận xét nào đúng?', en: 'NPK 16-16-8 totals 40% across its three numbers. Using only these three numbers, which statement is right?' },
+            prompt: { vi: 'Bao NPK 10-20-10 (giả sử) có 20% là P₂O₅. Tính riêng nguyên tố P thì chiếm bao nhiêu phần trăm khối lượng bao?', en: 'An assumed NPK 10-20-10 bag is 20% P₂O₅. Counting only the element P, what share of the bag mass is it?' },
             options: [
-              { text: { vi: 'Không đủ thông tin để biết 60% còn lại gồm gì', en: 'Not enough information to tell what the other 60% is' }, correct: true, feedback: { vi: 'Đúng! 16-16-8 chỉ cho biết 16% N, 16% P₂O₅ quy đổi và 8% K₂O quy đổi. Chỉ từ ba số này không biết được thành phần cụ thể của phần còn lại.', en: 'Right! 16-16-8 only gives 16% N, 16% P₂O₅ equivalent and 8% K₂O equivalent. These three numbers alone cannot tell what the rest is made of.' } },
-              { text: { vi: '60% còn lại chắc chắn là chất độn vô ích', en: 'The other 60% is surely useless filler' }, feedback: { vi: 'Ba số không nói gì về phần còn lại, nên không thể khẳng định đó là chất gì.', en: 'The three numbers say nothing about the rest, so you cannot claim what it is.' } },
-              { text: { vi: 'Bao bị cân thiếu 60% so với khối lượng ghi', en: 'The bag is 60% short of its stated weight' }, feedback: { vi: 'Ba số là % của khối lượng cả bao; tổng 40% không cho biết bao bị cân thiếu.', en: 'The numbers are % of the whole bag mass; a 40% total does not show the bag is short.' } },
-              { text: { vi: 'Số 16 thứ hai là % nguyên tố P nguyên chất', en: 'The second 16 is the % of pure elemental P' }, feedback: { vi: 'Số thứ hai là % P₂O₅ quy đổi, không phải % P nguyên chất; số thứ ba cũng là % K₂O quy đổi.', en: 'The second number is % P₂O₅ equivalent, not pure P; the third is likewise % K₂O equivalent.' } }
+              { text: { vi: 'Ít hơn 20%, vì P₂O₅ có cả oxygen', en: 'Under 20%, as P₂O₅ also has oxygen' }, correct: true, feedback: { vi: 'Đúng. 20% là cho cả P lẫn O, nên riêng P phải ít hơn.', en: 'Right. The 20% covers both P and O, so P alone is less.' } },
+              { text: { vi: 'Đúng 20%, vì P₂O₅ chỉ là tên của P', en: 'Exactly 20%, as P₂O₅ is a name for P' }, feedback: { vi: 'P₂O₅ là công thức có hai nguyên tố, không phải tên riêng của P.', en: 'P₂O₅ is a formula with two elements, not another name for P.' } },
+              { text: { vi: 'Nhiều hơn 20%, vì P₂O₅ có hai P', en: 'Over 20%, as P₂O₅ has two P atoms' }, feedback: { vi: 'Hai nguyên tử P vẫn chỉ là một phần của P₂O₅.', en: 'Two P atoms are still only part of P₂O₅.' } },
+              { text: { vi: 'Bằng 0%, vì trong P₂O₅ không có P', en: 'It is 0%, as there is no P in P₂O₅' }, feedback: { vi: 'Kí hiệu P có trong công thức, nên bao có phosphorus.', en: 'The symbol P is in the formula, so the bag has phosphorus.' } }
             ],
-            explain: { vi: 'Ba số 16-16-8 là % N, % P₂O₅ quy đổi và % K₂O quy đổi theo khối lượng bao. Chúng không cho biết phần còn lại gồm chất gì, cũng không cho thấy bao bị thiếu.', en: 'The numbers 16-16-8 are % N, % P₂O₅ equivalent and % K₂O equivalent by bag mass. They do not tell what the rest is, nor show that the bag is short.' } } }
+            explain: { vi: '20% P₂O₅ quy đổi ứng với khoảng 8,7% nguyên tố P. Số K₂O quy đổi cũng gồm cả oxygen như vậy.', en: '20% P₂O₅ equivalent is about 8.7% elemental P. The K₂O equivalent figure includes oxygen in the same way.' } } }
         ]
       },
 
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: 3 nguyên tố N–P–K, quy ước ghi nhãn % N–P2O5–K2O, cách tính kg theo %, bón đúng liều bảo vệ môi trường.', en: 'Four-box map: N–P–K elements, % N–P2O5–K2O label convention, kg calculation, and safe dosing.' },
+          alt: { vi: 'Sơ đồ 4 ô: 3 nguyên tố N–P–K, quy ước ghi nhãn % N–P2O5–K2O, cách tính kg theo %, bón an toàn đúng liều.', en: 'Four-box map: N–P–K elements, % N–P2O5–K2O label convention, kg calculation, and safe dosing.' },
           caption: { vi: 'Tóm tắt cách đọc nhãn NPK và tính toán khối lượng chất dinh dưỡng.', en: 'Summary of reading NPK labels and calculating nutrient masses.' }
         },
         keyPoints: [
-          { svg: kpElem, alt: { vi: 'N (đạm), P (lân), K (kali).', en: 'N (nitrogen), P (phosphorus), K (potassium).' },
+          { svg: kpElem, alt: { vi: 'N (đạm), P (lân), K (kali): cây cần đủ cả ba.', en: 'N, P and K nutrients: plants need all three.' },
             text: { vi: 'N giúp thân lá, P giúp rễ hoa, K giúp nuôi quả củ.', en: 'N supports leaves, P aids roots/flowers, K nourishes fruit/tubers.' } },
           { svg: kpLabel, alt: { vi: '3 số NPK là % khối lượng N–P2O5–K2O.', en: '3 NPK numbers are mass % of N–P2O5–K2O.' },
             text: { vi: 'Ba chỉ số NPK là phần trăm khối lượng N, P₂O₅, K₂O.', en: 'The three NPK numbers give mass % of N, P₂O₅, K₂O.' } },
           { svg: kpCalc, alt: { vi: 'Khối lượng chất = % × khối lượng bao.', en: 'Nutrient mass = % × bag mass.' },
             text: { vi: 'Lấy phần trăm nhân khối lượng bao để tìm số kg chất.', en: 'Multiply % by bag mass to find kg of each nutrient.' } },
-          { svg: kpSafe, alt: { vi: 'Bón thừa hại đất và nước.', en: 'Over-fertilising harms soil and water.' },
-            text: { vi: 'Bón đúng liều để tránh cháy rễ và ô nhiễm nước.', en: 'Dose properly to avoid root burn and water pollution.' } }
+          { svg: kpSafe, alt: { vi: 'Bón đúng liều, đeo găng tay và đọc nhãn kĩ.', en: 'Dose safely, wear gloves, and read the label.' },
+            text: { vi: 'Đeo găng tay, bón đúng liều để tránh cháy rễ và ô nhiễm nước.', en: 'Wear gloves and dose properly to avoid root burn and water pollution.' } }
         ],
         links: [
           { lesson: 'c7-elements', note: { vi: 'Bài Nguyên tố hoá học ôn lại kí hiệu hoá học của Nitrogen (N), Phosphorus (P) và Potassium (K).', en: 'Chemical elements reviews the symbols for Nitrogen (N), Phosphorus (P), and Potassium (K).' } },
@@ -239,54 +244,54 @@
               svg: picConnect,
               alt: { vi: 'Nhãn NPK 15-5-20 (giả sử): N 15%, P₂O₅ 5%, K₂O 20%.', en: 'Assumed NPK 15-5-20 label: N 15%, P₂O₅ 5%, K₂O 20%.' }
             },
-            prompt: { vi: 'Nhìn nhãn nối bài Nguyên tố và Tỉ lệ thức (giả sử). K là kí hiệu của nguyên tố nào, và tỉ số phần trăm N : K₂O rút gọn bằng bao nhiêu?', en: 'Look at the linked label (assumed). Which element has symbol K, and what is the simplified ratio of N : K₂O?' },
+            prompt: { vi: 'Trên nhãn NPK 15-5-20 (giả sử), K là nguyên tố nào và tỉ số N : K₂O rút gọn là bao nhiêu?', en: 'On an NPK 15-5-20 label (assumed), which element is K, and what is the simplified ratio N : K₂O?' },
             options: [
               { text: { vi: 'Potassium và tỉ số 3 : 4', en: 'Potassium and ratio 3 : 4' }, correct: true, feedback: { vi: 'Chuẩn! K là Potassium (Kali), và 15 : 20 rút gọn cùng chia 5 được 3 : 4.', en: 'Spot on! K is Potassium, and 15 : 20 simplifies by 5 to 3 : 4.' } },
               { text: { vi: 'Potassium và tỉ số 4 : 3', en: 'Potassium and ratio 4 : 3' }, feedback: { vi: 'Nguyên tố Potassium đúng, nhưng N là 15% đứng trước K₂O 20% nên phải là 3 : 4.', en: 'Potassium is right, but N (15%) comes before K₂O (20%), giving 3 : 4.' } },
               { text: { vi: 'Phosphorus và tỉ số 3 : 4', en: 'Phosphorus and ratio 3 : 4' }, feedback: { vi: 'Tỉ số 3 : 4 đúng, nhưng Phosphorus kí hiệu là P; K là Potassium.', en: 'Ratio 3 : 4 is right, but Phosphorus is P; K is Potassium.' } },
-              { text: { vi: 'Krypton và tỉ số 1 : 4', en: 'Krypton and ratio 1 : 4' }, feedback: { vi: 'Krypton kí hiệu là Kr (khí hiếm), còn 1 : 4 là tỉ số P₂O₅ : K₂O (5 : 20).', en: 'Krypton is Kr (a noble gas), and 1 : 4 is P₂O₅ : K₂O (5 : 20).' } }
+              { text: { vi: 'Phosphorus và tỉ số 4 : 3', en: 'Phosphorus and ratio 4 : 3' }, feedback: { vi: 'Phosphorus kí hiệu là P. Tỉ số N : K₂O phải viết số của N trước.', en: 'Phosphorus has the symbol P. In N : K₂O, the N number comes first.' } }
             ],
             explain: { vi: 'K là kí hiệu của Potassium (Kali); tỉ số N : K₂O = 15 : 20 = 3 : 4.', en: 'K is Potassium; the N : K₂O ratio is 15 : 20 = 3 : 4.' } },
 
           { id: 'c7npk-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một bao phân NPK 20-20-15 nặng 45 kg (giả sử). Khối lượng đạm (N) trong bao đó là bao nhiêu kg?', en: 'An assumed 45 kg bag is labelled NPK 20-20-15. How many kg of nitrogen (N) does it contain?' },
+            prompt: { vi: 'Vườn rau cần 8 kg đạm (N) để bón lót (giả sử). Một bao NPK 20-20-15 nặng 45 kg có bao nhiêu kg đạm, để biết một bao đã đủ chưa?', en: 'A vegetable plot needs 8 kg of nitrogen (N) before planting (assumed). How many kg of N does one 45 kg bag of NPK 20-20-15 hold, to see if one bag is enough?' },
             answer: 9, tolerance: 0, unit: { vi: 'kg', en: 'kg' },
             commonErrors: [
-              { value: 20, feedback: { vi: '20 là 20% khối lượng bao, không phải 20 kg; tính 20% × 45 kg.', en: '20 means 20% of bag mass, not 20 kg; compute 20% × 45 kg.' } },
-              { value: 90, feedback: { vi: 'Con quên chia cho 100 khi tính phần trăm: 45 × 20 / 100 = 9 kg.', en: 'Remember to divide by 100 for percent: 45 × 20 / 100 = 9 kg.' } }
+              { value: 20, feedback: { vi: '20 là phần trăm, không phải kg. Con lấy phần trăm đó của khối lượng bao.', en: '20 is a percentage, not kg. Take that percentage of the bag mass.' } },
+              { value: 90, feedback: { vi: 'Con quên chia cho 100 khi tính phần trăm.', en: 'You forgot to divide by 100 for the percentage.' } }
             ],
-            wrongFeedback: { vi: 'Tính 20% của 45 kg bằng cách lấy 45 × 20 : 100.', en: 'Find 20% of 45 kg using 45 × 20 / 100.' },
-            explain: { vi: '45 × 20% = 45 × 20 / 100 = 9 (kg).', en: '45 × 20% = 45 × 20 / 100 = 9 kg.' } },
+            wrongFeedback: { vi: 'Tìm số nào trên nhãn là % N, rồi lấy phần trăm đó của khối lượng bao.', en: 'Find which label number is % N, then take that percentage of the bag mass.' },
+            explain: { vi: '45 × 20% = 45 × 20 / 100 = 9 (kg) đạm N, nhiều hơn mức cần 8 kg nên 1 bao là đủ cho đợt bón.', en: '45 × 20% = 45 × 20 / 100 = 9 kg of N, exceeding the 8 kg target so one bag is enough.' } },
 
           { id: 'c7npk-p3', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Nam cộng ba số trên bao NPK 16-16-8: 16 + 16 + 8 = 40%. Nam nói: "Bao này thiếu 60%, và mình biết 60% đó gồm gì." Chỉ từ ba số này, có kết luận được bao thiếu 60% hay biết 60% đó gồm gì không?', en: 'Nam adds the numbers on NPK 16-16-8: 16 + 16 + 8 = 40%. Nam says: "This bag is missing 60%, and I know what that 60% is." From these three numbers alone, can you conclude the bag is missing 60%, or know what that 60% is?' },
+            prompt: { vi: 'Nam cộng ba số trên nhãn 16-16-8 được 40%, rồi nói: “Bao này bị thiếu 60%.” Nam sai ở đâu?', en: 'Nam adds the three numbers on a 16-16-8 label, gets 40% and says: “This bag is missing 60%.” Where is Nam wrong?' },
             options: [
-              { text: { vi: 'Không, ba số này không đủ thông tin', en: 'No, these three numbers are not enough information' }, correct: true, feedback: { vi: 'Chính xác! 16-16-8 chỉ cho biết % N, % P₂O₅ quy đổi và % K₂O quy đổi. Tổng 40% không cho thấy bao bị thiếu, và ba số không nói phần còn lại gồm gì.', en: 'Exact! 16-16-8 only gives % N, % P₂O₅ equivalent and % K₂O equivalent. A 40% total does not show the bag is short, and the numbers do not say what the rest is.' } },
-              { text: { vi: 'Có, bao chắc chắn thiếu 60% khối lượng', en: 'Yes, the bag is surely missing 60% of its mass' }, feedback: { vi: 'Ba số là % của khối lượng cả bao; tổng 40% không cho biết bao bị thiếu.', en: 'The numbers are % of the whole bag mass; a 40% total does not show anything is missing.' } },
-              { text: { vi: 'Có, phần 60% chắc chắn là nước', en: 'Yes, the 60% is surely water' }, feedback: { vi: 'Ba số không nói gì về nước hay chất nào khác, nên không thể khẳng định như vậy.', en: 'The numbers say nothing about water or any other substance, so you cannot claim that.' } },
-              { text: { vi: 'Nam cộng sai, 16 + 16 + 8 phải bằng 100%', en: 'Nam added wrong; 16 + 16 + 8 makes 100%' }, feedback: { vi: 'Phép cộng đúng là 40; lỗi của Nam là kết luận vượt quá điều ba số cho biết.', en: 'The sum really is 40; Nam’s mistake is concluding more than the three numbers tell.' } }
+              { text: { vi: 'Ba số không đủ thông tin về phần còn lại', en: 'The numbers say too little about the rest' }, correct: true, feedback: { vi: 'Đúng. Nhãn chỉ nêu % N, P₂O₅ và K₂O, nên chưa thể nói bao thiếu gì.', en: 'Right. The label only gives % N, P₂O₅ and K₂O, so nothing shows that the bag is short.' } },
+              { text: { vi: 'Ba số là kg nên bao thiếu tới 60 kg phân', en: 'The numbers are kg, so 60 kg is missing' }, feedback: { vi: 'Ba số là phần trăm khối lượng, không phải kg.', en: 'The numbers are mass percentages, not kg.' } },
+              { text: { vi: 'Nam cộng sai, ba số phải có tổng là 100%', en: 'Nam added wrong; the total must be 100%' }, feedback: { vi: '16 + 16 + 8 đúng bằng 40, và không có quy định tổng phải là 100%.', en: '16 + 16 + 8 is 40, and no rule says the total must be 100%.' } },
+              { text: { vi: 'Phần còn lại là đạm mà nhãn quên không ghi', en: 'The rest is nitrogen the label left out' }, feedback: { vi: 'Toàn bộ đạm đã nằm trong số đầu tiên.', en: 'All the nitrogen is already in the first number.' } }
             ],
-            explain: { vi: 'Ba số trên nhãn chỉ cho % N, % P₂O₅ quy đổi và % K₂O quy đổi. Chỉ từ chúng không kết luận được bao thiếu 60%, cũng không biết 60% đó gồm gì: không đủ thông tin.', en: 'The label numbers only give % N, % P₂O₅ equivalent and % K₂O equivalent. From them alone you cannot conclude the bag is missing 60% or know what that 60% is: not enough information.' } },
+            explain: { vi: 'Chỉ từ ba số thì không đủ thông tin để biết phần còn lại gồm gì hay bao có thiếu không.', en: 'From the three numbers alone, there is not enough information to know what the rest is or whether the bag is short.' } },
 
           { id: 'c7npk-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Để bón đủ 6 kg đạm (N) cho vườn rau (giả sử) bằng loại NPK 15-5-20 (chứa 15% N), cần dùng bao nhiêu kg phân bón loại này?', en: 'To supply 6 kg of nitrogen (N) to a garden (assumed) using NPK 15-5-20 (15% N), how many kg of this fertiliser are needed?' },
+            prompt: { vi: 'Cả ruộng cải cần đúng 6 kg đạm (N) (giả sử). Bác Lan dùng phân NPK 15-5-20, chứa 15% N. Bác cần cân ra bao nhiêu kg phân này?', en: 'A whole field of mustard greens needs exactly 6 kg of nitrogen (N) (assumed). Ms Lan uses NPK 15-5-20, which is 15% N. How many kg of this fertiliser must she weigh out?' },
             answer: 40, tolerance: 0, unit: { vi: 'kg', en: 'kg' },
             commonErrors: [
-              { value: 0.9, feedback: { vi: '6 × 15% = 0,9 là tìm 15% của 6 kg; ở đây 6 kg chiếm 15% tổng lượng phân nên lấy 6 : 0,15.', en: '6 × 15% = 0.9 finds 15% of 6 kg; here 6 kg is 15% of the total, so compute 6 / 0.15.' } },
-              { value: 90, feedback: { vi: '6 × 15 = 90 là nhân ngược; vì 15% lượng phân bằng 6 kg nên tính 6 × 100 : 15 = 40 kg.', en: '6 × 15 = 90 multiplies instead of dividing; since 15% equals 6 kg, compute 6 × 100 / 15 = 40 kg.' } }
+              { value: 0.9, feedback: { vi: 'Con đã tìm 15% của 6 kg. Ở đây 6 kg mới là 15% lượng phân, nên lượng phân phải lớn hơn 6 kg.', en: 'You found 15% of 6 kg. Here 6 kg is only 15% of the fertiliser, so the fertiliser must weigh more than 6 kg.' } },
+              { value: 90, feedback: { vi: 'Con nhân 6 với 15. Ở đây 6 kg mới là 15% lượng phân, nên cần tìm cả lượng phân.', en: 'You multiplied 6 by 15. Here 6 kg is only 15% of the fertiliser, so find the whole amount.' } }
             ],
-            wrongFeedback: { vi: 'Vì 15% khối lượng phân là 6 kg, tính tổng khối lượng phân bằng 6 × 100 : 15.', en: 'Since 15% of the fertiliser mass is 6 kg, compute 6 × 100 / 15.' },
-            explain: { vi: 'Khối lượng phân cần dùng = 6 : 15% = 6 × 100 / 15 = 40 (kg).', en: 'Required fertiliser = 6 / 15% = 6 × 100 / 15 = 40 kg.' } },
+            wrongFeedback: { vi: '6 kg đạm là 15% lượng phân. Con tìm xem 1% là bao nhiêu kg, rồi tìm 100%.', en: '6 kg of N is 15% of the fertiliser. Find how many kg 1% is, then find 100%.' },
+            explain: { vi: 'Khối lượng phân cần dùng = 6 : 15% = 6 × 100 / 15 = 40 (kg) để vừa đủ 6 kg đạm N.', en: 'Required fertiliser = 6 / 15% = 6 × 100 / 15 = 40 kg to supply exactly 6 kg of N.' } },
 
           { id: 'c7npk-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu bón gấp đôi lượng phân NPK khuyến cáo với mong muốn cây lớn nhanh gấp đôi, điều gì dễ xảy ra nhất?', en: 'If a grower applies twice the recommended NPK dose hoping plants grow twice as fast, what is most likely to happen?' },
+            prompt: { vi: 'Lỡ bón gấp đôi liều cho chậu rau, hôm sau lá héo dù đất vẫn ẩm. Nên nhờ người lớn làm gì trước tiên?', en: 'A potted vegetable got twice the dose by mistake and wilts next day although the soil is moist. What should you ask an adult to do first?' },
             options: [
-              { text: { vi: 'Cây dễ cháy rễ, phân dư làm ô nhiễm đất nước', en: 'Roots can burn and runoff pollutes soil and water' }, correct: true, feedback: { vi: 'Đúng! Nồng độ muối khoáng quá cao làm cây héo/cháy rễ, còn phần dư rửa trôi gây ô nhiễm ao hồ.', en: 'Right! Excess mineral salts damage roots, while runoff pollutes streams and ponds.' } },
-              { text: { vi: 'Cây chắc chắn cao và cho quả gấp đôi ngay', en: 'Plants are guaranteed to grow twice as fast' }, feedback: { vi: 'Cây chỉ hấp thụ được một lượng dinh dưỡng nhất định; bón vượt ngưỡng sẽ gây hại cho cây.', en: 'Plants absorb only what they need; excess fertiliser harms rather than doubles growth.' } },
-              { text: { vi: 'Phân dư tự bay hơi hết không ảnh hưởng gì', en: 'Extra fertiliser harmlessly evaporates away' }, feedback: { vi: 'Phân dư không biến mất vô hại mà tồn đọng làm chai đất hoặc rửa trôi ra nguồn nước.', en: 'Excess fertiliser degrades soil or leaches into groundwater and rivers.' } },
-              { text: { vi: 'Chỉ số N, P, K trên nhãn tự động giảm một nửa', en: 'The NPK percentages on the label drop in half' }, feedback: { vi: 'Hàm lượng phần trăm của phân không đổi; chính lượng muối khoáng đưa vào đất bị quá tải.', en: 'The fertiliser percentage stays the same; the soil receives an overload.' } }
+              { text: { vi: 'Tưới đẫm cho nước rửa bớt phân khỏi đất', en: 'Water well to wash extra fertiliser out' }, correct: true, feedback: { vi: 'Đúng. Rễ đang bị phân đậm đặc làm hại, cần giảm bớt phân trong đất.', en: 'Right. Strong fertiliser is hurting the roots, so the amount in the soil must come down.' } },
+              { text: { vi: 'Bón thêm một lần nữa để lá xanh trở lại', en: 'Feed once more to turn the leaves green' }, feedback: { vi: 'Cây héo vì thừa phân, bón thêm sẽ hại rễ nặng hơn.', en: 'It wilts from too much fertiliser; more would hurt the roots further.' } },
+              { text: { vi: 'Đổi sang phân có ba số cao hơn cho khoẻ', en: 'Switch to a fertiliser with higher numbers' }, feedback: { vi: 'Số càng cao thì phân càng đậm, rễ càng dễ hỏng.', en: 'Higher numbers mean stronger fertiliser and more root damage.' } },
+              { text: { vi: 'Ngừng tưới vài ngày để đất khô hẳn ra', en: 'Stop watering until the soil is fully dry' }, feedback: { vi: 'Đất khô làm phân càng đậm quanh rễ.', en: 'Drying makes the fertiliser around the roots even stronger.' } }
             ],
-            explain: { vi: 'Bón quá liều làm rễ cây bị tổn thương (cháy rễ), tốn chi phí và gây ô nhiễm đất, nguồn nước.', en: 'Over-fertilising burns roots, wastes money, and causes soil and water pollution.' } }
+            explain: { vi: 'Hứng nước chảy ra ở đáy chậu, không đổ xuống ao hay kênh. Lần sau, người lớn bón đúng liều ghi trên bao.', en: 'Catch the water that drains out and do not pour it into ponds or canals. Next time, an adult follows the dose on the bag.' } }
         ]
       },
 
@@ -301,43 +306,44 @@
         },
         questions: [
           { id: 'c7npk-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Theo hình trên, một bao 50 kg Loại B (NPK 15-5-20) chứa bao nhiêu kg kali quy đổi theo K₂O?', en: 'From the chart above, how many kg of potassium (as K₂O) are in a 50 kg bag of Type B (NPK 15-5-20)?' },
+            prompt: { vi: 'Vườn cây ăn trái cần 14 kg K₂O (giả sử) và đã có một bao 50 kg Loại A (16-16-8). Vườn còn thiếu bao nhiêu kg K₂O?', en: 'An orchard needs 14 kg of K₂O (assumed) and already has one 50 kg bag of Type A (16-16-8). How many more kg of K₂O does it need?' },
             answer: 10, tolerance: 0, unit: { vi: 'kg', en: 'kg' },
             commonErrors: [
-              { value: 20, feedback: { vi: '20 là 20% khối lượng bao 50 kg, không phải 20 kg; tính 20% × 50.', en: '20 means 20% of 50 kg, not 20 kg; compute 20% × 50.' } }
+              { value: 4, feedback: { vi: 'Đây là số kg K₂O bao Loại A đã có. Đề hỏi phần còn thiếu.', en: 'That is the K₂O already in the Type A bag. The question asks what is still missing.' } },
+              { value: 6, feedback: { vi: 'Con đã lấy 14 trừ 8, nhưng 8 là phần trăm. Đổi ra kg trước.', en: 'You took 8 from 14, but 8 is a percentage. Change it to kg first.' } }
             ],
-            wrongFeedback: { vi: 'Lấy 20% nhân với 50 kg.', en: 'Multiply 20% by 50 kg.' },
-            explain: { vi: '50 × 20% = 50 × 20 / 100 = 10 (kg).', en: '50 × 20% = 50 × 20 / 100 = 10 kg.' } },
+            wrongFeedback: { vi: 'Tìm số kg K₂O trong bao Loại A, rồi lấy số cần trừ đi.', en: 'Find the kg of K₂O in the Type A bag, then subtract it from what is needed.' },
+            explain: { vi: 'Bao A có 8% × 50 = 4 kg K₂O. Còn thiếu 14 − 4 = 10 kg.', en: 'Bag A has 8% × 50 = 4 kg of K₂O. Still needed: 14 − 4 = 10 kg.' } },
 
           { id: 'c7npk-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Bao 50 kg Loại A (16-16-8) chứa nhiều hơn bao 50 kg Loại B (15-5-20) bao nhiêu kg lân (quy đổi theo P₂O₅)?', en: 'How many more kg of phosphorus (as P₂O₅) does a 50 kg bag of Type A (16-16-8) hold than Type B (15-5-20)?' },
+            prompt: { vi: 'Hai bao trên hình đều nặng 50 kg. Bao Loại A (16-16-8) chứa nhiều hơn bao Loại B (15-5-20) bao nhiêu kg lân quy đổi theo P₂O₅?', en: 'Both bags above weigh 50 kg. How many more kg of phosphorus (as P₂O₅) does Type A (16-16-8) hold than Type B (15-5-20)?' },
             answer: 5.5, tolerance: 0.01, unit: { vi: 'kg', en: 'kg' },
             commonErrors: [
-              { value: 11, feedback: { vi: '16 − 5 = 11 là chênh lệch phần trăm (11% của 50 kg), chưa đổi ra kg: 11% × 50 = 5,5 kg.', en: '16 − 5 = 11 is the percentage difference (11% of 50 kg), not kg: 11% × 50 = 5.5 kg.' } }
+              { value: 11, feedback: { vi: '11 là chênh lệch phần trăm. Con đổi ra kg với bao 50 kg.', en: '11 is the difference in percent. Change it to kg for a 50 kg bag.' } }
             ],
-            wrongFeedback: { vi: 'Tính P₂O₅ của Loại A (16% × 50 = 8 kg) trừ Loại B (5% × 50 = 2,5 kg).', en: 'Subtract Type B P₂O₅ (5% × 50 = 2.5 kg) from Type A (16% × 50 = 8 kg).' },
-            explain: { vi: 'Loại A: 16% × 50 = 8 kg; Loại B: 5% × 50 = 2,5 kg → hiệu = 8 − 2,5 = 5,5 (kg).', en: 'Type A: 8 kg; Type B: 2.5 kg -> difference = 8 − 2.5 = 5.5 kg.' } },
+            wrongFeedback: { vi: 'Tính số kg P₂O₅ của từng bao rồi trừ.', en: 'Find the kg of P₂O₅ in each bag, then subtract.' },
+            explain: { vi: 'Loại A: 16% × 50 = 8 kg; Loại B: 5% × 50 = 2,5 kg → hiệu = 8 − 2,5 = 5,5 (kg) P₂O₅ quy đổi.', en: 'Type A: 8 kg; Type B: 2.5 kg -> difference = 8 − 2.5 = 5.5 kg P₂O₅ equivalent.' } },
 
           { id: 'c7npk-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Vườn cây ăn trái đang vào giai đoạn nuôi quả cần nhiều kali (K) để quả chắc và ngọt. Nên chọn Loại A (16-16-8) hay Loại B (15-5-20)?', en: 'An orchard is in the fruiting stage and needs higher potassium (K) for firm, sweet fruit. Should they choose Type A (16-16-8) or Type B (15-5-20)?' },
+            prompt: { vi: 'So với Loại A (16-16-8), phân Loại B (15-5-20) hợp hơn với vườn nào?', en: 'Compared with Type A (16-16-8), which garden does Type B (15-5-20) suit better?' },
             options: [
-              { text: { vi: 'Loại B, vì tỉ lệ K₂O cao hơn hẳn', en: 'Type B, since its K₂O percentage is much higher' }, correct: true, feedback: { vi: 'Chính xác! Giai đoạn nuôi quả cần nhiều kali nên công thức 15-5-20 (20% K₂O) phù hợp hơn 16-16-8 (8% K₂O).', en: 'Exact! Fruiting stages need more potassium, so 15-5-20 (20% K₂O) fits much better than 16-16-8 (8% K₂O).' } },
-              { text: { vi: 'Loại A, vì chỉ số đạm đầu tiên cao hơn', en: 'Type A, since its first nitrogen number is higher' }, feedback: { vi: 'Số đầu tiên là đạm (N) thiên về lá; nuôi quả cần ưu tiên số thứ ba là kali (K₂O).', en: 'The first number is nitrogen (N) for leaves; fruiting needs the third number, K₂O.' } },
-              { text: { vi: 'Loại A, vì có tổng ba chỉ số bằng nhau hết', en: 'Type A, because all three numbers are equal' }, feedback: { vi: 'Hai loại cùng tổng 40% nhưng tỉ lệ lân và kali rất khác nhau.', en: 'Both sum to 40%, yet their phosphorus and potassium shares differ sharply.' } },
-              { text: { vi: 'Chọn loại nào cũng giống hệt nhau với cây quả', en: 'Either type works identically for fruiting trees' }, feedback: { vi: 'Mỗi giai đoạn sinh trưởng cần tỉ lệ N–P–K khác nhau để cây đạt năng suất tốt.', en: 'Different growth stages require different N–P–K ratios.' } }
+              { text: { vi: 'Vườn ổi đang nuôi quả', en: 'Guava trees filling out fruit' }, correct: true, feedback: { vi: 'Đúng. K₂O của Loại B là 20%, cao hơn hẳn 8% của Loại A, mà kali giúp nuôi quả.', en: 'Right. Type B has 20% K₂O, far more than the 8% in Type A, and potassium supports fruit.' } },
+              { text: { vi: 'Vườn cải đang ra lá mới', en: 'Greens growing new leaves' }, feedback: { vi: 'Lá cần nhiều đạm. Số đầu của Loại B là 15, không hơn 16 của Loại A.', en: 'Leaves need nitrogen. Type B’s first number is 15, no higher than Type A’s 16.' } },
+              { text: { vi: 'Vườn hoa đang bén rễ', en: 'Young flowers making roots' }, feedback: { vi: 'Rễ và hoa cần lân. Số thứ hai của Loại B chỉ là 5, ít hơn Loại A.', en: 'Roots and flowers need phosphorus. Type B’s second number is only 5, less than Type A.' } },
+              { text: { vi: 'Vườn nào cũng như nhau', en: 'Any garden, just the same' }, feedback: { vi: 'Tổng ba số bằng nhau, nhưng phần lân và phần kali rất khác nhau.', en: 'The three numbers add up the same, but the P and K shares are very different.' } }
             ],
-            explain: { vi: 'Loại B (15-5-20) có hàm lượng K₂O đạt 20%, cao hơn hẳn Loại A (8%), phù hợp giai đoạn nuôi quả.', en: 'Type B (15-5-20) has 20% K₂O versus 8% in Type A, making it better suited for fruiting.' } }
+            explain: { vi: 'Loại B hơn Loại A ở số thứ ba, tức là K₂O quy đổi. Kali giúp nuôi quả và củ.', en: 'Type B beats Type A only in the third number, K₂O equivalent. Potassium supports fruit and tubers.' } }
         ],
         mission: {
-          vi: 'Nếu nhà con có trồng cây cảnh hay rau, thử đọc nhãn trên gói phân bón (nhờ người lớn giữ hộ, không chạm trực tiếp tay trần) để tìm ba con số NPK và tính nhanh số gam đạm nhé.',
-          en: 'If your home has garden plants, read a fertiliser label with an adult (without touching the granules bare-handed) to spot the three NPK numbers and calculate the grams of N.'
+          vi: 'Nếu nhà con có trồng cây cảnh hay rau, cùng người lớn đọc nhãn trên gói phân bón (đeo găng tay nếu cầm bao, rửa tay bằng xà phòng sau đó, không để phân gần thức ăn và không tự pha hay rải phân một mình) để tìm ba con số NPK và tính nhanh số gam đạm nhé.',
+          en: 'If your home has garden plants, read a fertiliser label with an adult (wear gloves if holding the pack, wash hands with soap afterwards, never store near food, and do not mix or spread alone) to spot the three NPK numbers and calculate the grams of N.'
         }
       },
 
       review: {
         cards: [
           { id: 'c7npk-r1', front: { vi: 'Bao 30 kg ghi NPK 10-20-10 (giả sử) chứa bao nhiêu kg lân (P₂O₅)?', en: 'An assumed 30 kg bag of NPK 10-20-10 contains how many kg of P₂O₅?' },
-            back: { vi: '20% × 30 kg = 6 kg P₂O₅.', en: '20% × 30 kg = 6 kg P₂O₅.' } },
+            back: { vi: '20% × 30 kg = 6 kg P₂O₅ quy đổi.', en: '20% × 30 kg = 6 kg P₂O₅ equivalent.' } },
           { id: 'c7npk-r2', front: { vi: 'Nêu nhanh vai trò chính của ba nguyên tố N, P, K với cây trồng.', en: 'Briefly state the main roles of N, P, and K for plants.' },
             back: { vi: 'N giúp phát triển thân lá; P hỗ trợ rễ và ra hoa; K giúp nuôi quả, củ và tăng sức chống chịu.', en: 'N grows stems/leaves; P supports roots/flowers; K nourishes fruit/tubers and strengthens plants.' } },
           { id: 'c7npk-r3', front: { vi: 'Bao NPK 20-10-10 có tổng ba số là 40%. Chỉ từ ba số đó, có biết 60% còn lại gồm gì, hay bao có bị thiếu không?', en: 'NPK 20-10-10 totals 40%. From those three numbers alone, can you tell what the other 60% is, or whether the bag is short?' },
