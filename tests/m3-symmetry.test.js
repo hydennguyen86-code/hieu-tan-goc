@@ -98,7 +98,7 @@ function fig(re) {
 test('bài đăng ký sạch: validator im lặng, không cảnh báo, version/owner đúng', () => {
   deepEq(Array.from(KL.validate.lesson(lesson)), []);
   deepEq(env.warnings, [], 'no registration warnings');
-  assert.equal(lesson.version, 6, 'rà 05/12: sửa nội dung nên lên version 2; 06/12: sơ đồ nối kiến thức (version 3); 10/12: nguồn mở đợt 3 (version 5)');
+  assert.equal(lesson.version, 7, 'NC-NEON-31: nâng cấp câu hỏi, chữ cái nét thẳng, khung 400 và luật 91 (version 7)');
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
 });
@@ -253,7 +253,7 @@ test('hình nào cũng có viewBox, không NaN, thẻ cân nhau, và nhãn Việ
   assert.ok(svgs.length >= 20, 'số hình: ' + svgs.length);
   svgs.forEach((f, i) => {
     const svg = f.svg, where = (f.alt && f.alt.vi || 'hình ' + i).slice(0, 40);
-    assert.match(svg, isOptionPic(f) ? /^<svg viewBox="0 0 200 140"/ : /^<svg viewBox="0 0 (400|660) \d+"/, where + ' viewBox');
+    assert.match(svg, isOptionPic(f) ? /^<svg viewBox="0 0 200 140"/ : /^<svg viewBox="0 0 400 \d+"/, where + ' viewBox');
     assert.ok(!/NaN|undefined|Infinity/.test(svg), where + ' có NaN/undefined');
     assert.equal((svg.match(/<g\b/g) || []).length, (svg.match(/<\/g>/g) || []).length, where + ' thẻ g lệch');
     assert.equal((svg.match(/<text\b/g) || []).length, (svg.match(/<\/text>/g) || []).length, where + ' thẻ text lệch');
@@ -482,15 +482,70 @@ test('mỗi thẻ hình vẽ đúng số đường mà mô hình tính (vuông 4
 });
 
 test('hình chống ngộ nhận: vuông to/nhỏ cùng 4 đường; ba hình cỡ khác nhau vẫn vuông thắng', () => {
-  const sizes = fig(/khác cỡ/), three = fig(/Chữ nhật to vẽ/);
+  const sizes = fig(/khác cỡ/), three = fig(/^Một chữ nhật to, một tam giác đều vừa/);
+  assert.equal(sizes, steps.summary.keyPoints[5], 'hình đếm đường nằm ở ý chính 6, không nằm ở câu hỏi');
   assert.equal(tagCount(sizes.svg, 'ax'), 8, 'hai hình vuông x 4 đường');
   deepEq(numTexts(sizes.svg).filter((t) => t.text === '4').map((t) => t.text), ['4', '4']);
-  assert.equal(tagCount(three.svg, 'ax'), 2 + 3 + 4, 'chữ nhật 2 + tam giác đều 3 + vuông 4');
+  polygons(sizes.svg).forEach((Q) => assert.equal(sweepAxes(Q).length, 4, 'hình vẽ là hình vuông thật'));
+  assert.equal(three, steps.why.blocks.map((b) => b.question).filter(Boolean).find((q) => q.id === 'c-most').figure);
   const polys = polygons(three.svg);
   assert.equal(polys.length, 3);
+  deepEq(polys.map((Q) => sweepAxes(Q).length), [2, 3, 4], 'chữ nhật 2, tam giác đều 3, vuông 4 (đo từ hình vẽ)');
   const areas = polys.map((Q) => Math.abs(cross(vec(Q[0], Q[1]), vec(Q[1], Q[2]))));
   assert.ok(areas[0] > areas[2], 'chữ nhật vẽ TO hơn hình vuông đáp án');
-  assert.equal(tagCount(three.svg, 'no'), 0, 'không vẽ đường nhầm ở câu này');
+});
+
+test('hình câu hỏi không in đáp số, không kẻ sẵn đường đối xứng (c-most, p-size, p-total, p-diag, p-grid)', () => {
+  const q = (id) => allQuestions.find((x) => x.id === id);
+  ['c-most', 'p-size', 'p-total', 'p-diag', 'p-grid'].forEach((id) => {
+    const svg = q(id).figure.svg;
+    assert.equal(tagCount(svg, 'ax') + tagCount(svg, 'no'), 0, id + ' không vẽ đường nào');
+    assert.ok(!/\d/.test(numTexts(svg).map((t) => t.text).join('')), id + ' không in số');
+    assert.ok(!/<text class="(vi|en)"/.test(svg), id + ' không in chữ');
+  });
+  assert.equal((q('p-grid').figure.svg.match(/fill="#c4b5fd"/g) || []).length, 5, 'p-grid: đếm được 5 ô tím');
+  assert.ok(!/5|năm|five/i.test(q('p-grid').prompt.vi + q('p-grid').prompt.en + q('p-grid').figure.alt.vi + q('p-grid').figure.alt.en), 'p-grid: trẻ tự đếm ô');
+  ['4', '2', '3', '9'].forEach((n) => assert.ok(!(q('p-total').prompt.vi + q('p-total').figure.alt.vi).includes(n), 'p-total không đọc sẵn ' + n));
+  const pt = q('p-total');
+  [pt.wrongFeedback].concat(pt.commonErrors.map((e) => e.feedback)).forEach((f) => assert.ok(!/\d/.test(f.vi + f.en), 'gợi ý p-total không in số'));
+  const rects = [...q('p-size').figure.svg.matchAll(/class="shape"[^>]*width="(\d+)" height="(\d+)"/g)].map((x) => [+x[1], +x[2]]);
+  assert.equal(rects.length, 2);
+  assert.equal(rects[0][0], rects[0][1], 'trái là hình vuông');
+  assert.equal(rects[1][1], rects[0][1], 'kéo dài: giữ nguyên chiều cao');
+  assert.ok(rects[1][0] > 1.5 * rects[1][1], 'phải là hình chữ nhật dài');
+  const V = polygons(pt.figure.svg)[0];
+  assert.equal(sweepAxes(V).length, 3, 'tam giác p-total là tam giác đều');
+  const two = pt.figure.svg.match(/<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/g).map((t) => t.match(/width="([\d.]+)" height="([\d.]+)"/).slice(1).map(Number));
+  assert.equal(two[0][0], two[0][1]); assert.ok(two[1][0] > 1.5 * two[1][1]);
+});
+
+test('p-diag: hai nửa gấp tính lại bằng phép gương; vuông khít, chữ nhật thò góc', () => {
+  const svg = allQuestions.find((x) => x.id === 'p-diag').figure.svg;
+  const part = (c) => [...svg.matchAll(new RegExp('<polygon class="' + c + '" points="([^"]+)"', 'g'))].map((x) => toPts(x[1]));
+  const under = part('under'), flap = part('flap'), ghost = part('ghost');
+  assert.equal(under.length, 2); assert.equal(flap.length, 2);
+  [0, 1].forEach((i) => {
+    const [a, b] = [under[i][0], under[i][1]], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    const back = mirror(ghost[i][1], a, ang);
+    assert.ok(dist(back, flap[i][2]) < 0.3, 'góc gấp đúng vị trí gương');
+    const gap = dist(flap[i][2], under[i][2]);
+    if (i === 0) assert.ok(gap < 0.3, 'hình vuông gấp khít'); else assert.ok(gap > 40, 'hình chữ nhật thò góc');
+  });
+});
+
+test('a-cut: nửa ngôi sao dính nếp gấp, ghép ảnh gương được ngôi sao năm cánh; p-error: nửa lá không chạm nếp gấp', () => {
+  const cut = allQuestions.find((x) => x.id === 'a-cut').figure.svg;
+  const fold = +cut.match(/class="fold" x1="([\d.]+)"/)[1];
+  const half = toPts(cut.match(/class="half-star" points="([^"]+)"/)[1]);
+  assert.equal(half.length, 6);
+  assert.ok(Math.abs(half[0][0] - fold) < 0.1 && Math.abs(half[5][0] - fold) < 0.1, 'cạnh giữa nằm trên nếp gấp');
+  assert.ok(half.slice(1, 5).every((p) => p[0] > fold), 'phần còn lại nằm trên giấy');
+  const star = half.concat(half.slice(1, 5).reverse().map((p) => [2 * fold - p[0], p[1]]));
+  assert.equal(star.length, 10);
+  assert.equal(sweepAxes(star).length, 5, 'mở ra là ngôi sao năm cánh đều');
+  const leaf = allQuestions.find((x) => x.id === 'p-error').figure.svg;
+  const lf = +leaf.match(/<line x1="([\d.]+)" y1="24"/)[1], nums = leaf.match(/<path d="([^"]+)"/)[1].match(/[\d.]+,[\d.]+/g).map((p) => +p.split(',')[0]);
+  assert.ok(Math.min(...nums) > lf + 40, 'nửa lá nằm xa nếp gấp');
 });
 
 test('chữ cái và số 8 vẽ đúng số đường in kèm', () => {
@@ -556,7 +611,7 @@ test('khối vẽ nghiêng: mọi mặt là hình bình hành thật, mặt trư
     assert.ok(cornersAreRight(front[0]), 'mặt trước là tứ giác vuông góc');
     const L = sideLens(front[0]);
     if (f === cube) assert.ok(Math.abs(L[0] - L[1]) < 0.5, 'khối lập phương: mặt trước là hình vuông');
-    else assert.ok(L[0] / L[1] > 1.1 && L[0] / L[1] < 1.6, 'hộp chữ nhật: mặt trước dài hơn cao');
+    else assert.ok(L[1] / L[0] > 1.1 && L[1] / L[0] < 1.6, 'hộp sữa dựng đứng: mặt trước cao hơn ngang, như lời phản hồi ở p-solid');
   });
   const chain = steps.why.blocks.filter((b) => b.type === 'chain' && /Bốn khối/.test(String(b.title && b.title.vi)))[0];
   assert.ok(chain, 'phải có chuỗi bốn khối quanh nhà');
@@ -598,7 +653,7 @@ test('trụ và cầu vẽ đúng chất hình: cầu không mặt phẳng, tr�
 /* ============================================================ 7) sơ đồ tổng kết + thẻ ôn */
 test('sơ đồ tổng kết chứa cả bốn con số của bài, caption ngắn', () => {
   const f = steps.summary.figure;
-  assert.match(f.svg, /^<svg viewBox="0 0 660 \d+"/);
+  assert.match(f.svg, /^<svg viewBox="0 0 400 \d+"/);
   assert.ok(words(f.caption.vi) <= 8, 'caption ' + words(f.caption.vi) + ' từ');
   const big = numTexts(f.svg).filter((t) => t.size >= 34).map((t) => t.text);
   ['4', '2', '3', '0'].forEach((n) => assert.ok(big.includes(n), 'sơ đồ thiếu số ' + n));
@@ -736,6 +791,7 @@ test('bàn Tô nửa kia: ô đã cho bị khoá, tô thiếu thì chưa tick, x
   const p0 = m.mirrorPattern(0);
   p0.cells.forEach((i) => assert.ok('disabled' in cells[i].attrs, 'ô đã tô phải khoá: ' + i));
   p0.answer.forEach((i) => assert.ok(!('disabled' in cells[i].attrs), 'ô cần tô phải bấm được: ' + i));
+  cells.forEach((c, i) => assert.equal('disabled' in c.attrs, m.cellSide(i, p0.axis) === 'given', 'cả nửa cho sẵn bị khoá: ' + i));
   click(w.all('cell')[p0.answer[0]]);
   w.press('mirror-check');
   deepEq(w.done, [], 'mới tô 1 ô');
@@ -754,6 +810,50 @@ test('bàn Tô nửa kia: ô đã cho bị khoá, tô thiếu thì chưa tick, x
   deepEq(w.all('cell').filter((n) => String(n.className).includes('sy-pick')), [], 'nút xoá về trắng');
 });
 
+test('bàn Tô nửa kia: chỉ p.cells tô tím, đường kẻ ở giữa lưới, tô gương đúng các ô tím nhìn thấy thì được nhận (cả ba mức)', () => {
+  const w = mount();
+  w.press('tab-mirror');
+  const { cols, rows } = m.GRID;
+  const has = (n, c) => String(n.className).split(' ').includes(c);
+  const seen = (c) => w.all('cell').filter((n) => has(n, c)).map((n) => +n.attrs['data-value']);
+  for (let level = 0; level < m.PATTERNS.length; level++) {
+    const p = m.mirrorPattern(level);
+    const purple = seen('sy-given');
+    assert.equal(purple.length, p.cells.length, 'mức ' + level + ': số ô tím');
+    deepEq(purple, p.cells.slice().sort((a, b) => a - b), 'mức ' + level + ': đúng ô tím');
+    const v = seen('sy-axv'), hz = seen('sy-axh');
+    if (p.axis === 'v') {
+      deepEq(v, Array.from({ length: rows }, (_, r) => r * cols + 2), 'viền phải cột 3: giữa cột 3 và cột 4');
+      deepEq(hz, []);
+    } else {
+      deepEq(hz, Array.from({ length: cols }, (_, c) => cols + c), 'viền dưới hàng 2: giữa hàng 2 và hàng 3');
+      deepEq(v, []);
+    }
+    // chỉ dùng điều trẻ nhìn thấy: ô tím + đường kẻ
+    const mine = purple.map((i) => { const r = Math.floor(i / cols), c = i % cols; return p.axis === 'v' ? r * cols + 2 * 2 + 1 - c : (2 * 1 + 1 - r) * cols + c; });
+    mine.forEach((i) => click(w.all('cell')[i]));
+    deepEq(seen('sy-pick'), mine.slice().sort((a, b) => a - b));
+    w.press('mirror-check');
+    assert.match(w.text('mirror-msg'), /Đúng!/, 'mức ' + level + ' phải được nhận');
+    deepEq([...new Set(w.done)], level === 0 ? [] : ['mirror'], 'mức ' + level + ': tick từ hình thứ hai');
+    if (level < m.PATTERNS.length - 1) w.press('mirror-next');
+  }
+  assert.equal(w.all('cell')[8].attrs['aria-label'], 'Hàng 2, cột 3 | Row 2, column 3', 'nhãn đọc màn hình có dấu và có EN');
+});
+
+test('bàn Gấp giấy: các vòng số không đè nhau ở mọi hình', () => {
+  const w = mount();
+  m.SHAPE_IDS.forEach((id) => {
+    w.press('shape', id);
+    const rings = [...w.html().matchAll(/class="ring" cx="([\d.-]+)" cy="([\d.-]+)"/g)].map((x) => [+x[1], +x[2]]);
+    assert.equal(rings.length, m.foldCandidates(id).length, id);
+    rings.forEach((a, i) => {
+      assert.ok(a[0] >= 17 && a[1] >= 17 && a[1] <= 223, id + ' vòng ' + (i + 1) + ' trong khung');
+      rings.slice(i + 1).forEach((b) => assert.ok(dist(a, b) >= 32, id + ' vòng số đè nhau'));
+    });
+  });
+});
+
 test('bàn Lăn và xếp: chọn sai thì chỉ ra khối nào trượt, đủ 2 vòng mới tick; đổi câu hỏi thì chọn khác', () => {
   const w = mount();
   w.press('tab-solid');
@@ -768,7 +868,7 @@ test('bàn Lăn và xếp: chọn sai thì chỉ ra khối nào trượt, đủ 
   pick('cube');
   pick('cylinder');
   w.press('solid-check');
-  assert.match(w.text('solid-msg'), /thiếu/, 'mới có trụ, còn thiếu cầu');
+  assert.match(w.text('solid-msg'), /^Đúng rồi, nhưng còn thiếu/, 'mới có trụ, còn thiếu cầu');
   deepEq(w.done, []);
   pick('sphere');
   w.press('solid-check');
@@ -832,4 +932,163 @@ test('nguồn mở đợt 3: paper fold, moved dot (2 vs 3 cells), butterfly wit
   const bf = steps.apply.questions.find((q) => q.id === 'm3-sym-apply-butterfly').figure.svg;
   assert.equal((bf.match(/stroke-dasharray="8 6"/g) || []).length, 2);
   assert.ok(!/#15803d|#dc2626/.test(bf), 'neither line is coloured as the answer');
+});
+
+test('chữ cái ở a-letter và a-sym-sort vẽ bằng nét thẳng, đối xứng thật theo toạ độ (không dùng <text>)', () => {
+  const linesOf = (svg) => [...svg.matchAll(/<line[^>]*x1="([\d.]+)"[^>]*y1="([\d.]+)"[^>]*x2="([\d.]+)"[^>]*y2="([\d.]+)"/g)]
+    .map((x) => [+x[1], +x[2], +x[3], +x[4]]);
+  const isVertSym = (segs, cx) => segs.length > 0 && segs.every(([x1, y1, x2, y2]) => {
+    const rx1 = 2 * cx - x1, rx2 = 2 * cx - x2;
+    return segs.some(([a1, b1, a2, b2]) =>
+      (Math.abs(a1 - rx1) < 1 && Math.abs(b1 - y1) < 1 && Math.abs(a2 - rx2) < 1 && Math.abs(b2 - y2) < 1) ||
+      (Math.abs(a1 - rx2) < 1 && Math.abs(b1 - y2) < 1 && Math.abs(a2 - rx1) < 1 && Math.abs(b2 - y1) < 1)
+    );
+  });
+  const isHorSym = (segs, cy) => isVertSym(segs.map(([x1, y1, x2, y2]) => [y1, x1, y2, x2]), cy);
+  const aLetter = steps.apply.questions.find((q) => q.id === 'a-letter');
+  assert.ok(aLetter && aLetter.options.length === 3);
+  aLetter.options.forEach((opt) => {
+    assert.ok(!/<text\b/.test(opt.svg), 'optionPic a-letter không dùng <text>: ' + opt.text.vi);
+    const sym = isVertSym(linesOf(opt.svg), 100);
+    const hor = isHorSym(linesOf(opt.svg), 70);
+    if (opt.correct) { assert.equal(sym, false, 'S không đối xứng dọc'); assert.equal(hor, false, 'S không đối xứng ngang'); }
+    else assert.equal(sym, true, opt.text.vi + ' phải đối xứng dọc quanh x=100');
+  });
+  deepEq(aLetter.options.map((o) => o.text.vi.slice(-1)), ['S', 'Y', 'W']);
+  assert.ok(!/<text class/.test(aLetter.figure.svg) && !/<text[^>]*>[A-Z]</.test(aLetter.figure.svg), 'hình đề vẽ chữ bằng nét');
+  const sortQ = steps.apply.questions.find((q) => q.id === 'a-sym-sort');
+  assert.ok(sortQ && sortQ.items.length === 4);
+  sortQ.items.forEach((it) => {
+    assert.ok(!/<text\b/.test(it.svg), 'a-sym-sort không dùng <text>: ' + it.text.vi);
+    const sym = isVertSym(linesOf(it.svg), 100);
+    const hor = isHorSym(linesOf(it.svg), 70);
+    assert.equal(sym || hor, it.bucket === 'b1', it.text.vi + ' đối xứng toạ độ phải khớp nhóm ' + it.bucket);
+    assert.equal(sym, it.bucket === 'b1', it.text.vi + ' lời phản hồi nói gấp theo đường dọc');
+    if (it.bucket === 'b2') assert.equal(hor, false, it.text.vi + ' không có trục ngang');
+    if (/ H$/.test(it.text.vi)) assert.equal(hor, true, 'H có cả trục ngang như lời phản hồi');
+  });
+});
+
+/* ---------- luật 91: đo chữ trong SVG (hệ số 0,55; bốn mép; viền ô; chữ đè chữ; transform; lớp vi/en) ---------- */
+const VI_MARK = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
+const plainText = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+function checkSvgLabels(svg, where) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': viewBox');
+  const W = +vb[1], H = +vb[2];
+  assert.doesNotMatch(svg, /&amp;amp;/, where + ': &amp;amp; hiện thành chữ &amp;');
+  assert.ok(W <= 400, where + ': viewBox width ' + W + ' > 400');
+  const attr = (tag, k) => { const x = tag.match(new RegExp('\\s' + k + '="([^"]*)"')); return x ? x[1] : null; };
+  const numOf = (tag, k, d) => { const v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; };
+  const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+  const matrixOf = (tag) => {
+    let mt = [1, 0, 0, 1, 0, 0];
+    for (const t of (attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number);
+      if (t[1] === 'translate') mt = mul(mt, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') mt = mul(mt, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') {
+        const a = v[0] * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), cx = v[1] || 0, cy = v[2] || 0;
+        mt = mul(mul(mul(mt, [1, 0, 0, 1, cx, cy]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -cx, -cy]);
+      } else assert.fail(where + ': transform ' + t[1] + ' chưa được đo');
+    }
+    return mt;
+  };
+  const at = (a, x, y) => [a[0] * x + a[2] * y + a[4], a[1] * x + a[3] * y + a[5]];
+  const rects = [], texts = [], stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }];
+  let biId = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect\b([^>]*?)(?:\/>|><\/rect>)|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': thừa </g>'); }
+    else if (tok[1] !== undefined) stack.push({ m: mul(top.m, matrixOf(tok[1])), bi: /class="bi-svg/.test(tok[1]) ? ++biId : top.bi });
+    else if (tok[2] !== undefined) {
+      const a = tok[2], mt = mul(top.m, matrixOf(a));
+      if (Math.abs(mt[1]) > 1e-6 || Math.abs(mt[2]) > 1e-6) continue;
+      const p = at(mt, numOf(a, 'x', 0), numOf(a, 'y', 0)), r = at(mt, numOf(a, 'x', 0) + numOf(a, 'width', 0), numOf(a, 'y', 0) + numOf(a, 'height', 0));
+      rects.push({ x: Math.min(p[0], r[0]), y: Math.min(p[1], r[1]), w: Math.abs(r[0] - p[0]), h: Math.abs(r[1] - p[1]) });
+    } else {
+      const a = tok[3], mt = mul(top.m, matrixOf(a)), txt = plainText(tok[4]);
+      if (!txt) continue;
+      const cls = (attr(a, 'class') || '').split(/\s+/), p = at(mt, numOf(a, 'x', 0), numOf(a, 'y', 0));
+      const lang = cls.includes('en') ? 'en' : cls.includes('vi') ? 'vi' : '';
+      if (/\p{L}/u.test(txt)) assert.ok(lang && top.bi, where + ' missing class vi/en: "' + txt + '"');
+      if (lang === 'en') assert.ok(!VI_MARK.test(txt), where + ' EN label has Vietnamese: "' + txt + '"');
+      texts.push({ txt, x: p[0], y: p[1], fs: numOf(a, 'font-size', 16) * Math.hypot(mt[0], mt[1]), lang, bi: top.bi, anchor: attr(a, 'text-anchor') || 'start' });
+    }
+  }
+  assert.equal(stack.length, 1, where + ': thiếu </g>');
+  for (let id = 1; id <= biId; id++) {
+    const v = texts.find((t) => t.bi === id && t.lang === 'vi'), e = texts.find((t) => t.bi === id && t.lang === 'en');
+    if (!v && !e) continue;
+    assert.ok(v && e, where + ' missing pair: "' + (v || e).txt + '"');
+    assert.ok(e.y - v.y >= 1.1 * v.fs - 1e-6, where + ' VI/EN gap ' + (e.y - v.y) + ' < 1.1 x ' + v.fs + ' "' + e.txt + '"');
+    const digits = (s) => (s.match(/\d+/g) || []).join(' ');   // chỉ bật tiếng Việt vẫn đủ số
+    assert.equal(digits(v.txt), digits(e.txt), where + ' numbers differ between VI and EN: "' + v.txt + '" / "' + e.txt + '"');
+  }
+  const boxes = rects.filter((r) => r.w > 40 && r.h >= 40 && r.w < W - 1);
+  texts.forEach((t) => {
+    const min = t.lang === 'en' ? 18 : W < 380 ? 28 : 22;
+    assert.ok(t.fs >= min - 1e-6, where + ' font-size ' + t.fs + ' < ' + min + ' for "' + t.txt + '"');
+    const w = t.txt.length * 0.55 * t.fs;
+    t.l = t.anchor === 'middle' ? t.x - w / 2 : t.anchor === 'end' ? t.x - w : t.x; t.r = t.l + w;
+    t.t = t.y - 0.8 * t.fs; t.b = t.y + 0.25 * t.fs;
+    assert.ok(t.l >= 2 && t.r <= W - 2, where + ' canvas overflow "' + t.txt + '" [' + t.l.toFixed(1) + ',' + t.r.toFixed(1) + '] W=' + W);
+    assert.ok(t.t >= 2 && t.b <= H - 2, where + ' canvas overflow (vertical) "' + t.txt + '" [' + t.t.toFixed(1) + ',' + t.b.toFixed(1) + '] H=' + H);
+    const box = boxes.filter((r) => t.x >= r.x && t.x <= r.x + r.w && t.y >= r.y && t.y <= r.y + r.h + 4).sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (!box) return;
+    assert.ok(t.l >= box.x + 8 && t.r <= box.x + box.w - 8, where + ' box overflow "' + t.txt + '" [' + t.l.toFixed(1) + ',' + t.r.toFixed(1) + '] in [' + box.x + ',' + (box.x + box.w) + ']');
+    assert.ok(t.t >= box.y + 2 && t.b <= box.y + box.h - 2, where + ' box top/bottom "' + t.txt + '" [' + t.t.toFixed(1) + ',' + t.b.toFixed(1) + '] in [' + box.y + ',' + (box.y + box.h) + ']');
+  });
+  texts.forEach((a, i) => texts.slice(i + 1).forEach((b) => {   // chế độ VI+EN: mọi chữ cùng hiện
+    const dx = Math.min(a.r, b.r) - Math.max(a.l, b.l), dy = Math.min(a.y + 0.2 * a.fs, b.y + 0.2 * b.fs) - Math.max(a.y - 0.72 * a.fs, b.y - 0.72 * b.fs);
+    assert.ok(dx <= 0 || dy <= 0, where + ' labels overlap "' + a.txt + '" / "' + b.txt + '"');
+  }));
+}
+test('luật 91: máy đo bắt được từng loại lỗi (mỗi loại một ca hỏng) và cho qua nhãn đúng', () => {
+  const svg = (w, inner) => '<svg viewBox="0 0 ' + w + ' 120">' + inner + '</svg>';
+  const pair = (vi, en, x, y, size, enSize, gap, anchor) => '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + size + '">' + vi + '</text><text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + enSize + '">' + en + '</text></g>';
+  checkSvgLabels(svg(400, '<rect x="100" y="20" width="200" height="80"/><g transform="translate(100 10)">' + pair('Rừng', 'Forest', 100, 40, 22, 18, 25) + '</g>'), 'đúng');
+  const bad = (w, inner, re) => assert.throws(() => checkSvgLabels(svg(w, inner), 'hỏng'), re);
+  bad(400, pair('Tràn', 'Left', 14, 50, 22, 18, 26), /canvas overflow "/);                       // mép trái, nhãn căn giữa lệch
+  bad(400, pair('Lệch phải', 'Right', 370, 50, 22, 18, 26), /canvas overflow "/);                 // mép phải, nhãn căn giữa lệch
+  bad(400, pair('Trên', 'Top', 200, 16, 22, 18, 26), /vertical/);                                 // mép trên
+  bad(400, pair('Dưới', 'Low', 200, 91, 22, 18, 26), /vertical/);                                 // mép dưới
+  bad(400, '<rect x="100" y="10" width="120" height="90"/>' + pair('Chuỗi chữ dài', 'Long', 160, 50, 22, 18, 26), /box overflow/);
+  bad(400, '<rect x="100" y="10" width="200" height="70"/>' + pair('Đáy ô', 'Low', 200, 50, 22, 18, 26), /box top\/bottom/);
+  bad(400, pair('Một', 'One', 200, 40, 22, 18, 26) + pair('Hai', 'Two', 200, 70, 22, 18, 26), /labels overlap/);
+  bad(400, '<g transform="translate(150 0)"><g transform="translate(200 0)">' + pair('Rừng', 'Wood', 10, 50, 22, 18, 26, 'start') + '</g></g>', /canvas overflow/);
+  bad(400, '<g transform="scale(0.5)">' + pair('Rừng', 'Wood', 200, 80, 22, 18, 26) + '</g>', /font-size 11 < 22/);
+  bad(400, '<text x="200" y="50" font-size="22">Rừng</text>', /missing class/);
+  bad(400, '<g class="bi-svg"><text class="vi" x="200" y="50" font-size="22">Rừng</text></g>', /missing pair/);
+  bad(400, pair('Rừng', 'Forest', 200, 40, 22, 17, 26), /font-size 17 < 18/);
+  bad(400, pair('Rừng', 'Forest', 200, 40, 21, 18, 26), /font-size 21 < 22/);
+  bad(400, pair('Rừng', 'Forest', 200, 40, 22, 18, 23), /VI\/EN gap/);
+  bad(400, pair('Đủ 4 tuần', 'All weeks', 200, 40, 22, 18, 26), /numbers differ/);
+  bad(200, pair('Rừng', 'Forest', 100, 40, 22, 18, 26), /font-size 22 < 28/);
+  bad(480, pair('Rừng', 'Forest', 200, 40, 22, 18, 26), /width 480/);
+  bad(400, pair('Cơm &amp;amp; rau', 'Rice', 200, 40, 22, 18, 26), /amp/);
+});
+
+test('luật 91: mọi hình của bài và nhiều trạng thái của trò chơi đều qua máy đo', () => {
+  const all = [];
+  (function walk(o, p) {
+    if (o && typeof o === 'object') {
+      if (typeof o.svg === 'string') all.push([p, o.svg]);
+      Object.keys(o).forEach((k) => walk(o[k], p + '.' + k));
+    }
+  })(steps, 'steps');
+  assert.ok(all.length >= 45, 'số hình: ' + all.length);
+  all.forEach(([p, svg]) => checkSvgLabels(svg, p));
+  const w = mount();
+  const state = (name) => { const list = w.html().match(/<svg[\s\S]*?<\/svg>/g) || []; assert.equal(list.length, 3); list.forEach((svg, i) => checkSvgLabels(svg, 'widget.' + name + '#' + i)); };
+  state('mặc định');
+  m.SHAPE_IDS.forEach((id) => { w.press('shape', id); state(id); m.foldCandidates(id).forEach((c) => w.press('line', c.id)); state(id + ' đã thử hết'); });
+  w.press('tab-mirror');
+  m.PATTERNS.forEach((p, i) => { state('mirror ' + i); w.press('mirror-next'); });
+  w.press('tab-solid'); state('solid');
+});
+
+test('nhắc an toàn khi dùng kéo có trong phần giải thích', () => {
+  const real = steps.why.blocks.find((b) => b.kind === 'real').text.vi;
+  assert.match(real, /kéo đầu tròn/); assert.match(real, /người lớn/);
 });

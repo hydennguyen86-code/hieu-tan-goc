@@ -3,7 +3,7 @@
 
   var lesson = {
     "id": "c7-formula-check",
-    "version": 3,
+    "version": 4,
     "minutes": 12,
     "summary": {
       "vi": "Tìm và sửa lỗi công thức.",
@@ -147,18 +147,18 @@
               "id": "na",
               "auto": true,
               "text": {
-                "vi": "Rút gọn tỉ lệ ở thẻ Na₂Cl₂.",
-                "en": "Reduce the ratio on the Na₂Cl₂ card."
+                "vi": "Rút gọn tỉ lệ ở thẻ K₂Br₂.",
+                "en": "Reduce the ratio on the K₂Br₂ card."
               },
-              "formula": "Na₂Cl₂",
+              "formula": "K₂Br₂",
               "left": [
                 0,
-                "Na",
+                "K",
                 1
               ],
               "right": [
                 0,
-                "Cl",
+                "Br",
                 1
               ],
               "options": [
@@ -191,8 +191,8 @@
             "id": "na",
             "auto": true,
             "text": {
-              "vi": "Rút gọn tỉ lệ ở thẻ Na₂Cl₂.",
-              "en": "Reduce the ratio on the Na₂Cl₂ card."
+              "vi": "Rút gọn tỉ lệ ở thẻ K₂Br₂.",
+              "en": "Reduce the ratio on the K₂Br₂ card."
             }
           }
         ]
@@ -248,8 +248,8 @@
               "options": [
                 {
                   "text": {
-                    "vi": "3 nhóm H₂O",
-                    "en": "3 H₂O units"
+                    "vi": "Có 3 nhóm H₂O",
+                    "en": "Three H₂O units"
                   },
                   "feedback": {
                     "vi": "Hệ số nhân cả nhóm H₂O.",
@@ -311,8 +311,8 @@
             "options": [
               {
                 "text": {
-                  "vi": "CaO",
-                  "en": "CaO"
+                  "vi": "Đổi lại thành CaO",
+                  "en": "Change to CaO"
                 },
                 "feedback": {
                   "vi": "Ca cho 1 × 2 = 2, còn O cho 1 × 2 = 2. Hai tổng bằng nhau và tỉ lệ đã tối giản.",
@@ -322,8 +322,8 @@
               },
               {
                 "text": {
-                  "vi": "Ca₂O₂",
-                  "en": "Ca₂O₂"
+                  "vi": "Giữ nguyên Ca₂O₂",
+                  "en": "Keep as Ca₂O₂"
                 },
                 "feedback": {
                   "vi": "Hai tổng cùng bằng 4. Chia cả hai chỉ số cho 2 để được tỉ lệ nhỏ nhất.",
@@ -332,8 +332,8 @@
               },
               {
                 "text": {
-                  "vi": "CaO₂",
-                  "en": "CaO₂"
+                  "vi": "Đổi lại thành CaO₂",
+                  "en": "Change to CaO₂"
                 },
                 "feedback": {
                   "vi": "Ca cho 1 × 2 = 2, còn O cho 2 × 2 = 4. Hai tổng lệch nhau nên cần đổi chỉ số.",
@@ -404,7 +404,7 @@
               {
                 "text": {
                   "vi": "Số nhóm CO₂",
-                  "en": "The number of CO₂ units"
+                  "en": "Number of CO₂ units"
                 },
                 "feedback": {
                   "vi": "Hệ số tăng; mỗi nhóm vẫn có một C và hai O.",
@@ -439,43 +439,43 @@
             "type": "mcq",
             "kind": "find-error",
             "prompt": {
-              "vi": "Bạn viết MgCl, thấy hai chỉ số bằng nhau nên cho là đúng. Sửa thế nào?",
-              "en": "A friend writes MgCl and thinks equal subscripts make it correct. How do you fix it?"
+              "vi": "Bạn viết KS cho K(I) và S(II), thấy hai chỉ số bằng nhau nên cho là đúng. Sửa thế nào?",
+              "en": "A friend writes KS for K(I) and S(II) and thinks equal subscripts make it correct. How do you fix it?"
             },
             "explain": {
-              "vi": "Mg cho 1 × 2 = 2, còn Cl cho 2 × 1 = 2. Hai tổng bằng nhau và tỉ lệ đã tối giản.",
-              "en": "Mg gives 1 × 2 = 2 and Cl gives 2 × 1 = 2. The totals match and the ratio is simplest."
+              "vi": "K cho 2 × 1 = 2, còn S cho 1 × 2 = 2. Hai tổng bằng nhau và tỉ lệ đã tối giản.",
+              "en": "K gives 2 × 1 = 2 and S gives 1 × 2 = 2. The totals match and the ratio is simplest."
             },
             "options": [
               {
                 "text": {
-                  "vi": "MgCl₂",
-                  "en": "MgCl₂"
+                  "vi": "K₂S",
+                  "en": "K₂S"
                 },
                 "feedback": {
-                  "vi": "Mg cho 1 × 2 = 2, còn Cl cho 2 × 1 = 2. Hai tổng bằng nhau và tỉ lệ đã tối giản.",
-                  "en": "Mg gives 1 × 2 = 2 and Cl gives 2 × 1 = 2. The totals match and the ratio is simplest."
+                  "vi": "K cho 2 × 1 = 2, còn S cho 1 × 2 = 2. Hai tổng bằng nhau và tỉ lệ đã tối giản.",
+                  "en": "K gives 2 × 1 = 2 and S gives 1 × 2 = 2. The totals match and the ratio is simplest."
                 },
                 "correct": true
               },
               {
                 "text": {
-                  "vi": "MgCl",
-                  "en": "MgCl"
+                  "vi": "KS",
+                  "en": "KS"
                 },
                 "feedback": {
-                  "vi": "Mg cho 1 × 2 = 2, còn Cl cho 1 × 1 = 1. Hai tổng lệch nhau nên cần đổi chỉ số.",
-                  "en": "Mg gives 1 × 2 = 2 but Cl gives 1 × 1 = 1. The totals differ, so change the subscripts."
+                  "vi": "K cho 1 × 1 = 1, còn S cho 1 × 2 = 2. Hai tổng lệch nhau nên cần đổi chỉ số.",
+                  "en": "K gives 1 × 1 = 1 but S gives 1 × 2 = 2. The totals differ, so change the subscripts."
                 }
               },
               {
                 "text": {
-                  "vi": "Mg₂Cl",
-                  "en": "Mg₂Cl"
+                  "vi": "KS₂",
+                  "en": "KS₂"
                 },
                 "feedback": {
-                  "vi": "Mg cho 2 × 2 = 4, còn Cl cho 1 × 1 = 1. Hai tổng lệch nhau nên cần đổi chỉ số.",
-                  "en": "Mg gives 2 × 2 = 4 but Cl gives 1 × 1 = 1. The totals differ, so change the subscripts."
+                  "vi": "K cho 1 × 1 = 1, còn S cho 2 × 2 = 4. Hai tổng lệch nhau nên cần đổi chỉ số.",
+                  "en": "K gives 1 × 1 = 1 but S gives 2 × 2 = 4. The totals differ, so change the subscripts."
                 }
               }
             ]
@@ -503,8 +503,8 @@
             "options": [
               {
                 "text": {
-                  "vi": "Không",
-                  "en": "No"
+                  "vi": "Không, đó là hai chất khác nhau",
+                  "en": "No, those are two different substances"
                 },
                 "feedback": {
                   "vi": "Chỉ số là thành phần của mỗi phân tử. Hệ số đếm số phân tử.",
@@ -514,8 +514,8 @@
               },
               {
                 "text": {
-                  "vi": "Có, vì đều có O₂",
-                  "en": "Yes, because both have O₂"
+                  "vi": "Có, vì cả hai công thức đều có O₂",
+                  "en": "Yes, because both formulas include O₂"
                 },
                 "feedback": {
                   "vi": "O₂ trong H₂O₂ nói mỗi phân tử có hai O; H₂O chỉ có một O mỗi phân tử.",
@@ -524,8 +524,8 @@
               },
               {
                 "text": {
-                  "vi": "Có, vì đều có H₂",
-                  "en": "Yes, because both have H₂"
+                  "vi": "Có, vì cả hai công thức đều có H₂",
+                  "en": "Yes, because both formulas include H₂"
                 },
                 "feedback": {
                   "vi": "2H₂O có hai H trong mỗi phân tử và bốn H tổng cộng.",
@@ -539,8 +539,8 @@
             "type": "mcq",
             "kind": "real-world",
             "prompt": {
-              "vi": "Trên thẻ tên chất có Na₂Cl₂. Thẻ nào ghi đúng tỉ lệ đơn giản nhất của sodium chloride?",
-              "en": "A label says Na₂Cl₂. Which label gives the simplest ratio for sodium chloride?"
+              "vi": "Trên thẻ tên chất có Na₂Cl₂. Con sửa thẻ thế nào để đúng tỉ lệ đơn giản nhất của sodium chloride?",
+              "en": "A label says Na₂Cl₂. How do you fix the card to show sodium chloride's simplest ratio?"
             },
             "explain": {
               "vi": "Na cho 1 × 1 = 1, còn Cl cho 1 × 1 = 1. Hai tổng bằng nhau và tỉ lệ đã tối giản.",
@@ -549,8 +549,8 @@
             "options": [
               {
                 "text": {
-                  "vi": "NaCl",
-                  "en": "NaCl"
+                  "vi": "Sửa lại thành NaCl",
+                  "en": "Change it to NaCl"
                 },
                 "feedback": {
                   "vi": "Na cho 1 × 1 = 1, còn Cl cho 1 × 1 = 1. Hai tổng bằng nhau và tỉ lệ đã tối giản.",
@@ -560,8 +560,8 @@
               },
               {
                 "text": {
-                  "vi": "Na₂Cl₂",
-                  "en": "Na₂Cl₂"
+                  "vi": "Giữ nguyên Na₂Cl₂",
+                  "en": "Keep it as Na₂Cl₂"
                 },
                 "feedback": {
                   "vi": "Hai tổng cùng bằng 2. Chia cả hai chỉ số cho 2 để được tỉ lệ nhỏ nhất.",
@@ -570,8 +570,8 @@
               },
               {
                 "text": {
-                  "vi": "Na₂Cl",
-                  "en": "Na₂Cl"
+                  "vi": "Sửa lại thành Na₂Cl",
+                  "en": "Change it to Na₂Cl"
                 },
                 "feedback": {
                   "vi": "Na cho 2 × 1 = 2, còn Cl cho 1 × 1 = 1. Hai tổng lệch nhau nên cần đổi chỉ số.",
@@ -585,45 +585,45 @@
             "type": "mcq",
             "kind": "connect",
             "prompt": {
-              "vi": "Thẻ ghi Al₃O₂. Al hoá trị III, O hoá trị II. Con sửa thế nào để hai tích cùng bằng 6?",
-              "en": "A card reads Al₃O₂. Aluminium has valency III and oxygen valency II. How can you make both products 6?"
+              "vi": "Nhãn một lọ chất hút ẩm ghi nhầm P₅O₂. Biết P hoá trị V, O hoá trị II, con sửa công thức thế nào?",
+              "en": "A drying-agent label wrongly reads P₅O₂. With P at valency V and O at valency II, how do you fix the formula?"
             },
             "options": [
               {
                 "text": {
-                  "vi": "Viết Al₂O₃",
-                  "en": "Write Al₂O₃"
+                  "vi": "Viết P₂O₅",
+                  "en": "Write P₂O₅"
                 },
                 "feedback": {
-                  "vi": "Hai Al góp 6 và ba O góp 6. Cặp 2 và 3 không rút gọn được.",
-                  "en": "Two Al give 6 and three O give 6. The pair 2 and 3 cannot be reduced."
+                  "vi": "Hai P góp 10 và năm O góp 10. Cặp 2 và 5 không rút gọn được.",
+                  "en": "Two P give 10 and five O give 10. The pair 2 and 5 cannot be reduced."
                 },
                 "correct": true
               },
               {
                 "text": {
-                  "vi": "Giữ Al₃O₂",
-                  "en": "Keep Al₃O₂"
+                  "vi": "Giữ P₅O₂",
+                  "en": "Keep P₅O₂"
                 },
                 "feedback": {
-                  "vi": "Ba Al góp 9, hai O góp 4. Hai tích chưa cân.",
-                  "en": "Three Al give 9 and two O give 4. The products do not match."
+                  "vi": "Năm P góp 25, hai O góp 4. Hai tích chưa cân.",
+                  "en": "Five P give 25 and two O give 4. The products do not match."
                 }
               },
               {
                 "text": {
-                  "vi": "Viết Al₆O₆",
-                  "en": "Write Al₆O₆"
+                  "vi": "Viết P₁₀O₁₀",
+                  "en": "Write P₁₀O₁₀"
                 },
                 "feedback": {
-                  "vi": "6 là tổng hoá trị cần đạt mỗi bên. Con phải chia cho hoá trị để tìm chỉ số.",
-                  "en": "6 is the total for each side. Divide by each valency to find the subscripts."
+                  "vi": "10 là tổng hoá trị mỗi bên, không phải số nguyên tử. Con phải chia cho hoá trị để tìm chỉ số.",
+                  "en": "10 is the total for each side, not the number of atoms. Divide by each valency to find the subscripts."
                 }
               }
             ],
             "explain": {
-              "vi": "Dùng tổng chung 6 từ bài lập công thức. Chia cho 3 được 2 Al, chia cho 2 được 3 O.",
-              "en": "Reuse the common total of 6. Divide by 3 for 2 Al and by 2 for 3 O."
+              "vi": "Tổng chung là 10. Chia cho 5 được 2 P, chia cho 2 được 5 O.",
+              "en": "The shared total is 10. Divide by 5 for 2 P and by 2 for 5 O."
             }
           }
         ]
@@ -633,45 +633,45 @@
           {
             "id": "rule",
             "front": {
-              "vi": "Muốn kiểm tra công thức của hợp chất hai nguyên tố, con so hai số nào?",
-              "en": "Which totals do you compare when checking a two-element formula?"
+              "vi": "Khi soát lỗi công thức hai nguyên tố, điều kiện nào phải đạt?",
+              "en": "When checking a two-element formula, what condition must hold?"
             },
             "back": {
-              "vi": "So số nguyên tử nhân hoá trị ở mỗi phía. Hai tích phải bằng nhau.",
-              "en": "Compare the atom count times valency on each side. The products must match."
+              "vi": "Tích chỉ số nhân hoá trị hai bên phải bằng nhau và tỉ lệ chỉ số phải tối giản.",
+              "en": "Both subscript × valency products must be equal, and the subscripts must be in the simplest ratio."
             }
           },
           {
             "id": "count",
             "front": {
-              "vi": "Chỉ số cho biết gì?",
-              "en": "What does a subscript tell you?"
+              "vi": "Số nhỏ viết thấp áp dụng cho nguyên tố nào?",
+              "en": "Which element does a small subscript apply to?"
             },
             "back": {
-              "vi": "Chỉ số đếm nguyên tử của nguyên tố đứng ngay trước nó.",
-              "en": "A subscript counts atoms of the element immediately before it."
+              "vi": "Số viết thấp ở chân chỉ áp dụng cho đúng nguyên tố đứng liền trước nó.",
+              "en": "A subscript applies strictly to the single element symbol right before it."
             }
           },
           {
             "id": "one",
             "front": {
-              "vi": "Khi chỉ có một nguyên tử, con có viết chỉ số 1 không?",
-              "en": "Do you write a subscript of 1 for one atom?"
+              "vi": "Kí hiệu không ghi chỉ số thì con tính chỉ số bằng mấy?",
+              "en": "What subscript do you use when none is written?"
             },
             "back": {
-              "vi": "Không. Kí hiệu đứng một mình có chỉ số ngầm định là 1.",
-              "en": "No. A symbol on its own has an implied subscript of 1."
+              "vi": "Ta tính chỉ số bằng 1 vì quy ước không ghi số 1 sau kí hiệu nguyên tố.",
+              "en": "Use 1, because chemical formulas omit the subscript 1 after a symbol."
             }
           },
           {
             "id": "myth",
             "front": {
-              "vi": "Một bạn nhầm ở đâu khi đọc công thức?",
-              "en": "What can go wrong when reading a formula?"
+              "vi": "Vì sao không được thay 2H₂O bằng H₂O₂ dù đều có số 2?",
+              "en": "Why can you not replace 2H₂O with H₂O₂ even though both have a 2?"
             },
             "back": {
-              "vi": "Hệ số nhân cả công thức. Chỉ số nằm trong công thức và chỉ đếm nguyên tử của nguyên tố đứng trước.",
-              "en": "A coefficient multiplies the whole formula. A subscript counts atoms of the preceding element."
+              "vi": "Số 2 đứng trước đếm hai phân tử nước, còn số 2 ở chân O đổi thành một chất khác hẳn.",
+              "en": "The front 2 counts two water molecules, while a subscript 2 on O creates a different substance."
             }
           },
           {
@@ -729,9 +729,9 @@
     caption: {"vi": "Dùng lại cách lập công thức. Hai tích phải bằng nhau và chỉ số ở tỉ lệ nhỏ nhất.", "en": "Reuse the formula rule. Both products must match and the subscripts must be in the simplest ratio."}
   };
   lesson.steps.apply.figure = {
-    svg: KL.svg.card(T(200, 62, "Al (III)     O (II)", "Al (III)     O (II)", { size: 32, weight: 800, fill: '#153054' }) +
-      T(200, 110, "Al₃O₂", "Al₃O₂", { size: 24, weight: 700, fill: '#153054' }), 145),
-    alt: {"vi": "Thẻ ghi Al₃O₂, Al hoá trị III và O hoá trị II.", "en": "Card showing Al₃O₂, aluminium of valency III and oxygen of valency II."}
+    svg: KL.svg.card(T(200, 62, "P (V)     O (II)", "P (V)     O (II)", { size: 32, weight: 800, fill: '#153054' }) +
+      T(200, 110, "P₅O₂", "P₅O₂", { size: 24, weight: 700, fill: '#153054' }), 145),
+    alt: {"vi": "Nhãn lọ chất hút ẩm ghi P₅O₂, P hoá trị V và O hoá trị II.", "en": "Drying-agent label showing P₅O₂, P of valency V and O of valency II."}
   };
   lesson.steps.summary.keyPoints = points.map(function (_, i) { return diagram(i); });
   /* Added 11/12/2026 (Tự soạn: own "valence hooks" idea, one hook per unit of valency; words and pictures our own) */
@@ -773,8 +773,8 @@
     figure: { svg: figSiO3, alt: { vi: 'Hàng trên minh hoạ SiO₂ cân bằng 1 nhân 4 bằng 2 nhân 2 bằng 4; hàng dưới là SiO₃ với hai tích 1 nhân 4 và 3 nhân 2 để dấu hỏi.', en: 'Top row shows SiO₂ balanced with 1 × IV = 4 and 2 × II = 4; bottom row shows SiO₃ with 1 × IV = ? and 3 × II = ?.' } },
     options: opts([
       ['Bên Si vẫn là 4, bên O tăng lên 6 nên hai tích lệch nhau', 'Si stays 4 while O rises to 6, so the two products no longer match', 'Đúng. Chỉ số của Si không đổi (1 × 4 = 4), còn bên O thành 3 × 2 = 6; hai tích lệch nhau nên SiO₃ sai.', 'Right. Si\'s subscript stays 1 (1 × 4 = 4), while O becomes 3 × 2 = 6; the products mismatch, so SiO₃ is wrong.'],
-      ['Cả hai bên cùng tăng lên 6 nên công thức vẫn đúng', 'Both sides rise to 6, so the formula stays correct', 'Chỉ số 3 đứng sau O chỉ nhân cho O (3 × 2 = 6), không làm thay đổi tích bên Si (vẫn 1 × 4 = 4).', 'The subscript 3 after O multiplies only O (3 × 2 = 6) and does not change Si\'s product (still 1 × 4 = 4).'],
-      ['Bên Si thành 12, bên O thành 6 nên rút gọn lại được', 'Si becomes 12 and O becomes 6, which can be simplified', 'Chỉ số của O không nhân sang Si; bên Si chỉ có 1 nguyên tử nên tích vẫn là 1 × 4 = 4.', 'O\'s subscript does not multiply Si; with 1 Si atom, Si\'s product remains 1 × 4 = 4.']
+      ['Cả hai bên cùng tăng lên 6 nên công thức vẫn đúng', 'Both sides rise to 6 together, so the formula remains correct', 'Chỉ số 3 đứng sau O chỉ nhân cho O (3 × 2 = 6), không làm thay đổi tích bên Si (vẫn 1 × 4 = 4).', 'The subscript 3 after O multiplies only O (3 × 2 = 6) and does not change Si\'s product (still 1 × 4 = 4).'],
+      ['Bên Si thành 12, bên O thành 6 nên rút gọn lại được', 'Si becomes 12 while O becomes 6, which can then be simplified', 'Chỉ số của O không nhân sang Si; bên Si chỉ có 1 nguyên tử nên tích vẫn là 1 × 4 = 4.', 'O\'s subscript does not multiply Si; with 1 Si atom, Si\'s product remains 1 × 4 = 4.']
     ]),
     explain: { vi: 'Đổi chỉ số O từ 2 thành 3 làm tích bên O tăng từ 4 lên 6, trong khi bên Si giữ nguyên 4, nên công thức SiO₃ sai.', en: 'Changing O\'s subscript from 2 to 3 raises O\'s product from 4 to 6 while Si stays 4, making SiO₃ incorrect.' } });
   KL.registerLesson(lesson);
@@ -783,7 +783,7 @@
 (function (root) { root.KL.extendLesson("c7-formula-check", {
  "figures": {
   "p-reduce": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"174\" height=\"148\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"107\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">Ca₂O₂</text><text x=\"107\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">II × 2 = 4</text><text x=\"107\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">II × 2 = 4</text><line x1=\"200\" y1=\"108\" x2=\"258\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"266,108 258,111.6 258,104.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"233\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Rút gọn?</text><text class=\"en\" x=\"233\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Simplify?</text></g><rect x=\"274\" y=\"64\" width=\"106\" height=\"88\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"327\" y=\"118\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"34\" width=\"154\" height=\"148\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"97\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">Ca₂O₂</text><text x=\"97\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">II × 2 = 4</text><text x=\"97\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">II × 2 = 4</text><line x1=\"182\" y1=\"108\" x2=\"258\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"266,108 258,111.6 258,104.4\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"224\" y=\"72\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Rút gọn?</text><text class=\"en\" x=\"224\" y=\"93\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Simplify?</text></g><rect x=\"274\" y=\"64\" width=\"106\" height=\"88\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"327\" y=\"118\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#c2410c\">?</text></svg>",
    "alt": {
     "vi": "Thẻ Ca2O2 có tích II × 2 = 4 bằng nhau, mũi tên rút gọn sang dấu hỏi.",
     "en": "Card Ca2O2 with balanced products II × 2 = 4 pointing via simplify arrow to ?."
@@ -804,10 +804,10 @@
    }
   },
   "p-product": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">MgCl ?</text><line x1=\"70\" y1=\"168\" x2=\"330\" y2=\"132\" stroke=\"#475569\" stroke-width=\"4\"/><polygon points=\"200,150 184,186 216,186\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"34\" y=\"92\" width=\"128\" height=\"48\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"98\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">II × 1 = 2</text><rect x=\"238\" y=\"64\" width=\"128\" height=\"48\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"302\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">I × 1 = 1</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">KS ?</text><line x1=\"70\" y1=\"132\" x2=\"330\" y2=\"168\" stroke=\"#475569\" stroke-width=\"4\"/><polygon points=\"200,150 184,186 216,186\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"34\" y=\"64\" width=\"128\" height=\"48\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"98\" y=\"94\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">I × 1 = 1</text><rect x=\"238\" y=\"92\" width=\"128\" height=\"48\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"302\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">II × 1 = 2</text></svg>",
    "alt": {
-    "vi": "Cân kiểm tra MgCl lệch giữa II × 1 = 2 và I × 1 = 1 kèm dấu hỏi.",
-    "en": "Tilted balance for MgCl comparing II × 1 = 2 against I × 1 = 1 with ?."
+    "vi": "Cân kiểm tra KS lệch giữa I × 1 = 1 và II × 1 = 2, bên phải nặng hơn, kèm dấu hỏi.",
+    "en": "Tilted balance for KS comparing I × 1 = 1 against II × 1 = 2, right side heavier, with ?."
    }
   },
   "a-label": {
@@ -818,10 +818,10 @@
    }
   },
   "a-bridge": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"22\" width=\"168\" height=\"62\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Al₃O₂  (×)</text><rect x=\"18\" y=\"114\" width=\"174\" height=\"72\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"208\" y=\"114\" width=\"174\" height=\"72\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"105\" y=\"158\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">III × ? = 6</text><text x=\"295\" y=\"158\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">II × ? = 6</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"22\" width=\"168\" height=\"62\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">P₅O₂</text><rect x=\"18\" y=\"114\" width=\"174\" height=\"72\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"208\" y=\"114\" width=\"174\" height=\"72\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"105\" y=\"158\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">V × ? = ?</text><text x=\"295\" y=\"158\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">II × ? = ?</text></svg>",
    "alt": {
-    "vi": "Thẻ Al3O2 sai, bên dưới có hai ô tích III × ? = 6 và II × ? = 6.",
-    "en": "Incorrect Al3O2 card with two product boxes III × ? = 6 and II × ? = 6 below."
+    "vi": "Nhãn P5O2 viết sai, bên dưới có hai ô tích V × ? = ? và II × ? = ?.",
+    "en": "Incorrect P5O2 label with two product boxes V × ? = ? and II × ? = ? below."
    }
   }
  },
@@ -834,21 +834,21 @@
    }
   },
   "count": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#1e293b\"><tspan fill=\"#2563eb\">2</tspan>H<tspan dy=\"12\" font-size=\"28\" fill=\"#ea580c\">2</tspan><tspan dy=\"-12\">O</tspan></text><line x1=\"124\" y1=\"54\" x2=\"146\" y2=\"76\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"151,81 142,78 148,72\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">2 phân tử</text><text class=\"en\" x=\"68\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">2 molecules</text></g><line x1=\"258\" y1=\"162\" x2=\"232\" y2=\"140\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"227,135 236,137 231,144\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"320\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">2 nguyên tử H</text><text class=\"en\" x=\"320\" y=\"198\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">2 H atoms</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#1e293b\"><tspan fill=\"#2563eb\">2</tspan>H<tspan dy=\"12\" font-size=\"28\" fill=\"#ea580c\">2</tspan><tspan dy=\"-12\">O</tspan></text><line x1=\"124\" y1=\"54\" x2=\"146\" y2=\"76\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"151,81 142,78 148,72\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">2 phân tử</text><text class=\"en\" x=\"68\" y=\"55\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">2 molecules</text></g><line x1=\"258\" y1=\"162\" x2=\"232\" y2=\"140\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><polygon points=\"227,135 236,137 231,144\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"312\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">2 nguyên tử H</text><text class=\"en\" x=\"312\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">2 H atoms</text></g></svg>",
    "alt": {
     "vi": "Kí hiệu 2H2O chỉ rõ 2 lớn là 2 phân tử, 2 nhỏ là 2 nguyên tử H.",
     "en": "Notation 2H2O pointing to coefficient 2 (2 molecules) and subscript 2 (2 H atoms)."
    }
   },
   "one": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"28\" width=\"352\" height=\"52\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">H₂O₁  →  H₂O</text><rect x=\"24\" y=\"94\" width=\"352\" height=\"52\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Na₁Cl₁  →  NaCl</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Chỉ số 1 không viết</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Omit subscript 1</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"28\" width=\"352\" height=\"52\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"200\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">H₂O₁  →  H₂O</text><rect x=\"24\" y=\"94\" width=\"352\" height=\"52\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Na₁Cl₁  →  NaCl</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Chỉ số 1 không viết</text><text class=\"en\" x=\"200\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Omit subscript 1</text></g></svg>",
    "alt": {
     "vi": "H2O1 viết thành H2O và Na1Cl1 viết thành NaCl vì chỉ số 1 không cần viết.",
     "en": "H2O1 becomes H2O and Na1Cl1 becomes NaCl because subscript 1 is omitted."
    }
   },
   "myth": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"42\" width=\"154\" height=\"136\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"93\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">2H₂O</text><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">2 phân tử nước</text><text class=\"en\" x=\"93\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">2 water mol.</text></g><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#dc2626\">≠</text><rect x=\"230\" y=\"42\" width=\"154\" height=\"136\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"307\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#991b1b\">H₂O₂</text><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">1 chất khác</text><text class=\"en\" x=\"307\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Other subst.</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"42\" width=\"158\" height=\"136\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"93\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e40af\">2H₂O</text><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">2 phân tử nước</text><text class=\"en\" x=\"93\" y=\"153\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">2 water mol.</text></g><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#dc2626\">≠</text><rect x=\"228\" y=\"42\" width=\"158\" height=\"136\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"307\" y=\"92\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#991b1b\">H₂O₂</text><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">1 chất khác</text><text class=\"en\" x=\"307\" y=\"153\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Other subst.</text></g></svg>",
    "alt": {
     "vi": "So sánh 2H2O (2 phân tử nước) khác hoàn toàn H2O2 (1 phân tử chất khác).",
     "en": "Comparing 2H2O (2 water molecules) not equal to H2O2 (1 different molecule)."
@@ -890,10 +890,10 @@
     "items": [
      {
       "text": {
-       "vi": "Al₂O₃ (tích 6 = 6)",
-       "en": "Al₂O₃ (products 6 = 6)"
+       "vi": "Al₂O₃",
+       "en": "Al₂O₃"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">Al₂O₃</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Al₂O₃</text></svg>",
       "alt": {
        "vi": "Thẻ lớn ghi công thức Al2O3.",
        "en": "Large card showing Al2O3."
@@ -909,7 +909,7 @@
        "vi": "Al₃O₂",
        "en": "Al₃O₂"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">Al₃O₂</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Al₃O₂</text></svg>",
       "alt": {
        "vi": "Thẻ lớn ghi công thức Al3O2.",
        "en": "Large card showing Al3O2."
@@ -922,18 +922,18 @@
      },
      {
       "text": {
-       "vi": "CaO",
-       "en": "CaO"
+       "vi": "Na₂O",
+       "en": "Na₂O"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">CaO</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Na₂O</text></svg>",
       "alt": {
-       "vi": "Thẻ lớn ghi công thức CaO.",
-       "en": "Large card showing CaO."
+       "vi": "Thẻ lớn ghi công thức Na2O.",
+       "en": "Large card showing Na2O."
       },
       "bucket": "b1",
       "feedback": {
-       "vi": "Ca(II) và O(II) có II × 1 = II × 1, đã rút gọn tối giản nên CaO đúng.",
-       "en": "Ca(II) and O(II) give II × 1 = II × 1 in simplest form, so CaO is correct."
+       "vi": "Na(I) và O(II) có I × 2 = II × 1 = 2, tỉ lệ 2 : 1 đã tối giản nên Na₂O đúng.",
+       "en": "Na(I) and O(II) give I × 2 = II × 1 = 2, and 2 : 1 is simplest, so Na₂O is correct."
       }
      },
      {
@@ -941,15 +941,15 @@
        "vi": "NaCl₂",
        "en": "NaCl₂"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">NaCl₂</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">NaCl₂</text></svg>",
       "alt": {
        "vi": "Thẻ lớn ghi công thức NaCl2.",
        "en": "Large card showing NaCl2."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Na(I) và Cl(I) cho I × 1 = 1 khác I × 2 = 2; công thức đúng là NaCl.",
-       "en": "Na(I) and Cl(I) give I × 1 ≠ I × 2; the correct formula is NaCl."
+       "vi": "I × 1 = 1 khác I × 2 = 2, hai tích lệch nhau.",
+       "en": "I × 1 = 1 ≠ I × 2 = 2, so the products do not match."
       }
      },
      {
@@ -957,7 +957,7 @@
        "vi": "CaCl₂",
        "en": "CaCl₂"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">CaCl₂</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">CaCl₂</text></svg>",
       "alt": {
        "vi": "Thẻ lớn ghi công thức CaCl2.",
        "en": "Large card showing CaCl2."
@@ -970,18 +970,18 @@
      },
      {
       "text": {
-       "vi": "Ca₂O₂",
-       "en": "Ca₂O₂"
+       "vi": "Ca₂Cl₄",
+       "en": "Ca₂Cl₄"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">Ca₂O₂</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Ca₂Cl₄</text></svg>",
       "alt": {
-       "vi": "Thẻ lớn ghi công thức Ca2O2.",
-       "en": "Large card showing Ca2O2."
+       "vi": "Thẻ lớn ghi công thức Ca2Cl4.",
+       "en": "Large card showing Ca2Cl4."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Tuy tích bằng nhau nhưng tỉ lệ 2 : 2 chưa tối giản; cần rút gọn thành CaO.",
-       "en": "Although products match, 2 : 2 is not simplified; reduce it to CaO."
+       "vi": "Hai tích II × 2 = I × 4 = 4 bằng nhau nhưng tỉ lệ 2 : 4 chưa tối giản; cần rút gọn thành CaCl₂.",
+       "en": "The products II × 2 = I × 4 = 4 match, but 2 : 4 is not simplest; reduce it to CaCl₂."
       }
      }
     ]
@@ -995,62 +995,62 @@
     "type": "order",
     "kind": "connect",
     "prompt": {
-     "vi": "Bạn Nam viết công thức nhôm chloride là Al₃Cl. Sắp các bước kiểm tra và sửa công thức đúng.",
-     "en": "Nam wrote aluminium chloride as Al₃Cl. Order the steps to check and fix the formula."
+     "vi": "Bạn Nam viết công thức methane là C₄H. Sắp các bước kiểm tra và sửa công thức đúng.",
+     "en": "Nam wrote methane as C₄H. Order the steps to check and fix the formula."
     },
     "explain": {
      "vi": "Khi kiểm tra công thức, luôn so sánh hai tích hoá trị × chỉ số; nếu lệch thì chọn lại tỉ lệ tối giản và bỏ chỉ số 1.",
-     "en": "Always compare valence × subscript products; if unequal, choose the simplest matching ratio and omit subscript 1."
+     "en": "Always compare valency × subscript products; if unequal, choose the simplest matching ratio and omit subscript 1."
     },
     "items": [
      {
       "text": {
-       "vi": "Ghi hoá trị Al(III) và Cl(I)",
-       "en": "Note valences Al(III) and Cl(I)"
+       "vi": "Ghi hoá trị C(IV) và H(I)",
+       "en": "Write valencies C(IV) and H(I)"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">Al: III · Cl: I</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"22\" width=\"172\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">C: IV</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">H: I</text></svg>",
       "alt": {
-       "vi": "Bảng nhỏ ghi Al hoá trị III và Cl hoá trị I.",
-       "en": "Mini card showing Al: III and Cl: I."
+       "vi": "Thẻ ghi C hoá trị IV và H hoá trị I.",
+       "en": "Card showing C: IV and H: I."
       }
      },
      {
       "text": {
-       "vi": "Thử tích: 3·3 khác 1·1",
-       "en": "Test products: 3·3 ≠ 1·1"
+       "vi": "Thử tích: 4·4 khác 1·1",
+       "en": "Test products: 4·4 is not 1·1"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"22\" width=\"172\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">III × 3 ≠ I × 1</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"22\" width=\"172\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">IV × 4</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">≠ I × 1</text></svg>",
       "alt": {
-       "vi": "Cân lệch ghi III × 3 = 9 khác I × 1 = 1.",
-       "en": "Unbalanced check III × 3 = 9 ≠ I × 1 = 1."
+       "vi": "Thẻ ghi IV × 4 khác I × 1.",
+       "en": "Card showing IV × 4 ≠ I × 1."
       }
      },
      {
       "text": {
-       "vi": "Chọn x=1, y=3",
-       "en": "Pick x=1, y=3"
+       "vi": "Chọn 1 C và 4 H",
+       "en": "Choose 1 C and 4 H"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"22\" width=\"172\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">III × 1 = I × 3</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"22\" width=\"172\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">IV × 1</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">= I × 4</text></svg>",
       "alt": {
-       "vi": "Cân thăng bằng ghi III × 1 = I × 3 = 3.",
-       "en": "Balanced check III × 1 = I × 3 = 3."
+       "vi": "Thẻ ghi IV × 1 = I × 4.",
+       "en": "Card showing IV × 1 = I × 4."
       }
      },
      {
       "text": {
-       "vi": "Viết gọn đúng là AlCl₃",
-       "en": "Write final formula AlCl₃"
+       "vi": "Viết gọn đúng là CH₄",
+       "en": "Write the correct formula CH₄"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"22\" width=\"164\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"78\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">AlCl₃</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"22\" width=\"172\" height=\"96\" rx=\"14\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">CH₄</text></svg>",
       "alt": {
-       "vi": "Thẻ hoàn chỉnh ghi AlCl3 bỏ chỉ số 1.",
-       "en": "Final card showing AlCl3 omitting subscript 1."
+       "vi": "Thẻ ghi công thức CH4, không viết chỉ số 1.",
+       "en": "Card showing CH4, with subscript 1 omitted."
       }
      }
     ],
     "wrongFeedback": {
-     "vi": "Bước đầu là xác định đúng hoá trị của từng nguyên tố: Al(III) và Cl(I).",
-     "en": "First check each element's valence: Al(III) and Cl(I)."
+     "vi": "Bước đầu là xác định đúng hoá trị của từng nguyên tố: C(IV) và H(I).",
+     "en": "First check each element's valency: C(IV) and H(I)."
     }
    }
   }
@@ -1060,36 +1060,36 @@
   "type": "open",
   "kind": "find-error",
   "prompt": {
-   "vi": "Lan nói: “Hai kí hiệu 2CO và CO₂ đều có 2 nguyên tử và đều chỉ cùng một chất vì viết gọn giống nhau.” Lan sai ở điểm nào?",
-   "en": "Lan says: \"Both 2CO and CO₂ have a 2 and represent the same substance.\" Where is Lan wrong?"
+   "vi": "Minh thấy CO và CO₂ đều gồm C và O nên nói: “Một trong hai công thức chắc chắn viết sai.” Minh sai ở đâu?",
+   "en": "Minh sees CO and CO₂, both made of C and O, and says: \"One of these formulas must be wrong.\" Where is Minh wrong?"
   },
   "points": [
    {
-    "vi": "Hệ số 2 đứng trước trong 2CO chỉ 2 phân tử carbon monoxide (mỗi phân tử gồm 1 C, 1 O).",
-    "en": "The front 2 in 2CO means 2 separate CO molecules (each has 1 C and 1 O)."
+    "vi": "CO: C hoá trị II, II × 1 = II × 1.",
+    "en": "CO: C has valency II, II × 1 = II × 1."
    },
    {
-    "vi": "Chỉ số 2 nhỏ ở chân trong CO₂ thuộc công thức 1 phân tử carbon dioxide (1 C liên kết 2 O).",
-    "en": "The subscript 2 in CO₂ belongs to 1 carbon dioxide molecule (1 C bonded to 2 O)."
+    "vi": "CO₂: C hoá trị IV, IV × 1 = II × 2.",
+    "en": "CO₂: C has valency IV, IV × 1 = II × 2."
    },
    {
-    "vi": "Do đó 2CO và CO₂ là hai chất hoàn toàn khác nhau, không thể đổi chỗ số 2.",
-    "en": "Thus 2CO and CO₂ are completely different substances; the 2 cannot be moved."
+    "vi": "C có nhiều hoá trị, nên phải biết hoá trị trong chất đó rồi mới kiểm.",
+    "en": "C has more than one valency, so find its valency in that substance before checking."
    }
   ],
   "model": {
-   "vi": "Lan sai vì vị trí số 2 có ý nghĩa khác hẳn. Trong 2CO, số 2 đứng trước là hệ số chỉ 2 phân tử CO (chất khí độc), còn trong CO₂, số 2 nhỏ ở chân O là chỉ số cho biết 1 phân tử gồm 1 C và 2 O (khí carbon dioxide). Đây là hai chất khác nhau.",
-   "en": "Lan is wrong because the position of 2 changes the meaning. In 2CO, the front 2 is a coefficient for 2 separate CO molecules, while in CO₂ the subscript 2 means 1 molecule with 1 C and 2 O. They are different substances."
+   "vi": "Minh sai vì C có nhiều hoá trị. Trong CO, C hoá trị II: II × 1 = II × 1. Trong CO₂, C hoá trị IV: IV × 1 = II × 2. Hai tích đều cân nên cả hai công thức đều đúng, chỉ là hai chất khác nhau.",
+   "en": "Minh is wrong because C has more than one valency. In CO, C has valency II: II × 1 = II × 1. In CO₂, C has valency IV: IV × 1 = II × 2. Both checks balance, so both formulas are correct; they are two different substances."
   },
   "explain": {
-   "vi": "Hệ số đứng trước chỉ số lượng phân tử, còn chỉ số ở chân quyết định thành phần tạo nên chính chất đó.",
-   "en": "A front coefficient counts molecules, whereas a subscript defines the chemical identity of the substance."
+   "vi": "Cùng hai nguyên tố vẫn có thể tạo nhiều chất. Con dùng hoá trị của C trong từng chất để kiểm, không dùng một hoá trị cho mọi chất.",
+   "en": "The same two elements can form several substances. Check each one with the valency of C in that substance, not one valency for all."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"72\" cy=\"70\" r=\"16\" fill=\"#475569\"/><circle cx=\"106\" cy=\"70\" r=\"16\" fill=\"#ef4444\"/><circle cx=\"72\" cy=\"116\" r=\"16\" fill=\"#475569\"/><circle cx=\"106\" cy=\"116\" r=\"16\" fill=\"#ef4444\"/><text x=\"100\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">2CO</text><circle cx=\"256\" cy=\"94\" r=\"16\" fill=\"#ef4444\"/><circle cx=\"294\" cy=\"94\" r=\"18\" fill=\"#475569\"/><circle cx=\"332\" cy=\"94\" r=\"16\" fill=\"#ef4444\"/><text x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">CO₂</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"168\" cy=\"88\" r=\"38\" fill=\"#475569\"/><circle cx=\"236\" cy=\"88\" r=\"34\" fill=\"#dc2626\"/><text x=\"166\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ffffff\">C</text><text x=\"238\" y=\"96\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ffffff\">O</text><text x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e40af\">CO</text></svg>",
    "alt": {
-    "vi": "Trái: 2 phân tử CO tách rời; phải: 1 phân tử CO2 gồm 1 C giữa 2 O.",
-    "en": "Left: two separate CO molecules; right: one CO2 molecule of 1 C between 2 O."
+    "vi": "Một phân tử CO gồm 1 nguyên tử C và 1 nguyên tử O.",
+    "en": "One CO molecule made of 1 C atom and 1 O atom."
    }
   }
  }

@@ -83,8 +83,8 @@
   var GRID = { cols: 6, rows: 4 };
   var PATTERNS = [
     { axis: 'v', cells: [2, 8, 13, 20] },
-    { axis: 'v', cells: [1, 7, 8, 14, 20] },
-    { axis: 'h', cells: [1, 3, 7, 8, 10] }
+    { axis: 'v', cells: [1, 7, 8, 14] },
+    { axis: 'h', cells: [0, 1, 3, 7, 8, 10] }
   ];
   function cellRC(idx) { return [Math.floor(idx / GRID.cols), idx % GRID.cols]; }
   function cellAt(r, c) { return r * GRID.cols + c; }
@@ -238,6 +238,18 @@
     return out;
   }
 
+  function escXml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function wt(x, y, vi, en, opts) {
+    opts = opts || {};
+    var vs = Math.max(22, opts.size || 22);
+    var es = Math.max(20, Math.round(vs * 0.85));
+    var gap = Math.max(Math.ceil(vs * 1.15), 26);
+    var anchor = opts.anchor || 'middle';
+    var fill = opts.fill || INK;
+    var weight = opts.weight || 700;
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + vs + '" font-weight="' + weight + '" fill="' + fill + '">' + escXml(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + es + '" font-weight="' + weight + '" fill="' + fill + '">' + escXml(en) + '</text></g>';
+  }
   function foldAndBuild(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
     KL.ui.addStyle('m3-symmetry',
@@ -245,7 +257,7 @@
       '.sy-row button{min-height:46px;font-weight:800}.sy-row button[aria-pressed="true"]{border-color:var(--subj, var(--primary));background:var(--subj-soft, var(--info-soft));box-shadow:inset 0 0 0 2px var(--subj, var(--primary))}.sy-grid{display:grid;gap:3px;margin:.6rem auto 0;width:max-content}' +
       '.sy-grid button{width:46px;height:46px;border:2px solid #94a3b8;border-radius:8px;background:#fff;padding:0}' +
       '.sy-grid .sy-given{background:#c4b5fd;border-color:#6d28d9}.sy-grid .sy-pick{background:#fde68a;border-color:#c2410c}' +
-      '.sy-grid .sy-axv{border-right-width:6px}.sy-grid .sy-axh{border-bottom-width:6px}' +
+      '.sy-grid .sy-axv{border-right:7px solid #6d28d9}.sy-grid .sy-axh{border-bottom:7px solid #6d28d9}' +
       '.sy-note{margin:.3rem 0 0;font-size:.9rem}');
     var wrap = h('div.sy-lab');
     host.appendChild(wrap);
@@ -287,23 +299,29 @@
       pane.appendChild(msg);
       pane.appendChild(h('p.sy-note', null, bi({ vi: 'Bấm từng đường xem hai nửa có đè khít không.', en: 'Press each line to see whether the halves land on each other.' })));
       function draw() {
-        var V = verts(st.shape), cands = model.foldCandidates(st.shape), k = 1.9, ox = 90, oy = 40, s = '';
-        s += '<polygon points="' + put(V, ox, oy, k) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="5" stroke-linejoin="round"/>';
+        var V = verts(st.shape), cands = model.foldCandidates(st.shape), k = 1.45, ox = 36, oy = 42, s = '';
+        s += '<polygon points="' + put(V, ox, oy, k) + '" fill="#e0e7ff" stroke="' + DPURPLE + '" stroke-width="4" stroke-linejoin="round"/>';
+        var rings = [];
         cands.forEach(function (c) {
-          var seg = segment(V, c.angle, 12), a = seg.angle * Math.PI / 180;
+          var seg = segment(V, c.angle, 10), a = seg.angle * Math.PI / 180;
+          /* số đặt ở đầu x2,y2; nếu đè vòng số trước thì đặt ở đầu kia của đường */
+          function ringAt(px, py, dir) { return [ox + px * k + dir * 14 * Math.cos(a), oy + py * k + dir * 14 * Math.sin(a)]; }
+          var ring = ringAt(seg.x2, seg.y2, 1);
+          if (rings.some(function (q) { return Math.hypot(q[0] - ring[0], q[1] - ring[1]) < 34; })) ring = ringAt(seg.x1, seg.y1, -1);
+          rings.push(ring);
           var col = st.tried[c.id] ? (c.ok ? GREEN : RED) : MUTED;
           s += '<line class="ax" x1="' + (ox + seg.x1 * k).toFixed(1) + '" y1="' + (oy + seg.y1 * k).toFixed(1) + '" x2="' + (ox + seg.x2 * k).toFixed(1) +
-            '" y2="' + (oy + seg.y2 * k).toFixed(1) + '" stroke="' + col + '" stroke-width="4" stroke-dasharray="10 8"/>';
-          s += '<circle cx="' + (ox + seg.x2 * k + 16 * Math.cos(a)).toFixed(1) + '" cy="' + (oy + seg.y2 * k + 16 * Math.sin(a)).toFixed(1) +
-            '" r="19" fill="#ffffff" stroke="' + col + '" stroke-width="3"/>';
-          s += num((ox + seg.x2 * k + 16 * Math.cos(a)).toFixed(1), (oy + seg.y2 * k + 16 * Math.sin(a) + 11).toFixed(1), String(c.label), col, 30);
+            '" y2="' + (oy + seg.y2 * k).toFixed(1) + '" stroke="' + col + '" stroke-width="3.5" stroke-dasharray="9 7"/>';
+          s += '<circle class="ring" cx="' + ring[0].toFixed(1) + '" cy="' + ring[1].toFixed(1) +
+            '" r="15" fill="#ffffff" stroke="' + col + '" stroke-width="2.5"/>';
+          s += num(ring[0].toFixed(1), (ring[1] + 8).toFixed(1), String(c.label), col, 24);
         });
-        s += num(430, 70, String(Object.keys(st.tried).length ? cands.filter(function (c) { return st.tried[c.id] && c.ok; }).length : 0), GREEN, 60);
-        s += S.arrow(330, 130, 380, 130, MUTED);
+        s += num(332, 74, String(Object.keys(st.tried).length ? cands.filter(function (c) { return st.tried[c.id] && c.ok; }).length : 0), GREEN, 48);
+        s += S.arrow(236, 120, 272, 120, MUTED);
         /* đáp số chỉ hiện khi con đã thử hết các đường (trước đó là dấu ?) */
         var allTried = cands.every(function (c) { return st.tried[c.id]; });
-        s += num(430, 190, allTried ? String(model.axesOf(st.shape)) : '?', DPURPLE, 60);
-        art.innerHTML = frame(640, 260, s);
+        s += num(332, 178, allTried ? String(model.axesOf(st.shape)) : '?', DPURPLE, 48);
+        art.innerHTML = frame(400, 240, s);
         count.textContent = Object.keys(st.tried).length ? cands.filter(function (c) { return st.tried[c.id] && c.ok; }).length + ' / ' + cands.length : '—';
         KL.ui.clear(lines);
         cands.forEach(function (c) {
@@ -321,7 +339,7 @@
         else setMsg(msg, { vi: 'Lệch. Hai nửa thò ra ngoài, đường ' + hit.label + ' không phải đường đối xứng.', en: 'Not shut. The halves stick out, so line ' + hit.label + ' is not a line of symmetry.' });
         if (all) {
           var n = model.axesOf(st.shape);
-          setMsg(msg, { vi: 'Hình này gấp khít được ' + n + ' đường.', en: 'This shape folds shut along ' + n + ' lines.' });
+          setMsg(msg, { vi: 'Hình này gấp khít được ' + n + ' đường.', en: 'This shape folds shut along ' + n + (n === 1 ? ' line.' : ' lines.') });
           if (st.shape === 'square' && n === 4 && !st.done.sq) { st.done.sq = true; ctx.done('fold4'); }
           if (st.shape === 'parallelogram' && !st.done.pa) { st.done.pa = true; ctx.done('fold0'); }
         }
@@ -346,27 +364,27 @@
       pane.appendChild(msg);
       function draw() {
         var p = model.mirrorPattern(st.level), s = '';
-        s += S.t(160, 44, 'Đường kẻ', 'Fold line', { size: 30, weight: 800, fill: DPURPLE });
+        s += wt(96, 44, 'Đường kẻ', 'Fold line', { size: 22, weight: 800, fill: DPURPLE });
         s += p.axis === 'v'
-          ? '<line x1="300" y1="20" x2="300" y2="200" stroke="' + DPURPLE + '" stroke-width="6" stroke-dasharray="12 9"/>'
-          : '<line x1="120" y1="110" x2="480" y2="110" stroke="' + DPURPLE + '" stroke-width="6" stroke-dasharray="12 9"/>';
-        s += S.t(500, 44, 'tô ô bên kia', 'fill the other side', { size: 30, weight: 800, fill: INK });
-        s += num(500, 130, String(p.cells.length + p.answer.length), DPURPLE, 54);
-        s += S.t(500, 180, 'ô cả hình', 'cells in all', { size: 30, weight: 700, fill: MUTED });
-        art.innerHTML = frame(640, 220, s);
+          ? '<line x1="196" y1="20" x2="196" y2="180" stroke="' + DPURPLE + '" stroke-width="5" stroke-dasharray="10 8"/>'
+          : '<line x1="20" y1="104" x2="190" y2="104" stroke="' + DPURPLE + '" stroke-width="5" stroke-dasharray="10 8"/>';
+        s += wt(306, 44, 'Tô bên kia', 'Fill across', { size: 22, weight: 800, fill: INK });
+        s += num(306, 120, String(p.cells.length + p.answer.length), DPURPLE, 44);
+        s += wt(306, 158, 'ô cả hình', 'cells total', { size: 22, weight: 700, fill: MUTED });
+        art.innerHTML = frame(400, 200, s);
         KL.ui.clear(grid);
         grid.style.gridTemplateColumns = 'repeat(' + GRID.cols + ', 46px)';
         for (var i = 0; i < GRID.cols * GRID.rows; i++) {
           (function (idx) {
             var rc = model.cellRC(idx), side = model.cellSide(idx, p.axis);
             var cls = 'sy-cell';
-            if (side === 'given') cls += ' sy-given';
+            if (p.cells.indexOf(idx) >= 0) cls += ' sy-given';   // chỉ các ô đã tô; ô còn lại của nửa cho sẵn để trắng và vẫn khoá
             if (st.picked[idx]) cls += ' sy-pick';
-            if (p.axis === 'v' && rc[1] === GRID.cols / 2) cls += ' sy-axv';
-            if (p.axis === 'h' && rc[0] === GRID.rows / 2) cls += ' sy-axh';
+            if (p.axis === 'v' && rc[1] === GRID.cols / 2 - 1) cls += ' sy-axv';
+            if (p.axis === 'h' && rc[0] === GRID.rows / 2 - 1) cls += ' sy-axh';
             var b = h('button', {
               type: 'button', 'class': cls, 'data-role': 'cell', 'data-value': String(idx),
-              'aria-label': 'hang ' + (rc[0] + 1) + ' cot ' + (rc[1] + 1),
+              'aria-label': 'Hàng ' + (rc[0] + 1) + ', cột ' + (rc[1] + 1) + ' | Row ' + (rc[0] + 1) + ', column ' + (rc[1] + 1),
               disabled: side === 'given', onclick: function () { if (side !== 'given') { st.picked[idx] = !st.picked[idx]; draw(); } }
             });
             grid.appendChild(b);
@@ -385,7 +403,7 @@
         } else {
           var miss = p.answer.filter(function (i) { return picked.indexOf(i) < 0; }).length;
           var extra = picked.filter(function (i) { return p.answer.indexOf(i) < 0; }).length;
-          setMsg(msg, { vi: 'Còn thiếu ' + miss + ' ô, tô thừa ' + extra + ' ô. Đếm ô cách đường kẻ cho bằng nhau.', en: 'Missing ' + miss + ' cells, ' + extra + ' too many. Count cells away from the line on both sides.' });
+          setMsg(msg, { vi: 'Còn thiếu ' + miss + ' ô, tô thừa ' + extra + ' ô. Đếm ô cách đường kẻ cho bằng nhau.', en: 'Missing ' + miss + (miss === 1 ? ' cell, ' : ' cells, ') + extra + ' too many. Count cells away from the line on both sides.' });
         }
       }
       draw();
@@ -412,10 +430,10 @@
       function draw() {
         var s = '', i;
         for (i = 0; i < SOLID_IDS.length; i++) {
-          s += solid(SOLID_IDS[i], 90 + i * 160, 105, 96);
-          s += num(90 + i * 160, 195, String(i + 1), INK, 34);
+          s += solid(SOLID_IDS[i], 52 + i * 97, 82, 54);
+          s += num(52 + i * 97, 166, String(i + 1), INK, 28);
         }
-        art.innerHTML = frame(640, 220, s);
+        art.innerHTML = frame(400, 190, s);
         KL.ui.clear(picks);
         SOLID_IDS.forEach(function (id, k) {
           var lab = model.solidLabel(id);
@@ -444,7 +462,7 @@
             ? { vi: model.solidLabel(bad).vi + ' có mặt phẳng nên không lăn, nó chỉ trượt.', en: 'The ' + model.solidLabel(bad).en + ' has flat faces, so it slides instead of rolling.' }
             : { vi: model.solidLabel(bad).vi + ' lăn ra khỏi chồng vì thiếu mặt phẳng.', en: 'The ' + model.solidLabel(bad).en + ' rolls out of the stack: too few flat faces.' });
         } else {
-          setMsg(msg, { vi: 'Đủ rồi nhưng còn thiếu ' + model.solidLabel(need[0]).vi + '.', en: 'Right so far, but the ' + model.solidLabel(need[0]).en + ' is missing.' });
+          setMsg(msg, { vi: 'Đúng rồi, nhưng còn thiếu ' + model.solidLabel(need[0]).vi + '.', en: 'Right so far, but the ' + model.solidLabel(need[0]).en + ' is missing.' });
         }
       }
       draw();

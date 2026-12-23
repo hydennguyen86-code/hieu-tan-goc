@@ -8,37 +8,51 @@
   var LEAVES = {
     mit: {
       id: 'mit',
-      vi: 'Lá mít (dài 5 cm)',
-      en: 'Jackfruit leaf (5 cm long)',
-      full: 10,
-      halfPlus: 6,
+      vi: 'Lá mít dài 5 cm',
+      en: 'Jackfruit leaf, 5 cm long',
+      full: 6,
+      halfPlus: 10,
       underHalf: 4,
-      /* 7x5 grid: 2=full (10), 1=half+ (6), 0=underHalf (4), -1=empty */
+      /* Outline in cell units; the grid below is checked against it by sampling in the test. 2=full (6), 1=half+ (10), 0=underHalf (4), -1=empty */
+      shape: { bx: 1.04, tx: 6, y: 2, ax: 3.79, W: 1.89, h1x: 0.5, h1y: 1.6, h2: 1.99, h3: 2.13, h4x: 0.37, h4y: 0.32 },
       grid: [
         [-1, 0, 1, 1, 1, 0, -1],
         [-1, 1, 2, 2, 2, 1, -1],
-        [-1, 2, 2, 2, 2, 2, -1],
-        [-1, 1, 2, 2, 0, 0, -1],
+        [-1, 1, 2, 2, 2, 1, -1],
+        [-1, 0, 1, 1, 1, 0, -1],
         [-1, -1, -1, -1, -1, -1, -1]
       ]
     },
     muong: {
       id: 'muong',
-      vi: 'Lá rau muống (dài 7 cm)',
-      en: 'Water spinach leaf (7 cm long)',
+      vi: 'Lá rau muống dài 7 cm',
+      en: 'Water spinach leaf, 7 cm long',
       full: 6,
       halfPlus: 4,
-      underHalf: 4,
-      /* 7x5 grid: 2=full (6), 1=half+ (4), 0=underHalf (4), spans all 7 cols (7 cm) */
+      underHalf: 10,
+      /* 2=full (6), 1=half+ (4), 0=underHalf (10); the leaf spans all 7 columns (7 cm) */
+      shape: { bx: 0.1, tx: 6.9, y: 2, ax: 3.44, W: 1.25, h1x: 0.53, h1y: 0.25, h2: 1.74, h3: 2.33, h4x: 0.81, h4y: 0.3 },
       grid: [
-        [-1, -1, 0, 1, -1, -1, -1],
-        [-1, 0, 1, 2, 1, 0, -1],
-        [1, 2, 2, 2, 2, 2, 0],
-        [-1, -1, -1, -1, -1, -1, -1],
+        [-1, -1, 0, 0, 0, -1, -1],
+        [0, 1, 2, 2, 2, 1, 0],
+        [0, 1, 2, 2, 2, 1, 0],
+        [-1, -1, 0, 0, 0, -1, -1],
         [-1, -1, -1, -1, -1, -1, -1]
       ]
     }
   };
+
+  /* Leaf outline as one path: base -> upper edge -> tip -> lower edge -> base; ox, oy = grid corner, k = cell size */
+  function outline(p, ox, oy, k) {
+    function pt(x, y) { return Math.round((ox + x * k) * 100) / 100 + ' ' + Math.round((oy + y * k) * 100) / 100; }
+    function edge(s) {
+      return [pt(p.bx, p.y), pt(p.bx + p.h1x, p.y + s * p.h1y), pt(p.ax - p.h2, p.y + s * p.W), pt(p.ax, p.y + s * p.W),
+        pt(p.ax + p.h3, p.y + s * p.W), pt(p.tx - p.h4x, p.y + s * p.h4y), pt(p.tx, p.y)];
+    }
+    var u = edge(-1), d = edge(1);
+    return 'M' + u[0] + ' C' + u.slice(1, 4).join(' ') + ' C' + u.slice(4, 7).join(' ') +
+      ' C' + [d[5], d[4], d[3]].join(' ') + ' C' + [d[2], d[1], d[0]].join(' ') + ' Z';
+  }
 
   function countCells(leaf) {
     if (!leaf) return 0;
@@ -58,7 +72,7 @@
     return false;
   }
 
-  var model = { LEAVES: LEAVES, countCells: countCells, compare: compare, check: check };
+  var model = { LEAVES: LEAVES, outline: outline, countCells: countCells, compare: compare, check: check };
 
   function widget(el, ctx) {
     var ui = KL.ui, S = KL.svg;
@@ -68,7 +82,7 @@
     var solvedCount = false;
     var solvedCompare = false;
 
-    var svg = S.el('svg', { viewBox: '0 0 380 356', class: 'kl-svg', role: 'img', 'aria-label': 'Leaf area 1 cm square grid' });
+    var svg = S.el('svg', { viewBox: '0 0 380 404', class: 'kl-svg', role: 'img', 'aria-label': 'Leaf area 1 cm square grid' });
     var readout = ui.h('div', { class: 'kl-readout' }, []);
     var msg = ui.h('div', { class: 'kl-note' }, []);
 
@@ -77,16 +91,23 @@
     function draw() {
       clearSvg();
       var leaf = LEAVES[curKey];
-      svg.appendChild(S.el('rect', { x: 8, y: 8, width: 364, height: 340, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(190, 32, { vi: leaf.vi + ' (giả sử)', en: leaf.en + ' (assumed)' }, { size: 22, weight: 800, fill: '#15803d' }));
+      svg.appendChild(S.el('rect', { x: 8, y: 8, width: 364, height: 388, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(S.biText(190, 32, leaf, { size: 22, gap: 25, weight: 800, fill: '#15803d' }));
 
-      var ox = 50, oy = 68, sz = 40;
+      var ox = 50, oy = 76, sz = 40;
       /* Soft translucent leaf silhouette behind grid so squares start uncolored until tapped */
-      if (curKey === 'mit') {
-        svg.appendChild(S.el('ellipse', { cx: ox + 3.4 * sz, cy: oy + 2.0 * sz, rx: 2.35 * sz, ry: 1.55 * sz, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2.5 }));
-      } else {
-        svg.appendChild(S.el('ellipse', { cx: ox + 3.4 * sz, cy: oy + 1.85 * sz, rx: 3.35 * sz, ry: 0.95 * sz, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2.5 }));
+      var p = leaf.shape, len = p.tx - p.bx, my = oy + p.y * sz;
+      function line(x1, y1, x2, y2, w) {
+        svg.appendChild(S.el('line', { x1: ox + x1 * sz, y1: my + y1 * sz, x2: ox + x2 * sz, y2: my + y2 * sz, stroke: '#15803d', 'stroke-width': w, 'stroke-linecap': 'round' }));
       }
+      line(p.bx - 0.6, 0, p.bx, 0, 4);   // stalk: outside the counted blade
+      svg.appendChild(S.el('path', { 'data-outline': leaf.id, d: outline(p, ox, oy, sz), fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+      line(p.bx, 0, p.tx - 0.3, 0, 1.8);
+      [0.2, 0.4, 0.6].forEach(function (t) {
+        var x = p.bx + t * len, up = p.W * (t < 0.5 ? 0.66 : 0.5);
+        line(x, 0, x + 0.6, -up, 1.2);
+        line(x, 0, x + 0.6, up, 1.2);
+      });
 
       for (var r = 0; r < 5; r++) {
         for (var c = 0; c < 7; c++) {
@@ -96,7 +117,7 @@
           var fill = 'rgba(255, 255, 255, 0.01)';   // not 'none': an unfilled rect only takes taps on its border
           if (isMarked) {
             if (v === 2) fill = 'rgba(134, 239, 172, 0.78)';
-            else if (v === 1) fill = 'rgba(187, 247, 208, 0.78)';
+            else if (v === 1) fill = 'rgba(147, 197, 253, 0.78)';
             else if (v === 0) fill = 'rgba(254, 243, 199, 0.85)';
             else fill = 'rgba(226, 232, 240, 0.65)';
           }
@@ -131,15 +152,15 @@
       }
 
       /* Plain-word bilingual legend (Rule 43 & 35) */
-      svg.appendChild(S.biText(190, 290, { vi: 'Ô tô kín nửa trở lên thì đếm', en: 'Half or more covered: count' }, { size: 22, weight: 800, fill: '#15803d' }));
-      svg.appendChild(S.biText(190, 326, { vi: 'Ô tô chưa tới nửa thì bỏ', en: 'Less than half covered: skip' }, { size: 22, weight: 800, fill: '#c2410c' }));
+      svg.appendChild(S.biText(190, 306, { vi: 'Ô che từ nửa trở lên thì đếm', en: 'Half or more covered: count' }, { size: 22, gap: 25, weight: 800, fill: '#15803d' }));
+      svg.appendChild(S.biText(190, 362, { vi: 'Ô chưa tới nửa thì bỏ', en: 'Less than half covered: skip' }, { size: 22, gap: 25, weight: 800, fill: '#c2410c' }));
 
       var nMarked = Object.keys(marked).filter(function (x) { return marked[x] && x.indexOf(curKey + ':') === 0; }).length;
       var showDetail = (curKey === 'mit' && solvedCount) || (curKey === 'muong' && solvedCompare);
       readout.textContent = '';
       readout.appendChild(ui.bi({
-        vi: leaf.vi + ' · Đã chấm: ' + nMarked + ' ô' + (showDetail ? ' · ' + leaf.full + ' ô trọn, ' + leaf.halfPlus + ' ô che nửa trở lên, ' + leaf.underHalf + ' ô chưa tới nửa · Kết quả: ' + countCells(leaf) + ' cm²' : ''),
-        en: leaf.en + ' · Marked: ' + nMarked + (showDetail ? ' · ' + leaf.full + ' full, ' + leaf.halfPlus + ' half or more, ' + leaf.underHalf + ' under half · Result: ' + countCells(leaf) + ' cm²' : '')
+        vi: leaf.vi + ' (giả sử) · Đã chấm: ' + nMarked + ' ô' + (showDetail ? ' · ' + leaf.full + ' ô trọn, ' + leaf.halfPlus + ' ô che nửa trở lên, ' + leaf.underHalf + ' ô chưa tới nửa · Kết quả: ' + countCells(leaf) + ' cm²' : ''),
+        en: leaf.en + ' (assumed) · Marked: ' + nMarked + (showDetail ? ' · ' + leaf.full + ' full, ' + leaf.halfPlus + ' half or more, ' + leaf.underHalf + ' under half · Result: ' + countCells(leaf) + ' cm²' : '')
       }, 'span'));
     }
 
@@ -148,7 +169,7 @@
 
     var q1 = ui.h('div', { class: 'kl-row' }, [
       ui.bi({ vi: 'Nhiệm vụ 1: Đếm ô trọn và ô che nửa trở lên, Lá mít có diện tích ước lượng bao nhiêu cm²? ', en: 'Task 1: Count full and half-or-more squares. What is the Jackfruit leaf area in cm²? ' }, 'span'),
-      ui.h('button', { type: 'button', class: 'kl-btn', onclick: function () { ansCount(10); } }, ['10 cm²']),
+      ui.h('button', { type: 'button', class: 'kl-btn', onclick: function () { ansCount(6); } }, ['6 cm²']),
       ui.h('button', { type: 'button', class: 'kl-btn', onclick: function () { ansCount(16); } }, ['16 cm²']),
       ui.h('button', { type: 'button', class: 'kl-btn', onclick: function () { ansCount(20); } }, ['20 cm²'])
     ]);
@@ -165,7 +186,7 @@
       if (check('check-count', val)) {
         solvedCount = true;
         ctx.done('check-count');
-        msg.appendChild(ui.bi({ vi: 'Đúng! Lá mít có 10 + 6 = 16 cm² (bỏ 4 ô chưa tới nửa).', en: 'Right! Jackfruit leaf is 10 + 6 = 16 cm² (skip 4 under-half squares).' }, 'span'));
+        msg.appendChild(ui.bi({ vi: 'Đúng! Lá mít có 6 + 10 = 16 cm² (bỏ 4 ô chưa tới nửa).', en: 'Right! Jackfruit leaf is 6 + 10 = 16 cm² (skip 4 under-half squares).' }, 'span'));
         draw();
       } else {
         msg.appendChild(ui.bi({ vi: 'Chưa đúng: nhớ cộng ô trọn với ô che nửa trở lên, bỏ ô chưa tới nửa.', en: 'Try again: add full and half-or-more squares, skip under-half ones.' }, 'span'));
