@@ -210,8 +210,13 @@
     return result;
   }
 
+  /** Opening the home page alone adds empty containers (today.evidence, mock.exams...): only a stored value counts as learning (0 and false do). */
+  function holdsValue(v) {
+    if (v == null) return false;
+    return typeof v !== 'object' || Object.keys(v).some(function (k) { return holdsValue(v[k]); });
+  }
   function hasLearning(profile) {
-    return profile.unlockAll || PROGRESS_FIELDS.slice(1).some(function (key) { return Object.keys(profile[key] || {}).length; });
+    return profile.unlockAll || PROGRESS_FIELDS.slice(1).some(function (key) { return holdsValue(profile[key]); });
   }
 
   // Three-way merge. Keep a lesson, review card or exam attempt atomic: combining

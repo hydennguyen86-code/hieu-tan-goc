@@ -101,7 +101,7 @@ async function checkTwoDeviceLabsSync(browser) {
       server.once('exit', (code) => reject(new Error('server exited ' + code)));
       server.stdout.on('data', (d) => { const m = d.toString().match(/http:\/\/127\.0\.0\.1:\d+/); if (m) resolve(m[0]); });
     });
-    async function openDevice() {
+    async function openDevice(slowFirst) {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
       await context.addInitScript(() => { window.__KL_TIME_SCALE = 0.01; });
       const net = { up: true };
@@ -109,6 +109,7 @@ async function checkTwoDeviceLabsSync(browser) {
         const req = route.request(), u = new URL(req.url()), headers = await req.allHeaders();
         if (!net.up && u.pathname.startsWith('/api/')) return route.abort('internetdisconnected');
         if (req.method() !== 'GET') headers.origin = site;
+        if (slowFirst && u.pathname.startsWith('/api/progress/')) { const ms = slowFirst; slowFirst = 0; await new Promise((r) => setTimeout(r, ms)); }
         const res = await L.forward(origin + u.pathname + u.search, { method: req.method(), headers, body: req.postData() ?? undefined });
         await route.fulfill({ status: res.status, contentType: res.headers.get('content-type') || undefined, body: Buffer.from(await res.arrayBuffer()) });
       });
@@ -136,7 +137,17 @@ async function checkTwoDeviceLabsSync(browser) {
     })]);
 
     const d2 = await openDevice();
+    await d2.page.waitForFunction(() => !!(window.KL.store.active().today.labs || {})['m3-measure'], null, { timeout: 30000 });   // a busy machine can pass the 3.5 s boot limit
+    // On a slow machine the boot sync gives up after 3.5 s: the home opens first and the server copy arrives right after.
+    await d2.page.waitForFunction(() => { const labs = window.KL.store.active().today.labs; return !!(labs && labs['m3-measure']); }, null, { timeout: 30000 });
     assert.equal(await d2.page.evaluate(() => window.KL.store.active().today.labs['m3-measure'].predict), 0);
+
+    // Slow first load on a new device: the boot sync gives up after 3.5 s and the home opens empty. Opening the home only adds empty
+    // containers to the profile: that is not learning, so the server copy must still arrive, with no "two devices differ" warning.
+    const d3 = await openDevice(4500);
+    await d3.page.waitForFunction(() => { const labs = window.KL.store.active().today.labs; return !!(labs && labs['m3-measure']); }, null, { timeout: 30000 });
+    assert.notEqual(await d3.page.evaluate(() => window.KL.goldSync.status().state), 'conflict');
+    await d3.page.close();
 
     // Offline partial update on d1 (advances lab) + lesson start on d2 -> auto-merges cleanly on reconnect!
     d1.page.net.up = false;
