@@ -232,7 +232,7 @@
       if (z === 11 || z === 19) setMsg({ vi: e.name + ' có 1 electron lớp ngoài cùng, nằm ở nhóm IA. Nhóm IA còn ai nữa?', en: e.name + ' has 1 outer electron and sits in group IA. Who else is in group IA?' });
       else if (z === 2) setMsg({ vi: 'Helium chỉ có 2 electron nhưng lớp duy nhất của nó đã đầy, giống cách xếp 8 electron rất bền của neon và argon. Vì thế nó ở nhóm VIIIA.', en: 'Helium has only 2 electrons, but its single shell is full, like the very stable outer 8 of neon and argon. That is why it is in group VIIIA.' });
       else if (z === 1) setMsg({ vi: 'Hydrogen có 1 electron nên đứng ở nhóm IA, nhưng nó là chất khí, một phi kim, không giống các kim loại cùng cột.', en: 'Hydrogen has 1 electron so it stands in group IA, but it is a gas, a non-metal, unlike the metals below it.' });
-      else if (z === 18) setMsg({ vi: 'Argon (khoảng 40 amu) nặng hơn potassium (khoảng 39 amu) mà vẫn đứng trước, vì bảng xếp theo số proton chứ không theo khối lượng.', en: 'Argon (about 40 amu) is heavier than potassium (about 39 amu) yet comes BEFORE it: the table is ordered by protons, not by mass.' });
+      else if (z === 18) setMsg({ vi: 'So sánh số hiệu nguyên tử và khối lượng của Ar (Z = 18) với K (Z = 19): bảng xếp theo số proton tăng dần.', en: 'Compare atomic number and mass for Ar (Z = 18) and K (Z = 19): the table follows increasing proton count.' });
       else setMsg(null);
     }
     function newMystery() {

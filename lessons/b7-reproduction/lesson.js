@@ -5,11 +5,18 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, onCircle = KL.svg.onCircle;
+  var KL = root.KL, onCircle = KL.svg.onCircle;
   var M = KL.widgets['b7-reproduction/propagate'].model, D = M.draw;
   var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', RED = '#dc2626', ORANGE = '#c2410c', BLUE = '#1d4ed8', PURPLE = '#7e22ce',
     AMBER = '#b45309', PINK = '#be185d', TEAL = '#0f766e', BARK = '#92400e', BARKLINE = '#78350f';
 
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  /** Bilingual label like KL.svg.t, but the English line is never smaller than 18 and sits at least 1.15 x the font size below. */
+  function T(x, y, vi, en, o) {
+    var a = ' x="' + x + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.fill ? ' fill="' + o.fill + '"' : ''), w = o.weight ? ' font-weight="' + o.weight + '"' : '', two = en !== vi;
+    return '<g class="bi-svg"><text' + (two ? ' class="vi"' : '') + a + w + ' y="' + y + '" font-size="' + o.size + '">' + esc(vi) + '</text>' +
+      (two ? '<text class="en"' + a + ' y="' + (y + Math.round(o.size * 1.15)) + '" font-size="' + Math.max(18, Math.round(o.size * 0.8)) + '">' + esc(en) + '</text>' : '') + '</g>';
+  }
   function pic(inner, h) {
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
@@ -126,11 +133,11 @@
 
   /* ---------------- hook ---------------- */
   var picHook = pic(
-    D.plant('buoi', 78, 168, 1.05) + lab(84, 194, 'Bưởi ngon nhà ông', ['Grandpa\'s', 'tasty pomelo'], INK, 18) +
+    D.plant('buoi', 78, 168, 1.05) + lab(88, 194, 'Bưởi nhà ông', 'Grandpa\'s pomelo', INK, 18) +
     D.arrow(136, 96, 198, 78, MUTED, 4) + D.methodIcon('seed', 236, 74, 0.8) + lab(236, 118, 'gieo hạt', 'sow a seed', AMBER, 18) + D.arrow(268, 74, 302, 74, MUTED, 4) +
     '<rect x="310" y="38" width="76" height="72" rx="12" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>' + T(348, 86, '?', '?', { size: 34, weight: 800, fill: PURPLE }) +
     D.arrow(136, 152, 198, 172, MUTED, 4) + D.methodIcon('layering', 236, 178, 0.8) + lab(236, 226, 'chiết cành', 'air layering', GREEN, 18) + D.arrow(268, 178, 302, 178, MUTED, 4) +
-    '<rect x="310" y="142" width="76" height="72" rx="12" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>' + T(348, 190, '?', '?', { size: 34, weight: 800, fill: PURPLE }), 252);
+    '<rect x="310" y="142" width="76" height="72" rx="12" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>' + T(348, 190, '?', '?', { size: 34, weight: 800, fill: PURPLE }), 256);
 
   /* ---------------- why: chain 1 (asexual reproduction in plants) ---------------- */
   var picVeg = pic(
@@ -148,7 +155,7 @@
     '<rect x="276" y="158" width="114" height="14" rx="5" fill="#a16207" opacity="0.85"/>' +
     '<path d="M280,148 C300,118 366,116 386,146 C366,164 300,166 280,148 Z" fill="#86efac" stroke="#15803d" stroke-width="2.5"/><path d="M286,147 L380,145" stroke="#15803d" stroke-width="1.5"/>' +
     [[302, 131], [333, 125], [364, 130]].map(function (p) { return D.sprout(p[0], p[1], 0.7) + D.roots(p[0], p[1] + 1, 0.2); }).join('') +
-    lab(67, 196, 'khoai lang', 'sweet potato', INK, 18) + lab(200, 196, 'khoai tây', 'potato', INK, 18) + lab(333, 196, 'lá bỏng', 'kalanchoe', INK, 18), 226);
+    lab(67, 196, 'khoai lang', 'sweet potato', INK, 18) + lab(200, 196, 'khoai tây', 'potato', INK, 18) + lab(333, 196, 'lá bỏng', 'kalanchoe', INK, 18), 228);
 
   var picCutting = (function () {
     var s = '';
@@ -161,13 +168,13 @@
     // 2. the cut piece with its buds
     s += '<rect x="185" y="104" width="10" height="52" rx="3" fill="#b08968" stroke="#7c5a3a" stroke-width="1.5"/>';
     [[196, 114], [184, 130], [196, 146]].forEach(function (p) { s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="3.4" ry="2.6" fill="#7c5a3a"/>'; });
-    s += line(222, 98, 199, 112, '#7c2d12') + lab(234, 92, 'mắt', 'bud', '#7c2d12', 18);
+    s += line(222, 98, 199, 112, '#7c2d12') + lab(238, 68, 'mắt', 'bud', '#7c2d12', 18);
     s += D.arrow(250, 136, 286, 136, MUTED, 4);
     // 3. planted in damp soil: roots below, a shoot from the top bud
     s += D.soil(284, 150, 108, 54) + '<path d="M324,184 L344,128" stroke="#b08968" stroke-width="10" stroke-linecap="round"/>' +
       '<ellipse cx="341" cy="138" rx="3.2" ry="2.5" fill="#7c5a3a"/>' + D.roots(324, 186, 0.5) + D.sprout(345, 126, 1.2);
-    s += lab(60, 222, 'cây mẹ', 'mother plant', INK, 18) + lab(190, 222, 'đoạn cành', 'a cut piece', INK, 18) + lab(326, 222, 'ra rễ, nảy chồi', 'roots and shoots', GREEN, 18);
-    return pic(s, 246);
+    s += lab(66, 224, 'cây mẹ', 'mother plant', INK, 18) + lab(190, 224, 'đoạn cành', 'a cut piece', INK, 18) + lab(322, 224, 'ra rễ, nảy chồi', 'roots, shoots', GREEN, 18);
+    return pic(s, 252);
   })();
 
   var picLayering = (function () {
@@ -188,7 +195,7 @@
       '<ellipse cx="52" cy="176" rx="19" ry="13" fill="#a16207" stroke="#78350f" stroke-width="2"/>' + D.roots(46, 184, 0.5) + D.roots(60, 182, 0.4);
     return pic(at(0, 0, 1, p1) + at(133, 0, 1, p2) + at(267, 0, 1, p3) + divider(133, 14, 214) + divider(267, 14, 214) +
       num(44, 28, 1) + num(177, 28, 2) + num(311, 28, 3) +
-      lab(67, 232, 'bóc khoanh vỏ', 'remove a bark ring', INK, 18) + lab(200, 232, 'bó bầu đất', 'wrap in moist soil', INK, 18) + lab(322, 232, 'ra rễ: cắt, trồng', 'rooted: cut, plant', GREEN, 18), 256);
+      lab(66, 234, 'bóc vỏ', 'strip bark', INK, 18) + lab(200, 234, 'bó đất', 'wrap in soil', INK, 18) + lab(333, 234, 'cắt trồng', 'cut, plant', GREEN, 18), 262);
   })();
 
   /* Added 11/12/2026 (Tự soạn theo picLayering của bài; words and pictures our own) */
@@ -204,23 +211,29 @@
     return pic(s, 236);
   })();
 
-  var picGraftTissue = (function () {
-    var s = D.soil(12, 168, 172, 40) + D.roots(70, 172, 0.8) +
+  /** a scion on a rootstock, trunk centred on x = 70; the labels start at x = 106 */
+  function graft() {
+    return D.soil(12, 168, 172, 40) + D.roots(70, 172, 0.8) +
       '<rect x="58" y="108" width="24" height="62" fill="' + BARK + '" stroke="' + BARKLINE + '" stroke-width="2"/>' +
       '<rect x="63" y="50" width="14" height="62" rx="3" fill="#65a30d" stroke="#3f6212" stroke-width="2"/>' +
       D.leaf(70, 56, -40, 0.9) + D.leaf(70, 56, 40, 0.9) + D.leaf(68, 78, -70, 0.8) + D.leaf(72, 84, 70, 0.8) +
       '<rect x="54" y="100" width="32" height="16" rx="3" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="1.8"/><path d="M60,100 l8,16 M70,100 l8,16 M80,100 l5,10" stroke="' + MUTED + '" stroke-width="1.4"/>' +
-      line(108, 70, 80, 74, GREEN) + lab(148, 74, 'cành ghép', 'scion', GREEN, 18) +
-      line(108, 140, 83, 140, BARKLINE) + lab(148, 144, 'gốc ghép', 'rootstock', BARKLINE, 18);
+      line(102, 62, 80, 66, GREEN) + lab(106, 66, 'cành ghép', 'scion', GREEN, 18, 'start') +
+      line(102, 134, 83, 138, BARKLINE) + lab(106, 138, 'gốc ghép', 'rootstock', BARKLINE, 18, 'start');
+  }
+  var picGraftTissue = (function () {
+    var s = graft();
     [250, 300, 350].forEach(function (x) {
       s += '<path d="M' + (x - 14) + ',68 L' + (x - 14) + ',150 A14,14 0 0 0 ' + (x + 14) + ',150 L' + (x + 14) + ',68" fill="#eff6ff" stroke="' + MUTED + '" stroke-width="2.5"/>' +
         '<path d="M' + (x - 12.5) + ',124 L' + (x + 12.5) + ',124 L' + (x + 12.5) + ',150 A12.5,12.5 0 0 1 ' + (x - 12.5) + ',150 Z" fill="#fde68a"/>' +
         D.roots(x, 128, 0.25) + D.sprout(x, 126, 0.95) + '<rect x="' + (x - 17) + '" y="62" width="34" height="9" rx="3" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="1.2"/>';
     });
-    s += divider(200, 14, 214) + lab(300, 30, 'trong ống nghiệm', 'in test tubes', MUTED, 18) +
-      lab(100, 228, 'ghép', 'grafting', INK, 18) + lab(300, 228, 'nuôi cấy mô', 'tissue culture', INK, 18);
-    return pic(s, 252);
+    s += divider(210, 14, 214) + lab(304, 28, 'trong ống nghiệm', 'in test tubes', MUTED, 18) +
+      lab(100, 230, 'ghép', 'grafting', INK, 18) + lab(300, 230, 'nuôi cấy mô', 'tissue culture', INK, 18);
+    return pic(s, 260);
   })();
+  /** step 6: the graft alone (the picture above a-orchid must not name tissue culture) */
+  var picGraft = pic(at(102, 0, 1, graft()), 220);
 
   /** mother plant (and father plant for sexual reproduction) above, three young plants below; same layout as the widget */
   function familyPic(kind) {
@@ -234,7 +247,7 @@
     s += D.arrow(200, 190, 200, 220, MUTED, 4);
     var rows = M.traits(kind === 'same' ? 'cutting' : 'seed');
     [80, 200, 320].forEach(function (x, k) { s += D.plant('cuc', x, 314, 0.66, rows[k]); });
-    return pic(s, 324);
+    return pic(s, 326);
   }
   var picAsexual = familyPic('same');
   var picSexual = familyPic('mixed');
@@ -244,50 +257,51 @@
     '<path d="M10,170 Q100,162 200,170 T390,168 L390,182 L10,182 Z" fill="#a8a29e"/>' +
     hydra(60, 170, 1, 1) + D.arrow(100, 140, 140, 140, MUTED, 4) + hydra(196, 170, 1, 2) + D.arrow(264, 140, 300, 140, MUTED, 4) +
     hydra(330, 170, 1, 0) + hydra(372, 170, 0.5, 0) +
-    lab(60, 204, 'chồi nhô ra', 'a bud appears', INK, 18) + lab(200, 204, 'chồi lớn dần', 'the bud grows', INK, 18) + lab(348, 204, 'tách ra', 'it breaks off', INK, 18), 228);
+    lab(62, 206, 'chồi nhô ra', 'bud appears', INK, 18) + lab(200, 206, 'chồi lớn dần', 'bud grows', INK, 18) + lab(340, 206, 'tách ra', 'breaks off', INK, 18), 234);
 
   var picStar = pic(
     starfish(70, 104, 52, [0, 72, 144, 216, 288]) +
     '<path d="' + (function () { var a = onCircle(70, 104, 62, 324), b = onCircle(70, 104, 62, 108); return 'M' + a.x + ',' + a.y + ' L70,104 L' + b.x + ',' + b.y; })() + '" fill="none" stroke="' + INK + '" stroke-width="2.5" stroke-dasharray="6 4"/>' +
     D.arrow(136, 104, 172, 104, MUTED, 4) +
     starfish(234, 110, 46, [0, 72], [144, 216, 288]) + starfish(340, 110, 46, [144, 216, 288], [0, 72]) +
-    lab(287, 30, 'màu nhạt: phần mọc lại', 'pale: the part growing back', MUTED, 18) +
-    lab(70, 196, '1 con bị đứt', '1 broken starfish', INK, 18) + lab(287, 196, '2 con mới', '2 new starfish', GREEN, 18), 222);
+    lab(287, 30, 'màu nhạt: phần mọc lại', 'pale: growing back', MUTED, 18) +
+    lab(90, 198, '1 con bị đứt', '1 broken starfish', INK, 18) + lab(287, 198, '2 con mới', '2 new starfish', GREEN, 18), 228);
 
   var picBeeParth = pic(
-    '<rect x="126" y="12" width="266" height="104" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2" stroke-dasharray="6 5"/>' +
-    D.bee(62, 112, 1.3) + lab(62, 160, 'ong chúa', 'queen bee', INK, 18) +
-    lab(204, 34, 'trứng không thụ tinh', 'unfertilised egg', ORANGE, 18) +
-    D.arrow(102, 96, 142, 76, MUTED, 3.5) + egg(158, 76) + D.arrow(172, 76, 206, 76, MUTED, 3.5) + D.bee(244, 80, 1.05) + lab(334, 86, 'ong đực', 'drone', ORANGE, 18) +
-    D.arrow(102, 128, 142, 152, MUTED, 3.5) + egg(158, 156) + D.arrow(172, 156, 206, 156, MUTED, 3.5) + D.bee(244, 160, 0.85) + lab(334, 166, 'ong thợ', 'worker bee', INK, 18) +
-    lab(204, 200, 'trứng được thụ tinh', 'fertilised egg', INK, 18), 226);
+    '<rect x="126" y="10" width="266" height="116" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2" stroke-dasharray="6 5"/>' +
+    D.bee(62, 124, 1.3) + lab(62, 170, 'ong chúa', 'queen bee', INK, 18) +
+    lab(259, 32, 'trứng không thụ tinh', 'unfertilised egg', ORANGE, 18) +
+    D.arrow(102, 108, 142, 94, MUTED, 3.5) + egg(158, 92) + D.arrow(172, 92, 206, 92, MUTED, 3.5) + D.bee(244, 96, 1.05) + lab(334, 90, 'ong đực', 'drone', ORANGE, 18) +
+    D.arrow(102, 140, 142, 162, MUTED, 3.5) + egg(158, 166) + D.arrow(172, 166, 206, 166, MUTED, 3.5) + D.bee(244, 170, 0.85) + lab(334, 164, 'ong thợ', 'worker bee', INK, 18) +
+    lab(204, 214, 'trứng được thụ tinh', 'fertilised egg', INK, 18), 244);
 
   /* ---------------- why: chain 3 (flowers, sexual reproduction in plants) ---------------- */
   var picFlower = pic(
     at(200, 214, 1, D.flower({})) +
     lab(6, 24, 'Nhị', 'Stamen', AMBER, 18, 'start') + lab(394, 24, 'Nhuỵ', 'Pistil', GREEN, 18, 'end') +
-    line(84, 66, 146, 98, AMBER) + lab(6, 70, 'bao phấn', 'anther', AMBER, 18, 'start') +
+    line(96, 66, 146, 98, AMBER) + lab(6, 70, 'bao phấn', 'anther', AMBER, 18, 'start') +
     line(76, 118, 161, 156, AMBER) + lab(6, 122, 'chỉ nhị', 'filament', AMBER, 18, 'start') +
-    line(94, 170, 132, 166, PINK) + lab(6, 174, 'tràng hoa', 'petals', PINK, 18, 'start') +
+    line(98, 170, 132, 166, PINK) + lab(6, 174, 'tràng hoa', 'petals', PINK, 18, 'start') +
     line(66, 222, 138, 208, GREEN) + lab(6, 226, 'lá đài', 'sepal', GREEN, 18, 'start') +
     line(70, 274, 178, 222, '#4d7c0f') + lab(6, 278, 'đế hoa', 'receptacle', '#4d7c0f', 18, 'start') +
-    line(312, 70, 214, 78, GREEN) + lab(394, 74, 'đầu nhuỵ', 'stigma', GREEN, 18, 'end') +
+    line(306, 70, 214, 78, GREEN) + lab(394, 74, 'đầu nhuỵ', 'stigma', GREEN, 18, 'end') +
     line(312, 126, 204, 140, GREEN) + lab(394, 130, 'vòi nhuỵ', 'style', GREEN, 18, 'end') +
-    line(352, 182, 204, 173, GREEN) + lab(394, 186, 'noãn', 'ovule', GREEN, 18, 'end') +
-    line(312, 238, 218, 201, GREEN) + lab(394, 242, 'bầu nhuỵ', 'ovary', GREEN, 18, 'end'), 302);
+    line(342, 182, 204, 173, GREEN) + lab(394, 186, 'noãn', 'ovule', GREEN, 18, 'end') +
+    line(304, 238, 218, 201, GREEN) + lab(394, 242, 'bầu nhuỵ', 'ovary', GREEN, 18, 'end'), 308);
 
   var picSexes = pic(
-    at(70, 168, 0.58, D.flower({ noStalk: true })) + at(200, 168, 0.58, D.flower({ noStalk: true, pistil: false })) + at(330, 168, 0.58, D.flower({ noStalk: true, stamens: false })) +
-    lab(70, 32, 'lưỡng tính', 'bisexual', PURPLE, 18) + lab(265, 32, 'đơn tính', 'unisexual', PURPLE, 18) +
-    '<path d="M148,66 L148,58 L382,58 L382,66" fill="none" stroke="' + PURPLE + '" stroke-width="2"/>' + divider(134, 14, 216) +
-    lab(70, 206, 'nhị và nhuỵ', 'stamens + pistil', INK, 18) + lab(200, 206, 'hoa đực: nhị', 'male: stamens', AMBER, 18) + lab(330, 206, 'hoa cái: nhuỵ', 'female: pistil', GREEN, 18), 232);
+    at(82, 214, 0.58, D.flower({ noStalk: true })) + at(222, 214, 0.58, D.flower({ noStalk: true, pistil: false })) + at(336, 214, 0.58, D.flower({ noStalk: true, stamens: false })) +
+    lab(82, 30, 'lưỡng tính', 'bisexual', PURPLE, 18) + lab(279, 30, 'đơn tính', 'unisexual', PURPLE, 18) +
+    '<path d="M176,72 L176,64 L386,64 L386,72" fill="none" stroke="' + PURPLE + '" stroke-width="2"/>' + divider(164, 14, 274) +
+    lab(222, 92, 'hoa đực', 'male', AMBER, 18) + lab(336, 92, 'hoa cái', 'female', GREEN, 18) +
+    lab(82, 250, 'nhị và nhuỵ', 'stamens + pistil', INK, 18) + lab(227, 250, 'chỉ có nhị', 'stamens only', AMBER, 18) + lab(338, 250, 'chỉ có nhuỵ', 'pistil only', GREEN, 18), 282);
 
   var picPollinate = pic(
     at(95, 204, 0.62, D.flower({ noStalk: true })) + at(305, 204, 0.62, D.flower({ noStalk: true })) +
     '<path d="M128,126 Q150,64 178,64 M224,66 Q290,58 304,104" fill="none" stroke="#ca8a04" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>' +
     D.arrow(296, 88, 304, 104, '#ca8a04', 2.5) + D.bee(200, 64, 1, true) +
     '<circle cx="299" cy="113" r="3.4" fill="#fde047" stroke="#ca8a04" stroke-width="1"/><circle cx="309" cy="111" r="3.4" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>' +
-    lab(56, 84, 'hạt phấn', 'pollen', AMBER, 18) + line(344, 62, 311, 107, GREEN) + lab(352, 36, 'đầu nhuỵ', 'stigma', GREEN, 18), 226);
+    lab(56, 84, 'hạt phấn', 'pollen', AMBER, 18) + line(342, 66, 311, 107, GREEN) + lab(350, 34, 'đầu nhuỵ', 'stigma', GREEN, 18), 226);
 
   var picFertilise = pic(
     // left: pistil, the pollen tube grows from the stigma down the style to the ovule
@@ -297,16 +311,24 @@
     '<ellipse cx="46" cy="206" rx="15" ry="23" fill="#fef9c3" stroke="#a16207" stroke-width="2"/><circle cx="46" cy="214" r="6" fill="#f472b6" stroke="' + PINK + '" stroke-width="1.5"/>' +
     '<path d="M42,30 C44,60 48,90 46,120 C44,150 48,170 46,184" fill="none" stroke="#f97316" stroke-width="3"/>' +
     '<circle cx="42" cy="24" r="8" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><circle cx="46" cy="176" r="3.5" fill="#3b82f6"/><circle cx="47" cy="166" r="3.5" fill="#3b82f6"/>' +
-    line(92, 28, 52, 24, AMBER) + lab(96, 32, 'hạt phấn', 'pollen grain', AMBER, 18, 'start') +
-    line(92, 98, 50, 98, '#ea580c') + lab(96, 102, 'ống phấn', 'pollen tube', '#ea580c', 18, 'start') +
+    line(92, 28, 52, 24, AMBER) + lab(96, 32, 'hạt phấn', 'pollen', AMBER, 18, 'start') +
+    line(88, 98, 50, 98, '#ea580c') + lab(92, 102, 'ống phấn', 'pollen tube', '#ea580c', 18, 'start') +
     line(92, 206, 62, 206, AMBER) + lab(96, 210, 'noãn', 'ovule', AMBER, 18, 'start') +
-    divider(180, 14, 256) +
+    divider(200, 14, 276) +
     // right: male gamete + female gamete -> zygote
-    lab(232, 58, 'giao tử đực', 'male gamete', BLUE, 18) + lab(346, 58, 'giao tử cái', 'female gamete', PINK, 18) +
-    '<circle cx="232" cy="96" r="9" fill="#3b82f6" stroke="' + BLUE + '" stroke-width="1.5"/><circle cx="346" cy="96" r="15" fill="#f472b6" stroke="' + PINK + '" stroke-width="1.5"/>' +
-    T(289, 106, '+', '+', { size: 28, weight: 800, fill: MUTED }) + D.arrow(240, 112, 276, 150, MUTED, 3.5) + D.arrow(338, 116, 302, 150, MUTED, 3.5) +
-    '<circle cx="289" cy="174" r="20" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="2.5"/>' + lab(289, 226, 'hợp tử', 'zygote', PURPLE, 18), 268);
+    lab(264, 34, 'giao tử đực', 'male gamete', BLUE, 18) + lab(330, 88, 'giao tử cái', 'female gamete', PINK, 18) + line(236, 64, 236, 120, BLUE) +
+    '<circle cx="236" cy="134" r="9" fill="#3b82f6" stroke="' + BLUE + '" stroke-width="1.5"/><circle cx="346" cy="134" r="15" fill="#f472b6" stroke="' + PINK + '" stroke-width="1.5"/>' +
+    T(291, 144, '+', '+', { size: 28, weight: 800, fill: MUTED }) + D.arrow(244, 150, 278, 186, MUTED, 3.5) + D.arrow(338, 154, 304, 186, MUTED, 3.5) +
+    '<circle cx="291" cy="210" r="20" fill="#c084fc" stroke="' + PURPLE + '" stroke-width="2.5"/>' + lab(291, 254, 'hợp tử', 'zygote', PURPLE, 18), 288);
 
+  /** a fruit cut in half, centred on (300, 128): 3 seeds, each with an embryo */
+  function cutFruit() {
+    return '<path d="M300,66 l2,-10" stroke="#65a30d" stroke-width="4" stroke-linecap="round"/>' +
+      '<ellipse cx="300" cy="128" rx="72" ry="62" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><ellipse cx="300" cy="128" rx="63" ry="53" fill="#fed7aa"/>' +
+      [[300, 104], [276, 148], [324, 148]].map(function (p) {
+        return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="11" ry="15" fill="#a16207" stroke="#78350f" stroke-width="2"/><path d="M' + (p[0] - 3) + ',' + (p[1] + 6) + ' q-3,-10 4,-14 q5,4 1,10 Z" fill="#fde68a"/>';
+      }).join('');
+  }
   var picFruit = pic(
     // left: after fertilisation the petals fall; the ovary holds 3 ovules
     '<rect x="86" y="170" width="8" height="28" fill="#65a30d"/>' +
@@ -317,12 +339,12 @@
     '<ellipse cx="32" cy="150" rx="8" ry="16" transform="rotate(60 32 150)" fill="#f9a8d4" stroke="#db2777" stroke-width="1.5"/>' +
     D.arrow(146, 128, 200, 128, MUTED, 5) +
     // right: the fruit cut open, 3 seeds, each with an embryo
-    '<path d="M300,66 l2,-10" stroke="#65a30d" stroke-width="4" stroke-linecap="round"/>' +
-    '<ellipse cx="300" cy="128" rx="72" ry="62" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><ellipse cx="300" cy="128" rx="63" ry="53" fill="#fed7aa"/>' +
-    [[300, 104], [276, 148], [324, 148]].map(function (p) {
-      return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="11" ry="15" fill="#a16207" stroke="#78350f" stroke-width="2"/><path d="M' + (p[0] - 3) + ',' + (p[1] + 6) + ' q-3,-10 4,-14 q5,4 1,10 Z" fill="#fde68a"/>';
-    }).join('') +
-    lab(90, 222, 'bầu nhuỵ, 3 noãn', 'ovary, 3 ovules', GREEN, 18) + lab(300, 222, 'quả, 3 hạt', 'fruit, 3 seeds', ORANGE, 18), 250);
+    cutFruit() +
+    lab(90, 222, 'bầu nhuỵ, 3 noãn', 'ovary, 3 ovules', GREEN, 18) + lab(300, 222, 'quả, 3 hạt', 'fruit, 3 seeds', ORANGE, 18), 254);
+
+  /* p-stages: only the start and the end; the steps in between are the question */
+  var picStages = pic(at(96, 176, 0.8, D.flower({ noStalk: true })) + D.arrow(180, 128, 216, 128, MUTED, 5) + T(198, 108, '?', '?', { size: 34, weight: 800, fill: PURPLE }) + cutFruit() +
+    lab(96, 218, 'Hoa', 'Flower', PINK, 18) + lab(300, 218, 'Quả', 'Fruit', ORANGE, 18), 250);
 
   /* ---------------- why: chain 4 (sexual reproduction in animals) ---------------- */
   var picFishEggs = (function () {
@@ -338,10 +360,10 @@
   })();
 
   var picHenRabbit = pic(
-    divider(200, 14, 226) + at(80, 108, 0.66, hen(0, 0)) + egg(140, 166, 1.3) + D.arrow(152, 166, 164, 166, MUTED, 3) + chick(180, 168, 0.8) +
+    divider(200, 14, 226) + at(68, 108, 0.66, hen(0, 0)) + egg(122, 166, 1.3) + D.arrow(134, 166, 148, 166, MUTED, 3) + chick(166, 168, 0.8) +
     '<path d="M16,188 L192,188 M208,188 L392,188" stroke="#a8a29e" stroke-width="3"/>' +
     rabbit(282, 118, 1) + rabbit(236, 174, 0.36) + rabbit(290, 176, 0.36) + rabbit(344, 174, 0.36) +
-    lab(100, 220, 'gà: đẻ trứng', 'hen: lays eggs', INK, 18) + lab(300, 220, 'thỏ: đẻ con', 'rabbit: gives birth', INK, 18), 246);
+    lab(100, 220, 'gà: đẻ trứng', 'hen: lays eggs', INK, 18) + lab(300, 220, 'thỏ: đẻ con', 'rabbit: gives birth', INK, 18), 250);
 
   /* ---------------- why: chain 5 (what affects reproduction, how people control it) ---------------- */
   var picCarp = pic(
@@ -351,7 +373,7 @@
     [[250, 150], [262, 158], [274, 148], [286, 160], [298, 150], [254, 166], [268, 172], [282, 170], [296, 166], [310, 158]].map(function (p) {
       return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.4" fill="#fef3c7" stroke="#ca8a04" stroke-width="1.3"/>';
     }).join('') +
-    lab(100, 216, 'nước 12 °C: chưa đẻ', 'water 12 °C: no eggs', INK, 18) + lab(300, 216, 'nước 22 °C: đẻ trứng', 'water 22 °C: lays eggs', GREEN, 18), 242);
+    lab(100, 216, '12 °C: chưa đẻ', '12 °C: no eggs', INK, 18) + lab(300, 216, '22 °C: đẻ trứng', '22 °C: lays eggs', GREEN, 18), 246);
 
   var picDragon = pic(
     '<rect x="6" y="6" width="388" height="200" rx="12" fill="#1e293b"/>' +
@@ -361,7 +383,7 @@
     '<path d="M200,104 C170,84 128,92 112,140 M200,104 C230,84 272,92 288,140 M200,104 C196,92 176,86 160,94" fill="none" stroke="#166534" stroke-width="15" stroke-linecap="round"/>' +
     '<path d="M200,104 C170,84 128,92 112,140 M200,104 C230,84 272,92 288,140 M200,104 C196,92 176,86 160,94" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>' +
     dragonFlower(112, 154) + dragonFlower(288, 154) + '<ellipse cx="152" cy="98" rx="6" ry="10" transform="rotate(-50 152 98)" fill="#f9a8d4" stroke="#be185d" stroke-width="1.5"/>' +
-    lab(200, 234, 'Đêm mùa đông thắp đèn: ra hoa', 'Lamps on winter nights: it flowers', AMBER, 18), 262);
+    lab(200, 234, 'Đêm mùa đông thắp đèn: ra hoa', 'Lamps on winter nights: it flowers', AMBER, 18), 264);
 
   var picHelp = pic(
     divider(200, 14, 214) + at(100, 176, 0.55, D.flower({ noStalk: true })) +
@@ -370,45 +392,45 @@
     '<circle cx="104" cy="108" r="2.6" fill="#facc15"/><circle cx="110" cy="110" r="2.6" fill="#facc15"/>' +
     at(254, 182, 0.45, D.flower({ noStalk: true })) + at(350, 182, 0.45, D.flower({ noStalk: true })) +
     D.bee(272, 62, 0.85, true) + D.bee(340, 104, 0.75, true) +
-    lab(100, 220, 'thụ phấn nhân tạo', 'hand pollination', INK, 18) + lab(300, 220, 'bảo vệ ong', 'protect the bees', INK, 18), 244);
+    lab(100, 220, 'thụ phấn nhân tạo', 'hand pollination', INK, 18) + lab(300, 220, 'bảo vệ ong', 'protect the bees', INK, 18), 250);
 
   var picSeedless = pic(
     divider(200, 14, 200) + melon(100, 80, true) + melon(300, 80, false) +
     lab(100, 36, 'có hạt', 'with seeds', INK, 18) + lab(300, 36, 'không hạt', 'seedless', INK, 18) +
-    lab(300, 192, 'giống tam bội', 'triploid variety', ORANGE, 18), 220);
+    lab(300, 192, 'giống tam bội', 'triploid variety', ORANGE, 18), 222);
 
   /* ---------------- summary map ---------------- */
   var mapPic = (function () {
-    var s = '<svg viewBox="0 0 400 812" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="812" rx="16" fill="#f8fafc"/>' +
-      '<g stroke="#94a3b8" stroke-width="4"><path d="M200,298 L200,316 M200,380 L200,398 M200,634 L200,652"/></g>';
+    var s = '<svg viewBox="0 0 400 1072" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1072" rx="16" fill="#f8fafc"/>' +
+      '<g stroke="#94a3b8" stroke-width="4"><path d="M200,440 L200,458 M200,526 L200,544 M200,888 L200,906"/></g>';
     // asexual
-    s += '<rect x="8" y="8" width="384" height="290" rx="14" fill="#fff" stroke="' + GREEN + '" stroke-width="2.5"/>' +
+    s += '<rect x="8" y="8" width="384" height="432" rx="14" fill="#fff" stroke="' + GREEN + '" stroke-width="2.5"/>' +
       lab(200, 36, 'Vô tính: con giống hệt mẹ', 'Asexual: young = copies of mother', GREEN, 18) +
-      D.methodIcon('cutting', 56, 104, 0.8) + D.methodIcon('layering', 150, 104, 0.8) + D.methodIcon('grafting', 250, 104, 0.8) + D.methodIcon('tissue', 340, 104, 0.8) +
-      lab(56, 154, 'giâm cành', 'cutting', INK, 18) + lab(150, 154, 'chiết cành', 'layering', INK, 18) + lab(250, 154, 'ghép', 'grafting', INK, 18) + lab(340, 154, 'nuôi cấy mô', 'tissue culture', INK, 18) +
-      '<path d="M24,178 L376,178" stroke="#e2e8f0" stroke-width="2"/>' +
-      hydra(64, 252, 0.52, 1) + starfish(200, 222, 26, [0, 72, 144, 216, 288]) + D.bee(330, 222, 0.9) +
-      lab(64, 274, 'nảy chồi', 'budding', INK, 18) + lab(200, 274, 'phân mảnh', 'fragmentation', INK, 18) + lab(330, 274, 'trinh sản', 'parthenogenesis', INK, 18);
+      D.methodIcon('cutting', 104, 98, 0.8) + D.methodIcon('layering', 296, 98, 0.8) + D.methodIcon('grafting', 104, 204, 0.8) + D.methodIcon('tissue', 296, 204, 0.8) +
+      lab(104, 146, 'giâm cành', 'cutting', INK, 18) + lab(296, 146, 'chiết cành', 'layering', INK, 18) + lab(104, 252, 'ghép', 'grafting', INK, 18) + lab(296, 252, 'nuôi cấy mô', 'tissue culture', INK, 18) +
+      '<path d="M24,290 L376,290" stroke="#e2e8f0" stroke-width="2"/>' +
+      hydra(55, 380, 0.52, 1) + starfish(164, 350, 28, [0, 72, 144, 216, 288]) + D.bee(309, 352, 1) +
+      lab(55, 402, 'nảy chồi', 'budding', INK, 18) + lab(164, 402, 'phân mảnh', 'fragmentation', INK, 18) + lab(309, 402, 'trinh sản', 'parthenogenesis', INK, 18);
     // centre
-    s += '<rect x="70" y="316" width="260" height="64" rx="18" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="4"/>' +
-      T(200, 346, 'SINH SẢN', 'REPRODUCTION', { size: 24, weight: 800, fill: '#78350f' });
+    s += '<rect x="70" y="458" width="260" height="68" rx="18" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="4"/>' +
+      T(200, 487, 'SINH SẢN', 'REPRODUCTION', { size: 24, weight: 800, fill: '#78350f' });
     // sexual
-    s += '<rect x="8" y="398" width="384" height="236" rx="14" fill="#fff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      lab(200, 426, 'Hữu tính: con mang đặc điểm bố, mẹ', 'Sexual: traits of both parents', PURPLE, 18) +
-      at(72, 546, 0.44, D.flower({ noStalk: true })) + D.bee(124, 474, 0.62, true) + D.arrow(118, 514, 146, 514, MUTED, 3.5) +
-      '<circle cx="180" cy="514" r="26" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>' +
-      [[180, 502], [170, 522], [190, 522]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="4.5" ry="6.5" fill="#a16207"/>'; }).join('') +
-      lab(114, 604, 'thụ phấn, thụ tinh', 'pollination, fertilisation', INK, 18) + lab(182, 562, 'quả, hạt', 'fruit, seeds', INK, 18) +
-      '<path d="M222,452 L222,624" stroke="#e2e8f0" stroke-width="2"/>' +
-      fish(306, 476, 1, 0.5) + lab(306, 516, 'thụ tinh ngoài', 'external fertilisation', INK, 18) +
-      egg(256, 566, 1.4) + chick(282, 570, 0.7) + rabbit(346, 570, 0.4) + lab(306, 608, 'đẻ trứng, đẻ con', 'eggs or live young', INK, 18);
+    s += '<rect x="8" y="544" width="384" height="344" rx="14" fill="#fff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+      lab(200, 572, 'Hữu tính: con mang đặc điểm bố, mẹ', 'Sexual: traits of both parents', PURPLE, 18) +
+      at(94, 690, 0.5, D.flower({ noStalk: true })) + D.bee(168, 626, 0.75, true) + D.arrow(200, 664, 276, 664, MUTED, 3.5) +
+      '<circle cx="326" cy="664" r="28" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>' +
+      [[326, 651], [315, 673], [337, 673]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="4.5" ry="6.5" fill="#a16207"/>'; }).join('') +
+      lab(142, 726, 'thụ phấn, thụ tinh', 'pollination, fertilisation', INK, 18) + lab(328, 726, 'quả, hạt', 'fruit, seeds', INK, 18) +
+      '<path d="M24,764 L376,764" stroke="#e2e8f0" stroke-width="2"/>' +
+      fish(78, 794, 1, 0.75) + lab(262, 790, 'thụ tinh ngoài', 'external fertilisation', INK, 18) +
+      egg(32, 856, 1.4) + chick(66, 858, 0.8) + rabbit(122, 858, 0.45) + lab(272, 848, 'đẻ trứng, đẻ con', 'eggs or live young', INK, 18);
     // people
-    s += '<rect x="8" y="652" width="384" height="152" rx="14" fill="#fff" stroke="' + TEAL + '" stroke-width="2.5"/>' +
-      lab(200, 680, 'Con người điều khiển sinh sản', 'People control reproduction', TEAL, 18) +
-      '<circle cx="70" cy="730" r="28" fill="#fde68a" opacity="0.5"/><circle cx="70" cy="730" r="13" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><path d="M70,700 L70,717" stroke="#94a3b8" stroke-width="2"/>' +
-      D.bee(200, 730, 0.9, true) +
-      '<rect x="323" y="698" width="14" height="52" rx="7" fill="#fff" stroke="' + MUTED + '" stroke-width="2"/><rect x="327" y="716" width="6" height="38" fill="#ef4444"/><circle cx="330" cy="754" r="9" fill="#ef4444"/>' +
-      lab(70, 782, 'thắp đèn', 'lamps', INK, 18) + lab(200, 782, 'bảo vệ ong', 'protect bees', INK, 18) + lab(330, 782, 'nhiệt độ', 'temperature', INK, 18);
+    s += '<rect x="8" y="906" width="384" height="158" rx="14" fill="#fff" stroke="' + TEAL + '" stroke-width="2.5"/>' +
+      lab(200, 932, 'Con người điều khiển sinh sản', 'People control reproduction', TEAL, 18) +
+      '<circle cx="70" cy="994" r="26" fill="#fde68a" opacity="0.5"/><circle cx="70" cy="994" r="13" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><path d="M70,966 L70,981" stroke="#94a3b8" stroke-width="2"/>' +
+      D.bee(200, 994, 0.9, true) +
+      '<rect x="323" y="960" width="14" height="46" rx="7" fill="#fff" stroke="' + MUTED + '" stroke-width="2"/><rect x="327" y="976" width="6" height="28" fill="#ef4444"/><circle cx="330" cy="1005" r="9" fill="#ef4444"/>' +
+      lab(70, 1034, 'thắp đèn', 'lamps', INK, 18) + lab(200, 1034, 'bảo vệ ong', 'protect bees', INK, 18) + lab(326, 1034, 'nhiệt độ', 'temperature', INK, 18);
     return s + '</svg>';
   })();
 
@@ -417,7 +439,7 @@
 
   KL.registerLesson({
     id: 'b7-reproduction',
-    version: 7,
+    version: 8,
     minutes: 40,
     summary: q('Củ khoai tây để lâu tự mọc thành cây, chẳng cần hạt. Còn cây gieo từ hạt có khi lại không giống cây mẹ. Vì sao vậy?',
       'A forgotten potato grows into a plant with no seed at all, yet a plant grown from seed may not look like its mother. Why?'),
@@ -505,9 +527,9 @@
             options: [
               { text: q('Chất hữu cơ từ lá theo mạch rây xuống, bị chặn ở mép trên', 'Organic matter moving down from leaves in phloem builds up at the upper edge'), correct: true,
                 feedback: q('Đúng. Mạch rây ở phần vỏ dẫn chất hữu cơ từ lá đi xuống; khi bóc khoanh vỏ, chất hữu cơ bị ứ lại ở mép trên giúp cành phình to và mọc rễ.', 'Right. Phloem in the bark carries organic nutrients down from leaves; stripping a ring of bark traps them at the upper edge, triggering swelling and root growth.') },
-              { text: q('Nước từ rễ theo mạch gỗ lên, bị chặn ở mép trên', 'Water moving up from roots in xylem is blocked at the upper edge'),
+              { text: q('Nước từ rễ theo mạch gỗ lên, bị chặn ở mép trên', 'Water moving up from the roots through xylem vessels is blocked at the upper edge'),
                 feedback: q('Mạch gỗ nằm sâu hơn bên trong thân nên nước vẫn đi lên lá bình thường; phần bị bóc đi là lớp vỏ chứa mạch rây dẫn chất hữu cơ đi xuống.', 'Xylem sits deeper inside the stem so water still flows up to leaves; stripping the bark cuts the phloem carrying organic matter downward.') },
-              { text: q('Rễ mọc chỗ nào cũng được, mọc ở mép trên chỉ là ngẫu nhiên', 'Roots can grow anywhere; growing at the upper edge is purely random'),
+              { text: q('Rễ mọc chỗ nào cũng được, mọc ở mép trên chỉ là ngẫu nhiên', 'New roots sprout anywhere on a stem, so the upper edge is just random'),
                 feedback: q('Rễ mọc tập trung ở mép trên không phải ngẫu nhiên mà do chất hữu cơ từ lá chuyển xuống bị dồn lại đúng vị trí mép vỏ phía trên.', 'Roots form at the upper edge not by chance, but because organic nutrients coming down from the leaves accumulate right there.') }
             ],
             explain: q('Khi bóc khoanh vỏ để chiết cành, chất hữu cơ từ lá theo mạch rây đi xuống bị chặn lại ở mép vỏ phía trên, cung cấp nguyên liệu cho cành mọc rễ.', 'Stripping a ring of bark blocks downward phloem flow from the leaves, concentrating organic matter at the upper edge so new roots grow there.') } },
@@ -526,14 +548,14 @@
           { type: 'callout', kind: 'myth', text: q('**“Sinh sản vô tính chỉ có ở thực vật.”** Không phải. Thuỷ tức nảy chồi, sao biển phân mảnh, ong đực nở từ trứng không thụ tinh. Đó đều là sinh sản vô tính ở động vật.',
             '**“Only plants reproduce asexually.”** Not so. Hydras bud, starfish fragment, and drones hatch from unfertilised eggs. These are all asexual reproduction in animals.') },
           { type: 'check', question: { id: 'c-rose', type: 'mcq', kind: 'predict',
-            prompt: q('Cô giâm 5 cành lấy từ một cây hoa hồng đỏ. Khi 5 cây con ra hoa, hoa có màu gì?', 'A teacher takes 5 cuttings from one red rose bush. When the 5 young plants flower, what colour are the flowers?'),
+            prompt: q('Một cây hoa hồng đỏ có hoa không thơm. Cô giâm 7 cành của cây ấy vào đất tốt hơn. Khi 7 cây con ra hoa, hoa có thơm không?', 'A red rose bush has flowers with no scent. A teacher plants 7 cuttings from this red rose in richer soil. When the 7 young plants flower, will they be scented?'),
             options: [
-              { text: q('Đỏ, giống hệt cây mẹ', 'Red, just like the mother'), correct: true,
-                feedback: q('Giâm cành là sinh sản vô tính. Cây con mọc từ một phần cây mẹ nên giống hệt mẹ, kể cả màu hoa.', 'A cutting is asexual reproduction. The young plant grows from part of the mother, so it is identical to her, flower colour included.') },
-              { text: q('Mỗi cây một màu khác nhau', 'A different colour on each plant'),
-                feedback: q('Cây con chỉ khác nhau khi mọc từ hạt, có bố và mẹ. Năm cành giâm cùng từ một cây mẹ nên giống nhau.', 'Young plants differ only when they grow from seed, with a father and a mother. Five cuttings from one mother are all alike.') },
-              { text: q('Nhạt hơn mẹ, vì chỉ là một đoạn cành', 'Paler, as it is only a piece of stem'),
-                feedback: q('Đoạn cành nhỏ nhưng vẫn mang đầy đủ đặc điểm của cây mẹ. Khi lớn, cây con ra hoa đỏ như mẹ.', 'The piece is small but it carries all the mother\'s traits. Grown up, it has red flowers like her.') }
+              { text: q('Cả 7 cây đều không thơm', 'All 7 plants are scentless'), correct: true,
+                feedback: q('Đúng. Cây giâm mọc từ một phần cây mẹ nên giữ đặc điểm của mẹ, kể cả mùi hương.', 'Right. A cutting grows from part of the mother, so it keeps her traits, scent included.') },
+              { text: q('Cả 7 đều thơm nhờ đất tốt', 'Rich soil makes all 7 scented'),
+                feedback: q('Đất tốt giúp cây khoẻ hơn, không cho cây một đặc điểm mà mẹ không có.', 'Rich soil makes plants stronger; it does not give them a trait the mother lacks.') },
+              { text: q('Vài cây thơm, vài cây không', 'Some are scented, some not'),
+                feedback: q('Bảy cành cùng lấy từ một cây mẹ nên giống nhau.', 'All seven cuttings come from one mother, so they are alike.') }
             ],
             explain: q('Sinh sản vô tính giữ nguyên đặc điểm của cây mẹ. Vì vậy người ta giâm, chiết, ghép để giữ giống tốt.', 'Asexual reproduction keeps the mother\'s traits unchanged. That is why people use cuttings, layering and grafting to keep a good variety.') } },
           { type: 'chain', title: q('Hoa và sinh sản hữu tính ở thực vật', 'Flowers and sexual reproduction in plants'), items: [
@@ -558,11 +580,11 @@
               { text: q('30 noãn', '30 ovules'), correct: true,
                 feedback: q('Mỗi noãn được thụ tinh tạo thành một hạt, nên 30 hạt cần 30 noãn được thụ tinh.', 'Each fertilised ovule becomes one seed, so 30 seeds need 30 fertilised ovules.') },
               { text: q('1 noãn', '1 ovule'),
-                feedback: q('Một noãn chỉ thành một hạt. Cả quả do bầu nhuỵ tạo thành, còn mỗi hạt là một noãn.', 'One ovule makes only one seed. The whole fruit comes from the ovary; each seed is one ovule.') },
+                feedback: q('Một noãn chỉ thành một hạt, mà quả này có 30 hạt.', 'One ovule makes only one seed, and this fruit has 30.') },
               { text: q('15 noãn', '15 ovules'),
                 feedback: q('Không có noãn nào thành hai hạt. Mỗi noãn được thụ tinh tạo đúng một hạt.', 'No ovule becomes two seeds. Each fertilised ovule makes exactly one seed.') }
             ],
-            explain: q('Noãn thành hạt, bầu nhuỵ thành quả. Đếm hạt là biết số noãn đã được thụ tinh.', 'Ovules become seeds and the ovary becomes the fruit. Count the seeds to know how many ovules were fertilised.') } },
+            explain: q('Mỗi hạt do một noãn đã được thụ tinh tạo thành. Đếm hạt là biết số noãn ấy.', 'Each seed comes from one fertilised ovule. Count the seeds to know how many there were.') } },
           { type: 'chain', title: q('Sinh sản hữu tính ở động vật', 'Sexual reproduction in animals'), items: [
             { svg: picFishEggs, alt: q('Dưới nước có cá chép cái, cá chép đực và một đám 12 trứng nhỏ bám trên rong. Trứng thụ tinh ngay trong nước.', 'Under water: a female carp, a male carp and a cluster of 12 small eggs stuck to water weed. The eggs are fertilised in the water.'),
               text: q('Cá chép, ếch đẻ trứng vào nước. Tinh trùng gặp trứng ngoài cơ thể con cái, gọi là **thụ tinh ngoài**.', 'Carp and frogs lay eggs in water. Sperm meet the eggs outside the female\'s body: **external fertilisation**.') },
@@ -623,8 +645,8 @@
                 feedback: q('Cây mới mọc từ một đoạn thân của cây mẹ, không có giao tử kết hợp.', 'The new plant grows from a piece of the mother\'s stem; no gametes join.') },
               { text: q('Thuỷ tức mọc chồi rồi chồi tách ra', 'A hydra grows a bud that breaks off'), bucket: 'asexual',
                 feedback: q('Nảy chồi là khi con mới mọc ra từ cơ thể mẹ.', 'Budding: the young grows out of the mother\'s body.') },
-              { text: q('Nuôi cấy mô tạo hàng nghìn cây lan', 'Tissue culture makes thousands of orchids'), bucket: 'asexual',
-                feedback: q('Cây con tạo từ mô của cây mẹ, giống hệt mẹ.', 'The young plants come from the mother\'s tissue and are identical to her.') },
+              { text: q('Lá bỏng rụng xuống đất mọc ra cây con', 'A fallen kalanchoe leaf grows new plantlets'), bucket: 'asexual',
+                feedback: q('Cây con mọc từ lá của cây mẹ, không có giao tử kết hợp.', 'The plantlets grow from the mother\'s leaf; no gametes join.') },
               { text: q('Ong đực nở từ trứng không thụ tinh', 'A drone hatches from an unfertilised egg'), bucket: 'asexual',
                 feedback: q('Trứng không thụ tinh mà vẫn phát triển thành con là trinh sản, một kiểu sinh sản vô tính.', 'An egg develops without fertilisation: parthenogenesis, a kind of asexual reproduction.') },
               { text: q('Gieo hạt lúa thành cây lúa con', 'Rice seeds grow into rice seedlings'), bucket: 'sexual',
@@ -637,29 +659,29 @@
             explain: q('Con chỉ cần hỏi: có giao tử đực kết hợp giao tử cái không? Có là hữu tính, không là vô tính.', 'Ask one question: did a male gamete join a female gamete? Yes means sexual; no means asexual.') },
 
           { id: 'p-cutting-colour', type: 'mcq', kind: 'find-error',
-            prompt: q('Nam nói: “Cây con giâm từ cành hoa hồng đỏ có thể ra hoa trắng, vì đó là một cây mới.” Nam sai ở đâu?', 'Nam says: “A cutting from a red rose may have white flowers, because it is a new plant.” Where is Nam wrong?'),
+            prompt: q('Nam muốn có giống hoa hồng màu mới. Bạn nói: “Mình giâm thật nhiều cành của cây hồng đỏ, thế nào cũng có cây ra màu mới.” Nam sai ở đâu?', 'Nam wants a rose of a new colour. He says: “I will take lots of cuttings from the red rose; some new plant will surely have a new colour.” Where is Nam wrong?'),
             options: [
-              { text: q('Giâm cành là vô tính, con giống hệt mẹ', 'A cutting is asexual: identical to the mother'), correct: true,
-                feedback: q('Cây giâm mọc từ một phần cây mẹ, không có giao tử kết hợp, nên vẫn ra hoa đỏ.', 'A cutting grows from part of the mother with no gametes joining, so it still has red flowers.') },
-              { text: q('Nam đúng, cây mới thì luôn khác cây mẹ', 'Nam is right: a new plant always differs'),
-                feedback: q('Cây mới chỉ khác mẹ khi có cả bố và mẹ, tức là mọc từ hạt. Ở máy nhân giống, cây giâm luôn giống hệt mẹ.', 'A new plant differs only when it has two parents, i.e. grows from seed. In the game, cuttings were always identical to the mother.') },
-              { text: q('Cây giâm không ra hoa được bao giờ', 'Cuttings can never flower at all'),
+              { text: q('Cây giâm thường giữ đặc điểm của cây hồng đỏ', 'Cuttings normally keep the red rose\'s traits'), correct: true,
+                feedback: q('Đúng. Giâm cành không có giao tử kết hợp nên rất hiếm khi ra màu mới. Muốn trộn đặc điểm của hai cây, người ta lai hoa rồi gieo hạt.', 'Right. No gametes join in a cutting, so a new colour is very rare. To mix two plants\' traits, people cross flowers and sow the seeds.') },
+              { text: q('Phải giâm cành thật non thì hoa mới đổi màu', 'Only very young cuttings change flower colour'),
+                feedback: q('Cành non hay già đều là một phần của cùng cây mẹ.', 'Young or old, the stem is part of the same mother plant.') },
+              { text: q('Cây trồng từ cành giâm thường không ra hoa được', 'Plants from cuttings are normally unable to flower'),
                 feedback: q('Cây giâm lớn lên vẫn ra hoa bình thường. Hoa hồng bán ở chợ phần lớn trồng từ cành giâm, ghép.', 'Cuttings grow up and flower normally. Most roses for sale are grown from cuttings or grafts.') },
-              { text: q('Cây giâm sẽ ra hoa màu hồng nhạt', 'The cutting will have pale pink flowers'),
-                feedback: q('Không có lí do gì để hoa nhạt đi. Cây giâm mang đúng đặc điểm của cây mẹ hoa đỏ.', 'There is no reason for paler flowers. The cutting has exactly the traits of its red-flowered mother.') }
+              { text: q('Phải bón loại phân khác thì mới có màu mới', 'New colours need a different kind of fertiliser'),
+                feedback: q('Phân bón nuôi cây, không đổi đặc điểm cây nhận từ mẹ.', 'Fertiliser feeds the plant; it does not change inherited traits.') }
             ],
             explain: q('Sinh sản vô tính giữ nguyên đặc điểm của cây mẹ, nên nhà vườn dùng cách này để giữ giống tốt.', 'Asexual reproduction keeps the mother\'s traits, which is why growers use it to keep good varieties.') },
 
           { id: 'p-animal-asexual', type: 'mcq', kind: 'find-error',
             prompt: q('Hà nói: “Động vật nào cũng cần cả bố và mẹ mới sinh ra con.” Ví dụ nào cho thấy Hà sai?', 'Ha says: “Every animal needs a father and a mother to have young.” Which example shows Ha is wrong?'),
             options: [
-              { text: q('Sao biển đứt ra, mỗi mảnh thành một con', 'A broken starfish: each piece becomes one'), correct: true,
+              { text: q('Sao biển đứt, mỗi mảnh thành một con', 'Each piece of a broken starfish regrows'), correct: true,
                 feedback: q('Phân mảnh là sinh sản vô tính, chỉ từ một cơ thể mẹ, không có giao tử kết hợp.', 'Fragmentation is asexual: one parent, no gametes joining.') },
-              { text: q('Gà mái đẻ trứng rồi ấp nở ra gà con', 'A hen lays eggs and hatches chicks'),
+              { text: q('Gà mái đẻ trứng đã thụ tinh rồi ấp nở', 'A hen\'s fertilised eggs hatch into chicks'),
                 feedback: q('Gà con nở từ trứng đã thụ tinh, có cả gà trống và gà mái. Ví dụ này đúng với lời Hà.', 'The chicks hatch from fertilised eggs, so a cock and a hen were both involved. This fits what Ha said.') },
-              { text: q('Thỏ mẹ mang thai rồi đẻ ra thỏ con', 'A mother rabbit carries and gives birth'),
+              { text: q('Thỏ mẹ mang thai rồi đẻ ra thỏ con', 'A mother rabbit gives birth to live young'),
                 feedback: q('Thỏ thụ tinh trong, có cả bố và mẹ. Ví dụ này vẫn khớp với lời Hà.', 'Rabbits use internal fertilisation with two parents. This does not disprove Ha.') },
-              { text: q('Cá chép đẻ trứng thụ tinh trong nước', 'Carp eggs are fertilised in water'),
+              { text: q('Cá chép đẻ trứng thụ tinh trong nước', 'Carp release eggs fertilised in water'),
                 feedback: q('Trứng cá chép gặp tinh trùng của cá đực mới phát triển, vẫn cần cả bố và mẹ.', 'Carp eggs develop only after meeting the male\'s sperm, so two parents are still needed.') }
             ],
             explain: q('Nảy chồi, phân mảnh, trinh sản là sinh sản vô tính ở động vật, con sinh ra chỉ từ một cơ thể mẹ.', 'Budding, fragmentation and parthenogenesis are asexual reproduction in animals: the young come from one parent only.') },
@@ -667,33 +689,20 @@
           { id: 'p-no-bees', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu một vườn nhãn không còn ong, bướm đến thăm hoa thì sao?', 'What if no bees or butterflies visited a longan orchard any more?'),
             options: [
-              { text: q('Ít hoa được thụ phấn nên ít quả hơn', 'Fewer flowers get pollinated, so less fruit'), correct: true,
+              { text: q('Ít hoa được thụ phấn nên ít quả hơn', 'Fewer flowers get pollinated, less fruit'), correct: true,
                 feedback: q('Côn trùng mang hạt phấn đến đầu nhuỵ. Thiếu ong bướm, nhiều hoa không thụ phấn và thụ tinh được, nên không đậu quả.', 'Insects carry pollen to the stigmas. Without them many flowers are not pollinated or fertilised, so they set no fruit.') },
-              { text: q('Nhiều quả hơn vì hoa không bị ong làm hỏng', 'More fruit, as bees no longer damage flowers'),
+              { text: q('Nhiều quả hơn vì ong không phá hoa', 'More fruit, as bees stop harming blossoms'),
                 feedback: q('Ong không làm hỏng hoa mà giúp hoa thụ phấn. Mất ong, năng suất giảm chứ không tăng.', 'Bees do not damage flowers; they pollinate them. Losing bees lowers the harvest.') },
-              { text: q('Không ảnh hưởng, hoa vẫn tự thành quả', 'No change: flowers become fruit anyway'),
+              { text: q('Không đổi, hoa vẫn tự tạo thành quả', 'No change: blossoms turn to fruit alone'),
                 feedback: q('Muốn có quả có hạt, hoa phải được thụ phấn, thụ tinh trước. Hoa không tự thành quả có hạt.', 'For fruit with seeds, a flower must first be pollinated and fertilised. It does not turn into fruit by itself.') },
-              { text: q('Toàn bộ quả sẽ thành quả không hạt', 'All the fruit will become seedless'),
+              { text: q('Toàn bộ quả sẽ biến thành không hạt', 'All the longan fruit will grow seedless'),
                 feedback: q('Khi thiếu ong, nhiều hoa không được thụ phấn nên thường rụng trước khi đậu quả.', 'With too few bees, many flowers go unpollinated and usually drop before setting fruit.') }
             ],
             explain: q('Côn trùng thụ phấn giúp cây đậu quả, hạt. Vì vậy cần bảo vệ ong và hạn chế phun thuốc trừ sâu lúc cây ra hoa.', 'Pollinating insects help plants set fruit and seeds. That is why we protect bees and avoid spraying pesticide while plants flower.') },
 
           { id: 'p-stages', type: 'order', kind: 'connect',
-            figure: {
-              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fce7f3" stroke="#be185d" stroke-width="2.5"/>' +
-                KL.svg.t(200, 45, 'Thụ phấn, thụ tinh', 'Pollination, fertilisation', { size: 22, weight: 700, fill: '#be185d' }) +
-                KL.svg.arrow(200, 86, 200, 108, '#b45309', 4) +
-                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
-                KL.svg.t(200, 143, 'Quả và hạt chứa phôi', 'Fruit and seed hold the embryo', { size: 22, weight: 700, fill: '#b45309' }) +
-                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
-                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(200, 241, 'Sinh trưởng: vòng đời mới', 'Growth: a new life cycle', { size: 22, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(200, 316, 'Hạt nảy mầm, cây lại lớn lên', 'Seeds sprout and grow again', { size: 22, weight: 700, fill: '#1e293b' }) +
-                '</svg>',
-              alt: q('Sơ đồ nối bài Sinh trưởng: sinh sản hữu tính qua thụ phấn, thụ tinh tạo quả và hạt chứa phôi, rồi nảy mầm bước vào vòng sinh trưởng mới.', 'Bridge diagram to Growth: sexual reproduction through pollination and fertilisation forms fruits and seeds that germinate into a new growth cycle.')
-            },
-            prompt: q('Xếp các giai đoạn sinh sản hữu tính ở cây có hoa theo đúng thứ tự.', 'Put the stages of sexual reproduction in flowering plants in order.'),
+            figure: { svg: picStages, alt: q('Một bông hoa, mũi tên có dấu hỏi, rồi một quả bổ đôi.', 'A flower, an arrow with a question mark, then a fruit cut in half.') },
+            prompt: q('Sắp xếp 4 bước tạo quả và hạt ở thực vật có hoa từ đầu đến cuối.', 'Order these 4 steps of fruit and seed formation in flowering plants.'),
             items: [
               { text: q('Tạo giao tử trong bao phấn và bầu nhuỵ', 'Gametes form in the anther and the ovary') },
               { text: q('Thụ phấn: hạt phấn đến đầu nhuỵ', 'Pollination: pollen reaches the stigma') },
@@ -704,16 +713,16 @@
             explain: q('Tạo giao tử, thụ phấn, thụ tinh rồi hình thành quả và hạt, mỗi bước đều cần bước trước.', 'Gametes, pollination, fertilisation, fruit and seeds: each step needs the one before.') },
 
           { id: 'p-fruit-from', type: 'mcq', kind: 'explain',
-            prompt: q('Sau khi thụ tinh, quả do bộ phận nào của hoa phát triển thành?', 'After fertilisation, which part of the flower grows into the fruit?'),
+            prompt: q('Hoa cam vừa thụ tinh xong thì bị sâu ăn mất một bộ phận. Mất bộ phận nào thì chắc chắn không có quả?', 'An orange flower has just been fertilised when a caterpillar eats one part. Losing which part means there will surely be no fruit?'),
             options: [
               { text: q('Bầu nhuỵ', 'The ovary'), correct: true,
-                feedback: q('Bầu nhuỵ dày lên, lớn dần thành quả, bên trong chứa hạt.', 'The ovary thickens and grows into the fruit, with the seeds inside.') },
-              { text: q('Noãn', 'The ovule'),
-                feedback: q('Noãn được thụ tinh thành hạt, không phải thành quả.', 'A fertilised ovule becomes a seed, not the fruit.') },
+                feedback: q('Đúng. Quả lớn lên từ bầu nhuỵ, mất bầu nhuỵ là mất quả.', 'Right. The fruit grows from the ovary: no ovary, no fruit.') },
+              { text: q('Lá đài', 'The sepals'),
+                feedback: q('Lá đài che chở nụ hoa, không lớn lên thành quả.', 'Sepals protect the bud; they do not grow into the fruit.') },
               { text: q('Tràng hoa', 'The petals'),
-                feedback: q('Cánh hoa thường héo và rụng sau khi thụ tinh.', 'The petals usually wither and drop after fertilisation.') },
+                feedback: q('Tràng hoa vốn héo và rụng sau khi thụ tinh.', 'The petals wither and drop after fertilisation anyway.') },
               { text: q('Bao phấn', 'The anther'),
-                feedback: q('Bao phấn thuộc nhị, chứa hạt phấn, rồi khô đi.', 'The anther is part of the stamen; it holds pollen and then dries up.') }
+                feedback: q('Hạt phấn đã làm xong việc nên mất bao phấn không sao.', 'The pollen has done its job, so losing the anther does not matter.') }
             ],
             explain: q('Nhớ cặp đôi: noãn thành hạt, bầu nhuỵ thành quả.', 'Remember the pairs: ovule to seed, ovary to fruit.') },
 
@@ -740,13 +749,13 @@
             explain: q('Cá chép, ếch thụ tinh ngoài, trong nước. Chim và thú thụ tinh trong cơ thể con cái.', 'Carp and frogs fertilise outside, in water. Birds and mammals fertilise inside the female.') },
 
           { id: 'p-corn', type: 'mcq', kind: 'predict',
-            prompt: q('Lấy hạt phấn của ngô bắp tím thụ phấn cho hoa cái của ngô nếp hạt dẻo. Đời con có thể ra sao?', 'Pollen from a purple-cob maize is put on the female flowers of a sticky waxy maize. What might the offspring be like?'),
+            prompt: q('Lấy hạt phấn của ngô bắp tím thụ phấn cho hoa cái của ngô nếp hạt dẻo. Các đời con cháu có thể ra sao?', 'Pollen from a purple-cob maize is put on the female flowers of a sticky waxy maize. What might the later generations be like?'),
             options: [
-              { text: q('Có cây bắp tím mà hạt dẻo', 'Some with purple cobs and sticky grains'), correct: true,
-                feedback: q('Sinh sản hữu tính cho con mang đặc điểm của cả bố và mẹ. Người ta chọn những cây vừa tím vừa dẻo để làm giống.', 'Sexual reproduction gives young with traits of both parents. People pick plants that are both purple and sticky to breed from.') },
-              { text: q('Giống hệt ngô nếp, cây mẹ', 'Exactly like the waxy maize mother'),
+              { text: q('Có cây bắp tím, hạt dẻo', 'Some have purple cobs and sticky grains'), correct: true,
+                feedback: q('Sinh sản hữu tính cho con mang đặc điểm của cả bố và mẹ. Có khi phải tới đời cháu mới có cây vừa tím vừa dẻo; người ta chọn cây đó làm giống.', 'Sexual reproduction gives young with traits of both parents. Sometimes it takes until the grandchildren. People pick plants that are both purple and sticky to breed from.') },
+              { text: q('Giống hệt cây mẹ ngô nếp', 'Exactly like the waxy maize mother'),
                 feedback: q('Chỉ sinh sản vô tính mới cho con giống hệt mẹ. Ở đây có hạt phấn của cây bố nên con mang cả đặc điểm của bố.', 'Only asexual reproduction copies the mother. Here the father\'s pollen took part, so the young carry his traits too.') },
-              { text: q('Giống hệt ngô tím, cây bố', 'Exactly like the purple maize father'),
+              { text: q('Giống hệt ngô tím bố', 'Exactly like the purple maize father'),
                 feedback: q('Cây bố chỉ góp giao tử đực. Giao tử cái của cây mẹ cũng góp đặc điểm vào đời con.', 'The father gives only the male gamete. The mother\'s female gamete adds her traits too.') }
             ],
             explain: q('Lai hai giống rồi chọn lọc đời con là cách tạo giống mới nhờ sinh sản hữu tính.', 'Crossing two varieties and choosing among the offspring is how sexual reproduction is used to make new varieties.') }
@@ -756,7 +765,7 @@
       /* 6 ---------------------------------------------------------------- */
       apply: {
         intro: q('Nhà vườn, nhà nông dùng hiểu biết về sinh sản mỗi ngày để có nhiều cây giống tốt, nhiều quả và hạt.', 'Growers and farmers use what they know about reproduction every day to get good young plants and more fruit and seeds.'),
-        figure: { svg: picGraftTissue, alt: q('Cành ghép trên gốc ghép, và ba ống nghiệm nuôi cấy mô có cây con.', 'A scion grafted onto a rootstock, and three tissue-culture test tubes with young plants.') },
+        figure: { svg: picGraft, alt: q('Cành ghép gắn trên gốc ghép.', 'A scion joined to a rootstock.') },
         questions: [
           { id: 'a-orchid', type: 'mcq', kind: 'real-world',
             prompt: q('Muốn nhân nhanh hàng nghìn cây phong lan quý, đồng đều, sạch bệnh, người ta nên dùng cách nào?', 'To make thousands of identical, disease-free plants of a rare orchid quickly, which way should people use?'),
@@ -773,11 +782,11 @@
           { id: 'a-graft', type: 'mcq', kind: 'predict',
             prompt: q('Ghép một cành cam ngọt lên gốc bưởi. Quả mọc trên cành ghép là quả gì?', 'A branch of a sweet orange is grafted onto a pomelo rootstock. What fruit grows on the grafted branch?'),
             options: [
-              { text: q('Cam ngọt, như cây lấy cành', 'Sweet oranges, like the tree the branch came from'), correct: true,
+              { text: q('Cam ngọt, như cây cho cành', 'Sweet oranges, like the donor tree'), correct: true,
                 feedback: q('Cành ghép giữ nguyên đặc điểm của cây đã cho cành. Gốc bưởi chỉ đưa nước và muối khoáng lên.', 'The grafted branch keeps the traits of the tree it came from. The pomelo root just supplies water and minerals.') },
-              { text: q('Bưởi, vì gốc là cây bưởi', 'Pomelos, because the root is a pomelo'),
+              { text: q('Bưởi, vì gốc ghép là cây bưởi', 'Pomelos, because the root is pomelo'),
                 feedback: q('Gốc ghép nuôi cành, nhưng không đổi đặc điểm của cành. Quả mọc trên cành cam vẫn là cam.', 'The rootstock feeds the branch but does not change its traits. Fruit on the orange branch is still orange.') },
-              { text: q('Quả lai, nửa giống cam nửa giống bưởi', 'A cross, half orange and half pomelo'),
+              { text: q('Quả lai, nửa cam nửa bưởi', 'A cross, half orange, half pomelo'),
                 feedback: q('Ghép không có giao tử kết hợp nên không tạo ra con lai. Quả lai chỉ có khi lai bằng hạt phấn.', 'Grafting joins no gametes, so it makes no hybrid. Hybrids come only from cross-pollination.') }
             ],
             explain: q('Ghép kết hợp ưu điểm của gốc ghép (rễ khoẻ) và cành ghép (quả ngon), mà không làm thay đổi đặc điểm của cành.', 'Grafting combines the strengths of a rootstock (strong roots) and a scion (good fruit), without changing the scion\'s traits.') },
@@ -785,21 +794,21 @@
           { id: 'a-dragon', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao người trồng thanh long thắp đèn cho vườn vào ban đêm mùa đông?', 'Why do dragon fruit growers light up their orchards on winter nights?'),
             options: [
-              { text: q('Để kích thích cây ra hoa trái vụ', 'To make the plants flower out of season'), correct: true,
+              { text: q('Để cây ra hoa cả trong mùa đông', 'To make plants flower out of season, in winter'), correct: true,
                 feedback: q('Thanh long ra hoa khi ngày dài, vào mùa hè. Thắp đèn kéo dài thời gian chiếu sáng nên cây ra hoa cả vào mùa đông.', 'Dragon fruit flowers when days are long, in summer. Lamps make the "day" longer, so the plants flower in winter too.') },
-              { text: q('Để sưởi ấm cho quả nhanh chín', 'To warm the fruit so it ripens faster'),
+              { text: q('Để sưởi ấm, giúp quả chín nhanh hơn', 'To warm the fruit so that it ripens faster'),
                 feedback: q('Bóng đèn chiếu ít nhiệt. Mục đích chính là ánh sáng giúp cây ra hoa, chứ không phải sưởi quả.', 'The bulbs give little heat. The point is the light, which makes the plants flower, not warming the fruit.') },
-              { text: q('Để đuổi chim và chuột phá vườn', 'To scare off birds and rats'),
+              { text: q('Để đuổi chim, chuột vào phá vườn', 'To scare birds and rats away from the orchard'),
                 feedback: q('Đèn trong vườn thanh long không phải để đuổi thú. Đèn thắp đều đặn nhiều đêm liền để cây ra hoa.', 'The orchard lamps are not for scaring animals. They are lit night after night to make the plants flower.') }
             ],
             explain: q('Ánh sáng là yếu tố bên ngoài ảnh hưởng đến sinh sản. Con người điều chỉnh ánh sáng để cây ra hoa theo ý muốn.', 'Light is an outside factor that affects reproduction. People adjust it to make plants flower when they want.') },
 
           { id: 'a-carp', type: 'mcq', kind: 'real-world',
-            prompt: q('Ao nuôi cá chép mùa đông chỉ có nước 12 °C. Cá chép trong ao có đẻ trứng không?', 'In winter a carp pond is only 12 °C. Will the carp lay eggs?'),
+            prompt: q('Ao nuôi cá chép mùa đông chỉ có nước 14 °C. Cá chép trong ao có đẻ trứng không?', 'In winter a carp pond is only 14 °C. Will the carp lay eggs?'),
             options: [
-              { text: q('Chưa đẻ, vì nước chưa trên 15 °C', 'Not yet: the water is not above 15 °C'), correct: true,
+              { text: q('Chưa đẻ, vì nước chưa trên 15 °C', 'Not yet: water is not above 15 °C'), correct: true,
                 feedback: q('Cá chép chỉ đẻ khi nhiệt độ nước trên 15 °C. Người nuôi chờ trời ấm, hoặc điều chỉnh nhiệt độ, để cá đẻ.', 'Carp spawn only above 15 °C. Farmers wait for warmer weather, or adjust the temperature, to get spawning.') },
-              { text: q('Có, cá đẻ quanh năm như nhau', 'Yes, carp spawn the same all year'),
+              { text: q('Có, cá đẻ đều quanh năm như nhau', 'Yes, carp spawn the same all year'),
                 feedback: q('Nhiệt độ ảnh hưởng đến sinh sản. Nước quá lạnh làm cá chép không đẻ.', 'Temperature affects reproduction. Water that is too cold stops carp spawning.') },
               { text: q('Có, nước lạnh làm cá đẻ nhiều hơn', 'Yes, cold water makes them spawn more'),
                 feedback: q('Ngược lại, nhiệt độ quá thấp làm cá khó đẻ trứng; cá chép cần nước trên 15 °C.', 'The opposite: too low a temperature reduces egg production; carp need water above 15 °C.') }
@@ -809,11 +818,11 @@
           { id: 'a-seedless', type: 'mcq', kind: 'explain',
             prompt: q('Vì sao dưa hấu tam bội thường không có hạt đen?', 'Why do triploid watermelons usually have no black seeds?'),
             options: [
-              { text: q('Cây tam bội khó tạo hạt trưởng thành', 'Triploid plants rarely form mature seeds'), correct: true,
+              { text: q('Cây tam bội khó tạo hạt chín', 'Triploid plants rarely form mature seeds'), correct: true,
                 feedback: q('Ba bộ nhiễm sắc thể khó chia đều khi tạo giao tử. Vì thế, hạt thường không phát triển đến khi chín.', 'Three sets of chromosomes are hard to divide evenly when sex cells form. As a result, seeds usually do not mature.') },
-              { text: q('Người trồng lấy hạt ra khi quả còn non', 'Growers remove seeds from young fruit'),
+              { text: q('Người trồng lấy hạt ra lúc quả non', 'Growers remove seeds from very young fruit'),
                 feedback: q('Quả của cây tam bội thường có vỏ hạt trắng, mềm. Đó là phần hạt chưa phát triển hoàn chỉnh.', 'Triploid fruit often has soft, white seed coats. These are the remains of seeds that did not develop fully.') },
-              { text: q('Người trồng ngăn hoa nhận hạt phấn', 'Growers keep pollen away from flowers'),
+              { text: q('Người trồng chặn hạt phấn', 'Growers block pollen from the flowers'),
                 feedback: q('Hoa dưa hấu tam bội vẫn cần hạt phấn từ cây dưa hấu có hạt để đậu quả.', 'Triploid watermelon flowers still need pollen from seeded watermelon plants to set fruit.') }
             ],
             explain: q('Người ta lai cây có bốn bộ nhiễm sắc thể với cây có hai bộ để tạo giống tam bội. Hoa vẫn cần hạt phấn từ cây có hai bộ để đậu quả.', 'Growers cross a plant with four sets of chromosomes with one that has two to get a triploid variety. Its flowers still need pollen from a plant with two sets to set fruit.') }
@@ -856,35 +865,35 @@
 (function (root) { root.KL.extendLesson("b7-reproduction", {
  "figures": {
   "p-cutting-colour": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"80\" y1=\"168\" x2=\"80\" y2=\"86\" stroke=\"#15803d\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"72\" r=\"22\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"60\" y1=\"126\" x2=\"100\" y2=\"126\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><line x1=\"114\" y1=\"126\" x2=\"160\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,126 160,129.6 160,122.4\" fill=\"#2563eb\"/><polygon points=\"194,154 246,154 240,188 200,188\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"220\" y1=\"154\" x2=\"220\" y2=\"96\" stroke=\"#15803d\" stroke-width=\"4\"/><circle cx=\"220\" cy=\"78\" r=\"22\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><text x=\"220\" y=\"86\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"266\" y=\"54\" width=\"118\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"325\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Hoa trắng?</text><text class=\"en\" x=\"325\" y=\"101\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">White rose?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"80\" y1=\"168\" x2=\"80\" y2=\"86\" stroke=\"#15803d\" stroke-width=\"4\"/><circle cx=\"80\" cy=\"72\" r=\"22\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"60\" y1=\"126\" x2=\"100\" y2=\"126\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><line x1=\"114\" y1=\"126\" x2=\"160\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,126 160,129.6 160,122.4\" fill=\"#2563eb\"/><polygon points=\"194,154 246,154 240,188 200,188\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"220\" y1=\"154\" x2=\"220\" y2=\"96\" stroke=\"#15803d\" stroke-width=\"4\"/><circle cx=\"220\" cy=\"78\" r=\"22\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/><text x=\"220\" y=\"86\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"254\" y=\"54\" width=\"138\" height=\"64\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"323\" y=\"81\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Màu mới?</text><text class=\"en\" x=\"323\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">New colour?</text></g></svg>",
    "alt": {
-    "vi": "Cành hoa hồng đỏ được cắt giâm thành cây con, bông hoa mới để trắng có dấu hỏi.",
-    "en": "Red rose cutting planted into a new pot with an uncoloured bud and a question mark."
+    "vi": "Cành hồng đỏ được cắt đem giâm, cây con có dấu hỏi.",
+    "en": "A red rose stem is cut and planted; the young plant has a question mark."
    }
   },
   "p-animal-asexual": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"24\" width=\"360\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Mọi động vật đều cần bố mẹ?</text><text class=\"en\" x=\"200\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Do all animals need two parents?</text></g><circle cx=\"84\" cy=\"148\" r=\"34\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"148\" r=\"34\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"148\" r=\"34\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"84\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e40af\">?</text><text x=\"200\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#166534\">?</text><text x=\"316\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#92400e\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"24\" width=\"360\" height=\"62\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"49\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Mọi động vật đều cần bố mẹ?</text><text class=\"en\" x=\"200\" y=\"70\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Do all animals need two parents?</text></g><circle cx=\"84\" cy=\"148\" r=\"34\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"148\" r=\"34\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"148\" r=\"34\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"84\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e40af\">?</text><text x=\"200\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#166534\">?</text><text x=\"316\" y=\"156\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#92400e\">?</text></svg>",
    "alt": {
     "vi": "Câu hỏi của Hà về bố mẹ ở động vật, kèm 3 bóng sinh vật dấu hỏi.",
     "en": "Ha asking if all animals need two parents next to three small organism silhouettes with question marks."
    }
   },
   "p-no-bees": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"36\" y1=\"162\" x2=\"146\" y2=\"92\" stroke=\"#78350f\" stroke-width=\"5\"/><circle cx=\"88\" cy=\"110\" r=\"14\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"94\" r=\"14\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"126\" r=\"12\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><ellipse cx=\"204\" cy=\"74\" rx=\"16\" ry=\"10\" fill=\"#facc15\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"184\" y1=\"54\" x2=\"224\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"224\" y1=\"54\" x2=\"184\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"176\" y1=\"134\" x2=\"240\" y2=\"134\" stroke=\"#475569\" stroke-width=\"3\"/><polygon points=\"248,134 240,137.6 240,130.4\" fill=\"#475569\"/><circle cx=\"316\" cy=\"134\" r=\"38\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><text x=\"316\" y=\"144\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Chùm quả?</text><text class=\"en\" x=\"316\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Fruit cluster?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"36\" y1=\"162\" x2=\"146\" y2=\"92\" stroke=\"#78350f\" stroke-width=\"5\"/><circle cx=\"88\" cy=\"110\" r=\"14\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"94\" r=\"14\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"126\" r=\"12\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><ellipse cx=\"204\" cy=\"74\" rx=\"16\" ry=\"10\" fill=\"#facc15\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"184\" y1=\"54\" x2=\"224\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"224\" y1=\"54\" x2=\"184\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"176\" y1=\"134\" x2=\"240\" y2=\"134\" stroke=\"#475569\" stroke-width=\"3\"/><polygon points=\"248,134 240,137.6 240,130.4\" fill=\"#475569\"/><circle cx=\"316\" cy=\"134\" r=\"38\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><text x=\"316\" y=\"144\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Chùm quả?</text><text class=\"en\" x=\"316\" y=\"211\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Fruit cluster?</text></g></svg>",
    "alt": {
     "vi": "Cành hoa nhãn nở nhưng biểu tượng ong bướm bị gạch chéo đỏ, mũi tên sang chùm quả dấu hỏi.",
     "en": "Blooming longan branch with crossed-out bee icon pointing to a question-mark future fruit cluster."
    }
   },
   "p-fruit-from": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M148,148 Q128,116 148,88 Q168,116 148,148 Z\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"2\"/><ellipse cx=\"148\" cy=\"126\" rx=\"14\" ry=\"18\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"148\" cy=\"126\" r=\"6\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/><path d=\"M134,132 C100,110 98,64 128,60 C138,84 138,110 134,132 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2\"/><path d=\"M162,132 C196,110 198,64 168,60 C158,84 158,110 162,132 Z\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2\"/><path d=\"M134,144 L108,158 L138,154 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><path d=\"M162,144 L188,158 L158,154 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"148\" y1=\"152\" x2=\"148\" y2=\"188\" stroke=\"#15803d\" stroke-width=\"4\"/><line x1=\"86\" y1=\"42\" x2=\"116\" y2=\"74\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"54\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9d174d\">Cánh hoa</text><text class=\"en\" x=\"54\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9d174d\">Petal</text></g><line x1=\"88\" y1=\"118\" x2=\"136\" y2=\"122\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"52\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Bầu nhuỵ</text><text class=\"en\" x=\"52\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Ovary</text></g><line x1=\"94\" y1=\"184\" x2=\"124\" y2=\"154\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"56\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Đài hoa</text><text class=\"en\" x=\"56\" y=\"202\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Sepal</text></g><line x1=\"226\" y1=\"126\" x2=\"156\" y2=\"126\" stroke=\"#334155\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"248\" y=\"120\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Noãn</text><text class=\"en\" x=\"248\" y=\"136\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Ovule</text></g><line x1=\"274\" y1=\"106\" x2=\"304\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"312,106 303,110 303,102\" fill=\"#2563eb\"/><circle cx=\"348\" cy=\"108\" r=\"28\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2.5\"/><text x=\"348\" y=\"117\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"348\" y=\"162\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Quả</text><text class=\"en\" x=\"348\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">Fruit</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 224\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"224\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(178 186) scale(0.8)\"><path d=\"M-30,4 C-58,10 -80,-4 -88,-26 C-66,-22 -46,-14 -30,-4 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><g transform=\"scale(-1 1)\"><path d=\"M-30,4 C-58,10 -80,-4 -88,-26 C-66,-22 -46,-14 -30,-4 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/></g><path d=\"M-22,-6 C-70,-12 -104,-70 -92,-136 C-68,-120 -44,-80 -14,-14 Z\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/><g transform=\"scale(-1 1)\"><path d=\"M-22,-6 C-70,-12 -104,-70 -92,-136 C-68,-120 -44,-80 -14,-14 Z\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/></g><path d=\"M-38,-2 C-30,22 30,22 38,-2 Z\" fill=\"#bef264\" stroke=\"#4d7c0f\" stroke-width=\"2\"/><path d=\"M-20,-2 C-30,-40 -48,-70 -52,-104 M-12,-2 C-18,-40 -28,-64 -30,-88\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"-53\" cy=\"-115\" rx=\"7\" ry=\"12\" transform=\"rotate(-12 -53 -115)\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><ellipse cx=\"-31\" cy=\"-98\" rx=\"6\" ry=\"11\" transform=\"rotate(-8 -31 -98)\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><circle cx=\"-62\" cy=\"-126\" r=\"2.2\" fill=\"#eab308\"/><circle cx=\"-44\" cy=\"-128\" r=\"2\" fill=\"#eab308\"/><g transform=\"scale(-1 1)\"><path d=\"M-20,-2 C-30,-40 -48,-70 -52,-104 M-12,-2 C-18,-40 -28,-64 -30,-88\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"-53\" cy=\"-115\" rx=\"7\" ry=\"12\" transform=\"rotate(-12 -53 -115)\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><ellipse cx=\"-31\" cy=\"-98\" rx=\"6\" ry=\"11\" transform=\"rotate(-8 -31 -98)\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><circle cx=\"-62\" cy=\"-126\" r=\"2.2\" fill=\"#eab308\"/><circle cx=\"-44\" cy=\"-128\" r=\"2\" fill=\"#eab308\"/></g><rect x=\"-4\" y=\"-128\" width=\"8\" height=\"72\" rx=\"3\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-30\" rx=\"22\" ry=\"28\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"2.2\"/><path d=\"M-16,-135 Q-10,-148 0,-140 Q10,-148 16,-135 Q8,-126 0,-128 Q-8,-126 -16,-135 Z\" fill=\"#84cc16\" stroke=\"#3f6212\" stroke-width=\"2\"/><ellipse cx=\"0\" cy=\"-42\" rx=\"5\" ry=\"7\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.5\"/><ellipse cx=\"-9\" cy=\"-22\" rx=\"5\" ry=\"7\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.5\"/><ellipse cx=\"9\" cy=\"-22\" rx=\"5\" ry=\"7\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.5\"/></g><line x1=\"98\" y1=\"46\" x2=\"136\" y2=\"94\" stroke=\"#334155\" stroke-width=\"1.6\"/><circle cx=\"136\" cy=\"94\" r=\"2.6\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"52\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Bao phấn</text><text class=\"en\" x=\"52\" y=\"63\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Anther</text></g><line x1=\"101\" y1=\"110\" x2=\"118\" y2=\"120\" stroke=\"#334155\" stroke-width=\"1.6\"/><circle cx=\"118\" cy=\"120\" r=\"2.6\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"51\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9d174d\">Tràng hoa</text><text class=\"en\" x=\"51\" y=\"133\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9d174d\">Petals</text></g><line x1=\"84\" y1=\"184\" x2=\"122\" y2=\"177\" stroke=\"#334155\" stroke-width=\"1.6\"/><circle cx=\"122\" cy=\"177\" r=\"2.6\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"48\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lá đài</text><text class=\"en\" x=\"48\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Sepals</text></g><line x1=\"258\" y1=\"182\" x2=\"191\" y2=\"170\" stroke=\"#334155\" stroke-width=\"1.6\"/><circle cx=\"191\" cy=\"170\" r=\"2.6\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Bầu nhuỵ</text><text class=\"en\" x=\"306\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Ovary</text></g><line x1=\"262\" y1=\"70\" x2=\"298\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"307,70 298,74 298,66\" fill=\"#2563eb\"/><circle cx=\"344\" cy=\"70\" r=\"28\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2.5\"/><text x=\"344\" y=\"79\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ffffff\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"344\" y=\"120\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Quả</text><text class=\"en\" x=\"344\" y=\"141\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">Fruit</text></g></svg>",
    "alt": {
-    "vi": "Sơ đồ cắt dọc bông hoa ghi rõ bầu nhuỵ, noãn, cánh hoa, đài hoa và quả có dấu hỏi.",
-    "en": "Flower cross-section labelling ovary, ovule, petal, sepal, next to a fruit with a question mark."
+    "vi": "Hoa cắt dọc ghi tên bao phấn, tràng hoa, lá đài, bầu nhuỵ. Mũi tên từ cả bông hoa sang một quả có dấu hỏi.",
+    "en": "A flower cut lengthwise, labelling the anther, petals, sepals and ovary. An arrow from the whole flower to a fruit with a question mark."
    }
   },
   "a-graft": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"108\" y=\"126\" width=\"28\" height=\"72\" rx=\"4\" fill=\"#92400e\"/><rect x=\"114\" y=\"54\" width=\"16\" height=\"72\" rx=\"4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"118\" width=\"36\" height=\"14\" rx=\"3\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"74\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><ellipse cx=\"150\" cy=\"68\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"56\" y=\"164\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#78350f\">Gốc bưởi</text><text class=\"en\" x=\"56\" y=\"183\" text-anchor=\"middle\" font-size=\"14\" fill=\"#78350f\">Pomelo</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"222\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Cành cam</text><text class=\"en\" x=\"222\" y=\"81\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Orange</text></g><line x1=\"176\" y1=\"114\" x2=\"252\" y2=\"114\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"260,114 252,117.6 252,110.4\" fill=\"#ea580c\"/><circle cx=\"318\" cy=\"114\" r=\"34\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"318\" y=\"124\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"108\" y=\"126\" width=\"28\" height=\"72\" rx=\"4\" fill=\"#92400e\"/><rect x=\"114\" y=\"54\" width=\"16\" height=\"72\" rx=\"4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"118\" width=\"36\" height=\"14\" rx=\"3\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><ellipse cx=\"94\" cy=\"74\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><ellipse cx=\"150\" cy=\"68\" rx=\"18\" ry=\"8\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"52\" y=\"160\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#78350f\">Gốc bưởi</text><text class=\"en\" x=\"52\" y=\"181\" text-anchor=\"middle\" font-size=\"18\" fill=\"#78350f\">Pomelo</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"222\" y=\"61\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Cành cam</text><text class=\"en\" x=\"222\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Orange</text></g><line x1=\"176\" y1=\"114\" x2=\"252\" y2=\"114\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"260,114 252,117.6 252,110.4\" fill=\"#ea580c\"/><circle cx=\"318\" cy=\"114\" r=\"34\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"318\" y=\"124\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Gốc bưởi ghép cành cam ngọt phía trên, mũi tên chỉ ra quả kèm dấu hỏi.",
     "en": "Pomelo rootstock grafted with sweet orange scion, arrow pointing to a question-mark fruit."
@@ -900,14 +909,14 @@
  },
  "cards": {
   "asexual": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"114\" width=\"14\" height=\"54\" fill=\"#15803d\"/><circle cx=\"83\" cy=\"96\" r=\"28\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"136\" y1=\"114\" x2=\"237\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"246,114 237,118.1 237,110\" fill=\"#2563eb\"/><rect x=\"296\" y=\"114\" width=\"14\" height=\"54\" fill=\"#15803d\"/><circle cx=\"303\" cy=\"96\" r=\"28\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"83\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 cây mẹ</text><text class=\"en\" x=\"83\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">1 parent</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"303\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Giống hệt mẹ</text><text class=\"en\" x=\"303\" y=\"63\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Identical</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"192\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sinh sản vô tính</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Asexual reproduction</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"114\" width=\"14\" height=\"54\" fill=\"#15803d\"/><circle cx=\"83\" cy=\"96\" r=\"28\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"136\" y1=\"114\" x2=\"237\" y2=\"114\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"246,114 237,118.1 237,110\" fill=\"#2563eb\"/><rect x=\"296\" y=\"114\" width=\"14\" height=\"54\" fill=\"#15803d\"/><circle cx=\"303\" cy=\"96\" r=\"28\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"83\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">1 cây mẹ</text><text class=\"en\" x=\"83\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">1 parent</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"303\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Giống hệt mẹ</text><text class=\"en\" x=\"303\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Identical</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Sinh sản vô tính</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Asexual reproduction</text></g></svg>",
    "alt": {
     "vi": "Một cây mẹ tạo chồi thành cây con giống hệt mẹ trong sinh sản vô tính.",
     "en": "One parent plant producing an identical offspring in asexual reproduction."
    }
   },
   "fruit-seed": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"34\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"236\" y=\"34\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"166\" y1=\"65\" x2=\"223\" y2=\"65\" stroke=\"#16a34a\" stroke-width=\"4\"/><polygon points=\"232,65 223,69.1 223,61\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"62\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">Bầu nhuỵ</text><text class=\"en\" x=\"93\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Ovary</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"62\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#991b1b\">Quả</text><text class=\"en\" x=\"307\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Fruit</text></g><rect x=\"22\" y=\"124\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"236\" y=\"124\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"166\" y1=\"155\" x2=\"223\" y2=\"155\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"232,155 223,159.1 223,151\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">Noãn</text><text class=\"en\" x=\"93\" y=\"173\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Ovule</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"152\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">Hạt</text><text class=\"en\" x=\"307\" y=\"173\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Seed</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"34\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"236\" y=\"34\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"166\" y1=\"65\" x2=\"223\" y2=\"65\" stroke=\"#16a34a\" stroke-width=\"4\"/><polygon points=\"232,65 223,69.1 223,61\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"60\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">Bầu nhuỵ</text><text class=\"en\" x=\"93\" y=\"83\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Ovary</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"60\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#991b1b\">Quả</text><text class=\"en\" x=\"307\" y=\"83\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Fruit</text></g><rect x=\"22\" y=\"124\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"236\" y=\"124\" width=\"142\" height=\"62\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"166\" y1=\"155\" x2=\"223\" y2=\"155\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"232,155 223,159.1 223,151\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"93\" y=\"150\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e40af\">Noãn</text><text class=\"en\" x=\"93\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Ovule</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"307\" y=\"150\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">Hạt</text><text class=\"en\" x=\"307\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Seed</text></g></svg>",
    "alt": {
     "vi": "Hai mũi tên rõ ràng: Bầu nhuỵ tạo thành Quả và Noãn tạo thành Hạt.",
     "en": "Two clear arrows showing Ovary develops into Fruit and Ovule develops into Seed."
@@ -919,36 +928,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Bác nông dân muốn giữ nguyên vị ngọt của giống cam ngon nên chọn chiết cành thay vì gieo hạt. Vì sao chiết cành giữ được đúng giống cũ, còn gieo hạt lại có thể ra cây khác vị?",
-   "en": "A farmer wants to preserve the exact sweetness of a great orange variety, so he uses air-layering instead of planting seeds. Why does air-layering keep the exact traits while seeds may taste different?"
+   "vi": "Vườn A có 100 cây cam chiết từ một cây mẹ. Vườn B có 100 cây cam mọc từ hạt. Một bệnh mới lan tới (minh hoạ): vườn A chết gần hết, vườn B còn nhiều cây sống. Vì sao?",
+   "en": "Orchard A has 100 orange trees layered from one mother tree. Orchard B has 100 orange trees grown from seed. A new disease arrives (illustrative): almost all of A dies, but many trees in B survive. Why?"
   },
   "points": [
    {
-    "vi": "Chiết cành là sinh sản vô tính nên cây con mang nguyên đặc điểm di truyền của cây mẹ.",
-    "en": "Air-layering is asexual reproduction, so offspring inherit identical traits from the parent."
+    "vi": "Chiết cành là sinh sản vô tính nên 100 cây ở vườn A giống hệt cây mẹ.",
+    "en": "Layering is asexual reproduction, so the 100 trees in A are identical to the mother."
    },
    {
-    "vi": "Gieo hạt là kết quả của sinh sản hữu tính (kết hợp giao tử đực và cái từ hoa).",
-    "en": "Seeds come from sexual reproduction, combining male and female gametes."
+    "vi": "Một cây không chống được bệnh thì các cây khác trong vườn A cũng vậy.",
+    "en": "If one tree cannot resist the disease, neither can the others in A."
    },
    {
-    "vi": "Kết hợp hai nguồn gen khiến cây mọc từ hạt dễ biến đổi, không giữ đúng vị ngọt.",
-    "en": "Combining two genetic sources can vary traits, so seed-grown trees may lose the sweetness."
+    "vi": "Cây mọc từ hạt nhờ sinh sản hữu tính nên khác nhau, có cây chống được bệnh.",
+    "en": "Seed-grown trees come from sexual reproduction, so they differ and some can resist."
    }
   ],
   "model": {
-   "vi": "Chiết cành là sinh sản vô tính từ một cơ thể mẹ nên cây con giống hệt cây mẹ, giữ nguyên vị ngọt. Còn gieo hạt là kết quả của sinh sản hữu tính, có sự kết hợp giữa giao tử đực và giao tử cái nên đời con có thể thay đổi đặc điểm, quả không còn ngon như cây mẹ.",
-   "en": "Air-layering is asexual reproduction from one parent, so the new tree is identical and keeps the sweet taste. Seeds come from sexual reproduction combining male and female gametes, so offspring traits can vary and taste different."
+   "vi": "Chiết cành là sinh sản vô tính nên 100 cây chiết giống hệt cây mẹ. Cây mẹ không chống được bệnh thì các cây chiết cũng vậy. Cây mọc từ hạt nhờ sinh sản hữu tính, mỗi cây mang đặc điểm bố mẹ theo cách khác nhau, nên có cây chống được bệnh và sống sót.",
+   "en": "Layering is asexual reproduction, so the 100 layered trees are identical to the mother. If she cannot resist the disease, neither can they. Seed-grown trees come from sexual reproduction and mix the parents' traits in different ways, so some resist the disease and survive."
   },
   "explain": {
-   "vi": "Sinh sản vô tính giữ nguyên đặc điểm tốt của mẹ, còn sinh sản hữu tính tạo ra sự đa dạng ở đời con.",
-   "en": "Asexual reproduction preserves parent traits exactly, whereas sexual reproduction creates variation in offspring."
+   "vi": "Vườn cây giống hệt nhau thì dễ cùng mắc một bệnh; vườn cây khác nhau dễ có cây chống được.",
+   "en": "Identical trees tend to catch the same disease together; among varied trees, some are likely to resist it."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"56\" y1=\"138\" x2=\"148\" y2=\"80\" stroke=\"#78350f\" stroke-width=\"5\"/><ellipse cx=\"102\" cy=\"108\" rx=\"22\" ry=\"14\" fill=\"#d97706\" stroke=\"#78350f\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"70\" r=\"14\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Chiết cành cam</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Layering branch</text></g><ellipse cx=\"268\" cy=\"126\" rx=\"12\" ry=\"8\" fill=\"#b45309\"/><line x1=\"284\" y1=\"126\" x2=\"308\" y2=\"126\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"314,126 308,128.7 308,123.3\" fill=\"#2563eb\"/><line x1=\"340\" y1=\"146\" x2=\"340\" y2=\"96\" stroke=\"#16a34a\" stroke-width=\"4\"/><ellipse cx=\"326\" cy=\"104\" rx=\"12\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"354\" cy=\"98\" rx=\"12\" ry=\"6\" fill=\"#22c55e\"/><text x=\"340\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Gieo từ hạt</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">From seed</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 214\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"214\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"198\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><rect x=\"12\" y=\"138\" width=\"176\" height=\"10\" rx=\"5\" fill=\"#a16207\"/><rect x=\"39\" y=\"106\" width=\"10\" height=\"34\" fill=\"#92400e\"/><circle cx=\"44\" cy=\"92\" r=\"23\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"86\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"52\" cy=\"82\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"46\" cy=\"100\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><rect x=\"95\" y=\"106\" width=\"10\" height=\"34\" fill=\"#92400e\"/><circle cx=\"100\" cy=\"92\" r=\"23\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"91\" cy=\"86\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"108\" cy=\"82\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"102\" cy=\"100\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><rect x=\"151\" y=\"106\" width=\"10\" height=\"34\" fill=\"#92400e\"/><circle cx=\"156\" cy=\"92\" r=\"23\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"147\" cy=\"86\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"164\" cy=\"82\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"158\" cy=\"100\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><text x=\"100\" y=\"50\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text><rect x=\"212\" y=\"138\" width=\"176\" height=\"10\" rx=\"5\" fill=\"#a16207\"/><rect x=\"239\" y=\"106\" width=\"10\" height=\"34\" fill=\"#92400e\"/><circle cx=\"244\" cy=\"92\" r=\"23\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"86\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"252\" cy=\"82\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"246\" cy=\"100\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><rect x=\"295\" y=\"106\" width=\"10\" height=\"34\" fill=\"#92400e\"/><circle cx=\"300\" cy=\"92\" r=\"23\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"291\" cy=\"86\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"308\" cy=\"82\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"302\" cy=\"100\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><rect x=\"351\" y=\"106\" width=\"10\" height=\"34\" fill=\"#92400e\"/><circle cx=\"356\" cy=\"92\" r=\"23\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"347\" cy=\"86\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"364\" cy=\"82\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><circle cx=\"358\" cy=\"100\" r=\"4.5\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"1\"/><text x=\"300\" y=\"50\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Vườn A: chiết cành</text><text class=\"en\" x=\"100\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Orchard A: layered</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Vườn B: từ hạt</text><text class=\"en\" x=\"300\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Orchard B: seeds</text></g></svg>",
    "alt": {
-    "vi": "Trái: cành cam chiết từ cây mẹ ngọt; phải: hạt cam gieo lên cây con kèm dấu hỏi.",
-    "en": "Left: air-layered branch from sweet orange; right: orange seed sprouted with a question mark."
+    "vi": "Trái: vườn A trồng cam chiết cành. Phải: vườn B trồng cam mọc từ hạt. Mỗi vườn có 3 cây và dấu hỏi.",
+    "en": "Left: orchard A with layered orange trees. Right: orchard B with orange trees grown from seed. Each has 3 trees and a question mark."
    }
   }
  }

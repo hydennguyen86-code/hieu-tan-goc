@@ -16,7 +16,18 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
+  /** Bilingual label like KL.svg.t, but the English is never smaller than 18 and starts at least 1.1 x the font size below the Vietnamese. */
+  function T(x, y, vi, en, opts) {
+    var size = opts.size || 18, two = en !== vi, enSize = Math.max(18, Math.round(size * 0.8));
+    var a = ' x="' + x + '" text-anchor="' + (opts.anchor || 'middle') + '" fill="' + opts.fill + '" font-weight="' + (opts.weight || 700) + '"';
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var step = function (px) { return Math.ceil(px * 1.1); };
+    var lines = function (t, px) { return Array.isArray(t) ? t.map(function (l, i) { return '<tspan x="' + x + '"' + (i ? ' dy="' + step(px) + '"' : '') + '>' + esc(l) + '</tspan>'; }).join('') : esc(t); };
+    var below = Array.isArray(vi) ? (vi.length - 1) * step(size) : 0;
+    return '<g class="bi-svg"><text' + (two ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + lines(vi, size) + '</text>' +
+      (two ? '<text class="en"' + a + ' y="' + (y + below + step(Math.max(size, enSize))) + '" font-size="' + enSize + '">' + lines(en, enSize) + '</text>' : '') + '</g>';
+  }
   var M = KL.widgets['b7-respiration/resp-lab'].model, D = M.draw;
   var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', ORANGE = '#c2410c', BLUE = '#1d4ed8', RED = '#dc2626', TEAL = '#0f766e', PURPLE = '#7c3aed';
 
@@ -55,24 +66,24 @@
   /* A1: inside a living cell: glucose and O2 go into the mitochondrion, CO2, water and ATP come out */
   var picCell = pic(
     T(200, 28, 'Bên trong một tế bào sống', 'Inside a living cell', { size: 18, weight: 800, fill: INK }) +
-    rect(118, 56, 166, 160, '#f0fdfa', TEAL, 44, 3) +
-    '<circle cx="160" cy="96" r="18" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-    D.mito(204, 172, 112, 52) +
-    T(226, 112, 'ti thể', 'mitochondrion', { size: 18, weight: 800, fill: ORANGE }) +
-    chip(56, 104, 'glucose', 18) + chip(56, 168, 'o2', 18) +
-    A(104, 110, 150, 148, ORANGE, 4) + A(80, 168, 146, 170, BLUE, 4) +
-    A(262, 160, 316, 96, '#475569', 4) + A(262, 172, 316, 150, '#0891b2', 4) + A(258, 186, 316, 204, '#ca8a04', 4) +
-    chip(350, 88, 'co2', 18) + chip(350, 148, 'water', 18) + chip(350, 208, 'atp', 18), 236);
+    rect(118, 58, 166, 180, '#f0fdfa', TEAL, 44, 3) +
+    '<circle cx="152" cy="92" r="16" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+    D.mito(204, 186, 112, 52) +
+    T(204, 124, 'ti thể', 'mitochondrion', { size: 18, weight: 800, fill: ORANGE }) +
+    chip(56, 116, 'glucose', 18) + chip(56, 186, 'o2', 18) +
+    A(104, 124, 150, 168, ORANGE, 4) + A(80, 186, 146, 186, BLUE, 4) +
+    A(262, 174, 318, 112, '#475569', 4) + A(262, 186, 318, 166, '#0891b2', 4) + A(258, 200, 318, 220, '#ca8a04', 4) +
+    chip(350, 100, 'co2', 18) + chip(350, 164, 'water', 18) + chip(350, 226, 'atp', 18), 254);
 
   /* A2: the word equation, chips first, then the words of the SGK */
   var picEquation = pic(
     T(200, 30, 'Phương trình hô hấp tế bào', 'The equation of cell respiration', { size: 18, weight: 800, fill: INK }) +
-    chip(82, 68, 'glucose', 18) + plus(82, 102) + chip(82, 126, 'o2', 18) +
-    A(154, 88, 200, 88, INK, 4) +
-    chip(246, 68, 'co2', 18) + plus(294, 75) + chip(340, 68, 'water', 18) + plus(256, 126) + chip(304, 120, 'atp', 18) +
-    T(200, 178, 'Glucose + Oxygen →', 'Glucose + Oxygen →', { size: 18, weight: 800, fill: ORANGE }) +
-    T(200, 210, 'Carbon dioxide + Nước + Năng lượng (ATP)', 'Carbon dioxide + Water + Energy (ATP)', { size: 18, weight: 800, fill: TEAL }) +
-    T(200, 260, 'Nơi diễn ra: ti thể', 'Where: in mitochondria', { size: 18, weight: 700, fill: MUTED }), 286);
+    chip(82, 84, 'glucose', 18) + plus(82, 118) + chip(82, 142, 'o2', 18) +
+    A(154, 104, 200, 104, INK, 4) +
+    chip(246, 84, 'co2', 18) + plus(294, 91) + chip(340, 84, 'water', 18) + plus(256, 142) + chip(304, 136, 'atp', 18) +
+    T(200, 194, 'Glucose + Oxygen →', 'Glucose + Oxygen →', { size: 18, weight: 800, fill: ORANGE }) +
+    T(200, 220, ['Carbon dioxide + Nước', '+ Năng lượng (ATP)'], 'Carbon dioxide + Water + Energy (ATP)', { size: 18, weight: 800, fill: TEAL }) +
+    T(200, 294, 'Nơi diễn ra: ti thể', 'Where: in mitochondria', { size: 18, weight: 700, fill: MUTED }), 328);
 
   /* A3: where glucose comes from: plants make it by photosynthesis, animals get it from digested food */
   var bowl = '<path d="M262,84 L338,84 Q334,118 300,120 Q266,118 262,84 Z" fill="#60a5fa" stroke="#1e40af" stroke-width="2.5"/>' +
@@ -84,9 +95,9 @@
     D.sun(46, 78, 12) + '<ellipse cx="112" cy="90" rx="40" ry="18" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2.5" transform="rotate(-20 112 90)"/>' +
     '<path d="M78,104 L146,76" stroke="' + GREEN + '" stroke-width="2.5"/>' + bowl +
     T(100, 140, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: GREEN }) + T(300, 140, 'thức ăn tiêu hoá', 'digested food', { size: 18, weight: 800, fill: BLUE }) +
-    chip(100, 184, 'glucose', 18) + chip(300, 184, 'glucose', 18) +
-    A(130, 198, 166, 220, ORANGE, 4) + A(270, 198, 234, 220, ORANGE, 4) +
-    miniCell(200, 232, 70, 40), 262);
+    chip(100, 192, 'glucose', 18) + chip(300, 192, 'glucose', 18) +
+    A(130, 206, 166, 228, ORANGE, 4) + A(270, 206, 234, 228, ORANGE, 4) +
+    miniCell(200, 240, 70, 40), 270);
 
   /* A4: what ATP is used for: growing, moving, reproducing (a cell dividing) */
   function runner(x, y) {
@@ -107,7 +118,7 @@
     '<circle cx="314" cy="160" r="22" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2.5"/><circle cx="346" cy="160" r="22" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2.5"/>' +
     '<circle cx="312" cy="160" r="7" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/><circle cx="348" cy="160" r="7" fill="#ddd6fe" stroke="' + PURPLE + '" stroke-width="2"/>' +
     T(70, 218, 'lớn lên', 'growing', { size: 18, weight: 800, fill: INK }) + T(200, 218, 'vận động', 'moving', { size: 18, weight: 800, fill: INK }) +
-    T(330, 218, 'sinh sản', 'reproducing', { size: 18, weight: 800, fill: INK }), 244);
+    T(330, 218, 'sinh sản', 'reproducing', { size: 18, weight: 800, fill: INK }), 252);
 
   /* B1, B2: one plant by day and by night. Photosynthesis arrows (green, thick) on the left, respiration (orange, thin) on the right. */
   function dayNight(day) {
@@ -116,13 +127,13 @@
     s += plant(200, 228);
     if (day) {
       s += chip(64, 96, 'co2', 18) + A(92, 100, 168, 124, GREEN, 7) + A(168, 150, 92, 168, GREEN, 7) + chip(64, 172, 'o2', 18);
-      s += T(64, 214, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: GREEN });
+      s += T(78, 214, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: GREEN });
     } else {
-      s += T(64, 128, 'không', 'no', { size: 18, weight: 800, fill: MUTED }) + T(64, 166, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: MUTED });
+      s += T(78, 124, 'không', 'no', { size: 18, weight: 800, fill: '#334155' }) + T(78, 168, 'quang hợp', 'photosynthesis', { size: 18, weight: 800, fill: '#334155' });
     }
     s += chip(336, 96, 'o2', 18) + A(312, 100, 236, 118, ORANGE, 3.5) + A(234, 146, 306, 168, ORANGE, 3.5) + chip(336, 172, 'co2', 18);
     s += T(336, 214, 'hô hấp', 'respiration', { size: 18, weight: 800, fill: ORANGE });
-    return pic(s, 246, day ? '#fefce8' : '#cbd5e1');
+    return pic(s, 248, day ? '#fefce8' : '#cbd5e1');
   }
   var picDay = dayNight(true), picNight = dayNight(false);
 
@@ -142,8 +153,8 @@
   }
   var picRoot = pic(
     soil(16, false) + soil(208, true) +
-    T(104, 222, 'tơi xốp: rễ đủ O₂', 'loose: roots get O₂', { size: 18, weight: 800, fill: GREEN }) +
-    T(296, 222, 'ngập úng: rễ thiếu O₂', 'flooded: roots lack O₂', { size: 18, weight: 800, fill: RED }), 252);
+    T(104, 222, 'tơi xốp: đủ O₂', 'loose: enough O₂', { size: 18, weight: 800, fill: GREEN }) +
+    T(296, 222, 'úng: thiếu O₂', 'flooded: lacks O₂', { size: 18, weight: 800, fill: RED }), 252);
 
   /* C1: two lanes: photosynthesis left to right (stores energy), respiration right to left (releases energy as ATP) */
   function lane(y) {
@@ -151,9 +162,9 @@
   }
   var picCycle = pic(
     D.sun(189, 28, 10) + lane(64) + A(144, 64, 240, 64, GREEN, 5) +
-    T(189, 96, 'Quang hợp: tích năng lượng', 'Photosynthesis: stores energy', { size: 18, weight: 800, fill: GREEN }) +
-    T(189, 144, 'Hô hấp: giải phóng năng lượng', 'Respiration: releases energy', { size: 18, weight: 800, fill: ORANGE }) +
-    lane(182) + A(240, 182, 144, 182, ORANGE, 5) + A(189, 188, 189, 212, '#ca8a04', 3.5) + chip(189, 230, 'atp', 18), 256);
+    T(189, 110, 'Quang hợp: tích năng lượng', 'Photosynthesis: stores energy', { size: 18, weight: 800, fill: GREEN }) +
+    T(189, 164, 'Hô hấp: giải phóng năng lượng', 'Respiration: releases energy', { size: 18, weight: 800, fill: ORANGE }) +
+    lane(220) + A(240, 220, 144, 220, ORANGE, 5) + A(189, 226, 189, 252, '#ca8a04', 3.5) + chip(189, 270, 'atp', 18), 296);
 
   /* C2: burning fuel (all heat at once) vs cell respiration (step by step, kept as ATP) */
   var stairs = '', coins = '';
@@ -166,13 +177,13 @@
   [[52, 110], [158, 110], [44, 150], [166, 150]].forEach(function (h) { heat += '<path d="M' + h[0] + ',' + h[1] + ' q6,-8 0,-16 t0,-16" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>'; });
   var picBurn = pic(
     T(104, 28, 'Đốt nhiên liệu', 'Burning fuel', { size: 18, weight: 800, fill: RED }) + T(300, 28, 'Hô hấp tế bào', 'Cell respiration', { size: 18, weight: 800, fill: TEAL }) +
-    line(200, 16, 200, 250, '#cbd5e1', 2, '6 5') +
+    line(200, 16, 200, 270, '#cbd5e1', 2, '6 5') +
     rect(70, 170, 70, 12, '#92400e', '#78350f', 4, 2) + D.flame(105, 170, 2.4) + heat +
     stairs + '<circle cx="214" cy="74" r="10" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/>' + coins +
-    T(104, 208, 'toả nhiệt ồ ạt', 'all heat, all at once', { size: 18, weight: 800, fill: INK }) +
-    T(104, 246, 'hiệu suất < 25%', 'efficiency < 25%', { size: 18, weight: 800, fill: RED }) +
-    T(300, 208, 'từng bước, ra ATP', 'step by step, into ATP', { size: 18, weight: 800, fill: INK }) +
-    T(300, 246, 'hiệu suất khoảng 40%', 'efficiency about 40%', { size: 18, weight: 800, fill: TEAL }), 272);
+    T(104, 208, 'toả nhiệt ồ ạt', 'all heat at once', { size: 18, weight: 800, fill: INK }) +
+    T(104, 256, 'hiệu suất < 25%', 'efficiency < 25%', { size: 18, weight: 800, fill: RED }) +
+    T(300, 208, 'từng bước, ra ATP', 'in steps, into ATP', { size: 18, weight: 800, fill: INK }) +
+    T(300, 256, 'khoảng 40%', 'about 40%', { size: 18, weight: 800, fill: TEAL }), 288);
 
   /* D1: water in rice grains (SGK table): 11–12 % = x1, 14–15 % = x4 to 5, 30–35 % = thousands of times. Bars 20 px per "x1". */
   var picWater = pic(
@@ -192,11 +203,11 @@
   var picTemp = pic(
     T(200, 26, 'Nhiệt độ và hô hấp', 'Temperature and respiration', { size: 18, weight: 800, fill: INK }) +
     A(56, 196, 56, 58, INK, 3) + A(56, 196, 378, 196, INK, 3) +
-    T(66, 74, 'tốc độ hô hấp', 'respiration rate', { size: 18, weight: 700, fill: MUTED, anchor: 'start' }) +
+    T(72, 74, 'tốc độ hô hấp', 'respiration rate', { size: 18, weight: 700, fill: MUTED, anchor: 'start' }) +
     '<path d="M64,188 C130,180 190,150 236,112 C262,90 282,84 292,88 C312,98 322,140 340,190" fill="none" stroke="' + ORANGE + '" stroke-width="5" stroke-linecap="round"/>' +
     T(100, 222, 'lạnh: chậm', 'cold: slow', { size: 18, weight: 800, fill: BLUE }) +
     T(236, 222, 'ấm: nhanh', 'warm: fast', { size: 18, weight: 800, fill: ORANGE }) +
-    T(340, 222, 'quá nóng', 'too hot', { size: 18, weight: 800, fill: RED }), 248);
+    T(340, 222, 'quá nóng', 'too hot', { size: 18, weight: 800, fill: RED }), 252);
 
   /* D3: O2 below 5 % slows respiration; CO2 at 3 % to 5 % holds it back. Two jars with a potato in each. */
   function jar(x0, inner) {
@@ -207,8 +218,8 @@
     T(300, 30, 'CO₂ từ 3% đến 5%', 'CO₂ from 3% to 5%', { size: 18, weight: 800, fill: '#334155' }) +
     jar(32, D.o2Mol(64, 96) + D.o2Mol(140, 104)) +
     jar(232, D.co2Mol(262, 90) + D.co2Mol(308, 86) + D.co2Mol(350, 94) + D.co2Mol(268, 116) + D.co2Mol(342, 120) + D.co2Mol(304, 110)) +
-    A(40, 188, 40, 214, RED, 4) + T(108, 206, 'hô hấp giảm', 'respiration slows', { size: 18, weight: 800, fill: RED }) +
-    A(226, 188, 226, 214, RED, 4) + T(314, 206, 'hô hấp bị ức chế', 'respiration held back', { size: 18, weight: 800, fill: RED }), 238);
+    A(18, 188, 18, 214, RED, 4) + T(116, 206, 'hô hấp giảm', 'respiration slows', { size: 18, weight: 800, fill: RED }) +
+    A(222, 188, 222, 214, RED, 4) + T(314, 206, 'bị CO₂ ức chế', 'held back by CO₂', { size: 18, weight: 800, fill: RED }), 238);
 
   /* E1: keep respiration at the minimum: stopped = cells die, too strong = nutrients and mass lost */
   var picGauge = pic(
@@ -219,9 +230,9 @@
     T(65, 166, 'ngừng', 'stopped', { size: 18, weight: 800, fill: RED }) +
     T(170, 166, 'tối thiểu', 'minimum', { size: 18, weight: 800, fill: GREEN }) +
     T(305, 166, 'quá mạnh', 'too strong', { size: 18, weight: 800, fill: ORANGE }) +
-    T(65, 208, 'tế bào chết', 'cells die', { size: 18, weight: 700, fill: INK }) +
-    T(170, 208, 'giữ lâu nhất', 'keeps longest', { size: 18, weight: 700, fill: INK }) +
-    T(305, 208, 'hao chất, sụt cân', 'loses food, mass', { size: 18, weight: 700, fill: INK }), 236);
+    T(62, 218, 'tế bào chết', 'cells die', { size: 18, weight: 700, fill: INK }) +
+    T(170, 218, 'lâu nhất', 'longest', { size: 18, weight: 700, fill: INK }) +
+    T(305, 218, 'hao chất, sụt cân', 'loses food, mass', { size: 18, weight: 700, fill: INK }), 250);
 
   /* E2: three ways to store produce (SGK): dry, cold, high CO2 */
   var fridge = rect(166, 60, 68, 104, '#f1f5f9', '#475569', 8, 2.5) + line(166, 96, 234, 96, '#475569', 2.5) + line(222, 70, 222, 88, '#475569', 3) + line(222, 106, 222, 128, '#475569', 3) +
@@ -229,14 +240,14 @@
   var store = '<path d="M290,104 L328,72 L366,104 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>' + rect(294, 104, 68, 60, '#e2e8f0', '#475569', 2, 2.5) +
     rect(318, 130, 20, 34, '#94a3b8', '#475569', 2, 2) + D.co2Mol(312, 116) + D.co2Mol(346, 148);
   var picMethods = pic(
-    T(68, 30, 'Bảo quản khô', 'Dry storage', { size: 18, weight: 800, fill: '#a16207' }) +
-    T(200, 30, 'Bảo quản lạnh', 'Cold storage', { size: 18, weight: 800, fill: BLUE }) +
-    T(332, 30, 'Nhiều CO₂', 'High CO₂', { size: 18, weight: 800, fill: '#334155' }) +
+    T(64, 30, 'Khô', 'Dry', { size: 18, weight: 800, fill: '#a16207' }) +
+    T(200, 30, 'Lạnh', 'Cold', { size: 18, weight: 800, fill: BLUE }) +
+    T(336, 30, 'Nhiều CO₂', 'High CO₂', { size: 18, weight: 800, fill: '#334155' }) +
     D.sun(30, 74, 10) + D.rice(72, 130, 0.75) + fridge + store +
-    line(134, 20, 134, 250, '#cbd5e1', 2, '6 5') + line(266, 20, 266, 250, '#cbd5e1', 2, '6 5') +
-    T(68, 194, 'hạt', 'grains', { size: 18, weight: 800, fill: INK }) + T(68, 232, '13–16% nước', '13–16% water', { size: 18, weight: 800, fill: '#0369a1' }) +
-    T(200, 194, 'rau, củ, quả', 'fruit and veg', { size: 18, weight: 800, fill: INK }) + T(200, 232, 'khoai tây 4 °C', 'potatoes 4 °C', { size: 18, weight: 800, fill: BLUE }) +
-    T(332, 194, 'kho kín', 'sealed store', { size: 18, weight: 800, fill: INK }) + T(332, 232, 'nhiều CO₂', 'lots of CO₂', { size: 18, weight: 800, fill: '#334155' }), 262);
+    line(127, 20, 127, 262, '#cbd5e1', 2, '6 5') + line(273, 20, 273, 262, '#cbd5e1', 2, '6 5') +
+    T(64, 194, 'hạt', 'grains', { size: 18, weight: 800, fill: INK }) + T(62, 242, '13–16% nước', '13–16% water', { size: 18, weight: 800, fill: '#0369a1' }) +
+    T(200, 194, 'rau, củ, quả', 'fruit, veg', { size: 18, weight: 800, fill: INK }) + T(200, 242, 'khoai tây 4 °C', 'potatoes 4 °C', { size: 18, weight: 800, fill: BLUE }) +
+    T(336, 194, 'kho kín', 'sealed store', { size: 18, weight: 800, fill: INK }) + T(336, 242, 'nhiều CO₂', 'lots of CO₂', { size: 18, weight: 800, fill: '#334155' }), 274);
 
   /* E3: a cell in the fridge stays whole; in the freezer ice crystals tear it */
   function plantCell(cx, frozen) {
@@ -259,17 +270,17 @@
   /* Summary map: the whole lesson in one picture */
   var figMap = (function () {
     function cell(x, y, w, h, inner, vi, en, stroke) {
-      return rect(x, y, w, h, '#ffffff', stroke, 16, 3) + inner + T(x + w / 2, y + h - 32, vi, en, { size: 18, weight: 800, fill: INK });
+      return rect(x, y, w, h, '#ffffff', stroke, 16, 3) + inner + T(x + w / 2, y + h - (Array.isArray(en) ? 50 : 32), vi, en, { size: 18, weight: 800, fill: INK });
     }
     var s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4" fill="none"><path d="M200,110 L100,130"/><path d="M200,110 L300,130"/><path d="M200,110 L200,486"/></g>';
     /* 1: in mitochondria of every living cell */
-    s += cell(8, 130, 184, 166, miniCell(100, 184, 120, 66), 'Ti thể, mọi tế bào', 'Mitochondria, every cell', ORANGE);
+    s += cell(8, 130, 184, 166, miniCell(100, 180, 120, 66), 'Ti thể, mọi tế bào', ['Mitochondria,', 'every living cell'], ORANGE);
     /* 2: day and night */
     s += cell(208, 130, 184, 166, D.sun(262, 184, 16) + D.moon(338, 184, 18, '#ffffff'), 'Cả ngày lẫn đêm', 'Day and night', TEAL);
     /* 3: opposite of photosynthesis */
-    s += cell(8, 310, 184, 166, A(46, 352, 154, 352, GREEN, 5) + A(154, 392, 46, 392, ORANGE, 5) + D.sun(100, 336, 7) + chip(100, 412, 'atp', 18),
-      'Ngược quang hợp', 'Photosynthesis reversed', GREEN);
+    s += cell(8, 310, 184, 166, A(46, 334, 154, 334, GREEN, 5) + A(154, 360, 46, 360, ORANGE, 5) + chip(100, 390, 'atp', 18),
+      'Ngược quang hợp', ['Opposite of', 'photosynthesis'], GREEN);
     /* 4: four factors */
     s += cell(208, 310, 184, 166, D.thermometer(240, 336, 384, 10).replace(/<text[\s\S]*?<\/text>/, '') +
       '<path d="M290,338 C300,352 306,360 306,370 A16,16 0 0 1 274,370 C274,360 280,352 290,338 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>' +
@@ -285,7 +296,7 @@
 
   KL.registerLesson({
     id: 'b7-respiration',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: q('Hạt đậu nảy mầm làm đục nước vôi trong: tế bào thực vật cũng hô hấp, phân giải chất hữu cơ tạo năng lượng và thải carbon dioxide.',
       'Sprouting beans turn limewater cloudy: plant cells respire too, breaking down organic matter to release energy and carbon dioxide.'),
@@ -418,11 +429,11 @@
           { type: 'check', question: { id: 'c-depend', type: 'mcq',
             prompt: q('Vì sao nói quang hợp và hô hấp tế bào phụ thuộc lẫn nhau?', 'Why do we say photosynthesis and cellular respiration depend on each other?'),
             options: [
-              { text: q('Cả hai đều chỉ xảy ra khi có ánh sáng', 'Both happen only when there is light'),
+              { text: q('Cả hai đều chỉ diễn ra khi có ánh sáng', 'Both happen only when there is light'),
                 feedback: q('Hô hấp không cần ánh sáng, bằng chứng là hạt trong chuông vẫn thải carbon dioxide khi tắt đèn.', 'Respiration does not need light: the seeds in the jar still gave out carbon dioxide with the lamp off.') },
-              { text: q('Chất do quá trình này tạo ra, quá trình kia dùng', 'What one process makes, the other uses'), correct: true,
+              { text: q('Chất tạo ra ở bên này được bên kia dùng lại', 'What one process makes, the other uses'), correct: true,
                 feedback: q('Chính xác. Quang hợp tạo glucose và oxygen cho hô hấp; hô hấp trả lại carbon dioxide và nước cho quang hợp.', 'Exactly. Photosynthesis makes glucose and oxygen for respiration; respiration gives back carbon dioxide and water for photosynthesis.') },
-              { text: q('Cả hai đều diễn ra trong lục lạp của lá', 'Both take place in the chloroplasts of leaves'),
+              { text: q('Cả hai quá trình đều diễn ra ở lục lạp trong lá', 'Both take place in the chloroplasts of leaves'),
                 feedback: q('Quang hợp ở lục lạp, còn hô hấp ở ti thể. Hô hấp có cả ở tế bào rễ, hạt và động vật, nơi không có lục lạp.', 'Photosynthesis is in chloroplasts, respiration in mitochondria. Respiration also happens in roots, seeds and animals, which have no chloroplasts.') }
             ],
             explain: q('Hai quá trình ngược chiều nhau, quang hợp tích năng lượng còn hô hấp giải phóng năng lượng, và sản phẩm của bên này là nguyên liệu của bên kia.', 'Opposite directions: photosynthesis stores energy, respiration releases it, and each one\'s products are the other\'s raw materials.') } },
@@ -463,12 +474,12 @@
           { type: 'check', question: { id: 'c-peanuts', type: 'mcq',
             prompt: q('Bà gửi một bao lạc vừa nhổ, hạt còn ướt. Muốn giữ hạt lạc được lâu, việc đầu tiên con nên làm là gì?', 'Grandma sends a bag of freshly pulled peanuts; the nuts are still wet. To keep them a long time, what should you do first?'),
             options: [
-              { text: q('Phơi khô hạt rồi mới cất', 'Dry the nuts, then store them'), correct: true,
+              { text: q('Phơi hoặc sấy khô hạt rồi mới cất', 'Dry the nuts, then store them'), correct: true,
                 feedback: q('Đúng. Hạt khô ít nước nên hô hấp rất yếu, hạt ít hao chất và không nảy mầm, không mốc.', 'Right. Dry nuts have little water, so they respire very slowly, lose little food and do not sprout or go mouldy.') },
-              { text: q('Cho cả bao ướt vào ngăn đá', 'Put the whole wet bag in the freezer'),
+              { text: q('Cho cả bao lạc ướt vào ngăn đá', 'Put the whole wet bag in the freezer'),
                 feedback: q('Hạt ướt mà đông đá thì nước trong tế bào thành đá, làm hỏng hạt. Cách bảo quản hạt là phơi hoặc sấy khô.', 'Wet nuts that freeze turn the water in their cells to ice, which damages them. Grains and nuts are kept by drying.') },
-              { text: q('Tưới thêm nước cho hạt khỏi héo', 'Add water so the nuts do not shrivel'),
-                feedback: q('Thêm nước làm hạt hô hấp mạnh gấp nhiều lần, hạt nóng lên, nảy mầm và mốc nhanh hơn.', 'More water makes the nuts respire many times faster: they heat up, sprout and go mouldy sooner.') }
+              { text: q('Tưới thêm nước để hạt không bị héo', 'Add water so the nuts do not shrivel'),
+                feedback: q('Hạt cần bớt nước, không phải thêm nước. Con xem lại biểu đồ nước trong hạt lúa.', 'The nuts need less water, not more. Look again at the chart of water in rice grains.') }
             ],
             explain: q('Bảo quản hạt bằng cách phơi hoặc sấy khô để hạ hô hấp xuống mức tối thiểu.', 'Grains and nuts are kept by drying them, which brings respiration down to a minimum.') } }
         ]
@@ -525,7 +536,7 @@
                 feedback: q('Phổi chỉ trao đổi khí với môi trường. Oxygen phải theo máu tới từng tế bào để ti thể sử dụng.', 'Lungs only swap gases with the air. Oxygen travels in the blood to every cell, and is used in the mitochondria there.') },
               { text: q('Ở ti thể trong mọi tế bào sống', 'In the mitochondria of every living cell'), correct: true,
                 feedback: q('Đúng. Tế bào lá, rễ, hạt, tế bào cơ của con đều có ti thể và đều hô hấp.', 'Right. Leaf, root and seed cells, and your muscle cells, all have mitochondria and all respire.') },
-              { text: q('Ở lục lạp trong tế bào lá cây', 'In the chloroplasts of leaf cells'),
+              { text: q('Ở lục lạp trong các tế bào lá cây', 'In the chloroplasts of leaf cells'),
                 feedback: q('Lục lạp là nơi quang hợp. Hạt trong chuông không có lá xanh mà vẫn hô hấp.', 'Chloroplasts are where photosynthesis happens. The seeds in the jar had no green leaves, yet they respired.') }
             ],
             explain: q('Hô hấp tế bào xảy ra ở ti thể, trong mọi tế bào sống của thực vật và động vật.', 'Cellular respiration happens in mitochondria, in every living cell of plants and animals.') },
@@ -560,7 +571,7 @@
             figure: { svg: picSealedJar(), alt: q('Hai lọ thuỷ tinh đựng hạt đậu xanh mới nhú mầm giống nhau ở thời điểm ban đầu: lọ A đậy nắp kín và lọ B mở nắp, đều có dấu hỏi.', 'Two glass jars holding identical newly sprouting mung beans at the start: jar A sealed with a lid and jar B open, both marked ?.') },
             prompt: q('Cho hai nắm hạt đậu xanh ẩm đang nảy mầm vào hai lọ giống nhau: lọ A đậy nắp kín, lọ B mở nắp thoáng. Sau vài ngày, hạt ở lọ A sẽ ra sao?', 'Place two equal handfuls of damp sprouting mung beans in identical jars: jar A is sealed airtight, jar B stays open. After several days, what happens in jar A?'),
             options: [
-              { text: q('Mầm yếu dần rồi ngừng lớn vì hạt dùng hết oxygen trong lọ kín', 'Sprouts weaken and stop growing as seeds use up oxygen inside'), correct: true,
+              { text: q('Mầm yếu dần, ngừng lớn vì hạt dùng hết oxygen trong lọ', 'Sprouts weaken and stop growing as seeds use up oxygen inside'), correct: true,
                 feedback: q('Đúng. Hạt đang nảy mầm hô hấp rất mạnh nên nhanh chóng dùng cạn oxygen và tích nhiều carbon dioxide trong lọ kín, khiến mầm ngừng phát triển.', 'Right. Sprouting seeds respire rapidly, using up the trapped oxygen and building up carbon dioxide in the sealed jar, so growth stops.') },
               { text: q('Mầm lọ A mọc dài hơn vì nắp kín giữ hơi ẩm và nhiệt', 'Sprouts in jar A grow taller because the lid traps moisture and heat'),
                 feedback: q('Độ ẩm và nhiệt độ không thể thay thế oxygen. Thiếu oxygen, hô hấp tế bào bị cản trở nên hạt không có đủ năng lượng để lớn.', 'Moisture and warmth cannot replace oxygen. Without oxygen, cellular respiration slows sharply and seeds lack energy to grow.') },
@@ -594,31 +605,19 @@
             explain: q('20 × 1,5 = 30 mg. Nếu hạt có 14–15% nước, con số này tăng gấp 4–5 lần.', '20 × 1.5 = 30 mg. If the grains had 14–15% water, this would be 4–5 times bigger.') },
 
           { id: 'p-photo', type: 'mcq', kind: 'connect',
-            figure: {
-              svg: '<svg viewBox="0 0 400 388" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="388" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="14" width="372" height="120" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(200, 48, 'Quang hợp', 'Photosynthesis', { size: 22, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(200, 100, 'tạo glucose + O₂', 'makes glucose + O₂', { size: 22, weight: 700, fill: '#1e293b' }) +
-                KL.svg.arrow(140, 140, 140, 184, '#15803d', 5) +
-                KL.svg.arrow(260, 184, 260, 140, '#c2410c', 5) +
-                '<rect x="14" y="190" width="372" height="120" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
-                KL.svg.t(200, 224, 'Hô hấp tế bào', 'Cellular respiration', { size: 22, weight: 700, fill: '#c2410c' }) +
-                KL.svg.t(200, 276, 'thải CO₂ + H₂O', 'gives off CO₂ + H₂O', { size: 22, weight: 700, fill: '#1e293b' }) +
-                KL.svg.t(200, 348, 'Bên này tạo ra, bên kia dùng', 'What one makes, the other uses', { size: 22, weight: 700, fill: '#1e293b' }) +
-                '</svg>',
-              alt: q('Sơ đồ nối hai chiều giữa Quang hợp (tạo glucose và O2) và Hô hấp tế bào (dùng glucose và O2, thải CO2 và nước).', 'Two-way bridge diagram between Photosynthesis (makes glucose and O2) and Cellular respiration (uses them and releases CO2 and water).')
-            },
-            prompt: q('Ở bài Quang hợp, con biết lá tạo ra glucose và oxygen. Hai chất này liên quan gì đến hô hấp tế bào?',
-              'In the Photosynthesis lesson you learnt that leaves make glucose and oxygen. How are these two linked to cellular respiration?'),
+            figure: { svg: picTwoNights(),
+              alt: q('Hai khung đêm có trăng, mỗi khung một cây cà chua. Khung trái ghi vườn A 18 °C, khung phải ghi vườn B 28 °C, ở giữa có dấu hỏi.', 'Two night panels with a moon, a tomato plant in each. The left one says garden A, 18 °C; the right one says garden B, 28 °C; a question mark sits between them.') },
+            prompt: q('Hai vườn cà chua ban ngày quang hợp như nhau. Ban đêm vườn A mát 18 °C, vườn B nóng 28 °C. Sáng ra, cây ở vườn nào còn nhiều glucose hơn?',
+              'Two tomato gardens photosynthesise equally by day. At night garden A is a cool 18 °C and garden B a warm 28 °C. By morning, which plants have more glucose left?'),
             options: [
-              { text: q('Hai chất này là sản phẩm thải ra của hô hấp tế bào', 'They are the waste products of cellular respiration'),
-                feedback: q('Hô hấp thải ra carbon dioxide và nước, không thải glucose hay oxygen.', 'Respiration gives out carbon dioxide and water, not glucose or oxygen.') },
-              { text: q('Hai chất này là nguyên liệu của hô hấp tế bào', 'They are the raw materials respiration uses'), correct: true,
-                feedback: q('Đúng. Sản phẩm của quang hợp là nguyên liệu của hô hấp. Hai quá trình phụ thuộc lẫn nhau.', 'Right. The products of photosynthesis are the raw materials of respiration. The two processes depend on each other.') },
-              { text: q('Không liên quan gì, hai quá trình tách rời nhau', 'Not linked at all: the two processes are separate'),
-                feedback: q('Không có glucose do quang hợp tạo ra thì tế bào cây không có gì để hô hấp.', 'Without the glucose made by photosynthesis, plant cells would have nothing to respire.') }
+              { text: q('Vườn B, vì đêm nóng cây quang hợp mạnh hơn', 'Garden B: warm nights speed up photosynthesis'),
+                feedback: q('Ban đêm không có ánh sáng nên cây không quang hợp, dù nóng hay mát.', 'There is no light at night, so plants do not photosynthesise, warm or cool.') },
+              { text: q('Vườn A, vì đêm mát cây hô hấp yếu hơn', 'Garden A: cool nights slow down respiration'), correct: true,
+                feedback: q('Đúng. Mát hơn thì hô hấp chậm hơn, nên cây tốn ít glucose hơn.', 'Right. Cooler means slower respiration, so less glucose is used up.') },
+              { text: q('Bằng nhau, vì ban đêm cây không dùng glucose', 'The same: plants use no glucose at night'),
+                feedback: q('Tế bào sống hô hấp cả đêm và vẫn dùng glucose.', 'Living cells respire all night and still use glucose.') }
             ],
-            explain: q('Quang hợp: Nước + Carbon dioxide → Glucose + Oxygen. Hô hấp dùng lại Glucose + Oxygen và trả về Carbon dioxide + Nước.', 'Photosynthesis: Water + Carbon dioxide → Glucose + Oxygen. Respiration uses Glucose + Oxygen and gives back Carbon dioxide + Water.') }
+            explain: q('Ở bài Quang hợp con đã biết ban ngày lá tạo glucose. Ban đêm cây chỉ hô hấp; đêm mát hơn thì glucose bị dùng ít hơn.', 'In the Photosynthesis lesson you learnt that leaves make glucose by day. At night plants only respire; on a cooler night, less glucose is used.') }
         ]
       },
 
@@ -630,24 +629,24 @@
           { id: 'a-bedroom', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao không nên để nhiều chậu hoa, cây xanh trong phòng ngủ đóng kín cửa vào ban đêm?', 'Why should you not keep lots of plants and flowers in a closed bedroom at night?'),
             options: [
-              { text: q('Ban đêm cây quang hợp mạnh, thải quá nhiều oxygen', 'At night plants photosynthesise hard and give out too much oxygen'),
+              { text: q('Ban đêm cây quang hợp mạnh, thải ra rất nhiều oxygen', 'At night plants photosynthesise hard and give out lots of oxygen'),
                 feedback: q('Ban đêm không có ánh sáng nên cây không quang hợp. Lúc đó cây chỉ hô hấp.', 'There is no light at night, so there is no photosynthesis. The plants only respire then.') },
-              { text: q('Ban đêm cây hô hấp, lấy bớt oxygen trong phòng', 'At night plants respire and use up oxygen in the room'), correct: true,
+              { text: q('Ban đêm cây chỉ hô hấp, lấy bớt oxygen trong phòng', 'At night plants only respire, using up oxygen in the room'), correct: true,
                 feedback: q('Đúng. Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide nên tranh oxygen với người ngủ trong phòng kín.', 'Right. At night plants only respire: they take in oxygen and give out carbon dioxide, competing with the sleepers in a closed room.') },
-              { text: q('Cây xanh toả ra nhiều hơi nóng làm phòng nóng lên', 'Plants give off so much heat that the room warms up'),
+              { text: q('Cây toả nhiều nhiệt khiến cả phòng nóng lên', 'Plants give off so much heat that the room warms up'),
                 feedback: q('Cây toả rất ít nhiệt. Vấn đề nằm ở không khí, vì khi hô hấp cây lấy oxygen và thải carbon dioxide.', 'Plants give off very little heat. The problem is the gases: when respiring, plants take oxygen and give out carbon dioxide.') }
             ],
             explain: q('Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide, nên phòng ngủ kín không nên có nhiều cây.', 'At night plants only respire, taking in oxygen and giving out carbon dioxide, so a closed bedroom should not be full of plants.') },
 
           { id: 'a-soil', type: 'mcq', kind: 'real-world',
-            prompt: q('Vì sao người ta xới cho đất tơi xốp trước khi trồng, và tháo nước khi ruộng bị ngập úng?', 'Why do farmers loosen the soil before planting, and drain fields that are flooded?'),
+            prompt: q('Sân trường có một cây phượng già. Học sinh giẫm quanh gốc nhiều năm làm đất bị nén cứng, và cây yếu dần. Vì sao?', 'An old flame tree stands in a school yard. Years of trampling have packed the soil around it hard, and the tree is weakening. Why?'),
             options: [
-              { text: q('Để rễ hút được nhiều carbon dioxide mà quang hợp', 'So roots can take in carbon dioxide to photosynthesise'),
-                feedback: q('Rễ nằm trong đất tối, không có diệp lục nên không quang hợp. Rễ cần oxygen để hô hấp.', 'Roots are in the dark soil with no chlorophyll, so they do not photosynthesise. Roots need oxygen to respire.') },
-              { text: q('Để rễ có đủ oxygen cho hô hấp tế bào', 'So the roots get enough oxygen to respire'), correct: true,
-                feedback: q('Chính xác. Đất tơi xốp có nhiều khe chứa không khí. Ngập nước thì các khe đầy nước, rễ thiếu oxygen.', 'Exactly. Loose soil has lots of air gaps. When it floods, the gaps fill with water and the roots run short of oxygen.') },
-              { text: q('Để đất khô hẳn, rễ cây không cần nước nữa', 'So the soil dries out and roots need no more water'),
-                feedback: q('Cây vẫn cần nước. Tháo nước chỉ để bỏ phần nước thừa lấp mất chỗ của không khí.', 'Plants still need water. Draining only removes the extra water that has taken the place of the air.') }
+              { text: q('Đất nén chặt làm rễ quang hợp kém đi', 'Packed soil makes roots photosynthesise less'),
+                feedback: q('Rễ ở trong đất tối, không có diệp lục nên không quang hợp.', 'Roots are in dark soil with no chlorophyll, so they do not photosynthesise.') },
+              { text: q('Đất mất khe khí, rễ thiếu oxygen để hô hấp', 'No air gaps left, so roots lack oxygen to respire'), correct: true,
+                feedback: q('Đúng. Đất bị nén thì khe chứa không khí mất đi, tế bào rễ khó hô hấp.', 'Right. Packing squeezes out the air gaps, so root cells struggle to respire.') },
+              { text: q('Đất nén giữ quá nhiều oxygen làm rễ bị ngạt', 'Packed soil holds too much oxygen and chokes roots'),
+                feedback: q('Ngược lại, đất nén còn rất ít chỗ cho không khí.', 'The opposite: packed soil has very little room for air.') }
             ],
             explain: q('Tế bào rễ cũng hô hấp nên cần oxygen trong đất. Cày, bừa, xới xáo làm tăng oxygen trong đất.', 'Root cells respire too, so they need oxygen in the soil. Ploughing and hoeing put more oxygen into the soil.') },
 
@@ -658,11 +657,11 @@
               { id: 'cold', label: q('Bảo quản lạnh', 'Cold storage') }
             ],
             items: [
-              { text: q('Hạt lúa', 'Rice grains'), bucket: 'dry', feedback: q('Hạt phơi, sấy khô còn ít nước thì hô hấp rất yếu.', 'Dried grains hold little water, so they respire very slowly.') },
-              { text: q('Hạt lạc', 'Peanuts'), bucket: 'dry', feedback: q('Hạt lạc cũng là hạt, phơi khô để giữ lâu.', 'Peanuts are seeds too; drying keeps them long.') },
+              { text: q('Hạt ngô già', 'Ripe maize kernels'), bucket: 'dry', feedback: q('Hạt phơi khô còn ít nước nên hô hấp rất yếu.', 'Dried kernels hold little water, so they respire very slowly.') },
+              { text: q('Hạt vừng', 'Sesame seeds'), bucket: 'dry', feedback: q('Hạt vừng phơi khô thì giữ được lâu.', 'Dried sesame seeds keep for a long time.') },
               { text: q('Hạt đỗ đen', 'Black beans'), bucket: 'dry', feedback: q('Hạt đỗ phơi khô thì ít hô hấp, không nảy mầm.', 'Dried beans respire little and do not sprout.') },
-              { text: q('Khoai tây', 'Potatoes'), bucket: 'cold', feedback: q('Củ tươi nhiều nước, phơi khô sẽ héo. Khoai tây hợp để lạnh khoảng 4 °C.', 'Fresh tubers are full of water and would shrivel if dried. Potatoes keep well at about 4 °C.') },
-              { text: q('Rau cải bắp', 'Cabbage'), bucket: 'cold', feedback: q('Rau tươi để lạnh cho hô hấp chậm lại; bắp cải hợp khoảng 1 °C.', 'Fresh vegetables are kept cold to slow respiration; cabbage likes about 1 °C.') },
+              { text: q('Cà rốt', 'Carrots'), bucket: 'cold', feedback: q('Củ tươi nhiều nước, phơi khô sẽ héo. Để ngăn mát cho hô hấp chậm lại.', 'Fresh roots are full of water and shrivel if dried. The fridge slows their respiration.') },
+              { text: q('Súp lơ xanh', 'Broccoli'), bucket: 'cold', feedback: q('Rau tươi để ngăn mát thì hô hấp chậm lại.', 'Fresh vegetables respire more slowly in the fridge.') },
               { text: q('Quả cam', 'Oranges'), bucket: 'cold', feedback: q('Quả tươi để lạnh; cam hợp khoảng 6 °C.', 'Fresh fruit is kept cold; oranges like about 6 °C.') },
               { text: q('Rau muống', 'Water spinach'), bucket: 'cold', feedback: q('Rau ăn lá tươi không phơi khô được, cất ngăn mát tủ lạnh.', 'Fresh leafy greens cannot be dried; keep them in the fridge.') }
             ],
@@ -671,11 +670,11 @@
           { id: 'a-run', type: 'mcq', kind: 'real-world',
             prompt: q('Khi con chạy nhanh, con thở dốc hơn lúc ngồi yên. Vì sao?', 'When you run fast, you breathe harder than when you sit still. Why?'),
             options: [
-              { text: q('Phổi phải tự tạo thêm năng lượng cho cơ', 'The lungs must make extra energy for the muscles'),
+              { text: q('Phổi phải tự tạo thêm năng lượng cho cơ bắp', 'The lungs must make extra energy for the muscles'),
                 feedback: q('Phổi chỉ lấy oxygen vào và đưa carbon dioxide ra. Năng lượng do ti thể trong tế bào cơ tạo ra.', 'Lungs only bring oxygen in and carbon dioxide out. The energy is made by mitochondria in the muscle cells.') },
-              { text: q('Cơ cần nhiều ATP nên cần thêm oxygen', 'Muscles need more ATP, so they need more oxygen'), correct: true,
+              { text: q('Cơ cần thêm nhiều ATP nên cần lấy thêm oxygen', 'Muscles need more ATP, so they need more oxygen'), correct: true,
                 feedback: q('Đúng. Cơ hoạt động mạnh, tế bào cơ hô hấp nhanh hơn, cần nhiều oxygen hơn và thải nhiều carbon dioxide hơn.', 'Right. Working muscles respire faster, so they need more oxygen and give out more carbon dioxide.') },
-              { text: q('Cơ thể cần thải bớt oxygen thừa ra ngoài', 'The body must get rid of extra oxygen'),
+              { text: q('Cơ thể cần thải bớt lượng oxygen bị thừa', 'The body must get rid of extra oxygen'),
                 feedback: q('Oxygen không thừa mà bị dùng nhiều hơn. Thứ cần thải nhiều hơn là carbon dioxide.', 'Oxygen is not left over; more of it is used. What must go out faster is carbon dioxide.') }
             ],
             explain: q('Vận động càng mạnh, tế bào cơ càng cần nhiều ATP, nên hô hấp tế bào tăng, ta phải thở nhanh và sâu hơn.', 'The harder you move, the more ATP your muscle cells need, so cellular respiration speeds up and you breathe faster and deeper.') },
@@ -685,11 +684,11 @@
             figure: { svg: picWarmBag(), alt: q('Túi nylon buộc kín đựng bó rau dền đặt trên bàn bếp có hình bàn tay chạm vào kèm dấu hỏi (minh hoạ).', 'A tightly tied clear bag of amaranth greens on a kitchen table with a hand touching it and a question mark (illustrative).') },
             prompt: q('Mẹ mua một túi rau dền buộc kín, để trên bàn bếp đến chiều. Mở túi thấy rau phía trong ấm lên. Vì sao rau ấm lên?', 'Mum buys a tightly tied bag of amaranth greens and leaves it on the kitchen table until afternoon. Opening it, the greens inside feel warm. Why did they warm up?'),
             options: [
-              { text: q('Tế bào rau vẫn hô hấp, toả nhiệt, túi kín giữ nhiệt lại', 'The vegetable cells still respire, releasing heat trapped by the closed bag'), correct: true,
+              { text: q('Tế bào rau vẫn hô hấp, toả nhiệt bị giữ lại trong túi', 'The cells still respire; the closed bag traps the heat'), correct: true,
                 feedback: q('Đúng. Mỗi cọng rau toả rất ít nhiệt, nhưng cả bó xếp chặt trong túi kín thì nhiệt dồn lại nên rau ấm lên.', 'Right. Each stem gives off very little heat, but a packed bunch in a closed bag traps that heat so the greens warm up.') },
-              { text: q('Rau vẫn quang hợp trong túi nên tạo ra nhiệt', 'The greens still photosynthesise inside the bag and create heat'),
-                feedback: q('Trong túi buộc kín trên bàn bếp thiếu ánh sáng mạnh, hơn nữa quang hợp tích trữ năng lượng thành hoá năng chứ không phải nguyên nhân làm rau ấm lên.', 'Photosynthesis stores light energy as chemical energy rather than warming the bag; the warmth comes from ongoing cellular respiration.') },
-              { text: q('Túi nylon tự sinh ra nhiệt khi bị buộc kín', 'The plastic bag generates heat on its own once tied shut'),
+              { text: q('Rau vẫn quang hợp trong túi nên làm túi nóng lên', 'The greens still photosynthesise inside and warm the bag'),
+                feedback: q('Trên bàn bếp thiếu ánh sáng mạnh. Hơn nữa, quang hợp tích năng lượng vào chất hữu cơ, không làm rau ấm lên.', 'There is no strong light on a kitchen table. Besides, photosynthesis stores energy in food; it does not warm the greens.') },
+              { text: q('Túi nylon buộc kín tự sinh ra nhiệt làm ấm rau', 'A tightly tied plastic bag generates heat on its own'),
                 feedback: q('Túi nylon là vật không sống, không tự sinh nhiệt. Nó chỉ giữ lại lượng nhiệt do tế bào rau bên trong hô hấp toả ra.', 'A plastic bag is non-living and cannot make heat; it only traps the heat released by respiring vegetable cells inside.') }
             ],
             explain: q('Tế bào rau tươi vẫn tiếp tục hô hấp tế bào và toả nhiệt; buộc kín túi làm nhiệt tích tụ lại khiến rau bên trong ấm lên.', 'Fresh vegetable cells keep respiring and releasing heat; tying the bag traps that heat so the greens inside feel warm.') }
@@ -743,6 +742,22 @@
       T(296, 214, 'Lọ B: mở nắp', 'Jar B: open', { size: 18, weight: 800, fill: BLUE }), 246);
   }
 
+  /* practice p-photo: two tomato gardens at night, only the temperatures differ. No result drawn. */
+  function picTwoNights() {
+    function garden(x0) {
+      var cx = x0 + 88, s = rect(x0, 12, 176, 150, '#1e293b', '#475569', 12, 2.5) + D.moon(x0 + 30, 42, 13, '#1e293b');
+      s += rect(x0 + 8, 142, 160, 12, '#92400e', null, 4) + line(cx, 142, cx, 60, '#4ade80', 5);
+      [[-22, 118, 25], [22, 108, -25], [-20, 88, 25], [20, 78, -25], [0, 58, 0]].forEach(function (l) {
+        s += '<ellipse cx="' + (cx + l[0]) + '" cy="' + l[1] + '" rx="20" ry="9" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5" transform="rotate(' + l[2] + ' ' + (cx + l[0]) + ' ' + l[1] + ')"/>';
+      });
+      [[-14, 130], [16, 124], [-10, 102], [12, 94]].forEach(function (f) { s += '<circle class="tomato" cx="' + (cx + f[0]) + '" cy="' + f[1] + '" r="8" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>'; });
+      return s;
+    }
+    return pic(garden(10) + garden(214) + T(200, 98, '?', '?', { size: 30, weight: 800, fill: RED }) +
+      T(98, 188, 'Vườn A: 18 °C', 'Garden A: 18 °C', { size: 18, weight: 800, fill: INK }) +
+      T(302, 188, 'Vườn B: 28 °C', 'Garden B: 28 °C', { size: 18, weight: 800, fill: INK }), 220);
+  }
+
   /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
   /* apply: a tied bag of amaranth greens on the kitchen table, a hand touching it. No heat marks (that is the answer). */
   function picWarmBag() {
@@ -765,21 +780,21 @@
 (function (root) { root.KL.extendLesson("b7-respiration", {
  "figures": {
   "p-where": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"122\" y=\"24\" width=\"156\" height=\"172\" rx=\"34\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2.5\"/><circle cx=\"176\" cy=\"78\" r=\"22\" fill=\"#ddd6fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><ellipse cx=\"230\" cy=\"144\" rx=\"22\" ry=\"12\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M214,144 Q222,136 230,144 Q238,152 246,144\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.8\"/><ellipse cx=\"234\" cy=\"76\" rx=\"20\" ry=\"11\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"94\" y1=\"54\" x2=\"156\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"54\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">Nhân</text><text class=\"en\" x=\"54\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#5b21b6\">Nucleus</text></g><line x1=\"108\" y1=\"154\" x2=\"148\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"54\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tế bào chất</text><text class=\"en\" x=\"54\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Cytoplasm</text></g><line x1=\"296\" y1=\"54\" x2=\"254\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lục lạp</text><text class=\"en\" x=\"342\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Chloroplast</text></g><line x1=\"296\" y1=\"158\" x2=\"252\" y2=\"146\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Ti thể</text><text class=\"en\" x=\"342\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Mitochondria</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"128\" y=\"24\" width=\"142\" height=\"172\" rx=\"34\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2.5\"/><circle cx=\"180\" cy=\"78\" r=\"22\" fill=\"#ddd6fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><ellipse cx=\"232\" cy=\"144\" rx=\"22\" ry=\"12\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M216,144 Q224,136 232,144 Q240,152 248,144\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.8\"/><ellipse cx=\"236\" cy=\"76\" rx=\"20\" ry=\"11\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"90\" y1=\"40\" x2=\"160\" y2=\"70\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"62\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#5b21b6\">Nhân</text><text class=\"en\" x=\"62\" y=\"67\" text-anchor=\"middle\" font-size=\"18\" fill=\"#5b21b6\">Nucleus</text></g><line x1=\"118\" y1=\"154\" x2=\"150\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"62\" y=\"156\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tế bào chất</text><text class=\"en\" x=\"62\" y=\"176\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Cytoplasm</text></g><line x1=\"294\" y1=\"38\" x2=\"250\" y2=\"67\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"335\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lục lạp</text><text class=\"en\" x=\"335\" y=\"67\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Chloroplast</text></g><line x1=\"296\" y1=\"158\" x2=\"254\" y2=\"146\" stroke=\"#334155\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"335\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Ti thể</text><text class=\"en\" x=\"335\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">Mitochondria</text></g></svg>",
    "alt": {
-    "vi": "Sơ đồ tế bào có nhân, tế bào chất, ti thể và lục lạp đều gắn dấu hỏi nhỏ.",
-    "en": "Cell diagram showing nucleus, cytoplasm, mitochondrion, and chloroplast each with a small question mark."
+    "vi": "Sơ đồ tế bào ghi tên nhân, tế bào chất, ti thể và lục lạp.",
+    "en": "Cell diagram labelling the nucleus, cytoplasm, mitochondrion and chloroplast."
    }
   },
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"72\" width=\"176\" height=\"132\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"208\" y=\"72\" width=\"176\" height=\"132\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"108\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"75\" y1=\"108\" x2=\"81\" y2=\"108\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71\" y1=\"119\" x2=\"75\" y2=\"123\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"123\" x2=\"60\" y2=\"129\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"49\" y1=\"119\" x2=\"45\" y2=\"123\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45\" y1=\"108\" x2=\"39\" y2=\"108\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"49\" y1=\"97\" x2=\"45\" y2=\"93\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"93\" x2=\"60\" y2=\"87\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71\" y1=\"97\" x2=\"75\" y2=\"93\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"248\" cy=\"108\" r=\"12\" fill=\"#fde047\"/><circle cx=\"254\" cy=\"105\" r=\"10\" fill=\"#1e293b\"/><circle cx=\"128\" cy=\"140\" r=\"22\" fill=\"#22c55e\"/><rect x=\"122\" y=\"160\" width=\"12\" height=\"30\" fill=\"#92400e\"/><circle cx=\"320\" cy=\"140\" r=\"22\" fill=\"#22c55e\"/><rect x=\"314\" y=\"160\" width=\"12\" height=\"30\" fill=\"#92400e\"/><rect x=\"36\" y=\"14\" width=\"328\" height=\"48\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Ban ngày không hô hấp?</text><text class=\"en\" x=\"200\" y=\"53\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">No respiration by day?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"72\" width=\"176\" height=\"132\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"208\" y=\"72\" width=\"176\" height=\"132\" rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"108\" r=\"12\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"75\" y1=\"108\" x2=\"81\" y2=\"108\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71\" y1=\"119\" x2=\"75\" y2=\"123\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"123\" x2=\"60\" y2=\"129\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"49\" y1=\"119\" x2=\"45\" y2=\"123\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45\" y1=\"108\" x2=\"39\" y2=\"108\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"49\" y1=\"97\" x2=\"45\" y2=\"93\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"93\" x2=\"60\" y2=\"87\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"71\" y1=\"97\" x2=\"75\" y2=\"93\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"248\" cy=\"108\" r=\"12\" fill=\"#fde047\"/><circle cx=\"254\" cy=\"105\" r=\"10\" fill=\"#1e293b\"/><circle cx=\"128\" cy=\"140\" r=\"22\" fill=\"#22c55e\"/><rect x=\"122\" y=\"160\" width=\"12\" height=\"30\" fill=\"#92400e\"/><circle cx=\"320\" cy=\"140\" r=\"22\" fill=\"#22c55e\"/><rect x=\"314\" y=\"160\" width=\"12\" height=\"30\" fill=\"#92400e\"/><rect x=\"36\" y=\"14\" width=\"328\" height=\"50\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Ban ngày không hô hấp?</text><text class=\"en\" x=\"200\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" fill=\"#c2410c\">No respiration by day?</text></g></svg>",
    "alt": {
     "vi": "Chia đôi khung: trái ban ngày có nắng, phải ban đêm có trăng, kèm câu hỏi của Lan.",
     "en": "Split frame: daytime sun on the left, nighttime moon on the right, with Lan asking a question."
    }
   },
   "p-co2": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"54\" width=\"156\" height=\"114\" rx=\"16\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"102\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">1 kg</text><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">1,5 mg CO₂/giờ</text><text class=\"en\" x=\"102\" y=\"147\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b45309\">1.5 mg CO₂/h</text></g><line x1=\"186\" y1=\"110\" x2=\"226\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"234,110 226,113.6 226,106.4\" fill=\"#2563eb\"/><rect x=\"242\" y=\"54\" width=\"134\" height=\"114\" rx=\"16\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"309\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">? mg CO₂</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"54\" width=\"156\" height=\"114\" rx=\"16\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"102\" y=\"96\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">1 kg</text><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#b45309\">1,5 mg CO₂/giờ</text><text class=\"en\" x=\"102\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" fill=\"#b45309\">1.5 mg CO₂/h</text></g><line x1=\"186\" y1=\"110\" x2=\"226\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"234,110 226,113.6 226,106.4\" fill=\"#2563eb\"/><rect x=\"242\" y=\"54\" width=\"134\" height=\"114\" rx=\"16\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"309\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">? mg CO₂</text></svg>",
    "alt": {
     "vi": "Bao thóc khô 1 kg toả 1,5 mg CO2 mỗi giờ, mũi tên sang nhiều kg dấu hỏi.",
     "en": "Dry grain sack showing 1 kg gives 1.5 mg CO2/h pointing to multiple kg over hours with ?."
@@ -788,10 +803,10 @@
  },
  "cards": {
   "myth-night": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"28\" width=\"176\" height=\"164\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#eab308\" stroke-width=\"2\"/><rect x=\"210\" y=\"28\" width=\"176\" height=\"164\" rx=\"14\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"64\" r=\"16\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><path d=\"M306,48 A16,16 0 1,0 318,74 A12,12 0 1,1 306,48 Z\" fill=\"#4f46e5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Ban ngày</text><text class=\"en\" x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Daytime</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Quang hợp + Hô hấp</text><text class=\"en\" x=\"102\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" fill=\"#15803d\">Photo + Respire</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#3730a3\">Ban đêm</text><text class=\"en\" x=\"298\" y=\"124\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3730a3\">Nighttime</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#3730a3\">Vẫn hô hấp 24/24</text><text class=\"en\" x=\"298\" y=\"164\" text-anchor=\"middle\" font-size=\"13\" fill=\"#3730a3\">Respires 24/7</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"24\" width=\"188\" height=\"172\" rx=\"14\" fill=\"#fef9c3\" stroke=\"#eab308\" stroke-width=\"2\"/><rect x=\"204\" y=\"24\" width=\"188\" height=\"172\" rx=\"14\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><circle cx=\"102\" cy=\"60\" r=\"16\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><path d=\"M306,44 A16,16 0 1,0 318,70 A12,12 0 1,1 306,44 Z\" fill=\"#4f46e5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Ban ngày</text><text class=\"en\" x=\"102\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" fill=\"#854d0e\">Daytime</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"102\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Quang hợp, hô hấp</text><text class=\"en\" x=\"102\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\"><tspan x=\"102\">Photosynthesis,</tspan><tspan x=\"102\" dy=\"20\">respiration</tspan></text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#3730a3\">Ban đêm</text><text class=\"en\" x=\"298\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" fill=\"#3730a3\">Nighttime</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#3730a3\">Vẫn hô hấp 24/24</text><text class=\"en\" x=\"298\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" fill=\"#3730a3\">Respires 24/7</text></g></svg>",
    "alt": {
-    "vi": "Vòng tròn 24 giờ quanh cây: quang hợp chỉ ban ngày, hô hấp diễn ra suốt ngày đêm.",
-    "en": "24-hour cycle around a plant: photosynthesis only in daytime, respiration all day and night."
+    "vi": "Hai khung: ban ngày có mặt trời, ban đêm có trăng.",
+    "en": "Two panels: daytime with a sun, night with a moon."
    }
   }
  },
@@ -800,36 +815,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Để bảo quản lâu dài, thóc gạo thường được phơi thật khô, còn rau củ tươi lại cất trong ngăn mát tủ lạnh. Hai cách này đều dựa trên nguyên tắc nào của hô hấp tế bào?",
-   "en": "For long storage, rice grains are dried thoroughly, while fresh vegetables are kept in a cool fridge. What common principle of cellular respiration do both methods rely on?"
+   "vi": "Hạt đậu cất khô nhiều tháng gần như không đổi. Ngâm nước ấm rồi để trong tối vài ngày, hạt nảy mầm. Đem sấy khô lại, cả hạt lẫn mầm nhẹ hơn hạt khô ban đầu. Hô hấp tế bào của hạt đã thay đổi thế nào, và vì sao khối lượng giảm?",
+   "en": "Beans stored dry for months hardly change. Soaked in warm water and left in the dark for a few days, they sprout. Dried again, beans and sprouts together weigh less than the dry beans did at first. How did the cellular respiration of the beans change, and why did the mass go down?"
   },
   "points": [
    {
-    "vi": "Cả hai cách đều nhằm làm giảm cường độ hô hấp tế bào của nông sản đến mức tối thiểu.",
-    "en": "Both methods aim to slow cellular respiration in crops to a minimum."
+    "vi": "Hạt khô ít nước nên hô hấp rất yếu; khi ngấm nước, hạt hô hấp mạnh lên.",
+    "en": "Dry beans hold little water and respire very slowly; once soaked, they respire much faster."
    },
    {
-    "vi": "Phơi khô giảm nước, còn tủ lạnh hạ nhiệt độ; cả hai đều làm chậm hô hấp tế bào.",
-    "en": "Drying removes water and refrigeration lowers temperature; both slow down respiration."
+    "vi": "Hô hấp phân giải chất dự trữ trong hạt để lấy năng lượng (ATP) cho mầm lớn.",
+    "en": "Respiration breaks down the food stored in the bean to get energy (ATP) for the sprout."
    },
    {
-    "vi": "Nhờ hô hấp chậm lại, chất hữu cơ ít bị tiêu hao nên nông sản giữ được lâu, không hỏng.",
-    "en": "Slower respiration preserves organic nutrients so food stays fresh and lasts longer."
+    "vi": "Chất bị phân giải thành carbon dioxide và nước rồi thoát đi, nên khối lượng giảm.",
+    "en": "The food broken down leaves as carbon dioxide and water, so the mass goes down."
    }
   ],
   "model": {
-   "vi": "Cả hai cách đều nhằm giảm cường độ hô hấp tế bào để giữ chất dinh dưỡng và tránh hư hỏng. Phơi khô thóc làm giảm nước (nguyên liệu và môi trường cho hô hấp), còn để rau củ trong tủ lạnh làm hạ nhiệt độ để tế bào hô hấp chậm lại.",
-   "en": "Both methods slow cellular respiration to preserve nutrients and prevent spoilage. Drying rice reduces water needed for respiration, while refrigerating vegetables lowers temperature so cells respire much more slowly."
+   "vi": "Hạt khô ít nước nên hô hấp rất yếu. Ngấm nước, hạt hô hấp mạnh lên, phân giải chất dự trữ để lấy năng lượng cho mầm lớn. Phần chất ấy thành carbon dioxide bay đi và nước bị sấy mất. Trong tối, mầm không quang hợp để bù lại nên khối lượng giảm.",
+   "en": "Dry beans hold little water, so they respire very slowly. Once soaked, they respire faster, breaking down stored food to get energy for the sprout. That food becomes carbon dioxide, which escapes, and water, which is dried off. In the dark the sprout cannot photosynthesise to make up for it, so the mass goes down."
   },
   "explain": {
-   "vi": "Bảo quản nông sản hiệu quả dựa trên việc hạ nước, hạ nhiệt độ hoặc tăng CO₂ để làm chậm hô hấp tế bào.",
-   "en": "Effective crop storage lowers water or temperature, or raises CO₂, to slow cellular respiration."
+   "vi": "Nước làm hạt hô hấp mạnh lên. Hô hấp lấy năng lượng từ chất dự trữ và thải ra carbon dioxide, nước nên hạt hao chất.",
+   "en": "Water speeds up respiration in the beans. Respiration takes energy from stored food and gives out carbon dioxide and water, so the beans lose matter."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"150\" cy=\"44\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"167\" y1=\"44\" x2=\"173\" y2=\"44\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"56\" x2=\"166\" y2=\"60\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"61\" x2=\"150\" y2=\"67\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"138\" y1=\"56\" x2=\"134\" y2=\"60\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"133\" y1=\"44\" x2=\"127\" y2=\"44\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"138\" y1=\"32\" x2=\"134\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"27\" x2=\"150\" y2=\"21\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"32\" x2=\"166\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"28,154 172,154 156,120 44,120\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Phơi khô thóc</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Sun-dry grain</text></g><rect x=\"248\" y=\"34\" width=\"104\" height=\"126\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"248\" y1=\"84\" x2=\"352\" y2=\"84\" stroke=\"#0284c7\" stroke-width=\"2\"/><circle cx=\"282\" cy=\"120\" r=\"14\" fill=\"#22c55e\"/><circle cx=\"318\" cy=\"122\" r=\"12\" fill=\"#fb923c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Ngăn mát tủ lạnh</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Cool fridge</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"48\" y=\"28\" width=\"84\" height=\"16\" rx=\"4\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"38\" y=\"44\" width=\"104\" height=\"112\" rx=\"14\" fill=\"#fefce8\" stroke=\"#475569\" stroke-width=\"2.5\"/><g transform=\"rotate(10 62 140)\"><ellipse cx=\"62\" cy=\"140\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(-15 90 142)\"><ellipse cx=\"90\" cy=\"142\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(20 118 139)\"><ellipse cx=\"118\" cy=\"139\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(-25 74 122)\"><ellipse cx=\"74\" cy=\"122\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(5 104 122)\"><ellipse cx=\"104\" cy=\"122\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(15 62 104)\"><ellipse cx=\"62\" cy=\"104\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(-10 90 102)\"><ellipse cx=\"90\" cy=\"102\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(30 118 106)\"><ellipse cx=\"118\" cy=\"106\" rx=\"12\" ry=\"8\" fill=\"#4d7c0f\" stroke=\"#365314\" stroke-width=\"2\"/></g><line x1=\"156\" y1=\"112\" x2=\"230\" y2=\"112\" stroke=\"#0369a1\" stroke-width=\"4\"/><polygon points=\"244,112 229,119 229,105\" fill=\"#0369a1\"/><path d=\"M200,58 C210,72 216,80 216,88 A16,16 0 0 1 184,88 C184,80 190,72 200,58 Z\" fill=\"#7dd3fc\" stroke=\"#0369a1\" stroke-width=\"2.5\"/><text x=\"200\" y=\"150\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#dc2626\">?</text><rect x=\"252\" y=\"28\" width=\"132\" height=\"128\" rx=\"14\" fill=\"#334155\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><ellipse cx=\"318\" cy=\"138\" rx=\"56\" ry=\"10\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"2\"/><g transform=\"rotate(-5 300 116)\"><path d=\"M310,117 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#a3a3a3\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M310,117 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"300\" cy=\"116\" rx=\"12\" ry=\"8\" fill=\"#65a30d\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(5 328 116)\"><path d=\"M338,117 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#a3a3a3\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M338,117 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"328\" cy=\"116\" rx=\"12\" ry=\"8\" fill=\"#65a30d\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(-10 278 130)\"><path d=\"M288,131 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#a3a3a3\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M288,131 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"278\" cy=\"130\" rx=\"12\" ry=\"8\" fill=\"#65a30d\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(0 306 133)\"><path d=\"M316,134 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#a3a3a3\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M316,134 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"306\" cy=\"133\" rx=\"12\" ry=\"8\" fill=\"#65a30d\" stroke=\"#365314\" stroke-width=\"2\"/></g><g transform=\"rotate(-5 334 130)\"><path d=\"M344,131 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#a3a3a3\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M344,131 q16,2 20,-14 q3,-10 12,-12\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"334\" cy=\"130\" rx=\"12\" ry=\"8\" fill=\"#65a30d\" stroke=\"#365314\" stroke-width=\"2\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"90\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Hạt cất khô</text><text class=\"en\" x=\"90\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#854d0e\">Stored dry</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"318\" y=\"186\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Hạt nảy mầm</text><text class=\"en\" x=\"318\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Sprouted</text></g></svg>",
    "alt": {
-    "vi": "Trái: sân phơi thóc dưới nắng; phải: rau củ tươi bảo quản trong ngăn mát tủ lạnh.",
-    "en": "Left: drying rice grains in the sun; right: fresh vegetables stored in a cool fridge."
+    "vi": "Trái: lọ hạt đậu cất khô. Giữa: giọt nước, mũi tên và dấu hỏi. Phải: hạt đậu nảy mầm trong tối.",
+    "en": "Left: a jar of beans stored dry. Middle: a water drop, an arrow and a question mark. Right: beans sprouting in the dark."
    }
   }
  }

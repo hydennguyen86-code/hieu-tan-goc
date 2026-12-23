@@ -6,7 +6,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, Arrow = KL.svg.arrow;
+  var KL = root.KL, Arrow = KL.svg.arrow;
   var M = KL.widgets['b7-whole-body/organ-team'].model, D = M.draw;
 
   var INK = '#1e293b', MUTED = '#64748b', BLUE = '#2563eb', RED = '#dc2626', ORANGE = '#c2410c',
@@ -17,6 +17,13 @@
   function pic(inner, h) {
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  }
+  /** KL.svg.t with the English line at size 18 or more and 1.15 x the Vietnamese size below it (never touching). */
+  function T(x, y, vi, en, o) {
+    var size = o.size, a = ' x="' + x + '" text-anchor="' + (o.anchor || 'middle') + '" fill="' + o.fill + '" font-weight="' + o.weight + '"';
+    if (!en || en === vi) return KL.svg.t(x, y, vi, en, o);
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + size + '">' + vi + '</text>' +
+      '<text class="en"' + a + ' y="' + (y + Math.round(size * 1.15)) + '" font-size="' + Math.max(18, Math.round(size * 0.8)) + '">' + en + '</text></g>';
   }
   function lab(x, y, vi, en, color, size, anchor) {
     return T(x, y, vi, en, { size: size || 24, weight: 700, fill: color || INK, anchor: anchor || 'middle' });
@@ -34,6 +41,14 @@
       s += '<circle cx="' + (x + Math.cos(a) * r * 0.62).toFixed(1) + '" cy="' + (y + Math.sin(a) * r * 0.62).toFixed(1) + '" r="3.5" fill="' + TEAL + '"/>';
     }
     return s;
+  }
+  /** a child standing still, both feet on the ground */
+  function standing(x, y, s) {
+    return at(x, y, s, '<path d="M-34,40 L34,40" stroke="' + LINE + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M0,-44 L0,4" stroke="' + BLUE + '" stroke-width="13" stroke-linecap="round"/>' +
+      '<path d="M-2,-32 L-16,-6 M2,-32 L16,-6" stroke="' + SKINLINE + '" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-1,4 L-8,34 M1,4 L8,34" stroke="' + INK + '" stroke-width="10" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="0" cy="-58" r="15" fill="' + SKIN + '" stroke="' + SKINLINE + '" stroke-width="3"/>');
   }
   /** a simple fish facing right; sick = pale with a dull gill cover */
   function fish(x, y, s, sick) {
@@ -72,32 +87,32 @@
   /* ============================ 1. HOOK ============================ */
   var picHook = pic(
     lab(108, 34, 'Đang chạy', 'Running', GREEN, 24) +
-    D.person(108, 172, 1.4, 'run') + D.dropHeap(58, 232, 100, 4) +
-    box(224, 44, 82, 66, BLUE) + lab(265, 72, 'Phổi?', 'Lungs?', BLUE, 22) +
-    box(312, 44, 82, 66, RED) + lab(353, 72, 'Tim?', 'Heart?', RED, 22) +
-    box(224, 150, 82, 66, ORANGE) + lab(265, 178, 'Da?', 'Skin?', ORANGE, 22) +
-    box(312, 150, 82, 66, PURPLE) + lab(353, 178, 'Thận?', 'Kidneys?', PURPLE, 22), 250);
+    D.person(108, 184, 1.4, 'run') + D.dropHeap(58, 246, 100, 4) +
+    box(196, 44, 96, 68, BLUE) + lab(244, 72, 'Phổi?', 'Lungs?', BLUE, 22) +
+    box(298, 44, 96, 68, RED) + lab(346, 72, 'Tim?', 'Heart?', RED, 22) +
+    box(196, 150, 96, 68, ORANGE) + lab(244, 178, 'Da?', 'Skin?', ORANGE, 22) +
+    box(298, 150, 96, 68, PURPLE) + lab(346, 178, 'Thận?', 'Kidneys?', PURPLE, 22), 268);
 
   /* ============================ chain A: chạy ============================ */
   var picA1 = pic(
-    cell(96, 110, 46) + lab(96, 190, 'Tế bào cơ', 'Muscle cell', INK, 22) +
-    lab(392, 44, 'oxygen vào', 'oxygen in', BLUE, 22, 'end') + Arrow(280, 44, 150, 84, BLUE, 5) +
-    lab(392, 106, 'chất dinh dưỡng vào', 'nutrients in', GREEN, 22, 'end') + Arrow(214, 106, 148, 116, GREEN, 5) +
-    lab(392, 168, 'khí thải + nhiệt ra', 'waste + heat out', ORANGE, 22, 'end') + Arrow(146, 140, 212, 168, ORANGE, 5) +
-    D.heat(200, 238, 2), 252);
+    cell(76, 112, 46) + lab(76, 192, 'Tế bào cơ', 'Muscle cell', INK, 22) +
+    lab(198, 46, 'oxygen vào', 'oxygen in', BLUE, 22, 'start') + Arrow(188, 48, 126, 84, BLUE, 5) +
+    lab(198, 118, 'dinh dưỡng vào', 'nutrients in', GREEN, 22, 'start') + Arrow(188, 118, 130, 114, GREEN, 5) +
+    lab(198, 190, 'CO₂ + nhiệt ra', 'CO₂ + heat out', ORANGE, 22, 'start') + Arrow(124, 140, 186, 184, ORANGE, 5) +
+    D.heat(262, 286, 2), 296);
 
   var picA2 = pic(
-    box(24, 26, 130, 60, RED) + lab(89, 50, 'Tế bào cơ', 'Muscle cell', INK, 22) +
-    box(200, 26, 180, 60, BLUE) + lab(290, 50, 'Phổi, da, thận', 'lungs, skin, kidneys', BLUE, 22) +
-    Arrow(158, 56, 196, 56, MUTED, 5) +
+    box(8, 20, 134, 62, RED) + lab(75, 46, 'Tế bào cơ', 'Muscle cell', INK, 22) +
+    box(178, 20, 214, 62, BLUE) + lab(285, 46, 'Phổi, da, thận', 'lungs, skin, kidneys', BLUE, 22) +
+    Arrow(146, 51, 174, 51, MUTED, 5) +
     vessel(60, 100, 280, 5) + Arrow(346, 117, 378, 117, MUTED, 5) +
     lab(200, 168, 'Máu là người đưa thư', 'Blood is the messenger', INK, 24) +
-    lab(200, 220, 'Đỏ: O₂ — xanh: CO₂', 'Red: O₂ — blue: CO₂', RED, 22), 250);
+    lab(200, 228, 'Đỏ: O₂ — xanh: CO₂', 'Red: O₂ — blue: CO₂', RED, 22), 268);
 
   var picA3 = pic(
     at(100, 104, 1.35, D.lungs(1)) + lab(100, 190, 'Nghỉ: chậm', 'Rest: slow', MUTED, 22) +
     at(300, 104, 1.35, D.lungs(3)) + lab(300, 190, 'Chạy: nhanh', 'Running: fast', BLUE, 22) +
-    Arrow(166, 104, 234, 104, BLUE, 6), 220);
+    Arrow(166, 104, 234, 104, BLUE, 6), 230);
 
   var picA4 = pic(
     at(96, 100, 1.4, D.heart(1)) + lab(96, 190, 'Nghỉ: chậm', 'Rest: slow', MUTED, 22) +
@@ -106,74 +121,74 @@
     D.person(200, 66, 0.55, 'run'), 226);
 
   var picA5 = pic(
-    at(92, 84, 1.3, D.skin(4)) + lab(92, 158, 'Da toát mồ hôi', 'Skin sweats', ORANGE, 22) +
-    lab(92, 204, 'mang nhiệt đi', 'takes heat away', MUTED, 22) +
-    at(286, 82, 1.3, D.kidney(1)) + lab(286, 158, 'Thận ít nước tiểu', 'Less urine', PURPLE, 22) +
-    lab(286, 204, 'để giữ nước', 'to save water', MUTED, 22) +
-    Arrow(150, 88, 214, 88, MUTED, 5), 240);
+    at(92, 48, 1.3, D.skin(4)) + lab(92, 156, 'Da toát mồ hôi', 'Skin sweats', ORANGE, 22) +
+    lab(92, 210, 'mang nhiệt đi', 'takes heat away', MUTED, 22) +
+    at(278, 60, 1.3, D.kidney(1)) + lab(286, 156, 'Thận ít nước tiểu', 'Less urine', PURPLE, 22) +
+    lab(286, 210, 'để giữ nước', 'to save water', MUTED, 22) +
+    Arrow(150, 60, 214, 60, MUTED, 5), 248);
 
   /* ============================ chain B: tế bào ============================ */
   var picB1 = pic(
-    box(120, 8, 160, 58, TEAL) + lab(200, 34, 'Môi trường', 'Environment', TEAL, 24) +
-    Arrow(170, 70, 170, 106, BLUE, 5) + T(156, 92, 'O₂', 'O₂', { size: 26, weight: 800, fill: BLUE, anchor: 'end' }) +
-    Arrow(230, 106, 230, 70, MUTED, 5) + T(244, 92, 'CO₂', 'CO₂', { size: 26, weight: 800, fill: MUTED, anchor: 'start' }) +
-    box(100, 110, 200, 56, INK) + lab(200, 136, 'Cơ thể', 'Body', INK, 24) +
-    Arrow(170, 170, 170, 206, BLUE, 5) + Arrow(230, 206, 230, 170, GREEN, 5) +
-    box(140, 210, 120, 56, BLUE) + lab(200, 236, 'Tế bào', 'Cell', BLUE, 24) +
-    lab(60, 194, 'hai chiều', 'both ways', GREEN, 22), 280);
+    box(120, 8, 160, 66, TEAL) + lab(200, 35, 'Môi trường', 'Environment', TEAL, 24) +
+    Arrow(170, 78, 170, 114, BLUE, 5) + T(156, 102, 'O₂', 'O₂', { size: 26, weight: 800, fill: BLUE, anchor: 'end' }) +
+    Arrow(230, 114, 230, 78, MUTED, 5) + T(244, 102, 'CO₂', 'CO₂', { size: 26, weight: 800, fill: MUTED, anchor: 'start' }) +
+    box(100, 118, 200, 66, INK) + lab(200, 145, 'Cơ thể', 'Body', INK, 24) +
+    Arrow(170, 188, 170, 224, BLUE, 5) + Arrow(230, 224, 230, 188, GREEN, 5) +
+    box(140, 228, 120, 66, BLUE) + lab(200, 255, 'Tế bào', 'Cell', BLUE, 24) +
+    lab(76, 206, 'hai chiều', 'both ways', GREEN, 22), 304);
 
   var picB2 = pic(
-    cell(100, 88, 44) + lab(100, 166, 'Trao đổi chất', 'Metabolism', BLUE, 22) +
-    Arrow(150, 72, 202, 72, GREEN, 5) +
-    cell(246, 52, 24) + cell(306, 52, 24) + lab(276, 100, 'Lớn lên, phân chia', 'grow and divide', GREEN, 22) +
-    Arrow(276, 114, 276, 142, TEAL, 5) +
-    D.person(190, 196, 1.0, 'walk') + lab(316, 196, 'Cơ thể lớn lên', 'the body grows', TEAL, 22), 240);
+    cell(90, 62, 42) + lab(90, 136, 'Trao đổi chất', 'Metabolism', BLUE, 22) +
+    Arrow(140, 56, 206, 56, GREEN, 5) +
+    cell(252, 46, 24) + cell(312, 46, 24) + lab(282, 100, 'Lớn lên, phân chia', 'grow and divide', GREEN, 22) +
+    Arrow(296, 138, 296, 174, TEAL, 5) +
+    D.person(158, 250, 1.0, 'walk') + lab(300, 206, 'Cơ thể lớn lên', 'the body grows', TEAL, 22), 298);
 
   var picB3 = pic(
     cell(56, 56, 24) + Arrow(86, 56, 112, 56, BLUE, 5) + cell(142, 56, 24) + cell(142, 100, 24) +
     Arrow(172, 78, 198, 78, BLUE, 5) + cell(228, 56, 20) + cell(266, 56, 20) + cell(228, 92, 20) + cell(266, 92, 20) +
-    Arrow(290, 74, 316, 108, GREEN, 5) + D.person(346, 156, 1.1, 'run') +
-    lab(150, 148, 'Tế bào tăng lên,', 'Cells multiply,', BLUE, 22) +
-    lab(150, 194, 'cơ thể lớn lên', 'the body grows', BLUE, 22) +
-    lab(160, 240, 'nhờ chất lấy từ môi trường', 'from matter the body takes in', MUTED, 22), 280);
+    Arrow(290, 74, 314, 96, GREEN, 5) + D.person(344, 160, 1.1, 'run') +
+    lab(146, 152, 'Tế bào tăng lên,', 'Cells multiply,', BLUE, 22) +
+    lab(146, 206, 'cơ thể lớn lên', 'the body grows', BLUE, 22) +
+    lab(172, 260, 'nhờ chất lấy từ môi trường', 'from matter the body takes in', MUTED, 22), 298);
 
   var picB4 = pic(
-    D.person(88, 126, 1.15, 'run') + D.heat(128, 52, 2) + lab(88, 196, 'Cấp cơ thể', 'Body level', GREEN, 22) +
-    cell(306, 96, 42) + lab(306, 170, 'Cấp tế bào', 'Cell level', BLUE, 22) +
-    Arrow(150, 84, 254, 84, GREEN, 6) + lab(203, 52, 'điều khiển', 'steers', GREEN, 22) +
-    Arrow(254, 124, 150, 124, BLUE, 6) + lab(192, 152, 'là cơ sở', 'is the base', BLUE, 22), 230);
+    D.person(72, 130, 1.15, 'run') + D.heat(116, 62, 2) + lab(74, 204, 'Cấp cơ thể', 'Body level', GREEN, 22) +
+    cell(326, 106, 42) + lab(320, 204, 'Cấp tế bào', 'Cell level', BLUE, 22) +
+    Arrow(144, 84, 274, 84, GREEN, 6) + lab(212, 40, 'điều khiển', 'steers', GREEN, 22) +
+    Arrow(274, 118, 144, 118, BLUE, 6) + lab(206, 150, 'là cơ sở', 'is the base', BLUE, 22), 242);
 
   /* ============================ chain C: hỏng một cơ quan ============================ */
   var picC1 = pic(
-    fish(180, 86, 1.8, false) +
-    lab(320, 36, 'nước vào', 'water in', BLUE, 22) + Arrow(330, 70, 250, 82, BLUE, 5) +
-    T(150, 158, 'O₂', '', { size: 26, weight: 800, fill: TEAL, anchor: 'middle' }) +
-    Arrow(168, 146, 202, 116, TEAL, 5) +
-    lab(200, 194, 'Mang sạch: cá thở bình thường', 'Clean gills: the fish breathes fine', TEAL, 22), 226);
+    fish(170, 82, 1.8, false) +
+    lab(328, 34, 'nước vào', 'water in', BLUE, 22) + Arrow(328, 74, 244, 82, BLUE, 5) +
+    T(130, 162, 'O₂', '', { size: 26, weight: 800, fill: TEAL, anchor: 'middle' }) +
+    Arrow(152, 146, 192, 112, TEAL, 5) +
+    lab(200, 204, 'Mang sạch: cá thở bình thường', 'Clean gills: the fish breathes fine', TEAL, 22), 242);
 
   var picC2 = pic(
-    fish(110, 74, 1.55, true) + dirt(122, 74, 5) + lab(95, 148, 'Mang bám bùn', 'Gills clogged', AMBER, 22) +
-    Arrow(170, 80, 212, 80, MUTED, 5) +
-    cell(250, 56, 22, true) + cell(296, 56, 22, true) + cell(250, 102, 22, true) + cell(296, 102, 22, true) +
-    lab(280, 148, 'Tế bào thiếu khí', 'Cells lack oxygen', RED, 22) +
-    lab(200, 194, 'Cá chết dù phần khác còn nguyên', 'The fish dies, other parts are fine', RED, 22), 230);
+    fish(110, 70, 1.55, true) + dirt(122, 70, 5) + lab(95, 142, 'Mang bám bùn', 'Gills clogged', AMBER, 22) +
+    Arrow(170, 76, 212, 76, MUTED, 5) +
+    cell(262, 48, 22, true) + cell(308, 48, 22, true) + cell(262, 94, 22, true) + cell(308, 94, 22, true) +
+    lab(285, 142, 'Tế bào thiếu khí', 'Cells lack oxygen', RED, 22) +
+    lab(200, 200, 'Cá chết dù phần khác còn nguyên', 'The fish dies, other parts are fine', RED, 22), 238);
 
   var picC3 = pic(
-    D.person(70, 92, 1.15, 'run') + D.dropHeap(30, 142, 88, 8) +
-    lab(70, 208, 'Mất mồ hôi', 'Sweat leaves', ORANGE, 22) +
-    Arrow(130, 88, 176, 88, BLUE, 5) +
-    glass(206, 60, 1.0, 0.2) + lab(242, 62, 'Máu ít nước', 'Less water', BLUE, 22, 'start') +
-    Arrow(206, 96, 206, 120, RED, 5) +
-    at(206, 154, 1.0, D.heart(3)) + lab(258, 160, 'Tim làm thêm', 'Heart works', RED, 22, 'start'), 245);
+    D.person(70, 96, 1.15, 'run') + D.dropHeap(26, 152, 88, 8) +
+    lab(70, 212, 'Mất mồ hôi', 'Sweat leaves', ORANGE, 22) +
+    Arrow(130, 64, 172, 64, BLUE, 5) +
+    glass(202, 48, 1.0, 0.2) + lab(232, 48, 'Máu ít nước', 'Low blood water', BLUE, 22, 'start') +
+    Arrow(202, 82, 202, 106, RED, 5) +
+    at(202, 156, 1.0, D.heart(3)) + lab(256, 154, 'Tim mệt hơn', 'Tired heart', RED, 22, 'start'), 250);
 
   var picC4 = pic(
-    box(16, 14, 168, 62, AMBER) + lab(100, 42, 'Vào: quá nhiều', 'In: too much', AMBER, 22) +
-    box(216, 14, 168, 62, GREEN) + lab(300, 42, 'Ra: quá ít', 'Out: too little', GREEN, 22) +
-    cell(150, 118, 24, true) + cell(200, 118, 24, true) +
-    Arrow(100, 78, 138, 100, AMBER, 5) + Arrow(300, 78, 214, 100, MUTED, 5) +
-    D.person(322, 138, 1.0, 'walk') +
-    lab(200, 194, 'Trao đổi chất bị rối loạn', 'Metabolism goes wrong', RED, 22) +
-    lab(200, 236, '→ béo phì', '→ obesity', INK, 24), 270);
+    box(10, 14, 186, 62, AMBER) + lab(103, 40, 'Vào: quá nhiều', 'In: too much', AMBER, 22) +
+    box(206, 14, 184, 62, GREEN) + lab(298, 40, 'Ra: quá ít', 'Out: too little', GREEN, 22) +
+    cell(120, 138, 24, true) + cell(170, 138, 24, true) +
+    Arrow(103, 80, 114, 108, AMBER, 5) + Arrow(280, 80, 198, 122, MUTED, 5) +
+    D.person(330, 172, 1.0, 'walk') +
+    lab(200, 240, 'Trao đổi chất bị rối loạn', 'Metabolism goes wrong', RED, 22) +
+    lab(200, 298, '→ béo phì', '→ obesity', INK, 24), 338);
 
   /* ============================ question pictures (no conclusion written on them) ============================ */
   var picSweatQ = pic(
@@ -187,26 +202,44 @@
     T(348, 96, '?', '?', { size: 44, weight: 800, fill: MUTED }) +
     lab(273, 160, 'Tế bào', 'Cells', INK, 22), 200);
 
+  /* p-fish: clean gills, weak heart. The words name the cause only, never what happens to the cells. */
+  var picHeartQ = pic(
+    fish(110, 70, 1.55, false) + at(112, 74, 0.62, D.heart(1)) + '<path d="M112,94 L112,118" stroke="' + RED + '" stroke-width="3" stroke-dasharray="4 4"/>' +
+    lab(104, 142, 'Tim yếu', 'Weak heart', RED, 22) +
+    Arrow(170, 76, 212, 76, MUTED, 5) +
+    cell(250, 48, 22) + cell(296, 48, 22) + cell(250, 94, 22) + cell(296, 94, 22) +
+    T(350, 88, '?', '?', { size: 44, weight: 800, fill: MUTED }) +
+    lab(286, 142, 'Tế bào ở đuôi', 'Tail cells', INK, 22), 184);
+
+  /* p-chain: who takes part after you stop running. No arrows and no numbers, so the order is not given. */
+  var picStopQ = pic(
+    standing(96, 116, 1.4) + lab(96, 206, 'Vừa ngừng chạy', 'Run just ended', GREEN, 22) +
+    box(204, 20, 88, 66, RED) + lab(248, 47, 'Tim', 'Heart', RED, 22) +
+    box(302, 20, 88, 66, ORANGE) + lab(346, 47, 'Cơ', 'Muscle', ORANGE, 22) +
+    box(204, 100, 88, 66, BLUE) + lab(248, 127, 'Phổi', 'Lungs', BLUE, 22) +
+    box(302, 100, 88, 66, PURPLE) + lab(346, 127, 'Máu', 'Blood', PURPLE, 22) +
+    T(297, 226, '?', '?', { size: 48, weight: 800, fill: MUTED }), 246);
+
   /* ============================ Hình 42.2: the life activities act on each other ============================ */
   var picActs = pic(
-    box(52, 18, 296, 56, GREEN) + lab(200, 42, 'Sinh trưởng, phát triển', 'Growth and development', GREEN, 22) +
-    box(40, 106, 320, 106, TEAL, '#f0fdfa') + lab(200, 136, 'Trao đổi chất và', 'Metabolism and', TEAL, 22) +
-    lab(200, 182, 'chuyển hoá năng lượng', 'energy transformation', TEAL, 22) +
-    box(20, 262, 150, 56, PURPLE) + lab(95, 286, 'Sinh sản', 'Reproduction', PURPLE, 22) +
-    box(230, 262, 150, 56, BLUE) + lab(305, 286, 'Cảm ứng', 'Response', BLUE, 22) +
+    box(50, 14, 300, 62, GREEN) + lab(200, 40, 'Sinh trưởng, phát triển', 'Growth and development', GREEN, 22) +
+    box(40, 110, 320, 116, TEAL, '#f0fdfa') + lab(200, 137, 'Trao đổi chất và', 'Metabolism and', TEAL, 22) +
+    lab(200, 190, 'chuyển hoá năng lượng', 'energy transformation', TEAL, 22) +
+    box(20, 276, 150, 62, PURPLE) + lab(95, 302, 'Sinh sản', 'Reproduction', PURPLE, 22) +
+    box(230, 276, 150, 62, BLUE) + lab(305, 302, 'Cảm ứng', 'Response', BLUE, 22) +
     /* teal = gives matter and energy (out of the middle box); orange = acts back (into the middle box) */
-    Arrow(170, 102, 170, 78, TEAL, 5) + Arrow(230, 78, 230, 102, ORANGE, 5) +
-    Arrow(112, 216, 86, 256, TEAL, 5) + Arrow(118, 256, 144, 216, ORANGE, 5) +
-    Arrow(288, 216, 314, 256, TEAL, 5) + Arrow(282, 256, 256, 216, ORANGE, 5) +
-    Arrow(24, 352, 64, 352, TEAL, 5) + lab(76, 358, 'cho vật chất, năng lượng', 'gives matter, energy', TEAL, 22, 'start') +
-    Arrow(24, 404, 64, 404, ORANGE, 5) + lab(76, 410, 'tác động trở lại', 'acts back on it', ORANGE, 22, 'start'), 444);
+    Arrow(170, 106, 170, 80, TEAL, 5) + Arrow(230, 80, 230, 106, ORANGE, 5) +
+    Arrow(112, 230, 86, 270, TEAL, 5) + Arrow(118, 270, 144, 230, ORANGE, 5) +
+    Arrow(288, 230, 314, 270, TEAL, 5) + Arrow(282, 270, 256, 230, ORANGE, 5) +
+    Arrow(24, 368, 64, 368, TEAL, 5) + lab(76, 374, 'cho vật chất, năng lượng', 'gives matter, energy', TEAL, 22, 'start') +
+    Arrow(24, 422, 64, 422, ORANGE, 5) + lab(76, 428, 'tác động trở lại', 'acts back on it', ORANGE, 22, 'start'), 464);
 
   /* ============================ key points reuse ============================ */
   var picKLevel = pic(
-    lab(200, 34, 'Tế bào', 'Cell', BLUE, 24) + cell(200, 90, 26) + Arrow(200, 120, 200, 136, MUTED, 5) +
-    box(110, 140, 180, 58, TEAL) + lab(200, 164, 'Mô → cơ quan', 'Tissue → organ', TEAL, 22) +
-    Arrow(200, 202, 200, 218, MUTED, 5) +
-    box(86, 222, 228, 58, GREEN) + lab(200, 246, 'Hệ cơ quan → cơ thể', 'Organ system → body', GREEN, 22), 290);
+    lab(200, 32, 'Tế bào', 'Cell', BLUE, 24) + cell(200, 96, 26) + Arrow(200, 128, 200, 150, MUTED, 5) +
+    box(110, 154, 180, 62, TEAL) + lab(200, 180, 'Mô → cơ quan', 'Tissue → organ', TEAL, 22) +
+    Arrow(200, 220, 200, 242, MUTED, 5) +
+    box(74, 246, 252, 62, GREEN) + lab(200, 272, 'Hệ cơ quan → cơ thể', 'Organ system → body', GREEN, 22), 320);
 
   /* Added 11/12/2026 (Tự soạn theo p-cell-out của bài; words and pictures our own) */
   var picCellFed = (function () {
@@ -219,51 +252,50 @@
     });
     s += cell(200, 122, 30) + '<text x="256" y="136" text-anchor="middle" font-size="36" font-weight="800" fill="' + ORANGE + '">?</text>' +
       lab(106, 206, 'Dinh dưỡng + O₂', 'Nutrients + O₂', TEAL, 22) + lab(300, 206, 'Tế bào gan: ?', 'Liver cell: ?', ORANGE, 22);
-    return pic(s, 240);
+    return pic(s, 246);
   })();
 
   /* ============================ summary map ============================ */
   function mapPic() {
     var s = '';
-    s += box(130, 8, 140, 62, TEAL) + lab(200, 34, 'Môi trường', 'Environment', TEAL, 24);
-    s += Arrow(170, 74, 170, 100, BLUE) + Arrow(230, 100, 230, 74, MUTED);
-    s += T(156, 92, 'O₂', '', { size: 24, weight: 800, fill: BLUE, anchor: 'end' }) +
-      T(244, 92, 'CO₂', '', { size: 24, weight: 800, fill: MUTED, anchor: 'start' });
-    s += box(30, 104, 340, 116, INK) + lab(200, 126, 'Cơ thể — một thể thống nhất', 'One body, working as a whole', INK, 24);
+    s += box(120, 8, 160, 66, TEAL) + lab(200, 35, 'Môi trường', 'Environment', TEAL, 24);
+    s += Arrow(170, 78, 170, 106, BLUE) + Arrow(230, 106, 230, 78, MUTED);
+    s += T(156, 98, 'O₂', '', { size: 24, weight: 800, fill: BLUE, anchor: 'end' }) +
+      T(244, 98, 'CO₂', '', { size: 24, weight: 800, fill: MUTED, anchor: 'start' });
+    s += box(12, 110, 376, 128, INK) + lab(200, 135, 'Cơ thể — một thể thống nhất', 'One body, working as a whole', INK, 22);
     var chips = [['Phổi', 'Lungs', BLUE], ['Tim', 'Heart', RED], ['Da', 'Skin', ORANGE], ['Thận', 'Kidneys', PURPLE]];
     chips.forEach(function (c, i) {
-      var x = 44 + i * 80;
-      s += '<rect x="' + x + '" y="160" width="72" height="52" rx="10" fill="#fff" stroke="' + c[2] + '" stroke-width="2.5"/>';
-      s += T(x + 36, 182, c[0], c[1], { size: 22, weight: 700, fill: c[2], anchor: 'middle' });
+      var x = 20 + i * 91;
+      s += '<rect x="' + x + '" y="170" width="87" height="60" rx="10" fill="#fff" stroke="' + c[2] + '" stroke-width="2.5"/>';
+      s += T(x + 43.5, 195, c[0], c[1], { size: 22, weight: 700, fill: c[2], anchor: 'middle' });
     });
     /* same colours as picB4: green = the body level steers the cells (down), blue = the cells are the base (up) */
-    s += Arrow(170, 224, 170, 268, GREEN, 5) + Arrow(230, 268, 230, 224, BLUE, 5);
-    s += T(132, 244, 'điều khiển', 'steers', { size: 22, weight: 700, fill: GREEN, anchor: 'end' });
-    s += T(268, 244, 'cơ sở', 'the base', { size: 22, weight: 700, fill: BLUE, anchor: 'start' });
-    s += box(140, 272, 120, 52, BLUE) + lab(200, 294, 'Tế bào', 'Cell', BLUE, 24);
-    s += Arrow(200, 328, 200, 356, TEAL, 5);
+    s += Arrow(170, 242, 170, 270, GREEN, 5) + Arrow(230, 270, 230, 242, BLUE, 5);
+    s += T(126, 264, 'điều khiển', 'steers', { size: 22, weight: 700, fill: GREEN, anchor: 'end' });
+    s += T(274, 264, 'cơ sở', 'the base', { size: 22, weight: 700, fill: BLUE, anchor: 'start' });
+    s += box(140, 274, 120, 66, BLUE) + lab(200, 301, 'Tế bào', 'Cell', BLUE, 24);
+    s += Arrow(200, 344, 200, 368, TEAL, 5);
     var acts = [['Trao đổi chất', 'Metabolism'], ['Sinh trưởng', 'Growth'], ['Cảm ứng', 'Response'], ['Sinh sản', 'Reproduction']];
     acts.forEach(function (a, i) {
-      var x = 20 + (i % 2) * 190, y = 360 + Math.floor(i / 2) * 62;
-      s += '<rect x="' + x + '" y="' + y + '" width="170" height="54" rx="12" fill="#fff" stroke="' + TEAL + '" stroke-width="2.5"/>';
-      s += T(x + 85, y + 22, a[0], a[1], { size: 22, weight: 700, fill: TEAL, anchor: 'middle' });
+      var x = 12 + (i % 2) * 194, y = 372 + Math.floor(i / 2) * 68;
+      s += '<rect x="' + x + '" y="' + y + '" width="182" height="60" rx="12" fill="#fff" stroke="' + TEAL + '" stroke-width="2.5"/>';
+      s += T(x + 91, y + 25, a[0], a[1], { size: 22, weight: 700, fill: TEAL, anchor: 'middle' });
     });
-    return '<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" rx="16" fill="#f8fafc"/>' + s + '</svg>';
+    return pic(s, 510);
   }
   var mapSummary = mapPic();
 
   /* ============================ apply pictures ============================ */
   var picWater = pic(
-    glass(90, 78, 1.35, 1) + lab(90, 158, 'Trước khi tập', 'Before practice', BLUE, 22) +
-    D.person(200, 104, 1.1, 'run') + D.dropHeap(170, 148, 60, 5) +
-    glass(312, 78, 1.35, 0.3) + lab(312, 158, 'Sau khi tập', 'After practice', BLUE, 22) +
-    lab(200, 214, 'Cùng một cốc nước', 'The same glass', TEAL, 22) +
-    lab(200, 260, 'uống trước và sau khi tập', 'drunk before and after practice', TEAL, 22), 290);
+    glass(74, 96, 1.35, 1) + lab(90, 196, 'Trước khi tập', 'Before practice', BLUE, 22) +
+    D.person(200, 92, 1.1, 'run') + D.dropHeap(170, 146, 60, 5) +
+    glass(326, 96, 1.35, 0.3) + lab(312, 196, 'Sau khi tập', 'After practice', BLUE, 22) +
+    lab(200, 254, 'Cùng một cốc nước', 'The same glass', TEAL, 22), 292);
 
   /* =============================================================== lesson */
   KL.registerLesson({
     id: 'b7-whole-body',
-    version: 5,
+    version: 6,
     owner: 'Qoder-dot10',
     minutes: 32,
     summary: q('Con chạy, chỉ đôi chân làm việc. Vậy vì sao tim đập nhanh, phổi thở gấp, da đổ mồ hôi và con buồn tiểu ít hẳn đi?',
@@ -301,7 +333,7 @@
       hook: {
         scenario: q('Giờ ra chơi, con chạy tiếp sức một vòng sân. Chỉ có đôi chân chạy, vậy mà con thở hổn hển, tim đập thình thịch, mồ hôi ướt áo và cả buổi hôm đó con đi tiểu rất ít.',
           'At break you run a lap in a relay race. Only your legs are running, yet you are out of breath, your heart pounds, your shirt is wet with sweat, and that whole day you hardly need to pee.'),
-        figure: { svg: picHook, alt: q('Bạn nhỏ đang chạy, phía trên có làn nhiệt và giọt mồ hôi. Bên phải là bốn ô có dấu hỏi: Phổi, Tim, Da, Thận.', 'A child running, with heat waves and sweat drops above. On the right, four boxes with question marks: lungs, heart, skin, kidneys.') },
+        figure: { svg: picHook, alt: q('Bạn nhỏ đang chạy, dưới chân có bốn giọt mồ hôi. Bên phải là bốn ô có dấu hỏi: Phổi, Tim, Da, Thận.', 'A child running, with four sweat drops below the feet. On the right, four boxes with question marks: lungs, heart, skin, kidneys.') },
         prompt: q('Vì sao chỉ chân chạy mà cả bốn bộ phận kia đều thay đổi?', 'Why do those four parts change when only the legs are working?'),
         options: [
           { text: q('Vì các bộ phận cùng phục vụ tế bào cơ đang làm việc', 'Because they all serve the working muscle cells') },
@@ -332,16 +364,16 @@
             'In the game, all four tiles changed at once. Let us follow each link of what happens inside you while running.') },
 
           { type: 'chain', title: q('Chuỗi phối hợp khi con chạy', 'The chain of teamwork while you run'), items: [
-            { svg: picA1, alt: q('Tế bào cơ màu xanh. Mũi tên xanh chỉ oxygen và mũi tên xanh lá chỉ chất dinh dưỡng đi vào. Mũi tên xám chỉ carbon dioxide và mũi tên cam chỉ nhiệt đi ra, kèm làn nhiệt.', 'A blue muscle cell. A blue arrow of oxygen and a green arrow of nutrients go in. A grey arrow of carbon dioxide and an orange arrow of heat go out, with heat waves.'),
+            { svg: picA1, alt: q('Tế bào cơ màu xanh. Mũi tên xanh chỉ oxygen và mũi tên xanh lá chỉ chất dinh dưỡng đi vào. Mũi tên cam chỉ carbon dioxide và nhiệt đi ra, kèm hai làn nhiệt.', 'A blue muscle cell. A blue arrow of oxygen and a green arrow of nutrients go in. An orange arrow of carbon dioxide and heat goes out, with two heat waves.'),
               text: q('Cơ chân co duỗi liên tục. Tế bào cơ cần nhiều **oxygen** và chất dinh dưỡng hơn, thải nhiều **carbon dioxide** và nhiệt.',
                 'Your leg muscles keep contracting. Muscle cells need more **oxygen** and nutrients and give off more **carbon dioxide** and heat.') },
             { svg: picA2, alt: q('Dải mạch máu đỏ với các chấm đỏ và xanh chạy giữa ô Tế bào cơ và ô Phổi, da, thận, có mũi tên chỉ hướng.', 'A red blood-vessel band with red and blue dots running between the muscle-cell box and the lungs, skin and kidneys box, with arrows showing direction.'),
               text: q('**Máu** là người đưa thư: chở oxygen, chất dinh dưỡng tới cơ; chở carbon dioxide về phổi, chất thải về da, thận.',
                 'Blood is the messenger: it carries oxygen and nutrients to muscle cells, carbon dioxide back to the lungs, and waste to the skin and kidneys.') },
-            { svg: picA3, alt: q('Hai cặp phổi. Bên trái một luồng khí vào và một ra, ghi thở chậm. Bên phải ba luồng, ghi nhanh và sâu. Mũi tên từ trái sang phải.', 'Two pairs of lungs. Left: one air stream in and one out, labelled slow. Right: three streams, labelled fast and deep. An arrow goes from left to right.'),
+            { svg: picA3, alt: q('Hai cặp phổi. Bên trái một luồng khí vào và một ra, ghi Nghỉ: chậm. Bên phải ba luồng, ghi Chạy: nhanh. Mũi tên từ trái sang phải.', 'Two pairs of lungs. Left: one air stream in and one out, labelled Rest: slow. Right: three streams, labelled Running: fast. An arrow goes from left to right.'),
               text: q('Phổi thở **nhanh và sâu hơn** để lấy thêm oxygen, thải thêm carbon dioxide. Con thấy thở gấp.',
                 'The lungs breathe **faster and deeper** to take in oxygen and let out carbon dioxide. You feel yourself gasping.') },
-            { svg: picA4, alt: q('Hai quả tim. Bên trái một vòng đập, ghi chậm. Bên phải ba vòng, ghi nhanh. Phía dưới là bạn nhỏ đang chạy.', 'Two hearts. Left: one beat ring, labelled slow. Right: three rings, labelled fast. Below, a child running.'),
+            { svg: picA4, alt: q('Hai quả tim. Bên trái một vòng đập, ghi chậm. Bên phải ba vòng, ghi nhanh. Ở giữa là bạn nhỏ đang chạy.', 'Two hearts. Left: one beat ring, labelled slow. Right: three rings, labelled fast. Between them, a child running.'),
               text: q('Tim đập **nhanh hơn** để máu tới cơ kịp. Đặt tay lên ngực sau khi chạy, con nghe rõ.',
                 'The heart beats **faster** so blood reaches the muscles in time. Put a hand on your chest after running and you hear it.') },
             { svg: picA5, alt: q('Bên trái là mảnh da có bốn giọt mồ hôi rơi. Bên phải là quả thận với một cốc nước tiểu. Mũi tên nối hai bên.', 'Left: a patch of skin with four sweat drops falling. Right: a kidney with one urine cup. An arrow joins the two sides.'),
@@ -409,10 +441,10 @@
                 'Taking in too much energy and moving little upsets **metabolism** in cells and body, causing obesity.') }
           ] },
 
-          { type: 'callout', kind: 'myth', text: q('**“Mồ hôi chỉ là nước thừa, thải cho nhẹ người.”** Mồ hôi bay hơi mang theo nhiệt — đó là cách cơ thể hạ nhiệt. Mất mồ hôi mà không uống bù còn khiến con thiếu nước.',
-            '**“Sweat is just spare water leaving the body.”** Sweat evaporates and carries heat away — that is how the body cools. Losing it without drinking leaves you short of water.') },
-          { type: 'callout', kind: 'myth', text: q('**“Cơ thể là các bộ phận cộng lại, hỏng một cái không sao.”** Hỏng mang thì cá chết vì mọi tế bào thiếu oxygen. Tách tế bào khỏi cơ thể, tế bào cũng sớm chết vì hết được nuôi.',
-            '**“A body is just parts added up; losing one is fine.”** Damage a fish\'s gills and it dies because every cell lacks oxygen. Take a cell out of the body and it soon dies too, cut off from its supply.') },
+          { type: 'callout', kind: 'myth', text: q('**“Mồ hôi chỉ là nước thừa, đổ bao nhiêu cũng không sao.”** Sai. Nước ấy lấy từ cơ thể. Mất nhiều mà không uống bù thì con thiếu nước.',
+            '**“Sweat is just spare water, so losing lots is fine.”** Wrong. That water comes from your body. Lose a lot without drinking and you run short of water.') },
+          { type: 'callout', kind: 'myth', text: q('**“Cơ thể là các bộ phận cộng lại, hỏng một cái không sao.”** Hỏng mang thì cá chết vì mọi tế bào thiếu oxygen. Con thử đoán: tách tế bào khỏi cơ thể thì sao?',
+            '**“A body is just parts added up; losing one is fine.”** Damage a fish\'s gills and it dies because every cell lacks oxygen. Now guess: what if a cell is taken out of the body?') },
           { type: 'callout', kind: 'tip', text: q('Trước và sau khi tập, con uống từng ngụm nước. Nếu da khô nóng, chóng mặt mà không đổ mồ hôi, phải nghỉ ngay và nói người lớn.',
             'Drink a few sips of water before and after practice. If your skin turns dry and hot and you feel dizzy without sweating, stop at once and tell an adult.') }
         ]
@@ -450,26 +482,19 @@
       practice: {
         questions: [
           { id: 'p-chain', type: 'order', kind: 'connect',
-            figure: {
-              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>' +
-                KL.svg.t(200, 45, 'Tế bào cơ hô hấp mạnh', 'Muscle cells respire hard', { size: 22, weight: 700, fill: '#c2410c' }) +
-                KL.svg.arrow(200, 86, 200, 108, '#dc2626', 4) +
-                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
-                KL.svg.t(200, 143, 'Phổi và tim tăng tốc', 'Lungs and heart speed up', { size: 22, weight: 700, fill: '#dc2626' }) +
-                KL.svg.arrow(200, 184, 200, 206, '#2563eb', 4) +
-                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#2563eb" stroke-width="2.5"/>' +
-                KL.svg.t(200, 241, 'Da và thận giữ cân bằng', 'Skin and kidneys keep balance', { size: 22, weight: 700, fill: '#2563eb' }) +
-                KL.svg.t(200, 316, 'Các cơ quan phối hợp với nhau', 'The organs work together as one', { size: 22, weight: 700, fill: '#1e293b' }) +
-                '</svg>',
-              alt: q('Sơ đồ nối Hô hấp tế bào, Trao đổi chất và Cảm ứng: tế bào cơ cần năng lượng kéo theo phổi, tim tăng tốc và da, thận phối hợp giữ cân bằng.', 'Bridge diagram linking respiration, exchange and responses: working muscle cells trigger lungs and heart to speed up while skin and kidneys keep balance.')
-            },
-            prompt: q('Xếp năm thẻ theo thứ tự nguyên nhân → kết quả khi con chạy.', 'Put the five cards in cause → effect order for what happens while you run.'),
-            items: M.STEPS.map(function (s) { return { text: s.text }; }),
-            wrongFeedback: q('Hãy hỏi: cái gì gây ra cái gì? Cơ phải làm việc thì tế bào mới cần thêm oxygen; máu đổi rồi phổi, tim mới đáp lại; mất nước qua mồ hôi rồi thận mới giữ nước.',
-              'Ask: what causes what? The muscles must work before the cells need more oxygen; the blood changes before lungs and heart answer; sweat loses water before the kidneys save it.'),
-            explain: q('Năm mắt xích ấy cho thấy cơ thể là một thể thống nhất: một chỗ cần là cả hệ đáp. Phổi và tim đáp lại cùng lúc nên chung một thẻ.',
-              'Those five links show the body is one whole: one place asks and the whole system answers. Lungs and heart answer together, so they share a card.') },
+            figure: { svg: picStopQ, alt: q('Một bạn nhỏ đứng nghỉ, ghi Vừa ngừng chạy. Bên cạnh là bốn ô rời nhau có tên Tim, Cơ, Phổi, Máu và một dấu hỏi.', 'A child standing still, labelled Run just ended. Beside the child are four separate boxes named Heart, Muscle, Lungs and Blood, and a question mark.') },
+            prompt: q('Con vừa ngừng chạy. Xếp năm thẻ theo thứ tự nguyên nhân → kết quả.', 'You have just stopped running. Put the five cards in cause → effect order.'),
+            items: [
+              { text: q('Con vừa ngừng chạy, cơ chân được nghỉ.', 'You stop running and the leg muscles rest.') },
+              { text: q('Cơ nghỉ nên tế bào cơ cần ít oxygen hơn, thải ít carbon dioxide hơn.', 'With the muscles resting, their cells need less oxygen and give off less carbon dioxide.') },
+              { text: q('Máu nhận ít carbon dioxide từ cơ hơn, nên carbon dioxide trong máu giảm dần.', 'The blood picks up less carbon dioxide from the muscles, so its carbon dioxide gradually falls.') },
+              { text: q('Kích thích từ máu yếu đi, nên phổi thở chậm dần và tim đập chậm dần.', 'The stimulus from the blood weakens, so breathing and heartbeat gradually slow.') },
+              { text: q('Nhịp thở và nhịp tim đã trở về như trước khi chạy.', 'Breathing and heartbeat are back to their level before the run.') }
+            ],
+            wrongFeedback: q('Hãy hỏi: cái gì gây ra cái gì? Cơ nghỉ thì tế bào mới cần ít oxygen; máu đổi rồi phổi, tim mới chậm lại.',
+              'Ask: what causes what? The muscles rest before the cells need less oxygen; the blood changes before lungs and heart slow.'),
+            explain: q('Khi tế bào cơ cần ít hơn, cả phổi và tim cùng đáp lại. Cơ thể là một thể thống nhất.',
+              'When muscle cells need less, lungs and heart both respond. The body is one whole.') },
 
           { id: 'p-organ-role', type: 'classify', kind: 'explain',
             prompt: q('Khi chạy, bộ phận nào làm việc nào?', 'While running, which part does which job?'),
@@ -485,7 +510,7 @@
               { text: q('Đập nhanh hơn để bơm máu tới cơ', 'Beats faster to pump blood to the muscles'), bucket: 'heart',
                 feedback: q('Đúng. Tim bơm nhanh thì máu tới cơ kịp.', 'Right. A faster pump gets blood to the muscles in time.') },
               { text: q('Toát mồ hôi mang nhiệt ra ngoài', 'Sweats to carry heat away'), bucket: 'skin',
-                feedback: q('Đúng. Mồ hôi bay hơi lấy theo nhiệt, người hạ nóng.', 'Right. Sweating evaporates and takes heat off, cooling the body.') },
+                feedback: q('Đúng. Mồ hôi bay hơi lấy theo nhiệt, người hạ nóng.', 'Right. Sweat evaporates and takes heat off, cooling the body.') },
               { text: q('Giảm tạo nước tiểu để giữ nước', 'Makes less urine to save water'), bucket: 'kidney',
                 feedback: q('Đúng. Nước đã ra nhiều qua mồ hôi nên thận giữ lại.', 'Right. Much water left as sweat, so the kidneys hold the rest back.') },
               { text: q('Thải thêm carbon dioxide ra ngoài', 'Releases extra carbon dioxide'), bucket: 'lungs',
@@ -503,7 +528,7 @@
             options: [
               { text: q('Bỏ mất việc mồ hôi bay hơi mang nhiệt đi', 'It misses that evaporating sweat carries heat away'), correct: true,
                 feedback: q('Đúng. Nhờ mồ hôi bay hơi mà cơ thể hạ nhiệt khi chạy.', 'Right. Evaporating sweat is what cools the body during a run.') },
-              { text: q('Nói sai tên cơ quan: phải là phổi mới toát mồ hôi', 'Wrong organ: it should be the lungs that sweat'),
+              { text: q('Nói sai tên cơ quan: phải là phổi mới toát mồ hôi', 'It names the wrong organ: it is the lungs that sweat'),
                 feedback: q('Mồ hôi ra từ da thật, nên chỗ sai của Nam không phải tên cơ quan.', 'Sweat does come from the skin, so Nam\'s mistake is not the organ name.') },
               { text: q('Mồ hôi thực ra là nước tiểu đi đường khác', 'Sweat is really urine taking another route'),
                 feedback: q('Da và thận là hai đường thải khác nhau; nói vậy là lẫn hai việc.', 'Skin and kidneys are two different waste routes; that mixes them up.') }
@@ -512,16 +537,16 @@
               'Each waste route has its own job: the skin sends heat off with sweat, the kidneys put dissolved waste into urine.') },
 
           { id: 'p-fish', type: 'mcq', kind: 'what-if',
-            prompt: q('Thả cá vào bể đầy bùn làm mang bám bẩn. Điều gì xảy ra với tế bào trong cơ thể cá?', 'A fish is put in muddy water that clogs its gills. What happens to the cells in its body?'),
-            figure: { svg: picFishQ, alt: q('Con cá có mang bám bùn nâu, ghi Mang bám bùn; mũi tên chỉ sang bốn tế bào và một dấu hỏi.', 'A fish with brown mud on its gills, labelled Gills clogged; an arrow points to four cells and a question mark.'),
-              caption: q('Mang là cửa ngõ oxygen của cả cơ thể.', 'Gills are oxygen\'s door for the whole body.') },
+            prompt: q('Một con cá có mang sạch, nước nhiều oxygen, nhưng tim bị bệnh, đập rất yếu. Tế bào cơ ở đuôi cá sẽ thế nào?', 'A fish has clean gills and oxygen-rich water, but its heart is sick and beats very weakly. What happens to the muscle cells in its tail?'),
+            figure: { svg: picHeartQ, alt: q('Con cá có mang sạch, trong thân có hình trái tim nhỏ ghi Tim yếu; mũi tên chỉ sang bốn tế bào ở đuôi và một dấu hỏi.', 'A fish with clean gills and a small heart in its body, labelled Weak heart; an arrow points to four tail cells and a question mark.'),
+              caption: q('Mang sạch, tim đập yếu.', 'Clean gills, weak heart.') },
             options: [
-              { text: q('Thiếu oxygen vì máu không lấy đủ từ nước', 'They go short of oxygen because the blood cannot gather enough from the water'), correct: true,
-                feedback: q('Đúng. Oxygen vào máu ở mang, nên mang tắc thì mọi tế bào bị thiếu.', 'Right. Oxygen enters the blood at the gills, so a blocked gill short-changes every cell.') },
-              { text: q('Chỉ bị thở khó, các tế bào vẫn đủ oxygen', 'Only breathing is hard; the cells still get enough oxygen'),
-                feedback: q('Tế bào nhận oxygen từ máu. Máu không lấy được ở mang thì tế bào hết nguồn.', 'Cells get oxygen from the blood. If blood cannot pick it up at the gills, cells lose their supply.') },
-              { text: q('Tế bào tự lấy oxygen từ nước vì cá sống dưới nước', 'Cells take oxygen straight from water since fish live in water'),
-                feedback: q('Tế bào cá nằm sâu trong thân, không chạm được nước. Chúng chỉ nhận qua máu.', 'A fish\'s cells sit deep inside and never touch the water; they are fed only by blood.') }
+              { text: q('Thiếu oxygen, vì máu chở tới quá chậm', 'They lack oxygen: blood arrives too slowly'), correct: true,
+                feedback: q('Đúng. Mang lấy được oxygen nhưng tim yếu thì máu không đưa kịp tới đuôi.', 'Right. The gills take in oxygen, but a weak heart cannot send the blood to the tail in time.') },
+              { text: q('Vẫn đủ oxygen, vì mang lấy khí rất tốt', 'They have enough: the gills work very well'),
+                feedback: q('Mang tốt mới là một nửa. Oxygen còn phải theo máu tới tế bào.', 'Good gills are only half the job. Oxygen must still travel in the blood to the cells.') },
+              { text: q('Tự lấy oxygen từ nước ở quanh đuôi', 'They take oxygen from water around the tail'),
+                feedback: q('Tế bào cơ nằm sâu trong thân, chỉ nhận oxygen qua máu.', 'Muscle cells lie deep inside and get oxygen only from the blood.') }
             ],
             explain: q('Một cơ quan bị hỏng kéo theo cả cơ thể, vì các tế bào phụ thuộc nhau qua máu.',
               'One broken organ drags the whole body, because the cells depend on each other through the blood.') },
@@ -529,9 +554,9 @@
           { id: 'p-cell-out', type: 'mcq', kind: 'explain',
             prompt: q('Tách tế bào gan ra khỏi cơ thể, không được cơ thể nuôi. Điều gì xảy ra?', 'A liver cell is taken out of the body, and the body no longer feeds it. What happens?'),
             options: [
-              { text: q('Tế bào sớm chết vì không còn được cơ thể tiếp tế và điều khiển', 'It soon dies, as the body no longer supplies and steers it'), correct: true,
+              { text: q('Tế bào sớm chết, vì thiếu chất và oxygen', 'It soon dies, short of nutrients and oxygen'), correct: true,
                 feedback: q('Đúng. Cấp tế bào là cơ sở của cấp cơ thể, nhưng tế bào cũng cần cơ thể lấy chất, oxygen từ môi trường đưa tới và điều khiển nó.', 'Right. Cells are the base of the body, yet a cell also needs the body to bring it matter and oxygen from the environment and to steer it.') },
-              { text: q('Tế bào vẫn sống mãi, vì mỗi tế bào tự làm được mọi việc mà không cần ai', 'It lives on for ever, since every cell can do everything alone without help'),
+              { text: q('Tế bào sống mãi, vì tự làm được mọi việc', 'It lives on forever, doing every job alone'),
                 feedback: q('Tế bào có hoạt động sống riêng, nhưng chất dinh dưỡng và oxygen phải do cơ thể đưa tới. Mất nguồn đó, tế bào sớm chết.', 'A cell has its own life activities, but its nutrients and oxygen are brought by the body. Without that supply it soon dies.') },
               { text: q('Tế bào chuyển sang quang hợp để tự nuôi mình', 'It switches to photosynthesis to feed itself'),
                 feedback: q('Tế bào gan không quang hợp; nó cần chất dinh dưỡng và oxygen do cơ thể đưa tới.', 'A liver cell does not photosynthesise; it needs the nutrients and oxygen the body brings.') }
@@ -544,11 +569,11 @@
             prompt: q('Tế bào gan tách khỏi cơ thể thì sớm chết. Nếu đặt nó vào dung dịch ấm có đủ chất dinh dưỡng và oxygen (minh hoạ), tế bào sẽ ra sao?', 'A liver cell removed from the body soon dies. If it is placed in a warm solution with enough nutrients and oxygen (illustrative), what happens to the cell?'),
             figure: { svg: picCellFed, alt: q('Một tế bào gan đặt trong đĩa dung dịch ấm có chất dinh dưỡng và oxygen kèm dấu hỏi (minh hoạ).', 'A liver cell placed in a dish of warm solution with nutrients and oxygen, marked with a question mark (illustrative).') },
             options: [
-              { text: q('Sống thêm được một thời gian, vì vẫn được tiếp tế chất và oxygen', 'Survives for a while longer, because it still receives nutrients and oxygen'), correct: true,
+              { text: q('Sống thêm một thời gian, vì vẫn được cấp chất và oxygen', 'Survives for a while longer, because it still receives nutrients and oxygen'), correct: true,
                 feedback: q('Đúng. Tế bào có hoạt động sống riêng, chỉ sớm chết khi mất tiếp tế; nếu được cấp đủ chất dinh dưỡng và oxygen trong môi trường ấm, nó sống thêm được một thời gian.', 'Right. A cell has its own life activities and dies quickly when cut off from supplies; given warm nutrients and oxygen, it survives for a while longer.') },
-              { text: q('Vẫn chết ngay, vì tế bào chỉ sống được khi ở trong cơ thể', 'Still dies immediately, because a cell can only live inside the body'),
+              { text: q('Vẫn chết ngay, vì tế bào chỉ sống được khi ở trong cơ thể', 'Still dies right away, because a cell can only live inside the body'),
                 feedback: q('Tế bào không chết ngay chỉ vì rời cơ thể, mà vì mất tiếp tế; khi dung dịch đủ chất dinh dưỡng và oxygen, tế bào vẫn sống thêm được một thời gian.', 'A cell dies from losing its supply line, not merely leaving the body; in a warm nutrient-and-oxygen solution it stays alive for a while.') },
-              { text: q('Lớn dần thành một lá gan mới hoàn chỉnh', 'Gradually grows into a complete new liver'),
+              { text: q('Lớn dần thành một lá gan mới, vì có đủ chất dinh dưỡng', 'Gradually grows into a new liver, because it has enough nutrients'),
                 feedback: q('Một tế bào gan tách rời trong dung dịch nuôi chỉ có thể sống thêm một thời gian, không tự lớn thành một lá gan hoàn chỉnh như trong cơ thể sống.', 'A single isolated liver cell in a nutrient solution can stay alive for a while, but it cannot grow into a complete liver on its own.') }
             ],
             explain: q('Tế bào là đơn vị cơ sở có hoạt động sống riêng, nhưng cần được tiếp tế chất dinh dưỡng và oxygen; trong cơ thể, các hệ cơ quan phối hợp làm nhiệm vụ tiếp tế đó.', 'Cells are living units that need steady nutrients and oxygen; inside the body, organ systems work together to supply them.') },
@@ -573,16 +598,16 @@
       apply: {
         intro: q('Bây giờ con giải thích được những chuyện rất thường ngày: vì sao phải uống nước khi tập, vì sao người bệnh yếu cả người.',
           'Now you can explain very ordinary things: why you must drink while training, and why a sick person feels weak all over.'),
-        figure: { svg: picWater, alt: q('Cốc nước đầy bên trái ghi trước khi tập, cốc còn ít nước bên phải ghi sau khi tập, giữa là bạn nhỏ đang chạy với sáu giọt mồ hôi.', 'A full glass on the left labelled before practice, a low one on the right labelled after, with a running child and six sweat drops in the middle.') },
+        figure: { svg: picWater, alt: q('Cốc nước đầy bên trái ghi trước khi tập, cốc còn ít nước bên phải ghi sau khi tập, giữa là bạn nhỏ đang chạy với năm giọt mồ hôi.', 'A full glass on the left labelled before practice, a low one on the right labelled after, with a running child and five sweat drops in the middle.') },
         questions: [
           { id: 'a-water', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao sau khi đá bóng, huấn luyện viên bắt cả đội uống nước từng ngụm?', 'After a football match, why does the coach make the team sip water?'),
             options: [
-              { text: q('Vì mồ hôi mang nước đi, máu cần nước để tiếp tục chở chất', 'Because sweat took water away and blood needs it to keep carrying matter'), correct: true,
+              { text: q('Vì mồ hôi mang nước đi, máu cần nước để chở chất', 'Sweat takes water away; blood needs it to carry substances'), correct: true,
                 feedback: q('Đúng. Mất nước làm máu vận chuyển khó, nên phải bù dần.', 'Right. Losing water makes transport harder, so you replace it slowly.') },
-              { text: q('Vì uống nước nhiều sẽ làm thận tạo nhiều nước tiểu để thải hết mồ hôi', 'Because drinking a lot makes the kidneys flush out the sweat'),
+              { text: q('Vì uống nhiều nước giúp thận thải hết mồ hôi', 'Drinking a lot helps the kidneys flush out all the sweat'),
                 feedback: q('Thận đang giữ nước chứ không thải thêm; uống là để bù phần đã mất qua da.', 'The kidneys are saving water, not adding more; you drink to replace what the skin lost.') },
-              { text: q('Vì nước nguội làm mát da nên khỏi cần mồ hôi', 'Because cold water cools the skin, so sweat is not needed'),
+              { text: q('Vì nước nguội làm mát da nên khỏi cần mồ hôi', 'Cool water cools the skin, so sweating is not needed'),
                 feedback: q('Uống nước không thay được việc mồ hôi bay hơi trên da; hai việc khác nhau.', 'Drinking cannot replace sweat evaporating on the skin; they are different jobs.') }
             ],
             explain: q('Cơ thể giữ cân bằng bằng cách phối hợp: da thải nước thì thận giữ nước.', 'The body keeps balance by teamwork: if the skin loses water, the kidneys save it.'),
@@ -591,11 +616,11 @@
           { id: 'a-fever', type: 'mcq', kind: 'what-if',
             prompt: q('Bạn ấy bị viêm phổi, phổi trao đổi khí kém. Vì sao bạn ấy mệt cả người, chân tay bủn rủn?', 'A friend has pneumonia, so her lungs exchange gas poorly. Why is her whole body tired and weak?'),
             options: [
-              { text: q('Vì mọi tế bào thiếu oxygen, không đủ năng lượng để làm việc', 'Because every cell lacks oxygen and cannot make enough energy to work'), correct: true,
+              { text: q('Vì mọi tế bào thiếu oxygen, không đủ năng lượng để làm việc', 'Every cell lacks oxygen and makes too little energy'), correct: true,
                 feedback: q('Đúng. Oxygen đi từ phổi theo máu tới tế bào, nên phổi hỏng thì cả cơ thể chịu.', 'Right. Oxygen runs from the lungs through the blood to the cells, so bad lungs tire the whole body.') },
-              { text: q('Vì bạn ấy đau nên chỉ chân tay yếu, các tế bào vẫn đủ oxygen', 'Because pain weakens the limbs while the cells still get oxygen'),
+              { text: q('Vì bạn ấy đau nên chỉ chân tay yếu, các tế bào vẫn đủ oxygen', 'Pain weakens limbs while cells still get oxygen'),
                 feedback: q('Đau thì có, nhưng cái chính là máu chở ít oxygen tới tế bào.', 'Pain is real, but the main shortage is oxygen-poor blood reaching the cells.') },
-              { text: q('Vì thận lọc nhiều nước tiểu làm mất sức', 'Because the kidneys make too much urine and drain her strength'),
+              { text: q('Vì thận lọc nhiều nước tiểu làm mất sức', 'The kidneys make too much urine and drain her strength'),
                 feedback: q('Bài này không có chuyện thận tăng lọc khi phổi viêm; thủ phạm là thiếu oxygen.', 'Nothing here says the kidneys work harder when lungs are inflamed; the culprit is low oxygen.') }
             ],
             explain: q('Bệnh ở một cơ quan vẫn làm cả cơ thể yếu, vì các tế bào nối với nhau qua máu.', 'An illness in one organ still weakens the whole body, because the cells are joined through the blood.') },
@@ -603,11 +628,11 @@
           { id: 'a-brain', type: 'mcq', kind: 'find-error',
             prompt: q('Bạn Hà nói: “Tim đập nhanh lúc chạy chỉ vì nghe tiếng còi xuất phát.” Câu đó thiếu điều gì?', 'Ha says: “My heart beats fast during the run only because I heard the starting whistle.” What is missing?'),
             options: [
-              { text: q('Thiếu kích thích bên trong: cơ cần thêm oxygen, máu nhiều carbon dioxide', 'The stimulus from inside: muscles need more oxygen, the blood holds more carbon dioxide'), correct: true,
+              { text: q('Thiếu kích thích bên trong: cơ cần thêm oxygen, máu nhiều CO₂', 'Inside stimuli: muscles need more oxygen, blood has more CO₂'), correct: true,
                 feedback: q('Đúng. Tiếng còi là kích thích bên ngoài. Suốt lúc chạy, tế bào cơ cần thêm oxygen và máu nhiều carbon dioxide: kích thích bên trong ấy giữ cho tim đập nhanh.', 'Right. The whistle is an outside stimulus. All through the run, the muscle cells need more oxygen and the blood holds more carbon dioxide: that inside stimulus keeps the heart fast.') },
-              { text: q('Không thiếu gì, vì cơ thể chỉ phản ứng với kích thích từ bên ngoài', 'Nothing, because the body only reacts to stimuli from outside'),
+              { text: q('Không thiếu gì, vì cơ thể chỉ phản ứng với kích thích từ bên ngoài', 'Nothing: the body reacts only to outside stimuli'),
                 feedback: q('Hình 42.1 vẽ kích thích đến từ cả môi trường bên ngoài lẫn bên trong cơ thể. Tiếng còi chỉ có lúc xuất phát, còn tim nhanh suốt cuộc chạy.', 'Figure 42.1 shows stimuli from outside and from inside the body. The whistle sounds only at the start, yet the heart stays fast all through the run.') },
-              { text: q('Thiếu ý tim tự đổi nhịp lúc nhanh lúc chậm một cách ngẫu nhiên, không vì lí do gì', 'That the heart speeds up and slows down at random, for no reason at all'),
+              { text: q('Thiếu ý tim tự đổi nhịp ngẫu nhiên, không vì lí do gì', 'That the heart changes pace at random, for no reason'),
                 feedback: q('Tim đổi nhịp theo nhu cầu của cơ thể, không phải ngẫu nhiên.', 'The heart changes pace to match what the body needs; it is not random.') }
             ],
             explain: q('Theo Hình 42.1, cơ thể phản ứng với kích thích từ cả môi trường bên ngoài lẫn bên trong cơ thể.', 'As Figure 42.1 shows, the body reacts to stimuli from the outside environment and from inside the body.') }
@@ -646,28 +671,28 @@
 (function (root) { root.KL.extendLesson("b7-whole-body", {
  "figures": {
   "p-cell-out": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"48\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"60\" y=\"70\" width=\"52\" height=\"74\" rx=\"16\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#334155\">Cơ thể</text><text class=\"en\" x=\"86\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#334155\">Body</text></g><line x1=\"130\" y1=\"106\" x2=\"196\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"204,106 196,110 196,102\" fill=\"#2563eb\"/><ellipse cx=\"286\" cy=\"118\" rx=\"64\" ry=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"286\" cy=\"114\" r=\"14\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"286\" cy=\"48\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"286\" y=\"56\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"286\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Tế bào tách riêng</text><text class=\"en\" x=\"286\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Isolated cell</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"48\" r=\"18\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"60\" y=\"70\" width=\"52\" height=\"74\" rx=\"16\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#334155\">Cơ thể</text><text class=\"en\" x=\"86\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#334155\">Body</text></g><line x1=\"130\" y1=\"106\" x2=\"196\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"204,106 196,110 196,102\" fill=\"#2563eb\"/><ellipse cx=\"286\" cy=\"118\" rx=\"64\" ry=\"28\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><circle cx=\"286\" cy=\"114\" r=\"14\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2\"/><circle cx=\"286\" cy=\"48\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"286\" y=\"56\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"286\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Tế bào tách riêng</text><text class=\"en\" x=\"286\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Isolated cell</text></g></svg>",
    "alt": {
     "vi": "Cơ thể người bên trái và một tế bào gan tách riêng trên đĩa thuỷ tinh kèm dấu hỏi.",
     "en": "Human body on the left and an isolated liver cell in a glass dish on the right with ?."
    }
   },
   "p-whole": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"20\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"236\" y=\"20\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"14\" y=\"132\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"236\" y=\"132\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><line x1=\"172\" y1=\"54\" x2=\"228\" y2=\"54\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"166,54 172,57 172,51\" fill=\"#475569\"/><polygon points=\"234,54 228,57 228,51\" fill=\"#475569\"/><line x1=\"172\" y1=\"166\" x2=\"228\" y2=\"166\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"166,166 172,169 172,163\" fill=\"#475569\"/><polygon points=\"234,166 228,169 228,163\" fill=\"#475569\"/><line x1=\"89\" y1=\"96\" x2=\"89\" y2=\"124\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"89,90 86,96 92,96\" fill=\"#475569\"/><polygon points=\"89,130 86,124 92,124\" fill=\"#475569\"/><line x1=\"311\" y1=\"96\" x2=\"311\" y2=\"124\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"311,90 308,96 314,96\" fill=\"#475569\"/><polygon points=\"311,130 308,124 314,124\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"50\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Tiêu hoá</text><text class=\"en\" x=\"89\" y=\"73\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Digestive</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"50\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Hô hấp</text><text class=\"en\" x=\"311\" y=\"73\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Respiratory</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Tuần hoàn</text><text class=\"en\" x=\"89\" y=\"185\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Circulatory</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"162\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Thần kinh</text><text class=\"en\" x=\"311\" y=\"185\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Nervous</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"20\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"236\" y=\"20\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"14\" y=\"132\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"236\" y=\"132\" width=\"150\" height=\"68\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><line x1=\"172\" y1=\"54\" x2=\"228\" y2=\"54\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"166,54 172,57 172,51\" fill=\"#475569\"/><polygon points=\"234,54 228,57 228,51\" fill=\"#475569\"/><line x1=\"172\" y1=\"166\" x2=\"228\" y2=\"166\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"166,166 172,169 172,163\" fill=\"#475569\"/><polygon points=\"234,166 228,169 228,163\" fill=\"#475569\"/><line x1=\"89\" y1=\"96\" x2=\"89\" y2=\"124\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"89,90 86,96 92,96\" fill=\"#475569\"/><polygon points=\"89,130 86,124 92,124\" fill=\"#475569\"/><line x1=\"311\" y1=\"96\" x2=\"311\" y2=\"124\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"311,90 308,96 314,96\" fill=\"#475569\"/><polygon points=\"311,130 308,124 314,124\" fill=\"#475569\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Tiêu hoá</text><text class=\"en\" x=\"89\" y=\"73.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Digestive</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Hô hấp</text><text class=\"en\" x=\"311\" y=\"73.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Respiratory</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"89\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Tuần hoàn</text><text class=\"en\" x=\"89\" y=\"185.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Circulatory</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"311\" y=\"160\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Thần kinh</text><text class=\"en\" x=\"311\" y=\"185.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Nervous</text></g></svg>",
    "alt": {
     "vi": "Sơ đồ vòng kết nối hai chiều giữa 4 hệ: Tiêu hoá, Hô hấp, Tuần hoàn, Thần kinh.",
     "en": "Connected loop with two-way arrows among four systems: digestive, respiratory, circulatory, nervous."
    }
   },
   "a-water": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"96\" cy=\"64\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"76\" y=\"86\" width=\"40\" height=\"62\" rx=\"10\" fill=\"#2563eb\"/><rect x=\"166\" y=\"58\" width=\"44\" height=\"90\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"178\" y=\"42\" width=\"20\" height=\"16\" rx=\"3\" fill=\"#0284c7\"/><circle cx=\"316\" cy=\"102\" r=\"24\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"316\" y=\"111\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Uống từng ngụm nhỏ</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Take small sips</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"96\" cy=\"64\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"76\" y=\"86\" width=\"40\" height=\"62\" rx=\"10\" fill=\"#2563eb\"/><rect x=\"166\" y=\"58\" width=\"44\" height=\"90\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><rect x=\"178\" y=\"42\" width=\"20\" height=\"16\" rx=\"3\" fill=\"#0284c7\"/><circle cx=\"316\" cy=\"102\" r=\"24\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"316\" y=\"111\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Uống từng ngụm nhỏ</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Take small sips</text></g></svg>",
    "alt": {
     "vi": "Đội bóng nghỉ giữa giờ nhận chai nước lọc uống từng ngụm nhỏ kèm dấu hỏi.",
     "en": "Football team at halftime drinking small sips of plain water with a question mark."
    }
   },
   "a-fever": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"140\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"272\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"128\" y1=\"110\" x2=\"133\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"139,110 133,114 133,106\" fill=\"#334155\"/><line x1=\"260\" y1=\"110\" x2=\"265\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"271,110 265,114 265,106\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Phổi viêm</text><text class=\"en\" x=\"68\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#991b1b\">Inflamed lung</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Máu ít O₂</text><text class=\"en\" x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#9a3412\">Low-O₂ blood</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Cơ bắp: ?</text><text class=\"en\" x=\"332\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Muscles: ?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"140\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"272\" y=\"52\" width=\"120\" height=\"116\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"128\" y1=\"110\" x2=\"133\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"139,110 133,114 133,106\" fill=\"#334155\"/><line x1=\"260\" y1=\"110\" x2=\"265\" y2=\"110\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"271,110 265,114 265,106\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#991b1b\">Phổi viêm</text><text class=\"en\" x=\"68\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\"><tspan x=\"68\">Inflamed</tspan><tspan x=\"68\" dy=\"21\">lungs</tspan></text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Máu ít O₂</text><text class=\"en\" x=\"200\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\"><tspan x=\"200\">Low-O₂</tspan><tspan x=\"200\" dy=\"21\">blood</tspan></text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"332\" y=\"102\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Cơ bắp: ?</text><text class=\"en\" x=\"332\" y=\"128\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Muscles: ?</text></g></svg>",
    "alt": {
     "vi": "Sơ đồ mũi tên: phổi viêm trao đổi khí kém sang máu ít O2 tới cơ bắp dấu hỏi.",
     "en": "Flowchart: inflamed lungs with poor gas exchange to low-O2 blood to muscles with ?."
@@ -676,14 +701,14 @@
  },
  "cards": {
   "r-whole": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"66\" width=\"148\" height=\"88\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"240\" y=\"66\" width=\"148\" height=\"88\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"168\" y1=\"98\" x2=\"232\" y2=\"98\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"238,98 230,102 230,94\" fill=\"#334155\"/><line x1=\"232\" y1=\"122\" x2=\"168\" y2=\"122\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"162,122 170,126 170,118\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Tế bào, mô</text><text class=\"en\" x=\"86\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Cells, tissues</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Cơ thể</text><text class=\"en\" x=\"314\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Organism</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"8\" y=\"66\" width=\"166\" height=\"88\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"226\" y=\"66\" width=\"166\" height=\"88\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"179\" y1=\"98\" x2=\"213\" y2=\"98\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"221,98 213,102 213,94\" fill=\"#334155\"/><line x1=\"221\" y1=\"122\" x2=\"187\" y2=\"122\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"179,122 187,126 187,118\" fill=\"#334155\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"91\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Tế bào, mô</text><text class=\"en\" x=\"91\" y=\"129\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Cells, tissues</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"309\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Cơ thể</text><text class=\"en\" x=\"309\" y=\"129\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Organism</text></g></svg>",
    "alt": {
     "vi": "Cơ thể thống nhất với các mũi tên hai chiều nối chặt từ tế bào tới cơ thể.",
     "en": "Unified organism linked by two-way arrows from cells up to the whole body."
    }
   },
   "r-levels": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"10\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"51\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"92\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"133\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"174\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"36\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">1. Tế bào</text><text class=\"en\" x=\"372\" y=\"34\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#166534\">Cell</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"77\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">2. Mô</text><text class=\"en\" x=\"372\" y=\"75\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#1e40af\">Tissue</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"118\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">3. Cơ quan</text><text class=\"en\" x=\"372\" y=\"116\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#92400e\">Organ</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"159\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">4. Hệ cơ quan</text><text class=\"en\" x=\"372\" y=\"157\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#9a3412\">Organ system</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"200\" font-size=\"22\" font-weight=\"700\" fill=\"#5b21b6\">5. Cơ thể</text><text class=\"en\" x=\"372\" y=\"198\" text-anchor=\"end\" font-size=\"16\" font-weight=\"600\" fill=\"#5b21b6\">Organism</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"10\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"51\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"92\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"133\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"174\" width=\"372\" height=\"36\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"36\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">1. Tế bào</text><text class=\"en\" x=\"372\" y=\"34\" text-anchor=\"end\" font-size=\"18\" font-weight=\"600\" fill=\"#166534\">Cell</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"77\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">2. Mô</text><text class=\"en\" x=\"372\" y=\"75\" text-anchor=\"end\" font-size=\"18\" font-weight=\"600\" fill=\"#1e40af\">Tissue</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"118\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">3. Cơ quan</text><text class=\"en\" x=\"372\" y=\"116\" text-anchor=\"end\" font-size=\"18\" font-weight=\"600\" fill=\"#92400e\">Organ</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"159\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">4. Hệ cơ quan</text><text class=\"en\" x=\"372\" y=\"157\" text-anchor=\"end\" font-size=\"18\" font-weight=\"600\" fill=\"#9a3412\">Organ system</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"28\" y=\"200\" font-size=\"22\" font-weight=\"700\" fill=\"#5b21b6\">5. Cơ thể</text><text class=\"en\" x=\"372\" y=\"198\" text-anchor=\"end\" font-size=\"18\" font-weight=\"600\" fill=\"#5b21b6\">Organism</text></g></svg>",
    "alt": {
     "vi": "Năm bậc thang tăng dần từ tế bào, mô, cơ quan, hệ cơ quan đến cơ thể.",
     "en": "Five rising steps from cell, tissue, organ, organ system, to organism."
@@ -721,7 +746,7 @@
    "en": "Damage to one organ affects others because a living organism functions as a unified whole."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"156,132 244,132 232,194 168,194\" fill=\"#d97706\" fill-opacity=\"0.3\" stroke=\"#92400e\" stroke-width=\"2.2\"/><rect x=\"160\" y=\"132\" width=\"80\" height=\"22\" fill=\"#38bdf8\" fill-opacity=\"0.45\"/><path d=\"M200,132 L186,166 M200,132 L200,174 M200,132 L216,164\" stroke=\"#78350f\" stroke-width=\"3\"/><path d=\"M200,132 Q200,82 178,74\" fill=\"none\" stroke=\"#65a30d\" stroke-width=\"4\"/><path d=\"M200,114 Q224,96 238,108\" fill=\"none\" stroke=\"#65a30d\" stroke-width=\"3.5\"/><ellipse cx=\"168\" cy=\"84\" rx=\"16\" ry=\"7\" transform=\"rotate(30 168 84)\" fill=\"#a3e635\" stroke=\"#4d7c0f\" stroke-width=\"1.5\"/><ellipse cx=\"244\" cy=\"116\" rx=\"16\" ry=\"7\" transform=\"rotate(28 244 116)\" fill=\"#a3e635\" stroke=\"#4d7c0f\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#4d7c0f\">Lá héo rũ</text><text class=\"en\" x=\"78\" y=\"90\" text-anchor=\"middle\" font-size=\"16\" fill=\"#4d7c0f\">Wilted leaves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Ngập nước</text><text class=\"en\" x=\"322\" y=\"172\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Waterlogged</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#78350f\">Rễ thối nâu</text><text class=\"en\" x=\"78\" y=\"188\" text-anchor=\"middle\" font-size=\"16\" fill=\"#78350f\">Rotting roots</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"156,132 244,132 232,194 168,194\" fill=\"#d97706\" fill-opacity=\"0.3\" stroke=\"#92400e\" stroke-width=\"2.2\"/><rect x=\"160\" y=\"132\" width=\"80\" height=\"22\" fill=\"#38bdf8\" fill-opacity=\"0.45\"/><path d=\"M200,132 L186,166 M200,132 L200,174 M200,132 L216,164\" stroke=\"#78350f\" stroke-width=\"3\"/><path d=\"M200,132 Q200,82 178,74\" fill=\"none\" stroke=\"#65a30d\" stroke-width=\"4\"/><path d=\"M200,114 Q224,96 238,108\" fill=\"none\" stroke=\"#65a30d\" stroke-width=\"3.5\"/><ellipse cx=\"168\" cy=\"84\" rx=\"16\" ry=\"7\" transform=\"rotate(30 168 84)\" fill=\"#a3e635\" stroke=\"#4d7c0f\" stroke-width=\"1.5\"/><ellipse cx=\"244\" cy=\"116\" rx=\"16\" ry=\"7\" transform=\"rotate(28 244 116)\" fill=\"#a3e635\" stroke=\"#4d7c0f\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"68\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#4d7c0f\">Lá héo rũ</text><text class=\"en\" x=\"78\" y=\"93\" text-anchor=\"middle\" font-size=\"18\" fill=\"#4d7c0f\">Wilted leaves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Ngập nước</text><text class=\"en\" x=\"322\" y=\"175\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0369a1\">Waterlogged</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"166\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#78350f\">Rễ thối nâu</text><text class=\"en\" x=\"78\" y=\"191\" text-anchor=\"middle\" font-size=\"18\" fill=\"#78350f\">Rotting roots</text></g></svg>",
    "alt": {
     "vi": "Cây trong chậu ngập nước có rễ thối nâu dưới đất và lá héo rũ trên cao.",
     "en": "Waterlogged potted plant with brown rotting roots below and drooping wilted leaves above."
