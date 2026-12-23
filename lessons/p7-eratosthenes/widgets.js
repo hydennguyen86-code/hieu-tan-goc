@@ -2,10 +2,9 @@
  * Mô hình thuần túy tách rời DOM để kiểm thử bằng node --test.
  * Hằng số làm tròn: CIRC_KM = 40000 km (chu vi cực thực ≈ 40 008 km).
  * Quy tắc 21: số thập phân tiếng Việt dùng dấu phẩy (,), số nghìn dùng dấu cách.
- * Quy tắc 52: chỉ hiện C sau khi bé dự đoán đúng; bỏ nút 7,2° để không lộ đáp án p1.
+ * Quy tắc 52: chỉ hiện cung AB sau khi bé dự đoán đúng; bỏ nút 7,2° để không lộ đáp án p1.
  * Quy tắc 60: đoán sai chỉ gợi ý, không lộ đáp án ngay.
- * Quy tắc 70 & 73: tia nắng song song nằm ngang (y1 === y2), cọc hướng tâm O, tiêu đề căn giữa không tràn.
- * Quy tắc 74: task dự đoán hỏi số phần quạt của góc 18° (20 phần), không trùng p1 (7,2°) hay p2 (9°).
+ * Quy tắc 70, 73, 81, 91: tia nắng song song nằm ngang (y1 === y2), chỉ dùng ctx.done(id) báo 1 lần mỗi việc, SVG viewBox 400, VI >= 21, EN >= 18.
  */
 (function (root) {
   'use strict';
@@ -14,6 +13,7 @@
 
   var CIRC_KM = 40000;
   var PRESETS = [12, 15, 18, 24, 30];
+  var HALO = ' paint-order="stroke" stroke="#f8fafc" stroke-width="5"';   /* white rim: the label stays readable where it crosses a line */
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function setBi(el, bi) { el.textContent = ''; el.appendChild(KL.i18n.node(bi)); }
@@ -21,6 +21,15 @@
   function fmtVi(x) { return String(x).replace('.', ','); }
   function fmtIntVi(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function fmtIntEn(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var sz = opts.size || 21, an = opts.anchor || 'middle', fill = opts.fill || '#1e293b', w = opts.weight || 700;
+    var enSz = Math.min(18, sz - 2), gap = Math.max(25, Math.round(sz * 1.15));
+    var vEl = '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + an + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + vi + '</text>';
+    if (!en || en === vi) return '<g class="bi-svg">' + vEl.replace(' class="vi"', '') + '</g>';
+    return '<g class="bi-svg">' + vEl + '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + an + '" font-size="' + enSz + '" font-weight="600" fill="' + fill + '">' + en + '</text></g>';
+  }
 
   function computeFromAngle(alphaDeg) {
     var a = Math.max(5, Math.min(36, Number(alphaDeg) || 18));
@@ -52,7 +61,7 @@
       return {
         correct: true,
         msg: q(
-          'Chuẩn xác! 360° / 18° = 20 phần bằng nhau quanh Trái Đất. Nay con hãy đổi vị trí thành phố B sang các góc khác (12°, 15°, 24°, 30°) để xem cặp góc so le trong chữ Z luôn bằng nhau!',
+          'Chuẩn xác! 360° / 18° = 20 phần bằng nhau quanh Trái Đất. Giờ em hãy đổi vị trí thành phố B sang các góc khác (12°, 15°, 24°, 30°) để xem cặp góc so le trong chữ Z luôn bằng nhau!',
           'Spot on! 360° / 18° = 20 equal wedges around Earth. Now move City B to other angles (12°, 15°, 24°, 30°) to watch the Z-shaped alternate interior angles stay equal!'
         )
       };
@@ -92,10 +101,16 @@
 
   if (!KL.registerWidget) return;
 
-  KL.registerWidget('p7-eratosthenes/eratosthenes-lab', function (host, opts) {
+  KL.registerWidget('p7-eratosthenes/eratosthenes-lab', function (host, ctx) {
     var doc = host.ownerDocument;
     var state = createModel();
-    var onTask = opts && opts.onTask ? opts.onTask : function () {};
+    var reported = {};
+
+    function reportDone(id) {
+      if (reported[id]) return;
+      reported[id] = true;
+      if (ctx && typeof ctx.done === 'function') ctx.done(id);
+    }
 
     var wrap = doc.createElement('div');
     wrap.className = 'wk-box p7er-lab';
@@ -181,21 +196,13 @@
         b.classList.toggle('is-active', String(state.lastGuess) === b.getAttribute('data-guess'));
       });
 
-      /* Geometry: Earth center O(420, 182), R = 112, stickL = 46.
-       * Truly parallel horizontal sun rays from left (y1 === y2).
-       * Stick A at 180°: base (308, 182), tip (262, 182) -> 0° shadow.
-       * Stick B at (180 - alpha) deg: radial from O(420,182) through B to tip (btx, bty).
-       * Exact Z-pair alternate interior angles:
-       *   1) At O(cx, cy): between horizontal OA (left) and OB (up-left).
-       *   2) At tip (btx, bty): between horizontal sun ray going RIGHT and stick B going DOWN-RIGHT toward O.
-       */
-      var cx = 290, cy = 166, R = 86, stickL = 34;
+      var cx = 292, cy = 184, R = 82, stickL = 32;
       var aRad = state.alpha * Math.PI / 180;
       var rad = Math.PI - aRad;
       var bx = cx + R * Math.cos(rad), by = cy - R * Math.sin(rad);
       var btx = cx + (R + stickL) * Math.cos(rad), bty = cy - (R + stickL) * Math.sin(rad);
 
-      var svg = KL.svg.create(400, 280, {
+      var svg = KL.svg.create(400, 296, {
         alt: q(
           'Mô hình Trái Đất hình tròn dưới chùm tia nắng song song nằm ngang: cọc A không có bóng, cọc B tạo cặp góc so le trong hình chữ Z bằng nhau.',
           'Circular Earth under horizontal parallel sun rays: stick A casts no shadow while stick B forms equal Z-shaped alternate interior angles.'
@@ -203,13 +210,12 @@
       });
 
       var parts = [];
-      parts.push('<rect width="400" height="280" rx="14" fill="#f8fafc"/>');
+      parts.push('<rect width="400" height="296" rx="14" fill="#f8fafc"/>');
 
       /* Truly parallel horizontal sun rays (Rule 70: y1 === y2) */
-      [80, 122, 166, 210].forEach(function (y) {
-        parts.push('<line x1="16" y1="' + y + '" x2="192" y2="' + y + '" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="7 5" data-sun-ray="1"/>');
+      [92, 138, 184, 230].forEach(function (y) {
+        parts.push('<line x1="16" y1="' + y + '" x2="150" y2="' + y + '" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="7 5" data-sun-ray="1"/>');
       });
-      /* Horizontal ray through tip of stick B extending right to form the top bar of the Z */
       parts.push('<line x1="16" y1="' + r1(bty) + '" x2="' + r1(btx + 72) + '" y2="' + r1(bty) + '" stroke="#ea580c" stroke-width="3" data-sun-ray="tip"/>');
 
       /* Earth circle */
@@ -224,25 +230,23 @@
       /* Dots A and B on surface */
       parts.push('<circle cx="' + (cx - R) + '" cy="' + cy + '" r="5" fill="#0f766e"/>');
       parts.push('<circle cx="' + r1(bx) + '" cy="' + r1(by) + '" r="5" fill="#dc2626"/>');
-      parts.push('<text x="' + (cx - R - 18) + '" y="' + (cy + 24) + '" font-size="21" font-weight="800" fill="#0f766e">A</text>');
-      parts.push('<text x="' + r1(bx - 18) + '" y="' + r1(by - 8) + '" font-size="21" font-weight="800" fill="#dc2626">B</text>');
+      parts.push('<text x="' + (cx - R - 20) + '" y="' + (cy + 28) + '" text-anchor="middle" font-size="21" font-weight="800" fill="#0f766e">A</text>');
+      parts.push('<text x="' + r1(bx - 22) + '" y="' + r1(bty - 8) + '" text-anchor="middle" font-size="21" font-weight="800" fill="#dc2626"' + HALO + '>B</text>');
 
       if (state.predicted) {
-        /* Exact purple Z-pair arcs & non-overlapping labels */
-        var rO = 46;
+        var rO = 44;
         var ox2 = cx - rO * Math.cos(aRad), oy2 = cy - rO * Math.sin(aRad);
         parts.push('<path d="M' + (cx - rO) + ',' + cy + ' A' + rO + ',' + rO + ' 0 0 1 ' + r1(ox2) + ',' + r1(oy2) + '" fill="none" stroke="#7c3aed" stroke-width="3" data-z-arc="O"/>');
-        var rT = 36;
+        var rT = 34;
         var tx2 = btx + rT * Math.cos(aRad), ty2 = bty + rT * Math.sin(aRad);
         parts.push('<path d="M' + r1(btx + rT) + ',' + r1(bty) + ' A' + rT + ',' + rT + ' 0 0 1 ' + r1(tx2) + ',' + r1(ty2) + '" fill="none" stroke="#7c3aed" stroke-width="3" data-z-arc="B"/>');
 
         var angVi = fmtVi(info.alpha) + '°';
-        /* Place O-angle label cleanly below OA (in open blue space) so it never touches red OB for 12–30 deg */
-        parts.push('<text x="' + (cx - 42) + '" y="' + (cy + 26) + '" text-anchor="middle" font-size="21" font-weight="800" fill="#7c3aed">' + angVi + '</text>');
-        parts.push('<text x="' + r1(btx + 56) + '" y="' + r1(bty - 8) + '" text-anchor="middle" font-size="21" font-weight="800" fill="#7c3aed">' + angVi + '</text>');
-        parts.push(KL.svg.t(200, 26, 'Tia song song → so le trong', 'Parallel rays → alt. angles', { size: 21, weight: 800, fill: '#b45309' }));
+        parts.push('<text x="' + (cx - 42) + '" y="' + (cy + 28) + '" text-anchor="middle" font-size="21" font-weight="800" fill="#7c3aed"' + HALO + '>' + angVi + '</text>');
+        parts.push('<text x="' + r1(btx + 56) + '" y="' + r1(bty - 14) + '" text-anchor="middle" font-size="21" font-weight="800" fill="#7c3aed"' + HALO + '>' + angVi + '</text>');
+        parts.push(T(200, 28, 'Tia song song → so le trong', 'Parallel rays → alt. angles', { size: 21, weight: 800, fill: '#b45309' }));
       } else {
-        parts.push(KL.svg.t(200, 26, 'Tia nắng chiếu song song', 'Parallel sun rays', { size: 21, weight: 800, fill: '#b45309' }));
+        parts.push(T(200, 28, 'Tia nắng chiếu song song', 'Parallel sun rays', { size: 21, weight: 800, fill: '#b45309' }));
       }
 
       svg.innerHTML = parts.join('');
@@ -262,7 +266,7 @@
       }
 
       var ts = getTaskStates(state);
-      Object.keys(ts).forEach(function (k) { if (ts[k]) onTask(k, true); });
+      Object.keys(ts).forEach(function (k) { if (ts[k]) reportDone(k); });
     }
 
     render();

@@ -1,11 +1,11 @@
 /* Widget: m7-paper-stack/stack-gauge
  * Xưởng sách mini (Toán 7 × Đo lường):
- *   Giữ mẫu gốc (50 tờ không bìa = 5,0 mm, 0,10 mm/tờ) song song với chồng thử trên thước mm đúng đơn vị.
+ *   Giữ mẫu gốc (50 tờ không bìa = 5,0 mm, 0,10 mm/tờ) song song với chồng thử trên thước mm đúng tỉ lệ (5 px/mm).
  *   Chặng 1 (Dự đoán): đoán độ dày khi tăng gấp đôi số tờ (50 -> 100) kèm thêm 2 bìa cứng tổng 4,0 mm.
  *   Chặng 2 (Thử): đổi số tờ (50 / 100 / 200) và bật/tắt 2 bìa cứng cố định (4,0 mm), so H và thương H/n.
  *   Chặng 3 (Giải thích): vì sao thêm 2 bìa cố định làm H không tỉ lệ thuận với n.
- *   Chặng 4 (Tự giải câu mới): sách 80 tờ + 2 bìa (3,0 mm) đo 11,0 mm -> độ dày 1 tờ = 0,10 mm.
- * Luật 78: dùng KL.i18n.node; Luật 81: chỉ dùng ctx.done.
+ *   Chặng 4 (So sánh hai loại giấy): 2 quyển 100 tờ cùng bộ 2 bìa 4,0 mm (13,0 mm và 15,0 mm) -> giấy Y dày hơn 0,02 mm/tờ.
+ * Luật 78: dùng KL.i18n.node; Luật 81: chỉ dùng ctx.done; Luật 91: SVG rộng <= 400, VI >= 21, EN >= 18, gap >= 25.
  */
 (function (root) {
   'use strict';
@@ -63,16 +63,29 @@
     return Number(x).toFixed(d).replace('.', ',');
   }
 
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var sz = opts.size || 21, gap = 25;
+    var common = ' x="' + x + '" text-anchor="' + (opts.anchor || 'middle') + '" font-weight="' + (opts.weight || '700') + '" fill="' + (opts.fill || '#0f172a') + '"';
+    // same text in both languages: no vi/en class, so css/app.css never hides it
+    if (vi === en) return '<g class="bi-svg bi-same"><text y="' + y + '" font-size="' + sz + '"' + common + '>' + vi + '</text></g>';
+    return '<g class="bi-svg"><text class="vi" y="' + y + '" font-size="' + sz + '"' + common + '>' + vi + '</text>' +
+      '<text class="en" y="' + (y + gap) + '" font-size="18"' + common + '>' + en + '</text></g>';
+  }
+
   function renderRulerSvg(sheets, hasCover) {
     var ref = stackThickness(50, 0.10, 0);
     var cur = stackThickness(sheets, 0.10, hasCover ? 4.0 : 0);
-    // Ruler scale: 0..25 mm mapped vertically from y=188 (0 mm) to y=75.5 (25 mm) -> 4.5 px per mm
-    var baseY = 188, pxPerMm = 4.5;
+    // Exact ruler scale: 0..25 mm mapped vertically from y=228 (0 mm) to y=103 (25 mm) -> 5 px per mm
+    var baseY = 228, pxPerMm = 5;
     var ticks = [];
-    for (var mm = 0; mm <= 25; mm += 5) {
+    for (var mm = 0; mm <= 25; mm++) {
       var ty = baseY - mm * pxPerMm;
-      ticks.push('<line x1="58" y1="' + ty + '" x2="72" y2="' + ty + '" stroke="#334155" stroke-width="2"/>');
-      ticks.push('<text x="52" y="' + (ty + 7) + '" font-size="21" text-anchor="end" fill="#334155" font-weight="600">' + mm + '</text>');
+      var isMaj = (mm % 5 === 0);
+      ticks.push('<line x1="' + (isMaj ? 56 : 64) + '" y1="' + ty + '" x2="72" y2="' + ty + '" stroke="#334155" stroke-width="' + (isMaj ? 2 : 1) + '"/>');
+      if (isMaj) {
+        ticks.push('<text x="50" y="' + (ty + 7) + '" font-size="21" text-anchor="end" fill="#334155" font-weight="600">' + mm + '</text>');
+      }
     }
 
     var refH = ref.totalMm * pxPerMm;
@@ -82,33 +95,25 @@
 
     var curStackParts = [];
     if (hasCover) {
-      curStackParts.push('<rect x="242" y="' + (baseY - coverHalfH) + '" width="96" height="' + coverHalfH + '" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>');
-      curStackParts.push('<rect x="242" y="' + (baseY - coverHalfH - curPaperH) + '" width="96" height="' + curPaperH + '" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>');
-      curStackParts.push('<rect x="242" y="' + (baseY - curTotalH) + '" width="96" height="' + coverHalfH + '" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>');
+      curStackParts.push('<rect data-part="cover-bot" data-mm="2" x="246" y="' + (baseY - coverHalfH) + '" width="96" height="' + coverHalfH + '" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>');
+      curStackParts.push('<rect data-part="paper" data-mm="' + (cur.sheets * cur.sheetMm) + '" x="246" y="' + (baseY - coverHalfH - curPaperH) + '" width="96" height="' + curPaperH + '" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>');
+      curStackParts.push('<rect data-part="cover-top" data-mm="2" x="246" y="' + (baseY - curTotalH) + '" width="96" height="' + coverHalfH + '" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>');
     } else {
-      curStackParts.push('<rect x="242" y="' + (baseY - curPaperH) + '" width="96" height="' + curPaperH + '" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>');
+      curStackParts.push('<rect data-part="paper" data-mm="' + cur.totalMm + '" x="246" y="' + (baseY - curPaperH) + '" width="96" height="' + curPaperH + '" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>');
     }
 
-    var T = KL.svg && KL.svg.t ? KL.svg.t : function (x, y, vi, en, opts) {
-      var sz = (opts && opts.size) || 21;
-      var an = (opts && opts.anchor) || 'middle';
-      return '<text x="' + x + '" y="' + y + '" font-size="' + sz + '" text-anchor="' + an + '">' + vi + '</text>';
-    };
-
     return [
-      '<svg viewBox="0 0 400 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paper stack ruler in mm">',
-      '<rect x="4" y="4" width="392" height="224" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, 'Thước đo độ dày (mm) — so mẫu gốc', 'Thickness ruler (mm) vs base', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<line x1="72" y1="68" x2="72" y2="188" stroke="#334155" stroke-width="2.5"/>',
-      '<line x1="72" y1="188" x2="368" y2="188" stroke="#64748b" stroke-width="2"/>',
+      '<svg viewBox="0 0 400 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paper stack ruler in mm">',
+      '<rect x="4" y="4" width="392" height="288" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+      T(200, 28, 'Thước mm — so với mẫu gốc', 'mm ruler vs base stack', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
+      '<line x1="72" y1="98" x2="72" y2="228" stroke="#334155" stroke-width="2.5"/>',
+      '<line x1="72" y1="228" x2="368" y2="228" stroke="#64748b" stroke-width="2"/>',
       ticks.join(''),
-      T(46, 54, 'mm', 'mm', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      // Reference stack: 50 sheets, no cover = 5.0 mm
-      '<rect x="108" y="' + (baseY - refH) + '" width="84" height="' + refH + '" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',
-      T(150, 212, 'Gốc: 50 tờ', 'Base: 50 sh', { size: 21, anchor: 'middle', fill: '#15803d', weight: '700' }),
-      // Current test stack
+      T(42, 80, 'mm', 'mm', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
+      '<rect data-part="ref" data-mm="5" x="106" y="' + (baseY - refH) + '" width="84" height="' + refH + '" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',
+      T(148, 256, 'Gốc: 50 tờ', 'Base: 50', { size: 21, anchor: 'middle', fill: '#15803d', weight: '700' }),
       curStackParts.join(''),
-      T(290, 212, 'Thử: ' + cur.sheets + ' tờ', 'Test: ' + cur.sheets + ' sh', { size: 21, anchor: 'middle', fill: hasCover ? '#92400e' : '#0369a1', weight: '700' }),
+      T(294, 256, 'Thử: ' + cur.sheets + ' tờ', 'Test: ' + cur.sheets, { size: 21, anchor: 'middle', fill: hasCover ? '#92400e' : '#0369a1', weight: '700' }),
       '</svg>'
     ].join('');
   }
@@ -186,10 +191,10 @@
       setBi(
         s2Readout,
         'Mẫu gốc: 50 tờ = 5,0 mm (0,10 mm/tờ)  |  Chồng thử: ' + cur.sheets + ' tờ → H = ' + fmtVi(cur.totalMm, 1) + ' mm, H/n = ' + fmtVi(cur.ratioPerSheet, 2) + ' mm/tờ (' + modeVi + ')',
-        'Base: 50 sh = 5.0 mm (0.10 mm/sh)  |  Test: ' + cur.sheets + ' sh → H = ' + cur.totalMm.toFixed(1) + ' mm, H/n = ' + cur.ratioPerSheet.toFixed(2) + ' mm/sh (' + modeEn + ')'
+        'Base: 50 sheets = 5.0 mm (0.10 mm/sheet)  |  Test: ' + cur.sheets + ' sheets → H = ' + cur.totalMm.toFixed(1) + ' mm, H/n = ' + cur.ratioPerSheet.toFixed(2) + ' mm/sheet (' + modeEn + ')'
       );
       if (Object.keys(state.seenSheets).length >= 2 && state.seenCoverOn) {
-        setBi(s2Hint, 'Em đã so cả hai chế độ: không bìa thì H/n luôn bằng 0,10 mm/tờ; có 2 bìa cố định thì H/n thay đổi theo n. Mời sang Chặng 3!', 'Both modes tested: without covers H/n stays 0.10 mm/sh; with fixed covers H/n varies with n. Stage 3 unlocked!');
+        setBi(s2Hint, 'Em đã so cả hai chế độ: không bìa thì H/n luôn bằng 0,10 mm/tờ; có 2 bìa cố định thì H/n thay đổi theo n. Mời sang Chặng 3!', 'Both modes tested: without covers H/n stays 0.10 mm/sheet; with fixed covers H/n varies with n. Stage 3 unlocked!');
         if (state.unlocked < 3) {
           state.unlocked = 3;
           setVisible(s3, true);
@@ -215,7 +220,7 @@
 
     var btnNoCover = el(doc, 'button', 'kl-btn');
     btnNoCover.setAttribute('type', 'button');
-    setBi(btnNoCover, 'Không bìa (thuần)', 'No covers (pure)');
+    setBi(btnNoCover, 'Không bìa', 'No covers');
     btnNoCover.addEventListener('click', function () {
       if (state.unlocked < 2) return;
       state.hasCover = false;
@@ -277,18 +282,18 @@
     s3.appendChild(s3Note);
     rootBox.appendChild(s3);
 
-    // --- Stage 4: Solve new problem (80 sheets + 2 covers 3.0 mm = 11.0 mm -> 0.10 mm/sheet) ---
+    // --- Stage 4: Compare two paper types sharing the same 4.0 mm covers ---
     var s4 = el(doc, 'div', 'kl-stage kl-stage-4');
     var s4Title = el(doc, 'div', 'kl-stage-title');
-    setBi(s4Title, 'Chặng 4 — Tự giải câu mới: Một quyển sổ gồm 80 tờ giấy cùng loại và 2 bìa cứng tổng dày 3,0 mm. Cả quyển đo được 11,0 mm. Độ dày 1 tờ giấy bằng bao nhiêu?', 'Stage 4 — Solve: A notebook has 80 identical sheets plus 2 covers totaling 3.0 mm. The whole book measures 11.0 mm. How thick is 1 sheet?');
+    setBi(s4Title, 'Chặng 4 — So hai loại giấy: Hai quyển 100 tờ đều dùng cùng bộ 2 bìa 4,0 mm. Quyển X dày 13,0 mm; quyển Y dày 15,0 mm. Loại giấy nào dày hơn và hơn bao nhiêu mm/tờ?', 'Stage 4 — Compare two papers: Two 100-sheet books share the same 4.0 mm covers. Book X is 13.0 mm; Book Y is 15.0 mm. Which paper is thicker and by how much per sheet?');
     s4.appendChild(s4Title);
 
     var s4Row = el(doc, 'div', 'kl-btn-row');
     var s4Note = el(doc, 'div', 'kl-note');
     var solveOpts = [
-      { ok: false, vi: '0,1375 mm (lấy 11,0 : 80)', en: '0.1375 mm (dividing 11.0 by 80)' },
-      { ok: true, vi: '0,10 mm (trừ 3,0 mm bìa còn 8,0 mm rồi chia 80)', en: '0.10 mm (subtract 3.0 mm covers → 8.0 mm ÷ 80)' },
-      { ok: false, vi: '0,175 mm (cộng 11,0 + 3,0 rồi chia 80)', en: '0.175 mm (adding 11.0 + 3.0 then ÷ 80)' }
+      { ok: false, vi: 'Giấy quyển X dày hơn 0,02 mm mỗi tờ', en: 'Paper X is thicker by 0.02 mm per sheet' },
+      { ok: true, vi: 'Giấy quyển Y dày hơn 0,02 mm mỗi tờ', en: 'Paper Y is thicker by 0.02 mm per sheet' },
+      { ok: false, vi: 'Hai loại giấy dày bằng nhau vì cùng có 100 tờ', en: 'Both papers are equally thick since both have 100 sheets' }
     ];
     solveOpts.forEach(function (so) {
       var b = el(doc, 'button', 'kl-btn');
@@ -297,10 +302,10 @@
       b.addEventListener('click', function () {
         if (state.unlocked < 4) return;
         if (so.ok) {
-          setBi(s4Note, 'Chính xác! Phải trừ độ dày 2 bìa trước: (11,0 − 3,0) : 80 = 8,0 : 80 = 0,10 mm/tờ.', 'Exact! Subtract both covers first: (11.0 − 3.0) ÷ 80 = 8.0 ÷ 80 = 0.10 mm/sheet.');
+          setBi(s4Note, 'Chính xác! Trừ chung 4,0 mm bìa: giấy X dày 9,0/100 = 0,09 mm/tờ, giấy Y dày 11,0/100 = 0,11 mm/tờ → giấy Y dày hơn 0,02 mm/tờ.', 'Right! Subtracting the shared 4.0 mm covers: X is 9.0/100 = 0.09 mm/sheet, Y is 11.0/100 = 0.11 mm/sheet → Y is 0.02 mm/sheet thicker.');
           markDone('solve');
         } else {
-          setBi(s4Note, 'Nhớ trừ tổng độ dày 2 bìa (3,0 mm) khỏi 11,0 mm để lấy phần giấy ruột trước khi chia cho 80 tờ nhé!', 'Remember to subtract total cover thickness (3.0 mm) from 11.0 mm before dividing by 80 sheets!');
+          setBi(s4Note, 'Cùng số tờ (100) và cùng 2 bìa 4,0 mm nên hiệu 15,0 − 13,0 = 2,0 mm nằm hoàn toàn ở 100 tờ giấy của quyển Y!', 'With the same 100 sheets and 4.0 mm covers, the 15.0 − 13.0 = 2.0 mm difference comes entirely from Book Y’s 100 sheets!');
         }
       });
       s4Row.appendChild(b);
