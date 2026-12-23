@@ -6,7 +6,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
   var INK = '#1e293b', BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#15803d', MUTED = '#64748b', PURPLE = '#7c3aed', RED = '#dc2626', TEAL = '#0d9488';
   var RAD = Math.PI / 180;
   var uid = 0;
@@ -17,11 +17,18 @@
     return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 18) + '" font-weight="800" fill="' + (color || INK) + '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + s + '</text>';
   }
 
+  /** Bilingual label: Vietnamese line, English line 21 px under it, both 18 px or more. */
+  function T(x, y, vi, en, o) {
+    var a = ' x="' + x + '" text-anchor="middle" font-weight="' + o.weight + '" fill="' + o.fill + '"';
+    if (vi === en) return '<g class="bi-svg"><text' + a + ' y="' + y + '" font-size="' + o.size + '">' + vi + '</text></g>';
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + o.size + '">' + vi + '</text><text class="en"' + a + ' y="' + (y + 21) + '" font-size="18">' + en + '</text></g>';
+  }
+
   /** Fragment: lines a, b (turned by `tilt`) and c (direction gamma); optional rotation / flip of the WHOLE figure, extra noise lines,
    *  numbered angles, coloured marks [{k, color, text}] and a Z / F / C shape for two angle numbers.
-   *  Figure space is 620 × 300; clipped. Angle numbering: see file header. */
+   *  Figure space is 400 × 300; clipped. Angle numbering: see file header. */
   function tf(o) {
-    var W = o.W || 620, H = o.H || 300, CX = o.CX || 310, CY = o.CY || 150, G = o.G || 100, MR = o.mr || 40, LR = o.lr || 62, LS = o.ls || 19, g = o.gamma || 60, t = o.tilt || 0, rot = o.rot || 0, flip = !!o.flip, id = 'tfc' + (++uid);
+    var W = o.W || 400, H = o.H || 300, CX = o.CX || 200, CY = o.CY || 150, G = o.G || 100, MR = o.mr || 40, LR = o.lr || 62, LS = o.ls || 19, g = o.gamma || 60, t = o.tilt || 0, rot = o.rot || 0, flip = !!o.flip, id = 'tfc' + (++uid);
     function dirT(d) { return flip ? 180 - (d - rot) : d - rot; }
     function T0(p) {
       var dx = p.x - CX, dy = p.y - CY, x, y;
@@ -58,7 +65,7 @@
       else if (o.nums) s += sect(v, 28, rg.start, rg.size, '#94a3b8', 0.12);
       var lp = pol(v, m ? LR : (o.nr || 50), mid);
       if (m) s += L(lp.x, lp.y + 6, m.text, m.color, LS);
-      else if (o.nums) s += L(lp.x, lp.y + 6, String(k), MUTED, 17);
+      else if (o.nums) s += L(lp.x, lp.y + 6, String(k), MUTED, 18);
     }
     if (o.shape) {
       var col = o.shapeColor || BLUE;
@@ -71,35 +78,42 @@
     if (o.under) s += o.under({ P: P, Q: Q, line: line, pol: pol, sect: sect, region: region, dirT: dirT });
     s += line(P, 0, INK, 4) + (o.noB ? '' : line(Q, t, INK, 4)) + line(P, g, GREEN, 4);
     if (o.over) s += o.over({ P: P, Q: Q, line: line, pol: pol, sect: sect, region: region, dirT: dirT });
-    var LA = o.laX || 135, LB = o.lbX || 140, LC = o.lcR || 72;
-    var la = T0({ x: Pb.x - LA, y: Pb.y - 14 }), lb = T0({ x: Qb.x + LB * Math.cos(t * RAD) + 4, y: Qb.y - LB * Math.sin(t * RAD) - 14 }), lc = T0({ x: Pb.x + LC * Math.cos(g * RAD) + 12, y: Pb.y - LC * Math.sin(g * RAD) });
+    // names are placed by their centre, clear of every line: a and b above their line, c on its right
+    var LA = o.laX || 135, LB = o.lbX || 140, LC = o.lcR || 72, tr = t * RAD, gr = g * RAD;
+    var la = T0({ x: Pb.x - LA, y: Pb.y - 20 }), lb = T0({ x: Qb.x + LB * Math.cos(tr) - 20 * Math.sin(tr), y: Qb.y - LB * Math.sin(tr) - 20 * Math.cos(tr) }), lc = T0({ x: Pb.x + LC * Math.cos(gr) + 18 * Math.sin(gr), y: Pb.y - LC * Math.sin(gr) + 18 * Math.cos(gr) });
     // noLineNames: the caller writes a, b itself (small panels, where these spots fall outside the clip)
-    if (!o.noLineNames) s += L(la.x, la.y, 'a', INK, 22) + (o.noB ? '' : L(lb.x, lb.y, 'b', INK, 22)) + (o.bare ? '' : L(lc.x, lc.y, 'c', GREEN, 22));
+    if (!o.noLineNames) s += L(la.x, la.y + 6, 'a', INK, 22) + (o.noB ? '' : L(lb.x, lb.y + 6, 'b', INK, 22)) + (o.bare ? '' : L(lc.x, lc.y + 6, 'c', GREEN, 22));
     s += '<circle cx="' + f(P.x) + '" cy="' + f(P.y) + '" r="6" fill="' + INK + '"/><circle cx="' + f(Q.x) + '" cy="' + f(Q.y) + '" r="6" fill="' + INK + '"/>';
-    if (!o.bare) s += L(P.x + (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), P.y - 16, 'P', INK, 18) + L(Q.x - (flip ? -16 : 16) * (rot === 0 || rot === 180 ? 1 : 0.2), Q.y + 28, 'Q', INK, 18);
+    // P and Q sit in the wide angle on the outer side; if that angle is numbered they move out along the line
+    function vname(v0, sg, name, k) {
+      var side = g <= 90 ? 1 : -1, busy = o.nums || marked[k + (g <= 90 ? 1 : 0)];
+      var c = T0({ x: v0.x + sg * side * (busy ? 50 : 16), y: v0.y + sg * (busy ? 17 : 26) });
+      return L(c.x, c.y + 6, name, INK, 18);
+    }
+    if (!o.bare) s += vname(Pb, -1, 'P', 1) + vname(Qb, 1, 'Q', 7);
     return s + '</g>';
   }
-  function svgOf(frag, bg) { return '<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="300" fill="' + (bg || '#f8fafc') + '"/>' + frag + '</svg>'; }
+  function svgOf(frag, bg) { return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="' + (bg || '#f8fafc') + '"/>' + frag + '</svg>'; }
 
-  function cap(x, vi, en, color) { return '<rect x="0" y="254" width="620" height="46" fill="#f8fafc" fill-opacity="0.92"/>' + T(x, 276, vi, en, { size: 16, weight: 700, fill: color || MUTED }); }
+  function cap(vi, en, color) { return '<rect x="0" y="246" width="400" height="54" fill="#f8fafc"/>' + T(200, 268, vi, en, { size: 18, weight: 700, fill: color || MUTED }); }
   var figHook = svgOf(tf({ gamma: 62, tilt: 2, marks: [{ k: 1, color: BLUE, text: '?' }, { k: 5, color: ORANGE, text: '?' }] }) +
-    cap(310, 'hai thanh gỗ a và b, thanh ngang c', 'two wooden bars a and b, cross bar c', MUTED));
+    cap('hai thanh gỗ a và b, thanh ngang c', 'two wooden bars a and b, cross bar c', MUTED));
   var figEight = svgOf(tf({ gamma: 60, tilt: 0, nums: true }));
   var figSlide = svgOf(tf({ gamma: 62, tilt: 0, marks: [{ k: 1, color: PURPLE, text: '1' }, { k: 5, color: PURPLE, text: '5' }] }) +
-    '<path d="M375,100 L270,214" stroke="' + PURPLE + '" stroke-width="5" stroke-dasharray="10 8" fill="none" marker-end="url(#sl-ar)"/>' +
+    '<path d="M300,112 L261,186" stroke="' + PURPLE + '" stroke-width="5" stroke-dasharray="10 8" fill="none" marker-end="url(#sl-ar)"/>' +
     '<defs><marker id="sl-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + PURPLE + '"/></marker></defs>' +
-    T(490, 138, 'trượt xuống dọc c', 'slide down along c', { size: 16, weight: 800, fill: PURPLE }));
+    T(312, 236, 'trượt dọc c', 'slide along c', { size: 18, weight: 800, fill: PURPLE }));
   // recognition figures: rotated / flipped, with a distracting extra line
   var figRecogZ = svgOf(tf({ gamma: 55, tilt: 0, rot: 90, noise: true, marks: [{ k: 4, color: BLUE, text: 'x' }, { k: 6, color: BLUE, text: 'y' }] }));
-  var figRecogF = svgOf(tf({ gamma: 118, tilt: 0, flip: true, noise: true, marks: [{ k: 2, color: ORANGE, text: 'x' }, { k: 6, color: ORANGE, text: 'y' }] }));
+  var figRecogF = svgOf(tf({ gamma: 118, tilt: 0, flip: true, noise: true, laX: -120, marks: [{ k: 2, color: ORANGE, text: 'x' }, { k: 6, color: ORANGE, text: 'y' }] }));
   var figRecogC = svgOf(tf({ gamma: 70, tilt: 0, rot: 180, marks: [{ k: 3, color: TEAL, text: 'x' }, { k: 6, color: TEAL, text: 'y' }] }));
   var figConnect = svgOf(tf({ gamma: 65, tilt: 0, marks: [{ k: 1, color: BLUE, text: '65°' }, { k: 6, color: ORANGE, text: '?' }] }) +
-    cap(310, 'a // b', 'a // b', GREEN));
+    cap('a // b', 'a // b', GREEN));
   var figCompute = svgOf(tf({ gamma: 72, tilt: -3, marks: [{ k: 3, color: BLUE, text: '72°' }, { k: 5, color: ORANGE, text: '75°' }] }));
   var figRail = svgOf(tf({ gamma: 88, tilt: -2, marks: [{ k: 1, color: BLUE, text: '88°' }, { k: 5, color: ORANGE, text: '90°' }] }) +
-    cap(310, 'hai thanh ray a, b và thanh tà vẹt c', 'two rails a, b and a cross sleeper c', MUTED));
+    cap('hai thanh ray a, b và thanh tà vẹt c', 'two rails a, b and a cross sleeper c', MUTED));
   var figShelf = svgOf(tf({ gamma: 50, tilt: 0, marks: [{ k: 3, color: BLUE, text: '50°' }, { k: 5, color: ORANGE, text: '?' }] }) +
-    cap(310, 'kệ sách: hai thanh ngang song song', 'bookshelf: two parallel shelves', MUTED));
+    cap('kệ sách: hai thanh ngang song song', 'bookshelf: two parallel shelves', MUTED));
   /* ---------- Added 10/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 1, CC BY 4.0; words and picture our own) ---------- */
   /* apply: iron gate, a // b, diagonal c through P(214, 66) and Q(154.6, 154): 56° at Q (upper right), ? = co-interior angle at P (lower right) */
   var picGateCoInt = (function () {
@@ -130,7 +144,7 @@
   function eq(x, y, s, color, anchor) { return L(x, y, s, color || INK, 21, anchor); }
   /* the slid copy of a through Q (dashed purple) and a few other lines through Q that are NOT parallel to a */
   function copyAt(c) { return c.line(c.Q, 0, PURPLE, 4, '12 8'); }
-  function others(c) { return [-26, -13, 13, 26].map(function (d) { var a = c.pol(c.Q, 130, d), b = c.pol(c.Q, -130, d); return '<line x1="' + f(a.x) + '" y1="' + f(a.y) + '" x2="' + f(b.x) + '" y2="' + f(b.y) + '" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>'; }).join(''); }
+  function others(c) { return [-26, -13, 13, 46].map(function (d) { var a = c.pol(c.Q, 130, d), b = c.pol(c.Q, -130, d); return '<line x1="' + f(a.x) + '" y1="' + f(a.y) + '" x2="' + f(b.x) + '" y2="' + f(b.y) + '" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 6"/>'; }).join(''); }
   var ALL4 = [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }, { k: 2, color: BLUE, text: '2' }, { k: 6, color: BLUE, text: '6' },
     { k: 3, color: TEAL, text: '3' }, { k: 7, color: TEAL, text: '7' }, { k: 4, color: PURPLE, text: '4' }, { k: 8, color: PURPLE, text: '8' }];
   function arrowAlongC(x1, y1, x2, y2) {
@@ -141,33 +155,33 @@
 
   /* chain 1: why corresponding angles are equal when a // b */
   var picSlide = card({ gamma: G62, noB: true, marks: cluster(0), mr: 30, lr: 48 },
-    arrowAlongC(275, 126, 241, 189) + T(338, 100, 'trượt dọc c', 'slide along c', { size: 18, weight: 800, fill: PURPLE }));
+    arrowAlongC(275, 126, 241, 189) + T(324, 150, 'trượt dọc c', 'slide along c', { size: 18, weight: 800, fill: PURPLE }));
   var picCopy = card({ gamma: G62, noB: true, marks: cluster(4), mr: 30, lr: 48, over: copyAt },
-    T(322, 226, 'qua Q, // a', 'through Q, // a', { size: 18, weight: 800, fill: PURPLE }));
+    T(306, 222, 'qua Q, // a', 'through Q, // a', { size: 18, weight: 800, fill: PURPLE }));
   var picOnly = card({ gamma: G62, under: others, over: copyAt },
-    T(100, 30, 'chỉ một đường // a', 'only one line // a', { size: 18, weight: 800, fill: PURPLE }));
+    T(106, 26, 'chỉ một đường // a', 'only one line // a', { size: 18, weight: 800, fill: PURPLE }));
   var picFit = card({ gamma: G62, marks: ALL4, mr: 30, lr: 47, ls: 18 }, eq(340, 34, '∠1 = ∠5', '#c2410c'));
 
   /* chain 2: alternate interior from corresponding + vertical */
   var picAltGoal = card({ gamma: G62, marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE },
     eq(340, 34, '∠3 = ∠5 ?', '#1d4ed8') + eq(72, 34, 'a // b', GREEN));
   var picAltVert = card({ gamma: G62, marks: [{ k: 1, color: BLUE, text: '1' }, { k: 3, color: BLUE, text: '3' }] },
-    eq(340, 34, '∠3 = ∠1', '#1d4ed8') + T(330, 232, 'đối đỉnh', 'vertical angles', { size: 18, weight: 800, fill: '#1d4ed8' }));
+    eq(340, 34, '∠3 = ∠1', '#1d4ed8') + T(308, 222, 'đối đỉnh', 'vertical angles', { size: 18, weight: 800, fill: '#1d4ed8' }));
   var picAltCorr = card({ gamma: G62, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }] },
-    eq(340, 34, '∠1 = ∠5', '#c2410c') + T(330, 232, 'đồng vị', 'corresponding', { size: 18, weight: 800, fill: '#c2410c' }));
+    eq(340, 34, '∠1 = ∠5', '#c2410c') + T(316, 222, 'đồng vị', 'corresponding', { size: 18, weight: 800, fill: '#c2410c' }));
   var picAltDone = card({ gamma: G62, marks: [{ k: 3, color: GREEN, text: '3' }, { k: 5, color: GREEN, text: '5' }], shape: [3, 5], shapeColor: GREEN },
-    eq(330, 60, '∠3 = ∠1 = ∠5', '#14532d'));
+    eq(318, 60, '∠3 = ∠1 = ∠5', '#14532d'));
 
   /* chain 3: the test (equal angles => a // b) */
   var labB2 = function (c) { return L(c.Q.x + 170, c.Q.y - 10, "b'", PURPLE, 22); };
   var picB2 = card({ gamma: G62, noB: true, over: function (c) { return copyAt(c) + labB2(c); } }, eq(330, 34, "b' // a", PURPLE));
   var picB2Corr = card({ gamma: G62, noB: true, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '=' }], over: function (c) { return copyAt(c) + labB2(c); } },
-    T(300, 236, "góc giữa b' và c", "angle of b' with c", { size: 18, weight: 800, fill: '#c2410c' }));
+    T(296, 222, "góc giữa b' và c", "angle of b' with c", { size: 18, weight: 800, fill: '#c2410c' }));
   var picSame = card({ gamma: G62, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], over: copyAt },
-    eq(340, 34, '∠5 = ∠1', '#c2410c') + T(86, 238, "b và b' trùng", "b and b' coincide", { size: 18, weight: 800, fill: PURPLE }));
+    eq(340, 34, '∠5 = ∠1', '#c2410c') + T(290, 222, "b và b' trùng", "b and b' coincide", { size: 18, weight: 800, fill: PURPLE }));
   var picOneB = card({ gamma: G62, under: others, marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }] },
-    eq(326, 60, 'b // a', GREEN) + '<path d="M366,48 l10,12 l20,-24" fill="none" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    T(106, 30, 'chỉ một đường qua Q', 'only one line through Q', { size: 18, weight: 800, fill: INK }));
+    eq(328, 34, 'b // a', GREEN) + '<path d="M364,24 l8,10 l16,-20" fill="none" stroke="' + GREEN + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    T(108, 26, 'chỉ một đường qua Q', 'one line through Q', { size: 18, weight: 800, fill: INK }));
 
   /* key-point extras: Z and F side by side, co-interior, and "a drawing cannot prove parallel" */
   var picZF = '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" rx="16" fill="#f8fafc"/>' +
@@ -195,29 +209,29 @@
 
   /* Summary map: the eight angles in the middle, four branches around (each a small diagram + a short label) */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 760 580" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="580" fill="#f8fafc"/>';
-    var MINI = { W: 230, H: 170, CX: 115, CY: 88, G: 80, gamma: G62, mr: 28, lr: 44, ls: 17, sl: 68, laX: 95, lbX: 95, bare: true };
+    var s = '<svg viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="800" fill="#f8fafc"/>';
+    var MINI = { W: 178, H: 140, CX: 89, CY: 72, G: 70, gamma: G62, mr: 26, lr: 42, ls: 18, sl: 60, laX: 88, lbX: 84, bare: true };
     function mini(x, y, o) { var k, opt = {}; for (k in MINI) opt[k] = MINI[k]; for (k in o) opt[k] = o[k]; return '<g transform="translate(' + x + ',' + y + ')">' + tf(opt) + '</g>'; }
-    function cell(x, y, stroke, inner, formula, fcolor, vi, en, ink) {
-      return '<rect x="' + x + '" y="' + y + '" width="236" height="250" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
-        mini(x + 3, y + 6, inner) + (formula ? L(x + 118, y + 196, formula, fcolor, 18) : '') +
-        T(x + 118, formula ? y + 222 : y + 206, vi, en, { size: 17, weight: 800, fill: ink || INK });
+    function cell(x, y, stroke, inner, formula, vi, en, ink) {
+      return '<rect x="' + x + '" y="' + y + '" width="186" height="216" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' +
+        mini(x + 4, y + 4, inner) + (formula ? L(x + 93, y + 160, formula, ink, 18) : '') +
+        T(x + 93, y + (formula ? 183 : 172), vi, en, { size: 18, weight: 800, fill: ink });
     }
-    s += T(380, 30, 'ĐƯỜNG c CẮT a VÀ b: 8 GÓC', 'LINE c CUTS a AND b: 8 ANGLES', { size: 19, weight: 800, fill: '#4c1d95' });
-    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M270,240 L246,200"/><path d="M490,240 L514,200"/><path d="M270,400 L246,440"/><path d="M490,400 L514,440"/></g>';
-    s += '<rect x="262" y="180" width="236" height="270" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>';
-    s += '<g transform="translate(264,190)">' + tf({ W: 232, H: 250, CX: 116, CY: 125, G: 110, gamma: G62, nums: true, nr: 44, lbX: 100, lcR: 50 }) + '</g>';
-    s += cell(10, 70, BLUE, { marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE }, '', '', 'So le trong: chữ Z', 'Alternate interior: Z', '#1d4ed8');
-    s += cell(10, 325, ORANGE, { marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], shape: [1, 5], shapeColor: ORANGE }, '', '', 'Đồng vị: chữ F', 'Corresponding: F', '#c2410c');
-    s += cell(514, 70, GREEN, { marks: [{ k: 1, color: GREEN, text: '1' }, { k: 5, color: GREEN, text: '5' }] }, 'a // b ⇒ ∠1 = ∠5', '#14532d', 'Tính chất', 'Property', '#14532d');
-    s += cell(514, 325, '#b45309', { marks: [{ k: 3, color: '#b45309', text: '3' }, { k: 5, color: '#b45309', text: '5' }] }, '∠3 = ∠5 ⇒ a // b', '#78350f', 'Dấu hiệu', 'Test', '#78350f');
-    s += T(380, 500, 'Tính chất và dấu hiệu:', 'Property and test:', { size: 17, weight: 800, fill: INK }) + T(380, 546, 'hai chiều ngược nhau', 'opposite directions', { size: 17, weight: 800, fill: INK });
+    s += T(200, 26, 'ĐƯỜNG c CẮT a VÀ b: 8 GÓC', 'LINE c CUTS a AND b: 8 ANGLES', { size: 18, weight: 800, fill: '#4c1d95' });
+    s += '<path d="M101,274 V292 M299,274 V292 M101,506 V524 M299,506 V524" stroke="#94a3b8" stroke-width="3" fill="none"/>';
+    s += '<rect x="52" y="292" width="296" height="214" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>';
+    s += '<g transform="translate(60,296)">' + tf({ W: 280, H: 206, CX: 140, CY: 106, G: 92, gamma: G62, nums: true, nr: 44, laX: 125, lbX: 125, lcR: 57 }) + '</g>';
+    s += cell(8, 58, BLUE, { marks: [{ k: 3, color: BLUE, text: '3' }, { k: 5, color: BLUE, text: '5' }], shape: [3, 5], shapeColor: BLUE }, '', 'So le trong: Z', 'Alt. interior: Z', '#1d4ed8');
+    s += cell(206, 58, ORANGE, { marks: [{ k: 1, color: ORANGE, text: '1' }, { k: 5, color: ORANGE, text: '5' }], shape: [1, 5], shapeColor: ORANGE }, '', 'Đồng vị: F', 'Corresponding: F', '#c2410c');
+    s += cell(8, 524, GREEN, { marks: [{ k: 1, color: GREEN, text: '1' }, { k: 5, color: GREEN, text: '5' }] }, 'a // b ⇒ ∠1 = ∠5', 'Tính chất', 'Property', '#14532d');
+    s += cell(206, 524, '#b45309', { marks: [{ k: 3, color: '#b45309', text: '3' }, { k: 5, color: '#b45309', text: '5' }] }, '∠3 = ∠5 ⇒ a // b', 'Dấu hiệu', 'Test', '#78350f');
+    s += T(200, 764, 'Tính chất và dấu hiệu: ngược chiều', 'Property and test: opposite ways', { size: 18, weight: 800, fill: INK });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 'm7-parallel',
-    version: 5,
+    version: 6,
     minutes: 40,
     summary: { vi: 'Làm sao biết hai thanh đã song song mà không cần kéo dài mãi? Con sẽ trượt một góc xuống và nhìn thấy "góc so le trong" là gì.', en: 'How can you tell two bars are parallel without extending them forever? You will slide an angle down and see what "alternate interior angles" really are.' },
 
@@ -252,9 +266,9 @@
         figure: { svg: figHook, alt: { vi: 'Hai thanh a và b gần như nằm ngang, thanh c cắt ngang cả hai. Hai góc ở cùng vị trí (phía trên bên phải của hai chỗ cắt) được đánh dấu bằng dấu hỏi.', en: 'Bars a and b are almost horizontal and bar c crosses both. The two angles in the same position (upper right of each crossing) are marked with question marks.' } },
         prompt: { vi: 'Làm sao biết a và b có song song không mà không cần kéo dài chúng?', en: 'How can you tell whether a and b are parallel without extending them?' },
         options: [
-          { text: { vi: 'Nhìn thật kĩ từ xa, nếu thấy song song thì là song song.', en: 'Look carefully from far away: if they look parallel, they are parallel.' } },
-          { text: { vi: 'Đo hai góc ở cùng vị trí tại hai chỗ c cắt, nếu bằng nhau thì song song.', en: 'Measure the two angles in the same position at the two crossings; if they are equal, the bars are parallel.' } },
-          { text: { vi: 'Đo chiều dài hai thanh, nếu dài bằng nhau thì song song.', en: 'Measure the length of the two bars; if they are equally long, they are parallel.' } }
+          { text: { vi: 'Nhìn thật kĩ từ xa để xem hai thanh gỗ có song song không.', en: 'Look closely from far away to see if the bars look parallel.' } },
+          { text: { vi: 'Đo hai góc ở cùng vị trí nơi c cắt xem có bằng nhau không.', en: 'Measure the matching angles where c crosses to see if they are equal.' } },
+          { text: { vi: 'Đo chiều dài hai thanh gỗ xem chúng có dài bằng nhau không.', en: 'Measure both wooden bars to see whether they have equal length.' } }
         ],
         answer: 1,
         reveal: { vi: 'Hai góc ở cùng vị trí như thế gọi là **góc đồng vị**. Nếu chúng bằng nhau thì a // b, và ngược lại, nếu a // b thì chúng bằng nhau. Mắt nhìn thì không đủ tin cậy, vì lệch 1° là mắt không thấy. Còn độ dài thì chẳng liên quan, vì hai thanh dài bằng nhau vẫn có thể chéo nhau. Hôm nay con sẽ **trượt** một góc xuống để tự thấy vì sao.', en: 'Two angles in the same position like that are called **corresponding angles**. If they are equal then a // b, and the other way round: if a // b then they are equal. The eye is not reliable (a 1° error is invisible), and length is irrelevant: two equally long bars can still be slanted. Today you will **slide** an angle down to see why.' }
@@ -299,11 +313,11 @@
             caption: { vi: 'Hai góc đồng vị thực ra là cùng một góc, chỉ bị trượt đi.', en: 'Corresponding angles are the same angle, just slid along.' } },
           { type: 'callout', kind: 'model', text: { vi: 'Hình "trượt" là cách nhìn trực quan, chưa phải toàn bộ chứng minh. Sách giáo khoa chứng minh chặt chẽ hơn từ tiên đề Euclid. Hình trượt giúp con thấy **vì sao** nó đúng và nhớ lâu.', en: 'The "slide" picture is an intuition, not the whole proof. Textbooks prove this more formally from the parallel postulate. The slide helps you see **why** it is true and remember it.' } },
           { type: 'check', question: { id: 'c-corr', type: 'mcq',
-            prompt: { vi: 'Biết a // b và ∠1 = 65°. Góc ∠5 (đồng vị với ∠1) bằng bao nhiêu?', en: 'We know a // b and ∠1 = 65°. How big is ∠5 (corresponding to ∠1)?' },
+            prompt: { vi: 'Biết a // b và ∠1 = 58°. Góc ∠5 (đồng vị với ∠1) bằng bao nhiêu?', en: 'We know a // b and ∠1 = 58°. How big is ∠5 (corresponding to ∠1)?' },
             options: [
-              { text: { vi: '65°', en: '65°' }, correct: true, feedback: { vi: 'Vì a // b nên cụm góc ở P trượt xuống là khít với các góc ở Q, tức là góc đồng vị bằng nhau.', en: 'a // b, so the cluster at P slides down and fits at Q: corresponding angles are equal.' } },
-              { text: { vi: '115°', en: '115°' }, feedback: { vi: '115° = 180° − 65° là góc kề bù với ∠1 (tức ∠2 ở P hoặc ∠6 ở Q), không phải góc đồng vị.', en: '115° = 180° − 65° is the supplementary neighbour of ∠1 (∠2 at P, or ∠6 at Q), not the corresponding angle.' } },
-              { text: { vi: '25°', en: '25°' }, feedback: { vi: 'Con lấy 90° trừ 65°. Hình này không có góc vuông nào, nên không có lí do gì để lấy 90° trừ đi.', en: 'That is 90° − 65°. There is no right angle in this figure, so 90° has no role here.' } }
+              { text: { vi: '58°', en: '58°' }, correct: true, feedback: { vi: 'Vì a // b nên cụm góc ở P trượt xuống là khít với các góc ở Q, tức là góc đồng vị bằng nhau.', en: 'a // b, so the cluster at P slides down and fits at Q: corresponding angles are equal.' } },
+              { text: { vi: '122°', en: '122°' }, feedback: { vi: '122° = 180° − 58° là góc kề bù với ∠1, không phải góc đồng vị.', en: '122° = 180° − 58° is the supplementary neighbour of ∠1, not the corresponding angle.' } },
+              { text: { vi: '32°', en: '32°' }, feedback: { vi: 'Con lấy 90° trừ 58°. Hình này không có góc vuông nào, nên không có lí do gì để lấy 90° trừ đi.', en: 'That is 90° − 58°. There is no right angle in this figure, so 90° has no role here.' } }
             ],
             explain: { vi: 'Song song → trượt khít → đồng vị bằng nhau.', en: 'Parallel → the slide fits → corresponding angles are equal.' } } },
           { type: 'chain', title: { vi: 'Từ đồng vị suy ra so le trong (dùng bài trước)', en: 'From corresponding to alternate interior (using the last lesson)' }, items: [
@@ -334,9 +348,9 @@
           { type: 'check', question: { id: 'c-sign', type: 'mcq',
             prompt: { vi: 'Thợ đo được hai góc so le trong ∠3 = 70° và ∠5 = 70° (dụng cụ chính xác). Kết luận nào đúng?', en: 'A builder measures the alternate interior angles ∠3 = 70° and ∠5 = 70° (with an accurate tool). Which conclusion is correct?' },
             options: [
-              { text: { vi: 'a // b, theo dấu hiệu nhận biết hai đường thẳng song song.', en: 'a // b, by the test for parallel lines.' }, correct: true, feedback: { vi: 'Một cặp so le trong bằng nhau đủ để kết luận a // b, không cần kéo dài.', en: 'One equal pair of alternate interior angles is enough to conclude a // b, with no extending needed.' } },
-              { text: { vi: 'Chưa kết luận được, phải kéo dài a và b thật xa xem có cắt nhau không.', en: 'No conclusion yet: we must extend a and b far away to see whether they meet.' }, feedback: { vi: 'Không cần. Chính dấu hiệu góc cho ta biết trước kết quả của việc kéo dài vô tận.', en: 'Not needed. The angle test tells us in advance what endless extending would show.' } },
-              { text: { vi: 'Chỉ biết hai góc bằng nhau, không suy ra gì về a và b.', en: 'We only know two angles are equal; nothing follows about a and b.' }, feedback: { vi: 'Đây chính là điều dấu hiệu cho phép: góc so le trong bằng nhau thì hai đường song song.', en: 'That is exactly what the test allows: equal alternate interior angles mean parallel lines.' } }
+              { text: { vi: 'a // b, theo dấu hiệu nhận biết hai đường thẳng song song.', en: 'a // b, by the test for recognising two parallel lines.' }, correct: true, feedback: { vi: 'Một cặp so le trong bằng nhau đủ để kết luận a // b, không cần kéo dài.', en: 'One equal pair of alternate interior angles is enough to conclude a // b, with no extending needed.' } },
+              { text: { vi: 'Chưa kết luận được, phải kéo dài a, b xem có cắt nhau không.', en: 'No conclusion yet: extend a and b to see whether they meet.' }, feedback: { vi: 'Không cần. Chính dấu hiệu góc cho ta biết trước kết quả của việc kéo dài vô tận.', en: 'Not needed. The angle test tells us in advance what endless extending would show.' } },
+              { text: { vi: 'Chỉ biết hai góc bằng nhau, không suy ra gì về a và b.', en: 'We only know two angles are equal, nothing about a and b.' }, feedback: { vi: 'Đây chính là điều dấu hiệu cho phép: góc so le trong bằng nhau thì hai đường song song.', en: 'That is exactly what the test allows: equal alternate interior angles mean parallel lines.' } }
             ],
             explain: { vi: 'Dấu hiệu đi từ góc bằng nhau ra song song. Tính chất đi từ song song ra góc bằng nhau. Hai chiều này khác nhau.', en: 'The test: equal angles ⇒ parallel. The property: parallel ⇒ equal angles. Two different directions.' } } }
         ]
@@ -373,9 +387,9 @@
             figure: { svg: figRecogZ, alt: { vi: 'Hình bị xoay 90° và có thêm một đường nét đứt nhiễu. Hai góc x và y được tô xanh nằm giữa hai đường song song, ở hai phía khác nhau của đường cắt.', en: 'A figure turned 90° with a distracting dashed line. Angles x and y, shaded blue, lie between the two parallel lines on opposite sides of the cutting line.' } },
             prompt: { vi: 'Hai góc x và y trong hình (đã bị xoay, có thêm đường nét đứt không liên quan) là cặp góc nào?', en: 'Which kind of pair are angles x and y in this figure (turned, with an unrelated dashed line)?' },
             options: [
-              { text: { vi: 'So le trong', en: 'Alternate interior' }, correct: true, feedback: { vi: 'Cả hai nằm giữa hai đường và ở hai phía khác nhau của đường cắt, đó là chữ Z bị xoay. Đường nét đứt không tham gia nên con bỏ qua.', en: 'Both lie between the two lines and on opposite sides of the cutting line: a Z (turned). The dashed line takes no part, so ignore it.' } },
-              { text: { vi: 'Đồng vị', en: 'Corresponding' }, feedback: { vi: 'Góc đồng vị phải cùng phía của đường cắt và cùng vị trí (một góc nằm trong, một góc nằm ngoài). Ở đây cả hai đều nằm giữa hai đường.', en: 'Corresponding angles are on the same side of the cutting line, one inside and one outside. Here both are between the two lines.' } },
-              { text: { vi: 'Trong cùng phía', en: 'Co-interior' }, feedback: { vi: 'Trong cùng phía thì hai góc ở **cùng** một phía của đường cắt. Hai góc này ở hai phía khác nhau.', en: 'Co-interior angles are on the SAME side of the cutting line. These two are on opposite sides.' } }
+              { text: { vi: 'So le trong', en: 'Alternate pair' }, correct: true, feedback: { vi: 'Cả hai nằm giữa hai đường và ở hai phía khác nhau của đường cắt, đó là chữ Z bị xoay. Đường nét đứt không tham gia nên con bỏ qua.', en: 'Both lie between the two lines and on opposite sides of the cutting line: a Z (turned). The dashed line takes no part, so ignore it.' } },
+              { text: { vi: 'Đồng vị', en: 'Corresponding pair' }, feedback: { vi: 'Góc đồng vị phải cùng phía của đường cắt và cùng vị trí (một góc nằm trong, một góc nằm ngoài). Ở đây cả hai đều nằm giữa hai đường.', en: 'Corresponding angles are on the same side of the cutting line, one inside and one outside. Here both are between the two lines.' } },
+              { text: { vi: 'Trong cùng phía', en: 'Co-interior pair' }, feedback: { vi: 'Trong cùng phía thì hai góc ở **cùng** một phía của đường cắt. Hai góc này ở hai phía khác nhau.', en: 'Co-interior angles are on the SAME side of the cutting line. These two are on opposite sides.' } }
             ],
             explain: { vi: 'Con hỏi lần lượt hai điều. Hai góc có nằm giữa hai đường không (trong)? Có ở hai phía khác nhau của đường cắt không (so le)? Xoay hình thì câu trả lời vẫn vậy.', en: 'Ask in turn: between the two lines (interior)? On opposite sides of the cutting line (alternate)? Turning the figure does not change the answer.' } },
 
@@ -402,10 +416,10 @@
           { id: 'p-whatif5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Ban đầu a // b, nên ∠3 = ∠5 = 70°. Con xoay b thêm 5° quanh Q (a và c giữ nguyên). Điều nào đúng?', en: 'At first a // b, so ∠3 = ∠5 = 70°. You turn b by 5° about Q (a and c stay put). Which statement is right?' },
             options: [
-              { text: { vi: 'Mọi cặp so le trong và đồng vị lệch đúng 5°; chỉ cặp đối đỉnh tại Q còn bằng nhau.', en: 'All alternate and corresponding pairs now differ by exactly 5°; only vertical pairs at the same crossing (like ∠5 and ∠7) are still equal.' }, correct: true, feedback: { vi: 'Đúng. Các góc ở P không đổi, còn mọi góc ở Q đổi đúng 5°. Cặp ở hai chỗ cắt khác nhau thì lệch 5°. Hai góc đối đỉnh ở cùng Q thì vẫn bằng nhau.', en: 'Right. Angles at P do not change, while every angle at Q changes by exactly 5°, so pairs across the two crossings differ by 5°. Vertical angles at the same crossing Q stay equal.' } },
-              { text: { vi: 'Góc so le trong vẫn bằng nhau, chỉ các cặp góc đồng vị bị lệch 5°.', en: 'Alternate angles stay equal; only corresponding angles change.' }, feedback: { vi: 'Hai loại cặp này cùng phụ thuộc vào một điều kiện, đó là b có song song với a hay không. Nên chúng hoặc cùng bị lệch, hoặc cùng bằng nhau.', en: 'Both kinds of pairs depend on the same condition (whether b is parallel to a). They are either both equal or both off.' } },
-              { text: { vi: 'Cả so le trong và đồng vị vẫn bằng nhau, vì tổng các góc quanh Q vẫn là 360°.', en: 'Alternate and corresponding pairs stay equal because the angles around Q still total 360°.' }, feedback: { vi: 'Tổng 360° quanh một điểm luôn đúng, nhưng nó không nói gì về việc các góc ở P và Q có bằng nhau không.', en: 'The 360° total around a point is always true, but it says nothing about whether the angles at P and Q match.' } },
-              { text: { vi: 'Mọi cặp góc ở Q đều lệch nhau 5°, kể cả hai góc đối đỉnh, vì b đã xoay.', en: 'Every pair of angles at Q is now 5° apart, even the vertical angles.' }, feedback: { vi: 'Hai góc đối đỉnh luôn bằng nhau dù hai đường xoay thế nào (bài trước). Chỉ cặp góc ở hai chỗ cắt khác nhau mới lệch.', en: 'Vertical angles are always equal however the lines turn (previous lesson). Only pairs across different crossings differ.' } }
+              { text: { vi: 'Mọi cặp so le trong và đồng vị lệch đúng 5°; cặp đối đỉnh tại Q vẫn bằng nhau.', en: 'Alternate and corresponding pairs differ by exactly 5°; vertical pairs at Q stay equal.' }, correct: true, feedback: { vi: 'Đúng. Các góc ở P không đổi, còn mọi góc ở Q đổi đúng 5°. Cặp ở hai chỗ cắt khác nhau thì lệch 5°. Hai góc đối đỉnh ở cùng Q thì vẫn bằng nhau.', en: 'Right. Angles at P do not change, while every angle at Q changes by exactly 5°, so pairs across the two crossings differ by 5°. Vertical angles at the same crossing Q stay equal.' } },
+              { text: { vi: 'Góc so le trong vẫn bằng nhau, chỉ các cặp góc đồng vị bị lệch 5°.', en: 'Alternate pairs stay equal while only the corresponding pairs differ by 5°.' }, feedback: { vi: 'Hai loại cặp này cùng phụ thuộc vào một điều kiện, đó là b có song song với a hay không. Nên chúng hoặc cùng bị lệch, hoặc cùng bằng nhau.', en: 'Both kinds of pairs depend on the same condition (whether b is parallel to a). They are either both equal or both off.' } },
+              { text: { vi: 'Cả so le trong và đồng vị vẫn bằng nhau, vì tổng các góc quanh Q vẫn là 360°.', en: 'Both pair types stay equal because the angles around Q still total 360°.' }, feedback: { vi: 'Tổng 360° quanh một điểm luôn đúng, nhưng nó không nói gì về việc các góc ở P và Q có bằng nhau không.', en: 'The 360° total around a point is always true, but it says nothing about whether the angles at P and Q match.' } },
+              { text: { vi: 'Mọi cặp góc ở Q đều lệch nhau 5°, kể cả hai góc đối đỉnh, vì b đã xoay.', en: 'Every angle pair at Q differs by 5°, even the vertical angles, since b turned.' }, feedback: { vi: 'Hai góc đối đỉnh luôn bằng nhau dù hai đường xoay thế nào (bài trước). Chỉ cặp góc ở hai chỗ cắt khác nhau mới lệch.', en: 'Vertical angles are always equal however the lines turn (previous lesson). Only pairs across different crossings differ.' } }
             ],
             explain: { vi: 'Nếu xoay b thêm một góc t thì mọi cặp so le trong và đồng vị đều lệch đúng t, và a, b không còn song song.', en: 'Turn b by an angle t and every alternate/corresponding pair differs by exactly t, and a and b are no longer parallel.' } },
 
@@ -452,9 +466,9 @@
           { id: 'a-rail', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Thợ đặt hai thanh ray a, b và dùng dụng cụ chính xác đo hai góc đồng vị với thanh tà vẹt c và được 88° và 90°. Kết luận đúng là gì?', en: 'A worker lays two rails a and b and uses an accurate tool to measure the corresponding angles with the sleeper c: 88° and 90°. What is the right conclusion?' },
             options: [
-              { text: { vi: 'Hai ray không song song (lệch 2°), kéo dài đủ xa sẽ cắt nhau, cần chỉnh lại.', en: 'The rails are not parallel (2° off); left like this and extended far enough they would meet, so they need adjusting.' }, correct: true, feedback: { vi: 'Đồng vị không bằng nhau nên a, b không song song. Lệch 2° thì mắt khó thấy nhưng tàu thì "thấy".', en: 'Corresponding angles are not equal, so a and b are not parallel. 2° is hard for the eye, but a train will notice.' } },
-              { text: { vi: 'Hai ray song song, vì 88° và 90° chỉ khác nhau một chút, đo thế là chính xác rồi.', en: 'The rails are parallel, because 88° and 90° differ only slightly, which is accurate enough.' }, feedback: { vi: '"Gần bằng" không phải "bằng". Dấu hiệu song song đòi hỏi hai góc bằng nhau. Chỉ cần lệch 1° là hai đường sẽ cắt nhau ở đâu đó.', en: '"Nearly equal" is not "equal". The test needs the angles equal; even 1° off and the lines meet somewhere.' } },
-              { text: { vi: 'Chưa kết luận được, phải đo thêm độ dài hai ray và khoảng cách giữa chúng.', en: 'Nothing can be said yet; we must also measure the rail lengths and the gap between them.' }, feedback: { vi: 'Độ dài không liên quan đến việc song song. Chỉ cần cặp góc đồng vị (hoặc so le trong).', en: 'Length is irrelevant to being parallel. One pair of corresponding (or alternate) angles is enough.' } }
+              { text: { vi: 'Hai ray không song song (lệch 2°), kéo dài đủ xa sẽ cắt nhau, cần chỉnh lại.', en: 'Not parallel (2° off); extended far enough they will meet, so adjust them.' }, correct: true, feedback: { vi: 'Đồng vị không bằng nhau nên a, b không song song. Lệch 2° thì mắt khó thấy nhưng tàu thì "thấy".', en: 'Corresponding angles are not equal, so a and b are not parallel. 2° is hard for the eye, but a train will notice.' } },
+              { text: { vi: 'Hai ray song song, vì 88° và 90° chỉ khác nhau một chút, đo thế là chính xác rồi.', en: 'Parallel, since 88° and 90° are very close and accurate enough in practice.' }, feedback: { vi: '"Gần bằng" không phải "bằng". Dấu hiệu song song đòi hỏi hai góc bằng nhau. Chỉ cần lệch 1° là hai đường sẽ cắt nhau ở đâu đó.', en: '"Nearly equal" is not "equal". The test needs the angles equal; even 1° off and the lines meet somewhere.' } },
+              { text: { vi: 'Chưa kết luận được, phải đo thêm độ dài hai ray và khoảng cách giữa chúng.', en: 'Not enough data; we must also measure both rail lengths and the gap width.' }, feedback: { vi: 'Độ dài không liên quan đến việc song song. Chỉ cần cặp góc đồng vị (hoặc so le trong).', en: 'Length is irrelevant to being parallel. One pair of corresponding (or alternate) angles is enough.' } }
             ],
             explain: { vi: 'Đo hai góc đồng vị rồi so: bằng nhau thì song song, lệch bao nhiêu thì hai đường lệch bấy nhiêu.', en: 'Measure two corresponding angles and compare: equal means parallel; the difference is how far off the lines are.' } },
 
@@ -463,8 +477,8 @@
             prompt: { vi: 'Kệ sách có hai thanh ngang a // b và một thanh chéo c. Góc ∠3 = 50°. Góc ∠5 (so le trong với ∠3) là bao nhiêu và vì sao?', en: 'A bookshelf has two parallel shelves a // b and a diagonal bar c. ∠3 = 50°. How big is ∠5 (alternate interior to ∠3) and why?' },
             options: [
               { text: { vi: '50°, vì a // b nên hai góc so le trong bằng nhau.', en: '50°, because a // b so alternate interior angles are equal.' }, correct: true, feedback: { vi: 'Đã biết a // b nên dùng tính chất: so le trong bằng nhau.', en: 'a // b is given, so use the property: alternate interior angles are equal.' } },
-              { text: { vi: '130°, vì a // b nên ∠3 và ∠5 phải bù nhau, cộng thành 180°.', en: '130°, because a // b makes ∠3 and ∠5 supplementary, adding to 180°.' }, feedback: { vi: 'Hai góc bù nhau là trong cùng phía (∠3 với ∠6). ∠3 và ∠5 là so le trong nên bằng nhau.', en: 'The supplementary pair is the co-interior one (∠3 with ∠6). ∠3 and ∠5 are alternate interior, so equal.' } },
-              { text: { vi: 'Không tính được, vì chưa biết độ dài thanh chéo c và khoảng cách a, b.', en: 'It cannot be found without the length of the diagonal bar c and the gap between a and b.' }, feedback: { vi: 'Số đo góc không phụ thuộc độ dài cạnh. Chỉ cần a // b và ∠3.', en: 'An angle does not depend on the length of its sides. a // b and ∠3 are enough.' } }
+              { text: { vi: '130°, vì a // b nên ∠3 và ∠5 cộng thành 180°.', en: '130°, because a // b makes ∠3 and ∠5 add up to 180°.' }, feedback: { vi: 'Hai góc bù nhau là trong cùng phía (∠3 với ∠6). ∠3 và ∠5 là so le trong nên bằng nhau.', en: 'The supplementary pair is the co-interior one (∠3 with ∠6). ∠3 and ∠5 are alternate interior, so equal.' } },
+              { text: { vi: 'Không tính được, vì chưa biết độ dài thanh chéo c.', en: 'It cannot be found without the length of the diagonal bar c.' }, feedback: { vi: 'Số đo góc không phụ thuộc độ dài cạnh. Chỉ cần a // b và ∠3.', en: 'An angle does not depend on the length of its sides. a // b and ∠3 are enough.' } }
             ],
             explain: { vi: 'Khi đã biết song song, ta dùng tính chất so le trong bằng nhau, rồi dùng kề bù và đối đỉnh để tìm các góc còn lại.', en: 'Knowing parallel, use the property: alternate interior angles are equal, then use supplementary and vertical angles for the rest.' } },
 
@@ -517,39 +531,32 @@
     "vi": "Hai đường song song a, b bị cát tuyến c cắt 70 độ, đường b phẩy lệch 5 độ.",
     "en": "Parallel lines a and b cut by transversal c at 70 degrees, with dashed line tilted by 5 degrees."
    }
-  },
-  "a-rail": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><line x1=\"34\" y1=\"74\" x2=\"366\" y2=\"74\" stroke=\"#475569\" stroke-width=\"7\"/><line x1=\"34\" y1=\"152\" x2=\"366\" y2=\"152\" stroke=\"#475569\" stroke-width=\"7\"/><line x1=\"130\" y1=\"202\" x2=\"262\" y2=\"24\" stroke=\"#92400e\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M224,74 L248,74 A24,24 0 0 0 238.1,54.6 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M166,152 L190,152 A24,24 0 0 0 180.1,132.6 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"264\" y=\"60\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">=</text><text x=\"206\" y=\"138\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\">=</text><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"36\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Ray a</text><text class=\"en\" x=\"78\" y=\"55\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Rail a</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"180\" text-anchor=\"middle\" font-size=\"18\" fill=\"#475569\">Ray b</text><text class=\"en\" x=\"78\" y=\"199\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Rail b</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"314\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Tà vẹt</text><text class=\"en\" x=\"314\" y=\"133\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Sleeper</text></g></svg>",
-   "alt": {
-    "vi": "Hai thanh ray tàu song song có thanh tà vẹt cắt chéo tạo góc đồng vị bằng nhau.",
-    "en": "Parallel train rails a and b crossed by a wooden sleeper with equal corresponding angles."
-   }
   }
  },
  "cards": {
   "name-alt": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"34\" y1=\"68\" x2=\"366\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"156\" x2=\"366\" y2=\"156\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"204\" x2=\"268\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polyline points=\"72,68 228,68 152,156 322,156\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M228,68 L202,68 A26,26 0 0 0 211.3,87.9 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M152,156 L178,156 A26,26 0 0 0 168.7,136.1 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Chữ Z</text><text class=\"en\" x=\"310\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Z shape</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">So le trong</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">Alt. interior</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#eff6ff\"/><line x1=\"34\" y1=\"68\" x2=\"366\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"156\" x2=\"366\" y2=\"156\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"204\" x2=\"268\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polyline points=\"72,68 228,68 152,156 322,156\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M228,68 L202,68 A26,26 0 0 0 211.3,87.9 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><path d=\"M152,156 L178,156 A26,26 0 0 0 168.7,136.1 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"310\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Chữ Z</text><text class=\"en\" x=\"310\" y=\"61\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">Z shape</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">So le trong</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">Alt. interior</text></g></svg>",
    "alt": {
     "vi": "Hai đường thẳng bị cát tuyến cắt, tô đậm chữ Z xanh dương nối hai góc so le trong.",
     "en": "Two lines cut by a transversal with a bold blue Z highlighting alternate interior angles."
    }
   },
   "name-corr": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><line x1=\"34\" y1=\"68\" x2=\"366\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"156\" x2=\"366\" y2=\"156\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"204\" x2=\"268\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><path d=\"M126,186 L254,36 M228,68 L342,68 M152,156 L342,156\" fill=\"none\" stroke=\"#059669\" stroke-width=\"5\"/><path d=\"M228,68 L254,68 A26,26 0 0 0 244.7,48.1 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M152,156 L178,156 A26,26 0 0 0 168.7,136.1 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"42\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Chữ F</text><text class=\"en\" x=\"86\" y=\"61\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">F shape</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Đồng vị</text><text class=\"en\" x=\"298\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2563eb\">Corresponding</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0fdf4\"/><line x1=\"34\" y1=\"68\" x2=\"366\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"34\" y1=\"156\" x2=\"366\" y2=\"156\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"204\" x2=\"268\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><path d=\"M126,186 L254,36 M228,68 L342,68 M152,156 L342,156\" fill=\"none\" stroke=\"#059669\" stroke-width=\"5\"/><path d=\"M228,68 L254,68 A26,26 0 0 0 244.7,48.1 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M152,156 L178,156 A26,26 0 0 0 168.7,136.1 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"40\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Chữ F</text><text class=\"en\" x=\"86\" y=\"61\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">F shape</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"298\" y=\"182\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">Đồng vị</text><text class=\"en\" x=\"298\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2563eb\">Corresponding</text></g></svg>",
    "alt": {
     "vi": "Hai đường thẳng bị cát tuyến cắt, tô đậm chữ F xanh lá chỉ hai góc đồng vị.",
     "en": "Two lines cut by a transversal with a bold green F highlighting corresponding angles."
    }
   },
   "property": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"18\" y=\"42\" width=\"128\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"38\" y1=\"78\" x2=\"126\" y2=\"78\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"38\" y1=\"102\" x2=\"126\" y2=\"102\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"82\" y=\"146\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">a // b</text><line x1=\"152\" y1=\"108\" x2=\"193\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"202,108 193,112.1 193,104\" fill=\"#ea580c\"/><rect x=\"208\" y=\"42\" width=\"174\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">So le trong =</text><text class=\"en\" x=\"295\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Alt. interior =</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Đồng vị =</text><text class=\"en\" x=\"295\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Corresponding =</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><rect x=\"18\" y=\"42\" width=\"128\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"38\" y1=\"78\" x2=\"126\" y2=\"78\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"38\" y1=\"102\" x2=\"126\" y2=\"102\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"82\" y=\"146\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">a // b</text><line x1=\"152\" y1=\"108\" x2=\"193\" y2=\"108\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"202,108 193,112.1 193,104\" fill=\"#ea580c\"/><rect x=\"208\" y=\"42\" width=\"174\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">So le trong =</text><text class=\"en\" x=\"295\" y=\"95\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Alt. interior =</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Đồng vị =</text><text class=\"en\" x=\"295\" y=\"153\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Corresponding =</text></g></svg>",
    "alt": {
     "vi": "Sơ đồ a // b suy ra các cặp góc so le trong và đồng vị bằng nhau.",
     "en": "Diagram from a // b implying equal alternate interior and corresponding angles."
    }
   },
   "test": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><rect x=\"16\" y=\"42\" width=\"184\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">1 cặp so le =</text><text class=\"en\" x=\"108\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">1 alt. pair =</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">hoặc đồng vị =</text><text class=\"en\" x=\"108\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#ea580c\">or corr. pair =</text></g><line x1=\"206\" y1=\"108\" x2=\"241\" y2=\"108\" stroke=\"#059669\" stroke-width=\"3.5\"/><polygon points=\"250,108 241,112.1 241,104\" fill=\"#059669\"/><rect x=\"256\" y=\"42\" width=\"128\" height=\"134\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"320\" y=\"100\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">a // b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"320\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Song song</text><text class=\"en\" x=\"320\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" fill=\"#059669\">Parallel</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff7ed\"/><rect x=\"16\" y=\"42\" width=\"184\" height=\"134\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"74\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">1 cặp so le =</text><text class=\"en\" x=\"108\" y=\"95\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">1 alt. pair =</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"132\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">hoặc đồng vị =</text><text class=\"en\" x=\"108\" y=\"153\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ea580c\">or corr. pair =</text></g><line x1=\"206\" y1=\"108\" x2=\"241\" y2=\"108\" stroke=\"#059669\" stroke-width=\"3.5\"/><polygon points=\"250,108 241,112.1 241,104\" fill=\"#059669\"/><rect x=\"256\" y=\"42\" width=\"128\" height=\"134\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"320\" y=\"100\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">a // b</text><g class=\"bi-svg\"><text class=\"vi\" x=\"320\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Song song</text><text class=\"en\" x=\"320\" y=\"155\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Parallel</text></g></svg>",
    "alt": {
     "vi": "Dấu hiệu nhận biết: một cặp so le trong hoặc đồng vị bằng nhau suy ra a // b.",
     "en": "Parallel test diagram: one equal alternate or corresponding pair implies a // b."
@@ -601,7 +608,7 @@
        "vi": "Giữa a, b, hai phía c",
        "en": "Between a, b on opposite sides of c"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"36,30 132,30 68,96 164,96\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M132,30 L112,30 A20,20 0 0 0 118.4,44.6 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M68,96 L88,96 A20,20 0 0 0 81.6,81.4 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">M</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><polyline points=\"36,30 132,30 68,96 164,96\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M132,30 L112,30 A20,20 0 0 0 118.4,44.6 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M68,96 L88,96 A20,20 0 0 0 81.6,81.4 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">M</text></svg>",
       "alt": {
        "vi": "Hình chữ Z tô sáng hai góc bên trong đối phía.",
        "en": "Z shape highlighting two alternate interior angles."
@@ -617,7 +624,7 @@
        "vi": "Cùng vị trí trên phải",
        "en": "Both top-right at the two intersections"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M52,110 L124,16 M100,46 L172,46 M68,92 L172,92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,46 L118,46 A18,18 0 0 0 110.3,31.3 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M68,92 L86,92 A18,18 0 0 0 78.3,77.3 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">N</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M55.5,110 L120.9,16 M100,46 L172,46 M68,92 L172,92\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,46 L118,46 A18,18 0 0 0 110.3,31.3 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M68,92 L86,92 A18,18 0 0 0 78.3,77.3 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"118\" y=\"130\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">N</text></svg>",
       "alt": {
        "vi": "Hình chữ F đánh dấu hai góc cùng ở vị trí trên phải.",
        "en": "F shape marking two angles in the top-right position."
@@ -633,7 +640,7 @@
        "vi": "Chung đỉnh P, đối diện nhau",
        "en": "Opposite angles sharing vertex P"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"32\" y1=\"32\" x2=\"168\" y2=\"100\" stroke=\"#64748b\" stroke-width=\"3.5\"/><line x1=\"32\" y1=\"100\" x2=\"168\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,66 L80.4,56 A22,22 0 0 0 80.4,76 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,66 L119.6,76 A22,22 0 0 0 119.6,56 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">P</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"32\" y1=\"32\" x2=\"168\" y2=\"100\" stroke=\"#64748b\" stroke-width=\"3.5\"/><line x1=\"32\" y1=\"100\" x2=\"168\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,66 L80.4,56 A22,22 0 0 0 80.4,76 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,66 L119.6,76 A22,22 0 0 0 119.6,56 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"46\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">P</text></svg>",
       "alt": {
        "vi": "Hai đường thẳng cắt tại P đánh dấu cặp góc đối đỉnh.",
        "en": "Two lines intersecting at P with vertical angles marked."
@@ -649,7 +656,7 @@
        "vi": "Chung đỉnh Q, thành đường thẳng",
        "en": "Adjacent angles at Q forming a line"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"22\" y1=\"94\" x2=\"178\" y2=\"94\" stroke=\"#64748b\" stroke-width=\"3.5\"/><line x1=\"100\" y1=\"94\" x2=\"148\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,94 L126,94 A26,26 0 0 0 116,73.5 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,94 L116,73.5 A26,26 0 0 0 74,94 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Q</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"22\" y1=\"94\" x2=\"178\" y2=\"94\" stroke=\"#64748b\" stroke-width=\"3.5\"/><line x1=\"100\" y1=\"94\" x2=\"148\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"3.5\"/><path d=\"M100,94 L126,94 A26,26 0 0 0 116,73.5 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M100,94 L116,73.5 A26,26 0 0 0 74,94 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"100\" y=\"126\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">Q</text></svg>",
       "alt": {
        "vi": "Giao điểm Q có hai góc kề bù tạo thành đường thẳng.",
        "en": "Intersection Q showing two supplementary angles along a straight line."
@@ -684,7 +691,7 @@
        "vi": "Đặt thước c cắt a, b",
        "en": "Place straight edge c across both a and b"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"22\" y1=\"46\" x2=\"178\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"22\" y1=\"98\" x2=\"178\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"72\" y1=\"126\" x2=\"132\" y2=\"16\" stroke=\"#64748b\" stroke-width=\"4\"/><text x=\"34\" y=\"38\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">a</text><text x=\"34\" y=\"90\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">b</text><text x=\"144\" y=\"28\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">c</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"22\" y1=\"46\" x2=\"178\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"22\" y1=\"98\" x2=\"178\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"5\"/><line x1=\"72\" y1=\"126\" x2=\"132\" y2=\"16\" stroke=\"#64748b\" stroke-width=\"4\"/><text x=\"34\" y=\"36\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">a</text><text x=\"34\" y=\"88\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">b</text><text x=\"150\" y=\"30\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">c</text></svg>",
       "alt": {
        "vi": "Hai thanh gỗ a, b và thước thẳng c đặt cắt ngang qua cả hai.",
        "en": "Two wooden bars a and b crossed by straightedge c."
@@ -706,7 +713,7 @@
        "vi": "Đo hai góc bằng thước đo",
        "en": "Measure both angles with a protractor"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,104 A60,60 0 0 1 160,104 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"104\" x2=\"146\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"100\" y=\"92\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">°</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M40,104 A60,60 0 0 1 160,104 Z\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"104\" x2=\"146\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"82\" y=\"96\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">?°</text></svg>",
       "alt": {
        "vi": "Thước đo góc đặt vào góc để đo số đo chính xác.",
        "en": "Protractor placed over an angle to measure it accurately."
@@ -714,13 +721,13 @@
      },
      {
       "text": {
-       "vi": "Góc bằng nhau suy a//b",
+       "vi": "Góc bằng nhau thì a // b",
        "en": "If both angles match, conclude a // b"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"52\" y=\"76\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">∠1 = ∠2</text><line x1=\"96\" y1=\"70\" x2=\"121\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"2.5\"/><polygon points=\"128,70 121,73.2 121,66.9\" fill=\"#475569\"/><text x=\"162\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a // b</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"100\" y=\"44\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">∠1 = ∠5</text><line x1=\"100\" y1=\"56\" x2=\"100\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"3.5\"/><polygon points=\"100,88 92,75 108,75\" fill=\"#64748b\"/><text x=\"100\" y=\"120\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">a // b</text></svg>",
       "alt": {
-       "vi": "Dấu bằng giữa hai góc suy ra a song song b.",
-       "en": "Equals sign between two angles implying a is parallel to b."
+       "vi": "Góc 1 bằng góc 5, mũi tên chỉ xuống: a song song b.",
+       "en": "Angle 1 equals angle 5, with an arrow down to: a is parallel to b."
       }
      }
     ],
@@ -736,36 +743,36 @@
   "type": "open",
   "kind": "find-error",
   "prompt": {
-   "vi": "Bình nhìn hình hai đường thẳng a, b bị đường c cắt và nói: \"Vì có cặp góc so le trong nên hai góc đó chắc chắn bằng nhau.\" Bình đúng hay sai? Giải thích.",
-   "en": "Binh looks at lines a and b cut by c and says: \"Since they are alternate interior angles, they must be equal.\" Is Binh right? Explain."
+   "vi": "An đo hai góc trong cùng phía ∠4 = 100° và ∠5 = 100° rồi nói: \"Hai góc bằng nhau nên a // b.\" An sai ở đâu?",
+   "en": "An measures the co-interior angles ∠4 = 100° and ∠5 = 100° and says: \"The angles are equal, so a // b.\" Where is An wrong?"
   },
   "points": [
    {
-    "vi": "Hai góc so le trong chỉ luôn bằng nhau khi hai đường thẳng a và b song song",
-    "en": "Alternate interior angles are equal only when lines a and b are parallel"
+    "vi": "Hai góc trong cùng phía phải có tổng 180° thì a // b.",
+    "en": "Co-interior angles must add up to 180° for a // b."
    },
    {
-    "vi": "Khi a và b không song song, vẫn có cặp góc so le trong nhưng số đo khác nhau",
-    "en": "Non-parallel lines still form alternate interior angles, yet their measures differ"
+    "vi": "100° + 100° = 200°, khác 180°.",
+    "en": "100° + 100° = 200°, not 180°."
    },
    {
-    "vi": "Bình sai vì nhầm tên vị trí góc với tính chất của hai đường thẳng song song",
-    "en": "Binh is wrong to confuse angle position names with the parallel lines property"
+    "vi": "∠6 = 180° − 100° = 80°, so le trong với ∠4 = 100° mà không bằng, nên a và b cắt nhau.",
+    "en": "∠6 = 180° − 100° = 80° is alternate to ∠4 = 100° but not equal, so a and b meet."
    }
   ],
   "model": {
-   "vi": "Bình sai. \"So le trong\" chỉ là tên vị trí của cặp góc khi hai đường thẳng bị cắt. Chúng chỉ bằng nhau khi biết a // b; nếu a và b không song song thì hai góc so le trong có thể là 65° và 78°.",
-   "en": "Binh is wrong. \"Alternate interior\" only names the angles' positions. They are equal only when a // b; if a and b are not parallel, those angles can measure 65° and 78°."
+   "vi": "An sai vì ∠4 và ∠5 là hai góc trong cùng phía: muốn a // b thì tổng phải là 180°. Ở đây 100° + 100° = 200°. Thử lại: ∠6 = 180° − 100° = 80°, so le trong với ∠4 = 100° mà không bằng, nên a và b cắt nhau.",
+   "en": "An is wrong: ∠4 and ∠5 are co-interior, so for a // b they must add up to 180°. Here 100° + 100° = 200°. Check: ∠6 = 180° − 100° = 80° is alternate to ∠4 = 100° but not equal, so a and b meet."
   },
   "explain": {
-   "vi": "Tên cặp góc (so le trong, đồng vị) luôn tồn tại khi có cát tuyến, nhưng bằng nhau thì chỉ đúng khi hai đường song song.",
-   "en": "Angle pair names always exist for any transversal, but equality holds only when the two lines are parallel."
+   "vi": "So le trong hay đồng vị thì xét hai góc có bằng nhau không. Trong cùng phía thì xét tổng có đủ 180° không.",
+   "en": "For alternate or corresponding angles, check whether they are equal. For co-interior angles, check whether they add up to 180°."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><line x1=\"36\" y1=\"68\" x2=\"364\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"36\" y1=\"154\" x2=\"364\" y2=\"154\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"146\" y1=\"204\" x2=\"254\" y2=\"18\" stroke=\"#2563eb\" stroke-width=\"3\"/><path d=\"M225,68 L201,68 A24,24 0 0 0 213,88.8 Z\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M175,154 L199,154 A24,24 0 0 0 187,133.2 Z\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"184\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">∠1</text><text x=\"218\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#ea580c\">∠2</text><text x=\"54\" y=\"56\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">a</text><text x=\"54\" y=\"142\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">b</text><text x=\"270\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">c</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 260\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"260\" rx=\"16\" fill=\"#f8fafc\"/><clipPath id=\"m7pown\"><rect width=\"400\" height=\"260\"/></clipPath><g clip-path=\"url(#m7pown)\"><path d=\"M210.6,72 L204.3,107.5 A36,36 0 0 0 246.6,72 Z\" fill=\"#0d9488\" fill-opacity=\"0.35\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"253\" y=\"128.6\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"#0d9488\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\">100°</text><path d=\"M189.4,192 L223.2,204.3 A36,36 0 0 0 195.7,156.5 Z\" fill=\"#0d9488\" fill-opacity=\"0.35\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"246.6\" y=\"165\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"800\" fill=\"#0d9488\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\">100°</text><line x1=\"-689.4\" y1=\"72\" x2=\"1110.6\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"-656.3\" y1=\"-115.8\" x2=\"1035.1\" y2=\"499.8\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"54.3\" y1=\"958.3\" x2=\"366.9\" y2=\"-814.3\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"75.6\" y=\"58\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#1e293b\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\">a</text><text x=\"327.8\" y=\"227.1\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#1e293b\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\">b</text><text x=\"237\" y=\"31.9\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#15803d\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\">c</text><circle cx=\"210.6\" cy=\"72\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"189.4\" cy=\"192\" r=\"6\" fill=\"#1e293b\"/><text x=\"194.6\" y=\"52\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1e293b\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\">P</text><text x=\"205.4\" y=\"224\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1e293b\" stroke=\"#fff\" stroke-width=\"4\" paint-order=\"stroke\" stroke-linejoin=\"round\">Q</text></g></svg>",
    "alt": {
-    "vi": "Hai đường thẳng a, b bị c cắt với hai góc so le trong góc 1, góc 2.",
-    "en": "Two lines a and b cut by transversal c with alternate interior angles labeled angle 1 and angle 2."
+    "vi": "Đường c cắt a tại P và b tại Q. Hai góc trong cùng phía ∠4 ở P và ∠5 ở Q đều ghi 100°.",
+    "en": "Line c cuts a at P and b at Q. The co-interior angles ∠4 at P and ∠5 at Q are both marked 100°."
    }
   }
  }

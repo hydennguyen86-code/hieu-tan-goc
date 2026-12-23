@@ -1,33 +1,64 @@
 /* Lesson: s3-landmarks — Di tích lịch sử, văn hoá và cảnh quan thiên nhiên (TNXH 3 · Bài 11) */
 (function () {
   var card = KL.svg.card;
-  var t = KL.svg.t;
+  var INK = '#0f172a';
+
+  /* Nhãn song ngữ: VI >= 22, EN 18, dòng EN cách dòng VI 26. */
+  function bi(x, y, vi, en, opt) {
+    opt = opt || {};
+    var fs = Math.max(22, opt.size || 22), gap = Math.max(26, Math.ceil(fs * 1.15));
+    var fill = opt.fill || INK, anc = opt.anchor || 'middle';
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="800" fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anc + '" font-size="18" font-weight="700" fill="' + fill + '">' + en + '</text></g>';
+  }
+
+  /* Cổng cổ hai tầng mái cong, rộng 120, cao 100, chân cổng ở (x, y). */
+  function gate(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' +
+      '<rect x="-46" y="-50" width="92" height="50" fill="#fcd9a0" stroke="#92400e" stroke-width="2"/>' +
+      '<path d="M-14,0 v-20 a14,14 0 0 1 28,0 v20 Z" fill="#7c2d12"/><path d="M-37,0 v-14 a7,7 0 0 1 14,0 v14 Z M23,0 v-14 a7,7 0 0 1 14,0 v14 Z" fill="#7c2d12"/>' +
+      '<path d="M-62,-54 Q-48,-52 -40,-66 H40 Q48,-52 62,-54 Q56,-46 46,-46 H-46 Q-56,-46 -62,-54 Z" fill="#b45309"/>' +
+      '<rect x="-24" y="-82" width="48" height="16" fill="#fcd9a0" stroke="#92400e" stroke-width="2"/>' +
+      '<path d="M-40,-86 Q-28,-84 -18,-99 H18 Q28,-84 40,-86 Q34,-78 26,-78 H-26 Q-34,-78 -40,-86 Z" fill="#b45309"/></g>';
+  }
+  /* Biển và ba đảo đá, rộng 150, mặt nước ở y. */
+  function bay(x, y, w) {
+    return '<path d="M' + (x - 62) + ',' + y + ' q-2,-34 14,-46 q14,-6 20,14 q8,14 4,32 Z" fill="#4d7c0f"/>' +
+      '<path d="M' + (x - 22) + ',' + y + ' q2,-52 22,-68 q18,-2 22,26 q8,18 4,42 Z" fill="#15803d"/>' +
+      '<path d="M' + (x + 32) + ',' + y + ' q-2,-26 10,-38 q14,-4 18,14 q4,12 2,24 Z" fill="#4d7c0f"/>' +
+      '<rect x="' + (x - w / 2) + '" y="' + (y - 2) + '" width="' + w + '" height="26" rx="6" fill="#0ea5e9"/>' +
+      '<path d="M' + (x - 50) + ',' + (y + 10) + ' q8,-6 16,0 q8,6 16,0 M' + (x + 14) + ',' + (y + 12) + ' q8,-6 16,0 q8,6 16,0" fill="none" stroke="#e0f2fe" stroke-width="2.5"/>';
+  }
+  /* Thùng rác có nắp, chân thùng ở (x, y). */
+  function bin(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><path d="M-26,-60 H26 L21,0 H-21 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/><rect x="-31" y="-72" width="62" height="12" rx="4" fill="#15803d"/><rect x="-9" y="-79" width="18" height="8" rx="3" fill="#15803d"/>' +
+      '<path d="M-11,-48 V-12 M0,-48 V-12 M11,-48 V-12" stroke="#dcfce7" stroke-width="3"/></g>';
+  }
+  /* Biển cấm vẽ: bút chì trong vòng tròn gạch chéo. */
+  function noDraw(x, y) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="32" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>' +
+      '<g transform="translate(' + x + ' ' + y + ') rotate(45)"><rect x="-5" y="-20" width="10" height="30" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/><path d="M-5,10 L5,10 L0,20 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/></g>' +
+      '<line x1="' + (x - 22) + '" y1="' + (y - 22) + '" x2="' + (x + 22) + '" y2="' + (y + 22) + '" stroke="#dc2626" stroke-width="5"/>';
+  }
 
   function figHook() {
     return card(
-      '<rect x="10" y="10" width="380" height="216" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
-      '<rect x="24" y="24" width="166" height="122" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-      '<polygon points="46,70 107,38 168,70" fill="#b45309"/>' +
-      '<rect x="60" y="70" width="16" height="54" fill="#92400e"/>' +
-      '<rect x="138" y="70" width="16" height="54" fill="#92400e"/>' +
-      '<rect x="86" y="84" width="42" height="40" rx="18" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<rect x="210" y="24" width="166" height="122" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-      '<polygon points="228,112 264,54 300,112" fill="#16a34a"/>' +
-      '<polygon points="282,112 324,46 362,112" fill="#15803d"/>' +
-      '<rect x="210" y="110" width="166" height="36" rx="6" fill="#0ea5e9"/>' +
-      t(107, 182, 'DI TÍCH CỔ', 'HERITAGE', { size: 22, weight: 800, fill: '#92400e', anchor: 'middle' }) +
-      t(293, 182, 'THIÊN NHIÊN', 'NATURE', { size: 22, weight: 800, fill: '#0369a1', anchor: 'middle' }),
-      236
+      '<rect x="10" y="10" width="380" height="230" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
+      '<rect x="24" y="24" width="166" height="130" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
+      gate(107, 144, 1.1) +
+      '<rect x="210" y="24" width="166" height="130" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+      bay(293, 124, 162) +
+      bi(107, 186, 'Cổng Văn Miếu', 'Temple gate', { fill: '#92400e' }) +
+      bi(293, 186, 'Vịnh Hạ Long', 'Ha Long Bay', { fill: '#0369a1' }),
+      250
     );
   }
 
   function figChainHeritage() {
     return card(
       '<rect x="14" y="12" width="372" height="156" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>' +
-      '<polygon points="54,76 124,38 194,76" fill="#b45309"/>' +
-      '<rect x="70" y="76" width="108" height="58" fill="#fde68a" stroke="#92400e" stroke-width="2"/>' +
-      '<rect x="110" y="96" width="28" height="38" fill="#92400e"/>' +
-      t(292, 92, 'DI TÍCH', 'HERITAGE', { size: 22, weight: 800, fill: '#92400e', anchor: 'middle' }),
+      gate(124, 150, 1.2) +
+      bi(292, 86, 'DI TÍCH', 'HERITAGE', { size: 24, fill: '#92400e' }),
       180
     );
   }
@@ -35,10 +66,8 @@
   function figChainNature() {
     return card(
       '<rect x="14" y="12" width="372" height="156" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-      '<polygon points="40,124 94,46 148,124" fill="#16a34a"/>' +
-      '<polygon points="108,124 158,58 206,124" fill="#15803d"/>' +
-      '<rect x="30" y="122" width="186" height="22" rx="6" fill="#0ea5e9"/>' +
-      t(300, 92, 'CẢNH ĐẸP', 'NATURE', { size: 22, weight: 800, fill: '#0369a1', anchor: 'middle' }),
+      bay(124, 118, 180) +
+      bi(300, 86, 'CẢNH ĐẸP', 'NATURE', { size: 24, fill: '#0369a1' }),
       180
     );
   }
@@ -46,64 +75,78 @@
   function figChainProtect() {
     return card(
       '<rect x="14" y="12" width="372" height="156" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>' +
-      '<rect x="60" y="54" width="56" height="78" rx="8" fill="#22c55e" stroke="#15803d" stroke-width="2"/>' +
-      '<rect x="54" y="42" width="68" height="14" rx="4" fill="#15803d"/>' +
-      '<circle cx="172" cy="92" r="28" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>' +
-      '<line x1="152" y1="72" x2="192" y2="112" stroke="#dc2626" stroke-width="4"/>' +
-      t(298, 92, 'GIỮ GÌN', 'PROTECT', { size: 22, weight: 800, fill: '#166534', anchor: 'middle' }),
+      bin(74, 134, 1.1) + noDraw(172, 92) +
+      bi(298, 86, 'GIỮ GÌN', 'PROTECT', { size: 24, fill: '#166534' }),
       180
     );
   }
 
   function figSummary() {
     return card(
-      '<rect x="10" y="10" width="380" height="236" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
-      '<rect x="22" y="24" width="110" height="142" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-      '<polygon points="47,74 77,44 107,74" fill="#b45309"/>' +
-      '<rect x="55" y="74" width="44" height="26" fill="#92400e"/>' +
-      t(77, 130, 'DI TÍCH', 'HERITAGE', { size: 22, weight: 800, fill: '#92400e', anchor: 'middle' }) +
-      '<rect x="145" y="24" width="110" height="142" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-      '<polygon points="166,94 200,48 234,94" fill="#16a34a"/>' +
-      t(200, 130, 'CẢNH ĐẸP', 'NATURE', { size: 22, weight: 800, fill: '#0369a1', anchor: 'middle' }) +
-      '<rect x="268" y="24" width="110" height="142" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
-      '<rect x="303" y="48" width="40" height="48" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="2"/>' +
-      t(323, 130, 'BẢO VỆ', 'PROTECT', { size: 22, weight: 800, fill: '#166534', anchor: 'middle' }) +
-      t(200, 204, 'TỰ HÀO VÀ GIỮ GÌN', 'PRIDE AND CARE', { size: 22, weight: 800, fill: '#0f172a', anchor: 'middle' }),
-      256
+      '<rect x="6" y="10" width="388" height="244" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
+      '<rect x="14" y="24" width="120" height="146" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
+      gate(74, 102, 0.7) +
+      bi(74, 130, 'Di tích', 'Heritage', { fill: '#92400e' }) +
+      '<rect x="140" y="24" width="120" height="146" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+      '<g transform="translate(200 84) scale(0.75)">' + bay(0, 0, 150) + '</g>' +
+      bi(200, 130, 'Cảnh đẹp', 'Nature', { fill: '#0369a1' }) +
+      '<rect x="266" y="24" width="120" height="146" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
+      bin(326, 100, 0.8) +
+      bi(326, 130, 'Bảo vệ', 'Protect', { fill: '#166534' }) +
+      bi(200, 206, 'TỰ HÀO VÀ GIỮ GÌN', 'PRIDE AND CARE', { fill: INK }),
+      264
     );
   }
 
+  /* Cột cờ trên đỉnh núi, hai dấu hỏi chỉ vào hai phần. Không ghi chữ để khỏi lộ đáp án. */
   function figConnectLandforms() {
     return card(
-      '<rect x="12" y="12" width="376" height="196" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-      '<polygon points="36,124 100,42 164,124" fill="#15803d"/>' +
-      '<polygon points="118,124 172,64 222,124" fill="#22c55e"/>' +
-      '<rect x="236" y="52" width="128" height="72" rx="10" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>' +
-      t(110, 160, 'NÚI CAO', 'MOUNTAIN', { size: 22, weight: 800, fill: '#166534', anchor: 'middle' }) +
-      t(300, 160, 'VỊNH BIỂN', 'SEA BAY', { size: 22, weight: 800, fill: '#0369a1', anchor: 'middle' }),
-      220
+      '<rect x="12" y="12" width="376" height="216" rx="14" fill="#e0f2fe"/>' +
+      '<path d="M12,200 L80,140 L130,176 L186,112 H222 L282,170 L330,146 L388,196 V214 Q388,228 374,228 H26 Q12,228 12,214 Z" fill="#15803d"/>' +
+      '<path d="M186,112 H222 L236,126 L218,138 L204,126 L190,140 L172,128 Z" fill="#4d7c0f"/>' +
+      '<path d="M188,112 L192,62 H216 L220,112 Z" fill="#fcd9a0" stroke="#92400e" stroke-width="2"/><rect x="187" y="54" width="34" height="9" fill="#b45309"/><path d="M199,112 v-12 a5,5 0 0 1 10,0 v12 Z" fill="#7c2d12"/>' +
+      '<line x1="204" y1="54" x2="204" y2="20" stroke="#475569" stroke-width="3"/><rect x="205" y="20" width="36" height="24" fill="#dc2626"/>' +
+      '<polygon points="' + star(223, 32, 8) + '" fill="#fde047"/>' +
+      '<text x="318" y="76" text-anchor="middle" font-size="38" font-weight="800" fill="#c2410c">?</text>' + pointer(298, 70, 228, 84) +
+      '<text x="74" y="90" text-anchor="middle" font-size="38" font-weight="800" fill="#c2410c">?</text>' + pointer(92, 90, 152, 142),
+      240
     );
   }
+  function star(cx, cy, r) {
+    var p = [];
+    for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, d = k % 2 ? r * 0.4 : r; p.push((cx + d * Math.cos(a)).toFixed(1) + ',' + (cy + d * Math.sin(a)).toFixed(1)); }
+    return p.join(' ');
+  }
+  function pointer(x1, y1, x2, y2) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = function (d) { return (x2 - 13 * Math.cos(a + d)).toFixed(1) + ',' + (y2 - 13 * Math.sin(a + d)).toFixed(1); };
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + h(0.5) + ' L' + x2 + ',' + y2 + ' L' + h(-0.5) + '" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>';
+  }
 
+  /* Dãy nhà cổ treo đèn lồng và sạp gốm, nón, giỏ. Không vẽ khách để khỏi lộ đáp án. */
   function figConnectLocal() {
+    var lantern = function (x, c) { return '<line x1="' + x + '" y1="76" x2="' + x + '" y2="84" stroke="#78350f" stroke-width="2"/><ellipse cx="' + x + '" cy="93" rx="8" ry="9" fill="' + c + '"/>'; };
     return card(
-      '<rect x="12" y="12" width="376" height="166" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>' +
-      '<rect x="28" y="40" width="146" height="110" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>' +
-      t(101, 92, 'PHỐ CỔ', 'OLD TOWN', { size: 22, weight: 800, fill: '#92400e', anchor: 'middle' }) +
-      '<rect x="226" y="40" width="146" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
-      t(299, 92, 'LÀNG NGHỀ', 'CRAFTS', { size: 22, weight: 800, fill: '#166534', anchor: 'middle' }) +
-      '<line x1="174" y1="95" x2="226" y2="95" stroke="#0f172a" stroke-width="4"/>',
-      190
+      '<rect x="12" y="12" width="376" height="206" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>' +
+      '<rect x="36" y="74" width="136" height="70" fill="#fcd34d" stroke="#92400e" stroke-width="2"/><path d="M24,76 L46,38 H162 L184,76 Z" fill="#b45309"/>' +
+      '<rect x="58" y="104" width="26" height="40" fill="#7c2d12"/><rect x="122" y="104" width="26" height="40" fill="#7c2d12"/>' +
+      lantern(50, '#dc2626') + lantern(103, '#7c3aed') + lantern(158, '#dc2626') +
+      bi(104, 176, 'PHỐ CỔ', 'OLD TOWN', { fill: '#92400e' }) +
+      '<path d="M226,58 H366 L374,78 H218 Z" fill="#16a34a"/><line x1="230" y1="78" x2="230" y2="144" stroke="#78350f" stroke-width="5"/><line x1="362" y1="78" x2="362" y2="144" stroke="#78350f" stroke-width="5"/>' +
+      '<rect x="222" y="120" width="148" height="24" fill="#a16207"/>' +
+      '<path d="M246,120 q-10,-16 2,-24 v-6 h12 v6 q12,8 2,24 Z" fill="#c2410c"/><path d="M276,120 L298,96 L320,120 Z" fill="#fde68a" stroke="#a16207" stroke-width="2"/>' +
+      '<path d="M328,102 h28 l-4,18 h-20 Z" fill="#d6a55c" stroke="#78350f" stroke-width="2"/><path d="M332,102 q10,-18 20,0" fill="none" stroke="#78350f" stroke-width="3"/>' +
+      bi(296, 176, 'LÀNG NGHỀ', 'CRAFTS', { fill: '#166534' }),
+      228
     );
   }
 
 KL.registerLesson({
   "id": "s3-landmarks",
-  "version": 1,
+  "version": 2,
   "minutes": 20,
   "summary": {
-    "vi": "Vì sao có nơi do ông cha xây nên, có nơi do thiên nhiên tạo ra, và cả hai đều cần giữ gìn?",
-    "en": "Why are some landmarks built by ancestors while others are shaped by nature, and how do we care for both?"
+    "vi": "Cổng Văn Miếu và Vịnh Hạ Long khác nhau ở điểm nào? Ta giữ gìn hai nơi ấy thế nào?",
+    "en": "How do the Temple of Literature gate and Ha Long Bay differ, and how do we care for both?"
   },
   "terms": [
     {
@@ -203,8 +246,8 @@ KL.registerLesson({
       "figure": {
         "svg": figHook(),
         "alt": {
-          "vi": "Cổng di tích cổ bên trái và vịnh biển đảo đá thiên nhiên bên phải",
-          "en": "An ancient heritage gate on the left and a natural sea bay with islands on the right"
+          "vi": "Cổng Văn Miếu mái cong bên trái và Vịnh Hạ Long có các đảo đá bên phải.",
+          "en": "The curved-roof Temple of Literature gate on the left and rocky Ha Long Bay islands on the right."
         }
       },
       "prompt": {
@@ -300,8 +343,8 @@ KL.registerLesson({
             {
               "svg": figChainNature(),
               "alt": {
-                "vi": "Núi xanh và mặt biển",
-                "en": "Green mountains and sea"
+                "vi": "Các đảo đá xanh trên mặt biển",
+                "en": "Green rocky islands in the sea"
               },
               "text": {
                 "vi": "Cảnh quan thiên nhiên như núi, biển, thác do tự nhiên tạo.",
@@ -312,7 +355,7 @@ KL.registerLesson({
               "svg": figChainProtect(),
               "alt": {
                 "vi": "Thùng rác và biển cấm vẽ bậy",
-                "en": "Trash bin and no-damage sign"
+                "en": "Trash bin and no-drawing sign"
               },
               "text": {
                 "vi": "Bỏ rác đúng chỗ, không vẽ bậy để giữ vẻ đẹp lâu dài.",
@@ -342,41 +385,41 @@ KL.registerLesson({
             "options": [
               {
                 "text": {
-                  "vi": "Cố đô Huế với hệ thống cung điện và tường thành cổ kính.",
-                  "en": "Hue Imperial City with its ancient palaces and citadel walls."
+                  "vi": "Hoàng thành Thăng Long, có cổng thành và nền điện.",
+                  "en": "Thang Long Citadel, with its gate and palace floors."
                 },
                 "feedback": {
-                  "vi": "Cố đô Huế là công trình do con người xây dựng nên là di tích lịch sử – văn hoá.",
-                  "en": "Hue Imperial City was built by people, so it is a heritage site."
+                  "vi": "Cổng và nền điện do người xưa xây.",
+                  "en": "People long ago built the gate and the palaces."
                 },
                 "correct": false
               },
               {
                 "text": {
-                  "vi": "Thác Bản Giốc với dòng nước trắng xoá đổ xuống giữa núi rừng.",
-                  "en": "Ban Gioc Waterfall cascading through green mountain forests."
+                  "vi": "Hồ Ba Bể, có núi đá và rừng cây bao quanh.",
+                  "en": "Ba Be Lake, with rocky hills and forest around it."
                 },
                 "feedback": {
-                  "vi": "Thác nước và núi rừng hình thành hoàn toàn do tự nhiên.",
-                  "en": "The waterfall and forest were formed completely by nature."
+                  "vi": "Hồ, núi và rừng ở đây có sẵn, không do người xây.",
+                  "en": "Nobody built this lake, its hills or its forest."
                 },
                 "correct": true
               },
               {
                 "text": {
-                  "vi": "Văn Miếu – Quốc Tử Giám với bia tiến sĩ và mái ngói rêu phong.",
-                  "en": "The Temple of Literature with stone steles and mossy tiled roofs."
+                  "vi": "Chùa Một Cột, đứng giữa một hồ nước vuông.",
+                  "en": "One Pillar Pagoda, standing in a square pond."
                 },
                 "feedback": {
-                  "vi": "Văn Miếu là công trình kiến trúc lịch sử – văn hoá do ông cha xây dựng.",
-                  "en": "The Temple of Literature is an ancestor-built cultural site."
+                  "vi": "Có hồ nước, nhưng chùa do con người xây.",
+                  "en": "There is a pond, but people built the pagoda."
                 },
                 "correct": false
               }
             ],
             "explain": {
-              "vi": "Thác nước và núi rừng hình thành hoàn toàn do tự nhiên.",
-              "en": "The waterfall and forest were formed completely by nature."
+              "vi": "Hồ Ba Bể và núi rừng quanh hồ do thiên nhiên tạo ra, nên là cảnh quan thiên nhiên.",
+              "en": "Nature made Ba Be Lake and the hills around it, so it is a natural landscape."
             }
           }
         }
@@ -394,15 +437,15 @@ KL.registerLesson({
         {
           "lesson": "s3-landforms",
           "note": {
-            "vi": "Nhiều cảnh quan thiên nhiên đẹp chính là núi, cao nguyên, đồng bằng hay vịnh biển mà con học ở bài Địa hình.",
-            "en": "Many famous natural landscapes are the mountains, valleys, and bays from the Landforms lesson."
+            "vi": "Bài Bề mặt Trái Đất giúp con gọi đúng tên các dạng đất và nước khi đi tham quan.",
+            "en": "The Earth’s surface lesson helps you name the land and water shapes you see on a trip."
           }
         },
         {
           "lesson": "s3-local-production",
           "note": {
-            "vi": "Giữ gìn di tích và cảnh đẹp giúp du lịch địa phương phát triển, tạo thêm việc làm cho làng nghề.",
-            "en": "Protecting landmarks supports local tourism and crafts from Local Production."
+            "vi": "Quanh nhiều di tích có nghề thủ công mà con học ở bài Hoạt động sản xuất ở địa phương.",
+            "en": "Many landmarks have crafts nearby, like those in the Local Production lesson."
           }
         }
       ],
@@ -455,8 +498,8 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Để thể hiện lòng tôn kính và giữ không gian trang nghiêm.",
-                "en": "To show respect and keep the space peaceful."
+                "vi": "Để tỏ lòng tôn kính, giữ nơi đó trang nghiêm.",
+                "en": "To show respect and keep the place solemn."
               },
               "feedback": {
                 "vi": "Ăn mặc lịch sự và giữ trật tự thể hiện sự tôn trọng lịch sử và mọi người xung quanh.",
@@ -466,23 +509,23 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Vì nếu nói to thì tường gạch cổ sẽ lập tức bị nứt vỡ ra ngay.",
-                "en": "Because speaking loudly will instantly crack the ancient brick walls."
+                "vi": "Vì nói to thì chú bảo vệ sẽ phạt tiền cả nhà.",
+                "en": "Because guards will fine your family for noise."
               },
               "feedback": {
-                "vi": "Tiếng nói không làm nứt tường ngay, nhưng làm mất vẻ trang nghiêm và phiền người khác.",
-                "en": "Voices do not crack bricks, but noise breaks the respectful atmosphere."
+                "vi": "Ta nói khẽ vì tôn trọng nơi đó, không phải vì sợ bị phạt.",
+                "en": "We speak softly out of respect, not from fear of a fine."
               },
               "correct": false
             },
             {
               "text": {
-                "vi": "Để nhân viên bảo vệ cho phép con tự do trèo lên bậc tượng chụp ảnh.",
-                "en": "So security guards will let you climb on statues for photos."
+                "vi": "Để chụp ảnh đẹp hơn và quay phim rõ tiếng hơn.",
+                "en": "To take nicer photos and record clearer videos."
               },
               "feedback": {
-                "vi": "Không bao giờ leo trèo lên tượng hay hiện vật cổ dù ở bất cứ đâu.",
-                "en": "Never climb on statues or artifacts anywhere."
+                "vi": "Ảnh đẹp không phải lí do chính. Đây là nơi mọi người đến tưởng nhớ.",
+                "en": "Nice photos are not the main reason. People come here to remember and honor."
               },
               "correct": false
             }
@@ -497,47 +540,47 @@ KL.registerLesson({
           "type": "mcq",
           "kind": "find-error",
           "prompt": {
-            "vi": "Minh nói: \"Tớ chỉ khắc hai chữ tên mình thật nhỏ lên bức tường cổ ở phố cổ thôi, nhỏ xíu nên chẳng sao đâu.\" Minh sai ở đâu?",
-            "en": "Minh says: \"I will carve just two tiny initials on the old wall; it is so small it does not matter.\" What is Minh mistake?"
+            "vi": "Minh nói: \"Tớ chỉ dán một hình dán nhỏ lên tấm bia đá cổ làm dấu đã tới thăm, không khắc vào đá nên chẳng sao.\" Minh sai ở đâu?",
+            "en": "Minh says: \"I will stick just one small sticker on this ancient stone stele—no carving, so it is fine.\" What is Minh’s mistake?"
           },
           "options": [
             {
               "text": {
-                "vi": "Minh quên viết thêm ngày tháng tham quan bên cạnh tên của mình.",
-                "en": "Minh forgot to carve the date of the visit next to his initials."
+                "vi": "Minh nên dán ở mặt sau bia để ít ai nhìn thấy hơn.",
+                "en": "Minh should stick it on the back, out of sight."
               },
               "feedback": {
-                "vi": "Dù viết gì hay nhỏ cỡ nào cũng là hành vi phá hoại di tích cổ.",
-                "en": "Carving anything of any size damages historic property."
+                "vi": "Dán mặt sau thì keo vẫn làm hỏng đá.",
+                "en": "Glue on the back still harms the stone."
               },
               "correct": false
             },
             {
               "text": {
-                "vi": "Mỗi vết khắc đều làm hỏng di tích; nhiều người làm theo sẽ huỷ hoại bức tường.",
-                "en": "Every scratch harms the site; if many people do it, the wall is ruined."
+                "vi": "Keo làm hỏng mặt đá cổ, gỡ ra cũng khó sạch.",
+                "en": "Glue harms the old stone and is hard to clean off."
               },
               "feedback": {
-                "vi": "Di tích cổ rất quý và khó phục hồi; ta chỉ ngắm và chụp ảnh, không chạm vẽ lên tường.",
-                "en": "Old sites are fragile; admire and take photos without touching or scratching."
+                "vi": "Một hình dán nhỏ cũng để lại vết keo trên đá.",
+                "en": "Even a small sticker leaves glue on the stone."
               },
               "correct": true
             },
             {
               "text": {
-                "vi": "Minh nên dùng bút dạ màu đậm viết lên tường để dễ xoá hơn khắc.",
-                "en": "Minh should use a dark marker on the wall instead of carving."
+                "vi": "Minh nên chọn loại hình dán dễ bóc ra hơn.",
+                "en": "Minh should choose a sticker that peels off easily."
               },
               "feedback": {
-                "vi": "Mực bút dạ thấm vào gạch đá cổ cũng làm hỏng bề mặt di tích.",
-                "en": "Marker ink stains old stone and also damages the landmark."
+                "vi": "Loại dễ bóc vẫn có thể để lại keo.",
+                "en": "Easy-peel stickers can still leave glue."
               },
               "correct": false
             }
           ],
           "explain": {
-            "vi": "Tuyệt đối không viết, vẽ hay khắc lên tường, bia đá, thân cây ở di tích và danh thắng.",
-            "en": "Never write, draw, or carve on walls, steles, or trees at any landmark."
+            "vi": "Tuyệt đối không dán, viết, vẽ hay khắc lên bia đá, tường cổ, thân cây ở di tích và danh thắng.",
+            "en": "Never stick, write, draw, or carve on steles, walls, or trees at any landmark."
           }
         },
         {
@@ -551,19 +594,19 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Chai nhựa sẽ nhanh chóng tan hết trong nước biển sau một buổi sáng.",
-                "en": "Plastic bottles dissolve completely in seawater within one morning."
+                "vi": "Sóng biển sẽ đẩy hết chai nhựa ra xa nên vùng vịnh vẫn luôn sạch.",
+                "en": "Ocean waves will push all bottles away so the bay stays clean."
               },
               "feedback": {
-                "vi": "Nhựa tồn tại rất lâu trong môi trường nước, không thể tan nhanh.",
-                "en": "Plastic lasts for decades in water and does not dissolve."
+                "vi": "Sóng chỉ đưa rác trôi từ chỗ này sang chỗ khác, rác nhựa vẫn tồn tại rất lâu trong biển.",
+                "en": "Waves only carry trash elsewhere; plastic stays in the ocean for many years."
               },
               "correct": false
             },
             {
               "text": {
-                "vi": "Mặt biển đầy rác, làm xấu cảnh quan và gây hại cho cá, sinh vật biển.",
-                "en": "The bay fills with trash, spoiling the view and harming sea life."
+                "vi": "Nước vịnh bị ô nhiễm, mất vẻ đẹp và gây hại cho cá, sinh vật biển.",
+                "en": "The bay becomes polluted, spoiling views and harming marine life."
               },
               "feedback": {
                 "vi": "Rác nhựa làm ô nhiễm nước, gây nguy hiểm cho sinh vật biển và khiến du khách thất vọng.",
@@ -573,12 +616,12 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Các đảo đá vôi trên vịnh sẽ đổi màu sáng đẹp hơn nhờ ánh nắng phản chiếu.",
-                "en": "The limestone islands will look brighter from reflected sunlight."
+                "vi": "Vịnh biển rất rộng nên nhiều chai nhựa cũng không làm hại gì đàn cá.",
+                "en": "The bay is so wide that even many bottles will not harm the fish."
               },
               "feedback": {
-                "vi": "Rác thải nổi trên mặt nước chỉ làm mất mĩ quan và ô nhiễm môi trường.",
-                "en": "Floating trash only spoils the scenery and pollutes nature."
+                "vi": "Khi nhiều người cùng vứt, rác tích tụ rất nhanh và gây nguy hiểm cho cá, chim biển.",
+                "en": "When many visitors litter, trash piles up quickly and endangers fish and seabirds."
               },
               "correct": false
             }
@@ -599,8 +642,8 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Đứng đúng lối đi, ngắm nhìn và giữ tay không chạm vào nhũ đá.",
-                "en": "Stay on the path, admire them, and keep hands off the rocks."
+                "vi": "Đứng đúng lối đi, ngắm nhìn và không chạm tay vào nhũ đá.",
+                "en": "Stay on the walkway, admire them, and keep hands off the rock."
               },
               "feedback": {
                 "vi": "Không chạm hay bẻ nhũ đá giúp chúng tiếp tục phát triển tự nhiên và nguyên vẹn.",
@@ -610,19 +653,19 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Bẻ một mẩu nhũ đá thật nhỏ ở góc tối mang về làm quà cho bạn thân.",
-                "en": "Snap off a tiny rock piece in a dark corner as a gift for a friend."
+                "vi": "Chạm thử một cái thật nhẹ để biết nhũ đá cứng hay mềm.",
+                "en": "Touch one very gently to find out if it is hard or soft."
               },
               "feedback": {
-                "vi": "Nhũ đá mất hàng nghìn năm mới hình thành; bẻ dù nhỏ cũng phá hỏng thiên nhiên.",
-                "en": "Stalactites take thousands of years to form; breaking even a bit ruins them."
+                "vi": "Mồ hôi và bụi trên tay làm nhũ đá xỉn màu.",
+                "en": "Sweat and dust from hands make stalactites dull."
               },
               "correct": false
             },
             {
               "text": {
-                "vi": "Vượt qua hàng rào bảo vệ để lại thật gần nhũ đá chụp ảnh cho rõ nét.",
-                "en": "Climb past the safety rail to get close to the rock for a clear photo."
+                "vi": "Vượt qua rào chắn để lại thật gần nhũ đá chụp ảnh cho rõ nét.",
+                "en": "Step past the safety rail to get close to the rock for a photo."
               },
               "feedback": {
                 "vi": "Vượt rào vừa nguy hiểm vì nền hang trơn trượt vừa dễ làm hỏng nhũ đá.",
@@ -641,53 +684,53 @@ KL.registerLesson({
           "type": "mcq",
           "kind": "connect",
           "prompt": {
-            "vi": "Kết nối bài Các dạng địa hình: đỉnh Phan-xi-păng và Vịnh Hạ Long gắn với hai dạng địa hình nào?",
-            "en": "Connecting to Landforms: which two landforms match Mount Fansipan and Ha Long Bay?"
+            "vi": "Kết nối bài Bề mặt Trái Đất: cột cờ Lũng Cú đứng trên đỉnh một ngọn núi. Phần nào là cảnh quan thiên nhiên?",
+            "en": "Connecting to Earth’s surface: Lung Cu Flag Tower stands on a mountain top. Which part is a natural landscape?"
           },
           "options": [
             {
               "text": {
-                "vi": "Đều là vùng đồng bằng phẳng rộng lớn nằm sâu trong đất liền.",
-                "en": "Both are flat inland plains stretching across farmlands."
+                "vi": "Cột cờ, vì cột cờ đứng ở trên cao.",
+                "en": "The flag tower, because it stands high up."
               },
               "feedback": {
-                "vi": "Phan-xi-păng là núi cao, còn Vịnh Hạ Long là vùng biển có nhiều đảo đá.",
-                "en": "Fansipan is a tall mountain, and Ha Long Bay is a coastal sea bay."
+                "vi": "Đứng cao, nhưng cột cờ do con người xây.",
+                "en": "It stands high, but people built it."
               },
               "correct": false
             },
             {
               "text": {
-                "vi": "Núi cao và vùng biển – đảo đá ven bờ.",
-                "en": "High mountains and coastal sea with rocky islands."
+                "vi": "Ngọn núi, vì không ai xây ra ngọn núi.",
+                "en": "The mountain, because nobody built it."
               },
               "feedback": {
-                "vi": "Sự đa dạng địa hình tạo nên nhiều cảnh quan thiên nhiên nổi tiếng ở nước ta.",
-                "en": "Diverse landforms create Vietnam many famous natural landscapes."
+                "vi": "Núi có sẵn trong thiên nhiên.",
+                "en": "The mountain was made by nature."
               },
               "correct": true
             },
             {
               "text": {
-                "vi": "Đều là hồ nước ngọt nhân tạo do con người đào để tưới ruộng.",
-                "en": "Both are man-made freshwater lakes dug for watering rice fields."
+                "vi": "Cả hai, vì cảnh ở đó đều rất đẹp.",
+                "en": "Both, because the view there is beautiful."
               },
               "feedback": {
-                "vi": "Cả hai đều hình thành tự nhiên, không phải hồ nhân tạo.",
-                "en": "Both are natural formations, not man-made lakes."
+                "vi": "Đẹp chưa đủ. Phải xem ai tạo ra nó.",
+                "en": "Beauty is not enough. Ask who made it."
               },
               "correct": false
             }
           ],
           "explain": {
-            "vi": "Cảnh quan thiên nhiên gắn chặt với các dạng địa hình như núi cao, hang động, thác nước và vịnh biển.",
-            "en": "Natural landscapes are formed directly from landforms like mountains, caves, and bays."
+            "vi": "Núi do thiên nhiên tạo ra, cột cờ do con người dựng nên.",
+            "en": "Nature made the mountain; people built the tower."
           },
           "figure": {
             "svg": figConnectLandforms(),
             "alt": {
-              "vi": "Núi cao và vịnh biển minh hoạ các dạng địa hình tạo nên cảnh quan thiên nhiên",
-              "en": "Tall mountains and a sea bay showing landforms that create natural landscapes"
+              "vi": "Một cột cờ đứng trên đỉnh núi, hai dấu hỏi chỉ vào cột cờ và ngọn núi.",
+              "en": "A flag tower on a mountain top, with question marks at the tower and the mountain."
             }
           }
         }
@@ -710,8 +753,8 @@ KL.registerLesson({
           "options": [
             {
               "text": {
-                "vi": "Mắng thật to giữa đám đông để em nhỏ sợ và không dám làm lại nữa.",
-                "en": "Scold the child loudly in front of everyone so they feel scared."
+                "vi": "Mắng thật to giữa sân để em nhỏ sợ và không dám làm lại nữa.",
+                "en": "Scold the child loudly in public so they feel scared to repeat it."
               },
               "feedback": {
                 "vi": "Quát mắng làm ồn khu di tích và khiến em nhỏ sợ; nhắc nhẹ nhàng sẽ hiệu quả hơn.",
@@ -721,8 +764,8 @@ KL.registerLesson({
             },
             {
               "text": {
-                "vi": "Nhẹ nhàng nhắc em bỏ vào thùng rác gần đó và chỉ chỗ thùng rác.",
-                "en": "Gently remind the child to use the bin and point to it."
+                "vi": "Nhẹ nhàng nhắc em bỏ vỏ kẹo vào thùng rác và chỉ chỗ thùng rác.",
+                "en": "Gently remind the child to use the bin and point out where it is."
               },
               "feedback": {
                 "vi": "Nhắc nhở lịch sự vừa giữ sạch di tích vừa giúp em nhỏ học thói quen tốt.",
@@ -752,53 +795,53 @@ KL.registerLesson({
           "type": "mcq",
           "kind": "connect",
           "prompt": {
-            "vi": "Kết nối bài Hoạt động sản xuất ở địa phương: khi phố cổ luôn sạch đẹp, điều đó giúp ích gì cho các cô chú làm nghề thủ công quanh đó?",
-            "en": "Connecting to Local Production: how does keeping an ancient town clean help nearby craftspeople?"
+            "vi": "Kết nối bài Hoạt động sản xuất ở địa phương: phố cổ luôn sạch đẹp. Việc bán hàng của các cô chú làm nghề thủ công quanh đó sẽ thế nào?",
+            "en": "Connecting to Local Production: an ancient town is always clean and beautiful. What happens to sales for the craftspeople nearby?"
           },
           "options": [
             {
               "text": {
-                "vi": "Thu hút nhiều khách ghé thăm, giúp bán thêm sản phẩm thủ công địa phương.",
-                "en": "Attracts more visitors who buy local handmade crafts."
+                "vi": "Khách đến nhiều hơn và mua đồ thủ công.",
+                "en": "More visitors come and buy their crafts."
               },
               "feedback": {
-                "vi": "Di tích sạch đẹp kéo khách du lịch quay lại, giúp đời sống người dân địa phương tốt hơn.",
-                "en": "Clean heritage sites draw visitors and support local craft livelihoods."
+                "vi": "Khách thích nơi sạch đẹp, người làm nghề bán được hàng.",
+                "en": "Visitors like clean places, so craftspeople sell more."
               },
               "correct": true
             },
             {
               "text": {
-                "vi": "Giúp các cô chú thợ thủ công không cần làm ra sản phẩm mới nữa.",
-                "en": "Lets local craftspeople stop making any new handmade items."
+                "vi": "Khách ngại làm bẩn phố nên đến ít hơn.",
+                "en": "Fewer visitors come, afraid to dirty it."
               },
               "feedback": {
-                "vi": "Khách đến đông hơn thì làng nghề càng cần giữ chất lượng và sáng tạo sản phẩm đẹp.",
-                "en": "More visitors encourage craftspeople to keep making quality goods."
+                "vi": "Nơi sạch đẹp thường làm khách muốn đến.",
+                "en": "A clean place usually draws visitors."
               },
               "correct": false
             },
             {
               "text": {
-                "vi": "Biến toàn bộ khu phố cổ thành nhà máy công nghiệp lớn có nhiều ống khói.",
-                "en": "Turns the entire ancient town into a giant factory with smokestacks."
+                "vi": "Không đổi, vì khách chỉ đến để chụp ảnh.",
+                "en": "No change: visitors only come to take photos."
               },
               "feedback": {
-                "vi": "Bảo tồn di tích là giữ nguyên nét cổ kính, không xây nhà máy gây ô nhiễm trong khu di tích.",
-                "en": "Preservation keeps historic charm intact rather than building polluting factories."
+                "vi": "Nhiều khách còn mua quà và đồ thủ công.",
+                "en": "Many visitors also buy gifts and crafts."
               },
               "correct": false
             }
           ],
           "explain": {
-            "vi": "Bảo vệ di tích và cảnh quan giúp du lịch bền vững, trực tiếp ủng hộ các nghề truyền thống địa phương.",
-            "en": "Protecting landmarks boosts sustainable tourism and supports local crafts."
+            "vi": "Giữ phố cổ sạch đẹp thì khách muốn đến, nhờ đó nghề thủ công quanh đó bán được hàng.",
+            "en": "A clean old town draws visitors, and that helps the crafts nearby sell."
           },
           "figure": {
             "svg": figConnectLocal(),
             "alt": {
-              "vi": "Phố cổ nối liền với làng nghề địa phương",
-              "en": "An ancient town connected with local craft villages"
+              "vi": "Phố cổ treo đèn lồng và sạp bán bình gốm, nón lá, giỏ tre của làng nghề.",
+              "en": "An old town street with lanterns and a craft stall with a clay pot, a leaf hat and a bamboo basket."
             }
           }
         },
@@ -825,8 +868,8 @@ KL.registerLesson({
             }
           ],
           "model": {
-            "vi": "Con biết Vịnh Hạ Long, đây là cảnh quan thiên nhiên nổi tiếng với hàng nghìn đảo đá vôi giữa biển xanh. Khi đi tham quan cùng gia đình, con sẽ bỏ rác vào đúng thùng trên tàu và không vứt chai nhựa xuống biển.",
-            "en": "I know Ha Long Bay, a famous natural landscape with thousands of limestone islands in blue sea. When visiting with my family, I will put trash in the boat bin and never litter into the water."
+            "vi": "Con biết Thành Nhà Hồ ở Thanh Hoá, một di tích có tường thành xây bằng những khối đá rất lớn. Khi đi thăm cùng người lớn, con sẽ đi đúng lối và không trèo lên tường đá.",
+            "en": "I know the Ho Dynasty Citadel in Thanh Hoa, a heritage site with walls built from very large stone blocks. When I visit with adults, I will stay on the path and not climb the stone walls."
           },
           "explain": {
             "vi": "Giới thiệu đúng loại địa điểm, nêu nét đẹp riêng và hành động bảo vệ cụ thể là con đã nắm vững bài.",

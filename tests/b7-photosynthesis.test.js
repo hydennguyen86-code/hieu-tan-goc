@@ -70,7 +70,7 @@ const kp = steps.summary.keyPoints.map(svgOf);
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b7-photosynthesis');
-  assert.equal(lesson.version, 8);   // 10/12: anh AI; 11/12: nguồn mở đợt 3; 16/12: chữ Anh hai dòng, quang năng vào khung
+  assert.equal(lesson.version, 9);   // 10/12: anh AI; 11/12: nguồn mở đợt 3; 16/12: chữ Anh hai dòng, quang năng vào khung
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'check', 'figure', 'callout:warning', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -434,7 +434,7 @@ test('hook, wood, cactus, meaning and map pictures have their key parts', () => 
   assert.match(hookPic, /^<svg viewBox="0 0 400 250"/);
   assert.match(woodPic, /^<svg viewBox="0 0 400 240"/);
   assert.match(cactusPic, /^<svg viewBox="0 0 400 230"/);
-  assert.match(mapPic, /^<svg viewBox="0 0 400 494"/);
+  assert.match(mapPic, /^<svg viewBox="0 0 400 528"/);
   assert.equal(count(cactusPic, /class="sun"/g), 1);
   assert.equal(nMol(kp[4], 'o2'), 1);
   assert.equal(count(kp[4], /fill="#f97316"/g), 2, 'two fruits');
@@ -591,12 +591,17 @@ test('p-stomata-count: 30 000 x 4 = 120 000, traps 7 500, 30 004 and 12 000 are 
 });
 
 test('questions agree with the model: greenhouse, saturation, temperature, lamp', () => {
-  /* c-greenhouse: strong light, enough water, 30 C, little CO2 -> more lamps change (almost) nothing */
+  /* chain 3, last card: strong light, enough water, 30 C, little CO2 -> more light changes nothing, more CO2 helps */
   const gh = { light: 3, water: 2, co2: 1, temp: 30 };
   assert.equal(M.limiting(gh), 'co2');
   assert.equal(M.rate(gh), M.rate({ light: 2, water: 2, co2: 1, temp: 30 }));
   assert.ok(M.rate({ light: 3, water: 2, co2: 2, temp: 30 }) > M.rate(gh), 'adding CO2 does help');
   assert.ok(M.rate(gh) > 0, 'photosynthesis does not stop');
+  /* c-greenhouse: light, water and CO2 are enough, 12 C -> temperature is short; heating to 28 C gives the full rate */
+  const cold = { light: 3, water: 2, co2: 2, temp: 12 };
+  assert.equal(M.limiting(cold), 'temp');
+  assert.ok(M.rate(cold) > 0 && M.rate(cold) < 0.5);
+  assert.equal(M.rate(Object.assign({}, cold, { temp: 28 })), 1);
   /* p-saturate: more CO2 raises the rate */
   assert.ok(M.rate({ light: 3, water: 2, co2: 2, temp: 30 }) > M.rate({ light: 3, water: 2, co2: 1, temp: 30 }));
   /* p-lamp: less light, fewer bubbles (when light is the shortest factor) */
@@ -745,4 +750,164 @@ test('nguồn mở đợt 3: white-edged leaf (predict, then result) and the cle
   assert.match(gl.figure.svg, />\?</);
   [vg, gl].forEach((q) => assert.equal(q.options.filter((o) => o.correct).length, 1, q.id));
   [vg.figure.svg, res.svg, gl.figure.svg].forEach((s) => nm3Fonts(s, 18));
+});
+
+/* mọi chuỗi svg: hình đang hiện, và hình trong khối <hinh-tro-choi> bị ảnh che */
+function allSvgStrings() {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', 'b7-photosynthesis', 'lesson.js'), 'utf8');
+  const extra = JSON.parse(src.match(/extendLesson\("b7-photosynthesis", (\{[\s\S]*?\n\})\);/)[1]);
+  const out = drawnFigures.map(({ where, fig }) => [where, fig.svg]);
+  (function walk(o, w) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string') out.push([w, o.svg]);
+    Object.keys(o).forEach((k) => walk(o[k], w + '.' + k));
+  })(extra, 'hinh-tro-choi');
+  return out;
+}
+/* Luật 91: đo chữ của MỌI svg trong bài (kể cả hình nằm dưới ảnh): hệ số rộng 0,55, mép trong 2..W-2, trong khung cách viền 6,
+ * dòng cuối không tràn đáy, <tspan>, <g transform> lồng nhau (dịch, co, xoay), khoảng dòng VI/EN. */
+const VI_MIN = 21;
+function checkSvgTextBounds(svg, where) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': viewBox');
+  const W = +vb[1];
+  assert.doesNotMatch(svg, /&amp;amp;/, where + ': &amp;amp; hiện thành chữ &amp;');
+  assert.ok(W <= 400, where + ': viewBox width ' + W + ' > 400');
+  const attr = (tag, k) => { const m = tag.match(new RegExp('\\s' + k + '="([^"]*)"')); return m ? m[1] : null; };
+  const numOf = (tag, k, d) => { const v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; };
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  const matrixOf = (tag) => {   // translate / scale / rotate, theo thứ tự viết
+    let m = [1, 0, 0, 1, 0, 0];
+    for (const t of (attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') {
+        const a = v[0] * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), cx = v[1] || 0, cy = v[2] || 0;
+        m = mul(mul(mul(m, [1, 0, 0, 1, cx, cy]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -cx, -cy]);
+      } else assert.fail(where + ': transform ' + t[1] + ' chưa được đo');
+    }
+    return m;
+  };
+  const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+  const rects = [], texts = [];
+  const stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }];
+  let biId = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': thừa </g>'); }
+    else if (tok[1] !== undefined) stack.push({ m: mul(top.m, matrixOf(tok[1])), bi: /class="bi-svg/.test(tok[1]) ? ++biId : top.bi });
+    else if (tok[2] !== undefined) {
+      const a = tok[2], m = mul(top.m, matrixOf(a));
+      if (Math.abs(m[1]) > 1e-6 || Math.abs(m[2]) > 1e-6) continue;   // khung xoay không phải khung chữ
+      const p = at(m, numOf(a, 'x', 0), numOf(a, 'y', 0)), r = at(m, numOf(a, 'x', 0) + numOf(a, 'width', 0), numOf(a, 'y', 0) + numOf(a, 'height', 0));
+      rects.push({ x: Math.min(p[0], r[0]), y: Math.min(p[1], r[1]), w: Math.abs(r[0] - p[0]), h: Math.abs(r[1] - p[1]) });
+    } else {
+      const a = tok[3], m = mul(top.m, matrixOf(a));
+      const k = Math.hypot(m[0], m[1]), fs = numOf(a, 'font-size', 18), isEn = /\bclass="[^"]*\ben\b/.test(a);
+      const spans = [...tok[4].matchAll(/<tspan\b([^>]*)>([^<]*)<\/tspan>/g)].map((s) => ({ a: s[1], t: s[2] }));
+      let y = numOf(a, 'y', 0);
+      (spans.length ? spans : [{ a: '', t: tok[4] }]).forEach((s) => {
+        y += numOf(s.a, 'dy', 0);
+        const txt = plain(s.t);
+        if (!txt) return;
+        const p = at(m, numOf(s.a, 'x', numOf(a, 'x', 0)), y);
+        texts.push({ txt, x: p[0], y: p[1], fs: fs * k, isEn, bi: top.bi, anchor: attr(a, 'text-anchor') || 'start' });
+      });
+    }
+  }
+  assert.equal(stack.length, 1, where + ': thiếu </g>');
+  const boxes = rects.filter((r) => r.w > 24 && r.h >= 24 && r.w < W - 1);   // chỉ bỏ nền phủ hết khung
+  for (let id = 1; id <= biId; id++) {
+    const vis = texts.filter((t) => t.bi === id && !t.isEn), ens = texts.filter((t) => t.bi === id && t.isEn);
+    if (!vis.length || !ens.length) continue;
+    const v = vis[vis.length - 1], e = ens[0];
+    if (Math.abs(v.x - e.x) < 40) assert.ok(e.y - v.y >= 1.1 * v.fs - 1e-6, where + ' VI/EN gap ' + (e.y - v.y) + ' < 1.1 x ' + v.fs + ' "' + e.txt + '"');
+  }
+  texts.forEach(({ txt, x, y, fs, anchor, isEn }) => {
+    const min = isEn && W === 400 ? 18 : W < 400 ? 28 : VI_MIN;   // EN >= 18 ở khung 400; mọi chữ trong ô 200 >= 28
+    assert.ok(fs >= min - 1e-6, where + ' font-size ' + fs + ' < ' + min + ' for "' + txt + '"');
+    const estW = txt.length * 0.55 * fs;
+    let left = x, right = x + estW;
+    if (anchor === 'middle') { left = x - estW / 2; right = x + estW / 2; }
+    else if (anchor === 'end') { left = x - estW; right = x; }
+    assert.ok(left >= 2 && right <= W - 2, where + ' canvas overflow "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + '] W=' + W);
+    assert.ok(y - 0.8 * fs >= 2 && y + 0.25 * fs <= +vb[2] - 2, where + ' canvas overflow (vertical) "' + txt + '" y=' + y.toFixed(1) + ' H=' + vb[2]);
+    const box = boxes.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 4)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (box) {
+      assert.ok(left >= box.x + 6 && right <= box.x + box.w - 6,
+        where + ' box overflow "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + '] in [' + box.x + ',' + (box.x + box.w) + ']');
+      assert.ok(y + 0.25 * fs <= box.y + box.h - 2, where + ' box bottom "' + txt + '" y=' + y.toFixed(1) + ' in box to ' + (box.y + box.h));
+    }
+  });
+}
+
+test('b7-photosynthesis: rule 91, every svg string (also those under a photo) keeps its text inside the picture and its box', () => {
+  const all = allSvgStrings();
+  assert.ok(all.length >= 40, 'found ' + all.length);
+  all.forEach(([where, svg]) => checkSvgTextBounds(svg, where));
+  const svg = (w, inner) => '<svg viewBox="0 0 ' + w + ' 120">' + inner + '</svg>';
+  const pair = (enSize, enY) => '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="22">Rừng</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">Forest</text></g>';
+  // nhãn hợp lệ phải qua, để biết các ca dưới trượt đúng vì lỗi đã cài
+  checkSvgTextBounds(svg(400, '<rect x="100" y="20" width="200" height="80"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>'), 'pos');
+  const bad = (w, inner, re) => assert.throws(() => checkSvgTextBounds(svg(w, inner), 'neg'), re);
+  bad(400, '<rect x="100" y="20" width="120" height="60" rx="8"/><text x="160" y="56" text-anchor="middle" font-size="22">Chuỗi chữ rất dài</text>', /box overflow/);
+  bad(400, '<rect x="20" y="20" width="220" height="60" rx="8"/><text x="190" y="56" text-anchor="middle" font-size="22">Lệch phải</text>', /box overflow/);
+  bad(400, '<text x="30" y="56" text-anchor="middle" font-size="22">Tràn mép</text>', /canvas overflow/);
+  bad(400, '<text x="370" y="56" text-anchor="middle" font-size="22">Lệch phải</text>', /canvas overflow/);
+  bad(400, '<g transform="translate(150 0)"><g transform="translate(200 0)"><text x="0" y="56" font-size="22">Rừng xanh</text></g></g>', /canvas overflow/);
+  bad(400, '<rect x="20" y="20" width="220" height="60" rx="8"/><text x="130" y="78" text-anchor="middle" font-size="22">Chạm đáy</text>', /box bottom/);
+  bad(400, '<text x="200" y="117" text-anchor="middle" font-size="22">Chạm đáy</text>', /vertical/);
+  bad(400, pair(17, 65), /font-size 17 < 18/);
+  bad(400, pair(18, 63), /VI\/EN gap/);
+  bad(400, '<g transform="scale(0.5)"><text x="200" y="56" font-size="22">Rừng</text></g>', /font-size 11 < 21/);
+  bad(200, '<text x="100" y="56" text-anchor="middle" font-size="22">Rừng</text>', /font-size 22 < 28/);
+  bad(480, '<text x="200" y="56" text-anchor="middle" font-size="22">Rừng</text>', /width 480/);
+  bad(400, '<text x="200" y="56" text-anchor="middle" font-size="22">Cơm &amp;amp; rau</text>', /amp/);
+  bad(400, '<text x="6" y="56" text-anchor="end" font-size="22">Rừng</text>', /canvas overflow/);
+  bad(400, '<g transform="translate(-60 0)"><text x="100" y="56" text-anchor="middle" font-size="22"><tspan x="70">Rừng xanh</tspan></text></g>', /canvas overflow/);
+  bad(400, '<text x="200" y="80" text-anchor="middle" font-size="22"><tspan x="200">Rừng</tspan><tspan x="200" dy="36">Biển</tspan></text>', /vertical/);
+});
+
+test('pictures hidden under photos are scanned too, and question pictures do not print their answers', () => {
+  const by = Object.fromEntries(allSvgStrings().filter(([w]) => w.startsWith('hinh-tro-choi.figures.')).map(([w, v]) => [w.split('.')[2], v]));
+  same(Object.keys(by).sort(), ['p-lamp', 'p-soil-error', 'p-stomata-count']);
+  assert.ok(!/120 ?000/.test(by['p-stomata-count']));
+  assert.ok(!/CO₂|starch|tinh bột/.test(by['p-soil-error']));
+  /* c-wood: two sealed boxes, one plant, a "?" in each, no gas named */
+  assert.equal(cls(woodPic, 'glass-box'), 2);
+  assert.equal(count(woodPic, />\?</g), 2);
+  assert.equal(count(woodPic, /class="mol /g), 0);
+  assert.ok(!/CO₂|O₂|oxygen/i.test(woodPic));
+  /* a-fishtank: night, lamp off, two fish, two sprigs, no bubbles, no arrow that tells who gives oxygen */
+  const night = apply.find((q) => q.id === 'a-fishtank').figure.svg;
+  assert.equal(count(night, /class="moon"/g), 1); assert.equal(cls(night, 'lamp-off'), 1);
+  assert.equal(cls(night, 'fish'), 2); assert.equal(cls(night, 'weed'), 2);
+  assert.equal(nBubble(night), 0); assert.equal(nArrow(night), 0);
+  assert.match(night, /oxygen \?</); assert.ok(!/O₂/.test(night));
+  /* sort tiles carry no words at all, so they cannot name the group */
+  apply.find((q) => q.id === 'a-ps-garden-sort').items.forEach((i) => assert.ok(!/<text/.test(i.svg), i.text.en));
+});
+
+test('data questions: the numbers in the prompts lead to the marked answers', () => {
+  const Q = (id) => practice.concat(apply, checks).find((q) => q.id === id);
+  const right = (id) => Q(id).options.find((o) => o.correct).text;
+  /* p-saturate: weak light 20 -> 20 with CO2, strong light 40 -> 60; both languages carry the same numbers */
+  ['vi', 'en'].forEach((l) => same(Q('p-saturate').prompt[l].match(/\d+/g).map(Number).sort((a, b) => a - b), [20, 20, 28, 40, 60]));
+  const rate = { weak: { plain: 20, co2: 20 }, strong: { plain: 40, co2: 60 } };
+  assert.equal(rate.weak.co2 - rate.weak.plain, 0); assert.ok(rate.strong.plain > rate.weak.plain); assert.ok(rate.strong.co2 > rate.strong.plain);
+  assert.match(right('p-saturate').en, /^Turn on lamps/);
+  /* a-shade: more light but too hot and slower */
+  assert.match(Q('a-shade').prompt.en, /28 °C, photosynthesis rate 50;.*41 °C, rate 20/);
+  assert.equal(M.tempFactor(28), 1); assert.ok(M.tempFactor(41) < 0.5);
+  assert.match(right('a-shade').en, /shade/);
+  /* c-greenhouse: 12 °C and a prompt that does not say which factor is the weak one */
+  assert.match(Q('c-greenhouse').prompt.en, /12 °C/);
+  assert.doesNotMatch(Q('c-greenhouse').prompt.en, /\b(but|only 12|cold)\b/);
+  assert.match(right('c-greenhouse').en, /28 °C/);
+  /* the variegated prompt leaves the missing chlorophyll for the child to work out */
+  assert.doesNotMatch(Q('b7-pho-chk-predict-variegated').prompt.vi + Q('b7-pho-chk-predict-variegated').figure.svg, /diệp lục/);
+  assert.equal(4 * 30000 > 100000, true);
 });

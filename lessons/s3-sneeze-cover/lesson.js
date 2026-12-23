@@ -1,116 +1,159 @@
-/* s3-sneeze-cover — Hắt hơi che bằng gì? (Vòng 3 — vòng cuối)
+/* s3-sneeze-cover — Hắt hơi che bằng gì? (Vòng 4 — NC-NEON-29)
  * Liên môn: TNXH 3 (Vệ sinh xung quanh nhà & phòng bệnh — KNTT) × Toán 3 (Nhân chia trong phạm vi 100, đo mét, nhiệt kế).
  * Nguồn tham khảo: WHO Infection Prevention and Control of Acute Respiratory Infections (2014 — Respiratory Hygiene),
+ *   CDC Coughing and Sneezing / Handwashing (2024),
  *   SGK Tự nhiên và Xã hội 3 & Toán 3 (Kết nối tri thức với cuộc sống).
- * Luật 43 & 76 (Lớp 3): không dùng %, không số thập phân, không >=/<=; p2 và p6 là tình huống quyết định khoa học.
- * Luật 52 & 59: không lộ "1–2 m", không lộ w1/p5/a1/a3; "rửa tay xà phòng" chỉ tối đa 2 câu (p2, p3).
- * Luật 72: cân bằng độ dài lựa chọn, thay hết lựa chọn vô lý bằng ngộ nhận thật.
- * Luật 73 & 77: toàn bộ SVG (hook, why, connect, summary, keyPoints) dùng viewBox 400, size 21 (>= 17,85 px trên điện thoại 390 px), lề ô >= 16 px.
+ * Luật 43 & 76 (Lớp 3): không dùng %, không số thập phân, không >=/<=; câu hỏi gắn quyết định khoa học đời sống.
+ * Luật 52 & 59: không lộ "1–2 m" ở phần trước; mỗi câu một tình huống khác nhau.
+ * Hình: vẽ bạn nhỏ, ghế, đồ vật; mỗi nhãn là một cặp vi / en trong <g class="bi-svg"> để đổi theo ngôn ngữ.
+ * Luật 72: rút gọn mọi lựa chọn dưới 50 ký tự (1 ý rõ, lý do chuyển vào phản hồi), cân bằng độ dài VI và EN.
+ * Luật 91: toàn bộ SVG dùng viewBox rộng <= 400, chữ VI >= 22, chữ EN >= 18, khoảng cách dòng >= 1.1 lần chữ VI, không vượt khung.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
-  var INK = '#1e293b', PAPER = '#f8fafc', BLUE = '#2563eb', GREEN = '#15803d', AMBER = '#b45309', RED = '#dc2626', TEAL = '#0f766e';
+  var KL = root.KL;
+  var INK = '#1e293b', PAPER = '#f8fafc', BLUE = '#2563eb', GREEN = '#15803d', AMBER = '#b45309', RED = '#dc2626';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function svgWrap(w, h, body, bg) {
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function opt(vi, en, fvi, fen, correct) {
+    var o = { text: q(vi, en) };
+    if (correct) o.correct = true;
+    o.feedback = q(fvi, fen);
+    return o;
+  }
+  /* Cặp nhãn VI (22) / EN (18), hai dòng cách 26 */
+  function T(x, y, vi, en, fill) {
+    var at = ' x="' + x + '" text-anchor="middle" fill="' + (fill || INK) + '"';
+    return '<g class="bi-svg"><text class="vi"' + at + ' y="' + y + '" font-size="22" font-weight="800">' + esc(vi) + '</text>' +
+      '<text class="en"' + at + ' y="' + (y + 26) + '" font-size="18">' + esc(en) + '</text></g>';
+  }
+  /* Số dùng chung hai ngôn ngữ */
+  function N(x, y, text, fill) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + (fill || INK) + '">' + text + '</text>';
+  }
+  function box(x, y, w, h, fill, stroke) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+  }
+  function line(d, stroke, w) { return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function svgWrap(w, h, body) {
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="' + w + '" height="' + h + '" rx="16" fill="' + (bg || PAPER) + '"/>' + body + '</svg>';
+      '<rect width="' + w + '" height="' + h + '" rx="16" fill="' + PAPER + '"/>' + body + '</svg>';
   }
 
-  /* Hook (Luật 77: viewBox 400×272, size 21) */
+  /* Bạn nhỏ nhìn nghiêng, mặt quay sang phải; gốc toạ độ ở giữa đầu.
+   * pose: open (không che) · away (quay mặt đi, không che) · hands (hai bàn tay) · elbow (khuỷu tay) · tissue (khăn giấy) · calm (bình thường) */
+  function kid(x, y, s, pose, shirt, flip) {
+    shirt = shirt || '#38bdf8';
+    var SKIN = '#fcd9b6', LINE = '#9a5b2e', HAIR = '#3f2a1d';
+    function P(d, stroke, w, fill) { return '<path d="' + d + '" fill="' + (fill || 'none') + '" stroke="' + stroke + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    function arm(d) { return P(d, '#0f172a', 19) + P(d, shirt, 16); }
+    function hand(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>'; }
+    var calm = pose === 'calm';
+    var head = '<path d="M26,-8 Q39,3 28,9 Z" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>' +
+      '<circle cx="0" cy="0" r="30" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>' +
+      '<path d="M-31,6 A31,31 0 0 1 24,-20 Q8,-22 -4,-10 Q-12,-2 -16,16 Q-26,18 -31,6 Z" fill="' + HAIR + '"/>' + hand(-9, 5, 5) +
+      (calm ? '<circle cx="15" cy="-4" r="3" fill="' + HAIR + '"/>' + P('M12,14 Q19,20 25,13', LINE, 2.5)
+        : P('M9,-3 Q15,-9 21,-3 M8,-13 L20,-11', HAIR, 2.5) + '<ellipse cx="21" cy="16" rx="5.5" ry="4.5" fill="#7f1d1d"/>');
+    var out = '<path d="M-34,92 Q-36,40 -4,36 Q28,40 28,92 Z" fill="' + shirt + '" stroke="#0f172a" stroke-width="1.5"/><rect x="-10" y="24" width="18" height="17" rx="6" fill="' + SKIN + '"/>' +
+      (pose === 'away' ? '<g transform="scale(-1 1)">' + head + '</g>' : head);
+    if (pose === 'hands') out += arm('M0,58 L36,64 L35,34') + '<ellipse cx="26" cy="13" rx="14" ry="16" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="1.5"/>' + P('M18,6 h17 M16,12 h20 M17,18 h18', LINE, 1.3);
+    else if (pose === 'elbow') out += hand(-6, 3, 8) + arm('M-2,62 L42,16 L4,8');
+    else if (pose === 'tissue') out += arm('M0,58 L36,64 L36,36') + '<path d="M16,-2 L40,-8 L44,14 L40,30 L22,30 L14,16 Z" fill="#fff" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>' + hand(36, 24, 8);
+    else out += arm('M-2,60 L-4,82');
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (flip ? -s : s) + ' ' + s + ')">' + out + '</g>';
+  }
+  function drop(x, y, r, fill) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (fill || '#ef4444') + '"/>'; }
+  function doorHandle(x, y) {
+    return '<rect x="' + (x - 26) + '" y="' + (y - 24) + '" width="52" height="48" fill="#d6a56b" stroke="#7c4a1e" stroke-width="2"/><rect x="' + (x + 6) + '" y="' + (y - 14) + '" width="10" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>' +
+      '<path d="M' + (x + 11) + ',' + (y - 4) + ' h-24" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round"/>';
+  }
+  function penBox(x, y) {
+    return ['#2563eb', '#f59e0b', '#7c3aed', '#0f766e'].map(function (c, i) {
+      var px = x - 17 + i * 10;
+      return '<path d="M' + px + ',' + (y + 2) + ' v-18 l4,-8 l4,8 v18 z" fill="' + c + '" stroke="#1e293b" stroke-width="1"/>';
+    }).join('') + '<rect x="' + (x - 24) + '" y="' + y + '" width="48" height="24" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="2"/>';
+  }
+
+  /* Hai bàn tay sạch */
+  function cleanHands(x, y, s) {
+    function one(flip) {
+      var f = [[-15, -30, 24], [-6, -36, 30], [3, -34, 28], [12, -27, 21]].map(function (k) { return '<rect x="' + (k[0] - 1) + '" y="' + k[1] + '" width="8" height="' + (k[2] + 8) + '" rx="4" fill="#fcd9b6" stroke="#9a5b2e" stroke-width="1.5"/>'; }).join('');
+      return '<g transform="translate(' + (flip ? 26 : -26) + ' 0) scale(' + (flip ? -1 : 1) + ' 1)"><rect x="-13" y="18" width="24" height="18" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>' +
+        line('M12,8 L22,-8', '#9a5b2e', 10) + line('M12,8 L22,-8', '#fcd9b6', 7.5) + f + '<rect x="-17" y="-8" width="33" height="28" rx="10" fill="#fcd9b6" stroke="#9a5b2e" stroke-width="1.5"/><rect x="-15" y="-9" width="29" height="10" fill="#fcd9b6"/></g>';
+    }
+    var star = function (cx, cy) { return '<path d="M' + cx + ',' + (cy - 9) + ' l2.5,6.5 l6.5,2.5 l-6.5,2.5 l-2.5,6.5 l-2.5,-6.5 l-6.5,-2.5 l6.5,-2.5 z" fill="#facc15"/>'; };
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + one(false) + one(true) + star(0, -34) + star(-56, -18) + star(56, -18) + '</g>';
+  }
+  /* Lớp học thoáng: bảng, bàn và luồng gió */
+  function airyClass(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-44" y="-38" width="88" height="36" rx="3" fill="#166534" stroke="#92400e" stroke-width="3"/>' + line('M-34,-26 h30 M-34,-17 h20', '#dcfce7', 2.5) +
+      [-30, 26].map(function (k) { return line('M' + (k - 13) + ',22 v16 M' + (k + 13) + ',22 v16', '#92400e', 4) + '<rect x="' + (k - 19) + '" y="16" width="38" height="7" rx="2" fill="#e7c08a" stroke="#92400e" stroke-width="1.5"/>'; }).join('') +
+      line('M-62,6 H30 Q46,6 44,-6 Q40,-15 32,-8 M-54,14 H52 Q64,14 62,26 Q57,33 51,27', '#38bdf8', 4) + '</g>';
+  }
+
+  /* Mở bài: ba bạn nhỏ, ba tư thế, ba ô cùng một màu, không chữ */
   function figHook() {
-    var s = [
-      T(200, 28, 'Sắp hắt hơi, chưa có khăn giấy', 'About to sneeze, no tissue', { size: 21, weight: 800, fill: INK }),
-      '<rect x="20" y="68" width="360" height="50" rx="10" fill="#fee2e2" stroke="' + RED + '" stroke-width="2"/>',
-      T(200, 90, '1. Không che mũi miệng', '1. Leave uncovered', { size: 21, weight: 800, fill: RED }),
-      '<rect x="20" y="130" width="360" height="50" rx="10" fill="#fffbeb" stroke="' + AMBER + '" stroke-width="2"/>',
-      T(200, 152, '2. Che bằng bàn tay', '2. Cover with palm', { size: 21, weight: 800, fill: AMBER }),
-      '<rect x="20" y="192" width="360" height="50" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2"/>',
-      T(200, 214, '3. Che bằng khuỷu tay', '3. Cover with elbow', { size: 21, weight: 800, fill: GREEN })
-    ];
-    return svgWrap(400, 272, s.join(''));
+    var pose = ['away', 'hands', 'elbow'];
+    return svgWrap(400, 176, pose.map(function (p, i) {
+      var cx = 68 + i * 132;
+      return box(cx - 62, 10, 124, 156, '#eef2ff', '#94a3b8') + kid(cx - (p === 'away' ? -8 : 8), 66, 1.04, p, '#38bdf8') +
+        (p === 'away' ? drop(cx - 26, 90, 2.5) + drop(cx - 36, 82, 3) + drop(cx - 40, 96, 3) + drop(cx - 50, 88, 2.5) + drop(cx - 48, 106, 3) : '');
+    }).join(''));
   }
 
-  /* Why 1 (Luật 52 & 77): bỏ "1–2 m" để không lộ p4; viewBox 400×254, size 21 */
+  /* Ý 1: giọt lớn rơi gần, giọt rất nhỏ lơ lửng (không ghi số mét) */
   function figWhyDroplets() {
-    var s = [
-      T(200, 30, 'Giọt bắn bay ra khi hắt hơi', 'Droplets spray when sneezing', { size: 21, weight: 800, fill: INK }),
-      '<circle cx="52" cy="136" r="20" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      '<path d="M 76 136 Q 168 96 244 180" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="7 5"/>',
-      '<circle cx="140" cy="122" r="5" fill="' + RED + '"/>',
-      '<circle cx="192" cy="140" r="4" fill="' + RED + '"/>',
-      '<circle cx="244" cy="180" r="5" fill="' + RED + '"/>',
-      '<circle cx="284" cy="106" r="3" fill="' + AMBER + '"/>',
-      '<circle cx="320" cy="96" r="3" fill="' + AMBER + '"/>',
-      '<circle cx="350" cy="110" r="3" fill="' + AMBER + '"/>',
-      T(140, 212, 'Giọt lớn rơi gần', 'Big drops fall near', { size: 21, weight: 800, fill: RED }),
-      T(316, 152, 'Giọt nhỏ', 'Tiny mist', { size: 21, weight: 800, fill: AMBER })
-    ];
-    return svgWrap(400, 254, s.join(''));
+    var big = [[104, 122, 5], [124, 130, 6], [142, 146, 5], [156, 168, 6], [168, 192, 6], [150, 206, 5], [182, 207, 6], [126, 158, 5]];
+    var tiny = [[190, 84], [214, 100], [232, 78], [252, 94], [270, 74], [288, 100], [306, 82], [326, 96], [344, 76], [362, 92], [240, 112], [300, 114], [350, 112]];
+    return svgWrap(400, 272, line('M14,214 H386', '#94a3b8', 4) + kid(58, 106, 1.12, 'open', '#38bdf8') +
+      line('M96,124 Q158,122 180,196', '#ef4444', 2) + big.map(function (d) { return drop(d[0], d[1], d[2]); }).join('') +
+      tiny.map(function (d) { return drop(d[0], d[1], 2.4, AMBER); }).join('') + line('M196,122 q14,-8 28,0 t28,0 t28,0 t28,0 t28,0', '#fbbf24', 2) +
+      T(286, 32, 'Giọt nhỏ lơ lửng', 'Tiny drops float', AMBER) + T(200, 236, 'Giọt lớn rơi gần', 'Big drops fall near', RED));
   }
 
-  /* Why 2 (Luật 52, 73 & 77): không lộ đáp án w1, không tràn ô "Bạn khác"; viewBox 400×254, size 21 */
+  /* Ý 2: chắn giọt bắn và giữ sạch đồ dùng chung */
   function figWhyHand() {
-    var s = [
-      T(200, 30, 'Hai hướng giữ sạch lớp học', 'Two ways to keep class clean', { size: 21, weight: 800, fill: INK }),
-      '<rect x="20" y="76" width="360" height="62" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      T(200, 102, '1. Chặn giọt bắn qua khí', '1. Block spray in the air', { size: 21, weight: 800, fill: BLUE }),
-      '<rect x="20" y="156" width="360" height="62" rx="12" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2.5"/>',
-      T(200, 182, '2. Giữ sạch vật dùng chung', '2. Keep shared items clean', { size: 21, weight: 800, fill: GREEN })
-    ];
-    return svgWrap(400, 254, s.join(''));
+    return svgWrap(400, 226, box(8, 8, 188, 210, '#fff', BLUE) + box(204, 8, 188, 210, '#fff', GREEN) +
+      kid(94, 58, 0.92, 'elbow', '#38bdf8') + doorHandle(256, 80) + penBox(340, 82) + line('M222,128 H374', '#94a3b8', 4) +
+      T(102, 178, 'Chắn giọt bắn', 'Block the spray', BLUE) + T(298, 178, 'Đồ chung sạch', 'Keep items clean', GREEN));
   }
 
-  /* Connect (Luật 52 & 77, mục 2 & 5): viewBox 400×260, size 21; bỏ hộp "Cửa sổ mở" (tránh lộ p5), gắn thùng rác có nắp (s3-home-hygiene) */
+  /* p4: năm ghế cùng một màu, cách đều 80 px = 1 m; số ghế và "1 m" dùng chung hai ngôn ngữ */
   function figConnect() {
-    var s = [
-      T(200, 28, 'Khoảng cách bàn học tới An', 'Desk distances from An', { size: 21, weight: 800, fill: INK }),
-      '<line x1="36" y1="126" x2="364" y2="126" stroke="#94a3b8" stroke-width="4"/>',
-      '<circle cx="52" cy="126" r="14" fill="' + RED + '"/>',
-      T(52, 82, 'An', '0 m', { size: 21, weight: 800, fill: RED }),
-      '<circle cx="150" cy="126" r="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      T(150, 82, 'Bình', '1 m', { size: 21, weight: 800, fill: BLUE }),
-      '<circle cx="248" cy="126" r="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      T(248, 82, 'Chi', '2 m', { size: 21, weight: 800, fill: BLUE }),
-      '<circle cx="346" cy="126" r="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>',
-      T(346, 82, 'Dũng', '3 m', { size: 21, weight: 800, fill: GREEN }),
-      '<rect x="20" y="176" width="360" height="58" rx="12" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2"/>',
-      T(200, 200, 'Cạnh góc lớp: thùng rác có nắp', 'Corner: lidded trash bin', { size: 21, weight: 800, fill: TEAL })
-    ];
-    return svgWrap(400, 260, s.join(''));
+    var s = T(200, 28, 'Ghế chờ phòng y tế', 'Clinic waiting chairs');
+    for (var i = 0; i < 5; i++) {
+      var x = 40 + i * 80;
+      s += line('M' + (x - 18) + ',118 V206 M' + (x + 18) + ',172 V206', '#475569', 5) + '<rect x="' + (x - 21) + '" y="112" width="7" height="58" rx="3" fill="#93c5fd" stroke="#475569" stroke-width="1.5"/>' +
+        '<rect x="' + (x - 21) + '" y="166" width="42" height="9" rx="3" fill="#93c5fd" stroke="#475569" stroke-width="1.5"/>';
+      if (i === 1) s += line('M' + (x - 2) + ',160 H' + (x + 20) + ' V200 h8', '#1e3a8a', 11) + kid(x, 104, 0.62, 'elbow', '#fbbf24');
+      s += N(x, 234, String(i + 1));
+      if (i < 4) s += line('M' + (x + 4) + ',252 H' + (x + 76) + ' M' + (x + 11) + ',246 l-7,6 l7,6 M' + (x + 69) + ',246 l7,6 l-7,6', '#64748b', 2.5) + N(x + 40, 282, '1 m', '#334155');
+    }
+    return svgWrap(400, 296, line('M10,208 H390', '#94a3b8', 4) + s);
   }
 
-  /* Summary map (Luật 77: viewBox 400×260, size 21) */
+  /* Tổng kết: ba thói quen, mỗi dòng một hình */
   function figSummaryMap() {
-    var s = [
-      T(200, 26, 'Ba thói quen sạch ở lớp', 'Three clean class habits', { size: 21, weight: 800, fill: INK }),
-      '<rect x="20" y="64" width="360" height="54" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
-      T(200, 88, '1. Chặn giọt bắn đúng cách', '1. Block droplets properly', { size: 21, weight: 800, fill: BLUE }),
-      '<rect x="20" y="130" width="360" height="54" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>',
-      T(200, 154, '2. Giữ bàn tay luôn sạch', '2. Keep hands clean', { size: 21, weight: 800, fill: GREEN }),
-      '<rect x="20" y="196" width="360" height="50" rx="10" fill="#fffbeb" stroke="' + AMBER + '" stroke-width="2"/>',
-      T(200, 218, '3. Giữ lớp học sạch sẽ', '3. Keep classroom tidy', { size: 21, weight: 800, fill: AMBER })
-    ];
-    return svgWrap(400, 260, s.join(''));
+    function row(y, color, pic, vi, en) { return box(10, y, 380, 104, '#fff', color) + pic + T(262, y + 48, vi, en, color); }
+    return svgWrap(400, 344, row(8, BLUE, kid(74, 46, 0.66, 'elbow', '#38bdf8'), 'Chắn giọt bắn', 'Block the spray') +
+      row(120, GREEN, cleanHands(80, 176, 0.88), 'Giữ tay sạch', 'Keep hands clean') +
+      row(232, AMBER, airyClass(80, 284, 0.92), 'Lớp thoáng khí', 'Fresh air in class'));
   }
 
-  /* Luật 77, 73 & 61: thẻ ý chính riêng của s3 — viewBox 400×104, size 21, lề >= 16 px */
-  function figKpPill(accent, bg, vi, en) {
-    return '<svg viewBox="0 0 400 104" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="10" y="10" width="380" height="84" rx="22" fill="' + bg + '" stroke="' + accent + '" stroke-width="2.5"/>' +
-      '<circle cx="40" cy="52" r="13" fill="' + accent + '"/>' +
-      T(220, 48, vi, en, { size: 21, weight: 800, fill: INK }) + '</svg>';
-  }
+  /* Thẻ ý chính: một hình, một nhãn */
+  function figKp(pic, vi, en, color) { return svgWrap(400, 200, pic + T(200, 160, vi, en, color)); }
 
   KL.registerLesson({
     id: 's3-sneeze-cover',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q(
-      'Khi buồn ho hay hắt hơi trong lớp, che bằng gì để giọt bắn không bay sang bạn và bàn tay vẫn sạch khi cầm nắm đồ dùng chung?',
-      'When you cough or sneeze in class, how should you cover up so droplets do not reach friends and your hands stay clean?'
+      'Khi buồn ho hay hắt hơi trong lớp, che bằng gì để giúp giảm giọt bắn bay sang bạn và giữ bàn tay sạch khi cầm đồ dùng chung?',
+      'When you cough or sneeze in class, how should you cover up to help reduce droplets reaching friends and keep hands clean?'
     ),
     terms: [
       { vi: 'giọt bắn', en: 'respiratory droplets', note: q('những hạt nước nhỏ li ti bắn ra từ mũi miệng khi ho hoặc hắt hơi', 'tiny liquid drops sprayed from the nose and mouth during a cough or sneeze') },
@@ -126,23 +169,23 @@
     steps: {
       hook: {
         scenario: q(
-          'Giữa giờ học, con bỗng thấy ngứa mũi và sắp hắt hơi mà trên bàn không có sẵn khăn giấy. Trong ba cách dưới đây, cách nào vừa chắn giọt bắn vừa giữ bàn tay sạch?',
-          'Mid-class, a sudden sneeze hits and there is no tissue on your desk. Which of these three choices both blocks droplets and keeps your hands clean?'
+          'Đang giờ học, con ngứa mũi, sắp hắt hơi mà không có khăn giấy.',
+          'In class your nose tickles. You are about to sneeze and have no tissue.'
         ),
         figure: {
           svg: figHook(),
-          alt: q('Ba cách phản ứng khi bất ngờ hắt hơi: không che, che bằng bàn tay và che bằng khuỷu tay.', 'Three ways to react to a sudden sneeze: no cover, bare palm, and inner elbow.')
+          alt: q('Ba bạn nhỏ sắp hắt hơi: một bạn quay mặt đi, một bạn úp hai bàn tay, một bạn gập khuỷu tay.', 'Three children about to sneeze: one turns away, one cups both hands, one bends an elbow.')
         },
         prompt: q('Khi không có sẵn khăn giấy, con nên che mũi và miệng bằng cách nào?', 'When no tissue is on hand, how should you cover your nose and mouth?'),
         options: [
-          { text: q('Không che mũi miệng, chỉ quay nhẹ mặt sang bên cạnh bàn của bạn.', 'Do not cover your nose, just turn your head toward the next desk.') },
-          { text: q('Úp chặt hai lòng bàn tay lên mũi miệng rồi cầm bút viết bài tiếp.', 'Cup both bare palms over your mouth, then pick up your pen again.') },
-          { text: q('Gập cánh tay lại và che kín mũi miệng vào mặt trong khuỷu tay mình.', 'Bend your arm up and cover your nose and mouth into your elbow.') }
+          { text: q('Quay mặt sang bên, không cần che', 'Turn your face away, uncovered') },
+          { text: q('Úp hai bàn tay lại che mũi, miệng', 'Cup both hands over nose, mouth') },
+          { text: q('Gập cánh tay, che vào khuỷu tay', 'Bend your arm, use your elbow') }
         ],
         answer: 2,
         reveal: q(
-          'Đúng rồi! Mặt trong khuỷu tay chắn được phần lớn giọt bắn mà bàn tay vẫn sạch, không làm bẩn bút, vở hay đồ dùng chung.',
-          'Right! Your inner elbow blocks most droplets while keeping your hands clean for pens and classroom items.'
+          '**Che vào khuỷu tay!** Mặt trong khuỷu tay giúp chắn phần lớn giọt bắn mà bàn tay vẫn sạch, giảm lây mầm bệnh sang bút, vở hay đồ dùng chung.',
+          '**Use your elbow!** Your inner elbow helps block most droplets while keeping your hands clean for pens and classroom items.'
         )
       },
       explore: {
@@ -164,13 +207,13 @@
             items: [
               {
                 svg: figWhyDroplets(),
-                alt: q('Giọt bắn lớn rơi gần người hắt hơi, còn giọt rất nhỏ có thể lơ lửng lâu hơn trong phòng.', 'Large droplets fall near the sneezer, while tiny mist can linger longer indoors.'),
-                text: q('Giọt lớn rơi gần; giọt nhỏ lơ lửng lâu hơn.', 'Big drops fall near; tiny mist lingers longer.')
+                alt: q('Bạn nhỏ hắt hơi không che: giọt lớn rơi xuống gần bạn, giọt rất nhỏ lơ lửng trong không khí.', 'A child sneezes uncovered: big drops fall near the child, tiny drops float in the air.'),
+                text: q('Giọt lớn rơi gần; giọt nhỏ lơ lửng lâu hơn.', 'Big drops fall near; tiny drops float longer.')
               },
               {
                 svg: figWhyHand(),
-                alt: q('Cần vừa chặn giọt bắn bay trong không khí vừa giữ sạch các vật dùng chung trong lớp.', 'Block droplets in the air and keep shared classroom surfaces clean.'),
-                text: q('Chặn giọt trong khí và giữ sạch đồ chung.', 'Block air spray and keep shared items clean.')
+                alt: q('Bên trái: bạn nhỏ che hắt hơi vào khuỷu tay. Bên phải: tay nắm cửa và hộp bút dùng chung được giữ sạch.', 'Left: a child sneezes into an elbow. Right: a door handle and a shared pen box are kept clean.'),
+                text: q('Chắn giọt bắn và giữ sạch đồ dùng chung.', 'Block the spray and keep shared items clean.')
               }
             ]
           },
@@ -178,53 +221,60 @@
             type: 'callout',
             kind: 'model',
             text: q(
-              'Ghi nhớ an toàn: Tầm bay của giọt bắn thay đổi tùy sức hắt hơi và luồng gió thực tế trong từng phòng học.',
-              'Safety note: Droplet travel distance varies with sneeze strength and actual airflow inside each classroom.'
+              'Ghi nhớ an toàn: Che mũi miệng và rửa tay giúp giảm lây bệnh; tầm bay giọt bắn tùy sức hắt hơi và luồng gió.',
+              'Safety note: Covering sneezes and washing hands help reduce spread; droplet travel varies with sneeze strength and airflow.'
             )
           },
           {
             type: 'check',
             question: {
-              id: 's3sc-w1',
-              type: 'mcq',
-              prompt: q('Vì sao che hắt hơi bằng lòng bàn tay trần vẫn dễ làm lây bệnh cho bạn khác?', 'Why can covering a sneeze with a bare palm still spread illness to friends?'),
-              options: [
-                { text: q('Vì mầm bệnh dính trên tay rồi truyền qua đồ dùng chung sang bạn.', 'Because germs stick to hands and pass via shared objects to friends.'), correct: true, feedback: q('Chính xác! Tay nắm cửa, vòi nước hay hộp phấn trở thành cầu nối đưa mầm bệnh từ bàn tay chưa rửa sang nhiều bạn.', 'Correct! Doorknobs, taps, and chalk boxes pass germs from unwashed hands to many classmates.') },
-                { text: q('Vì lòng bàn tay không chắn được giọt nào nên giọt vẫn bay hết lớp.', 'Because bare palms block zero drops, so droplets fly across class.'), feedback: q('Lòng bàn tay có chắn bớt giọt bay thẳng, nhưng lại giữ mầm bệnh trên da tay rồi lây qua đồ dùng chung.', 'Palms block some spray, yet they hold germs on your skin and spread them via shared surfaces.') },
-                { text: q('Vì gió quạt trong lớp thổi ngược giọt bắn từ lòng bàn tay bay xa hơn.', 'Because classroom fans blow droplets right back off your palm further.'), feedback: q('Nguy cơ chính của che bằng bàn tay là mầm bệnh bám trên da tay rồi dính sang tay nắm cửa, bút, vở của bạn khác.', 'The main risk of bare palms is germs sticking to your skin and transferring to shared objects.') },
-                { text: q('Vì lòng bàn tay chỉ dính nước sạch chứ không mang theo mầm bệnh.', 'Because bare palms only get clean moisture and carry zero germs.'), feedback: q('Giọt bắn từ mũi miệng có thể mang mầm bệnh bám trên tay cho tới khi rửa sạch bằng xà phòng.', 'Droplets from the nose and mouth can carry germs on your skin until washed away with soap.') }
-              ],
-              explain: q('Che bằng lòng bàn tay làm mầm bệnh bám trên tay; khi ta cầm đồ dùng chung, bạn khác chạm vào sẽ dễ lây bệnh.', 'Covering with bare hands puts germs on your skin; touching shared items passes them to classmates.')
-            }
+            id: 's3sc-w1',
+            type: 'mcq',
+            prompt: q(
+              'Mai lỡ che hắt hơi bằng bàn tay. Lát nữa tới lượt Mai phát bút cho cả lớp. Mai làm gì trước?',
+              'Mai sneezed into her hands by mistake. Soon it is her turn to hand out pens. What should she do first?'
+            ),
+            options: [
+              opt('Rửa tay với xà phòng rồi phát bút', 'Wash with soap, then hand them out',
+                'Đúng. Rửa tay trước thì bút đỡ dính mầm bệnh.', 'Yes. Washing first keeps many germs off the pens.', true),
+              opt('Lau hai tay vào áo rồi phát bút', 'Wipe on her shirt, then hand them out',
+                'Lau vào áo thì mầm bệnh còn trên tay và dính cả áo.', 'Wiping leaves germs on her hands and on her shirt.'),
+              opt('Đợi cho tay thật khô rồi phát bút', 'Let hands dry, then hand them out',
+                'Tay khô chưa chắc là tay sạch.', 'Dry hands are not always clean hands.'),
+              opt('Phát bút xong rồi mới đi rửa tay', 'Hand them out first, wash later',
+                'Lúc đó cả lớp đã cầm bút rồi.', 'By then the whole class has held the pens.')
+            ],
+            explain: q('Tay vừa che hắt hơi thì rửa trước, rồi mới chạm vào đồ dùng chung.', 'If you sneezed into your hands, wash them before touching shared things.')
+          }
           }
         ]
       },
       summary: {
         figure: {
           svg: figSummaryMap(),
-          alt: q('Sơ đồ 3 thói quen: chắn giọt bắn đúng cách, giữ bàn tay sạch và giữ lớp học sạch sẽ.', 'Three-step map: block droplets properly, keep hands clean, and keep the classroom tidy.')
+          alt: q('Ba thói quen: bạn nhỏ che hắt hơi, hai bàn tay sạch và lớp học thoáng khí.', 'Three habits: a child covering a sneeze, two clean hands, and a classroom with fresh air.')
         },
         keyPoints: [
           {
-            svg: figKpPill(BLUE, '#eff6ff', 'Che mũi miệng đúng cách', 'Cover nose properly'),
-            alt: q('Che mũi miệng đúng cách để chặn giọt bắn.', 'Cover nose and mouth properly to block droplets.'),
-            text: q('Che đúng cách để chặn giọt bắn.', 'Cover properly to block droplets.')
+            svg: figKp(kid(196, 48, 0.88, 'elbow', '#38bdf8'), 'Chắn giọt bắn', 'Block the spray', BLUE),
+            alt: q('Bạn nhỏ gập khuỷu tay che khi hắt hơi.', 'A child sneezes into a bent elbow.'),
+            text: q('Che đúng cách giúp chắn giọt bắn.', 'Cover properly to help block droplets.')
           },
           {
-            svg: figKpPill(GREEN, '#f0fdf4', 'Giữ sạch bàn tay của mình', 'Keep your hands clean'),
-            alt: q('Giữ bàn tay sạch giúp đồ dùng chung an toàn.', 'Clean hands keep shared items safe.'),
-            text: q('Giữ tay sạch để đồ chung an toàn.', 'Clean hands keep shared items safe.')
+            svg: figKp(cleanHands(200, 76, 1.4), 'Giữ tay sạch', 'Keep hands clean', GREEN),
+            alt: q('Hai bàn tay sạch.', 'Two clean hands.'),
+            text: q('Giữ tay sạch giúp giảm lây bệnh.', 'Clean hands help reduce germ spread.')
           },
           {
-            svg: figKpPill(AMBER, '#fffbeb', 'Giữ nếp vệ sinh chung', 'Keep class hygiene'),
-            alt: q('Giữ nếp vệ sinh chung giúp lớp học luôn khỏe mạnh.', 'Good shared hygiene habits keep the class healthy.'),
-            text: q('Giữ nếp vệ sinh chung cho cả lớp.', 'Keep shared hygiene habits for class.')
+            svg: figKp(airyClass(200, 74, 1.2) + kid(84, 58, 0.78, 'calm', '#38bdf8') + kid(316, 58, 0.78, 'calm', '#c4b5fd', true), 'Thoáng và thân thiện', 'Fresh air, kind friends', AMBER),
+            alt: q('Lớp học có gió nhẹ, hai bạn nhỏ cười với nhau.', 'A classroom with a light breeze and two children smiling at each other.'),
+            text: q('Giữ lớp thoáng khí, thân thiện với bạn.', 'Keep class airy and kind to friends.')
           }
         ],
         links: [
           {
             lesson: 's3-home-hygiene',
-            note: q('Ôn lại bài Vệ sinh xung quanh nhà (TNXH 3) về thùng rác có nắp và giữ nơi ở sạch sẽ.', 'Review Home Hygiene (Science 3) on lidded bins and keeping spaces clean.')
+            note: q('Ôn lại bài Vệ sinh xung quanh nhà (TNXH 3) về thùng rác có nắp và giữ khoảng cách vệ sinh.', 'Review Home Hygiene (Science 3) on lidded bins and keeping clean spaces.')
           },
           {
             lesson: 'm3-mul-div',
@@ -232,10 +282,6 @@
           }
         ]
       },
-      /* Luật 76 & 59 (Vòng 3):
-       * - p2 & p6 đều là tình huống phải quyết định (không còn phép tính trơn 20×3).
-       * - "rửa tay bằng xà phòng" chỉ là đáp án ở đúng 2 câu (p2, p3).
-       * - p4 nối trực tiếp ý thùng rác có nắp / ruồi muỗi của s3-home-hygiene. */
       practice: {
         questions: [
           {
@@ -247,44 +293,52 @@
               'An sneezes into a tissue, folds it up, and puts it back in his pocket to reuse later. What is likely to happen?'
             ),
             options: [
-              { text: q('Mầm bệnh trên khăn giấy ẩm sẽ bám sang ngón tay ở lần lấy ra sau.', 'Germs on the damp tissue will get onto his fingers next time.'), correct: true, feedback: q('Chính xác! Khăn giấy chỉ dùng một lần rồi bỏ ngay vào thùng rác có nắp để tay không chạm lại mầm bệnh.', 'Correct! Tissues are single-use: toss them in a lidded bin right away so fingers stay clean.') },
-              { text: q('Cất kín trong túi áo tối giúp mầm bệnh tự hết sạch sau vài phút.', 'Keeping it in a dark pocket makes all germs vanish in minutes.'), feedback: q('Trong túi áo ẩm và tối, mầm bệnh không tự biến mất mà còn dễ bám sang tay khi lấy khăn ra.', 'Germs do not vanish in a dark pocket; they stay on the tissue and get on your hands.') },
-              { text: q('Gấp mặt ướt vào bên trong thì mặt giấy ngoài vẫn sạch hoàn toàn.', 'Folding the wet side inside leaves the outer layer completely clean.'), feedback: q('Khăn giấy mỏng nên dịch ẩm và mầm bệnh vẫn thấm qua lớp giấy sang bàn tay.', 'Thin paper lets moisture and germs soak through onto your fingers.') },
-              { text: q('Khăn giấy gấp đôi dày hơn nên chắn giọt bắn tốt hơn tờ khăn mới.', 'A folded used tissue is thicker and blocks spray better than new.'), feedback: q('Khăn ẩm dễ rách và mang sẵn mầm bệnh; mỗi lần hắt hơi cần dùng một tờ khăn mới.', 'A damp tissue tears easily and carries germs; always use a fresh tissue each time.') }
+              { text: q('Mầm bệnh từ khăn ẩm dính sang ngón tay.', 'Germs on the damp tissue get on hands.'), correct: true, feedback: q('Chính xác! Khăn giấy chỉ nên dùng một lần rồi bỏ ngay vào thùng rác có nắp để giảm nguy cơ tay chạm lại mầm bệnh.', 'Correct! Tissues are single-use: toss them in a lidded bin right away to help keep fingers clean.') },
+              { text: q('Cất trong túi tối giúp mầm bệnh tự hết.', 'A dark pocket makes all germs vanish.'), feedback: q('Trong túi áo ẩm và tối, mầm bệnh không tự biến mất mà còn dễ bám sang tay khi lấy khăn ra.', 'Germs do not vanish in a dark pocket; they stay on the tissue and get on your hands.') },
+              { text: q('Gấp mặt ướt vào trong là mặt ngoài sạch.', 'Folding it keeps the outer side clean.'), feedback: q('Khăn giấy mỏng nên dịch ẩm và mầm bệnh vẫn có thể thấm qua lớp giấy sang bàn tay.', 'Thin paper lets moisture and germs soak through onto your fingers.') },
+              { text: q('Khăn gấp đôi dày hơn nên chắn tốt hơn.', 'A folded tissue blocks spray much better.'), feedback: q('Khăn ẩm dễ rách và mang sẵn mầm bệnh; mỗi lần hắt hơi cần dùng một tờ khăn mới.', 'A damp tissue tears easily and carries germs; always use a fresh tissue each time.') }
             ],
-            explain: q('Khăn giấy chỉ dùng một lần rồi bỏ ngay vào thùng rác có nắp để tránh mầm bệnh bám ngược vào bàn tay.', 'Use each tissue once and toss it in a lidded bin so germs do not get back onto your hands.')
+            explain: q('Khăn giấy chỉ dùng một lần rồi bỏ ngay vào thùng rác có nắp để giảm nguy cơ mầm bệnh bám ngược vào bàn tay.', 'Use each tissue once and toss it in a lidded bin to help keep germs off your hands.')
           },
           {
             id: 's3sc-p2',
             type: 'mcq',
             kind: 'real-world',
             prompt: q(
-              'Sau giờ ra chơi, bạn An xả nhanh bàn tay dưới vòi nước 3 giây rồi chạy vào lớp. Bạn Bình chà tay kỹ với xà phòng trong lúc hát trọn bài "Chúc mừng sinh nhật" hai lần (khoảng 20 giây). Bạn nào rửa tay đủ sạch mầm bệnh?',
-              'After recess, An rinses his hands under plain water for 3 seconds and runs inside. Binh scrubs with soap while singing "Happy Birthday" twice (about 20 seconds). Who washed thoroughly enough?'
+              'An xả tay dưới vòi nước 1 phút, không dùng xà phòng. Bình chà tay với xà phòng 20 giây rồi xả nước. Tay bạn nào bớt mầm bệnh hơn?',
+              'An rinses her hands under the tap for 1 minute without soap. Binh rubs his with soap for 20 seconds, then rinses. Whose hands have fewer germs?'
             ),
             options: [
-              { text: q('Bạn An vì rửa 3 giây bằng nước mát là đủ cuốn sạch mầm bệnh rồi.', 'An, because rinsing for 3 seconds in cool water removes all germs.'), feedback: q('Chỉ xả nước 3 giây không đủ cuốn sạch mầm bệnh bám trên da tay; cần chà xà phòng đủ khoảng 20 giây.', 'A 3-second water rinse leaves germs behind; scrub with soap for about 20 seconds.') },
-              { text: q('Bạn Bình vì chà xà phòng đủ 20 giây mới cuốn trôi sạch mầm bệnh.', 'Binh, because scrubbing with soap for 20 seconds washes germs away.'), correct: true, feedback: q('Chính xác! Hát bài "Chúc mừng sinh nhật" hai lần mất khoảng 20 giây — đúng thời gian chà xà phòng chuẩn để làm sạch tay.', 'Correct! Singing "Happy Birthday" twice takes about 20 seconds — the right time to wash germs away with soap.') },
-              { text: q('Cả hai bạn đều rửa đủ sạch miễn là có làm ướt lòng bàn tay mình.', 'Both washed clean enough as long as both palms got wet with water.'), feedback: q('Chỉ làm ướt tay 3 giây không sạch bằng chà xà phòng đủ 20 giây trên lòng tay, mu tay và kẽ ngón.', 'Briefly wetting hands does not match scrubbing with soap for a full 20 seconds.') },
-              { text: q('Cả hai đều chưa đủ vì mỗi lần rửa tay bắt buộc phải chà 10 phút.', 'Neither washed enough because every wash must last a full 10 minutes.'), feedback: q('Không cần tới 10 phút; chỉ cần chà kỹ với xà phòng khoảng 20 giây là đã đạt chuẩn vệ sinh.', 'You do not need 10 minutes; scrubbing thoroughly with soap for about 20 seconds is enough.') }
+              opt('An, vì An rửa lâu hơn Bình nhiều', 'An, who washed for much longer',
+                'Lâu hơn nhưng thiếu xà phòng thì mầm bệnh khó trôi.', 'Longer, but without soap germs do not come off easily.'),
+              opt('Bình, vì xà phòng làm bẩn dễ trôi', 'Binh, as soap helps dirt wash off',
+                'Đúng. Chà xà phòng khoảng 20 giây giúp tay bớt mầm bệnh.', 'Yes. Rubbing with soap for about 20 seconds cuts down germs.', true),
+              opt('Như nhau, vì tay ai cũng được xả', 'The same, as both rinsed with water',
+                'Bình còn chà xà phòng, nên mầm bệnh trôi nhiều hơn.', 'Binh also used soap, so more germs washed off.'),
+              opt('Không ai, vì phải rửa đủ 10 phút', 'Neither; it takes a full 10 minutes',
+                'Không cần lâu thế. Khoảng 20 giây với xà phòng là đủ.', 'No need for that long. About 20 seconds with soap is enough.')
             ],
-            explain: q('Bạn Bình rửa đúng cách: chà tay kỹ với xà phòng khoảng 20 giây (bằng hai lượt hát "Chúc mừng sinh nhật") giúp cuốn sạch mầm bệnh.', 'Binh washed properly: scrubbing with soap for about 20 seconds (singing "Happy Birthday" twice) removes germs.')
+            explain: q('Xà phòng cùng với chà kỹ khoảng 20 giây giúp giảm mầm bệnh nhiều hơn chỉ xả nước.', 'Soap and about 20 seconds of rubbing remove more germs than water alone.')
           },
           {
             id: 's3sc-p3',
             type: 'mcq',
             kind: 'find-error',
             prompt: q(
-              'Nam hắt hơi vào lòng bàn tay, sau đó lau nhanh tay vào vạt áo đồng phục rồi bảo: "Tay khô rồi là sạch mầm bệnh!" Bạn Nam đã hiểu nhầm ở điểm nào?',
-              'Nam sneezes into his palm, wipes his hand on his shirt, and says: "My hand is dry now, so all germs are gone!" What did Nam get wrong?'
+              'Nam gập khuỷu tay che miệng khi hắt hơi, nhưng mũi vẫn ở ngoài. Nam bảo: "Che miệng là đủ rồi!" Nam nhầm ở đâu?',
+              'Nam covers his mouth with his elbow when he sneezes, but his nose is outside. "Covering my mouth is enough!" he says. What is his mistake?'
             ),
             options: [
-              { text: q('Lau vào áo chỉ làm dính thêm lên áo; vẫn cần rửa tay xà phòng.', 'Wiping on clothes spreads germs to the shirt; soap is still needed.'), correct: true, feedback: q('Chính xác! Mầm bệnh vẫn bám trên bàn tay và dính thêm lên áo; chỉ rửa tay xà phòng mới cuốn trôi chúng.', 'Correct! Germs stay on the skin and shirt; only soap and water wash them away.') },
-              { text: q('Nam cần lau tay vào mặt bàn gỗ thay cho áo thì mầm bệnh mới sạch.', 'Nam should wipe his hand on the wooden desk to remove all germs.'), feedback: q('Lau lên bàn càng làm mầm bệnh bám vào đồ dùng chung để bạn khác chạm phải; phải rửa tay bằng xà phòng.', 'Wiping on the desk puts germs onto shared surfaces; wash with soap instead.') },
-              { text: q('Nam nên vẩy mạnh hai bàn tay trong không khí cho khô thật nhanh.', 'Nam should shake both hands hard in the air so they dry faster.'), feedback: q('Vẩy tay không rửa trôi mầm bệnh bám trên da tay mà còn làm bắn thêm giọt ra xung quanh.', 'Shaking hands does not remove germs and can flick droplets around.') },
-              { text: q('Nam nói đúng vì mầm bệnh chỉ tồn tại được khi bàn tay còn ướt.', 'Nam is right because germs can only stay alive while hands feel wet.'), feedback: q('Nhiều mầm bệnh vẫn sống được trên tay khô và bề mặt đồ vật, nên vẫn cần rửa tay bằng xà phòng.', 'Many germs survive on dry skin and surfaces, so washing with soap is still necessary.') }
+              opt('Hắt hơi thì mũi cũng bắn ra giọt', 'A sneeze sprays from the nose too',
+                'Đúng. Con che kín cả mũi và miệng.', 'Yes. Cover both your nose and your mouth.', true),
+              opt('Phải lấy bàn tay bịt mũi mới kín', 'He must pinch his nose by hand',
+                'Dùng bàn tay thì mầm bệnh lại dính vào tay.', 'Using a hand puts the germs on the hand.'),
+              opt('Chỉ cần hít mũi vào là không bắn', 'He just needs to sniff in instead',
+                'Hít vào không ngăn được cơn hắt hơi.', 'Sniffing in does not stop a sneeze.'),
+              opt('Nam đúng, giọt chỉ ra từ miệng', 'He is right; only mouths spray',
+                'Hắt hơi thì giọt bắn ra cả từ mũi.', 'In a sneeze droplets come from the nose as well.')
             ],
-            explain: q('Lau tay vào quần áo không loại bỏ được mầm bệnh mà còn làm bẩn áo; cần rửa tay với xà phòng và nước sạch.', 'Wiping on clothes does not remove germs and soils the shirt; wash hands with soap and water.')
+            explain: q('Hắt hơi bắn giọt từ cả mũi và miệng, nên khuỷu tay phải che cả hai.', 'A sneeze sprays from both nose and mouth, so your elbow must cover both.')
           },
           {
             id: 's3sc-p4',
@@ -292,35 +346,43 @@
             kind: 'connect',
             figure: {
               svg: figConnect(),
-              alt: q('Dãy bàn có An (0 m) đang hắt hơi không che, Bình ngồi cách 1 m, Chi cách 2 m và Dũng cách 3 m, góc lớp có thùng rác có nắp.', 'Classroom row with An (0 m) sneezing uncovered, Binh at 1 m, Chi at 2 m, and Dung at 3 m, plus a lidded trash bin.')
+              alt: q('Hàng năm ghế cách nhau 1 m, bạn ngồi ghế 2 đang ho và che miệng.', 'Five chairs in a row, 1 m apart; a friend in Chair 2 is coughing with the mouth covered.')
             },
             prompt: q(
-              'Bài Vệ sinh xung quanh nhà dạy chặn mầm bệnh ngay tại nguồn, như đậy nắp thùng rác để ruồi, muỗi không mang mầm bệnh đi. Giọt bắn lớn thường rơi trong khoảng 1 đến 2 m. Nếu An không chặn tại nguồn, hai bạn nào ở hình trên sẽ bị giọt bắn lớn rơi tới?',
-              'Home Hygiene teaches blocking germs at the source, like lidding bins so flies and mosquitoes cannot spread germs. Big droplets usually land within 1 to 2 m. If An does not block at the source, which two friends above get hit?'
+              'Nhớ bài Vệ sinh xung quanh nhà: tránh xa nguồn mầm bệnh. Bạn ngồi ghế 2 đang ho, các ghế cách nhau 1 m. Giọt lớn thường rơi trong khoảng 2 m. Ghế nào khó bị giọt lớn rơi tới nhất?',
+              'Recall Home Hygiene: keep away from germs. A friend with a cough sits in Chair 2 and chairs are 1 m apart. Big drops usually land within 2 m. Which chair is hardest for big drops to reach?'
             ),
             options: [
-              { text: q('Cả Bình (cách 1 m) và Chi (cách 2 m) đều nằm trong tầm giọt bắn lớn.', 'Both Binh (1 m away) and Chi (2 m away) sit inside the big-drop zone.'), correct: true, feedback: q('Chuẩn xác! Giọt bắn lớn rơi trong khoảng 1 đến 2 m nên cả Bình và Chi đều bị ảnh hưởng; An cần che mũi miệng và bỏ khăn bẩn vào thùng rác có nắp.', 'Spot on! Big droplets fall within 1 to 2 m, affecting both Binh and Chi; An should cover up and toss used tissues in the lidded bin.') },
-              { text: q('Chỉ có Dũng (cách 3 m) vì giọt bắn lớn bay qua đầu Bình và Chi.', 'Only Dung (3 m away) because big droplets fly right over Binh and Chi.'), feedback: q('Giọt bắn lớn rơi xuống gần trước (khoảng 1 đến 2 m), nên Bình và Chi mới ở trong vùng gần nhất.', 'Big droplets fall closer first (1 to 2 m), placing Binh and Chi in the splash zone.') },
-              { text: q('Không bạn nào bị ảnh hưởng vì giọt bắn chỉ rơi ngay tại bàn của An.', 'No classmate is affected because droplets only drop onto An’s desk.'), feedback: q('Sức hắt hơi đẩy giọt bắn lớn bay xa khoảng 1 đến 2 m chứ không rơi thẳng tại chỗ.', 'A sneeze pushes large droplets about 1 to 2 m forward, not straight down.') },
-              { text: q('Chỉ có Bình (cách 1 m) vì giọt bắn lớn không bay tới khoảng 2 m.', 'Only Binh (1 m away) because big droplets never reach as far as 2 m.'), feedback: q('Giọt bắn lớn có thể bay tới khoảng 2 m, nên cả Bình (1 m) và Chi (2 m) đều nằm trong vùng dễ bị bắn tới.', 'Large droplets can travel about 2 m, putting both Binh (1 m) and Chi (2 m) in range.') }
+              opt('Ghế 5', 'Chair 5',
+                'Đúng. Từ ghế 2 tới ghế 5 là 3 m. Con vẫn vẫy tay chào bạn nhé.', 'Yes. Chair 2 to Chair 5 is 3 m. You can still wave hello.', true),
+              opt('Ghế 1', 'Chair 1',
+                'Ghế 1 ở đầu hàng, nhưng chỉ cách bạn 1 m.', 'Chair 1 is at the end, but only 1 m from your friend.'),
+              opt('Ghế 3', 'Chair 3',
+                'Ghế 3 ngay cạnh bạn, chỉ cách 1 m.', 'Chair 3 is right beside your friend, only 1 m away.'),
+              opt('Ghế 4', 'Chair 4',
+                'Ghế 4 cách 2 m, giọt lớn vẫn có thể rơi tới.', 'Chair 4 is 2 m away; big drops may still land there.')
             ],
-            explain: q('Giọt bắn lớn rơi trong khoảng 1 đến 2 m nên cả Bình (1 m) và Chi (2 m) đều trong tầm ảnh hưởng; giống như đậy kín thùng rác chặn ruồi muỗi, che hắt hơi chặn giọt bắn ngay từ nguồn.', 'Big droplets travel about 1 to 2 m, affecting Binh (1 m) and Chi (2 m); just like lidded bins block flies and mosquitoes, covering sneezes blocks droplets at the source.')
+            explain: q('Ghế 5 cách ghế 2 ba khoảng, tức 3 m, xa hơn 2 m. Giữ khoảng cách mà vẫn thân thiện với bạn.', 'Chair 5 is three gaps from Chair 2, so 3 m, more than 2 m. Keep a distance and stay friendly.')
           },
           {
             id: 's3sc-p5',
             type: 'mcq',
             kind: 'explain',
             prompt: q(
-              'Trong lớp ai cũng biết che miệng khi hắt hơi, nhưng cô giáo vẫn dặn mở cửa sổ cho thoáng gió. Việc mở cửa sổ giúp ích thêm điều gì?',
-              'Everyone in class already covers their sneezes, yet the teacher still asks to open the windows. How does opening windows help even more?'
+              'Trời lạnh nên cả lớp đóng kín cửa. Trong lớp có hai bạn đang ho và đã che đúng cách. Lớp nên làm gì thêm?',
+              'It is cold, so the class has shut every window. Two friends have coughs and cover them properly. What else should the class do?'
             ),
             options: [
-              { text: q('Gió trời lưu thông giúp làm loãng và đẩy các giọt rất nhỏ ra ngoài.', 'Fresh moving air dilutes and carries tiny lingering mist outside.'), correct: true, feedback: q('Tuyệt vời! Các giọt rất nhỏ có thể lơ lửng lâu trong phòng đóng kín; mở cửa sổ thông gió làm không khí trong lớp sạch hơn nhiều.', 'Great! Tiny droplets can linger in a closed room; open windows clear them out.') },
-              { text: q('Gió ngoài trời thổi mạnh làm giọt bắn rơi thẳng xuống sàn ngay tức khắc.', 'Outdoor wind pushes every droplet straight down to the floor at once.'), feedback: q('Không khí lưu thông giúp làm loãng và đẩy các giọt nhỏ lơ lửng ra khỏi phòng chứ không ép chúng rơi tại chỗ.', 'Moving air dilutes and carries tiny lingering mist outside rather than dropping it straight down.') },
-              { text: q('Mở cửa sổ để các bạn không cần che miệng hay rửa tay xà phòng nữa.', 'Opening windows means kids no longer need to cover up or wash hands.'), feedback: q('Thông gió chỉ là một lớp bảo vệ bổ sung; vẫn cần che miệng đúng cách và giữ bàn tay sạch.', 'Ventilation is an extra layer of protection; covering sneezes and clean hands are still essential.') },
-              { text: q('Gió từ ngoài thổi vào sẽ làm sạch hết vi khuẩn bám trên mặt bàn học.', 'Outdoor breeze wipes away all germs sitting on the classroom desks.'), feedback: q('Gió lưu thông đẩy giọt nhỏ trong không khí ra ngoài, còn mặt bàn vẫn cần lau dọn sạch sẽ.', 'Airflow clears tiny airborne mist, while desks still need proper wiping and cleaning.') }
+              opt('Mở hé cửa từng lúc để đổi không khí', 'Open the windows a little at times',
+                'Đúng. Giọt rất nhỏ bay lơ lửng sẽ theo gió ra ngoài bớt.', 'Yes. Some tiny floating drops leave with the moving air.', true),
+              opt('Cứ đóng kín, vì các bạn đã che rồi', 'Keep them shut, as they cover up',
+                'Che chắn được nhiều giọt, nhưng giọt rất nhỏ vẫn có thể lọt ra.', 'Covering blocks many drops, but tiny ones can still escape.'),
+              opt('Đóng kín cửa rồi bật quạt thật mạnh', 'Keep them shut, turn fans on high',
+                'Cửa đóng thì quạt chỉ thổi không khí cũ quanh lớp.', 'With windows shut, fans only move the same air around.'),
+              opt('Bảo hai bạn ho ra ngoài hành lang', 'Send both friends into the corridor',
+                'Đừng để bạn ốm một mình ngoài lạnh. Hãy báo cô giúp bạn.', 'Do not leave ill friends out in the cold. Tell the teacher so they get help.')
             ],
-            explain: q('Mở cửa sổ tạo luồng không khí lưu thông, làm loãng và đẩy các giọt bắn rất nhỏ lơ lửng ra khỏi lớp học.', 'Open windows bring fresh airflow that dilutes and carries tiny lingering droplets outside.')
+            explain: q('Giọt rất nhỏ có thể lơ lửng trong phòng kín. Mở hé cửa từng lúc giúp giảm bớt, kể cả khi trời lạnh.', 'Tiny drops can float in a closed room. Opening windows a little at times helps reduce them, even on cold days.')
           },
           {
             id: 's3sc-p6',
@@ -331,96 +393,111 @@
               'Before a trip, Lan’s group of 4 needs 5 tissues each so nobody reuses a dirty tissue. They currently packed 2 small packs of 8 tissues. Do they have enough, and what should they do?'
             ),
             options: [
-              { text: q('Chưa đủ (cần 20 tờ, mới có 16 tờ), nên mang thêm 1 gói dự phòng.', 'Not enough (need 20, only have 16), so pack 1 extra tissue pack.'), correct: true, feedback: q('Chính xác! 4 × 5 = 20 tờ cần dùng, mà 2 × 8 = 16 tờ (thiếu 4 tờ); mang thêm 1 gói giúp mọi bạn luôn có khăn sạch dùng một lần.', 'Correct! 4 × 5 = 20 needed vs 2 × 8 = 16 packed (short by 4); bringing 1 extra pack keeps everyone supplied.') },
-              { text: q('Đã đủ rồi vì 16 tờ chia cho 4 bạn là mỗi bạn được đúng 5 tờ khăn.', 'Already enough because 16 tissues split among 4 gives 5 each.'), feedback: q('16 : 4 chỉ được 4 tờ mỗi bạn, thiếu so với 5 tờ (4 × 5 = 20 tờ); cần mang thêm 1 gói nữa.', '16 ÷ 4 is only 4 tissues each, short of 5 (4 × 5 = 20 total); pack 1 extra pack.') },
-              { text: q('Chưa đủ nhưng chỉ cần gấp đôi khăn đã dùng để tiết kiệm cho cả tổ.', 'Not enough, so just fold and reuse damp tissues to save paper.'), feedback: q('Tuyệt đối không dùng lại khăn giấy đã bẩn; cần mang thêm ít nhất 4 tờ (1 gói nhỏ) để ai cũng có khăn mới.', 'Never reuse dirty tissues; bring at least 4 more (1 small pack) so everyone uses fresh paper.') },
-              { text: q('Đã thừa rất nhiều vì 2 gói 8 tờ có tổng cộng tận 28 tờ khăn giấy.', 'Way more than enough because 2 packs of 8 make 28 tissues total.'), feedback: q('2 × 8 = 16 tờ chứ không phải 28 tờ; cả tổ cần 4 × 5 = 20 tờ nên vẫn thiếu 4 tờ.', '2 × 8 = 16 tissues, not 28; the group needs 4 × 5 = 20 tissues, so they are short by 4.') }
+              { text: q('Chưa đủ (thiếu 4 tờ), mang thêm 1 gói.', 'Short by 4, so bring one more pack.'), correct: true, feedback: q('Chính xác! 4 × 5 = 20 tờ cần dùng, mà 2 × 8 = 16 tờ (thiếu 4 tờ); mang thêm 1 gói giúp mọi bạn luôn có khăn sạch dùng một lần.', 'Correct! 4 × 5 = 20 needed vs 2 × 8 = 16 packed (short by 4); bringing 1 extra pack keeps everyone supplied.') },
+              { text: q('Đã đủ rồi vì 16 tờ chia 4 được 5 tờ.', 'Enough since 16 split by 4 gives 5.'), feedback: q('16 : 4 chỉ được 4 tờ mỗi bạn, thiếu so với 5 tờ (4 × 5 = 20 tờ); cần mang thêm 1 gói nữa.', '16 ÷ 4 is only 4 tissues each, short of 5 (4 × 5 = 20 total); pack 1 extra pack.') },
+              { text: q('Chưa đủ nhưng gấp khăn cũ dùng lại.', 'Short, so fold and reuse damp paper.'), feedback: q('Không nên dùng lại khăn giấy đã bẩn; cần mang thêm ít nhất 4 tờ (1 gói nhỏ) để ai cũng có khăn mới.', 'Do not reuse dirty tissues; bring at least 4 more (1 small pack) so everyone uses fresh paper.') },
+              { text: q('Đã thừa vì 2 gói 8 tờ là 28 tờ giấy.', 'Plenty since 2 packs of 8 make 28.'), feedback: q('2 × 8 = 16 tờ chứ không phải 28 tờ; cả tổ cần 4 × 5 = 20 tờ nên vẫn thiếu 4 tờ.', '2 × 8 = 16 tissues, not 28; the group needs 4 × 5 = 20 tissues, so they are short by 4.') }
             ],
             explain: q('Cả tổ cần 4 × 5 = 20 tờ, mới có 2 × 8 = 16 tờ (thiếu 4 tờ) nên cần mang thêm 1 gói dự phòng để không ai dùng lại khăn bẩn.', 'The group needs 4 × 5 = 20 tissues and has 2 × 8 = 16 (short by 4), so pack 1 extra pack to avoid reusing dirty tissues.')
           }
         ]
       },
-      /* Luật 59 & 61: a2 tập trung vào bỏ khăn giấy đúng nơi (thùng có nắp) để "rửa tay xà phòng" chỉ ở đúng 2 câu (p2, p3) */
       apply: {
-        intro: q('Áp dụng thói quen che mũi miệng, giữ vệ sinh và quyết định khoa học vào tình huống thật ở trường và ở nhà.', 'Apply smart sneeze habits, hygiene, and science decisions to real school and home situations.'),
+        intro: q('Áp dụng thói quen che mũi miệng, giữ vệ sinh và thái độ thân thiện vào các tình huống thật ở trường và ở nhà.', 'Apply smart sneeze habits, hygiene, and kindness to real school and home situations.'),
         questions: [
           {
             id: 's3sc-a1',
             type: 'mcq',
             kind: 'real-world',
             prompt: q(
-              'Buổi sáng trước khi đi học, Minh thấy mệt, ho nhiều và mẹ cặp nhiệt kế thấy 38 °C (từ 38 °C trở lên là sốt). Minh nên chọn cách nào để an toàn cho mình và cả lớp?',
-              'Before school, Minh feels tired, coughs a lot, and his thermometer reads 38 °C (38 °C or higher is a fever). What is the safest choice for Minh and his class?'
+              'Sáng nay Minh ho và sốt 38 °C. Minh sợ nghỉ học thì thiếu bài. Cách nào tốt nhất cho Minh và cả lớp?',
+              'This morning Minh has a cough and a fever of 38 °C. He worries about missing lessons. What is best for Minh and his class?'
             ),
             options: [
-              { text: q('Báo bố mẹ và xin nghỉ ở nhà nghỉ ngơi để mau khỏe, tránh lây bạn.', 'Tell parents and stay home to rest, heal faster, and protect friends.'), correct: true, feedback: q('Chính xác! Khi bị sốt từ 38 °C trở lên kèm ho, nghỉ ở nhà vừa giúp cơ thể mau hồi phục vừa bảo vệ cả lớp.', 'Correct! Resting at home with a 38 °C fever and cough helps you heal and protects classmates.') },
-              { text: q('Vẫn đi học bình thường và ngồi trước quạt gió để thổi cơn ho đi xa.', 'Still go to school and sit by the fan to blow the cough away.'), feedback: q('Ngồi trước quạt còn thổi giọt bắn bay xa hơn sang các bạn; khi sốt 38 °C nên ở nhà nghỉ ngơi.', 'A fan can blow droplets toward classmates; with a 38 °C fever, staying home is safest.') },
-              { text: q('Vẫn đi học nhưng giữ im lặng không nói chuyện với bạn nào trong lớp.', 'Still go to school and stay quiet without talking to any classmate.'), feedback: q('Ho và hắt hơi vẫn bắn ra giọt mang mầm bệnh dù không nói chuyện; sốt 38 °C cần nghỉ ở nhà.', 'Coughs and sneezes still spray germs even if you stay quiet; a 38 °C fever means stay home.') },
-              { text: q('Uống thật nhiều nước mát rồi chạy nhảy ngoài sân cho ra mồ hôi hết sốt.', 'Drink lots of cold water and run outside to sweat the fever away.'), feedback: q('Khi đang sốt, cơ thể cần nghỉ ngơi và theo dõi cùng người lớn, không nên vận động mạnh hay đi học lây bệnh.', 'A fever needs rest and adult care, not heavy exercise or going to school.') }
+              opt('Nghỉ ở nhà, nhờ bố mẹ chăm sóc', 'Stay home and let parents care for him',
+                'Đúng. Nghỉ cho mau khoẻ. Bài vở hỏi cô và bạn sau.', 'Yes. Rest and get well. Ask about lessons later.', true),
+              opt('Đi học, đeo khẩu trang cả buổi', 'Go to school and wear a mask all day',
+                'Khẩu trang chắn bớt giọt, nhưng Minh đang sốt, cần nghỉ.', 'A mask blocks some drops, but Minh has a fever and needs rest.'),
+              opt('Đi học, ngồi riêng ở bàn cuối lớp', 'Go to school and sit alone at the back',
+                'Ngồi xa vẫn có giọt nhỏ bay trong phòng, và Minh vẫn mệt.', 'Tiny drops still drift in the room, and Minh is still unwell.'),
+              opt('Tự uống thuốc hạ sốt rồi đi học', 'Take fever medicine himself and go',
+                'Con không tự uống thuốc. Hãy báo bố mẹ.', 'Never take medicine on your own. Tell your parents.')
             ],
-            explain: q('Khi nhiệt kế báo từ 38 °C trở lên kèm ho, việc báo người lớn và nghỉ ở nhà giúp bản thân mau khỏe và tránh lây bệnh cho lớp.', 'At 38 °C or higher with a cough, telling parents and staying home helps you recover and keeps classmates safe.')
+            explain: q('Đang sốt và ho thì báo bố mẹ và nghỉ ở nhà: mình mau khoẻ, các bạn đỡ bị lây.', 'With a fever and a cough, tell your parents and stay home: you recover and friends are less likely to catch it.')
           },
           {
             id: 's3sc-a3',
             type: 'mcq',
             kind: 'find-error',
             prompt: q(
-              'Vào buổi sáng trời mát, Huy đóng kín hết cửa sổ lớp học và nói: "Đóng cửa kín thì gió không mang bụi vào, phòng cũng ít mầm bệnh ho cảm hơn!" Câu chỉnh sửa nào đúng nhất?',
-              'On a cool morning, Huy shuts every classroom window and says: "Keeping windows shut blocks dust and means fewer cold germs indoors!" Which correction is best?'
+              'Hà đang ho và sụt sịt. Cô của Hà vừa sinh em bé. Hà nghĩ: "Mình sang thơm má em một cái chắc không sao." Hà nên sửa lại thế nào?',
+              'Ha has a cough and a runny nose. Her aunt has just had a baby. Ha thinks: "One kiss on the baby’s cheek should be fine." How should she change her plan?'
             ),
             options: [
-              { text: q('Phòng đóng kín giữ giọt nhỏ lơ lửng lâu; mở cửa sổ mới giảm lây.', 'Closed rooms trap tiny mist longer; open windows lower germ spread.'), correct: true, feedback: q('Chính xác! Trong lớp đông học sinh, không khí lưu thông từ cửa sổ mở giúp đẩy các giọt nhỏ lơ lửng ra ngoài.', 'Correct! In a full classroom, fresh airflow from open windows carries lingering droplets away.') },
-              { text: q('Huy nói đúng vì phòng càng kín thì giọt bắn càng nhanh rơi xuống sàn.', 'Huy is right because still closed rooms make droplets drop faster.'), feedback: q('Ngược lại, phòng kín không có gió trao đổi khiến giọt rất nhỏ lơ lửng lâu trong không khí.', 'On the contrary, still closed air lets tiny droplets linger much longer.') },
-              { text: q('Chỉ cần đóng kín cửa sổ rồi bật quạt trần mạnh là phòng tự sạch khí.', 'Just shutting the windows and blasting a fan cleans indoor air.'), feedback: q('Quạt trong phòng kín chỉ thổi không khí quay vòng bên trong chứ không đưa không khí sạch từ ngoài vào.', 'A fan in a closed room just blows the same air around instead of bringing fresh air in.') },
-              { text: q('Chỉ nên mở cửa sổ vào buổi trưa nắng gắt, còn buổi sáng luôn đóng kín.', 'Only open windows at hot midday and always keep them shut in mornings.'), feedback: q('Mở cửa sổ cho không khí lưu thông vào mọi buổi học đông người đều giúp đẩy giọt nhỏ lơ lửng ra ngoài.', 'Fresh airflow helps clear lingering droplets whenever a classroom is full, morning or afternoon.') }
+              opt('Gọi video chào em, khỏi ho mới sang', 'Say hi by video, visit when well',
+                'Đúng. Hà vẫn gặp được em mà em đỡ bị lây.', 'Yes. Ha still sees the baby, and the baby is safer.', true),
+              opt('Sang thơm má em thật nhanh rồi về', 'Give a very quick kiss and go home',
+                'Thơm má là rất gần, nhanh mấy cũng dễ lây.', 'A kiss is very close; even a quick one can pass germs.'),
+              opt('Sang bế em, lúc ho thì quay mặt đi', 'Hold the baby, turn away to cough',
+                'Bế em là ở rất gần, tay và áo cũng có mầm bệnh.', 'Holding a baby is very close; hands and clothes carry germs too.'),
+              opt('Không cần sửa, em bé khó bị lây', 'No change; babies hardly catch it',
+                'Em bé mới sinh còn yếu, dễ bị ốm hơn.', 'Newborns are delicate and get ill more easily.')
             ],
-            explain: q('Phòng đóng kín giữ giọt nhỏ lơ lửng lâu hơn; mở cửa sổ giúp không khí lưu thông và giảm nguy cơ lây bệnh qua đường hô hấp.', 'Closed rooms trap tiny droplets longer; opening windows brings fresh air and reduces respiratory spread.')
+            explain: q('Đang ho thì chưa tới gần em bé mới sinh. Hà gọi video, khỏi rồi sang chơi.', 'While you have a cough, do not go near a newborn. Ha can call now and visit when well.')
           },
           {
             id: 's3sc-a2',
             type: 'mcq',
             kind: 'real-world',
             prompt: q(
-              'Ở thư viện trường, con vừa dùng một tờ khăn giấy che cái hắt hơi lớn. Thùng rác có nắp đặt ngay cạnh cửa ra vào. Con nên xử lý tờ khăn giấy ẩm đó thế nào để giữ sạch sách và bàn đọc chung?',
-              'In the school library, you just sneezed into a tissue. A lidded trash bin sits right by the door. How should you handle the damp tissue to keep shared books and tables clean?'
+              'Hắt hơi xong, con ra bồn rửa tay và mới xoa xà phòng vào hai lòng bàn tay. Chỗ nào hay bị quên, cần chà thêm?',
+              'After a sneeze you go to the sink and have only soaped your palms. Which parts are often forgotten and need rubbing too?'
             ),
             options: [
-              { text: q('Bỏ ngay tờ khăn giấy vào thùng rác có nắp rồi làm sạch tay trước khi đọc tiếp.', 'Toss the tissue right into the lidded bin and clean hands before reading.'), correct: true, feedback: q('Chuẩn xác! Bỏ ngay khăn bẩn vào thùng rác có nắp giúp bàn đọc và sách thư viện luôn sạch cho các bạn mượn sau.', 'Spot on! Tossing the dirty tissue into the lidded bin right away keeps shared tables and books clean.') },
-              { text: q('Đặt tạm khăn giấy lên góc bàn đọc, xem hết trang rồi mới đi bỏ sau.', 'Set the used tissue on the corner of the table until finishing the page.'), feedback: q('Đặt khăn đã dùng lên bàn làm mầm bệnh bám vào mặt bàn chung; cần bỏ ngay vào thùng có nắp.', 'Setting a used tissue on the table spreads germs to the table; toss it right away.') },
-              { text: q('Kẹp tờ khăn giấy vào giữa trang sách để đánh dấu chỗ con đang đọc dở.', 'Slip the used tissue between book pages to mark where you stopped.'), feedback: q('Kẹp khăn ẩm vào sách làm bẩn trang sách của thư viện; phải bỏ ngay vào thùng rác có nắp.', 'Putting a damp tissue inside a library book soils the pages; toss it in the lidded bin immediately.') },
-              { text: q('Nhét tờ khăn ẩm vào cặp sách mang về nhà vứt để không phải đứng dậy.', 'Stuff the damp tissue into your backpack to throw away at home later.'), feedback: q('Bỏ khăn ẩm vào cặp làm bẩn sách vở bên trong; cần bỏ ngay vào thùng rác có nắp ở thư viện.', 'Putting a damp tissue in your bag soils your books; toss it in the library lidded bin right away.') }
+              opt('Kẽ ngón, mu bàn tay, đầu ngón tay', 'Between fingers, backs and fingertips',
+                'Đúng. Đó là những chỗ hay bị bỏ sót.', 'Yes. Those spots are often missed.', true),
+              opt('Cổ tay, cẳng tay và cả khuỷu tay', 'Wrists, forearms and even elbows',
+                'Trước hết phải chà đủ các phần của bàn tay đã.', 'First rub every part of the hand itself.'),
+              opt('Hai lòng bàn tay thêm một lần nữa', 'Both palms, one more time around',
+                'Lòng bàn tay đã có xà phòng, chỗ khác thì chưa.', 'Your palms have soap already; other parts do not.'),
+              opt('Ngón cái và ngón trỏ hay cầm bút', 'The thumb and finger that hold a pen',
+                'Hai ngón đó cần chà, nhưng vẫn còn sót nhiều chỗ.', 'Those need rubbing, but many spots are still missed.')
             ],
-            explain: q('Bỏ ngay khăn giấy đã dùng vào thùng rác có nắp và làm sạch tay giúp giữ bàn đọc và sách thư viện luôn sạch sẽ.', 'Toss the used tissue straight into the lidded bin and clean your hands to keep library tables and books clean.')
+            explain: q('Chà cả lòng bàn tay, mu bàn tay, kẽ ngón và đầu ngón với xà phòng khoảng 20 giây.', 'Rub palms, backs, between fingers and fingertips with soap for about 20 seconds.')
           },
           {
             id: 's3sc-a4',
             type: 'mcq',
             kind: 'real-world',
             prompt: q(
-              'Trong bữa ăn trưa chung mâm cùng gia đình, con đang cầm đũa thì bất ngờ thấy buồn ho và sắp hắt hơi. Cách xử lý nào lịch sự và giữ vệ sinh mâm cơm tốt nhất?',
-              'During a shared family lunch, you are holding chopsticks when a sudden cough and sneeze hit. What is the cleanest and most polite reaction?'
+              'Ở phòng y tế, con đang đeo khẩu trang thì hắt hơi. Khẩu trang bị ướt bên trong. Con làm gì tiếp?',
+              'At the school clinic you sneeze while wearing a mask. The inside is now damp. What do you do next?'
             ),
             options: [
-              { text: q('Quay mặt hẳn ra khỏi mâm cơm và che kín vào mặt trong khuỷu tay.', 'Turn completely away from the food tray and cover into your inner elbow.'), correct: true, feedback: q('Tuyệt vời! Quay mặt khỏi mâm cơm và che bằng khuỷu tay vừa không bắn giọt vào thức ăn chung vừa giữ sạch bàn tay cầm đũa.', 'Great! Turning away from the food and using your elbow protects the shared meal and keeps your hands clean.') },
-              { text: q('Cúi mặt xuống sát mâm cơm để giọt bắn không bay sang người ngồi đối diện.', 'Lean down close to the food tray so droplets miss the person across.'), feedback: q('Cúi xuống mâm cơm sẽ làm giọt bắn rơi thẳng vào thức ăn chung của cả nhà! Phải quay hẳn mặt ra ngoài và che khuỷu tay.', 'Leaning over the tray sprays droplets right onto shared food! Turn away and cover with your elbow.') },
-              { text: q('Che nhanh bằng bàn tay không cầm đũa rồi dùng ngay tay đó múc canh.', 'Cover quickly with your free bare palm and then ladle soup with it.'), feedback: q('Bàn tay trần vừa che hắt hơi sẽ làm bẩn muôi canh chung; hãy che bằng khuỷu tay hoặc rửa tay sạch trước khi cầm muôi.', 'A bare palm passes germs onto the shared soup ladle; use your elbow or clean your hands first.') },
-              { text: q('Cố nín hơi rồi quay nhẹ sang người ngồi bên cạnh để tránh đĩa thức ăn.', 'Hold it partly and turn slightly toward the person sitting beside you.'), feedback: q('Quay sang người bên cạnh sẽ bắn giọt thẳng vào họ; cần quay ra khoảng trống ngoài mâm và che vào khuỷu tay.', 'Turning toward the person beside you sprays them directly; turn into open space and cover with your elbow.') }
+              opt('Xin khẩu trang mới, thay rồi rửa tay', 'Ask for a new mask, swap, wash hands',
+                'Đúng. Khẩu trang cũ bỏ vào thùng rác có nắp.', 'Yes. The old one goes into a lidded bin.', true),
+              opt('Lật mặt ngoài vào trong để đeo tiếp', 'Turn it inside out and wear it again',
+                'Lật lại thì mầm bệnh ra ngoài, tay cũng dính.', 'That turns the germs outward and onto your hands.'),
+              opt('Kéo xuống cằm cho khô rồi đeo tiếp', 'Pull it to your chin to dry, then reuse',
+                'Kéo xuống thì hở mũi miệng, khẩu trang vẫn bẩn.', 'That uncovers your nose and mouth, and it is still dirty.'),
+              opt('Đeo tiếp, vì mặt ngoài vẫn còn khô', 'Keep it on, as the outside is still dry',
+                'Khẩu trang ướt chắn giọt kém hơn, nên thay.', 'A damp mask blocks drops less well, so change it.')
             ],
-            explain: q('Khi ngồi ăn chung, hãy quay mặt ra khỏi mâm cơm và che mũi miệng vào mặt trong khuỷu tay để bảo vệ thức ăn lẫn người xung quanh.', 'At a shared meal, turn away from the food and cover into your inner elbow to protect both food and people.')
+            explain: q('Khẩu trang ướt thì thay cái mới, bỏ cái cũ vào thùng có nắp rồi rửa tay.', 'Change a damp mask, put the old one in a lidded bin, then wash your hands.')
           }
         ],
         mission: q(
-          'Hôm nay ở lớp hoặc ở nhà, hãy tập phản xạ che vào mặt trong khuỷu tay khi giả vờ hắt hơi và tập hát hai lượt "Chúc mừng sinh nhật" khi rửa tay.',
-          'Today at school or home, practice sneezing into your inner elbow and singing "Happy Birthday" twice when washing your hands.'
+          'Hôm nay ở lớp hoặc ở nhà, hãy tập phản xạ che vào mặt trong khuỷu tay khi giả vờ hắt hơi và tập chà kỹ lòng tay, mu tay, kẽ ngón trong hai lượt hát "Chúc mừng sinh nhật".',
+          'Today at school or home, practice sneezing into your inner elbow and scrubbing palms, backs, and between fingers while singing "Happy Birthday" twice.'
         )
       },
       review: {
         cards: [
-          { id: 's3sc-r1', front: q('Không có sẵn khăn giấy mà sắp hắt hơi, con che bằng gì?', 'About to sneeze with no tissue handy — what should you cover with?'), back: q('Gập cánh tay che vào mặt trong khuỷu tay để chặn giọt bắn mà vẫn giữ bàn tay sạch.', 'Cover with your inner elbow to block droplets while keeping your hands clean.') },
-          { id: 's3sc-r2', front: q('Vì sao không nên che hắt hơi bằng lòng bàn tay trần?', 'Why should you avoid covering a sneeze with a bare palm?'), back: q('Mầm bệnh bám lên tay rồi dính sang tay nắm cửa, bút, vòi nước và lây cho nhiều bạn khác.', 'Germs stick to your palm and transfer onto doorknobs, pens, taps, and other classmates.') },
+          { id: 's3sc-r1', front: q('Không có sẵn khăn giấy mà sắp hắt hơi, con che bằng gì?', 'About to sneeze with no tissue handy — what should you cover with?'), back: q('Gập cánh tay che vào mặt trong khuỷu tay để giúp chắn giọt bắn mà vẫn giữ bàn tay sạch.', 'Cover with your inner elbow to help block droplets while keeping your hands clean.') },
+          { id: 's3sc-r2', front: q('Vì sao không nên che hắt hơi bằng lòng bàn tay trần?', 'Why should you avoid covering a sneeze with a bare palm?'), back: q('Mầm bệnh bám lên tay rồi dính sang tay nắm cửa, bút, vòi nước và dễ lây cho bạn khác.', 'Germs stick to your palm and transfer onto doorknobs, pens, taps, and other classmates.') },
           { id: 's3sc-r3', front: q('Giọt bắn lớn khi hắt hơi không che thường rơi trong khoảng bao xa?', 'About how far do large droplets from an uncovered sneeze travel?'), back: q('Khoảng 1 đến 2 m; còn các giọt rất nhỏ có thể lơ lửng lâu hơn trong phòng kín.', 'About 1 to 2 m, while tiny droplets can linger longer in closed rooms.') },
-          { id: 's3sc-r4', front: q('Rửa tay với xà phòng nên chà tay khoảng bao lâu?', 'About how long should you scrub with soap?'), back: q('Khoảng 20 giây (bằng hai lượt hát "Chúc mừng sinh nhật") để cuốn trôi mầm bệnh.', 'About 20 seconds (singing "Happy Birthday" twice) to wash germs away.') },
-          { id: 's3sc-r5', front: q('Ngoài che miệng và rửa tay, mở cửa sổ lớp học giúp ích gì?', 'Besides covering sneezes and handwashing, how do open classroom windows help?'), back: q('Gió trời lưu thông giúp làm loãng và đẩy các giọt rất nhỏ lơ lửng ra khỏi lớp.', 'Fresh airflow dilutes and carries tiny lingering droplets out of the classroom.') }
+          { id: 's3sc-r4', front: q('Rửa tay với xà phòng nên chà tay khoảng bao lâu và chà những chỗ nào?', 'About how long should you scrub with soap, and which spots?'), back: q('Khoảng 20 giây (hai lượt "Chúc mừng sinh nhật"), chà kỹ lòng tay, mu tay, kẽ ngón và đầu ngón tay để giúp giảm mầm bệnh.', 'About 20 seconds (singing "Happy Birthday" twice), scrubbing palms, backs, between fingers, and fingertips to help reduce germs.') },
+          { id: 's3sc-r5', front: q('Ngoài che miệng và rửa tay, mở cửa sổ lớp học giúp ích gì?', 'Besides covering sneezes and handwashing, how do open classroom windows help?'), back: q('Gió trời lưu thông giúp làm loãng và đẩy các giọt rất nhỏ lơ lửng ra khỏi lớp.', 'Fresh airflow helps dilute and carry tiny lingering droplets out of the classroom.') }
         ]
       }
     }

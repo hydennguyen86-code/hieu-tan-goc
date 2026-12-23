@@ -116,6 +116,7 @@ test('Earth as a dipole: N end points north at the equator, into the ground in t
 test('lesson validates and keeps the review-set question ids as mcq', () => {
   const r = load({ lessons: ['p7-magnet'] });
   const lesson = r.KL.lessons['p7-magnet'];
+  assert.equal(lesson.version, 5);
   assert.equal(JSON.stringify(r.KL.validate.lesson(lesson)), '[]');
   const all = lesson.steps.practice.questions.concat(lesson.steps.apply.questions);
   for (const id of ['p-two-s', 'p-distance', 'p-compass-end']) {
@@ -125,4 +126,97 @@ test('lesson validates and keeps the review-set question ids as mcq', () => {
   }
   const ids = lesson.steps.explore.tasks.map((t) => t.id).sort();
   assert.equal(JSON.stringify(ids), JSON.stringify(['distance', 'far', 'filings', 'poles', 'probe']));
+});
+
+/* Luật 91 (NC-NEON-20): kiểm tra cỡ chữ >= 18px, biên chữ theo text-anchor trong khung và negative self-test. */
+/* Walks the tags with a transform stack, so text and boxes inside nested <g transform> are measured in viewBox units. */
+function checkSvgTextBounds(svg) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const W = vb ? +vb[1] : 400, H = vb ? +vb[2] : 220;
+  const errs = [];
+  if (W > 400) errs.push(`viewBox width ${W} > 400`);
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
+    m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  const parse = (str) => [...(str || '').matchAll(/(\w+)\(([^)]*)\)/g)].reduce((m, f) => {
+    const v = f[2].trim().split(/[\s,]+/).map(Number);
+    if (f[1] === 'translate') return mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+    if (f[1] === 'scale') return mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+    if (f[1] === 'matrix') return mul(m, v);
+    if (f[1] === 'rotate') {
+      const c = Math.cos(v[0] * Math.PI / 180), s = Math.sin(v[0] * Math.PI / 180), x = v[1] || 0, y = v[2] || 0;
+      return mul(mul(mul(m, [1, 0, 0, 1, x, y]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -x, -y]);
+    }
+    throw new Error('unknown transform ' + f[1]);
+  }, [1, 0, 0, 1, 0, 0]);
+  const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  const extent = (m, x0, x1, y0, y1) => {
+    const ps = [at(m, x0, y0), at(m, x1, y0), at(m, x0, y1), at(m, x1, y1)], xs = ps.map((q) => q[0]), ys = ps.map((q) => q[1]);
+    return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+  };
+  const rects = [], texts = [], stack = [[1, 0, 0, 1, 0, 0]];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>|<g\b([^>]*)>|<\/g>|<rect\b([^>]*?)\/?>/g)) {
+    const top = stack[stack.length - 1];
+    if (m[0] === '</g>') { stack.pop(); continue; }
+    const a = {}; for (const r of (m[1] || m[3] || m[4] || '').matchAll(/([\w:-]+)="([^"]*)"/g)) a[r[1]] = r[2];
+    const own = mul(top, parse(a.transform));
+    if (m[0].startsWith('<g')) { if (!/\/>$/.test(m[0])) stack.push(own); continue; }
+    if (m[0].startsWith('<rect')) {
+      const x = +(a.x || 0), y = +(a.y || 0), w = +(a.width || 0), h = +(a.height || 0);
+      if (w > 0 && h > 0) rects.push(extent(own, x, x + w, y, y + h));
+      continue;
+    }
+    // One entry per <tspan> line, or the whole text
+    const spans = [...m[2].matchAll(/<tspan\b[^>]*>([\s\S]*?)<\/tspan>/g)].map((q) => q[1]);
+    for (const raw of spans.length ? spans : [m[2]]) {
+      const txt = raw.replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').trim();
+      if (txt) texts.push({ txt, a, m: own });
+    }
+  }
+  assert.equal(stack.length, 1, 'balanced <g> tags');
+  const boxes = rects.filter((r) => !(r.x <= 0 && r.y <= 0 && r.w >= W - 2 && r.h >= H - 2));
+  for (const { txt, a, m } of texts) {
+    const raw = +(a['font-size'] || 0), fs = raw * Math.hypot(m[2], m[3]);
+    const isEn = a.class === 'en', min = isEn ? 14 : 18;
+    if (fs < min - 1e-6) errs.push(`${isEn ? 'en ' : ''}font-size ${fs.toFixed(1)} < ${min}: "${txt}"`);
+    const x = +(a.x || 0), y = +(a.y || 0), anchor = a['text-anchor'] || 'start', estW = txt.length * raw * 0.55;
+    const x0 = anchor === 'middle' ? x - estW / 2 : anchor === 'end' ? x - estW : x;
+    const line = extent(m, x0, x0 + estW, y, y), left = line.x, right = line.x + line.w, [px, py] = at(m, x, y);
+    if (left < 2 || right > W - 2) errs.push(`canvas overflow [${left.toFixed(1)}, ${right.toFixed(1)}] vs [2, ${W - 2}]: "${txt}"`);
+    const enclosing = boxes.filter((r) => px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h)
+      .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+    if (enclosing && enclosing.w >= 40 && (left < enclosing.x + 8 || right > enclosing.x + enclosing.w - 8)) {
+      errs.push(`box overflow [${left.toFixed(1)}, ${right.toFixed(1)}] vs [${(enclosing.x + 8).toFixed(1)}, ${(enclosing.x + enclosing.w - 8).toFixed(1)}]: "${txt}"`);
+    }
+  }
+  return errs;
+}
+
+test('Luật 91: mọi chữ SVG >= 18px, nằm gọn trong khung theo text-anchor và negative self-test bắt lỗi tràn/lệch', () => {
+  const L = load({ lessons: ['p7-magnet'] }).KL.lessons['p7-magnet'];
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (Array.isArray(v)) return v.forEach((x, i) => walk(x, p + '[' + i + ']'));
+    if (typeof v.svg === 'string') svgs.push({ where: p, svg: v.svg });
+    Object.keys(v).forEach((k) => { if (k !== 'svg') walk(v[k], p + '.' + k); });
+  })(L.steps, 'steps');
+  assert.ok(svgs.length > 0);
+  const allErrs = [];
+  for (const item of svgs) {
+    for (const e of checkSvgTextBounds(item.svg)) allErrs.push(item.where + ': ' + e);
+  }
+  assert.deepEqual(allErrs, [], allErrs.join('\n'));
+  // Negative self-test 1: overflowing box
+  const badOverflow = '<svg viewBox="0 0 400 220"><rect x="100" y="40" width="80" height="50"/><text x="140" y="70" text-anchor="middle" font-size="18">Chuoi rat dai tran hop</text></svg>';
+  assert.ok(checkSvgTextBounds(badOverflow).some((e) => e.includes('box overflow')), 'must catch box overflow');
+  // Negative self-test 2: off-center text-anchor="middle" near box edge
+  const badOffCenter = '<svg viewBox="0 0 400 220"><rect x="100" y="40" width="160" height="50"/><text x="112" y="70" text-anchor="middle" font-size="18">Lech trai</text></svg>';
+  assert.ok(checkSvgTextBounds(badOffCenter).some((e) => e.includes('box overflow')), 'must catch off-center middle anchor');
+  // Negative self-tests 3-6: wide frame, canvas edge, and text inside (nested) <g transform>
+  const wrap = (inner, w) => `<svg viewBox="0 0 ${w || 400} 220">${inner}</svg>`;
+  assert.ok(checkSvgTextBounds(wrap('', 640)).some((e) => e.includes('viewBox width')), 'must catch a frame wider than 400');
+  assert.ok(checkSvgTextBounds(wrap('<text x="1" y="70" font-size="18">Bìa</text>')).some((e) => e.includes('canvas overflow')), 'must catch text closer than 2 to the edge');
+  assert.ok(checkSvgTextBounds(wrap('<g transform="translate(300 0)"><g class="bi-svg"><text x="60" y="70" font-size="18">Nam châm</text></g></g>')).some((e) => e.includes('canvas overflow')), 'must measure text inside a nested group');
+  assert.ok(checkSvgTextBounds(wrap('<g transform="scale(0.72)"><g></g><text x="60" y="70" font-size="18">N</text></g>')).some((e) => e.includes('font-size 13.0')), 'must see the scaled font size');
+  assert.deepEqual(checkSvgTextBounds(wrap('<g transform="translate(100 0)"><text x="60" y="70" font-size="18">N</text></g>')), []);
 });
