@@ -50,12 +50,17 @@
   var C_EVAP = '#c2410c', C_COND = '#2563eb', C_RAIN = '#0369a1', C_FLOW = '#0e7490';
   function n1(v) { return +(+v).toFixed(1); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  /** bilingual label, same markup as KL.svg.t (copied so the model needs no DOM helpers) */
+  /** bilingual label (Rule 91: Grade 4 VI >= 21, EN >= 18, gap >= 1.15 * fs; plain <text> when VI === EN) */
   function T(x, y, vi, en, size, fill, anchor) {
+    var fs = Math.max(21, size || 21);
     var a = ' x="' + x + '" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || INK) + '" font-weight="800"';
-    var out = '<g class="bi-svg"><text' + (en && en !== vi ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + esc(vi) + '</text>';
-    if (en && en !== vi) out += '<text class="en"' + a + ' y="' + (y + Math.round(size * 1.05)) + '" font-size="' + Math.round(size * 0.8) + '">' + esc(en) + '</text>';
-    return out + '</g>';
+    if (!en || en === vi) {
+      return '<text' + a + ' y="' + y + '" font-size="' + fs + '">' + esc(vi) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.82));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + fs + '">' + esc(vi) + '</text>' +
+      '<text class="en"' + a + ' y="' + (y + gap) + '" font-size="' + enFs + '">' + esc(en) + '</text></g>';
   }
   function arrow(x1, y1, x2, y2, color, width) {
     var a = Math.atan2(y2 - y1, x2 - x1), L = 15;
@@ -133,12 +138,8 @@
     };
   }
 
-  /* ---------- the landscape, viewBox 0 0 400 300 ----------
-   * Sun top left; sea on the left (x 0..200, from y 228 down); land and a mountain (peak 318,150) on the right;
-   * a river from the mountain down to the sea; the cloud above the mountain (centre 280,66).
-   * Arrows: evaporation UP from the sea (x 128, 222 -> 124); condensation from the high vapour RIGHT into the cloud
-   * (176,96 -> 220,80); rain DOWN beside the cloud (370, 102 -> 150); flow along the river DOWN-LEFT to the sea (268,244 -> 214,260). */
-  var VAP_POS = [[156, 206], [182, 190], [144, 184], [170, 166], [154, 148], [184, 140], [146, 124], [174, 112], [158, 96]];   // bottom to top
+  /* ---------- the landscape, viewBox 0 0 400 300 ---------- */
+  var VAP_POS = [[156, 206], [182, 190], [144, 184], [170, 166], [154, 148], [184, 140], [146, 124], [174, 112], [158, 96]];
   var RAIN_POS = [[236, 118], [262, 130], [288, 116], [314, 128], [248, 150], [274, 158], [300, 146], [326, 152], [224, 142]];
   var CLOUD_W = [0, 72, 100, 128];
   var SC = { cloud: { x: 280, y: 66 } };
@@ -146,45 +147,36 @@
     o = o || {};
     var s = '<rect width="400" height="300" rx="16" fill="#f0f9ff"/>';
     s += sun(44, 44, 20);
-    /* land + mountain, then a tree, then the river */
     s += '<path class="land" d="M200,232 Q232,214 262,190 L318,150 L362,176 L400,164 V284 Q400,300 384,300 H200 Z" fill="#86efac" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round"/>';
     s += '<rect x="371" y="200" width="7" height="22" fill="#92400e"/><circle cx="374" cy="194" r="14" fill="#22c55e" stroke="#15803d" stroke-width="2"/>';
     var rw = o.flow ? 12 : 9;
     s += '<path class="river" d="M326,166 C304,196 276,212 248,222 S212,236 194,240" fill="none" stroke="#38bdf8" stroke-width="' + rw + '" stroke-linecap="round"/>';
-    /* sea */
     s += '<path class="sea" d="M0,228 H202 V300 H16 Q0,300 0,284 Z" fill="' + WATER + '"/>';
     var wave = 'M0,228';
     for (var i = 0; i < 8; i++) wave += ' q12.5,-6 25,0';
     s += '<path d="' + wave + '" fill="none" stroke="' + BLUE + '" stroke-width="3"/>';
-    /* vapour: o.vapour units of 3 rings each, lowest first */
     var nv = Math.max(0, Math.min(VAPOUR_MAX, o.vapour || 0)) * 3;
     for (var v = 0; v < nv; v++) s += vap(VAP_POS[v][0], VAP_POS[v][1]);
     if (o.cold) s += snowflake(236, 26, 11);
-    /* cloud */
     var cl = Math.max(0, Math.min(CLOUD_MAX, o.cloud || 0));
     if (cl > 0) s += cloud(SC.cloud.x, SC.cloud.y, CLOUD_W[cl], cl >= CLOUD_MAX, cl);
-    /* rain */
     if (o.rain) {
       if (!cl) s += cloud(SC.cloud.x, SC.cloud.y, CLOUD_W[2], true, 0);
       RAIN_POS.forEach(function (p) { s += drop(p[0], p[1], 5, '#38bdf8', 'rain'); });
     }
-    /* arrows (with labels when o.labels) */
     var A = o.arrows || {}, L = o.labels;
-    if (A.evap) s += arrow(128, 222, 128, 124, C_EVAP) + (L ? T(8, 150, 'bay hơi', 'evaporation', 22, C_EVAP, 'start') : '');
-    if (A.cond) s += arrow(178, 96, 220, 80, C_COND) + (L ? T(150, 30, 'ngưng tụ', 'condensation', 22, C_COND) : '');
-    if (A.rain) s += arrow(370, 102, 370, 150, C_RAIN) + (L ? T(370, 66, 'mưa', 'rain', 22, C_RAIN) : '');
-    if (A.flow) s += arrow(268, 244, 214, 260, C_FLOW) + (L ? T(322, 252, 'chảy', 'flows', 22, C_FLOW) : '');
+    if (A.evap) s += arrow(128, 222, 128, 124, C_EVAP) + (L ? T(8, 150, 'bay hơi', 'evaporation', 21, C_EVAP, 'start') : '');
+    if (A.cond) s += arrow(178, 96, 220, 80, C_COND) + (L ? T(150, 30, 'ngưng tụ', 'condensation', 21, C_COND) : '');
+    if (A.rain) s += arrow(370, 102, 370, 150, C_RAIN) + (L ? T(370, 62, 'mưa', 'rain', 21, C_RAIN) : '');
+    if (A.flow) s += arrow(268, 244, 214, 260, C_FLOW) + (L ? T(322, 250, 'chảy', 'flows', 21, C_FLOW) : '');
     return s;
   }
   function sceneSvg(o) { return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">' + sceneInner(o) + '</svg>'; }
 
-  /* ---------- the bottle filter, viewBox 0 0 400 330 ----------
-   * The top half of a bottle, upside down (rim y 30, straight sides x 98..242 down to y 196, then narrowing to the neck
-   * x 160..180 at y 234..252), stands in the bottom half (x 92..248, y 226..322) that catches the water.
-   * Layers, top to bottom (the order the water meets them): gravel 58..104, sand 104..150, charcoal 150..196, cotton in the neck. */
+  /* ---------- the bottle filter, viewBox 0 0 400 330 ---------- */
   var FB = { cx: 170, half: 72, yTop: 30, yStraight: 196, yNeck: 234, yEnd: 252, neckHalf: 10 };
   var SLOT = { gravel: [58, 104], sand: [104, 150], charcoal: [150, 196] };
-  var TURB = [  // fill and opacity of the water that comes out, by turbidity 0..3
+  var TURB = [
     ['#bae6fd', 0.85], ['#d6b36a', 0.55], ['#b45309', 0.6], ['#92400e', 0.8]
   ];
   function fHalf(y) {
@@ -217,14 +209,12 @@
     fs = fs || {};
     var layers = fs.layers || [], res = model.filter(layers), tb = res.turbidity, boiled = !!fs.boiled, s = '';
     s += '<rect width="400" height="330" rx="16" fill="#f8fafc"/>';
-    /* the bottom half that catches the water, and the water in it */
     if (fs.poured) {
       s += '<path class="out-water" data-turbidity="' + tb + '" d="M95,284 H245 V314 Q245,319 240,319 H100 Q95,319 95,314 Z" fill="' + TURB[tb][0] + '" fill-opacity="' + TURB[tb][1] + '"/>';
       s += '<line x1="95" y1="284" x2="245" y2="284" stroke="' + (tb ? '#78350f' : BLUE) + '" stroke-width="2.5"/>';
       s += drop(170, 266, 4, TURB[tb][0]) + drop(170, 278, 3, TURB[tb][0]);
     }
     s += '<path d="M92,226 V314 Q92,322 100,322 H240 Q248,322 248,314 V226" fill="none" stroke="' + GLASS + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
-    /* layers inside the upside-down top half */
     s += '<rect x="98" y="30" width="144" height="166" fill="#ffffff"/>' + band(196, 234, '#ffffff', 'neck-bg');
     LAYERS.forEach(function (name) {
       if (layers.indexOf(name) >= 0) s += layerSvg(name);
@@ -237,16 +227,12 @@
       s += '<ellipse cx="130" cy="44" rx="9" ry="4" fill="#65a30d" transform="rotate(-20 130 44)"/><ellipse cx="200" cy="46" rx="8" ry="4" fill="#65a30d" transform="rotate(25 200 46)"/>';
       s += mud(160, 50) + mud(176, 42) + mud(218, 52);
     }
-    /* outline of the top half: rim, sides, narrowing, neck */
     s += '<path class="vessel" d="M94,30 L98,34 L98,196 L160,234 L160,252 M246,30 L242,34 L242,196 L180,234 L180,252" fill="none" stroke="' + GLASS + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
-    /* layer names on the left (grey when the place is still empty) */
     LAYERS.concat(['cotton']).forEach(function (name, i) {
       var on = name === 'cotton' || layers.indexOf(name) >= 0;
-      s += T(48, 86 + i * 46, LAYER_NAME[name].vi, LAYER_NAME[name].en, 22, on ? INK : '#94a3b8');
+      s += T(48, 82 + i * 48, LAYER_NAME[name].vi, LAYER_NAME[name].en, 21, on ? INK : '#94a3b8');
     });
-    /* dirty water poured in at the top */
-    if (fs.poured) s += T(326, 34, 'nước bẩn', 'dirty water', 22, '#92400e') + arrow(282, 70, 250, 52, '#92400e', 5);
-    /* magnifier on the water that came out */
+    if (fs.poured) s += T(326, 34, 'nước bẩn', 'dirty water', 21, '#92400e') + arrow(284, 78, 250, 56, '#92400e', 5);
     if (fs.poured) {
       var mx = 330, my = 190, inner = '';
       for (var m = 0; m < tb * 3; m++) inner += mud(mx - 26 + (m % 4) * 17, my - 18 + Math.floor(m / 4) * 15 + (m % 2) * 4, 3.5);
@@ -254,7 +240,7 @@
       else inner += tick(mx - 15, my + 2, 1);
       s += '<line x1="246" y1="294" x2="298" y2="226" stroke="' + INK + '" stroke-width="2" stroke-dasharray="4 4"/>';
       s += magnifier(mx, my, 44, inner, tb ? '#fef3c7' : '#f0f9ff');
-      s += boiled ? T(330, 270, 'đã đun sôi', 'boiled', 22, '#15803d') : T(330, 270, 'vi khuẩn', 'germs', 22, '#3f6212');
+      s += boiled ? T(338, 274, 'đã đun sôi', 'boiled', 21, '#15803d') : T(338, 274, 'vi khuẩn', 'germs', 21, '#3f6212');
     }
     return s;
   }
@@ -264,7 +250,6 @@
   function copy(s, patch) { var o = { stage: s.stage, vapour: s.vapour, cloud: s.cloud, loops: s.loops }; for (var k in patch) o[k] = patch[k]; return o; }
   var model = {
     STAGES: STAGES, LAYERS: LAYERS, CLOUD_MAX: CLOUD_MAX, VAPOUR_MAX: VAPOUR_MAX, STAGE_NAME: STAGE_NAME, LAYER_NAME: LAYER_NAME,
-    /** The stage after `stage`. 'start' -> 'evaporation'; after 'flow' the cycle starts again with 'evaporation'. */
     next: function (stage) {
       if (stage === 'start') return STAGES[0];
       var i = STAGES.indexOf(stage);
@@ -273,7 +258,6 @@
     },
     start: function () { return { stage: 'start', vapour: 0, cloud: 0, loops: 0 }; },
     canRain: function (c) { return c >= CLOUD_MAX; },
-    /** null when `action` can happen now, otherwise why not */
     check: function (s, action) {
       if (action === 'sun') {
         if (s.stage === 'rain') return 'flow-first';
@@ -302,8 +286,6 @@
       if (action === 'rain') return copy(s, { stage: 'rain', vapour: 0, cloud: 0 });
       return copy(s, { stage: 'flow', vapour: 0, cloud: 0, loops: s.loops + 1 });
     },
-    /** Water poured through the given layers. Each different layer holds back one kind of dirt, so the water gets clearer;
-     *  filtering never kills germs, so it is never safe to drink before boiling. */
     filter: function (layers) {
       var seen = [];
       (layers || []).forEach(function (l) {
@@ -313,13 +295,11 @@
       seen.sort(function (a, b) { return LAYERS.indexOf(a) - LAYERS.indexOf(b); });
       return { layers: seen, turbidity: LAYERS.length - seen.length, boiled: false, germs: true, safeToDrink: false };
     },
-    /** Boiling kills the germs. Only clear water (turbidity 0) that has been boiled is safe to drink. */
     boil: function (st) {
       return { layers: (st.layers || []).slice(), turbidity: st.turbidity, boiled: true, germs: false, safeToDrink: st.turbidity === 0 };
     },
     sceneSvg: sceneSvg,
     filterSvg: filterSvg,
-    /* drawing helpers shared with lesson.js so the pictures match the lab */
     draw: { T: T, arrow: arrow, vap: vap, drop: drop, cloud: cloud, sun: sun, snowflake: snowflake, flame: flame, germ: germ, mud: mud, magnifier: magnifier,
       tick: tick, cross: cross, vessel: vessel, sceneInner: sceneInner, filterInner: filterInner, layerSvg: layerSvg, TURB: TURB,
       colors: { evap: C_EVAP, cond: C_COND, rain: C_RAIN, flow: C_FLOW, water: WATER, blue: BLUE, glass: GLASS, ink: INK } }
@@ -327,19 +307,19 @@
 
   /* ---------------------------------------------------------------- widget */
   var CYCLE_MSG = {
-    start: { vi: 'Con bấm “Nắng chiếu” để bắt đầu.', en: 'Press “Sunshine” to start.' },
-    sun: { vi: 'Nắng làm nước biển ấm lên và bay hơi. Hơi nước bay lên cao. Vòng nét đứt là hơi nước, thật ra mắt không nhìn thấy.', en: 'The sun warms the sea and the water evaporates. The vapour rises. The dashed rings show the vapour; really, you cannot see it.' },
-    cool1: { vi: 'Lên cao gặp lạnh, hơi nước ngưng tụ thành những giọt nước rất nhỏ. Rất nhiều giọt nhỏ tụ lại thành mây.', en: 'High up it is cold. The vapour condenses into very tiny drops of water. Lots of tiny drops make a cloud.' },
-    cool2: { vi: 'Càng nhiều hơi nước ngưng tụ, mây càng dày hơn, nhưng giọt nước còn nhỏ nên chưa rơi xuống.', en: 'More vapour condenses and the cloud gets thicker. The drops are still small, so they do not fall.' },
-    cool3: { vi: 'Mây đã dày và nặng. Các giọt nhỏ nhập lại thành giọt to. Giờ con bấm “Mưa”.', en: 'The cloud is thick and heavy. Tiny drops join into big drops. Now press “Rain”.' },
-    rain: { vi: 'Giọt nước to và nặng quá nên rơi xuống thành mưa, rơi cả trên núi.', en: 'The drops are too big and heavy, so they fall as rain, even on the mountain.' },
-    flow: { vi: 'Nước mưa chảy thành suối, ra sông rồi về biển. Vòng tuần hoàn lặp lại, con bấm “Nắng chiếu” lần nữa nhé.', en: 'The rain water runs into streams and rivers, then back to the sea. The cycle starts again: press “Sunshine” once more.' },
+    start: { vi: 'Con bấm “Nắng chiếu” để bắt đầu quan sát.', en: 'Press “Sunshine” to start observing.' },
+    sun: { vi: 'Nắng sưởi ấm mặt biển, nước bay hơi lên cao. Vòng nét đứt biểu diễn hơi nước vô hình.', en: 'Sunlight warms the sea and water evaporates upwards. Dashed rings stand for invisible vapour.' },
+    cool1: { vi: 'Lên cao gặp lạnh, một phần hơi nước ngưng tụ tạo đám mây mỏng.', en: 'In cold air high up, part of the vapour condenses into a thin cloud.' },
+    cool2: { vi: 'Thêm hơi nước ngưng tụ nên đám mây dày hơn, nhưng hạt nước chưa đủ nặng.', en: 'More vapour condenses so the cloud grows thicker, yet the droplets are still light.' },
+    cool3: { vi: 'Hơi nước đã ngưng tụ thành rất nhiều giọt nhỏ. Đó là đám mây, giờ đã nặng. Con bấm “Mưa”.', en: 'The vapour has condensed into lots of tiny drops. That is a cloud, and it is heavy now. Press “Rain”.' },
+    rain: { vi: 'Nước từ đám mây nặng rơi xuống sườn núi thành cơn mưa.', en: 'Water falls from the heavy cloud onto the mountainside as rain.' },
+    flow: { vi: 'Nước mưa đổ theo dòng sông về lại biển. Con có thể bấm “Nắng chiếu” để chạy vòng mới.', en: 'Rain water runs along the river back to the sea. Press “Sunshine” to start a new loop.' },
     'flow-first': { vi: 'Nước mưa còn ở trên núi. Con bấm “Chảy về biển” trước đã.', en: 'The rain water is still on the mountain. Press “Flow to the sea” first.' },
     'vapour-up': { vi: 'Hơi nước đang bay lên rồi. Giờ con bấm “Lên cao, gặp lạnh”.', en: 'The vapour is already rising. Now press “Up high, cold air”.' },
     'cloud-heavy': { vi: 'Mây đã đủ nặng rồi. Con bấm “Mưa” xem sao.', en: 'The cloud is heavy enough. Press “Rain” and see.' },
     'no-vapour': { vi: 'Chưa có hơi nước bay lên. Con bấm “Nắng chiếu” trước đã.', en: 'There is no vapour rising yet. Press “Sunshine” first.' },
     'no-cloud': { vi: 'Chưa có mây thì chưa có mưa.', en: 'No cloud, no rain.' },
-    'cloud-thin': { vi: 'Mây còn mỏng, giọt nước còn nhỏ và nhẹ nên chưa rơi. Con bấm thêm “Lên cao, gặp lạnh”.', en: 'The cloud is still thin. The drops are small and light, so they do not fall. Press “Up high, cold air” again.' },
+    'cloud-thin': { vi: 'Mây còn mỏng nên chưa mưa được. Con bấm thêm “Lên cao, gặp lạnh”.', en: 'The cloud is still thin, so it cannot rain yet. Press “Up high, cold air” again.' },
     'no-rain': { vi: 'Chưa có mưa thì chưa có nước chảy về biển.', en: 'No rain yet, so no water flows to the sea.' }
   };
   var CLOUD_NAME = [{ vi: 'chưa có', en: 'none' }, { vi: 'mỏng', en: 'thin' }, { vi: 'dày hơn', en: 'thicker' }, { vi: 'dày, nặng', en: 'thick and heavy' }];
@@ -347,7 +327,7 @@
 
   function cycleLab(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi;
-    var st = { view: 'cycle', c: model.start(), msg: CYCLE_MSG.start, f: { layers: [], poured: false, boiled: false }, fmsg: null };
+    var st = { view: 'cycle', c: model.start(), msg: CYCLE_MSG.start, f: { layers: [], poured: false, boiled: false }, fmsg: null, done: {} };
     KL.ui.addStyle('s4-water-cycle', '.swc-lab .wk-btn,.swc-lab .wk-seg button{min-height:48px;font-size:1rem;padding:.35rem .9rem}' +
       '.swc-pane[hidden]{display:none}.swc-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}.swc-lab .wk-btn:disabled{opacity:.35;cursor:not-allowed}' +
       '.swc-lab .swc-fig{max-width:520px;margin:0 auto}');
@@ -389,10 +369,9 @@
       st.c = model.act(st.c, action);
       st.msg = action === 'cool' ? CYCLE_MSG['cool' + st.c.cloud] : CYCLE_MSG[action];
       drawCycle();
-      if (action === 'sun') ctx.done('evaporate');
-      if (action === 'cool' && st.c.cloud >= CLOUD_MAX) ctx.done('cloud');
-      if (action === 'rain') ctx.done('rain');
-      if (action === 'flow') ctx.done('loop');
+      if (action === 'sun' && !st.done.evaporate) { st.done.evaporate = true; ctx.done('evaporate'); }
+      if (action === 'cool' && st.c.cloud >= CLOUD_MAX && !st.done.cloud) { st.done.cloud = true; ctx.done('cloud'); }
+      if (action === 'flow' && !st.done.loop) { st.done.loop = true; ctx.done('loop'); }
     }
     cyclePane.appendChild(cycleFig);
     cyclePane.appendChild(h('div.swc-row', null, [
@@ -438,24 +417,24 @@
       if (tb === 3) return { vi: 'Chưa có lớp lọc nào, nước chảy ra vẫn đục ngầu.', en: 'No filter layers yet: the water comes out just as muddy.' };
       if (tb === 2) return { vi: 'Nước bớt đục một chút. Con thêm lớp khác xem.', en: 'The water is a bit less cloudy. Add another layer.' };
       if (tb === 1) return { vi: 'Nước gần trong rồi. Còn thiếu một lớp.', en: 'Almost clear. One layer is still missing.' };
-      return { vi: 'Nước chảy ra đã trong. Vậy uống được chưa?', en: 'The water that comes out is clear. So can you drink it now?' };
+      return { vi: 'Nước chảy ra đã trong. Con nhìn kính lúp rồi chọn bước tiếp theo.', en: 'The water comes out clear. Check the magnifier and pick the next step.' };
     }
     function drink() {
       var tb = model.filter(st.f.layers).turbidity;
       st.fmsg = st.f.boiled && tb === 0
-        ? { vi: 'Nước đã lọc trong và đun sôi. Để nguội rồi mới uống nhé.', en: 'The water is filtered and boiled. Let it cool, then drink.' }
-        : tb > 0 ? { vi: 'Không được! Nước còn đục, còn đất cát. Phải lọc cho trong đã.', en: 'No! The water is still cloudy with mud. Filter it until it is clear first.' }
-          : { vi: 'Chưa đâu! Con nhìn vào kính lúp xem, nước trong vẫn còn vi khuẩn. Lọc chỉ bỏ được chất bẩn nhìn thấy.', en: 'Not yet! Look through the magnifier: clear water can still have germs. Filtering only removes the dirt you can see.' };
+        ? { vi: 'Trong trò chơi, nước đã lọc và đun sôi thì hết vi khuẩn. Ngoài đời, con không uống nước tự lọc, hãy hỏi bố mẹ.', en: 'In this game, filtered and boiled water has no germs left. In real life, do not drink water you filtered yourself. Ask your parents.' }
+        : tb > 0 ? { vi: 'Chưa được! Nước còn đục cặn bẩn. Con lọc cho trong trước đã.', en: 'Not yet! The water is still muddy. Filter it clear first.' }
+          : { vi: 'Chưa được! Nhìn qua kính lúp vẫn thấy vi khuẩn trong nước trong.', en: 'Not yet! Through the magnifier you can still see germs in the clear water.' };
       drawFilter();
     }
     function boilIt() {
       st.f.boiled = true;
       var r = model.boil(model.filter(st.f.layers));
       st.fmsg = r.safeToDrink
-        ? { vi: 'Đúng rồi! Đun sôi sẽ diệt vi khuẩn. Con để nguội rồi mới uống, và nhớ đun nước cùng bố mẹ.', en: 'Right! Boiling kills the germs. Let it cool before drinking. Always boil water with a parent.' }
-        : { vi: 'Đun sôi diệt được vi khuẩn, nhưng nước vẫn đục, còn đất cát. Phải lọc cho trong trước đã.', en: 'Boiling kills the germs, but the water is still cloudy with mud. Filter it clear first.' };
+        ? { vi: 'Đun sôi diệt được vi khuẩn, nhưng không loại được hoá chất. Đây là trò chơi: ngoài đời, con không uống nước tự lọc.', en: 'Boiling kills germs, but it cannot remove chemicals. This is a game: in real life, do not drink water you filtered yourself.' }
+        : { vi: 'Đun sôi diệt được vi khuẩn, nhưng nước vẫn còn cặn đất cát. Phải lọc cho trong trước đã.', en: 'Boiling kills germs, yet the water still has mud. Filter it clear first.' };
       drawFilter();
-      if (r.safeToDrink) ctx.done('boil');
+      if (r.safeToDrink && !st.done.boil) { st.done.boil = true; ctx.done('boil'); }
     }
     LAYERS.forEach(function (name) {
       layerBtns[name] = btn('layer-' + name, { vi: 'Thêm lớp ' + LAYER_NAME[name].vi, en: 'Add ' + LAYER_NAME[name].en }, function () { addLayer(name); });
@@ -480,7 +459,7 @@
       filterOut.appendChild(bi({ vi: 'Số lớp lọc: ' + r.layers.length + '/3', en: 'Filter layers: ' + r.layers.length + '/3' }, 'span', 'wk-value'));
       if (f.poured) filterOut.appendChild(bi({ vi: 'Nước chảy ra: ' + TURB_NAME[r.turbidity].vi, en: 'Water out: ' + TURB_NAME[r.turbidity].en }, 'span', 'wk-value'));
       KL.ui.clear(filterMsg).appendChild(bi(st.fmsg || { vi: 'Con bấm thêm từng lớp sỏi, cát, than, rồi bấm “Đổ nước bẩn”.', en: 'Add the layers one by one: gravel, sand, charcoal. Then press “Pour dirty water”.' }));
-      if (f.poured && r.turbidity === 0) ctx.done('filter');
+      if (f.poured && r.turbidity === 0 && !st.done.filter) { st.done.filter = true; ctx.done('filter'); }
     }
 
     wrap.appendChild(cyclePane); wrap.appendChild(filterPane);

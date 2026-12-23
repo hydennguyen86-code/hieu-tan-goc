@@ -7,16 +7,33 @@
   'use strict';
   var KL = root.KL;
 
-  var INK = '#1e293b', BLUE = '#0284c7', RED = '#dc2626', GREEN = '#15803d', AMBER = '#b45309', SLATE = '#475569';
+  var INK = '#1e293b', BLUE = '#0284c7', SLATE = '#475569';
   var MIN_DAY = 11, MAX_DAY = 16, DEFAULT_DAY = 12;
 
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function T(x, y, vi, en, opt) {
+    opt = opt || {};
+    var fs = Math.max(21, opt.size || 21);
+    var fill = opt.fill || INK;
+    var weight = opt.weight || 800;
+    var anchor = opt.anchor || 'middle';
+    var a = ' x="' + x + '" text-anchor="' + anchor + '" fill="' + fill + '" font-weight="' + weight + '"';
+    if (!en || en === vi) {
+      return '<text' + a + ' y="' + y + '" font-size="' + fs + '">' + esc(vi) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + fs + '">' + esc(vi) + '</text>' +
+      '<text class="en"' + a + ' y="' + (y + gap) + '" font-size="' + enFs + '">' + esc(en) + '</text></g>';
+  }
+
   /* Assumed May dates (month 5 has 31 days).
-   * Note: no "after-opening" item here (Rule 74: after-opening is already in c2 & a3). */
+   * Note: no bulging milk carton (in hook) and no after-opening item (in c2 & a3). */
   var ITEMS = [
     {
       id: 'juice',
       name: { vi: 'Sữa tươi (để ngoài nóng)', en: 'Fresh milk (left warm)' },
-      tag: { vi: 'Cần tủ mát · Để ngoài', en: 'Keep cold · Left out' },
+      tag: { vi: 'Cần lạnh · Để ngoài', en: 'Keep cold · Left out' },
       expDay: 25,
       expText: { vi: 'HSD: 25/05', en: 'EXP: 25 May' },
       wrongStorage: true,
@@ -33,8 +50,8 @@
     },
     {
       id: 'can',
-      name: { vi: 'Cá hộp (nắp phồng)', en: 'Canned fish (bulging lid)' },
-      tag: { vi: 'Nơi khô ráo · Phồng nắp', en: 'Dry shelf · Bulged lid' },
+      name: { vi: 'Cá hộp (móp sâu mép)', en: 'Canned fish (seam dent)' },
+      tag: { vi: 'Móp sâu mép · Rỉ sét', en: 'Deep seam dent · Rust' },
       expDay: 28,
       expText: { vi: 'HSD: 28/05', en: 'EXP: 28 May' },
       wrongStorage: false,
@@ -51,12 +68,30 @@
     }
   ];
 
+  /* Drawings, 80 px tall, same outline for all. The frame is the same for every item (itemSvg), so only
+   * the dent at the seam and the rust on the can, and the words of the label, tell the child anything. */
+  var LINE = ' stroke="' + SLATE + '" stroke-width="3" stroke-linejoin="round"/>';
+  function shape(d, fill, cls) { return '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '" fill="' + fill + '"' + LINE; }
+  function dot(cls, x, y, r, fill) { return '<circle class="' + cls + '" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '"/>'; }
+  var PICS = {
+    juice: shape('M18,2 H54 V12 H18 Z', '#e2e8f0') + shape('M10,30 L18,12 H54 L62,30 Z', '#e2e8f0') + shape('M10,30 H62 V80 H10 Z', '#fff') +
+      '<path d="M36,38 Q50,56 46,63 Q36,74 26,63 Q22,56 36,38 Z" fill="#bae6fd"/>',
+    yogurt: shape('M10,20 H64 L56,80 H18 Z', '#fff') + '<path d="M14.5,40 H59.5 L57,60 H17 Z" fill="#bae6fd"/>' +
+      shape('M4,11 H70 V21 H4 Z', '#e2e8f0') + shape('M70,11 H79 Q84,16 79,21 H70 Z', '#e2e8f0'),
+    can: shape('M8,14 V68 Q38,84 68,68 V42 L52,31 L68,20 V14 Z', '#fff') + '<ellipse cx="38" cy="14" rx="30" ry="9" fill="#e2e8f0"' + LINE +
+      '<path d="M18,54 Q32,42 46,54 Q32,66 18,54 Z M45,54 L56,46 V62 Z" fill="#bae6fd"/>' +
+      shape('M68,20 L52,31 L68,42', '#cbd5e1', 'dent') +
+      dot('rust', 15, 31, 3, '#b45309') + dot('rust', 22, 35, 2, '#b45309') + dot('rust', 46, 34, 2.5, '#b45309'),
+    cheese: shape('M4,42 L62,14 L86,38 Z', '#fef3c7') + shape('M4,42 L86,38 V72 L4,78 Z', '#fde68a') +
+      '<circle cx="26" cy="58" r="7" fill="#fef3c7" stroke="' + SLATE + '" stroke-width="2"/><circle cx="52" cy="62" r="5" fill="#fef3c7" stroke="' + SLATE + '" stroke-width="2"/><circle cx="70" cy="50" r="6" fill="#fef3c7" stroke="' + SLATE + '" stroke-width="2"/>'
+  };
+
   function itemById(id) {
     for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i];
     return null;
   }
 
-  /* Pure rule: bulged OR wrongStorage OR today > expDay => 'discard';
+  /* Pure rule: damaged/seam-dented OR wrongStorage OR today > expDay => 'discard';
    * 0 <= expDay - today <= 2 => 'soon' (Dùng trước); else => 'ok' (Dùng được). */
   function statusFor(item, today) {
     if (item.bulged) return 'discard';
@@ -71,8 +106,8 @@
     var st = statusFor(item, today);
     if (item.bulged) {
       return ok
-        ? { vi: 'Đúng. Hộp bị phồng phải bỏ ngay dù còn hạn trên vỏ.', en: 'Right. Discard any bulging can even if still in date.' }
-        : { vi: 'Chưa đúng. Nắp hộp đã phồng, không dùng mà phải bỏ đi.', en: 'Not safe. The bulging lid means discard it right away.' };
+        ? { vi: 'Đúng. Lon móp sâu ở mép dễ bị hở, vi khuẩn lọt vào. Bỏ đi và báo người lớn.', en: 'Right. A deep dent at the seam can let germs in. Discard it and tell an adult.' }
+        : { vi: 'Chưa đúng. Lon bị móp sâu ở mép ghép, không dùng mà phải bỏ đi.', en: 'Not safe. The deep seam dent means discard it right away.' };
     }
     if (item.wrongStorage) {
       return ok
@@ -85,10 +120,16 @@
         ? { vi: 'Đúng. Hôm nay ' + today + '/05 đã qua HSD ' + item.expDay + '/05 nên bỏ đi.', en: 'Right. Today ' + today + ' May is past EXP ' + item.expDay + ' May, so discard.' }
         : { vi: 'Chưa đúng. Món này đã quá hạn ' + item.expDay + '/05, cần bỏ đi.', en: 'Not safe. This item is past EXP ' + item.expDay + ' May; discard it.' };
     }
-    if (st === 'soon') {
+    if (st === 'soon' && left === 0) {
       return ok
-        ? { vi: 'Đúng. Còn ' + left + ' ngày tới HSD, nên xếp vào nhóm Dùng trước.', en: 'Right. Only ' + left + ' day(s) until EXP, so eat it soon.' }
-        : { vi: 'Chưa tối ưu. Món này chỉ còn ' + left + ' ngày nữa là hết hạn, nên dùng trước.', en: 'Better check: only ' + left + ' day(s) left, so mark it Use first.' };
+        ? { vi: 'Đúng. Hôm nay là ngày cuối còn hạn, nên dùng trước.', en: 'Right. Today is the last day it is in date, so use it first.' }
+        : { vi: 'Chưa đúng. Con so ngày hôm nay với HSD: đây là ngày cuối còn hạn.', en: 'Not quite. Compare today with the EXP date: this is the last day it is in date.' };
+    }
+    if (st === 'soon') {
+      var days = left + (left === 1 ? ' day' : ' days');
+      return ok
+        ? { vi: 'Đúng. Còn ' + left + ' ngày tới HSD, nên xếp vào nhóm Dùng trước.', en: 'Right. Only ' + days + ' until EXP, so use it first.' }
+        : { vi: 'Chưa đúng. Món này chỉ còn ' + left + ' ngày nữa là hết hạn, nên dùng trước.', en: 'Not quite. Only ' + days + ' left, so use it first.' };
     }
     return ok
       ? { vi: 'Đúng. Vỏ kín, bảo quản đúng và còn ' + left + ' ngày nữa nên dùng được.', en: 'Right. Sealed, chilled and ' + left + ' days left, so safe to use.' }
@@ -111,18 +152,11 @@
       return ITEMS.every(function (it) { return picks && picks[it.id] === statusFor(it, today); });
     },
     itemSvg: function (item, today) {
-      var S = KL.svg;
-      var warn = item.bulged || item.wrongStorage;
-      var border = warn ? RED : BLUE;
-      var fill = warn ? '#fef2f2' : '#f0f9ff';
-      var icon = item.bulged
-        ? '<path d="M36,78 Q66,54 96,78 L96,136 L36,136 Z" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>'
-        : '<rect x="38" y="66" width="56" height="72" rx="10" fill="#fff" stroke="' + border + '" stroke-width="3"/>';
-      return '<rect x="14" y="14" width="372" height="172" rx="14" fill="' + fill + '" stroke="' + border + '" stroke-width="2.5"/>' +
-        icon +
-        S.t(240, 56, 'Hôm nay: ' + today + '/05', 'Today: ' + today + ' May', { size: 21, weight: 800, fill: SLATE }) +
-        S.t(240, 108, item.expText.vi, item.expText.en, { size: 22, weight: 800, fill: INK }) +
-        S.t(240, 158, item.tag.vi, item.tag.en, { size: 21, weight: 700, fill: warn ? RED : AMBER });
+      return '<rect x="14" y="14" width="372" height="208" rx="14" fill="#f0f9ff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+        '<g class="item-pic" transform="translate(28 76)">' + PICS[item.id] + '</g>' +
+        T(256, 50, 'Hôm nay: ' + today + '/05', 'Today: ' + today + ' May', { size: 21, weight: 800, fill: SLATE }) +
+        T(256, 112, item.expText.vi, item.expText.en, { size: 22, weight: 800, fill: INK }) +
+        T(256, 174, item.tag.vi, item.tag.en, { size: 21, weight: 700, fill: SLATE });
     }
   };
 
@@ -137,8 +171,15 @@
       today: DEFAULT_DAY,
       itemId: 'juice',
       picks: {},
+      done: {},
       msg: { vi: 'Ngày giả sử trong tháng 5. Chọn một món, xem nhãn rồi bấm giỏ quyết định.', en: 'Assumed May dates. Pick an item, read its label, and choose a basket.' }
     };
+
+    function markDone(id) {
+      if (st.done[id]) return;
+      st.done[id] = true;
+      if (ctx && typeof ctx.done === 'function') ctx.done(id);
+    }
 
     KL.ui.addStyle('s4-food-label',
       '.s4fl-lab .wk-btn{min-height:44px;font-weight:700}' +
@@ -162,7 +203,7 @@
       if (next !== st.today) {
         st.today = next;
         st.picks = {};
-        ctx.done('shift-day');
+        markDone('shift-day');
         st.msg = { vi: 'Đã đổi sang ngày ' + st.today + '/05 (giả sử). Con kiểm lại hạn các món nhé.', en: 'Shifted to ' + st.today + ' May (assumed). Re-check each item.' };
         draw();
       }
@@ -182,7 +223,7 @@
 
       KL.ui.clear(body);
       var cur = itemById(st.itemId);
-      var svg = S.create(400, 200, { alt: cur.name });
+      var svg = S.create(400, 236, { alt: cur.name });
       var g = S.el('g');
       g.innerHTML = model.itemSvg(cur, st.today);
       svg.appendChild(g);
@@ -216,8 +257,8 @@
             var ok = model.checkChoice(cur.id, st.today, c.id);
             if (ok) {
               st.picks[cur.id] = c.id;
-              ctx.done('judge-one');
-              if (model.allSolved(st.picks, st.today)) ctx.done('sort-all');
+              markDone('judge-one');
+              if (model.allSolved(st.picks, st.today)) markDone('sort-all');
             }
             st.msg = reasonFor(cur, st.today, ok);
             draw();
