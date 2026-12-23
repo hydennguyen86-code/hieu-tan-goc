@@ -12,16 +12,20 @@
   var INK = '#1e293b', GREEN = '#15803d', BLUE = '#0284c7', RED = '#dc2626', AMBER = '#b45309', SLATE = '#475569';
 
   /* --- SVG figures (400-wide card, font-size >= 22 for vi) --- */
-  function figBeforeAfter() {
-    var inner =
-      '<rect x="12" y="14" width="180" height="196" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>' +
-      '<rect x="12" y="142" width="180" height="68" rx="8" fill="#fed7aa"/>' +
+  function dirtyYard() {
+    return '<rect x="12" y="142" width="180" height="68" rx="8" fill="#fed7aa"/>' +
       D.g(60, 150, 0.72, D.bucketIcon()) +
       D.g(142, 156, 0.72, D.tireIcon()) +
       D.g(102, 182, 0.65, D.peelIcon()) +
       D.mosquitoIcon(76, 98, 0.85) +
       D.mosquitoIcon(140, 106, 0.8) +
-      S.t(102, 42, 'Sân bẩn', 'Messy yard', { size: 22, weight: 800, fill: RED, anchor: 'middle' }) +
+      S.t(102, 42, 'Sân bẩn', 'Messy yard', { size: 22, weight: 800, fill: RED, anchor: 'middle' });
+  }
+
+  function figBeforeAfter() {
+    var inner =
+      '<rect x="12" y="14" width="180" height="196" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>' +
+      dirtyYard() +
       '<rect x="208" y="14" width="180" height="196" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2.5"/>' +
       '<rect x="208" y="142" width="180" height="68" rx="8" fill="#bbf7d0"/>' +
       '<g transform="translate(268 164) rotate(180) scale(0.7)">' + D.bucketIcon() + '</g>' +
@@ -33,41 +37,51 @@
     return S.card(inner, 224);
   }
 
+  /* Hook figure: messy yard only; the right half is "?" so the overturned bucket (hook answer) is not shown */
+  function figHook() {
+    var inner =
+      '<rect x="12" y="14" width="180" height="196" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>' +
+      dirtyYard() +
+      '<rect x="208" y="14" width="180" height="196" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="8 6"/>' +
+      '<text x="298" y="144" text-anchor="middle" font-size="90" font-weight="800" fill="#0284c7">?</text>';
+    return S.card(inner, 224);
+  }
+
   function figMosquitoCycle() {
     var inner =
-      '<rect x="12" y="12" width="376" height="316" rx="14" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2.5"/>' +
+      '<rect x="6" y="12" width="388" height="316" rx="14" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2.5"/>' +
       '<g class="stage-node">' +
-      '<rect x="20" y="28" width="168" height="118" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>' +
-      '<ellipse cx="104" cy="64" rx="34" ry="12" fill="#bae6fd"/>' +
-      '<circle cx="91" cy="62" r="4" fill="#1e293b"/><circle cx="101" cy="60" r="4" fill="#1e293b"/>' +
-      '<circle cx="111" cy="62" r="4" fill="#1e293b"/><circle cx="99" cy="67" r="4" fill="#1e293b"/>' +
-      S.t(104, 108, '1. Trứng', '1. Eggs', { size: 22, weight: 800, fill: INK, anchor: 'middle' }) +
+      '<rect x="12" y="28" width="180" height="118" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>' +
+      '<ellipse cx="102" cy="64" rx="34" ry="12" fill="#bae6fd"/>' +
+      '<circle cx="89" cy="62" r="4" fill="#1e293b"/><circle cx="99" cy="60" r="4" fill="#1e293b"/>' +
+      '<circle cx="109" cy="62" r="4" fill="#1e293b"/><circle cx="97" cy="67" r="4" fill="#1e293b"/>' +
+      S.t(102, 108, '1. Trứng', '1. Eggs', { size: 22, weight: 800, fill: INK, anchor: 'middle' }) +
       '</g>' +
       '<g class="stage-node">' +
-      '<rect x="212" y="28" width="168" height="118" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>' +
-      '<ellipse cx="296" cy="64" rx="36" ry="13" fill="#bae6fd"/>' +
-      '<path d="M277,66 Q289,54 299,64 Q307,72 315,60" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>' +
-      S.t(296, 108, '2. Lăng quăng', '2. Larva', { size: 22, weight: 800, fill: INK, anchor: 'middle' }) +
+      '<rect x="208" y="28" width="180" height="118" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>' +
+      '<ellipse cx="298" cy="64" rx="36" ry="13" fill="#bae6fd"/>' +
+      '<path d="M279,66 Q291,54 301,64 Q309,72 317,60" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>' +
+      S.t(298, 108, '2. Lăng quăng', '2. Larva', { size: 22, weight: 800, fill: INK, anchor: 'middle' }) +
       '</g>' +
       '<g class="stage-node">' +
-      '<rect x="212" y="190" width="168" height="118" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>' +
-      '<ellipse cx="296" cy="226" rx="34" ry="12" fill="#bae6fd"/>' +
-      '<circle cx="293" cy="224" r="9" fill="#334155"/><path d="M299,230 Q309,238 301,242" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>' +
-      S.t(296, 270, '3. Quăng', '3. Pupa', { size: 22, weight: 800, fill: INK, anchor: 'middle' }) +
+      '<rect x="208" y="190" width="180" height="118" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>' +
+      '<ellipse cx="298" cy="226" rx="34" ry="12" fill="#bae6fd"/>' +
+      '<circle cx="295" cy="224" r="9" fill="#334155"/><path d="M301,230 Q311,238 303,242" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>' +
+      S.t(298, 270, '3. Quăng', '3. Pupa', { size: 22, weight: 800, fill: INK, anchor: 'middle' }) +
       '</g>' +
       '<g class="stage-node">' +
-      '<rect x="20" y="190" width="168" height="118" rx="12" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>' +
-      D.mosquitoIcon(104, 224, 1.0) +
-      S.t(104, 270, '4. Muỗi', '4. Mosquito', { size: 22, weight: 800, fill: RED, anchor: 'middle' }) +
+      '<rect x="12" y="190" width="180" height="118" rx="12" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>' +
+      D.mosquitoIcon(102, 224, 1.0) +
+      S.t(102, 270, '4. Muỗi', '4. Mosquito', { size: 22, weight: 800, fill: RED, anchor: 'middle' }) +
       '</g>' +
-      '<path d="M190,86 L207,86" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>' +
-      '<polygon points="211,86 202,80 202,92" fill="#0284c7"/>' +
-      '<path d="M296,152 L296,182" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>' +
-      '<polygon points="296,186 290,176 302,176" fill="#0284c7"/>' +
-      '<path d="M210,248 L193,248" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>' +
-      '<polygon points="189,248 198,242 198,254" fill="#0284c7"/>' +
-      '<path d="M104,184 L104,154" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
-      '<polygon points="104,150 98,160 110,160" fill="#dc2626"/>';
+      '<path d="M194,86 L204,86" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>' +
+      '<polygon points="208,86 199,80 199,92" fill="#0284c7"/>' +
+      '<path d="M298,152 L298,182" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>' +
+      '<polygon points="298,186 292,176 304,176" fill="#0284c7"/>' +
+      '<path d="M206,248 L196,248" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>' +
+      '<polygon points="192,248 201,242 201,254" fill="#0284c7"/>' +
+      '<path d="M102,184 L102,154" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
+      '<polygon points="102,150 96,160 108,160" fill="#dc2626"/>';
     return S.card(inner, 340);
   }
 
@@ -122,6 +136,7 @@
   }
 
   var ALT_YARD = b('Hình so sánh sân bẩn có xô nước đọng, lốp xe cũ, muỗi và sân sạch đã úp ngược xô.', 'Comparison of a messy yard with standing water and mosquitoes versus a clean yard with an overturned bucket.');
+  var ALT_HOOK = b('Sân bẩn có xô đọng nước, lốp xe cũ, vỏ chuối và muỗi; bên cạnh là một dấu hỏi.', 'A messy yard with a bucket of water, an old tire, a banana peel and mosquitoes; next to it, a question mark.');
   var ALT_CYCLE = b('Sơ đồ vòng đời muỗi 4 giai đoạn: trứng, lăng quăng, quăng và muỗi trưởng thành.', 'Four-stage mosquito life cycle diagram: eggs, larva, pupa, and adult mosquito.');
   var ALT_BINS = b('Ba thùng rác phân loại: hữu cơ, tái chế và rác khác.', 'Three sorted trash bins: organic, recycle, and general trash.');
   var ALT_OVERTURN = b('Chiếc xô úp ngược kèm dấu tích xanh báo hết nước đọng và lăng quăng.', 'An overturned bucket with a green check showing no standing water or larvae.');
@@ -130,7 +145,7 @@
 
   KL.registerLesson({
     id: 's3-home-hygiene',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: b(
       'Vì sao chiếc xô đọng nước mưa ngoài sân lại liên quan đến bệnh sốt xuất huyết? Con cùng tìm hiểu nhé!',
@@ -139,7 +154,7 @@
     terms: [
       term('lăng quăng (bọ gậy)', 'mosquito larva', 'Ấu trùng muỗi sống trong nước đọng, sau lớn thành muỗi.', 'Young mosquitoes living in standing water before becoming adults.'),
       term('rác hữu cơ', 'organic waste', 'Rác dễ phân huỷ như vỏ trái cây, rau thừa, lá khô.', 'Waste that decays easily like fruit peels, scraps, and dry leaves.'),
-      term('rác tái chế', 'recyclable waste', 'Chai nhựa, giấy, lon sạch có thể làm thành đồ mới.', 'Clean plastic bottles, paper, and cans that can be made into new items.'),
+      term('rác tái chế', 'recyclable waste', 'Rác sạch như chai nhựa, giấy có thể làm thành đồ mới.', 'Clean waste like plastic bottles and paper that can be made into new items.'),
       term('nước đọng', 'standing water', 'Nước nằm yên lâu ngày trong xô, lốp xe, vỏ lon, chậu cây.', 'Water sitting still in buckets, tires, cans, or plant trays.')
     ],
     videos: [
@@ -169,7 +184,7 @@
           'Con nên làm gì với chiếc xô đọng nước mưa đó?',
           'What should you do with that rainwater bucket?'
         ),
-        figure: { svg: figBeforeAfter(), alt: ALT_YARD },
+        figure: { svg: figHook(), alt: ALT_HOOK },
         options: [
           { text: b('Để nguyên vì nước rất trong', 'Leave it since the water is clear') },
           { text: b('Đổ hết nước rồi úp ngược xô', 'Empty the water and overturn it') },
@@ -218,11 +233,11 @@
               kind: 'explain',
               prompt: b('Muỗi vằn truyền bệnh sốt xuất huyết thường đẻ trứng ở đâu?', 'Where do dengue mosquitoes usually lay eggs?'),
               options: [
-                { text: b('Chỉ ở ao bùn thật đục', 'Only in very muddy ponds'), correct: false,
+                { text: b('Chỉ ở ao bùn thật đục ngoài đồng', 'Only in very muddy outdoor ponds'), correct: false,
                   feedback: b('Muỗi vằn lại thích nước trong đọng trong đồ vật quanh nhà hơn ao bùn.', 'Dengue mosquitoes actually prefer clear standing water around homes.') },
                 { text: b('Vật chứa nước đọng quanh nhà', 'Containers with standing water'), correct: true,
                   feedback: b('Xô, lu, lốp xe, vỏ lon đọng nước là nơi muỗi đẻ trứng và nở lăng quăng.', 'Buckets, jars, tires, and cans with standing water breed mosquito larvae.') },
-                { text: b('Trên nền xi măng khô ráo', 'On dry concrete floors'), correct: false,
+                { text: b('Trên nền xi măng khô ráo ngoài sân', 'On dry concrete yard floors'), correct: false,
                   feedback: b('Trứng muỗi cần có nước đọng mới nở thành lăng quăng được.', 'Mosquito eggs need standing water to hatch into larvae.') }
               ],
               explain: b('Muỗi vằn đẻ trứng vào các vật chứa nước đọng quanh nhà, kể cả nước trong.', 'Dengue mosquitoes lay eggs in standing water containers around the home, even clear water.')
@@ -244,11 +259,11 @@
               kind: 'explain',
               prompt: b('Sau khi quét sân và bỏ rác xong, con cần làm gì ngay?', 'What should you do right after sweeping and throwing away trash?'),
               options: [
-                { text: b('Lau tay qua quần áo rồi vào ăn cơm', 'Wipe hands on clothes and eat'), correct: false,
+                { text: b('Lau tay qua quần áo rồi ăn', 'Wipe hands on clothes, then eat'), correct: false,
                   feedback: b('Lau vào quần áo không làm sạch vi khuẩn bám trên tay con.', 'Wiping on clothes does not remove germs from your hands.') },
-                { text: b('Rửa tay sạch bằng xà phòng', 'Wash hands with soap'), correct: true,
+                { text: b('Rửa tay sạch bằng xà phòng', 'Wash hands well with soap'), correct: true,
                   feedback: b('Xà phòng giúp rửa trôi bụi bẩn và vi khuẩn gây bệnh trên tay.', 'Soap washes away dirt and disease-causing germs on your hands.') },
-                { text: b('Chỉ cần vỗ hai tay cho hết bụi', 'Just clap dust off your hands'), correct: false,
+                { text: b('Chỉ vỗ hai tay cho hết bụi', 'Just clap dust off your hands'), correct: false,
                   feedback: b('Vi khuẩn rất nhỏ, vỗ tay không thể làm sạch được.', 'Germs are tiny and cannot be clapped away.') }
               ],
               explain: b('Rửa tay bằng xà phòng và nước sạch sau khi dọn dẹp giúp ngăn vi khuẩn gây bệnh.', 'Washing hands with soap and clean water after chores prevents germs from spreading.')
@@ -276,12 +291,12 @@
             kind: 'explain',
             prompt: b('Trong vòng đời của muỗi, giai đoạn sống dưới nước ngay sau khi trứng nở là gì?', 'In the mosquito life cycle, which water stage comes right after eggs hatch?'),
             options: [
-              { text: b('Muỗi trưởng thành bay khắp nhà', 'Adult mosquito flying indoors'), correct: false,
+              { text: b('Muỗi trưởng thành', 'Adult mosquito'), correct: false,
                 feedback: b('Muỗi trưởng thành là giai đoạn cuối cùng sau khi qua lăng quăng và quăng.', 'The adult mosquito is the final stage after larva and pupa.') },
               { text: b('Lăng quăng (bọ gậy)', 'Mosquito larva'), correct: true,
                 feedback: b('Trứng nở ra lăng quăng sống trong nước đọng rồi biến thành quăng và muỗi.', 'Eggs hatch into larvae in standing water, then become pupae and mosquitoes.') },
-              { text: b('Con ruồi đậu trên thức ăn', 'Housefly landing on food'), correct: false,
-                feedback: b('Ruồi là loài côn trùng khác, không thuộc vòng đời của muỗi.', 'Flies are a different insect, not part of the mosquito life cycle.') }
+              { text: b('Quăng (nhộng muỗi)', 'Mosquito pupa'), correct: false,
+                feedback: b('Quăng có sau lăng quăng, ngay trước khi thành muỗi.', 'The pupa comes after the larva, just before the adult mosquito.') }
             ],
             explain: b('Vòng đời muỗi gồm 4 giai đoạn: trứng → lăng quăng → quăng → muỗi.', 'The mosquito life cycle has 4 stages: egg -> larva -> pupa -> mosquito.')
           },
@@ -291,12 +306,12 @@
             kind: 'find-error',
             prompt: b('An nói: "Nhà mình lau trong nhà thật sạch là đủ, rác ngoài sân kệ đó." Theo con, bạn nói đúng hay sai?', 'An says: "Cleaning inside is enough; yard trash does not matter." Is An right or wrong?'),
             options: [
-              { text: b('Đúng vì gia đình chỉ sinh hoạt trong nhà', 'Right because the family stays indoors'), correct: false,
+              { text: b('Đúng vì gia đình chỉ ở trong nhà', 'Right, we only stay indoors'), correct: false,
                 feedback: b('Ruồi, muỗi, chuột từ sân bẩn vẫn bay và bò vào nhà gây bệnh.', 'Flies, mosquitoes, and rats from a dirty yard still enter the house.') },
-              { text: b('Sai vì sân bẩn sinh ruồi muỗi bay vào nhà', 'Wrong, dirty yards breed pests'), correct: true,
+              { text: b('Sai vì ruồi muỗi ở sân sẽ vào nhà', 'Wrong, yard pests fly inside'), correct: true,
                 feedback: b('Xung quanh nhà bẩn tạo mùi hôi và nơi sinh sản cho ruồi, muỗi, chuột.', 'A dirty yard smells bad and breeds flies, mosquitoes, and rats.') },
-              { text: b('Đúng nếu đóng kín cửa sổ cả ngày', 'Right if windows stay shut all day'), correct: false,
-                feedback: b('Đóng kín cửa làm nhà bí mà muỗi, mùi hôi vẫn dễ lọt vào khi mở cửa.', 'Shutting windows makes the house stuffy and pests still get in.') }
+              { text: b('Sai vì hàng xóm sẽ chê nhà bẩn', 'Wrong, neighbors will complain'), correct: false,
+                feedback: b('Lí do chính là sân bẩn sinh ruồi, muỗi, chuột gây bệnh, không phải lời chê.', 'The main reason is that dirty yards breed disease-carrying pests, not complaints.') }
             ],
             explain: b('Cần giữ sạch cả trong nhà lẫn xung quanh nhà để ruồi, muỗi, chuột không có nơi trú ngụ.', 'Both indoors and the yard must stay clean so pests have nowhere to breed.')
           },
@@ -308,9 +323,9 @@
             options: [
               { text: b('Gây ô nhiễm và thu hút ruồi chuột', 'Pollutes and attracts flies and rats'), correct: true,
                 feedback: b('Rác vứt bừa bãi bốc mùi hôi, thấm bẩn xuống đất và gây bệnh cho cả xóm.', 'Dumped trash smells bad, pollutes soil, and spreads disease to neighbors.') },
-              { text: b('Làm tốn công đi ra tận bãi đất trống', 'Wastes effort walking to the lot'), correct: false,
+              { text: b('Làm tốn công đi ra bãi đất trống', 'Wastes effort walking to the empty lot'), correct: false,
                 feedback: b('Vấn đề chính không phải đi xa mà là rác gây ô nhiễm môi trường chung.', 'The real issue is polluting the shared environment, not the walk.') },
-              { text: b('Bãi đất trống không đủ chỗ chứa túi rác', 'The empty lot has no room for a bag'), correct: false,
+              { text: b('Bãi đất trống không đủ chỗ để rác', 'The empty lot has no room for trash'), correct: false,
                 feedback: b('Dù bãi rộng đến đâu cũng không được vứt rác bừa bãi ra môi trường.', 'No matter how big the lot is, littering harms everyone.') }
             ],
             explain: b('Rác sinh hoạt phải bỏ vào thùng có nắp và chuyển đúng nơi thu gom, không vứt ra bãi đất trống.', 'Household trash belongs in covered bins for proper collection, never dumped on empty lots.')
@@ -321,14 +336,14 @@
             kind: 'explain',
             prompt: b('Món nào sau đây bỏ vào thùng rác tái chế?', 'Which item belongs in the recycle bin?'),
             options: [
-              { text: b('Vỏ chuối và cuống rau thừa sau bữa ăn', 'Banana peels and leftover veggie stems'), correct: false,
-                feedback: b('Vỏ chuối và rau thừa dễ phân huỷ nên thuộc thùng rác hữu cơ.', 'Peels and veggie stems decay naturally and go in the organic bin.') },
-              { text: b('Chai nhựa rỗng đã đổ hết nước', 'Empty plastic bottle'), correct: true,
-                feedback: b('Chai nhựa rỗng, sạch có thể tái chế thành nhiều đồ dùng mới.', 'Clean empty plastic bottles can be recycled into new products.') },
-              { text: b('Khăn giấy ướt đã dùng lau bàn bếp', 'Used wet tissue from wiping the table'), correct: false,
+              { text: b('Cơm thừa và cuống rau héo', 'Leftover rice and stems'), correct: false,
+                feedback: b('Cơm và rau thừa dễ phân huỷ nên thuộc thùng rác hữu cơ.', 'Leftover rice and stems decay naturally and go in the organic bin.') },
+              { text: b('Lon nước ngọt đã rửa sạch', 'Rinsed empty drink can'), correct: true,
+                feedback: b('Lon sạch có thể tái chế thành nhiều đồ dùng mới.', 'Clean cans can be recycled into new products.') },
+              { text: b('Khăn giấy ướt đã lau bàn bếp', 'Used wet kitchen tissue'), correct: false,
                 feedback: b('Khăn giấy bẩn không tái chế được nên bỏ vào thùng rác khác.', 'Dirty tissues cannot be recycled and go in general trash.') }
             ],
-            explain: b('Chai nhựa, giấy, lon sạch bỏ thùng tái chế; vỏ trái cây bỏ hữu cơ; rác bẩn bỏ thùng rác khác.', 'Clean plastic, paper, and cans go in recycling; peels go in organic; soiled items go in general trash.')
+            explain: b('Lon sạch bỏ thùng tái chế; cơm, rau thừa bỏ thùng hữu cơ; khăn giấy bẩn bỏ thùng rác khác.', 'Clean cans go in recycling; leftover rice and stems go in organic; dirty tissues go in general trash.')
           },
           {
             id: 's3hh-p5',
@@ -336,11 +351,11 @@
             kind: 'what-if',
             prompt: b('Nếu một tuần liền nhà không thay nước bình hoa và không úp chậu ngoài sân, điều gì dễ xảy ra?', 'What is likely to happen if vase water stays unchanged and yard pots hold water for a week?'),
             options: [
-              { text: b('Nước tự bay hơi sạch hết sau một đêm', 'Water evaporates overnight cleanly'), correct: false,
+              { text: b('Nước tự bay hơi sạch sau một đêm', 'Water dries up cleanly overnight'), correct: false,
                 feedback: b('Nước trong bình và chậu râm mát đọng rất lâu, đủ thời gian cho muỗi đẻ trứng.', 'Water in vases and shaded pots stays long enough for mosquitoes to breed.') },
               { text: b('Muỗi đẻ trứng, nở nhiều lăng quăng', 'Mosquitoes lay eggs and larvae grow'), correct: true,
                 feedback: b('Chỉ vài ngày là trứng muỗi nở thành lăng quăng rồi nhanh chóng thành muỗi.', 'In just days, mosquito eggs hatch into larvae and soon become adults.') },
-              { text: b('Cây hoa sẽ tươi lâu hơn gấp đôi', 'Cut flowers will stay fresh twice as long'), correct: false,
+              { text: b('Hoa trong bình sẽ tươi lâu gấp đôi', 'Cut flowers stay fresh twice as long'), correct: false,
                 feedback: b('Nước lâu ngày còn có mùi và làm gốc hoa nhanh úng hơn.', 'Stale water smells bad and makes flower stems rot faster.') }
             ],
             explain: b('Thay nước bình hoa hằng tuần và úp ngược chậu ngoài sân giúp cắt đứt vòng đời muỗi.', 'Changing vase water weekly and overturning yard pots breaks the mosquito life cycle.')
@@ -353,9 +368,9 @@
             options: [
               { text: b('Xả nước và rửa tay sau khi dùng', 'Flush and wash hands after use'), correct: true,
                 feedback: b('Xả nước sạch, bỏ giấy đúng thùng và rửa tay xà phòng giữ vệ sinh cho cả nhà.', 'Flushing, binning paper properly, and washing hands keep everyone healthy.') },
-              { text: b('Mở rộng cửa nhà vệ sinh suốt cả ngày đêm', 'Leave the toilet door wide open all day'), correct: false,
+              { text: b('Mở cửa nhà vệ sinh suốt cả ngày', 'Keep the toilet door open all day'), correct: false,
                 feedback: b('Giữ sạch là xả nước, cọ rửa đều đặn chứ không phải mở cửa suốt ngày.', 'Cleanliness comes from flushing and regular cleaning, not leaving doors open.') },
-              { text: b('Bỏ vỏ kẹo và túi ni-lông vào bồn cầu', 'Drop candy wrappers and bags in the toilet'), correct: false,
+              { text: b('Bỏ vỏ kẹo, túi ni-lông vào bồn cầu', 'Drop wrappers, bags in the toilet'), correct: false,
                 feedback: b('Túi ni-lông và vỏ kẹo làm tắc bồn cầu, phải bỏ vào thùng rác.', 'Wrappers and plastic bags clog the toilet; put them in the trash bin.') }
             ],
             explain: b('Xả nước sạch, bỏ rác đúng thùng và rửa tay bằng xà phòng giúp nhà vệ sinh luôn sạch và an toàn.', 'Flushing, using the bin, and washing hands keep the family bathroom clean and safe.')
@@ -374,11 +389,11 @@
             kind: 'real-world',
             prompt: b('Sáng Chủ nhật, con thấy đĩa lót dưới chậu cây cảnh ngoài hiên đọng nước trong và có vài con nhỏ ngoe nguẩy. Con làm gì?', 'On Sunday morning, you see clear water in a plant saucer with tiny wigglers. What do you do?'),
             options: [
-              { text: b('Đổ nước đi, cọ rửa đĩa và để khô', 'Dump the water, scrub and dry it'), correct: true,
+              { text: b('Đổ nước đi, cọ rửa đĩa và để khô', 'Dump water, scrub and dry the dish'), correct: true,
                 feedback: b('Con ngoe nguẩy là lăng quăng. Đổ đi và cọ sạch thành đĩa giúp diệt cả trứng bám quanh.', 'Those wigglers are mosquito larvae. Dumping and scrubbing removes eggs too.') },
-              { text: b('Đổ thêm nước đầy đĩa cho cây mát hơn', 'Add more water so the plant stays cool'), correct: false,
+              { text: b('Đổ thêm nước đầy đĩa cho cây mát', 'Add more water to keep plants cool'), correct: false,
                 feedback: b('Thêm nước chỉ giúp lăng quăng lớn nhanh hơn thành muỗi gây bệnh.', 'Adding water helps the larvae grow faster into adult mosquitoes.') },
-              { text: b('Kệ đó vì mấy con nhỏ nhìn như cá con', 'Leave them since they look like tiny fish'), correct: false,
+              { text: b('Kệ đó vì nhìn giống mấy con cá con', 'Leave them as they look like fish'), correct: false,
                 feedback: b('Đó không phải cá con mà là lăng quăng sẽ nở thành muỗi đốt cả nhà.', 'They are not tiny fish; they are mosquito larvae that will bite your family.') }
             ],
             explain: b('Theo khuyến cáo Bộ Y tế, cần đổ bỏ nước đọng và cọ rửa dụng cụ chứa nước hằng tuần để diệt lăng quăng.', 'Following health guidance, empty standing water and scrub containers weekly to eliminate mosquito larvae.')
@@ -389,7 +404,7 @@
             kind: 'real-world',
             prompt: b('Con phụ mẹ dọn bếp, trên bàn có vỏ cam, chai nước suối rỗng và hộp xốp dính dầu. Con chia thế nào?', 'Helping clean the kitchen, you have orange peels, an empty water bottle, and a greasy foam box. How do you sort them?'),
             options: [
-              { text: b('Cho cả ba vào chung một túi cho gọn', 'Put all three in one bag to save time'), correct: false,
+              { text: b('Cho cả ba món vào chung một túi ni-lông cho gọn', 'Put all three items in one trash bag'), correct: false,
                 feedback: b('Trộn chung làm chai nhựa bị bẩn, không tái chế được nữa.', 'Mixing them dirties the bottle so it can no longer be recycled.') },
               { text: b('Vỏ cam hữu cơ, chai tái chế, hộp xốp rác khác', 'Peel organic, bottle recycle, box other'), correct: true,
                 feedback: b('Phân loại đúng giúp rác hữu cơ ủ được và chai nhựa được tái chế.', 'Sorting right lets peels compost and the plastic bottle be recycled.') },
@@ -404,11 +419,11 @@
             kind: 'real-world',
             prompt: b('Ngoài ngõ có mảnh thuỷ tinh vỡ lẫn trong lá khô. Con đang quét sân thì nên làm gì?', 'There is broken glass mixed with dry leaves in the lane. While sweeping, what should you do?'),
             options: [
-              { text: b('Dùng tay trần nhặt từng mảnh thuỷ tinh', 'Pick up each glass piece bare-handed'), correct: false,
+              { text: b('Dùng tay trần nhặt từng mảnh thuỷ tinh', 'Pick up broken glass bare-handed'), correct: false,
                 feedback: b('Thuỷ tinh rất sắc, nhặt bằng tay trần dễ làm đứt tay chảy máu.', 'Glass is sharp and can easily cut bare hands.') },
               { text: b('Báo người lớn gom bằng chổi, hót rác', 'Tell an adult to sweep it up safely'), correct: true,
                 feedback: b('Vật sắc nhọn cần người lớn dùng dụng cụ gom và gói kỹ trước khi bỏ rác.', 'Sharp items need an adult with tools to sweep and wrap them safely.') },
-              { text: b('Quét giấu vào bụi cây bên đường cho khuất', 'Sweep it into roadside bushes out of sight'), correct: false,
+              { text: b('Quét giấu vào bụi cây bên đường đi', 'Sweep glass into roadside bushes'), correct: false,
                 feedback: b('Giấu vào bụi cây vẫn có thể làm người hoặc vật nuôi giẫm phải.', 'Hiding glass in bushes can still injure people or pets.') }
             ],
             explain: b('Không dùng tay trần nhặt mảnh vỡ sắc nhọn; hãy báo người lớn thu gom an toàn.', 'Never pick up sharp glass with bare hands; ask an adult to sweep and wrap it safely.')
@@ -417,9 +432,9 @@
             figure: { svg: figWashHands(), alt: ALT_WASH },
             prompt: { vi: 'Ở bài Tiêu hoá, con biết vi khuẩn có thể theo thức ăn vào bụng. Vì sao phải rửa tay sau khi đổ rác?', en: 'In the Digestion lesson, germs can get into the tummy with food. Why wash your hands after taking out the rubbish?' },
             options: [
-              { text: { vi: 'Để vi khuẩn không theo thức ăn vào bụng', en: 'So germs do not reach the tummy with food' }, feedback: { vi: 'Đúng. Tay chạm rác có vi khuẩn; rửa sạch thì lúc ăn chúng không vào bụng.', en: 'Right. Hands that touch rubbish carry germs; washing stops them reaching the tummy when you eat.' }, correct: true },
-              { text: { vi: 'Để tay thơm hơn khi đi chơi', en: 'So your hands smell nicer' }, feedback: { vi: 'Thơm chỉ là phụ. Rửa tay chủ yếu để bỏ vi khuẩn gây đau bụng.', en: 'Smelling nice is a bonus. You wash mainly to remove germs that cause tummy aches.' } },
-              { text: { vi: 'Chỉ cần rửa khi thấy tay bẩn', en: 'Only when your hands look dirty' }, feedback: { vi: 'Vi khuẩn rất nhỏ, mắt không thấy. Tay trông sạch vẫn có thể có vi khuẩn.', en: 'Germs are too small to see. Clean-looking hands can still carry germs.' } }
+              { text: { vi: 'Để vi khuẩn không theo tay vào bụng', en: 'To stop germs entering your tummy' }, feedback: { vi: 'Đúng. Tay chạm rác có vi khuẩn; rửa sạch thì lúc ăn chúng không vào bụng.', en: 'Right. Hands that touch rubbish carry germs; washing stops them reaching the tummy when you eat.' }, correct: true },
+              { text: { vi: 'Để đôi tay thơm hơn khi đi ra chơi', en: 'So your hands smell nicer outside' }, feedback: { vi: 'Thơm chỉ là phụ. Rửa tay chủ yếu để bỏ vi khuẩn gây đau bụng.', en: 'Smelling nice is a bonus. You wash mainly to remove germs that cause tummy aches.' } },
+              { text: { vi: 'Chỉ cần rửa khi thấy tay bị dính bẩn', en: 'Only when your hands look dirty' }, feedback: { vi: 'Vi khuẩn rất nhỏ, mắt không thấy. Tay trông sạch vẫn có thể có vi khuẩn.', en: 'Germs are too small to see. Clean-looking hands can still carry germs.' } }
             ],
             explain: { vi: 'Vi khuẩn nhỏ không nhìn thấy; rửa tay bằng xà phòng giúp chúng không vào bụng.', en: 'Germs are too small to see; soap and water keep them out of your tummy.' } },
           {
@@ -446,8 +461,8 @@
             back: b('Để tránh ruồi, muỗi, chuột và mùi hôi gây bệnh cho cả gia đình.', 'To prevent disease-carrying flies, mosquitoes, rats, and bad odors.') },
           { id: 's3hh-r2', front: b('Muỗi vằn có đẻ trứng trong nước trong không?', 'Do dengue mosquitoes lay eggs in clear water?'),
             back: b('Có. Muỗi vằn rất thích đẻ trứng trong nước trong đọng ở xô, chậu, lốp xe.', 'Yes. They love laying eggs in clear standing water in buckets, trays, and tires.') },
-          { id: 's3hh-r3', front: b('4 giai đoạn vòng đời của muỗi là gì?', 'What are the 4 stages of the mosquito life cycle?'),
-            back: b('Trứng → Lăng quăng (bọ gậy) → Quăng → Muỗi trưởng thành.', 'Egg -> Larva -> Pupa -> Adult mosquito.') },
+          { id: 's3hh-r3', front: b('Vì sao đổ bỏ nước đọng lại cắt đứt được vòng đời của muỗi?', 'Why does dumping standing water break the mosquito life cycle?'),
+            back: b('Vì 3 giai đoạn đầu (trứng, lăng quăng, quăng) đều sống trong nước đọng trước khi bay lên thành muỗi.', 'Because the first 3 stages (eggs, larvae, pupae) all live in standing water before flying as mosquitoes.') },
           { id: 's3hh-r4', front: b('Làm sao để không có lăng quăng quanh nhà?', 'How do we stop mosquito larvae around the home?'),
             back: b('Đổ hết nước đọng, úp ngược đồ chứa không dùng, đậy kín lu vại và thay nước bình hoa.', 'Empty standing water, overturn unused containers, cover jars, and change vase water.') },
           { id: 's3hh-r5', front: b('Rác sinh hoạt thường chia thành mấy nhóm chính?', 'What are the 3 main groups for sorting home trash?'),

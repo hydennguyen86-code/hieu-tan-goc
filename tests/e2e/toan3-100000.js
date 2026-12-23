@@ -132,14 +132,14 @@ async function exploreOps(page) {
   await tap(page, '[data-role="who"] button[data-value="machine"]');
   await tap(page, '[data-role="op"] button[data-value="+"]');
   await tap(page, '[data-role="example"] button[data-value="2"]');
-  await check(/4 120 có ít chữ số hơn nên lùi sang phải/.test((await page.textContent('[data-role="calc-pane"] [data-role="msg"]')).replace(/\u00a0/g, ' ')), 'misalignment hint for 52 345 + 4 120');
+  await check(/5 280 có ít chữ số hơn nên lùi sang phải/.test((await page.textContent('[data-role="calc-pane"] [data-role="msg"]')).replace(/\u00a0/g, ' ')), 'misalignment hint for 63 154 + 5 280');
   // choose the operation: a wrong pick first on the tricky "more than" problem
   await tap(page, '[data-role="view"] button[data-value="story"]');
   await tap(page, '[data-role="story"] button[data-value="tricky"]');
   await tap(page, '[data-role="pick-plus"]');
   await check(/Chưa đúng/.test(await page.textContent('[data-role="story-msg"]')), 'a wrong pick is explained');
   await tap(page, '[data-role="pick-minus"]');
-  await check(/30 000 − 8 000 = 22 000/.test((await page.textContent('[data-role="story-out"]')).replace(/\u00a0/g, ' ')), 'tricky story answer');
+  await check(/26 000 − 7 000 = 19 000/.test((await page.textContent('[data-role="story-out"]')).replace(/\u00a0/g, ' ')), 'tricky story answer');
   for (const [id, op] of [['join', 'plus'], ['take', 'minus']]) {
     await tap(page, '[data-role="story"] button[data-value="' + id + '"]');
     await tap(page, '[data-role="pick-' + op + '"]');

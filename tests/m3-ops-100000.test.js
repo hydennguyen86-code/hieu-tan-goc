@@ -379,7 +379,7 @@ test('every story shows both operands and asks for the result of the appropriate
   const tricky = m.story('tricky');
   assert.match(tricky.text.vi, /nhiều hơn/);
   assert.equal(m.storyOp(tricky), '-');
-  assert.equal(m.storyAnswer(tricky), 22000);
+  assert.equal(m.storyAnswer(tricky), 19000);
 });
 
 test('barSvg draws each story to one scale and replaces its single red question mark with the answer', () => {
@@ -538,11 +538,12 @@ test('c-zero uses the real difference and both incorrect digitwise differences',
   assertWrongOptions(q, [m.subReversed(a, b), m.subNoCarry(a, b)]);
 });
 
-test('c-sign compares the sum of 36 000 and 8 000 with 45 000', () => {
+test('c-sign compares the sum of 67 000 and 5 000 with 73 000', () => {
   const q = why.blocks.find((b) => b.type === 'check' && b.question.id === 'c-sign').question;
   assert.equal(q.type, 'mcq');
-  const a = 36000, b = 8000, target = 45000;
+  const a = 67000, b = 5000, target = 73000;
   const sum = a + b;
+  assert.equal(sum, 72000);
   const sign = sum < target ? '<' : sum > target ? '>' : '=';
   for (const lang of LANGS) {
     assert.ok(q.prompt[lang].includes(format(a) + ' + ' + format(b) + ' … ' + format(target)), lang);
@@ -552,12 +553,15 @@ test('c-sign compares the sum of 36 000 and 8 000 with 45 000', () => {
   }
 });
 
-test('c-story asks for the smaller quantity and uses the tricky story’s difference', () => {
-  const q = questionOf('c-story'), story = m.story('tricky');
-  assertMentions(q.prompt, story.a, story.b);
-  assert.equal(m.storyAnswer(story), 22000);
-  assertOptionNumber(correctOf(q), m.storyAnswer(story));
-  assertWrongOptions(q, [add(story.a, story.b), story.b]);
+test('c-story asks for the smaller quantity and draws its own bars: 30 000 − 8 000 = 22 000', () => {
+  const q = questionOf('c-story'), a = 30000, b = 8000;
+  assertMentions(q.prompt, a, b);
+  assert.equal(sub(a, b), 22000);
+  assertOptionNumber(correctOf(q), 22000);
+  assertWrongOptions(q, [add(a, b), b]);
+  const bars = tagsWithClass(q.figure.svg, 'rect', 'bar').map((tag) => Number(attr(tag, 'data-value')));
+  assert.deepEqual(bars.sort((x, y) => x - y), [b, a - b, a]);
+  assert.deepEqual(textsOf(q.figure.svg, 'q-mark').map(({ text }) => text), ['?']);
 });
 
 test('p-add uses 66 242 with 55 132 and 56 242 for the two missed-carry mistakes', () => {
@@ -764,8 +768,6 @@ test('column-lab registers valid examples of carries, borrows and borrowing thro
       const result = op === '+' ? add(a, b) : sub(a, b);
       assert.ok([a, b, result].every((n) => Number.isInteger(n) && n >= 0 && n <= MAX), a + op + b);
       assert.equal(m.invalid(op, a, b), null, a + op + b);
-      // 52 345 + 4 120 is the lesson's alignment example (no carry on purpose).
-      if (op === '+' && a === 52345 && b === 4120) continue;
       assert.ok(m.carries(op, a, b) > 0, a + op + b);
     }
   }
@@ -783,23 +785,36 @@ test('every subtraction preset demonstrates a borrow', () => {
 });
 
 /* Added by Opus after the PR #26 review: the missing-addend problem that exam question t3-missing5 links to. */
-test('a-missing finds the missing addend 17 600 = 30 000 − 12 400, drawn as the "missing" bar story', () => {
+test('a-missing finds the missing addend 17 600 = 30 000 − 12 400; the "missing" bar story uses other numbers', () => {
   const q = questionOf('a-missing'), story = m.story('missing');
   assert.equal(q.type, 'numeric');
   assert.equal(story.kind, 'part');
   assert.equal(m.storyOp(story), '-');
-  assert.equal(m.storyAnswer(story), 17600);
+  assert.equal(m.storyAnswer(story), 20800);
+  assert.equal(q.answer, 17600);
   assert.equal(q.answer, 30000 - 12400);
   assert.equal(q.answer + 12400, 30000, 'thử lại');
   assertMentions(q.prompt, 12400, 30000);
   assertCommonErrors(q, [30000 + 12400, m.subReversed(30000, 12400), m.subNoCarry(30000, 12400)]);
   const chain = chainOf('Chọn phép tính');
-  assert.ok(chain.some((it) => it.text.vi.includes('? + 12 400 = 30 000')), 'the reasoning chain shows the missing addend');
+  assert.ok(chain.some((it) => it.text.vi.includes('? + 14 200 = 35 000')), 'the reasoning chain shows the missing addend');
+});
+
+test('the widget never works out a question: no preset or story shares the numbers of a check, practice or apply question', () => {
+  const shown = [...m.EXAMPLES['+'], ...m.EXAMPLES['-'], ...m.STORIES.map((s) => [s.a, s.b])];
+  for (const q of questions) {
+    // p-whatif starts from the worked example 47 386 + 25 748 on purpose and prints its sum.
+    if (q.id === 'p-whatif') continue;
+    for (const version of [q, ...(q.variants || [])]) {
+      const asked = numbersIn(version.prompt.vi);
+      for (const [a, b] of shown) assert.ok(!(asked.includes(a) && asked.includes(b)), q.id + ' repeats ' + a + ', ' + b);
+    }
+  }
 });
 
 /* Idea added 10/12/2026 (Illustrative Mathematics K–5 Grade 3 Unit 3, idea only; see docs/spec-lop3/m3-ops-100000.md). */
 test('nguồn mở đợt 3: estimate 50 000 − 18 735 with round ten thousands', () => {
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   const blocks = lesson.steps.why.blocks;
   assert.ok(blocks.length <= 14);
   const i = blocks.findIndex((b) => b.id === 'm3-ops100k-fig-estimate');
@@ -808,4 +823,74 @@ test('nguồn mở đợt 3: estimate 50 000 − 18 735 with round ten thousands
   assert.equal(Math.round(18735 / 10000) * 10000, 20000);
   assert.match(blocks[i].svg, /50 000 − 20 000 = 30 000/);
   assert.ok(Math.abs(50000 - 18735 - 30000) < 5000);
+});
+
+test('m3-ops-100000: version is 6 and Rule 91 SVG text fits boxes using text-anchor edges (with negative self-tests)', () => {
+  const L = KL.lessons['m3-ops-100000'];
+  assert.equal(L.version, 6);
+
+  function checkSvgRule91(svg, label) {
+    const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+    const vbw = vb ? Number(vb[1]) : 400;
+    const vbh = vb ? Number(vb[2]) : 220;
+    const rects = [{ x: 0, y: 0, w: vbw, h: vbh }];
+    const rectRe = /<rect\b([^>]*?)\/?>/g;
+    let rm;
+    while ((rm = rectRe.exec(svg)) !== null) {
+      const attrs = rm[1];
+      const get = (k) => { const mm = attrs.match(new RegExp('\\s' + k + '="([\\d.-]+)"')); return mm ? Number(mm[1]) : null; };
+      const rx = get('x') || 0, ry = get('y') || 0, rw = get('width'), rh = get('height');
+      if (rw && rh && rw >= 60 && rh >= 24) rects.push({ x: rx, y: ry, w: rw, h: rh });
+    }
+    const textRe = /<text\b([^>]*)>([^<]*)<\/text>/g;
+    let tm;
+    const errs = [];
+    while ((tm = textRe.exec(svg)) !== null) {
+      const attrs = tm[1], txt = tm[2].trim();
+      if (!txt) continue;
+      const getNum = (k) => { const mm = attrs.match(new RegExp('\\s' + k + '="([\\d.-]+)"')); return mm ? Number(mm[1]) : null; };
+      const getStr = (k) => { const mm = attrs.match(new RegExp('\\s' + k + '="([^"]+)"')); return mm ? mm[1] : ''; };
+      const x = getNum('x'), y = getNum('y'), fs = getNum('font-size');
+      if (x == null || y == null || fs == null) continue;
+      const anchor = getStr('text-anchor') || 'start';
+      if (fs < 18) errs.push(label + ': font-size ' + fs + ' < 18 for "' + txt + '"');
+      const factor = 1;   // EN font sizes in the SVG are already the shrunk ones
+      const estW = txt.length * 0.55 * fs * factor;
+      let left = x, right = x + estW;
+      if (anchor === 'middle') { left = x - estW / 2; right = x + estW / 2; }
+      else if (anchor === 'end') { left = x - estW; right = x; }
+      // Find smallest enclosing rect containing (x, y)
+      let box = rects[0];
+      for (const r of rects) {
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 12) {
+          if (r.w * r.h < box.w * box.h) box = r;
+        }
+      }
+      if (left < box.x + 8 || right > box.x + box.w - 8) {
+        errs.push(label + ': "' + txt + '" (' + anchor + ', fs=' + fs + ', estW=' + estW.toFixed(1) + ') edges [' + left.toFixed(1) + ', ' + right.toFixed(1) + '] outside [' + (box.x + 8) + ', ' + (box.x + box.w - 8) + ']');
+      }
+    }
+    return errs;
+  }
+
+  // Negative self-test 1: overflowing width
+  const badWide = '<svg viewBox="0 0 400 120"><rect x="10" y="10" width="120" height="80"/><text x="70" y="55" text-anchor="middle" font-size="22">Chữ rất dài tràn khung</text></svg>';
+  assert.ok(checkSvgRule91(badWide, 'badWide').length > 0, 'must catch overflowing text');
+
+  // Negative self-test 2: off-center middle-anchored text that fits box width but overflows left edge
+  const badOffCenter = '<svg viewBox="0 0 400 120"><rect x="10" y="10" width="220" height="80"/><text x="42" y="55" text-anchor="middle" font-size="22">Lệch trái rồi</text></svg>';
+  assert.ok(checkSvgRule91(badOffCenter, 'badOffCenter').length > 0, 'must catch off-center middle-anchored text');
+
+  // Negative self-test 3: an English label is measured at its own font size; an rx before x must not be read as x
+  const badEn = '<svg viewBox="0 0 400 120"><rect rx="12" x="14" y="10" width="372" height="80"/><text class="en" x="200" y="55" text-anchor="middle" font-size="19">10 cards of 1 000 = 1 card of 10 000</text></svg>';
+  assert.ok(checkSvgRule91(badEn, 'badEn').length > 0, 'must catch an English label that is too wide');
+
+  // Walk all SVGs in lesson
+  const allErrs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') allErrs.push(...checkSvgRule91(v.svg, trail));
+    for (const [k, ch] of Object.entries(v)) walk(ch, trail + '.' + k);
+  })(L, 'm3-ops-100000');
+  assert.deepEqual(allErrs, [], allErrs.join('\n'));
 });
