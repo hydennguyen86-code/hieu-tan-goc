@@ -36,7 +36,7 @@ const TASK_IDS = steps.explore.tasks.map((t) => t.id);
 /* ---------- (a) schema, ids, owner ---------- */
 test('lesson registers, is version 3, grade 3, owned by Qoder-dot9, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 7);   // 10/12: anh AI; 12/12: nguồn mở đợt 3
+  assert.equal(lesson.version, 8);   // 10/12: anh AI; 12/12: nguồn mở đợt 3; NC-NEON-09
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(KL.nodes[ID].grade, 3);
   assert.equal(KL.nodes[ID].subject, 'science');
@@ -477,4 +477,35 @@ test('nguồn mở đợt 3: a wooden ball bounces low; a cotton cloth wipes the
   const w = wipe.figure.svg;
   assert.match(w, /class="puddle"/); assert.match(w, /class="cup"/);
   assert.doesNotMatch(w, /Khăn|vải|ni-lông|cloth|bag/i, 'no cloth or bag in the picture');
+});
+
+/* Luật 91: không chữ SVG nào tràn hộp chứa hoặc đè nhau */
+test('rule 91: every SVG text inside a rect stays within box width (with negative self-test)', () => {
+  function checkSvgBoxFit(svg, where) {
+    const numAttr = (tag, k) => { const m = tag.match(new RegExp(k + '="([\\d.]+)"')); return m ? Number(m[1]) : null; };
+    const rects = [...svg.matchAll(/<rect\b[^>]*>/g)].map(([t]) => ({
+      x: numAttr(t, 'x') || 0, y: numAttr(t, 'y') || 0, w: numAttr(t, 'width') || 0, h: numAttr(t, 'height') || 0
+    })).filter((r) => r.w > 0 && r.h > 0 && r.w < 380);
+    const bad = [];
+    for (const m of svg.matchAll(/(<text\b[^>]*>)([\s\S]*?)<\/text>/g)) {
+      const tag = m[1];
+      const raw = m[2].replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (!raw) continue;
+      const x = numAttr(tag, 'x'), y = numAttr(tag, 'y'), fs = numAttr(tag, 'font-size');
+      if (x == null || y == null || fs == null) continue;
+      const isEn = /class="[^"]*\ben\b/.test(tag);
+      const est = raw.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 6);
+      if (!boxes.length) continue;
+      boxes.sort((a, b) => a.w * a.h - b.w * b.h);
+      const box = boxes[0];
+      if (est >= box.w - 16) bad.push(where + ': "' + raw + '" est=' + est.toFixed(1) + ' >= ' + (box.w - 16).toFixed(1));
+    }
+    return bad;
+  }
+  const bad = [];
+  everyFigureSvg().forEach(([where, svg]) => { bad.push(...checkSvgBoxFit(svg, where)); });
+  assert.deepEqual(bad, []);
+  const fakeOverflow = '<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="22">Chữ rất dài tràn khung</text></svg>';
+  assert.ok(checkSvgBoxFit(fakeOverflow, 'self-test').length > 0, 'negative self-test must catch overflowing text');
 });

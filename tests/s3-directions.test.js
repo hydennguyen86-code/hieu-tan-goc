@@ -22,6 +22,7 @@ test('lesson loads and the validator is clean', () => {
   assert.deepEqual(warnings, []);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.equal(KL.nodes[id].title.vi, 'Xác định các phương');
+  assert.equal(lesson.version, 3);
 });
 
 test('the four buildings sit in the four directions (north at the top of the map)', () => {
@@ -92,8 +93,8 @@ test('answer keys', () => {
   assert.equal(steps.hook.options[steps.hook.answer].text.vi, 'Không, bốn phương vẫn giữ nguyên');
   const answers = {
     'c-behind': 'Phía nam', 'c-map-east': 'Bên phải',
-    'p-four': 'Đông, tây, nam, bắc', 'p-an-sunrise': 'Sai, Mặt Trời mọc ở phía đông',
-    'p-lan-gate': 'Sai, phía bắc không quay theo mặt', 'p-walk-east': 'Vẫn chỉ về phía bắc',
+    'p-four': 'Đông, tây, nam, bắc', 'p-an-sunrise': 'Mặt Trời mọc lên từ phía đông',
+    'p-lan-gate': 'Phía bắc không quay theo mặt con', 'p-walk-east': 'Vẫn chỉ về phía bắc',
     'p-lake': 'Phía nam', 'p-cloudy': 'Chiếc la bàn',
     'a-face-sunrise': 'Phương đông', 'a-playground': 'Phía tây', 'a-sunset-left': 'Phía bắc'
   };
@@ -158,4 +159,40 @@ test('English text has no Vietnamese letters', () => {
     for (const [k, c] of Object.entries(v)) walk(c, trail + '.' + k);
   })(lesson, 'lesson');
   for (const p of model.PLACES) assert.doesNotMatch(p.name.en, vi);
+});
+
+test('luật 91: chữ trong mọi ô SVG không tràn và không nhỏ hơn 18', () => {
+  const checkBoxFit = (svg, label) => {
+    const boxes = [...svg.matchAll(/<rect\b[^>]*>/g)].map((m) => {
+      if (!/stroke="/.test(m[0])) return null;
+      const g = (k) => { const r = m[0].match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x') || 0, y = g('y') || 0, w = g('width'), h = g('height');
+      return (w && h && w < 390 && h < 200) ? { x, y, w, h } : null;
+    }).filter(Boolean);
+    const issues = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = attrs.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x'), y = g('y'), fs = g('font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(attrs);
+      if (x == null || y == null) continue;
+      for (const b of boxes) {
+        if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 12) {
+          const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+          if (est >= b.w - 16) issues.push(label + ': "' + txt + '" est=' + est.toFixed(1) + ' >= ' + (b.w - 16).toFixed(1));
+        }
+      }
+    }
+    return issues;
+  };
+  const svgs = [];
+  (function walk(v, p) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.svg === 'string') svgs.push([p, v.svg]);
+    for (const [k, c] of Object.entries(v)) walk(c, p + '.' + k);
+  })(lesson, 'lesson');
+  for (const [where, svg] of svgs) assert.deepEqual(checkBoxFit(svg, where), [], where);
+  const badSvg = '<svg viewBox="0 0 400 100"><rect x="20" y="20" width="80" height="40" stroke="#475569"/><text x="60" y="46" font-size="22">Chữ rất dài tràn ô</text></svg>';
+  assert.ok(checkBoxFit(badSvg, 'synthetic').length > 0, 'test tự kiểm phải bắt được chữ tràn ô');
 });

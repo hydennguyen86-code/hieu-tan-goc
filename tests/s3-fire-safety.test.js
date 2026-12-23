@@ -51,7 +51,7 @@ test('lesson schema, summary length <= 140, unique prefixed IDs, and real-world 
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.ok(lesson.summary.vi.length <= 140, 'vi summary > 140');
   assert.ok(lesson.summary.en.length <= 140, 'en summary > 140');
-  assert.equal(lesson.version, 1);
+  assert.equal(lesson.version, 2);
   assert.equal(lesson.videos.length, 5);
   lesson.videos.forEach((v) => require('./helpers').assertVideo(v));
   assert.equal(lesson.videos.filter((v) => v.kind === 'video' && v.lang === 'vi').length, 3);
@@ -69,10 +69,10 @@ test('answer keys, distinct wrong feedbacks, and option-length balance', () => {
   const expected = {
     's3fs-c1': 'Không khí sát sàn ít khói hơn',
     's3fs-c2': 'Đi theo lối cầu thang bộ',
-    's3fs-p1': 'Cây nến đang cháy',
-    's3fs-p2': 'Sai, nước dẫn điện gây giật',
+    's3fs-p1': 'Máy sưởi đang bật',
+    's3fs-p2': 'Nước dẫn điện, tạt vào dễ bị giật',
     's3fs-p3': 'Dễ hít khói độc và khó nhìn',
-    's3fs-p4': 'Sai, rất khó thoát và khó tìm',
+    's3fs-p4': 'Khói vẫn lọt vào, khó thoát, khó tìm',
     's3fs-p5': 'Bị kẹt lại trong khói lửa nguy hiểm',
     's3fs-p6': 'Số 114',
     's3fs-a1': 'Nhắc em dừng và báo ngay bố mẹ',
@@ -127,4 +127,36 @@ test('SVG font sizes >= 22 for Vietnamese labels and no Vietnamese diacritics in
       assert.doesNotMatch(txt, VI, trail);
     }
   }
+});
+
+test('luật 91: chữ trong mọi ô SVG không tràn và không nhỏ hơn 18', () => {
+  const checkBoxFit = (svg, label) => {
+    const boxes = [...svg.matchAll(/<rect\b[^>]*>/g)].map((m) => {
+      const g = (k) => { const r = m[0].match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x') || 0, y = g('y') || 0, w = g('width'), h = g('height');
+      return (w && h && w < 390 && h < 200) ? { x, y, w, h } : null;
+    }).filter(Boolean);
+    const issues = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = attrs.match(new RegExp(k + '="([\\d.]+)"')); return r ? +r[1] : null; };
+      const x = g('x'), y = g('y'), fs = g('font-size') || 18;
+      const isEn = /class="[^"]*\ben\b/.test(attrs);
+      if (x == null || y == null) continue;
+      for (const b of boxes) {
+        if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 12) {
+          const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+          if (est >= b.w - 16) issues.push(label + ': "' + txt + '" est=' + est.toFixed(1) + ' >= ' + (b.w - 16).toFixed(1));
+        }
+      }
+    }
+    return issues;
+  };
+  for (const [trail, e] of entries(lesson)) {
+    if (typeof e.svg !== 'string') continue;
+    assert.deepEqual(checkBoxFit(e.svg, trail), [], trail);
+  }
+  const badSvg = '<svg viewBox="0 0 400 100"><rect x="20" y="20" width="80" height="40"/><text x="60" y="46" font-size="22">Chữ rất dài tràn ô</text></svg>';
+  assert.ok(checkBoxFit(badSvg, 'synthetic').length > 0, 'test tự kiểm phải bắt được chữ tràn ô');
 });

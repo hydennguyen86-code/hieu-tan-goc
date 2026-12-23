@@ -98,7 +98,7 @@
   function numCard(x, y, p, o) {
     o = o || {};
     var P = placeOf(p), w = o.w || 70, h = o.h || 30;
-    var size = o.size || fitSize(format(P.size), w, 22, 22);
+    var size = o.size || fitSize(format(P.size), w - 16, 22, 18);
     var s = '<g class="card" data-place="' + P.id + '" data-value="' + P.size + '"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + w + '" height="' + h +
       '" rx="6" fill="' + P.block + '" stroke="' + P.ink + '" stroke-width="2.5"/>';
     if (o.withLabel !== false) s += num(x + w / 2, y + h / 2 + size * 0.36, format(P.size), size, INK);
@@ -113,7 +113,7 @@
   }
 
   /* layout of the five place columns across a 400-wide frame */
-  var COL = { x0: 8, w: 76.8 };
+  var COL = { x0: 4, w: 78.4 };
   function colX(i) { return COL.x0 + i * COL.w; }
   function colC(i) { return colX(i) + COL.w / 2; }
   /* number line geometry (400-wide frame) */
@@ -126,8 +126,8 @@
     PLACES: PLACES,
     /** Start numbers offered in the cards view, pairs in the compare view, numbers in the rounding view. */
     PRESETS: [0, 42357, 99999],
-    PAIRS: [[67409, 67490], [9999, 10000], [80512, 79999], [52618, 52681], [31806, 31806]],
-    ROUND_PRESETS: [46700, 74500, 81499, 98600, 5300],
+    PAIRS: [[67409, 67490], [9999, 10000], [80512, 79999], [93260, 92360], [31806, 31806]],
+    ROUND_PRESETS: [46700, 74500, 34499, 98600, 5300],
     ROUND_TO: [1000, 10000],
 
     /** A place by id: 'tenThousands' | 'thousands' | 'hundreds' | 'tens' | 'ones'. */
@@ -273,9 +273,9 @@
       var y = o.y || 0, s = '';
       PLACES.forEach(function (p, i) {
         var on = o.hi === p.id;
-        s += '<rect class="col" data-place="' + p.id + '" x="' + f1(colX(i) + 1.5) + '" y="' + y + '" width="' + f1(COL.w - 3) + '" height="168" rx="10" fill="' + p.fill +
+        s += '<rect class="col" data-place="' + p.id + '" x="' + f1(colX(i) + 1) + '" y="' + y + '" width="' + f1(COL.w - 2) + '" height="168" rx="10" fill="' + p.fill +
           '" stroke="' + (on ? '#ca8a04' : p.ink) + '" stroke-width="' + (on ? 5 : 2) + '"' + (on ? '' : ' stroke-opacity=".45"') + '/>';
-        s += pile(colC(i), y + 10, p.id, c[p.id], { w: 66, h: 30, step: o.step || 13 });
+        s += pile(colC(i), y + 10, p.id, c[p.id], { w: p.id === 'tenThousands' ? 76 : 68, h: 30, step: o.step || 13 });
       });
       return s;
     },
@@ -287,12 +287,12 @@
       o = o || {};
       if (typeof c === 'number') c = model.cards(c);
       var y = o.y || 0, hi = o.hi || [], s = '', started = false;
-      s += '<path class="roof" d="M8,' + (y + 30) + ' L34,' + (y + 3) + ' L366,' + (y + 3) + ' L392,' + (y + 30) + ' Z" fill="#fef3c7" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path class="roof" d="M4,' + (y + 30) + ' L30,' + (y + 3) + ' L370,' + (y + 3) + ' L396,' + (y + 30) + ' Z" fill="#fef3c7" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>';
       PLACES.forEach(function (p, i) {
         var rx = colX(i), on = hi.indexOf(p.id) >= 0, k = c[p.id];
         if (k > 0 || p.id === 'ones') started = true;
         s += '<rect class="lab" x="' + f1(rx) + '" y="' + (y + 32) + '" width="' + COL.w + '" height="40" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>';
-        s += num(colC(i), y + 59, format(p.size), fitSize(format(p.size), COL.w - 8, 22, 22), p.ink);   // '10 000' must not touch the walls
+        s += num(colC(i), y + 59, format(p.size), fitSize(format(p.size), COL.w - 14, 22, 18), p.ink);   // '10 000' must not touch the walls
         s += '<rect class="room" data-place="' + p.id + '" x="' + f1(rx) + '" y="' + (y + 72) + '" width="' + COL.w + '" height="58" fill="' + (on ? HI : '#ffffff') + '" stroke="' + p.ink + '" stroke-width="3"/>';
         if (started) s += num(colC(i), y + 116, String(k), k >= 10 ? 32 : 40, k >= 10 && p.id !== 'tenThousands' ? RED : INK, 'middle', 'dg', ' data-place="' + p.id + '"');
       });
@@ -310,7 +310,7 @@
       steps.slice(0, upto).forEach(function (st) { if (st.place !== 'digits') state[st.place] = st.rel === '=' ? 'same' : 'diff'; });
       cols.forEach(function (p, i) {
         var x = COL.x0 + i * w, cx = x + w / 2;
-        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + f1(w) + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), fitSize(format(p.size), w, 22, 22), p.ink);
+        s += '<rect x="' + f1(x) + '" y="' + y + '" width="' + f1(w) + '" height="38" fill="' + p.fill + '" stroke="' + p.ink + '" stroke-width="3"/>' + num(cx, y + 26, format(p.size), fitSize(format(p.size), w - 14, 22, 18), p.ink);
         [[sa, y + 38], [sb, y + 92]].forEach(function (r) {
           var k = i - (n - r[0].length), has = k >= 0, st = has ? state[p.id] || 'todo' : 'none';
           var fill = st === 'diff' ? HI : st === 'same' ? '#dcfce7' : '#ffffff';

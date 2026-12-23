@@ -158,7 +158,7 @@
   /* ---------------- summary diagram ---------------- */
   function mini(i, inner) { return '<g transform="translate(40,' + (88 + i * 118) + ')">' + '<rect width="120" height="100" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + inner + '</g>'; }
   var rows = [
-    [mini(0, arrow(60, 50, 60, 14, RED, 4) + arrow(60, 50, 60, 86, INK, 4) + arrow(60, 50, 104, 50, INK, 4) + arrow(60, 50, 16, 50, INK, 4)), 'Đông, tây, nam, bắc', 'E, W, S, N'],
+    [mini(0, arrow(60, 50, 60, 14, RED, 4) + arrow(60, 50, 60, 86, INK, 4) + arrow(60, 50, 104, 50, INK, 4) + arrow(60, 50, 16, 50, INK, 4)), 'Bốn phương cố định', 'Four fixed directions'],
     [mini(1, '<path d="M0,78 H120" stroke="#86efac" stroke-width="3"/>' + D.kidBack(54, 78, 0.5) + D.halfSun(104, 78, 12)), 'Giang tay buổi sáng', 'Arms out at sunrise'],
     [mini(2, D.compass(60, 50, 42, 0, false)), 'Kim la bàn chỉ bắc', 'Compass points north'],
     [mini(3, '<rect x="34" y="16" width="76" height="72" rx="6" fill="#f0fdf4" stroke="#475569" stroke-width="2"/>' + arrow(18, 80, 18, 18, RED, 4) + house(52, 50, 22, 16) + house(80, 70, 20, 12, '#bfdbfe')), 'Sơ đồ: bắc ở trên', 'Map: north at the top']
@@ -185,7 +185,7 @@
   function review(id, front, back) { return { id: id, front: front, back: back }; }
 
   KL.registerLesson({
-    id: 's3-directions', version: 2, minutes: 20,
+    id: 's3-directions', version: 3, minutes: 20,
     summary: q('Con tìm bốn phương nhờ Mặt Trời mọc, la bàn và sơ đồ.', 'Find the four directions with the sunrise, with a compass and on a map.'),
     terms: [
       { vi: 'phương đông', en: 'east', note: q('Phương Mặt Trời mọc vào buổi sáng.', 'The direction where the Sun rises in the morning.') },
@@ -217,8 +217,8 @@
           { text: q('Có, phương bắc đi theo bóng con', 'Yes, north follows your shadow') }
         ],
         answer: 0,
-        reveal: q('Không. Đông, tây, nam, bắc cố định, không quay theo con. Con xoay người thì chỉ hướng mặt con đổi. Bóng nắng cũng đổi hướng trong ngày, còn bốn phương thì không.',
-          'No. East, west, south and north stay fixed; they do not turn with you. Turning only changes where you face. Shadows shift during the day, but the four directions do not.')
+        reveal: q('Không. Bốn phương chính cố định, không quay theo con. Con xoay người thì chỉ hướng mặt con đổi. Bóng nắng cũng đổi hướng trong ngày, còn bốn phương thì không.',
+          'No. The four main directions stay fixed; they do not turn with you. Turning only changes where you face. Shadows shift during the day, but the four directions do not.')
       },
       explore: {
         widget: 's3-directions/yard',
@@ -251,7 +251,7 @@
         links: [{ lesson: 's3-day-night', note: q('Bài Ngày và đêm: Trái Đất quay nên Mặt Trời mọc ở đông, lặn ở tây. Bài này con dùng điều đó để tìm phương.', 'Day and night lesson: Earth spins, so the Sun rises in the east and sets in the west. This lesson uses that to find directions.') }],
         figure: summaryFig,
         keyPoints: [
-          withText(rose, q('Có bốn phương: đông, tây, nam, bắc.', 'There are four main directions.')),
+          withText(rose, q('Có bốn phương chính cố định.', 'There are four fixed directions.')),
           withText(armsSun, q('Buổi sáng Mặt Trời mọc ở phía đông.', 'The Sun rises in the east.')),
           withText(compassCard, q('Đầu kim đỏ la bàn chỉ phía bắc.', 'The red compass end points north.')),
           withText(mapNorthUp, q('Trên sơ đồ, phía bắc ở trên.', 'On maps, north is at the top.'))
@@ -266,18 +266,18 @@
           { svg: bridge([['Mặt Trời mọc: đông', 'Sunrise: east'], ['Mặt Trời lặn: tây', 'Sunset: west'], ['Thêm nam, bắc là đủ', 'Add south and north']]),
             alt: q('Sơ đồ nối bài: Mặt Trời mọc ở phía đông, lặn ở phía tây, thêm nam và bắc là đủ bốn phương.', 'Link diagram: the Sun rises in the east and sets in the west; add south and north for all four directions.') }),
         question('p-an-sunrise', 'find-error', q('Bạn An nói buổi sáng Mặt Trời mọc ở phía tây. Bạn nói đúng hay sai?', 'An says the Sun rises in the west in the morning. Is that right?'), [
-          opt('Sai, Mặt Trời mọc ở phía đông', 'Wrong, the Sun rises in the east', 'Buổi sáng Mặt Trời mọc ở phía đông.', 'In the morning the Sun rises in the east.', true),
-          opt('Đúng, sáng Mặt Trời mọc phía tây', 'Right, it rises in the west', 'Mặt Trời lặn ở phía tây vào buổi chiều. Buổi sáng Mặt Trời mọc ở phía đông.', 'The Sun sets in the west in the afternoon. In the morning it rises in the east.'),
-          opt('Đúng, tuỳ từng ngày mọc đông hay tây', 'Right, it changes each day', 'Ngày nào Mặt Trời cũng mọc ở phía đông và lặn ở phía tây.', 'Every day the Sun rises in the east and sets in the west.')
+          opt('Mặt Trời mọc lên từ phía đông', 'The Sun comes up in the east', 'Buổi sáng Mặt Trời mọc ở phía đông.', 'In the morning the Sun rises in the east.', true),
+          opt('Sáng Mặt Trời mọc ở phía tây', 'The Sun rises in the west', 'Mặt Trời lặn ở phía tây vào buổi chiều. Buổi sáng Mặt Trời mọc ở phía đông.', 'The Sun sets in the west in the afternoon. In the morning it rises in the east.'),
+          opt('Tuỳ từng ngày mọc ở phía đông hay tây', 'It rises in the east or west each day', 'Ngày nào Mặt Trời cũng mọc ở phía đông và lặn ở phía tây.', 'Every day the Sun rises in the east and sets in the west.')
         ], q('Mặt Trời mọc ở phía đông vào buổi sáng và lặn ở phía tây vào buổi chiều.', 'The Sun rises in the east in the morning and sets in the west in the afternoon.'), picAnSunrise),
         question('p-lan-gate', 'find-error', q('Bạn Lan quay mặt về phía cổng trường rồi nói: trước mặt luôn là phía bắc. Đúng không?', 'Lan faces the school gate and says: straight ahead is always north. Is she right?'), [
-          opt('Sai, phía bắc không quay theo mặt', 'Wrong, north does not follow you', 'Bốn phương cố định, không quay theo mặt con.', 'The directions are fixed; they do not turn with your face.', true),
-          opt('Đúng, nhìn hướng nào đó là phía bắc', 'Right, wherever you look is north', 'Bốn phương cố định. Phía trước mặt con có thể là đông, tây, nam hoặc bắc.', 'The directions are fixed. Ahead of you could be east, west, south or north.'),
-          opt('Đúng, cổng trường nào cũng quay hướng bắc', 'Right, all school gates face north', 'Cổng trường có thể quay về bất kì hướng nào. Cần dùng Mặt Trời hoặc la bàn để biết phương.', 'Gates can face any direction. Use the Sun or a compass to find the directions.')
+          opt('Phía bắc không quay theo mặt con', 'North does not turn with you', 'Bốn phương cố định, không quay theo mặt con.', 'The directions are fixed; they do not turn with your face.', true),
+          opt('Nhìn về hướng nào đó là phía bắc', 'Wherever you look is north', 'Bốn phương cố định. Phía trước mặt con có thể là đông, tây, nam hoặc bắc.', 'The directions are fixed. Ahead of you could be east, west, south or north.'),
+          opt('Cổng trường nào cũng quay về hướng bắc', 'Every school gate faces to the north', 'Cổng trường có thể quay về bất kì hướng nào. Cần dùng Mặt Trời hoặc la bàn để biết phương.', 'Gates can face any direction. Use the Sun or a compass to find the directions.')
         ], q('Trước mặt chỉ là phía bắc khi con quay đúng về phía bắc, không phải lúc nào cũng vậy.', 'Ahead is north only when you really face north, not always.'), picLanGate),
         question('p-walk-east', 'what-if', q('Nếu con cầm la bàn đi về phía đông, đầu kim đỏ sẽ chỉ về phía nào?', 'If you hold a compass and walk east, which way does the red end point?'), [
           opt('Vẫn chỉ về phía bắc', 'Still to the north', 'Đầu kim đỏ luôn chỉ phía bắc, dù con đi hướng nào.', 'The red end always points north, whichever way you walk.', true),
-          opt('Quay theo chỉ về phía đông', 'Turns to point east', 'Đầu kim đỏ luôn chỉ phương bắc, không quay theo bước chân con.', 'The red end always points north; it does not follow your steps.'),
+          opt('Quay chỉ phía đông', 'Turns toward east', 'Đầu kim đỏ luôn chỉ phương bắc, không quay theo bước chân con.', 'The red end always points north; it does not follow your steps.'),
           opt('Quay ngược chỉ về phía tây', 'Turns back to the west', 'Dù con đi hướng nào, đầu kim đỏ vẫn chỉ về phía bắc.', 'Whichever way you walk, the red end keeps pointing north.')
         ], q('Đầu kim đỏ luôn chỉ phương bắc. Biết phương bắc, con tìm được ba phương còn lại.', 'The red end always points north. Knowing north, you can find the other three.'), picWalkCompass),
         question('p-lake', 'explain', q('Trên sơ đồ công viên có phía bắc ở trên, hồ nước nằm ở phía dưới. Hồ nước ở phía nào?', 'On a park map with north at the top, the lake is at the bottom. Which direction is it?'), [
@@ -286,8 +286,8 @@
           opt('Phía tây', 'West', 'Phía tây ở bên trái sơ đồ. Phía dưới của sơ đồ là phía nam.', 'West is on the left. The bottom of the map is south.')
         ], q('Phía nam đối diện phía bắc, nên trên sơ đồ phía nam ở dưới.', 'South is opposite north, so on a map south is at the bottom.'), picParkMap),
         question('p-cloudy', 'what-if', q('Nếu mây che kín Mặt Trời buổi sáng, con dùng đồ vật nào để tìm phương bắc?', 'If clouds hide the morning Sun, which tool can you use to find north?'), [
-          opt('Cái đồng hồ đeo tay', 'A wristwatch', 'Đồng hồ cho biết giờ. Khi không thấy Mặt Trời, la bàn giúp con tìm phương bắc.', 'A watch tells the time. When the Sun is hidden, a compass helps you find north.'),
-          opt('Cái thước kẻ học sinh', 'A school ruler', 'Thước kẻ chỉ đo độ dài, không chỉ phương hướng. La bàn có kim chỉ phía bắc.', 'A ruler measures length, not direction. A compass needle points north.'),
+          opt('Đồng hồ đeo tay', 'A wristwatch', 'Đồng hồ cho biết giờ. Khi không thấy Mặt Trời, la bàn giúp con tìm phương bắc.', 'A watch tells the time. When the Sun is hidden, a compass helps you find north.'),
+          opt('Thước kẻ', 'A ruler', 'Thước kẻ chỉ đo độ dài, không chỉ phương hướng. La bàn có kim chỉ phía bắc.', 'A ruler measures length, not direction. A compass needle points north.'),
           opt('Chiếc la bàn', 'A compass', 'Đầu kim đỏ la bàn chỉ phía bắc, cả khi trời nhiều mây.', 'The red end of a compass points north, even on cloudy days.', true)
         ], q('La bàn rất có ích khi trời nhiều mây hoặc trong rừng không thấy Mặt Trời.', 'A compass is very useful on cloudy days or in a forest where the Sun is hidden.'), picClouds)
       ] },
@@ -373,7 +373,7 @@
    }
   },
   "compass": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"112\" r=\"54\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"200,66 209,112 191,112\" fill=\"#ef4444\"/><polygon points=\"200,158 209,112 191,112\" fill=\"#3b82f6\"/><circle cx=\"200\" cy=\"112\" r=\"5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Bắc</text><text class=\"en\" x=\"200\" y=\"46\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">North</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Nam (S)</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">South</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"111\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đông (E)</text><text class=\"en\" x=\"330\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">East</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"70\" y=\"111\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tây (W)</text><text class=\"en\" x=\"70\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">West</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"112\" r=\"54\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/><polygon points=\"200,66 209,112 191,112\" fill=\"#ef4444\"/><polygon points=\"200,158 209,112 191,112\" fill=\"#3b82f6\"/><circle cx=\"200\" cy=\"112\" r=\"5\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"28\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Bắc</text><text class=\"en\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">North</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Nam (S)</text><text class=\"en\" x=\"200\" y=\"211\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">South</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"111\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đông (E)</text><text class=\"en\" x=\"330\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">East</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"70\" y=\"111\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tây (W)</text><text class=\"en\" x=\"70\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">West</text></g></svg>",
    "alt": {
     "vi": "Chiếc la bàn tròn có kim màu đỏ chỉ thẳng lên chữ Bắc, dưới ghi Kim đỏ luôn chỉ Bắc.",
     "en": "Round compass with red needle pointing straight up to North, labeled Red needle points North."
@@ -555,7 +555,7 @@
        "vi": "Tay phải là Đông",
        "en": "Right hand is East"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"48\" r=\"14\" fill=\"#1e293b\"/><rect x=\"70\" y=\"64\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"102\" y1=\"74\" x2=\"146\" y2=\"74\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"74\" x2=\"170\" y2=\"74\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"178,74 166,68 166,80\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tay phải là Đông</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1e293b\">Right hand is East</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"86\" cy=\"48\" r=\"14\" fill=\"#1e293b\"/><rect x=\"70\" y=\"64\" width=\"32\" height=\"34\" rx=\"8\" fill=\"#60a5fa\" stroke=\"#475569\" stroke-width=\"1.8\"/><line x1=\"102\" y1=\"74\" x2=\"146\" y2=\"74\" stroke=\"#60a5fa\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"146\" y1=\"74\" x2=\"170\" y2=\"74\" stroke=\"#1e293b\" stroke-width=\"3.5\"/><polygon points=\"178,74 166,68 166,80\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Tay phải là Đông</text><text class=\"en en-swap\" x=\"100\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Right hand is East</text></g></svg>",
       "alt": {
        "vi": "Bạn nhỏ giơ tay phải chỉ về phía Đông.",
        "en": "A child stretching their right hand toward East."
@@ -596,7 +596,7 @@
    "en": "The Sun always rises in the East and sets in the West, helping you find all four directions."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"326\" cy=\"76\" r=\"28\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><circle cx=\"136\" cy=\"76\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"73\" r=\"2.5\" fill=\"#1e293b\"/><path d=\"M124,62 Q136,52 148,60 Q130,58 120,76 Z\" fill=\"#1e293b\"/><rect x=\"122\" y=\"96\" width=\"28\" height=\"48\" rx=\"8\" fill=\"#3b82f6\"/><line x1=\"150\" y1=\"108\" x2=\"188\" y2=\"108\" stroke=\"#fde68a\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"198\" y1=\"104\" x2=\"278\" y2=\"86\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"136\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">An nhìn về Mặt Trời mọc</text><text class=\"en\" x=\"136\" y=\"200\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">An faces the rising Sun</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"326\" cy=\"76\" r=\"28\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2.5\"/><circle cx=\"136\" cy=\"76\" r=\"18\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"73\" r=\"2.5\" fill=\"#1e293b\"/><path d=\"M124,62 Q136,52 148,60 Q130,58 120,76 Z\" fill=\"#1e293b\"/><rect x=\"122\" y=\"96\" width=\"28\" height=\"48\" rx=\"8\" fill=\"#3b82f6\"/><line x1=\"150\" y1=\"108\" x2=\"188\" y2=\"108\" stroke=\"#fde68a\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"198\" y1=\"104\" x2=\"278\" y2=\"86\" stroke=\"#eab308\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">An nhìn về Mặt Trời mọc</text><text class=\"en\" x=\"200\" y=\"202\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">An faces the rising Sun</text></g></svg>",
    "alt": {
     "vi": "Bạn An đi về phía Mặt Trời mọc bên phải.",
     "en": "An walking toward sunrise on the right with question marks behind and on the left."
