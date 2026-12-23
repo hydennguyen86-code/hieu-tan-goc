@@ -6,7 +6,13 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var sz = Math.max(18, o.size || 18);
+    return KL.svg.t(x, y, vi, en, Object.assign({}, o, { size: sz }))
+      .replace(/font-size="(\d+(?:\.\d+)?)"/g, function (m, n) { return Number(n) < 18 ? 'font-size="18"' : m; });
+  }
   var INK = '#1e293b', BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#15803d', MUTED = '#64748b', RED = '#dc2626';
 
   function b(vi, en) { return { vi: vi, en: en }; }
@@ -36,60 +42,53 @@
       ' M' + x + ',' + (y + 22) + ' L' + (x + 18) + ',' + (y + 16) + ' M' + x + ',' + (y + 22) + ' L' + (x + 18) + ',' + (y + 28) + '" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
   }
 
-  /* Hook: a clap in front of a school building vs a clap in a small bedroom */
-  var figHook = '<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('srh-b', BLUE) + marker('srh-o', ORANGE) + '</defs>' +
-    '<rect width="700" height="260" fill="#f8fafc"/>' +
-    box(10, 10, 420, 240, '#ffffff', '#cbd5e1') + box(445, 10, 245, 240, '#ffffff', '#cbd5e1') +
-    T(210, 36, 'Sân trường, dãy lớp cách 30 m', 'Schoolyard: classrooms about 30 m away', { size: 17, weight: 800, fill: INK }) +
-    person(50, 120) + '<rect x="372" y="60" width="44" height="150" fill="#fcd34d" stroke="' + INK + '" stroke-width="2.5"/>' +
-    [80, 115, 150].map(function (y) { return '<rect x="382" y="' + y + '" width="24" height="18" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>'; }).join('') +
-    line(80, 132, 362, 132, BLUE, 4, ' marker-end="url(#srh-b)"') + line(362, 152, 80, 152, ORANGE, 4, ' stroke-dasharray="9 6" marker-end="url(#srh-o)"') +
-    T(200, 196, '"Bốp!" ... "bốp"', '"Clap!" ... "clap"', { size: 17, weight: 800, fill: ORANGE }) +
-    T(200, 230, 'nghe hai tiếng tách nhau', 'two separate sounds', { size: 17, fill: INK }) +
-    T(567, 36, 'Phòng ngủ, tường cách 2 m', 'Bedroom: wall 2 m away', { size: 17, weight: 800, fill: INK }) +
-    person(480, 120) + '<rect x="640" y="60" width="18" height="150" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
-    T(560, 196, '"Bốp!"', '"Clap!"', { size: 17, weight: 800, fill: BLUE }) +
-    T(560, 230, 'chỉ nghe một tiếng', 'only one sound', { size: 17, fill: INK }) +
+  /* Hook: a clap in front of a school building vs a clap in a small bedroom (400 x 370) */
+  var figHook = '<svg viewBox="0 0 400 370" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('srh-b', BLUE) + marker('srh-o', ORANGE) + '</defs>' +
+    '<rect width="400" height="370" rx="16" fill="#f8fafc"/>' +
+    box(12, 10, 376, 170, '#ffffff', '#cbd5e1') + box(12, 190, 376, 170, '#ffffff', '#cbd5e1') +
+    T(200, 34, 'Sân trường: vách cách 30 m', 'Schoolyard: wall 30 m away', { size: 18, weight: 800, fill: INK }) +
+    person(52, 80) + '<rect x="332" y="62" width="40" height="104" fill="#fcd34d" stroke="' + INK + '" stroke-width="2.5"/>' +
+    [76, 106, 136].map(function (y) { return '<rect x="342" y="' + y + '" width="20" height="14" fill="#bfdbfe" stroke="' + INK + '" stroke-width="2"/>'; }).join('') +
+    line(82, 92, 322, 92, BLUE, 4, ' marker-end="url(#srh-b)"') + line(322, 112, 82, 112, ORANGE, 4, ' stroke-dasharray="8 6" marker-end="url(#srh-o)"') +
+    T(200, 150, 'Bốp! ... bốp (hai tiếng)', 'Clap! ... clap (two sounds)', { size: 18, weight: 800, fill: ORANGE }) +
+    T(200, 214, 'Phòng ngủ: tường cách 2 m', 'Bedroom: wall 2 m away', { size: 18, weight: 800, fill: INK }) +
+    person(136, 258) + '<rect x="242" y="242" width="18" height="104" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
+    T(200, 330, 'Bốp! (chỉ một tiếng)', 'Clap! (only one sound)', { size: 18, weight: 800, fill: BLUE }) +
     '</svg>';
 
-  /* Why 1: the two arrivals on a time ruler, small room vs big wall (to scale: 0 to 150 ms) */
+  /* Why 1: the two arrivals on a time ruler, small room vs big wall (400 x 300) */
   function ruler(y, delayMs, label, en, verdict, verdictEn, color) {
-    var x0 = 150, k = 3.4, ex = x0 + delayMs * k;
-    return T(72, y - 18, label, en, { size: 16, weight: 800, fill: INK }) +
+    var x0 = 96, k = 1.9, ex = x0 + delayMs * k;
+    return T(46, y - 10, label, en, { size: 18, weight: 800, fill: INK }) +
       line(x0, y, x0 + 150 * k, y, MUTED, 2.5) +
-      '<rect x="' + x0 + '" y="' + (y - 46) + '" width="8" height="46" fill="' + BLUE + '"/>' +
-      '<rect x="' + ex + '" y="' + (y - 34) + '" width="8" height="34" fill="' + ORANGE + '"/>' +
-      T(ex + 4, y + 22, delayMs + ' ms', delayMs + ' ms', { size: 16, weight: 800, fill: ORANGE }) +
-      T(x0 + 150 * k - 4, y - 58, verdict, verdictEn, { size: 16, weight: 800, fill: color, anchor: 'end' });
+      '<rect x="' + x0 + '" y="' + (y - 36) + '" width="7" height="36" fill="' + BLUE + '"/>' +
+      '<rect x="' + ex.toFixed(1) + '" y="' + (y - 26) + '" width="7" height="26" fill="' + ORANGE + '"/>' +
+      T(ex + 4, y + 22, delayMs + ' ms', delayMs + ' ms', { size: 18, weight: 800, fill: ORANGE }) +
+      T(x0 + 150 * k, y - 42, verdict, verdictEn, { size: 18, weight: 800, fill: color, anchor: 'end' });
   }
-  var figRuler = '<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="680" height="300" fill="#f8fafc"/>' +
-    T(340, 26, 'Âm trực tiếp (xanh) tới ngay; âm phản xạ (cam) tới trễ 2d : 340 m/s', 'Direct sound (blue) arrives at once; the reflection (orange) is 2d / 340 m/s later', { size: 16, weight: 800, fill: INK }) +
-    '<rect x="150" y="50" width="' + (1000 / 15 * 3.4).toFixed(1) + '" height="210" fill="#e2e8f0" opacity="0.6"/>' +
-    T(150 + 1000 / 15 * 1.7, 270, 'dưới 1/15 s', 'under 1/15 s', { size: 16, fill: MUTED }) +
-    ruler(120, 18, 'd = 3 m', 'd = 3 m', 'hoà thành một tiếng', 'blends into one', MUTED) +
-    ruler(220, 118, 'd = 20 m', 'd = 20 m', 'có tiếng vang', 'separate: an echo', GREEN) +
+  var figRuler = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="400" height="300" rx="16" fill="#f8fafc"/>' +
+    T(200, 26, 'Trễ t = 2d : 340 (xanh → cam)', 'Delay t = 2d / 340 (blue → orange)', { size: 18, weight: 800, fill: INK }) +
+    '<rect x="96" y="64" width="' + (1000 / 15 * 1.9).toFixed(1) + '" height="186" fill="#e2e8f0" opacity="0.65"/>' +
+    T(96 + 1000 / 15 * 0.95, 272, '< 1/15 s', '< 1/15 s', { size: 18, fill: MUTED }) +
+    ruler(132, 18, '3 m', '3 m', 'hoà làm một', 'blends in', MUTED) +
+    ruler(232, 118, '20 m', '20 m', 'tiếng vang', 'an echo', GREEN) +
     '</svg>';
 
-  /* Why 2: noise path and where to act */
+  /* Why 2: noise path and where to act (400 x 470 stacked) */
   var figNoise = (function () {
-    function col(x, items) {
-      return items.map(function (it, k) { return T(x, 196 + k * 38, it[0], it[1], { size: 17, fill: INK }); }).join('');
-    }
-    return '<svg viewBox="0 0 720 412" xmlns="http://www.w3.org/2000/svg"><defs>' + marker('srn-a', '#94a3b8') + '</defs>' +
-      '<rect width="720" height="412" fill="#f8fafc"/>' +
-      box(14, 16, 210, 92, '#fee2e2', RED) + T(119, 44, '1. Nguồn âm', '1. The source', { size: 17, weight: 800, fill: '#7f1d1d' }) + T(119, 86, 'loa karaoke, còi xe', 'karaoke speaker, horns', { size: 17, fill: INK }) +
-      box(255, 16, 210, 92, '#fef3c7', '#b45309') + T(360, 44, '2. Đường truyền', '2. The path', { size: 17, weight: 800, fill: '#78350f' }) + T(360, 86, 'không khí, cửa, tường', 'air, doors, walls', { size: 17, fill: INK }) +
-      box(496, 16, 210, 92, '#dcfce7', GREEN) + T(601, 44, '3. Người nghe', '3. The listener', { size: 17, weight: 800, fill: '#14532d' }) + T(601, 86, 'tai của con', 'your ears', { size: 17, fill: INK }) +
-      line(226, 62, 250, 62, '#94a3b8', 4, ' marker-end="url(#srn-a)"') + line(467, 62, 491, 62, '#94a3b8', 4, ' marker-end="url(#srn-a)"') +
-      box(14, 124, 210, 232, '#ffffff', MUTED) + box(255, 124, 210, 232, '#ffffff', MUTED) + box(496, 124, 210, 232, '#ffffff', MUTED) +
-      T(119, 152, 'Giảm độ to', 'Make it quieter', { size: 16, weight: 800, fill: INK }) +
-      col(119, [['vặn nhỏ loa', 'turn the speaker down'], ['bớt bóp còi', 'fewer horns'], ['đệm cao su chân máy', 'rubber pads on machines'], ['hát đúng giờ', 'sing at sensible hours']]) +
-      T(360, 152, 'Chặn, hút, hắt đi', 'Block, absorb, deflect', { size: 16, weight: 800, fill: INK }) +
-      col(360, [['cửa kín, kính dày', 'tight doors, thick glass'], ['rèm, thảm hút âm', 'curtains, rugs absorb'], ['tường chắn hắt âm đi', 'barriers deflect it'], ['dải cây xanh dày', 'a thick belt of trees']]) +
-      T(601, 152, 'Bảo vệ tai', 'Protect the ears', { size: 16, weight: 800, fill: INK }) +
-      col(601, [['ở xa nguồn ồn', 'stay far from the source'], ['nút bịt tai khi cần', 'earplugs when needed'], ['cho tai nghỉ', 'give ears a rest']]) +
-      T(360, 384, 'Cắt khâu nào cũng giảm ồn, khâu 1 có lợi cho mọi người', 'Cutting any link helps; link 1 helps everyone', { size: 17, weight: 700, fill: MUTED }) +
+    return '<svg viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="400" height="470" rx="16" fill="#f8fafc"/>' +
+      box(12, 12, 376, 124, '#fee2e2', RED) +
+      T(200, 42, '1. Nguồn âm: giảm độ to', '1. Source: make it quieter', { size: 18, weight: 800, fill: '#7f1d1d' }) +
+      T(200, 94, 'vặn nhỏ loa, bớt còi, đệm cao su', 'turn down, fewer horns, pads', { size: 18, fill: INK }) +
+      box(12, 148, 376, 124, '#fef3c7', '#b45309') +
+      T(200, 178, '2. Đường truyền: chặn, hút', '2. Path: block & absorb', { size: 18, weight: 800, fill: '#78350f' }) +
+      T(200, 230, 'cửa kín, rèm thảm, tường, cây', 'tight doors, curtains, trees', { size: 18, fill: INK }) +
+      box(12, 284, 376, 124, '#dcfce7', GREEN) +
+      T(200, 314, '3. Người nghe: bảo vệ tai', '3. Listener: protect ears', { size: 18, weight: 800, fill: '#14532d' }) +
+      T(200, 366, 'ở xa nguồn, nút bịt tai, nghỉ', 'stay far, earplugs, rest', { size: 18, fill: INK }) +
+      T(200, 434, 'Cắt khâu 1 có lợi cho mọi người', 'Link 1 helps everyone nearby', { size: 18, weight: 700, fill: MUTED }) +
       '</svg>';
   })();
 
@@ -183,7 +182,7 @@
     T(62, 96, 'gạch men', 'tiles', lb(INK, 17)) + line(110, 100, 390, 100, MUTED, 2.5) + tick(130, 100, 34, BLUE) + tick(260, 100, 34, ORANGE) + T(334, 70, 'mạnh', 'strong', lb(ORANGE, 17)) +
     T(62, 176, 'mút xốp', 'foam', lb(INK, 17)) + line(110, 180, 390, 180, MUTED, 2.5) + tick(130, 180, 34, BLUE) + tick(260, 180, 10, ORANGE) + T(334, 148, 'yếu', 'weak', lb(ORANGE, 17)));
   var picHard = pic(wall(300, 30, 160, 'tile') + arr(50, 90, 292, 90, ORANGE, 7) + arr(292, 136, 50, 136, ORANGE, 7) +
-    T(160, 186, 'cứng, nhẵn: dội gần hết', 'hard, smooth: almost all comes back', lb(INK, 17)));
+    T(160, 186, 'cứng, nhẵn: dội gần hết', 'hard, smooth: most returns', lb(INK, 17)));
   var picSoft = pic(wall(290, 30, 160, 'foam') + arr(40, 90, 282, 90, ORANGE, 7) + arr(282, 136, 150, 136, ORANGE, 2.5, true) +
     '<path d="M338,108 q6,-8 0,-16 q-6,-8 0,-16 M356,112 q6,-8 0,-16 q-6,-8 0,-16 M374,108 q6,-8 0,-16 q-6,-8 0,-16" fill="none" stroke="' + RED + '" stroke-width="3" stroke-linecap="round"/>' +
     T(356, 136, 'nhiệt', 'heat', lb(RED, 17)) +
@@ -271,25 +270,26 @@
       line(ox + 30, oy + 136, ox + 290, oy + 136, MUTED, 2.5) + tick(ox + 40, oy + 136, 30, BLUE) + tick(ox + 190, oy + 136, 22, ORANGE);
   }
 
-  /* Summary: the whole lesson as a picture map */
+  /* Summary: the whole lesson as a picture map (400 x 630 stacked) */
   var figMap = (function () {
-    function panel(x, y, art, l) {
-      return '<rect x="' + x + '" y="' + y + '" width="320" height="236" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>' + art +
-        T(x + 160, y + 196, l[0], l[1], lb(l[2] || INK, 20));
+    function panel(y, stroke, vi1, en1, vi2, en2, c) {
+      return '<rect x="12" y="' + y + '" width="376" height="122" rx="14" fill="#ffffff" stroke="' + stroke + '" stroke-width="2.5"/>' +
+        T(200, y + 34, vi1, en1, lb(c || INK, 18)) +
+        T(200, y + 84, vi2, en2, lb(MUTED, 18));
     }
-    return '<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="600" fill="#f8fafc"/>' +
-      panel(10, 12, artSurf(20, 24), ['Cứng dội tốt, mềm hút âm', 'Hard reflects, soft absorbs']) +
-      panel(430, 12, artEcho(440, 24), ['Trễ ≥ 1/15 s: tiếng vang', 'Delay ≥ 1/15 s: an echo', GREEN]) +
-      panel(10, 352, artSonar(20, 356, 300), ['d = v × t : 2', 'd = v × t / 2', BLUE]) +
-      panel(430, 352, artChain(460, 370), ['Chống ồn: nguồn, đường, tai', 'Noise: source, path, ear', RED]) +
-      '<circle cx="380" cy="300" r="104" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(380, 296, 'Âm gặp mặt chắn', 'Sound meets a surface', lb('#1e3a8a', 22)) +
+    return '<svg viewBox="0 0 400 630" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="630" rx="16" fill="#f8fafc"/>' +
+      '<rect x="12" y="10" width="376" height="68" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+      T(200, 38, 'Âm gặp mặt chắn', 'Sound meets a surface', lb('#1e3a8a', 20)) +
+      panel(90, '#64748b', 'Cứng dội tốt, mềm hút âm', 'Hard reflects, soft absorbs', 'gạch, kính ↔ rèm, mút xốp', 'tile, glass ↔ curtains, foam', INK) +
+      panel(224, GREEN, 'Trễ ≥ 1/15 s: tiếng vang', 'Delay ≥ 1/15 s: an echo', 'vách cách ít nhất ≈ 11 m', 'wall at least ≈ 11 m away', GREEN) +
+      panel(358, BLUE, 'Đo khoảng cách (sonar, dơi)', 'Measure distance (sonar)', 'd = v × t : 2 (đi + về)', 'd = v × t / 2 (there + back)', BLUE) +
+      panel(492, RED, 'Chống ồn: nguồn, đường, tai', 'Noise: source, path, ear', 'giảm nguồn giúp cả xóm', 'quiet source helps everyone', RED) +
       '</svg>';
   })();
 
   KL.registerLesson({
     id: 'p7-sound-reflection',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: b('Vỗ tay trước dãy lớp học nghe tiếng vang, trong phòng ngủ thì không. Vì sao? Và làm sao chặn tiếng karaoke nhà bên?',
       'Clap by a row of classrooms and you hear an echo; in a bedroom you do not. Why? And how do you block next door\'s karaoke?'),
@@ -332,8 +332,8 @@
           { text: b('Không. Tường sơn trong nhà hút hết âm nên không còn gì dội về.', 'No. A painted indoor wall soaks up all the sound, so nothing comes back.') }
         ],
         answer: 1,
-        reveal: b('Có dội. Tường phòng cứng và nhẵn nên dội âm tốt. Nhưng tường chỉ cách 2 m, nên âm dội chỉ đi thêm 4 m và về trễ khoảng 0,012 s. Khoảng trễ ấy quá ngắn để tai tách thành hai tiếng, nên con nghe như một tiếng (thường to và "đầy" hơn ngoài trời). Ở sân trường, âm dội đi thêm khoảng 60 m, trễ gần 0,2 s, đủ để nghe thành tiếng vang.',
-          'Yes. A room wall is hard and smooth, so it reflects sound well. But with the wall 2 m away the reflection travels only 4 m extra and is about 0.012 s late: too soon for the ear to split it into two sounds, so you hear one (often louder and fuller than outdoors). In the schoolyard the reflection travels about 60 m extra, nearly 0.2 s late: enough to be heard as an echo.')
+        reveal: b('Có dội. Tường phòng cứng và nhẵn nên dội âm tốt. Nhưng tường chỉ cách 2 m, nên âm dội chỉ đi thêm 4 m và về trễ khoảng 0,012 s. Khoảng trễ ấy quá ngắn để tai tách thành hai tiếng, nên con nghe như một tiếng (thường to và "đầy" hơn ngoài trời). Ở sân trường, âm dội đi thêm khoảng 60 m, trễ khoảng 0,18 s, đủ để nghe thành tiếng vang.',
+          'Yes. A room wall is hard and smooth, so it reflects sound well. But with the wall 2 m away the reflection travels only 4 m extra and is about 0.012 s late: too soon for the ear to split it into two sounds, so you hear one (often louder and fuller than outdoors). In the schoolyard the reflection travels about 60 m extra, about 0.18 s late: enough to be heard as an echo.')
       },
 
       /* 2 ---------------------------------------------------------------- */
@@ -373,10 +373,10 @@
             '**"No echo means no reflection."** Wrong. In a tiled bathroom the sound reflects strongly but comes back so soon that it merges with your voice, making it sound louder and richer.') },
           { type: 'callout', kind: 'myth', text: b('**"Tiếng vang chỉ có ở hang động, núi non."** Cũng sai: dãy nhà, bức tường lớn, sân vận động đều cho tiếng vang nếu con đứng đủ xa.',
             '**"Echoes only happen in caves and mountains."** Also wrong: a row of buildings, a big wall or a stadium all give echoes if you stand far enough away.') },
-          { type: 'check', question: mcq('c-delay', 'compute', b('Con đứng cách một vách núi 34 m và hét một tiếng. Sau bao lâu con nghe tiếng vang? (Âm trong không khí khoảng 340 m/s.)', 'You stand 34 m from a cliff and shout. How long until you hear the echo? (Sound in air: about 340 m/s.)'), [
-            ok(b('0,2 s', '0.2 s'), b('Âm đi 34 m tới vách rồi 34 m quay về: 68 m. 68 : 340 = 0,2 s.', 'The sound goes 34 m to the cliff and 34 m back: 68 m. 68 / 340 = 0.2 s.')),
-            no(b('0,1 s, vì 34 : 340', '0.1 s, because 34 / 340'), b('34 : 340 chỉ là thời gian âm đi tới vách. Tiếng vang còn phải quay về tai con, thêm 34 m nữa.', '34 / 340 is only the time to REACH the cliff. The echo still has to come back to your ear, another 34 m.')),
-            no(b('10 s, vì 340 : 34', '10 s, because 340 / 34'), b('Phép chia bị đảo. Thời gian = quãng đường : tốc độ, nên số mét phải nằm trên. Âm đi 340 m mỗi giây thì 68 m chỉ mất một phần nhỏ của giây.', 'The division is upside down. Time = distance / speed, so the metres go on top. At 340 m every second, 68 m takes only a small part of a second.'))
+          { type: 'check', question: mcq('c-delay', 'compute', b('Con đứng cách một vách núi 85 m và hét một tiếng. Sau bao lâu con nghe tiếng vang? (Âm trong không khí khoảng 340 m/s.)', 'You stand 85 m from a cliff and shout. How long until you hear the echo? (Sound in air: about 340 m/s.)'), [
+            ok(b('0,5 s', '0.5 s'), b('85 m tới vách + 85 m về = 170 m; 170 : 340 = 0,5 s.', '85 m to the cliff + 85 m back = 170 m; 170 / 340 = 0.5 s.')),
+            no(b('0,25 s', '0.25 s'), b('85 : 340 = 0,25 s chỉ là lượt đi. Tiếng vang còn phải quay về tai con, thêm 85 m nữa.', '85 / 340 = 0.25 s is only the trip there. The echo still has to come back to your ear, another 85 m.')),
+            no(b('4 s', '4 s'), b('Phép chia bị đảo (340 : 85 = 4). Thời gian = quãng đường : tốc độ, nên số mét phải nằm trên. Âm đi 340 m mỗi giây thì 170 m mất chưa tới 1 giây.', 'The division is upside down (340 / 85 = 4). Time = distance / speed, so the metres go on top. At 340 m every second, 170 m takes less than 1 second.'))
           ], b('Thời gian tiếng vang = (2 × khoảng cách) : tốc độ âm. Luôn nhớ đường đi và đường về.', 'Echo time = (2 × distance) / speed of sound. Always count the way there and the way back.')) },
           { type: 'chain', title: b('Mặt chắn quyết định âm dội mạnh hay yếu', 'The surface decides how strong the reflection is'), items: [
             { svg: picSameTime, alt: b('Hai thước thời gian: tường gạch men và tấm mút ở cùng khoảng cách. Vạch cam về cùng lúc; với gạch men vạch cao (mạnh), với mút vạch thấp (yếu).', 'Two time rulers: a tiled wall and foam at the same distance. The orange spikes arrive at the same time; tall (strong) for tiles, short (weak) for foam.'),
@@ -415,9 +415,9 @@
               text: b('**Ở người nghe**: đứng xa nguồn (âm yếu dần theo khoảng cách), đeo nút bịt tai ở chỗ rất ồn.', '**At the listener**: move away from the source (sound weakens with distance), wear earplugs in very noisy places.') }
           ] },
           { type: 'check', question: mcq('c-noise', 'explain', b('Nhà con sát đường lớn. Bố lắp cửa kính hai lớp, đóng kín. Việc này giảm tiếng xe theo cách nào?', 'Your home is right by a main road. Dad fits double-glazed windows and keeps them shut. How does this reduce the traffic noise?'), [
-            ok(b('Chặn phần lớn tiếng xe trên đường truyền vào nhà', 'It blocks most of the traffic noise on its path into the home'), b('Kính dày, kín khít nằm giữa xe và tai con, cản phần lớn âm đi qua. Xe ngoài đường vẫn ồn như cũ.', 'Thick, airtight glass sits between the traffic and your ear and stops most of the sound getting through. The traffic outside is just as loud.')),
+            ok(b('Chặn phần lớn tiếng xe trên đường truyền vào nhà', 'Blocks most traffic noise on its way into the home'), b('Kính dày, kín khít nằm giữa xe và tai con, cản phần lớn âm đi qua. Xe ngoài đường vẫn ồn như cũ.', 'Thick, airtight glass sits between the traffic and your ear and stops most of the sound getting through. The traffic outside is just as loud.')),
             no(b('Giảm tại nguồn: xe chạy qua nhỏ tiếng đi', 'At the source: passing vehicles become quieter'), b('Cửa nhà con không chạm tới xe, nên xe vẫn phát ra tiếng như trước. Người đi bộ ngoài đường vẫn nghe ồn như cũ.', 'Your windows do not touch the vehicles, so they make the same noise as before. People on the pavement still hear it just as loudly.')),
-            no(b('Làm âm trong phòng dội ít hơn nên nghe nhỏ', 'It makes the room echo less, so it sounds quieter'), b('Kính cứng, nhẵn nên dội âm tốt chứ không hút âm. Giảm tiếng dội trong phòng là việc của rèm, thảm, mút, chứ không phải việc giữ tiếng xe ở ngoài.', 'Glass is hard and smooth, so it reflects sound rather than absorbing it. Cutting echoes indoors is the job of curtains, rugs and foam; that is not what keeps traffic noise out.'))
+            no(b('Làm âm trong phòng dội ít hơn nên nghe nhỏ hơn', 'It makes the room echo less, so it sounds quieter'), b('Kính cứng, nhẵn nên dội âm tốt chứ không hút âm. Giảm tiếng dội trong phòng là việc của rèm, thảm, mút, chứ không phải việc giữ tiếng xe ở ngoài.', 'Glass is hard and smooth, so it reflects sound rather than absorbing it. Cutting echoes indoors is the job of curtains, rugs and foam; that is not what keeps traffic noise out.'))
           ], b('Hãy xem biện pháp tác động ở khâu nào trong ba khâu nguồn, đường truyền, người nghe. Cách âm (chặn âm đi qua) khác tiêu âm (giảm dội trong phòng).', 'Ask which link a measure acts on: source, path or listener. Blocking sound from passing through is not the same as absorbing echoes indoors.')) }
         ]
       },
@@ -457,7 +457,7 @@
           ], b('Có âm phản xạ chưa chắc có tiếng vang. Tiếng vang cần âm dội tới trễ đủ lâu sau âm trực tiếp.', 'Reflection does not always mean an echo. An echo needs the reflection to arrive late enough after the direct sound.')),
 
           mcq('p-surface', 'predict', b('Hội trường của trường con nói bằng micro nghe ù ù, lùng bùng. Thầy cho treo rèm nhung dày và dán mút xốp lên tường cuối phòng, giữ nguyên loa và chỗ ngồi. Dự đoán điều gì xảy ra với âm dội từ các mảng tường đó?', 'In the school hall the microphone sounds boomy and muddy. The teacher hangs thick velvet curtains and fixes foam on the back wall, keeping the speakers and seats as they were. Predict what happens to the sound reflected from those walls.'), [
-            ok(b('Yếu đi, nên tiếng nói nghe rõ hơn', 'It gets weaker, so speech sounds clearer'), b('Rèm và mút mềm, xốp, hút bớt năng lượng âm tới. Âm dội yếu thì ít chồng lên tiếng nói gốc, nên nghe rõ hơn. Trong thí nghiệm, đổi sang mút làm vạch cam thấp xuống.', 'Curtains and foam are soft and porous and absorb some of the incoming sound. Weaker reflections pile up less on the speech, so it is clearer. In the lab, switching to foam made the orange spike shorter.')),
+            ok(b('Yếu đi, nên tiếng nói nghe rõ hơn hẳn', 'It gets weaker, so speech becomes much clearer'), b('Rèm và mút mềm, xốp, hút bớt năng lượng âm tới. Âm dội yếu thì ít chồng lên tiếng nói gốc, nên nghe rõ hơn. Trong thí nghiệm, đổi sang mút làm vạch cam thấp xuống.', 'Curtains and foam are soft and porous and absorb some of the incoming sound. Weaker reflections pile up less on the speech, so it is clearer. In the lab, switching to foam made the orange spike shorter.')),
             no(b('Về muộn hơn nên tách thành tiếng vang rõ', 'It comes back later, so it becomes a clear echo'), b('Thời điểm âm dội về do khoảng cách và tốc độ âm quyết định; tường vẫn ở chỗ cũ. Trong thí nghiệm, đổi bề mặt không làm vạch cam dịch sang phải.', 'When a reflection returns is set by distance and the speed of sound; the wall has not moved. In the lab, changing the surface did not shift the orange spike to the right.')),
             no(b('Mạnh hơn, vì rèm và mút rất dày', 'It gets stronger, because curtains and foam are thick'), b('"Dày" không có nghĩa là dội âm tốt. Vật dội tốt là vật cứng, nhẵn; rèm và mút mềm, xốp nên giữ lại phần lớn âm thay vì hắt về.', '"Thick" does not mean reflective. Good reflectors are hard and smooth; curtains and foam are soft and porous, so they keep most of the sound instead of sending it back.'))
           ], b('Bề mặt quyết định âm dội mạnh hay yếu; khoảng cách quyết định âm dội về sớm hay muộn.', 'The surface decides how strong a reflection is; the distance decides how late it comes.')),
@@ -501,8 +501,8 @@
             explain: b('340 × 0,6 = 204 m (đi và về), 204 : 2 = 102 m. Công thức: d = v × t : 2.', '340 × 0.6 = 204 m (there and back), 204 / 2 = 102 m. Rule: d = v × t / 2.') },
 
           mcq('p-connect', 'connect', b('Hai tàu vũ trụ đứng cách nhau 1 km ngoài không gian. Phi hành gia trong tàu A gõ mạnh vào vỏ tàu, định đo tiếng vang dội từ tàu B để biết khoảng cách. Cách này có dùng được không?', 'Two spaceships are 1 km apart in space. An astronaut in ship A bangs hard on the hull, hoping to time an echo from ship B to find the distance. Will this work?'), [
-            ok(b('Không được, vì giữa hai tàu là chân không, không truyền âm', 'No, because between the ships is a vacuum, which carries no sound'), b('Âm là dao động phải được các hạt của môi trường chuyền đi (bài Sóng âm). Giữa hai tàu không có hạt nào, nên âm không tới được tàu B, cũng không có gì dội về.', 'Sound is a vibration passed on by the particles of a medium (Sound Waves lesson). There are no particles between the ships, so the sound never reaches ship B and nothing comes back.')),
-            no(b('Được, nhưng phải chờ rất lâu vì không gian rộng', 'Yes, but the echo takes very long because space is huge'), b('Khoảng cách chỉ 1 km; trong không khí âm đi quãng đó mất chưa tới 3 giây. Vấn đề không phải là xa, mà là không có môi trường để âm đi.', 'The gap is only 1 km; in air sound would cover it in under 3 seconds. The problem is not distance but having no medium to travel through.')),
+            ok(b('Không được, vì khoảng giữa hai tàu là chân không', 'No, because the gap between the ships is a vacuum'), b('Âm là dao động phải được các hạt của môi trường chuyền đi (bài Sóng âm). Giữa hai tàu không có hạt nào, nên âm không tới được tàu B, cũng không có gì dội về.', 'Sound is a vibration passed on by the particles of a medium (Sound Waves lesson). There are no particles between the ships, so the sound never reaches ship B and nothing comes back.')),
+            no(b('Được, nhưng phải chờ rất lâu vì không gian rộng', 'Yes, but you must wait a long time as space is huge'), b('Khoảng cách chỉ 1 km; trong không khí âm đi quãng đó mất chưa tới 3 giây. Vấn đề không phải là xa, mà là không có môi trường để âm đi.', 'The gap is only 1 km; in air sound would cover it in under 3 seconds. The problem is not distance but having no medium to travel through.')),
             no(b('Được, vì vỏ kim loại của tàu B phản xạ âm rất tốt', 'Yes, because ship B\'s metal hull reflects sound very well'), b('Vỏ kim loại cứng, nhẵn thì dội âm tốt thật, nhưng chỉ khi âm tới được nó. Ngoài không gian, âm từ tàu A không đi ra khỏi vỏ tàu A.', 'A hard, smooth metal hull would reflect well, but only if sound could reach it. In space, the sound from ship A never leaves ship A\'s hull.'))
           ], b('Muốn có tiếng vang phải có môi trường truyền âm cả lúc đi lẫn lúc về. Tàu vũ trụ dùng sóng vô tuyến hoặc ánh sáng (đi được trong chân không) để đo khoảng cách.', 'An echo needs a medium both ways. Spacecraft use radio waves or light (which cross a vacuum) to measure distance.')),
 
@@ -526,7 +526,7 @@
           'From next door\'s karaoke and a classroom by a busy road to a fishing boat\'s depth finder, use sound reflection and ways of blocking sound to solve each case.'),
         questions: [
           mcq('a-karaoke', 'real-world', b('Nhà hàng xóm hát karaoke bằng loa kéo tới 11 giờ đêm, con không ngủ được. Cách nào giảm tiếng ồn ngay tại nguồn?', 'The neighbours sing karaoke on a big speaker until 11 at night and you cannot sleep. Which way reduces the noise right AT THE SOURCE?'), [
-            ok(b('Nhà bên vặn nhỏ loa và hát sớm hơn', 'The neighbours turn it down and finish earlier'), b('Loa phát ra ít năng lượng âm hơn ngay từ đầu, nên mọi nhà trong xóm đều bớt ồn, không riêng nhà con. Người lớn nhà con có thể sang nói chuyện nhẹ nhàng.', 'The speaker sends out less sound energy in the first place, so every house nearby is quieter, not just yours. A grown-up from your family can go and ask politely.')),
+            ok(b('Nhà bên vặn nhỏ loa và kết thúc hát sớm hơn', 'The neighbours turn it down and finish earlier'), b('Loa phát ra ít năng lượng âm hơn ngay từ đầu, nên mọi nhà trong xóm đều bớt ồn, không riêng nhà con. Người lớn nhà con có thể sang nói chuyện nhẹ nhàng.', 'The speaker sends out less sound energy in the first place, so every house nearby is quieter, not just yours. A grown-up from your family can go and ask politely.')),
             no(b('Nhà mình đóng kín cửa sổ và kéo rèm thật dày', 'Your family shuts the windows and draws thick curtains'), b('Cửa kín và rèm dày giúp thật, nhưng chúng nằm trên đường truyền vào nhà con. Loa bên kia vẫn phát to như cũ và các nhà khác vẫn bị ồn.', 'Shut windows and thick curtains do help, but they act on the path into your home. The speaker next door is still just as loud, and other homes still suffer.')),
             no(b('Con nhét nút bịt tai cho dễ ngủ khi đi nằm', 'You put in earplugs so you can sleep'), b('Nút bịt tai tác động ở tai người nghe, khâu cuối của chuỗi. Tiếng karaoke vẫn được phát ra to như trước.', 'Earplugs act at the listener\'s ear, the last link of the chain. The karaoke is still being produced just as loudly.'))
           ], b('Giảm tại nguồn có lợi cho tất cả mọi người; chặn đường truyền và bịt tai chỉ bảo vệ một chỗ, một người.', 'Cutting noise at the source helps everyone; blocking the path or the ears protects only one place or one person.')),
@@ -544,7 +544,7 @@
           ], b('Phòng nhiều mặt cứng, nhẵn thì âm dội nhiều lần và kéo dài; thêm vật mềm, xốp để hút bớt.', 'A room full of hard, smooth surfaces makes sound bounce many times and linger; add soft, porous things to absorb it.')),
 
           mcq('p7-sr-apply-empty-room', 'real-world', b('Khi gia đình vừa dọn hết ghế đệm, thảm và rèm ra khỏi phòng khách để sửa nhà, tiếng nói trong phòng trống nghe vang và ù hơn hẳn. Nguyên nhân chính là gì?', 'After moving all cushioned sofas, rugs, and curtains out of the living room for repairs, voices in the empty room sound noticeably boomier. What is the main cause?'), [
-            ok(b('Thiếu đồ mềm xốp hút âm nên âm dội mạnh giữa tường, sàn cứng', 'Without soft porous absorbers, sound bounces strongly between hard walls and floor'), b('Đúng. Ghế đệm, thảm, rèm vốn hấp thụ bớt năng lượng âm. Khi dọn hết, chỉ còn tường, sàn, trần cứng nhẵn nên âm phản xạ mạnh và kéo dài hơn.', 'Right. Cushions, rugs, and curtains absorb sound energy. Once removed, bare hard walls, floor, and ceiling reflect sound strongly so it lingers.')),
+            ok(b('Thiếu đồ mềm xốp hút âm nên âm dội mạnh giữa tường, sàn cứng', 'Without soft absorbers, sound bounces strongly off hard walls and floor'), b('Đúng. Ghế đệm, thảm, rèm vốn hấp thụ bớt năng lượng âm. Khi dọn hết, chỉ còn tường, sàn, trần cứng nhẵn nên âm phản xạ mạnh và kéo dài hơn.', 'Right. Cushions, rugs, and curtains absorb sound energy. Once removed, bare hard walls, floor, and ceiling reflect sound strongly so it lingers.')),
             no(b('Phòng trống chứa nhiều không khí hơn nên tốc độ âm tăng lên rất nhanh', 'The empty room holds more air, making sound travel much faster'), b('Tốc độ âm trong không khí ở cùng nhiệt độ vẫn khoảng 340 m/s, không phụ thuộc vào việc phòng có nhiều hay ít đồ đạc.', 'Sound speed in air at the same temperature stays around 340 m/s regardless of how much furniture is in the room.')),
             no(b('Trước đây đồ đạc chặn hẳn nên âm không truyền tới tường được', 'Before, the furniture completely blocked sound from reaching the walls'), b('Âm vẫn truyền qua không khí tới tường; đồ đạc mềm, xốp giúp hấp thụ bớt một phần năng lượng âm chứ không chặn kín không khí.', 'Sound still travelled through the air to the walls; soft furnishings absorbed part of the sound energy rather than sealing off the air.'))
           ], b('Đồ đạc mềm, xốp (đệm, thảm, rèm) hấp thụ âm tốt. Dọn hết chúng đi chỉ còn mặt cứng, nhẵn khiến âm dội mạnh hơn.', 'Soft, porous items (cushions, rugs, curtains) absorb sound well. Removing them leaves hard, smooth surfaces that reflect sound strongly.'),
@@ -611,14 +611,14 @@
    }
   },
   "p-connect": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"188\" rx=\"12\" fill=\"#0f172a\"/><rect x=\"44\" y=\"84\" width=\"76\" height=\"46\" rx=\"12\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"82\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><rect x=\"280\" y=\"84\" width=\"76\" height=\"46\" rx=\"12\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"318\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#fde047\">1 km · ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#93c5fd\">Chân không</text><text class=\"en\" x=\"200\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" fill=\"#93c5fd\">Vacuum</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"188\" rx=\"12\" fill=\"#0f172a\"/><rect x=\"44\" y=\"84\" width=\"76\" height=\"46\" rx=\"12\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"82\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">A</text><rect x=\"280\" y=\"84\" width=\"76\" height=\"46\" rx=\"12\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"318\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#1e293b\">B</text><text x=\"200\" y=\"114\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#fde047\">1 km · ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#93c5fd\">Chân không</text><text class=\"en\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"18\" fill=\"#93c5fd\">Vacuum</text></g></svg>",
    "alt": {
     "vi": "Hai tàu vũ trụ A và B cách 1 km trong chân không, gõ A kèm dấu hỏi ở B.",
     "en": "Two spacecraft A and B 1 km apart in vacuum; tapping hull A with ? at spacecraft B."
    }
   },
   "a-classroom": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"144\" height=\"128\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Lớp học</text><text class=\"en\" x=\"96\" y=\"121\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Classroom</text></g><rect x=\"248\" y=\"96\" width=\"118\" height=\"62\" rx=\"8\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><circle cx=\"274\" cy=\"162\" r=\"12\" fill=\"#1e293b\"/><circle cx=\"340\" cy=\"162\" r=\"12\" fill=\"#1e293b\"/><line x1=\"242\" y1=\"114\" x2=\"186\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"178,114 186,110.4 186,117.6\" fill=\"#dc2626\"/><circle cx=\"208\" cy=\"64\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"208\" y=\"72\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"42\" width=\"144\" height=\"128\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Lớp học</text><text class=\"en\" x=\"96\" y=\"124\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Classroom</text></g><rect x=\"248\" y=\"96\" width=\"118\" height=\"62\" rx=\"8\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><circle cx=\"274\" cy=\"162\" r=\"12\" fill=\"#1e293b\"/><circle cx=\"340\" cy=\"162\" r=\"12\" fill=\"#1e293b\"/><line x1=\"242\" y1=\"114\" x2=\"186\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"178,114 186,110.4 186,117.6\" fill=\"#dc2626\"/><circle cx=\"208\" cy=\"64\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"208\" y=\"72\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
     "vi": "Lớp học sát mặt đường có xe tải bấm còi ồn ào kèm dấu hỏi tìm giải pháp giảm ồn.",
     "en": "Classroom next to a noisy highway truck honking with a question mark for noise reduction."
@@ -641,7 +641,7 @@
    }
   },
   "r-absorb": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"30\" width=\"174\" height=\"160\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"210\" y=\"30\" width=\"174\" height=\"160\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Tường cứng</text><text class=\"en\" x=\"103\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Hard wall</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Phản xạ mạnh</text><text class=\"en\" x=\"103\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">Reflects</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Rèm, xốp mềm</text><text class=\"en\" x=\"297\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Curtains, soft foam</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Hấp thụ tốt</text><text class=\"en\" x=\"297\" y=\"153\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Absorbs</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"30\" width=\"140\" height=\"160\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"168\" y=\"30\" width=\"216\" height=\"160\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Tường cứng</text><text class=\"en\" x=\"86\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" fill=\"#991b1b\">Hard wall</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"86\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Phản xạ mạnh</text><text class=\"en\" x=\"86\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Reflects</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"276\" y=\"76\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Rèm, xốp mềm</text><text class=\"en\" x=\"276\" y=\"98\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Curtains, soft foam</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"276\" y=\"136\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Hấp thụ tốt</text><text class=\"en\" x=\"276\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\">Absorbs</text></g></svg>",
    "alt": {
     "vi": "Trái: tường gạch cứng phản xạ âm mạnh; phải: rèm nhung, xốp mềm hấp thụ âm nhiều.",
     "en": "Left: hard brick wall reflects sound strongly; right: soft curtain and foam absorb sound."
@@ -653,36 +653,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Quán cà phê lát gạch men, trần bê tông, bàn inox rất ồn và vang khi đông khách. Hãy đề xuất hai cách sửa đơn giản và giải thích vì sao hiệu quả.",
-   "en": "A cafe with ceramic tiles, concrete ceiling, and steel tables gets very loud and echoey when busy. Suggest two simple acoustic fixes and explain why they work."
+   "vi": "Bạn Minh tập trống trong căn phòng ở chung cư, hàng xóm phàn nàn. Nêu hai cách ở hai khâu khác nhau để giảm tiếng ồn, và giải thích vì sao chỉ dán mút tiêu âm trong phòng là chưa đủ.",
+   "en": "Minh practises drums in a room of an apartment, and the neighbours complain. Give two ways, at two different links, to reduce the noise, and explain why only sticking acoustic foam inside the room is not enough."
   },
   "points": [
    {
-    "vi": "Bề mặt cứng nhẵn (gạch men, bê tông, inox) phản xạ âm mạnh nên âm dội gây ồn.",
-    "en": "Hard smooth surfaces (tile, concrete, steel) reflect sound strongly, causing echo and noise."
+    "vi": "Khâu nguồn âm: tập đúng giờ, đặt đệm giảm âm lên mặt trống để trống rung nhẹ hơn.",
+    "en": "At the source: practise at agreed hours and put damping pads on the drumheads so they vibrate less."
    },
    {
-    "vi": "Nên thêm vật liệu mềm, xốp, gồ ghề như rèm vải dày, tấm tiêu âm, đệm ghế hoặc cây xanh.",
-    "en": "Add soft, porous, rough materials such as thick curtains, acoustic panels, cushions, or plants."
+    "vi": "Khâu đường truyền: đóng kín cửa, dùng tường dày, kê đệm cao su dưới chân trống.",
+    "en": "On the path: shut the doors tightly, use thick walls, put rubber pads under the drum feet."
    },
    {
-    "vi": "Các bề mặt mềm xốp phản xạ âm kém và hấp thụ bớt năng lượng âm nên quán bớt vang, êm hơn.",
-    "en": "Soft porous surfaces reflect poorly and absorb sound energy, making the cafe quieter."
+    "vi": "Mút chỉ giảm âm dội trong phòng; âm vẫn truyền qua tường, sàn sang nhà bên.",
+    "en": "Foam only reduces echoes inside the room; sound still travels through the walls and floor next door."
    }
   ],
   "model": {
-   "vi": "Gạch men, bê tông và inox đều cứng và nhẵn nên phản xạ âm rất mạnh, làm âm dội chồng lên nhau gây ồn. Có thể treo thêm rèm vải dày, gắn tấm xốp tiêu âm trên trần/tường hoặc trải thảm, đệm ghế vì vật liệu mềm, xốp hấp thụ âm tốt và giảm phản xạ âm.",
-   "en": "Tiles, concrete, and steel are hard and smooth, reflecting sound strongly and creating echoes. Adding thick curtains, acoustic foam panels, carpets, or cushions helps because soft porous materials absorb sound and reduce reflections."
+   "vi": "Ở nguồn âm, Minh tập đúng giờ và đặt đệm giảm âm lên mặt trống để trống rung nhẹ hơn. Trên đường truyền, đóng kín cửa, dùng tường dày, kê đệm cao su dưới chân trống. Chỉ dán mút thì phòng bớt âm dội, nhưng dao động vẫn truyền qua tường, sàn (chất rắn) sang nhà bên, nên chưa đủ.",
+   "en": "At the source, Minh practises at agreed hours and puts damping pads on the drumheads so they vibrate less. On the path: shut the doors tightly, use thick walls and put rubber pads under the drum feet. Foam alone only makes the room echo less; the vibration still travels through the walls and floor (solids) next door, so it is not enough."
   },
   "explain": {
-   "vi": "Vật mềm, xốp, gồ ghề phản xạ âm kém nên giúp hấp thụ âm và giảm tiếng ồn hiệu quả.",
-   "en": "Soft, porous, rough surfaces reflect sound poorly, helping absorb sound and cut noise."
+   "vi": "Chống ồn phải tác động vào nguồn âm hoặc đường truyền. Mút tiêu âm trong phòng chỉ giảm phản xạ, không chặn được âm truyền qua tường, sàn.",
+   "en": "Fighting noise means acting on the source or the path. Foam inside a room only cuts reflections; it does not stop sound travelling through walls and floors."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"24\" y=\"24\" width=\"352\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"102\" width=\"128\" height=\"10\" rx=\"3\" fill=\"#92400e\"/><line x1=\"156\" y1=\"112\" x2=\"156\" y2=\"142\" stroke=\"#78350f\" stroke-width=\"4\"/><line x1=\"244\" y1=\"112\" x2=\"244\" y2=\"142\" stroke=\"#78350f\" stroke-width=\"4\"/><rect x=\"164\" y=\"84\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><rect x=\"220\" y=\"84\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><path d=\"M96,62 Q122,42 148,62\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><path d=\"M252,62 Q278,42 304,62\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.2\"/><circle cx=\"200\" cy=\"56\" r=\"18\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"200\" y=\"63\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Quán cà phê ồn, vang</text><text class=\"en\" x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Noisy, echoing café</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"20\" width=\"228\" height=\"156\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><rect x=\"244\" y=\"20\" width=\"14\" height=\"156\" fill=\"#94a3b8\"/><rect x=\"258\" y=\"20\" width=\"126\" height=\"156\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"130\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Phòng tập trống</text><text class=\"en\" x=\"130\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e40af\">Drum practice room</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"321\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Nhà bên</text><text class=\"en\" x=\"321\" y=\"68\" text-anchor=\"middle\" font-size=\"18\" fill=\"#92400e\">Next door</text></g><rect x=\"82\" y=\"124\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#dc2626\" stroke=\"#991b1b\" stroke-width=\"2\"/><ellipse cx=\"114\" cy=\"124\" rx=\"32\" ry=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"96\" y1=\"96\" x2=\"108\" y2=\"118\" stroke=\"#78350f\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"134\" y1=\"96\" x2=\"122\" y2=\"118\" stroke=\"#78350f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M164,110 Q176,128 164,146\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\"/><path d=\"M188,100 Q204,128 188,156\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\"/><path d=\"M212,92 Q232,128 212,164\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\"/><circle cx=\"321\" cy=\"104\" r=\"14\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"309\" y=\"120\" width=\"24\" height=\"44\" rx=\"6\" fill=\"#2563eb\"/><circle cx=\"251\" cy=\"206\" r=\"20\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"251\" y=\"215\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Góc quán cà phê toàn mặt phẳng cứng có nhiều mũi tên sóng âm dội qua lại.",
-    "en": "Cafe corner with bare hard walls, ceiling, and metal table bouncing sound waves back and forth."
+    "vi": "Phòng tập trống trong chung cư sát vách nhà bên, sóng âm từ trống lan tới bức tường chung, bên dưới có dấu hỏi.",
+    "en": "A drum practice room in an apartment next to the neighbours' home, with sound waves spreading from the drum to the shared wall and a question mark below."
    }
   }
  }

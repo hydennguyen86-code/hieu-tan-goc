@@ -6,9 +6,9 @@
   var KL = root.KL;
 
   var ROUTES = [
-    { id: 'r1', ab: 400, bc: 350, ac: 520, labelVi: 'Chặng 1: AB=400 m, BC=350 m (AC=520 m)', labelEn: 'Route 1: AB=400 m, BC=350 m (AC=520 m)' },
-    { id: 'r2', ab: 600, bc: 450, ac: 800, labelVi: 'Chặng 2: AB=600 m, BC=450 m (AC=800 m)', labelEn: 'Route 2: AB=600 m, BC=450 m (AC=800 m)' },
-    { id: 'r3', ab: 300, bc: 450, ac: 550, labelVi: 'Chặng 3: AB=300 m, BC=450 m (AC=550 m)', labelEn: 'Route 3: AB=300 m, BC=450 m (AC=550 m)' }
+    { id: 'r1', ab: 320, bc: 280, ac: 440, labelVi: 'Chặng 1: AB=320 m, BC=280 m (AC=440 m)', labelEn: 'Route 1: AB=320 m, BC=280 m (AC=440 m)' },
+    { id: 'r2', ab: 500, bc: 360, ac: 680, labelVi: 'Chặng 2: AB=500 m, BC=360 m (AC=680 m)', labelEn: 'Route 2: AB=500 m, BC=360 m (AC=680 m)' },
+    { id: 'r3', ab: 240, bc: 380, ac: 480, labelVi: 'Chặng 3: AB=240 m, BC=380 m (AC=480 m)', labelEn: 'Route 3: AB=240 m, BC=380 m (AC=480 m)' }
   ];
 
   var model = {
@@ -99,11 +99,11 @@
       onclick: function () { nearIron = !nearIron; draw(); }
     }, [ui.bi({ vi: 'Đặt/bỏ vật sắt gần la bàn', en: 'Toggle iron near compass' }, 'span')]));
 
-    var q1 = ui.h('div', { class: 'kl-q' }, [ui.bi({ vi: '1) Ba đoạn 300 m, 400 m, 800 m có tạo thành tam giác không?', en: '1) Can 300 m, 400 m, 800 m form a triangle?' }, 'span')]);
+    var q1 = ui.h('div', { class: 'kl-q' }, [ui.bi({ vi: '1) Ba đoạn 210 m, 320 m, 600 m có tạo thành tam giác không?', en: '1) Can 210 m, 320 m, 600 m form a triangle?' }, 'span')]);
     q1.appendChild(ui.h('button', {
       type: 'button', class: 'kl-btn', 'data-q1': 'no',
       onclick: function () { if (model.check('check-tri', 'no')) ctx.done('check-tri'); }
-    }, [ui.bi({ vi: 'Không (300+400 < 800)', en: 'No (300+400 < 800)' }, 'span')]));
+    }, [ui.bi({ vi: 'Không (210+320 < 600)', en: 'No (210+320 < 600)' }, 'span')]));
     q1.appendChild(ui.h('button', {
       type: 'button', class: 'kl-btn', 'data-q1': 'yes',
       onclick: function () { if (model.check('check-tri', 'yes')) ctx.done('check-tri'); }
