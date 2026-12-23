@@ -181,8 +181,8 @@ test('dragging keeps the invariants: feet stay on their side lines, H stays the 
 
 /* ---------- 2. the lesson content ---------- */
 
-test('the lesson registers with version 1, owner-safe ids and the four explore tasks', () => {
-  assert.equal(lesson.version, 2);
+test('the lesson registers with version 3, owner-safe ids and the four explore tasks', () => {
+  assert.equal(lesson.version, 3);
   assert.equal(lesson.id, ID);
   assert.equal(S.explore.widget, ID + '/altitude-lab');
   assert.equal(typeof KL.widgets[S.explore.widget], 'function');
@@ -475,13 +475,13 @@ test('picBhc (q-bhc) really has 100° at A, two feet outside and H outside above
 
 test('figMap: H is inside the acute box, on the corner in the right box and outside the obtuse box', () => {
   const svg = byText('Trực tâm nằm ở đâu?')[0];
-  const boxes = [...svg.matchAll(/<rect x="(\d+)" y="(\d+)" width="182" height="140"/g)].map((r) => ({ x: +r[1], y: +r[2] }));
+  const boxes = [...svg.matchAll(/<rect x="(\d+)" y="(\d+)" width="188" height="140"/g)].map((r) => ({ x: +r[1], y: +r[2] }));
   assert.equal(boxes.length, 4, 'four boxes, one per shape');
   const heads = ['nhọn: H trong', 'vuông: H tại A', 'tù: H ngoài', 'O cũng ngoài'].map((h) => textAt(svg, h));
-  heads.forEach((h, i) => assert.ok(h && h.x > boxes[i].x && h.x < boxes[i].x + 182, 'head ' + i + ' is inside its box'));
+  heads.forEach((h, i) => assert.ok(h && h.x > boxes[i].x && h.x < boxes[i].x + 188, 'head ' + i + ' is inside its box'));
   const red = circlesOf(svg).filter((c) => c.fill === RED);
   assert.equal(red.length, 4, 'one H dot per box');
-  const inBox = (p, b) => p.x > b.x && p.x < b.x + 182 && p.y > b.y && p.y < b.y + 140;
+  const inBox = (p, b) => p.x > b.x && p.x < b.x + 188 && p.y > b.y && p.y < b.y + 140;
   boxes.forEach((b, i) => assert.ok(red.some((p) => inBox(p, b)), 'box ' + i + ' has its own H dot'));
   /* box 1 acute: H inside the drawn triangle; box 3 obtuse: H outside it */
   const triOf = (b) => linesOf(svg).filter((l) => l.stroke === INK && !l.dash && inBox(l.p, b) && inBox(l.q, b));
@@ -651,4 +651,31 @@ test('nguồn mở đợt 3: collinear houses give parallel bisectors; Binh\'s t
   assert.ok(Math.abs((H[0] - B.x) * (C.x - A.x) + (H[1] - B.y) * (C.y - A.y)) < 20, 'BH ⊥ AC');
   const d = (x, y, P) => Math.hypot(x - P.x, y - P.y);
   assert.ok(Math.abs(d(H[0], H[1], A) - d(H[0], H[1], B)) > 20, 'H is not equally far from A and B');
+});
+
+test('Rule 91: every boxed SVG text fits inside its box with >= 16 px margin and negative self-test', () => {
+  function checkBoxFit(svg) {
+    const rects = [], bad = [];
+    const num = (s, k) => { const m2 = s.match(new RegExp(k + '="([\\d.]+)"')); return m2 ? +m2[1] : NaN; };
+    for (const r of svg.matchAll(/<rect\b([^>]*?)\/?>/g)) {
+      const x = num(r[1], 'x'), y = num(r[1], 'y'), w = num(r[1], 'width'), h = num(r[1], 'height');
+      if (!isNaN(w) && !isNaN(h) && w < 395 && h < 240) rects.push({ x: isNaN(x) ? 0 : x, y: isNaN(y) ? 0 : y, w, h });
+    }
+    for (const t of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = t[1], txt = t[2].replace(/<[^>]+>/g, '').trim();
+      const x = num(a, 'x'), y = num(a, 'y'), fs = num(a, 'font-size');
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      if (!txt || isNaN(x) || isNaN(y) || isNaN(fs)) continue;
+      assert.ok(fs >= 18, 'font-size < 18: ' + txt);
+      const boxes = rects.filter((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 4);
+      if (!boxes.length) continue;
+      const box = boxes.sort((u, v) => u.w * u.h - v.w * v.h)[0];
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) bad.push({ txt, est, lim: box.w - 16 });
+    }
+    return bad;
+  }
+  svgs.forEach((svg, i) => assert.deepEqual(checkBoxFit(svg), [], 'SVG overflow at index ' + i));
+  const synthetic = '<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Overflowing label</text></svg>';
+  assert.ok(checkBoxFit(synthetic).length > 0, 'negative self-test must catch overflowing SVG text');
 });

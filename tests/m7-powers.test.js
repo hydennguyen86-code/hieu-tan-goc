@@ -18,7 +18,7 @@ test('lesson registers, validates clean and stays Bài 3 only', () => {
   assert.ok(lesson, 'lesson loaded');
   assert.equal(KL.validate.lesson(lesson).length, 0, 'validator errors: ' + KL.validate.lesson(lesson).join(' | '));
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   assert.equal(lesson.minutes, 30);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12, 'terms count');
   assert.ok(lesson.videos.length >= 2 && lesson.videos.length <= 6);
@@ -210,18 +210,18 @@ test('classify and order questions are solvable and consistent', () => {
   const cls = steps.practice.questions.find((q) => q.id === 'p-classify');
   const bucketIds = cls.buckets.map((b) => b.id);
   assert.equal(bucketIds.length, 3);
-  const want = { '(−2)⁴': '16', '−2⁴': '−16', '(−2)⁰': '1', '(−1)¹⁰': '1', '−(−2)⁴': '−16', '(−4)²': '16' };
+  const want = { '2⁴': '16', '−2⁴': '−16', '(−2)⁰': '1', '(−1)¹⁰': '1', '−4²': '−16', '(−4)²': '16' };
   cls.items.forEach((it) => {
     assert.ok(bucketIds.includes(it.bucket), it.text.vi + ' has a real bucket');
     assert.ok(it.feedback, it.text.vi + ' needs feedback');
     const key = it.text.vi;
     assert.ok(key in want, 'unmapped item ' + key);
     const minus = '\u2212';
-    const got = key === '(−2)⁴' ? model.fmt(model.pow(F(-2), 4))
+    const got = key === '2⁴' ? model.fmt(model.pow(F(2), 4))
       : key === '−2⁴' ? minus + model.fmt(model.pow(F(2), 4))
       : key === '(−2)⁰' ? model.fmt(model.pow(F(-2), 0))
       : key === '(−1)¹⁰' ? model.fmt(model.pow(F(-1), 10))
-      : key === '−(−2)⁴' ? minus + model.fmt(model.pow(F(-2), 4))
+      : key === '−4²' ? minus + model.fmt(model.pow(F(4), 2))
       : model.fmt(model.pow(F(-4), 2));
     assert.equal(got, want[key], key + ' -> ' + got);
     const bucket = cls.buckets.find((b) => b.id === it.bucket).label.vi;
@@ -278,13 +278,13 @@ test('chains: the pictures draw exactly the numbers the text claims', () => {
   const rects = (i) => count(cardOf(i, 0), 'rect');
   assert.equal(count(cardOf(0, 0), 'rect'), 4 + 2, '2·2·2·2: four factor boxes + note card + background');
   assert.equal(count(cardOf(0, 1), 'circle'), 1 + 2 + 4 + 8, 'doubling draws 1+2+4+8 = 15 dots');
-  assert.equal(count(cardOf(0, 2), 'line'), 4 + 4, 'the 2/3 square: 4+4 rules cut it into 9 cells');
-  assert.equal(count(cardOf(0, 2), 'rect'), 2, 'one shaded 2×2 patch + background');
+  assert.equal(count(cardOf(0, 2), 'line'), 5 + 5, 'the 3/4 square: 5+5 rules cut it into 16 cells');
+  assert.equal(count(cardOf(0, 2), 'rect'), 2, 'one shaded 3×3 patch + background');
   assert.equal(count(cardOf(0, 3), 'rect'), 2 + 2, 'two convention cards + note strip + background');
   assert.equal(count(cardOf(1, 0), 'rect'), 4 + 4 + 1, '(−2)⁴ and 2⁴: four boxes each + background');
   assert.equal(count(cardOf(1, 1), 'rect'), 3 + 3 + 1, '(−2)³ and 2³: three boxes each + background');
   assert.equal(count(cardOf(1, 3), 'rect'), 6 + 1, 'the (−1)ⁿ table has six cells');
-  assert.equal(count(cardOf(2, 0), 'rect'), 2 + 4 + 2, 'two then four factors of −3 + note + background');
+  assert.equal(count(cardOf(2, 0), 'rect'), 3 + 2 + 2, 'three then two factors of −3 + note + background');
   assert.equal(count(cardOf(2, 1), 'rect'), 5 + 2, 'five factors of −5 + note + background');
   assert.equal(count(cardOf(2, 1), 'path'), 5, 'five cross strokes = five cancelled factors');
   assert.equal(count(cardOf(3, 0), 'circle'), 0, '(2²)³ is drawn as factors, not as a sum of dots');
@@ -306,7 +306,7 @@ test('check figures, hook and apply pictures carry the numbers they talk about',
   assert.ok(!/16</.test(minus16), 'the check picture does not print the values');
   const fold = steps.apply.figure.svg;
   const labels = [...fold.matchAll(/font-size="26"[^>]*>(\d+)<\/text>/g)].map((m) => +m[1]);
-  assert.equal(labels.join(','), '1,2,4,8,64', 'the folding figure lists 1, 2, 4, 8 then 64 layers');
+  assert.equal(labels.join(','), '1,2,4,8,32', 'the folding figure lists 1, 2, 4, 8 then 32 layers');
   assert.equal(count(fold, 'rect'), 1 + 1 + 2 + 4 + 8 + 8, 'each stack draws at most 8 sheets');
 });
 
@@ -383,14 +383,14 @@ test('widget: nothing is completed before the child touches it', () => {
   const w = mount();
   assert.deepEqual(w.done, [], 'mount alone does not finish a task');
   assert.equal(w.text('exp'), '2', 'starts at exponent 2');
-  assert.match(w.text('eqline'), /\(−2\/3\) · \(−2\/3\) = 4\/9/, 'the equation line expands the product');
+  assert.match(w.text('eqline'), /\(−3\/4\) · \(−3\/4\) = 9\/16/, 'the equation line expands the product');
   assert.match(w.text('readout'), /Cơ số âm/, 'readout names the sign');
 });
 
 test('widget: it draws exactly k factor boxes and keeps the exponent clamped', () => {
   const w = mount();
   const chips = () => findAll(w.host, (n) => n.tag === 'rect' && n.attrs.height === '46').length;
-  w.press('bases', 3);                      // integer base −2, k stays 2
+  w.press('bases', 3);                      // integer base −3, k stays 2
   assert.equal(chips(), 2, 'two chips at exponent 2');
   for (let k = 3; k <= 6; k++) { w.press('exp-up'); assert.equal(chips(), k, k + ' chips at exponent ' + k); assert.equal(w.text('exp'), String(k)); }
   w.press('exp-up');
@@ -403,9 +403,9 @@ test('widget: it draws exactly k factor boxes and keeps the exponent clamped', (
 
 test('widget: all four explore tasks can be finished by pressing buttons', () => {
   const w = mount();
-  w.press('bases', 1); w.press('exp-up');                 // 2/3 at exponent 3 -> fraction base seen
+  w.press('bases', 1); w.press('exp-up');                 // 3/4 at exponent 3 -> fraction base seen
   assert.ok(w.done.includes('expand'), 'expand: ' + w.done.join(','));
-  w.press('bases', 3);                                    // −2 at exponent 3 -> odd exponent, negative
+  w.press('bases', 3);                                    // −3 at exponent 3 -> odd exponent, negative
   assert.ok(w.done.includes('odd-sign'), 'odd-sign: ' + w.done.join(','));
   assert.equal(w.text('exp'), '3');
   w.press('exp-down');                                    // exponent 2 -> even exponent, positive
@@ -419,24 +419,24 @@ test('widget: all four explore tasks can be finished by pressing buttons', () =>
 
 test('widget: the bracket mode shows two different numbers for an even exponent', () => {
   const w = mount();
-  w.press('bases', 3); w.press('exp-down');               // −2 at exponent 1
+  w.press('bases', 3); w.press('exp-down');               // −3 at exponent 1
   w.press('paren');
-  assert.match(w.svgTexts().join(' | '), /−2 = −2/, 'odd exponent 1: both ways agree');
+  assert.match(w.svgTexts().join(' | '), /−3 = −3/, 'odd exponent 1: both ways agree');
   w.press('exp-up');                                      // exponent 2
-  assert.match(w.svgTexts().join(' | '), /4 ≠ −4/, 'even exponent 2: (−2)² = 4 but −2² = −4');
+  assert.match(w.svgTexts().join(' | '), /9 ≠ −9/, 'even exponent 2: (−3)² = 9 but −3² = −9');
   w.press('exp-up'); w.press('exp-up');                  // exponent 4
-  assert.match(w.svgTexts().join(' | '), /16 ≠ −16/, 'even exponent 4: 16 ≠ −16');
+  assert.match(w.svgTexts().join(' | '), /81 ≠ −81/, 'even exponent 4: 81 ≠ −81');
   w.press('exp-up');                                      // exponent 5, odd again
-  assert.match(w.svgTexts().join(' | '), /−32 = −32/, 'odd exponent 5: both ways give −32');
+  assert.match(w.svgTexts().join(' | '), /−243 = −243/, 'odd exponent 5: both ways give −243');
 });
 
-test('widget: a fraction base keeps its brackets in both cards, so −(2/3)² is never written −2/3²', () => {
-  const w = mount();                                      // base −2/3, exponent 2
+test('widget: a fraction base keeps its brackets in both cards, so −(3/4)² is never written −3/4²', () => {
+  const w = mount();                                      // base −3/4, exponent 2
   w.press('paren');
   const t = w.svgTexts().join(' | ');
-  assert.match(t, /\(−2\/3\)²/, 'with brackets: (−2/3)²');
-  assert.match(t, /−\(2\/3\)²/, 'without: −(2/3)²');
-  assert.match(t, /4\/9 ≠ −4\/9/, '(−2/3)² = 4/9 but −(2/3)² = −4/9');
+  assert.match(t, /\(−3\/4\)²/, 'with brackets: (−3/4)²');
+  assert.match(t, /−\(3\/4\)²/, 'without: −(3/4)²');
+  assert.match(t, /9\/16 ≠ −9\/16/, '(−3/4)² = 9/16 but −(3/4)² = −9/16');
 });
 
 test('widget: Vietnamese stays in the HTML layer and SVG text is at least 28 px', () => {
@@ -470,4 +470,42 @@ test('open-source round 3: new items sit in the right place and pictures hide th
     assert.ok(sizes.length && sizes.every((s) => s >= 18), id + ' sizes ' + sizes);
     assert.equal(get(id).options.filter((o) => o.correct).length, 1, id);
   });
+});
+
+test('Rule 91: SVG boxed labels fit inside their enclosing rect with 16px margin', () => {
+  function checkBoxFit(svg) {
+    const rects = [...svg.matchAll(/<rect\b([^>]*?)\/?>/g)].map((m) => {
+      const a = m[1];
+      const g = (k) => { const r = new RegExp(k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      return { x: g('x'), y: g('y'), w: g('width'), h: g('height') };
+    }).filter((r) => r.w > 0 && r.h > 0 && r.w < 395);
+    const issues = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = new RegExp(k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      const tx = g('x'), ty = g('y'), fs = g('font-size') || 16;
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h + 12)
+        .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) issues.push({ txt, est: +est.toFixed(1), lim: box.w - 16 });
+    }
+    return issues;
+  }
+  const allSvgs = [];
+  const walk = (v) => {
+    if (typeof v === 'string' && v.includes('<svg')) allSvgs.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(lesson);
+  assert.ok(allSvgs.length > 0);
+  allSvgs.forEach((svg, idx) => {
+    const bad = checkBoxFit(svg);
+    assert.equal(bad.length, 0, 'SVG #' + idx + ' overflow: ' + JSON.stringify(bad));
+  });
+  const synth = '<svg viewBox="0 0 200 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="35" font-size="20">Nhãn quá dài tràn khung</text></svg>';
+  assert.ok(checkBoxFit(synth).length > 0, 'negative self-test must catch overflowing label');
 });

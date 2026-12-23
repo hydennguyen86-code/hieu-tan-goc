@@ -25,26 +25,26 @@
     '<rect x="12" y="12" width="376" height="58" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
     B(200, 36, 'Thí nghiệm pin 1,5 V (giả sử)', '1.5 V battery trial (assumed)', 18, BLUE) +
     '<rect x="12" y="82" width="118" height="148" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(71, 110, '20 vòng', '20 turns', 18, ORANGE) + F(71, 166, '4 ghim', INK, 20) + F(71, 204, '4/20=0,2', MUTED, 18) +
+    B(71, 110, '20 vòng', '20 turns', 18, ORANGE) + F(71, 166, '4 ghim', INK, 20) + F(71, 204, 'y/x = ?', MUTED, 18) +
     '<rect x="141" y="82" width="118" height="148" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(200, 110, '40 vòng', '40 turns', 18, GREEN) + F(200, 166, '8 ghim', INK, 20) + F(200, 204, '8/40=0,2', MUTED, 18) +
+    B(200, 110, '40 vòng', '40 turns', 18, GREEN) + F(200, 166, '8 ghim', INK, 20) + F(200, 204, 'y/x = ?', MUTED, 18) +
     '<rect x="270" y="82" width="118" height="148" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
-    B(329, 110, '60 vòng', '60 turns', 18, PURPLE) + F(329, 166, '12 ghim', INK, 20) + F(329, 204, '12/60=0,2', MUTED, 18), 244);
+    B(329, 110, '60 vòng', '60 turns', 18, PURPLE) + F(329, 166, '12 ghim', INK, 20) + F(329, 204, 'y/x = ?', MUTED, 18), 244);
 
-  /* Why chain 1: Direct proportion y = 0.2x in the 10-60 turns range */
+  /* Why chain 1: Direct proportion y = k·x in the 10-60 turns range */
   var picProp = card(
     '<rect x="12" y="14" width="376" height="96" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
     B(200, 44, 'Tỉ số không đổi (10–60 vòng):', 'Constant ratio (10–60 turns):', 18, PURPLE) +
-    F(200, 96, 'y / x = 4/20 = 8/40 = 0,2', INK, 19) +
+    F(200, 96, 'y / x = k', INK, 21) +
     '<rect x="12" y="124" width="376" height="98" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
     B(200, 154, 'Công thức gần đúng:', 'Approximate formula:', 18, GREEN) +
-    F(200, 206, 'y = 0,2 · x', GREEN, 22), 234);
+    F(200, 206, 'y = k · x', GREEN, 22), 234);
 
   /* Why chain 2: Saturation limit (not infinite) */
   var picLimit = card(
     '<rect x="12" y="10" width="376" height="104" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
     B(200, 36, 'Quấn quá nhiều (70–80+ vòng):', 'Too many turns (70–80+):', 18, ORANGE) +
-    B(200, 86, 'Lõi sắt bão hoà, dây nóng', 'Iron saturates, wire resists', 18, INK) +
+    B(200, 86, 'Lõi sắt bão hoà, dây nóng', 'Iron saturates, wire heats up', 18, INK) +
     '<rect x="12" y="124" width="376" height="104" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
     B(200, 150, 'Tỉ lệ thuận chỉ gần đúng', 'Proportion is approximate', 18, RED) +
     B(200, 200, 'trong khoảng thí nghiệm nhỏ', 'only in a limited range', 18, INK), 242);
@@ -56,9 +56,9 @@
     seg(12, 70, 388, 70, PURPLE, 2) + seg(12, 124, 388, 124, '#cbd5e1', 1.5) + seg(12, 178, 388, 178, '#cbd5e1', 1.5) +
     seg(142, 12, 142, 234, '#cbd5e1', 1.8) + seg(266, 12, 266, 234, '#cbd5e1', 1.8) +
     B(77, 36, 'Vòng (x)', 'Turns (x)', 18, PURPLE) + B(204, 36, 'Ghim (y)', 'Clips (y)', 18, BLUE) + B(327, 36, 'Tỉ số y/x', 'Ratio y/x', 18, GREEN) +
-    F(77, 104, '20', INK, 20) + F(204, 104, '4', BLUE, 20) + F(327, 104, '0,2', GREEN, 20) +
-    F(77, 158, '40', INK, 20) + F(204, 158, '8', BLUE, 20) + F(327, 158, '0,2', GREEN, 20) +
-    F(77, 212, '60', INK, 20) + F(204, 212, '12', BLUE, 20) + F(327, 212, '0,2', GREEN, 20), 248);
+    F(77, 104, '20', INK, 20) + F(204, 104, '4', BLUE, 20) + F(327, 104, '?', GREEN, 20) +
+    F(77, 158, '40', INK, 20) + F(204, 158, '8', BLUE, 20) + F(327, 158, '?', GREEN, 20) +
+    F(77, 212, '60', INK, 20) + F(204, 212, '12', BLUE, 20) + F(327, 212, '?', GREEN, 20), 248);
 
   /* Apply figure: Group 2 table with 2 batteries (assumed: 15->6, 30->12, 45->18, k=0.4) */
   var figApply = card(
@@ -106,7 +106,7 @@
 
   KL.registerLesson({
     id: 'p7-electromagnet-turns',
-    version: 1,
+    version: 2,
     minutes: 22,
     summary: {
       vi: 'Tăng số vòng dây quấn quanh đinh sắt từ 20 lên 60 vòng thì số ghim hút được tăng thế nào, và vì sao không tăng mãi được?',
@@ -122,7 +122,7 @@
 
     videos: [
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-17',
-        title: { vi: 'Nam châm điện KHTN 7 (OLM.VN)', en: 'Electromagnets Science 7 (OLM.VN)' },
+        title: { vi: 'Nam châm điện — KHTN 7', en: 'Electromagnets — Science 7' },
         url: 'https://www.youtube.com/watch?v=ZTJ3w_PB5ss' },
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-17',
         title: { vi: 'Tự làm nam châm điện đơn giản hút ghim', en: 'Making a simple electromagnet picking clips' },
@@ -146,7 +146,7 @@
         },
         figure: {
           svg: figHook,
-          alt: { vi: 'Thí nghiệm giả sử: 20 vòng hút 4 ghim, 40 vòng hút 8 ghim, 60 vòng hút 12 ghim (tỉ số 0,2).', en: 'Assumed trial: 20 turns → 4 clips, 40 → 8, 60 → 12 (ratio 0.2).' }
+          alt: { vi: 'Thí nghiệm giả sử: 20 vòng hút 4 ghim, 40 vòng hút 8 ghim, 60 vòng hút 12 ghim.', en: 'Assumed trial: 20 turns → 4 clips, 40 → 8, 60 → 12.' }
         },
         prompt: { vi: 'Nếu tiếp tục quấn tới 600 vòng trên cùng chiếc đinh sắt nhỏ và 1 pin đó, nam châm có chắc chắn hút được 120 ghim không?', en: 'If you wind 600 turns on the same small nail and 1.5 V battery, will it surely lift 120 paperclips?' },
         options: [
@@ -156,8 +156,8 @@
         ],
         answer: 0,
         reveal: {
-          vi: '**Không!** Trong khoảng 10–60 vòng, `y = 0,2x` mô tả rất khớp thí nghiệm. Nhưng khi quấn quá nhiều, **lõi sắt bị bão hoà từ** và dây dài làm tăng điện trở nên sức hút không thể tăng mãi.',
-          en: '**No!** Between 10 and 60 turns, `y = 0.2x` fits closely. At very high turns, the **iron core saturates** and longer wire adds resistance, so strength levels off.'
+          vi: '**Không!** Trong khoảng 10–60 vòng, số ghim tăng tỉ lệ thuận với số vòng dây. Nhưng khi quấn quá nhiều, **lõi sắt bị bão hoà từ** và dây dài làm tăng điện trở nên sức hút không thể tăng mãi.',
+          en: '**No!** Between 10 and 60 turns, the clip count rises in direct proportion to coil turns. At very high turns, the **iron core saturates** and longer wire adds resistance, so strength levels off.'
         }
       },
 
@@ -168,7 +168,7 @@
         },
         widget: 'p7-electromagnet-turns/coil-lab',
         tasks: [
-          { id: 'try-linear', auto: true, text: { vi: 'Chọn 40 hoặc 60 vòng để thấy tỉ số y/x bằng 0,2.', en: 'Pick 40 or 60 turns to observe the ratio y/x = 0.2.' } },
+          { id: 'try-linear', auto: true, text: { vi: 'Chọn 40 hoặc 60 vòng để thấy tỉ số y/x không đổi.', en: 'Pick 40 or 60 turns to see that the ratio y/x stays the same.' } },
           { id: 'try-sat', auto: true, text: { vi: 'Tăng lên 80 vòng để quan sát lõi sắt bắt đầu bão hoà (tỉ số giảm).', en: 'Increase to 80 turns to observe saturation (ratio drops).' } },
           { id: 'check-k', auto: true, text: { vi: 'Xác định đúng hệ số tỉ lệ k = y/x trong khoảng 10–60 vòng.', en: 'Identify the proportionality constant k = y/x for 10–60 turns.' } },
           { id: 'check-50', auto: true, text: { vi: 'Dự đoán đúng số ghim hút được tại 50 vòng dây.', en: 'Predict the paperclips lifted at 50 turns.' } }
@@ -182,15 +182,15 @@
             en: 'In a moderate range, picked clips are **approximately directly proportional** to coil turns (`y = kx`), until physical saturation sets in.'
           } },
           { type: 'chain', title: { vi: 'Tỉ lệ thuận trong khoảng nhỏ và giới hạn vật lí', en: 'Direct proportion & physical limits' }, items: [
-            { svg: picProp, alt: { vi: 'Trong 10-60 vòng, tỉ số y/x = 0,2 không đổi, suy ra công thức gần đúng y = 0,2x.', en: 'From 10 to 60 turns, y/x = 0.2 is constant, giving y = 0.2x.' },
-              text: { vi: 'Kiểm tra tỉ số `y/x` không đổi (`0,2`) để viết công thức gần đúng `y = 0,2x`.', en: 'Check that `y/x = 0.2` stays constant to write `y = 0.2x`.' } },
+            { svg: picProp, alt: { vi: 'Trong 10-60 vòng, tỉ số y/x = k không đổi, suy ra công thức gần đúng y = kx.', en: 'From 10 to 60 turns, y/x = k stays constant, giving y = kx.' },
+              text: { vi: 'Khi tỉ số `y/x` không đổi bằng hệ số `k`, ta viết được công thức gần đúng `y = kx`.', en: 'When the ratio `y/x` stays constant at `k`, we write the approximate formula `y = kx`.' } },
             { svg: picLimit, alt: { vi: 'Khi quấn quá nhiều vòng (70-80+), lõi sắt bão hoà và điện trở dây tăng.', en: 'At 70-80+ turns, iron core saturates and wire resistance rises.' },
               text: { vi: 'Quấn quá nhiều vòng làm **lõi sắt bão hoà**, nên công thức chỉ dùng trong khoảng nhỏ.', en: 'Too many turns **saturate the core**, so the linear model has a limit.' } }
           ] },
           { type: 'check', question: { id: 'p7et-c1', type: 'mcq',
             prompt: { vi: 'Với bảng thí nghiệm giả sử: 20 vòng → 4 ghim, 40 vòng → 8 ghim, 60 vòng → 12 ghim, hệ số tỉ lệ k = y/x bằng bao nhiêu?', en: 'From the assumed table (20→4, 40→8, 60→12), what is the constant k = y/x?' },
             options: [
-              { text: { vi: 'k = 0,2 (tức 1/5)', en: 'k = 0.2 (or 1/5)' }, correct: true, feedback: { vi: 'Chuẩn! 4/20 = 8/40 = 12/60 = 0,2 (mỗi 5 vòng thêm 1 ghim).', en: 'Right! 4/20 = 8/40 = 12/60 = 0.2.' } },
+              { text: { vi: 'k = 0,2', en: 'k = 0.2' }, correct: true, feedback: { vi: 'Chuẩn! 4/20 = 8/40 = 12/60 = 0,2 (mỗi 5 vòng thêm 1 ghim).', en: 'Right! 4/20 = 8/40 = 12/60 = 0.2.' } },
               { text: { vi: 'k = 5', en: 'k = 5' }, feedback: { vi: '5 là tỉ số x/y (số vòng trên 1 ghim), còn k = y/x = 4/20 = 0,2.', en: '5 is x/y; the question asks for k = y/x = 0.2.' } },
               { text: { vi: 'k = 80', en: 'k = 80' }, feedback: { vi: '80 là tích 20 × 4 (dùng cho tỉ lệ nghịch), ở đây ta chia y/x.', en: '80 is 20 × 4 (inverse proportion); divide y/x instead.' } },
               { text: { vi: 'k = 4', en: 'k = 4' }, feedback: { vi: '4 là số ghim ở 20 vòng, chưa chia cho 20.', en: '4 is the clip count at 20 turns; divide by 20.' } }
@@ -239,14 +239,14 @@
           { id: 'p7et-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picTable,
-              alt: { vi: 'Bảng thí nghiệm giả sử: x = 20, 40, 60 vòng ứng với y = 4, 8, 12 ghim, tỉ số y/x = 0,2.', en: 'Assumed table: x = 20, 40, 60 turns give y = 4, 8, 12 clips (y/x = 0.2).' }
+              alt: { vi: 'Bảng thí nghiệm giả sử: x = 20, 40, 60 vòng ứng với y = 4, 8, 12 ghim, cột tỉ số y/x để trống.', en: 'Assumed table: x = 20, 40, 60 turns give y = 4, 8, 12 clips; the y/x column is blank.' }
             },
             prompt: { vi: 'Nhìn bảng số liệu giả sử trên (khoảng 20–60 vòng). Công thức nào biểu diễn đúng mối liên hệ giữa số ghim y và số vòng x?', en: 'From the assumed table (20–60 turns), which formula relates clips y to turns x?' },
             options: [
               { text: { vi: 'y = 0,2x', en: 'y = 0.2x' }, correct: true, feedback: { vi: 'Chuẩn! Vì y/x = 0,2 không đổi nên y = 0,2x.', en: 'Right! Constant y/x = 0.2 gives y = 0.2x.' } },
               { text: { vi: 'y = 5x', en: 'y = 5x' }, feedback: { vi: 'Nếu y = 5x thì 20 vòng sẽ ra 100 ghim (sai); đúng là x = 5y hay y = 0,2x.', en: 'y = 5x would give 100 clips at 20 turns; correct is y = 0.2x.' } },
               { text: { vi: 'y = 80 / x', en: 'y = 80 / x' }, feedback: { vi: 'y = 80/x là tỉ lệ nghịch (x tăng thì y giảm), trái với bảng.', en: 'y = 80/x is inverse proportion, contradicting the table.' } },
-              { text: { vi: 'y = x − 16', en: 'y = x − 16' }, feedback: { vi: 'Thử x = 40: 40 − 16 = 24 ≠ 8; không đúng quy luật tỉ lệ thuận.', en: 'At x = 40, 40 − 16 = 24 ≠ 8.' } }
+              { text: { vi: 'y = x − 16', en: 'y = x − 16' }, feedback: { vi: 'Thử x = 60: 60 − 16 = 44 ≠ 12; không đúng quy luật tỉ lệ thuận.', en: 'At x = 60, 60 − 16 = 44 ≠ 12; it fails direct proportion.' } }
             ],
             explain: { vi: 'Tỉ số y/x = 4/20 = 8/40 = 12/60 = 0,2 không đổi, nên y = 0,2x.', en: 'Constant ratio y/x = 0.2 gives y = 0.2x.' } },
 

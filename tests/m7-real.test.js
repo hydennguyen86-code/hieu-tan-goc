@@ -23,7 +23,7 @@ const close = (a, b, eps) => Math.abs(a - b) <= (eps || 1e-9);
 test('lesson registers and validates clean', () => {
   assert.ok(lesson);
   assert.equal(KL.validate.lesson(lesson).length, 0, KL.validate.lesson(lesson).join(' | '));
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.ok(lesson.terms.length >= 3 && lesson.terms.length <= 12);
   ['số thập phân hữu hạn', 'số thập phân vô hạn tuần hoàn', 'chu kì', 'độ chính xác', 'số vô tỉ', 'căn bậc hai số học', 'số thực', 'số đối', 'giá trị tuyệt đối']
     .forEach((t) => assert.ok(lesson.terms.some((x) => x.vi === t), 'SGK term present: ' + t));
@@ -160,7 +160,7 @@ test('answers recomputed', () => {
   assert.equal(q('a-kheops').answer, Math.round(side * 10) / 10);
   assert.equal(q('a-kheops').answer, 228.5);
   assert.ok(close(52198.16 / 4, 13049.54));
-  assert.equal(correct('a-line'), 'Đúng, √2 ≈ 1,414');
+  assert.equal(correct('a-line'), 'Nam nói đúng: √2 ≈ 1,414');
   // estimate: 31,(81) · 4,9 ≈ 32 · 5 = 160, true value 155,9…
   const exact = (31 + 81 / 99) * 4.9;
   assert.ok(close(exact, 155.909, 0.001));
@@ -170,7 +170,7 @@ test('answers recomputed', () => {
 
 test('chain pictures show the numbers their words state', () => {
   const all = chains().map((c) => c.items.map((i) => i.svg).join('')).join('');
-  ['3 : 4 = 0,75', '0,(428571)', '= 1,96', '= 1,9881', '= 1,999396', '16 &lt; 20 &lt; 25 ⇒ 4 &lt; √20 &lt; 5', '≈ 155,9', '= 160', '2,35 ≈ 2,4']
+  ['3 : 4 = 0,75', '0,(428571)', '= 1,96', '= 1,9881', '= 1,999396', '9 &lt; 10 &lt; 16 ⇒ 3 &lt; √10 &lt; 4', '≈ 155,9', '= 160', '2,35 ≈ 2,4']
     .forEach((s) => assert.ok(all.includes(s) || all.includes(s.replace(/&lt;/g, '<')), 'missing ' + s));
   // the 1 : 3 picture: four quotient digits 3 and four remainders 1
   const loop = chains()[0].items[1].svg;
@@ -294,7 +294,7 @@ test('widget: nothing is done at mount; all four explore tasks are reachable wit
   assert.ok(!w.done.includes('chu-ki'), 'one digit is not yet a cycle');
   w.press('step');
   assert.ok(w.done.includes('chu-ki'), '5 : 18 shows its period 7');
-  w.press('mode', 'sqrt'); w.press('n', '20'); w.press('tighten');
+  w.press('mode', 'sqrt'); w.press('n', '70'); w.press('tighten');
   assert.ok(w.done.includes('chen-giua'));
   w.press('mode', 'round'); w.press('val', 'half'); w.press('place', 'tenths');
   assert.ok(w.done.includes('nam-len'));
@@ -328,4 +328,42 @@ test('widget: SVG text is at least 28 (English line 22) and the digit cells neve
   model.VALUES.forEach((v) => ['hundreds', 'ones', 'tenths', 'hundredths', 'thousandths'].forEach((p) => {
     w.press('val', v.id); w.press('place', p); checkSizes();
   }));
+});
+
+test('Rule 91: SVG boxed labels fit inside their enclosing rect with 16px margin', () => {
+  function checkBoxFit(svg) {
+    const rects = [...svg.matchAll(/<rect\b([^>]*?)\/?>/g)].map((m) => {
+      const a = m[1];
+      const g = (k) => { const r = new RegExp(k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      return { x: g('x'), y: g('y'), w: g('width'), h: g('height') };
+    }).filter((r) => r.w > 0 && r.h > 0 && r.w < 395);
+    const issues = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = m[1], txt = m[2].replace(/<[^>]+>/g, '').trim();
+      if (!txt) continue;
+      const g = (k) => { const r = new RegExp(k + '="([\\d.]+)"').exec(a); return r ? +r[1] : 0; };
+      const tx = g('x'), ty = g('y'), fs = g('font-size') || 16;
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      const box = rects.filter((r) => tx >= r.x && tx <= r.x + r.w && ty >= r.y && ty <= r.y + r.h + 12)
+        .sort((p, q) => p.w * p.h - q.w * q.h)[0];
+      if (!box) continue;
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) issues.push({ txt, est: +est.toFixed(1), lim: box.w - 16 });
+    }
+    return issues;
+  }
+  const allSvgs = [];
+  const walk = (v) => {
+    if (typeof v === 'string' && v.includes('<svg')) allSvgs.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(lesson);
+  assert.ok(allSvgs.length > 0);
+  allSvgs.forEach((svg, idx) => {
+    const bad = checkBoxFit(svg);
+    assert.equal(bad.length, 0, 'SVG #' + idx + ' overflow: ' + JSON.stringify(bad));
+  });
+  const synth = '<svg viewBox="0 0 200 100"><rect x="10" y="10" width="80" height="40"/><text x="50" y="35" font-size="20">Nhãn quá dài tràn khung</text></svg>';
+  assert.ok(checkBoxFit(synth).length > 0, 'negative self-test must catch overflowing label');
 });

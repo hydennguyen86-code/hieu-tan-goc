@@ -154,7 +154,7 @@
 
     var seg = h('div.wk-seg', null, [
       h('button.wk-btn', { type: 'button', 'data-role': 'mode-altitude', onclick: function () { st.mode = 'altitude'; draw(); } }, bi({ vi: 'Ba đường cao', en: 'Three altitudes' })),
-      h('button.wk-btn', { type: 'button', 'data-role': 'mode-bisector', onclick: function () { st.mode = 'bisector'; draw(); } }, bi({ vi: 'Ba đường trung trực', en: 'Three perpendicular bisectors' }))
+      h('button.wk-btn', { type: 'button', 'data-role': 'mode-bisector', onclick: function () { st.mode = 'bisector'; draw(); } }, bi({ vi: 'Đường trung trực', en: 'Perpendicular bisectors' }))
     ]);
     var cmp = h('button.wk-btn', { type: 'button', 'data-role': 'compare', onclick: function () { st.compare = !st.compare; draw(); } }, bi({ vi: 'So sánh H và O', en: 'Compare H and O' }));
     var presets = [

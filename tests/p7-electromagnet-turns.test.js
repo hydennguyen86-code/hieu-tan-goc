@@ -76,7 +76,9 @@ test('p7-electromagnet-turns: deterministic model clips, ratio and check', () =>
   assert.equal(m.ratio(60, 12), 0.2);
   assert.ok(m.ratio(80, 14) < 0.2);
   assert.equal(m.check({ kind: 'ratio', turns: 40 }, 0.2), true);
-  assert.equal(m.check({ kind: 'clips', turns: 50 }, 10), true);
+  assert.equal(m.check({ kind: 'clips', turns: 35 }, 7), true);
+  assert.equal(m.check({ kind: 'compare', a: 20, b: 40 }, 'same'), true);
+  assert.equal(m.check({ kind: 'compare', a: 20, b: 40 }, 'double'), false);
 });
 
 test('p7-electromagnet-turns: recompute numeric answers, safety callout and links', () => {
@@ -106,11 +108,53 @@ test('p7-electromagnet-turns: widget runs in fake DOM and ticks all 4 explore ta
 
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-turns'] === '40')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-turns'] === '80')[0].click();
-  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-k'] === '0.2')[0].click();
-  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-c50'] === '10')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-k'] === 'same')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-c35'] === '7')[0].click();
 
   assert.equal(done['try-linear'], true);
   assert.equal(done['try-sat'], true);
   assert.equal(done['check-k'], true);
   assert.equal(done['check-50'], true);
+});
+
+test('p7-electromagnet-turns: version bumped, no OLM.VN tag in titles, and Rule 91 SVG box-fit', () => {
+  assert.equal(lesson.version, 2);
+  lesson.videos.forEach((v) => {
+    assert.doesNotMatch(v.title.vi + ' ' + v.title.en, /OLM\.VN/i);
+  });
+
+  function checkBoxFit(svg) {
+    const rects = [], bad = [];
+    const num = (s, k) => { const m2 = s.match(new RegExp(k + '="([\\d.]+)"')); return m2 ? +m2[1] : NaN; };
+    for (const r of svg.matchAll(/<rect\b([^>]*?)\/?>/g)) {
+      const x = num(r[1], 'x'), y = num(r[1], 'y'), w = num(r[1], 'width'), h = num(r[1], 'height');
+      if (!isNaN(w) && !isNaN(h) && w < 395 && h < 240) rects.push({ x: isNaN(x) ? 0 : x, y: isNaN(y) ? 0 : y, w, h });
+    }
+    for (const t of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const a = t[1], txt = t[2].replace(/<[^>]+>/g, '').trim();
+      const x = num(a, 'x'), y = num(a, 'y'), fs = num(a, 'font-size');
+      const isEn = /class="[^"]*\ben\b/.test(a);
+      if (!txt || isNaN(x) || isNaN(y) || isNaN(fs)) continue;
+      if (!isEn) assert.ok(fs >= 18, 'font-size < 18: ' + txt);
+      const boxes = rects.filter((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h + 4);
+      if (!boxes.length) continue;
+      const box = boxes.sort((u, v) => u.w * u.h - v.w * v.h)[0];
+      const est = txt.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= box.w - 16) bad.push({ txt, est, lim: box.w - 16 });
+    }
+    return bad;
+  }
+
+  const svgs = [];
+  (function walk(o) {
+    if (typeof o === 'string') { if (o.startsWith('<svg')) svgs.push(o); return; }
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (o && typeof o === 'object') Object.keys(o).forEach((k) => walk(o[k]));
+  })(lesson);
+  assert.ok(svgs.length >= 8);
+  svgs.forEach((svg, i) => assert.deepEqual(checkBoxFit(svg), [], 'SVG overflow at index ' + i));
+
+  // Negative self-test: synthetic overflowing box must be caught
+  const synthetic = '<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="34" font-size="20">Overflowing label</text></svg>';
+  assert.ok(checkBoxFit(synthetic).length > 0, 'negative self-test must catch overflowing SVG text');
 });

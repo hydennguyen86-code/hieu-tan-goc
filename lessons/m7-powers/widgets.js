@@ -18,7 +18,7 @@
   var model = {
     MIN_EXP: 0, MAX_EXP: 6,
     /** Seeded row of bases the child can pick: negative fractions first, then integers. */
-    BASES: [{ n: -2, d: 3 }, { n: 2, d: 3 }, { n: -1, d: 2 }, { n: -2, d: 1 }, { n: 3, d: 1 }, { n: 1, d: 2 }, { n: -4, d: 1 }],
+    BASES: [{ n: -3, d: 4 }, { n: 3, d: 4 }, { n: -1, d: 3 }, { n: -3, d: 1 }, { n: 3, d: 1 }, { n: 1, d: 3 }, { n: -7, d: 1 }],
     gcd: function (a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; },
     /** Lowest terms, denominator always positive. */
     frac: function (n, d) {
